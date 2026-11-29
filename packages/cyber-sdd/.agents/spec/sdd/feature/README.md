@@ -89,6 +89,109 @@ Ordered by a feature's lifecycle, then by review.
   - UC1.5 (induced from G6): the result misses the Council's need. The Council reads the middle, approves or edits statements
     there, and the change runs again as an update (G2).
 
+### UC2 — Update a feature by editing a statement (A1)
+
+- Trigger (induced from G2): the Council edits, adds, removes, or approves a statement in the feature's spec, or
+  states in prose a change to one.
+- Entry points (directed): skill: `/feature update` (primary).
+- Inputs (induced from G2): the Council's edit; the feature's spec and implementation; the project's other specs.
+- Success (induced from G2, G6): a complete change holds the edit. Each statement the Council edited is approved,
+  each statement derived from one is revised to agree with it, the implementation follows, and the Council has the
+  statements it edited and the result to judge.
+- Extensions:
+  - UC2.1 (induced from G7): the edit conflicts with another settled statement of the same feature. The conflict
+    goes to the Council before the edit is checked against other features.
+  - UC2.2 (induced from G7): the edit conflicts with a settled statement of another feature. The conflict goes to
+    the Council.
+  - UC2.3 (induced from K7): the edit conflicts with an unsettled statement. The agent revises that statement and
+    records that it overrode it.
+  - UC2.4 (assumed): the edit changes no behavior, such as a rewording. The spec changes and passes its gate; the
+    implementation does not change (P7).
+  - UC2.5 (assumed): the edit changes the purpose so far that it no longer describes this feature. The Council is
+    asked whether to update this feature or create a new one (UC1).
+  - UC2.6 (induced from UC1.4): a gate fails. As in UC1.4.
+
+### UC3 — Update a feature by editing its implementation (A1)
+
+- Trigger (induced from G3): the Council has edited the feature's implementation and asks for the spec to follow.
+- Entry points (assumed): skill: `/feature update` (primary), the same entry as UC2 (Q44).
+- Inputs (induced from G3): the edited implementation; the statements last induced from it; the feature's spec.
+- Success (induced from G3, G6, G8): a complete change holds the edit. Each statement newly induced from the edit is
+  reconciled with the spec, and the Council has the statements that changed and the result to judge.
+- Extensions:
+  - UC3.1 (induced from G7): a statement induced from the edit conflicts with a settled statement. The conflict
+    goes to the Council, which keeps the edit and approves the new statement, or keeps the settled statement and the
+    edit is undone.
+  - UC3.2 (directed): the edit induces a changed purpose or goal. It goes to the Council for approval before the
+    spec gate.
+  - UC3.3 (assumed): the edit changes no behavior, such as a refactor. A fresh induction matches the stored one, no
+    statement changes, and only the implementation gate runs.
+  - UC3.4 (induced from K5): the edit conflicts only with unsettled statements. The newer induction replaces them,
+    and the agent records that it did.
+  - UC3.5 (directed): the Council also edited statements in the same change. Both run as in UC2 and UC3 in
+    parallel, and meet in one reconciled state.
+
+### UC4 — Deprecate a feature (A1)
+
+- Trigger (induced from G4): the Council asks to deprecate a feature, naming what replaces it, if anything.
+- Entry points (directed): skill: `/feature deprecate` (primary).
+- Inputs (induced from G4): the feature; its replacement, if any; the project's other specs.
+- Success (induced from G4, G8): a complete change in which the feature still works, its spec is marked deprecated
+  and names its replacement, and a later agent (A4) reading either can tell it is going.
+- Extensions:
+  - UC4.1 (assumed): the named replacement does not exist. The Council is asked whether to create it first (UC1)
+    or deprecate without it.
+  - UC4.2 (assumed): other features depend on it. The Council is shown which, and the deprecation goes ahead.
+  - UC4.3 (assumed): the feature is already deprecated. The Council is told, and nothing changes unless it names a
+    different replacement.
+
+### UC5 — Delete a feature (A1)
+
+- Trigger (induced from G5): the Council asks to delete a feature.
+- Entry points (directed): skill: `/feature delete` (primary), `/feature remove` (alias).
+- Inputs (induced from G5): the feature; the project's other specs and implementation.
+- Success (induced from G5): a complete change in which the feature's spec, implementation, and tests are gone, and
+  no other spec or implementation refers to them.
+- Extensions:
+  - UC5.1 (induced from G7): a settled statement of another feature depends on it. The conflict goes to the
+    Council.
+  - UC5.2 (assumed): an unsettled statement or an implementation of another feature depends on it. The agent
+    revises it, records that it did, and it is reconciled as in UC3.
+  - UC5.3 (assumed): the feature was not deprecated first. The deletion goes ahead (Q45).
+  - UC5.4 (assumed): part of its implementation is shared with another feature. Only the part no other feature
+    uses is removed.
+
+### UC6 — Save the work on a feature (A1)
+
+- Trigger (directed): the Council stops work on a feature before the change is complete, to continue it later in
+  another session, harness, or machine.
+- Entry points (approved): skill: `/feature save` (primary).
+- Inputs (assumed): the session's work on the feature; its statements and their states; its open questions; the
+  feature's item in the project tracker, if any.
+- Success (directed): a later session can continue the work from its next step without asking the Council again what
+  it settled. The Council is also offered an update of the feature's tracker item and a commit of the work.
+- Extensions:
+  - UC6.1 (assumed): the work holds uncommitted changes. The Council is offered a commit of each coherent unit; what
+    it declines is recorded as not committed.
+  - UC6.2 (assumed): the feature has no tracker item. No tracker update is offered.
+  - UC6.3 (assumed): the work on this feature was saved before. The saved state is replaced, not duplicated.
+  - UC6.4 (assumed): the Council declines both offers. The work is saved anyway.
+
+### UC7 — Resume the work on a feature (A1)
+
+- Trigger (directed): the Council picks up work on a feature that was saved.
+- Entry points (directed): skill: `/feature resume` (primary).
+- Inputs (assumed): the saved work; the repository as it now stands.
+- Success (induced from UC6): the work continues from its next step, every settled statement stays settled, and the
+  Council is not asked again what it answered.
+- Extensions:
+  - UC7.1 (assumed): the repository changed since the save. Statements the changes affect are reconciled as in UC3
+    before the work continues; if the changes already completed it, the Council is told.
+  - UC7.2 (assumed): work on several features is saved. The Council is asked which to resume.
+  - UC7.3 (assumed): the work's branch is checked out in another checkout. The Council is told where, and nothing
+    changes here.
+  - UC7.4 (assumed): no work is saved. The Council is told, and nothing changes.
+
 Statements settled for the middle, to place during build-along:
 
 - (directed) A change runs two ways in parallel: down from intent through use cases and criteria, and through the
@@ -102,8 +205,17 @@ Statements settled for the middle, to place during build-along:
 - (directed) Each gate is judged by an agent that did not write what it judges.
 - (directed) A part of the workflow gives the same outcome whether it runs inside the workflow or on its own skill.
 
+## Open questions
+
+- Q44: does one `/feature update` serve both ends, finding which end changed by comparing a fresh induction with
+  the stored one (recommended), or does editing the implementation get its own entry?
+- Q45: may a feature be deleted without being deprecated first? Recommended: yes; deprecation is for features with
+  users who need time to move.
+
 ## References
 
 - [spec](../spec/README.md): the skill this workflow uses for the statements, and an entry point of its own.
 - [implement](../implement/README.md): the skill this workflow uses for the implementation, and an entry point of
   its own.
+- `repobuddy:checkpoint`: what UC6 and UC7 save and resume the work through (directed); they add the tracker
+  update and the commit on top.

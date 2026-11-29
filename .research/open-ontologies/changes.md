@@ -1,0 +1,13 @@
+# Changes
+
+## 2026-11-29
+- What changed: initial draft.
+- Why: the user asked for deep research on open-ontologies for sdd2.
+- Conclusion changed materially: n/a (first version).
+- Trigger: E01–E11.
+
+## 2026-11-29 (follow-up)
+- What changed: added the Q1 and Q2 deeper findings: R-draft for F1 with options O1 and O2, and the Q2 tooling shape. F3 is reframed as a gate attribute outside strain kind.
+- Why: the user leaned toward a verdict rule (Q1) and tooling (Q2) and asked to dig deeper.
+- Conclusion changed materially: yes. F1 is now recommended as a tooling-enforced rule, and F3 is constrained by strain-kind-discriminator.
+- Trigger: E12–E15.

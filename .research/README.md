@@ -14,6 +14,7 @@
 | [impl-judge-independence](impl-judge-independence/conclusion.md) | How independent of the producer's own verification must an impl-judge's check of the frozen contract be? |
 | [next-command-lines](next-command-lines/conclusion.md) | Do rendered `next[N]{run,why}` command lines reduce wrong calls? |
 | [next-spec-architecture](next-spec-architecture/conclusion.md) | Should SDD's spec architecture colocate the node spec with its subject, or externalize the corpus out of the repository? |
+| [open-ontologies](open-ontologies/conclusion.md) | Which ideas, terms, and approaches in fabio-rovai/open-ontologies could be useful to sdd2? |
 | [partial-skill-vocabulary](partial-skill-vocabulary/conclusion.md) | How does "governance" relate to neighboring terms such as policy, standard, and discipline, and where do the repo's governance skills sit? |
 | [pnpm-skill-names](pnpm-skill-names/conclusion.md) | Does a name-resolution hint make an agent find a pnpm-linked skill from `/<pkg>:<skill>`? |
 | [prepare-skill-design](prepare-skill-design/conclusion.md) | How should a prepare mechanism sync a universal plugin from one vendor's marketplace to other vendors without package.json or npm in the user project? |

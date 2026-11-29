@@ -10,7 +10,7 @@
 		"typecheck": "astro check"
 	},
 	"dependencies": {
-		"@astrojs/starlight": "0.43.1",
+		"@astrojs/starlight": "0.43.2",
 		"astro": "7.4.13",
 		"mermaid": "^11.17.2"
 	},

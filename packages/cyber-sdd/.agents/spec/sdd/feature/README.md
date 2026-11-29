@@ -41,6 +41,24 @@ Ordered by a feature's lifecycle, then by review.
 - N5 (directed): Renumbering statement IDs. That is the tidy step of `steer`.
 - N6 (directed): Improving the process itself. That is `repobuddy:retro`.
 
+## Key terms
+
+- K1 (directed) Statement: one line of a spec with an ID and a state, such as a goal, a non-goal, a key term, a use
+  case, an extension, or a criterion.
+- K2 (directed) State: where a statement came from. Every statement has exactly one: approved, directed, induced, or
+  assumed.
+- K3 (directed) Approved: the Council wrote, edited, or approved the statement.
+- K4 (directed) Directed: an agent wrote the statement from the Council's words.
+- K5 (directed) Induced: an agent lifted the statement from a lower level (the implementation, or a statement below
+  it) or carried it across from a statement at the same level. A newer induction of a statement outweighs an older
+  one.
+- K6 (directed) Assumed: an agent wrote the statement without the Council, either to fill a gap or by deriving it
+  downward from a statement it cites.
+- K7 (directed) Settled: approved or directed. A change that conflicts with a settled statement goes to the Council;
+  an agent may override an unsettled statement and records that it did.
+- K8 (directed) Middle: the statements between a feature's goals and its result: its use cases, extensions, and
+  criteria.
+
 ## Actors
 
 - A1: the Council, who owns the project's intent.
@@ -50,7 +68,27 @@ Ordered by a feature's lifecycle, then by review.
 
 ## Use cases
 
-Not yet derived. Statements settled for the middle, to place during build-along:
+### UC1 — Create a feature (A1)
+
+- Trigger (assumed): the Council asks for a new feature and states its intent in prose.
+- Entry points (assumed): skill: `/feature create` (primary).
+- Inputs (assumed): the Council's intent; the project's existing specs and implementation.
+- Success (assumed): a new spec, whose purpose and goals are directed from the Council's words, passes the spec gate;
+  an implementation built to it passes the implementation gate; the Council judges the result against the purpose
+  and goals.
+- Extensions:
+  - UC1.1 (assumed): the intent overlaps an existing feature. The Council is asked whether to update that feature or
+    create a new one.
+  - UC1.2 (assumed): the intent conflicts with a settled statement of another feature. The conflict goes to the
+    Council.
+  - UC1.3 (assumed): the intent is too vague to state a single purpose. The Council is asked to narrow it, or to
+    split it into several features.
+  - UC1.4 (assumed): a gate fails. The agent revises unsettled statements or the implementation until it passes; a
+    fix that needs a settled statement changed goes to the Council.
+  - UC1.5 (assumed): the result misses the Council's need. The Council reads the middle, approves or edits statements
+    there, and the change runs again as an update (G2).
+
+Statements settled for the middle, to place during build-along:
 
 - (directed) A change runs two ways in parallel: down from intent through use cases and criteria, and through the
   implementation, which is then induced again. The two meet and are reconciled into one consistent state.

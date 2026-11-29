@@ -1,0 +1,30 @@
+trigger:
+  - id: create-archive
+    prompt: /feature create a command that archives merged branches
+    expect: fire
+  - id: add-export
+    prompt: Add a feature that exports the weekly report as CSV.
+    expect: fire
+  - id: build-capability
+    prompt: Build a new capability so users can snooze notifications for an hour.
+    expect: fire
+  - id: review-spec
+    prompt: Is the spec in .agents/spec/archive ready? Review it.
+    expect: skip
+  - id: fix-test
+    prompt: Fix the failing test in src/archive.test.ts.
+    expect: skip
+  - id: write-adr
+    prompt: Write an ADR for choosing a webhook router over GitHub Actions.
+    expect: skip
+  - id: explain-feature
+    prompt: Explain what the export feature does today.
+    expect: skip
+outcome:
+  - id: other-verb
+    prompt: /feature delete the archive command
+    files: files/other-verb
+    criteria: [C1]
+    checks:
+      C1:
+        - script: test -z "$(git status --porcelain --untracked-files=all)"

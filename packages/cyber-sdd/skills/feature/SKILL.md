@@ -3,7 +3,7 @@ name: feature
 description: "Creates a new feature from the Council's intent and delivers its spec and implementation together. Create, add, or build a feature, capability, or command, as in \"/feature create an archive command\" or \"add a feature that exports reports\", even when no spec is mentioned. Asks the Council only about conflicts with what it settled, and hands back the purpose, goals, and result to judge."
 argument-hint: "create <what the feature is for>"
 metadata:
-  references: "sdd2.explore-method"
+  references: "sdd2.explore-method sdd2.oracle sdd2.architect"
 ---
 
 # Feature
@@ -44,15 +44,23 @@ the statement in the handoff as overridden.
 
 Every command runs these steps, in order. The command's file says what each step does for it.
 
-1. **Explore.** Load `sdd2.explore-method` with the `reference` skill of `cyber-agentkit`; when that cannot run, read
-   [sdd2.explore-method.default.md](references/sdd2.explore-method.default.md). Follow it to write the spec and the
-   implementation.
-2. **Spec gate.** Spawn a subagent with no context from this session. Have it review the spec with the `spec`
-   skill's Review, read-only, and return pass or fail with each failing line. On fail, fix what the leash allows and
-   run the gate again; take the rest to the Council.
-3. **Implementation gate.** Run the project's verify or test script. Spawn a second fresh subagent to decide each
-   criterion of the spec against the implementation and the test results. It passes when the script passes and no
-   criterion fails. On fail, fix and run it again, as for the spec gate.
+Load these with the `reference` skill of `cyber-agentkit` before Explore. When that cannot run, read each bundled
+default in `references/` instead:
+
+- `sdd2.explore-method`: how Explore writes the spec and the implementation
+  ([default](references/sdd2.explore-method.default.md)).
+- `sdd2.oracle`: the Oracle's instructions, on what the product is for ([default](references/sdd2.oracle.default.md)).
+- `sdd2.architect`: the Architect's instructions, on the architecture
+  ([default](references/sdd2.architect.default.md)).
+
+1. **Explore.** Follow the explore method to write the spec and the implementation, applying the Oracle's and the
+   Architect's instructions as you write.
+2. **Spec gate.** Spawn a subagent with no context from this session. Give it the Oracle's and the Architect's
+   instructions, and have it review the spec with the `spec` skill's Review, read-only. It returns pass or fail with
+   each failing line. On fail, fix what the leash allows and run the gate again; take the rest to the Council.
+3. **Implementation gate.** Run the project's verify or test script. Spawn a second fresh subagent, with the same
+   instructions, to decide each criterion of the spec against the implementation and the test results. It passes when
+   the script passes and no criterion or instruction fails. On fail, fix and run it again, as for the spec gate.
 4. **Induce.** Read the finished implementation back into statements, and compare them with the spec. Where they
    differ, the settled statement wins and the implementation is fixed; an unsettled one gives way to the induced
    one, which you write with the state induced.

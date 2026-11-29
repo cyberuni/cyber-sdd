@@ -1,19 +1,19 @@
 ---
-description: How the feature workflow's explore step writes a spec and its implementation; the default is build-along.
+description: How the feature workflow's explore step writes a spec and its implementation; the default is build-along, in two cases only.
 tags: [sdd2, feature, explore]
 ---
 
 # Explore method: build-along
 
-Write the spec and the implementation together. The implementation is not a throwaway spike: keep it unless the spec
-changes direction.
+Write the spec first. Build while writing it in two cases only:
 
-1. Start from the spec's purpose and goals. Derive one use case per goal, with its extensions, each statement
-   assumed.
-2. Build the smallest part of the implementation that a use case needs, with its tests. Write the criteria that the
-   part's tests check, each bound to its use case.
-3. When building shows a statement is wrong or missing, revise the spec as the statements rules of the feature skill
-   say: an unsettled statement you may change; a settled one goes to the Council.
-4. Repeat until every goal has a use case, every use case has criteria, and every criterion has a test, or an eval
-   for agent instructions.
-5. For a change that touches prose only, skip the build and write the spec alone.
+1. **Something is unknown that building would show,** such as whether a platform allows it, or a design choice that
+   reading cannot settle. Build the smallest part that answers it, and write what it showed into the spec. Keep the
+   part when it fits the spec; it is not a throwaway spike.
+2. **The spec is close to ready:** each goal has its use cases and criteria, and no open question changes what to
+   build. Build to the spec, with the tests its criteria name, or an eval for agent instructions.
+
+In either case, when building shows a statement is wrong or missing, revise the spec as the statements rules of the
+feature skill say: an unsettled statement you may change; a settled one goes to the Council.
+
+When neither case holds, write the spec alone. For a change that touches prose only, never build.

@@ -56,6 +56,9 @@ Ordered by a feature's lifecycle, then by review.
   an agent may override an unsettled statement and records that it did.
 - K8 (directed) Middle: the statements between a feature's goals and its result: its use cases, extensions, and
   criteria.
+- K9 (directed) Complete change: committed work in which the spec passes the spec gate, the implementation passes the
+  implementation gate, and every statement induced from the work is reconciled with the spec. Publishing it for
+  review, such as opening a pull request, is outside this workflow.
 
 ## Actors
 
@@ -69,12 +72,10 @@ Ordered by a feature's lifecycle, then by review.
 ### UC1 — Create a feature (A1)
 
 - Trigger (induced from G1): the Council asks for a new feature and states its intent in prose.
-- Entry points (directed): skill: `/feature create` (primary); `/spec`, when the Council starts from the spec;
-  `/implement`, when the Council starts from the implementation.
+- Entry points (directed): skill: `/feature create` (primary).
 - Inputs (induced from G1): the Council's intent; the project's existing specs and implementation.
-- Success (induced from G1, G6): a new spec, whose purpose and goals are directed from the Council's words, passes the spec gate;
-  an implementation built to it passes the implementation gate; the Council judges the result against the purpose
-  and goals.
+- Success (induced from G1, G6): the feature is complete: a complete change holds its spec and its implementation,
+  and the Council has the purpose, the goals, and the result to judge.
 - Extensions:
   - UC1.1 (assumed): the intent overlaps an existing feature. The Council is asked whether to update that feature or
     create a new one.
@@ -84,9 +85,6 @@ Ordered by a feature's lifecycle, then by review.
     split it into several features.
   - UC1.4 (induced from G7): a gate fails. The agent revises unsettled statements or the implementation until it passes; a
     fix that needs a settled statement changed goes to the Council.
-  - UC1.6 (directed): the Council started from the implementation, so the purpose and goals are induced from it.
-    They are shown to the Council for approval before the spec gate, and the Council's review of the result covers
-    them too.
   - UC1.5 (induced from G6): the result misses the Council's need. The Council reads the middle, approves or edits statements
     there, and the change runs again as an update (G2).
 
@@ -99,6 +97,9 @@ Statements settled for the middle, to place during build-along:
 - (directed) The spec gate passes when the spec is complete and consistent, within itself and then against other
   specs. The implementation gate passes when the tests pass and the design criteria are met. Each half owns its gate.
 - (directed) A command hands off to the other half only when it changes behavior (P7, proposed).
+- (directed) A purpose or goal induced from an implementation goes to the Council for approval before the spec gate.
+- (directed) Each gate is judged by an agent that did not write what it judges.
+- (directed) A part of the workflow gives the same outcome whether it runs inside the workflow or on its own skill.
 
 ## References
 

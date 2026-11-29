@@ -1,5 +1,5 @@
 # Init SDD
 
-A repository is ready to use SDD.
+A repository is ready to use SDD. (assumed)
 
-> Placeholder. Outcome state: `assumed`, from v1's `init` skill; it runs at a different time from the routed commands, so it is its own skill.
+> Placeholder, from v1's `init` skill. It runs at a different time from the workflow skills, so it is its own skill.

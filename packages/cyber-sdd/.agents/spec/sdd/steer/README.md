@@ -1,5 +1,6 @@
 # Steer
 
-The Council decides which capabilities the product has.
+The Council decides which features the product has. (assumed)
 
-> Placeholder. Outcome state: `assumed`, from v1's campaign loop; tidy is a sub-step (no alias).
+> Placeholder, from v1's campaign loop. Tidy is a step inside it. A decision to drop a feature is carried out by
+> `feature delete`.

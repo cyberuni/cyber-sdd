@@ -1,5 +1,5 @@
 # Hone
 
-The project's architecture stays sound as it grows.
+The project's architecture stays sound as it grows. (assumed)
 
-> Placeholder. Outcome state: `assumed`, from v1's formation loop (alias: architect).
+> Placeholder, from v1's formation loop (alias: architect).

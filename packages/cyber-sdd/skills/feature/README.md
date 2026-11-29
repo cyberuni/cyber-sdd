@@ -11,7 +11,7 @@ judge without reading the middle. It does not write or judge a spec on its own; 
   the research topic
   [design-spec-criteria](https://github.com/cyberuni/cyber-sdd/tree/main/.research/design-spec-criteria), and the
   feature's design spec in
-  [packages/cyber-sdd/.agents/spec/sdd/feature](https://github.com/cyberuni/cyber-sdd/tree/main/packages/cyber-sdd/.agents/spec/sdd/feature).
+  [packages/cyber-sdd/.agents/spec/feature](https://github.com/cyberuni/cyber-sdd/tree/main/packages/cyber-sdd/.agents/spec/feature).
 - Prior art: the `sdd` plugin's `start-mission`, the first-generation conductor. It runs the same loop over a change
   request with a ledger and `.feature` suites; this skill ports the loop and the gates and drops both (ADR-0038).
   The `spec` skill of this plugin writes and judges a design spec; this skill uses it for the spec gate.

@@ -12,5 +12,5 @@ A project stays true to the Council's intent. (assumed)
 | [steer](steer/README.md) | `/steer` | the Oracle's: which features the product has |
 | [hone](hone/README.md) | `/hone` | the Architect's: the architecture |
 
-`init-sdd` runs at a different time and has its own spec, [init-sdd](../init-sdd/README.md). Its settings are
-changed through [config-sdd](../config-sdd/README.md).
+`init-sdd` runs at a different time and has its own spec, [init](init/README.md). Its settings are
+changed through [config](config/README.md).

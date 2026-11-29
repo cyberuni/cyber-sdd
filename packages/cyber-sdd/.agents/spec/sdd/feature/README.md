@@ -84,6 +84,9 @@ Ordered by a feature's lifecycle, then by review.
     split it into several features.
   - UC1.4 (induced from G7): a gate fails. The agent revises unsettled statements or the implementation until it passes; a
     fix that needs a settled statement changed goes to the Council.
+  - UC1.6 (directed): the Council started from the implementation, so the purpose and goals are induced from it.
+    They are shown to the Council for approval before the spec gate, and the Council's review of the result covers
+    them too.
   - UC1.5 (induced from G6): the result misses the Council's need. The Council reads the middle, approves or edits statements
     there, and the change runs again as an update (G2).
 

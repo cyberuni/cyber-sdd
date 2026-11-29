@@ -3,7 +3,7 @@ name: feature
 description: "Creates a new feature from the Council's intent and delivers its spec and implementation together. Create, add, or build a feature, capability, or command, as in \"/feature create an archive command\" or \"add a feature that exports reports\", even when no spec is mentioned. Asks the Council only about conflicts with what it settled, and hands back the purpose, goals, and result to judge."
 argument-hint: "create <what the feature is for>"
 metadata:
-  references: "sdd2.explore-method sdd2.oracle sdd2.architect"
+  references: "sdd2.explore-method sdd2.oracle sdd2.architect sdd2.delegation"
 ---
 
 # Feature
@@ -52,6 +52,13 @@ default in `references/` instead:
 - `sdd2.oracle`: the Oracle's instructions, on what the product is for ([default](references/sdd2.oracle.default.md)).
 - `sdd2.architect`: the Architect's instructions, on the architecture
   ([default](references/sdd2.architect.default.md)).
+- `sdd2.delegation`: which steps run on a subagent, and on which model
+  ([default](references/sdd2.delegation.default.md)).
+
+Delegate as `sdd2.delegation` says. This session keeps the Council: it asks the questions, records the Council's
+answers, and alone writes approved or directed statements. Give each subagent the settled statements it needs, with
+their states, and the Oracle's and the Architect's instructions. A subagent writes only induced or assumed
+statements, and returns a conflict with a settled statement instead of resolving it.
 
 1. **Explore.** Follow the explore method to write the spec and the implementation, applying the Oracle's and the
    Architect's instructions as you write.

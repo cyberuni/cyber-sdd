@@ -1,0 +1,10 @@
+trigger:
+  - id: by-name
+    prompt: "/implement"
+    expect: fire
+  - id: change-feature
+    prompt: Change how the archive feature behaves and update its spec.
+    expect: skip
+  - id: write-spec
+    prompt: Write a spec for the archive command.
+    expect: skip

@@ -11,6 +11,7 @@ A project stays true to the Council's intent. (assumed)
 | [implement](implement/README.md) | `/implement` | the implementation, used by feature and run on its own |
 | [steer](steer/README.md) | `/steer` | the Oracle's: which features the product has |
 | [hone](hone/README.md) | `/hone` | the Architect's: the architecture |
+| [init](init/README.md) | `/init-sdd` | sets a repository up for SDD, at a different time from the loops |
+| [config](config/README.md) | `/config-sdd` | changes the plugin's settings, across every skill |
 
-`init-sdd` runs at a different time and has its own spec, [init](init/README.md). Its settings are
-changed through [config](config/README.md).
+How each skill is named is recorded in the skills' functional spec, `skills/skills.spec.md`.

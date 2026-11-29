@@ -114,7 +114,8 @@ Ordered by a feature's lifecycle, then by review.
 ### UC3 — Update a feature by editing its implementation (A1)
 
 - Trigger (induced from G3): the Council has edited the feature's implementation and asks for the spec to follow.
-- Entry points (assumed): skill: `/feature update` (primary), the same entry as UC2 (Q44).
+- Entry points (approved): skill: `/feature update` (primary), the same entry as UC2. Which end changed is found by
+  comparing a fresh induction with the stored one.
 - Inputs (induced from G3): the edited implementation; the statements last induced from it; the feature's spec.
 - Success (induced from G3, G6, G8): a complete change holds the edit. Each statement newly induced from the edit is
   reconciled with the spec, and the Council has the statements that changed and the result to judge.
@@ -157,7 +158,7 @@ Ordered by a feature's lifecycle, then by review.
     Council.
   - UC5.2 (assumed): an unsettled statement or an implementation of another feature depends on it. The agent
     revises it, records that it did, and it is reconciled as in UC3.
-  - UC5.3 (assumed): the feature was not deprecated first. The deletion goes ahead (Q45).
+  - UC5.3 (approved): the feature was not deprecated first. The Council is warned, and the deletion goes ahead.
   - UC5.4 (assumed): part of its implementation is shared with another feature. Only the part no other feature
     uses is removed.
 
@@ -200,17 +201,14 @@ Statements settled for the middle, to place during build-along:
   rest of the project.
 - (directed) The spec gate passes when the spec is complete and consistent, within itself and then against other
   specs. The implementation gate passes when the tests pass and the design criteria are met. Each half owns its gate.
-- (directed) A command hands off to the other half only when it changes behavior (P7, proposed).
+- (assumed) A command hands off to the other half only when it changes behavior (P7, open).
 - (directed) A purpose or goal induced from an implementation goes to the Council for approval before the spec gate.
 - (directed) Each gate is judged by an agent that did not write what it judges.
 - (directed) A part of the workflow gives the same outcome whether it runs inside the workflow or on its own skill.
 
 ## Open questions
 
-- Q44: does one `/feature update` serve both ends, finding which end changed by comparing a fresh induction with
-  the stored one (recommended), or does editing the implementation get its own entry?
-- Q45: may a feature be deleted without being deprecated first? Recommended: yes; deprecation is for features with
-  users who need time to move.
+- P7: when does a command of one half hand off to the other? Open; see the parked statement above.
 
 ## References
 

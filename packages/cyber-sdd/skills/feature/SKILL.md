@@ -32,9 +32,9 @@ A statement has exactly one state:
 
 - **approved**: the Council wrote, edited, or approved it.
 - **directed**: you wrote it from the Council's words.
-- **induced**: you inferred it from the implementation, or from another statement at a lower or the same level. A
-  newer induction of a statement replaces an older one.
-- **assumed**: you wrote it without the Council, to fill a gap or by deriving it downward from a statement it cites.
+- **induced**: you inferred it from the implementation or from another statement, at any level. Name the source:
+  `(induced from G1)`. A newer induction of a statement replaces an older one.
+- **assumed**: you filled a gap, with no statement or implementation behind it.
 
 Approved and directed statements are **settled**. When a change conflicts with a settled statement, ask the Council,
 and record its answer as approved. When it conflicts with an induced or assumed statement, decide yourself, and list

@@ -1,0 +1,20 @@
+trigger:
+  - id: add-architect
+    prompt: "/config-sdd add our layering rule for the Architect: UI never imports
+      the data layer"
+    expect: fire
+  - id: show-settings
+    prompt: Show me the current SDD settings for this repo.
+    expect: fire
+  - id: change-explore
+    prompt: "Change how SDD explore works here: never build before the spec is ready."
+    expect: fire
+  - id: init-sdd
+    prompt: Set up SDD in this repository for the first time.
+    expect: skip
+  - id: biome-config
+    prompt: Change the biome config to allow tabs.
+    expect: skip
+  - id: write-spec
+    prompt: Write a spec for the archive command.
+    expect: skip

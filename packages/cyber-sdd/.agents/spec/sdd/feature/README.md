@@ -40,6 +40,7 @@ Ordered by a feature's lifecycle, then by review.
 - N3 (directed): Improving the architecture beyond what a change needs. That is `hone`.
 - N5 (directed): Renumbering statement IDs. That is the tidy step of `steer`.
 - N6 (directed): Improving the process itself. That is `repobuddy:retro`.
+- N7 (directed): Publishing a change for review, such as opening a pull request. That is outside SDD.
 
 ## Key terms
 

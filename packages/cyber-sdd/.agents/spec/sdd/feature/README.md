@@ -60,9 +60,8 @@ Not yet derived. Statements settled for the middle, to place during build-along:
   specs. The implementation gate passes when the tests pass and the design criteria are met. Each half owns its gate.
 - (directed) A command hands off to the other half only when it changes behavior (P7, proposed).
 
-## Children
+## References
 
-| Child | Its half of the workflow |
-| --- | --- |
-| [spec](spec/README.md) | the statements: writing, editing, splitting, deriving tests, the spec gate |
-| [implement](implement/README.md) | the implementation: building, editing, inducing, the implementation gate |
+- [spec](../spec/README.md): the skill this workflow uses for the statements, and an entry point of its own.
+- [implement](../implement/README.md): the skill this workflow uses for the implementation, and an entry point of
+  its own.

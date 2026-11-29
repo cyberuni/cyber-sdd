@@ -6,7 +6,9 @@ A project stays true to the Council's intent. (assumed)
 
 | Child | Skill | Loop |
 | --- | --- | --- |
-| [feature](feature/README.md) | `/feature`, `/spec`, `/implement` | the Council's change to a feature |
+| [feature](feature/README.md) | `/feature` | the overall workflow: the Council's change to a feature |
+| [spec](spec/README.md) | `/spec` | the statements, used by feature and run on its own |
+| [implement](implement/README.md) | `/implement` | the implementation, used by feature and run on its own |
 | [steer](steer/README.md) | `/steer` | the Oracle's: which features the product has |
 | [hone](hone/README.md) | `/hone` | the Architect's: the architecture |
 

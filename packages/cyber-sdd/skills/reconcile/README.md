@@ -2,7 +2,7 @@
 
 Brings a change to one consistent state: the Council's words placed as statements, the statements and the
 implementation agreeing, and each conflict repaired or sent to the Council. `feature`, `spec`, and `implement` load
-it by name; it is not reached by a user request. It is a placeholder: its procedure is specified and not yet built.
+it by name; it is not reached by a user request.
 
 ## Research
 

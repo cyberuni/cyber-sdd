@@ -30,13 +30,13 @@ capability it serves. (directed)
 
 | Design spec folder | Skill | State |
 | --- | --- | --- |
-| `feature/` | `feature` | built: create |
+| `feature/` | `feature` | built: create; loads `reconcile` |
 | `spec/` | `spec` | built |
 | `implement/` | `implement` | placeholder |
 | `steer/` | `steer` | placeholder |
 | `hone/` | `hone` | placeholder |
 | `init/` | `init-sdd` | placeholder |
 | `config/` | `config-sdd` | built |
-| (shared component) | `reconcile` | placeholder |
+| (shared component) | `reconcile` | built |
 
 The spec root's own README is the parent of the family and has no skill: there is no router. (directed)

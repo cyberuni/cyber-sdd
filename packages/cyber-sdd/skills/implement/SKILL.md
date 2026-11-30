@@ -3,15 +3,15 @@ name: implement
 description: "Writes a feature's code to meet its criteria and runs the tests that decide them. Induces spec statements from changed code. Use when asked to implement a feature or criterion, to start a feature from existing code, to backfill statements from code, or to triage and fix a failing check through the spec, as in \"/implement the archive command\"."
 argument-hint: "[write|reconcile|gate] [feature or criteria]"
 metadata:
-  references: "sdd2.skill-method"
+  references: "sdd2.skill-method sdd2.architect"
 ---
 
 # Implement
 
 The controller of a feature's implementation set: its code and tests. It is called by `feature` through Write,
 Reconcile, and the gate, and also runs on its own. A call carries intent and references to criteria (IDs and the spec
-file), never the criteria's text; read the criteria from the spec. It never writes a statement: `spec` is the only
-writer, so statements go back to the caller for `spec`.
+file), never the criteria's text; read the criteria from the spec. It decides how the code is split (Write) and updates the
+functional specs for it; every other statement, such as one induced from code, goes back to the caller for `spec`.
 
 ## Route
 
@@ -33,11 +33,20 @@ feature also uses, and each place in other features' code, tests, or documents t
 ## Write
 
 1. Read each referenced criterion in the spec, and the spec's Non-goals.
-2. Change the code and tests so each criterion is met. Change nothing the criteria do not reach. When the code is an
+2. Plan the split (R163), as the Architect. Load `sdd2.architect` with the `reference` skill of `cyber-agentkit`; the
+   `feature` skill bundles its default, and when it cannot be loaded, plan from the project's architecture concerns
+   alone. From the design criteria and those concerns, decide which pieces of the implementation change or are added,
+   each with its own functional spec. A design outcome that needs a black-box test becomes an ordinary test or eval
+   of a functional criterion (R166).
+3. For each piece, update its functional spec first (R164): its intent, derived from the design criteria, then its
+   criteria. Only then go to step 4.
+4. Change the code and tests so each criterion is met. Change nothing the criteria do not reach. When the code is an
    agent skill (a `SKILL.md` and its folder), build or change it by `sdd2.skill-method`: load it with the `reference`
    skill of `cyber-agentkit`, or, when that cannot run, read its
    [default](references/sdd2.skill-method.default.md).
-3. Return what changed: each file and symbol, and the criteria each serves.
+5. Return what changed: each file and symbol, and the criteria each serves, and the split as mapping rows (R165): each
+   design criterion with the functional specs and criterion IDs that deliver it. The rows are proposed, so they stay
+   `assumed` until settled.
 
 ### Write with a deletion
 
@@ -84,7 +93,7 @@ Only the test runner decides whether a criterion is met; no subagent judges one.
 
 ## Done when
 
-- **C1.** No statement was written to a spec file; induced statements were returned to the caller.
+- **C1.** No statement induced from code was written to a spec file; induced statements were returned to the caller.
 - **C2.** Each induced statement names a file and a symbol, and each induced purpose or goal is marked for the
   Council.
 - **C3.** No subagent judged a criterion, and the gate's verdict rows carry the commit the check ran at, and no failure without a reproducing run, where one is
@@ -95,3 +104,9 @@ Only the test runner decides whether a criterion is met; no subagent judges one.
   uses, and each reference to the feature in other features' code, tests, or documents, and nothing changed.
 - **C6.** On Write with a deletion, the feature's code and tests no other feature uses are gone, each part another
   feature uses remains, and the changes to other features' code and tests were returned.
+- **C7.** On Write with design criteria, the split was planned before any code changed, and each piece's functional
+  spec was updated, intent then criteria, before its code and tests.
+- **C8.** The Write return carried one mapping row per referenced design criterion, naming the functional specs and
+  criterion IDs that deliver it, marked `assumed`.
+- **C9.** No design criterion got a check of its own: a design outcome needing a black-box test was written as a test
+  or eval of a functional criterion.

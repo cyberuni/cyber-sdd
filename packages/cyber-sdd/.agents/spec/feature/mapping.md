@@ -4,10 +4,10 @@ The link between the design criteria of [feature](README.md) and the functional 
 belongs to neither spec; the workflow (`feature`) keeps it, and the spec controller's roll-up reads it (parent R112,
 R113). Design and functional criteria relate n-to-n, because code organization follows the architecture.
 
-One row per design criterion: the functional specs and criterion IDs mapped to it. A design criterion with no row is
-untraced (listed below) and its verdict is unevaluated until it has a row and an acceptance check (R112, R114). The
-acceptance checks of the design criteria (R114) are the eval cases in
-the `evals.yaml` of each verb folder under [evals](../../../skills/feature/evals/) (and the root `evals.yaml` for the Oracle and Architect cases), found by criterion ID; their case IDs start with `accept-`.
+One row per design criterion: the functional specs and criterion IDs mapped to it. `implement` proposes the rows in its
+Write result (parent R113, P33) and the workflow records them here. A design criterion with no row is untraced (listed
+below) and its verdict is unevaluated until it has a row (R112). There is no separate acceptance check of a design
+criterion (O72).
 
 Every row is assumed (R118): a proposal, not settled. The first four rows come from the "serves" trace an earlier pass
 added to unsettled functional criteria, moved here from those criteria; the rest are proposed from each functional

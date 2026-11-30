@@ -68,3 +68,16 @@ is this skill's evals.
   controller removes the feature's code and tests that no other feature uses, and keeps each part another feature
   uses. It updates the code and tests of other features that referred to what it removed, and returns those changes
   so the workflow reconciles them as a change to the code.
+- R163 (directed, the Council 2026-11-30, P33; serves R113): On Write with design criteria, the implementation
+  controller decides how the code is split. Its Architect plans the structure first: from the design criteria the
+  workflow sends and the project's architecture concerns, it decides which pieces of the implementation change or are
+  added, each with its own functional spec.
+- R164 (directed, the Council 2026-11-30, P33; serves R163): For each piece, the implementation controller updates the
+  functional spec first, its intent derived from the design criteria and then its criteria, and only then
+  changes the code and tests.
+- R165 (directed, the Council 2026-11-30, P33; serves R113, R119): The implementation controller returns the split in
+  its Write result as mapping rows: each design criterion with the functional specs and criterion IDs that deliver it.
+  The rows are proposed, so they stay assumed (R118) until settled.
+- R166 (directed, the Council 2026-11-30, O72; serves R112): When a design outcome needs a black-box test, the
+  implementation controller writes it as an ordinary test or eval of a functional criterion, not as a check of the
+  design criterion.

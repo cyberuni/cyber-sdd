@@ -11,5 +11,8 @@ them.
 - A spec splits by capability, never by layer or delivery.
 - The implementation follows the structure the project already has; a new module, package, or dependency is named in
   the handoff with the reason.
+- At the implementation rung, plan the split before any code (P33): from the design criteria and the project's
+  architecture concerns, decide which pieces of the implementation change or are added, each with its own functional
+  spec, and say which functional criteria deliver each design criterion.
 - The change does not restructure code it does not need to touch. A structural problem it finds outside its reach is
   a question for the Council, not part of the change.

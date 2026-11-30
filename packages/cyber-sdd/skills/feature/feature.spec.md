@@ -57,13 +57,13 @@ is this skill's evals.
 - R109 (induced from R86, R79, R92; revised by an agent from the Council's decision P28, 2026-11-30): The verdicts the
   implementation controller returns go to the spec controller, which rolls them up into the design criteria mapped
   to them (R113).
-- R119 (directed, P28; serves R113): The workflow keeps the mapping from design criteria to functional criteria, in the
-  design spec folder's `mapping.md`, and routes by it: a change to a design criterion reaches the functional specs
-  mapped to it, and a change to a functional criterion reaches the design criteria it is mapped to. It adds a row
-  when a criterion is added; a row it proposes is assumed (R118).
-- R120 (assumed; serves R114): The workflow sends each design criterion's reference to `implement`'s Write for its
-  acceptance check, and carries the check's verdict up to `spec` beside the roll-up, so that the gate of the design
-  rung is decided as R112 says.
+- R119 (directed, P28 and P33; serves R113): The workflow records the mapping from design criteria to functional
+  criteria in the design spec folder's `mapping.md`, from the rows `implement` returns in its Write result (directed,
+  P33), and routes by it: a change to a design criterion reaches the functional specs mapped to it, and a change to a
+  functional criterion reaches the design criteria it is mapped to. It decides no split itself. A row `implement`
+  proposes is assumed (R118), and a design criterion with no row is untraced.
+- R120 (retired, O72, 2026-11-30; was: the workflow sends each design criterion's reference to `implement` for an
+  acceptance check): Retired by the Council's decision O72. The ID is not reused.
 - R121 (directed, P27; serves R105, R116): After the verdicts are carried up, the workflow has the Oracle review every
   feature the change touched, across sets, and routes each finding back as reconcile work, or to the Council when a
   settled statement is involved. The Oracle writes no verdict.

@@ -37,22 +37,21 @@ each state means, and who may change it; this workflow writes no statement itsel
 
 - `spec` controls the spec set: it places statements, reconciles them, and rolls up each design criterion's verdict
   from the verdicts below it.
-- `implement` controls the implementation set: it writes code, induces statements from changed code, keeps the code's
-  interfaces consistent, and runs the tests and evals that decide each functional criterion.
+- `implement` controls the implementation set: it decides how the code is split, updates the functional specs, writes
+  code, induces statements from changed code, keeps the code's interfaces consistent, and runs the tests and evals
+  that decide each functional criterion.
 - The Oracle sits at the workflow, not on a rung: it reviews every feature the change touched, across sets, and never
   writes a verdict. The Architect stays per rung: it checks the structure within one set.
 
-The workflow keeps the mapping from each design criterion to the functional criteria that deliver it, in the design
+The workflow records the mapping from each design criterion to the functional criteria that deliver it, in the design
 spec folder's `mapping.md`. The two kinds of criteria relate n-to-n, because code follows the architecture, so the
 mapping belongs to neither spec. One row per design criterion: the functional specs and criterion IDs mapped to it.
-A row you propose is `assumed`; a design criterion with no row is untraced.
+`implement` decides the split and proposes the rows; you record them and decide none. A row `implement` proposes is
+`assumed`; a design criterion with no row is untraced.
 
 Only the test runner decides whether a criterion is met. A functional criterion holds when its tests or evals pass. A
-design criterion has an acceptance check: a test or eval written from the criterion itself that exercises the
-feature's observable outcome black-box, independent of how the code is organized. It passes its gate when its
-acceptance check holds and its roll-up over the mapping holds; when they disagree it does not pass, and the
-disagreement goes to the Oracle as a finding. A criterion with no acceptance check, or no row in the mapping, is
-`unevaluated`. The workflow routes: controllers never send to each other.
+design criterion's verdict is decided by the roll-up over the mapping alone, with no separate check of its own; a
+criterion with no row in the mapping is `unevaluated`. The workflow routes: controllers never send to each other.
 
 The workflow talks to a controller through three calls. Within this session, a call is loading the controller's skill
 by name, or briefing a subagent, with the call's shape. A call carries intent and references to criteria (their IDs
@@ -61,7 +60,7 @@ and the spec file), never the criteria's text.
 | Call | The workflow sends | The controller returns |
 | --- | --- | --- |
 | Ask | an intent | what it implies for the controller's set, and whether the set already holds it |
-| Write | the intent and references to the criteria above | what it wrote |
+| Write | the intent and references to the criteria above | what it wrote, and for design criteria the mapping rows |
 | Reconcile | a change that landed | what it kept, changed, and added |
 
 ## The loop
@@ -88,7 +87,7 @@ returns a conflict with a settled statement instead of resolving it.
 
 1. **Explore.** Lift the Council's words: split them into parts, read how firm each part is, and note where the words
    are (a commit, an issue, or this session). Send the parts to `spec` through Ask and Write; `spec` places them and
-   writes the statements. Follow the explore method for the rest, applying the Architect's instructions. Then call `implement`'s Write with the intent and references to the criteria, so it writes the code.
+   writes the statements. Follow the explore method for the rest, applying the Architect's instructions. Then call `implement`'s Write with the intent and references to the criteria, so it plans the split and writes the code.
 2. **Reconcile both rungs.** Call Reconcile on each set as its change lands: on `spec` for changes to statements, and
    on `implement` for changes to code. Each controller keeps its rung consistent, and keeps its use cases and criteria
    serving its intent. For the spec, `spec` has a fresh subagent that did not write it review this, with the
@@ -100,24 +99,23 @@ returns a conflict with a settled statement instead of resolving it.
    - Statements `implement` induced go to `spec` for placement.
    - A change runs both ways in parallel, down from intent and up from the implementation, until the two agree. A
      change hands off to the other half unless it is conservative (K11).
-3. **Route the criteria down.** Update `mapping.md` for each criterion added or changed, then route by it: send the
-   references to the criteria `spec` returned as added or changed to `implement`'s Write, and a design change reaches
-   the functional specs mapped to it, as a functional change reaches the design criteria mapped to it. Send each
-   design criterion's reference to `implement`'s Write for its acceptance check. Follow a change of criteria through
-   yourself, down to the test runner; notify no other workflow.
+3. **Route the criteria down.** Send the references to the design criteria `spec` returned as added or changed to
+   `implement`'s Write. It plans the split, updates the functional specs, then the code and tests, and returns what it
+   wrote with mapping rows. Record those rows in `mapping.md`, and route by it: a design change reaches the functional
+   specs mapped to it, as a functional change reaches the design criteria mapped to it. Follow a change of criteria
+   through yourself, down to the test runner; notify no other workflow.
 4. **Run `implement`.** Call its gate: it runs the project's tests and evals over its functional criteria and returns
    each criterion's verdict. A failure already there at the change's base is reported apart and does not block. On a
    failure, fix what the leash allows through the controllers as the command's instructions say, reconcile the fix, and
    run again; take the rest to the Council.
-5. **Carry the verdicts up.** Send each verdict, and each acceptance check's, to `spec`, which rolls up each design
-   criterion over the mapping, reads its acceptance check, and records the result in the design spec folder's
-   `verdicts.md`. Judge no criterion yourself.
+5. **Carry the verdicts up.** Send each verdict to `spec`, which rolls up each design criterion over the mapping and
+   records the result in the design spec folder's `verdicts.md`. Judge no criterion yourself.
 6. **Review across features.** Have the Oracle review every feature the change touched, across sets, with the
    `sdd2.feature-oracle` instructions: a fresh subagent that did not write the work, or this session. The Oracle writes
    no verdict. Route each finding back as reconcile work through step 2, or to the Council when a settled statement is
    involved.
 7. **Hand off.** Commit the work as the repository's conventions say. Report to the Council: the purpose, the goals,
-   what the result does, the roll-up of each criterion's verdict (with the design criteria that have no mapping row or no acceptance check, listed as untraced), the Oracle's findings, each criterion placed from the Council's words with
+   what the result does, the roll-up of each criterion's verdict (with the design criteria that have no mapping row listed as untraced), the Oracle's findings, each criterion placed from the Council's words with
    its verdict, every statement overridden, every statement revised after a failed verdict, the unsettled statements the result rests on (tentative first), the
    features recorded as issues (see Fan-out), and the questions only it can answer.
    The report includes the verdicts, for the Council to use as it sees fit. Do not push unless the Council asked.

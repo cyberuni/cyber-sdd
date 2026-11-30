@@ -29,12 +29,11 @@ is this skill's evals.
 - R89 (directed: P26, confirmed by the Council, Q77, and reworded, P32, 2026-11-30; serves R86): On Reconcile, the
   spec controller lists, in its return to the workflow, references to each criterion it added or changed, for the
   workflow to send down to the implementation controller. It sends nothing down itself.
-- R79 (directed: P26, confirmed by the Council, Q77, 2026-11-30; revised by an agent from the Council's decision P28, 2026-11-30; serves
+- R79 (directed: P26, confirmed by the Council, Q77, 2026-11-30; revised by an agent from the Council's decisions P28 and O72, 2026-11-30; serves
   R65): Each controller reports whether its criteria hold from the verdicts that come back from below. The spec
-  controller rolls each design criterion up over the mapping (R113), from the functional criteria mapped to it, reads
-  the criterion's acceptance check (R114), and records both and the gate result in the spec folder's verdict record
-  (R82). Where the two disagree, the criterion does not pass, and it returns the disagreement to the workflow as a
-  finding for the Oracle (R115).
+  controller rolls each design criterion up over the mapping (R113), from the functional criteria mapped to it, and
+  records the roll-up and the gate result in the spec folder's verdict record (R82). The roll-up alone decides a design
+  criterion's verdict (directed, O72).
 - R95 (induced from K11, R66; the trace to R20 moved to the mapping, P28, 2026-11-30; revised by an agent with evidence: a design row is judged by the spec file's
   hash (R82, R58), so any edit makes it stale, cold review 2026-11-30, F22, F21): The spec controller decides whether a
   spec change is conservative: it is when every criterion keeps its ID and the same statement (R61). A conservative

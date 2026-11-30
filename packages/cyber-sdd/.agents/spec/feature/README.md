@@ -205,6 +205,9 @@ Statements settled for the middle, to place during build-along:
   same thing, even one that flips its verdict, and an edited key term retires no ID. An ID is retired only when the
   statement comes to say something unrelated, so that two changes made in parallel are never reconciled as one
   statement when they are about different things. An edit to a criterion's text rechecks the tests derived from it.
+- (approved) A statement stays the same one while it still serves the same use case and judges the same thing. When an
+  agent cannot tell whether its edit keeps a statement the same, it treats the edit as a conflict and asks the
+  Council.
 - (approved) The Council's words are read for how firm they are: firm words give a directed statement, hedged words a
   tentative one, and words with no lean, such as "not sure", give an open question, not a statement.
 - (directed) A change runs two ways in parallel: down from intent through use cases and criteria, and through the

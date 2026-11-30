@@ -14,7 +14,7 @@ judge without reading the middle. It does not write or judge a spec on its own; 
   [packages/cyber-sdd/.agents/spec/feature](https://github.com/cyberuni/cyber-sdd/tree/main/packages/cyber-sdd/.agents/spec/feature).
 - Prior art: the `sdd` plugin's `start-mission`, the first-generation conductor. It runs the same loop over a change
   request with a ledger and `.feature` suites; this skill ports the loop and the gates and drops both (ADR-0038).
-  The `spec` skill of this plugin writes and judges a design spec; this skill uses it for the spec gate.
+  The `spec` skill of this plugin writes and judges a design spec; this skill uses it to place and roll up statements.
 - Change to the Intent: it adds the statement states and the leash on settled statements, which neither prior skill
   has.
 

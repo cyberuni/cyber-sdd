@@ -1,6 +1,6 @@
 ---
 name: implement
-description: "Writes a feature's code to meet its criteria and judges them by the tests. Induces spec statements from changed code. Use when asked to implement a feature or criterion, to start a feature from existing code, to backfill statements from code, or to triage and fix a failing check through the spec, as in \"/implement the archive command\"."
+description: "Writes a feature's code to meet its criteria and runs the tests that decide them. Induces spec statements from changed code. Use when asked to implement a feature or criterion, to start a feature from existing code, to backfill statements from code, or to triage and fix a failing check through the spec, as in \"/implement the archive command\"."
 argument-hint: "[write|reconcile|gate] [feature or criteria]"
 ---
 
@@ -17,7 +17,7 @@ writer, so statements go back to the caller for `spec`.
 | --- | --- |
 | write the code that meets the referenced criteria | [Write](#write) |
 | code changed, or a feature starts from code | [Reconcile](#reconcile) |
-| judge whether the criteria are met | [Gate](#gate) |
+| run the tests and evals that decide the criteria | [Gate](#gate) |
 
 Run on its own, act as the workflow for the implementation set: Write, then Reconcile, then Gate, and hand the
 statements to `spec` instead of writing them.
@@ -35,32 +35,37 @@ statements to `spec` instead of writing them.
 2. Match each induced statement to the spec's statements: it is the same statement while it serves the same use case
    and judges the same thing. When you cannot tell, return it as a conflict for the Council.
 3. Mark each purpose or goal you induced for the Council's approval before the spec gate.
-4. Decide whether the change is conservative: it is when the induced statements agree with every settled statement.
+4. Keep the rung consistent: the code's interfaces stay consistent with the rest of the code, and the code that uses a
+   changed interface is updated to it. Return those updates with the change.
+5. Decide whether the change is conservative: it is when the induced statements agree with every settled statement.
    Otherwise it hands off to `spec`.
-5. Return, in order: what is for the Council (conflicts with settled statements, induced purposes and goals), the
+6. Return, in order: what is for the Council (conflicts with settled statements, induced purposes and goals), the
    induced statements with their sources, and whether the change is conservative.
 
 ## Gate
 
-The gate judges the implementation; an agent that did not write it judges it.
+Only the test runner decides whether a criterion is met; no subagent judges one.
 
-1. Run the project's verify or test script.
-2. Brief a subagent with no context from this session, with the Oracle's and the Architect's instructions when you
-   have them, to judge each criterion referenced from above as met or not, against the code and the test results.
-3. A failing eval-checked criterion, or a flaky test (its verdict changes on an unchanged state), counts only with a
+1. Run the project's verify or test script, and the evals, over each functional criterion referenced from above.
+2. A criterion holds when its tests or evals pass. A criterion with no test or eval is `unevaluated`. Return each
+   verdict to the caller.
+3. An eval whose verdict a model decides uses a judge model that did not write the work.
+4. A failing eval-checked criterion, or a flaky test (its verdict changes on an unchanged state), counts only with a
    reproducing run attached. A failing deterministic test is its own evidence.
-4. A criterion already failing at the change's base is reported apart from the change's own failures and does not
-   block the gate; mark it `known-failing` with its reason.
-5. Record one row per criterion in the spec folder's `verdicts.md`: the ID, the verdict (`holds`, `strained`,
+5. A failure already there is one that also fails at the change's base: run a deterministic test there, and reuse the
+   verdict recorded at the base for an eval. Where no base verdict exists, it was already there when the change touched
+   none of the criterion's inputs. Mark it `known-failing` with its reason, report it apart from the change's own
+   failures, and do not let it fail the gate.
+6. Record one row per criterion in the spec folder's `verdicts.md`: the ID, the verdict (`holds`, `strained`,
    `unevaluated`, or `declined`), the gate, what it judged (the change's `git patch-id --stable` against its base),
    the date, and the unsettled statements a `holds` rests on. A row whose record no longer matches the work reads as
    `unevaluated`.
-6. Pass only when the script passes and every referenced criterion holds.
+7. Pass only when the script passes and every referenced functional criterion holds.
 
 ## Done when
 
 - **C1.** No statement was written to a spec file; induced statements were returned to the caller.
 - **C2.** Each induced statement names a file and a symbol, and each induced purpose or goal is marked for the
   Council.
-- **C3.** The gate's verdict rows carry the change's patch-id, and no failure without a reproducing run, where one is
+- **C3.** No subagent judged a criterion, and the gate's verdict rows carry the change's patch-id, and no failure without a reproducing run, where one is
   required, counted.

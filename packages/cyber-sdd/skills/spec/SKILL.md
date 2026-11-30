@@ -25,7 +25,7 @@ after the build.
 | judge a spec, or decide whether it is ready | [Review](#review) |
 | derive tests from a spec | [Derive tests](#derive-tests) |
 | a criterion whose verdict flipped on an unchanged state | [Write](#write): split its graph path, placement test first |
-| another skill calls `spec` (Ask, Write, or Reconcile), or the request is to place, reconcile, or gate statements | [Controller](#controller) |
+| another skill calls `spec` (Ask, Write, or Reconcile), or the request is to place, reconcile, or roll up statements | [Controller](#controller) |
 
 A criterion whose verdict flips on an unchanged state is not a function under its judge. In practice this is an
 eval-checked criterion of a skill-instruction use case.
@@ -192,10 +192,10 @@ what is wrong and what would fix it.
 
 ## Controller
 
-When the workflow (`feature`) calls it, or a request is to place the Council's words, reconcile statements, or judge the
-spec gate, `spec` is the controller of the spec set: the only writer of statements. Load
+When the workflow (`feature`) calls it, or a request is to place the Council's words, reconcile statements, or roll
+up the verdicts, `spec` is the controller of the spec set: the only writer of statements. Load
 [`references/controller.md`](references/controller.md) and follow it. It holds the five states and who may change each,
-the calls Ask, Write, and Reconcile, and the gate with its verdict record. The modes above work as before.
+the calls Ask, Write, and Reconcile, the roll-up with its verdict record, and the fresh-subagent review under Reconcile. The modes above work as before.
 
 ## Derive tests
 

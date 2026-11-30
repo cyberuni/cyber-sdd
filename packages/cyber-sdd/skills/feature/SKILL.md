@@ -31,9 +31,14 @@ each state means, and who may change it; this workflow writes no statement itsel
 
 `feature` is the workflow. It owns the feature's spec set and implementation set, and it changes neither itself.
 
-- `spec` controls the spec set: it places statements, reconciles them, and judges the spec gate.
-- `implement` controls the implementation set: it writes code, induces statements from changed code, and judges the
-  implementation gate.
+- `spec` controls the spec set: it places statements, reconciles them, and rolls up each design criterion's verdict
+  from the verdicts below it.
+- `implement` controls the implementation set: it writes code, induces statements from changed code, keeps the code's
+  interfaces consistent, and runs the tests and evals that decide each functional criterion.
+
+Only the test runner decides whether a criterion is met. A functional criterion holds when its tests or evals pass; a
+design criterion holds when the functional criteria derived from it hold; a criterion with nothing beneath it is
+`unevaluated`. The workflow routes: controllers never send to each other.
 
 The workflow talks to a controller through three calls. Within this session, a call is loading the controller's skill
 by name, or briefing a subagent, with the call's shape. A call carries intent and references to criteria (their IDs
@@ -68,28 +73,40 @@ returns a conflict with a settled statement instead of resolving it.
    are (a commit, an issue, or this session). Send the parts to `spec` through Ask and Write; `spec` places them and
    writes the statements. Follow the explore method for the rest, applying the Oracle's and the Architect's
    instructions. Then call `implement`'s Write with the intent and references to the criteria, so it writes the code.
-2. **Reconcile.** Call Reconcile on each set as its change lands: on `spec` for changes to statements, and on
-   `implement` for changes to code. Route what comes back:
+2. **Reconcile both rungs.** Call Reconcile on each set as its change lands: on `spec` for changes to statements, and
+   on `implement` for changes to code. Each controller keeps its rung consistent, and keeps its use cases and criteria
+   serving its intent. For the spec, `spec` has a fresh subagent that did not write it review this, with the Oracle's
+   and the Architect's instructions; the review is part of Reconcile, not a gate. The Oracle and the Architect check
+   each rung the change touches and reconcile what is wrong within the change's scope; propose a wider improvement
+   apart from the change. Route what comes back:
    - A conflict with a settled statement, a purpose or goal induced from code, and each question go to the Council.
      Send the Council's answer back to `spec` as an approved statement through Write. Resolve no conflict yourself.
-   - Statements `implement` induced go to `spec` for placement. Criteria `spec` reports as added or changed go to
-     `implement`.
+   - Statements `implement` induced go to `spec` for placement.
    - A change runs both ways in parallel, down from intent and up from the implementation, until the two agree. A
      change hands off to the other half unless it is conservative (K11).
-3. **Spec gate.** Call `spec`'s gate. It judges the spec with a subagent that did not write it, and records the
-   verdicts. On fail, fix what the leash allows through the controllers, reconcile the fix, and run the gate again;
-   take the rest to the Council.
-4. **Implementation gate.** Call `implement`'s gate. It runs the tests, judges each referenced criterion, and records
-   the verdicts. On fail, fix and run it again, as for the spec gate.
-5. **Hand off.** Commit the work as the repository's conventions say. Report to the Council: the purpose, the goals,
-   what the result does, each gate's verdict, each criterion placed from the Council's words with its verdict, every
-   statement overridden, the unsettled statements the result rests on (tentative first), and the questions only it
-   can answer.
-   When the branch has a pull request, put the gate verdicts in its description. Do not push unless the Council
-   asked.
+3. **Route the criteria down.** Send the references to the criteria `spec` returned as added or changed to
+   `implement`'s Write. Follow a change of criteria through yourself, down to the test runner; notify no other
+   workflow.
+4. **Run `implement`.** Call its gate: it runs the project's tests and evals over its functional criteria and returns
+   each criterion's verdict. A failure already there at the change's base is reported apart and does not block. On a
+   failure, fix what the leash allows through the controllers, reconcile the fix, and run again; take the rest to the
+   Council.
+5. **Carry the verdicts up.** Send each verdict to `spec`, which rolls up each design criterion from the functional
+   criteria that cite it and records the result in `verdicts.md`. Judge no criterion yourself.
+6. **Hand off.** Commit the work as the repository's conventions say. Report to the Council: the purpose, the goals,
+   what the result does, the roll-up of each criterion's verdict, each criterion placed from the Council's words with
+   its verdict, every statement overridden, the unsettled statements the result rests on (tentative first), the
+   features recorded for later (see Fan-out), and the questions only it can answer.
+   When the branch has a pull request, put the verdicts in its description. Do not push unless the Council asked.
 
-The workflow never judges whether a criterion is met: the gates are the controllers' (`spec`'s for the spec,
-`implement`'s for the implementation).
+## Fan-out
+
+A change that induces a change of intent fans out to every feature whose spec the induced statements touch, not only
+the one the change started from. Within this session, carry each such feature as its own change through the same
+loop. Record each feature you cannot carry for later, with the intent and the references to its criteria, and list it
+in the hand-off.
+
+The workflow never judges whether a criterion is met: the test runner does, and the controllers report.
 
 ## Done when
 

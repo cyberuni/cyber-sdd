@@ -1,7 +1,7 @@
 # The spec set's controller
 
 When the workflow calls it, `spec` holds a feature's design spec consistent: it places statements, reconciles them, and
-judges the spec at its gate. It is the only writer of statements. Writing the spec's text follows the Write mode of
+rolls up each design criterion from the verdicts below it. It judges no criterion: only the test runner does. It is the only writer of statements. Writing the spec's text follows the Write mode of
 `SKILL.md`; this file adds what the controller does around it.
 
 A call carries intent and references to criteria (IDs and the spec file), never the criteria's text. Within one
@@ -61,25 +61,30 @@ Receives a change that landed in the spec set, or statements induced from code.
    then induced, then tentative; between two of the same rank, the one written most recently. Change a tentative one
    only with evidence. Return any conflict that holds a settled statement, naming only the smallest set of statements
    that conflict, so the workflow takes it to the Council.
-4. Return what you kept, changed, and added. On a change that is not conservative (it alters the verdict of a settled
-   statement, or a criterion changes ID or verdict), also return references to each criterion added or changed, so the
-   workflow can pass them to `implement`.
+4. Keep the rung consistent, and keep its use cases and criteria serving its intent. Have a fresh subagent that did
+   not write the spec review both, read-only, with the Oracle's and the Architect's instructions when you have them. It
+   checks the rung the change touches and reconciles what is wrong within the change's scope; a wider improvement is
+   proposed apart from the change. This review is part of Reconcile, not a gate.
+5. Return what you kept, changed, and added, with references to each criterion you added or changed. Send nothing down
+   yourself: the workflow sends the references to `implement`.
 
 Order the return: for the Council (conflicts, purposes or goals induced from code, questions with options and a
 recommendation); what was written; whether the change is conservative; the unsettled statements the result rests on,
 tentative first.
 
-## Gate
+## Roll-up
 
-The spec gate passes when the spec is complete and consistent, within itself and then against other specs. It is judged
-by an agent that did not write the spec: brief a subagent with no context from this session, with the Oracle's and the
-Architect's instructions when you have them, and have it run Review read-only. Record each criterion's verdict in the
-verdict record.
+Receives the verdicts the workflow carries up from `implement`: one per functional criterion. Only the test runner
+decides a criterion, so this call judges nothing.
+
+- A design criterion holds when the functional criteria that cite it hold. If any of them fails, it fails; if none
+  cites it, it is `unevaluated`.
+- Record each criterion's verdict in the verdict record, and report whether the spec's criteria hold.
 
 ### Verdict record
 
-Each spec folder keeps `verdicts.md` beside its spec, written by the gates. One row per criterion: the ID, the verdict
-(`holds`, `strained`, `unevaluated`, or `declined`), the gate, what the gate judged, and the date. For this gate, what it
+Each spec folder keeps `verdicts.md` beside its spec, written by the roll-up and by `implement`'s run. One row per criterion: the ID, the verdict
+(`holds`, `strained`, `unevaluated`, or `declined`), who recorded it, what it judged, and the date. For a design criterion, what it
 judged is the spec file's `git hash-object`. A row whose record no longer matches the work reads as `unevaluated`. A
 `holds` that rests on unsettled statements names them. A criterion already failing at the change's base is marked
 `known-failing` with its reason.

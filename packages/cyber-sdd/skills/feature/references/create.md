@@ -21,7 +21,8 @@ Arguments: `<what the feature is for>`, in the Council's own words.
    What. Lift the Council's words and send them to `spec` through Ask and Write, as `SKILL.md`'s first step says; keep a
    statement approved where you used its words unchanged. Show the Council the purpose, What, Goals, Non-goals, and Actors once, and take its
    edits before building. Then follow the explore method for the rest: use cases, criteria, and the implementation.
-2. **Reconcile and the gates** run as `SKILL.md` says, through the controllers' calls.
+2. **Reconcile, route the criteria down, run `implement`, and carry the verdicts up** run as `SKILL.md` says, through
+   the controllers' calls; the fan-out rule applies when the run induces a change of intent.
 3. **When the Council says the result misses its need,** take its edits to any statement as approved, and run the
    loop again from Explore.
 
@@ -32,6 +33,6 @@ Arguments: `<what the feature is for>`, in the Council's own words.
 - **C4.** No statement in the spec is approved unless the Council wrote, edited, or approved it in the run.
 - **C5.** When the intent overlaps an existing feature, conflicts with a settled statement of another spec, or cannot
   be stated as one purpose, the reply asks the Council and the run wrote no file.
-- **C6.** After the run, the project's verify or test script passes, and the reply states the verdict of each gate.
+- **C6.** After the run, the project's verify or test script passes, and the reply states the roll-up of each criterion's verdict.
 - **C7.** The reply gives the purpose, the goals, and what the result does, and names every statement the run
   overrode, or says it overrode none.

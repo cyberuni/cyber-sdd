@@ -1,7 +1,7 @@
 # implement
 
 Controls a feature's implementation set: it writes the code that meets the criteria referenced from above, induces
-statements from code that changed, and runs the tests that judge whether the criteria are met. It is called by
+statements from code that changed, keeps the code's interfaces consistent, and runs the tests and evals that decide whether the criteria are met. It is called by
 [feature](../feature/README.md) and also runs on its own. It writes no statement; that is the `spec` skill.
 
 ## Research

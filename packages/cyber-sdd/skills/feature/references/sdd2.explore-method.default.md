@@ -17,3 +17,7 @@ In either case, when building shows a statement is wrong or missing, revise the 
 feature skill say: an unsettled statement you may change; a settled one goes to the Council.
 
 When neither case holds, write the spec alone. For a change that touches prose only, never build.
+
+Run the tests with every build. Run the evals once the feature's design spec and the functional spec of what was built
+are known: each goal has its use cases and criteria, and no open question changes what the evals check. Until then,
+write the eval cases but do not run them.

@@ -28,10 +28,10 @@ Ordered by a feature's lifecycle, then by review.
 - G7 (approved, A1): The Council is asked only what an agent may not decide: a conflict with a settled statement, or
   a choice of scope, such as which feature a change belongs to or how many features an intent is.
 - G8 (directed, A1, A4): A reader of any statement can tell whether the Council settled it.
-- G9 (directed, A2): The Oracle keeps a change true to what the product is for, without extending the workflow
-  beyond what the change needs.
-- G10 (directed, A3): The Architect keeps a change sound in the architecture, without extending the workflow beyond
-  what the change needs.
+- G9 (approved, A2): The Oracle keeps a change true to what the product is for, and the change is charged only with
+  what it caused (R13).
+- G10 (approved, A3): The Architect keeps a change sound in the architecture, and the change is charged only with
+  what it caused (R13).
 
 ## Non-goals
 

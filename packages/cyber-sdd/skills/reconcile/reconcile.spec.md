@@ -20,4 +20,5 @@ skill's evals.
 - R66 (approved; serves K9, R20, R26): A command of one half hands off to the other unless its change is conservative (K11).
 - R79 (directed; serves R65): Each half owns its gate.
 - R80 (approved; serves K7, R67): A conflict an agent repairs itself is repaired by changing the lowest-ranked
-  statement in it: assumed first, then induced, then tentative.
+  statement in it: assumed first, then induced, then tentative. Between two of the same rank, the one written most
+  recently is changed.

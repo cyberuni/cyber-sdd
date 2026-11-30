@@ -99,7 +99,7 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   reported apart from the change's own failures and does not block its gate (UC1.6). A failure was already there when
   it also fails at the change's base: a deterministic test is run there, and an eval-checked criterion reuses the
   verdict recorded there (K9). Where no base verdict exists, it was already there when the change touched none of its
-  inputs. Each failure found this way is marked known-failing with its reason, so the next change does not find it
+  inputs: the statements and the implementation the criterion was derived from. Each failure found this way is marked known-failing with its reason, so the next change does not find it
   again.
 - R53 (induced from UC*, G7, K7): a change that conflicts with a settled statement is never resolved by an agent
   alone: the conflict goes to the Council.

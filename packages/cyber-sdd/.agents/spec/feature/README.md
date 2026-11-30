@@ -200,8 +200,8 @@ K1 to K11 are in the parent, [SDD](../README.md), and hold for every child.
 
 ### UC8 — The Oracle and the Architect check a change (A2, A3)
 
-- Trigger (assumed, G9, G10): a change reaches the spec gate or the implementation gate.
-- Entry points (assumed): none of its own; it runs inside `/feature` at each gate.
+- Trigger (assumed, G9, G10): a change reaches the design spec or the functional spec.
+- Entry points (assumed): none of its own; it runs inside `/feature` at each rung a change touches.
 - Inputs (assumed): the change's statements and implementation; what the product is for; the architecture; the
   change's base (R13).
 - Success (assumed, G9, G10): the change is checked against what the product is for (A2) and against the
@@ -347,9 +347,9 @@ IDs are shared with the parent, [SDD](../README.md), whose criteria every use ca
 
 ### UC8
 
-- R100 (induced from UC8, G9): at each gate, a change is checked against what the product is for, and a conflict with
+- R100 (induced from UC8, G9): when a change reaches a rung (R105), it is checked against what the product is for, and a conflict with
   it goes to the Council.
-- R101 (induced from UC8, G10): at each gate, a change is checked against the architecture.
+- R101 (induced from UC8, G10): when a change reaches a rung (R105), it is checked against the architecture.
 - R102 (induced from UC8.2, G9, G10, R13): a failure against the purpose or the architecture that was already there
   before the change is reported apart and does not block the gate.
 
@@ -378,7 +378,7 @@ parent, [SDD](../README.md).
 - Q68: Is "next step" (K12) the right name and meaning for where saved work resumes? It is assumed.
 - Q69: Is telling the Council and changing nothing right when the named feature does not exist (UC2.7, UC3.6, UC4.4,
   UC5.5, R71, R72, R74, R75)? It is assumed.
-- Q70: Is the Oracle's and the Architect's check at the gates (UC8, R100 to R102) the right shape? It is assumed.
+- Q70: Is the Oracle's and the Architect's check at each rung (UC8, R100 to R102) the right shape? It is assumed.
 
 ## References
 

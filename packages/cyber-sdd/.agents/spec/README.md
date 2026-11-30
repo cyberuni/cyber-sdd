@@ -47,10 +47,13 @@ Moved from [feature](feature/README.md) unchanged, with their states and IDs, be
   induced one with a newer induction, an assumed one freely.
 - K8 (directed) Middle: the statements between a feature's goals and its result: its use cases, extensions, and
   criteria.
-- K9 (approved) Complete change: committed work in which the spec passes the spec gate, the implementation passes the
-  implementation gate, and every statement induced from the work is reconciled with the spec. Each gate verdict
-  records what it judged, such as the spec's content hash or the implementation's patch-id; a verdict whose record no
-  longer matches the work reads as unevaluated, not as passed. Publishing the change for review, such as opening a
+- K9 (approved; revised by the Council, F18, 2026-11-30) Complete change: committed work in which every rung it
+  touches passes its gate, and every statement induced from the work is reconciled with the spec. A gate is the check
+  that the rung below meets this rung's criteria; it is decided from verdicts, never from an agent's judgment of the
+  spec. A rung passes its gate when every criterion of it that the change touches holds by the verdicts of the rung
+  below, or is known-failing (already failing at the change's base). Each verdict records what it judged, such as the
+  spec's content hash or the implementation's patch-id; a verdict whose record no longer matches the work reads as
+  unevaluated, not as passed. Publishing the change for review, such as opening a
   pull request, is outside this workflow.
 - K10 (approved) Tentative: an agent wrote the statement from the Council's hedged words, such as "likely",
   "probably", or "I think", and cites those words. It is unsettled: an agent overrides it only with evidence, such as
@@ -105,7 +108,7 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   as K7 allows for that statement's state.
 - R57 (induced from UC*, K10, G6): when the Council judges a result, each tentative statement (K10) it rests on is
   listed for the Council to confirm or change.
-- R58 (induced from UC*, K9): a gate verdict whose record no longer matches the work (K9) reads as unevaluated, not
+- R58 (induced from UC*, K9): a verdict whose record no longer matches the work (K9) reads as unevaluated, not
   as passed.
 - R60 (tentative: "likely too strict", "I'm even thinking"; revised by an agent with evidence: it conflicted with
   the approved R61, spec gate 2026-11-30): A statement keeps its ID through any edit that keeps it
@@ -123,12 +126,16 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   functional criterion holds when its tests or evals pass; a design criterion holds when the functional criteria
   derived from it hold; a criterion with nothing beneath it is unevaluated. Each controller keeps its rung
   consistent, within itself and against the rest, and keeps the rung's use cases and criteria serving its intent, as
-  part of reconciling it; that is not a gate.
+  part of reconciling it; that is reconcile work, not the gate (K9).
 - R67 (approved): A conflict that goes to the Council names only the smallest set of statements that conflict.
 - R68 (directed): A failing criterion that an eval checks counts as failing only with a reproducing run attached. A
   failing deterministic test is its own evidence, unless the test is flaky (its verdict changes on an unchanged
   state); then it counts only when a rerun reproduces it.
-- R69 (directed): Each gate is judged by an agent that did not write what it judges.
+- R69 (directed; revised by the Council, F18, 2026-11-30): Each verdict a gate uses is decided by a test runner, or by
+  a judge model that did not write the work.
+- R112 (directed, F18; serves K9): The gates by rung: the gate of the functional spec is decided by the test
+  runner's verdicts over the code; the gate of the design spec is decided by those verdicts rolled up by trace, which
+  the spec controller does.
 - R70 (directed): A part of the workflow gives the same outcome whether it runs inside the workflow or on its own
   skill.
 

@@ -7,7 +7,7 @@ implements:
 # Spec: the spec set's controller
 
 When the workflow calls it, `spec` is the controller of the spec set, in cyber-truss's terms. It holds a feature's
-design spec consistent: it places statements, reconciles them, and judges the spec at its gate. Run on its own, it
+design spec consistent: it places statements, reconciles them, and rolls up the verdicts that decide the spec's gate. Run on its own, it
 also acts as the workflow for the spec set. (directed, Q64)
 
 Each statement keeps the ID and state it had where it was first written, and names the outcome it serves. Its suite
@@ -37,4 +37,4 @@ is this skill's evals.
   the only writer of statements, by R80's order.
 - R97 (tentative: "I tend to think", P26; serves R65, R69, R105): The spec controller has its rung reviewed for consistency, and for its
   use cases and criteria serving its intent, by a fresh subagent that did not write it, given the Oracle's and the
-  Architect's instructions. The review is part of reconciling, not a gate.
+  Architect's instructions. The review is part of reconciling, not the gate (K9).

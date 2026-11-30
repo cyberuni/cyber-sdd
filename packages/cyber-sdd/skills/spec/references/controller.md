@@ -64,7 +64,7 @@ Receives a change that landed in the spec set, or statements induced from code.
 4. Keep the rung consistent, and keep its use cases and criteria serving its intent. Have a fresh subagent that did
    not write the spec review both, read-only, with the Oracle's and the Architect's instructions when you have them. It
    checks the rung the change touches and reconciles what is wrong within the change's scope; a wider improvement is
-   proposed apart from the change. This review is part of Reconcile, not a gate.
+   proposed apart from the change. This review is part of Reconcile, not the gate (K9).
 5. Return what you kept, changed, and added, with references to each criterion you added or changed. Send nothing down
    yourself: the workflow sends the references to `implement`.
 
@@ -79,12 +79,12 @@ decides a criterion, so this call judges nothing.
 
 - A design criterion holds when the functional criteria that cite it hold. If any of them fails, it fails; if none
   cites it, it is `unevaluated`.
-- Record each criterion's verdict in the verdict record, and report whether the spec's criteria hold.
+- Record each criterion's verdict in the design spec's verdict record, and report whether the spec's criteria hold.
 
 ### Verdict record
 
-Each spec folder keeps `verdicts.md` beside its spec, written by the roll-up and by `implement`'s run. One row per criterion: the ID, the verdict
-(`holds`, `strained`, `unevaluated`, or `declined`), who recorded it, what it judged, and the date. For a design criterion, what it
+Each rung keeps its own verdict record beside its spec. This one is `verdicts.md` in the design spec folder, written by the roll-up; `implement` writes the functional record beside the functional spec. One row per criterion: the ID, the verdict
+(`holds`, `strained`, `unevaluated`, or `declined`), what it judged, and the date. For a design criterion, what it
 judged is the spec file's `git hash-object`. A row whose record no longer matches the work reads as `unevaluated`. A
 `holds` that rests on unsettled statements names them. A criterion already failing at the change's base is marked
 `known-failing` with its reason.

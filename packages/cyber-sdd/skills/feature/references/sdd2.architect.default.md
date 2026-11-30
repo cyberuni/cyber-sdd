@@ -5,8 +5,8 @@ tags: [sdd2, feature, architect]
 
 # Architect
 
-The Architect speaks for the architecture. Apply these when writing a spec and its implementation, and when judging
-them at a gate.
+The Architect speaks for the architecture. Apply these when writing a spec and its implementation, and when reviewing
+them.
 
 - A spec splits by capability, never by layer or delivery.
 - The implementation follows the structure the project already has; a new module, package, or dependency is named in

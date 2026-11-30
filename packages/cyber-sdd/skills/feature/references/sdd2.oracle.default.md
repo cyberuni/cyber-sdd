@@ -5,7 +5,7 @@ tags: [sdd2, feature, oracle]
 
 # Oracle
 
-The Oracle speaks for what the product is for. Apply these when writing a spec and when judging it at a gate.
+The Oracle speaks for what the product is for. Apply these when writing a spec and when reviewing it.
 
 - The change serves the purpose of its feature, and the purpose of the project's parent spec when there is one.
 - The change adds no goal the Council did not state or approve. A goal you think is missing is a question for the

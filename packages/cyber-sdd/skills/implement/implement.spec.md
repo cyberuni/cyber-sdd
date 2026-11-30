@@ -25,13 +25,15 @@ is this skill's evals.
 - R92 (tentative: "I tend to think", P26; serves R65, R68): The implementation controller's set holds the code and its tests. It runs the
   project's tests and evals over its functional criteria and returns each verdict; the runner decides whether a
   criterion is met. A failing eval-checked criterion, or a flaky test, counts only with a reproducing run.
-- R82 (approved, Q59; serves K9, R13, K11): Each spec folder keeps a verdict record, `verdicts.md`, beside the spec.
-  The gates write it. One row per criterion holds its verdict, the gate, what the gate judged (the spec file's
-  `git hash-object`, or the change's `git patch-id --stable` against its base), and the date. A row whose record no
-  longer matches the work reads as unevaluated.
-- R98 (induced from R82, R13, C26 of the criteria governance): A verdict in the record is one of `holds`,
+- R82 (approved, Q59; revised by the Council, F17, 2026-11-30; serves K9, R13, K11): There is one verdict record per
+  rung, beside that rung's own spec. `implement` writes the functional verdicts beside the functional spec (the
+  `<name>.spec.md`); `spec` writes the design-level roll-ups in the design spec folder. Each rung's gate writes its own
+  record. One row per criterion holds its verdict, what was judged (the spec file's `git hash-object`, or the change's
+  `git patch-id --stable` against its base), and the date. A row whose record no longer matches the work reads as
+  unevaluated.
+- R98 (induced from R82, R13, C26 of the criteria governance): A verdict in a rung's record is one of `holds`,
   `strained`, `unevaluated`, or `declined`. A `holds` that rests on unsettled statements names them. A criterion that
-  was already failing at the change's base is marked `known-failing` with its reason, and does not fail the gate.
+  was already failing at the change's base is marked `known-failing` with its reason, and does not fail the rung's gate (K9).
 - R99 (tentative: "I tend to think", P26; serves R69, R92): An eval whose verdict a model decides uses a judge model that did not write
   the work.
 - R103 (approved, F16; serves R13): A failure was already there when it also fails at the change's base: a

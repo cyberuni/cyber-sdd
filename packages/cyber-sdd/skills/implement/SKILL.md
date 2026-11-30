@@ -56,8 +56,9 @@ Only the test runner decides whether a criterion is met; no subagent judges one.
    verdict recorded at the base for an eval. Where no base verdict exists, it was already there when the change touched
    none of the criterion's inputs. Mark it `known-failing` with its reason, report it apart from the change's own
    failures, and do not let it fail the gate.
-6. Record one row per criterion in the spec folder's `verdicts.md`: the ID, the verdict (`holds`, `strained`,
-   `unevaluated`, or `declined`), the gate, what it judged (the change's `git patch-id --stable` against its base),
+6. Record one row per criterion in the verdict record beside the functional spec (`<name>.verdicts.md` beside
+   `<name>.spec.md`): the ID, the verdict (`holds`, `strained`,
+   `unevaluated`, or `declined`), what it judged (the change's `git patch-id --stable` against its base),
    the date, and the unsettled statements a `holds` rests on. A row whose record no longer matches the work reads as
    `unevaluated`.
 7. Pass only when the script passes and every referenced functional criterion holds.

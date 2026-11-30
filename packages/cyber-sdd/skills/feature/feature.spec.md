@@ -48,7 +48,8 @@ is this skill's evals.
   already running it, down to the test runner; no other workflow is notified.
 - R107 (tentative, Q75; serves R86, UC5.4): A change that induces a change of intent fans out upward: every feature
   whose spec the induced statements touch is reconciled, not only the one the change started from. Within one session
-  the running workflow carries each such feature as its own change; a feature it cannot carry is recorded for later,
-  with the intent and references to its criteria.
+  the running workflow carries each such feature as its own change; a feature it cannot carry is recorded as an issue
+  in the project tracker, carrying the intent and references to its criteria, standing in for cyber-truss's routed job
+  until cynapse can carry it.
 - R109 (induced from R86, R79, R92): The verdicts the implementation controller returns go to the spec controller,
   which rolls them up into the design criteria they serve.

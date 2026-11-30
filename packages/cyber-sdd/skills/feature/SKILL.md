@@ -76,7 +76,7 @@ returns a conflict with a settled statement instead of resolving it.
 2. **Reconcile both rungs.** Call Reconcile on each set as its change lands: on `spec` for changes to statements, and
    on `implement` for changes to code. Each controller keeps its rung consistent, and keeps its use cases and criteria
    serving its intent. For the spec, `spec` has a fresh subagent that did not write it review this, with the Oracle's
-   and the Architect's instructions; the review is part of Reconcile, not a gate. The Oracle and the Architect check
+   and the Architect's instructions; the review is part of Reconcile, not the gate (K9). The Oracle and the Architect check
    each rung the change touches and reconcile what is wrong within the change's scope; propose a wider improvement
    apart from the change. Route what comes back:
    - A conflict with a settled statement, a purpose or goal induced from code, and each question go to the Council.
@@ -92,19 +92,19 @@ returns a conflict with a settled statement instead of resolving it.
    failure, fix what the leash allows through the controllers, reconcile the fix, and run again; take the rest to the
    Council.
 5. **Carry the verdicts up.** Send each verdict to `spec`, which rolls up each design criterion from the functional
-   criteria that cite it and records the result in `verdicts.md`. Judge no criterion yourself.
+   criteria that cite it and records the result in the design spec folder's `verdicts.md`. Judge no criterion yourself.
 6. **Hand off.** Commit the work as the repository's conventions say. Report to the Council: the purpose, the goals,
    what the result does, the roll-up of each criterion's verdict, each criterion placed from the Council's words with
    its verdict, every statement overridden, the unsettled statements the result rests on (tentative first), the
-   features recorded for later (see Fan-out), and the questions only it can answer.
+   features recorded as issues (see Fan-out), and the questions only it can answer.
    When the branch has a pull request, put the verdicts in its description. Do not push unless the Council asked.
 
 ## Fan-out
 
 A change that induces a change of intent fans out to every feature whose spec the induced statements touch, not only
 the one the change started from. Within this session, carry each such feature as its own change through the same
-loop. Record each feature you cannot carry for later, with the intent and the references to its criteria, and list it
-in the hand-off.
+loop. Record each feature you cannot carry as an issue in the project tracker, carrying the intent and references to its
+criteria; it stands in for cyber-truss's routed job until cynapse can carry it. List it in the hand-off.
 
 The workflow never judges whether a criterion is met: the test runner does, and the controllers report.
 

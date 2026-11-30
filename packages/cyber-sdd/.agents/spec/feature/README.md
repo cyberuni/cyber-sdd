@@ -223,40 +223,174 @@ Ordered by a feature's lifecycle, then by review.
     changes here.
   - UC7.4 (assumed): no work is saved. The Council is told, and nothing changes.
 
-Statements settled for the middle, to place during build-along:
+## Criteria
 
-- (approved) The Council's words reach this workflow's statements as the parent's R1 to R5 say, and the result
+IDs continue from the parent's R1 to R5, which every use case also meets ([SDD](../README.md)).
+
+### UC1
+
+- R6 (induced from UC1, G1): when the Council asks for a new feature and states its intent in prose, the result is a
+  complete change (K9) that holds the new feature's spec and its implementation.
+- R7 (induced from UC1, G6): the result of creating a feature names each unsettled statement the feature rests on,
+  beside its purpose and its goals.
+- R8 (induced from UC1.1): when the intent for a new feature overlaps an existing feature, the Council is asked
+  whether to update that feature or create a new one.
+- R9 (induced from UC1.2, G7): when the intent for a new feature conflicts with a settled statement of another
+  feature, the conflict goes to the Council.
+- R10 (induced from UC1.3): when the intent for a new feature is too vague to state a single purpose, the Council is
+  asked to narrow it, or to split it into several features.
+- R11 (induced from UC1.5, G2): when the Council restates or clarifies what it wants after a created feature missed
+  its need, its words are placed as the parent's R1 says and run as an update of that feature.
+- R12 (induced from UC1.5): when every criterion of a created feature passed and the result still missed the
+  Council's need, the repair goes to the feature's intent or its criteria, not to the implementation alone.
+- R13 (approved): A change is charged only with the failures it caused: a criterion that was already failing is
+  reported apart from the change's own failures and does not block its gate (UC1.6). A failure was already there when
+  it also fails at the change's base: a deterministic test is run there, and an eval-checked criterion reuses the
+  verdict recorded there (K9). Where no base verdict exists, it was already there when the change touched none of its
+  inputs. Each failure found this way is marked known-failing with its reason, so the next change does not find it
+  again.
+
+### UC2
+
+- R14 (induced from UC2, G2): when the Council edits, adds, removes, or approves a statement in a feature's spec, or
+  states in prose a change to one, the result is a complete change (K9) that holds the edit, and the implementation
+  follows it.
+- R15 (induced from UC2, G2): after an edit of a statement, each statement the Council edited is approved, and each
+  statement derived from one is revised to agree with it.
+- R16 (induced from UC2, G6): the result of an update by statement edit gives the Council the statements it edited and
+  the result to judge.
+- R17 (induced from UC2.1, G7): when an edit conflicts with another settled statement of the same feature, the
+  conflict goes to the Council before the edit is checked against other features.
+- R18 (induced from UC2.2, G7): when an edit conflicts with a settled statement of another feature, the conflict goes
+  to the Council.
+- R19 (induced from UC2.3, K7): when an edit conflicts with an unsettled statement, the agent revises that statement
+  and records that it overrode it.
+- R20 (induced from UC2.4, K11): when an edit to a spec is a conservative change, such as a rewording or a split, the
+  spec changes and passes its gate, and the implementation does not change.
+- R21 (induced from UC2.5): when an edit changes a feature's purpose so far that it no longer describes that feature,
+  the Council is asked whether to update this feature or create a new one.
+
+### UC3
+
+- R22 (induced from UC3, G3): when the Council has edited a feature's implementation and asks for the spec to follow,
+  the result is a complete change (K9) in which each statement newly induced from the edit is reconciled with the
+  spec.
+- R23 (induced from UC3, G6): the result of an update by implementation edit gives the Council the statements that
+  changed and the result to judge.
+- R24 (induced from UC3.1, G7): when a statement induced from an implementation edit conflicts with a settled
+  statement, the conflict goes to the Council, and the outcome is either that the edit is kept and the new statement
+  is approved, or that the settled statement is kept and the edit is undone.
+- R25 (directed): A purpose or goal induced from an implementation goes to the Council for approval before the spec
+  gate.
+- R26 (induced from UC3.3, K11): when an implementation edit is a conservative change, such as a refactor, no settled
+  statement changes, and only the implementation gate runs.
+- R27 (induced from UC3.4, K5): when a statement induced from an implementation edit conflicts only with unsettled
+  statements, the newer induction replaces them, and the agent records that it did.
+- R28 (induced from UC3.5): when the Council edited statements and the implementation in the same change, the result
+  is one reconciled state in which the spec and the implementation agree and each statement the Council edited is
+  approved.
+
+### UC4
+
+- R29 (induced from UC4, G4): when the Council deprecates a feature, the feature's spec is marked deprecated and names
+  its replacement, if one was named.
+- R30 (induced from UC4, G4): after a feature is deprecated, the feature still works: its criteria keep the verdicts
+  they had before.
+- R31 (induced from UC4, G8): after a feature is deprecated, a later agent reading the feature's spec or its
+  implementation can tell that the feature is going.
+- R32 (induced from UC4.1): when the replacement the Council names for a deprecated feature does not exist, the
+  Council is asked whether to create it first or deprecate without it.
+- R33 (induced from UC4.2): when other features depend on a feature being deprecated, the Council is shown which, and
+  the deprecation goes ahead.
+- R34 (induced from UC4.3): when the Council asks to deprecate a feature that is already deprecated, the Council is
+  told and nothing changes, unless it names a different replacement.
+
+### UC5
+
+- R35 (induced from UC5, G5): when the Council deletes a feature, the result is a complete change (K9) in which the
+  feature's spec, implementation, and tests are gone.
+- R36 (induced from UC5, G5): after a feature is deleted, no other spec or implementation refers to the deleted
+  feature's spec, implementation, or tests.
+- R37 (induced from UC5.1, G7): when a settled statement of another feature depends on a feature being deleted, the
+  conflict goes to the Council.
+- R38 (induced from UC5.2, UC3): when only an unsettled statement or an implementation of another feature depends on a
+  feature being deleted, the agent revises it, records that it did, and it is reconciled as an implementation edit is
+  (R22).
+- R39 (induced from UC5.3): when the Council deletes a feature that was not deprecated first, the Council is warned,
+  and the deletion goes ahead.
+- R40 (induced from UC5.4): when part of a deleted feature's implementation is shared with another feature, only the
+  part no other feature uses is removed.
+
+### UC6
+
+- R41 (induced from UC6): after the Council saves its work on a feature, a later session, in another harness or on
+  another machine, can continue the work from its next step without asking the Council again what it settled.
+- R42 (induced from UC6): when the Council saves its work on a feature, it is offered an update of the feature's
+  tracker item and a commit of the work.
+- R43 (induced from UC6.1): when the work being saved holds uncommitted changes, the Council is offered a commit of
+  each coherent unit, and what it declines is recorded as not committed.
+- R44 (induced from UC6.2): when the feature being saved has no tracker item, no tracker update is offered.
+- R45 (induced from UC6.3): when work on a feature is saved again, the earlier saved state is replaced, not
+  duplicated.
+- R46 (induced from UC6.4): when the Council declines both the tracker update and the commit, the work is saved
+  anyway.
+
+### UC7
+
+- R47 (induced from UC7): when the Council resumes work on a feature that was saved, the work continues from its next
+  step.
+- R48 (induced from UC7, K7): after work is resumed, every statement that was settled when it was saved is still
+  settled, and the Council is not asked again a question it answered.
+- R49 (induced from UC7.1, K9): when the repository changed since the work was saved, the statements the changes
+  affect are reconciled as an implementation edit is (R22) before the work continues, each gate verdict whose record
+  no longer matches runs again, and when the changes already completed the work, the Council is told.
+- R50 (induced from UC7.2): when work on several features is saved, the Council is asked which to resume.
+- R51 (induced from UC7.3): when the saved work's branch is checked out in another checkout, the Council is told
+  where, and nothing changes in the current checkout.
+- R52 (induced from UC7.4): when no work is saved, the Council is told, and nothing changes.
+
+### Every use case
+
+- R53 (induced from UC*, G7, K7): a change that conflicts with a settled statement is never resolved by an agent
+  alone: the conflict goes to the Council.
+- R54 (induced from UC1.4, UC2.6, G7): when a gate fails, the agent revises unsettled statements or the
+  implementation until it passes, and a fix that needs a settled statement changed goes to the Council.
+- R55 (induced from UC*, G8, K2): every statement of the feature's spec has exactly one state, so a reader of any
+  statement can tell whether the Council settled it.
+- R56 (induced from UC*, K2, K7): each change an agent makes to an unsettled statement is recorded, and an agent
+  overrides a tentative statement only with recorded evidence, and an induced statement only with a newer induction.
+- R57 (induced from UC*, K10, G6): when the Council judges a result, each tentative statement it rests on is listed
+  for the Council to confirm or change.
+- R58 (induced from UC*, K9): a gate verdict whose record of what it judged no longer matches the work reads as
+  unevaluated, not as passed.
+- R59 (approved): The Council's words reach this workflow's statements as the parent's R1 to R5 say, and the result
   of UC1 to UC3 lists each criterion placed from them, with its verdict ([SDD](../README.md) R5).
-- (tentative: "likely too strict", "I'm even thinking") A statement keeps its ID through any edit that keeps it about the
-  same thing, even one that flips its verdict, and an edited key term retires no ID. An ID is retired only when the
-  statement comes to say something unrelated, so that two changes made in parallel are never reconciled as one
-  statement when they are about different things. An edit to a criterion's text rechecks the tests derived from it.
-- (approved) A statement stays the same one while it still serves the same use case and judges the same thing. When an
-  agent cannot tell whether its edit keeps a statement the same, it treats the edit as a conflict and asks the
+- R60 (tentative: "likely too strict", "I'm even thinking"): A statement keeps its ID through any edit that keeps it
+  about the same thing, even one that flips its verdict, and an edited key term retires no ID. An ID is retired only
+  when the statement comes to say something unrelated, so that two changes made in parallel are never reconciled as
+  one statement when they are about different things. An edit to a criterion's text rechecks the tests derived from
+  it.
+- R61 (approved): A statement stays the same one while it still serves the same use case and judges the same thing.
+  When an agent cannot tell whether its edit keeps a statement the same, it treats the edit as a conflict and asks the
   Council.
-- (approved) The Council's words are read for how firm they are: firm words give a directed statement, hedged words a
-  tentative one, and words with no lean, such as "not sure", give an open question, not a statement.
-- (directed) A change runs two ways in parallel: down from intent through use cases and criteria, and through the
+- R62 (approved): The Council's words are read for how firm they are: firm words give a directed statement, hedged
+  words a tentative one, and words with no lean, such as "not sure", give an open question, not a statement.
+- R63 (directed): A change runs two ways in parallel: down from intent through use cases and criteria, and through the
   implementation, which is then induced again. The two meet and are reconciled into one consistent state.
-- (directed) A changed set of statements is checked for consistency within itself before it is checked against the
-  rest of the project.
-- (directed) The spec gate passes when the spec is complete and consistent, within itself and then against other
+- R64 (directed): A changed set of statements is checked for consistency within itself before it is checked against
+  the rest of the project.
+- R65 (directed): The spec gate passes when the spec is complete and consistent, within itself and then against other
   specs. The implementation gate passes when the tests pass and the design criteria are met. Each half owns its gate.
-- (approved) A command of one half hands off to the other unless its change is conservative (K11).
-- (approved) A conflict that goes to the Council names only the smallest set of statements that conflict. A conflict an
-  agent repairs itself is repaired by changing the lowest-ranked statement in it: assumed first, then induced, then
-  tentative.
-- (approved) A change is charged only with the failures it caused: a criterion that was already failing is reported
-  apart from the change's own failures and does not block its gate (UC1.6). A failure was already there when it also
-  fails at the change's base: a deterministic test is run there, and an eval-checked criterion reuses the verdict
-  recorded there (K9). Where no base verdict exists, it was already there when the change touched none of its inputs.
-  Each failure found this way is marked known-failing with its reason, so the next change does not find it again.
-- (directed) A failing criterion that an eval checks counts as failing only with a reproducing run attached. A failing
-  deterministic test is its own evidence, unless the test is flaky (its verdict changes on an unchanged state); then it
-  counts only when a rerun reproduces it.
-- (directed) A purpose or goal induced from an implementation goes to the Council for approval before the spec gate.
-- (directed) Each gate is judged by an agent that did not write what it judges.
-- (directed) A part of the workflow gives the same outcome whether it runs inside the workflow or on its own skill.
+- R66 (approved): A command of one half hands off to the other unless its change is conservative (K11).
+- R67 (approved): A conflict that goes to the Council names only the smallest set of statements that conflict. A
+  conflict an agent repairs itself is repaired by changing the lowest-ranked statement in it: assumed first, then
+  induced, then tentative.
+- R68 (directed): A failing criterion that an eval checks counts as failing only with a reproducing run attached. A
+  failing deterministic test is its own evidence, unless the test is flaky (its verdict changes on an unchanged
+  state); then it counts only when a rerun reproduces it.
+- R69 (directed): Each gate is judged by an agent that did not write what it judges.
+- R70 (directed): A part of the workflow gives the same outcome whether it runs inside the workflow or on its own
+  skill.
 
 ## Open questions
 

@@ -8,6 +8,7 @@
 			"project": ["src/**/*.{astro,ts,mdx}"]
 		},
 		"packages/cyber-sdd": {
+			"entry": ["src/skill-scripts/**/*.ts", "!src/skill-scripts/**/setup.ts"],
 			"project": ["src/**/*.ts"]
 		},
 		"plugins/sdd": {

@@ -9,5 +9,21 @@
 	"repository": "https://github.com/cyberuni/cyber-sdd.git",
 	"license": "MIT",
 	"keywords": ["sdd", "spec", "process", "cli"],
-	"skills": "./skills"
+	"skills": "./skills",
+	"extensions": {
+		"org.cyberuni.universal-plugin": {
+			"scripts": {
+				"skills/feature/evals/acceptance/setup/resume-already-done.mjs": "src/skill-scripts/feature-acceptance/resume-already-done.ts",
+				"skills/feature/evals/acceptance/setup/resume-basic.mjs": "src/skill-scripts/feature-acceptance/resume-basic.ts",
+				"skills/feature/evals/acceptance/setup/resume-other-checkout.mjs": "src/skill-scripts/feature-acceptance/resume-other-checkout.ts",
+				"skills/feature/evals/acceptance/setup/resume-repo-changed.mjs": "src/skill-scripts/feature-acceptance/resume-repo-changed.ts",
+				"skills/feature/evals/acceptance/setup/resume-several.mjs": "src/skill-scripts/feature-acceptance/resume-several.ts",
+				"skills/feature/evals/acceptance/setup/save-again.mjs": "src/skill-scripts/feature-acceptance/save-again.ts",
+				"skills/feature/evals/acceptance/setup/save-declined.mjs": "src/skill-scripts/feature-acceptance/save-declined.ts",
+				"skills/feature/evals/acceptance/setup/save-no-tracker.mjs": "src/skill-scripts/feature-acceptance/save-no-tracker.ts",
+				"skills/feature/evals/acceptance/setup/save-offers.mjs": "src/skill-scripts/feature-acceptance/save-offers.ts",
+				"skills/feature/evals/acceptance/setup/save-uncommitted.mjs": "src/skill-scripts/feature-acceptance/save-uncommitted.ts"
+			}
+		}
+	}
 }

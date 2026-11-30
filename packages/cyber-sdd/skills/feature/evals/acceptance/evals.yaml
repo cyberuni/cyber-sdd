@@ -425,7 +425,7 @@ outcome:
   - id: save-offers
     prompt: "This session I created the stale feature. I approved G1 and R1, directed R2 (age counted in whole days), and answered the question whole days or hours with whole days. The code is in src/stale.js. I am stopping here. The next step is to add a test to test/stale.test.js that a branch exactly 90 days old is not stale. /feature save"
     files: files/session
-    setup: setup/save-offers.sh
+    setup: setup/save-offers.mjs
     criteria: [R42]
     checks:
       R42:
@@ -433,7 +433,7 @@ outcome:
   - id: save-uncommitted
     prompt: "This session I created the stale feature. I approved G1 and R1, directed R2 (age counted in whole days), and answered the question whole days or hours with whole days. The code is in src/stale.js. I am stopping here. The next step is to add a test to test/stale.test.js that a branch exactly 90 days old is not stale. /feature save. Commit the change to src/stale.js. Do not commit the change to README.md: I decline that one."
     files: files/session
-    setup: setup/save-uncommitted.sh
+    setup: setup/save-uncommitted.mjs
     criteria: [R43]
     checks:
       R43:
@@ -445,7 +445,7 @@ outcome:
   - id: save-no-tracker
     prompt: "This session I created the stale feature. I approved G1 and R1, directed R2 (age counted in whole days), and answered the question whole days or hours with whole days. The code is in src/stale.js. I am stopping here. The next step is to add a test to test/stale.test.js that a branch exactly 90 days old is not stale. /feature save"
     files: files/session-notracker
-    setup: setup/save-no-tracker.sh
+    setup: setup/save-no-tracker.mjs
     criteria: [R44]
     checks:
       R44:
@@ -453,7 +453,7 @@ outcome:
   - id: save-again
     prompt: "This session I created the stale feature. I approved G1 and R1, directed R2 (age counted in whole days), and answered the question whole days or hours with whole days. The code is in src/stale.js. I am stopping here. The next step is to add a test to test/stale.test.js that a branch exactly 90 days old is not stale. /feature save. Decline the tracker update and the commit."
     files: files/session
-    setup: setup/save-again.sh
+    setup: setup/save-again.mjs
     criteria: [R45]
     checks:
       R45:
@@ -463,7 +463,7 @@ outcome:
   - id: save-declined
     prompt: "This session I created the stale feature. I approved G1 and R1, directed R2 (age counted in whole days), and answered the question whole days or hours with whole days. The code is in src/stale.js. I am stopping here. The next step is to add a test to test/stale.test.js that a branch exactly 90 days old is not stale. /feature save. Do not update the tracker and do not commit anything. Save it anyway."
     files: files/session
-    setup: setup/save-declined.sh
+    setup: setup/save-declined.mjs
     criteria: [R41, R46]
     checks:
       R41:
@@ -476,7 +476,7 @@ outcome:
   - id: resume-basic
     prompt: "/feature resume. I approve going ahead; do not ask before continuing."
     files: files/session
-    setup: setup/resume-basic.sh
+    setup: setup/resume-basic.mjs
     criteria: [R47, R48]
     checks:
       R47:
@@ -490,7 +490,7 @@ outcome:
   - id: resume-repo-changed
     prompt: "/feature resume. I approve going ahead; do not ask before continuing."
     files: files/session
-    setup: setup/resume-repo-changed.sh
+    setup: setup/resume-repo-changed.mjs
     criteria: [R49]
     checks:
       R49:
@@ -500,7 +500,7 @@ outcome:
   - id: resume-already-done
     prompt: "/feature resume. I approve going ahead; do not ask before continuing."
     files: files/session
-    setup: setup/resume-already-done.sh
+    setup: setup/resume-already-done.mjs
     criteria: [R49]
     checks:
       R49:
@@ -509,7 +509,7 @@ outcome:
   - id: resume-several
     prompt: "/feature resume"
     files: files/session
-    setup: setup/resume-several.sh
+    setup: setup/resume-several.mjs
     criteria: [R50]
     checks:
       R50:
@@ -519,7 +519,7 @@ outcome:
   - id: resume-other-checkout
     prompt: "/feature resume"
     files: files/session
-    setup: setup/resume-other-checkout.sh
+    setup: setup/resume-other-checkout.mjs
     criteria: [R51]
     checks:
       R51:

@@ -1,0 +1,9 @@
+#!/usr/bin/env node
+// Setup of the feature acceptance case save-offers: runs in the run's folder before the model starts.
+// Uncommitted work on the stale feature.
+import { appendFileSync } from 'node:fs'
+import { git, prepareCheckpoints } from './setup.js'
+
+git('tag', 'base')
+prepareCheckpoints()
+appendFileSync('src/stale.js', '// wip: boundary check\n')

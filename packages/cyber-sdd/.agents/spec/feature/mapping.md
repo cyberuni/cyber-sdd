@@ -43,13 +43,18 @@ criterion's own "serves".
 | R32 | `feature.spec.md` R136; `spec.spec.md` R140 | assumed |
 | R33 | `feature.spec.md` R137; `spec.spec.md` R140 | assumed |
 | R34 | `feature.spec.md` R138; `spec.spec.md` R140 | assumed |
-| R37 | `feature.spec.md` R85 | assumed |
-| R38 | `spec.spec.md` R88, R80; `implement.spec.md` R90 | assumed |
+| R35 | `feature.spec.md` R142; `spec.spec.md` R148; `implement.spec.md` R150 | assumed |
+| R36 | `feature.spec.md` R143; `spec.spec.md` R148; `implement.spec.md` R149, R150 | assumed |
+| R37 | `feature.spec.md` R85, R144; `spec.spec.md` R140, R148 | assumed |
+| R38 | `feature.spec.md` R146; `spec.spec.md` R88, R80, R148; `implement.spec.md` R90, R150 | assumed |
+| R39 | `feature.spec.md` R145 | assumed |
+| R40 | `implement.spec.md` R149, R150 | assumed |
 | R54 | `feature.spec.md` R85, R127; `spec.spec.md` R124 | assumed |
 | R59 | `feature.spec.md` R84; `spec.spec.md` R87 | assumed |
 | R71 | `feature.spec.md` R131; `spec.spec.md` R133 | assumed |
 | R72 | `feature.spec.md` R139; `spec.spec.md` R140 | assumed |
 | R73 | `feature.spec.md` R63 | assumed |
+| R74 | `feature.spec.md` R147; `spec.spec.md` R140 | assumed |
 | R75 | `feature.spec.md` R131 | assumed |
 | R76 | `feature.spec.md` R132 | assumed |
 | R77 | `spec.spec.md` R87; `implement.spec.md` R90 | assumed |
@@ -60,5 +65,4 @@ criterion's own "serves".
 
 ## Untraced
 
-Every other design criterion in the feature spec has no row yet: R35, R36, R39, R40, and R74 (5 of 47). They describe
-delete, which is not built yet (feature's Q76), and no functional criterion delivers them yet.
+None: every design criterion in the feature spec has a row.

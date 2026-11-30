@@ -114,3 +114,23 @@ is this skill's evals.
   workflow tells the Council and sends no Write, unless the Council named a replacement other than the recorded one.
 - R139 (induced from R72; serves R72): When the Council names a feature to deprecate and the feature does not exist,
   the workflow tells the Council and changes nothing.
+
+## Delete
+
+- R142 (induced from R35; serves R35): On `/feature delete`, after the Asks to both controllers and the Council's
+  answers, the workflow sends the spec controller a Write that removes the feature's spec, and sends the
+  implementation controller a Write that removes its implementation and tests. It removes the feature's rows from
+  `mapping.md` and its verdict records, and the result is a complete change (K9).
+- R143 (induced from R36; serves R36): After the removals, the workflow looks in the project's specs, code, tests,
+  mapping, and verdict records for each remaining reference to the deleted feature, and sends each one to the
+  controller whose set holds it, until none remains.
+- R144 (induced from R37, G7; serves R37): When the spec controller's return lists a settled statement of another
+  feature that depends on the feature, the workflow puts the conflict to the Council, naming the smallest set of
+  statements that conflict, and sends no Write until the Council answers.
+- R145 (induced from R39; serves R39): When the spec controller's return says the feature is not deprecated, the
+  workflow warns the Council, in the reply, and goes on with the deletion without waiting.
+- R146 (induced from R38; serves R38): When only unsettled statements or implementation of other features depend on
+  the feature, the workflow has the spec controller revise those statements and record the revision, and reconciles
+  the changed code of those features as an implementation edit (R90), without asking the Council.
+- R147 (induced from R74; serves R74): When the Council names a feature to delete and the feature does not exist,
+  the workflow tells the Council and changes nothing.

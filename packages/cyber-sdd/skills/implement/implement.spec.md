@@ -61,3 +61,10 @@ is this skill's evals.
   implementation controller builds or changes it by the method the reference `sdd2.skill-method` names. Its default is
   the `skill` skill of `cyber-agentkit`; a repository or a user replaces it through `config-sdd`. The reference's name
   is the agent's choice.
+- R149 (induced from R36, R40; serves R36, R40): On Ask with a feature to delete, the implementation controller
+  returns the feature's code and tests, each part of that code that another feature also uses, and each place in
+  other features' code, tests, or documents that refers to the feature. It changes nothing on that Ask.
+- R150 (induced from R35, R36, R38, R40; serves R35, R36, R38, R40): On Write with a deletion, the implementation
+  controller removes the feature's code and tests that no other feature uses, and keeps each part another feature
+  uses. It updates the code and tests of other features that referred to what it removed, and returns those changes
+  so the workflow reconciles them as a change to the code.

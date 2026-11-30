@@ -71,3 +71,7 @@ is this skill's evals.
   replacement or says there is none, with an ID, a state, and a citation of the Council's words as any statement
   has. It changes no criterion. When the feature is already marked
   and the replacement differs, it revises that statement and records the change.
+- R148 (induced from R35, R36, R37, R38; serves R35, R36, R37, R38): On Write with a deletion, the spec controller
+  removes the feature's spec folder. It revises each unsettled statement of another feature that refers to the
+  deleted feature, as K7 allows, and records each revision. It changes no settled statement: it returns each one that
+  refers to the deleted feature as a conflict.

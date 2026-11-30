@@ -12,7 +12,7 @@ Which ideas, terms, and approaches in [fabio-rovai/open-ontologies](https://gith
 
 open-ontologies is a Rust and MCP change-assurance engine for OWL ontologies. It plans, applies, and rolls back changes the way Terraform does, and it backs its conclusions with certificates that Lean re-checks. Its formal machinery (OWL reasoning, SHACL, Lean proofs) does not transfer to sdd2.
 
-What does transfer is its **assurance discipline**. Its ADRs are a worked catalog of how a tool keeps a weak claim from being read as a strong one. sdd2 faces the same problem with induced and assumed statements, and with judge verdicts. Seven ideas carry over. Five are worth acting on (F1 to F5). Two are smaller (F6, F7). The rest are already covered by sdd2 or v1, or do not fit. F1 is best adopted as a rule on verdicts and enforced by tooling, not by convention (Q1). F3 needs tooling that diffs evaluation between base and head, kept apart from strain kind (Q2).
+What does transfer is its **assurance discipline**. Its ADRs are a worked catalog of how a tool keeps a weak claim from being read as a strong one. sdd2 faces the same problem with induced and assumed statements, and with judge verdicts. Seven ideas carry over. Five are worth acting on (F1 to F5). Two are smaller (F6, F7). The rest are already covered by sdd2 or v1, or do not fit. F1 is best adopted as a rule on verdicts and enforced by tooling, not by convention (Q1). For F3, O3 attributes strain by whether the delta touched a criterion's inputs, with no base run. O4 adds base runs: cheap for tests, and for evals a reuse of recorded verdicts (Q2).
 
 ## Reference material
 
@@ -26,7 +26,7 @@ What does transfer is its **assurance discipline**. Its ADRs are a worked catalo
 | F6 | **An inference is not an assertion.** Inferences are kept in a separate graph, so "the consumer that forgets sees fewer triples and never wrong ones. Choose the defence whose failure mode is silence." | [ADR 0001](https://github.com/fabio-rovai/open-ontologies/blob/main/docs/decisions/0001-an-inference-is-not-an-assertion.md) | A design rule for A4, the later agent: a reader that ignores statement states should see settled statements only, never an induced one presented as settled. Today sdd2 puts states inline, so a careless reader gets everything. The principle is worth recording even if the layout stays the same. | Medium |
 | F7 | **An induction is a hypothesis that names its rows**: "WHICH rows made it say so". **The engine emits a verification task and stores the LLM's verdict**: "No model client lives in here". | `src/induce.rs`, `src/support.rs` | K5 already names its source statement. It could also name the code location (file and symbol) that a statement is induced from, which UC3's re-induction diff needs. The task-and-verdict split is a fit for sdd2's `src/`: deterministic tooling emits judge tasks and records verdicts, while the judging stays with agents. | Medium |
 
-### Q1 — F1 as a rule on verdicts (leaning: yes)
+### Q1 — F1 as a rule on verdicts (chosen: a rule, shape O1)
 
 The strongest practical evidence in the repo is the history of `src/verdict.rs` (E12). The discipline "this word is produced in ONE place" started as comments and a test suite. It failed because "a test only covers the paths someone pointed it at": a new report type could print a certified word and pass every test. It was then made a type: a certified variant carries a token that has no public constructor, and only a checker run that exited zero can mint one. The token also carries a digest of its inputs, so it cannot be reused on another goal.
 
@@ -39,17 +39,25 @@ There are two shapes, and the choice between them is open:
 - **O1 (fits C26):** a qualifier on `holds`, a set of assumptions. C26 keeps its four exclusive verdicts.
 - **O2 (open-ontologies' shape):** a separate verdict word, such as `holds_under_assumption`. This is more visible, but it changes C26's "exactly one of four".
 
-O1 is the closer fit. open-ontologies needed separate words only because its verdicts are printed strings. A structured verdict can carry the set.
+O1 is the closer fit. open-ontologies needed separate words only because its verdicts are printed strings. A structured verdict can carry the set. **The user chose O1** (2026-11-29). This is a research record of that choice, not yet a criterion in `criteria-governance.md`.
 
-### Q2 — tooling for F3 (leaning: yes, and the shape is known)
+### Q2 — tooling for F3 (open; O3 recommended)
 
-open-ontologies computes `new_defects` as defects in the proposed graph that the store did not have. It asks the costly before-question (`abox_consistent_before`) only when the after-answer is bad, and it reports `null`, never `true`, when a check could not finish (E13). For sdd2 the tooling would:
+**The problem.** In a change that touches both a spec and its code, C22 types every strained criterion as incompleteness, which blocks the change. A criterion that was already failing before the change, and still fails, therefore blocks it too: the change is charged with an old defect. open-ontologies avoids this by computing `new_defects` against the store and asking the costly before-question only when the after-answer is bad (E13).
 
-1. Evaluate each criterion at the base. For a criterion with an approve event, that is C11's approve commit; for the rest, the merge base.
-2. Evaluate each criterion at the head.
-3. Diff the two per criterion, into **raised by this change**, **pre-existing**, and **discharged by this change**. The before-evaluation should be lazy: run it only for criteria that are strained at the head.
+**Why it is tangled with `.research/strain-kind-discriminator` (E14).** That topic withdrew "did this change raise it?" as the discriminator of strain *kind*, because it needs history (what was true before), while both truss readings use present structure or the present delta. A base-against-head evaluation brings that history input back. It would be used for a separate attribute, **charged to the change or not**, which only the gate reads, not for kind. Even so, it raises the question that topic left open.
 
-**Conflict with `.research/strain-kind-discriminator` (E14).** That topic withdrew "did this change raise it?" as the discriminator of strain *kind* (C22), because it "smuggled history" into a model that uses present structure. F3 must therefore not become an input to kind. It is a separate attribute, **charged to the change or not**, which only the gate reads. It is also computed from the present delta (base against head), not from history. Whether truss accepts a base-against-head comparison as "present delta" is the open point. Settle it there, not here.
+**The way around it.** A change can raise strain only on a criterion whose inputs the delta touched. That comes from the delta alone, with no history.
+
+- **O3 (recommended first): delta only, no base run.** A criterion is charged to the change when it is strained at the head and the delta touched its inputs. Every other strained criterion is pre-existing.
+  - This fits the delta reading and costs nothing beyond the evaluation the gate already runs.
+  - Its flaw: a change that touches the inputs of an already-failing criterion is charged with it. That is arguably right ("touched, so owned").
+- **O4 (later refinement): O3, plus a base run for criteria that are touched and strained.** A criterion already strained at the base is pre-existing. This is exact, and it is the open-ontologies behavior.
+  - **Implementation-rung criteria (tests, beneath the design spec):** a base run is cheap. Run the check at the base commit: C11's approve commit, or the merge base.
+  - **Eval-checked criteria:** a base run is costly, and an eval's verdict can flip on unchanged input. A fresh base run could therefore report a strain as raised when only noise changed.
+  - **For evals, reuse the verdict recorded at the base** (at the approve event) rather than re-running. Bind that verdict to a digest of its inputs, as open-ontologies binds a certificate to the bytes it ran on (E12). When no recorded verdict exists, fall back to O3 for that criterion.
+
+What is still open: whether O3's over-charging matters in practice, and whether O4's history input is acceptable to truss. The second belongs in strain-kind-discriminator.
 
 **Not worth borrowing:**
 

@@ -31,8 +31,8 @@ The user leaned toward Q1 as a rule on verdicts and Q2 as needing tooling. Deepe
 
 ## Open questions
 
-- Q1: O1 (a qualifier on holds) or O2 (a separate verdict word)? O1 is recommended.
-- Q2: does a base-against-head evaluation count as truss's "present delta"? Settle it in strain-kind-discriminator.
+- Q1: settled. The user chose O1, a qualifier on holds.
+- Q2: O3 (attribution by delta-touch) or O4 (plus base runs)? O3 is recommended first. Whether O4's history input is acceptable belongs in strain-kind-discriminator.
 
 ## Sources consulted
 

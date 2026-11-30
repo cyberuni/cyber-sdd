@@ -22,7 +22,7 @@ is this skill's evals.
   purpose or goal it induces is marked for the Council's approval before the spec gate.
 - R91 (directed; serves K11, R26): The implementation controller decides whether a code change is conservative: it is
   when the induced statements agree with every settled statement.
-- R92 (tentative: "I tend to think", P26; serves R65, R68): The implementation controller's set holds the code and its tests. It runs the
+- R92 (directed: P26, confirmed by the Council, Q77, 2026-11-30; serves R65, R68): The implementation controller's set holds the code and its tests. It runs the
   project's tests and evals over its functional criteria and returns each verdict; the runner decides whether a
   criterion is met. A failing eval-checked criterion, or a flaky test, counts only with a reproducing run.
 - R82 (approved, Q59; revised by the Council, F17 and O55, 2026-11-30; serves K9, R13, K11): There is one verdict record per
@@ -40,7 +40,7 @@ is this skill's evals.
   criterion, of a kind per C22), and `unevaluated`; `known-failing` is a `strained` criterion that also fails at the
   base; `declined` comes only from the Council (C24), per C26 of the criteria governance
   (`.agents/spec/governances/criteria-governance.md`).
-- R99 (tentative: "I tend to think", P26; serves R69, R92): An eval whose verdict a model decides uses a judge model that did not write
+- R99 (directed: P26, confirmed by the Council, Q77, 2026-11-30; serves R69, R92): An eval whose verdict a model decides uses a judge model that did not write
   the work.
 - R103 (approved, F16; serves R13): A failure was already there when it also fails at the change's base: a
   deterministic test is run there, and an eval-checked criterion reuses the verdict recorded there (R82). Where no

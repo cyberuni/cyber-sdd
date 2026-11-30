@@ -28,7 +28,7 @@ is this skill's evals.
   recently is changed.
 - R89 (tentative: "I tend to think", P26; serves R86): On Reconcile, the spec controller returns references to each criterion it added or
   changed, for the workflow to send down. It sends nothing down itself.
-- R79 (tentative: "I tend to think", P26; revised by an agent from the Council's decision P28, 2026-11-30; serves
+- R79 (directed: P26, confirmed by the Council, Q77, 2026-11-30; revised by an agent from the Council's decision P28, 2026-11-30; serves
   R65): Each controller reports whether its criteria hold from the verdicts that come back from below. The spec
   controller rolls each design criterion up over the mapping (R113), from the functional criteria mapped to it, reads
   the criterion's acceptance check (R114), and records both and the gate result in the spec folder's verdict record
@@ -42,7 +42,7 @@ is this skill's evals.
 - R96 (induced from R87, R80; the trace to R27 moved to the mapping, P28, 2026-11-30; revised by an agent, cold review
   2026-11-30, F21): A conflict among statements induced from code is reconciled by the spec controller, as
   the only writer of statements, by R80's order.
-- R97 (tentative: "I tend to think", P26; serves R65, R105; the traces to R100 and R101 moved to the mapping, P28,
+- R97 (directed: P26, confirmed by the Council, Q77, 2026-11-30; serves R65, R105; the traces to R100 and R101 moved to the mapping, P28,
   2026-11-30; revised by an agent with evidence: it is a review, not a gate, so R69 does not apply, cold review
   2026-11-30, F27, F21; revised by an agent from the Council's decision P27, 2026-11-30: the Oracle sits at the
   workflow, so only the Architect reviews a rung): The spec controller has its rung kept consistent, and its

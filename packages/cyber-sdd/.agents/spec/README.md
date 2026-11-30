@@ -128,7 +128,7 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
 - R62 (approved): The Council's words are read for how firm they are: firm words give a directed statement, except a
   cause or a method, which is tentative (K4); hedged words give a tentative one, and words with no lean, such as "not
   sure", give an open question, not a statement.
-- R65 (tentative: "I tend to think", P26; revised by an agent with evidence: it disagreed with R69, cold review
+- R65 (directed: P26, confirmed by the Council, Q77, 2026-11-30; revised by an agent with evidence: it disagreed with R69, cold review
   2026-11-30, F25): Only the test runner decides whether a criterion is met, by running a test or an eval. A judge
   model's verdict on an eval counts as the runner's verdict when the judge did not write the work and the verdict is
   recorded (R99, R111), and R68's reproducing-run requirement applies. A functional criterion holds when its tests or

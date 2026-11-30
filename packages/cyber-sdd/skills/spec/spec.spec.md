@@ -31,10 +31,13 @@ is this skill's evals.
 - R79 (tentative: "I tend to think", P26; serves R65): Each controller reports whether its criteria hold from the verdicts that come back
   from below. The spec controller rolls each design criterion up from the functional criteria that cite it, and
   records the result in the spec folder's verdict record (R82).
-- R95 (induced from K11, R66): The spec controller decides whether a spec change is conservative: it is when every
-  criterion keeps its ID and the same statement (R61), so its last recorded verdict still stands.
-- R96 (induced from R87, R80): A conflict among statements induced from code is reconciled by the spec controller, as
+- R95 (induced from K11, R66; serves R20; revised by an agent with evidence: a design row is judged by the spec file's
+  hash (R82, R58), so any edit makes it stale, cold review 2026-11-30, F22, F21): The spec controller decides whether a
+  spec change is conservative: it is when every criterion keeps its ID and the same statement (R61). A conservative
+  change re-computes the roll-up from the existing functional verdicts, without rerunning the implementation.
+- R96 (induced from R87, R80; serves R27; revised by an agent, cold review 2026-11-30, F21): A conflict among statements induced from code is reconciled by the spec controller, as
   the only writer of statements, by R80's order.
-- R97 (tentative: "I tend to think", P26; serves R65, R69, R105): The spec controller has its rung reviewed for consistency, and for its
+- R97 (tentative: "I tend to think", P26; serves R65, R105, R100, R101; revised by an agent with evidence: it is a
+  review, not a gate, so R69 does not apply, cold review 2026-11-30, F27, F21): The spec controller has its rung reviewed for consistency, and for its
   use cases and criteria serving its intent, by a fresh subagent that did not write it, given the Oracle's and the
   Architect's instructions. The review is part of reconciling, not the gate (K9).

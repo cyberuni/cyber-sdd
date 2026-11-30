@@ -62,6 +62,10 @@ Moved from [feature](feature/README.md) unchanged, with their states and IDs, be
 - K11 (approved) Conservative change: a change that alters the verdict of no settled statement. An edit to the
   implementation is conservative when a fresh induction agrees with every settled statement; an edit to the spec is
   conservative when every criterion keeps its ID and its verdict.
+- K13 (assumed; added by an agent, cold review 2026-11-30, F29) Rung: a level of the work. The rungs are the design
+  spec, the functional spec, and the code. Each rung above the code has one gate (R112), the check that the rung below
+  meets its criteria. Roll-up: deriving a design criterion's verdict from the verdicts of the functional criteria that
+  cite it, which the spec controller does.
 
 ## Goals
 
@@ -122,11 +126,14 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
 - R62 (approved): The Council's words are read for how firm they are: firm words give a directed statement, except a
   cause or a method, which is tentative (K4); hedged words give a tentative one, and words with no lean, such as "not
   sure", give an open question, not a statement.
-- R65 (tentative: "I tend to think", P26): Only the test runner decides whether a criterion is met, by running a test or an eval. A
-  functional criterion holds when its tests or evals pass; a design criterion holds when the functional criteria
-  derived from it hold; a criterion with nothing beneath it is unevaluated. Each controller keeps its rung
-  consistent, within itself and against the rest, and keeps the rung's use cases and criteria serving its intent, as
-  part of reconciling it; that is reconcile work, not the gate (K9).
+- R65 (tentative: "I tend to think", P26; revised by an agent with evidence: it disagreed with R69, cold review
+  2026-11-30, F25): Only the test runner decides whether a criterion is met, by running a test or an eval. A judge
+  model's verdict on an eval counts as the runner's verdict when the judge did not write the work and the verdict is
+  recorded (R99, R111), and R68's reproducing-run requirement applies. A functional criterion holds when its tests or
+  evals pass; a design criterion holds when the functional criteria derived from it hold; a criterion with nothing
+  beneath it is unevaluated. Each controller keeps its rung consistent, within itself and against the rest, and keeps
+  the rung's use cases and criteria serving its intent, as part of reconciling it; that is reconcile work, not the gate
+  (K9).
 - R67 (approved): A conflict that goes to the Council names only the smallest set of statements that conflict.
 - R68 (directed): A failing criterion that an eval checks counts as failing only with a reproducing run attached. A
   failing deterministic test is its own evidence, unless the test is flaky (its verdict changes on an unchanged
@@ -138,6 +145,9 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   the spec controller does.
 - R70 (directed): A part of the workflow gives the same outcome whether it runs inside the workflow or on its own
   skill.
+- R105 (approved, Q74): The Oracle and the Architect check each rung a change touches, against what the product is for
+  and against the architecture, and reconcile what is wrong. They keep to the change's scope: it is charged only with
+  what it caused (R13), and a wider improvement they see is proposed apart from the change.
 
 How changes are managed, the procedure behind these outcomes, is in the functional specs beside the skills, in
 cyber-truss's terms: `skills/feature/feature.spec.md` for the workflow, and `skills/spec/spec.spec.md` and
@@ -146,6 +156,17 @@ cyber-truss's terms: `skills/feature/feature.spec.md` for the workflow, and `ski
 ## Open questions
 
 None.
-- R105 (approved, Q74): The Oracle and the Architect check each rung a change touches, against what the product is for
-  and against the architecture, and reconcile what is wrong. They keep to the change's scope: it is charged only with
-  what it caused (R13), and a wider improvement they see is proposed apart from the change.
+
+## References
+
+Child specs:
+
+- [feature](feature/README.md), [spec](spec/README.md), [implement](implement/README.md),
+  [steer](steer/README.md), [hone](hone/README.md), [init](init/README.md), [config](config/README.md)
+
+Functional specs:
+
+- [`skills/feature/feature.spec.md`](../../skills/feature/feature.spec.md), the workflow
+- [`skills/spec/spec.spec.md`](../../skills/spec/spec.spec.md), the spec set's controller
+- [`skills/implement/implement.spec.md`](../../skills/implement/implement.spec.md), the implementation set's
+  controller

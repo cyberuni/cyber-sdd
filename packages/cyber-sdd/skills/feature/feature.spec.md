@@ -46,7 +46,7 @@ is this skill's evals.
   implementation controller induce statements from the code and comparing them with the spec's.
 - R106 (directed, Q75; serves R86): A change that adds or changes criteria is followed through by the workflow that is
   already running it, down to the test runner; no other workflow is notified.
-- R107 (tentative, Q75; serves R86, UC5.4): A change that induces a change of intent fans out upward: every feature
+- R107 (tentative, Q75; serves R86, UC3.2; revised by an agent with evidence: UC5.4 is about shared implementation, not fan-out of an induced intent, cold review 2026-11-30, F27): A change that induces a change of intent fans out upward: every feature
   whose spec the induced statements touch is reconciled, not only the one the change started from. Within one session
   the running workflow carries each such feature as its own change; a feature it cannot carry is recorded as an issue
   in the project tracker, carrying the intent and references to its criteria, standing in for cyber-truss's routed job

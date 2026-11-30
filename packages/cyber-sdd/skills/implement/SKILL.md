@@ -57,16 +57,18 @@ Only the test runner decides whether a criterion is met; no subagent judges one.
    none of the criterion's inputs. Mark it `known-failing` with its reason, report it apart from the change's own
    failures, and do not let it fail the gate.
 6. Record one row per criterion in the verdict record beside the functional spec (`<name>.verdicts.md` beside
-   `<name>.spec.md`): the ID, the verdict (`holds`, `strained`,
-   `unevaluated`, or `declined`), what it judged (the change's `git patch-id --stable` against its base),
+   `<name>.spec.md`): the ID, the verdict (`holds`, `strained` with its kind per C22 of the criteria governance,
+   `known-failing`, or `unevaluated`; `declined` comes only from the Council, per C24), what it judged (the functional spec file's
+   `git hash-object`, the commit (HEAD) it ran against, and the change's `git patch-id --stable` against its base),
    the date, and the unsettled statements a `holds` rests on. A row whose record no longer matches the work reads as
    `unevaluated`.
-7. Pass only when the script passes and every referenced functional criterion holds.
+7. Pass only when the script passes and every referenced functional criterion is `holds` or `known-failing`;
+   `unevaluated`, `strained`, and `declined` do not pass.
 
 ## Done when
 
 - **C1.** No statement was written to a spec file; induced statements were returned to the caller.
 - **C2.** Each induced statement names a file and a symbol, and each induced purpose or goal is marked for the
   Council.
-- **C3.** No subagent judged a criterion, and the gate's verdict rows carry the change's patch-id, and no failure without a reproducing run, where one is
+- **C3.** No subagent judged a criterion, and the gate's verdict rows carry the functional spec's hash, the commit, and the change's patch-id, and no failure without a reproducing run, where one is
   required, counted.

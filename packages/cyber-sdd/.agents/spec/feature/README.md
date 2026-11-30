@@ -74,8 +74,11 @@ K1 to K11 are in the parent, [SDD](../README.md), and hold for every child.
     Council.
   - UC1.3 (approved): the intent is too vague to state a single purpose. The Council is asked to narrow it, or to
     split it into several features.
-  - UC1.4 (approved, G7): a gate fails. The agent revises unsettled statements or the implementation until it passes; a
-    fix that needs a settled statement changed goes to the Council.
+  - UC1.4 (approved, G7; revised by the Council, F26, 2026-11-30): a gate fails. The agent revises unsettled statements
+    or the implementation until it passes; a fix that needs a settled statement changed goes to the Council. An unsettled
+    statement is revised after a failed verdict only with evidence that the statement, not the code, was wrong; each
+    such revision is recorded and listed in the hand-off. Without that evidence the fix goes to the code, or to the
+    Council.
   - UC1.5 (directed, G6): the result misses the Council's need. Most often the Council restates or clarifies what it
     wants, and its words are placed as the parent's R1 says and run as an update (G2). Otherwise, or as well, the
     Council reads the middle to find what went wrong, and approves or edits statements there. When the criteria
@@ -357,7 +360,9 @@ IDs are shared with the parent, [SDD](../README.md), whose criteria every use ca
 
 - R54 (induced from UC1.4, UC1.7, UC2.6, G7): when a gate fails, the agent revises unsettled statements (as K7
   allows) or the implementation, and a fix that needs a settled statement changed goes to the Council; after two
-  failed revisions of the same failure it stops revising and the failure goes to the Council (UC1.7).
+  failed revisions of the same failure it stops revising and the failure goes to the Council (UC1.7). It revises an
+  unsettled statement only with evidence that the statement, not the code, was wrong, and lists each such revision in
+  the hand-off (UC1.4).
 - R78 (assumed): when a gate still fails after two failed revisions of the same failure, the failure goes to the
   Council with the failing lines.
 - R59 (approved): The Council's words reach this workflow's statements as the parent's R1 to R5 say, and the result
@@ -368,8 +373,8 @@ parent, [SDD](../README.md).
 
 ## Open questions
 
-- Q65: The assumed statements (G4, A2 to A4, UC2.5, UC4.1 to UC4.3, UC5.2, UC5.4, UC6 and UC7's inputs and extensions,
-  and the criteria induced only from them) are kept unconfirmed by the Council's choice, to see how far the workflow
+- Q65 (revised by an agent, cold review 2026-11-30, F28): The assumed statements (G4, K12, A2 to A4, UC1.7, UC2.5,
+  UC2.7, UC3.6 to UC3.8, UC4.1 to UC4.4, UC5.2, UC5.4, UC5.5, UC6 and UC7's inputs and extensions, UC8, R71, R72, and R74 to R78, and the criteria induced only from them, such as R100 to R102 from UC8) are kept unconfirmed by the Council's choice, to see how far the workflow
   gets with the least input (2026-11-30). The result of each change lists the ones it rests on (R7).
 - Q66: Statements placed before the parent's R3 do not cite where the Council's words are. They are known-failing against
   R3, not charged to a later change (R13).
@@ -379,6 +384,10 @@ parent, [SDD](../README.md).
 - Q69: Is telling the Council and changing nothing right when the named feature does not exist (UC2.7, UC3.6, UC4.4,
   UC5.5, R71, R72, R74, R75)? It is assumed.
 - Q70: Is the Oracle's and the Architect's check at each rung (UC8, R100 to R102) the right shape? It is assumed.
+- Q76: Only `/feature create` is built (UC1, its criteria R6 to R12, and the criteria for every use case as far as they apply to it). Not
+  built yet: update by statement edit or by implementation edit (UC2, UC3), deprecate (UC4), delete (UC5), save (UC6),
+  and resume (UC7), and so the criteria derived from them (R14 to R52, R71 to R77). UC8 and R100 to R102 run inside
+  `/feature create` only. A request for another verb changes nothing and is told so.
 
 ## References
 

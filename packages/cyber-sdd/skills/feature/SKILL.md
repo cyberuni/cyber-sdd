@@ -94,10 +94,10 @@ returns a conflict with a settled statement instead of resolving it.
 5. **Carry the verdicts up.** Send each verdict to `spec`, which rolls up each design criterion from the functional
    criteria that cite it and records the result in the design spec folder's `verdicts.md`. Judge no criterion yourself.
 6. **Hand off.** Commit the work as the repository's conventions say. Report to the Council: the purpose, the goals,
-   what the result does, the roll-up of each criterion's verdict, each criterion placed from the Council's words with
+   what the result does, the roll-up of each criterion's verdict (with the design criteria no functional criterion cites, listed as untraced), each criterion placed from the Council's words with
    its verdict, every statement overridden, the unsettled statements the result rests on (tentative first), the
    features recorded as issues (see Fan-out), and the questions only it can answer.
-   When the branch has a pull request, put the verdicts in its description. Do not push unless the Council asked.
+   The report includes the verdicts, for the Council to use as it sees fit. Do not push unless the Council asked.
 
 ## Fan-out
 

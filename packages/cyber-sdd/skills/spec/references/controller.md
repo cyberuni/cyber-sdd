@@ -62,9 +62,10 @@ Receives a change that landed in the spec set, or statements induced from code.
    only with evidence. Return any conflict that holds a settled statement, naming only the smallest set of statements
    that conflict, so the workflow takes it to the Council.
 4. Keep the rung consistent, and keep its use cases and criteria serving its intent. Have a fresh subagent that did
-   not write the spec review both, read-only, with the Oracle's and the Architect's instructions when you have them. It
-   checks the rung the change touches and reconciles what is wrong within the change's scope; a wider improvement is
-   proposed apart from the change. This review is part of Reconcile, not the gate (K9).
+   not write the spec review both, with the Oracle's and the Architect's instructions when you have them. The reviewer
+   is read-only: it only reports what is wrong in the rung the change touches, within the change's scope; a wider
+   improvement is proposed apart from the change. You are the only writer (R87), so you apply the fixes. This review is
+   part of Reconcile, not the gate (K9).
 5. Return what you kept, changed, and added, with references to each criterion you added or changed. Send nothing down
    yourself: the workflow sends the references to `implement`.
 
@@ -77,14 +78,20 @@ tentative first.
 Receives the verdicts the workflow carries up from `implement`: one per functional criterion. Only the test runner
 decides a criterion, so this call judges nothing.
 
-- A design criterion holds when the functional criteria that cite it hold. If any of them fails, it fails; if none
-  cites it, it is `unevaluated`.
+- A design criterion holds when the functional criteria that cite it hold. If any of them is `strained`, it is
+  `strained`; if none
+  cites it, it is `unevaluated` and is listed as untraced in the hand-off. A design criterion whose only failing
+  functional criteria are `known-failing` is itself `known-failing`, not `strained` (R13).
+- Only `holds` and `known-failing` pass the gate. `unevaluated`, `strained`, and `declined` do not.
 - Record each criterion's verdict in the design spec's verdict record, and report whether the spec's criteria hold.
 
 ### Verdict record
 
 Each rung keeps its own verdict record beside its spec. This one is `verdicts.md` in the design spec folder, written by the roll-up; `implement` writes the functional record beside the functional spec. One row per criterion: the ID, the verdict
-(`holds`, `strained`, `unevaluated`, or `declined`), what it judged, and the date. For a design criterion, what it
-judged is the spec file's `git hash-object`. A row whose record no longer matches the work reads as `unevaluated`. A
+(`holds`, `known-failing`, `strained`, `unevaluated`, or `declined`), what it judged, and the date. `strained` is an
+unmet criterion, of the kind C22 of the criteria governance (`.agents/spec/governances/criteria-governance.md`) gives;
+`declined` comes only from the Council (C24), never from the test runner. A functional row judged the functional spec file's `git hash-object`, the commit
+(HEAD) it ran against, and the change's `git patch-id --stable`. A design row judged the spec file's `git hash-object`
+and the functional rows it rolled up. A row whose record no longer matches the work reads as `unevaluated`. A
 `holds` that rests on unsettled statements names them. A criterion already failing at the change's base is marked
 `known-failing` with its reason.

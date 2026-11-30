@@ -31,9 +31,14 @@ is this skill's evals.
   record. One row per criterion holds its verdict, what was judged (the spec file's `git hash-object`, or the change's
   `git patch-id --stable` against its base), and the date. A row whose record no longer matches the work reads as
   unevaluated.
-- R98 (induced from R82, R13, C26 of the criteria governance): A verdict in a rung's record is one of `holds`,
-  `strained`, `unevaluated`, or `declined`. A `holds` that rests on unsettled statements names them. A criterion that
-  was already failing at the change's base is marked `known-failing` with its reason, and does not fail the rung's gate (K9).
+- R98 (induced from R82, R13, C26 of the criteria governance; revised by an agent with evidence: the verdicts that pass
+  a gate were unstated, cold review 2026-11-30, F20): A verdict in a rung's record is one of `holds`, `strained`,
+  `unevaluated`, or `declined`. A `holds` that rests on unsettled statements names them. A criterion that was already
+  failing at the change's base is marked `known-failing` with its reason. Only `holds` and `known-failing` pass a
+  gate (K9); `unevaluated`, `strained`, and `declined` do not. The runner decides `holds`, `strained` (an unmet
+  criterion, of a kind per C22), and `unevaluated`; `known-failing` is a `strained` criterion that also fails at the
+  base; `declined` comes only from the Council (C24), per C26 of the criteria governance
+  (`.agents/spec/governances/criteria-governance.md`).
 - R99 (tentative: "I tend to think", P26; serves R69, R92): An eval whose verdict a model decides uses a judge model that did not write
   the work.
 - R103 (approved, F16; serves R13): A failure was already there when it also fails at the change's base: a
@@ -43,7 +48,7 @@ is this skill's evals.
   reason, so the next change does not find it again.
 - R108 (directed; serves R65): On Reconcile, the implementation controller keeps its rung consistent: the code's
   interfaces stay consistent with the rest of the code, and the code that uses a changed interface is updated to it.
-- R110 (induced from R105, R97): The implementation controller has its rung reviewed for consistency, and for its
+- R110 (induced from R105, R97; serves R100, R101; revised by an agent, cold review 2026-11-30, F21): The implementation controller has its rung reviewed for consistency, and for its
   use cases and criteria serving its intent, by a fresh subagent given the Oracle's and the Architect's
   instructions, as part of reconciling it.
 - R111 (induced from R99, R82): Each verdict an eval's model decides records the judge model, so a judge that wrote

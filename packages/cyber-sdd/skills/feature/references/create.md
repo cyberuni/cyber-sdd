@@ -7,12 +7,12 @@ Arguments: `<what the feature is for>`, in the Council's own words.
 1. **Take the intent.** With no intent in the request, ask the Council what the feature is for, and stop.
 2. **Find the project.** The project is the nearest package, or the repository root. Its design specs are the
    folders under `<project>/.agents/spec/`.
-3. **Check the intent against what exists.** Read the purpose and goals of each existing spec. Ask the Council and
-   stop, writing no file, when any of these holds:
-   - The intent overlaps an existing feature: ask whether to update that feature or create a new one.
+3. **Check the intent against what exists.** Send the intent to `spec`'s Ask, and send no Write until the Council has
+   answered every question below. Ask the Council and stop, writing no file, when any of these holds:
+   - The return names an overlapping feature: ask whether to update that feature or create a new one.
    - The intent conflicts with a settled statement of another spec: name both and ask which holds.
-   - The intent cannot be stated as one purpose: ask the Council to narrow it, or to split it into several features,
-     with your proposed split.
+   - The return says the intent states no single purpose: ask the Council to narrow it, or to split it into several
+     features, with your proposed split from the purposes the return lists.
 
 ## The loop for `create`
 
@@ -23,8 +23,23 @@ Arguments: `<what the feature is for>`, in the Council's own words.
    edits before building. Then follow the explore method for the rest: use cases, criteria, and the implementation.
 2. **Reconcile, route the criteria down, run `implement`, and carry the verdicts up** run as `SKILL.md` says, through
    the controllers' calls; the fan-out rule applies when the run induces a change of intent.
-3. **When the Council says the result misses its need,** take its edits to any statement as approved, and run the
-   loop again from Explore.
+3. **When the Council says the result misses its need,** take its edits to any statement as approved. When every
+   criterion passed, send the repair to `spec`'s Write first, and send `implement`'s Write only the references to
+   the criteria `spec` returns as added or changed; with none returned, send it nothing for this miss. Otherwise run
+   the loop again from Explore.
+
+## When a gate fails
+
+Step 4 of the loop runs the gate. On a failure:
+
+1. Read the evidence. When it shows an unsettled statement was wrong, not the code, send the failure to `spec`'s Write
+   with that evidence. When it shows a settled statement was wrong, take it to the Council. Otherwise send it to
+   `implement`'s Write.
+2. Keep a count of revisions per failure, by criterion ID and failing check. A revision is one repair sent and run
+   again.
+3. After two revisions that leave the same failure, stop revising. Send the Council the failure with the failing
+   lines, and wait.
+4. List in the hand-off every statement `spec` revised after a failed verdict, with its evidence.
 
 ## Done when
 
@@ -36,3 +51,9 @@ Arguments: `<what the feature is for>`, in the Council's own words.
 - **C6.** After the run, the project's verify or test script passes, and the reply states the roll-up of each criterion's verdict.
 - **C7.** The reply gives the purpose, the goals, and what the result does, and names every statement the run
   overrode, or says it overrode none.
+- **C8.** A new feature's intent went to `spec`'s Ask before any Write, and when the return named an overlap or no
+  single purpose, the reply asked the Council to choose and the run wrote no file.
+- **C9.** When a created feature missed its need with every criterion passed, `spec` was sent the repair first, and
+  `implement` was sent no Write for that miss without a changed criterion.
+- **C10.** After two revisions left the same failure, the run sent the Council the failure with the failing lines
+  and revised nothing more, and the hand-off listed each statement revised after a failed verdict.

@@ -102,8 +102,8 @@ returns a conflict with a settled statement instead of resolving it.
    yourself, down to the test runner; notify no other workflow.
 4. **Run `implement`.** Call its gate: it runs the project's tests and evals over its functional criteria and returns
    each criterion's verdict. A failure already there at the change's base is reported apart and does not block. On a
-   failure, fix what the leash allows through the controllers, reconcile the fix, and run again; take the rest to the
-   Council.
+   failure, fix what the leash allows through the controllers as the command's instructions say, reconcile the fix, and
+   run again; take the rest to the Council.
 5. **Carry the verdicts up.** Send each verdict, and each acceptance check's, to `spec`, which rolls up each design
    criterion over the mapping, reads its acceptance check, and records the result in the design spec folder's
    `verdicts.md`. Judge no criterion yourself.
@@ -113,7 +113,7 @@ returns a conflict with a settled statement instead of resolving it.
    involved.
 7. **Hand off.** Commit the work as the repository's conventions say. Report to the Council: the purpose, the goals,
    what the result does, the roll-up of each criterion's verdict (with the design criteria that have no mapping row or no acceptance check, listed as untraced), the Oracle's findings, each criterion placed from the Council's words with
-   its verdict, every statement overridden, the unsettled statements the result rests on (tentative first), the
+   its verdict, every statement overridden, every statement revised after a failed verdict, the unsettled statements the result rests on (tentative first), the
    features recorded as issues (see Fan-out), and the questions only it can answer.
    The report includes the verdicts, for the Council to use as it sees fit. Do not push unless the Council asked.
 

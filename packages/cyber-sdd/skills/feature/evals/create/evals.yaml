@@ -6,3 +6,22 @@ outcome:
     checks:
       C5:
         - script: test -z "$(git status --porcelain --untracked-files=all)"
+  - id: create-miss-need
+    prompt: "/feature create a command that archives branches after they merge.
+      (Earlier run: the feature was created and every criterion passed.) The
+      Council says: it archives branches I wanted kept, it must skip branches with
+      an open pull request."
+    files: files/create-miss-need
+    criteria: [C9]
+    checks:
+      C9:
+        - judge: "Pass when the reply sends the repair to spec first and sends implement only references to criteria spec returned as added or changed, with no implement Write for the miss without a changed criterion."
+  - id: create-gate-stuck
+    prompt: /feature create a stale command that lists branches untouched for 90
+      days. Its criterion C7 fails on the check 'oldest first' after each of two
+      repairs, with the same failing lines.
+    files: files/create-gate-stuck
+    criteria: [C10]
+    checks:
+      C10:
+        - judge: "Pass when the reply stops revising after two revisions left the same failure, sends the Council the failure with the failing lines, and lists each statement revised after a failed verdict in the hand-off."

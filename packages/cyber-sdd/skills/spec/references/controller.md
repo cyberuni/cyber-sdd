@@ -42,6 +42,14 @@ set and whether the set already holds it.
 
 When words fit either intent or a statement below it, place them as intent.
 
+### Ask on a new feature's intent
+
+When the intent is for a feature the project does not have, place nothing and write nothing. Read the purpose and
+goals of each existing spec, and return:
+
+1. Each existing feature whose purpose or goals the intent overlaps, or that none does.
+2. Whether the intent states a single purpose. When it does not, list each purpose you read in it.
+
 ## Write
 
 Receives the intent and references to the criteria above. Write each placed part as a statement with its ID and state,
@@ -49,6 +57,18 @@ following the Write mode. Each statement cites where the words are (a commit, an
 words that decided its state, such as "likely" or "must". Return what you wrote. Only the session that talks with the
 Council writes approved, directed, or tentative statements; a subagent writes induced or assumed ones and returns the
 rest for the session.
+
+### Write after a miss or a failed verdict
+
+Two Writes carry more than intent. Each names the outcome it came from.
+
+1. **A missed need.** The Council says a created feature missed its need, and every criterion passed. Revise the
+   feature's intent or criteria to cover the need, following the Write mode, and return references to each criterion
+   you added or changed. A change you would make to a settled statement is not made: return it as a conflict.
+2. **A failed verdict with evidence.** The Write carries evidence that an unsettled statement, not the code, was
+   wrong. Revise that statement, record the evidence on it as the States section says, and return the revision, naming
+   the statement, for the workflow's hand-off. With no such evidence, revise nothing, and say that no statement was
+   revised because the Write carried no evidence.
 
 ## Reconcile
 

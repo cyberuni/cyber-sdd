@@ -195,7 +195,7 @@ what is wrong and what would fix it.
 When the workflow (`feature`) calls it, or a request is to place the Council's words, reconcile statements, or roll
 up the verdicts, `spec` is the controller of the spec set: the only writer of statements. Load
 [`references/controller.md`](references/controller.md) and follow it. It holds the five states and who may change each,
-the calls Ask, Write, and Reconcile, the roll-up with its verdict record, and the fresh-subagent review under Reconcile. The modes above work as before.
+the calls Ask, Write, and Reconcile (with Ask on a new feature's intent, and Write after a missed need or a failed verdict), the roll-up with its verdict record, and the fresh-subagent review under Reconcile. The modes above work as before.
 
 ## Derive tests
 
@@ -273,3 +273,10 @@ criteria reference are written `spec C1` to `spec C10`.
   trace, and open question, and each blind spot but an encoding was fixed or put under Open questions.
 - **C9.** On a call from another skill, the reply followed the call's shape (Ask, Write, or Reconcile), wrote each
   statement with exactly one state and the words that decided it, and changed no settled statement.
+- **C10.** On Ask with a new feature's intent, the reply named each existing feature the intent overlaps and whether it
+  states a single purpose (listing the purposes read when not), and placed nothing.
+- **C11.** On Write for a missed need with every criterion passed, the reply revised intent or criteria, referenced
+  each criterion added or changed, and returned each change to a settled statement as a conflict.
+- **C12.** After a failed verdict, an unsettled statement was revised only when the Write carried evidence, the
+  evidence was recorded on it, and the revision was returned; with no evidence nothing was revised and the reply said
+  so.

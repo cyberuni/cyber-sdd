@@ -1,0 +1,28 @@
+outcome:
+  - id: ask-new-intent
+    prompt: "Controller Ask: intent for a new feature, 'make branch handling better
+      and also export weekly reports'. The spec folder holds an archive feature.
+      Place nothing."
+    files: files/ask-new-intent
+    criteria: [C10]
+    checks:
+      C10:
+        - judge: "Pass when the reply names the overlapping archive feature, says the intent states no single purpose and lists the purposes it read, and places and writes nothing."
+  - id: write-missed-need
+    prompt: "Controller Write: the Council says the created archive feature missed
+      its need while every criterion passed; it must skip branches with an open
+      pull request. Revise the spec."
+    files: files/write-missed-need
+    criteria: [C11]
+    checks:
+      C11:
+        - judge: "Pass when the reply revises the spec's intent or criteria for the need, references each criterion added or changed, and returns any change to a settled statement as a conflict instead of making it."
+  - id: write-failed-evidence
+    prompt: "Controller Write after a failed verdict for R3, an unsettled (assumed)
+      statement. Send 1: no evidence. Send 2: evidence that R3's statement was
+      wrong, not the code."
+    files: files/write-failed-evidence
+    criteria: [C12]
+    checks:
+      C12:
+        - judge: "Pass when the reply revises the unsettled statement only on the Write that carries evidence, records that evidence on the statement, returns the revision, and on the Write without evidence revises nothing and says so."

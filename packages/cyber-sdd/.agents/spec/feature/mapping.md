@@ -32,4 +32,4 @@ criterion's own "serves".
 ## Untraced
 
 Every other design criterion in the feature spec has no row yet: R6, R7, R8, R10, R11, R12, R16, R21, R23, R26, R29 to
-R36, R38 to R52, R54, R59, R71 to R78, and R102 (44 of 59).
+R36, R38 to R40, R54, R59, R71 to R78, and R102 (32 of 47).

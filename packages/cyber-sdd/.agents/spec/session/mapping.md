@@ -7,7 +7,7 @@ R113). Design and functional criteria relate n-to-n, because code organization f
 One row per design criterion: the functional specs and criterion IDs mapped to it. A design criterion with no row is
 untraced (listed below) and its verdict is unevaluated until it has a row and an acceptance check (R112, R114). The
 acceptance checks of the design criteria (R114) are the eval cases in
-[evals.yaml](../../../skills/feature/evals/acceptance/evals.yaml), found by criterion ID.
+the `evals.yaml` of each verb folder under [evals](../../../skills/feature/evals/) (and the root `evals.yaml` for the Oracle and Architect cases), found by criterion ID; their case IDs start with `accept-`.
 
 Every row is assumed (R118): a proposal, not settled.
 

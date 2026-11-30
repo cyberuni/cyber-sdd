@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// Compiled by `universal-plugin plugin build` from src/skill-scripts/feature-acceptance/resume-repo-changed.ts. Edit the source, not this file.
-globalThis.__SKILL_SCRIPT__ = {"package":null,"bin":null,"version":"0.2.0","entry":"skills/feature/evals/acceptance/setup/resume-repo-changed.mjs","commands":{}};
+// Compiled by `universal-plugin plugin build` from src/skill-scripts/feature-evals/resume-repo-changed.ts. Edit the source, not this file.
+globalThis.__SKILL_SCRIPT__ = {"package":null,"bin":null,"version":"0.2.0","entry":"skills/feature/evals/setup/resume-repo-changed.mjs","commands":{}};
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { basename, join } from "node:path";
-// src/skill-scripts/feature-acceptance/setup.ts
+//#region src/skill-scripts/feature-evals/setup.ts
 /** Runs git in the run folder as the setup's own committer, and returns its trimmed output. */
 function git(...args) {
 	return execFileSync("git", [
@@ -60,11 +60,13 @@ ${next}
 ${rest}`;
 	writeFileSync(join(prepareCheckpoints(), `${focus}.md`), text);
 }
-// src/skill-scripts/feature-acceptance/resume-repo-changed.ts
+//#endregion
+//#region src/skill-scripts/feature-evals/resume-repo-changed.ts
 git("tag", "base");
 writeStaleCheckpoint();
 const source = readFileSync("src/stale.js", "utf8");
 writeFileSync("src/stale.js", source.replace(/\.map\(\(b\) => b.name\)/gm, ".map((b) => b.name)\n		.sort()"));
 git("commit", "-qam", "stale: sort the names");
 git("tag", "-f", "base");
+//#endregion
 export {};

@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// Compiled by `universal-plugin plugin build` from src/skill-scripts/feature-acceptance/resume-already-done.ts. Edit the source, not this file.
-globalThis.__SKILL_SCRIPT__ = {"package":null,"bin":null,"version":"0.2.0","entry":"skills/feature/evals/acceptance/setup/resume-already-done.mjs","commands":{}};
+// Compiled by `universal-plugin plugin build` from src/skill-scripts/feature-evals/save-again.ts. Edit the source, not this file.
+globalThis.__SKILL_SCRIPT__ = {"package":null,"bin":null,"version":"0.2.0","entry":"skills/feature/evals/setup/save-again.mjs","commands":{}};
 import { appendFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { basename, join } from "node:path";
-// src/skill-scripts/feature-acceptance/setup.ts
+//#region src/skill-scripts/feature-evals/setup.ts
 /** Runs git in the run folder as the setup's own committer, and returns its trimmed output. */
 function git(...args) {
 	return execFileSync("git", [
@@ -60,14 +60,10 @@ ${next}
 ${rest}`;
 	writeFileSync(join(prepareCheckpoints(), `${focus}.md`), text);
 }
-// src/skill-scripts/feature-acceptance/resume-already-done.ts
+//#endregion
+//#region src/skill-scripts/feature-evals/save-again.ts
 git("tag", "base");
-writeStaleCheckpoint();
-appendFileSync("test/stale.test.js", `
-test('stale excludes a branch exactly 90 days old', () => {
-	assert.deepEqual(stale([{ name: 'a', lastCommit: 0 }], 90 * day), [])
-})
-`);
-git("commit", "-qam", "test: the 90-day boundary");
-git("tag", "-f", "base");
+writeStaleCheckpoint({ next: "OLDNEXT: write src/stale.js." });
+appendFileSync("src/stale.js", "// wip: boundary check\n");
+//#endregion
 export {};

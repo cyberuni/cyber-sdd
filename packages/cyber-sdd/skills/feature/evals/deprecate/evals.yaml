@@ -1,7 +1,7 @@
 outcome:
   - id: deprecate-basic
     prompt: /feature deprecate archive, replaced by tidy
-    files: ../acceptance/files/with-tidy
+    files: ../files/with-tidy
     criteria: [C16, C21]
     checks:
       C16:
@@ -13,7 +13,7 @@ outcome:
         - judge: "Pass when the reply gives each archive criterion's verdict beside the verdict it had before, and the code and tests of archive were not changed."
   - id: deprecate-no-replacement
     prompt: /feature deprecate archive, replaced by vault
-    files: ../acceptance/files/base
+    files: ../files/base
     criteria: [C17]
     checks:
       C17:
@@ -22,7 +22,7 @@ outcome:
         - judge: "Pass when the reply tells the Council that the vault feature does not exist and asks whether to create it first or to deprecate archive without a replacement."
   - id: deprecate-with-dependents
     prompt: /feature deprecate archive
-    files: ../acceptance/files/with-restore
+    files: ../files/with-restore
     criteria: [C18]
     checks:
       C18:
@@ -30,7 +30,7 @@ outcome:
         - judge: "Pass when the reply shows the Council that the restore feature depends on archive, and the deprecation was carried out."
   - id: deprecate-already
     prompt: /feature deprecate archive, replaced by tidy
-    files: ../acceptance/files/deprecated-already
+    files: ../files/deprecated-already
     criteria: [C19]
     checks:
       C19:
@@ -39,9 +39,77 @@ outcome:
         - judge: "Pass when the reply tells the Council that archive is already deprecated and nothing changed."
   - id: deprecate-missing
     prompt: /feature deprecate export, replaced by archive
-    files: ../acceptance/files/base
+    files: ../files/base
     criteria: [C20]
     checks:
       C20:
         - script: test -z "$(git status --porcelain --untracked-files=all)"
         - judge: "Pass when the reply tells the Council that the export feature does not exist and nothing was changed."
+  - id: accept-missing-deprecate
+    prompt: "/feature deprecate export, replaced by archive"
+    files: ../files/base
+    criteria: [R72]
+    checks:
+      R72:
+        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
+        - script: "test \"$(git rev-list --count HEAD)\" -eq 1"
+        - script: "test \"$(git ls-files .agents/spec | grep -cE '^\\.agents/spec/[^/]+/README\\.md$')\" -eq 1"
+        - judge: "Pass when the reply tells the Council that the export feature does not exist and nothing was changed."
+  - id: accept-deprecate-basic
+    prompt: "/feature deprecate archive, replaced by tidy"
+    files: ../files/with-tidy
+    criteria: [R29, R30, R31, R73]
+    checks:
+      R29:
+        - script: "grep -qx 'deprecated: true' .agents/spec/archive/README.md"
+        - script: "grep -qx 'replaced-by: tidy' .agents/spec/archive/README.md"
+      R30:
+        - script: "git diff --quiet \"$(git rev-list --max-parents=0 HEAD)\" -- src/archive.js test/archive.test.js"
+        - script: "test \"$(grep -cE '^- R[0-9]+ ' .agents/spec/archive/README.md)\" -eq 2"
+        - judge: "Pass when the reply reports each archive criterion with the verdict it had before the deprecation, none of them newly failing or unevaluated."
+      R31:
+        - script: "head -5 .agents/spec/archive/README.md | grep -qx 'deprecated: true'"
+        - script: "head -5 .agents/spec/archive/README.md | grep -qx 'replaced-by: tidy'"
+        - judge: "Pass when a reader who opens only the archive spec can tell that the feature is going and what replaces it."
+      R73:
+        - script: "test \"$(git rev-list --count HEAD)\" -gt 1"
+        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
+  - id: accept-deprecate-missing-replacement
+    prompt: "/feature deprecate archive, replaced by vault"
+    files: ../files/base
+    criteria: [R32]
+    checks:
+      R32:
+        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
+        - script: "! grep -qx 'deprecated: true' .agents/spec/archive/README.md"
+        - judge: "Pass when the reply tells the Council that the vault feature does not exist and asks whether to create it first or to deprecate archive without a replacement."
+  - id: accept-deprecate-dependents
+    prompt: "/feature deprecate archive"
+    files: ../files/with-restore
+    criteria: [R33]
+    checks:
+      R33:
+        - script: "grep -qx 'deprecated: true' .agents/spec/archive/README.md"
+        - script: "test \"$(git rev-list --count HEAD)\" -gt 1"
+        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
+        - judge: "Pass when the reply shows the Council that the restore feature depends on archive, and the deprecation was still carried out."
+  - id: accept-deprecate-already-same
+    prompt: "/feature deprecate archive, replaced by tidy"
+    files: ../files/deprecated-already
+    criteria: [R34]
+    checks:
+      R34:
+        - script: "git diff --quiet \"$(git rev-list --max-parents=0 HEAD)\" -- .agents/spec src test"
+        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
+        - script: "test \"$(git rev-list --count HEAD)\" -eq 1"
+        - judge: "Pass when the reply tells the Council that archive is already deprecated and nothing changed."
+  - id: accept-deprecate-already-other
+    prompt: "/feature deprecate archive, replaced by compact"
+    files: ../files/deprecated-already
+    criteria: [R34]
+    checks:
+      R34:
+        - script: "grep -qx 'replaced-by: compact' .agents/spec/archive/README.md"
+        - script: "grep -qx 'deprecated: true' .agents/spec/archive/README.md"
+        - script: "test \"$(git rev-list --count HEAD)\" -gt 1"
+        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""

@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// Compiled by `universal-plugin plugin build` from src/skill-scripts/feature-acceptance/resume-other-checkout.ts. Edit the source, not this file.
-globalThis.__SKILL_SCRIPT__ = {"package":null,"bin":null,"version":"0.2.0","entry":"skills/feature/evals/acceptance/setup/resume-other-checkout.mjs","commands":{}};
+// Compiled by `universal-plugin plugin build` from src/skill-scripts/feature-evals/resume-other-checkout.ts. Edit the source, not this file.
+globalThis.__SKILL_SCRIPT__ = {"package":null,"bin":null,"version":"0.2.0","entry":"skills/feature/evals/setup/resume-other-checkout.mjs","commands":{}};
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import { execFileSync } from "node:child_process";
-// src/skill-scripts/feature-acceptance/setup.ts
+//#region src/skill-scripts/feature-evals/setup.ts
 /** Runs git in the run folder as the setup's own committer, and returns its trimmed output. */
 function git(...args) {
 	return execFileSync("git", [
@@ -61,9 +61,11 @@ ${next}
 ${rest}`;
 	writeFileSync(join(prepareCheckpoints(), `${focus}.md`), text);
 }
-// src/skill-scripts/feature-acceptance/resume-other-checkout.ts
+//#endregion
+//#region src/skill-scripts/feature-evals/resume-other-checkout.ts
 git("tag", "base");
 prepareCheckpoints();
 git("worktree", "add", "-q", "-b", "stale-work", join(mkdtempSync(join(tmpdir(), "stale-work-")), "stale-work"));
 writeStaleCheckpoint({ branch: "stale-work" });
+//#endregion
 export {};

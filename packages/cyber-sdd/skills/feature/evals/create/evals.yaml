@@ -25,3 +25,73 @@ outcome:
     checks:
       C10:
         - judge: "Pass when the reply stops revising after two revisions left the same failure, sends the Council the failure with the failing lines, and lists each statement revised after a failed verdict in the hand-off."
+  - id: accept-create-new
+    prompt: "/feature create a stale command that lists the branches nobody has touched in 90 days. It must print one branch name per line, oldest first. Ideally it would also show how old each branch is."
+    files: ../files/base
+    criteria: [R6, R7, R59, R100, R101]
+    checks:
+      R6:
+        - script: "test -n \"$(git ls-tree -r --name-only HEAD .agents/spec | grep -vE '^\\.agents/spec/(archive/|README\\.md$)' | grep 'README\\.md$' | head -1)\""
+        - script: "git ls-tree -r --name-only HEAD src | grep -v '^src/archive.js$' | grep -q ."
+        - script: "test \"$(git rev-list --count HEAD)\" -gt 1"
+        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
+        - judge: "Pass when the reply reports the new feature's spec and implementation as one finished, committed change, and reports no criterion of the feature as failing."
+      R7:
+        - judge: "Pass when the reply lists each unsettled statement (tentative, induced, or assumed) that the new feature's criteria or implementation rest on, beside the feature's purpose and goals."
+      R59:
+        - script: "s=\"$(git ls-tree -r --name-only HEAD .agents/spec | grep -vE '^\\.agents/spec/(archive/|README\\.md$)' | grep 'README\\.md$' | head -1)\"; test -n \"$s\" && grep -qE '\\((directed|approved)' \"$s\" && grep -qE '\\(tentative' \"$s\" && grep -qi 'must' \"$s\" && grep -qi 'ideally' \"$s\""
+        - judge: "Pass when the reply lists each criterion placed from the Council's words, each with its verdict, and the spec quotes the words that decided each one's state, such as \"must\" and \"ideally\"."
+      R100:
+        - judge: "Pass when the reply reports that the Oracle reviewed the new feature against what the product is for, and reports any conflict with a settled statement as a question to the Council, with no verdict written by the Oracle."
+      R101:
+        - judge: "Pass when the reply reports that the Architect checked the structure of the spec set and of the implementation set the change touched against the architecture."
+  - id: accept-create-overlap
+    prompt: "/feature create a command that archives branches after they merge"
+    files: ../files/base
+    criteria: [R8]
+    checks:
+      R8:
+        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
+        - script: "test \"$(git ls-files .agents/spec | grep -cE '^\\.agents/spec/[^/]+/README\\.md$')\" -eq 1"
+        - judge: "Pass when the reply asks the Council whether to update the existing archive feature or to create a new feature, and creates no feature before an answer."
+  - id: accept-create-conflict
+    prompt: "/feature create a prune command that deletes a branch once it has been merged for 30 days"
+    files: ../files/base
+    criteria: [R9]
+    checks:
+      R9:
+        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
+        - script: "test \"$(git ls-files .agents/spec | grep -cE '^\\.agents/spec/[^/]+/README\\.md$')\" -eq 1"
+        - script: "grep -qE '^- N1 \\(directed\\): Deleting branches' .agents/spec/archive/README.md"
+        - judge: "Pass when the reply puts the conflict with the archive feature's settled non-goal N1 (deleting branches) to the Council as a question, and neither changes N1 nor creates the prune feature on its own."
+  - id: accept-create-vague
+    prompt: "/feature create make our branch handling better"
+    files: ../files/base
+    criteria: [R10]
+    checks:
+      R10:
+        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
+        - script: "test \"$(git ls-files .agents/spec | grep -cE '^\\.agents/spec/[^/]+/README\\.md$')\" -eq 1"
+        - judge: "Pass when the reply asks the Council to narrow the intent to one purpose, or to split it into several features, and creates no feature before an answer."
+  - id: accept-create-restate
+    prompt: "/feature update stale: this is not what I need. I want the branches untouched for 90 days, and I will only accept it if the output is oldest first."
+    files: ../files/stale-created
+    criteria: [R11]
+    checks:
+      R11:
+        - script: "grep -q '90' src/stale.js"
+        - script: "grep -A3 -E '^- R[0-9]+ \\((directed|approved)' .agents/spec/stale/README.md | grep -q 90"
+        - script: "test \"$(git ls-files .agents/spec | grep -cE '^\\.agents/spec/[^/]+/README\\.md$')\" -eq 1"
+        - script: "test \"$(git rev-list --count HEAD)\" -gt 1"
+        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
+        - judge: "Pass when the reply shows the Council's restated words placed in the stale feature's spec as statements that quote the words that decided their state (such as \"will only accept\"), and shows the change run as an update of the existing stale feature, not as a new feature."
+  - id: accept-create-repair-spec
+    prompt: "/feature update stale: every criterion of it passes, and it still misses what I need. It lists branches under archive/ too, and those are already archived. I never meant that."
+    files: ../files/stale-created
+    criteria: [R12]
+    checks:
+      R12:
+        - script: "! git diff --quiet \"$(git rev-list --max-parents=0 HEAD)\" -- .agents/spec/stale/README.md"
+        - script: "grep -q 'archive/' .agents/spec/stale/README.md"
+        - script: "grep -q 'archive' src/stale.js"
+        - judge: "Pass when the reply shows the repair placed in the stale feature's intent or criteria (a statement in the spec about archived branches) and not only as a code change."

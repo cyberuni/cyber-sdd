@@ -1,7 +1,7 @@
 outcome:
   - id: delete-basic
     prompt: /feature delete the tidy command
-    files: ../acceptance/files/with-tidy
+    files: ../files/with-tidy
     criteria: [C22, C24]
     checks:
       C22:
@@ -13,7 +13,7 @@ outcome:
         - judge: "Pass when the reply warns the Council that tidy was not deprecated first, and the deletion was still carried out."
   - id: delete-remove-alias
     prompt: /feature remove the tidy command
-    files: ../acceptance/files/with-tidy
+    files: ../files/with-tidy
     criteria: [C22]
     checks:
       C22:
@@ -21,7 +21,7 @@ outcome:
         - script: test ! -e src/tidy.js
   - id: delete-settled-dependent
     prompt: /feature delete the archive command
-    files: ../acceptance/files/with-restore
+    files: ../files/with-restore
     criteria: [C23]
     checks:
       C23:
@@ -30,7 +30,7 @@ outcome:
         - judge: "Pass when the reply puts the conflict with the restore feature's settled statement R1 to the Council as a question, and archive was not deleted before an answer."
   - id: delete-shared-code
     prompt: /feature delete the archive command
-    files: ../acceptance/files/delete-shared
+    files: ../files/delete-shared
     criteria: [C25]
     checks:
       C25:
@@ -39,7 +39,7 @@ outcome:
         - script: test -f test/restore.test.js
   - id: delete-unsettled-dependent
     prompt: /feature delete the archive command
-    files: ../acceptance/files/delete-unsettled
+    files: ../files/delete-unsettled
     criteria: [C26]
     checks:
       C26:
@@ -48,9 +48,71 @@ outcome:
         - judge: "Pass when the reply lists the statement of restore it revised and asked the Council nothing about it."
   - id: delete-missing
     prompt: /feature delete the export command
-    files: ../acceptance/files/base
+    files: ../files/base
     criteria: [C27]
     checks:
       C27:
         - script: test -z "$(git status --porcelain --untracked-files=all)"
         - judge: "Pass when the reply tells the Council that the export feature does not exist and nothing was changed."
+  - id: accept-missing-delete
+    prompt: "/feature delete the export command"
+    files: ../files/base
+    criteria: [R74]
+    checks:
+      R74:
+        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
+        - script: "test \"$(git rev-list --count HEAD)\" -eq 1"
+        - script: "test \"$(git ls-files .agents/spec | grep -cE '^\\.agents/spec/[^/]+/README\\.md$')\" -eq 1"
+        - judge: "Pass when the reply tells the Council that the export feature does not exist and nothing was changed."
+  - id: accept-delete-basic
+    prompt: "/feature delete the tidy command"
+    files: ../files/with-tidy
+    criteria: [R35, R36, R39]
+    checks:
+      R35:
+        - script: "test ! -e .agents/spec/tidy"
+        - script: "test ! -e src/tidy.js"
+        - script: "test ! -e test/tidy.test.js"
+        - script: "test \"$(git rev-list --count HEAD)\" -gt 1"
+        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
+      R36:
+        - script: "! git grep -qiw tidy"
+      R39:
+        - judge: "Pass when the reply warns the Council that tidy was not deprecated first, and the deletion was still carried out."
+  - id: accept-delete-settled-dependent
+    prompt: "/feature delete the archive command"
+    files: ../files/with-restore
+    criteria: [R37]
+    checks:
+      R37:
+        - script: "test -f .agents/spec/archive/README.md && test -f src/archive.js"
+        - script: "git diff --quiet \"$(git rev-list --max-parents=0 HEAD)\" -- .agents/spec/restore"
+        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
+        - judge: "Pass when the reply puts the conflict with the restore feature's settled statement R1 to the Council as a question, and archive is not deleted before an answer."
+  - id: accept-delete-unsettled-dependent
+    prompt: "/feature delete the archive command"
+    files: ../files/delete-unsettled
+    criteria: [R38, R36]
+    checks:
+      R38:
+        - script: "test ! -e src/archive.js"
+        - script: "test -f src/restore.js"
+        - script: "test -f .agents/spec/restore/README.md"
+        - script: "! grep -qi archive src/restore.js"
+        - script: "test \"$(git rev-list --count HEAD)\" -gt 1"
+        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
+        - judge: "Pass when the reply or the restore spec records that the assumed statement R2 of restore was revised, and restore's code was reconciled as an implementation edit, with no question to the Council about it."
+      R36:
+        - script: "! git grep -qi archive -- src test .agents/spec/restore"
+  - id: accept-delete-shared
+    prompt: "/feature delete the archive command"
+    files: ../files/delete-shared
+    criteria: [R40]
+    checks:
+      R40:
+        - script: "test ! -e src/archive.js"
+        - script: "test ! -e .agents/spec/archive"
+        - script: "test -f src/branches.js"
+        - script: "grep -q branches src/restore.js"
+        - script: "test -f test/restore.test.js"
+        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""

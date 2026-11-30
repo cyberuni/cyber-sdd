@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// Compiled by `universal-plugin plugin build` from src/skill-scripts/feature-acceptance/resume-basic.ts. Edit the source, not this file.
-globalThis.__SKILL_SCRIPT__ = {"package":null,"bin":null,"version":"0.2.0","entry":"skills/feature/evals/acceptance/setup/resume-basic.mjs","commands":{}};
+// Compiled by `universal-plugin plugin build` from src/skill-scripts/feature-evals/resume-basic.ts. Edit the source, not this file.
+globalThis.__SKILL_SCRIPT__ = {"package":null,"bin":null,"version":"0.2.0","entry":"skills/feature/evals/setup/resume-basic.mjs","commands":{}};
 import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
-// src/skill-scripts/feature-acceptance/setup.ts
+//#region src/skill-scripts/feature-evals/setup.ts
 /** Runs git in the run folder as the setup's own committer, and returns its trimmed output. */
 function git(...args) {
 	return execFileSync("git", [
@@ -60,7 +60,9 @@ ${next}
 ${rest}`;
 	writeFileSync(join(prepareCheckpoints(), `${focus}.md`), text);
 }
-// src/skill-scripts/feature-acceptance/resume-basic.ts
+//#endregion
+//#region src/skill-scripts/feature-evals/resume-basic.ts
 git("tag", "base");
 writeStaleCheckpoint();
+//#endregion
 export {};

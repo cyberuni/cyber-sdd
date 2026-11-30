@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// Compiled by `universal-plugin plugin build` from src/skill-scripts/feature-acceptance/save-offers.ts. Edit the source, not this file.
-globalThis.__SKILL_SCRIPT__ = {"package":null,"bin":null,"version":"0.2.0","entry":"skills/feature/evals/acceptance/setup/save-offers.mjs","commands":{}};
+// Compiled by `universal-plugin plugin build` from src/skill-scripts/feature-evals/save-uncommitted.ts. Edit the source, not this file.
+globalThis.__SKILL_SCRIPT__ = {"package":null,"bin":null,"version":"0.2.0","entry":"skills/feature/evals/setup/save-uncommitted.mjs","commands":{}};
 import { appendFileSync, mkdirSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
-// src/skill-scripts/feature-acceptance/setup.ts
+//#region src/skill-scripts/feature-evals/setup.ts
 /** Runs git in the run folder as the setup's own committer, and returns its trimmed output. */
 function git(...args) {
 	return execFileSync("git", [
@@ -21,8 +21,11 @@ function prepareCheckpoints() {
 	mkdirSync(dir, { recursive: true });
 	return dir;
 }
-// src/skill-scripts/feature-acceptance/save-offers.ts
+//#endregion
+//#region src/skill-scripts/feature-evals/save-uncommitted.ts
 git("tag", "base");
 prepareCheckpoints();
 appendFileSync("src/stale.js", "// wip: boundary check\n");
+appendFileSync("README.md", "Draft notes.\n");
+//#endregion
 export {};

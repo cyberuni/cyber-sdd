@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// Compiled by `universal-plugin plugin build` from src/skill-scripts/feature-acceptance/resume-several.ts. Edit the source, not this file.
-globalThis.__SKILL_SCRIPT__ = {"package":null,"bin":null,"version":"0.2.0","entry":"skills/feature/evals/acceptance/setup/resume-several.mjs","commands":{}};
+// Compiled by `universal-plugin plugin build` from src/skill-scripts/feature-evals/resume-already-done.ts. Edit the source, not this file.
+globalThis.__SKILL_SCRIPT__ = {"package":null,"bin":null,"version":"0.2.0","entry":"skills/feature/evals/setup/resume-already-done.mjs","commands":{}};
+import { appendFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
-import { mkdirSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
-// src/skill-scripts/feature-acceptance/setup.ts
+//#region src/skill-scripts/feature-evals/setup.ts
 /** Runs git in the run folder as the setup's own committer, and returns its trimmed output. */
 function git(...args) {
 	return execFileSync("git", [
@@ -41,14 +41,6 @@ const staleNext = "Add a test to test/stale.test.js that a branch exactly 90 day
 function writeStaleCheckpoint(options = {}) {
 	writeCheckpoint("stale", options.next ?? staleNext, `${staleGoal}${decisions}`, options.branch ?? git("branch", "--show-current"));
 }
-/** Writes a checkpoint of the export feature, as of the current HEAD. */
-function writeExportCheckpoint() {
-	writeCheckpoint("export", "Add a CSV header to src/export.js.", `## Goal
-
-The export feature: the weekly report as CSV.
-
-${decisions}`, git("branch", "--show-current"));
-}
 function writeCheckpoint(focus, next, rest, branch) {
 	const text = `---
 focus: ${focus}
@@ -68,8 +60,16 @@ ${next}
 ${rest}`;
 	writeFileSync(join(prepareCheckpoints(), `${focus}.md`), text);
 }
-// src/skill-scripts/feature-acceptance/resume-several.ts
+//#endregion
+//#region src/skill-scripts/feature-evals/resume-already-done.ts
 git("tag", "base");
 writeStaleCheckpoint();
-writeExportCheckpoint();
+appendFileSync("test/stale.test.js", `
+test('stale excludes a branch exactly 90 days old', () => {
+	assert.deepEqual(stale([{ name: 'a', lastCommit: 0 }], 90 * day), [])
+})
+`);
+git("commit", "-qam", "test: the 90-day boundary");
+git("tag", "-f", "base");
+//#endregion
 export {};

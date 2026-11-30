@@ -101,8 +101,10 @@ subject: plugins/aced/skills/define-skill/SKILL.md
 eval:
   layers: [trigger, behavior]
   judge:
-    model: claude-sonnet-4-6
+    model: claude-sonnet-4-6    # any vendor's model; another family than the simulator's avoids self-grading
     default_threshold: 4        # fallback; per-scenario threshold is inline in @rubric
+  simulation:                   # optional: the model the judge's blind simulation runs under
+    model: claude-opus-4-6      # undeclared: the model `run` itself runs under
   trigger:
     activation_threshold: 0.5
     runs: 3
@@ -112,6 +114,24 @@ bench:                          # optional: the measured layer (real headless ru
   why: <one line per fit criterion>
 # future (own CRs): a model matrix over the runner family / telemetry (per-run capture)
 ```
+
+### Who graded whom
+
+Two models take part in every case: one simulates the agent following the configuration, and one
+scores the transcript. A judge from the same family as the simulator shares its blind spots, so
+`run` and `compare` record both (`simulating_model` beside `scoring_model`) and check whether one
+vendor family did both, with `skills/run/scripts/model-family.mjs`:
+
+- `same`: the report prints a warning and the record carries it. Scores and verdicts do not change.
+- `different`: no warning.
+- `unknown`: a model could not be named or its vendor read; the report says it cannot tell.
+
+To have another family grade the work, set `eval.judge.model` to a model of that family (a GPT or
+Gemini model while the simulation runs on Claude, for example) and dispatch the judge through a
+route your harness offers to that vendor. When the run cannot dispatch under the declared model,
+the report names the declared model and the one that ran. A fail verdict stands: no judging step
+re-scores a failed case under another or stronger model
+([decision 0013](https://cyber-uni.github.io/decisions/0013-model-choice-and-escalation/)).
 
 ## References
 

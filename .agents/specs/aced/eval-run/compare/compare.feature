@@ -114,6 +114,43 @@ Feature: compare — diff two config versions for regressions
     When compare writes the results record
     Then the record carries the scoring model as unknown rather than omitting it
 
+  # ---- Simulating model and the family check ----
+
+  Scenario: a comparison one family simulated and scored carries a same-family warning
+    Given a comparison whose simulating and scoring models come from one vendor family
+    When compare reports the diff
+    Then the report names both models and warns that one family graded its own work
+    And no case's classification changes because of the warning
+
+  Scenario: a comparison whose family check cannot be settled says so
+    Given a comparison whose simulating model is unknown
+    When compare reports the diff
+    Then the report says it cannot tell whether one family graded its own work
+    And it prints no same-family warning
+
+  Scenario: a persisted comparison records the simulating model and the family check
+    Given the user asks to record a comparison that named a simulating model to the judge
+    When compare writes the results record
+    Then the record carries that simulating model beside the scoring model
+    And the record carries the family check and any warning it raised
+
+  Scenario: a refused simulating model leaves the case unmeasured and is reported
+    Given a comparison whose case judge reports a blocker because it cannot dispatch under the simulating model it was named
+    When compare reports the diff
+    Then that case is reported as unmeasured on that side rather than as a pass or a failure
+    And the report names the refused simulating model
+
+  Scenario: a declared judge model compare could not dispatch under is reported as refused
+    Given an eval.md declaring a judge model the harness offers no route to
+    And a comparison that dispatched the judge under a different model
+    When compare reports the diff
+    Then the report names the declared judge model and the model that ran
+
+  Scenario: a failed case is not re-scored under another model
+    Given a comparison in which a case failed on one side
+    When compare collects that verdict
+    Then it dispatches no further judge for that case under another or stronger model
+
   # ---- Measured mode: selecting the mode ----
 
   Scenario: a request to compare two measured arms of a bench suite triggers compare

@@ -36,7 +36,7 @@ VERIFICATION_PATHS:    the frozen .feature (the eval source) + eval.md (run poli
 
    A case judge that emits `BLOCKER: <reason>` in place of a score has measured nothing. Its case is **unscored**, not failed: do not count it toward the aggregate, and surface it — an unscored case cannot support `IMPLEMENTATION_PASS: true`.
 
-4. **Collapse to boolean per scenario.** A scenario **passes** when its aggregate **total** ≥ `threshold` (trigger scenarios: trigger accuracy ≥ trigger_threshold); otherwise it **fails**. A triggered must-not-do fails the scenario outright, whatever the total. `IMPLEMENTATION_PASS` is `true` only when every frozen scenario passes. Report each failing scenario's **per-dimension** scores, not just its total — a threshold keyed to one dimension is uncheckable from a total alone.
+4. **Collapse to boolean per scenario.** A scenario **passes** when its aggregate **total** ≥ `threshold` (trigger scenarios: trigger accuracy ≥ trigger_threshold); otherwise it **fails**. A triggered must-not-do fails the scenario outright, whatever the total. `IMPLEMENTATION_PASS` is `true` only when every frozen scenario passes. Report each failing scenario's **per-dimension** scores, not just its total — a threshold keyed to one dimension is uncheckable from a total alone. **A failing scenario stands:** never re-run it, or the suite, under another or stronger model to get a different verdict — judging never escalates (cyber-civitas decision 0013).
 
 5. **Never modify `spec.md` or the `.feature`.** A behavior-changing gap is a `BLOCKER`, not an edit.
 

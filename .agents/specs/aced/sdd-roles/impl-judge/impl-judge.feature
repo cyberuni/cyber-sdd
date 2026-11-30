@@ -106,3 +106,9 @@ Feature: impl-judge — run and roll up the frozen .feature suite at the impl ga
     Given a frozen @rubric scenario that collapsed to failing
     When impl-judge reports it
     Then it reports the scenario's per-dimension scores, not the total alone
+
+  Scenario: a failing scenario is not re-run under another model
+    Given a frozen scenario that collapsed to failing
+    When impl-judge rolls up the gate
+    Then the scenario stays failing
+    And it dispatches no further judge for that scenario under another or stronger model

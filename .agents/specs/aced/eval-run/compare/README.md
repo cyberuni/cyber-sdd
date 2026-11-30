@@ -28,6 +28,14 @@ diff is constructible here. It carries the same two states `run`'s does (the mod
 it dispatched under, `unknown` exactly when it cannot), which is what keeps a persisted comparison
 readable on the same terms as a run's record by anything that later scans the results directory.
 
+**The simulating model and the family check, on `run`'s terms.** `compare` names the judge one
+simulating model for both sides, as `run` does (the declared `simulation.model`, else its own;
+`unknown` when it can name neither), and checks, with `run`'s shared engine, whether one family both simulated and
+scored. The check is part of every comparison's report, persisted or not: a same-family warning is
+printed beside the diff, and an `unknown` check is said. A persisted comparison carries
+`simulating_model`, `family_check`, and the warnings. Neither the warning nor a fail verdict ever
+re-scores a side under another or stronger model (cyber-civitas decision 0013).
+
 **Fit:** strong — the capability carries a genuine activation decision (a two-version diff request
 versus sibling eval intents — `run` / `report` / `add-scenario` — that share the same eval
 vocabulary), and its version resolution, per-dimension diff classification, and regression-gate
@@ -40,6 +48,7 @@ behavior are judged, not asserted.
 | Score both versions | the resolved versions and the shared golden set | every case is scored against both versions and labeled before / after |
 | Diff and classify | the before / after per-case results | each case is classified improved / regressed / unchanged / now-passing / now-failing, with a net pass-rate delta and per-dimension deltas; raw totals are never averaged across cases; the simulated diff persists nothing unless the user asks (measured mode: see below) |
 | Record the model a persisted diff was scored under | a request to record the comparison | the results record carries the judge model both sides were scored under |
+| Say when one family simulated and scored | any simulated comparison | the report names the simulating and scoring models and warns when one family did both; a persisted record carries the simulating model and the warning |
 | Gate on regression | the classified diff | a regression — a pass→fail flip **or** a dimension drop while the case still passes — blocks with an explicit warning; a clean net-improvement is confirmed safe to commit |
 
 ### Measured mode — diff two real-run records of a bench suite
@@ -156,12 +165,18 @@ flowchart TD
   readable -- no --> abort[report cannot resolve, score nothing]
   readable -- yes --> full[read both versions in full before scoring]
 
-  full --> score[score every case vs both versions under one judge model, label before / after]
-  score --> persist{user asked to record?}
+  full --> score[score every case vs both versions under one judge model, label before / after; a fail stands, never re-scored under another model; a refused judge or simulating model is named in the report]
+  score --> fam{one family simulated and scored?}
+  fam -- same --> famwarn[warn that one family graded its own work]
+  fam -- different --> persist
+  fam -- cannot tell --> famunknown[say compare cannot tell]
+  famwarn --> persist
+  famunknown --> persist
+  persist{user asked to record?}
   persist -- no --> diff[compute diff]
   persist -- yes --> write{can compare name the judge model both sides were scored under?}
-  write -- yes --> writeNamed[write results record carrying that model] --> diff
-  write -- no --> writeUnknown[write results record carrying unknown] --> diff
+  write -- yes --> writeNamed[write results record carrying that model, the simulating model, and the family check] --> diff
+  write -- no --> writeUnknown[write results record carrying unknown, the simulating model, and the family check] --> diff
 
   diff --> classify[classify each case: improved / regressed / unchanged / now-passing / now-failing]
   classify --> agg[aggregate: net passing delta + per-dimension deltas; no averaged total across cases]
@@ -245,6 +260,12 @@ One row per edge in the graph above, one scenario per row. Rows follow the suite
 | `persist` → yes (on request) | the user asks to record the comparison | `a diff is persisted only on request` |
 | `write` → yes | the user asks to record a comparison whose judge model compare can name | `a persisted comparison records the model it was scored under` |
 | `write` → no | the user asks to record a comparison whose judge model compare cannot name | `a persisted comparison that cannot name its judge model records unknown` |
+| `fam` → same | a comparison whose simulating and scoring models come from one family | `a comparison one family simulated and scored carries a same-family warning` |
+| `fam` → cannot tell | a comparison whose simulating model is unknown | `a comparison whose family check cannot be settled says so` |
+| `writeNamed` simulating model | the user asks to record a comparison | `a persisted comparison records the simulating model and the family check` |
+| `score` a fail stands | a case one side failed | `a failed case is not re-scored under another model` |
+| `score` simulating model refused | a judge that blocks on the simulating model it was named | `a refused simulating model leaves the case unmeasured and is reported` |
+| `score` judge model refused | an eval.md declaring a judge model compare could not dispatch under | `a declared judge model compare could not dispatch under is reported as refused` |
 | `gate` → pass→fail flip → warn | a case dropped from passing to failing | `a regressed case blocks the commit with a warning` |
 | `gate` → dimension drop while passing → warn | a case stays passing but a dimension dropped | `a dimension that drops while the case still passes is flagged as a regression` |
 | `gate` → no regression → safe | no regressed case and a net improvement | `a clean net improvement is confirmed safe to commit` |

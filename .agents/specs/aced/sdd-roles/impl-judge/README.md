@@ -75,6 +75,7 @@ flowchart TD
   P -- no --> Q2[IMPLEMENTATION_PASS = false;\nname each failing scenario with its per-dimension scores]
   Q1 --> R[Never edit spec.md or .feature; a behavior-changing gap is a BLOCKER]
   Q2 --> R
+  Q2 --> NE[a failing scenario stands: never re-run it under another or stronger model]
 ```
 
 ## Scenario map
@@ -102,3 +103,4 @@ Every scenario binds 1:1 to a CFG edge.
 | trigger collapses on accuracy | the aggregated invoke decisions across a trigger scenario's rows | `a trigger scenario collapses on activation accuracy` |
 | must-not-do fails outright | a run trips a must-not-do while the total still meets threshold | `a triggered must-not-do fails the scenario outright` |
 | failing reports per-dimension | a @rubric scenario that collapsed to failing | `a failing scenario is reported with its per-dimension scores` |
+| `NE` no escalation | a scenario that collapsed to failing | `a failing scenario is not re-run under another model` |

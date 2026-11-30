@@ -327,9 +327,10 @@ parent, [SDD](../README.md).
 - Q69: Is telling the Council and changing nothing right when the named feature does not exist (UC2.7, UC3.6, UC4.4,
   UC5.5, R71, R72, R74, R75)? It is assumed.
 - Q70: Is the Oracle's check at the workflow and the Architect's at each rung (UC8, R100 to R102) the right shape? It is assumed.
-- Q76: Only `/feature create` is built (UC1, its criteria R6 to R12, and the criteria for every use case as far as they apply to it). Not
-  built yet: update by statement edit or by implementation edit (UC2, UC3), deprecate (UC4), delete (UC5), and so the criteria derived from them (R14 to R40, R71 to R77). UC8 and R100 to R102 run inside
-  `/feature create` only. A request for another verb changes nothing and is told so.
+- Q76: Every verb is built: create, update by statement edit or by implementation edit, deprecate, and delete
+  (UC1 to UC5), and save and resume ([session](../session/README.md)). Every design criterion has a row in
+  [mapping.md](mapping.md). UC8 and R100 to R102 run inside each verb's loop. A request for a verb `feature` does not
+  list changes nothing and is told so. The acceptance checks have not been run yet.
 
 ## References
 

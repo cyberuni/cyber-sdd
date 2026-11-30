@@ -89,7 +89,8 @@ IDs are shared with the parent, [SDD](../README.md), whose criteria every use ca
 
 - Q68: Is "next step" (K12) the right name and meaning for where saved work resumes? It is assumed.
 - The assumed statements of this spec (K12, UC6 and UC7's inputs and extensions, and the criteria induced only from them) are kept unconfirmed by the Council's choice, as [feature](../feature/README.md) Q65 says.
-- Save and resume are not built yet, as [feature](../feature/README.md) Q76 says for the rest of the workflow's verbs: UC6, UC7, and their criteria R41 to R52 are not built.
+- Save and resume are built as `/feature save` and `/feature resume`; UC6, UC7, and R41 to R52 are mapped in
+  [mapping.md](mapping.md). Their acceptance checks have not been run yet.
 
 ## References
 

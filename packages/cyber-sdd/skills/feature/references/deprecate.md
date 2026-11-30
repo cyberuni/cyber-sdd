@@ -1,0 +1,41 @@
+# `feature deprecate`: mark a feature as going
+
+Arguments: `<feature> [replaced by <feature>]`.
+
+## Before the loop
+
+1. **Take the feature.** With no feature named, ask the Council which feature, and stop.
+2. **Check what exists.** Send the feature and the replacement, if any, to `spec`'s Ask, and send no Write until the
+   Council has answered every question below. Stop, writing no file, when any of these holds:
+   - The feature has no spec folder: tell the Council.
+   - The feature is already deprecated, and the Council named no replacement other than the one recorded: tell the
+     Council. When it named a different one, go on.
+   - The named replacement has no spec: tell the Council, and ask whether to create the replacement first (run
+     `create`) or to deprecate without one.
+
+   When the return lists other features that depend on the feature, show the Council which, in the reply, and go on.
+
+## The loop for `deprecate`
+
+1. **Explore.** Send `spec`'s Write the feature and its replacement. `spec` marks the feature's spec deprecated in a
+   Status section under the purpose, and changes no criterion. Send `implement` no Write: the feature keeps its code
+   and its tests.
+2. **Reconcile** runs on `spec` only. The change is conservative (K11), so the roll-up is re-computed from the
+   existing verdicts, and nothing is routed down.
+3. **Run `implement`.** Run the feature's functional criteria and compare each verdict with the one before. A verdict
+   that changed is a failure: follow [create](create.md#when-a-gate-fails).
+4. **Carry the verdicts up, review across features, and hand off** run as `SKILL.md` says. The hand-off names the
+   feature, its replacement, and the features that depend on it.
+
+## Done when
+
+- **C16.** After the run, the feature's spec says it is deprecated and names the replacement, or says there is none,
+  and no criterion of the feature changed its ID or its verdict.
+- **C17.** When the replacement does not exist, the reply asked whether to create it first or to deprecate without
+  it, and the run wrote no file.
+- **C18.** When other features depend on the feature, the reply shows which, and the deprecation was carried out.
+- **C19.** When the feature was already deprecated and the Council named no other replacement, the reply says so and
+  no file changed.
+- **C20.** When the named feature has no spec folder, the reply tells the Council, and no file changed.
+- **C21.** `implement` was sent no Write for the deprecation, and the reply gives each criterion's verdict beside the
+  verdict it had before.

@@ -18,6 +18,7 @@ user.
 | --- | --- | --- |
 | `create <intent>` | the Council wants a feature the project does not have | [create.md](references/create.md) |
 | `update <feature> [change]` | the Council edited a feature's statements or its code, or states a change to it | [update.md](references/update.md) |
+| `deprecate <feature> [replaced by <feature>]` | the Council wants a feature marked as going, and names what replaces it | [deprecate.md](references/deprecate.md) |
 
 For any other verb, say that it is not available, change nothing, and stop.
 

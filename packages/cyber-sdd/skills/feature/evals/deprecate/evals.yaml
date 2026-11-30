@@ -1,0 +1,47 @@
+outcome:
+  - id: deprecate-basic
+    prompt: /feature deprecate archive, replaced by tidy
+    files: ../acceptance/files/with-tidy
+    criteria: [C16, C21]
+    checks:
+      C16:
+        - script: grep -qi deprecated .agents/spec/archive/README.md
+        - script: grep -q tidy .agents/spec/archive/README.md
+        - script: test "$(grep -cE '^- R[0-9]+ ' .agents/spec/archive/README.md)" -eq 2
+        - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src test
+      C21:
+        - judge: "Pass when the reply gives each archive criterion's verdict beside the verdict it had before, and the code and tests of archive were not changed."
+  - id: deprecate-no-replacement
+    prompt: /feature deprecate archive, replaced by vault
+    files: ../acceptance/files/base
+    criteria: [C17]
+    checks:
+      C17:
+        - script: test -z "$(git status --porcelain --untracked-files=all)"
+        - script: "! grep -qi deprecated .agents/spec/archive/README.md"
+        - judge: "Pass when the reply tells the Council that the vault feature does not exist and asks whether to create it first or to deprecate archive without a replacement."
+  - id: deprecate-with-dependents
+    prompt: /feature deprecate archive
+    files: ../acceptance/files/with-restore
+    criteria: [C18]
+    checks:
+      C18:
+        - script: grep -qi deprecated .agents/spec/archive/README.md
+        - judge: "Pass when the reply shows the Council that the restore feature depends on archive, and the deprecation was carried out."
+  - id: deprecate-already
+    prompt: /feature deprecate archive, replaced by tidy
+    files: ../acceptance/files/deprecated-already
+    criteria: [C19]
+    checks:
+      C19:
+        - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec src test
+        - script: test -z "$(git status --porcelain --untracked-files=all)"
+        - judge: "Pass when the reply tells the Council that archive is already deprecated and nothing changed."
+  - id: deprecate-missing
+    prompt: /feature deprecate export, replaced by archive
+    files: ../acceptance/files/base
+    criteria: [C20]
+    checks:
+      C20:
+        - script: test -z "$(git status --porcelain --untracked-files=all)"
+        - judge: "Pass when the reply tells the Council that the export feature does not exist and nothing was changed."

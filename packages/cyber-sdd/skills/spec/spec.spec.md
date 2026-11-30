@@ -62,3 +62,12 @@ is this skill's evals.
 - R133 (induced from R21, R71, UC2.5, UC2.7; serves R21, R71): On Ask with an edit to an existing feature's
   statements, the spec controller returns whether the feature has a spec, and whether the edit changes the purpose so
   far that it no longer describes the feature. It places nothing on that Ask.
+- R140 (induced from R32, R33, R34, R37, R72, R74; serves R32, R33, R34, R37, R72, R74): On Ask with a feature to
+  deprecate or delete, the spec controller returns whether the feature has a spec; whether it is already deprecated,
+  and its recorded replacement; whether a named replacement has a spec; and each statement of another feature that
+  refers to the feature, with that statement's state. It places nothing on that Ask.
+- R141 (induced from R29, R31; serves R29, R31): On Write with a deprecation, the spec controller marks the feature's
+  spec as deprecated, in a statement of its own, in a Status section directly under the purpose, that names the
+  replacement or says there is none, with an ID, a state, and a citation of the Council's words as any statement
+  has. It changes no criterion. When the feature is already marked
+  and the replacement differs, it revises that statement and records the change.

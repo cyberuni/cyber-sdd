@@ -95,3 +95,22 @@ is this skill's evals.
 - R132 (induced from R76, R104; serves R76): When the statements the implementation controller induces from the code
   agree with the spec's, so that the code induces no statement the spec lacks or contradicts, the workflow tells the
   Council and sends the spec controller nothing.
+
+## Deprecate
+
+- R134 (induced from R29, R31, R73; serves R29, R31): On `/feature deprecate`, the workflow sends the spec controller a
+  Write naming the feature and its replacement, if one was named, so that the controller marks the feature's spec
+  deprecated and names the replacement. The workflow sends the implementation controller no Write for the
+  deprecation, and the result is a complete change (K9).
+- R135 (induced from R30; serves R30): After the spec is marked, the workflow has the implementation controller run
+  the feature's functional criteria and reports each verdict beside the verdict it had before the deprecation. A
+  verdict that changed is a failure of the deprecation, handled as a failed gate is (R127).
+- R136 (induced from R32; serves R32): When the spec controller's return says the replacement the Council named does
+  not exist, the workflow asks the Council whether to create it first or to deprecate without it, and sends no Write
+  until the Council answers.
+- R137 (induced from R33; serves R33): When the spec controller's return lists other features that depend on the
+  feature, the workflow shows the Council which, and goes on with the deprecation without waiting.
+- R138 (induced from R34; serves R34): When the spec controller's return says the feature is already deprecated, the
+  workflow tells the Council and sends no Write, unless the Council named a replacement other than the recorded one.
+- R139 (induced from R72; serves R72): When the Council names a feature to deprecate and the feature does not exist,
+  the workflow tells the Council and changes nothing.

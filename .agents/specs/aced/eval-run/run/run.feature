@@ -100,6 +100,12 @@ Feature: run — score the current config against its frozen .feature suite
     When run executes the suite
     Then it judges all remaining scenarios before reporting
 
+  Scenario: a failed case is not re-scored under another model
+    Given a scenario the case judge failed
+    When run collects that verdict
+    Then it records the fail as the case's verdict
+    And it dispatches no further judge for that case under another or stronger model
+
   # ---- Reporting the outcome ----
 
   Scenario: the report states pass rate and per-layer breakdown
@@ -202,6 +208,66 @@ Feature: run — score the current config against its frozen .feature suite
     Given two completed runs for one target dispatched under different judge models
     When run writes each results record
     Then each record carries the model that scored it rather than one model shared across the target's records
+
+  Scenario: a declared judge model the run could not dispatch under is reported as refused
+    Given an eval.md declaring a judge model the harness offers no route to
+    And a run that dispatched the judge under a different model
+    When run reports the outcome
+    Then the report names the declared judge model and the model that ran
+    And the recorded scoring model is the model that ran
+
+  Scenario: a judge model of another family is dispatched as declared
+    Given an eval.md declaring a judge model from a family other than the session's
+    And a harness that offers a route to that model
+    When run dispatches the case judge
+    Then the case judge runs under the declared model
+    And the recorded scoring model is the declared one
+
+  # ---- Recording the model that simulated the run ----
+
+  Scenario: the results record names the model the case judge simulated under
+    Given a completed run that named a simulating model to the case judge
+    When run writes the results record
+    Then the record carries that model as the simulating model beside the scoring model
+
+  Scenario: a declared simulation model is the one named to the judge
+    Given an eval.md declaring a simulation model
+    When run invokes the case judge
+    Then it names the declared simulation model as the model to simulate under
+
+  Scenario: a simulating model the run cannot name is recorded as unknown
+    Given an eval.md that declares no simulation model
+    And a run that cannot name the model it runs under
+    When run writes the results record
+    Then the record carries the simulating model as unknown rather than omitting it
+
+  Scenario: a refused simulating model leaves its cases unmeasured and is reported
+    Given a case judge that reports a blocker because it cannot dispatch under the simulating model it was named
+    When run reports the outcome
+    Then those cases are reported as unmeasured rather than as passes or failures
+    And the report names the refused simulating model
+    And no case is re-run under another model
+
+  # ---- The family check ----
+
+  Scenario: one family simulating and scoring is warned about and recorded
+    Given a completed run whose simulating and scoring models come from one vendor family
+    When run reports the outcome and writes the results record
+    Then the report prints a warning that one family graded its own work
+    And the record carries the family check as same together with that warning
+    And no score or verdict changes because of the warning
+
+  Scenario: models from different families carry no same-family warning
+    Given a completed run whose simulating and scoring models come from different vendor families
+    When run reports the outcome and writes the results record
+    Then the report prints no same-family warning
+    And the record carries the family check as different
+
+  Scenario: a family check the run cannot settle is recorded as unknown and said
+    Given a completed run whose simulating model is recorded as unknown
+    When run reports the outcome and writes the results record
+    Then the report says it cannot tell whether one family graded its own work
+    And the record carries the family check as unknown rather than same or different
 
   # ---- Guiding the next step ----
 

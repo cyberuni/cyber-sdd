@@ -187,3 +187,21 @@ Feature: judge — the internal scorer
     Given a simulation that meets every expected behavior and trips no must-not-do
     When judge returns its result
     Then its WHAT FAILED field reads "nothing"
+
+  # ---- The simulating model ----
+
+  Scenario: the blind context runs under the simulating model the caller named
+    Given a caller naming a simulating model the judge's harness offers a route to
+    When judge dispatches the simulating context
+    Then that context runs under the named model
+
+  Scenario: a simulating model the judge cannot dispatch under is a blocker
+    Given a caller naming a simulating model the judge's harness offers no route to
+    When judge would dispatch the simulating context
+    Then it reports a blocker naming that model and scores nothing
+    And it dispatches no simulation under any other model in its place
+
+  Scenario: a failing verdict is not re-scored under another model
+    Given a case the judge scored as failing
+    When judge has returned its result
+    Then it dispatches no further simulation or scoring of that case under another or stronger model

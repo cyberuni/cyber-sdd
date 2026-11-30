@@ -34,6 +34,8 @@ running the suite (`implementer` / `run`).
 | Dispatch the simulator blind | any dispatch of a simulating context | the dispatch intent requires a context that cannot read the frozen suite; `judge` never passes it the suite path |
 | Score the returned transcript | a blind context has returned its simulation transcript | every dimension's verdict derives from that transcript; the scoring context never simulates, completes, or fixes up a thin transcript of its own |
 | Read the outcome when scoring | a case whose must-not-do guards and expected behaviors live in its `Then` steps | the scoring context reads those `Then` steps — the simulating context never does |
+| Simulate under the named model | a caller naming the model the blind simulation must run under | the blind context runs under that model; when the harness offers no route to it or refuses it, a blocker and no score, never a substitute model |
+| Never escalate | a case it scored as failing | the verdict stands; it never re-simulates or re-scores the case under another or stronger model (cyber-civitas decision 0013) |
 | Fail closed on a bad protocol | an empty brief despite a success exit, a dispatch returning no transcript, or a rubric dimension name that collides with the output fields | it reports a blocker and scores nothing, rather than simulating from nothing or rendering a colliding line |
 | Score one outline row | a trigger `Scenario Outline` row | the invoke decision for that row alone; rows never collapse into one verdict |
 | Score by layer | a case carrying the trigger, behavior, or quality layer | trigger reports invoke-vs-expected; behavior walks the steps against the expected / must-not-do lists; quality evaluates the produced output against the rubric |
@@ -53,7 +55,11 @@ flowchart TD
   A[Input: SUBJECT, FEATURE_PATH+SCENARIO, ROW, LAYER, THRESHOLD] --> B[Pass 1: compose brief via extract-situation engine, never by own judgment]
   B --> C{brief non-empty AND exit 0?}
   C -- no --> X1[BLOCKER: score nothing]
-  C -- yes --> D[dispatch a SEPARATE context: SUBJECT + brief only;\nintent forbids reading the frozen suite]
+  C -- yes --> SM{caller named a simulating model?}
+  SM -- no --> D[dispatch a SEPARATE context: SUBJECT + brief only;\nintent forbids reading the frozen suite]
+  SM -- yes --> RT{route to that model?}
+  RT -- yes --> D
+  RT -- no or refused --> X4[BLOCKER: score nothing, never substitute a model]
   D --> E{layer?}
   E -- trigger --> F1[ask: would it invoke? yes/no + why]
   E -- behavior --> F2[ask: walk the steps]
@@ -73,6 +79,7 @@ flowchart TD
   L --> R{rubric dim name collides with fixed fields?}
   M --> R
   N --> P[emit shape-specific fixed fields, nothing else]
+  P --> NE[the verdict stands: never re-score under another or stronger model]
   O --> P
   R -- yes --> X3[BLOCKER on the rubric: render nothing]
   R -- no --> P
@@ -116,5 +123,8 @@ Every scenario binds 1:1 to a CFG edge.
 | rubric output shape | any completed rubric evaluation | `the output carries every rubric dimension and nothing else` |
 | trigger output shape | any completed trigger evaluation | `the output of a trigger case carries the fixed fields and nothing else` |
 | boolean output shape | any completed boolean evaluation | `the output of a boolean case carries the fixed fields and nothing else` |
+| `RT` → yes | a caller naming a simulating model the harness can route to | `the blind context runs under the simulating model the caller named` |
+| `RT` → no or refused | a caller naming a simulating model the harness cannot route to | `a simulating model the judge cannot dispatch under is a blocker` |
+| `NE` no escalation | a case the judge scored as failing | `a failing verdict is not re-scored under another model` |
 | rubric-name collision fails closed | a dimension named TOTAL/THRESHOLD/PASS or carrying a colon | `a rubric dimension name colliding with the output format is a blocker` |
 | clean run reports nothing | a simulation meeting every behavior, no guard tripped | `a flawless simulation reports nothing failed` |

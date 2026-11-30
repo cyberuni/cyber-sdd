@@ -21,6 +21,9 @@ failing scenarios worst-first, and persist the run.
 | **the evaluated set** | Every input this run reports consuming to judge the target — the configuration, the files it loads, the target's `eval.md`, the frozen `.feature`, and any directory it listed to find them — each recorded as a repository path plus a SHA-256 hash. A **file** entry hashes the content read; a **directory** entry hashes the names the listing returned, which is what makes a file later *added* to it detectable. |
 | **the results record** | The timestamped file one completed run persists: the scores, the target it scored, the evaluated set it recorded, and the scoring model it ran under. `check-freshness` reads it; `run` never interprets one. |
 | **the scoring model** | **The model this run dispatched `aced-case-judge` under, as the run can name it; `unknown` exactly when it cannot.** One condition, not a combination: the `eval.md` `judge.model` is the usual *source* of that name and a caller's explicit pick is another, but neither is a second input to the rule — a declaration the run did not honor loses to the model it actually dispatched under, and a declaration's absence is not by itself an answer. Recorded per record, beside the scores rather than inside the evaluated set: it names who produced the transcripts, not an input whose bytes could be re-hashed. |
+| **the simulating model** | **The model the run names to `aced-case-judge` for its blind simulation — the `eval.md` `simulation.model` when declared, else the model the run itself runs under; `unknown` exactly when the run can name neither.** The judge runs the simulation under the named model or blocks, never substituting one, so a measured case ran under it. It stands for the worker whose behavior is simulated, as the scoring model stands for the grader. |
+| **a model's family** | **The vendor that trained the model**, read from the vendor namespace or product name its identifier carries (`anthropic/…`, `claude-…`, `opus`/`sonnet`/`haiku` → Anthropic; `openai/…`, `gpt-…`, `o<n>…`, `codex-…` → OpenAI; `google/…`, `gemini-…` → Google). Two identical identifiers are one family whatever they name. `unknown` when the identifier names no vendor the run can read, or is itself `unknown`. |
+| **the family check** | `same`, `different`, or `unknown`: whether the simulating and scoring models come from one family. `same` means one family graded its own work, which shares that family's blind spots. |
 
 **Non-goals** — authoring or fixing scenarios (`add-scenario` / `enhance`); diffing two versions (`compare`);
 the project-wide health roll-up (`report`); how a single case is scored (that is `aced-case-judge`);
@@ -179,6 +182,32 @@ also blind by construction to a **silent change under a stable identifier** — 
 not change but whose behavior did is indistinguishable in the record from one that never changed.
 Neither limit is closable at this node.
 
+#### The simulating model and the family check — a warning, not a verdict
+
+A pass is a property of *this subject under this model*, and two models take part: the one that
+simulated the worker and the one that scored the transcript. When both come from one family, the
+grader shares the worker's blind spots, and a pass it awards is weaker evidence than one a grader
+from another family awards. The record names both and says which case holds:
+
+- **The simulating model is named by the run and honored or refused by the judge.** `run` passes
+  `aced-case-judge` the model to simulate under — the declared `simulation.model`, else its own.
+  The judge runs the blind context under it or reports a blocker; it never substitutes. So the
+  record can carry the named model without the judge's output growing a field, and a refusal is
+  loud: those cases are unmeasured and the report names the refused model.
+- **One family is a warning, printed and recorded.** It never fails the run and never changes a
+  score: the scores are still what the judge measured. The report prints it, and the record carries
+  it, so a reader handed the record alone can still tell.
+- **`unknown` is said, not guessed.** When either model is `unknown` or names no readable vendor, the
+  check is `unknown`, and the report says it cannot tell whether one family graded its own work. It
+  never prints the same-family warning on a guess, and never stays silent.
+- **A model of another family is declared, not escalated to.** `judge.model` may name any vendor's
+  model; the run dispatches the judge under it through whatever route the harness offers to that
+  vendor. When it cannot, it says so — the declared model and the one that ran — and records the one
+  that ran.
+- **Judging never escalates.** A fail verdict stands. The run never re-scores a failed case, or the
+  suite, under another or stronger model to get a different verdict (cyber-civitas decision 0013):
+  a model change is a new run under a changed declaration, recorded as its own result.
+
 ### Guiding the next step
 
 An all-passing run points the author at `add-scenario` to widen coverage. This is not a use case —
@@ -228,8 +257,9 @@ flowchart TD
   judge --> shape{scenario shape}
   shape -- trigger outline --> perrow[judge once per Examples row, over eval.trigger.runs runs]
   shape -- rubric / boolean --> once[judge over the layer's run count: one run unless the caller sets N]
-  perrow --> collect[collect pass/fail; a failure does not stop the run]
+  perrow --> collect[collect pass/fail; a failure does not stop the run; a blocker on the simulating model leaves the case unmeasured and is reported]
   once --> collect
+  collect --> noesc[a fail stands: never re-score it under another or stronger model]
   skipit --> collect
 
   collect --> compute[pass rate, per-layer breakdown, failing by margin worst-first, totals vs own max never raw-mean]
@@ -239,11 +269,25 @@ flowchart TD
   kind -- listed directory --> hashdir[hash the names the listing returned, plus an entry per file it yielded]
   hashfile --> stamp[record path + hash only, never a modification time]
   hashdir --> stamp
-  stamp --> model{can the run name the model it dispatched the judge under?}
+  stamp --> dispatched{did the judge run under the declared judge.model?}
+  dispatched -- no declaration, or yes --> model
+  dispatched -- declared but not dispatched --> refused[report the declared model and the one that ran]
+  refused --> model
+  model{can the run name the model it dispatched the judge under?}
   model -- yes, from the eval.md declaration it honored, from a caller's pick, or otherwise --> namedmodel[record that model, never the declaration it did not honor]
   model -- no --> unknown[record unknown]
-  namedmodel --> write
-  unknown --> write[write timestamped results record under the shared aced results directory, carrying the evaluated set and the scoring model]
+  namedmodel --> simmodel
+  unknown --> simmodel{did the run name a simulating model to the judge?}
+  simmodel -- yes --> simnamed[record that model as the simulating model]
+  simmodel -- no, it could name none --> simunknown[record the simulating model as unknown]
+  simnamed --> family{same family as the scoring model?}
+  simunknown --> family
+  family -- same --> warn[print and record a same-family warning]
+  family -- different --> nowarn[record the check as different, no warning]
+  family -- cannot tell --> cannottell[record the check as unknown and say the run cannot tell]
+  warn --> write
+  nowarn --> write
+  cannottell --> write[write timestamped results record under the shared aced results directory, carrying the evaluated set, both models, and the family check]
   write --> rep[report pass rate + per-layer + failing worst-first]
   rep --> allpass{every case passed?}
   allpass -- yes --> widen[suggest add-scenario to widen coverage]
@@ -288,6 +332,7 @@ not. What UC2 needs beyond this is owed by `enhance`, not here.
 | `perrow` over run count | an eval.md whose trigger run policy sets more than one run | `the trigger layer is scored over its configured run count` |
 | `once` non-trigger run count | a behavior scenario, no caller-set run count | `a behavior scenario is judged once unless the caller sets a run count` |
 | `collect` failure does not stop | a frozen .feature where an early scenario fails | `a failing scenario does not stop the run` |
+| `noesc` a fail stands | a scenario the judge failed | `a failed case is not re-scored under another model` |
 | `rep` pass rate + per-layer | a completed run | `the report states pass rate and per-layer breakdown` |
 | `compute` totals vs own max | scenarios whose maxima differ | `totals are reported against their own maximum, not as comparable raw numbers` |
 | `rep` failing worst-first | a completed run with at least one failing case | `failing cases are listed worst-first` |
@@ -311,6 +356,15 @@ not. What UC2 needs beyond this is owed by `enhance`, not here.
 | `model` → no | no declared judge model and a harness-chosen dispatch the run cannot name | `a run that cannot name the model it dispatched under records unknown` |
 | `model` placement | a completed run over a target's frozen suite | `the scoring model is recorded as a property of the run, not as an evaluated input` |
 | `write` per-record model | two runs for one target under different judge models | `each record carries the model that scored that run` |
+| `dispatched` → declared but not dispatched | an eval.md declaring a judge model the run could not dispatch under | `a declared judge model the run could not dispatch under is reported as refused` |
+| `dispatched` → yes, another family | an eval.md declaring a judge model of another family and a route to it | `a judge model of another family is dispatched as declared` |
+| `simmodel` → yes | a run that named a simulating model to the judge | `the results record names the model the case judge simulated under` |
+| `simmodel` → yes, from eval.md | an eval.md declaring a simulation model | `a declared simulation model is the one named to the judge` |
+| `simmodel` → no | a run that can name neither a declared simulation model nor its own | `a simulating model the run cannot name is recorded as unknown` |
+| `collect` → simulating model refused | a judge that blocks on the simulating model it was named | `a refused simulating model leaves its cases unmeasured and is reported` |
+| `family` → same | simulating and scoring models from one family | `one family simulating and scoring is warned about and recorded` |
+| `family` → different | simulating and scoring models from different families | `models from different families carry no same-family warning` |
+| `family` → cannot tell | a simulating or scoring model recorded as unknown | `a family check the run cannot settle is recorded as unknown and said` |
 
 ### Guiding the next step
 

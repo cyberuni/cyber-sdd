@@ -26,6 +26,7 @@ const scripts = Object.fromEntries(
 const PROBE: Record<string, string[]> = {
 	'skills/bench/scripts/bench.mjs': ['--help'],
 	'skills/check-freshness/scripts/check-freshness.mjs': [],
+	'skills/run/scripts/model-family.mjs': ['--help'],
 	'skills/contribute-skill/scripts/source.mjs': [],
 	'references/scripts/check-verification.mjs': ['skills/list-skills'],
 	'skills/extract-situation/scripts/extract-situation.mjs': [],

@@ -22,6 +22,8 @@ everything you gate on lives there.
 - **ROW** — for a `@trigger` `Scenario Outline`, the zero-based `Examples` row. One row is one case
 - **LAYER** — from the scenario's tag
 - **THRESHOLD** — the inline `threshold` from the scenario's `@rubric`, else the caller's default
+- **SIMULATE_UNDER** — optional: the model the blind simulation must run under. The caller records
+  it as the run's simulating model, so it is a requirement, not a preference
 
 One invocation covers both passes. The caller never sequences them, and never needs to.
 
@@ -44,7 +46,10 @@ brief is non-empty rather than trusting the exit code alone: an empty brief that
 would have you simulate from nothing, and the resulting low score would read as a defect in the
 SUBJECT rather than in the extraction.
 
-**Dispatch a separate context** with the SUBJECT and that brief. State the dispatch intent as
+**Dispatch a separate context** with the SUBJECT and that brief — under `SIMULATE_UNDER` when the
+caller passed one. **If your harness offers no route to that model, or the dispatch under it is
+refused, that is a `BLOCKER`**: never dispatch under another model instead, because the caller
+records the model it named, and a substitute would make that record false. State the dispatch intent as
 requiring a context that **cannot read the frozen suite** — never pass `FEATURE_PATH`, the scenario
 name, the `Then`, or the rubric to it. Ask it only what an agent in this situation would do:
 
@@ -112,7 +117,7 @@ one thing you must not produce when you have nothing to score, because it is ind
 real measurement and no reader downstream can catch it.
 
 ```
-BLOCKER: <what was missing — empty brief, non-zero extractor exit, dead dispatch, colliding rubric name>
+BLOCKER: <what was missing — empty brief, non-zero extractor exit, dead dispatch, colliding rubric name, no route to SIMULATE_UNDER>
 ```
 
 If instead the simulation simply has not come back yet, that is not a blocker and not an output —
@@ -161,5 +166,7 @@ No preamble. No explanation beyond the fields — subject always to the blocker 
 - Ambiguous subject language that could cause inconsistent behavior lowers the dimension it touches
 - Report variance honestly — if the outcome depends on phrasing, score conservatively and report the
   lower verdict rather than the optimistic one
+- Your verdict stands. Never re-simulate or re-score a case under another or stronger model to get a
+  different verdict: judging never escalates (cyber-civitas decision 0013)
 - You score **one case, one run**. You do not average several runs together, and you do not render an
   implementation-level gate verdict across the suite — both belong to `aced-impl-judge`

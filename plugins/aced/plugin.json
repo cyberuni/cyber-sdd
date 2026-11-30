@@ -21,6 +21,7 @@
 			"scripts": {
 				"skills/bench/scripts/bench.mjs": "src/bench/bench.mts",
 				"skills/check-freshness/scripts/check-freshness.mjs": "src/check-freshness/check-freshness.mts",
+				"skills/run/scripts/model-family.mjs": "src/model-family/model-family.mts",
 				"references/scripts/check-verification.mjs": "src/skill-design/check-verification.mts",
 				"skills/extract-situation/scripts/extract-situation.mjs": "src/extract-situation/extract-situation.mts",
 				"skills/init-aced/scripts/ensure-results-ignored.mjs": "src/init-aced/ensure-results-ignored.mts",

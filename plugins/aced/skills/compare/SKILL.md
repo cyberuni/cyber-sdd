@@ -34,6 +34,26 @@ you dispatched `aced-case-judge` under, or `unknown` when you cannot name it. On
 whole comparison — a diff scores both sides in a single invocation, so one model scored both — and
 `unknown` is a recorded value, never an omitted field.
 
+**Name the simulating model as `run` does**: pass the judge `SIMULATE_UNDER` — `eval.simulation.model`, <!-- field-mandate-ignore: SIMULATE_UNDER is aced-case-judge's input, declared in run's context block -->
+else the model you run under — the same for both sides. That model is the comparison's
+`simulating_model`, or `unknown` when you could name neither. A fail stands: never re-score a case
+under another or stronger model (cyber-civitas decision 0013).
+
+**Check the family on every comparison, recorded or not.** With `run`'s engine — `<aced-skills>` is
+the directory containing this skill, so it resolves as the sibling `run`:
+
+```bash
+node "<aced-skills>/run/scripts/model-family.mjs" --simulating <simulating_model> --scoring <scoring_model>
+```
+
+Pass the model the judge actually ran under as `--scoring`. Print its `warnings` in the report. When you write a record, carry `simulating_model`,
+`family_check`, and `warnings` on `run`'s terms.
+
+**Refusals are loud, as in `run`.** A judge `BLOCKER` that names no route to the simulating model <!-- field-mandate-ignore: BLOCKER is aced-case-judge's output, which this skill reads -->
+leaves that case unmeasured on its side, and the report names the refused simulating model. A
+declared `judge.model` you could not dispatch under is named in the report beside the model that
+ran: `Judge model: declared <declared>, ran <model that ran>`.
+
 ## Compute the diff
 
 For each scenario, record:
@@ -60,6 +80,8 @@ Before: 18/22 passing (82%)
 After:  21/22 passing (95%)
 
 Net change: +3 passing
+Models:     simulated by <simulating_model>, scored by <scoring_model>
+⚠ <each warning, when the family check is same or unknown>
 
 IMPROVED (now passing, or a dimension gained):
   ✓ no trigger for an audit request   invoked no → yes (expected yes)   now passing
@@ -91,3 +113,4 @@ If no regressions and net improvement: confirm the change is safe to commit.
 - **C1.** The report shows the passing count and percentage before and after, the net change, and lists of improved, regressed, and unchanged scenarios.
 - **C2.** When any scenario regressed, the report contains a regression warning and says not to commit.
 - **C3.** When nothing regressed and the net change is an improvement, the report says the change is safe to commit.
+- **C4.** The report names the simulating and scoring models and prints the same-family warning when one family did both; a recorded comparison carries both models and the family check.

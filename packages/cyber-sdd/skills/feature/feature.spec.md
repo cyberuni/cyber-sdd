@@ -134,3 +134,36 @@ is this skill's evals.
   the changed code of those features as an implementation edit (R90), without asking the Council.
 - R147 (induced from R74; serves R74): When the Council names a feature to delete and the feature does not exist,
   the workflow tells the Council and changes nothing.
+
+## Save and resume
+
+`/feature save` and `/feature resume` save and resume the work through `repobuddy:checkpoint`, and add the tracker
+update and the commit on top. Each runs on its own, with no loop.
+
+- R151 (induced from R41, K12; serves R41): On `/feature save`, the workflow saves the work on the feature through
+  `repobuddy:checkpoint` as one checkpoint that names the next step (K12), each settled statement and its state, each
+  question the Council answered with its answer, each open question, and each change not committed, so that a later
+  session continues without asking the Council again what it settled.
+- R152 (induced from R42; serves R42): Before it writes the checkpoint, the workflow offers the Council an update of
+  the feature's tracker item and a commit of the work, as two separate offers.
+- R153 (induced from R43; serves R43): When the work holds uncommitted changes, the workflow offers a commit of each
+  coherent unit apart. It records each change the Council declines to commit, in the checkpoint, as not committed.
+- R154 (induced from R44; serves R44): When the feature's spec names no tracker item, the workflow offers no tracker
+  update.
+- R155 (induced from R45; serves R45): When the work on the feature was saved before, the workflow writes the new
+  state to that checkpoint's slug, so that the earlier saved state is replaced and not duplicated.
+- R156 (induced from R46; serves R46): The workflow writes the checkpoint whether the Council accepts or declines each
+  offer.
+- R157 (induced from R47; serves R47): On `/feature resume`, the workflow reads the checkpoint through
+  `repobuddy:checkpoint` and continues the work from its next step.
+- R158 (induced from R48, K7; serves R48): After a resume, each statement the checkpoint records as settled is still
+  settled, and the workflow asks the Council nothing the checkpoint records as answered.
+- R159 (induced from R49, K9; serves R49): When the repository changed since the checkpoint's commit, the workflow has
+  the implementation controller induce statements from the changed code and reconciles them with the spec as an edit
+  of the implementation, before the work continues. It has each verdict whose record no longer matches (R82) run
+  again. When the changes already completed the next step, it tells the Council and does not redo the step.
+- R160 (induced from R50; serves R50): When the repository holds saved work on several features, the workflow asks the
+  Council which to resume and resumes none before the answer.
+- R161 (induced from R51; serves R51): When the saved work's branch is checked out in another checkout, the workflow
+  tells the Council where, and changes nothing in the current checkout.
+- R162 (induced from R52; serves R52): When no work is saved, the workflow tells the Council and changes nothing.

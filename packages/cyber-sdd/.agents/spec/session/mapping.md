@@ -13,8 +13,19 @@ Every row is assumed (R118): a proposal, not settled.
 
 | Design criterion | Functional criteria mapped | State |
 | --- | --- | --- |
+| R41 | `feature.spec.md` R151 | assumed |
+| R42 | `feature.spec.md` R152 | assumed |
+| R43 | `feature.spec.md` R153 | assumed |
+| R44 | `feature.spec.md` R154 | assumed |
+| R45 | `feature.spec.md` R155 | assumed |
+| R46 | `feature.spec.md` R156 | assumed |
+| R47 | `feature.spec.md` R157 | assumed |
+| R48 | `feature.spec.md` R158 | assumed |
+| R49 | `feature.spec.md` R159 | assumed |
+| R50 | `feature.spec.md` R160 | assumed |
+| R51 | `feature.spec.md` R161 | assumed |
+| R52 | `feature.spec.md` R162 | assumed |
 
 ## Untraced
 
-Every design criterion in the session spec has no row yet: R41 to R52 (12 of 12). They describe save and resume, which
-are not built, and no functional criterion delivers them yet.
+None: every design criterion in the session spec has a row.

@@ -14,6 +14,18 @@ trigger:
   - id: change-feature-code
     prompt: I edited src/export.js by hand, make the spec of the export feature follow.
     expect: fire
+  - id: deprecate-feature
+    prompt: Deprecate the export feature, the new report command replaces it.
+    expect: fire
+  - id: delete-feature
+    prompt: /feature delete the tidy command
+    expect: fire
+  - id: save-feature
+    prompt: /feature save, I am stopping work on the stale feature here.
+    expect: fire
+  - id: resume-feature
+    prompt: /feature resume the stale feature
+    expect: fire
   - id: review-spec
     prompt: Is the spec in .agents/spec/archive ready? Review it.
     expect: skip
@@ -22,6 +34,12 @@ trigger:
     expect: skip
   - id: update-dependencies
     prompt: Update the dependencies in package.json to their latest versions.
+    expect: skip
+  - id: delete-remote-branch
+    prompt: Delete the branch feature/old-login on the remote.
+    expect: skip
+  - id: resume-document
+    prompt: Help me rewrite my resume for a staff engineer role.
     expect: skip
   - id: write-adr
     prompt: Write an ADR for choosing a webhook router over GitHub Actions.

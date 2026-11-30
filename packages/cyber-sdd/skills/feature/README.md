@@ -1,8 +1,8 @@
 # feature
 
-Carries a new feature from the Council's stated intent to a spec and an implementation that agree, asking the Council
-only about conflicts with what it settled. The Council gets back the purpose, the goals, and what the result does, to
-judge without reading the middle. It does not write or judge a spec on its own; that is the `spec` skill.
+Carries a change to a feature, from the Council's stated intent or from an edit to its spec or its code, to a spec and
+an implementation that agree, asking the Council only about conflicts with what it settled. The Council gets back the
+purpose, the goals, and what the result does, to judge without reading the middle. It does not write or judge a spec on its own; that is the `spec` skill.
 
 ## Research
 
@@ -20,5 +20,9 @@ judge without reading the middle. It does not write or judge a spec on its own; 
 
 ## Commands
 
-- `create <intent>`: a new feature. `update`, `deprecate`, and `delete` follow as their use cases settle in the
-  design spec.
+- `create <intent>`: a new feature.
+- `update <feature> [change]`: a feature changed by an edit to its statements or its code.
+- `deprecate <feature> [replaced by <feature>]`: a feature marked as going.
+- `delete <feature>` (alias `remove`): a feature gone, with its spec, implementation, and tests.
+- `save [feature]` and `resume [feature]`: the work on a feature saved through `repobuddy:checkpoint`, and continued
+  from its next step.

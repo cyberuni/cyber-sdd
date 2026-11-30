@@ -1,7 +1,7 @@
 ---
 name: feature
-description: "Creates or updates a feature, delivering its spec and implementation together. Create, from the Council's intent, or update from an edit to its spec or its code: add, build, or update a feature, capability, or command, as in \"/feature create an archive command\", \"/feature update archive\", or \"add a feature that exports reports\", even when no spec is mentioned. Asks the Council only what an agent may not decide, and hands back the purpose, goals, and result to judge."
-argument-hint: "create <what the feature is for> | update <feature> [change]"
+description: "Carries a change to a feature through its spec and implementation, and saves or resumes work on one. Create, update, deprecate, delete, or remove a feature, capability, or command, or save or resume work on one, as in \"/feature create an archive command\", \"/feature update archive\", \"deprecate the export feature\", \"remove the tidy command\", \"/feature save\", or \"/feature resume\", even when no spec is mentioned. Asks the Council only what an agent may not decide, and hands back the purpose, goals, and result to judge."
+argument-hint: "create <what the feature is for> | update <feature> [change] | deprecate <feature> [replaced by <feature>] | delete <feature> | save [feature] | resume [feature]"
 metadata:
   references: "sdd2.explore-method sdd2.feature-oracle sdd2.architect sdd2.delegation"
 ---
@@ -20,6 +20,8 @@ user.
 | `update <feature> [change]` | the Council edited a feature's statements or its code, or states a change to it | [update.md](references/update.md) |
 | `deprecate <feature> [replaced by <feature>]` | the Council wants a feature marked as going, and names what replaces it | [deprecate.md](references/deprecate.md) |
 | `delete <feature>` (alias `remove`) | the Council wants a feature gone, with its spec, implementation, and tests | [delete.md](references/delete.md) |
+| `save [feature]` | the Council stops work on a feature before the change is complete, to continue later | [save.md](references/save.md) |
+| `resume [feature]` | the Council picks up work on a feature that was saved | [resume.md](references/resume.md) |
 
 For any other verb, say that it is not available, change nothing, and stop.
 
@@ -64,7 +66,8 @@ and the spec file), never the criteria's text.
 
 ## The loop
 
-Every command runs these steps, in order. The command's file says what each step does for it.
+Every command but `save` and `resume` runs these steps, in order. The command's file says what each step does for
+it.
 
 Load these with the `reference` skill of `cyber-agentkit` before Explore. When that cannot run, read each bundled
 default in `references/` instead:
@@ -136,4 +139,7 @@ Before reporting done, check each of these against the result. Report any that f
   available.
 - **C2.** Every statement in a spec the run wrote has an ID, except the purpose, and exactly one of the five states.
 
-Each command's own criteria are at the end of its file: [create](references/create.md#done-when).
+Each command's own criteria are at the end of its file: [create](references/create.md#done-when),
+[update](references/update.md#done-when), [deprecate](references/deprecate.md#done-when),
+[delete](references/delete.md#done-when), [save](references/save.md#done-when), and
+[resume](references/resume.md#done-when).

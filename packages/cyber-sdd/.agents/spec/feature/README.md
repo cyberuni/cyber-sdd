@@ -92,7 +92,8 @@ K1 to K11 are in the parent, [SDD](../README.md), and hold for every child.
 - Entry points (directed): skill: `/feature update` (primary).
 - Inputs (induced from G2): the Council's edit; the feature's spec and implementation; the project's other specs.
 - Success (induced from G2, G6): a complete change holds the edit. Each statement the Council edited is approved,
-  each statement derived from one is revised to agree with it, the implementation follows, and the Council has the
+  each unsettled statement derived from one is revised to agree with it (a settled one goes to the Council, as in
+  UC2.1), the implementation follows, and the Council has the
   statements it edited and the result to judge.
 - Extensions:
   - UC2.1 (induced from G7): the edit conflicts with another settled statement of the same feature. The conflict
@@ -130,7 +131,7 @@ K1 to K11 are in the parent, [SDD](../README.md), and hold for every child.
     parallel, and meet in one reconciled state.
   - UC3.6 (assumed): the named feature does not exist. The Council is told, and nothing changes.
   - UC3.7 (assumed): the edit induces no statement. The Council is told, and the spec does not change.
-  - UC3.8 (assumed): the feature has no stored induction yet. The first induction becomes the stored one, and its
+  - UC3.8 (assumed): the feature has no spec yet. The first statements induced from its code become its spec, and its
     purpose and goals go to the Council as in UC3.2.
 
 ### UC4 — Deprecate a feature (A1)
@@ -197,6 +198,19 @@ K1 to K11 are in the parent, [SDD](../README.md), and hold for every child.
     changes here.
   - UC7.4 (assumed): no work is saved. The Council is told, and nothing changes.
 
+### UC8 — The Oracle and the Architect check a change (A2, A3)
+
+- Trigger (assumed, G9, G10): a change reaches the spec gate or the implementation gate.
+- Entry points (assumed): none of its own; it runs inside `/feature` at each gate.
+- Inputs (assumed): the change's statements and implementation; what the product is for; the architecture; the
+  change's base (R13).
+- Success (assumed, G9, G10): the change is checked against what the product is for (A2) and against the
+  architecture (A3), and is charged only with the failures it caused (R13).
+- Extensions:
+  - UC8.1 (assumed, G9): the change conflicts with what the product is for. The conflict goes to the Council.
+  - UC8.2 (assumed, G10): a failure against the purpose or the architecture was already there before the change. It
+    is reported apart and does not block the gate, as in UC1.6.
+
 ## Criteria
 
 IDs are shared with the parent, [SDD](../README.md), whose criteria every use case also meets.
@@ -217,8 +231,6 @@ IDs are shared with the parent, [SDD](../README.md), whose criteria every use ca
   its need, its words are placed as the parent's R1 says and run as an update of that feature.
 - R12 (induced from UC1.5): when every criterion of a created feature passed and the result still missed the
   Council's need, the repair goes to the feature's intent or its criteria, not to the implementation alone.
-- R78 (assumed): when a gate still fails after two failed revisions of the same failure, the failure goes to the
-  Council with the failing lines.
 
 ### UC2
 
@@ -226,15 +238,16 @@ IDs are shared with the parent, [SDD](../README.md), whose criteria every use ca
   states in prose a change to one, the result is a complete change (K9) that holds the edit, and the implementation
   follows it.
 - R15 (induced from UC2, G2): after an edit of a statement, each statement the Council edited is approved, and each
-  statement derived from one is revised to agree with it.
+  unsettled statement derived from one is revised to agree with it; a settled derived statement goes to the Council,
+  as in UC2.1.
 - R16 (induced from UC2, G6): the result of an update by statement edit gives the Council the statements it edited and
   the result to judge.
 - R17 (induced from UC2.1, G7): when an edit conflicts with another settled statement of the same feature, the
   conflict goes to the Council before the edit is checked against other features.
 - R18 (induced from UC2.2, G7): when an edit conflicts with a settled statement of another feature, the conflict goes
   to the Council.
-- R19 (induced from UC2.3, K7): when an edit conflicts with an unsettled statement, the agent revises that statement
-  and records that it overrode it.
+- R19 (induced from UC2.3, K7): when an edit conflicts with an unsettled statement, the agent revises that unsettled
+  statement as K7 allows and records that it overrode it.
 - R20 (induced from UC2.4, K11): when an edit to a spec is a conservative change, such as a rewording or a split, the
   spec changes and passes its gate, and the implementation does not change.
 - R21 (induced from UC2.5): when an edit changes a feature's purpose so far that it no longer describes that feature,
@@ -264,8 +277,8 @@ IDs are shared with the parent, [SDD](../README.md), whose criteria every use ca
 - R75 (assumed): when the Council names a feature whose implementation it edited and the feature does not exist, the
   Council is told and nothing changes.
 - R76 (assumed): when an implementation edit induces no statement, the Council is told and the spec does not change.
-- R77 (assumed): when a feature has no stored induction yet, the first induction of an implementation edit becomes
-  the stored one, and its purpose and goals go to the Council as in R25.
+- R77 (assumed): when a feature has no spec yet, the first statements induced from its implementation become its
+  spec, and its purpose and goals go to the Council as in R25.
 
 ### UC4
 
@@ -295,7 +308,7 @@ IDs are shared with the parent, [SDD](../README.md), whose criteria every use ca
 - R37 (induced from UC5.1, G7): when a settled statement of another feature depends on a feature being deleted, the
   conflict goes to the Council.
 - R38 (induced from UC5.2, UC3): when only an unsettled statement or an implementation of another feature depends on a
-  feature being deleted, the agent revises it, records that it did, and it is reconciled as an implementation edit is
+  feature being deleted, the agent revises that unsettled statement as K7 allows, records that it did, and it is reconciled as an implementation edit is
   (R22).
 - R39 (induced from UC5.3): when the Council deletes a feature that was not deprecated first, the Council is warned,
   and the deletion goes ahead.
@@ -332,10 +345,21 @@ IDs are shared with the parent, [SDD](../README.md), whose criteria every use ca
   where, and nothing changes in the current checkout.
 - R52 (induced from UC7.4): when no work is saved, the Council is told, and nothing changes.
 
+### UC8
+
+- R100 (induced from UC8, G9): at each gate, a change is checked against what the product is for, and a conflict with
+  it goes to the Council.
+- R101 (induced from UC8, G10): at each gate, a change is checked against the architecture.
+- R102 (induced from UC8.2, G9, G10, R13): a failure against the purpose or the architecture that was already there
+  before the change is reported apart and does not block the gate.
+
 ### Every use case
 
-- R54 (induced from UC1.4, UC2.6, G7): when a gate fails, the agent revises unsettled statements or the
-  implementation until it passes, and a fix that needs a settled statement changed goes to the Council.
+- R54 (induced from UC1.4, UC1.7, UC2.6, G7): when a gate fails, the agent revises unsettled statements (as K7
+  allows) or the implementation, and a fix that needs a settled statement changed goes to the Council; after two
+  failed revisions of the same failure it stops revising and the failure goes to the Council (UC1.7).
+- R78 (assumed): when a gate still fails after two failed revisions of the same failure, the failure goes to the
+  Council with the failing lines.
 - R59 (approved): The Council's words reach this workflow's statements as the parent's R1 to R5 say, and the result
   of UC1 to UC3 lists each criterion placed from them, with its verdict ([SDD](../README.md) R5).
 
@@ -344,11 +368,17 @@ parent, [SDD](../README.md).
 
 ## Open questions
 
-- The assumed statements (G4, A2 to A4, UC2.5, UC4.1 to UC4.3, UC5.2, UC5.4, UC6 and UC7's inputs and extensions,
+- Q65: The assumed statements (G4, A2 to A4, UC2.5, UC4.1 to UC4.3, UC5.2, UC5.4, UC6 and UC7's inputs and extensions,
   and the criteria induced only from them) are kept unconfirmed by the Council's choice, to see how far the workflow
   gets with the least input (2026-11-30). The result of each change lists the ones it rests on (R7).
-- Statements placed before the parent's R3 do not cite where the Council's words are. They are known-failing against
+- Q66: Statements placed before the parent's R3 do not cite where the Council's words are. They are known-failing against
   R3, not charged to a later change (R13).
+- Q67: Is the limit of two failed revisions before a gate failure goes to the Council right (UC1.7, R78)? It is
+  assumed.
+- Q68: Is "next step" (K12) the right name and meaning for where saved work resumes? It is assumed.
+- Q69: Is telling the Council and changing nothing right when the named feature does not exist (UC2.7, UC3.6, UC4.4,
+  UC5.5, R71, R72, R74, R75)? It is assumed.
+- Q70: Is the Oracle's and the Architect's check at the gates (UC8, R100 to R102) the right shape? It is assumed.
 
 ## References
 

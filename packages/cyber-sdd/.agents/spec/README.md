@@ -101,16 +101,15 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   verdict recorded there (K9). Where no base verdict exists, it was already there when the change touched none of its
   inputs: the statements and the implementation the criterion was derived from. Each failure found this way is marked known-failing with its reason, so the next change does not find it
   again.
-- R53 (induced from UC*, G7, K7): a change that conflicts with a settled statement is never resolved by an agent
-  alone: the conflict goes to the Council.
-- R55 (induced from UC*, G8, K2): every statement of the feature's spec has exactly one state, so a reader of any
-  statement can tell whether the Council settled it.
-- R56 (induced from UC*, K2, K7): each change an agent makes to an unsettled statement is recorded, and an agent
-  overrides a tentative statement only with recorded evidence, and an induced statement only with a newer induction.
-- R57 (induced from UC*, K10, G6): when the Council judges a result, each tentative statement it rests on
-  (each one that its criteria or implementation was derived from) is listed for the Council to confirm or change.
-- R58 (induced from UC*, K9): a gate verdict whose record of what it judged no longer matches the work reads as
-  unevaluated, not as passed.
+- R53 (induced from UC*, G7, K7): a change that conflicts with a settled statement goes to the Council, never
+  resolved by an agent alone.
+- R55 (induced from UC*, G8, K2): every statement of the child's spec has exactly one state.
+- R56 (induced from UC*, K2, K7): each change an agent makes to an unsettled statement is recorded, and is made only
+  as K7 allows for that statement's state.
+- R57 (induced from UC*, K10, G6): when the Council judges a result, each tentative statement (K10) it rests on is
+  listed for the Council to confirm or change.
+- R58 (induced from UC*, K9): a gate verdict whose record no longer matches the work (K9) reads as unevaluated, not
+  as passed.
 - R60 (tentative: "likely too strict", "I'm even thinking"; revised by an agent with evidence: it conflicted with
   the approved R61, spec gate 2026-11-30): A statement keeps its ID through any edit that keeps it
   the same statement by R61's test, even one that flips its verdict, and an edited key term retires no ID. An ID is

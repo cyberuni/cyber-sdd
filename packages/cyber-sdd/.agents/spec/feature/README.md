@@ -25,8 +25,9 @@ Ordered by a feature's lifecycle, then by review.
   it.
 - G5 (directed, A1): The Council deletes a feature, and its spec, implementation, and tests go with it.
 - G6 (directed, A1): The Council judges a result against its intent without reading the middle.
-- G7 (approved, A1): The Council is asked only what an agent may not decide: a conflict with a settled statement, or
-  a choice of scope, such as which feature a change belongs to or how many features an intent is.
+- G7 (approved, A1): The Council is asked only what an agent may not decide: a conflict with a settled statement, a
+  choice of scope, such as which feature a change belongs to or how many features an intent is, or an intent the
+  Council has not stated, such as a purpose or goal induced from code.
 - G8 (directed, A1, A4): A reader of any statement can tell whether the Council settled it.
 - G9 (approved, A2): The Oracle keeps a change true to what the product is for, and the change is charged only with
   what it caused (R13).
@@ -112,8 +113,7 @@ K1 to K11 are in the parent, [SDD](../README.md), and hold for every child.
 ### UC3 — Update a feature by editing its implementation (A1)
 
 - Trigger (induced from G3): the Council has edited the feature's implementation and asks for the spec to follow.
-- Entry points (approved): skill: `/feature update` (primary), the same entry as UC2. Which end changed is found by
-  comparing a fresh induction with the stored one.
+- Entry points (approved): skill: `/feature update` (primary), the same entry as UC2.
 - Inputs (induced from G3): the edited implementation; the statements last induced from it; the feature's spec.
 - Success (induced from G3, G6, G8): a complete change holds the edit. Each statement newly induced from the edit is
   reconciled with the spec, and the Council has the statements that changed and the result to judge.

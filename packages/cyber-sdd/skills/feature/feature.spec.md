@@ -38,6 +38,8 @@ is this skill's evals.
 - R93 (induced from R83, R90): R83 limits what the workflow sends. A controller's return may carry statement text:
   the statements the implementation controller induces travel back in its Reconcile return, and the workflow sends
   them to the spec controller as the intent of a Reconcile.
-- R94 (assumed, Q61): Only the session that talks with the Council sends parts of the Council's words to the spec
+- R94 (approved, Q61): Only the session that talks with the Council sends parts of the Council's words to the spec
   controller to be placed as approved, directed, or tentative. A subagent's calls place only induced or assumed
   statements.
+- R104 (approved, F16; serves UC3, Q44): On `/feature update`, the workflow finds which end changed by having the
+  implementation controller induce statements from the code and comparing them with the spec's.

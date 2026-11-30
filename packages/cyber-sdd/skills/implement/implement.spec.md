@@ -35,3 +35,8 @@ is this skill's evals.
 - R99 (induced from R69, R92): The implementation controller has each referenced criterion judged by a fresh
   subagent that did not write the code, given the test results and the Oracle's and the Architect's instructions,
   loaded with the `reference` skill when the run has them.
+- R103 (approved, F16; serves R13): A failure was already there when it also fails at the change's base: a
+  deterministic test is run there, and an eval-checked criterion reuses the verdict recorded there (R82). Where no
+  base verdict exists, it was already there when the change touched none of its inputs: the statements and the
+  implementation the criterion was derived from. Each failure found this way is marked known-failing with its
+  reason, so the next change does not find it again.

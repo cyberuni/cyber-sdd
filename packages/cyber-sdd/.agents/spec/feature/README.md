@@ -214,6 +214,8 @@ Ordered by a feature's lifecycle, then by review.
 
 Statements settled for the middle, to place during build-along:
 
+- (approved) The Council's words reach this workflow's statements as the parent's R1 to R5 say, and the result
+  of UC1 to UC3 lists each criterion placed from them, with its verdict ([SDD](../README.md) R5).
 - (tentative: "likely too strict", "I'm even thinking") A statement keeps its ID through any edit that keeps it about the
   same thing, even one that flips its verdict, and an edited key term retires no ID. An ID is retired only when the
   statement comes to say something unrelated, so that two changes made in parallel are never reconciled as one
@@ -247,6 +249,7 @@ Statements settled for the middle, to place during build-along:
 
 ## Open questions
 
+None.
 
 ## References
 

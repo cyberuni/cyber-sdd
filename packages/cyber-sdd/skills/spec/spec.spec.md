@@ -32,7 +32,7 @@ is this skill's evals.
   from below. The spec controller rolls each design criterion up from the functional criteria that cite it, and
   records the result in the spec folder's verdict record (R82).
 - R95 (induced from K11, R66): The spec controller decides whether a spec change is conservative: it is when every
-  criterion keeps its ID and its verdict in the verdict record.
+  criterion keeps its ID and the same statement (R61), so its last recorded verdict still stands.
 - R96 (induced from R87, R80): A conflict among statements induced from code is reconciled by the spec controller, as
   the only writer of statements, by R80's order.
 - R97 (tentative: "I tend to think", P26; serves R65, R69, R105): The spec controller has its rung reviewed for consistency, and for its

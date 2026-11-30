@@ -50,3 +50,5 @@ is this skill's evals.
   whose spec the induced statements touch is reconciled, not only the one the change started from. Within one session
   the running workflow carries each such feature as its own change; a feature it cannot carry is recorded for later,
   with the intent and references to its criteria.
+- R109 (induced from R86, R79, R92): The verdicts the implementation controller returns go to the spec controller,
+  which rolls them up into the design criteria they serve.

@@ -4,7 +4,7 @@ The link between the design criteria of [feature](README.md) and the functional 
 belongs to neither spec; the workflow (`feature`) keeps it, and the spec controller's roll-up reads it (parent R112,
 R113). Design and functional criteria relate n-to-n, because code organization follows the architecture.
 
-One row per design criterion: the functional specs and criterion IDs mapped to it. `implement` proposes the rows in its
+One row per design criterion: the functional specs and the tests mapped to it (R167). `implement` proposes the rows in its
 Write result (parent R113, P33) and the workflow records them here. A design criterion with no row is untraced (listed
 below) and its verdict is unevaluated until it has a row (R112). There is no separate acceptance check of a design
 criterion (O72).

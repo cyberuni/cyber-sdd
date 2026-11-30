@@ -193,7 +193,7 @@ what is wrong and what would fix it.
 ## Controller
 
 When the workflow (`feature`) calls it, or a request is to place the Council's words, reconcile statements, or roll
-up the verdicts, `spec` is the controller of the spec set: the only writer of statements. Load
+up the verdicts, `spec` is the controller of the spec set: the only writer of the design spec's statements (the functional spec's are `implement`'s). Load
 [`references/controller.md`](references/controller.md) and follow it. It holds the five states and who may change each,
 the calls Ask, Write, and Reconcile (with Ask on a new feature's intent, an edit, or a feature to deprecate or delete, and Write after a missed need, a failed verdict, a deprecation, or a deletion), the roll-up with its verdict record, and the fresh-subagent review under Reconcile. The modes above work as before.
 

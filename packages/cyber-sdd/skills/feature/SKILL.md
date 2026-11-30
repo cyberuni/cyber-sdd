@@ -45,7 +45,7 @@ each state means, and who may change it; this workflow writes no statement itsel
 
 The workflow records the mapping from each design criterion to the functional criteria that deliver it, in the design
 spec folder's `mapping.md`. The two kinds of criteria relate n-to-n, because code follows the architecture, so the
-mapping belongs to neither spec. One row per design criterion: the functional specs and criterion IDs mapped to it.
+mapping belongs to neither spec. One row per design criterion: the functional specs and the tests mapped to it (R167).
 `implement` decides the split and proposes the rows; you record them and decide none. A row `implement` proposes is
 `assumed`; a design criterion with no row is untraced.
 

@@ -73,10 +73,10 @@ is this skill's evals.
   workflow sends and the project's architecture concerns, it decides which pieces of the implementation change or are
   added, each with its own functional spec.
 - R164 (directed, the Council 2026-11-30, P33; serves R163): For each piece, the implementation controller updates the
-  functional spec first, its intent derived from the design criteria and then its criteria, and only then
-  changes the code and tests.
+  functional spec first, its intent derived from the design criteria and then its criteria, which are its tests or eval cases (R167), and
+  only then changes the code.
 - R165 (directed, the Council 2026-11-30, P33; serves R113, R119): The implementation controller returns the split in
-  its Write result as mapping rows: each design criterion with the functional specs and criterion IDs that deliver it.
+  its Write result as mapping rows: each design criterion with the functional specs and the tests or eval cases that deliver it (R167).
   The rows are proposed, so they stay assumed (R118) until settled.
 - R166 (directed, the Council 2026-11-30, O72; serves R112): When a design outcome needs a black-box test, the
   implementation controller writes it as an ordinary test or eval of a functional criterion, not as a check of the

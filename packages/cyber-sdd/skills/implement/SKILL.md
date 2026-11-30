@@ -45,7 +45,7 @@ feature also uses, and each place in other features' code, tests, or documents t
    skill of `cyber-agentkit`, or, when that cannot run, read its
    [default](references/sdd2.skill-method.default.md).
 5. Return what changed: each file and symbol, and the criteria each serves, and the split as mapping rows (R165): each
-   design criterion with the functional specs and criterion IDs that deliver it. The rows are proposed, so they stay
+   design criterion with the functional specs and the tests or eval cases that deliver it (R167). The rows are proposed, so they stay
    `assumed` until settled.
 
 ### Write with a deletion
@@ -93,7 +93,7 @@ Only the test runner decides whether a criterion is met; no subagent judges one.
 
 ## Done when
 
-- **C1.** No statement induced from code was written to a spec file; induced statements were returned to the caller.
+- **C1.** No statement induced from code was written to a design spec; induced statements were returned to the caller.
 - **C2.** Each induced statement names a file and a symbol, and each induced purpose or goal is marked for the
   Council.
 - **C3.** No subagent judged a criterion, and the gate's verdict rows carry the commit the check ran at, and no failure without a reproducing run, where one is
@@ -107,6 +107,6 @@ Only the test runner decides whether a criterion is met; no subagent judges one.
 - **C7.** On Write with design criteria, the split was planned before any code changed, and each piece's functional
   spec was updated, intent then criteria, before its code and tests.
 - **C8.** The Write return carried one mapping row per referenced design criterion, naming the functional specs and
-  criterion IDs that deliver it, marked `assumed`.
+  the tests or eval cases that deliver it, marked `assumed`.
 - **C9.** No design criterion got a check of its own: a design outcome needing a black-box test was written as a test
   or eval of a functional criterion.

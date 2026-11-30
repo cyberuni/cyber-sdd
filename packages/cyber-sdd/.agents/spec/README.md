@@ -131,8 +131,8 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
 - R65 (directed: P26, confirmed by the Council, Q77, 2026-11-30; revised by an agent with evidence: it disagreed with R69, cold review
   2026-11-30, F25): Only the test runner decides whether a criterion is met, by running a test or an eval. A judge
   model's verdict on an eval counts as the runner's verdict when the judge did not write the work and the verdict is
-  recorded (R99, R111), and R68's reproducing-run requirement applies. A functional criterion holds when its tests or
-  evals pass; a design criterion passes its gate as R112 says, from its roll-up over the
+  recorded (R99, R111), and R68's reproducing-run requirement applies. A functional criterion is a test or an eval case (R167)
+  and holds when it passes; a design criterion passes its gate as R112 says, from its roll-up over the
   mapping alone, revised by an agent from the Council's decisions P28 and O72, 2026-11-30; a criterion with nothing beneath it is
   unevaluated. Each controller keeps its rung consistent, within itself and against the rest, and keeps
   the rung's use cases and criteria serving its intent, as part of reconciling it; that is reconcile work, not the gate
@@ -152,9 +152,14 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
 - R113 (directed, P28 and P33; serves R112): Design criteria and functional criteria relate n-to-n, because code
   organization follows the architecture (layers, redux, a single component), so no functional spec owns a design
   criterion. The link is a mapping that belongs to neither spec; the workflow (`feature`) keeps it, in the design spec
-  folder's `mapping.md`: one row per design criterion, naming the functional specs and the criterion IDs mapped to it.
+  folder's `mapping.md`: one row per design criterion, naming the functional specs and the tests mapped to it (R167).
   `implement` proposes the rows (directed, P33), and the workflow records them. The roll-up reads the mapping, not the
   functional criteria's citations.
+- R167 (directed, the Council 2026-11-30, Q86: "The criteria IS evals for skills, and the criteria IS vitest tests
+  for TS/JS code (or jest or bun test or storybook stories), and the criteria IS pytest tests for python code"; serves
+  R112, R113): The functional spec is not shaped like the design spec. Its criteria are its tests: for an agent skill,
+  its eval cases; for TS or JS code, its vitest, jest, or bun tests or its Storybook stories; for Python, its pytest
+  tests. A mapping row names those tests, and a functional criterion's verdict is its test's verdict.
 - R114 (retired, O72, 2026-11-30; was: each design criterion has an acceptance check): Retired by the Council's decision
   O72. The ID is not reused.
 - R115 (retired, O72, 2026-11-30; was: the Oracle reads a disagreement between a design criterion's acceptance check and

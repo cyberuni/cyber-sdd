@@ -1,7 +1,7 @@
 # The spec set's controller
 
 When the workflow calls it, `spec` holds a feature's design spec consistent: it places statements, reconciles them, and
-rolls up each design criterion over the mapping from the verdicts below it. It judges no criterion: only the test runner does. It is the only writer of statements. Writing the spec's text follows the Write mode of
+rolls up each design criterion over the mapping from the verdicts below it. It judges no criterion: only the test runner does. It is the only writer of the design spec's statements; `implement` writes the functional spec's. Writing the spec's text follows the Write mode of
 `SKILL.md`; this file adds what the controller does around it.
 
 A call carries intent and references to criteria (IDs and the spec file), never the criteria's text. Within one
@@ -108,7 +108,7 @@ Receives a change that landed in the spec set, or statements induced from code.
 4. Keep the rung consistent. Have a fresh subagent that did not write the spec review its consistency and its
    structure, with the Architect's instructions when you have them. The Oracle's review of every touched feature
    is the workflow's, not yours. The reviewer is read-only: it only reports what is wrong in the rung the change
-   touches, within the change's scope; a wider improvement is proposed apart from the change. You are the only writer (R87), so you apply the fixes. This review is
+   touches, within the change's scope; a wider improvement is proposed apart from the change. You are the only writer of the design spec (R87), so you apply the fixes. This review is
    part of Reconcile, not the gate (K9).
 5. Return what you kept, changed, and added, with references to each criterion you added or changed. Send nothing down
    yourself: the workflow sends the references to `implement`.
@@ -123,7 +123,7 @@ Receives the verdicts the workflow carries up from `implement`: one per function
 decides a criterion, so this call judges nothing.
 
 The mapping is `mapping.md` in the design spec folder, kept by the workflow, not by you: one row per design criterion,
-naming the functional specs and criterion IDs mapped to it; `implement` proposes the rows and the workflow records them.
+naming the functional specs and the tests mapped to it (R167); `implement` proposes the rows and the workflow records them.
 Roll up over it, not over the functional criteria's own citations. The roll-up alone decides a design criterion's
 verdict; there is no separate acceptance check (O72).
 

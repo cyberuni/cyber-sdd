@@ -17,7 +17,8 @@ is this skill's evals.
 
 - R87 (directed; serves R1, R3, K2): On Ask and Write, the spec controller places each part it receives by what the
   part is (the parent's R1) and gives it the state the part's firmness decides. Each placed statement cites where the
-  words are and quotes the words that decided its state. It is the only writer of statements.
+  words are and quotes the words that decided its state. It is the only writer of the design spec's statements; the implementation controller writes the functional spec's
+  (directed, O74, 2026-11-30).
 - R88 (directed; serves K9, R4): On Reconcile, the spec controller revises each unsettled statement below a changed
   one to agree with it, as induced from it. A settled statement that no longer agrees is returned to the workflow as
   a conflict.
@@ -41,7 +42,7 @@ is this skill's evals.
   implementation.
 - R96 (induced from R87, R80; the trace to R27 moved to the mapping, P28, 2026-11-30; revised by an agent, cold review
   2026-11-30, F21): A conflict among statements induced from code is reconciled by the spec controller, as
-  the only writer of statements, by R80's order.
+  the only writer of the design spec's statements, by R80's order.
 - R97 (directed: P26, confirmed by the Council, Q77, 2026-11-30; serves R65, R105; the traces to R100 and R101 moved to the mapping, P28,
   2026-11-30; revised by an agent with evidence: it is a review, not a gate, so R69 does not apply, cold review
   2026-11-30, F27, F21; revised by an agent from the Council's decision P27, 2026-11-30: the Oracle sits at the

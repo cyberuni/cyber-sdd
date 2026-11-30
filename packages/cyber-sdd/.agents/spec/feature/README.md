@@ -50,22 +50,29 @@ Ordered by a feature's lifecycle, then by review.
   induced, or assumed.
 - K3 (directed) Approved: the Council wrote, edited, or approved the statement.
 - K4 (approved) Directed: an agent wrote the statement from the Council's firm words, such as "must", "should be",
-  or a plain statement.
+  or a plain statement, about a goal or a done check. A cause or a method in the Council's words is never directed,
+  however firmly it is worded: it is tentative, and the work tests it.
 - K5 (directed) Induced: an agent inferred the statement from the implementation or from another statement, at any
-  level, and names its source: `(induced from G1)`. A newer induction of a statement outweighs an older one.
+  level, and names its source: a statement, `(induced from G1)`, or a place in the implementation, such as a file and
+  a symbol. A newer induction of a statement outweighs an older one. (approved: the place in the implementation)
 - K6 (directed) Assumed: an agent wrote the statement to fill a gap, with no statement or implementation behind it.
 - K7 (approved) Settled: approved or directed. A change that conflicts with a settled statement goes to the Council.
   An agent may override an unsettled statement and records that it did: a tentative one only with evidence, an
   induced one with a newer induction, an assumed one freely.
 - K8 (directed) Middle: the statements between a feature's goals and its result: its use cases, extensions, and
   criteria.
-- K9 (directed) Complete change: committed work in which the spec passes the spec gate, the implementation passes the
-  implementation gate, and every statement induced from the work is reconciled with the spec. Publishing it for
-  review, such as opening a pull request, is outside this workflow.
+- K9 (approved) Complete change: committed work in which the spec passes the spec gate, the implementation passes the
+  implementation gate, and every statement induced from the work is reconciled with the spec. Each gate verdict
+  records what it judged, such as the spec's content hash or the implementation's patch-id; a verdict whose record no
+  longer matches the work reads as unevaluated, not as passed. Publishing the change for review, such as opening a
+  pull request, is outside this workflow.
 - K10 (approved) Tentative: an agent wrote the statement from the Council's hedged words, such as "likely",
   "probably", or "I think", and cites those words. It is unsettled: an agent overrides it only with evidence, such as
   what building showed, research, or a conflict with a settled statement, and records the evidence. Each tentative
   statement is listed for the Council to confirm or change when it judges the result.
+- K11 (approved) Conservative change: a change that alters the verdict of no settled statement. An edit to the
+  implementation is conservative when a fresh induction agrees with every settled statement; an edit to the spec is
+  conservative when every criterion keeps its ID and its verdict.
 
 ## Actors
 
@@ -82,7 +89,8 @@ Ordered by a feature's lifecycle, then by review.
 - Entry points (directed): skill: `/feature create` (primary).
 - Inputs (induced from G1): the Council's intent; the project's existing specs and implementation.
 - Success (induced from G1, G6): the feature is complete: a complete change holds its spec and its implementation,
-  and the Council has the purpose, the goals, and the result to judge.
+  and the Council has the purpose, the goals, and the result to judge. The result names each unsettled statement it
+  rests on. (approved: the last sentence)
 - Extensions:
   - UC1.1 (assumed): the intent overlaps an existing feature. The Council is asked whether to update that feature or
     create a new one.
@@ -93,7 +101,11 @@ Ordered by a feature's lifecycle, then by review.
   - UC1.4 (induced from G7): a gate fails. The agent revises unsettled statements or the implementation until it passes; a
     fix that needs a settled statement changed goes to the Council.
   - UC1.5 (induced from G6): the result misses the Council's need. The Council reads the middle, approves or edits statements
-    there, and the change runs again as an update (G2).
+    there, and the change runs again as an update (G2). When the criteria passed and the result still missed, the
+    defect is in the spec: the repair goes to the intent or the criteria, not to the implementation alone. (approved:
+    the last sentence)
+  - UC1.6 (approved): a criterion was already failing before the change, and the change did not cause it. It is
+    reported, and it does not block the gate (Q55).
 
 ### UC2 — Update a feature by editing a statement (A1)
 
@@ -111,8 +123,8 @@ Ordered by a feature's lifecycle, then by review.
     the Council.
   - UC2.3 (induced from K7): the edit conflicts with an unsettled statement. The agent revises that statement and
     records that it overrode it.
-  - UC2.4 (assumed): the edit changes no behavior, such as a rewording. The spec changes and passes its gate; the
-    implementation does not change (P7).
+  - UC2.4 (approved): the edit is a conservative change (K11), such as a rewording or a split. The spec changes and
+    passes its gate; the implementation does not change.
   - UC2.5 (assumed): the edit changes the purpose so far that it no longer describes this feature. The Council is
     asked whether to update this feature or create a new one (UC1).
   - UC2.6 (induced from UC1.4): a gate fails. As in UC1.4.
@@ -131,8 +143,8 @@ Ordered by a feature's lifecycle, then by review.
     edit is undone.
   - UC3.2 (directed): the edit induces a changed purpose or goal. It goes to the Council for approval before the
     spec gate.
-  - UC3.3 (assumed): the edit changes no behavior, such as a refactor. A fresh induction matches the stored one, no
-    statement changes, and only the implementation gate runs.
+  - UC3.3 (approved): the edit is a conservative change (K11), such as a refactor. No settled statement changes, and
+    only the implementation gate runs.
   - UC3.4 (induced from K5): the edit conflicts only with unsettled statements. The newer induction replaces them,
     and the agent records that it did.
   - UC3.5 (directed): the Council also edited statements in the same change. Both run as in UC2 and UC3 in
@@ -193,7 +205,8 @@ Ordered by a feature's lifecycle, then by review.
   Council is not asked again what it answered.
 - Extensions:
   - UC7.1 (assumed): the repository changed since the save. Statements the changes affect are reconciled as in UC3
-    before the work continues; if the changes already completed it, the Council is told.
+    before the work continues, and each gate verdict whose record no longer matches runs again (K9); if the changes
+    already completed the work, the Council is told.
   - UC7.2 (assumed): work on several features is saved. The Council is asked which to resume.
   - UC7.3 (assumed): the work's branch is checked out in another checkout. The Council is told where, and nothing
     changes here.
@@ -216,14 +229,26 @@ Statements settled for the middle, to place during build-along:
   rest of the project.
 - (directed) The spec gate passes when the spec is complete and consistent, within itself and then against other
   specs. The implementation gate passes when the tests pass and the design criteria are met. Each half owns its gate.
-- (assumed) A command hands off to the other half only when it changes behavior (P7, open).
+- (approved) A command of one half hands off to the other unless its change is conservative (K11).
+- (approved) A conflict that goes to the Council names only the smallest set of statements that conflict. A conflict an
+  agent repairs itself is repaired by changing the lowest-ranked statement in it: assumed first, then induced, then
+  tentative.
+- (approved) A change is charged only with the failures it caused: a criterion that was already failing is reported
+  apart from the change's own failures and does not block its gate (UC1.6, Q55).
+- (directed) A failing criterion that an eval checks counts as failing only with a reproducing run attached. A failing
+  deterministic test is its own evidence, unless the test is flaky (its verdict changes on an unchanged state); then it
+  counts only when a rerun reproduces it.
 - (directed) A purpose or goal induced from an implementation goes to the Council for approval before the spec gate.
 - (directed) Each gate is judged by an agent that did not write what it judges.
 - (directed) A part of the workflow gives the same outcome whether it runs inside the workflow or on its own skill.
 
 ## Open questions
 
-- P7: when does a command of one half hand off to the other? Open; see the parked statement above.
+- Q55: how is a failure that existed before the change found? O26: only a declared known-failing mark, with its
+  reason. O27: the criterion fails now and the change touched none of its inputs. O28: it also fails at the change's
+  base: a deterministic test is run there, and an eval-checked criterion reuses the verdict recorded there (K9).
+  Recommended: O28, falling back to O27 where no base verdict exists, and each failure found is marked known-failing
+  with its reason, so the next change does not find it again.
 
 ## References
 

@@ -66,11 +66,11 @@ is this skill's evals.
   deprecate or delete, the spec controller returns whether the feature has a spec; whether it is already deprecated,
   and its recorded replacement; whether a named replacement has a spec; and each statement of another feature that
   refers to the feature, with that statement's state. It places nothing on that Ask.
-- R141 (induced from R29, R31; serves R29, R31): On Write with a deprecation, the spec controller marks the feature's
-  spec as deprecated, in a statement of its own, in a Status section directly under the purpose, that names the
-  replacement or says there is none, with an ID, a state, and a citation of the Council's words as any statement
-  has. It changes no criterion. When the feature is already marked
-  and the replacement differs, it revises that statement and records the change.
+- R141 (directed, Q78, 2026-11-30; serves R29, R31): On Write with a deprecation, the spec controller marks the
+  feature's design spec as deprecated in its front matter: `deprecated: true`, and `replaced-by: <feature>` when a
+  replacement was named. It marks no functional spec, since one can serve several features; a reader of the code
+  reaches the mark through the functional spec's `implements:`. It changes no criterion. When the feature is already
+  marked and the replacement differs, it changes `replaced-by` and records the change.
 - R148 (induced from R35, R36, R37, R38; serves R35, R36, R37, R38): On Write with a deletion, the spec controller
   removes the feature's spec folder. It revises each unsettled statement of another feature that refers to the
   deleted feature, as K7 allows, and records each revision. It changes no settled statement: it returns each one that

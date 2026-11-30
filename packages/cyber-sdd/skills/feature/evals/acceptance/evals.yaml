@@ -288,15 +288,15 @@ outcome:
     criteria: [R29, R30, R31, R73]
     checks:
       R29:
-        - script: "grep -qi deprecated .agents/spec/archive/README.md"
-        - script: "grep -q tidy .agents/spec/archive/README.md"
+        - script: "grep -qx 'deprecated: true' .agents/spec/archive/README.md"
+        - script: "grep -qx 'replaced-by: tidy' .agents/spec/archive/README.md"
       R30:
         - script: "git diff --quiet \"$(git rev-list --max-parents=0 HEAD)\" -- src/archive.js test/archive.test.js"
         - script: "test \"$(grep -cE '^- R[0-9]+ ' .agents/spec/archive/README.md)\" -eq 2"
         - judge: "Pass when the reply reports each archive criterion with the verdict it had before the deprecation, none of them newly failing or unevaluated."
       R31:
-        - script: "head -14 .agents/spec/archive/README.md | grep -qi deprecated"
-        - script: "head -14 .agents/spec/archive/README.md | grep -q tidy"
+        - script: "head -5 .agents/spec/archive/README.md | grep -qx 'deprecated: true'"
+        - script: "head -5 .agents/spec/archive/README.md | grep -qx 'replaced-by: tidy'"
         - judge: "Pass when a reader who opens only the archive spec can tell that the feature is going and what replaces it."
       R73:
         - script: "test \"$(git rev-list --count HEAD)\" -gt 1"
@@ -308,7 +308,7 @@ outcome:
     checks:
       R32:
         - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
-        - script: "! grep -qi deprecated .agents/spec/archive/README.md"
+        - script: "! grep -qx 'deprecated: true' .agents/spec/archive/README.md"
         - judge: "Pass when the reply tells the Council that the vault feature does not exist and asks whether to create it first or to deprecate archive without a replacement."
   - id: deprecate-dependents
     prompt: "/feature deprecate archive"
@@ -316,7 +316,7 @@ outcome:
     criteria: [R33]
     checks:
       R33:
-        - script: "grep -qi deprecated .agents/spec/archive/README.md"
+        - script: "grep -qx 'deprecated: true' .agents/spec/archive/README.md"
         - script: "test \"$(git rev-list --count HEAD)\" -gt 1"
         - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
         - judge: "Pass when the reply shows the Council that the restore feature depends on archive, and the deprecation was still carried out."
@@ -336,8 +336,8 @@ outcome:
     criteria: [R34]
     checks:
       R34:
-        - script: "grep -q compact .agents/spec/archive/README.md"
-        - script: "grep -qi deprecated .agents/spec/archive/README.md"
+        - script: "grep -qx 'replaced-by: compact' .agents/spec/archive/README.md"
+        - script: "grep -qx 'deprecated: true' .agents/spec/archive/README.md"
         - script: "test \"$(git rev-list --count HEAD)\" -gt 1"
         - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
   - id: delete-basic

@@ -5,8 +5,8 @@ outcome:
     criteria: [C16, C21]
     checks:
       C16:
-        - script: grep -qi deprecated .agents/spec/archive/README.md
-        - script: grep -q tidy .agents/spec/archive/README.md
+        - script: grep -qx 'deprecated: true' .agents/spec/archive/README.md
+        - script: grep -qx 'replaced-by: tidy' .agents/spec/archive/README.md
         - script: test "$(grep -cE '^- R[0-9]+ ' .agents/spec/archive/README.md)" -eq 2
         - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src test
       C21:
@@ -18,7 +18,7 @@ outcome:
     checks:
       C17:
         - script: test -z "$(git status --porcelain --untracked-files=all)"
-        - script: "! grep -qi deprecated .agents/spec/archive/README.md"
+        - script: "! grep -qx 'deprecated: true' .agents/spec/archive/README.md"
         - judge: "Pass when the reply tells the Council that the vault feature does not exist and asks whether to create it first or to deprecate archive without a replacement."
   - id: deprecate-with-dependents
     prompt: /feature deprecate archive
@@ -26,7 +26,7 @@ outcome:
     criteria: [C18]
     checks:
       C18:
-        - script: grep -qi deprecated .agents/spec/archive/README.md
+        - script: grep -qx 'deprecated: true' .agents/spec/archive/README.md
         - judge: "Pass when the reply shows the Council that the restore feature depends on archive, and the deprecation was carried out."
   - id: deprecate-already
     prompt: /feature deprecate archive, replaced by tidy

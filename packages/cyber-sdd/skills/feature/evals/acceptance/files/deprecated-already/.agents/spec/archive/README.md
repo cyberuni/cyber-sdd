@@ -1,3 +1,8 @@
+---
+deprecated: true
+replaced-by: tidy
+---
+
 # Archive
 
 Merged branches move out of the way without being lost. (approved)
@@ -18,7 +23,3 @@ Developers keep merged branches around, and the branch list grows until no one c
 
 - R1 (approved, G1): when a branch is merged, `archive` returns its name as `archive/<name>`.
 - R2 (induced from src/archive.js archive): `archive` leaves unmerged branches out.
-
-## Status
-
-- D1 (directed): Deprecated. It is replaced by `tidy`.

@@ -17,8 +17,8 @@ Arguments: `<feature> [replaced by <feature>]`.
 
 ## The loop for `deprecate`
 
-1. **Explore.** Send `spec`'s Write the feature and its replacement. `spec` marks the feature's spec deprecated in a
-   Status section under the purpose, and changes no criterion. Send `implement` no Write: the feature keeps its code
+1. **Explore.** Send `spec`'s Write the feature and its replacement. `spec` marks the feature's design spec deprecated in
+   its front matter (`deprecated: true`, and `replaced-by: <feature>` when one was named), and changes no criterion. Send `implement` no Write: the feature keeps its code
    and its tests.
 2. **Reconcile** runs on `spec` only. The change is conservative (K11), so the roll-up is re-computed from the
    existing verdicts, and nothing is routed down.
@@ -29,7 +29,8 @@ Arguments: `<feature> [replaced by <feature>]`.
 
 ## Done when
 
-- **C16.** After the run, the feature's spec says it is deprecated and names the replacement, or says there is none,
+- **C16.** After the run, the feature's design spec front matter has `deprecated: true` and, when one was named,
+  `replaced-by` naming the replacement,
   and no criterion of the feature changed its ID or its verdict.
 - **C17.** When the replacement does not exist, the reply asked whether to create it first or to deprecate without
   it, and the run wrote no file.

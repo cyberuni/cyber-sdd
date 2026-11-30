@@ -46,20 +46,26 @@ Ordered by a feature's lifecycle, then by review.
 
 - K1 (directed) Statement: one line of a spec with an ID and a state, such as a goal, a non-goal, a key term, a use
   case, an extension, or a criterion.
-- K2 (directed) State: where a statement came from. Every statement has exactly one: approved, directed, induced, or
-  assumed.
+- K2 (approved) State: where a statement came from. Every statement has exactly one: approved, directed, tentative,
+  induced, or assumed.
 - K3 (directed) Approved: the Council wrote, edited, or approved the statement.
-- K4 (directed) Directed: an agent wrote the statement from the Council's words.
+- K4 (approved) Directed: an agent wrote the statement from the Council's firm words, such as "must", "should be",
+  or a plain statement.
 - K5 (directed) Induced: an agent inferred the statement from the implementation or from another statement, at any
   level, and names its source: `(induced from G1)`. A newer induction of a statement outweighs an older one.
 - K6 (directed) Assumed: an agent wrote the statement to fill a gap, with no statement or implementation behind it.
-- K7 (directed) Settled: approved or directed. A change that conflicts with a settled statement goes to the Council;
-  an agent may override an unsettled statement and records that it did.
+- K7 (approved) Settled: approved or directed. A change that conflicts with a settled statement goes to the Council.
+  An agent may override an unsettled statement and records that it did: a tentative one only with evidence, an
+  induced one with a newer induction, an assumed one freely.
 - K8 (directed) Middle: the statements between a feature's goals and its result: its use cases, extensions, and
   criteria.
 - K9 (directed) Complete change: committed work in which the spec passes the spec gate, the implementation passes the
   implementation gate, and every statement induced from the work is reconciled with the spec. Publishing it for
   review, such as opening a pull request, is outside this workflow.
+- K10 (approved) Tentative: an agent wrote the statement from the Council's hedged words, such as "likely",
+  "probably", or "I think", and cites those words. It is unsettled: an agent overrides it only with evidence, such as
+  what building showed, research, or a conflict with a settled statement, and records the evidence. Each tentative
+  statement is listed for the Council to confirm or change when it judges the result.
 
 ## Actors
 
@@ -195,6 +201,8 @@ Ordered by a feature's lifecycle, then by review.
 
 Statements settled for the middle, to place during build-along:
 
+- (approved) The Council's words are read for how firm they are: firm words give a directed statement, hedged words a
+  tentative one, and words with no lean, such as "not sure", give an open question, not a statement.
 - (directed) A change runs two ways in parallel: down from intent through use cases and criteria, and through the
   implementation, which is then induced again. The two meet and are reconciled into one consistent state.
 - (directed) A changed set of statements is checked for consistency within itself before it is checked against the

@@ -119,8 +119,11 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
 - R62 (approved): The Council's words are read for how firm they are: firm words give a directed statement, except a
   cause or a method, which is tentative (K4); hedged words give a tentative one, and words with no lean, such as "not
   sure", give an open question, not a statement.
-- R65 (directed): The spec gate passes when the spec is complete and consistent, within itself and then against other
-  specs. The implementation gate passes when the tests pass and the design criteria are met.
+- R65 (tentative: "I tend to think", P26): Only the test runner decides whether a criterion is met, by running a test or an eval. A
+  functional criterion holds when its tests or evals pass; a design criterion holds when the functional criteria
+  derived from it hold; a criterion with nothing beneath it is unevaluated. Each controller keeps its rung
+  consistent, within itself and against the rest, and keeps the rung's use cases and criteria serving its intent, as
+  part of reconciling it; that is not a gate.
 - R67 (approved): A conflict that goes to the Council names only the smallest set of statements that conflict.
 - R68 (directed): A failing criterion that an eval checks counts as failing only with a reproducing run attached. A
   failing deterministic test is its own evidence, unless the test is flaky (its verdict changes on an unchanged
@@ -136,3 +139,6 @@ cyber-truss's terms: `skills/feature/feature.spec.md` for the workflow, and `ski
 ## Open questions
 
 None.
+- R105 (approved, Q74): The Oracle and the Architect check each rung a change touches, against what the product is for
+  and against the architecture, and reconcile what is wrong. They keep to the change's scope: it is charged only with
+  what it caused (R13), and a wider improvement they see is proposed apart from the change.

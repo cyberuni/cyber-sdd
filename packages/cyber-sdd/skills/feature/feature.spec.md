@@ -33,8 +33,9 @@ is this skill's evals.
 - R66 (approved; serves K9, R20, R26): A command of one half hands off to the other unless its change is conservative (K11).
 - R85 (directed; serves G7, K7): A conflict with a settled statement that a controller returns goes to the Council,
   and the workflow sends the Council's answer back as an approved statement. The workflow resolves no conflict itself.
-- R86 (directed): The workflow does not judge whether a criterion is met. The spec controller sends the criteria down
-  the rung, and the implementation controller runs the tests and judges them.
+- R86 (tentative: "I tend to think", P26; serves R65): The workflow judges no criterion. It routes, because it alone knows how the sets
+  connect: the references to criteria the spec controller returns go down to the implementation controller in a
+  Write, and the verdicts that come back go up to the controller whose criteria they decide.
 - R93 (induced from R83, R90): R83 limits what the workflow sends. A controller's return may carry statement text:
   the statements the implementation controller induces travel back in its Reconcile return, and the workflow sends
   them to the spec controller as the intent of a Reconcile.
@@ -43,3 +44,9 @@ is this skill's evals.
   statements.
 - R104 (approved, F16; serves UC3, Q44): On `/feature update`, the workflow finds which end changed by having the
   implementation controller induce statements from the code and comparing them with the spec's.
+- R106 (directed, Q75; serves R86): A change that adds or changes criteria is followed through by the workflow that is
+  already running it, down to the test runner; no other workflow is notified.
+- R107 (tentative, Q75; serves R86, UC5.4): A change that induces a change of intent fans out upward: every feature
+  whose spec the induced statements touch is reconciled, not only the one the change started from. Within one session
+  the running workflow carries each such feature as its own change; a feature it cannot carry is recorded for later,
+  with the intent and references to its criteria.

@@ -26,15 +26,15 @@ is this skill's evals.
 - R80 (approved; serves K7, R67): A conflict an agent repairs itself is repaired by changing the lowest-ranked
   statement in it: assumed first, then induced, then tentative. Between two of the same rank, the one written most
   recently is changed.
-- R89 (directed; serves R65, R86): The spec controller sends the criteria down the rung: on a change that is not
-  conservative, the workflow receives references to each criterion added or changed, for the implementation
-  controller.
-- R79 (directed; serves R65): Each set's controller judges its own gate. The spec controller's gate passes when the
-  spec is complete and consistent, within itself and then against other specs. It records that verdict in the spec
-  folder's verdict record (R82), judged against the spec file's `git hash-object`.
+- R89 (tentative: "I tend to think", P26; serves R86): On Reconcile, the spec controller returns references to each criterion it added or
+  changed, for the workflow to send down. It sends nothing down itself.
+- R79 (tentative: "I tend to think", P26; serves R65): Each controller reports whether its criteria hold from the verdicts that come back
+  from below. The spec controller rolls each design criterion up from the functional criteria that cite it, and
+  records the result in the spec folder's verdict record (R82).
 - R95 (induced from K11, R66): The spec controller decides whether a spec change is conservative: it is when every
   criterion keeps its ID and its verdict in the verdict record.
 - R96 (induced from R87, R80): A conflict among statements induced from code is reconciled by the spec controller, as
   the only writer of statements, by R80's order.
-- R97 (induced from R69, R79): The spec controller has its gate judged by a fresh subagent that did not write the
-  spec, given the Oracle's and the Architect's instructions.
+- R97 (tentative: "I tend to think", P26; serves R65, R69, R105): The spec controller has its rung reviewed for consistency, and for its
+  use cases and criteria serving its intent, by a fresh subagent that did not write it, given the Oracle's and the
+  Architect's instructions. The review is part of reconciling, not a gate.

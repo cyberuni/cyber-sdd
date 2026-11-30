@@ -17,8 +17,11 @@ criterion's own "serves".
 | --- | --- | --- |
 | R6 | `feature.spec.md` R63, R84; `spec.spec.md` R87 | assumed |
 | R7 | `implement.spec.md` R82, R98 | assumed |
+| R8 | `feature.spec.md` R125; `spec.spec.md` R122 | assumed |
 | R9 | `feature.spec.md` R85 | assumed |
+| R10 | `feature.spec.md` R125; `spec.spec.md` R122 | assumed |
 | R11 | `feature.spec.md` R84; `spec.spec.md` R87 | assumed |
+| R12 | `feature.spec.md` R126; `spec.spec.md` R123 | assumed |
 | R14 | `feature.spec.md` R63 | assumed |
 | R15 | `spec.spec.md` R88 | assumed |
 | R17 | `feature.spec.md` R85 | assumed |
@@ -34,18 +37,17 @@ criterion's own "serves".
 | R28 | `feature.spec.md` R63 | assumed |
 | R37 | `feature.spec.md` R85 | assumed |
 | R38 | `spec.spec.md` R88, R80; `implement.spec.md` R90 | assumed |
+| R54 | `feature.spec.md` R85, R127; `spec.spec.md` R124 | assumed |
 | R59 | `feature.spec.md` R84; `spec.spec.md` R87 | assumed |
 | R73 | `feature.spec.md` R63 | assumed |
 | R77 | `spec.spec.md` R87; `implement.spec.md` R90 | assumed |
+| R78 | `feature.spec.md` R127 | assumed |
 | R100 | `feature.spec.md` R121 | assumed |
 | R101 | `spec.spec.md` R97; `implement.spec.md` R110 | assumed |
 | R102 | `implement.spec.md` R98, R103 | assumed |
 
 ## Untraced
 
-Every other design criterion in the feature spec has no row yet: R8, R10, R12, R16, R21, R29 to R36, R39, R40, R54,
-R71, R72, and R74 to R76, and R78 (22 of 47). Most of them describe verbs that are not built yet (feature's Q76:
-update, deprecate, delete), and no functional criterion delivers them yet: R16, R21, R29 to R36, R39, R40, R71, R72,
-and R74 to R76 (17). The other five, R8, R10, R12, R54, and R78, belong to the built `create` verb or to every use
-case, but no functional criterion delivers them either: the functional specs hold the routing, the verdicts, and the
-conflict rules, not the overlap, vagueness, repair-target, or two-revision rules.
+Every other design criterion in the feature spec has no row yet: R16, R21, R29 to R36, R39, R40, R71, R72, and R74 to
+R76 (17 of 47). They describe verbs that are not built yet (feature's Q76: update, deprecate, delete), and no
+functional criterion delivers them yet.

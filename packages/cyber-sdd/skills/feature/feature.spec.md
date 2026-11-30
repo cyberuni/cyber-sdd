@@ -64,3 +64,16 @@ is this skill's evals.
 - R121 (directed, P27; serves R105, R116): After the verdicts are carried up, the workflow has the Oracle review every
   feature the change touched, across sets, and routes each finding back as reconcile work, or to the Council when a
   settled statement is involved. The Oracle writes no verdict.
+- R125 (induced from R8, R10, G7; serves UC1.1, UC1.3): Before any Write for a new feature, the workflow sends its
+  intent to the spec controller in an Ask. When the return names an overlapping feature, it asks the Council whether
+  to update that feature or create a new one; when the return says the intent states no single purpose, it asks the
+  Council to narrow it or to split it into several features. It sends no Write until the Council answers.
+- R126 (induced from R12, R11; serves UC1.5): When the Council says a created feature missed its need and every
+  criterion passed, the workflow sends the repair to the spec controller first, and sends the implementation
+  controller only the references to the criteria the spec controller returns. It sends no Write to the implementation
+  controller for that miss without a changed criterion.
+- R127 (induced from R54, R78, UC1.4, UC1.7): When a gate fails, the workflow sends the failure to the controller
+  whose set the evidence points at: to the spec controller, with that evidence, when an unsettled statement was
+  wrong (R124), and to the implementation controller otherwise. It counts the revisions of each failure, by criterion
+  ID and failing check. After two revisions that leave the same failure, it stops revising and sends the Council the
+  failure with the failing lines. The hand-off lists every statement revised after a failed verdict.

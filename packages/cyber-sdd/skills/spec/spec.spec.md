@@ -49,3 +49,12 @@ is this skill's evals.
   structure checked against the architecture, by a fresh subagent that did not write it, given the Architect's
   instructions. The Oracle's review of every touched feature is the workflow's (R105). The review is part of
   reconciling, not the gate (K9).
+- R122 (induced from R8, R10, UC1.1, UC1.3): On Ask with the intent for a new feature, the spec controller returns
+  each existing feature whose purpose or goals the intent overlaps, and whether the intent states a single purpose;
+  when it does not, the return lists the purposes it read in the intent. It places nothing on that Ask.
+- R123 (induced from R12, UC1.5): On Write with a need the Council says a created feature missed while every criterion
+  passed, the spec controller revises the feature's intent or criteria and returns references to each criterion it
+  added or changed. A change it would make to a settled statement is returned as a conflict.
+- R124 (induced from R54, UC1.4): After a failed verdict, the spec controller revises an unsettled statement only when
+  the Write carries evidence that the statement, not the code, was wrong. It records that evidence on the revised
+  statement and returns the revision for the hand-off. Without that evidence it revises nothing and says so.

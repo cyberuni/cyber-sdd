@@ -47,5 +47,5 @@ statements or its code beforehand, and name nothing else.
 - **C14.** When the code induced no statement the spec lacks or contradicts, the reply says so and the spec files
   are unchanged.
 - **C15.** When an edit conflicted with a settled statement of the same feature, the reply put that conflict to
-  the Council before raising any other feature's spec, and no settled statement changed without the Council's
-  answer.
+  the Council and asked nothing about another feature's statements until the Council answered, and no settled
+  statement changed without the Council's answer.

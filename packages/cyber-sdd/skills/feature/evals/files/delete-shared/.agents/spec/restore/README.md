@@ -1,10 +1,10 @@
 # Restore
 
-A moved branch can come back. (approved)
+A merged branch can be checked out again by its name. (approved)
 
 ## What
 
-A branch that left the live list must be able to return.
+Developers sometimes need a merged branch back to look at its last state.
 
 ## Goals
 

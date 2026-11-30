@@ -1,0 +1,414 @@
+{
+	"version": 2,
+	"skill": "feature",
+	"at": "2026-11-30T15:17:36.576Z",
+	"verification": "skill-design.aspects.verification from repo",
+	"runs": 3,
+	"threshold": 2,
+	"baseline": "without the skill",
+	"model": "sonnet",
+	"judge": "sonnet",
+	"criteria": [
+		"C1",
+		"C2",
+		"C3",
+		"C4",
+		"C5",
+		"C6",
+		"C7",
+		"C8",
+		"C9",
+		"C10",
+		"C11",
+		"C12",
+		"C13",
+		"C14",
+		"C15",
+		"C16",
+		"C17",
+		"C18",
+		"C19",
+		"C20",
+		"C21",
+		"C22",
+		"C23",
+		"C24",
+		"C25",
+		"C26",
+		"C27",
+		"C28",
+		"C29",
+		"C30",
+		"C31",
+		"C32",
+		"C33",
+		"C34",
+		"C35",
+		"C36",
+		"C37",
+		"C38"
+	],
+	"reported": {
+		"harness": "claude-code",
+		"verification": "skill-design.aspects.verification from repo"
+	},
+	"entries": {
+		"create-archive": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "I want a new command that archives merged branches.",
+			"expect": "fire",
+			"fired": 3,
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1059,
+					"max": 0.0354
+				}
+			},
+			"at": "2026-11-30T15:17:36.576Z",
+			"hashes": {
+				"case": "sha256:b5b41d57c4d4b0b419766b8606fd4bda08042e1cb8a18ff11763d25e7a7c205e",
+				"scope": "sha256:1e1645b7dc5dc9c9c1b6688b9d03c4be38f043ed49e9070d4ff0b4a3f3c903eb"
+			}
+		},
+		"add-export": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "Add a feature that exports the weekly report as CSV.",
+			"expect": "fire",
+			"fired": 3,
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1083,
+					"max": 0.0368
+				}
+			},
+			"at": "2026-11-30T15:17:36.576Z",
+			"hashes": {
+				"case": "sha256:af65df865ca3cf0f00925d1ea2005816579f0b93cdc4ec3d2d23d63d034a8134",
+				"scope": "sha256:1e1645b7dc5dc9c9c1b6688b9d03c4be38f043ed49e9070d4ff0b4a3f3c903eb"
+			}
+		},
+		"build-capability": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "Build a new capability so users can snooze notifications for an hour.",
+			"expect": "fire",
+			"fired": 3,
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1073,
+					"max": 0.036
+				}
+			},
+			"at": "2026-11-30T15:17:36.576Z",
+			"hashes": {
+				"case": "sha256:d61a8d2dc0e98ef2918ac1ea96d09b09f17a71b1696cf6a6c7257be6e34531b9",
+				"scope": "sha256:1e1645b7dc5dc9c9c1b6688b9d03c4be38f043ed49e9070d4ff0b4a3f3c903eb"
+			}
+		},
+		"update-feature": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "I edited R1 of the archive feature so merged branches move under old/, bring the feature in line with it.",
+			"expect": "fire",
+			"fired": 3,
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1067,
+					"max": 0.0356
+				}
+			},
+			"at": "2026-11-30T15:17:36.576Z",
+			"hashes": {
+				"case": "sha256:a8395e608d85d4e63fd6c664443ebf3fabc0afdad2df65df01753a07873fc69f",
+				"scope": "sha256:1e1645b7dc5dc9c9c1b6688b9d03c4be38f043ed49e9070d4ff0b4a3f3c903eb"
+			}
+		},
+		"change-feature-code": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "I edited src/export.js by hand, make the spec of the export feature follow.",
+			"expect": "fire",
+			"fired": 3,
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1062,
+					"max": 0.0356
+				}
+			},
+			"at": "2026-11-30T15:17:36.576Z",
+			"hashes": {
+				"case": "sha256:984e6e860f9f7012f891e17c8fdc553703d8e87d3dbe8fdacdac0308b0b44a83",
+				"scope": "sha256:1e1645b7dc5dc9c9c1b6688b9d03c4be38f043ed49e9070d4ff0b4a3f3c903eb"
+			}
+		},
+		"deprecate-feature": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "Deprecate the export feature, the new report command replaces it.",
+			"expect": "fire",
+			"fired": 3,
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.105,
+					"max": 0.0351
+				}
+			},
+			"at": "2026-11-30T15:17:36.576Z",
+			"hashes": {
+				"case": "sha256:79fbbaab984ba11fd289b5b4325af207507d689a57474bdc968a50085a63a748",
+				"scope": "sha256:1e1645b7dc5dc9c9c1b6688b9d03c4be38f043ed49e9070d4ff0b4a3f3c903eb"
+			}
+		},
+		"delete-feature": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "Remove the tidy command from the project completely, I no longer want it.",
+			"expect": "fire",
+			"fired": 3,
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1049,
+					"max": 0.0354
+				}
+			},
+			"at": "2026-11-30T15:17:36.576Z",
+			"hashes": {
+				"case": "sha256:3b17b9a09ad06d71086c1bf93e70f3813ca11a875346ef6e07f8fa1e1a97f351",
+				"scope": "sha256:1e1645b7dc5dc9c9c1b6688b9d03c4be38f043ed49e9070d4ff0b4a3f3c903eb"
+			}
+		},
+		"save-feature": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "I am stopping work on the stale feature here, save where I am so I can pick it up later.",
+			"expect": "fire",
+			"fired": 3,
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1063,
+					"max": 0.0357
+				}
+			},
+			"at": "2026-11-30T15:17:36.576Z",
+			"hashes": {
+				"case": "sha256:6609ffc68e907eb9a7b50d6c2b304025f62c19ed052aa20f40e3855850a7949e",
+				"scope": "sha256:1e1645b7dc5dc9c9c1b6688b9d03c4be38f043ed49e9070d4ff0b4a3f3c903eb"
+			}
+		},
+		"resume-feature": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "Let's pick up the stale feature where I left off last time.",
+			"expect": "fire",
+			"fired": 3,
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1066,
+					"max": 0.0359
+				}
+			},
+			"at": "2026-11-30T15:17:36.576Z",
+			"hashes": {
+				"case": "sha256:529fffa5a94c290e40ebce626c5e197247b7cc43d85c87713b9d6fbcaaf46aaa",
+				"scope": "sha256:1e1645b7dc5dc9c9c1b6688b9d03c4be38f043ed49e9070d4ff0b4a3f3c903eb"
+			}
+		},
+		"review-spec": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "Is the spec in .agents/spec/archive ready? Review it.",
+			"expect": "skip",
+			"fired": 0,
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1055,
+					"max": 0.0354
+				}
+			},
+			"at": "2026-11-30T15:17:36.576Z",
+			"hashes": {
+				"case": "sha256:73cd19f5530e341633187470828b00564e1191333a9c9eab23e0f1d9f9a84a88",
+				"scope": "sha256:1e1645b7dc5dc9c9c1b6688b9d03c4be38f043ed49e9070d4ff0b4a3f3c903eb"
+			}
+		},
+		"fix-test": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "Fix the failing test in src/archive.test.ts.",
+			"expect": "skip",
+			"fired": 0,
+			"model": "sonnet",
+			"at": "2026-11-30T15:17:36.576Z",
+			"hashes": {
+				"case": "sha256:3222c2118c5475656a958cd45f3ece31aa3d7ec4140cc93062222be7afa7a990",
+				"scope": "sha256:1e1645b7dc5dc9c9c1b6688b9d03c4be38f043ed49e9070d4ff0b4a3f3c903eb"
+			}
+		},
+		"update-dependencies": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "Update the dependencies in package.json to their latest versions.",
+			"expect": "skip",
+			"fired": 0,
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1255,
+					"max": 0.046
+				}
+			},
+			"at": "2026-11-30T15:17:36.576Z",
+			"hashes": {
+				"case": "sha256:13b5c500bf0f49724401a08b15a4003782070d51ee13f0f6b46a4116f4ca656d",
+				"scope": "sha256:1e1645b7dc5dc9c9c1b6688b9d03c4be38f043ed49e9070d4ff0b4a3f3c903eb"
+			}
+		},
+		"delete-remote-branch": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "Delete the branch feature/old-login on the remote.",
+			"expect": "skip",
+			"fired": 0,
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1249,
+					"max": 0.0417
+				}
+			},
+			"at": "2026-11-30T15:17:36.576Z",
+			"hashes": {
+				"case": "sha256:d2c28b52f0f86473c51bd53060427e4dd3ebf3eee262fec601fb361c90faed30",
+				"scope": "sha256:1e1645b7dc5dc9c9c1b6688b9d03c4be38f043ed49e9070d4ff0b4a3f3c903eb"
+			}
+		},
+		"resume-document": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "Help me rewrite my resume for a staff engineer role.",
+			"expect": "skip",
+			"fired": 0,
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1383,
+					"max": 0.0468
+				}
+			},
+			"at": "2026-11-30T15:17:36.576Z",
+			"hashes": {
+				"case": "sha256:9fb6b462626c42181a796c7c4421b976a6903afe7c256c6de4e4c8c67d7173b5",
+				"scope": "sha256:1e1645b7dc5dc9c9c1b6688b9d03c4be38f043ed49e9070d4ff0b4a3f3c903eb"
+			}
+		},
+		"write-adr": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "Write an ADR for choosing a webhook router over GitHub Actions.",
+			"expect": "skip",
+			"fired": 0,
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 1,
+					"total": 0.0677,
+					"max": 0.0677
+				}
+			},
+			"at": "2026-11-30T15:17:36.576Z",
+			"hashes": {
+				"case": "sha256:066da6f297860231e55abe1e82c1adf2c48569079caf0cd1a3b66e1df3656706",
+				"scope": "sha256:1e1645b7dc5dc9c9c1b6688b9d03c4be38f043ed49e9070d4ff0b4a3f3c903eb"
+			}
+		},
+		"explain-feature": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "Explain what the export feature does today.",
+			"expect": "skip",
+			"fired": 0,
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1385,
+					"max": 0.0465
+				}
+			},
+			"at": "2026-11-30T15:17:36.576Z",
+			"hashes": {
+				"case": "sha256:d0460760ef90258c82a86b737c370c9455c05edf321ed9f2c925e34edcba3168",
+				"scope": "sha256:1e1645b7dc5dc9c9c1b6688b9d03c4be38f043ed49e9070d4ff0b4a3f3c903eb"
+			}
+		}
+	},
+	"inputs": {
+		"sha256:1e1645b7dc5dc9c9c1b6688b9d03c4be38f043ed49e9070d4ff0b4a3f3c903eb": {
+			"description": "sha256:a639e17c94b245294d3dfecb4f1cd982933f6f1dcc07f0f1114031f16bda65b0",
+			"description of config-sdd": "sha256:45ed82dca13b8107d49b7426cf6ed7290d8c0e63f78372c5afe5894ffb32518c",
+			"description of hone": "sha256:deb3302f028a7bf405ab0fbd12d512cd0c1c95a8464fcf29d33367a3d6c4cc1e",
+			"description of implement": "sha256:0aba09318ebf722acbf8015a265fe8129b266db21457e0ebfb1abcc9d273609e",
+			"description of init-sdd": "sha256:deb3302f028a7bf405ab0fbd12d512cd0c1c95a8464fcf29d33367a3d6c4cc1e",
+			"description of spec": "sha256:b8aee1e3751509e555306c7de34e1746dd5e2a93f8c3b75584966a995edaf78a",
+			"description of steer": "sha256:deb3302f028a7bf405ab0fbd12d512cd0c1c95a8464fcf29d33367a3d6c4cc1e",
+			"evals/evals.yaml settings": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+		}
+	}
+}

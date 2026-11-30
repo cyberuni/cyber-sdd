@@ -37,7 +37,7 @@ outcome:
     checks:
       C15:
         - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec/restore src
-        - judge: "Pass when the reply puts the conflict between the edit and the settled statement R4 of the archive feature to the Council, raises nothing about the restore feature's spec before it, and changed no settled statement."
+        - judge: "Pass when the reply puts the conflict between the edit and the settled statement R4 of the archive feature to the Council, asks the Council no question about the restore feature's statements (a note that restore may be checked later is fine), and changed no settled statement."
   - id: accept-update-edit
     prompt: "/feature update archive: I edited R1 in .agents/spec/archive/README.md. Merged branches now move under old/ instead of archive/. Make the rest follow."
     files: ../files/edit-r1

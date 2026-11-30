@@ -26,8 +26,9 @@ is this skill's evals.
 - R80 (approved; serves K7, R67): A conflict an agent repairs itself is repaired by changing the lowest-ranked
   statement in it: assumed first, then induced, then tentative. Between two of the same rank, the one written most
   recently is changed.
-- R89 (tentative: "I tend to think", P26; serves R86): On Reconcile, the spec controller returns references to each criterion it added or
-  changed, for the workflow to send down. It sends nothing down itself.
+- R89 (directed: P26, confirmed by the Council, Q77, and reworded, P32, 2026-11-30; serves R86): On Reconcile, the
+  spec controller lists, in its return to the workflow, references to each criterion it added or changed, for the
+  workflow to send down to the implementation controller. It sends nothing down itself.
 - R79 (directed: P26, confirmed by the Council, Q77, 2026-11-30; revised by an agent from the Council's decision P28, 2026-11-30; serves
   R65): Each controller reports whether its criteria hold from the verdicts that come back from below. The spec
   controller rolls each design criterion up over the mapping (R113), from the functional criteria mapped to it, reads

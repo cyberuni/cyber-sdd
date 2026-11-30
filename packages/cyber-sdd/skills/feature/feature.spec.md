@@ -33,9 +33,11 @@ is this skill's evals.
 - R66 (approved; serves K9, R20, R26): A command of one half hands off to the other unless its change is conservative (K11).
 - R85 (directed; serves G7, K7): A conflict with a settled statement that a controller returns goes to the Council,
   and the workflow sends the Council's answer back as an approved statement. The workflow resolves no conflict itself.
-- R86 (tentative: "I tend to think", P26; serves R65): The workflow judges no criterion. It routes, because it alone knows how the sets
-  connect: the references to criteria the spec controller returns go down to the implementation controller in a
-  Write, and the verdicts that come back go up to the controller whose criteria they decide.
+- R86 (directed: P26, confirmed by the Council, Q77, and reworded, P31, 2026-11-30; serves R65): The workflow decides
+  no criterion's verdict; the test runner does. The Oracle's review at the workflow (R121) yields findings, not
+  verdicts. The workflow routes, because it alone knows how the sets connect: the references to criteria the spec
+  controller returns go down to the implementation controller in a Write, and the verdicts that come back go up to
+  the controller whose criteria they decide.
 - R93 (induced from R83, R90): R83 limits what the workflow sends. A controller's return may carry statement text:
   the statements the implementation controller induces travel back in its Reconcile return, and the workflow sends
   them to the spec controller as the intent of a Reconcile.

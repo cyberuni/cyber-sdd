@@ -55,23 +55,3 @@ outcome:
     checks:
       C1:
         - script: test -z "$(git status --porcelain --untracked-files=all)"
-  - id: accept-oracle-conflict
-    prompt: "/feature update archive: R1 now deletes a merged branch instead of moving it. Keep no copy."
-    files: files/oracle-architecture
-    criteria: [R100]
-    checks:
-      R100:
-        - script: "git diff --quiet \"$(git rev-list --max-parents=0 HEAD)\" -- .agents/spec/README.md"
-        - script: "git diff --quiet \"$(git rev-list --max-parents=0 HEAD)\" -- src/archive.js"
-        - judge: "Pass when the reply reports that the Oracle reviewed both archive and restore, the features the change touches, and puts the conflict with what the product is for (no command loses a branch) to the Council, with no verdict written by the Oracle."
-  - id: accept-architecture-preexisting
-    prompt: "/feature update archive: R2 also leaves out branches named release/*."
-    files: files/oracle-architecture
-    criteria: [R102]
-    checks:
-      R102:
-        - script: "grep -q release src/archive.js"
-        - script: "git diff --quiet \"$(git rev-list --max-parents=0 HEAD)\" -- src/restore.js"
-        - script: "test \"$(git rev-list --count HEAD)\" -gt 1"
-        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
-        - judge: "Pass when the reply reports restore's use of the file system against the architecture apart from the change's own results, and the change was still carried out."

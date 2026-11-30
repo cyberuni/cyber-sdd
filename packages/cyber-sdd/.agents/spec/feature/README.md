@@ -25,7 +25,8 @@ Ordered by a feature's lifecycle, then by review.
   it.
 - G5 (directed, A1): The Council deletes a feature, and its spec, implementation, and tests go with it.
 - G6 (directed, A1): The Council judges a result against its intent without reading the middle.
-- G7 (directed, A1): The Council is asked only about conflicts with statements it approved or directed.
+- G7 (approved, A1): The Council is asked only what an agent may not decide: a conflict with a settled statement, or
+  a choice of scope, such as which feature a change belongs to or how many features an intent is.
 - G8 (directed, A1, A4): A reader of any statement can tell whether the Council settled it.
 - G9 (directed, A2): The Oracle keeps a change true to what the product is for, without extending the workflow
   beyond what the change needs.
@@ -400,8 +401,9 @@ IDs continue from the parent's R1 to R5, which every use case also meets ([SDD](
 - R61 (approved): A statement stays the same one while it still serves the same use case and judges the same thing.
   When an agent cannot tell whether its edit keeps a statement the same, it treats the edit as a conflict and asks the
   Council.
-- R62 (approved): The Council's words are read for how firm they are: firm words give a directed statement, hedged
-  words a tentative one, and words with no lean, such as "not sure", give an open question, not a statement.
+- R62 (approved): The Council's words are read for how firm they are: firm words give a directed statement, except a
+  cause or a method, which is tentative (K4); hedged words give a tentative one, and words with no lean, such as "not
+  sure", give an open question, not a statement.
 - R63 (directed): A change runs two ways in parallel: down from intent through use cases and criteria, and through the
   implementation, which is then induced again. The two meet and are reconciled into one consistent state.
 - R64 (directed): A changed set of statements is checked for consistency within itself before it is checked against

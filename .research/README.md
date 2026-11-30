@@ -18,6 +18,7 @@
 | [partial-skill-vocabulary](partial-skill-vocabulary/conclusion.md) | How does "governance" relate to neighboring terms such as policy, standard, and discipline, and where do the repo's governance skills sit? |
 | [pnpm-skill-names](pnpm-skill-names/conclusion.md) | Does a name-resolution hint make an agent find a pnpm-linked skill from `/<pkg>:<skill>`? |
 | [prepare-skill-design](prepare-skill-design/conclusion.md) | How should a prepare mechanism sync a universal plugin from one vendor's marketplace to other vendors without package.json or npm in the user project? |
+| [pstack](pstack/conclusion.md) | Is the Chinese review of poteto's `pstack` accurate, and which pstack ideas could sdd2 and the other cyber-uni plugins use? |
 | [skill-description-dual-purpose](skill-description-dual-purpose/conclusion.md) | Does any major agent harness let a skill or command carry separate description strings for model trigger-matching and for human display? |
 | [skill-description-guidelines](skill-description-guidelines/conclusion.md) | What length and structure should a SKILL.md description field have, and what checks should enforce it? |
 | [skill-ecosystem-landscape](skill-ecosystem-landscape/conclusion.md) | What do existing standards and popular skill repos say about layout, governance, and distribution, and where does cyberplace fill a gap? |

@@ -105,7 +105,7 @@ Ordered by a feature's lifecycle, then by review.
     defect is in the spec: the repair goes to the intent or the criteria, not to the implementation alone. (approved:
     the last sentence)
   - UC1.6 (approved): a criterion was already failing before the change, and the change did not cause it. It is
-    reported, and it does not block the gate (Q55).
+    reported, and it does not block the gate.
 
 ### UC2 — Update a feature by editing a statement (A1)
 
@@ -234,7 +234,10 @@ Statements settled for the middle, to place during build-along:
   agent repairs itself is repaired by changing the lowest-ranked statement in it: assumed first, then induced, then
   tentative.
 - (approved) A change is charged only with the failures it caused: a criterion that was already failing is reported
-  apart from the change's own failures and does not block its gate (UC1.6, Q55).
+  apart from the change's own failures and does not block its gate (UC1.6). A failure was already there when it also
+  fails at the change's base: a deterministic test is run there, and an eval-checked criterion reuses the verdict
+  recorded there (K9). Where no base verdict exists, it was already there when the change touched none of its inputs.
+  Each failure found this way is marked known-failing with its reason, so the next change does not find it again.
 - (directed) A failing criterion that an eval checks counts as failing only with a reproducing run attached. A failing
   deterministic test is its own evidence, unless the test is flaky (its verdict changes on an unchanged state); then it
   counts only when a rerun reproduces it.
@@ -244,11 +247,6 @@ Statements settled for the middle, to place during build-along:
 
 ## Open questions
 
-- Q55: how is a failure that existed before the change found? O26: only a declared known-failing mark, with its
-  reason. O27: the criterion fails now and the change touched none of its inputs. O28: it also fails at the change's
-  base: a deterministic test is run there, and an eval-checked criterion reuses the verdict recorded there (K9).
-  Recommended: O28, falling back to O27 where no base verdict exists, and each failure found is marked known-failing
-  with its reason, so the next change does not find it again.
 
 ## References
 

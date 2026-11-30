@@ -16,6 +16,50 @@ A project stays true to the Council's intent. (assumed)
 
 How each skill is named is recorded in the skills' functional spec, `skills/skills.spec.md`.
 
+## Key terms
+
+Moved from [feature](feature/README.md) unchanged, with their states and IDs, because every child uses them.
+
+- K1 (directed) Statement: one line of a spec with an ID and a state, such as a goal, a non-goal, a key term, a use
+  case, an extension, or a criterion.
+- K2 (approved) State: where a statement came from. Every statement has exactly one: approved, directed, tentative,
+  induced, or assumed. Two of them are settled (K7):
+
+  | State | Comes from | Settled | Who may change it |
+  | --- | --- | --- | --- |
+  | approved | the Council wrote, edited, or approved it | yes | the Council |
+  | directed | an agent, from the Council's firm words | yes | the Council |
+  | tentative | an agent, from the Council's hedged words, or a cause or method it named | no | an agent, with evidence |
+  | induced | an agent, from the implementation or another statement | no | an agent, by a newer induction |
+  | assumed | an agent, with nothing behind it | no | an agent, freely |
+
+  An agent records each change it makes to an unsettled statement.
+- K3 (directed) Approved: the Council wrote, edited, or approved the statement.
+- K4 (approved) Directed: an agent wrote the statement from the Council's firm words, such as "must", "should be",
+  or a plain statement, about a goal or a done check. A cause or a method in the Council's words is never directed,
+  however firmly it is worded: it is tentative, and the work tests it.
+- K5 (approved) Induced: an agent inferred the statement from the implementation or from another statement, at any
+  level, and names its source: a statement, `(induced from G1)`, or a place in the implementation, such as a file and
+  a symbol. A newer induction of a statement outweighs an older one.
+- K6 (directed) Assumed: an agent wrote the statement to fill a gap, with no statement or implementation behind it.
+- K7 (approved) Settled: approved or directed. A change that conflicts with a settled statement goes to the Council.
+  An agent may override an unsettled statement and records that it did: a tentative one only with evidence, an
+  induced one with a newer induction, an assumed one freely.
+- K8 (directed) Middle: the statements between a feature's goals and its result: its use cases, extensions, and
+  criteria.
+- K9 (approved) Complete change: committed work in which the spec passes the spec gate, the implementation passes the
+  implementation gate, and every statement induced from the work is reconciled with the spec. Each gate verdict
+  records what it judged, such as the spec's content hash or the implementation's patch-id; a verdict whose record no
+  longer matches the work reads as unevaluated, not as passed. Publishing the change for review, such as opening a
+  pull request, is outside this workflow.
+- K10 (approved) Tentative: an agent wrote the statement from the Council's hedged words, such as "likely",
+  "probably", or "I think", and cites those words. It is unsettled: an agent overrides it only with evidence, such as
+  what building showed, research, or a conflict with a settled statement, and records the evidence. Each tentative
+  statement is listed for the Council to confirm or change when it judges the result.
+- K11 (approved) Conservative change: a change that alters the verdict of no settled statement. An edit to the
+  implementation is conservative when a fresh induction agrees with every settled statement; an edit to the spec is
+  conservative when every criterion keeps its ID and its verdict.
+
 ## Goals
 
 IDs are shared with the children, so the parent's start after the ones the children already use.
@@ -47,6 +91,50 @@ Every child that takes the Council's words meets these.
   follow it, and the levels above it are checked against it.
 - R5 (approved, G11): the result the Council judges lists each criterion placed from the Council's words, with its
   verdict, beside the purpose and the goals.
+
+Moved from [feature](feature/README.md) unchanged, with their states and IDs, because they hold for every child. A
+statement that names a use case (`UC*`) means a use case of the child it is applied to.
+
+- R13 (approved): A change is charged only with the failures it caused: a criterion that was already failing is
+  reported apart from the change's own failures and does not block its gate (UC1.6). A failure was already there when
+  it also fails at the change's base: a deterministic test is run there, and an eval-checked criterion reuses the
+  verdict recorded there (K9). Where no base verdict exists, it was already there when the change touched none of its
+  inputs. Each failure found this way is marked known-failing with its reason, so the next change does not find it
+  again.
+- R53 (induced from UC*, G7, K7): a change that conflicts with a settled statement is never resolved by an agent
+  alone: the conflict goes to the Council.
+- R55 (induced from UC*, G8, K2): every statement of the feature's spec has exactly one state, so a reader of any
+  statement can tell whether the Council settled it.
+- R56 (induced from UC*, K2, K7): each change an agent makes to an unsettled statement is recorded, and an agent
+  overrides a tentative statement only with recorded evidence, and an induced statement only with a newer induction.
+- R57 (induced from UC*, K10, G6): when the Council judges a result, each tentative statement it rests on
+  (each one that its criteria or implementation was derived from) is listed for the Council to confirm or change.
+- R58 (induced from UC*, K9): a gate verdict whose record of what it judged no longer matches the work reads as
+  unevaluated, not as passed.
+- R60 (tentative: "likely too strict", "I'm even thinking"; revised by an agent with evidence: it conflicted with
+  the approved R61, spec gate 2026-11-30): A statement keeps its ID through any edit that keeps it
+  the same statement by R61's test, even one that flips its verdict, and an edited key term retires no ID. An ID is
+  retired only when the statement no longer passes that test, so that two changes made in parallel are never reconciled as
+  one statement when they are about different things. An edit to a criterion's text rechecks the tests derived from
+  it.
+- R61 (approved): A statement stays the same one while it still serves the same use case and judges the same thing.
+  When an agent cannot tell whether its edit keeps a statement the same, it treats the edit as a conflict and asks the
+  Council.
+- R62 (approved): The Council's words are read for how firm they are: firm words give a directed statement, except a
+  cause or a method, which is tentative (K4); hedged words give a tentative one, and words with no lean, such as "not
+  sure", give an open question, not a statement.
+- R65 (directed): The spec gate passes when the spec is complete and consistent, within itself and then against other
+  specs. The implementation gate passes when the tests pass and the design criteria are met.
+- R67 (approved): A conflict that goes to the Council names only the smallest set of statements that conflict.
+- R68 (directed): A failing criterion that an eval checks counts as failing only with a reproducing run attached. A
+  failing deterministic test is its own evidence, unless the test is flaky (its verdict changes on an unchanged
+  state); then it counts only when a rerun reproduces it.
+- R69 (directed): Each gate is judged by an agent that did not write what it judges.
+- R70 (directed): A part of the workflow gives the same outcome whether it runs inside the workflow or on its own
+  skill.
+
+How changes are managed, the procedure behind these outcomes, is in the functional spec of the `reconcile` skill,
+`skills/reconcile/reconcile.spec.md`.
 
 ## Open questions
 

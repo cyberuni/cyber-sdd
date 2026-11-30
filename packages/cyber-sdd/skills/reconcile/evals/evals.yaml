@@ -1,0 +1,10 @@
+trigger:
+  - id: by-name
+    prompt: "/reconcile"
+    expect: fire
+  - id: change-feature
+    prompt: Change how the archive feature behaves and update its spec.
+    expect: skip
+  - id: merge-conflict
+    prompt: Reconcile the merge conflicts in this branch with main.
+    expect: skip

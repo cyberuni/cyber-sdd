@@ -102,8 +102,9 @@ For each touched design criterion:
 Each rung keeps its own verdict record beside its spec. This one is `verdicts.md` in the design spec folder, written by the roll-up; `implement` writes the functional record beside the functional spec. One row per criterion: the ID, the verdict
 (`holds`, `known-failing`, `strained`, `unevaluated`, or `declined`), what it judged, and the date. `strained` is an
 unmet criterion, of the kind C22 of the criteria governance (`.agents/spec/governances/criteria-governance.md`) gives;
-`declined` comes only from the Council (C24), never from the test runner. A functional row judged the functional spec file's `git hash-object`, the commit
-(HEAD) it ran against, and the change's `git patch-id --stable`. A design row judged the spec file's `git hash-object`,
-the mapping rows and the functional rows it rolled up, and the acceptance check's verdict. A row whose record no longer matches the work reads as `unevaluated`. A
+`declined` comes only from the Council (C24), never from the test runner. Each row records the commit its check ran at. A design row
+also names the mapping rows and the functional rows it rolled up, and the acceptance check's verdict. A later commit
+leaves a row standing only when `git diff <commit>..HEAD` touches none of the criterion's inputs (its spec file, its
+mapped code, or its check); otherwise it reads as `unevaluated` (R82). A
 `holds` that rests on unsettled statements names them. A criterion already failing at the change's base is marked
 `known-failing` with its reason.

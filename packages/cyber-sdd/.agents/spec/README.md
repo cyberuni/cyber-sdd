@@ -47,14 +47,14 @@ Moved from [feature](feature/README.md) unchanged, with their states and IDs, be
   induced one with a newer induction, an assumed one freely.
 - K8 (directed) Middle: the statements between a feature's goals and its result: its use cases, extensions, and
   criteria.
-- K9 (approved; revised by the Council, F18, 2026-11-30) Complete change: committed work in which every rung it
-  touches passes its gate, and every statement induced from the work is reconciled with the spec. A gate is the check
-  that the rung below meets this rung's criteria; it is decided from verdicts, never from an agent's judgment of the
-  spec. A rung passes its gate when every criterion of it that the change touches holds by the verdicts of the rung
-  below, or is known-failing (already failing at the change's base). Each verdict records what it judged, such as the
-  spec's content hash or the implementation's patch-id; a verdict whose record no longer matches the work reads as
-  unevaluated, not as passed. Publishing the change for review, such as opening a
-  pull request, is outside this workflow.
+- K9 (approved; revised by the Council, F18 and P30, 2026-11-30) Complete change: committed work in which every rung
+  it touches passes its gate, and every statement induced from the work is reconciled with the spec. A gate is the
+  check that the work beneath a rung meets that rung's criteria; it is decided from verdicts, never from an agent's
+  judgment of the spec. Which verdicts each gate reads is set by R112. A rung passes its gate when every criterion of
+  it that the change touches holds by those verdicts, or is known-failing (already failing at the change's base). Each
+  verdict records the commit its check ran at; a verdict reads as unevaluated, not as passed, once a later commit has
+  changed the criterion's inputs: its spec text, its mapped code, or its check (R82). Publishing the change for
+  review, such as opening a pull request, is outside this workflow.
 - K10 (approved) Tentative: an agent wrote the statement from the Council's hedged words, such as "likely",
   "probably", or "I think", and cites those words. It is unsettled: an agent overrides it only with evidence, such as
   what building showed, research, or a conflict with a settled statement, and records the evidence. Each tentative
@@ -62,9 +62,9 @@ Moved from [feature](feature/README.md) unchanged, with their states and IDs, be
 - K11 (approved) Conservative change: a change that alters the verdict of no settled statement. An edit to the
   implementation is conservative when a fresh induction agrees with every settled statement; an edit to the spec is
   conservative when every criterion keeps its ID and its verdict.
-- K13 (assumed; added by an agent, cold review 2026-11-30, F29) Rung: a level of the work. The rungs are the design
-  spec, the functional spec, and the code. Each rung above the code has one gate (R112), the check that the rung below
-  meets its criteria. Roll-up: deriving a design criterion's verdict over the mapping (R113), from the verdicts of the functional
+- K13 (assumed; added by an agent, cold review 2026-11-30, F29; revised by the Council, P30, 2026-11-30) Rung: a level
+  of the work. The rungs are the design spec, the functional spec, and the code. Each rung above the code has one gate
+  (K9, R112). Roll-up: deriving a design criterion's verdict over the mapping (R113), from the verdicts of the functional
   criteria mapped to it, which the spec controller does; revised by an agent from the Council's decision P28,
   2026-11-30.
 

@@ -25,11 +25,12 @@ is this skill's evals.
 - R92 (tentative: "I tend to think", P26; serves R65, R68): The implementation controller's set holds the code and its tests. It runs the
   project's tests and evals over its functional criteria and returns each verdict; the runner decides whether a
   criterion is met. A failing eval-checked criterion, or a flaky test, counts only with a reproducing run.
-- R82 (approved, Q59; revised by the Council, F17, 2026-11-30; serves K9, R13, K11): There is one verdict record per
+- R82 (approved, Q59; revised by the Council, F17 and O55, 2026-11-30; serves K9, R13, K11): There is one verdict record per
   rung, beside that rung's own spec. `implement` writes the functional verdicts beside the functional spec (the
   `<name>.spec.md`); `spec` writes the design-level roll-ups in the design spec folder. Each rung's gate writes its own
-  record. One row per criterion holds its verdict, what was judged (the spec file's `git hash-object`, or the change's
-  `git patch-id --stable` against its base), and the date. A row whose record no longer matches the work reads as
+  record. One row per criterion holds its ID, its verdict, the commit its check ran at, the date, and the unsettled
+  statements a `holds` rests on. A later commit leaves the verdict standing only when `git diff <commit>..HEAD`
+  touches none of the criterion's inputs: its spec file, its mapped code, or its check. Otherwise the row reads as
   unevaluated.
 - R98 (induced from R82, R13, C26 of the criteria governance; revised by an agent with evidence: the verdicts that pass
   a gate were unstated, cold review 2026-11-30, F20): A verdict in a rung's record is one of `holds`, `strained`,

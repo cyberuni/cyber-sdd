@@ -22,3 +22,9 @@ skill's evals.
 - R80 (approved; serves K7, R67): A conflict an agent repairs itself is repaired by changing the lowest-ranked
   statement in it: assumed first, then induced, then tentative. Between two of the same rank, the one written most
   recently is changed.
+- R81 (approved, Q60; serves R70): This skill writes no statement and no code. The `spec` skill writes every
+  statement, and the implementation's owner writes every code change, from this skill's report.
+- R82 (approved, Q59; serves K9, R13, K11): Each spec folder keeps a verdict record, `verdicts.md`, beside the spec.
+  The gates write it and this skill reads it. One row per criterion holds its verdict, the gate, what the gate judged
+  (the spec file's `git hash-object`, or the change's `git patch-id --stable` against its base), and the date. A row
+  whose record no longer matches the work reads as unevaluated.

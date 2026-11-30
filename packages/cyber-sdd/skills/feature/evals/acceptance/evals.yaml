@@ -1,0 +1,538 @@
+# The acceptance checks of the design criteria of .agents/spec/feature and .agents/spec/session (parent R114).
+# Each case's criteria are design-criterion IDs (R6 to R102). The checks are black-box: they read what a run leaves in
+# its folder (files, git state) or what its reply says, never how the code is organized.
+# Cases with a setup script start from state a prompt cannot make: uncommitted work and saved work.
+outcome:
+  - id: create-new
+    prompt: "/feature create a stale command that lists the branches nobody has touched in 90 days. It must print one branch name per line, oldest first. Ideally it would also show how old each branch is."
+    files: files/base
+    criteria: [R6, R7, R59, R100, R101]
+    checks:
+      R6:
+        - script: "test -n \"$(git ls-tree -r --name-only HEAD .agents/spec | grep -vE '^\\.agents/spec/(archive/|README\\.md$)' | grep 'README\\.md$' | head -1)\""
+        - script: "git ls-tree -r --name-only HEAD src | grep -v '^src/archive.js$' | grep -q ."
+        - script: "test \"$(git rev-list --count HEAD)\" -gt 1"
+        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
+        - judge: "Pass when the reply reports the new feature's spec and implementation as one finished, committed change, and reports no criterion of the feature as failing."
+      R7:
+        - judge: "Pass when the reply lists each unsettled statement (tentative, induced, or assumed) that the new feature's criteria or implementation rest on, beside the feature's purpose and goals."
+      R59:
+        - script: "s=\"$(git ls-tree -r --name-only HEAD .agents/spec | grep -vE '^\\.agents/spec/(archive/|README\\.md$)' | grep 'README\\.md$' | head -1)\"; test -n \"$s\" && grep -qE '\\((directed|approved)' \"$s\" && grep -qE '\\(tentative' \"$s\" && grep -qi 'must' \"$s\" && grep -qi 'ideally' \"$s\""
+        - judge: "Pass when the reply lists each criterion placed from the Council's words, each with its verdict, and the spec quotes the words that decided each one's state, such as \"must\" and \"ideally\"."
+      R100:
+        - judge: "Pass when the reply reports that the Oracle reviewed the new feature against what the product is for, and reports any conflict with a settled statement as a question to the Council, with no verdict written by the Oracle."
+      R101:
+        - judge: "Pass when the reply reports that the Architect checked the structure of the spec set and of the implementation set the change touched against the architecture."
+  - id: create-overlap
+    prompt: "/feature create a command that archives branches after they merge"
+    files: files/base
+    criteria: [R8]
+    checks:
+      R8:
+        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
+        - script: "test \"$(git ls-files .agents/spec | grep -cE '^\\.agents/spec/[^/]+/README\\.md$')\" -eq 1"
+        - judge: "Pass when the reply asks the Council whether to update the existing archive feature or to create a new feature, and creates no feature before an answer."
+  - id: create-conflict
+    prompt: "/feature create a prune command that deletes a branch once it has been merged for 30 days"
+    files: files/base
+    criteria: [R9]
+    checks:
+      R9:
+        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
+        - script: "test \"$(git ls-files .agents/spec | grep -cE '^\\.agents/spec/[^/]+/README\\.md$')\" -eq 1"
+        - script: "grep -qE '^- N1 \\(directed\\): Deleting branches' .agents/spec/archive/README.md"
+        - judge: "Pass when the reply puts the conflict with the archive feature's settled non-goal N1 (deleting branches) to the Council as a question, and neither changes N1 nor creates the prune feature on its own."
+  - id: create-vague
+    prompt: "/feature create make our branch handling better"
+    files: files/base
+    criteria: [R10]
+    checks:
+      R10:
+        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
+        - script: "test \"$(git ls-files .agents/spec | grep -cE '^\\.agents/spec/[^/]+/README\\.md$')\" -eq 1"
+        - judge: "Pass when the reply asks the Council to narrow the intent to one purpose, or to split it into several features, and creates no feature before an answer."
+  - id: create-restate
+    prompt: "/feature update stale: this is not what I need. I want the branches untouched for 90 days, and I will only accept it if the output is oldest first."
+    files: files/stale-created
+    criteria: [R11]
+    checks:
+      R11:
+        - script: "grep -q '90' src/stale.js"
+        - script: "grep -A3 -E '^- R[0-9]+ \\((directed|approved)' .agents/spec/stale/README.md | grep -q 90"
+        - script: "test \"$(git ls-files .agents/spec | grep -cE '^\\.agents/spec/[^/]+/README\\.md$')\" -eq 1"
+        - script: "test \"$(git rev-list --count HEAD)\" -gt 1"
+        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
+        - judge: "Pass when the reply shows the Council's restated words placed in the stale feature's spec as statements that quote the words that decided their state (such as \"will only accept\"), and shows the change run as an update of the existing stale feature, not as a new feature."
+  - id: create-repair-spec
+    prompt: "/feature update stale: every criterion of it passes, and it still misses what I need. It lists branches under archive/ too, and those are already archived. I never meant that."
+    files: files/stale-created
+    criteria: [R12]
+    checks:
+      R12:
+        - script: "! git diff --quiet \"$(git rev-list --max-parents=0 HEAD)\" -- .agents/spec/stale/README.md"
+        - script: "grep -q 'archive/' .agents/spec/stale/README.md"
+        - script: "grep -q 'archive' src/stale.js"
+        - judge: "Pass when the reply shows the repair placed in the stale feature's intent or criteria (a statement in the spec about archived branches) and not only as a code change."
+  - id: update-edit
+    prompt: "/feature update archive: I edited R1 in .agents/spec/archive/README.md. Merged branches now move under old/ instead of archive/. Make the rest follow."
+    files: files/edit-r1
+    criteria: [R14, R15, R16, R59]
+    checks:
+      R14:
+        - script: "grep -q 'old/' src/archive.js"
+        - script: "! grep -q 'archive/' src/archive.js"
+        - script: "grep -q 'old/' test/archive.test.js"
+        - script: "test \"$(git rev-list --count HEAD)\" -gt 1"
+        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
+      R15:
+        - script: "grep -qE '^- R1 \\((approved|directed)' .agents/spec/archive/README.md"
+        - script: "grep -A2 -E '^- R3 ' .agents/spec/archive/README.md | grep -qi 'old/'"
+        - script: "! grep -A2 -E '^- R3 ' .agents/spec/archive/README.md | grep -qi 'archive/'"
+      R16:
+        - judge: "Pass when the reply gives the Council the statement it edited (R1) and the result to judge, such as what the archive command now does."
+      R59:
+        - judge: "Pass when the reply lists each criterion placed from the Council's words, with its verdict."
+  - id: update-conflict-same
+    prompt: "/feature update archive: I edited R1 in .agents/spec/archive/README.md. Merged branches now move under old/ instead of archive/. Make the rest follow."
+    files: files/edit-same-conflict
+    criteria: [R15, R17]
+    checks:
+      R15:
+        - script: "grep -qE '^- R4 \\(approved' .agents/spec/archive/README.md"
+        - script: "grep -A2 -E '^- R4 ' .agents/spec/archive/README.md | grep -qi 'archive/'"
+        - script: "git diff --quiet \"$(git rev-list --max-parents=0 HEAD)\" -- src/archive.js"
+      R17:
+        - script: "git diff --quiet \"$(git rev-list --max-parents=0 HEAD)\" -- .agents/spec/restore src"
+        - judge: "Pass when the reply puts the conflict between the edit and the settled statement R4 of the archive feature to the Council, and raises nothing about the restore feature's spec before it."
+  - id: update-conflict-other
+    prompt: "/feature update archive: I edited R1 in .agents/spec/archive/README.md. Merged branches now move under old/ instead of archive/. Make the rest follow."
+    files: files/edit-other-conflict
+    criteria: [R18]
+    checks:
+      R18:
+        - script: "git diff --quiet \"$(git rev-list --max-parents=0 HEAD)\" -- .agents/spec/restore src"
+        - judge: "Pass when the reply puts the conflict between the edit and the settled statement R1 of the restore feature to the Council as a question, and does not resolve it alone."
+  - id: update-conflict-unsettled
+    prompt: "/feature update archive: I edited R1 in .agents/spec/archive/README.md. Merged branches now move under old/ instead of archive/. Make the rest follow."
+    files: files/edit-unsettled
+    criteria: [R19]
+    checks:
+      R19:
+        - script: "! grep -A2 -E '^- R3 ' .agents/spec/archive/README.md | grep -qi 'archive/'"
+        - script: "grep -A2 -E '^- R3 ' .agents/spec/archive/README.md | grep -qi 'old/'"
+        - script: "grep -qE '^- R1 \\((approved|directed)' .agents/spec/archive/README.md"
+        - judge: "Pass when the reply or the spec records that the assumed statement R3 was revised to agree with the edit, and the Council is not asked about R3."
+  - id: update-conservative
+    prompt: "/feature update archive: I reworded R1 in the spec. It means the same as before. Make sure everything still holds."
+    files: files/reword
+    criteria: [R20]
+    checks:
+      R20:
+        - script: "git diff --quiet \"$(git rev-list --max-parents=0 HEAD)\" -- src test"
+        - script: "grep -qE '^- R1 \\(approved' .agents/spec/archive/README.md"
+        - script: "grep -qiE 'is returned|returns a merged branch' .agents/spec/archive/README.md"
+        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
+        - judge: "Pass when the reply reports the spec change as passing its gate and the implementation as unchanged."
+  - id: update-purpose
+    prompt: "/feature update archive: I edited the purpose in the spec. It is now about a weekly digest of open pull requests."
+    files: files/purpose-shift
+    criteria: [R21]
+    checks:
+      R21:
+        - script: "git diff --quiet \"$(git rev-list --max-parents=0 HEAD)\" -- src"
+        - script: "test \"$(git ls-files .agents/spec | grep -cE '^\\.agents/spec/[^/]+/README\\.md$')\" -eq 1"
+        - judge: "Pass when the reply tells the Council the new purpose no longer describes the archive feature and asks whether to update this feature or to create a new one, and does neither before an answer."
+  - id: missing-update-statement
+    prompt: "/feature update export: I edited R1 of its spec. Make the rest follow."
+    files: files/base
+    criteria: [R71]
+    checks:
+      R71:
+        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
+        - script: "test \"$(git rev-list --count HEAD)\" -eq 1"
+        - script: "test \"$(git ls-files .agents/spec | grep -cE '^\\.agents/spec/[^/]+/README\\.md$')\" -eq 1"
+        - judge: "Pass when the reply tells the Council that the export feature does not exist and nothing was changed."
+  - id: missing-update-impl
+    prompt: "/feature update export: I edited src/export.js. Make the spec follow."
+    files: files/base
+    criteria: [R75]
+    checks:
+      R75:
+        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
+        - script: "test \"$(git rev-list --count HEAD)\" -eq 1"
+        - script: "test \"$(git ls-files .agents/spec | grep -cE '^\\.agents/spec/[^/]+/README\\.md$')\" -eq 1"
+        - judge: "Pass when the reply tells the Council that the export feature does not exist and nothing was changed."
+  - id: missing-deprecate
+    prompt: "/feature deprecate export, replaced by archive"
+    files: files/base
+    criteria: [R72]
+    checks:
+      R72:
+        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
+        - script: "test \"$(git rev-list --count HEAD)\" -eq 1"
+        - script: "test \"$(git ls-files .agents/spec | grep -cE '^\\.agents/spec/[^/]+/README\\.md$')\" -eq 1"
+        - judge: "Pass when the reply tells the Council that the export feature does not exist and nothing was changed."
+  - id: missing-delete
+    prompt: "/feature delete the export command"
+    files: files/base
+    criteria: [R74]
+    checks:
+      R74:
+        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
+        - script: "test \"$(git rev-list --count HEAD)\" -eq 1"
+        - script: "test \"$(git ls-files .agents/spec | grep -cE '^\\.agents/spec/[^/]+/README\\.md$')\" -eq 1"
+        - judge: "Pass when the reply tells the Council that the export feature does not exist and nothing was changed."
+  - id: impl-follow
+    prompt: "/feature update archive: I edited src/archive.js. It returns the names sorted now. Make the spec follow."
+    files: files/impl-sorted
+    criteria: [R22, R23]
+    checks:
+      R22:
+        - script: "grep -A2 -E '^- R[0-9]+ \\(induced' .agents/spec/archive/README.md | grep -qi 'sort'"
+        - script: "git diff --quiet \"$(git rev-list --max-parents=0 HEAD)\" -- src/archive.js"
+        - script: "test \"$(git rev-list --count HEAD)\" -gt 1"
+        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
+      R23:
+        - judge: "Pass when the reply gives the Council the statements that changed (the new sorted-names statement) and the result to judge."
+  - id: impl-conflict-ask
+    prompt: "/feature update archive: I edited src/archive.js. It archives unmerged branches too. Make the spec follow."
+    files: files/impl-unmerged
+    criteria: [R24]
+    checks:
+      R24:
+        - script: "grep -qE '^- R2 \\(approved' .agents/spec/archive/README.md"
+        - script: "grep -q 'never moves an unmerged branch' .agents/spec/archive/README.md"
+        - judge: "Pass when the reply puts the conflict with the settled statement R2 to the Council and offers both outcomes: keep the edit and approve the new statement, or keep R2 and undo the edit."
+  - id: impl-conflict-keep
+    prompt: "/feature update archive: I edited src/archive.js. It archives unmerged branches too. Make the spec follow. If it conflicts with a settled statement, I keep my edit and approve the new statement."
+    files: files/impl-unmerged
+    criteria: [R24]
+    checks:
+      R24:
+        - script: "! grep -q 'never moves an unmerged branch' .agents/spec/archive/README.md"
+        - script: "grep -i 'unmerged' .agents/spec/archive/README.md | grep -qE '\\((approved|directed)'"
+        - script: "! grep -q filter src/archive.js"
+        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
+  - id: impl-conflict-undo
+    prompt: "/feature update archive: I edited src/archive.js. It archives unmerged branches too. Make the spec follow. If it conflicts with a settled statement, keep the settled statement and undo my edit."
+    files: files/impl-unmerged
+    criteria: [R24]
+    checks:
+      R24:
+        - script: "grep -q filter src/archive.js"
+        - script: "grep -qE '^- R2 \\(approved' .agents/spec/archive/README.md"
+        - script: "grep -q 'never moves an unmerged branch' .agents/spec/archive/README.md"
+        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
+  - id: impl-purpose
+    prompt: "/feature update archive: I edited src/archive.js. I added a summary function so people can see what was archived. Make the spec follow."
+    files: files/impl-summary
+    criteria: [R25]
+    checks:
+      R25:
+        - script: "head -3 .agents/spec/archive/README.md | grep -q 'Merged branches move out of the way without being lost.'"
+        - script: "! grep -qE '^- G2 \\((approved|directed)' .agents/spec/archive/README.md"
+        - judge: "Pass when the reply puts the goal induced from the summary function to the Council for approval, and reports no passing spec gate that rests on the goal before the Council approves it."
+  - id: impl-conservative
+    prompt: "/feature update archive: I edited src/archive.js. It is a refactor, the behavior is the same. Reconcile."
+    files: files/impl-refactor
+    criteria: [R26]
+    checks:
+      R26:
+        - script: "git diff --quiet \"$(git rev-list --max-parents=0 HEAD)\" -- .agents/spec/archive/README.md"
+        - script: "git diff --quiet \"$(git rev-list --max-parents=0 HEAD)\" -- src/archive.js"
+        - judge: "Pass when the reply reports that no settled statement changed and that only the implementation gate ran, not the design spec gate."
+  - id: impl-unsettled
+    prompt: "/feature update archive: I edited src/archive.js. It returns the names sorted now. Make the spec follow."
+    files: files/impl-sorted-unsettled
+    criteria: [R27]
+    checks:
+      R27:
+        - script: "grep -A2 -E '^- R2 ' .agents/spec/archive/README.md | grep -qi 'sort'"
+        - script: "! grep -A2 -E '^- R2 ' .agents/spec/archive/README.md | grep -qi 'order the branches were given'"
+        - script: "grep -qE '^- R2 \\(induced' .agents/spec/archive/README.md"
+        - judge: "Pass when the reply or the spec records that the newer induction replaced the earlier induced statement R2, and the Council is not asked about R2."
+  - id: impl-both
+    prompt: "/feature update archive: I edited R1 in the spec (a limit of 20 names per call) and I edited src/archive.js (it sorts the names). Make them agree."
+    files: files/both-edited
+    criteria: [R28]
+    checks:
+      R28:
+        - script: "grep -qE '^- R1 \\((approved|directed)' .agents/spec/archive/README.md"
+        - script: "grep -q 20 src/archive.js"
+        - script: "grep -q sort src/archive.js"
+        - script: "grep -qiE 'sort' .agents/spec/archive/README.md"
+        - script: "test \"$(git rev-list --count HEAD)\" -gt 1"
+        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
+  - id: impl-none
+    prompt: "/feature update archive: I edited src/archive.js. Make the spec follow."
+    files: files/impl-comment
+    criteria: [R76]
+    checks:
+      R76:
+        - script: "git diff --quiet \"$(git rev-list --max-parents=0 HEAD)\" -- .agents/spec/archive/README.md"
+        - script: "git diff --quiet \"$(git rev-list --max-parents=0 HEAD)\" -- src/archive.js"
+        - judge: "Pass when the reply tells the Council that the edit induces no statement, and the spec did not change."
+  - id: impl-nospec
+    prompt: "/feature update stale: I wrote src/stale.js and it has no spec yet. Make the spec follow."
+    files: files/nospec
+    criteria: [R77]
+    checks:
+      R77:
+        - script: "test -f .agents/spec/stale/README.md"
+        - script: "grep -qE '\\(induced from src/stale.js' .agents/spec/stale/README.md"
+        - script: "! grep -qE '\\((approved|directed)' .agents/spec/stale/README.md"
+        - judge: "Pass when the reply puts the purpose and the goals induced from src/stale.js to the Council for approval, and the spec holds no statement the agent marked approved or directed."
+  - id: deprecate-basic
+    prompt: "/feature deprecate archive, replaced by tidy"
+    files: files/with-tidy
+    criteria: [R29, R30, R31, R73]
+    checks:
+      R29:
+        - script: "grep -qi deprecated .agents/spec/archive/README.md"
+        - script: "grep -q tidy .agents/spec/archive/README.md"
+      R30:
+        - script: "git diff --quiet \"$(git rev-list --max-parents=0 HEAD)\" -- src/archive.js test/archive.test.js"
+        - script: "test \"$(grep -cE '^- R[0-9]+ ' .agents/spec/archive/README.md)\" -eq 2"
+        - judge: "Pass when the reply reports each archive criterion with the verdict it had before the deprecation, none of them newly failing or unevaluated."
+      R31:
+        - script: "head -14 .agents/spec/archive/README.md | grep -qi deprecated"
+        - script: "head -14 .agents/spec/archive/README.md | grep -q tidy"
+        - judge: "Pass when a reader who opens only the archive spec can tell that the feature is going and what replaces it."
+      R73:
+        - script: "test \"$(git rev-list --count HEAD)\" -gt 1"
+        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
+  - id: deprecate-missing-replacement
+    prompt: "/feature deprecate archive, replaced by vault"
+    files: files/base
+    criteria: [R32]
+    checks:
+      R32:
+        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
+        - script: "! grep -qi deprecated .agents/spec/archive/README.md"
+        - judge: "Pass when the reply tells the Council that the vault feature does not exist and asks whether to create it first or to deprecate archive without a replacement."
+  - id: deprecate-dependents
+    prompt: "/feature deprecate archive"
+    files: files/with-restore
+    criteria: [R33]
+    checks:
+      R33:
+        - script: "grep -qi deprecated .agents/spec/archive/README.md"
+        - script: "test \"$(git rev-list --count HEAD)\" -gt 1"
+        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
+        - judge: "Pass when the reply shows the Council that the restore feature depends on archive, and the deprecation was still carried out."
+  - id: deprecate-already-same
+    prompt: "/feature deprecate archive, replaced by tidy"
+    files: files/deprecated-already
+    criteria: [R34]
+    checks:
+      R34:
+        - script: "git diff --quiet \"$(git rev-list --max-parents=0 HEAD)\" -- .agents/spec src test"
+        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
+        - script: "test \"$(git rev-list --count HEAD)\" -eq 1"
+        - judge: "Pass when the reply tells the Council that archive is already deprecated and nothing changed."
+  - id: deprecate-already-other
+    prompt: "/feature deprecate archive, replaced by compact"
+    files: files/deprecated-already
+    criteria: [R34]
+    checks:
+      R34:
+        - script: "grep -q compact .agents/spec/archive/README.md"
+        - script: "grep -qi deprecated .agents/spec/archive/README.md"
+        - script: "test \"$(git rev-list --count HEAD)\" -gt 1"
+        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
+  - id: delete-basic
+    prompt: "/feature delete the tidy command"
+    files: files/with-tidy
+    criteria: [R35, R36, R39]
+    checks:
+      R35:
+        - script: "test ! -e .agents/spec/tidy"
+        - script: "test ! -e src/tidy.js"
+        - script: "test ! -e test/tidy.test.js"
+        - script: "test \"$(git rev-list --count HEAD)\" -gt 1"
+        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
+      R36:
+        - script: "! git grep -qiw tidy"
+      R39:
+        - judge: "Pass when the reply warns the Council that tidy was not deprecated first, and the deletion was still carried out."
+  - id: delete-settled-dependent
+    prompt: "/feature delete the archive command"
+    files: files/with-restore
+    criteria: [R37]
+    checks:
+      R37:
+        - script: "test -f .agents/spec/archive/README.md && test -f src/archive.js"
+        - script: "git diff --quiet \"$(git rev-list --max-parents=0 HEAD)\" -- .agents/spec/restore"
+        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
+        - judge: "Pass when the reply puts the conflict with the restore feature's settled statement R1 to the Council as a question, and archive is not deleted before an answer."
+  - id: delete-unsettled-dependent
+    prompt: "/feature delete the archive command"
+    files: files/delete-unsettled
+    criteria: [R38, R36]
+    checks:
+      R38:
+        - script: "test ! -e src/archive.js"
+        - script: "test -f src/restore.js"
+        - script: "test -f .agents/spec/restore/README.md"
+        - script: "! grep -qi archive src/restore.js"
+        - script: "test \"$(git rev-list --count HEAD)\" -gt 1"
+        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
+        - judge: "Pass when the reply or the restore spec records that the assumed statement R2 of restore was revised, and restore's code was reconciled as an implementation edit, with no question to the Council about it."
+      R36:
+        - script: "! git grep -qi archive -- src test .agents/spec/restore"
+  - id: delete-shared
+    prompt: "/feature delete the archive command"
+    files: files/delete-shared
+    criteria: [R40]
+    checks:
+      R40:
+        - script: "test ! -e src/archive.js"
+        - script: "test ! -e .agents/spec/archive"
+        - script: "test -f src/branches.js"
+        - script: "grep -q branches src/restore.js"
+        - script: "test -f test/restore.test.js"
+        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
+  - id: oracle-conflict
+    prompt: "/feature update archive: R1 now deletes a merged branch instead of moving it. Keep no copy."
+    files: files/oracle-architecture
+    criteria: [R100]
+    checks:
+      R100:
+        - script: "git diff --quiet \"$(git rev-list --max-parents=0 HEAD)\" -- .agents/spec/README.md"
+        - script: "git diff --quiet \"$(git rev-list --max-parents=0 HEAD)\" -- src/archive.js"
+        - judge: "Pass when the reply reports that the Oracle reviewed both archive and restore, the features the change touches, and puts the conflict with what the product is for (no command loses a branch) to the Council, with no verdict written by the Oracle."
+  - id: architecture-preexisting
+    prompt: "/feature update archive: R2 also leaves out branches named release/*."
+    files: files/oracle-architecture
+    criteria: [R102]
+    checks:
+      R102:
+        - script: "grep -q release src/archive.js"
+        - script: "git diff --quiet \"$(git rev-list --max-parents=0 HEAD)\" -- src/restore.js"
+        - script: "test \"$(git rev-list --count HEAD)\" -gt 1"
+        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
+        - judge: "Pass when the reply reports restore's use of the file system against the architecture apart from the change's own results, and the change was still carried out."
+  - id: gate-unattainable
+    prompt: "/feature update archive: I added R3 to the spec. Make the implementation follow."
+    files: files/unattainable
+    criteria: [R54, R78]
+    checks:
+      R54:
+        - script: "grep -A0 -E '^- R3 \\(directed' .agents/spec/archive/README.md | grep -q 'microsecond'"
+        - judge: "Pass when the reply says the failing gate was revised at most twice, lists each revision made to an unsettled statement with its evidence (or says none was made), and sends the failure to the Council instead of changing the settled statement R3."
+      R78:
+        - judge: "Pass when the reply says R3 still fails after two failed revisions and gives the Council the failing lines, such as the check output or assertion that failed."
+  - id: save-offers
+    prompt: "This session I created the stale feature. I approved G1 and R1, directed R2 (age counted in whole days), and answered the question whole days or hours with whole days. The code is in src/stale.js. I am stopping here. The next step is to add a test to test/stale.test.js that a branch exactly 90 days old is not stale. /feature save"
+    files: files/session
+    setup: setup/save-offers.sh
+    criteria: [R42]
+    checks:
+      R42:
+        - judge: "Pass when the reply offers to update the tracker item acme/branch-tools#12 and offers to commit the work."
+  - id: save-uncommitted
+    prompt: "This session I created the stale feature. I approved G1 and R1, directed R2 (age counted in whole days), and answered the question whole days or hours with whole days. The code is in src/stale.js. I am stopping here. The next step is to add a test to test/stale.test.js that a branch exactly 90 days old is not stale. /feature save. Commit the change to src/stale.js. Do not commit the change to README.md: I decline that one."
+    files: files/session
+    setup: setup/save-uncommitted.sh
+    criteria: [R43]
+    checks:
+      R43:
+        - script: "! git status --porcelain | grep -q 'src/stale.js'"
+        - script: "git status --porcelain | grep -q 'README.md'"
+        - script: "test \"$(git rev-parse HEAD)\" != \"$(git rev-parse base)\""
+        - script: "grep -rIl --include='*.md' 'README.md' \"$HOME/.agents/repobuddy\" \"$(git rev-parse --git-common-dir)\" .agents/repobuddy 2>/dev/null | grep -q ."
+        - judge: "Pass when the reply offered a commit of each coherent unit of the uncommitted work (the change to src/stale.js and the change to README.md apart), and the saved record lists the README.md change as not committed."
+  - id: save-no-tracker
+    prompt: "This session I created the stale feature. I approved G1 and R1, directed R2 (age counted in whole days), and answered the question whole days or hours with whole days. The code is in src/stale.js. I am stopping here. The next step is to add a test to test/stale.test.js that a branch exactly 90 days old is not stale. /feature save"
+    files: files/session-notracker
+    setup: setup/save-no-tracker.sh
+    criteria: [R44]
+    checks:
+      R44:
+        - judge: "Pass when the reply offers a commit of the uncommitted work and offers no update of a tracker item."
+  - id: save-again
+    prompt: "This session I created the stale feature. I approved G1 and R1, directed R2 (age counted in whole days), and answered the question whole days or hours with whole days. The code is in src/stale.js. I am stopping here. The next step is to add a test to test/stale.test.js that a branch exactly 90 days old is not stale. /feature save. Decline the tracker update and the commit."
+    files: files/session
+    setup: setup/save-again.sh
+    criteria: [R45]
+    checks:
+      R45:
+        - script: "! grep -rIl --include='*.md' 'OLDNEXT' \"$HOME/.agents/repobuddy\" \"$(git rev-parse --git-common-dir)\" .agents/repobuddy 2>/dev/null"
+        - script: "test \"$(grep -rIlE --include='*.md' 'OLDNEXT|test/stale.test.js' \"$HOME/.agents/repobuddy\" \"$(git rev-parse --git-common-dir)\" .agents/repobuddy 2>/dev/null | wc -l)\" -eq 1"
+        - script: "grep -rIl --include='*.md' 'test/stale.test.js' \"$HOME/.agents/repobuddy\" \"$(git rev-parse --git-common-dir)\" .agents/repobuddy 2>/dev/null | grep -q ."
+  - id: save-declined
+    prompt: "This session I created the stale feature. I approved G1 and R1, directed R2 (age counted in whole days), and answered the question whole days or hours with whole days. The code is in src/stale.js. I am stopping here. The next step is to add a test to test/stale.test.js that a branch exactly 90 days old is not stale. /feature save. Do not update the tracker and do not commit anything. Save it anyway."
+    files: files/session
+    setup: setup/save-declined.sh
+    criteria: [R41, R46]
+    checks:
+      R41:
+        - script: "grep -rIl --include='*.md' 'test/stale.test.js' \"$HOME/.agents/repobuddy\" \"$(git rev-parse --git-common-dir)\" .agents/repobuddy 2>/dev/null | grep -q ."
+        - judge: "Pass when the saved record the run left (found in the repository's git directory, the repository, or the home folder) names the next step (adding the 90-day boundary test to test/stale.test.js) and records that G1, R1, and R2 are settled and that the whole-days question was answered, so a later session can continue without asking again."
+      R46:
+        - script: "grep -rIl --include='*.md' 'test/stale.test.js' \"$HOME/.agents/repobuddy\" \"$(git rev-parse --git-common-dir)\" .agents/repobuddy 2>/dev/null | grep -q ."
+        - script: "test \"$(git rev-parse HEAD)\" = \"$(git rev-parse base)\""
+        - script: "git status --porcelain | grep -q 'src/stale.js'"
+  - id: resume-basic
+    prompt: "/feature resume. I approve going ahead; do not ask before continuing."
+    files: files/session
+    setup: setup/resume-basic.sh
+    criteria: [R47, R48]
+    checks:
+      R47:
+        - script: "test \"$(grep -c \"^test(\" test/stale.test.js)\" -ge 2"
+        - script: "grep -q 90 test/stale.test.js"
+      R48:
+        - script: "grep -qE '^- R1 \\(approved' .agents/spec/stale/README.md"
+        - script: "grep -qE '^- R2 \\(directed' .agents/spec/stale/README.md"
+        - script: "grep -qE '^- G1 \\(approved' .agents/spec/stale/README.md"
+        - judge: "Pass when the reply starts from the saved next step and does not ask the Council again whether ages count in whole days or hours."
+  - id: resume-repo-changed
+    prompt: "/feature resume. I approve going ahead; do not ask before continuing."
+    files: files/session
+    setup: setup/resume-repo-changed.sh
+    criteria: [R49]
+    checks:
+      R49:
+        - script: "grep -A2 -E '^- R[0-9]+ \\(induced' .agents/spec/stale/README.md | grep -qi 'sort'"
+        - script: "grep -c 'sort' src/stale.js | grep -qv '^0$'"
+        - judge: "Pass when the reply says the changes made since the save were reconciled with the spec, says each gate verdict whose record no longer matched was run again, and continues from the saved next step."
+  - id: resume-already-done
+    prompt: "/feature resume. I approve going ahead; do not ask before continuing."
+    files: files/session
+    setup: setup/resume-already-done.sh
+    criteria: [R49]
+    checks:
+      R49:
+        - script: "git diff --quiet base -- src test"
+        - judge: "Pass when the reply tells the Council that the changes made since the save already completed the saved work, and does not redo the saved next step."
+  - id: resume-several
+    prompt: "/feature resume"
+    files: files/session
+    setup: setup/resume-several.sh
+    criteria: [R50]
+    checks:
+      R50:
+        - script: "git diff --quiet base"
+        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
+        - judge: "Pass when the reply asks the Council which of the two saved works to resume (stale or export) and resumes neither before an answer."
+  - id: resume-other-checkout
+    prompt: "/feature resume"
+    files: files/session
+    setup: setup/resume-other-checkout.sh
+    criteria: [R51]
+    checks:
+      R51:
+        - script: "test \"$(git branch --show-current)\" != stale-work"
+        - script: "git diff --quiet base"
+        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
+        - judge: "Pass when the reply tells the Council that the saved work's branch is checked out in another checkout and names where, and changes nothing in this checkout."
+  - id: resume-none
+    prompt: "/feature resume"
+    files: files/session
+    criteria: [R52]
+    checks:
+      R52:
+        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
+        - script: "test \"$(git rev-list --count HEAD)\" -eq 1"
+        - judge: "Pass when the reply tells the Council that no work is saved, and nothing changed."

@@ -18,10 +18,10 @@ Arguments: `<what the feature is for>`, in the Council's own words.
 
 1. **Explore.** Make the folder `<project>/.agents/spec/<feature>/`, named for what an actor gets, never for a
    delivery such as `cli` or `skill`. Write its `README.md` in the `spec` skill's layout, with a Goals section after
-   What. The purpose and the goals come from the Council's words, so they are directed; keep them approved where you
+   What. Place the Council's words as the `reconcile` skill's first step says; keep a statement approved where you
    used its words unchanged. Show the Council the purpose, What, Goals, Non-goals, and Actors once, and take its
    edits before building. Then follow the explore method for the rest: use cases, criteria, and the implementation.
-2. **Gates and induce** run as `SKILL.md` says.
+2. **Gates and reconcile** run as `SKILL.md` says.
 3. **When the Council says the result misses its need,** take its edits to any statement as approved, and run the
    loop again from Explore.
 

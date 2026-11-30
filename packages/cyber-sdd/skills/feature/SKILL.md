@@ -1,6 +1,6 @@
 ---
 name: feature
-description: "Creates a new feature from the Council's intent and delivers its spec and implementation together. Create, add, or build a feature, capability, or command, as in \"/feature create an archive command\" or \"add a feature that exports reports\", even when no spec is mentioned. Asks the Council only about conflicts with what it settled, and hands back the purpose, goals, and result to judge."
+description: "Creates a new feature from the Council's intent and delivers its spec and implementation together. Create, add, or build a feature, capability, or command, as in \"/feature create an archive command\" or \"add a feature that exports reports\", even when no spec is mentioned. Asks the Council only what an agent may not decide, and hands back the purpose, goals, and result to judge."
 argument-hint: "create <what the feature is for>"
 metadata:
   references: "sdd2.explore-method sdd2.oracle sdd2.architect sdd2.delegation"
@@ -28,17 +28,10 @@ Every line of a spec that can be approved or edited is a statement. Write each i
 `<sentence> (directed)`. IDs are the `spec` skill's (N non-goal, K key term, A actor, UC and UC1.1 use case and
 extension, R criterion, E graph edge, Q open question), plus G for a goal.
 
-A statement has exactly one state:
-
-- **approved**: the Council wrote, edited, or approved it.
-- **directed**: you wrote it from the Council's words.
-- **induced**: you inferred it from the implementation or from another statement, at any level. Name the source:
-  `(induced from G1)`. A newer induction of a statement replaces an older one.
-- **assumed**: you filled a gap, with no statement or implementation behind it.
-
-Approved and directed statements are **settled**. When a change conflicts with a settled statement, ask the Council,
-and record its answer as approved. When it conflicts with an induced or assumed statement, decide yourself, and list
-the statement in the handoff as overridden.
+A statement has exactly one of five states: approved, directed, tentative, induced, or assumed. Approved and
+directed are **settled**. The `reconcile` skill holds what each state means and who may change it, and it places the
+Council's words, so load it by name whenever the Council's words or an edit reach a spec. When its report holds a
+conflict with a settled statement, ask the Council, and record the answer as approved.
 
 ## The loop
 
@@ -68,11 +61,13 @@ statements, and returns a conflict with a settled statement instead of resolving
 3. **Implementation gate.** Run the project's verify or test script. Spawn a second fresh subagent, with the same
    instructions, to decide each criterion of the spec against the implementation and the test results. It passes when
    the script passes and no criterion or instruction fails. On fail, fix and run it again, as for the spec gate.
-4. **Induce.** Read the finished implementation back into statements, and compare them with the spec. Where they
-   differ, the settled statement wins and the implementation is fixed; an unsettled one gives way to the induced
-   one, which you write with the state induced.
+4. **Reconcile.** Load the `reconcile` skill by name, and pass it the change: the Council's words, the statements
+   written, and the implementation files edited. Act on its report: take what it lists for the Council to the
+   Council, and when the change hands off to the other half, run that half's gate again.
 5. **Hand off.** Commit the work as the repository's conventions say. Report to the Council: the purpose, the goals,
-   what the result does, each gate's verdict, every statement you overrode, and the questions only it can answer.
+   what the result does, each gate's verdict, each criterion placed from the Council's words with its verdict, every
+   statement overridden, the unsettled statements the result rests on (tentative first), and the questions only it
+   can answer.
    When the branch has a pull request, put the gate verdicts in its description. Do not push unless the Council
    asked.
 
@@ -81,6 +76,6 @@ statements, and returns a conflict with a settled statement instead of resolving
 Before reporting done, check each of these against the result. Report any that fails.
 
 - **C1.** A request for a verb other than `create` changed no file, and the reply says the verb is not available.
-- **C2.** Every statement in a spec the run wrote has an ID, except the purpose, and exactly one of the four states.
+- **C2.** Every statement in a spec the run wrote has an ID, except the purpose, and exactly one of the five states.
 
 Each command's own criteria are at the end of its file: [create](references/create.md#done-when).

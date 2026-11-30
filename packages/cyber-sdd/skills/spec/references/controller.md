@@ -50,6 +50,21 @@ goals of each existing spec, and return:
 1. Each existing feature whose purpose or goals the intent overlaps, or that none does.
 2. Whether the intent states a single purpose. When it does not, list each purpose you read in it.
 
+### Ask on an edit to an existing feature
+
+When the call carries an edit to an existing feature's statements (R133), place nothing and write nothing. Return
+whether the feature has a spec, and whether the edit changes the purpose so far that it no longer describes the
+feature, so the workflow can ask the Council to update this feature or create a new one.
+
+### Ask on a feature to deprecate or delete
+
+When the call names a feature to deprecate or delete (R140), place nothing and write nothing. Return:
+
+1. Whether the feature has a spec.
+2. Whether it is already deprecated, and the replacement its front matter records.
+3. Whether the named replacement has a spec.
+4. Each statement of another feature that refers to the feature, with that statement's state.
+
 ## Write
 
 Receives the intent and references to the criteria above. Write each placed part as a statement with its ID and state,
@@ -69,6 +84,15 @@ Two Writes carry more than intent. Each names the outcome it came from.
    wrong. Revise that statement, record the evidence on it as the States section says, and return the revision, naming
    the statement, for the workflow's hand-off. With no such evidence, revise nothing, and say that no statement was
    revised because the Write carried no evidence.
+
+### Write with a deprecation or a deletion
+
+1. **A deprecation** (R141). Set `deprecated: true` in the front matter of the feature's design spec, and
+   `replaced-by: <feature>` when the call named a replacement. Mark no functional spec and change no criterion. When
+   the feature is already marked and the replacement differs, change `replaced-by` and record the change.
+2. **A deletion** (R148). Remove the feature's spec folder. Revise each unsettled statement of another feature that
+   refers to the deleted feature, as Reconcile does, and record each revision. Change no settled statement: return
+   each one that refers to the deleted feature as a conflict.
 
 ## Reconcile
 

@@ -17,12 +17,18 @@ writer, so statements go back to the caller for `spec`.
 
 | The call or request | Part |
 | --- | --- |
+| what deleting a feature would reach | [Ask](#ask) |
 | write the code that meets the referenced criteria | [Write](#write) |
 | code changed, or a feature starts from code | [Reconcile](#reconcile) |
 | run the tests and evals that decide the criteria | [Gate](#gate) |
 
 Run on its own, act as the workflow for the implementation set: Write, then Reconcile, then Gate, and hand the
 statements to `spec` instead of writing them.
+
+## Ask
+
+On a feature to delete (R149), change nothing. Return the feature's code and tests, each part of that code another
+feature also uses, and each place in other features' code, tests, or documents that refers to the feature.
 
 ## Write
 
@@ -32,6 +38,12 @@ statements to `spec` instead of writing them.
    skill of `cyber-agentkit`, or, when that cannot run, read its
    [default](references/sdd2.skill-method.default.md).
 3. Return what changed: each file and symbol, and the criteria each serves.
+
+### Write with a deletion
+
+On a deletion (R150), remove the feature's code and tests that no other feature uses, and keep each part another
+feature uses. Update the code and tests of other features that referred to what you removed. Return those changes, so
+the workflow reconciles them as a change to the code.
 
 ## Reconcile
 
@@ -79,3 +91,7 @@ Only the test runner decides whether a criterion is met; no subagent judges one.
   required, counted.
 - **C4.** When the code a Write changed is an agent skill, it was built or changed by the method `sdd2.skill-method`
   names (by default, the `skill` skill of `cyber-agentkit`), not edited by hand.
+- **C5.** On Ask with a feature to delete, the reply gave the feature's code and tests, each part another feature also
+  uses, and each reference to the feature in other features' code, tests, or documents, and nothing changed.
+- **C6.** On Write with a deletion, the feature's code and tests no other feature uses are gone, each part another
+  feature uses remains, and the changes to other features' code and tests were returned.

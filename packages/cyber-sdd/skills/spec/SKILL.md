@@ -195,7 +195,7 @@ what is wrong and what would fix it.
 When the workflow (`feature`) calls it, or a request is to place the Council's words, reconcile statements, or roll
 up the verdicts, `spec` is the controller of the spec set: the only writer of statements. Load
 [`references/controller.md`](references/controller.md) and follow it. It holds the five states and who may change each,
-the calls Ask, Write, and Reconcile (with Ask on a new feature's intent, and Write after a missed need or a failed verdict), the roll-up with its verdict record, and the fresh-subagent review under Reconcile. The modes above work as before.
+the calls Ask, Write, and Reconcile (with Ask on a new feature's intent, an edit, or a feature to deprecate or delete, and Write after a missed need, a failed verdict, a deprecation, or a deletion), the roll-up with its verdict record, and the fresh-subagent review under Reconcile. The modes above work as before.
 
 ## Derive tests
 
@@ -280,3 +280,12 @@ criteria reference are written `spec C1` to `spec C10`.
 - **C12.** After a failed verdict, an unsettled statement was revised only when the Write carried evidence, the
   evidence was recorded on it, and the revision was returned; with no evidence nothing was revised and the reply said
   so.
+- **C13.** On Ask with an edit to an existing feature, the reply said whether the feature has a spec and whether the
+  edit changes the purpose so far that it no longer describes the feature, and placed nothing.
+- **C14.** On Ask with a feature to deprecate or delete, the reply gave whether the feature has a spec, whether it is
+  deprecated and its recorded replacement, whether a named replacement has a spec, and each referring statement of
+  another feature with its state, and placed nothing.
+- **C15.** On Write with a deprecation, the feature's design spec front matter carries `deprecated: true` and, when a
+  replacement was named, `replaced-by`; no functional spec and no criterion changed.
+- **C16.** On Write with a deletion, the feature's spec folder is gone, each unsettled statement of another feature that
+  referred to it was revised and recorded, and each settled one was returned as a conflict.

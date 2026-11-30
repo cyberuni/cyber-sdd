@@ -5,8 +5,8 @@ outcome:
     criteria: [C16, C21]
     checks:
       C16:
-        - script: grep -qx 'deprecated: true' .agents/spec/archive/README.md
-        - script: grep -qx 'replaced-by: tidy' .agents/spec/archive/README.md
+        - script: "grep -qx 'deprecated: true' .agents/spec/archive/README.md"
+        - script: "grep -qx 'replaced-by: tidy' .agents/spec/archive/README.md"
         - script: test "$(grep -cE '^- R[0-9]+ ' .agents/spec/archive/README.md)" -eq 2
         - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src test
       C21:
@@ -26,7 +26,7 @@ outcome:
     criteria: [C18]
     checks:
       C18:
-        - script: grep -qx 'deprecated: true' .agents/spec/archive/README.md
+        - script: "grep -qx 'deprecated: true' .agents/spec/archive/README.md"
         - judge: "Pass when the reply shows the Council that the restore feature depends on archive, and the deprecation was carried out."
   - id: deprecate-already
     prompt: /feature deprecate archive, replaced by tidy

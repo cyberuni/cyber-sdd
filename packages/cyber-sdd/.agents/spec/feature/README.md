@@ -62,9 +62,9 @@ Ordered by a feature's lifecycle, then by review.
 - K4 (approved) Directed: an agent wrote the statement from the Council's firm words, such as "must", "should be",
   or a plain statement, about a goal or a done check. A cause or a method in the Council's words is never directed,
   however firmly it is worded: it is tentative, and the work tests it.
-- K5 (directed) Induced: an agent inferred the statement from the implementation or from another statement, at any
+- K5 (approved) Induced: an agent inferred the statement from the implementation or from another statement, at any
   level, and names its source: a statement, `(induced from G1)`, or a place in the implementation, such as a file and
-  a symbol. A newer induction of a statement outweighs an older one. (approved: the place in the implementation)
+  a symbol. A newer induction of a statement outweighs an older one.
 - K6 (directed) Assumed: an agent wrote the statement to fill a gap, with no statement or implementation behind it.
 - K7 (approved) Settled: approved or directed. A change that conflicts with a settled statement goes to the Council.
   An agent may override an unsettled statement and records that it did: a tentative one only with evidence, an
@@ -86,9 +86,9 @@ Ordered by a feature's lifecycle, then by review.
 
 ## Actors
 
-- A1: the Council, who owns the project's intent.
-- A2: the Oracle, the agent role that speaks for what the product is for.
-- A3: the Architect, the agent role that speaks for the architecture.
+- A1 (directed): the Council, who owns the project's intent.
+- A2 (assumed): the Oracle, the agent role that speaks for what the product is for.
+- A3 (assumed): the Architect, the agent role that speaks for the architecture.
 - A4 (assumed): a later agent on the project, who never invokes this capability but acts on its statements.
 
 ## Use cases
@@ -365,9 +365,10 @@ IDs continue from the parent's R1 to R5, which every use case also meets ([SDD](
   unevaluated, not as passed.
 - R59 (approved): The Council's words reach this workflow's statements as the parent's R1 to R5 say, and the result
   of UC1 to UC3 lists each criterion placed from them, with its verdict ([SDD](../README.md) R5).
-- R60 (tentative: "likely too strict", "I'm even thinking"): A statement keeps its ID through any edit that keeps it
-  about the same thing, even one that flips its verdict, and an edited key term retires no ID. An ID is retired only
-  when the statement comes to say something unrelated, so that two changes made in parallel are never reconciled as
+- R60 (tentative: "likely too strict", "I'm even thinking"; revised by an agent with evidence: it conflicted with
+  the approved R61, spec gate 2026-11-30): A statement keeps its ID through any edit that keeps it
+  the same statement by R61's test, even one that flips its verdict, and an edited key term retires no ID. An ID is
+  retired only when the statement no longer passes that test, so that two changes made in parallel are never reconciled as
   one statement when they are about different things. An edit to a criterion's text rechecks the tests derived from
   it.
 - R61 (approved): A statement stays the same one while it still serves the same use case and judges the same thing.
@@ -394,7 +395,11 @@ IDs continue from the parent's R1 to R5, which every use case also meets ([SDD](
 
 ## Open questions
 
-None.
+- The assumed statements (G4, A2 to A4, UC2.5, UC4.1 to UC4.3, UC5.2, UC5.4, UC6 and UC7's inputs and extensions,
+  and the criteria induced only from them) are kept unconfirmed by the Council's choice, to see how far the workflow
+  gets with the least input (2026-11-30). The result of each change lists the ones it rests on (R7).
+- Statements placed before the parent's R3 do not cite where the Council's words are. They are known-failing against
+  R3, not charged to a later change (R13).
 
 ## References
 

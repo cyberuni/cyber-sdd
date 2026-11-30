@@ -24,10 +24,12 @@ criterion's own "serves".
 | R12 | `feature.spec.md` R126; `spec.spec.md` R123 | assumed |
 | R14 | `feature.spec.md` R63 | assumed |
 | R15 | `spec.spec.md` R88 | assumed |
+| R16 | `feature.spec.md` R129 | assumed |
 | R17 | `feature.spec.md` R85 | assumed |
 | R18 | `feature.spec.md` R85 | assumed |
 | R19 | `spec.spec.md` R88, R80 | assumed |
 | R20 | `spec.spec.md` R95 | assumed |
+| R21 | `feature.spec.md` R130; `spec.spec.md` R133 | assumed |
 | R22 | `feature.spec.md` R63, R104; `implement.spec.md` R90 | assumed |
 | R23 | `feature.spec.md` R93; `implement.spec.md` R90 | assumed |
 | R24 | `feature.spec.md` R85 | assumed |
@@ -39,7 +41,10 @@ criterion's own "serves".
 | R38 | `spec.spec.md` R88, R80; `implement.spec.md` R90 | assumed |
 | R54 | `feature.spec.md` R85, R127; `spec.spec.md` R124 | assumed |
 | R59 | `feature.spec.md` R84; `spec.spec.md` R87 | assumed |
+| R71 | `feature.spec.md` R131; `spec.spec.md` R133 | assumed |
 | R73 | `feature.spec.md` R63 | assumed |
+| R75 | `feature.spec.md` R131 | assumed |
+| R76 | `feature.spec.md` R132 | assumed |
 | R77 | `spec.spec.md` R87; `implement.spec.md` R90 | assumed |
 | R78 | `feature.spec.md` R127 | assumed |
 | R100 | `feature.spec.md` R121 | assumed |
@@ -48,6 +53,6 @@ criterion's own "serves".
 
 ## Untraced
 
-Every other design criterion in the feature spec has no row yet: R16, R21, R29 to R36, R39, R40, R71, R72, and R74 to
-R76 (17 of 47). They describe verbs that are not built yet (feature's Q76: update, deprecate, delete), and no
-functional criterion delivers them yet.
+Every other design criterion in the feature spec has no row yet: R29 to R36, R39, R40, R72, and R74 (12 of 47). They
+describe verbs that are not built yet (feature's Q76: deprecate, delete), and no functional criterion delivers them
+yet.

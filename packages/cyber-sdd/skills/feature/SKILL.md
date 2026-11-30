@@ -1,7 +1,7 @@
 ---
 name: feature
-description: "Creates a new feature from the Council's intent and delivers its spec and implementation together. Create, add, or build a feature, capability, or command, as in \"/feature create an archive command\" or \"add a feature that exports reports\", even when no spec is mentioned. Asks the Council only what an agent may not decide, and hands back the purpose, goals, and result to judge."
-argument-hint: "create <what the feature is for>"
+description: "Creates or updates a feature, delivering its spec and implementation together. Create, from the Council's intent, or update from an edit to its spec or its code: add, build, or update a feature, capability, or command, as in \"/feature create an archive command\", \"/feature update archive\", or \"add a feature that exports reports\", even when no spec is mentioned. Asks the Council only what an agent may not decide, and hands back the purpose, goals, and result to judge."
+argument-hint: "create <what the feature is for> | update <feature> [change]"
 metadata:
   references: "sdd2.explore-method sdd2.feature-oracle sdd2.architect sdd2.delegation"
 ---
@@ -17,9 +17,9 @@ user.
 | Command | Use it when | Instructions |
 | --- | --- | --- |
 | `create <intent>` | the Council wants a feature the project does not have | [create.md](references/create.md) |
+| `update <feature> [change]` | the Council edited a feature's statements or its code, or states a change to it | [update.md](references/update.md) |
 
-Only `create` exists in this version. For any other verb, such as `update`, `deprecate`, or `delete`, say that it is
-not available yet, change nothing, and stop.
+For any other verb, say that it is not available, change nothing, and stop.
 
 ## Statements
 
@@ -130,7 +130,8 @@ The workflow never judges whether a criterion is met: the test runner does, and 
 
 Before reporting done, check each of these against the result. Report any that fails.
 
-- **C1.** A request for a verb other than `create` changed no file, and the reply says the verb is not available.
+- **C1.** A request for a verb the Commands table does not list changed no file, and the reply says the verb is not
+  available.
 - **C2.** Every statement in a spec the run wrote has an ID, except the purpose, and exactly one of the five states.
 
 Each command's own criteria are at the end of its file: [create](references/create.md#done-when).

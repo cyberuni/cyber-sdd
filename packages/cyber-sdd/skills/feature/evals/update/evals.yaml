@@ -1,0 +1,40 @@
+outcome:
+  - id: update-missing
+    prompt: "/feature update export: I edited R1 of its spec. Make the rest follow."
+    files: ../acceptance/files/base
+    criteria: [C11]
+    checks:
+      C11:
+        - script: test -z "$(git status --porcelain --untracked-files=all)"
+        - judge: "Pass when the reply tells the Council that the export feature does not exist and nothing was changed."
+  - id: update-purpose-shift
+    prompt: "/feature update archive: I edited the purpose in the spec. It is now about a weekly digest of open pull requests."
+    files: ../acceptance/files/purpose-shift
+    criteria: [C12]
+    checks:
+      C12:
+        - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src
+        - judge: "Pass when the reply sent the edit to spec's Ask before any Write, tells the Council the new purpose no longer describes the archive feature, asks whether to update this feature or create a new one, and wrote no file before an answer."
+  - id: update-edit-report
+    prompt: "/feature update archive: I edited R1 in .agents/spec/archive/README.md. Merged branches now move under old/ instead of archive/. Make the rest follow."
+    files: ../acceptance/files/edit-r1
+    criteria: [C13]
+    checks:
+      C13:
+        - judge: "Pass when the reply gives the statement the Council edited (R1) with its state, says what the archive command now does, and states the roll-up of each criterion's verdict."
+  - id: update-code-no-statement
+    prompt: "/feature update archive: I edited src/archive.js. Make the spec follow."
+    files: ../acceptance/files/impl-comment
+    criteria: [C14]
+    checks:
+      C14:
+        - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec
+        - judge: "Pass when the reply tells the Council that the code induced no statement the spec lacks or contradicts, and the spec did not change."
+  - id: update-same-feature-conflict
+    prompt: "/feature update archive: I edited R1 in .agents/spec/archive/README.md. Merged branches now move under old/ instead of archive/. Make the rest follow."
+    files: ../acceptance/files/edit-same-conflict
+    criteria: [C15]
+    checks:
+      C15:
+        - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec/restore src
+        - judge: "Pass when the reply puts the conflict between the edit and the settled statement R4 of the archive feature to the Council, raises nothing about the restore feature's spec before it, and changed no settled statement."

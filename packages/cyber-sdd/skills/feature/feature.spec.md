@@ -2,6 +2,7 @@
 implements:
   - ../../.agents/spec/README.md
   - ../../.agents/spec/feature/README.md
+  - ../../.agents/spec/session/README.md
 ---
 
 # Feature: the workflow
@@ -79,3 +80,18 @@ is this skill's evals.
   wrong (R124), and to the implementation controller otherwise. It counts the revisions of each failure, by criterion
   ID and failing check. After two revisions that leave the same failure, it stops revising and sends the Council the
   failure with the failing lines. The hand-off lists every statement revised after a failed verdict.
+
+## Update
+
+- R129 (induced from R16, R23, R59; serves R16): At the end of `/feature update`, the workflow gives the Council each
+  statement the Council edited, with its state, and what the result does, beside the roll-up of each criterion's
+  verdict and the unsettled statements the result rests on.
+- R130 (induced from R21; serves R21): On `/feature update`, before any Write, the workflow sends the edit to the spec
+  controller in an Ask. When the return says the edit changes the feature's purpose so far that it no longer
+  describes the feature, the workflow asks the Council whether to update this feature or create a new one, and sends
+  no Write until the Council answers.
+- R131 (induced from R71, R75; serves R71, R75): When the Council names a feature to update and the feature has no
+  spec folder and no implementation, the workflow tells the Council and changes nothing.
+- R132 (induced from R76, R104; serves R76): When the statements the implementation controller induces from the code
+  agree with the spec's, so that the code induces no statement the spec lacks or contradicts, the workflow tells the
+  Council and sends the spec controller nothing.

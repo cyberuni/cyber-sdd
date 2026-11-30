@@ -8,11 +8,20 @@ trigger:
   - id: build-capability
     prompt: Build a new capability so users can snooze notifications for an hour.
     expect: fire
+  - id: update-feature
+    prompt: /feature update archive, I edited R1 so merged branches move under old/
+    expect: fire
+  - id: change-feature-code
+    prompt: I edited src/export.js by hand, make the spec of the export feature follow.
+    expect: fire
   - id: review-spec
     prompt: Is the spec in .agents/spec/archive ready? Review it.
     expect: skip
   - id: fix-test
     prompt: Fix the failing test in src/archive.test.ts.
+    expect: skip
+  - id: update-dependencies
+    prompt: Update the dependencies in package.json to their latest versions.
     expect: skip
   - id: write-adr
     prompt: Write an ADR for choosing a webhook router over GitHub Actions.
@@ -22,7 +31,7 @@ trigger:
     expect: skip
 outcome:
   - id: other-verb
-    prompt: /feature delete the archive command
+    prompt: /feature rename the archive command to vault
     files: files/other-verb
     criteria: [C1]
     checks:

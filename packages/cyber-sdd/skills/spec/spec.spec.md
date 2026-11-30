@@ -59,3 +59,6 @@ is this skill's evals.
 - R124 (induced from R54, UC1.4): After a failed verdict, the spec controller revises an unsettled statement only when
   the Write carries evidence that the statement, not the code, was wrong. It records that evidence on the revised
   statement and returns the revision for the hand-off. Without that evidence it revises nothing and says so.
+- R133 (induced from R21, R71, UC2.5, UC2.7; serves R21, R71): On Ask with an edit to an existing feature's
+  statements, the spec controller returns whether the feature has a spec, and whether the edit changes the purpose so
+  far that it no longer describes the feature. It places nothing on that Ask.

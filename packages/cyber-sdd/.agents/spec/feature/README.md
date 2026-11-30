@@ -204,11 +204,12 @@ K1 to K11 are in the parent, [SDD](../README.md), and hold for every child.
 ### UC8 — The Oracle and the Architect check a change (A2, A3)
 
 - Trigger (assumed, G9, G10): a change reaches the design spec or the functional spec.
-- Entry points (assumed): none of its own; it runs inside `/feature` at each rung a change touches.
+- Entry points (assumed): none of its own; the Oracle runs inside `/feature` across every feature the change touched,
+  and the Architect at each rung it touches (R105).
 - Inputs (assumed): the change's statements and implementation; what the product is for; the architecture; the
   change's base (R13).
-- Success (assumed, G9, G10): the change is checked against what the product is for (A2) and against the
-  architecture (A3), and is charged only with the failures it caused (R13).
+- Success (assumed, G9, G10): every feature the change touched is checked against what the product is for (A2), and
+  each rung against the architecture (A3), and is charged only with the failures it caused (R13).
 - Extensions:
   - UC8.1 (assumed, G9): the change conflicts with what the product is for. The conflict goes to the Council.
   - UC8.2 (assumed, G10): a failure against the purpose or the architecture was already there before the change. It
@@ -350,9 +351,11 @@ IDs are shared with the parent, [SDD](../README.md), whose criteria every use ca
 
 ### UC8
 
-- R100 (induced from UC8, G9): when a change reaches a rung (R105), it is checked against what the product is for, and a conflict with
-  it goes to the Council.
-- R101 (induced from UC8, G10): when a change reaches a rung (R105), it is checked against the architecture.
+- R100 (induced from UC8, G9; revised by an agent from the Council's decision P27, 2026-11-30): when a change touches
+  features, the Oracle reviews every feature it touched, across sets (R105), against what the product is for, and a
+  conflict with a settled statement goes to the Council. The Oracle writes no verdict (R116).
+- R101 (induced from UC8, G10; revised by an agent from the Council's decision P27, 2026-11-30): when a change reaches
+  a rung (R105), the Architect checks the structure within that rung's set against the architecture.
 - R102 (induced from UC8.2, G9, G10, R13): a failure against the purpose or the architecture that was already there
   before the change is reported apart and does not block the gate.
 
@@ -383,7 +386,7 @@ parent, [SDD](../README.md).
 - Q68: Is "next step" (K12) the right name and meaning for where saved work resumes? It is assumed.
 - Q69: Is telling the Council and changing nothing right when the named feature does not exist (UC2.7, UC3.6, UC4.4,
   UC5.5, R71, R72, R74, R75)? It is assumed.
-- Q70: Is the Oracle's and the Architect's check at each rung (UC8, R100 to R102) the right shape? It is assumed.
+- Q70: Is the Oracle's check at the workflow and the Architect's at each rung (UC8, R100 to R102) the right shape? It is assumed.
 - Q76: Only `/feature create` is built (UC1, its criteria R6 to R12, and the criteria for every use case as far as they apply to it). Not
   built yet: update by statement edit or by implementation edit (UC2, UC3), deprecate (UC4), delete (UC5), save (UC6),
   and resume (UC7), and so the criteria derived from them (R14 to R52, R71 to R77). UC8 and R100 to R102 run inside

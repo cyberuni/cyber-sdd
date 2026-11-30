@@ -3,7 +3,7 @@ name: config-sdd
 description: "Shows or changes how the SDD plugin behaves in this repository or for you alone. Configure SDD, add the Oracle's or the Architect's own instructions, change how explore builds or which model does the writing, or show the current SDD settings, as in \"/config-sdd add our layering rules for the Architect\" or \"/config-sdd show\"."
 argument-hint: "[show | <setting> <change>]"
 metadata:
-  references: "sdd2.oracle sdd2.architect sdd2.explore-method sdd2.delegation research.method"
+  references: "sdd2.feature-oracle sdd2.architect sdd2.explore-method sdd2.delegation research.method"
 ---
 
 # Config SDD
@@ -15,8 +15,8 @@ it. A setting applies to every skill that loads it, not to one skill.
 
 | Setting | What it changes | Loaded by |
 | --- | --- | --- |
-| `sdd2.oracle` | what a change is checked against for the product's purpose | the workflow skills, writing and gates |
-| `sdd2.architect` | what a change is checked against for the architecture | the workflow skills, writing and gates |
+| `sdd2.feature-oracle` | what the workflow reviews every touched feature against for the product's purpose | the workflow (`feature`) |
+| `sdd2.architect` | what each rung a change touches is checked against for the architecture | the workflow skills, writing and gates |
 | `sdd2.delegation` | which steps run on a subagent, and on which model | the workflow skills |
 | `sdd2.explore-method` | when and how explore builds while it writes the spec | the workflow skills, explore |
 | `research.method` | how a spec's idea, feasibility, and prior art are researched | `spec`: write |

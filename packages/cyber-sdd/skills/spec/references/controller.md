@@ -1,7 +1,7 @@
 # The spec set's controller
 
 When the workflow calls it, `spec` holds a feature's design spec consistent: it places statements, reconciles them, and
-rolls up each design criterion from the verdicts below it. It judges no criterion: only the test runner does. It is the only writer of statements. Writing the spec's text follows the Write mode of
+rolls up each design criterion over the mapping from the verdicts below it, beside its acceptance check. It judges no criterion: only the test runner does. It is the only writer of statements. Writing the spec's text follows the Write mode of
 `SKILL.md`; this file adds what the controller does around it.
 
 A call carries intent and references to criteria (IDs and the spec file), never the criteria's text. Within one
@@ -61,10 +61,10 @@ Receives a change that landed in the spec set, or statements induced from code.
    then induced, then tentative; between two of the same rank, the one written most recently. Change a tentative one
    only with evidence. Return any conflict that holds a settled statement, naming only the smallest set of statements
    that conflict, so the workflow takes it to the Council.
-4. Keep the rung consistent, and keep its use cases and criteria serving its intent. Have a fresh subagent that did
-   not write the spec review both, with the Oracle's and the Architect's instructions when you have them. The reviewer
-   is read-only: it only reports what is wrong in the rung the change touches, within the change's scope; a wider
-   improvement is proposed apart from the change. You are the only writer (R87), so you apply the fixes. This review is
+4. Keep the rung consistent. Have a fresh subagent that did not write the spec review its consistency and its
+   structure, with the Architect's instructions when you have them. The Oracle's review of every touched feature
+   is the workflow's, not yours. The reviewer is read-only: it only reports what is wrong in the rung the change
+   touches, within the change's scope; a wider improvement is proposed apart from the change. You are the only writer (R87), so you apply the fixes. This review is
    part of Reconcile, not the gate (K9).
 5. Return what you kept, changed, and added, with references to each criterion you added or changed. Send nothing down
    yourself: the workflow sends the references to `implement`.
@@ -75,13 +75,25 @@ tentative first.
 
 ## Roll-up
 
-Receives the verdicts the workflow carries up from `implement`: one per functional criterion. Only the test runner
-decides a criterion, so this call judges nothing.
+Receives the verdicts the workflow carries up from `implement`: one per functional criterion, and one per design
+criterion's acceptance check. Only the test runner decides a criterion, so this call judges nothing.
 
-- A design criterion holds when the functional criteria that cite it hold. If any of them is `strained`, it is
-  `strained`; if none
-  cites it, it is `unevaluated` and is listed as untraced in the hand-off. A design criterion whose only failing
-  functional criteria are `known-failing` is itself `known-failing`, not `strained` (R13).
+The mapping is `mapping.md` in the design spec folder, kept by the workflow, not by you: one row per design criterion,
+naming the functional specs and criterion IDs mapped to it. Roll up over it, not over the functional criteria's own
+citations. A design criterion's acceptance check is a test or an eval written from the criterion itself, which
+exercises the feature's observable outcome black-box.
+
+For each touched design criterion:
+
+- Its **roll-up** holds when every functional criterion mapped to it holds. If any of them is `strained`, the roll-up
+  is `strained`. A criterion whose only failing mapped criteria are `known-failing` rolls up as `known-failing`, not
+  `strained` (R13).
+- It passes when its acceptance check holds and its roll-up holds, `known-failing` counting as for any verdict.
+- When the two disagree, it does not pass, and you return the disagreement to the workflow as a finding for the
+  Oracle: acceptance holds but a mapped functional criterion is `strained` (the mapping points at the wrong thing, or
+  that functional criterion asks more than the design needs); roll-up holds but acceptance is `strained` (the mapping
+  misses a piece).
+- With no acceptance check, or no row in the mapping, it is `unevaluated` and is listed as untraced in the hand-off.
 - Only `holds` and `known-failing` pass the gate. `unevaluated`, `strained`, and `declined` do not.
 - Record each criterion's verdict in the design spec's verdict record, and report whether the spec's criteria hold.
 
@@ -91,7 +103,7 @@ Each rung keeps its own verdict record beside its spec. This one is `verdicts.md
 (`holds`, `known-failing`, `strained`, `unevaluated`, or `declined`), what it judged, and the date. `strained` is an
 unmet criterion, of the kind C22 of the criteria governance (`.agents/spec/governances/criteria-governance.md`) gives;
 `declined` comes only from the Council (C24), never from the test runner. A functional row judged the functional spec file's `git hash-object`, the commit
-(HEAD) it ran against, and the change's `git patch-id --stable`. A design row judged the spec file's `git hash-object`
-and the functional rows it rolled up. A row whose record no longer matches the work reads as `unevaluated`. A
+(HEAD) it ran against, and the change's `git patch-id --stable`. A design row judged the spec file's `git hash-object`,
+the mapping rows and the functional rows it rolled up, and the acceptance check's verdict. A row whose record no longer matches the work reads as `unevaluated`. A
 `holds` that rests on unsettled statements names them. A criterion already failing at the change's base is marked
 `known-failing` with its reason.

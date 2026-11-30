@@ -48,8 +48,10 @@ is this skill's evals.
   reason, so the next change does not find it again.
 - R108 (directed; serves R65): On Reconcile, the implementation controller keeps its rung consistent: the code's
   interfaces stay consistent with the rest of the code, and the code that uses a changed interface is updated to it.
-- R110 (induced from R105, R97; serves R100, R101; revised by an agent, cold review 2026-11-30, F21): The implementation controller has its rung reviewed for consistency, and for its
-  use cases and criteria serving its intent, by a fresh subagent given the Oracle's and the Architect's
-  instructions, as part of reconciling it.
+- R110 (induced from R105, R97; the traces to R100 and R101 moved to the mapping, P28, 2026-11-30; revised by an agent,
+  cold review 2026-11-30, F21; revised by an agent from the Council's decision P27, 2026-11-30: the Oracle sits at the
+  workflow): The implementation controller has its rung kept consistent, and its structure checked against the
+  architecture, by a fresh subagent given the Architect's instructions, as part of reconciling it. The Oracle's
+  review of every touched feature is the workflow's (R105).
 - R111 (induced from R99, R82): Each verdict an eval's model decides records the judge model, so a judge that wrote
   the work can be found.

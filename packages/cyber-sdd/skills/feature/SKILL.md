@@ -3,7 +3,7 @@ name: feature
 description: "Creates a new feature from the Council's intent and delivers its spec and implementation together. Create, add, or build a feature, capability, or command, as in \"/feature create an archive command\" or \"add a feature that exports reports\", even when no spec is mentioned. Asks the Council only what an agent may not decide, and hands back the purpose, goals, and result to judge."
 argument-hint: "create <what the feature is for>"
 metadata:
-  references: "sdd2.explore-method sdd2.oracle sdd2.architect sdd2.delegation"
+  references: "sdd2.explore-method sdd2.feature-oracle sdd2.architect sdd2.delegation"
 ---
 
 # Feature
@@ -35,9 +35,19 @@ each state means, and who may change it; this workflow writes no statement itsel
   from the verdicts below it.
 - `implement` controls the implementation set: it writes code, induces statements from changed code, keeps the code's
   interfaces consistent, and runs the tests and evals that decide each functional criterion.
+- The Oracle sits at the workflow, not on a rung: it reviews every feature the change touched, across sets, and never
+  writes a verdict. The Architect stays per rung: it checks the structure within one set.
 
-Only the test runner decides whether a criterion is met. A functional criterion holds when its tests or evals pass; a
-design criterion holds when the functional criteria derived from it hold; a criterion with nothing beneath it is
+The workflow keeps the mapping from each design criterion to the functional criteria that deliver it, in the design
+spec folder's `mapping.md`. The two kinds of criteria relate n-to-n, because code follows the architecture, so the
+mapping belongs to neither spec. One row per design criterion: the functional specs and criterion IDs mapped to it.
+A row you propose is `assumed`; a design criterion with no row is untraced.
+
+Only the test runner decides whether a criterion is met. A functional criterion holds when its tests or evals pass. A
+design criterion has an acceptance check: a test or eval written from the criterion itself that exercises the
+feature's observable outcome black-box, independent of how the code is organized. It passes its gate when its
+acceptance check holds and its roll-up over the mapping holds; when they disagree it does not pass, and the
+disagreement goes to the Oracle as a finding. A criterion with no acceptance check, or no row in the mapping, is
 `unevaluated`. The workflow routes: controllers never send to each other.
 
 The workflow talks to a controller through three calls. Within this session, a call is loading the controller's skill
@@ -59,42 +69,50 @@ default in `references/` instead:
 
 - `sdd2.explore-method`: how Explore writes the spec and the implementation
   ([default](references/sdd2.explore-method.default.md)).
-- `sdd2.oracle`: the Oracle's instructions, on what the product is for ([default](references/sdd2.oracle.default.md)).
+- `sdd2.feature-oracle`: the Oracle's instructions, on what the product is for, for the review of every touched
+  feature ([default](references/sdd2.feature-oracle.default.md)).
 - `sdd2.architect`: the Architect's instructions, on the architecture
   ([default](references/sdd2.architect.default.md)).
 - `sdd2.delegation`: which steps run on a subagent, and on which model
   ([default](references/sdd2.delegation.default.md)).
 
 Delegate as `sdd2.delegation` says. This session keeps the Council: it asks the questions and records the Council's
-answers. Give each subagent the Oracle's and the Architect's instructions and the references it needs. A subagent
+answers. Give each subagent the Architect's instructions and the references it needs; the Oracle's instructions are for the
+review in step 6. A subagent
 returns a conflict with a settled statement instead of resolving it.
 
 1. **Explore.** Lift the Council's words: split them into parts, read how firm each part is, and note where the words
    are (a commit, an issue, or this session). Send the parts to `spec` through Ask and Write; `spec` places them and
-   writes the statements. Follow the explore method for the rest, applying the Oracle's and the Architect's
-   instructions. Then call `implement`'s Write with the intent and references to the criteria, so it writes the code.
+   writes the statements. Follow the explore method for the rest, applying the Architect's instructions. Then call `implement`'s Write with the intent and references to the criteria, so it writes the code.
 2. **Reconcile both rungs.** Call Reconcile on each set as its change lands: on `spec` for changes to statements, and
    on `implement` for changes to code. Each controller keeps its rung consistent, and keeps its use cases and criteria
-   serving its intent. For the spec, `spec` has a fresh subagent that did not write it review this, with the Oracle's
-   and the Architect's instructions; the review is part of Reconcile, not the gate (K9). The Oracle and the Architect check
-   each rung the change touches and reconcile what is wrong within the change's scope; propose a wider improvement
-   apart from the change. Route what comes back:
+   serving its intent. For the spec, `spec` has a fresh subagent that did not write it review this, with the
+   Architect's instructions; the review is part of Reconcile, not the gate (K9). The Architect checks the structure
+   within each rung the change touches and reconciles what is wrong within the change's scope; propose a wider
+   improvement apart from the change. Route what comes back:
    - A conflict with a settled statement, a purpose or goal induced from code, and each question go to the Council.
      Send the Council's answer back to `spec` as an approved statement through Write. Resolve no conflict yourself.
    - Statements `implement` induced go to `spec` for placement.
    - A change runs both ways in parallel, down from intent and up from the implementation, until the two agree. A
      change hands off to the other half unless it is conservative (K11).
-3. **Route the criteria down.** Send the references to the criteria `spec` returned as added or changed to
-   `implement`'s Write. Follow a change of criteria through yourself, down to the test runner; notify no other
-   workflow.
+3. **Route the criteria down.** Update `mapping.md` for each criterion added or changed, then route by it: send the
+   references to the criteria `spec` returned as added or changed to `implement`'s Write, and a design change reaches
+   the functional specs mapped to it, as a functional change reaches the design criteria mapped to it. Send each
+   design criterion's reference to `implement`'s Write for its acceptance check. Follow a change of criteria through
+   yourself, down to the test runner; notify no other workflow.
 4. **Run `implement`.** Call its gate: it runs the project's tests and evals over its functional criteria and returns
    each criterion's verdict. A failure already there at the change's base is reported apart and does not block. On a
    failure, fix what the leash allows through the controllers, reconcile the fix, and run again; take the rest to the
    Council.
-5. **Carry the verdicts up.** Send each verdict to `spec`, which rolls up each design criterion from the functional
-   criteria that cite it and records the result in the design spec folder's `verdicts.md`. Judge no criterion yourself.
-6. **Hand off.** Commit the work as the repository's conventions say. Report to the Council: the purpose, the goals,
-   what the result does, the roll-up of each criterion's verdict (with the design criteria no functional criterion cites, listed as untraced), each criterion placed from the Council's words with
+5. **Carry the verdicts up.** Send each verdict, and each acceptance check's, to `spec`, which rolls up each design
+   criterion over the mapping, reads its acceptance check, and records the result in the design spec folder's
+   `verdicts.md`. Judge no criterion yourself.
+6. **Review across features.** Have the Oracle review every feature the change touched, across sets, with the
+   `sdd2.feature-oracle` instructions: a fresh subagent that did not write the work, or this session. The Oracle writes
+   no verdict. Route each finding back as reconcile work through step 2, or to the Council when a settled statement is
+   involved.
+7. **Hand off.** Commit the work as the repository's conventions say. Report to the Council: the purpose, the goals,
+   what the result does, the roll-up of each criterion's verdict (with the design criteria that have no mapping row or no acceptance check, listed as untraced), the Oracle's findings, each criterion placed from the Council's words with
    its verdict, every statement overridden, the unsettled statements the result rests on (tentative first), the
    features recorded as issues (see Fan-out), and the questions only it can answer.
    The report includes the verdicts, for the Council to use as it sees fit. Do not push unless the Council asked.

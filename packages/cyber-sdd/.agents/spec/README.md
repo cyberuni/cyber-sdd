@@ -64,8 +64,9 @@ Moved from [feature](feature/README.md) unchanged, with their states and IDs, be
   conservative when every criterion keeps its ID and its verdict.
 - K13 (assumed; added by an agent, cold review 2026-11-30, F29) Rung: a level of the work. The rungs are the design
   spec, the functional spec, and the code. Each rung above the code has one gate (R112), the check that the rung below
-  meets its criteria. Roll-up: deriving a design criterion's verdict from the verdicts of the functional criteria that
-  cite it, which the spec controller does.
+  meets its criteria. Roll-up: deriving a design criterion's verdict over the mapping (R113), from the verdicts of the functional
+  criteria mapped to it, which the spec controller does; revised by an agent from the Council's decision P28,
+  2026-11-30.
 
 ## Goals
 
@@ -130,8 +131,9 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   2026-11-30, F25): Only the test runner decides whether a criterion is met, by running a test or an eval. A judge
   model's verdict on an eval counts as the runner's verdict when the judge did not write the work and the verdict is
   recorded (R99, R111), and R68's reproducing-run requirement applies. A functional criterion holds when its tests or
-  evals pass; a design criterion holds when the functional criteria derived from it hold; a criterion with nothing
-  beneath it is unevaluated. Each controller keeps its rung consistent, within itself and against the rest, and keeps
+  evals pass; a design criterion passes its gate as R112 says, from its acceptance check and its roll-up over the
+  mapping, revised by an agent from the Council's decision P28, 2026-11-30; a criterion with nothing beneath it is
+  unevaluated. Each controller keeps its rung consistent, within itself and against the rest, and keeps
   the rung's use cases and criteria serving its intent, as part of reconciling it; that is reconcile work, not the gate
   (K9).
 - R67 (approved): A conflict that goes to the Council names only the smallest set of statements that conflict.
@@ -140,14 +142,38 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   state); then it counts only when a rerun reproduces it.
 - R69 (directed; revised by the Council, F18, 2026-11-30): Each verdict a gate uses is decided by a test runner, or by
   a judge model that did not write the work.
-- R112 (directed, F18; serves K9): The gates by rung: the gate of the functional spec is decided by the test
-  runner's verdicts over the code; the gate of the design spec is decided by those verdicts rolled up by trace, which
-  the spec controller does.
+- R112 (directed, F18; revised by the Council, P28, 2026-11-30; serves K9): The gates by rung: the gate of the
+  functional spec is decided by the test runner's verdicts over the code. A touched design criterion passes the gate of
+  the design spec when its acceptance check (R114) holds and its roll-up over the mapping (R113) holds, known-failing
+  counting as it does for any verdict. When the two disagree, the criterion does not pass, and the disagreement goes
+  to the Oracle as a finding (R115). A design criterion with no acceptance check, or no row in the mapping, is
+  unevaluated and is listed as untraced.
+- R113 (directed, P28; serves R112): Design criteria and functional criteria relate n-to-n, because code organization
+  follows the architecture (layers, redux, a single component), so no functional spec owns a design criterion. The
+  link is a mapping that belongs to neither spec; the workflow (`feature`) keeps it, in the design spec folder's
+  `mapping.md`: one row per design criterion, naming the functional specs and the criterion IDs mapped to it. The
+  roll-up reads the mapping, not the functional criteria's citations.
+- R114 (directed, P28; serves R112): Each design criterion has an acceptance check: a test or an eval written from the
+  design criterion itself, which exercises the feature's observable outcome black-box, independent of how the code is
+  organized.
+- R115 (directed, P28; serves R112, R105): When a design criterion's acceptance check and its roll-up disagree, the
+  Oracle reads the disagreement as a finding. Acceptance holds but a mapped functional criterion is strained: the
+  mapping points at the wrong thing, or that functional criterion asks more than the design needs. The roll-up holds
+  but acceptance is strained: the mapping misses a piece (a coverage gap).
+- R116 (directed, P27; serves R105): The Oracle never writes a verdict. Its findings go back through the workflow as
+  reconcile work, or to the Council when a settled statement is involved (R53).
+- R117 (directed, P29; serves R105): The Oracle's instructions are the reference `sdd2.feature-oracle`, which the
+  workflow loads and a repository or user may add to.
+- R118 (assumed; serves R113): The rows of `mapping.md` carry their own state. A row proposed by an agent is assumed
+  until the Council or a later induction settles it, and a design criterion with no row is untraced, not unmapped by
+  intent.
 - R70 (directed): A part of the workflow gives the same outcome whether it runs inside the workflow or on its own
   skill.
-- R105 (approved, Q74): The Oracle and the Architect check each rung a change touches, against what the product is for
-  and against the architecture, and reconcile what is wrong. They keep to the change's scope: it is charged only with
-  what it caused (R13), and a wider improvement they see is proposed apart from the change.
+- R105 (approved, Q74; revised by the Council, P27, 2026-11-30): The Oracle sits at the workflow level and reviews
+  every feature the change touched, across the spec set and the implementation set, against what the product is for;
+  the Architect stays per rung, and checks the structure within one set against the architecture. Both reconcile what
+  is wrong. They keep to the change's scope: it is charged only with what it caused (R13), and a wider improvement they
+  see is proposed apart from the change. The Oracle never writes a verdict (R116).
 
 How changes are managed, the procedure behind these outcomes, is in the functional specs beside the skills, in
 cyber-truss's terms: `skills/feature/feature.spec.md` for the workflow, and `skills/spec/spec.spec.md` and

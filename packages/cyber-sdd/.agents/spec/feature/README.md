@@ -83,6 +83,7 @@ Ordered by a feature's lifecycle, then by review.
 - K11 (approved) Conservative change: a change that alters the verdict of no settled statement. An edit to the
   implementation is conservative when a fresh induction agrees with every settled statement; an edit to the spec is
   conservative when every criterion keeps its ID and its verdict.
+- K12 (assumed) Next step: the first action of the remaining work recorded when the work was saved.
 
 ## Actors
 
@@ -117,6 +118,8 @@ Ordered by a feature's lifecycle, then by review.
     to the implementation alone.
   - UC1.6 (approved): a criterion was already failing before the change, and the change did not cause it. It is
     reported, and it does not block the gate.
+  - UC1.7 (assumed): a gate cannot pass after repeated revision. After two failed revisions of the same failure, the
+    failure goes to the Council with the failing lines.
 
 ### UC2 — Update a feature by editing a statement (A1)
 
@@ -139,6 +142,7 @@ Ordered by a feature's lifecycle, then by review.
   - UC2.5 (assumed): the edit changes the purpose so far that it no longer describes this feature. The Council is
     asked whether to update this feature or create a new one (UC1).
   - UC2.6 (induced from UC1.4): a gate fails. As in UC1.4.
+  - UC2.7 (assumed): the named feature does not exist. The Council is told, and nothing changes.
 
 ### UC3 — Update a feature by editing its implementation (A1)
 
@@ -160,6 +164,10 @@ Ordered by a feature's lifecycle, then by review.
     and the agent records that it did.
   - UC3.5 (directed): the Council also edited statements in the same change. Both run as in UC2 and UC3 in
     parallel, and meet in one reconciled state.
+  - UC3.6 (assumed): the named feature does not exist. The Council is told, and nothing changes.
+  - UC3.7 (assumed): the edit induces no statement. The Council is told, and the spec does not change.
+  - UC3.8 (assumed): the feature has no stored induction yet. The first induction becomes the stored one, and its
+    purpose and goals go to the Council as in UC3.2.
 
 ### UC4 — Deprecate a feature (A1)
 
@@ -174,6 +182,7 @@ Ordered by a feature's lifecycle, then by review.
   - UC4.2 (assumed): other features depend on it. The Council is shown which, and the deprecation goes ahead.
   - UC4.3 (assumed): the feature is already deprecated. The Council is told, and nothing changes unless it names a
     different replacement.
+  - UC4.4 (assumed): the named feature does not exist. The Council is told, and nothing changes.
 
 ### UC5 — Delete a feature (A1)
 
@@ -190,6 +199,7 @@ Ordered by a feature's lifecycle, then by review.
   - UC5.3 (approved): the feature was not deprecated first. The Council is warned, and the deletion goes ahead.
   - UC5.4 (assumed): part of its implementation is shared with another feature. Only the part no other feature
     uses is removed.
+  - UC5.5 (assumed): the named feature does not exist. The Council is told, and nothing changes.
 
 ### UC6 — Save the work on a feature (A1)
 
@@ -231,8 +241,8 @@ IDs continue from the parent's R1 to R5, which every use case also meets ([SDD](
 
 - R6 (induced from UC1, G1): when the Council asks for a new feature and states its intent in prose, the result is a
   complete change (K9) that holds the new feature's spec and its implementation.
-- R7 (induced from UC1, G6): the result of creating a feature names each unsettled statement the feature rests on,
-  beside its purpose and its goals.
+- R7 (induced from UC1, G6): the result of creating a feature names each unsettled statement the feature rests on
+  (each one that its criteria or implementation was derived from), beside its purpose and its goals.
 - R8 (induced from UC1.1): when the intent for a new feature overlaps an existing feature, the Council is asked
   whether to update that feature or create a new one.
 - R9 (induced from UC1.2, G7): when the intent for a new feature conflicts with a settled statement of another
@@ -243,12 +253,8 @@ IDs continue from the parent's R1 to R5, which every use case also meets ([SDD](
   its need, its words are placed as the parent's R1 says and run as an update of that feature.
 - R12 (induced from UC1.5): when every criterion of a created feature passed and the result still missed the
   Council's need, the repair goes to the feature's intent or its criteria, not to the implementation alone.
-- R13 (approved): A change is charged only with the failures it caused: a criterion that was already failing is
-  reported apart from the change's own failures and does not block its gate (UC1.6). A failure was already there when
-  it also fails at the change's base: a deterministic test is run there, and an eval-checked criterion reuses the
-  verdict recorded there (K9). Where no base verdict exists, it was already there when the change touched none of its
-  inputs. Each failure found this way is marked known-failing with its reason, so the next change does not find it
-  again.
+- R78 (assumed): when a gate still fails after two failed revisions of the same failure, the failure goes to the
+  Council with the failing lines.
 
 ### UC2
 
@@ -269,6 +275,8 @@ IDs continue from the parent's R1 to R5, which every use case also meets ([SDD](
   spec changes and passes its gate, and the implementation does not change.
 - R21 (induced from UC2.5): when an edit changes a feature's purpose so far that it no longer describes that feature,
   the Council is asked whether to update this feature or create a new one.
+- R71 (assumed): when the Council names a feature to update by statement edit and the feature does not exist, the
+  Council is told and nothing changes.
 
 ### UC3
 
@@ -289,6 +297,11 @@ IDs continue from the parent's R1 to R5, which every use case also meets ([SDD](
 - R28 (induced from UC3.5): when the Council edited statements and the implementation in the same change, the result
   is one reconciled state in which the spec and the implementation agree and each statement the Council edited is
   approved.
+- R75 (assumed): when the Council names a feature whose implementation it edited and the feature does not exist, the
+  Council is told and nothing changes.
+- R76 (assumed): when an implementation edit induces no statement, the Council is told and the spec does not change.
+- R77 (assumed): when a feature has no stored induction yet, the first induction of an implementation edit becomes
+  the stored one, and its purpose and goals go to the Council as in R25.
 
 ### UC4
 
@@ -297,13 +310,17 @@ IDs continue from the parent's R1 to R5, which every use case also meets ([SDD](
 - R30 (induced from UC4, G4): after a feature is deprecated, the feature still works: its criteria keep the verdicts
   they had before.
 - R31 (induced from UC4, G8): after a feature is deprecated, a later agent reading the feature's spec or its
-  implementation can tell that the feature is going.
+  implementation can tell that the feature is going: the spec is marked deprecated and names its
+  replacement.
 - R32 (induced from UC4.1): when the replacement the Council names for a deprecated feature does not exist, the
   Council is asked whether to create it first or deprecate without it.
 - R33 (induced from UC4.2): when other features depend on a feature being deprecated, the Council is shown which, and
   the deprecation goes ahead.
 - R34 (induced from UC4.3): when the Council asks to deprecate a feature that is already deprecated, the Council is
   told and nothing changes, unless it names a different replacement.
+- R72 (assumed): when the Council names a feature to deprecate and the feature does not exist, the Council is told
+  and nothing changes.
+- R73 (induced from UC4, G4, K9): when the Council deprecates a feature, the result is a complete change (K9).
 
 ### UC5
 
@@ -320,11 +337,13 @@ IDs continue from the parent's R1 to R5, which every use case also meets ([SDD](
   and the deletion goes ahead.
 - R40 (induced from UC5.4): when part of a deleted feature's implementation is shared with another feature, only the
   part no other feature uses is removed.
+- R74 (assumed): when the Council names a feature to delete and the feature does not exist, the Council is told and
+  nothing changes.
 
 ### UC6
 
 - R41 (induced from UC6): after the Council saves its work on a feature, a later session, in another harness or on
-  another machine, can continue the work from its next step without asking the Council again what it settled.
+  another machine, can continue the work from its next step (K12) without asking the Council again what it settled.
 - R42 (induced from UC6): when the Council saves its work on a feature, it is offered an update of the feature's
   tracker item and a commit of the work.
 - R43 (induced from UC6.1): when the work being saved holds uncommitted changes, the Council is offered a commit of
@@ -338,7 +357,7 @@ IDs continue from the parent's R1 to R5, which every use case also meets ([SDD](
 ### UC7
 
 - R47 (induced from UC7): when the Council resumes work on a feature that was saved, the work continues from its next
-  step.
+  step (K12).
 - R48 (induced from UC7, K7): after work is resumed, every statement that was settled when it was saved is still
   settled, and the Council is not asked again a question it answered.
 - R49 (induced from UC7.1, K9): when the repository changed since the work was saved, the statements the changes
@@ -351,6 +370,13 @@ IDs continue from the parent's R1 to R5, which every use case also meets ([SDD](
 
 ### Every use case
 
+- R13 (approved): A change is charged only with the failures it caused: a criterion that was already failing is
+  reported apart from the change's own failures and does not block its gate (UC1.6). A failure was already there when
+  it also fails at the change's base: a deterministic test is run there, and an eval-checked criterion reuses the
+  verdict recorded there (K9). Where no base verdict exists, it was already there when the change touched none of its
+  inputs. Each failure found this way is marked known-failing with its reason, so the next change does not find it
+  again.
+
 - R53 (induced from UC*, G7, K7): a change that conflicts with a settled statement is never resolved by an agent
   alone: the conflict goes to the Council.
 - R54 (induced from UC1.4, UC2.6, G7): when a gate fails, the agent revises unsettled statements or the
@@ -359,8 +385,8 @@ IDs continue from the parent's R1 to R5, which every use case also meets ([SDD](
   statement can tell whether the Council settled it.
 - R56 (induced from UC*, K2, K7): each change an agent makes to an unsettled statement is recorded, and an agent
   overrides a tentative statement only with recorded evidence, and an induced statement only with a newer induction.
-- R57 (induced from UC*, K10, G6): when the Council judges a result, each tentative statement it rests on is listed
-  for the Council to confirm or change.
+- R57 (induced from UC*, K10, G6): when the Council judges a result, each tentative statement it rests on
+  (each one that its criteria or implementation was derived from) is listed for the Council to confirm or change.
 - R58 (induced from UC*, K9): a gate verdict whose record of what it judged no longer matches the work reads as
   unevaluated, not as passed.
 - R59 (approved): The Council's words reach this workflow's statements as the parent's R1 to R5 say, and the result
@@ -408,3 +434,10 @@ IDs continue from the parent's R1 to R5, which every use case also meets ([SDD](
   its own.
 - `repobuddy:checkpoint`: what UC6 and UC7 save and resume the work through (directed); they add the tracker
   update and the commit on top.
+- Research behind this spec: [ADR-0038](../../../../../docs/adr/0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates.md),
+  [ADR-0037](../../../../../docs/adr/0037-sdd-v2-keeps-design-spec-and-functional-spec.md),
+  [design-spec-criteria](../../../../../.research/design-spec-criteria/conclusion.md),
+  [pstack](../../../../../.research/pstack/conclusion.md), and
+  [open-ontologies](../../../../../.research/open-ontologies/conclusion.md).
+- Evidence for the `repobuddy:checkpoint` dependency: it saves and resumes per branch across checkouts, records a
+  resume marker, and was used to resume the work on this very spec.

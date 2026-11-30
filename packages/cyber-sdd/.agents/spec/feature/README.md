@@ -47,7 +47,17 @@ Ordered by a feature's lifecycle, then by review.
 - K1 (directed) Statement: one line of a spec with an ID and a state, such as a goal, a non-goal, a key term, a use
   case, an extension, or a criterion.
 - K2 (approved) State: where a statement came from. Every statement has exactly one: approved, directed, tentative,
-  induced, or assumed.
+  induced, or assumed. Two of them are settled (K7):
+
+  | State | Comes from | Settled | Who may change it |
+  | --- | --- | --- | --- |
+  | approved | the Council wrote, edited, or approved it | yes | the Council |
+  | directed | an agent, from the Council's firm words | yes | the Council |
+  | tentative | an agent, from the Council's hedged words, or a cause or method it named | no | an agent, with evidence |
+  | induced | an agent, from the implementation or another statement | no | an agent, by a newer induction |
+  | assumed | an agent, with nothing behind it | no | an agent, freely |
+
+  An agent records each change it makes to an unsettled statement.
 - K3 (directed) Approved: the Council wrote, edited, or approved the statement.
 - K4 (approved) Directed: an agent wrote the statement from the Council's firm words, such as "must", "should be",
   or a plain statement, about a goal or a done check. A cause or a method in the Council's words is never directed,
@@ -85,25 +95,26 @@ Ordered by a feature's lifecycle, then by review.
 
 ### UC1 — Create a feature (A1)
 
-- Trigger (induced from G1): the Council asks for a new feature and states its intent in prose.
-- Entry points (directed): skill: `/feature create` (primary).
-- Inputs (induced from G1): the Council's intent; the project's existing specs and implementation.
-- Success (induced from G1, G6): the feature is complete: a complete change holds its spec and its implementation,
+- Trigger (approved, G1): the Council asks for a new feature and states its intent in prose.
+- Entry points (approved): skill: `/feature create` (primary).
+- Inputs (approved, G1): the Council's intent; the project's existing specs and implementation.
+- Success (approved, G1, G6): the feature is complete: a complete change holds its spec and its implementation,
   and the Council has the purpose, the goals, and the result to judge. The result names each unsettled statement it
-  rests on. (approved: the last sentence)
+  rests on.
 - Extensions:
-  - UC1.1 (assumed): the intent overlaps an existing feature. The Council is asked whether to update that feature or
+  - UC1.1 (approved): the intent overlaps an existing feature. The Council is asked whether to update that feature or
     create a new one.
-  - UC1.2 (induced from G7): the intent conflicts with a settled statement of another feature. The conflict goes to the
+  - UC1.2 (approved, G7): the intent conflicts with a settled statement of another feature. The conflict goes to the
     Council.
-  - UC1.3 (assumed): the intent is too vague to state a single purpose. The Council is asked to narrow it, or to
+  - UC1.3 (approved): the intent is too vague to state a single purpose. The Council is asked to narrow it, or to
     split it into several features.
-  - UC1.4 (induced from G7): a gate fails. The agent revises unsettled statements or the implementation until it passes; a
+  - UC1.4 (approved, G7): a gate fails. The agent revises unsettled statements or the implementation until it passes; a
     fix that needs a settled statement changed goes to the Council.
-  - UC1.5 (induced from G6): the result misses the Council's need. The Council reads the middle, approves or edits statements
-    there, and the change runs again as an update (G2). When the criteria passed and the result still missed, the
-    defect is in the spec: the repair goes to the intent or the criteria, not to the implementation alone. (approved:
-    the last sentence)
+  - UC1.5 (directed, G6): the result misses the Council's need. Most often the Council restates or clarifies what it
+    wants, and its words are placed as the parent's R1 says and run as an update (G2). Otherwise, or as well, the
+    Council reads the middle to find what went wrong, and approves or edits statements there. When the criteria
+    passed and the result still missed, the defect is in the spec: the repair goes to the intent or the criteria, not
+    to the implementation alone.
   - UC1.6 (approved): a criterion was already failing before the change, and the change did not cause it. It is
     reported, and it does not block the gate.
 

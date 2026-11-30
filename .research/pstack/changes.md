@@ -26,3 +26,14 @@
 - Why: user feedback on F1, A1, and the new civitas location.
 - Conclusion changed materially: yes (H8, and the F1 refinement).
 - Triggered by: the user's review; cyber-agentkit `skills/skill/references/test.md` and `check.md`.
+
+## 2026-11-29 (fourth pass)
+
+- What:
+  - Recorded the Council's choice of O1 for F1.
+  - Narrowed P3: escalation applies to producing work, never to judging or measuring it.
+  - Set H8 accordingly: `test` runs and judges do not escalate on failure. A rerun on a stronger tier is offered as a diagnosis. A skill-writing subagent whose draft fails `check` twice does escalate.
+  - Fixed the civitas decisions link (https://cyber-uni.github.io/decisions/).
+- Why: the user asked whether escalate-after-two-failures applies to cyber-agentkit. Escalating a judge or a measured run after a fail verdict would amount to shopping for a pass, and `test.md` already treats a model change as a confound (`modelChanged`).
+- Conclusion changed materially: yes (the scope of P3, and H8).
+- Triggered by: the user's review; cyber-agentkit `skills/skill/references/test.md`.

@@ -25,6 +25,7 @@ after the build.
 | judge a spec, or decide whether it is ready | [Review](#review) |
 | derive tests from a spec | [Derive tests](#derive-tests) |
 | a criterion whose verdict flipped on an unchanged state | [Write](#write): split its graph path, placement test first |
+| another skill calls `spec` (Ask, Write, or Reconcile), or the request is to place, reconcile, or gate statements | [Controller](#controller) |
 
 A criterion whose verdict flips on an unchanged state is not a function under its judge. In practice this is an
 eval-checked criterion of a skill-instruction use case.
@@ -189,6 +190,13 @@ criterion with the line that still fails it; and the open questions that need th
 reviewer asked only to judge, not to edit (a read-only review of someone else's spec), skips the iteration and reports
 what is wrong and what would fix it.
 
+## Controller
+
+When the workflow (`feature`) calls it, or a request is to place the Council's words, reconcile statements, or judge the
+spec gate, `spec` is the controller of the spec set: the only writer of statements. Load
+[`references/controller.md`](references/controller.md) and follow it. It holds the five states and who may change each,
+the calls Ask, Write, and Reconcile, and the gate with its verdict record. The modes above work as before.
+
 ## Derive tests
 
 Follow [`references/derive-tests.md`](references/derive-tests.md).
@@ -263,3 +271,5 @@ criteria reference are written `spec C1` to `spec C10`.
   ready.
 - **C8.** A Preview changed the spec only through Write, its view showed every actor, use case, criterion with its
   trace, and open question, and each blind spot but an encoding was fixed or put under Open questions.
+- **C9.** On a call from another skill, the reply followed the call's shape (Ask, Write, or Reconcile), wrote each
+  statement with exactly one state and the words that decided it, and changed no settled statement.

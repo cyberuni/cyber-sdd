@@ -1,0 +1,37 @@
+---
+implements:
+  - ../../.agents/spec/README.md
+  - ../../.agents/spec/implement/README.md
+---
+
+# Implement: the implementation set's controller
+
+When the workflow calls it, `implement` is the controller of the implementation set, in cyber-truss's terms. It holds
+a feature's code and tests consistent with the criteria referenced from above: it writes code, reconciles a change
+to the code into statements for the spec, and runs the tests that judge whether the criteria are met. Run on its own,
+it also acts as the workflow for the implementation set. It reconciles in its own way, not the spec controller's.
+(directed, Q64)
+
+Each statement keeps the ID and state it had where it was first written, and names the outcome it serves. Its suite
+is this skill's evals.
+
+## Procedure
+
+- R90 (directed; serves K5, UC3): On Reconcile, the implementation controller induces statements from the code that
+  changed, naming each source as a file and a symbol, and returns them to the workflow for the spec controller. A
+  purpose or goal it induces is marked for the Council's approval before the spec gate.
+- R91 (directed; serves K11, R26): The implementation controller decides whether a code change is conservative: it is
+  when the induced statements agree with every settled statement.
+- R92 (directed; serves R65, R86, R68): The implementation controller's gate runs the project's tests and judges each
+  criterion referenced from above as met or not. A failing eval-checked criterion, or a flaky test, counts only with a
+  reproducing run.
+- R82 (approved, Q59; serves K9, R13, K11): Each spec folder keeps a verdict record, `verdicts.md`, beside the spec.
+  The gates write it. One row per criterion holds its verdict, the gate, what the gate judged (the spec file's
+  `git hash-object`, or the change's `git patch-id --stable` against its base), and the date. A row whose record no
+  longer matches the work reads as unevaluated.
+- R98 (induced from R82, R13, C26 of the criteria governance): A verdict in the record is one of `holds`,
+  `strained`, `unevaluated`, or `declined`. A `holds` that rests on unsettled statements names them. A criterion that
+  was already failing at the change's base is marked `known-failing` with its reason, and does not fail the gate.
+- R99 (induced from R69, R92): The implementation controller has each referenced criterion judged by a fresh
+  subagent that did not write the code, given the test results and the Oracle's and the Architect's instructions,
+  loaded with the `reference` skill when the run has them.

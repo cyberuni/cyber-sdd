@@ -133,8 +133,9 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
 - R70 (directed): A part of the workflow gives the same outcome whether it runs inside the workflow or on its own
   skill.
 
-How changes are managed, the procedure behind these outcomes, is in the functional spec of the `reconcile` skill,
-`skills/reconcile/reconcile.spec.md`.
+How changes are managed, the procedure behind these outcomes, is in the functional specs beside the skills, in
+cyber-truss's terms: `skills/feature/feature.spec.md` for the workflow, and `skills/spec/spec.spec.md` and
+`skills/implement/implement.spec.md` for the controllers of the spec set and the implementation set.
 
 ## Open questions
 

@@ -1,9 +1,13 @@
 # implement
 
-A feature's implementation does what its spec states. It is a placeholder: the skill fixes its name before its design is settled and does nothing yet.
+Controls a feature's implementation set: it writes the code that meets the criteria referenced from above, induces
+statements from code that changed, and runs the tests that judge whether the criteria are met. It is called by
+[feature](../feature/README.md) and also runs on its own. It writes no statement; that is the `spec` skill.
 
 ## Research
 
 - Record: the design spec in
-  [packages/cyber-sdd/.agents/spec/implement](https://github.com/cyberuni/cyber-sdd/tree/main/packages/cyber-sdd/.agents/spec/implement).
-- Prior art: the earlier `induce` placeholder (alias: backfill), which this skill absorbs. It is not built in v1.
+  [packages/cyber-sdd/.agents/spec/implement](https://github.com/cyberuni/cyber-sdd/tree/main/packages/cyber-sdd/.agents/spec/implement)
+  and the functional spec `implement.spec.md` beside this file.
+- Prior art: the earlier `induce` placeholder (alias: backfill), which this skill absorbs, and the removed shared
+  `reconcile` skill, dissolved into the controllers.

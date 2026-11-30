@@ -2,6 +2,9 @@ trigger:
   - id: by-name
     prompt: "/implement"
     expect: fire
+  - id: implement-criterion
+    prompt: Implement the archive command's criteria from its spec.
+    expect: fire
   - id: change-feature
     prompt: Change how the archive feature behaves and update its spec.
     expect: skip

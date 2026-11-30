@@ -23,15 +23,27 @@ not available yet, change nothing, and stop.
 
 ## Statements
 
-Every line of a spec that can be approved or edited is a statement. Write each in point form with its ID and state:
-`- G1 (directed): <text>`. The purpose, the spec's first sentence under its title, has a state and no ID:
-`<sentence> (directed)`. IDs are the `spec` skill's (N non-goal, K key term, A actor, UC and UC1.1 use case and
-extension, R criterion, E graph edge, Q open question), plus G for a goal.
+Every line of a spec that can be approved or edited is a statement, with an ID and one of five states: approved,
+directed, tentative, induced, or assumed. Approved and directed are **settled**. The `spec` skill holds the IDs, what
+each state means, and who may change it; this workflow writes no statement itself.
 
-A statement has exactly one of five states: approved, directed, tentative, induced, or assumed. Approved and
-directed are **settled**. The `reconcile` skill holds what each state means and who may change it, and it places the
-Council's words, so load it by name whenever the Council's words or an edit reach a spec. When its report holds a
-conflict with a settled statement, ask the Council, and record the answer as approved.
+## Roles
+
+`feature` is the workflow. It owns the feature's spec set and implementation set, and it changes neither itself.
+
+- `spec` controls the spec set: it places statements, reconciles them, and judges the spec gate.
+- `implement` controls the implementation set: it writes code, induces statements from changed code, and judges the
+  implementation gate.
+
+The workflow talks to a controller through three calls. Within this session, a call is loading the controller's skill
+by name, or briefing a subagent, with the call's shape. A call carries intent and references to criteria (their IDs
+and the spec file), never the criteria's text.
+
+| Call | The workflow sends | The controller returns |
+| --- | --- | --- |
+| Ask | an intent | what it implies for the controller's set, and whether the set already holds it |
+| Write | the intent and references to the criteria above | what it wrote |
+| Reconcile | a change that landed | what it kept, changed, and added |
 
 ## The loop
 
@@ -48,32 +60,36 @@ default in `references/` instead:
 - `sdd2.delegation`: which steps run on a subagent, and on which model
   ([default](references/sdd2.delegation.default.md)).
 
-Delegate as `sdd2.delegation` says. This session keeps the Council: it asks the questions, records the Council's
-answers, and alone writes approved or directed statements. Give each subagent the settled statements it needs, with
-their states, and the Oracle's and the Architect's instructions. A subagent writes only induced or assumed
-statements, and returns a conflict with a settled statement instead of resolving it.
+Delegate as `sdd2.delegation` says. This session keeps the Council: it asks the questions and records the Council's
+answers. Give each subagent the Oracle's and the Architect's instructions and the references it needs. A subagent
+returns a conflict with a settled statement instead of resolving it.
 
-1. **Explore.** Follow the explore method to write the spec and the implementation, applying the Oracle's and the
-   Architect's instructions as you write. Write the spec with the `spec` skill's Write: it owns spec writing.
-2. **Reconcile.** Load the `reconcile` skill by name, and pass it the change: the Council's words, the statements
-   written, and the implementation files edited. Act on its report: take what it lists for the Council to the
-   Council, have the `spec` skill write each statement in its To write, make each code change it lists, and when
-   the change hands off to the other half, carry it there before the gates.
-3. **Spec gate.** Spawn a subagent with no context from this session. Give it the Oracle's and the Architect's
-   instructions, and have it review the spec with the `spec` skill's Review, read-only. It returns pass or fail with
-   each failing line. Record each criterion's verdict in the spec folder's `verdicts.md`, as the `reconcile` skill's
-   Verdict record says. On fail, fix what the leash allows, reconcile the fix, and run the gate again; take the rest
-   to the Council.
-4. **Implementation gate.** Run the project's verify or test script. Spawn a second fresh subagent, with the same
-   instructions, to decide each criterion of the spec against the implementation and the test results. It passes when
-   the script passes and no criterion or instruction fails. Record each verdict in `verdicts.md` with the change's
-   patch-id. On fail, fix and run it again, as for the spec gate.
+1. **Explore.** Lift the Council's words: split them into parts, read how firm each part is, and note where the words
+   are (a commit, an issue, or this session). Send the parts to `spec` through Ask and Write; `spec` places them and
+   writes the statements. Follow the explore method for the rest, applying the Oracle's and the Architect's
+   instructions. Then call `implement`'s Write with the intent and references to the criteria, so it writes the code.
+2. **Reconcile.** Call Reconcile on each set as its change lands: on `spec` for changes to statements, and on
+   `implement` for changes to code. Route what comes back:
+   - A conflict with a settled statement, a purpose or goal induced from code, and each question go to the Council.
+     Send the Council's answer back to `spec` as an approved statement through Write. Resolve no conflict yourself.
+   - Statements `implement` induced go to `spec` for placement. Criteria `spec` reports as added or changed go to
+     `implement`.
+   - A change runs both ways in parallel, down from intent and up from the implementation, until the two agree. A
+     change hands off to the other half unless it is conservative (K11).
+3. **Spec gate.** Call `spec`'s gate. It judges the spec with a subagent that did not write it, and records the
+   verdicts. On fail, fix what the leash allows through the controllers, reconcile the fix, and run the gate again;
+   take the rest to the Council.
+4. **Implementation gate.** Call `implement`'s gate. It runs the tests, judges each referenced criterion, and records
+   the verdicts. On fail, fix and run it again, as for the spec gate.
 5. **Hand off.** Commit the work as the repository's conventions say. Report to the Council: the purpose, the goals,
    what the result does, each gate's verdict, each criterion placed from the Council's words with its verdict, every
    statement overridden, the unsettled statements the result rests on (tentative first), and the questions only it
    can answer.
    When the branch has a pull request, put the gate verdicts in its description. Do not push unless the Council
    asked.
+
+The workflow never judges whether a criterion is met: the gates are the controllers' (`spec`'s for the spec,
+`implement`'s for the implementation).
 
 ## Done when
 

@@ -23,20 +23,19 @@ capability it serves. (directed)
 - R2 (approved, Q48): the skills of `init` and `config` take the `<verb>-<plugin>` form, `init-sdd` and `config-sdd`,
   because a bare `/init` or `/config` collides with a harness built-in where skills carry no plugin prefix. No other
   skill takes it.
-- R4 (approved, P23): a component that several skills share is a name-only skill, named for what it does to a
-  change, with its functional spec beside it.
 - R3 (directed): a skill not yet built is a placeholder named as R1 and R2 say, so the name is fixed before its design
   spec is settled.
 
 | Design spec folder | Skill | State |
 | --- | --- | --- |
-| `feature/` | `feature` | built: create; loads `reconcile` |
+| `feature/` | `feature` | built: create |
 | `spec/` | `spec` | built |
-| `implement/` | `implement` | placeholder |
+| `implement/` | `implement` | built |
 | `steer/` | `steer` | placeholder |
 | `hone/` | `hone` | placeholder |
 | `init/` | `init-sdd` | placeholder |
 | `config/` | `config-sdd` | built |
-| (shared component) | `reconcile` | built |
 
 The spec root's own README is the parent of the family and has no skill: there is no router. (directed)
+
+R4 is retired: the shared `reconcile` skill it named was dissolved into the controllers (Q64).

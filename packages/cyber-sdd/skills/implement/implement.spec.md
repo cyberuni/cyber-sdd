@@ -56,3 +56,8 @@ is this skill's evals.
   review of every touched feature is the workflow's (R105).
 - R111 (induced from R99, R82): Each verdict an eval's model decides records the judge model, so a judge that wrote
   the work can be found.
+- R128 (directed, the Council 2026-11-30: "user can customize how to implement skills. We default to use
+  /cyber-agentkit:skill"; serves the implement spec's purpose): When the code a Write changes is an agent skill, the
+  implementation controller builds or changes it by the method the reference `sdd2.skill-method` names. Its default is
+  the `skill` skill of `cyber-agentkit`; a repository or a user replaces it through `config-sdd`. The reference's name
+  is the agent's choice.

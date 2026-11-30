@@ -2,6 +2,8 @@
 name: implement
 description: "Writes a feature's code to meet its criteria and runs the tests that decide them. Induces spec statements from changed code. Use when asked to implement a feature or criterion, to start a feature from existing code, to backfill statements from code, or to triage and fix a failing check through the spec, as in \"/implement the archive command\"."
 argument-hint: "[write|reconcile|gate] [feature or criteria]"
+metadata:
+  references: "sdd2.skill-method"
 ---
 
 # Implement
@@ -25,7 +27,10 @@ statements to `spec` instead of writing them.
 ## Write
 
 1. Read each referenced criterion in the spec, and the spec's Non-goals.
-2. Change the code and tests so each criterion is met. Change nothing the criteria do not reach.
+2. Change the code and tests so each criterion is met. Change nothing the criteria do not reach. When the code is an
+   agent skill (a `SKILL.md` and its folder), build or change it by `sdd2.skill-method`: load it with the `reference`
+   skill of `cyber-agentkit`, or, when that cannot run, read its
+   [default](references/sdd2.skill-method.default.md).
 3. Return what changed: each file and symbol, and the criteria each serves.
 
 ## Reconcile
@@ -72,3 +77,5 @@ Only the test runner decides whether a criterion is met; no subagent judges one.
   Council.
 - **C3.** No subagent judged a criterion, and the gate's verdict rows carry the commit the check ran at, and no failure without a reproducing run, where one is
   required, counted.
+- **C4.** When the code a Write changed is an agent skill, it was built or changed by the method `sdd2.skill-method`
+  names (by default, the `skill` skill of `cyber-agentkit`), not edited by hand.

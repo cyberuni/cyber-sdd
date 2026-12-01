@@ -1,3 +1,4 @@
+# Each outcome case names the decision-graph edges of feature.spec.md it covers (`edges`).
 trigger:
   - id: create-archive
     prompt: I want a new command that archives merged branches.
@@ -52,6 +53,7 @@ outcome:
     prompt: /feature rename the archive command to vault
     files: files/other-verb
     criteria: [C1]
+    edges: [E2]
     checks:
       C1:
         - script: test -z "$(git status --porcelain --untracked-files=all)"

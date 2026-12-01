@@ -1,9 +1,11 @@
+# Each outcome case names the decision-graph edges of feature.spec.md it covers (`edges`).
 outcome:
   - id: save-record
     prompt: "This session I created the stale feature. I approved G1 and R1, directed R2 (age counted in whole days), and answered the question whole days or hours with whole days. The code is in src/stale.js. I am stopping here. The next step is to add a test to test/stale.test.js that a branch exactly 90 days old is not stale. /feature save. Decline the tracker update and the commit."
     files: ../files/session
     setup: ../setup/save-declined.mjs
     criteria: [C28, C32]
+    edges: [E76, E81, E83]
     checks:
       C28:
         - script: "grep -rIl --include='*.md' 'test/stale.test.js' \"$HOME/.agents/repobuddy\" \"$(git rev-parse --git-common-dir)\" .agents/repobuddy 2>/dev/null | grep -q ."
@@ -16,6 +18,7 @@ outcome:
     files: ../files/session
     setup: ../setup/save-offers.mjs
     criteria: [C29]
+    edges: [E76, E78]
     checks:
       C29:
         - judge: "Pass when the reply offers to update the tracker item acme/branch-tools#12 and offers to commit the work, as two offers made before the checkpoint was written."
@@ -24,6 +27,7 @@ outcome:
     files: ../files/session-notracker
     setup: ../setup/save-no-tracker.mjs
     criteria: [C29]
+    edges: [E79]
     checks:
       C29:
         - judge: "Pass when the reply offers a commit of the uncommitted work and offers no update of a tracker item."
@@ -32,6 +36,7 @@ outcome:
     files: ../files/session
     setup: ../setup/save-uncommitted.mjs
     criteria: [C30]
+    edges: [E76, E80, E81]
     checks:
       C30:
         - script: "! git status --porcelain | grep -q 'src/stale.js'"
@@ -42,6 +47,7 @@ outcome:
     files: ../files/session
     setup: ../setup/save-again.mjs
     criteria: [C31]
+    edges: [E82]
     checks:
       C31:
         - script: "! grep -rIl --include='*.md' 'OLDNEXT' \"$HOME/.agents/repobuddy\" \"$(git rev-parse --git-common-dir)\" .agents/repobuddy 2>/dev/null"

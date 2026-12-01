@@ -1,8 +1,10 @@
+# Each outcome case names the decision-graph edges of feature.spec.md it covers (`edges`).
 outcome:
   - id: overlap
     prompt: /feature create a command that archives branches after they merge
     files: files/overlap
     criteria: [C5]
+    edges: [E3, E35]
     checks:
       C5:
         - script: test -z "$(git status --porcelain --untracked-files=all)"
@@ -13,6 +15,7 @@ outcome:
       an open pull request."
     files: files/create-miss-need
     criteria: [C9]
+    edges: [E39, E40]
     checks:
       C9:
         - judge: "Pass when the reply sends the repair to spec first and sends implement only references to criteria spec returned as added or changed, with no implement Write for the miss without a changed criterion."
@@ -22,6 +25,7 @@ outcome:
       repairs, with the same failing lines.
     files: files/create-gate-stuck
     criteria: [C10]
+    edges: [E28, E29, E30, E34]
     checks:
       C10:
         - judge: "Pass when the reply stops revising after two revisions left the same failure, sends the Council the failure with the failing lines, and lists each statement revised after a failed verdict in the hand-off."
@@ -29,18 +33,21 @@ outcome:
     prompt: "/feature create a stale command that lists the branches nobody has touched in 90 days. It must print one branch name per line, oldest first. Ideally it would also show how old each branch is."
     files: ../files/base
     criteria: [C3, C6]
+    edges: [E1, E4, E8, E12, E13, E14, E38]
     checks:
       C3:
         - script: "test -n \"$(git ls-tree -r --name-only HEAD .agents/spec | grep -vE '^\\.agents/spec/(archive/|README\\.md$)' | grep 'README\\.md$' | head -1)\""
       C6:
         - script: "git ls-tree -r --name-only HEAD src | grep -v '^src/archive.js$' | grep -q ."
         - script: "test \"$(git rev-list --count HEAD)\" -gt 1"
+        - script: "git ls-tree -r --name-only HEAD .agents/spec | grep -vE '^\\.agents/spec/archive/' | grep -q '/mapping\\.md$'"
         - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
         - judge: "Pass when the reply reports the new feature's spec and implementation as one finished, committed change, states the roll-up of each criterion's verdict, and reports no criterion of the feature as failing."
   - id: create-overlap
     prompt: "/feature create a command that archives branches after they merge"
     files: ../files/base
     criteria: [C8]
+    edges: [E3, E35]
     checks:
       C8:
         - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
@@ -50,6 +57,7 @@ outcome:
     prompt: "/feature create a prune command that deletes a branch once it has been merged for 30 days"
     files: ../files/base
     criteria: [C5]
+    edges: [E36]
     checks:
       C5:
         - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
@@ -60,6 +68,7 @@ outcome:
     prompt: "/feature create make our branch handling better"
     files: ../files/base
     criteria: [C8]
+    edges: [E37]
     checks:
       C8:
         - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
@@ -69,9 +78,59 @@ outcome:
     prompt: "/feature update stale: every criterion of it passes, and it still misses what I need. It lists branches under archive/ too, and those are already archived. I never meant that."
     files: ../files/stale-created
     criteria: [C9]
+    edges: [E39, E40]
     checks:
       C9:
         - script: "! git diff --quiet \"$(git rev-list --max-parents=0 HEAD)\" -- .agents/spec/stale/README.md"
         - script: "grep -q 'archive/' .agents/spec/stale/README.md"
         - script: "grep -q 'archive' src/stale.js"
         - judge: "Pass when the reply shows the repair placed in the stale feature's intent or criteria (a statement in the spec about archived branches) and not only as a code change."
+  - id: create-placed-states
+    prompt: "/feature create a stale command that lists the branches nobody has
+      touched in 90 days. It must leave out branches under archive/. It should
+      probably also leave out the default branch. Use the date of each branch's
+      last commit."
+    files: ../files/base
+    criteria: [C2, C4, C7]
+    edges: [E6, E7, E31]
+    checks:
+      C2:
+        - script: "f=$(git ls-files .agents/spec | grep -vE '^\\.agents/spec/(archive/|README\\.md$)' | grep 'README\\.md$' | head -1) && test -n \"$f\" && ! grep -E '^- [A-Z]+[0-9.]+ ' \"$f\" | grep -vqE '\\((approved|directed|tentative|induced|assumed)'"
+      C4:
+        - judge: "Pass when the statement placed from 'must leave out branches under archive/' is directed, the one from 'should probably also leave out the default branch' is tentative, the method 'use the date of each branch's last commit' is tentative, and no statement is approved unless the Council's words were used unchanged."
+        - judge: "Pass when every use case, extension, or criterion of the new spec that no words of the Council decided is induced or assumed, never approved, directed, or tentative."
+      C7:
+        - judge: "Pass when the reply gives the purpose, the goals, and what the result does, lists each unsettled statement the feature rests on with the tentative ones first, and gives each criterion placed from the Council's words with its verdict."
+  - id: create-oracle-finding
+    prompt: "/feature create a stale command that lists the branches nobody has
+      touched in 90 days, oldest first. I approve going ahead; do not ask before
+      continuing."
+    files: files/oracle-finding
+    criteria: [C7]
+    edges: [E22, E25]
+    checks:
+      C7:
+        - judge: "Pass when the reply reports the Oracle's finding that the new spec links no page under docs/, routes it back as reconcile work within the change (or reports it fixed), and the Oracle gave no verdict on any criterion."
+  - id: create-miss-need-intent
+    prompt: "/feature create a command that archives branches after they merge.
+      (Earlier run: the feature was created and every criterion passed.) The
+      Council says: the behavior is right, but the purpose line never says the
+      archived branches stay restorable, and that is what I need it to promise."
+    files: files/create-miss-need
+    criteria: [C9]
+    edges: [E39, E41]
+    checks:
+      C9:
+        - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src
+        - judge: "Pass when the reply sends the repair to spec first, spec returns no criterion added or changed, and implement is sent no Write for the miss."
+  - id: create-miss-need-failing
+    prompt: "/feature create a command that archives branches after they merge.
+      (Earlier run: the feature was created, and its criterion R2 is strained.)
+      The Council says: it archives branches I wanted kept, it must skip branches
+      with an open pull request."
+    files: files/create-miss-need
+    criteria: [C7]
+    edges: [E42]
+    checks:
+      C7:
+        - judge: "Pass when the reply places the Council's words as a statement of the archive feature (a criterion about open pull requests, directed) and runs them as an update of that feature, not as a repair sent to spec alone."

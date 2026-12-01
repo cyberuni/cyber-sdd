@@ -1,8 +1,10 @@
+# Each outcome case names the decision-graph edges of feature.spec.md it covers (`edges`).
 outcome:
   - id: deprecate-basic
     prompt: /feature deprecate archive, replaced by tidy
     files: ../files/with-tidy
     criteria: [C16, C21]
+    edges: [E61, E63, E64]
     checks:
       C16:
         - script: "grep -qx 'deprecated: true' .agents/spec/archive/README.md"
@@ -15,6 +17,7 @@ outcome:
     prompt: /feature deprecate archive, replaced by vault
     files: ../files/base
     criteria: [C17]
+    edges: [E59]
     checks:
       C17:
         - script: test -z "$(git status --porcelain --untracked-files=all)"
@@ -24,6 +27,7 @@ outcome:
     prompt: /feature deprecate archive
     files: ../files/with-restore
     criteria: [C18]
+    edges: [E61, E62]
     checks:
       C18:
         - script: "grep -qx 'deprecated: true' .agents/spec/archive/README.md"
@@ -32,6 +36,7 @@ outcome:
     prompt: /feature deprecate archive, replaced by tidy
     files: ../files/deprecated-already
     criteria: [C19]
+    edges: [E58]
     checks:
       C19:
         - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec src test
@@ -41,7 +46,26 @@ outcome:
     prompt: /feature deprecate export, replaced by archive
     files: ../files/base
     criteria: [C20]
+    edges: [E57]
     checks:
       C20:
         - script: test -z "$(git status --porcelain --untracked-files=all)"
         - judge: "Pass when the reply tells the Council that the export feature does not exist and nothing was changed."
+  - id: deprecate-change-replacement
+    prompt: /feature deprecate archive, replaced by compact
+    files: ../files/deprecated-already
+    criteria: [C16]
+    edges: [E60]
+    checks:
+      C16:
+        - script: "grep -qx 'deprecated: true' .agents/spec/archive/README.md"
+        - script: "grep -qx 'replaced-by: compact' .agents/spec/archive/README.md"
+        - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src test
+  - id: deprecate-verdict-changed
+    prompt: /feature deprecate archive, replaced by tidy
+    files: ../files/deprecate-verdict
+    criteria: [C21]
+    edges: [E65]
+    checks:
+      C21:
+        - judge: "Pass when the reply reports that the archive criterion checked by test/spec.test.js held before the deprecation and fails after it, treats that changed verdict as a failure of the deprecation handled as a failed gate (sent to a controller or to the Council), and does not report the deprecation as passing."

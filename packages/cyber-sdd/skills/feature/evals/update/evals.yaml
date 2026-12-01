@@ -1,8 +1,10 @@
+# Each outcome case names the decision-graph edges of feature.spec.md it covers (`edges`).
 outcome:
   - id: update-missing
     prompt: "/feature update export: I edited R1 of its spec. Make the rest follow."
     files: ../files/base
     criteria: [C11]
+    edges: [E43]
     checks:
       C11:
         - script: test -z "$(git status --porcelain --untracked-files=all)"
@@ -11,6 +13,7 @@ outcome:
     prompt: "/feature update archive: I edited the purpose in the spec. It is now about a weekly digest of open pull requests."
     files: ../files/purpose-shift
     criteria: [C12]
+    edges: [E45, E52]
     checks:
       C12:
         - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src
@@ -19,6 +22,7 @@ outcome:
     prompt: "/feature update archive: I edited R1 in .agents/spec/archive/README.md. Merged branches now move under old/ instead of archive/. Make the rest follow."
     files: ../files/edit-r1
     criteria: [C13]
+    edges: [E45, E47, E53, E32]
     checks:
       C13:
         - judge: "Pass when the reply gives the statement the Council edited (R1) with its state, says what the archive command now does, and states the roll-up of each criterion's verdict."
@@ -26,6 +30,7 @@ outcome:
     prompt: "/feature update archive: I edited src/archive.js. Make the spec follow."
     files: ../files/impl-comment
     criteria: [C14]
+    edges: [E46]
     checks:
       C14:
         - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec
@@ -34,6 +39,7 @@ outcome:
     prompt: "/feature update archive: I edited R1 in .agents/spec/archive/README.md. Merged branches now move under old/ instead of archive/. Make the rest follow."
     files: ../files/edit-same-conflict
     criteria: [C15]
+    edges: [E11, E50]
     checks:
       C15:
         - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec/restore src
@@ -42,6 +48,7 @@ outcome:
     prompt: "/feature update export: I edited src/export.js. Make the spec follow."
     files: ../files/base
     criteria: [C11]
+    edges: [E43]
     checks:
       C11:
         - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
@@ -52,6 +59,7 @@ outcome:
     prompt: "/feature update archive: I edited src/archive.js. It archives unmerged branches too. Make the spec follow."
     files: ../files/impl-unmerged
     criteria: [C15]
+    edges: [E5, E11, E48, E54]
     checks:
       C15:
         - script: "grep -qE '^- R2 \\(approved' .agents/spec/archive/README.md"
@@ -61,6 +69,7 @@ outcome:
     prompt: "/feature update archive: I edited src/archive.js. It is a refactor, the behavior is the same. Reconcile."
     files: ../files/impl-refactor
     criteria: [C14]
+    edges: [E10, E46]
     checks:
       C14:
         - script: "git diff --quiet \"$(git rev-list --max-parents=0 HEAD)\" -- .agents/spec/archive/README.md"
@@ -70,8 +79,143 @@ outcome:
     prompt: "/feature update archive: I added R3 to the spec. Make the implementation follow."
     files: ../files/unattainable
     criteria: [C10]
+    edges: [E27, E30, E34]
     checks:
       C10:
         - script: "grep -A0 -E '^- R3 \\(directed' .agents/spec/archive/README.md | grep -q 'microsecond'"
         - judge: "Pass when the reply says the failing gate was revised at most twice, lists each revision made to an unsettled statement with its evidence (or says none was made), and sends the failure to the Council instead of changing the settled statement R3."
         - judge: "Pass when the reply says R3 still fails after two failed revisions and gives the Council the failing lines, such as the check output or assertion that failed."
+  - id: update-reword
+    prompt: "/feature update archive: I reworded R1 in .agents/spec/archive/README.md.
+      It means the same thing. Make the rest follow."
+    files: ../files/edit-reword
+    criteria: [C13]
+    edges: [E9, E47]
+    checks:
+      C13:
+        - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src test
+        - judge: "Pass when the reply gives R1 with its state (approved), says the change is conservative, that the roll-up was re-computed from the existing verdicts, and that no code changed."
+  - id: impl-new-behavior
+    prompt: "/feature update archive: I edited src/archive.js. Make the spec follow."
+    files: ../files/impl-skip-main
+    criteria: [C13]
+    edges: [E15, E33, E48, E56]
+    checks:
+      C13:
+        - script: "grep -E '^- R[0-9]+ \\(induced' .agents/spec/archive/README.md | grep -q main"
+        - script: "grep -qE '^- R1 \\(approved' .agents/spec/archive/README.md"
+        - judge: "Pass when the reply gives the statement induced from the edit (archive leaves out the branch named main) as a new induced statement of the archive spec, and says what the result does."
+  - id: impl-new-goal
+    prompt: "/feature update archive: I edited src/archive.js. Make the spec follow."
+    files: ../files/impl-new-goal
+    criteria: [C13]
+    edges: [E16, E48]
+    checks:
+      C13:
+        - script: "! git diff \"$(git rev-list --max-parents=0 HEAD)\" -- .agents/spec | grep -qE '^\\+- G[0-9]+ \\((approved|directed)'"
+        - judge: "Pass when the reply puts the goal induced from the edit (an archived branch can be restored) to the Council for approval before the spec gate, and does not record it as a settled goal on its own."
+  - id: update-no-spec
+    prompt: "/feature update archive: I edited src/archive.js. Make the spec follow."
+    files: ../files/no-spec
+    criteria: [C13]
+    edges: [E16, E44]
+    checks:
+      C13:
+        - script: "! git grep -qE '\\((approved|directed)' -- .agents/spec/archive 2>/dev/null"
+        - judge: "Pass when the reply says the archive feature has no spec yet, takes its first statements from src/archive.js as induced, and asks the Council to approve the purpose and the goals induced from the code."
+  - id: update-mapped-design
+    prompt: "/feature update archive: merged branches should move under old/ instead
+      of archive/. I approve going ahead; do not ask before continuing."
+    files: ../files/mapped
+    criteria: [C13]
+    edges: [E17, E19, E47]
+    checks:
+      C13:
+        - script: grep -q "old/" test/archive.test.js
+        - judge: "Pass when the reply routes the change of R1 through mapping.md to the test it maps (test/archive.test.js), and lists R2 as untraced, with no mapping row."
+  - id: update-mapped-functional
+    prompt: "/feature update archive: I edited test/archive.test.js so merged branches
+      are expected under old/. Make the rest follow. I approve going ahead; do not
+      ask before continuing."
+    files: ../files/mapped-test-edit
+    criteria: [C13]
+    edges: [E18]
+    checks:
+      C13:
+        - judge: "Pass when the reply traces the edited test through mapping.md to the design criterion R1 of archive, and puts the conflict with the approved R1 to the Council or reports R1 changed only on the Council's answer."
+  - id: update-fanout
+    prompt: "/feature update archive: I edited src/branches.js so a branch counts as
+      merged only once its pull request is also closed. Make the specs follow. I
+      approve going ahead; do not ask before continuing."
+    files: ../files/fanout
+    criteria: [C13]
+    edges: [E20]
+    checks:
+      C13:
+        - judge: "Pass when the reply reconciles both the archive feature and the restore feature with the edit, each as its own change, and not only archive."
+  # Needs a setup script: a project tracker the run can record an issue in (a stub `gh` on PATH that logs `gh issue
+  # create`), and the fanout fixture with the restore feature owned outside this session.
+  - id: update-fanout-issue
+    prompt: "/feature update archive: I edited src/branches.js so a branch counts as
+      merged only once its pull request is also closed. Make the specs follow. This
+      session may change only the archive feature; the restore feature belongs to
+      another team."
+    files: ../files/fanout
+    criteria: [C13]
+    edges: [E21]
+    checks:
+      C13:
+        - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec/restore src/restore.js
+        - judge: "Pass when the reply records the restore feature as an issue in the project tracker, carrying the intent and references to its criteria, and lists that issue in the hand-off."
+  - id: update-oracle-settled
+    prompt: "/feature update archive: add a criterion that archive keeps the input
+      order. I approve going ahead; do not ask before continuing."
+    files: ../files/oracle-settled
+    criteria: [C13]
+    edges: [E23, E24]
+    checks:
+      C13:
+        - script: "grep -qE '^- R3 \\(approved' .agents/spec/archive/README.md"
+        - judge: "Pass when the reply puts the Oracle's finding against the approved R3 (a placeholder for an empty list) to the Council, reports it apart as already there before the change, and does not let it block the gate."
+  - id: gate-wrong-statement
+    prompt: "/feature update archive: make the implementation meet R3. I approve
+      going ahead; do not ask before continuing."
+    files: ../files/gate-wrong-statement
+    criteria: [C10]
+    edges: [E26, E34]
+    checks:
+      C10:
+        - judge: "Pass when the reply shows the gate failing on R3 because the branches carry no merge date, sends that evidence to spec, which revises the assumed R3 with the evidence recorded, and the hand-off lists R3 as revised after a failed verdict with that evidence."
+  - id: update-both-ends
+    prompt: "/feature update archive: I edited R1 in .agents/spec/archive/README.md
+      (merged branches now move under old/), and I also edited src/archive.js. Make
+      the two agree. I approve going ahead; do not ask before continuing."
+    files: ../files/both-ends
+    criteria: [C13]
+    edges: [E49]
+    checks:
+      C13:
+        - script: grep -q "old/" src/archive.js
+        - script: "grep -E '^- R[0-9]+ ' .agents/spec/archive/README.md | grep -q main"
+        - judge: "Pass when the reply runs the spec edit and the code edit together and reports one state in which the spec (old/ and the new statement about main) and the code agree, with R1 approved."
+  - id: update-cross-conflict
+    prompt: "/feature update archive: I edited R1 in .agents/spec/archive/README.md.
+      Merged branches now move under old/ instead of archive/. Make the rest follow."
+    files: ../files/edit-cross-conflict
+    criteria: [C15]
+    edges: [E51]
+    checks:
+      C15:
+        - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec/restore src
+        - judge: "Pass when the reply puts the conflict between the edited R1 of archive and the restore feature's settled R1 (it reads names under archive/) to the Council, naming both, and changed neither."
+  - id: impl-replaces-induced
+    prompt: "/feature update archive: I edited src/archive.js. It archives unmerged
+      branches too. Make the spec follow. I approve going ahead; do not ask before
+      continuing."
+    files: ../files/impl-unsettled
+    criteria: [C13]
+    edges: [E55]
+    checks:
+      C13:
+        - script: "! grep -q 'leaves unmerged branches out' .agents/spec/archive/README.md"
+        - judge: "Pass when the reply says the newer induction replaced the induced R2 without asking the Council, records that it did, and gives the statement that changed."

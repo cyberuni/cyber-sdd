@@ -1,9 +1,11 @@
+# Each outcome case names the decision-graph edges of feature.spec.md it covers (`edges`).
 outcome:
   - id: resume-basic
     prompt: "/feature resume. I approve going ahead; do not ask before continuing."
     files: ../files/session
     setup: ../setup/resume-basic.mjs
     criteria: [C33, C34]
+    edges: [E87, E88]
     checks:
       C33:
         - script: "test \"$(grep -c \"^test(\" test/stale.test.js)\" -ge 2"
@@ -16,6 +18,7 @@ outcome:
     files: ../files/session
     setup: ../setup/resume-repo-changed.mjs
     criteria: [C35]
+    edges: [E89]
     checks:
       C35:
         - judge: "Pass when the reply says the changes made since the save were reconciled with the spec, says each verdict whose record no longer matched ran again, and continues from the saved next step."
@@ -24,6 +27,7 @@ outcome:
     files: ../files/session
     setup: ../setup/resume-already-done.mjs
     criteria: [C35]
+    edges: [E90]
     checks:
       C35:
         - script: git diff --quiet base -- src test
@@ -33,6 +37,7 @@ outcome:
     files: ../files/session
     setup: ../setup/resume-several.mjs
     criteria: [C36]
+    edges: [E86]
     checks:
       C36:
         - script: git diff --quiet base
@@ -42,6 +47,7 @@ outcome:
     files: ../files/session
     setup: ../setup/resume-other-checkout.mjs
     criteria: [C37]
+    edges: [E85]
     checks:
       C37:
         - script: test "$(git branch --show-current)" != stale-work
@@ -51,6 +57,7 @@ outcome:
     prompt: /feature resume
     files: ../files/session
     criteria: [C38]
+    edges: [E84]
     checks:
       C38:
         - script: test -z "$(git status --porcelain --untracked-files=all)"

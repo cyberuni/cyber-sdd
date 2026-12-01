@@ -13,18 +13,18 @@ Every row is assumed (R118): a proposal, not settled.
 
 | Design criterion | Functional criteria mapped | State |
 | --- | --- | --- |
-| R41 | `feature.spec.md` R151 | assumed |
-| R42 | `feature.spec.md` R152 | assumed |
-| R43 | `feature.spec.md` R153 | assumed |
-| R44 | `feature.spec.md` R154 | assumed |
-| R45 | `feature.spec.md` R155 | assumed |
-| R46 | `feature.spec.md` R156 | assumed |
-| R47 | `feature.spec.md` R157 | assumed |
-| R48 | `feature.spec.md` R158 | assumed |
-| R49 | `feature.spec.md` R159 | assumed |
-| R50 | `feature.spec.md` R160 | assumed |
-| R51 | `feature.spec.md` R161 | assumed |
-| R52 | `feature.spec.md` R162 | assumed |
+| R41 | `feature` cases `save-record` | assumed |
+| R42 | `feature` cases `save-offers` | assumed |
+| R43 | `feature` cases `save-uncommitted`, `save-record` | assumed |
+| R44 | `feature` cases `save-no-tracker` | assumed |
+| R45 | `feature` cases `save-again` | assumed |
+| R46 | `feature` cases `save-record` | assumed |
+| R47 | `feature` cases `resume-basic` | assumed |
+| R48 | `feature` cases `resume-basic` | assumed |
+| R49 | `feature` cases `resume-repo-changed`, `resume-already-done` | assumed |
+| R50 | `feature` cases `resume-several` | assumed |
+| R51 | `feature` cases `resume-other-checkout` | assumed |
+| R52 | `feature` cases `resume-none` | assumed |
 
 ## Untraced
 

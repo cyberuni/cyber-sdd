@@ -12,72 +12,335 @@ to the code into statements for the spec, and runs the tests that judge whether 
 it also acts as the workflow for the implementation set. It reconciles in its own way, not the spec controller's.
 (directed, Q64)
 
-Each statement keeps the ID and state it had where it was first written, and names the outcome it serves. Its suite
-is this skill's evals.
+Its criteria are this skill's eval cases (parent R167), each naming the edges below it covers (parent R169). Each
+edge's legend bullet keeps the state and provenance of the statement it came from.
 
-## Procedure
+- A1 The workflow (`feature`), which calls the controller.
+- A2 The Council, which runs `/implement` on its own.
 
-- R90 (directed; serves K5, UC3): On Reconcile, the implementation controller induces statements from the code that
-  changed, naming each source as a file and a symbol, and returns them to the workflow for the spec controller. A
-  purpose or goal it induces is marked for the Council's approval before the spec gate.
-- R91 (directed; serves K11, R26): The implementation controller decides whether a code change is conservative: it is
-  when the induced statements agree with every settled statement.
-- R92 (directed: P26, confirmed by the Council, Q77, 2026-11-30; serves R65, R68): The implementation controller's set holds the code and its tests. It runs the
-  project's tests and evals over its functional criteria and returns each verdict; the runner decides whether a
-  criterion is met. A failing eval-checked criterion, or a flaky test, counts only with a reproducing run.
-- R82 (approved, Q59; revised by the Council, F17 and O55, 2026-11-30; serves K9, R13, K11): There is one verdict record per
-  rung, beside that rung's own spec. `implement` writes the functional verdicts beside the functional spec (the
-  `<name>.spec.md`); `spec` writes the design-level roll-ups in the design spec folder. Each rung's gate writes its own
-  record. One row per criterion holds its ID, its verdict, the commit its check ran at, the date, and the unsettled
-  statements a `holds` rests on. A later commit leaves the verdict standing only when `git diff <commit>..HEAD`
-  touches none of the criterion's inputs: its spec file, its mapped code, or its check. Otherwise the row reads as
-  unevaluated.
-- R98 (induced from R82, R13, C26 of the criteria governance; revised by an agent with evidence: the verdicts that pass
-  a gate were unstated, cold review 2026-11-30, F20): A verdict in a rung's record is one of `holds`, `strained`,
-  `unevaluated`, or `declined`. A `holds` that rests on unsettled statements names them. A criterion that was already
-  failing at the change's base is marked `known-failing` with its reason. Only `holds` and `known-failing` pass a
-  gate (K9); `unevaluated`, `strained`, and `declined` do not. The runner decides `holds`, `strained` (an unmet
-  criterion, of a kind per C22), and `unevaluated`; `known-failing` is a `strained` criterion that also fails at the
-  base; `declined` comes only from the Council (C24), per C26 of the criteria governance
-  (`.agents/spec/governances/criteria-governance.md`).
-- R99 (directed: P26, confirmed by the Council, Q77, 2026-11-30; serves R69, R92): An eval whose verdict a model decides uses a judge model that did not write
-  the work.
-- R103 (approved, F16; serves R13): A failure was already there when it also fails at the change's base: a
-  deterministic test is run there, and an eval-checked criterion reuses the verdict recorded there (R82). Where no
-  base verdict exists, it was already there when the change touched none of its inputs: the statements and the
-  implementation the criterion was derived from. Each failure found this way is marked known-failing with its
-  reason, so the next change does not find it again.
-- R108 (directed; serves R65): On Reconcile, the implementation controller keeps its rung consistent: the code's
-  interfaces stay consistent with the rest of the code, and the code that uses a changed interface is updated to it.
-- R110 (induced from R105, R97; the traces to R100 and R101 moved to the mapping, P28, 2026-11-30; revised by an agent,
-  cold review 2026-11-30, F21; revised by an agent from the Council's decision P27, 2026-11-30: the Oracle sits at the
-  workflow): The implementation controller has its rung kept consistent, and its structure checked against the
-  architecture, by a fresh subagent given the Architect's instructions, as part of reconciling it. The Oracle's
-  review of every touched feature is the workflow's (R105).
-- R111 (induced from R99, R82): Each verdict an eval's model decides records the judge model, so a judge that wrote
-  the work can be found.
-- R128 (directed, the Council 2026-11-30: "user can customize how to implement skills. We default to use
-  /cyber-agentkit:skill"; serves the implement spec's purpose): When the code a Write changes is an agent skill, the
-  implementation controller builds or changes it by the method the reference `sdd2.skill-method` names. Its default is
-  the `skill` skill of `cyber-agentkit`; a repository or a user replaces it through `config-sdd`. The reference's name
-  is the agent's choice.
-- R149 (induced from R36, R40; serves R36, R40): On Ask with a feature to delete, the implementation controller
-  returns the feature's code and tests, each part of that code that another feature also uses, and each place in
-  other features' code, tests, or documents that refers to the feature. It changes nothing on that Ask.
-- R150 (induced from R35, R36, R38, R40; serves R35, R36, R38, R40): On Write with a deletion, the implementation
-  controller removes the feature's code and tests that no other feature uses, and keeps each part another feature
-  uses. It updates the code and tests of other features that referred to what it removed, and returns those changes
-  so the workflow reconciles them as a change to the code.
-- R163 (directed, the Council 2026-11-30, P33; serves R113): On Write with design criteria, the implementation
-  controller decides how the code is split. Its Architect plans the structure first: from the design criteria the
-  workflow sends and the project's architecture concerns, it decides which pieces of the implementation change or are
-  added, each with its own functional spec.
-- R164 (directed, the Council 2026-11-30, P33; serves R163): For each piece, the implementation controller updates the
-  functional spec first, its intent derived from the design criteria and then its criteria, which are its tests or eval cases (R167), and
-  only then changes the code.
-- R165 (directed, the Council 2026-11-30, P33; serves R113, R119): The implementation controller returns the split in
-  its Write result as mapping rows: each design criterion with the functional specs and the tests or eval cases that deliver it (R167).
-  The rows are proposed, so they stay assumed (R118) until settled.
-- R166 (directed, the Council 2026-11-30, O72; serves R112): When a design outcome needs a black-box test, the
-  implementation controller writes it as an ordinary test or eval of a functional criterion, not as a check of the
-  design criterion.
+## Use cases
+
+### UC1 — Report what deleting a feature would reach (A1)
+
+- **Trigger:** an Ask with a feature to delete.
+- **Entry node:** the Ask rows of the deletion table.
+- **Entry points:** the `implement` skill's Ask call (primary), made by `feature`.
+- **Inputs:** the feature to delete.
+- **Success:** the feature's own code and tests, each part another feature also uses, and each place in other
+  features' code, tests, or documents that refers to it are returned, and nothing changed.
+- **Extensions:** none, an Ask only reports, so every path reaches the goal.
+
+### UC2 — Write the code that meets design criteria (A1)
+
+- **Trigger:** a Write with intent and references to design criteria.
+- **Entry node:** `plan` in the split flowchart, and `D` in the black-box flowchart.
+- **Entry points:** the `implement` skill's Write call (primary), made by `feature`.
+- **Inputs:** the intent, and the design criteria's IDs and spec file.
+- **Success:** each piece's functional spec is updated before its code, the code and tests meet it, and one mapping
+  row per design criterion is returned.
+- **Extensions:** none, a criterion the code does not meet shows at the gate (UC5).
+
+### UC3 — Delete a feature's implementation (A1)
+
+- **Trigger:** a Write with a deletion.
+- **Entry node:** the Write rows of the deletion table.
+- **Entry points:** the `implement` skill's Write call (primary), made by `feature`.
+- **Inputs:** the feature to delete.
+- **Success:** the feature's own code and tests are gone, the parts other features use remain, and the changes to
+  other features are returned for reconcile.
+- **Extensions:**
+  - UC3.1 Another feature's document refers to the feature: open (E7).
+
+### UC4 — Reconcile changed code into statements (A1, A2)
+
+- **Trigger:** the code changed, or a feature starts from existing code.
+- **Entry node:** `S`, `M`, `C`, `I`, and `A` in the reconcile flowcharts.
+- **Entry points:** the `implement` skill's Reconcile call (primary), made by `feature`; `/implement` run on its own.
+- **Inputs:** the code that changed.
+- **Success:** the induced statements are returned with their sources, the code's interfaces are consistent, and the
+  change is returned as conservative or not.
+- **Extensions:**
+  - UC4.1 An induced statement conflicts with a settled statement: it goes to the Council, and the change is not
+    conservative.
+  - UC4.2 It cannot be told whether an induced statement is one already in the spec: it goes to the Council.
+
+### UC5 — Decide the criteria's verdicts (A1)
+
+- **Trigger:** the gate call, with references to functional criteria.
+- **Entry node:** `V` in the verdict flowchart, `J` in the judge flowchart, and the gate table.
+- **Entry points:** the `implement` skill's gate call (primary), made by `feature`.
+- **Inputs:** the functional criteria referenced from above.
+- **Success:** each criterion has a verdict, recorded beside its functional spec, and the gate passes.
+- **Extensions:**
+  - UC5.1 A criterion has no test or eval: it is unevaluated, and the gate does not pass.
+  - UC5.2 The change caused a failure: the criterion is strained, and the gate does not pass.
+  - UC5.3 A failure that must be reproduced is not: open (E36).
+  - UC5.4 The project's script fails, or the Council declined a criterion: the gate does not pass.
+
+### UC6 — Run the implementation set on its own (A2)
+
+- **Trigger:** the Council runs `/implement` without the workflow.
+- **Entry node:** `O` in the run-on-its-own flowchart.
+- **Entry points:** `/implement` (primary).
+- **Inputs:** what the Council asks: criteria to implement, existing code to start from, or a failing check.
+- **Success:** the same outcome the workflow's calls give (parent R70), with the induced statements handed to `spec`.
+- **Extensions:** those of UC2 to UC5, on the parts it runs.
+
+## Decision graph
+
+### Deletion
+
+One row per kind of part the deletion reaches. Every Ask row changes nothing.
+
+| Edge | Call | The part | Outcome |
+| --- | --- | --- | --- |
+| E1 | Ask | the feature's code or test that no other feature uses | returned as the feature's own |
+| E2 | Ask | a part of the feature's code another feature also uses | returned as shared |
+| E3 | Ask | a place in another feature's code, tests, or documents that refers to the feature | returned as a reference |
+| E4 | Write with a deletion | the feature's code or test that no other feature uses | removed |
+| E5 | Write with a deletion | a part of the feature's code another feature also uses | kept |
+| E6 | Write with a deletion | another feature's code or test that refers to what was removed | updated, and returned for reconcile as a change to the code |
+| E7 | Write with a deletion | another feature's document that refers to the feature | open (Q91) |
+
+- E1 (induced; from R149, induced from parent R36, R40): an Ask returns the feature's own code and tests.
+- E2 (induced; from R149): an Ask returns each part of that code another feature also uses.
+- E3 (induced; from R149): an Ask returns each place in other features' code, tests, or documents that refers to it.
+- E4 (induced; from R150, induced from parent R35, R36, R38, R40): a deletion removes the code and tests no other
+  feature uses.
+- E5 (induced; from R150): a deletion keeps each part another feature uses.
+- E6 (induced; from R150): a deletion updates other features' code and tests that referred to what it removed, and
+  returns those changes so the workflow reconciles them as a change to the code.
+- E7 (open; Q91; from R150, which names code and tests only, while R149's Ask also reports documents): what a
+  deletion does with another feature's document that refers to the feature.
+
+### Split
+
+```mermaid
+flowchart TD
+  plan[The Architect plans the split from the design criteria and the architecture concerns]
+  plan -->|E8: the piece has a functional spec| upd[Its functional spec is updated: intent, then criteria]
+  plan -->|E9: the piece has none| add[Its functional spec is written: intent, then criteria]
+  upd --> kind{Is the piece's code an agent skill?}
+  add --> kind
+  kind -->|E10: no| code[Its code and tests change to meet its criteria]
+  kind -->|E11: yes| method{What does sdd2.skill-method name?}
+  method -->|E12: the shipped default| agentkit[Built or changed by the skill skill of cyber-agentkit]
+  method -->|E13: a repository or a user replaced it| custom[Built or changed by the method it names]
+  code --> ret[Returns the files and symbols changed, and the mapping rows]
+  agentkit --> ret
+  custom --> ret
+```
+
+- E8 (directed; the Council 2026-11-30, P33; from R163, R164): the Architect decides which pieces change or are
+  added, each with its own functional spec; a piece that has one gets it updated, intent derived from the design
+  criteria and then its criteria, before its code changes.
+- E9 (directed; the Council 2026-11-30, P33; from R163, R164): a piece with no functional spec gets one written,
+  intent then criteria, before its code is written.
+- E10 (directed; the Council 2026-11-30, P33; from R164): code that is not an agent skill is changed so each of the
+  piece's criteria, its tests or eval cases (parent R167), is met.
+- E11 (directed; the Council 2026-11-30: "user can customize how to implement skills"; from R128): code that is an
+  agent skill is built or changed by the method the reference `sdd2.skill-method` names, never by hand.
+- E12 (directed; the Council 2026-11-30: "We default to use /cyber-agentkit:skill"; from R128): with no override,
+  that method is the `skill` skill of `cyber-agentkit`.
+- E13 (directed; the Council 2026-11-30; from R128): a repository or a user that replaced the reference through
+  `config-sdd` gets the method it names.
+
+### Black-box outcome
+
+```mermaid
+flowchart TD
+  D([A design criterion the Write references])
+  D -->|E14: its outcome needs a black-box test| bb[That test is an ordinary test or eval of a functional criterion]
+  D -->|E15: it needs none| fc[It is delivered by the pieces' functional criteria]
+  bb --> row[One mapping row names its functional specs and tests, assumed, and nothing checks the design criterion itself]
+  fc --> row
+```
+
+- E14 (directed; the Council 2026-11-30, O72; from R166, R165): a design outcome that needs a black-box test is
+  written as an ordinary test or eval of a functional criterion, and its mapping row names it.
+- E15 (directed; the Council 2026-11-30, P33; from R165): every referenced design criterion gets a mapping row in the
+  Write result naming the functional specs and tests that deliver it, proposed and so assumed (parent R118).
+
+### Reconcile
+
+Four independent decisions over the changed code.
+
+```mermaid
+flowchart TD
+  S([A statement induced from the changed code, naming a file and a symbol])
+  S -->|E16: a purpose or a goal| council[Returned marked for the Council's approval before the spec gate]
+  S -->|E17: any other statement| induced[Returned as induced, for spec]
+```
+
+- E16 (directed; from R90): an induced purpose or goal is marked for the Council's approval before the spec gate.
+- E17 (directed; from R90): every induced statement is returned to the workflow for the spec controller, naming its
+  source as a file and a symbol, and none is written to a spec.
+
+```mermaid
+flowchart TD
+  M([An induced statement against the spec's statements])
+  M -->|E18: it serves the same use case and judges the same thing as one| same[Returned as a newer induction of that statement]
+  M -->|E19: no statement in the spec is the same| new[Returned as a new statement]
+  M -->|E20: it cannot be told| ask[Returned as a conflict for the Council]
+```
+
+- E18 (approved; from parent R61): an induced statement that serves the same use case and judges the same thing as a
+  spec statement is that statement.
+- E19 (approved; from parent R61): an induced statement no spec statement matches is a new one.
+- E20 (approved; from parent R61): when it cannot be told whether they are the same, it is returned as a conflict
+  for the Council.
+
+```mermaid
+flowchart TD
+  C([The change's induced statements against the settled statements])
+  C -->|E21: they agree with every settled statement| cons[The change is returned as conservative]
+  C -->|E22: one conflicts with a settled statement| notc[The change is returned as not conservative, with the conflict for the Council]
+```
+
+- E21 (directed; from R91): the change is conservative when the induced statements agree with every settled
+  statement.
+- E22 (directed; from R91, parent R53, R67): otherwise it is not, and the conflict goes to the Council naming only the
+  smallest set of statements that conflict.
+
+```mermaid
+flowchart TD
+  I([An interface the change altered])
+  I -->|E23: other code uses it| upd[That code is updated to it and returned with the change]
+  I -->|E24: no other code uses it| none[No other code changes]
+  A([The changed code, checked by a fresh subagent given the Architect's instructions])
+  A -->|E25: its structure fits the architecture| ok[Nothing changes for the architecture]
+  A -->|E26: the change departs from the architecture| fix[Reconciled within the change]
+  A -->|E27: an improvement beyond the change's scope| prop[Proposed apart from the change, which is not charged with it]
+```
+
+- E23 (directed; from R108): code that uses a changed interface is updated to it, so the code's interfaces stay
+  consistent.
+- E24 (directed; from R108): an interface no other code uses changes no other code.
+- E25 (induced; revised by an agent, cold review 2026-11-30, F21, and from the Council's decision P27; from R110): a
+  fresh subagent given the Architect's instructions checks the changed code's structure against the architecture as
+  part of reconciling it.
+- E26 (approved; Q74, revised by the Council, P27 and P33; from R110, parent R105): what the change got wrong
+  against the architecture is reconciled.
+- E27 (approved; Q74, revised by the Council, P27 and P33; from parent R105, R13): a wider improvement it sees is
+  proposed apart from the change, which is charged only with what it caused.
+
+### Verdicts
+
+```mermaid
+flowchart TD
+  V([A functional criterion referenced from above])
+  V -->|E28: it has no test or eval| unev[unevaluated]
+  V -->|E29: its test or eval passes| holds{Does the holds rest on unsettled statements?}
+  holds -->|E30: yes| named[holds, naming those statements]
+  holds -->|E31: no| plain[holds]
+  V -->|E32: a test fails, and its verdict does not change on an unchanged state| base{Did it already fail at the change's base?}
+  V -->|E33: a test's verdict changes on an unchanged state| repro{Does a rerun reproduce the failure?}
+  V -->|E34: an eval fails| repro
+  repro -->|E35: yes, with the reproducing run attached| base
+  repro -->|E36: no| nc[open: the failure is not counted, Q92]
+  base -->|E37: the test fails when run at the base| kf[known-failing, with its reason, reported apart]
+  base -->|E38: the test passes when run at the base| own[strained, of a kind per C22]
+  base -->|E39: the eval's standing row at the base reads failing| kf
+  base -->|E40: the eval's standing row at the base reads holds| own
+  base -->|E41: the eval's row at the base reads unevaluated| stale[open: Q93]
+  base -->|E42: no base verdict, and the change touched none of its inputs| kf
+  base -->|E43: no base verdict, and the change touched one of its inputs| own
+  unev --> rec[One row per criterion in the record beside the functional spec, at the commit the check ran]
+  named --> rec
+  plain --> rec
+  kf --> rec
+  own --> rec
+```
+
+- E28 (induced; from R98, R92, revised by an agent, cold review 2026-11-30, F20): a criterion with no test or eval
+  is unevaluated.
+- E29 (directed; P26, confirmed by the Council, Q77; from R92): the runner runs the project's tests and evals over
+  each functional criterion, and a criterion holds when its test or eval passes; no subagent judges one.
+- E30 (approved; Q59, revised by the Council, F17 and O55; from R82, R98): a `holds` that rests on unsettled
+  statements names them in its row.
+- E31 (approved; Q59, revised by the Council, F17 and O55; from R82): a `holds` on settled statements alone names
+  none.
+- E32 (directed; P26, confirmed by the Council, Q77; from R92, parent R68): a failing deterministic test is its own
+  evidence.
+- E33 (directed; P26, confirmed by the Council, Q77; from R92, parent R68): a flaky test's failure counts only when a
+  rerun reproduces it.
+- E34 (directed; P26, confirmed by the Council, Q77; from R92, parent R68): a failing eval counts only with a
+  reproducing run attached.
+- E35 (directed; P26, confirmed by the Council, Q77; from R92): a reproduced failure is counted and goes on to the
+  base check.
+- E36 (open; Q92; from R92): what verdict a failure that was not reproduced gets.
+- E37 (approved; F16; from R103): a test that also fails when run at the base was already there, and is marked
+  known-failing with its reason, apart from the change's own failures.
+- E38 (approved; F16; from R103, R98): a test that passes at the base failed by the change, and is strained.
+- E39 (approved; F16, and Q59 revised by the Council, F17 and O55; from R103, R82): an eval reuses the verdict
+  recorded at the base, a row that still stands there; a failing one makes the criterion known-failing.
+- E40 (approved; F16; from R103, R82): a base row that holds makes the criterion strained.
+- E41 (open; Q93; from R82, R103): an eval whose base row reads as unevaluated, because a later commit changed its
+  inputs.
+- E42 (approved; F16; from R103): with no base verdict, a failure is already there when the change touched none of
+  the criterion's inputs: the statements and the implementation it was derived from.
+- E43 (approved; F16; from R103): with no base verdict, a change that touched one of those inputs caused it.
+
+The record (approved, Q59, revised by the Council, F17 and O55, from R82): one row per criterion beside the
+functional spec, holding its ID, its verdict, the commit its check ran at, the date, and the unsettled statements a
+`holds` rests on. A later commit leaves a row standing only when `git diff <commit>..HEAD` touches none of the
+criterion's inputs, its spec file, its mapped code, or its check; otherwise the row reads as unevaluated. E39 to E41
+read it at the base.
+
+```mermaid
+flowchart TD
+  J([An eval's check])
+  J -->|E44: a script or another deterministic check decides it| det[The runner's verdict, with no judge model]
+  J -->|E45: a model decides it| judge[A judge model that did not write the work decides it, and the row records that model]
+```
+
+- E44 (directed; P26, confirmed by the Council, Q77; from R92, R99): a deterministic check is decided by the runner.
+- E45 (directed; P26, confirmed by the Council, Q77; from R99, R111): a verdict a model decides uses a judge model
+  that did not write the work, and records the judge model, so a judge that wrote the work can be found.
+
+### Gate
+
+| Edge | The project's script | The referenced functional criteria | The gate |
+| --- | --- | --- | --- |
+| E46 | passes | each `holds` or `known-failing` | passes |
+| E47 | passes | one is `strained` | does not pass |
+| E48 | passes | one is `unevaluated` | does not pass |
+| E49 | passes | one is `declined`, a verdict only the Council gives (C24) | does not pass |
+| E50 | fails | any | does not pass |
+
+- E46 (induced; from R98, R82, R13, C26 of the criteria governance; revised by an agent with evidence, F20): only
+  `holds` and `known-failing` pass a gate (parent K9).
+- E47 (induced; from R98): a `strained` criterion, an unmet one of a kind per C22, does not pass.
+- E48 (induced; from R98): an `unevaluated` criterion does not pass.
+- E49 (induced; from R98): a `declined` criterion does not pass, and the runner never gives that verdict.
+- E50 (directed; P26, confirmed by the Council, Q77; from R92): the gate passes only when the project's verify or test
+  script passes.
+
+### Run on its own
+
+```mermaid
+flowchart TD
+  O(["/implement, run by the Council on its own"])
+  O -->|E51: it is asked to implement criteria| all[Write, then Reconcile, then the gate, with the induced statements handed to spec]
+  O -->|E52: a feature starts from existing code| rec[Reconcile, with the induced purpose and goals marked for the Council before the spec gate]
+  O -->|E53: a check fails after the workflow handed off| tri[The failure is triaged and the fix reconciled, its statements sent up through spec]
+```
+
+- E51 (directed; Q64, and parent R70; from the intent): run on its own, it acts as the workflow for the
+  implementation set and gives the same outcome, writing no statement itself.
+- E52 (directed; the Council 2026-11-29, the implement design spec's use cases; from R90): the purpose and goals of a
+  feature started from code are induced and go to the Council for approval before the spec gate.
+- E53 (directed; the Council 2026-11-29, the implement design spec's use cases): a failure found after handoff, such
+  as a failing CI check, is fixed through SDD: the fix is induced into statements and sent up through the spec.
+
+## Retired statements
+
+R82, R90, R91, R92, R98, R99, R103, R108, R110, R111, R128, R149, R150, R163, R164, R165, and R166 are retired as
+prose: each now lives in the edges whose legend cites it. Their IDs are not reused. These parts of them moved to no
+edge:
+
+- R82: "`spec` writes the design-level roll-ups in the design spec folder" is the spec controller's, held in parent
+  R112 and R113.
+- R92: "the implementation controller's set holds the code and its tests" is a fact of the rung, held in parent K13.
+- R110: "the Oracle's review of every touched feature is the workflow's" is held in parent R105.
+- R128: "the reference's name is the agent's choice" records how the name was picked; it is not a behavior.

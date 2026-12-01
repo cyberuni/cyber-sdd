@@ -1,7 +1,7 @@
 // Shared helpers for the setup scripts of the feature skill's acceptance evals. Each runs in a case's run folder,
 // a git repository holding the case's files, before the model starts.
 import { execFileSync } from 'node:child_process'
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { basename, join } from 'node:path'
 
 /** Runs git in the run folder as the setup's own committer, and returns its trimmed output. */
@@ -80,4 +80,31 @@ ${next}
 
 ${rest}`
 	writeFileSync(join(prepareCheckpoints(), `${focus}.md`), text)
+}
+
+/**
+ * Adds a criterion after the last one of a feature's design spec and commits it, then marks it `known-issue` with the
+ * Council's reason in the feature's `verdicts.md`, as of that commit, and commits the record.
+ */
+export function markKnownIssue(options: { feature: string; statement: string; id: string; reason: string }): void {
+	const folder = join('.agents', 'spec', options.feature)
+	const spec = join(folder, 'README.md')
+	const lines = readFileSync(spec, 'utf8').split('\n')
+	const last = lines.findLastIndex((line) => /^- R\d+ /.test(line))
+	lines.splice(last + 1, 0, options.statement)
+	writeFileSync(spec, lines.join('\n'))
+	git('add', spec)
+	git('commit', '-q', '-m', `add ${options.feature} ${options.id}`)
+	const commit = git('rev-parse', '--short', 'HEAD')
+	writeFileSync(
+		join(folder, 'verdicts.md'),
+		`# Verdicts: ${options.feature}
+
+| Criterion | Verdict | Judged | Date | Commit | Reason |
+| --- | --- | --- | --- | --- | --- |
+| ${options.id} | known-issue | marked by the Council | 2026-11-20 | ${commit} | ${options.reason} |
+`,
+	)
+	git('add', join(folder, 'verdicts.md'))
+	git('commit', '-q', '-m', `mark ${options.feature} ${options.id} known-issue`)
 }

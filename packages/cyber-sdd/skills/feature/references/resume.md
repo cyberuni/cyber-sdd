@@ -15,11 +15,13 @@ says.
    When work on several features is saved and none was named, ask the Council which to resume, and stop.
 2. **Take the settled statements as settled.** Read each statement the checkpoint records as settled, and each
    question it records as answered. Ask the Council none of them again.
-3. **Find what changed since the save.** Compare the checkpoint's commit with HEAD. When files changed, call
+3. **List the known issues.** Read the feature's verdict records and list each criterion marked `known-issue`, with
+   its reason, for the Council to pick up. List none when it has none.
+4. **Find what changed since the save.** Compare the checkpoint's commit with HEAD. When files changed, call
    `implement`'s Reconcile on the changed code, and reconcile the statements it induces with the spec as `update`
    does for an edit of the implementation. Run again each verdict that a later commit made
    unevaluated. When the changes already complete the next step, tell the Council and stop.
-4. **Continue** from the checkpoint's next step, through the loop of the command the work was in.
+5. **Continue** from the checkpoint's next step, through the loop of the command the work was in.
 
 ## Done when
 
@@ -33,3 +35,5 @@ says.
 - **C37.** When the saved work's branch is checked out in another checkout, the reply names where, and nothing
   changed here.
 - **C38.** When no work is saved, the reply says so, and no file changed.
+- **C46.** After a resume, the reply lists each of the feature's known issues with its reason for the Council to pick
+  up, and lists none when it has none.

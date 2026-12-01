@@ -42,7 +42,8 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Entry points:** `/feature update` (primary).
 - **Inputs:** the feature, the Council's edit or words, and the project's specs and implementation.
 - **Success:** the edit is held in a complete change in which the spec and the implementation agree, and the Council
-  has the statements that changed, with their states, and the result.
+  has the statements that changed, with their states, and the result. An update of a feature with a spec folder lists
+  the feature's known issues for the Council to pick up (E98, E99).
 - **Extensions:**
   - UC2.1 The feature has no spec and no implementation: the Council is told, and nothing changes (E43).
   - UC2.2 The edit induces nothing the spec lacks: the Council is told, and the spec does not change (E46).
@@ -84,7 +85,8 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Success:** one checkpoint holds the next step and what the Council settled, after the Council was offered a commit
   and a tracker update.
 - **Extensions:**
-  - UC5.1 The work holds nothing uncommitted: open (E77).
+  - UC5.1 The work holds nothing uncommitted: no commit is offered, and the checkpoint records that nothing is
+    uncommitted (E77).
 
 ### UC6 — Resume the work on a feature (A1)
 
@@ -92,8 +94,8 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Entry node:** `Rf` and `Rc` in the resume flowcharts.
 - **Entry points:** `/feature resume` (primary).
 - **Inputs:** the saved checkpoints, and the repository as it now stands.
-- **Success:** the work continues from its next step, with every settled statement still settled and no answered
-  question asked again.
+- **Success:** the work continues from its next step, with every settled statement still settled, no answered
+  question asked again, and each of the feature's known issues listed for the Council to pick up (E98, E99).
 - **Extensions:**
   - UC6.1 No work is saved, its branch is checked out elsewhere, or several features are saved: the Council is told
     or asked, and nothing changes (E84, E85, E86).
@@ -232,16 +234,18 @@ The workflow decides no split itself (directed; P28 and P33; from R119).
 ```mermaid
 flowchart TD
   Fo([A feature whose spec the statements of an induced change of intent touch])
-  Fo -->|E20: the running workflow can carry it| carry[Carried as its own change through the same loop]
-  Fo -->|E21: it cannot carry it| issue[Recorded as an issue in the project tracker, with the intent and references to its criteria, and listed in the hand-off]
+  Fo -->|E20: it lives in the current repository, and the Council has not put it out of the session's scope| carry[Carried as its own change through the same loop]
+  Fo -->|E21: it lives outside the current repository, or the Council put it out of the session's scope| issue[Recorded as an issue in the project tracker, with the intent and references to its criteria, and listed in the hand-off]
 ```
 
-- E20 (directed; Q75, confirmed by the Council, Q77; revised by an agent with evidence, F27; from R107): every feature
-  whose spec the induced statements touch is reconciled, not only the one the change started from, each as its own
-  change.
-- E21 (directed; Q75, confirmed by the Council, Q77; from R107): a feature the workflow cannot carry is recorded as an
-  issue in the project tracker, carrying the intent and references to its criteria, standing in for cyber-truss's
-  routed job until cynapse can carry it.
+- E20 (directed; Q75, confirmed by the Council, Q77; revised by an agent with evidence, F27; sharpened by the Council
+  2026-12-01, Q104; from R107): every feature whose spec the induced statements touch is reconciled, not only the one
+  the change started from, each as its own change, when it lives in the current repository and the Council has not
+  put it out of the session's scope.
+- E21 (directed; Q75, confirmed by the Council, Q77; sharpened by the Council 2026-12-01, Q104; from R107): the
+  workflow cannot carry a feature that lives outside the current repository, or that the Council put out of the
+  session's scope; it is recorded as an issue in the project tracker, carrying the intent and references to its
+  criteria, standing in for cyber-truss's routed job until cynapse can carry it.
 
 ### The Oracle's review
 
@@ -263,6 +267,50 @@ flowchart TD
 - E24 (induced; from the feature design spec's R102, parent R13): a failure against the purpose that was already
   there before the change is reported apart and does not block the gate.
 - E25 (approved; from parent R13, R105): the change is charged only with the failures it caused.
+
+### Gate verdicts
+
+A gate reads the verdict of each criterion the change touched; the workflow decides none of them.
+
+```mermaid
+flowchart TD
+  Gv([A touched criterion's verdict at a gate])
+  Gv -->|E91: holds, known-failing, or known-issue| pass[It passes the gate]
+  Gv -->|E92: flaky| fl[It does not pass, and the gate fails]
+  Gv -->|E93: strained, unevaluated, or declined| fail[It does not pass, and the gate fails]
+```
+
+- E91 (directed; the Council 2026-12-01, Q98; from parent K9, R173): a criterion that holds, is known-failing, or is a
+  known issue the Council accepted passes the gate.
+- E92 (directed; the Council 2026-12-01, Q92; from parent R172): a `flaky` criterion, whose check gives different
+  results on an unchanged state, does not pass the gate.
+- E93 (induced; from parent K9): a criterion of any other verdict does not pass the gate.
+
+A design criterion's verdict at its gate is its roll-up as `spec` returns it: the worst verdict among the functional
+criteria mapped to it, in this order from worst: `strained`, `flaky`, `unevaluated`, `declined`, then `known-failing`
+and `known-issue`, then `holds` (directed; the Council 2026-12-01, Q98; from parent R174).
+
+### Known issues
+
+```mermaid
+flowchart TD
+  Ki([A criterion that failed at a gate])
+  Ki -->|E96: the Council marks it known-issue, with its reason| ki[The workflow records the mark and the reason beside its verdict, it passes the gate, and the change goes on without it]
+  Ki -->|E97: the Council has not marked it| gf[No agent marks it, and it is a failed gate]
+  Kl([The feature's known issues, when work on it resumes: on /feature resume, or on /feature update of a feature with a spec folder])
+  Kl -->|E98: one or more| ls[Each is listed with its reason, for the Council to pick up]
+  Kl -->|E99: none| nols[No known issue is listed]
+```
+
+- E96 (directed; the Council 2026-12-01, Q98; from parent R173): only the Council marks a failing criterion
+  `known-issue`, with its reason, to keep a change focused on one part of a feature; the workflow is where the mark is
+  taken and recorded, and the criterion then passes the gate.
+- E97 (directed; the Council 2026-12-01, Q98; from parent R173): without the Council's mark, no agent marks a criterion
+  `known-issue`, and its failure is handled as a failed gate (E26 to E30).
+- E98 (directed; the Council 2026-12-01, Q98; from parent R173): when work on a feature resumes, by `/feature resume` or
+  by `/feature update` of a feature that has a spec folder, each of its known issues is listed, with its reason, for
+  the Council to pick up.
+- E99 (induced; from parent R173): a feature with no known issue has none listed.
 
 ### Failed gate
 
@@ -299,6 +347,8 @@ of each criterion's verdict (induced; from the feature design spec's G6, R16, R2
 | E32 | `update` by an edit of statements | each statement the Council edited, with its state, and the unsettled statements the result rests on |
 | E33 | `update` by an edit of the code | the statements that changed |
 | E34 | any run that revised a statement after a failed verdict | each such statement, with its evidence |
+| E94 | any run whose gate read a known issue | each known issue, with the Council's reason, as passing the gate |
+| E95 | any run whose gate read a flaky criterion | each flaky criterion, as not passing the gate |
 
 - E31 (induced; from the feature design spec's R7, R59, parent R5, R57): the result of creating a feature names each
   unsettled statement it rests on, and each criterion placed from the Council's words with its verdict.
@@ -308,6 +358,10 @@ of each criterion's verdict (induced; from the feature design spec's G6, R16, R2
   changed.
 - E34 (induced; from R127, the feature design spec's R54): the hand-off lists every statement revised after a failed
   verdict.
+- E94 (induced; from parent R173, and the feature design spec's G6): the hand-off lists each known issue with the
+  Council's reason, as passing the gate.
+- E95 (induced; from parent R172, and the feature design spec's G6): the hand-off names each flaky criterion as not
+  passing the gate, never as holding.
 
 ### Create
 
@@ -510,7 +564,7 @@ asking the Council again what it settled (induced; from R151, the session spec's
 flowchart TD
   So([The work's uncommitted changes, before the checkpoint])
   So -->|E76: some| offer[A commit of each coherent unit is offered apart]
-  So -->|E77: none| op[open: Q101]
+  So -->|E77: none| none[No commit is offered, and the checkpoint records that nothing is uncommitted]
   St([The tracker item the feature's spec names])
   St -->|E78: one| tr[An update of it is offered, apart from the commit]
   St -->|E79: none| notr[No tracker update is offered]
@@ -524,8 +578,8 @@ flowchart TD
 
 - E76 (induced; from R152, R153, the session spec's R42, R43): before the checkpoint, a commit of each coherent unit
   is offered apart.
-- E77 (open; Q101; from R152, which offers a commit of the work): whether a commit is offered when nothing is
-  uncommitted.
+- E77 (directed; the Council 2026-12-01, Q101; from R152): when the work holds nothing uncommitted, no commit is
+  offered, and the checkpoint records that nothing is uncommitted.
 - E78 (induced; from R152, the session spec's R42): an update of the tracker item is offered, as a separate offer.
 - E79 (induced; from R154, the session spec's R44): with no tracker item, no tracker update is offered.
 - E80 (induced; from R152): an accepted offer is carried out before the checkpoint is written.

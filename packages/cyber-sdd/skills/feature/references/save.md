@@ -10,13 +10,14 @@ This verb runs no loop. It saves through `repobuddy:checkpoint`, and adds the tw
    Council when it is neither. Read its spec for each statement's ID and state, each question answered and open, and
    the tracker item under References, if there is one. Read `git status` for the uncommitted changes.
 2. **Offer the commit.** When the work holds uncommitted changes, offer the Council a commit of each coherent unit
-   apart, with `repobuddy:commit`. Note each change the Council declines as not committed.
+   apart, with `repobuddy:commit`. Note each change the Council declines as not committed. When it holds none, offer
+   no commit, and note that nothing is uncommitted.
 3. **Offer the tracker update.** When the spec names a tracker item, offer to update it with the next step and the
    state of the work. Offer nothing when it names none.
 4. **Write the checkpoint.** Load `repobuddy:checkpoint` and run its `save`, with the feature's name as the focus, so
    that an earlier checkpoint of this feature is replaced, not copied. Give it the next step first, then each settled
    statement with its state, each answered question with its answer, each open question, and each change not
-   committed. Write it whether the Council accepted or declined each offer.
+   committed, or that nothing is uncommitted. Write it whether the Council accepted or declined each offer.
 5. **Report** the checkpoint's path and its next step, what was committed, what was not, and what was posted to the
    tracker.
 
@@ -30,3 +31,5 @@ This verb runs no loop. It saves through `repobuddy:checkpoint`, and adds the tw
   checkpoint lists each declined change as not committed.
 - **C31.** After a second save of the same feature, one checkpoint holds the work, with the latest next step.
 - **C32.** When the Council declined both offers, the checkpoint was written and no commit or tracker update was made.
+- **C47.** When the work held nothing uncommitted, the reply offered no commit, and the checkpoint records that
+  nothing is uncommitted.

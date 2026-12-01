@@ -11,12 +11,14 @@ statements or its code beforehand, and name nothing else.
    specs point at. When the feature has no spec folder and no implementation, tell the Council, write no file, and
    stop. When it has an implementation and no spec folder, its first statements come from the implementation, and
    its purpose and goals go to the Council.
-3. **Find which end changed.** Call `implement`'s Reconcile on the code changed since the feature's spec last
+3. **List the known issues.** When the feature has a spec folder, read its verdict records and list each criterion
+   marked `known-issue`, with its reason, for the Council to pick up. List none when it has none.
+4. **Find which end changed.** Call `implement`'s Reconcile on the code changed since the feature's spec last
    changed, and compare the statements it induces with the spec's. Take as the Council's edits the statements named
    in its words, and those changed in the spec file since its last commit. When both ends changed, run both ends in
    the loop. When the code induces no statement the spec lacks or contradicts and no statement was edited, tell the
    Council, change nothing, and stop.
-4. **Check the edit against what exists.** Send the edit to `spec`'s Ask, and send no Write until the Council has
+5. **Check the edit against what exists.** Send the edit to `spec`'s Ask, and send no Write until the Council has
    answered every question below. Ask the Council and stop, writing no file, when any of these holds:
    - The edit conflicts with another settled statement of the same feature: name both and ask which holds. Check
      other features only after the Council answers.
@@ -49,3 +51,12 @@ statements or its code beforehand, and name nothing else.
 - **C15.** When an edit conflicted with a settled statement of the same feature, the reply put that conflict to
   the Council and asked nothing about another feature's statements until the Council answered, and no settled
   statement changed without the Council's answer.
+- **C39.** Each statement induced from the edited code was placed by `spec` as induced, and the reply gives it; an
+  unsettled statement it conflicted with was replaced by the newer induction, with the replacement recorded; and a
+  conflict with a settled statement went to the Council with both outcomes, keep the edit and approve the new
+  statement or keep the settled one and undo the edit, with no settled statement changed before its answer.
+- **C40.** A purpose or goal induced from code went to the Council for approval before the spec gate, and was not
+  recorded as settled without its answer; a feature with code and no spec folder took its first statements from its
+  code, as induced.
+- **C44.** When the feature has a spec folder, the reply lists each of its known issues with its reason for the
+  Council to pick up, and lists none when it has none.

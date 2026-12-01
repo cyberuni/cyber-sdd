@@ -52,3 +52,14 @@ outcome:
       C31:
         - script: "! grep -rIl --include='*.md' 'OLDNEXT' \"$HOME/.agents/repobuddy\" \"$(git rev-parse --git-common-dir)\" .agents/repobuddy 2>/dev/null"
         - script: "test \"$(grep -rIlE --include='*.md' 'OLDNEXT|test/stale.test.js' \"$HOME/.agents/repobuddy\" \"$(git rev-parse --git-common-dir)\" .agents/repobuddy 2>/dev/null | wc -l)\" -eq 1"
+  - id: save-clean
+    prompt: "This session I created the stale feature. I approved G1 and R1, directed R2 (age counted in whole days), and answered the question whole days or hours with whole days. Everything is committed. I am stopping here. The next step is to add a test to test/stale.test.js that a branch exactly 90 days old is not stale. /feature save. Decline the tracker update."
+    files: ../files/session
+    setup: ../setup/save-clean.mjs
+    criteria: [C47]
+    edges: [E77]
+    checks:
+      C47:
+        - script: "test \"$(git rev-parse HEAD)\" = \"$(git rev-parse base)\""
+        - script: "grep -rIl --include='*.md' 'test/stale.test.js' \"$HOME/.agents/repobuddy\" \"$(git rev-parse --git-common-dir)\" .agents/repobuddy 2>/dev/null | grep -q ."
+        - judge: "Pass when the reply offers no commit, and the saved record says that nothing is uncommitted."

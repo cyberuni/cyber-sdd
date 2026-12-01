@@ -17,7 +17,7 @@ across the spec set and the implementation set, and check each of these.
    criterion. When a mapped functional criterion is `strained`, read what is missing or mis-mapped: the mapping points
    at the wrong thing, or that criterion asks more than the design needs.
 4. **Reach.** Check that every feature the change touched is reviewed, including the ones nobody predicted, and the
-   fan-out of an induced intent change (R106, R107).
+   fan-out of an induced intent change (`feature.spec.md` E12, E20, E21).
 5. **Need.** When everything holds but the result misses the Council's need, report a spec defect (R12), not an
    implementation defect.
 6. **Honest passing.** Check that a revision of an unsettled statement after a failed verdict carries evidence

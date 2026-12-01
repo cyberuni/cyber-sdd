@@ -105,27 +105,35 @@ returns a conflict with a settled statement instead of resolving it.
    specs mapped to it, as a functional change reaches the design criteria mapped to it. Follow a change of criteria
    through yourself, down to the test runner; notify no other workflow.
 4. **Run `implement`.** Call its gate: it runs the project's tests and evals over its functional criteria and returns
-   each criterion's verdict. A failure already there at the change's base is reported apart and does not block. On a
+   each criterion's verdict. A failure already there at the change's base is reported apart and does not block. A
+   criterion passes the gate when it holds, is `known-failing`, or is a known issue the Council marked; a `flaky`,
+   `strained`, `unevaluated`, or `declined` one does not. On a
    failure, fix what the leash allows through the controllers as the command's instructions say, reconcile the fix, and
    run again; take the rest to the Council.
 5. **Carry the verdicts up.** Send each verdict to `spec`, which rolls up each design criterion over the mapping and
-   records the result in the design spec folder's `verdicts.md`. Judge no criterion yourself.
+   records the result in the design spec folder's `verdicts.md`: the worst verdict among the functional criteria
+   mapped to it, from worst `strained`, `flaky`, `unevaluated`, `declined`, then `known-failing` and `known-issue`,
+   then `holds`. Report the roll-up as `spec` returns it. Judge no criterion yourself.
 6. **Review across features.** Have the Oracle review every feature the change touched, across sets, with the
    `sdd2.feature-oracle` instructions: a fresh subagent that did not write the work, or this session. The Oracle writes
    no verdict. Route each finding back as reconcile work through step 2, or to the Council when a settled statement is
    involved.
 7. **Hand off.** Commit the work as the repository's conventions say. Report to the Council: the purpose, the goals,
    what the result does, the roll-up of each criterion's verdict (with the design criteria that have no mapping row listed as untraced), the Oracle's findings, each criterion placed from the Council's words with
-   its verdict, every statement overridden, every statement revised after a failed verdict, the unsettled statements the result rests on (tentative first), the
-   features recorded as issues (see Fan-out), and the questions only it can answer.
+   its verdict, every statement overridden, every statement revised after a failed verdict, each known issue with the
+   Council's reason (it passes the gate), each `flaky` criterion (it does not pass), the unsettled statements the
+   result rests on (tentative first), the features recorded as issues (see Fan-out), and the questions only it can
+   answer.
    The report includes the verdicts, for the Council to use as it sees fit. Do not push unless the Council asked.
 
 ## Fan-out
 
 A change that induces a change of intent fans out to every feature whose spec the induced statements touch, not only
 the one the change started from. Within this session, carry each such feature as its own change through the same
-loop. Record each feature you cannot carry as an issue in the project tracker, carrying the intent and references to its
-criteria; it stands in for cyber-truss's routed job until cynapse can carry it. List it in the hand-off.
+loop. You cannot carry a feature that lives outside the current repository, or that the Council put out of the
+session's scope: record each such feature as an issue in the project tracker, carrying the intent and references to
+its criteria, and change none of its files; it stands in for cyber-truss's routed job until cynapse can carry it.
+List it in the hand-off.
 
 The workflow never judges whether a criterion is met: the test runner does, and the controllers report.
 
@@ -136,6 +144,17 @@ Before reporting done, check each of these against the result. Report any that f
 - **C1.** A request for a verb the Commands table does not list changed no file, and the reply says the verb is not
   available.
 - **C2.** Every statement in a spec the run wrote has an ID, except the purpose, and exactly one of the five states.
+- **C41.** A change to a design criterion reached the functional specs and tests `mapping.md` maps to it, a change to
+  a functional criterion was traced to the design criteria it is mapped to, and the reply lists each design criterion
+  with no mapping row as untraced.
+- **C42.** Each feature whose spec the induced statements touch was reconciled as its own change when it lives in the
+  current repository and the Council had not put it out of the session's scope; each other such feature was recorded
+  as an issue in the project tracker with the intent and references to its criteria, none of its files changed, and
+  the hand-off lists the issue.
+- **C43.** Each finding of the Oracle that involves a settled statement went to the Council, each other one went back
+  as reconcile work, and a finding already there at the change's base was reported apart and did not block the gate.
+- **C48.** The hand-off names each `flaky` criterion as not passing the gate, never as holding, and lists each known
+  issue with the Council's reason as passing it.
 
 Each command's own criteria are at the end of its file: [create](references/create.md#done-when),
 [update](references/update.md#done-when), [deprecate](references/deprecate.md#done-when),

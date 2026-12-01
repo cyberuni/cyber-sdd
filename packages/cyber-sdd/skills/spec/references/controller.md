@@ -46,7 +46,8 @@ set and whether the set already holds it.
 | no lean, such as "not sure" | an open question | none |
 
 When words fit either intent or a statement below it, place them as intent.
-When words could be either a goal or a constraint, place them as a goal. A goal clear enough to check can serve as a
+When words could be either a goal or a constraint, place them as a goal: words that name an outcome the feature must
+keep delivering, such as "must stay restorable for a year", are such words, even when they read as a limit. A goal clear enough to check can serve as a
 criterion as it stands, or be restated as criteria derived through the use cases and the decision graph (parent R1,
 R187).
 

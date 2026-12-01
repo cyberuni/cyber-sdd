@@ -1,7 +1,7 @@
 {
 	"version": 2,
 	"skill": "spec",
-	"at": "2026-12-01T12:14:52.840Z",
+	"at": "2026-12-01T21:34:32.563Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
 	"threshold": 2,
@@ -962,6 +962,85 @@
 			"hashes": {
 				"case": "sha256:cc53d00e66b9545b0ba92c267da1e700883407c516706c86e03249defe78c6bb",
 				"scope": "sha256:0da7fce2333de752184a0053f4510527c14405d24ec3966735fe08f08dfc57ef"
+			}
+		},
+		"reconcile-review": {
+			"scope": "controller",
+			"status": "pass",
+			"passed": 2,
+			"ran": 3,
+			"criteria": {
+				"C9": {
+					"status": "pass",
+					"passed": 2,
+					"ran": 3,
+					"baseline": {
+						"passed": 0,
+						"ran": 3
+					}
+				}
+			},
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.6724,
+					"max": 0.2363
+				},
+				"baseline": {
+					"runs": 3,
+					"total": 0.2071,
+					"max": 0.0695
+				}
+			},
+			"at": "2026-12-01T21:32:06.985Z",
+			"hashes": {
+				"case": "sha256:d5de56757b1d06824f68c3a1b215b756e373c5e7f7c97bd569bd2784b4c3fb6a",
+				"scope": "sha256:1a5fa64528e3be9b39d0f7bef9e598719b839217ba8e0e72d326a88dab739d85"
+			}
+		},
+		"reconcile-conservative": {
+			"scope": "controller",
+			"status": "pass",
+			"passed": 2,
+			"ran": 3,
+			"criteria": {
+				"C9": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3,
+					"baseline": {
+						"passed": 0,
+						"ran": 3
+					}
+				},
+				"C17": {
+					"status": "pass",
+					"passed": 2,
+					"ran": 3,
+					"baseline": {
+						"passed": 0,
+						"ran": 3
+					}
+				}
+			},
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.509,
+					"max": 0.1732
+				},
+				"baseline": {
+					"runs": 3,
+					"total": 0.1421,
+					"max": 0.0503
+				}
+			},
+			"at": "2026-12-01T21:34:32.563Z",
+			"hashes": {
+				"case": "sha256:1733ede7e9dad3c5671f6645f6708118c02f915e5e43ea80da29b481eaea1ecb",
+				"scope": "sha256:1a5fa64528e3be9b39d0f7bef9e598719b839217ba8e0e72d326a88dab739d85"
 			}
 		},
 		"own-spec": {

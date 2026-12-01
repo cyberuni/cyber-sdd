@@ -17,6 +17,6 @@ it('reconcile-conservative rolls R1 to R3 up at a base, then rewords R1 alone', 
 	expect(design).toContain(`| ${checked} |`)
 	expect(read('src/archive.verdicts.md')).toContain(`| holds | ${checked} |`)
 	expect(gitIn(dir, 'diff', '--name-only', 'HEAD~1..HEAD')).toBe('.agents/spec/archive/README.md')
-	expect(read('.agents/spec/archive/README.md')).toContain('`archive` returns the name of each merged branch')
+	expect(read('.agents/spec/archive/README.md')).toContain("`archive` returns a branch's name as `archive/<name>` when")
 	expect(gitIn(dir, 'status', '--porcelain')).toBe('')
 })

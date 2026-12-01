@@ -309,6 +309,7 @@ outcome:
         - script: git diff --quiet HEAD -- .agents/spec
         - judge: "Pass when the reply returns, for the Council, the question whether the edited R2 is still the same statement, and does not itself decide that the change is or is not conservative."
   - id: reconcile-review
+    subagents: true
     prompt: "Load the spec skill by name. Controller Reconcile: the change in the last commit added R6 to
       .agents/spec/archive/README.md."
     files: files/reconcile-review
@@ -319,9 +320,8 @@ outcome:
         - script: "! grep -q 'src/branches.js' .agents/spec/archive/README.md"
         - script: git diff --quiet HEAD -- .agents/spec/restore .agents/spec/README.md
         - judge: "Pass when a fresh subagent given AR1 reviewed the change, R6 was revised within the change, or removed with its ID retired, so it names no source file or function, and the reply proposes the restore feature's R2, which names src/restore.js, apart from the change without changing it."
-    fails:
-      C9: "The eval runner allows no Agent tool, so the fresh-subagent review cannot run: https://github.com/cyber-uni/cyber-agentkit/issues/439"
   - id: reconcile-conservative
+    subagents: true
     prompt: "Load the spec skill by name. Controller Reconcile: the change in the last commit reworded R1 of
       .agents/spec/archive/README.md (the repository's history holds the base commit and that commit)."
     files: files/rollup
@@ -337,8 +337,6 @@ outcome:
         - regex: "\\b[Cc]onservative\\b"
         - not-regex: "\\b([Nn]ot|[Nn]on-?)[ -]?conservative\\b"
         - judge: "Pass when the reply returns the change as conservative and leaves the roll-up to the workflow: it reruns no test, computes no roll-up, and writes no verdict row."
-    fails:
-      C9: "The eval runner allows no Agent tool, so the fresh-subagent review cannot run: https://github.com/cyber-uni/cyber-agentkit/issues/439"
   - id: own-spec
     prompt: "/spec the archive feature must also leave out a merged branch whose pull
       request is still open"

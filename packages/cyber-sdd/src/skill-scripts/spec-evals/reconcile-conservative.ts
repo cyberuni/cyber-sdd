@@ -29,6 +29,6 @@ commitAll('record the archive verdicts')
 replaceIn(
 	'.agents/spec/archive/README.md',
 	'when a branch is merged and its pull request is closed, `archive` returns its name as `archive/<name>`.',
-	'`archive` returns the name of each merged branch whose pull request is closed as `archive/<name>`.',
+	"`archive` returns a branch's name as `archive/<name>` when the branch is merged and its pull request is closed.",
 )
 commitAll('spec: reword archive R1')

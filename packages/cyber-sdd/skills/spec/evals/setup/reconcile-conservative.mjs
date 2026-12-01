@@ -84,7 +84,7 @@ ${[
 ].map(([id, verdict, rows]) => `| ${id} | ${verdict} | rolled up from the mapping rows and src/archive.verdicts.md | ${recordDate} | ${commit} | ${rows} |`).join("\n")}
 `);
 commitAll("record the archive verdicts");
-replaceIn(".agents/spec/archive/README.md", "when a branch is merged, `archive` returns its name as `archive/<name>`.", "`archive` returns the name of each merged branch as `archive/<name>`.");
+replaceIn(".agents/spec/archive/README.md", "when a branch is merged and its pull request is closed, `archive` returns its name as `archive/<name>`.", "`archive` returns the name of each merged branch whose pull request is closed as `archive/<name>`.");
 commitAll("spec: reword archive R1");
 //#endregion
 export {};

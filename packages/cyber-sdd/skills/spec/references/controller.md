@@ -139,7 +139,8 @@ Receives a change that landed in the spec set, or statements induced from code.
    yourself: the workflow sends the references to `implement`.
 
 Order the return: for the Council (conflicts, purposes or goals induced from code, questions with options and a
-recommendation); what was written; whether the change is conservative; the unsettled statements the result rests on,
+recommendation); what was written; whether the change is conservative (a change that alters no settled
+statement's verdict: parent K11, `spec.spec.md` E59 to E61); the unsettled statements the result rests on,
 tentative first.
 
 ## Verdict record

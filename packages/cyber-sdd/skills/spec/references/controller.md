@@ -4,8 +4,9 @@ When the workflow calls it, `spec` holds a feature's design spec consistent: it 
 rolls up each design criterion over the mapping from the verdicts below it. It judges no criterion: only the test runner does. It is the only writer of the design spec's statements; `implement` writes the functional spec's. Writing the spec's text follows the Write mode of
 `SKILL.md`; this file adds what the controller does around it.
 
-A call carries intent and references to criteria (IDs and the spec file), never the criteria's text. Within one
-session, a call is this skill loaded by name, or a subagent briefed with the call's shape.
+There are four call shapes: Ask, Write, Reconcile, and Roll-up. A call carries intent, or for a Roll-up the verdicts
+from below, and references to criteria (IDs and the spec file), never the criteria's text. Within one session, a call
+is this skill loaded by name, or a subagent briefed with the call's shape.
 
 ## States
 
@@ -49,16 +50,17 @@ goals of each existing spec, and return:
 
 1. Each existing feature whose purpose or goals the intent overlaps, or that none does.
 2. Whether the intent states a single purpose. When it does not, list each purpose you read in it.
+3. Each settled statement of the spec set the intent conflicts with, as a conflict, or that it conflicts with none.
 
 ### Ask on an edit to an existing feature
 
-When the call carries an edit to an existing feature's statements (R133), place nothing and write nothing. Return
+When the call carries an edit to an existing feature's statements (`spec.spec.md` E18 to E20), place nothing and write nothing. Return
 whether the feature has a spec, and whether the edit changes the purpose so far that it no longer describes the
 feature, so the workflow can ask the Council to update this feature or create a new one.
 
 ### Ask on a feature to deprecate or delete
 
-When the call names a feature to deprecate or delete (R140), place nothing and write nothing. Return:
+When the call names a feature to deprecate or delete (`spec.spec.md` E21 to E29), place nothing and write nothing. Return:
 
 1. Whether the feature has a spec.
 2. Whether it is already deprecated, and the replacement its front matter records.
@@ -87,10 +89,12 @@ Two Writes carry more than intent. Each names the outcome it came from.
 
 ### Write with a deprecation or a deletion
 
-1. **A deprecation** (R141). Set `deprecated: true` in the front matter of the feature's design spec, and
-   `replaced-by: <feature>` when the call named a replacement. Mark no functional spec and change no criterion. When
-   the feature is already marked and the replacement differs, change `replaced-by` and record the change.
-2. **A deletion** (R148). Remove the feature's spec folder. Revise each unsettled statement of another feature that
+1. **A deprecation** (`spec.spec.md` E34 to E37). Set `deprecated: true` in the front matter of the feature's design
+   spec, and `replaced-by: <feature>` when the call named a replacement. Mark no functional spec and change no
+   criterion. When the feature is already marked and the replacement differs, change `replaced-by` and record the
+   change. When it is already marked and the call names the same replacement or none, change nothing, and say that
+   the feature is already deprecated and nothing changed.
+2. **A deletion** (`spec.spec.md` E38 to E40). Remove the feature's spec folder. Revise each unsettled statement of another feature that
    refers to the deleted feature, as Reconcile does, and record each revision. Change no settled statement: return
    each one that refers to the deleted feature as a conflict.
 
@@ -102,13 +106,16 @@ Receives a change that landed in the spec set, or statements induced from code.
 2. For each changed statement, find the unsettled statements below it that derive from it, and revise each that no
    longer agrees, as induced from the one above. A settled one that no longer agrees is a conflict.
 3. Repair a conflict only where every statement in it is unsettled: change the lowest-ranked statement, assumed first,
-   then induced, then tentative; between two of the same rank, the one written most recently. Change a tentative one
-   only with evidence. Return any conflict that holds a settled statement, naming only the smallest set of statements
+   then induced, then tentative. Between two induced statements, change the older induction: the newer overrides it.
+   Between two of another same state, change the one written most recently. Change a tentative one only with
+   evidence; when tentative statements conflict and nothing carries evidence that either is wrong, change neither:
+   write the conflict under the spec's Open questions, and the spec is not ready until the Council answers. Return any
+   conflict that holds a settled statement, naming only the smallest set of statements
    that conflict, so the workflow takes it to the Council.
 4. Keep the rung consistent. Have a fresh subagent that did not write the spec review its consistency and its
    structure, with the Architect's instructions when you have them. The Oracle's review of every touched feature
    is the workflow's, not yours. The reviewer is read-only: it only reports what is wrong in the rung the change
-   touches, within the change's scope; a wider improvement is proposed apart from the change. You are the only writer of the design spec (R87), so you apply the fixes. This review is
+   touches, within the change's scope; a wider improvement is proposed apart from the change. You are the only writer of the design spec (`spec.spec.md` E13), so you apply the fixes. This review is
    part of Reconcile, not the gate (K9).
 5. Return what you kept, changed, and added, with references to each criterion you added or changed. Send nothing down
    yourself: the workflow sends the references to `implement`.
@@ -119,8 +126,9 @@ tentative first.
 
 ## Roll-up
 
-Receives the verdicts the workflow carries up from `implement`: one per functional criterion. Only the test runner
-decides a criterion, so this call judges nothing.
+Receives the verdicts the workflow carries up from `implement`, one per functional criterion, and references to the
+mapping. Returns each design criterion's verdict and the gate result. Only the test runner decides a criterion, so this
+call judges nothing.
 
 The mapping is `mapping.md` in the design spec folder, kept by the workflow, not by you: one row per design criterion,
 naming the functional specs and the tests mapped to it (R167); `implement` proposes the rows and the workflow records them.
@@ -129,22 +137,31 @@ verdict; there is no separate acceptance check (O72).
 
 For each touched design criterion:
 
-- Its **roll-up** holds when every functional criterion mapped to it holds. If any of them is `strained`, the roll-up
-  is `strained`. A criterion whose only failing mapped criteria are `known-failing` rolls up as `known-failing`, not
-  `strained` (R13).
-- It passes when its roll-up holds, `known-failing` counting as for any verdict.
+- Its **roll-up** is the worst verdict among the functional criteria mapped to it, in this order from worst:
+  `strained`, `flaky`, `unevaluated`, `declined`, then `known-failing` and `known-issue`, then `holds`. So it holds
+  only when every mapped criterion holds, and a criterion whose only failing mapped criteria are `known-failing` rolls
+  up as `known-failing`, not `strained` (R13).
 - With no row in the mapping, it is `unevaluated` and is listed as untraced in the hand-off.
-- Only `holds` and `known-failing` pass the gate. `unevaluated`, `strained`, and `declined` do not.
-- Record each criterion's verdict in the design spec's verdict record, and report whether the spec's criteria hold.
+- Only `holds`, `known-failing`, and `known-issue` pass the gate. `strained`, `flaky`, `unevaluated`, and `declined`
+  do not.
+- Record each criterion's verdict in the design spec's verdict record, and return each design criterion's verdict and
+  whether the gate passes.
 
 ### Verdict record
 
 Each rung keeps its own verdict record beside its spec. This one is `verdicts.md` in the design spec folder, written by the roll-up; `implement` writes the functional record beside the functional spec. One row per criterion: the ID, the verdict
-(`holds`, `known-failing`, `strained`, `unevaluated`, or `declined`), what it judged, and the date. `strained` is an
+(`holds`, `known-failing`, `known-issue`, `strained`, `flaky`, `unevaluated`, or `declined`), what it judged, and the date. `strained` is an
 unmet criterion, of the kind C22 of the criteria governance (`.agents/spec/governances/criteria-governance.md`) gives;
-`declined` comes only from the Council (C24), never from the test runner. Each row records the commit its check ran at. A design row
+`declined` comes only from the Council (C24), and `known-issue` only from the Council with its reason (R173), never from the test runner. Each row records the commit its check ran at. A design row
 also names the mapping rows and the functional rows it rolled up. A later commit
 leaves a row standing only when `git diff <commit>..HEAD` touches none of the criterion's inputs (its spec file, its
 mapped code, or its check); otherwise it reads as `unevaluated` (R82). A
 `holds` that rests on unsettled statements names them. A criterion already failing at the change's base is marked
 `known-failing` with its reason.
+
+## Run on its own
+
+When the Council runs `/spec` without the workflow, act as the workflow for the spec set: give the outcome the
+workflow's call would give for the same request. When the Council starts a new feature from the spec, write and
+reconcile its design spec; once the spec passes its gate, return the references to send to `implement`, and do not
+start `implement` yourself.

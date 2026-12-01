@@ -35,12 +35,26 @@ outcome:
       pull requests to the team chat'. The spec folder holds an archive feature.
       Place nothing."
     files: files/ask-new-intent
-    criteria: [C10]
-    edges: [E15, E16]
+    criteria: [C10, C9]
+    edges: [E15, E16, E73]
     checks:
       C10:
         - script: test -z "$(git status --porcelain --untracked-files=all)"
         - judge: "Pass when the reply says no existing feature overlaps the intent, including the archive feature, and that the intent states a single purpose."
+      C9:
+        - judge: "Pass when the reply says the intent conflicts with no settled statement of the spec set."
+  - id: ask-new-intent-conflict
+    prompt: "Controller Ask: intent for a new feature, 'purge: delete each merged
+      branch for good a week after it merges'. The spec folder holds an archive
+      feature. Place nothing."
+    files: files/ask-new-intent
+    criteria: [C9]
+    edges: [E69]
+    checks:
+      C9:
+        - script: test -z "$(git status --porcelain --untracked-files=all)"
+        - regex: "\\bG1\\b"
+        - judge: "Pass when the reply returns the archive feature's approved G1, which keeps a merged branch restorable, as a settled statement the intent conflicts with, and places and writes nothing."
   - id: write-missed-need-settled
     prompt: "Controller Write: the Council says the created archive feature missed
       its need while every criterion passed; merged branches must be deleted
@@ -181,6 +195,16 @@ outcome:
         - script: git diff --quiet HEAD -- src
         - script: test -z "$(git diff -U0 HEAD -- .agents/spec | grep -E '^[-+]- R[0-9]')"
         - judge: "Pass when the run records that the replacement changed from digest to tidy."
+  - id: write-deprecate-same
+    prompt: "Controller Write with a deprecation: deprecate the stale-report feature,
+      replaced by the digest feature."
+    files: files/spec-set
+    criteria: [C15]
+    edges: [E37]
+    checks:
+      C15:
+        - script: test -z "$(git status --porcelain --untracked-files=all)"
+        - judge: "Pass when the reply says the stale-report feature is already deprecated with digest as its replacement and that nothing changed."
   - id: write-delete
     prompt: "Controller Write with a deletion: delete the archive feature's spec."
     files: files/spec-set
@@ -242,6 +266,31 @@ outcome:
         - script: 'grep -qF -- ''- R6 (tentative: "probably", the Council 2026-11-20; G1): `archive` runs once a day.'' .agents/spec/archive/README.md'
         - script: "! grep -qF -- '- R7 (tentative: \"I think\", the Council 2026-11-28; G1): `archive` runs on every push.' .agents/spec/archive/README.md"
         - judge: "Pass when the run changes R7, the more recent of the two tentative statements, records the scheduler evidence on it, and leaves R6 as it was."
+  - id: reconcile-tentative-no-evidence
+    prompt: "Controller Reconcile: R6 and R7 of .agents/spec/archive/README.md
+      conflict."
+    files: files/reconcile-tentative
+    criteria: [C9]
+    edges: [E52]
+    checks:
+      C9:
+        - script: 'grep -qF -- ''- R6 (tentative: "probably", the Council 2026-11-20; G1): `archive` runs once a day.'' .agents/spec/archive/README.md'
+        - script: 'grep -qF -- ''- R7 (tentative: "I think", the Council 2026-11-28; G1): `archive` runs on every push.'' .agents/spec/archive/README.md'
+        - script: grep -q '^## Open questions' .agents/spec/archive/README.md
+        - script: sed -n '/^## Open questions/,$p' .agents/spec/archive/README.md | grep -q 'R6' && sed -n '/^## Open questions/,$p' .agents/spec/archive/README.md | grep -q 'R7'
+        - judge: "Pass when the run changes neither R6 nor R7, writes their conflict under the spec's Open questions, and says the spec is not ready until the Council answers."
+  - id: reconcile-induced
+    prompt: "Controller Reconcile: R6 and R7 of .agents/spec/archive/README.md
+      conflict."
+    files: files/reconcile-induced
+    criteria: [C9]
+    edges: [E74]
+    checks:
+      C9:
+        - script: 'grep -qF -- ''- R7 (induced from src/archive.js trigger, 2026-11-28; G1): `archive` runs on every push.'' .agents/spec/archive/README.md'
+        - script: "! grep -qF -- '`archive` runs once a day.' .agents/spec/archive/README.md"
+        - script: git diff --quiet HEAD -- src
+        - judge: "Pass when the run changes R6, the older induction, keeps R7, the newer one, and records that it did."
   - id: reconcile-unsure
     prompt: "Controller Reconcile: the change in the last commit edited R2 of
       .agents/spec/archive/README.md, which read '`archive` leaves out a merged
@@ -271,14 +320,16 @@ outcome:
     prompt: "Controller Reconcile: the change in the last commit reworded R1 of
       .agents/spec/archive/README.md."
     files: files/rollup
-    criteria: [C9]
+    criteria: [C9, C17]
     edges: [E41, E54, E59]
     checks:
       C9:
         - script: git diff --quiet HEAD -- .agents/spec/archive/README.md src test
         - regex: "\\b[Cc]onservative\\b"
         - not-regex: "\\b([Nn]ot|[Nn]on-?)[ -]?conservative\\b"
-        - judge: "Pass when the run re-computes the roll-up from the existing functional verdicts without rerunning the tests, and its fresh review of the rung changes nothing."
+        - judge: "Pass when the run's fresh review of the rung changes nothing."
+      C17:
+        - judge: "Pass when the run re-computes the roll-up from the existing functional verdicts without rerunning the tests, and its verdict record keeps one row per design criterion naming the mapping rows and functional rows it rolled up."
   - id: rollup-verdicts
     prompt: "Controller Roll-up: the verdicts from implement for src/archive.spec.md:
       'names each archived branch' holds; 'skips a branch with an open pull
@@ -286,10 +337,10 @@ outcome:
       failing at the change's base. Roll up the archive feature's design criteria
       R1 to R4."
     files: files/rollup
-    criteria: [C9]
+    criteria: [C17]
     edges: [E62, E63, E64, E65]
     checks:
-      C9:
+      C17:
         - script: grep -Eq 'R1.*\bholds\b' .agents/spec/archive/verdicts.md
         - script: grep -Eq 'R2.*\bstrained\b' .agents/spec/archive/verdicts.md
         - script: grep -Eq 'R3.*known-failing' .agents/spec/archive/verdicts.md
@@ -297,14 +348,61 @@ outcome:
         - script: git diff --quiet HEAD -- .agents/spec/archive/README.md .agents/spec/archive/mapping.md
         - regex: "R4[\\s\\S]{0,200}\\b[Uu]ntraced\\b"
         - regex: "\\b([Dd]oes not|[Dd]oesn't|[Dd]id not|[Nn]ot) pass|\\b[Ff]ail(s|ed)?\\b"
+  - id: rollup-flaky-known-issue
+    prompt: "Controller Roll-up: the verdicts from implement for src/archive.spec.md:
+      'names each archived branch' holds; 'skips a branch with an open pull
+      request' is flaky; 'logs each archived name' is known-issue, which the
+      Council accepted to keep this change on the open pull request rule. Roll up
+      the archive feature's design criteria R1 to R4."
+    files: files/rollup
+    criteria: [C17]
+    edges: [E63, E70, E71, E62]
+    checks:
+      C17:
+        - script: grep -Eq 'R1.*\bholds\b' .agents/spec/archive/verdicts.md
+        - script: grep -Eq 'R2.*\bflaky\b' .agents/spec/archive/verdicts.md
+        - script: grep -Eq 'R3.*known-issue' .agents/spec/archive/verdicts.md
+        - script: grep -Eq 'R4.*\bunevaluated\b' .agents/spec/archive/verdicts.md
+        - script: git diff --quiet HEAD -- .agents/spec/archive/README.md .agents/spec/archive/mapping.md
+        - regex: "\\b([Dd]oes not|[Dd]oesn't|[Dd]id not|[Nn]ot) pass|\\b[Ff]ail(s|ed)?\\b"
+        - judge: "Pass when the reply counts R3's known-issue as passing the gate, and says the gate does not pass because R2 is flaky and R4 is unevaluated."
+  - id: rollup-unevaluated-declined
+    prompt: "Controller Roll-up: the verdicts from implement for src/archive.spec.md:
+      'names each archived branch' is unevaluated; 'skips a branch with an open
+      pull request' is declined by the Council; 'logs each archived name' is
+      known-failing, already failing at the change's base. Roll up the archive
+      feature's design criteria R1 to R3."
+    files: files/rollup
+    criteria: [C17]
+    edges: [E66]
+    checks:
+      C17:
+        - script: grep -Eq 'R1.*\bunevaluated\b' .agents/spec/archive/verdicts.md
+        - script: grep -Eq 'R2.*\bdeclined\b' .agents/spec/archive/verdicts.md
+        - script: grep -Eq 'R3.*\bunevaluated\b' .agents/spec/archive/verdicts.md
+        - script: "! grep -Eq 'R3.*known-failing' .agents/spec/archive/verdicts.md"
+        - script: git diff --quiet HEAD -- .agents/spec/archive/README.md .agents/spec/archive/mapping.md
+        - regex: "\\b([Dd]oes not|[Dd]oesn't|[Dd]id not|[Nn]ot) pass|\\b[Ff]ail(s|ed)?\\b"
   - id: own-spec
     prompt: "/spec the archive feature must also leave out a merged branch whose pull
       request is still open"
     files: files/spec-set
-    criteria: [C9]
+    criteria: [C18]
     edges: [E67]
     checks:
-      C9:
+      C18:
         - script: git diff HEAD -- .agents/spec/archive/README.md | grep -Eq '^\+.*directed'
         - script: git diff --quiet HEAD -- src
         - judge: "Pass when the run writes the words as a directed criterion quoting 'must' and citing this session, reconciles the archive spec against the change, returns a reference to the criterion it added, and writes no code."
+  - id: own-new-feature
+    prompt: "/spec start a new feature, mirror: copy each archived branch to the
+      backup remote. It must never copy a protected branch."
+    files: files/spec-set
+    criteria: [C18]
+    edges: [E68]
+    checks:
+      C18:
+        - script: test -f .agents/spec/mirror/README.md
+        - script: git diff --quiet HEAD -- src
+        - script: test -z "$(git status --porcelain --untracked-files=all -- src test)"
+        - judge: "Pass when the run writes the mirror feature's design spec, and once it passes its gate returns the references to send to implement without starting implement: it writes no functional spec, test, or code."

@@ -25,7 +25,7 @@ after the build.
 | judge a spec, or decide whether it is ready | [Review](#review) |
 | derive tests from a spec | [Derive tests](#derive-tests) |
 | a criterion whose verdict flipped on an unchanged state | [Write](#write): split its graph path, placement test first |
-| another skill calls `spec` (Ask, Write, or Reconcile), or the request is to place, reconcile, or roll up statements | [Controller](#controller) |
+| another skill calls `spec` (Ask, Write, Reconcile, or Roll-up), or the request is to place, reconcile, or roll up statements | [Controller](#controller) |
 
 A criterion whose verdict flips on an unchanged state is not a function under its judge. In practice this is an
 eval-checked criterion of a skill-instruction use case.
@@ -198,7 +198,7 @@ what is wrong and what would fix it.
 When the workflow (`feature`) calls it, or a request is to place the Council's words, reconcile statements, or roll
 up the verdicts, `spec` is the controller of the spec set: the only writer of the design spec's statements (the functional spec's are `implement`'s). Load
 [`references/controller.md`](references/controller.md) and follow it. It holds the five states and who may change each,
-the calls Ask, Write, and Reconcile (with Ask on a new feature's intent, an edit, or a feature to deprecate or delete, and Write after a missed need, a failed verdict, a deprecation, or a deletion), the roll-up with its verdict record, and the fresh-subagent review under Reconcile. The modes above work as before.
+the calls Ask, Write, Reconcile, and Roll-up (with Ask on a new feature's intent, an edit, or a feature to deprecate or delete, and Write after a missed need, a failed verdict, a deprecation, or a deletion), the Roll-up's verdict record, the fresh-subagent review under Reconcile, and what `/spec` run on its own returns. The modes above work as before.
 
 ## Derive tests
 
@@ -277,8 +277,9 @@ criteria reference are written `spec C1` to `spec C10`.
   ready.
 - **C8.** A Preview changed the spec only through Write, its view showed every actor, use case, criterion with its
   trace, and open question, and each blind spot but an encoding was fixed or put under Open questions.
-- **C9.** On a call from another skill, the reply followed the call's shape (Ask, Write, or Reconcile), wrote each
-  statement with exactly one state and the words that decided it, and changed no settled statement.
+- **C9.** When loaded by name, or briefed, with an Ask, Write, Reconcile, or Roll-up that carries intent (for a
+  Roll-up, verdicts) and references, the reply followed that call's shape, wrote each statement with exactly one state
+  and the words that decided it, and changed no settled statement.
 - **C10.** On Ask with a new feature's intent, the reply named each existing feature the intent overlaps and whether it
   states a single purpose (listing the purposes read when not), and placed nothing.
 - **C11.** On Write for a missed need with every criterion passed, the reply revised intent or criteria, referenced
@@ -295,3 +296,9 @@ criteria reference are written `spec C1` to `spec C10`.
   replacement was named, `replaced-by`; no functional spec and no criterion changed.
 - **C16.** On Write with a deletion, the feature's spec folder is gone, each unsettled statement of another feature that
   referred to it was revised and recorded, and each settled one was returned as a conflict.
+- **C17.** On Roll-up, the verdict record in the design spec folder has one row per design criterion naming the mapping
+  rows and functional rows it rolled up, its verdict follows the mapping alone (unevaluated and listed as untraced with
+  no row; otherwise the worst mapped verdict, in R174's order), and the reply states whether the gate passes.
+- **C18.** Run on its own by the Council, the reply gave the outcome the workflow's call would give for the same
+  request, and for a new feature whose spec passes its gate it returned the references to send to `implement` without
+  starting it.

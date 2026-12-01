@@ -33,11 +33,12 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 ### UC2 — Read a new feature's intent against the spec set (A1)
 
 - **Trigger:** an Ask with the intent for a feature the project does not have.
-- **Entry node:** `N` and `S` in the new-intent flowcharts.
+- **Entry node:** `N`, `S`, and `C` in the new-intent flowcharts.
 - **Entry points:** the `spec` skill's Ask call (primary), made by `feature`.
-- **Inputs:** the intent, and the purpose and goals of each existing spec.
-- **Success:** each overlapping feature, or that none overlaps, and whether the intent states a single purpose are
-  returned, and nothing is placed or written.
+- **Inputs:** the intent, the purpose and goals of each existing spec, and the settled statements of the spec set.
+- **Success:** each overlapping feature, or that none overlaps, whether the intent states a single purpose, and each
+  settled statement the intent conflicts with, or that it conflicts with none, are returned, and nothing is placed or
+  written.
 - **Extensions:** none, an Ask only reports, so every path reaches the goal.
 
 ### UC3 — Check an edit against the feature it names (A1)
@@ -92,7 +93,8 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Success:** the feature's design spec is marked deprecated in its front matter, naming the replacement when one was
   named, and no functional spec or criterion changes.
 - **Extensions:**
-  - UC7.1 The feature is already marked with the same replacement, or none is named: open (E37).
+  - UC7.1 The feature is already marked with the same replacement, or none is named: nothing changes, and the reply
+    says so (E37).
 
 ### UC8 — Remove a deleted feature's spec (A1)
 
@@ -120,21 +122,28 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   - UC9.1 A changed statement conflicts with a settled statement: it goes to the Council, naming only the smallest set
     of statements that conflict (E46, E48).
   - UC9.2 It cannot be told whether an edited criterion is the same statement: it goes to the Council (E61).
-  - UC9.3 The lowest-ranked statement in a conflict is tentative and there is no evidence: open (E52).
+  - UC9.3 Tentative statements conflict and nothing carries evidence that either is wrong: neither changes, the
+    conflict is written under the spec's Open questions, and the spec is not ready until the Council answers (E52).
 
 ### UC10 — Roll up the design criteria's verdicts (A1)
 
-- **Trigger:** the verdicts the workflow carries up from `implement`, one per functional criterion.
+- **Trigger:** a Roll-up call carrying the verdicts the workflow carries up from `implement`, one per functional
+  criterion.
 - **Entry node:** the roll-up table.
-- **Entry points:** the `spec` skill's roll-up (primary), called by `feature`.
-- **Inputs:** the functional verdicts, and the mapping in the design spec folder.
+- **Entry points:** the `spec` skill's Roll-up call (primary), made by `feature`, beside Ask, Write, and Reconcile.
+- **Inputs:** the functional verdicts, and references to the mapping in the design spec folder.
 - **Success:** each touched design criterion has a verdict from its roll-up over the mapping, recorded with the gate
-  result in the design spec's verdict record.
+  result in the design spec's verdict record, and each design criterion's verdict and the gate result are returned.
 - **Extensions:**
   - UC10.1 A design criterion has no row in the mapping: it is unevaluated and listed as untraced (E62).
   - UC10.2 A mapped functional criterion is strained: the design criterion is strained, and the gate does not pass
     (E64).
-  - UC10.3 A mapped functional criterion is unevaluated or declined, and none is strained: open (E66).
+  - UC10.3 A mapped functional criterion is unevaluated or declined, and none is strained or flaky: the design
+    criterion is `unevaluated` when one is, otherwise `declined`, and the gate does not pass (E66).
+  - UC10.4 A mapped functional criterion is flaky, and none is strained: the design criterion is flaky, and the gate
+    does not pass (E70).
+  - UC10.5 The failing mapped functional criteria are both `known-failing` and `known-issue`, and the rest hold: which
+    of the two the design criterion rolls up to is open (E72).
 
 ### UC11 — Run the spec set on its own (A2)
 
@@ -144,7 +153,8 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Inputs:** what the Council asks: words to place, a change to reconcile, or a new feature to start from the spec.
 - **Success:** the same outcome the workflow's calls give (parent R70).
 - **Extensions:**
-  - UC11.1 The Council starts a new feature from the spec: how the implementation follows is open (E68).
+  - UC11.1 The Council starts a new feature from the spec: once the spec passes its gate, the references to send to
+    `implement` are returned, and `implement` is not started (E68).
   - UC11.2 Those of UC1 and UC9, on the parts it runs.
 
 ## Decision graph
@@ -211,6 +221,9 @@ flowchart TD
   S([The purposes the intent states])
   S -->|E16: a single purpose| one[Returned as stating a single purpose]
   S -->|E17: not a single purpose| many[Returned as not stating one, listing each purpose read in it]
+  C([The intent, against each settled statement of the spec set])
+  C -->|E69: it conflicts with a settled statement| conf[That statement is returned as a conflict]
+  C -->|E73: it conflicts with none| nconf[Returned that it conflicts with no settled statement]
 ```
 
 - E14 (induced; from R122, induced from the workflow design's R8, UC1.1): an intent that overlaps the purpose or goals
@@ -219,6 +232,10 @@ flowchart TD
 - E16 (induced; from R122, induced from the workflow design's R10, UC1.3): an intent that states a single purpose is
   returned as such.
 - E17 (induced; from R122): an intent that does not state a single purpose returns each purpose read in it.
+- E69 (directed; the Council 2026-12-01, Q102): an intent that conflicts with a settled statement returns that
+  statement as a conflict.
+- E73 (directed; the Council 2026-12-01, Q102): an intent that conflicts with no settled statement returns that it
+  conflicts with none.
 
 On this Ask the controller places nothing and writes nothing (induced; from R122).
 
@@ -311,7 +328,7 @@ flowchart TD
   Dp -->|E34: not yet marked, and a replacement is named| both[deprecated: true and replaced-by: the replacement, in the design spec's front matter]
   Dp -->|E35: not yet marked, and none is named| bare[deprecated: true alone]
   Dp -->|E36: already marked, and the named replacement differs| chg[replaced-by changed, and the change recorded]
-  Dp -->|E37: already marked, and the same replacement or none is named| op[open: Q96]
+  Dp -->|E37: already marked, and the same replacement or none is named| op[Nothing changes, and the reply says so]
 ```
 
 - E34 (directed; Q78, 2026-11-30; from R141): the design spec's front matter gets `deprecated: true` and
@@ -319,8 +336,8 @@ flowchart TD
 - E35 (directed; Q78, 2026-11-30; from R141): with no replacement named, it gets `deprecated: true` alone.
 - E36 (directed; Q78, 2026-11-30; from R141): a feature already marked whose named replacement differs gets
   `replaced-by` changed, and the change recorded.
-- E37 (open; Q96; from R141, which names only a replacement that differs): what a Write with a deprecation does for a
-  feature already marked, when the same replacement or none is named.
+- E37 (directed; the Council 2026-12-01, Q96, as the workflow design's R34; from R141): a Write with a deprecation for
+  a feature already marked, naming the same replacement or none, changes nothing, and the reply says so.
 
 On every path, it marks no functional spec, since one can serve several features, and changes no criterion
 (directed; Q78, 2026-11-30; from R141).
@@ -353,7 +370,7 @@ flowchart TD
 - E41 (directed; from R88): a change that landed in the spec set is reconciled by the spec controller.
 - E42 (induced; from R96, revised by an agent, cold review 2026-11-30, F21): a conflict among statements induced from
   code is reconciled by the spec controller, as the only writer of the design spec's statements, in the repair order
-  of E48 to E53.
+  of E48 to E53 and E74.
 
 ```mermaid
 flowchart TD
@@ -387,8 +404,9 @@ flowchart TD
 | E49 | all unsettled, the lowest-ranked is assumed | that assumed one |
 | E50 | all unsettled, none assumed, the lowest-ranked is induced | that induced one |
 | E51 | all tentative, and the call carries evidence | a tentative one, with the evidence recorded |
-| E52 | all tentative, and the call carries no evidence | open (Q97) |
-| E53 | two or more share the lowest rank | the one written most recently |
+| E52 | all tentative, and nothing carries evidence that one is wrong | none: the conflict is written under the spec's Open questions, and the spec is not ready until the Council answers |
+| E74 | two or more induced share the lowest rank | the older induction, which the newer overrides |
+| E53 | two or more of another unsettled state share the lowest rank | the one written most recently |
 
 - E48 (approved; from R80, parent R53, R67): a conflict that holds a settled statement is not repaired by an agent,
   and goes to the Council naming only the smallest set of statements that conflict.
@@ -396,9 +414,13 @@ flowchart TD
 - E50 (approved; from R80, R96): with no assumed statement in it, the induced one is changed.
 - E51 (approved; from R80, parent K7): with only tentative statements in it, a tentative one is changed, and only with
   evidence, which is recorded.
-- E52 (open; Q97; from R80, parent K7): what happens to a conflict among tentative statements when the call carries no
-  evidence.
-- E53 (approved; from R80): between two of the same rank, the one written most recently is changed.
+- E52 (directed; the Council 2026-12-01, Q108, parent R179; from R80, parent K7): when tentative statements conflict
+  and nothing carries evidence that either is wrong, neither changes; the conflict is written under the spec's Open
+  questions, and the spec is not ready until the Council answers.
+- E53 (approved; from R80; revised by the Council 2026-12-01, F36, parent R180, which leaves induced statements to
+  E74): between two of the same unsettled state other than induced, the one written most recently is changed.
+- E74 (directed; the Council 2026-12-01, F36, parent R180, K2): between two conflicting induced statements, the newer
+  induction overrides the older, so the older one is changed.
 
 ```mermaid
 flowchart TD
@@ -447,7 +469,9 @@ flowchart TD
 ### Roll-up
 
 One row per touched design criterion, over the mapping in the design spec folder, not over the functional criteria's
-own citations (parent R113). The roll-up alone decides a design criterion's verdict (directed, O72).
+own citations (parent R113). The roll-up alone decides a design criterion's verdict (directed, O72): the worst verdict
+among the functional criteria mapped to it, in this order from worst: `strained`, `flaky`, `unevaluated`, `declined`,
+then `known-failing` and `known-issue`, then `holds` (directed; the Council 2026-12-01, Q98, parent R174).
 
 | Edge | Its row in the mapping | The mapped functional verdicts | Its verdict | The gate |
 | --- | --- | --- | --- | --- |
@@ -455,7 +479,10 @@ own citations (parent R113). The roll-up alone decides a design criterion's verd
 | E63 | one | each `holds` | `holds` | passes |
 | E64 | one | one is `strained` | `strained` | does not pass |
 | E65 | one | each failing one is `known-failing`, and the rest hold | `known-failing` | passes |
-| E66 | one | one is `unevaluated` or `declined`, and none is `strained` | open (Q98) | does not pass |
+| E66 | one | one is `unevaluated` or `declined`, and none is `strained` or `flaky` | `unevaluated` when one is, otherwise `declined` | does not pass |
+| E70 | one | one is `flaky`, and none is `strained` | `flaky` | does not pass |
+| E71 | one | each failing one is `known-issue`, and the rest hold | `known-issue` | passes |
+| E72 | one | the failing ones are both `known-failing` and `known-issue`, and the rest hold | open (Q109s) | passes |
 
 - E62 (directed; from R79, parent R112): a design criterion with no row in the mapping is unevaluated and listed as
   untraced.
@@ -465,12 +492,21 @@ own citations (parent R113). The roll-up alone decides a design criterion's verd
   pass the gate.
 - E65 (directed; from R79, parent R13, R112): it is known-failing, not strained, when its only failing mapped criteria
   are known-failing, and passes the gate as a known-failing verdict does.
-- E66 (open; Q98; from R79, parent R65, K9): what a design criterion rolls up to when a mapped functional criterion is
-  unevaluated or declined and none is strained. Either way the gate does not pass (parent K9).
+- E66 (directed; the Council 2026-12-01, Q98, parent R174; from R79, parent R65, K9): when a mapped functional
+  criterion is unevaluated or declined and none is strained or flaky, the design criterion is `unevaluated` when one
+  is, otherwise `declined`, and the gate does not pass.
+- E70 (directed; the Council 2026-12-01, Q92 and Q98, parent R172, R174): when a mapped functional criterion is flaky
+  and none is strained, the design criterion is `flaky`, and the gate does not pass.
+- E71 (directed; the Council 2026-12-01, Q98, parent R173, R174): when each failing mapped functional criterion is a
+  known issue the Council accepted and the rest hold, the design criterion is `known-issue`, and passes the gate.
+- E72 (open; Q109s; from parent R174, which ranks `known-failing` and `known-issue` together): which verdict a design
+  criterion rolls up to when its failing mapped criteria are both `known-failing` and `known-issue`. Either way the
+  gate passes (parent K9).
 
 The record (directed; from R79): each design criterion's roll-up and the gate result are recorded in the spec folder's
 verdict record, one row per criterion naming the mapping rows and the functional rows it rolled up, and the reply says
-whether the spec's criteria hold.
+whether the spec's criteria hold. The Roll-up call returns each design criterion's verdict and the gate result
+(directed; the Council 2026-12-01, O89).
 
 ### Run on its own
 
@@ -478,14 +514,13 @@ whether the spec's criteria hold.
 flowchart TD
   Ow(["/spec, run by the Council on its own"])
   Ow -->|E67: it is asked to place words or reconcile a change| all[Placed, written, and reconciled as the workflow's calls do, with the same outcome]
-  Ow -->|E68: the Council starts a new feature from the spec| nf[open: how the implementation follows once the spec passes its gate, Q99]
+  Ow -->|E68: the Council starts a new feature from the spec| nf[Once the spec passes its gate, the references to send to implement are returned, and implement is not started]
 ```
 
 - E67 (directed; Q64, and parent R70; from the intent): run on its own, it acts as the workflow for the spec set and
   gives the same outcome the workflow's calls give.
-- E68 (open; Q99; from the spec design spec's use case, the Council 2026-11-29): once the spec of a new feature passes
-  its gate, the implementation follows as in the feature workflow; whether `/spec` hands off to `implement` itself, or
-  returns for the Council to run it, is not settled.
+- E68 (directed; the Council 2026-12-01, Q99; from the spec design spec's use case, the Council 2026-11-29): once the
+  spec of a new feature passes its gate, `/spec` returns the references to send to `implement`, and does not start it.
 
 ## Retired statements
 

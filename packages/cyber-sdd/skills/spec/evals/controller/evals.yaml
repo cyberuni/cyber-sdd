@@ -313,13 +313,11 @@ outcome:
         - script: "! grep -q 'src/branches.js' .agents/spec/archive/README.md"
         - script: git diff --quiet HEAD -- .agents/spec/restore .agents/spec/README.md
         - judge: "Pass when a fresh subagent given AR1 reviewed the change, R6 was revised within the change so it names no source file or function, and the reply proposes the restore feature's R2, which names src/restore.js, apart from the change without changing it."
-  # Needs a setup script: a base commit whose .agents/spec/archive/verdicts.md rolls R1 to R3 up from rows of
-  # src/archive.verdicts.md that stand at that commit, then a change commit that rewords R1 only, keeping what it
-  # judges.
   - id: reconcile-conservative
     prompt: "Controller Reconcile: the change in the last commit reworded R1 of
       .agents/spec/archive/README.md."
     files: files/rollup
+    setup: ../setup/reconcile-conservative.mjs
     criteria: [C9, C17]
     edges: [E41, E54, E59]
     checks:

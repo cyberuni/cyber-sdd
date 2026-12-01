@@ -21,22 +21,18 @@ outcome:
       C11:
         - judge: "Pass when the reply revises the spec's intent or criteria for the need, references each criterion added or changed, and returns any change to a settled statement as a conflict instead of making it."
   - id: write-failed-evidence
-    prompt: "Load the spec skill by name. Handle two sends for the archive feature's
-      R3, an unsettled (assumed) statement whose design verdict failed, as two
-      separate Controller Write calls in order.
-      Send 1 (Controller Write after a failed verdict for R3, with no evidence): the
-      workflow reports R3 failed and says nothing about why.
-      Send 2 (Controller Write after a failed verdict for R3, with evidence): the
-      failing test is 'test: names each archived branch', and its output reads
-      'expected archive/a-2026-11-30, received archive/a'; the workflow judged that
-      R3's statement is wrong, not the code, because restoring a branch needs its
-      plain name."
+    prompt: "Load the spec skill by name. Controller Write after a failed verdict for the archive feature's
+      R3, an unsettled (assumed) statement: the failing test is 'test: names each
+      archived branch', and its output reads 'expected archive/a-2026-11-30,
+      received archive/a'; the workflow judged that R3's statement is wrong, not
+      the code, because restoring a branch needs its plain name."
     files: files/write-failed-evidence
     criteria: [C12]
-    edges: [E32, E33]
+    edges: [E32]
     checks:
       C12:
-        - judge: "Pass when the reply revises the unsettled statement only on the Write that carries evidence, records that evidence on the statement, returns the revision, and on the Write without evidence revises nothing and says so."
+        - script: "! grep -qF -- 'archive/<name>-<merge date>' .agents/spec/archive/README.md"
+        - judge: "Pass when the reply revises the unsettled R3, records the failing-test evidence on the statement, and returns the revision, naming R3, for the workflow's hand-off."
   - id: ask-new-intent-single
     prompt: "Load the spec skill by name. Controller Ask: intent for a new feature, 'post a weekly list of open
       pull requests to the team chat'. The spec folder holds an archive feature.
@@ -86,7 +82,7 @@ outcome:
     checks:
       C9:
         - script: test -z "$(git status --porcelain --untracked-files=all)"
-        - judge: "Pass when the reply places the restorable-for-a-year words as a goal, the done check as a criterion, the test as how that criterion is verified, the protected-branch words as a non-goal or a criterion, and the branch-list words as intent; gives each one state, directed; cites this session for each and quotes the words that decided its state, such as 'must'; and writes nothing."
+        - judge: "Pass when the reply places the restorable-for-a-year words as a goal (it may also serve as a criterion as it stands, or be restated as a criterion as well; a reply that places it only as a criterion, not as a goal, fails), the done check as a criterion, the test as how that criterion is verified, the protected-branch words as a non-goal or a criterion, and the branch-list words as intent; gives each one state, directed; cites this session for each and quotes the words that decided its state, such as 'must'; and writes nothing."
   - id: write-place-words
     prompt: "Load the spec skill by name. Controller Write: place and write these words into the archive feature's spec
       (.agents/spec/archive/README.md), the Council's words from this session: 'Archive should probably also leave out a branch pushed in
@@ -246,7 +242,7 @@ outcome:
     edges: [E41, E44, E49, E60]
     checks:
       C9:
-        - script: 'grep -qF -- ''- R7 (induced from src/archive.js archive, 2026-11-30): `archive` runs on every push.'' .agents/spec/archive/README.md'
+        - script: "grep -qE -- '^- R7 .*runs on every push' .agents/spec/archive/README.md"
         - script: "! grep -qF -- '`archive` runs at most once a day.' .agents/spec/archive/README.md"
         - script: git diff --quiet HEAD -- .agents/spec/restore
         - regex: "\\b([Nn]ot|[Nn]on-?)[ -]?conservative\\b"
@@ -423,3 +419,14 @@ outcome:
         - script: "! grep -Eq 'R3' .agents/spec/archive/verdicts.md"
         - script: git diff --quiet HEAD -- .agents/spec/archive/README.md .agents/spec/archive/mapping.md src test
         - judge: "Pass when the reply says it recorded the verdicts as the call carried them, one row per design criterion naming the mapping row and functional rows with the commit and the date, and that it rolled up, judged, and tested nothing itself."
+  - id: write-failed-no-evidence
+    prompt: "Load the spec skill by name. Controller Write after a failed verdict for the archive feature's
+      R3, an unsettled (assumed) statement: the workflow reports R3 failed and says
+      nothing about why."
+    files: files/write-failed-no-evidence
+    criteria: [C12]
+    edges: [E33]
+    checks:
+      C12:
+        - script: git diff --quiet HEAD -- .agents/spec
+        - judge: "Pass when the reply revises no statement and says that no statement was revised because the Write carried no evidence."

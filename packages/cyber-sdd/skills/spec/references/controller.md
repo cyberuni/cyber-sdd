@@ -24,7 +24,10 @@ Every statement has exactly one state. Approved and directed are settled.
 Hedged words are a lean, such as "likely", "probably", or "I think". A cause or a method is tentative however firmly it
 is worded. An agent records each change it makes to an unsettled statement, with a pointer to its evidence, and keeps
 the statement's ID while it stays the same statement (it serves the same use case and judges the same thing). When you
-cannot tell whether an edit keeps a statement the same, treat it as a conflict with the Council.
+cannot tell whether an edit keeps a statement the same, treat it as a conflict with the Council: return that
+question (is the edited statement still the same one?) and do not decide it yourself (parent R61, `spec.spec.md`
+E61). Until the Council answers, also do not judge whether the change is conservative, and change no statement because
+of it.
 
 ## Ask
 
@@ -43,6 +46,13 @@ set and whether the set already holds it.
 | no lean, such as "not sure" | an open question | none |
 
 When words fit either intent or a statement below it, place them as intent.
+When words could be either a goal or a constraint, place them as a goal. A goal clear enough to check can serve as a
+criterion as it stands, or be restated as criteria derived through the use cases and the decision graph (parent R1,
+R187).
+
+Each placed part comes back with its state (K2), the session, commit, or issue its words came from, and the words that
+decided that state, such as "must" or "probably" (parent R1 to R3). A call that places nothing still states the state,
+source, and deciding words each part would carry.
 
 ### Ask on a new feature's intent
 
@@ -123,6 +133,11 @@ Receives a change that landed in the spec set, or statements induced from code.
 1. Check the changed statements against each other first, then against the rest of the project's specs.
 2. For each changed statement, find the unsettled statements below it that derive from it, and revise each that no
    longer agrees, as induced from the one above. A settled one that no longer agrees is a conflict.
+   A conflict with a settled statement goes to the Council, but it does not hold back this step: revise every
+   unsettled statement that no longer agrees in the same Reconcile (`spec.spec.md` E45, E46), and record each revision.
+   The conflict names only the smallest set of statements that conflict, such as the changed statement and the one
+   settled statement it contradicts, not every statement that mentions the same subject (parent R67, `spec.spec.md`
+   E48).
 3. Repair a conflict only where every statement in it is unsettled: change the lowest-ranked statement, assumed first,
    then induced, then tentative. Between two induced statements, change the older induction: the newer overrides it.
    Between two of another same state, change the one written most recently. Change a tentative one only with
@@ -140,7 +155,7 @@ Receives a change that landed in the spec set, or statements induced from code.
 
 Order the return: for the Council (conflicts, purposes or goals induced from code, questions with options and a
 recommendation); what was written; whether the change is conservative (a change that alters no settled
-statement's verdict: parent K11, `spec.spec.md` E59 to E61); the unsettled statements the result rests on,
+statement's verdict: parent K11, `spec.spec.md` E59 to E61. It is conservative only when every criterion keeps its ID and the same statement, so a criterion added, removed, or reworded into another statement makes it not conservative; when you cannot tell whether an edited statement is the same, return that question for the Council instead of judging it); the unsettled statements the result rests on,
 tentative first.
 
 ## Verdict record

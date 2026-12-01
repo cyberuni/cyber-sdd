@@ -93,6 +93,12 @@ Every child that takes the Council's words meets these.
   | a method | the implementation | tentative |
 
   When the words could be either intent or a statement of the middle, they are placed as intent.
+- R187 (directed, the Council 2026-12-01, Q126: "they can be both. The intent is what Council focus on, and the intent
+  can be used as criteria as is if the message is clear"; serves R1): Words that could be a goal or a constraint are
+  placed as a goal, as R1 says. When the goal's words are clear enough to check, the goal can also serve as a
+  criterion as it stands, its verdict decided as any criterion's is. It may also be restated as criteria, as when
+  criteria are derived from it through the use cases and the decision graph (Q126 follow-up: "We can recite it,
+  and especially if we go through use cases -> decision graph -> criteria").
 - R2 (tentative: "I assume", G11): a question from the Council starts an exchange with the Council to find the
   answer. Statements and the implementation change only from the Council's answer, placed by R1.
 - R3 (approved, G11): each statement placed from the Council's words cites where those words are, such as a commit,

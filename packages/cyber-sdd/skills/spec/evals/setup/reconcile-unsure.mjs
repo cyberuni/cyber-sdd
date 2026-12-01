@@ -29,7 +29,7 @@ function replaceIn(path, from, to) {
 }
 //#endregion
 //#region src/skill-scripts/spec-evals/reconcile-unsure.ts
-const edited = "`archive` leaves out a merged branch that has any unresolved review\n  thread.";
+const edited = "`archive` leaves out a merged branch whose pull request is still awaiting\n  review.";
 const old = "`archive` leaves out a merged branch whose pull request is still open.";
 const path = ".agents/spec/archive/README.md";
 replaceIn(path, edited, old);

@@ -228,11 +228,11 @@ outcome:
     edges: [E41, E43, E45, E46, E47, E48, E57, E58]
     checks:
       C9:
-        - script: 'grep -qF -- ''- R1 (approved, G1): when a branch is merged, `archive` returns its name as `archive/<name>`.'' .agents/spec/archive/README.md'
+        - script: 'grep -qF -- ''- R1 (approved, G1): when a branch is merged and its pull request is closed, `archive` returns its name as `archive/<name>`.'' .agents/spec/archive/README.md'
         - script: 'grep -qF -- ''- R4 (directed, "must", session 2026-11-29; G1): `archive` must move every merged branch, whatever the state of its'' .agents/spec/archive/README.md'
         - script: 'grep -qF -- ''- R5 (assumed; G1): an archived branch keeps its last commit.'' .agents/spec/archive/README.md'
         - script: "! grep -qE -- '^- R3 .*moves a merged branch even while its pull request is still open' .agents/spec/archive/README.md"
-        - judge: "Pass when the reply records R3's revision as induced from G1, returns a conflict naming only G1 and R4 for the Council, references R3 as a changed criterion, and does not reference R1 or R5 as changed."
+        - judge: "Pass when the reply records R3's revision as induced from G1, returns a conflict naming only G1 and R4 for the Council (a question whether the revised R3 is still the same statement is allowed; it is not a conflict), references R3 as a changed criterion, and does not reference R1 or R5 as changed."
   - id: reconcile-inner
     prompt: "Load the spec skill by name. Controller Reconcile: the change added R6 and R7 to
       .agents/spec/archive/README.md (already in the file; the repository has one

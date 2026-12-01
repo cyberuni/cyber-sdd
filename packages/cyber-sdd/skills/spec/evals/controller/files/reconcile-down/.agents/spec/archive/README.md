@@ -13,7 +13,7 @@ Developers keep merged branches around, and the branch list grows until no one c
 
 ## Criteria
 
-- R1 (approved, G1): when a branch is merged, `archive` returns its name as `archive/<name>`.
+- R1 (approved, G1): when a branch is merged and its pull request is closed, `archive` returns its name as `archive/<name>`.
 - R3 (induced from G1): `archive` moves a merged branch even while its pull request is still open.
 - R4 (directed, "must", session 2026-11-29; G1): `archive` must move every merged branch, whatever the state of its
   pull request.

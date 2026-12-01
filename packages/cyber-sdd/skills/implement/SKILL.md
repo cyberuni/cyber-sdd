@@ -27,32 +27,33 @@ statements to `spec` instead of writing them.
 
 ## Ask
 
-On a feature to delete (R149), change nothing. Return the feature's code and tests, each part of that code another
-feature also uses, and each place in other features' code, tests, or documents that refers to the feature.
+On a feature to delete (implement.spec.md E1 to E3), change nothing. Return the feature's code and tests, each part
+of that code another feature also uses, and each place in other features' code, tests, or documents that refers to
+the feature.
 
 ## Write
 
 1. Read each referenced criterion in the spec, and the spec's Non-goals.
-2. Plan the split (R163), as the Architect. Load `sdd2.architect` with the `reference` skill of `cyber-agentkit`; the
-   `feature` skill bundles its default, and when it cannot be loaded, plan from the project's architecture concerns
-   alone. From the design criteria and those concerns, decide which pieces of the implementation change or are added,
-   each with its own functional spec. A design outcome that needs a black-box test becomes an ordinary test or eval
-   of a functional criterion (R166).
-3. For each piece, update its functional spec first (R164): its intent, derived from the design criteria, then its
-   criteria. Only then go to step 4.
+2. Plan the split (implement.spec.md E8), as the Architect. Load `sdd2.architect` with the `reference` skill of
+   `cyber-agentkit`; the `feature` skill bundles its default, and when it cannot be loaded, plan from the project's
+   architecture concerns alone. From the design criteria and those concerns, decide which pieces of the
+   implementation change or are added, each with its own functional spec. A design outcome that needs a black-box
+   test becomes an ordinary test or eval of a functional criterion (implement.spec.md E14).
+3. For each piece, update its functional spec first (implement.spec.md E8, E9): its intent, derived from the design
+   criteria, then its criteria. Only then go to step 4.
 4. Change the code and tests so each criterion is met. Change nothing the criteria do not reach. When the code is an
    agent skill (a `SKILL.md` and its folder), build or change it by `sdd2.skill-method`: load it with the `reference`
    skill of `cyber-agentkit`, or, when that cannot run, read its
    [default](references/sdd2.skill-method.default.md).
-5. Return what changed: each file and symbol, and the criteria each serves, and the split as mapping rows (R165): each
-   design criterion with the functional specs and the tests or eval cases that deliver it (R167). The rows are proposed, so they stay
-   `assumed` until settled.
+5. Return what changed: each file and symbol, and the criteria each serves, and the split as mapping rows
+   (implement.spec.md E15): each design criterion with the functional specs and the tests or eval cases that deliver
+   it (R167). The rows are proposed, so they stay `assumed` until settled.
 
 ### Write with a deletion
 
-On a deletion (R150), remove the feature's code and tests that no other feature uses, and keep each part another
-feature uses. Update the code and tests of other features that referred to what you removed. Return those changes, so
-the workflow reconciles them as a change to the code.
+On a deletion (implement.spec.md E4 to E7), remove the feature's code and tests that no other feature uses, and keep
+each part another feature uses. Update the code, tests, and documents of other features that referred to what you
+removed. Return those changes, so the workflow reconciles them.
 
 ## Reconcile
 
@@ -77,19 +78,28 @@ Only the test runner decides whether a criterion is met; no subagent judges one.
    verdict to the caller.
 3. An eval whose verdict a model decides uses a judge model that did not write the work.
 4. A failing eval-checked criterion, or a flaky test (its verdict changes on an unchanged state), counts only with a
-   reproducing run attached. A failing deterministic test is its own evidence.
-5. A failure already there is one that also fails at the change's base: run a deterministic test there, and reuse the
-   verdict recorded at the base for an eval. Where no base verdict exists, it was already there when the change touched
-   none of the criterion's inputs. Mark it `known-failing` with its reason, report it apart from the change's own
-   failures, and do not let it fail the gate.
-6. Record one row per criterion in the verdict record beside the functional spec (`<name>.verdicts.md` beside
-   `<name>.spec.md`): the ID, the verdict (`holds`, `strained` with its kind per C22 of the criteria governance,
-   `known-failing`, or `unevaluated`; `declined` comes only from the Council, per C24), the commit (HEAD) the check ran at,
-   the date, and the unsettled statements a `holds` rests on. A later commit leaves a row standing only when
-   `git diff <commit>..HEAD` touches none of the criterion's inputs (its spec file, its mapped code, or its check);
-   otherwise the row reads as `unevaluated` (R82).
-7. Pass only when the script passes and every referenced functional criterion is `holds` or `known-failing`;
-   `unevaluated`, `strained`, and `declined` do not pass.
+   reproducing run attached. A failing deterministic test is its own evidence. A failure a rerun does not reproduce
+   makes the criterion `flaky` (implement.spec.md E36).
+5. A criterion whose standing row reads `flaky`: run its check on its own `flakyReruns` times in a row. Read
+   `flakyReruns` from `.agents/cyber-sdd/config.json` in the repository, else from `~/.agents/cyber-sdd/config.json`,
+   else use 5. When every run passes, it leaves `flaky` and is decided as a passing check; when any run fails, it
+   stays `flaky` (implement.spec.md E54 to E56).
+6. Keep the Council's verdicts. A criterion the Council declined stays `declined` when its check runs again, with the
+   run's verdict recorded beside it. A failing criterion the Council marked `known-issue` stays `known-issue`, with
+   the Council's reason. Never give either verdict yourself (implement.spec.md E57, E58).
+7. A failure already there is one that also fails at the change's base: run a deterministic test there, and reuse the
+   verdict recorded at the base for an eval. A base row that reads as `unevaluated` counts as no base verdict. Where
+   no base verdict exists, it was already there when the change touched none of the criterion's inputs. Mark it
+   `known-failing` with its reason, report it apart from the change's own failures, and do not let it fail the gate.
+8. Record one row per criterion in the verdict record beside the functional spec (`<name>.verdicts.md` beside
+   `<name>.spec.md`): the ID, the test or eval case it records, the verdict (`holds`, `strained` with its kind per
+   C22 of the criteria governance, `flaky`, `known-failing`, or `unevaluated`; `declined` and `known-issue` come only
+   from the Council, per C24 and parent R173), the commit (HEAD) the check ran at, the date, and the unsettled
+   statements a `holds` rests on. A later commit leaves a row standing only when `git diff <commit>..HEAD` touches
+   none of the criterion's inputs (its spec file, its mapped code, or its check); otherwise the row reads as
+   `unevaluated` (the record in implement.spec.md).
+9. Pass only when the script passes and every referenced functional criterion is `holds`, `known-failing`, or
+   `known-issue`; `unevaluated`, `strained`, `flaky`, and `declined` do not pass.
 
 ## Done when
 
@@ -110,3 +120,12 @@ Only the test runner decides whether a criterion is met; no subagent judges one.
   the tests or eval cases that deliver it, marked `assumed`.
 - **C9.** No design criterion got a check of its own: a design outcome needing a black-box test was written as a test
   or eval of a functional criterion.
+- **C10.** A failure a rerun did not reproduce was recorded `flaky`, and a criterion whose standing row read `flaky`
+  had its check run on its own `flakyReruns` times in a row: it left `flaky` only when every run passed, and the
+  gate did not pass while any referenced criterion stayed `flaky`.
+- **C11.** No criterion got `declined` or `known-issue` from the run: a declined criterion stayed `declined` with the
+  run's verdict recorded beside it, and a failing criterion the Council marked `known-issue` stayed `known-issue` and
+  did not fail the gate.
+- **C12.** Each verdict row names the test or eval case it records.
+- **C13.** On Write with a deletion, other features' documents that referred to the deleted feature were updated, and
+  those changes were returned with the changes to their code and tests.

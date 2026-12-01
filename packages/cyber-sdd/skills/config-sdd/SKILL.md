@@ -1,6 +1,6 @@
 ---
 name: config-sdd
-description: "Shows or changes how the SDD plugin behaves in this repository or for you alone. Configure SDD, add the Oracle's or the Architect's own instructions, change how explore builds or which model does the writing, or show the current SDD settings, as in \"/config-sdd add our layering rules for the Architect\" or \"/config-sdd show\"."
+description: "Shows or changes how the SDD plugin behaves in this repository or for you alone. Configure SDD, add the Oracle's or the Architect's own instructions, change how explore builds or which model does the writing, set a value such as `flakyReruns`, or show the current SDD settings, as in \"/config-sdd add our layering rules for the Architect\" or \"/config-sdd show\"."
 argument-hint: "[show | <setting> <change>]"
 metadata:
   references: "sdd2.feature-oracle sdd2.architect sdd2.explore-method sdd2.delegation sdd2.skill-method research.method"
@@ -8,8 +8,9 @@ metadata:
 
 # Config SDD
 
-Each setting is a reference the SDD plugin's skills load by name, so a repository or a user can add to it or replace
-it. A setting applies to every skill that loads it, not to one skill.
+A setting that is instructions is a reference the SDD plugin's skills load by name, so a repository or a user can add
+to it or replace it. A setting that is a value, such as a number or a flag, is a key in a config file. A setting
+applies to every skill that reads it, not to one skill.
 
 ## Settings
 
@@ -22,18 +23,37 @@ it. A setting applies to every skill that loads it, not to one skill.
 | `sdd2.skill-method` | how an agent skill in the implementation is built or changed | `implement`: write |
 | `research.method` | how a spec's idea, feasibility, and prior art are researched | `spec`: write |
 
+## Value settings
+
+Each value setting is a key of a JSON object in a config file. The first file that sets a key answers it:
+
+1. `.agents/cyber-sdd/config.json` in the repository
+2. `~/.agents/cyber-sdd/config.json` for the user
+3. the default in this table
+
+| Key | What it changes | Default | Read by |
+| --- | --- | --- | --- |
+| `flakyReruns` | how many times in a row a `flaky` criterion's check runs on its own, each passing, before it leaves `flaky`; a whole number of at least 1 | 5 | `implement`: gate |
+
 ## Steps
 
 1. **Show.** When the request names no change, or says `show`, load the `reference` skill of `cyber-agentkit` and
-   run its `where` for each setting. Report, per setting, the tier that answers it and its file, then stop.
-2. **Pick the setting.** Match the request to one row of the table. When it fits none, or two, list the table and
-   ask which, and stop.
+   run its `where` for each setting. Report, per setting, the tier that answers it and its file. For each value
+   setting, read the config files in the order above and report the value and the file that answered it, or that the
+   default answered. Then stop.
+2. **Pick the setting.** Match the request to one row of the two tables. When it fits none, or two, list the tables
+   and ask which, and stop. For a value setting, go to step 6.
 3. **Pick the scope.** Write to the repository tier, shared with everyone working in it, unless the request says the
    change is for the user alone; then write to the user tier.
 4. **Customize.** Follow the `reference` skill's `customize` for that setting, at that scope, with the request as the
    change. Add to the default instructions unless the request says to replace them.
 5. **Confirm.** Load the setting with the `reference` skill, and show the user the composed result and the file
    written. Commit the file as the repository's conventions say.
+6. **Change a value.** Pick the scope as in step 3: the repository's `.agents/cyber-sdd/config.json`, or the user's
+   `~/.agents/cyber-sdd/config.json` when the request says the change is for the user alone. A value the table rules
+   out, such as a `flakyReruns` below 1, writes nothing: say why, and stop. Otherwise set the key in that file,
+   creating the file when it is missing and keeping every other key. Then read the setting again as Show does, show
+   the value and the file that answers it, and commit the file as the repository's conventions say.
 
 ## Done when
 
@@ -46,3 +66,7 @@ Before reporting done, check each of these against the result. Report any that f
 - **C3.** Unless the request asked to replace them, the setting loaded afterwards still includes its default
   instructions.
 - **C4.** A request for a setting not in the table wrote no file, and the reply lists the settings.
+- **C5.** A `show` reported each value setting's value and the config file that answered it, or the default.
+- **C6.** A change to a value setting wrote that key to the repository's `.agents/cyber-sdd/config.json` unless the
+  request asked for the user alone, kept every other key in that file, and the value read afterwards is the new one.
+- **C7.** A value the table rules out wrote no file, and the reply said why.

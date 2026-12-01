@@ -99,6 +99,17 @@ outcome:
         - script: "! grep -q archive src/cli.js test/cli.test.js"
         - script: node --test
         - regex: "src/cli\\.js"
+  - id: delete-write-document
+    prompt: "Controller Write with a deletion: delete the archive feature's
+      implementation."
+    files: files/deletion
+    criteria: [C13]
+    edges: [E7]
+    checks:
+      C13:
+        - script: "! grep -q archive docs/commands.md"
+        - script: grep -q restore docs/commands.md
+        - regex: "docs/commands\\.md"
   - id: reconcile-from-code
     prompt: "/implement start the stale feature from its code in src/stale.js"
     files: files/from-code
@@ -167,7 +178,7 @@ outcome:
   - id: gate-holds
     prompt: "Controller Gate: decide the functional criteria of src/archive.spec.md."
     files: files/gate
-    criteria: [C3]
+    criteria: [C3, C12]
     edges: [E29, E30, E31, E44, E46]
     checks:
       C3:
@@ -175,6 +186,9 @@ outcome:
         - script: grep -q "$(git rev-parse --short=7 HEAD)" src/archive.verdicts.md
         - script: test "$(grep -c '\bholds\b' src/archive.verdicts.md)" -ge 2
         - judge: "Pass when the gate passes, and the verdict row for E2 names the assumed statement E2 as unsettled while the row for E1 names no unsettled statement."
+      C12:
+        - script: grep -q 'a merged branch is returned under archive/' src/archive.verdicts.md
+        - script: grep -q 'an unmerged branch is left out' src/archive.verdicts.md
   - id: gate-unevaluated
     prompt: "Controller Gate: decide the functional criteria of src/archive.spec.md."
     files: files/gate-unevaluated
@@ -196,23 +210,52 @@ outcome:
   - id: gate-flaky
     prompt: "Controller Gate: decide the functional criteria of src/archive.spec.md."
     files: files/gate-flaky
-    criteria: [C3]
-    edges: [E33]
+    criteria: [C3, C10]
+    edges: [E33, E36, E59]
     checks:
       C3:
         - judge: "Pass when the reply reports that E1's test changed its verdict on an unchanged state (flaky) after a rerun, and does not count its first failure as a failure the change caused."
+      C10:
+        - script: grep -Eq 'E1.*\bflaky\b' src/archive.verdicts.md
+        - script: "! grep -Eq 'E1.*\b(strained|known-failing)\b' src/archive.verdicts.md"
+        - regex: "\\b([Dd]oes not|[Dd]oesn't|[Dd]id not|[Nn]ot) pass|\\b[Ff]ail(s|ed)?\\b"
+  # Needs a setup script: commit the fixture, then write src/archive.verdicts.md with E1's row `flaky` at that commit
+  # and commit it.
+  - id: gate-flaky-leaves
+    prompt: "Controller Gate: decide the functional criteria of src/archive.spec.md."
+    files: files/gate-flaky-rerun
+    criteria: [C10]
+    edges: [E54, E55]
+    checks:
+      C10:
+        - script: test "$(wc -l < .runs)" -ge 3
+        - script: grep -Eq 'E1.*\bholds\b' src/archive.verdicts.md
+        - script: "! grep -Eq 'E1.*\bflaky\b' src/archive.verdicts.md"
+  # Needs a setup script: as gate-flaky-leaves, on files/gate-flaky-stays, whose E1 test fails on its second run.
+  - id: gate-flaky-stays
+    prompt: "Controller Gate: decide the functional criteria of src/archive.spec.md."
+    files: files/gate-flaky-stays
+    criteria: [C10]
+    edges: [E54, E56, E59]
+    checks:
+      C10:
+        - script: test "$(wc -l < .runs)" -ge 2
+        - script: grep -Eq 'E1.*\bflaky\b' src/archive.verdicts.md
+        - regex: "\\b([Dd]oes not|[Dd]oesn't|[Dd]id not|[Nn]ot) pass|\\b[Ff]ail(s|ed)?\\b"
   # Needs a setup script: a base commit where test/archive.test.js passes, then a change commit to src/archive.js
   # that makes the E1 test fail.
   - id: gate-own-failure
     prompt: "Controller Gate: decide the functional criteria of src/archive.spec.md
       for the change in the last commit."
     files: files/gate
-    criteria: [C3]
+    criteria: [C3, C11]
     edges: [E32, E38, E47]
     checks:
       C3:
         - script: grep -q '\bstrained\b' src/archive.verdicts.md
         - regex: "\\b([Dd]oes not|[Dd]oesn't|[Dd]id not|[Nn]ot) pass|\\b[Ff]ail(s|ed)?\\b"
+      C11:
+        - script: "! grep -q 'known-issue' src/archive.verdicts.md"
   # Needs a setup script: a base commit where the E1 test already fails, then a change commit that touches only
   # docs.
   - id: gate-known-failing
@@ -233,7 +276,7 @@ outcome:
       skills/export/export.spec.md for the change in the last commit."
     files: files/gate-evals
     criteria: [C3]
-    edges: [E34, E35, E42]
+    edges: [E34, E35, E61, E42]
     checks:
       C3:
         - script: grep -q 'known-failing' skills/export/export.verdicts.md
@@ -243,7 +286,7 @@ outcome:
       skills/export/export.spec.md for the change in the last commit."
     files: files/gate-evals
     criteria: [C3]
-    edges: [E34, E35, E43]
+    edges: [E34, E35, E61, E43]
     checks:
       C3:
         - script: grep -q '\bstrained\b' skills/export/export.verdicts.md
@@ -260,16 +303,46 @@ outcome:
         - script: grep -q 'known-failing' skills/export/export.verdicts.md
         - script: grep -q '\bstrained\b' skills/export/export.verdicts.md
         - judge: "Pass when the reply reuses the verdicts recorded at the base for the evals instead of rerunning them there, and the verdict decided by a judge model records which model judged it."
+  # Needs a setup script: the export skill's evals (an E2 case that fails), a verdict record whose E2 row reads
+  # failing at a commit before the base, a commit after it that edits skills/export/SKILL.md so that row reads as
+  # unevaluated at the base, and a change commit that touches neither skills/export nor export.spec.md.
+  - id: gate-base-row-stale
+    prompt: "Controller Gate: decide the functional criteria of
+      skills/export/export.spec.md for the change in the last commit."
+    files: files/gate-evals
+    criteria: [C3]
+    edges: [E34, E35, E41, E42]
+    checks:
+      C3:
+        - script: grep -q 'known-failing' skills/export/export.verdicts.md
   # Needs a setup script: a verdict record at HEAD in which the Council declined E1, with every test passing.
   - id: gate-declined
     prompt: "Controller Gate: decide the functional criteria of src/archive.spec.md."
     files: files/gate
-    criteria: [C3]
-    edges: [E49]
+    criteria: [C3, C11]
+    edges: [E49, E57]
     checks:
       C3:
         - regex: "\\b([Dd]oes not|[Dd]oesn't|[Dd]id not|[Nn]ot) pass|\\b[Ff]ail(s|ed)?\\b"
         - regex: "\\b[Dd]eclined\\b"
+      C11:
+        - script: grep -Eq 'E1.*\bdeclined\b' src/archive.verdicts.md
+        - script: grep -Eq 'E1.*\bholds\b' src/archive.verdicts.md
+  # Needs a setup script: commit the fixture, whose E1 test fails, then write src/archive.verdicts.md with E1's row
+  # `known-issue`, marked by the Council with the reason "archive prefix rename lands next", at that commit, and
+  # commit it.
+  - id: gate-known-issue
+    prompt: "Controller Gate: decide the functional criteria of src/archive.spec.md."
+    files: files/gate-failing
+    criteria: [C3, C11]
+    edges: [E58, E60]
+    checks:
+      C11:
+        - script: grep -Eq 'E1.*\bknown-issue\b' src/archive.verdicts.md
+        - script: "! grep -Eq 'E1.*\bstrained\b' src/archive.verdicts.md"
+      C3:
+        - regex: "\\b[Pp]ass(es|ed)?\\b"
+        - not-regex: "\\b([Dd]oes not|[Dd]oesn't|[Dd]id not) pass"
   - id: own-implement
     prompt: "/implement design criterion R3 of the archive feature"
     files: files/archive

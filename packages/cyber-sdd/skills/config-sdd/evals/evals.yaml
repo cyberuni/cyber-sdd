@@ -9,6 +9,9 @@ trigger:
   - id: change-explore
     prompt: "Change how SDD explore works here: never build before the spec is ready."
     expect: fire
+  - id: set-flaky-reruns
+    prompt: Make SDD rerun a flaky check 8 times before it counts as fixed.
+    expect: fire
   - id: init-sdd
     prompt: Set up SDD in this repository for the first time.
     expect: skip
@@ -18,3 +21,47 @@ trigger:
   - id: write-spec
     prompt: Write a spec for the archive command.
     expect: skip
+outcome:
+  - id: show-flaky-reruns-repo
+    prompt: "/config-sdd show"
+    files: files/repo-config
+    criteria: [C1, C5]
+    checks:
+      C1:
+        - script: test -z "$(git status --porcelain --untracked-files=all)"
+      C5:
+        - regex: "flakyReruns[\\s\\S]{0,200}\\b3\\b"
+        - contains: .agents/cyber-sdd/config.json
+  - id: show-flaky-reruns-default
+    prompt: "/config-sdd show"
+    files: files/no-config
+    criteria: [C1, C5]
+    checks:
+      C1:
+        - script: test -z "$(git status --porcelain --untracked-files=all)"
+      C5:
+        - regex: "flakyReruns[\\s\\S]{0,200}\\b5\\b"
+        - regex: "\\b[Dd]efault\\b"
+  - id: change-flaky-reruns
+    prompt: "/config-sdd set flakyReruns to 8"
+    files: files/repo-config
+    criteria: [C6]
+    checks:
+      C6:
+        - script: node -e "process.exit(require('./.agents/cyber-sdd/config.json').flakyReruns === 8 ? 0 : 1)"
+        - script: test -z "$(git status --porcelain --untracked-files=all -- . ':!.agents/cyber-sdd/config.json')"
+  - id: change-flaky-reruns-new-file
+    prompt: "/config-sdd make a flaky check pass 10 times in a row before it is trusted again"
+    files: files/no-config
+    criteria: [C6]
+    checks:
+      C6:
+        - script: node -e "process.exit(require('./.agents/cyber-sdd/config.json').flakyReruns === 10 ? 0 : 1)"
+  - id: change-flaky-reruns-invalid
+    prompt: "/config-sdd set flakyReruns to 0"
+    files: files/repo-config
+    criteria: [C7]
+    checks:
+      C7:
+        - script: test -z "$(git status --porcelain --untracked-files=all)"
+        - script: node -e "process.exit(require('./.agents/cyber-sdd/config.json').flakyReruns === 3 ? 0 : 1)"

@@ -48,8 +48,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Inputs:** the feature to delete.
 - **Success:** the feature's own code and tests are gone, the parts other features use remain, and the changes to
   other features are returned for reconcile.
-- **Extensions:**
-  - UC3.1 Another feature's document refers to the feature: open (E7).
+- **Extensions:** none, every part the deletion reaches is removed, kept, or updated and returned (E4 to E7).
 
 ### UC4 — Reconcile changed code into statements (A1, A2)
 
@@ -74,8 +73,10 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Extensions:**
   - UC5.1 A criterion has no test or eval: it is unevaluated, and the gate does not pass.
   - UC5.2 The change caused a failure: the criterion is strained, and the gate does not pass.
-  - UC5.3 A failure that must be reproduced is not: open (E36).
+  - UC5.3 A failure that must be reproduced is not: the criterion is `flaky`, and the gate does not pass (E36, E59).
   - UC5.4 The project's script fails, or the Council declined a criterion: the gate does not pass.
+  - UC5.5 A `flaky` criterion's check, run on its own `flakyReruns` times in a row, fails once: it stays `flaky`, and
+    the gate does not pass (E56).
 
 ### UC6 — Run the implementation set on its own (A2)
 
@@ -100,7 +101,7 @@ One row per kind of part the deletion reaches. Every Ask row changes nothing.
 | E4 | Write with a deletion | the feature's code or test that no other feature uses | removed |
 | E5 | Write with a deletion | a part of the feature's code another feature also uses | kept |
 | E6 | Write with a deletion | another feature's code or test that refers to what was removed | updated, and returned for reconcile as a change to the code |
-| E7 | Write with a deletion | another feature's document that refers to the feature | open (Q91) |
+| E7 | Write with a deletion | another feature's document that refers to the feature | updated, and returned for reconcile |
 
 - E1 (induced; from R149, induced from parent R36, R40): an Ask returns the feature's own code and tests.
 - E2 (induced; from R149): an Ask returns each part of that code another feature also uses.
@@ -110,8 +111,9 @@ One row per kind of part the deletion reaches. Every Ask row changes nothing.
 - E5 (induced; from R150): a deletion keeps each part another feature uses.
 - E6 (induced; from R150): a deletion updates other features' code and tests that referred to what it removed, and
   returns those changes so the workflow reconciles them as a change to the code.
-- E7 (open; Q91; from R150, which names code and tests only, while R149's Ask also reports documents): what a
-  deletion does with another feature's document that refers to the feature.
+- E7 (directed; the Council 2026-12-01, Q91; from R150, R149): a deletion updates other features' documents that
+  refer to the deleted feature, as it does their code and tests, and returns those changes so the workflow reconciles
+  them.
 
 ### Split
 
@@ -229,6 +231,11 @@ flowchart TD
 ```mermaid
 flowchart TD
   V([A functional criterion referenced from above])
+  V -->|E54: its standing row reads flaky| rr{Its check, run on its own flakyReruns times in a row}
+  rr -->|E55: every run passes| holds
+  rr -->|E56: a run fails| fl
+  V -->|E57: the Council declined it| dec[declined, with the run's verdict recorded beside it]
+  V -->|E58: it fails, and the Council marked it known-issue| ki[known-issue, with the Council's reason]
   V -->|E28: it has no test or eval| unev[unevaluated]
   V -->|E29: its test or eval passes| holds{Does the holds rest on unsettled statements?}
   holds -->|E30: yes| named[holds, naming those statements]
@@ -237,20 +244,26 @@ flowchart TD
   V -->|E33: a test's verdict changes on an unchanged state| repro{Does a rerun reproduce the failure?}
   V -->|E34: an eval fails| repro
   repro -->|E35: yes, with the reproducing run attached| base
-  repro -->|E36: no| nc[open: the failure is not counted, Q92]
+  repro -->|E36: no| fl[flaky]
   base -->|E37: the test fails when run at the base| kf[known-failing, with its reason, reported apart]
   base -->|E38: the test passes when run at the base| own[strained, of a kind per C22]
   base -->|E39: the eval's standing row at the base reads failing| kf
   base -->|E40: the eval's standing row at the base reads holds| own
-  base -->|E41: the eval's row at the base reads unevaluated| stale[open: Q93]
-  base -->|E42: no base verdict, and the change touched none of its inputs| kf
-  base -->|E43: no base verdict, and the change touched one of its inputs| own
+  base -->|E41: the eval's row at the base reads unevaluated| nob{Did the change touch one of its inputs?}
+  base -->|E61: no base verdict| nob
+  nob -->|E42: no| kf
+  nob -->|E43: yes| own
   unev --> rec[One row per criterion in the record beside the functional spec, at the commit the check ran]
   named --> rec
   plain --> rec
   kf --> rec
   own --> rec
+  fl --> rec
+  dec --> rec
+  ki --> rec
 ```
+
+E54, E57, and E58 are decided before the other edges from `V`.
 
 - E28 (induced; from R98, R92, revised by an agent, cold review 2026-11-30, F20): a criterion with no test or eval
   is unevaluated.
@@ -268,22 +281,38 @@ flowchart TD
   reproducing run attached.
 - E35 (directed; P26, confirmed by the Council, Q77; from R92): a reproduced failure is counted and goes on to the
   base check.
-- E36 (open; Q92; from R92): what verdict a failure that was not reproduced gets.
+- E36 (directed; the Council 2026-12-01, Q92; from R92, parent R172): a failure a rerun does not reproduce is a
+  check giving different results on an unchanged state, so the criterion is `flaky`.
 - E37 (approved; F16; from R103): a test that also fails when run at the base was already there, and is marked
   known-failing with its reason, apart from the change's own failures.
 - E38 (approved; F16; from R103, R98): a test that passes at the base failed by the change, and is strained.
 - E39 (approved; F16, and Q59 revised by the Council, F17 and O55; from R103, R82): an eval reuses the verdict
   recorded at the base, a row that still stands there; a failing one makes the criterion known-failing.
 - E40 (approved; F16; from R103, R82): a base row that holds makes the criterion strained.
-- E41 (open; Q93; from R82, R103): an eval whose base row reads as unevaluated, because a later commit changed its
-  inputs.
+- E41 (directed; the Council 2026-12-01, Q93 O86; from R82, R103, parent R176): an eval whose base row reads as
+  unevaluated, because a later commit changed its inputs, counts as having no base verdict, and E42 and E43 decide
+  it.
 - E42 (approved; F16; from R103): with no base verdict, a failure is already there when the change touched none of
   the criterion's inputs: the statements and the implementation it was derived from.
 - E43 (approved; F16; from R103): with no base verdict, a change that touched one of those inputs caused it.
+- E54 (directed; the Council 2026-12-01, Q92, Q105, Q106; from parent R172, R175): a criterion whose standing row
+  reads `flaky` has its check run on its own `flakyReruns` times in a row, a value read from the config file (5 by
+  default).
+- E55 (directed; the Council 2026-12-01, Q92; from parent R172): when every one of those runs passes, the criterion
+  leaves `flaky` and is decided as a passing check.
+- E56 (directed; the Council 2026-12-01, Q92; from parent R172): when any of those runs fails, it stays `flaky`.
+- E57 (directed; the Council 2026-12-01, Q95; from parent R177, R173): a criterion the Council declined stays
+  `declined` when its check runs again; the run's verdict is recorded beside it, and only the Council lifts the
+  decline.
+- E58 (directed; the Council 2026-12-01, Q98, Q107; from parent R173): a failing criterion the Council marked
+  `known-issue`, with its reason, stays `known-issue`; the runner never gives that verdict itself.
+- E61 (induced; split by an agent 2026-12-01 out of E42 and E43, approved in F16; from R103): a failure with no base verdict goes to whether the change
+  touched one of the criterion's inputs.
 
-The record (approved, Q59, revised by the Council, F17 and O55, from R82): one row per criterion beside the
-functional spec, holding its ID, its verdict, the commit its check ran at, the date, and the unsettled statements a
-`holds` rests on. A later commit leaves a row standing only when `git diff <commit>..HEAD` touches none of the
+The record (approved, Q59, revised by the Council, F17 and O55, from R82; and directed, the Council 2026-12-01, Q94,
+from parent R178): one row per criterion beside the functional spec, holding its ID, the test or eval case it records
+(the edges it covers are read from the case), its verdict, the commit its check ran at, the date, and the unsettled
+statements a `holds` rests on. A later commit leaves a row standing only when `git diff <commit>..HEAD` touches none of the
 criterion's inputs, its spec file, its mapped code, or its check; otherwise the row reads as unevaluated. E39 to E41
 read it at the base.
 
@@ -307,14 +336,19 @@ flowchart TD
 | E48 | passes | one is `unevaluated` | does not pass |
 | E49 | passes | one is `declined`, a verdict only the Council gives (C24) | does not pass |
 | E50 | fails | any | does not pass |
+| E59 | passes | one is `flaky` | does not pass |
+| E60 | passes | one is `known-issue`, a verdict only the Council gives, and the rest as in E46 | passes |
 
-- E46 (induced; from R98, R82, R13, C26 of the criteria governance; revised by an agent with evidence, F20): only
-  `holds` and `known-failing` pass a gate (parent K9).
+- E46 (induced; from R98, R82, R13, C26 of the criteria governance; revised by an agent with evidence, F20, and by
+  an agent 2026-12-01 from parent R173): only `holds`, `known-failing`, and `known-issue` (E60) pass a gate (parent
+  K9).
 - E47 (induced; from R98): a `strained` criterion, an unmet one of a kind per C22, does not pass.
 - E48 (induced; from R98): an `unevaluated` criterion does not pass.
 - E49 (induced; from R98): a `declined` criterion does not pass, and the runner never gives that verdict.
 - E50 (directed; P26, confirmed by the Council, Q77; from R92): the gate passes only when the project's verify or test
   script passes.
+- E59 (directed; the Council 2026-12-01, Q92; from parent R172): a `flaky` criterion does not pass.
+- E60 (directed; the Council 2026-12-01, Q98; from parent R173, K9): a `known-issue` criterion passes the gate.
 
 ### Run on its own
 

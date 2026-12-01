@@ -295,7 +295,7 @@ and `known-issue`, then `holds` (directed; the Council 2026-12-01, Q98; from par
 ```mermaid
 flowchart TD
   Ki([A criterion that failed at a gate])
-  Ki -->|E96: the Council marks it known-issue, with its reason| ki[The workflow records the mark and the reason beside its verdict, it passes the gate, and the change goes on without it]
+  Ki -->|E96: the Council marks it known-issue, with its reason| ki[The workflow sends the mark and the reason to the controller that owns the verdict record, it passes the gate, and the change goes on without it]
   Ki -->|E97: the Council has not marked it| gf[No agent marks it, and it is a failed gate]
   Kl([The feature's known issues, when work on it resumes: on /feature resume, or on /feature update of a feature with a spec folder])
   Kl -->|E98: one or more| ls[Each is listed with its reason, for the Council to pick up]
@@ -304,7 +304,9 @@ flowchart TD
 
 - E96 (directed; the Council 2026-12-01, Q98; from parent R173): only the Council marks a failing criterion
   `known-issue`, with its reason, to keep a change focused on one part of a feature; the workflow is where the mark is
-  taken and recorded, and the criterion then passes the gate.
+  taken, and it sends the mark and the reason to the controller that owns the verdict record (`implement` for a
+  functional row, `spec` for a design row), which writes it (parent R183); the workflow writes no record itself, and
+  the criterion then passes the gate.
 - E97 (directed; the Council 2026-12-01, Q98; from parent R173): without the Council's mark, no agent marks a criterion
   `known-issue`, and its failure is handled as a failed gate (E26 to E30).
 - E98 (directed; the Council 2026-12-01, Q98; from parent R173): when work on a feature resumes, by `/feature resume` or

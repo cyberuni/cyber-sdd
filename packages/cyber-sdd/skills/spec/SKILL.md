@@ -25,7 +25,7 @@ after the build.
 | judge a spec, or decide whether it is ready | [Review](#review) |
 | derive tests from a spec | [Derive tests](#derive-tests) |
 | a criterion whose verdict flipped on an unchanged state | [Write](#write): split its graph path, placement test first |
-| another skill calls `spec` (Ask, Write, Reconcile, or Roll-up), or the request is to place, reconcile, or roll up statements | [Controller](#controller) |
+| another skill calls `spec` (Ask, Write, Reconcile, or Roll-up), or the request is to place, reconcile, or roll up statements, or to write the Council's known-issue mark | [Controller](#controller) |
 
 A criterion whose verdict flips on an unchanged state is not a function under its judge. In practice this is an
 eval-checked criterion of a skill-instruction use case.
@@ -198,7 +198,7 @@ what is wrong and what would fix it.
 When the workflow (`feature`) calls it, or a request is to place the Council's words, reconcile statements, or roll
 up the verdicts, `spec` is the controller of the spec set: the only writer of the design spec's statements (the functional spec's are `implement`'s). Load
 [`references/controller.md`](references/controller.md) and follow it. It holds the five states and who may change each,
-the calls Ask, Write, Reconcile, and Roll-up (with Ask on a new feature's intent, an edit, or a feature to deprecate or delete, and Write after a missed need, a failed verdict, a deprecation, or a deletion), the Roll-up's verdict record, the fresh-subagent review under Reconcile, and what `/spec` run on its own returns. The modes above work as before.
+the calls Ask, Write, Reconcile, and Roll-up (with Ask on a new feature's intent, an edit, or a feature to deprecate or delete, and Write after a missed need, a failed verdict, a deprecation, a deletion, or the Council's known-issue mark), the Roll-up's verdict record, the fresh-subagent review under Reconcile, and what `/spec` run on its own returns. The modes above work as before.
 
 ## Derive tests
 
@@ -304,3 +304,6 @@ criteria reference are written `spec C1` to `spec C10`.
   starting it.
 - **C19.** On Roll-up, each design criterion's roll-up verdict, its untraced mark, the gate result, and whether a
   standing row is stale were taken from `scripts/rules.mjs`, not worked out from the text.
+- **C20.** On a Write with the Council's known-issue mark, from the workflow or from the Council running `/spec` on its own, the criterion's row
+  in the design spec folder's `verdicts.md` reads `known-issue` with the Council's reason, written by `spec` from what
+  the Council marked, and no criterion was marked `known-issue` that the Council did not mark.

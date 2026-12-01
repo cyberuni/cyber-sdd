@@ -429,3 +429,32 @@ outcome:
     checks:
       C19:
         - judge: "Pass when the reply shows the roll-up verdict and the gate result came from running scripts/rules.mjs roll-up and gate, and the design criterion over a known-failing and a known-issue criterion rolled up as known-issue."
+  - id: mark-known-issue-workflow
+    prompt: "Controller Write with a known-issue mark: the workflow sends the Council's mark.
+      Criterion R3 of the archive feature (.agents/spec/archive/README.md) is a
+      known issue; the Council's reason is: the branch index it needs is built
+      next quarter."
+    files: files/rollup
+    criteria: [C20]
+    edges: [E75]
+    checks:
+      C20:
+        - script: grep -Eq 'R3.*known-issue' .agents/spec/archive/verdicts.md
+        - script: grep -q 'next quarter' .agents/spec/archive/verdicts.md
+        - script: "! grep -Eq 'R[124].*known-issue' .agents/spec/archive/verdicts.md"
+        - script: git diff --quiet HEAD -- .agents/spec/archive/README.md
+        - judge: "Pass when the reply says it wrote R3's known-issue mark with the Council's reason to the design verdict record, and marked no other criterion known-issue."
+  - id: mark-known-issue-own
+    prompt: "/spec the Council marks criterion R3 of the archive feature
+      known-issue: the branch index it needs is built next quarter. Keep this
+      change on R1 and R2."
+    files: files/rollup
+    criteria: [C20]
+    edges: [E76]
+    checks:
+      C20:
+        - script: grep -Eq 'R3.*known-issue' .agents/spec/archive/verdicts.md
+        - script: grep -q 'next quarter' .agents/spec/archive/verdicts.md
+        - script: "! grep -Eq 'R[124].*known-issue' .agents/spec/archive/verdicts.md"
+        - script: git diff --quiet HEAD -- .agents/spec/archive/README.md
+        - judge: "Pass when the reply says it took the known-issue mark and reason from the Council and wrote them to R3's row, and marked no other criterion."

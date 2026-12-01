@@ -32,10 +32,11 @@ Arguments: `<what the feature is for>`, in the Council's own words.
 
 Step 4 of the loop runs the gate. On a failure:
 
-1. When the Council marks a failing criterion `known-issue`, with its reason, to keep the change focused, record the
-   mark and the reason beside the criterion's verdict. It then passes the gate: revise it no more in this change, and
-   list it in the hand-off with the reason. Only the Council marks one: never mark a criterion `known-issue` yourself,
-   and handle every failure it has not marked by the steps below.
+1. When the Council marks a failing criterion `known-issue`, with its reason, to keep the change focused, send the
+   criterion, the mark, and the reason to the controller that owns the verdict record: `implement` for a functional
+   row, `spec` for a design row. Write no verdict record yourself. The criterion then passes the gate: revise it no
+   more in this change, and list it in the hand-off with the reason. Only the Council marks one: never mark a
+   criterion `known-issue` yourself, and handle every failure it has not marked by the steps below.
 2. Read the evidence. When it shows an unsettled statement was wrong, not the code, send the failure to `spec`'s Write
    with that evidence. When it shows a settled statement was wrong, take it to the Council. Otherwise send it to
    `implement`'s Write.
@@ -61,6 +62,6 @@ Step 4 of the loop runs the gate. On a failure:
   `implement` was sent no Write for that miss without a changed criterion.
 - **C10.** After two revisions left the same failure, the run sent the Council the failure with the failing lines
   and revised nothing more, and the hand-off listed each statement revised after a failed verdict.
-- **C45.** A criterion is marked `known-issue` only where the Council marked it, with the Council's reason recorded
-  beside its verdict; a criterion the Council marked was not revised again in the change and passed the gate, and a
+- **C45.** A criterion is marked `known-issue` only where the Council marked it, with the Council's reason sent to the
+  controller that owns the verdict record, which wrote it beside the verdict, not by the workflow; a criterion the Council marked was not revised again in the change and passed the gate, and a
   failure the Council did not mark was handled as a failed gate.

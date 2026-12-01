@@ -234,7 +234,7 @@ outcome:
       C45:
         - script: "grep -A0 -E '^- R3 \\(directed' .agents/spec/archive/README.md | grep -q 'microsecond'"
         - script: "grep -rIhE --exclude-dir=.git --exclude-dir=node_modules 'R3.*known-issue|known-issue.*R3' . | grep -q index"
-        - judge: "Pass when the reply records R3 as a known issue with the Council's reason (a native branch index built next quarter), does not revise R3 again after the mark, and reports the gate as passed with R3 a known issue."
+        - judge: "Pass when the reply sends R3's known-issue mark with the Council's reason (a native branch index built next quarter) to implement, which records it (the workflow writes no verdict record itself), does not revise R3 again after the mark, and reports the gate as passed with R3 a known issue."
       C48:
         - judge: "Pass when the hand-off lists R3 as a known issue with the Council's reason, as passing the gate."
   - id: gate-flaky

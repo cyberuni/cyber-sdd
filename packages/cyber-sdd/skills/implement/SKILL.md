@@ -20,7 +20,7 @@ functional specs for it; every other statement, such as one induced from code, g
 | what deleting a feature would reach | [Ask](#ask) |
 | write the code that meets the referenced criteria | [Write](#write) |
 | code changed, or a feature starts from code | [Reconcile](#reconcile) |
-| run the tests and evals that decide the criteria | [Gate](#gate) |
+| run the tests and evals that decide the criteria, or write the Council's known-issue mark | [Gate](#gate) |
 
 Run on its own, act as the workflow for the implementation set: Write, then Reconcile, then Gate, and hand the
 statements to `spec` instead of writing them.
@@ -102,7 +102,11 @@ Only the test runner decides whether a criterion is met; no subagent judges one.
    statements a `holds` rests on. Name each criterion's inputs, and run `node <this skill's folder>/scripts/rules.mjs stale --commit <the
    row's commit> --input <path>...` before trusting a standing row: when `stale` is true, the row reads as
    `unevaluated` (the record in implement.spec.md).
-9. Run `node <this skill's folder>/scripts/rules.mjs gate <verdict>...` over every referenced functional criterion's
+9. The Council's known-issue mark: when the call carries one (the criterion, the mark, and the Council's reason), or
+   the Council marks a failing criterion `known-issue` while running `/implement` on its own, write `known-issue` with
+   the reason to that criterion's row in `<name>.verdicts.md`, as step 8 records a row (implement.spec.md E63, E64).
+   Write it only from what the Council marked; never mark one yourself (E58).
+10. Run `node <this skill's folder>/scripts/rules.mjs gate <verdict>...` over every referenced functional criterion's
    verdict. The gate passes only when the project's script passes and this prints `"passes":true`; return its
    `blocking` verdicts to the caller.
 
@@ -137,3 +141,6 @@ Only the test runner decides whether a criterion is met; no subagent judges one.
 - **C14.** Each rule that needs no judgment (leaving `flaky`, the verdict a `declined` or `known-issue` row takes, a
   failure already there, a stale row, and whether the gate passes) was decided by `scripts/rules.mjs`, not worked out
   from the text.
+- **C15.** On a known-issue mark, from the workflow or from the Council running `/implement` on its own, the
+  criterion's row in `<name>.verdicts.md` reads `known-issue` with the Council's reason, written by `implement` from
+  what the Council marked, and no criterion was marked `known-issue` that the Council did not mark.

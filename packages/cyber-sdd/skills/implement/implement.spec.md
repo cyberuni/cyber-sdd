@@ -237,6 +237,8 @@ flowchart TD
   V -->|E57: the Council declined it| dec[declined, with the run's verdict recorded beside it]
   V -->|E58: it fails, and the Council marked it known-issue| ki[known-issue, with the Council's reason]
   V -->|E62: its standing row reads known-issue, and its check passes| holds
+  V -->|E63: the workflow sends the Council's known-issue mark, with the criterion and the reason| ki
+  V -->|E64: the Council runs /implement on its own and marks it known-issue, with its reason| ki
   V -->|E28: it has no test or eval| unev[unevaluated]
   V -->|E29: its test or eval passes| holds{Does the holds rest on unsettled statements?}
   holds -->|E30: yes| named[holds, naming those statements]
@@ -309,6 +311,11 @@ E54, E57, E58, and E62 are decided before the other edges from `V`.
   `known-issue`, with its reason, stays `known-issue`; the runner never gives that verdict itself.
 - E62 (directed; the Council 2026-12-01, Q110; from parent R182): a criterion whose standing row reads `known-issue`
   and whose check now passes becomes `holds`, and its row notes the known issue it cleared.
+- E63 (directed; the Council 2026-12-01, Q111; from parent R183, R173): a call from the workflow carries the criterion,
+  the Council's `known-issue` mark, and the Council's reason, and `implement` writes the mark with the reason to that
+  criterion's row in `<name>.verdicts.md`. `implement` never marks a criterion `known-issue` itself (E58).
+- E64 (directed; the Council 2026-12-01, Q111; from parent R183, R173): run on its own by the Council, `implement`
+  takes the mark and the reason from the Council and writes them to the same row.
 - E61 (induced; split by an agent 2026-12-01 out of E42 and E43, approved in F16; from R103): a failure with no base verdict goes to whether the change
   touched one of the criterion's inputs.
 

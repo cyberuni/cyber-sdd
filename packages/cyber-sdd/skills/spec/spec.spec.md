@@ -508,6 +508,21 @@ verdict record, one row per criterion naming the mapping rows and the functional
 whether the spec's criteria hold. The Roll-up call returns each design criterion's verdict and the gate result
 (directed; the Council 2026-12-01, O89).
 
+### The Council's known-issue mark
+
+```mermaid
+flowchart TD
+  Km([The Council's known-issue mark for a design criterion])
+  Km -->|E75: sent by the workflow, with the criterion, the mark, and the reason| wk[Written to the criterion's row in verdicts.md, with the reason]
+  Km -->|E76: the Council runs /spec on its own| own[Taken from the Council and written to the criterion's row in verdicts.md, with the reason]
+```
+
+- E75 (directed; the Council 2026-12-01, Q111; from parent R183, R173): a call from the workflow carries the criterion,
+  the Council's `known-issue` mark, and the Council's reason, and `spec` writes the mark with the reason to that
+  criterion's row in the design spec folder's `verdicts.md`. `spec` never marks a criterion `known-issue` itself.
+- E76 (directed; the Council 2026-12-01, Q111; from parent R183, R173): run on its own by the Council, `spec` takes the
+  mark and the reason from the Council and writes them to the same row.
+
 ### Run on its own
 
 ```mermaid

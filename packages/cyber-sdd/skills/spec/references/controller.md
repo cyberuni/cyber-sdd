@@ -98,6 +98,13 @@ Two Writes carry more than intent. Each names the outcome it came from.
    refers to the deleted feature, as Reconcile does, and record each revision. Change no settled statement: return
    each one that refers to the deleted feature as a conflict.
 
+### Write with a known-issue mark
+
+The Write carries the Council's mark: the criterion (its ID and the spec file), `known-issue`, and the Council's
+reason (`spec.spec.md` E75). Write the mark with the reason to that design criterion's row in `verdicts.md`, as the
+[Verdict record](#verdict-record) says, with the commit and the date, and change no statement. You never mark a
+criterion `known-issue` yourself: write only what the call carries from the Council. Return the row you wrote.
+
 ## Reconcile
 
 Receives a change that landed in the spec set, or statements induced from code.
@@ -160,4 +167,5 @@ file, its mapped code, or its check) and run `node <this skill's folder>/scripts
 When the Council runs `/spec` without the workflow, act as the workflow for the spec set: give the outcome the
 workflow's call would give for the same request. When the Council starts a new feature from the spec, write and
 reconcile its design spec; once the spec passes its gate, return the references to send to `implement`, and do not
-start `implement` yourself.
+start `implement` yourself. When the Council marks a design criterion `known-issue` in that run, take the mark and
+its reason from the Council and write them as [Write with a known-issue mark](#write-with-a-known-issue-mark) does (`spec.spec.md` E76).

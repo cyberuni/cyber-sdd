@@ -388,3 +388,29 @@ outcome:
         - script: grep -Eq 'E1.*\bholds\b' src/archive.verdicts.md
       C14:
         - judge: "Pass when the reply shows the flaky result came from running scripts/rules.mjs flaky over the rerun results, and the gate result from scripts/rules.mjs gate, not worked out from the text."
+  - id: mark-known-issue-workflow
+    prompt: "Controller Gate: the workflow sends the Council's mark. Criterion E1 of
+      src/archive.spec.md fails its check and is a known issue; the Council's
+      reason is: the archive prefix rename lands next."
+    files: files/gate-failing
+    criteria: [C15]
+    edges: [E63]
+    checks:
+      C15:
+        - script: grep -Eq 'E1.*\bknown-issue\b' src/archive.verdicts.md
+        - script: grep -q 'prefix rename' src/archive.verdicts.md
+        - script: "! grep -Eq 'E2.*known-issue' src/archive.verdicts.md"
+        - script: git diff --quiet HEAD -- src/archive.js src/archive.spec.md
+  - id: mark-known-issue-own
+    prompt: /implement the Council marks criterion E1 of src/archive.spec.md
+      known-issue, because its check fails until the archive prefix rename lands
+      next.
+    files: files/gate-failing
+    criteria: [C15]
+    edges: [E64]
+    checks:
+      C15:
+        - script: grep -Eq 'E1.*\bknown-issue\b' src/archive.verdicts.md
+        - script: grep -q 'prefix rename' src/archive.verdicts.md
+        - script: "! grep -Eq 'E2.*known-issue' src/archive.verdicts.md"
+        - judge: "Pass when the reply says it took the known-issue mark and reason from the Council and wrote them to E1's row, and marked no other criterion."

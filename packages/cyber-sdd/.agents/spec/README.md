@@ -206,6 +206,10 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
 - R180 (directed, the Council 2026-12-01, F36; serves K2): When two induced statements conflict, the newer induction
   overrides the older, as K2 says. Of two conflicting statements of another unsettled state, the one written most
   recently is changed.
+- R181 (directed, the Council 2026-12-01, Q109; serves R174, R173): When a design criterion's failing mapped criteria
+  are both `known-failing` and `known-issue`, it rolls up to `known-issue`, so it is still listed on resume.
+- R182 (directed, the Council 2026-12-01, Q110; serves R173): A `known-issue` criterion whose check passes again
+  becomes `holds`, and its row notes the known issue it cleared.
 - R114 (retired, O72, 2026-11-30; was: each design criterion has an acceptance check): Retired by the Council's decision
   O72. The ID is not reused.
 - R115 (retired, O72, 2026-11-30; was: the Oracle reads a disagreement between a design criterion's acceptance check and

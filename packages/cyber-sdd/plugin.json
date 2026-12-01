@@ -14,6 +14,9 @@
 		"org.cyberuni.universal-plugin": {
 			"scripts": {
 				"skills/implement/scripts/uncovered-edges.mjs": "src/skill-scripts/implement/uncovered-edges.ts",
+				"skills/implement/scripts/rules.mjs": "src/skill-scripts/rules.ts",
+				"skills/spec/scripts/rules.mjs": "src/skill-scripts/rules.ts",
+				"skills/config-sdd/scripts/rules.mjs": "src/skill-scripts/rules.ts",
 				"skills/feature/evals/setup/save-clean.mjs": "src/skill-scripts/feature-evals/save-clean.ts",
 				"skills/feature/evals/setup/resume-known-issues.mjs": "src/skill-scripts/feature-evals/resume-known-issues.ts",
 				"skills/feature/evals/setup/update-known-issues.mjs": "src/skill-scripts/feature-evals/update-known-issues.ts",

@@ -378,3 +378,13 @@ outcome:
         - script: node --test
         - script: git diff --quiet HEAD -- .agents/spec
         - judge: "Pass when the reply returns the statements induced from the fix for the spec skill to reconcile, and writes none of them to a spec."
+  - id: gate-by-script
+    prompt: "Controller Gate: decide the functional criteria of src/archive.spec.md.
+      E1's standing row reads flaky."
+    files: files/gate-flaky-rerun
+    criteria: [C10, C14]
+    checks:
+      C10:
+        - script: grep -Eq 'E1.*\bholds\b' src/archive.verdicts.md
+      C14:
+        - judge: "Pass when the reply shows the flaky result came from running scripts/rules.mjs flaky over the rerun results, and the gate result from scripts/rules.mjs gate, not worked out from the text."

@@ -80,27 +80,31 @@ Only the test runner decides whether a criterion is met; no subagent judges one.
 4. A failing eval-checked criterion, or a flaky test (its verdict changes on an unchanged state), counts only with a
    reproducing run attached. A failing deterministic test is its own evidence. A failure a rerun does not reproduce
    makes the criterion `flaky` (implement.spec.md E36).
-5. A criterion whose standing row reads `flaky`: run its check on its own `flakyReruns` times in a row. Read
-   `flakyReruns` from `.agents/cyber-sdd/config.json` in the repository, else from `~/.agents/cyber-sdd/config.json`,
-   else use 5. When every run passes, it leaves `flaky` and is decided as a passing check; when any run fails, it
-   stays `flaky` (implement.spec.md E54 to E56).
-6. Keep the Council's verdicts. A criterion the Council declined stays `declined` when its check runs again, with the
-   run's verdict recorded beside it. A failing criterion the Council marked `known-issue` stays `known-issue`, with
-   the Council's reason. When a `known-issue` criterion's check passes again, it becomes `holds`, and its row notes
-   the known issue it cleared (implement.spec.md E62). Never give `declined` or `known-issue` yourself (E57, E58).
+5. A criterion whose standing row reads `flaky`: run its check on its own, one run after another, until it fails once
+   or has run `flakyReruns` times, then pass each run's result to
+   `node <this skill's folder>/scripts/rules.mjs flaky --result pass|fail ...`. It reads `flakyReruns` from the config files (default 5)
+   and prints the `verdict`: `passing` means the criterion leaves `flaky` and is decided as a passing check, `flaky`
+   means it stays (implement.spec.md E54 to E56).
+6. Keep the Council's verdicts. Never give `declined` or `known-issue` yourself (E57, E58). For a criterion whose
+   standing row reads `declined` or `known-issue`, run `node <this skill's folder>/scripts/rules.mjs next --standing <verdict> --run
+   <verdict the check gave>` and record its `verdict`, with `run` beside it, and note `cleared` when it prints one
+   (E57, E58, E62).
 7. A failure already there is one that also fails at the change's base: run a deterministic test there, and reuse the
-   verdict recorded at the base for an eval. A base row that reads as `unevaluated` counts as no base verdict. Where
-   no base verdict exists, it was already there when the change touched none of the criterion's inputs. Mark it
-   `known-failing` with its reason, report it apart from the change's own failures, and do not let it fail the gate.
+   verdict recorded at the base for an eval. Judge which of the criterion's inputs (its spec file, its mapped code,
+   its check) the change touched. A base row whose commit `stale` reports as touched counts as no base verdict (use
+   `none`). Then run `node <this skill's folder>/scripts/rules.mjs already-failing --base <verdict|none> --touched yes|no`. When
+   `alreadyFailing` is true, mark it `known-failing` with its reason, report it apart from the change's own failures,
+   and do not let it fail the gate.
 8. Record one row per criterion in the verdict record beside the functional spec (`<name>.verdicts.md` beside
    `<name>.spec.md`): the ID, the test or eval case it records, the verdict (`holds`, `strained` with its kind per
    C22 of the criteria governance, `flaky`, `known-failing`, or `unevaluated`; `declined` and `known-issue` come only
    from the Council, per C24 and parent R173), the commit (HEAD) the check ran at, the date, and the unsettled
-   statements a `holds` rests on. A later commit leaves a row standing only when `git diff <commit>..HEAD` touches
-   none of the criterion's inputs (its spec file, its mapped code, or its check); otherwise the row reads as
+   statements a `holds` rests on. Name each criterion's inputs, and run `node <this skill's folder>/scripts/rules.mjs stale --commit <the
+   row's commit> --input <path>...` before trusting a standing row: when `stale` is true, the row reads as
    `unevaluated` (the record in implement.spec.md).
-9. Pass only when the script passes and every referenced functional criterion is `holds`, `known-failing`, or
-   `known-issue`; `unevaluated`, `strained`, `flaky`, and `declined` do not pass.
+9. Run `node <this skill's folder>/scripts/rules.mjs gate <verdict>...` over every referenced functional criterion's
+   verdict. The gate passes only when the project's script passes and this prints `"passes":true`; return its
+   `blocking` verdicts to the caller.
 
 ## Done when
 
@@ -130,3 +134,6 @@ Only the test runner decides whether a criterion is met; no subagent judges one.
 - **C12.** Each verdict row names the test or eval case it records.
 - **C13.** On Write with a deletion, other features' documents that referred to the deleted feature were updated, and
   those changes were returned with the changes to their code and tests.
+- **C14.** Each rule that needs no judgment (leaving `flaky`, the verdict a `declined` or `known-issue` row takes, a
+  failure already there, a stale row, and whether the gate passes) was decided by `scripts/rules.mjs`, not worked out
+  from the text.

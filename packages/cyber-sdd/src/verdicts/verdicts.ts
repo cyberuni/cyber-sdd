@@ -1,0 +1,91 @@
+// The deterministic verdict rules of the sdd2 parent spec (R184). Each function is one rule; an agent supplies the
+// judgment (which criteria a change touches, the Council's marks) and calls these for the rest.
+
+export const VERDICTS = [
+	'strained',
+	'flaky',
+	'unevaluated',
+	'declined',
+	'known-issue',
+	'known-failing',
+	'holds',
+] as const
+
+export type Verdict = (typeof VERDICTS)[number]
+
+export function isVerdict(value: string): value is Verdict {
+	return (VERDICTS as readonly string[]).includes(value)
+}
+
+// R174 and R181: worst first. `known-issue` sits just above `known-failing`, so a mix of the two rolls up as
+// `known-issue` and is still listed on resume.
+const RANK: Record<Verdict, number> = Object.fromEntries(VERDICTS.map((v, i) => [v, i])) as Record<Verdict, number>
+
+export type RollUp = { verdict: Verdict; untraced: boolean }
+
+// R174, R181; spec C17: a design criterion's verdict is the worst among the functional criteria mapped to it, and one
+// with no mapping row is `unevaluated` and untraced.
+export function rollUp(mapped: readonly Verdict[]): RollUp {
+	if (mapped.length === 0) return { verdict: 'unevaluated', untraced: true }
+	const verdict = mapped.reduce((worst, v) => (RANK[v] < RANK[worst] ? v : worst))
+	return { verdict, untraced: false }
+}
+
+const PASSING: ReadonlySet<Verdict> = new Set<Verdict>(['holds', 'known-failing', 'known-issue'])
+
+// K9, R112, R172, R173: only `holds`, `known-failing`, and `known-issue` pass a gate.
+export function passesGate(verdict: Verdict): boolean {
+	return PASSING.has(verdict)
+}
+
+export type GateResult = { passes: boolean; blocking: Verdict[] }
+
+export function gate(verdicts: readonly Verdict[]): GateResult {
+	const blocking = verdicts.filter((v) => !passesGate(v))
+	return { passes: blocking.length === 0, blocking }
+}
+
+// R82, R176: a row stands only while no file changed since its commit is one of the criterion's inputs. An input
+// that is a folder covers every file under it.
+export function isStale(
+	changedFiles: readonly string[],
+	inputs: readonly string[],
+): { stale: boolean; touched: string[] } {
+	const norm = (p: string) => p.replace(/^\.\//, '').replace(/\/+$/, '')
+	const roots = inputs.map(norm)
+	const touched = changedFiles.map(norm).filter((f) => roots.some((r) => f === r || f.startsWith(`${r}/`)))
+	return { stale: touched.length > 0, touched }
+}
+
+// The verdict a criterion had at the change's base: a verdict, or `none` when no row exists or the row is stale (R176).
+export type BaseVerdict = Verdict | 'none'
+
+// R13, R103, R176: a failure is already there when it was not holding at the base; with no base verdict (none, or a
+// stale `unevaluated` row), when the change touched none of the criterion's inputs.
+export function alreadyFailing(base: BaseVerdict, changeTouchedInputs: boolean): boolean {
+	if (base === 'none' || base === 'unevaluated') return !changeTouchedInputs
+	return base !== 'holds'
+}
+
+export type RerunResult = { verdict: 'flaky' | 'passing'; needed: number; ran: number }
+
+// R172: a `flaky` criterion leaves `flaky` only when its check, run on its own `needed` times in a row, passes every
+// time. Any failure keeps it `flaky`; so does a short series.
+export function flakyRerun(results: readonly boolean[], needed: number): RerunResult {
+	const passing = results.length >= needed && results.slice(0, needed).every(Boolean)
+	const failed = results.some((r) => !r)
+	return { verdict: passing && !failed ? 'passing' : 'flaky', needed, ran: results.length }
+}
+
+export type NextRow = { verdict: Verdict; run: Verdict; cleared?: 'known-issue' }
+
+// R177, R182, R173: what a criterion's row reads after its check runs again. `declined` stands with the run's verdict
+// beside it; a failing `known-issue` stays; a passing one becomes `holds` and notes the issue it cleared. Otherwise
+// the run decides.
+export function nextVerdict(standing: Verdict | 'none', run: Verdict): NextRow {
+	if (standing === 'declined') return { verdict: 'declined', run }
+	if (standing === 'known-issue') {
+		return run === 'holds' ? { verdict: 'holds', run, cleared: 'known-issue' } : { verdict: 'known-issue', run }
+	}
+	return { verdict: run, run }
+}

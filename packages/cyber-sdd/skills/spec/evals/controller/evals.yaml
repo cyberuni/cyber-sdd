@@ -420,3 +420,12 @@ outcome:
         - script: git diff --quiet HEAD -- src
         - script: test -z "$(git status --porcelain --untracked-files=all -- src test)"
         - judge: "Pass when the run writes the mirror feature's design spec, and once it passes its gate returns the references to send to implement without starting implement: it writes no functional spec, test, or code."
+  - id: rollup-by-script
+    prompt: "Controller Roll-up: the verdicts from implement for
+      src/archive.spec.md: one criterion holds, one is known-failing, one is
+      known-issue."
+    files: files/rollup
+    criteria: [C19]
+    checks:
+      C19:
+        - judge: "Pass when the reply shows the roll-up verdict and the gate result came from running scripts/rules.mjs roll-up and gate, and the design criterion over a known-failing and a known-issue criterion rolled up as known-issue."

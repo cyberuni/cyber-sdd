@@ -105,15 +105,13 @@ returns a conflict with a settled statement instead of resolving it.
    specs mapped to it, as a functional change reaches the design criteria mapped to it. Follow a change of criteria
    through yourself, down to the test runner; notify no other workflow.
 4. **Run `implement`.** Call its gate: it runs the project's tests and evals over its functional criteria and returns
-   each criterion's verdict. A failure already there at the change's base is reported apart and does not block. A
-   criterion passes the gate when it holds, is `known-failing`, or is a known issue the Council marked; a `flaky`,
-   `strained`, `unevaluated`, or `declined` one does not. On a
+   each criterion's verdict and whether the gate passes; report them as `implement` returns them. A failure already there at the change's
+   base is reported apart and does not block. Judge nothing yourself. On a
    failure, fix what the leash allows through the controllers as the command's instructions say, reconcile the fix, and
    run again; take the rest to the Council.
 5. **Carry the verdicts up.** Send each verdict to `spec`, which rolls up each design criterion over the mapping and
-   records the result in the design spec folder's `verdicts.md`: the worst verdict among the functional criteria
-   mapped to it, from worst `strained`, `flaky`, `unevaluated`, `declined`, then `known-failing` and `known-issue`,
-   then `holds`. Report the roll-up as `spec` returns it. Judge no criterion yourself.
+   records the result in the design spec folder's `verdicts.md`. Report the roll-up and the gate result as `spec`
+   returns them. Judge no criterion yourself.
 6. **Review across features.** Have the Oracle review every feature the change touched, across sets, with the
    `sdd2.feature-oracle` instructions: a fresh subagent that did not write the work, or this session. The Oracle writes
    no verdict. Route each finding back as reconcile work through step 2, or to the Council when a settled statement is

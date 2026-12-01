@@ -302,3 +302,5 @@ criteria reference are written `spec C1` to `spec C10`.
 - **C18.** Run on its own by the Council, the reply gave the outcome the workflow's call would give for the same
   request, and for a new feature whose spec passes its gate it returned the references to send to `implement` without
   starting it.
+- **C19.** On Roll-up, each design criterion's roll-up verdict, its untraced mark, the gate result, and whether a
+  standing row is stale were taken from `scripts/rules.mjs`, not worked out from the text.

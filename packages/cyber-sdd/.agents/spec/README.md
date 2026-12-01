@@ -178,7 +178,9 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   run them specifically n times and it keep passing, we can mark it out of the `flaky` state"; and Q105, Q106; serves
   R82): A criterion whose check gives different results on an unchanged state is `flaky`. A `flaky` criterion does not
   pass a gate. It leaves `flaky` only when its check, run on its own the configured number of times in a row, passes
-  every time; any failure keeps it `flaky`. That number is the `flakyReruns` setting (R175), 5 by default.
+  every time; any failure keeps it `flaky`. That number is the `flakyReruns` setting (R175), 5 by default. The reruns
+  happen at the gate, for each criterion whose standing row reads `flaky` (directed, Q112), and `flakyReruns` is a
+  whole number of at least 1 (directed, Q113).
 - R173 (directed, the Council 2026-12-01, Q98: "even if the gate failed, the Council may override that and push
   forward ... allow other parts to fail as `known-issue`, so that they can keep the work focused on one thing. When
   resume working on that feature, agent should show these issues so the Council can pick them up"; and Q107; serves
@@ -215,6 +217,14 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   `known-issue` mark is written by the controller that owns the verdict record: `implement` for a functional row,
   `spec` for a design row. Within the workflow, the workflow takes the Council's mark and sends it to that controller.
   When the Council runs a controller on its own, that controller takes the mark and writes it.
+- R184 (directed, the Council 2026-12-01, P36: "yes, and the skill should be develop with /cyber-agentkit:skill";
+  serves R167, R70): A verdict rule that needs no judgment is code, not instructions: the roll-up order (R174, R181),
+  which verdicts pass a gate (K9), staleness of a row (R82, R176), whether a failure is already there at the base
+  (R103), leaving `flaky` (R172), a `declined` that stands (R177), a known issue that clears (R182), and the config
+  precedence (R175). Each is TS under the package's `src/`, its criteria are its vitest tests (R167), and the skills
+  call it as a skill script or a `cyber-sdd-2` subcommand instead of working the rule out. An agent keeps only the
+  judgment: which criteria a change touches, and placing the Council's marks. The skills that call it are built with
+  the `sdd2.skill-method` setting (R128), `cyber-agentkit:skill`.
 - R114 (retired, O72, 2026-11-30; was: each design criterion has an acceptance check): Retired by the Council's decision
   O72. The ID is not reused.
 - R115 (retired, O72, 2026-11-30; was: the Oracle reads a disagreement between a design criterion's acceptance check and

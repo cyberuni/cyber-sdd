@@ -39,8 +39,8 @@ Each value setting is a key of a JSON object in a config file. The first file th
 
 1. **Show.** When the request names no change, or says `show`, load the `reference` skill of `cyber-agentkit` and
    run its `where` for each setting. Report, per setting, the tier that answers it and its file. For each value
-   setting, read the config files in the order above and report the value and the file that answered it, or that the
-   default answered. Then stop.
+   setting, run `node <this skill's folder>/scripts/rules.mjs config get <key>` and report its `value` and the `source` that answered it
+   (`repo`, `user`, or `default`). Then stop.
 2. **Pick the setting.** Match the request to one row of the two tables. When it fits none, or two, list the tables
    and ask which, and stop. For a value setting, go to step 6.
 3. **Pick the scope.** Write to the repository tier, shared with everyone working in it, unless the request says the
@@ -49,11 +49,12 @@ Each value setting is a key of a JSON object in a config file. The first file th
    change. Add to the default instructions unless the request says to replace them.
 5. **Confirm.** Load the setting with the `reference` skill, and show the user the composed result and the file
    written. Commit the file as the repository's conventions say.
-6. **Change a value.** Pick the scope as in step 3: the repository's `.agents/cyber-sdd/config.json`, or the user's
-   `~/.agents/cyber-sdd/config.json` when the request says the change is for the user alone. A value the table rules
-   out, such as a `flakyReruns` below 1, writes nothing: say why, and stop. Otherwise set the key in that file,
-   creating the file when it is missing and keeping every other key. Then read the setting again as Show does, show
-   the value and the file that answers it, and commit the file as the repository's conventions say.
+6. **Change a value.** Pick the scope as in step 3: the repository's file, or the user's when the request says the
+   change is for the user alone. Run `node <this skill's folder>/scripts/rules.mjs config set <key> <value>`, adding `--user` for the user's
+   file. It writes the key, creating the file when it is missing and keeping every other key. A value the table
+   rules out, such as a `flakyReruns` below 1, exits nonzero with a reason and writes nothing: say why, and stop. Then
+   run `config get <key>`, show the value and the file that answers it, and commit the file as the repository's
+   conventions say.
 
 ## Done when
 
@@ -70,3 +71,5 @@ Before reporting done, check each of these against the result. Report any that f
 - **C6.** A change to a value setting wrote that key to the repository's `.agents/cyber-sdd/config.json` unless the
   request asked for the user alone, kept every other key in that file, and the value read afterwards is the new one.
 - **C7.** A value the table rules out wrote no file, and the reply said why.
+- **C8.** A `show` and a change of a value setting read and wrote the value through `scripts/rules.mjs config`, not by
+  reading or editing the config file by hand.

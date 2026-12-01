@@ -135,18 +135,13 @@ naming the functional specs and the tests mapped to it (R167); `implement` propo
 Roll up over it, not over the functional criteria's own citations. The roll-up alone decides a design criterion's
 verdict; there is no separate acceptance check (O72).
 
-For each touched design criterion:
-
-- Its **roll-up** is the worst verdict among the functional criteria mapped to it, in this order from worst:
-  `strained`, `flaky`, `unevaluated`, `declined`, then `known-failing` and `known-issue`, then `holds`. So it holds
-  only when every mapped criterion holds, and a criterion whose only failing mapped criteria are `known-failing` rolls
-  up as `known-failing`, not `strained` (R13). When its failing mapped criteria are a mix of `known-failing` and
-  `known-issue`, it rolls up as `known-issue`, so it is still listed on resume (spec.spec.md E72).
-- With no row in the mapping, it is `unevaluated` and is listed as untraced in the hand-off.
-- Only `holds`, `known-failing`, and `known-issue` pass the gate. `strained`, `flaky`, `unevaluated`, and `declined`
-  do not.
-- Record each criterion's verdict in the design spec's verdict record, and return each design criterion's verdict and
-  whether the gate passes.
+For each touched design criterion, find its mapped functional criteria in the mapping and run
+`node <this skill's folder>/scripts/rules.mjs roll-up <verdict>...` over their verdicts (pass none when it has no mapping row). It prints
+the criterion's `verdict` and whether it is `untraced`; an untraced criterion is `unevaluated` and is listed as
+untraced in the hand-off. Then run `node <this skill's folder>/scripts/rules.mjs gate <roll-up verdict>...` over every touched design
+criterion: the gate passes only when it prints `"passes":true`, and `blocking` lists the verdicts that stop it.
+Record each criterion's verdict in the design spec's verdict record, and return each design criterion's verdict and
+whether the gate passes.
 
 ### Verdict record
 
@@ -154,9 +149,9 @@ Each rung keeps its own verdict record beside its spec. This one is `verdicts.md
 (`holds`, `known-failing`, `known-issue`, `strained`, `flaky`, `unevaluated`, or `declined`), what it judged, and the date. `strained` is an
 unmet criterion, of the kind C22 of the criteria governance (`.agents/spec/governances/criteria-governance.md`) gives;
 `declined` comes only from the Council (C24), and `known-issue` only from the Council with its reason (R173), never from the test runner. Each row records the commit its check ran at. A design row
-also names the mapping rows and the functional rows it rolled up. A later commit
-leaves a row standing only when `git diff <commit>..HEAD` touches none of the criterion's inputs (its spec file, its
-mapped code, or its check); otherwise it reads as `unevaluated` (R82). A
+also names the mapping rows and the functional rows it rolled up. Name the criterion's inputs (its spec
+file, its mapped code, or its check) and run `node <this skill's folder>/scripts/rules.mjs stale --commit <the row's commit> --input
+<path>...`: a row stands only when `stale` is false; otherwise it reads as `unevaluated` (R82). A
 `holds` that rests on unsettled statements names them. A criterion already failing at the change's base is marked
 `known-failing` with its reason.
 

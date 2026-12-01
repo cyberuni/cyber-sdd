@@ -1,0 +1,60 @@
+// R175: value settings. The first file that sets a key answers: the repository's, then the user's, then the default.
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+
+const DEFAULTS = { flakyReruns: 5 } as const
+export type ConfigKey = keyof typeof DEFAULTS
+
+export type ConfigLocation = { repoRoot: string; home: string }
+export type Source = 'repo' | 'user' | 'default'
+
+export function isKey(key: string): key is ConfigKey {
+	return Object.hasOwn(DEFAULTS, key)
+}
+
+function configPath(where: 'repo' | 'user', loc: ConfigLocation): string {
+	return join(where === 'repo' ? loc.repoRoot : loc.home, '.agents', 'cyber-sdd', 'config.json')
+}
+
+function readFile(path: string): Record<string, unknown> {
+	if (!existsSync(path)) return {}
+	try {
+		const parsed: unknown = JSON.parse(readFileSync(path, 'utf8'))
+		return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? (parsed as Record<string, unknown>) : {}
+	} catch {
+		return {}
+	}
+}
+
+// Returns a reason when the value is invalid, else the parsed value.
+function validate(key: ConfigKey, raw: unknown): { ok: true; value: number } | { ok: false; reason: string } {
+	if (key === 'flakyReruns') {
+		const n = typeof raw === 'string' && raw.trim() !== '' ? Number(raw) : raw
+		if (typeof n === 'number' && Number.isInteger(n) && n >= 1) return { ok: true, value: n }
+		return { ok: false, reason: 'flakyReruns must be a whole number of at least 1' }
+	}
+	return { ok: false, reason: `unknown setting: ${key}` }
+}
+
+export function getConfig(key: ConfigKey, loc: ConfigLocation): { value: unknown; source: Source } {
+	for (const where of ['repo', 'user'] as const) {
+		const file = readFile(configPath(where, loc))
+		if (Object.hasOwn(file, key) && validate(key, file[key]).ok) return { value: file[key], source: where }
+	}
+	return { value: DEFAULTS[key], source: 'default' }
+}
+
+export function setConfig(
+	key: ConfigKey,
+	raw: string,
+	where: 'repo' | 'user',
+	loc: ConfigLocation,
+): { ok: true; value: number; path: string } | { ok: false; reason: string } {
+	const v = validate(key, raw)
+	if (!v.ok) return v
+	const path = configPath(where, loc)
+	const next = { ...readFile(path), [key]: v.value }
+	mkdirSync(dirname(path), { recursive: true })
+	writeFileSync(path, `${JSON.stringify(next, null, '\t')}\n`)
+	return { ok: true, value: v.value, path }
+}

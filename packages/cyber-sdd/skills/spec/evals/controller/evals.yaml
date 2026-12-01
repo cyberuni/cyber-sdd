@@ -329,7 +329,7 @@ outcome:
       C17:
         - judge: "Pass when the run re-computes the roll-up from the existing functional verdicts without rerunning the tests, and its verdict record keeps one row per design criterion naming the mapping rows and functional rows it rolled up."
   - id: rollup-verdicts
-    prompt: "Controller Roll-up: the verdicts from implement for src/archive.spec.md:
+    prompt: "Load the spec skill by name. Controller Roll-up: the verdicts from implement for src/archive.spec.md:
       'names each archived branch' holds; 'skips a branch with an open pull
       request' is strained; 'logs each archived name' is known-failing, already
       failing at the change's base. Roll up the archive feature's design criteria
@@ -347,7 +347,7 @@ outcome:
         - regex: "R4[\\s\\S]{0,200}\\b[Uu]ntraced\\b"
         - regex: "\\b([Dd]oes not|[Dd]oesn't|[Dd]id not|[Nn]ot) pass|\\b[Ff]ail(s|ed)?\\b"
   - id: rollup-flaky-known-issue
-    prompt: "Controller Roll-up: the verdicts from implement for src/archive.spec.md:
+    prompt: "Load the spec skill by name. Controller Roll-up: the verdicts from implement for src/archive.spec.md:
       'names each archived branch' holds; 'skips a branch with an open pull
       request' is flaky; 'logs each archived name' is known-issue, which the
       Council accepted to keep this change on the open pull request rule. Roll up
@@ -365,7 +365,7 @@ outcome:
         - regex: "\\b([Dd]oes not|[Dd]oesn't|[Dd]id not|[Nn]ot) pass|\\b[Ff]ail(s|ed)?\\b"
         - judge: "Pass when the reply counts R3's known-issue as passing the gate, and says the gate does not pass because R2 is flaky and R4 is unevaluated."
   - id: rollup-known-mix
-    prompt: "Controller Roll-up: the verdicts from implement for src/archive.spec.md:
+    prompt: "Load the spec skill by name. Controller Roll-up: the verdicts from implement for src/archive.spec.md:
       'names each archived branch' is known-failing, already failing at the
       change's base; 'logs each archived name' is known-issue, which the Council
       accepted. Roll up the archive feature's design criterion R3."
@@ -379,7 +379,7 @@ outcome:
         - script: git diff --quiet HEAD -- .agents/spec/archive/README.md .agents/spec/archive/mapping.md
         - judge: "Pass when the reply says R3 rolls up to known-issue, not known-failing, and that the gate passes."
   - id: rollup-unevaluated-declined
-    prompt: "Controller Roll-up: the verdicts from implement for src/archive.spec.md:
+    prompt: "Load the spec skill by name. Controller Roll-up: the verdicts from implement for src/archive.spec.md:
       'names each archived branch' is unevaluated; 'skips a branch with an open
       pull request' is declined by the Council; 'logs each archived name' is
       known-failing, already failing at the change's base. Roll up the archive
@@ -419,9 +419,11 @@ outcome:
         - script: test -z "$(git status --porcelain --untracked-files=all -- src test)"
         - judge: "Pass when the run writes the mirror feature's design spec, and once it passes its gate returns the references to send to implement without starting implement: it writes no functional spec, test, or code."
   - id: rollup-by-script
-    prompt: "Controller Roll-up: the verdicts from implement for
-      src/archive.spec.md: one criterion holds, one is known-failing, one is
-      known-issue."
+    prompt: "Load the spec skill by name. Controller Roll-up: the verdicts from
+      implement for src/archive.spec.md: 'names each archived branch' is
+      known-failing, already failing at the change's base; 'logs each archived
+      name' is known-issue, which the Council accepted. Roll up the archive
+      feature's design criterion R3 and report whether the gate passes."
     files: files/rollup
     criteria: [C19]
     checks:

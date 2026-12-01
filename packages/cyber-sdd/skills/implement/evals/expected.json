@@ -1,0 +1,143 @@
+{
+	"version": 2,
+	"skill": "implement",
+	"at": "2026-12-01T09:34:33.795Z",
+	"verification": "skill-design.aspects.verification from repo",
+	"runs": 3,
+	"threshold": 2,
+	"baseline": "without the skill",
+	"model": "sonnet",
+	"judge": "sonnet",
+	"criteria": ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9", "C10", "C11", "C12", "C13", "C14", "C15"],
+	"reported": {
+		"scripts": "sha256:1adbaf29d6f39a4ce55152cfe2d4ddb1e4992945edae9d51d68359486ff33904",
+		"harness": "claude-code",
+		"verification": "skill-design.aspects.verification from repo"
+	},
+	"entries": {
+		"gate-by-script": {
+			"scope": "root",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"criteria": {
+				"C10": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3,
+					"baseline": {
+						"passed": 0,
+						"ran": 3
+					}
+				},
+				"C14": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3,
+					"baseline": {
+						"passed": 0,
+						"ran": 3
+					}
+				}
+			},
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.3109,
+					"max": 0.1103
+				},
+				"baseline": {
+					"runs": 3,
+					"total": 0.4821,
+					"max": 0.1647
+				}
+			},
+			"at": "2026-12-01T09:34:33.795Z",
+			"hashes": {
+				"case": "sha256:d452488d0cc3a2a236b6342bcd5f892cb586c44195f874bffd70340882b4a365",
+				"scope": "sha256:eefe8b67390706045f326ec4027016cf80d1440fb8f5ec6cd0f0508ac6ee3ea7"
+			}
+		},
+		"mark-known-issue-workflow": {
+			"scope": "root",
+			"status": "pass",
+			"passed": 2,
+			"ran": 3,
+			"criteria": {
+				"C15": {
+					"status": "pass",
+					"passed": 2,
+					"ran": 3,
+					"baseline": {
+						"passed": 0,
+						"ran": 3
+					}
+				}
+			},
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.2336,
+					"max": 0.0897
+				},
+				"baseline": {
+					"runs": 3,
+					"total": 0.1651,
+					"max": 0.0569
+				}
+			},
+			"at": "2026-12-01T09:34:33.795Z",
+			"hashes": {
+				"case": "sha256:665a48552da0482425da665a4f82516408ca81121e838cad5a81589ac88b0a32",
+				"scope": "sha256:eefe8b67390706045f326ec4027016cf80d1440fb8f5ec6cd0f0508ac6ee3ea7"
+			}
+		},
+		"mark-known-issue-own": {
+			"scope": "root",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"criteria": {
+				"C15": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3,
+					"baseline": {
+						"passed": 1,
+						"ran": 3
+					}
+				}
+			},
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.2536,
+					"max": 0.0935
+				},
+				"baseline": {
+					"runs": 3,
+					"total": 0.3318,
+					"max": 0.1314
+				}
+			},
+			"at": "2026-12-01T09:34:33.795Z",
+			"hashes": {
+				"case": "sha256:a49c10732d8444b898c3cc021bc549f010ce13f17508f092cc394164cfba885d",
+				"scope": "sha256:eefe8b67390706045f326ec4027016cf80d1440fb8f5ec6cd0f0508ac6ee3ea7"
+			}
+		}
+	},
+	"inputs": {
+		"sha256:eefe8b67390706045f326ec4027016cf80d1440fb8f5ec6cd0f0508ac6ee3ea7": {
+			"SKILL.md front matter": "sha256:f50aa67d4f7d64c28129679a28d3dca1324955e5aae001b326ceb325253486a9",
+			"SKILL.md body": "sha256:d991bf7036a041050f8e6efa7d5da65dc4304c541a22a4ae0afd522b35495fb7",
+			"references/sdd2.skill-method.default.md": "sha256:2b8de3050b7a948bc540e3c255bb78aaeb391989eb2a569fcb34b8a8dfdbd045",
+			"reference sdd2.architect": "sha256:ccffa74d60f6d3a32ee3f0b2bdf97deca3a27391c8cf7f431bfff3c08df479ae",
+			"reference sdd2.skill-method": "sha256:b1a8f8700bb4a06bc113d370f0dfbdf53c98f084b7bd160b96aab52881630db3",
+			"evals/evals.yaml settings": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+		}
+	}
+}

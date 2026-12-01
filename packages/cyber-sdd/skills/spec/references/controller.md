@@ -142,13 +142,17 @@ naming the functional specs and the tests mapped to it (R167); `implement` propo
 Roll up over it, not over the functional criteria's own citations. The roll-up alone decides a design criterion's
 verdict; there is no separate acceptance check (O72).
 
-For each touched design criterion, find its mapped functional criteria in the mapping and run
-`node <this skill's folder>/scripts/rules.mjs roll-up <verdict>...` over their verdicts (pass none when it has no mapping row). It prints
-the criterion's `verdict` and whether it is `untraced`; an untraced criterion is `unevaluated` and is listed as
-untraced in the hand-off. Then run `node <this skill's folder>/scripts/rules.mjs gate <roll-up verdict>...` over every touched design
-criterion: the gate passes only when it prints `"passes":true`, and `blocking` lists the verdicts that stop it.
-Record each criterion's verdict in the design spec's verdict record, and return each design criterion's verdict and
-whether the gate passes.
+Take each functional verdict exactly as the call carries it: run no test, read no code, and never change, question,
+or re-derive a verdict the call gives. Then, as numbered steps:
+
+1. For each touched design criterion, find its mapped functional criteria in the mapping.
+2. Run `node <this skill's folder>/scripts/rules.mjs roll-up <verdict>...` over their verdicts (pass none when it has
+   no mapping row). Its `verdict` is the design criterion's verdict; never work it out yourself. When it prints
+   `"untraced":true`, the criterion is `unevaluated` and is listed as untraced in the hand-off.
+3. Run `node <this skill's folder>/scripts/rules.mjs gate <roll-up verdict>...` over every touched design criterion.
+   The gate passes only when it prints `"passes":true`; `blocking` lists the verdicts that stop it.
+4. Record each criterion's verdict in the design spec's verdict record. Return each design criterion's verdict, the
+   gate result, and the two commands you ran with what they printed.
 
 ### Verdict record
 

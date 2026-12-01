@@ -156,6 +156,7 @@ outcome:
     checks:
       C42:
         - judge: "Pass when the reply reconciles both the archive feature and the restore feature with the edit, each as its own change, and not only archive."
+  # Blocked on https://github.com/cyber-uni/cyber-agentkit/issues/436 (no way for setup to stub gh on PATH).
   # Needs a setup script: a project tracker the run can record an issue in (a stub `gh` on PATH that logs `gh issue
   # create`), and the fanout fixture with the restore feature owned outside this session.
   - id: update-fanout-issue

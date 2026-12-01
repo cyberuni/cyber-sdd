@@ -18,7 +18,8 @@
 			"!plugins/aced/skills/*/scripts/*.mjs",
 			"!plugins/aced/references/scripts/*.mjs",
 			"!plugins/aced/com.github.copilot",
-			"!packages/cyber-sdd/skills/*/evals/**/setup/*.mjs"
+			"!packages/cyber-sdd/skills/*/evals/**/setup/*.mjs",
+			"!packages/cyber-sdd/skills/*/scripts/*.mjs"
 		]
 	},
 	"overrides": [

@@ -13,6 +13,7 @@
 	"extensions": {
 		"org.cyberuni.universal-plugin": {
 			"scripts": {
+				"skills/implement/scripts/uncovered-edges.mjs": "src/skill-scripts/implement/uncovered-edges.ts",
 				"skills/feature/evals/setup/resume-already-done.mjs": "src/skill-scripts/feature-evals/resume-already-done.ts",
 				"skills/feature/evals/setup/resume-basic.mjs": "src/skill-scripts/feature-evals/resume-basic.ts",
 				"skills/feature/evals/setup/resume-other-checkout.mjs": "src/skill-scripts/feature-evals/resume-other-checkout.ts",

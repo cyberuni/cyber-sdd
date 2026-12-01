@@ -28,12 +28,14 @@
 	],
 	"scripts": {
 		"build": "tsdown",
+		"check:edges": "node skills/implement/scripts/uncovered-edges.mjs",
 		"dev": "tsx src/cli.ts",
 		"test": "vitest run src",
 		"typecheck": "tsc --noEmit"
 	},
 	"dependencies": {
-		"clibuilder": "^12.2.0"
+		"clibuilder": "^12.2.0",
+		"yaml": "^2.9.1"
 	},
 	"devDependencies": {
 		"@types/node": "^24.12.4",

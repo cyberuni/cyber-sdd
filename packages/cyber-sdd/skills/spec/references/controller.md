@@ -1,11 +1,12 @@
 # The spec set's controller
 
 When the workflow calls it, `spec` holds a feature's design spec consistent: it places statements, reconciles them, and
-rolls up each design criterion over the mapping from the verdicts below it. It judges no criterion: only the test runner does. It is the only writer of the design spec's statements; `implement` writes the functional spec's. Writing the spec's text follows the Write mode of
+records each design criterion's verdict, which the workflow rolled up over the mapping. It judges no criterion and rolls up none: only the test runner decides a criterion, and the roll-up is the workflow's. It is the only writer of the design spec's statements; `implement` writes the functional spec's. Writing the spec's text follows the Write mode of
 `SKILL.md`; this file adds what the controller does around it.
 
-There are four call shapes: Ask, Write, Reconcile, and Roll-up. A call carries intent, or for a Roll-up the verdicts
-from below, and references to criteria (IDs and the spec file), never the criteria's text. Within one session, a call
+There are three call shapes: Ask, Write, and Reconcile. A call carries intent, or for a Write recording design
+verdicts the verdicts the workflow rolled up, and references to criteria (IDs and the spec file), never the criteria's
+text. Within one session, a call
 is this skill loaded by name, or a subagent briefed with the call's shape.
 
 ## States
@@ -105,6 +106,16 @@ reason (`spec.spec.md` E75). Write the mark with the reason to that design crite
 [Verdict record](#verdict-record) says, with the commit and the date, and change no statement. You never mark a
 criterion `known-issue` yourself: write only what the call carries from the Council. Return the row you wrote.
 
+### Write recording design verdicts
+
+The workflow rolls up each touched design criterion over `mapping.md` and sends the result as a Write. It carries, for
+each design criterion, its verdict, the mapping row, and the functional rows it rolled up (`spec.spec.md` E77). Write
+one row per design criterion into `verdicts.md` in the design spec folder, as the [Verdict record](#verdict-record)
+says: the verdict exactly as the call carries it, the mapping row and the functional rows named, with the commit and the
+date. Judge nothing and run no test: never change, question, or re-derive a verdict the call gives, and read no code
+(`spec.spec.md` E78). An `unevaluated` verdict, for a criterion with no mapping row or a row marked thin, is recorded
+as carried. Change no statement. Return the rows you wrote.
+
 ## Reconcile
 
 Receives a change that landed in the spec set, or statements induced from code.
@@ -131,32 +142,9 @@ Order the return: for the Council (conflicts, purposes or goals induced from cod
 recommendation); what was written; whether the change is conservative; the unsettled statements the result rests on,
 tentative first.
 
-## Roll-up
+## Verdict record
 
-Receives the verdicts the workflow carries up from `implement`, one per functional criterion, and references to the
-mapping. Returns each design criterion's verdict and the gate result. Only the test runner decides a criterion, so this
-call judges nothing.
-
-The mapping is `mapping.md` in the design spec folder, kept by the workflow, not by you: one row per design criterion,
-naming the functional specs and the tests mapped to it (R167); `implement` proposes the rows and the workflow records them.
-Roll up over it, not over the functional criteria's own citations. The roll-up alone decides a design criterion's
-verdict; there is no separate acceptance check (O72).
-
-Take each functional verdict exactly as the call carries it: run no test, read no code, and never change, question,
-or re-derive a verdict the call gives. Then, as numbered steps:
-
-1. For each touched design criterion, find its mapped functional criteria in the mapping.
-2. Run `node <this skill's folder>/scripts/rules.mjs roll-up <verdict>...` over their verdicts (pass none when it has
-   no mapping row). Its `verdict` is the design criterion's verdict; never work it out yourself. When it prints
-   `"untraced":true`, the criterion is `unevaluated` and is listed as untraced in the hand-off.
-3. Run `node <this skill's folder>/scripts/rules.mjs gate <roll-up verdict>...` over every touched design criterion.
-   The gate passes only when it prints `"passes":true`; `blocking` lists the verdicts that stop it.
-4. Record each criterion's verdict in the design spec's verdict record. Return each design criterion's verdict, the
-   gate result, and the two commands you ran with what they printed.
-
-### Verdict record
-
-Each rung keeps its own verdict record beside its spec. This one is `verdicts.md` in the design spec folder, written by the roll-up; `implement` writes the functional record beside the functional spec. One row per criterion: the ID, the verdict
+Each rung keeps its own verdict record beside its spec. This one is `verdicts.md` in the design spec folder, written by a Write recording design verdicts; `implement` writes the functional record beside the functional spec. One row per criterion: the ID, the verdict
 (`holds`, `known-failing`, `known-issue`, `strained`, `flaky`, `unevaluated`, or `declined`), what it judged, and the date. `strained` is an
 unmet criterion, of the kind C22 of the criteria governance (`.agents/spec/governances/criteria-governance.md`) gives;
 `declined` comes only from the Council (C24), and `known-issue` only from the Council with its reason (R173), never from the test runner. Each row records the commit its check ran at. A design row

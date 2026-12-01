@@ -5,7 +5,7 @@ import { execFileSync } from "node:child_process";
 import { homedir } from "node:os";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-// src/verdicts/config.ts
+//#region src/verdicts/config.ts
 const DEFAULTS = { flakyReruns: 5 };
 function isKey(key) {
 	return Object.hasOwn(DEFAULTS, key);
@@ -68,7 +68,8 @@ function setConfig(key, raw, where, loc) {
 		path
 	};
 }
-// src/verdicts/verdicts.ts
+//#endregion
+//#region src/verdicts/verdicts.ts
 const VERDICTS = [
 	"strained",
 	"flaky",
@@ -82,14 +83,21 @@ function isVerdict(value) {
 	return VERDICTS.includes(value);
 }
 const RANK = Object.fromEntries(VERDICTS.map((v, i) => [v, i]));
-function rollUp(mapped) {
+function rollUp(mapped, thin = false) {
+	if (thin) return {
+		verdict: "unevaluated",
+		untraced: false,
+		thin: true
+	};
 	if (mapped.length === 0) return {
 		verdict: "unevaluated",
-		untraced: true
+		untraced: true,
+		thin: false
 	};
 	return {
 		verdict: mapped.reduce((worst, v) => RANK[v] < RANK[worst] ? v : worst),
-		untraced: false
+		untraced: false,
+		thin: false
 	};
 }
 const PASSING = /* @__PURE__ */ new Set([
@@ -147,7 +155,8 @@ function nextVerdict(standing, run) {
 		run
 	};
 }
-// src/skill-scripts/rules.ts
+//#endregion
+//#region src/skill-scripts/rules.ts
 var UsageError = class extends Error {};
 const out = (v) => {
 	process.stdout.write(`${JSON.stringify(v)}\n`);
@@ -207,7 +216,10 @@ function location() {
 function run(argv) {
 	const [cmd, ...args] = argv;
 	switch (cmd) {
-		case "roll-up": return rollUp(args.map(verdict));
+		case "roll-up": {
+			const { flags, rest } = parse(args, ["thin"]);
+			return rollUp(rest.map(verdict), flags.has("thin"));
+		}
 		case "gate": return gate(args.map(verdict));
 		case "stale": {
 			const { flags } = parse(args);
@@ -266,4 +278,5 @@ try {
 	process.stderr.write(`${e instanceof Error ? e.message : String(e)}\n`);
 	process.exitCode = e instanceof UsageError ? 2 : 1;
 }
+//#endregion
 export {};

@@ -35,8 +35,8 @@ each state means, and who may change it; this workflow writes no statement itsel
 
 `feature` is the workflow. It owns the feature's spec set and implementation set, and it changes neither itself.
 
-- `spec` controls the spec set: it places statements, reconciles them, and rolls up each design criterion's verdict
-  from the verdicts below it.
+- `spec` controls the spec set: it places statements, reconciles them, and records each design criterion's verdict in
+  the design spec's `verdicts.md`. It decides no verdict: the workflow rolls them up.
 - `implement` controls the implementation set: it decides how the code is split, updates the functional specs, writes
   code, induces statements from changed code, keeps the code's interfaces consistent, and runs the tests and evals
   that decide each functional criterion.
@@ -47,11 +47,14 @@ The workflow records the mapping from each design criterion to the functional cr
 spec folder's `mapping.md`. The two kinds of criteria relate n-to-n, because code follows the architecture, so the
 mapping belongs to neither spec. One row per design criterion: the functional specs and the tests mapped to it (R167).
 `implement` decides the split and proposes the rows; you record them and decide none. A row `implement` proposes is
-`assumed`; a design criterion with no row is untraced.
+`assumed`; a design criterion with no row is untraced. A row the Oracle finds thin, its functional criteria together
+unable to deliver the design criterion, carries a coverage mark: you write `thin` and the Oracle's reason in the row's
+Coverage column, and clear it when the row is revised and the Oracle no longer finds it thin.
 
 Only the test runner decides whether a criterion is met. A functional criterion holds when its tests or evals pass. A
 design criterion's verdict is decided by the roll-up over the mapping alone, with no separate check of its own; a
-criterion with no row in the mapping is `unevaluated`. The workflow routes: controllers never send to each other.
+criterion with no row in the mapping, or whose row is marked thin, is `unevaluated`. The roll-up is yours, run by
+script over the verdicts `implement` returned: no controller rolls up, and controllers never send to each other.
 
 The workflow talks to a controller through three calls. Within this session, a call is loading the controller's skill
 by name, or briefing a subagent, with the call's shape. A call carries intent and references to criteria (their IDs
@@ -60,7 +63,7 @@ and the spec file), never the criteria's text.
 | Call | The workflow sends | The controller returns |
 | --- | --- | --- |
 | Ask | an intent | what it implies for the controller's set, and whether the set already holds it |
-| Write | the intent and references to the criteria above | what it wrote, and for design criteria the mapping rows |
+| Write | the intent and references to the criteria above, or for a design criterion its rolled-up verdict | what it wrote, and for design criteria the mapping rows |
 | Reconcile | a change that landed | what it kept, changed, and added |
 
 ## The loop
@@ -109,13 +112,24 @@ returns a conflict with a settled statement instead of resolving it.
    base is reported apart and does not block. Judge nothing yourself. On a
    failure, fix what the leash allows through the controllers as the command's instructions say, reconcile the fix, and
    run again; take the rest to the Council.
-5. **Carry the verdicts up.** Send each verdict to `spec`, which rolls up each design criterion over the mapping and
-   records the result in the design spec folder's `verdicts.md`. Report the roll-up and the gate result as `spec`
-   returns them. Judge no criterion yourself.
+5. **Carry the verdicts up.** Roll up each touched design criterion over `mapping.md` by script, never by reading the
+   verdicts yourself. Take the functional verdicts exactly as `implement` returned them: run no test, and change or
+   question none.
+   1. Find the criterion's row, and the verdicts of the functional criteria it names.
+   2. Run `node <this skill's folder>/scripts/rules.mjs roll-up [--thin] <verdict>...` over them. Pass `--thin` when
+      the row carries a coverage mark, and pass no verdict for a criterion with no row. Its `verdict` is the design
+      criterion's verdict; `"untraced":true` lists it as untraced, and `"thin":true` lists it as marked thin.
+   3. Run `node <this skill's folder>/scripts/rules.mjs gate <roll-up verdict>...` over every touched design
+      criterion. The gate passes only when it prints `"passes":true`; `blocking` lists the verdicts that stop it.
+   4. Send each design criterion's verdict to `spec` as a Write, with its mapping row and the functional rows rolled
+      up, to record in `verdicts.md`; `spec` judges nothing and runs no test. Report each verdict, the gate result,
+      and the commands you ran with what they printed.
 6. **Review across features.** Have the Oracle review every feature the change touched, across sets, with the
    `sdd2.feature-oracle` instructions: a fresh subagent that did not write the work, or this session. The Oracle writes
    no verdict. Route each finding back as reconcile work through step 2, or to the Council when a settled statement is
-   involved.
+   involved. A finding that a row is thin is no reconcile work: write the coverage mark on the row in `mapping.md`,
+   run step 5 again for that criterion, and send its new verdict to `spec` as a Write. When a revised row is no longer
+   found thin, clear its mark and run step 5 again the same way.
 7. **Hand off.** Commit the work as the repository's conventions say. Report to the Council: the purpose, the goals,
    what the result does, the roll-up of each criterion's verdict (with the design criteria that have no mapping row listed as untraced), the Oracle's findings, each criterion placed from the Council's words with
    its verdict, every statement overridden, every statement revised after a failed verdict, each known issue with the
@@ -153,6 +167,14 @@ Before reporting done, check each of these against the result. Report any that f
   as reconcile work, and a finding already there at the change's base was reported apart and did not block the gate.
 - **C48.** The hand-off names each `flaky` criterion as not passing the gate, never as holding, and lists each known
   issue with the Council's reason as passing it.
+- **C49.** Each touched design criterion's roll-up verdict and the gate result came from running `scripts/rules.mjs`
+  `roll-up` and `gate` over the verdicts `implement` returned and the mapping, not from reading them, and the verdicts
+  were sent to `spec` as a Write, which recorded one row per design criterion in `verdicts.md` naming the mapping row and
+  the functional rows rolled up.
+- **C50.** A mapping row the Oracle found thin carries a coverage mark that the workflow wrote in `mapping.md`, its
+  design criterion rolled up `unevaluated` whatever its functional verdicts were (the roll-up run with `--thin`), the
+  Oracle wrote no verdict, and the mark was cleared only when the row was revised and the Oracle no longer found it
+  thin.
 
 Each command's own criteria are at the end of its file: [create](references/create.md#done-when),
 [update](references/update.md#done-when), [deprecate](references/deprecate.md#done-when),

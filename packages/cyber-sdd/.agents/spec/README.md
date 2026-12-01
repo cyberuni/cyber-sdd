@@ -147,7 +147,8 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
 - R112 (directed, F18; revised by the Council, P28 and O72, 2026-11-30; serves K9): The gates by rung: the gate of the
   functional spec is decided by the test runner's verdicts over the code. A touched design criterion passes the gate of
   the design spec when its roll-up over the mapping (R113) holds, known-failing counting as it does for any verdict.
-  Nothing else decides a design criterion's verdict (directed, O72): there is no separate per-design-criterion
+  Nothing else decides a design criterion's verdict (directed, O72; the roll-up reads a mapping row's coverage mark,
+  R185): there is no separate per-design-criterion
   acceptance check. A design outcome that needs a black-box test is written by `implement` as an ordinary test or eval
   of a functional criterion. A design criterion with no row in the mapping is unevaluated and is listed as untraced.
 - R113 (directed, P28 and P33; serves R112): Design criteria and functional criteria relate n-to-n, because code
@@ -225,6 +226,19 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   call it as a skill script or a `cyber-sdd-2` subcommand instead of working the rule out. An agent keeps only the
   judgment: which criteria a change touches, and placing the Council's marks. The skills that call it are built with
   the `sdd2.skill-method` setting (R128), `cyber-agentkit:skill`.
+- R185 (directed, the Council 2026-12-01, Q118 O99; revises R112 and O72; serves R113, R105): A mapping row the Oracle
+  finds thin, its functional criteria together unable to deliver the design criterion, carries a coverage mark, and
+  the roll-up reads a marked row as `unevaluated` whatever its functional verdicts are. The Oracle judges coverage, as
+  its mapping-completeness check does; the workflow writes the mark on the row in `mapping.md`, and the Oracle still
+  writes no verdict (R116). The mark clears when the row is revised and the Oracle no longer finds it thin. So the
+  roll-up over the mapping is still the only thing that decides a design criterion's verdict, but it reads the
+  coverage mark along with the verdicts.
+- R186 (directed, the Council 2026-12-01, Q119 O102; reverses O89; serves R113, R184): The roll-up is the workflow's
+  work, not a controller call. It reads both sets through the mapping, and controllers never talk to each other.
+  `feature` runs the roll-up and the design gate by script (R184) over the verdicts `implement` returned and the
+  mapping, then sends each design criterion's verdict to `spec` as a Write, and `spec` records it in the design
+  spec's `verdicts.md` (one home for that record, as R183 gives `spec` the design rows). The controllers' calls are
+  cyber-truss's three: Ask, Write, and Reconcile.
 - R114 (retired, O72, 2026-11-30; was: each design criterion has an acceptance check): Retired by the Council's decision
   O72. The ID is not reused.
 - R115 (retired, O72, 2026-11-30; was: the Oracle reads a disagreement between a design criterion's acceptance check and

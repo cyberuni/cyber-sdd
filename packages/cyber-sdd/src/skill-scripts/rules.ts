@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // The deterministic verdict rules (parent spec R184) as a CLI. It parses arguments and prints JSON; the rules are in src/verdicts/.
-// Usage: rules.mjs roll-up <verdict>... | gate <verdict>... | stale --commit <sha> --input <path>...
+// Usage: rules.mjs roll-up [--thin] <verdict>... | gate <verdict>... | stale --commit <sha> --input <path>...
 //   | already-failing --base <verdict|none> --touched <yes|no> | flaky --result pass|fail ...
 //   | next --standing <verdict|none> --run <verdict> | config get <key> | config set <key> <value> [--user]
 import { execFileSync } from 'node:child_process'
@@ -75,8 +75,10 @@ function location(): ConfigLocation {
 function run(argv: string[]): unknown {
 	const [cmd, ...args] = argv
 	switch (cmd) {
-		case 'roll-up':
-			return rollUp(args.map(verdict))
+		case 'roll-up': {
+			const { flags, rest } = parse(args, ['thin'])
+			return rollUp(rest.map(verdict), flags.has('thin'))
+		}
 		case 'gate':
 			return gate(args.map(verdict))
 		case 'stale': {

@@ -34,8 +34,9 @@ statements or its code beforehand, and name nothing else.
    induced go to `spec` for placement, and a purpose or goal among them goes to the Council before the spec gate.
    A conservative edit of the spec changes no code, and a conservative edit of the code runs only the
    implementation gate.
-2. **Reconcile, route the criteria down, run `implement`, and carry the verdicts up** run as `SKILL.md` says; the
-   fan-out rule applies when the run induces a change of intent.
+2. **Reconcile, route the criteria down, run `implement`, and carry the verdicts up** run as `SKILL.md` says, the
+   roll-up by `scripts/rules.mjs` and its result sent to `spec` as a Write; the fan-out rule applies when the run
+   induces a change of intent.
 3. **When a gate fails,** follow [create](create.md#when-a-gate-fails).
 
 ## Done when

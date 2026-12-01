@@ -31,10 +31,21 @@ describe('roll-up (R174, R181, C17)', () => {
 		expect(rollUp(['holds', 'known-issue']).verdict).toBe('known-issue')
 	})
 	it('R112, C17: a design criterion with no mapping row is unevaluated and untraced', () => {
-		expect(rollUp([])).toEqual({ verdict: 'unevaluated', untraced: true })
+		expect(rollUp([])).toEqual({ verdict: 'unevaluated', untraced: true, thin: false })
 	})
 	it('R112: a mapped criterion is traced', () => {
 		expect(rollUp(['holds']).untraced).toBe(false)
+	})
+	it('R185: a row with a coverage mark rolls up unevaluated whatever its verdicts are, and reports thin', () => {
+		expect(rollUp(['holds', 'holds'], true)).toEqual({ verdict: 'unevaluated', untraced: false, thin: true })
+		expect(rollUp(['strained'], true).verdict).toBe('unevaluated')
+		expect(rollUp(['known-issue'], true).verdict).toBe('unevaluated')
+	})
+	it('R185: a thin row does not pass the gate', () => {
+		expect(gate([rollUp(['holds'], true).verdict]).passes).toBe(false)
+	})
+	it('R185: an unmarked row reports thin false', () => {
+		expect(rollUp(['holds']).thin).toBe(false)
 	})
 })
 

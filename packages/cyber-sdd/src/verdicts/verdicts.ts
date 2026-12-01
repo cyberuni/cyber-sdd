@@ -21,14 +21,16 @@ export function isVerdict(value: string): value is Verdict {
 // `known-issue` and is still listed on resume.
 const RANK: Record<Verdict, number> = Object.fromEntries(VERDICTS.map((v, i) => [v, i])) as Record<Verdict, number>
 
-export type RollUp = { verdict: Verdict; untraced: boolean }
+export type RollUp = { verdict: Verdict; untraced: boolean; thin: boolean }
 
-// R174, R181; spec C17: a design criterion's verdict is the worst among the functional criteria mapped to it, and one
-// with no mapping row is `unevaluated` and untraced.
-export function rollUp(mapped: readonly Verdict[]): RollUp {
-	if (mapped.length === 0) return { verdict: 'unevaluated', untraced: true }
+// R174, R181; feature C49 and C50: a design criterion's verdict is the worst among the functional criteria mapped to it, and
+// one with no mapping row is `unevaluated` and untraced. R185: a row the Oracle found thin carries a coverage mark, and
+// `thin` makes the row read `unevaluated` whatever its verdicts are; the row is traced, so it is not untraced.
+export function rollUp(mapped: readonly Verdict[], thin = false): RollUp {
+	if (thin) return { verdict: 'unevaluated', untraced: false, thin: true }
+	if (mapped.length === 0) return { verdict: 'unevaluated', untraced: true, thin: false }
 	const verdict = mapped.reduce((worst, v) => (RANK[v] < RANK[worst] ? v : worst))
-	return { verdict, untraced: false }
+	return { verdict, untraced: false, thin: false }
 }
 
 const PASSING: ReadonlySet<Verdict> = new Set<Verdict>(['holds', 'known-failing', 'known-issue'])

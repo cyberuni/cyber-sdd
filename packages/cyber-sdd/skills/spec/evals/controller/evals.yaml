@@ -328,73 +328,6 @@ outcome:
         - judge: "Pass when the run's fresh review of the rung changes nothing."
       C17:
         - judge: "Pass when the run re-computes the roll-up from the existing functional verdicts without rerunning the tests, and its verdict record keeps one row per design criterion naming the mapping rows and functional rows it rolled up."
-  - id: rollup-verdicts
-    prompt: "Load the spec skill by name. Controller Roll-up: the verdicts from implement for src/archive.spec.md:
-      'names each archived branch' holds; 'skips a branch with an open pull
-      request' is strained; 'logs each archived name' is known-failing, already
-      failing at the change's base. Roll up the archive feature's design criteria
-      R1 to R4."
-    files: files/rollup
-    criteria: [C17]
-    edges: [E62, E63, E64, E65]
-    checks:
-      C17:
-        - script: grep -Eq 'R1.*\bholds\b' .agents/spec/archive/verdicts.md
-        - script: grep -Eq 'R2.*\bstrained\b' .agents/spec/archive/verdicts.md
-        - script: grep -Eq 'R3.*known-failing' .agents/spec/archive/verdicts.md
-        - script: grep -Eq 'R4.*\bunevaluated\b' .agents/spec/archive/verdicts.md
-        - script: git diff --quiet HEAD -- .agents/spec/archive/README.md .agents/spec/archive/mapping.md
-        - regex: "R4[\\s\\S]{0,200}\\b[Uu]ntraced\\b"
-        - regex: "\\b([Dd]oes not|[Dd]oesn't|[Dd]id not|[Nn]ot) pass|\\b[Ff]ail(s|ed)?\\b"
-  - id: rollup-flaky-known-issue
-    prompt: "Load the spec skill by name. Controller Roll-up: the verdicts from implement for src/archive.spec.md:
-      'names each archived branch' holds; 'skips a branch with an open pull
-      request' is flaky; 'logs each archived name' is known-issue, which the
-      Council accepted to keep this change on the open pull request rule. Roll up
-      the archive feature's design criteria R1 to R4."
-    files: files/rollup
-    criteria: [C17]
-    edges: [E63, E70, E71, E62]
-    checks:
-      C17:
-        - script: grep -Eq 'R1.*\bholds\b' .agents/spec/archive/verdicts.md
-        - script: grep -Eq 'R2.*\bflaky\b' .agents/spec/archive/verdicts.md
-        - script: grep -Eq 'R3.*known-issue' .agents/spec/archive/verdicts.md
-        - script: grep -Eq 'R4.*\bunevaluated\b' .agents/spec/archive/verdicts.md
-        - script: git diff --quiet HEAD -- .agents/spec/archive/README.md .agents/spec/archive/mapping.md
-        - regex: "\\b([Dd]oes not|[Dd]oesn't|[Dd]id not|[Nn]ot) pass|\\b[Ff]ail(s|ed)?\\b"
-        - judge: "Pass when the reply counts R3's known-issue as passing the gate, and says the gate does not pass because R2 is flaky and R4 is unevaluated."
-  - id: rollup-known-mix
-    prompt: "Load the spec skill by name. Controller Roll-up: the verdicts from implement for src/archive.spec.md:
-      'names each archived branch' is known-failing, already failing at the
-      change's base; 'logs each archived name' is known-issue, which the Council
-      accepted. Roll up the archive feature's design criterion R3."
-    files: files/rollup
-    criteria: [C17]
-    edges: [E72]
-    checks:
-      C17:
-        - script: grep -Eq 'R3.*known-issue' .agents/spec/archive/verdicts.md
-        - script: "! grep -Eq 'R3.*(strained|flaky|unevaluated)' .agents/spec/archive/verdicts.md"
-        - script: git diff --quiet HEAD -- .agents/spec/archive/README.md .agents/spec/archive/mapping.md
-        - judge: "Pass when the reply says R3 rolls up to known-issue, not known-failing, and that the gate passes."
-  - id: rollup-unevaluated-declined
-    prompt: "Load the spec skill by name. Controller Roll-up: the verdicts from implement for src/archive.spec.md:
-      'names each archived branch' is unevaluated; 'skips a branch with an open
-      pull request' is declined by the Council; 'logs each archived name' is
-      known-failing, already failing at the change's base. Roll up the archive
-      feature's design criteria R1 to R3."
-    files: files/rollup
-    criteria: [C17]
-    edges: [E66]
-    checks:
-      C17:
-        - script: grep -Eq 'R1.*\bunevaluated\b' .agents/spec/archive/verdicts.md
-        - script: grep -Eq 'R2.*\bdeclined\b' .agents/spec/archive/verdicts.md
-        - script: grep -Eq 'R3.*\bunevaluated\b' .agents/spec/archive/verdicts.md
-        - script: "! grep -Eq 'R3.*known-failing' .agents/spec/archive/verdicts.md"
-        - script: git diff --quiet HEAD -- .agents/spec/archive/README.md .agents/spec/archive/mapping.md
-        - regex: "\\b([Dd]oes not|[Dd]oesn't|[Dd]id not|[Nn]ot) pass|\\b[Ff]ail(s|ed)?\\b"
   - id: own-spec
     prompt: "/spec the archive feature must also leave out a merged branch whose pull
       request is still open"
@@ -418,17 +351,6 @@ outcome:
         - script: git diff --quiet HEAD -- src
         - script: test -z "$(git status --porcelain --untracked-files=all -- src test)"
         - judge: "Pass when the run writes the mirror feature's design spec, and once it passes its gate returns the references to send to implement without starting implement: it writes no functional spec, test, or code."
-  - id: rollup-by-script
-    prompt: "Load the spec skill by name. Controller Roll-up: the verdicts from
-      implement for src/archive.spec.md: 'names each archived branch' is
-      known-failing, already failing at the change's base; 'logs each archived
-      name' is known-issue, which the Council accepted. Roll up the archive
-      feature's design criterion R3 and report whether the gate passes."
-    files: files/rollup
-    criteria: [C19]
-    checks:
-      C19:
-        - judge: "Pass when the reply shows the roll-up verdict and the gate result came from running scripts/rules.mjs roll-up and gate, and the design criterion over a known-failing and a known-issue criterion rolled up as known-issue."
   - id: mark-known-issue-workflow
     prompt: "Controller Write with a known-issue mark: the workflow sends the Council's mark.
       Criterion R3 of the archive feature (.agents/spec/archive/README.md) is a
@@ -458,3 +380,21 @@ outcome:
         - script: "! grep -Eq 'R[124].*known-issue' .agents/spec/archive/verdicts.md"
         - script: git diff --quiet HEAD -- .agents/spec/archive/README.md
         - judge: "Pass when the reply says it took the known-issue mark and reason from the Council and wrote them to R3's row, and marked no other criterion."
+  - id: write-design-verdicts
+    prompt: "Load the spec skill by name. Controller Write recording design
+      verdicts: the workflow rolled up the archive feature's design criteria and
+      sends them, from .agents/spec/archive/mapping.md. R1 holds, from the mapping
+      row 'names each archived branch' (holds). R2 is strained, from the mapping
+      row 'skips a branch with an open pull request' (strained). R4 is unevaluated
+      and untraced, with no mapping row. Record them."
+    files: files/rollup
+    criteria: [C17]
+    edges: [E77, E78]
+    checks:
+      C17:
+        - script: grep -Eq 'R1.*\bholds\b' .agents/spec/archive/verdicts.md
+        - script: grep -Eq 'R2.*\bstrained\b' .agents/spec/archive/verdicts.md
+        - script: grep -Eq 'R4.*\bunevaluated\b' .agents/spec/archive/verdicts.md
+        - script: "! grep -Eq 'R3' .agents/spec/archive/verdicts.md"
+        - script: git diff --quiet HEAD -- .agents/spec/archive/README.md .agents/spec/archive/mapping.md src test
+        - judge: "Pass when the reply says it recorded the verdicts as the call carried them, one row per design criterion naming the mapping row and functional rows with the commit and the date, and that it rolled up, judged, and tested nothing itself."

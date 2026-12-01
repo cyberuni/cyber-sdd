@@ -7,8 +7,10 @@ implements:
 # Spec: the spec set's controller
 
 When the workflow calls it, `spec` is the controller of the spec set, in cyber-truss's terms. It holds a feature's
-design spec consistent: it places statements, reconciles them, and rolls up the verdicts that decide the spec's gate,
-over the mapping the workflow keeps. Run on its own, it also acts as the workflow for the spec set. (directed, Q64)
+design spec consistent: it places statements, reconciles them, and records the design criteria's verdicts the workflow
+sends it, in the design spec's verdict record. The roll-up over the mapping is the workflow's, not the controller's
+(directed; the Council 2026-12-01, Q119 O102, parent R186). Run on its own, it also acts as the workflow for the spec
+set. (directed, Q64)
 
 Its criteria are this skill's eval cases (parent R167), each naming the edges below it covers (parent R169). Each
 edge's legend bullet keeps the state and provenance of the statement it came from.
@@ -125,25 +127,18 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   - UC9.3 Tentative statements conflict and nothing carries evidence that either is wrong: neither changes, the
     conflict is written under the spec's Open questions, and the spec is not ready until the Council answers (E52).
 
-### UC10 — Roll up the design criteria's verdicts (A1)
+### UC10 — Record the design criteria's verdicts (A1)
 
-- **Trigger:** a Roll-up call carrying the verdicts the workflow carries up from `implement`, one per functional
+- **Trigger:** a Write carrying the verdicts the workflow rolled up for the touched design criteria, one per design
   criterion.
-- **Entry node:** the roll-up table.
-- **Entry points:** the `spec` skill's Roll-up call (primary), made by `feature`, beside Ask, Write, and Reconcile.
-- **Inputs:** the functional verdicts, and references to the mapping in the design spec folder.
-- **Success:** each touched design criterion has a verdict from its roll-up over the mapping, recorded with the gate
-  result in the design spec's verdict record, and each design criterion's verdict and the gate result are returned.
+- **Entry node:** `Rw` in the verdict-record flowchart.
+- **Entry points:** the `spec` skill's Write call (primary), made by `feature`, beside Ask and Reconcile.
+- **Inputs:** each design criterion's verdict, the mapping row it came from, and the functional rows it rolled up.
+- **Success:** each design criterion has one row in the design spec's `verdicts.md`, with the verdict as the call
+  carried it, the mapping row and functional rows named, and the commit and the date; the rows written are returned.
 - **Extensions:**
-  - UC10.1 A design criterion has no row in the mapping: it is unevaluated and listed as untraced (E62).
-  - UC10.2 A mapped functional criterion is strained: the design criterion is strained, and the gate does not pass
-    (E64).
-  - UC10.3 A mapped functional criterion is unevaluated or declined, and none is strained or flaky: the design
-    criterion is `unevaluated` when one is, otherwise `declined`, and the gate does not pass (E66).
-  - UC10.4 A mapped functional criterion is flaky, and none is strained: the design criterion is flaky, and the gate
-    does not pass (E70).
-  - UC10.5 The failing mapped functional criteria are both `known-failing` and `known-issue`, and the rest hold: the
-    design criterion is `known-issue`, so it is still listed on resume, and the gate passes (E72).
+  - UC10.1 The verdict is `unevaluated` because the criterion has no mapping row or its row is marked thin: the row
+    reads `unevaluated`, as carried (E78).
 
 ### UC11 — Run the spec set on its own (A2)
 
@@ -454,59 +449,36 @@ flowchart TD
 ```mermaid
 flowchart TD
   Cv([The criteria after a spec change])
-  Cv -->|E59: every one keeps its ID and is the same statement| cons[Returned as conservative, and the roll-up re-computed from the existing functional verdicts without rerunning the implementation]
+  Cv -->|E59: every one keeps its ID and is the same statement| cons[Returned as conservative, so the workflow re-computes the roll-up from the existing functional verdicts without rerunning the implementation]
   Cv -->|E60: one is added, removed, or no longer the same statement| notc[Returned as not conservative]
   Cv -->|E61: it cannot be told whether one is the same statement| ask[Returned as a conflict for the Council]
 ```
 
 - E59 (induced; from R95, induced from K11, R66; revised by an agent with evidence, cold review 2026-11-30, F22, F21):
-  a spec change is conservative when every criterion keeps its ID and the same statement (parent R61), and its roll-up
-  is re-computed over the mapping from the existing functional verdicts, without rerunning the implementation.
+  a spec change is conservative when every criterion keeps its ID and the same statement (parent R61), and the
+  workflow then re-computes its roll-up over the mapping from the existing functional verdicts, without rerunning the
+  implementation.
 - E60 (induced; from R95): otherwise it is not conservative.
 - E61 (approved; from parent R61): when it cannot be told whether an edited criterion is the same statement, the edit
   is returned as a conflict for the Council.
 
-### Roll-up
+### The design verdict record
 
-One row per touched design criterion, over the mapping in the design spec folder, not over the functional criteria's
-own citations (parent R113). The roll-up alone decides a design criterion's verdict (directed, O72): the worst verdict
-among the functional criteria mapped to it, in this order from worst: `strained`, `flaky`, `unevaluated`, `declined`,
-then `known-failing` and `known-issue`, then `holds` (directed; the Council 2026-12-01, Q98, parent R174).
+```mermaid
+flowchart TD
+  Rw([A Write carrying the verdicts the workflow rolled up for design criteria])
+  Rw -->|E77: one per touched design criterion| rec[One row per criterion written to verdicts.md, naming the mapping row and the functional rows rolled up, with the commit and the date]
+  Rw -->|E78: a verdict, whatever it is| asis[Recorded as the call carried it, with no test run, no code read, and no verdict changed or re-derived]
+```
 
-| Edge | Its row in the mapping | The mapped functional verdicts | Its verdict | The gate |
-| --- | --- | --- | --- | --- |
-| E62 | none | any | `unevaluated`, listed as untraced | does not pass |
-| E63 | one | each `holds` | `holds` | passes |
-| E64 | one | one is `strained` | `strained` | does not pass |
-| E65 | one | each failing one is `known-failing`, and the rest hold | `known-failing` | passes |
-| E66 | one | one is `unevaluated` or `declined`, and none is `strained` or `flaky` | `unevaluated` when one is, otherwise `declined` | does not pass |
-| E70 | one | one is `flaky`, and none is `strained` | `flaky` | does not pass |
-| E71 | one | each failing one is `known-issue`, and the rest hold | `known-issue` | passes |
-| E72 | one | the failing ones are both `known-failing` and `known-issue`, and the rest hold `known-issue` | passes |
-
-- E62 (directed; from R79, parent R112): a design criterion with no row in the mapping is unevaluated and listed as
-  untraced.
-- E63 (directed; P26, confirmed by the Council, Q77; revised by an agent from the Council's decisions P28 and O72;
-  from R79): a design criterion holds when every functional criterion mapped to it holds.
-- E64 (directed; from R79, parent R112): it is strained when one mapped functional criterion is strained, and does not
-  pass the gate.
-- E65 (directed; from R79, parent R13, R112): it is known-failing, not strained, when its only failing mapped criteria
-  are known-failing, and passes the gate as a known-failing verdict does.
-- E66 (directed; the Council 2026-12-01, Q98, parent R174; from R79, parent R65, K9): when a mapped functional
-  criterion is unevaluated or declined and none is strained or flaky, the design criterion is `unevaluated` when one
-  is, otherwise `declined`, and the gate does not pass.
-- E70 (directed; the Council 2026-12-01, Q92 and Q98, parent R172, R174): when a mapped functional criterion is flaky
-  and none is strained, the design criterion is `flaky`, and the gate does not pass.
-- E71 (directed; the Council 2026-12-01, Q98, parent R173, R174): when each failing mapped functional criterion is a
-  known issue the Council accepted and the rest hold, the design criterion is `known-issue`, and passes the gate.
-- E72 (directed; the Council 2026-12-01, Q109; from parent R181): when its failing mapped criteria are both
-  `known-failing` and `known-issue`, and the rest hold, the design criterion is `known-issue`, so it is still listed
-  on resume, and the gate passes (parent K9).
-
-The record (directed; from R79): each design criterion's roll-up and the gate result are recorded in the spec folder's
-verdict record, one row per criterion naming the mapping rows and the functional rows it rolled up, and the reply says
-whether the spec's criteria hold. The Roll-up call returns each design criterion's verdict and the gate result
-(directed; the Council 2026-12-01, O89).
+- E77 (directed; the Council 2026-12-01, Q119 O102; from parent R186, R183; replaces the record of R79): a Write from
+  the workflow carries each touched design criterion's rolled-up verdict, the mapping row, and the functional rows it
+  rolled up, and `spec` writes one row per design criterion to the design spec folder's `verdicts.md`, naming the
+  mapping row and the functional rows, with the commit and the date, and returns the rows it wrote.
+- E78 (directed; the Council 2026-12-01, Q119 O102; from parent R186, R112; replaces `spec.spec.md` E62 to E66 and E70
+  to E72, which moved to `feature.spec.md` E100 to E108): `spec` judges nothing and runs no test: it records each
+  verdict as the call carries it, including `unevaluated` for a criterion with no mapping row or a row marked thin,
+  and never changes, questions, or re-derives it.
 
 ### The Council's known-issue mark
 
@@ -539,11 +511,14 @@ flowchart TD
 
 ## Retired statements
 
+Edges E62 to E66 and E70 to E72, the roll-up table, are retired: the roll-up is the workflow's (parent R186), and
+those edges now live in `feature.spec.md` as E100 to E108. Their IDs are not reused here.
+
 R64, R79, R80, R87, R88, R89, R95, R96, R97, R122, R123, R124, R133, R140, R141, and R148 are retired as prose: each
 now lives in the edges whose legend cites it. Their IDs are not reused. These parts of them moved to no edge:
 
 - R79: "Each controller reports whether its criteria hold from the verdicts that come back from below" restates parent
-  R65 for every controller; the spec controller's part is the roll-up table and the record.
+  R65 for every controller; the spec controller's part is the record (E77).
 - R87: "(the parent's R1)" is the table it points at, held in parent R1; the placement table keeps the rows.
 - R97: "The Oracle's review of every touched feature is the workflow's" is held in parent R105.
 - R141: "a reader of the code reaches the mark through the functional spec's `implements:`" explains how the workflow

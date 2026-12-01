@@ -25,7 +25,8 @@ Arguments: `<feature>`. `/feature remove` is an alias.
    feature's name and its removed files. Send each remaining reference to the controller whose set holds it, and
    repeat until none remains.
 4. **Route the criteria down, run `implement`, and carry the verdicts up** run as `SKILL.md` says, for the criteria of
-   the other features the change touched. A failure already there at the change's base is reported apart.
+   the other features the change touched, the roll-up by `scripts/rules.mjs` and its result sent to `spec` as a
+   Write. A failure already there at the change's base is reported apart.
 5. **When a gate fails,** follow [create](create.md#when-a-gate-fails). **Review across features and hand off** run
    as `SKILL.md` says. The hand-off names what was removed, what was kept because another feature uses it, each
    statement revised in another feature, and the warning when the feature was not deprecated first.

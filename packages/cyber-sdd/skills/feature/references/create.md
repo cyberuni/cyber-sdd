@@ -22,7 +22,7 @@ Arguments: `<what the feature is for>`, in the Council's own words.
    statement approved where you used its words unchanged. Show the Council the purpose, What, Goals, Non-goals, and Actors once, and take its
    edits before building. Then follow the explore method for the rest: use cases, criteria, and the implementation.
 2. **Reconcile, route the criteria down, run `implement`, and carry the verdicts up** run as `SKILL.md` says, through
-   the controllers' calls; the fan-out rule applies when the run induces a change of intent.
+   the controllers' calls, the roll-up by `scripts/rules.mjs` and its result sent to `spec` as a Write; the fan-out rule applies when the run induces a change of intent.
 3. **When the Council says the result misses its need,** take its edits to any statement as approved. When every
    criterion passed, send the repair to `spec`'s Write first, and send `implement`'s Write only the references to
    the criteria `spec` returns as added or changed; with none returned, send it nothing for this miss. Otherwise run

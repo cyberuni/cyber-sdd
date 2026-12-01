@@ -16,6 +16,7 @@
 				"skills/implement/scripts/uncovered-edges.mjs": "src/skill-scripts/implement/uncovered-edges.ts",
 				"skills/implement/scripts/rules.mjs": "src/skill-scripts/rules.ts",
 				"skills/spec/scripts/rules.mjs": "src/skill-scripts/rules.ts",
+				"skills/feature/scripts/rules.mjs": "src/skill-scripts/rules.ts",
 				"skills/config-sdd/scripts/rules.mjs": "src/skill-scripts/rules.ts",
 				"skills/implement/evals/setup/gate-flaky-leaves.mjs": "src/skill-scripts/implement-evals/gate-flaky.ts",
 				"skills/implement/evals/setup/gate-flaky-stays.mjs": "src/skill-scripts/implement-evals/gate-flaky.ts",

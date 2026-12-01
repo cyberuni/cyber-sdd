@@ -3,6 +3,7 @@ trigger:
     prompt: "/config-sdd add our layering rule for the Architect: UI never imports
       the data layer"
     expect: fire
+    fails: "Slash-command trigger cases cannot count as fired: the runner needs a Skill tool call, which a typed slash command never makes. https://github.com/cyber-uni/cyber-agentkit/issues/437"
   - id: show-settings
     prompt: Show me the current SDD settings for this repo.
     expect: fire

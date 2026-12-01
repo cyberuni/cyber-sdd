@@ -148,9 +148,9 @@ Each rung keeps its own verdict record beside its spec. This one is `verdicts.md
 (`holds`, `known-failing`, `known-issue`, `strained`, `flaky`, `unevaluated`, or `declined`), what it judged, and the date. `strained` is an
 unmet criterion, of the kind C22 of the criteria governance (`.agents/spec/governances/criteria-governance.md`) gives;
 `declined` comes only from the Council (C24), and `known-issue` only from the Council with its reason (R173), never from the test runner. Each row records the commit its check ran at. A design row
-also names the mapping rows and the functional rows it rolled up. Name the criterion's inputs (its spec
-file, its mapped code, or its check) and run `node <this skill's folder>/scripts/rules.mjs stale --commit <the row's commit> --input
-<path>...`: a row stands only when `stale` is false; otherwise it reads as `unevaluated` (R82). A
+also names the mapping rows and the functional rows it rolled up. A row stands until a later commit touches the
+criterion's inputs (R82); the workflow re-computes the roll-up on each change, so this record never decides a verdict
+on its own. A
 `holds` that rests on unsettled statements names them. A criterion already failing at the change's base is marked
 `known-failing` with its reason.
 

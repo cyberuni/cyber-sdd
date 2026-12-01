@@ -302,8 +302,6 @@ criteria reference are written `spec C1` to `spec C10`.
 - **C18.** Run on its own by the Council, the reply gave the outcome the workflow's call would give for the same
   request, and for a new feature whose spec passes its gate it returned the references to send to `implement` without
   starting it.
-- **C19.** Whether a standing row of the verdict record is stale was taken from `scripts/rules.mjs stale`, not worked
-  out from the text.
 - **C20.** On a Write with the Council's known-issue mark, from the workflow or from the Council running `/spec` on its own, the criterion's row
   in the design spec folder's `verdicts.md` reads `known-issue` with the Council's reason, written by `spec` from what
   the Council marked, and no criterion was marked `known-issue` that the Council did not mark.

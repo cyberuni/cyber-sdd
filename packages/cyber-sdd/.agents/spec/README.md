@@ -52,7 +52,8 @@ Moved from [feature](feature/README.md) unchanged, with their states and IDs, be
   it touches passes its gate, and every statement induced from the work is reconciled with the spec. A gate is the
   check that the work beneath a rung meets that rung's criteria; it is decided from verdicts, never from an agent's
   judgment of the spec. Which verdicts each gate reads is set by R112. A rung passes its gate when every criterion of
-  it that the change touches holds by those verdicts, or is known-failing (already failing at the change's base). Each
+  it that the change touches holds by those verdicts, is known-failing (already failing at the change's base), or is a
+  known issue the Council accepted (R173). Each
   verdict records the commit its check ran at; a verdict reads as unevaluated, not as passed, once a later commit has
   changed the criterion's inputs: its spec text, its mapped code, or its check (R82). Publishing the change for
   review, such as opening a pull request, is outside this workflow.
@@ -173,6 +174,38 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
 - R171 (directed, the Council 2026-11-30, O84): A spec carries only the diagrams its tests are derived from. A diagram
   that explains, such as a sequence, architecture, or data-flow diagram, goes to the documentation: the website for
   the product, the README for how the code is built. A design spec may keep one that helps the Council judge it.
+- R172 (directed, the Council 2026-12-01, Q92: "add a specific `flaky` state for it so that we can identify them. If we
+  run them specifically n times and it keep passing, we can mark it out of the `flaky` state"; and Q105, Q106; serves
+  R82): A criterion whose check gives different results on an unchanged state is `flaky`. A `flaky` criterion does not
+  pass a gate. It leaves `flaky` only when its check, run on its own the configured number of times in a row, passes
+  every time; any failure keeps it `flaky`. That number is the `flakyReruns` setting (R175), 5 by default.
+- R173 (directed, the Council 2026-12-01, Q98: "even if the gate failed, the Council may override that and push
+  forward ... allow other parts to fail as `known-issue`, so that they can keep the work focused on one thing. When
+  resume working on that feature, agent should show these issues so the Council can pick them up"; and Q107; serves
+  K9, R13): Only the Council marks a failing criterion `known-issue`, with its reason, to keep a change focused on one
+  part of a feature. A `known-issue` passes the gate. Resuming work on the feature lists each of its known issues for
+  the Council to pick up. It does not replace `declined`: a known issue is to be done later, a declined criterion
+  never.
+- R174 (directed, the Council 2026-12-01, Q98; serves R112, R173): A design criterion's roll-up is the worst verdict
+  among the functional criteria mapped to it, in this order from worst: `strained`, `flaky`, `unevaluated`,
+  `declined`, then `known-failing` and `known-issue`, then `holds`.
+- R175 (directed, the Council 2026-12-01, Q106: "add a config file for deterministic values. Instructions uses
+  references"): A setting that is a value, such as a number or a flag, lives in a config file:
+  `.agents/cyber-sdd/config.json` in the repository, over `~/.agents/cyber-sdd/config.json` for the user, over the
+  plugin's defaults. A setting that is instructions stays a reference. `config-sdd` changes both.
+- R176 (directed, the Council 2026-12-01, Q93 O86; serves R103): A base verdict that reads as unevaluated because a
+  later commit changed its inputs counts as no base verdict, so a failure is already there only when the change
+  touched none of the criterion's inputs.
+- R177 (directed, the Council 2026-12-01, Q95; serves R173): A criterion the Council declined stays `declined` when its
+  check runs again; the run's verdict is recorded beside it, and only the Council lifts the decline.
+- R178 (directed, the Council 2026-12-01, Q94; serves R167, R82): A functional verdict row names the test or eval case
+  it records; the edges it covers are read from the case.
+- R179 (directed, the Council 2026-12-01, Q108; serves R67): When two tentative statements conflict and nothing
+  carries evidence that either is wrong, neither changes; the conflict is written under the spec's Open questions and
+  the spec is not ready until the Council answers.
+- R180 (directed, the Council 2026-12-01, F36; serves K2): When two induced statements conflict, the newer induction
+  overrides the older, as K2 says. Of two conflicting statements of another unsettled state, the one written most
+  recently is changed.
 - R114 (retired, O72, 2026-11-30; was: each design criterion has an acceptance check): Retired by the Council's decision
   O72. The ID is not reused.
 - R115 (retired, O72, 2026-11-30; was: the Oracle reads a disagreement between a design criterion's acceptance check and

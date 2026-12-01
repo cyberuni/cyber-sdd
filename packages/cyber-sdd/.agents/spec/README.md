@@ -160,6 +160,19 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   R112, R113): The functional spec is not shaped like the design spec. Its criteria are its tests: for an agent skill,
   its eval cases; for TS or JS code, its vitest, jest, or bun tests or its Storybook stories; for Python, its pytest
   tests. A mapping row names those tests, and a functional criterion's verdict is its test's verdict.
+- R168 (directed, the Council 2026-11-30, P34: "the graph is very important to reduce the chance of ambiguous tests
+  that flip-flop"; serves R167): A functional spec holds its intent, its use cases, and a decision graph that
+  `implement`'s Architect draws from the design criteria and use cases before any test exists (R163). Its tests are
+  derived from the graph's edges, one per pair of path class and edge. A decision table or a state list takes the
+  graph's place when it fits the behavior better. The design spec keeps its own graph.
+- R169 (directed, the Council 2026-11-30, O81; serves R168): Each test or eval case names the graph edge it covers.
+  The spec carries no table that links edges to tests; a check lists each edge that no test covers.
+- R170 (directed, the Council 2026-11-30, O82; serves R168, R82): A spec's decision graph is a section of the spec
+  file, at both rungs, so an edit to the graph makes the verdicts derived from it stale (R82). There is no separate
+  `graph.md`. A feature has one flowchart for each independent decision.
+- R171 (directed, the Council 2026-11-30, O84): A spec carries only the diagrams its tests are derived from. A diagram
+  that explains, such as a sequence, architecture, or data-flow diagram, goes to the documentation: the website for
+  the product, the README for how the code is built. A design spec may keep one that helps the Council judge it.
 - R114 (retired, O72, 2026-11-30; was: each design criterion has an acceptance check): Retired by the Council's decision
   O72. The ID is not reused.
 - R115 (retired, O72, 2026-11-30; was: the Oracle reads a disagreement between a design criterion's acceptance check and

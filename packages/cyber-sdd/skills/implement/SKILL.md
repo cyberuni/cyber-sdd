@@ -86,7 +86,8 @@ Only the test runner decides whether a criterion is met; no subagent judges one.
    stays `flaky` (implement.spec.md E54 to E56).
 6. Keep the Council's verdicts. A criterion the Council declined stays `declined` when its check runs again, with the
    run's verdict recorded beside it. A failing criterion the Council marked `known-issue` stays `known-issue`, with
-   the Council's reason. Never give either verdict yourself (implement.spec.md E57, E58).
+   the Council's reason. When a `known-issue` criterion's check passes again, it becomes `holds`, and its row notes
+   the known issue it cleared (implement.spec.md E62). Never give `declined` or `known-issue` yourself (E57, E58).
 7. A failure already there is one that also fails at the change's base: run a deterministic test there, and reuse the
    verdict recorded at the base for an eval. A base row that reads as `unevaluated` counts as no base verdict. Where
    no base verdict exists, it was already there when the change touched none of the criterion's inputs. Mark it

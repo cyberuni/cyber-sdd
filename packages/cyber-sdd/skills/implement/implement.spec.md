@@ -236,6 +236,7 @@ flowchart TD
   rr -->|E56: a run fails| fl
   V -->|E57: the Council declined it| dec[declined, with the run's verdict recorded beside it]
   V -->|E58: it fails, and the Council marked it known-issue| ki[known-issue, with the Council's reason]
+  V -->|E62: its standing row reads known-issue, and its check passes| holds
   V -->|E28: it has no test or eval| unev[unevaluated]
   V -->|E29: its test or eval passes| holds{Does the holds rest on unsettled statements?}
   holds -->|E30: yes| named[holds, naming those statements]
@@ -263,7 +264,7 @@ flowchart TD
   ki --> rec
 ```
 
-E54, E57, and E58 are decided before the other edges from `V`.
+E54, E57, E58, and E62 are decided before the other edges from `V`.
 
 - E28 (induced; from R98, R92, revised by an agent, cold review 2026-11-30, F20): a criterion with no test or eval
   is unevaluated.
@@ -306,6 +307,8 @@ E54, E57, and E58 are decided before the other edges from `V`.
   decline.
 - E58 (directed; the Council 2026-12-01, Q98, Q107; from parent R173): a failing criterion the Council marked
   `known-issue`, with its reason, stays `known-issue`; the runner never gives that verdict itself.
+- E62 (directed; the Council 2026-12-01, Q110; from parent R182): a criterion whose standing row reads `known-issue`
+  and whose check now passes becomes `holds`, and its row notes the known issue it cleared.
 - E61 (induced; split by an agent 2026-12-01 out of E42 and E43, approved in F16; from R103): a failure with no base verdict goes to whether the change
   touched one of the criterion's inputs.
 

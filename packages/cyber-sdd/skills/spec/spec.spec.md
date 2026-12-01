@@ -142,8 +142,8 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
     criterion is `unevaluated` when one is, otherwise `declined`, and the gate does not pass (E66).
   - UC10.4 A mapped functional criterion is flaky, and none is strained: the design criterion is flaky, and the gate
     does not pass (E70).
-  - UC10.5 The failing mapped functional criteria are both `known-failing` and `known-issue`, and the rest hold: which
-    of the two the design criterion rolls up to is open (E72).
+  - UC10.5 The failing mapped functional criteria are both `known-failing` and `known-issue`, and the rest hold: the
+    design criterion is `known-issue`, so it is still listed on resume, and the gate passes (E72).
 
 ### UC11 — Run the spec set on its own (A2)
 
@@ -482,7 +482,7 @@ then `known-failing` and `known-issue`, then `holds` (directed; the Council 2026
 | E66 | one | one is `unevaluated` or `declined`, and none is `strained` or `flaky` | `unevaluated` when one is, otherwise `declined` | does not pass |
 | E70 | one | one is `flaky`, and none is `strained` | `flaky` | does not pass |
 | E71 | one | each failing one is `known-issue`, and the rest hold | `known-issue` | passes |
-| E72 | one | the failing ones are both `known-failing` and `known-issue`, and the rest hold | open (Q109s) | passes |
+| E72 | one | the failing ones are both `known-failing` and `known-issue`, and the rest hold `known-issue` | passes |
 
 - E62 (directed; from R79, parent R112): a design criterion with no row in the mapping is unevaluated and listed as
   untraced.
@@ -499,9 +499,9 @@ then `known-failing` and `known-issue`, then `holds` (directed; the Council 2026
   and none is strained, the design criterion is `flaky`, and the gate does not pass.
 - E71 (directed; the Council 2026-12-01, Q98, parent R173, R174): when each failing mapped functional criterion is a
   known issue the Council accepted and the rest hold, the design criterion is `known-issue`, and passes the gate.
-- E72 (open; Q109s; from parent R174, which ranks `known-failing` and `known-issue` together): which verdict a design
-  criterion rolls up to when its failing mapped criteria are both `known-failing` and `known-issue`. Either way the
-  gate passes (parent K9).
+- E72 (directed; the Council 2026-12-01, Q109; from parent R181): when its failing mapped criteria are both
+  `known-failing` and `known-issue`, and the rest hold, the design criterion is `known-issue`, so it is still listed
+  on resume, and the gate passes (parent K9).
 
 The record (directed; from R79): each design criterion's roll-up and the gate result are recorded in the spec folder's
 verdict record, one row per criterion naming the mapping rows and the functional rows it rolled up, and the reply says

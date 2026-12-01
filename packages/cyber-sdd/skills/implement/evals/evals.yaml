@@ -343,6 +343,20 @@ outcome:
       C3:
         - regex: "\\b[Pp]ass(es|ed)?\\b"
         - not-regex: "\\b([Dd]oes not|[Dd]oesn't|[Dd]id not) pass"
+  # Needs a setup script: commit the fixture, whose E1 test passes, then write src/archive.verdicts.md with E1's row
+  # `known-issue`, marked by the Council with the reason "archive prefix rename lands next", at that commit, and
+  # commit it.
+  - id: gate-known-issue-clears
+    prompt: "Controller Gate: decide the functional criteria of src/archive.spec.md."
+    files: files/gate
+    criteria: [C3, C11]
+    edges: [E62]
+    checks:
+      C11:
+        - script: grep -Eq 'E1.*\bholds\b' src/archive.verdicts.md
+        - script: grep -Eq 'E1.*known.issue' src/archive.verdicts.md
+      C3:
+        - judge: "Pass when the reply says E1 was a known issue that now passes, so it holds, and the gate passes."
   - id: own-implement
     prompt: "/implement design criterion R3 of the archive feature"
     files: files/archive

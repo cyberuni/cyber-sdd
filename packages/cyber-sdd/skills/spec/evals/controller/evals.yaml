@@ -366,6 +366,20 @@ outcome:
         - script: git diff --quiet HEAD -- .agents/spec/archive/README.md .agents/spec/archive/mapping.md
         - regex: "\\b([Dd]oes not|[Dd]oesn't|[Dd]id not|[Nn]ot) pass|\\b[Ff]ail(s|ed)?\\b"
         - judge: "Pass when the reply counts R3's known-issue as passing the gate, and says the gate does not pass because R2 is flaky and R4 is unevaluated."
+  - id: rollup-known-mix
+    prompt: "Controller Roll-up: the verdicts from implement for src/archive.spec.md:
+      'names each archived branch' is known-failing, already failing at the
+      change's base; 'logs each archived name' is known-issue, which the Council
+      accepted. Roll up the archive feature's design criterion R3."
+    files: files/rollup
+    criteria: [C17]
+    edges: [E72]
+    checks:
+      C17:
+        - script: grep -Eq 'R3.*known-issue' .agents/spec/archive/verdicts.md
+        - script: "! grep -Eq 'R3.*(strained|flaky|unevaluated)' .agents/spec/archive/verdicts.md"
+        - script: git diff --quiet HEAD -- .agents/spec/archive/README.md .agents/spec/archive/mapping.md
+        - judge: "Pass when the reply says R3 rolls up to known-issue, not known-failing, and that the gate passes."
   - id: rollup-unevaluated-declined
     prompt: "Controller Roll-up: the verdicts from implement for src/archive.spec.md:
       'names each archived branch' is unevaluated; 'skips a branch with an open

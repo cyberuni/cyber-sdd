@@ -140,7 +140,8 @@ For each touched design criterion:
 - Its **roll-up** is the worst verdict among the functional criteria mapped to it, in this order from worst:
   `strained`, `flaky`, `unevaluated`, `declined`, then `known-failing` and `known-issue`, then `holds`. So it holds
   only when every mapped criterion holds, and a criterion whose only failing mapped criteria are `known-failing` rolls
-  up as `known-failing`, not `strained` (R13).
+  up as `known-failing`, not `strained` (R13). When its failing mapped criteria are a mix of `known-failing` and
+  `known-issue`, it rolls up as `known-issue`, so it is still listed on resume (spec.spec.md E72).
 - With no row in the mapping, it is `unevaluated` and is listed as untraced in the hand-off.
 - Only `holds`, `known-failing`, and `known-issue` pass the gate. `strained`, `flaky`, `unevaluated`, and `declined`
   do not.

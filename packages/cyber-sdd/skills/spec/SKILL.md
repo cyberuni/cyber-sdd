@@ -35,8 +35,9 @@ the `sdd` plugin's `start-mission`. This skill covers the design spec only, not 
 
 ## Write
 
-Put one capability in one folder: `README.md` holds the spec, `graph.md` holds the decision graph when the
-behavior branches. Write these sections of `README.md`, in order. Keep each as short as it can be.
+Put one capability in one folder: `README.md` holds the spec, its decision graph included. Write these sections of
+`README.md`, in order. When the behavior branches, a Decision graph section sits between Use cases and Criteria (see
+**Decision graph** below). Keep each section as short as it can be.
 
 1. **Title and outcome.** One sentence naming the single outcome.
 2. **What.** Open with the problem: who has it, and what goes wrong without this capability. Then the intent: what the
@@ -47,8 +48,8 @@ behavior branches. Write these sections of `README.md`, in order. Keep each as s
    by the outcome who never invoke it; a missed use case usually hides there. Derive use cases from actors, never by
    walking the interface.
 6. **Use cases.** One per actor goal, each its own heading `### UCn — <title> (<actor IDs>)` with these labelled
-   bullets, in this order: **Trigger**, **Entry node** (only when `graph.md` exists: the graph node the trigger enters
-   at), **Entry points** (grouped by surface, the primary delivery first and named as such), **Inputs**, **Success**, and **Extensions**, every path from the trigger that does not reach the goal, as
+   bullets, in this order: **Trigger**, **Entry node** (only when the spec has a Decision graph section: the graph node the trigger
+   enters at), **Entry points** (grouped by surface, the primary delivery first and named as such), **Inputs**, **Success**, and **Extensions**, every path from the trigger that does not reach the goal, as
    `UCn.m` sub-bullets. A use case with no extensions says `extensions: none, <why>`. The use case states the goal and
    result and is delivery agnostic; the delivery (a skill, a command, a library call) appears only under Entry points,
    and in the criteria group for that adapter.
@@ -164,8 +165,10 @@ and stable. The mapping from each outcome to an exit code, stream, return value,
 rung, pinned by its tests. Group a use case's entry points by surface. Behavior that a skill's instructions add on top, such as a fallback or what to tell the user,
 is its own use case. Its criteria are checked by an eval run of the skill, not by a deterministic test.
 
-**Decision graph.** When the behavior branches, draw the decisions in `graph.md`, in the format of the decision graph
-reference, and cite its edge IDs from the criteria. Omit it for a spec that states facts or a table.
+**Decision graph.** When the behavior branches, draw the decisions in a `## Decision graph` section of `README.md`,
+between Use cases and Criteria, in the format of the decision graph reference, and cite its edge IDs from the criteria.
+The graph is part of the spec, so an edit to it makes the verdicts derived from it stale. Omit it for a spec that states
+facts or a table.
 
 ## Preview
 
@@ -204,29 +207,32 @@ Follow [`references/derive-tests.md`](references/derive-tests.md).
 ## Validate
 
 Check the spec folder before you hand it back. A cold reader runs the same checks later against the folder and its
-git history, not against your report. Each line is pass or fail; `README.md` and `graph.md` are the spec folder's.
+git history, not against your report. Each line is pass or fail; `README.md` is the spec folder's.
 
 - V1 A standalone or parent `README.md` has an H1 title followed by a one-sentence outcome, then these `##` sections
-  in this order: What, Non-goals, Key terms, Actors and goals, Use cases, Criteria, Open questions, References. A
-  child's `README.md` has an H1 title with its own outcome, a link to the parent's terms, then Use cases, Criteria,
-  and Open questions (`grep -n '^##\? ' README.md`).
+  in this order: What, Non-goals, Key terms, Actors and goals, Use cases, Decision graph (only when the behavior
+  branches), Criteria, Open questions, References. A child's `README.md` has an H1 title with its own outcome, a link
+  to the parent's terms, then Use cases, Decision graph (only when it holds edges of its own), Criteria, and Open
+  questions (`grep -n '^##\? ' README.md`).
 - V2 Every item under Non-goals, Key terms, Actors and goals, Use cases, Criteria, and Open questions, and every edge
-  in `graph.md`, starts with its ID (`N`, `K`, `A`, `UC`, `R`, `Q`, `E`), and no ID labels two items across the parent
-  and its children.
+  in the Decision graph section, starts with its ID (`N`, `K`, `A`, `UC`, `R`, `Q`, `E`), and no ID labels two items
+  across the parent and its children.
 - V3 No ID that `git log -p` shows removed from the spec labels a different item now.
 - V4 Each use case is a `### UCn — <title> (<actor IDs>)` heading with Trigger, Entry points, Inputs, Success, and
-  Extensions in that order, and its Extensions are `UCn.m` items or read `extensions: none, <why>`. When `graph.md`
-  exists, an Entry node bullet sits between Trigger and Entry points and names a node that exists in `graph.md`.
+  Extensions in that order, and its Extensions are `UCn.m` items or read `extensions: none, <why>`. When the spec has
+  a Decision graph section, an Entry node bullet sits between Trigger and Entry points and names a node that exists
+  in it.
 - V5 Every criterion cites a use case ID that exists; `UC*` is valid only in a parent, expands to every use case of
-  the parent and its children, and fails when none exists. When `graph.md` exists, every edge ID a criterion cites exists
-  in it, and every outcome node in it is reached by an edge some criterion cites.
-- V6 `grep -nEi '\b(TBD|TODO)\b|not (yet )?built' README.md graph.md` finds nothing.
+  the parent and its children, and fails when none exists. When the spec has a Decision graph section, every edge ID a
+  criterion cites exists in it, and every outcome node in it is reached by an edge some criterion cites.
+- V6 `grep -nEi '\b(TBD|TODO)\b|not (yet )?built' README.md` finds nothing.
 - V7 No criterion names a source file, module, or internal function of the implementation, or pins an encoding (an
   exit number, a literal code or value, flag syntax, an output field or format, message wording) unless the actor's
   goal fails under some other stable encoding that keeps distinct outcomes distinct.
 - V8 The spec holds no implementation design, task list, stack choice, or alternatives analysis; rationale appears
   only as links.
-- V9 A spec presented as ready has no item under Open questions and no node in `graph.md` marked `open`.
+- V9 A spec presented as ready has no item under Open questions and no node in the Decision graph section marked
+  `open`.
 - V10 A Review run without the user (headless, or read-only) added or removed no non-goal, actor, or use case: the
   diff of the spec over the review adds or removes no line that starts with an `N`, `A`, or `UC` ID.
 - V11 A split commit only moves lines. `git show -U0 --format= <commit> | grep -E '^[-+][^-+]' | cut -c2- | sort |
@@ -244,8 +250,8 @@ git history, not against your report. Each line is pass or fail; `README.md` and
   catch. Load it for Review, and for step 2 of each section in Write.
 - **Split reference** ([`references/split.md`](references/split.md)): the steps that move a spec into a parent and
   child specs. Load it only when splitting.
-- **Decision graph reference** ([`references/decision-graph.md`](references/decision-graph.md)): the shape of `graph.md`, its edge IDs, and the
-  decision table and state list that may replace it.
+- **Decision graph reference** ([`references/decision-graph.md`](references/decision-graph.md)): the shape of the
+  Decision graph section, its edge IDs, and the decision table and state list that may replace it.
 - **`research.method`** (default `references/research.method.default.md`): how the research step runs and what
   artifact it leaves. Loaded by name in Write; a team swaps in its own method with the `reference` skill's Customize
   mode.

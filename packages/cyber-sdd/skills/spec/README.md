@@ -31,9 +31,9 @@ plugin's `start-mission`, not here.
 
 ## What it does
 
-- **Write** lays out one capability per folder (`README.md`, plus `graph.md` when the behavior branches) and settles
-  it with the user one section at a time: outcome, What, Non-goals, Key terms, Actors and goals, Use cases, Criteria,
-  Open questions, References. Every list item carries an ID. A criterion's text is its identity: after the spec is
+- **Write** lays out one capability per folder (`README.md`, with a Decision graph section when the behavior
+  branches) and settles it with the user one section at a time: outcome, What, Non-goals, Key terms, Actors and
+  goals, Use cases, Decision graph, Criteria, Open questions, References. Every list item carries an ID. A criterion's text is its identity: after the spec is
   first ready, a changed criterion takes a new ID. Each criterion is bracketed as it is written: its strictest and
   most lenient readings must agree on the use case's paths. Once What and Actors and goals are agreed, a research
   step (the `research.method` reference, by default `research-workbench:deep-research`) checks the idea, its

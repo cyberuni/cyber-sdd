@@ -15,5 +15,5 @@ straddles files.
 3. Give each child its use cases, the criteria groups bound to them, its open questions, a title naming its own
    outcome, and a line linking the parent's terms. A child is never read without its parent.
 4. Keep every ID: IDs are shared across the parent and its children, and a retired one stays retired. Move each graph
-   edge with the criteria that cite it; edges several children cite stay in the parent's `graph.md`.
+   edge with the criteria that cite it; edges several children cite stay in the parent's Decision graph section.
 5. Make the split a commit of its own that moves text without rewording it, and check that no line was lost.

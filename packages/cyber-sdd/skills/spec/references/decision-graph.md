@@ -1,7 +1,8 @@
 # Decision graph
 
-Use it when the capability's behavior branches. It is the instrument for C6 to C8, and it lives in `graph.md` beside
-`README.md` so an agent reading the spec loads it only when it needs the derivation.
+Use it when the capability's behavior branches. It is the instrument for C6 to C8, and it is the `## Decision graph`
+section of `README.md`, between Use cases and Criteria. The graph is part of the spec, so an edit to it makes the
+verdicts derived from it stale.
 
 ## Shape
 
@@ -11,7 +12,7 @@ Use it when the capability's behavior branches. It is the instrument for C6 to C
   encoding of an outcome (an exit number, a literal code, a field name).
 - Each use case names the node it starts from in its **Entry node** bullet. Several use cases may share a graph.
 - When one run makes several independent decisions, such as which list each task goes in, draw one flowchart per
-  decision in `graph.md`, so every edge stays a branch. The use case's Entry node names the entry of each.
+  decision in that section, so every edge stays a branch. The use case's Entry node names the entry of each.
 
 ## Checks it makes possible
 
@@ -27,10 +28,10 @@ Use it when the capability's behavior branches. It is the instrument for C6 to C
 
 ## Other instruments
 
-Use these in `graph.md` instead of a graph when they fit the behavior better:
+Use these in the same section instead of a graph when they fit the behavior better:
 
 - **Decision table**, when the behavior is a combination of conditions. Completeness is a grid you can count, and a
   forbidden combination is a marked row.
 - **State list**, when the capability is stateful. The checks are unreachable states and missing transitions.
 
-A capability with a single decision states it in a line and needs no file.
+A capability with a single decision states it in a line and needs no section.

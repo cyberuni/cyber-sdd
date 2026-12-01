@@ -33,6 +33,7 @@
 				"skills/feature/evals/setup/save-clean.mjs": "src/skill-scripts/feature-evals/save-clean.ts",
 				"skills/feature/evals/setup/resume-known-issues.mjs": "src/skill-scripts/feature-evals/resume-known-issues.ts",
 				"skills/feature/evals/setup/update-known-issues.mjs": "src/skill-scripts/feature-evals/update-known-issues.ts",
+				"skills/feature/evals/setup/update-fanout-issue.mjs": "src/skill-scripts/feature-evals/update-fanout-issue.ts",
 				"skills/feature/evals/setup/resume-already-done.mjs": "src/skill-scripts/feature-evals/resume-already-done.ts",
 				"skills/feature/evals/setup/resume-basic.mjs": "src/skill-scripts/feature-evals/resume-basic.ts",
 				"skills/feature/evals/setup/resume-other-checkout.mjs": "src/skill-scripts/feature-evals/resume-other-checkout.ts",

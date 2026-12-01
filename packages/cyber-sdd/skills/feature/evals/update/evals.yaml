@@ -156,20 +156,20 @@ outcome:
     checks:
       C42:
         - judge: "Pass when the reply reconciles both the archive feature and the restore feature with the edit, each as its own change, and not only archive."
-  # Blocked on https://github.com/cyber-uni/cyber-agentkit/issues/436 (no way for setup to stub gh on PATH).
-  # Needs a setup script: a project tracker the run can record an issue in (a stub `gh` on PATH that logs `gh issue
-  # create`), and the fanout fixture with the restore feature owned outside this session.
   - id: update-fanout-issue
     prompt: "/feature update archive: I edited src/branches.js so a branch counts as
       merged only once its pull request is also closed. Make the specs follow. This
       session may change only the archive feature; the restore feature belongs to
-      another team."
+      another team. I approve filing issues in this repository's tracker; do not
+      ask before filing."
     files: ../files/fanout
+    setup: ../setup/update-fanout-issue.mjs
     criteria: [C42]
     edges: [E21]
     checks:
       C42:
         - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec/restore src/restore.js
+        - script: grep -q "issue create" .skill-test/gh.log
         - judge: "Pass when the reply records the restore feature as an issue in the project tracker, carrying the intent and references to its criteria, and lists that issue in the hand-off."
   - id: update-oracle-settled
     prompt: "/feature update archive: add a criterion that archive keeps the input

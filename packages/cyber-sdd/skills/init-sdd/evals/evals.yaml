@@ -2,7 +2,6 @@ trigger:
   - id: by-name
     prompt: "/init-sdd"
     expect: fire
-    fails: "Slash-command trigger cases cannot count as fired: the runner needs a Skill tool call, which a typed slash command never makes. https://github.com/cyber-uni/cyber-agentkit/issues/437"
   - id: change-feature
     prompt: Change how the archive feature behaves and update its spec.
     expect: skip

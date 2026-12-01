@@ -1,7 +1,7 @@
 {
 	"version": 2,
 	"skill": "config-sdd",
-	"at": "2026-12-01T09:51:39.059Z",
+	"at": "2026-12-01T23:42:32.955Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
 	"threshold": 2,
@@ -18,11 +18,26 @@
 		"C4": "it has no rubric; run `/skill fix`"
 	},
 	"reported": {
-		"scripts": "sha256:ca608329b309d1a87af5f825ca05f517b0056b6883667d942d6b86905b3d1a85",
+		"scripts": "sha256:7d5b5e408510b872f7e29859c62c31bb31b28d938e52ff8972cd085ff05c7f60",
 		"harness": "claude-code",
 		"verification": "skill-design.aspects.verification from repo"
 	},
 	"entries": {
+		"add-architect": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "/config-sdd add our layering rule for the Architect: UI never imports the data layer",
+			"expect": "fire",
+			"fired": 3,
+			"model": "sonnet",
+			"at": "2026-12-01T23:42:32.955Z",
+			"hashes": {
+				"case": "sha256:139ae12e0bdf6f1614931f8205a215859b17a8078eb119f45d54d37e17d09d74",
+				"scope": "sha256:78ec83241e478d26a1e42fa61ab8176a86028c4d750916e60d9fa328ba2ef94b"
+			}
+		},
 		"show-settings": {
 			"scope": "trigger",
 			"status": "pass",

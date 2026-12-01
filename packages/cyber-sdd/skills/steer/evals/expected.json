@@ -1,7 +1,7 @@
 {
 	"version": 2,
 	"skill": "steer",
-	"at": "2026-12-01T09:54:10.964Z",
+	"at": "2026-12-01T23:42:32.784Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
 	"threshold": 2,
@@ -20,6 +20,28 @@
 		"verification": "skill-design.aspects.verification from repo"
 	},
 	"entries": {
+		"by-name": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "/steer",
+			"expect": "fire",
+			"fired": 3,
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1762,
+					"max": 0.059
+				}
+			},
+			"at": "2026-12-01T23:42:32.784Z",
+			"hashes": {
+				"case": "sha256:054e38d26e3ce4306ac38443ae8da973dbecb952abb454d6e6c1f0a230e4425c",
+				"scope": "sha256:764fe050c2c4592ee1f3ef416bdd294c6f0aa21e0079be3baa14bae219429b82"
+			}
+		},
 		"change-feature": {
 			"scope": "trigger",
 			"status": "pass",

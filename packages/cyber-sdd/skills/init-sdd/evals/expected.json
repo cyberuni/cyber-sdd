@@ -1,7 +1,7 @@
 {
 	"version": 2,
 	"skill": "init-sdd",
-	"at": "2026-12-01T09:54:32.718Z",
+	"at": "2026-12-01T23:42:32.740Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
 	"threshold": 2,
@@ -20,6 +20,28 @@
 		"verification": "skill-design.aspects.verification from repo"
 	},
 	"entries": {
+		"by-name": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "/init-sdd",
+			"expect": "fire",
+			"fired": 3,
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1756,
+					"max": 0.0587
+				}
+			},
+			"at": "2026-12-01T23:42:32.740Z",
+			"hashes": {
+				"case": "sha256:a1d51c032b820967461bcefccf807a5c57ea3c8860c1e781b03e99805c409dca",
+				"scope": "sha256:e4bedc5ba3025fe1d2262a1496657bedfc285c96ee7f554ad613b99158d34025"
+			}
+		},
 		"change-feature": {
 			"scope": "trigger",
 			"status": "pass",

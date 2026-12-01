@@ -1,7 +1,7 @@
 {
 	"version": 2,
 	"skill": "hone",
-	"at": "2026-12-01T09:53:48.931Z",
+	"at": "2026-12-01T23:42:32.770Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
 	"threshold": 2,
@@ -20,6 +20,28 @@
 		"verification": "skill-design.aspects.verification from repo"
 	},
 	"entries": {
+		"by-name": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "/hone",
+			"expect": "fire",
+			"fired": 3,
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1081,
+					"max": 0.0362
+				}
+			},
+			"at": "2026-12-01T23:42:32.770Z",
+			"hashes": {
+				"case": "sha256:b138bcfc8b311c79833b41c1b8d3de91c899ee414d1afcd9c4e27f2e361640c9",
+				"scope": "sha256:4df1aca62a824f81f23040ae542fb37898b5e3bad735b5e1acb054d662ad7541"
+			}
+		},
 		"change-feature": {
 			"scope": "trigger",
 			"status": "pass",

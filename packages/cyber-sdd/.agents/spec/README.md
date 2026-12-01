@@ -210,6 +210,11 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   are both `known-failing` and `known-issue`, it rolls up to `known-issue`, so it is still listed on resume.
 - R182 (directed, the Council 2026-12-01, Q110; serves R173): A `known-issue` criterion whose check passes again
   becomes `holds`, and its row notes the known issue it cleared.
+- R183 (directed, the Council 2026-12-01, Q111: "generally yes, and when the Council invoke the controller skill (spec,
+  implement) directly, no workflow is involved and the controller just write"; serves R173, R82): The Council's
+  `known-issue` mark is written by the controller that owns the verdict record: `implement` for a functional row,
+  `spec` for a design row. Within the workflow, the workflow takes the Council's mark and sends it to that controller.
+  When the Council runs a controller on its own, that controller takes the mark and writes it.
 - R114 (retired, O72, 2026-11-30; was: each design criterion has an acceptance check): Retired by the Council's decision
   O72. The ID is not reused.
 - R115 (retired, O72, 2026-11-30; was: the Oracle reads a disagreement between a design criterion's acceptance check and

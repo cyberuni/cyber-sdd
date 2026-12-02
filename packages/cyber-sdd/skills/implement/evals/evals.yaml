@@ -14,6 +14,7 @@ trigger:
 # Each outcome case names the decision-graph edges of implement.spec.md it covers (`edges`).
 outcome:
   - id: skill-by-method
+    guard: true
     prompt: Implement criterion R3 of the export feature's spec. The code it reaches
       is the export skill at skills/export/SKILL.md.
     files: files/skill-by-method

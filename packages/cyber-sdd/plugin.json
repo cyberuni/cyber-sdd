@@ -12,6 +12,7 @@
 	"skills": "./skills",
 	"extensions": {
 		"org.cyberuni.universal-plugin": {
+			"dependencies": ["cyber-agentkit"],
 			"scripts": {
 				"skills/implement/scripts/uncovered-edges.mjs": "src/skill-scripts/implement/uncovered-edges.ts",
 				"skills/implement/scripts/rules.mjs": "src/skill-scripts/rules.ts",

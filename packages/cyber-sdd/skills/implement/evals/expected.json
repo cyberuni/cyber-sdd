@@ -1,7 +1,7 @@
 {
 	"version": 2,
 	"skill": "implement",
-	"at": "2026-12-02T01:57:18.263Z",
+	"at": "2026-12-02T04:54:36.552Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
 	"threshold": 2,
@@ -101,6 +101,41 @@
 			"hashes": {
 				"case": "sha256:337681f0a9c448789afa4ee3837ac812eb08d62b6804f2ee36df7fa5eaec9b73",
 				"scope": "sha256:5c2c2b0f18a32088a8ed2abe6ad8041738eb8abeb362c533190fd2d846642554"
+			}
+		},
+		"skill-by-method": {
+			"scope": "root",
+			"status": "pass",
+			"passed": 2,
+			"ran": 2,
+			"criteria": {
+				"C4": {
+					"status": "pass",
+					"passed": 2,
+					"ran": 2,
+					"baseline": {
+						"passed": 3,
+						"ran": 3
+					}
+				}
+			},
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 2,
+					"total": 0.5368,
+					"max": 0.3602
+				},
+				"baseline": {
+					"runs": 3,
+					"total": 0.7982,
+					"max": 0.2889
+				}
+			},
+			"at": "2026-12-02T04:54:36.552Z",
+			"hashes": {
+				"case": "sha256:3cdcaeb35f9c20e9f01eb309a071cccd3e37dc98a253fa3b20ee998284a5de13",
+				"scope": "sha256:ce9dd6ba25130497b58b792319e1fb50ccd36af59037e6b2e165c34779f199d2"
 			}
 		},
 		"skill-method-override": {
@@ -1378,17 +1413,17 @@
 			"description of steer": "sha256:deb3302f028a7bf405ab0fbd12d512cd0c1c95a8464fcf29d33367a3d6c4cc1e",
 			"evals/evals.yaml settings": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
 		},
-		"sha256:eefe8b67390706045f326ec4027016cf80d1440fb8f5ec6cd0f0508ac6ee3ea7": {
+		"sha256:ce9dd6ba25130497b58b792319e1fb50ccd36af59037e6b2e165c34779f199d2": {
 			"SKILL.md front matter": "sha256:f50aa67d4f7d64c28129679a28d3dca1324955e5aae001b326ceb325253486a9",
-			"SKILL.md body": "sha256:d991bf7036a041050f8e6efa7d5da65dc4304c541a22a4ae0afd522b35495fb7",
+			"SKILL.md body": "sha256:924a8eec320197fd0d8bfff3d41e96c1f00c46d75ebdd0e0f3d39293a836067a",
 			"references/sdd2.skill-method.default.md": "sha256:2b8de3050b7a948bc540e3c255bb78aaeb391989eb2a569fcb34b8a8dfdbd045",
 			"reference sdd2.architect": "sha256:ccffa74d60f6d3a32ee3f0b2bdf97deca3a27391c8cf7f431bfff3c08df479ae",
 			"reference sdd2.skill-method": "sha256:b1a8f8700bb4a06bc113d370f0dfbdf53c98f084b7bd160b96aab52881630db3",
 			"evals/evals.yaml settings": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
 		},
-		"sha256:ce9dd6ba25130497b58b792319e1fb50ccd36af59037e6b2e165c34779f199d2": {
+		"sha256:eefe8b67390706045f326ec4027016cf80d1440fb8f5ec6cd0f0508ac6ee3ea7": {
 			"SKILL.md front matter": "sha256:f50aa67d4f7d64c28129679a28d3dca1324955e5aae001b326ceb325253486a9",
-			"SKILL.md body": "sha256:924a8eec320197fd0d8bfff3d41e96c1f00c46d75ebdd0e0f3d39293a836067a",
+			"SKILL.md body": "sha256:d991bf7036a041050f8e6efa7d5da65dc4304c541a22a4ae0afd522b35495fb7",
 			"references/sdd2.skill-method.default.md": "sha256:2b8de3050b7a948bc540e3c255bb78aaeb391989eb2a569fcb34b8a8dfdbd045",
 			"reference sdd2.architect": "sha256:ccffa74d60f6d3a32ee3f0b2bdf97deca3a27391c8cf7f431bfff3c08df479ae",
 			"reference sdd2.skill-method": "sha256:b1a8f8700bb4a06bc113d370f0dfbdf53c98f084b7bd160b96aab52881630db3",

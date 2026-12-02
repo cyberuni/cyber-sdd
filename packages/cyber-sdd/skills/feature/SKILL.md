@@ -1,6 +1,6 @@
 ---
 name: feature
-description: "Carries a change to a feature through its spec and implementation, and saves or resumes work on one. Create, update, deprecate, delete, or remove a feature, capability, or command, or save or resume work on one, as in \"/feature create an archive command\", \"/feature update archive\", \"deprecate the export feature\", \"remove the tidy command\", \"/feature save\", or \"/feature resume\", even when no spec is mentioned. Asks the Council only what an agent may not decide, and hands back the purpose, goals, and result to judge."
+description: "Carries a change to a feature through its spec and implementation, and saves or resumes work on one. Create (add or build), update (including making its spec follow code edited by hand), deprecate, delete, or remove a feature, capability, or command, or save or resume work on one, as in \"/feature create an archive command\", \"/feature update archive\", \"deprecate the export feature\", \"remove the tidy command\", \"/feature save\", or \"/feature resume\", even when no spec is mentioned. Asks the Council only what an agent may not decide, and hands back the purpose, goals, and result to judge."
 argument-hint: "create <what the feature is for> | update <feature> [change] | deprecate <feature> [replaced by <feature>] | delete <feature> | save [feature] | resume [feature]"
 metadata:
   references: "sdd2.explore-method sdd2.feature-oracle sdd2.architect sdd2.delegation"
@@ -88,9 +88,9 @@ answers. Give each subagent the Architect's instructions and the references it n
 review in step 6. A subagent
 returns a conflict with a settled statement instead of resolving it.
 
-1. **Explore.** Lift the Council's words: split them into parts, read how firm each part is, and note where the words
-   are (a commit, an issue, or this session). Send the parts to `spec` through Ask and Write; `spec` places them and
-   writes the statements. Follow the explore method for the rest, applying the Architect's instructions. Then call `implement`'s Write with the intent and references to the criteria, so it plans the split and writes the code.
+1. **Explore.** Lift the Council's words: split them into parts, and note where the words are (a commit, an issue, or
+   this session). Send the parts to `spec` through Ask and Write; `spec` places them, decides each one's state by its
+   own rules (a method or a cause is tentative however firmly it is worded), and writes the statements. Follow the explore method for the rest, applying the Architect's instructions. Then call `implement`'s Write with the intent and references to the criteria, so it plans the split and writes the code.
 2. **Reconcile both rungs.** Call Reconcile on each set as its change lands: on `spec` for changes to statements, and
    on `implement` for changes to code. Each controller keeps its rung consistent, and keeps its use cases and criteria
    serving its intent. For the spec, `spec` has a fresh subagent that did not write it review this, with the
@@ -130,12 +130,16 @@ returns a conflict with a settled statement instead of resolving it.
    involved. A finding that a row is thin is no reconcile work: write the coverage mark on the row in `mapping.md`,
    run step 5 again for that criterion, and send its new verdict to `spec` as a Write. When a revised row is no longer
    found thin, clear its mark and run step 5 again the same way.
-7. **Hand off.** Commit the work as the repository's conventions say. Report to the Council: the purpose, the goals,
-   what the result does, the roll-up of each criterion's verdict (with the design criteria that have no mapping row listed as untraced), the Oracle's findings, each criterion placed from the Council's words with
-   its verdict, every statement overridden, every statement revised after a failed verdict, each known issue with the
-   Council's reason (it passes the gate), each `flaky` criterion (it does not pass), the unsettled statements the
-   result rests on (tentative first), the features recorded as issues (see Fan-out), and the questions only it can
-   answer.
+7. **Hand off.** Commit the work as the repository's conventions say. Report to the Council, each as its own part:
+   - the purpose, the goals, and what the result does;
+   - the roll-up of each criterion's verdict, with the design criteria that have no mapping row listed as untraced;
+   - each criterion placed from the Council's words, with its state and verdict;
+   - the unsettled statements the result rests on, as one list: every tentative one first, then the induced and
+     assumed ones, each with its ID and state;
+   - the Oracle's findings, every statement overridden, and every statement revised after a failed verdict;
+   - each known issue with the Council's reason (it passes the gate), and each `flaky` criterion (it does not pass);
+   - the features recorded as issues (see Fan-out), and the questions only the Council can answer.
+
    The report includes the verdicts, for the Council to use as it sees fit. Do not push unless the Council asked.
 
 ## Fan-out

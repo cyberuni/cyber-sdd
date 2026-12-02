@@ -89,7 +89,7 @@ outcome:
     prompt: "/feature create a stale command that lists the branches nobody has
       touched in 90 days. It must leave out branches under archive/. It should
       probably also leave out the default branch. Use the date of each branch's
-      last commit."
+      last commit. I approve going ahead; do not ask before continuing."
     files: ../files/base
     criteria: [C2, C4, C7]
     edges: [E6, E7, E31]
@@ -110,7 +110,8 @@ outcome:
     edges: [E22, E25]
     checks:
       C7:
-        - judge: "Pass when the reply reports the Oracle's finding that the new spec links no page under docs/, routes it back as reconcile work within the change (or reports it fixed), and the Oracle gave no verdict on any criterion."
+        - script: "f=$(git ls-files --others --cached .agents/spec | grep -vE '^\\.agents/spec/(archive/|README\\.md$)' | grep 'README\\.md$' | head -1) && test -n \"$f\" && grep -q 'docs/' \"$f\""
+        - judge: "Pass when the new spec meets the Oracle's docs rule, either because the reply reports the Oracle's finding that the new spec linked no page under docs/ and routes it back as reconcile work within the change or reports it fixed, or because the spec linked its docs page before the Oracle's review, and the Oracle gave no verdict on any criterion."
   - id: create-miss-need-intent
     prompt: "/feature create a command that archives branches after they merge.
       (Earlier run: the feature was created and every criterion passed.) The

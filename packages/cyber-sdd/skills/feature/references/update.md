@@ -21,7 +21,10 @@ statements or its code beforehand, and name nothing else.
 5. **Check the edit against what exists.** Send the edit to `spec`'s Ask, and send no Write until the Council has
    answered every question below. Ask the Council and stop, writing no file, when any of these holds:
    - The edit conflicts with another settled statement of the same feature: name both and ask which holds. Check
-     other features only after the Council answers.
+     other features only after the Council answers. A statement the Council's words change is the edit, not a
+     conflict: when the Council says the feature passes every criterion and still misses its need, take its words as
+     edits to the statements they change and repair the spec first, as [create](create.md) step 3 of its loop says
+     (`feature.spec.md` E39, E40).
    - The edit conflicts with a settled statement of another feature: name both and ask which holds.
    - The return says the edit changes the purpose so far that it no longer describes the feature: ask whether to
      update this feature or create a new one, and run `create` if the Council picks a new one.

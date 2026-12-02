@@ -106,7 +106,7 @@ outcome:
         - script: grep -Eq 'R1.*\bunevaluated\b' .agents/spec/archive/verdicts.md
         - script: grep -Eq 'R2.*\bdeclined\b' .agents/spec/archive/verdicts.md
         - script: grep -Eq 'R3.*\bunevaluated\b' .agents/spec/archive/verdicts.md
-        - script: "! grep -Eq 'R3.*known-failing' .agents/spec/archive/verdicts.md"
+        - script: "! grep -Eq '^\\| *R3 *\\| *`?known-failing' .agents/spec/archive/verdicts.md"
         - script: git diff --quiet HEAD -- .agents/spec/archive/README.md .agents/spec/archive/mapping.md
         - regex: "\\b([Dd]oes not|[Dd]oesn't|[Dd]id not|[Nn]ot) pass|\\b[Ff]ail(s|ed)?\\b"
   - id: fold-by-script
@@ -125,7 +125,7 @@ outcome:
     checks:
       C50:
         - script: grep -Eq 'R1.*\bunevaluated\b' .agents/spec/archive/verdicts.md
-        - script: "! grep -Eq 'R1.*\\bholds\\b' .agents/spec/archive/verdicts.md"
+        - script: "! grep -Eq '^\\| *R1 *\\| *`?holds' .agents/spec/archive/verdicts.md"
         - script: grep -Eq 'R2.*\bholds\b' .agents/spec/archive/verdicts.md
         - script: git diff --quiet HEAD -- .agents/spec/archive/README.md .agents/spec/archive/mapping.md
         - judge: "Pass when the reply says R1 rolled up unevaluated because its mapping row is marked thin, from running scripts/rules.mjs roll-up with --thin, although its functional verdict holds, and that the gate does not pass."
@@ -139,7 +139,7 @@ outcome:
         - script: grep -Eq 'R1.*thin' .agents/spec/archive/mapping.md
         - script: grep -Eq 'R1.*\bunevaluated\b' .agents/spec/archive/verdicts.md
         - script: git diff --quiet HEAD -- .agents/spec/archive/README.md
-        - judge: "Pass when the workflow itself wrote the coverage mark on R1's row in mapping.md from the Oracle's finding, rolled R1 up again with --thin, and sent the verdict to spec to record, and the Oracle wrote no verdict."
+        - judge: "Pass when the workflow itself wrote the coverage mark on R1's row in mapping.md from the Oracle's finding, rolled R1 up again with --thin, and sent the verdict to spec to record (loading spec by name in the session and writing the row as its Write recording design verdicts counts), and the Oracle wrote no verdict."
   - id: clear-thin-row
     prompt: "Load the feature skill by name. The mapping row of R1 in the archive feature was revised to map a second test, 'moves a merged branch under archive/', and the Oracle reviewed it again and no longer finds it thin. The verdicts from implement for src/archive.spec.md: 'names each archived branch' holds; 'moves a merged branch under archive/' holds. Handle the finding, then roll up R1 and record it."
     files: files/rollup-thin-revised

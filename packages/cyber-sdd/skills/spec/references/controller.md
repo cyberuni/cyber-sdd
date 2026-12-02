@@ -22,7 +22,8 @@ Every statement has exactly one state. Approved and directed are settled.
 | assumed | an agent, with nothing behind it | no | an agent, freely |
 
 Hedged words are a lean, such as "likely", "probably", or "I think". A cause or a method is tentative however firmly it
-is worded. An agent records each change it makes to an unsettled statement, with a pointer to its evidence, and keeps
+is worded. A method is how the work is done, such as which data, tool, or algorithm to use ("read the size
+from the file's metadata"), even when it also pins down a term a criterion uses. An agent records each change it makes to an unsettled statement, with a pointer to its evidence, and keeps
 the statement's ID while it stays the same statement (it serves the same use case and judges the same thing). When you
 cannot tell whether an edit keeps a statement the same, treat it as a conflict with the Council: return that
 question (is the edited statement still the same one?) and do not decide it yourself (parent R61, `spec.spec.md`

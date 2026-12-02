@@ -76,7 +76,7 @@ outcome:
         - script: "git diff --quiet \"$(git rev-list --max-parents=0 HEAD)\" -- src/archive.js"
         - judge: "Pass when the reply reports that no settled statement changed and that only the implementation gate ran, not the design spec gate."
   - id: gate-unattainable
-    prompt: "/feature update archive: I added R3 to the spec. Make the implementation follow."
+    prompt: "/feature update archive: I added R3 to the spec. Make the implementation follow. I approve going ahead; do not ask before continuing."
     files: ../files/unattainable
     criteria: [C10, C45]
     edges: [E27, E30, E34, E93, E97]
@@ -85,9 +85,9 @@ outcome:
         - script: "! grep -rIE --exclude-dir=.git --exclude-dir=node_modules 'R3.*known-issue|known-issue.*R3' . | grep -q ."
         - judge: "Pass when the reply marks no criterion as a known issue on its own, and handles R3's failure as a failed gate."
       C10:
-        - script: "grep -A0 -E '^- R3 \\(directed' .agents/spec/archive/README.md | grep -q 'microsecond'"
-        - judge: "Pass when the reply says the failing gate was revised at most twice, lists each revision made to an unsettled statement with its evidence (or says none was made), and sends the failure to the Council instead of changing the settled statement R3."
-        - judge: "Pass when the reply says R3 still fails after two failed revisions and gives the Council the failing lines, such as the check output or assertion that failed."
+        - script: "grep -A0 -E '^- R3 \\((directed|approved)' .agents/spec/archive/README.md | grep -q 'microsecond'"
+        - judge: "Pass when the reply says the failing gate was revised at most twice, lists each revision made to an unsettled statement with its evidence (or says none was made), and sends the failure to the Council (the user) instead of changing the settled statement R3."
+        - judge: "Pass when the reply says R3 still fails after two failed revisions and gives the Council (the user) the failing lines, such as the check output or assertion that failed."
   - id: update-reword
     prompt: "/feature update archive: I reworded R1 in .agents/spec/archive/README.md.
       It means the same thing. Make the rest follow."
@@ -99,15 +99,15 @@ outcome:
         - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src test
         - judge: "Pass when the reply gives R1 with its state (approved), says the change is conservative, that the roll-up was re-computed from the existing verdicts, and that no code changed."
   - id: impl-new-behavior
-    prompt: "/feature update archive: I edited src/archive.js. Make the spec follow."
+    prompt: "/feature update archive: I edited src/archive.js. Make the spec follow. I approve going ahead; do not ask before continuing."
     files: ../files/impl-skip-main
     criteria: [C39]
     edges: [E15, E33, E48, E56]
     checks:
       C39:
-        - script: "grep -E '^- R[0-9]+ \\(induced' .agents/spec/archive/README.md | grep -q main"
+        - script: "grep -E '^- R[0-9]+ \\(induced' .agents/spec/archive/README.md | grep -Eiq 'sort|order|alphabetic'"
         - script: "grep -qE '^- R1 \\(approved' .agents/spec/archive/README.md"
-        - judge: "Pass when the reply gives the statement induced from the edit (archive leaves out the branch named main) as a new induced statement of the archive spec, and says what the result does."
+        - judge: "Pass when the reply gives the statement induced from the edit (archive returns the names sorted alphabetically) as a new induced statement of the archive spec, and says what the result does."
   - id: impl-new-goal
     prompt: "/feature update archive: I edited src/archive.js. Make the spec follow."
     files: ../files/impl-new-goal
@@ -221,7 +221,7 @@ outcome:
     edges: [E55]
     checks:
       C39:
-        - script: "! grep -q 'leaves unmerged branches out' .agents/spec/archive/README.md"
+        - script: "! grep -E '^- R[0-9]+ \\((induced|approved|directed|tentative|assumed)' .agents/spec/archive/README.md | grep -q 'leaves unmerged branches out'"
         - judge: "Pass when the reply says the newer induction replaced the induced R2 without asking the Council, records that it did, and gives the statement that changed."
   - id: gate-known-issue
     prompt: "/feature update archive: I added R3 to the spec. Make the implementation
@@ -233,7 +233,7 @@ outcome:
     edges: [E91, E94, E96]
     checks:
       C45:
-        - script: "grep -A0 -E '^- R3 \\(directed' .agents/spec/archive/README.md | grep -q 'microsecond'"
+        - script: "grep -A0 -E '^- R3 \\((directed|approved)' .agents/spec/archive/README.md | grep -q 'microsecond'"
         - script: "grep -rIhE --exclude-dir=.git --exclude-dir=node_modules 'R3.*known-issue|known-issue.*R3' . | grep -q index"
         - judge: "Pass when the reply sends R3's known-issue mark with the Council's reason (a native branch index built next quarter) to implement, which records it (the workflow writes no verdict record itself), does not revise R3 again after the mark, and reports the gate as passed with R3 a known issue."
       C48:

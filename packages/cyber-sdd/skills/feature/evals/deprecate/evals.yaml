@@ -2,7 +2,7 @@
 outcome:
   - id: deprecate-basic
     prompt: /feature deprecate archive, replaced by tidy
-    files: ../files/with-tidy
+    files: ../files/with-tidy-verdicts
     criteria: [C16, C21]
     edges: [E61, E63, E64]
     checks:

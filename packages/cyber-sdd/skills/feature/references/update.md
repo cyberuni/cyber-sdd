@@ -15,16 +15,20 @@ statements or its code beforehand, and name nothing else.
    marked `known-issue`, with its reason, for the Council to pick up. List none when it has none.
 4. **Find which end changed.** Call `implement`'s Reconcile on the code changed since the feature's spec last
    changed, and compare the statements it induces with the spec's. Take as the Council's edits the statements named
-   in its words, and those changed in the spec file since its last commit. When both ends changed, run both ends in
-   the loop. When the code induces no statement the spec lacks or contradicts and no statement was edited, tell the
-   Council, change nothing, and stop.
+   in its words, and those changed in the spec file since its last commit. An edit the Council made to code,
+   including a test, is a code edit: what it induces is placed as induced, and a conflict with a settled statement
+   goes to the Council (`feature.spec.md` E54), even though the Council made the edit. When both ends changed, run
+   both ends in the loop. When the code induces no statement the spec lacks or contradicts and no statement was
+   edited, the change is conservative: tell the Council, send `spec` nothing, change no spec, run only `implement`'s
+   gate, report its verdicts, and stop (E10, E46).
 5. **Check the edit against what exists.** Send the edit to `spec`'s Ask, and send no Write until the Council has
    answered every question below. Ask the Council and stop, writing no file, when any of these holds:
    - The edit conflicts with another settled statement of the same feature: name both and ask which holds. Check
-     other features only after the Council answers. A statement the Council's words change is the edit, not a
-     conflict: when the Council says the feature passes every criterion and still misses its need, take its words as
-     edits to the statements they change and repair the spec first, as [create](create.md) step 3 of its loop says
-     (`feature.spec.md` E39, E40).
+     other features only after the Council answers. One exception: when the Council says the feature passes every
+     criterion and still misses its need, its words are edits to the statements they change, not a conflict; repair
+     the spec first, as [create](create.md) step 3 of its loop says (`feature.spec.md` E39, E40). A criterion you
+     expect the code cannot meet is no conflict either: write its check and let the gate decide, since only the test
+     runner decides a criterion.
    - The edit conflicts with a settled statement of another feature: name both and ask which holds.
    - The return says the edit changes the purpose so far that it no longer describes the feature: ask whether to
      update this feature or create a new one, and run `create` if the Council picks a new one.
@@ -35,8 +39,8 @@ statements or its code beforehand, and name nothing else.
    first step says. For an edit of the spec, `spec` revises each unsettled statement derived from it and records the
    override; a settled one goes to the Council. For an edit of the implementation, the statements `implement`
    induced go to `spec` for placement, and a purpose or goal among them goes to the Council before the spec gate.
-   A conservative edit of the spec changes no code, and a conservative edit of the code runs only the
-   implementation gate.
+   A conservative edit of the spec changes no code and routes nothing down: re-compute the roll-up from the existing
+   verdicts and report it (E9). A conservative edit of the code runs only the implementation gate (E10).
 2. **Reconcile, route the criteria down, run `implement`, and carry the verdicts up** run as `SKILL.md` says, the
    roll-up by `scripts/rules.mjs` and its result sent to `spec` as a Write; the fan-out rule applies when the run
    induces a change of intent.

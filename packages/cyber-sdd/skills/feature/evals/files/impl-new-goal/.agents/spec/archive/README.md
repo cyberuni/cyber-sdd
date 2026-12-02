@@ -8,7 +8,7 @@ Developers keep merged branches around, and the branch list grows until no one c
 
 ## Goals
 
-- G1 (approved): After a branch merges, the archive command moves it out of the live branch list, where it can still be restored.
+- G1 (approved): After a branch merges, the archive command moves it out of the live branch list.
 
 ## Non-goals
 

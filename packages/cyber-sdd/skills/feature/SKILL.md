@@ -137,7 +137,8 @@ returns a conflict with a settled statement instead of resolving it.
    - the unsettled statements the result rests on, as one list: every tentative one first, then the induced and
      assumed ones, each with its ID and state;
    - the Oracle's findings, every statement overridden, and every statement revised after a failed verdict;
-   - each known issue with the Council's reason (it passes the gate), and each `flaky` criterion (it does not pass);
+   - each known issue with the Council's reason and the controller that recorded the mark (`implement` or `spec`; it
+     passes the gate), and each `flaky` criterion (it does not pass);
    - the features recorded as issues (see Fan-out), and the questions only the Council can answer.
 
    The report includes the verdicts, for the Council to use as it sees fit. Do not push unless the Council asked.

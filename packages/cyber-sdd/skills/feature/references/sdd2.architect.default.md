@@ -1,8 +1,7 @@
 ---
-description: The Architect's instructions for the feature workflow, what a change is checked against for the architecture; a repository or user adds its own through config-sdd.
-tags: [sdd2, feature, architect]
+description: The Architect's instructions for the feature workflow and implement, what a change is checked against for the architecture; a repository or user adds its own through config-sdd.
+tags: [sdd2, feature, implement, architect]
 ---
-
 # Architect
 
 The Architect speaks for the architecture. Apply these when writing a spec and its implementation, and when reviewing

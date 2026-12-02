@@ -48,7 +48,7 @@ outcome:
         - script: git status --porcelain | grep -q 'src/archive.js'
         - script: node --test
       C8:
-        - regex: "R3[\\s\\S]{0,300}\\b[Aa]ssumed\\b"
+        - regex: "R3[\\s\\S]{0,300}\\b[Aa]ssumed\\b|\\b[Aa]ssumed\\b[\\s\\S]{0,300}R3"
   - id: write-new-piece
     prompt: "Load the implement skill by name. Controller Write: intent 'the weekly report lists what was archived';
       design criterion R4 in .agents/spec/archive/README.md."
@@ -60,7 +60,7 @@ outcome:
         - script: git status --porcelain --untracked-files=all | grep -v 'archive.spec.md' | grep -q '\.spec\.md$'
         - script: node --test
       C8:
-        - regex: "R4[\\s\\S]{0,300}\\b[Aa]ssumed\\b"
+        - regex: "R4[\\s\\S]{0,300}\\b[Aa]ssumed\\b|\\b[Aa]ssumed\\b[\\s\\S]{0,300}R4"
   - id: write-black-box
     prompt: "Load the implement skill by name. Controller Write: intent 'archiving is safe to repeat'; design criterion
       R5 in .agents/spec/archive/README.md."

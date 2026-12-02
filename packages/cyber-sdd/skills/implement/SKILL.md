@@ -40,8 +40,9 @@ the feature.
 
 1. Read each referenced criterion in the spec, and the spec's Non-goals.
 2. Plan the split (implement.spec.md E8), as the Architect. Load `sdd2.architect` with the `reference` skill of
-   `cyber-agentkit`; the `feature` skill bundles its default, and when it cannot be loaded, plan from the project's
-   architecture concerns alone. From the design criteria and those concerns, decide which pieces of the
+   `cyber-agentkit`, passing this skill's folder as the default
+   ([default](references/sdd2.architect.default.md)); when it cannot be loaded, read the default, and add the
+   project's own architecture concerns. From the design criteria and those concerns, decide which pieces of the
    implementation change or are added, each with its own functional spec. A design outcome that needs a black-box
    test becomes an ordinary test or eval of a functional criterion (implement.spec.md E14).
 3. For each piece, update its functional spec first (implement.spec.md E8, E9): its intent, derived from the design
@@ -69,6 +70,10 @@ removed. Return those changes, so the workflow reconciles them.
 3. Mark each purpose or goal you induced for the Council's approval before the spec gate.
 4. Keep the rung consistent: the code's interfaces stay consistent with the rest of the code, and the code that uses a
    changed interface is updated to it. Return those updates with the change.
+   What the change got wrong against a settled architecture concern is reconciled within the change: the concern
+   outranks the code, so bring the changed code back in line with it and return what you changed (implement.spec.md
+   E26). A departure the change did not cause, such as one already in other code, is proposed apart from the change
+   and left unchanged (E27).
 5. Decide whether the change is conservative: it is when the induced statements agree with every settled statement.
    Otherwise it hands off to `spec`.
 6. Return, in order: what is for the Council (conflicts with settled statements, induced purposes and goals), the

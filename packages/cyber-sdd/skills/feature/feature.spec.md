@@ -400,8 +400,10 @@ flowchart TD
 - E27 (induced; from the feature design spec's R54, UC1.4): a fix that needs a settled statement changed goes to the
   Council.
 - E28 (induced; from R127): otherwise the failure goes to the implementation controller.
-- E29 (induced; from R127): the workflow counts the revisions of each failure, by criterion ID and failing check, and
-  revises again while fewer than two have left it.
+- E29 (induced; from R127; revised by the Council 2026-12-02, Q130 O120): the workflow counts the revisions of each
+  failure, by criterion ID and failing check, and revises again while fewer than two have left it. Each revision is
+  committed with the criterion ID, the failing check, and its number in the message, so a later session counts the
+  revisions already made from the history.
 - E30 (induced; from R127, the feature design spec's R78): after two revisions that leave the same failure, it stops
   revising and sends the Council the failure with the failing lines.
 

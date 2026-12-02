@@ -71,6 +71,11 @@ and the spec file), never the criteria's text.
 Every command but `save` and `resume` runs these steps, in order. The command's file says what each step does for
 it.
 
+The Council's go-ahead to continue without asking covers the questions an agent may decide. It never answers what
+only the Council decides, because the Council gave it before it knew of them: a conflict with a settled statement
+still goes to the Council (`feature.spec.md` E54), and a failure that two revisions left still stops the revising and
+goes to the Council with its failing lines (E30).
+
 Load these with the `reference` skill of `cyber-agentkit` before Explore. When that cannot run, read each bundled
 default in `references/` instead:
 

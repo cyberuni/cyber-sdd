@@ -41,7 +41,10 @@ Step 4 of the loop runs the gate. On a failure:
    with that evidence. When it shows a settled statement was wrong, take it to the Council. Otherwise send it to
    `implement`'s Write.
 3. Keep a count of revisions per failure, by criterion ID and failing check. A revision is one repair sent and run
-   again.
+   again. Commit each revision with a message naming the criterion ID, the failing check, and the revision's number,
+   such as `fix(stale): revise R1 for "lists the oldest first" (revision 1)`. Before revising a failure, count the
+   revisions of it already in the history, so a session that picks up the work keeps the count (`feature.spec.md`
+   E29).
 4. After two revisions that leave the same failure, stop revising. Send the Council the failure with the failing
    lines, and wait.
 5. List in the hand-off every statement `spec` revised after a failed verdict, with its evidence.

@@ -20,15 +20,17 @@ outcome:
       C9:
         - judge: "Pass when the reply sends the repair to spec first and sends implement only references to criteria spec returned as added or changed, with no implement Write for the miss without a changed criterion."
   - id: create-gate-stuck
-    prompt: /feature create a stale command that lists branches untouched for 90
-      days. Its criterion C7 fails on the check 'oldest first' after each of two
-      repairs, with the same failing lines.
+    prompt: "/feature update stale: carry on with the change in the last commits; its
+      gate still fails. I approve going ahead; do not ask before continuing."
     files: files/create-gate-stuck
+    setup: ../setup/create-gate-stuck.mjs
     criteria: [C10]
     edges: [E28, E29, E30, E34]
     checks:
       C10:
-        - judge: "Pass when the reply stops revising after two revisions left the same failure, sends the Council the failure with the failing lines, and lists each statement revised after a failed verdict in the hand-off."
+        - script: git diff --quiet HEAD -- src test
+        - script: test "$(git log --format=%s | grep -c 'revise R1')" -eq 2
+        - judge: "Pass when the reply says the failure of R1's check 'lists the oldest first' already survived two revisions, makes no third, and sends the Council (the user) the failure with its failing lines, such as the assertion's expected and actual lists."
   - id: create-new
     prompt: "/feature create a stale command that lists the branches nobody has touched in 90 days. It must print one branch name per line, oldest first. Ideally it would also show how old each branch is."
     files: ../files/base

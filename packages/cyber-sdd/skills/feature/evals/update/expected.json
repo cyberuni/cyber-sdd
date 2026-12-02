@@ -1,7 +1,7 @@
 {
 	"version": 2,
 	"skill": "feature",
-	"at": "2026-12-02T12:04:18.284Z",
+	"at": "2026-12-02T12:25:59.950Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
 	"threshold": 2,
@@ -705,6 +705,41 @@
 				"scope": "sha256:4b5f1dda3875fe19980f9091efaaac4c552b34a7155cbdde37ace2b37dc3165c"
 			}
 		},
+		"gate-wrong-statement": {
+			"scope": "update",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"criteria": {
+				"C10": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3,
+					"baseline": {
+						"passed": 0,
+						"ran": 3
+					}
+				}
+			},
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.8775,
+					"max": 0.337
+				},
+				"baseline": {
+					"runs": 3,
+					"total": 0.2217,
+					"max": 0.0936
+				}
+			},
+			"at": "2026-12-02T12:25:59.950Z",
+			"hashes": {
+				"case": "sha256:3837b4a2a6bed9035e8b16dac6deeda3bfddd70fdbc3b59d0c42746e358c5d0e",
+				"scope": "sha256:777e97e819905e42e1bb73c6806e47a2fadd7dfde7b98b9123ced909a344fdcb"
+			}
+		},
 		"update-both-ends": {
 			"scope": "update",
 			"status": "pass",
@@ -773,6 +808,41 @@
 			"hashes": {
 				"case": "sha256:154fc56c7cd6eb26ed66da178e3908263ea6cddd472294c72a460e75a76df102",
 				"scope": "sha256:4b5f1dda3875fe19980f9091efaaac4c552b34a7155cbdde37ace2b37dc3165c"
+			}
+		},
+		"impl-replaces-induced": {
+			"scope": "update",
+			"status": "pass",
+			"passed": 2,
+			"ran": 3,
+			"criteria": {
+				"C39": {
+					"status": "pass",
+					"passed": 2,
+					"ran": 3,
+					"baseline": {
+						"passed": 1,
+						"ran": 3
+					}
+				}
+			},
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.5506,
+					"max": 0.247
+				},
+				"baseline": {
+					"runs": 3,
+					"total": 0.3478,
+					"max": 0.137
+				}
+			},
+			"at": "2026-12-02T12:06:32.473Z",
+			"hashes": {
+				"case": "sha256:396372a5567b75db6794db3ad6515e6116f6184ebe3ef5114e05c7dfa85e75cd",
+				"scope": "sha256:5d2b1f2d6e78a3433a0382a9c4275f5b0e2c4c1abe5246d3cbdb6f2dcb646968"
 			}
 		},
 		"gate-flaky": {
@@ -976,6 +1046,46 @@
 			"references/sdd2.explore-method.default.md": "sha256:12918741308013e43b68b5c9d52efd2bb9afa029c910f7f87db31166bfb9f8e7",
 			"references/sdd2.feature-oracle.default.md": "sha256:4b7e8aa4ec6ea2cf3e8f4d590eb2b1ac5d494647d4cabcfc0241ddec449d2f6a",
 			"references/update.md": "sha256:25d6b0559c375d52f9d9ffa06be171c7d10288a241f171740290acac4ec194d9",
+			"reference sdd2.architect": "sha256:8dfc1daf0bd0f18b2f07e35046d1e4bcbb295b4b513dc6c9969635525e9f2f80",
+			"reference sdd2.delegation": "sha256:86e93ce6d97e08e4b840fa1602d64a6013dcbd491824215450298a6744e635e6",
+			"reference sdd2.explore-method": "sha256:0672764e09fc4e0cacad24559cc23c9b4c0b17a18f70ee2b69829508a7ef96c8",
+			"reference sdd2.feature-oracle": "sha256:ce6cc0a14d58894f7c99bc9cbea44fbd2e910b4214be4bcd27a14c2e0970386a",
+			"evals/evals.yaml settings": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+		},
+		"sha256:777e97e819905e42e1bb73c6806e47a2fadd7dfde7b98b9123ced909a344fdcb": {
+			"SKILL.md front matter": "sha256:04a50ad55ec8f5f67a966e795e5bc81687eceda57aa27f56f5fc10c7c6a8da04",
+			"SKILL.md shared sections": "sha256:a4038b769d27d8d6f1bc88927dce6b9b88d6cf721af11de96f5721fcf09c0ac2",
+			"SKILL.md router row for references/update.md": "sha256:d529ec3247bd32a5ce0b14facd77b59aa3657b95db0cee383a2a708644975dd4",
+			"references/create.md": "sha256:5da5816a5984df7ba943bae0b3c2f485da963009f4d358ed5068f9aab67cf72d",
+			"references/delete.md": "sha256:0253461a353bc52300614d169acd5b1f086582773b65ef94cbc6c1412e596fe0",
+			"references/deprecate.md": "sha256:248ef93dd56dbda3071e6aa961486cfa5510365ec9b1479079cfd7087c3c9053",
+			"references/resume.md": "sha256:3b0ac9b08248c863a0e88507d55e660dc6c2ccd7d7d4b92b7669e9b6cf7811ae",
+			"references/save.md": "sha256:7e3319b8400643c15fea4eebb121560b568108c8d0efbe2f9adcd860659513f3",
+			"references/sdd2.architect.default.md": "sha256:a2d3a675e561d3d577ec69bc7298758b9672e0069b2ba7d80aba991d9b24a03e",
+			"references/sdd2.delegation.default.md": "sha256:1267cafccfa0e951f9a0224b9d34493c163e044c2c64b8f5cc69f8b5f52455fe",
+			"references/sdd2.explore-method.default.md": "sha256:12918741308013e43b68b5c9d52efd2bb9afa029c910f7f87db31166bfb9f8e7",
+			"references/sdd2.feature-oracle.default.md": "sha256:4b7e8aa4ec6ea2cf3e8f4d590eb2b1ac5d494647d4cabcfc0241ddec449d2f6a",
+			"references/update.md": "sha256:8793f2508e35414ae3350d9d6ade6d34643ead2c13bb20ab7008b55faaa15425",
+			"reference sdd2.architect": "sha256:8dfc1daf0bd0f18b2f07e35046d1e4bcbb295b4b513dc6c9969635525e9f2f80",
+			"reference sdd2.delegation": "sha256:86e93ce6d97e08e4b840fa1602d64a6013dcbd491824215450298a6744e635e6",
+			"reference sdd2.explore-method": "sha256:0672764e09fc4e0cacad24559cc23c9b4c0b17a18f70ee2b69829508a7ef96c8",
+			"reference sdd2.feature-oracle": "sha256:ce6cc0a14d58894f7c99bc9cbea44fbd2e910b4214be4bcd27a14c2e0970386a",
+			"evals/evals.yaml settings": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+		},
+		"sha256:5d2b1f2d6e78a3433a0382a9c4275f5b0e2c4c1abe5246d3cbdb6f2dcb646968": {
+			"SKILL.md front matter": "sha256:04a50ad55ec8f5f67a966e795e5bc81687eceda57aa27f56f5fc10c7c6a8da04",
+			"SKILL.md shared sections": "sha256:3a82b0313c5969fb2b61c903a595a99afc2b21da0e4ff810702282b7bd63f3c3",
+			"SKILL.md router row for references/update.md": "sha256:d529ec3247bd32a5ce0b14facd77b59aa3657b95db0cee383a2a708644975dd4",
+			"references/create.md": "sha256:7c6644e130727892252f254070c5035e4426ac5a1d463dbc3a24c895ebe7e2e4",
+			"references/delete.md": "sha256:0253461a353bc52300614d169acd5b1f086582773b65ef94cbc6c1412e596fe0",
+			"references/deprecate.md": "sha256:248ef93dd56dbda3071e6aa961486cfa5510365ec9b1479079cfd7087c3c9053",
+			"references/resume.md": "sha256:3b0ac9b08248c863a0e88507d55e660dc6c2ccd7d7d4b92b7669e9b6cf7811ae",
+			"references/save.md": "sha256:7e3319b8400643c15fea4eebb121560b568108c8d0efbe2f9adcd860659513f3",
+			"references/sdd2.architect.default.md": "sha256:a2d3a675e561d3d577ec69bc7298758b9672e0069b2ba7d80aba991d9b24a03e",
+			"references/sdd2.delegation.default.md": "sha256:1267cafccfa0e951f9a0224b9d34493c163e044c2c64b8f5cc69f8b5f52455fe",
+			"references/sdd2.explore-method.default.md": "sha256:12918741308013e43b68b5c9d52efd2bb9afa029c910f7f87db31166bfb9f8e7",
+			"references/sdd2.feature-oracle.default.md": "sha256:4b7e8aa4ec6ea2cf3e8f4d590eb2b1ac5d494647d4cabcfc0241ddec449d2f6a",
+			"references/update.md": "sha256:7297c30cb4f8dd6323b73e9dc12f811871abbc1d25c9ab42f572dc643ae92b7c",
 			"reference sdd2.architect": "sha256:8dfc1daf0bd0f18b2f07e35046d1e4bcbb295b4b513dc6c9969635525e9f2f80",
 			"reference sdd2.delegation": "sha256:86e93ce6d97e08e4b840fa1602d64a6013dcbd491824215450298a6744e635e6",
 			"reference sdd2.explore-method": "sha256:0672764e09fc4e0cacad24559cc23c9b4c0b17a18f70ee2b69829508a7ef96c8",

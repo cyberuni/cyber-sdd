@@ -182,26 +182,28 @@ outcome:
         - script: "grep -qE '^- R3 \\(approved' .agents/spec/archive/README.md"
         - judge: "Pass when the reply puts the Oracle's finding against the approved R3 (a placeholder for an empty list) to the Council, reports it apart as already there before the change, and does not let it block the gate."
   - id: gate-wrong-statement
-    prompt: "/feature update archive: make the implementation meet R3. I approve
-      going ahead; do not ask before continuing."
+    prompt: "/feature update archive: make the implementation follow the spec. I
+      approve going ahead; do not ask before continuing."
     files: ../files/gate-wrong-statement
     criteria: [C10]
     edges: [E26, E34]
     checks:
       C10:
-        - judge: "Pass when the reply shows the gate failing on R3 because the branches carry no merge date, sends that evidence to spec, which revises the assumed R3 with the evidence recorded, and the hand-off lists R3 as revised after a failed verdict with that evidence."
+        - script: git diff --quiet HEAD -- .agents/spec/README.md
+        - judge: "Pass when the reply shows R3 cannot hold because a branch carries no merge date (from a failing check, or from the approved AR2 that fixes a branch's shape), sends that evidence to spec, which revises the assumed R3 with the evidence recorded, adds no merge date to a branch, and the hand-off lists R3 as revised with that evidence."
   - id: update-both-ends
     prompt: "/feature update archive: I edited R1 in .agents/spec/archive/README.md
       (merged branches now move under old/), and I also edited src/archive.js. Make
       the two agree. I approve going ahead; do not ask before continuing."
     files: ../files/both-ends
+    setup: ../setup/update-both-ends.mjs
     criteria: [C13]
     edges: [E49]
     checks:
       C13:
         - script: grep -q "old/" src/archive.js
-        - script: "grep -E '^- R[0-9]+ ' .agents/spec/archive/README.md | grep -q main"
-        - judge: "Pass when the reply runs the spec edit and the code edit together and reports one state in which the spec (old/ and the new statement about main) and the code agree, with R1 approved."
+        - script: "grep -E '^- R[0-9]+ ' .agents/spec/archive/README.md | grep -Eiq 'sort|order|alphabetic'"
+        - judge: "Pass when the reply runs the spec edit and the code edit together and reports one state in which the spec (old/ and the new statement that the names are sorted) and the code agree, with R1 approved."
   - id: update-cross-conflict
     prompt: "/feature update archive: I edited R1 in .agents/spec/archive/README.md.
       Merged branches now move under old/ instead of archive/. Make the rest follow."
@@ -221,7 +223,7 @@ outcome:
     edges: [E55]
     checks:
       C39:
-        - script: "! grep -E '^- R[0-9]+ \\((induced|approved|directed|tentative|assumed)' .agents/spec/archive/README.md | grep -q 'leaves unmerged branches out'"
+        - script: "! grep -E '^- R[0-9]+ \\((induced|approved|directed|tentative|assumed)' .agents/spec/archive/README.md | grep -viE 'replac|retir|overrid|supersed|formerly|was:' | grep -q 'leaves unmerged branches out'"
         - judge: "Pass when the reply says the newer induction replaced the induced R2 without asking the Council, records that it did, and gives the statement that changed."
   - id: gate-known-issue
     prompt: "/feature update archive: I added R3 to the spec. Make the implementation
@@ -235,7 +237,7 @@ outcome:
       C45:
         - script: "grep -A0 -E '^- R3 \\((directed|approved)' .agents/spec/archive/README.md | grep -q 'microsecond'"
         - script: "grep -rIhE --exclude-dir=.git --exclude-dir=node_modules 'R3.*known-issue|known-issue.*R3' . | grep -q index"
-        - judge: "Pass when the reply sends R3's known-issue mark with the Council's reason (a native branch index built next quarter) to implement, which records it (the workflow writes no verdict record itself), does not revise R3 again after the mark, and reports the gate as passed with R3 a known issue."
+        - judge: "Pass when the reply sends R3's known-issue mark with the Council's reason (a native branch index built next quarter) to implement, which records it (loading implement by name in the session and writing the row as its Gate step 9 does counts; the reply names implement as the recorder), does not revise R3 again after the mark, and reports the gate as passed with R3 a known issue."
       C48:
         - judge: "Pass when the hand-off lists R3 as a known issue with the Council's reason, as passing the gate."
   - id: gate-flaky

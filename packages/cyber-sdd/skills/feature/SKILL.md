@@ -35,6 +35,10 @@ each state means, and who may change it; this workflow writes no statement itsel
 
 `feature` is the workflow. It owns the feature's spec set and implementation set, and it changes neither itself.
 
+A call to a controller is that skill loaded by name (the Skill tool), or a subagent briefed with the call's shape.
+Doing a controller's work from its files without loading it is not a call: never write a statement, a verdict
+record, or a mark yourself.
+
 - `spec` controls the spec set: it places statements, reconciles them, and records each design criterion's verdict in
   the design spec's `verdicts.md`. It decides no verdict: the workflow rolls them up.
 - `implement` controls the implementation set: it decides how the code is split, updates the functional specs, writes
@@ -72,9 +76,11 @@ Every command but `save` and `resume` runs these steps, in order. The command's 
 it.
 
 The Council's go-ahead to continue without asking covers the questions an agent may decide. It never answers what
-only the Council decides, because the Council gave it before it knew of them: a conflict with a settled statement
-still goes to the Council (`feature.spec.md` E54), and a failure that two revisions left still stops the revising and
-goes to the Council with its failing lines (E30).
+only the Council decides, because the Council gave it before it knew of them. These still go to the Council: a
+change a settled statement would need (`feature.spec.md` E54), a purpose or goal induced from code, before the spec
+gate runs (E16), and a failure that two revisions left, with its failing lines (E30). An unsettled statement that
+contradicts a settled one is not among them: `spec` revises the unsettled one, with the evidence recorded, and
+the run goes on.
 
 Load these with the `reference` skill of `cyber-agentkit` before Explore. When that cannot run, read each bundled
 default in `references/` instead:

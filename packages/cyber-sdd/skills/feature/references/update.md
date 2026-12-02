@@ -18,13 +18,14 @@ statements or its code beforehand, and name nothing else.
    in its words, and those changed in the spec file since its last commit. An edit the Council made to code,
    including a test, is a code edit: what it induces is placed as induced, and a conflict with a settled statement
    goes to the Council (`feature.spec.md` E54), even though the Council made the edit. When both ends changed, run
-   both ends in the loop. When the code induces no statement the spec lacks or contradicts and no statement was
+   both ends in the loop, and send `spec` every statement the code induces that the spec lacks, not only those that
+   conflict (`feature.spec.md` E56). When the code induces no statement the spec lacks or contradicts and no statement was
    edited, the change is conservative: tell the Council, send `spec` nothing, change no spec, run only `implement`'s
    gate, report its verdicts, and stop (E10, E46).
 5. **Check the edit against what exists.** Send the edit to `spec`'s Ask, and send no Write until the Council has
    answered every question below. Ask the Council and stop, writing no file, when any of these holds:
    - The edit conflicts with another settled statement of the same feature: name both and ask which holds. Check
-     other features only after the Council answers. One exception: when the Council says the feature passes every
+     other features only after the Council answers, and raise no question about them until then. One exception: when the Council says the feature passes every
      criterion and still misses its need, its words are edits to the statements they change, not a conflict; repair
      the spec first, as [create](create.md) step 3 of its loop says (`feature.spec.md` E39, E40). A criterion you
      expect the code cannot meet is no conflict either: write its check and let the gate decide, since only the test

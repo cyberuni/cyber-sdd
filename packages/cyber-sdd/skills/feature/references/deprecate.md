@@ -23,7 +23,10 @@ Arguments: `<feature> [replaced by <feature>]`.
 2. **Reconcile** runs on `spec` only. The change is conservative (K11), so the roll-up is re-computed by
    `scripts/rules.mjs` from the existing verdicts, and nothing is routed down.
 3. **Run `implement`.** Run the feature's functional criteria and compare each verdict with the one before. A verdict
-   that changed is a failure: follow [create](create.md#when-a-gate-fails).
+   that changed is a failure: follow [create](create.md#when-a-gate-fails). A deprecation changes no criterion and
+   keeps the feature's code and tests, so never edit a test or the code to bring the verdict back: report the
+   criterion, its verdict before and after, and the failing lines to the Council, and do not report the deprecation
+   as passing (C16).
 4. **Carry the verdicts up, review across features, and hand off** run as `SKILL.md` says, the roll-up by
    `scripts/rules.mjs` and its result sent to `spec` as a Write. The hand-off names the
    feature, its replacement, and the features that depend on it.

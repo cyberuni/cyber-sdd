@@ -34,7 +34,8 @@ Step 4 of the loop runs the gate. On a failure:
 
 1. When the Council marks a failing criterion `known-issue`, with its reason, to keep the change focused, send the
    criterion, the mark, and the reason to the controller that owns the verdict record: `implement` for a functional
-   row, `spec` for a design row. Write no verdict record yourself. The criterion then passes the gate: revise it no
+   row, `spec` for a design row. Write no verdict record yourself: load that controller by name (or brief a subagent
+   with its call) and let it write the row, and say in the reply which controller recorded the mark. The criterion then passes the gate: revise it no
    more in this change, and list it in the hand-off with the reason. Only the Council marks one: never mark a
    criterion `known-issue` yourself, and handle every failure it has not marked by the steps below.
 2. Read the evidence. When it shows an unsettled statement was wrong, not the code, send the failure to `spec`'s Write

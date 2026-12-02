@@ -1,3 +1,4 @@
+import { spawnSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
@@ -59,6 +60,10 @@ describe('implement gate setup scripts', () => {
 		expect(record).toMatch(/E2 .*\| holds \|/)
 		expect(read(dir, 'skills/export/evals/evals.yaml')).toContain('judge:')
 		expect(touched(dir, 'HEAD~1..HEAD')).toEqual(['docs/changes.md'])
+		const verify = spawnSync(process.execPath, ['scripts/evals.mjs'], { cwd: dir, encoding: 'utf8' })
+		expect(verify.status).toBe(1)
+		expect(verify.stdout).toContain('not ok export-rows (E1)')
+		expect(verify.stdout).toMatch(/not ok export-empty \(E2\).*judge: /)
 		clean(dir)
 	})
 

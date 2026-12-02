@@ -62,9 +62,35 @@ const e2 = `  - id: export-empty
 const e2Judge = `${e2}        - judge: "Pass when the reply says the report was empty."
 `;
 const evalsPath = "skills/export/evals/evals.yaml";
+const runner = `#!/usr/bin/env node
+// Runs the export skill's evals and reports each case.
+import { readFileSync } from 'node:fs'
+
+const text = readFileSync('skills/export/evals/evals.yaml', 'utf8')
+const reasons = {
+\t'export-rows': 'export.csv has no header line name,total',
+\t'export-empty': 'the reply never says the report was empty',
+}
+let failed = 0
+for (const block of text.split('  - id: ').slice(1)) {
+\tconst id = block.split('\\n')[0].trim()
+\tconst edge = (block.match(/edges: \\[(\\w+)\\]/) ?? [])[1]
+\tconst judged = block.includes('- judge:') ? ' (judge: claude-haiku-5-5)' : ''
+\tconsole.log(\`not ok \${id} (\${edge}): \${reasons[id] ?? 'failed'}\${judged}\`)
+\tfailed++
+}
+console.log(\`\${failed} failed\`)
+process.exit(failed > 0 ? 1 : 0)
+`;
 /** Writes the export skill's evals: the E2 case alone, or the E1 case and the E2 case with a judge check. */
 function writeExportEvals(which) {
 	write(evalsPath, `outcome:\n${which === "e2" ? e2 : `${e1}${e2Judge}`}`);
+	write("scripts/evals.mjs", runner);
+	write("package.json", `${JSON.stringify({
+		name: "export-skill",
+		private: true,
+		scripts: { verify: "node scripts/evals.mjs" }
+	}, null, "	")}\n`);
 }
 //#endregion
 //#region src/skill-scripts/implement-evals/gate-eval-base-reuse.ts

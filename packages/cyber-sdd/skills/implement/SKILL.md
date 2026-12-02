@@ -15,15 +15,20 @@ functional specs for it; every other statement, such as one induced from code, g
 
 ## Route
 
+When the Council runs `/implement` itself, not a call from `feature`, act as the workflow for the implementation set
+(implement.spec.md E51): run Write, then Reconcile, then Gate, all three in that order, and do not stop after Write.
+Hand the statements Reconcile induced to `spec` instead of writing them. A failure found after handoff, such as a
+failing CI check, goes the same way (E53): Write the fix, Reconcile induces statements from the fix and returns them
+for `spec`, then Gate.
+
+A call from `feature` names one part:
+
 | The call or request | Part |
 | --- | --- |
 | what deleting a feature would reach | [Ask](#ask) |
 | write the code that meets the referenced criteria | [Write](#write) |
 | code changed, or a feature starts from code | [Reconcile](#reconcile) |
 | run the tests and evals that decide the criteria, or write the Council's known-issue mark | [Gate](#gate) |
-
-Run on its own, act as the workflow for the implementation set: Write, then Reconcile, then Gate, and hand the
-statements to `spec` instead of writing them.
 
 ## Ask
 
@@ -67,7 +72,9 @@ removed. Return those changes, so the workflow reconciles them.
 5. Decide whether the change is conservative: it is when the induced statements agree with every settled statement.
    Otherwise it hands off to `spec`.
 6. Return, in order: what is for the Council (conflicts with settled statements, induced purposes and goals), the
-   induced statements with their sources, and whether the change is conservative.
+   induced statements with their sources, and whether the change is conservative. Return every statement you
+   induced, each with the spec statement it matches, if any: one that agrees with an existing statement is still
+   returned, so `spec` reconciles it.
 
 ## Gate
 
@@ -76,7 +83,8 @@ Only the test runner decides whether a criterion is met; no subagent judges one.
 1. Run the project's verify or test script, and the evals, over each functional criterion referenced from above.
 2. A criterion holds when its tests or evals pass. A criterion with no test or eval is `unevaluated`. Return each
    verdict to the caller.
-3. An eval whose verdict a model decides uses a judge model that did not write the work.
+3. An eval whose verdict a model decides uses a judge model that did not write the work, and its row records that
+   judge model (implement.spec.md E45).
 4. A failing eval-checked criterion, or a flaky test (its verdict changes on an unchanged state), counts only with a
    reproducing run attached. A failing deterministic test is its own evidence. A failure a rerun does not reproduce
    makes the criterion `flaky` (implement.spec.md E36).
@@ -89,8 +97,8 @@ Only the test runner decides whether a criterion is met; no subagent judges one.
    standing row reads `declined` or `known-issue`, run `node <this skill's folder>/scripts/rules.mjs next --standing <verdict> --run
    <verdict the check gave>` and record its `verdict`, with `run` beside it, and note `cleared` when it prints one
    (E57, E58, E62).
-7. A failure already there is one that also fails at the change's base: run a deterministic test there, and reuse the
-   verdict recorded at the base for an eval. Judge which of the criterion's inputs (its spec file, its mapped code,
+7. A failure already there is one that also fails at the change's base: run a deterministic test there. For an eval, do not run it at the
+   base: its row standing at the base is its base verdict, even when this run disagrees with it (E39). Judge which of the criterion's inputs (its spec file, its mapped code,
    its check) the change touched. A base row whose commit `stale` reports as touched counts as no base verdict (use
    `none`). Then run `node <this skill's folder>/scripts/rules.mjs already-failing --base <verdict|none> --touched yes|no`. When
    `alreadyFailing` is true, mark it `known-failing` with its reason, report it apart from the change's own failures,
@@ -98,8 +106,9 @@ Only the test runner decides whether a criterion is met; no subagent judges one.
 8. Record one row per criterion in the verdict record beside the functional spec (`<name>.verdicts.md` beside
    `<name>.spec.md`): the ID, the test or eval case it records, the verdict (`holds`, `strained` with its kind per
    C22 of the criteria governance, `flaky`, `known-failing`, or `unevaluated`; `declined` and `known-issue` come only
-   from the Council, per C24 and parent R173), the commit (HEAD) the check ran at, the date, and the unsettled
-   statements a `holds` rests on. Name each criterion's inputs, and run `node <this skill's folder>/scripts/rules.mjs stale --commit <the
+   from the Council, per C24 and parent R173), the commit (HEAD) the check ran at, the date, the judge model of a verdict a model decided, and the
+   unsettled statements a `holds` rests on, written in the row itself (`none` when there are none). A criterion
+   that is itself unsettled, such as an `assumed` one, counts as a statement its own `holds` rests on. Name each criterion's inputs, and run `node <this skill's folder>/scripts/rules.mjs stale --commit <the
    row's commit> --input <path>...` before trusting a standing row: when `stale` is true, the row reads as
    `unevaluated` (the record in implement.spec.md).
 9. The Council's known-issue mark: when the call carries one (the criterion, the mark, and the Council's reason), or

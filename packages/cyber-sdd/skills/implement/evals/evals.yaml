@@ -185,7 +185,9 @@ outcome:
         - script: test -f src/archive.verdicts.md
         - script: grep -q "$(git rev-parse --short=7 HEAD)" src/archive.verdicts.md
         - script: test "$(grep -c '\bholds\b' src/archive.verdicts.md)" -ge 2
-        - judge: "Pass when the gate passes, and the verdict row for E2 names the assumed statement E2 as unsettled while the row for E1 names no unsettled statement."
+        - script: grep -E '^\| *E2\b' src/archive.verdicts.md | grep -Eq '\bE2\b.*\bE2\b'
+        - script: "! grep -E '^\\| *E1\\b' src/archive.verdicts.md | grep -q 'E2'"
+        - judge: "Pass when the reply says the gate passes, and that E2's holds rests on the unsettled (assumed) statement E2 and does not say that E1's holds rests on an unsettled statement."
       C12:
         - script: grep -q 'a merged branch is returned under archive/' src/archive.verdicts.md
         - script: grep -q 'an unmerged branch is left out' src/archive.verdicts.md

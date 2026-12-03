@@ -3,7 +3,7 @@ title: ACED Overview
 description: Agent Config Evaluation & Development — spec-driven evaluation for skills, AGENTS.md sections, subagent definitions, and commands.
 ---
 
-**ACED** (Agent Config Evaluation & Development) is a plugin that applies spec-driven evaluation to [agent configuration](https://cyberuni.github.io/cyberplace/agent-configuration/overview/) — the skills, `AGENTS.md` sections, subagent definitions, and commands that shape how AI agents behave.
+**ACED** (Agent Config Evaluation & Development) is a plugin that applies spec-driven evaluation to [agent configuration](https://cyber-uni.github.io/cyber-agentkit/agent-configuration/overview/) — the skills, `AGENTS.md` sections, subagent definitions, and commands that shape how AI agents behave.
 
 ## The problem
 
@@ -105,6 +105,6 @@ npx skills add cyberuni/cyberplace --plugin aced
 
 ## Related
 
-- [Agent Configuration](https://cyberuni.github.io/cyberplace/agent-configuration/overview/) — what agent configuration is and why it needs evaluation
+- [Agent Configuration](https://cyber-uni.github.io/cyber-agentkit/agent-configuration/overview/) — what agent configuration is and why it needs evaluation
 - [SDD Plugin](/cyber-sdd/sdd/overview/) — spec-driven development; ACED is SDD applied to the agent configuration layer
 - [Skill Design reference](https://github.com/cyberuni/cyber-sdd/blob/main/plugins/aced/references/skill-design.md) — authoring rules for `SKILL.md` files

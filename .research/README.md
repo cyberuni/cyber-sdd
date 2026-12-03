@@ -25,5 +25,6 @@
 | [skill-kind-axes](skill-kind-axes/conclusion.md) | What is the difference between a partial skill and a private skill, and which axes of "kind" do the repo's skills actually use? |
 | [strain-kind-discriminator](strain-kind-discriminator/topic.md) | What decides whether a strain is incompleteness, obligation, or nonconformance? |
 | [use-case-elicitation](use-case-elicitation/conclusion.md) | What does "use case" mean in requirements elicitation, does SDD's Use Cases section match it, and which techniques yield gradable artifacts? |
+| [use-case-realization](use-case-realization/conclusion.md) | What is RUP's use-case realization, why did RUP need it, and does SDD v2's `realization.md` fit the name? |
 | [validate-over-freeze](validate-over-freeze/conclusion.md) | Can criteria, judged at validation, replace a frozen executable suite, or do criteria need to be frozen at all? |
 | [work-decomposition-cr-parallelism](work-decomposition-cr-parallelism/conclusion.md) | How do agent task systems decompose work and track dependencies, and what can the wider field teach SDD's CR system and parallelizability analyzer? |

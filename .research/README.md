@@ -9,6 +9,7 @@
 | [cfg-derivation-direction](cfg-derivation-direction/conclusion.md) | Does the direction a control-flow graph is derived in, from the contract or from the existing map, change what it can find? |
 | [change-review-set](change-review-set/conclusion.md) | Which document set does a change belong to, which candidate sets are mechanically derivable, and how must an incomplete answer degrade? |
 | [design-spec-criteria](design-spec-criteria/conclusion.md) | What should a design spec contain, and which high-level criteria judge whether it is good? |
+| [deterministic-extraction](deterministic-extraction/conclusion.md) | Which rules behind SDD v2's outcome evals can move into deterministic code, which prose ambiguities block it, and who decides? |
 | [documentation-craft](documentation-craft/conclusion.md) | Which parts of documentation quality above the single page can be encoded as automated gate criteria, and which must stay authoring guidance? |
 | [gherkin-ui-testing](gherkin-ui-testing/conclusion.md) | Is Gherkin a good fit for UI and end-to-end browser testing, and what extensions or alternatives would serve better? |
 | [impl-judge-independence](impl-judge-independence/conclusion.md) | How independent of the producer's own verification must an impl-judge's check of the frozen contract be? |

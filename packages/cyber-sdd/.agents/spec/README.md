@@ -62,8 +62,8 @@ Moved from [feature](feature/README.md) unchanged, with their states and IDs, be
   "probably", or "I think", and cites those words. It is unsettled: an agent overrides it only with evidence, such as
   what building showed, research, or a conflict with a settled statement, and records the evidence. Each tentative
   statement is listed for the Council to confirm or change when it judges the result.
-- K11 (approved; revised by the Council, Q153 O166, 2026-12-03) Conservative change: a change that alters the verdict
-  of no settled statement. An edit to the implementation is conservative when a fresh induction agrees with every
+- K11 (approved; revised by the Council, Q153 O166, 2026-12-03) Conservative change: a change that leaves every
+  settled statement as it is. An edit to the implementation is conservative when a fresh induction agrees with every
   settled statement. An edit to the spec is conservative when every settled criterion keeps its ID, so that it is the
   same statement (R61). Adding or rewording an unsettled criterion does not count against it. This is the one
   definition of "conservative" for every skill; a verdict plays no part in it.

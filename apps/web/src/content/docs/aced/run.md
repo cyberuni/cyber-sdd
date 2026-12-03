@@ -3,7 +3,7 @@ title: run
 description: Score an ACED golden set against the current agent configuration and report results.
 ---
 
-Part of the [ACED plugin](/aced/overview/) — see that page for install instructions.
+Part of the [ACED plugin](/cyber-sdd/aced/overview/) — see that page for install instructions.
 
 **Trigger:** run after editing a skill, `AGENTS.md` section, subagent, or command, to score its current behavior against its golden set
 
@@ -20,4 +20,4 @@ Runs the frozen `.feature` suite for a target agent configuration and reports pa
 
 ## Next step
 
-If cases fail, run [`enhance`](/aced/enhance/) to diagnose the pattern. If pass rate is 100%, run [`add-scenario`](/aced/add-scenario/) to expand edge-case coverage.
+If cases fail, run [`enhance`](/cyber-sdd/aced/enhance/) to diagnose the pattern. If pass rate is 100%, run [`add-scenario`](/cyber-sdd/aced/add-scenario/) to expand edge-case coverage.

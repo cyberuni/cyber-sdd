@@ -1,5 +1,6 @@
 import starlight from '@astrojs/starlight'
 import { defineConfig } from 'astro/config'
+import starlightLinksValidator from 'starlight-links-validator'
 
 export default defineConfig({
 	site: 'https://cyberuni.github.io',
@@ -7,6 +8,7 @@ export default defineConfig({
 	integrations: [
 		starlight({
 			title: 'cyber-sdd',
+			plugins: [starlightLinksValidator()],
 			social: [
 				{
 					icon: 'github',

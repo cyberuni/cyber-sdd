@@ -7,7 +7,7 @@ Quill puts a gate in front of documentation: a checkpoint a document has to clea
 
 Quill's answer is a split by **what decides the verdict**. One instrument compares two structured artifacts and returns a boolean. The other simulates a reader and returns a graded finding. This page argues that split, draws each side's scope, and says which of your own concerns Quill can decide — and which it deliberately cannot.
 
-This page assumes only that you know Quill is SDD's documentation plugin and that documents are its subject ([Quill overview](/quill/overview/)). It assumes nothing else about SDD, so the vocabulary it leans on is glossed where it first appears: a **frozen `.feature`** is a document's behavior contract — a list of scenarios, fixed at the point of agreement so it can serve as an anchor nothing downstream may edit; the **spec gate** is where that contract is agreed and frozen; the **impl gate** is where the written document is graded against it.
+This page assumes only that you know Quill is SDD's documentation plugin and that documents are its subject ([Quill overview](/cyber-sdd/quill/overview/)). It assumes nothing else about SDD, so the vocabulary it leans on is glossed where it first appears: a **frozen `.feature`** is a document's behavior contract — a list of scenarios, fixed at the point of agreement so it can serve as an anchor nothing downstream may edit; the **spec gate** is where that contract is agreed and frozen; the **impl gate** is where the written document is graded against it.
 
 ## Is your subject even in the lens?
 
@@ -56,7 +56,7 @@ Calibration means running the entry against real documents from the repository �
 
 The asymmetry there is deliberate. A **miss** ships a weak paragraph, which is a cost the next revision can pay. A **false positive** teaches the producer that the judge cries wolf, and a producer who has learned that routes around the judge — after which it catches nothing at all. The cheaper failure is the one that lets a bad paragraph through.
 
-Whether any particular entry is advisory or blocking today, how a calibration run is performed and scored, and what a calibrated entry blocks on are recorded on **[Builder bar — impl gate](/quill/quill-builder-impl/)**, which carries the per-entry standing beside each entry. This page does not report any entry's standing, because a standing copied into a second place is a standing that goes stale.
+Whether any particular entry is advisory or blocking today, how a calibration run is performed and scored, and what a calibrated entry blocks on are recorded on **[Builder bar — impl gate](/cyber-sdd/quill/quill-builder-impl/)**, which carries the per-entry standing beside each entry. This page does not report any entry's standing, because a standing copied into a second place is a standing that goes stale.
 
 ## What a clean run does not certify
 
@@ -91,7 +91,7 @@ The obvious repair — write one scenario per pair — fails twice over.
 
 It does not **scale**: pairs grow with the square of the passages, and a suite of them is unmaintainable before the document is long.
 
-Worse, it would freeze the document's structure. A scenario naming two specific passages and asserting how they relate pins where those passages are, which means the suite can no longer be satisfied by a differently-arranged document that lands exactly the same claims. A documentation spec must never freeze that, and what a spec may and may not freeze is set out on **[Builder bar — spec gate](/quill/quill-builder-spec/)**.
+Worse, it would freeze the document's structure. A scenario naming two specific passages and asserting how they relate pins where those passages are, which means the suite can no longer be satisfied by a differently-arranged document that lands exactly the same claims. A documentation spec must never freeze that, and what a spec may and may not freeze is set out on **[Builder bar — spec gate](/cyber-sdd/quill/quill-builder-spec/)**.
 
 So these criteria are graded **once per document** instead, at the impl gate.
 
@@ -102,7 +102,7 @@ Being document-scoped does not make a criterion judged. The same criterion appli
 - A concern whose **two sides are both structured and enumerable** is settled by **comparison**. The document names a set; a later passage routes a case across that set; an option present in the first and absent from the second is a difference between two lists. **A route omitting an option the document itself enumerated** is that case — it is set difference, and no reading is required to see it.
 - A concern whose decision requires **reading as a reader** is **judged**. A term introduced for one kind of subject and later predicated of a different kind is such a case: it reads as comparable, since both uses of the word are right there and you could imagine diffing them, but deciding that the second subject cannot take the term means understanding what the term was coined for. So does deciding that two claims cannot both hold, or that a passage presupposes something the reader's path never established.
 
-The exact wording of the comparison rule and its citation form live on **[Builder bar — impl gate](/quill/quill-builder-impl/)**.
+The exact wording of the comparison rule and its citation form live on **[Builder bar — impl gate](/cyber-sdd/quill/quill-builder-impl/)**.
 
 ### Why the judged ones were once called inspection
 
@@ -146,7 +146,7 @@ The judged pass reads **before** it scores. Pass one simulates a reader going th
 
 The order is the whole design. A judge shown the catalog before reading finds what it was told to find: it goes looking for the shapes it was handed and it returns those shapes, and its finding is then an opinion about prose dressed as a reading. Reading first means the finding is anchored to something that actually happened to a reader.
 
-What the blind pass receives, and how the scoring runs against it, is specified on **[Builder bar — impl gate](/quill/quill-builder-impl/)**.
+What the blind pass receives, and how the scoring runs against it, is specified on **[Builder bar — impl gate](/cyber-sdd/quill/quill-builder-impl/)**.
 
 ### A finding can be defended as deliberate
 
@@ -154,7 +154,7 @@ The producer may mark a finding as **intentional**, with a rationale, and the ju
 
 That concession is required rather than generous. Any expectation about prose may be violated to good effect — that is what makes them expectations rather than rules — and a catalog with no defense path is a style guide with a gate attached. A rationale is weighed, not obeyed: it has to say what the violation buys the reader, not merely that it was on purpose.
 
-How a deliberate violation is declared — where it is recorded and what it must name — is specified on **[Builder bar — impl gate](/quill/quill-builder-impl/)**.
+How a deliberate violation is declared — where it is recorded and what it must name — is specified on **[Builder bar — impl gate](/cyber-sdd/quill/quill-builder-impl/)**.
 
 ### Evidence, at both instruments
 
@@ -172,13 +172,13 @@ This page argues **why** each mechanism exists and states **that** it exists. Wh
 
 | Not on this page | Where it is |
 |---|---|
-| what the document-scoped enumeration rule compares, and its citation form | [Builder bar — impl gate](/quill/quill-builder-impl/) |
-| the defect catalog's entries, their near-misses, and the citation each group owes | [Builder bar — impl gate](/quill/quill-builder-impl/) |
-| what a judged pass receives and does, and how a deliberate violation is declared | [Builder bar — impl gate](/quill/quill-builder-impl/) |
-| how a calibration run is performed and scored, each entry's current standing, and what a calibrated entry blocks on | [Builder bar — impl gate](/quill/quill-builder-impl/) |
-| what a documentation spec must contain, and what it must never freeze | [Builder bar — spec gate](/quill/quill-builder-spec/) |
-| which agent fills each production-chain role, and who writes versus who runs | [Production chain](/quill/production-chain/) |
-| Quill's install command and its artifact types | [Quill overview](/quill/overview/) |
-| registering Quill in a project, and the registry entry's shape | [Registering Quill](/quill/init-quill/) |
+| what the document-scoped enumeration rule compares, and its citation form | [Builder bar — impl gate](/cyber-sdd/quill/quill-builder-impl/) |
+| the defect catalog's entries, their near-misses, and the citation each group owes | [Builder bar — impl gate](/cyber-sdd/quill/quill-builder-impl/) |
+| what a judged pass receives and does, and how a deliberate violation is declared | [Builder bar — impl gate](/cyber-sdd/quill/quill-builder-impl/) |
+| how a calibration run is performed and scored, each entry's current standing, and what a calibrated entry blocks on | [Builder bar — impl gate](/cyber-sdd/quill/quill-builder-impl/) |
+| what a documentation spec must contain, and what it must never freeze | [Builder bar — spec gate](/cyber-sdd/quill/quill-builder-spec/) |
+| which agent fills each production-chain role, and who writes versus who runs | [Production chain](/cyber-sdd/quill/production-chain/) |
+| Quill's install command and its artifact types | [Quill overview](/cyber-sdd/quill/overview/) |
+| registering Quill in a project, and the registry entry's shape | [Registering Quill](/cyber-sdd/quill/init-quill/) |
 
 How a document is *written well* is nowhere in this section, and that is deliberate. The judged tier samples for named defects; it does not teach writing.

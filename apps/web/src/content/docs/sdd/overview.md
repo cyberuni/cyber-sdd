@@ -3,7 +3,7 @@ title: SDD Workflow Overview
 description: The players in the Spec-Driven Development workflow — the gateway, the in-session conductor, the headless automaton, the five plugin delegate roles, and the loops — and how they relate.
 ---
 
-This is the **machinery** of Spec-Driven Development: who does what, and how control moves between them. For *why* SDD exists and what a spec is, see [Spec-Driven Development](/sdd/spec-driven-development/); for the actor theory (Oracle, Architect, Builder, Strategist), see [The Four Actors](/motive-model/four-actors/). This page maps the moving parts; [Control Flow](/sdd/control-flow/) traces a run end to end.
+This is the **machinery** of Spec-Driven Development: who does what, and how control moves between them. For *why* SDD exists and what a spec is, see [Spec-Driven Development](/cyber-sdd/sdd/spec-driven-development/); for the actor theory (Oracle, Architect, Builder, Strategist), see [The Four Actors](https://cyber-uni.github.io/civitas/motive-model/four-actors/). This page maps the moving parts; [Control Flow](/cyber-sdd/sdd/control-flow/) traces a run end to end.
 
 ## There is no separate Operator subagent
 
@@ -85,6 +85,6 @@ Formation and Doctrine are **read-only, non-blocking, and evidence-gated**: Form
 
 ### The fleet metaphor
 
-These loop names also carry a running fleet metaphor used in the prompts — Mission is "take one territory," Campaign is "which territories to take," Formation is "keep the order of battle coherent," Doctrine is "codify lessons from combat." The full translation table is in [The Fleet Metaphor](/sdd/metaphor/).
+These loop names also carry a running fleet metaphor used in the prompts — Mission is "take one territory," Campaign is "which territories to take," Formation is "keep the order of battle coherent," Doctrine is "codify lessons from combat." The full translation table is in [The Fleet Metaphor](/cyber-sdd/sdd/metaphor/).
 
-See [Control Flow](/sdd/control-flow/) for how the conductor runs the mission loop — intake, explore, the spec gate, deliver, the impl gate, and handoff — and the autonomy leash that governs how much it self-asserts.
+See [Control Flow](/cyber-sdd/sdd/control-flow/) for how the conductor runs the mission loop — intake, explore, the spec gate, deliver, the impl gate, and handoff — and the autonomy leash that governs how much it self-asserts.

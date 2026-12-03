@@ -3,7 +3,7 @@ title: ACED Overview
 description: Agent Config Evaluation & Development — spec-driven evaluation for skills, AGENTS.md sections, subagent definitions, and commands.
 ---
 
-**ACED** (Agent Config Evaluation & Development) is a plugin that applies spec-driven evaluation to [agent configuration](/agent-configuration/overview/) — the skills, `AGENTS.md` sections, subagent definitions, and commands that shape how AI agents behave.
+**ACED** (Agent Config Evaluation & Development) is a plugin that applies spec-driven evaluation to [agent configuration](https://cyber-uni.github.io/cyber-agentkit/agent-configuration/overview/) — the skills, `AGENTS.md` sections, subagent definitions, and commands that shape how AI agents behave.
 
 ## The problem
 
@@ -17,13 +17,13 @@ Code has a type-checker, a linter, and a test suite. Agent configuration has non
 
 ## How it works
 
-ACED applies [spec-driven development](/sdd/overview/) to the agent configuration layer:
+ACED applies [spec-driven development](/cyber-sdd/sdd/overview/) to the agent configuration layer:
 
-1. Register ACED with [`init-aced`](/aced/init-aced/), then author or improve the artifact itself with [`define-skill`](/aced/define-skill/), [`define-agent`](/aced/define-agent/), or, for a reference-only rule set, the `reference` skill of `cyber-agentkit`.
+1. Register ACED with [`init-aced`](/cyber-sdd/aced/init-aced/), then author or improve the artifact itself with [`define-skill`](/cyber-sdd/aced/define-skill/), [`define-agent`](/cyber-sdd/aced/define-agent/), or, for a reference-only rule set, the `reference` skill of `cyber-agentkit`.
 2. Build a **golden set** — the scenarios in the artifact's frozen `.feature` — via `sdd:start-mission`. The SDD conductor resolves ACED's spec-producer (`aced-scenario-writer`) to author the `.feature` (boolean scenarios, inline `@rubric` scenarios, and a `@trigger` `Scenario Outline`) and the impl-producer to author the node's `eval.md` run policy.
-3. **Score** the current artifact against each scenario using an LLM judge — a `@rubric` scenario scores per named dimension against that dimension's own `max`, passing when the total meets the threshold — via [`run`](/aced/run/).
-4. **Compare** scores before and after an edit with [`compare`](/aced/compare/) — block commits on regression.
-5. **Improve** the artifact by diagnosing failing cases and applying targeted edits with [`enhance`](/aced/enhance/).
+3. **Score** the current artifact against each scenario using an LLM judge — a `@rubric` scenario scores per named dimension against that dimension's own `max`, passing when the total meets the threshold — via [`run`](/cyber-sdd/aced/run/).
+4. **Compare** scores before and after an edit with [`compare`](/cyber-sdd/aced/compare/) — block commits on regression.
+5. **Improve** the artifact by diagnosing failing cases and applying targeted edits with [`enhance`](/cyber-sdd/aced/enhance/).
 
 ### Evaluation layers
 
@@ -42,14 +42,14 @@ Each eval suite opts in to the layers relevant to its artifact type. A simple `A
 
 | Skill | What it does |
 |---|---|
-| [`init-aced`](/aced/init-aced/) | Register ACED as the SDD plugin for agent-configuration domains |
-| [`define-skill`](/aced/define-skill/) | Create or improve a workflow skill (`SKILL.md`) |
-| [`define-agent`](/aced/define-agent/) | Create or improve an agent definition (subagent, persona, or dual-mode) |
-| [`run`](/aced/run/) | Score the golden set against the current artifact |
-| [`add-scenario`](/aced/add-scenario/) | Add a test case from a real failure or edge case |
-| [`compare`](/aced/compare/) | Diff scores before/after an edit — regression gate |
-| [`enhance`](/aced/enhance/) | Diagnose failing cases; propose and apply targeted edits |
-| [`report`](/aced/report/) | Project-wide health dashboard across all eval suites |
+| [`init-aced`](/cyber-sdd/aced/init-aced/) | Register ACED as the SDD plugin for agent-configuration domains |
+| [`define-skill`](/cyber-sdd/aced/define-skill/) | Create or improve a workflow skill (`SKILL.md`) |
+| [`define-agent`](/cyber-sdd/aced/define-agent/) | Create or improve an agent definition (subagent, persona, or dual-mode) |
+| [`run`](/cyber-sdd/aced/run/) | Score the golden set against the current artifact |
+| [`add-scenario`](/cyber-sdd/aced/add-scenario/) | Add a test case from a real failure or edge case |
+| [`compare`](/cyber-sdd/aced/compare/) | Diff scores before/after an edit — regression gate |
+| [`enhance`](/cyber-sdd/aced/enhance/) | Diagnose failing cases; propose and apply targeted edits |
+| [`report`](/cyber-sdd/aced/report/) | Project-wide health dashboard across all eval suites |
 
 ## Typical workflow
 
@@ -105,6 +105,6 @@ npx skills add cyberuni/cyberplace --plugin aced
 
 ## Related
 
-- [Agent Configuration](/agent-configuration/overview/) — what agent configuration is and why it needs evaluation
-- [SDD Plugin](/sdd/overview/) — spec-driven development; ACED is SDD applied to the agent configuration layer
+- [Agent Configuration](https://cyber-uni.github.io/cyber-agentkit/agent-configuration/overview/) — what agent configuration is and why it needs evaluation
+- [SDD Plugin](/cyber-sdd/sdd/overview/) — spec-driven development; ACED is SDD applied to the agent configuration layer
 - [Skill Design reference](https://github.com/cyberuni/cyber-sdd/blob/main/plugins/aced/references/skill-design.md) — authoring rules for `SKILL.md` files

@@ -3,7 +3,7 @@ title: init-quill
 description: Register Quill as the SDD documentation plugin for a project — run the registration, confirm the entry landed, and read what it binds.
 ---
 
-Installing Quill does not switch it on. The [SDD](/sdd/overview/) conductor decides which plugin serves a piece of work by reading one file — the project's plugin registry at `.agents/universal-plugin.json` — and nothing else. Until Quill has an entry in that file, an installed Quill is invisible at run time: your documentation mission runs, SDD's default chain produces something, and nothing reports that Quill never appeared.
+Installing Quill does not switch it on. The [SDD](/cyber-sdd/sdd/overview/) conductor decides which plugin serves a piece of work by reading one file — the project's plugin registry at `.agents/universal-plugin.json` — and nothing else. Until Quill has an entry in that file, an installed Quill is invisible at run time: your documentation mission runs, SDD's default chain produces something, and nothing reports that Quill never appeared.
 
 `init-quill` is the skill that writes that entry. This page takes you through running it, confirming it landed in your own project, and reading what the entry binds.
 
@@ -11,8 +11,8 @@ Installing Quill does not switch it on. The [SDD](/sdd/overview/) conductor deci
 
 | You need | Where it comes from |
 |---|---|
-| Quill installed in the project | [Quill overview](/quill/overview/) — it owns the install command |
-| A project that uses SDD, at the level of knowing what a mission is | [SDD overview](/sdd/overview/) |
+| Quill installed in the project | [Quill overview](/cyber-sdd/quill/overview/) — it owns the install command |
+| A project that uses SDD, at the level of knowing what a mission is | [SDD overview](/cyber-sdd/sdd/overview/) |
 
 Beyond those two, everything the steps below need is introduced on this page.
 
@@ -65,7 +65,7 @@ A report is a claim; the file is the evidence. To check your own project:
 
 1. Open `.agents/universal-plugin.json` and find the **`sdd-plugins`** array. This is where the registration writes, and where the conductor reads.
 2. Find the entry in that array named `quill`, and check it **carries a version stamp** — the `version` field, recording the Quill version that wrote it.
-3. Check the entry's **squad** — the block inside the entry describing what Quill serves and what it binds — carries a populated **`artifact-types`** field. That field is the list of documentation types Quill claims for itself; the [Quill overview](/quill/overview/) is where that list is kept, so compare against it there rather than against a copy here.
+3. Check the entry's **squad** — the block inside the entry describing what Quill serves and what it binds — carries a populated **`artifact-types`** field. That field is the list of documentation types Quill claims for itself; the [Quill overview](/cyber-sdd/quill/overview/) is where that list is kept, so compare against it there rather than against a copy here.
 
 ### The entry, block by block
 
@@ -124,7 +124,7 @@ The block is **required on every squad**, even when every binding inside it is `
 
 Each key holds either a bound **bar** — the standard a gate grades work against — or `null`, and a **`null` binding falls back to the SDD default bar for that slot**, the same way a `null` role does.
 
-What that rule does *not* mean is that Quill leans on the SDD defaults throughout: **Quill does not leave every governance binding `null`.** Some slots carry a Quill bar. Which ones is a table this page does not keep — see [the production chain](/quill/production-chain/), which reads it off the registry.
+What that rule does *not* mean is that Quill leans on the SDD defaults throughout: **Quill does not leave every governance binding `null`.** Some slots carry a Quill bar. Which ones is a table this page does not keep — see [the production chain](/cyber-sdd/quill/production-chain/), which reads it off the registry.
 
 ### Questions this page hands off
 
@@ -132,13 +132,13 @@ This page owns the entry's **shape** and how it gets written. Each of these is d
 
 | Question | Where it is answered |
 |---|---|
-| What a bound agent actually does, and which agent or bar fills each slot | [Production chain](/quill/production-chain/) |
-| What the checks on a document verify, and how a document is judged | [The doc eval model](/quill/doc-eval-model/) |
-| What any given bar requires — each bar has its own page, reached from the table that names it | [Production chain](/quill/production-chain/) |
-| Which artifact-types Quill claims, and how to install it | [Quill overview](/quill/overview/) |
+| What a bound agent actually does, and which agent or bar fills each slot | [Production chain](/cyber-sdd/quill/production-chain/) |
+| What the checks on a document verify, and how a document is judged | [The doc eval model](/cyber-sdd/quill/doc-eval-model/) |
+| What any given bar requires — each bar has its own page, reached from the table that names it | [Production chain](/cyber-sdd/quill/production-chain/) |
+| Which artifact-types Quill claims, and how to install it | [Quill overview](/cyber-sdd/quill/overview/) |
 
 ## Next step
 
 With the entry in place, the next thing to do is **start a documentation mission**. There is no further setup: the conductor resolves the Quill roles straight from the registry entry you just wrote, on any work whose artifact-type the entry claims.
 
-Starting a mission is SDD's job rather than Quill's — [SDD overview](/sdd/overview/) is the page that owns it.
+Starting a mission is SDD's job rather than Quill's — [SDD overview](/cyber-sdd/sdd/overview/) is the page that owns it.

@@ -44,4 +44,4 @@ Cross-project references are kept honest by one shared **cross-reference resolve
 
 ## Related decisions
 
-- [ADR-0021: Dependency kinds across specs and skills](/concepts/adrs/) — the four dependency kinds, intent-not-slug, reference-rename reconciliation, and the composition-root exception.
+- [ADR-0021: Dependency kinds across specs and skills](https://github.com/cyberuni/cyber-sdd/blob/main/docs/adr/0021-spec-dependency-kinds.md) — the four dependency kinds, intent-not-slug, reference-rename reconciliation, and the composition-root exception.

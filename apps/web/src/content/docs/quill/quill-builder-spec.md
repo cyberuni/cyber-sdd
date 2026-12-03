@@ -11,7 +11,7 @@ Four things settle whether a requirement below applies to you at all: which acto
 
 ### Which actor, and which gate
 
-This is the **Builder** actor's bar, and it applies at the **spec gate** — the gate that grades a documentation node's `spec.md` and its `.feature` before the document itself exists. It is **not** the impl gate's bar. Quill ships two Builder bars, and the one that grades the finished document — the document-scoped enumeration rule and the judged defect catalog — is [the impl-gate Builder bar](/quill/quill-builder-impl/).
+This is the **Builder** actor's bar, and it applies at the **spec gate** — the gate that grades a documentation node's `spec.md` and its `.feature` before the document itself exists. It is **not** the impl gate's bar. Quill ships two Builder bars, and the one that grades the finished document — the document-scoped enumeration rule and the judged defect catalog — is [the impl-gate Builder bar](/cyber-sdd/quill/quill-builder-impl/).
 
 ### It unions onto the generic SDD builder-spec bar
 
@@ -101,7 +101,7 @@ The required-coverage list is a numbered table. Each row is a **claim the docume
 
 The test for a row is the **drop test**: *if this row were dropped and the document left unchanged, would a reader be worse off?* A row that fails that test — a reader no worse off — is **cut**.
 
-Each row must also be **checkable by static inspection**. What those checks verify is owned by [the doc-eval model](/quill/doc-eval-model/); a row no such check can settle is not yet a key point.
+Each row must also be **checkable by static inspection**. What those checks verify is owned by [the doc-eval model](/cyber-sdd/quill/doc-eval-model/); a row no such check can settle is not yet a key point.
 
 ### When the coverage list is complete
 
@@ -185,7 +185,7 @@ This bar unions onto SDD's generic `builder-spec` bar, and that half binds a doc
 - **every guard or negative edge is paired with a positive companion**;
 - **every scenario asserts an observable boolean outcome**.
 
-Those three are named here so a reader knows what binds them; their derivation is not repeated here, because it has one owner. That owner is SDD's **`builder-spec` governance**, listed among SDD's loadable contracts under [the SDD workflow overview's governance table](/sdd/overview/#the-governances). The governance is a contract the SDD plugin loads by name, not a page on this site — the overview is where it is located and what it owns is recorded, and the governance text itself is where the derivation is read.
+Those three are named here so a reader knows what binds them; their derivation is not repeated here, because it has one owner. That owner is SDD's **`builder-spec` governance**, listed among SDD's loadable contracts under [the SDD workflow overview's governance table](/cyber-sdd/sdd/overview/#the-governances). The governance is a contract the SDD plugin loads by name, not a page on this site — the overview is where it is located and what it owns is recorded, and the governance text itself is where the derivation is read.
 
 ### A load-bearing claim is asserted against the reader's paths
 
@@ -264,8 +264,8 @@ This is the rule for an element that is **absent**. An element that is present b
 
 Three lookups belong to other pages and are reached by link rather than answered here:
 
-- **the impl-gate Builder bar**, its document-scoped enumeration rule, and the judged defect catalog — [the impl-gate Builder bar](/quill/quill-builder-impl/);
-- **what the static checks verify**, and how the judged instrument works — [the doc-eval model](/quill/doc-eval-model/);
-- **which agent fills the spec-producer role**, which one runs the gate, and the write-versus-run independence anchor — [the production chain](/quill/production-chain/).
+- **the impl-gate Builder bar**, its document-scoped enumeration rule, and the judged defect catalog — [the impl-gate Builder bar](/cyber-sdd/quill/quill-builder-impl/);
+- **what the static checks verify**, and how the judged instrument works — [the doc-eval model](/cyber-sdd/quill/doc-eval-model/);
+- **which agent fills the spec-producer role**, which one runs the gate, and the write-versus-run independence anchor — [the production chain](/cyber-sdd/quill/production-chain/).
 
-For what Quill is and how to register it in a project, see [the Quill overview](/quill/overview/) and [`init-quill`](/quill/init-quill/).
+For what Quill is and how to register it in a project, see [the Quill overview](/cyber-sdd/quill/overview/) and [`init-quill`](/cyber-sdd/quill/init-quill/).

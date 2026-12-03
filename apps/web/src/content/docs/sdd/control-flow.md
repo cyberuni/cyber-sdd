@@ -3,7 +3,7 @@ title: SDD Control Flow
 description: How control moves through a Spec-Driven Development run — gateway intake, the in-session conductor, the mission loop's phases, the autonomy leash, and gate escalation.
 ---
 
-This traces one run of the **Mission loop** — the conductor advancing a single change request (CR) against the project spec — end to end. For the cast of players and the loop model, see the [Overview](/sdd/overview/).
+This traces one run of the **Mission loop** — the conductor advancing a single change request (CR) against the project spec — end to end. For the cast of players and the loop model, see the [Overview](/cyber-sdd/sdd/overview/).
 
 ## No relay — the session is the conductor
 

@@ -3,11 +3,11 @@ title: init-aced
 description: Register ACED as the SDD plugin for agent-configuration domains.
 ---
 
-Part of the [ACED plugin](/aced/overview/) — see that page for install instructions.
+Part of the [ACED plugin](/cyber-sdd/aced/overview/) — see that page for install instructions.
 
 **Trigger:** "set up ACED for this project", "register ACED as the SDD plugin"
 
-Registers ACED in the project's SDD plugin registry so the [SDD](/sdd/overview/) conductor resolves the ACED production-chain roles by reading only `.agents/universal-plugin.json` — no plugin-directory scanning at runtime.
+Registers ACED in the project's SDD plugin registry so the [SDD](/cyber-sdd/sdd/overview/) conductor resolves the ACED production-chain roles by reading only `.agents/universal-plugin.json` — no plugin-directory scanning at runtime.
 
 ## What it does
 
@@ -15,7 +15,7 @@ Registers ACED in the project's SDD plugin registry so the [SDD](/sdd/overview/)
 2. Reads ACED's own version from its plugin manifest.
 3. Writes (or rewrites, on upgrade or legacy shape) the `aced` entry under `sdd-plugins` with a single squad serving artifact-types `skill`, `subagent`, `command`, `agents-section`:
    - `spec-producer: aced-scenario-writer`, `spec-judge: aced-spec-validator`, `impl-judge: aced-impl-judge`
-   - `impl-producer: null` — writing the agent config itself is done by [`define-agent`](/aced/define-agent/) / [`enhance`](/aced/enhance/) or the SDD-default impl-producer, not a bound agent
+   - `impl-producer: null` — writing the agent config itself is done by [`define-agent`](/cyber-sdd/aced/define-agent/) / [`enhance`](/cyber-sdd/aced/enhance/) or the SDD-default impl-producer, not a bound agent
    - `solution-producer: null` — uses the SDD default
    - Binds its own `builder-spec` / `builder-impl` bars; other governance slots stay `null` (SDD default)
 
@@ -27,4 +27,4 @@ Registers ACED in the project's SDD plugin registry so the [SDD](/sdd/overview/)
 
 ## Next step
 
-Run [`sdd:start-mission`](/sdd/overview/) to scaffold an agent-configuration spec; the conductor resolves the ACED roles automatically.
+Run [`sdd:start-mission`](/cyber-sdd/sdd/overview/) to scaffold an agent-configuration spec; the conductor resolves the ACED roles automatically.

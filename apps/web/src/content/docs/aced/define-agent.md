@@ -3,7 +3,7 @@ title: define-agent
 description: Create or improve an agent definition — a named role delegated to as a subagent, loaded as a persona, or both.
 ---
 
-Part of the [ACED plugin](/aced/overview/) — see that page for install instructions.
+Part of the [ACED plugin](/cyber-sdd/aced/overview/) — see that page for install instructions.
 
 **Trigger:** "create an agent", "write a conductor", "make an agent definition", "define a persona", "build a dual-mode agent", "add an invokable agent"
 
@@ -32,4 +32,4 @@ When the SDD conductor dispatches this skill against a frozen `.feature`, it co-
 
 ## Next step
 
-Run [`sdd:start-mission`](/sdd/overview/) to spec and eval the agent definition; the conductor resolves the ACED roles automatically.
+Run [`sdd:start-mission`](/cyber-sdd/sdd/overview/) to spec and eval the agent definition; the conductor resolves the ACED roles automatically.

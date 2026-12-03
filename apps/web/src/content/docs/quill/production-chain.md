@@ -3,7 +3,7 @@ title: Production Chain
 description: Which actor holds each of Quill's SDD production-chain slots — phase by phase, role by role, bar by bar — and what that actor is allowed to do.
 ---
 
-Quill ships three agents. [SDD](/sdd/overview/)'s production chain has five delegate roles and five gate bars. The two sets do not line up on their own: an agent name going past in a transcript does not say which role SDD asked for, and a slot Quill leaves empty does not say what acts there instead. This page is where you look that up.
+Quill ships three agents. [SDD](/cyber-sdd/sdd/overview/)'s production chain has five delegate roles and five gate bars. The two sets do not line up on their own: an agent name going past in a transcript does not say which role SDD asked for, and a slot Quill leaves empty does not say what acts there instead. This page is where you look that up.
 
 Every binding on this page is decided by one file — the project's plugin registry, `.agents/universal-plugin.json`. **This page reports the bindings; the registry decides them.** [Checking the table against the registry](#checking-the-table-against-the-registry) gives the entry to read them off.
 
@@ -23,7 +23,7 @@ A role Quill leaves empty falls back to the **SDD default** for that slot. It is
 
 ## The three agents are dispatched, not invoked
 
-`quill-spec-writer`, `quill-doc-writer`, and `quill-judge` are dispatched by the **SDD conductor** as it moves the mission through the loop. A reader does not invoke them directly: they take their inputs from the conductor, not from a person, and they do not appear as anything you can call by hand. If you are looking for a Quill entry point you can run yourself, the one that exists is [`init-quill`](/quill/init-quill/), and it registers the plugin rather than running any of these three.
+`quill-spec-writer`, `quill-doc-writer`, and `quill-judge` are dispatched by the **SDD conductor** as it moves the mission through the loop. A reader does not invoke them directly: they take their inputs from the conductor, not from a person, and they do not appear as anything you can call by hand. If you are looking for a Quill entry point you can run yourself, the one that exists is [`init-quill`](/cyber-sdd/quill/init-quill/), and it registers the plugin rather than running any of these three.
 
 ## The five production-chain roles
 
@@ -46,8 +46,8 @@ A **bar** is the standard a gate grades against. SDD supplies a default bar at e
 | Bar slot | Quill's binding | Where it acts |
 |---|---|---|
 | `oracle-spec` | `null` — left to the SDD default | the spec gate |
-| `builder-spec` | [`quill-builder-spec`](/quill/quill-builder-spec/) | the spec gate |
-| `builder-impl` | [`quill-builder-impl`](/quill/quill-builder-impl/) | the impl gate |
+| `builder-spec` | [`quill-builder-spec`](/cyber-sdd/quill/quill-builder-spec/) | the spec gate |
+| `builder-impl` | [`quill-builder-impl`](/cyber-sdd/quill/quill-builder-impl/) | the impl gate |
 | `architect-spec` | `null` — left to the SDD default | the spec gate |
 | `architect-impl` | `null` — left to the SDD default | the impl gate |
 
@@ -78,8 +78,8 @@ Read quickly, that looks like a producer grading itself, which is why the rest o
 Everything `quill-judge` is entitled to report as a finding comes from three anchors:
 
 1. **The frozen `.feature`** — the scenario suite ratified at the spec gate.
-2. **The frozen document-scoped rule** — the one criterion that reads a document whole rather than passage by passage. Its content is on [Builder bar — impl gate](/quill/quill-builder-impl/).
-3. **The frozen defect catalog** — the named prose defects the judged pass reads for. Its entries are also on [Builder bar — impl gate](/quill/quill-builder-impl/).
+2. **The frozen document-scoped rule** — the one criterion that reads a document whole rather than passage by passage. Its content is on [Builder bar — impl gate](/cyber-sdd/quill/quill-builder-impl/).
+3. **The frozen defect catalog** — the named prose defects the judged pass reads for. Its entries are also on [Builder bar — impl gate](/cyber-sdd/quill/quill-builder-impl/).
 
 Each of the three is an artifact the judge **did not write**: the suite was authored upstream and ratified at the spec gate, and both frozen bars ship with the plugin.
 
@@ -100,10 +100,10 @@ This page resolves bindings. Each of the following is named here and developed e
 
 | Question | Where it is answered |
 |---|---|
-| What the per-scenario checks actually verify, and how the judged pass runs | [The doc eval model](/quill/doc-eval-model/) |
-| What the `builder-spec` bar contains — what a documentation spec must hold and must never freeze | [Builder bar — spec gate](/quill/quill-builder-spec/) |
-| What the `builder-impl` bar contains — the document-scoped rule and the defect catalog entries | [Builder bar — impl gate](/quill/quill-builder-impl/) |
-| How a registry entry is written, and what its shape is | [init-quill](/quill/init-quill/) |
-| Installing Quill, and which artifact-types it claims | [Quill overview](/quill/overview/) |
+| What the per-scenario checks actually verify, and how the judged pass runs | [The doc eval model](/cyber-sdd/quill/doc-eval-model/) |
+| What the `builder-spec` bar contains — what a documentation spec must hold and must never freeze | [Builder bar — spec gate](/cyber-sdd/quill/quill-builder-spec/) |
+| What the `builder-impl` bar contains — the document-scoped rule and the defect catalog entries | [Builder bar — impl gate](/cyber-sdd/quill/quill-builder-impl/) |
+| How a registry entry is written, and what its shape is | [init-quill](/cyber-sdd/quill/init-quill/) |
+| Installing Quill, and which artifact-types it claims | [Quill overview](/cyber-sdd/quill/overview/) |
 
-**Creating an entry versus reading one.** If your project has no `quill` entry in its registry yet, the question of how one gets there belongs to [init-quill](/quill/init-quill/), which writes it. What an entry that already exists currently binds stays here — that is the table you just read.
+**Creating an entry versus reading one.** If your project has no `quill` entry in its registry yet, the question of how one gets there belongs to [init-quill](/cyber-sdd/quill/init-quill/), which writes it. What an entry that already exists currently binds stays here — that is the table you just read.

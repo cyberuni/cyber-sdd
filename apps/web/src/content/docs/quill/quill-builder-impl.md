@@ -17,7 +17,7 @@ This is the **Builder** actor's bar at the **impl gate** — the gate that grade
 
 The bar carries two instruments: **one enumeration rule**, and a **judged catalog of nine entries**.
 
-Why the two instruments split the way they do is argued at [the doc-eval model](/quill/doc-eval-model/). This page carries what each instrument *is* and how it is run.
+Why the two instruments split the way they do is argued at [the doc-eval model](/cyber-sdd/quill/doc-eval-model/). This page carries what each instrument *is* and how it is run.
 
 ## The enumeration rule
 
@@ -158,7 +158,7 @@ A catalog entry **does not block** until it has been run against documents **thi
 
 Once calibrated, an entry blocks on a finding that is **confirmed and undefended** — only. A finding the producer defended with a rationale the judge weighed and accepted does not block, and neither does an unconfirmed one.
 
-Why the asymmetry runs that way is argued at [the doc-eval model](/quill/doc-eval-model/).
+Why the asymmetry runs that way is argued at [the doc-eval model](/cyber-sdd/quill/doc-eval-model/).
 
 ### Standing today
 
@@ -192,7 +192,7 @@ The judged pass runs in two passes, in order.
 
 Nothing else. Not the catalog, not the entry names, not the spec's coverage table, and not the deliberate-violation record.
 
-**Pass 1 is blind to the catalog.** Why the first pass must be blind is argued at [the doc-eval model](/quill/doc-eval-model/).
+**Pass 1 is blind to the catalog.** Why the first pass must be blind is argued at [the doc-eval model](/cyber-sdd/quill/doc-eval-model/).
 
 **Pass 2 — the scoring.** It scores **pass 1's transcript** against the catalog, and it is the pass that reads the deliberate-violation record.
 
@@ -244,8 +244,8 @@ The collision is filed as an **architect observation against the spec**, so the 
 
 Three lookups belong to other pages and are reached by link rather than answered here:
 
-- **what each of the four scenario-scoped checks verifies**, and why a document needs two instruments — [the doc-eval model](/quill/doc-eval-model/);
-- **what a documentation spec must contain, and must never freeze** — [the spec-gate Builder bar](/quill/quill-builder-spec/);
-- **which agent runs this bar**, which one writes the document, and the write-versus-run independence anchor — [the production chain](/quill/production-chain/).
+- **what each of the four scenario-scoped checks verifies**, and why a document needs two instruments — [the doc-eval model](/cyber-sdd/quill/doc-eval-model/);
+- **what a documentation spec must contain, and must never freeze** — [the spec-gate Builder bar](/cyber-sdd/quill/quill-builder-spec/);
+- **which agent runs this bar**, which one writes the document, and the write-versus-run independence anchor — [the production chain](/cyber-sdd/quill/production-chain/).
 
-For what Quill is and how to register it in a project, see [the Quill overview](/quill/overview/) and [`init-quill`](/quill/init-quill/).
+For what Quill is and how to register it in a project, see [the Quill overview](/cyber-sdd/quill/overview/) and [`init-quill`](/cyber-sdd/quill/init-quill/).

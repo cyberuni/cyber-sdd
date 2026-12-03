@@ -3,7 +3,7 @@ title: add-scenario
 description: Add a new test case to an ACED golden set from a real failure, edge case, or gap.
 ---
 
-Part of the [ACED plugin](/aced/overview/) — see that page for install instructions.
+Part of the [ACED plugin](/cyber-sdd/aced/overview/) — see that page for install instructions.
 
 **Trigger:** adding a new test case to an ACED golden set — from a real failure, a production edge case, or a gap the user noticed
 
@@ -19,4 +19,4 @@ Adds one or more scenarios to an existing golden set. Adding a scenario is **add
 
 ## Next step
 
-Run [`run`](/aced/run/) to score the new case against the current agent configuration.
+Run [`run`](/cyber-sdd/aced/run/) to score the new case against the current agent configuration.

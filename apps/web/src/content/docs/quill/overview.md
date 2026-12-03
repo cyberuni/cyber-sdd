@@ -3,7 +3,7 @@ title: Quill Overview
 description: Quill is SDD's documentation-domain plugin — what it treats a document as, which artifact types it covers, and which page answers the question you arrived with.
 ---
 
-**Quill** is the documentation-domain plugin for [SDD](/sdd/overview/) — spec-driven development, the process that writes down what an artifact must do *before* the artifact is built, and then grades the built artifact against that written contract. Quill is the part of that process that knows what a **document** is. Its sibling [ACED](/aced/overview/) does the same job for agent configuration.
+**Quill** is the documentation-domain plugin for [SDD](/cyber-sdd/sdd/overview/) — spec-driven development, the process that writes down what an artifact must do *before* the artifact is built, and then grades the built artifact against that written contract. Quill is the part of that process that knows what a **document** is. Its sibling [ACED](/cyber-sdd/aced/overview/) does the same job for agent configuration.
 
 This page is the section's front door. It says what Quill decides about a document, whether Quill applies to the file you are holding, and which of the five other pages in this section answers the question you came with. Nothing here assumes you have read anything else — every term is explained or linked where it first appears.
 
@@ -36,16 +36,16 @@ Quill is a **plugin** — a component SDD loads and calls, not a command you poi
 
 SDD carries a change through a fixed set of **delegate roles**: one writes the spec and its `.feature`, one writes the artifact itself, and others grade each of those at a **gate** — the checkpoint where work is held to a standard before it is allowed to move on. A component called the **conductor** decides which delegates fill those roles, and it decides per **artifact-type**: the declared kind of thing being changed. When the artifact under change is declared as a documentation type, the conductor resolves **Quill's** delegates for it and invokes them.
 
-Those five roles are SDD's **production chain**, and Quill fills them for its documentation types. Which agent fills each role, and which **bar** — the standard an actor is held to at a gate — grades each gate, is the [Production chain](/quill/production-chain/) page's subject; it reads those bindings from the plugin registry rather than from another page's prose.
+Those five roles are SDD's **production chain**, and Quill fills them for its documentation types. Which agent fills each role, and which **bar** — the standard an actor is held to at a gate — grades each gate, is the [Production chain](/cyber-sdd/quill/production-chain/) page's subject; it reads those bindings from the plugin registry rather than from another page's prose.
 
 ## Two instruments, and what neither of them asserts
 
 A Quill verdict is reached in one of exactly two ways, and the difference is *how* the verdict is reached:
 
-- **Inspection** compares the document against a frozen artifact and returns a **boolean** — the claim holds or it does not ([how inspection decides](/quill/doc-eval-model/)).
-- **Judgment** simulates a reader going through the document and scores that reading against a frozen catalog of named prose defects, returning a **graded** finding rather than a yes or a no ([how judgment decides](/quill/doc-eval-model/)).
+- **Inspection** compares the document against a frozen artifact and returns a **boolean** — the claim holds or it does not ([how inspection decides](/cyber-sdd/quill/doc-eval-model/)).
+- **Judgment** simulates a reader going through the document and scores that reading against a frozen catalog of named prose defects, returning a **graded** finding rather than a yes or a no ([how judgment decides](/cyber-sdd/quill/doc-eval-model/)).
 
-**Neither instrument asserts wording, style, or tone.** Quill has no opinion about your sentences, your register, or the order you arranged your sections in — the prose stays yours. That limit holds at the judged instrument exactly as it holds at the boolean one; the graded tier is not where style was quietly moved to. [Doc eval model](/quill/doc-eval-model/) is the page of record for that boundary and for what each instrument does assert.
+**Neither instrument asserts wording, style, or tone.** Quill has no opinion about your sentences, your register, or the order you arranged your sections in — the prose stays yours. That limit holds at the judged instrument exactly as it holds at the boolean one; the graded tier is not where style was quietly moved to. [Doc eval model](/cyber-sdd/quill/doc-eval-model/) is the page of record for that boundary and for what each instrument does assert.
 
 ## Does Quill apply to what you are holding?
 
@@ -71,19 +71,19 @@ npx skills add cyberuni/cyberplace --plugin quill
 
 **2. Register it.** Installing puts Quill on disk. It does not tell SDD to use it. Until Quill is registered in the project, the conductor resolves Quill for **nothing** — every documentation change goes to the default chain exactly as if the plugin were not installed at all.
 
-Registration is a separate step with its own page: [Registering Quill](/quill/init-quill/) is where the registry entry is written, and what it must contain.
+Registration is a separate step with its own page: [Registering Quill](/cyber-sdd/quill/init-quill/) is where the registry entry is written, and what it must contain.
 
 ## Where to go next
 
 Five pages, one question each.
 
-- **[Doc eval model](/quill/doc-eval-model/)** — *how is a document actually checked?* What separates the two instruments, what each of the scenario-scoped checks verifies, why one check has to read the whole document, and what a judged finding is worth.
-- **[Production chain](/quill/production-chain/)** — *who checks it?* Which agent fills each of the five delegate roles, which bar applies where, and why the one that writes a document is never the one that grades it.
-- **[Registering Quill](/quill/init-quill/)** — *how do I switch it on in my project?* The registry entry, what goes wrong when it is missing or malformed, and what to do once it is in.
-- **[Builder bar — spec gate](/quill/quill-builder-spec/)** — *what must my documentation spec contain?* The standard a spec and its `.feature` are held to at the **spec gate**, where the contract is frozen — including what a documentation spec must never freeze.
-- **[Builder bar — impl gate](/quill/quill-builder-impl/)** — *what will my finished document be held to?* The standard applied at the **impl gate**, where the written document is graded: the document-scoped enumeration rule, the named prose defects, and when one of them can block.
+- **[Doc eval model](/cyber-sdd/quill/doc-eval-model/)** — *how is a document actually checked?* What separates the two instruments, what each of the scenario-scoped checks verifies, why one check has to read the whole document, and what a judged finding is worth.
+- **[Production chain](/cyber-sdd/quill/production-chain/)** — *who checks it?* Which agent fills each of the five delegate roles, which bar applies where, and why the one that writes a document is never the one that grades it.
+- **[Registering Quill](/cyber-sdd/quill/init-quill/)** — *how do I switch it on in my project?* The registry entry, what goes wrong when it is missing or malformed, and what to do once it is in.
+- **[Builder bar — spec gate](/cyber-sdd/quill/quill-builder-spec/)** — *what must my documentation spec contain?* The standard a spec and its `.feature` are held to at the **spec gate**, where the contract is frozen — including what a documentation spec must never freeze.
+- **[Builder bar — impl gate](/cyber-sdd/quill/quill-builder-impl/)** — *what will my finished document be held to?* The standard applied at the **impl gate**, where the written document is graded: the document-scoped enumeration rule, the named prose defects, and when one of them can block.
 
 ## Related
 
-- [SDD Overview](/sdd/overview/) — the spec-driven development process Quill plugs into
-- [ACED Overview](/aced/overview/) — SDD's sibling plugin for the agent-configuration domain
+- [SDD Overview](/cyber-sdd/sdd/overview/) — the spec-driven development process Quill plugs into
+- [ACED Overview](/cyber-sdd/aced/overview/) — SDD's sibling plugin for the agent-configuration domain

@@ -99,7 +99,7 @@ The broader lesson: the value of tests in agent workflows comes from *running* t
 
 ## How we use TDD
 
-In our [co-delivery model](./spec-driven-development), specs and implementation arrive together. TDD fits naturally beneath that:
+In our [co-delivery model](/cyber-sdd/sdd/spec-driven-development/), specs and implementation arrive together. TDD fits naturally beneath that:
 
 - Scenarios in the `.feature` file define the behavioral contract (the spec level)
 - Unit tests written TDD-style verify each implementation component (the task level)

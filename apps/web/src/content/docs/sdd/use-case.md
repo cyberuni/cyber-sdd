@@ -68,7 +68,7 @@ If you believe a use case genuinely has none of these, say so in the spec: write
 
 Extensions are a **discovery instrument, not a second specification**. Their job is to make the control-flow graph complete. A graph drawn from an implementation can only reproduce what the code already does — it can never tell you a branch is *missing*. Asking what can go wrong for this actor is what finds it.
 
-So an extension you find belongs in the graph as a path, and the [scenarios still come from the graph](/sdd/scenario/), never from the list you just wrote. That direction matters: a suite derived from a written list is complete against that list by construction, so it can no longer surface a gap — which is the whole reason the graph exists.
+So an extension you find belongs in the graph as a path, and the [scenarios still come from the graph](/cyber-sdd/sdd/scenario/), never from the list you just wrote. That direction matters: a suite derived from a written list is complete against that list by construction, so it can no longer surface a gap — which is the whole reason the graph exists.
 
 This also means a use case is **not** one-to-one with a scenario. One extension may need several scenarios when several paths reach it, and several extensions may converge on one.
 
@@ -110,7 +110,7 @@ Once the use cases are written, walk the capability's public surface — every f
 | `--dry-run` | The operator checking the range before committing to it | `--force` |
 | `--force` | The re-run after a failed export | `--dry-run` |
 
-An element that no use case needs is an **orphan**: cut it, or name the use case that justifies it. A pair whose combination is contradictory and unstated is a gap rather than a detail — that is how `--dry-run --force` ships as undefined behavior. This is the same orphan-detection discipline the [scenario map](/sdd/scenario/) applies to scenarios, moved one level up: there, a scenario nothing points at is an orphan; here, an element no use case needs is.
+An element that no use case needs is an **orphan**: cut it, or name the use case that justifies it. A pair whose combination is contradictory and unstated is a gap rather than a detail — that is how `--dry-run --force` ships as undefined behavior. This is the same orphan-detection discipline the [scenario map](/cyber-sdd/sdd/scenario/) applies to scenarios, moved one level up: there, a scenario nothing points at is an orphan; here, an element no use case needs is.
 
 Degenerate cases stay cheap. A capability with **one** entry point and **no** optional elements records the trace in a line — "the surface is the single `status` verb, needed by the only use case" — and stops there. The obligation is that nothing on the surface is unaccounted for, never that a table exists.
 
@@ -118,8 +118,8 @@ Degenerate cases stay cheap. A capability with **one** entry point and **no** op
 
 Use cases live in **`spec.md`**, in a dedicated `## Use Cases` section. It is part of the design a human reviews at the gate — the high-altitude account of who invokes the capability, how, and what happens when the ordinary path does not hold.
 
-A use case with no [scenarios](/sdd/scenario/) is unverified intent: a doorway with no proof anything happens once you walk through it. The relationship is **one-to-many** — one use case is verified by one or more scenarios. Those scenarios are drawn from the control-flow graph rather than from this section, which is why the extensions you find have to reach the graph first.
+A use case with no [scenarios](/cyber-sdd/sdd/scenario/) is unverified intent: a doorway with no proof anything happens once you walk through it. The relationship is **one-to-many** — one use case is verified by one or more scenarios. Those scenarios are drawn from the control-flow graph rather than from this section, which is why the extensions you find have to reach the graph first.
 
 ## Use case vs scenario
 
-A use case is *coarse* and lives in `spec.md`; a [scenario](/sdd/scenario/) is *fine* and lives in the `.feature`. The use case describes the actor, the goal, the way in, and everything else that can happen; the scenario is the boolean proof that one of those things does happen.
+A use case is *coarse* and lives in `spec.md`; a [scenario](/cyber-sdd/sdd/scenario/) is *fine* and lives in the `.feature`. The use case describes the actor, the goal, the way in, and everything else that can happen; the scenario is the boolean proof that one of those things does happen.

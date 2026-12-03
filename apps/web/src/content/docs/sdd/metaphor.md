@@ -3,7 +3,7 @@ title: The Fleet Metaphor
 description: SDD framed as a strike fleet — the command roles, delegates, loops, and artifacts, and what each maps to. The vocabulary that appears in the prompts.
 ---
 
-SDD carries a running metaphor: **the work is a strike fleet.** It isn't decoration — the vocabulary appears in the prompts and gives every player one coherent mental model of its job. This page is the translation table: each metaphor term and the real concept it names. For the underlying theory see [The Four Actors](https://cyberuni.github.io/cyberplace/motive-model/four-actors/); for the loops in plain terms see the [Overview](/cyber-sdd/sdd/overview/).
+SDD carries a running metaphor: **the work is a strike fleet.** It isn't decoration — the vocabulary appears in the prompts and gives every player one coherent mental model of its job. This page is the translation table: each metaphor term and the real concept it names. For the underlying theory see [The Four Actors](https://cyber-uni.github.io/civitas/motive-model/four-actors/); for the loops in plain terms see the [Overview](/cyber-sdd/sdd/overview/).
 
 ## The conceit
 
@@ -13,7 +13,7 @@ The point of the metaphor is **altitude discipline**: it keeps "win this mission
 
 ## Command roles — the four actors
 
-Each [actor](https://cyberuni.github.io/cyberplace/motive-model/four-actors/) wears a command hat. The actor names the *concern*; the fleet name the *posture*.
+Each [actor](https://cyber-uni.github.io/civitas/motive-model/four-actors/) wears a command hat. The actor names the *concern*; the fleet name the *posture*.
 
 | Fleet role | Actor | Commands | Bar |
 |---|---|---|---|

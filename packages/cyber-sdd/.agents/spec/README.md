@@ -23,22 +23,23 @@ Moved from [feature](feature/README.md) unchanged, with their states and IDs, be
 
 - K1 (directed) Statement: one line of a spec with an ID and a state, such as a goal, a non-goal, a key term, a use
   case, an extension, or a criterion.
-- K2 (approved) State: where a statement came from. Every statement has exactly one: approved, directed, tentative,
+- K2 (approved; revised by the Council, Q131 O170, 2026-12-03) State: where a statement came from. Every statement has exactly one: approved, directed, tentative,
   induced, or assumed. Two of them are settled (K7):
 
   | State | Comes from | Settled | Who may change it |
   | --- | --- | --- | --- |
   | approved | the Council wrote, edited, or approved it | yes | the Council |
   | directed | an agent, from the Council's firm words | yes | the Council |
-  | tentative | an agent, from the Council's hedged words, or a cause or method it named | no | an agent, with evidence |
+  | tentative | an agent, from the Council's hedged words, or a cause it named, or a method that changes nothing the user sees (R1) | no | an agent, with evidence |
   | induced | an agent, from the implementation or another statement | no | an agent, by a newer induction |
   | assumed | an agent, with nothing behind it | no | an agent, freely |
 
   An agent records each change it makes to an unsettled statement.
 - K3 (directed) Approved: the Council wrote, edited, or approved the statement.
-- K4 (approved) Directed: an agent wrote the statement from the Council's firm words, such as "must", "should be",
-  or a plain statement, about a goal or a done check. A cause or a method in the Council's words is never directed,
-  however firmly it is worded: it is tentative, and the work tests it.
+- K4 (approved; revised by the Council, Q131 O170, 2026-12-03) Directed: an agent wrote the statement from the Council's firm words, such as "must", "should be",
+  or a plain statement, about a goal or a done check. A cause in the Council's words is never directed, however firmly
+  it is worded: it is tentative, and the work tests it. So is a method that would change nothing the user sees if it
+  were done differently. A method that would change it is a constraint, placed as R1 says.
 - K5 (approved) Induced: an agent inferred the statement from the implementation or from another statement, at any
   level, and names its source: a statement, `(induced from G1)`, or a place in the implementation, such as a file and
   a symbol. A newer induction of a statement outweighs an older one.
@@ -61,14 +62,16 @@ Moved from [feature](feature/README.md) unchanged, with their states and IDs, be
   "probably", or "I think", and cites those words. It is unsettled: an agent overrides it only with evidence, such as
   what building showed, research, or a conflict with a settled statement, and records the evidence. Each tentative
   statement is listed for the Council to confirm or change when it judges the result.
-- K11 (approved) Conservative change: a change that alters the verdict of no settled statement. An edit to the
-  implementation is conservative when a fresh induction agrees with every settled statement; an edit to the spec is
-  conservative when every criterion keeps its ID and its verdict.
-- K13 (assumed; added by an agent, cold review 2026-11-30, F29; revised by the Council, P30, 2026-11-30) Rung: a level
-  of the work. The rungs are the design spec, the functional spec, and the code. Each rung above the code has one gate
-  (K9, R112). Roll-up: deriving a design criterion's verdict over the mapping (R113), from the verdicts of the functional
-  criteria mapped to it, which the spec controller does; revised by an agent from the Council's decision P28,
-  2026-11-30.
+- K11 (approved; revised by the Council, Q153 O166, 2026-12-03) Conservative change: a change that alters the verdict
+  of no settled statement. An edit to the implementation is conservative when a fresh induction agrees with every
+  settled statement. An edit to the spec is conservative when every settled criterion keeps its ID, so that it is the
+  same statement (R61). Adding or rewording an unsettled criterion does not count against it. This is the one
+  definition of "conservative" for every skill; a verdict plays no part in it.
+- K13 (assumed; added by an agent, cold review 2026-11-30, F29; revised by the Council, P30, 2026-11-30, and Q137
+  O136, 2026-12-03) Rung: a level of the work. The rungs are the design spec, the functional spec, and the code. Each
+  rung above the code has one gate (K9, R112). Roll-up: deriving a design criterion's verdict over its realization
+  (R190), from the edge and test verdicts beneath it, which `implement` does when the workflow asks it (R192); `spec`
+  records the verdict.
 
 ## Goals
 
@@ -81,7 +84,7 @@ IDs are shared with the children, so the parent's start after the ones the child
 
 Every child that takes the Council's words meets these.
 
-- R1 (approved, G11): each part of the Council's words is placed by what it is:
+- R1 (approved, G11; revised by the Council, Q131 O170, 2026-12-03): each part of the Council's words is placed by what it is:
 
   | The words are | Placed as | State |
   | --- | --- | --- |
@@ -93,6 +96,11 @@ Every child that takes the Council's words meets these.
   | a method | the implementation | tentative |
 
   When the words could be either intent or a statement of the middle, they are placed as intent.
+
+  A method the Council names is a constraint when doing it differently would change what the user sees. It is placed
+  as a criterion, directed, or tentative when hedged. Any other method is placed in the implementation, in the
+  realization or a piece's spec (R190), tentative. "Use the date of each branch's last commit" is a directed
+  criterion.
 - R187 (directed, the Council 2026-12-01, Q126: "they can be both. The intent is what Council focus on, and the intent
   can be used as criteria as is if the message is clear"; serves R1): Words that could be a goal or a constraint are
   placed as a goal, as R1 says. When the goal's words are clear enough to check, the goal can also serve as a
@@ -132,15 +140,16 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
 - R61 (approved): A statement stays the same one while it still serves the same use case and judges the same thing.
   When an agent cannot tell whether its edit keeps a statement the same, it treats the edit as a conflict and asks the
   Council.
-- R62 (approved): The Council's words are read for how firm they are: firm words give a directed statement, except a
-  cause or a method, which is tentative (K4); hedged words give a tentative one, and words with no lean, such as "not
+- R62 (approved; revised by the Council, Q131 O170, 2026-12-03): The Council's words are read for how firm they are:
+  firm words give a directed statement, except a cause, or a method that changes nothing the user sees, which is
+  tentative (K4, R1); hedged words give a tentative one, and words with no lean, such as "not
   sure", give an open question, not a statement.
 - R65 (directed: P26, confirmed by the Council, Q77, 2026-11-30; revised by an agent with evidence: it disagreed with R69, cold review
   2026-11-30, F25): Only the test runner decides whether a criterion is met, by running a test or an eval. A judge
   model's verdict on an eval counts as the runner's verdict when the judge did not write the work and the verdict is
   recorded (R99, R111), and R68's reproducing-run requirement applies. A functional criterion is a test or an eval case (R167)
-  and holds when it passes; a design criterion passes its gate as R112 says, from its roll-up over the
-  mapping alone, revised by an agent from the Council's decisions P28 and O72, 2026-11-30; a criterion with nothing beneath it is
+  and holds when it passes; a design criterion passes its gate as R112 says, from its roll-up over its
+  realization alone (R190, R192), revised by an agent from the Council's decisions P28 and O72, 2026-11-30, and O157 and O158, 2026-12-03; a criterion with nothing beneath it is
   unevaluated. Each controller keeps its rung consistent, within itself and against the rest, and keeps
   the rung's use cases and criteria serving its intent, as part of reconciling it; that is reconcile work, not the gate
   (K9).
@@ -150,24 +159,24 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   state); then it counts only when a rerun reproduces it.
 - R69 (directed; revised by the Council, F18, 2026-11-30): Each verdict a gate uses is decided by a test runner, or by
   a judge model that did not write the work.
-- R112 (directed, F18; revised by the Council, P28 and O72, 2026-11-30; serves K9): The gates by rung: the gate of the
+- R112 (directed, F18; revised by the Council, P28 and O72, 2026-11-30, and O157 and O158, 2026-12-03; serves K9): The gates by rung: the gate of the
   functional spec is decided by the test runner's verdicts over the code. A touched design criterion passes the gate of
-  the design spec when its roll-up over the mapping (R113) holds, known-failing counting as it does for any verdict.
-  Nothing else decides a design criterion's verdict (directed, O72; the roll-up reads a mapping row's coverage mark,
-  R185): there is no separate per-design-criterion
-  acceptance check. A design outcome that needs a black-box test is written by `implement` as an ordinary test or eval
-  of a functional criterion. A design criterion with no row in the mapping is unevaluated and is listed as untraced.
-- R113 (directed, P28 and P33; serves R112): Design criteria and functional criteria relate n-to-n, because code
-  organization follows the architecture (layers, redux, a single component), so no functional spec owns a design
-  criterion. The link is a mapping that belongs to neither spec; the workflow (`feature`) keeps it, in the design spec
-  folder's `mapping.md`: one row per design criterion, naming the functional specs and the tests mapped to it (R167).
-  `implement` proposes the rows (directed, P33), and the workflow records them. The roll-up reads the mapping, not the
-  functional criteria's citations.
+  the design spec when its roll-up over its realization (R190, R192) holds, known-failing counting as it does for any
+  verdict. Nothing else decides a design criterion's verdict (directed, O72): there is no separate
+  per-design-criterion acceptance check. A design outcome that needs a black-box test is written by `implement` as an
+  integration test on an edge of the realization (R190). A design criterion with no collaboration graph in the
+  realization is unevaluated and is listed as untraced.
+- R113 (directed, P28 and P33; revised by the Council, O157 and O158, 2026-12-03; serves R112): Design criteria and
+  functional criteria relate n-to-n, because code organization follows the architecture (layers, redux, a single
+  component), so no functional spec owns a design criterion. The link is the feature's realization (R190), held by
+  `implement`, not a `mapping.md` kept by the workflow. The mapping view is generated from the functional specs'
+  citations (R191). The roll-up reads the realization, not the functional criteria's citations alone.
 - R167 (directed, the Council 2026-11-30, Q86: "The criteria IS evals for skills, and the criteria IS vitest tests
   for TS/JS code (or jest or bun test or storybook stories), and the criteria IS pytest tests for python code"; serves
   R112, R113): The functional spec is not shaped like the design spec. Its criteria are its tests: for an agent skill,
   its eval cases; for TS or JS code, its vitest, jest, or bun tests or its Storybook stories; for Python, its pytest
-  tests. A mapping row names those tests, and a functional criterion's verdict is its test's verdict.
+  tests. A functional criterion's verdict is its test's verdict, and the realization's edges reach those tests through
+  the pieces' specs (R190). (Revised by the Council, O157 and O158, 2026-12-03: it said a mapping row names the tests.)
 - R168 (directed, the Council 2026-11-30, P34: "the graph is very important to reduce the chance of ambiguous tests
   that flip-flop"; serves R167): A functional spec holds its intent, its use cases, and a decision graph that
   `implement`'s Architect draws from the design criteria and use cases before any test exists (R163). Its tests are
@@ -212,9 +221,9 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
 - R179 (directed, the Council 2026-12-01, Q108; serves R67): When two tentative statements conflict and nothing
   carries evidence that either is wrong, neither changes; the conflict is written under the spec's Open questions and
   the spec is not ready until the Council answers.
-- R180 (directed, the Council 2026-12-01, F36; serves K2): When two induced statements conflict, the newer induction
-  overrides the older, as K2 says. Of two conflicting statements of another unsettled state, the one written most
-  recently is changed.
+- R180 (directed, the Council 2026-12-01, F36; revised by the Council, Q152 O164, 2026-12-03; serves K2): When two
+  unsettled statements of the same state conflict, the older one is changed and the newer one wins, for every state;
+  for induced statements this is K2's newer induction.
 - R181 (directed, the Council 2026-12-01, Q109; serves R174, R173): When a design criterion's failing mapped criteria
   are both `known-failing` and `known-issue`, it rolls up to `known-issue`, so it is still listed on resume.
 - R182 (directed, the Council 2026-12-01, Q110; serves R173): A `known-issue` criterion whose check passes again
@@ -225,38 +234,112 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   `spec` for a design row. Within the workflow, the workflow takes the Council's mark and sends it to that controller.
   When the Council runs a controller on its own, that controller takes the mark and writes it.
 - R184 (directed, the Council 2026-12-01, P36: "yes, and the skill should be develop with /cyber-agentkit:skill";
-  serves R167, R70): A verdict rule that needs no judgment is code, not instructions: the roll-up order (R174, R181),
+  revised by the Council, Q134 O133, 2026-12-03; serves R167, R70, R194): A verdict rule that needs no judgment is code, not instructions: the roll-up order (R174, R181),
   which verdicts pass a gate (K9), staleness of a row (R82, R176), whether a failure is already there at the base
   (R103), leaving `flaky` (R172), a `declined` that stands (R177), a known issue that clears (R182), and the config
   precedence (R175). Each is TS under the package's `src/`, its criteria are its vitest tests (R167), and the skills
   call it as a skill script or a `cyber-sdd-2` subcommand instead of working the rule out. An agent keeps only the
   judgment: which criteria a change touches, and placing the Council's marks. The skills that call it are built with
-  the `sdd2.skill-method` setting (R128), `cyber-agentkit:skill`.
-- R185 (directed, the Council 2026-12-01, Q118 O99; revises R112 and O72; serves R113, R105): A mapping row the Oracle
+  the `sdd2.skill-method` setting (R128), `cyber-agentkit:skill`. This list is a set of instances of R194, not a
+  closed list.
+- R188 (directed, the Council 2026-12-03, Q132 O125): sdd2 declares `repobuddy` as a dependency, as it declares
+  `cyber-agentkit` (`dependencies` in `plugin.json`): `/feature save` and `/feature resume` save and resume through
+  `repobuddy:checkpoint`.
+- R185 (directed, the Council 2026-12-01, Q118 O99; revises R112 and O72; serves R113, R105; superseded in part, Q138, O157, O158, and Q140, 2026-12-03, see its last sentence): A mapping row the Oracle
   finds thin, its functional criteria together unable to deliver the design criterion, carries a coverage mark, and
   the roll-up reads a marked row as `unevaluated` whatever its functional verdicts are. The Oracle judges coverage, as
   its mapping-completeness check does; the workflow writes the mark on the row in `mapping.md`, and the Oracle still
   writes no verdict (R116). The mark clears when the row is revised and the Oracle no longer finds it thin. So the
   roll-up over the mapping is still the only thing that decides a design criterion's verdict, but it reads the
-  coverage mark along with the verdicts.
-- R186 (directed, the Council 2026-12-01, Q119 O102; reverses O89; serves R113, R184): The roll-up is the workflow's
-  work, not a controller call. It reads both sets through the mapping, and controllers never talk to each other.
-  `feature` runs the roll-up and the design gate by script (R184) over the verdicts `implement` returned and the
-  mapping, then sends each design criterion's verdict to `spec` as a Write, and `spec` records it in the design
-  spec's `verdicts.md` (one home for that record, as R183 gives `spec` the design rows). The controllers' calls are
-  cyber-truss's three: Ask, Write, and Reconcile.
+  coverage mark along with the verdicts. Superseded in part: `mapping.md` is replaced by `realization.md` (R190), which
+  the workflow never opens (R189), and the Oracle judges once that a collaboration carries out its criterion (R189).
+  How a thin finding reaches the roll-up is not settled (see Open questions).
+- R186 (retired, the Council 2026-12-03, Q137 O136; was: the roll-up is the workflow's work, run by script over the
+  verdicts `implement` returned and the mapping, then sent to `spec` as a Write): Retired by the Council's decision
+  Q137 O136. Replaced by R192. The ID is not reused.
 - R114 (retired, O72, 2026-11-30; was: each design criterion has an acceptance check): Retired by the Council's decision
   O72. The ID is not reused.
 - R115 (retired, O72, 2026-11-30; was: the Oracle reads a disagreement between a design criterion's acceptance check and
   its roll-up as a finding): Retired by the Council's decision O72. The ID is not reused.
+- R189 (directed, the Council 2026-12-03, Q140, confirmed; serves R105, R190): The roles around the realization are
+  these. `implement`'s Architect splits the implementation into pieces and writes `realization.md`. Its Builder writes
+  each piece's spec, its code, its tests, and the edge citations. The Oracle, at the workflow, judges once that a
+  collaboration carries out all of its design criterion, when the realization is written or changed. The workflow
+  routes, and never reads `realization.md`.
+- R190 (directed, the Council 2026-12-03, O157 and O158; revises R112, R113, R118, R167; serves R112, K13): Each
+  feature gets a realization, the functional spec of the feature, at `.agents/spec/<feature>/realization.md`.
+  `implement` holds it, and its Architect writes it (the motive model's Architect owns the relations between parts).
+  For each design criterion (R1 is itself an edge of the design graph) it holds a collaboration graph over pieces. Each
+  edge cites a piece's intent part or carries an integration test. It replaces `mapping.md`, and the black-box tests
+  R112 named move into it. A feature of one piece may inline it. Evidence for the name:
+  [`.research/use-case-realization/conclusion.md`](../../../../.research/use-case-realization/conclusion.md) (R204).
+- R191 (directed, the Council 2026-12-03, Q138; serves R190, R113, R168): A design criterion links to the intent parts
+  of the functional specs that serve it by an import-like `serves:` citation, written in the functional spec. Inside a
+  functional spec the chain is intent, use cases, decision graph, edges, tests (R168). The mapping view is generated
+  from the citations by script. A citation proves a relation, never completeness: each judged link (a criterion to an
+  intent, a graph to an intent) is judged once, and the judgment is cached by the hashes of its inputs. Edge coverage
+  and test verdicts are scripts.
+- R192 (directed, the Council 2026-12-03, Q137 O136, and its idea of 2026-12-02: "the impl controller only need to run
+  a filtered list of check/test"; replaces R186; serves R112, K13, R184): The asked rung answers. For design criteria
+  the workflow forwards a reference such as `feature-a#R1, R2?` to `implement`, which reads the realization itself,
+  selects the tests involved by script, and returns one verdict per design criterion, with the edge and test verdicts as
+  evidence; `spec` records it. Code-first, the workflow asks `implement` which design criteria a change touches, by the
+  reverse index of the realizations. Controllers never talk to each other. The design gate is decided from these
+  verdicts by script (R184).
+- R193 (directed, the Council 2026-12-03, Q151 O162; serves R190, R189): `spec` never writes a file named
+  `realization.md`. A file is recognized as one by its name alone; no front-matter field marks it.
+- R194 (directed, the Council 2026-12-03, Q134 O133; serves R184, R190): Which rules become scripts is a split decision
+  of `implement`'s Architect. A rule that needs no judgment becomes its own piece, with its code, a functional spec, and
+  vitest tests, and the realization cites it. `cyber-agentkit` keeps the craft of writing the script; its SHP-3
+  finding (a step that applies fixed rules to data is a script, not prose) returns through Reconcile as a split change.
+  [cyber-agentkit#449](https://github.com/cyber-uni/cyber-agentkit/issues/449) asks that SHP-3 require unit tests for
+  the script. Evidence:
+  [`.research/deterministic-extraction/conclusion.md`](../../../../.research/deterministic-extraction/conclusion.md).
+- R195 (directed, agent choice accepted, Q135 D10; serves R192): The key that joins a design criterion to its
+  realization, its citations, and its verdicts is the citation ID, such as `feature#R1`, never free text.
+  [Evidence](../../../../.research/deterministic-extraction/conclusion.md), F1.
+- R196 (directed, agent choice accepted, Q135 D11; serves R82, R58): Each verdict row records the hashes of its inputs,
+  so that a stale row is recomputed from them. [Evidence](../../../../.research/deterministic-extraction/conclusion.md), F2.
+- R197 (directed, agent choice accepted, Q135 D12; serves R13, R82): "Base" has three names, one for each of three
+  commits: the change base is the merge-base of the work with trunk; the spec revision is the commit at which the spec
+  last changed; the checkpoint commit is the commit a saved checkpoint records. A statement says which it means.
+  [Evidence](../../../../.research/deterministic-extraction/conclusion.md), F3.
+- R198 (directed, agent choice accepted, Q135 D13; serves R82): A commit that revises a spec carries a trailer such as
+  `Spec-Revision: feature-a R12`. [Evidence](../../../../.research/deterministic-extraction/conclusion.md), F4.
+- R199 (directed, agent choice accepted, Q135 D14; serves K1, R55): A statement line has the form
+  `- <ID> (<state>[; <source>]…) <text>`, and a validator checks it.
+  [Evidence](../../../../.research/deterministic-extraction/conclusion.md), F5.
+- R200 (directed, agent choice accepted, Q135 D15; serves R191): A reference to a statement is a Markdown link or an ID
+  citation, never a word match. [Evidence](../../../../.research/deterministic-extraction/conclusion.md), F8.
+- R201 (directed, agent choice accepted, Q135 D16; serves R184): The new verdict rules and commands share one source,
+  `src/skill-scripts/rules.ts`, not one per skill.
+  [Evidence](../../../../.research/deterministic-extraction/conclusion.md), F10.
+- R202 (directed, agent choice accepted, Q135 D17; serves R184, R201): Each controller gets its own `scripts/` folder,
+  built from that shared source, so a script that records verdicts sits in the controller's folder, `spec`'s
+  included. [Evidence](../../../../.research/deterministic-extraction/conclusion.md), F11.
+- R203 (directed, the Council 2026-12-03, Q154 O168; serves R13, R172, R176): A `flaky` base verdict is not already
+  failing. The reruns R172 sets decide: a criterion that fails on every rerun is charged to the change.
+  [Evidence](../../../../.research/deterministic-extraction/conclusion.md), F9.
+- R204 (directed, the Council 2026-12-03, RUP; serves R190): "Realization" cites the Rational Unified Process, and the
+  name stays. The doc that defines it says once how it differs from RUP's use-case realization: its grain is the design
+  criterion, it is partly checked by script, and the implementation's Architect writes it. It says too that a
+  realization shows how parts carry out a criterion, not that the criterion is met. Evidence:
+  [`.research/use-case-realization/conclusion.md`](../../../../.research/use-case-realization/conclusion.md).
+- R205 (directed, the Council 2026-12-03, Q142; serves R168, R191): The functional spec stays. Its decision graph is
+  what makes completeness decidable.
+- R206 (directed, the Council 2026-12-03, Q145 O147; serves R190, R192): Pieces such as `component-b` and `logic-c` are
+  parts of one implementation set. A cyber-truss Connection is set-level (`{spec}` to `{code, test, stories}` in the
+  "Storybook-assisted Implement Workflow"; `{spec, suite}` is SDD v1), and does not say `feature-a` to pieces, so
+  routing at the piece level is still needed.
+- R207 (directed, the Council 2026-12-03, Q147 O153): The Motive Model moves from cyberplace to civitas. Cyberplace's
+  agent-configuration pages move to their owner too.
 - R116 (directed, P27; serves R105): The Oracle never writes a verdict. Its findings go back through the workflow as
   reconcile work, or to the Council when a settled statement is involved (R53).
 - R117 (directed, P29; serves R105): The Oracle's instructions are the reference `sdd2.feature-oracle`, which the
   workflow loads and a repository or user may add to.
-- R118 (assumed; revised by the Council, P33, 2026-11-30; serves R113): The rows of `mapping.md` carry their own
-  state. `implement` proposes the rows (directed, P33), and a row it proposes is assumed until the Council or a later
-  induction settles it, and a design criterion with no row is untraced, not unmapped by
-  intent.
+- R118 (retired, the Council 2026-12-03, O157 and O158; was: the rows of `mapping.md` carry their own state, assumed until
+  the Council or a later induction settles them): Retired with `mapping.md`, which `realization.md` replaces (R190).
+  The ID is not reused.
 - R70 (directed): A part of the workflow gives the same outcome whether it runs inside the workflow or on its own
   skill.
 - R105 (approved, Q74; revised by the Council, P27 and P33, 2026-11-30): The Oracle sits at the workflow level and reviews
@@ -264,7 +347,7 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   the Architect stays per rung, and checks the structure within one set against the architecture. Both reconcile what
   is wrong. They keep to the change's scope: it is charged only with what it caused (R13), and a wider improvement they
   see is proposed apart from the change. The Oracle never writes a verdict (R116). At the implementation rung the Architect also plans how the
-  code is split (directed, P33): see R113 and the implementation controller's functional spec.
+  code is split (directed, P33): see R189, R190, and the implementation controller's functional spec.
 
 How changes are managed, the procedure behind these outcomes, is in the functional specs beside the skills, in
 cyber-truss's terms: `skills/feature/feature.spec.md` for the workflow, and `skills/spec/spec.spec.md` and
@@ -272,7 +355,12 @@ cyber-truss's terms: `skills/feature/feature.spec.md` for the workflow, and `ski
 
 ## Open questions
 
-None.
+- Q144 O146 (the Council 2026-12-03): the axis {Workflow, Controller, Connection} stays unnamed. Its name is asked of
+  cyber-truss, [cyber-truss#101](https://github.com/cyberuni/cyber-truss/issues/101); no name is used until it answers.
+- Where the Oracle's coverage mark (R185) lives now that the realization replaces `mapping.md` and the workflow never
+  opens it (R189), and how a thin finding reaches the roll-up: not settled.
+- What state the contents of `realization.md` carry (K2): R118 (the state of a mapping row) is retired with the
+  mapping, and no decision replaces it.
 
 ## References
 

@@ -357,11 +357,12 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   mark with the Ask, such as `feature-a#R1, R2? thin: R1`, and `implement` returns a thin criterion `unevaluated`. The
   row records the hashes of its inputs (R196), so it is stale when the realization or the criterion changes. The
   workflow still never reads `realization.md` (R189), and controllers still never talk to each other (R192).
-- R213 (directed, the Council 2026-12-04, O181; serves R70, R128): `feature` resolves its controllers by the setting
+- R213 (directed, the Council 2026-12-04, O181; Q161 O185, 2026-12-04: a reference setting; serves R70, R128): `feature` resolves its controllers by the setting
   `sdd2.controllers`, which defaults to `sdd2:spec` and `sdd2:implement`, and calls each controller by name with the
   Skill tool. An eval case can then point the setting at stub controller skills in its fixture, so the feature evals
   test the call shapes and the handling of the replies, the contract, and not the controllers again, which cuts
-  tokens.
+  tokens. `sdd2.controllers` is a reference setting, layered plugin, user, repo, and managed like `sdd2.skill-method`,
+  not a `config.json` value.
 - R116 (directed, P27; serves R105): The Oracle never writes a verdict. Its findings go back through the workflow as
   reconcile work, or to the Council when a settled statement is involved (R53).
 - R117 (directed, P29; serves R105): The Oracle's instructions are the reference `sdd2.feature-oracle`, which the

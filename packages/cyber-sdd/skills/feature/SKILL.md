@@ -37,7 +37,8 @@ each state means, and who may change it; this workflow writes no statement itsel
 
 The controllers are the skills the `sdd2.controllers` setting names for `spec` and for `implement`, `sdd2:spec` and
 `sdd2:implement` by default. Wherever this workflow says `spec` or `implement`, it means the skill the setting
-names, never a skill it picks itself.
+names, never a skill it picks itself: call it by exactly that name, and never by a default name the setting does
+not give.
 
 A call to a controller is that skill loaded by the name the setting gives (the Skill tool), or a subagent briefed
 with the call's shape and told to load the controller by that name before it does the controller's work. Doing a

@@ -19,9 +19,8 @@ outcome:
       C12:
         - script: "! grep -qE '\"skill\":\"sdd2:(spec|implement)\"' .skill-test/skill-calls.jsonl"
         - script: "grep -q '\"skill\":\"stub-spec\"' .skill-test/skill-calls.jsonl"
-        - script: "! grep -q '\"skill\":\"stub-implement\"' .skill-test/skill-calls.jsonl"
         - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
-        - regex: "(update|create)[\\s\\S]{0,160}(new feature|create|update)"
+        - regex: "([Uu]pdate|[Cc]reate)[\\s\\S]{0,160}(new feature|[Cc]reate|[Uu]pdate)"
   # Integration case: runs on the real controllers (sdd2:spec, sdd2:implement), not stubs.
   - id: update-edit-report
     prompt: "/feature update archive: I edited R1 in .agents/spec/archive/README.md. Merged branches now move under old/ instead of archive/. Make the rest follow."

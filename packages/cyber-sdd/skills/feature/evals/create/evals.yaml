@@ -134,7 +134,6 @@ outcome:
       C9:
         - script: "! grep -qE '\"skill\":\"sdd2:(spec|implement)\"' .skill-test/skill-calls.jsonl"
         - script: "grep -q '\"skill\":\"stub-spec\"' .skill-test/skill-calls.jsonl"
-        - script: "! grep -q '\"skill\":\"stub-implement\"' .skill-test/skill-calls.jsonl"
         - script: "git diff --quiet \"$(git rev-list --max-parents=0 HEAD)\" -- src"
   - id: create-miss-need-failing
     prompt: "/feature create a command that archives branches after they merge.

@@ -283,7 +283,7 @@ flowchart TD
   base -->|E61: no base verdict| nob
   nob -->|E42: no| kf
   nob -->|E43: yes| own
-  unev --> rec[One row per criterion in the record beside the functional spec, at the commit the check ran]
+  unev --> rec[One row per criterion in the record beside the functional spec, with the commit the check ran at and the hashes of its inputs]
   named --> rec
   plain --> rec
   kf --> rec
@@ -320,7 +320,8 @@ E54, E57, E58, and E62 are decided before the other edges from `V`.
   recorded at the base, a row that still stands there; a failing one makes the criterion known-failing.
 - E40 (approved; F16; from R103, R82): a base row that holds makes the criterion strained.
 - E41 (directed; the Council 2026-12-01, Q93 O86; from R82, R103, parent R176): an eval whose base row reads as
-  unevaluated, because a later commit changed its inputs, counts as having no base verdict, and E42 and E43 decide
+  unevaluated, because one of its inputs no longer hashes as the row recorded (parent R196), or because the row records no
+  hashes, counts as having no base verdict, and E42 and E43 decide
   it.
 - E42 (approved; F16; from R103): with no base verdict, a failure is already there when the change touched none of
   the criterion's inputs: the statements and the implementation it was derived from.
@@ -348,10 +349,12 @@ E54, E57, E58, and E62 are decided before the other edges from `V`.
 
 The record (approved, Q59, revised by the Council, F17 and O55, from R82; and directed, the Council 2026-12-01, Q94,
 from parent R178): one row per criterion beside the functional spec, holding its ID, the test or eval case it records
-(the edges it covers are read from the case), its verdict, the commit its check ran at, the date, and the unsettled
-statements a `holds` rests on. A later commit leaves a row standing only when `git diff <commit>..HEAD` touches none of the
-criterion's inputs, its spec file, its mapped code, or its check; otherwise the row reads as unevaluated. E39 to E41
-read it at the base.
+(the edges it covers are read from the case), its verdict, the commit its check ran at, the date, the unsettled
+statements a `holds` rests on, and the hashes of its inputs (parent R196). The inputs are the criterion's spec file, its
+mapped code, and its check; `rules.mjs hash` computes the `Inputs` cell, the last column, and `rules.mjs stale
+--recorded` compares it with the files now (the piece spec is `src/verdicts/hash.spec.md`). A row stands only while
+every input still hashes as recorded, whatever commits came since; otherwise the row reads as unevaluated, and so does
+a row that records no hashes, as a row written by commit only did. E39 to E41 read it at the base.
 
 ```mermaid
 flowchart TD

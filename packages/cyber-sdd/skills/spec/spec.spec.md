@@ -145,7 +145,8 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Entry points:** the `spec` skill's Write call (primary), made by `feature`, beside Ask and Reconcile.
 - **Inputs:** each design criterion's verdict, and the edge and test verdicts `implement` returned as its evidence.
 - **Success:** each design criterion has one row in the design spec's `verdicts.md`, with the verdict as the call
-  carried it, the edge and test verdicts named as evidence, and the commit and the date; the rows written are returned.
+  carried it, the edge and test verdicts named as evidence, the commit, the date, and the hashes of its inputs; the rows
+  written are returned.
 - **Extensions:**
   - UC10.1 The verdict is `unevaluated` because the criterion has no collaboration graph in the realization or the Oracle found its collaboration thin: the row
     reads `unevaluated`, as carried (E78).
@@ -480,16 +481,16 @@ flowchart TD
 ```mermaid
 flowchart TD
   Rw([A Write carrying the verdicts `implement` returned for design criteria])
-  Rw -->|E77: one per touched design criterion| rec[One row per criterion written to verdicts.md, naming the edge and test verdicts it rests on, with the commit and the date]
+  Rw -->|E77: one per touched design criterion| rec[One row per criterion written to verdicts.md, naming the edge and test verdicts it rests on, with the commit, the date, and the hashes of its inputs]
   Rw -->|E78: a verdict, whatever it is| asis[Recorded as the call carried it, with no test run, no code read, and no verdict changed or re-derived]
-  Rw -->|E79: the Oracle's finding on a collaboration's coverage| mk[A coverage mark row recorded in verdicts.md when thin, or removed when no longer thin, with the commit and the date]
+  Rw -->|E79: the Oracle's finding on a collaboration's coverage| mk[A coverage mark row recorded in verdicts.md when thin, or removed when no longer thin, with the commit, the date, and the hashes of its inputs]
 ```
 
 - E77 (directed; the Council 2026-12-01, Q119 O102; from parent R192, R183; replaces the record of R79; revised by the Council
   2026-12-03, Q137 O136): a Write from the workflow carries each touched design criterion's verdict as `implement`
   returned it, with the edge and test verdicts that are its evidence, and `spec` writes one row per design criterion
-  to the design spec folder's `verdicts.md`, naming that evidence, with the commit and the date, and returns the rows
-  it wrote.
+  to the design spec folder's `verdicts.md`, naming that evidence, with the commit, the date, and the hashes of its
+  inputs (parent R196), and returns the rows it wrote.
 - E78 (directed; the Council 2026-12-01, Q119 O102; from parent R192, R112; replaces `spec.spec.md` E62 to E66 and E70
   to E72, which moved to `implement.spec.md` E68 to E76): `spec` judges nothing and runs no test: it records each
   verdict as the call carries it, including `unevaluated` for a criterion with no collaboration graph or a collaboration marked thin,
@@ -497,8 +498,8 @@ flowchart TD
 - E79 (directed; the Council 2026-12-04, Q160 O178; from parent R212, R208, R196): a Write from the workflow may carry
   the Oracle's finding that a design criterion's collaboration is thin. `spec` records it as a row in the `## Coverage
   marks` section of the design spec folder's `verdicts.md`: the criterion, `thin`, what the Oracle found, the date, and
-  the commit its inputs (the design spec and the realization) were read at, which is how the row goes stale (parent
-  R196, R82). When the Write carries that the collaboration is no longer thin, `spec` removes the criterion's row.
+  the commit, and the hashes of its inputs, the criterion's statement in the design spec and its section in the
+  realization, which is how the row goes stale (parent R196, R82): it stands only while both still hash as recorded. When the Write carries that the collaboration is no longer thin, `spec` removes the criterion's row.
   Either way `spec` changes no verdict row, never opens `realization.md`, and judges nothing.
 
 ### The Council's known-issue mark

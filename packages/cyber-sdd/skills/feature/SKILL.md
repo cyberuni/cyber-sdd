@@ -134,9 +134,8 @@ returns a conflict with a settled statement instead of resolving it.
    Follow a change of criteria through yourself, down to the test runner; notify no other workflow.
 4. **Run `implement`.** Call its gate, with the references to the touched design criteria, such as
    `feature-a#R1, R2?`, and the Oracle's thin mark when `verdicts.md` holds one: read the mark rows of the design spec's
-   `verdicts.md`, drop each row `node <this skill's folder>/scripts/rules.mjs stale --commit <the row's commit> --input
-   <the design spec> --input <the realization's path>` reports as stale (name the realization, never open it), and add
-   the rest to the Ask as `thin: R1`, such as `feature-a#R1, R2? thin: R1`. It reads the realization, selects the tests involved by script, runs the tests and evals, and
+   `verdicts.md`, drop each row `node <this skill's folder>/scripts/rules.mjs stale --recorded <the row's Inputs cell>` reports as
+   stale (the script hashes the realization; never open it), and add the rest to the Ask as `thin: R1`, such as `feature-a#R1, R2? thin: R1`. It reads the realization, selects the tests involved by script, runs the tests and evals, and
    returns one verdict per design criterion with the edge and test verdicts as evidence; report them as `implement`
    returns them. A failure already there at the change's
    base is reported apart and does not block. Judge nothing yourself. On a

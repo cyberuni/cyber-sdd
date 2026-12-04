@@ -1,15 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import {
-	alreadyFailing,
-	flakyRerun,
-	gate,
-	isStale,
-	isVerdict,
-	nextVerdict,
-	passesGate,
-	rollUp,
-	VERDICTS,
-} from './verdicts.js'
+import { alreadyFailing, flakyRerun, gate, isVerdict, nextVerdict, passesGate, rollUp, VERDICTS } from './verdicts.js'
 
 describe('roll-up (R174, R181, C17)', () => {
 	it('R174: the worst mapped verdict wins, in order strained, flaky, unevaluated, declined, known-failing, holds', () => {
@@ -68,22 +58,6 @@ describe('gate (K9, R112, R172, R173)', () => {
 	it('K9: every verdict is known', () => {
 		expect(VERDICTS.every(isVerdict)).toBe(true)
 		expect(isVerdict('maybe')).toBe(false)
-	})
-})
-
-describe('staleness (R82, R176)', () => {
-	it('R82: a changed file that is an input makes the row stale', () => {
-		expect(isStale(['a.ts', 'b.ts'], ['b.ts'])).toEqual({ stale: true, touched: ['b.ts'] })
-	})
-	it('R82: no changed input leaves the row standing', () => {
-		expect(isStale(['a.ts'], ['b.ts'])).toEqual({ stale: false, touched: [] })
-	})
-	it('R82: an input folder covers every file under it', () => {
-		expect(isStale(['src/x/y.ts'], ['src/x/']).stale).toBe(true)
-		expect(isStale(['src/xy.ts'], ['src/x']).stale).toBe(false)
-	})
-	it('R82: a leading ./ is ignored', () => {
-		expect(isStale(['a.ts'], ['./a.ts']).stale).toBe(true)
 	})
 })
 

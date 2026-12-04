@@ -297,10 +297,10 @@ criteria reference are written `spec C1` to `spec C10`.
 - **C16.** On Write with a deletion, the feature's spec folder is gone, each unsettled statement of another feature that
   referred to it was revised and recorded, and each settled one was returned as a conflict.
 - **C17.** On a Write recording design verdicts, the verdict record in the design spec folder has one row per design
-  criterion naming the edge and test verdicts it rests on, with the commit and the date, each verdict is the
+  criterion naming the edge and test verdicts it rests on, with the commit, the date, and the hashes of its inputs, each verdict is the
   one the call carried (none changed, re-derived, or judged, and no test run), and the reply returns the rows written.
 - **C21.** On a Write carrying the Oracle's thin finding, the `## Coverage marks` section of the design spec folder's
-  `verdicts.md` holds a row for the criterion with the commit and the date, and a Write carrying that the collaboration
+  `verdicts.md` holds a row for the criterion with the commit, the date, and the hashes of its inputs, and a Write carrying that the collaboration
   is no longer thin removed the row; no verdict row changed, and `spec` never opened `realization.md`.
 - **C18.** Run on its own by the Council, the reply gave the outcome the workflow's call would give for the same
   request, and for a new feature whose spec passes its gate it returned the references to send to `implement` without

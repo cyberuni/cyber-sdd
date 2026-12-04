@@ -1,0 +1,175 @@
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { formatInputs, hashInput, hashInputs, parseInputs, staleness } from './hash.js'
+
+let root: string
+const put = (path: string, text: string) => {
+	mkdirSync(dirname(join(root, path)), { recursive: true })
+	writeFileSync(join(root, path), text)
+}
+beforeEach(() => {
+	root = mkdtempSync(join(tmpdir(), 'hash-'))
+})
+afterEach(() => rmSync(root, { recursive: true, force: true }))
+
+describe('input hashes (R196)', () => {
+	it('E1: a file hashes by its bytes, so the same text hashes the same and a change does not', () => {
+		put('a.md', 'one')
+		put('b.md', 'one')
+		expect(hashInput(root, 'a.md')).toBe(hashInput(root, 'b.md'))
+		expect(hashInput(root, 'a.md')).toMatch(/^[0-9a-f]{12}$/)
+		put('b.md', 'two')
+		expect(hashInput(root, 'a.md')).not.toBe(hashInput(root, 'b.md'))
+	})
+	it('E2: a folder hashes by every file under it, by name and bytes, and skips node_modules and .git', () => {
+		put('src/x/a.ts', 'a')
+		const before = hashInput(root, 'src/x/')
+		put('src/x/node_modules/dep/index.js', 'ignored')
+		put('src/x/.git/HEAD', 'ignored')
+		expect(hashInput(root, 'src/x')).toBe(before)
+		put('src/x/deep/b.ts', 'b')
+		expect(hashInput(root, 'src/x')).not.toBe(before)
+	})
+	it('E2: renaming a file inside a folder changes the folder hash', () => {
+		put('d/a.ts', 'same')
+		const before = hashInput(root, 'd')
+		rmSync(join(root, 'd/a.ts'))
+		put('d/b.ts', 'same')
+		expect(hashInput(root, 'd')).not.toBe(before)
+	})
+	it('E3: a path that does not exist hashes as missing', () => {
+		expect(hashInput(root, 'nope.md')).toBe('missing')
+	})
+	it('E1: ./ and trailing slashes name the same input', () => {
+		put('a.md', 'x')
+		expect(hashInputs(root, ['./a.md'])).toEqual(hashInputs(root, ['a.md']))
+	})
+})
+
+describe('parts of a Markdown file (R196, R212)', () => {
+	const spec = `# Demo
+
+## Criteria
+
+- R1 (approved): first
+  continued here.
+- R2 (approved, G1): second.
+
+  A second paragraph, still R2.
+- R10 (assumed): tenth.
+
+## Other
+`
+	const realization = `# Realization
+
+## demo#R1
+
+- R1-E1 (induced) a -> b: [x](y.md).
+
+## demo#R2
+
+- R2-E1 (induced) a -> b: [x](y.md).
+
+## Untraced
+
+None.
+`
+	it('E8: a statement hashes by its own lines, so an edit to another statement leaves it alone', () => {
+		put('spec.md', spec)
+		const [r1, r2, r10] = ['R1', 'R2', 'R10'].map((id) => hashInput(root, `spec.md#${id}`))
+		expect(new Set([r1, r2, r10]).size).toBe(3)
+		put('spec.md', spec.replace('second.', 'second, reworded.'))
+		expect(hashInput(root, 'spec.md#R1')).toBe(r1)
+		expect(hashInput(root, 'spec.md#R10')).toBe(r10)
+		expect(hashInput(root, 'spec.md#R2')).not.toBe(r2)
+	})
+	it('E8: a statement holds its indented continuation, so an edit to it changes the hash', () => {
+		put('spec.md', spec)
+		const r1 = hashInput(root, 'spec.md#R1')
+		put('spec.md', spec.replace('continued here.', 'continued there.'))
+		expect(hashInput(root, 'spec.md#R1')).not.toBe(r1)
+	})
+	it('E9: a section hashes by the lines under its heading, so an edit to another section leaves it alone', () => {
+		put('realization.md', realization)
+		const [r1, r2] = ['R1', 'R2'].map((id) => hashInput(root, `realization.md#${id}`))
+		put('realization.md', realization.replace('R2-E1 (induced)', 'R2-E1 (directed)'))
+		expect(hashInput(root, 'realization.md#R1')).toBe(r1)
+		expect(hashInput(root, 'realization.md#R2')).not.toBe(r2)
+	})
+	it('E3: a statement or section that does not exist, or a part of a missing file or a folder, is missing', () => {
+		put('spec.md', spec)
+		put('d/a.md', 'x')
+		expect(hashInput(root, 'spec.md#R9')).toBe('missing')
+		expect(hashInput(root, 'nope.md#R1')).toBe('missing')
+		expect(hashInput(root, 'd#R1')).toBe('missing')
+	})
+	it('E4: a part keeps its #ID in the cell and reads back', () => {
+		put('spec.md', spec)
+		const hashes = hashInputs(root, ['./spec.md#R1'])
+		expect(hashes[0]?.path).toBe('spec.md#R1')
+		expect(parseInputs(formatInputs(hashes))).toEqual(hashes)
+		put('spec.md', spec.replace('first', 'first, reworded'))
+		expect(staleness(root, hashes)).toEqual({ stale: true, unknown: false, changed: ['spec.md#R1'] })
+	})
+})
+
+describe('the Inputs cell (R196)', () => {
+	it('E4: formats as path@hash entries and reads back the same', () => {
+		put('a.md', 'x')
+		put('src/b.ts', 'y')
+		const hashes = hashInputs(root, ['a.md', 'src/b.ts'])
+		const cell = formatInputs(hashes)
+		expect(cell).toMatch(/^a\.md@[0-9a-f]{12}; src\/b\.ts@[0-9a-f]{12}$/)
+		expect(parseInputs(cell)).toEqual(hashes)
+	})
+	it('E5: an empty cell, none, or a dash reads as no hashes', () => {
+		for (const cell of ['', '  ', 'none', '-']) expect(parseInputs(cell)).toEqual([])
+	})
+	it('E4: a path may hold an @, because the hash follows the last one', () => {
+		expect(parseInputs('node_modules/@x/y.js@0123456789ab')).toEqual([
+			{ path: 'node_modules/@x/y.js', hash: '0123456789ab' },
+		])
+	})
+	it('E7: a malformed entry throws instead of reading as fresh', () => {
+		for (const cell of ['a.md', 'a.md@xyz', '@0123456789ab', 'a.md@0123456789ab; b.md']) {
+			expect(() => parseInputs(cell)).toThrow(/malformed input hash/)
+		}
+	})
+})
+
+describe('staleness by hashes (R82, R176, R196)', () => {
+	it('E4: a row whose inputs hash as recorded stands', () => {
+		put('a.md', 'x')
+		expect(staleness(root, hashInputs(root, ['a.md']))).toEqual({ stale: false, unknown: false, changed: [] })
+	})
+	it('E6: a changed input makes the row stale and is named', () => {
+		put('a.md', 'x')
+		put('b.md', 'y')
+		const recorded = hashInputs(root, ['a.md', 'b.md'])
+		put('b.md', 'changed')
+		expect(staleness(root, recorded)).toEqual({ stale: true, unknown: false, changed: ['b.md'] })
+	})
+	it('E6: a change to a file under an input folder makes the row stale', () => {
+		put('src/x/a.ts', 'a')
+		const recorded = hashInputs(root, ['src/x'])
+		put('src/x/a.ts', 'b')
+		expect(staleness(root, recorded).stale).toBe(true)
+	})
+	it('E6: an input deleted since the row was recorded makes it stale', () => {
+		put('a.md', 'x')
+		const recorded = hashInputs(root, ['a.md'])
+		rmSync(join(root, 'a.md'))
+		expect(staleness(root, recorded).changed).toEqual(['a.md'])
+	})
+	it('E4: a change to a file that is not an input leaves the row standing, even after commits', () => {
+		put('a.md', 'x')
+		const recorded = hashInputs(root, ['a.md'])
+		put('other.md', 'new')
+		expect(staleness(root, recorded).stale).toBe(false)
+	})
+	it('E5: a row with no hashes, such as a commit-only row, is stale and unknown', () => {
+		expect(staleness(root, [])).toEqual({ stale: true, unknown: true, changed: [] })
+	})
+})

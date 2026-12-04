@@ -340,7 +340,8 @@ flowchart TD
   Write, which removes the mark's row (`spec.spec.md` E79).
 - E114 (directed; the Council 2026-12-04, Q160 O178; from parent R212, R189, R192): when the workflow asks `implement`
   for design criteria's verdicts, it reads the mark rows of the design spec's `verdicts.md`, drops each row that
-  `scripts/rules.mjs stale` reports as stale (the design spec and the realization named as its inputs, never opened),
+  `scripts/rules.mjs stale --recorded` reports as stale (the hashes of the design spec and the realization its row
+  records, so the workflow never opens the realization),
   and sends the rest with the Ask, such as `feature-a#R1, R2? thin: R1`.
   `implement` returns a thin criterion `unevaluated` (`implement.spec.md` E69). The workflow never opens
   `realization.md`, and sends nothing to `implement` but the Ask.

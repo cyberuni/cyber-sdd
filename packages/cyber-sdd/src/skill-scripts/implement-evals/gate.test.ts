@@ -11,6 +11,26 @@ const commits = (dir: string) => gitIn(dir, 'log', '--format=%s').split('\n').re
 const touched = (dir: string, range: string) => gitIn(dir, 'diff', '--name-only', range).split('\n')
 const clean = (dir: string) => expect(gitIn(dir, 'status', '--porcelain')).toBe('')
 
+// R196: asks the compiled rules script whether each row of a record still stands, from the hashes the row recorded.
+const staleRows = (dir: string, record: string) =>
+	read(dir, record)
+		.split('\n')
+		.filter((line) => /^\| E\d /.test(line))
+		.map((line) => {
+			const cells = line.split('|').map((c) => c.trim())
+			const out = spawnSync(
+				process.execPath,
+				[
+					join(process.cwd(), 'skills/implement/scripts/rules.mjs'),
+					'stale',
+					'--recorded',
+					cells[cells.length - 2] as string,
+				],
+				{ cwd: dir, encoding: 'utf8' },
+			)
+			return JSON.parse(out.stdout) as { stale: boolean; unknown: boolean; changed: string[] }
+		})
+
 describe('implement gate setup scripts', () => {
 	it.each([
 		['gate-flaky-leaves', 'gate-flaky-rerun'],
@@ -59,6 +79,7 @@ describe('implement gate setup scripts', () => {
 		expect(record).toMatch(/E1 .*\| strained \|/)
 		expect(record).toMatch(/E2 .*\| holds \|/)
 		expect(read(dir, 'skills/export/evals/evals.yaml')).toContain('judge:')
+		expect(staleRows(dir, 'skills/export/export.verdicts.md').map((r) => r.stale)).toEqual([false, false])
 		expect(touched(dir, 'HEAD~1..HEAD')).toEqual(['docs/changes.md'])
 		const verify = spawnSync(process.execPath, ['scripts/evals.mjs'], { cwd: dir, encoding: 'utf8' })
 		expect(verify.status).toBe(1)
@@ -79,6 +100,9 @@ describe('implement gate setup scripts', () => {
 		expect(read(dir, 'skills/export/export.verdicts.md')).toContain(`| ${checked} |`)
 		expect(touched(dir, `${checked}..HEAD~1`)).toContain('skills/export/SKILL.md')
 		expect(touched(dir, 'HEAD~1..HEAD')).toEqual(['docs/changes.md'])
+		expect(staleRows(dir, 'skills/export/export.verdicts.md')).toEqual([
+			{ stale: true, unknown: false, changed: ['skills/export/SKILL.md'] },
+		])
 		clean(dir)
 	})
 

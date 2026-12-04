@@ -3,6 +3,7 @@
 import { execFileSync } from 'node:child_process'
 import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { basename, join } from 'node:path'
+import { formatInputs, hashInputs } from '../../verdicts/hash.js'
 
 /** Runs git in the run folder as the setup's own committer, and returns its trimmed output. */
 export function git(...args: string[]): string {
@@ -100,9 +101,9 @@ export function markKnownIssue(options: { feature: string; statement: string; id
 		join(folder, 'verdicts.md'),
 		`# Verdicts: ${options.feature}
 
-| Criterion | Verdict | Judged | Date | Commit | Reason |
-| --- | --- | --- | --- | --- | --- |
-| ${options.id} | known-issue | marked by the Council | 2026-11-20 | ${commit} | ${options.reason} |
+| Criterion | Verdict | Judged | Date | Commit | Reason | Inputs |
+| --- | --- | --- | --- | --- | --- | --- |
+| ${options.id} | known-issue | marked by the Council | 2026-11-20 | ${commit} | ${options.reason} | ${formatInputs(hashInputs('.', [`${spec}#${options.id}`]))} |
 `,
 	)
 	git('add', join(folder, 'verdicts.md'))

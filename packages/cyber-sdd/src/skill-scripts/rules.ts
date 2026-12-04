@@ -1,28 +1,23 @@
 #!/usr/bin/env node
 // The deterministic verdict rules (parent spec R184) as a CLI. It parses arguments and prints JSON; the rules are in src/verdicts/.
-// Usage: rules.mjs roll-up [--thin] <verdict>... | gate <verdict>... | stale --commit <sha> --input <path>...
+// Usage: rules.mjs roll-up [--thin] <verdict>... | gate <verdict>... | hash --input <path>... | stale --recorded <the row's Inputs cell>
 //   | already-failing --base <verdict|none> --touched <yes|no> | flaky --result pass|fail ...
 //   | next --standing <verdict|none> --run <verdict> | config get <key> | config set <key> <value> [--user]
 import { execFileSync } from 'node:child_process'
 import { homedir } from 'node:os'
 import { type ConfigLocation, getConfig, isKey, setConfig } from '../verdicts/config.js'
+import { formatInputs, hashInputs, parseInputs, staleness } from '../verdicts/hash.js'
 import {
 	alreadyFailing,
 	type BaseVerdict,
 	flakyRerun,
 	gate,
-	isStale,
 	isVerdict,
 	nextVerdict,
 	rollUp,
 	type Verdict,
 } from '../verdicts/verdicts.js'
-
-class UsageError extends Error {}
-
-const out = (v: unknown): void => {
-	process.stdout.write(`${JSON.stringify(v)}\n`)
-}
+import { main, one, parse, UsageError } from './cli.js'
 
 function verdict(v: string | undefined): Verdict {
 	if (v === undefined || !isVerdict(v)) throw new UsageError(`unknown verdict: ${v ?? '(missing)'}`)
@@ -31,34 +26,6 @@ function verdict(v: string | undefined): Verdict {
 
 function base(v: string | undefined): BaseVerdict {
 	return v === 'none' ? 'none' : verdict(v)
-}
-
-// Splits `--name value` flags from positionals; a flag may repeat. `--user` is a bare flag.
-function parse(args: string[], bare: string[] = []): { flags: Map<string, string[]>; rest: string[] } {
-	const flags = new Map<string, string[]>()
-	const rest: string[] = []
-	for (let i = 0; i < args.length; i++) {
-		const a = args[i] as string
-		if (!a.startsWith('--')) {
-			rest.push(a)
-			continue
-		}
-		const name = a.slice(2)
-		if (bare.includes(name)) {
-			flags.set(name, [...(flags.get(name) ?? []), 'true'])
-			continue
-		}
-		const value = args[++i]
-		if (value === undefined) throw new UsageError(`--${name} needs a value`)
-		flags.set(name, [...(flags.get(name) ?? []), value])
-	}
-	return { flags, rest }
-}
-
-function one(flags: Map<string, string[]>, name: string): string {
-	const v = flags.get(name)
-	if (v?.length !== 1) throw new UsageError(`--${name} is required once`)
-	return v[0] as string
 }
 
 function location(): ConfigLocation {
@@ -81,15 +48,20 @@ function run(argv: string[]): unknown {
 		}
 		case 'gate':
 			return gate(args.map(verdict))
-		case 'stale': {
+		case 'hash': {
 			const { flags } = parse(args)
-			const commit = one(flags, 'commit')
 			const inputs = flags.get('input') ?? []
 			if (inputs.length === 0) throw new UsageError('--input is required at least once')
-			const changed = execFileSync('git', ['diff', '--name-only', `${commit}..HEAD`], { encoding: 'utf8' })
-				.split('\n')
-				.filter(Boolean)
-			return isStale(changed, inputs)
+			return { inputs: formatInputs(hashInputs(process.cwd(), inputs)) }
+		}
+		case 'stale': {
+			const { flags } = parse(args)
+			// A row that records only a commit, written before R196, has no hashes to compare: stale and unknown.
+			const recorded = flags.has('recorded') ? one(flags, 'recorded') : ''
+			if (recorded === '' && !flags.has('commit') && !flags.has('recorded')) {
+				throw new UsageError("--recorded is required: the row's Inputs cell")
+			}
+			return staleness(process.cwd(), parseInputs(recorded))
 		}
 		case 'already-failing': {
 			const { flags } = parse(args)
@@ -128,9 +100,4 @@ function run(argv: string[]): unknown {
 	}
 }
 
-try {
-	out(run(process.argv.slice(2)))
-} catch (e) {
-	process.stderr.write(`${e instanceof Error ? e.message : String(e)}\n`)
-	process.exitCode = e instanceof UsageError ? 2 : 1
-}
+main(() => run(process.argv.slice(2)))

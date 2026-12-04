@@ -19,8 +19,8 @@ says.
    its reason, for the Council to pick up. List none when it has none.
 4. **Find what changed since the save.** Compare the checkpoint's commit with HEAD. When files changed, call
    `implement`'s Reconcile on the changed code, and reconcile the statements it induces with the spec as `update`
-   does for an edit of the implementation. Run again each verdict that a later commit made
-   unevaluated. When the changes already complete the next step, tell the Council and stop.
+   does for an edit of the implementation. Run again each verdict whose row no longer
+   stands: its inputs hash differently from its `Inputs` cell, or it records none. When the changes already complete the next step, tell the Council and stop.
 5. **Continue** from the checkpoint's next step, through the loop of the command the work was in.
 
 ## Done when

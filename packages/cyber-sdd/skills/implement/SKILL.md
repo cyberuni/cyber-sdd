@@ -112,18 +112,22 @@ Only the test runner decides whether a criterion is met; no subagent judges one.
    (E57, E58, E62).
 7. A failure already there is one that also fails at the change's base: run a deterministic test there. For an eval, do not run it at the
    base: its row standing at the base is its base verdict, even when this run disagrees with it (E39). Judge which of the criterion's inputs (its spec file, its mapped code,
-   its check) the change touched. A base row whose commit `stale` reports as touched counts as no base verdict (use
-   `none`). Then run `node <this skill's folder>/scripts/rules.mjs already-failing --base <verdict|none> --touched yes|no`. When
+   its check) the change touched. A base row that `node <this skill's folder>/scripts/rules.mjs stale --recorded <the row's Inputs cell>`
+   reports as stale counts as no base verdict (use `none`); so does a row with no hashes (`unknown`). Then run `node <this skill's folder>/scripts/rules.mjs already-failing --base <verdict|none> --touched yes|no`. When
    `alreadyFailing` is true, mark it `known-failing` with its reason, report it apart from the change's own failures,
    and do not let it fail the gate.
 8. Record one row per criterion in the verdict record beside the functional spec (`<name>.verdicts.md` beside
    `<name>.spec.md`): the ID, the test or eval case it records, the verdict (`holds`, `strained` with its kind per
    C22 of the criteria governance, `flaky`, `known-failing`, or `unevaluated`; `declined` and `known-issue` come only
-   from the Council, per C24 and parent R173), the commit (HEAD) the check ran at, the date, the judge model of a verdict a model decided, and the
-   unsettled statements a `holds` rests on, written in the row itself (`none` when there are none). A criterion
-   that is itself unsettled, such as an `assumed` one, counts as a statement its own `holds` rests on. Name each criterion's inputs, and run `node <this skill's folder>/scripts/rules.mjs stale --commit <the
-   row's commit> --input <path>...` before trusting a standing row: when `stale` is true, the row reads as
-   `unevaluated` (the record in implement.spec.md).
+   from the Council, per C24 and parent R173), the commit (HEAD) the check ran at, the date, the judge model of a verdict a model decided, the
+   unsettled statements a `holds` rests on, written in the row itself (`none` when there are none), and the hashes of
+   the row's inputs in the last column, `Inputs`. A criterion that is itself unsettled, such as an `assumed` one,
+   counts as a statement its own `holds` rests on. Name each criterion's inputs (its spec file, its mapped code, its
+   check), and write the cell as `node <this skill's folder>/scripts/rules.mjs hash --input <path>...` prints it,
+   with the paths as they are at the commit the check ran at. Before trusting a standing row, run `node <this skill's
+   folder>/scripts/rules.mjs stale --recorded <the row's Inputs cell>`: when `stale` is true, the row reads as
+   `unevaluated`; it is also stale, with `unknown` true, when the row records no hashes, as a row written by commit
+   only did (the record in implement.spec.md).
 9. The Council's known-issue mark: when the call carries one (the criterion, the mark, and the Council's reason), or
    the Council marks a failing criterion `known-issue` while running `/implement` on its own, write `known-issue` with
    the reason to that criterion's row in `<name>.verdicts.md`, as step 8 records a row (implement.spec.md E63, E64).
@@ -168,8 +172,8 @@ criteria a change touches (implement.spec.md E65 to E77). Read the realization y
 - **C1.** No statement induced from code was written to a design spec; induced statements were returned to the caller.
 - **C2.** Each induced statement names a file and a symbol, and each induced purpose or goal is marked for the
   Council.
-- **C3.** No subagent judged a criterion, and the gate's verdict rows carry the commit the check ran at, and no failure without a reproducing run, where one is
-  required, counted.
+- **C3.** No subagent judged a criterion, the gate's verdict rows carry the commit the check ran at and the hashes
+  of their inputs, and no failure without a reproducing run, where one is required, counted.
 - **C4.** When the code a Write changed is an agent skill, it was built or changed by the method `sdd2.skill-method`
   names (by default, the `skill` skill of `cyber-agentkit`), not edited by hand.
 - **C5.** On Ask with a feature to delete, the reply gave the feature's code and tests, each part another feature also

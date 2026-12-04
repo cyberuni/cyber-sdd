@@ -3,9 +3,10 @@
 globalThis.__SKILL_SCRIPT__ = {"package":null,"bin":null,"version":"0.2.0","entry":"skills/config-sdd/scripts/rules.mjs","commands":{}};
 import { execFileSync } from "node:child_process";
 import { homedir } from "node:os";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-//#region src/verdicts/config.ts
+import { createHash } from "node:crypto";
+// src/verdicts/config.ts
 const DEFAULTS = { flakyReruns: 5 };
 function isKey(key) {
 	return Object.hasOwn(DEFAULTS, key);
@@ -68,8 +69,94 @@ function setConfig(key, raw, where, loc) {
 		path
 	};
 }
-//#endregion
-//#region src/verdicts/verdicts.ts
+// src/verdicts/hash.ts
+const sha = (data) => createHash("sha256").update(data).digest("hex").slice(0, 12);
+const SKIPPED = /* @__PURE__ */ new Set([".git", "node_modules"]);
+function filesUnder(dir, prefix = "") {
+	return readdirSync(dir, { withFileTypes: true }).filter((e) => !SKIPPED.has(e.name)).flatMap((e) => {
+		const rel = prefix === "" ? e.name : `${prefix}/${e.name}`;
+		return e.isDirectory() ? filesUnder(join(dir, e.name), rel) : [rel];
+	});
+}
+const normalize = (p) => p.replace(/^\.\//, "").replace(/\/+$/, "");
+const escape = (id) => id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+/** The lines of a statement (`- R7 ...` and the lines indented under it) or of a section (its heading to the next of its level). */
+function part(text, id) {
+	const lines = text.split(/\r?\n/);
+	const statement = new RegExp(`^- ${escape(id)}(?=[ (:])`);
+	const at = lines.findIndex((l) => statement.test(l));
+	if (at >= 0) {
+		let end = at + 1;
+		while (end < lines.length && (lines[end] === "" || /^\s/.test(lines[end]))) end++;
+		while (end > at + 1 && lines[end - 1] === "") end--;
+		return lines.slice(at, end).join("\n");
+	}
+	const heading = new RegExp(`^(#{1,6}) (?:.*#)?${escape(id)}\\s*$`);
+	const h = lines.findIndex((l) => heading.test(l));
+	if (h < 0) return void 0;
+	const level = (heading.exec(lines[h])?.[1]).length;
+	let end = h + 1;
+	while (end < lines.length && !new RegExp(`^#{1,${level}} `).test(lines[end])) end++;
+	return lines.slice(h, end).join("\n").trimEnd();
+}
+/** The hash of one input, or `missing`. */
+function hashInput(root, input) {
+	const hash = input.lastIndexOf("#");
+	if (hash > 0 && /^[A-Za-z][\w-]*$/.test(input.slice(hash + 1))) {
+		const file = join(root, normalize(input.slice(0, hash)));
+		if (!existsSync(file) || statSync(file).isDirectory()) return "missing";
+		const found = part(readFileSync(file, "utf8"), input.slice(hash + 1));
+		return found === void 0 ? "missing" : sha(found);
+	}
+	const path = join(root, normalize(input));
+	if (!existsSync(path)) return "missing";
+	if (!statSync(path).isDirectory()) return sha(readFileSync(path));
+	const lines = filesUnder(path).sort().map((f) => `${f}:${sha(readFileSync(join(path, f)))}`);
+	return sha(lines.join("\n"));
+}
+/** The hashes of the inputs now. A part keeps its `#<ID>` after the normalized path. */
+function hashInputs(root, inputs) {
+	return inputs.map((i) => {
+		const at = i.lastIndexOf("#");
+		return {
+			path: at > 0 && /^[A-Za-z][\w-]*$/.test(i.slice(at + 1)) ? `${normalize(i.slice(0, at))}${i.slice(at)}` : normalize(i),
+			hash: hashInput(root, i)
+		};
+	});
+}
+/** The text a row records in its `Inputs` cell: `<path>@<hash>` entries separated by `; `. */
+function formatInputs(hashes) {
+	return hashes.map((h) => `${h.path}@${h.hash}`).join("; ");
+}
+/** Reads an `Inputs` cell back. An empty cell, `none`, or `-` reads as no hashes. Throws on a malformed entry. */
+function parseInputs(cell) {
+	const text = cell.trim();
+	if (text === "" || text === "none" || text === "-") return [];
+	return text.split(";").map((entry) => {
+		const e = entry.trim();
+		const at = e.lastIndexOf("@");
+		const hash = e.slice(at + 1);
+		if (at <= 0 || !/^([0-9a-f]{12}|missing)$/.test(hash)) throw new Error(`malformed input hash: ${e}`);
+		return {
+			path: e.slice(0, at),
+			hash
+		};
+	});
+}
+function staleness(root, recorded) {
+	if (recorded.length === 0) return {
+		stale: true,
+		unknown: true,
+		changed: []
+	};
+	const changed = recorded.filter((r) => hashInput(root, r.path) !== r.hash).map((r) => r.path);
+	return {
+		stale: changed.length > 0,
+		unknown: false,
+		changed
+	};
+}
+// src/verdicts/verdicts.ts
 const VERDICTS = [
 	"strained",
 	"flaky",
@@ -115,15 +202,6 @@ function gate(verdicts) {
 		blocking
 	};
 }
-function isStale(changedFiles, inputs) {
-	const norm = (p) => p.replace(/^\.\//, "").replace(/\/+$/, "");
-	const roots = inputs.map(norm);
-	const touched = changedFiles.map(norm).filter((f) => roots.some((r) => f === r || f.startsWith(`${r}/`)));
-	return {
-		stale: touched.length > 0,
-		touched
-	};
-}
 function alreadyFailing(base, changeTouchedInputs) {
 	if (base === "none" || base === "unevaluated") return !changeTouchedInputs;
 	return base !== "holds";
@@ -155,19 +233,11 @@ function nextVerdict(standing, run) {
 		run
 	};
 }
-//#endregion
-//#region src/skill-scripts/rules.ts
+// src/skill-scripts/cli.ts
 var UsageError = class extends Error {};
 const out = (v) => {
 	process.stdout.write(`${JSON.stringify(v)}\n`);
 };
-function verdict(v) {
-	if (v === void 0 || !isVerdict(v)) throw new UsageError(`unknown verdict: ${v ?? "(missing)"}`);
-	return v;
-}
-function base(v) {
-	return v === "none" ? "none" : verdict(v);
-}
 function parse(args, bare = []) {
 	const flags = /* @__PURE__ */ new Map();
 	const rest = [];
@@ -196,6 +266,23 @@ function one(flags, name) {
 	if (v?.length !== 1) throw new UsageError(`--${name} is required once`);
 	return v[0];
 }
+/** Runs a command, prints its result as JSON, and sets the exit code: 2 for a usage error, 1 for any other failure. */
+function main(run) {
+	try {
+		out(run());
+	} catch (e) {
+		process.stderr.write(`${e instanceof Error ? e.message : String(e)}\n`);
+		process.exitCode = e instanceof UsageError ? 2 : 1;
+	}
+}
+// src/skill-scripts/rules.ts
+function verdict(v) {
+	if (v === void 0 || !isVerdict(v)) throw new UsageError(`unknown verdict: ${v ?? "(missing)"}`);
+	return v;
+}
+function base(v) {
+	return v === "none" ? "none" : verdict(v);
+}
 function location() {
 	let repoRoot = process.cwd();
 	try {
@@ -221,16 +308,17 @@ function run(argv) {
 			return rollUp(rest.map(verdict), flags.has("thin"));
 		}
 		case "gate": return gate(args.map(verdict));
-		case "stale": {
+		case "hash": {
 			const { flags } = parse(args);
-			const commit = one(flags, "commit");
 			const inputs = flags.get("input") ?? [];
 			if (inputs.length === 0) throw new UsageError("--input is required at least once");
-			return isStale(execFileSync("git", [
-				"diff",
-				"--name-only",
-				`${commit}..HEAD`
-			], { encoding: "utf8" }).split("\n").filter(Boolean), inputs);
+			return { inputs: formatInputs(hashInputs(process.cwd(), inputs)) };
+		}
+		case "stale": {
+			const { flags } = parse(args);
+			const recorded = flags.has("recorded") ? one(flags, "recorded") : "";
+			if (recorded === "" && !flags.has("commit") && !flags.has("recorded")) throw new UsageError("--recorded is required: the row's Inputs cell");
+			return staleness(process.cwd(), parseInputs(recorded));
 		}
 		case "already-failing": {
 			const { flags } = parse(args);
@@ -272,11 +360,5 @@ function run(argv) {
 		default: throw new UsageError(`unknown subcommand: ${cmd ?? "(none)"}`);
 	}
 }
-try {
-	out(run(process.argv.slice(2)));
-} catch (e) {
-	process.stderr.write(`${e instanceof Error ? e.message : String(e)}\n`);
-	process.exitCode = e instanceof UsageError ? 2 : 1;
-}
-//#endregion
+main(() => run(process.argv.slice(2)));
 export {};

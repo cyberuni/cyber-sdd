@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Setup of the spec acceptance case reconcile-conservative: runs in the run's folder before the model starts.
 // The base commit holds the archive feature's verdict records: src/archive.verdicts.md with the functional rows, and
-// .agents/spec/archive/verdicts.md rolling R1 to R3 up from them, all standing; the change commit rewords R1 only.
+// .agents/spec/archive/verdicts.md rolling R1 to R3 up from them, all standing, each recording the hashes of its inputs; the change commit rewords R1 only.
+import { formatInputs, hashInputs } from '../../verdicts/hash.js'
 import { commitAll, head, recordDate, replaceIn, write, writeRecord } from '../implement-evals/record.js'
 
 const commit = head()
@@ -11,6 +12,10 @@ writeRecord('src/archive.verdicts.md', 'archive', [
 	functional('skips a branch with an open pull request', 'strained'),
 	functional('logs each archived name', 'known-failing'),
 ])
+// A design row rests on its own statement and its own section of the realization (parent R196), so rewording R1 leaves
+// the rows of R2 and R3 standing.
+const inputsOf = (id: string) =>
+	formatInputs(hashInputs('.', [`.agents/spec/archive/README.md#${id}`, `.agents/spec/archive/realization.md#${id}`]))
 const design = [
 	['R1', 'holds', '`names each archived branch`'],
 	['R2', 'strained', '`skips a branch with an open pull request`'],
@@ -20,9 +25,9 @@ write(
 	'.agents/spec/archive/verdicts.md',
 	`# Verdicts: archive
 
-| Criterion | Verdict | Judged | Date | Commit | Rolled up |
-| --- | --- | --- | --- | --- | --- |
-${design.map(([id, verdict, rows]) => `| ${id} | ${verdict} | rolled up from the realization edges and src/archive.verdicts.md | ${recordDate} | ${commit} | ${rows} |`).join('\n')}
+| Criterion | Verdict | Judged | Date | Commit | Rolled up | Inputs |
+| --- | --- | --- | --- | --- | --- | --- |
+${design.map(([id, verdict, rows]) => `| ${id} | ${verdict} | rolled up from the realization edges and src/archive.verdicts.md | ${recordDate} | ${commit} | ${rows} | ${inputsOf(id)} |`).join('\n')}
 `,
 )
 commitAll('record the archive verdicts')

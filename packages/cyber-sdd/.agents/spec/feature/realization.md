@@ -246,7 +246,9 @@ split (parent R209). An edge's tests are the eval cases of the called piece, car
 - R102-E2 (induced, from mapping.md R102) feature -> implement: [implement UC5](../../../skills/implement/implement.spec.md#uc5--decide-the-criterias-verdicts-a1). Tests: implement cases `gate-known-failing`, `gate-own-failure`, `gate-no-base-untouched`, `gate-no-base-touched`, `gate-eval-base-reuse`.
 - R102-E3 (induced, from src/verdicts/verdicts.ts gate) implement -> script `src/verdicts`: [implement UC5](../../../skills/implement/implement.spec.md#uc5--decide-the-criterias-verdicts-a1). The script has no piece spec yet.
 - R102-E4 (induced, from src/realization/select.ts reverseIndex) implement -> script `src/realization`: [select UC2](../../../src/realization/select.spec.md#uc2--find-the-design-criteria-a-change-touches-a1). Tests: vitest tests `src/realization/select.test.ts#E7`, `src/realization/select.test.ts#E8`, `src/realization/select.test.ts#E9`, `src/realization/select.test.ts#E10`, `src/realization/select.test.ts#E11`.
+- R102-E5 (induced, from src/verdicts/hash.ts hashInputs) implement -> script `src/verdicts`: [hash UC1](../../../src/verdicts/hash.spec.md#uc1--record-the-hashes-a-row-rests-on-a1-a2). Tests: vitest tests `src/verdicts/hash.test.ts#E1`, `src/verdicts/hash.test.ts#E2`, `src/verdicts/hash.test.ts#E3`, `src/verdicts/hash.test.ts#E4`.
+- R102-E6 (induced, from src/verdicts/hash.ts staleness) implement -> script `src/verdicts`: [hash UC2](../../../src/verdicts/hash.spec.md#uc2--decide-whether-a-standing-row-still-stands-a1-a2). Tests: vitest tests `src/verdicts/hash.test.ts#E4`, `src/verdicts/hash.test.ts#E5`, `src/verdicts/hash.test.ts#E6`, `src/verdicts/hash.test.ts#E7`.
 
 ## Untraced
 
-None: every design criterion of the feature spec has a collaboration graph above (47 criteria, 95 edges).
+None: every design criterion of the feature spec has a collaboration graph above (47 criteria, 97 edges).

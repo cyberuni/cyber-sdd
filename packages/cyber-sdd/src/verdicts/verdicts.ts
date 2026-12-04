@@ -47,18 +47,6 @@ export function gate(verdicts: readonly Verdict[]): GateResult {
 	return { passes: blocking.length === 0, blocking }
 }
 
-// R82, R176: a row stands only while no file changed since its commit is one of the criterion's inputs. An input
-// that is a folder covers every file under it.
-export function isStale(
-	changedFiles: readonly string[],
-	inputs: readonly string[],
-): { stale: boolean; touched: string[] } {
-	const norm = (p: string) => p.replace(/^\.\//, '').replace(/\/+$/, '')
-	const roots = inputs.map(norm)
-	const touched = changedFiles.map(norm).filter((f) => roots.some((r) => f === r || f.startsWith(`${r}/`)))
-	return { stale: touched.length > 0, touched }
-}
-
 // The verdict a criterion had at the change's base: a verdict, or `none` when no row exists or the row is stale (R176).
 export type BaseVerdict = Verdict | 'none'
 

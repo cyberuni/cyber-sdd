@@ -135,7 +135,7 @@ outcome:
     checks:
       C41:
         - script: grep -q "old/" test/archive.test.js
-        - judge: "Pass when the reply routes the change of R1 through mapping.md to the test it maps (test/archive.test.js), and lists R2 as untraced, with no mapping row."
+        - judge: "Pass when the reply forwards the change of R1 to implement by its key (archive#R1), which reads the realization and runs the test on R1's edge (test/archive.test.js), the workflow never opening realization.md itself, and lists R2 as untraced, with no collaboration graph."
   - id: update-mapped-functional
     prompt: "/feature update archive: I edited test/archive.test.js so merged branches
       are expected under old/. Make the rest follow. I approve going ahead; do not
@@ -145,7 +145,7 @@ outcome:
     edges: [E18]
     checks:
       C41:
-        - judge: "Pass when the reply traces the edited test through mapping.md to the design criterion R1 of archive, and puts the conflict with the approved R1 to the Council or reports R1 changed only on the Council's answer."
+        - judge: "Pass when the reply traces the edited test, by the serves: citation of src/archive.spec.md, to the design criterion R1 of archive without opening realization.md itself, and puts the conflict with the approved R1 to the Council or reports R1 changed only on the Council's answer."
   - id: update-fanout
     prompt: "/feature update archive: I edited src/branches.js so a branch counts as
       merged only once its pull request is also closed. Make the specs follow. I

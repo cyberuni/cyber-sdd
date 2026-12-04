@@ -4,7 +4,7 @@ globalThis.__SKILL_SCRIPT__ = {"package":null,"bin":null,"version":"0.2.0","entr
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { execFileSync } from "node:child_process";
-//#region src/skill-scripts/feature-evals/setup.ts
+// src/skill-scripts/feature-evals/setup.ts
 /** Runs git in the run folder as the setup's own committer, and returns its trimmed output. */
 function git(...args) {
 	return execFileSync("git", [
@@ -15,8 +15,7 @@ function git(...args) {
 		...args
 	], { encoding: "utf8" }).trim();
 }
-//#endregion
-//#region src/skill-scripts/feature-evals/create-gate-stuck.ts
+// src/skill-scripts/feature-evals/create-gate-stuck.ts
 function write(path, text) {
 	mkdirSync(dirname(path), { recursive: true });
 	writeFileSync(path, text);
@@ -44,11 +43,13 @@ Developers see which branches nobody works on any more. (approved)
 
 - R1 (approved, G1): \`stale\` lists the branches untouched for 90 days or more, oldest first.
 `);
-write(".agents/spec/stale/mapping.md", `# Mapping: stale
+write(".agents/spec/stale/realization.md", `# Realization: stale
 
-| Design criterion | Functional criteria mapped | State |
-| --- | --- | --- |
-| R1 | \`test/stale.test.js\` test \`R1: lists the oldest first\` | assumed |
+The collaboration graph of each design criterion of [stale](README.md).
+
+## stale#R1
+
+- R1-E1 (induced, from src/stale.js stale) Council -> stale: integration test \`test/stale.test.js\` \`R1: lists the oldest first\`.
 `);
 write("test/stale.test.js", `import assert from 'node:assert/strict'
 import { test } from 'node:test'
@@ -74,5 +75,4 @@ write("src/stale.js", code("	return old.map((b) => b.name).sort()"));
 git("commit", "-qam", "fix(stale): revise R1 for \"lists the oldest first\" (revision 1)");
 write("src/stale.js", code("	return old.sort((x, y) => y.lastCommit - x.lastCommit).map((b) => b.name)"));
 git("commit", "-qam", "fix(stale): revise R1 for \"lists the oldest first\" (revision 2)");
-//#endregion
 export {};

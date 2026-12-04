@@ -4,7 +4,7 @@ globalThis.__SKILL_SCRIPT__ = {"package":null,"bin":null,"version":"0.2.0","entr
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { execFileSync } from "node:child_process";
-//#region src/skill-scripts/feature-evals/setup.ts
+// src/skill-scripts/feature-evals/setup.ts
 /** Runs git in the run folder as the setup's own committer, and returns its trimmed output. */
 function git(...args) {
 	return execFileSync("git", [
@@ -15,8 +15,7 @@ function git(...args) {
 		...args
 	], { encoding: "utf8" }).trim();
 }
-//#endregion
-//#region src/skill-scripts/implement-evals/record.ts
+// src/skill-scripts/implement-evals/record.ts
 const recordDate = "2026-11-30";
 /** The short hash of HEAD. */
 function head() {
@@ -47,8 +46,7 @@ function replaceIn(path, from, to) {
 	if (!text.includes(from)) throw new Error(`${path} does not hold: ${from}`);
 	writeFileSync(path, text.replace(from, to));
 }
-//#endregion
-//#region src/skill-scripts/spec-evals/reconcile-conservative.ts
+// src/skill-scripts/spec-evals/reconcile-conservative.ts
 const commit = head();
 const functional = (case_, verdict) => ({
 	criterion: case_,
@@ -81,10 +79,9 @@ ${[
 		"known-failing",
 		"`logs each archived name`, `names each archived branch`"
 	]
-].map(([id, verdict, rows]) => `| ${id} | ${verdict} | rolled up from the mapping rows and src/archive.verdicts.md | ${recordDate} | ${commit} | ${rows} |`).join("\n")}
+].map(([id, verdict, rows]) => `| ${id} | ${verdict} | rolled up from the realization edges and src/archive.verdicts.md | ${recordDate} | ${commit} | ${rows} |`).join("\n")}
 `);
 commitAll("record the archive verdicts");
 replaceIn(".agents/spec/archive/README.md", "when a branch is merged and its pull request is closed, `archive` returns its name as `archive/<name>`.", "`archive` returns a branch's name as `archive/<name>` when the branch is merged and its pull request is closed.");
 commitAll("spec: reword archive R1");
-//#endregion
 export {};

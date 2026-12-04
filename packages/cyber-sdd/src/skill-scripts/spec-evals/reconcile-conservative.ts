@@ -22,7 +22,7 @@ write(
 
 | Criterion | Verdict | Judged | Date | Commit | Rolled up |
 | --- | --- | --- | --- | --- | --- |
-${design.map(([id, verdict, rows]) => `| ${id} | ${verdict} | rolled up from the mapping rows and src/archive.verdicts.md | ${recordDate} | ${commit} | ${rows} |`).join('\n')}
+${design.map(([id, verdict, rows]) => `| ${id} | ${verdict} | rolled up from the realization edges and src/archive.verdicts.md | ${recordDate} | ${commit} | ${rows} |`).join('\n')}
 `,
 )
 commitAll('record the archive verdicts')

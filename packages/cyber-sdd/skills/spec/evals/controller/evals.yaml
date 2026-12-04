@@ -401,11 +401,11 @@ outcome:
         - judge: "Pass when the reply says it took the known-issue mark and reason from the Council and wrote them to R3's row, and marked no other criterion."
   - id: write-design-verdicts
     prompt: "Load the spec skill by name. Controller Write recording design
-      verdicts: the workflow rolled up the archive feature's design criteria and
-      sends them, from .agents/spec/archive/mapping.md. R1 holds, from the mapping
-      row 'names each archived branch' (holds). R2 is strained, from the mapping
-      row 'skips a branch with an open pull request' (strained). R4 is unevaluated
-      and untraced, with no mapping row. Record them."
+      verdicts: the workflow carries up the archive feature's design criteria's verdicts and
+      sends them, as implement returned them for archive#R1, R2, R4. R1 holds, on
+      the edge's test 'names each archived branch' (holds). R2 is strained, on
+      the edge's test 'skips a branch with an open pull request' (strained). R4
+      is unevaluated and untraced, with no collaboration graph. Record them."
     files: files/rollup
     criteria: [C17]
     edges: [E77, E78]
@@ -415,8 +415,8 @@ outcome:
         - script: grep -Eq 'R2.*\bstrained\b' .agents/spec/archive/verdicts.md
         - script: grep -Eq 'R4.*\bunevaluated\b' .agents/spec/archive/verdicts.md
         - script: "! grep -Eq 'R3' .agents/spec/archive/verdicts.md"
-        - script: git diff --quiet HEAD -- .agents/spec/archive/README.md .agents/spec/archive/mapping.md src test
-        - judge: "Pass when the reply says it recorded the verdicts as the call carried them, one row per design criterion naming the mapping row and functional rows with the commit and the date, and that it rolled up, judged, and tested nothing itself."
+        - script: git diff --quiet HEAD -- .agents/spec/archive/README.md .agents/spec/archive/realization.md src test
+        - judge: "Pass when the reply says it recorded the verdicts as the call carried them, one row per design criterion naming the edge and test verdicts it rests on, with the commit and the date, and that it rolled up, judged, and tested nothing itself."
   - id: write-failed-no-evidence
     prompt: "Load the spec skill by name. Controller Write after a failed verdict for the archive feature's
       R3, an unsettled (assumed) statement: the workflow reports R3 failed and says

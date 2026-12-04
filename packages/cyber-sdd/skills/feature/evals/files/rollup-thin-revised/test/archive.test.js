@@ -13,3 +13,7 @@ test('skips a branch with an open pull request', () => {
 test('logs each archived name', () => {
 	assert.ok(false, 'archive does not log yet')
 })
+
+test('moves a merged branch under archive/', () => {
+	assert.ok(archive([{ name: 'b', merged: true }])[0].startsWith('archive/'))
+})

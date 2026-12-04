@@ -40,12 +40,14 @@ Developers see which branches nobody works on any more. (approved)
 `,
 )
 write(
-	'.agents/spec/stale/mapping.md',
-	`# Mapping: stale
+	'.agents/spec/stale/realization.md',
+	`# Realization: stale
 
-| Design criterion | Functional criteria mapped | State |
-| --- | --- | --- |
-| R1 | \`test/stale.test.js\` test \`R1: lists the oldest first\` | assumed |
+The collaboration graph of each design criterion of [stale](README.md).
+
+## stale#R1
+
+- R1-E1 (induced, from src/stale.js stale) Council -> stale: integration test \`test/stale.test.js\` \`R1: lists the oldest first\`.
 `,
 )
 write(

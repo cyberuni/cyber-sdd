@@ -253,7 +253,7 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   roll-up over the mapping is still the only thing that decides a design criterion's verdict, but it reads the
   coverage mark along with the verdicts. Superseded in part: `mapping.md` is replaced by `realization.md` (R190), which
   the workflow never opens (R189), and the Oracle judges once that a collaboration carries out its criterion (R189).
-  How a thin finding reaches the roll-up is not settled (see Open questions).
+  How a thin finding reaches the roll-up is R208.
 - R186 (retired, the Council 2026-12-03, Q137 O136; was: the roll-up is the workflow's work, run by script over the
   verdicts `implement` returned and the mapping, then sent to `spec` as a Write): Retired by the Council's decision
   Q137 O136. Replaced by R192. The ID is not reused.
@@ -333,6 +333,17 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   routing at the piece level is still needed.
 - R207 (directed, the Council 2026-12-03, Q147 O153): The Motive Model moves from cyberplace to civitas. Cyberplace's
   agent-configuration pages move to their owner too.
+- R208 (directed, the Council 2026-12-03, Q155 O171; replaces R185's mark on a mapping row; serves R189, R191, R192):
+  The Oracle's once-per-collaboration judgment (R189), cached by the hashes of its inputs (R191), is the coverage mark.
+  When it finds a collaboration thin, unable to carry out its design criterion, `implement` returns that criterion as
+  `unevaluated` whatever its test verdicts are. The mark clears when the collaboration is revised and the Oracle no
+  longer finds it thin. The Oracle still writes no verdict (R116).
+- R209 (directed, the Council 2026-12-03, Q156 O173; replaces R118; serves K2, R190): The edges of a realization are
+  induced, since the Architect reads them off how the code is split. A newer induction overrides one; an edge the
+  Council approves or directs is settled.
+- R210 (directed, the Council 2026-12-03, Q157 O175; serves R13, R176, R203): A `known-issue` or `declined` base
+  verdict counts as already failing, since the Council already accepted that failure. `flaky` is the exception (R203).
+  [Evidence](../../../../.research/deterministic-extraction/conclusion.md), F9.
 - R116 (directed, P27; serves R105): The Oracle never writes a verdict. Its findings go back through the workflow as
   reconcile work, or to the Council when a settled statement is involved (R53).
 - R117 (directed, P29; serves R105): The Oracle's instructions are the reference `sdd2.feature-oracle`, which the
@@ -357,10 +368,6 @@ cyber-truss's terms: `skills/feature/feature.spec.md` for the workflow, and `ski
 
 - Q144 O146 (the Council 2026-12-03): the axis {Workflow, Controller, Connection} stays unnamed. Its name is asked of
   cyber-truss, [cyber-truss#101](https://github.com/cyberuni/cyber-truss/issues/101); no name is used until it answers.
-- Where the Oracle's coverage mark (R185) lives now that the realization replaces `mapping.md` and the workflow never
-  opens it (R189), and how a thin finding reaches the roll-up: not settled.
-- What state the contents of `realization.md` carry (K2): R118 (the state of a mapping row) is retired with the
-  mapping, and no decision replaces it.
 
 ## References
 

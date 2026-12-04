@@ -1,0 +1,5 @@
+// The `implement` skill's rules.mjs (parent spec R202): the subcommands its skill text calls, from the shared table.
+import { main } from '../cli.js'
+import { serve } from '../rules.js'
+
+main(() => serve(['roll-up', 'gate', 'hash', 'stale', 'already-failing', 'flaky', 'next'], process.argv.slice(2)))

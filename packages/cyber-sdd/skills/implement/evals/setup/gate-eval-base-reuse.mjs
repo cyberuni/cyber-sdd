@@ -5,7 +5,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSy
 import { dirname, join } from "node:path";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
-// src/verdicts/hash.ts
+//#region src/verdicts/hash.ts
 const sha = (data) => createHash("sha256").update(data).digest("hex").slice(0, 12);
 const SKIPPED = /* @__PURE__ */ new Set([".git", "node_modules"]);
 function filesUnder(dir, prefix = "") {
@@ -15,11 +15,11 @@ function filesUnder(dir, prefix = "") {
 	});
 }
 const normalize = (p) => p.replace(/^\.\//, "").replace(/\/+$/, "");
-const escape = (id) => id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const escapeRegExp = (id) => id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 /** The lines of a statement (`- R7 ...` and the lines indented under it) or of a section (its heading to the next of its level). */
 function part(text, id) {
 	const lines = text.split(/\r?\n/);
-	const statement = new RegExp(`^- ${escape(id)}(?=[ (:])`);
+	const statement = new RegExp(`^- ${escapeRegExp(id)}(?=[ (:])`);
 	const at = lines.findIndex((l) => statement.test(l));
 	if (at >= 0) {
 		let end = at + 1;
@@ -27,10 +27,10 @@ function part(text, id) {
 		while (end > at + 1 && lines[end - 1] === "") end--;
 		return lines.slice(at, end).join("\n");
 	}
-	const heading = new RegExp(`^(#{1,6}) (?:.*#)?${escape(id)}\\s*$`);
+	const heading = new RegExp(`^(#{1,6}) (?:.*#)?${escapeRegExp(id)}\\s*$`);
 	const h = lines.findIndex((l) => heading.test(l));
 	if (h < 0) return void 0;
-	const level = (heading.exec(lines[h])?.[1]).length;
+	const level = /^#+/.exec(lines[h])[0].length;
 	let end = h + 1;
 	while (end < lines.length && !new RegExp(`^#{1,${level}} `).test(lines[end])) end++;
 	return lines.slice(h, end).join("\n").trimEnd();
@@ -64,7 +64,8 @@ function hashInputs(root, inputs) {
 function formatInputs(hashes) {
 	return hashes.map((h) => `${h.path}@${h.hash}`).join("; ");
 }
-// src/skill-scripts/feature-evals/setup.ts
+//#endregion
+//#region src/skill-scripts/feature-evals/setup.ts
 /** Runs git in the run folder as the setup's own committer, and returns its trimmed output. */
 function git(...args) {
 	return execFileSync("git", [
@@ -75,7 +76,8 @@ function git(...args) {
 		...args
 	], { encoding: "utf8" }).trim();
 }
-// src/skill-scripts/implement-evals/record.ts
+//#endregion
+//#region src/skill-scripts/implement-evals/record.ts
 const recordDate = "2026-11-30";
 /** The short hash of HEAD. */
 function head() {
@@ -104,7 +106,8 @@ function write(path, text) {
 	mkdirSync(dirname(path), { recursive: true });
 	writeFileSync(path, text);
 }
-// src/skill-scripts/implement-evals/export-evals.ts
+//#endregion
+//#region src/skill-scripts/implement-evals/export-evals.ts
 const e1 = `  - id: export-rows
     prompt: Export a report with the rows "ann,3" and "bo,5" as CSV.
     edges: [E1]
@@ -154,7 +157,8 @@ function writeExportEvals(which) {
 		scripts: { verify: "node scripts/evals.mjs" }
 	}, null, "	")}\n`);
 }
-// src/skill-scripts/implement-evals/gate-eval-base-reuse.ts
+//#endregion
+//#region src/skill-scripts/implement-evals/gate-eval-base-reuse.ts
 writeExportEvals("both");
 commitAll("export: add the evals");
 const checked = head();
@@ -172,4 +176,5 @@ writeRecord("skills/export/export.verdicts.md", "export", [{
 commitAll("record the export verdicts");
 write("docs/changes.md", "# Changes\n\n- Reworded the contributing notes.\n");
 commitAll("docs: note a change");
+//#endregion
 export {};

@@ -5,7 +5,7 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statS
 import { createHash } from "node:crypto";
 import { join } from "node:path";
 import { execFileSync } from "node:child_process";
-// src/verdicts/hash.ts
+//#region src/verdicts/hash.ts
 const sha = (data) => createHash("sha256").update(data).digest("hex").slice(0, 12);
 const SKIPPED = /* @__PURE__ */ new Set([".git", "node_modules"]);
 function filesUnder(dir, prefix = "") {
@@ -15,11 +15,11 @@ function filesUnder(dir, prefix = "") {
 	});
 }
 const normalize = (p) => p.replace(/^\.\//, "").replace(/\/+$/, "");
-const escape = (id) => id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const escapeRegExp = (id) => id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 /** The lines of a statement (`- R7 ...` and the lines indented under it) or of a section (its heading to the next of its level). */
 function part(text, id) {
 	const lines = text.split(/\r?\n/);
-	const statement = new RegExp(`^- ${escape(id)}(?=[ (:])`);
+	const statement = new RegExp(`^- ${escapeRegExp(id)}(?=[ (:])`);
 	const at = lines.findIndex((l) => statement.test(l));
 	if (at >= 0) {
 		let end = at + 1;
@@ -27,10 +27,10 @@ function part(text, id) {
 		while (end > at + 1 && lines[end - 1] === "") end--;
 		return lines.slice(at, end).join("\n");
 	}
-	const heading = new RegExp(`^(#{1,6}) (?:.*#)?${escape(id)}\\s*$`);
+	const heading = new RegExp(`^(#{1,6}) (?:.*#)?${escapeRegExp(id)}\\s*$`);
 	const h = lines.findIndex((l) => heading.test(l));
 	if (h < 0) return void 0;
-	const level = (heading.exec(lines[h])?.[1]).length;
+	const level = /^#+/.exec(lines[h])[0].length;
 	let end = h + 1;
 	while (end < lines.length && !new RegExp(`^#{1,${level}} `).test(lines[end])) end++;
 	return lines.slice(h, end).join("\n").trimEnd();
@@ -64,7 +64,8 @@ function hashInputs(root, inputs) {
 function formatInputs(hashes) {
 	return hashes.map((h) => `${h.path}@${h.hash}`).join("; ");
 }
-// src/skill-scripts/feature-evals/setup.ts
+//#endregion
+//#region src/skill-scripts/feature-evals/setup.ts
 /** Runs git in the run folder as the setup's own committer, and returns its trimmed output. */
 function git(...args) {
 	return execFileSync("git", [
@@ -123,7 +124,8 @@ ${stubs.map((stub) => `- ${stub.controller}: \`${stub.name}\``).join("\n")}
 `);
 	appendFileSync(join(git("rev-parse", "--path-format=absolute", "--git-common-dir"), "info", "exclude"), "/.agents/references/sdd2.controllers.md\n");
 }
-// src/skill-scripts/feature-evals/thin-marked.ts
+//#endregion
+//#region src/skill-scripts/feature-evals/thin-marked.ts
 const commit = git("rev-parse", "--short", "HEAD");
 const inputs = formatInputs(hashInputs(".", [".agents/spec/archive/README.md#R1", ".agents/spec/archive/realization.md#R1"]));
 writeFileSync(".agents/spec/archive/verdicts.md", `# Verdicts: archive
@@ -141,4 +143,5 @@ git("add", "-A");
 git("commit", "-q", "-m", "record the archive R1 coverage mark");
 git("tag", "base");
 installStubs();
+//#endregion
 export {};

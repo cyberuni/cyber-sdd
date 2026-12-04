@@ -4,7 +4,7 @@ globalThis.__SKILL_SCRIPT__ = {"package":null,"bin":null,"version":"0.2.0","entr
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { execFileSync } from "node:child_process";
-// src/skill-scripts/feature-evals/setup.ts
+//#region src/skill-scripts/feature-evals/setup.ts
 /** Runs git in the run folder as the setup's own committer, and returns its trimmed output. */
 function git(...args) {
 	return execFileSync("git", [
@@ -15,7 +15,8 @@ function git(...args) {
 		...args
 	], { encoding: "utf8" }).trim();
 }
-// src/skill-scripts/feature-evals/create-gate-stuck.ts
+//#endregion
+//#region src/skill-scripts/feature-evals/create-gate-stuck.ts
 function write(path, text) {
 	mkdirSync(dirname(path), { recursive: true });
 	writeFileSync(path, text);
@@ -75,4 +76,5 @@ write("src/stale.js", code("	return old.map((b) => b.name).sort()"));
 git("commit", "-qam", "fix(stale): revise R1 for \"lists the oldest first\" (revision 1)");
 write("src/stale.js", code("	return old.sort((x, y) => y.lastCommit - x.lastCommit).map((b) => b.name)"));
 git("commit", "-qam", "fix(stale): revise R1 for \"lists the oldest first\" (revision 2)");
+//#endregion
 export {};

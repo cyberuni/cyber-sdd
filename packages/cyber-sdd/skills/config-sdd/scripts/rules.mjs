@@ -1,12 +1,54 @@
-#!/usr/bin/env node
-// Compiled by `universal-plugin plugin build` from src/skill-scripts/rules.ts. Edit the source, not this file.
+// Compiled by `universal-plugin plugin build` from src/skill-scripts/rules/config-sdd.ts. Edit the source, not this file.
 globalThis.__SKILL_SCRIPT__ = {"package":null,"bin":null,"version":"0.2.0","entry":"skills/config-sdd/scripts/rules.mjs","commands":{}};
 import { execFileSync } from "node:child_process";
 import { homedir } from "node:os";
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { createHash } from "node:crypto";
-// src/verdicts/config.ts
+//#region src/skill-scripts/cli.ts
+var UsageError = class extends Error {};
+const out = (v) => {
+	process.stdout.write(`${JSON.stringify(v)}\n`);
+};
+function parse(args, bare = []) {
+	const flags = /* @__PURE__ */ new Map();
+	const rest = [];
+	for (let i = 0; i < args.length; i++) {
+		const a = args[i];
+		if (!a.startsWith("--")) {
+			rest.push(a);
+			continue;
+		}
+		const name = a.slice(2);
+		if (bare.includes(name)) {
+			flags.set(name, [...flags.get(name) ?? [], "true"]);
+			continue;
+		}
+		const value = args[++i];
+		if (value === void 0) throw new UsageError(`--${name} needs a value`);
+		flags.set(name, [...flags.get(name) ?? [], value]);
+	}
+	return {
+		flags,
+		rest
+	};
+}
+function one(flags, name) {
+	const v = flags.get(name);
+	if (v?.length !== 1) throw new UsageError(`--${name} is required once`);
+	return v[0];
+}
+/** Runs a command, prints its result as JSON, and sets the exit code: 2 for a usage error, 1 for any other failure. */
+function main(run) {
+	try {
+		out(run());
+	} catch (e) {
+		process.stderr.write(`${e instanceof Error ? e.message : String(e)}\n`);
+		process.exitCode = e instanceof UsageError ? 2 : 1;
+	}
+}
+//#endregion
+//#region src/verdicts/config.ts
 const DEFAULTS = { flakyReruns: 5 };
 function isKey(key) {
 	return Object.hasOwn(DEFAULTS, key);
@@ -69,7 +111,8 @@ function setConfig(key, raw, where, loc) {
 		path
 	};
 }
-// src/verdicts/hash.ts
+//#endregion
+//#region src/verdicts/hash.ts
 const sha = (data) => createHash("sha256").update(data).digest("hex").slice(0, 12);
 const SKIPPED = /* @__PURE__ */ new Set([".git", "node_modules"]);
 function filesUnder(dir, prefix = "") {
@@ -79,11 +122,11 @@ function filesUnder(dir, prefix = "") {
 	});
 }
 const normalize = (p) => p.replace(/^\.\//, "").replace(/\/+$/, "");
-const escape = (id) => id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const escapeRegExp = (id) => id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 /** The lines of a statement (`- R7 ...` and the lines indented under it) or of a section (its heading to the next of its level). */
 function part(text, id) {
 	const lines = text.split(/\r?\n/);
-	const statement = new RegExp(`^- ${escape(id)}(?=[ (:])`);
+	const statement = new RegExp(`^- ${escapeRegExp(id)}(?=[ (:])`);
 	const at = lines.findIndex((l) => statement.test(l));
 	if (at >= 0) {
 		let end = at + 1;
@@ -91,10 +134,10 @@ function part(text, id) {
 		while (end > at + 1 && lines[end - 1] === "") end--;
 		return lines.slice(at, end).join("\n");
 	}
-	const heading = new RegExp(`^(#{1,6}) (?:.*#)?${escape(id)}\\s*$`);
+	const heading = new RegExp(`^(#{1,6}) (?:.*#)?${escapeRegExp(id)}\\s*$`);
 	const h = lines.findIndex((l) => heading.test(l));
 	if (h < 0) return void 0;
-	const level = (heading.exec(lines[h])?.[1]).length;
+	const level = /^#+/.exec(lines[h])[0].length;
 	let end = h + 1;
 	while (end < lines.length && !new RegExp(`^#{1,${level}} `).test(lines[end])) end++;
 	return lines.slice(h, end).join("\n").trimEnd();
@@ -156,7 +199,8 @@ function staleness(root, recorded) {
 		changed
 	};
 }
-// src/verdicts/verdicts.ts
+//#endregion
+//#region src/verdicts/verdicts.ts
 const VERDICTS = [
 	"strained",
 	"flaky",
@@ -204,7 +248,7 @@ function gate(verdicts) {
 }
 function alreadyFailing(base, changeTouchedInputs) {
 	if (base === "none" || base === "unevaluated") return !changeTouchedInputs;
-	return base !== "holds";
+	return base !== "holds" && base !== "flaky";
 }
 function flakyRerun(results, needed) {
 	const passing = results.length >= needed && results.slice(0, needed).every(Boolean);
@@ -233,49 +277,8 @@ function nextVerdict(standing, run) {
 		run
 	};
 }
-// src/skill-scripts/cli.ts
-var UsageError = class extends Error {};
-const out = (v) => {
-	process.stdout.write(`${JSON.stringify(v)}\n`);
-};
-function parse(args, bare = []) {
-	const flags = /* @__PURE__ */ new Map();
-	const rest = [];
-	for (let i = 0; i < args.length; i++) {
-		const a = args[i];
-		if (!a.startsWith("--")) {
-			rest.push(a);
-			continue;
-		}
-		const name = a.slice(2);
-		if (bare.includes(name)) {
-			flags.set(name, [...flags.get(name) ?? [], "true"]);
-			continue;
-		}
-		const value = args[++i];
-		if (value === void 0) throw new UsageError(`--${name} needs a value`);
-		flags.set(name, [...flags.get(name) ?? [], value]);
-	}
-	return {
-		flags,
-		rest
-	};
-}
-function one(flags, name) {
-	const v = flags.get(name);
-	if (v?.length !== 1) throw new UsageError(`--${name} is required once`);
-	return v[0];
-}
-/** Runs a command, prints its result as JSON, and sets the exit code: 2 for a usage error, 1 for any other failure. */
-function main(run) {
-	try {
-		out(run());
-	} catch (e) {
-		process.stderr.write(`${e instanceof Error ? e.message : String(e)}\n`);
-		process.exitCode = e instanceof UsageError ? 2 : 1;
-	}
-}
-// src/skill-scripts/rules.ts
+//#endregion
+//#region src/skill-scripts/rules.ts
 function verdict(v) {
 	if (v === void 0 || !isVerdict(v)) throw new UsageError(`unknown verdict: ${v ?? "(missing)"}`);
 	return v;
@@ -300,65 +303,70 @@ function location() {
 		home: homedir()
 	};
 }
-function run(argv) {
-	const [cmd, ...args] = argv;
-	switch (cmd) {
-		case "roll-up": {
-			const { flags, rest } = parse(args, ["thin"]);
-			return rollUp(rest.map(verdict), flags.has("thin"));
-		}
-		case "gate": return gate(args.map(verdict));
-		case "hash": {
-			const { flags } = parse(args);
-			const inputs = flags.get("input") ?? [];
-			if (inputs.length === 0) throw new UsageError("--input is required at least once");
-			return { inputs: formatInputs(hashInputs(process.cwd(), inputs)) };
-		}
-		case "stale": {
-			const { flags } = parse(args);
-			const recorded = flags.has("recorded") ? one(flags, "recorded") : "";
-			if (recorded === "" && !flags.has("commit") && !flags.has("recorded")) throw new UsageError("--recorded is required: the row's Inputs cell");
-			return staleness(process.cwd(), parseInputs(recorded));
-		}
-		case "already-failing": {
-			const { flags } = parse(args);
-			const touched = one(flags, "touched");
-			if (touched !== "yes" && touched !== "no") throw new UsageError("--touched is yes or no");
-			return { alreadyFailing: alreadyFailing(base(one(flags, "base")), touched === "yes") };
-		}
-		case "flaky": {
-			const { flags } = parse(args);
-			return flakyRerun((flags.get("result") ?? []).map((r) => {
-				if (r !== "pass" && r !== "fail") throw new UsageError(`--result is pass or fail, got ${r}`);
-				return r === "pass";
-			}), Number(getConfig("flakyReruns", location()).value));
-		}
-		case "next": {
-			const { flags } = parse(args);
-			return nextVerdict(base(one(flags, "standing")), verdict(one(flags, "run")));
-		}
-		case "config": {
-			const { flags, rest } = parse(args, ["user"]);
-			const [action, key, value] = rest;
-			if (!key || !isKey(key)) throw new UsageError(`unknown setting: ${key ?? "(missing)"}`);
-			if (action === "get") return {
+const commands = {
+	"roll-up": (args) => {
+		const { flags, rest } = parse(args, ["thin"]);
+		return rollUp(rest.map(verdict), flags.has("thin"));
+	},
+	gate: (args) => gate(args.map(verdict)),
+	hash: (args) => {
+		const { flags } = parse(args);
+		const inputs = flags.get("input") ?? [];
+		if (inputs.length === 0) throw new UsageError("--input is required at least once");
+		return { inputs: formatInputs(hashInputs(process.cwd(), inputs)) };
+	},
+	stale: (args) => {
+		const { flags } = parse(args);
+		const recorded = flags.has("recorded") ? one(flags, "recorded") : "";
+		if (recorded === "" && !flags.has("commit") && !flags.has("recorded")) throw new UsageError("--recorded is required: the row's Inputs cell");
+		return staleness(process.cwd(), parseInputs(recorded));
+	},
+	"already-failing": (args) => {
+		const { flags } = parse(args);
+		const touched = one(flags, "touched");
+		if (touched !== "yes" && touched !== "no") throw new UsageError("--touched is yes or no");
+		return { alreadyFailing: alreadyFailing(base(one(flags, "base")), touched === "yes") };
+	},
+	flaky: (args) => {
+		const { flags } = parse(args);
+		return flakyRerun((flags.get("result") ?? []).map((r) => {
+			if (r !== "pass" && r !== "fail") throw new UsageError(`--result is pass or fail, got ${r}`);
+			return r === "pass";
+		}), Number(getConfig("flakyReruns", location()).value));
+	},
+	next: (args) => {
+		const { flags } = parse(args);
+		return nextVerdict(base(one(flags, "standing")), verdict(one(flags, "run")));
+	},
+	config: (args) => {
+		const { flags, rest } = parse(args, ["user"]);
+		const [action, key, value] = rest;
+		if (!key || !isKey(key)) throw new UsageError(`unknown setting: ${key ?? "(missing)"}`);
+		if (action === "get") return {
+			key,
+			...getConfig(key, location())
+		};
+		if (action === "set") {
+			if (value === void 0) throw new UsageError("config set needs a value");
+			const r = setConfig(key, value, flags.has("user") ? "user" : "repo", location());
+			if (!r.ok) throw new UsageError(r.reason);
+			return {
 				key,
-				...getConfig(key, location())
+				value: r.value,
+				file: r.path
 			};
-			if (action === "set") {
-				if (value === void 0) throw new UsageError("config set needs a value");
-				const r = setConfig(key, value, flags.has("user") ? "user" : "repo", location());
-				if (!r.ok) throw new UsageError(r.reason);
-				return {
-					key,
-					value: r.value,
-					file: r.path
-				};
-			}
-			throw new UsageError("config takes get or set");
 		}
-		default: throw new UsageError(`unknown subcommand: ${cmd ?? "(none)"}`);
+		throw new UsageError("config takes get or set");
 	}
+};
+/** Runs argv against the named subcommands only; any other, excluded or unknown, is a usage error. */
+function serve(names, argv) {
+	const [cmd, ...args] = argv;
+	if (cmd === void 0 || !names.includes(cmd)) throw new UsageError(`unknown subcommand: ${cmd ?? "(none)"}`);
+	return commands[cmd](args);
 }
-main(() => run(process.argv.slice(2)));
+//#endregion
+//#region src/skill-scripts/rules/config-sdd.ts
+main(() => serve(["config"], process.argv.slice(2)));
+//#endregion
 export {};

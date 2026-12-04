@@ -4,7 +4,7 @@ globalThis.__SKILL_SCRIPT__ = {"package":null,"bin":null,"version":"0.2.0","entr
 import { execFileSync } from "node:child_process";
 import { join, posix, resolve } from "node:path";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
-// src/realization/parse.ts
+//#region src/realization/parse.ts
 var RealizationError = class extends Error {
 	file;
 	line;
@@ -101,7 +101,8 @@ function parseRealization(text, feature, file = "realization.md") {
 	}
 	return sections;
 }
-// src/realization/read.ts
+//#endregion
+//#region src/realization/read.ts
 const REALIZATION = "realization.md";
 /** The parsed realization of one feature, or undefined when it has none. Throws a RealizationError on a malformed line. */
 function readRealization(root, feature) {
@@ -119,7 +120,8 @@ function readRealizations(root, features) {
 	}
 	return map;
 }
-// src/realization/select.ts
+//#endregion
+//#region src/realization/select.ts
 var SelectError = class extends Error {};
 const FULL = /^([a-z][a-z0-9-]*)#(R\d+(?:,R\d+)*)$/;
 const BARE = /^R\d+(?:,R\d+)*$/;
@@ -272,7 +274,8 @@ function describeReverse(r) {
 	for (const f of r.unmatched) lines.push(`unmatched: ${f}`);
 	return lines.join("\n");
 }
-// src/skill-scripts/cli.ts
+//#endregion
+//#region src/skill-scripts/cli.ts
 var UsageError = class extends Error {};
 const out = (v) => {
 	process.stdout.write(`${JSON.stringify(v)}\n`);
@@ -309,7 +312,8 @@ function main(run) {
 		process.exitCode = e instanceof UsageError ? 2 : 1;
 	}
 }
-// src/skill-scripts/implement/select.ts
+//#endregion
+//#region src/skill-scripts/implement/select.ts
 function run(argv) {
 	const { flags, rest } = parse(argv, ["touches", "verbose"]);
 	const root = resolve(flags.get("root")?.[0] ?? process.cwd());
@@ -348,4 +352,5 @@ function run(argv) {
 	}
 }
 main(() => run(process.argv.slice(2)));
+//#endregion
 export {};

@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
-const script = resolve(import.meta.dirname, '../../skills/implement/scripts/rules.mjs')
+const scriptOf = (skill: string) => resolve(import.meta.dirname, `../../skills/${skill}/scripts/rules.mjs`)
 
 function project(files: Record<string, string>): string {
 	const cwd = mkdtempSync(join(tmpdir(), 'rules-'))
@@ -15,10 +15,11 @@ function project(files: Record<string, string>): string {
 	return cwd
 }
 
-const run = (cwd: string, ...args: string[]) => {
-	const r = spawnSync(process.execPath, [script, ...args], { cwd, encoding: 'utf8' })
+const runIn = (skill: string, cwd: string, ...args: string[]) => {
+	const r = spawnSync(process.execPath, [scriptOf(skill), ...args], { cwd, encoding: 'utf8' })
 	return { code: r.status, out: r.stdout.trim(), err: r.stderr }
 }
+const run = (cwd: string, ...args: string[]) => runIn('implement', cwd, ...args)
 
 describe('rules.mjs hash and stale (R196)', () => {
 	it('E1: hash prints the Inputs cell for each input', () => {
@@ -61,5 +62,32 @@ describe('rules.mjs hash and stale (R196)', () => {
 	it('stale with nothing to read is a usage error', () => {
 		expect(run(project({}), 'stale').code).toBe(2)
 		expect(run(project({}), 'hash').code).toBe(2)
+	})
+})
+
+describe('each skill script serves only the subcommands its skill calls (R202)', () => {
+	it('implement serves roll-up; feature does not, and fails with the usage error', () => {
+		const cwd = project({})
+		expect(JSON.parse(runIn('implement', cwd, 'roll-up', 'holds', 'strained').out).verdict).toBe('strained')
+		const r = runIn('feature', cwd, 'roll-up', 'holds')
+		expect(r.code).toBe(2)
+		expect(r.err).toContain('unknown subcommand: roll-up')
+	})
+	it('feature serves gate and stale only', () => {
+		const cwd = project({})
+		expect(JSON.parse(runIn('feature', cwd, 'gate', 'holds', 'flaky').out)).toEqual({
+			passes: false,
+			blocking: ['flaky'],
+		})
+		expect(runIn('feature', cwd, 'stale', '--recorded', '-').code).toBe(0)
+		for (const sub of ['hash', 'already-failing', 'flaky', 'next', 'config'])
+			expect(runIn('feature', cwd, sub).code).toBe(2)
+	})
+	it('spec serves hash and stale only; config-sdd serves config only', () => {
+		const cwd = project({ 'a.md': 'x' })
+		expect(runIn('spec', cwd, 'hash', '--input', 'a.md').code).toBe(0)
+		expect(runIn('spec', cwd, 'gate', 'holds').code).toBe(2)
+		expect(runIn('config-sdd', cwd, 'gate', 'holds').code).toBe(2)
+		expect(runIn('config-sdd', cwd, 'config', 'get', 'flakyReruns').code).toBe(0)
 	})
 })

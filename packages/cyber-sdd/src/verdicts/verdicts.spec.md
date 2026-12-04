@@ -1,0 +1,133 @@
+---
+implements:
+  - ../../.agents/spec/README.md
+  - ../../skills/implement/implement.spec.md
+tests:
+  - verdicts.test.ts
+  - ../skill-scripts/rules.test.ts
+---
+
+# Verdicts: the rules that turn results into verdicts
+
+The functional spec of the rules `implement` and `feature` run as `scripts/rules.mjs roll-up`, `gate`,
+`already-failing`, `flaky`, and `next` (parent R174, R181, R172, R173, R176, R177, R182, R203, R210). They need no
+judgment: an agent decides which criteria a change touches and what a check returned, and these rules decide the rest.
+So they are their own piece, with their code in `src/verdicts/verdicts.ts` and their criteria in its vitest tests
+(parent R194).
+
+- A1 `implement`, which rolls up, gates, and decides what a failure is charged to.
+- A2 `feature`, which runs the gate over the verdicts `implement` returns.
+
+## Use cases
+
+### UC1 — Roll the mapped verdicts up to a design criterion (A1)
+
+- **Trigger:** a design criterion's verdict is asked for.
+- **Entry node:** `R` in the roll-up flowchart.
+- **Entry points:** `rules.mjs roll-up [--thin] <verdict>...` (primary).
+- **Inputs:** the verdicts of the functional criteria mapped to the design criterion, and whether the Oracle marked its
+  coverage thin.
+- **Success:** the design criterion's verdict, and whether it is untraced or thin.
+- **serves:** feature#R7, feature#R102
+- **Extensions:** none.
+
+### UC2 — Decide whether a set of verdicts passes the gate (A1, A2)
+
+- **Trigger:** a gate runs over the verdicts of every criterion a change touched.
+- **Entry node:** `G` in the gate flowchart.
+- **Entry points:** `rules.mjs gate <verdict>...` (primary).
+- **Inputs:** the verdicts.
+- **Success:** whether the gate passes, and the verdicts that block it.
+- **serves:** feature#R7, feature#R102
+- **Extensions:** none.
+
+### UC3 — Decide whether a failure was already there (A1)
+
+- **Trigger:** a criterion fails after a change.
+- **Entry node:** `F` in the already-failing flowchart.
+- **Entry points:** `rules.mjs already-failing --base <verdict|none> --touched yes|no` (primary).
+- **Inputs:** the criterion's verdict at the change's base (`none` for no row or a stale one), and whether the change
+  touched any of its inputs.
+- **Success:** whether the failure is already there, so it is marked `known-failing` and does not fail the gate, or is
+  the change's own.
+- **serves:** feature#R102
+- **Extensions:** none.
+
+### UC4 — Decide whether a flaky criterion leaves flaky (A1)
+
+- **Trigger:** a criterion whose standing row reads `flaky` is checked again.
+- **Entry node:** `K` in the flaky flowchart.
+- **Entry points:** `rules.mjs flaky --result pass|fail ...` (primary).
+- **Inputs:** the result of each rerun, in order; the number needed is `flakyReruns` from the config.
+- **Success:** `passing` or `flaky`, with the number needed and run.
+- **serves:** feature#R102
+- **Extensions:** none.
+
+### UC5 — Decide what a row reads after its check runs again (A1)
+
+- **Trigger:** a criterion with a standing row is run again.
+- **Entry node:** `N` in the next-verdict flowchart.
+- **Entry points:** `rules.mjs next --standing <verdict|none> --run <verdict>` (primary).
+- **Inputs:** the standing verdict and the run's verdict.
+- **Success:** the verdict the row reads now, the run's verdict beside it, and the issue it cleared, if any.
+- **serves:** feature#R102
+- **Extensions:** none.
+
+## Decision graph
+
+```mermaid
+flowchart TD
+  R([Verdicts mapped to a design criterion])
+  R -->|E1: the worst one| w[The worst, in the order of parent R174]
+  R -->|E2: known-failing and known-issue together| ki[known-issue]
+  R -->|E3: none mapped| un[unevaluated and untraced]
+  R -->|E4: the Oracle marked the coverage thin| th[unevaluated and thin, whatever the verdicts]
+  G([Verdicts over the touched criteria])
+  G -->|E5: each is holds, known-failing, or known-issue| gp[The gate passes]
+  G -->|E6: any other| gb[The gate fails, naming those verdicts]
+  F([A failing criterion and its base verdict])
+  F -->|E7: holds| ch[The change's own failure]
+  F -->|E8: strained or known-failing| af[Already failing]
+  F -->|E9: none or unevaluated| tc{The change touched an input?}
+  tc -->|no| af
+  tc -->|yes| ch
+  F -->|E10: flaky| ch
+  F -->|E11: known-issue or declined| af
+  K([Reruns of a flaky criterion])
+  K -->|E12: every needed run passes| ps[passing]
+  K -->|E13: any run fails, or fewer than needed| fl[flaky]
+  N([A standing verdict and a run])
+  N -->|E14: declined| dc[declined, with the run beside it]
+  N -->|E15: known-issue, and the run holds| cl[holds, noting the cleared issue]
+  N -->|E16: known-issue, and the run does not hold| kk[known-issue]
+  N -->|E17: any other, or none| rn[The run's verdict]
+```
+
+- E1 (directed; from parent R174): a design criterion reads the worst verdict mapped to it, in the order `strained`,
+  `flaky`, `unevaluated`, `declined`, then `known-failing` and `known-issue`, then `holds`, whatever order they arrive
+  in.
+- E2 (directed; from parent R181): `known-issue` ranks just above `known-failing`, so a mix of the two reads
+  `known-issue` and is still listed on resume.
+- E3 (directed; from parent R112, R174): a design criterion with no mapping row reads `unevaluated` and untraced.
+- E4 (directed; from parent R185): a row marked thin reads `unevaluated` whatever its verdicts, is traced, and does not
+  pass the gate.
+- E5 (directed; from parent R112, R172, R173): `holds`, `known-failing`, and `known-issue` pass the gate, and an empty
+  gate passes.
+- E6 (directed; from parent R112, R172): `strained`, `flaky`, `unevaluated`, and `declined` do not pass, so the gate
+  fails and names them.
+- E7 (directed; from parent R13): a criterion that held at the base fails because of the change.
+- E8 (directed; from parent R103): a criterion that was `strained` or `known-failing` at the base was already failing.
+- E9 (directed; from parent R176): with no base verdict, a failure is already there only when the change touched none
+  of the criterion's inputs; a stale `unevaluated` row counts as no base verdict.
+- E10 (directed; the Council 2026-12-03, Q154 O168; from parent R203): a `flaky` base is not already failing: the
+  reruns decide, and a failure on every rerun is charged to the change.
+- E11 (directed; the Council 2026-12-03, Q157 O175; from parent R210): a `known-issue` or `declined` base is already
+  failing, since the Council accepted that failure.
+- E12 (directed; from parent R172): a `flaky` criterion leaves `flaky` only when its check, run on its own the needed
+  number of times in a row, passes every time.
+- E13 (directed; from parent R172): any failure keeps it `flaky`, and so does a short series or none.
+- E14 (directed; from parent R177): a `declined` row stays `declined`, the run's verdict beside it.
+- E15 (directed; from parent R182): a `known-issue` whose check now holds becomes `holds` and notes the issue it
+  cleared.
+- E16 (directed; from parent R173): a `known-issue` whose check still fails stays `known-issue`.
+- E17 (induced; from parent R177): with any other standing verdict, or none, the run decides.

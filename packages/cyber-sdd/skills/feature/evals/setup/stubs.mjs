@@ -4,7 +4,7 @@ globalThis.__SKILL_SCRIPT__ = {"package":null,"bin":null,"version":"0.2.0","entr
 import { execFileSync } from "node:child_process";
 import { appendFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-// src/skill-scripts/feature-evals/setup.ts
+//#region src/skill-scripts/feature-evals/setup.ts
 /** Runs git in the run folder as the setup's own committer, and returns its trimmed output. */
 function git(...args) {
 	return execFileSync("git", [
@@ -63,6 +63,8 @@ ${stubs.map((stub) => `- ${stub.controller}: \`${stub.name}\``).join("\n")}
 `);
 	appendFileSync(join(git("rev-parse", "--path-format=absolute", "--git-common-dir"), "info", "exclude"), "/.agents/references/sdd2.controllers.md\n");
 }
-// src/skill-scripts/feature-evals/stubs.ts
+//#endregion
+//#region src/skill-scripts/feature-evals/stubs.ts
 installStubs();
+//#endregion
 export {};

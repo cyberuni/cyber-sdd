@@ -50,11 +50,13 @@ export function gate(verdicts: readonly Verdict[]): GateResult {
 // The verdict a criterion had at the change's base: a verdict, or `none` when no row exists or the row is stale (R176).
 export type BaseVerdict = Verdict | 'none'
 
-// R13, R103, R176: a failure is already there when it was not holding at the base; with no base verdict (none, or a
-// stale `unevaluated` row), when the change touched none of the criterion's inputs.
+// R13, R103, R176, R203, R210: a failure is already there when it was not holding at the base; with no base verdict
+// (none, or a stale `unevaluated` row), when the change touched none of the criterion's inputs. A `flaky` base is not
+// already failing: the reruns decide, and a failure on every rerun is charged to the change (R203). A `known-issue` or
+// `declined` base is, since the Council already accepted that failure (R210).
 export function alreadyFailing(base: BaseVerdict, changeTouchedInputs: boolean): boolean {
 	if (base === 'none' || base === 'unevaluated') return !changeTouchedInputs
-	return base !== 'holds'
+	return base !== 'holds' && base !== 'flaky'
 }
 
 export type RerunResult = { verdict: 'flaky' | 'passing'; needed: number; ran: number }

@@ -10,6 +10,7 @@ Each section is one design criterion, joined by its key `feature#R<n>` (parent R
 statement-line form of parent R199: an ID, a state, and the text, which names the caller and the called piece and cites
 the called piece's intent part with a link. The edges are induced, since the Architect reads them off how the code is
 split (parent R209). An edge's tests are the eval cases of the called piece, carried over from the retired `mapping.md`.
+
 ## feature#R6
 
 - R6-E1 (induced, from mapping.md R6) Council -> feature: [feature UC1](../../../skills/feature/feature.spec.md#uc1--create-a-feature-a1). Tests: feature cases `create-new`, `create-placed-states`.

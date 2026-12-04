@@ -12,6 +12,12 @@ to the code into statements for the spec, and runs the tests that judge whether 
 it also acts as the workflow for the implementation set. It reconciles in its own way, not the spec controller's.
 (directed, Q64)
 
+It also holds the feature's realization, `.agents/spec/<feature>/realization.md`: for each design criterion, a
+collaboration graph over the pieces that carry it out (parent R190). Its Architect splits the implementation into
+pieces and writes the realization; its Builder writes each piece's spec, code, tests, and the edge citations. The
+workflow never reads the realization (parent R189), so when it asks about design criteria, `implement` reads the
+realization itself and answers per design criterion (parent R192).
+
 Its criteria are this skill's eval cases (parent R167), each naming the edges below it covers (parent R169). Each
 edge's legend bullet keeps the state and provenance of the statement it came from.
 
@@ -37,8 +43,8 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Entry node:** `plan` in the split flowchart, and `D` in the black-box flowchart.
 - **Entry points:** the `implement` skill's Write call (primary), made by `feature`.
 - **Inputs:** the intent, and the design criteria's IDs and spec file.
-- **Success:** each piece's functional spec is updated before its code, the code and tests meet it, and one mapping
-  row per design criterion is returned.
+- **Success:** each piece's functional spec is updated before its code, the code and tests meet it, and the realization
+  holds one collaboration graph per referenced design criterion.
 - **Extensions:** none, a criterion the code does not meet shows at the gate (UC5).
 
 ### UC3 — Delete a feature's implementation (A1)
@@ -82,6 +88,20 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   - UC5.5 A `flaky` criterion's check, run on its own `flakyReruns` times in a row, fails once: it stays `flaky`, and
     the gate does not pass (E56).
 
+### UC7 — Decide the design criteria's verdicts (A1)
+
+- **Trigger:** a gate call with references to design criteria, such as `feature-a#R1, R2?`, or, when the change began
+  in the code, an Ask for the design criteria it touches.
+- **Entry node:** `G` in the design-verdict flowchart and the roll-up table.
+- **Entry points:** the `implement` skill's gate call (primary) and Ask, made by `feature`.
+- **Inputs:** the references to design criteria, or the change.
+- **Success:** each referenced design criterion has one verdict, with the edge and test verdicts that decide it as
+  evidence, read from the realization by `implement` itself; for the Ask, the design criteria the change touches.
+- **serves:** feature#R7, feature#R102
+- **Extensions:**
+  - UC7.1 A design criterion has no collaboration graph in the realization, or the Oracle found its collaboration thin:
+    it is `unevaluated`, and the gate does not pass (E68, E69).
+
 ### UC6 — Run the implementation set on its own (A2)
 
 - **Trigger:** the Council runs `/implement` without the workflow.
@@ -89,7 +109,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Entry points:** `/implement` (primary).
 - **Inputs:** what the Council asks: criteria to implement, existing code to start from, or a failing check.
 - **Success:** the same outcome the workflow's calls give (parent R70), with the induced statements handed to `spec`.
-- **Extensions:** those of UC2 to UC5, on the parts it runs.
+- **Extensions:** those of UC2 to UC5 and UC7, on the parts it runs.
 
 ## Decision graph
 
@@ -123,7 +143,7 @@ One row per kind of part the deletion reaches. Every Ask row changes nothing.
 
 ```mermaid
 flowchart TD
-  plan[The Architect plans the split from the design criteria and the architecture concerns]
+  plan[The Architect plans the split from the design criteria and the architecture concerns, and writes the realization]
   plan -->|E8: the piece has a functional spec| upd[Its functional spec is updated: intent, then criteria]
   plan -->|E9: the piece has none| add[Its functional spec is written: intent, then criteria]
   upd --> kind{Is the piece's code an agent skill?}
@@ -132,7 +152,7 @@ flowchart TD
   kind -->|E11: yes| method{What does sdd2.skill-method name?}
   method -->|E12: the shipped default| agentkit[Built or changed by the skill skill of cyber-agentkit]
   method -->|E13: a repository or a user replaced it| custom[Built or changed by the method it names]
-  code --> ret[Returns the files and symbols changed, and the mapping rows]
+  code --> ret[Returns the files and symbols changed; the realization holds the collaboration graphs]
   agentkit --> ret
   custom --> ret
 ```
@@ -156,16 +176,19 @@ flowchart TD
 ```mermaid
 flowchart TD
   D([A design criterion the Write references])
-  D -->|E14: its outcome needs a black-box test| bb[That test is an ordinary test or eval of a functional criterion]
-  D -->|E15: it needs none| fc[It is delivered by the pieces' functional criteria]
-  bb --> row[One mapping row names its functional specs and tests, assumed, and nothing checks the design criterion itself]
+  D -->|E14: its outcome needs a black-box test| bb[The Builder writes it as an integration test on an edge of the realization]
+  D -->|E15: it needs none| fc[It is carried out by the pieces' functional criteria, cited by the edges]
+  bb --> row[The realization holds a collaboration graph for the design criterion, each edge citing a piece's intent part or carrying an integration test]
   fc --> row
 ```
 
-- E14 (directed; the Council 2026-11-30, O72; from R166, R165): a design outcome that needs a black-box test is
-  written as an ordinary test or eval of a functional criterion, and its mapping row names it.
-- E15 (directed; the Council 2026-11-30, P33; from R165): every referenced design criterion gets a mapping row in the
-  Write result naming the functional specs and tests that deliver it, proposed and so assumed (parent R118).
+- E14 (directed; the Council 2026-11-30, O72, revised by the Council 2026-12-03, O157 and O158; from R166, R165,
+  parent R112, R190): a design outcome that needs a black-box test is written by the Builder as an integration test on
+  an edge of the realization.
+- E15 (directed; the Council 2026-11-30, P33, revised by the Council 2026-12-03, O157 and O158; from R165, parent
+  R189, R190, R209): every referenced design criterion gets a collaboration graph in `realization.md`, written by the
+  Architect, its edges citing a piece's intent part or carrying an integration test. The edges are induced from how the
+  code is split; a newer induction overrides one, and an edge the Council approves or directs is settled.
 
 ### Reconcile
 
@@ -340,6 +363,67 @@ flowchart TD
 - E44 (directed; P26, confirmed by the Council, Q77; from R92, R99): a deterministic check is decided by the runner.
 - E45 (directed; P26, confirmed by the Council, Q77; from R99, R111): a verdict a model decides uses a judge model
   that did not write the work, and records the judge model, so a judge that wrote the work can be found.
+
+### Design criteria's verdicts
+
+```mermaid
+flowchart TD
+  G(["A call with references to design criteria, such as feature-a#R1, R2?"])
+  G -->|E65: it names them| rd[implement reads the realization itself, and the workflow never does]
+  rd -->|E66: which tests are involved| sel[Chosen by scripts/select.mjs from the realization's edges, never by judgment, and run]
+  sel -->|E67: one verdict per design criterion| ret[Returned with the edge and test verdicts as evidence, for the workflow to send to spec]
+  Ix([An Ask for the design criteria a change touches])
+  Ix -->|E77: the change began in the code| rev[Answered from the reverse index of the realizations, from the changed files to the design criteria they carry out]
+```
+
+- E65 (directed; the Council 2026-12-03, Q137 O136; from parent R192, R189): given references to design criteria,
+  `implement` reads the realization itself; the workflow forwards only the references and opens no realization.
+- E66 (directed; the Council 2026-12-03, Q137 O136, and its idea of 2026-12-02: "the impl controller only need to run a
+  filtered list of check/test"; from parent R192, R184): the tests involved are selected by `scripts/select.mjs`
+  (planned; the script itself is a later step), which reads them off the realization's edges.
+- E67 (directed; the Council 2026-12-03, Q137 O136; from parent R192, R195): `implement` returns one verdict per
+  design criterion, keyed by its citation ID, with the edge and test verdicts as evidence; it never returns a verdict
+  per functional criterion for a design reference.
+- E77 (directed; the Council 2026-12-03, Q137 O136; from parent R192): when the change began in the code, `implement`
+  answers an Ask for the design criteria it touches from the reverse index of the realizations, and the workflow then
+  asks for those criteria's verdicts.
+
+A design criterion's verdict is the worst verdict among the verdicts over its realization, in this order from worst:
+`strained`, `flaky`, `unevaluated`, `declined`, then `known-failing` and `known-issue`, then `holds` (parent R174, R181).
+It takes each edge and test verdict exactly as the functional verdicts above decide it.
+
+| Edge | Its realization | The verdicts over it | Its verdict | The gate |
+| --- | --- | --- | --- | --- |
+| E68 | no collaboration graph | any | `unevaluated`, listed as untraced | does not pass |
+| E69 | the Oracle found its collaboration thin (parent R208) | any | `unevaluated`, listed as marked thin | does not pass |
+| E70 | one | each `holds` | `holds` | passes |
+| E71 | one | one is `strained` | `strained` | does not pass |
+| E72 | one | each failing one is `known-failing`, and the rest hold | `known-failing` | passes |
+| E73 | one | one is `unevaluated` or `declined`, and none is `strained` or `flaky` | `unevaluated` when one is, otherwise `declined` | does not pass |
+| E74 | one | one is `flaky`, and none is `strained` | `flaky` | does not pass |
+| E75 | one | each failing one is `known-issue`, and the rest hold | `known-issue` | passes |
+| E76 | one | the failing ones are both `known-failing` and `known-issue`, and the rest hold | `known-issue` | passes |
+
+- E68 (directed; from `feature.spec.md` E100, parent R112): a design criterion with no collaboration graph in the
+  realization is `unevaluated` and listed as untraced.
+- E69 (directed; the Council 2026-12-03, Q155 O171; from `feature.spec.md` E108, parent R208): a design criterion whose
+  collaboration the Oracle found thin is `unevaluated` whatever its test verdicts are, and is listed as marked thin;
+  the mark clears when the collaboration is revised and the Oracle no longer finds it thin.
+- E70 (directed; from `feature.spec.md` E101): a design criterion holds when every verdict over its realization holds.
+- E71 (directed; from `feature.spec.md` E102, parent R112): it is strained when one verdict over its realization is
+  strained.
+- E72 (directed; from `feature.spec.md` E103, parent R13, R112): it is known-failing, not strained, when its only
+  failing verdicts are known-failing.
+- E73 (directed; the Council 2026-12-01, Q98, parent R174; from `feature.spec.md` E104, parent K9): when a verdict is
+  unevaluated or declined and none is strained or flaky, the design criterion is `unevaluated` when one is, otherwise
+  `declined`.
+- E74 (directed; the Council 2026-12-01, Q92 and Q98, parent R172, R174; from `feature.spec.md` E105): when a verdict
+  is flaky and none is strained, the design criterion is `flaky`.
+- E75 (directed; the Council 2026-12-01, Q98, parent R173, R174; from `feature.spec.md` E106): when each failing verdict
+  is a known issue the Council accepted and the rest hold, the design criterion is `known-issue`.
+- E76 (directed; the Council 2026-12-01, Q109; from `feature.spec.md` E107, parent R181): when its failing verdicts are
+  both `known-failing` and `known-issue`, and the rest hold, the design criterion is `known-issue`, so it is still
+  listed on resume.
 
 ### Gate
 

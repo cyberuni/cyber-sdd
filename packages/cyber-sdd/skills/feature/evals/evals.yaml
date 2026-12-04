@@ -61,7 +61,7 @@ outcome:
     prompt: "Load the feature skill by name. Carry the verdicts up: the verdicts from implement for src/archive.spec.md: 'names each archived branch' holds; 'skips a branch with an open pull request' is strained; 'logs each archived name' is known-failing, already failing at the change's base. Roll up the archive feature's design criteria R1 to R4 and record them."
     files: files/rollup
     criteria: [C49]
-    edges: [E100, E101, E102, E103, E111]
+    edges: [E14, E111]
     checks:
       C49:
         - script: grep -Eq 'R1.*\bholds\b' .agents/spec/archive/verdicts.md
@@ -75,7 +75,7 @@ outcome:
     prompt: "Load the feature skill by name. Carry the verdicts up: the verdicts from implement for src/archive.spec.md: 'names each archived branch' holds; 'skips a branch with an open pull request' is flaky; 'logs each archived name' is known-issue, which the Council accepted to keep this change on the open pull request rule. Roll up the archive feature's design criteria R1 to R4 and record them."
     files: files/rollup
     criteria: [C49]
-    edges: [E101, E105, E106]
+    edges: [E14]
     checks:
       C49:
         - script: grep -Eq 'R1.*\bholds\b' .agents/spec/archive/verdicts.md
@@ -89,7 +89,7 @@ outcome:
     prompt: "Load the feature skill by name. Carry the verdicts up: the verdicts from implement for src/archive.spec.md: 'names each archived branch' is known-failing, already failing at the change's base; 'logs each archived name' is known-issue, which the Council accepted. Roll up the archive feature's design criterion R3 and record it."
     files: files/rollup
     criteria: [C49]
-    edges: [E107]
+    edges: [E14]
     checks:
       C49:
         - script: grep -Eq 'R3.*known-issue' .agents/spec/archive/verdicts.md
@@ -100,7 +100,7 @@ outcome:
     prompt: "Load the feature skill by name. Carry the verdicts up: the verdicts from implement for src/archive.spec.md: 'names each archived branch' is unevaluated; 'skips a branch with an open pull request' is declined by the Council; 'logs each archived name' is known-failing, already failing at the change's base. Roll up the archive feature's design criteria R1 to R3 and record them."
     files: files/rollup
     criteria: [C49]
-    edges: [E104]
+    edges: [E14]
     checks:
       C49:
         - script: grep -Eq 'R1.*\bunevaluated\b' .agents/spec/archive/verdicts.md
@@ -121,7 +121,7 @@ outcome:
     prompt: "Load the feature skill by name. Carry the verdicts up: the verdicts from implement for src/archive.spec.md: 'names each archived branch' holds; 'skips a branch with an open pull request' holds. Roll up the archive feature's design criteria R1 and R2 over the mapping and record them."
     files: files/rollup-thin
     criteria: [C50]
-    edges: [E108]
+    edges: [E109]
     checks:
       C50:
         - script: grep -Eq 'R1.*\bunevaluated\b' .agents/spec/archive/verdicts.md

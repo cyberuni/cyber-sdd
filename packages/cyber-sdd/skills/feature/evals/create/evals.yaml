@@ -35,7 +35,7 @@ outcome:
     prompt: "/feature create a stale command that lists the branches nobody has touched in 90 days. It must print one branch name per line, oldest first. Ideally it would also show how old each branch is."
     files: ../files/base
     criteria: [C3, C6]
-    edges: [E1, E4, E8, E12, E13, E14, E38]
+    edges: [E1, E4, E8, E12, E14, E38]
     checks:
       C3:
         - script: "test -n \"$(git ls-tree -r --name-only HEAD .agents/spec | grep -vE '^\\.agents/spec/(archive/|README\\.md$)' | grep 'README\\.md$' | head -1)\""

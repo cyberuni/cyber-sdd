@@ -8,8 +8,9 @@ implements:
 
 When the workflow calls it, `spec` is the controller of the spec set, in cyber-truss's terms. It holds a feature's
 design spec consistent: it places statements, reconciles them, and records the design criteria's verdicts the workflow
-sends it, in the design spec's verdict record. The roll-up over the mapping is the workflow's, not the controller's
-(directed; the Council 2026-12-01, Q119 O102, parent R186). Run on its own, it also acts as the workflow for the spec
+sends it, in the design spec's verdict record. The verdicts come from `implement`, which answers per design criterion
+over the feature's realization (directed; the Council 2026-12-03, Q137 O136, parent R192); `spec` records them as the
+call carries them and rolls up nothing. Run on its own, it also acts as the workflow for the spec
 set. (directed, Q64)
 
 Its criteria are this skill's eval cases (parent R167), each naming the edges below it covers (parent R169). Each
@@ -138,15 +139,15 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 
 ### UC10 — Record the design criteria's verdicts (A1)
 
-- **Trigger:** a Write carrying the verdicts the workflow rolled up for the touched design criteria, one per design
+- **Trigger:** a Write carrying the verdicts `implement` returned for the touched design criteria, one per design
   criterion.
 - **Entry node:** `Rw` in the verdict-record flowchart.
 - **Entry points:** the `spec` skill's Write call (primary), made by `feature`, beside Ask and Reconcile.
-- **Inputs:** each design criterion's verdict, the mapping row it came from, and the functional rows it rolled up.
+- **Inputs:** each design criterion's verdict, and the edge and test verdicts `implement` returned as its evidence.
 - **Success:** each design criterion has one row in the design spec's `verdicts.md`, with the verdict as the call
-  carried it, the mapping row and functional rows named, and the commit and the date; the rows written are returned.
+  carried it, the edge and test verdicts named as evidence, and the commit and the date; the rows written are returned.
 - **Extensions:**
-  - UC10.1 The verdict is `unevaluated` because the criterion has no mapping row or its row is marked thin: the row
+  - UC10.1 The verdict is `unevaluated` because the criterion has no collaboration graph in the realization or the Oracle found its collaboration thin: the row
     reads `unevaluated`, as carried (E78).
 
 ### UC11 — Run the spec set on its own (A2)
@@ -459,14 +460,14 @@ flowchart TD
 ```mermaid
 flowchart TD
   Cv([The criteria after a spec change])
-  Cv -->|E59: every one keeps its ID and is the same statement| cons[Returned as conservative, so the workflow re-computes the roll-up from the existing functional verdicts without rerunning the implementation]
+  Cv -->|E59: every one keeps its ID and is the same statement| cons[Returned as conservative, so the workflow asks `implement` for the design criteria's verdicts again, answered from the existing verdicts without rerunning the implementation]
   Cv -->|E60: one is added, removed, or no longer the same statement| notc[Returned as not conservative]
   Cv -->|E61: it cannot be told whether one is the same statement| ask[Returned as a conflict for the Council]
 ```
 
 - E59 (induced; from R95, induced from K11, R66; revised by an agent with evidence, cold review 2026-11-30, F22, F21):
   a spec change is conservative when every criterion keeps its ID and the same statement (parent R61), and the
-  workflow then re-computes its roll-up over the mapping from the existing functional verdicts, without rerunning the
+  workflow then asks `implement` for the design criteria's verdicts again, answered from the existing verdicts, without rerunning the
   implementation.
 - E60 (induced; from R95): otherwise it is not conservative.
 - E61 (approved; from parent R61): when it cannot be told whether an edited criterion is the same statement, the edit
@@ -476,18 +477,19 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-  Rw([A Write carrying the verdicts the workflow rolled up for design criteria])
-  Rw -->|E77: one per touched design criterion| rec[One row per criterion written to verdicts.md, naming the mapping row and the functional rows rolled up, with the commit and the date]
+  Rw([A Write carrying the verdicts `implement` returned for design criteria])
+  Rw -->|E77: one per touched design criterion| rec[One row per criterion written to verdicts.md, naming the edge and test verdicts it rests on, with the commit and the date]
   Rw -->|E78: a verdict, whatever it is| asis[Recorded as the call carried it, with no test run, no code read, and no verdict changed or re-derived]
 ```
 
-- E77 (directed; the Council 2026-12-01, Q119 O102; from parent R186, R183; replaces the record of R79): a Write from
-  the workflow carries each touched design criterion's rolled-up verdict, the mapping row, and the functional rows it
-  rolled up, and `spec` writes one row per design criterion to the design spec folder's `verdicts.md`, naming the
-  mapping row and the functional rows, with the commit and the date, and returns the rows it wrote.
-- E78 (directed; the Council 2026-12-01, Q119 O102; from parent R186, R112; replaces `spec.spec.md` E62 to E66 and E70
-  to E72, which moved to `feature.spec.md` E100 to E108): `spec` judges nothing and runs no test: it records each
-  verdict as the call carries it, including `unevaluated` for a criterion with no mapping row or a row marked thin,
+- E77 (directed; the Council 2026-12-01, Q119 O102; from parent R192, R183; replaces the record of R79; revised by the Council
+  2026-12-03, Q137 O136): a Write from the workflow carries each touched design criterion's verdict as `implement`
+  returned it, with the edge and test verdicts that are its evidence, and `spec` writes one row per design criterion
+  to the design spec folder's `verdicts.md`, naming that evidence, with the commit and the date, and returns the rows
+  it wrote.
+- E78 (directed; the Council 2026-12-01, Q119 O102; from parent R192, R112; replaces `spec.spec.md` E62 to E66 and E70
+  to E72, which moved to `implement.spec.md` E68 to E76): `spec` judges nothing and runs no test: it records each
+  verdict as the call carries it, including `unevaluated` for a criterion with no collaboration graph or a collaboration marked thin,
   and never changes, questions, or re-derives it.
 
 ### The Council's known-issue mark
@@ -521,8 +523,8 @@ flowchart TD
 
 ## Retired statements
 
-Edges E62 to E66 and E70 to E72, the roll-up table, are retired: the roll-up is the workflow's (parent R186), and
-those edges now live in `feature.spec.md` as E100 to E108. Their IDs are not reused here.
+Edges E62 to E66 and E70 to E72, the roll-up table, are retired: the roll-up is `implement`'s (parent R192, which
+replaced R186), and those edges now live in `implement.spec.md` as E68 to E76. Their IDs are not reused here.
 
 R64, R79, R80, R87, R88, R89, R95, R96, R97, R122, R123, R124, R133, R140, R141, and R148 are retired as prose: each
 now lives in the edges whose legend cites it. Their IDs are not reused. These parts of them moved to no edge:

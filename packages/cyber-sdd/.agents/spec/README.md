@@ -56,7 +56,7 @@ Moved from [feature](feature/README.md) unchanged, with their states and IDs, be
   it that the change touches holds by those verdicts, is known-failing (already failing at the change's base), or is a
   known issue the Council accepted (R173). Each
   verdict records the commit its check ran at; a verdict reads as unevaluated, not as passed, once a later commit has
-  changed the criterion's inputs: its spec text, its mapped code, or its check (R82). Publishing the change for
+  changed the criterion's inputs: its spec text, its code in the realization (R190), or its check (R82). Publishing the change for
   review, such as opening a pull request, is outside this workflow.
 - K10 (approved) Tentative: an agent wrote the statement from the Council's hedged words, such as "likely",
   "probably", or "I think", and cites those words. It is unsettled: an agent overrides it only with evidence, such as
@@ -205,7 +205,7 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   the Council to pick up. It does not replace `declined`: a known issue is to be done later, a declined criterion
   never.
 - R174 (directed, the Council 2026-12-01, Q98; serves R112, R173): A design criterion's roll-up is the worst verdict
-  among the functional criteria mapped to it, in this order from worst: `strained`, `flaky`, `unevaluated`,
+  among the verdicts over its realization (R190), in this order from worst: `strained`, `flaky`, `unevaluated`,
   `declined`, then `known-failing` and `known-issue`, then `holds`.
 - R175 (directed, the Council 2026-12-01, Q106: "add a config file for deterministic values. Instructions uses
   references"): A setting that is a value, such as a number or a flag, lives in a config file:
@@ -224,7 +224,7 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
 - R180 (directed, the Council 2026-12-01, F36; revised by the Council, Q152 O164, 2026-12-03; serves K2): When two
   unsettled statements of the same state conflict, the older one is changed and the newer one wins, for every state;
   for induced statements this is K2's newer induction.
-- R181 (directed, the Council 2026-12-01, Q109; serves R174, R173): When a design criterion's failing mapped criteria
+- R181 (directed, the Council 2026-12-01, Q109; serves R174, R173): When a design criterion's failing realization verdicts
   are both `known-failing` and `known-issue`, it rolls up to `known-issue`, so it is still listed on resume.
 - R182 (directed, the Council 2026-12-01, Q110; serves R173): A `known-issue` criterion whose check passes again
   becomes `holds`, and its row notes the known issue it cleared.
@@ -307,7 +307,7 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
 - R198 (directed, agent choice accepted, Q135 D13; serves R82): A commit that revises a spec carries a trailer such as
   `Spec-Revision: feature-a R12`. [Evidence](../../../../.research/deterministic-extraction/conclusion.md), F4.
 - R199 (directed, agent choice accepted, Q135 D14; serves K1, R55): A statement line has the form
-  `- <ID> (<state>[; <source>]…) <text>`, and a validator checks it.
+  `- <ID> (<state>[, <source>]…) <text>`, and a validator checks it.
   [Evidence](../../../../.research/deterministic-extraction/conclusion.md), F5.
 - R200 (directed, agent choice accepted, Q135 D15; serves R191): A reference to a statement is a Markdown link or an ID
   citation, never a word match. [Evidence](../../../../.research/deterministic-extraction/conclusion.md), F8.

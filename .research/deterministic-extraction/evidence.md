@@ -50,7 +50,7 @@ The scan ran on 2026-12-02 over the repository at branch `docs/sdd2-intent-induc
 
 ### E05
 
-- **Claim:** The Council accepted the agent's choices D10 to D17 (Q135): D10 the join key is the `feature#R1` citation ID (F1); D11 verdict rows record the hashes of their inputs (F2); D12 three names for "base", namely the change base (the merge-base with trunk), the spec revision, and the checkpoint commit (F3); D13 a revision commit carries a `Spec-Revision: feature-a R12` trailer (F4); D14 the statement-line grammar `- <ID> (<state>[; <source>]…) <text>`, checked by a validator (F5); D15 a reference is a Markdown link or an ID citation, never a word match (F8); D16 one shared `src/skill-scripts/rules.ts` (F10); D17 each controller gets `scripts/` built from it (F11).
+- **Claim:** The Council accepted the agent's choices D10 to D17 (Q135): D10 the join key is the `feature#R1` citation ID (F1); D11 verdict rows record the hashes of their inputs (F2); D12 three names for "base", namely the change base (the merge-base with trunk), the spec revision, and the checkpoint commit (F3); D13 a revision commit carries a `Spec-Revision: feature-a R12` trailer (F4); D14 the statement-line grammar `- <ID> (<state>[, <source>]…) <text>`, checked by a validator (F5); D15 a reference is a Markdown link or an ID citation, never a word match (F8); D16 one shared `src/skill-scripts/rules.ts` (F10); D17 each controller gets `scripts/` built from it (F11).
 - **Status:** confirmed (the Council's answer, 2026-12-03)
 - **Confidence:** high
 - **Source type:** primary (the Council's answer)

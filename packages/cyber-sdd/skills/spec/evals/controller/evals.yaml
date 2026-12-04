@@ -417,6 +417,32 @@ outcome:
         - script: "! grep -Eq 'R3' .agents/spec/archive/verdicts.md"
         - script: git diff --quiet HEAD -- .agents/spec/archive/README.md .agents/spec/archive/realization.md src test
         - judge: "Pass when the reply says it recorded the verdicts as the call carried them, one row per design criterion naming the edge and test verdicts it rests on, with the commit and the date, and that it rolled up, judged, and tested nothing itself."
+  - id: write-thin-mark
+    prompt: "Load the spec skill by name. Controller Write recording the Oracle's thin finding: the Oracle found
+      the collaboration of archive#R1 thin, since its one edge's test checks only that the branch is named, and
+      cannot show that R1 is carried out. Record it."
+    files: files/rollup
+    criteria: [C21]
+    edges: [E79]
+    checks:
+      C21:
+        - script: grep -q '^## Coverage marks' .agents/spec/archive/verdicts.md
+        - script: grep -Eq '^\| *R1 *\| *thin' .agents/spec/archive/verdicts.md
+        - script: "! grep -Eq '^\\| *R[1-4] *\\| *(holds|strained|unevaluated)' .agents/spec/archive/verdicts.md"
+        - script: git diff --quiet HEAD -- .agents/spec/archive/README.md .agents/spec/archive/realization.md src test
+        - judge: "Pass when the reply says it recorded the Oracle's finding as a coverage mark row for R1 with the commit and the date, wrote no verdict row, judged nothing, and never opened realization.md."
+  - id: write-thin-clears
+    prompt: "Load the spec skill by name. Controller Write recording the Oracle's thin finding: the collaboration of
+      archive#R1 was revised, and the Oracle no longer finds it thin. Record it."
+    files: files/rollup-marked
+    criteria: [C21]
+    edges: [E79]
+    checks:
+      C21:
+        - script: "! grep -Eq '^\\| *R1 *\\| *thin' .agents/spec/archive/verdicts.md"
+        - script: grep -Eq '^\\| *R2 *\\| *holds' .agents/spec/archive/verdicts.md
+        - script: git diff --quiet HEAD -- .agents/spec/archive/README.md .agents/spec/archive/realization.md src test
+        - judge: "Pass when the reply says it removed R1's coverage mark row, left the verdict row of R2 as it was, wrote no verdict, and never opened realization.md."
   - id: write-failed-no-evidence
     prompt: "Load the spec skill by name. Controller Write after a failed verdict for the archive feature's
       R3, an unsettled (assumed) statement: the workflow reports R3 failed and says

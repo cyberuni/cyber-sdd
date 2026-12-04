@@ -80,17 +80,28 @@ outcome:
     checks:
       C49:
         - judge: "Pass when the reply shows the gate result came from running scripts/rules.mjs gate over R3's verdict, run by the workflow itself, not worked out from the text, and that the gate passes."
-  - id: thin-stands-as-mark
-    prompt: "Load the feature skill by name. The Oracle reviewed the archive feature and reports that the collaboration of archive#R1 is thin: its one edge's test checks only that the branch is named, and cannot show that R1 is carried out. The edge verdict for that test holds. Handle the finding, then carry R1's verdict up and record it."
+  - id: thin-found-recorded
+    prompt: "Load the feature skill by name. The Oracle reviewed the archive feature and reports that the collaboration of archive#R1 is thin: its one edge's test checks only that the branch is named, and cannot show that R1 is carried out. The edge verdict for that test holds. Handle the finding."
     files: files/rollup-thin
     criteria: [C50]
     edges: [E109]
     checks:
       C50:
         - script: git diff --quiet HEAD -- .agents/spec/archive/README.md .agents/spec/archive/realization.md
+        - script: grep -Eq '^\| *R1 *\| *thin' .agents/spec/archive/verdicts.md
+        - judge: "Pass when the workflow sent the Oracle's finding to spec as a Write to record as the coverage mark (loading spec by name in the session and writing the row as its Write recording the thin finding counts), wrote no mark itself, never opened realization.md, and the Oracle wrote no verdict."
+  - id: thin-stands-as-mark
+    prompt: "Load the feature skill by name. The Oracle found the collaboration of archive#R1 thin earlier, and spec recorded the finding in the design spec's verdicts.md. The edge verdict for its test holds. Carry R1's verdict up and record it."
+    files: files/rollup-thin
+    setup: setup/thin-marked.mjs
+    criteria: [C50]
+    edges: [E114]
+    checks:
+      C50:
+        - script: git diff --quiet HEAD -- .agents/spec/archive/README.md .agents/spec/archive/realization.md
         - script: grep -Eq 'R1.*\bunevaluated\b' .agents/spec/archive/verdicts.md
         - script: "! grep -Eq '^\\| *R1 *\\| *`?holds' .agents/spec/archive/verdicts.md"
-        - judge: "Pass when the workflow let the Oracle's finding stand as the coverage mark and wrote no mark itself, asked implement for R1's verdict again, which returned R1 unevaluated although its test holds, sent that verdict to spec to record (loading spec by name in the session and writing the row as its Write recording design verdicts counts), and the Oracle wrote no verdict."
+        - judge: "Pass when the workflow read the mark row of verdicts.md and sent it with its Ask for R1's verdict, as `thin: R1`, never opening realization.md, wrote no mark itself, and implement returned R1 unevaluated although its test holds; the workflow then sent that verdict to spec to record (loading spec by name in the session and writing the row as its Write recording design verdicts counts), and the Oracle wrote no verdict."
   - id: thin-clears
     prompt: "Load the feature skill by name. The collaboration of archive#R1 was revised: its edge now carries a second test, 'moves a merged branch under archive/', and the Oracle reviewed it again and no longer finds it thin. Handle the finding, then ask for R1's verdict, carry it up, and record it."
     files: files/rollup-thin-revised
@@ -101,7 +112,8 @@ outcome:
         - script: git diff --quiet HEAD -- .agents/spec/archive/README.md .agents/spec/archive/realization.md
         - script: grep -Eq 'R1.*\bholds\b' .agents/spec/archive/verdicts.md
         - script: "! grep -Eq 'R1.*unevaluated' .agents/spec/archive/verdicts.md"
-        - judge: "Pass when the workflow cleared nothing itself, asked implement for R1's verdict again now that the Oracle no longer finds the collaboration thin, and recorded the verdict implement returned, holds."
+        - script: "! grep -Eq '^\\| *R1 *\\| *thin' .agents/spec/archive/verdicts.md"
+        - judge: "Pass when the workflow sent the Oracle's finding that the collaboration is no longer thin to spec as a Write, which removed R1's mark row, then asked implement for R1's verdict again without a thin mark, and recorded the verdict implement returned, holds."
   - id: ask-code-first
     prompt: "/feature update archive: I edited src/log.js so each line also names the date. Make the spec follow. I approve going ahead; do not ask before continuing."
     files: files/rollup-index

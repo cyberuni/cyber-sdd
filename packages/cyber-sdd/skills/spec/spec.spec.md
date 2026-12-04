@@ -149,6 +149,8 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Extensions:**
   - UC10.1 The verdict is `unevaluated` because the criterion has no collaboration graph in the realization or the Oracle found its collaboration thin: the row
     reads `unevaluated`, as carried (E78).
+  - UC10.2 The Write carries the Oracle's finding that a collaboration is thin, or that it is no longer thin: the
+    coverage mark is recorded as a row in `verdicts.md`, or its row is removed, and no verdict row changes (E79).
 
 ### UC11 — Run the spec set on its own (A2)
 
@@ -480,6 +482,7 @@ flowchart TD
   Rw([A Write carrying the verdicts `implement` returned for design criteria])
   Rw -->|E77: one per touched design criterion| rec[One row per criterion written to verdicts.md, naming the edge and test verdicts it rests on, with the commit and the date]
   Rw -->|E78: a verdict, whatever it is| asis[Recorded as the call carried it, with no test run, no code read, and no verdict changed or re-derived]
+  Rw -->|E79: the Oracle's finding on a collaboration's coverage| mk[A coverage mark row recorded in verdicts.md when thin, or removed when no longer thin, with the commit and the date]
 ```
 
 - E77 (directed; the Council 2026-12-01, Q119 O102; from parent R192, R183; replaces the record of R79; revised by the Council
@@ -491,6 +494,12 @@ flowchart TD
   to E72, which moved to `implement.spec.md` E68 to E76): `spec` judges nothing and runs no test: it records each
   verdict as the call carries it, including `unevaluated` for a criterion with no collaboration graph or a collaboration marked thin,
   and never changes, questions, or re-derives it.
+- E79 (directed; the Council 2026-12-04, Q160 O178; from parent R212, R208, R196): a Write from the workflow may carry
+  the Oracle's finding that a design criterion's collaboration is thin. `spec` records it as a row in the `## Coverage
+  marks` section of the design spec folder's `verdicts.md`: the criterion, `thin`, what the Oracle found, the date, and
+  the commit its inputs (the design spec and the realization) were read at, which is how the row goes stale (parent
+  R196, R82). When the Write carries that the collaboration is no longer thin, `spec` removes the criterion's row.
+  Either way `spec` changes no verdict row, never opens `realization.md`, and judges nothing.
 
 ### The Council's known-issue mark
 

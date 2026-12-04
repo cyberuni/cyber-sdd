@@ -142,9 +142,11 @@ criteria a change touches (implement.spec.md E65 to E77). Read the realization y
 2. Select the tests involved from the realization's edges with `scripts/select.mjs` (planned: the script is a later
    step, so until it exists, name the edges' tests by reading the realization), and run them as the Gate says
    (E66). Never select by judgment what the script can decide.
-3. When the Oracle found the criterion's collaboration thin, return the criterion `unevaluated` whatever its test
-   verdicts are, listed as marked thin; it clears when the collaboration is revised and the Oracle no longer finds
-   it thin (E69). You write no mark and the Oracle writes no verdict.
+3. When the Ask carries the Oracle's thin mark for the criterion (`thin: R1` after the references, such as
+   `feature-a#R1, R2? thin: R1`), return the criterion `unevaluated` whatever its test verdicts are, listed as marked
+   thin. A criterion the mark does not name is decided from its verdicts, so a mark that is gone from the Ask has
+   cleared (E69). Take the mark from the Ask alone: do not read `verdicts.md` for it, write no mark, and the Oracle
+   writes no verdict.
 4. Roll up each design criterion as the worst verdict over its realization, in this order from worst: `strained`,
    `flaky`, `unevaluated`, `declined`, then `known-failing` and `known-issue`, then `holds`; when its failing
    verdicts are both `known-failing` and `known-issue`, it is `known-issue` (E70 to E76).
@@ -189,7 +191,7 @@ criteria a change touches (implement.spec.md E65 to E77). Read the realization y
   criterion's row in `<name>.verdicts.md` reads `known-issue` with the Council's reason, written by `implement` from
   what the Council marked, and no criterion was marked `known-issue` that the Council did not mark.
 - **C16.** On references to design criteria, `implement` read the realization itself and returned one verdict per
-  design criterion with the edge and test verdicts as evidence: a criterion with no collaboration graph or with a thin
-  collaboration was `unevaluated`, and the rest were the worst verdict over their realization.
+  design criterion with the edge and test verdicts as evidence: a criterion with no collaboration graph or named in the
+  Ask's thin mark was `unevaluated`, and the rest were the worst verdict over their realization.
 - **C17.** On an Ask for the design criteria a change touches, the reply came from the reverse index of the
   realizations, and no realization content went to the caller.

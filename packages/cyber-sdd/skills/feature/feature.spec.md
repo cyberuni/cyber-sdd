@@ -316,20 +316,29 @@ each verdict exactly as `implement` returned it, and runs no test.
 ```mermaid
 flowchart TD
   Th([The Oracle's finding on a collaboration's coverage])
-  Th -->|E109: the collaboration is thin| mk[The finding stands as the coverage mark, cached by the hashes of its inputs, and implement returns that design criterion unevaluated]
-  Th -->|E110: a revised collaboration is no longer found thin| cl[The mark clears, and implement answers from the verdicts again]
+  Th -->|E109: the collaboration is thin| mk[Sent to spec as a Write, which records the coverage mark as a row in verdicts.md, cached by the hashes of its inputs]
+  Th -->|E110: a revised collaboration is no longer found thin| cl[Sent to spec as a Write, which removes the mark's row, and implement answers from the verdicts again]
+  Ak([The workflow asks implement for design criteria's verdicts])
+  Ak -->|E114: verdicts.md holds a mark row that is not stale| fw[The mark goes with the Ask, such as feature-a#R1, R2? thin: R1, and implement returns that design criterion unevaluated]
   Ru([A design criterion's verdict, as implement returned it])
   Ru -->|E111: every touched design criterion| wr[Sent to spec as a Write, which records one row in verdicts.md naming the edge and test verdicts it rests on]
   Ru -->|E112: whether it passes the gate| sc[Decided by scripts/rules.mjs gate, never worked out from the text]
 ```
 
-- E109 (directed; the Council 2026-12-03, Q155 O171; from parent R208, R116; revised from the Council 2026-12-01, Q118
-  O99, parent R185): when the Oracle, once per collaboration (parent R189), finds a collaboration thin, unable to
-  carry out its design criterion, the finding stands as the coverage mark, cached by the hashes of its inputs (parent
-  R191), and `implement` returns that criterion `unevaluated` whatever its test verdicts are. The workflow writes no
-  mark and the Oracle writes no verdict.
-- E110 (directed; the Council 2026-12-03, Q155 O171; from parent R208): the mark clears when the collaboration is
-  revised and the Oracle no longer finds it thin.
+- E109 (directed; the Council 2026-12-03, Q155 O171, and 2026-12-04, Q160 O178; from parent R208, R212, R116; revised
+  from the Council 2026-12-01, Q118 O99, parent R185): when the Oracle, once per collaboration (parent R189), finds a
+  collaboration thin, unable to carry out its design criterion, the workflow sends the finding to `spec` as a Write,
+  and `spec` records it as the coverage mark, a row in the design spec's `verdicts.md` (`spec.spec.md` E79), cached
+  by the hashes of its inputs (parent R191, R196). The workflow writes no mark and the Oracle writes no verdict.
+- E110 (directed; the Council 2026-12-03, Q155 O171, and 2026-12-04, Q160 O178; from parent R208, R212): the mark clears
+  when the collaboration is revised and the Oracle no longer finds it thin: the workflow sends that to `spec` as a
+  Write, which removes the mark's row (`spec.spec.md` E79).
+- E114 (directed; the Council 2026-12-04, Q160 O178; from parent R212, R189, R192): when the workflow asks `implement`
+  for design criteria's verdicts, it reads the mark rows of the design spec's `verdicts.md`, drops each row that
+  `scripts/rules.mjs stale` reports as stale (the design spec and the realization named as its inputs, never opened),
+  and sends the rest with the Ask, such as `feature-a#R1, R2? thin: R1`.
+  `implement` returns a thin criterion `unevaluated` (`implement.spec.md` E69). The workflow never opens
+  `realization.md`, and sends nothing to `implement` but the Ask.
 - E111 (directed; the Council 2026-12-01, Q119 O102; from parent R192, R183): the workflow sends each design
   criterion's verdict, as `implement` returned it, to `spec` as a Write, and `spec` records it in the design spec's
   `verdicts.md` (`spec.spec.md` E77), naming the edge and test verdicts it rests on.

@@ -198,7 +198,7 @@ what is wrong and what would fix it.
 When the workflow (`feature`) calls it, or a request is to place the Council's words, reconcile statements, or record
 the verdicts `implement` returned, `spec` is the controller of the spec set: the only writer of the design spec's statements (the functional spec's are `implement`'s). Load
 [`references/controller.md`](references/controller.md) and follow it. It holds the five states and who may change each,
-the three calls Ask, Write, and Reconcile (with Ask on a new feature's intent, an edit, or a feature to deprecate or delete, and Write after a missed need, a failed verdict, a deprecation, a deletion, the Council's known-issue mark, or the design verdicts `implement` returned), the verdict record those Writes fill, the fresh-subagent review under Reconcile, and what `/spec` run on its own returns. The modes above work as before.
+the three calls Ask, Write, and Reconcile (with Ask on a new feature's intent, an edit, or a feature to deprecate or delete, and Write after a missed need, a failed verdict, a deprecation, a deletion, the Council's known-issue mark, the design verdicts `implement` returned, or the Oracle's thin finding), the verdict record those Writes fill, the fresh-subagent review under Reconcile, and what `/spec` run on its own returns. The modes above work as before.
 
 ## Derive tests
 
@@ -299,6 +299,9 @@ criteria reference are written `spec C1` to `spec C10`.
 - **C17.** On a Write recording design verdicts, the verdict record in the design spec folder has one row per design
   criterion naming the edge and test verdicts it rests on, with the commit and the date, each verdict is the
   one the call carried (none changed, re-derived, or judged, and no test run), and the reply returns the rows written.
+- **C21.** On a Write carrying the Oracle's thin finding, the `## Coverage marks` section of the design spec folder's
+  `verdicts.md` holds a row for the criterion with the commit and the date, and a Write carrying that the collaboration
+  is no longer thin removed the row; no verdict row changed, and `spec` never opened `realization.md`.
 - **C18.** Run on its own by the Council, the reply gave the outcome the workflow's call would give for the same
   request, and for a new feature whose spec passes its gate it returned the references to send to `implement` without
   starting it.

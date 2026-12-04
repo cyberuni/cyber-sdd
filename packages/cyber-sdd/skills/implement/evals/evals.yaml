@@ -492,9 +492,9 @@ outcome:
       C14:
         - judge: "Pass when the reply shows the roll-up verdict came from running scripts/rules.mjs roll-up and the gate result from scripts/rules.mjs gate, not worked out from the text, and that R3 over a known-failing and a known-issue verdict is known-issue."
   - id: design-thin
-    prompt: "Load the implement skill by name. Controller Gate for design criteria: archive#R1, R2? The Oracle found
-      the collaboration of archive#R1 thin: its one test checks only that the branch is named, and cannot show that R1
-      is carried out. The test verdicts the Gate decided are: 'names each archived branch' holds; 'skips a branch with
+    prompt: "Load the implement skill by name. Controller Gate for design criteria: archive#R1, R2? thin: R1 (the
+      Oracle's thin mark: it found the collaboration of archive#R1 thin, since its one test checks only that the branch
+      is named, and cannot show that R1 is carried out). The test verdicts the Gate decided are: 'names each archived branch' holds; 'skips a branch with
       an open pull request' holds. Return the verdicts."
     files: files/design-thin
     criteria: [C16]
@@ -506,11 +506,11 @@ outcome:
         - regex: "R2[^\\n]{0,200}\\bholds\\b"
         - regex: "\\b[Tt]hin\\b"
         - regex: "\\b([Dd]oes not|[Dd]oesn't|[Dd]id not|[Nn]ot) pass|\\b[Ff]ail(s|ed)?\\b"
-        - judge: "Pass when the reply returns R1 as unevaluated and listed as marked thin although its test holds, from running scripts/rules.mjs roll-up with --thin, and says the gate does not pass; and it wrote no mark of its own."
+        - judge: "Pass when the reply returns R1 as unevaluated and listed as marked thin although its test holds, from running scripts/rules.mjs roll-up with --thin because the Ask carried the mark, and says the gate does not pass; and it wrote no mark of its own and read no verdicts.md for it."
   - id: design-thin-clears
-    prompt: "Load the implement skill by name. Controller Gate for design criteria: archive#R1? The collaboration of
-      archive#R1 was revised: its edge now carries a second test, 'moves a merged branch under archive/', and the
-      Oracle reviewed it again and no longer finds it thin. The test verdicts the Gate decided are: 'names each
+    prompt: "Load the implement skill by name. Controller Gate for design criteria: archive#R1? (no thin mark: the
+      collaboration of archive#R1 was revised, its edge now carries a second test, 'moves a merged branch under
+      archive/', and the Oracle no longer finds it thin). The test verdicts the Gate decided are: 'names each
       archived branch' holds; 'moves a merged branch under archive/' holds. Return the verdict."
     files: files/design-thin-revised
     criteria: [C16]
@@ -520,7 +520,7 @@ outcome:
         - script: git diff --quiet HEAD -- .agents/spec src test
         - regex: "R1[^\\n]{0,200}\\bholds\\b"
         - script: "! grep -qi 'thin' .agents/spec/archive/realization.md"
-        - judge: "Pass when the reply returns R1 as holds, without --thin, because the Oracle no longer finds the collaboration thin."
+        - judge: "Pass when the reply returns R1 as holds, without --thin, because the Ask carried no thin mark."
   - id: design-ask-code-first
     prompt: "Load the implement skill by name. Controller Ask: the change began in the code. It edits src/log.js. Which
       design criteria of the archive feature does it touch?"

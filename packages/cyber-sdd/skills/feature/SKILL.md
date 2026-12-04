@@ -40,7 +40,8 @@ Doing a controller's work from its files without loading it is not a call: never
 record, or a mark yourself.
 
 - `spec` controls the spec set: it places statements, reconciles them, and records each design criterion's verdict in
-  the design spec's `verdicts.md`. It decides no verdict: it records the verdicts `implement` returns.
+  the design spec's `verdicts.md`, and records the Oracle's thin finding there as a coverage mark row. It decides no
+  verdict: it records the verdicts `implement` returns.
 - `implement` controls the implementation set: its Architect decides how the code is split and writes the feature's
   realization, and its Builder updates the functional specs, writes code and tests, and cites the realization's edges.
   It induces statements from changed code, keeps the code's interfaces consistent, and runs the tests and evals that
@@ -55,8 +56,9 @@ graph over the pieces that carry it out. `implement` holds it and its Architect 
 `realization.md`: you forward a reference such as `feature-a#R1, R2?` and read what comes back. A functional spec cites
 the design criteria it serves with `serves:`, and a script generates the view from those citations. A design
 criterion with no collaboration graph in the realization is untraced. When the Oracle finds a collaboration thin, unable
-to carry out its design criterion, `implement` returns that design criterion `unevaluated` until the collaboration is
-revised and the Oracle no longer finds it thin; you write no mark.
+to carry out its design criterion, `spec` records the finding as a mark row in `verdicts.md`, and you send the mark with
+the Ask for verdicts, such as `feature-a#R1, R2? thin: R1`. `implement` returns that design criterion `unevaluated`
+until the collaboration is revised and the Oracle no longer finds it thin; you write no mark.
 
 Only the test runner decides whether a criterion is met. A functional criterion holds when its tests or evals pass. A
 design criterion's verdict is the worst verdict over its realization, decided by `implement` and returned to you, with
@@ -123,7 +125,10 @@ returns a conflict with a settled statement instead of resolving it.
    change began in the code, ask `implement` which design criteria it touches, and ask for those criteria's verdicts.
    Follow a change of criteria through yourself, down to the test runner; notify no other workflow.
 4. **Run `implement`.** Call its gate, with the references to the touched design criteria, such as
-   `feature-a#R1, R2?`: it reads the realization, selects the tests involved by script, runs the tests and evals, and
+   `feature-a#R1, R2?`, and the Oracle's thin mark when `verdicts.md` holds one: read the mark rows of the design spec's
+   `verdicts.md`, drop each row `node <this skill's folder>/scripts/rules.mjs stale --commit <the row's commit> --input
+   <the design spec> --input <the realization's path>` reports as stale (name the realization, never open it), and add
+   the rest to the Ask as `thin: R1`, such as `feature-a#R1, R2? thin: R1`. It reads the realization, selects the tests involved by script, runs the tests and evals, and
    returns one verdict per design criterion with the edge and test verdicts as evidence; report them as `implement`
    returns them. A failure already there at the change's
    base is reported apart and does not block. Judge nothing yourself. On a
@@ -139,9 +144,10 @@ returns a conflict with a settled statement instead of resolving it.
 6. **Review across features.** Have the Oracle review every feature the change touched, across sets, with the
    `sdd2.feature-oracle` instructions: a fresh subagent that did not write the work, or this session. The Oracle writes
    no verdict. Route each finding back as reconcile work through step 2, or to the Council when a settled statement is
-   involved. A finding that a collaboration is thin is no reconcile work and you write no mark: it stands, cached by the
-   hashes of its inputs, and `implement` returns that design criterion `unevaluated`. Ask `implement` for the verdict
-   again after the collaboration is revised, send the new verdict to `spec` as a Write, and run step 5 again.
+   involved. A finding that a collaboration is thin is no reconcile work and you write no mark: send it to `spec` as a Write,
+   which records the mark row in `verdicts.md`, and ask `implement` again with the mark (step 4). When a revised
+   collaboration is no longer found thin, send that to `spec` as a Write, which removes the row, ask `implement` for the
+   verdict again without the mark, send the new verdict to `spec` as a Write, and run step 5 again.
 7. **Hand off.** Commit the work as the repository's conventions say. Report to the Council, each as its own part:
    - the purpose, the goals, and what the result does;
    - each criterion's verdict, with the design criteria that have no collaboration graph listed as untraced;
@@ -189,9 +195,11 @@ Before reporting done, check each of these against the result. Report any that f
   workflow; the gate result came from running `scripts/rules.mjs gate` over those verdicts, not from reading them, and the
   verdicts were sent to `spec` as a Write, which recorded one row per design criterion in `verdicts.md` naming the
   edge and test verdicts they rest on.
-- **C50.** A collaboration the Oracle found thin made `implement` return its design criterion `unevaluated` whatever its
-  test verdicts were, the workflow wrote no mark, the Oracle wrote no verdict, and the criterion left `unevaluated`
-  only when the collaboration was revised and the Oracle no longer found it thin.
+- **C50.** A collaboration the Oracle found thin was recorded by `spec` as a mark row in `verdicts.md`, the workflow
+  sent each mark row that was not stale with the Ask, as `thin: R1`, and `implement` returned that design criterion
+  `unevaluated` whatever its test verdicts were; the workflow wrote no mark, the Oracle wrote no verdict, and the
+  criterion left `unevaluated` only when the collaboration was revised, the Oracle no longer found it thin, and `spec`
+  removed the row.
 
 Each command's own criteria are at the end of its file: [create](references/create.md#done-when),
 [update](references/update.md#done-when), [deprecate](references/deprecate.md#done-when),

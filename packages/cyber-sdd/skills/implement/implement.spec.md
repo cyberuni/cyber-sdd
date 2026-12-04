@@ -94,13 +94,13 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   in the code, an Ask for the design criteria it touches.
 - **Entry node:** `G` in the design-verdict flowchart and the roll-up table.
 - **Entry points:** the `implement` skill's gate call (primary) and Ask, made by `feature`.
-- **Inputs:** the references to design criteria, or the change.
+- **Inputs:** the references to design criteria, with the Oracle's thin mark when the workflow holds one, or the change.
 - **Success:** each referenced design criterion has one verdict, with the edge and test verdicts that decide it as
   evidence, read from the realization by `implement` itself; for the Ask, the design criteria the change touches.
 - **serves:** feature#R7, feature#R102
 - **Extensions:**
-  - UC7.1 A design criterion has no collaboration graph in the realization, or the Oracle found its collaboration thin:
-    it is `unevaluated`, and the gate does not pass (E68, E69).
+  - UC7.1 A design criterion has no collaboration graph in the realization, or the Ask carries the Oracle's thin mark
+    for it (`thin: R1`): it is `unevaluated`, and the gate does not pass (E68, E69).
 
 ### UC6 — Run the implementation set on its own (A2)
 
@@ -395,7 +395,7 @@ It takes each edge and test verdict exactly as the functional verdicts above dec
 | Edge | Its realization | The verdicts over it | Its verdict | The gate |
 | --- | --- | --- | --- | --- |
 | E68 | no collaboration graph | any | `unevaluated`, listed as untraced | does not pass |
-| E69 | the Oracle found its collaboration thin (parent R208) | any | `unevaluated`, listed as marked thin | does not pass |
+| E69 | the Ask carries a thin mark for it (parent R208, R212) | any | `unevaluated`, listed as marked thin | does not pass |
 | E70 | one | each `holds` | `holds` | passes |
 | E71 | one | one is `strained` | `strained` | does not pass |
 | E72 | one | each failing one is `known-failing`, and the rest hold | `known-failing` | passes |
@@ -406,9 +406,12 @@ It takes each edge and test verdict exactly as the functional verdicts above dec
 
 - E68 (directed; from `feature.spec.md` E100, parent R112): a design criterion with no collaboration graph in the
   realization is `unevaluated` and listed as untraced.
-- E69 (directed; the Council 2026-12-03, Q155 O171; from `feature.spec.md` E108, parent R208): a design criterion whose
-  collaboration the Oracle found thin is `unevaluated` whatever its test verdicts are, and is listed as marked thin;
-  the mark clears when the collaboration is revised and the Oracle no longer finds it thin.
+- E69 (directed; the Council 2026-12-03, Q155 O171, and 2026-12-04, Q160 O178; from `feature.spec.md` E108, E114, parent
+  R208, R212): an Ask for design criteria may carry the Oracle's thin mark after the references, such as
+  `feature-a#R1, R2? thin: R1`. A design criterion the mark names is `unevaluated` whatever its test verdicts are, and
+  is listed as marked thin; one the mark does not name is decided from its verdicts as usual, so a mark that is
+  gone from the Ask has cleared. `implement` takes the mark from the Ask alone: it never reads `verdicts.md` for it,
+  and it writes no mark.
 - E70 (directed; from `feature.spec.md` E101): a design criterion holds when every verdict over its realization holds.
 - E71 (directed; from `feature.spec.md` E102, parent R112): it is strained when one verdict over its realization is
   strained.

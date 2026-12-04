@@ -333,11 +333,12 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   routing at the piece level is still needed.
 - R207 (directed, the Council 2026-12-03, Q147 O153): The Motive Model moves from cyberplace to civitas. Cyberplace's
   agent-configuration pages move to their owner too.
-- R208 (directed, the Council 2026-12-03, Q155 O171; replaces R185's mark on a mapping row; serves R189, R191, R192):
+- R208 (directed, the Council 2026-12-03, Q155 O171; revised by the Council, Q160 O178, 2026-12-04; replaces R185's mark on a mapping row; serves R189, R191, R192):
   The Oracle's once-per-collaboration judgment (R189), cached by the hashes of its inputs (R191), is the coverage mark.
   When it finds a collaboration thin, unable to carry out its design criterion, `implement` returns that criterion as
   `unevaluated` whatever its test verdicts are. The mark clears when the collaboration is revised and the Oracle no
-  longer finds it thin. The Oracle still writes no verdict (R116).
+  longer finds it thin. The Oracle still writes no verdict (R116). Where the mark lives, and how it reaches
+  `implement`, is R212.
 - R209 (directed, the Council 2026-12-03, Q156 O173; replaces R118; serves K2, R190): The edges of a realization are
   induced, since the Architect reads them off how the code is split. A newer induction overrides one; an edge the
   Council approves or directs is settled.
@@ -350,6 +351,17 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   its definition: the Oracle, the Architect, the Strategist, and others such as a Designer or a Doc Writer may each act
   in a workflow or in a controller. A statement names the place where it matters, as in "the Architect, in the
   `implement` controller".
+- R212 (directed, the Council 2026-12-04, Q160 O178; revises R208; serves R189, R191, R192, R196): The Oracle's thin
+  finding, the coverage mark of R208, is recorded by `spec` as a row in the design spec's `verdicts.md`, the record
+  where `spec` records design verdicts. When the workflow asks `implement` for design criterion verdicts, it sends the
+  mark with the Ask, such as `feature-a#R1, R2? thin: R1`, and `implement` returns a thin criterion `unevaluated`. The
+  row records the hashes of its inputs (R196), so it is stale when the realization or the criterion changes. The
+  workflow still never reads `realization.md` (R189), and controllers still never talk to each other (R192).
+- R213 (directed, the Council 2026-12-04, O181; serves R70, R128): `feature` resolves its controllers by the setting
+  `sdd2.controllers`, which defaults to `sdd2:spec` and `sdd2:implement`, and calls each controller by name with the
+  Skill tool. An eval case can then point the setting at stub controller skills in its fixture, so the feature evals
+  test the call shapes and the handling of the replies, the contract, and not the controllers again, which cuts
+  tokens.
 - R116 (directed, P27; serves R105): The Oracle never writes a verdict. Its findings go back through the workflow as
   reconcile work, or to the Council when a settled statement is involved (R53).
 - R117 (directed, P29; serves R105): The Oracle's instructions are the reference `sdd2.feature-oracle`, which the

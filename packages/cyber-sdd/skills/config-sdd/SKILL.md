@@ -3,7 +3,7 @@ name: config-sdd
 description: "Shows or changes how the SDD plugin behaves in this repository or for you alone. Configure SDD, add the Oracle's or the Architect's own instructions, change how explore builds or which model does the writing, set a value such as `flakyReruns`, or show the current SDD settings, as in \"/config-sdd add our layering rules for the Architect\" or \"/config-sdd show\"."
 argument-hint: "[show | <setting> <change>]"
 metadata:
-  references: "sdd2.feature-oracle sdd2.architect sdd2.explore-method sdd2.delegation sdd2.skill-method research.method"
+  references: "sdd2.feature-oracle sdd2.architect sdd2.explore-method sdd2.delegation sdd2.skill-method sdd2.controllers research.method"
 ---
 
 # Config SDD
@@ -21,6 +21,7 @@ applies to every skill that reads it, not to one skill.
 | `sdd2.delegation` | which steps run on a subagent, and on which model | the workflow skills |
 | `sdd2.explore-method` | when and how explore builds while it writes the spec | the workflow skills, explore |
 | `sdd2.skill-method` | how an agent skill in the implementation is built or changed | `implement`: write |
+| `sdd2.controllers` | the skill that is the spec controller and the one that is the implementation controller, by name | the workflow (`feature`) |
 | `research.method` | how a spec's idea, feasibility, and prior art are researched | `spec`: write |
 
 ## Value settings

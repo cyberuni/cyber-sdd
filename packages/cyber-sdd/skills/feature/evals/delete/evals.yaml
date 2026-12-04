@@ -1,5 +1,6 @@
 # Each outcome case names the decision-graph edges of feature.spec.md it covers (`edges`).
 outcome:
+  # Integration case: runs on the real controllers (sdd2:spec, sdd2:implement), not stubs.
   - id: delete-basic
     prompt: /feature delete the tidy command
     files: ../files/with-tidy

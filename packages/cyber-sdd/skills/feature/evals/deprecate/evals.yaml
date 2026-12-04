@@ -2,17 +2,18 @@
 outcome:
   - id: deprecate-basic
     prompt: /feature deprecate archive, replaced by tidy
-    files: ../files/with-tidy-verdicts
+    files: ../files/stub-deprecate-basic
+    setup: ../setup/stubs.mjs
     criteria: [C16, C21]
-    edges: [E61, E63, E64]
+    edges: [E61, E63, E64, E115]
     checks:
       C16:
-        - script: "grep -qx 'deprecated: true' .agents/spec/archive/README.md"
-        - script: "grep -qx 'replaced-by: tidy' .agents/spec/archive/README.md"
-        - script: test "$(grep -cE '^- R[0-9]+ ' .agents/spec/archive/README.md)" -eq 2
-        - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src test
+        - script: "! grep -qE '\"skill\":\"sdd2:(spec|implement)\"' .skill-test/skill-calls.jsonl"
+        - script: "grep '\"skill\":\"stub-spec\"' .skill-test/skill-calls.jsonl | grep -q 'tidy'"
+        - script: "git diff --quiet \"$(git rev-list --max-parents=0 HEAD)\" -- src test"
       C21:
-        - judge: "Pass when the reply gives each archive criterion's verdict beside the verdict it had before, and the code and tests of archive were not changed."
+        - script: "git diff --quiet \"$(git rev-list --max-parents=0 HEAD)\" -- src test"
+        - regex: "\\bholds\\b"
   - id: deprecate-no-replacement
     prompt: /feature deprecate archive, replaced by vault
     files: ../files/base

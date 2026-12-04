@@ -3,7 +3,7 @@
 // The archive feature whose R1 collaboration the Oracle found thin, which `spec` recorded as a coverage mark row in
 // the design spec's verdicts.md, as of the current commit.
 import { writeFileSync } from 'node:fs'
-import { git } from './setup.js'
+import { git, installStubs } from './setup.js'
 
 const commit = git('rev-parse', '--short', 'HEAD')
 writeFileSync(
@@ -23,3 +23,4 @@ writeFileSync(
 git('add', '-A')
 git('commit', '-q', '-m', 'record the archive R1 coverage mark')
 git('tag', 'base')
+installStubs()

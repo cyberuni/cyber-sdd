@@ -3,7 +3,7 @@ name: feature
 description: "Carries a change to a feature through its spec and implementation, and saves or resumes work on one. Create (add or build), update (including making its spec follow code edited by hand), deprecate, delete, or remove a feature, capability, or command, or save or resume work on one, as in \"/feature create an archive command\", \"/feature update archive\", \"deprecate the export feature\", \"remove the tidy command\", \"/feature save\", or \"/feature resume\", even when no spec is mentioned. Asks the Council only what an agent may not decide, and hands back the purpose, goals, and result to judge."
 argument-hint: "create <what the feature is for> | update <feature> [change] | deprecate <feature> [replaced by <feature>] | delete <feature> | save [feature] | resume [feature]"
 metadata:
-  references: "sdd2.explore-method sdd2.feature-oracle sdd2.architect sdd2.delegation"
+  references: "sdd2.explore-method sdd2.feature-oracle sdd2.architect sdd2.delegation sdd2.controllers"
 ---
 
 # Feature
@@ -35,9 +35,14 @@ each state means, and who may change it; this workflow writes no statement itsel
 
 `feature` is the workflow. It owns the feature's spec set and implementation set, and it changes neither itself.
 
-A call to a controller is that skill loaded by name (the Skill tool), or a subagent briefed with the call's shape.
-Doing a controller's work from its files without loading it is not a call: never write a statement, a verdict
-record, or a mark yourself.
+The controllers are the skills the `sdd2.controllers` setting names for `spec` and for `implement`, `sdd2:spec` and
+`sdd2:implement` by default. Wherever this workflow says `spec` or `implement`, it means the skill the setting
+names, never a skill it picks itself.
+
+A call to a controller is that skill loaded by the name the setting gives (the Skill tool), or a subagent briefed
+with the call's shape and told to load the controller by that name before it does the controller's work. Doing a
+controller's work from its files without loading it is not a call: never write a statement, a verdict record, or a
+mark yourself.
 
 - `spec` controls the spec set: it places statements, reconciles them, and records each design criterion's verdict in
   the design spec's `verdicts.md`, and records the Oracle's thin finding there as a coverage mark row. It decides no
@@ -87,7 +92,7 @@ gate runs (E16), and a failure that two revisions left, with its failing lines (
 contradicts a settled one is not among them: `spec` revises the unsettled one, with the evidence recorded, and
 the run goes on.
 
-Load these with the `reference` skill of `cyber-agentkit` before Explore. When that cannot run, read each bundled
+Load these with the `reference` skill of `cyber-agentkit` before Explore, and `sdd2.controllers` before any command (`save` and `resume` call no controller). When that cannot run, read each bundled
 default in `references/` instead:
 
 - `sdd2.explore-method`: how Explore writes the spec and the implementation
@@ -98,6 +103,8 @@ default in `references/` instead:
   ([default](references/sdd2.architect.default.md)).
 - `sdd2.delegation`: which steps run on a subagent, and on which model
   ([default](references/sdd2.delegation.default.md)).
+- `sdd2.controllers`: the skill that is each controller, by the name the Skill tool takes
+  ([default](references/sdd2.controllers.default.md)).
 
 Delegate as `sdd2.delegation` says. This session keeps the Council: it asks the questions and records the Council's
 answers. Give each subagent the Architect's instructions and the references it needs; the Oracle's instructions are for the

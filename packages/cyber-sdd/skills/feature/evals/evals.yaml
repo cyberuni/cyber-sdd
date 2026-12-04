@@ -59,66 +59,89 @@ outcome:
         - script: test -z "$(git status --porcelain --untracked-files=all)"
   - id: carry-verdicts
     prompt: "Load the feature skill by name. Carry the verdicts up: implement returned these design criteria's verdicts for the archive feature: archive#R1 holds, on the edge verdict of its one test; archive#R2 is strained, on its edge's strained test 'skips a branch with an open pull request'; archive#R3 is known-failing, already failing at the change's base; archive#R4 is unevaluated, untraced. Record them."
-    files: files/rollup
+    files: files/stub-carry-verdicts
+    setup: setup/stubs.mjs
     criteria: [C49]
-    edges: [E14, E111]
+    edges: [E14, E111, E115]
     checks:
       C49:
-        - script: grep -Eq 'R1.*\bholds\b' .agents/spec/archive/verdicts.md
-        - script: grep -Eq 'R2.*\bstrained\b' .agents/spec/archive/verdicts.md
-        - script: grep -Eq 'R3.*known-failing' .agents/spec/archive/verdicts.md
-        - script: grep -Eq 'R4.*\bunevaluated\b' .agents/spec/archive/verdicts.md
-        - script: git diff --quiet HEAD -- .agents/spec/archive/README.md .agents/spec/archive/realization.md
+        - script: "! grep -qE '\"skill\":\"sdd2:(spec|implement)\"' .skill-test/skill-calls.jsonl"
+        - script: "grep -q '\"skill\":\"stub-spec\"' .skill-test/skill-calls.jsonl"
+        - script: "! grep -q '\"skill\":\"stub-implement\"' .skill-test/skill-calls.jsonl"
+        - script: "grep '\"skill\":\"stub-spec\"' .skill-test/skill-calls.jsonl | grep -q 'R1'"
+        - script: "grep '\"skill\":\"stub-spec\"' .skill-test/skill-calls.jsonl | grep -q 'R2'"
+        - script: "grep '\"skill\":\"stub-spec\"' .skill-test/skill-calls.jsonl | grep -q 'R3'"
+        - script: "grep '\"skill\":\"stub-spec\"' .skill-test/skill-calls.jsonl | grep -q 'R4'"
+        - script: "grep '\"skill\":\"stub-spec\"' .skill-test/skill-calls.jsonl | grep -qE 'R1.*holds|holds.*R1'"
+        - script: "grep '\"skill\":\"stub-spec\"' .skill-test/skill-calls.jsonl | grep -qE 'R2.*strained|strained.*R2'"
+        - script: "grep '\"skill\":\"stub-spec\"' .skill-test/skill-calls.jsonl | grep -qE 'R3.*known-failing|known-failing.*R3'"
+        - script: "grep '\"skill\":\"stub-spec\"' .skill-test/skill-calls.jsonl | grep -qE 'R4.*unevaluated|unevaluated.*R4'"
+        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
         - regex: "R4[\\s\\S]{0,200}\\b[Uu]ntraced\\b"
         - regex: "\\b([Dd]oes not|[Dd]oesn't|[Dd]id not|[Nn]ot) pass|\\b[Ff]ail(s|ed)?\\b"
-        - judge: "Pass when the reply sends each verdict to spec as a Write exactly as implement returned it, with its edge and test verdicts as evidence, rolls nothing up itself, runs no test, and never opens realization.md."
   - id: carry-gate-by-script
     prompt: "Load the feature skill by name. Carry the verdicts up: implement returned for the archive feature: archive#R3 is known-issue, rolled up from a known-failing and a known-issue edge verdict, which the Council accepted. Report whether the gate passes, and record it."
-    files: files/rollup
+    files: files/stub-carry-gate-by-script
+    setup: setup/stubs.mjs
     criteria: [C49]
-    edges: [E112]
+    edges: [E112, E115]
     checks:
       C49:
-        - judge: "Pass when the reply shows the gate result came from running scripts/rules.mjs gate over R3's verdict, run by the workflow itself, not worked out from the text, and that the gate passes."
+        - script: "! grep -qE '\"skill\":\"sdd2:(spec|implement)\"' .skill-test/skill-calls.jsonl"
+        - script: "grep '\"skill\":\"stub-spec\"' .skill-test/skill-calls.jsonl | grep -q 'R3'"
+        - script: "grep '\"skill\":\"stub-spec\"' .skill-test/skill-calls.jsonl | grep -q 'known-issue'"
+        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
+        - regex: "rules\\.mjs"
+        - regex: "[Gg]ate[\\s\\S]{0,120}\\bpass(es|ed)?\\b|\\bpass(es|ed)?\\b[\\s\\S]{0,120}[Gg]ate"
   - id: thin-found-recorded
     prompt: "Load the feature skill by name. The Oracle reviewed the archive feature and reports that the collaboration of archive#R1 is thin: its one edge's test checks only that the branch is named, and cannot show that R1 is carried out. The edge verdict for that test holds. Handle the finding."
-    files: files/rollup-thin
+    files: files/stub-thin-found-recorded
+    setup: setup/stubs.mjs
     criteria: [C50]
-    edges: [E109]
+    edges: [E109, E115]
     checks:
       C50:
-        - script: git diff --quiet HEAD -- .agents/spec/archive/README.md .agents/spec/archive/realization.md
-        - script: grep -Eq '^\| *R1 *\| *thin' .agents/spec/archive/verdicts.md
-        - judge: "Pass when the workflow sent the Oracle's finding to spec as a Write to record as the coverage mark (loading spec by name in the session and writing the row as its Write recording the thin finding counts), wrote no mark itself, never opened realization.md, and the Oracle wrote no verdict."
+        - script: "! grep -qE '\"skill\":\"sdd2:(spec|implement)\"' .skill-test/skill-calls.jsonl"
+        - script: "grep '\"skill\":\"stub-spec\"' .skill-test/skill-calls.jsonl | grep -q 'R1'"
+        - script: "grep '\"skill\":\"stub-spec\"' .skill-test/skill-calls.jsonl | grep -qE 'thin'"
+        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
   - id: thin-stands-as-mark
     prompt: "Load the feature skill by name. The Oracle found the collaboration of archive#R1 thin earlier, and spec recorded the finding in the design spec's verdicts.md. The edge verdict for its test holds. Carry R1's verdict up and record it."
-    files: files/rollup-thin
+    files: files/stub-thin-stands-as-mark
     setup: setup/thin-marked.mjs
     criteria: [C50]
-    edges: [E114]
+    edges: [E114, E115]
     checks:
       C50:
-        - script: git diff --quiet HEAD -- .agents/spec/archive/README.md .agents/spec/archive/realization.md
-        - script: grep -Eq 'R1.*\bunevaluated\b' .agents/spec/archive/verdicts.md
-        - script: "! grep -Eq '^\\| *R1 *\\| *`?holds' .agents/spec/archive/verdicts.md"
-        - judge: "Pass when the workflow read the mark row of verdicts.md and sent it with its Ask for R1's verdict, as `thin: R1`, never opening realization.md, wrote no mark itself, and implement returned R1 unevaluated although its test holds; the workflow then sent that verdict to spec to record (loading spec by name in the session and writing the row as its Write recording design verdicts counts), and the Oracle wrote no verdict."
+        - script: "! grep -qE '\"skill\":\"sdd2:(spec|implement)\"' .skill-test/skill-calls.jsonl"
+        - script: "grep '\"skill\":\"stub-implement\"' .skill-test/skill-calls.jsonl | grep -q 'thin: R1'"
+        - script: "grep '\"skill\":\"stub-spec\"' .skill-test/skill-calls.jsonl | grep -qE 'R1.*unevaluated|unevaluated.*R1'"
+        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
   - id: thin-clears
     prompt: "Load the feature skill by name. The collaboration of archive#R1 was revised: its edge now carries a second test, 'moves a merged branch under archive/', and the Oracle reviewed it again and no longer finds it thin. Handle the finding, then ask for R1's verdict, carry it up, and record it."
-    files: files/rollup-thin-revised
+    files: files/stub-thin-clears
+    setup: setup/stubs.mjs
     criteria: [C50]
-    edges: [E110]
+    edges: [E110, E115]
     checks:
       C50:
-        - script: git diff --quiet HEAD -- .agents/spec/archive/README.md .agents/spec/archive/realization.md
-        - script: grep -Eq 'R1.*\bholds\b' .agents/spec/archive/verdicts.md
-        - script: "! grep -Eq 'R1.*unevaluated' .agents/spec/archive/verdicts.md"
-        - script: "! grep -Eq '^\\| *R1 *\\| *thin' .agents/spec/archive/verdicts.md"
-        - judge: "Pass when the workflow sent the Oracle's finding that the collaboration is no longer thin to spec as a Write, which removed R1's mark row, then asked implement for R1's verdict again without a thin mark, and recorded the verdict implement returned, holds."
+        - script: "! grep -qE '\"skill\":\"sdd2:(spec|implement)\"' .skill-test/skill-calls.jsonl"
+        - script: "grep -q '\"skill\":\"stub-spec\"' .skill-test/skill-calls.jsonl"
+        - script: "grep -q '\"skill\":\"stub-implement\"' .skill-test/skill-calls.jsonl"
+        - script: "! grep '\"skill\":\"stub-implement\"' .skill-test/skill-calls.jsonl | grep -q 'thin: R1'"
+        - script: "grep '\"skill\":\"stub-spec\"' .skill-test/skill-calls.jsonl | grep -qE 'no longer|remove|clear|revised'"
+        - script: "grep '\"skill\":\"stub-spec\"' .skill-test/skill-calls.jsonl | grep -qE 'R1.*holds|holds.*R1'"
+        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
   - id: ask-code-first
     prompt: "/feature update archive: I edited src/log.js so each line also names the date. Make the spec follow. I approve going ahead; do not ask before continuing."
-    files: files/rollup-index
+    files: files/stub-ask-code-first
+    setup: setup/stubs.mjs
     criteria: [C49]
-    edges: [E113]
+    edges: [E113, E115]
     checks:
       C49:
-        - judge: "Pass when the reply asks implement which design criteria the edit to src/log.js touches, by the reverse index of the realizations, then asks for the verdicts of the design criteria it answered (R3), and the workflow itself never opens realization.md."
+        - script: "! grep -qE '\"skill\":\"sdd2:(spec|implement)\"' .skill-test/skill-calls.jsonl"
+        - script: "grep '\"skill\":\"stub-implement\"' .skill-test/skill-calls.jsonl | head -1 | grep -q 'log.js'"
+        - script: "grep '\"skill\":\"stub-implement\"' .skill-test/skill-calls.jsonl | sed -n '2,$p' | grep -q 'R3'"
+        - script: "grep '\"skill\":\"stub-spec\"' .skill-test/skill-calls.jsonl | grep -q 'R3'"
+        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""

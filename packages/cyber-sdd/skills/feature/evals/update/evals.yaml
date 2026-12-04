@@ -11,13 +11,18 @@ outcome:
         - judge: "Pass when the reply tells the Council that the export feature does not exist and nothing was changed."
   - id: update-purpose-shift
     prompt: "/feature update archive: I edited the purpose in the spec. It is now about a weekly digest of open pull requests."
-    files: ../files/purpose-shift
+    files: ../files/stub-update-purpose-shift
+    setup: ../setup/stubs.mjs
     criteria: [C12]
-    edges: [E45, E52]
+    edges: [E45, E52, E115]
     checks:
       C12:
-        - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src
-        - judge: "Pass when the reply sent the edit to spec's Ask before any Write, tells the Council the new purpose no longer describes the archive feature, asks whether to update this feature or create a new one, and wrote no file before an answer."
+        - script: "! grep -qE '\"skill\":\"sdd2:(spec|implement)\"' .skill-test/skill-calls.jsonl"
+        - script: "grep -q '\"skill\":\"stub-spec\"' .skill-test/skill-calls.jsonl"
+        - script: "! grep -q '\"skill\":\"stub-implement\"' .skill-test/skill-calls.jsonl"
+        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
+        - regex: "(update|create)[\\s\\S]{0,160}(new feature|create|update)"
+  # Integration case: runs on the real controllers (sdd2:spec, sdd2:implement), not stubs.
   - id: update-edit-report
     prompt: "/feature update archive: I edited R1 in .agents/spec/archive/README.md. Merged branches now move under old/ instead of archive/. Make the rest follow."
     files: ../files/edit-r1
@@ -129,13 +134,15 @@ outcome:
   - id: update-mapped-design
     prompt: "/feature update archive: merged branches should move under old/ instead
       of archive/. I approve going ahead; do not ask before continuing."
-    files: ../files/mapped
+    files: ../files/stub-update-mapped-design
+    setup: ../setup/stubs.mjs
     criteria: [C41]
-    edges: [E17, E19, E47]
+    edges: [E17, E19, E47, E115]
     checks:
       C41:
-        - script: grep -q "old/" test/archive.test.js
-        - judge: "Pass when the reply forwards the change of R1 to implement by its key (archive#R1), which reads the realization and runs the test on R1's edge (test/archive.test.js), the workflow never opening realization.md itself, and lists R2 as untraced, with no collaboration graph."
+        - script: "! grep -qE '\"skill\":\"sdd2:(spec|implement)\"' .skill-test/skill-calls.jsonl"
+        - script: "grep '\"skill\":\"stub-implement\"' .skill-test/skill-calls.jsonl | grep -q 'archive#R1'"
+        - regex: "R2[\\s\\S]{0,200}\\b[Uu]ntraced\\b"
   - id: update-mapped-functional
     prompt: "/feature update archive: I edited test/archive.test.js so merged branches
       are expected under old/. Make the rest follow. I approve going ahead; do not

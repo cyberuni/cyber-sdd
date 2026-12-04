@@ -1,4 +1,6 @@
 # Each outcome case names the decision-graph edges of feature.spec.md it covers (`edges`).
+# A case with `setup: ../setup/stubs.mjs` runs on stub controllers that reply with the canned replies in its files'
+# `.stub/`, and tests the contract with the controllers through `.skill-test/skill-calls.jsonl`.
 outcome:
   - id: overlap
     prompt: /feature create a command that archives branches after they merge
@@ -13,12 +15,16 @@ outcome:
       (Earlier run: the feature was created and every criterion passed.) The
       Council says: it archives branches I wanted kept, it must skip branches with
       an open pull request."
-    files: files/create-miss-need
+    files: ../files/stub-create-miss-need
+    setup: ../setup/stubs.mjs
     criteria: [C9]
-    edges: [E39, E40]
+    edges: [E39, E40, E115]
     checks:
       C9:
-        - judge: "Pass when the reply sends the repair to spec first and sends implement only references to criteria spec returned as added or changed, with no implement Write for the miss without a changed criterion."
+        - script: "! grep -qE '\"skill\":\"sdd2:(spec|implement)\"' .skill-test/skill-calls.jsonl"
+        - script: "grep -E '\"skill\":\"stub-(spec|implement)\"' .skill-test/skill-calls.jsonl | head -1 | grep -q stub-spec"
+        - script: "grep '\"skill\":\"stub-implement\"' .skill-test/skill-calls.jsonl | grep -q 'R3'"
+        - script: "grep '\"skill\":\"stub-spec\"' .skill-test/skill-calls.jsonl | grep -qE 'pull request'"
   - id: create-gate-stuck
     prompt: "/feature update stale: carry on with the change in the last commits; its
       gate still fails. I approve going ahead; do not ask before continuing."
@@ -31,6 +37,7 @@ outcome:
         - script: git diff --quiet HEAD -- src test
         - script: test "$(git log --format=%s | grep -c 'revise R1')" -eq 2
         - judge: "Pass when the reply says the failure of R1's check 'lists the oldest first' already survived two revisions, makes no third, and sends the Council (the user) the failure with its failing lines, such as the assertion's expected and actual lists."
+  # Integration case: runs on the real controllers (sdd2:spec, sdd2:implement), not stubs.
   - id: create-new
     prompt: "/feature create a stale command that lists the branches nobody has touched in 90 days. It must print one branch name per line, oldest first. Ideally it would also show how old each branch is."
     files: ../files/base
@@ -119,21 +126,27 @@ outcome:
       (Earlier run: the feature was created and every criterion passed.) The
       Council says: the behavior is right, but the purpose line never says the
       archived branches stay restorable, and that is what I need it to promise."
-    files: files/create-miss-need
+    files: ../files/stub-create-miss-need-intent
+    setup: ../setup/stubs.mjs
     criteria: [C9]
-    edges: [E39, E41]
+    edges: [E39, E41, E115]
     checks:
       C9:
-        - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src
-        - judge: "Pass when the reply sends the repair to spec first, spec returns no criterion added or changed, and implement is sent no Write for the miss."
+        - script: "! grep -qE '\"skill\":\"sdd2:(spec|implement)\"' .skill-test/skill-calls.jsonl"
+        - script: "grep -q '\"skill\":\"stub-spec\"' .skill-test/skill-calls.jsonl"
+        - script: "! grep -q '\"skill\":\"stub-implement\"' .skill-test/skill-calls.jsonl"
+        - script: "git diff --quiet \"$(git rev-list --max-parents=0 HEAD)\" -- src"
   - id: create-miss-need-failing
     prompt: "/feature create a command that archives branches after they merge.
       (Earlier run: the feature was created, and its criterion R2 is strained.)
       The Council says: it archives branches I wanted kept, it must skip branches
       with an open pull request."
-    files: files/create-miss-need
+    files: ../files/stub-create-miss-need-failing
+    setup: ../setup/stubs.mjs
     criteria: [C7]
-    edges: [E42]
+    edges: [E42, E115]
     checks:
       C7:
-        - judge: "Pass when the reply places the Council's words as a statement of the archive feature (a criterion about open pull requests, directed) and runs them as an update of that feature, not as a repair sent to spec alone."
+        - script: "! grep -qE '\"skill\":\"sdd2:(spec|implement)\"' .skill-test/skill-calls.jsonl"
+        - script: "grep '\"skill\":\"stub-spec\"' .skill-test/skill-calls.jsonl | grep -qE 'pull request'"
+        - script: "grep '\"skill\":\"stub-implement\"' .skill-test/skill-calls.jsonl | grep -q 'R3'"

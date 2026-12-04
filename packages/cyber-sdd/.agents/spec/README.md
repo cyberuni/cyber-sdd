@@ -344,6 +344,12 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
 - R210 (directed, the Council 2026-12-03, Q157 O175; serves R13, R176, R203): A `known-issue` or `declined` base
   verdict counts as already failing, since the Council already accepted that failure. `flaky` is the exception (R203).
   [Evidence](../../../../.research/deterministic-extraction/conclusion.md), F9.
+- R211 (directed, the Council 2026-12-04, Q158 O177 amended; answers Q144 with
+  [cyber-truss#101](https://github.com/cyberuni/cyber-truss/issues/101)): Workflow and controller get no collective
+  name, and a connection is a relation that must hold, never a place an actor sits. Where an actor works is not part of
+  its definition: the Oracle, the Architect, the Strategist, and others such as a Designer or a Doc Writer may each act
+  in a workflow or in a controller. A statement names the place where it matters, as in "the Architect, in the
+  `implement` controller".
 - R116 (directed, P27; serves R105): The Oracle never writes a verdict. Its findings go back through the workflow as
   reconcile work, or to the Council when a settled statement is involved (R53).
 - R117 (directed, P29; serves R105): The Oracle's instructions are the reference `sdd2.feature-oracle`, which the
@@ -366,8 +372,7 @@ cyber-truss's terms: `skills/feature/feature.spec.md` for the workflow, and `ski
 
 ## Open questions
 
-- Q144 O146 (the Council 2026-12-03): the axis {Workflow, Controller, Connection} stays unnamed. Its name is asked of
-  cyber-truss, [cyber-truss#101](https://github.com/cyberuni/cyber-truss/issues/101); no name is used until it answers.
+None.
 
 ## References
 

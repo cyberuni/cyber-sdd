@@ -142,7 +142,7 @@ Receives a change that landed in the spec set, or statements induced from code.
    E48).
 3. Repair a conflict only where every statement in it is unsettled: change the lowest-ranked statement, assumed first,
    then induced, then tentative. Between two induced statements, change the older induction: the newer overrides it.
-   Between two of another same state, change the one written most recently. Change a tentative one only with
+   Between two of another same state, change the older one: the newer wins. Change a tentative one only with
    evidence; when tentative statements conflict and nothing carries evidence that either is wrong, change neither:
    write the conflict under the spec's Open questions, and the spec is not ready until the Council answers. Return any
    conflict that holds a settled statement, naming only the smallest set of statements

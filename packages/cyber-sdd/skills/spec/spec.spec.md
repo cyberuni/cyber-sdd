@@ -401,7 +401,7 @@ flowchart TD
 | E51 | all tentative, and the call carries evidence | a tentative one, with the evidence recorded |
 | E52 | all tentative, and nothing carries evidence that one is wrong | none: the conflict is written under the spec's Open questions, and the spec is not ready until the Council answers |
 | E74 | two or more induced share the lowest rank | the older induction, which the newer overrides |
-| E53 | two or more of another unsettled state share the lowest rank | the one written most recently |
+| E53 | two or more of another unsettled state share the lowest rank | the older one, which the newer overrides |
 
 - E48 (approved; from R80, parent R53, R67): a conflict that holds a settled statement is not repaired by an agent,
   and goes to the Council naming only the smallest set of statements that conflict.
@@ -413,7 +413,8 @@ flowchart TD
   and nothing carries evidence that either is wrong, neither changes; the conflict is written under the spec's Open
   questions, and the spec is not ready until the Council answers.
 - E53 (approved; from R80; revised by the Council 2026-12-01, F36, parent R180, which leaves induced statements to
-  E74): between two of the same unsettled state other than induced, the one written most recently is changed.
+  E74; revised by the Council, Q152 O164, 2026-12-03, parent R180, which changes the older of two of any same unsettled
+  state): between two of the same unsettled state other than induced, the older one is changed and the newer wins.
 - E74 (directed; the Council 2026-12-01, F36, parent R180, K2): between two conflicting induced statements, the newer
   induction overrides the older, so the older one is changed.
 

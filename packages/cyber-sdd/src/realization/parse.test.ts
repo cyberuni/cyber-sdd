@@ -1,0 +1,109 @@
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { describe, expect, it } from 'vitest'
+import { parseRealization, RealizationError } from './parse.js'
+
+const head = '# Realization: demo\n\nProse before the first section, with - a dash and `code`.\n\n'
+const sec = (...lines: string[]) => `${head}## demo#R1\n\n${lines.join('\n')}\n`
+const edge =
+	'- R1-E1 (induced, from mapping.md R1) Council -> demo: [demo UC1](../../../skills/demo/demo.spec.md#uc1). Tests: demo cases `a`, `b`.'
+
+const fails = (text: string, line: number, message: RegExp) => {
+	try {
+		parseRealization(text, 'demo', 'r.md')
+	} catch (e) {
+		expect(e).toBeInstanceOf(RealizationError)
+		expect((e as RealizationError).line).toBe(line)
+		expect((e as Error).message).toMatch(message)
+		expect((e as Error).message).toContain('r.md:')
+		return
+	}
+	throw new Error('expected a RealizationError')
+}
+
+describe('the realization grammar (R199)', () => {
+	it('E12: reads an edge with its state, sources, parties, cite, and tests', () => {
+		const [c] = parseRealization(sec(edge), 'demo')
+		expect(c).toMatchObject({ key: 'demo#R1', criterion: 'R1', feature: 'demo' })
+		expect(c?.edges[0]).toMatchObject({
+			id: 'R1-E1',
+			state: 'induced',
+			sources: ['from mapping.md R1'],
+			caller: { kind: 'piece', name: 'Council' },
+			callee: { kind: 'piece', name: 'demo' },
+			cite: { label: 'demo UC1', target: '../../../skills/demo/demo.spec.md#uc1' },
+			tests: { owner: 'demo', kind: 'cases', ids: ['a', 'b'] },
+			noPieceSpec: false,
+			note: null,
+		})
+	})
+	it('E12: reads a script callee, vitest tests, and an edge with several sources', () => {
+		const [c] = parseRealization(
+			sec(
+				'- R1-E1 (directed, the Council 2026-12-03, from src/x.ts f) implement -> script `src/x`: [x UC1](../../../src/x/x.spec.md). Tests: vitest tests `src/x/x.test.ts#E1`.',
+			),
+			'demo',
+		)
+		expect(c?.edges[0]).toMatchObject({
+			state: 'directed',
+			sources: ['the Council 2026-12-03', 'from src/x.ts f'],
+			callee: { kind: 'script', name: 'src/x' },
+			tests: { owner: 'vitest', kind: 'tests', ids: ['src/x/x.test.ts#E1'] },
+		})
+	})
+	it('E12: reads an edge with no tests, an edge with no piece spec, and a note for a piece outside the repository', () => {
+		const [c] = parseRealization(
+			sec(
+				'- R1-E1 (induced) Council -> demo: [demo UC1](a.md).',
+				'- R1-E2 (induced, from src/v.ts g) implement -> script `src/v`: [UC5](a.md#uc5). The script has no piece spec yet.',
+				'- R1-E3 (induced) demo -> `repobuddy:checkpoint`: [parent R188](../README.md): it has no spec here.',
+			),
+			'demo',
+		)
+		expect(c?.edges.map((e) => [e.tests, e.noPieceSpec, e.note, e.callee.kind])).toEqual([
+			[null, false, null, 'piece'],
+			[null, true, null, 'script'],
+			[null, false, 'it has no spec here.', 'external'],
+		])
+	})
+	it('E12: reads an edge that carries an integration test, with no cite', () => {
+		const [c] = parseRealization(
+			sec(
+				'- R1-E1 (induced, from src/a.js f) Council -> demo: integration test `test/a.test.js` `a returns the names`.',
+			),
+			'demo',
+		)
+		expect(c?.edges[0]).toMatchObject({
+			cite: null,
+			tests: { owner: 'integration', kind: 'tests', ids: ['test/a.test.js#a returns the names'] },
+		})
+	})
+	it('E16: ignores the prose before the first section and under Untraced', () => {
+		const text = `${sec(edge)}\n## Untraced\n\n- anything at all, even - a dash line\n`
+		expect(parseRealization(text, 'demo')[0]?.edges).toHaveLength(1)
+	})
+	it('E13: a malformed line in a section is an error naming the file and line', () => {
+		fails(sec(edge, '- R1-E2 (induced) Council -> demo: no link here.'), 8, /not an edge line/)
+		fails(sec('some prose'), 7, /not an edge line/)
+		fails(sec('- R1-E1 (induced) Council -> demo: [x](a.md). Tests: demo cases `a` `b`.'), 7, /not an edge line/)
+		fails(sec('- R1-E1 (induced) Council -> demo: [x](a.md). Tests: demo cases .'), 7, /not an edge line/)
+		fails(sec('- R1-E1 Council -> demo: [x](a.md).'), 7, /not an edge line/)
+	})
+	it('E14: an edge of another criterion, or an edge ID twice, is an error', () => {
+		fails(sec('- R2-E1 (induced) Council -> demo: [x](a.md).'), 7, /sits in the section of R1/)
+		fails(sec(edge, edge), 8, /appears twice/)
+	})
+	it('E15: a heading that is not a section of this feature, or a section twice, is an error', () => {
+		fails(`${head}## Notes\n`, 5, /section heading/)
+		fails(`${head}## other#R1\n`, 5, /not demo/)
+		fails(`${head}## demo#R1\n\n## demo#R1\n`, 7, /appears twice/)
+	})
+	it('E12: reads every edge of this repository realizations, so a real file never fails the grammar', () => {
+		for (const feature of ['feature', 'session']) {
+			const file = join(import.meta.dirname, '../../.agents/spec', feature, 'realization.md')
+			const sections = parseRealization(readFileSync(file, 'utf8'), feature, file)
+			expect(sections.length).toBeGreaterThan(0)
+			for (const s of sections) expect(s.edges.length).toBeGreaterThan(0)
+		}
+	})
+})

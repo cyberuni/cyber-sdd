@@ -21,6 +21,7 @@ split (parent R209). An edge's tests are the eval cases of the called piece, car
 - R7-E1 (induced, from mapping.md R7) Council -> feature: [feature UC1](../../../skills/feature/feature.spec.md#uc1--create-a-feature-a1). Tests: feature cases `create-placed-states`.
 - R7-E2 (induced, from mapping.md R7) feature -> implement: [implement UC5](../../../skills/implement/implement.spec.md#uc5--decide-the-criterias-verdicts-a1). Tests: implement cases `gate-holds`, `gate-unevaluated`, `gate-own-failure`, `gate-known-failing`, `gate-declined`.
 - R7-E3 (induced, from src/verdicts/verdicts.ts gate) implement -> script `src/verdicts`: [implement UC5](../../../skills/implement/implement.spec.md#uc5--decide-the-criterias-verdicts-a1). The script has no piece spec yet.
+- R7-E4 (induced, from src/realization/select.ts selectDesign) implement -> script `src/realization`: [select UC1](../../../src/realization/select.spec.md#uc1--select-the-tests-a-design-criterion-involves-a1-a2). Tests: vitest tests `src/realization/select.test.ts#E1`, `src/realization/select.test.ts#E2`, `src/realization/select.test.ts#E3`, `src/realization/select.test.ts#E4`, `src/realization/select.test.ts#E5`, `src/realization/select.test.ts#E6`, `src/skill-scripts/implement/select.test.ts#E1`.
 
 ## feature#R8
 
@@ -244,7 +245,8 @@ split (parent R209). An edge's tests are the eval cases of the called piece, car
 - R102-E1 (induced, from mapping.md R102) Council -> feature: [feature UC2](../../../skills/feature/feature.spec.md#uc2--update-a-feature-a1). Tests: feature cases `update-oracle-settled`.
 - R102-E2 (induced, from mapping.md R102) feature -> implement: [implement UC5](../../../skills/implement/implement.spec.md#uc5--decide-the-criterias-verdicts-a1). Tests: implement cases `gate-known-failing`, `gate-own-failure`, `gate-no-base-untouched`, `gate-no-base-touched`, `gate-eval-base-reuse`.
 - R102-E3 (induced, from src/verdicts/verdicts.ts gate) implement -> script `src/verdicts`: [implement UC5](../../../skills/implement/implement.spec.md#uc5--decide-the-criterias-verdicts-a1). The script has no piece spec yet.
+- R102-E4 (induced, from src/realization/select.ts reverseIndex) implement -> script `src/realization`: [select UC2](../../../src/realization/select.spec.md#uc2--find-the-design-criteria-a-change-touches-a1). Tests: vitest tests `src/realization/select.test.ts#E7`, `src/realization/select.test.ts#E8`, `src/realization/select.test.ts#E9`, `src/realization/select.test.ts#E10`, `src/realization/select.test.ts#E11`.
 
 ## Untraced
 
-None: every design criterion of the feature spec has a collaboration graph above (47 criteria, 93 edges).
+None: every design criterion of the feature spec has a collaboration graph above (47 criteria, 95 edges).

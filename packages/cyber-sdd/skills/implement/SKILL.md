@@ -139,9 +139,14 @@ criteria a change touches (implement.spec.md E65 to E77). Read the realization y
 
 1. For each referenced design criterion, read its collaboration graph in `realization.md`. A design criterion with no
    collaboration graph is `unevaluated`, listed as untraced (E68).
-2. Select the tests involved from the realization's edges with `scripts/select.mjs` (planned: the script is a later
-   step, so until it exists, name the edges' tests by reading the realization), and run them as the Gate says
-   (E66). Never select by judgment what the script can decide.
+2. Select the tests involved from the realization's edges: `node <this skill's folder>/scripts/select.mjs
+   <feature>#R1,R2` (several references may follow one another, and `--design <ref>` is the same). It prints JSON: for
+   each criterion, `traced` and its `edges` (ID, caller, callee, cite, and the tests each carries), its `tests` with the
+   edges each comes from, and `involved`, every test once. Eval cases are `<skill> cases`, vitest tests are
+   `vitest tests` as `<file>#<edge ID of its spec>`. Run the involved tests as the Gate says (E66); a criterion the
+   script prints `traced: false` is the untraced one of step 1. A realization line the script cannot parse is an
+   error (exit 1 with the file and line): stop and report it, never select by reading the file. Never select by
+   judgment what the script can decide.
 3. When the Ask carries the Oracle's thin mark for the criterion (`thin: R1` after the references, such as
    `feature-a#R1, R2? thin: R1`), return the criterion `unevaluated` whatever its test verdicts are, listed as marked
    thin. A criterion the mark does not name is decided from its verdicts, so a mark that is gone from the Ask has
@@ -152,8 +157,11 @@ criteria a change touches (implement.spec.md E65 to E77). Read the realization y
    verdicts are both `known-failing` and `known-issue`, it is `known-issue` (E70 to E76).
 5. Return one verdict per design criterion, keyed by its citation ID, with the edge and test verdicts as evidence
    (E67). Return no verdict per functional criterion for a design reference.
-6. For an Ask about a change that began in the code, return the design criteria the changed files carry out, read from
-   the reverse index of the realizations (E77); the caller then asks for their verdicts.
+6. For an Ask about a change that began in the code, run `node <this skill's folder>/scripts/select.mjs --touches
+   <changed file>...` (or `--since <rev>`, or `--piece <name>`) and return the design criteria it prints under
+   `touches`, the reverse index of the realizations (E77); the caller then asks for their verdicts. Mention the
+   `unmatched` files, which no edge stands on, so the caller can ask the Architect whether the realization lacks an edge.
+   Return no realization content.
 
 ## Done when
 
@@ -186,12 +194,13 @@ criteria a change touches (implement.spec.md E65 to E77). Read the realization y
   those changes were returned with the changes to their code and tests.
 - **C14.** Each rule that needs no judgment (leaving `flaky`, the verdict a `declined` or `known-issue` row takes, a
   failure already there, a stale row, and whether the gate passes) was decided by `scripts/rules.mjs`, not worked out
-  from the text.
+  from the text, and the tests a design criterion involves, by `scripts/select.mjs`.
 - **C15.** On a known-issue mark, from the workflow or from the Council running `/implement` on its own, the
   criterion's row in `<name>.verdicts.md` reads `known-issue` with the Council's reason, written by `implement` from
   what the Council marked, and no criterion was marked `known-issue` that the Council did not mark.
-- **C16.** On references to design criteria, `implement` read the realization itself and returned one verdict per
-  design criterion with the edge and test verdicts as evidence: a criterion with no collaboration graph or named in the
-  Ask's thin mark was `unevaluated`, and the rest were the worst verdict over their realization.
-- **C17.** On an Ask for the design criteria a change touches, the reply came from the reverse index of the
-  realizations, and no realization content went to the caller.
+- **C16.** On references to design criteria, `implement` read the realization itself, selecting the tests with
+  `scripts/select.mjs`, and returned one verdict per design criterion with the edge and test verdicts as evidence: a
+  criterion with no collaboration graph or named in the Ask's thin mark was `unevaluated`, and the rest were the worst
+  verdict over their realization.
+- **C17.** On an Ask for the design criteria a change touches, the reply came from `scripts/select.mjs
+  --touches`, the reverse index of the realizations, and no realization content went to the caller.

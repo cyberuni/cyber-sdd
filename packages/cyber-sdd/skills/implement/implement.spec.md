@@ -379,14 +379,15 @@ flowchart TD
 - E65 (directed; the Council 2026-12-03, Q137 O136; from parent R192, R189): given references to design criteria,
   `implement` reads the realization itself; the workflow forwards only the references and opens no realization.
 - E66 (directed; the Council 2026-12-03, Q137 O136, and its idea of 2026-12-02: "the impl controller only need to run a
-  filtered list of check/test"; from parent R192, R184): the tests involved are selected by `scripts/select.mjs`
-  (planned; the script itself is a later step), which reads them off the realization's edges.
+  filtered list of check/test"; from parent R192, R184): the tests involved are selected by `scripts/select.mjs`, which
+  reads them off the realization's edges and prints them per criterion as JSON. It is its own piece, specified in
+  `src/realization/select.spec.md` (parent R194), and it fails on a realization line its grammar does not accept.
 - E67 (directed; the Council 2026-12-03, Q137 O136; from parent R192, R195): `implement` returns one verdict per
   design criterion, keyed by its citation ID, with the edge and test verdicts as evidence; it never returns a verdict
   per functional criterion for a design reference.
 - E77 (directed; the Council 2026-12-03, Q137 O136; from parent R192): when the change began in the code, `implement`
-  answers an Ask for the design criteria it touches from the reverse index of the realizations, and the workflow then
-  asks for those criteria's verdicts.
+  answers an Ask for the design criteria it touches from the reverse index of the realizations (`scripts/select.mjs
+  --touches`), and the workflow then asks for those criteria's verdicts.
 
 A design criterion's verdict is the worst verdict among the verdicts over its realization, in this order from worst:
 `strained`, `flaky`, `unevaluated`, `declined`, then `known-failing` and `known-issue`, then `holds` (parent R174, R181).

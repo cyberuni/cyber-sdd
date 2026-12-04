@@ -1,0 +1,141 @@
+import { describe, expect, it } from 'vitest'
+import { parseRealization } from './parse.js'
+import {
+	describeReverse,
+	describeSelection,
+	footprint,
+	involvedTests,
+	parseRefs,
+	type Realizations,
+	reverseIndex,
+	SelectError,
+	selectDesign,
+} from './select.js'
+
+const text = `# Realization: demo
+
+## demo#R1
+
+- R1-E1 (induced, from mapping.md R1) Council -> demo: [demo UC1](../../../skills/demo/demo.spec.md#uc1). Tests: demo cases \`a\`, \`b\`.
+- R1-E2 (induced, from mapping.md R1) demo -> other: [other UC1](../../../skills/other/other.spec.md#uc1). Tests: other cases \`c\`, \`b\`.
+- R1-E3 (induced, from src/rules/rules.ts gate) other -> script \`src/rules\`: [other UC2](../../../skills/other/other.spec.md#uc2). The script has no piece spec yet.
+
+## demo#R2
+
+- R2-E1 (induced, from mapping.md R2) Council -> demo: [demo UC1](../../../skills/demo/demo.spec.md#uc1). Tests: demo cases \`a\`, \`d\`.
+- R2-E2 (induced) demo -> script \`src/sel\`: [sel UC1](../../../src/sel/sel.spec.md). Tests: vitest tests \`src/sel/sel.test.ts#E1\`.
+`
+const realizations: Realizations = new Map([['demo', parseRealization(text, 'demo')]])
+
+describe('references (R195)', () => {
+	it('E1: reads feature#R1,R2 as one reference per criterion, in order, without repeats', () => {
+		expect(parseRefs(['demo#R1,R2', 'demo#R1']).map((r) => r.key)).toEqual(['demo#R1', 'demo#R2'])
+	})
+	it('E1: reads the Ask as the shell splits it: a trailing comma or question mark is dropped, a bare ID joins the feature before', () => {
+		expect(parseRefs(['demo#R1,', 'R2?']).map((r) => r.key)).toEqual(['demo#R1', 'demo#R2'])
+		expect(parseRefs(['a#R1', 'b#R2,R3']).map((r) => r.key)).toEqual(['a#R1', 'b#R2', 'b#R3'])
+	})
+	it('E2: a token that is not a reference is an error, as is a bare ID with no feature before it', () => {
+		for (const bad of [['R1'], ['demo'], ['demo#1'], ['Demo#R1'], ['create things'], ['demo#R1', 'x']]) {
+			expect(() => parseRefs(bad)).toThrow(SelectError)
+		}
+		expect(() => parseRefs([])).toThrow(/no design-criterion reference/)
+	})
+})
+
+describe('select (E66)', () => {
+	it("E3: lists a criterion's edges in the order written, with the tests each carries", () => {
+		const [s] = selectDesign(realizations, parseRefs(['demo#R1']))
+		expect(s?.traced).toBe(true)
+		expect(s?.edges.map((e) => e.id)).toEqual(['R1-E1', 'R1-E2', 'R1-E3'])
+		expect(s?.tests.map((t) => `${t.owner}:${t.id}`)).toEqual(['demo:a', 'demo:b', 'other:c', 'other:b'])
+	})
+	it('E4: a test two edges carry is listed once with both edges, and the same ID of another owner is a different test', () => {
+		const [s] = selectDesign(realizations, parseRefs(['demo#R2']))
+		expect(s?.tests.find((t) => t.id === 'a')?.edges).toEqual(['R2-E1'])
+		const both = selectDesign(
+			new Map([
+				['demo', parseRealization(text.replace('`c`, `b`', '`c`, `a`').replace('other cases', 'demo cases'), 'demo')],
+			]),
+			parseRefs(['demo#R1']),
+		)
+		expect(both[0]?.tests.find((t) => t.id === 'a')?.edges).toEqual(['R1-E1', 'R1-E2'])
+	})
+	it('E5: a criterion with no section, or a feature with no realization, is untraced with no edges and no tests', () => {
+		const out = selectDesign(realizations, parseRefs(['demo#R9', 'ghost#R1']))
+		expect(out).toEqual([
+			{ ref: 'demo#R9', traced: false, edges: [], tests: [] },
+			{ ref: 'ghost#R1', traced: false, edges: [], tests: [] },
+		])
+	})
+	it('E6: the involved tests of several criteria are each listed once', () => {
+		const out = selectDesign(realizations, parseRefs(['demo#R1,R2']))
+		expect(involvedTests(out).map((t) => `${t.owner}:${t.id}`)).toEqual([
+			'demo:a',
+			'demo:b',
+			'other:c',
+			'other:b',
+			'demo:d',
+			'vitest:src/sel/sel.test.ts#E1',
+		])
+	})
+	it('E3: describes the selection in a readable form', () => {
+		const out = describeSelection(selectDesign(realizations, parseRefs(['demo#R1', 'demo#R9'])))
+		expect(out).toContain('demo#R1: 3 edge(s), 4 test(s)')
+		expect(out).toContain('R1-E1 Council -> demo (demo UC1): demo cases: a, b')
+		expect(out).toContain('R1-E3 other -> src/rules (other UC2): no piece spec yet')
+		expect(out).toContain('demo#R9: untraced')
+	})
+})
+
+describe('reverse index (E77)', () => {
+	const touch = (changed: string[], pieces: string[] = []) => reverseIndex(realizations, changed, pieces)
+	it("E7: a file that is a called script's path, or sits under it, touches the edge", () => {
+		expect(touch(['src/rules/rules.ts']).touches).toEqual([
+			{ ref: 'demo#R1', edges: [{ id: 'R1-E3', via: ['src/rules/rules.ts'] }] },
+		])
+		expect(touch(['src/rules']).touches[0]?.edges[0]?.id).toBe('R1-E3')
+		expect(touch(['src/rulesets/x.ts']).touches).toEqual([])
+	})
+	it("E8: a file under the folder a called piece's cite links into touches the edge, in every criterion that has one", () => {
+		const t = touch(['skills/demo/SKILL.md']).touches
+		expect(t.map((x) => [x.ref, x.edges.map((e) => e.id)])).toEqual([
+			['demo#R1', ['R1-E1']],
+			['demo#R2', ['R2-E1']],
+		])
+	})
+	it('E8: an edge that calls a script stands on the script, not on the folder its cite links into', () => {
+		expect(touch(['skills/other/SKILL.md']).touches.map((x) => x.edges.map((e) => e.id))).toEqual([['R1-E2']])
+	})
+	it("E9: a file an edge's source names touches it", () => {
+		expect(footprint('demo', parseRealization(text, 'demo')[0]?.edges[2] as never)).toEqual([
+			'src/rules',
+			'src/rules/rules.ts',
+		])
+		expect(touch(['./src/rules/rules.ts']).touches[0]?.edges[0]?.via).toEqual(['src/rules/rules.ts'])
+	})
+	it('E7: the file of an integration test an edge carries touches it', () => {
+		const withTest = parseRealization(
+			'## demo#R1\n\n- R1-E1 (induced) Council -> demo: integration test `test/a.test.js` `a works`.\n',
+			'demo',
+		)
+		const r = reverseIndex(new Map([['demo', withTest]]), ['test/a.test.js'], [])
+		expect(r.touches).toEqual([{ ref: 'demo#R1', edges: [{ id: 'R1-E1', via: ['test/a.test.js'] }] }])
+		expect(describeSelection(selectDesign(new Map([['demo', withTest]]), parseRefs(['demo#R1'])))).toContain(
+			'integration test',
+		)
+	})
+	it('E10: a piece named touches the edges that call it, a script by its path', () => {
+		expect(touch([], ['other']).touches.map((x) => x.edges.map((e) => e.id))).toEqual([['R1-E2']])
+		expect(touch([], ['src/sel']).touches).toEqual([
+			{ ref: 'demo#R2', edges: [{ id: 'R2-E2', via: ['piece src/sel'] }] },
+		])
+	})
+	it('E11: a changed file no edge stands on is listed as unmatched', () => {
+		const r = touch(['README.md', 'src/sel/sel.ts'])
+		expect(r.unmatched).toEqual(['README.md'])
+		expect(r.touches.map((x) => x.ref)).toEqual(['demo#R2'])
+		expect(describeReverse(r)).toContain('unmatched: README.md')
+		expect(describeReverse(touch(['README.md']))).toContain('no design criterion is touched')
+	})
+})

@@ -73,7 +73,9 @@ to each other.
 
 The workflow talks to a controller through three calls. Within this session, a call is loading the controller's skill
 by name, or briefing a subagent, with the call's shape. A call carries intent and references to criteria (their IDs
-and the spec file), never the criteria's text.
+and the spec file), never the criteria's text. Start the call's text with its shape and a colon, `Ask:`, `Write:`, or
+`Reconcile:`, then the intent and references, as in `Ask: <intent>` and `Write: <intent> R1, R3 in <spec file>`: the
+controller, and a reader of the call log, learn the shape from the first word.
 
 | Call | The workflow sends | The controller returns |
 | --- | --- | --- |

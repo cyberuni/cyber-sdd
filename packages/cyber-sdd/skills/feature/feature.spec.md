@@ -149,7 +149,8 @@ One row per call the workflow makes to a controller.
   added.
 
 A call carries intent and references to criteria, never the criteria's text; within one session, a call is loading
-the controller's skill, or briefing a subagent, with that shape (directed; Q62 O45; from R83). A return may carry
+the controller's skill, or briefing a subagent, with that shape (directed; Q62 O45; from R83); the call's text starts
+with its shape and a colon, `Ask:`, `Write:`, or `Reconcile:` (induced; from R83). A return may carry
 statement text, as E15 routes it (induced; from R93).
 
 - E115 (directed; the Council, O181; from R213, parent R70, R128): the controller each call goes to is the skill the

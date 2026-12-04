@@ -27,6 +27,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Inputs:** the Council's intent, and the project's specs and implementation.
 - **Success:** the feature's spec and implementation agree in a complete change, and the Council has the purpose, the
   goals, what the result does, and each unsettled statement it rests on.
+- **serves:** feature#R6, feature#R7, feature#R8, feature#R9, feature#R10, feature#R11, feature#R12, feature#R54, feature#R59, feature#R78, feature#R100
 - **Extensions:**
   - UC1.1 The intent overlaps a feature, conflicts with a settled statement, or states no single purpose: the
     Council is asked, and nothing is written (E35, E36, E37).
@@ -44,6 +45,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Success:** the edit is held in a complete change in which the spec and the implementation agree, and the Council
   has the statements that changed, with their states, and the result. An update of a feature with a spec folder lists
   the feature's known issues for the Council to pick up (E98, E99).
+- **serves:** feature#R14, feature#R15, feature#R16, feature#R17, feature#R18, feature#R19, feature#R20, feature#R21, feature#R22, feature#R23, feature#R24, feature#R25, feature#R26, feature#R27, feature#R28, feature#R71, feature#R75, feature#R76, feature#R77, feature#R100, feature#R102
 - **Extensions:**
   - UC2.1 The feature has no spec and no implementation: the Council is told, and nothing changes (E43).
   - UC2.2 The edit induces nothing the spec lacks: the Council is told, and the spec does not change (E46).
@@ -59,6 +61,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Inputs:** the feature, and the replacement named, if any.
 - **Success:** the feature's spec is marked deprecated and names its replacement, its code is unchanged, and every
   criterion keeps its verdict.
+- **serves:** feature#R29, feature#R30, feature#R31, feature#R32, feature#R33, feature#R34, feature#R72, feature#R73
 - **Extensions:**
   - UC3.1 The feature has no spec, is already deprecated, or its replacement has none: the Council is told or asked,
     and nothing is written (E57, E58, E59).
@@ -72,6 +75,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Inputs:** the feature, and the project's specs and implementation.
 - **Success:** the feature's spec, implementation, and tests are gone in a complete change, and nothing in the project
   refers to them.
+- **serves:** feature#R35, feature#R36, feature#R37, feature#R38, feature#R39, feature#R40, feature#R74
 - **Extensions:**
   - UC4.1 The feature does not exist: the Council is told, and nothing changes (E66).
   - UC4.2 A settled statement of another feature depends on it: the Council is asked, and nothing is deleted (E67).
@@ -84,6 +88,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Inputs:** the session's work on the feature, its statements and their states, and its tracker item, if any.
 - **Success:** one checkpoint holds the next step and what the Council settled, after the Council was offered a commit
   and a tracker update.
+- **serves:** session#R41, session#R42, session#R43, session#R44, session#R45, session#R46
 - **Extensions:**
   - UC5.1 The work holds nothing uncommitted: no commit is offered, and the checkpoint records that nothing is
     uncommitted (E77).
@@ -96,6 +101,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Inputs:** the saved checkpoints, and the repository as it now stands.
 - **Success:** the work continues from its next step, with every settled statement still settled, no answered
   question asked again, and each of the feature's known issues listed for the Council to pick up (E98, E99).
+- **serves:** session#R47, session#R48, session#R49, session#R50, session#R51, session#R52
 - **Extensions:**
   - UC6.1 No work is saved, its branch is checked out elsewhere, or several features are saved: the Council is told
     or asked, and nothing changes (E84, E85, E86).

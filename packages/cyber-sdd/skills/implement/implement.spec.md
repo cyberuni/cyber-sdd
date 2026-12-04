@@ -28,6 +28,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Inputs:** the feature to delete.
 - **Success:** the feature's own code and tests, each part another feature also uses, and each place in other
   features' code, tests, or documents that refers to it are returned, and nothing changed.
+- **serves:** feature#R36, feature#R40
 - **Extensions:** none, an Ask only reports, so every path reaches the goal.
 
 ### UC2 — Write the code that meets design criteria (A1)
@@ -48,6 +49,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Inputs:** the feature to delete.
 - **Success:** the feature's own code and tests are gone, the parts other features use remain, and the changes to
   other features are returned for reconcile.
+- **serves:** feature#R35, feature#R36, feature#R38, feature#R40
 - **Extensions:** none, every part the deletion reaches is removed, kept, or updated and returned (E4 to E7).
 
 ### UC4 — Reconcile changed code into statements (A1, A2)
@@ -58,6 +60,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Inputs:** the code that changed.
 - **Success:** the induced statements are returned with their sources, the code's interfaces are consistent, and the
   change is returned as conservative or not.
+- **serves:** feature#R22, feature#R23, feature#R25, feature#R26, feature#R38, feature#R77, feature#R101
 - **Extensions:**
   - UC4.1 An induced statement conflicts with a settled statement: it goes to the Council, and the change is not
     conservative.
@@ -70,6 +73,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Entry points:** the `implement` skill's gate call (primary), made by `feature`.
 - **Inputs:** the functional criteria referenced from above.
 - **Success:** each criterion has a verdict, recorded beside its functional spec, and the gate passes.
+- **serves:** feature#R7, feature#R102
 - **Extensions:**
   - UC5.1 A criterion has no test or eval: it is unevaluated, and the gate does not pass.
   - UC5.2 The change caused a failure: the criterion is strained, and the gate does not pass.

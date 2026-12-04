@@ -328,8 +328,8 @@ parent, [SDD](../README.md).
   UC5.5, R71, R72, R74, R75)? It is assumed.
 - Q70: Is the Oracle's check at the workflow and the Architect's at each rung (UC8, R100 to R102) the right shape? It is assumed.
 - Q76: Every verb is built: create, update by statement edit or by implementation edit, deprecate, and delete
-  (UC1 to UC5), and save and resume ([session](../session/README.md)). Every design criterion has a row in
-  [mapping.md](mapping.md). UC8 and R100 to R102 run inside each verb's loop. A request for a verb `feature` does not
+  (UC1 to UC5), and save and resume ([session](../session/README.md)). Every design criterion has a collaboration graph in
+  [realization.md](realization.md). UC8 and R100 to R102 run inside each verb's loop. A request for a verb `feature` does not
   list changes nothing and is told so. The eval cases of the verbs have not been run yet.
 
 ## References

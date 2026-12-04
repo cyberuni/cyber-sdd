@@ -29,6 +29,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Success:** each part is placed by what it is, with the state its firmness decides, citing where the words are
   and quoting the words that decided its state; a Write writes each placed part of the design spec, and an Ask writes
   nothing.
+- **serves:** feature#R6, feature#R11, feature#R59
 - **Extensions:**
   - UC1.1 A part has no lean: it becomes an open question, not a statement (E10).
 
@@ -41,6 +42,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Success:** each overlapping feature, or that none overlaps, whether the intent states a single purpose, and each
   settled statement the intent conflicts with, or that it conflicts with none, are returned, and nothing is placed or
   written.
+- **serves:** feature#R8, feature#R10
 - **Extensions:** none, an Ask only reports, so every path reaches the goal.
 
 ### UC3 — Check an edit against the feature it names (A1)
@@ -51,6 +53,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Inputs:** the edit and the feature it names.
 - **Success:** whether the feature has a spec, and whether the edit changes the purpose so far that it no longer
   describes the feature, are returned, and nothing is placed or written.
+- **serves:** feature#R21, feature#R71
 - **Extensions:** none, an Ask only reports, so every path reaches the goal.
 
 ### UC4 — Report what deprecating or deleting a feature would reach (A1)
@@ -62,6 +65,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Success:** whether the feature has a spec, whether it is already deprecated and its recorded replacement, whether
   a named replacement has a spec, and each statement of another feature that refers to it with that statement's
   state are returned, and nothing is placed or written.
+- **serves:** feature#R32, feature#R33, feature#R34, feature#R37, feature#R72, feature#R74
 - **Extensions:** none, an Ask only reports, so every path reaches the goal.
 
 ### UC5 — Revise the spec after a missed need (A1)
@@ -72,6 +76,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Inputs:** the need and the feature.
 - **Success:** the feature's intent or criteria are revised to cover the need, and references to each criterion added
   or changed are returned.
+- **serves:** feature#R12
 - **Extensions:**
   - UC5.1 The revision would change a settled statement: it is not made, and is returned as a conflict (E31).
 
@@ -83,6 +88,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Inputs:** the failed criterion, and any evidence that its statement, not the code, was wrong.
 - **Success:** with evidence, the unsettled statement is revised, the evidence is recorded on it, and the revision is
   returned for the hand-off.
+- **serves:** feature#R54
 - **Extensions:**
   - UC6.1 The Write carries no such evidence: nothing is revised, and the reply says so (E33).
 
@@ -94,6 +100,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Inputs:** the feature, and the replacement named, if any.
 - **Success:** the feature's design spec is marked deprecated in its front matter, naming the replacement when one was
   named, and no functional spec or criterion changes.
+- **serves:** feature#R29, feature#R31, feature#R34
 - **Extensions:**
   - UC7.1 The feature is already marked with the same replacement, or none is named: nothing changes, and the reply
     says so (E37).
@@ -106,6 +113,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Inputs:** the feature to delete.
 - **Success:** the feature's spec folder is gone, and each unsettled statement of another feature that referred to it
   is revised and the revision recorded.
+- **serves:** feature#R35, feature#R36, feature#R37, feature#R38
 - **Extensions:**
   - UC8.1 A settled statement of another feature refers to it: it is not changed, and is returned as a conflict
     (E40).
@@ -120,6 +128,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Success:** the spec set is consistent with the change, each conflict an agent may repair is repaired, the rung's
   structure is reviewed, and references to each criterion added or changed are returned, with whether the change is
   conservative.
+- **serves:** feature#R15, feature#R19, feature#R20, feature#R27, feature#R38, feature#R77, feature#R101
 - **Extensions:**
   - UC9.1 A changed statement conflicts with a settled statement: it goes to the Council, naming only the smallest set
     of statements that conflict (E46, E48).

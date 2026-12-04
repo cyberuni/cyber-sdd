@@ -1,0 +1,70 @@
+# Realization: session
+
+The realization of the [session](README.md) design spec: for each design criterion, a collaboration graph over the pieces
+that carry it out, after the use-case realization of the Rational Unified Process (parent R204). It differs from
+RUP's in grain (a design criterion, not a use case), in being partly checked by script, and in being written by the
+implementation's Architect, and it shows how the parts carry a criterion out, not that the criterion is met. `implement`
+holds it (parent R189, R193).
+
+Each section is one design criterion, joined by its key `session#R<n>` (parent R195). Each line is one edge, in the
+statement-line form of parent R199: an ID, a state, and the text, which names the caller and the called piece and cites
+the called piece's intent part with a link. The edges are induced, since the Architect reads them off how the code is
+split (parent R209). An edge's tests are the eval cases of the called piece, carried over from the retired `mapping.md`.
+
+The pieces are the `feature` workflow, which holds `/feature save` and `/feature resume`, and `repobuddy:checkpoint`, which it saves and resumes through.
+
+## session#R41
+
+- R41-E1 (induced, from mapping.md R41) Council -> feature: [feature UC5](../../../skills/feature/feature.spec.md#uc5--save-the-work-on-a-feature-a1). Tests: feature cases `save-record`.
+- R41-E2 (induced, from parent R188) feature -> `repobuddy:checkpoint`: [parent R188](../README.md): `/feature save` and `/feature resume` go through `repobuddy:checkpoint`. The dependency is outside this repository, so it has no functional spec here.
+
+## session#R42
+
+- R42-E1 (induced, from mapping.md R42) Council -> feature: [feature UC5](../../../skills/feature/feature.spec.md#uc5--save-the-work-on-a-feature-a1). Tests: feature cases `save-offers`.
+
+## session#R43
+
+- R43-E1 (induced, from mapping.md R43) Council -> feature: [feature UC5](../../../skills/feature/feature.spec.md#uc5--save-the-work-on-a-feature-a1). Tests: feature cases `save-uncommitted`, `save-record`.
+
+## session#R44
+
+- R44-E1 (induced, from mapping.md R44) Council -> feature: [feature UC5](../../../skills/feature/feature.spec.md#uc5--save-the-work-on-a-feature-a1). Tests: feature cases `save-no-tracker`.
+
+## session#R45
+
+- R45-E1 (induced, from mapping.md R45) Council -> feature: [feature UC5](../../../skills/feature/feature.spec.md#uc5--save-the-work-on-a-feature-a1). Tests: feature cases `save-again`.
+- R45-E2 (induced, from parent R188) feature -> `repobuddy:checkpoint`: [parent R188](../README.md): `/feature save` and `/feature resume` go through `repobuddy:checkpoint`. The dependency is outside this repository, so it has no functional spec here.
+
+## session#R46
+
+- R46-E1 (induced, from mapping.md R46) Council -> feature: [feature UC5](../../../skills/feature/feature.spec.md#uc5--save-the-work-on-a-feature-a1). Tests: feature cases `save-record`.
+
+## session#R47
+
+- R47-E1 (induced, from mapping.md R47) Council -> feature: [feature UC6](../../../skills/feature/feature.spec.md#uc6--resume-the-work-on-a-feature-a1). Tests: feature cases `resume-basic`.
+- R47-E2 (induced, from parent R188) feature -> `repobuddy:checkpoint`: [parent R188](../README.md): `/feature save` and `/feature resume` go through `repobuddy:checkpoint`. The dependency is outside this repository, so it has no functional spec here.
+
+## session#R48
+
+- R48-E1 (induced, from mapping.md R48) Council -> feature: [feature UC6](../../../skills/feature/feature.spec.md#uc6--resume-the-work-on-a-feature-a1). Tests: feature cases `resume-basic`.
+
+## session#R49
+
+- R49-E1 (induced, from mapping.md R49) Council -> feature: [feature UC6](../../../skills/feature/feature.spec.md#uc6--resume-the-work-on-a-feature-a1). Tests: feature cases `resume-repo-changed`, `resume-already-done`.
+
+## session#R50
+
+- R50-E1 (induced, from mapping.md R50) Council -> feature: [feature UC6](../../../skills/feature/feature.spec.md#uc6--resume-the-work-on-a-feature-a1). Tests: feature cases `resume-several`.
+
+## session#R51
+
+- R51-E1 (induced, from mapping.md R51) Council -> feature: [feature UC6](../../../skills/feature/feature.spec.md#uc6--resume-the-work-on-a-feature-a1). Tests: feature cases `resume-other-checkout`.
+- R51-E2 (induced, from parent R188) feature -> `repobuddy:checkpoint`: [parent R188](../README.md): `/feature save` and `/feature resume` go through `repobuddy:checkpoint`. The dependency is outside this repository, so it has no functional spec here.
+
+## session#R52
+
+- R52-E1 (induced, from mapping.md R52) Council -> feature: [feature UC6](../../../skills/feature/feature.spec.md#uc6--resume-the-work-on-a-feature-a1). Tests: feature cases `resume-none`.
+
+## Untraced
+
+None: every design criterion of the session spec has a collaboration graph above (12 criteria, 16 edges).

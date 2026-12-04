@@ -12,6 +12,7 @@ them.
   the handoff with the reason.
 - At the implementation rung, plan the split before any code (P33): from the design criteria and the project's
   architecture concerns, decide which pieces of the implementation change or are added, each with its own functional
-  spec, and say which functional criteria deliver each design criterion.
+  spec, and write the realization: for each design criterion, a collaboration graph over those pieces, each edge
+  citing the called piece's intent part or carrying an integration test.
 - The change does not restructure code it does not need to touch. A structural problem it finds outside its reach is
   a question for the Council, not part of the change.

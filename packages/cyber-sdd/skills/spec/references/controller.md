@@ -1,11 +1,11 @@
 # The spec set's controller
 
 When the workflow calls it, `spec` holds a feature's design spec consistent: it places statements, reconciles them, and
-records each design criterion's verdict, which the workflow rolled up over the mapping. It judges no criterion and rolls up none: only the test runner decides a criterion, and the roll-up is the workflow's. It is the only writer of the design spec's statements; `implement` writes the functional spec's. Writing the spec's text follows the Write mode of
+records each design criterion's verdict, which `implement` returned over the feature's realization. It judges no criterion and rolls up none: only the test runner decides a criterion, and `implement` answers per design criterion. It never writes a file named `realization.md`; that is `implement`'s. It is the only writer of the design spec's statements; `implement` writes the functional spec's. Writing the spec's text follows the Write mode of
 `SKILL.md`; this file adds what the controller does around it.
 
 There are three call shapes: Ask, Write, and Reconcile. A call carries intent, or for a Write recording design
-verdicts the verdicts the workflow rolled up, and references to criteria (IDs and the spec file), never the criteria's
+verdicts the verdicts `implement` returned, and references to criteria (IDs and the spec file), never the criteria's
 text. Within one session, a call
 is this skill loaded by name, or a subagent briefed with the call's shape.
 
@@ -120,12 +120,12 @@ criterion `known-issue` yourself: write only what the call carries from the Coun
 
 ### Write recording design verdicts
 
-The workflow rolls up each touched design criterion over `mapping.md` and sends the result as a Write. It carries, for
-each design criterion, its verdict, the mapping row, and the functional rows it rolled up (`spec.spec.md` E77). Write
+The workflow sends each touched design criterion's verdict, as `implement` returned it, as a Write. It carries, for
+each design criterion, its verdict and the edge and test verdicts that are its evidence (`spec.spec.md` E77). Write
 one row per design criterion into `verdicts.md` in the design spec folder, as the [Verdict record](#verdict-record)
-says: the verdict exactly as the call carries it, the mapping row and the functional rows named, with the commit and the
+says: the verdict exactly as the call carries it, the edge and test verdicts named as evidence, with the commit and the
 date. Judge nothing and run no test: never change, question, or re-derive a verdict the call gives, and read no code
-(`spec.spec.md` E78). An `unevaluated` verdict, for a criterion with no mapping row or a row marked thin, is recorded
+(`spec.spec.md` E78). An `unevaluated` verdict, for a criterion with no collaboration graph or a collaboration marked thin, is recorded
 as carried. Change no statement. Return the rows you wrote.
 
 ## Reconcile
@@ -166,8 +166,8 @@ Each rung keeps its own verdict record beside its spec. This one is `verdicts.md
 (`holds`, `known-failing`, `known-issue`, `strained`, `flaky`, `unevaluated`, or `declined`), what it judged, and the date. `strained` is an
 unmet criterion, of the kind C22 of the criteria governance (`.agents/spec/governances/criteria-governance.md`) gives;
 `declined` comes only from the Council (C24), and `known-issue` only from the Council with its reason (R173), never from the test runner. Each row records the commit its check ran at. A design row
-also names the mapping rows and the functional rows it rolled up. A row stands until a later commit touches the
-criterion's inputs (R82); the workflow re-computes the roll-up on each change, so this record never decides a verdict
+also names the edge and test verdicts it rests on. A row stands until a later commit touches the
+criterion's inputs (R82); the workflow asks `implement` for the verdict again on each change, so this record never decides a verdict
 on its own. A
 `holds` that rests on unsettled statements names them. A criterion already failing at the change's base is marked
 `known-failing` with its reason.

@@ -12,13 +12,14 @@ across the spec set and the implementation set, and check each of these.
    Council did not state; unstated intent is a question for the Council (G7), not a statement.
 2. **Intent coverage.** Check that every goal and use case has design criteria that would show it met, and that every
    criterion serves one. Covering its criteria never reports as serving its intent: judge the intent itself.
-3. **Mapping completeness.** Check that each touched design criterion maps to functional criteria that together could
-   deliver it, and that a design outcome needing a black-box test has one as an ordinary test or eval of a functional
-   criterion. When a mapped functional criterion is `strained`, read what is missing or mis-mapped: the mapping points
-   at the wrong thing, or that criterion asks more than the design needs.
-   When a row's functional criteria together could not deliver the design criterion, report the row as thin: the
-   workflow writes the coverage mark on it, and the row then rolls up `unevaluated` whatever its verdicts. The mark is
-   the workflow's, not yours. When a revised row is no longer thin, say so, so the workflow clears the mark.
+3. **Collaboration coverage.** Once per collaboration, when the realization is written or changed, check that each
+   touched design criterion's collaboration graph, the pieces and edges that carry it out, could carry out all of it,
+   and that a design outcome needing a black-box test has an integration test on an edge. When a piece's functional
+   criterion is `strained`, read what is missing or mis-drawn: the collaboration points at the wrong piece, or that
+   criterion asks more than the design needs.
+   When a collaboration could not carry out its design criterion, report it as thin: the finding stands as the coverage
+   mark, and `implement` then returns that design criterion `unevaluated` whatever its test verdicts. You write no
+   verdict and no mark. When a revised collaboration is no longer thin, say so, so the finding clears.
 4. **Reach.** Check that every feature the change touched is reviewed, including the ones nobody predicted, and the
    fan-out of an induced intent change (`feature.spec.md` E12, E20, E21).
 5. **Need.** When everything holds but the result misses the Council's need, report a spec defect (R12), not an

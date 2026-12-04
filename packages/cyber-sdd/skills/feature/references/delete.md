@@ -17,15 +17,15 @@ Arguments: `<feature>`. `/feature remove` is an alias.
 1. **Explore.** Send `spec`'s Write the deletion: it removes the feature's spec folder and revises each unsettled
    statement of another feature that refers to it, recording each. Send `implement`'s Write the deletion, with the
    parts its Ask returned as shared: it removes the code and tests no other feature uses, keeps the shared parts, and
-   updates the code that referred to what it removed. Remove the feature's rows from `mapping.md` and its verdict
+   updates the code that referred to what it removed. `implement` removes the feature's `realization.md` with it; remove the feature's verdict
    records.
 2. **Reconcile both rungs** runs as `SKILL.md` says. Reconcile the changed code of other features as an
    implementation edit, and the revised statements of other features through `spec`.
-3. **Look for what remains.** Search the project's specs, code, tests, mapping, and verdict records for the deleted
+3. **Look for what remains.** Search the project's specs, code, tests, realization, and verdict records for the deleted
    feature's name and its removed files. Send each remaining reference to the controller whose set holds it, and
    repeat until none remains.
 4. **Route the criteria down, run `implement`, and carry the verdicts up** run as `SKILL.md` says, for the criteria of
-   the other features the change touched, the roll-up by `scripts/rules.mjs` and its result sent to `spec` as a
+   the other features the change touched, the gate by `scripts/rules.mjs` and each design criterion's verdict, as `implement` returned it, sent to `spec` as a
    Write. A failure already there at the change's base is reported apart.
 5. **When a gate fails,** follow [create](create.md#when-a-gate-fails). **Review across features and hand off** run
    as `SKILL.md` says. The hand-off names what was removed, what was kept because another feature uses it, each
@@ -34,7 +34,7 @@ Arguments: `<feature>`. `/feature remove` is an alias.
 ## Done when
 
 - **C22.** After the run, the feature's spec folder, implementation, and tests are gone, and the project holds no
-  reference to them in another spec, code, tests, mapping, or verdict record.
+  reference to them in another spec, code, tests, realization, or verdict record.
 - **C23.** When a settled statement of another feature depended on the feature, the reply put that conflict to the
   Council, and the run deleted nothing before an answer.
 - **C24.** When the feature was not deprecated first, the reply warned the Council and the deletion was carried out.

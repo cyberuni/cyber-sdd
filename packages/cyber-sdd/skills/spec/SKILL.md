@@ -196,9 +196,9 @@ what is wrong and what would fix it.
 ## Controller
 
 When the workflow (`feature`) calls it, or a request is to place the Council's words, reconcile statements, or record
-the verdicts it rolled up, `spec` is the controller of the spec set: the only writer of the design spec's statements (the functional spec's are `implement`'s). Load
+the verdicts `implement` returned, `spec` is the controller of the spec set: the only writer of the design spec's statements (the functional spec's are `implement`'s). Load
 [`references/controller.md`](references/controller.md) and follow it. It holds the five states and who may change each,
-the three calls Ask, Write, and Reconcile (with Ask on a new feature's intent, an edit, or a feature to deprecate or delete, and Write after a missed need, a failed verdict, a deprecation, a deletion, the Council's known-issue mark, or the design verdicts the workflow rolled up), the verdict record those Writes fill, the fresh-subagent review under Reconcile, and what `/spec` run on its own returns. The modes above work as before.
+the three calls Ask, Write, and Reconcile (with Ask on a new feature's intent, an edit, or a feature to deprecate or delete, and Write after a missed need, a failed verdict, a deprecation, a deletion, the Council's known-issue mark, or the design verdicts `implement` returned), the verdict record those Writes fill, the fresh-subagent review under Reconcile, and what `/spec` run on its own returns. The modes above work as before.
 
 ## Derive tests
 
@@ -297,7 +297,7 @@ criteria reference are written `spec C1` to `spec C10`.
 - **C16.** On Write with a deletion, the feature's spec folder is gone, each unsettled statement of another feature that
   referred to it was revised and recorded, and each settled one was returned as a conflict.
 - **C17.** On a Write recording design verdicts, the verdict record in the design spec folder has one row per design
-  criterion naming the mapping row and functional rows it rolled up, with the commit and the date, each verdict is the
+  criterion naming the edge and test verdicts it rests on, with the commit and the date, each verdict is the
   one the call carried (none changed, re-derived, or judged, and no test run), and the reply returns the rows written.
 - **C18.** Run on its own by the Council, the reply gave the outcome the workflow's call would give for the same
   request, and for a new feature whose spec passes its gate it returned the references to send to `implement` without

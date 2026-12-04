@@ -22,7 +22,7 @@ Arguments: `<what the feature is for>`, in the Council's own words.
    statement approved where you used its words unchanged. Show the Council the purpose, What, Goals, Non-goals, and Actors once, and take its
    edits before building. Then follow the explore method for the rest: use cases, criteria, and the implementation.
 2. **Reconcile, route the criteria down, run `implement`, and carry the verdicts up** run as `SKILL.md` says, through
-   the controllers' calls, the roll-up by `scripts/rules.mjs` and its result sent to `spec` as a Write; the fan-out rule applies when the run induces a change of intent.
+   the controllers' calls, the gate by `scripts/rules.mjs` and each design criterion's verdict, as `implement` returned it, sent to `spec` as a Write; the fan-out rule applies when the run induces a change of intent.
 3. **When the Council says the result misses its need,** take its edits to any statement as approved. When every
    criterion passed, send the repair to `spec`'s Write first, and send `implement`'s Write only the references to
    the criteria `spec` returns as added or changed; with none returned, send it nothing for this miss. Otherwise run
@@ -57,7 +57,7 @@ Step 4 of the loop runs the gate. On a failure:
 - **C4.** No statement in the spec is approved unless the Council wrote, edited, or approved it in the run.
 - **C5.** When the intent overlaps an existing feature, conflicts with a settled statement of another spec, or cannot
   be stated as one purpose, the reply asks the Council and the run wrote no file.
-- **C6.** After the run, the project's verify or test script passes, and the reply states the roll-up of each criterion's verdict.
+- **C6.** After the run, the project's verify or test script passes, and the reply states each criterion's verdict.
 - **C7.** The reply gives the purpose, the goals, and what the result does, and names every statement the run
   overrode, or says it overrode none.
 - **C8.** A new feature's intent went to `spec`'s Ask before any Write, and when the return named an overlap or no

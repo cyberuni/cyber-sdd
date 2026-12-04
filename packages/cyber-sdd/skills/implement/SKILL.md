@@ -11,7 +11,11 @@ metadata:
 The controller of a feature's implementation set: its code and tests. It is called by `feature` through Write,
 Reconcile, and the gate, and also runs on its own. A call carries intent and references to criteria (IDs and the spec
 file), never the criteria's text; read the criteria from the spec. It decides how the code is split (Write) and updates the
-functional specs for it; every other statement, such as one induced from code, goes back to the caller for `spec`.
+functional specs for it, and it holds the feature's realization, `.agents/spec/<feature>/realization.md`: for each
+design criterion, a collaboration graph over the pieces that carry it out. Its Architect writes the realization; its
+Builder writes each piece's spec, code, tests, and the edge citations. The caller never reads the realization, so it
+asks about design criteria by reference and this skill reads the realization itself. Every other statement, such as one
+induced from code, goes back to the caller for `spec`.
 
 ## Route
 
@@ -29,6 +33,7 @@ A call from `feature` names one part:
 | write the code that meets the referenced criteria | [Write](#write) |
 | code changed, or a feature starts from code | [Reconcile](#reconcile) |
 | run the tests and evals that decide the criteria, or write the Council's known-issue mark | [Gate](#gate) |
+| verdicts for design criteria, such as `feature-a#R1, R2?`, or which design criteria a change touches | [Design criteria](#design-criteria) |
 
 ## Ask
 
@@ -43,17 +48,20 @@ the feature.
    `cyber-agentkit`, passing this skill's folder as the default
    ([default](references/sdd2.architect.default.md)); when it cannot be loaded, read the default, and add the
    project's own architecture concerns. From the design criteria and those concerns, decide which pieces of the
-   implementation change or are added, each with its own functional spec. A design outcome that needs a black-box
-   test becomes an ordinary test or eval of a functional criterion (implement.spec.md E14).
+   implementation change or are added, each with its own functional spec. Write the realization, as the Architect
+   (implement.spec.md E15): for each referenced design criterion, a collaboration graph over those pieces. The edges
+   are induced from how the code is split: a newer induction overrides one, and an edge the Council approves or
+   directs is settled (parent R209). A design outcome that needs a black-box test becomes an integration test on an
+   edge of the realization, written by the Builder (implement.spec.md E14).
 3. For each piece, update its functional spec first (implement.spec.md E8, E9): its intent, derived from the design
    criteria, then its criteria. Only then go to step 4.
-4. Change the code and tests so each criterion is met. Change nothing the criteria do not reach. When the code is an
+4. As the Builder, change the code and tests so each criterion is met, and cite each edge of the realization: the
+   called piece's intent part, or the integration test. Change nothing the criteria do not reach. When the code is an
    agent skill (a `SKILL.md` and its folder), build or change it by `sdd2.skill-method`: load it with the `reference`
    skill of `cyber-agentkit`, or, when that cannot run, read its
    [default](references/sdd2.skill-method.default.md).
-5. Return what changed: each file and symbol, and the criteria each serves, and the split as mapping rows
-   (implement.spec.md E15): each design criterion with the functional specs and the tests or eval cases that deliver
-   it (R167). The rows are proposed, so they stay `assumed` until settled.
+5. Return what changed: each file and symbol, and the criteria each serves, and that the realization was written or
+   updated. Return no realization content: the caller never reads it.
 
 ### Write with a deletion
 
@@ -124,6 +132,27 @@ Only the test runner decides whether a criterion is met; no subagent judges one.
    verdict. The gate passes only when the project's script passes and this prints `"passes":true`; return its
    `blocking` verdicts to the caller.
 
+## Design criteria
+
+On references to design criteria, such as `feature-a#R1, R2?` (the key is the citation ID), or an Ask for the design
+criteria a change touches (implement.spec.md E65 to E77). Read the realization yourself; the caller does not.
+
+1. For each referenced design criterion, read its collaboration graph in `realization.md`. A design criterion with no
+   collaboration graph is `unevaluated`, listed as untraced (E68).
+2. Select the tests involved from the realization's edges with `scripts/select.mjs` (planned: the script is a later
+   step, so until it exists, name the edges' tests by reading the realization), and run them as the Gate says
+   (E66). Never select by judgment what the script can decide.
+3. When the Oracle found the criterion's collaboration thin, return the criterion `unevaluated` whatever its test
+   verdicts are, listed as marked thin; it clears when the collaboration is revised and the Oracle no longer finds
+   it thin (E69). You write no mark and the Oracle writes no verdict.
+4. Roll up each design criterion as the worst verdict over its realization, in this order from worst: `strained`,
+   `flaky`, `unevaluated`, `declined`, then `known-failing` and `known-issue`, then `holds`; when its failing
+   verdicts are both `known-failing` and `known-issue`, it is `known-issue` (E70 to E76).
+5. Return one verdict per design criterion, keyed by its citation ID, with the edge and test verdicts as evidence
+   (E67). Return no verdict per functional criterion for a design reference.
+6. For an Ask about a change that began in the code, return the design criteria the changed files carry out, read from
+   the reverse index of the realizations (E77); the caller then asks for their verdicts.
+
 ## Done when
 
 - **C1.** No statement induced from code was written to a design spec; induced statements were returned to the caller.
@@ -139,10 +168,11 @@ Only the test runner decides whether a criterion is met; no subagent judges one.
   feature uses remains, and the changes to other features' code and tests were returned.
 - **C7.** On Write with design criteria, the split was planned before any code changed, and each piece's functional
   spec was updated, intent then criteria, before its code and tests.
-- **C8.** The Write return carried one mapping row per referenced design criterion, naming the functional specs and
-  the tests or eval cases that deliver it, marked `assumed`.
-- **C9.** No design criterion got a check of its own: a design outcome needing a black-box test was written as a test
-  or eval of a functional criterion.
+- **C8.** On Write with design criteria, `realization.md` held one collaboration graph per referenced design
+  criterion, each edge citing a piece's intent part or carrying an integration test, and the return carried no
+  realization content.
+- **C9.** No design criterion got a check of its own: a design outcome needing a black-box test was written as an
+  integration test on an edge of the realization.
 - **C10.** A failure a rerun did not reproduce was recorded `flaky`, and a criterion whose standing row read `flaky`
   had its check run on its own `flakyReruns` times in a row: it left `flaky` only when every run passed, and the
   gate did not pass while any referenced criterion stayed `flaky`.
@@ -158,3 +188,8 @@ Only the test runner decides whether a criterion is met; no subagent judges one.
 - **C15.** On a known-issue mark, from the workflow or from the Council running `/implement` on its own, the
   criterion's row in `<name>.verdicts.md` reads `known-issue` with the Council's reason, written by `implement` from
   what the Council marked, and no criterion was marked `known-issue` that the Council did not mark.
+- **C16.** On references to design criteria, `implement` read the realization itself and returned one verdict per
+  design criterion with the edge and test verdicts as evidence: a criterion with no collaboration graph or with a thin
+  collaboration was `unevaluated`, and the rest were the worst verdict over their realization.
+- **C17.** On an Ask for the design criteria a change touches, the reply came from the reverse index of the
+  realizations, and no realization content went to the caller.

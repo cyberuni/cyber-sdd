@@ -395,6 +395,8 @@ flowchart TD
 A design criterion's verdict is the worst verdict among the verdicts over its realization, in this order from worst:
 `strained`, `flaky`, `unevaluated`, `declined`, then `known-failing` and `known-issue`, then `holds` (parent R174, R181).
 It takes each edge and test verdict exactly as the functional verdicts above decide it.
+`scripts/rules.mjs roll-up` decides it, and `scripts/rules.mjs gate` the gate column; their piece spec is
+[`src/verdicts/verdicts.spec.md`](../../src/verdicts/verdicts.spec.md) (parent R184, R194).
 
 | Edge | Its realization | The verdicts over it | Its verdict | The gate |
 | --- | --- | --- | --- | --- |

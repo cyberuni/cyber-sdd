@@ -156,11 +156,13 @@ criteria a change touches (implement.spec.md E65 to E77). Read the realization y
    thin. A criterion the mark does not name is decided from its verdicts, so a mark that is gone from the Ask has
    cleared (E69). Take the mark from the Ask alone: do not read `verdicts.md` for it, write no mark, and the Oracle
    writes no verdict.
-4. Roll up each design criterion as the worst verdict over its realization, in this order from worst: `strained`,
-   `flaky`, `unevaluated`, `declined`, then `known-failing` and `known-issue`, then `holds`; when its failing
-   verdicts are both `known-failing` and `known-issue`, it is `known-issue` (E70 to E76).
+4. Roll up each design criterion by script: `node <this skill's folder>/scripts/rules.mjs roll-up [--thin]
+   <verdict>...`, over the edge and test verdicts of its realization. Pass `--thin` when step 3 found the mark, and
+   no verdicts for an untraced criterion. It prints the criterion's `verdict`, `untraced`, and `thin` (E68 to E76).
+   Never work out the worst verdict from the text.
 5. Return one verdict per design criterion, keyed by its citation ID, with the edge and test verdicts as evidence
-   (E67). Return no verdict per functional criterion for a design reference.
+   (E67), and whether the gate passes, from `node <this skill's folder>/scripts/rules.mjs gate <verdict>...` over
+   those design verdicts. Return no verdict per functional criterion for a design reference.
 6. For an Ask about a change that began in the code, run `node <this skill's folder>/scripts/select.mjs --touches
    <changed file>...` (or `--since <rev>`, or `--piece <name>`) and return the design criteria it prints under
    `touches`, the reverse index of the realizations (E77); the caller then asks for their verdicts. Mention the
@@ -197,8 +199,8 @@ criteria a change touches (implement.spec.md E65 to E77). Read the realization y
 - **C13.** On Write with a deletion, other features' documents that referred to the deleted feature were updated, and
   those changes were returned with the changes to their code and tests.
 - **C14.** Each rule that needs no judgment (leaving `flaky`, the verdict a `declined` or `known-issue` row takes, a
-  failure already there, a stale row, and whether the gate passes) was decided by `scripts/rules.mjs`, not worked out
-  from the text, and the tests a design criterion involves, by `scripts/select.mjs`.
+  failure already there, a stale row, a design criterion's roll-up, and whether the gate passes) was decided by
+  `scripts/rules.mjs`, not worked out from the text, and the tests a design criterion involves, by `scripts/select.mjs`.
 - **C15.** On a known-issue mark, from the workflow or from the Council running `/implement` on its own, the
   criterion's row in `<name>.verdicts.md` reads `known-issue` with the Council's reason, written by `implement` from
   what the Council marked, and no criterion was marked `known-issue` that the Council did not mark.

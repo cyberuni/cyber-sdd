@@ -158,7 +158,8 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Trigger:** the Council runs `/spec` without the workflow.
 - **Entry node:** `Ow` in the run-on-its-own flowchart.
 - **Entry points:** `/spec` (primary).
-- **Inputs:** what the Council asks: words to place, a change to reconcile, or a new feature to start from the spec.
+- **Inputs:** what the Council asks: words to place, a change to reconcile, a new feature to start from the spec, or a
+  design spec to write, review, split, preview, or derive tests from.
 - **Success:** the same outcome the workflow's calls give (parent R70).
 - **Extensions:**
   - UC11.1 The Council starts a new feature from the spec: once the spec passes its gate, the references to send to
@@ -192,6 +193,13 @@ names it.
 - E7 (directed; from R87, parent R1): words that could be either intent or a statement of the middle are placed as
   intent.
 
+A part that is a question is placed as nothing: it is answered, or a proposal is made, and the answer is waited for
+before anything is placed from it (assumed; cold review 2026-12-05, from parent R2).
+
+Words that could be a goal or a constraint are placed as a goal, even when they read as a limit; a goal clear enough to
+check may also serve as a criterion as it stands, or be restated as criteria derived through the use cases and the
+decision graph (assumed; cold review 2026-12-05, from parent R187).
+
 ```mermaid
 flowchart TD
   F([A part placed as a goal, a done check, its proof, or a constraint])
@@ -209,7 +217,7 @@ flowchart TD
   P([A placed part, on the call that carries it])
   P -->|E11: Ask| ret[Returned with its placement and state, citing where the words are and quoting the words that decided its state, and nothing written]
   P -->|E12: Write, a part of the design spec| wr[Written to the design spec as a statement with its ID and state, citing where the words are and quoting the words that decided its state]
-  P -->|E13: Write, a part placed as the implementation| none[Not written by spec, which writes no functional spec]
+  P -->|E13: Write, a part placed as the implementation| none[Not written by spec, the only writer of the design spec's statements, which writes no functional spec: the implementation controller writes those]
 ```
 
 - E11 (directed; from R87, and the workflow's R83): an Ask places each part, cites where its words are and quotes the
@@ -218,6 +226,10 @@ flowchart TD
   one state (parent R55), citing where the words are and quoting the words that decided its state.
 - E13 (directed; O74, 2026-11-30; from R87): `spec` is the only writer of the design spec's statements, and writes no
   functional spec: the implementation controller writes those.
+
+On a Write, only the session that talks with the Council has approved, directed, or tentative statements written; a
+Write made on a subagent's call writes only induced or assumed ones, and returns the rest for that session (assumed;
+cold review 2026-12-05, from `feature.spec.md` E6, E7).
 
 ### New feature's intent
 
@@ -476,6 +488,9 @@ flowchart TD
 - E61 (approved; from parent R61): when it cannot be told whether an edited criterion is the same statement, the edit
   is returned as a conflict for the Council.
 
+Until the Council answers that question, the reply does not judge whether the change is conservative, and changes no
+statement because of it (assumed; cold review 2026-12-05, from parent R61).
+
 ### The design verdict record
 
 ```mermaid
@@ -530,6 +545,11 @@ flowchart TD
   gives the same outcome the workflow's calls give.
 - E68 (directed; the Council 2026-12-01, Q99; from the spec design spec's use case, the Council 2026-11-29): once the
   spec of a new feature passes its gate, `/spec` returns the references to send to `implement`, and does not start it.
+
+Asked to write, review, split, or preview a design spec, or to derive tests from one, `/spec` follows the authoring
+mode of that name, induced from the `sdd2:spec` skill the spec design spec is a placeholder for; those modes are not
+the workflow's calls, so E67 does not apply to them (assumed; cold review 2026-12-05, from the spec design spec's
+placeholder).
 
 ## Retired statements
 

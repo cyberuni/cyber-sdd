@@ -17,8 +17,8 @@ Arguments: `<what the feature is for>`, in the Council's own words.
 ## The loop for `create`
 
 1. **Explore.** Make the folder `<project>/.agents/spec/<feature>/`, named for what an actor gets, never for a
-   delivery such as `cli` or `skill`. Write its `README.md` in the `spec` skill's layout, with a Goals section after
-   What. Lift the Council's words and send them to `spec` through Ask and Write, as `SKILL.md`'s first step says; keep a
+   delivery such as `cli` or `skill`. Send `spec` the Write of its `README.md`, in the `spec` skill's layout with a Goals section after
+   What; write no spec file yourself. Lift the Council's words and send them to `spec` through Ask and Write, as `SKILL.md`'s first step says; keep a
    statement approved where you used its words unchanged. Show the Council the purpose, What, Goals, Non-goals, and Actors once, and take its
    edits before building. Then follow the explore method for the rest: use cases, criteria, and the implementation.
 2. **Reconcile, route the criteria down, run `implement`, and carry the verdicts up** run as `SKILL.md` says, through

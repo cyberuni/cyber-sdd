@@ -180,7 +180,7 @@ tentative first.
 ## Verdict record
 
 Each rung keeps its own verdict record beside its spec. This one is `verdicts.md` in the design spec folder, written by a Write recording design verdicts; `implement` writes the functional record beside the functional spec. One row per criterion: the ID, the verdict
-(`holds`, `known-failing`, `known-issue`, `strained`, `flaky`, `unevaluated`, or `declined`), what it judged, and the date. `strained` is an
+(`holds`, `known-issue`, `strained`, `flaky`, `unevaluated`, or `declined`), what it judged, and the date. `strained` is an
 unmet criterion, of the kind C22 of the criteria governance (`.agents/spec/governances/criteria-governance.md`) gives;
 `declined` comes only from the Council (C24), and `known-issue` only from the Council with its reason (R173), never from the test runner. Each row records the commit its check ran at and, in its last column, `Inputs`, the hashes of its inputs (R196): for
 a design row, the criterion's statement in the design spec and its section in the realization, written
@@ -193,9 +193,7 @@ longer hashes as recorded; naming the criterion's own statement and section keep
 making it stale. A row stands while every input still hashes as recorded (R82), whatever commits came
 since, and `node <this skill's folder>/scripts/rules.mjs stale --recorded <the row's Inputs cell>` says so; a row with no
 hashes, as one written by commit only, is stale and unknown. The workflow asks `implement` for the verdict again on each change, so this record never decides a verdict
-on its own. A
-`holds` that rests on unsettled statements names them. A criterion already failing at the change's base is marked
-`known-failing` with its reason.
+on its own.
 
 ## Run on its own
 

@@ -19,8 +19,10 @@ induced from code, goes back to the caller for `spec`.
 
 ## Route
 
-When the Council runs `/implement` itself, not a call from `feature`, act as the workflow for the implementation set
-(implement.spec.md E51): run Write, then Reconcile, then Gate, all three in that order, and do not stop after Write.
+When the Council runs `/implement` itself, not a call from `feature`, act as the workflow for the implementation set.
+Asked to implement criteria (implement.spec.md E51), run Write, then Reconcile, then Gate, all three in that order, and
+do not stop after Write. Asked to start a feature from existing code (E52), run Reconcile only, with the induced
+purpose and goals marked for the Council before the spec gate.
 Hand the statements Reconcile induced to `spec` instead of writing them. A failure found after handoff, such as a
 failing CI check, goes the same way (E53): Write the fix, Reconcile induces statements from the fix and returns them
 for `spec`, then Gate.
@@ -52,7 +54,11 @@ the feature.
    (implement.spec.md E15): for each referenced design criterion, a collaboration graph over those pieces. The edges
    are induced from how the code is split: a newer induction overrides one, and an edge the Council approves or
    directs is settled (parent R209). A design outcome that needs a black-box test becomes an integration test on an
-   edge of the realization, written by the Builder (implement.spec.md E14).
+   edge of the realization, written by the Builder (implement.spec.md E14). Each edge is one line,
+   `- R<n>-E<m> (<state>[, <source>]...) <caller> -> <callee>: [<cite>](<link>).`, ending in `Tests: <owner> cases|tests
+   `<id>`, ...`, in `The script has no piece spec yet.`, or in nothing; an edge to an integration test ends its callee in
+   ``integration test `<file>` `<title>`.`` and cites no piece (`src/realization/select.spec.md` E12). Any other line in an
+   edge section is an error.
 3. For each piece, update its functional spec first (implement.spec.md E8, E9): its intent, derived from the design
    criteria, then its criteria. Only then go to step 4.
 4. As the Builder, change the code and tests so each criterion is met, and cite each edge of the realization: the
@@ -60,7 +66,10 @@ the feature.
    agent skill (a `SKILL.md` and its folder), build or change it by `sdd2.skill-method`: load it with the `reference`
    skill of `cyber-agentkit`, or, when that cannot run, read its
    [default](references/sdd2.skill-method.default.md).
-5. Return what changed: each file and symbol, and the criteria each serves, and that the realization was written or
+5. Validate the realization you wrote: run `node <this skill's folder>/scripts/select.mjs <feature>#R1,R2` over each
+   design criterion it holds. A line it cannot parse is an error with the file and line: fix the line and run it again
+   before returning. The file may be new and untracked, so decide that it exists by reading it, not by `git diff`.
+6. Return what changed: each file and symbol, and the criteria each serves, and that the realization was written or
    updated. Return no realization content: the caller never reads it.
 
 ### Write with a deletion
@@ -82,9 +91,13 @@ removed. Return those changes, so the workflow reconciles them.
    outranks the code, so bring the changed code back in line with it and return what you changed (implement.spec.md
    E26). A departure the change did not cause, such as one already in other code, is proposed apart from the change
    and left unchanged (E27).
-5. Decide whether the change is conservative: it is when the induced statements agree with every settled statement.
+5. Check the changed code's structure against the architecture with a fresh subagent that has not seen the change's
+   reasoning (E25): brief it to read this `SKILL.md` and the `sdd2.architect` reference you loaded for Write, and to
+   report each departure it finds in the changed code, with the file and the concern. Reconcile what it reports as
+   step 4 says.
+6. Decide whether the change is conservative: it is when the induced statements agree with every settled statement.
    Otherwise it hands off to `spec`.
-6. Return, in order: what is for the Council (conflicts with settled statements, induced purposes and goals), the
+7. Return, in order: what is for the Council (conflicts with settled statements, induced purposes and goals), the
    induced statements with their sources, and whether the change is conservative. Return every statement you
    induced, each with the spec statement it matches, if any: one that agrees with an existing statement is still
    returned, so `spec` reconciles it.
@@ -98,18 +111,19 @@ Only the test runner decides whether a criterion is met; no subagent judges one.
    verdict to the caller.
 3. An eval whose verdict a model decides uses a judge model that did not write the work, and its row records that
    judge model (implement.spec.md E45).
-4. A failing eval-checked criterion, or a flaky test (its verdict changes on an unchanged state), counts only with a
-   reproducing run attached. A failing deterministic test is its own evidence. A failure a rerun does not reproduce
-   makes the criterion `flaky` (implement.spec.md E36).
-5. A criterion whose standing row reads `flaky`: run its check on its own, one run after another, until it fails once
-   or has run `flakyReruns` times, then pass each run's result to
-   `node <this skill's folder>/scripts/rules.mjs flaky --result pass|fail ...`. It reads `flakyReruns` from the config files (default 5)
-   and prints the `verdict`: `passing` means the criterion leaves `flaky` and is decided as a passing check, `flaky`
+4. A criterion whose standing row reads `flaky`: run its check on its own, one run after another, until it fails once
+   or has run `flakyReruns` times, passing every result so far to
+   `node <this skill's folder>/scripts/rules.mjs flaky --result pass|fail ...` after each run. It reads `flakyReruns` from the config files (default 5)
+   and prints `needed` and `ran`, so you know how many runs are left: stop when a run failed or `ran` reaches `needed`.
+   Its `verdict` then reads: `passing` means the criterion leaves `flaky` and is decided as a passing check, `flaky`
    means it stays (implement.spec.md E54 to E56).
-6. Keep the Council's verdicts. Never give `declined` or `known-issue` yourself (E57, E58). For a criterion whose
+5. Keep the Council's verdicts. Never give `declined` or `known-issue` yourself (E57, E58). For a criterion whose
    standing row reads `declined` or `known-issue`, run `node <this skill's folder>/scripts/rules.mjs next --standing <verdict> --run
    <verdict the check gave>` and record its `verdict`, with `run` beside it, and note `cleared` when it prints one
    (E57, E58, E62).
+6. A failing eval-checked criterion, or a flaky test (its verdict changes on an unchanged state), counts only with a
+   reproducing run attached. A failing deterministic test is its own evidence. A failure a rerun does not reproduce
+   makes the criterion `flaky` (implement.spec.md E36).
 7. A failure already there is one that also fails at the change's base: run a deterministic test there. For an eval, do not run it at the
    base: its row standing at the base is its base verdict, even when this run disagrees with it (E39). Judge which of the criterion's inputs (its spec file, its mapped code,
    its check) the change touched. A base row that `node <this skill's folder>/scripts/rules.mjs stale --recorded <the row's Inputs cell>`

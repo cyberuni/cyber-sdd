@@ -14,16 +14,15 @@ Arguments: `<feature>`. `/feature remove` is an alias.
 
 ## The loop for `delete`
 
-1. **Explore.** Send `spec`'s Write the deletion: it removes the feature's spec folder and revises each unsettled
+1. **Explore.** Send `spec`'s Write the deletion: it removes the feature's spec folder, with its verdict record, and revises each unsettled
    statement of another feature that refers to it, recording each. Send `implement`'s Write the deletion, with the
    parts its Ask returned as shared: it removes the code and tests no other feature uses, keeps the shared parts, and
-   updates the code that referred to what it removed. `implement` removes the feature's `realization.md` with it; remove the feature's verdict
-   records.
+   updates the code that referred to what it removed. `implement` removes the feature's `realization.md` and its own verdict record with it.
 2. **Reconcile both rungs** runs as `SKILL.md` says. Reconcile the changed code of other features as an
    implementation edit, and the revised statements of other features through `spec`.
-3. **Look for what remains.** Search the project's specs, code, tests, realization, and verdict records for the deleted
-   feature's name and its removed files. Send each remaining reference to the controller whose set holds it, and
-   repeat until none remains.
+3. **Look for what remains.** Search the project's specs, code, and tests for the deleted feature's name and its removed
+   files; never open a `realization.md` (`feature.spec.md` E17). Send each remaining reference to the controller whose
+   set holds it, and repeat until none remains. `implement` searches the realizations and verdict records itself.
 4. **Route the criteria down, run `implement`, and carry the verdicts up** run as `SKILL.md` says, for the criteria of
    the other features the change touched, the gate by `scripts/rules.mjs` and each design criterion's verdict, as `implement` returned it, sent to `spec` as a
    Write. A failure already there at the change's base is reported apart.

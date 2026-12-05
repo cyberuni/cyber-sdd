@@ -95,7 +95,7 @@ gate runs (E16), and a failure that two revisions left, with its failing lines (
 contradicts a settled one is not among them: `spec` revises the unsettled one, with the evidence recorded, and
 the run goes on.
 
-Load these with the `reference` skill of `cyber-agentkit` before Explore, and `sdd2.controllers` before any command (`save` and `resume` call no controller). When that cannot run, read each bundled
+Load these with the `reference` skill of `cyber-agentkit` before Explore, and `sdd2.controllers` before any command except `save`, which calls no controller (`resume` calls `implement`'s Reconcile). When that cannot run, read each bundled
 default in `references/` instead:
 
 - `sdd2.explore-method`: how Explore writes the spec and the implementation

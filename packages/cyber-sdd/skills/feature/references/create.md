@@ -25,8 +25,9 @@ Arguments: `<what the feature is for>`, in the Council's own words.
    the controllers' calls, the gate by `scripts/rules.mjs` and each design criterion's verdict, as `implement` returned it, sent to `spec` as a Write; the fan-out rule applies when the run induces a change of intent.
 3. **When the Council says the result misses its need,** take its edits to any statement as approved. When every
    criterion passed, send the repair to `spec`'s Write first, and send `implement`'s Write only the references to
-   the criteria `spec` returns as added or changed; with none returned, send it nothing for this miss. Otherwise run
-   the loop again from Explore.
+   the criteria `spec` returns as added or changed; with none returned, send it nothing for this miss. When a
+   criterion did not pass, place the Council's words as `SKILL.md`'s first step says, and run them, with each
+   statement it edited as approved, as an [update](update.md) of the feature (`feature.spec.md` E42).
 
 ## When a gate fails
 

@@ -111,7 +111,8 @@ default in `references/` instead:
 
 Delegate as `sdd2.delegation` says. This session keeps the Council: it asks the questions and records the Council's
 answers. Give each subagent the Architect's instructions and the references it needs; the Oracle's instructions are for the
-review in step 6. A subagent
+review in step 6. A subagent's calls to `spec` place only induced or assumed statements: the Council's words go to
+`spec` from this session (`feature.spec.md` E7). A subagent
 returns a conflict with a settled statement instead of resolving it.
 
 1. **Explore.** Lift the Council's words: split them into parts, and note where the words are (a commit, an issue, or
@@ -161,6 +162,8 @@ returns a conflict with a settled statement instead of resolving it.
    - the purpose, the goals, and what the result does;
    - each criterion's verdict, with the design criteria that have no collaboration graph listed as untraced;
    - each criterion placed from the Council's words, with its state and verdict;
+   - for `update`, each statement the Council edited, with its state, and, for an edit of the code, the statements
+     that changed (`feature.spec.md` E32, E33);
    - the unsettled statements the result rests on, as one list: every tentative one first, then the induced and
      assumed ones, each with its ID and state;
    - the Oracle's findings, every statement overridden, and every statement revised after a failed verdict;

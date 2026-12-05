@@ -1,15 +1,15 @@
 {
 	"version": 2,
 	"skill": "steer",
-	"at": "2026-12-01T23:42:32.784Z",
+	"at": "2026-12-05T08:37:22.826Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "without the skill",
 	"model": "sonnet",
-	"cost": 0.3208,
+	"cost": 0.4083,
 	"totalRuns": 9,
-	"durationMs": 20315,
+	"durationMs": 24575,
 	"criteria": ["C1", "C2"],
 	"notTested": {
 		"C1": "it has no rubric; run `/skill fix`",
@@ -32,14 +32,14 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.1762,
-					"max": 0.059
+					"total": 0.1368,
+					"max": 0.046
 				}
 			},
-			"at": "2026-12-01T23:42:32.784Z",
+			"at": "2026-12-05T08:37:22.826Z",
 			"hashes": {
 				"case": "sha256:054e38d26e3ce4306ac38443ae8da973dbecb952abb454d6e6c1f0a230e4425c",
-				"scope": "sha256:764fe050c2c4592ee1f3ef416bdd294c6f0aa21e0079be3baa14bae219429b82"
+				"scope": "sha256:c74366853cb748f21abf644e9527992484de141d2adc31216a86b40593ab526e"
 			}
 		},
 		"change-feature": {
@@ -54,14 +54,14 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.1063,
-					"max": 0.0355
+					"total": 0.1353,
+					"max": 0.0453
 				}
 			},
-			"at": "2026-12-01T09:54:10.964Z",
+			"at": "2026-12-05T08:37:22.826Z",
 			"hashes": {
 				"case": "sha256:203a04ed58954657b80bd2698c15886ee0e565e572d097ec1815615ca797e3b2",
-				"scope": "sha256:764fe050c2c4592ee1f3ef416bdd294c6f0aa21e0079be3baa14bae219429b82"
+				"scope": "sha256:c74366853cb748f21abf644e9527992484de141d2adc31216a86b40593ab526e"
 			}
 		},
 		"write-spec": {
@@ -76,22 +76,51 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.1054,
-					"max": 0.0358
+					"total": 0.1362,
+					"max": 0.0457
 				}
 			},
-			"at": "2026-12-01T09:54:10.964Z",
+			"at": "2026-12-05T08:37:22.826Z",
 			"hashes": {
 				"case": "sha256:337681f0a9c448789afa4ee3837ac812eb08d62b6804f2ee36df7fa5eaec9b73",
-				"scope": "sha256:764fe050c2c4592ee1f3ef416bdd294c6f0aa21e0079be3baa14bae219429b82"
+				"scope": "sha256:c74366853cb748f21abf644e9527992484de141d2adc31216a86b40593ab526e"
 			}
 		}
 	},
 	"inputs": {
-		"sha256:764fe050c2c4592ee1f3ef416bdd294c6f0aa21e0079be3baa14bae219429b82": {
+		"sha256:c74366853cb748f21abf644e9527992484de141d2adc31216a86b40593ab526e": {
 			"description": "sha256:deb3302f028a7bf405ab0fbd12d512cd0c1c95a8464fcf29d33367a3d6c4cc1e",
+			"description of asset": "sha256:10f8334e9b33528b24e12378edbcec4768483ba1c028d294c250488ab8fc6374",
+			"description of dependency": "sha256:aff6912a6546accf666e497aa540c84b2c17c7388e528af8576ff43dfe6fcd80",
+			"description of instruction": "sha256:fc877c92ef91713c2af2e46f055b84b141975e467b5a49e43e12276cfa3547d6",
+			"description of prose-update": "sha256:93d883259c1b333cce7f066f5909fe5a91941268f8fc0d5a85f09a2ce73f4682",
+			"description of reference": "sha256:49f3338f093715f0a5c363a0ade0e3e21da06843b1fae59cf1ecb3135e81ec14",
+			"description of skill": "sha256:3cfa7bc46edb0eb9200e39b47fb72935ec8d3cd1e2c63ac8c3a28ab5cecdff1a",
+			"description of skillify": "sha256:93fa80f46bd34a259ca59f6712216974b4fe34ce8086215dd942f8466325652f",
+			"description of add-badges": "sha256:2b1cd3a5b3059c9acb7c85aab3f70e9b1e2d689a286ec06bdebe6d9b635a1850",
+			"description of agent-readiness": "sha256:951f569238825bfbe0e89f3e0e6f6de56142f6ebb10f8791c2e6b973dcf78e13",
+			"description of checkpoint": "sha256:c69ae335ff4018a0f5841c33efeb66b118be668e4aeb0dec8ac09575d7fce59e",
+			"description of code-review": "sha256:588051a8c0a90a61a4441f6952e534e539552c154c4371704d23d0f1b5aa723d",
+			"description of commit": "sha256:8d3d364e428d05de8e5d64e73a93dd0059e70cf99970bf0da50e6ce19178f06f",
+			"description of epic": "sha256:c9bd1b3d1ba2020f50dd7f30694b74defb09f8fd93167072f4f885de7558fcb0",
+			"description of fix-security-pr": "sha256:87a2f31c7801808484e86b25be0453acbc8835e2cb285b1542a1ccef1f5d263d",
+			"description of init-buddy": "sha256:f316fcbcc998cd3cdff7b24585d94ce1344527c9e9a733a993d167a9de700cb7",
+			"description of initiative": "sha256:ceb9cc9cbb8cbd4e7e85e1ad7a56c6034fccd0e5a1bcb5bc3c85253402f27eb2",
+			"description of issue": "sha256:02d8c0827706728afbee0dd4e76c5e3e09bea01cb378dcbc75d91b78b0942cbf",
+			"description of llms-txt": "sha256:801e402c7e7cdad4d8f2b1b24b9b060217e0cf3ede6a778f0680bc7b2efbfc65",
+			"description of merge-dep-prs": "sha256:20f27e4c05136c33649a128a33656e3625c2766308b7cccf2434c839cbbeaf28",
+			"description of min-release-age": "sha256:189d1b44555f35a7dfdaf7b454752af900cca77435dd8a252de57e3f4d5771fc",
+			"description of project-tracker": "sha256:479be6b4dc56245525ccdbfe4f005c567439a9bcc923022089183e12e22f2b06",
+			"description of repo": "sha256:5c1df845682a211249159156eac84f6d01612db0fe601f01c55d6622a0d8937b",
+			"description of review-api": "sha256:cfe8a180acde65d4e47f3e421d6cde8996a787889daba3f230c6c22aaf87ab3b",
+			"description of review-permissions": "sha256:1411b4763b9c67c21f8a6a5cacd4e9981501ff7a64523d5d93747243cbfc7023",
+			"description of scaffold": "sha256:67d252ca71e1801e53c9dac6f548d4ab5fe6e41c7f02b9d67c7c3e9e8354e78b",
+			"description of setup-github-repo": "sha256:0a8897218b574a1e7f246db5f56ca3824481d6d5bacfcfc0765c33a87057f403",
+			"description of setup-npm-trusted-publishing": "sha256:120fe552ef970ec94dbf1337fca98049332fa421df04079fbe31d557bb670973",
+			"description of to-question": "sha256:e9af7e2900837613ee28706a26cc7799ac97cd4c818ffd609e3c428bfb31dc48",
+			"description of website": "sha256:ddb540ad745d9a00c780f0dbffaa8dba0bb32e61f16e30177e7cc36ac59f8a39",
 			"description of config-sdd": "sha256:63029b843bffcdfbe205f58b11dc9939d851707d3b564d9bf843dc97d7c40e44",
-			"description of feature": "sha256:a639e17c94b245294d3dfecb4f1cd982933f6f1dcc07f0f1114031f16bda65b0",
+			"description of feature": "sha256:3b86a0b07bdbac518ef52e2e1fafa04065a97885ea5c8ff087cb02653ec5c884",
 			"description of hone": "sha256:deb3302f028a7bf405ab0fbd12d512cd0c1c95a8464fcf29d33367a3d6c4cc1e",
 			"description of implement": "sha256:0aba09318ebf722acbf8015a265fe8129b266db21457e0ebfb1abcc9d273609e",
 			"description of init-sdd": "sha256:deb3302f028a7bf405ab0fbd12d512cd0c1c95a8464fcf29d33367a3d6c4cc1e",

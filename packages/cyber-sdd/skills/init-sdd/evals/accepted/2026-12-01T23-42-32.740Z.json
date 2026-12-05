@@ -1,0 +1,102 @@
+{
+	"version": 2,
+	"skill": "init-sdd",
+	"at": "2026-12-01T23:42:32.740Z",
+	"verification": "skill-design.aspects.verification from repo",
+	"runs": 3,
+	"threshold": 2,
+	"baseline": "without the skill",
+	"model": "sonnet",
+	"cost": 0.3219,
+	"totalRuns": 9,
+	"durationMs": 21715,
+	"criteria": ["C1", "C2"],
+	"notTested": {
+		"C1": "it has no rubric; run `/skill fix`",
+		"C2": "it has no rubric; run `/skill fix`"
+	},
+	"reported": {
+		"harness": "claude-code",
+		"verification": "skill-design.aspects.verification from repo"
+	},
+	"entries": {
+		"by-name": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "/init-sdd",
+			"expect": "fire",
+			"fired": 3,
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1756,
+					"max": 0.0587
+				}
+			},
+			"at": "2026-12-01T23:42:32.740Z",
+			"hashes": {
+				"case": "sha256:a1d51c032b820967461bcefccf807a5c57ea3c8860c1e781b03e99805c409dca",
+				"scope": "sha256:e4bedc5ba3025fe1d2262a1496657bedfc285c96ee7f554ad613b99158d34025"
+			}
+		},
+		"change-feature": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "Change how the archive feature behaves and update its spec.",
+			"expect": "skip",
+			"fired": 0,
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1066,
+					"max": 0.0358
+				}
+			},
+			"at": "2026-12-01T09:54:32.718Z",
+			"hashes": {
+				"case": "sha256:203a04ed58954657b80bd2698c15886ee0e565e572d097ec1815615ca797e3b2",
+				"scope": "sha256:e4bedc5ba3025fe1d2262a1496657bedfc285c96ee7f554ad613b99158d34025"
+			}
+		},
+		"write-spec": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "Write a spec for the archive command.",
+			"expect": "skip",
+			"fired": 0,
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1065,
+					"max": 0.0361
+				}
+			},
+			"at": "2026-12-01T09:54:32.718Z",
+			"hashes": {
+				"case": "sha256:337681f0a9c448789afa4ee3837ac812eb08d62b6804f2ee36df7fa5eaec9b73",
+				"scope": "sha256:e4bedc5ba3025fe1d2262a1496657bedfc285c96ee7f554ad613b99158d34025"
+			}
+		}
+	},
+	"inputs": {
+		"sha256:e4bedc5ba3025fe1d2262a1496657bedfc285c96ee7f554ad613b99158d34025": {
+			"description": "sha256:deb3302f028a7bf405ab0fbd12d512cd0c1c95a8464fcf29d33367a3d6c4cc1e",
+			"description of config-sdd": "sha256:63029b843bffcdfbe205f58b11dc9939d851707d3b564d9bf843dc97d7c40e44",
+			"description of feature": "sha256:a639e17c94b245294d3dfecb4f1cd982933f6f1dcc07f0f1114031f16bda65b0",
+			"description of hone": "sha256:deb3302f028a7bf405ab0fbd12d512cd0c1c95a8464fcf29d33367a3d6c4cc1e",
+			"description of implement": "sha256:0aba09318ebf722acbf8015a265fe8129b266db21457e0ebfb1abcc9d273609e",
+			"description of spec": "sha256:b8aee1e3751509e555306c7de34e1746dd5e2a93f8c3b75584966a995edaf78a",
+			"description of steer": "sha256:deb3302f028a7bf405ab0fbd12d512cd0c1c95a8464fcf29d33367a3d6c4cc1e",
+			"evals/evals.yaml settings": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+		}
+	}
+}

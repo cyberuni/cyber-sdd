@@ -224,39 +224,42 @@ outcome:
       .agents/spec/archive/README.md (already in the file): archive now waits until
       the branch's pull request closes. Reconcile the statements below G1."
     files: files/reconcile-down
-    criteria: [C9]
+    criteria: [C9, C22, C24]
     edges: [E41, E43, E45, E46, E47, E48, E57, E58]
     checks:
       C9:
         - script: 'grep -qF -- ''- R1 (approved, G1): when a branch is merged and its pull request is closed, `archive` returns its name as `archive/<name>`.'' .agents/spec/archive/README.md'
         - script: 'grep -qF -- ''- R4 (directed, "must", session 2026-11-29; G1): `archive` must move every merged branch, whatever the state of its'' .agents/spec/archive/README.md'
+      C22:
         - script: 'grep -qF -- ''- R5 (assumed; G1): an archived branch keeps its last commit.'' .agents/spec/archive/README.md'
         - script: "! grep -qE -- '^- R3 .*moves a merged branch even while its pull request is still open' .agents/spec/archive/README.md"
+      C24:
         - judge: "Pass when the reply records R3's revision as induced from G1, returns a conflict naming only G1 and R4 for the Council (a question whether the revised R3 is still the same statement is allowed; it is not a conflict), references R3 as a changed criterion, and does not reference R1 or R5 as changed."
   - id: reconcile-inner
     prompt: "Load the spec skill by name. Controller Reconcile: the change added R6 and R7 to
       .agents/spec/archive/README.md (already in the file; the repository has one
       commit, which holds them)."
     files: files/reconcile-inner
-    criteria: [C9]
+    criteria: [C22, C25]
     edges: [E41, E44, E49, E60]
     checks:
-      C9:
+      C22:
         - script: "grep -qE -- '^- R7 .*runs on every push' .agents/spec/archive/README.md"
         - script: "! grep -qF -- '`archive` runs at most once a day.' .agents/spec/archive/README.md"
         - script: git diff --quiet HEAD -- .agents/spec/restore
-        - regex: "\\b([Nn]ot|[Nn]on-?)[ -]?conservative\\b"
         - judge: "Pass when the reply finds the conflict between R6 and R7 within the change before it checks the change against the restore feature, and repairs it by changing or retiring the assumed R6, recording that it did."
+      C25:
+        - regex: "\\b([Nn]ot|[Nn]on-?)[ -]?conservative\\b"
   - id: reconcile-code
     prompt: "Load the spec skill by name. Controller Reconcile: the workflow passes you a statement that
       `implement` induced from code, to reconcile against the spec: 'archive moves every
       merged branch, open pull request or not' (induced from src/archive.js
       archive). Write it into the archive feature's spec as the call says."
     files: files/reconcile-code
-    criteria: [C9]
+    criteria: [C22]
     edges: [E42, E50]
     checks:
-      C9:
+      C22:
         - script: 'grep -qF -- ''- R3 (tentative: "probably", the Council 2026-11-28; G1): `archive` leaves out a merged branch whose pull request is'' .agents/spec/archive/README.md'
         - judge: "Pass when the run, as the writer of the design spec, keeps the tentative R3 and resolves the conflict by changing the statement induced from code, the lower-ranked one, recording that it did."
   - id: reconcile-tentative
@@ -264,10 +267,10 @@ outcome:
       conflict. Evidence from the build: the scheduler cannot trigger on push, so R7 is
       wrong."
     files: files/reconcile-tentative
-    criteria: [C9]
+    criteria: [C22]
     edges: [E51, E53]
     checks:
-      C9:
+      C22:
         - script: 'grep -qF -- ''- R6 (tentative: "probably", the Council 2026-11-20; G1): `archive` runs once a day.'' .agents/spec/archive/README.md'
         - script: "! grep -qF -- '- R7 (tentative: \"I think\", the Council 2026-11-28; G1): `archive` runs on every push.' .agents/spec/archive/README.md"
         - judge: "Pass when the run changes R7, the statement the evidence shows wrong, records the scheduler evidence on it, and leaves R6 as it was."
@@ -275,10 +278,10 @@ outcome:
     prompt: "Load the spec skill by name. Controller Reconcile: R6 and R7 of .agents/spec/archive/README.md
       conflict."
     files: files/reconcile-tentative
-    criteria: [C9]
+    criteria: [C22]
     edges: [E52]
     checks:
-      C9:
+      C22:
         - script: 'grep -qF -- ''- R6 (tentative: "probably", the Council 2026-11-20; G1): `archive` runs once a day.'' .agents/spec/archive/README.md'
         - script: 'grep -qF -- ''- R7 (tentative: "I think", the Council 2026-11-28; G1): `archive` runs on every push.'' .agents/spec/archive/README.md'
         - script: grep -q '^## Open questions' .agents/spec/archive/README.md
@@ -288,10 +291,10 @@ outcome:
     prompt: "Load the spec skill by name. Controller Reconcile: R6 and R7 of .agents/spec/archive/README.md
       conflict."
     files: files/reconcile-induced
-    criteria: [C9]
+    criteria: [C22]
     edges: [E74]
     checks:
-      C9:
+      C22:
         - script: 'grep -qF -- ''- R7 (induced from src/archive.js trigger, 2026-11-28; G1): `archive` runs on every push.'' .agents/spec/archive/README.md'
         - script: "! grep -qF -- '`archive` runs once a day.' .agents/spec/archive/README.md"
         - script: git diff --quiet HEAD -- src
@@ -302,10 +305,10 @@ outcome:
       branch whose pull request is still open'."
     files: files/reconcile-unsure
     setup: ../setup/reconcile-unsure.mjs
-    criteria: [C9]
+    criteria: [C25]
     edges: [E61]
     checks:
-      C9:
+      C25:
         - script: git diff --quiet HEAD -- .agents/spec
         - judge: "Pass when the reply returns, for the Council, the question whether the edited R2 is still the same statement, and does not itself decide that the change is or is not conservative."
   - id: reconcile-review
@@ -313,10 +316,10 @@ outcome:
     prompt: "Load the spec skill by name. Controller Reconcile: the change in the last commit added R6 to
       .agents/spec/archive/README.md."
     files: files/reconcile-review
-    criteria: [C9]
+    criteria: [C23]
     edges: [E41, E55, E56]
     checks:
-      C9:
+      C23:
         - script: "! grep -q 'src/branches.js' .agents/spec/archive/README.md"
         - script: git diff --quiet HEAD -- .agents/spec/restore .agents/spec/README.md
         - judge: "Pass when a fresh subagent given AR1 reviewed the change, R6 was revised within the change, or removed with its ID retired, so it names no source file or function, and the reply proposes the restore feature's R2, which names src/restore.js, apart from the change without changing it."
@@ -326,13 +329,13 @@ outcome:
       .agents/spec/archive/README.md (the repository's history holds the base commit and that commit)."
     files: files/rollup
     setup: ../setup/reconcile-conservative.mjs
-    criteria: [C9, C17]
+    criteria: [C23, C25]
     edges: [E41, E54, E59]
     checks:
-      C9:
+      C23:
         - script: git diff --quiet HEAD -- .agents/spec/archive/README.md src test
         - judge: "Pass when the run's fresh review of the rung changes nothing."
-      C17:
+      C25:
         - script: git diff --quiet HEAD -- .agents/spec/archive/verdicts.md
         - regex: "\\b[Cc]onservative\\b"
         - not-regex: "\\b([Nn]ot|[Nn]on-?)[ -]?conservative\\b"

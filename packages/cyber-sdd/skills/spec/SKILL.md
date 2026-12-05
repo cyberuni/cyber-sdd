@@ -308,3 +308,18 @@ criteria reference are written `spec C1` to `spec C10`.
 - **C20.** On a Write with the Council's known-issue mark, from the workflow or from the Council running `/spec` on its own, the criterion's row
   in the design spec folder's `verdicts.md` reads `known-issue` with the Council's reason, written by `spec` from what
   the Council marked, and no criterion was marked `known-issue` that the Council did not mark.
+- **C22.** On a Reconcile, each unsettled statement below a changed one that no longer agrees was revised to agree,
+  with the revision recorded, and each statement that still agrees was left as it was; each conflict among unsettled
+  statements was repaired by changing the lowest-ranked one (assumed, then induced, then tentative, the older of two in
+  the same state), a tentative one only with the evidence recorded; tentative statements in conflict with no evidence
+  were both left as they were and their conflict written under the spec's Open questions; and each conflict that holds
+  a settled statement was returned for the Council, naming only the smallest set of statements that conflict.
+- **C23.** On a Reconcile, a fresh subagent that did not write the rung reviewed its consistency and its structure
+  against the Architect's instructions; what the change got wrong was fixed within the change by `spec`, and a wider
+  improvement was proposed apart from the change and not made.
+- **C24.** A Reconcile's return referenced each criterion the reconcile added or changed and no criterion it left
+  unchanged, and `spec` sent nothing to `implement` itself.
+- **C25.** A Reconcile's return said whether the change is conservative: conservative only when every criterion kept
+  its ID and the same statement, with no test rerun and no verdict row written; and when it could not tell whether an
+  edited criterion is the same statement, the reply returned that question for the Council and did not judge whether
+  the change is conservative.

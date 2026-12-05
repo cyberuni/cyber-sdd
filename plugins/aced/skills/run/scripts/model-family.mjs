@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Compiled by `universal-plugin plugin build` from src/model-family/model-family.mts. Edit the source, not this file.
-globalThis.__SKILL_SCRIPT__ = {"package":null,"bin":null,"version":"0.5.3","entry":"skills/run/scripts/model-family.mjs","commands":{}};
+globalThis.__SKILL_SCRIPT__ = {"package":null,"bin":null,"version":"0.6.0","entry":"skills/run/scripts/model-family.mjs","commands":{}};
 import { pathToFileURL } from "node:url";
 // src/model-family/model-family.mts
 /** Vendor namespaces (`<vendor>/<model>`) and the family each names. */

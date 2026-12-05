@@ -392,6 +392,10 @@ flowchart TD
   answers an Ask for the design criteria it touches from the reverse index of the realizations (`scripts/select.mjs
   --touches`), and the workflow then asks for those criteria's verdicts.
 
+The answer to that Ask also names each changed file that no edge stands on as unmatched, so the workflow can ask the
+Architect whether the realization lacks an edge (assumed; cold review 2026-12-05, from
+`src/realization/select.spec.md` E11).
+
 A design criterion's verdict is the worst verdict among the verdicts over its realization, in this order from worst:
 `strained`, `flaky`, `unevaluated`, `declined`, then `known-failing` and `known-issue`, then `holds` (parent R174, R181).
 It takes each edge and test verdict exactly as the functional verdicts above decide it.

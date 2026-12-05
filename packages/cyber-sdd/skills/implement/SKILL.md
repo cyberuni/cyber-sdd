@@ -1,7 +1,7 @@
 ---
 name: implement
 description: "Writes a feature's code to meet its criteria and runs the tests that decide them. Induces spec statements from changed code. Use when asked to implement a feature or criterion, to start a feature from existing code, to backfill statements from code, or to triage and fix a failing check through the spec, as in \"/implement the archive command\"."
-argument-hint: "[write|reconcile|gate] [feature or criteria]"
+argument-hint: "[criteria to implement | a feature to start from its code | a failing check]"
 metadata:
   references: "sdd2.skill-method sdd2.architect"
 ---
@@ -59,8 +59,8 @@ the feature.
    `<id>`, ...`, in `The script has no piece spec yet.`, or in nothing; an edge to an integration test ends its callee in
    ``integration test `<file>` `<title>`.`` and cites no piece (`src/realization/select.spec.md` E12). Any other line in an
    edge section is an error.
-3. For each piece, update its functional spec first (implement.spec.md E8, E9): its intent, derived from the design
-   criteria, then its criteria. Only then go to step 4.
+3. For each piece, update its functional spec first, or write one when the piece has none (implement.spec.md E8,
+   E9): its intent, derived from the design criteria, then its criteria. Only then go to step 4.
 4. As the Builder, change the code and tests so each criterion is met, and cite each edge of the realization: the
    called piece's intent part, or the integration test. Change nothing the criteria do not reach. When the code is an
    agent skill (a `SKILL.md` and its folder), build or change it by `sdd2.skill-method`: load it with the `reference`
@@ -83,7 +83,8 @@ removed. Return those changes, so the workflow reconciles them.
 1. Induce statements from the code that changed. Name each source as a file and a symbol, and give each statement the
    state `induced`. A newer induction of a statement outweighs an older one.
 2. Match each induced statement to the spec's statements: it is the same statement while it serves the same use case
-   and judges the same thing. When you cannot tell, return it as a conflict for the Council.
+   and judges the same thing (implement.spec.md E18). One that no spec statement matches is a new statement: return it
+   as new (E19). When you cannot tell, return it as a conflict for the Council (E20).
 3. Mark each purpose or goal you induced for the Council's approval before the spec gate.
 4. Keep the rung consistent: the code's interfaces stay consistent with the rest of the code, and the code that uses a
    changed interface is updated to it. Return those updates with the change.
@@ -97,7 +98,8 @@ removed. Return those changes, so the workflow reconciles them.
    step 4 says.
 6. Decide whether the change is conservative: it is when the induced statements agree with every settled statement.
    Otherwise it hands off to `spec`.
-7. Return, in order: what is for the Council (conflicts with settled statements, induced purposes and goals), the
+7. Return, in order: what is for the Council (conflicts with settled statements, each naming only the smallest set of
+   statements that conflict, as implement.spec.md E22 says, and induced purposes and goals), the
    induced statements with their sources, and whether the change is conservative. Return every statement you
    induced, each with the spec statement it matches, if any: one that agrees with an existing statement is still
    returned, so `spec` reconciles it.
@@ -161,7 +163,8 @@ criteria a change touches (implement.spec.md E65 to E77). Read the realization y
    <feature>#R1,R2` (several references may follow one another, and `--design <ref>` is the same). It prints JSON: for
    each criterion, `traced` and its `edges` (ID, caller, callee, cite, and the tests each carries), its `tests` with the
    edges each comes from, and `involved`, every test once. Eval cases are `<skill> cases`, vitest tests are
-   `vitest tests` as `<file>#<edge ID of its spec>`. Run the involved tests as the Gate says (E66); a criterion the
+   `vitest tests` as `<file>#<edge ID of its spec>`, and an integration test on an edge is an `integration` test as
+   `<file>#<title>` (`src/realization/select.spec.md` E12). Run the involved tests as the Gate says (E66); a criterion the
    script prints `traced: false` is the untraced one of step 1. A realization line the script cannot parse is an
    error (exit 1 with the file and line): stop and report it, never select by reading the file. Never select by
    judgment what the script can decide.

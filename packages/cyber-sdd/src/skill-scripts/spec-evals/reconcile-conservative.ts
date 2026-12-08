@@ -3,7 +3,7 @@
 // The base commit holds the archive feature's verdict records: src/archive.verdicts.md with the functional rows, and
 // .agents/spec/archive/verdicts.md rolling R1 to R3 up from them, all standing, each recording the hashes of its inputs; the change commit rewords R1 only.
 import { writeRow } from '../../verdicts/record.js'
-import { commitAll, head, recordDate, replaceIn, writeRecord } from '../implement-evals/record.js'
+import { commitAll, head, recordDate, replaceIn, writeRecord } from '../code-evals/record.js'
 
 const commit = head()
 const functional = (case_: string, verdict: string) => ({

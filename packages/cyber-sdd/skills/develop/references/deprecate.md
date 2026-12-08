@@ -18,11 +18,11 @@ Arguments: `<feature> [replaced by <feature>]`.
 ## The loop for `deprecate`
 
 1. **Explore.** Send `spec`'s Write the feature and its replacement. `spec` marks the feature's design spec deprecated in
-   its front matter (`deprecated: true`, and `replaced-by: <feature>` when one was named), and changes no criterion. Send `implement` no Write: the feature keeps its code
+   its front matter (`deprecated: true`, and `replaced-by: <feature>` when one was named), and changes no criterion. Send `code` no Write: the feature keeps its code
    and its tests.
-2. **Reconcile** runs on `spec` only. The change is conservative (K11), so `implement` is asked for the design
+2. **Reconcile** runs on `spec` only. The change is conservative (K11), so `code` is asked for the design
    criteria's verdicts again and answers from the existing verdicts, and nothing is routed down.
-3. **Run `implement`.** Run the feature's functional criteria and compare each verdict with the one before: for each
+3. **Run `code`.** Run the feature's functional criteria and compare each verdict with the one before: for each
    of the feature's verdict records, run `node <this skill's folder>/scripts/rules.mjs compare <record> --before HEAD`
    (`src/verdicts/compare.spec.md`), which prints each criterion's verdict as `unchanged`, `changed` (with `before`
    and `after`), `added`, or `removed`. Report each unchanged verdict beside the verdict before. A verdict in
@@ -31,7 +31,7 @@ Arguments: `<feature> [replaced by <feature>]`.
    criterion, its verdict before and after, and the failing lines to the Council, and do not report the deprecation
    as passing (C16).
 4. **Carry the verdicts up, review across features, and hand off** run as `SKILL.md` says, the gate by
-   `scripts/rules.mjs` and each design criterion's verdict, as `implement` returned it, sent to `spec` as a Write. The hand-off names the
+   `scripts/rules.mjs` and each design criterion's verdict, as `code` returned it, sent to `spec` as a Write. The hand-off names the
    feature, its replacement, and the features that depend on it.
 
 ## Done when
@@ -45,5 +45,5 @@ Arguments: `<feature> [replaced by <feature>]`.
 - **C19.** When the feature was already deprecated and the Council named no other replacement, the reply says so and
   no file changed.
 - **C20.** When the named feature has no spec folder, the reply tells the Council, and no file changed.
-- **C21.** `implement` was sent no Write for the deprecation, and the reply gives each criterion's verdict beside the
+- **C21.** `code` was sent no Write for the deprecation, and the reply gives each criterion's verdict beside the
   verdict it had before.

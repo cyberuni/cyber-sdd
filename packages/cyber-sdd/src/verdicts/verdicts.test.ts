@@ -134,7 +134,7 @@ describe('next verdict (R177, R182, R173)', () => {
 })
 
 describe('a whole gate in one call (E50, R177, R182)', () => {
-	it('E18: implement E50: a failed project script fails the gate whatever the verdicts, and says so', () => {
+	it('E18: code E50: a failed project script fails the gate whatever the verdicts, and says so', () => {
 		expect(decideGate({ verdicts: ['holds'], scriptPassed: false })).toEqual({
 			passes: false,
 			blocking: [],

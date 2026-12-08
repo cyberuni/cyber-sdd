@@ -9,7 +9,7 @@ implements:
 
 `develop` is the workflow, in cyber-truss's terms. It owns the spec set and the implementation set of a feature, takes
 the Council's words, and routes the change between the two sets' controllers: `spec` holds the spec set, and
-`implement` holds the implementation set. It changes neither set itself, and it does not judge whether criteria are
+`code` holds the implementation set. It changes neither set itself, and it does not judge whether criteria are
 met. (directed, Q64)
 
 Its criteria are this skill's eval cases (parent R167), each naming the edges below it covers (parent R169). Each
@@ -129,16 +129,16 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 
 ### UC9 — Implement criteria, start from code, or fix a failing check (A1)
 
-- **Trigger:** the Council runs `/develop implement`, or asks to implement a criterion, to start a feature from existing
+- **Trigger:** the Council runs `/develop code`, or asks to implement a criterion, to start a feature from existing
   code, or to fix a failing check (directed, the Council 2026-12-08, Q177 O211).
-- **Entry node:** `V` in the verb flowchart, then `Im` in the implement-route flowchart.
-- **Entry points:** `/develop implement` (primary).
+- **Entry node:** `V` in the verb flowchart, then `Im` in the code-route flowchart.
+- **Entry points:** `/develop code` (primary).
 - **Inputs:** the criteria, the feature whose code to start from, or the failing check.
-- **Success:** the workflow called `implement` by name, handed the statements it induced to `spec`, wrote no statement
+- **Success:** the workflow called `code` by name, handed the statements it induced to `spec`, wrote no statement
   itself, and the Council has the result, with each purpose or goal induced from code put to the Council before the
   spec gate.
 - **Extensions:**
-  - UC9.1 (induced, from retired implement.spec.md E52) The feature starts from existing code: only Reconcile runs, and the purpose and goals it
+  - UC9.1 (induced, from retired code.spec.md E52) The feature starts from existing code: only Reconcile runs, and the purpose and goals it
     induced go to the Council before the spec gate (E16, E119).
 
 ## Decision graph
@@ -148,30 +148,30 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 ```mermaid
 flowchart TD
   V(["/develop, with a verb"])
-  V -->|E1: create, update, deprecate, delete or its alias remove, save, resume, spec, or implement| run[That verb's steps run]
+  V -->|E1: create, update, deprecate, delete or its alias remove, save, resume, spec, or code| run[That verb's steps run]
   V -->|E2: any other verb| no[The reply says the verb is not available, and nothing changes]
 ```
 
 - E1 (directed, from the develop design spec's entry points of UC1 to UC5, and the session spec's of UC6 and UC7;
-  `spec` and `implement` added by the Council 2026-12-08, Q177 O211): each listed verb runs its own steps, `remove` as
+  `spec` and `code` added by the Council 2026-12-08, Q177 O211): each listed verb runs its own steps, `remove` as
   `delete`.
 - E2 (induced, from the develop design spec's Q76): a verb the workflow does not list changes nothing, and the reply
   says so.
 
 ### Routes the controllers no longer take from the Council
 
-Only the workflow takes input from the Council; `spec` and `implement` are called by name (parent R216). These routes
+Only the workflow takes input from the Council; `spec` and `code` are called by name (parent R216). These routes
 carry the uses each served standalone (directed, the Council 2026-12-08, Q177 O211).
 
 ```mermaid
 flowchart TD
   Sp(["/develop spec, or a request to write, revise, backfill, review, split, or preview a design spec, or to derive tests"])
   Sp -->|E116: the request| sc[spec is called by name with the request, and what it returns goes to the Council]
-  Sp -->|E117: a new feature's spec passes its gate| rf[The references to its criteria are returned, and implement is not called]
-  Im(["/develop implement, or a request to implement criteria, start a feature from code, or fix a failing check"])
-  Im -->|E118: criteria to implement| ic[implement Write, then Reconcile, then its gate over the touched design criteria, with the statements Reconcile induced handed to spec]
-  Im -->|E119: a feature starts from existing code| fc[implement Reconcile only, with the induced purpose and goals put to the Council before the spec gate]
-  Im -->|E120: a check fails after the workflow handed off| fx[implement Write of the fix, then Reconcile, with its statements sent up through spec, then its gate]
+  Sp -->|E117: a new feature's spec passes its gate| rf[The references to its criteria are returned, and code is not called]
+  Im(["/develop code, or a request to implement criteria, start a feature from code, or fix a failing check"])
+  Im -->|E118: criteria to implement| ic[code Write, then Reconcile, then its gate over the touched design criteria, with the statements Reconcile induced handed to spec]
+  Im -->|E119: a feature starts from existing code| fc[code Reconcile only, with the induced purpose and goals put to the Council before the spec gate]
+  Im -->|E120: a check fails after the workflow handed off| fx[code Write of the fix, then Reconcile, with its statements sent up through spec, then its gate]
 ```
 
 - E116 (directed, the Council 2026-12-08, Q177 O211, from parent R216, R70; replaces retired `spec.spec.md` E67): a
@@ -179,18 +179,18 @@ flowchart TD
   workflow's `spec` verb, which calls `spec` by name with the request, writes no statement itself, and gives the
   Council what `spec` returned.
 - E117 (induced, from retired `spec.spec.md` E68, directed by the Council 2026-12-01, Q99): once the spec of a new
-  feature passes its gate in the `spec` verb, the references to send to `implement` are returned, and `implement` is not
+  feature passes its gate in the `spec` verb, the references to send to `code` are returned, and `code` is not
   called.
-- E118 (directed, the Council 2026-12-08, Q177 O211, from parent R216, R70; replaces retired `implement.spec.md` E51):
-  a request to implement criteria, a design criterion the Council names included, runs the workflow's `implement`
-  verb: `implement` Write for them, Reconcile of the changed code, then its gate over the touched design criteria,
+- E118 (directed, the Council 2026-12-08, Q177 O211, from parent R216, R70; replaces retired `code.spec.md` E51):
+  a request to implement criteria, a design criterion the Council names included, runs the workflow's `code`
+  verb: `code` Write for them, Reconcile of the changed code, then its gate over the touched design criteria,
   with the verdicts carried up as the loop's step 5 does. The workflow hands the statements Reconcile induced to
   `spec` for placement and writes none itself.
-- E119 (directed, the Council 2026-12-08, Q177 O211, from retired `implement.spec.md` E52, directed by the Council
-  2026-11-29): a feature that starts from existing code runs `implement` Reconcile only; the purpose and goals it
+- E119 (directed, the Council 2026-12-08, Q177 O211, from retired `code.spec.md` E52, directed by the Council
+  2026-11-29): a feature that starts from existing code runs `code` Reconcile only; the purpose and goals it
   induces go to the Council for approval before the spec gate (E16).
-- E120 (directed, the Council 2026-12-08, Q177 O211, from retired `implement.spec.md` E53, directed by the Council
-  2026-11-29): a failure found after handoff, such as a failing CI check, is fixed through SDD: `implement` Write of the
+- E120 (directed, the Council 2026-12-08, Q177 O211, from retired `code.spec.md` E53, directed by the Council
+  2026-11-29): a failure found after handoff, such as a failing CI check, is fixed through SDD: `code` Write of the
   fix, Reconcile induces its statements and returns them for `spec`, then the gate runs.
 
 ### Calls
@@ -200,12 +200,12 @@ One row per call the workflow makes to a controller.
 | Edge | Call | The workflow sends | The controller returns |
 | --- | --- | --- | --- |
 | E3 | Ask | an intent | what it implies for its set, and whether the set already holds it |
-| E4 | Write | the intent and references to the criteria above, or for a design criterion its verdict as `implement` returned it (E111) | what it wrote |
+| E4 | Write | the intent and references to the criteria above, or for a design criterion its verdict as `code` returned it (E111) | what it wrote |
 | E5 | Reconcile | a change that landed | what it kept, changed, and added |
 
 - E3 (directed, Q62 O45, from R83, parent R70): an Ask sends an intent and returns what it implies for the set.
 - E4 (directed, Q62 O45, from R83, R119): a Write sends the intent and references to the criteria above, and returns
-  what was written. A Write may also carry a design criterion's verdict as `implement` returned it, which `spec` records (E111).
+  what was written. A Write may also carry a design criterion's verdict as `code` returned it, which `spec` records (E111).
 - E5 (directed, Q62 O45, from R83): a Reconcile sends a change that landed, and returns what was kept, changed, and
   added.
 
@@ -215,7 +215,7 @@ with its shape and a colon, `Ask:`, `Write:`, or `Reconcile:` (induced; from R83
 statement text, as E15 routes it (induced; from R93).
 
 - E115 (directed, the Council, O181, from R213, parent R70, R128): the controller each call goes to is the skill the
-  setting `sdd2.controllers` names, `sdd2:spec` and `sdd2:implement` by default, loaded by that name with the Skill
+  setting `sdd2.controllers` names, `sdd2:spec` and `sdd2:code` by default, loaded by that name with the Skill
   tool; a subagent that does a controller's work loads it by the same name, and no call is made to a controller
   the setting does not name.
 
@@ -243,13 +243,13 @@ which is then induced again. The two meet and are reconciled into one consistent
 flowchart TD
   H([A change one half made, after its Reconcile])
   H -->|E8: it is not conservative| other[Handed off to the other half]
-  H -->|E9: a conservative change of the spec| sp[implement is asked for the design criteria's verdicts again and answers from the existing verdicts, the code does not change, and nothing is routed down]
+  H -->|E9: a conservative change of the spec| sp[code is asked for the design criteria's verdicts again and answers from the existing verdicts, the code does not change, and nothing is routed down]
   H -->|E10: a conservative change of the code| cd[No settled statement changes, and only the implementation gate runs]
 ```
 
 - E8 (approved, from R66, R63): a command of one half that is not conservative (parent K11) hands off to the other.
 - E9 (approved, from R66, and the develop design spec's R20): a conservative spec change is not handed off: the
-  design criteria's verdicts are asked of `implement` again, which answers from the existing verdicts, and the
+  design criteria's verdicts are asked of `code` again, which answers from the existing verdicts, and the
   implementation does not change.
 - E10 (approved, from R66, and the develop design spec's R26): a conservative code change is not handed off: no
   settled statement changes, and only the implementation gate runs.
@@ -260,21 +260,21 @@ flowchart TD
 flowchart TD
   Rt([What a controller returns to the workflow])
   Rt -->|E11: a conflict with a settled statement| council[To the Council, and its answer sent back to spec's Write as an approved statement]
-  Rt -->|E12: references to criteria spec added or changed| down[To implement's Write, followed through by this workflow down to the test runner]
-  Rt -->|E14: verdicts from implement's gate, one per design criterion| up[Carried up as returned, never rolled up by the workflow]
-  Rt -->|E15: statements implement induced| rec[To spec, as the intent of a Reconcile]
-  Rt -->|E16: a purpose or goal implement induced| goal[To the Council for approval before the spec gate]
+  Rt -->|E12: references to criteria spec added or changed| down[To code's Write, followed through by this workflow down to the test runner]
+  Rt -->|E14: verdicts from code's gate, one per design criterion| up[Carried up as returned, never rolled up by the workflow]
+  Rt -->|E15: statements code induced| rec[To spec, as the intent of a Reconcile]
+  Rt -->|E16: a purpose or goal code induced| goal[To the Council for approval before the spec gate]
 ```
 
 - E11 (directed, from R85, parent R53, R67): a conflict with a settled statement that a controller returns goes to
   the Council, naming only the smallest set of statements that conflict, and the workflow sends the Council's answer
   back as an approved statement. The workflow resolves no conflict itself.
 - E12 (directed, P26, confirmed by the Council, Q77, and reworded, P31, from R86, R106): the references to criteria
-  `spec` returns go down to `implement` in a Write, and a change that adds or changes criteria is followed through by
+  `spec` returns go down to `code` in a Write, and a change that adds or changes criteria is followed through by
   the workflow already running it, down to the test runner; no other workflow is notified.
-- E14 (directed, P26, confirmed by the Council, Q77, revised by the Council 2026-12-03, Q137 O136, which moved the roll-up from the workflow to `implement`, from R86, R109, parent R192): the verdicts `implement` returns, one per
+- E14 (directed, P26, confirmed by the Council, Q77, revised by the Council 2026-12-03, Q137 O136, which moved the roll-up from the workflow to `code`, from R86, R109, parent R192): the verdicts `code` returns, one per
   design criterion, go up as returned, as the Design criteria's verdicts section below says (E109 to E112).
-- E15 (induced, from R93): the statements `implement` induces travel back in its Reconcile return, and the workflow
+- E15 (induced, from R93): the statements `code` induces travel back in its Reconcile return, and the workflow
   sends them to `spec` as the intent of a Reconcile.
 - E16 (directed, from the develop design spec's R25): a purpose or goal induced from code goes to the Council for
   approval before the spec gate.
@@ -287,23 +287,23 @@ R86).
 ```mermaid
 flowchart TD
   Mp([A changed criterion])
-  Mp -->|E17: a design criterion| fs[Forwarded to implement by its key, such as feature-a#R1, which reads the realization and selects the tests involved]
+  Mp -->|E17: a design criterion| fs[Forwarded to code by its key, such as feature-a#R1, which reads the realization and selects the tests involved]
   Mp -->|E18: a functional criterion| dc[It reaches the design criteria that cite it by serves:, read from the mapping view generated by script]
-  Mp -->|E113: the change began in the code| ri[implement is asked which design criteria it touches, by the reverse index of the realizations]
-  Mp -->|E19: a design criterion with no collaboration graph in the realization| un[Untraced: implement returns it unevaluated, and the hand-off lists it as untraced]
+  Mp -->|E113: the change began in the code| ri[code is asked which design criteria it touches, by the reverse index of the realizations]
+  Mp -->|E19: a design criterion with no collaboration graph in the realization| un[Untraced: code returns it unevaluated, and the hand-off lists it as untraced]
 ```
 
 - E17 (directed, the Council 2026-12-03, Q137 O136, from R119, parent R192, R195): a change to a design criterion goes
-  to `implement` as its key, such as `feature-a#R1`, and `implement` reads the realization to find the pieces and tests
+  to `code` as its key, such as `feature-a#R1`, and `code` reads the realization to find the pieces and tests
   it reaches; the workflow never opens `realization.md` (parent R189).
 - E18 (directed, the Council 2026-12-03, Q138, from R119, parent R191): a change to a functional criterion reaches the
   design criteria whose intent it serves, by the `serves:` citations in the functional specs, through the mapping view
   generated from them by script.
 - E19 (directed, the Council 2026-12-03, Q137 O136, from R119, parent R112, R190): a design criterion with no
-  collaboration graph in the realization is untraced: `implement` returns it `unevaluated`, and the hand-off lists it as
+  collaboration graph in the realization is untraced: `code` returns it `unevaluated`, and the hand-off lists it as
   untraced.
 - E113 (directed, the Council 2026-12-03, Q137 O136, from parent R192): when a change began in the code, the workflow
-  asks `implement` which design criteria it touches, by the reverse index of the realizations, and then asks for their
+  asks `code` which design criteria it touches, by the reverse index of the realizations, and then asks for their
   verdicts; the workflow reads no realization itself.
 
 The workflow decides no split itself (directed; P28 and P33; from R119).
@@ -364,28 +364,28 @@ flowchart TD
   results on an unchanged state, does not pass the gate.
 - E93 (induced, from parent K9): a criterion of any other verdict does not pass the gate.
 
-A design criterion's verdict at its gate is the verdict `implement` returns for it (E14): the worst verdict over its realization, in this order
+A design criterion's verdict at its gate is the verdict `code` returns for it (E14): the worst verdict over its realization, in this order
 from worst: `strained`, `flaky`, `unevaluated`, `declined`, then `known-failing` and `known-issue`, then `holds`
-(directed; the Council 2026-12-01, Q98; from parent R174, R192). `implement` decides it (`implement.spec.md` E68 to
+(directed; the Council 2026-12-01, Q98; from parent R174, R192). `code` decides it (`code.spec.md` E68 to
 E76); the workflow only reads whether it passes.
 
 ### Design criteria's verdicts
 
-The workflow rolls nothing up. It forwards a reference such as `feature-a#R1, R2?` to `implement`, which reads the
+The workflow rolls nothing up. It forwards a reference such as `feature-a#R1, R2?` to `code`, which reads the
 realization itself, selects the tests involved by script, and returns one verdict per design criterion, with the edge
 and test verdicts as evidence (directed; the Council 2026-12-03, Q137 O136; from parent R192, which replaced R186). The
 roll-up rules, the worst verdict over a design criterion's realization in the order of parent R174 and R181, are
-`implement`'s (`implement.spec.md` E68 to E76), and the workflow never opens `realization.md` (parent R189). It takes
-each verdict exactly as `implement` returned it, and runs no test.
+`code`'s (`code.spec.md` E68 to E76), and the workflow never opens `realization.md` (parent R189). It takes
+each verdict exactly as `code` returned it, and runs no test.
 
 ```mermaid
 flowchart TD
   Th([The Oracle's finding on a collaboration's coverage])
   Th -->|E109: the collaboration is thin| mk[Sent to spec as a Write, which records the coverage mark as a row in verdicts.md, cached by the hashes of its inputs]
-  Th -->|E110: a revised collaboration is no longer found thin| cl[Sent to spec as a Write, which removes the mark's row, and implement answers from the verdicts again]
-  Ak([The workflow asks implement for design criteria's verdicts])
-  Ak -->|E114: verdicts.md holds a mark row that is not stale| fw[The mark goes with the Ask, such as feature-a#R1, R2? thin: R1, and implement returns that design criterion unevaluated]
-  Ru([A design criterion's verdict, as implement returned it])
+  Th -->|E110: a revised collaboration is no longer found thin| cl[Sent to spec as a Write, which removes the mark's row, and code answers from the verdicts again]
+  Ak([The workflow asks code for design criteria's verdicts])
+  Ak -->|E114: verdicts.md holds a mark row that is not stale| fw[The mark goes with the Ask, such as feature-a#R1, R2? thin: R1, and code returns that design criterion unevaluated]
+  Ru([A design criterion's verdict, as code returned it])
   Ru -->|E111: every touched design criterion| wr[Sent to spec as a Write, which records one row in verdicts.md naming the edge and test verdicts it rests on]
   Ru -->|E112: whether it passes the gate| sc[Decided by scripts/rules.mjs gate, never worked out from the text]
 ```
@@ -397,15 +397,15 @@ flowchart TD
 - E110 (directed, the Council 2026-12-03, Q155 O171, and 2026-12-04, Q160 O178, from parent R208, R212): the mark clears
   when the collaboration is revised and the Oracle no longer finds it thin: the workflow sends that to `spec` as a
   Write, which removes the mark's row (`spec.spec.md` E79).
-- E114 (directed, the Council 2026-12-04, Q160 O178, from parent R212, R189, R192): when the workflow asks `implement`
+- E114 (directed, the Council 2026-12-04, Q160 O178, from parent R212, R189, R192): when the workflow asks `code`
   for design criteria's verdicts, it reads the mark rows of the design spec's `verdicts.md`, drops each row that
   `scripts/rules.mjs stale --recorded` reports as stale (the hashes of the design spec and the realization its row
   records, so the workflow never opens the realization),
   and sends the rest with the Ask, such as `feature-a#R1, R2? thin: R1`.
-  `implement` returns a thin criterion `unevaluated` (`implement.spec.md` E69). The workflow never opens
-  `realization.md`, and sends nothing to `implement` but the Ask.
+  `code` returns a thin criterion `unevaluated` (`code.spec.md` E69). The workflow never opens
+  `realization.md`, and sends nothing to `code` but the Ask.
 - E111 (directed, the Council 2026-12-01, Q119 O102, from parent R192, R183): the workflow sends each design
-  criterion's verdict, as `implement` returned it, to `spec` as a Write, and `spec` records it in the design spec's
+  criterion's verdict, as `code` returned it, to `spec` as a Write, and `spec` records it in the design spec's
   `verdicts.md` (`spec.spec.md` E77), naming the edge and test verdicts it rests on.
 - E112 (directed, the Council 2026-12-01, P36, from parent R184, R192): whether a verdict passes the gate is decided
   by `scripts/rules.mjs gate`; the workflow never works it out itself.
@@ -424,7 +424,7 @@ flowchart TD
 
 - E96 (directed, the Council 2026-12-01, Q98, from parent R173): only the Council marks a failing criterion
   `known-issue`, with its reason, to keep a change focused on one part of a feature; the workflow is where the mark is
-  taken, and it sends the mark and the reason to the controller that owns the verdict record (`implement` for a
+  taken, and it sends the mark and the reason to the controller that owns the verdict record (`code` for a
   functional row, `spec` for a design row), which writes it (parent R183); the workflow writes no record itself, and
   the criterion then passes the gate.
 - E97 (directed, the Council 2026-12-01, Q98, from parent R173): without the Council's mark, no agent marks a criterion
@@ -441,7 +441,7 @@ flowchart TD
   Gf([A failed gate, by what its evidence points at])
   Gf -->|E26: an unsettled statement was wrong, not the code| spec[To spec's Write, with that evidence]
   Gf -->|E27: the fix needs a settled statement changed| council[To the Council]
-  Gf -->|E28: otherwise| impl[To implement's Write]
+  Gf -->|E28: otherwise| impl[To code's Write]
   Rv([The same failure, by criterion ID and failing check, after a revision ran again])
   Rv -->|E29: fewer than two revisions have left it| again[Revised again]
   Rv -->|E30: two revisions left it| stop[Revising stops, and the Council gets the failure with the failing lines]
@@ -511,8 +511,8 @@ flowchart TD
 flowchart TD
   Mn([The Council says a created feature missed its need])
   Mn -->|E39: every criterion passed| sp[The repair goes to spec's Write first]
-  sp -->|E40: spec returns criteria added or changed| refs[implement's Write gets only their references]
-  sp -->|E41: spec returns none| none[implement gets no Write for the miss]
+  sp -->|E40: spec returns criteria added or changed| refs[code's Write gets only their references]
+  sp -->|E41: spec returns none| none[code gets no Write for the miss]
   Mn -->|E42: a criterion did not pass| upd[The Council's words are placed as parent R1 says, and run as an update of the feature]
 ```
 
@@ -542,7 +542,7 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-  Ue([implement's induction from the code changed since the spec last changed, against the spec, and the Council's edits])
+  Ue([code's induction from the code changed since the spec last changed, against the spec, and the Council's edits])
   Ue -->|E46: no statement edited, and the code induces none the spec lacks or contradicts| same[The Council is told, and spec is sent nothing]
   Ue -->|E47: statements edited, and the code induces none new| spec[The spec end runs]
   Ue -->|E48: no statement edited, and the code induces one the spec lacks or contradicts| code[The implementation end runs, its statements sent to spec]
@@ -612,7 +612,7 @@ One row per state of the Ask's return, before any Write.
 - E61 (induced, from R134, the develop design spec's R29, R31, R73): `spec`'s Write names the feature and its
   replacement, if one was named, so the spec is marked deprecated; the result is a complete change (parent K9).
 
-On every Write path, `implement` gets no Write for the deprecation (induced; from R134).
+On every Write path, `code` gets no Write for the deprecation (induced; from R134).
 
 ```mermaid
 flowchart TD
@@ -636,10 +636,10 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-  Dl([spec's and implement's returns on the Ask with the feature, before any Write])
+  Dl([spec's and code's returns on the Ask with the feature, before any Write])
   Dl -->|E66: no spec folder and no implementation| none[The Council is told, and nothing changes]
   Dl -->|E67: a settled statement of another feature depends on it| council[The Council is asked, naming the smallest set of statements that conflict, and nothing is written]
-  Dl -->|E68: otherwise| wr[spec's Write removes its spec, implement's Write removes its implementation and tests, and its realization and verdict records are removed]
+  Dl -->|E68: otherwise| wr[spec's Write removes its spec, code's Write removes its implementation and tests, and its realization and verdict records are removed]
   Dn([Whether spec's return says the feature was deprecated])
   Dn -->|E69: it was not| warn[The Council is warned in the reply, and the deletion goes on]
   Dn -->|E70: it was| nowarn[No warning]
@@ -671,7 +671,7 @@ flowchart TD
   the spec controller, and the revision recorded.
 - E72 (induced, from R146, the develop design spec's R38): the changed code of another feature is reconciled as an
   implementation edit (E48).
-- E73 (induced, from the develop design spec's R40): a part another feature uses goes to `implement`'s Write as
+- E73 (induced, from the develop design spec's R40): a part another feature uses goes to `code`'s Write as
   shared, and is kept.
 - E74 (induced, from R143, the develop design spec's R36): each remaining reference goes to the controller whose set
   holds it, until none remains. The references are found by `scripts/rules.mjs leftovers`, specified in
@@ -748,13 +748,13 @@ flowchart TD
 
 ## Retired statements
 
-The skills `spec` and `implement` no longer run on their own for the Council (parent R216): their run-on-its-own edges
-(`spec.spec.md` E67, E68, E76, `implement.spec.md` E51 to E53, E64) are retired there, and their uses are E116 to E120
+The skills `spec` and `code` no longer run on their own for the Council (parent R216): their run-on-its-own edges
+(`spec.spec.md` E67, E68, E76, `code.spec.md` E51 to E53, E64) are retired there, and their uses are E116 to E120
 here (the Council 2026-12-08, Q177 O211).
 
 Edges E13 and E100 to E108 are retired. E13 recorded mapping rows the workflow no longer keeps: `realization.md`
 replaces `mapping.md` and the workflow never opens it (parent R189, R190). E100 to E108, the roll-up table, moved to
-`implement` as `implement.spec.md` E68 to E76 (parent R192, which replaced R186), with E100 as E68, E108 as E69, and E101
+`code` as `code.spec.md` E68 to E76 (parent R192, which replaced R186), with E100 as E68, E108 as E69, and E101
 to E107 as E70 to E76. Their IDs are not reused here.
 
 R63, R66, R83 to R86, R93, R94, R104, R106, R107, R109, R119, R121, R125 to R127, R129 to R132, R134 to R139, R142 to
@@ -764,5 +764,5 @@ retired. These parts of them moved to no edge:
 
 - R83: "shaped like cyber-truss's" names where the three calls come from; the calls table keeps their shape.
 - R86: "because it alone knows how the sets connect" is the reason the workflow routes; E12 and E14 keep the routes.
-- R109: "R79" pointed at the spec controller's retired statement; E14 now points at E109 to E112; the roll-up that moved here from `spec.spec.md` E62 to E66 moved on to `implement.spec.md` E68 to E76.
+- R109: "R79" pointed at the spec controller's retired statement; E14 now points at E109 to E112; the roll-up that moved here from `spec.spec.md` E62 to E66 moved on to `code.spec.md` E68 to E76.
 - R127: "R124" pointed at the spec controller's retired statement; E26 now points at `spec.spec.md` E32 and E33.

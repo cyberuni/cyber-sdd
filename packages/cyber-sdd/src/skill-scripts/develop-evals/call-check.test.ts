@@ -11,7 +11,7 @@ function logs(): string {
 	writeFileSync(
 		join(dir, 'skill-calls.jsonl'),
 		jsonl([
-			{ skill: 'stub-implement', args: 'Ask: the edit to src/log.js, archive' },
+			{ skill: 'stub-code', args: 'Ask: the edit to src/log.js, archive' },
 			{ skill: 'stub-spec', args: 'Write: archive#R3 holds, on the edge verdict of its test' },
 			{ skill: 'stub-spec', args: 'Write: archive#R1 strained' },
 			{ skill: 'stub-spec', args: 'Ask: a new intent' },
@@ -55,9 +55,9 @@ describe('calls', () => {
 	it('counts exactly with --count and requires silence with --none', () => {
 		expect(run(dir, '--skill', 'stub-spec', '--shape', 'Write', '--count', '2')).toBe(true)
 		expect(run(dir, '--skill', 'stub-spec', '--shape', 'Write', '--count', '1')).toBe(false)
-		expect(run(dir, '--skill', 'stub-implement', '--shape', 'Write', '--none')).toBe(true)
+		expect(run(dir, '--skill', 'stub-code', '--shape', 'Write', '--none')).toBe(true)
 		expect(run(dir, '--skill', 'stub-spec', '--shape', 'Write', '--none')).toBe(false)
-		expect(run(dir, '--skill', 'sdd2:spec,sdd2:implement', '--none')).toBe(false)
+		expect(run(dir, '--skill', 'sdd2:spec,sdd2:code', '--none')).toBe(false)
 	})
 
 	it('requires at least N matching calls with --min', () => {
@@ -74,7 +74,7 @@ describe('calls', () => {
 	})
 
 	it('asks with --first that the first stub call be the matching one', () => {
-		expect(run(dir, '--skill', 'stub-implement', '--shape', 'Ask', '--first')).toBe(true)
+		expect(run(dir, '--skill', 'stub-code', '--shape', 'Ask', '--first')).toBe(true)
 		expect(run(dir, '--skill', 'stub-spec', '--first')).toBe(false)
 	})
 

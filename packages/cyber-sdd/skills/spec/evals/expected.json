@@ -190,7 +190,7 @@
 			"description of config-sdd": "sha256:63029b843bffcdfbe205f58b11dc9939d851707d3b564d9bf843dc97d7c40e44",
 			"description of feature": "sha256:a639e17c94b245294d3dfecb4f1cd982933f6f1dcc07f0f1114031f16bda65b0",
 			"description of hone": "sha256:deb3302f028a7bf405ab0fbd12d512cd0c1c95a8464fcf29d33367a3d6c4cc1e",
-			"description of implement": "sha256:0aba09318ebf722acbf8015a265fe8129b266db21457e0ebfb1abcc9d273609e",
+			"description of code": "sha256:0aba09318ebf722acbf8015a265fe8129b266db21457e0ebfb1abcc9d273609e",
 			"description of init-sdd": "sha256:deb3302f028a7bf405ab0fbd12d512cd0c1c95a8464fcf29d33367a3d6c4cc1e",
 			"description of steer": "sha256:deb3302f028a7bf405ab0fbd12d512cd0c1c95a8464fcf29d33367a3d6c4cc1e",
 			"evals/evals.yaml settings": "sha256:e9826190a024ec3638d6af0e137586e99401493ad1e7180bd9a9d107c2f2ee5d"

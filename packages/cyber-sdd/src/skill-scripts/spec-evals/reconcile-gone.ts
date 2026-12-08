@@ -2,7 +2,7 @@
 // Setup of the spec acceptance case reconcile-gone: runs in the run's folder before the model starts.
 // The case's files hold the spec without R2. The base commit gets the approved R2, and the change commit removes it,
 // so the last commit removes a settled criterion.
-import { commitAll, replaceIn } from '../implement-evals/record.js'
+import { commitAll, replaceIn } from '../code-evals/record.js'
 
 const r1 = '- R1 (approved, G1): when a branch is merged, `archive` returns its name as `archive/<name>`.'
 const r2 =

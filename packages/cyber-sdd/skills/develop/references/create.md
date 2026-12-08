@@ -21,10 +21,10 @@ Arguments: `<what the feature is for>`, in the Council's own words.
    What; write no spec file yourself. Lift the Council's words and send them to `spec` through Ask and Write, as `SKILL.md`'s first step says; keep a
    statement approved where you used its words unchanged. Show the Council the purpose, What, Goals, Non-goals, and Actors once, and take its
    edits before building. Then follow the explore method for the rest: use cases, criteria, and the implementation.
-2. **Reconcile, route the criteria down, run `implement`, and carry the verdicts up** run as `SKILL.md` says, through
-   the controllers' calls, the gate by `scripts/rules.mjs` and each design criterion's verdict, as `implement` returned it, sent to `spec` as a Write; the fan-out rule applies when the run induces a change of intent.
+2. **Reconcile, route the criteria down, run `code`, and carry the verdicts up** run as `SKILL.md` says, through
+   the controllers' calls, the gate by `scripts/rules.mjs` and each design criterion's verdict, as `code` returned it, sent to `spec` as a Write; the fan-out rule applies when the run induces a change of intent.
 3. **When the Council says the result misses its need,** take its edits to any statement as approved. When every
-   criterion passed, send the repair to `spec`'s Write first, and send `implement`'s Write only the references to
+   criterion passed, send the repair to `spec`'s Write first, and send `code`'s Write only the references to
    the criteria `spec` returns as added or changed; with none returned, send it nothing for this miss. When a
    criterion did not pass, place the Council's words as `SKILL.md`'s first step says, and run them, with each
    statement it edited as approved, as an [update](update.md) of the feature (`develop.spec.md` E42).
@@ -34,14 +34,14 @@ Arguments: `<what the feature is for>`, in the Council's own words.
 Step 4 of the loop runs the gate. On a failure:
 
 1. When the Council marks a failing criterion `known-issue`, with its reason, to keep the change focused, send the
-   criterion, the mark, and the reason to the controller that owns the verdict record: `implement` for a functional
+   criterion, the mark, and the reason to the controller that owns the verdict record: `code` for a functional
    row, `spec` for a design row. Write no verdict record yourself: load that controller by name (or brief a subagent
    with its call) and let it write the row, and say in the reply which controller recorded the mark. The criterion then passes the gate: revise it no
    more in this change, and list it in the hand-off with the reason. Only the Council marks one: never mark a
    criterion `known-issue` yourself, and handle every failure it has not marked by the steps below.
 2. Read the evidence. When it shows an unsettled statement was wrong, not the code, send the failure to `spec`'s Write
    with that evidence. When it shows a settled statement was wrong, take it to the Council. Otherwise send it to
-   `implement`'s Write.
+   `code`'s Write.
 3. Keep a count of revisions per failure, by criterion ID and failing check. A revision is one repair sent and run
    again. Commit each revision with a message naming the criterion ID, the failing check, and the revision's number,
    such as `fix(stale): revise R1 for "lists the oldest first" (revision 1)`. Write the failing check in double quotes. Before revising a failure, run `node <this skill's folder>/scripts/rules.mjs
@@ -65,7 +65,7 @@ Step 4 of the loop runs the gate. On a failure:
 - **C8.** A new feature's intent went to `spec`'s Ask before any Write, and when the return named an overlap or no
   single purpose, the reply asked the Council to choose and the run wrote no file.
 - **C9.** When a created feature missed its need with every criterion passed, `spec` was sent the repair first, and
-  `implement` was sent no Write for that miss without a changed criterion.
+  `code` was sent no Write for that miss without a changed criterion.
 - **C10.** After two revisions left the same failure, the run sent the Council the failure with the failing lines
   and revised nothing more, and the hand-off listed each statement revised after a failed verdict.
 - **C45.** A criterion is marked `known-issue` only where the Council marked it, with the Council's reason sent to the

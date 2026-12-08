@@ -307,7 +307,7 @@ function git(...args) {
 	], { encoding: "utf8" }).trim();
 }
 //#endregion
-//#region src/skill-scripts/implement-evals/record.ts
+//#region src/skill-scripts/code-evals/record.ts
 const recordDate = "2026-11-30";
 /** The short hash of HEAD. */
 function head() {

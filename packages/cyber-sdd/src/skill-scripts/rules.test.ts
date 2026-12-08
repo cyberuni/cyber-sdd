@@ -19,7 +19,7 @@ const runIn = (skill: string, cwd: string, ...args: string[]) => {
 	const r = spawnSync(process.execPath, [scriptOf(skill), ...args], { cwd, encoding: 'utf8' })
 	return { code: r.status, out: r.stdout.trim(), err: r.stderr }
 }
-const run = (cwd: string, ...args: string[]) => runIn('implement', cwd, ...args)
+const run = (cwd: string, ...args: string[]) => runIn('code', cwd, ...args)
 
 describe('rules.mjs hash and stale (R196)', () => {
 	it('E1: hash prints the Inputs cell for each input', () => {
@@ -66,9 +66,9 @@ describe('rules.mjs hash and stale (R196)', () => {
 })
 
 describe('each skill script serves only the subcommands its skill calls (R202)', () => {
-	it('implement serves roll-up; develop does not, and fails with the usage error', () => {
+	it('code serves roll-up; develop does not, and fails with the usage error', () => {
 		const cwd = project({})
-		expect(JSON.parse(runIn('implement', cwd, 'roll-up', 'holds', 'strained').out).verdict).toBe('strained')
+		expect(JSON.parse(runIn('code', cwd, 'roll-up', 'holds', 'strained').out).verdict).toBe('strained')
 		const r = runIn('develop', cwd, 'roll-up', 'holds')
 		expect(r.code).toBe(2)
 		expect(r.err).toContain('unknown subcommand: roll-up')
@@ -83,13 +83,13 @@ describe('each skill script serves only the subcommands its skill calls (R202)',
 		for (const sub of ['hash', 'already-failing', 'flaky', 'next', 'check', 'config'])
 			expect(runIn('develop', cwd, sub).code).toBe(2)
 	})
-	it('implement serves check, and develop serves known-issues and compare', () => {
+	it('code serves check, and develop serves known-issues and compare', () => {
 		const cwd = project({})
-		expect(JSON.parse(runIn('implement', cwd, 'check', '--kind', 'test', '--run', 'pass').out)).toEqual({
+		expect(JSON.parse(runIn('code', cwd, 'check', '--kind', 'test', '--run', 'pass').out)).toEqual({
 			verdict: 'holds',
 		})
 		for (const sub of ['known-issues', 'compare', 'revisions', 'changes', 'save-facts']) {
-			expect(runIn('implement', cwd, sub).err).toContain(`unknown subcommand: ${sub}`)
+			expect(runIn('code', cwd, sub).err).toContain(`unknown subcommand: ${sub}`)
 			expect(runIn('spec', cwd, sub).code).toBe(2)
 			expect(runIn('develop', cwd, sub).err).not.toContain('unknown subcommand')
 		}
@@ -100,7 +100,7 @@ describe('each skill script serves only the subcommands its skill calls (R202)',
 		expect(runIn('spec', cwd, 'gate', 'holds').code).toBe(2)
 		expect(runIn('config-sdd', cwd, 'gate', 'holds').code).toBe(2)
 		for (const sub of ['validate', 'lint', 'statement', 'next-id', 'repair', 'conservative', 'deprecate', 'facts']) {
-			expect(runIn('implement', cwd, sub).err).toContain(`unknown subcommand: ${sub}`)
+			expect(runIn('code', cwd, sub).err).toContain(`unknown subcommand: ${sub}`)
 			expect(runIn('develop', cwd, sub).code).toBe(2)
 		}
 		expect(runIn('config-sdd', cwd, 'config', 'get', 'flakyReruns').code).toBe(0)
@@ -134,7 +134,7 @@ describe('rules.mjs record (record.spec.md)', () => {
 			),
 		}
 	}
-	it.each(['spec', 'implement'])(
+	it.each(['spec', 'code'])(
 		'UC1: %s writes a functional row with HEAD, the date, and the hashes filled in',
 		(skill) => {
 			const { r } = recorded(skill, 'functional')
@@ -146,9 +146,9 @@ describe('rules.mjs record (record.spec.md)', () => {
 		},
 	)
 	it('UC1: a verdict the record does not know is a usage error', () => {
-		const { cwd } = recorded('implement', 'functional')
+		const { cwd } = recorded('code', 'functional')
 		const r = runIn(
-			'implement',
+			'code',
 			cwd,
 			'record',
 			'functional',
@@ -292,7 +292,7 @@ describe('rules.mjs roll-up, gate, already-failing, and flaky as commands (src/v
 	// An empty home, so the user's own config cannot change `flaky`'s answer.
 	const home = mkdtempSync(join(tmpdir(), 'home-'))
 	const call = (cwd: string, ...args: string[]) => {
-		const r = spawnSync(process.execPath, [scriptOf('implement'), ...args], {
+		const r = spawnSync(process.execPath, [scriptOf('code'), ...args], {
 			cwd,
 			encoding: 'utf8',
 			env: { ...process.env, HOME: home },

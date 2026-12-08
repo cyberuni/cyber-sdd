@@ -16,12 +16,12 @@ user-invocable, and only this workflow takes the Council's request for it (`deve
    `realization.md`.
 3. **Hand back.** Give the Council what `spec` returned: the spec it wrote or the findings of its review, each open
    question, and each unsettled statement the result rests on. When the request wrote or revised the spec of a new
-   feature and the spec passes its gate, return the references to its criteria and do not call `implement`
+   feature and the spec passes its gate, return the references to its criteria and do not call `code`
    (`develop.spec.md` E117). Do not push or commit unless the Council asked.
 
 ## Done when
 
 - **C51.** The request went to `spec`, loaded by the name `sdd2.controllers` gives, and the workflow wrote no statement,
   verdict record, or mark itself.
-- **C52.** For a new feature whose spec passes its gate, the reply returned the references to its criteria and `implement`
+- **C52.** For a new feature whose spec passes its gate, the reply returned the references to its criteria and `code`
   was not called.

@@ -72,7 +72,7 @@ function skillCalls(dir) {
 		};
 	});
 }
-const usage = "usage: calls --skill <stub-spec|stub-implement|rules|runner|skill name>[,...] [--shape <Write|Ask|Reconcile|subcommand>] [--contains <text>]... [--matches <regex>]... [--count N | --min N | --none] [--first]";
+const usage = "usage: calls --skill <stub-spec|stub-code|rules|runner|skill name>[,...] [--shape <Write|Ask|Reconcile|subcommand>] [--contains <text>]... [--matches <regex>]... [--count N | --min N | --none] [--first]";
 /**
 * Checks a run's calls against flags. The calls of the `--skill` logs that have the `--shape`, every `--contains` text,
 * and every `--matches` pattern are the matching ones: there must be at least one, or exactly `--count N`, or at least `--min N`, or none with

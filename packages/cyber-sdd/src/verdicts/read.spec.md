@@ -1,7 +1,7 @@
 ---
 implements:
   - ../../.agents/spec/README.md
-  - ../../skills/implement/implement.spec.md
+  - ../../skills/code/code.spec.md
   - ../../skills/develop/develop.spec.md
 tests:
   - read.test.ts
@@ -18,13 +18,13 @@ criteria in its vitest tests (parent R194). A row the Council gave, `declined` o
 
 - A1 (induced, from `read.ts`) `develop`, which sends the Oracle's thin marks that still stand with the Ask for verdicts, and lists a feature's
   known issues when work on it resumes.
-- A2 (induced, from `read.ts`) `implement`, which checks a standing row before trusting it.
+- A2 (induced, from `read.ts`) `code`, which checks a standing row before trusting it.
 
 ## Use cases
 
 ### UC1 — Decide whether the rows of a record still stand (A1, A2)
 
-- **Trigger:** the workflow reads the design spec's mark rows before an Ask, or `implement` is about to trust a standing
+- **Trigger:** the workflow reads the design spec's mark rows before an Ask, or `code` is about to trust a standing
   row.
 - **Entry node:** `S` in the read flowchart.
 - **Entry points:** `rules.mjs stale --file <record> --marks`, and `rules.mjs stale --file <record> --criterion <id>`
@@ -69,7 +69,7 @@ flowchart TD
   K -->|E8: a stale row| st[Listed all the same]
 ```
 
-- E1 (induced, from implement.spec.md record paragraph, parent R82, R196) a verdict row, except E9's, stands only while every input it
+- E1 (induced, from code.spec.md record paragraph, parent R82, R196) a verdict row, except E9's, stands only while every input it
   records still hashes as recorded; the rule reads the row's `Inputs` cell from the record and decides as `stale
   --recorded` does, so no agent copies the cell.
 - E2 (induced, from develop.spec.md E114, parent R212) a coverage mark row is decided the same way, since it records the
@@ -85,7 +85,7 @@ flowchart TD
   and `node_modules`, and each file is listed once however many paths reach it.
 - E8 (assumed) a known issue is listed whether or not its row is stale: develop.spec.md E98 lists every known issue, and
   one whose statement changed is on its way back to the Council (E11), so staleness plays no part in the list.
-- E9 (directed, the Council 2026-12-08, Q168 O190; from parent R215, implement.spec.md E57, E58, E115) a row whose verdict
+- E9 (directed, the Council 2026-12-08, Q168 O190; from parent R215, code.spec.md E57, E58, E115) a row whose verdict
   is `declined` or `known-issue` is decided by its criterion's own statement alone: the `Inputs` entry
   `<spec file>#<ID>` for that criterion. No other input is read, so a change to its code, its check, or any other input
   does not stale it.

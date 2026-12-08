@@ -13,7 +13,7 @@ to E49; the develop design spec's R14, R22, R28). `update` finds which end chang
 edited in the feature's spec, and the code changed since the spec last changed (develop.spec.md E46 to E49). Listing
 what differs and which end each difference sits at needs no judgment, so it is its own piece, with its code in
 `src/feature/changes.ts` and its criteria in its vitest tests. It reads git and files and edits nothing. What the
-changed code induces (`implement`'s Reconcile), whether a changed statement conflicts with another, and what to do
+changed code induces (`code`'s Reconcile), whether a changed statement conflicts with another, and what to do
 with a change stay with the controllers and the Council.
 
 - A1 (induced, from `changes.ts`) `develop`, which finds which end changed on `update`, and what changed since a save on `resume`.
@@ -64,7 +64,7 @@ flowchart TD
   of the code and of the record. Another file is a functional spec when it is a `*.spec.md`, a test or code by its
   name and place as `leftovers` reads them, and its end is the code, since the implementation set holds them;
   other files, such as documents, are not listed. The commit that last changed the design spec leaves out the
-  realization and the verdict records, which `implement` and `spec` write after it.
+  realization and the verdict records, which `code` and `spec` write after it.
 - E3 (induced, from update.md step 4, develop.spec.md E47) the statements of each changed spec file, design or
   functional, are compared with the file at the base revision by ID: a new ID is added, a missing one removed, and one
   whose state or words differ changed, saying whether the words differ (spaces and line breaks aside) and its state before

@@ -39,7 +39,7 @@ function skillCalls(dir: string): Call[] {
 }
 
 const usage =
-	'usage: calls --skill <stub-spec|stub-implement|rules|runner|skill name>[,...] [--shape <Write|Ask|Reconcile|subcommand>] [--contains <text>]... [--matches <regex>]... [--count N | --min N | --none] [--first]'
+	'usage: calls --skill <stub-spec|stub-code|rules|runner|skill name>[,...] [--shape <Write|Ask|Reconcile|subcommand>] [--contains <text>]... [--matches <regex>]... [--count N | --min N | --none] [--first]'
 
 /**
  * Checks a run's calls against flags. The calls of the `--skill` logs that have the `--shape`, every `--contains` text,

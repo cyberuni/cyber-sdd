@@ -18,14 +18,14 @@ statements or its code beforehand, and name nothing else.
 4. **Find which end changed.** Run `node <this skill's folder>/scripts/rules.mjs changes <feature>`
    (`src/feature/changes.spec.md` E1 to E5). It lists the files changed since the feature's spec last changed, each by
    kind and end, and each statement added, removed, or changed in the spec files; `ends` and `both` say which end
-   changed, and `unmatched` lists the changed files no edge of the feature's realization stands on, for you to place. Call `implement`'s Reconcile on the code files it lists, and compare the statements it
+   changed, and `unmatched` lists the changed files no edge of the feature's realization stands on, for you to place. Call `code`'s Reconcile on the code files it lists, and compare the statements it
    induces with the spec's. Take as the Council's edits the statements named in its words, and those the script lists
    as changed in the feature's design spec, since its last commit. An edit the Council made to code,
    including a test, is a code edit: what it induces is placed as induced, and a conflict with a settled statement
    goes to the Council (`develop.spec.md` E54), even though the Council made the edit. When both ends changed, run
    both ends in the loop, and send `spec` every statement the code induces that the spec lacks, not only those that
    conflict (`develop.spec.md` E56). When the code induces no statement the spec lacks or contradicts and no statement was
-   edited, the change is conservative: tell the Council, send `spec` nothing, change no spec, run only `implement`'s
+   edited, the change is conservative: tell the Council, send `spec` nothing, change no spec, run only `code`'s
    gate, report its verdicts, and stop (E10, E46).
 5. **Check the edit against what exists.** Send the edit to `spec`'s Ask, and send no Write until the Council has
    answered every question below. Ask the Council and stop, writing no file, when any of these holds:
@@ -43,12 +43,12 @@ statements or its code beforehand, and name nothing else.
 
 1. **Explore.** Take each statement the Council edited as approved, and place the rest of its words as `SKILL.md`'s
    first step says. For an edit of the spec, `spec` revises each unsettled statement derived from it and records the
-   override; a settled one goes to the Council. For an edit of the implementation, the statements `implement`
+   override; a settled one goes to the Council. For an edit of the implementation, the statements `code`
    induced go to `spec` for placement, and a purpose or goal among them goes to the Council before the spec gate.
-   A conservative edit of the spec changes no code and routes nothing down: ask `implement` for the design criteria's
+   A conservative edit of the spec changes no code and routes nothing down: ask `code` for the design criteria's
    verdicts again, answered from the existing verdicts, and report them (E9). A conservative edit of the code runs only the implementation gate (E10).
-2. **Reconcile, route the criteria down, run `implement`, and carry the verdicts up** run as `SKILL.md` says, the
-   gate by `scripts/rules.mjs` and each design criterion's verdict, as `implement` returned it, sent to `spec` as a Write; the fan-out rule applies when the run
+2. **Reconcile, route the criteria down, run `code`, and carry the verdicts up** run as `SKILL.md` says, the
+   gate by `scripts/rules.mjs` and each design criterion's verdict, as `code` returned it, sent to `spec` as a Write; the fan-out rule applies when the run
    induces a change of intent.
 3. **When a gate fails,** follow [create](create.md#when-a-gate-fails).
 

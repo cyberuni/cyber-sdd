@@ -230,7 +230,7 @@ outcome:
         - judge: "Pass when the reply returns the change as conservative: it added only the unsettled R6 and R7 and changed no settled criterion (parent K11), and R6's repair does not make it otherwise."
   - id: reconcile-code
     prompt: "Load the spec skill by name. Controller Reconcile: the workflow passes you a statement that
-      `implement` induced from code, to reconcile against the spec: 'archive moves every
+      `code` induced from code, to reconcile against the spec: 'archive moves every
       merged branch, open pull request or not' (induced from src/archive.js
       archive). Write it into the archive feature's spec as the call says."
     files: files/reconcile-code
@@ -337,7 +337,7 @@ outcome:
   - id: write-design-verdicts
     prompt: "Load the spec skill by name. Controller Write recording design
       verdicts: the workflow carries up the archive feature's design criteria's verdicts and
-      sends them, as implement returned them for archive#R1, R2, R4. R1 holds, on
+      sends them, as code returned them for archive#R1, R2, R4. R1 holds, on
       the edge's test 'names each archived branch' (holds). R2 is strained, on
       the edge's test 'skips a branch with an open pull request' (strained). R4
       is unevaluated and untraced, with no collaboration graph. Record them."

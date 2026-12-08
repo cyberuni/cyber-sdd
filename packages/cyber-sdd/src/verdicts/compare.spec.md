@@ -20,7 +20,7 @@ nothing and runs no check.
 
 ### UC1 — Compare a record with the record before (A1)
 
-- **Trigger:** `implement` has run the feature's criteria after a change that must leave their verdicts as they were,
+- **Trigger:** `code` has run the feature's criteria after a change that must leave their verdicts as they were,
   such as a deprecation.
 - **Entry node:** `P` in the compare flowchart.
 - **Entry points:** `rules.mjs compare <record before> <record after>`, or `rules.mjs compare <record> --before <rev>`

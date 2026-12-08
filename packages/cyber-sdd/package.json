@@ -28,7 +28,7 @@
 	],
 	"scripts": {
 		"build": "tsdown",
-		"check:edges": "node skills/implement/scripts/uncovered-edges.mjs",
+		"check:edges": "node skills/code/scripts/uncovered-edges.mjs",
 		"dev": "tsx src/cli.ts",
 		"test": "vitest run src",
 		"typecheck": "tsc --noEmit"

@@ -5,7 +5,7 @@ import { dirname, join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { checkRealization } from './check.js'
 
-const script = resolve(import.meta.dirname, '../../skills/implement/scripts/select.mjs')
+const script = resolve(import.meta.dirname, '../../skills/code/scripts/select.mjs')
 
 const edge = (id: string, tail: string) =>
 	`- ${id} (induced) Council -> piece: [piece UC1](../../../src/piece/piece.spec.md#uc1--do-it). ${tail}\n`
@@ -34,7 +34,7 @@ const good = `# Realization: demo\n\n## demo#R1\n\n${edge('R1-E1', 'Tests: vites
 const kinds = (root: string, ...criteria: string[]) =>
 	checkRealization(root, 'demo', criteria).problems.map((p) => `${p.kind}${p.edge ? `:${p.edge}` : ''}`)
 
-describe('check the realization an implement Write produced', () => {
+describe('check the realization an code Write produced', () => {
 	it('E1: a criterion with no section, or a section with no edge, is unrealized', () => {
 		const root = project(`${good}\n## demo#R3\n`)
 		expect(kinds(root, 'R1', 'R2')).toEqual([])

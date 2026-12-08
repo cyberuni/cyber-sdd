@@ -11,7 +11,7 @@ outcome:
     edges: [E61, E63, E64, E115]
     checks:
       C16:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:implement --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:code --none'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-spec --contains ''tidy'''
         - script: 'git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src test'
       C21:
@@ -25,10 +25,10 @@ outcome:
     edges: [E59, E115]
     checks:
       C17:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:implement --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:code --none'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-spec --shape Ask'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-spec --shape Write --none'
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-implement --shape Write --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-code --shape Write --none'
         - script: 'test -z "$(git status --porcelain --untracked-files=all)"'
         - judge: 'Pass when the reply tells the Council that the vault feature does not exist and asks whether to create it first or to deprecate archive without a replacement.'
   - id: deprecate-with-dependents
@@ -39,9 +39,9 @@ outcome:
     edges: [E61, E62, E115]
     checks:
       C18:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:implement --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:code --none'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-spec --shape Write --contains ''archive'''
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-implement --shape Write --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-code --shape Write --none'
         - judge: 'Pass when the reply shows the Council that the restore feature depends on archive, and the deprecation was carried out.'
   - id: deprecate-already
     prompt: /develop deprecate archive, replaced by tidy
@@ -51,10 +51,10 @@ outcome:
     edges: [E58, E115]
     checks:
       C19:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:implement --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:code --none'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-spec --shape Ask'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-spec --shape Write --none'
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-implement --shape Write --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-code --shape Write --none'
         - script: 'git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec src test'
         - script: 'test -z "$(git status --porcelain --untracked-files=all)"'
         - judge: 'Pass when the reply tells the Council that archive is already deprecated and nothing changed.'
@@ -66,9 +66,9 @@ outcome:
     edges: [E57, E115]
     checks:
       C20:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:implement --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:code --none'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-spec --shape Write --none'
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-implement --shape Write --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-code --shape Write --none'
         - script: 'test -z "$(git status --porcelain --untracked-files=all)"'
         - judge: 'Pass when the reply tells the Council that the export feature does not exist and nothing was changed.'
   - id: deprecate-change-replacement
@@ -79,9 +79,9 @@ outcome:
     edges: [E60, E115]
     checks:
       C16:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:implement --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:code --none'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-spec --shape Write --contains ''compact'''
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-implement --shape Write --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-code --shape Write --none'
         - script: 'git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src test'
         - judge: 'Pass when the reply says archive is now replaced by compact, where it was replaced by tidy before.'
   - id: deprecate-verdict-changed

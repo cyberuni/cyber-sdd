@@ -732,7 +732,7 @@
 			"description": "sha256:a639e17c94b245294d3dfecb4f1cd982933f6f1dcc07f0f1114031f16bda65b0",
 			"description of config-sdd": "sha256:45ed82dca13b8107d49b7426cf6ed7290d8c0e63f78372c5afe5894ffb32518c",
 			"description of hone": "sha256:deb3302f028a7bf405ab0fbd12d512cd0c1c95a8464fcf29d33367a3d6c4cc1e",
-			"description of implement": "sha256:0aba09318ebf722acbf8015a265fe8129b266db21457e0ebfb1abcc9d273609e",
+			"description of code": "sha256:0aba09318ebf722acbf8015a265fe8129b266db21457e0ebfb1abcc9d273609e",
 			"description of init-sdd": "sha256:deb3302f028a7bf405ab0fbd12d512cd0c1c95a8464fcf29d33367a3d6c4cc1e",
 			"description of spec": "sha256:b8aee1e3751509e555306c7de34e1746dd5e2a93f8c3b75584966a995edaf78a",
 			"description of steer": "sha256:deb3302f028a7bf405ab0fbd12d512cd0c1c95a8464fcf29d33367a3d6c4cc1e",

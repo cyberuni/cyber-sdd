@@ -116,7 +116,7 @@ export function markKnownIssue(options: { feature: string; statement: string; id
 /** The stub controllers a develop eval case can point `sdd2.controllers` at: name, and the controller it stands for. */
 const stubs = [
 	{ name: 'stub-spec', controller: 'spec', role: 'spec controller' },
-	{ name: 'stub-implement', controller: 'implement', role: 'implementation controller' },
+	{ name: 'stub-code', controller: 'code', role: 'implementation controller' },
 ]
 
 const stubSkill = (stub: (typeof stubs)[number]): string => `---

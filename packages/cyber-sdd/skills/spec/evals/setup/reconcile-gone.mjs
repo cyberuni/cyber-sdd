@@ -25,7 +25,7 @@ function git(...args) {
 	], { encoding: "utf8" }).trim();
 }
 //#endregion
-//#region src/skill-scripts/implement-evals/record.ts
+//#region src/skill-scripts/code-evals/record.ts
 /** Stages everything and commits it. */
 function commitAll(message) {
 	git("add", "-A");

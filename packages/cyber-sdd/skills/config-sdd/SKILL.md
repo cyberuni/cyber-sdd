@@ -20,7 +20,7 @@ applies to every skill that reads it, not to one skill.
 | `sdd2.architect` | what each rung a change touches is checked against for the architecture | the workflow skills, writing and gates |
 | `sdd2.delegation` | which steps run on a subagent, and on which model | the workflow skills |
 | `sdd2.explore-method` | when and how explore builds while it writes the spec | the workflow skills, explore |
-| `sdd2.skill-method` | how an agent skill in the implementation is built or changed | `implement`: write |
+| `sdd2.skill-method` | how an agent skill in the implementation is built or changed | `code`: write |
 | `sdd2.controllers` | the skill that is the spec controller and the one that is the implementation controller, by name | the workflow (`develop`) |
 | `research.method` | how a spec's idea, feasibility, and prior art are researched | `spec`: write |
 
@@ -34,7 +34,7 @@ Each value setting is a key of a JSON object in a config file. The first file th
 
 | Key | What it changes | Default | Read by |
 | --- | --- | --- | --- |
-| `flakyReruns` | how many times in a row a `flaky` criterion's check runs on its own, each passing, before it leaves `flaky`; a whole number of at least 1 | 5 | `implement`: gate |
+| `flakyReruns` | how many times in a row a `flaky` criterion's check runs on its own, each passing, before it leaves `flaky`; a whole number of at least 1 | 5 | `code`: gate |
 
 ## Steps
 

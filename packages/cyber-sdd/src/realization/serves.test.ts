@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest'
 import { parseRealization } from './parse.js'
 import { describeServes, serves } from './serves.js'
 
-const script = resolve(import.meta.dirname, '../../skills/implement/scripts/select.mjs')
+const script = resolve(import.meta.dirname, '../../skills/code/scripts/select.mjs')
 
 const text = `# Realization: demo
 

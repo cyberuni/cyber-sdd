@@ -2,14 +2,14 @@
 implements:
   - ../../.agents/spec/README.md
   - ../../skills/develop/develop.spec.md
-  - ../../skills/implement/implement.spec.md
+  - ../../skills/code/code.spec.md
 tests:
   - leftovers.test.ts
 ---
 
 # Leftovers: what still refers to a deleted feature
 
-The functional spec of the rule `develop` and `implement` run as `scripts/rules.mjs leftovers` (parent R184, R189, R194;
+The functional spec of the rule `develop` and `code` run as `scripts/rules.mjs leftovers` (parent R184, R189, R194;
 develop.spec.md E17, E74, E75; the develop design spec's R36). After a feature's spec, implementation, and tests are
 removed, no other spec, code, test, realization, or verdict record may refer to them, and the workflow sends each
 remaining reference to the controller whose set holds it, until none remains (`develop.spec.md` E74). Finding the
@@ -19,7 +19,7 @@ bare name is a real reference, stay with the controller that holds it.
 
 - A1 (induced, from `leftovers.ts`) `develop`, which searches the specs, code, tests, and documents after the removal; it never opens a realization
   (E17), so it asks for those kinds only.
-- A2 (induced, from `leftovers.ts`) `implement`, which searches the realizations and verdict records after the removal.
+- A2 (induced, from `leftovers.ts`) `code`, which searches the realizations and verdict records after the removal.
 
 ## Use cases
 

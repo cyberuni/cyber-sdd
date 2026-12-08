@@ -1,6 +1,6 @@
 // What changed in a feature since a revision (changes.spec.md): its files by kind and end, and the statements of each
 // changed spec. It reads git and files and edits nothing; what the changes mean for the spec stays with `spec` and
-// `implement`.
+// `code`.
 import { existsSync, readFileSync } from 'node:fs'
 import { posix } from 'node:path'
 import { kindOf } from '../delete/leftovers.js'

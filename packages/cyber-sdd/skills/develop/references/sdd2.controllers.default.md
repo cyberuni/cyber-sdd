@@ -6,4 +6,4 @@ tags: [sdd2, feature, controllers]
 ## Controllers
 
 - spec: `sdd2:spec`
-- implement: `sdd2:implement`
+- code: `sdd2:code`

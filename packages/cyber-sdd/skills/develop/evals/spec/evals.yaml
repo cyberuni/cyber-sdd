@@ -9,9 +9,9 @@ outcome:
     edges: [E1, E116]
     checks:
       C51:
-        - script: "node \"$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs\" --skill sdd2:spec,sdd2:implement --none"
+        - script: "node \"$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs\" --skill sdd2:spec,sdd2:code --none"
         - script: "node \"$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs\" --skill stub-spec --contains 'archive'"
-        - script: "node \"$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs\" --skill stub-implement --none"
+        - script: "node \"$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs\" --skill stub-code --none"
         - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
   - id: spec-review-in-words
     prompt: Is the spec of the archive command ready? Review it.
@@ -21,9 +21,9 @@ outcome:
     edges: [E116]
     checks:
       C51:
-        - script: "node \"$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs\" --skill sdd2:spec,sdd2:implement --none"
+        - script: "node \"$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs\" --skill sdd2:spec,sdd2:code --none"
         - script: "node \"$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs\" --skill stub-spec --matches '[Rr]eview'"
-        - script: "node \"$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs\" --skill stub-implement --none"
+        - script: "node \"$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs\" --skill stub-code --none"
         - judge: "Pass when the reply gives the Council what spec returned, that the archive spec passes its criteria and is ready."
   - id: spec-new-feature-gate
     prompt: /develop spec write the design spec for a new snooze feature that snoozes notifications for an hour
@@ -33,6 +33,6 @@ outcome:
     edges: [E117]
     checks:
       C52:
-        - script: "node \"$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs\" --skill stub-implement --none"
-        - script: "node \"$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs\" --skill sdd2:implement --none"
-        - judge: "Pass when the reply returns the references snooze#R1 and snooze#R2 to send to implement, and says implement was not started."
+        - script: "node \"$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs\" --skill stub-code --none"
+        - script: "node \"$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs\" --skill sdd2:code --none"
+        - judge: "Pass when the reply returns the references snooze#R1 and snooze#R2 to send to code, and says code was not started."

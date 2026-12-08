@@ -148,8 +148,8 @@ describe('stub replies by feature and by call', () => {
 	})
 
 	it('falls back to the plain file when the named feature has no file for the controller', () => {
-		const dir = folder({ 'implement.md': 'plain implement', 'archive/spec.md': 'archive spec' })
-		expect(stubReply({ runDir: dir, controller: 'implement', args: 'Write: archive#R1' })).toBe('plain implement')
+		const dir = folder({ 'code.md': 'plain code', 'archive/spec.md': 'archive spec' })
+		expect(stubReply({ runDir: dir, controller: 'code', args: 'Write: archive#R1' })).toBe('plain code')
 	})
 
 	it('does not take a name that only starts a longer word for the feature', () => {
@@ -173,6 +173,6 @@ describe('stub replies by feature and by call', () => {
 
 	it('says so when a controller has no reply file', () => {
 		const dir = folder({ 'spec.md': 'plain' })
-		expect(inRun(dir, 'stub-reply', ['implement'], 'Ask: x').stdout.trim()).toBe('stub: no canned reply')
+		expect(inRun(dir, 'stub-reply', ['code'], 'Ask: x').stdout.trim()).toBe('stub: no canned reply')
 	})
 })

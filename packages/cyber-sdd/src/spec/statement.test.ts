@@ -29,7 +29,7 @@ describe('statement lines (R199)', () => {
 			text: 'the text of it.',
 		})
 		expect(ok('  - UC1.1 (assumed) an extension')).toMatchObject({ id: 'UC1.1', state: 'assumed', sources: [] })
-		expect(ok('- R102-E7 (induced, from a.ts) implement -> script')).toMatchObject({ id: 'R102-E7' })
+		expect(ok('- R102-E7 (induced, from a.ts) code -> script')).toMatchObject({ id: 'R102-E7' })
 	})
 	it('E2: a word that is not a state is refused', () => {
 		expect(reason('- R1 (maybe) text')).toBe('unknown-state')

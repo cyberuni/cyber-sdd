@@ -1,5 +1,5 @@
 // Selects, from the realizations, the tests a design criterion involves (parent spec R192), and answers the reverse:
-// which design criteria a change touches (implement.spec.md E66, E77). Pure over parsed realizations; the CLI reads
+// which design criteria a change touches (code.spec.md E66, E77). Pure over parsed realizations; the CLI reads
 // the files.
 import { posix } from 'node:path'
 import type { Collaboration, Edge, EdgeTests } from './parse.js'

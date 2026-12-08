@@ -3,7 +3,7 @@ implements:
   - ../.agents/spec/README.md
   - ../.agents/spec/develop/README.md
   - ../.agents/spec/spec/README.md
-  - ../.agents/spec/implement/README.md
+  - ../.agents/spec/code/README.md
   - ../.agents/spec/steer/README.md
   - ../.agents/spec/hone/README.md
   - ../.agents/spec/init/README.md
@@ -28,12 +28,16 @@ capability it serves. (directed)
 - R4 (directed, the Council 2026-12-08, parent R217; Q178 O213): the workflow skill, once `feature`, is named `develop`, since
   it names the act and not the thing worked on, and its design spec folder is `develop/`, so R1 still holds. Its verbs
   are unchanged.
+- R5 (directed, the Council 2026-12-08, parent R219; Q181 O219, Q182 O223): a controller skill is named with a noun for
+  the set it holds, and a workflow skill with a verb for its act. The controllers are `spec` and `code`, so the skill
+  once named `implement` is `code`, its folder is `code/`, and its design spec folder is `code/`, so R1 still holds. The
+  workflow verb that routes to it is `code`, as in `/develop code`.
 
 | Design spec folder | Skill | State |
 | --- | --- | --- |
 | `develop/` | `develop` | built: create |
 | `spec/` | `spec` | built |
-| `implement/` | `implement` | built |
+| `code/` | `code` | built |
 | `steer/` | `steer` | placeholder |
 | `hone/` | `hone` | placeholder |
 | `init/` | `init-sdd` | placeholder |

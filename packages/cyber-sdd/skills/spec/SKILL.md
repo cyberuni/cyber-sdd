@@ -204,9 +204,9 @@ what is wrong and what would fix it.
 ## Controller
 
 When the workflow (`develop`) calls it to place the Council's words, reconcile statements, or record
-the verdicts `implement` returned, `spec` is the controller of the spec set: the only writer of the design spec's statements (the functional spec's are `implement`'s). Load
+the verdicts `code` returned, `spec` is the controller of the spec set: the only writer of the design spec's statements (the functional spec's are `code`'s). Load
 [`references/controller.md`](references/controller.md) and follow it. It holds the five states and who may change each,
-the three calls Ask, Write, and Reconcile (with Ask on a new feature's intent, an edit, or a feature to deprecate or delete, and Write after a missed need, a failed verdict, a deprecation, a deletion, the Council's known-issue mark, the design verdicts `implement` returned, or the Oracle's thin finding), the verdict record those Writes fill, and the fresh-subagent review under Reconcile. The modes above work as before.
+the three calls Ask, Write, and Reconcile (with Ask on a new feature's intent, an edit, or a feature to deprecate or delete, and Write after a missed need, a failed verdict, a deprecation, a deletion, the Council's known-issue mark, the design verdicts `code` returned, or the Oracle's thin finding), the verdict record those Writes fill, and the fresh-subagent review under Reconcile. The modes above work as before.
 
 ## Derive tests
 
@@ -330,7 +330,7 @@ criteria reference are written `spec C1` to `spec C10`.
   against the Architect's instructions; what the change got wrong was fixed within the change by `spec`, and a wider
   improvement was proposed apart from the change and not made.
 - **C24.** A Reconcile's return referenced each criterion the reconcile added or changed and no criterion it left
-  unchanged, and `spec` sent nothing to `implement` itself.
+  unchanged, and `spec` sent nothing to `code` itself.
 - **C25.** A Reconcile's return said whether the change is conservative: conservative when every settled criterion kept
   its ID and the same statement, whatever unsettled criteria were added or reworded (parent K11), with no test rerun
   and no verdict row written; and when it could not tell whether an edited settled criterion is the same statement,

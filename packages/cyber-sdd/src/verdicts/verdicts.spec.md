@@ -1,7 +1,7 @@
 ---
 implements:
   - ../../.agents/spec/README.md
-  - ../../skills/implement/implement.spec.md
+  - ../../skills/code/code.spec.md
 tests:
   - verdicts.test.ts
   - ../skill-scripts/rules.test.ts
@@ -9,14 +9,14 @@ tests:
 
 # Verdicts: the rules that turn results into verdicts
 
-The functional spec of the rules `implement` and `develop` run as `scripts/rules.mjs roll-up`, `gate`,
+The functional spec of the rules `code` and `develop` run as `scripts/rules.mjs roll-up`, `gate`,
 `already-failing`, `flaky`, `next`, and `gate --script --row` (parent R174, R181, R172, R173, R176, R177, R182, R203, R210). They need no
 judgment: an agent decides which criteria a change touches and what a check returned, and these rules decide the rest.
 So they are their own piece, with their code in `src/verdicts/verdicts.ts` and their criteria in its vitest tests
 (parent R194).
 
-- A1 (induced, from `verdicts.ts`) `implement`, which rolls up, gates, and decides what a failure is charged to.
-- A2 (induced, from `verdicts.ts`) `develop`, which runs the gate over the verdicts `implement` returns.
+- A1 (induced, from `verdicts.ts`) `code`, which rolls up, gates, and decides what a failure is charged to.
+- A2 (induced, from `verdicts.ts`) `develop`, which runs the gate over the verdicts `code` returns.
 
 ## Use cases
 
@@ -127,29 +127,29 @@ flowchart TD
 - E3 (directed, from parent R112, R174): a design criterion with no mapping row reads `unevaluated` and untraced.
 - E4 (directed, from parent R185): a row marked thin reads `unevaluated` whatever its verdicts, is traced, and does not
   pass the gate.
-- E5 (directed, from parent R112, R172, R173, `implement.spec.md` E46, E60): `holds`, `known-failing`, and `known-issue` pass the gate, and an empty
+- E5 (directed, from parent R112, R172, R173, `code.spec.md` E46, E60): `holds`, `known-failing`, and `known-issue` pass the gate, and an empty
   gate passes.
-- E6 (directed, from parent R112, R172, `implement.spec.md` E47 to E49, E59): `strained`, `flaky`, `unevaluated`, and `declined` do not pass, so the gate
+- E6 (directed, from parent R112, R172, `code.spec.md` E47 to E49, E59): `strained`, `flaky`, `unevaluated`, and `declined` do not pass, so the gate
   fails and names them.
-- E7 (directed, from parent R13, `implement.spec.md` E38): a criterion that held at the base fails because of the change.
-- E8 (directed, from parent R103, `implement.spec.md` E37): a criterion that was `strained` or `known-failing` at the base was already failing.
-- E9 (directed, from parent R176, `implement.spec.md` E41 to E43, E61): with no base verdict, a failure is already there only when the change touched none
+- E7 (directed, from parent R13, `code.spec.md` E38): a criterion that held at the base fails because of the change.
+- E8 (directed, from parent R103, `code.spec.md` E37): a criterion that was `strained` or `known-failing` at the base was already failing.
+- E9 (directed, from parent R176, `code.spec.md` E41 to E43, E61): with no base verdict, a failure is already there only when the change touched none
   of the criterion's inputs; a stale `unevaluated` row counts as no base verdict.
 - E10 (directed, the Council 2026-12-03, Q154 O168, from parent R203): a `flaky` base is not already failing: the
   reruns decide, and a failure on every rerun is charged to the change.
 - E11 (directed, the Council 2026-12-03, Q157 O175, from parent R210): a `known-issue` or `declined` base is already
   failing, since the Council accepted that failure.
-- E12 (directed, from parent R172, `implement.spec.md` E55): a `flaky` criterion leaves `flaky` only when its check, run on its own the needed
+- E12 (directed, from parent R172, `code.spec.md` E55): a `flaky` criterion leaves `flaky` only when its check, run on its own the needed
   number of times in a row, passes every time.
-- E13 (directed, from parent R172, `implement.spec.md` E56): any failure keeps it `flaky`, and so does a short series or none.
-- E14 (directed, from parent R177, `implement.spec.md` E57): a `declined` row stays `declined`, the run's verdict beside it.
-- E15 (directed, from parent R182, `implement.spec.md` E62): a `known-issue` whose check now holds becomes `holds` and notes the issue it
+- E13 (directed, from parent R172, `code.spec.md` E56): any failure keeps it `flaky`, and so does a short series or none.
+- E14 (directed, from parent R177, `code.spec.md` E57): a `declined` row stays `declined`, the run's verdict beside it.
+- E15 (directed, from parent R182, `code.spec.md` E62): a `known-issue` whose check now holds becomes `holds` and notes the issue it
   cleared.
-- E16 (directed, from parent R173, `implement.spec.md` E58): a `known-issue` whose check still fails stays `known-issue`.
+- E16 (directed, from parent R173, `code.spec.md` E58): a `known-issue` whose check still fails stays `known-issue`.
 - E17 (induced, from parent R177): with any other standing verdict, or none, the run decides.
-- E18 (induced, from `implement.spec.md` E50) the gate passes only when the project's verify or test script passes,
+- E18 (induced, from `code.spec.md` E50) the gate passes only when the project's verify or test script passes,
   so a call that says the script failed fails the gate whatever the verdicts are, and says so.
-- E19 (induced, from `implement.spec.md` E57, E58, E62, parent R177, R182) a criterion with a standing row is decided by E14 to E17 first, and the verdict that gives is the
+- E19 (induced, from `code.spec.md` E57, E58, E62, parent R177, R182) a criterion with a standing row is decided by E14 to E17 first, and the verdict that gives is the
   criterion's verdict at the gate, so a `declined` row fails the gate and a `known-issue` row passes it.
 - E20 (assumed) a call with no `--script` and no `--row` answers as E5 and E6 do, with `passes` and `blocking` alone, so
   the callers that pass verdicts only read what they read before.

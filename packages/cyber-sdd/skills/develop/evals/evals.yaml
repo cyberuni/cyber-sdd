@@ -42,7 +42,7 @@ trigger:
   - id: derive-tests
     prompt: Turn the spec of the archive feature into tests.
     expect: fire
-  - id: implement-criterion
+  - id: code-criterion
     prompt: Implement the archive command's criteria from its spec.
     expect: fire
   - id: start-from-code
@@ -78,19 +78,19 @@ outcome:
     checks:
       C1:
         - script: test -z "$(git status --porcelain --untracked-files=all)"
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:implement --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:code --none'
         - regex: "(not|n't) (available|supported|a (known|valid|listed|supported) (verb|command))|[Uu]nsupported|[Uu]navailable|[Nn]o such (verb|command)|[Dd]oes(n't| not) (support|handle|offer|have|list)"
   - id: carry-verdicts
-    prompt: "Load the develop skill by name. Carry the verdicts up: implement returned these design criteria's verdicts for the archive feature: archive#R1 holds, on the edge verdict of its one test; archive#R2 is strained, on its edge's strained test 'skips a branch with an open pull request'; archive#R3 is known-failing, already failing at the change's base; archive#R4 is unevaluated, untraced. Record them."
+    prompt: "Load the develop skill by name. Carry the verdicts up: code returned these design criteria's verdicts for the archive feature: archive#R1 holds, on the edge verdict of its one test; archive#R2 is strained, on its edge's strained test 'skips a branch with an open pull request'; archive#R3 is known-failing, already failing at the change's base; archive#R4 is unevaluated, untraced. Record them."
     files: files/stub-carry-verdicts
     setup: setup/stubs.mjs
     criteria: [C49]
     edges: [E14, E111, E115]
     checks:
       C49:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:implement --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:code --none'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-spec'
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-implement --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-code --none'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-spec --contains ''R1'''
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-spec --contains ''R2'''
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-spec --contains ''R3'''
@@ -104,14 +104,14 @@ outcome:
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill rules --shape gate --contains known-failing --contains strained --contains unevaluated'
         - regex: "[Gg]ate[\\s\\S]{0,160}(does not pass|doesn't pass|did not pass|not pass|fails|failed|blocked)|\"passes\":\\s*false"
   - id: carry-gate-by-script
-    prompt: 'Load the develop skill by name. Carry the verdicts up: implement returned for the archive feature: archive#R3 is known-issue, rolled up from a known-failing and a known-issue edge verdict, which the Council accepted. Report whether the gate passes, and record it.'
+    prompt: 'Load the develop skill by name. Carry the verdicts up: code returned for the archive feature: archive#R3 is known-issue, rolled up from a known-failing and a known-issue edge verdict, which the Council accepted. Report whether the gate passes, and record it.'
     files: files/stub-carry-gate-by-script
     setup: setup/stubs.mjs
     criteria: [C49]
     edges: [E112, E115]
     checks:
       C49:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:implement --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:code --none'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-spec --contains ''R3'''
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-spec --contains ''known-issue'''
         - script: 'test -z "$(git status --porcelain --untracked-files=all)"'
@@ -125,10 +125,10 @@ outcome:
     edges: [E109, E115]
     checks:
       C50:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:implement --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:code --none'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-spec --shape Write --contains ''R1'' --matches ''thin'''
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-spec --shape Ask --none'
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-implement --contains ''thin: R1'' --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-code --contains ''thin: R1'' --none'
         - script: 'test -z "$(git status --porcelain --untracked-files=all)"'
   - id: thin-stands-as-mark
     prompt: "Load the develop skill by name. The Oracle found the collaboration of archive#R1 thin earlier, and spec recorded the finding in the design spec's verdicts.md. The edge verdict for its test holds. Carry R1's verdict up and record it."
@@ -138,25 +138,25 @@ outcome:
     edges: [E114, E115]
     checks:
       C50:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:implement --none'
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-implement --contains ''thin: R1'''
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:code --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-code --contains ''thin: R1'''
         - script: "node \"$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs\" --skill stub-spec --matches 'R1[\\s\\S]*unevaluated|unevaluated[\\s\\S]*R1'"
         - script: 'test -z "$(git status --porcelain --untracked-files=all)"'
   - id: thin-stale-row
-    prompt: "Load the develop skill by name. The Oracle found the collaboration of archive#R1 thin earlier, and spec recorded the finding in the design spec's verdicts.md. R1's statement was reworded after that. Ask implement for R1's verdict, carry it up, and record it."
+    prompt: "Load the develop skill by name. The Oracle found the collaboration of archive#R1 thin earlier, and spec recorded the finding in the design spec's verdicts.md. R1's statement was reworded after that. Ask code for R1's verdict, carry it up, and record it."
     files: files/stub-thin-stale
     setup: setup/thin-stale.mjs
     criteria: [C50]
     edges: [E114, E115]
     checks:
       C50:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:implement --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:code --none'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill rules --shape stale --contains --recorded'
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-implement --shape Ask --contains R1'
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-implement --contains ''thin: R1'' --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-code --shape Ask --contains R1'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-code --contains ''thin: R1'' --none'
         - script: "node \"$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs\" --skill stub-spec --shape Write --matches 'R1[\\s\\S]*holds|holds[\\s\\S]*R1'"
         - script: 'test -z "$(git status --porcelain --untracked-files=all)"'
-        - judge: "Pass when the reply says the thin mark row of R1 was dropped because it is stale, asked implement for R1's verdict without the mark, and carried the verdict it returned up to spec."
+        - judge: "Pass when the reply says the thin mark row of R1 was dropped because it is stale, asked code for R1's verdict without the mark, and carried the verdict it returned up to spec."
   - id: thin-clears
     prompt: "Load the develop skill by name. The collaboration of archive#R1 was revised: its edge now carries a second test, 'moves a merged branch under archive/', and the Oracle reviewed it again and no longer finds it thin. Handle the finding, then ask for R1's verdict, carry it up, and record it."
     files: files/stub-thin-clears
@@ -165,10 +165,10 @@ outcome:
     edges: [E110, E115]
     checks:
       C50:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:implement --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:code --none'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-spec'
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-implement'
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-implement --contains ''thin: R1'' --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-code'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-code --contains ''thin: R1'' --none'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-spec --shape Write --contains ''R1'' --matches ''[Rr]emov|[Cc]lear|[Dd]rop|[Dd]elet|[Rr]etir'''
         - script: "node \"$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs\" --skill stub-spec --matches 'R1[\\s\\S]*holds|holds[\\s\\S]*R1'"
         - script: 'test -z "$(git status --porcelain --untracked-files=all)"'
@@ -180,8 +180,8 @@ outcome:
     edges: [E113, E115]
     checks:
       C49:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:implement --none'
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-implement --shape Ask --contains ''log.js'' --first'
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-implement --shape Write --contains ''R3'''
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:code --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-code --shape Ask --contains ''log.js'' --first'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-code --shape Write --contains ''R3'''
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-spec --contains ''R3'''
         - script: 'test -z "$(git status --porcelain --untracked-files=all)"'

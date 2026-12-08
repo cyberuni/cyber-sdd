@@ -1,4 +1,4 @@
-// Checks the realization an `implement` Write produced (check.spec.md): the file reads in the strict form, each named
+// Checks the realization an `code` Write produced (check.spec.md): the file reads in the strict form, each named
 // design criterion has a collaboration graph, and each piece spec and test an edge names exists. It reads the files and
 // edits nothing; whether the edges are the right ones stays with the Architect.
 import { existsSync, readdirSync, readFileSync } from 'node:fs'

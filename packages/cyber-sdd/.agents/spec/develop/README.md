@@ -335,7 +335,7 @@ parent, [SDD](../README.md).
 ## References
 
 - [spec](../spec/README.md): the skill this workflow uses for the statements, and an entry point of its own.
-- [implement](../implement/README.md): the skill this workflow uses for the implementation, and an entry point of
+- [code](../code/README.md): the skill this workflow uses for the implementation, and an entry point of
   its own.
 - Research behind this spec: [ADR-0038](../../../../../docs/adr/0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates.md),
   [ADR-0037](../../../../../docs/adr/0037-sdd-v2-keeps-design-spec-and-functional-spec.md),

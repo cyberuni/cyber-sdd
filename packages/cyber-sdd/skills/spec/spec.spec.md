@@ -8,7 +8,7 @@ implements:
 
 When the workflow calls it, `spec` is the controller of the spec set, in cyber-truss's terms. It holds a feature's
 design spec consistent: it places statements, reconciles them, and records the design criteria's verdicts the workflow
-sends it, in the design spec's verdict record. The verdicts come from `implement`, which answers per design criterion
+sends it, in the design spec's verdict record. The verdicts come from `code`, which answers per design criterion
 over the feature's realization (directed; the Council 2026-12-03, Q137 O136, parent R192); `spec` records them as the
 call carries them and rolls up nothing. Only the workflow calls it, by name; the Council never runs it on its own
 (directed, the Council 2026-12-08, R216).
@@ -139,11 +139,11 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 
 ### UC10 — Record the design criteria's verdicts (A1)
 
-- **Trigger:** a Write carrying the verdicts `implement` returned for the touched design criteria, one per design
+- **Trigger:** a Write carrying the verdicts `code` returned for the touched design criteria, one per design
   criterion.
 - **Entry node:** `Rw` in the verdict-record flowchart.
 - **Entry points:** the `spec` skill's Write call (primary), made by `develop`, beside Ask and Reconcile.
-- **Inputs:** each design criterion's verdict, and the edge and test verdicts `implement` returned as its evidence.
+- **Inputs:** each design criterion's verdict, and the edge and test verdicts `code` returned as its evidence.
 - **Success:** each design criterion has one row in the design spec's `verdicts.md`, with the verdict as the call
   carried it, the edge and test verdicts named as evidence, the commit, the date, and the hashes of its inputs; the rows
   written are returned.
@@ -467,14 +467,14 @@ flowchart TD
 ```mermaid
 flowchart TD
   Cv([The criteria after a spec change])
-  Cv -->|E59: every settled one keeps its ID and is the same statement; an unsettled one may be added or reworded| cons[Returned as conservative, so the workflow asks `implement` for the design criteria's verdicts again, answered from the existing verdicts without rerunning the implementation]
+  Cv -->|E59: every settled one keeps its ID and is the same statement; an unsettled one may be added or reworded| cons[Returned as conservative, so the workflow asks `code` for the design criteria's verdicts again, answered from the existing verdicts without rerunning the implementation]
   Cv -->|E60: a settled one is removed or no longer the same statement| notc[Returned as not conservative]
   Cv -->|E61: it cannot be told whether a settled one is the same statement| ask[Returned as a conflict for the Council]
 ```
 
 - E59 (induced, from R95, induced from K11, R66, revised by an agent with evidence, cold review 2026-11-30, F22, F21, aligned to parent K11 as the Council revised it, Q153): a spec change is conservative when every settled criterion
   keeps its ID, so that it is the same statement (parent K11, R61). Adding or rewording an unsettled criterion does not
-  count against it. The workflow then asks `implement` for the design criteria's verdicts again, answered from the
+  count against it. The workflow then asks `code` for the design criteria's verdicts again, answered from the
   existing verdicts, without rerunning the implementation.
 - E60 (induced, from R95, aligned to parent K11, Q153): otherwise it is not conservative: a settled criterion is
   removed, or is no longer the same statement. A criterion added, removed, or reworded while unsettled does not make it so.
@@ -488,18 +488,18 @@ statement because of it (assumed; cold review 2026-12-05, from parent R61).
 
 ```mermaid
 flowchart TD
-  Rw([A Write carrying the verdicts `implement` returned for design criteria])
+  Rw([A Write carrying the verdicts `code` returned for design criteria])
   Rw -->|E77: one per touched design criterion| rec[One row per criterion written to verdicts.md, naming the edge and test verdicts it rests on, with the commit, the date, and the hashes of its inputs]
   Rw -->|E78: a verdict, whatever it is| asis[Recorded as the call carried it, with no test run, no code read, and no verdict changed or re-derived]
   Rw -->|E79: the Oracle's finding on a collaboration's coverage| mk[A coverage mark row recorded in verdicts.md when thin, or removed when no longer thin, with the commit, the date, and the hashes of its inputs]
 ```
 
-- E77 (directed, the Council 2026-12-01, Q119 O102, from parent R192, R183, replaces the record of R79, revised by the Council 2026-12-03, Q137 O136): a Write from the workflow carries each touched design criterion's verdict as `implement`
+- E77 (directed, the Council 2026-12-01, Q119 O102, from parent R192, R183, replaces the record of R79, revised by the Council 2026-12-03, Q137 O136): a Write from the workflow carries each touched design criterion's verdict as `code`
   returned it, with the edge and test verdicts that are its evidence, and `spec` writes one row per design criterion
   to the design spec folder's `verdicts.md`, naming that evidence, with the commit, the date, and the hashes of its
   inputs (parent R196), and returns the rows it wrote. `rules.mjs record design` and `record thin` write a row, with its
   columns and what they hold (the piece spec is `src/verdicts/record.spec.md`).
-- E78 (directed, the Council 2026-12-01, Q119 O102, from parent R192, R112, replaces `spec.spec.md` E62 to E66 and E70 to E72, which moved to `implement.spec.md` E68 to E76): `spec` judges nothing and runs no test: it records each
+- E78 (directed, the Council 2026-12-01, Q119 O102, from parent R192, R112, replaces `spec.spec.md` E62 to E66 and E70 to E72, which moved to `code.spec.md` E68 to E76): `spec` judges nothing and runs no test: it records each
   verdict as the call carries it, including `unevaluated` for a criterion with no collaboration graph or a collaboration marked thin,
   and never changes, questions, or re-derives it.
 - E79 (directed, the Council 2026-12-04, Q160 O178, from parent R212, R208, R196): a Write from the workflow may carry
@@ -541,8 +541,8 @@ Council 2026-12-08, R216): A2, UC11 with UC11.1 and UC11.2, E67, E68, and E76, a
 Their IDs are not reused. The authoring uses `/spec` served standalone now go through the workflow, which calls
 `spec` by name (directed, the Council 2026-12-08, Q177 O211).
 
-Edges E62 to E66 and E70 to E72, the roll-up table, are retired: the roll-up is `implement`'s (parent R192, which
-replaced R186), and those edges now live in `implement.spec.md` as E68 to E76. Their IDs are not reused here.
+Edges E62 to E66 and E70 to E72, the roll-up table, are retired: the roll-up is `code`'s (parent R192, which
+replaced R186), and those edges now live in `code.spec.md` as E68 to E76. Their IDs are not reused here.
 
 R64, R79, R80, R87, R88, R89, R95, R96, R97, R122, R123, R124, R133, R140, R141, and R148 are retired as prose: each
 now lives in the edges whose legend cites it. Their IDs are not reused. These parts of them moved to no edge:

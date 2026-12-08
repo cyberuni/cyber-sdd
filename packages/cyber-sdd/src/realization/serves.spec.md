@@ -1,28 +1,28 @@
 ---
 implements:
   - ../../.agents/spec/README.md
-  - ../../skills/implement/implement.spec.md
+  - ../../skills/code/code.spec.md
 tests:
   - serves.test.ts
 ---
 
 # Serves: the design criteria a piece or a test serves
 
-The functional spec of the script `implement` runs as `scripts/select.mjs --serves` (parent R190, R192, R194;
-implement.spec.md E77). `select` goes from a design criterion to the pieces and tests that carry it out; this is its
-reverse. When `implement` returns what it changed, it names the design criteria each changed piece and test serves; that
+The functional spec of the script `code` runs as `scripts/select.mjs --serves` (parent R190, R192, R194;
+code.spec.md E77). `select` goes from a design criterion to the pieces and tests that carry it out; this is its
+reverse. When `code` returns what it changed, it names the design criteria each changed piece and test serves; that
 is read off the realization's edges, so it needs no judgment, and is its own piece, with its code in
 `src/realization/serves.ts` and its criteria in its vitest tests (parent R194). It reads the realizations and edits
 nothing. A change that began in a file, not a named piece or test, is `select.mjs --touches` (`select.spec.md` UC2).
 
-- A1 (induced, from `serves.ts`) `implement`, which names the criteria each piece or test it changed serves.
+- A1 (induced, from `serves.ts`) `code`, which names the criteria each piece or test it changed serves.
 - A2 (induced, from `serves.ts`) The Council, which runs it by hand to see what a piece or a test is for.
 
 ## Use cases
 
 ### UC1 — Name the design criteria a piece or a test serves (A1, A2)
 
-- **Trigger:** `implement` returns what its Write changed, or the Council asks what a piece or a test is for.
+- **Trigger:** `code` returns what its Write changed, or the Council asks what a piece or a test is for.
 - **Entry node:** `Q` in the serves flowchart.
 - **Entry points:** `select.mjs --serves <piece or test>... [--root <dir>] [--verbose]` (primary).
 - **Inputs:** pieces and tests, and every realization under the root.
@@ -47,7 +47,7 @@ flowchart TD
   Q -->|E6: no name| use[A usage error]
 ```
 
-- E1 (induced, from select.spec.md E10, implement.spec.md E77): a piece serves the design criteria whose edges call it,
+- E1 (induced, from select.spec.md E10, code.spec.md E77): a piece serves the design criteria whose edges call it,
   as `select.mjs --touches --piece` finds them.
 - E2 (assumed): a piece named by its spec file serves the design criteria whose edges cite that file; no spec
   statement names a piece by its file, and the edge's cite is how the realization joins an edge to a piece's spec.

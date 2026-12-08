@@ -9,7 +9,7 @@ A project stays true to the Council's intent. (assumed)
 | [develop](develop/README.md) | `/develop` | the overall workflow: the Council's change to a feature |
 | [session](session/README.md) | `/develop save`, `/develop resume` | the Council's work on a feature survives a stop and continues later |
 | [spec](spec/README.md) | `spec` | the statements, called by name by develop only |
-| [implement](implement/README.md) | `implement` | the implementation, called by name by develop only |
+| [code](code/README.md) | `code` | the implementation, called by name by develop only |
 | [steer](steer/README.md) | `/steer` | the Oracle's: which features the product has |
 | [hone](hone/README.md) | `/hone` | the Architect's: the architecture |
 | [init](init/README.md) | `/init-sdd` | sets a repository up for SDD, at a different time from the loops |
@@ -69,7 +69,7 @@ Moved from [develop](develop/README.md) unchanged, with their states and IDs, be
   definition of "conservative" for every skill; a verdict plays no part in it.
 - K13 (assumed, added by an agent, cold review 2026-11-30, F29, revised by the Council, P30, 2026-11-30, and Q137 O136, 2026-12-03) Rung: a level of the work. The rungs are the design spec, the functional spec, and the code. Each
   rung above the code has one gate (K9, R112). Roll-up: deriving a design criterion's verdict over its realization
-  (R190), from the edge and test verdicts beneath it, which `implement` does when the workflow asks it (R192); `spec`
+  (R190), from the edge and test verdicts beneath it, which `code` does when the workflow asks it (R192); `spec`
   records the verdict.
 
 ## Goals
@@ -159,20 +159,20 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   functional spec is decided by the test runner's verdicts over the code. A touched design criterion passes the gate of
   the design spec when its roll-up over its realization (R190, R192) holds, known-failing counting as it does for any
   verdict. Nothing else decides a design criterion's verdict (directed, O72): there is no separate
-  per-design-criterion acceptance check. A design outcome that needs a black-box test is written by `implement` as an
+  per-design-criterion acceptance check. A design outcome that needs a black-box test is written by `code` as an
   integration test on an edge of the realization (R190). A design criterion with no collaboration graph in the
   realization is unevaluated and is listed as untraced.
 - R113 (directed, P28 and P33; revised by the Council, O157 and O158, 2026-12-03; serves R112): Design criteria and
   functional criteria relate n-to-n, because code organization follows the architecture (layers, redux, a single
   component), so no functional spec owns a design criterion. The link is the feature's realization (R190), held by
-  `implement`, not a `mapping.md` kept by the workflow. The mapping view is generated from the functional specs'
+  `code`, not a `mapping.md` kept by the workflow. The mapping view is generated from the functional specs'
   citations (R191). The roll-up reads the realization, not the functional criteria's citations alone.
 - R167 (directed, the Council 2026-11-30, Q86: "The criteria IS evals for skills, and the criteria IS vitest tests for TS/JS code (or jest or bun test or storybook stories), and the criteria IS pytest tests for python code"; serves R112, R113): The functional spec is not shaped like the design spec. Its criteria are its tests: for an agent skill,
   its eval cases; for TS or JS code, its vitest, jest, or bun tests or its Storybook stories; for Python, its pytest
   tests. A functional criterion's verdict is its test's verdict, and the realization's edges reach those tests through
   the pieces' specs (R190). (Revised by the Council, O157 and O158, 2026-12-03: it said a mapping row names the tests.)
 - R168 (directed, the Council 2026-11-30, P34: "the graph is very important to reduce the chance of ambiguous tests that flip-flop"; serves R167): A functional spec holds its intent, its use cases, and a decision graph that
-  `implement`'s Architect draws from the design criteria and use cases before any test exists (R163). Its tests are
+  `code`'s Architect draws from the design criteria and use cases before any test exists (R163). Its tests are
   derived from the graph's edges, one per pair of path class and edge. A decision table or a state list takes the
   graph's place when it fits the behavior better. The design spec keeps its own graph.
 - R169 (directed, the Council 2026-11-30, O81; serves R168): Each test or eval case names the graph edge it covers.
@@ -217,7 +217,7 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
 - R182 (directed, the Council 2026-12-01, Q110; serves R173): A `known-issue` criterion whose check passes again
   becomes `holds`, and its row notes the known issue it cleared.
 - R183 (directed, the Council 2026-12-01, Q111: "generally yes, and when the Council invoke the controller skill (spec, implement) directly, no workflow is involved and the controller just write"; revised by the Council 2026-12-08, Q180 O217, R216; serves R173, R82): The Council's
-  `known-issue` mark is written by the controller that owns the verdict record: `implement` for a functional row,
+  `known-issue` mark is written by the controller that owns the verdict record: `code` for a functional row,
   `spec` for a design row. Within the workflow, the workflow takes the Council's mark and sends it to that controller.
 - R184 (directed, the Council 2026-12-01, P36: "yes, and the skill should be develop with /cyber-agentkit:skill"; revised by the Council, Q134 O133, 2026-12-03; serves R167, R70, R194): A verdict rule that needs no judgment is code, not instructions: the roll-up order (R174, R181),
   which verdicts pass a gate (K9), staleness of a row (R82, R176), whether a failure is already there at the base
@@ -239,19 +239,19 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   coverage mark along with the verdicts. Superseded in part: `mapping.md` is replaced by `realization.md` (R190), which
   the workflow never opens (R189), and the Oracle judges once that a collaboration carries out its criterion (R189).
   How a thin finding reaches the roll-up is R208.
-- R186 (retired, the Council 2026-12-03, Q137 O136; was: the roll-up is the workflow's work, run by script over the verdicts `implement` returned and the mapping, then sent to `spec` as a Write): Retired by the Council's decision
+- R186 (retired, the Council 2026-12-03, Q137 O136; was: the roll-up is the workflow's work, run by script over the verdicts `code` returned and the mapping, then sent to `spec` as a Write): Retired by the Council's decision
   Q137 O136. Replaced by R192. The ID is not reused.
 - R114 (retired, O72, 2026-11-30; was: each design criterion has an acceptance check): Retired by the Council's decision
   O72. The ID is not reused.
 - R115 (retired, O72, 2026-11-30; was: the Oracle reads a disagreement between a design criterion's acceptance check and its roll-up as a finding): Retired by the Council's decision O72. The ID is not reused.
 - R189 (directed, the Council 2026-12-03, Q140, confirmed; serves R105, R190): The roles around the realization are
-  these. `implement`'s Architect splits the implementation into pieces and writes `realization.md`. Its Builder writes
+  these. `code`'s Architect splits the implementation into pieces and writes `realization.md`. Its Builder writes
   each piece's spec, its code, its tests, and the edge citations. The Oracle, at the workflow, judges once that a
   collaboration carries out all of its design criterion, when the realization is written or changed. The workflow
   routes, and never reads `realization.md`.
 - R190 (directed, the Council 2026-12-03, O157 and O158; revises R112, R113, R118, R167; serves R112, K13): Each
   feature gets a realization, the functional spec of the feature, at `.agents/spec/<feature>/realization.md`.
-  `implement` holds it, and its Architect writes it (the motive model's Architect owns the relations between parts).
+  `code` holds it, and its Architect writes it (the motive model's Architect owns the relations between parts).
   For each design criterion (R1 is itself an edge of the design graph) it holds a collaboration graph over pieces. Each
   edge cites a piece's intent part or carries an integration test. It replaces `mapping.md`, and the black-box tests
   R112 named move into it. A feature of one piece may inline it. Evidence for the name:
@@ -263,15 +263,15 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   intent, a graph to an intent) is judged once, and the judgment is cached by the hashes of its inputs. Edge coverage
   and test verdicts are scripts.
 - R192 (directed, the Council 2026-12-03, Q137 O136, and its idea of 2026-12-02: "the impl controller only need to run a filtered list of check/test"; replaces R186; serves R112, K13, R184): The asked rung answers. For design criteria
-  the workflow forwards a reference such as `feature-a#R1, R2?` to `implement`, which reads the realization itself,
+  the workflow forwards a reference such as `feature-a#R1, R2?` to `code`, which reads the realization itself,
   selects the tests involved by script, and returns one verdict per design criterion, with the edge and test verdicts as
-  evidence; `spec` records it. Code-first, the workflow asks `implement` which design criteria a change touches, by the
+  evidence; `spec` records it. Code-first, the workflow asks `code` which design criteria a change touches, by the
   reverse index of the realizations. Controllers never talk to each other. The design gate is decided from these
   verdicts by script (R184).
 - R193 (directed, the Council 2026-12-03, Q151 O162; serves R190, R189): `spec` never writes a file named
   `realization.md`. A file is recognized as one by its name alone; no front-matter field marks it.
 - R194 (directed, the Council 2026-12-03, Q134 O133; serves R184, R190): Which rules become scripts is a split decision
-  of `implement`'s Architect. A rule that needs no judgment becomes its own piece, with its code, a functional spec, and
+  of `code`'s Architect. A rule that needs no judgment becomes its own piece, with its code, a functional spec, and
   vitest tests, and the realization cites it. `cyber-agentkit` keeps the craft of writing the script; its SHP-3
   finding (a step that applies fixed rules to data is a script, not prose) returns through Reconcile as a split change.
   [cyber-agentkit#449](https://github.com/cyber-uni/cyber-agentkit/issues/449) asks that SHP-3 require unit tests for
@@ -317,10 +317,10 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   agent-configuration pages move to their owner too.
 - R208 (directed, the Council 2026-12-03, Q155 O171; revised by the Council, Q160 O178, 2026-12-04; replaces R185's mark on a mapping row; serves R189, R191, R192):
   The Oracle's once-per-collaboration judgment (R189), cached by the hashes of its inputs (R191), is the coverage mark.
-  When it finds a collaboration thin, unable to carry out its design criterion, `implement` returns that criterion as
+  When it finds a collaboration thin, unable to carry out its design criterion, `code` returns that criterion as
   `unevaluated` whatever its test verdicts are. The mark clears when the collaboration is revised and the Oracle no
   longer finds it thin. The Oracle still writes no verdict (R116). Where the mark lives, and how it reaches
-  `implement`, is R212.
+  `code`, is R212.
 - R209 (directed, the Council 2026-12-03, Q156 O173; replaces R118; serves K2, R190): The edges of a realization are
   induced, since the Architect reads them off how the code is split. A newer induction overrides one; an edge the
   Council approves or directs is settled.
@@ -331,15 +331,15 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   name, and a connection is a relation that must hold, never a place an actor sits. Where an actor works is not part of
   its definition: the Oracle, the Architect, the Strategist, and others such as a Designer or a Doc Writer may each act
   in a workflow or in a controller. A statement names the place where it matters, as in "the Architect, in the
-  `implement` controller".
+  `code` controller".
 - R212 (directed, the Council 2026-12-04, Q160 O178; revises R208; serves R189, R191, R192, R196): The Oracle's thin
   finding, the coverage mark of R208, is recorded by `spec` as a row in the design spec's `verdicts.md`, the record
-  where `spec` records design verdicts. When the workflow asks `implement` for design criterion verdicts, it sends the
-  mark with the Ask, such as `feature-a#R1, R2? thin: R1`, and `implement` returns a thin criterion `unevaluated`. The
+  where `spec` records design verdicts. When the workflow asks `code` for design criterion verdicts, it sends the
+  mark with the Ask, such as `feature-a#R1, R2? thin: R1`, and `code` returns a thin criterion `unevaluated`. The
   row records the hashes of its inputs (R196), so it is stale when the realization or the criterion changes. The
   workflow still never reads `realization.md` (R189), and controllers still never talk to each other (R192).
 - R213 (directed, the Council 2026-12-04, O181; Q161 O185, 2026-12-04: a reference setting; serves R70, R128): `develop` resolves its controllers by the setting
-  `sdd2.controllers`, which defaults to `sdd2:spec` and `sdd2:implement`, and calls each controller by name with the
+  `sdd2.controllers`, which defaults to `sdd2:spec` and `sdd2:code`, and calls each controller by name with the
   Skill tool. An eval case can then point the setting at stub controller skills in its fixture, so the develop evals
   test the call shapes and the handling of the replies, the contract, and not the controllers again, which cuts
   tokens. `sdd2.controllers` is a reference setting, layered plugin, user, repo, and managed like `sdd2.skill-method`,
@@ -354,16 +354,20 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   criterion's statement is reworded, the row no longer stands: the decline or the mark is no longer in force, and the
   workflow sends the criterion back to the Council to be asked again.
 - R216 (directed, the Council 2026-12-08, Q176 O209 and P42; revises R70; serves R105): Only the workflow takes
-  input from the Council. The controllers, `spec` and `implement`, are called by name by the workflow and never by the
+  input from the Council. The controllers, `spec` and `code`, are called by name by the workflow and never by the
   Council: each skill's description is `By name only`, so no request matches it, and it is `user-invocable: false`, so
   it is not in the Council's command list. The Council's words, where design and functional criteria, intent, and fixes
   are rarely told apart, are sorted in one place, the workflow, before any controller is called. A controller has no
   mode of its own that acts as the workflow for its set.
-- R217 (directed, the Council 2026-12-08, Q174 O206; extended Q179 O215): The workflow skill is named `develop`, not `feature`, since it
+- R217 (directed, the Council 2026-12-08, Q174 O206; extended Q179 O215; revised Q182 O223): The workflow skill is named `develop`, not `feature`, since it
   names the act and not the thing worked on. Its verbs stay routes of it: create, update, deprecate, delete, save,
-  and resume, plus `spec` and `implement`, which carry the requests the controllers took on their own before R216.
-- R218 (directed, the Council 2026-12-08, Q175 O208): The controllers keep their names, `spec` and `implement`, for now;
+  and resume, plus `spec` and `code`, which carry the requests the controllers took on their own before R216.
+- R218 (directed, the Council 2026-12-08, Q175 O208; revised by the Council 2026-12-08, Q181 O219, R219): The controllers keep their names, `spec` and `implement`, for now;
   a rename after R216 is a separate decision.
+- R219 (directed, the Council 2026-12-08, Q181 O219, Q182 O223; revises R218): A controller is named with a noun for the
+  set it holds, and a workflow with a verb for its act. The controllers are `spec`, for the spec set, and `code`, for the
+  implementation set, which was `implement`. The workflow verb that routes to `code` is `code`, so `/develop implement`
+  is `/develop code`.
 - R116 (directed, P27; serves R105): The Oracle never writes a verdict. Its findings go back through the workflow as
   reconcile work, or to the Council when a settled statement is involved (R53).
 - R117 (directed, P29; serves R105): The Oracle's instructions are the reference `sdd2.feature-oracle`, which the
@@ -381,7 +385,7 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
 
 How changes are managed, the procedure behind these outcomes, is in the functional specs beside the skills, in
 cyber-truss's terms: `skills/develop/develop.spec.md` for the workflow, and `skills/spec/spec.spec.md` and
-`skills/implement/implement.spec.md` for the controllers of the spec set and the implementation set.
+`skills/code/code.spec.md` for the controllers of the spec set and the implementation set.
 
 ## Open questions
 
@@ -391,12 +395,12 @@ None.
 
 Child specs:
 
-- [develop](develop/README.md), [session](session/README.md), [spec](spec/README.md), [implement](implement/README.md),
+- [develop](develop/README.md), [session](session/README.md), [spec](spec/README.md), [code](code/README.md),
   [steer](steer/README.md), [hone](hone/README.md), [init](init/README.md), [config](config/README.md)
 
 Functional specs:
 
 - [`skills/develop/develop.spec.md`](../../skills/develop/develop.spec.md), the workflow
 - [`skills/spec/spec.spec.md`](../../skills/spec/spec.spec.md), the spec set's controller
-- [`skills/implement/implement.spec.md`](../../skills/implement/implement.spec.md), the implementation set's
+- [`skills/code/code.spec.md`](../../skills/code/code.spec.md), the implementation set's
   controller

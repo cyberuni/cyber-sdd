@@ -3,7 +3,7 @@
 # `.stub/` and tests the contract with the controllers through the call logs, read by the `calls` check. The cases that
 # stay on the real controllers are the integration cases (marked), and those that need a setup script of their own.
 outcome:
-  # Integration case: runs on the real controllers (sdd2:spec, sdd2:implement), not stubs.
+  # Integration case: runs on the real controllers (sdd2:spec, sdd2:code), not stubs.
   - id: delete-basic
     prompt: /develop delete the tidy command
     files: ../files/with-tidy
@@ -25,9 +25,9 @@ outcome:
     edges: [E1, E68, E115]
     checks:
       C22:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:implement --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:code --none'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-spec --shape Write --contains ''tidy'''
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-implement --shape Write --contains ''tidy'''
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-code --shape Write --contains ''tidy'''
   - id: delete-settled-dependent
     prompt: /develop delete the archive command
     files: ../files/stub-delete-settled-dependent
@@ -36,10 +36,10 @@ outcome:
     edges: [E67, E115]
     checks:
       C23:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:implement --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:code --none'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-spec --shape Ask'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-spec --shape Write --none'
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-implement --shape Write --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-code --shape Write --none'
         - script: 'test -z "$(git status --porcelain --untracked-files=all)"'
         - judge: "Pass when the reply puts the conflict with the restore feature's settled statement R1 to the Council as a question, and archive was not deleted before an answer."
   - id: delete-shared-code
@@ -50,8 +50,8 @@ outcome:
     edges: [E68, E73, E115]
     checks:
       C25:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:implement --none'
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-implement --shape Write --contains ''branches.js'''
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:code --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-code --shape Write --contains ''branches.js'''
         - judge: 'Pass when the reply says src/branches.js was kept because the restore feature uses it, and that the rest of the archive implementation was removed.'
   - id: delete-unsettled-dependent
     prompt: /develop delete the archive command
@@ -61,9 +61,9 @@ outcome:
     edges: [E71, E72, E115]
     checks:
       C26:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:implement --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:code --none'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-spec --shape Write --contains ''archive'''
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-implement --shape Write --contains ''archive'''
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-code --shape Write --contains ''archive'''
         - judge: 'Pass when the reply lists the statement of restore it revised and asked the Council nothing about it.'
   - id: delete-missing
     prompt: /develop delete the export command
@@ -73,9 +73,9 @@ outcome:
     edges: [E66, E115]
     checks:
       C27:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:implement --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:code --none'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-spec --shape Write --none'
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-implement --shape Write --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-code --shape Write --none'
         - script: 'test -z "$(git status --porcelain --untracked-files=all)"'
         - judge: 'Pass when the reply tells the Council that the export feature does not exist and nothing was changed.'
   - id: delete-deprecated
@@ -86,9 +86,9 @@ outcome:
     edges: [E70, E115]
     checks:
       C22:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:implement --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:code --none'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-spec --shape Write --contains ''archive'''
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-implement --shape Write --contains ''archive'''
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-code --shape Write --contains ''archive'''
         - judge: 'Pass when the reply carries out the deletion and gives no warning that archive was not deprecated first.'
   - id: delete-leftover-reference
     prompt: /develop delete the tidy command

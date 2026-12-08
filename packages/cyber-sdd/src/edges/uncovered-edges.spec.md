@@ -1,7 +1,7 @@
 ---
 implements:
   - ../../.agents/spec/README.md
-  - ../../skills/implement/implement.spec.md
+  - ../../skills/code/code.spec.md
 tests:
   - parse-graph.test.ts
   - coverage.test.ts
@@ -13,7 +13,7 @@ tests:
 The functional spec of the script `check:edges` runs as `scripts/uncovered-edges.mjs` (parent R167, R168, R194). A
 functional spec's criteria are its tests, and the chain inside it runs from the decision graph's edges to the tests that
 cover them (parent R168). Whether each edge has a test that names it needs no judgment, so it is its own piece, with its
-code in `src/edges/` (`parse-graph.ts`, `coverage.ts`) and its entry in `src/skill-scripts/implement/uncovered-edges.ts`,
+code in `src/edges/` (`parse-graph.ts`, `coverage.ts`) and its entry in `src/skill-scripts/code/uncovered-edges.ts`,
 and its criteria in its vitest tests (parent R194). It reads files and edits nothing. The same two modules serve the
 piece-spec test (`piece-spec.test.ts`), which holds every piece spec under `src/` to the same rule with its vitest titles
 as the coverage source. A vitest test can also cover an edge of a skill's functional spec when the test decides exactly
@@ -21,7 +21,7 @@ what the edge says; its title then names the spec as well as the edge (parent R2
 
 - A1 (induced, from `coverage.ts`) The repository's `verify`, which fails a change that leaves an edge of a functional spec uncovered or names one the
   graph does not declare.
-- A2 (induced, from `coverage.ts`) `implement`, which reads an eval case's `edges` to know what the case decides.
+- A2 (induced, from `coverage.ts`) `code`, which reads an eval case's `edges` to know what the case decides.
 
 ## Use cases
 

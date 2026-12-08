@@ -1,13 +1,13 @@
 # The spec set's controller
 
 When the workflow calls it, `spec` holds a feature's design spec consistent: it places statements, reconciles them, and
-records each design criterion's verdict, which `implement` returned over the feature's realization. It judges no criterion and rolls up none: only the test runner decides a criterion, and `implement` answers per design criterion. It never writes a file named `realization.md`; that is `implement`'s. It is the only writer of the design spec's statements; `implement` writes the functional spec's. Writing the spec's text follows the Write mode of
+records each design criterion's verdict, which `code` returned over the feature's realization. It judges no criterion and rolls up none: only the test runner decides a criterion, and `code` answers per design criterion. It never writes a file named `realization.md`; that is `code`'s. It is the only writer of the design spec's statements; `code` writes the functional spec's. Writing the spec's text follows the Write mode of
 `SKILL.md`; this file adds what the controller does around it. Read a spec set with `node <this skill's folder>/scripts/rules.mjs facts
 <spec folder>`, not by parsing it: it prints the IDs per prefix, each statement with its state, the unsettled ones, the sections,
 and the links (`src/spec/facts.spec.md`).
 
 There are three call shapes: Ask, Write, and Reconcile. A call carries intent, or for a Write recording design
-verdicts the verdicts `implement` returned, and references to criteria (IDs and the spec file), never the criteria's
+verdicts the verdicts `code` returned, and references to criteria (IDs and the spec file), never the criteria's
 text. Within one session, a call
 is this skill loaded by name, or a subagent briefed with the call's shape.
 
@@ -127,7 +127,7 @@ criterion `known-issue` yourself: write only what the call carries from the Coun
 
 ### Write recording design verdicts
 
-The workflow sends each touched design criterion's verdict, as `implement` returned it, as a Write. It carries, for
+The workflow sends each touched design criterion's verdict, as `code` returned it, as a Write. It carries, for
 each design criterion, its verdict and the edge and test verdicts that are its evidence (`spec.spec.md` E77). Write
 one row per design criterion into `verdicts.md` in the design spec folder, by script, as the [Verdict record](#verdict-record)
 says: `node <this skill's folder>/scripts/rules.mjs record design --file <design spec folder>/verdicts.md --criterion R1 --verdict <the verdict
@@ -140,7 +140,7 @@ as carried. Change no statement. Return the rows the script printed.
 
 The workflow sends the Oracle's finding on a design criterion's collaboration: the criterion (its ID and the spec
 file), and thin or no longer thin (`spec.spec.md` E79). The finding is the coverage mark of parent R208, which
-the workflow later sends to `implement` with its Ask.
+the workflow later sends to `code` with its Ask.
 
 1. Thin: write the criterion's row into the `## Coverage marks` section of `verdicts.md` in the design spec
    folder by script, as the [Verdict record](#verdict-record) says: `node <this skill's folder>/scripts/rules.mjs record thin --file <design
@@ -182,7 +182,7 @@ Receives a change that landed in the spec set, or statements induced from code.
    touches, within the change's scope; a wider improvement is proposed apart from the change. You are the only writer of the design spec (`spec.spec.md` E13), so you apply the fixes. This review is
    part of Reconcile, not the gate (K9).
 5. Return what you kept, changed, and added, with references to each criterion you added or changed. Send nothing down
-   yourself: the workflow sends the references to `implement`.
+   yourself: the workflow sends the references to `code`.
 
 Order the return: for the Council (conflicts, purposes or goals induced from code, questions with options and a
 recommendation); what was written; whether the change is conservative (parent K11, `spec.spec.md` E59 to E61: it is
@@ -193,7 +193,7 @@ tentative first.
 
 ## Verdict record
 
-Each rung keeps its own verdict record beside its spec. This one is `verdicts.md` in the design spec folder, written by a Write recording design verdicts; `implement` writes the functional record beside the functional spec. One row per criterion: the ID, the verdict
+Each rung keeps its own verdict record beside its spec. This one is `verdicts.md` in the design spec folder, written by a Write recording design verdicts; `code` writes the functional record beside the functional spec. One row per criterion: the ID, the verdict
 (`holds`, `known-issue`, `strained`, `flaky`, `unevaluated`, or `declined`), what it judged, and the date. `strained` is an
 unmet criterion, of the kind C22 of the criteria governance (`.agents/spec/governances/criteria-governance.md`) gives;
 `declined` comes only from the Council (C24), and `known-issue` only from the Council with its reason (R173), never from the test runner.
@@ -206,5 +206,5 @@ row are the criterion's statement in the design spec and its section in the real
 also names the edge and test verdicts it rests on. Beneath the verdict table, a `## Coverage marks` section holds the
 Oracle's thin finding, one row per criterion, written by `record thin`; it is not a verdict, and a row of it goes stale as a
 verdict row does. Whether a row still stands is `node <this skill's folder>/scripts/rules.mjs stale --recorded <the row's Inputs cell>`'s to say
-(`src/verdicts/hash.spec.md` E4 to E9); a stale row reads `unevaluated`. The workflow asks `implement` for the verdict again on each change, so this record never decides a verdict
+(`src/verdicts/hash.spec.md` E4 to E9); a stale row reads `unevaluated`. The workflow asks `code` for the verdict again on each change, so this record never decides a verdict
 on its own.

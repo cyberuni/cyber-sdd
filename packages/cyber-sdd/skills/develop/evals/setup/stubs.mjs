@@ -180,8 +180,8 @@ const stubs = [{
 	controller: "spec",
 	role: "spec controller"
 }, {
-	name: "stub-implement",
-	controller: "implement",
+	name: "stub-code",
+	controller: "code",
 	role: "implementation controller"
 }];
 const stubSkill = (stub) => `---

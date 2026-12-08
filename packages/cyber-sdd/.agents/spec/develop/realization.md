@@ -3,7 +3,7 @@
 The realization of the [develop](README.md) design spec: for each design criterion, a collaboration graph over the pieces
 that carry it out, after the use-case realization of the Rational Unified Process (parent R204). It differs from
 RUP's in grain (a design criterion, not a use case), in being partly checked by script, and in being written by the
-implementation's Architect, and it shows how the parts carry a criterion out, not that the criterion is met. `implement`
+implementation's Architect, and it shows how the parts carry a criterion out, not that the criterion is met. `code`
 holds it (parent R189, R193).
 
 Each section is one design criterion, joined by its key `develop#R<n>` (parent R195). Each line is one edge, in the
@@ -24,12 +24,12 @@ split (parent R209). An edge's tests are the eval cases of the called piece, car
 ## develop#R7
 
 - R7-E1 (induced, from mapping.md R7) Council -> develop: [develop UC1](../../../skills/develop/develop.spec.md#uc1--create-a-feature-a1). Tests: develop cases `create-placed-states`.
-- R7-E2 (induced, from mapping.md R7) develop -> implement: [implement UC5](../../../skills/implement/implement.spec.md#uc5--decide-the-criterias-verdicts-a1). Tests: implement cases `gate-holds`, `gate-unevaluated`, `gate-own-failure`, `gate-known-failing`, `gate-declined`.
-- R7-E3 (induced, from src/verdicts/verdicts.ts gate) implement -> script `src/verdicts`: [verdicts UC2](../../../src/verdicts/verdicts.spec.md#uc2--decide-whether-a-set-of-verdicts-passes-the-gate-a1-a2). Tests: vitest tests `src/verdicts/verdicts.test.ts#E5`, `src/verdicts/verdicts.test.ts#E6`.
-- R7-E4 (induced, from src/realization/select.ts selectDesign) implement -> script `src/realization`: [select UC1](../../../src/realization/select.spec.md#uc1--select-the-tests-a-design-criterion-involves-a1-a2). Tests: vitest tests `src/realization/select.test.ts#E1`, `src/realization/select.test.ts#E2`, `src/realization/select.test.ts#E3`, `src/realization/select.test.ts#E4`, `src/realization/select.test.ts#E5`, `src/realization/select.test.ts#E6`, `src/skill-scripts/implement/select.test.ts#E1`.
-- R7-E5 (induced, from src/verdicts/check.ts checkVerdict) implement -> script `src/verdicts`: [check UC1](../../../src/verdicts/check.spec.md#uc1--decide-a-criterions-verdict-from-its-checks-results-a1). Tests: vitest tests `src/verdicts/check.test.ts#E1`, `src/verdicts/check.test.ts#E2`, `src/verdicts/check.test.ts#E3`, `src/verdicts/check.test.ts#E4`, `src/verdicts/check.test.ts#E5`, `src/verdicts/check.test.ts#E6`, `src/verdicts/check.test.ts#E7`, `src/verdicts/check.test.ts#E8`, `src/verdicts/check.test.ts#E9`, `src/verdicts/check.test.ts#E10`.
-- R7-E6 (induced, from src/verdicts/verdicts.ts decideGate) implement -> script `src/verdicts`: [verdicts UC6](../../../src/verdicts/verdicts.spec.md#uc6--decide-a-whole-gate-in-one-call-a1). Tests: vitest tests `src/verdicts/verdicts.test.ts#E18`, `src/verdicts/verdicts.test.ts#E19`, `src/verdicts/verdicts.test.ts#E20`.
-- R7-E7 (induced, from src/realization/check.ts checkRealization) implement -> script `src/realization`: [check UC1](../../../src/realization/check.spec.md#uc1--check-a-realization-after-it-was-written-a1-a2). Tests: vitest tests `src/realization/check.test.ts#E1`, `src/realization/check.test.ts#E2`, `src/realization/check.test.ts#E3`, `src/realization/check.test.ts#E4`, `src/realization/check.test.ts#E5`, `src/realization/check.test.ts#E6`, `src/realization/check.test.ts#E7`, `src/realization/check.test.ts#E8`, `src/realization/check.test.ts#E9`.
+- R7-E2 (induced, from mapping.md R7) develop -> code: [code UC5](../../../skills/code/code.spec.md#uc5--decide-the-criterias-verdicts-a1). Tests: code cases `gate-holds`, `gate-unevaluated`, `gate-own-failure`, `gate-known-failing`, `gate-declined`.
+- R7-E3 (induced, from src/verdicts/verdicts.ts gate) code -> script `src/verdicts`: [verdicts UC2](../../../src/verdicts/verdicts.spec.md#uc2--decide-whether-a-set-of-verdicts-passes-the-gate-a1-a2). Tests: vitest tests `src/verdicts/verdicts.test.ts#E5`, `src/verdicts/verdicts.test.ts#E6`.
+- R7-E4 (induced, from src/realization/select.ts selectDesign) code -> script `src/realization`: [select UC1](../../../src/realization/select.spec.md#uc1--select-the-tests-a-design-criterion-involves-a1-a2). Tests: vitest tests `src/realization/select.test.ts#E1`, `src/realization/select.test.ts#E2`, `src/realization/select.test.ts#E3`, `src/realization/select.test.ts#E4`, `src/realization/select.test.ts#E5`, `src/realization/select.test.ts#E6`, `src/skill-scripts/code/select.test.ts#E1`.
+- R7-E5 (induced, from src/verdicts/check.ts checkVerdict) code -> script `src/verdicts`: [check UC1](../../../src/verdicts/check.spec.md#uc1--decide-a-criterions-verdict-from-its-checks-results-a1). Tests: vitest tests `src/verdicts/check.test.ts#E1`, `src/verdicts/check.test.ts#E2`, `src/verdicts/check.test.ts#E3`, `src/verdicts/check.test.ts#E4`, `src/verdicts/check.test.ts#E5`, `src/verdicts/check.test.ts#E6`, `src/verdicts/check.test.ts#E7`, `src/verdicts/check.test.ts#E8`, `src/verdicts/check.test.ts#E9`, `src/verdicts/check.test.ts#E10`.
+- R7-E6 (induced, from src/verdicts/verdicts.ts decideGate) code -> script `src/verdicts`: [verdicts UC6](../../../src/verdicts/verdicts.spec.md#uc6--decide-a-whole-gate-in-one-call-a1). Tests: vitest tests `src/verdicts/verdicts.test.ts#E18`, `src/verdicts/verdicts.test.ts#E19`, `src/verdicts/verdicts.test.ts#E20`.
+- R7-E7 (induced, from src/realization/check.ts checkRealization) code -> script `src/realization`: [check UC1](../../../src/realization/check.spec.md#uc1--check-a-realization-after-it-was-written-a1-a2). Tests: vitest tests `src/realization/check.test.ts#E1`, `src/realization/check.test.ts#E2`, `src/realization/check.test.ts#E3`, `src/realization/check.test.ts#E4`, `src/realization/check.test.ts#E5`, `src/realization/check.test.ts#E6`, `src/realization/check.test.ts#E7`, `src/realization/check.test.ts#E8`, `src/realization/check.test.ts#E9`.
 
 ## develop#R8
 
@@ -97,13 +97,13 @@ split (parent R209). An edge's tests are the eval cases of the called piece, car
 ## develop#R22
 
 - R22-E1 (induced, from mapping.md R22) Council -> develop: [develop UC2](../../../skills/develop/develop.spec.md#uc2--update-a-feature-a1). Tests: develop cases `impl-new-behavior`, `impl-conflict-ask`.
-- R22-E2 (induced, from mapping.md R22) develop -> implement: [implement UC4](../../../skills/implement/implement.spec.md#uc4--reconcile-changed-code-into-statements-a1). Tests: implement cases `reconcile-from-code`.
+- R22-E2 (induced, from mapping.md R22) develop -> code: [code UC4](../../../skills/code/code.spec.md#uc4--reconcile-changed-code-into-statements-a1). Tests: code cases `reconcile-from-code`.
 - R22-E3 (induced, from src/feature/changes.ts changes) develop -> script `src/feature`: [changes UC1](../../../src/feature/changes.spec.md#uc1--list-what-changed-in-a-feature-a1). Tests: vitest tests `src/feature/changes.test.ts#E1`, `src/feature/changes.test.ts#E2`, `src/feature/changes.test.ts#E3`, `src/feature/changes.test.ts#E4`, `src/feature/changes.test.ts#E5`, `src/feature/changes.test.ts#E6`.
 
 ## develop#R23
 
 - R23-E1 (induced, from mapping.md R23) Council -> develop: [develop UC2](../../../skills/develop/develop.spec.md#uc2--update-a-feature-a1). Tests: develop cases `impl-new-behavior`.
-- R23-E2 (induced, from mapping.md R23) develop -> implement: [implement UC4](../../../skills/implement/implement.spec.md#uc4--reconcile-changed-code-into-statements-a1). Tests: implement cases `reconcile-from-code`.
+- R23-E2 (induced, from mapping.md R23) develop -> code: [code UC4](../../../skills/code/code.spec.md#uc4--reconcile-changed-code-into-statements-a1). Tests: code cases `reconcile-from-code`.
 
 ## develop#R24
 
@@ -112,12 +112,12 @@ split (parent R209). An edge's tests are the eval cases of the called piece, car
 ## develop#R25
 
 - R25-E1 (induced, from mapping.md R25) Council -> develop: [develop UC2](../../../skills/develop/develop.spec.md#uc2--update-a-feature-a1). Tests: develop cases `impl-new-goal`, `update-no-spec`.
-- R25-E2 (induced, from mapping.md R25) develop -> implement: [implement UC4](../../../skills/implement/implement.spec.md#uc4--reconcile-changed-code-into-statements-a1). Tests: implement cases `reconcile-from-code`.
+- R25-E2 (induced, from mapping.md R25) develop -> code: [code UC4](../../../skills/code/code.spec.md#uc4--reconcile-changed-code-into-statements-a1). Tests: code cases `reconcile-from-code`.
 
 ## develop#R26
 
 - R26-E1 (induced, from mapping.md R26) Council -> develop: [develop UC2](../../../skills/develop/develop.spec.md#uc2--update-a-feature-a1). Tests: develop cases `impl-conservative`.
-- R26-E2 (induced, from mapping.md R26) develop -> implement: [implement UC4](../../../skills/implement/implement.spec.md#uc4--reconcile-changed-code-into-statements-a1). Tests: implement cases `reconcile-conservative`, `reconcile-conflict`.
+- R26-E2 (induced, from mapping.md R26) develop -> code: [code UC4](../../../skills/code/code.spec.md#uc4--reconcile-changed-code-into-statements-a1). Tests: code cases `reconcile-conservative`, `reconcile-conflict`.
 
 ## develop#R27
 
@@ -165,16 +165,16 @@ split (parent R209). An edge's tests are the eval cases of the called piece, car
 
 - R35-E1 (induced, from mapping.md R35) Council -> develop: [develop UC4](../../../skills/develop/develop.spec.md#uc4--delete-a-feature-a1). Tests: develop cases `delete-basic`, `delete-remove-alias`.
 - R35-E2 (induced, from mapping.md R35) develop -> spec: [spec UC8](../../../skills/spec/spec.spec.md#uc8--remove-a-deleted-features-spec-a1). Tests: spec cases `write-delete`.
-- R35-E3 (induced, from mapping.md R35) develop -> implement: [implement UC3](../../../skills/implement/implement.spec.md#uc3--delete-a-features-implementation-a1). Tests: implement cases `delete-write`.
+- R35-E3 (induced, from mapping.md R35) develop -> code: [code UC3](../../../skills/code/code.spec.md#uc3--delete-a-features-implementation-a1). Tests: code cases `delete-write`.
 
 ## develop#R36
 
 - R36-E1 (induced, from mapping.md R36) Council -> develop: [develop UC4](../../../skills/develop/develop.spec.md#uc4--delete-a-feature-a1). Tests: develop cases `delete-basic`, `delete-leftover-reference`.
 - R36-E2 (induced, from mapping.md R36) develop -> spec: [spec UC8](../../../skills/spec/spec.spec.md#uc8--remove-a-deleted-features-spec-a1). Tests: spec cases `write-delete`.
-- R36-E3 (induced, from mapping.md R36) develop -> implement: [implement UC1](../../../skills/implement/implement.spec.md#uc1--report-what-deleting-a-feature-would-reach-a1). Tests: implement cases `delete-ask`.
-- R36-E4 (induced, from mapping.md R36) develop -> implement: [implement UC3](../../../skills/implement/implement.spec.md#uc3--delete-a-features-implementation-a1). Tests: implement cases `delete-write`.
+- R36-E3 (induced, from mapping.md R36) develop -> code: [code UC1](../../../skills/code/code.spec.md#uc1--report-what-deleting-a-feature-would-reach-a1). Tests: code cases `delete-ask`.
+- R36-E4 (induced, from mapping.md R36) develop -> code: [code UC3](../../../skills/code/code.spec.md#uc3--delete-a-features-implementation-a1). Tests: code cases `delete-write`.
 - R36-E5 (induced, from src/delete/leftovers.ts findLeftovers) develop -> script `src/delete`: [leftovers UC1](../../../src/delete/leftovers.spec.md#uc1--list-what-still-refers-to-a-deleted-feature-a1-a2). Tests: vitest tests `src/delete/leftovers.test.ts#E1`, `src/delete/leftovers.test.ts#E2`, `src/delete/leftovers.test.ts#E3`, `src/delete/leftovers.test.ts#E4`, `src/delete/leftovers.test.ts#E5`, `src/delete/leftovers.test.ts#E6`, `src/delete/leftovers.test.ts#E7`, `src/delete/leftovers.test.ts#E8`.
-- R36-E6 (induced, from src/delete/leftovers.ts findLeftovers) implement -> script `src/delete`: [leftovers UC1](../../../src/delete/leftovers.spec.md#uc1--list-what-still-refers-to-a-deleted-feature-a1-a2). Tests: vitest tests `src/delete/leftovers.test.ts#E1`, `src/delete/leftovers.test.ts#E2`, `src/delete/leftovers.test.ts#E3`, `src/delete/leftovers.test.ts#E4`, `src/delete/leftovers.test.ts#E5`, `src/delete/leftovers.test.ts#E6`, `src/delete/leftovers.test.ts#E7`, `src/delete/leftovers.test.ts#E8`.
+- R36-E6 (induced, from src/delete/leftovers.ts findLeftovers) code -> script `src/delete`: [leftovers UC1](../../../src/delete/leftovers.spec.md#uc1--list-what-still-refers-to-a-deleted-feature-a1-a2). Tests: vitest tests `src/delete/leftovers.test.ts#E1`, `src/delete/leftovers.test.ts#E2`, `src/delete/leftovers.test.ts#E3`, `src/delete/leftovers.test.ts#E4`, `src/delete/leftovers.test.ts#E5`, `src/delete/leftovers.test.ts#E6`, `src/delete/leftovers.test.ts#E7`, `src/delete/leftovers.test.ts#E8`.
 
 ## develop#R37
 
@@ -187,8 +187,8 @@ split (parent R209). An edge's tests are the eval cases of the called piece, car
 - R38-E1 (induced, from mapping.md R38) Council -> develop: [develop UC4](../../../skills/develop/develop.spec.md#uc4--delete-a-feature-a1). Tests: develop cases `delete-unsettled-dependent`.
 - R38-E2 (induced, from mapping.md R38) develop -> spec: [spec UC9](../../../skills/spec/spec.spec.md#uc9--reconcile-a-change-in-the-spec-set-a1). Tests: spec cases `reconcile-down`.
 - R38-E3 (induced, from mapping.md R38) develop -> spec: [spec UC8](../../../skills/spec/spec.spec.md#uc8--remove-a-deleted-features-spec-a1). Tests: spec cases `write-delete`.
-- R38-E4 (induced, from mapping.md R38) develop -> implement: [implement UC4](../../../skills/implement/implement.spec.md#uc4--reconcile-changed-code-into-statements-a1). Tests: implement cases `reconcile-from-code`.
-- R38-E5 (induced, from mapping.md R38) develop -> implement: [implement UC3](../../../skills/implement/implement.spec.md#uc3--delete-a-features-implementation-a1). Tests: implement cases `delete-write`.
+- R38-E4 (induced, from mapping.md R38) develop -> code: [code UC4](../../../skills/code/code.spec.md#uc4--reconcile-changed-code-into-statements-a1). Tests: code cases `reconcile-from-code`.
+- R38-E5 (induced, from mapping.md R38) develop -> code: [code UC3](../../../skills/code/code.spec.md#uc3--delete-a-features-implementation-a1). Tests: code cases `delete-write`.
 
 ## develop#R39
 
@@ -197,8 +197,8 @@ split (parent R209). An edge's tests are the eval cases of the called piece, car
 ## develop#R40
 
 - R40-E1 (induced, from mapping.md R40) Council -> develop: [develop UC4](../../../skills/develop/develop.spec.md#uc4--delete-a-feature-a1). Tests: develop cases `delete-shared-code`.
-- R40-E2 (induced, from mapping.md R40) develop -> implement: [implement UC1](../../../skills/implement/implement.spec.md#uc1--report-what-deleting-a-feature-would-reach-a1). Tests: implement cases `delete-ask`.
-- R40-E3 (induced, from mapping.md R40) develop -> implement: [implement UC3](../../../skills/implement/implement.spec.md#uc3--delete-a-features-implementation-a1). Tests: implement cases `delete-write`.
+- R40-E2 (induced, from mapping.md R40) develop -> code: [code UC1](../../../skills/code/code.spec.md#uc1--report-what-deleting-a-feature-would-reach-a1). Tests: code cases `delete-ask`.
+- R40-E3 (induced, from mapping.md R40) develop -> code: [code UC3](../../../skills/code/code.spec.md#uc3--delete-a-features-implementation-a1). Tests: code cases `delete-write`.
 
 ## develop#R54
 
@@ -242,7 +242,7 @@ split (parent R209). An edge's tests are the eval cases of the called piece, car
 
 - R77-E1 (induced, from mapping.md R77) Council -> develop: [develop UC2](../../../skills/develop/develop.spec.md#uc2--update-a-feature-a1). Tests: develop cases `update-no-spec`.
 - R77-E2 (induced, from mapping.md R77) develop -> spec: [spec UC9](../../../skills/spec/spec.spec.md#uc9--reconcile-a-change-in-the-spec-set-a1). Tests: spec cases `reconcile-code`.
-- R77-E3 (induced, from mapping.md R77) develop -> implement: [implement UC4](../../../skills/implement/implement.spec.md#uc4--reconcile-changed-code-into-statements-a1). Tests: implement cases `reconcile-from-code`.
+- R77-E3 (induced, from mapping.md R77) develop -> code: [code UC4](../../../skills/code/code.spec.md#uc4--reconcile-changed-code-into-statements-a1). Tests: code cases `reconcile-from-code`.
 
 ## develop#R78
 
@@ -257,21 +257,21 @@ split (parent R209). An edge's tests are the eval cases of the called piece, car
 ## develop#R101
 
 - R101-E1 (induced, from mapping.md R101) develop -> spec: [spec UC9](../../../skills/spec/spec.spec.md#uc9--reconcile-a-change-in-the-spec-set-a1). Tests: spec cases `reconcile-review`.
-- R101-E2 (induced, from mapping.md R101) develop -> implement: [implement UC4](../../../skills/implement/implement.spec.md#uc4--reconcile-changed-code-into-statements-a1). Tests: implement cases `reconcile-architecture`.
+- R101-E2 (induced, from mapping.md R101) develop -> code: [code UC4](../../../skills/code/code.spec.md#uc4--reconcile-changed-code-into-statements-a1). Tests: code cases `reconcile-architecture`.
 
 ## develop#R102
 
 - R102-E1 (induced, from mapping.md R102) Council -> develop: [develop UC2](../../../skills/develop/develop.spec.md#uc2--update-a-feature-a1). Tests: develop cases `update-oracle-settled`.
-- R102-E2 (induced, from mapping.md R102) develop -> implement: [implement UC5](../../../skills/implement/implement.spec.md#uc5--decide-the-criterias-verdicts-a1). Tests: implement cases `gate-known-failing`, `gate-own-failure`, `gate-no-base-untouched`, `gate-no-base-touched`, `gate-eval-base-reuse`.
-- R102-E3 (induced, from src/verdicts/verdicts.ts gate) implement -> script `src/verdicts`: [verdicts UC2](../../../src/verdicts/verdicts.spec.md#uc2--decide-whether-a-set-of-verdicts-passes-the-gate-a1-a2). Tests: vitest tests `src/verdicts/verdicts.test.ts#E5`, `src/verdicts/verdicts.test.ts#E6`.
-- R102-E4 (induced, from src/realization/select.ts reverseIndex) implement -> script `src/realization`: [select UC2](../../../src/realization/select.spec.md#uc2--find-the-design-criteria-a-change-touches-a1). Tests: vitest tests `src/realization/select.test.ts#E7`, `src/realization/select.test.ts#E8`, `src/realization/select.test.ts#E9`, `src/realization/select.test.ts#E10`, `src/realization/select.test.ts#E11`.
-- R102-E5 (induced, from src/verdicts/hash.ts hashInputs) implement -> script `src/verdicts`: [hash UC1](../../../src/verdicts/hash.spec.md#uc1--record-the-hashes-a-row-rests-on-a1-a2). Tests: vitest tests `src/verdicts/hash.test.ts#E1`, `src/verdicts/hash.test.ts#E2`, `src/verdicts/hash.test.ts#E3`, `src/verdicts/hash.test.ts#E4`.
-- R102-E6 (induced, from src/verdicts/hash.ts staleness) implement -> script `src/verdicts`: [hash UC2](../../../src/verdicts/hash.spec.md#uc2--decide-whether-a-standing-row-still-stands-a1-a2). Tests: vitest tests `src/verdicts/hash.test.ts#E4`, `src/verdicts/hash.test.ts#E5`, `src/verdicts/hash.test.ts#E6`, `src/verdicts/hash.test.ts#E7`.
-- R102-E7 (induced, from src/verdicts/record.ts writeRow) implement -> script `src/verdicts`: [record UC1](../../../src/verdicts/record.spec.md#uc1--record-a-functional-verdict-a1). Tests: vitest tests `src/verdicts/record.test.ts#E1`, `src/verdicts/record.test.ts#E7`, `src/verdicts/record.test.ts#E9`, `src/verdicts/record.test.ts#E10`, `src/verdicts/record.test.ts#E11`.
-- R102-E8 (induced, from src/verdicts/check.ts checkVerdict) implement -> script `src/verdicts`: [check UC1](../../../src/verdicts/check.spec.md#uc1--decide-a-criterions-verdict-from-its-checks-results-a1). Tests: vitest tests `src/verdicts/check.test.ts#E1`, `src/verdicts/check.test.ts#E2`, `src/verdicts/check.test.ts#E3`, `src/verdicts/check.test.ts#E4`, `src/verdicts/check.test.ts#E5`, `src/verdicts/check.test.ts#E6`, `src/verdicts/check.test.ts#E7`, `src/verdicts/check.test.ts#E8`, `src/verdicts/check.test.ts#E9`, `src/verdicts/check.test.ts#E10`.
-- R102-E9 (induced, from src/verdicts/read.ts markStaleness) implement -> script `src/verdicts`: [read UC1](../../../src/verdicts/read.spec.md#uc1--decide-whether-the-rows-of-a-record-still-stand-a1-a2). Tests: vitest tests `src/verdicts/read.test.ts#E1`, `src/verdicts/read.test.ts#E2`, `src/verdicts/read.test.ts#E3`, `src/verdicts/read.test.ts#E4`.
-- R102-E10 (induced, from src/verdicts/verdicts.ts decideGate) implement -> script `src/verdicts`: [verdicts UC6](../../../src/verdicts/verdicts.spec.md#uc6--decide-a-whole-gate-in-one-call-a1). Tests: vitest tests `src/verdicts/verdicts.test.ts#E18`, `src/verdicts/verdicts.test.ts#E19`, `src/verdicts/verdicts.test.ts#E20`.
-- R102-E11 (induced, from src/realization/serves.ts serves) implement -> script `src/realization`: [serves UC1](../../../src/realization/serves.spec.md#uc1--name-the-design-criteria-a-piece-or-a-test-serves-a1-a2). Tests: vitest tests `src/realization/serves.test.ts#E1`, `src/realization/serves.test.ts#E2`, `src/realization/serves.test.ts#E3`, `src/realization/serves.test.ts#E4`, `src/realization/serves.test.ts#E5`, `src/realization/serves.test.ts#E6`, `src/realization/serves.test.ts#E7`.
+- R102-E2 (induced, from mapping.md R102) develop -> code: [code UC5](../../../skills/code/code.spec.md#uc5--decide-the-criterias-verdicts-a1). Tests: code cases `gate-known-failing`, `gate-own-failure`, `gate-no-base-untouched`, `gate-no-base-touched`, `gate-eval-base-reuse`.
+- R102-E3 (induced, from src/verdicts/verdicts.ts gate) code -> script `src/verdicts`: [verdicts UC2](../../../src/verdicts/verdicts.spec.md#uc2--decide-whether-a-set-of-verdicts-passes-the-gate-a1-a2). Tests: vitest tests `src/verdicts/verdicts.test.ts#E5`, `src/verdicts/verdicts.test.ts#E6`.
+- R102-E4 (induced, from src/realization/select.ts reverseIndex) code -> script `src/realization`: [select UC2](../../../src/realization/select.spec.md#uc2--find-the-design-criteria-a-change-touches-a1). Tests: vitest tests `src/realization/select.test.ts#E7`, `src/realization/select.test.ts#E8`, `src/realization/select.test.ts#E9`, `src/realization/select.test.ts#E10`, `src/realization/select.test.ts#E11`.
+- R102-E5 (induced, from src/verdicts/hash.ts hashInputs) code -> script `src/verdicts`: [hash UC1](../../../src/verdicts/hash.spec.md#uc1--record-the-hashes-a-row-rests-on-a1-a2). Tests: vitest tests `src/verdicts/hash.test.ts#E1`, `src/verdicts/hash.test.ts#E2`, `src/verdicts/hash.test.ts#E3`, `src/verdicts/hash.test.ts#E4`.
+- R102-E6 (induced, from src/verdicts/hash.ts staleness) code -> script `src/verdicts`: [hash UC2](../../../src/verdicts/hash.spec.md#uc2--decide-whether-a-standing-row-still-stands-a1-a2). Tests: vitest tests `src/verdicts/hash.test.ts#E4`, `src/verdicts/hash.test.ts#E5`, `src/verdicts/hash.test.ts#E6`, `src/verdicts/hash.test.ts#E7`.
+- R102-E7 (induced, from src/verdicts/record.ts writeRow) code -> script `src/verdicts`: [record UC1](../../../src/verdicts/record.spec.md#uc1--record-a-functional-verdict-a1). Tests: vitest tests `src/verdicts/record.test.ts#E1`, `src/verdicts/record.test.ts#E7`, `src/verdicts/record.test.ts#E9`, `src/verdicts/record.test.ts#E10`, `src/verdicts/record.test.ts#E11`.
+- R102-E8 (induced, from src/verdicts/check.ts checkVerdict) code -> script `src/verdicts`: [check UC1](../../../src/verdicts/check.spec.md#uc1--decide-a-criterions-verdict-from-its-checks-results-a1). Tests: vitest tests `src/verdicts/check.test.ts#E1`, `src/verdicts/check.test.ts#E2`, `src/verdicts/check.test.ts#E3`, `src/verdicts/check.test.ts#E4`, `src/verdicts/check.test.ts#E5`, `src/verdicts/check.test.ts#E6`, `src/verdicts/check.test.ts#E7`, `src/verdicts/check.test.ts#E8`, `src/verdicts/check.test.ts#E9`, `src/verdicts/check.test.ts#E10`.
+- R102-E9 (induced, from src/verdicts/read.ts markStaleness) code -> script `src/verdicts`: [read UC1](../../../src/verdicts/read.spec.md#uc1--decide-whether-the-rows-of-a-record-still-stand-a1-a2). Tests: vitest tests `src/verdicts/read.test.ts#E1`, `src/verdicts/read.test.ts#E2`, `src/verdicts/read.test.ts#E3`, `src/verdicts/read.test.ts#E4`.
+- R102-E10 (induced, from src/verdicts/verdicts.ts decideGate) code -> script `src/verdicts`: [verdicts UC6](../../../src/verdicts/verdicts.spec.md#uc6--decide-a-whole-gate-in-one-call-a1). Tests: vitest tests `src/verdicts/verdicts.test.ts#E18`, `src/verdicts/verdicts.test.ts#E19`, `src/verdicts/verdicts.test.ts#E20`.
+- R102-E11 (induced, from src/realization/serves.ts serves) code -> script `src/realization`: [serves UC1](../../../src/realization/serves.spec.md#uc1--name-the-design-criteria-a-piece-or-a-test-serves-a1-a2). Tests: vitest tests `src/realization/serves.test.ts#E1`, `src/realization/serves.test.ts#E2`, `src/realization/serves.test.ts#E3`, `src/realization/serves.test.ts#E4`, `src/realization/serves.test.ts#E5`, `src/realization/serves.test.ts#E6`, `src/realization/serves.test.ts#E7`.
 
 ## Untraced
 

@@ -1,14 +1,14 @@
 ---
 implements:
   - ../../.agents/spec/README.md
-  - ../../skills/implement/implement.spec.md
+  - ../../skills/code/code.spec.md
 tests:
   - check.test.ts
 ---
 
 # Check: the verdict a check's result gives a criterion
 
-The functional spec of the rule `implement` runs as `scripts/rules.mjs check` (parent R103, R172, R176, R184, R203,
+The functional spec of the rule `code` runs as `scripts/rules.mjs check` (parent R103, R172, R176, R184, R203,
 R210). The test runner decides whether a criterion is met; what that result makes of the criterion, a verdict word, needs
 no judgment, so it is its own piece, with its code in `src/verdicts/check.ts` and its criteria in its vitest tests
 (parent R194). The runner supplies what it ran: the first result, the rerun results, what the check gave at the change's
@@ -16,13 +16,13 @@ base, and whether the change touched the criterion's inputs. `check` reuses `alr
 leaves what it does not decide to the agent: which tests and evals decide a criterion, the kind of a `strained`
 verdict (C22 of the criteria governance), and the reason of a `known-failing` one.
 
-- A1 (induced, from `check.ts`) `implement`, which turns each check's result into a verdict at the gate.
+- A1 (induced, from `check.ts`) `code`, which turns each check's result into a verdict at the gate.
 
 ## Use cases
 
 ### UC1 — Decide a criterion's verdict from its check's results (A1)
 
-- **Trigger:** a criterion's test or eval has run, and `implement` records its verdict.
+- **Trigger:** a criterion's test or eval has run, and `code` records its verdict.
 - **Entry node:** `C` in the check flowchart.
 - **Entry points:** `rules.mjs check --kind test|eval --run pass|fail|error|none [--rerun pass|fail]... [--base
   <verdict|none|pass|fail>] [--touched yes|no]` (primary).
@@ -57,22 +57,22 @@ flowchart TD
   af -->|E10: the change's own| st
 ```
 
-- E1 (induced, from implement.spec.md E28, parent R98) a criterion with no test or eval is `unevaluated`.
+- E1 (induced, from code.spec.md E28, parent R98) a criterion with no test or eval is `unevaluated`.
 - E2 (assumed) a run that gave no result, because the runner errored, decides nothing about the criterion, so it is
   `unevaluated`, which does not pass the gate: no spec statement says what an error makes of a criterion.
-- E3 (induced, from parent R172, implement.spec.md E33, E36) a check whose results differ on an unchanged state, the
+- E3 (induced, from parent R172, code.spec.md E33, E36) a check whose results differ on an unchanged state, the
   first run and its reruns together, is `flaky`, whichever way the first run went.
-- E4 (induced, from implement.spec.md E29) a criterion holds when its test or eval passes, on every run given.
-- E5 (induced, from implement.spec.md E34, E35) a failing eval counts only with a reproducing run attached, so with no
+- E4 (induced, from code.spec.md E29) a criterion holds when its test or eval passes, on every run given.
+- E5 (induced, from code.spec.md E34, E35) a failing eval counts only with a reproducing run attached, so with no
   rerun the failure decides nothing and the rule asks for the reruns.
 - E6 (assumed) a failure that counts needs the check's verdict at the base to be charged, and `--touched` when that
   verdict is `none` or `unevaluated`; without them the rule decides nothing and says which is missing.
-- E7 (induced, from implement.spec.md E32, E35) a failing test is its own evidence, so with every run failing it goes on
+- E7 (induced, from code.spec.md E32, E35) a failing test is its own evidence, so with every run failing it goes on
   to the base; a failing eval goes on once a rerun reproduced the failure.
-- E8 (induced, from implement.spec.md E37) a test that also fails when run at the base was already there: `known-failing`,
+- E8 (induced, from code.spec.md E37) a test that also fails when run at the base was already there: `known-failing`,
   reported apart from the change's own failures.
-- E9 (induced, from implement.spec.md E38) a test that passes when run at the base failed because of the change:
+- E9 (induced, from code.spec.md E38) a test that passes when run at the base failed because of the change:
   `strained`.
-- E10 (induced, from implement.spec.md E39 to E43, parent R176, R203, R210) an eval's standing row at the base is its
+- E10 (induced, from code.spec.md E39 to E43, parent R176, R203, R210) an eval's standing row at the base is its
   base verdict, and `already-failing` decides it as it does for any criterion: `known-failing` when already failing,
   `strained` otherwise. A test may also be given a base verdict.

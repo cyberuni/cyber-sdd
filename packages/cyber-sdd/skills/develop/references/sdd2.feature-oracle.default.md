@@ -18,7 +18,7 @@ across the spec set and the implementation set, and check each of these.
    criterion is `strained`, read what is missing or mis-drawn: the collaboration points at the wrong piece, or that
    criterion asks more than the design needs.
    When a collaboration could not carry out its design criterion, report it as thin: the workflow has `spec` record the finding
-   as the coverage mark, and sends it with its Ask, so `implement` returns that design criterion `unevaluated` whatever
+   as the coverage mark, and sends it with its Ask, so `code` returns that design criterion `unevaluated` whatever
    its test verdicts. You write no verdict and no mark. When a revised collaboration is no longer thin, say so, so the finding clears.
 4. **Reach.** Check that every feature the change touched is reviewed, including the ones nobody predicted, and the
    fan-out of an induced intent change (`develop.spec.md` E12, E20, E21).

@@ -5,7 +5,7 @@ import { dirname, join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { checkedOutElsewhere, saveFacts, uncommittedOf } from './save-facts.js'
 
-const script = resolve(import.meta.dirname, '../../skills/feature/scripts/rules.mjs')
+const script = resolve(import.meta.dirname, '../../skills/develop/scripts/rules.mjs')
 
 const spec = `# Stale
 

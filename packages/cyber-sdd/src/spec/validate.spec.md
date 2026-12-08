@@ -29,7 +29,7 @@ tests. A check that needs judgment is reported `manual`, and one whose condition
   presented as ready, the revision a review started from, a split commit, the project's tests.
 - **Success:** one result per check, `pass`, `fail` with each finding and its line, `manual`, or `na`, and a failing exit
   code when any check fails.
-- **serves:** feature#R6
+- **serves:** develop#R6
 - **Extensions:** none, every check has a result.
 
 ## Decision graph

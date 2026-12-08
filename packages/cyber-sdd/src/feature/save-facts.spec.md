@@ -2,14 +2,14 @@
 implements:
   - ../../.agents/spec/README.md
   - ../../.agents/spec/session/README.md
-  - ../../skills/feature/feature.spec.md
+  - ../../skills/develop/develop.spec.md
 tests:
   - save-facts.test.ts
 ---
 
 # Save facts: what a save and a resume read from the repository
 
-The functional spec of the rule `feature` runs as `scripts/rules.mjs save-facts` (parent R184, R194; feature.spec.md
+The functional spec of the rule `develop` runs as `scripts/rules.mjs save-facts` (parent R184, R194; develop.spec.md
 E76, E77, E81, E85; the session spec's R41, R43, R47, R51). A save records each statement with its state and each change
 not committed, so a later session continues without asking again; a resume tells the Council where a branch is checked
 out, and lists the feature's known issues (R47). Reading git state and the spec's statements needs no judgment, so it
@@ -17,14 +17,14 @@ is its own piece, with its code in `src/feature/save-facts.ts` and its criteria 
 files and edits nothing. The next step, each question answered or open, the tracker item, and every offer to the
 Council stay with the session.
 
-- A1 (induced, from `save-facts.ts`) `feature`, which reads these facts for `save` before it writes the checkpoint, and for `resume` before it
+- A1 (induced, from `save-facts.ts`) `develop`, which reads these facts for `save` before it writes the checkpoint, and for `resume` before it
   continues.
 
 ## Use cases
 
 ### UC1 — Read the facts of a save or a resume (A1)
 
-- **Trigger:** `/feature save` is about to write its checkpoint, or `/feature resume` has found the saved work.
+- **Trigger:** `/develop save` is about to write its checkpoint, or `/develop resume` has found the saved work.
 - **Entry node:** `Sf` in the save-facts flowchart.
 - **Entry points:** `rules.mjs save-facts <feature> [--branch <name>]` (primary), run at the project root.
 - **Inputs:** the feature, and the branch to look for in other checkouts (default: the checked-out one).
@@ -50,18 +50,18 @@ flowchart TD
   Sf -->|E8: any call| pure[No file is written]
 ```
 
-- E1 (induced, from the session spec's R41, feature.spec.md E83) the branch checked out and HEAD's commit are given, so
+- E1 (induced, from the session spec's R41, develop.spec.md E83) the branch checked out and HEAD's commit are given, so
   the checkpoint names the commit the work stood at; a detached HEAD has no branch.
-- E2 (induced, from feature.spec.md E76, E77, E81, the session spec's R43) the uncommitted changes are the files `git status`
+- E2 (induced, from develop.spec.md E76, E77, E81, the session spec's R43) the uncommitted changes are the files `git status`
   lists, tracked or untracked and not ignored, each staged, unstaged, or both, or untracked; with none, the count is 0,
   which is the checkpoint's "nothing is uncommitted".
 - E3 (assumed) the commits of the branch that its upstream branch lacks are listed, so a later session on another
   machine knows what is not pushed; a branch with no upstream, or a detached HEAD, reports `upstream: null` and no
   unpushed commits.
-- E4 (induced, from feature.spec.md E85, the session spec's R51) the other checkouts that have the named branch checked out
+- E4 (induced, from develop.spec.md E85, the session spec's R51) the other checkouts that have the named branch checked out
   are listed by path, from the repository's worktrees; the checkout the rule runs in is not one of them, and the
   branch named is the checked-out one unless `--branch` names another, as a resume names the saved work's.
-- E5 (induced, from feature.spec.md E87, the session spec's R41, parent K7) each statement of the feature's design spec,
+- E5 (induced, from develop.spec.md E87, the session spec's R41, parent K7) each statement of the feature's design spec,
   apart from the retired ones, is listed with its state, as settled when approved or directed and as unsettled when
   tentative, induced, or assumed, as `facts` reads them.
 - E6 (induced, from resume.md step 3, update.md step 3, `read.spec.md` E5 to E8) the known issues are those of `known-issues` over the

@@ -6,10 +6,10 @@ A project stays true to the Council's intent. (assumed)
 
 | Child | Skill | Loop |
 | --- | --- | --- |
-| [feature](feature/README.md) | `/feature` | the overall workflow: the Council's change to a feature |
-| [session](session/README.md) | `/feature save`, `/feature resume` | the Council's work on a feature survives a stop and continues later |
-| [spec](spec/README.md) | `spec` | the statements, called by name by feature only |
-| [implement](implement/README.md) | `implement` | the implementation, called by name by feature only |
+| [develop](develop/README.md) | `/develop` | the overall workflow: the Council's change to a feature |
+| [session](session/README.md) | `/develop save`, `/develop resume` | the Council's work on a feature survives a stop and continues later |
+| [spec](spec/README.md) | `spec` | the statements, called by name by develop only |
+| [implement](implement/README.md) | `implement` | the implementation, called by name by develop only |
 | [steer](steer/README.md) | `/steer` | the Oracle's: which features the product has |
 | [hone](hone/README.md) | `/hone` | the Architect's: the architecture |
 | [init](init/README.md) | `/init-sdd` | sets a repository up for SDD, at a different time from the loops |
@@ -19,7 +19,7 @@ How each skill is named is recorded in the skills' functional spec, `skills/skil
 
 ## Key terms
 
-Moved from [feature](feature/README.md) unchanged, with their states and IDs, because every child uses them.
+Moved from [develop](develop/README.md) unchanged, with their states and IDs, because every child uses them.
 
 - K1 (directed) Statement: one line of a spec with an ID and a state, such as a goal, a non-goal, a key term, a use
   case, an extension, or a criterion.
@@ -114,11 +114,11 @@ Every child that takes the Council's words meets these.
 - R5 (approved, G11): the result the Council judges lists each criterion placed from the Council's words, with its
   verdict, beside the purpose and the goals.
 
-Moved from [feature](feature/README.md) unchanged, with their states and IDs, because they hold for every child. A
+Moved from [develop](develop/README.md) unchanged, with their states and IDs, because they hold for every child. A
 statement that names a use case (`UC*`) means a use case of the child it is applied to.
 
 - R13 (approved): A change is charged only with the failures it caused: a criterion that was already failing is
-  reported apart from the change's own failures and does not block its gate (feature UC1.8). How a failure that was already there is
+  reported apart from the change's own failures and does not block its gate (develop UC1.8). How a failure that was already there is
   found is in the implementation controller's functional spec.
 - R53 (induced, from UC*, G7, K7): a change that conflicts with a settled statement goes to the Council, never
   resolved by an agent alone.
@@ -228,7 +228,7 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   the `sdd2.skill-method` setting (R128), `cyber-agentkit:skill`. This list is a set of instances of R194, not a
   closed list.
 - R188 (directed, the Council 2026-12-03, Q132 O125): sdd2 declares `repobuddy` as a dependency, as it declares
-  `cyber-agentkit` (`dependencies` in `plugin.json`): `/feature save` and `/feature resume` save and resume through
+  `cyber-agentkit` (`dependencies` in `plugin.json`): `/develop save` and `/develop resume` save and resume through
   `repobuddy:checkpoint`.
 - R185 (directed, the Council 2026-12-01, Q118 O99; revises R112 and O72; serves R113, R105; superseded in part, Q138, O157, O158, and Q140, 2026-12-03, see its last sentence): A mapping row the Oracle
   finds thin, its functional criteria together unable to deliver the design criterion, carries a coverage mark, and
@@ -278,7 +278,7 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   the script. Evidence:
   [`.research/deterministic-extraction/conclusion.md`](../../../../.research/deterministic-extraction/conclusion.md).
 - R195 (directed, agent choice accepted, Q135 D10; serves R192): The key that joins a design criterion to its
-  realization, its citations, and its verdicts is the citation ID, such as `feature#R1`, never free text.
+  realization, its citations, and its verdicts is the citation ID, such as `develop#R1`, never free text.
   [Evidence](../../../../.research/deterministic-extraction/conclusion.md), F1.
 - R196 (directed, agent choice accepted, Q135 D11; serves R82, R58): Each verdict row records the hashes of its inputs,
   so that a stale row is recomputed from them. [Evidence](../../../../.research/deterministic-extraction/conclusion.md), F2.
@@ -338,9 +338,9 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   mark with the Ask, such as `feature-a#R1, R2? thin: R1`, and `implement` returns a thin criterion `unevaluated`. The
   row records the hashes of its inputs (R196), so it is stale when the realization or the criterion changes. The
   workflow still never reads `realization.md` (R189), and controllers still never talk to each other (R192).
-- R213 (directed, the Council 2026-12-04, O181; Q161 O185, 2026-12-04: a reference setting; serves R70, R128): `feature` resolves its controllers by the setting
+- R213 (directed, the Council 2026-12-04, O181; Q161 O185, 2026-12-04: a reference setting; serves R70, R128): `develop` resolves its controllers by the setting
   `sdd2.controllers`, which defaults to `sdd2:spec` and `sdd2:implement`, and calls each controller by name with the
-  Skill tool. An eval case can then point the setting at stub controller skills in its fixture, so the feature evals
+  Skill tool. An eval case can then point the setting at stub controller skills in its fixture, so the develop evals
   test the call shapes and the handling of the replies, the contract, and not the controllers again, which cuts
   tokens. `sdd2.controllers` is a reference setting, layered plugin, user, repo, and managed like `sdd2.skill-method`,
   not a `config.json` value.
@@ -380,7 +380,7 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   code is split (directed, P33): see R189, R190, and the implementation controller's functional spec.
 
 How changes are managed, the procedure behind these outcomes, is in the functional specs beside the skills, in
-cyber-truss's terms: `skills/feature/feature.spec.md` for the workflow, and `skills/spec/spec.spec.md` and
+cyber-truss's terms: `skills/develop/develop.spec.md` for the workflow, and `skills/spec/spec.spec.md` and
 `skills/implement/implement.spec.md` for the controllers of the spec set and the implementation set.
 
 ## Open questions
@@ -391,12 +391,12 @@ None.
 
 Child specs:
 
-- [feature](feature/README.md), [session](session/README.md), [spec](spec/README.md), [implement](implement/README.md),
+- [develop](develop/README.md), [session](session/README.md), [spec](spec/README.md), [implement](implement/README.md),
   [steer](steer/README.md), [hone](hone/README.md), [init](init/README.md), [config](config/README.md)
 
 Functional specs:
 
-- [`skills/feature/feature.spec.md`](../../skills/feature/feature.spec.md), the workflow
+- [`skills/develop/develop.spec.md`](../../skills/develop/develop.spec.md), the workflow
 - [`skills/spec/spec.spec.md`](../../skills/spec/spec.spec.md), the spec set's controller
 - [`skills/implement/implement.spec.md`](../../skills/implement/implement.spec.md), the implementation set's
   controller

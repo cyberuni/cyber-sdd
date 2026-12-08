@@ -14,7 +14,7 @@ out to encode the wrong goal.
 This skill is spec-anchored: the spec stays and is compared against on every change. It is not scaffolding discarded
 after the build.
 
-Called by name by the workflow (`feature`), never by the Council: the workflow loads this skill with a call (Ask,
+Called by name by the workflow (`develop`), never by the Council: the workflow loads this skill with a call (Ask,
 Write, or Reconcile) or with a request to write, revise, backfill, review, split, or preview a design spec or to
 derive tests from one. It returns what the mode says: the spec folder it wrote or the findings of its review, and for
 a call, the shape controller.md gives.
@@ -203,7 +203,7 @@ what is wrong and what would fix it.
 
 ## Controller
 
-When the workflow (`feature`) calls it to place the Council's words, reconcile statements, or record
+When the workflow (`develop`) calls it to place the Council's words, reconcile statements, or record
 the verdicts `implement` returned, `spec` is the controller of the spec set: the only writer of the design spec's statements (the functional spec's are `implement`'s). Load
 [`references/controller.md`](references/controller.md) and follow it. It holds the five states and who may change each,
 the three calls Ask, Write, and Reconcile (with Ask on a new feature's intent, an edit, or a feature to deprecate or delete, and Write after a missed need, a failed verdict, a deprecation, a deletion, the Council's known-issue mark, the design verdicts `implement` returned, or the Oracle's thin finding), the verdict record those Writes fill, and the fresh-subagent review under Reconcile. The modes above work as before.

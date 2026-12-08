@@ -244,8 +244,8 @@ var SelectError = class extends Error {};
 const FULL = /^([a-z][a-z0-9-]*)#(R\d+(?:,R\d+)*)$/;
 const BARE = /^R\d+(?:,R\d+)*$/;
 /**
-* Reads design-criterion references: `feature#R1,R2` (R195). A token written as the Ask is, `feature#R1, R2?`, reaches
-* the CLI as `feature#R1,` and `R2?`: a trailing `,` or `?` is dropped, and a bare `R2` belongs to the feature before it.
+* Reads design-criterion references: `develop#R1,R2` (R195). A token written as the Ask is, `develop#R1, R2?`, reaches
+* the CLI as `develop#R1,` and `R2?`: a trailing `,` or `?` is dropped, and a bare `R2` belongs to the feature before it.
 */
 function parseRefs(tokens) {
 	const refs = [];
@@ -258,7 +258,7 @@ function parseRefs(tokens) {
 			feature = full[1];
 			ids = full[2].split(",");
 		} else if (BARE.test(token) && feature !== void 0) ids = token.split(",");
-		else throw new SelectError(`not a design-criterion reference (feature#R1,R2): ${raw}`);
+		else throw new SelectError(`not a design-criterion reference (develop#R1,R2): ${raw}`);
 		for (const criterion of ids) {
 			const key = `${feature}#${criterion}`;
 			if (!refs.some((r) => r.key === key)) refs.push({

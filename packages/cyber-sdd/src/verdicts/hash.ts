@@ -2,7 +2,7 @@
 // An input is a file, a folder, or one part of a Markdown file, named relative to the root. A file hashes by its bytes;
 // a folder by the sorted `<relative path>:<file hash>` lines of every file under it (`.git` and `node_modules` left
 // out); a part, `<file>.md#R7`, by the text of the statement `- R7 ...` with its indented lines, or of the section
-// whose heading ends in `R7` (as in `## feature#R7`), so a row rests on its own criterion and its own collaboration,
+// whose heading ends in `R7` (as in `## develop#R7`), so a row rests on its own criterion and its own collaboration,
 // not on the whole spec. A path or part that does not exist hashes as `missing`, so a deleted input makes the row
 // stale, and a created one does too.
 import { createHash } from 'node:crypto'

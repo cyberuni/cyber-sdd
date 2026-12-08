@@ -1,5 +1,5 @@
 ---
-description: The Architect's instructions for the feature workflow and implement, what a change is checked against for the architecture; a repository or user adds its own through config-sdd.
+description: The Architect's instructions for the develop workflow and implement, what a change is checked against for the architecture; a repository or user adds its own through config-sdd.
 tags: [sdd2, feature, implement, architect]
 ---
 

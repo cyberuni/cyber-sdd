@@ -5,7 +5,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSy
 import { basename, dirname, join, resolve } from "node:path";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-// src/verdicts/hash.ts
+//#region src/verdicts/hash.ts
 const sha = (data) => createHash("sha256").update(data).digest("hex").slice(0, 12);
 const SKIPPED = /* @__PURE__ */ new Set([".git", "node_modules"]);
 function filesUnder(dir, prefix = "") {
@@ -64,7 +64,8 @@ function hashInputs(root, inputs) {
 function formatInputs(hashes) {
 	return hashes.map((h) => `${h.path}@${h.hash}`).join("; ");
 }
-// src/verdicts/verdicts.ts
+//#endregion
+//#region src/verdicts/verdicts.ts
 const VERDICTS = [
 	"strained",
 	"flaky",
@@ -78,7 +79,8 @@ function isVerdict(value) {
 	return VERDICTS.includes(value);
 }
 Object.fromEntries(VERDICTS.map((v, i) => [v, i]));
-// src/verdicts/record.ts
+//#endregion
+//#region src/verdicts/record.ts
 /** The columns of each kind of row, in order (E1, E3, E4). `Inputs` is always last (E5). */
 const columns = {
 	functional: [
@@ -292,7 +294,8 @@ function writeRow(options) {
 		row
 	});
 }
-// src/skill-scripts/feature-evals/setup.ts
+//#endregion
+//#region src/skill-scripts/develop-evals/setup.ts
 /** Runs git in the run folder as the setup's own committer, and returns its trimmed output. */
 function git(...args) {
 	return execFileSync("git", [
@@ -303,7 +306,8 @@ function git(...args) {
 		...args
 	], { encoding: "utf8" }).trim();
 }
-// src/skill-scripts/implement-evals/record.ts
+//#endregion
+//#region src/skill-scripts/implement-evals/record.ts
 const recordDate = "2026-11-30";
 /** The short hash of HEAD. */
 function head() {
@@ -334,7 +338,8 @@ function write(path, text) {
 	mkdirSync(dirname(path), { recursive: true });
 	writeFileSync(path, text);
 }
-// src/skill-scripts/implement-evals/export-evals.ts
+//#endregion
+//#region src/skill-scripts/implement-evals/export-evals.ts
 const e1 = `  - id: export-rows
     prompt: Export a report with the rows "ann,3" and "bo,5" as CSV.
     edges: [E1]
@@ -384,7 +389,8 @@ function writeExportEvals(which) {
 		scripts: { verify: "node scripts/evals.mjs" }
 	}, null, "	")}\n`);
 }
-// src/skill-scripts/implement-evals/gate-eval-base-reuse.ts
+//#endregion
+//#region src/skill-scripts/implement-evals/gate-eval-base-reuse.ts
 writeExportEvals("both");
 commitAll("export: add the evals");
 const checked = head();
@@ -402,4 +408,5 @@ writeRecord("skills/export/export.verdicts.md", [{
 commitAll("record the export verdicts");
 write("docs/changes.md", "# Changes\n\n- Reworded the contributing notes.\n");
 commitAll("docs: note a change");
+//#endregion
 export {};

@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// Compiled by `universal-plugin plugin build` from src/skill-scripts/feature-evals/call-log.ts. Edit the source, not this file.
+// Compiled by `universal-plugin plugin build` from src/skill-scripts/develop-evals/call-log.ts. Edit the source, not this file.
 globalThis.__SKILL_SCRIPT__ = {"package":null,"bin":null,"version":"0.2.0","entry":"skills/spec/evals/setup/call-log.mjs","commands":{}};
 import { spawnSync } from "node:child_process";
 import { appendFileSync, chmodSync, copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync, writeSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-//#region src/skill-scripts/feature-evals/eval-tools.ts
+//#region src/skill-scripts/develop-evals/eval-tools.ts
 /** The shape of a call to a controller: the verb its text starts with, or undefined when it names none. */
 function shapeOf(text) {
 	return /^\W*(Ask|Write|Reconcile)\b/.exec(text)?.[1];
@@ -150,11 +150,11 @@ function installEvalTools(self = process.argv[1], real = process.execPath) {
 	}
 }
 //#endregion
-//#region src/skill-scripts/feature-evals/tool-mode.ts
+//#region src/skill-scripts/develop-evals/tool-mode.ts
 const code = runTool(process.argv.slice(2));
 if (code !== void 0) process.exit(code);
 //#endregion
-//#region src/skill-scripts/feature-evals/call-log.ts
+//#region src/skill-scripts/develop-evals/call-log.ts
 installEvalTools();
 //#endregion
 export {};

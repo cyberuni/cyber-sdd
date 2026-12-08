@@ -5,7 +5,7 @@ import { dirname, join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { changes, statementChanges } from './changes.js'
 
-const script = resolve(import.meta.dirname, '../../skills/feature/scripts/rules.mjs')
+const script = resolve(import.meta.dirname, '../../skills/develop/scripts/rules.mjs')
 
 const spec = (r1: string, extra = '') =>
 	`# Stale\n\nPurpose. (approved)\n\n## Criteria\n\n- R1 (approved) ${r1}\n- R2 (induced) second.\n${extra}`

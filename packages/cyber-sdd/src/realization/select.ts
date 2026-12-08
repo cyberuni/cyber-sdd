@@ -12,8 +12,8 @@ const FULL = /^([a-z][a-z0-9-]*)#(R\d+(?:,R\d+)*)$/
 const BARE = /^R\d+(?:,R\d+)*$/
 
 /**
- * Reads design-criterion references: `feature#R1,R2` (R195). A token written as the Ask is, `feature#R1, R2?`, reaches
- * the CLI as `feature#R1,` and `R2?`: a trailing `,` or `?` is dropped, and a bare `R2` belongs to the feature before it.
+ * Reads design-criterion references: `develop#R1,R2` (R195). A token written as the Ask is, `develop#R1, R2?`, reaches
+ * the CLI as `develop#R1,` and `R2?`: a trailing `,` or `?` is dropped, and a bare `R2` belongs to the feature before it.
  */
 export function parseRefs(tokens: readonly string[]): Ref[] {
 	const refs: Ref[] = []
@@ -28,7 +28,7 @@ export function parseRefs(tokens: readonly string[]): Ref[] {
 		} else if (BARE.test(token) && feature !== undefined) {
 			ids = token.split(',')
 		} else {
-			throw new SelectError(`not a design-criterion reference (feature#R1,R2): ${raw}`)
+			throw new SelectError(`not a design-criterion reference (develop#R1,R2): ${raw}`)
 		}
 		for (const criterion of ids) {
 			const key = `${feature}#${criterion}`

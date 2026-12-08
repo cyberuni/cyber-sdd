@@ -14,7 +14,7 @@ export type Revisions = {
 	stop: boolean
 }
 
-/** E3: the limit (feature.spec.md E29, E30). */
+/** E3: the limit (develop.spec.md E29, E30). */
 const REVISION_LIMIT = 2
 
 const escapeRe = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')

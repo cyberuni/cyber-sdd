@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Selects the tests a design criterion involves, from the feature's realization (implement.spec.md E66), and answers
 // which design criteria a change touches (E77). Machine output is JSON on stdout; `--verbose` adds the readable form on stderr.
-// Usage: select.mjs [--design] <feature#R1,R2>... [--root <dir>] [--verbose]
+// Usage: select.mjs [--design] <develop#R1,R2>... [--root <dir>] [--verbose]
 //   | select.mjs --touches [--piece <name>]... [--since <rev>] [<changed file>...] [--root <dir>] [--verbose]
 //   | select.mjs --check <feature> --design R1,R2 [--root <dir>]   (check.spec.md)
 //   | select.mjs --serves <piece or test>... [--root <dir>] [--verbose]   (serves.spec.md)

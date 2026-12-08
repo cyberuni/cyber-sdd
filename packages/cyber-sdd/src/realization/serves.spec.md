@@ -28,7 +28,7 @@ nothing. A change that began in a file, not a named piece or test, is `select.mj
 - **Inputs:** pieces and tests, and every realization under the root.
 - **Success:** for each name given, in order, the design criteria it serves, each with its edges and how the name
   matched, as JSON on stdout; a name that serves none has an empty list.
-- **serves:** feature#R102
+- **serves:** develop#R102
 - **Extensions:**
   - UC1.1 (induced, from `serves.ts`) A realization holds a malformed line: exit non-zero naming the file and line (E5).
   - UC1.2 (induced, from `serves.ts`) No name is given: a usage error (E6).

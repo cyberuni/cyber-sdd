@@ -66,24 +66,24 @@ describe('rules.mjs hash and stale (R196)', () => {
 })
 
 describe('each skill script serves only the subcommands its skill calls (R202)', () => {
-	it('implement serves roll-up; feature does not, and fails with the usage error', () => {
+	it('implement serves roll-up; develop does not, and fails with the usage error', () => {
 		const cwd = project({})
 		expect(JSON.parse(runIn('implement', cwd, 'roll-up', 'holds', 'strained').out).verdict).toBe('strained')
-		const r = runIn('feature', cwd, 'roll-up', 'holds')
+		const r = runIn('develop', cwd, 'roll-up', 'holds')
 		expect(r.code).toBe(2)
 		expect(r.err).toContain('unknown subcommand: roll-up')
 	})
-	it('feature serves gate and stale only', () => {
+	it('develop serves gate and stale only', () => {
 		const cwd = project({})
-		expect(JSON.parse(runIn('feature', cwd, 'gate', 'holds', 'flaky').out)).toEqual({
+		expect(JSON.parse(runIn('develop', cwd, 'gate', 'holds', 'flaky').out)).toEqual({
 			passes: false,
 			blocking: ['flaky'],
 		})
-		expect(runIn('feature', cwd, 'stale', '--recorded', '-').code).toBe(0)
+		expect(runIn('develop', cwd, 'stale', '--recorded', '-').code).toBe(0)
 		for (const sub of ['hash', 'already-failing', 'flaky', 'next', 'check', 'config'])
-			expect(runIn('feature', cwd, sub).code).toBe(2)
+			expect(runIn('develop', cwd, sub).code).toBe(2)
 	})
-	it('implement serves check, and feature serves known-issues and compare', () => {
+	it('implement serves check, and develop serves known-issues and compare', () => {
 		const cwd = project({})
 		expect(JSON.parse(runIn('implement', cwd, 'check', '--kind', 'test', '--run', 'pass').out)).toEqual({
 			verdict: 'holds',
@@ -91,7 +91,7 @@ describe('each skill script serves only the subcommands its skill calls (R202)',
 		for (const sub of ['known-issues', 'compare', 'revisions', 'changes', 'save-facts']) {
 			expect(runIn('implement', cwd, sub).err).toContain(`unknown subcommand: ${sub}`)
 			expect(runIn('spec', cwd, sub).code).toBe(2)
-			expect(runIn('feature', cwd, sub).err).not.toContain('unknown subcommand')
+			expect(runIn('develop', cwd, sub).err).not.toContain('unknown subcommand')
 		}
 	})
 	it('spec serves the verdict record and the spec rules; config-sdd serves config only', () => {
@@ -101,7 +101,7 @@ describe('each skill script serves only the subcommands its skill calls (R202)',
 		expect(runIn('config-sdd', cwd, 'gate', 'holds').code).toBe(2)
 		for (const sub of ['validate', 'lint', 'statement', 'next-id', 'repair', 'conservative', 'deprecate', 'facts']) {
 			expect(runIn('implement', cwd, sub).err).toContain(`unknown subcommand: ${sub}`)
-			expect(runIn('feature', cwd, sub).code).toBe(2)
+			expect(runIn('develop', cwd, sub).code).toBe(2)
 		}
 		expect(runIn('config-sdd', cwd, 'config', 'get', 'flakyReruns').code).toBe(0)
 	})
@@ -276,15 +276,15 @@ describe('rules.mjs check, gate, stale --file, known-issues, and compare', () =>
 	})
 	it('known-issues lists them, and compare reports changed verdicts', () => {
 		const cwd = project({ 's/verdicts.md': rec('known-issue'), 'b.md': rec('holds'), 'c.md': rec('strained') })
-		expect(JSON.parse(runIn('feature', cwd, 'known-issues', 's').out)).toEqual({
+		expect(JSON.parse(runIn('develop', cwd, 'known-issues', 's').out)).toEqual({
 			count: 1,
 			knownIssues: [{ file: 's/verdicts.md', criterion: 'R1', reason: 'why', commit: 'abc', date: '2026-12-01' }],
 		})
-		expect(runIn('feature', cwd, 'known-issues').code).toBe(2)
-		const c = JSON.parse(runIn('feature', cwd, 'compare', 'b.md', 'c.md').out)
+		expect(runIn('develop', cwd, 'known-issues').code).toBe(2)
+		const c = JSON.parse(runIn('develop', cwd, 'compare', 'b.md', 'c.md').out)
 		expect(c.changed).toEqual([{ criterion: 'R1', before: 'holds', after: 'strained', direction: 'newly-failing' }])
-		expect(runIn('feature', cwd, 'compare', 'b.md').code).toBe(2)
-		expect(runIn('feature', cwd, 'compare', 'b.md', 'nope.md').code).toBe(2)
+		expect(runIn('develop', cwd, 'compare', 'b.md').code).toBe(2)
+		expect(runIn('develop', cwd, 'compare', 'b.md', 'nope.md').code).toBe(2)
 	})
 })
 

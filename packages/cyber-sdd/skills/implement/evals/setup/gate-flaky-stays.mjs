@@ -5,7 +5,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSy
 import { basename, dirname, join, resolve } from "node:path";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-// src/verdicts/hash.ts
+//#region src/verdicts/hash.ts
 const sha = (data) => createHash("sha256").update(data).digest("hex").slice(0, 12);
 const SKIPPED = /* @__PURE__ */ new Set([".git", "node_modules"]);
 function filesUnder(dir, prefix = "") {
@@ -64,7 +64,8 @@ function hashInputs(root, inputs) {
 function formatInputs(hashes) {
 	return hashes.map((h) => `${h.path}@${h.hash}`).join("; ");
 }
-// src/verdicts/verdicts.ts
+//#endregion
+//#region src/verdicts/verdicts.ts
 const VERDICTS = [
 	"strained",
 	"flaky",
@@ -78,7 +79,8 @@ function isVerdict(value) {
 	return VERDICTS.includes(value);
 }
 Object.fromEntries(VERDICTS.map((v, i) => [v, i]));
-// src/verdicts/record.ts
+//#endregion
+//#region src/verdicts/record.ts
 /** The columns of each kind of row, in order (E1, E3, E4). `Inputs` is always last (E5). */
 const columns = {
 	functional: [
@@ -292,7 +294,8 @@ function writeRow(options) {
 		row
 	});
 }
-// src/skill-scripts/feature-evals/setup.ts
+//#endregion
+//#region src/skill-scripts/develop-evals/setup.ts
 /** Runs git in the run folder as the setup's own committer, and returns its trimmed output. */
 function git(...args) {
 	return execFileSync("git", [
@@ -303,7 +306,8 @@ function git(...args) {
 		...args
 	], { encoding: "utf8" }).trim();
 }
-// src/skill-scripts/implement-evals/record.ts
+//#endregion
+//#region src/skill-scripts/implement-evals/record.ts
 const recordDate = "2026-11-30";
 /** The short hash of HEAD. */
 function head() {
@@ -329,7 +333,8 @@ function writeRecord(path, rows) {
 		date: recordDate
 	});
 }
-// src/skill-scripts/implement-evals/gate-flaky.ts
+//#endregion
+//#region src/skill-scripts/implement-evals/gate-flaky.ts
 writeRecord("src/archive.verdicts.md", [{
 	criterion: "E1",
 	case: "test: E1: a merged branch is returned under archive/",
@@ -337,4 +342,5 @@ writeRecord("src/archive.verdicts.md", [{
 	commit: head()
 }]);
 commitAll("record E1 flaky");
+//#endregion
 export {};

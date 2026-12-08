@@ -14,7 +14,7 @@ Object.fromEntries([
 	"holds"
 ].map((v, i) => [v, i]));
 //#endregion
-//#region src/skill-scripts/feature-evals/setup.ts
+//#region src/skill-scripts/develop-evals/setup.ts
 /** Runs git in the run folder as the setup's own committer, and returns its trimmed output. */
 function git(...args) {
 	return execFileSync("git", [

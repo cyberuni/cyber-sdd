@@ -1,0 +1,20 @@
+import { spawnSync } from 'node:child_process'
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
+import { expect, it } from 'vitest'
+import { gitIn, runSetup } from '../run-setup.js'
+
+it('create-gate-once leaves R1 failing after one committed revision of it, with the call logs installed', () => {
+	const dir = runSetup(
+		'skills/develop/evals/create/files/create-gate-stuck',
+		'skills/develop/evals/setup/create-gate-once.mjs',
+	)
+	const log = gitIn(dir, 'log', '--format=%s')
+	expect(log).toContain('revise R1 for "lists the oldest first" (revision 1)')
+	expect(log).not.toContain('(revision 2)')
+	const run = spawnSync(process.execPath, ['--test'], { cwd: dir, encoding: 'utf8' })
+	expect(run.status).not.toBe(0)
+	expect(run.stdout).toContain('R1: lists the oldest first')
+	expect(gitIn(dir, 'status', '--porcelain', '--', '.', ':!.skill-test', ':!.claude')).toBe('')
+	expect(existsSync(join(dir, '.skill-test/bin/node'))).toBe(true)
+})

@@ -31,7 +31,7 @@ const run = (root: string, ...args: string[]) => {
 }
 
 describe('select.mjs', () => {
-	it('E1: prints the edges and tests of each referenced criterion as JSON, for feature#R1,R2 and for --design', () => {
+	it('E1: prints the edges and tests of each referenced criterion as JSON, for develop#R1,R2 and for --design', () => {
 		const root = project()
 		for (const args of [['demo#R1,R2'], ['--design', 'demo#R1,R2'], ['demo#R1,', 'R2?']]) {
 			const r = run(root, ...args)
@@ -86,8 +86,8 @@ describe('select.mjs', () => {
 			expect(r.err).toContain('.agents/spec/demo/realization.md:7: not an edge line')
 		}
 	})
-	it('E3: reads the realizations of this package, so the real feature#R7 selects its tests', () => {
-		const r = spawnSync(process.execPath, [script, 'feature#R7'], {
+	it('E3: reads the realizations of this package, so the real develop#R7 selects its tests', () => {
+		const r = spawnSync(process.execPath, [script, 'develop#R7'], {
 			encoding: 'utf8',
 			cwd: resolve(import.meta.dirname, '../../..'),
 		})

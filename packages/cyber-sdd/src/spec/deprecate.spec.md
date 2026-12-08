@@ -26,7 +26,7 @@ Council's and arrive with the call.
 - **Inputs:** the design spec, and the replacement the call named, if any.
 - **Success:** the front matter holds `deprecated: true` and the named `replaced-by`, or is unchanged, and the result says
   which, and what `replaced-by` was before when it changed.
-- **serves:** feature#R29
+- **serves:** develop#R29
 - **Extensions:** none, every state of the front matter has an outcome.
 
 ## Decision graph

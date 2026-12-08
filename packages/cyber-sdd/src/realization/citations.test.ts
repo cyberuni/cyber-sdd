@@ -14,7 +14,7 @@ const slug = (heading: string): string =>
 // R194: a script piece's spec and vitest tests are cited from the realization. Each cite must reach a spec heading, and
 // each `vitest tests` entry must name a test whose title starts with the edge ID it is cited as (`file#E3`).
 describe('the realization cites real specs and tests (R194)', () => {
-	for (const feature of ['feature', 'session']) {
+	for (const feature of ['develop', 'session']) {
 		const file = join(root, '.agents/spec', feature, 'realization.md')
 		const edges = parseRealization(readFileSync(file, 'utf8'), feature, file).flatMap((c) => c.edges)
 		it(`${feature}: every cite of a repository file reaches the file and its heading`, () => {

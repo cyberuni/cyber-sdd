@@ -9,8 +9,8 @@
 //   | stale --recorded <the row's Inputs cell> | stale --file <record> --marks | stale --file <record> --criterion <id> (read.spec.md)
 //   | already-failing --base <verdict|none> --touched <yes|no> | flaky --result pass|fail ...
 //   | leftovers <feature> [--file <removed path>]... [--in spec,code,test,document,realization,verdict] (delete/leftovers.spec.md)
-//   | revisions --criterion <ID> --check "<failing check>" [--feature <name>] (feature/revisions.spec.md)
-//   | changes <feature> [--since <rev>] (feature/changes.spec.md) | save-facts <feature> [--branch <name>] (feature/save-facts.spec.md)
+//   | revisions --criterion <ID> --check "<failing check>" [--feature <name>] (src/feature/revisions.spec.md)
+//   | changes <feature> [--since <rev>] (src/feature/changes.spec.md) | save-facts <feature> [--branch <name>] (src/feature/save-facts.spec.md)
 //   | next --standing <verdict|none> --run <verdict> | config get <key> | config set <key> <value> [--user]
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'

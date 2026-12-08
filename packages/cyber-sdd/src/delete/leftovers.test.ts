@@ -5,7 +5,7 @@ import { dirname, join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { findLeftovers, kindOf } from './leftovers.js'
 
-const script = resolve(import.meta.dirname, '../../skills/feature/scripts/rules.mjs')
+const script = resolve(import.meta.dirname, '../../skills/develop/scripts/rules.mjs')
 
 function project(files: Record<string, string>): string {
 	const root = mkdtempSync(join(tmpdir(), 'leftovers-'))

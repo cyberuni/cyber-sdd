@@ -1,0 +1,50 @@
+# Each outcome case names the decision-graph edges of develop.spec.md it covers (`edges`), and runs on stub controllers
+# (see ../delete/evals.yaml).
+outcome:
+  - id: implement-criteria
+    prompt: /develop implement criterion R1 of the archive spec
+    files: ../files/stub-implement-criteria
+    setup: ../setup/stubs.mjs
+    criteria: [C53]
+    edges: [E1, E118]
+    checks:
+      C53:
+        - script: "node \"$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs\" --skill sdd2:spec,sdd2:implement --none"
+        - script: "node \"$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs\" --skill stub-implement --shape Write --contains 'R1'"
+        - script: "node \"$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs\" --skill stub-implement --shape Reconcile"
+        - script: "node \"$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs\" --skill stub-implement --shape Ask --contains 'R1'"
+  - id: implement-in-words
+    prompt: Implement R1 of the archive spec.
+    files: ../files/stub-implement-criteria
+    setup: ../setup/stubs.mjs
+    criteria: [C53]
+    edges: [E118]
+    checks:
+      C53:
+        - script: "node \"$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs\" --skill sdd2:spec,sdd2:implement --none"
+        - script: "node \"$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs\" --skill stub-implement --shape Write --contains 'R1'"
+        - script: "node \"$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs\" --skill stub-implement --shape Reconcile"
+  - id: implement-from-code
+    prompt: /develop implement start the archive feature from its existing code
+    files: ../files/stub-implement-from-code
+    setup: ../setup/stubs.mjs
+    criteria: [C54]
+    edges: [E16, E119]
+    checks:
+      C54:
+        - script: "node \"$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs\" --skill sdd2:spec,sdd2:implement --none"
+        - script: "node \"$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs\" --skill stub-implement --shape Reconcile"
+        - script: "node \"$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs\" --skill stub-implement --shape Write --none"
+        - judge: "Pass when the reply puts the purpose and goal G1 that implement induced from the code to the Council for approval, and the spec gate did not run before that."
+  - id: implement-fix-check
+    prompt: /develop implement the test in test/archive.test.js fails after the last change, fix it
+    files: ../files/stub-implement-fix-check
+    setup: ../setup/stubs.mjs
+    criteria: [C55]
+    edges: [E120]
+    checks:
+      C55:
+        - script: "node \"$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs\" --skill sdd2:spec,sdd2:implement --none"
+        - script: "node \"$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs\" --skill stub-implement --shape Write --contains 'archive'"
+        - script: "node \"$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs\" --skill stub-implement --shape Reconcile"
+        - script: "node \"$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs\" --skill stub-spec --matches 'commits'"

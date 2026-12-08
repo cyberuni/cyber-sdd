@@ -1,7 +1,7 @@
 ---
 implements:
   - ../.agents/spec/README.md
-  - ../.agents/spec/feature/README.md
+  - ../.agents/spec/develop/README.md
   - ../.agents/spec/spec/README.md
   - ../.agents/spec/implement/README.md
   - ../.agents/spec/steer/README.md
@@ -25,10 +25,13 @@ capability it serves. (directed)
   skill takes it.
 - R3 (directed): a skill not yet built is a placeholder named as R1 and R2 say, so the name is fixed before its design
   spec is settled.
+- R4 (directed, the Council 2026-12-08, parent R217; Q178 O213): the workflow skill, once `feature`, is named `develop`, since
+  it names the act and not the thing worked on, and its design spec folder is `develop/`, so R1 still holds. Its verbs
+  are unchanged.
 
 | Design spec folder | Skill | State |
 | --- | --- | --- |
-| `feature/` | `feature` | built: create |
+| `develop/` | `develop` | built: create |
 | `spec/` | `spec` | built |
 | `implement/` | `implement` | built |
 | `steer/` | `steer` | placeholder |

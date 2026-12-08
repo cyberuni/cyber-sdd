@@ -9,14 +9,14 @@ tests:
 
 # Verdicts: the rules that turn results into verdicts
 
-The functional spec of the rules `implement` and `feature` run as `scripts/rules.mjs roll-up`, `gate`,
+The functional spec of the rules `implement` and `develop` run as `scripts/rules.mjs roll-up`, `gate`,
 `already-failing`, `flaky`, `next`, and `gate --script --row` (parent R174, R181, R172, R173, R176, R177, R182, R203, R210). They need no
 judgment: an agent decides which criteria a change touches and what a check returned, and these rules decide the rest.
 So they are their own piece, with their code in `src/verdicts/verdicts.ts` and their criteria in its vitest tests
 (parent R194).
 
 - A1 (induced, from `verdicts.ts`) `implement`, which rolls up, gates, and decides what a failure is charged to.
-- A2 (induced, from `verdicts.ts`) `feature`, which runs the gate over the verdicts `implement` returns.
+- A2 (induced, from `verdicts.ts`) `develop`, which runs the gate over the verdicts `implement` returns.
 
 ## Use cases
 
@@ -28,7 +28,7 @@ So they are their own piece, with their code in `src/verdicts/verdicts.ts` and t
 - **Inputs:** the verdicts of the functional criteria mapped to the design criterion, and whether the Oracle marked its
   coverage thin.
 - **Success:** the design criterion's verdict, and whether it is untraced or thin.
-- **serves:** feature#R7, feature#R102
+- **serves:** develop#R7, develop#R102
 - **Extensions:** none.
 
 ### UC2 — Decide whether a set of verdicts passes the gate (A1, A2)
@@ -38,7 +38,7 @@ So they are their own piece, with their code in `src/verdicts/verdicts.ts` and t
 - **Entry points:** `rules.mjs gate <verdict>...` (primary).
 - **Inputs:** the verdicts.
 - **Success:** whether the gate passes, and the verdicts that block it.
-- **serves:** feature#R7, feature#R102
+- **serves:** develop#R7, develop#R102
 - **Extensions:** none.
 
 ### UC3 — Decide whether a failure was already there (A1)
@@ -50,7 +50,7 @@ So they are their own piece, with their code in `src/verdicts/verdicts.ts` and t
   touched any of its inputs.
 - **Success:** whether the failure is already there, so it is marked `known-failing` and does not fail the gate, or is
   the change's own.
-- **serves:** feature#R102
+- **serves:** develop#R102
 - **Extensions:** none.
 
 ### UC4 — Decide whether a flaky criterion leaves flaky (A1)
@@ -60,7 +60,7 @@ So they are their own piece, with their code in `src/verdicts/verdicts.ts` and t
 - **Entry points:** `rules.mjs flaky --result pass|fail ...` (primary).
 - **Inputs:** the result of each rerun, in order; the number needed is `flakyReruns` from the config.
 - **Success:** `passing` or `flaky`, with the number needed and run.
-- **serves:** feature#R102
+- **serves:** develop#R102
 - **Extensions:** none.
 
 ### UC5 — Decide what a row reads after its check runs again (A1)
@@ -70,7 +70,7 @@ So they are their own piece, with their code in `src/verdicts/verdicts.ts` and t
 - **Entry points:** `rules.mjs next --standing <verdict|none> --run <verdict>` (primary).
 - **Inputs:** the standing verdict and the run's verdict.
 - **Success:** the verdict the row reads now, the run's verdict beside it, and the issue it cleared, if any.
-- **serves:** feature#R102
+- **serves:** develop#R102
 - **Extensions:** none.
 
 ### UC6 — Decide a whole gate in one call (A1)
@@ -82,7 +82,7 @@ So they are their own piece, with their code in `src/verdicts/verdicts.ts` and t
   check gave now, and whether the project's verify or test script passed.
 - **Success:** whether the gate passes, the verdicts that block it, each standing row's verdict now, and that the script
   failed when it did.
-- **serves:** feature#R7, feature#R102
+- **serves:** develop#R7, develop#R102
 - **Extensions:** none.
 
 ## Decision graph

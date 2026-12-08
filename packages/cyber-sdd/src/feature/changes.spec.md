@@ -1,22 +1,22 @@
 ---
 implements:
   - ../../.agents/spec/README.md
-  - ../../skills/feature/feature.spec.md
+  - ../../skills/develop/develop.spec.md
 tests:
   - changes.test.ts
 ---
 
 # Changes: what changed in a feature since a revision
 
-The functional spec of the rule `feature` runs as `scripts/rules.mjs changes` (parent R184, R194; feature.spec.md E45
-to E49; the feature design spec's R14, R22, R28). `update` finds which end changed by the statements the Council
-edited in the feature's spec, and the code changed since the spec last changed (feature.spec.md E46 to E49). Listing
+The functional spec of the rule `develop` runs as `scripts/rules.mjs changes` (parent R184, R194; develop.spec.md E45
+to E49; the develop design spec's R14, R22, R28). `update` finds which end changed by the statements the Council
+edited in the feature's spec, and the code changed since the spec last changed (develop.spec.md E46 to E49). Listing
 what differs and which end each difference sits at needs no judgment, so it is its own piece, with its code in
 `src/feature/changes.ts` and its criteria in its vitest tests. It reads git and files and edits nothing. What the
 changed code induces (`implement`'s Reconcile), whether a changed statement conflicts with another, and what to do
 with a change stay with the controllers and the Council.
 
-- A1 (induced, from `changes.ts`) `feature`, which finds which end changed on `update`, and what changed since a save on `resume`.
+- A1 (induced, from `changes.ts`) `develop`, which finds which end changed on `update`, and what changed since a save on `resume`.
 
 ## Use cases
 
@@ -29,7 +29,7 @@ with a change stay with the controllers and the Council.
 - **Success:** the feature's changed files, each with its status, kind, and end; each design-spec or functional-spec
   statement added, removed, or changed; the files no edge of the feature's realization stands on; the design criteria
   the changed files touch; and whether the spec end, the code end, or both changed.
-- **serves:** feature#R14, feature#R22, feature#R28
+- **serves:** develop#R14, develop#R22, develop#R28
 - **Extensions:**
   - UC1.1 (induced, from `changes.ts`) Nothing changed: the lists are empty and neither end is marked.
 
@@ -55,7 +55,7 @@ flowchart TD
   Ch -->|E6: any call| pure[No file is written]
 ```
 
-- E1 (induced, from update.md step 4, feature.spec.md E46) without a revision, the code, tests, and functional specs are
+- E1 (induced, from update.md step 4, develop.spec.md E46) without a revision, the code, tests, and functional specs are
   compared with the commit that last changed the design spec, and the design spec's statements with HEAD, so the
   statements changed since its last commit are found; with a revision, both are compared with it, as `resume` compares the
   saved commit with the working tree.
@@ -65,11 +65,11 @@ flowchart TD
   name and place as `leftovers` reads them, and its end is the code, since the implementation set holds them;
   other files, such as documents, are not listed. The commit that last changed the design spec leaves out the
   realization and the verdict records, which `implement` and `spec` write after it.
-- E3 (induced, from update.md step 4, feature.spec.md E47) the statements of each changed spec file, design or
+- E3 (induced, from update.md step 4, develop.spec.md E47) the statements of each changed spec file, design or
   functional, are compared with the file at the base revision by ID: a new ID is added, a missing one removed, and one
   whose state or words differ changed, saying whether the words differ (spaces and line breaks aside) and its state before
   and after. The Council's edits are the changed statements of the design spec.
-- E4 (induced, from feature.spec.md E49, the feature design spec's R28) the spec end changed when a statement of the
+- E4 (induced, from develop.spec.md E49, the develop design spec's R28) the spec end changed when a statement of the
   design spec was added, removed, or changed, and the code end when a code, test, functional-spec, or realization file of
   the feature changed; both is true when both did, and a verdict record changes neither end.
 - E5 (assumed) a changed file counts as the feature's when an edge of its realization stands on it, as `select.mjs

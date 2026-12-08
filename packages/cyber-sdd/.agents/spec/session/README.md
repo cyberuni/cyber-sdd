@@ -58,31 +58,31 @@ IDs are shared with the parent, [SDD](../README.md), whose criteria every use ca
 
 ### UC6
 
-- R41 (induced from UC6): after the Council saves its work on a feature, a later session, in another harness or on
+- R41 (induced, from UC6): after the Council saves its work on a feature, a later session, in another harness or on
   another machine, can continue the work from its next step (K12) without asking the Council again what it settled.
-- R42 (induced from UC6): when the Council saves its work on a feature, it is offered an update of the feature's
+- R42 (induced, from UC6): when the Council saves its work on a feature, it is offered an update of the feature's
   tracker item and a commit of the work.
-- R43 (induced from UC6.1): when the work being saved holds uncommitted changes, the Council is offered a commit of
+- R43 (induced, from UC6.1): when the work being saved holds uncommitted changes, the Council is offered a commit of
   each coherent unit, and what it declines is recorded as not committed.
-- R44 (induced from UC6.2): when the feature being saved has no tracker item, no tracker update is offered.
-- R45 (induced from UC6.3): when work on a feature is saved again, the earlier saved state is replaced, not
+- R44 (induced, from UC6.2): when the feature being saved has no tracker item, no tracker update is offered.
+- R45 (induced, from UC6.3): when work on a feature is saved again, the earlier saved state is replaced, not
   duplicated.
-- R46 (induced from UC6.4): when the Council declines both the tracker update and the commit, the work is saved
+- R46 (induced, from UC6.4): when the Council declines both the tracker update and the commit, the work is saved
   anyway.
 
 ### UC7
 
-- R47 (induced from UC7): when the Council resumes work on a feature that was saved, the work continues from its next
+- R47 (induced, from UC7): when the Council resumes work on a feature that was saved, the work continues from its next
   step (K12).
-- R48 (induced from UC7, K7): after work is resumed, every statement that was settled when it was saved is still
+- R48 (induced, from UC7, K7): after work is resumed, every statement that was settled when it was saved is still
   settled, and the Council is not asked again a question it answered.
-- R49 (induced from UC7.1, K9): when the repository changed since the work was saved, the statements the changes
+- R49 (induced, from UC7.1, K9): when the repository changed since the work was saved, the statements the changes
   affect are reconciled as an implementation edit is ([feature](../feature/README.md) R22) before the work continues, each gate verdict whose record
   no longer matches runs again, and when the changes already completed the work, the Council is told.
-- R50 (induced from UC7.2): when work on several features is saved, the Council is asked which to resume.
-- R51 (induced from UC7.3): when the saved work's branch is checked out in another checkout, the Council is told
+- R50 (induced, from UC7.2): when work on several features is saved, the Council is asked which to resume.
+- R51 (induced, from UC7.3): when the saved work's branch is checked out in another checkout, the Council is told
   where, and nothing changes in the current checkout.
-- R52 (induced from UC7.4): when no work is saved, the Council is told, and nothing changes.
+- R52 (induced, from UC7.4): when no work is saved, the Council is told, and nothing changes.
 
 
 ## Open questions

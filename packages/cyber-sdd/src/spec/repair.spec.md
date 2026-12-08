@@ -13,7 +13,7 @@ When two statements conflict, the state of each decides which, if either, an age
 the date decides. The decision needs no judgment, so it is its own piece, with its code in `src/spec/repair.ts` and its
 criteria in its vitest tests. It is a pure decision: it edits no file, and says nothing of how the change is worded.
 
-- A1 `spec`, which repairs conflicts in Reconcile.
+- A1 (induced, from `repair.ts`) `spec`, which repairs conflicts in Reconcile.
 
 ## Use cases
 
@@ -28,7 +28,7 @@ criteria in its vitest tests. It is a pure decision: it edits no file, and says 
   `spec.spec.md` that says so.
 - **serves:** feature#R19
 - **Extensions:**
-  - UC1.1 Two statements of one state have no date, or the same date: the answer is `undecided`, not a guess (E9).
+  - UC1.1 (induced, from `repair.ts`) Two statements of one state have no date, or the same date: the answer is `undecided`, not a guess (E9).
 
 ## Decision graph
 

@@ -20,8 +20,8 @@ criteria in its vitest tests (parent R194, R167); `implement` cites it from the 
 The grammar of an edge line is the statement-line form of parent R199, and the script reads it strictly: a line it
 cannot parse is an error, never a silent gap in a selection.
 
-- A1 `implement`, which runs the script over the references it was given.
-- A2 The Council, which runs it by hand to see what a criterion rests on.
+- A1 (induced, from `select.ts`) `implement`, which runs the script over the references it was given.
+- A2 (induced, from `select.ts`) The Council, which runs it by hand to see what a criterion rests on.
 
 ## Use cases
 
@@ -35,8 +35,8 @@ cannot parse is an error, never a silent gap in a selection.
   the tests of all criteria without repeats, as JSON on stdout.
 - **serves:** feature#R7, feature#R102
 - **Extensions:**
-  - UC1.1 A criterion has no section, or its feature has no realization: it is listed untraced, with no edges (E5).
-  - UC1.2 A reference is malformed: the script stops with a usage error and prints nothing (E2).
+  - UC1.1 (induced, from `select.ts`) A criterion has no section, or its feature has no realization: it is listed untraced, with no edges (E5).
+  - UC1.2 (induced, from `select.ts`) A reference is malformed: the script stops with a usage error and prints nothing (E2).
 
 ### UC2 — Find the design criteria a change touches (A1)
 
@@ -84,34 +84,34 @@ flowchart TD
   P -->|E16: prose before the first section, or under Untraced| skip[Ignored]
 ```
 
-- E1 (directed; the Council 2026-12-03, Q135 D10; from parent R195): a reference is `feature#R1,R2`, as the Ask writes it
+- E1 (directed, the Council 2026-12-03, Q135 D10, from parent R195): a reference is `feature#R1,R2`, as the Ask writes it
   (`feature#R1, R2?` reaches the script as `feature#R1,` and `R2?`), and a bare `R2` belongs to the feature before it.
   The key joining a criterion to its realization is the citation ID, never free text.
-- E2 (induced): a token that is not a reference, such as free text or a bare ID with no feature before it, is a usage
+- E2 (induced, from `select.ts`): a token that is not a reference, such as free text or a bare ID with no feature before it, is a usage
   error, and the script prints nothing.
-- E3 (directed; from implement.spec.md E66): a criterion with a section lists that section's edges in the order written,
+- E3 (directed, from implement.spec.md E66): a criterion with a section lists that section's edges in the order written,
   and the tests each carries: eval cases of a skill (`feature cases`) or vitest tests (`vitest tests`).
-- E4 (induced): a test that several edges carry is listed once, with each edge it comes from.
-- E5 (directed; from implement.spec.md E68): a criterion with no section, or whose feature has no `realization.md`, is
+- E4 (induced, from `select.ts`): a test that several edges carry is listed once, with each edge it comes from.
+- E5 (directed, from implement.spec.md E68): a criterion with no section, or whose feature has no `realization.md`, is
   listed as untraced with no edges and no tests; the roll-up reads it `unevaluated`.
-- E6 (induced): the tests of all the criteria, without repeats, are listed as the set to run.
-- E7 (induced; from implement.spec.md E77): a changed file touches an edge whose callee is a script when the file is that
+- E6 (induced, from `select.ts`): the tests of all the criteria, without repeats, are listed as the set to run.
+- E7 (induced, from implement.spec.md E77): a changed file touches an edge whose callee is a script when the file is that
   script's path or sits under it.
-- E8 (induced; from implement.spec.md E77): a changed file touches an edge whose callee is a piece when the file sits
+- E8 (induced, from implement.spec.md E77): a changed file touches an edge whose callee is a piece when the file sits
   under the folder of the file the edge's cite links to.
-- E9 (induced): a changed file touches an edge whose source names it, as in `from src/verdicts/verdicts.ts gate`.
-- E10 (induced): a piece named with `--piece` touches the edges that call it.
-- E11 (induced): a changed file that no edge stands on is listed as unmatched, so a caller sees what the index did not
+- E9 (induced, from `select.ts`): a changed file touches an edge whose source names it, as in `from src/verdicts/verdicts.ts gate`.
+- E10 (induced, from `select.ts`): a piece named with `--piece` touches the edges that call it.
+- E11 (induced, from `select.ts`): a changed file that no edge stands on is listed as unmatched, so a caller sees what the index did not
   cover.
-- E12 (directed; the Council 2026-12-03, Q135 D14; from parent R199): an edge line is
+- E12 (directed, the Council 2026-12-03, Q135 D14, from parent R199): an edge line is
   `- R<n>-E<m> (<state>[, <source>]...) <caller> -> <callee>: [<cite>](<link>).`, ending in `Tests: <owner> cases|tests
   `<id>`, ...`, in `The script has no piece spec yet.`, or in nothing; or, for a piece outside this repository, in `:`
   and a note. An edge may instead end its callee in `integration test `<file>` `<title>`.`, which carries that test
   and cites no piece; the test is listed as an `integration` test with the ID `<file>#<title>`.
-- E13 (directed; from parent R199, R184): a line in a section that is not an edge line is an error naming the file and
+- E13 (directed, from parent R199, R184): a line in a section that is not an edge line is an error naming the file and
   line; the script never skips it.
-- E14 (induced): an edge whose ID names another criterion than its section, or an edge ID that appears twice, is an
+- E14 (induced, from `select.ts`): an edge whose ID names another criterion than its section, or an edge ID that appears twice, is an
   error.
-- E15 (induced): a `##` heading that is neither `<feature>#R<n>` of the feature whose folder holds the file nor
+- E15 (induced, from `select.ts`): a `##` heading that is neither `<feature>#R<n>` of the feature whose folder holds the file nor
   `Untraced`, or a section that appears twice, is an error.
-- E16 (induced): the prose before the first section, and under `## Untraced`, is not parsed.
+- E16 (induced, from `select.ts`): the prose before the first section, and under `## Untraced`, is not parsed.

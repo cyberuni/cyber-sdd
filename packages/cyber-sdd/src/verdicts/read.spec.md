@@ -16,9 +16,9 @@ answer. They need no judgment, so they are their own piece, with their code in `
 criteria in its vitest tests (parent R194). A row the Council gave, `declined` or `known-issue`, is read differently
 (parent R215): it stands until its criterion's own statement changes, so the rule reads that one input and no other.
 
-- A1 `feature`, which sends the Oracle's thin marks that still stand with the Ask for verdicts, and lists a feature's
+- A1 (induced, from `read.ts`) `feature`, which sends the Oracle's thin marks that still stand with the Ask for verdicts, and lists a feature's
   known issues when work on it resumes.
-- A2 `implement`, which checks a standing row before trusting it.
+- A2 (induced, from `read.ts`) `implement`, which checks a standing row before trusting it.
 
 ## Use cases
 
@@ -35,7 +35,7 @@ criteria in its vitest tests (parent R194). A row the Council gave, `declined` o
   stands, or that its statement changed so the caller asks the Council again.
 - **serves:** feature#R102
 - **Extensions:**
-  - UC1.1 The record has no row for the criterion, or no such file: nothing is decided, and the error names it (E4).
+  - UC1.1 (induced, from `read.ts`) The record has no row for the criterion, or no such file: nothing is decided, and the error names it (E4).
 
 ### UC2 — List a feature's known issues (A1)
 

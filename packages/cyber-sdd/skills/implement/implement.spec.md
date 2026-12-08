@@ -21,8 +21,8 @@ realization itself and answers per design criterion (parent R192).
 Its criteria are this skill's eval cases (parent R167), each naming the edges below it covers (parent R169). Each
 edge's legend bullet keeps the state and provenance of the statement it came from.
 
-- A1 The workflow (`feature`), which calls the controller.
-- A2 The Council, which runs `/implement` on its own.
+- A1 (induced, from `SKILL.md`) The workflow (`feature`), which calls the controller.
+- A2 (induced, from `SKILL.md`) The Council, which runs `/implement` on its own.
 
 ## Use cases
 
@@ -68,9 +68,9 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   change is returned as conservative or not.
 - **serves:** feature#R22, feature#R23, feature#R25, feature#R26, feature#R38, feature#R77, feature#R101
 - **Extensions:**
-  - UC4.1 An induced statement conflicts with a settled statement: it goes to the Council, and the change is not
+  - UC4.1 (induced, from `SKILL.md`) An induced statement conflicts with a settled statement: it goes to the Council, and the change is not
     conservative.
-  - UC4.2 It cannot be told whether an induced statement is one already in the spec: it goes to the Council.
+  - UC4.2 (induced, from `SKILL.md`) It cannot be told whether an induced statement is one already in the spec: it goes to the Council.
 
 ### UC5 — Decide the criteria's verdicts (A1)
 
@@ -81,11 +81,11 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Success:** each criterion has a verdict, recorded beside its functional spec, and the gate passes.
 - **serves:** feature#R7, feature#R102
 - **Extensions:**
-  - UC5.1 A criterion has no test or eval: it is unevaluated, and the gate does not pass.
-  - UC5.2 The change caused a failure: the criterion is strained, and the gate does not pass.
-  - UC5.3 A failure that must be reproduced is not: the criterion is `flaky`, and the gate does not pass (E36, E59).
-  - UC5.4 The project's script fails, or the Council declined a criterion: the gate does not pass.
-  - UC5.5 A `flaky` criterion's check, run on its own `flakyReruns` times in a row, fails once: it stays `flaky`, and
+  - UC5.1 (induced, from `SKILL.md`) A criterion has no test or eval: it is unevaluated, and the gate does not pass.
+  - UC5.2 (induced, from `SKILL.md`) The change caused a failure: the criterion is strained, and the gate does not pass.
+  - UC5.3 (induced, from `SKILL.md`) A failure that must be reproduced is not: the criterion is `flaky`, and the gate does not pass (E36, E59).
+  - UC5.4 (induced, from `SKILL.md`) The project's script fails, or the Council declined a criterion: the gate does not pass.
+  - UC5.5 (induced, from `SKILL.md`) A `flaky` criterion's check, run on its own `flakyReruns` times in a row, fails once: it stays `flaky`, and
     the gate does not pass (E56).
 
 ### UC7 — Decide the design criteria's verdicts (A1)
@@ -99,7 +99,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   evidence, read from the realization by `implement` itself; for the Ask, the design criteria the change touches.
 - **serves:** feature#R7, feature#R102
 - **Extensions:**
-  - UC7.1 A design criterion has no collaboration graph in the realization, or the Ask carries the Oracle's thin mark
+  - UC7.1 (induced, from `SKILL.md`) A design criterion has no collaboration graph in the realization, or the Ask carries the Oracle's thin mark
     for it (`thin: R1`): it is `unevaluated`, and the gate does not pass (E68, E69).
 
 ### UC6 — Run the implementation set on its own (A2)
@@ -127,15 +127,15 @@ One row per kind of part the deletion reaches. Every Ask row changes nothing.
 | E6 | Write with a deletion | another feature's code or test that refers to what was removed | updated, and returned for reconcile as a change to the code |
 | E7 | Write with a deletion | another feature's document that refers to the feature | updated, and returned for reconcile |
 
-- E1 (induced; from R149, induced from parent R36, R40): an Ask returns the feature's own code and tests.
-- E2 (induced; from R149): an Ask returns each part of that code another feature also uses.
-- E3 (induced; from R149): an Ask returns each place in other features' code, tests, or documents that refers to it.
-- E4 (induced; from R150, induced from parent R35, R36, R38, R40): a deletion removes the code and tests no other
+- E1 (induced, from R149, induced from parent R36, R40): an Ask returns the feature's own code and tests.
+- E2 (induced, from R149): an Ask returns each part of that code another feature also uses.
+- E3 (induced, from R149): an Ask returns each place in other features' code, tests, or documents that refers to it.
+- E4 (induced, from R150, induced from parent R35, R36, R38, R40): a deletion removes the code and tests no other
   feature uses.
-- E5 (induced; from R150): a deletion keeps each part another feature uses.
-- E6 (induced; from R150): a deletion updates other features' code and tests that referred to what it removed, and
+- E5 (induced, from R150): a deletion keeps each part another feature uses.
+- E6 (induced, from R150): a deletion updates other features' code and tests that referred to what it removed, and
   returns those changes so the workflow reconciles them as a change to the code.
-- E7 (directed; the Council 2026-12-01, Q91; from R150, R149): a deletion updates other features' documents that
+- E7 (directed, the Council 2026-12-01, Q91, from R150, R149): a deletion updates other features' documents that
   refer to the deleted feature, as it does their code and tests, and returns those changes so the workflow reconciles
   them. What still refers to the feature in the realizations and verdict records is found by `scripts/rules.mjs
   leftovers`, specified in `src/delete/leftovers.spec.md` (parent R194).
@@ -158,18 +158,18 @@ flowchart TD
   custom --> ret
 ```
 
-- E8 (directed; the Council 2026-11-30, P33; from R163, R164): the Architect decides which pieces change or are
+- E8 (directed, the Council 2026-11-30, P33, from R163, R164): the Architect decides which pieces change or are
   added, each with its own functional spec; a piece that has one gets it updated, intent derived from the design
   criteria and then its criteria, before its code changes.
-- E9 (directed; the Council 2026-11-30, P33; from R163, R164): a piece with no functional spec gets one written,
+- E9 (directed, the Council 2026-11-30, P33, from R163, R164): a piece with no functional spec gets one written,
   intent then criteria, before its code is written.
-- E10 (directed; the Council 2026-11-30, P33; from R164): code that is not an agent skill is changed so each of the
+- E10 (directed, the Council 2026-11-30, P33, from R164): code that is not an agent skill is changed so each of the
   piece's criteria, its tests or eval cases (parent R167), is met.
-- E11 (directed; the Council 2026-11-30: "user can customize how to implement skills"; from R128): code that is an
+- E11 (directed, the Council 2026-11-30: "user can customize how to implement skills", from R128): code that is an
   agent skill is built or changed by the method the reference `sdd2.skill-method` names, never by hand.
-- E12 (directed; the Council 2026-11-30: "We default to use /cyber-agentkit:skill"; from R128): with no override,
+- E12 (directed, the Council 2026-11-30: "We default to use /cyber-agentkit:skill", from R128): with no override,
   that method is the `skill` skill of `cyber-agentkit`.
-- E13 (directed; the Council 2026-11-30; from R128): a repository or a user that replaced the reference through
+- E13 (directed, the Council 2026-11-30, from R128): a repository or a user that replaced the reference through
   `config-sdd` gets the method it names.
 
 ### Black-box outcome
@@ -183,11 +183,9 @@ flowchart TD
   fc --> row
 ```
 
-- E14 (directed; the Council 2026-11-30, O72, revised by the Council 2026-12-03, O157 and O158; from R166, R165,
-  parent R112, R190): a design outcome that needs a black-box test is written by the Builder as an integration test on
+- E14 (directed, the Council 2026-11-30, O72, revised by the Council 2026-12-03, O157 and O158, from R166, R165, parent R112, R190): a design outcome that needs a black-box test is written by the Builder as an integration test on
   an edge of the realization.
-- E15 (directed; the Council 2026-11-30, P33, revised by the Council 2026-12-03, O157 and O158; from R165, parent
-  R189, R190, R209): every referenced design criterion gets a collaboration graph in `realization.md`, written by the
+- E15 (directed, the Council 2026-11-30, P33, revised by the Council 2026-12-03, O157 and O158, from R165, parent R189, R190, R209): every referenced design criterion gets a collaboration graph in `realization.md`, written by the
   Architect, its edges citing a piece's intent part or carrying an integration test. The edges are induced from how the
   code is split; a newer induction overrides one, and an edge the Council approves or directs is settled.
 
@@ -202,8 +200,8 @@ flowchart TD
   S -->|E17: any other statement| induced[Returned as induced, for spec]
 ```
 
-- E16 (directed; from R90): an induced purpose or goal is marked for the Council's approval before the spec gate.
-- E17 (directed; from R90): every induced statement is returned to the workflow for the spec controller, naming its
+- E16 (directed, from R90): an induced purpose or goal is marked for the Council's approval before the spec gate.
+- E17 (directed, from R90): every induced statement is returned to the workflow for the spec controller, naming its
   source as a file and a symbol, and none is written to a spec.
 
 ```mermaid
@@ -214,10 +212,10 @@ flowchart TD
   M -->|E20: it cannot be told| ask[Returned as a conflict for the Council]
 ```
 
-- E18 (approved; from parent R61): an induced statement that serves the same use case and judges the same thing as a
+- E18 (approved, from parent R61): an induced statement that serves the same use case and judges the same thing as a
   spec statement is that statement.
-- E19 (approved; from parent R61): an induced statement no spec statement matches is a new one.
-- E20 (approved; from parent R61): when it cannot be told whether they are the same, it is returned as a conflict
+- E19 (approved, from parent R61): an induced statement no spec statement matches is a new one.
+- E20 (approved, from parent R61): when it cannot be told whether they are the same, it is returned as a conflict
   for the Council.
 
 ```mermaid
@@ -227,9 +225,9 @@ flowchart TD
   C -->|E22: one conflicts with a settled statement| notc[The change is returned as not conservative, with the conflict for the Council]
 ```
 
-- E21 (directed; from R91): the change is conservative when the induced statements agree with every settled
+- E21 (directed, from R91): the change is conservative when the induced statements agree with every settled
   statement.
-- E22 (directed; from R91, parent R53, R67): otherwise it is not, and the conflict goes to the Council naming only the
+- E22 (directed, from R91, parent R53, R67): otherwise it is not, and the conflict goes to the Council naming only the
   smallest set of statements that conflict.
 
 ```mermaid
@@ -243,15 +241,15 @@ flowchart TD
   A -->|E27: an improvement beyond the change's scope| prop[Proposed apart from the change, which is not charged with it]
 ```
 
-- E23 (directed; from R108): code that uses a changed interface is updated to it, so the code's interfaces stay
+- E23 (directed, from R108): code that uses a changed interface is updated to it, so the code's interfaces stay
   consistent.
-- E24 (directed; from R108): an interface no other code uses changes no other code.
-- E25 (induced; revised by an agent, cold review 2026-11-30, F21, and from the Council's decision P27; from R110): a
+- E24 (directed, from R108): an interface no other code uses changes no other code.
+- E25 (induced, revised by an agent, cold review 2026-11-30, F21, and from the Council's decision P27, from R110): a
   fresh subagent given the Architect's instructions checks the changed code's structure against the architecture as
   part of reconciling it.
-- E26 (approved; Q74, revised by the Council, P27 and P33; from R110, parent R105): what the change got wrong
+- E26 (approved, Q74, revised by the Council, P27 and P33, from R110, parent R105): what the change got wrong
   against the architecture is reconciled.
-- E27 (approved; Q74, revised by the Council, P27 and P33; from parent R105, R13): a wider improvement it sees is
+- E27 (approved, Q74, revised by the Council, P27 and P33, from parent R105, R13): a wider improvement it sees is
   proposed apart from the change, which is charged only with what it caused.
 
 ### Verdicts
@@ -297,61 +295,61 @@ flowchart TD
 
 E54, E57, E58, E62, and E115 are decided before the other edges from `V`.
 
-- E28 (induced; from R98, R92, revised by an agent, cold review 2026-11-30, F20): a criterion with no test or eval
+- E28 (induced, from R98, R92, revised by an agent, cold review 2026-11-30, F20): a criterion with no test or eval
   is unevaluated.
-- E29 (directed; P26, confirmed by the Council, Q77; from R92): the runner runs the project's tests and evals over
+- E29 (directed, P26, confirmed by the Council, Q77, from R92): the runner runs the project's tests and evals over
   each functional criterion, and a criterion holds when its test or eval passes; no subagent judges one.
-- E30 (approved; Q59, revised by the Council, F17 and O55; from R82, R98): a `holds` that rests on unsettled
+- E30 (approved, Q59, revised by the Council, F17 and O55, from R82, R98): a `holds` that rests on unsettled
   statements names them in its row.
-- E31 (approved; Q59, revised by the Council, F17 and O55; from R82): a `holds` on settled statements alone names
+- E31 (approved, Q59, revised by the Council, F17 and O55, from R82): a `holds` on settled statements alone names
   none.
-- E32 (directed; P26, confirmed by the Council, Q77; from R92, parent R68): a failing deterministic test is its own
+- E32 (directed, P26, confirmed by the Council, Q77, from R92, parent R68): a failing deterministic test is its own
   evidence.
-- E33 (directed; P26, confirmed by the Council, Q77; from R92, parent R68): a flaky test's failure counts only when a
+- E33 (directed, P26, confirmed by the Council, Q77, from R92, parent R68): a flaky test's failure counts only when a
   rerun reproduces it.
-- E34 (directed; P26, confirmed by the Council, Q77; from R92, parent R68): a failing eval counts only with a
+- E34 (directed, P26, confirmed by the Council, Q77, from R92, parent R68): a failing eval counts only with a
   reproducing run attached.
-- E35 (directed; P26, confirmed by the Council, Q77; from R92): a reproduced failure is counted and goes on to the
+- E35 (directed, P26, confirmed by the Council, Q77, from R92): a reproduced failure is counted and goes on to the
   base check.
-- E36 (directed; the Council 2026-12-01, Q92; from R92, parent R172): a failure a rerun does not reproduce is a
+- E36 (directed, the Council 2026-12-01, Q92, from R92, parent R172): a failure a rerun does not reproduce is a
   check giving different results on an unchanged state, so the criterion is `flaky`.
-- E37 (approved; F16; from R103): a test that also fails when run at the base was already there, and is marked
+- E37 (approved, F16, from R103): a test that also fails when run at the base was already there, and is marked
   known-failing with its reason, apart from the change's own failures.
-- E38 (approved; F16; from R103, R98): a test that passes at the base failed by the change, and is strained.
-- E39 (approved; F16, and Q59 revised by the Council, F17 and O55; from R103, R82): an eval reuses the verdict
+- E38 (approved, F16, from R103, R98): a test that passes at the base failed by the change, and is strained.
+- E39 (approved, F16, and Q59 revised by the Council, F17 and O55, from R103, R82): an eval reuses the verdict
   recorded at the base, a row that still stands there; a failing one makes the criterion known-failing.
-- E40 (approved; F16; from R103, R82): a base row that holds makes the criterion strained.
-- E41 (directed; the Council 2026-12-01, Q93 O86; from R82, R103, parent R176): an eval whose base row reads as
+- E40 (approved, F16, from R103, R82): a base row that holds makes the criterion strained.
+- E41 (directed, the Council 2026-12-01, Q93 O86, from R82, R103, parent R176): an eval whose base row reads as
   unevaluated, because one of its inputs no longer hashes as the row recorded (parent R196), or because the row records no
   hashes, counts as having no base verdict, and E42 and E43 decide
   it.
-- E42 (approved; F16; from R103): with no base verdict, a failure is already there when the change touched none of
+- E42 (approved, F16, from R103): with no base verdict, a failure is already there when the change touched none of
   the criterion's inputs: the statements and the implementation it was derived from.
-- E43 (approved; F16; from R103): with no base verdict, a change that touched one of those inputs caused it.
-- E54 (directed; the Council 2026-12-01, Q92, Q105, Q106; from parent R172, R175): a criterion whose standing row
+- E43 (approved, F16, from R103): with no base verdict, a change that touched one of those inputs caused it.
+- E54 (directed, the Council 2026-12-01, Q92, Q105, Q106, from parent R172, R175): a criterion whose standing row
   reads `flaky` has its check run on its own `flakyReruns` times in a row, a value read from the config file (5 by
   default).
-- E55 (directed; the Council 2026-12-01, Q92; from parent R172): when every one of those runs passes, the criterion
+- E55 (directed, the Council 2026-12-01, Q92, from parent R172): when every one of those runs passes, the criterion
   leaves `flaky` and is decided as a passing check.
-- E56 (directed; the Council 2026-12-01, Q92; from parent R172): when any of those runs fails, it stays `flaky`.
-- E57 (directed; the Council 2026-12-01, Q95; from parent R177, R173): a criterion the Council declined stays
+- E56 (directed, the Council 2026-12-01, Q92, from parent R172): when any of those runs fails, it stays `flaky`.
+- E57 (directed, the Council 2026-12-01, Q95, from parent R177, R173): a criterion the Council declined stays
   `declined` when its check runs again, and when its code or its check changes; the run's verdict is recorded beside
   it, and only the Council lifts the decline, until the criterion's own statement changes (E115).
-- E58 (directed; the Council 2026-12-01, Q98, Q107; from parent R173): a failing criterion the Council marked
+- E58 (directed, the Council 2026-12-01, Q98, Q107, from parent R173): a failing criterion the Council marked
   `known-issue`, with its reason, stays `known-issue`, and stays through a change to its code or its check, until the
   criterion's own statement changes (E115); the runner never gives that verdict itself.
-- E62 (directed; the Council 2026-12-01, Q110; from parent R182): a criterion whose standing row reads `known-issue`
+- E62 (directed, the Council 2026-12-01, Q110, from parent R182): a criterion whose standing row reads `known-issue`
   and whose check now passes becomes `holds`, and its row notes the known issue it cleared.
-- E63 (directed; the Council 2026-12-01, Q111; from parent R183, R173): a call from the workflow carries the criterion,
+- E63 (directed, the Council 2026-12-01, Q111, from parent R183, R173): a call from the workflow carries the criterion,
   the Council's `known-issue` mark, and the Council's reason, and `implement` writes the mark with the reason to that
   criterion's row in `<name>.verdicts.md`. `implement` never marks a criterion `known-issue` itself (E58).
-- E64 (directed; the Council 2026-12-01, Q111; from parent R183, R173): run on its own by the Council, `implement`
+- E64 (directed, the Council 2026-12-01, Q111, from parent R183, R173): run on its own by the Council, `implement`
   takes the mark and the reason from the Council and writes them to the same row.
 - E115 (directed, the Council 2026-12-08, Q168 O190; from parent R215): a `declined` or `known-issue` row stands until
   its criterion's own statement changes; a change to its code, its check, or its other inputs does not stale it. When
   the statement changed, the row no longer stands: the decline or the mark is no longer in force, `implement` returns
   the criterion to the caller as needing the Council's decision again, and does not carry the old verdict forward.
-- E61 (induced; split by an agent 2026-12-01 out of E42 and E43, approved in F16; from R103): a failure with no base verdict goes to whether the change
+- E61 (induced, split by an agent 2026-12-01 out of E42 and E43, approved in F16, from R103): a failure with no base verdict goes to whether the change
   touched one of the criterion's inputs.
 
 The record (approved, Q59, revised by the Council, F17 and O55, from R82; and directed, the Council 2026-12-01, Q94,
@@ -373,8 +371,8 @@ flowchart TD
   J -->|E45: a model decides it| judge[A judge model that did not write the work decides it, and the row records that model]
 ```
 
-- E44 (directed; P26, confirmed by the Council, Q77; from R92, R99): a deterministic check is decided by the runner.
-- E45 (directed; P26, confirmed by the Council, Q77; from R99, R111): a verdict a model decides uses a judge model
+- E44 (directed, P26, confirmed by the Council, Q77, from R92, R99): a deterministic check is decided by the runner.
+- E45 (directed, P26, confirmed by the Council, Q77, from R99, R111): a verdict a model decides uses a judge model
   that did not write the work, and records the judge model, so a judge that wrote the work can be found.
 
 ### Design criteria's verdicts
@@ -389,16 +387,15 @@ flowchart TD
   Ix -->|E77: the change began in the code| rev[Answered from the reverse index of the realizations, from the changed files to the design criteria they carry out]
 ```
 
-- E65 (directed; the Council 2026-12-03, Q137 O136; from parent R192, R189): given references to design criteria,
+- E65 (directed, the Council 2026-12-03, Q137 O136, from parent R192, R189): given references to design criteria,
   `implement` reads the realization itself; the workflow forwards only the references and opens no realization.
-- E66 (directed; the Council 2026-12-03, Q137 O136, and its idea of 2026-12-02: "the impl controller only need to run a
-  filtered list of check/test"; from parent R192, R184): the tests involved are selected by `scripts/select.mjs`, which
+- E66 (directed, the Council 2026-12-03, Q137 O136, and its idea of 2026-12-02: "the impl controller only need to run a filtered list of check/test", from parent R192, R184): the tests involved are selected by `scripts/select.mjs`, which
   reads them off the realization's edges and prints them per criterion as JSON. It is its own piece, specified in
   `src/realization/select.spec.md` (parent R194), and it fails on a realization line its grammar does not accept.
-- E67 (directed; the Council 2026-12-03, Q137 O136; from parent R192, R195): `implement` returns one verdict per
+- E67 (directed, the Council 2026-12-03, Q137 O136, from parent R192, R195): `implement` returns one verdict per
   design criterion, keyed by its citation ID, with the edge and test verdicts as evidence; it never returns a verdict
   per functional criterion for a design reference.
-- E77 (directed; the Council 2026-12-03, Q137 O136; from parent R192): when the change began in the code, `implement`
+- E77 (directed, the Council 2026-12-03, Q137 O136, from parent R192): when the change began in the code, `implement`
   answers an Ask for the design criteria it touches from the reverse index of the realizations (`scripts/select.mjs
   --touches`), and the workflow then asks for those criteria's verdicts.
 
@@ -424,27 +421,26 @@ It takes each edge and test verdict exactly as the functional verdicts above dec
 | E75 | one | each failing one is `known-issue`, and the rest hold | `known-issue` | passes |
 | E76 | one | the failing ones are both `known-failing` and `known-issue`, and the rest hold | `known-issue` | passes |
 
-- E68 (directed; from `feature.spec.md` E100, parent R112): a design criterion with no collaboration graph in the
+- E68 (directed, from `feature.spec.md` E100, parent R112): a design criterion with no collaboration graph in the
   realization is `unevaluated` and listed as untraced.
-- E69 (directed; the Council 2026-12-03, Q155 O171, and 2026-12-04, Q160 O178; from `feature.spec.md` E108, E114, parent
-  R208, R212): an Ask for design criteria may carry the Oracle's thin mark after the references, such as
+- E69 (directed, the Council 2026-12-03, Q155 O171, and 2026-12-04, Q160 O178, from `feature.spec.md` E108, E114, parent R208, R212): an Ask for design criteria may carry the Oracle's thin mark after the references, such as
   `feature-a#R1, R2? thin: R1`. A design criterion the mark names is `unevaluated` whatever its test verdicts are, and
   is listed as marked thin; one the mark does not name is decided from its verdicts as usual, so a mark that is
   gone from the Ask has cleared. `implement` takes the mark from the Ask alone: it never reads `verdicts.md` for it,
   and it writes no mark.
-- E70 (directed; from `feature.spec.md` E101): a design criterion holds when every verdict over its realization holds.
-- E71 (directed; from `feature.spec.md` E102, parent R112): it is strained when one verdict over its realization is
+- E70 (directed, from `feature.spec.md` E101): a design criterion holds when every verdict over its realization holds.
+- E71 (directed, from `feature.spec.md` E102, parent R112): it is strained when one verdict over its realization is
   strained.
-- E72 (directed; from `feature.spec.md` E103, parent R13, R112): it is known-failing, not strained, when its only
+- E72 (directed, from `feature.spec.md` E103, parent R13, R112): it is known-failing, not strained, when its only
   failing verdicts are known-failing.
-- E73 (directed; the Council 2026-12-01, Q98, parent R174; from `feature.spec.md` E104, parent K9): when a verdict is
+- E73 (directed, the Council 2026-12-01, Q98, parent R174, from `feature.spec.md` E104, parent K9): when a verdict is
   unevaluated or declined and none is strained or flaky, the design criterion is `unevaluated` when one is, otherwise
   `declined`.
-- E74 (directed; the Council 2026-12-01, Q92 and Q98, parent R172, R174; from `feature.spec.md` E105): when a verdict
+- E74 (directed, the Council 2026-12-01, Q92 and Q98, parent R172, R174, from `feature.spec.md` E105): when a verdict
   is flaky and none is strained, the design criterion is `flaky`.
-- E75 (directed; the Council 2026-12-01, Q98, parent R173, R174; from `feature.spec.md` E106): when each failing verdict
+- E75 (directed, the Council 2026-12-01, Q98, parent R173, R174, from `feature.spec.md` E106): when each failing verdict
   is a known issue the Council accepted and the rest hold, the design criterion is `known-issue`.
-- E76 (directed; the Council 2026-12-01, Q109; from `feature.spec.md` E107, parent R181): when its failing verdicts are
+- E76 (directed, the Council 2026-12-01, Q109, from `feature.spec.md` E107, parent R181): when its failing verdicts are
   both `known-failing` and `known-issue`, and the rest hold, the design criterion is `known-issue`, so it is still
   listed on resume.
 
@@ -460,16 +456,15 @@ It takes each edge and test verdict exactly as the functional verdicts above dec
 | E59 | passes | one is `flaky` | does not pass |
 | E60 | passes | one is `known-issue`, a verdict only the Council gives, and the rest as in E46 | passes |
 
-- E46 (induced; from R98, R82, R13, C26 of the criteria governance; revised by an agent with evidence, F20, and by
-  an agent 2026-12-01 from parent R173): only `holds`, `known-failing`, and `known-issue` (E60) pass a gate (parent
+- E46 (induced, from R98, R82, R13, C26 of the criteria governance, revised by an agent with evidence, F20, and by an agent 2026-12-01 from parent R173): only `holds`, `known-failing`, and `known-issue` (E60) pass a gate (parent
   K9).
-- E47 (induced; from R98): a `strained` criterion, an unmet one of a kind per C22, does not pass.
-- E48 (induced; from R98): an `unevaluated` criterion does not pass.
-- E49 (induced; from R98): a `declined` criterion does not pass, and the runner never gives that verdict.
-- E50 (directed; P26, confirmed by the Council, Q77; from R92): the gate passes only when the project's verify or test
+- E47 (induced, from R98): a `strained` criterion, an unmet one of a kind per C22, does not pass.
+- E48 (induced, from R98): an `unevaluated` criterion does not pass.
+- E49 (induced, from R98): a `declined` criterion does not pass, and the runner never gives that verdict.
+- E50 (directed, P26, confirmed by the Council, Q77, from R92): the gate passes only when the project's verify or test
   script passes.
-- E59 (directed; the Council 2026-12-01, Q92; from parent R172): a `flaky` criterion does not pass.
-- E60 (directed; the Council 2026-12-01, Q98; from parent R173, K9): a `known-issue` criterion passes the gate.
+- E59 (directed, the Council 2026-12-01, Q92, from parent R172): a `flaky` criterion does not pass.
+- E60 (directed, the Council 2026-12-01, Q98, from parent R173, K9): a `known-issue` criterion passes the gate.
 
 ### Run on its own
 
@@ -481,11 +476,11 @@ flowchart TD
   O -->|E53: a check fails after the workflow handed off| tri[The failure is triaged and the fix reconciled, its statements sent up through spec]
 ```
 
-- E51 (directed; Q64, and parent R70; from the intent): run on its own, it acts as the workflow for the
+- E51 (directed, Q64, and parent R70, from the intent): run on its own, it acts as the workflow for the
   implementation set and gives the same outcome, writing no statement itself.
-- E52 (directed; the Council 2026-11-29, the implement design spec's use cases; from R90): the purpose and goals of a
+- E52 (directed, the Council 2026-11-29, the implement design spec's use cases, from R90): the purpose and goals of a
   feature started from code are induced and go to the Council for approval before the spec gate.
-- E53 (directed; the Council 2026-11-29, the implement design spec's use cases): a failure found after handoff, such
+- E53 (directed, the Council 2026-11-29, the implement design spec's use cases): a failure found after handoff, such
   as a failing CI check, is fixed through SDD: the fix is induced into statements and sent up through the spec.
 
 ## Retired statements

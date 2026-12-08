@@ -16,7 +16,7 @@ takes judgment (parent R61), so it is not decided here, and the answer is `undec
 `src/spec/conservative.ts` and the criteria in its vitest tests. It is a pure decision: it edits no file, and judges
 no verdict (K11).
 
-- A1 `spec`, which returns whether a Reconcile's change is conservative (`spec.spec.md` E59 to E61).
+- A1 (induced, from `conservative.ts`) `spec`, which returns whether a Reconcile's change is conservative (`spec.spec.md` E59 to E61).
 
 ## Use cases
 
@@ -32,7 +32,7 @@ no verdict (K11).
   statements to ask the Council about.
 - **serves:** feature#R20
 - **Extensions:**
-  - UC1.1 A settled statement keeps its ID with other words: the answer is `undecided`, and the question is whether it is
+  - UC1.1 (induced, from `conservative.ts`) A settled statement keeps its ID with other words: the answer is `undecided`, and the question is whether it is
     still the same statement (E5).
 
 ## Decision graph

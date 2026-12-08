@@ -19,9 +19,9 @@ piece-spec test (`piece-spec.test.ts`), which holds every piece spec under `src/
 as the coverage source. A vitest test can also cover an edge of a skill's functional spec when the test decides exactly
 what the edge says; its title then names the spec as well as the edge (parent R214). Whether a test that names an edge decides it is not read here: that stays with the Oracle.
 
-- A1 The repository's `verify`, which fails a change that leaves an edge of a functional spec uncovered or names one the
+- A1 (induced, from `coverage.ts`) The repository's `verify`, which fails a change that leaves an edge of a functional spec uncovered or names one the
   graph does not declare.
-- A2 `implement`, which reads an eval case's `edges` to know what the case decides.
+- A2 (induced, from `coverage.ts`) `implement`, which reads an eval case's `edges` to know what the case decides.
 
 ## Use cases
 
@@ -35,7 +35,7 @@ what the edge says; its title then names the spec as well as the edge (parent R2
 - **Success:** for each spec, its declared edges, the uncovered ones, and the unknown ones, as lines or as JSON; exit 0
   when no spec has an uncovered or unknown edge, 1 otherwise.
 - **Extensions:**
-  - UC1.1 No spec declares any edge: a line says so and the exit is 0 (E13).
+  - UC1.1 (induced, from `coverage.ts`) No spec declares any edge: a line says so and the exit is 0 (E13).
 
 ### UC2 — Read the edges a spec declares and the edges a test source names (A1)
 
@@ -86,11 +86,9 @@ flowchart TD
   the next `## ` heading is not read.
 - E5 (assumed): a line that starts with `## ` inside a code fence does not end the section, so a Mermaid block or an
   example cannot cut the graph short.
-- E6 (induced, from `src/edges/coverage.ts`, parent R167; revised, directed, the Council 2026-12-08, Q169 O191: an eval
-  case is not the only coverage of a functional spec's edge, see E15): an eval case covers the edges its `edges` field names, in any
+- E6 (induced, from `src/edges/coverage.ts`, parent R167; revised as directed by the Council 2026-12-08, Q169 O191: an eval case is not the only coverage of a functional spec's edge, see E15): an eval case covers the edges its `edges` field names, in any
   list of cases of the evals file (`trigger`, `outcome`, or another).
-- E7 (induced, from `coverage.ts` and `piece-spec.test.ts`, parent R194; revised, directed, the Council 2026-12-08,
-  Q169 O191): a vitest test whose title starts with an edge ID and a colon (`E4: ...`) covers that edge of a piece spec,
+- E7 (induced, from `coverage.ts` and `piece-spec.test.ts`, parent R194; revised as directed by the Council 2026-12-08, Q169 O191): a vitest test whose title starts with an edge ID and a colon (`E4: ...`) covers that edge of a piece spec,
   so a piece spec's tests are its coverage source, and it covers no edge of a functional spec: the piece-spec test does
   not count a title that starts with a spec's name.
 - E8 (induced, from the `check:edges` changeset): a declared edge no case or test names is uncovered.

@@ -16,7 +16,7 @@ judgment, so it is its own piece, with its code in `src/feature/revisions.ts` an
 reads git and edits nothing. Whether a failure is the same failure, and what revising again means, stay with the
 workflow.
 
-- A1 `feature`, which counts the revisions of a failure before it revises again or stops.
+- A1 (induced, from `revisions.ts`) `feature`, which counts the revisions of a failure before it revises again or stops.
 
 ## Use cases
 
@@ -32,7 +32,7 @@ workflow.
   subject, and number, and whether the limit of two is reached.
 - **serves:** feature#R54, feature#R78
 - **Extensions:**
-  - UC1.1 The history has no revision of that failure: the count is 0 and the workflow revises.
+  - UC1.1 (induced, from `revisions.ts`) The history has no revision of that failure: the count is 0 and the workflow revises.
 
 ## Decision graph
 

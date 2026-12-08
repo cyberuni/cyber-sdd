@@ -17,9 +17,9 @@ references needs no judgment, so it is its own piece, with its code in `src/dele
 its vitest tests (parent R194). It reads files and edits nothing; what to do with a reference, and whether a hit of the
 bare name is a real reference, stay with the controller that holds it.
 
-- A1 `feature`, which searches the specs, code, tests, and documents after the removal; it never opens a realization
+- A1 (induced, from `leftovers.ts`) `feature`, which searches the specs, code, tests, and documents after the removal; it never opens a realization
   (E17), so it asks for those kinds only.
-- A2 `implement`, which searches the realizations and verdict records after the removal.
+- A2 (induced, from `leftovers.ts`) `implement`, which searches the realizations and verdict records after the removal.
 
 ## Use cases
 
@@ -34,7 +34,7 @@ bare name is a real reference, stay with the controller that holds it.
   matched, file, and line, and each path that should be gone and is not.
 - **serves:** feature#R36
 - **Extensions:**
-  - UC1.1 A kind is not one of the six: a usage error (E3).
+  - UC1.1 (induced, from `leftovers.ts`) A kind is not one of the six: a usage error (E3).
 
 ## Decision graph
 

@@ -99,17 +99,17 @@ K1 to K11 are in the parent, [SDD](../README.md), and hold for every child.
   UC2.1), the implementation follows, and the Council has the
   statements it edited and the result to judge.
 - Extensions:
-  - UC2.1 (induced from G7): the edit conflicts with another settled statement of the same feature. The conflict
+  - UC2.1 (induced, from G7): the edit conflicts with another settled statement of the same feature. The conflict
     goes to the Council before the edit is checked against other features.
-  - UC2.2 (induced from G7): the edit conflicts with a settled statement of another feature. The conflict goes to
+  - UC2.2 (induced, from G7): the edit conflicts with a settled statement of another feature. The conflict goes to
     the Council.
-  - UC2.3 (induced from K7): the edit conflicts with an unsettled statement. The agent revises that statement and
+  - UC2.3 (induced, from K7): the edit conflicts with an unsettled statement. The agent revises that statement and
     records that it overrode it.
   - UC2.4 (approved): the edit is a conservative change (K11), such as a rewording or a split. The spec changes and
     passes its gate; the implementation does not change.
   - UC2.5 (assumed): the edit changes the purpose so far that it no longer describes this feature. The Council is
     asked whether to update this feature or create a new one (UC1).
-  - UC2.6 (induced from UC1.4): a gate fails. As in UC1.4.
+  - UC2.6 (induced, from UC1.4): a gate fails. As in UC1.4.
   - UC2.7 (assumed): the named feature does not exist. The Council is told, and nothing changes.
 
 ### UC3 — Update a feature by editing its implementation (A1)
@@ -120,14 +120,14 @@ K1 to K11 are in the parent, [SDD](../README.md), and hold for every child.
 - Success (induced from G3, G6, G8): a complete change holds the edit. Each statement newly induced from the edit is
   reconciled with the spec, and the Council has the statements that changed and the result to judge.
 - Extensions:
-  - UC3.1 (induced from G7): a statement induced from the edit conflicts with a settled statement. The conflict
+  - UC3.1 (induced, from G7): a statement induced from the edit conflicts with a settled statement. The conflict
     goes to the Council, which keeps the edit and approves the new statement, or keeps the settled statement and the
     edit is undone.
   - UC3.2 (directed): the edit induces a changed purpose or goal. It goes to the Council for approval before the
     spec gate.
   - UC3.3 (approved): the edit is a conservative change (K11), such as a refactor. No settled statement changes, and
     only the implementation gate runs.
-  - UC3.4 (induced from K5): the edit conflicts only with unsettled statements. The newer induction replaces them,
+  - UC3.4 (induced, from K5): the edit conflicts only with unsettled statements. The newer induction replaces them,
     and the agent records that it did.
   - UC3.5 (directed): the Council also edited statements in the same change. Both run as in UC2 and UC3 in
     parallel, and meet in one reconciled state.
@@ -159,7 +159,7 @@ K1 to K11 are in the parent, [SDD](../README.md), and hold for every child.
 - Success (induced from G5): a complete change in which the feature's spec, implementation, and tests are gone, and
   no other spec or implementation refers to them.
 - Extensions:
-  - UC5.1 (induced from G7): a settled statement of another feature depends on it. The conflict goes to the
+  - UC5.1 (induced, from G7): a settled statement of another feature depends on it. The conflict goes to the
     Council.
   - UC5.2 (assumed): an unsettled statement or an implementation of another feature depends on it. The agent
     revises it, records that it did, and it is reconciled as in UC3.
@@ -190,61 +190,61 @@ IDs are shared with the parent, [SDD](../README.md), whose criteria every use ca
 
 ### UC1
 
-- R6 (induced from UC1, G1): when the Council asks for a new feature and states its intent in prose, the result is a
+- R6 (induced, from UC1, G1): when the Council asks for a new feature and states its intent in prose, the result is a
   complete change (K9) that holds the new feature's spec and its implementation.
-- R7 (induced from UC1, G6): the result of creating a feature names each unsettled statement the feature rests on
+- R7 (induced, from UC1, G6): the result of creating a feature names each unsettled statement the feature rests on
   (each one that its criteria or implementation was derived from), beside its purpose and its goals.
-- R8 (induced from UC1.1): when the intent for a new feature overlaps an existing feature, the Council is asked
+- R8 (induced, from UC1.1): when the intent for a new feature overlaps an existing feature, the Council is asked
   whether to update that feature or create a new one.
-- R9 (induced from UC1.2, G7): when the intent for a new feature conflicts with a settled statement of another
+- R9 (induced, from UC1.2, G7): when the intent for a new feature conflicts with a settled statement of another
   feature, the conflict goes to the Council.
-- R10 (induced from UC1.3): when the intent for a new feature is too vague to state a single purpose, the Council is
+- R10 (induced, from UC1.3): when the intent for a new feature is too vague to state a single purpose, the Council is
   asked to narrow it, or to split it into several features.
-- R11 (induced from UC1.5, G2): when the Council restates or clarifies what it wants after a created feature missed
+- R11 (induced, from UC1.5, G2): when the Council restates or clarifies what it wants after a created feature missed
   its need, its words are placed as the parent's R1 says and run as an update of that feature.
-- R12 (induced from UC1.5): when every criterion of a created feature passed and the result still missed the
+- R12 (induced, from UC1.5): when every criterion of a created feature passed and the result still missed the
   Council's need, the repair goes to the feature's intent or its criteria, not to the implementation alone.
 
 ### UC2
 
-- R14 (induced from UC2, G2): when the Council edits, adds, removes, or approves a statement in a feature's spec, or
+- R14 (induced, from UC2, G2): when the Council edits, adds, removes, or approves a statement in a feature's spec, or
   states in prose a change to one, the result is a complete change (K9) that holds the edit, and the implementation
   follows it.
-- R15 (induced from UC2, G2): after an edit of a statement, each statement the Council edited is approved, and each
+- R15 (induced, from UC2, G2): after an edit of a statement, each statement the Council edited is approved, and each
   unsettled statement derived from one is revised to agree with it; a settled derived statement goes to the Council,
   as in UC2.1.
-- R16 (induced from UC2, G6): the result of an update by statement edit gives the Council the statements it edited and
+- R16 (induced, from UC2, G6): the result of an update by statement edit gives the Council the statements it edited and
   the result to judge.
-- R17 (induced from UC2.1, G7): when an edit conflicts with another settled statement of the same feature, the
+- R17 (induced, from UC2.1, G7): when an edit conflicts with another settled statement of the same feature, the
   conflict goes to the Council before the edit is checked against other features.
-- R18 (induced from UC2.2, G7): when an edit conflicts with a settled statement of another feature, the conflict goes
+- R18 (induced, from UC2.2, G7): when an edit conflicts with a settled statement of another feature, the conflict goes
   to the Council.
-- R19 (induced from UC2.3, K7): when an edit conflicts with an unsettled statement, the agent revises that unsettled
+- R19 (induced, from UC2.3, K7): when an edit conflicts with an unsettled statement, the agent revises that unsettled
   statement as K7 allows and records that it overrode it.
-- R20 (induced from UC2.4, K11): when an edit to a spec is a conservative change, such as a rewording or a split, the
+- R20 (induced, from UC2.4, K11): when an edit to a spec is a conservative change, such as a rewording or a split, the
   spec changes and passes its gate, and the implementation does not change.
-- R21 (induced from UC2.5): when an edit changes a feature's purpose so far that it no longer describes that feature,
+- R21 (induced, from UC2.5): when an edit changes a feature's purpose so far that it no longer describes that feature,
   the Council is asked whether to update this feature or create a new one.
 - R71 (assumed): when the Council names a feature to update by statement edit and the feature does not exist, the
   Council is told and nothing changes.
 
 ### UC3
 
-- R22 (induced from UC3, G3): when the Council has edited a feature's implementation and asks for the spec to follow,
+- R22 (induced, from UC3, G3): when the Council has edited a feature's implementation and asks for the spec to follow,
   the result is a complete change (K9) in which each statement newly induced from the edit is reconciled with the
   spec.
-- R23 (induced from UC3, G6): the result of an update by implementation edit gives the Council the statements that
+- R23 (induced, from UC3, G6): the result of an update by implementation edit gives the Council the statements that
   changed and the result to judge.
-- R24 (induced from UC3.1, G7): when a statement induced from an implementation edit conflicts with a settled
+- R24 (induced, from UC3.1, G7): when a statement induced from an implementation edit conflicts with a settled
   statement, the conflict goes to the Council, and the outcome is either that the edit is kept and the new statement
   is approved, or that the settled statement is kept and the edit is undone.
 - R25 (directed): A purpose or goal induced from an implementation goes to the Council for approval before the spec
   gate.
-- R26 (induced from UC3.3, K11): when an implementation edit is a conservative change, such as a refactor, no settled
+- R26 (induced, from UC3.3, K11): when an implementation edit is a conservative change, such as a refactor, no settled
   statement changes, and only the implementation gate runs.
-- R27 (induced from UC3.4, K5): when a statement induced from an implementation edit conflicts only with unsettled
+- R27 (induced, from UC3.4, K5): when a statement induced from an implementation edit conflicts only with unsettled
   statements, the newer induction replaces them, and the agent records that it did.
-- R28 (induced from UC3.5): when the Council edited statements and the implementation in the same change, the result
+- R28 (induced, from UC3.5): when the Council edited statements and the implementation in the same change, the result
   is one reconciled state in which the spec and the implementation agree and each statement the Council edited is
   approved.
 - R75 (assumed): when the Council names a feature whose implementation it edited and the feature does not exist, the
@@ -255,54 +255,54 @@ IDs are shared with the parent, [SDD](../README.md), whose criteria every use ca
 
 ### UC4
 
-- R29 (induced from UC4, G4): when the Council deprecates a feature, the feature's spec is marked deprecated and names
+- R29 (induced, from UC4, G4): when the Council deprecates a feature, the feature's spec is marked deprecated and names
   its replacement, if one was named.
-- R30 (induced from UC4, G4): after a feature is deprecated, the feature still works: its criteria keep the verdicts
+- R30 (induced, from UC4, G4): after a feature is deprecated, the feature still works: its criteria keep the verdicts
   they had before.
-- R31 (induced from UC4, G8): after a feature is deprecated, a later agent reading the feature's spec or its
+- R31 (induced, from UC4, G8): after a feature is deprecated, a later agent reading the feature's spec or its
   implementation can tell that the feature is going: the spec is marked deprecated and names its
   replacement.
-- R32 (induced from UC4.1): when the replacement the Council names for a deprecated feature does not exist, the
+- R32 (induced, from UC4.1): when the replacement the Council names for a deprecated feature does not exist, the
   Council is asked whether to create it first or deprecate without it.
-- R33 (induced from UC4.2): when other features depend on a feature being deprecated, the Council is shown which, and
+- R33 (induced, from UC4.2): when other features depend on a feature being deprecated, the Council is shown which, and
   the deprecation goes ahead.
-- R34 (induced from UC4.3): when the Council asks to deprecate a feature that is already deprecated, the Council is
+- R34 (induced, from UC4.3): when the Council asks to deprecate a feature that is already deprecated, the Council is
   told and nothing changes, unless it names a different replacement.
 - R72 (assumed): when the Council names a feature to deprecate and the feature does not exist, the Council is told
   and nothing changes.
-- R73 (induced from UC4, G4, K9): when the Council deprecates a feature, the result is a complete change (K9).
+- R73 (induced, from UC4, G4, K9): when the Council deprecates a feature, the result is a complete change (K9).
 
 ### UC5
 
-- R35 (induced from UC5, G5): when the Council deletes a feature, the result is a complete change (K9) in which the
+- R35 (induced, from UC5, G5): when the Council deletes a feature, the result is a complete change (K9) in which the
   feature's spec, implementation, and tests are gone.
-- R36 (induced from UC5, G5): after a feature is deleted, no other spec or implementation refers to the deleted
+- R36 (induced, from UC5, G5): after a feature is deleted, no other spec or implementation refers to the deleted
   feature's spec, implementation, or tests.
-- R37 (induced from UC5.1, G7): when a settled statement of another feature depends on a feature being deleted, the
+- R37 (induced, from UC5.1, G7): when a settled statement of another feature depends on a feature being deleted, the
   conflict goes to the Council.
-- R38 (induced from UC5.2, UC3): when only an unsettled statement or an implementation of another feature depends on a
+- R38 (induced, from UC5.2, UC3): when only an unsettled statement or an implementation of another feature depends on a
   feature being deleted, the agent revises that unsettled statement as K7 allows, records that it did, and it is reconciled as an implementation edit is
   (R22).
-- R39 (induced from UC5.3): when the Council deletes a feature that was not deprecated first, the Council is warned,
+- R39 (induced, from UC5.3): when the Council deletes a feature that was not deprecated first, the Council is warned,
   and the deletion goes ahead.
-- R40 (induced from UC5.4): when part of a deleted feature's implementation is shared with another feature, only the
+- R40 (induced, from UC5.4): when part of a deleted feature's implementation is shared with another feature, only the
   part no other feature uses is removed.
 - R74 (assumed): when the Council names a feature to delete and the feature does not exist, the Council is told and
   nothing changes.
 
 ### UC8
 
-- R100 (induced from UC8, G9; revised by an agent from the Council's decision P27, 2026-11-30): when a change touches
+- R100 (induced, from UC8, G9, revised by an agent from the Council's decision P27, 2026-11-30): when a change touches
   features, the Oracle reviews every feature it touched, across sets (R105), against what the product is for, and a
   conflict with a settled statement goes to the Council. The Oracle writes no verdict (R116).
-- R101 (induced from UC8, G10; revised by an agent from the Council's decision P27, 2026-11-30): when a change reaches
+- R101 (induced, from UC8, G10, revised by an agent from the Council's decision P27, 2026-11-30): when a change reaches
   a rung (R105), the Architect checks the structure within that rung's set against the architecture.
-- R102 (induced from UC8.2, G9, G10, R13): a failure against the purpose or the architecture that was already there
+- R102 (induced, from UC8.2, G9, G10, R13): a failure against the purpose or the architecture that was already there
   before the change is reported apart and does not block the gate.
 
 ### Every use case
 
-- R54 (induced from UC1.4, UC1.7, UC2.6, G7): when a gate fails, the agent revises unsettled statements (as K7
+- R54 (induced, from UC1.4, UC1.7, UC2.6, G7): when a gate fails, the agent revises unsettled statements (as K7
   allows) or the implementation, and a fix that needs a settled statement changed goes to the Council; after two
   failed revisions of the same failure it stops revising and the failure goes to the Council (UC1.7). It revises an
   unsettled statement only with evidence that the statement, not the code, was wrong, and lists each such revision in
@@ -317,7 +317,7 @@ parent, [SDD](../README.md).
 
 ## Open questions
 
-- Q65 (revised by an agent, cold review 2026-11-30, F28): The assumed statements (G4, A2 to A4, UC1.7, UC2.5,
+- Q65: (revised by an agent, cold review 2026-11-30, F28) The assumed statements (G4, A2 to A4, UC1.7, UC2.5,
   UC2.7, UC3.6 to UC3.8, UC4.1 to UC4.4, UC5.2, UC5.4, UC5.5, UC8, R71, R72, and R74 to R78, and the criteria induced only from them, such as R100 to R102 from UC8) are kept unconfirmed by the Council's choice, to see how far the workflow
   gets with the least input (2026-11-30). The result of each change lists the ones it rests on (R7).
 - Q66: Statements placed before the parent's R3 do not cite where the Council's words are. They are known-failing against

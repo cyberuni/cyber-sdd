@@ -16,8 +16,8 @@ judgment, so it is its own piece, with its code in `src/verdicts/record.ts` and 
 (parent R194). The skills pass what only they know, the verdict and the words, and the script fills the rest, so a row
 reads the same whichever skill, eval setup, or session wrote it.
 
-- A1 `implement`, which writes the functional record beside a functional spec.
-- A2 `spec`, which writes the design spec's record, including the coverage mark rows.
+- A1 (induced, from `record.ts`) `implement`, which writes the functional record beside a functional spec.
+- A2 (induced, from `record.ts`) `spec`, which writes the design spec's record, including the coverage mark rows.
 
 ## Use cases
 
@@ -32,7 +32,7 @@ reads the same whichever skill, eval setup, or session wrote it.
 - **Success:** the criterion's row in the record, with the commit, the date, and the hashes filled in.
 - **serves:** feature#R102
 - **Extensions:**
-  - UC1.1 The verdict is `known-issue` or `known-failing` and no reason came: nothing is written (E15).
+  - UC1.1 (induced, from `record.ts`) The verdict is `known-issue` or `known-failing` and no reason came: nothing is written (E15).
 
 ### UC2 — Record a design verdict (A2)
 
@@ -84,53 +84,51 @@ flowchart TD
   P -->|E22: the other kind of record| er
 ```
 
-- E1 (induced; from `implement.spec.md` record paragraph, parent R178, R196, `implement` step 8, the fixtures
-  `*.verdicts.md` of the eval cases): a functional row has the columns `Criterion | Case | Verdict | Commit | Date |
+- E1 (induced, from `implement.spec.md` record paragraph, parent R178, R196, `implement` step 8, the fixtures `*.verdicts.md` of the eval cases): a functional row has the columns `Criterion | Case | Verdict | Commit | Date |
   Judge | Unsettled | Reason | Inputs`, in that order, with `Inputs` last: the ID, the test or eval case it records,
   the verdict, the commit its check ran at, the date, the judge model of a verdict a model decided, the unsettled
   statements a `holds` rests on, the reason, and the hashes of its inputs.
 - E2 (assumed): the judge model of E1 has a column named `Judge`, placed after `Date` as the `implement` text lists it,
   and is empty when a script or another deterministic check decided the verdict (`implement.spec.md` E44, E45 name the
   record of the model, not a column).
-- E3 (induced; from `spec` `controller.md` Verdict record, `spec.spec.md` E77, parent R173, R196, the fixtures
-  `.agents/spec/<feature>/verdicts.md`): a design verdict row has the columns `Criterion | Verdict | Judged | Date |
+- E3 (induced, from `spec` `controller.md` Verdict record, `spec.spec.md` E77, parent R173, R196, the fixtures `.agents/spec/<feature>/verdicts.md`): a design verdict row has the columns `Criterion | Verdict | Judged | Date |
   Commit | Reason | Inputs`, in that order: the design criterion's ID, the verdict, what it judged (the edge and test
   verdicts it rests on, or `marked by the Council`), the date, the commit, the reason, and the hashes.
-- E4 (induced; from `spec` `controller.md` Verdict record, `spec.spec.md` E79, parent R212): the Oracle's thin finding
+- E4 (induced, from `spec` `controller.md` Verdict record, `spec.spec.md` E79, parent R212): the Oracle's thin finding
   is a row of the table in the `## Coverage marks` section, below the verdict table, with the columns `Criterion | Mark
   | Found | Date | Commit | Inputs`, the mark always `thin`.
-- E5 (induced; from `implement.spec.md` record paragraph, parent R196): the `Inputs` cell is the last column of every
+- E5 (induced, from `implement.spec.md` record paragraph, parent R196): the `Inputs` cell is the last column of every
   row and holds the hashes of its inputs as `hash.spec.md` formats them.
-- E6 (induced; from the fixtures): a record starts with `# Verdicts: <name>`, then a blank line and its table. A design
+- E6 (induced, from the fixtures): a record starts with `# Verdicts: <name>`, then a blank line and its table. A design
   record's verdict table is always there, even with no row, and its `## Coverage marks` section follows it when it has a
   row.
-- E7 (induced; from `implement` step 8, `spec` `controller.md`, parent R195): the key of a row is its criterion ID,
+- E7 (induced, from `implement` step 8, `spec` `controller.md`, parent R195): the key of a row is its criterion ID,
   such as `R1` or `E1`, so a record has one row per criterion. A row written for a criterion that has one replaces it
   in its place and changes no other row, so a verdict and a mark each keep one row per criterion.
-- E8 (induced; from `spec` `controller.md`): a row written changes no statement of a spec and no other row, and the
+- E8 (induced, from `spec` `controller.md`): a row written changes no statement of a spec and no other row, and the
   script reads a realization only to hash it.
 - E9 (assumed): a row for a criterion with no row is appended after the last row of its table.
-- E10 (induced; from `implement` step 8, `spec` `controller.md`, parent R196, the fixtures): the script fills the
+- E10 (induced, from `implement` step 8, `spec` `controller.md`, parent R196, the fixtures): the script fills the
   `Commit` with the short hash of the repository's `HEAD` at the moment it writes, and the `Date` with that day as
   `YYYY-MM-DD`, so no skill types either. A caller of the library may pass both, as an eval setup does for a fixed
   date; the command line takes neither (E23).
-- E11 (induced; from parent R196, `hash.spec.md` UC1): each `--input <path>` is one input of the row, and the script
+- E11 (induced, from parent R196, `hash.spec.md` UC1): each `--input <path>` is one input of the row, and the script
   writes the `Inputs` cell as `hash.spec.md` does, hashing the paths as they are at the moment of writing. For a design
   row they are the criterion's statement and section, `<design spec>#R1` and `<realization>#R1`.
 - E12 (assumed): a row written with no input is refused, since a row with no hashes reads as stale and unknown
   (`hash.spec.md` E5) the moment it is written.
-- E13 (induced; from parent R173, R174, `implement` step 8, `controller.md`): a verdict is one of `holds`, `strained`,
+- E13 (induced, from parent R173, R174, `implement` step 8, `controller.md`): a verdict is one of `holds`, `strained`,
   `flaky`, `known-failing`, `known-issue`, `unevaluated`, or `declined`; any other is refused.
-- E14 (induced; from parent R178): a functional row names its test or eval case, so one with no case is refused.
-- E15 (induced; from parent R173, `implement` steps 7 and 9): a `known-issue` row carries the Council's reason, and a
+- E14 (induced, from parent R178): a functional row names its test or eval case, so one with no case is refused.
+- E15 (induced, from parent R173, `implement` steps 7 and 9): a `known-issue` row carries the Council's reason, and a
   `known-failing` row carries its reason, so either with no reason is refused.
-- E16 (induced; from `spec` `controller.md`, parent R208, R212): a mark row records the criterion, `thin`, what the
+- E16 (induced, from `spec` `controller.md`, parent R208, R212): a mark row records the criterion, `thin`, what the
   Oracle found (it is required), the date, the commit, and the hashes, and a criterion that already has a mark row has
   it replaced.
-- E17 (induced; from `spec` `controller.md`, `spec.spec.md` E79): `record thin --remove` removes the criterion's mark
+- E17 (induced, from `spec` `controller.md`, `spec.spec.md` E79): `record thin --remove` removes the criterion's mark
   row and changes no verdict row; with no such row, nothing changes and the script says so.
-- E18 (induced; from `spec` `controller.md`): the `## Coverage marks` section is added when it is missing.
-- E19 (induced; from `implement` step 8): a `holds` functional row with no unsettled statement given reads `none` in
+- E18 (induced, from `spec` `controller.md`): the `## Coverage marks` section is added when it is missing.
+- E19 (induced, from `implement` step 8): a `holds` functional row with no unsettled statement given reads `none` in
   `Unsettled`; any other verdict leaves it empty unless the caller gives them.
 - E20 (assumed): the section is left out of the record when no mark row is left, and a text cell is one line, so a
   newline is written as a space and a `|` as `\|`.

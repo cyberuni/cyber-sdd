@@ -14,8 +14,8 @@ structure need no judgment, so each is code, with its code in `src/spec/validate
 tests. A check that needs judgment is reported `manual`, and one whose condition the caller did not give is reported
 `na`; neither is passed. The statement form is `statement.spec.md`'s, not this piece's.
 
-- A1 `spec`, which validates a spec before it hands it back.
-- A2 A cold reader, which runs the same command later against the folder.
+- A1 (induced, from `validate.ts`) `spec`, which validates a spec before it hands it back.
+- A2 (induced, from `validate.ts`) A cold reader, which runs the same command later against the folder.
 
 ## Use cases
 

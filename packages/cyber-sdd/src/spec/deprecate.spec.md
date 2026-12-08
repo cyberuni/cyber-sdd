@@ -14,7 +14,7 @@ matter of the feature's design spec. That edit needs no judgment, so it is its o
 `src/spec/deprecate.ts` and its criteria in its vitest tests. Whether to deprecate, and the replacement, are the
 Council's and arrive with the call.
 
-- A1 `spec`, which writes the deprecation the workflow sends.
+- A1 (induced, from `deprecate.ts`) `spec`, which writes the deprecation the workflow sends.
 
 ## Use cases
 
@@ -52,8 +52,7 @@ flowchart TD
   changed; the result reports the previous value, so the change is recorded by the caller.
 - E4 (induced, from `spec.spec.md` E37) a feature already marked, naming the same replacement or none, changes nothing,
   and the result says it is unchanged.
-- E5 (induced, from `spec.spec.md` on every path: no functional spec is marked and no criterion changes, `references/controller.md`
-  Write with a deprecation) only the front matter of the file given changes; every other byte stays.
+- E5 (induced, from `spec.spec.md` on every path: no functional spec is marked and no criterion changes, `references/controller.md` Write with a deprecation) only the front matter of the file given changes; every other byte stays.
 - E6 (assumed) a design spec with no front matter gets a front matter holding the keys, above its text.
 - E7 (assumed) `deprecated: false` is read as not marked, and is set to `true` in its place.
 - E8 (assumed) a feature marked with no `replaced-by` that is now given a replacement counts as a differing replacement

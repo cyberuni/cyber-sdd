@@ -15,8 +15,8 @@ is read off the realization's edges, so it needs no judgment, and is its own pie
 `src/realization/serves.ts` and its criteria in its vitest tests (parent R194). It reads the realizations and edits
 nothing. A change that began in a file, not a named piece or test, is `select.mjs --touches` (`select.spec.md` UC2).
 
-- A1 `implement`, which names the criteria each piece or test it changed serves.
-- A2 The Council, which runs it by hand to see what a piece or a test is for.
+- A1 (induced, from `serves.ts`) `implement`, which names the criteria each piece or test it changed serves.
+- A2 (induced, from `serves.ts`) The Council, which runs it by hand to see what a piece or a test is for.
 
 ## Use cases
 
@@ -30,8 +30,8 @@ nothing. A change that began in a file, not a named piece or test, is `select.mj
   matched, as JSON on stdout; a name that serves none has an empty list.
 - **serves:** feature#R102
 - **Extensions:**
-  - UC1.1 A realization holds a malformed line: exit non-zero naming the file and line (E5).
-  - UC1.2 No name is given: a usage error (E6).
+  - UC1.1 (induced, from `serves.ts`) A realization holds a malformed line: exit non-zero naming the file and line (E5).
+  - UC1.2 (induced, from `serves.ts`) No name is given: a usage error (E6).
 
 ## Decision graph
 

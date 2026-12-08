@@ -16,7 +16,7 @@ what differs and which end each difference sits at needs no judgment, so it is i
 changed code induces (`implement`'s Reconcile), whether a changed statement conflicts with another, and what to do
 with a change stay with the controllers and the Council.
 
-- A1 `feature`, which finds which end changed on `update`, and what changed since a save on `resume`.
+- A1 (induced, from `changes.ts`) `feature`, which finds which end changed on `update`, and what changed since a save on `resume`.
 
 ## Use cases
 
@@ -31,7 +31,7 @@ with a change stay with the controllers and the Council.
   the changed files touch; and whether the spec end, the code end, or both changed.
 - **serves:** feature#R14, feature#R22, feature#R28
 - **Extensions:**
-  - UC1.1 Nothing changed: the lists are empty and neither end is marked.
+  - UC1.1 (induced, from `changes.ts`) Nothing changed: the lists are empty and neither end is marked.
 
 ## Decision graph
 

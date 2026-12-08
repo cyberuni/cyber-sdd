@@ -12,7 +12,7 @@ The functional spec of the rule `spec` runs as `scripts/rules.mjs next-id` (pare
 ID, and an ID is never reused: a removed item retires its ID (`spec` skill, Write; V3). Finding the next free ID needs
 no judgment, so it is its own piece, with its code in `src/spec/ids.ts` and its criteria in its vitest tests.
 
-- A1 `spec`, which adds an item to a spec and must not take an ID that was ever used.
+- A1 (induced, from `ids.ts`) `spec`, which adds an item to a spec and must not take an ID that was ever used.
 
 ## Use cases
 
@@ -47,8 +47,7 @@ flowchart TD
   statement still defines its ID, so its number counts.
 - E3 (induced, from `spec` skill V3: an ID `git log -p` shows removed) an ID that a commit in the file's history
   removed counts although the file no longer holds it.
-- E4 (induced, from `spec` skill V2, `references/split.md` step 4: IDs are shared across the parent and its children)
-  the IDs of each `--also` file, and of its history, count too.
+- E4 (induced, from `spec` skill V2, `references/split.md` step 4: IDs are shared across the parent and its children) the IDs of each `--also` file, and of its history, count too.
 - E5 (assumed) the next number is above the highest, never the lowest gap, since a gap may be a retired ID.
 - E6 (assumed) a prefix that is an ID, such as `UC1` or `A1`, gives the next extension of it, `UC1.2` or `A1.2`.
 - E7 (assumed) an ID defines an item only where a list item, a table row, a heading, or an edge label starts with it; one

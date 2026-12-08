@@ -13,7 +13,7 @@ see which IDs it has, which statements are unsettled, and which sections and lin
 judgment, so the skill reads one JSON summary and does not parse the spec itself. The piece's code is in
 `src/spec/facts.ts` and its criteria are in its vitest tests.
 
-- A1 `spec`, which reads a spec before it writes, reconciles, or reviews it.
+- A1 (induced, from `facts.ts`) `spec`, which reads a spec before it writes, reconciles, or reviews it.
 
 ## Use cases
 

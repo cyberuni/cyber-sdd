@@ -14,7 +14,7 @@ R194). A statement is one line of a spec with an ID and a state, and parent R199
 own piece, with its code in `src/spec/statement.ts` and its criteria in its vitest tests (parent R194). The skill asks
 the script whether a line, or every line of a file, has the form, and does not read the form itself.
 
-- A1 `spec`, which writes statements and checks the ones it, a subagent, or the Council wrote.
+- A1 (induced, from `statement.ts`) `spec`, which writes statements and checks the ones it, a subagent, or the Council wrote.
 
 ## Use cases
 

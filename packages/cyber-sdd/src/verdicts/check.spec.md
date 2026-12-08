@@ -16,7 +16,7 @@ base, and whether the change touched the criterion's inputs. `check` reuses `alr
 leaves what it does not decide to the agent: which tests and evals decide a criterion, the kind of a `strained`
 verdict (C22 of the criteria governance), and the reason of a `known-failing` one.
 
-- A1 `implement`, which turns each check's result into a verdict at the gate.
+- A1 (induced, from `check.ts`) `implement`, which turns each check's result into a verdict at the gate.
 
 ## Use cases
 
@@ -33,9 +33,9 @@ verdict (C22 of the criteria governance), and the reason of a `known-failing` on
   whether it was already failing.
 - **serves:** feature#R7, feature#R102
 - **Extensions:**
-  - UC1.1 An eval fails and no rerun is given: nothing is decided, since a failing eval counts only with a reproducing
+  - UC1.1 (induced, from `check.ts`) An eval fails and no rerun is given: nothing is decided, since a failing eval counts only with a reproducing
     run (E5).
-  - UC1.2 The check fails, reproduced, and the base is not given, or has no verdict and `--touched` is not given:
+  - UC1.2 (induced, from `check.ts`) The check fails, reproduced, and the base is not given, or has no verdict and `--touched` is not given:
     nothing is decided (E6).
 
 ## Decision graph

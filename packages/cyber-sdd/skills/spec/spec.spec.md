@@ -16,8 +16,8 @@ set. (directed, Q64)
 Its criteria are this skill's eval cases (parent R167), each naming the edges below it covers (parent R169). Each
 edge's legend bullet keeps the state and provenance of the statement it came from.
 
-- A1 The workflow (`feature`), which calls the controller.
-- A2 The Council, which runs `/spec` on its own.
+- A1 (induced, from `SKILL.md`) The workflow (`feature`), which calls the controller.
+- A2 (induced, from `SKILL.md`) The Council, which runs `/spec` on its own.
 
 ## Use cases
 
@@ -32,7 +32,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   nothing.
 - **serves:** feature#R6, feature#R11, feature#R59
 - **Extensions:**
-  - UC1.1 A part has no lean: it becomes an open question, not a statement (E10).
+  - UC1.1 (induced, from `SKILL.md`) A part has no lean: it becomes an open question, not a statement (E10).
 
 ### UC2 — Read a new feature's intent against the spec set (A1)
 
@@ -79,7 +79,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   or changed are returned.
 - **serves:** feature#R12
 - **Extensions:**
-  - UC5.1 The revision would change a settled statement: it is not made, and is returned as a conflict (E31).
+  - UC5.1 (induced, from `SKILL.md`) The revision would change a settled statement: it is not made, and is returned as a conflict (E31).
 
 ### UC6 — Revise a statement after a failed verdict (A1)
 
@@ -91,7 +91,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   returned for the hand-off.
 - **serves:** feature#R54
 - **Extensions:**
-  - UC6.1 The Write carries no such evidence: nothing is revised, and the reply says so (E33).
+  - UC6.1 (induced, from `SKILL.md`) The Write carries no such evidence: nothing is revised, and the reply says so (E33).
 
 ### UC7 — Mark a feature deprecated (A1)
 
@@ -103,7 +103,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   named, and no functional spec or criterion changes.
 - **serves:** feature#R29, feature#R31, feature#R34
 - **Extensions:**
-  - UC7.1 The feature is already marked with the same replacement, or none is named: nothing changes, and the reply
+  - UC7.1 (induced, from `SKILL.md`) The feature is already marked with the same replacement, or none is named: nothing changes, and the reply
     says so (E37).
 
 ### UC8 — Remove a deleted feature's spec (A1)
@@ -116,7 +116,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   is revised and the revision recorded.
 - **serves:** feature#R35, feature#R36, feature#R37, feature#R38
 - **Extensions:**
-  - UC8.1 A settled statement of another feature refers to it: it is not changed, and is returned as a conflict
+  - UC8.1 (induced, from `SKILL.md`) A settled statement of another feature refers to it: it is not changed, and is returned as a conflict
     (E40).
 
 ### UC9 — Reconcile a change in the spec set (A1, A2)
@@ -131,10 +131,10 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   conservative.
 - **serves:** feature#R15, feature#R19, feature#R20, feature#R27, feature#R38, feature#R77, feature#R101
 - **Extensions:**
-  - UC9.1 A changed statement conflicts with a settled statement: it goes to the Council, naming only the smallest set
+  - UC9.1 (induced, from `SKILL.md`) A changed statement conflicts with a settled statement: it goes to the Council, naming only the smallest set
     of statements that conflict (E46, E48).
-  - UC9.2 It cannot be told whether an edited settled criterion is the same statement: it goes to the Council (E61).
-  - UC9.3 Tentative statements conflict and nothing carries evidence that either is wrong: neither changes, the
+  - UC9.2 (induced, from `SKILL.md`) It cannot be told whether an edited settled criterion is the same statement: it goes to the Council (E61).
+  - UC9.3 (induced, from `SKILL.md`) Tentative statements conflict and nothing carries evidence that either is wrong: neither changes, the
     conflict is written under the spec's Open questions, and the spec is not ready until the Council answers (E52).
 
 ### UC10 — Record the design criteria's verdicts (A1)
@@ -148,9 +148,9 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   carried it, the edge and test verdicts named as evidence, the commit, the date, and the hashes of its inputs; the rows
   written are returned.
 - **Extensions:**
-  - UC10.1 The verdict is `unevaluated` because the criterion has no collaboration graph in the realization or the Oracle found its collaboration thin: the row
+  - UC10.1 (induced, from `SKILL.md`) The verdict is `unevaluated` because the criterion has no collaboration graph in the realization or the Oracle found its collaboration thin: the row
     reads `unevaluated`, as carried (E78).
-  - UC10.2 The Write carries the Oracle's finding that a collaboration is thin, or that it is no longer thin: the
+  - UC10.2 (induced, from `SKILL.md`) The Write carries the Oracle's finding that a collaboration is thin, or that it is no longer thin: the
     coverage mark is recorded as a row in `verdicts.md`, or its row is removed, and no verdict row changes (E79).
 
 ### UC11 — Run the spec set on its own (A2)
@@ -162,9 +162,9 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   design spec to write, review, split, preview, or derive tests from.
 - **Success:** the same outcome the workflow's calls give (parent R70).
 - **Extensions:**
-  - UC11.1 The Council starts a new feature from the spec: once the spec passes its gate, the references to send to
+  - UC11.1 (induced, from `SKILL.md`) The Council starts a new feature from the spec: once the spec passes its gate, the references to send to
     `implement` are returned, and `implement` is not started (E68).
-  - UC11.2 Those of UC1 and UC9, on the parts it runs.
+  - UC11.2 (induced, from `SKILL.md`) Those of UC1 and UC9, on the parts it runs.
 
 ## Decision graph
 
@@ -183,14 +183,14 @@ names it.
 | E6 | a method | the implementation, tentative however firmly worded |
 | E7 | words that could be intent or a statement of the middle | intent |
 
-- E1 (directed; from R87, parent R1): a goal is placed as the purpose or a goal.
-- E2 (directed; from R87, parent R1): a done check is placed as a criterion.
-- E3 (directed; from R87, parent R1): the proof of a done check is placed as how that criterion is verified.
-- E4 (directed; from R87, parent R1): a constraint is placed as a non-goal or a criterion.
-- E5 (directed; from R87, parent R1, K4): what the Council knows or thinks is the cause is context for the work, and
+- E1 (directed, from R87, parent R1): a goal is placed as the purpose or a goal.
+- E2 (directed, from R87, parent R1): a done check is placed as a criterion.
+- E3 (directed, from R87, parent R1): the proof of a done check is placed as how that criterion is verified.
+- E4 (directed, from R87, parent R1): a constraint is placed as a non-goal or a criterion.
+- E5 (directed, from R87, parent R1, K4): what the Council knows or thinks is the cause is context for the work, and
   tentative.
-- E6 (directed; from R87, parent R1, K4): a method is placed as the implementation, and tentative.
-- E7 (directed; from R87, parent R1): words that could be either intent or a statement of the middle are placed as
+- E6 (directed, from R87, parent R1, K4): a method is placed as the implementation, and tentative.
+- E7 (directed, from R87, parent R1): words that could be either intent or a statement of the middle are placed as
   intent.
 
 A part that is a question is placed as nothing: it is answered, or a proposal is made, and the answer is waited for
@@ -208,9 +208,9 @@ flowchart TD
   F -->|E10: words with no lean, such as not sure| q[An open question, not a statement]
 ```
 
-- E8 (directed; from R87, parent R62, K4): firm words give a directed statement.
-- E9 (directed; from R87, parent R62, K10): hedged words give a tentative statement.
-- E10 (directed; from R87, parent R62): words with no lean give an open question, not a statement.
+- E8 (directed, from R87, parent R62, K4): firm words give a directed statement.
+- E9 (directed, from R87, parent R62, K10): hedged words give a tentative statement.
+- E10 (directed, from R87, parent R62): words with no lean give an open question, not a statement.
 
 ```mermaid
 flowchart TD
@@ -220,11 +220,11 @@ flowchart TD
   P -->|E13: Write, a part placed as the implementation| none[Not written by spec, the only writer of the design spec's statements, which writes no functional spec: the implementation controller writes those]
 ```
 
-- E11 (directed; from R87, and the workflow's R83): an Ask places each part, cites where its words are and quotes the
+- E11 (directed, from R87, and the workflow's R83): an Ask places each part, cites where its words are and quotes the
   words that decided its state, and writes nothing.
-- E12 (directed; from R87, parent R3): a Write writes each placed part of the design spec as a statement with exactly
+- E12 (directed, from R87, parent R3): a Write writes each placed part of the design spec as a statement with exactly
   one state (parent R55), citing where the words are and quoting the words that decided its state.
-- E13 (directed; O74, 2026-11-30; from R87): `spec` is the only writer of the design spec's statements, and writes no
+- E13 (directed, O74, 2026-11-30, from R87): `spec` is the only writer of the design spec's statements, and writes no
   functional spec: the implementation controller writes those.
 
 On a Write, only the session that talks with the Council has approved, directed, or tentative statements written; a
@@ -246,15 +246,15 @@ flowchart TD
   C -->|E73: it conflicts with none| nconf[Returned that it conflicts with no settled statement]
 ```
 
-- E14 (induced; from R122, induced from the workflow design's R8, UC1.1): an intent that overlaps the purpose or goals
+- E14 (induced, from R122, induced from the workflow design's R8, UC1.1): an intent that overlaps the purpose or goals
   of an existing feature returns that feature.
-- E15 (induced; from R122): an intent that overlaps none returns that none does.
-- E16 (induced; from R122, induced from the workflow design's R10, UC1.3): an intent that states a single purpose is
+- E15 (induced, from R122): an intent that overlaps none returns that none does.
+- E16 (induced, from R122, induced from the workflow design's R10, UC1.3): an intent that states a single purpose is
   returned as such.
-- E17 (induced; from R122): an intent that does not state a single purpose returns each purpose read in it.
-- E69 (directed; the Council 2026-12-01, Q102): an intent that conflicts with a settled statement returns that
+- E17 (induced, from R122): an intent that does not state a single purpose returns each purpose read in it.
+- E69 (directed, the Council 2026-12-01, Q102): an intent that conflicts with a settled statement returns that
   statement as a conflict.
-- E73 (directed; the Council 2026-12-01, Q102): an intent that conflicts with no settled statement returns that it
+- E73 (directed, the Council 2026-12-01, Q102): an intent that conflicts with no settled statement returns that it
   conflicts with none.
 
 On this Ask the controller places nothing and writes nothing (induced; from R122).
@@ -269,10 +269,10 @@ flowchart TD
   D -->|E20: it has one, and the edit changes the purpose so far that it no longer describes the feature| new[Returned as no longer describing the feature]
 ```
 
-- E18 (induced; from R133, induced from the workflow design's R71, UC2.7): a named feature with no spec is returned as
+- E18 (induced, from R133, induced from the workflow design's R71, UC2.7): a named feature with no spec is returned as
   having none.
-- E19 (induced; from R133): an edit that keeps the purpose describing the feature is returned as such.
-- E20 (induced; from R133, induced from the workflow design's R21, UC2.5): an edit that changes the purpose so far
+- E19 (induced, from R133): an edit that keeps the purpose describing the feature is returned as such.
+- E20 (induced, from R133, induced from the workflow design's R21, UC2.5): an edit that changes the purpose so far
   that it no longer describes the feature is returned as such, so the workflow can ask the Council whether to update
   the feature or create a new one.
 
@@ -299,18 +299,18 @@ flowchart TD
   X -->|E29: none refers to it| nref[Returned that none does]
 ```
 
-- E21 (induced; from R140): the return says the feature has a spec.
-- E22 (induced; from R140, induced from the workflow design's R72, R74): the return says the feature has no spec.
-- E23 (induced; from R140, induced from the workflow design's R34): an already deprecated feature is returned as such,
+- E21 (induced, from R140): the return says the feature has a spec.
+- E22 (induced, from R140, induced from the workflow design's R72, R74): the return says the feature has no spec.
+- E23 (induced, from R140, induced from the workflow design's R34): an already deprecated feature is returned as such,
   with the replacement its front matter records.
-- E24 (induced; from R140): a feature not deprecated is returned as such.
-- E25 (induced; from R140): a named replacement with a spec is returned as having one.
-- E26 (induced; from R140, induced from the workflow design's R32): a named replacement with no spec is returned as
+- E24 (induced, from R140): a feature not deprecated is returned as such.
+- E25 (induced, from R140): a named replacement with a spec is returned as having one.
+- E26 (induced, from R140, induced from the workflow design's R32): a named replacement with no spec is returned as
   having none.
-- E27 (induced; from R140): with no replacement named, no replacement is reported.
-- E28 (induced; from R140, induced from the workflow design's R33, R37): each statement of another feature that refers
+- E27 (induced, from R140): with no replacement named, no replacement is reported.
+- E28 (induced, from R140, induced from the workflow design's R33, R37): each statement of another feature that refers
   to the feature is returned with that statement's state.
-- E29 (induced; from R140): when no statement of another feature refers to it, the return says so.
+- E29 (induced, from R140): when no statement of another feature refers to it, the return says so.
 
 On this Ask the controller places nothing and writes nothing (induced; from R140).
 
@@ -323,9 +323,9 @@ flowchart TD
   Mn -->|E31: the revision would change a settled statement| conf[Not made, and returned as a conflict]
 ```
 
-- E30 (induced; from R123, induced from the workflow design's R12, UC1.5): the feature's intent or criteria are
+- E30 (induced, from R123, induced from the workflow design's R12, UC1.5): the feature's intent or criteria are
   revised to cover the need, and references to each criterion added or changed are returned.
-- E31 (induced; from R123): a change to a settled statement is not made, and is returned as a conflict.
+- E31 (induced, from R123): a change to a settled statement is not made, and is returned as a conflict.
 
 ### Failed verdict
 
@@ -336,9 +336,9 @@ flowchart TD
   Fv -->|E33: it carries no such evidence| none[Nothing revised, and the reply says so]
 ```
 
-- E32 (induced; from R124, induced from the workflow design's R54, UC1.4): with evidence, the unsettled statement is
+- E32 (induced, from R124, induced from the workflow design's R54, UC1.4): with evidence, the unsettled statement is
   revised, the evidence is recorded on it, and the revision is returned for the hand-off.
-- E33 (induced; from R124): without that evidence, nothing is revised, and the reply says so.
+- E33 (induced, from R124): without that evidence, nothing is revised, and the reply says so.
 
 ### Deprecation
 
@@ -351,12 +351,12 @@ flowchart TD
   Dp -->|E37: already marked, and the same replacement or none is named| op[Nothing changes, and the reply says so]
 ```
 
-- E34 (directed; Q78, 2026-11-30; from R141): the design spec's front matter gets `deprecated: true` and
+- E34 (directed, Q78, 2026-11-30, from R141): the design spec's front matter gets `deprecated: true` and
   `replaced-by: <feature>`.
-- E35 (directed; Q78, 2026-11-30; from R141): with no replacement named, it gets `deprecated: true` alone.
-- E36 (directed; Q78, 2026-11-30; from R141): a feature already marked whose named replacement differs gets
+- E35 (directed, Q78, 2026-11-30, from R141): with no replacement named, it gets `deprecated: true` alone.
+- E36 (directed, Q78, 2026-11-30, from R141): a feature already marked whose named replacement differs gets
   `replaced-by` changed, and the change recorded.
-- E37 (directed; the Council 2026-12-01, Q96, as the workflow design's R34; from R141): a Write with a deprecation for
+- E37 (directed, the Council 2026-12-01, Q96, as the workflow design's R34, from R141): a Write with a deprecation for
   a feature already marked, naming the same replacement or none, changes nothing, and the reply says so. `rules.mjs
   deprecate` makes the front matter edit of E34 to E37 (the piece spec is `src/spec/deprecate.spec.md`).
 
@@ -371,10 +371,10 @@ On every path, it marks no functional spec, since one can serve several features
 | E39 | an unsettled statement of another feature that refers to the feature | revised as K7 allows, and the revision recorded |
 | E40 | a settled statement of another feature that refers to the feature | unchanged, and returned as a conflict |
 
-- E38 (induced; from R148, induced from the workflow design's R35): the feature's spec folder is removed.
-- E39 (induced; from R148, induced from the workflow design's R36, R38): each unsettled statement of another feature
+- E38 (induced, from R148, induced from the workflow design's R35): the feature's spec folder is removed.
+- E39 (induced, from R148, induced from the workflow design's R36, R38): each unsettled statement of another feature
   that refers to the deleted feature is revised, as K7 allows, and the revision is recorded.
-- E40 (induced; from R148, induced from the workflow design's R37): a settled statement that refers to it is not
+- E40 (induced, from R148, induced from the workflow design's R37): a settled statement that refers to it is not
   changed, and is returned as a conflict.
 
 ### Reconcile
@@ -388,8 +388,8 @@ flowchart TD
   In -->|E42: statements induced from code| code[Reconciled by spec, the only writer of the design spec's statements, by the repair order]
 ```
 
-- E41 (directed; from R88): a change that landed in the spec set is reconciled by the spec controller.
-- E42 (induced; from R96, revised by an agent, cold review 2026-11-30, F21): a conflict among statements induced from
+- E41 (directed, from R88): a change that landed in the spec set is reconciled by the spec controller.
+- E42 (induced, from R96, revised by an agent, cold review 2026-11-30, F21): a conflict among statements induced from
   code is reconciled by the spec controller, as the only writer of the design spec's statements, in the repair order
   of E48 to E53 and E74.
 
@@ -400,9 +400,9 @@ flowchart TD
   O -->|E44: it conflicts within itself| inner[That conflict is reconciled or returned before the set is checked against the rest of the project]
 ```
 
-- E43 (directed; from R64): a changed set is checked against the rest of the project after it is checked within
+- E43 (directed, from R64): a changed set is checked against the rest of the project after it is checked within
   itself.
-- E44 (directed; from R64, and the workflow design's R17): a conflict within the changed set is dealt with before the
+- E44 (directed, from R64, and the workflow design's R17): a conflict within the changed set is dealt with before the
   set is checked against the rest of the project.
 
 ```mermaid
@@ -413,11 +413,11 @@ flowchart TD
   B -->|E47: it still agrees| keep[Unchanged]
 ```
 
-- E45 (directed; from R88, parent R56): an unsettled statement below a changed one that no longer agrees is revised to
+- E45 (directed, from R88, parent R56): an unsettled statement below a changed one that no longer agrees is revised to
   agree with it, as induced from it, and the revision is recorded.
-- E46 (directed; from R88, parent R53): a settled statement that no longer agrees is returned to the workflow as a
+- E46 (directed, from R88, parent R53): a settled statement that no longer agrees is returned to the workflow as a
   conflict.
-- E47 (directed; from R88): a statement that still agrees is not changed.
+- E47 (directed, from R88): a statement that still agrees is not changed.
 
 | Edge | The statements in a conflict | Changed by the agent |
 | --- | --- | --- |
@@ -429,20 +429,18 @@ flowchart TD
 | E74 | two or more induced share the lowest rank | the older induction, which the newer overrides |
 | E53 | two or more of another unsettled state share the lowest rank | the older one, which the newer overrides |
 
-- E48 (approved; from R80, parent R53, R67): a conflict that holds a settled statement is not repaired by an agent,
+- E48 (approved, from R80, parent R53, R67): a conflict that holds a settled statement is not repaired by an agent,
   and goes to the Council naming only the smallest set of statements that conflict.
-- E49 (approved; from R80): an agent repairs a conflict by changing the lowest-ranked statement, assumed first.
-- E50 (approved; from R80, R96): with no assumed statement in it, the induced one is changed.
-- E51 (approved; from R80, parent K7): with only tentative statements in it, a tentative one is changed, and only with
+- E49 (approved, from R80): an agent repairs a conflict by changing the lowest-ranked statement, assumed first.
+- E50 (approved, from R80, R96): with no assumed statement in it, the induced one is changed.
+- E51 (approved, from R80, parent K7): with only tentative statements in it, a tentative one is changed, and only with
   evidence, which is recorded.
-- E52 (directed; the Council 2026-12-01, Q108, parent R179; from R80, parent K7): when tentative statements conflict
+- E52 (directed, the Council 2026-12-01, Q108, parent R179, from R80, parent K7): when tentative statements conflict
   and nothing carries evidence that either is wrong, neither changes; the conflict is written under the spec's Open
   questions, and the spec is not ready until the Council answers.
-- E53 (approved; from R80; revised by the Council 2026-12-01, F36, parent R180, which leaves induced statements to
-  E74; revised by the Council, Q152 O164, 2026-12-03, parent R180, which changes the older of two of any same unsettled
-  state): between two of the same unsettled state other than induced, the older one is changed and the newer wins.
+- E53 (approved, from R80, revised by the Council 2026-12-01, F36, parent R180, which leaves induced statements to E74, revised by the Council, Q152 O164, 2026-12-03, parent R180, which changes the older of two of any same unsettled state): between two of the same unsettled state other than induced, the older one is changed and the newer wins.
   `rules.mjs repair` decides which statement E48 to E53 and E74 change (the piece spec is `src/spec/repair.spec.md`).
-- E74 (directed; the Council 2026-12-01, F36, parent R180, K2): between two conflicting induced statements, the newer
+- E74 (directed, the Council 2026-12-01, F36, parent R180, K2): between two conflicting induced statements, the newer
   induction overrides the older, so the older one is changed.
 
 ```mermaid
@@ -453,13 +451,12 @@ flowchart TD
   Rv -->|E56: an improvement beyond the change's scope| prop[Proposed apart from the change, which is not charged with it]
 ```
 
-- E54 (directed; P26, confirmed by the Council, Q77; revised by an agent, cold review 2026-11-30, F27, F21, and from
-  the Council's decision P27; from R97): a fresh subagent that did not write the rung, given the Architect's
+- E54 (directed, P26, confirmed by the Council, Q77, revised by an agent, cold review 2026-11-30, F27, F21, and from the Council's decision P27, from R97): a fresh subagent that did not write the rung, given the Architect's
   instructions, reviews its consistency and its structure against the architecture, as part of reconciling it, not as
   the gate (K9).
-- E55 (directed; from R97, R87, parent R105): what the change got wrong is reconciled within the change, by the spec
+- E55 (directed, from R97, R87, parent R105): what the change got wrong is reconciled within the change, by the spec
   controller as the only writer of the design spec's statements.
-- E56 (approved; Q74, revised by the Council, P27 and P33; from parent R105, R13): a wider improvement the review sees
+- E56 (approved, Q74, revised by the Council, P27 and P33, from parent R105, R13): a wider improvement the review sees
   is proposed apart from the change, which is charged only with what it caused.
 
 ```mermaid
@@ -469,10 +466,10 @@ flowchart TD
   Rt -->|E58: the reconcile left it unchanged| unref[Not referenced]
 ```
 
-- E57 (directed; P26, confirmed by the Council, Q77, and reworded, P32, 2026-11-30; from R89): the return to the
+- E57 (directed, P26, confirmed by the Council, Q77, and reworded, P32, 2026-11-30, from R89): the return to the
   workflow lists a reference to each criterion the reconcile added or changed, for the workflow to send down to the
   implementation controller; the spec controller sends nothing down itself.
-- E58 (directed; from R89): a criterion the reconcile left unchanged is not referenced.
+- E58 (directed, from R89): a criterion the reconcile left unchanged is not referenced.
 
 ```mermaid
 flowchart TD
@@ -482,14 +479,13 @@ flowchart TD
   Cv -->|E61: it cannot be told whether a settled one is the same statement| ask[Returned as a conflict for the Council]
 ```
 
-- E59 (induced; from R95, induced from K11, R66; revised by an agent with evidence, cold review 2026-11-30, F22, F21;
-  aligned to parent K11 as the Council revised it, Q153): a spec change is conservative when every settled criterion
+- E59 (induced, from R95, induced from K11, R66, revised by an agent with evidence, cold review 2026-11-30, F22, F21, aligned to parent K11 as the Council revised it, Q153): a spec change is conservative when every settled criterion
   keeps its ID, so that it is the same statement (parent K11, R61). Adding or rewording an unsettled criterion does not
   count against it. The workflow then asks `implement` for the design criteria's verdicts again, answered from the
   existing verdicts, without rerunning the implementation.
-- E60 (induced; from R95; aligned to parent K11, Q153): otherwise it is not conservative: a settled criterion is
+- E60 (induced, from R95, aligned to parent K11, Q153): otherwise it is not conservative: a settled criterion is
   removed, or is no longer the same statement. A criterion added, removed, or reworded while unsettled does not make it so.
-- E61 (approved; from parent R61): when it cannot be told whether an edited settled criterion is the same statement,
+- E61 (approved, from parent R61): when it cannot be told whether an edited settled criterion is the same statement,
   the edit is returned as a conflict for the Council.
 
 Until the Council answers that question, the reply does not judge whether the change is conservative, and changes no
@@ -505,17 +501,15 @@ flowchart TD
   Rw -->|E79: the Oracle's finding on a collaboration's coverage| mk[A coverage mark row recorded in verdicts.md when thin, or removed when no longer thin, with the commit, the date, and the hashes of its inputs]
 ```
 
-- E77 (directed; the Council 2026-12-01, Q119 O102; from parent R192, R183; replaces the record of R79; revised by the Council
-  2026-12-03, Q137 O136): a Write from the workflow carries each touched design criterion's verdict as `implement`
+- E77 (directed, the Council 2026-12-01, Q119 O102, from parent R192, R183, replaces the record of R79, revised by the Council 2026-12-03, Q137 O136): a Write from the workflow carries each touched design criterion's verdict as `implement`
   returned it, with the edge and test verdicts that are its evidence, and `spec` writes one row per design criterion
   to the design spec folder's `verdicts.md`, naming that evidence, with the commit, the date, and the hashes of its
   inputs (parent R196), and returns the rows it wrote. `rules.mjs record design` and `record thin` write a row, with its
   columns and what they hold (the piece spec is `src/verdicts/record.spec.md`).
-- E78 (directed; the Council 2026-12-01, Q119 O102; from parent R192, R112; replaces `spec.spec.md` E62 to E66 and E70
-  to E72, which moved to `implement.spec.md` E68 to E76): `spec` judges nothing and runs no test: it records each
+- E78 (directed, the Council 2026-12-01, Q119 O102, from parent R192, R112, replaces `spec.spec.md` E62 to E66 and E70 to E72, which moved to `implement.spec.md` E68 to E76): `spec` judges nothing and runs no test: it records each
   verdict as the call carries it, including `unevaluated` for a criterion with no collaboration graph or a collaboration marked thin,
   and never changes, questions, or re-derives it.
-- E79 (directed; the Council 2026-12-04, Q160 O178; from parent R212, R208, R196): a Write from the workflow may carry
+- E79 (directed, the Council 2026-12-04, Q160 O178, from parent R212, R208, R196): a Write from the workflow may carry
   the Oracle's finding that a design criterion's collaboration is thin. `spec` records it as a row in the `## Coverage
   marks` section of the design spec folder's `verdicts.md`: the criterion, `thin`, what the Oracle found, the date, and
   the commit, and the hashes of its inputs, the criterion's statement in the design spec and its section in the
@@ -531,10 +525,10 @@ flowchart TD
   Km -->|E76: the Council runs /spec on its own| own[Taken from the Council and written to the criterion's row in verdicts.md, with the reason]
 ```
 
-- E75 (directed; the Council 2026-12-01, Q111; from parent R183, R173): a call from the workflow carries the criterion,
+- E75 (directed, the Council 2026-12-01, Q111, from parent R183, R173): a call from the workflow carries the criterion,
   the Council's `known-issue` mark, and the Council's reason, and `spec` writes the mark with the reason to that
   criterion's row in the design spec folder's `verdicts.md`. `spec` never marks a criterion `known-issue` itself.
-- E76 (directed; the Council 2026-12-01, Q111; from parent R183, R173): run on its own by the Council, `spec` takes the
+- E76 (directed, the Council 2026-12-01, Q111, from parent R183, R173): run on its own by the Council, `spec` takes the
   mark and the reason from the Council and writes them to the same row.
 
 ### Run on its own
@@ -546,9 +540,9 @@ flowchart TD
   Ow -->|E68: the Council starts a new feature from the spec| nf[Once the spec passes its gate, the references to send to implement are returned, and implement is not started]
 ```
 
-- E67 (directed; Q64, and parent R70; from the intent): run on its own, it acts as the workflow for the spec set and
+- E67 (directed, Q64, and parent R70, from the intent): run on its own, it acts as the workflow for the spec set and
   gives the same outcome the workflow's calls give.
-- E68 (directed; the Council 2026-12-01, Q99; from the spec design spec's use case, the Council 2026-11-29): once the
+- E68 (directed, the Council 2026-12-01, Q99, from the spec design spec's use case, the Council 2026-11-29): once the
   spec of a new feature passes its gate, `/spec` returns the references to send to `implement`, and does not start it.
 
 Asked to write, review, split, or preview a design spec, or to derive tests from one, `/spec` follows the authoring

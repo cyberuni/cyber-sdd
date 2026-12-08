@@ -17,7 +17,7 @@ is its own piece, with its code in `src/feature/save-facts.ts` and its criteria 
 files and edits nothing. The next step, each question answered or open, the tracker item, and every offer to the
 Council stay with the session.
 
-- A1 `feature`, which reads these facts for `save` before it writes the checkpoint, and for `resume` before it
+- A1 (induced, from `save-facts.ts`) `feature`, which reads these facts for `save` before it writes the checkpoint, and for `resume` before it
   continues.
 
 ## Use cases
@@ -32,8 +32,8 @@ Council stay with the session.
   the branch, the feature's statements by settled or unsettled, and its known issues.
 - **serves:** session#R41, session#R43, session#R51
 - **Extensions:**
-  - UC1.1 The feature has no spec: its statements and known issues are empty, and `spec` is null.
-  - UC1.2 HEAD is detached: the branch is null, and nothing is unpushed.
+  - UC1.1 (induced, from `save-facts.ts`) The feature has no spec: its statements and known issues are empty, and `spec` is null.
+  - UC1.2 (induced, from `save-facts.ts`) HEAD is detached: the branch is null, and nothing is unpushed.
 
 ## Decision graph
 

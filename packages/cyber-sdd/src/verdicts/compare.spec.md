@@ -14,7 +14,7 @@ R30). Some steps put a verdict beside the one it had before: a deprecation leave
 `src/verdicts/compare.ts` and its criteria in its vitest tests. It is a pure decision over two records: it edits
 nothing and runs no check.
 
-- A1 `feature`, which reports each criterion's verdict beside the one before, and treats a changed one as a failure.
+- A1 (induced, from `compare.ts`) `feature`, which reports each criterion's verdict beside the one before, and treats a changed one as a failure.
 
 ## Use cases
 
@@ -30,7 +30,7 @@ nothing and runs no check.
   failing or newly holding), which were added, which were removed, and whether the two are the same.
 - **serves:** feature#R30
 - **Extensions:**
-  - UC1.1 A file does not exist, has no version at the revision, or holds a verdict word the format does not name: an
+  - UC1.1 (induced, from `compare.ts`) A file does not exist, has no version at the revision, or holds a verdict word the format does not name: an
     error, and nothing is compared (E5).
 
 ## Decision graph

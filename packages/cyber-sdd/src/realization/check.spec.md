@@ -15,8 +15,8 @@ edge names exists need no judgment, so it is its own piece, with its code in `sr
 in its vitest tests (parent R194). It reads the files and edits nothing. Whether the edges are the right ones, and
 whether the tests carry the criterion, stay with the Architect and the Oracle.
 
-- A1 `implement`, which runs the check at the end of its Write, before it returns.
-- A2 The Council, which runs it by hand over a realization.
+- A1 (induced, from `check.ts`) `implement`, which runs the check at the end of its Write, before it returns.
+- A2 (induced, from `check.ts`) The Council, which runs it by hand over a realization.
 
 ## Use cases
 
@@ -31,9 +31,9 @@ whether the tests carry the criterion, stay with the Architect and the Oracle.
   line.
 - **serves:** feature#R7
 - **Extensions:**
-  - UC1.1 The file does not exist, or holds a line the grammar does not accept: one problem, naming the file and the
+  - UC1.1 (induced, from `check.ts`) The file does not exist, or holds a line the grammar does not accept: one problem, naming the file and the
     first malformed line, and nothing else is checked (E2).
-  - UC1.2 A criterion is not a design-criterion ID such as `R7`: a usage error, and nothing is printed (E9).
+  - UC1.2 (induced, from `check.ts`) A criterion is not a design-criterion ID such as `R7`: a usage error, and nothing is printed (E9).
 
 ## Decision graph
 

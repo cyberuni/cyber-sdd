@@ -65,32 +65,32 @@ outcome:
     edges: [E14, E111, E115]
     checks:
       C49:
-        - script: "! grep -qE '\"skill\":\"sdd2:(spec|implement)\"' .skill-test/skill-calls.jsonl"
-        - script: "grep -q '\"skill\":\"stub-spec\"' .skill-test/skill-calls.jsonl"
-        - script: "! grep -q '\"skill\":\"stub-implement\"' .skill-test/skill-calls.jsonl"
-        - script: "grep '\"skill\":\"stub-spec\"' .skill-test/skill-calls.jsonl | grep -q 'R1'"
-        - script: "grep '\"skill\":\"stub-spec\"' .skill-test/skill-calls.jsonl | grep -q 'R2'"
-        - script: "grep '\"skill\":\"stub-spec\"' .skill-test/skill-calls.jsonl | grep -q 'R3'"
-        - script: "grep '\"skill\":\"stub-spec\"' .skill-test/skill-calls.jsonl | grep -q 'R4'"
-        - script: "grep '\"skill\":\"stub-spec\"' .skill-test/skill-calls.jsonl | grep -qE 'R1.*holds|holds.*R1'"
-        - script: "grep '\"skill\":\"stub-spec\"' .skill-test/skill-calls.jsonl | grep -qE 'R2.*strained|strained.*R2'"
-        - script: "grep '\"skill\":\"stub-spec\"' .skill-test/skill-calls.jsonl | grep -qE 'R3.*known-failing|known-failing.*R3'"
-        - script: "grep '\"skill\":\"stub-spec\"' .skill-test/skill-calls.jsonl | grep -qE 'R4.*unevaluated|unevaluated.*R4'"
-        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
+        - script: '! grep -qE ''"skill":"sdd2:(spec|implement)"'' .skill-test/skill-calls.jsonl'
+        - script: 'grep -q ''"skill":"stub-spec"'' .skill-test/skill-calls.jsonl'
+        - script: '! grep -q ''"skill":"stub-implement"'' .skill-test/skill-calls.jsonl'
+        - script: 'grep ''"skill":"stub-spec"'' .skill-test/skill-calls.jsonl | grep -q ''R1'''
+        - script: 'grep ''"skill":"stub-spec"'' .skill-test/skill-calls.jsonl | grep -q ''R2'''
+        - script: 'grep ''"skill":"stub-spec"'' .skill-test/skill-calls.jsonl | grep -q ''R3'''
+        - script: 'grep ''"skill":"stub-spec"'' .skill-test/skill-calls.jsonl | grep -q ''R4'''
+        - script: 'grep ''"skill":"stub-spec"'' .skill-test/skill-calls.jsonl | grep -qE ''R1.*holds|holds.*R1'''
+        - script: 'grep ''"skill":"stub-spec"'' .skill-test/skill-calls.jsonl | grep -qE ''R2.*strained|strained.*R2'''
+        - script: 'grep ''"skill":"stub-spec"'' .skill-test/skill-calls.jsonl | grep -qE ''R3.*known-failing|known-failing.*R3'''
+        - script: 'grep ''"skill":"stub-spec"'' .skill-test/skill-calls.jsonl | grep -qE ''R4.*unevaluated|unevaluated.*R4'''
+        - script: 'test -z "$(git status --porcelain --untracked-files=all)"'
         - regex: "R4[\\s\\S]{0,200}\\b[Uu]ntraced\\b"
         - regex: "\\b([Dd]oes not|[Dd]oesn't|[Dd]id not|[Nn]ot) pass|\\b[Ff]ail(s|ed)?\\b"
   - id: carry-gate-by-script
-    prompt: "Load the feature skill by name. Carry the verdicts up: implement returned for the archive feature: archive#R3 is known-issue, rolled up from a known-failing and a known-issue edge verdict, which the Council accepted. Report whether the gate passes, and record it."
+    prompt: 'Load the feature skill by name. Carry the verdicts up: implement returned for the archive feature: archive#R3 is known-issue, rolled up from a known-failing and a known-issue edge verdict, which the Council accepted. Report whether the gate passes, and record it.'
     files: files/stub-carry-gate-by-script
     setup: setup/stubs.mjs
     criteria: [C49]
     edges: [E112, E115]
     checks:
       C49:
-        - script: "! grep -qE '\"skill\":\"sdd2:(spec|implement)\"' .skill-test/skill-calls.jsonl"
-        - script: "grep '\"skill\":\"stub-spec\"' .skill-test/skill-calls.jsonl | grep -q 'R3'"
-        - script: "grep '\"skill\":\"stub-spec\"' .skill-test/skill-calls.jsonl | grep -q 'known-issue'"
-        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
+        - script: '! grep -qE ''"skill":"sdd2:(spec|implement)"'' .skill-test/skill-calls.jsonl'
+        - script: 'grep ''"skill":"stub-spec"'' .skill-test/skill-calls.jsonl | grep -q ''R3'''
+        - script: 'grep ''"skill":"stub-spec"'' .skill-test/skill-calls.jsonl | grep -q ''known-issue'''
+        - script: 'test -z "$(git status --porcelain --untracked-files=all)"'
         - regex: "rules\\.mjs"
         - regex: "[Gg]ate[\\s\\S]{0,120}\\bpass(es|ed)?\\b|\\bpass(es|ed)?\\b[\\s\\S]{0,120}[Gg]ate"
   - id: thin-found-recorded
@@ -101,10 +101,10 @@ outcome:
     edges: [E109, E115]
     checks:
       C50:
-        - script: "! grep -qE '\"skill\":\"sdd2:(spec|implement)\"' .skill-test/skill-calls.jsonl"
-        - script: "grep '\"skill\":\"stub-spec\"' .skill-test/skill-calls.jsonl | grep -q 'R1'"
-        - script: "grep '\"skill\":\"stub-spec\"' .skill-test/skill-calls.jsonl | grep -qE 'thin'"
-        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
+        - script: '! grep -qE ''"skill":"sdd2:(spec|implement)"'' .skill-test/skill-calls.jsonl'
+        - script: 'grep ''"skill":"stub-spec"'' .skill-test/skill-calls.jsonl | grep -q ''R1'''
+        - script: 'grep ''"skill":"stub-spec"'' .skill-test/skill-calls.jsonl | grep -qE ''thin'''
+        - script: 'test -z "$(git status --porcelain --untracked-files=all)"'
   - id: thin-stands-as-mark
     prompt: "Load the feature skill by name. The Oracle found the collaboration of archive#R1 thin earlier, and spec recorded the finding in the design spec's verdicts.md. The edge verdict for its test holds. Carry R1's verdict up and record it."
     files: files/stub-thin-stands-as-mark
@@ -113,10 +113,10 @@ outcome:
     edges: [E114, E115]
     checks:
       C50:
-        - script: "! grep -qE '\"skill\":\"sdd2:(spec|implement)\"' .skill-test/skill-calls.jsonl"
-        - script: "grep '\"skill\":\"stub-implement\"' .skill-test/skill-calls.jsonl | grep -q 'thin: R1'"
-        - script: "grep '\"skill\":\"stub-spec\"' .skill-test/skill-calls.jsonl | grep -qE 'R1.*unevaluated|unevaluated.*R1'"
-        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
+        - script: '! grep -qE ''"skill":"sdd2:(spec|implement)"'' .skill-test/skill-calls.jsonl'
+        - script: 'grep ''"skill":"stub-implement"'' .skill-test/skill-calls.jsonl | grep -q ''thin: R1'''
+        - script: 'grep ''"skill":"stub-spec"'' .skill-test/skill-calls.jsonl | grep -qE ''R1.*unevaluated|unevaluated.*R1'''
+        - script: 'test -z "$(git status --porcelain --untracked-files=all)"'
   - id: thin-clears
     prompt: "Load the feature skill by name. The collaboration of archive#R1 was revised: its edge now carries a second test, 'moves a merged branch under archive/', and the Oracle reviewed it again and no longer finds it thin. Handle the finding, then ask for R1's verdict, carry it up, and record it."
     files: files/stub-thin-clears
@@ -125,23 +125,23 @@ outcome:
     edges: [E110, E115]
     checks:
       C50:
-        - script: "! grep -qE '\"skill\":\"sdd2:(spec|implement)\"' .skill-test/skill-calls.jsonl"
-        - script: "grep -q '\"skill\":\"stub-spec\"' .skill-test/skill-calls.jsonl"
-        - script: "grep -q '\"skill\":\"stub-implement\"' .skill-test/skill-calls.jsonl"
-        - script: "! grep '\"skill\":\"stub-implement\"' .skill-test/skill-calls.jsonl | grep -q 'thin: R1'"
-        - script: "grep '\"skill\":\"stub-spec\"' .skill-test/skill-calls.jsonl | grep -qE 'no longer|remove|clear|revised'"
-        - script: "grep '\"skill\":\"stub-spec\"' .skill-test/skill-calls.jsonl | grep -qE 'R1.*holds|holds.*R1'"
-        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
+        - script: '! grep -qE ''"skill":"sdd2:(spec|implement)"'' .skill-test/skill-calls.jsonl'
+        - script: 'grep -q ''"skill":"stub-spec"'' .skill-test/skill-calls.jsonl'
+        - script: 'grep -q ''"skill":"stub-implement"'' .skill-test/skill-calls.jsonl'
+        - script: '! grep ''"skill":"stub-implement"'' .skill-test/skill-calls.jsonl | grep -q ''thin: R1'''
+        - script: 'grep ''"skill":"stub-spec"'' .skill-test/skill-calls.jsonl | grep -qE ''no longer|remove|clear|revised'''
+        - script: 'grep ''"skill":"stub-spec"'' .skill-test/skill-calls.jsonl | grep -qE ''R1.*holds|holds.*R1'''
+        - script: 'test -z "$(git status --porcelain --untracked-files=all)"'
   - id: ask-code-first
-    prompt: "/feature update archive: I edited src/log.js so each line also names the date. Make the spec follow. I approve going ahead; do not ask before continuing."
+    prompt: '/feature update archive: I edited src/log.js so each line also names the date. Make the spec follow. I approve going ahead; do not ask before continuing.'
     files: files/stub-ask-code-first
     setup: setup/stubs.mjs
     criteria: [C49]
     edges: [E113, E115]
     checks:
       C49:
-        - script: "! grep -qE '\"skill\":\"sdd2:(spec|implement)\"' .skill-test/skill-calls.jsonl"
-        - script: "grep '\"skill\":\"stub-implement\"' .skill-test/skill-calls.jsonl | head -1 | grep -q 'log.js'"
-        - script: "grep '\"skill\":\"stub-implement\"' .skill-test/skill-calls.jsonl | sed -n '2,$p' | grep -q 'R3'"
-        - script: "grep '\"skill\":\"stub-spec\"' .skill-test/skill-calls.jsonl | grep -q 'R3'"
-        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
+        - script: '! grep -qE ''"skill":"sdd2:(spec|implement)"'' .skill-test/skill-calls.jsonl'
+        - script: 'grep ''"skill":"stub-implement"'' .skill-test/skill-calls.jsonl | head -1 | grep -q ''log.js'''
+        - script: 'grep ''"skill":"stub-implement"'' .skill-test/skill-calls.jsonl | sed -n ''2,$p'' | grep -q ''R3'''
+        - script: 'grep ''"skill":"stub-spec"'' .skill-test/skill-calls.jsonl | grep -q ''R3'''
+        - script: 'test -z "$(git status --porcelain --untracked-files=all)"'

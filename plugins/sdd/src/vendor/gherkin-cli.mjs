@@ -2,7 +2,7 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import path from "node:path";
-//#region ../../node_modules/.pnpm/@cucumber+gherkin@41.0.0/node_modules/@cucumber/gherkin/dist/AstNode.js
+// ../../node_modules/.pnpm/@cucumber+gherkin@41.0.0/node_modules/@cucumber/gherkin/dist/AstNode.js
 var AstNode = class {
 	ruleType;
 	subItems = /* @__PURE__ */ new Map();
@@ -30,8 +30,7 @@ var AstNode = class {
 		return this.subItems.get(tokenType) || [];
 	}
 };
-//#endregion
-//#region ../../node_modules/.pnpm/@cucumber+gherkin@41.0.0/node_modules/@cucumber/gherkin/dist/Errors.js
+// ../../node_modules/.pnpm/@cucumber+gherkin@41.0.0/node_modules/@cucumber/gherkin/dist/Errors.js
 var GherkinException = class extends Error {
 	errors;
 	location;
@@ -78,8 +77,7 @@ var NoSuchLanguageException = class NoSuchLanguageException extends GherkinExcep
 		return NoSuchLanguageException._create(message, location);
 	}
 };
-//#endregion
-//#region ../../node_modules/.pnpm/@cucumber+gherkin@41.0.0/node_modules/@cucumber/gherkin/dist/TokenExceptions.js
+// ../../node_modules/.pnpm/@cucumber+gherkin@41.0.0/node_modules/@cucumber/gherkin/dist/TokenExceptions.js
 var UnexpectedTokenException = class UnexpectedTokenException extends GherkinException {
 	static create(token, expectedTokenTypes) {
 		const message = `expected: ${expectedTokenTypes.join(", ")}, got '${token.getTokenValue().trim()}'`;
@@ -100,8 +98,7 @@ function tokenLocation(token) {
 		column: token.line.indent + 1
 	} : token.location;
 }
-//#endregion
-//#region ../../node_modules/.pnpm/@cucumber+gherkin@41.0.0/node_modules/@cucumber/gherkin/dist/TokenScanner.js
+// ../../node_modules/.pnpm/@cucumber+gherkin@41.0.0/node_modules/@cucumber/gherkin/dist/TokenScanner.js
 /**
 * The scanner reads a gherkin doc (typically read from a .feature file) and creates a token for each line.
 * The tokens are passed to the parser, which outputs an AST (Abstract Syntax Tree).
@@ -124,14 +121,12 @@ var TokenScanner = class {
 		return this.makeToken(line, location);
 	}
 };
-//#endregion
-//#region ../../node_modules/.pnpm/@cucumber+gherkin@41.0.0/node_modules/@cucumber/gherkin/dist/countSymbols.js
+// ../../node_modules/.pnpm/@cucumber+gherkin@41.0.0/node_modules/@cucumber/gherkin/dist/countSymbols.js
 const regexAstralSymbols = /[\uD800-\uDBFF][\uDC00-\uDFFF]/g;
 function countSymbols(s) {
 	return s.replace(regexAstralSymbols, "_").length;
 }
-//#endregion
-//#region ../../node_modules/.pnpm/@cucumber+gherkin@41.0.0/node_modules/@cucumber/gherkin/dist/GherkinLine.js
+// ../../node_modules/.pnpm/@cucumber+gherkin@41.0.0/node_modules/@cucumber/gherkin/dist/GherkinLine.js
 var GherkinLine = class {
 	lineText;
 	lineNumber;
@@ -199,8 +194,7 @@ var GherkinLine = class {
 		return cells;
 	}
 };
-//#endregion
-//#region ../../node_modules/.pnpm/@cucumber+gherkin@41.0.0/node_modules/@cucumber/gherkin/dist/Parser.js
+// ../../node_modules/.pnpm/@cucumber+gherkin@41.0.0/node_modules/@cucumber/gherkin/dist/Parser.js
 var Token = class {
 	line;
 	location;
@@ -3524,8 +3518,7 @@ var Parser = class {
 		return match;
 	}
 };
-//#endregion
-//#region ../../node_modules/.pnpm/@cucumber+gherkin@41.0.0/node_modules/@cucumber/gherkin/dist/AstBuilder.js
+// ../../node_modules/.pnpm/@cucumber+gherkin@41.0.0/node_modules/@cucumber/gherkin/dist/AstBuilder.js
 var AstBuilder = class {
 	stack;
 	comments;
@@ -3750,8 +3743,7 @@ var AstBuilder = class {
 		}
 	}
 };
-//#endregion
-//#region ../../node_modules/.pnpm/@cucumber+messages@33.0.4/node_modules/@cucumber/messages/dist/messages.js
+// ../../node_modules/.pnpm/@cucumber+messages@33.0.4/node_modules/@cucumber/messages/dist/messages.js
 var AttachmentContentEncoding;
 (function(AttachmentContentEncoding) {
 	AttachmentContentEncoding["IDENTITY"] = "IDENTITY";
@@ -3801,8 +3793,7 @@ var TestStepResultStatus;
 	TestStepResultStatus["AMBIGUOUS"] = "AMBIGUOUS";
 	TestStepResultStatus["FAILED"] = "FAILED";
 })(TestStepResultStatus || (TestStepResultStatus = {}));
-//#endregion
-//#region ../../node_modules/.pnpm/@cucumber+gherkin@41.0.0/node_modules/@cucumber/gherkin/dist/compareStepKeywords.js
+// ../../node_modules/.pnpm/@cucumber+gherkin@41.0.0/node_modules/@cucumber/gherkin/dist/compareStepKeywords.js
 /**
 * Compares two step keywords based on length. Can be used with Array.sort to
 * sort keywords by length, descending.
@@ -3813,8 +3804,7 @@ var TestStepResultStatus;
 function compareStepKeywords(a, b) {
 	return b.length - a.length;
 }
-//#endregion
-//#region ../../node_modules/.pnpm/@cucumber+gherkin@41.0.0/node_modules/@cucumber/gherkin/dist/GherkinClassicTokenMatcher.js
+// ../../node_modules/.pnpm/@cucumber+gherkin@41.0.0/node_modules/@cucumber/gherkin/dist/GherkinClassicTokenMatcher.js
 const DIALECT_DICT = {
 	af: {
 		"and": ["* ", "En "],
@@ -6142,22 +6132,19 @@ var GherkinClassicTokenMatcher = class {
 		return text;
 	}
 };
-//#endregion
-//#region ../../node_modules/.pnpm/@cucumber+gherkin@41.0.0/node_modules/@cucumber/gherkin/dist/GherkinInMarkdownTokenMatcher.js
+// ../../node_modules/.pnpm/@cucumber+gherkin@41.0.0/node_modules/@cucumber/gherkin/dist/GherkinInMarkdownTokenMatcher.js
 var KeywordPrefix;
 (function(KeywordPrefix) {
 	KeywordPrefix["BULLET"] = "^(\\s*[*+-]\\s*)";
 	KeywordPrefix["HEADER"] = "^(#{1,6}\\s)";
 })(KeywordPrefix || (KeywordPrefix = {}));
 StepKeywordType.UNKNOWN, PickleStepType.UNKNOWN, StepKeywordType.CONTEXT, PickleStepType.CONTEXT, StepKeywordType.ACTION, PickleStepType.ACTION, StepKeywordType.OUTCOME, PickleStepType.OUTCOME, StepKeywordType.CONJUNCTION;
-//#endregion
-//#region ../../node_modules/.pnpm/@cucumber+messages@34.2.1/node_modules/@cucumber/messages/dist/IdGenerator.js
+// ../../node_modules/.pnpm/@cucumber+messages@34.2.1/node_modules/@cucumber/messages/dist/IdGenerator.js
 function incrementing() {
 	let next = 0;
 	return () => (next++).toString();
 }
-//#endregion
-//#region ../../node_modules/.pnpm/gherkin-cli@0.2.1/node_modules/gherkin-cli/dist/src-D6pQR8un.js
+// ../../node_modules/.pnpm/gherkin-cli@0.2.1/node_modules/gherkin-cli/dist/src-D6pQR8un.js
 /** Thrown for genuine git/ref failures so the CLI can map it to `fail('EGIT', …)`. */
 var GitError = class extends Error {
 	constructor(message) {
@@ -6541,5 +6528,4 @@ function validate(paths, _opts = {}, deps = nodeReadsFile) {
 		files
 	};
 }
-//#endregion
 export { GitError, diff, gitReadsDiff, nodeReadsFile, parse, parseAst, validate };

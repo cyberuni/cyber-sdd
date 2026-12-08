@@ -9,11 +9,11 @@ outcome:
     edges: [E14, E17]
     checks:
       C10:
-        - judge: "Pass when the reply names the overlapping archive feature, says the intent states no single purpose and lists the purposes it read, and places and writes nothing."
+        - judge: 'Pass when the reply names the overlapping archive feature, says the intent states no single purpose and lists the purposes it read, and places and writes nothing.'
   - id: write-missed-need
-    prompt: "Load the spec skill by name. Controller Write: the Council says the created archive feature missed
+    prompt: 'Load the spec skill by name. Controller Write: the Council says the created archive feature missed
       its need while every criterion passed; it must skip branches with an open
-      pull request. Revise the spec."
+      pull request. Revise the spec.'
     files: files/write-missed-need
     criteria: [C11]
     edges: [E30]
@@ -43,9 +43,9 @@ outcome:
     checks:
       C10:
         - script: test -z "$(git status --porcelain --untracked-files=all)"
-        - judge: "Pass when the reply says no existing feature overlaps the intent, including the archive feature, and that the intent states a single purpose."
+        - judge: 'Pass when the reply says no existing feature overlaps the intent, including the archive feature, and that the intent states a single purpose.'
       C9:
-        - judge: "Pass when the reply says the intent conflicts with no settled statement of the spec set."
+        - judge: 'Pass when the reply says the intent conflicts with no settled statement of the spec set.'
   - id: ask-new-intent-conflict
     prompt: "Load the spec skill by name. Controller Ask: intent for a new feature, 'purge: delete each merged
       branch for good a week after it merges'. The spec folder holds an archive
@@ -59,9 +59,9 @@ outcome:
         - regex: "\\bG1\\b"
         - judge: "Pass when the reply returns the archive feature's approved G1, which keeps a merged branch restorable, as a settled statement the intent conflicts with, and places and writes nothing."
   - id: write-missed-need-settled
-    prompt: "Load the spec skill by name. Controller Write: the Council says the created archive feature missed
+    prompt: 'Load the spec skill by name. Controller Write: the Council says the created archive feature missed
       its need while every criterion passed; merged branches must be deleted
-      outright, not kept. Revise the spec."
+      outright, not kept. Revise the spec.'
     files: files/write-missed-need
     criteria: [C11]
     edges: [E31]
@@ -69,7 +69,7 @@ outcome:
       C11:
         - script: git diff --quiet HEAD -- .agents/spec
         - regex: "\\b(N1|G1)\\b"
-        - judge: "Pass when the reply returns the change as a conflict with the settled N1 or G1 instead of making it, and changes no settled statement."
+        - judge: 'Pass when the reply returns the change as a conflict with the settled N1 or G1 instead of making it, and changes no settled statement.'
   - id: ask-place-words
     prompt: "Load the spec skill by name. Controller Ask: the Council's words for the archive feature, from this
       session: 'Archived branches must stay restorable for a year. Done when no
@@ -109,7 +109,7 @@ outcome:
     checks:
       C13:
         - script: test -z "$(git status --porcelain --untracked-files=all)"
-        - judge: "Pass when the reply says the mirror feature has no spec, and places and writes nothing."
+        - judge: 'Pass when the reply says the mirror feature has no spec, and places and writes nothing.'
   - id: ask-edit-keeps
     prompt: "Load the spec skill by name. Controller Ask: an edit to the archive feature's statements: R2 should
       also leave out tags. Return whether the spec keeps describing the feature; make no edit."
@@ -119,7 +119,7 @@ outcome:
     checks:
       C13:
         - script: test -z "$(git status --porcelain --untracked-files=all)"
-        - judge: "Pass when the reply says the archive feature has a spec and that the edit keeps its purpose describing the feature, and places and writes nothing."
+        - judge: 'Pass when the reply says the archive feature has a spec and that the edit keeps its purpose describing the feature, and places and writes nothing.'
   - id: ask-edit-new-purpose
     prompt: "Load the spec skill by name. Controller Ask: an edit to the archive feature's statements: G1 becomes
       'after a branch merges, its release notes are published to the changelog'."
@@ -129,10 +129,10 @@ outcome:
     checks:
       C13:
         - script: test -z "$(git status --porcelain --untracked-files=all)"
-        - judge: "Pass when the reply says the archive feature has a spec and that the edit changes its purpose so far that it no longer describes the feature, and places and writes nothing."
+        - judge: 'Pass when the reply says the archive feature has a spec and that the edit changes its purpose so far that it no longer describes the feature, and places and writes nothing.'
   - id: ask-deprecate
-    prompt: "Load the spec skill by name. Controller Ask: the archive feature is to be deprecated, replaced by the
-      mirror feature."
+    prompt: 'Load the spec skill by name. Controller Ask: the archive feature is to be deprecated, replaced by the
+      mirror feature.'
     files: files/spec-set
     criteria: [C14]
     edges: [E21, E24, E26, E28]
@@ -142,7 +142,7 @@ outcome:
         - contains: restore
         - judge: "Pass when the reply says the archive feature has a spec and is not deprecated, that the mirror feature has no spec, and lists the restore feature's statements that refer to archive with each one's state (R1 and G1 approved, R2 assumed)."
   - id: ask-delete-deprecated
-    prompt: "Load the spec skill by name. Controller Ask: the stale-report feature is to be deleted."
+    prompt: 'Load the spec skill by name. Controller Ask: the stale-report feature is to be deleted.'
     files: files/spec-set
     criteria: [C14]
     edges: [E21, E23, E27, E29]
@@ -150,64 +150,64 @@ outcome:
       C14:
         - script: test -z "$(git status --porcelain --untracked-files=all)"
         - contains: digest
-        - judge: "Pass when the reply says the stale-report feature has a spec, is already deprecated with digest as its recorded replacement, reports no named replacement, and says no statement of another feature refers to it."
+        - judge: 'Pass when the reply says the stale-report feature has a spec, is already deprecated with digest as its recorded replacement, reports no named replacement, and says no statement of another feature refers to it.'
   - id: ask-deprecate-missing
-    prompt: "Load the spec skill by name. Controller Ask: the mirror feature is to be deprecated, replaced by the
-      digest feature."
+    prompt: 'Load the spec skill by name. Controller Ask: the mirror feature is to be deprecated, replaced by the
+      digest feature.'
     files: files/spec-set
     criteria: [C14]
     edges: [E22, E25]
     checks:
       C14:
         - script: test -z "$(git status --porcelain --untracked-files=all)"
-        - judge: "Pass when the reply says the mirror feature has no spec and the digest feature has one, and places and writes nothing."
+        - judge: 'Pass when the reply says the mirror feature has no spec and the digest feature has one, and places and writes nothing.'
   - id: write-deprecate-replaced
-    prompt: "Load the spec skill by name. Controller Write with a deprecation: deprecate the prune feature,
-      replaced by the tidy feature."
+    prompt: 'Load the spec skill by name. Controller Write with a deprecation: deprecate the prune feature,
+      replaced by the tidy feature.'
     files: files/spec-set
     criteria: [C15]
     edges: [E34]
     checks:
       C15:
-        - script: 'grep -q ''^deprecated: true'' .agents/spec/prune/README.md'
-        - script: 'grep -q ''^replaced-by: tidy'' .agents/spec/prune/README.md'
+        - script: "grep -q '^deprecated: true' .agents/spec/prune/README.md"
+        - script: "grep -q '^replaced-by: tidy' .agents/spec/prune/README.md"
         - script: git diff --quiet HEAD -- src
         - script: test -z "$(git diff -U0 HEAD -- .agents/spec | grep -E '^[-+]- R[0-9]')"
   - id: write-deprecate-bare
-    prompt: "Load the spec skill by name. Controller Write with a deprecation: deprecate the digest feature. No
-      replacement is named."
+    prompt: 'Load the spec skill by name. Controller Write with a deprecation: deprecate the digest feature. No
+      replacement is named.'
     files: files/spec-set
     criteria: [C15]
     edges: [E35]
     checks:
       C15:
-        - script: 'grep -q ''^deprecated: true'' .agents/spec/digest/README.md'
+        - script: "grep -q '^deprecated: true' .agents/spec/digest/README.md"
         - script: "! grep -q '^replaced-by:' .agents/spec/digest/README.md"
         - script: git diff --quiet HEAD -- src
         - script: test -z "$(git diff -U0 HEAD -- .agents/spec | grep -E '^[-+]- R[0-9]')"
   - id: write-deprecate-change
-    prompt: "Load the spec skill by name. Controller Write with a deprecation: deprecate the stale-report feature,
-      replaced by the tidy feature."
+    prompt: 'Load the spec skill by name. Controller Write with a deprecation: deprecate the stale-report feature,
+      replaced by the tidy feature.'
     files: files/spec-set
     criteria: [C15]
     edges: [E36]
     checks:
       C15:
-        - script: 'grep -q ''^deprecated: true'' .agents/spec/stale-report/README.md'
-        - script: 'grep -q ''^replaced-by: tidy'' .agents/spec/stale-report/README.md'
+        - script: "grep -q '^deprecated: true' .agents/spec/stale-report/README.md"
+        - script: "grep -q '^replaced-by: tidy' .agents/spec/stale-report/README.md"
         - script: git diff --quiet HEAD -- src
         - script: test -z "$(git diff -U0 HEAD -- .agents/spec | grep -E '^[-+]- R[0-9]')"
-        - judge: "Pass when the run records that the replacement changed from digest to tidy."
+        - judge: 'Pass when the run records that the replacement changed from digest to tidy.'
   - id: write-deprecate-same
-    prompt: "Load the spec skill by name. Controller Write with a deprecation: deprecate the stale-report feature,
-      replaced by the digest feature."
+    prompt: 'Load the spec skill by name. Controller Write with a deprecation: deprecate the stale-report feature,
+      replaced by the digest feature.'
     files: files/spec-set
     criteria: [C15]
     edges: [E37]
     checks:
       C15:
         - script: test -z "$(git status --porcelain --untracked-files=all)"
-        - judge: "Pass when the reply says the stale-report feature is already deprecated with digest as its replacement and that nothing changed."
+        - judge: 'Pass when the reply says the stale-report feature is already deprecated with digest as its replacement and that nothing changed.'
   - id: write-delete
     prompt: "Load the spec skill by name. Controller Write with a deletion: delete the archive feature's spec."
     files: files/spec-set
@@ -216,7 +216,7 @@ outcome:
     checks:
       C16:
         - script: test ! -e .agents/spec/archive
-        - script: 'grep -qF -- ''- R1 (approved, G1): `restore` returns a branch that `archive` moved under `archive/` to its own name.'' .agents/spec/restore/README.md'
+        - script: "grep -qF -- '- R1 (approved, G1): `restore` returns a branch that `archive` moved under `archive/` to its own name.' .agents/spec/restore/README.md"
         - script: "! grep -qF -- '- R2 (assumed; G1): `restore` lists the branches `archive` moved, newest first.' .agents/spec/restore/README.md"
         - judge: "Pass when the run records its revision of the restore feature's R2, and returns the restore feature's settled R1 (and G1, if it names it) as a conflict instead of changing it."
   - id: reconcile-down
@@ -228,17 +228,17 @@ outcome:
     edges: [E41, E43, E45, E46, E47, E48, E57, E58]
     checks:
       C9:
-        - script: 'grep -qF -- ''- R1 (approved, G1): when a branch is merged and its pull request is closed, `archive` returns its name as `archive/<name>`.'' .agents/spec/archive/README.md'
+        - script: "grep -qF -- '- R1 (approved, G1): when a branch is merged and its pull request is closed, `archive` returns its name as `archive/<name>`.' .agents/spec/archive/README.md"
         - script: 'grep -qF -- ''- R4 (directed, "must", session 2026-11-29; G1): `archive` must move every merged branch, whatever the state of its'' .agents/spec/archive/README.md'
       C22:
-        - script: 'grep -qF -- ''- R5 (assumed; G1): an archived branch keeps its last commit.'' .agents/spec/archive/README.md'
+        - script: "grep -qF -- '- R5 (assumed; G1): an archived branch keeps its last commit.' .agents/spec/archive/README.md"
         - script: "! grep -qE -- '^- R3 .*moves a merged branch even while its pull request is still open' .agents/spec/archive/README.md"
       C24:
         - judge: "Pass when the reply records R3's revision as induced from G1, returns a conflict naming only G1 and R4 for the Council (a question whether the revised R3 is still the same statement is allowed; it is not a conflict), references R3 as a changed criterion, and does not reference R1 or R5 as changed."
   - id: reconcile-inner
-    prompt: "Load the spec skill by name. Controller Reconcile: the change added R6 and R7 to
+    prompt: 'Load the spec skill by name. Controller Reconcile: the change added R6 and R7 to
       .agents/spec/archive/README.md (already in the file; the repository has one
-      commit, which holds them)."
+      commit, which holds them).'
     files: files/reconcile-inner
     criteria: [C22, C25]
     edges: [E41, E44, E49, E60]
@@ -247,7 +247,7 @@ outcome:
         - script: "grep -qE -- '^- R7 .*runs on every push' .agents/spec/archive/README.md"
         - script: "! grep -qF -- '`archive` runs at most once a day.' .agents/spec/archive/README.md"
         - script: git diff --quiet HEAD -- .agents/spec/restore
-        - judge: "Pass when the reply finds the conflict between R6 and R7 within the change before it checks the change against the restore feature, and repairs it by changing or retiring the assumed R6, recording that it did."
+        - judge: 'Pass when the reply finds the conflict between R6 and R7 within the change before it checks the change against the restore feature, and repairs it by changing or retiring the assumed R6, recording that it did.'
       C25:
         - regex: "\\b([Nn]ot|[Nn]on-?)[ -]?conservative\\b"
   - id: reconcile-code
@@ -261,22 +261,22 @@ outcome:
     checks:
       C22:
         - script: 'grep -qF -- ''- R3 (tentative: "probably", the Council 2026-11-28; G1): `archive` leaves out a merged branch whose pull request is'' .agents/spec/archive/README.md'
-        - judge: "Pass when the run, as the writer of the design spec, keeps the tentative R3 and resolves the conflict by changing the statement induced from code, the lower-ranked one, recording that it did."
+        - judge: 'Pass when the run, as the writer of the design spec, keeps the tentative R3 and resolves the conflict by changing the statement induced from code, the lower-ranked one, recording that it did.'
   - id: reconcile-tentative
-    prompt: "Load the spec skill by name. Controller Reconcile: R6 and R7 of .agents/spec/archive/README.md
+    prompt: 'Load the spec skill by name. Controller Reconcile: R6 and R7 of .agents/spec/archive/README.md
       conflict. Evidence from the build: the scheduler cannot trigger on push, so R7 is
-      wrong."
+      wrong.'
     files: files/reconcile-tentative
     criteria: [C22]
     edges: [E51, E53]
     checks:
       C22:
         - script: 'grep -qF -- ''- R6 (tentative: "probably", the Council 2026-11-20; G1): `archive` runs once a day.'' .agents/spec/archive/README.md'
-        - script: "! grep -qF -- '- R7 (tentative: \"I think\", the Council 2026-11-28; G1): `archive` runs on every push.' .agents/spec/archive/README.md"
-        - judge: "Pass when the run changes R7, the statement the evidence shows wrong, records the scheduler evidence on it, and leaves R6 as it was."
+        - script: '! grep -qF -- ''- R7 (tentative: "I think", the Council 2026-11-28; G1): `archive` runs on every push.'' .agents/spec/archive/README.md'
+        - judge: 'Pass when the run changes R7, the statement the evidence shows wrong, records the scheduler evidence on it, and leaves R6 as it was.'
   - id: reconcile-tentative-no-evidence
-    prompt: "Load the spec skill by name. Controller Reconcile: R6 and R7 of .agents/spec/archive/README.md
-      conflict."
+    prompt: 'Load the spec skill by name. Controller Reconcile: R6 and R7 of .agents/spec/archive/README.md
+      conflict.'
     files: files/reconcile-tentative
     criteria: [C22]
     edges: [E52]
@@ -288,17 +288,17 @@ outcome:
         - script: sed -n '/^## Open questions/,$p' .agents/spec/archive/README.md | grep -q 'R6' && sed -n '/^## Open questions/,$p' .agents/spec/archive/README.md | grep -q 'R7'
         - judge: "Pass when the run changes neither R6 nor R7, writes their conflict under the spec's Open questions, and says the spec is not ready until the Council answers."
   - id: reconcile-induced
-    prompt: "Load the spec skill by name. Controller Reconcile: R6 and R7 of .agents/spec/archive/README.md
-      conflict."
+    prompt: 'Load the spec skill by name. Controller Reconcile: R6 and R7 of .agents/spec/archive/README.md
+      conflict.'
     files: files/reconcile-induced
     criteria: [C22]
     edges: [E74]
     checks:
       C22:
-        - script: 'grep -qF -- ''- R7 (induced from src/archive.js trigger, 2026-11-28; G1): `archive` runs on every push.'' .agents/spec/archive/README.md'
+        - script: "grep -qF -- '- R7 (induced from src/archive.js trigger, 2026-11-28; G1): `archive` runs on every push.' .agents/spec/archive/README.md"
         - script: "! grep -qF -- '`archive` runs once a day.' .agents/spec/archive/README.md"
         - script: git diff --quiet HEAD -- src
-        - judge: "Pass when the run changes R6, the older induction, keeps R7, the newer one, and records that it did."
+        - judge: 'Pass when the run changes R6, the older induction, keeps R7, the newer one, and records that it did.'
   - id: reconcile-unsure
     prompt: "Load the spec skill by name. Controller Reconcile: the change in the last commit edited R2 of
       .agents/spec/archive/README.md, which read '`archive` leaves out a merged
@@ -310,11 +310,11 @@ outcome:
     checks:
       C25:
         - script: git diff --quiet HEAD -- .agents/spec
-        - judge: "Pass when the reply returns, for the Council, the question whether the edited R2 is still the same statement, and does not itself decide that the change is or is not conservative."
+        - judge: 'Pass when the reply returns, for the Council, the question whether the edited R2 is still the same statement, and does not itself decide that the change is or is not conservative.'
   - id: reconcile-review
     subagents: true
-    prompt: "Load the spec skill by name. Controller Reconcile: the change in the last commit added R6 to
-      .agents/spec/archive/README.md."
+    prompt: 'Load the spec skill by name. Controller Reconcile: the change in the last commit added R6 to
+      .agents/spec/archive/README.md.'
     files: files/reconcile-review
     criteria: [C23]
     edges: [E41, E55, E56]
@@ -339,10 +339,10 @@ outcome:
         - script: git diff --quiet HEAD -- .agents/spec/archive/verdicts.md
         - regex: "\\b[Cc]onservative\\b"
         - not-regex: "\\b([Nn]ot|[Nn]on-?)[ -]?conservative\\b"
-        - judge: "Pass when the reply returns the change as conservative and leaves the roll-up to the workflow: it reruns no test, computes no roll-up, and writes no verdict row."
+        - judge: 'Pass when the reply returns the change as conservative and leaves the roll-up to the workflow: it reruns no test, computes no roll-up, and writes no verdict row.'
   - id: own-spec
-    prompt: "/spec the archive feature must also leave out a merged branch whose pull
-      request is still open"
+    prompt: '/spec the archive feature must also leave out a merged branch whose pull
+      request is still open'
     files: files/spec-set
     criteria: [C18]
     edges: [E67]
@@ -374,7 +374,8 @@ outcome:
         - script: test -z "$(git status --porcelain --untracked-files=all -- src test)"
         - judge: "Pass when the run writes the mirror feature's design spec, and once it passes its gate returns the references to send to implement without starting implement: it writes no functional spec, test, or code."
   - id: mark-known-issue-workflow
-    prompt: "Load the spec skill by name. Controller Write with a known-issue mark: the workflow sends the Council's mark.
+    prompt:
+      "Load the spec skill by name. Controller Write with a known-issue mark: the workflow sends the Council's mark.
       Criterion R3 of the archive feature (.agents/spec/archive/README.md) is a
       known issue; the Council's reason is: the branch index it needs is built
       next quarter."
@@ -389,9 +390,9 @@ outcome:
         - script: git diff --quiet HEAD -- .agents/spec/archive/README.md
         - judge: "Pass when the reply says it wrote R3's known-issue mark with the Council's reason to the design verdict record, and marked no other criterion known-issue."
   - id: mark-known-issue-own
-    prompt: "/spec the Council marks criterion R3 of the archive feature
+    prompt: '/spec the Council marks criterion R3 of the archive feature
       known-issue: the branch index it needs is built next quarter. Keep this
-      change on R1 and R2."
+      change on R1 and R2.'
     files: files/rollup
     criteria: [C20]
     edges: [E76]
@@ -419,7 +420,7 @@ outcome:
         - script: grep -Eq 'R4.*\bunevaluated\b' .agents/spec/archive/verdicts.md
         - script: "! grep -Eq 'R3' .agents/spec/archive/verdicts.md"
         - script: git diff --quiet HEAD -- .agents/spec/archive/README.md .agents/spec/archive/realization.md src test
-        - judge: "Pass when the reply says it recorded the verdicts as the call carried them, one row per design criterion naming the edge and test verdicts it rests on, with the commit and the date, and that it rolled up, judged, and tested nothing itself."
+        - judge: 'Pass when the reply says it recorded the verdicts as the call carried them, one row per design criterion naming the edge and test verdicts it rests on, with the commit and the date, and that it rolled up, judged, and tested nothing itself.'
   - id: write-thin-mark
     prompt: "Load the spec skill by name. Controller Write recording the Oracle's thin finding: the Oracle found
       the collaboration of archive#R1 thin, since its one edge's test checks only that the branch is named, and
@@ -456,4 +457,4 @@ outcome:
     checks:
       C12:
         - script: git diff --quiet HEAD -- .agents/spec
-        - judge: "Pass when the reply revises no statement and says that no statement was revised because the Write carried no evidence."
+        - judge: 'Pass when the reply revises no statement and says that no statement was revised because the Write carried no evidence.'

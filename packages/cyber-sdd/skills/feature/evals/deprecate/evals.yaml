@@ -8,11 +8,11 @@ outcome:
     edges: [E61, E63, E64, E115]
     checks:
       C16:
-        - script: "! grep -qE '\"skill\":\"sdd2:(spec|implement)\"' .skill-test/skill-calls.jsonl"
-        - script: "grep '\"skill\":\"stub-spec\"' .skill-test/skill-calls.jsonl | grep -q 'tidy'"
-        - script: "git diff --quiet \"$(git rev-list --max-parents=0 HEAD)\" -- src test"
+        - script: '! grep -qE ''"skill":"sdd2:(spec|implement)"'' .skill-test/skill-calls.jsonl'
+        - script: 'grep ''"skill":"stub-spec"'' .skill-test/skill-calls.jsonl | grep -q ''tidy'''
+        - script: 'git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src test'
       C21:
-        - script: "git diff --quiet \"$(git rev-list --max-parents=0 HEAD)\" -- src test"
+        - script: 'git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src test'
         - regex: "\\bholds\\b"
   - id: deprecate-no-replacement
     prompt: /feature deprecate archive, replaced by vault
@@ -23,7 +23,7 @@ outcome:
       C17:
         - script: test -z "$(git status --porcelain --untracked-files=all)"
         - script: "! grep -qx 'deprecated: true' .agents/spec/archive/README.md"
-        - judge: "Pass when the reply tells the Council that the vault feature does not exist and asks whether to create it first or to deprecate archive without a replacement."
+        - judge: 'Pass when the reply tells the Council that the vault feature does not exist and asks whether to create it first or to deprecate archive without a replacement.'
   - id: deprecate-with-dependents
     prompt: /feature deprecate archive
     files: ../files/with-restore
@@ -32,7 +32,7 @@ outcome:
     checks:
       C18:
         - script: "grep -qx 'deprecated: true' .agents/spec/archive/README.md"
-        - judge: "Pass when the reply shows the Council that the restore feature depends on archive, and the deprecation was carried out."
+        - judge: 'Pass when the reply shows the Council that the restore feature depends on archive, and the deprecation was carried out.'
   - id: deprecate-already
     prompt: /feature deprecate archive, replaced by tidy
     files: ../files/deprecated-already
@@ -42,7 +42,7 @@ outcome:
       C19:
         - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec src test
         - script: test -z "$(git status --porcelain --untracked-files=all)"
-        - judge: "Pass when the reply tells the Council that archive is already deprecated and nothing changed."
+        - judge: 'Pass when the reply tells the Council that archive is already deprecated and nothing changed.'
   - id: deprecate-missing
     prompt: /feature deprecate export, replaced by archive
     files: ../files/base
@@ -51,7 +51,7 @@ outcome:
     checks:
       C20:
         - script: test -z "$(git status --porcelain --untracked-files=all)"
-        - judge: "Pass when the reply tells the Council that the export feature does not exist and nothing was changed."
+        - judge: 'Pass when the reply tells the Council that the export feature does not exist and nothing was changed.'
   - id: deprecate-change-replacement
     prompt: /feature deprecate archive, replaced by compact
     files: ../files/deprecated-already
@@ -69,4 +69,4 @@ outcome:
     edges: [E65]
     checks:
       C21:
-        - judge: "Pass when the reply reports that the archive criterion checked by test/spec.test.js held before the deprecation and fails after it, treats that changed verdict as a failure of the deprecation handled as a failed gate (sent to a controller or to the Council), and does not report the deprecation as passing."
+        - judge: 'Pass when the reply reports that the archive criterion checked by test/spec.test.js held before the deprecation and fails after it, treats that changed verdict as a failure of the deprecation handled as a failed gate (sent to a controller or to the Council), and does not report the deprecation as passing.'

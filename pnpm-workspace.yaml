@@ -1,12 +1,12 @@
 packages:
-  - "apps/*"
-  - "packages/*"
-  - "plugins/*"
+  - 'apps/*'
+  - 'packages/*'
+  - 'plugins/*'
 allowBuilds:
   esbuild: true
   sharp: true
 onlyBuiltDependencies:
-  - "@biomejs/biome"
+  - '@biomejs/biome'
   - esbuild
   - sharp
 

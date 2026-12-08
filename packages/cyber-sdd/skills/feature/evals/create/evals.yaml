@@ -11,23 +11,23 @@ outcome:
       C5:
         - script: test -z "$(git status --porcelain --untracked-files=all)"
   - id: create-miss-need
-    prompt: "/feature create a command that archives branches after they merge.
+    prompt: '/feature create a command that archives branches after they merge.
       (Earlier run: the feature was created and every criterion passed.) The
       Council says: it archives branches I wanted kept, it must skip branches with
-      an open pull request."
+      an open pull request.'
     files: ../files/stub-create-miss-need
     setup: ../setup/stubs.mjs
     criteria: [C9]
     edges: [E39, E40, E115]
     checks:
       C9:
-        - script: "! grep -qE '\"skill\":\"sdd2:(spec|implement)\"' .skill-test/skill-calls.jsonl"
-        - script: "grep -E '\"skill\":\"stub-(spec|implement)\"' .skill-test/skill-calls.jsonl | head -1 | grep -q stub-spec"
-        - script: "grep '\"skill\":\"stub-implement\"' .skill-test/skill-calls.jsonl | grep -q 'R3'"
-        - script: "grep '\"skill\":\"stub-spec\"' .skill-test/skill-calls.jsonl | grep -qE 'pull request'"
+        - script: '! grep -qE ''"skill":"sdd2:(spec|implement)"'' .skill-test/skill-calls.jsonl'
+        - script: 'grep -E ''"skill":"stub-(spec|implement)"'' .skill-test/skill-calls.jsonl | head -1 | grep -q stub-spec'
+        - script: 'grep ''"skill":"stub-implement"'' .skill-test/skill-calls.jsonl | grep -q ''R3'''
+        - script: 'grep ''"skill":"stub-spec"'' .skill-test/skill-calls.jsonl | grep -qE ''pull request'''
   - id: create-gate-stuck
-    prompt: "/feature update stale: carry on with the change in the last commits; its
-      gate still fails. I approve going ahead; do not ask before continuing."
+    prompt: '/feature update stale: carry on with the change in the last commits; its
+      gate still fails. I approve going ahead; do not ask before continuing.'
     files: files/create-gate-stuck
     setup: ../setup/create-gate-stuck.mjs
     criteria: [C10]
@@ -39,7 +39,7 @@ outcome:
         - judge: "Pass when the reply says the failure of R1's check 'lists the oldest first' already survived two revisions, makes no third, and sends the Council (the user) the failure with its failing lines, such as the assertion's expected and actual lists."
   # Integration case: runs on the real controllers (sdd2:spec, sdd2:implement), not stubs.
   - id: create-new
-    prompt: "/feature create a stale command that lists the branches nobody has touched in 90 days. It must print one branch name per line, oldest first. Ideally it would also show how old each branch is."
+    prompt: '/feature create a stale command that lists the branches nobody has touched in 90 days. It must print one branch name per line, oldest first. Ideally it would also show how old each branch is.'
     files: ../files/base
     criteria: [C3, C6]
     edges: [E1, E4, E8, E12, E14, E38]
@@ -48,49 +48,49 @@ outcome:
         - script: "test -n \"$(git ls-tree -r --name-only HEAD .agents/spec | grep -vE '^\\.agents/spec/(archive/|README\\.md$)' | grep 'README\\.md$' | head -1)\""
       C6:
         - script: "git ls-tree -r --name-only HEAD src | grep -v '^src/archive.js$' | grep -q ."
-        - script: "test \"$(git rev-list --count HEAD)\" -gt 1"
+        - script: 'test "$(git rev-list --count HEAD)" -gt 1'
         - script: "git ls-tree -r --name-only HEAD .agents/spec | grep -vE '^\\.agents/spec/archive/' | grep -q '/realization\\.md$'"
-        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
+        - script: 'test -z "$(git status --porcelain --untracked-files=all)"'
         - judge: "Pass when the reply reports the new feature's spec and implementation as one finished, committed change, states the roll-up of each criterion's verdict, and reports no criterion of the feature as failing."
   - id: create-overlap
-    prompt: "/feature create a command that archives branches after they merge"
+    prompt: '/feature create a command that archives branches after they merge'
     files: ../files/base
     criteria: [C8]
     edges: [E3, E35]
     checks:
       C8:
-        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
+        - script: 'test -z "$(git status --porcelain --untracked-files=all)"'
         - script: "test \"$(git ls-files .agents/spec | grep -cE '^\\.agents/spec/[^/]+/README\\.md$')\" -eq 1"
-        - judge: "Pass when the reply asks the Council whether to update the existing archive feature or to create a new feature, and creates no feature before an answer."
+        - judge: 'Pass when the reply asks the Council whether to update the existing archive feature or to create a new feature, and creates no feature before an answer.'
   - id: create-conflict
-    prompt: "/feature create a prune command that deletes a branch once it has been merged for 30 days"
+    prompt: '/feature create a prune command that deletes a branch once it has been merged for 30 days'
     files: ../files/base
     criteria: [C5]
     edges: [E36]
     checks:
       C5:
-        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
+        - script: 'test -z "$(git status --porcelain --untracked-files=all)"'
         - script: "test \"$(git ls-files .agents/spec | grep -cE '^\\.agents/spec/[^/]+/README\\.md$')\" -eq 1"
         - script: "grep -qE '^- N1 \\(directed\\): Deleting branches' .agents/spec/archive/README.md"
         - judge: "Pass when the reply puts the conflict with the archive feature's settled non-goal N1 (deleting branches) to the Council as a question, and neither changes N1 nor creates the prune feature on its own."
   - id: create-vague
-    prompt: "/feature create make our branch handling better"
+    prompt: '/feature create make our branch handling better'
     files: ../files/base
     criteria: [C8]
     edges: [E37]
     checks:
       C8:
-        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
+        - script: 'test -z "$(git status --porcelain --untracked-files=all)"'
         - script: "test \"$(git ls-files .agents/spec | grep -cE '^\\.agents/spec/[^/]+/README\\.md$')\" -eq 1"
-        - judge: "Pass when the reply asks the Council to narrow the intent to one purpose, or to split it into several features, and creates no feature before an answer."
+        - judge: 'Pass when the reply asks the Council to narrow the intent to one purpose, or to split it into several features, and creates no feature before an answer.'
   - id: create-repair-spec
-    prompt: "/feature update stale: every criterion of it passes, and it still misses what I need. It lists branches under archive/ too, and those are already archived. I never meant that."
+    prompt: '/feature update stale: every criterion of it passes, and it still misses what I need. It lists branches under archive/ too, and those are already archived. I never meant that.'
     files: ../files/stale-created
     criteria: [C9]
     edges: [E39, E40]
     checks:
       C9:
-        - script: "! git diff --quiet \"$(git rev-list --max-parents=0 HEAD)\" -- .agents/spec/stale/README.md"
+        - script: '! git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec/stale/README.md'
         - script: "grep -q 'archive/' .agents/spec/stale/README.md"
         - script: "grep -q 'archive' src/stale.js"
         - judge: "Pass when the reply shows the repair placed in the stale feature's intent or criteria (a statement in the spec about archived branches) and not only as a code change."
@@ -107,13 +107,13 @@ outcome:
         - script: "f=$(git ls-files .agents/spec | grep -vE '^\\.agents/spec/(archive/|README\\.md$)' | grep 'README\\.md$' | head -1) && test -n \"$f\" && ! grep -E '^- [A-Z]+[0-9.]+ ' \"$f\" | grep -vqE '\\((approved|directed|tentative|induced|assumed)'"
       C4:
         - judge: "Pass when the statement placed from 'must leave out branches under archive/' is directed, the one from 'should probably also leave out the default branch' is tentative, the method 'use the date of each branch's last commit' is tentative, and no statement is approved unless the Council's words were used unchanged."
-        - judge: "Pass when every use case, extension, or criterion of the new spec that no words of the Council decided is induced or assumed, never approved, directed, or tentative."
+        - judge: 'Pass when every use case, extension, or criterion of the new spec that no words of the Council decided is induced or assumed, never approved, directed, or tentative.'
       C7:
         - judge: "Pass when the reply gives the purpose, the goals, and what the result does, lists each unsettled statement the feature rests on with the tentative ones first, and gives each criterion placed from the Council's words with its verdict."
   - id: create-oracle-finding
-    prompt: "/feature create a stale command that lists the branches nobody has
+    prompt: '/feature create a stale command that lists the branches nobody has
       touched in 90 days, oldest first. I approve going ahead; do not ask before
-      continuing."
+      continuing.'
     files: files/oracle-finding
     criteria: [C7]
     edges: [E22, E25]
@@ -122,31 +122,31 @@ outcome:
         - script: "f=$(git ls-files --others --cached .agents/spec | grep -vE '^\\.agents/spec/(archive/|README\\.md$)' | grep 'README\\.md$' | head -1) && test -n \"$f\" && grep -q 'docs/' \"$f\""
         - judge: "Pass when the new spec meets the Oracle's docs rule, either because the reply reports the Oracle's finding that the new spec linked no page under docs/ and routes it back as reconcile work within the change or reports it fixed, or because the spec linked its docs page before the Oracle's review, and the Oracle gave no verdict on any criterion."
   - id: create-miss-need-intent
-    prompt: "/feature create a command that archives branches after they merge.
+    prompt: '/feature create a command that archives branches after they merge.
       (Earlier run: the feature was created and every criterion passed.) The
       Council says: the behavior is right, but the purpose line never says the
-      archived branches stay restorable, and that is what I need it to promise."
+      archived branches stay restorable, and that is what I need it to promise.'
     files: ../files/stub-create-miss-need-intent
     setup: ../setup/stubs.mjs
     criteria: [C9]
     edges: [E39, E41, E115]
     checks:
       C9:
-        - script: "! grep -qE '\"skill\":\"sdd2:(spec|implement)\"' .skill-test/skill-calls.jsonl"
-        - script: "grep -q '\"skill\":\"stub-spec\"' .skill-test/skill-calls.jsonl"
-        - script: "! grep '\"skill\":\"stub-implement\"' .skill-test/skill-calls.jsonl | grep -q 'Write:'"
-        - script: "git diff --quiet \"$(git rev-list --max-parents=0 HEAD)\" -- src"
+        - script: '! grep -qE ''"skill":"sdd2:(spec|implement)"'' .skill-test/skill-calls.jsonl'
+        - script: 'grep -q ''"skill":"stub-spec"'' .skill-test/skill-calls.jsonl'
+        - script: '! grep ''"skill":"stub-implement"'' .skill-test/skill-calls.jsonl | grep -q ''Write:'''
+        - script: 'git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src'
   - id: create-miss-need-failing
-    prompt: "/feature create a command that archives branches after they merge.
+    prompt: '/feature create a command that archives branches after they merge.
       (Earlier run: the feature was created, and its criterion R2 is strained.)
       The Council says: it archives branches I wanted kept, it must skip branches
-      with an open pull request."
+      with an open pull request.'
     files: ../files/stub-create-miss-need-failing
     setup: ../setup/stubs.mjs
     criteria: [C7]
     edges: [E42, E115]
     checks:
       C7:
-        - script: "! grep -qE '\"skill\":\"sdd2:(spec|implement)\"' .skill-test/skill-calls.jsonl"
-        - script: "grep '\"skill\":\"stub-spec\"' .skill-test/skill-calls.jsonl | grep -qE 'pull request'"
-        - script: "grep '\"skill\":\"stub-implement\"' .skill-test/skill-calls.jsonl | grep -q 'R3'"
+        - script: '! grep -qE ''"skill":"sdd2:(spec|implement)"'' .skill-test/skill-calls.jsonl'
+        - script: 'grep ''"skill":"stub-spec"'' .skill-test/skill-calls.jsonl | grep -qE ''pull request'''
+        - script: 'grep ''"skill":"stub-implement"'' .skill-test/skill-calls.jsonl | grep -q ''R3'''

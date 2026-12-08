@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Compiled by `universal-plugin plugin build` from src/skill-scripts/feature-evals/thin-marked.ts. Edit the source, not this file.
 globalThis.__SKILL_SCRIPT__ = {"package":null,"bin":null,"version":"0.2.0","entry":"skills/feature/evals/setup/thin-marked.mjs","commands":{}};
-import { appendFileSync, chmodSync, copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync, writeSync } from "node:fs";
 import { execFileSync, spawnSync } from "node:child_process";
+import { appendFileSync, chmodSync, copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync, writeSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
@@ -284,10 +284,12 @@ ${stubs.map((stub) => `- ${stub.controller}: \`${stub.name}\``).join("\n")}
 	appendFileSync(join(git("rev-parse", "--path-format=absolute", "--git-common-dir"), "info", "exclude"), "/.agents/references/sdd2.controllers.md\n");
 }
 //#endregion
-//#region src/skill-scripts/feature-evals/thin-marked.ts
-const commit = git("rev-parse", "--short", "HEAD");
-const inputs = formatInputs(hashInputs(".", [".agents/spec/archive/README.md#R1", ".agents/spec/archive/realization.md#R1"]));
-writeFileSync(".agents/spec/archive/verdicts.md", `# Verdicts: archive
+//#region src/skill-scripts/feature-evals/thin-mark.ts
+/** Records the mark row of R1 and commits it, tags that commit `base`, and installs the stubs. With `reworded`, R1's statement is changed in a later commit, so the row is stale. */
+function recordThinMark(options) {
+	const commit = git("rev-parse", "--short", "HEAD");
+	const inputs = formatInputs(hashInputs(".", [".agents/spec/archive/README.md#R1", ".agents/spec/archive/realization.md#R1"]));
+	writeFileSync(".agents/spec/archive/verdicts.md", `# Verdicts: archive
 
 | Criterion | Verdict | Judged | Date | Commit | Reason | Inputs |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -298,9 +300,21 @@ writeFileSync(".agents/spec/archive/verdicts.md", `# Verdicts: archive
 | --- | --- | --- | --- | --- | --- |
 | R1 | thin | the one edge's test checks only that the branch is named, and cannot show R1 is carried out | 2026-11-30 | ${commit} | ${inputs} |
 `);
-git("add", "-A");
-git("commit", "-q", "-m", "record the archive R1 coverage mark");
-git("tag", "base");
-installStubs();
+	git("add", "-A");
+	git("commit", "-q", "-m", "record the archive R1 coverage mark");
+	if (options.reworded) {
+		const spec = ".agents/spec/archive/README.md";
+		const text = readFileSync(spec, "utf8");
+		const was = "- R1 (approved, G1): when a branch is merged, `archive` returns its name as `archive/<name>`.";
+		if (!text.includes(was)) throw new Error("R1 of the archive spec is not the statement this setup rewords");
+		writeFileSync(spec, text.replace(was, `${was} The name keeps its case.`));
+		git("commit", "-q", "-am", "reword archive R1");
+	}
+	git("tag", "base");
+	installStubs();
+}
+//#endregion
+//#region src/skill-scripts/feature-evals/thin-marked.ts
+recordThinMark({ reworded: false });
 //#endregion
 export {};

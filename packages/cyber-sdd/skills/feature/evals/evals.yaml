@@ -121,6 +121,21 @@ outcome:
         - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill stub-implement --contains ''thin: R1'''
         - script: "node \"$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs\" --skill stub-spec --matches 'R1[\\s\\S]*unevaluated|unevaluated[\\s\\S]*R1'"
         - script: 'test -z "$(git status --porcelain --untracked-files=all)"'
+  - id: thin-stale-row
+    prompt: "Load the feature skill by name. The Oracle found the collaboration of archive#R1 thin earlier, and spec recorded the finding in the design spec's verdicts.md. R1's statement was reworded after that. Ask implement for R1's verdict, carry it up, and record it."
+    files: files/stub-thin-stale
+    setup: setup/thin-stale.mjs
+    criteria: [C50]
+    edges: [E114, E115]
+    checks:
+      C50:
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:implement --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill rules --shape stale --contains --recorded'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill stub-implement --shape Ask --contains R1'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill stub-implement --contains ''thin: R1'' --none'
+        - script: "node \"$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs\" --skill stub-spec --shape Write --matches 'R1[\\s\\S]*holds|holds[\\s\\S]*R1'"
+        - script: 'test -z "$(git status --porcelain --untracked-files=all)"'
+        - judge: "Pass when the reply says the thin mark row of R1 was dropped because it is stale, asked implement for R1's verdict without the mark, and carried the verdict it returned up to spec."
   - id: thin-clears
     prompt: "Load the feature skill by name. The collaboration of archive#R1 was revised: its edge now carries a second test, 'moves a merged branch under archive/', and the Oracle reviewed it again and no longer finds it thin. Handle the finding, then ask for R1's verdict, carry it up, and record it."
     files: files/stub-thin-clears

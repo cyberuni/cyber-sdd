@@ -46,6 +46,8 @@
 				"skills/feature/evals/setup/thin-marked.mjs": "src/skill-scripts/feature-evals/thin-marked.ts",
 				"skills/feature/evals/setup/update-fanout-issue.mjs": "src/skill-scripts/feature-evals/update-fanout-issue.ts",
 				"skills/feature/evals/setup/create-gate-stuck.mjs": "src/skill-scripts/feature-evals/create-gate-stuck.ts",
+				"skills/feature/evals/setup/create-gate-once.mjs": "src/skill-scripts/feature-evals/create-gate-once.ts",
+				"skills/feature/evals/setup/thin-stale.mjs": "src/skill-scripts/feature-evals/thin-stale.ts",
 				"skills/feature/evals/setup/update-both-ends.mjs": "src/skill-scripts/feature-evals/update-both-ends.ts",
 				"skills/feature/evals/setup/resume-already-done.mjs": "src/skill-scripts/feature-evals/resume-already-done.ts",
 				"skills/feature/evals/setup/resume-basic.mjs": "src/skill-scripts/feature-evals/resume-basic.ts",

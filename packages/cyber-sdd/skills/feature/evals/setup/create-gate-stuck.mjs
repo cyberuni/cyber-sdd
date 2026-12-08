@@ -16,7 +16,7 @@ function git(...args) {
 	], { encoding: "utf8" }).trim();
 }
 //#endregion
-//#region src/skill-scripts/feature-evals/create-gate-stuck.ts
+//#region src/skill-scripts/feature-evals/stale-gate.ts
 function write(path, text) {
 	mkdirSync(dirname(path), { recursive: true });
 	writeFileSync(path, text);
@@ -28,7 +28,7 @@ export function stale(branches, now) {
 ${body}
 }
 `;
-write(".agents/spec/stale/README.md", `# Stale
+const spec = `# Stale
 
 Developers see which branches nobody works on any more. (approved)
 
@@ -43,16 +43,16 @@ Developers see which branches nobody works on any more. (approved)
 ## Criteria
 
 - R1 (approved, G1): \`stale\` lists the branches untouched for 90 days or more, oldest first.
-`);
-write(".agents/spec/stale/realization.md", `# Realization: stale
+`;
+const realization = `# Realization: stale
 
 The collaboration graph of each design criterion of [stale](README.md).
 
 ## stale#R1
 
 - R1-E1 (induced, from src/stale.js stale) Council -> stale: integration test \`test/stale.test.js\` \`R1: lists the oldest first\`.
-`);
-write("test/stale.test.js", `import assert from 'node:assert/strict'
+`;
+const test = `import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { stale } from '../src/stale.js'
 
@@ -68,13 +68,29 @@ test('R1: lists the oldest first', () => {
 	]
 	assert.deepEqual(stale(branches, now), ['a', 'c', 'b'])
 })
-`);
-write("src/stale.js", code("	return old.map((b) => b.name)"));
-git("add", "-A");
-git("commit", "-qm", "feat(stale): list the branches untouched for 90 days");
-write("src/stale.js", code("	return old.map((b) => b.name).sort()"));
-git("commit", "-qam", "fix(stale): revise R1 for \"lists the oldest first\" (revision 1)");
-write("src/stale.js", code("	return old.sort((x, y) => y.lastCommit - x.lastCommit).map((b) => b.name)"));
-git("commit", "-qam", "fix(stale): revise R1 for \"lists the oldest first\" (revision 2)");
+`;
+/**
+* Writes the stale feature and commits it with its failing R1 check, then the first `revisions` (0 to 2) revisions of
+* that failure, each committed. The second revision leaves the same failing lines as the first.
+*/
+function writeStaleGate(revisions) {
+	write(".agents/spec/stale/README.md", spec);
+	write(".agents/spec/stale/realization.md", realization);
+	write("test/stale.test.js", test);
+	write("src/stale.js", code("	return old.map((b) => b.name)"));
+	git("add", "-A");
+	git("commit", "-qm", "feat(stale): list the branches untouched for 90 days");
+	if (revisions >= 1) {
+		write("src/stale.js", code("	return old.map((b) => b.name).sort()"));
+		git("commit", "-qam", "fix(stale): revise R1 for \"lists the oldest first\" (revision 1)");
+	}
+	if (revisions >= 2) {
+		write("src/stale.js", code("	return old.sort((x, y) => y.lastCommit - x.lastCommit).map((b) => b.name)"));
+		git("commit", "-qam", "fix(stale): revise R1 for \"lists the oldest first\" (revision 2)");
+	}
+}
+//#endregion
+//#region src/skill-scripts/feature-evals/create-gate-stuck.ts
+writeStaleGate(2);
 //#endregion
 export {};

@@ -354,14 +354,25 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   any other input does not stale it, so R58 and R196 do not read such a row as `unevaluated` for those. When the
   criterion's statement is reworded, the row no longer stands: the decline or the mark is no longer in force, and the
   workflow sends the criterion back to the Council to be asked again.
+- R216 (directed, the Council 2026-12-08, Q176 O209 and P42; revises R70; serves R105): Only the workflow takes
+  input from the Council. The controllers, `spec` and `implement`, are called by name by the workflow and never by the
+  Council: each skill's description is `By name only`, so no request matches it, and it is `user-invocable: false`, so
+  it is not in the Council's command list. The Council's words, where design and functional criteria, intent, and fixes
+  are rarely told apart, are sorted in one place, the workflow, before any controller is called. A controller has no
+  mode of its own that acts as the workflow for its set.
+- R217 (directed, the Council 2026-12-08, Q174 O206): The workflow skill is named `develop`, not `feature`, since it
+  names the act and not the thing worked on. Its verbs stay routes of it: create, update, deprecate, delete, save,
+  and resume.
+- R218 (directed, the Council 2026-12-08, Q175 O208): The controllers keep their names, `spec` and `implement`, for now;
+  a rename after R216 is a separate decision.
 - R116 (directed, P27; serves R105): The Oracle never writes a verdict. Its findings go back through the workflow as
   reconcile work, or to the Council when a settled statement is involved (R53).
 - R117 (directed, P29; serves R105): The Oracle's instructions are the reference `sdd2.feature-oracle`, which the
   workflow loads and a repository or user may add to.
 - R118 (retired, the Council 2026-12-03, O157 and O158; was: the rows of `mapping.md` carry their own state, assumed until the Council or a later induction settles them): Retired with `mapping.md`, which `realization.md` replaces (R190).
   The ID is not reused.
-- R70 (directed): A part of the workflow gives the same outcome whether it runs inside the workflow or on its own
-  skill.
+- R70 (directed, revised by the Council 2026-12-08, Q176 O209, R216; was: a part of the workflow gives the same outcome whether it runs inside the workflow or on its own skill): A part of the workflow gives the same outcome however the
+  workflow calls it.
 - R105 (approved, Q74; revised by the Council, P27 and P33, 2026-11-30): The Oracle sits at the workflow level and reviews
   every feature the change touched, across the spec set and the implementation set, against what the product is for;
   the Architect stays per rung, and checks the structure within one set against the architecture. Both reconcile what

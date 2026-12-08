@@ -1,6 +1,6 @@
 trigger:
   - id: by-name
-    prompt: "/init-sdd"
+    prompt: '/init-sdd'
     expect: fire
   - id: change-feature
     prompt: Change how the archive feature behaves and update its spec.

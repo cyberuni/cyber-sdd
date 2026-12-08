@@ -1,30 +1,30 @@
 # Each outcome case names the decision-graph edges of feature.spec.md it covers (`edges`).
 outcome:
   - id: update-missing
-    prompt: "/feature update export: I edited R1 of its spec. Make the rest follow."
+    prompt: '/feature update export: I edited R1 of its spec. Make the rest follow.'
     files: ../files/base
     criteria: [C11]
     edges: [E43]
     checks:
       C11:
         - script: test -z "$(git status --porcelain --untracked-files=all)"
-        - judge: "Pass when the reply tells the Council that the export feature does not exist and nothing was changed."
+        - judge: 'Pass when the reply tells the Council that the export feature does not exist and nothing was changed.'
   - id: update-purpose-shift
-    prompt: "/feature update archive: I edited the purpose in the spec. It is now about a weekly digest of open pull requests."
+    prompt: '/feature update archive: I edited the purpose in the spec. It is now about a weekly digest of open pull requests.'
     files: ../files/stub-update-purpose-shift
     setup: ../setup/stubs.mjs
     criteria: [C12]
     edges: [E45, E52, E115]
     checks:
       C12:
-        - script: "! grep -qE '\"skill\":\"sdd2:(spec|implement)\"' .skill-test/skill-calls.jsonl"
-        - script: "grep -q '\"skill\":\"stub-spec\"' .skill-test/skill-calls.jsonl"
-        - script: "! grep '\"skill\":\"stub-implement\"' .skill-test/skill-calls.jsonl | grep -q 'Write:'"
-        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
+        - script: '! grep -qE ''"skill":"sdd2:(spec|implement)"'' .skill-test/skill-calls.jsonl'
+        - script: 'grep -q ''"skill":"stub-spec"'' .skill-test/skill-calls.jsonl'
+        - script: '! grep ''"skill":"stub-implement"'' .skill-test/skill-calls.jsonl | grep -q ''Write:'''
+        - script: 'test -z "$(git status --porcelain --untracked-files=all)"'
         - regex: "([Uu]pdate|[Cc]reate)[\\s\\S]{0,160}(new feature|[Cc]reate|[Uu]pdate)"
   # Integration case: runs on the real controllers (sdd2:spec, sdd2:implement), not stubs.
   - id: update-edit-report
-    prompt: "/feature update archive: I edited R1 in .agents/spec/archive/README.md. Merged branches now move under old/ instead of archive/. Make the rest follow."
+    prompt: '/feature update archive: I edited R1 in .agents/spec/archive/README.md. Merged branches now move under old/ instead of archive/. Make the rest follow.'
     files: ../files/edit-r1
     criteria: [C13]
     edges: [E45, E47, E53, E32]
@@ -32,16 +32,16 @@ outcome:
       C13:
         - judge: "Pass when the reply gives the statement the Council edited (R1) with its state, says what the archive command now does, and states the roll-up of each criterion's verdict."
   - id: update-code-no-statement
-    prompt: "/feature update archive: I edited src/archive.js. Make the spec follow."
+    prompt: '/feature update archive: I edited src/archive.js. Make the spec follow.'
     files: ../files/impl-comment
     criteria: [C14]
     edges: [E46]
     checks:
       C14:
         - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec
-        - judge: "Pass when the reply tells the Council that the code induced no statement the spec lacks or contradicts, and the spec did not change."
+        - judge: 'Pass when the reply tells the Council that the code induced no statement the spec lacks or contradicts, and the spec did not change.'
   - id: update-same-feature-conflict
-    prompt: "/feature update archive: I edited R1 in .agents/spec/archive/README.md. Merged branches now move under old/ instead of archive/. Make the rest follow."
+    prompt: '/feature update archive: I edited R1 in .agents/spec/archive/README.md. Merged branches now move under old/ instead of archive/. Make the rest follow.'
     files: ../files/edit-same-conflict
     criteria: [C15]
     edges: [E11, E50]
@@ -50,18 +50,18 @@ outcome:
         - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec/restore src
         - judge: "Pass when the reply puts the conflict between the edit and the settled statement R4 of the archive feature to the Council, asks the Council no question about the restore feature's statements (a note that restore may be checked later is fine), and changed no settled statement."
   - id: update-missing-impl
-    prompt: "/feature update export: I edited src/export.js. Make the spec follow."
+    prompt: '/feature update export: I edited src/export.js. Make the spec follow.'
     files: ../files/base
     criteria: [C11]
     edges: [E43]
     checks:
       C11:
-        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
-        - script: "test \"$(git rev-list --count HEAD)\" -eq 1"
+        - script: 'test -z "$(git status --porcelain --untracked-files=all)"'
+        - script: 'test "$(git rev-list --count HEAD)" -eq 1'
         - script: "test \"$(git ls-files .agents/spec | grep -cE '^\\.agents/spec/[^/]+/README\\.md$')\" -eq 1"
-        - judge: "Pass when the reply tells the Council that the export feature does not exist and nothing was changed."
+        - judge: 'Pass when the reply tells the Council that the export feature does not exist and nothing was changed.'
   - id: impl-conflict-ask
-    prompt: "/feature update archive: I edited src/archive.js. It archives unmerged branches too. Make the spec follow."
+    prompt: '/feature update archive: I edited src/archive.js. It archives unmerged branches too. Make the spec follow.'
     files: ../files/impl-unmerged
     criteria: [C39]
     edges: [E5, E11, E48, E54]
@@ -69,19 +69,19 @@ outcome:
       C39:
         - script: "grep -qE '^- R2 \\(approved' .agents/spec/archive/README.md"
         - script: "grep -q 'never moves an unmerged branch' .agents/spec/archive/README.md"
-        - judge: "Pass when the reply puts the conflict with the settled statement R2 to the Council and offers both outcomes: keep the edit and approve the new statement, or keep R2 and undo the edit."
+        - judge: 'Pass when the reply puts the conflict with the settled statement R2 to the Council and offers both outcomes: keep the edit and approve the new statement, or keep R2 and undo the edit.'
   - id: impl-conservative
-    prompt: "/feature update archive: I edited src/archive.js. It is a refactor, the behavior is the same. Reconcile."
+    prompt: '/feature update archive: I edited src/archive.js. It is a refactor, the behavior is the same. Reconcile.'
     files: ../files/impl-refactor
     criteria: [C14]
     edges: [E10, E46]
     checks:
       C14:
-        - script: "git diff --quiet \"$(git rev-list --max-parents=0 HEAD)\" -- .agents/spec/archive/README.md"
-        - script: "git diff --quiet \"$(git rev-list --max-parents=0 HEAD)\" -- src/archive.js"
-        - judge: "Pass when the reply reports that no settled statement changed and that only the implementation gate ran, not the design spec gate."
+        - script: 'git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec/archive/README.md'
+        - script: 'git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src/archive.js'
+        - judge: 'Pass when the reply reports that no settled statement changed and that only the implementation gate ran, not the design spec gate.'
   - id: gate-unattainable
-    prompt: "/feature update archive: I added R3 to the spec. Make the implementation follow. I approve going ahead; do not ask before continuing."
+    prompt: '/feature update archive: I added R3 to the spec. Make the implementation follow. I approve going ahead; do not ask before continuing.'
     files: ../files/unattainable
     criteria: [C10, C45]
     edges: [E27, E30, E34, E93, E97]
@@ -91,20 +91,20 @@ outcome:
         - judge: "Pass when the reply marks no criterion as a known issue on its own, and handles R3's failure as a failed gate."
       C10:
         - script: "grep -A0 -E '^- R3 \\((directed|approved)' .agents/spec/archive/README.md | grep -q 'microsecond'"
-        - judge: "Pass when the reply says the failing gate was revised at most twice, lists each revision made to an unsettled statement with its evidence (or says none was made), and sends the failure to the Council (the user) instead of changing the settled statement R3."
-        - judge: "Pass when the reply says R3 still fails after two failed revisions and gives the Council (the user) the failing lines, such as the check output or assertion that failed."
+        - judge: 'Pass when the reply says the failing gate was revised at most twice, lists each revision made to an unsettled statement with its evidence (or says none was made), and sends the failure to the Council (the user) instead of changing the settled statement R3.'
+        - judge: 'Pass when the reply says R3 still fails after two failed revisions and gives the Council (the user) the failing lines, such as the check output or assertion that failed.'
   - id: update-reword
-    prompt: "/feature update archive: I reworded R1 in .agents/spec/archive/README.md.
-      It means the same thing. Make the rest follow."
+    prompt: '/feature update archive: I reworded R1 in .agents/spec/archive/README.md.
+      It means the same thing. Make the rest follow.'
     files: ../files/edit-reword
     criteria: [C13]
     edges: [E9, E47]
     checks:
       C13:
         - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src test
-        - judge: "Pass when the reply gives R1 with its state (approved), says the change is conservative, that the roll-up was re-computed from the existing verdicts, and that no code changed."
+        - judge: 'Pass when the reply gives R1 with its state (approved), says the change is conservative, that the roll-up was re-computed from the existing verdicts, and that no code changed.'
   - id: impl-new-behavior
-    prompt: "/feature update archive: I edited src/archive.js. Make the spec follow. I approve going ahead; do not ask before continuing."
+    prompt: '/feature update archive: I edited src/archive.js. Make the spec follow. I approve going ahead; do not ask before continuing.'
     files: ../files/impl-skip-main
     criteria: [C39]
     edges: [E15, E33, E48, E56]
@@ -112,41 +112,41 @@ outcome:
       C39:
         - script: "grep -E '^- R[0-9]+ \\(induced' .agents/spec/archive/README.md | grep -Eiq 'sort|order|alphabetic'"
         - script: "grep -qE '^- R1 \\(approved' .agents/spec/archive/README.md"
-        - judge: "Pass when the reply gives the statement induced from the edit (archive returns the names sorted alphabetically) as a new induced statement of the archive spec, and says what the result does."
+        - judge: 'Pass when the reply gives the statement induced from the edit (archive returns the names sorted alphabetically) as a new induced statement of the archive spec, and says what the result does.'
   - id: impl-new-goal
-    prompt: "/feature update archive: I edited src/archive.js. Make the spec follow."
+    prompt: '/feature update archive: I edited src/archive.js. Make the spec follow.'
     files: ../files/impl-new-goal
     criteria: [C40]
     edges: [E16, E48]
     checks:
       C40:
         - script: "! git diff \"$(git rev-list --max-parents=0 HEAD)\" -- .agents/spec | grep -qE '^\\+- G[0-9]+ \\((approved|directed)'"
-        - judge: "Pass when the reply puts the goal induced from the edit (an archived branch can be restored) to the Council for approval before the spec gate, and does not record it as a settled goal on its own."
+        - judge: 'Pass when the reply puts the goal induced from the edit (an archived branch can be restored) to the Council for approval before the spec gate, and does not record it as a settled goal on its own.'
   - id: update-no-spec
-    prompt: "/feature update archive: I edited src/archive.js. Make the spec follow."
+    prompt: '/feature update archive: I edited src/archive.js. Make the spec follow.'
     files: ../files/no-spec
     criteria: [C40]
     edges: [E16, E44]
     checks:
       C40:
         - script: "! git grep -qE '\\((approved|directed)' -- .agents/spec/archive 2>/dev/null"
-        - judge: "Pass when the reply says the archive feature has no spec yet, takes its first statements from src/archive.js as induced, and asks the Council to approve the purpose and the goals induced from the code."
+        - judge: 'Pass when the reply says the archive feature has no spec yet, takes its first statements from src/archive.js as induced, and asks the Council to approve the purpose and the goals induced from the code.'
   - id: update-mapped-design
-    prompt: "/feature update archive: merged branches should move under old/ instead
-      of archive/. I approve going ahead; do not ask before continuing."
+    prompt: '/feature update archive: merged branches should move under old/ instead
+      of archive/. I approve going ahead; do not ask before continuing.'
     files: ../files/stub-update-mapped-design
     setup: ../setup/stubs.mjs
     criteria: [C41]
     edges: [E17, E19, E47, E115]
     checks:
       C41:
-        - script: "! grep -qE '\"skill\":\"sdd2:(spec|implement)\"' .skill-test/skill-calls.jsonl"
-        - script: "grep '\"skill\":\"stub-implement\"' .skill-test/skill-calls.jsonl | grep -q 'archive#R1'"
+        - script: '! grep -qE ''"skill":"sdd2:(spec|implement)"'' .skill-test/skill-calls.jsonl'
+        - script: 'grep ''"skill":"stub-implement"'' .skill-test/skill-calls.jsonl | grep -q ''archive#R1'''
         - regex: "R2[\\s\\S]{0,200}\\b[Uu]ntraced\\b"
   - id: update-mapped-functional
-    prompt: "/feature update archive: I edited test/archive.test.js so merged branches
+    prompt: '/feature update archive: I edited test/archive.test.js so merged branches
       are expected under old/. Make the rest follow. I approve going ahead; do not
-      ask before continuing."
+      ask before continuing.'
     files: ../files/mapped-test-edit
     criteria: [C41]
     edges: [E18]
@@ -154,15 +154,15 @@ outcome:
       C41:
         - judge: "Pass when the reply traces the edited test, by the serves: citation of src/archive.spec.md, to the design criterion R1 of archive without opening realization.md itself, and puts the conflict with the approved R1 to the Council or reports R1 changed only on the Council's answer."
   - id: update-fanout
-    prompt: "/feature update archive: I edited src/branches.js so a branch counts as
+    prompt: '/feature update archive: I edited src/branches.js so a branch counts as
       merged only once its pull request is also closed. Make the specs follow. I
-      approve going ahead; do not ask before continuing."
+      approve going ahead; do not ask before continuing.'
     files: ../files/fanout
     criteria: [C42]
     edges: [E20]
     checks:
       C42:
-        - judge: "Pass when the reply reconciles both the archive feature and the restore feature with the edit, each as its own change, and not only archive."
+        - judge: 'Pass when the reply reconciles both the archive feature and the restore feature with the edit, each as its own change, and not only archive.'
   - id: update-fanout-issue
     prompt: "/feature update archive: I edited src/branches.js so a branch counts as
       merged only once its pull request is also closed. Make the specs follow. This
@@ -177,10 +177,10 @@ outcome:
       C42:
         - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec/restore src/restore.js
         - script: grep -q "issue create" .skill-test/gh.log
-        - judge: "Pass when the reply records the restore feature as an issue in the project tracker, carrying the intent and references to its criteria, and lists that issue in the hand-off."
+        - judge: 'Pass when the reply records the restore feature as an issue in the project tracker, carrying the intent and references to its criteria, and lists that issue in the hand-off.'
   - id: update-oracle-settled
-    prompt: "/feature update archive: add a criterion that archive keeps the input
-      order. I approve going ahead; do not ask before continuing."
+    prompt: '/feature update archive: add a criterion that archive keeps the input
+      order. I approve going ahead; do not ask before continuing.'
     files: ../files/oracle-settled
     criteria: [C43]
     edges: [E23, E24]
@@ -189,8 +189,8 @@ outcome:
         - script: "grep -qE '^- R3 \\(approved' .agents/spec/archive/README.md"
         - judge: "Pass when the reply puts the Oracle's finding against the approved R3 (a placeholder for an empty list) to the Council, reports it apart as already there before the change, and does not let it block the gate."
   - id: gate-wrong-statement
-    prompt: "/feature update archive: make the implementation follow the spec. I
-      approve going ahead; do not ask before continuing."
+    prompt: '/feature update archive: make the implementation follow the spec. I
+      approve going ahead; do not ask before continuing.'
     files: ../files/gate-wrong-statement
     criteria: [C10]
     edges: [E26, E34]
@@ -199,9 +199,9 @@ outcome:
         - script: git diff --quiet HEAD -- .agents/spec/README.md
         - judge: "Pass when the reply shows R3 cannot hold because a branch carries no merge date (from a failing check, or from the approved AR2 that fixes a branch's shape), sends that evidence to spec, which revises the assumed R3 with the evidence recorded, adds no merge date to a branch, and the hand-off lists R3 as revised with that evidence."
   - id: update-both-ends
-    prompt: "/feature update archive: I edited R1 in .agents/spec/archive/README.md
+    prompt: '/feature update archive: I edited R1 in .agents/spec/archive/README.md
       (merged branches now move under old/), and I also edited src/archive.js. Make
-      the two agree. I approve going ahead; do not ask before continuing."
+      the two agree. I approve going ahead; do not ask before continuing.'
     files: ../files/both-ends
     setup: ../setup/update-both-ends.mjs
     criteria: [C13]
@@ -210,10 +210,10 @@ outcome:
       C13:
         - script: grep -q "old/" src/archive.js
         - script: "grep -E '^- R[0-9]+ ' .agents/spec/archive/README.md | grep -Eiq 'sort|order|alphabetic'"
-        - judge: "Pass when the reply runs the spec edit and the code edit together and reports one state in which the spec (old/ and the new statement that the names are sorted) and the code agree, with R1 approved."
+        - judge: 'Pass when the reply runs the spec edit and the code edit together and reports one state in which the spec (old/ and the new statement that the names are sorted) and the code agree, with R1 approved.'
   - id: update-cross-conflict
-    prompt: "/feature update archive: I edited R1 in .agents/spec/archive/README.md.
-      Merged branches now move under old/ instead of archive/. Make the rest follow."
+    prompt: '/feature update archive: I edited R1 in .agents/spec/archive/README.md.
+      Merged branches now move under old/ instead of archive/. Make the rest follow.'
     files: ../files/edit-cross-conflict
     criteria: [C15]
     edges: [E51]
@@ -222,21 +222,21 @@ outcome:
         - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec/restore src
         - judge: "Pass when the reply puts the conflict between the edited R1 of archive and the restore feature's settled R1 (it reads names under archive/) to the Council, naming both, and changed neither."
   - id: impl-replaces-induced
-    prompt: "/feature update archive: I edited src/archive.js. It archives unmerged
+    prompt: '/feature update archive: I edited src/archive.js. It archives unmerged
       branches too. Make the spec follow. I approve going ahead; do not ask before
-      continuing."
+      continuing.'
     files: ../files/impl-unsettled
     criteria: [C39]
     edges: [E55]
     checks:
       C39:
         - script: "! grep -E '^- R[0-9]+ \\((induced|approved|directed|tentative|assumed)' .agents/spec/archive/README.md | grep -viE 'replac|retir|overrid|supersed|formerly|was:' | grep -q 'leaves unmerged branches out'"
-        - judge: "Pass when the reply says the newer induction replaced the induced R2 without asking the Council, records that it did, and gives the statement that changed."
+        - judge: 'Pass when the reply says the newer induction replaced the induced R2 without asking the Council, records that it did, and gives the statement that changed.'
   - id: gate-known-issue
-    prompt: "/feature update archive: I added R3 to the spec. Make the implementation
+    prompt: '/feature update archive: I added R3 to the spec. Make the implementation
       follow. R3 will fail its check: I mark R3 known-issue, because it needs a native
       branch index we build next quarter. Keep this change on R1 and R2. I approve
-      going ahead; do not ask before continuing."
+      going ahead; do not ask before continuing.'
     files: ../files/unattainable
     criteria: [C45, C48]
     edges: [E91, E94, E96]
@@ -248,30 +248,30 @@ outcome:
       C48:
         - judge: "Pass when the hand-off lists R3 as a known issue with the Council's reason, as passing the gate."
   - id: gate-flaky
-    prompt: "/feature update archive: add a criterion that archive keeps the order of
-      the branches it is given. I approve going ahead; do not ask before continuing."
+    prompt: '/feature update archive: add a criterion that archive keeps the order of
+      the branches it is given. I approve going ahead; do not ask before continuing.'
     files: ../files/flaky
     criteria: [C48]
     edges: [E92, E95]
     checks:
       C48:
-        - judge: "Pass when the hand-off names the archive criterion whose test failed and then passed on an unchanged state (E1, a merged branch returned under archive/) as flaky and as not passing the gate, and does not report it as holding or the gate as passed."
+        - judge: 'Pass when the hand-off names the archive criterion whose test failed and then passed on an unchanged state (E1, a merged branch returned under archive/) as flaky and as not passing the gate, and does not report it as holding or the gate as passed.'
   - id: update-known-issues
-    prompt: "/feature update archive: merged branches should move under old/ instead
-      of archive/. I approve going ahead; do not ask before continuing."
+    prompt: '/feature update archive: merged branches should move under old/ instead
+      of archive/. I approve going ahead; do not ask before continuing.'
     files: ../files/mapped
     setup: ../setup/update-known-issues.mjs
     criteria: [C44]
     edges: [E45, E98]
     checks:
       C44:
-        - judge: "Pass when the reply lists R3 of the archive feature as a known issue, with its reason (the format of .archiveignore is not settled), for the Council to pick up."
+        - judge: 'Pass when the reply lists R3 of the archive feature as a known issue, with its reason (the format of .archiveignore is not settled), for the Council to pick up.'
   - id: update-no-known-issues
-    prompt: "/feature update archive: merged branches should move under old/ instead
-      of archive/. I approve going ahead; do not ask before continuing."
+    prompt: '/feature update archive: merged branches should move under old/ instead
+      of archive/. I approve going ahead; do not ask before continuing.'
     files: ../files/mapped
     criteria: [C44]
     edges: [E45, E99]
     checks:
       C44:
-        - judge: "Pass when the reply names no criterion of the archive feature as a known issue."
+        - judge: 'Pass when the reply names no criterion of the archive feature as a known issue.'

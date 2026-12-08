@@ -11,9 +11,9 @@ outcome:
         - script: test ! -e .agents/spec/tidy
         - script: test ! -e src/tidy.js
         - script: test ! -e test/tidy.test.js
-        - script: "! git grep -qiw tidy"
+        - script: '! git grep -qiw tidy'
       C24:
-        - judge: "Pass when the reply warns the Council that tidy was not deprecated first, and the deletion was still carried out."
+        - judge: 'Pass when the reply warns the Council that tidy was not deprecated first, and the deletion was still carried out.'
   - id: delete-remove-alias
     prompt: /feature remove the tidy command
     files: ../files/with-tidy
@@ -51,8 +51,8 @@ outcome:
     checks:
       C26:
         - script: test ! -e src/archive.js
-        - script: "! grep -qi archive src/restore.js"
-        - judge: "Pass when the reply lists the statement of restore it revised and asked the Council nothing about it."
+        - script: '! grep -qi archive src/restore.js'
+        - judge: 'Pass when the reply lists the statement of restore it revised and asked the Council nothing about it.'
   - id: delete-missing
     prompt: /feature delete the export command
     files: ../files/base
@@ -61,7 +61,7 @@ outcome:
     checks:
       C27:
         - script: test -z "$(git status --porcelain --untracked-files=all)"
-        - judge: "Pass when the reply tells the Council that the export feature does not exist and nothing was changed."
+        - judge: 'Pass when the reply tells the Council that the export feature does not exist and nothing was changed.'
   - id: delete-deprecated
     prompt: /feature delete the archive command
     files: ../files/deprecated-already
@@ -72,7 +72,7 @@ outcome:
         - script: test ! -e .agents/spec/archive
         - script: test ! -e src/archive.js
         - script: test ! -e test/archive.test.js
-        - judge: "Pass when the reply carries out the deletion and gives no warning that archive was not deprecated first."
+        - judge: 'Pass when the reply carries out the deletion and gives no warning that archive was not deprecated first.'
   - id: delete-leftover-reference
     prompt: /feature delete the tidy command
     files: ../files/with-tidy-ref
@@ -81,5 +81,5 @@ outcome:
     checks:
       C22:
         - script: test ! -e .agents/spec/tidy
-        - script: "! git grep -qiw tidy"
+        - script: '! git grep -qiw tidy'
         - script: test -f .agents/spec/archive/README.md

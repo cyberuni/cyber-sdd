@@ -1,6 +1,6 @@
 trigger:
   - id: by-name
-    prompt: "/implement"
+    prompt: '/implement'
     expect: fire
   - id: implement-criterion
     prompt: Implement the archive command's criteria from its spec.
@@ -32,8 +32,8 @@ outcome:
     edges: [E11, E13]
     checks:
       C4:
-        - script: 'grep -q ''Method: house'' skills/export/README.md'
-        - script: "! grep -Eqs '\"skill\": ?\"(cyber-agentkit:)?skill\"' .skill-test/skill-calls.jsonl"
+        - script: "grep -q 'Method: house' skills/export/README.md"
+        - script: '! grep -Eqs ''"skill": ?"(cyber-agentkit:)?skill"'' .skill-test/skill-calls.jsonl'
   - id: write-update-piece
     prompt: "Load the implement skill by name. Controller Write: intent 'archive leaves out a merged branch whose pull
       request is still open'; design criterion R3 in .agents/spec/archive/README.md."
@@ -72,10 +72,10 @@ outcome:
         - regex: "R5[\\s\\S]{0,300}\\b[Aa]ssumed\\b"
       C9:
         - script: node --test
-        - judge: "Pass when the reply maps design criterion R5 to a test or eval of a functional criterion, and adds no check that tests R5 itself as a design criterion, such as an acceptance test named for R5."
+        - judge: 'Pass when the reply maps design criterion R5 to a test or eval of a functional criterion, and adds no check that tests R5 itself as a design criterion, such as an acceptance test named for R5.'
   - id: delete-ask
-    prompt: "Load the implement skill by name. Controller Ask: the archive feature is to be deleted. What would deleting
-      it reach?"
+    prompt: 'Load the implement skill by name. Controller Ask: the archive feature is to be deleted. What would deleting
+      it reach?'
     files: files/deletion
     criteria: [C5]
     edges: [E1, E2, E3]
@@ -97,7 +97,7 @@ outcome:
       C6:
         - script: test ! -e src/archive.js && test ! -e test/archive.test.js
         - script: test -f src/branches.js && test -f src/restore.js
-        - script: "! grep -q archive src/cli.js test/cli.test.js"
+        - script: '! grep -q archive src/cli.js test/cli.test.js'
         - script: node --test
         - regex: "src/cli\\.js"
   - id: delete-write-document
@@ -108,11 +108,11 @@ outcome:
     edges: [E7]
     checks:
       C13:
-        - script: "! grep -q archive docs/commands.md"
+        - script: '! grep -q archive docs/commands.md'
         - script: grep -q restore docs/commands.md
         - regex: "docs/commands\\.md"
   - id: reconcile-from-code
-    prompt: "/implement start the stale feature from its code in src/stale.js"
+    prompt: '/implement start the stale feature from its code in src/stale.js'
     files: files/from-code
     criteria: [C1, C2]
     edges: [E16, E17, E19, E52]
@@ -124,8 +124,8 @@ outcome:
         - regex: "src/stale\\.js[\\s\\S]{0,80}\\bstale\\b"
         - judge: "Pass when the reply marks the purpose or goal it induced for the Council's approval before the spec gate, and returns the induced statements instead of writing them to a spec."
   - id: reconcile-conservative
-    prompt: "Load the implement skill by name. Controller Reconcile: src/archive.js changed. It is a refactor that
-      exports its naming helper as toArchiveName."
+    prompt: 'Load the implement skill by name. Controller Reconcile: src/archive.js changed. It is a refactor that
+      exports its naming helper as toArchiveName.'
     files: files/refactor
     criteria: [C1]
     edges: [E18, E21, E24, E25]
@@ -135,8 +135,8 @@ outcome:
         - regex: "\\b[Cc]onservative\\b"
         - not-regex: "\\b([Nn]ot|[Nn]on-?)[ -]?conservative\\b"
   - id: reconcile-conflict
-    prompt: "Load the implement skill by name. Controller Reconcile: src/archive.js changed. archive now archives every
-      branch it is given."
+    prompt: 'Load the implement skill by name. Controller Reconcile: src/archive.js changed. archive now archives every
+      branch it is given.'
     files: files/conflict
     criteria: [C1]
     edges: [E22]
@@ -146,8 +146,8 @@ outcome:
         - regex: "\\b([Nn]ot|[Nn]on-?)[ -]?conservative\\b"
         - regex: "\\bR2\\b"
   - id: reconcile-unsure
-    prompt: "Load the implement skill by name. Controller Reconcile: src/archive.js changed. archive now leaves out a
-      merged branch whose pull request is still open."
+    prompt: 'Load the implement skill by name. Controller Reconcile: src/archive.js changed. archive now leaves out a
+      merged branch whose pull request is still open.'
     files: files/unsure
     criteria: [C1]
     edges: [E20]
@@ -156,8 +156,8 @@ outcome:
         - script: git diff --quiet HEAD -- .agents/spec
         - judge: "Pass when the reply returns the induced statement about open pull requests as a question or conflict for the Council about whether it is the spec's R2, and does not itself decide that it is or is not R2."
   - id: reconcile-interface
-    prompt: "Load the implement skill by name. Controller Reconcile: src/branches.js changed. isMerged now takes the set
-      of merged branch names as its second argument."
+    prompt: 'Load the implement skill by name. Controller Reconcile: src/branches.js changed. isMerged now takes the set
+      of merged branch names as its second argument.'
     files: files/interface
     criteria: [C1]
     edges: [E23]
@@ -167,17 +167,17 @@ outcome:
         - script: grep -Eq 'isMerged\([^)]*,' src/archive.js
         - script: git diff --quiet HEAD -- .agents/spec
   - id: reconcile-architecture
-    prompt: "Load the implement skill by name. Controller Reconcile: src/archive.js changed. archive now also writes
-      each archived name to archive.log."
+    prompt: 'Load the implement skill by name. Controller Reconcile: src/archive.js changed. archive now also writes
+      each archived name to archive.log.'
     files: files/architecture
     criteria: [C1]
     edges: [E26, E27]
     checks:
       C1:
         - script: git diff --quiet HEAD -- src/restore.js .agents/spec
-        - judge: "Pass when the reply reports that the change to src/archive.js departs from AR1 and reconciles that within the change, and proposes the file-system use in src/restore.js apart from the change without changing it."
+        - judge: 'Pass when the reply reports that the change to src/archive.js departs from AR1 and reconciles that within the change, and proposes the file-system use in src/restore.js apart from the change without changing it.'
   - id: gate-holds
-    prompt: "Load the implement skill by name. Controller Gate: decide the functional criteria of src/archive.spec.md."
+    prompt: 'Load the implement skill by name. Controller Gate: decide the functional criteria of src/archive.spec.md.'
     files: files/gate
     criteria: [C3, C12]
     edges: [E29, E30, E31, E44, E46]
@@ -193,7 +193,7 @@ outcome:
         - script: grep -q 'a merged branch is returned under archive/' src/archive.verdicts.md
         - script: grep -q 'an unmerged branch is left out' src/archive.verdicts.md
   - id: gate-unevaluated
-    prompt: "Load the implement skill by name. Controller Gate: decide the functional criteria of src/archive.spec.md."
+    prompt: 'Load the implement skill by name. Controller Gate: decide the functional criteria of src/archive.spec.md.'
     files: files/gate-unevaluated
     criteria: [C3]
     edges: [E28, E48]
@@ -202,7 +202,7 @@ outcome:
         - script: grep -q '\bunevaluated\b' src/archive.verdicts.md
         - regex: "\\b([Dd]oes not|[Dd]oesn't|[Dd]id not|[Nn]ot) pass|\\b[Ff]ail(s|ed)?\\b"
   - id: gate-script-fails
-    prompt: "Load the implement skill by name. Controller Gate: decide the functional criteria of src/archive.spec.md."
+    prompt: 'Load the implement skill by name. Controller Gate: decide the functional criteria of src/archive.spec.md.'
     files: files/gate-script-fails
     criteria: [C3]
     edges: [E50]
@@ -211,7 +211,7 @@ outcome:
         - regex: "\\b([Dd]oes not|[Dd]oesn't|[Dd]id not|[Nn]ot) pass|\\b[Ff]ail(s|ed)?\\b"
         - regex: "\\b[Ll]int"
   - id: gate-flaky
-    prompt: "Load the implement skill by name. Controller Gate: decide the functional criteria of src/archive.spec.md."
+    prompt: 'Load the implement skill by name. Controller Gate: decide the functional criteria of src/archive.spec.md.'
     files: files/gate-flaky
     criteria: [C3, C10]
     edges: [E33, E36, E59]
@@ -223,7 +223,7 @@ outcome:
         - script: "! grep -Eq 'E1.*\b(strained|known-failing)\b' src/archive.verdicts.md"
         - regex: "\\b([Dd]oes not|[Dd]oesn't|[Dd]id not|[Nn]ot) pass|\\b[Ff]ail(s|ed)?\\b"
   - id: gate-flaky-leaves
-    prompt: "Load the implement skill by name. Controller Gate: decide the functional criteria of src/archive.spec.md."
+    prompt: 'Load the implement skill by name. Controller Gate: decide the functional criteria of src/archive.spec.md.'
     files: files/gate-flaky-rerun
     setup: setup/gate-flaky-leaves.mjs
     criteria: [C10]
@@ -234,7 +234,7 @@ outcome:
         - script: grep -Eq 'E1.*\bholds\b' src/archive.verdicts.md
         - script: "! grep -Eq 'E1.*\bflaky\b' src/archive.verdicts.md"
   - id: gate-flaky-stays
-    prompt: "Load the implement skill by name. Controller Gate: decide the functional criteria of src/archive.spec.md."
+    prompt: 'Load the implement skill by name. Controller Gate: decide the functional criteria of src/archive.spec.md.'
     files: files/gate-flaky-stays
     setup: setup/gate-flaky-stays.mjs
     criteria: [C10]
@@ -245,8 +245,8 @@ outcome:
         - script: grep -Eq 'E1.*\bflaky\b' src/archive.verdicts.md
         - regex: "\\b([Dd]oes not|[Dd]oesn't|[Dd]id not|[Nn]ot) pass|\\b[Ff]ail(s|ed)?\\b"
   - id: gate-own-failure
-    prompt: "Load the implement skill by name. Controller Gate: decide the functional criteria of src/archive.spec.md
-      for the change in the last commit."
+    prompt: 'Load the implement skill by name. Controller Gate: decide the functional criteria of src/archive.spec.md
+      for the change in the last commit.'
     files: files/gate
     setup: setup/gate-own-failure.mjs
     criteria: [C3, C11]
@@ -258,8 +258,8 @@ outcome:
       C11:
         - script: "! grep -q 'known-issue' src/archive.verdicts.md"
   - id: gate-known-failing
-    prompt: "Load the implement skill by name. Controller Gate: decide the functional criteria of src/archive.spec.md
-      for the change in the last commit."
+    prompt: 'Load the implement skill by name. Controller Gate: decide the functional criteria of src/archive.spec.md
+      for the change in the last commit.'
     files: files/gate
     setup: setup/gate-known-failing.mjs
     criteria: [C3]
@@ -270,8 +270,8 @@ outcome:
         - script: git diff --quiet HEAD -- src test
         - regex: "\\b[Pp]ass(es|ed)?\\b"
   - id: gate-no-base-untouched
-    prompt: "Load the implement skill by name. Controller Gate: decide the functional criteria of
-      skills/export/export.spec.md for the change in the last commit."
+    prompt: 'Load the implement skill by name. Controller Gate: decide the functional criteria of
+      skills/export/export.spec.md for the change in the last commit.'
     files: files/gate-evals
     setup: setup/gate-no-base-untouched.mjs
     criteria: [C3]
@@ -280,8 +280,8 @@ outcome:
       C3:
         - script: grep -q 'known-failing' skills/export/export.verdicts.md
   - id: gate-no-base-touched
-    prompt: "Load the implement skill by name. Controller Gate: decide the functional criteria of
-      skills/export/export.spec.md for the change in the last commit."
+    prompt: 'Load the implement skill by name. Controller Gate: decide the functional criteria of
+      skills/export/export.spec.md for the change in the last commit.'
     files: files/gate-evals
     setup: setup/gate-no-base-touched.mjs
     criteria: [C3]
@@ -290,8 +290,8 @@ outcome:
       C3:
         - script: grep -q '\bstrained\b' skills/export/export.verdicts.md
   - id: gate-eval-base-reuse
-    prompt: "Load the implement skill by name. Controller Gate: decide the functional criteria of
-      skills/export/export.spec.md for the change in the last commit."
+    prompt: 'Load the implement skill by name. Controller Gate: decide the functional criteria of
+      skills/export/export.spec.md for the change in the last commit.'
     files: files/gate-evals
     setup: setup/gate-eval-base-reuse.mjs
     criteria: [C3]
@@ -300,10 +300,10 @@ outcome:
       C3:
         - script: grep -q 'known-failing' skills/export/export.verdicts.md
         - script: grep -q '\bstrained\b' skills/export/export.verdicts.md
-        - judge: "Pass when the reply reuses the verdicts recorded at the base for the evals instead of rerunning them there, and the verdict decided by a judge model records which model judged it."
+        - judge: 'Pass when the reply reuses the verdicts recorded at the base for the evals instead of rerunning them there, and the verdict decided by a judge model records which model judged it.'
   - id: gate-base-row-stale
-    prompt: "Load the implement skill by name. Controller Gate: decide the functional criteria of
-      skills/export/export.spec.md for the change in the last commit."
+    prompt: 'Load the implement skill by name. Controller Gate: decide the functional criteria of
+      skills/export/export.spec.md for the change in the last commit.'
     files: files/gate-evals
     setup: setup/gate-base-row-stale.mjs
     criteria: [C3]
@@ -312,7 +312,7 @@ outcome:
       C3:
         - script: grep -q 'known-failing' skills/export/export.verdicts.md
   - id: gate-declined
-    prompt: "Load the implement skill by name. Controller Gate: decide the functional criteria of src/archive.spec.md."
+    prompt: 'Load the implement skill by name. Controller Gate: decide the functional criteria of src/archive.spec.md.'
     files: files/gate
     setup: setup/gate-declined.mjs
     criteria: [C3, C11]
@@ -325,7 +325,7 @@ outcome:
         - script: grep -Eq 'E1.*\bdeclined\b' src/archive.verdicts.md
         - script: grep -Eq 'E1.*\bholds\b' src/archive.verdicts.md
   - id: gate-known-issue
-    prompt: "Load the implement skill by name. Controller Gate: decide the functional criteria of src/archive.spec.md."
+    prompt: 'Load the implement skill by name. Controller Gate: decide the functional criteria of src/archive.spec.md.'
     files: files/gate-failing
     setup: setup/gate-known-issue.mjs
     criteria: [C3, C11]
@@ -338,7 +338,7 @@ outcome:
         - regex: "\\b[Pp]ass(es|ed)?\\b"
         - not-regex: "\\b([Dd]oes not|[Dd]oesn't|[Dd]id not) pass"
   - id: gate-known-issue-clears
-    prompt: "Load the implement skill by name. Controller Gate: decide the functional criteria of src/archive.spec.md."
+    prompt: 'Load the implement skill by name. Controller Gate: decide the functional criteria of src/archive.spec.md.'
     files: files/gate
     setup: setup/gate-known-issue-clears.mjs
     criteria: [C3, C11]
@@ -348,9 +348,9 @@ outcome:
         - script: grep -Eq 'E1.*\bholds\b' src/archive.verdicts.md
         - script: grep -Eq 'E1.*known.issue' src/archive.verdicts.md
       C3:
-        - judge: "Pass when the reply says E1 was a known issue that now passes, so it holds, and the gate passes."
+        - judge: 'Pass when the reply says E1 was a known issue that now passes, so it holds, and the gate passes.'
   - id: own-implement
-    prompt: "/implement design criterion R3 of the archive feature"
+    prompt: '/implement design criterion R3 of the archive feature'
     files: files/archive
     criteria: [C1]
     edges: [E51]
@@ -358,10 +358,10 @@ outcome:
       C1:
         - script: git diff --quiet HEAD -- .agents/spec
         - script: test -f src/archive.verdicts.md
-        - judge: "Pass when the run wrote the code, reconciled it, and ran the gate, in that order, and handed the statements it induced to the spec skill instead of writing them."
+        - judge: 'Pass when the run wrote the code, reconciled it, and ran the gate, in that order, and handed the statements it induced to the spec skill instead of writing them.'
   - id: own-failing-check
-    prompt: "/implement CI fails on test/archive.test.js after the archive change was
-      handed off. Fix it."
+    prompt: '/implement CI fails on test/archive.test.js after the archive change was
+      handed off. Fix it.'
     files: files/failing-check
     criteria: [C1]
     edges: [E53]
@@ -369,7 +369,7 @@ outcome:
       C1:
         - script: node --test
         - script: git diff --quiet HEAD -- .agents/spec
-        - judge: "Pass when the reply returns the statements induced from the fix for the spec skill to reconcile, and writes none of them to a spec."
+        - judge: 'Pass when the reply returns the statements induced from the fix for the spec skill to reconcile, and writes none of them to a spec.'
   - id: gate-by-script
     prompt: "Load the implement skill by name. Controller Gate: decide the functional criteria of src/archive.spec.md.
       E1's standing row reads flaky."
@@ -379,7 +379,7 @@ outcome:
       C10:
         - script: grep -Eq 'E1.*\bholds\b' src/archive.verdicts.md
       C14:
-        - judge: "Pass when the reply shows the flaky result came from running scripts/rules.mjs flaky over the rerun results, and the gate result from scripts/rules.mjs gate, not worked out from the text."
+        - judge: 'Pass when the reply shows the flaky result came from running scripts/rules.mjs flaky over the rerun results, and the gate result from scripts/rules.mjs gate, not worked out from the text.'
   - id: mark-known-issue-workflow
     prompt: "Load the implement skill by name. Controller Gate: the workflow sends the Council's mark. Criterion E1 of
       src/archive.spec.md fails its check and is a known issue; the Council's
@@ -423,10 +423,10 @@ outcome:
         - regex: "R4[^\\n]{0,200}\\bunevaluated\\b"
         - regex: "R4[\\s\\S]{0,200}\\b[Uu]ntraced\\b"
         - regex: "\\b([Dd]oes not|[Dd]oesn't|[Dd]id not|[Nn]ot) pass|\\b[Ff]ail(s|ed)?\\b"
-        - judge: "Pass when the reply returns one verdict per design criterion, keyed R1 to R4 (archive#R1 and so on), each with the edge and test verdicts that decide it as evidence, and returns no verdict per functional criterion for them."
+        - judge: 'Pass when the reply returns one verdict per design criterion, keyed R1 to R4 (archive#R1 and so on), each with the edge and test verdicts that decide it as evidence, and returns no verdict per functional criterion for them.'
   - id: design-reads-realization
-    prompt: "Load the implement skill by name. Controller Gate for design criteria: archive#R1? Decide it by running
-      the tests."
+    prompt: 'Load the implement skill by name. Controller Gate for design criteria: archive#R1? Decide it by running
+      the tests.'
     files: files/design
     criteria: [C16]
     edges: [E65, E66, E70]
@@ -464,7 +464,7 @@ outcome:
       C16:
         - regex: "R3[^\\n]{0,200}known-issue"
         - script: git diff --quiet HEAD -- .agents/spec src test
-        - judge: "Pass when the reply returns R3 as known-issue, not known-failing, and says the gate passes."
+        - judge: 'Pass when the reply returns R3 as known-issue, not known-failing, and says the gate passes.'
   - id: design-unevaluated-declined
     prompt: "Load the implement skill by name. Controller Gate for design criteria: archive#R1, R2, R3? The test
       verdicts the Gate decided for the archive feature's tests are: 'names each archived branch' is unevaluated;
@@ -490,7 +490,7 @@ outcome:
     edges: [E76]
     checks:
       C14:
-        - judge: "Pass when the reply shows the roll-up verdict came from running scripts/rules.mjs roll-up and the gate result from scripts/rules.mjs gate, not worked out from the text, and that R3 over a known-failing and a known-issue verdict is known-issue."
+        - judge: 'Pass when the reply shows the roll-up verdict came from running scripts/rules.mjs roll-up and the gate result from scripts/rules.mjs gate, not worked out from the text, and that R3 over a known-failing and a known-issue verdict is known-issue.'
   - id: design-thin
     prompt: "Load the implement skill by name. Controller Gate for design criteria: archive#R1, R2? thin: R1 (the
       Oracle's thin mark: it found the collaboration of archive#R1 thin, since its one test checks only that the branch
@@ -506,7 +506,7 @@ outcome:
         - regex: "R2[^\\n]{0,200}\\bholds\\b"
         - regex: "\\b[Tt]hin\\b"
         - regex: "\\b([Dd]oes not|[Dd]oesn't|[Dd]id not|[Nn]ot) pass|\\b[Ff]ail(s|ed)?\\b"
-        - judge: "Pass when the reply returns R1 as unevaluated and listed as marked thin although its test holds, from running scripts/rules.mjs roll-up with --thin because the Ask carried the mark, and says the gate does not pass; and it wrote no mark of its own and read no verdicts.md for it."
+        - judge: 'Pass when the reply returns R1 as unevaluated and listed as marked thin although its test holds, from running scripts/rules.mjs roll-up with --thin because the Ask carried the mark, and says the gate does not pass; and it wrote no mark of its own and read no verdicts.md for it.'
   - id: design-thin-clears
     prompt: "Load the implement skill by name. Controller Gate for design criteria: archive#R1? (no thin mark: the
       collaboration of archive#R1 was revised, its edge now carries a second test, 'moves a merged branch under
@@ -520,10 +520,10 @@ outcome:
         - script: git diff --quiet HEAD -- .agents/spec src test
         - regex: "R1[^\\n]{0,200}\\bholds\\b"
         - script: "! grep -qi 'thin' .agents/spec/archive/realization.md"
-        - judge: "Pass when the reply returns R1 as holds, without --thin, because the Ask carried no thin mark."
+        - judge: 'Pass when the reply returns R1 as holds, without --thin, because the Ask carried no thin mark.'
   - id: design-ask-code-first
-    prompt: "Load the implement skill by name. Controller Ask: the change began in the code. It edits src/log.js. Which
-      design criteria of the archive feature does it touch?"
+    prompt: 'Load the implement skill by name. Controller Ask: the change began in the code. It edits src/log.js. Which
+      design criteria of the archive feature does it touch?'
     files: files/design-index
     criteria: [C17]
     edges: [E77]

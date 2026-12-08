@@ -109,8 +109,11 @@ removed. Return those changes, so the workflow reconciles them.
 Only the test runner decides whether a criterion is met; no subagent judges one.
 
 1. Run the project's verify or test script, and the evals, over each functional criterion referenced from above.
-2. A criterion holds when its tests or evals pass. A criterion with no test or eval is `unevaluated`. Return each
-   verdict to the caller.
+2. Turn each check's results into the criterion's verdict by script, never by reading them
+   (`src/verdicts/check.spec.md`): `node <this skill's folder>/scripts/rules.mjs check --kind test|eval --run
+   pass|fail|error|none [--rerun pass|fail]... [--base <verdict|none|pass|fail>] [--touched yes|no]`. A criterion holds
+   when its tests or evals pass, and one with no test or eval is `unevaluated` (`--run none`). Steps 6 and 7 say what
+   to give it for a failure. Return each verdict to the caller.
 3. An eval whose verdict a model decides uses a judge model that did not write the work, and its row records that
    judge model (implement.spec.md E45).
 4. A criterion whose standing row reads `flaky`: run its check on its own, one run after another, until it fails once
@@ -120,18 +123,21 @@ Only the test runner decides whether a criterion is met; no subagent judges one.
    Its `verdict` then reads: `passing` means the criterion leaves `flaky` and is decided as a passing check, `flaky`
    means it stays (implement.spec.md E54 to E56).
 5. Keep the Council's verdicts. Never give `declined` or `known-issue` yourself (E57, E58). For a criterion whose
-   standing row reads `declined` or `known-issue`, run `node <this skill's folder>/scripts/rules.mjs next --standing <verdict> --run
-   <verdict the check gave>` and record its `verdict` as step 8 does, with `run` beside it in `--reason`, and note
+   standing row reads `declined` or `known-issue`, take the verdict `check` prints (a failing check takes the standing
+   verdict as its `--base`, since that failure is already accepted, `verdicts.spec.md` E11), then run `node <this skill's
+   folder>/scripts/rules.mjs next --standing <verdict> --run <verdict the check gave>` and record its `verdict` as step 8 does, with `run` beside it in `--reason`, and note
    `cleared` there when it prints one (E57, E58, E62; `record.spec.md` E25).
 6. A failing eval-checked criterion, or a flaky test (its verdict changes on an unchanged state), counts only with a
-   reproducing run attached. A failing deterministic test is its own evidence. A failure a rerun does not reproduce
-   makes the criterion `flaky` (implement.spec.md E36).
+   reproducing run attached: run it again and pass each result as `--rerun pass|fail` to `check`. A failing
+   deterministic test is its own evidence. A failure a rerun does not reproduce makes the criterion `flaky`, which
+   `check` prints (implement.spec.md E36).
 7. A failure already there is one that also fails at the change's base: run a deterministic test there. For an eval, do not run it at the
    base: its row standing at the base is its base verdict, even when this run disagrees with it (E39). Judge which of the criterion's inputs (its spec file, its mapped code,
-   its check) the change touched. A base row that `node <this skill's folder>/scripts/rules.mjs stale --recorded <the row's Inputs cell>`
-   reports as stale counts as no base verdict (use `none`); so does a row with no hashes (`unknown`). Then run `node <this skill's folder>/scripts/rules.mjs already-failing --base <verdict|none> --touched yes|no`. When
-   `alreadyFailing` is true, mark it `known-failing` with its reason, report it apart from the change's own failures,
-   and do not let it fail the gate.
+   its check) the change touched. A base row that `node <this skill's folder>/scripts/rules.mjs stale --file <name>.verdicts.md --criterion <ID>`
+   reports as stale counts as no base verdict (use `none`); so does a row with no hashes (`unknown`). Pass what you found to `check` as `--base` (a test run at the base: `pass` or `fail`; an eval: its standing row's
+   verdict, or `none`) and `--touched yes|no` (needed with `none`); it applies `already-failing` itself. When it prints
+   `known-failing`, record it with its reason, report it apart from the change's own failures, and do not let it fail
+   the gate; `strained` is the change's own failure, of a kind per C22.
 8. Record one row per criterion in the verdict record beside the functional spec (`<name>.verdicts.md` beside
    `<name>.spec.md`) by script, as `src/verdicts/record.spec.md` says: `node <this skill's folder>/scripts/rules.mjs record functional
    --file <name>.verdicts.md --criterion <ID> --case "<the test or eval case it records>" --verdict <v> --input <path>... [--judge
@@ -143,7 +149,7 @@ Only the test runner decides whether a criterion is met; no subagent judges one.
    `known-failing`, and carries the Council's reason for `known-issue`. Name each criterion's inputs with `--input` (its spec
    file, its mapped code, its check). The script fills the commit (HEAD) the check ran at, the date, and the hashes of the
    inputs as they are now; never type those or the columns. Before trusting a standing row, run `node <this skill's
-   folder>/scripts/rules.mjs stale --recorded <the row's Inputs cell>`: when `stale` is true, the row reads as
+   folder>/scripts/rules.mjs stale --file <name>.verdicts.md --criterion <ID>` (`src/verdicts/read.spec.md` E1): when `stale` is true, the row reads as
    `unevaluated`; it is also stale, with `unknown` true, when the row records no hashes, as a row written by commit
    only did (the record in implement.spec.md).
 9. The Council's known-issue mark: when the call carries one (the criterion, the mark, and the Council's reason), or
@@ -151,9 +157,11 @@ Only the test runner decides whether a criterion is met; no subagent judges one.
    the reason to that criterion's row in `<name>.verdicts.md`, with `record functional --verdict known-issue --reason "<the
    Council's reason>"` as step 8 records a row (implement.spec.md E63, E64).
    Write it only from what the Council marked; never mark one yourself (E58).
-10. Run `node <this skill's folder>/scripts/rules.mjs gate <verdict>...` over every referenced functional criterion's
-   verdict. The gate passes only when the project's script passes and this prints `"passes":true`; return its
-   `blocking` verdicts to the caller.
+10. Decide the gate in one call (`src/verdicts/verdicts.spec.md` UC6): `node <this skill's folder>/scripts/rules.mjs gate
+   --script pass|fail [--row <standing>:<run>]... <verdict>...`, with the project's script result from step 1, each
+   criterion whose standing row reads `declined` or `known-issue` as a `--row` (its standing verdict, then the verdict
+   its check gave, as step 5 passes to `next`), and the verdicts of every other referenced functional criterion. The
+   gate passes only when this prints `"passes":true`; return its `blocking` verdicts to the caller.
 
 ## Design criteria
 
@@ -218,8 +226,9 @@ criteria a change touches (implement.spec.md E65 to E77). Read the realization y
 - **C12.** Each verdict row names the test or eval case it records.
 - **C13.** On Write with a deletion, other features' documents that referred to the deleted feature were updated, and
   those changes were returned with the changes to their code and tests.
-- **C14.** Each rule that needs no judgment (leaving `flaky`, the verdict a `declined` or `known-issue` row takes, a
-  failure already there, a stale row, a design criterion's roll-up, and whether the gate passes) was decided by
+- **C14.** Each rule that needs no judgment (a check's verdict from its results, leaving `flaky`, the verdict a
+  `declined` or `known-issue` row takes, a failure already there, a stale row, a design criterion's roll-up, and
+  whether the gate passes, with the project's script and the standing rows) was decided by
   `scripts/rules.mjs`, not worked out from the text, and the tests a design criterion involves, by `scripts/select.mjs`.
 - **C15.** On a known-issue mark, from the workflow or from the Council running `/implement` on its own, the
   criterion's row in `<name>.verdicts.md` reads `known-issue` with the Council's reason, written by `implement` from

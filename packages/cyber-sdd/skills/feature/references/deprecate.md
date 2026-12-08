@@ -22,8 +22,11 @@ Arguments: `<feature> [replaced by <feature>]`.
    and its tests.
 2. **Reconcile** runs on `spec` only. The change is conservative (K11), so `implement` is asked for the design
    criteria's verdicts again and answers from the existing verdicts, and nothing is routed down.
-3. **Run `implement`.** Run the feature's functional criteria and compare each verdict with the one before. A verdict
-   that changed is a failure: follow [create](create.md#when-a-gate-fails). A deprecation changes no criterion and
+3. **Run `implement`.** Run the feature's functional criteria and compare each verdict with the one before: for each
+   of the feature's verdict records, run `node <this skill's folder>/scripts/rules.mjs compare <record> --before HEAD`
+   (`src/verdicts/compare.spec.md`), which prints each criterion's verdict as `unchanged`, `changed` (with `before`
+   and `after`), `added`, or `removed`. Report each unchanged verdict beside the verdict before. A verdict in
+   `changed` is a failure: follow [create](create.md#when-a-gate-fails). A deprecation changes no criterion and
    keeps the feature's code and tests, so never edit a test or the code to bring the verdict back: report the
    criterion, its verdict before and after, and the failing lines to the Council, and do not report the deprecation
    as passing (C16).

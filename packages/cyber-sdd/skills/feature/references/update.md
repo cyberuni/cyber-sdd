@@ -11,8 +11,10 @@ statements or its code beforehand, and name nothing else.
    specs and `realization.md` point at, which you do not open. When the feature has no spec folder and no implementation, tell the Council, write no file, and
    stop. When it has an implementation and no spec folder, its first statements come from the implementation, and
    its purpose and goals go to the Council.
-3. **List the known issues.** When the feature has a spec folder, read its verdict records and list each criterion
-   marked `known-issue`, with its reason, for the Council to pick up. List none when it has none.
+3. **List the known issues.** When the feature has a spec folder, run `node <this skill's folder>/scripts/rules.mjs
+   known-issues <path>...` over its verdict records, its design spec's folder and the folders of its functional specs
+   (`src/verdicts/read.spec.md` E5 to E8), and list each criterion it prints, with its reason, for the Council to pick
+   up. List none when it prints none.
 4. **Find which end changed.** Call `implement`'s Reconcile on the code changed since the feature's spec last
    changed, and compare the statements it induces with the spec's. Take as the Council's edits the statements named
    in its words, and those changed in the spec file since its last commit. An edit the Council made to code,

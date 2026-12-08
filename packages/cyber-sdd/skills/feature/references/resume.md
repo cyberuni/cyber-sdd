@@ -15,8 +15,10 @@ says.
    When work on several features is saved and none was named, ask the Council which to resume, and stop.
 2. **Take the settled statements as settled.** Read each statement the checkpoint records as settled, and each
    question it records as answered. Ask the Council none of them again.
-3. **List the known issues.** Read the feature's verdict records and list each criterion marked `known-issue`, with
-   its reason, for the Council to pick up. List none when it has none.
+3. **List the known issues.** Run `node <this skill's folder>/scripts/rules.mjs known-issues <path>...` over the
+   feature's verdict records, its design spec's folder and the folders of its functional specs
+   (`src/verdicts/read.spec.md` E5 to E8), and list each criterion it prints, with its reason, for the Council to pick
+   up. List none when it prints none.
 4. **Find what changed since the save.** Compare the checkpoint's commit with HEAD. When files changed, call
    `implement`'s Reconcile on the changed code, and reconcile the statements it induces with the spec as `update`
    does for an edit of the implementation. Run again each verdict whose row no longer

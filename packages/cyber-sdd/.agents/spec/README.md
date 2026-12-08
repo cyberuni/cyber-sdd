@@ -353,7 +353,7 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   any other input does not stale it, so R58 and R196 do not read such a row as `unevaluated` for those. When the
   criterion's statement is reworded, the row no longer stands: the decline or the mark is no longer in force, and the
   workflow sends the criterion back to the Council to be asked again.
-- R216 (directed, the Council 2026-12-08, Q176 O209 and P42; revises R70; serves R105): Only the workflow takes
+- R216 (directed, the Council 2026-12-08, Q176 O209 and P42; revised by the Council 2026-12-08, Q181 O219, R219; revises R70; serves R105): Only the workflow takes
   input from the Council. The controllers, `spec` and `code`, are called by name by the workflow and never by the
   Council: each skill's description is `By name only`, so no request matches it, and it is `user-invocable: false`, so
   it is not in the Council's command list. The Council's words, where design and functional criteria, intent, and fixes
@@ -362,15 +362,14 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
 - R217 (directed, the Council 2026-12-08, Q174 O206; extended Q179 O215; revised Q182 O223): The workflow skill is named `develop`, not `feature`, since it
   names the act and not the thing worked on. Its verbs stay routes of it: create, update, deprecate, delete, save,
   and resume, plus `spec` and `code`, which carry the requests the controllers took on their own before R216.
-- R218 (directed, the Council 2026-12-08, Q175 O208; revised by the Council 2026-12-08, Q181 O219, R219): The controllers keep their names, `spec` and `implement`, for now;
-  a rename after R216 is a separate decision.
+- R218 (retired, the Council 2026-12-08, Q181 O219, replaced by R219; was: the controllers keep their names, `spec` and `implement`, for now; a rename after R216 is a separate decision): Its ID is not reused.
 - R219 (directed, the Council 2026-12-08, Q181 O219, Q182 O223; revises R218): A controller is named with a noun for the
   set it holds, and a workflow with a verb for its act. The controllers are `spec`, for the spec set, and `code`, for the
   implementation set, which was `implement`. The workflow verb that routes to `code` is `code`, so `/develop implement`
   is `/develop code`.
 - R116 (directed, P27; serves R105): The Oracle never writes a verdict. Its findings go back through the workflow as
   reconcile work, or to the Council when a settled statement is involved (R53).
-- R117 (directed, P29; serves R105): The Oracle's instructions are the reference `sdd2.feature-oracle`, which the
+- R117 (directed, P29; revised by the Council 2026-12-08, Q186 O231; was: the reference was named `sdd2.feature-oracle`; serves R105): The Oracle's instructions are the reference `sdd2.oracle`, which the
   workflow loads and a repository or user may add to.
 - R118 (retired, the Council 2026-12-03, O157 and O158; was: the rows of `mapping.md` carry their own state, assumed until the Council or a later induction settles them): Retired with `mapping.md`, which `realization.md` replaces (R190).
   The ID is not reused.

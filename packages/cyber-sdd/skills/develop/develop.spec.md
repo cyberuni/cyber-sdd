@@ -125,7 +125,11 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Inputs:** the feature, spec folder, or source document, and what the Council asks of the spec.
 - **Success:** the workflow called `spec` by name with the request, wrote no statement itself, and the Council has what
   `spec` returned.
-- **Extensions:** none, `spec` answers every request this verb takes.
+- **Extensions:**
+  - UC8.1 (assumed, from `references/spec.md` step 1; F80) The request needs a feature, spec folder, or source and names none: the Council
+    is asked which, `spec` is not called, and nothing changes (E121).
+  - UC8.2 (directed, the Council 2026-12-08, Q184 O227) `spec` returns a section's open questions: the Council is asked each
+    one, and the answers go back to `spec` in the workflow's next call (E122, E123).
 
 ### UC9 — Implement criteria, start from code, or fix a failing check (A1)
 
@@ -140,6 +144,13 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Extensions:**
   - UC9.1 (induced, from retired code.spec.md E52) The feature starts from existing code: only Reconcile runs, and the purpose and goals it
     induced go to the Council before the spec gate (E16, E119).
+  - UC9.2 (assumed, from `references/code.md` step 1 of Before the loop; F80) The request names no criteria, feature, or failing check: the
+    Council is asked which, `code` is not called, and nothing changes (E124).
+  - UC9.3 (assumed, from `references/code.md` step 2 of Before the loop; F80) The feature named has neither a spec folder nor an implementation: the
+    Council is told, `code` is not called, and nothing changes (E125).
+  - UC9.4 (induced, from `references/create.md` When a gate fails, the Council 2026-12-08, F79) A gate fails: the failure is routed as any failed
+    gate is (E126), the Council's `known-issue` mark goes to the controller that owns the record (E127), and a
+    failure two revisions left stops with the Council (E128).
 
 ## Decision graph
 
@@ -166,12 +177,20 @@ carry the uses each served standalone (directed, the Council 2026-12-08, Q177 O2
 ```mermaid
 flowchart TD
   Sp(["/develop spec, or a request to write, revise, backfill, review, split, or preview a design spec, or to derive tests"])
+  Sp -->|E121: nothing is named for a request that needs a feature, spec folder, or source| na[The Council is asked which, spec is not called, and nothing changes]
   Sp -->|E116: the request| sc[spec is called by name with the request, and what it returns goes to the Council]
+  sc -->|E122: spec returns a section's open questions| oq[The Council is asked each one, and the workflow writes no statement]
+  oq -->|E123: the Council answers| an[The answers go to spec in the workflow's next call, in the Council's words]
   Sp -->|E117: a new feature's spec passes its gate| rf[The references to its criteria are returned, and code is not called]
   Im(["/develop code, or a request to implement criteria, start a feature from code, or fix a failing check"])
+  Im -->|E124: nothing is named| nn[The Council is asked which, code is not called, and nothing changes]
+  Im -->|E125: the feature has neither a spec folder nor an implementation| ne[The Council is told, code is not called, and nothing changes]
   Im -->|E118: criteria to implement| ic[code Write, then Reconcile, then its gate over the touched design criteria, with the statements Reconcile induced handed to spec]
   Im -->|E119: a feature starts from existing code| fc[code Reconcile only, with the induced purpose and goals put to the Council before the spec gate]
   Im -->|E120: a check fails after the workflow handed off| fx[code Write of the fix, then Reconcile, with its statements sent up through spec, then its gate]
+  Im -->|E126: a gate fails| gf[The failure is routed as any failed gate is, to spec, the Council, or code, and revised while fewer than two revisions have left it]
+  Im -->|E127: the Council marks a failing criterion known-issue, with its reason| km[The mark goes to the controller that owns the verdict record, and the criterion passes the gate]
+  Im -->|E128: two revisions left the same failure| st[Revising stops, and the Council gets the failure with the failing lines]
 ```
 
 - E116 (directed, the Council 2026-12-08, Q177 O211, from parent R216, R70; replaces retired `spec.spec.md` E67): a
@@ -192,6 +211,24 @@ flowchart TD
 - E120 (directed, the Council 2026-12-08, Q177 O211, from retired `code.spec.md` E53, directed by the Council
   2026-11-29): a failure found after handoff, such as a failing CI check, is fixed through SDD: `code` Write of the
   fix, Reconcile induces its statements and returns them for `spec`, then the gate runs.
+- E121 (assumed, from `references/spec.md` step 1; F80): a request of the `spec` verb that needs a feature, spec folder,
+  or source and names none goes to the Council as a question, and `spec` is not called.
+- E122 (directed, the Council 2026-12-08, Q184 O227, parent R216): `spec` asks the Council nothing: it returns each
+  section's open questions to its caller, and the workflow puts each to the Council and writes no statement itself.
+- E123 (directed, the Council 2026-12-08, Q184 O227): the Council's answers go back to `spec` in the workflow's next
+  call, in the Council's words, and `spec` records them (`spec.spec.md` E81).
+- E124 (assumed, from `references/code.md` step 1 of Before the loop; F80): a request of the `code` verb that names no
+  criteria, feature, or failing check goes to the Council as a question, and `code` is not called.
+- E125 (assumed, from `references/code.md` step 2 of Before the loop, and `update.md` step 2; F80): a feature that has
+  neither a spec folder nor an implementation is told to the Council, and `code` is not called.
+- E126 (induced, from E26 to E29 and `references/create.md` When a gate fails; F79): a gate that fails in the `code`
+  verb is handled as any failed gate is: by its evidence, to `spec`, the Council, or `code`, and revised again while
+  fewer than two revisions have left it.
+- E127 (induced, from E96, parent R183; F79): the Council's `known-issue` mark of a criterion that fails in the `code`
+  verb, with its reason, goes to the controller that owns the verdict record, which writes it; the criterion passes the
+  gate, and no agent marks one itself.
+- E128 (induced, from E30; F79): after two revisions leave the same failure in the `code` verb, revising stops, and the
+  Council gets the failure with the failing lines.
 
 ### Calls
 

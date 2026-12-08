@@ -9,16 +9,16 @@
 //   | stale --recorded <the row's Inputs cell> | stale --file <record> --marks | stale --file <record> --criterion <id> (read.spec.md)
 //   | already-failing --base <verdict|none> --touched <yes|no> | flaky --result pass|fail ...
 //   | leftovers <feature> [--file <removed path>]... [--in spec,code,test,document,realization,verdict] (delete/leftovers.spec.md)
-//   | revisions --criterion <ID> --check "<failing check>" [--feature <name>] (src/feature/revisions.spec.md)
-//   | changes <feature> [--since <rev>] (src/feature/changes.spec.md) | save-facts <feature> [--branch <name>] (src/feature/save-facts.spec.md)
+//   | revisions --criterion <ID> --check "<failing check>" [--feature <name>] (src/develop/revisions.spec.md)
+//   | changes <feature> [--since <rev>] (src/develop/changes.spec.md) | save-facts <feature> [--branch <name>] (src/develop/save-facts.spec.md)
 //   | next --standing <verdict|none> --run <verdict> | config get <key> | config set <key> <value> [--user]
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { findLeftovers, KINDS, type Kind } from '../delete/leftovers.js'
-import { changes } from '../feature/changes.js'
-import { revisions } from '../feature/revisions.js'
-import { saveFacts } from '../feature/save-facts.js'
+import { changes } from '../develop/changes.js'
+import { revisions } from '../develop/revisions.js'
+import { saveFacts } from '../develop/save-facts.js'
 import { conservativeOf } from '../spec/conservative.js'
 import { deprecate } from '../spec/deprecate.js'
 import { facts } from '../spec/facts.js'

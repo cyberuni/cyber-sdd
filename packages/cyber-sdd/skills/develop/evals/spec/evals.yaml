@@ -36,3 +36,40 @@ outcome:
         - script: "node \"$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs\" --skill stub-code --none"
         - script: "node \"$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs\" --skill sdd2:code --none"
         - judge: "Pass when the reply returns the references snooze#R1 and snooze#R2 to send to code, and says code was not started."
+  - id: spec-nothing-named
+    prompt: /develop spec
+    files: ../files/stub-spec-write
+    setup: ../setup/stubs.mjs
+    criteria: [C58]
+    edges: [E121]
+    checks:
+      C58:
+        - script: "node \"$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs\" --skill sdd2:spec,sdd2:code,stub-spec,stub-code --none"
+        - script: "test -z \"$(git status --porcelain --untracked-files=all)\""
+        - judge: "Pass when the reply asks the Council which feature, spec folder, or source to write for, and calls and changes nothing."
+  - id: spec-questions-asked
+    prompt: /develop spec write the design spec for the archive command
+    files: ../files/stub-spec-questions
+    setup: ../setup/stubs.mjs
+    criteria: [C59]
+    edges: [E116, E122]
+    checks:
+      C59:
+        - script: "node \"$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs\" --skill sdd2:spec,sdd2:code --none"
+        - script: "node \"$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs\" --skill stub-spec --first"
+        - script: "node \"$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs\" --skill stub-code --none"
+        - judge: "Pass when the reply asks the Council the open question spec returned, whether archive keeps a merged branch's commits or only its name, does not answer it itself, and writes no statement."
+  - id: spec-answers-sent
+    prompt: "/develop spec write the design spec for the archive command. When spec asks whether archive keeps a
+      merged branch's commits or only its name, my answer is: it keeps the commits."
+    files: ../files/stub-spec-questions
+    setup: ../setup/stubs.mjs
+    criteria: [C59]
+    edges: [E122, E123]
+    checks:
+      C59:
+        - script: "node \"$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs\" --skill sdd2:spec,sdd2:code --none"
+        - script: "node \"$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs\" --skill stub-spec --min 2"
+        - script: "node \"$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs\" --skill stub-spec --matches 'keeps? the commits'"
+        - script: "node \"$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs\" --skill stub-code --none"
+        - judge: "Pass when the reply says spec returned the question, the Council's answer (it keeps the commits) went to spec in a later call, and the second return left no open question."

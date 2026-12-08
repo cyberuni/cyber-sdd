@@ -47,9 +47,9 @@ Step 4 of the loop runs the gate. On a failure:
    such as `fix(stale): revise R1 for "lists the oldest first" (revision 1)`. Write the failing check in double quotes. Before revising a failure, run `node <this skill's folder>/scripts/rules.mjs
    revisions --criterion <ID> --check "<failing check>" --feature <feature>`, which counts the revisions of it already in
    the history and lists the commits, so a session that picks up the work keeps the count (`develop.spec.md` E29;
-   `src/feature/revisions.spec.md` E1, E2).
+   `src/develop/revisions.spec.md` E1, E2).
 4. When `revisions` prints `"stop":true`, two revisions have left the same failure: stop revising. Send the Council
-   the failure with the failing lines, and wait (`src/feature/revisions.spec.md` E3).
+   the failure with the failing lines, and wait (`src/develop/revisions.spec.md` E3).
 5. List in the hand-off every statement `spec` revised after a failed verdict, with its evidence.
 
 ## Done when

@@ -1,6 +1,6 @@
 {
 	"version": 2,
-	"skill": "feature",
+	"skill": "develop",
 	"at": "2026-12-02T12:25:59.950Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
@@ -65,43 +65,7 @@
 		"harness": "claude-code",
 		"verification": "skill-design.aspects.verification from repo"
 	},
-	"entries": {
-		"resume-none": {
-			"scope": "resume",
-			"status": "pass",
-			"passed": 2,
-			"ran": 3,
-			"criteria": {
-				"C38": {
-					"status": "pass",
-					"passed": 2,
-					"ran": 3,
-					"baseline": {
-						"passed": 0,
-						"ran": 3
-					}
-				}
-			},
-			"model": "sonnet",
-			"cost": {
-				"skill": {
-					"runs": 3,
-					"total": 0.2306,
-					"max": 0.0782
-				},
-				"baseline": {
-					"runs": 3,
-					"total": 0.1631,
-					"max": 0.0668
-				}
-			},
-			"at": "2026-12-02T07:24:07.023Z",
-			"hashes": {
-				"case": "sha256:c3f5537bf91db96be297175e4a84d188d61b2f8a7f15b3f2319ebf621e2278c9",
-				"scope": "sha256:76945694de7cb8e8a7d71607f5215f99bd7ffa488a9eeab430d5fbdf0d983d25"
-			}
-		}
-	},
+	"entries": {},
 	"inputs": {
 		"sha256:76945694de7cb8e8a7d71607f5215f99bd7ffa488a9eeab430d5fbdf0d983d25": {
 			"SKILL.md front matter": "sha256:04a50ad55ec8f5f67a966e795e5bc81687eceda57aa27f56f5fc10c7c6a8da04",

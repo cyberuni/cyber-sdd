@@ -17,7 +17,7 @@ The pieces are the `develop` workflow, which holds `/develop save` and `/develop
 
 - R41-E1 (induced, from mapping.md R41) Council -> develop: [develop UC5](../../../skills/develop/develop.spec.md#uc5--save-the-work-on-a-feature-a1). Tests: develop cases `save-record`.
 - R41-E2 (induced, from parent R188) develop -> `repobuddy:checkpoint`: [parent R188](../README.md): `/develop save` and `/develop resume` go through `repobuddy:checkpoint`. The dependency is outside this repository, so it has no functional spec here.
-- R41-E3 (induced, from src/feature/save-facts.ts saveFacts) develop -> script `src/feature`: [save facts UC1](../../../src/feature/save-facts.spec.md#uc1--read-the-facts-of-a-save-or-a-resume-a1). Tests: vitest tests `src/feature/save-facts.test.ts#E1`, `src/feature/save-facts.test.ts#E2`, `src/feature/save-facts.test.ts#E3`, `src/feature/save-facts.test.ts#E4`, `src/feature/save-facts.test.ts#E5`, `src/feature/save-facts.test.ts#E6`, `src/feature/save-facts.test.ts#E7`, `src/feature/save-facts.test.ts#E8`.
+- R41-E3 (induced, from src/develop/save-facts.ts saveFacts) develop -> script `src/develop`: [save facts UC1](../../../src/develop/save-facts.spec.md#uc1--read-the-facts-of-a-save-or-a-resume-a1). Tests: vitest tests `src/develop/save-facts.test.ts#E1`, `src/develop/save-facts.test.ts#E2`, `src/develop/save-facts.test.ts#E3`, `src/develop/save-facts.test.ts#E4`, `src/develop/save-facts.test.ts#E5`, `src/develop/save-facts.test.ts#E6`, `src/develop/save-facts.test.ts#E7`, `src/develop/save-facts.test.ts#E8`.
 
 ## session#R42
 
@@ -26,7 +26,7 @@ The pieces are the `develop` workflow, which holds `/develop save` and `/develop
 ## session#R43
 
 - R43-E1 (induced, from mapping.md R43) Council -> develop: [develop UC5](../../../skills/develop/develop.spec.md#uc5--save-the-work-on-a-feature-a1). Tests: develop cases `save-uncommitted`, `save-record`.
-- R43-E2 (induced, from src/feature/save-facts.ts saveFacts) develop -> script `src/feature`: [save facts UC1](../../../src/feature/save-facts.spec.md#uc1--read-the-facts-of-a-save-or-a-resume-a1). Tests: vitest tests `src/feature/save-facts.test.ts#E1`, `src/feature/save-facts.test.ts#E2`, `src/feature/save-facts.test.ts#E3`, `src/feature/save-facts.test.ts#E4`, `src/feature/save-facts.test.ts#E5`, `src/feature/save-facts.test.ts#E6`, `src/feature/save-facts.test.ts#E7`, `src/feature/save-facts.test.ts#E8`.
+- R43-E2 (induced, from src/develop/save-facts.ts saveFacts) develop -> script `src/develop`: [save facts UC1](../../../src/develop/save-facts.spec.md#uc1--read-the-facts-of-a-save-or-a-resume-a1). Tests: vitest tests `src/develop/save-facts.test.ts#E1`, `src/develop/save-facts.test.ts#E2`, `src/develop/save-facts.test.ts#E3`, `src/develop/save-facts.test.ts#E4`, `src/develop/save-facts.test.ts#E5`, `src/develop/save-facts.test.ts#E6`, `src/develop/save-facts.test.ts#E7`, `src/develop/save-facts.test.ts#E8`.
 
 ## session#R44
 
@@ -63,7 +63,7 @@ The pieces are the `develop` workflow, which holds `/develop save` and `/develop
 
 - R51-E1 (induced, from mapping.md R51) Council -> develop: [develop UC6](../../../skills/develop/develop.spec.md#uc6--resume-the-work-on-a-feature-a1). Tests: develop cases `resume-other-checkout`.
 - R51-E2 (induced, from parent R188) develop -> `repobuddy:checkpoint`: [parent R188](../README.md): `/develop save` and `/develop resume` go through `repobuddy:checkpoint`. The dependency is outside this repository, so it has no functional spec here.
-- R51-E3 (induced, from src/feature/save-facts.ts saveFacts) develop -> script `src/feature`: [save facts UC1](../../../src/feature/save-facts.spec.md#uc1--read-the-facts-of-a-save-or-a-resume-a1). Tests: vitest tests `src/feature/save-facts.test.ts#E1`, `src/feature/save-facts.test.ts#E2`, `src/feature/save-facts.test.ts#E3`, `src/feature/save-facts.test.ts#E4`, `src/feature/save-facts.test.ts#E5`, `src/feature/save-facts.test.ts#E6`, `src/feature/save-facts.test.ts#E7`, `src/feature/save-facts.test.ts#E8`.
+- R51-E3 (induced, from src/develop/save-facts.ts saveFacts) develop -> script `src/develop`: [save facts UC1](../../../src/develop/save-facts.spec.md#uc1--read-the-facts-of-a-save-or-a-resume-a1). Tests: vitest tests `src/develop/save-facts.test.ts#E1`, `src/develop/save-facts.test.ts#E2`, `src/develop/save-facts.test.ts#E3`, `src/develop/save-facts.test.ts#E4`, `src/develop/save-facts.test.ts#E5`, `src/develop/save-facts.test.ts#E6`, `src/develop/save-facts.test.ts#E7`, `src/develop/save-facts.test.ts#E8`.
 
 ## session#R52
 

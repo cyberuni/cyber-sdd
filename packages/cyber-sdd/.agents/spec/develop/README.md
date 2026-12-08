@@ -184,6 +184,39 @@ UC6 and UC7 (save and resume) moved to [session](../session/README.md), with the
   - UC8.2 (assumed, G10): a failure against the purpose or the architecture was already there before the change. It
     is reported apart and does not block the gate, as in UC1.8.
 
+### UC9 — Start a feature from its spec (A1)
+
+- Trigger (directed, the Council in the session of 2026-11-29; moved, Q185 O229): the Council starts a new feature from
+  the spec.
+- Entry points (directed, the Council 2026-12-08, Q177 O211; R217): skill: `/develop spec` (primary).
+- Inputs (assumed, from the Trigger): the spec the Council wrote or asked for, and the project's existing specs.
+- Success (directed, the Council in the session of 2026-11-29; moved, Q185 O229): once the spec passes its gate, the
+  implementation follows as in the develop workflow, which the Council asks for with `/develop code` and which
+  `/develop spec` does not start itself (`skills/develop/develop.spec.md` E117).
+- Extensions: none yet.
+
+### UC10 — Start a feature from its implementation (A1)
+
+- Trigger (directed, the Council in the session of 2026-11-29; moved, Q185 O229): the Council starts a new feature from
+  the implementation.
+- Entry points (directed, the Council 2026-12-08, Q177 O211; R217): skill: `/develop code` (primary).
+- Inputs (assumed, from the Trigger): the implementation, and the project's existing specs.
+- Success (directed, the Council in the session of 2026-11-29; moved, Q185 O229): the purpose and goals are induced
+  from the implementation and go to the Council for approval before the spec gate; the Council's review of the result
+  covers them too.
+- Extensions: none yet.
+
+### UC11 — Fix a failure found after the hand-off (A1)
+
+- Trigger (directed, the Council in the session of 2026-11-29; moved, Q185 O229): a failure is found after the workflow
+  handed off, such as a failing CI check.
+- Entry points (directed, the Council 2026-12-08, Q177 O211; R217): skill: `/develop code` (primary).
+- Inputs (assumed, from the Trigger): the failing check, and the feature it belongs to.
+- Success (directed, the Council in the session of 2026-11-29; moved, Q185 O229): the failure is triaged and fixed
+  through SDD, not outside it: the fix is induced into statements and sent up through the spec, so the change is
+  complete again.
+- Extensions: none yet.
+
 ## Criteria
 
 IDs are shared with the parent, [SDD](../README.md), whose criteria every use case also meets.
@@ -328,15 +361,16 @@ parent, [SDD](../README.md).
   UC5.5, R71, R72, R74, R75)? It is assumed.
 - Q70: Is the Oracle's check at the workflow and the Architect's at each rung (UC8, R100 to R102) the right shape? It is assumed.
 - Q76: Every verb is built: create, update by statement edit or by implementation edit, deprecate, and delete
-  (UC1 to UC5), and save and resume ([session](../session/README.md)). Every design criterion has a collaboration graph in
+  (UC1 to UC5), `spec` and `code` (UC9 to UC11; R217), and save and resume ([session](../session/README.md)). Every design criterion has a collaboration graph in
   [realization.md](realization.md). UC8 and R100 to R102 run inside each verb's loop. A request for a verb `develop` does not
   list changes nothing and is told so. The eval cases of the verbs have not been run yet.
 
 ## References
 
-- [spec](../spec/README.md): the skill this workflow uses for the statements, and an entry point of its own.
-- [code](../code/README.md): the skill this workflow uses for the implementation, and an entry point of
-  its own.
+- [spec](../spec/README.md): the skill this workflow calls by name for the statements; the Council reaches it through
+  `/develop spec` (R216).
+- [code](../code/README.md): the skill this workflow calls by name for the implementation; the Council reaches it
+  through `/develop code` (R216).
 - Research behind this spec: [ADR-0038](../../../../../docs/adr/0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates.md),
   [ADR-0037](../../../../../docs/adr/0037-sdd-v2-keeps-design-spec-and-functional-spec.md),
   [design-spec-criteria](../../../../../.research/design-spec-criteria/conclusion.md),

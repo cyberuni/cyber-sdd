@@ -222,7 +222,7 @@ function installStubs() {
 	mkdirSync(join(".agents", "references"), { recursive: true });
 	writeFileSync(join(".agents", "references", "sdd2.controllers.md"), `---
 description: The controllers of the SDD workflow, for a develop eval run, stubs that reply with the case's canned replies.
-tags: [sdd2, feature, controllers]
+tags: [sdd2, develop, controllers]
 ---
 
 ## Controllers

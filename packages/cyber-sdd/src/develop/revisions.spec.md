@@ -12,7 +12,7 @@ The functional spec of the rule `develop` runs as `scripts/rules.mjs revisions` 
 E30; the develop design spec's R54, R78). The workflow revises a failed gate while fewer than two revisions have left
 the same failure, and each revision is committed with the criterion ID, the failing check, and its number in the
 message, so a later session counts the revisions already made from the history (E29). Counting commits needs no
-judgment, so it is its own piece, with its code in `src/feature/revisions.ts` and its criteria in its vitest tests. It
+judgment, so it is its own piece, with its code in `src/develop/revisions.ts` and its criteria in its vitest tests. It
 reads git and edits nothing. Whether a failure is the same failure, and what revising again means, stay with the
 workflow.
 

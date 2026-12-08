@@ -153,6 +153,20 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   - UC10.2 (induced, from `SKILL.md`) The Write carries the Oracle's finding that a collaboration is thin, or that it is no longer thin: the
     coverage mark is recorded as a row in `verdicts.md`, or its row is removed, and no verdict row changes (E79).
 
+### UC12 — Draft a design spec and return its open questions (A1)
+
+- **Trigger:** a request from the workflow to write, revise, backfill, or preview a design spec, in the Council's
+  words (directed, the Council 2026-12-08, Q184 O227).
+- **Entry node:** `Dq` in the open-question flowchart.
+- **Entry points:** the `spec` skill's Write and Preview modes (primary), made by `develop`.
+- **Inputs:** the Council's request, the feature or source it names, and, from the second call on, the Council's answers
+  to the questions the last return held.
+- **Success:** each section is drafted in order, and each section's open questions are returned to the workflow, which
+  asks the Council; `spec` asks the Council nothing, and the answers it receives are recorded as the Council's
+  statements before the next section is drafted.
+- **serves:** develop#R6, develop#R10
+- **Extensions:** none, every draft ends in a return to the workflow.
+
 ### UC11 — retired
 
 Run the spec set on its own (A2) is retired (directed, the Council 2026-12-08, R216): only the workflow calls `spec`.
@@ -520,6 +534,20 @@ flowchart TD
 - E75 (directed, the Council 2026-12-01, Q111, from parent R183, R173): a call from the workflow carries the criterion,
   the Council's `known-issue` mark, and the Council's reason, and `spec` writes the mark with the reason to that
   criterion's row in the design spec folder's `verdicts.md`. `spec` never marks a criterion `known-issue` itself.
+### Open questions of a draft
+
+```mermaid
+flowchart TD
+  Dq([A section of a design spec, drafted on a request from the workflow])
+  Dq -->|E80: the section raises open questions| rq[Returned to the workflow with the section, and the Council is not asked by spec]
+  Dq -->|E81: the next call carries the Council's answers| rec[Recorded as the Council's statements, then the next section is drafted]
+```
+
+- E80 (directed, the Council 2026-12-08, Q184 O227, parent R216): Write and Preview draft a design spec one section at a
+  time and return each section's open questions to their caller, the workflow; `spec` never asks the Council.
+- E81 (directed, the Council 2026-12-08, Q184 O227, `develop.spec.md` E123): the Council's answers come back in the
+  workflow's next call, and `spec` records them as the Council's statements before it drafts the next section.
+
 ## Rules run by script
 
 The parts of the authoring modes and of the controller that need no judgment are subcommands of this skill's

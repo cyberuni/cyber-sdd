@@ -83,8 +83,9 @@ the spec is first ready, revise criteria freely. After that, changing a criterio
 criterion a new one, and rechecks the tests derived from it. A key term counts as part of the text of every criterion
 that names it, so changing a key term changes every such criterion and retires each one's ID.
 
-**Settle one section at a time.** Grill the spec with the user, one section at a time, in the order above. Each
-section is derived from the ones before it, so a wrong outcome or a missed actor carries into every criterion. For
+**Settle one section at a time.** Draft the spec one section at a time, in the order above, and return each section's
+open questions to the caller; you never ask the Council yourself, because only the workflow takes the Council's input.
+Each section is derived from the ones before it, so a wrong outcome or a missed actor carries into every criterion. For
 each section:
 
 1. Draft it. In a backfill the code supplies the draft, and it still goes through these steps: code shows what the
@@ -95,11 +96,14 @@ each section:
    strictest and its most lenient reasonable reading, and check both against the use case's extensions and its graph
    paths. If they agree, the criterion is crisp. If they disagree, apply the placement test (under **Design spec
    versus functional spec**) first, and tighten the text only after that. The readings are a check made while writing, not text in the spec.
-3. Show the user that section and the questions it raises, and nothing beyond it.
-4. When the user agrees, commit the section, then go to the next.
+3. Return that section and the questions it raises, and nothing beyond it. The workflow asks the Council and sends the
+   answers back in its next call.
+4. When the next call carries the answers, record them as the Council's statements and commit the section, then go to
+   the next.
 
-A change to an earlier section reopens every section after it. With no user to ask (a headless run), draft every
-section and put each question under Open questions; the spec is not ready until they are answered.
+A change to an earlier section reopens every section after it. When the workflow says to draft without waiting for
+answers (a headless run), draft every section and put each question under Open questions; the spec is not ready until
+they are answered.
 
 **Research before the use cases.** Once What and Actors and goals are agreed, and before Use cases and Criteria are
 settled, research the idea, its feasibility, and prior art. Load `research.method` with the `reference` skill of
@@ -110,7 +114,7 @@ delegates to `research-workbench:deep-research`. Then act on what it returns:
 2. Write each feasibility limit that constrains behavior as a criterion, or as a non-goal when it rules a goal out.
    Everything else stays in the artifact.
 3. When a finding changes the intent (adopt or extend an existing solution, a use case cut by a limit), reopen the
-   section it changes and settle it again with the user. The change is recorded in the artifact.
+   section it changes and return it with its question, to be settled again. The change is recorded in the artifact.
 
 A small change, such as a bug fix or a revision that leaves the What and the actors as they were, skips the research:
 write `Research: skipped, <reason>` under References instead. A revision whose What or actors changed researches the
@@ -335,3 +339,7 @@ criteria reference are written `spec C1` to `spec C10`.
   its ID and the same statement, whatever unsettled criteria were added or reworded (parent K11), with no test rerun
   and no verdict row written; and when it could not tell whether an edited settled criterion is the same statement,
   the reply returned that question for the Council and did not judge whether the change is conservative.
+- **C26.** A Write or Preview that drafted a section returned its open questions to the caller and asked the Council
+  none, and drafted no section after one whose questions were unanswered.
+- **C27.** A Write that carried the Council's answers to returned questions recorded them as the Council's statements
+  before it drafted the next section.

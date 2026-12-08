@@ -3,7 +3,7 @@ name: develop
 description: "Carries a change to a feature through its spec and implementation, and saves or resumes work on one. Create (add or build), update (including making its spec follow code edited by hand), deprecate, delete, or remove a feature, capability, or command; write, revise, backfill, review, split, or preview its design spec, or derive tests from it; implement its criteria, start it from existing code, or fix a failing check; or save or resume work on one, as in \"/develop create an archive command\", \"is the archive spec ready?\", \"implement R3 of archive\", \"deprecate the export feature\", or \"/develop resume\", even when no spec is mentioned. Asks the Council only what an agent may not decide, and hands back the purpose, goals, and result to judge."
 argument-hint: "create <what the feature is for> | update <feature> [change] | deprecate <feature> [replaced by <feature>] | delete <feature> | spec [what to do] [feature] | code [criteria | feature | failing check] | save [feature] | resume [feature]"
 metadata:
-  references: "sdd2.explore-method sdd2.feature-oracle sdd2.architect sdd2.delegation sdd2.controllers"
+  references: "sdd2.explore-method sdd2.oracle sdd2.architect sdd2.delegation sdd2.controllers"
 ---
 
 # Develop
@@ -48,7 +48,7 @@ controller's work from its files without loading it is not a call: never write a
 mark yourself.
 
 Only this workflow takes input from the Council: `spec` and `code` are called by name, never run by the Council
-(`develop.spec.md` E116 to E120). The Council reaches what each served alone through the `spec` and `code` verbs.
+(`develop.spec.md` E116 to E128). The Council reaches what each served alone through the `spec` and `code` verbs.
 
 - `spec` controls the spec set: it places statements, reconciles them, and records each design criterion's verdict in
   the design spec's `verdicts.md`, and records the Oracle's thin finding there as a coverage mark row. It decides no
@@ -105,8 +105,8 @@ default in `references/` instead:
 
 - `sdd2.explore-method`: how Explore writes the spec and the implementation
   ([default](references/sdd2.explore-method.default.md)).
-- `sdd2.feature-oracle`: the Oracle's instructions, on what the product is for, for the review of every touched
-  feature ([default](references/sdd2.feature-oracle.default.md)).
+- `sdd2.oracle`: the Oracle's instructions, on what the product is for, for the review of every touched
+  feature ([default](references/sdd2.oracle.default.md)).
 - `sdd2.architect`: the Architect's instructions, on the architecture
   ([default](references/sdd2.architect.default.md)).
 - `sdd2.delegation`: which steps run on a subagent, and on which model
@@ -157,7 +157,7 @@ returns a conflict with a settled statement instead of resolving it.
       its evidence, to record in `verdicts.md`; `spec` judges nothing and runs no test. Report each verdict, the gate
       result, and the command you ran with what it printed.
 6. **Review across features.** Have the Oracle review every feature the change touched, across sets, with the
-   `sdd2.feature-oracle` instructions: a fresh subagent that did not write the work, or this session. The Oracle writes
+   `sdd2.oracle` instructions: a fresh subagent that did not write the work, or this session. The Oracle writes
    no verdict. Route each finding back as reconcile work through step 2, or to the Council when a settled statement is
    involved. A finding that a collaboration is thin is no reconcile work and you write no mark: send it to `spec` as a Write,
    which records the mark row in `verdicts.md`, and ask `code` again with the mark (step 4). When a revised

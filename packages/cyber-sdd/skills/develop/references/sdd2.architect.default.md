@@ -1,6 +1,6 @@
 ---
 description: The Architect's instructions for the develop workflow and code, what a change is checked against for the architecture; a repository or user adds its own through config-sdd.
-tags: [sdd2, feature, code, architect]
+tags: [sdd2, develop, code, architect]
 ---
 # Architect
 

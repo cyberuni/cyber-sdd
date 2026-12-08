@@ -10,5 +10,6 @@ A feature's spec states what it must do in terms an outsider can check. (induced
 
 Drafted ahead of the rest of this spec, from the Council in the session of 2026-11-29:
 
-- (directed) The Council starts a new feature from the spec. Once the spec passes its gate, the implementation follows
-  as in the develop workflow.
+- (retired, R216, Q185 O229, moved to [develop](../develop/README.md) UC9; was: (directed) the Council starts a new
+  feature from the spec. Once the spec passes its gate, the implementation follows as in the develop workflow): Its use
+  case is not reused here.

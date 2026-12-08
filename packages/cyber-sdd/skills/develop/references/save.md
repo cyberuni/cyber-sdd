@@ -8,7 +8,7 @@ This verb runs no loop. It saves through `repobuddy:checkpoint`, and adds the tw
 
 1. **Find the feature and its state.** The feature is the one named, or the one this session worked on; ask the
    Council when it is neither. Run `node <this skill's folder>/scripts/rules.mjs save-facts <feature>`
-   (`src/feature/save-facts.spec.md` E1 to E7): it prints each uncommitted file, each statement with its state, and
+   (`src/develop/save-facts.spec.md` E1 to E7): it prints each uncommitted file, each statement with its state, and
    the branch, HEAD, unpushed commits, and known issues. Read the spec for each question answered and open, and
    the tracker item under References, if there is one.
 2. **Offer the commit.** When `uncommitted.count` is above 0, offer the Council a commit of each coherent unit

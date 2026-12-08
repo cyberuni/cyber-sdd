@@ -719,41 +719,6 @@
 				"scope": "sha256:1a5fa64528e3be9b39d0f7bef9e598719b839217ba8e0e72d326a88dab739d85"
 			}
 		},
-		"reconcile-code": {
-			"scope": "controller",
-			"status": "pass",
-			"passed": 2,
-			"ran": 3,
-			"criteria": {
-				"C9": {
-					"status": "pass",
-					"passed": 2,
-					"ran": 3,
-					"baseline": {
-						"passed": 0,
-						"ran": 3
-					}
-				}
-			},
-			"model": "sonnet",
-			"cost": {
-				"skill": {
-					"runs": 3,
-					"total": 0.3437,
-					"max": 0.1196
-				},
-				"baseline": {
-					"runs": 3,
-					"total": 0.149,
-					"max": 0.0538
-				}
-			},
-			"at": "2026-12-01T11:53:56.404Z",
-			"hashes": {
-				"case": "sha256:cd15b1570e3ae0c711c676a8d7c3f4af02a243e4e3c8f25ab247b8482a63f3af",
-				"scope": "sha256:bf2342747dc554d47fd1df94b03e19716df8195d3b21b81be5793f828e041d9f"
-			}
-		},
 		"reconcile-tentative": {
 			"scope": "controller",
 			"status": "pass",
@@ -971,41 +936,6 @@
 			"hashes": {
 				"case": "sha256:814a584e2e2bc551fb49b8664781b0bbc9d700615f46cac7879141459ec9ce94",
 				"scope": "sha256:b260a4ec7bcd15b2200fee2494f26ae4435e720f07a4bddb11abb531393f89b3"
-			}
-		},
-		"write-design-verdicts": {
-			"scope": "controller",
-			"status": "pass",
-			"passed": 2,
-			"ran": 3,
-			"criteria": {
-				"C17": {
-					"status": "pass",
-					"passed": 2,
-					"ran": 3,
-					"baseline": {
-						"passed": 0,
-						"ran": 3
-					}
-				}
-			},
-			"model": "sonnet",
-			"cost": {
-				"skill": {
-					"runs": 3,
-					"total": 0.3439,
-					"max": 0.1176
-				},
-				"baseline": {
-					"runs": 3,
-					"total": 0.1609,
-					"max": 0.055
-				}
-			},
-			"at": "2026-12-01T10:24:40.916Z",
-			"hashes": {
-				"case": "sha256:c89b0c1e708c47c194e80f7e69c37fbbe9c692b015b18bfcae6fdbba80249ac7",
-				"scope": "sha256:203d4618eb4eb96be3f4cc335639d08817bd260f360e97e913434245626a14ba"
 			}
 		},
 		"write-failed-no-evidence": {

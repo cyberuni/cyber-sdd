@@ -13,7 +13,7 @@ The functional spec of the rule `develop` runs as `scripts/rules.mjs save-facts`
 E76, E77, E81, E85; the session spec's R41, R43, R47, R51). A save records each statement with its state and each change
 not committed, so a later session continues without asking again; a resume tells the Council where a branch is checked
 out, and lists the feature's known issues (R47). Reading git state and the spec's statements needs no judgment, so it
-is its own piece, with its code in `src/feature/save-facts.ts` and its criteria in its vitest tests. It reads git and
+is its own piece, with its code in `src/develop/save-facts.ts` and its criteria in its vitest tests. It reads git and
 files and edits nothing. The next step, each question answered or open, the tracker item, and every offer to the
 Council stay with the session.
 

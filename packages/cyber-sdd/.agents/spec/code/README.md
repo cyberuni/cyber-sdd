@@ -10,8 +10,10 @@ A feature's implementation does what its spec states. (assumed)
 
 Drafted ahead of the rest of this spec, from the Council in the session of 2026-11-29:
 
-- (directed) The Council starts a new feature from the implementation. The purpose and goals are induced from it and
-  go to the Council for approval before the spec gate; the Council's review of the result covers them too.
-- (directed) A failure is found after the workflow handed off, such as a failing CI check. It is triaged and fixed
-  through SDD, not outside it: the fix is induced into statements and sent up through the spec, so the change is
-  complete again.
+- (retired, R216, Q185 O229, moved to [develop](../develop/README.md) UC10; was: (directed) the Council starts a new
+  feature from the implementation. The purpose and goals are induced from it and go to the Council for approval before
+  the spec gate; the Council's review of the result covers them too): Its use case is not reused here.
+- (retired, R216, Q185 O229, moved to [develop](../develop/README.md) UC11; was: (directed) a failure is found after
+  the workflow handed off, such as a failing CI check. It is triaged and fixed through SDD, not outside it: the fix is
+  induced into statements and sent up through the spec, so the change is complete again): Its use case is not reused
+  here.

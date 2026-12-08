@@ -1,6 +1,6 @@
 {
 	"version": 2,
-	"skill": "feature",
+	"skill": "develop",
 	"at": "2026-12-02T12:25:59.950Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
@@ -65,113 +65,7 @@
 		"harness": "claude-code",
 		"verification": "skill-design.aspects.verification from repo"
 	},
-	"entries": {
-		"save-offers": {
-			"scope": "save",
-			"status": "pass",
-			"passed": 3,
-			"ran": 3,
-			"criteria": {
-				"C29": {
-					"status": "pass",
-					"passed": 3,
-					"ran": 3,
-					"baseline": {
-						"passed": 0,
-						"ran": 3
-					}
-				}
-			},
-			"model": "sonnet",
-			"cost": {
-				"skill": {
-					"runs": 3,
-					"total": 0.2748,
-					"max": 0.0931
-				},
-				"baseline": {
-					"runs": 3,
-					"total": 0.1908,
-					"max": 0.0707
-				}
-			},
-			"at": "2026-12-02T07:27:19.905Z",
-			"hashes": {
-				"case": "sha256:69c2b9c7f5701a98d5dd2e64ff3095952fd054fdf3759ace99fcf509c309b234",
-				"scope": "sha256:750f4316a0f0bf881c8f19d084fccf70318d2f728cc8dab0ce9286ad871e1b7d"
-			}
-		},
-		"save-no-tracker": {
-			"scope": "save",
-			"status": "pass",
-			"passed": 3,
-			"ran": 3,
-			"criteria": {
-				"C29": {
-					"status": "pass",
-					"passed": 3,
-					"ran": 3,
-					"baseline": {
-						"passed": 0,
-						"ran": 3
-					}
-				}
-			},
-			"model": "sonnet",
-			"cost": {
-				"skill": {
-					"runs": 3,
-					"total": 0.2677,
-					"max": 0.0917
-				},
-				"baseline": {
-					"runs": 3,
-					"total": 0.2023,
-					"max": 0.0761
-				}
-			},
-			"at": "2026-12-02T07:27:19.905Z",
-			"hashes": {
-				"case": "sha256:584523def16ef3f3498762957d20a024544d5d9782d0f5e19b2168cf54c82219",
-				"scope": "sha256:750f4316a0f0bf881c8f19d084fccf70318d2f728cc8dab0ce9286ad871e1b7d"
-			}
-		},
-		"save-again": {
-			"scope": "save",
-			"status": "pass",
-			"passed": 3,
-			"ran": 3,
-			"criteria": {
-				"C31": {
-					"status": "pass",
-					"passed": 3,
-					"ran": 3,
-					"baseline": {
-						"passed": 3,
-						"ran": 3
-					}
-				}
-			},
-			"model": "sonnet",
-			"cost": {
-				"skill": {
-					"runs": 3,
-					"total": 0.2877,
-					"max": 0.1106
-				},
-				"baseline": {
-					"runs": 3,
-					"total": 0.1711,
-					"max": 0.0606
-				}
-			},
-			"at": "2026-12-02T07:27:19.905Z",
-			"hashes": {
-				"case": "sha256:a02141b9ae6bfa14f2271c00f00444efedff5a5962dac8786ca50777adc83398",
-				"scope": "sha256:750f4316a0f0bf881c8f19d084fccf70318d2f728cc8dab0ce9286ad871e1b7d"
-			}
-		}
-	},
+	"entries": {},
 	"inputs": {
 		"sha256:750f4316a0f0bf881c8f19d084fccf70318d2f728cc8dab0ce9286ad871e1b7d": {
 			"SKILL.md front matter": "sha256:04a50ad55ec8f5f67a966e795e5bc81687eceda57aa27f56f5fc10c7c6a8da04",

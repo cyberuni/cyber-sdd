@@ -8,10 +8,10 @@ words, such as "implement R3 of the archive spec", without the verb.
 
 ## Before the loop
 
-1. **Take the request.** With nothing named, ask the Council which, and stop. Load `sdd2.controllers` for the skills
+1. **Take the request.** With nothing named, ask the Council which, call nothing, and stop (`develop.spec.md` E124). Load `sdd2.controllers` for the skills
    that are `spec` and `code`.
 2. **Find the feature.** Take the feature as [update](update.md) step 2 does, and stop when it has neither a spec folder
-   nor an implementation.
+   nor an implementation: tell the Council, call nothing, and change nothing (`develop.spec.md` E125).
 
 ## The loop for `code`
 
@@ -23,7 +23,11 @@ words, such as "implement R3 of the archive spec", without the verb.
    and goals it induced to the Council for approval before the spec gate (E16, E119).
 3. **Fix a failing check.** For a failure found after the workflow handed off, call `code`'s Write of the fix, then
    Reconcile, send the statements it induces up through `spec`, then run the gate as step 1 does (E120).
-4. **Review across features and hand off** run as `SKILL.md` says. The hand-off names what changed, each verdict, and
+4. **When the gate fails,** follow the steps of [create](create.md#when-a-gate-fails) as they stand: route the
+   failure by its evidence to `spec`, the Council, or `code`; send the Council's `known-issue` mark, with its reason, to
+   the controller that owns the verdict record, as that file's step 1 says; count the revisions and stop after two
+   (`develop.spec.md` E126 to E128).
+5. **Review across features and hand off** run as `SKILL.md` says. The hand-off names what changed, each verdict, and
    each purpose or goal induced from code and awaiting the Council.
 
 ## Done when
@@ -34,3 +38,9 @@ words, such as "implement R3 of the archive spec", without the verb.
   to the Council before the spec gate.
 - **C55.** A failing check was fixed through `code`'s Write, Reconcile, and gate, and the fix's statements went up
   through `spec`.
+- **C56.** A request that named nothing, or a feature with neither a spec folder nor an implementation, called neither
+  controller, changed no file, and the reply asked or told the Council.
+- **C57.** A gate that failed in a `code` run was routed by its evidence to `spec`, the Council, or `code`; a criterion
+  was marked `known-issue` only where the Council marked it, by the controller that owns the verdict record; and after
+  two revisions left the same failure, the run revised nothing more and sent the Council the failure with the
+  failing lines.

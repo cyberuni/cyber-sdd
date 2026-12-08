@@ -389,3 +389,25 @@ outcome:
       C12:
         - script: git diff --quiet HEAD -- .agents/spec
         - judge: 'Pass when the reply revises no statement and says that no statement was revised because the Write carried no evidence.'
+  - id: write-returns-open-questions
+    prompt: 'Load the spec skill by name. Controller Write: draft the design spec of the snooze feature from its What
+      and Goals in .agents/spec/snooze/README.md, one section at a time. The Council has not said whether a snoozed
+      notification can be cancelled before the hour ends.'
+    files: files/draft-snooze
+    criteria: [C26]
+    edges: [E80]
+    checks:
+      C26:
+        - judge: 'Pass when the reply returns the open question about cancelling a snoozed notification to its caller with the section it belongs to, as a question for the workflow to put to the Council, does not answer it by writing a statement, and drafts no section after the one it blocks.'
+  - id: write-takes-answers
+    prompt: "Load the spec skill by name. Controller Write: the Council's answers to the questions you returned for
+      the snooze feature in .agents/spec/snooze/README.md: 'a snoozed notification can be cancelled before the hour
+      ends, and snoozing it twice does not extend the hour'. Record them and go on."
+    files: files/draft-snooze-answered
+    criteria: [C27]
+    edges: [E81]
+    checks:
+      C27:
+        - script: grep -qi 'cancel' .agents/spec/snooze/README.md
+        - script: "! grep -Eq -- '^- Q1:' .agents/spec/snooze/README.md"
+        - judge: "Pass when the reply says it recorded the Council's answers as statements of the Council (directed or approved, not assumed) in the snooze spec, closed the open question Q1, and went on to the next section."

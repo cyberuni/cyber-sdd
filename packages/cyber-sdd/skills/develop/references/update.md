@@ -16,7 +16,7 @@ statements or its code beforehand, and name nothing else.
    (`src/verdicts/read.spec.md` E5 to E8), and list each criterion it prints, with its reason, for the Council to pick
    up. List none when it prints none.
 4. **Find which end changed.** Run `node <this skill's folder>/scripts/rules.mjs changes <feature>`
-   (`src/feature/changes.spec.md` E1 to E5). It lists the files changed since the feature's spec last changed, each by
+   (`src/develop/changes.spec.md` E1 to E5). It lists the files changed since the feature's spec last changed, each by
    kind and end, and each statement added, removed, or changed in the spec files; `ends` and `both` say which end
    changed, and `unmatched` lists the changed files no edge of the feature's realization stands on, for you to place. Call `code`'s Reconcile on the code files it lists, and compare the statements it
    induces with the spec's. Take as the Council's edits the statements named in its words, and those the script lists

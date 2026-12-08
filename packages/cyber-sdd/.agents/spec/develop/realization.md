@@ -58,7 +58,7 @@ split (parent R209). An edge's tests are the eval cases of the called piece, car
 ## develop#R14
 
 - R14-E1 (induced, from mapping.md R14) Council -> develop: [develop UC2](../../../skills/develop/develop.spec.md#uc2--update-a-feature-a1). Tests: develop cases `update-edit-report`.
-- R14-E2 (induced, from src/feature/changes.ts changes) develop -> script `src/feature`: [changes UC1](../../../src/feature/changes.spec.md#uc1--list-what-changed-in-a-feature-a1). Tests: vitest tests `src/feature/changes.test.ts#E1`, `src/feature/changes.test.ts#E2`, `src/feature/changes.test.ts#E3`, `src/feature/changes.test.ts#E4`, `src/feature/changes.test.ts#E5`, `src/feature/changes.test.ts#E6`.
+- R14-E2 (induced, from src/develop/changes.ts changes) develop -> script `src/develop`: [changes UC1](../../../src/develop/changes.spec.md#uc1--list-what-changed-in-a-feature-a1). Tests: vitest tests `src/develop/changes.test.ts#E1`, `src/develop/changes.test.ts#E2`, `src/develop/changes.test.ts#E3`, `src/develop/changes.test.ts#E4`, `src/develop/changes.test.ts#E5`, `src/develop/changes.test.ts#E6`.
 
 ## develop#R15
 
@@ -98,7 +98,7 @@ split (parent R209). An edge's tests are the eval cases of the called piece, car
 
 - R22-E1 (induced, from mapping.md R22) Council -> develop: [develop UC2](../../../skills/develop/develop.spec.md#uc2--update-a-feature-a1). Tests: develop cases `impl-new-behavior`, `impl-conflict-ask`.
 - R22-E2 (induced, from mapping.md R22) develop -> code: [code UC4](../../../skills/code/code.spec.md#uc4--reconcile-changed-code-into-statements-a1). Tests: code cases `reconcile-from-code`.
-- R22-E3 (induced, from src/feature/changes.ts changes) develop -> script `src/feature`: [changes UC1](../../../src/feature/changes.spec.md#uc1--list-what-changed-in-a-feature-a1). Tests: vitest tests `src/feature/changes.test.ts#E1`, `src/feature/changes.test.ts#E2`, `src/feature/changes.test.ts#E3`, `src/feature/changes.test.ts#E4`, `src/feature/changes.test.ts#E5`, `src/feature/changes.test.ts#E6`.
+- R22-E3 (induced, from src/develop/changes.ts changes) develop -> script `src/develop`: [changes UC1](../../../src/develop/changes.spec.md#uc1--list-what-changed-in-a-feature-a1). Tests: vitest tests `src/develop/changes.test.ts#E1`, `src/develop/changes.test.ts#E2`, `src/develop/changes.test.ts#E3`, `src/develop/changes.test.ts#E4`, `src/develop/changes.test.ts#E5`, `src/develop/changes.test.ts#E6`.
 
 ## develop#R23
 
@@ -127,7 +127,7 @@ split (parent R209). An edge's tests are the eval cases of the called piece, car
 ## develop#R28
 
 - R28-E1 (induced, from mapping.md R28) Council -> develop: [develop UC2](../../../skills/develop/develop.spec.md#uc2--update-a-feature-a1). Tests: develop cases `update-both-ends`.
-- R28-E2 (induced, from src/feature/changes.ts changes) develop -> script `src/feature`: [changes UC1](../../../src/feature/changes.spec.md#uc1--list-what-changed-in-a-feature-a1). Tests: vitest tests `src/feature/changes.test.ts#E1`, `src/feature/changes.test.ts#E2`, `src/feature/changes.test.ts#E3`, `src/feature/changes.test.ts#E4`, `src/feature/changes.test.ts#E5`, `src/feature/changes.test.ts#E6`.
+- R28-E2 (induced, from src/develop/changes.ts changes) develop -> script `src/develop`: [changes UC1](../../../src/develop/changes.spec.md#uc1--list-what-changed-in-a-feature-a1). Tests: vitest tests `src/develop/changes.test.ts#E1`, `src/develop/changes.test.ts#E2`, `src/develop/changes.test.ts#E3`, `src/develop/changes.test.ts#E4`, `src/develop/changes.test.ts#E5`, `src/develop/changes.test.ts#E6`.
 
 ## develop#R29
 
@@ -204,7 +204,7 @@ split (parent R209). An edge's tests are the eval cases of the called piece, car
 
 - R54-E1 (induced, from mapping.md R54) Council -> develop: [develop UC1](../../../skills/develop/develop.spec.md#uc1--create-a-feature-a1). Tests: develop cases `create-gate-stuck`, `gate-unattainable`, `gate-wrong-statement`.
 - R54-E2 (induced, from mapping.md R54) develop -> spec: [spec UC6](../../../skills/spec/spec.spec.md#uc6--revise-a-statement-after-a-failed-verdict-a1). Tests: spec cases `write-failed-evidence`.
-- R54-E3 (induced, from src/feature/revisions.ts revisions) develop -> script `src/feature`: [revisions UC1](../../../src/feature/revisions.spec.md#uc1--count-the-revisions-of-a-failure-a1). Tests: vitest tests `src/feature/revisions.test.ts#E1`, `src/feature/revisions.test.ts#E2`, `src/feature/revisions.test.ts#E3`, `src/feature/revisions.test.ts#E4`.
+- R54-E3 (induced, from src/develop/revisions.ts revisions) develop -> script `src/develop`: [revisions UC1](../../../src/develop/revisions.spec.md#uc1--count-the-revisions-of-a-failure-a1). Tests: vitest tests `src/develop/revisions.test.ts#E1`, `src/develop/revisions.test.ts#E2`, `src/develop/revisions.test.ts#E3`, `src/develop/revisions.test.ts#E4`.
 
 ## develop#R59
 
@@ -247,7 +247,7 @@ split (parent R209). An edge's tests are the eval cases of the called piece, car
 ## develop#R78
 
 - R78-E1 (induced, from mapping.md R78) Council -> develop: [develop UC1](../../../skills/develop/develop.spec.md#uc1--create-a-feature-a1). Tests: develop cases `create-gate-stuck`, `gate-unattainable`.
-- R78-E2 (induced, from src/feature/revisions.ts revisions) develop -> script `src/feature`: [revisions UC1](../../../src/feature/revisions.spec.md#uc1--count-the-revisions-of-a-failure-a1). Tests: vitest tests `src/feature/revisions.test.ts#E1`, `src/feature/revisions.test.ts#E2`, `src/feature/revisions.test.ts#E3`, `src/feature/revisions.test.ts#E4`.
+- R78-E2 (induced, from src/develop/revisions.ts revisions) develop -> script `src/develop`: [revisions UC1](../../../src/develop/revisions.spec.md#uc1--count-the-revisions-of-a-failure-a1). Tests: vitest tests `src/develop/revisions.test.ts#E1`, `src/develop/revisions.test.ts#E2`, `src/develop/revisions.test.ts#E3`, `src/develop/revisions.test.ts#E4`.
 
 ## develop#R100
 

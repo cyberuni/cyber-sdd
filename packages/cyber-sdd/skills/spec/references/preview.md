@@ -36,7 +36,7 @@ Generate one self-contained HTML page from the spec folder and its children. It 
 A spec is read as a web of IDs spread over files: a goal, its use case, the criteria that cite it, the edges they
 bind. A page links each ID both ways and draws the graph, where Markdown files leave both to the reader. A static page
 with anchors and a filter by actor or use case is enough: an interactive app adds build cost and state, but no
-understanding. When the user asks for Markdown, or no browser is at hand, write one Markdown file with the same parts
+understanding. When the request asks for Markdown, or no browser is at hand, write one Markdown file with the same parts
 and links instead.
 
 The view is derived. Keep it in the scratch folder, never beside the spec, and regenerate it after each fix. Publish
@@ -69,11 +69,12 @@ Each finding names the spec item's ID, what the builder did, and the outcome it 
 
 Turn each finding except an encoding into a fix that the spec and its sources settle, or an Open question with the
 options and a recommendation. Make both through Write, then [Review](../SKILL.md#review) the changed parts, so the
-spec's own rules apply. With the user, settle them one at a time, as Write does. In a headless run, put every one under
+spec's own rules apply. Return each one to the caller with its options and recommendation, one at a time, as Write does: the workflow asks
+the Council and sends the answers back in its next call. When the call says to draft without waiting for answers, put every one under
 Open questions. Then regenerate the view.
 
 ## Report
 
 In one message: the view's link or path; the build's path and what it stubbed; each finding with its kind, the ID it
 concerns, and how it was resolved; the Validate result; and the use cases not walked. The build is evidence for the
-spec, not a delivery: it stays in the scratch workspace unless the user decides to keep it.
+spec, not a delivery: it stays in the scratch workspace unless the Council decides to keep it.

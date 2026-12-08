@@ -730,7 +730,7 @@ function conservativeOf(input) {
 	return conservative(readFileSync(spec(input.before), "utf8"), readFileSync(after, "utf8"));
 }
 //#endregion
-//#region src/feature/changes.ts
+//#region src/develop/changes.ts
 const STATUS = {
 	A: "added",
 	D: "deleted"
@@ -876,7 +876,7 @@ function changes(root, feature, since) {
 	};
 }
 //#endregion
-//#region src/feature/revisions.ts
+//#region src/develop/revisions.ts
 /** E3: the limit (develop.spec.md E29, E30). */
 const REVISION_LIMIT = 2;
 const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -1436,7 +1436,7 @@ function knownIssues(root, paths) {
 	})));
 }
 //#endregion
-//#region src/feature/save-facts.ts
+//#region src/develop/save-facts.ts
 function mustGit(root, ...args) {
 	const out = git(root, ...args);
 	if (out === void 0) throw new Error(`git ${args[0]} failed here: not a repository, or no commit yet`);

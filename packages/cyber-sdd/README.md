@@ -13,10 +13,11 @@ It has two sides, following the `cyber-asana` shape:
 
 ## Status
 
-Scaffold. The CLI exposes `--version` and `--help`; the plugin registers the
-`sdd2` gateway skill. It also ships the `spec`
-skill, which writes and reviews the design spec. Everything else is still to be
-built.
+Scaffold. The CLI exposes `--version` and `--help`. The plugin's entry point is the
+`develop` skill, the workflow the Council runs (`/develop create`, `/develop spec`,
+`/develop code`, and the other verbs). Its controllers, `spec` for the spec set and
+`code` for the implementation set, are called by name and are not user-invocable.
+Everything else is still to be built.
 
 ## Next: the functional spec
 

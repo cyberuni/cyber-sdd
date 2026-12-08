@@ -464,7 +464,7 @@ It takes each edge and test verdict exactly as the functional verdicts above dec
 
 A2, UC6, E51, E52, E53, and E64, and the run-on-its-own graph section, are retired by the Council's decision that only
 the workflow takes input from the Council (directed, the Council 2026-12-08, R216, Q177 O211). Their IDs are not
-reused. E51's sentence on a design criterion the Council names (P41 O201) goes with E51; `develop.spec.md` E118 to E120 route them now.
+reused. E51's sentence on a design criterion the Council names (P41 O201) goes with E51; `develop.spec.md` E118 to E120 route them now. E64, the mark the Council made when it ran the controller on its own, is not carried by E118 to E120: the Council's mark is taken by the workflow and carried to this controller by parent R183 and E63 (`develop.spec.md` E96, E127).
 
 R82, R90, R91, R92, R98, R99, R103, R108, R110, R111, R128, R149, R150, R163, R164, R165, and R166 are retired as
 prose: each now lives in the edges whose legend cites it. Their IDs are not reused. These parts of them moved to no

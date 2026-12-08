@@ -12,7 +12,7 @@ The functional spec of the rule `develop` runs as `scripts/rules.mjs changes` (p
 to E49; the develop design spec's R14, R22, R28). `update` finds which end changed by the statements the Council
 edited in the feature's spec, and the code changed since the spec last changed (develop.spec.md E46 to E49). Listing
 what differs and which end each difference sits at needs no judgment, so it is its own piece, with its code in
-`src/feature/changes.ts` and its criteria in its vitest tests. It reads git and files and edits nothing. What the
+`src/develop/changes.ts` and its criteria in its vitest tests. It reads git and files and edits nothing. What the
 changed code induces (`code`'s Reconcile), whether a changed statement conflicts with another, and what to do
 with a change stay with the controllers and the Council.
 

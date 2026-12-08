@@ -1,6 +1,6 @@
 ---
 description: How the develop workflow's explore step writes a spec and its implementation; the default is build-along, in two cases only.
-tags: [sdd2, feature, explore]
+tags: [sdd2, develop, explore]
 ---
 
 # Explore method: build-along

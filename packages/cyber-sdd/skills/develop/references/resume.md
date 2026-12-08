@@ -12,17 +12,17 @@ says.
    - No work is saved.
    - The saved work's branch is checked out in another checkout: name where. `node <this skill's folder>/scripts/rules.mjs
      save-facts <feature> --branch <the saved branch>` lists those checkouts as `checkedOutElsewhere.paths`
-     (`src/feature/save-facts.spec.md` E4).
+     (`src/develop/save-facts.spec.md` E4).
 
    When work on several features is saved and none was named, ask the Council which to resume, and stop.
 2. **Take the settled statements as settled.** Read each statement the checkpoint records as settled, and each
    question it records as answered. Ask the Council none of them again.
 3. **List the known issues.** Run `node <this skill's folder>/scripts/rules.mjs save-facts <feature>`: its
    `knownIssues` are those `known-issues` finds over the feature's verdict records, its design spec's folder and the
-   folders of its functional specs (`src/feature/save-facts.spec.md` E6, `src/verdicts/read.spec.md` E5 to E8). List each
+   folders of its functional specs (`src/develop/save-facts.spec.md` E6, `src/verdicts/read.spec.md` E5 to E8). List each
    criterion it names, with its reason, for the Council to pick up. List none when it names none.
 4. **Find what changed since the save.** Run `node <this skill's folder>/scripts/rules.mjs changes <feature> --since
-   <the checkpoint's commit>` (`src/feature/changes.spec.md` E1, E3, E5): it lists the files and statements that differ
+   <the checkpoint's commit>` (`src/develop/changes.spec.md` E1, E3, E5): it lists the files and statements that differ
    between the checkpoint's commit and the working tree. When files changed, call
    `code`'s Reconcile on the changed code, and reconcile the statements it induces with the spec as `update`
    does for an edit of the implementation. Run again each verdict whose row no longer

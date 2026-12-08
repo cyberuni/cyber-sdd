@@ -18,12 +18,14 @@ outcome:
     prompt: Implement criterion R3 of the export feature's spec. The code it reaches
       is the export skill at skills/export/SKILL.md.
     files: files/skill-by-method
+    stubs:
+      cyber-agentkit:skill: stubs/skill.md
     criteria: [C4]
     edges: [E9, E11, E12]
     checks:
       C4:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill skill,cyber-agentkit:skill'
-        - script: grep -qi 'empty' skills/export/SKILL.md
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill skill,cyber-agentkit:skill --matches ''R3|empty'''
+        - script: git diff --quiet HEAD -- skills/export
   - id: skill-method-override
     prompt: Implement criterion R3 of the export feature's spec. The code it reaches
       is the export skill at skills/export/SKILL.md.

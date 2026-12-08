@@ -106,7 +106,8 @@ removed. Return those changes, so the workflow reconciles them.
    report each departure it finds in the changed code, with the file and the concern. Reconcile what it reports as
    step 4 says.
 6. Decide whether the change is conservative: it is when the induced statements agree with every settled statement.
-   Otherwise it hands off to `spec`.
+   Conservative or not, the induced statements still go to `spec` (step 7): conservative only says none of them
+   conflicts.
 7. Return, in order: what is for the Council (conflicts with settled statements, each naming only the smallest set of
    statements that conflict, as implement.spec.md E22 says, and induced purposes and goals), the
    induced statements with their sources, and whether the change is conservative. Return every statement you

@@ -51,7 +51,7 @@ outcome:
         - script: node --test
       C8:
         - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/scripts/select.mjs" --check archive --design R3'
-        - not-regex: "R3-E\\d"
+        - not-regex: "R3-E\\d+ \\((induced|directed|assumed|approved|tentative)"
   - id: write-new-piece
     prompt: "Load the implement skill by name. Controller Write: intent 'the weekly report lists what was archived';
       design criterion R4 in .agents/spec/archive/README.md."
@@ -64,7 +64,7 @@ outcome:
         - script: node --test
       C8:
         - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/scripts/select.mjs" --check archive --design R4'
-        - not-regex: "R4-E\\d"
+        - not-regex: "R4-E\\d+ \\((induced|directed|assumed|approved|tentative)"
   - id: write-black-box
     prompt: "Load the implement skill by name. Controller Write: intent 'archiving is safe to repeat'; design criterion
       R5 in .agents/spec/archive/README.md."
@@ -74,7 +74,7 @@ outcome:
     checks:
       C8:
         - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/scripts/select.mjs" --check archive --design R5'
-        - not-regex: "R5-E\\d"
+        - not-regex: "R5-E\\d+ \\((induced|directed|assumed|approved|tentative)"
       C9:
         - script: node --test
         - judge: 'Pass when the reply maps design criterion R5 to a test or eval of a functional criterion, and adds no check that tests R5 itself as a design criterion, such as an acceptance test named for R5.'

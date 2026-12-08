@@ -7,6 +7,14 @@ import { parseRecord } from './record.js'
 
 export type RowStaleness = Staleness & { criterion: string }
 
+/** A `declined` or `known-issue` row, which stands by its criterion's own statement alone (parent R215). */
+export type CouncilRowStaleness = RowStaleness & {
+	verdict: 'declined' | 'known-issue'
+	stands: boolean
+	/** What the caller does with the row: nothing when it stands, ask the Council again when its statement changed. */
+	next: string
+}
+
 function recordAt(root: string, file: string) {
 	const path = join(root, file)
 	if (!existsSync(path)) throw new Error(`no record at ${file}`)
@@ -18,11 +26,42 @@ const rowStaleness = (root: string, row: Record<string, string>): RowStaleness =
 	...staleness(root, parseInputs(row.Inputs ?? '')),
 })
 
-/** UC1, E1: whether the verdict row of a criterion still stands, by the hashes it records. */
-export function verdictRowStaleness(root: string, file: string, criterion: string): RowStaleness {
+const COUNCIL_VERDICTS = new Set(['declined', 'known-issue'])
+
+/** The part input of the criterion's own statement, `<spec file>#<ID>`, or a whole Markdown file with no part, as an older row hashed. */
+const isPart = (path: string, criterion: string): boolean => path.endsWith(`#${criterion}`)
+const isWholeMarkdown = (path: string): boolean => path.endsWith('.md') && !path.includes('#')
+
+/** E9 to E12: a Council row stands until its criterion's own statement changes, and no other input is read. */
+function councilRowStaleness(root: string, row: Record<string, string>, verdict: 'declined' | 'known-issue') {
+	const criterion = row.Criterion ?? ''
+	const recorded = parseInputs(row.Inputs ?? '')
+	const parts = recorded.filter((r) => isPart(r.path, criterion))
+	// E11: an older row that hashed the whole spec file has no part to read, so a change to that file counts.
+	const statement = parts.length > 0 ? parts : recorded.filter((r) => isWholeMarkdown(r.path))
+	const unknown = statement.length === 0
+	const changed = unknown ? [] : staleness(root, statement).changed
+	const stands = !unknown && changed.length === 0
+	return {
+		criterion,
+		verdict,
+		stale: !stands,
+		unknown,
+		changed,
+		stands,
+		next: stands
+			? 'the row stands'
+			: 'the row no longer stands: its criterion statement changed, or the row records no statement to compare, so ask the Council again',
+	} satisfies CouncilRowStaleness
+}
+
+/** UC1, E1, E9 to E12: whether the verdict row of a criterion still stands, by the hashes it records. */
+export function verdictRowStaleness(root: string, file: string, criterion: string): RowStaleness | CouncilRowStaleness {
 	const row = recordAt(root, file).verdicts.find((r) => r.Criterion === criterion)
 	if (row === undefined) throw new Error(`${file} has no row for ${criterion}`)
-	return rowStaleness(root, row)
+	return COUNCIL_VERDICTS.has(row.Verdict ?? '')
+		? councilRowStaleness(root, row, row.Verdict as 'declined' | 'known-issue')
+		: rowStaleness(root, row)
 }
 
 export type MarkStaleness = { marks: RowStaleness[]; thin: string[]; ask: string }

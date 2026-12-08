@@ -5,7 +5,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSy
 import { basename, dirname, join, resolve } from "node:path";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-//#region src/verdicts/hash.ts
+// src/verdicts/hash.ts
 const sha = (data) => createHash("sha256").update(data).digest("hex").slice(0, 12);
 const SKIPPED = /* @__PURE__ */ new Set([".git", "node_modules"]);
 function filesUnder(dir, prefix = "") {
@@ -64,8 +64,7 @@ function hashInputs(root, inputs) {
 function formatInputs(hashes) {
 	return hashes.map((h) => `${h.path}@${h.hash}`).join("; ");
 }
-//#endregion
-//#region src/verdicts/verdicts.ts
+// src/verdicts/verdicts.ts
 const VERDICTS = [
 	"strained",
 	"flaky",
@@ -79,8 +78,7 @@ function isVerdict(value) {
 	return VERDICTS.includes(value);
 }
 Object.fromEntries(VERDICTS.map((v, i) => [v, i]));
-//#endregion
-//#region src/verdicts/record.ts
+// src/verdicts/record.ts
 /** The columns of each kind of row, in order (E1, E3, E4). `Inputs` is always last (E5). */
 const columns = {
 	functional: [
@@ -294,8 +292,7 @@ function writeRow(options) {
 		row
 	});
 }
-//#endregion
-//#region src/skill-scripts/feature-evals/setup.ts
+// src/skill-scripts/feature-evals/setup.ts
 /** Runs git in the run folder as the setup's own committer, and returns its trimmed output. */
 function git(...args) {
 	return execFileSync("git", [
@@ -306,8 +303,7 @@ function git(...args) {
 		...args
 	], { encoding: "utf8" }).trim();
 }
-//#endregion
-//#region src/skill-scripts/implement-evals/record.ts
+// src/skill-scripts/implement-evals/record.ts
 const recordDate = "2026-11-30";
 /** The short hash of HEAD. */
 function head() {
@@ -328,7 +324,7 @@ function writeRecord(path, rows) {
 		case: row.case,
 		verdict: row.verdict,
 		reason: row.reason,
-		inputs: row.inputs ?? [spec],
+		inputs: row.inputs ?? [`${spec}#${row.criterion}`],
 		commit: row.commit,
 		date: recordDate
 	});
@@ -344,8 +340,7 @@ function replaceIn(path, from, to) {
 	if (!text.includes(from)) throw new Error(`${path} does not hold: ${from}`);
 	writeFileSync(path, text.replace(from, to));
 }
-//#endregion
-//#region src/skill-scripts/implement-evals/export-evals.ts
+// src/skill-scripts/implement-evals/export-evals.ts
 const e1 = `  - id: export-rows
     prompt: Export a report with the rows "ann,3" and "bo,5" as CSV.
     edges: [E1]
@@ -395,8 +390,7 @@ function writeExportEvals(which) {
 		scripts: { verify: "node scripts/evals.mjs" }
 	}, null, "	")}\n`);
 }
-//#endregion
-//#region src/skill-scripts/implement-evals/gate-base-row-stale.ts
+// src/skill-scripts/implement-evals/gate-base-row-stale.ts
 writeExportEvals("e2");
 commitAll("export: add the evals");
 writeRecord("skills/export/export.verdicts.md", [{
@@ -411,5 +405,4 @@ replaceIn("skills/export/SKILL.md", "2. Write a header line, then one line per r
 commitAll("export: name the file");
 write("docs/changes.md", "# Changes\n\n- Reworded the contributing notes.\n");
 commitAll("docs: note a change");
-//#endregion
 export {};

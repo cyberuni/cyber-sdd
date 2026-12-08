@@ -267,6 +267,7 @@ flowchart TD
   V -->|E62: its standing row reads known-issue, and its check passes| holds
   V -->|E63: the workflow sends the Council's known-issue mark, with the criterion and the reason| ki
   V -->|E64: the Council runs /implement on its own and marks it known-issue, with its reason| ki
+  V -->|E115: its standing row reads declined or known-issue, and the criterion's own statement changed| ask[The row no longer stands, and the Council is asked again]
   V -->|E28: it has no test or eval| unev[unevaluated]
   V -->|E29: its test or eval passes| holds{Does the holds rest on unsettled statements?}
   holds -->|E30: yes| named[holds, naming those statements]
@@ -294,7 +295,7 @@ flowchart TD
   ki --> rec
 ```
 
-E54, E57, E58, and E62 are decided before the other edges from `V`.
+E54, E57, E58, E62, and E115 are decided before the other edges from `V`.
 
 - E28 (induced; from R98, R92, revised by an agent, cold review 2026-11-30, F20): a criterion with no test or eval
   is unevaluated.
@@ -334,10 +335,11 @@ E54, E57, E58, and E62 are decided before the other edges from `V`.
   leaves `flaky` and is decided as a passing check.
 - E56 (directed; the Council 2026-12-01, Q92; from parent R172): when any of those runs fails, it stays `flaky`.
 - E57 (directed; the Council 2026-12-01, Q95; from parent R177, R173): a criterion the Council declined stays
-  `declined` when its check runs again; the run's verdict is recorded beside it, and only the Council lifts the
-  decline.
+  `declined` when its check runs again, and when its code or its check changes; the run's verdict is recorded beside
+  it, and only the Council lifts the decline, until the criterion's own statement changes (E115).
 - E58 (directed; the Council 2026-12-01, Q98, Q107; from parent R173): a failing criterion the Council marked
-  `known-issue`, with its reason, stays `known-issue`; the runner never gives that verdict itself.
+  `known-issue`, with its reason, stays `known-issue`, and stays through a change to its code or its check, until the
+  criterion's own statement changes (E115); the runner never gives that verdict itself.
 - E62 (directed; the Council 2026-12-01, Q110; from parent R182): a criterion whose standing row reads `known-issue`
   and whose check now passes becomes `holds`, and its row notes the known issue it cleared.
 - E63 (directed; the Council 2026-12-01, Q111; from parent R183, R173): a call from the workflow carries the criterion,
@@ -345,6 +347,10 @@ E54, E57, E58, and E62 are decided before the other edges from `V`.
   criterion's row in `<name>.verdicts.md`. `implement` never marks a criterion `known-issue` itself (E58).
 - E64 (directed; the Council 2026-12-01, Q111; from parent R183, R173): run on its own by the Council, `implement`
   takes the mark and the reason from the Council and writes them to the same row.
+- E115 (directed, the Council 2026-12-08, Q168 O190; from parent R215): a `declined` or `known-issue` row stands until
+  its criterion's own statement changes; a change to its code, its check, or its other inputs does not stale it. When
+  the statement changed, the row no longer stands: the decline or the mark is no longer in force, `implement` returns
+  the criterion to the caller as needing the Council's decision again, and does not carry the old verdict forward.
 - E61 (induced; split by an agent 2026-12-01 out of E42 and E43, approved in F16; from R103): a failure with no base verdict goes to whether the change
   touched one of the criterion's inputs.
 
@@ -355,7 +361,10 @@ statements a `holds` rests on, and the hashes of its inputs (parent R196). The i
 mapped code, and its check; `rules.mjs hash` computes the `Inputs` cell, the last column, and `rules.mjs stale
 --recorded` compares it with the files now (the piece spec is `src/verdicts/hash.spec.md`). `rules.mjs record functional` writes the row, with its columns, the commit, the date, and the hashes (the piece spec is `src/verdicts/record.spec.md`). A row stands only while
 every input still hashes as recorded, whatever commits came since; otherwise the row reads as unevaluated, and so does
-a row that records no hashes, as a row written by commit only did. E39 to E41 read it at the base.
+a row that records no hashes, as a row written by commit only did. A `declined` or `known-issue` row is the exception
+(directed, the Council 2026-12-08, Q168 O190, from parent R215): it stands until its criterion's own statement changes,
+whatever happens to its code, its check, or its other inputs, so the row records the criterion's statement as an input
+of its own, `<spec file>#<ID>`, and `stale` reads that input alone (E115). E39 to E41 read it at the base.
 
 ```mermaid
 flowchart TD

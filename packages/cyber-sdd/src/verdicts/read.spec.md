@@ -13,8 +13,8 @@ The functional spec of two reads of a verdict record, `scripts/rules.mjs stale -
 R173, R176, R184, R196, R212). `hash.spec.md` decides whether the `Inputs` cell a caller hands over still stands; the
 caller still had to find the row and its cell. These reads take the record, so the agent hands over a path and reads an
 answer. They need no judgment, so they are their own piece, with their code in `src/verdicts/read.ts` and their
-criteria in its vitest tests (parent R194). What a stale row means for a `declined` or `known-issue` verdict is not
-decided here: the sources disagree, and the rule reports staleness and nothing more.
+criteria in its vitest tests (parent R194). A row the Council gave, `declined` or `known-issue`, is read differently
+(parent R215): it stands until its criterion's own statement changes, so the rule reads that one input and no other.
 
 - A1 `feature`, which sends the Oracle's thin marks that still stand with the Ask for verdicts, and lists a feature's
   known issues when work on it resumes.
@@ -31,7 +31,8 @@ decided here: the sources disagree, and the rule reports staleness and nothing m
   (primary).
 - **Inputs:** the record's path and, for a verdict row, its criterion; the files the row hashes are read as they are now.
 - **Success:** for the marks, each mark row's staleness and the criteria whose mark stands, with the words
-  `thin: R1, R2` for the Ask; for a verdict row, its staleness.
+  `thin: R1, R2` for the Ask; for a verdict row, its staleness; for a `declined` or `known-issue` row, whether it
+  stands, or that its statement changed so the caller asks the Council again.
 - **serves:** feature#R102
 - **Extensions:**
   - UC1.1 The record has no row for the criterion, or no such file: nothing is decided, and the error names it (E4).
@@ -53,7 +54,11 @@ decided here: the sources disagree, and the rule reports staleness and nothing m
 ```mermaid
 flowchart TD
   S([A record's rows])
-  S -->|E1: a verdict row| vs[Stale or standing, by hash.spec.md]
+  S -->|E1: a verdict row not given by the Council| vs[Stale or standing, by hash.spec.md]
+  S -->|E9: a declined or known-issue row| cr{Its criterion's own statement, the one input read}
+  cr -->|E10: unchanged| cs[The row stands, whatever else changed]
+  cr -->|E11: changed| cn[The row no longer stands, and the caller asks the Council again]
+  cr -->|E12: no statement to compare| cu[The row does not stand, assumed]
   S -->|E2: each coverage mark row| ms[Stale or standing, by hash.spec.md]
   ms -->|E3: the criteria whose mark stands| ask[Listed as thin: R1, R2 for the Ask]
   S -->|E4: no such row or file| er[An error naming it]
@@ -64,7 +69,7 @@ flowchart TD
   K -->|E8: a stale row| st[Listed all the same]
 ```
 
-- E1 (induced, from implement.spec.md record paragraph, parent R82, R196) a verdict row stands only while every input it
+- E1 (induced, from implement.spec.md record paragraph, parent R82, R196) a verdict row, except E9's, stands only while every input it
   records still hashes as recorded; the rule reads the row's `Inputs` cell from the record and decides as `stale
   --recorded` does, so no agent copies the cell.
 - E2 (induced, from feature.spec.md E114, parent R212) a coverage mark row is decided the same way, since it records the
@@ -79,4 +84,16 @@ flowchart TD
 - E7 (assumed) a folder named is searched, however deep, for `verdicts.md` and `<name>.verdicts.md`, leaving out `.git`
   and `node_modules`, and each file is listed once however many paths reach it.
 - E8 (assumed) a known issue is listed whether or not its row is stale: feature.spec.md E98 lists every known issue, and
-  the sources disagree on what a stale one means (see the intro), so staleness plays no part in the list.
+  one whose statement changed is on its way back to the Council (E11), so staleness plays no part in the list.
+- E9 (directed, the Council 2026-12-08, Q168 O190; from parent R215, implement.spec.md E57, E58, E115) a row whose verdict
+  is `declined` or `known-issue` is decided by its criterion's own statement alone: the `Inputs` entry
+  `<spec file>#<ID>` for that criterion. No other input is read, so a change to its code, its check, or any other input
+  does not stale it.
+- E10 (directed, the Council 2026-12-08, Q168 O190; from parent R215) while that statement hashes as recorded, the row
+  stands: `stale` is false, and the output says the row stands.
+- E11 (directed, the Council 2026-12-08, Q168 O190; from parent R215) when that statement hashes differently, the row
+  no longer stands: `stale` is true, `changed` names the statement entry, and the output says its statement changed, so
+  the caller asks the Council again.
+- E12 (assumed) a row with no part entry for its criterion is decided conservatively: a change to a whole Markdown
+  file it hashed, taken to be its spec file, counts as a statement change (E11); a row that hashes neither a part nor a
+  Markdown file, or records no hashes, does not stand, and `unknown` is true.

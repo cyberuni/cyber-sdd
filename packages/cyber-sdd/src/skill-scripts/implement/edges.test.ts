@@ -1,11 +1,12 @@
 // Edges of implement.spec.md that a subcommand of scripts/rules.mjs decides exactly (parent R214, uncovered-edges E15).
 // Each test runs the subcommands over the data of the eval case it replaced.
-import { readFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { readRealizations } from '../../realization/read.js'
 import { parseRefs, selectDesign } from '../../realization/select.js'
 import { checkVerdict } from '../../verdicts/check.js'
+import { verdictRowStaleness } from '../../verdicts/read.js'
 import { parseRecord } from '../../verdicts/record.js'
 import { decideGate, gate, nextVerdict, rollUp, VERDICTS, type Verdict } from '../../verdicts/verdicts.js'
 import { runSetup } from '../run-setup.js'
@@ -113,4 +114,30 @@ describe('implement a known-issue criterion at the gate', () => {
 		})
 		expect(gate(['holds', 'known-failing', 'known-issue'])).toEqual({ passes: true, blocking: [] })
 	})
+})
+
+describe('implement a declined or known-issue row after a change', () => {
+	const cases = [
+		['gate-declined', 'declined'],
+		['gate-known-issue-clears', 'known-issue'],
+	] as const
+	for (const [name, verdict] of cases) {
+		it(`implement E115: a ${verdict} row stands through a change to its code, and ends when its statement is reworded`, () => {
+			const dir = runSetup('skills/implement/evals/files/gate', `skills/implement/evals/setup/${name}.mjs`)
+			const row = () => verdictRowStaleness(dir, 'src/archive.verdicts.md', 'E1')
+			expect(row()).toMatchObject({ verdict, stale: false, stands: true })
+			writeFileSync(join(dir, 'src/archive.js'), `${readFileSync(join(dir, 'src/archive.js'), 'utf8')}// changed\n`)
+			writeFileSync(
+				join(dir, 'test/archive.test.js'),
+				`${readFileSync(join(dir, 'test/archive.test.js'), 'utf8')}// changed\n`,
+			)
+			expect(row()).toMatchObject({ stale: false, stands: true })
+			const spec = join(dir, 'src/archive.spec.md')
+			writeFileSync(
+				spec,
+				readFileSync(spec, 'utf8').replace('is returned as `archive/<name>`', 'is returned as `old/<name>`'),
+			)
+			expect(row()).toMatchObject({ stale: true, stands: false, changed: ['src/archive.spec.md#E1'] })
+		})
+	}
 })

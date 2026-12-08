@@ -155,11 +155,13 @@ Only the test runner decides whether a criterion is met; no subagent judges one.
    from the Council, per C24 and parent R173. Give `--judge` for a verdict a model decided, and `--unsettled` for the
    unsettled statements a `holds` rests on (the script writes `none` when you give none). A criterion that is itself
    unsettled, such as an `assumed` one, counts as a statement its own `holds` rests on. `--reason` is required for
-   `known-failing`, and carries the Council's reason for `known-issue`. Name each criterion's inputs with `--input` (its spec
-   file, its mapped code, its check). The script fills the commit (HEAD) the check ran at, the date, and the hashes of the
+   `known-failing`, and carries the Council's reason for `known-issue`. Name each criterion's inputs with `--input` (its own statement as `<spec file>#<ID>`, its mapped
+   code, its check). The script fills the commit (HEAD) the check ran at, the date, and the hashes of the
    inputs as they are now; never type those or the columns. Before trusting a standing row, run `node <this skill's
    folder>/scripts/rules.mjs stale --file <name>.verdicts.md --criterion <ID>` (`src/verdicts/read.spec.md` E1, which
-   rests on `hash.spec.md` E4 to E6): when `stale` is true, the row reads as `unevaluated`.
+   rests on `hash.spec.md` E4 to E6): when `stale` is true, the row reads as `unevaluated`. A `declined` or `known-issue` row is
+   the exception: it stands until its criterion's own statement changes, and when `stale` is true for it, return the
+   criterion to the caller as needing the Council's decision again (E115).
 9. The Council's known-issue mark: when the call carries one (the criterion, the mark, and the Council's reason), or
    the Council marks a failing criterion `known-issue` while running `/implement` on its own, write `known-issue` with
    the reason to that criterion's row in `<name>.verdicts.md`, with `record functional --verdict known-issue --reason "<the

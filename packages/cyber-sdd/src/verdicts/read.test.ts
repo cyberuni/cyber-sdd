@@ -48,6 +48,72 @@ const functional = (rows: string[]) =>
 	].join('\n')
 
 describe('whether the rows of a record still stand', () => {
+	const spec =
+		'# Spec\n\n- E1 (approved) a branch is returned under archive/.\n- E2 (assumed) an unmerged branch is left out.\n'
+	const council = (verdict: string, ...paths: string[]) => {
+		put('s.spec.md', spec)
+		put('code.js', 'one')
+		put(
+			's.verdicts.md',
+			functional([`| E1 | case | ${verdict} | abc | 2026-12-01 |  | none | why | ${inputs(...paths)} |`]),
+		)
+	}
+	it('E9: a declined or known-issue row ignores a change to its code, its check, and its other statements', () => {
+		for (const verdict of ['declined', 'known-issue']) {
+			council(verdict, 's.spec.md#E1', 'code.js', 's.spec.md#E2')
+			put('code.js', 'two')
+			put('s.spec.md', spec.replace('an unmerged branch is left out', 'an unmerged branch is skipped'))
+			expect(verdictRowStaleness(root, 's.verdicts.md', 'E1')).toMatchObject({ stale: false, changed: [] })
+		}
+	})
+	it('E10: a declined or known-issue row stands while its statement hashes as recorded, and says so', () => {
+		council('declined', 's.spec.md#E1', 'code.js')
+		expect(verdictRowStaleness(root, 's.verdicts.md', 'E1')).toEqual({
+			criterion: 'E1',
+			verdict: 'declined',
+			stale: false,
+			unknown: false,
+			changed: [],
+			stands: true,
+			next: 'the row stands',
+		})
+	})
+	it('E11: a reworded statement ends the row, names the statement, and sends the caller back to the Council', () => {
+		council('known-issue', 's.spec.md#E1', 'code.js')
+		put('s.spec.md', spec.replace('under archive/', 'under old/'))
+		expect(verdictRowStaleness(root, 's.verdicts.md', 'E1')).toMatchObject({
+			verdict: 'known-issue',
+			stale: true,
+			unknown: false,
+			changed: ['s.spec.md#E1'],
+			stands: false,
+			next: expect.stringContaining('ask the Council again'),
+		})
+	})
+	it('E12: a row that hashed the whole spec file counts a change to it, and a row with no statement does not stand', () => {
+		council('declined', 's.spec.md', 'code.js')
+		expect(verdictRowStaleness(root, 's.verdicts.md', 'E1')).toMatchObject({ stale: false, stands: true })
+		put('code.js', 'two')
+		expect(verdictRowStaleness(root, 's.verdicts.md', 'E1')).toMatchObject({ stale: false, stands: true })
+		put('s.spec.md', spec.replace('is left out', 'is skipped'))
+		expect(verdictRowStaleness(root, 's.verdicts.md', 'E1')).toMatchObject({
+			stale: true,
+			changed: ['s.spec.md'],
+			stands: false,
+		})
+		council('declined', 'code.js')
+		expect(verdictRowStaleness(root, 's.verdicts.md', 'E1')).toMatchObject({
+			stale: true,
+			unknown: true,
+			stands: false,
+		})
+		put('s.verdicts.md', functional(['| E1 | case | known-issue | abc | 2026-12-01 |  | none | why | - |']))
+		expect(verdictRowStaleness(root, 's.verdicts.md', 'E1')).toMatchObject({
+			stale: true,
+			unknown: true,
+			stands: false,
+		})
+	})
 	it('E1: a verdict row stands while its hashes match, and is stale, naming the input, once one changes', () => {
 		put('a.md', 'one')
 		put('v.md', design([`| R1 | holds | edge | 2026-12-01 | abc |  | ${inputs('a.md')} |`]))

@@ -5,7 +5,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 import { createHash } from "node:crypto";
-//#region src/verdicts/hash.ts
+// src/verdicts/hash.ts
 const sha = (data) => createHash("sha256").update(data).digest("hex").slice(0, 12);
 const SKIPPED = /* @__PURE__ */ new Set([".git", "node_modules"]);
 function filesUnder(dir, prefix = "") {
@@ -64,8 +64,7 @@ function hashInputs(root, inputs) {
 function formatInputs(hashes) {
 	return hashes.map((h) => `${h.path}@${h.hash}`).join("; ");
 }
-//#endregion
-//#region src/verdicts/verdicts.ts
+// src/verdicts/verdicts.ts
 const VERDICTS = [
 	"strained",
 	"flaky",
@@ -79,8 +78,7 @@ function isVerdict(value) {
 	return VERDICTS.includes(value);
 }
 Object.fromEntries(VERDICTS.map((v, i) => [v, i]));
-//#endregion
-//#region src/verdicts/record.ts
+// src/verdicts/record.ts
 /** The columns of each kind of row, in order (E1, E3, E4). `Inputs` is always last (E5). */
 const columns = {
 	functional: [
@@ -294,8 +292,7 @@ function writeRow(options) {
 		row
 	});
 }
-//#endregion
-//#region src/skill-scripts/feature-evals/setup.ts
+// src/skill-scripts/feature-evals/setup.ts
 /** Runs git in the run folder as the setup's own committer, and returns its trimmed output. */
 function git(...args) {
 	return execFileSync("git", [
@@ -379,8 +376,7 @@ function markKnownIssue(options) {
 	git("add", join(folder, "verdicts.md"));
 	git("commit", "-q", "-m", `mark ${options.feature} ${options.id} known-issue`);
 }
-//#endregion
-//#region src/skill-scripts/feature-evals/resume-known-issues.ts
+// src/skill-scripts/feature-evals/resume-known-issues.ts
 markKnownIssue({
 	feature: "stale",
 	statement: "- R4 (directed): `stale` leaves out the branches the repository protects.",
@@ -389,5 +385,4 @@ markKnownIssue({
 });
 git("tag", "base");
 writeStaleCheckpoint();
-//#endregion
 export {};

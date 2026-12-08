@@ -56,7 +56,7 @@ Moved from [feature](feature/README.md) unchanged, with their states and IDs, be
   it that the change touches holds by those verdicts, is known-failing (already failing at the change's base), or is a
   known issue the Council accepted (R173). Each
   verdict records the commit its check ran at; a verdict reads as unevaluated, not as passed, once a later commit has
-  changed the criterion's inputs: its spec text, its code in the realization (R190), or its check (R82). Publishing the change for
+  changed the criterion's inputs: its spec text, its code in the realization (R190), or its check (R82), except a `declined` or `known-issue` row, which stands until its criterion's own statement changes (R215). Publishing the change for
   review, such as opening a pull request, is outside this workflow.
 - K10 (approved) Tentative: an agent wrote the statement from the Council's hedged words, such as "likely",
   "probably", or "I think", and cites those words. It is unsettled: an agent overrides it only with evidence, such as
@@ -130,7 +130,7 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
 - R57 (induced from UC*, K10, G6): when the Council judges a result, each tentative statement (K10) it rests on is
   listed for the Council to confirm or change.
 - R58 (induced from UC*, K9): a verdict whose record no longer matches the work (K9) reads as unevaluated, not
-  as passed.
+  as passed, except a `declined` or `known-issue` row, which stands until its criterion's own statement changes (R215).
 - R60 (tentative: "likely too strict", "I'm even thinking"; revised by an agent with evidence: it conflicted with
   the approved R61, spec gate 2026-11-30): A statement keeps its ID through any edit that keeps it
   the same statement by R61's test, even one that flips its verdict, and an edited key term retires no ID. An ID is
@@ -215,7 +215,8 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   later commit changed its inputs counts as no base verdict, so a failure is already there only when the change
   touched none of the criterion's inputs.
 - R177 (directed, the Council 2026-12-01, Q95; serves R173): A criterion the Council declined stays `declined` when its
-  check runs again; the run's verdict is recorded beside it, and only the Council lifts the decline.
+  check runs again; the run's verdict is recorded beside it, and only the Council lifts the decline, until the criterion's statement is
+  reworded (R215).
 - R178 (directed, the Council 2026-12-01, Q94; serves R167, R82): A functional verdict row names the test or eval case
   it records; the edges it covers are read from the case.
 - R179 (directed, the Council 2026-12-01, Q108; serves R67): When two tentative statements conflict and nothing
@@ -367,6 +368,11 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   spec's edge when the test decides exactly what the edge says, as when a script subcommand fully decides it. Its title
   names the spec and the edge, as `spec E57: ...`. An eval case stays the coverage for an edge that needs a model's
   behavior.
+- R215 (directed, the Council 2026-12-08, Q168 O190; serves R173, R177, R196): A `declined` or `known-issue` row stands
+  until its criterion's own statement changes. A change to the criterion's code, to its check (a test or an eval), or to
+  any other input does not stale it, so R58 and R196 do not read such a row as `unevaluated` for those. When the
+  criterion's statement is reworded, the row no longer stands: the decline or the mark is no longer in force, and the
+  workflow sends the criterion back to the Council to be asked again.
 - R116 (directed, P27; serves R105): The Oracle never writes a verdict. Its findings go back through the workflow as
   reconcile work, or to the Council when a settled statement is involved (R53).
 - R117 (directed, P29; serves R105): The Oracle's instructions are the reference `sdd2.feature-oracle`, which the

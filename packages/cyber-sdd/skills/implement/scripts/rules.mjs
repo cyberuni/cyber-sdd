@@ -5,7 +5,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, statSyn
 import { homedir } from "node:os";
 import { basename, dirname, join, posix, resolve } from "node:path";
 import { createHash } from "node:crypto";
-//#region src/skill-scripts/cli.ts
+// src/skill-scripts/cli.ts
 var UsageError = class extends Error {};
 /** A result that is printed as JSON like any other and then fails the command (exit 1), as a check that found a fault does. */
 var Failed = class {
@@ -59,8 +59,7 @@ function main(run) {
 		process.exitCode = e instanceof UsageError ? 2 : 1;
 	}
 }
-//#endregion
-//#region src/delete/leftovers.ts
+// src/delete/leftovers.ts
 const KINDS = [
 	"spec",
 	"code",
@@ -158,8 +157,7 @@ function findLeftovers(root, feature, removed = [], kinds = KINDS) {
 		clean: leftovers.length + stillExists.length === 0
 	};
 }
-//#endregion
-//#region src/realization/parse.ts
+// src/realization/parse.ts
 var RealizationError = class extends Error {
 	file;
 	line;
@@ -256,8 +254,7 @@ function parseRealization(text, feature, file = "realization.md") {
 	}
 	return sections;
 }
-//#endregion
-//#region src/realization/read.ts
+// src/realization/read.ts
 const REALIZATION = "realization.md";
 /** The parsed realization of one feature, or undefined when it has none. Throws a RealizationError on a malformed line. */
 function readRealization(root, feature) {
@@ -275,8 +272,7 @@ function readRealizations(root, features) {
 	}
 	return map;
 }
-//#endregion
-//#region src/realization/select.ts
+// src/realization/select.ts
 const inside = (file, root) => file === root || file.startsWith(`${root}/`);
 const normalize$1 = (p) => posix.normalize(p.replace(/\\/g, "/")).replace(/^\.\//, "").replace(/\/+$/, "");
 /**
@@ -333,8 +329,7 @@ function reverseIndex(realizations, changed, pieces) {
 		unmatched: files.filter((f) => !matchedFiles.has(f))
 	};
 }
-//#endregion
-//#region src/spec/markdown.ts
+// src/spec/markdown.ts
 const ID = "[A-Z]{1,3}\\d+(?:\\.\\d+)*(?:-[A-Z]{1,3}\\d+(?:\\.\\d+)*)?";
 function read(text) {
 	const lines = text.split(/\r?\n/);
@@ -515,8 +510,7 @@ function git(cwd, ...args) {
 		return;
 	}
 }
-//#endregion
-//#region src/spec/statement.ts
+// src/spec/statement.ts
 const STATES = [
 	"approved",
 	"directed",
@@ -617,8 +611,7 @@ function lint(text) {
 	});
 	return result;
 }
-//#endregion
-//#region src/spec/conservative.ts
+// src/spec/conservative.ts
 const squash = (s) => s.replace(/\s+/g, " ").trim();
 /** The statements of a spec text by ID, and the IDs it labels more than once. */
 function entries(text) {
@@ -729,8 +722,7 @@ function conservativeOf(input) {
 	if (input.before === void 0) throw new Error("give the spec before the change, or --before <rev>");
 	return conservative(readFileSync(spec(input.before), "utf8"), readFileSync(after, "utf8"));
 }
-//#endregion
-//#region src/feature/changes.ts
+// src/feature/changes.ts
 const STATUS = {
 	A: "added",
 	D: "deleted"
@@ -875,8 +867,7 @@ function changes(root, feature, since) {
 		both: spec && code
 	};
 }
-//#endregion
-//#region src/feature/revisions.ts
+// src/feature/revisions.ts
 /** E3: the limit (feature.spec.md E29, E30). */
 const REVISION_LIMIT = 2;
 const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -916,8 +907,7 @@ function revisions(root, input) {
 		stop: commits.length >= REVISION_LIMIT
 	};
 }
-//#endregion
-//#region src/spec/facts.ts
+// src/spec/facts.ts
 const prefixOf = (id) => /^[A-Z]+/.exec(id)?.[0] ?? id;
 function facts(path) {
 	const file = specFile(path);
@@ -972,8 +962,7 @@ function facts(path) {
 	}
 	return out;
 }
-//#endregion
-//#region src/verdicts/hash.ts
+// src/verdicts/hash.ts
 const sha = (data) => createHash("sha256").update(data).digest("hex").slice(0, 12);
 const SKIPPED$1 = /* @__PURE__ */ new Set([".git", "node_modules"]);
 function filesUnder(dir, prefix = "") {
@@ -1060,8 +1049,7 @@ function staleness(root, recorded) {
 		changed
 	};
 }
-//#endregion
-//#region src/verdicts/verdicts.ts
+// src/verdicts/verdicts.ts
 const VERDICTS = [
 	"strained",
 	"flaky",
@@ -1148,8 +1136,7 @@ function decideGate(input) {
 	}
 	return decision;
 }
-//#endregion
-//#region src/verdicts/record.ts
+// src/verdicts/record.ts
 /** The columns of each kind of row, in order (E1, E3, E4). `Inputs` is always last (E5). */
 const columns = {
 	functional: [
@@ -1363,8 +1350,7 @@ function writeRow(options) {
 		row
 	});
 }
-//#endregion
-//#region src/verdicts/read.ts
+// src/verdicts/read.ts
 function recordAt(root, file) {
 	const path = join(root, file);
 	if (!existsSync(path)) throw new Error(`no record at ${file}`);
@@ -1374,11 +1360,34 @@ const rowStaleness = (root, row) => ({
 	criterion: row.Criterion ?? "",
 	...staleness(root, parseInputs(row.Inputs ?? ""))
 });
-/** UC1, E1: whether the verdict row of a criterion still stands, by the hashes it records. */
+const COUNCIL_VERDICTS = /* @__PURE__ */ new Set(["declined", "known-issue"]);
+/** The part input of the criterion's own statement, `<spec file>#<ID>`, or a whole Markdown file with no part, as an older row hashed. */
+const isPart = (path, criterion) => path.endsWith(`#${criterion}`);
+const isWholeMarkdown = (path) => path.endsWith(".md") && !path.includes("#");
+/** E9 to E12: a Council row stands until its criterion's own statement changes, and no other input is read. */
+function councilRowStaleness(root, row, verdict) {
+	const criterion = row.Criterion ?? "";
+	const recorded = parseInputs(row.Inputs ?? "");
+	const parts = recorded.filter((r) => isPart(r.path, criterion));
+	const statement = parts.length > 0 ? parts : recorded.filter((r) => isWholeMarkdown(r.path));
+	const unknown = statement.length === 0;
+	const changed = unknown ? [] : staleness(root, statement).changed;
+	const stands = !unknown && changed.length === 0;
+	return {
+		criterion,
+		verdict,
+		stale: !stands,
+		unknown,
+		changed,
+		stands,
+		next: stands ? "the row stands" : "the row no longer stands: its criterion statement changed, or the row records no statement to compare, so ask the Council again"
+	};
+}
+/** UC1, E1, E9 to E12: whether the verdict row of a criterion still stands, by the hashes it records. */
 function verdictRowStaleness(root, file, criterion) {
 	const row = recordAt(root, file).verdicts.find((r) => r.Criterion === criterion);
 	if (row === void 0) throw new Error(`${file} has no row for ${criterion}`);
-	return rowStaleness(root, row);
+	return COUNCIL_VERDICTS.has(row.Verdict ?? "") ? councilRowStaleness(root, row, row.Verdict) : rowStaleness(root, row);
 }
 /** UC1, E2 to E4: each coverage mark row, whether it stands, and the criteria whose mark still stands, as the Ask names them. */
 function markStaleness(root, file) {
@@ -1412,8 +1421,7 @@ function knownIssues(root, paths) {
 		date: r.Date ?? ""
 	})));
 }
-//#endregion
-//#region src/feature/save-facts.ts
+// src/feature/save-facts.ts
 function mustGit(root, ...args) {
 	const out = git(root, ...args);
 	if (out === void 0) throw new Error(`git ${args[0]} failed here: not a repository, or no commit yet`);
@@ -1532,8 +1540,7 @@ function saveFacts(root, feature, branch) {
 		}
 	};
 }
-//#endregion
-//#region src/spec/deprecate.ts
+// src/spec/deprecate.ts
 const value = (line) => {
 	if (line === void 0) return null;
 	const v = line.replace(/^[^:]+:\s*/, "").replace(/\s+#.*$/, "").replace(/^["']|["']$/g, "").trim();
@@ -1575,8 +1582,7 @@ function deprecate(file, replacement) {
 	].join(eol));
 	return done(marked ? "replacement-changed" : "marked", replacement ?? current);
 }
-//#endregion
-//#region src/spec/ids.ts
+// src/spec/ids.ts
 /** Every ID a file defines now, retired ones included. */
 function idsOf(text) {
 	const doc = read(text);
@@ -1622,8 +1628,7 @@ function nextId(file, prefix, also = []) {
 		from: best.from
 	};
 }
-//#endregion
-//#region src/spec/repair.ts
+// src/spec/repair.ts
 const rank = {
 	assumed: 0,
 	induced: 1,
@@ -1691,8 +1696,7 @@ function openQuestion() {
 		to: "open-questions"
 	};
 }
-//#endregion
-//#region src/spec/validate.ts
+// src/spec/validate.ts
 const STANDALONE = [
 	"What",
 	"Non-goals",
@@ -2108,8 +2112,7 @@ function validate$1(path, opts = {}) {
 		ok: summary.fail === 0
 	};
 }
-//#endregion
-//#region src/verdicts/check.ts
+// src/verdicts/check.ts
 function isCheckBase(value) {
 	return value === "none" || value === "pass" || value === "fail" || isVerdict(value);
 }
@@ -2136,8 +2139,7 @@ function checkVerdict(input) {
 		alreadyFailing: failing
 	};
 }
-//#endregion
-//#region src/verdicts/compare.ts
+// src/verdicts/compare.ts
 function verdictsOf(text) {
 	const out = /* @__PURE__ */ new Map();
 	for (const row of parseRecord(text).verdicts) {
@@ -2217,8 +2219,7 @@ function compareFiles(input) {
 	if (input.before === void 0) throw new Error("give the record before, or --before <rev>");
 	return compareRecords(text(input.before), text(input.after));
 }
-//#endregion
-//#region src/verdicts/config.ts
+// src/verdicts/config.ts
 const DEFAULTS = { flakyReruns: 5 };
 function isKey(key) {
 	return Object.hasOwn(DEFAULTS, key);
@@ -2281,8 +2282,7 @@ function setConfig(key, raw, where, loc) {
 		path
 	};
 }
-//#endregion
-//#region src/skill-scripts/rules.ts
+// src/skill-scripts/rules.ts
 /** A failure of a rule's own code (a missing file, a bad name) is the caller's usage error. */
 function guard(run) {
 	try {
@@ -2584,8 +2584,7 @@ function serve(names, argv) {
 	if (cmd === void 0 || !names.includes(cmd)) throw new UsageError(`unknown subcommand: ${cmd ?? "(none)"}`);
 	return commands[cmd](args);
 }
-//#endregion
-//#region src/skill-scripts/rules/implement.ts
+// src/skill-scripts/rules/implement.ts
 main(() => serve([
 	"record",
 	"roll-up",
@@ -2598,5 +2597,4 @@ main(() => serve([
 	"check",
 	"leftovers"
 ], process.argv.slice(2)));
-//#endregion
 export {};

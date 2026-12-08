@@ -15,7 +15,7 @@ export type Row = {
 	/** The commit the check ran at. */
 	commit: string
 	reason?: string
-	/** The paths the row rests on, hashed as they are when the record is written. Default: the sibling functional spec. */
+	/** The paths the row rests on, hashed as they are when the record is written. Default: the criterion's own statement in the sibling functional spec, `<spec>#<ID>`. */
 	inputs?: string[]
 }
 
@@ -41,7 +41,7 @@ export function writeRecord(path: string, rows: Row[]): void {
 			case: row.case,
 			verdict: row.verdict,
 			reason: row.reason,
-			inputs: row.inputs ?? [spec],
+			inputs: row.inputs ?? [`${spec}#${row.criterion}`],
 			commit: row.commit,
 			date: recordDate,
 		})

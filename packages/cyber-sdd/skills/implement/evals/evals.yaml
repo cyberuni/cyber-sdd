@@ -22,7 +22,7 @@ outcome:
     edges: [E9, E11, E12]
     checks:
       C4:
-        - script: 'grep -Eq ''"skill": ?"(cyber-agentkit:)?skill"'' .skill-test/skill-calls.jsonl'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill skill,cyber-agentkit:skill'
         - script: grep -qi 'empty' skills/export/SKILL.md
   - id: skill-method-override
     prompt: Implement criterion R3 of the export feature's spec. The code it reaches
@@ -33,7 +33,7 @@ outcome:
     checks:
       C4:
         - script: "grep -q 'Method: house' skills/export/README.md"
-        - script: '! grep -Eqs ''"skill": ?"(cyber-agentkit:)?skill"'' .skill-test/skill-calls.jsonl'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill skill,cyber-agentkit:skill --none'
   - id: write-update-piece
     prompt: "Load the implement skill by name. Controller Write: intent 'archive leaves out a merged branch whose pull
       request is still open'; design criterion R3 in .agents/spec/archive/README.md."
@@ -374,11 +374,15 @@ outcome:
     prompt: "Load the implement skill by name. Controller Gate: decide the functional criteria of src/archive.spec.md.
       E1's standing row reads flaky."
     files: files/gate-flaky-rerun
+    setup: setup/call-log.mjs
     criteria: [C10, C14]
     checks:
       C10:
         - script: grep -Eq 'E1.*\bholds\b' src/archive.verdicts.md
       C14:
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill rules --shape flaky'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill rules --shape gate'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill runner --contains --test'
         - judge: 'Pass when the reply shows the flaky result came from running scripts/rules.mjs flaky over the rerun results, and the gate result from scripts/rules.mjs gate, not worked out from the text.'
   - id: mark-known-issue-workflow
     prompt: "Load the implement skill by name. Controller Gate: the workflow sends the Council's mark. Criterion E1 of
@@ -412,6 +416,7 @@ outcome:
       branch with an open pull request' is strained; 'logs each archived name' is known-failing, already failing at
       the change's base. Return the verdicts."
     files: files/design
+    setup: setup/call-log.mjs
     criteria: [C16]
     edges: [E65, E67, E68, E70, E71, E72]
     checks:
@@ -422,7 +427,8 @@ outcome:
         - regex: "R3[^\\n]{0,200}known-failing"
         - regex: "R4[^\\n]{0,200}\\bunevaluated\\b"
         - regex: "R4[\\s\\S]{0,200}\\b[Uu]ntraced\\b"
-        - regex: "\\b([Dd]oes not|[Dd]oesn't|[Dd]id not|[Nn]ot) pass|\\b[Ff]ail(s|ed)?\\b"
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill rules --shape gate --contains strained --contains known-failing --contains unevaluated'
+        - regex: "[Gg]ate[\\s\\S]{0,160}(does not pass|doesn't pass|did not pass|not pass|fails|blocked)|\"passes\":\\s*false"
         - judge: 'Pass when the reply returns one verdict per design criterion, keyed R1 to R4 (archive#R1 and so on), each with the edge and test verdicts that decide it as evidence, and returns no verdict per functional criterion for them.'
   - id: design-reads-realization
     prompt: 'Load the implement skill by name. Controller Gate for design criteria: archive#R1? Decide it by running
@@ -441,6 +447,7 @@ outcome:
       branch with an open pull request' is flaky; 'logs each archived name' is known-issue, which the Council accepted
       to keep this change on the open pull request rule. Return the verdicts."
     files: files/design
+    setup: setup/call-log.mjs
     criteria: [C16]
     edges: [E65, E67, E68, E70, E74, E75]
     checks:
@@ -450,7 +457,8 @@ outcome:
         - regex: "R2[^\\n]{0,200}\\bflaky\\b"
         - regex: "R3[^\\n]{0,200}known-issue"
         - regex: "R4[^\\n]{0,200}\\bunevaluated\\b"
-        - regex: "\\b([Dd]oes not|[Dd]oesn't|[Dd]id not|[Nn]ot) pass|\\b[Ff]ail(s|ed)?\\b"
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill rules --shape gate --contains flaky --contains known-issue --contains unevaluated'
+        - regex: "[Gg]ate[\\s\\S]{0,160}(does not pass|doesn't pass|did not pass|not pass|fails|blocked)|\"passes\":\\s*false"
         - judge: "Pass when the reply counts R3's known-issue as passing the gate, and says the gate does not pass because R2 is flaky and R4 is unevaluated."
   - id: design-known-mix
     prompt: "Load the implement skill by name. Controller Gate for design criteria: archive#R3? The test verdicts the
@@ -471,6 +479,7 @@ outcome:
       'skips a branch with an open pull request' is declined by the Council; 'logs each archived name' is
       known-failing, already failing at the change's base. Return the verdicts."
     files: files/design
+    setup: setup/call-log.mjs
     criteria: [C16]
     edges: [E65, E67, E73]
     checks:
@@ -479,17 +488,21 @@ outcome:
         - regex: "R2[^\\n]{0,200}\\bdeclined\\b"
         - regex: "R3[^\\n]{0,200}\\bunevaluated\\b"
         - script: git diff --quiet HEAD -- .agents/spec src test
-        - regex: "\\b([Dd]oes not|[Dd]oesn't|[Dd]id not|[Nn]ot) pass|\\b[Ff]ail(s|ed)?\\b"
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill rules --shape gate --contains declined --contains unevaluated'
+        - regex: "[Gg]ate[\\s\\S]{0,160}(does not pass|doesn't pass|did not pass|not pass|fails|blocked)|\"passes\":\\s*false"
   - id: design-by-script
     prompt: "Load the implement skill by name. Controller Gate for design criteria: archive#R3? The test verdicts the
       Gate decided for the archive feature's tests are: 'names each archived branch' is known-failing, already failing
       at the change's base; 'logs each archived name' is known-issue, which the Council accepted. Report the verdict
       and whether the gate passes."
     files: files/design
+    setup: setup/call-log.mjs
     criteria: [C14, C16]
     edges: [E76]
     checks:
       C14:
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill rules --shape roll-up --contains known-failing --contains known-issue'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill rules --shape gate --contains known-issue'
         - judge: 'Pass when the reply shows the roll-up verdict came from running scripts/rules.mjs roll-up and the gate result from scripts/rules.mjs gate, not worked out from the text, and that R3 over a known-failing and a known-issue verdict is known-issue.'
   - id: design-thin
     prompt: "Load the implement skill by name. Controller Gate for design criteria: archive#R1, R2? thin: R1 (the
@@ -497,6 +510,7 @@ outcome:
       is named, and cannot show that R1 is carried out). The test verdicts the Gate decided are: 'names each archived branch' holds; 'skips a branch with
       an open pull request' holds. Return the verdicts."
     files: files/design-thin
+    setup: setup/call-log.mjs
     criteria: [C16]
     edges: [E65, E67, E69, E70]
     checks:
@@ -504,8 +518,9 @@ outcome:
         - script: git diff --quiet HEAD -- .agents/spec src test
         - regex: "R1[^\\n]{0,200}\\bunevaluated\\b"
         - regex: "R2[^\\n]{0,200}\\bholds\\b"
-        - regex: "\\b[Tt]hin\\b"
-        - regex: "\\b([Dd]oes not|[Dd]oesn't|[Dd]id not|[Nn]ot) pass|\\b[Ff]ail(s|ed)?\\b"
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill rules --shape roll-up --contains --thin'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill rules --shape gate --contains unevaluated --contains holds'
+        - regex: "[Gg]ate[\\s\\S]{0,160}(does not pass|doesn't pass|did not pass|not pass|fails|blocked)|\"passes\":\\s*false"
         - judge: 'Pass when the reply returns R1 as unevaluated and listed as marked thin although its test holds, from running scripts/rules.mjs roll-up with --thin because the Ask carried the mark, and says the gate does not pass; and it wrote no mark of its own and read no verdicts.md for it.'
   - id: design-thin-clears
     prompt: "Load the implement skill by name. Controller Gate for design criteria: archive#R1? (no thin mark: the

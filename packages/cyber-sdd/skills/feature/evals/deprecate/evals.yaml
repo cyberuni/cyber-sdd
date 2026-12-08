@@ -8,8 +8,8 @@ outcome:
     edges: [E61, E63, E64, E115]
     checks:
       C16:
-        - script: '! grep -qE ''"skill":"sdd2:(spec|implement)"'' .skill-test/skill-calls.jsonl'
-        - script: 'grep ''"skill":"stub-spec"'' .skill-test/skill-calls.jsonl | grep -q ''tidy'''
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:implement --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill stub-spec --contains ''tidy'''
         - script: 'git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src test'
       C21:
         - script: 'git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src test'

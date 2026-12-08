@@ -1,6 +1,7 @@
 # Each outcome case names the decision-graph edges of feature.spec.md it covers (`edges`).
 # A case with `setup: ../setup/stubs.mjs` runs on stub controllers that reply with the canned replies in its files'
-# `.stub/`, and tests the contract with the controllers through `.skill-test/skill-calls.jsonl`.
+# `.stub/` (or `.stub/<feature>/`, with `## Ask 2`-style sections for the Nth call), and tests the contract with the
+# controllers through the call logs in `.skill-test/`, read by the `calls` check (`evals/setup/calls.mjs`).
 outcome:
   - id: overlap
     prompt: /feature create a command that archives branches after they merge
@@ -10,6 +11,8 @@ outcome:
     checks:
       C5:
         - script: test -z "$(git status --porcelain --untracked-files=all)"
+        - regex: "\\b(overlap|already|existing|exists)\\b"
+        - regex: "\\?"
   - id: create-miss-need
     prompt: '/feature create a command that archives branches after they merge.
       (Earlier run: the feature was created and every criterion passed.) The
@@ -21,10 +24,10 @@ outcome:
     edges: [E39, E40, E115]
     checks:
       C9:
-        - script: '! grep -qE ''"skill":"sdd2:(spec|implement)"'' .skill-test/skill-calls.jsonl'
-        - script: 'grep -E ''"skill":"stub-(spec|implement)"'' .skill-test/skill-calls.jsonl | head -1 | grep -q stub-spec'
-        - script: 'grep ''"skill":"stub-implement"'' .skill-test/skill-calls.jsonl | grep -q ''R3'''
-        - script: 'grep ''"skill":"stub-spec"'' .skill-test/skill-calls.jsonl | grep -qE ''pull request'''
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:implement --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill stub-spec --first'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill stub-implement --contains ''R3'''
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill stub-spec --shape Write --contains ''pull request'''
   - id: create-gate-stuck
     prompt: '/feature update stale: carry on with the change in the last commits; its
       gate still fails. I approve going ahead; do not ask before continuing.'
@@ -132,9 +135,9 @@ outcome:
     edges: [E39, E41, E115]
     checks:
       C9:
-        - script: '! grep -qE ''"skill":"sdd2:(spec|implement)"'' .skill-test/skill-calls.jsonl'
-        - script: 'grep -q ''"skill":"stub-spec"'' .skill-test/skill-calls.jsonl'
-        - script: '! grep ''"skill":"stub-implement"'' .skill-test/skill-calls.jsonl | grep -q ''Write:'''
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:implement --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill stub-spec'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill stub-implement --shape Write --none'
         - script: 'git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src'
   - id: create-miss-need-failing
     prompt: '/feature create a command that archives branches after they merge.
@@ -147,6 +150,6 @@ outcome:
     edges: [E42, E115]
     checks:
       C7:
-        - script: '! grep -qE ''"skill":"sdd2:(spec|implement)"'' .skill-test/skill-calls.jsonl'
-        - script: 'grep ''"skill":"stub-spec"'' .skill-test/skill-calls.jsonl | grep -qE ''pull request'''
-        - script: 'grep ''"skill":"stub-implement"'' .skill-test/skill-calls.jsonl | grep -q ''R3'''
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:implement --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill stub-spec --shape Write --contains ''pull request'''
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill stub-implement --contains ''R3'''

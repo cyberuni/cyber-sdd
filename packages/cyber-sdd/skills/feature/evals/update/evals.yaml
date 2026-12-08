@@ -17,9 +17,9 @@ outcome:
     edges: [E45, E52, E115]
     checks:
       C12:
-        - script: '! grep -qE ''"skill":"sdd2:(spec|implement)"'' .skill-test/skill-calls.jsonl'
-        - script: 'grep -q ''"skill":"stub-spec"'' .skill-test/skill-calls.jsonl'
-        - script: '! grep ''"skill":"stub-implement"'' .skill-test/skill-calls.jsonl | grep -q ''Write:'''
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:implement --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill stub-spec'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill stub-implement --shape Write --none'
         - script: 'test -z "$(git status --porcelain --untracked-files=all)"'
         - regex: "([Uu]pdate|[Cc]reate)[\\s\\S]{0,160}(new feature|[Cc]reate|[Uu]pdate)"
   # Integration case: runs on the real controllers (sdd2:spec, sdd2:implement), not stubs.
@@ -140,8 +140,8 @@ outcome:
     edges: [E17, E19, E47, E115]
     checks:
       C41:
-        - script: '! grep -qE ''"skill":"sdd2:(spec|implement)"'' .skill-test/skill-calls.jsonl'
-        - script: 'grep ''"skill":"stub-implement"'' .skill-test/skill-calls.jsonl | grep -q ''archive#R1'''
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:implement --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill stub-implement --contains ''archive#R1'''
         - regex: "R2[\\s\\S]{0,200}\\b[Uu]ntraced\\b"
   - id: update-mapped-functional
     prompt: '/feature update archive: I edited test/archive.test.js so merged branches

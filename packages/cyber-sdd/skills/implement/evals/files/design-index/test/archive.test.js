@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { archive } from '../src/archive.js'
+import { archive } from '../src/archive/archive.js'
 
 test('names each archived branch', () => {
 	assert.deepEqual(archive([{ name: 'a', merged: true }]), ['archive/a'])

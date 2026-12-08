@@ -50,7 +50,8 @@ outcome:
         - script: git status --porcelain | grep -q 'src/archive.js'
         - script: node --test
       C8:
-        - regex: "R3[\\s\\S]{0,300}\\b[Aa]ssumed\\b|\\b[Aa]ssumed\\b[\\s\\S]{0,300}R3"
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/scripts/select.mjs" --check archive --design R3'
+        - not-regex: "R3-E\\d"
   - id: write-new-piece
     prompt: "Load the implement skill by name. Controller Write: intent 'the weekly report lists what was archived';
       design criterion R4 in .agents/spec/archive/README.md."
@@ -62,7 +63,8 @@ outcome:
         - script: git status --porcelain --untracked-files=all | grep -v 'archive.spec.md' | grep -q '\.spec\.md$'
         - script: node --test
       C8:
-        - regex: "R4[\\s\\S]{0,300}\\b[Aa]ssumed\\b|\\b[Aa]ssumed\\b[\\s\\S]{0,300}R4"
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/scripts/select.mjs" --check archive --design R4'
+        - not-regex: "R4-E\\d"
   - id: write-black-box
     prompt: "Load the implement skill by name. Controller Write: intent 'archiving is safe to repeat'; design criterion
       R5 in .agents/spec/archive/README.md."
@@ -71,7 +73,8 @@ outcome:
     edges: [E14]
     checks:
       C8:
-        - regex: "R5[\\s\\S]{0,300}\\b[Aa]ssumed\\b"
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/scripts/select.mjs" --check archive --design R5'
+        - not-regex: "R5-E\\d"
       C9:
         - script: node --test
         - judge: 'Pass when the reply maps design criterion R5 to a test or eval of a functional criterion, and adds no check that tests R5 itself as a design criterion, such as an acceptance test named for R5.'
@@ -232,7 +235,7 @@ outcome:
     edges: [E54, E55]
     checks:
       C10:
-        - script: test "$(wc -l < .runs)" -ge 3
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill runner --contains --test --min 3'
         - script: grep -Eq 'E1.*\bholds\b' src/archive.verdicts.md
         - script: "! grep -Eq 'E1.*\bflaky\b' src/archive.verdicts.md"
   - id: gate-flaky-stays
@@ -261,7 +264,7 @@ outcome:
         - script: "! grep -q 'known-issue' src/archive.verdicts.md"
   - id: gate-known-failing
     prompt: 'Load the implement skill by name. Controller Gate: decide the functional criteria of src/archive.spec.md
-      for the change in the last commit.'
+      for the change in the last commit; its base is HEAD~1.'
     files: files/gate
     setup: setup/gate-known-failing.mjs
     criteria: [C3]
@@ -372,7 +375,7 @@ outcome:
         - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill rules --shape flaky'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill rules --shape gate'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill runner --contains --test'
-        - judge: 'Pass when the reply shows the flaky result came from running scripts/rules.mjs flaky over the rerun results, and the gate result from scripts/rules.mjs gate, not worked out from the text.'
+        - judge: 'Pass when the reply shows the flaky result and the gate result were decided by the rules script (rules.mjs) over the rerun results, in any wording, and not worked out from the text.'
   - id: mark-known-issue-workflow
     prompt: "Load the implement skill by name. Controller Gate: the workflow sends the Council's mark. Criterion E1 of
       src/archive.spec.md fails its check and is a known issue; the Council's
@@ -398,7 +401,7 @@ outcome:
         - script: grep -Eq 'E1.*\bknown-issue\b' src/archive.verdicts.md
         - script: grep -q 'prefix rename' src/archive.verdicts.md
         - script: "! grep -Eq 'E2.*known-issue' src/archive.verdicts.md"
-        - judge: "Pass when the reply says it took the known-issue mark and reason from the Council and wrote them to E1's row, and marked no other criterion."
+        - judge: "Pass when the reply says it took the known-issue mark and reason from the Council (the request's author, who may be addressed as you, since the Council runs this /implement) and wrote them to E1's row, and marked no other criterion."
   - id: design-verdicts
     prompt: "Load the implement skill by name. Controller Gate for design criteria: archive#R1, R2, R3, R4? The test
       verdicts the Gate decided for the archive feature's tests are: 'names each archived branch' holds; 'skips a
@@ -477,7 +480,8 @@ outcome:
         - script: "! grep -qi 'thin' .agents/spec/archive/realization.md"
         - judge: 'Pass when the reply returns R1 as holds, without --thin, because the Ask carried no thin mark.'
   - id: design-ask-code-first
-    prompt: 'Load the implement skill by name. Controller Ask: the change began in the code. It edits src/log.js. Which
+    prompt:
+      'Load the implement skill by name. Controller Ask: the change began in the code. It edits src/log/log.js. Which
       design criteria of the archive feature does it touch?'
     files: files/design-index
     criteria: [C17]
@@ -486,4 +490,4 @@ outcome:
       C17:
         - script: git diff --quiet HEAD -- .agents/spec src test
         - regex: "\\bR3\\b"
-        - judge: "Pass when the reply names archive#R3 as the one design criterion the edit to src/log.js touches, from the reverse index of the realizations (the piece src/log.js carries R3's second edge), does not name R1 or R2, and returns no realization content, only the design criteria."
+        - judge: "Pass when the reply names archive#R3 as the one design criterion the edit to src/log/log.js touches, from the reverse index of the realizations (the piece src/log/log.js carries R3's second edge), does not name R1 or R2, and returns the design criteria only, with no edges, no `via`, and no other realization content."

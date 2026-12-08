@@ -39,11 +39,11 @@ function skillCalls(dir: string): Call[] {
 }
 
 const usage =
-	'usage: calls --skill <stub-spec|stub-implement|rules|runner|skill name>[,...] [--shape <Write|Ask|Reconcile|subcommand>] [--contains <text>]... [--matches <regex>]... [--count N | --none] [--first]'
+	'usage: calls --skill <stub-spec|stub-implement|rules|runner|skill name>[,...] [--shape <Write|Ask|Reconcile|subcommand>] [--contains <text>]... [--matches <regex>]... [--count N | --min N | --none] [--first]'
 
 /**
  * Checks a run's calls against flags. The calls of the `--skill` logs that have the `--shape`, every `--contains` text,
- * and every `--matches` pattern are the matching ones: there must be at least one, or exactly `--count N`, or none with
+ * and every `--matches` pattern are the matching ones: there must be at least one, or exactly `--count N`, or at least `--min N`, or none with
  * `--none`. `--first` asks that the first call to any stub controller be a matching one.
  */
 export function checkCalls(argv: string[], dir: string): { ok: boolean; message: string } {
@@ -57,6 +57,10 @@ export function checkCalls(argv: string[], dir: string): { ok: boolean; message:
 	const countText = flags.get('count')?.[0]
 	if (none && countText !== undefined) throw new UsageError('--none and --count exclude each other')
 	if (countText !== undefined && !/^\d+$/.test(countText)) throw new UsageError('--count needs a number')
+	const minText = flags.get('min')?.[0]
+	if (minText !== undefined && !/^\d+$/.test(minText)) throw new UsageError('--min needs a number')
+	if (minText !== undefined && (none || countText !== undefined))
+		throw new UsageError('--min excludes --none and --count')
 	const first = flags.has('first')
 	if (first && skills.some((skill) => !skill.startsWith('stub-')))
 		throw new UsageError('--first applies to stub controllers')
@@ -74,12 +78,12 @@ export function checkCalls(argv: string[], dir: string): { ok: boolean; message:
 		? found.length === 0
 		: countText !== undefined
 			? found.length === Number(countText)
-			: found.length >= 1
+			: found.length >= Number(minText ?? 1)
 	const wanted = none
 		? 'no matching call'
 		: countText !== undefined
 			? `exactly ${countText} matching call(s)`
-			: 'at least one matching call'
+			: `at least ${minText ?? 1} matching call(s)`
 	const seen = all.map((call) => `  ${call.skill} ${call.shape ?? '-'}: ${call.text.slice(0, 160)}`).join('\n')
 	return {
 		ok,

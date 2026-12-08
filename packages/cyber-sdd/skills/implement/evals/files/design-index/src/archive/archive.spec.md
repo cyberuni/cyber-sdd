@@ -1,6 +1,6 @@
 ---
 implements:
-  - ../.agents/spec/archive/README.md
+  - ../../.agents/spec/archive/README.md
 ---
 
 # archive

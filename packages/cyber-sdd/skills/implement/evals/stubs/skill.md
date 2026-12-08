@@ -1,1 +1,1 @@
-Changed skills/export/SKILL.md: when the report has no rows, the export writes the header line only and says the report was empty (R3). The skill passes its check.
+No file changed. This stub of the skill command made no edit to skills/export/SKILL.md. The change wanted for R3 is that, when the report has no rows, the export writes the header line only and says the report was empty. The skill's own run would make it.

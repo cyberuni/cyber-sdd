@@ -476,8 +476,11 @@ flowchart TD
   O -->|E53: a check fails after the workflow handed off| tri[The failure is triaged and the fix reconciled, its statements sent up through spec]
 ```
 
-- E51 (directed, Q64, and parent R70, from the intent): run on its own, it acts as the workflow for the
-  implementation set and gives the same outcome, writing no statement itself.
+- E51 (directed, Q64, and parent R70, from the intent; the Council 2026-12-08, P41 O201): run on its own, it acts as
+  the workflow for the implementation set and gives the same outcome, writing no statement itself. A design criterion
+  the Council names counts as criteria to implement: after Write it reconciles the changed code, gates the functional
+  criteria Write changed or added, recording their rows in the piece's verdict record, and rolls up the design
+  criterion.
 - E52 (directed, the Council 2026-11-29, the implement design spec's use cases, from R90): the purpose and goals of a
   feature started from code are induced and go to the Council for approval before the spec gate.
 - E53 (directed, the Council 2026-11-29, the implement design spec's use cases): a failure found after handoff, such

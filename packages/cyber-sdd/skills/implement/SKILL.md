@@ -21,7 +21,9 @@ induced from code, goes back to the caller for `spec`.
 
 When the Council runs `/implement` itself, not a call from `feature`, act as the workflow for the implementation set.
 Asked to implement criteria (implement.spec.md E51), run Write, then Reconcile, then Gate, all three in that order, and
-do not stop after Write. Asked to start a feature from existing code (E52), run Reconcile only, with the induced
+do not stop after Write. A design criterion the Council names counts as criteria to implement: after Write, Reconcile
+the changed code, then Gate the functional criteria Write changed or added, recording their rows in
+`<piece>.verdicts.md`, then roll up the design criterion as [Design criteria](#design-criteria) says. Asked to start a feature from existing code (E52), run Reconcile only, with the induced
 purpose and goals marked for the Council before the spec gate.
 Hand the statements Reconcile induced to `spec` instead of writing them. A failure found after handoff, such as a
 failing CI check, goes the same way (E53): Write the fix, Reconcile induces statements from the fix and returns them
@@ -55,7 +57,7 @@ the feature.
    are induced from how the code is split: a newer induction overrides one, and an edge the Council approves or
    directs is settled (parent R209). A design outcome that needs a black-box test becomes an integration test on an
    edge of the realization, written by the Builder (implement.spec.md E14). Each edge is one line,
-   `- R<n>-E<m> (<state>[, <source>]...) <caller> -> <callee>: [<cite>](<link>).`, ending in `Tests: <owner> cases|tests
+   `- R<n>-E<m> (<state>[, <source>]...) <caller> -> <callee>: ` and the cite as a Markdown link, then `.`, ending in `Tests: <owner> cases|tests
    `<id>`, ...`, in `The script has no piece spec yet.`, or in nothing; an edge to an integration test ends its callee in
    ``integration test `<file>` `<title>`.`` and cites no piece (`src/realization/select.spec.md` E12). Any other line in an
    edge section is an error.
@@ -129,7 +131,8 @@ Only the test runner decides whether a criterion is met; no subagent judges one.
    and prints `needed` and `ran`, so you know how many runs are left: stop when a run failed or `ran` reaches `needed`.
    Its `verdict` then reads: `passing` means the criterion leaves `flaky` and is decided as a passing check, `flaky`
    means it stays (implement.spec.md E54 to E56).
-5. Keep the Council's verdicts. Never give `declined` or `known-issue` yourself (E57, E58). For a criterion whose
+5. Keep the Council's verdicts. Never give `declined` or `known-issue` yourself (E57, E58). Such a row stands until its
+   criterion's own statement changes, whatever changed in the code or tests (E115). For a criterion whose
    standing row reads `declined` or `known-issue`, take the verdict `check` prints (a failing check takes the standing
    verdict as its `--base`, since that failure is already accepted, `verdicts.spec.md` E11), then run `node <this skill's
    folder>/scripts/rules.mjs next --standing <verdict> --run <verdict the check gave>` and record its `verdict` as step 8 does, with `run` beside it in `--reason`, and note
@@ -139,7 +142,7 @@ Only the test runner decides whether a criterion is met; no subagent judges one.
    deterministic test is its own evidence. A failure a rerun does not reproduce makes the criterion `flaky`, which
    `check` prints (implement.spec.md E36).
 7. Charging a failure to the change or to its base is `check`'s call (`already-failing`, `src/verdicts/verdicts.spec.md`
-   UC3; `check.spec.md` E8 to E10); you give it what only a run can show. Run a deterministic test at the change's base.
+   UC3; `check.spec.md` E8 to E10); you give it what only a run can show. A failure already there is one that also fails at the change's base. Run a deterministic test at the change's base.
    For an eval, do not run it at the base: its row standing at the base is its base verdict, even when this run
    disagrees with it (E39). Judge which of the criterion's inputs (its spec file, its mapped code, its check) the change
    touched. A base row that `node <this skill's folder>/scripts/rules.mjs stale --file <name>.verdicts.md --criterion <ID>`
@@ -201,11 +204,11 @@ criteria a change touches (implement.spec.md E65 to E77). Read the realization y
 5. Return one verdict per design criterion, keyed by its citation ID, with the edge and test verdicts as evidence
    (E67), and whether the gate passes, from `node <this skill's folder>/scripts/rules.mjs gate <verdict>...` over
    those design verdicts. Return no verdict per functional criterion for a design reference.
-6. For an Ask about a change that began in the code, run `node <this skill's folder>/scripts/select.mjs --touches
+6. For an Ask about a change that began in the code (the ask-code-first return), run `node <this skill's folder>/scripts/select.mjs --touches
    <changed file>...` (or `--since <rev>`, or `--piece <name>`) and return the design criteria it prints under
    `touches`, the reverse index of the realizations (E77); the caller then asks for their verdicts. Mention the
    `unmatched` files, which no edge stands on, so the caller can ask the Architect whether the realization lacks an edge.
-   Return no realization content.
+   Return the criteria refs only, not edges or `via`, and no realization content.
 
 ## Done when
 

@@ -60,6 +60,13 @@ describe('calls', () => {
 		expect(run(dir, '--skill', 'sdd2:spec,sdd2:implement', '--none')).toBe(false)
 	})
 
+	it('requires at least N matching calls with --min', () => {
+		expect(run(dir, '--skill', 'stub-spec', '--shape', 'Write', '--min', '2')).toBe(true)
+		expect(run(dir, '--skill', 'stub-spec', '--shape', 'Write', '--min', '3')).toBe(false)
+		expect(() => checkCalls(['--skill', 'rules', '--min', '1', '--none'], dir)).toThrow(/exclude/)
+		expect(() => checkCalls(['--skill', 'rules', '--min', 'x'], dir)).toThrow(/number/)
+	})
+
 	it('reads the rules and runner logs by subcommand and text', () => {
 		expect(run(dir, '--skill', 'rules', '--shape', 'gate', '--contains', 'known-issue')).toBe(true)
 		expect(run(dir, '--skill', 'rules', '--shape', 'stale')).toBe(false)

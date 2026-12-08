@@ -4,6 +4,16 @@ globalThis.__SKILL_SCRIPT__ = {"package":null,"bin":null,"version":"0.2.0","entr
 import { appendFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { basename, join } from "node:path";
+Object.fromEntries([
+	"strained",
+	"flaky",
+	"unevaluated",
+	"declined",
+	"known-issue",
+	"known-failing",
+	"holds"
+].map((v, i) => [v, i]));
+//#endregion
 //#region src/skill-scripts/feature-evals/setup.ts
 /** Runs git in the run folder as the setup's own committer, and returns its trimmed output. */
 function git(...args) {

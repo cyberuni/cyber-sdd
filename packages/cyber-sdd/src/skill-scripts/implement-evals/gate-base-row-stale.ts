@@ -7,7 +7,7 @@ import { commitAll, head, replaceIn, write, writeRecord } from './record.js'
 
 writeExportEvals('e2')
 commitAll('export: add the evals')
-writeRecord('skills/export/export.verdicts.md', 'export', [
+writeRecord('skills/export/export.verdicts.md', [
 	{
 		criterion: 'E2',
 		case: 'eval: export-empty',

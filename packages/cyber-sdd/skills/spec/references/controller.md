@@ -114,19 +114,22 @@ Two Writes carry more than intent. Each names the outcome it came from.
 ### Write with a known-issue mark
 
 The Write carries the Council's mark: the criterion (its ID and the spec file), `known-issue`, and the Council's
-reason (`spec.spec.md` E75). Write the mark with the reason to that design criterion's row in `verdicts.md`, as the
-[Verdict record](#verdict-record) says, with the commit, the date, and the hashes of its inputs, and change no statement. You never mark a
-criterion `known-issue` yourself: write only what the call carries from the Council. Return the row you wrote.
+reason (`spec.spec.md` E75). Write the mark with the reason to that design criterion's row in `verdicts.md` by script, as the
+[Verdict record](#verdict-record) says: `node <this skill's folder>/scripts/rules.mjs record design --file <design spec folder>/verdicts.md
+--criterion R1 --verdict known-issue --judged "marked by the Council" --reason "<the Council's reason>" --input <design spec>#R1 --input
+<realization>#R1`. Change no statement. You never mark a
+criterion `known-issue` yourself: write only what the call carries from the Council. Return the row the script printed.
 
 ### Write recording design verdicts
 
 The workflow sends each touched design criterion's verdict, as `implement` returned it, as a Write. It carries, for
 each design criterion, its verdict and the edge and test verdicts that are its evidence (`spec.spec.md` E77). Write
-one row per design criterion into `verdicts.md` in the design spec folder, as the [Verdict record](#verdict-record)
-says: the verdict exactly as the call carries it, the edge and test verdicts named as evidence, with the commit, the
-date, and the hashes of its inputs. Judge nothing and run no test: never change, question, or re-derive a verdict the call gives, and read no code
+one row per design criterion into `verdicts.md` in the design spec folder, by script, as the [Verdict record](#verdict-record)
+says: `node <this skill's folder>/scripts/rules.mjs record design --file <design spec folder>/verdicts.md --criterion R1 --verdict <the verdict
+exactly as the call carries it> --judged "<the edge and test verdicts named as evidence>" --input <design spec>#R1 --input <realization>#R1`.
+The script fills the commit, the date, and the hashes. Judge nothing and run no test: never change, question, or re-derive a verdict the call gives, and read no code
 (`spec.spec.md` E78). An `unevaluated` verdict, for a criterion with no collaboration graph or a collaboration marked thin, is recorded
-as carried. Change no statement. Return the rows you wrote.
+as carried. Change no statement. Return the rows the script printed.
 
 ### Write recording the Oracle's thin finding
 
@@ -134,16 +137,16 @@ The workflow sends the Oracle's finding on a design criterion's collaboration: t
 file), and thin or no longer thin (`spec.spec.md` E79). The finding is the coverage mark of parent R208, which
 the workflow later sends to `implement` with its Ask.
 
-1. Thin: write one row for the criterion into the `## Coverage marks` section of `verdicts.md` in the design spec
-   folder, after the verdict table (add the section when it is missing), as the [Verdict record](#verdict-record)
-   says: the criterion, `thin`, what the Oracle found, the date, the commit HEAD, and the hashes of the row's inputs,
-   the criterion's statement in the design spec and its section in the realization (`--input <design spec>#R1 --input
-   <realization>#R1`). Name the realization's path to the script and never open it. When the
-   criterion already has a row, replace it.
-2. No longer thin: remove the criterion's row.
+1. Thin: write the criterion's row into the `## Coverage marks` section of `verdicts.md` in the design spec
+   folder by script, as the [Verdict record](#verdict-record) says: `node <this skill's folder>/scripts/rules.mjs record thin --file <design
+   spec folder>/verdicts.md --criterion R1 --found "<what the Oracle found>" --input <design spec>#R1 --input <realization>#R1`. Name the
+   realization's path to the script and never open it. The script adds the section when it is missing and replaces a
+   row the criterion already has.
+2. No longer thin: remove the criterion's row with `node <this skill's folder>/scripts/rules.mjs record thin --remove --file <design spec
+   folder>/verdicts.md --criterion R1`.
 
 Change no verdict row and no statement, judge nothing, and never open `realization.md`: the Oracle's words are all
-you record. Return the row you wrote or removed.
+you record. Return the row the script printed, or the removal it reported.
 
 ## Reconcile
 
@@ -182,16 +185,18 @@ tentative first.
 Each rung keeps its own verdict record beside its spec. This one is `verdicts.md` in the design spec folder, written by a Write recording design verdicts; `implement` writes the functional record beside the functional spec. One row per criterion: the ID, the verdict
 (`holds`, `known-issue`, `strained`, `flaky`, `unevaluated`, or `declined`), what it judged, and the date. `strained` is an
 unmet criterion, of the kind C22 of the criteria governance (`.agents/spec/governances/criteria-governance.md`) gives;
-`declined` comes only from the Council (C24), and `known-issue` only from the Council with its reason (R173), never from the test runner. Each row records the commit its check ran at and, in its last column, `Inputs`, the hashes of its inputs (R196): for
-a design row, the criterion's statement in the design spec and its section in the realization, written
-`<file>#R1`. Run `node <this skill's folder>/scripts/rules.mjs hash --input
-<path>...` for the cell, with the paths as they are at the commit the row records. A design row
+`declined` comes only from the Council (C24), and `known-issue` only from the Council with its reason (R173), never from the test runner.
+
+You never type a row. The columns, their order, the commit, the date, and the hashes of the row's inputs (R196) are the
+script's: `node <this skill's folder>/scripts/rules.mjs record design|thin ...`, as `src/verdicts/record.spec.md` says. You give
+it the words only a Write carries: the criterion, the verdict, what it judged, the reason, and the inputs, which for a design
+row are the criterion's statement in the design spec and its section in the realization, written `<file>#R1`
+(`--input <design spec>#R1 --input <realization>#R1`). The script writes the commit as HEAD and the date as today. A design row
 also names the edge and test verdicts it rests on. Beneath the verdict table, a `## Coverage marks` section holds the
-Oracle's thin finding, one row per criterion (`| Criterion | Mark | Found | Date | Commit | Inputs |`, the mark always
-`thin`); it is not a verdict, and a row of it goes stale as a verdict row does, when the design spec or the realization no
-longer hashes as recorded; naming the criterion's own statement and section keeps a change to another criterion from
-making it stale. A row stands while every input still hashes as recorded (R82), whatever commits came
-since, and `node <this skill's folder>/scripts/rules.mjs stale --recorded <the row's Inputs cell>` says so; a row with no
+Oracle's thin finding, one row per criterion, written by `record thin`; it is not a verdict, and a row of it goes stale as a
+verdict row does, when the design spec or the realization no longer hashes as recorded; naming the criterion's own
+statement and section keeps a change to another criterion from making it stale. A row stands while every input still
+hashes as recorded (R82), whatever commits came since, and `node <this skill's folder>/scripts/rules.mjs stale --recorded <the row's Inputs cell>` says so; a row with no
 hashes, as one written by commit only, is stale and unknown. The workflow asks `implement` for the verdict again on each change, so this record never decides a verdict
 on its own.
 

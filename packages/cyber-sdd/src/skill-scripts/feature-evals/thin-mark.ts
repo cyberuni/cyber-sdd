@@ -1,30 +1,22 @@
 // The archive feature whose R1 collaboration the Oracle found thin, which `spec` recorded as a coverage mark row in
 // the design spec's verdicts.md, as of the current commit, with the hashes of its inputs.
 import { readFileSync, writeFileSync } from 'node:fs'
-import { formatInputs, hashInputs } from '../../verdicts/hash.js'
+import { writeRow } from '../../verdicts/record.js'
 import { git, installStubs } from './setup.js'
 
 /** Records the mark row of R1 and commits it, tags that commit `base`, and installs the stubs. With `reworded`, R1's statement is changed in a later commit, so the row is stale. */
 export function recordThinMark(options: { reworded: boolean }): void {
 	const commit = git('rev-parse', '--short', 'HEAD')
-	// The row's inputs, as `rules.mjs hash` records them: R1's statement in the design spec and its section in the realization.
-	const inputs = formatInputs(
-		hashInputs('.', ['.agents/spec/archive/README.md#R1', '.agents/spec/archive/realization.md#R1']),
-	)
-	writeFileSync(
-		'.agents/spec/archive/verdicts.md',
-		`# Verdicts: archive
-
-| Criterion | Verdict | Judged | Date | Commit | Reason | Inputs |
-| --- | --- | --- | --- | --- | --- | --- |
-
-## Coverage marks
-
-| Criterion | Mark | Found | Date | Commit | Inputs |
-| --- | --- | --- | --- | --- | --- |
-| R1 | thin | the one edge's test checks only that the branch is named, and cannot show R1 is carried out | 2026-11-30 | ${commit} | ${inputs} |
-`,
-	)
+	// The row's inputs, as `rules.mjs record thin` hashes them: R1's statement in the design spec and its section in the realization.
+	writeRow({
+		file: '.agents/spec/archive/verdicts.md',
+		kind: 'thin',
+		criterion: 'R1',
+		found: "the one edge's test checks only that the branch is named, and cannot show R1 is carried out",
+		inputs: ['.agents/spec/archive/README.md#R1', '.agents/spec/archive/realization.md#R1'],
+		commit,
+		date: '2026-11-30',
+	})
 	git('add', '-A')
 	git('commit', '-q', '-m', 'record the archive R1 coverage mark')
 	if (options.reworded) {

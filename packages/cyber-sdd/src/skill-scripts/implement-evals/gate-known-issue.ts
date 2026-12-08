@@ -3,7 +3,7 @@
 // the model starts. The fixture is committed; E1's row reads `known-issue`, marked by the Council, and is committed.
 import { commitAll, head, writeRecord } from './record.js'
 
-writeRecord('src/archive.verdicts.md', 'archive', [
+writeRecord('src/archive.verdicts.md', [
 	{
 		criterion: 'E1',
 		case: 'test: E1: a merged branch is returned under archive/',

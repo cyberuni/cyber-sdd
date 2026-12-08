@@ -352,7 +352,7 @@ from parent R178): one row per criterion beside the functional spec, holding its
 (the edges it covers are read from the case), its verdict, the commit its check ran at, the date, the unsettled
 statements a `holds` rests on, and the hashes of its inputs (parent R196). The inputs are the criterion's spec file, its
 mapped code, and its check; `rules.mjs hash` computes the `Inputs` cell, the last column, and `rules.mjs stale
---recorded` compares it with the files now (the piece spec is `src/verdicts/hash.spec.md`). A row stands only while
+--recorded` compares it with the files now (the piece spec is `src/verdicts/hash.spec.md`). `rules.mjs record functional` writes the row, with its columns, the commit, the date, and the hashes (the piece spec is `src/verdicts/record.spec.md`). A row stands only while
 every input still hashes as recorded, whatever commits came since; otherwise the row reads as unevaluated, and so does
 a row that records no hashes, as a row written by commit only did. E39 to E41 read it at the base.
 

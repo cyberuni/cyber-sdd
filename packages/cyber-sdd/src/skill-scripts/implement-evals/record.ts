@@ -2,7 +2,7 @@
 // repository holding the case's files in one commit, before the model starts.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
-import { formatInputs, hashInputs } from '../../verdicts/hash.js'
+import { writeRow } from '../../verdicts/record.js'
 import { git } from '../feature-evals/setup.js'
 
 export const recordDate = '2026-11-30'
@@ -30,22 +30,22 @@ export function commitAll(message: string): void {
 	git('commit', '-q', '-m', message)
 }
 
-/** Writes a verdict record: one row per criterion, as the implement skill's Gate records them, with the hashes of its inputs. */
-export function writeRecord(path: string, name: string, rows: Row[]): void {
+/** Writes a verdict record: one functional row per criterion, through the writer the skills call (record.spec.md), at the row's commit and the fixed record date. */
+export function writeRecord(path: string, rows: Row[]): void {
 	const spec = path.replace(/\.verdicts\.md$/, '.spec.md')
-	const lines = rows.map((row) => {
-		const inputs = formatInputs(hashInputs('.', row.inputs ?? [spec]))
-		return `| ${row.criterion} | ${row.case} | ${row.verdict} | ${row.commit} | ${recordDate} |  | ${row.reason ?? ''} | ${inputs} |`
-	})
-	write(
-		path,
-		`# Verdicts: ${name}
-
-| Criterion | Case | Verdict | Commit | Date | Unsettled | Reason | Inputs |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-${lines.join('\n')}
-`,
-	)
+	for (const row of rows) {
+		writeRow({
+			file: path,
+			kind: 'functional',
+			criterion: row.criterion,
+			case: row.case,
+			verdict: row.verdict,
+			reason: row.reason,
+			inputs: row.inputs ?? [spec],
+			commit: row.commit,
+			date: recordDate,
+		})
+	}
 }
 
 /** Writes a file, making its folder first. */

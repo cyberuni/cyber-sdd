@@ -153,6 +153,15 @@ function installEvalTools(self = process.argv[1], real = process.execPath) {
 //#region src/skill-scripts/feature-evals/tool-mode.ts
 const code = runTool(process.argv.slice(2));
 if (code !== void 0) process.exit(code);
+Object.fromEntries([
+	"strained",
+	"flaky",
+	"unevaluated",
+	"declined",
+	"known-issue",
+	"known-failing",
+	"holds"
+].map((v, i) => [v, i]));
 //#endregion
 //#region src/skill-scripts/feature-evals/setup.ts
 /** Runs git in the run folder as the setup's own committer, and returns its trimmed output. */

@@ -91,3 +91,72 @@ describe('each skill script serves only the subcommands its skill calls (R202)',
 		expect(runIn('config-sdd', cwd, 'config', 'get', 'flakyReruns').code).toBe(0)
 	})
 })
+
+describe('rules.mjs record (record.spec.md)', () => {
+	const recorded = (skill: string, kind: string) => {
+		const cwd = project({ 'a.md': 'one', 'src/archive.spec.md': 'spec' })
+		spawnSync('git', ['init', '-q'], { cwd })
+		spawnSync('git', ['-c', 'user.email=a@b.c', '-c', 'user.name=a', 'commit', '-q', '--allow-empty', '-m', 'init'], {
+			cwd,
+		})
+		return {
+			cwd,
+			r: runIn(
+				skill,
+				cwd,
+				'record',
+				kind,
+				'--file',
+				'src/archive.verdicts.md',
+				'--criterion',
+				'E1',
+				'--case',
+				'test: E1',
+				'--verdict',
+				'holds',
+				'--input',
+				'a.md',
+			),
+		}
+	}
+	it.each(['spec', 'implement'])(
+		'UC1: %s writes a functional row with HEAD, the date, and the hashes filled in',
+		(skill) => {
+			const { r } = recorded(skill, 'functional')
+			expect(r.code).toBe(0)
+			const out = JSON.parse(r.out)
+			expect(out).toMatchObject({ action: 'added', row: { Criterion: 'E1', Verdict: 'holds', Unsettled: 'none' } })
+			expect(out.row.Inputs).toMatch(/^a\.md@[0-9a-f]{12}$/)
+			expect(out.row.Commit).toMatch(/^[0-9a-f]{7,}$/)
+		},
+	)
+	it('UC1: a verdict the record does not know is a usage error', () => {
+		const { cwd } = recorded('implement', 'functional')
+		const r = runIn(
+			'implement',
+			cwd,
+			'record',
+			'functional',
+			'--file',
+			'x.verdicts.md',
+			'--criterion',
+			'E1',
+			'--case',
+			'c',
+			'--verdict',
+			'passed',
+			'--input',
+			'a.md',
+		)
+		expect(r.code).toBe(2)
+		expect(r.err).toContain('unknown verdict')
+	})
+	it('UC3: thin marks a criterion and --remove clears it', () => {
+		const { cwd } = recorded('spec', 'functional')
+		const file = ['--file', '.agents/spec/archive/verdicts.md', '--criterion', 'R1']
+		expect(
+			JSON.parse(runIn('spec', cwd, 'record', 'thin', ...file, '--found', 'thin', '--input', 'a.md').out).action,
+		).toBe('added')
+		expect(JSON.parse(runIn('spec', cwd, 'record', 'thin', '--remove', ...file).out).action).toBe('removed')
+	})
+})

@@ -2,9 +2,9 @@
 // Compiled by `universal-plugin plugin build` from src/skill-scripts/implement-evals/gate-flaky.ts. Edit the source, not this file.
 globalThis.__SKILL_SCRIPT__ = {"package":null,"bin":null,"version":"0.2.0","entry":"skills/implement/evals/setup/gate-flaky-stays.mjs","commands":{}};
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { createHash } from "node:crypto";
+import { basename, dirname, join, resolve } from "node:path";
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 //#region src/verdicts/hash.ts
 const sha = (data) => createHash("sha256").update(data).digest("hex").slice(0, 12);
 const SKIPPED = /* @__PURE__ */ new Set([".git", "node_modules"]);
@@ -65,6 +65,236 @@ function formatInputs(hashes) {
 	return hashes.map((h) => `${h.path}@${h.hash}`).join("; ");
 }
 //#endregion
+//#region src/verdicts/verdicts.ts
+const VERDICTS = [
+	"strained",
+	"flaky",
+	"unevaluated",
+	"declined",
+	"known-issue",
+	"known-failing",
+	"holds"
+];
+function isVerdict(value) {
+	return VERDICTS.includes(value);
+}
+Object.fromEntries(VERDICTS.map((v, i) => [v, i]));
+//#endregion
+//#region src/verdicts/record.ts
+/** The columns of each kind of row, in order (E1, E3, E4). `Inputs` is always last (E5). */
+const columns = {
+	functional: [
+		"Criterion",
+		"Case",
+		"Verdict",
+		"Commit",
+		"Date",
+		"Judge",
+		"Unsettled",
+		"Reason",
+		"Inputs"
+	],
+	design: [
+		"Criterion",
+		"Verdict",
+		"Judged",
+		"Date",
+		"Commit",
+		"Reason",
+		"Inputs"
+	],
+	thin: [
+		"Criterion",
+		"Mark",
+		"Found",
+		"Date",
+		"Commit",
+		"Inputs"
+	]
+};
+const MARKS = "## Coverage marks";
+/** Splits a table line into its cells, keeping `\|` inside a cell. */
+function cells(line) {
+	const out = [];
+	let cell = "";
+	const body = line.trim().replace(/^\|/, "").replace(/\|$/, "");
+	for (let i = 0; i < body.length; i++) {
+		const c = body[i];
+		if (c === "\\" && body[i + 1] === "|") {
+			cell += "|";
+			i++;
+		} else if (c === "|") {
+			out.push(cell.trim());
+			cell = "";
+		} else cell += c;
+	}
+	out.push(cell.trim());
+	return out;
+}
+/** Reads each table of a record, by its column names (E21). A column the format does not name is an error. */
+function parseRecord(text) {
+	const lines = text.split(/\r?\n/);
+	const parsed = {
+		name: /^# Verdicts: (.+?)\s*$/m.exec(text)?.[1],
+		verdicts: [],
+		marks: [],
+		kind: void 0
+	};
+	let inMarks = false;
+	for (let i = 0; i < lines.length; i++) {
+		const line = lines[i];
+		if (line.startsWith("## ")) inMarks = line.trim() === MARKS;
+		if (!line.startsWith("|") || !(lines[i + 1] ?? "").startsWith("| ---")) continue;
+		const header = cells(line);
+		const kind = inMarks ? "thin" : header.includes("Case") ? "functional" : "design";
+		const known = columns[kind];
+		const unknown = header.filter((h) => !known.includes(h));
+		if (unknown.length > 0) throw new Error(`the record has a column the format does not name: ${unknown.join(", ")}`);
+		const rows = [];
+		for (i += 2; i < lines.length && lines[i].startsWith("|"); i++) {
+			const values = cells(lines[i]);
+			rows.push(Object.fromEntries(header.map((h, at) => [h, values[at] ?? ""])));
+		}
+		i--;
+		if (kind === "thin") parsed.marks = rows;
+		else {
+			parsed.verdicts = rows;
+			parsed.kind = kind;
+		}
+	}
+	return parsed;
+}
+const cell = (text) => (text ?? "").replace(/\s*\r?\n\s*/g, " ").replace(/\|/g, "\\|");
+function table(kind, rows) {
+	const cols = columns[kind];
+	return [
+		`| ${cols.join(" | ")} |`,
+		`| ${cols.map(() => "---").join(" | ")} |`,
+		...rows.map((row) => `| ${cols.map((c) => cell(row[c])).join(" | ")} |`)
+	].join("\n");
+}
+/** The text of a record (E6, E20). */
+function renderRecord(record) {
+	const parts = [`# Verdicts: ${record.name}`, table(record.kind, record.verdicts)];
+	if (record.marks.length > 0) parts.push(`${MARKS}\n\n${table("thin", record.marks)}`);
+	return `${parts.join("\n\n")}\n`;
+}
+function head$1(root) {
+	return execFileSync("git", [
+		"rev-parse",
+		"--short",
+		"HEAD"
+	], {
+		cwd: root,
+		encoding: "utf8"
+	}).trim();
+}
+function today() {
+	const d = /* @__PURE__ */ new Date();
+	const two = (n) => String(n).padStart(2, "0");
+	return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`;
+}
+/** The name in the title of a new record (E24). */
+function recordName(file) {
+	const base = basename(file);
+	return base === "verdicts.md" ? basename(dirname(resolve(file))) : base.replace(/\.verdicts\.md$/, "");
+}
+function upsert(rows, row) {
+	const at = rows.findIndex((r) => r.Criterion === row.Criterion);
+	if (at < 0) {
+		rows.push(row);
+		return "added";
+	}
+	rows[at] = row;
+	return "replaced";
+}
+/** Writes one row into a record, making the record when it is missing, and returns what was done (UC1 to UC3). */
+function writeRow(options) {
+	const root = options.root ?? process.cwd();
+	const path = join(root, options.file);
+	const { kind } = options;
+	if (options.criterion === "") throw new Error("the criterion is required");
+	const parsed = existsSync(path) ? parseRecord(readFileSync(path, "utf8")) : void 0;
+	const recordKind = kind === "functional" ? "functional" : "design";
+	if (parsed?.kind !== void 0 && parsed.kind !== recordKind) throw new Error(`${options.file} is a ${parsed.kind} record, and a ${kind} row belongs to a ${recordKind} one`);
+	const record = {
+		name: parsed?.name ?? recordName(path),
+		kind: recordKind,
+		verdicts: parsed?.verdicts ?? [],
+		marks: parsed?.marks ?? []
+	};
+	const save = (result) => {
+		mkdirSync(dirname(path), { recursive: true });
+		writeFileSync(path, renderRecord(record));
+		return result;
+	};
+	if (options.remove) {
+		if (kind !== "thin") throw new Error("only a thin mark row is removed");
+		const at = record.marks.findIndex((r) => r.Criterion === options.criterion);
+		if (at < 0) return {
+			file: options.file,
+			kind,
+			action: "unchanged"
+		};
+		record.marks.splice(at, 1);
+		return save({
+			file: options.file,
+			kind,
+			action: "removed"
+		});
+	}
+	const inputs = options.inputs ?? [];
+	if (inputs.length === 0) throw new Error("a row needs at least one input to hash");
+	const common = {
+		Criterion: options.criterion,
+		Date: options.date ?? today(),
+		Commit: options.commit ?? head$1(root),
+		Inputs: formatInputs(hashInputs(root, inputs))
+	};
+	let row;
+	let rows;
+	if (kind === "thin") {
+		if (!options.found) throw new Error("a thin mark needs what the Oracle found");
+		row = {
+			...common,
+			Mark: "thin",
+			Found: options.found
+		};
+		rows = record.marks;
+	} else {
+		const verdict = options.verdict;
+		if (verdict === void 0 || !isVerdict(verdict)) throw new Error(`unknown verdict: ${verdict ?? "(missing)"}`);
+		if ((verdict === "known-issue" || verdict === "known-failing") && !options.reason) throw new Error(`a ${verdict} row needs its reason`);
+		if (kind === "functional") {
+			if (!options.case) throw new Error("a functional row names the test or eval case it records");
+			row = {
+				...common,
+				Case: options.case,
+				Verdict: verdict,
+				Judge: options.judge ?? "",
+				Unsettled: options.unsettled ?? (verdict === "holds" ? "none" : ""),
+				Reason: options.reason ?? ""
+			};
+		} else {
+			if (!options.judged) throw new Error("a design row names what it judged");
+			row = {
+				...common,
+				Verdict: verdict,
+				Judged: options.judged,
+				Reason: options.reason ?? ""
+			};
+		}
+		rows = record.verdicts;
+	}
+	const action = upsert(rows, row);
+	return save({
+		file: options.file,
+		kind,
+		action,
+		row
+	});
+}
+//#endregion
 //#region src/skill-scripts/feature-evals/setup.ts
 /** Runs git in the run folder as the setup's own committer, and returns its trimmed output. */
 function git(...args) {
@@ -88,27 +318,24 @@ function commitAll(message) {
 	git("add", "-A");
 	git("commit", "-q", "-m", message);
 }
-/** Writes a verdict record: one row per criterion, as the implement skill's Gate records them, with the hashes of its inputs. */
-function writeRecord(path, name, rows) {
+/** Writes a verdict record: one functional row per criterion, through the writer the skills call (record.spec.md), at the row's commit and the fixed record date. */
+function writeRecord(path, rows) {
 	const spec = path.replace(/\.verdicts\.md$/, ".spec.md");
-	write(path, `# Verdicts: ${name}
-
-| Criterion | Case | Verdict | Commit | Date | Unsettled | Reason | Inputs |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-${rows.map((row) => {
-		const inputs = formatInputs(hashInputs(".", row.inputs ?? [spec]));
-		return `| ${row.criterion} | ${row.case} | ${row.verdict} | ${row.commit} | ${recordDate} |  | ${row.reason ?? ""} | ${inputs} |`;
-	}).join("\n")}
-`);
-}
-/** Writes a file, making its folder first. */
-function write(path, text) {
-	mkdirSync(dirname(path), { recursive: true });
-	writeFileSync(path, text);
+	for (const row of rows) writeRow({
+		file: path,
+		kind: "functional",
+		criterion: row.criterion,
+		case: row.case,
+		verdict: row.verdict,
+		reason: row.reason,
+		inputs: row.inputs ?? [spec],
+		commit: row.commit,
+		date: recordDate
+	});
 }
 //#endregion
 //#region src/skill-scripts/implement-evals/gate-flaky.ts
-writeRecord("src/archive.verdicts.md", "archive", [{
+writeRecord("src/archive.verdicts.md", [{
 	criterion: "E1",
 	case: "test: E1: a merged branch is returned under archive/",
 	verdict: "flaky",

@@ -8,7 +8,7 @@ import { commitAll, head, write, writeRecord } from './record.js'
 writeExportEvals('both')
 commitAll('export: add the evals')
 const checked = head()
-writeRecord('skills/export/export.verdicts.md', 'export', [
+writeRecord('skills/export/export.verdicts.md', [
 	{ criterion: 'E1', case: 'eval: export-rows', verdict: 'strained', commit: checked },
 	{ criterion: 'E2', case: 'eval: export-empty', verdict: 'holds', commit: checked },
 ])

@@ -3,7 +3,7 @@
 // model starts. The fixture is committed; E1's row reads `flaky` at that commit, and the record is committed.
 import { commitAll, head, writeRecord } from './record.js'
 
-writeRecord('src/archive.verdicts.md', 'archive', [
+writeRecord('src/archive.verdicts.md', [
 	{ criterion: 'E1', case: 'test: E1: a merged branch is returned under archive/', verdict: 'flaky', commit: head() },
 ])
 commitAll('record E1 flaky')

@@ -1,13 +1,14 @@
 // The deterministic verdict rules (parent spec R184) as a CLI. It parses arguments and prints JSON; the rules are in src/verdicts/.
 // This is the one shared source (R201): the table of subcommands. Each skill's own entry, src/skill-scripts/rules/<skill>.ts,
 // serves only the subcommands its skill text calls (R202); any other is the usual usage error.
-// Full usage: rules.mjs roll-up [--thin] <verdict>... | gate <verdict>... | hash --input <path>... | stale --recorded <the row's Inputs cell>
+// Full usage: rules.mjs record functional|design|thin --file <path> --criterion <id> ... (record.spec.md) | roll-up [--thin] <verdict>... | gate <verdict>... | hash --input <path>... | stale --recorded <the row's Inputs cell>
 //   | already-failing --base <verdict|none> --touched <yes|no> | flaky --result pass|fail ...
 //   | next --standing <verdict|none> --run <verdict> | config get <key> | config set <key> <value> [--user]
 import { execFileSync } from 'node:child_process'
 import { homedir } from 'node:os'
 import { type ConfigLocation, getConfig, isKey, setConfig } from '../verdicts/config.js'
 import { formatInputs, hashInputs, parseInputs, staleness } from '../verdicts/hash.js'
+import { writeRow } from '../verdicts/record.js'
 import {
 	alreadyFailing,
 	type BaseVerdict,
@@ -76,6 +77,32 @@ export const commands = {
 		})
 		const needed = Number(getConfig('flakyReruns', location()).value)
 		return flakyRerun(results, needed)
+	},
+	record: (args: Args) => {
+		const { flags, rest } = parse(args, ['remove'])
+		const kind = rest[0]
+		if (kind !== 'functional' && kind !== 'design' && kind !== 'thin') {
+			throw new UsageError('record takes functional, design, or thin')
+		}
+		const optional = (name: string) => (flags.has(name) ? one(flags, name) : undefined)
+		try {
+			return writeRow({
+				file: one(flags, 'file'),
+				kind,
+				criterion: one(flags, 'criterion'),
+				verdict: optional('verdict'),
+				case: optional('case'),
+				judged: optional('judged'),
+				judge: optional('judge'),
+				unsettled: optional('unsettled'),
+				reason: optional('reason'),
+				found: optional('found'),
+				inputs: flags.get('input'),
+				remove: flags.has('remove'),
+			})
+		} catch (e) {
+			throw new UsageError(e instanceof Error ? e.message : String(e))
+		}
 	},
 	next: (args: Args) => {
 		const { flags } = parse(args)

@@ -505,7 +505,8 @@ flowchart TD
   2026-12-03, Q137 O136): a Write from the workflow carries each touched design criterion's verdict as `implement`
   returned it, with the edge and test verdicts that are its evidence, and `spec` writes one row per design criterion
   to the design spec folder's `verdicts.md`, naming that evidence, with the commit, the date, and the hashes of its
-  inputs (parent R196), and returns the rows it wrote.
+  inputs (parent R196), and returns the rows it wrote. `rules.mjs record design` and `record thin` write a row, with its
+  columns and what they hold (the piece spec is `src/verdicts/record.spec.md`).
 - E78 (directed; the Council 2026-12-01, Q119 O102; from parent R192, R112; replaces `spec.spec.md` E62 to E66 and E70
   to E72, which moved to `implement.spec.md` E68 to E76): `spec` judges nothing and runs no test: it records each
   verdict as the call carries it, including `unevaluated` for a criterion with no collaboration graph or a collaboration marked thin,

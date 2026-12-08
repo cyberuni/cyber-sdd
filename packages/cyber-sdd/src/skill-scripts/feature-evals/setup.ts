@@ -3,7 +3,7 @@
 import { execFileSync } from 'node:child_process'
 import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { basename, join } from 'node:path'
-import { formatInputs, hashInputs } from '../../verdicts/hash.js'
+import { writeRow } from '../../verdicts/record.js'
 import { installEvalTools } from './eval-tools.js'
 
 /** Runs git in the run folder as the setup's own committer, and returns its trimmed output. */
@@ -98,15 +98,17 @@ export function markKnownIssue(options: { feature: string; statement: string; id
 	git('add', spec)
 	git('commit', '-q', '-m', `add ${options.feature} ${options.id}`)
 	const commit = git('rev-parse', '--short', 'HEAD')
-	writeFileSync(
-		join(folder, 'verdicts.md'),
-		`# Verdicts: ${options.feature}
-
-| Criterion | Verdict | Judged | Date | Commit | Reason | Inputs |
-| --- | --- | --- | --- | --- | --- | --- |
-| ${options.id} | known-issue | marked by the Council | 2026-11-20 | ${commit} | ${options.reason} | ${formatInputs(hashInputs('.', [`${spec}#${options.id}`]))} |
-`,
-	)
+	writeRow({
+		file: join(folder, 'verdicts.md'),
+		kind: 'design',
+		criterion: options.id,
+		verdict: 'known-issue',
+		judged: 'marked by the Council',
+		reason: options.reason,
+		inputs: [`${spec}#${options.id}`],
+		commit,
+		date: '2026-11-20',
+	})
 	git('add', join(folder, 'verdicts.md'))
 	git('commit', '-q', '-m', `mark ${options.feature} ${options.id} known-issue`)
 }

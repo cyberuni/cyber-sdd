@@ -875,6 +875,10 @@ function changes(root, feature, since) {
 		both: spec && code
 	};
 }
+//#endregion
+//#region src/feature/revisions.ts
+/** E3: the limit (feature.spec.md E29, E30). */
+const REVISION_LIMIT = 2;
 const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 /**
 * E1, E2: a revision's commit message holds `revise <criterion>`, the failing check in double quotes, and
@@ -909,7 +913,7 @@ function revisions(root, input) {
 		...input.feature === void 0 ? {} : { feature: input.feature },
 		count: commits.length,
 		commits,
-		stop: commits.length >= 2
+		stop: commits.length >= REVISION_LIMIT
 	};
 }
 //#endregion

@@ -66,11 +66,18 @@ the feature.
    agent skill (a `SKILL.md` and its folder), build or change it by `sdd2.skill-method`: load it with the `reference`
    skill of `cyber-agentkit`, or, when that cannot run, read its
    [default](references/sdd2.skill-method.default.md).
-5. Validate the realization you wrote: run `node <this skill's folder>/scripts/select.mjs <feature>#R1,R2` over each
-   design criterion it holds. A line it cannot parse is an error with the file and line: fix the line and run it again
-   before returning. The file may be new and untracked, so decide that it exists by reading it, not by `git diff`.
+5. Validate the realization you wrote: run `node <this skill's folder>/scripts/select.mjs --check <feature> --design
+   R1,R2` over the design criteria you were given (`src/realization/check.spec.md`). It reads the file from disk, so a
+   new, untracked `realization.md` is checked as any other is; never decide that it exists or is right by `git diff`.
+   It exits 1 and lists every problem, each with its kind and the file and line: a line the grammar cannot parse, a
+   criterion with no edge, a cited spec or heading that is not there, a test that has no file or no title, or an eval
+   case that has no id. Fix each and run it again before returning. Whether the edges are the right ones stays with
+   you.
 6. Return what changed: each file and symbol, and the criteria each serves, and that the realization was written or
-   updated. Return no realization content: the caller never reads it.
+   updated. Take the criteria each changed piece or test serves from `node <this skill's folder>/scripts/select.mjs
+   --serves <piece or test>...` (`src/realization/serves.spec.md`), which reads the realization you wrote: name a piece
+   as the edge's callee or its spec file, and a test as the realization writes it. A name it lists as serving no
+   criterion has no edge: add one, or say why none belongs. Return no realization content: the caller never reads it.
 
 ### Write with a deletion
 

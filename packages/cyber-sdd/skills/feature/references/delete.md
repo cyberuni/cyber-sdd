@@ -20,9 +20,13 @@ Arguments: `<feature>`. `/feature remove` is an alias.
    updates the code that referred to what it removed. `implement` removes the feature's `realization.md` and its own verdict record with it.
 2. **Reconcile both rungs** runs as `SKILL.md` says. Reconcile the changed code of other features as an
    implementation edit, and the revised statements of other features through `spec`.
-3. **Look for what remains.** Search the project's specs, code, and tests for the deleted feature's name and its removed
-   files; never open a `realization.md` (`feature.spec.md` E17). Send each remaining reference to the controller whose
-   set holds it, and repeat until none remains. `implement` searches the realizations and verdict records itself.
+3. **Look for what remains.** Run `node <this skill's folder>/scripts/rules.mjs leftovers <feature> --file <removed
+   path>... --in spec,code,test,document` (`src/delete/leftovers.spec.md`), with each path `implement` reported as
+   removed. It lists each line that still names the feature or a removed file, by kind, and each path that should be
+   gone and is not, and exits 1 until none remains. It reads no `realization.md` for you, and never open one
+   (`feature.spec.md` E17). Judge each hit of the bare name: it may be the word and not the feature. Send each remaining
+   reference to the controller whose set holds it, and run it again until none remains. `implement` searches the
+   realizations and verdict records itself.
 4. **Route the criteria down, run `implement`, and carry the verdicts up** run as `SKILL.md` says, for the criteria of
    the other features the change touched, the gate by `scripts/rules.mjs` and each design criterion's verdict, as `implement` returned it, sent to `spec` as a
    Write. A failure already there at the change's base is reported apart.

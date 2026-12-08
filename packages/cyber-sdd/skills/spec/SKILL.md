@@ -64,7 +64,10 @@ Put one capability in one folder: `README.md` holds the spec, its decision graph
 
 **Give every item of these lists an ID** a reader can cite: `N1` for a non-goal, `K1` for a key term, `A1` for an actor and
 `A1.1` for its goal, `UC1` for a use case and `UC1.1` for its extension, `R1` for a criterion, `E1` for a graph edge,
-`Q1` for an open question. An ID is never reused: a removed item retires its ID.
+`Q1` for an open question. An ID is never reused: a removed item retires its ID. Take the next free ID with `node <this
+skill's folder>/scripts/rules.mjs next-id <README.md> <prefix>` (`R`, `K`, `E`, or `UC1` for the next extension of `UC1`), with
+`--also <file>` for each other file of a split spec: it counts retired and removed IDs, so never pick one by eye
+(`src/spec/ids.spec.md`).
 
 **A bare ID is the spec's own.** When the spec links a source with its own IDs (a design record with `K1`, `R1`,
 `D1`), cite the source's IDs with its name, such as `scrum-system D4`. Reuse the IDs a source took from an
@@ -179,7 +182,7 @@ guess the build makes is a blind spot to fix or to ask. Follow
 ## Review
 
 Load the criteria reference and judge the spec against C1 to C10 in number order. A spec is ready when none of C1 to
-C10 fails, every check under [Validate](#validate) passes, and Open questions is empty.
+C10 fails, every check under [Validate](#validate) passes (`rules.mjs validate --ready` reports none failing), and Open questions is empty.
 
 Iterate before you present. After each judgment, fix every failing criterion in the spec yourself, then judge it again.
 Repeat a few times, stopping when none fails or when a round fixes nothing new. Churn signals misplacement: a
@@ -206,14 +209,19 @@ Follow [`references/derive-tests.md`](references/derive-tests.md).
 
 ## Validate
 
-Check the spec folder before you hand it back. A cold reader runs the same checks later against the folder and its
-git history, not against your report. Each line is pass or fail; `README.md` is the spec folder's.
+Check the spec folder before you hand it back, by script: `node <this skill's folder>/scripts/rules.mjs validate <spec folder>`,
+with `--ready` for a spec you present as ready, `--review-since <rev>` for a review run without the user, `--split <commit>`
+for a split commit, and `--tests <file or folder>` after Derive tests. It prints one result per check below, `pass`, `fail`
+with each finding and its line, `manual`, or `na`, and exits 1 when any check fails (`src/spec/validate.spec.md`). A
+check that is `manual` (V7, V8, and V12 for a criterion with no test named) you judge yourself from its line below; `na`
+means its condition was not given, so it did not run. A cold reader runs the same command later against the folder and its
+git history, not against your report. `README.md` is the spec folder's. The lines below say what each check is.
 
 - V1 A standalone or parent `README.md` has an H1 title followed by a one-sentence outcome, then these `##` sections
   in this order: What, Non-goals, Key terms, Actors and goals, Use cases, Decision graph (only when the behavior
   branches), Criteria, Open questions, References. A child's `README.md` has an H1 title with its own outcome, a link
   to the parent's terms, then Use cases, Decision graph (only when it holds edges of its own), Criteria, and Open
-  questions (`grep -n '^##\? ' README.md`).
+  questions.
 - V2 Every item under Non-goals, Key terms, Actors and goals, Use cases, Criteria, and Open questions, and every edge
   in the Decision graph section, starts with its ID (`N`, `K`, `A`, `UC`, `R`, `Q`, `E`), and no ID labels two items
   across the parent and its children.
@@ -225,7 +233,7 @@ git history, not against your report. Each line is pass or fail; `README.md` is 
 - V5 Every criterion cites a use case ID that exists; `UC*` is valid only in a parent, expands to every use case of
   the parent and its children, and fails when none exists. When the spec has a Decision graph section, every edge ID a
   criterion cites exists in it, and every outcome node in it is reached by an edge some criterion cites.
-- V6 `grep -nEi '\b(TBD|TODO)\b|not (yet )?built' README.md` finds nothing.
+- V6 No line of `README.md` matches `\b(TBD|TODO)\b|not (yet )?built`, in any case.
 - V7 No criterion names a source file, module, or internal function of the implementation, or pins an encoding (an
   exit number, a literal code or value, flag syntax, an output field or format, message wording) unless the actor's
   goal fails under some other stable encoding that keeps distinct outcomes distinct.
@@ -235,14 +243,14 @@ git history, not against your report. Each line is pass or fail; `README.md` is 
   `open`.
 - V10 A Review run without the user (headless, or read-only) added or removed no non-goal, actor, or use case: the
   diff of the spec over the review adds or removes no line that starts with an `N`, `A`, or `UC` ID.
-- V11 A split commit only moves lines. `git show -U0 --format= <commit> | grep -E '^[-+][^-+]' | cut -c2- | sort |
-  uniq -u` lists only the lines a split adds: each child's title and its link to the parent's terms, and the parent's
-  table of children.
+- V11 A split commit only moves lines: the lines `git show -U0 --format= <commit>` adds or removes once (a line both
+  removed and added cancels) are only the lines a split adds: each child's title and its link to the parent's terms, and
+  the parent's table of children.
 - V12 After Derive tests, every criterion ID, except those of a skill-instruction use case, names at least one test or
   group in the project's own suite, and no `.feature` file was added for an agent to run.
 - V13 No child spec folder is named for a delivery or layer (such as `cli`, `lib`, `library`, `skill`, `mcp`).
 - V14 A standalone or parent spec presented as ready has, under References, a link to a research artifact or a line
-  `Research: skipped, <reason>` with a reason (`grep -ni 'research' README.md` shows the line).
+  `Research: skipped, <reason>` with a reason.
 
 ## References
 
@@ -264,7 +272,8 @@ git history, not against your report. Each line is pass or fail; `README.md` is 
 Before reporting done, check each of these against the result. Report any that fails. Here `C1` to `C10` of the
 criteria reference are written `spec C1` to `spec C10`.
 
-- **C1.** Every check under Validate passes on the spec folder handed back, or the reply names each one that fails.
+- **C1.** `rules.mjs validate` reports no check failing on the spec folder handed back, each check it reports `manual` was
+  judged, and the reply names each one that fails.
 - **C2.** A spec presented as ready has no item under Open questions, and fails none of spec C1 to spec C10.
 - **C3.** A spec presented as ready links a research artifact under References or records `Research: skipped,
   <reason>`, and a Review of a spec with neither reports it failing spec C10 and V14.

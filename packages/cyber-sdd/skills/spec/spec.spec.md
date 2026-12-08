@@ -357,7 +357,8 @@ flowchart TD
 - E36 (directed; Q78, 2026-11-30; from R141): a feature already marked whose named replacement differs gets
   `replaced-by` changed, and the change recorded.
 - E37 (directed; the Council 2026-12-01, Q96, as the workflow design's R34; from R141): a Write with a deprecation for
-  a feature already marked, naming the same replacement or none, changes nothing, and the reply says so.
+  a feature already marked, naming the same replacement or none, changes nothing, and the reply says so. `rules.mjs
+  deprecate` makes the front matter edit of E34 to E37 (the piece spec is `src/spec/deprecate.spec.md`).
 
 On every path, it marks no functional spec, since one can serve several features, and changes no criterion
 (directed; Q78, 2026-11-30; from R141).
@@ -440,6 +441,7 @@ flowchart TD
 - E53 (approved; from R80; revised by the Council 2026-12-01, F36, parent R180, which leaves induced statements to
   E74; revised by the Council, Q152 O164, 2026-12-03, parent R180, which changes the older of two of any same unsettled
   state): between two of the same unsettled state other than induced, the older one is changed and the newer wins.
+  `rules.mjs repair` decides which statement E48 to E53 and E74 change (the piece spec is `src/spec/repair.spec.md`).
 - E74 (directed; the Council 2026-12-01, F36, parent R180, K2): between two conflicting induced statements, the newer
   induction overrides the older, so the older one is changed.
 
@@ -551,6 +553,21 @@ Asked to write, review, split, or preview a design spec, or to derive tests from
 mode of that name, induced from the `sdd2:spec` skill the spec design spec is a placeholder for; those modes are not
 the workflow's calls, so E67 does not apply to them (assumed; cold review 2026-12-05, from the spec design spec's
 placeholder).
+
+## Rules run by script
+
+The parts of the authoring modes and of the controller that need no judgment are subcommands of this skill's
+`scripts/rules.mjs` (parent R184, R194), each with its own piece spec and vitest tests:
+
+- `validate`, the structural checks V1 to V14 of `SKILL.md` (`src/spec/validate.spec.md`).
+- `statement` and `lint`, the statement line of parent R199 (`src/spec/statement.spec.md`).
+- `next-id`, the next free ID, counting retired and removed ones (`src/spec/ids.spec.md`).
+- `facts`, the IDs, states, sections, and links of a spec (`src/spec/facts.spec.md`).
+- `repair`, which statement of a conflict changes (`src/spec/repair.spec.md`).
+- `deprecate`, the front matter edit of E34 to E37 (`src/spec/deprecate.spec.md`).
+
+Whether a spec change is conservative stays with `spec`: parent K11 and E59, E60 disagree on a criterion added or reworded
+that is unsettled, so it is not a script yet.
 
 ## Retired statements
 

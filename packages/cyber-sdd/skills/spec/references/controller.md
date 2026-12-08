@@ -2,7 +2,9 @@
 
 When the workflow calls it, `spec` holds a feature's design spec consistent: it places statements, reconciles them, and
 records each design criterion's verdict, which `implement` returned over the feature's realization. It judges no criterion and rolls up none: only the test runner decides a criterion, and `implement` answers per design criterion. It never writes a file named `realization.md`; that is `implement`'s. It is the only writer of the design spec's statements; `implement` writes the functional spec's. Writing the spec's text follows the Write mode of
-`SKILL.md`; this file adds what the controller does around it.
+`SKILL.md`; this file adds what the controller does around it. Read a spec set with `node <this skill's folder>/scripts/rules.mjs facts
+<spec folder>`, not by parsing it: it prints the IDs per prefix, each statement with its state, the unsettled ones, the sections,
+and the links (`src/spec/facts.spec.md`).
 
 There are three call shapes: Ask, Write, and Reconcile. A call carries intent, or for a Write recording design
 verdicts the verdicts `implement` returned, and references to criteria (IDs and the spec file), never the criteria's
@@ -84,7 +86,9 @@ When the call names a feature to deprecate or delete (`spec.spec.md` E21 to E29)
 
 Receives the intent and references to the criteria above. Write each placed part as a statement with its ID and state,
 following the Write mode. Each statement cites where the words are (a commit, an issue, or the session) and quotes the
-words that decided its state, such as "likely" or "must". Return what you wrote. Only the session that talks with the
+words that decided its state, such as "likely" or "must". Write each line in the statement form `- <ID> (<state>[, <source>]…) <text>` (parent R199) with the
+next free ID from `rules.mjs next-id`, and run `node <this skill's folder>/scripts/rules.mjs lint <the spec file>` on what you wrote: it lists each malformed
+statement with its line (`src/spec/statement.spec.md`), and you fix each. Return what you wrote. Only the session that talks with the
 Council writes approved, directed, or tentative statements; a subagent writes induced or assumed ones and returns the
 rest for the session.
 
@@ -102,11 +106,12 @@ Two Writes carry more than intent. Each names the outcome it came from.
 
 ### Write with a deprecation or a deletion
 
-1. **A deprecation** (`spec.spec.md` E34 to E37). Set `deprecated: true` in the front matter of the feature's design
-   spec, and `replaced-by: <feature>` when the call named a replacement. Mark no functional spec and change no
-   criterion. When the feature is already marked and the replacement differs, change `replaced-by` and record the
-   change. When it is already marked and the call names the same replacement or none, change nothing, and say that
-   the feature is already deprecated and nothing changed.
+1. **A deprecation** (`spec.spec.md` E34 to E37). Run `node <this skill's folder>/scripts/rules.mjs deprecate <design spec folder>
+   [--replaced-by <feature>]`, with the replacement only when the call named one (`src/spec/deprecate.spec.md`). It sets
+   `deprecated: true` in the front matter of the feature's design spec, and `replaced-by: <feature>` for the named replacement; it marks
+   no functional spec and changes no criterion. When the feature is already marked and the replacement differs, it changes
+   `replaced-by` and prints the previous one, which you record as the change. When it is already marked and the call names the same replacement or none, it changes nothing: say that
+   the feature is already deprecated and nothing changed. Return the result it printed.
 2. **A deletion** (`spec.spec.md` E38 to E40). Remove the feature's spec folder. Revise each unsettled statement of another feature that
    refers to the deleted feature, as Reconcile does, and record each revision. Change no settled statement: return
    each one that refers to the deleted feature as a conflict.
@@ -160,7 +165,11 @@ Receives a change that landed in the spec set, or statements induced from code.
    The conflict names only the smallest set of statements that conflict, such as the changed statement and the one
    settled statement it contradicts, not every statement that mentions the same subject (parent R67, `spec.spec.md`
    E48).
-3. Repair a conflict only where every statement in it is unsettled: change the lowest-ranked statement, assumed first,
+3. Repair a conflict only where every statement in it is unsettled. `node <this skill's folder>/scripts/rules.mjs repair --a <state>
+   --a-date <date> --b <state> --b-date <date> [--evidence a|b|both|none]` says which statement changes, or that none does and where the
+   conflict goes, or `undecided` when two of one state have no differing dates (`src/spec/repair.spec.md`: find which is older from the
+   record on each or the commit that wrote it, and ask again); it edits nothing, and you
+   make the change it names. The rule it applies: change the lowest-ranked statement, assumed first,
    then induced, then tentative. Between two induced statements, change the older induction: the newer overrides it.
    Between two of another same state, change the older one: the newer wins. Change a tentative one only with
    evidence; when tentative statements conflict and nothing carries evidence that either is wrong, change neither:

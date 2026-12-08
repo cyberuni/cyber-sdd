@@ -1,0 +1,483 @@
+// The structural checks V1 to V14 of the `spec` skill's Validate (validate.spec.md), run over a spec folder.
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
+import { basename, dirname, join, resolve } from 'node:path'
+import {
+	type Doc,
+	definedIds,
+	git,
+	graph,
+	items,
+	leadingId,
+	links,
+	type Range,
+	read,
+	section,
+	specFile,
+} from './markdown.js'
+
+type Status = 'pass' | 'fail' | 'manual' | 'na'
+interface Finding {
+	line?: number
+	message: string
+}
+interface Check {
+	id: string
+	status: Status
+	findings: Finding[]
+	note?: string
+}
+export interface Options {
+	kind?: 'child' | 'standalone'
+	ready?: boolean
+	reviewSince?: string
+	split?: string
+	tests?: string[]
+}
+export interface Validation {
+	file: string
+	kind: 'child' | 'standalone'
+	checks: Check[]
+	summary: Record<Status, number>
+	ok: boolean
+}
+
+const STANDALONE = [
+	'What',
+	'Non-goals',
+	'Key terms',
+	'Actors and goals',
+	'Use cases',
+	'Decision graph',
+	'Criteria',
+	'Open questions',
+	'References',
+]
+const CHILD = ['Use cases', 'Decision graph', 'Criteria', 'Open questions']
+const PREFIX: [string, RegExp][] = [
+	['Non-goals', /^N\d+$/],
+	['Key terms', /^K\d+$/],
+	['Actors and goals', /^A\d+(\.\d+)?$/],
+	['Criteria', /^R\d+$/],
+	['Open questions', /^Q\d+$/],
+]
+const DELIVERY = ['cli', 'lib', 'library', 'skill', 'mcp']
+
+const check = (id: string, findings: Finding[], note?: string): Check => ({
+	id,
+	status: findings.length > 0 ? 'fail' : 'pass',
+	findings,
+	...(note ? { note } : {}),
+})
+const other = (id: string, status: Status, note: string, findings: Finding[] = []): Check => ({
+	id,
+	status,
+	findings,
+	note,
+})
+
+interface Spec {
+	file: string
+	dir: string
+	doc: Doc
+	kind: 'child' | 'standalone'
+	sec: (title: string, level?: number) => Range | undefined
+}
+
+function load(file: string, kind?: Options['kind']): Spec {
+	const doc = read(readFileSync(file, 'utf8'))
+	const toParent = links(doc).some(
+		(l) =>
+			/^\.\.\/(README\.md)?(#.*)?$/.test(l.target) &&
+			existsSync(resolve(dirname(file), l.target.split('#')[0] as string)),
+	)
+	return {
+		file,
+		dir: dirname(file),
+		doc,
+		kind: kind ?? (toParent ? 'child' : 'standalone'),
+		sec: (t, l) => section(doc, t, l),
+	}
+}
+
+/** The README.md of the parent and of each child folder, for the family of a spec (V2). */
+function family(s: Spec): Spec[] {
+	const root = s.kind === 'child' ? dirname(s.dir) : s.dir
+	const files = [join(root, 'README.md')]
+	for (const e of readdirSync(root, { withFileTypes: true })) {
+		if (e.isDirectory() && existsSync(join(root, e.name, 'README.md'))) files.push(join(root, e.name, 'README.md'))
+	}
+	return files
+		.filter((f) => existsSync(f))
+		.map((f) => (resolve(f) === resolve(s.file) ? s : load(f, f === join(root, 'README.md') ? 'standalone' : 'child')))
+}
+
+function useCases(s: Spec): { heading: number; id: string; title: string; end: number }[] {
+	const range = s.sec('Use cases')
+	if (!range) return []
+	const hs = s.doc.headings.filter((h) => h.level === 3 && h.line > range.from && h.line <= range.to)
+	return hs.map((h) => {
+		const next = s.doc.headings.find((x) => x.line > h.line && x.level <= 3)
+		return {
+			heading: h.line,
+			id: /^(UC\d+)\b/.exec(h.text)?.[1] ?? '',
+			title: h.text,
+			end: next ? next.line - 1 : s.doc.lines.length,
+		}
+	})
+}
+
+function v1(s: Spec): Check {
+	const f: Finding[] = []
+	const h1 = s.doc.headings.filter((h) => h.level === 1)
+	if (h1.length !== 1) f.push({ message: `expected one H1 title, found ${h1.length}` })
+	const first = h1[0]
+	if (first && s.kind === 'standalone') {
+		const body = s.doc.lines.slice(first.line).find((l) => l.trim() !== '')
+		if (body === undefined || /^(#|[-*|>]|```)/.test(body.trim()))
+			f.push({ line: first.line, message: 'no one-sentence outcome follows the title' })
+	}
+	if (first && s.kind === 'child' && !links(s.doc).some((l) => /^\.\./.test(l.target))) {
+		f.push({ line: first.line, message: "a child's README.md links the parent's terms" })
+	}
+	const want = s.kind === 'child' ? CHILD : STANDALONE
+	const got = s.doc.headings.filter((h) => h.level === 2)
+	let at = -1
+	for (const h of got) {
+		const i = want.findIndex((w) => w.toLowerCase() === h.text.toLowerCase())
+		if (i < 0) f.push({ line: h.line, message: `unexpected section: ${h.text}` })
+		else if (i <= at) f.push({ line: h.line, message: `section out of order: ${h.text}` })
+		else at = i
+	}
+	const optional = ['Decision graph']
+	for (const w of want) {
+		if (!optional.includes(w) && !got.some((h) => h.text.toLowerCase() === w.toLowerCase()))
+			f.push({ message: `missing section: ${w}` })
+	}
+	return check('V1', f, 'that the outcome is one sentence is not judged')
+}
+
+interface Defined {
+	id: string
+	file: string
+	line: number
+}
+
+function v2(s: Spec, fam: Spec[]): Check {
+	const f: Finding[] = []
+	for (const [title, pattern] of PREFIX) {
+		const range = s.sec(title)
+		if (!range) continue
+		for (const it of items(s.doc, range)) {
+			const id = leadingId(it.text)
+			if (!id || !pattern.test(id))
+				f.push({
+					line: it.line,
+					message: `${title}: item does not start with its ID (${pattern.source}): ${it.text.slice(0, 50)}`,
+				})
+		}
+	}
+	const uc = s.sec('Use cases')
+	if (uc) {
+		for (const h of s.doc.headings.filter((x) => x.level === 3 && x.line > uc.from && x.line <= uc.to)) {
+			if (!/^UC\d+\b/.test(h.text))
+				f.push({ line: h.line, message: `Use cases: heading does not start with its ID: ${h.text.slice(0, 50)}` })
+		}
+	}
+	const dg = s.sec('Decision graph')
+	if (dg) {
+		for (const e of graph(s.doc, dg).edges)
+			if (!e.id) f.push({ line: e.line, message: `Decision graph: edge has no ID: ${e.label || e.from}` })
+	}
+	const seen = new Map<string, Defined>()
+	for (const m of fam) {
+		for (const id of ownIds(m)) {
+			const prev = seen.get(id.id)
+			if (prev)
+				f.push({
+					line: id.line,
+					message: `${id.id} labels two items: ${basename(dirname(prev.file))}/${basename(prev.file)}:${prev.line} and ${basename(dirname(id.file))}/${basename(id.file)}:${id.line}`,
+				})
+			else seen.set(id.id, id)
+		}
+	}
+	return check(
+		'V2',
+		f.filter((x, i) => f.findIndex((y) => y.message === x.message) === i),
+	)
+}
+
+/** The IDs a spec labels its items with, once each per item: the items of the sections, the use case headings and their extensions, the edges. */
+function ownIds(s: Spec): Defined[] {
+	const out: Defined[] = []
+	const add = (id: string | undefined, line: number) => id && out.push({ id, file: s.file, line })
+	for (const [title] of PREFIX) {
+		const r = s.sec(title)
+		if (r) for (const it of items(s.doc, r)) add(leadingId(it.text), it.line)
+	}
+	for (const u of useCases(s)) {
+		add(u.id, u.heading)
+		for (let i = u.heading; i < u.end; i++) {
+			const m = /^\s+[-*+]\s+(UC\d+\.\d+)\b/.exec(s.doc.lines[i] as string)
+			if (m && !s.doc.skip[i]) add(m[1], i + 1)
+		}
+	}
+	const dg = s.sec('Decision graph')
+	if (dg) for (const e of graph(s.doc, dg).edges) add(e.id, e.line)
+	return out
+}
+
+function v3(s: Spec): Check {
+	const log = git(s.dir, 'log', '-p', '--follow', '--format=%H', '--', basename(s.file))
+	if (log === undefined) return other('V3', 'manual', 'the spec has no git history to read')
+	const now = new Set(definedIds(s.doc.lines, s.doc.skip))
+	const f: Finding[] = []
+	for (const commit of log.split(/\n(?=[0-9a-f]{40}\n)/)) {
+		const lines = commit.split('\n').slice(1)
+		const sign = (c: string) =>
+			definedIds(
+				lines.filter((l) => l.startsWith(c) && !/^(\+\+\+|---) (a\/|b\/|\/dev\/null)/.test(l)).map((l) => l.slice(1)),
+			)
+		const removed = new Set(sign('-'))
+		const added = new Set(sign('+'))
+		for (const id of removed)
+			if (!added.has(id) && now.has(id))
+				f.push({ message: `${id} was removed in ${commit.slice(0, 7)} and labels an item again` })
+	}
+	return check(
+		'V3',
+		[...new Map(f.map((x) => [x.message, x])).values()],
+		'an ID kept through an edit of the same item is not a removal',
+	)
+}
+
+const LABELS = ['Trigger', 'Entry node', 'Entry points', 'Inputs', 'Success', 'Extensions']
+
+function v4(s: Spec): Check {
+	const f: Finding[] = []
+	const dg = s.sec('Decision graph')
+	const g = dg ? graph(s.doc, dg) : undefined
+	for (const u of useCases(s)) {
+		const m = /^(UC\d+) — (.+) \(([^)]*)\)$/.exec(u.title)
+		if (!m) f.push({ line: u.heading, message: `heading is not "### UCn — <title> (<actor IDs>)": ${u.title}` })
+		else if (!(m[3] as string).split(',').every((a) => /^A\d+(\.\d+)?$/.test(a.trim())))
+			f.push({ line: u.heading, message: `${m[1]}: actor IDs are not A<n> or A<n>.<m>: ${m[3]}` })
+		const body = s.doc.lines.slice(u.heading, u.end)
+		const at = new Map<string, { i: number; text: string }>()
+		body.forEach((l, i) => {
+			const b = /^- \*\*([^*:]+):?\*\*:?\s*(.*)$/.exec(l)
+			if (b && !s.doc.skip[u.heading + i] && LABELS.includes(b[1] as string))
+				at.set(b[1] as string, { i, text: b[2] as string })
+		})
+		const need = g ? LABELS : LABELS.filter((l) => l !== 'Entry node')
+		let last = -1
+		for (const l of need) {
+			const x = at.get(l)
+			if (!x) f.push({ line: u.heading, message: `${u.id}: missing ${l}` })
+			else if (x.i < last) f.push({ line: u.heading + x.i + 1, message: `${u.id}: ${l} is out of order` })
+			else last = x.i
+		}
+		const entry = at.get('Entry node')
+		if (g && entry) {
+			const named = [...entry.text.matchAll(/`([^`]+)`/g)].map((t) => t[1] as string)
+			const ok =
+				named.some((n) => g.nodes.has(n)) ||
+				[...g.nodes.values()].some((label) => label !== '' && entry.text.toLowerCase().includes(label.toLowerCase()))
+			if (!ok)
+				f.push({ line: u.heading + entry.i + 1, message: `${u.id}: Entry node names no node of the Decision graph` })
+		}
+		const ext = at.get('Extensions')
+		if (ext) {
+			const subs = body.slice(ext.i + 1).filter((l) => /^\s+[-*+]\s/.test(l))
+			if (subs.length === 0) {
+				if (!/^(extensions:\s*)?none,\s*\S/i.test(ext.text))
+					f.push({
+						line: u.heading + ext.i + 1,
+						message: `${u.id}: Extensions is neither UCn.m items nor "none, <why>"`,
+					})
+			} else
+				for (const l of subs) {
+					if (!new RegExp(`^\\s+[-*+]\\s+${u.id}\\.\\d+\\b`).test(l) && /^ {1,3}[-*+]\s/.test(l))
+						f.push({
+							line: u.heading + body.indexOf(l) + 1,
+							message: `${u.id}: extension does not start with ${u.id}.m`,
+						})
+				}
+		}
+	}
+	return check('V4', f)
+}
+
+function citesOf(text: string): { uc: string[]; edges: string[] } {
+	return {
+		uc: [...text.matchAll(/\bUC(\d+(?:\.\d+)?|\*)/g)].map((m) => `UC${m[1]}`),
+		edges: [...text.matchAll(/\bE\d+\b/g)].map((m) => m[0]),
+	}
+}
+
+function v5(s: Spec, fam: Spec[]): Check {
+	const f: Finding[] = []
+	const crit = s.sec('Criteria')
+	if (!crit) return check('V5', [{ message: 'no Criteria section' }])
+	const known = new Set((s.kind === 'child' ? [s] : fam).flatMap((m) => ownIds(m).map((d) => d.id)))
+	const dg = s.sec('Decision graph')
+	const g = dg ? graph(s.doc, dg) : undefined
+	const edgeIds = new Set(g?.edges.flatMap((e) => (e.id ? [e.id] : [])))
+	for (const it of items(s.doc, crit)) {
+		if (!leadingId(it.text)) continue
+		const c = citesOf(it.text)
+		if (c.uc.length === 0) f.push({ line: it.line, message: `${leadingId(it.text)} cites no use case` })
+		for (const u of c.uc) {
+			if (u === 'UC*') {
+				if (s.kind === 'child')
+					f.push({ line: it.line, message: `${leadingId(it.text)}: UC* is valid only in a parent` })
+				else if (![...known].some((k) => k.startsWith('UC')))
+					f.push({ line: it.line, message: `${leadingId(it.text)}: UC* expands to no use case` })
+			} else if (!known.has(u))
+				f.push({ line: it.line, message: `${leadingId(it.text)} cites ${u}, which does not exist` })
+		}
+		if (g)
+			for (const e of c.edges)
+				if (!edgeIds.has(e))
+					f.push({ line: it.line, message: `${leadingId(it.text)} cites ${e}, which is not in the Decision graph` })
+	}
+	if (g) {
+		const cited = new Set(
+			(s.kind === 'child' ? [s] : fam).flatMap((m) => {
+				const r = m.sec('Criteria')
+				return r ? items(m.doc, r).flatMap((it) => citesOf(it.text).edges) : []
+			}),
+		)
+		const outgoing = new Set(g.edges.map((e) => e.from))
+		for (const n of new Set(g.edges.map((e) => e.to))) {
+			if (outgoing.has(n)) continue
+			if (!g.edges.some((e) => e.to === n && e.id && cited.has(e.id)))
+				f.push({ message: `outcome node ${n} is reached by no edge a criterion cites` })
+		}
+	}
+	return check('V5', f)
+}
+
+function v6(s: Spec): Check {
+	const f: Finding[] = []
+	s.doc.lines.forEach((l, i) => {
+		if (/\b(TBD|TODO)\b|not (yet )?built/i.test(l)) f.push({ line: i + 1, message: l.trim().slice(0, 80) })
+	})
+	return check('V6', f)
+}
+
+function v9(s: Spec, ready: boolean | undefined): Check {
+	if (!ready) return other('V9', 'na', 'applies to a spec presented as ready; pass --ready')
+	const f: Finding[] = []
+	const oq = s.sec('Open questions')
+	for (const it of oq ? items(s.doc, oq) : [])
+		f.push({ line: it.line, message: `open question: ${it.text.slice(0, 60)}` })
+	const dg = s.sec('Decision graph')
+	if (dg)
+		for (const [id, label] of graph(s.doc, dg).nodes)
+			if (/\bopen\b/i.test(label)) f.push({ message: `node ${id} is marked open` })
+	return check('V9', f)
+}
+
+function v10(s: Spec, since: string | undefined): Check {
+	if (!since) return other('V10', 'na', 'applies to a review run without the user; pass --review-since <rev>')
+	const diff = git(s.dir, 'diff', '-U0', since, '--', s.file)
+	if (diff === undefined) return other('V10', 'manual', `git could not diff the spec against ${since}`)
+	const f = diff
+		.split('\n')
+		.filter((l) => /^[-+]/.test(l) && !/^(\+\+\+|---) /.test(l))
+		.filter((l) => /^(N|A|UC)\d/.test(l.slice(1).replace(/^[\s|#*`>-]+/, '')))
+		.map((message) => ({ message }))
+	return check('V10', f)
+}
+
+function v11(s: Spec, commit: string | undefined): Check {
+	if (!commit) return other('V11', 'na', 'applies to a split commit; pass --split <commit>')
+	const show = git(s.dir, 'show', '-U0', '--format=', commit)
+	if (show === undefined) return other('V11', 'manual', `git could not show ${commit}`)
+	const counts = new Map<string, number>()
+	for (const l of show.split('\n')) if (/^[-+][^-+]/.test(l)) counts.set(l.slice(1), (counts.get(l.slice(1)) ?? 0) + 1)
+	const f = [...counts]
+		.filter(([line, n]) => n === 1 && !/^# /.test(line) && !/\]\(\.\.\/[^)]*\)/.test(line) && !line.startsWith('|'))
+		.map(([message]) => ({ message }))
+	return check('V11', f, "as the skill's command reads: a line whose text starts with - or + is not listed")
+}
+
+function walk(path: string): string[] {
+	if (!existsSync(path)) return []
+	if (!statSync(path).isDirectory()) return [path]
+	return readdirSync(path).flatMap((n) => walk(join(path, n)))
+}
+
+function v12(s: Spec, tests: string[] | undefined): Check {
+	if (!tests?.length) return other('V12', 'na', 'applies after Derive tests; pass --tests <file or folder>...')
+	const text = tests
+		.flatMap(walk)
+		.map((p) => readFileSync(p, 'utf8'))
+		.join('\n')
+	const features = walk(s.dir)
+		.filter((p) => p.endsWith('.feature'))
+		.map((p) => ({ message: `a .feature file was added: ${p}` }))
+	const crit = s.sec('Criteria')
+	const missing = (crit ? items(s.doc, crit) : []).flatMap((it) => {
+		const id = leadingId(it.text)
+		return id && !new RegExp(`\\b${id}\\b`).test(text) ? [{ line: it.line, message: `${id} is named by no test` }] : []
+	})
+	if (features.length > 0) return check('V12', [...features, ...missing])
+	if (missing.length > 0)
+		return other('V12', 'manual', 'a criterion of a skill-instruction use case needs no test; judge each', missing)
+	return check('V12', [])
+}
+
+function v13(s: Spec): Check {
+	const names = readdirSync(s.dir, { withFileTypes: true })
+		.filter((e) => e.isDirectory())
+		.map((e) => e.name)
+	if (s.kind === 'child') names.push(basename(s.dir))
+	return check(
+		'V13',
+		names
+			.filter((n) => DELIVERY.includes(n.toLowerCase()))
+			.map((n) => ({ message: `child folder ${n} is named for a delivery or layer` })),
+		'only the names the skill lists are checked',
+	)
+}
+
+function v14(s: Spec, ready: boolean | undefined): Check {
+	if (!ready || s.kind === 'child')
+		return other('V14', 'na', 'applies to a standalone or parent spec presented as ready; pass --ready')
+	const refs = s.sec('References')
+	const body = refs ? s.doc.lines.slice(refs.from, refs.to).filter((_, i) => !s.doc.skip[refs.from + i]) : []
+	const ok =
+		body.some((l) => /^\s*(?:[-*]\s*)?Research: skipped,\s*\S/.test(l)) ||
+		body.some((l) => [...l.matchAll(/\[([^\]]*)\]\(([^)\s]+)/g)].some((m) => /research/i.test(`${m[1]} ${m[2]}`)))
+	return check(
+		'V14',
+		ok ? [] : [{ message: 'References has neither a research link nor "Research: skipped, <reason>"' }],
+	)
+}
+
+export function validate(path: string, opts: Options = {}): Validation {
+	const file = specFile(path)
+	if (!file) throw new Error(`no spec at ${path}`)
+	const s = load(file, opts.kind)
+	const fam = family(s)
+	const checks: Check[] = [
+		v1(s),
+		v2(s, fam),
+		v3(s),
+		v4(s),
+		v5(s, fam),
+		v6(s),
+		other('V7', 'manual', 'whether a criterion names an implementation or pins an encoding takes judgment'),
+		other('V8', 'manual', 'whether the spec holds design, tasks, a stack choice, or alternatives takes judgment'),
+		v9(s, opts.ready),
+		v10(s, opts.reviewSince),
+		v11(s, opts.split),
+		v12(s, opts.tests),
+		v13(s),
+		v14(s, opts.ready),
+	]
+	const summary: Record<Status, number> = { pass: 0, fail: 0, manual: 0, na: 0 }
+	for (const c of checks) summary[c.status]++
+	return { file, kind: s.kind, checks, summary, ok: summary.fail === 0 }
+}

@@ -1,11 +1,22 @@
 // The deterministic verdict rules (parent spec R184) as a CLI. It parses arguments and prints JSON; the rules are in src/verdicts/.
 // This is the one shared source (R201): the table of subcommands. Each skill's own entry, src/skill-scripts/rules/<skill>.ts,
 // serves only the subcommands its skill text calls (R202); any other is the usual usage error.
-// Full usage: rules.mjs record functional|design|thin --file <path> --criterion <id> ... (record.spec.md) | roll-up [--thin] <verdict>... | gate <verdict>... | hash --input <path>... | stale --recorded <the row's Inputs cell>
+// Full usage: rules.mjs validate <spec path> [--kind child|standalone] [--ready] [--review-since <rev>] [--split <commit>] [--tests <path>]... (src/spec/validate.spec.md)
+//   | lint <file> | statement "<line>" (statement.spec.md) | next-id <file> <prefix> [--also <file>]... (ids.spec.md) | repair --a <state> [--a-date <d>] --b <state> [--b-date <d>] [--evidence a|b|both|none] (repair.spec.md)
+//   | deprecate <spec path> [--replaced-by <feature>] (deprecate.spec.md) | facts <spec path> (facts.spec.md)
+//   | record functional|design|thin --file <path> --criterion <id> ... (record.spec.md) | roll-up [--thin] <verdict>... | gate <verdict>... | hash --input <path>... | stale --recorded <the row's Inputs cell>
 //   | already-failing --base <verdict|none> --touched <yes|no> | flaky --result pass|fail ...
 //   | next --standing <verdict|none> --run <verdict> | config get <key> | config set <key> <value> [--user]
 import { execFileSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
 import { homedir } from 'node:os'
+import { deprecate } from '../spec/deprecate.js'
+import { facts } from '../spec/facts.js'
+import { nextId } from '../spec/ids.js'
+import { specFile } from '../spec/markdown.js'
+import { type Evidence, parseSide, repair } from '../spec/repair.js'
+import { isStatementLine, lint, parseStatement } from '../spec/statement.js'
+import { validate } from '../spec/validate.js'
 import { type ConfigLocation, getConfig, isKey, setConfig } from '../verdicts/config.js'
 import { formatInputs, hashInputs, parseInputs, staleness } from '../verdicts/hash.js'
 import { writeRow } from '../verdicts/record.js'
@@ -19,7 +30,16 @@ import {
 	rollUp,
 	type Verdict,
 } from '../verdicts/verdicts.js'
-import { one, parse, UsageError } from './cli.js'
+import { Failed, one, parse, UsageError } from './cli.js'
+
+/** A failure of a rule's own code (a missing file, a bad name) is the caller's usage error. */
+function guard<T>(run: () => T): T {
+	try {
+		return run()
+	} catch (e) {
+		throw new UsageError(e instanceof Error ? e.message : String(e))
+	}
+}
 
 function verdict(v: string | undefined): Verdict {
 	if (v === undefined || !isVerdict(v)) throw new UsageError(`unknown verdict: ${v ?? '(missing)'}`)
@@ -103,6 +123,67 @@ export const commands = {
 		} catch (e) {
 			throw new UsageError(e instanceof Error ? e.message : String(e))
 		}
+	},
+	validate: (args: Args): unknown => {
+		const { flags, rest } = parse(args, ['ready'])
+		const path = rest[0]
+		if (path === undefined) throw new UsageError('validate takes a spec path')
+		const kind = flags.has('kind') ? one(flags, 'kind') : undefined
+		if (kind !== undefined && kind !== 'child' && kind !== 'standalone')
+			throw new UsageError('--kind is child or standalone')
+		const result = guard(() =>
+			validate(path, {
+				kind,
+				ready: flags.has('ready'),
+				reviewSince: flags.has('review-since') ? one(flags, 'review-since') : undefined,
+				split: flags.has('split') ? one(flags, 'split') : undefined,
+				tests: flags.get('tests'),
+			}),
+		)
+		if (!result.ok) throw new Failed(result)
+		return result
+	},
+	lint: (args: Args): unknown => {
+		const file = args[0]
+		if (file === undefined) throw new UsageError('lint takes a file')
+		const result = guard(() => ({ file, ...lint(readFileSync(file, 'utf8')) }))
+		if (result.malformed.length > 0) throw new Failed(result)
+		return result
+	},
+	statement: (args: Args): unknown => {
+		const line = args[0]
+		if (line === undefined || !isStatementLine(line))
+			throw new UsageError('statement takes one statement line, "- <ID> (<state>) <text>"')
+		const result = parseStatement(line)
+		if (!result.ok) throw new Failed(result)
+		return result
+	},
+	'next-id': (args: Args): unknown => {
+		const { flags, rest } = parse(args)
+		const [file, prefix] = rest
+		if (file === undefined || prefix === undefined) throw new UsageError('next-id takes a file and a prefix')
+		return guard(() => nextId(file, prefix, flags.get('also')))
+	},
+	repair: (args: Args): unknown => {
+		const { flags } = parse(args)
+		const evidence = flags.has('evidence') ? one(flags, 'evidence') : 'none'
+		if (!['a', 'b', 'both', 'none'].includes(evidence)) throw new UsageError('--evidence is a, b, both, or none')
+		const side = (n: 'a' | 'b') =>
+			guard(() => parseSide(one(flags, n), flags.has(`${n}-date`) ? one(flags, `${n}-date`) : undefined))
+		return repair(side('a'), side('b'), evidence as Evidence)
+	},
+	deprecate: (args: Args): unknown => {
+		const { flags, rest } = parse(args)
+		const path = rest[0]
+		if (path === undefined) throw new UsageError('deprecate takes the design spec path')
+		const file = specFile(path)
+		if (!file) throw new UsageError(`no spec at ${path}`)
+		return guard(() => deprecate(file, flags.has('replaced-by') ? one(flags, 'replaced-by') : undefined))
+	},
+	facts: (args: Args): unknown => {
+		const path = args[0]
+		if (path === undefined) throw new UsageError('facts takes a spec path')
+		return guard(() => facts(path))
 	},
 	next: (args: Args) => {
 		const { flags } = parse(args)

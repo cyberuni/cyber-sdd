@@ -1,0 +1,488 @@
+import { execFileSync, spawnSync } from 'node:child_process'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join, resolve } from 'node:path'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { type Options, validate } from './validate.js'
+
+let root: string
+const put = (path: string, text: string) => {
+	mkdirSync(dirname(join(root, path)), { recursive: true })
+	writeFileSync(join(root, path), text)
+}
+const git = (...args: string[]) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim()
+const commit = (msg: string) => {
+	git('add', '-A')
+	git('commit', '-q', '-m', msg)
+	return git('rev-parse', 'HEAD')
+}
+beforeEach(() => {
+	root = mkdtempSync(join(tmpdir(), 'validate-'))
+	git('init', '-q')
+	git('config', 'user.email', 'a@b.c')
+	git('config', 'user.name', 'a')
+})
+afterEach(() => rmSync(root, { recursive: true, force: true }))
+
+const GOOD = `# Archive
+
+A writer can restore a note they deleted.
+
+## What
+
+Writers lose notes. The archive keeps them.
+
+## Non-goals
+
+- N1 Not a backup tool.
+
+## Key terms
+
+- K1 Note: a piece of text.
+
+## Actors and goals
+
+| ID | Actor | Goal |
+| --- | --- | --- |
+| A1 | Writer | Keep notes |
+| A1.1 | Writer | Restore a note |
+
+## Use cases
+
+### UC1 — Restore a note (A1.1)
+
+- **Trigger:** the writer asks for a note back.
+- **Entry node:** \`S\` in the restore flowchart.
+- **Entry points:** the restore command (primary).
+- **Inputs:** the note's name.
+- **Success:** the note is back.
+- **Extensions:**
+  - UC1.1 the note does not exist.
+
+## Decision graph
+
+\`\`\`mermaid
+flowchart TD
+  S([A restore request])
+  S -->|E1: the note exists| ok[The note is back]
+  S -->|E2: it does not| no[The writer is told it is missing]
+\`\`\`
+
+## Criteria
+
+- R1 When the note exists it is restored (UC1, E1).
+- R2 When it does not exist the writer is told (UC1.1, E2).
+
+## Open questions
+
+None.
+
+## References
+
+Research: skipped, a small change.
+`
+const spec = (over: (s: string) => string = (s) => s, path = 'archive/README.md') => {
+	put(path, over(GOOD))
+	return join(root, path)
+}
+const run = (path: string, opts: Options = {}) => validate(path, opts)
+const status = (path: string, id: string, opts: Options = {}) => run(path, opts).checks.find((c) => c.id === id)
+const messages = (path: string, id: string, opts: Options = {}) =>
+	status(path, id, opts)?.findings.map((f) => f.message)
+
+describe('validating a design spec', () => {
+	it('E1: the title, the outcome, and the sections in order', () => {
+		expect(status(spec(), 'V1')?.status).toBe('pass')
+		expect(
+			messages(
+				spec((s) => s.replace('## Non-goals\n\n- N1 Not a backup tool.\n\n', '')),
+				'V1',
+			),
+		).toContain('missing section: Non-goals')
+		expect(
+			messages(
+				spec((s) => s.replace('## What', '## Extra\n\n## What')),
+				'V1',
+			),
+		).toContain('unexpected section: Extra')
+		expect(
+			messages(
+				spec((s) =>
+					s
+						.replace('## Criteria', '## Open questions\n\nNone.\n\n## Criteria')
+						.replace(/## Open questions\n\nNone\.\n\n## References/, '## References'),
+				),
+				'V1',
+			)?.some((m) => m.startsWith('section out of order')),
+		).toBe(true)
+		expect(
+			messages(
+				spec((s) => s.replace('A writer can restore a note they deleted.\n\n', '')),
+				'V1',
+			),
+		).toContain('no one-sentence outcome follows the title')
+		expect(
+			status(
+				spec((s) => s.replace('## Decision graph', '## Decision graph\n\n')),
+				'V1',
+			)?.status,
+		).toBe('pass')
+	})
+	it('E1: a child has its title, a link to the parent, and its four sections', () => {
+		put('archive/README.md', GOOD)
+		const child = `# Restore
+
+Restoring, in terms of the [parent](../README.md).
+
+## Use cases
+
+### UC2 — Restore twice (A1.1)
+
+- **Trigger:** t
+- **Entry node:** \`S\` in the flow.
+- **Entry points:** e
+- **Inputs:** i
+- **Success:** s
+- **Extensions:** none, nothing else can happen.
+
+## Criteria
+
+- R3 It works (UC2).
+
+## Open questions
+
+None.
+`
+		put('archive/restore/README.md', child)
+		const r = run(join(root, 'archive/restore'))
+		expect(r.kind).toBe('child')
+		expect(r.checks.find((c) => c.id === 'V1')?.status).toBe('pass')
+		put('archive/restore/README.md', child.replace('## Open questions\n\nNone.\n', ''))
+		expect(messages(join(root, 'archive/restore'), 'V1')).toContain('missing section: Open questions')
+	})
+	it('E2: each item starts with an ID of its prefix, and no ID labels two items', () => {
+		expect(status(spec(), 'V2')?.status).toBe('pass')
+		expect(
+			messages(
+				spec((s) => s.replace('- N1 Not', '- Not')),
+				'V2',
+			)?.[0],
+		).toContain('Non-goals: item does not start')
+		expect(
+			messages(
+				spec((s) => s.replace('- R2 When', '- K2 When')),
+				'V2',
+			)?.[0],
+		).toContain('Criteria')
+		expect(
+			messages(
+				spec((s) => s.replace('- R2 When', '- R1 When')),
+				'V2',
+			)?.some((m) => m.startsWith('R1 labels two')),
+		).toBe(true)
+		expect(
+			messages(
+				spec((s) => s.replace('-->|E2: it does not|', '-->|it does not|')),
+				'V2',
+			)?.[0],
+		).toContain('edge has no ID')
+		put('archive/other/README.md', '# O\n\nSee [parent](../README.md).\n\n## Use cases\n\n### UC1 — Dup (A1)\n')
+		expect(messages(join(root, 'archive'), 'V2')?.some((m) => m.startsWith('UC1 labels two'))).toBe(true)
+	})
+	it('E3: an ID removed in the history that labels an item again fails', () => {
+		const path = spec()
+		commit('first')
+		put('archive/README.md', GOOD.replace('- R2 When it does not exist the writer is told (UC1.1, E2).\n', ''))
+		commit('remove R2')
+		expect(status(path, 'V3')?.status).toBe('pass')
+		put('archive/README.md', GOOD.replace('the writer is told (UC1.1', 'a different thing (UC1.1'))
+		expect(messages(path, 'V3')?.[0]).toContain('R2 was removed in')
+	})
+	it('E3: an edit that keeps the ID is not a removal, and a spec with no history reads manual', () => {
+		const path = spec()
+		commit('first')
+		put('archive/README.md', GOOD.replace('is restored', 'comes back'))
+		commit('reword')
+		expect(status(path, 'V3')?.status).toBe('pass')
+		const loose = mkdtempSync(join(tmpdir(), 'nogit-'))
+		writeFileSync(join(loose, 'README.md'), GOOD)
+		expect(validate(loose).checks.find((c) => c.id === 'V3')?.status).toBe('manual')
+		rmSync(loose, { recursive: true, force: true })
+	})
+	it('E4: a use case has its heading and labeled bullets in order, an Entry node that exists, and Extensions', () => {
+		expect(status(spec(), 'V4')?.status).toBe('pass')
+		expect(
+			messages(
+				spec((s) => s.replace('### UC1 — Restore a note (A1.1)', '### UC1 - Restore a note')),
+				'V4',
+			)?.[0],
+		).toContain('heading is not')
+		expect(
+			messages(
+				spec((s) => s.replace("- **Inputs:** the note's name.\n", '')),
+				'V4',
+			),
+		).toContain('UC1: missing Inputs')
+		expect(
+			messages(
+				spec((s) =>
+					s.replace(
+						"- **Inputs:** the note's name.\n- **Success:** the note is back.\n",
+						"- **Success:** the note is back.\n- **Inputs:** the note's name.\n",
+					),
+				),
+				'V4',
+			)?.[0],
+		).toContain('out of order')
+		expect(
+			messages(
+				spec((s) => s.replace('- **Entry node:** `S` in the restore flowchart.\n', '')),
+				'V4',
+			),
+		).toContain('UC1: missing Entry node')
+		expect(
+			messages(
+				spec((s) => s.replace('`S` in', '`Z` in')),
+				'V4',
+			)?.[0],
+		).toContain('Entry node names no node')
+		expect(
+			messages(
+				spec((s) => s.replace('- **Extensions:**\n  - UC1.1 the note does not exist.', '- **Extensions:** nothing')),
+				'V4',
+			)?.[0],
+		).toContain('Extensions is neither')
+		expect(
+			messages(
+				spec((s) => s.replace('UC1.1 the note', 'UC2.1 the note')),
+				'V4',
+			)?.[0],
+		).toContain('does not start with UC1.m')
+		expect(
+			status(
+				spec((s) =>
+					s.replace(
+						'- **Extensions:**\n  - UC1.1 the note does not exist.',
+						'- **Extensions:** none, nothing else can happen.',
+					),
+				),
+				'V4',
+			)?.status,
+		).toBe('pass')
+		const noGraph = (s: string) =>
+			s
+				.replace(/## Decision graph[\s\S]*?(?=## Criteria)/, '')
+				.replace('- **Entry node:** `S` in the restore flowchart.\n', '')
+				.replace(', E1', '')
+				.replace(', E2', '')
+		expect(status(spec(noGraph), 'V4')?.status).toBe('pass')
+	})
+	it('E5: a criterion cites a use case and edges that exist, and each outcome is reached by a cited edge', () => {
+		expect(status(spec(), 'V5')?.status).toBe('pass')
+		expect(
+			messages(
+				spec((s) => s.replace('(UC1, E1)', '(E1)')),
+				'V5',
+			)?.[0],
+		).toContain('cites no use case')
+		expect(
+			messages(
+				spec((s) => s.replace('(UC1, E1)', '(UC7, E1)')),
+				'V5',
+			)?.[0],
+		).toContain('UC7, which does not exist')
+		expect(
+			messages(
+				spec((s) => s.replace('(UC1, E1)', '(UC1, E9)')),
+				'V5',
+			)?.some((m) => m.includes('E9, which is not in the Decision graph')),
+		).toBe(true)
+		expect(
+			messages(
+				spec((s) => s.replace('(UC1.1, E2)', '(UC1.1)')),
+				'V5',
+			),
+		).toContain('outcome node no is reached by no edge a criterion cites')
+		expect(
+			status(
+				spec((s) => s.replace('(UC1, E1)', '(UC*, E1)')),
+				'V5',
+			)?.status,
+		).toBe('pass')
+		put(
+			'archive/kid/README.md',
+			'# K\n\n[parent](../README.md)\n\n## Use cases\n\n### UC5 — K (A1)\n\n## Criteria\n\n- R9 x (UC*).\n\n## Open questions\n',
+		)
+		expect(messages(join(root, 'archive/kid'), 'V5')?.[0]).toContain('UC* is valid only in a parent')
+		put('archive/README.md', GOOD.replace('(UC1, E1)', '(UC5, E1)'))
+		expect(status(join(root, 'archive'), 'V5')?.status).toBe('pass')
+		put('empty/README.md', '# E\n\nOne.\n\n## Criteria\n\n- R1 x (UC*).\n')
+		expect(messages(join(root, 'empty'), 'V5')?.[0]).toContain('UC* expands to no use case')
+	})
+	it('E6: TBD, TODO, and not yet built fail, any case', () => {
+		expect(status(spec(), 'V6')?.status).toBe('pass')
+		expect(
+			messages(
+				spec((s) => `${s}\ntodo later\nit is Not Yet Built\n`),
+				'V6',
+			),
+		).toHaveLength(2)
+	})
+	it('E7: V7 and V8 are manual', () => {
+		const p = spec()
+		expect(status(p, 'V7')?.status).toBe('manual')
+		expect(status(p, 'V8')?.status).toBe('manual')
+	})
+	it('E8: with --ready, an open question or an open node fails', () => {
+		expect(status(spec(), 'V9', { ready: true })?.status).toBe('pass')
+		expect(
+			messages(
+				spec((s) => s.replace('None.\n\n## References', '- Q1 Which format?\n\n## References')),
+				'V9',
+				{ ready: true },
+			)?.[0],
+		).toContain('open question')
+		expect(
+			messages(
+				spec((s) => s.replace('ok[The note is back]', 'ok[open: the note is back?]')),
+				'V9',
+				{ ready: true },
+			)?.[0],
+		).toContain('marked open')
+	})
+	it('E9: a review since a revision that adds or removes an N, A, or UC line fails', () => {
+		const p = spec()
+		const base = commit('base')
+		put('archive/README.md', GOOD.replace('Not a backup tool.', 'Not a backup nor a sync tool.'))
+		expect(messages(p, 'V10', { reviewSince: base })?.length).toBe(2)
+		put('archive/README.md', GOOD.replace('the note is back.', 'the note returns.'))
+		expect(status(p, 'V10', { reviewSince: base })?.status).toBe('pass')
+	})
+	it('E10: a split commit may add only titles, links to the parent, and table rows', () => {
+		put('archive/README.md', `${GOOD}\nline a\nline b\n`)
+		commit('before')
+		put('archive/README.md', GOOD)
+		put('archive/child/README.md', '# Child\n\nline a\nline b\n[the parent](../README.md)\n')
+		put('archive/README.md', `${GOOD}\n| Child | Outcome |\n`)
+		const ok = commit('split')
+		expect(status(join(root, 'archive'), 'V11', { split: ok })?.status).toBe('pass')
+		put('archive/README.md', `${GOOD}\n| Child | Outcome |\nA reworded line.\n`)
+		const bad = commit('rewording split')
+		expect(messages(join(root, 'archive'), 'V11', { split: bad })).toEqual(['A reworded line.'])
+	})
+	it('E11: with --tests, a .feature file fails and a criterion no test names reads manual', () => {
+		const p = spec()
+		put('tests/a.test.ts', "it('R1 restores', () => {})")
+		expect(status(p, 'V12', { tests: [join(root, 'tests')] })).toMatchObject({ status: 'manual' })
+		expect(messages(p, 'V12', { tests: [join(root, 'tests')] })).toEqual(['R2 is named by no test'])
+		put('tests/b.test.ts', "it('R2 tells', () => {})")
+		expect(status(p, 'V12', { tests: [join(root, 'tests')] })?.status).toBe('pass')
+		put('archive/restore.feature', 'Feature: x')
+		expect(status(p, 'V12', { tests: [join(root, 'tests')] })?.status).toBe('fail')
+	})
+	it('E12: a child folder named for a delivery or layer fails', () => {
+		const p = spec()
+		expect(status(p, 'V13')?.status).toBe('pass')
+		mkdirSync(join(root, 'archive/cli'))
+		mkdirSync(join(root, 'archive/restore'))
+		expect(messages(p, 'V13')).toEqual(['child folder cli is named for a delivery or layer'])
+	})
+	it('E13: with --ready, References hold a research link or a skipped line with a reason', () => {
+		expect(status(spec(), 'V14', { ready: true })?.status).toBe('pass')
+		expect(
+			status(
+				spec((s) =>
+					s.replace('Research: skipped, a small change.', 'See [the research](../.research/archive/conclusion.md).'),
+				),
+				'V14',
+				{ ready: true },
+			)?.status,
+		).toBe('pass')
+		expect(
+			status(
+				spec((s) => s.replace('Research: skipped, a small change.', 'Research: skipped,')),
+				'V14',
+				{ ready: true },
+			)?.status,
+		).toBe('fail')
+		expect(
+			status(
+				spec((s) => s.replace('Research: skipped, a small change.', '[a link](x.md)')),
+				'V14',
+				{ ready: true },
+			)?.status,
+		).toBe('fail')
+	})
+	it('E14: a check whose condition was not given is na, not pass', () => {
+		const p = spec()
+		commit('first')
+		const r = run(p)
+		for (const id of ['V9', 'V10', 'V11', 'V12', 'V14']) expect(r.checks.find((c) => c.id === id)?.status).toBe('na')
+		expect(r.summary).toEqual({ pass: 7, fail: 0, manual: 2, na: 5 })
+	})
+	it('E15: a spec is a child when --kind says so or it links its parent, and --kind wins', () => {
+		const p = spec()
+		expect(run(p).kind).toBe('standalone')
+		expect(run(p, { kind: 'child' }).kind).toBe('child')
+		put('archive/kid/README.md', '# K\n\n[parent](../README.md)\n')
+		expect(run(join(root, 'archive/kid')).kind).toBe('child')
+		expect(run(join(root, 'archive/kid'), { kind: 'standalone' }).kind).toBe('standalone')
+	})
+	it('E16: the command prints JSON and exits 1 when a check fails, 0 when none does', () => {
+		const script = resolve(import.meta.dirname, '../../skills/spec/scripts/rules.mjs')
+		const cli = (...args: string[]) => spawnSync(process.execPath, [script, 'validate', ...args], { encoding: 'utf8' })
+		const good = cli(spec())
+		expect(good.status).toBe(0)
+		expect(JSON.parse(good.stdout).ok).toBe(true)
+		const bad = cli(spec((s) => `${s}\nTODO\n`))
+		expect(bad.status).toBe(1)
+		expect(JSON.parse(bad.stdout).checks.find((c: { id: string }) => c.id === 'V6').status).toBe('fail')
+		expect(cli(join(root, 'nowhere')).status).toBe(2)
+	})
+	it('E17: a link is a research artifact when its text or target says research', () => {
+		expect(
+			status(
+				spec((s) => s.replace('Research: skipped, a small change.', '[prior art](../research/x.md)')),
+				'V14',
+				{ ready: true },
+			)?.status,
+		).toBe('pass')
+		expect(
+			status(
+				spec((s) => s.replace('Research: skipped, a small change.', '[Research notes](x.md)')),
+				'V14',
+				{ ready: true },
+			)?.status,
+		).toBe('pass')
+	})
+	it('E18: a node is open when the word open is in its label', () => {
+		expect(
+			messages(
+				spec((s) => s.replace('no[The writer is told it is missing]', 'no[An open point]')),
+				'V9',
+				{ ready: true },
+			)?.[0],
+		).toBe('node no is marked open')
+		expect(
+			status(
+				spec((s) => s.replace('no[The writer is told it is missing]', 'no[Reopened]')),
+				'V9',
+				{ ready: true },
+			)?.status,
+		).toBe('pass')
+	})
+	it('E19: an Entry node names a node by a backticked ID or by its label', () => {
+		expect(
+			status(
+				spec((s) => s.replace('`S` in the restore flowchart', 'a restore request')),
+				'V4',
+			)?.status,
+		).toBe('pass')
+		expect(
+			messages(
+				spec((s) => s.replace('`S` in the restore flowchart', 'somewhere')),
+				'V4',
+			)?.[0],
+		).toContain('names no node')
+	})
+})

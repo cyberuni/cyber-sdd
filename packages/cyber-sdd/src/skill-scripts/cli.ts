@@ -1,6 +1,11 @@
 // The plumbing the skill scripts share (parent spec R201): flag parsing, JSON output, and the exit codes.
 export class UsageError extends Error {}
 
+/** A result that is printed as JSON like any other and then fails the command (exit 1), as a check that found a fault does. */
+export class Failed {
+	constructor(readonly result: unknown) {}
+}
+
 export const out = (v: unknown): void => {
 	process.stdout.write(`${JSON.stringify(v)}\n`)
 }
@@ -38,6 +43,11 @@ export function main(run: () => unknown): void {
 	try {
 		out(run())
 	} catch (e) {
+		if (e instanceof Failed) {
+			out(e.result)
+			process.exitCode = 1
+			return
+		}
 		process.stderr.write(`${e instanceof Error ? e.message : String(e)}\n`)
 		process.exitCode = e instanceof UsageError ? 2 : 1
 	}

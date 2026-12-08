@@ -1,0 +1,69 @@
+import { describe, expect, it } from 'vitest'
+import { parseSide, repair, type Side } from './repair.js'
+
+const s = (state: string, date?: string): Side => parseSide(state, date)
+
+describe('which statement of a conflict changes', () => {
+	it('E1: a settled statement in the conflict leaves the change to the Council', () => {
+		for (const settled of ['approved', 'directed']) {
+			expect(repair(s(settled), s('assumed'))).toMatchObject({ change: 'none', edge: 'E48', to: 'council' })
+			expect(repair(s('tentative'), s(settled), 'a')).toMatchObject({ change: 'none', to: 'council' })
+		}
+		expect(repair(s('approved'), s('directed'))).toMatchObject({ change: 'none', to: 'council' })
+	})
+	it('E2: of different states, an assumed one changes first', () => {
+		expect(repair(s('induced'), s('assumed'))).toMatchObject({ change: 'b', edge: 'E49' })
+		expect(repair(s('assumed'), s('tentative'))).toMatchObject({ change: 'a' })
+	})
+	it('E3: an induced one changes before a tentative one', () => {
+		expect(repair(s('tentative'), s('induced'))).toMatchObject({ change: 'b', edge: 'E50', recordEvidence: false })
+	})
+	it('E4: of two induced, the older induction changes', () => {
+		expect(repair(s('induced', '2026-12-01'), s('induced', '2026-12-03'))).toMatchObject({ change: 'a', edge: 'E74' })
+		expect(repair(s('induced', '2026-12-05'), s('induced', '2026-12-03'))).toMatchObject({ change: 'b' })
+	})
+	it('E5: of two assumed, the older changes', () => {
+		expect(repair(s('assumed', '2026-12-04'), s('assumed', '2026-12-02'))).toMatchObject({ change: 'b', edge: 'E53' })
+	})
+	it('E6: two tentative with no evidence change neither, and go under Open questions', () => {
+		expect(repair(s('tentative', '2026-12-01'), s('tentative', '2026-12-02'))).toMatchObject({
+			change: 'none',
+			edge: 'E52',
+			to: 'open-questions',
+		})
+	})
+	it('E7: of two tentative, the one the evidence shows wrong changes, with the evidence recorded', () => {
+		expect(repair(s('tentative'), s('tentative'), 'b')).toMatchObject({
+			change: 'b',
+			edge: 'E51',
+			recordEvidence: true,
+		})
+		expect(repair(s('tentative'), s('tentative'), 'a')).toMatchObject({ change: 'a' })
+	})
+	it('E8: with evidence against both tentative statements, the older changes', () => {
+		expect(repair(s('tentative', '2026-12-01'), s('tentative', '2026-12-02'), 'both')).toMatchObject({
+			change: 'a',
+			recordEvidence: true,
+		})
+	})
+	it('E9: two of one state with a missing or equal date are undecided', () => {
+		expect(repair(s('induced'), s('induced', '2026-12-01'))).toMatchObject({ change: 'undecided' })
+		expect(repair(s('assumed', '2026-12-01'), s('assumed', '2026-12-01'))).toMatchObject({ change: 'undecided' })
+		expect(() => parseSide('induced', 'yesterday')).toThrow('not a date')
+		expect(() => parseSide('retired')).toThrow('not a state')
+	})
+	it('E10: the same inputs always give the same answer, and the command edits no file', async () => {
+		const { spawnSync } = await import('node:child_process')
+		const { resolve } = await import('node:path')
+		const script = resolve(import.meta.dirname, '../../skills/spec/scripts/rules.mjs')
+		const run = () =>
+			spawnSync(process.execPath, [script, 'repair', '--a', 'assumed', '--b', 'induced'], {
+				encoding: 'utf8',
+				cwd: '/',
+			})
+		const r = run()
+		expect(r.status).toBe(0)
+		expect(JSON.parse(r.stdout)).toMatchObject({ change: 'a', edge: 'E49' })
+		expect(run().stdout).toBe(r.stdout)
+	})
+})

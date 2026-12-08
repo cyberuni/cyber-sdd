@@ -277,6 +277,13 @@ function describeReverse(r) {
 //#endregion
 //#region src/skill-scripts/cli.ts
 var UsageError = class extends Error {};
+/** A result that is printed as JSON like any other and then fails the command (exit 1), as a check that found a fault does. */
+var Failed = class {
+	result;
+	constructor(result) {
+		this.result = result;
+	}
+};
 const out = (v) => {
 	process.stdout.write(`${JSON.stringify(v)}\n`);
 };
@@ -308,6 +315,11 @@ function main(run) {
 	try {
 		out(run());
 	} catch (e) {
+		if (e instanceof Failed) {
+			out(e.result);
+			process.exitCode = 1;
+			return;
+		}
 		process.stderr.write(`${e instanceof Error ? e.message : String(e)}\n`);
 		process.exitCode = e instanceof UsageError ? 2 : 1;
 	}

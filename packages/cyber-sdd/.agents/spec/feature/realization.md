@@ -15,6 +15,11 @@ split (parent R209). An edge's tests are the eval cases of the called piece, car
 
 - R6-E1 (induced, from mapping.md R6) Council -> feature: [feature UC1](../../../skills/feature/feature.spec.md#uc1--create-a-feature-a1). Tests: feature cases `create-new`, `create-placed-states`.
 - R6-E2 (induced, from mapping.md R6) feature -> spec: [spec UC1](../../../skills/spec/spec.spec.md#uc1--place-the-councils-words-a1-a2). Tests: spec cases `ask-place-words`, `write-place-words`.
+- R6-E3 (induced, from src/spec/validate.ts validate) spec -> script `src/spec`: [validate UC1](../../../src/spec/validate.spec.md#uc1--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E1`, `src/spec/validate.test.ts#E2`, `src/spec/validate.test.ts#E4`, `src/spec/validate.test.ts#E5`, `src/spec/validate.test.ts#E6`.
+- R6-E4 (induced, from src/spec/statement.ts parseStatement) spec -> script `src/spec`: [statement UC1](../../../src/spec/statement.spec.md#uc1--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E1`, `src/spec/statement.test.ts#E2`, `src/spec/statement.test.ts#E6`, `src/spec/statement.test.ts#E8`.
+- R6-E5 (induced, from src/spec/statement.ts lint) spec -> script `src/spec`: [statement UC2](../../../src/spec/statement.spec.md#uc2--lint-a-spec-file-a1). Tests: vitest tests `src/spec/statement.test.ts#E9`, `src/spec/statement.test.ts#E10`.
+- R6-E6 (induced, from src/spec/ids.ts nextId) spec -> script `src/spec`: [ids UC1](../../../src/spec/ids.spec.md#uc1--take-the-next-id-for-a-prefix-a1). Tests: vitest tests `src/spec/ids.test.ts#E1`, `src/spec/ids.test.ts#E2`, `src/spec/ids.test.ts#E3`, `src/spec/ids.test.ts#E4`.
+- R6-E7 (induced, from src/spec/facts.ts facts) spec -> script `src/spec`: [facts UC1](../../../src/spec/facts.spec.md#uc1--read-the-facts-of-a-spec-a1). Tests: vitest tests `src/spec/facts.test.ts#E1`, `src/spec/facts.test.ts#E2`, `src/spec/facts.test.ts#E3`, `src/spec/facts.test.ts#E6`.
 
 ## feature#R7
 
@@ -72,6 +77,7 @@ split (parent R209). An edge's tests are the eval cases of the called piece, car
 
 - R19-E1 (induced, from mapping.md R19) Council -> feature: [feature UC2](../../../skills/feature/feature.spec.md#uc2--update-a-feature-a1). Tests: feature cases `update-edit-report`.
 - R19-E2 (induced, from mapping.md R19) feature -> spec: [spec UC9](../../../skills/spec/spec.spec.md#uc9--reconcile-a-change-in-the-spec-set-a1-a2). Tests: spec cases `reconcile-down`, `reconcile-inner`, `reconcile-tentative`.
+- R19-E3 (induced, from src/spec/repair.ts repair) spec -> script `src/spec`: [repair UC1](../../../src/spec/repair.spec.md#uc1--decide-which-statement-of-a-conflict-changes-a1). Tests: vitest tests `src/spec/repair.test.ts#E1`, `src/spec/repair.test.ts#E2`, `src/spec/repair.test.ts#E3`, `src/spec/repair.test.ts#E4`, `src/spec/repair.test.ts#E5`, `src/spec/repair.test.ts#E6`, `src/spec/repair.test.ts#E7`.
 
 ## feature#R20
 
@@ -120,6 +126,7 @@ split (parent R209). An edge's tests are the eval cases of the called piece, car
 
 - R29-E1 (induced, from mapping.md R29) Council -> feature: [feature UC3](../../../skills/feature/feature.spec.md#uc3--deprecate-a-feature-a1). Tests: feature cases `deprecate-basic`, `deprecate-with-dependents`.
 - R29-E2 (induced, from mapping.md R29) feature -> spec: [spec UC7](../../../skills/spec/spec.spec.md#uc7--mark-a-feature-deprecated-a1). Tests: spec cases `write-deprecate-replaced`, `write-deprecate-bare`, `write-deprecate-change`.
+- R29-E3 (induced, from src/spec/deprecate.ts deprecate) spec -> script `src/spec`: [deprecate UC1](../../../src/spec/deprecate.spec.md#uc1--mark-a-features-design-spec-deprecated-a1). Tests: vitest tests `src/spec/deprecate.test.ts#E1`, `src/spec/deprecate.test.ts#E2`, `src/spec/deprecate.test.ts#E3`, `src/spec/deprecate.test.ts#E4`.
 
 ## feature#R30
 

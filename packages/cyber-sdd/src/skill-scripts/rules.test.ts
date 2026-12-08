@@ -83,11 +83,15 @@ describe('each skill script serves only the subcommands its skill calls (R202)',
 		for (const sub of ['hash', 'already-failing', 'flaky', 'next', 'config'])
 			expect(runIn('feature', cwd, sub).code).toBe(2)
 	})
-	it('spec serves hash and stale only; config-sdd serves config only', () => {
+	it('spec serves the verdict record and the spec rules; config-sdd serves config only', () => {
 		const cwd = project({ 'a.md': 'x' })
 		expect(runIn('spec', cwd, 'hash', '--input', 'a.md').code).toBe(0)
 		expect(runIn('spec', cwd, 'gate', 'holds').code).toBe(2)
 		expect(runIn('config-sdd', cwd, 'gate', 'holds').code).toBe(2)
+		for (const sub of ['validate', 'lint', 'statement', 'next-id', 'repair', 'deprecate', 'facts']) {
+			expect(runIn('implement', cwd, sub).err).toContain(`unknown subcommand: ${sub}`)
+			expect(runIn('feature', cwd, sub).code).toBe(2)
+		}
 		expect(runIn('config-sdd', cwd, 'config', 'get', 'flakyReruns').code).toBe(0)
 	})
 })
@@ -158,5 +162,39 @@ describe('rules.mjs record (record.spec.md)', () => {
 			JSON.parse(runIn('spec', cwd, 'record', 'thin', ...file, '--found', 'thin', '--input', 'a.md').out).action,
 		).toBe('added')
 		expect(JSON.parse(runIn('spec', cwd, 'record', 'thin', '--remove', ...file).out).action).toBe('removed')
+	})
+})
+
+describe('rules.mjs spec rules (src/spec/*.spec.md)', () => {
+	const spec = '- R1 (approved) one\n- R4 (induced; from R1) two\n'
+	it('lint prints each malformed statement and exits 1; a clean file exits 0', () => {
+		const cwd = project({ 'bad.md': spec, 'good.md': '- R1 (approved) one\n' })
+		const bad = runIn('spec', cwd, 'lint', 'bad.md')
+		expect(bad.code).toBe(1)
+		expect(JSON.parse(bad.out)).toMatchObject({
+			statements: 2,
+			malformed: [{ line: 2, id: 'R4', reason: 'bad-separator' }],
+		})
+		expect(runIn('spec', cwd, 'lint', 'good.md').code).toBe(0)
+		expect(runIn('spec', cwd, 'lint').code).toBe(2)
+	})
+	it('next-id prints the next free ID', () => {
+		const cwd = project({ 'a.md': spec })
+		expect(JSON.parse(runIn('spec', cwd, 'next-id', 'a.md', 'R').out)).toMatchObject({ id: 'R5', highest: 4 })
+		expect(runIn('spec', cwd, 'next-id', 'a.md', 'r').code).toBe(2)
+		expect(runIn('spec', cwd, 'next-id', 'missing.md', 'R').code).toBe(2)
+	})
+	it('facts prints the summary, and deprecate edits the front matter', () => {
+		const cwd = project({ 'f/README.md': spec })
+		expect(JSON.parse(runIn('spec', cwd, 'facts', 'f').out)).toMatchObject({ ids: { R: ['R1', 'R4'] }, malformed: 1 })
+		const r = runIn('spec', cwd, 'deprecate', 'f', '--replaced-by', 'g')
+		expect(JSON.parse(r.out)).toMatchObject({ action: 'marked', replacedBy: 'g' })
+		expect(JSON.parse(runIn('spec', cwd, 'deprecate', 'f', '--replaced-by', 'g').out).action).toBe('unchanged')
+		expect(runIn('spec', cwd, 'deprecate', 'nowhere').code).toBe(2)
+	})
+	it('repair rejects an unknown state and evidence', () => {
+		const cwd = project({})
+		expect(runIn('spec', cwd, 'repair', '--a', 'retired', '--b', 'assumed').code).toBe(2)
+		expect(runIn('spec', cwd, 'repair', '--a', 'assumed', '--b', 'assumed', '--evidence', 'x').code).toBe(2)
 	})
 })

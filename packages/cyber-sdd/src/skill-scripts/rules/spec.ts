@@ -2,4 +2,9 @@
 import { main } from '../cli.js'
 import { serve } from '../rules.js'
 
-main(() => serve(['record', 'hash', 'stale'], process.argv.slice(2)))
+main(() =>
+	serve(
+		['record', 'hash', 'stale', 'validate', 'lint', 'statement', 'next-id', 'repair', 'deprecate', 'facts'],
+		process.argv.slice(2),
+	),
+)

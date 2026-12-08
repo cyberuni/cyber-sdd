@@ -10,22 +10,22 @@ When the workflow calls it, `spec` is the controller of the spec set, in cyber-t
 design spec consistent: it places statements, reconciles them, and records the design criteria's verdicts the workflow
 sends it, in the design spec's verdict record. The verdicts come from `implement`, which answers per design criterion
 over the feature's realization (directed; the Council 2026-12-03, Q137 O136, parent R192); `spec` records them as the
-call carries them and rolls up nothing. Run on its own, it also acts as the workflow for the spec
-set. (directed, Q64)
+call carries them and rolls up nothing. Only the workflow calls it, by name; the Council never runs it on its own
+(directed, the Council 2026-12-08, R216).
 
 Its criteria are this skill's eval cases (parent R167), each naming the edges below it covers (parent R169). Each
 edge's legend bullet keeps the state and provenance of the statement it came from.
 
 - A1 (induced, from `SKILL.md`) The workflow (`feature`), which calls the controller.
-- A2 (induced, from `SKILL.md`) The Council, which runs `/spec` on its own.
+- A2 (retired, the Council 2026-12-08, R216) The Council running `/spec` on its own. Its ID is not reused.
 
 ## Use cases
 
-### UC1 — Place the Council's words (A1, A2)
+### UC1 — Place the Council's words (A1)
 
 - **Trigger:** an Ask or a Write that carries parts of the Council's words.
 - **Entry node:** the placement table, `F` in the firmness flowchart, and `P` in the call flowchart.
-- **Entry points:** the `spec` skill's Ask and Write calls (primary), made by `feature`; `/spec` run on its own.
+- **Entry points:** the `spec` skill's Ask and Write calls (primary), made by `feature`.
 - **Inputs:** the parts of the Council's words, how firm each is, and where the words are.
 - **Success:** each part is placed by what it is, with the state its firmness decides, citing where the words are
   and quoting the words that decided its state; a Write writes each placed part of the design spec, and an Ask writes
@@ -119,12 +119,12 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   - UC8.1 (induced, from `SKILL.md`) A settled statement of another feature refers to it: it is not changed, and is returned as a conflict
     (E40).
 
-### UC9 — Reconcile a change in the spec set (A1, A2)
+### UC9 — Reconcile a change in the spec set (A1)
 
 - **Trigger:** a Reconcile with a change that landed in the spec set, or with statements induced from code.
 - **Entry node:** `In` in the source flowchart, `O` in the order flowchart, `B` in the propagation flowchart, the
   repair table, `Rv` in the review flowchart, `Rt` in the return flowchart, and `Cv` in the conservative flowchart.
-- **Entry points:** the `spec` skill's Reconcile call (primary), made by `feature`; `/spec` run on its own.
+- **Entry points:** the `spec` skill's Reconcile call (primary), made by `feature`.
 - **Inputs:** the change, or the induced statements.
 - **Success:** the spec set is consistent with the change, each conflict an agent may repair is repaired, the rung's
   structure is reviewed, and references to each criterion added or changed are returned, with whether the change is
@@ -153,18 +153,11 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   - UC10.2 (induced, from `SKILL.md`) The Write carries the Oracle's finding that a collaboration is thin, or that it is no longer thin: the
     coverage mark is recorded as a row in `verdicts.md`, or its row is removed, and no verdict row changes (E79).
 
-### UC11 — Run the spec set on its own (A2)
+### UC11 — retired
 
-- **Trigger:** the Council runs `/spec` without the workflow.
-- **Entry node:** `Ow` in the run-on-its-own flowchart.
-- **Entry points:** `/spec` (primary).
-- **Inputs:** what the Council asks: words to place, a change to reconcile, a new feature to start from the spec, or a
-  design spec to write, review, split, preview, or derive tests from.
-- **Success:** the same outcome the workflow's calls give (parent R70).
-- **Extensions:**
-  - UC11.1 (induced, from `SKILL.md`) The Council starts a new feature from the spec: once the spec passes its gate, the references to send to
-    `implement` are returned, and `implement` is not started (E68).
-  - UC11.2 (induced, from `SKILL.md`) Those of UC1 and UC9, on the parts it runs.
+Run the spec set on its own (A2) is retired (directed, the Council 2026-12-08, R216): only the workflow calls `spec`.
+Its extensions UC11.1 and UC11.2 retire with it. Their IDs are not reused. Writing, revising, backfilling, reviewing,
+splitting, and previewing a design spec, and deriving tests from one, are `feature` routes (`feature.spec.md` E116 and E117, Q177 O211).
 
 ## Decision graph
 
@@ -522,34 +515,11 @@ flowchart TD
 flowchart TD
   Km([The Council's known-issue mark for a design criterion])
   Km -->|E75: sent by the workflow, with the criterion, the mark, and the reason| wk[Written to the criterion's row in verdicts.md, with the reason]
-  Km -->|E76: the Council runs /spec on its own| own[Taken from the Council and written to the criterion's row in verdicts.md, with the reason]
 ```
 
 - E75 (directed, the Council 2026-12-01, Q111, from parent R183, R173): a call from the workflow carries the criterion,
   the Council's `known-issue` mark, and the Council's reason, and `spec` writes the mark with the reason to that
   criterion's row in the design spec folder's `verdicts.md`. `spec` never marks a criterion `known-issue` itself.
-- E76 (directed, the Council 2026-12-01, Q111, from parent R183, R173): run on its own by the Council, `spec` takes the
-  mark and the reason from the Council and writes them to the same row.
-
-### Run on its own
-
-```mermaid
-flowchart TD
-  Ow(["/spec, run by the Council on its own"])
-  Ow -->|E67: it is asked to place words or reconcile a change| all[Placed, written, and reconciled as the workflow's calls do, with the same outcome]
-  Ow -->|E68: the Council starts a new feature from the spec| nf[Once the spec passes its gate, the references to send to implement are returned, and implement is not started]
-```
-
-- E67 (directed, Q64, and parent R70, from the intent): run on its own, it acts as the workflow for the spec set and
-  gives the same outcome the workflow's calls give.
-- E68 (directed, the Council 2026-12-01, Q99, from the spec design spec's use case, the Council 2026-11-29): once the
-  spec of a new feature passes its gate, `/spec` returns the references to send to `implement`, and does not start it.
-
-Asked to write, review, split, or preview a design spec, or to derive tests from one, `/spec` follows the authoring
-mode of that name, induced from the `sdd2:spec` skill the spec design spec is a placeholder for; those modes are not
-the workflow's calls, so E67 does not apply to them (assumed; cold review 2026-12-05, from the spec design spec's
-placeholder).
-
 ## Rules run by script
 
 The parts of the authoring modes and of the controller that need no judgment are subcommands of this skill's
@@ -565,6 +535,11 @@ The parts of the authoring modes and of the controller that need no judgment are
   the same statement stays with `spec` (E61) (`src/spec/conservative.spec.md`).
 
 ## Retired statements
+
+A and edges retired by the Council's decision that only the workflow takes input from the Council (directed, the
+Council 2026-12-08, R216): A2, UC11 with UC11.1 and UC11.2, E67, E68, and E76, and the run-on-its-own graph section.
+Their IDs are not reused. The authoring uses `/spec` served standalone now go through the workflow, which calls
+`spec` by name (directed, the Council 2026-12-08, Q177 O211).
 
 Edges E62 to E66 and E70 to E72, the roll-up table, are retired: the roll-up is `implement`'s (parent R192, which
 replaced R186), and those edges now live in `implement.spec.md` as E68 to E76. Their IDs are not reused here.

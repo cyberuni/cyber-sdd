@@ -8,9 +8,9 @@ implements:
 
 When the workflow calls it, `implement` is the controller of the implementation set, in cyber-truss's terms. It holds
 a feature's code and tests consistent with the criteria referenced from above: it writes code, reconciles a change
-to the code into statements for the spec, and runs the tests that judge whether the criteria are met. Run on its own,
-it also acts as the workflow for the implementation set. It reconciles in its own way, not the spec controller's.
-(directed, Q64)
+to the code into statements for the spec, and runs the tests that judge whether the criteria are met. It reconciles in
+its own way, not the spec controller's. Only the workflow calls it, by name; the Council never runs it on its own
+(directed, the Council 2026-12-08, R216).
 
 It also holds the feature's realization, `.agents/spec/<feature>/realization.md`: for each design criterion, a
 collaboration graph over the pieces that carry it out (parent R190). Its Architect splits the implementation into
@@ -22,7 +22,7 @@ Its criteria are this skill's eval cases (parent R167), each naming the edges be
 edge's legend bullet keeps the state and provenance of the statement it came from.
 
 - A1 (induced, from `SKILL.md`) The workflow (`feature`), which calls the controller.
-- A2 (induced, from `SKILL.md`) The Council, which runs `/implement` on its own.
+- A2 (retired, the Council 2026-12-08, R216) The Council running `/implement` on its own. Its ID is not reused.
 
 ## Use cases
 
@@ -58,11 +58,11 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **serves:** feature#R35, feature#R36, feature#R38, feature#R40
 - **Extensions:** none, every part the deletion reaches is removed, kept, or updated and returned (E4 to E7).
 
-### UC4 — Reconcile changed code into statements (A1, A2)
+### UC4 — Reconcile changed code into statements (A1)
 
 - **Trigger:** the code changed, or a feature starts from existing code.
 - **Entry node:** `S`, `M`, `C`, `I`, and `A` in the reconcile flowcharts.
-- **Entry points:** the `implement` skill's Reconcile call (primary), made by `feature`; `/implement` run on its own.
+- **Entry points:** the `implement` skill's Reconcile call (primary), made by `feature`.
 - **Inputs:** the code that changed.
 - **Success:** the induced statements are returned with their sources, the code's interfaces are consistent, and the
   change is returned as conservative or not.
@@ -102,14 +102,11 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   - UC7.1 (induced, from `SKILL.md`) A design criterion has no collaboration graph in the realization, or the Ask carries the Oracle's thin mark
     for it (`thin: R1`): it is `unevaluated`, and the gate does not pass (E68, E69).
 
-### UC6 — Run the implementation set on its own (A2)
+### UC6 — retired
 
-- **Trigger:** the Council runs `/implement` without the workflow.
-- **Entry node:** `O` in the run-on-its-own flowchart.
-- **Entry points:** `/implement` (primary).
-- **Inputs:** what the Council asks: criteria to implement, existing code to start from, or a failing check.
-- **Success:** the same outcome the workflow's calls give (parent R70), with the induced statements handed to `spec`.
-- **Extensions:** those of UC2 to UC5 and UC7, on the parts it runs.
+Run the implementation set on its own (A2) is retired (directed, the Council 2026-12-08, R216): only the workflow
+calls `implement`. Its ID is not reused. Implementing a criterion, starting a feature from existing code, and fixing
+a failing check are `feature` routes (directed, the Council 2026-12-08, Q177 O211).
 
 ## Decision graph
 
@@ -264,7 +261,6 @@ flowchart TD
   V -->|E58: it fails, and the Council marked it known-issue| ki[known-issue, with the Council's reason]
   V -->|E62: its standing row reads known-issue, and its check passes| holds
   V -->|E63: the workflow sends the Council's known-issue mark, with the criterion and the reason| ki
-  V -->|E64: the Council runs /implement on its own and marks it known-issue, with its reason| ki
   V -->|E115: its standing row reads declined or known-issue, and the criterion's own statement changed| ask[The row no longer stands, and the Council is asked again]
   V -->|E28: it has no test or eval| unev[unevaluated]
   V -->|E29: its test or eval passes| holds{Does the holds rest on unsettled statements?}
@@ -343,8 +339,6 @@ E54, E57, E58, E62, and E115 are decided before the other edges from `V`.
 - E63 (directed, the Council 2026-12-01, Q111, from parent R183, R173): a call from the workflow carries the criterion,
   the Council's `known-issue` mark, and the Council's reason, and `implement` writes the mark with the reason to that
   criterion's row in `<name>.verdicts.md`. `implement` never marks a criterion `known-issue` itself (E58).
-- E64 (directed, the Council 2026-12-01, Q111, from parent R183, R173): run on its own by the Council, `implement`
-  takes the mark and the reason from the Council and writes them to the same row.
 - E115 (directed, the Council 2026-12-08, Q168 O190; from parent R215): a `declined` or `known-issue` row stands until
   its criterion's own statement changes; a change to its code, its check, or its other inputs does not stale it. When
   the statement changed, the row no longer stands: the decline or the mark is no longer in force, `implement` returns
@@ -466,27 +460,11 @@ It takes each edge and test verdict exactly as the functional verdicts above dec
 - E59 (directed, the Council 2026-12-01, Q92, from parent R172): a `flaky` criterion does not pass.
 - E60 (directed, the Council 2026-12-01, Q98, from parent R173, K9): a `known-issue` criterion passes the gate.
 
-### Run on its own
-
-```mermaid
-flowchart TD
-  O(["/implement, run by the Council on its own"])
-  O -->|E51: it is asked to implement criteria| all[Write, then Reconcile, then the gate, with the induced statements handed to spec]
-  O -->|E52: a feature starts from existing code| rec[Reconcile, with the induced purpose and goals marked for the Council before the spec gate]
-  O -->|E53: a check fails after the workflow handed off| tri[The failure is triaged and the fix reconciled, its statements sent up through spec]
-```
-
-- E51 (directed, Q64, and parent R70, from the intent; the Council 2026-12-08, P41 O201): run on its own, it acts as
-  the workflow for the implementation set and gives the same outcome, writing no statement itself. A design criterion
-  the Council names counts as criteria to implement: after Write it reconciles the changed code, gates the functional
-  criteria Write changed or added, recording their rows in the piece's verdict record, and rolls up the design
-  criterion.
-- E52 (directed, the Council 2026-11-29, the implement design spec's use cases, from R90): the purpose and goals of a
-  feature started from code are induced and go to the Council for approval before the spec gate.
-- E53 (directed, the Council 2026-11-29, the implement design spec's use cases): a failure found after handoff, such
-  as a failing CI check, is fixed through SDD: the fix is induced into statements and sent up through the spec.
-
 ## Retired statements
+
+A2, UC6, E51, E52, E53, and E64, and the run-on-its-own graph section, are retired by the Council's decision that only
+the workflow takes input from the Council (directed, the Council 2026-12-08, R216, Q177 O211). Their IDs are not
+reused. E51's sentence on a design criterion the Council names (P41 O201) goes with E51; `feature.spec.md` E118 to E120 route them now.
 
 R82, R90, R91, R92, R98, R99, R103, R108, R110, R111, R128, R149, R150, R163, R164, R165, and R166 are retired as
 prose: each now lives in the edges whose legend cites it. Their IDs are not reused. These parts of them moved to no

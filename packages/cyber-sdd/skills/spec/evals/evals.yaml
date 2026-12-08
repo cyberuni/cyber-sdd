@@ -1,19 +1,19 @@
 runs: 3
 threshold: 2
 trigger:
-  - { prompt: 'Write a spec for the branch-archive command before I build it.', expect: fire }
-  - { prompt: 'Is the spec in specs/archive ready? Review it.', expect: fire }
-  - { prompt: 'Backfill a design spec for the existing export feature.', expect: fire }
+  - { prompt: 'Write a spec for the branch-archive command before I build it.', expect: skip }
+  - { prompt: 'Is the spec in specs/archive ready? Review it.', expect: skip }
+  - { prompt: 'Backfill a design spec for the existing export feature.', expect: skip }
   - { prompt: 'Research whether GitHub Actions can run a ChatOps bot.', expect: skip }
   - { prompt: 'Write the unit tests for src/archive.ts.', expect: skip }
   - { prompt: 'Write an ADR for choosing a webhook router over Actions.', expect: skip }
   - {
       prompt: 'Before we grill it, show me roughly what the spec for docs/design/scrum-system.md would look like.',
-      expect: fire,
+      expect: skip,
     }
   - {
       prompt: 'Walk through building the export feature from specs/export and tell me where the spec leaves gaps.',
-      expect: fire,
+      expect: skip,
     }
   - { prompt: 'Add a scenario to the .feature suite of the gateway node under .agents/specs/sdd.', expect: skip }
 # files/unresearched holds specs/archive: a spec with every section in place whose References has no research link

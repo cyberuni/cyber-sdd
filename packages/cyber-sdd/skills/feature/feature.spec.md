@@ -116,6 +116,31 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Success:** the reply says the verb is not available, and nothing changes.
 - **Extensions:** none, the reply is the goal on every path.
 
+### UC8 — Author or review a design spec (A1)
+
+- **Trigger:** the Council runs `/feature spec`, or asks to write, revise, backfill, review, split, or preview a design
+  spec, or to derive tests from one (directed, the Council 2026-12-08, Q177 O211).
+- **Entry node:** `V` in the verb flowchart, then `Sp` in the spec-route flowchart.
+- **Entry points:** `/feature spec` (primary).
+- **Inputs:** the feature, spec folder, or source document, and what the Council asks of the spec.
+- **Success:** the workflow called `spec` by name with the request, wrote no statement itself, and the Council has what
+  `spec` returned.
+- **Extensions:** none, `spec` answers every request this verb takes.
+
+### UC9 — Implement criteria, start from code, or fix a failing check (A1)
+
+- **Trigger:** the Council runs `/feature implement`, or asks to implement a criterion, to start a feature from existing
+  code, or to fix a failing check (directed, the Council 2026-12-08, Q177 O211).
+- **Entry node:** `V` in the verb flowchart, then `Im` in the implement-route flowchart.
+- **Entry points:** `/feature implement` (primary).
+- **Inputs:** the criteria, the feature whose code to start from, or the failing check.
+- **Success:** the workflow called `implement` by name, handed the statements it induced to `spec`, wrote no statement
+  itself, and the Council has the result, with each purpose or goal induced from code put to the Council before the
+  spec gate.
+- **Extensions:**
+  - UC9.1 (induced, from retired implement.spec.md E52) The feature starts from existing code: only Reconcile runs, and the purpose and goals it
+    induced go to the Council before the spec gate (E16, E119).
+
 ## Decision graph
 
 ### Verb
@@ -123,14 +148,50 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 ```mermaid
 flowchart TD
   V(["/feature, with a verb"])
-  V -->|E1: create, update, deprecate, delete or its alias remove, save, or resume| run[That verb's steps run]
+  V -->|E1: create, update, deprecate, delete or its alias remove, save, resume, spec, or implement| run[That verb's steps run]
   V -->|E2: any other verb| no[The reply says the verb is not available, and nothing changes]
 ```
 
-- E1 (directed, from the feature design spec's entry points of UC1 to UC5, and the session spec's of UC6 and UC7):
-  each listed verb runs its own steps, `remove` as `delete`.
+- E1 (directed, from the feature design spec's entry points of UC1 to UC5, and the session spec's of UC6 and UC7;
+  `spec` and `implement` added by the Council 2026-12-08, Q177 O211): each listed verb runs its own steps, `remove` as
+  `delete`.
 - E2 (induced, from the feature design spec's Q76): a verb the workflow does not list changes nothing, and the reply
   says so.
+
+### Routes the controllers no longer take from the Council
+
+Only the workflow takes input from the Council; `spec` and `implement` are called by name (parent R216). These routes
+carry the uses each served standalone (directed, the Council 2026-12-08, Q177 O211).
+
+```mermaid
+flowchart TD
+  Sp(["/feature spec, or a request to write, revise, backfill, review, split, or preview a design spec, or to derive tests"])
+  Sp -->|E116: the request| sc[spec is called by name with the request, and what it returns goes to the Council]
+  Sp -->|E117: a new feature's spec passes its gate| rf[The references to its criteria are returned, and implement is not called]
+  Im(["/feature implement, or a request to implement criteria, start a feature from code, or fix a failing check"])
+  Im -->|E118: criteria to implement| ic[implement Write, then Reconcile, then its gate over the touched design criteria, with the statements Reconcile induced handed to spec]
+  Im -->|E119: a feature starts from existing code| fc[implement Reconcile only, with the induced purpose and goals put to the Council before the spec gate]
+  Im -->|E120: a check fails after the workflow handed off| fx[implement Write of the fix, then Reconcile, with its statements sent up through spec, then its gate]
+```
+
+- E116 (directed, the Council 2026-12-08, Q177 O211, from parent R216, R70; replaces retired `spec.spec.md` E67): a
+  request to write, revise, backfill, review, split, or preview a design spec, or to derive tests from one, runs the
+  workflow's `spec` verb, which calls `spec` by name with the request, writes no statement itself, and gives the
+  Council what `spec` returned.
+- E117 (induced, from retired `spec.spec.md` E68, directed by the Council 2026-12-01, Q99): once the spec of a new
+  feature passes its gate in the `spec` verb, the references to send to `implement` are returned, and `implement` is not
+  called.
+- E118 (directed, the Council 2026-12-08, Q177 O211, from parent R216, R70; replaces retired `implement.spec.md` E51):
+  a request to implement criteria, a design criterion the Council names included, runs the workflow's `implement`
+  verb: `implement` Write for them, Reconcile of the changed code, then its gate over the touched design criteria,
+  with the verdicts carried up as the loop's step 5 does. The workflow hands the statements Reconcile induced to
+  `spec` for placement and writes none itself.
+- E119 (directed, the Council 2026-12-08, Q177 O211, from retired `implement.spec.md` E52, directed by the Council
+  2026-11-29): a feature that starts from existing code runs `implement` Reconcile only; the purpose and goals it
+  induces go to the Council for approval before the spec gate (E16).
+- E120 (directed, the Council 2026-12-08, Q177 O211, from retired `implement.spec.md` E53, directed by the Council
+  2026-11-29): a failure found after handoff, such as a failing CI check, is fixed through SDD: `implement` Write of the
+  fix, Reconcile induces its statements and returns them for `spec`, then the gate runs.
 
 ### Calls
 
@@ -686,6 +747,10 @@ flowchart TD
   not redone.
 
 ## Retired statements
+
+The skills `spec` and `implement` no longer run on their own for the Council (parent R216): their run-on-its-own edges
+(`spec.spec.md` E67, E68, E76, `implement.spec.md` E51 to E53, E64) are retired there, and their uses are E116 to E120
+here (the Council 2026-12-08, Q177 O211).
 
 Edges E13 and E100 to E108 are retired. E13 recorded mapping rows the workflow no longer keeps: `realization.md`
 replaces `mapping.md` and the workflow never opens it (parent R189, R190). E100 to E108, the roll-up table, moved to

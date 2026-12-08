@@ -938,76 +938,6 @@
 				"scope": "sha256:1a5fa64528e3be9b39d0f7bef9e598719b839217ba8e0e72d326a88dab739d85"
 			}
 		},
-		"own-spec": {
-			"scope": "controller",
-			"status": "pass",
-			"passed": 2,
-			"ran": 3,
-			"criteria": {
-				"C18": {
-					"status": "pass",
-					"passed": 2,
-					"ran": 3,
-					"baseline": {
-						"passed": 0,
-						"ran": 3
-					}
-				}
-			},
-			"model": "sonnet",
-			"cost": {
-				"skill": {
-					"runs": 3,
-					"total": 0.3877,
-					"max": 0.1332
-				},
-				"baseline": {
-					"runs": 3,
-					"total": 0.2556,
-					"max": 0.0868
-				}
-			},
-			"at": "2026-12-01T10:24:40.916Z",
-			"hashes": {
-				"case": "sha256:28502857cb709cd57289a995454de840cc0e0d9e89b2b616cad9664e81cc5bb9",
-				"scope": "sha256:203d4618eb4eb96be3f4cc335639d08817bd260f360e97e913434245626a14ba"
-			}
-		},
-		"own-new-feature": {
-			"scope": "controller",
-			"status": "pass",
-			"passed": 3,
-			"ran": 3,
-			"criteria": {
-				"C18": {
-					"status": "pass",
-					"passed": 3,
-					"ran": 3,
-					"baseline": {
-						"passed": 0,
-						"ran": 3
-					}
-				}
-			},
-			"model": "sonnet",
-			"cost": {
-				"skill": {
-					"runs": 3,
-					"total": 0.6182,
-					"max": 0.2363
-				},
-				"baseline": {
-					"runs": 3,
-					"total": 0.555,
-					"max": 0.2092
-				}
-			},
-			"at": "2026-12-01T11:53:56.404Z",
-			"hashes": {
-				"case": "sha256:450ef9b07d4dcdeff42c05bdb471def48192a294866272d2f76d782815f0d215",
-				"scope": "sha256:bf2342747dc554d47fd1df94b03e19716df8195d3b21b81be5793f828e041d9f"
-			}
-		},
 		"mark-known-issue-workflow": {
 			"scope": "controller",
 			"status": "pass",
@@ -1040,41 +970,6 @@
 			"at": "2026-12-01T09:36:18.057Z",
 			"hashes": {
 				"case": "sha256:814a584e2e2bc551fb49b8664781b0bbc9d700615f46cac7879141459ec9ce94",
-				"scope": "sha256:b260a4ec7bcd15b2200fee2494f26ae4435e720f07a4bddb11abb531393f89b3"
-			}
-		},
-		"mark-known-issue-own": {
-			"scope": "controller",
-			"status": "pass",
-			"passed": 3,
-			"ran": 3,
-			"criteria": {
-				"C20": {
-					"status": "pass",
-					"passed": 3,
-					"ran": 3,
-					"baseline": {
-						"passed": 2,
-						"ran": 3
-					}
-				}
-			},
-			"model": "sonnet",
-			"cost": {
-				"skill": {
-					"runs": 3,
-					"total": 0.3433,
-					"max": 0.1163
-				},
-				"baseline": {
-					"runs": 3,
-					"total": 0.4201,
-					"max": 0.173
-				}
-			},
-			"at": "2026-12-01T09:36:18.057Z",
-			"hashes": {
-				"case": "sha256:bd333a23d4f9ae0bfb676643d1caa1fdbfa7e18f900fd05705677b3468fd7931",
 				"scope": "sha256:b260a4ec7bcd15b2200fee2494f26ae4435e720f07a4bddb11abb531393f89b3"
 			}
 		},

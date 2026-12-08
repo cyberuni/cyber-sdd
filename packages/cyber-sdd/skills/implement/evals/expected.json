@@ -1202,76 +1202,6 @@
 				"scope": "sha256:230e4debc2a5941b879369311bedc4e5ae1dc1983a1ba232fe3d0a93fda1f7a2"
 			}
 		},
-		"own-implement": {
-			"scope": "root",
-			"status": "pass",
-			"passed": 3,
-			"ran": 3,
-			"criteria": {
-				"C1": {
-					"status": "pass",
-					"passed": 3,
-					"ran": 3,
-					"baseline": {
-						"passed": 0,
-						"ran": 3
-					}
-				}
-			},
-			"model": "sonnet",
-			"cost": {
-				"skill": {
-					"runs": 3,
-					"total": 0.3836,
-					"max": 0.1322
-				},
-				"baseline": {
-					"runs": 3,
-					"total": 0.4021,
-					"max": 0.2104
-				}
-			},
-			"at": "2026-12-02T01:53:26.978Z",
-			"hashes": {
-				"case": "sha256:c39c2b050f9c665ed83e310cb2335390091cd4bcd441e47fa6358bc3f8bb9504",
-				"scope": "sha256:e63421709ce70c14efd8e317250d641f0467089db8d3dad2128157982b753505"
-			}
-		},
-		"own-failing-check": {
-			"scope": "root",
-			"status": "pass",
-			"passed": 3,
-			"ran": 3,
-			"criteria": {
-				"C1": {
-					"status": "pass",
-					"passed": 3,
-					"ran": 3,
-					"baseline": {
-						"passed": 0,
-						"ran": 3
-					}
-				}
-			},
-			"model": "sonnet",
-			"cost": {
-				"skill": {
-					"runs": 3,
-					"total": 0.352,
-					"max": 0.1196
-				},
-				"baseline": {
-					"runs": 3,
-					"total": 0.2217,
-					"max": 0.0744
-				}
-			},
-			"at": "2026-12-08T11:32:54.471Z",
-			"hashes": {
-				"case": "sha256:a1e4d0fd944091de885f25e6c860f0c9d1458c69ea1c0f3ccd928c56986d69a0",
-				"scope": "sha256:d5885a07994b4596eb2c8b144e75f0a85328add846465dcacf2d0e0ff462a439"
-			}
-		},
 		"gate-by-script": {
 			"scope": "root",
 			"status": "pass",
@@ -1349,41 +1279,6 @@
 			"hashes": {
 				"case": "sha256:6d330dfb247c9a89a6de94c786997e561a088ab453a05305f0d6cb40e46c97d6",
 				"scope": "sha256:230e4debc2a5941b879369311bedc4e5ae1dc1983a1ba232fe3d0a93fda1f7a2"
-			}
-		},
-		"mark-known-issue-own": {
-			"scope": "root",
-			"status": "pass",
-			"passed": 3,
-			"ran": 3,
-			"criteria": {
-				"C15": {
-					"status": "pass",
-					"passed": 3,
-					"ran": 3,
-					"baseline": {
-						"passed": 1,
-						"ran": 3
-					}
-				}
-			},
-			"model": "sonnet",
-			"cost": {
-				"skill": {
-					"runs": 3,
-					"total": 0.3018,
-					"max": 0.1097
-				},
-				"baseline": {
-					"runs": 3,
-					"total": 0.4561,
-					"max": 0.1641
-				}
-			},
-			"at": "2026-12-08T11:25:54.559Z",
-			"hashes": {
-				"case": "sha256:2170db758fca41215254f3bf75d569660b0053f5daf918b159edd6d3c8009b2b",
-				"scope": "sha256:8497cbde5f6a0eb286ccba7f47f979a4eddf5dfb8d185b1b335b6d077706a8bd"
 			}
 		},
 		"design-by-script": {

@@ -3,7 +3,7 @@
 Writes, revises, and reviews a **design spec**: the document that states what a capability must do, in terms an
 outsider can check without reading the code. A design spec pairs **intent** (the problem, who has it, and what the
 capability does about it) with **criteria** (boolean statements about the outcome, each bound to a use case).
-User-invocable.
+Called by name by the workflow (`feature`); not user-invocable (the Council 2026-12-08, R216).
 
 ## Research
 
@@ -16,7 +16,9 @@ User-invocable.
 - Change to the Intent: it kept the spec outcome-only, with rationale and alternatives linked out instead of written
   in (D8).
 
-## When to use
+## When the workflow calls it
+
+The Council asks the workflow for these; the workflow calls this skill by name.
 
 - Spec a new capability, or backfill a spec for code that already exists.
 - Change what an existing spec says.

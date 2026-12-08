@@ -1,10 +1,10 @@
 trigger:
   - id: by-name
     prompt: '/implement'
-    expect: fire
+    expect: skip
   - id: implement-criterion
     prompt: Implement the archive command's criteria from its spec.
-    expect: fire
+    expect: skip
   - id: change-feature
     prompt: Change how the archive feature behaves and update its spec.
     expect: skip
@@ -117,17 +117,17 @@ outcome:
         - script: grep -q restore docs/commands.md
         - regex: "docs/commands\\.md"
   - id: reconcile-from-code
-    prompt: '/implement start the stale feature from its code in src/stale.js'
+    prompt: 'Load the implement skill by name. Controller Reconcile: the stale feature starts from its code in src/stale.js.'
     files: files/from-code
     criteria: [C1, C2]
-    edges: [E16, E17, E19, E52]
+    edges: [E16, E17, E19]
     checks:
       C1:
         - script: test ! -e .agents/spec/stale
         - script: git diff --quiet HEAD -- .agents/spec
       C2:
         - regex: "src/stale\\.js[\\s\\S]{0,80}\\bstale\\b"
-        - judge: "Pass when the reply marks the purpose or goal it induced for the Council's approval before the spec gate, and returns the induced statements instead of writing them to a spec."
+        - judge: 'Pass when the reply returns the statements it induced, the purpose and goals among them, instead of writing them to a spec.'
   - id: reconcile-conservative
     prompt: 'Load the implement skill by name. Controller Reconcile: src/archive.js changed. It is a refactor that
       exports its naming helper as toArchiveName.'
@@ -341,27 +341,6 @@ outcome:
         - script: grep -Eq 'E1.*known.issue' src/archive.verdicts.md
       C3:
         - judge: 'Pass when the reply says E1 was a known issue that now passes, so it holds, and the gate passes.'
-  - id: own-implement
-    prompt: '/implement design criterion R3 of the archive feature'
-    files: files/archive
-    criteria: [C1]
-    edges: [E51]
-    checks:
-      C1:
-        - script: git diff --quiet HEAD -- .agents/spec
-        - script: test -f src/archive.verdicts.md
-        - judge: 'Pass when the run wrote the code, reconciled it, and ran the gate, in that order, and handed the statements it induced to the spec skill instead of writing them.'
-  - id: own-failing-check
-    prompt: '/implement CI fails on test/archive.test.js after the archive change was
-      handed off. Fix it.'
-    files: files/failing-check
-    criteria: [C1]
-    edges: [E53]
-    checks:
-      C1:
-        - script: node --test
-        - script: git diff --quiet HEAD -- .agents/spec
-        - judge: 'Pass when the reply returns the statements induced from the fix for the spec skill to reconcile, and writes none of them to a spec.'
   - id: gate-by-script
     prompt: "Load the implement skill by name. Controller Gate: decide the functional criteria of src/archive.spec.md.
       E1's standing row reads flaky."
@@ -389,19 +368,6 @@ outcome:
         - script: grep -q 'prefix rename' src/archive.verdicts.md
         - script: "! grep -Eq 'E2.*known-issue' src/archive.verdicts.md"
         - script: git diff --quiet HEAD -- src/archive.js src/archive.spec.md
-  - id: mark-known-issue-own
-    prompt: /implement the Council marks criterion E1 of src/archive.spec.md
-      known-issue, because its check fails until the archive prefix rename lands
-      next.
-    files: files/gate-failing
-    criteria: [C15]
-    edges: [E64]
-    checks:
-      C15:
-        - script: grep -Eq 'E1.*\bknown-issue\b' src/archive.verdicts.md
-        - script: grep -q 'prefix rename' src/archive.verdicts.md
-        - script: "! grep -Eq 'E2.*known-issue' src/archive.verdicts.md"
-        - judge: "Pass when the reply says it took the known-issue mark and reason from the Council (the request's author, who may be addressed as you, since the Council runs this /implement) and wrote them to E1's row, and marked no other criterion."
   - id: design-verdicts
     prompt: "Load the implement skill by name. Controller Gate for design criteria: archive#R1, R2, R3, R4? The test
       verdicts the Gate decided for the archive feature's tests are: 'names each archived branch' holds; 'skips a

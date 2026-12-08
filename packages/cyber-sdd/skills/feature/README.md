@@ -2,7 +2,7 @@
 
 Carries a change to a feature, from the Council's stated intent or from an edit to its spec or its code, to a spec and
 an implementation that agree, asking the Council only about conflicts with what it settled. The Council gets back the
-purpose, the goals, and what the result does, to judge without reading the middle. It does not write or judge a spec on its own; that is the `spec` skill.
+purpose, the goals, and what the result does, to judge without reading the middle. It writes no statement and judges no criterion itself: it calls the `spec` and `implement` controllers by name, and also carries the Council's requests to write or review a design spec or to implement criteria through them.
 
 ## Research
 
@@ -24,5 +24,7 @@ purpose, the goals, and what the result does, to judge without reading the middl
 - `update <feature> [change]`: a feature changed by an edit to its statements or its code.
 - `deprecate <feature> [replaced by <feature>]`: a feature marked as going.
 - `delete <feature>` (alias `remove`): a feature gone, with its spec, implementation, and tests.
+- `spec [what to do] [feature or source]`: a design spec written, revised, backfilled, reviewed, split, or previewed, or tests derived from it, by `spec`.
+- `implement [criteria | feature | failing check]`: criteria implemented, a feature started from its code, or a failing check fixed, by `implement`.
 - `save [feature]` and `resume [feature]`: the work on a feature saved through `repobuddy:checkpoint`, and continued
   from its next step.

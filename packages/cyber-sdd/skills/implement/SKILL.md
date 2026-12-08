@@ -1,15 +1,16 @@
 ---
 name: implement
-description: "Writes a feature's code to meet its criteria and runs the tests that decide them. Induces spec statements from changed code. Use when asked to implement a feature or criterion, to start a feature from existing code, to backfill statements from code, or to triage and fix a failing check through the spec, as in \"/implement the archive command\"."
-argument-hint: "[criteria to implement | a feature to start from its code | a failing check]"
+description: By name only
+user-invocable: false
 metadata:
   references: "sdd2.skill-method sdd2.architect"
 ---
 
 # Implement
 
-The controller of a feature's implementation set: its code and tests. It is called by `feature` through Write,
-Reconcile, and the gate, and also runs on its own. A call carries intent and references to criteria (IDs and the spec
+The controller of a feature's implementation set: its code and tests. Only `feature`, the workflow, calls it, by name,
+through Write, Reconcile, and the gate; the Council never runs it on its own. It returns the changes it made, the
+statements it induced, and the verdicts it reached, as each part below says. A call carries intent and references to criteria (IDs and the spec
 file), never the criteria's text; read the criteria from the spec. It decides how the code is split (Write) and updates the
 functional specs for it, and it holds the feature's realization, `.agents/spec/<feature>/realization.md`: for each
 design criterion, a collaboration graph over the pieces that carry it out. Its Architect writes the realization; its
@@ -19,19 +20,9 @@ induced from code, goes back to the caller for `spec`.
 
 ## Route
 
-When the Council runs `/implement` itself, not a call from `feature`, act as the workflow for the implementation set.
-Asked to implement criteria (implement.spec.md E51), run Write, then Reconcile, then Gate, all three in that order, and
-do not stop after Write. A design criterion the Council names counts as criteria to implement: after Write, Reconcile
-the changed code, then Gate the functional criteria Write changed or added, recording their rows in
-`<piece>.verdicts.md`, then roll up the design criterion as [Design criteria](#design-criteria) says. Asked to start a feature from existing code (E52), run Reconcile only, with the induced
-purpose and goals marked for the Council before the spec gate.
-Hand the statements Reconcile induced to `spec` instead of writing them. A failure found after handoff, such as a
-failing CI check, goes the same way (E53): Write the fix, Reconcile induces statements from the fix and returns them
-for `spec`, then Gate.
-
 A call from `feature` names one part:
 
-| The call or request | Part |
+| The call | Part |
 | --- | --- |
 | what deleting a feature would reach | [Ask](#ask) |
 | write the code that meets the referenced criteria | [Write](#write) |
@@ -166,10 +157,9 @@ Only the test runner decides whether a criterion is met; no subagent judges one.
    rests on `hash.spec.md` E4 to E6): when `stale` is true, the row reads as `unevaluated`. A `declined` or `known-issue` row is
    the exception: it stands until its criterion's own statement changes, and when `stale` is true for it, return the
    criterion to the caller as needing the Council's decision again (E115).
-9. The Council's known-issue mark: when the call carries one (the criterion, the mark, and the Council's reason), or
-   the Council marks a failing criterion `known-issue` while running `/implement` on its own, write `known-issue` with
+9. The Council's known-issue mark: when the call carries one (the criterion, the mark, and the Council's reason), write `known-issue` with
    the reason to that criterion's row in `<name>.verdicts.md`, with `record functional --verdict known-issue --reason "<the
-   Council's reason>"` as step 8 records a row (implement.spec.md E63, E64).
+   Council's reason>"` as step 8 records a row (implement.spec.md E63).
    Write it only from what the Council marked; never mark one yourself (E58).
 10. Decide the gate in one call (`src/verdicts/verdicts.spec.md` UC6): `node <this skill's folder>/scripts/rules.mjs gate
    --script pass|fail [--row <standing>:<run>]... <verdict>...`, with the project's script result from step 1, each
@@ -244,8 +234,7 @@ criteria a change touches (implement.spec.md E65 to E77). Read the realization y
   `declined` or `known-issue` row takes, a failure already there, a stale row, a design criterion's roll-up, and
   whether the gate passes, with the project's script and the standing rows) was decided by
   `scripts/rules.mjs`, not worked out from the text, and the tests a design criterion involves, by `scripts/select.mjs`.
-- **C15.** On a known-issue mark, from the workflow or from the Council running `/implement` on its own, the
-  criterion's row in `<name>.verdicts.md` reads `known-issue` with the Council's reason, written by `implement` from
+- **C15.** On a known-issue mark, from the workflow, the criterion's row in `<name>.verdicts.md` reads `known-issue` with the Council's reason, written by `implement` from
   what the Council marked, and no criterion was marked `known-issue` that the Council did not mark.
 - **C16.** On references to design criteria, `implement` read the realization itself, selecting the tests with
   `scripts/select.mjs`, and returned one verdict per design criterion with the edge and test verdicts as evidence: a

@@ -208,11 +208,3 @@ Oracle's thin finding, one row per criterion, written by `record thin`; it is no
 verdict row does. Whether a row still stands is `node <this skill's folder>/scripts/rules.mjs stale --recorded <the row's Inputs cell>`'s to say
 (`src/verdicts/hash.spec.md` E4 to E9); a stale row reads `unevaluated`. The workflow asks `implement` for the verdict again on each change, so this record never decides a verdict
 on its own.
-
-## Run on its own
-
-When the Council runs `/spec` without the workflow, act as the workflow for the spec set: give the outcome the
-workflow's call would give for the same request. When the Council starts a new feature from the spec, write and
-reconcile its design spec; once the spec passes its gate, return the references to send to `implement`, and do not
-start `implement` yourself. When the Council marks a design criterion `known-issue` in that run, take the mark and
-its reason from the Council and write them as [Write with a known-issue mark](#write-with-a-known-issue-mark) does (`spec.spec.md` E76).

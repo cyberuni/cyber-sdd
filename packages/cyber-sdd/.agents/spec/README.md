@@ -8,8 +8,8 @@ A project stays true to the Council's intent. (assumed)
 | --- | --- | --- |
 | [feature](feature/README.md) | `/feature` | the overall workflow: the Council's change to a feature |
 | [session](session/README.md) | `/feature save`, `/feature resume` | the Council's work on a feature survives a stop and continues later |
-| [spec](spec/README.md) | `/spec` | the statements, used by feature and run on its own |
-| [implement](implement/README.md) | `/implement` | the implementation, used by feature and run on its own |
+| [spec](spec/README.md) | `spec` | the statements, called by name by feature only |
+| [implement](implement/README.md) | `implement` | the implementation, called by name by feature only |
 | [steer](steer/README.md) | `/steer` | the Oracle's: which features the product has |
 | [hone](hone/README.md) | `/hone` | the Architect's: the architecture |
 | [init](init/README.md) | `/init-sdd` | sets a repository up for SDD, at a different time from the loops |
@@ -216,10 +216,9 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   are both `known-failing` and `known-issue`, it rolls up to `known-issue`, so it is still listed on resume.
 - R182 (directed, the Council 2026-12-01, Q110; serves R173): A `known-issue` criterion whose check passes again
   becomes `holds`, and its row notes the known issue it cleared.
-- R183 (directed, the Council 2026-12-01, Q111: "generally yes, and when the Council invoke the controller skill (spec, implement) directly, no workflow is involved and the controller just write"; serves R173, R82): The Council's
+- R183 (directed, the Council 2026-12-01, Q111: "generally yes, and when the Council invoke the controller skill (spec, implement) directly, no workflow is involved and the controller just write"; revised by the Council 2026-12-08, Q180 O217, R216; serves R173, R82): The Council's
   `known-issue` mark is written by the controller that owns the verdict record: `implement` for a functional row,
   `spec` for a design row. Within the workflow, the workflow takes the Council's mark and sends it to that controller.
-  When the Council runs a controller on its own, that controller takes the mark and writes it.
 - R184 (directed, the Council 2026-12-01, P36: "yes, and the skill should be develop with /cyber-agentkit:skill"; revised by the Council, Q134 O133, 2026-12-03; serves R167, R70, R194): A verdict rule that needs no judgment is code, not instructions: the roll-up order (R174, R181),
   which verdicts pass a gate (K9), staleness of a row (R82, R176), whether a failure is already there at the base
   (R103), leaving `flaky` (R172), a `declined` that stands (R177), a known issue that clears (R182), and the config
@@ -360,9 +359,9 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   it is not in the Council's command list. The Council's words, where design and functional criteria, intent, and fixes
   are rarely told apart, are sorted in one place, the workflow, before any controller is called. A controller has no
   mode of its own that acts as the workflow for its set.
-- R217 (directed, the Council 2026-12-08, Q174 O206): The workflow skill is named `develop`, not `feature`, since it
+- R217 (directed, the Council 2026-12-08, Q174 O206; extended Q179 O215): The workflow skill is named `develop`, not `feature`, since it
   names the act and not the thing worked on. Its verbs stay routes of it: create, update, deprecate, delete, save,
-  and resume.
+  and resume, plus `spec` and `implement`, which carry the requests the controllers took on their own before R216.
 - R218 (directed, the Council 2026-12-08, Q175 O208): The controllers keep their names, `spec` and `implement`, for now;
   a rename after R216 is a separate decision.
 - R116 (directed, P27; serves R105): The Oracle never writes a verdict. Its findings go back through the workflow as

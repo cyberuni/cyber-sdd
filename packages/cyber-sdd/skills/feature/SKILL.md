@@ -1,7 +1,7 @@
 ---
 name: feature
-description: "Carries a change to a feature through its spec and implementation, and saves or resumes work on one. Create (add or build), update (including making its spec follow code edited by hand), deprecate, delete, or remove a feature, capability, or command, or save or resume work on one, as in \"/feature create an archive command\", \"/feature update archive\", \"deprecate the export feature\", \"remove the tidy command\", \"/feature save\", or \"/feature resume\", even when no spec is mentioned. Asks the Council only what an agent may not decide, and hands back the purpose, goals, and result to judge."
-argument-hint: "create <what the feature is for> | update <feature> [change] | deprecate <feature> [replaced by <feature>] | delete <feature> | save [feature] | resume [feature]"
+description: "Carries a change to a feature through its spec and implementation, and saves or resumes work on one. Create (add or build), update (including making its spec follow code edited by hand), deprecate, delete, or remove a feature, capability, or command; write, revise, backfill, review, split, or preview its design spec, or derive tests from it; implement its criteria, start it from existing code, or fix a failing check; or save or resume work on one, as in \"/feature create an archive command\", \"is the archive spec ready?\", \"implement R3 of archive\", \"deprecate the export feature\", or \"/feature resume\", even when no spec is mentioned. Asks the Council only what an agent may not decide, and hands back the purpose, goals, and result to judge."
+argument-hint: "create <what the feature is for> | update <feature> [change] | deprecate <feature> [replaced by <feature>] | delete <feature> | spec [what to do] [feature] | implement [criteria | feature | failing check] | save [feature] | resume [feature]"
 metadata:
   references: "sdd2.explore-method sdd2.feature-oracle sdd2.architect sdd2.delegation sdd2.controllers"
 ---
@@ -20,6 +20,8 @@ user.
 | `update <feature> [change]` | the Council edited a feature's statements or its code, or states a change to it | [update.md](references/update.md) |
 | `deprecate <feature> [replaced by <feature>]` | the Council wants a feature marked as going, and names what replaces it | [deprecate.md](references/deprecate.md) |
 | `delete <feature>` (alias `remove`) | the Council wants a feature gone, with its spec, implementation, and tests | [delete.md](references/delete.md) |
+| `spec [what to do] [feature or source]` | the Council wants to write, revise, backfill, review, split, or preview a design spec, or derive tests from one | [spec.md](references/spec.md) |
+| `implement [criteria \| feature \| failing check]` | the Council wants criteria implemented, a feature started from its existing code, or a failing check fixed | [implement.md](references/implement.md) |
 | `save [feature]` | the Council stops work on a feature before the change is complete, to continue later | [save.md](references/save.md) |
 | `resume [feature]` | the Council picks up work on a feature that was saved | [resume.md](references/resume.md) |
 
@@ -44,6 +46,9 @@ A call to a controller is that skill loaded by the name the setting gives (the S
 with the call's shape and told to load the controller by that name before it does the controller's work. Doing a
 controller's work from its files without loading it is not a call: never write a statement, a verdict record, or a
 mark yourself.
+
+Only this workflow takes input from the Council: `spec` and `implement` are called by name, never run by the Council
+(`feature.spec.md` E116 to E120). The Council reaches what each served alone through the `spec` and `implement` verbs.
 
 - `spec` controls the spec set: it places statements, reconciles them, and records each design criterion's verdict in
   the design spec's `verdicts.md`, and records the Oracle's thin finding there as a coverage mark row. It decides no
@@ -85,7 +90,7 @@ controller, and a reader of the call log, learn the shape from the first word.
 
 ## The loop
 
-Every command but `save` and `resume` runs these steps, in order. The command's file says what each step does for
+Every command but `save`, `resume`, and `spec` runs these steps, in order, and `implement` runs the ones its file names. The command's file says what each step does for
 it.
 
 The Council's go-ahead to continue without asking covers the questions an agent may decide. It never answers what
@@ -215,5 +220,6 @@ Before reporting done, check each of these against the result. Report any that f
 
 Each command's own criteria are at the end of its file: [create](references/create.md#done-when),
 [update](references/update.md#done-when), [deprecate](references/deprecate.md#done-when),
-[delete](references/delete.md#done-when), [save](references/save.md#done-when), and
+[delete](references/delete.md#done-when), [spec](references/spec.md#done-when),
+[implement](references/implement.md#done-when), [save](references/save.md#done-when), and
 [resume](references/resume.md#done-when).

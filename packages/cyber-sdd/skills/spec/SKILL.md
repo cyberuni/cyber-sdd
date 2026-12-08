@@ -1,7 +1,7 @@
 ---
 name: spec
-description: Writes, reviews, splits, and previews a design spec, and derives tests from one. Spec a feature before building it, write, revise, or backfill the spec for X, split a spec, preview a whole spec or build from it to find its gaps, judge whether a spec is ready, or turn a spec into tests, even if they only say "is this spec good" or "review the spec". Not for a node of a first-generation SDD project spec under .agents/specs/ that carries a .feature suite (the sdd plugin's start-mission).
-argument-hint: "[write|review|split|preview|derive tests] [capability, spec folder, or source document]"
+description: By name only
+user-invocable: false
 ---
 
 # Design spec
@@ -14,9 +14,14 @@ out to encode the wrong goal.
 This skill is spec-anchored: the spec stays and is compared against on every change. It is not scaffolding discarded
 after the build.
 
+Called by name by the workflow (`feature`), never by the Council: the workflow loads this skill with a call (Ask,
+Write, or Reconcile) or with a request to write, revise, backfill, review, split, or preview a design spec or to
+derive tests from one. It returns what the mode says: the spec folder it wrote or the findings of its review, and for
+a call, the shape controller.md gives.
+
 ## Route
 
-| The request | Mode |
+| The workflow's request | Mode |
 | --- | --- |
 | write a spec for a capability, or backfill one for existing code | [Write](#write) |
 | change what an existing spec says | [Write](#write), then [Review](#review) the changed parts |
@@ -25,7 +30,7 @@ after the build.
 | judge a spec, or decide whether it is ready | [Review](#review) |
 | derive tests from a spec | [Derive tests](#derive-tests) |
 | a criterion whose verdict flipped on an unchanged state | [Write](#write): split its graph path, placement test first |
-| another skill calls `spec` (Ask, Write, or Reconcile), or the request is to place or reconcile statements, or to record the design verdicts the workflow sends, or to write the Council's known-issue mark | [Controller](#controller) |
+| a call of Ask, Write, or Reconcile: place or reconcile statements, record the design verdicts the workflow sends, or write the Council's known-issue mark | [Controller](#controller) |
 
 A criterion whose verdict flips on an unchanged state is not a function under its judge. In practice this is an
 eval-checked criterion of a skill-instruction use case.
@@ -198,10 +203,10 @@ what is wrong and what would fix it.
 
 ## Controller
 
-When the workflow (`feature`) calls it, or a request is to place the Council's words, reconcile statements, or record
+When the workflow (`feature`) calls it to place the Council's words, reconcile statements, or record
 the verdicts `implement` returned, `spec` is the controller of the spec set: the only writer of the design spec's statements (the functional spec's are `implement`'s). Load
 [`references/controller.md`](references/controller.md) and follow it. It holds the five states and who may change each,
-the three calls Ask, Write, and Reconcile (with Ask on a new feature's intent, an edit, or a feature to deprecate or delete, and Write after a missed need, a failed verdict, a deprecation, a deletion, the Council's known-issue mark, the design verdicts `implement` returned, or the Oracle's thin finding), the verdict record those Writes fill, the fresh-subagent review under Reconcile, and what `/spec` run on its own returns. The modes above work as before.
+the three calls Ask, Write, and Reconcile (with Ask on a new feature's intent, an edit, or a feature to deprecate or delete, and Write after a missed need, a failed verdict, a deprecation, a deletion, the Council's known-issue mark, the design verdicts `implement` returned, or the Oracle's thin finding), the verdict record those Writes fill, and the fresh-subagent review under Reconcile. The modes above work as before.
 
 ## Derive tests
 
@@ -311,10 +316,8 @@ criteria reference are written `spec C1` to `spec C10`.
 - **C21.** On a Write carrying the Oracle's thin finding, the `## Coverage marks` section of the design spec folder's
   `verdicts.md` holds a row for the criterion with the commit, the date, and the hashes of its inputs, and a Write carrying that the collaboration
   is no longer thin removed the row; no verdict row changed, and `spec` never opened `realization.md`.
-- **C18.** Run on its own by the Council, the reply gave the outcome the workflow's call would give for the same
-  request, and for a new feature whose spec passes its gate it returned the references to send to `implement` without
-  starting it.
-- **C20.** On a Write with the Council's known-issue mark, from the workflow or from the Council running `/spec` on its own, the criterion's row
+- **C18.** Retired (the Council 2026-12-08, R216): the controller has no run-on-its-own mode. The ID is not reused.
+- **C20.** On a Write with the Council's known-issue mark, from the workflow, the criterion's row
   in the design spec folder's `verdicts.md` reads `known-issue` with the Council's reason, written by `spec` from what
   the Council marked, and no criterion was marked `known-issue` that the Council did not mark.
 - **C22.** On a Reconcile, each unsettled statement below a changed one that no longer agrees was revised to agree,

@@ -14,7 +14,7 @@ split (parent R209). An edge's tests are the eval cases of the called piece, car
 ## feature#R6
 
 - R6-E1 (induced, from mapping.md R6) Council -> feature: [feature UC1](../../../skills/feature/feature.spec.md#uc1--create-a-feature-a1). Tests: feature cases `create-new`, `create-placed-states`.
-- R6-E2 (induced, from mapping.md R6) feature -> spec: [spec UC1](../../../skills/spec/spec.spec.md#uc1--place-the-councils-words-a1-a2). Tests: spec cases `ask-place-words`, `write-place-words`.
+- R6-E2 (induced, from mapping.md R6) feature -> spec: [spec UC1](../../../skills/spec/spec.spec.md#uc1--place-the-councils-words-a1). Tests: spec cases `ask-place-words`, `write-place-words`.
 - R6-E3 (induced, from src/spec/validate.ts validate) spec -> script `src/spec`: [validate UC1](../../../src/spec/validate.spec.md#uc1--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E1`, `src/spec/validate.test.ts#E2`, `src/spec/validate.test.ts#E4`, `src/spec/validate.test.ts#E5`, `src/spec/validate.test.ts#E6`.
 - R6-E4 (induced, from src/spec/statement.ts parseStatement) spec -> script `src/spec`: [statement UC1](../../../src/spec/statement.spec.md#uc1--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E1`, `src/spec/statement.test.ts#E2`, `src/spec/statement.test.ts#E6`, `src/spec/statement.test.ts#E8`.
 - R6-E5 (induced, from src/spec/statement.ts lint) spec -> script `src/spec`: [statement UC2](../../../src/spec/statement.spec.md#uc2--lint-a-spec-file-a1). Tests: vitest tests `src/spec/statement.test.ts#E9`, `src/spec/statement.test.ts#E10`.
@@ -48,7 +48,7 @@ split (parent R209). An edge's tests are the eval cases of the called piece, car
 ## feature#R11
 
 - R11-E1 (induced, from mapping.md R11) Council -> feature: [feature UC1](../../../skills/feature/feature.spec.md#uc1--create-a-feature-a1). Tests: feature cases `create-miss-need-failing`.
-- R11-E2 (induced, from mapping.md R11) feature -> spec: [spec UC1](../../../skills/spec/spec.spec.md#uc1--place-the-councils-words-a1-a2). Tests: spec cases `ask-place-words`, `write-place-words`.
+- R11-E2 (induced, from mapping.md R11) feature -> spec: [spec UC1](../../../skills/spec/spec.spec.md#uc1--place-the-councils-words-a1). Tests: spec cases `ask-place-words`, `write-place-words`.
 
 ## feature#R12
 
@@ -63,7 +63,7 @@ split (parent R209). An edge's tests are the eval cases of the called piece, car
 ## feature#R15
 
 - R15-E1 (induced, from mapping.md R15) Council -> feature: [feature UC2](../../../skills/feature/feature.spec.md#uc2--update-a-feature-a1). Tests: feature cases `update-edit-report`.
-- R15-E2 (induced, from mapping.md R15) feature -> spec: [spec UC9](../../../skills/spec/spec.spec.md#uc9--reconcile-a-change-in-the-spec-set-a1-a2). Tests: spec cases `reconcile-down`.
+- R15-E2 (induced, from mapping.md R15) feature -> spec: [spec UC9](../../../skills/spec/spec.spec.md#uc9--reconcile-a-change-in-the-spec-set-a1). Tests: spec cases `reconcile-down`.
 
 ## feature#R16
 
@@ -80,13 +80,13 @@ split (parent R209). An edge's tests are the eval cases of the called piece, car
 ## feature#R19
 
 - R19-E1 (induced, from mapping.md R19) Council -> feature: [feature UC2](../../../skills/feature/feature.spec.md#uc2--update-a-feature-a1). Tests: feature cases `update-edit-report`.
-- R19-E2 (induced, from mapping.md R19) feature -> spec: [spec UC9](../../../skills/spec/spec.spec.md#uc9--reconcile-a-change-in-the-spec-set-a1-a2). Tests: spec cases `reconcile-down`, `reconcile-inner`, `reconcile-tentative`.
+- R19-E2 (induced, from mapping.md R19) feature -> spec: [spec UC9](../../../skills/spec/spec.spec.md#uc9--reconcile-a-change-in-the-spec-set-a1). Tests: spec cases `reconcile-down`, `reconcile-inner`, `reconcile-tentative`.
 - R19-E3 (induced, from src/spec/repair.ts repair) spec -> script `src/spec`: [repair UC1](../../../src/spec/repair.spec.md#uc1--decide-which-statement-of-a-conflict-changes-a1). Tests: vitest tests `src/spec/repair.test.ts#E1`, `src/spec/repair.test.ts#E2`, `src/spec/repair.test.ts#E3`, `src/spec/repair.test.ts#E4`, `src/spec/repair.test.ts#E5`, `src/spec/repair.test.ts#E6`, `src/spec/repair.test.ts#E7`.
 
 ## feature#R20
 
 - R20-E1 (induced, from mapping.md R20) Council -> feature: [feature UC2](../../../skills/feature/feature.spec.md#uc2--update-a-feature-a1). Tests: feature cases `update-reword`.
-- R20-E2 (induced, from mapping.md R20) feature -> spec: [spec UC9](../../../skills/spec/spec.spec.md#uc9--reconcile-a-change-in-the-spec-set-a1-a2). Tests: spec cases `reconcile-conservative`, `reconcile-unsure`.
+- R20-E2 (induced, from mapping.md R20) feature -> spec: [spec UC9](../../../skills/spec/spec.spec.md#uc9--reconcile-a-change-in-the-spec-set-a1). Tests: spec cases `reconcile-conservative`, `reconcile-unsure`.
 - R20-E3 (induced, from src/spec/conservative.ts conservative) spec -> script `src/spec`: [conservative UC1](../../../src/spec/conservative.spec.md#uc1--decide-whether-a-spec-change-is-conservative-a1). Tests: vitest tests `src/spec/conservative.test.ts#E1`, `src/spec/conservative.test.ts#E2`, `src/spec/conservative.test.ts#E3`, `src/spec/conservative.test.ts#E4`, `src/spec/conservative.test.ts#E5`, `src/spec/conservative.test.ts#E6`, `src/spec/conservative.test.ts#E7`, `src/spec/conservative.test.ts#E8`.
 
 ## feature#R21
@@ -97,13 +97,13 @@ split (parent R209). An edge's tests are the eval cases of the called piece, car
 ## feature#R22
 
 - R22-E1 (induced, from mapping.md R22) Council -> feature: [feature UC2](../../../skills/feature/feature.spec.md#uc2--update-a-feature-a1). Tests: feature cases `impl-new-behavior`, `impl-conflict-ask`.
-- R22-E2 (induced, from mapping.md R22) feature -> implement: [implement UC4](../../../skills/implement/implement.spec.md#uc4--reconcile-changed-code-into-statements-a1-a2). Tests: implement cases `reconcile-from-code`.
+- R22-E2 (induced, from mapping.md R22) feature -> implement: [implement UC4](../../../skills/implement/implement.spec.md#uc4--reconcile-changed-code-into-statements-a1). Tests: implement cases `reconcile-from-code`.
 - R22-E3 (induced, from src/feature/changes.ts changes) feature -> script `src/feature`: [changes UC1](../../../src/feature/changes.spec.md#uc1--list-what-changed-in-a-feature-a1). Tests: vitest tests `src/feature/changes.test.ts#E1`, `src/feature/changes.test.ts#E2`, `src/feature/changes.test.ts#E3`, `src/feature/changes.test.ts#E4`, `src/feature/changes.test.ts#E5`, `src/feature/changes.test.ts#E6`.
 
 ## feature#R23
 
 - R23-E1 (induced, from mapping.md R23) Council -> feature: [feature UC2](../../../skills/feature/feature.spec.md#uc2--update-a-feature-a1). Tests: feature cases `impl-new-behavior`.
-- R23-E2 (induced, from mapping.md R23) feature -> implement: [implement UC4](../../../skills/implement/implement.spec.md#uc4--reconcile-changed-code-into-statements-a1-a2). Tests: implement cases `reconcile-from-code`.
+- R23-E2 (induced, from mapping.md R23) feature -> implement: [implement UC4](../../../skills/implement/implement.spec.md#uc4--reconcile-changed-code-into-statements-a1). Tests: implement cases `reconcile-from-code`.
 
 ## feature#R24
 
@@ -112,17 +112,17 @@ split (parent R209). An edge's tests are the eval cases of the called piece, car
 ## feature#R25
 
 - R25-E1 (induced, from mapping.md R25) Council -> feature: [feature UC2](../../../skills/feature/feature.spec.md#uc2--update-a-feature-a1). Tests: feature cases `impl-new-goal`, `update-no-spec`.
-- R25-E2 (induced, from mapping.md R25) feature -> implement: [implement UC4](../../../skills/implement/implement.spec.md#uc4--reconcile-changed-code-into-statements-a1-a2). Tests: implement cases `reconcile-from-code`.
+- R25-E2 (induced, from mapping.md R25) feature -> implement: [implement UC4](../../../skills/implement/implement.spec.md#uc4--reconcile-changed-code-into-statements-a1). Tests: implement cases `reconcile-from-code`.
 
 ## feature#R26
 
 - R26-E1 (induced, from mapping.md R26) Council -> feature: [feature UC2](../../../skills/feature/feature.spec.md#uc2--update-a-feature-a1). Tests: feature cases `impl-conservative`.
-- R26-E2 (induced, from mapping.md R26) feature -> implement: [implement UC4](../../../skills/implement/implement.spec.md#uc4--reconcile-changed-code-into-statements-a1-a2). Tests: implement cases `reconcile-conservative`, `reconcile-conflict`.
+- R26-E2 (induced, from mapping.md R26) feature -> implement: [implement UC4](../../../skills/implement/implement.spec.md#uc4--reconcile-changed-code-into-statements-a1). Tests: implement cases `reconcile-conservative`, `reconcile-conflict`.
 
 ## feature#R27
 
 - R27-E1 (induced, from mapping.md R27) Council -> feature: [feature UC2](../../../skills/feature/feature.spec.md#uc2--update-a-feature-a1). Tests: feature cases `impl-replaces-induced`.
-- R27-E2 (induced, from mapping.md R27) feature -> spec: [spec UC9](../../../skills/spec/spec.spec.md#uc9--reconcile-a-change-in-the-spec-set-a1-a2). Tests: spec cases `reconcile-code`.
+- R27-E2 (induced, from mapping.md R27) feature -> spec: [spec UC9](../../../skills/spec/spec.spec.md#uc9--reconcile-a-change-in-the-spec-set-a1). Tests: spec cases `reconcile-code`.
 
 ## feature#R28
 
@@ -185,9 +185,9 @@ split (parent R209). An edge's tests are the eval cases of the called piece, car
 ## feature#R38
 
 - R38-E1 (induced, from mapping.md R38) Council -> feature: [feature UC4](../../../skills/feature/feature.spec.md#uc4--delete-a-feature-a1). Tests: feature cases `delete-unsettled-dependent`.
-- R38-E2 (induced, from mapping.md R38) feature -> spec: [spec UC9](../../../skills/spec/spec.spec.md#uc9--reconcile-a-change-in-the-spec-set-a1-a2). Tests: spec cases `reconcile-down`.
+- R38-E2 (induced, from mapping.md R38) feature -> spec: [spec UC9](../../../skills/spec/spec.spec.md#uc9--reconcile-a-change-in-the-spec-set-a1). Tests: spec cases `reconcile-down`.
 - R38-E3 (induced, from mapping.md R38) feature -> spec: [spec UC8](../../../skills/spec/spec.spec.md#uc8--remove-a-deleted-features-spec-a1). Tests: spec cases `write-delete`.
-- R38-E4 (induced, from mapping.md R38) feature -> implement: [implement UC4](../../../skills/implement/implement.spec.md#uc4--reconcile-changed-code-into-statements-a1-a2). Tests: implement cases `reconcile-from-code`.
+- R38-E4 (induced, from mapping.md R38) feature -> implement: [implement UC4](../../../skills/implement/implement.spec.md#uc4--reconcile-changed-code-into-statements-a1). Tests: implement cases `reconcile-from-code`.
 - R38-E5 (induced, from mapping.md R38) feature -> implement: [implement UC3](../../../skills/implement/implement.spec.md#uc3--delete-a-features-implementation-a1). Tests: implement cases `delete-write`.
 
 ## feature#R39
@@ -209,7 +209,7 @@ split (parent R209). An edge's tests are the eval cases of the called piece, car
 ## feature#R59
 
 - R59-E1 (induced, from mapping.md R59) Council -> feature: [feature UC1](../../../skills/feature/feature.spec.md#uc1--create-a-feature-a1). Tests: feature cases `create-placed-states`.
-- R59-E2 (induced, from mapping.md R59) feature -> spec: [spec UC1](../../../skills/spec/spec.spec.md#uc1--place-the-councils-words-a1-a2). Tests: spec cases `ask-place-words`, `write-place-words`.
+- R59-E2 (induced, from mapping.md R59) feature -> spec: [spec UC1](../../../skills/spec/spec.spec.md#uc1--place-the-councils-words-a1). Tests: spec cases `ask-place-words`, `write-place-words`.
 
 ## feature#R71
 
@@ -241,8 +241,8 @@ split (parent R209). An edge's tests are the eval cases of the called piece, car
 ## feature#R77
 
 - R77-E1 (induced, from mapping.md R77) Council -> feature: [feature UC2](../../../skills/feature/feature.spec.md#uc2--update-a-feature-a1). Tests: feature cases `update-no-spec`.
-- R77-E2 (induced, from mapping.md R77) feature -> spec: [spec UC9](../../../skills/spec/spec.spec.md#uc9--reconcile-a-change-in-the-spec-set-a1-a2). Tests: spec cases `reconcile-code`.
-- R77-E3 (induced, from mapping.md R77) feature -> implement: [implement UC4](../../../skills/implement/implement.spec.md#uc4--reconcile-changed-code-into-statements-a1-a2). Tests: implement cases `reconcile-from-code`.
+- R77-E2 (induced, from mapping.md R77) feature -> spec: [spec UC9](../../../skills/spec/spec.spec.md#uc9--reconcile-a-change-in-the-spec-set-a1). Tests: spec cases `reconcile-code`.
+- R77-E3 (induced, from mapping.md R77) feature -> implement: [implement UC4](../../../skills/implement/implement.spec.md#uc4--reconcile-changed-code-into-statements-a1). Tests: implement cases `reconcile-from-code`.
 
 ## feature#R78
 
@@ -256,8 +256,8 @@ split (parent R209). An edge's tests are the eval cases of the called piece, car
 
 ## feature#R101
 
-- R101-E1 (induced, from mapping.md R101) feature -> spec: [spec UC9](../../../skills/spec/spec.spec.md#uc9--reconcile-a-change-in-the-spec-set-a1-a2). Tests: spec cases `reconcile-review`.
-- R101-E2 (induced, from mapping.md R101) feature -> implement: [implement UC4](../../../skills/implement/implement.spec.md#uc4--reconcile-changed-code-into-statements-a1-a2). Tests: implement cases `reconcile-architecture`.
+- R101-E1 (induced, from mapping.md R101) feature -> spec: [spec UC9](../../../skills/spec/spec.spec.md#uc9--reconcile-a-change-in-the-spec-set-a1). Tests: spec cases `reconcile-review`.
+- R101-E2 (induced, from mapping.md R101) feature -> implement: [implement UC4](../../../skills/implement/implement.spec.md#uc4--reconcile-changed-code-into-statements-a1). Tests: implement cases `reconcile-architecture`.
 
 ## feature#R102
 

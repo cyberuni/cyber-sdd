@@ -287,3 +287,100 @@ describe('rules.mjs check, gate, stale --file, known-issues, and compare', () =>
 		expect(runIn('feature', cwd, 'compare', 'b.md', 'nope.md').code).toBe(2)
 	})
 })
+
+describe('rules.mjs roll-up, gate, already-failing, and flaky as commands (src/verdicts/verdicts.spec.md)', () => {
+	// An empty home, so the user's own config cannot change `flaky`'s answer.
+	const home = mkdtempSync(join(tmpdir(), 'home-'))
+	const call = (cwd: string, ...args: string[]) => {
+		const r = spawnSync(process.execPath, [scriptOf('implement'), ...args], {
+			cwd,
+			encoding: 'utf8',
+			env: { ...process.env, HOME: home },
+		})
+		return { code: r.status, out: r.stdout.trim(), err: r.stderr }
+	}
+	const cwd = project({})
+
+	it('UC1: roll-up prints the verdict as one JSON line and exits 0, reading --thin as a flag with no value', () => {
+		const r = call(cwd, 'roll-up', 'holds', 'strained', 'flaky')
+		expect(r.code).toBe(0)
+		expect(r.out.split('\n')).toHaveLength(1)
+		expect(JSON.parse(r.out)).toMatchObject({ verdict: 'strained', untraced: false, thin: false })
+		expect(JSON.parse(call(cwd, 'roll-up', '--thin', 'holds').out)).toMatchObject({
+			verdict: 'unevaluated',
+			thin: true,
+		})
+		expect(JSON.parse(call(cwd, 'roll-up').out)).toMatchObject({ verdict: 'unevaluated', untraced: true })
+	})
+	it('UC1: roll-up with a word that is no verdict is a usage error (exit 2) and prints nothing on stdout', () => {
+		const r = call(cwd, 'roll-up', 'holds', 'passed')
+		expect(r.code).toBe(2)
+		expect(r.out).toBe('')
+		expect(r.err).toContain('unknown verdict: passed')
+	})
+	it('UC2: gate exits 0 whether it passes or not, and prints passes and blocking', () => {
+		const ok = call(cwd, 'gate', 'holds', 'known-failing', 'known-issue')
+		expect(ok.code).toBe(0)
+		expect(JSON.parse(ok.out)).toEqual({ passes: true, blocking: [] })
+		const no = call(cwd, 'gate', 'holds', 'declined', 'unevaluated')
+		expect(no.code).toBe(0)
+		expect(JSON.parse(no.out)).toEqual({ passes: false, blocking: ['declined', 'unevaluated'] })
+		expect(JSON.parse(call(cwd, 'gate').out)).toEqual({ passes: true, blocking: [] })
+	})
+	it('UC2: gate reads --script and repeated --row, and rejects each malformed one with exit 2', () => {
+		const r = call(cwd, 'gate', '--script', 'pass', '--row', 'declined:holds', '--row', 'known-issue:strained', 'holds')
+		expect(r.code).toBe(0)
+		expect(JSON.parse(r.out)).toMatchObject({ passes: false, blocking: ['declined'] })
+		expect(call(cwd, 'gate', '--script').code).toBe(2)
+		expect(call(cwd, 'gate', '--script', 'maybe').err).toContain('--script is pass or fail')
+		expect(call(cwd, 'gate', '--row', 'declined:holds:extra').code).toBe(2)
+		expect(call(cwd, 'gate', 'bogus').err).toContain('unknown verdict: bogus')
+	})
+	it('UC3: already-failing prints alreadyFailing for the base and whether the change touched an input', () => {
+		const run = (...a: string[]) => JSON.parse(call(cwd, 'already-failing', ...a).out)
+		expect(run('--base', 'strained', '--touched', 'yes')).toEqual({ alreadyFailing: true })
+		expect(run('--base', 'holds', '--touched', 'no')).toEqual({ alreadyFailing: false })
+		expect(run('--base', 'none', '--touched', 'no')).toEqual({ alreadyFailing: true })
+		expect(run('--base', 'none', '--touched', 'yes')).toEqual({ alreadyFailing: false })
+	})
+	it('UC3: already-failing without a flag, or with a word it does not know, is a usage error', () => {
+		for (const args of [
+			['--base', 'none'],
+			['--touched', 'no'],
+			['--base', 'none', '--touched', 'maybe'],
+			['--base', 'passed', '--touched', 'no'],
+			['--base'],
+			['--base', 'none', '--base', 'holds', '--touched', 'no'],
+		]) {
+			const r = call(cwd, 'already-failing', ...args)
+			expect(r.code, args.join(' ')).toBe(2)
+			expect(r.out).toBe('')
+		}
+	})
+	it('UC4: flaky prints passing when every needed run passed, reading flakyReruns (5 by default)', () => {
+		const pass = (n: number) => Array.from({ length: n }, () => ['--result', 'pass']).flat()
+		const r = call(cwd, 'flaky', ...pass(5))
+		expect(r.code).toBe(0)
+		expect(JSON.parse(r.out)).toEqual({ verdict: 'passing', needed: 5, ran: 5 })
+		expect(JSON.parse(call(cwd, 'flaky', ...pass(3)).out)).toEqual({ verdict: 'flaky', needed: 5, ran: 3 })
+		expect(JSON.parse(call(cwd, 'flaky', '--result', 'pass', '--result', 'fail').out)).toMatchObject({
+			verdict: 'flaky',
+			ran: 2,
+		})
+		expect(JSON.parse(call(cwd, 'flaky').out)).toEqual({ verdict: 'flaky', needed: 5, ran: 0 })
+	})
+	it("UC4: flaky takes flakyReruns from the repository's config file", () => {
+		const configured = project({ '.agents/cyber-sdd/config.json': '{"flakyReruns":2}' })
+		expect(JSON.parse(call(configured, 'flaky', '--result', 'pass', '--result', 'pass').out)).toEqual({
+			verdict: 'passing',
+			needed: 2,
+			ran: 2,
+		})
+	})
+	it('UC4: flaky with a result that is not pass or fail is a usage error', () => {
+		const r = call(cwd, 'flaky', '--result', 'maybe')
+		expect(r.code).toBe(2)
+		expect(r.err).toContain('--result is pass or fail, got maybe')
+		expect(call(cwd, 'flaky', '--result').code).toBe(2)
+	})
+})

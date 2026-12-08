@@ -15,9 +15,12 @@ statements or its code beforehand, and name nothing else.
    known-issues <path>...` over its verdict records, its design spec's folder and the folders of its functional specs
    (`src/verdicts/read.spec.md` E5 to E8), and list each criterion it prints, with its reason, for the Council to pick
    up. List none when it prints none.
-4. **Find which end changed.** Call `implement`'s Reconcile on the code changed since the feature's spec last
-   changed, and compare the statements it induces with the spec's. Take as the Council's edits the statements named
-   in its words, and those changed in the spec file since its last commit. An edit the Council made to code,
+4. **Find which end changed.** Run `node <this skill's folder>/scripts/rules.mjs changes <feature>`
+   (`src/feature/changes.spec.md` E1 to E5). It lists the files changed since the feature's spec last changed, each by
+   kind and end, and each statement added, removed, or changed in the spec files; `ends` and `both` say which end
+   changed, and `unmatched` lists the changed files no edge of the feature's realization stands on, for you to place. Call `implement`'s Reconcile on the code files it lists, and compare the statements it
+   induces with the spec's. Take as the Council's edits the statements named in its words, and those the script lists
+   as changed in the feature's design spec, since its last commit. An edit the Council made to code,
    including a test, is a code edit: what it induces is placed as induced, and a conflict with a settled statement
    goes to the Council (`feature.spec.md` E54), even though the Council made the edit. When both ends changed, run
    both ends in the loop, and send `spec` every statement the code induces that the spec lacks, not only those that

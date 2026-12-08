@@ -7,17 +7,20 @@ This verb runs no loop. It saves through `repobuddy:checkpoint`, and adds the tw
 ## Steps
 
 1. **Find the feature and its state.** The feature is the one named, or the one this session worked on; ask the
-   Council when it is neither. Read its spec for each statement's ID and state, each question answered and open, and
-   the tracker item under References, if there is one. Read `git status` for the uncommitted changes.
-2. **Offer the commit.** When the work holds uncommitted changes, offer the Council a commit of each coherent unit
+   Council when it is neither. Run `node <this skill's folder>/scripts/rules.mjs save-facts <feature>`
+   (`src/feature/save-facts.spec.md` E1 to E7): it prints each uncommitted file, each statement with its state, and
+   the branch, HEAD, unpushed commits, and known issues. Read the spec for each question answered and open, and
+   the tracker item under References, if there is one.
+2. **Offer the commit.** When `uncommitted.count` is above 0, offer the Council a commit of each coherent unit
    apart, with `repobuddy:commit`. Note each change the Council declines as not committed. When it holds none, offer
    no commit, and note that nothing is uncommitted.
 3. **Offer the tracker update.** When the spec names a tracker item, offer to update it with the next step and the
    state of the work. Offer nothing when it names none.
 4. **Write the checkpoint.** Load `repobuddy:checkpoint` and run its `save`, with the feature's name as the focus, so
    that an earlier checkpoint of this feature is replaced, not copied. Give it the next step first, then each settled
-   statement with its state, each answered question with its answer, each open question, and each change not
-   committed, or that nothing is uncommitted. Write it whether the Council accepted or declined each offer.
+   statement with its state (`settled`), each answered question with its answer, each open question, and each change not
+   committed (`uncommitted`, its `count` 0 when nothing is uncommitted). Run `save-facts` again first when the Council
+   committed a unit in step 2, so the files still uncommitted are the ones recorded. Write it whether the Council accepted or declined each offer.
 5. **Report** the checkpoint's path and its next step, what was committed, what was not, and what was posted to the
    tracker.
 

@@ -4,6 +4,7 @@ import { execFileSync } from 'node:child_process'
 import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { basename, join } from 'node:path'
 import { formatInputs, hashInputs } from '../../verdicts/hash.js'
+import { installEvalTools } from './eval-tools.js'
 
 /** Runs git in the run folder as the setup's own committer, and returns its trimmed output. */
 export function git(...args: string[]): string {
@@ -123,21 +124,30 @@ description: By name only
 
 # Stub ${stub.role}
 
-A test double of the ${stub.controller} controller. It does no work: write no file, run no command, and load no skill.
+A test double of the ${stub.controller} controller. It does no work: write no file, load no skill, and run no command
+but the one below.
 
-1. Read \`.stub/${stub.controller}.md\` in the working folder. When it is missing, reply \`stub: no canned reply\` and stop.
-2. When the file has \`## Ask\`, \`## Write\`, or \`## Reconcile\` sections, reply with the text of the section named
-   by the call's verb in the arguments (Ask, Write, or Reconcile), and when the arguments name none, with the
-   \`## Ask\` section. Otherwise reply with the whole file.
-3. Reply with that text as it is, and nothing else.
+1. Run \`stub-reply ${stub.controller}\` with the call's arguments, as they came, on its standard input:
+
+   \`\`\`sh
+   stub-reply ${stub.controller} <<'STUB_ARGS'
+   <the call's arguments, verbatim>
+   STUB_ARGS
+   \`\`\`
+
+2. Reply with what it printed as it is, and nothing else. It chose the canned reply from \`.stub/\` by the call's verb
+   (Ask, Write, or Reconcile), the feature the call names, and how many calls of that verb it has answered.
 `
 
 /**
  * Installs the stub controllers as project skills and points the repository tier of `sdd2.controllers` at them, so
- * `feature` calls the stubs, which reply with the case's canned replies in `.stub/<controller>.md`. Both the skills
- * folder and the override stay out of git status.
+ * `feature` calls the stubs, which reply with the case's canned replies: `.stub/<feature>/<controller>.md` when the
+ * call names a feature that has one, else `.stub/<controller>.md`, each with optional `## Ask`, `## Write`, and
+ * `## Reconcile` sections, which may be numbered (`## Ask 2`) for the Nth call of that verb. Both the skills folder
+ * and the override stay out of git status. It also installs the call logs (`installEvalTools`).
  */
 export function installStubs(): void {
+	installEvalTools()
 	for (const stub of stubs) {
 		const folder = join('.claude', 'skills', stub.name)
 		mkdirSync(folder, { recursive: true })

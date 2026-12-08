@@ -3,6 +3,7 @@
 // The archive feature whose R1 collaboration the Oracle found thin, which `spec` recorded as a coverage mark row in
 // the design spec's verdicts.md, as of the current commit, with the hashes of its inputs.
 import { writeFileSync } from 'node:fs'
+import './tool-mode.js'
 import { formatInputs, hashInputs } from '../../verdicts/hash.js'
 import { git, installStubs } from './setup.js'
 

@@ -58,6 +58,7 @@ split (parent R209). An edge's tests are the eval cases of the called piece, car
 ## feature#R14
 
 - R14-E1 (induced, from mapping.md R14) Council -> feature: [feature UC2](../../../skills/feature/feature.spec.md#uc2--update-a-feature-a1). Tests: feature cases `update-edit-report`.
+- R14-E2 (induced, from src/feature/changes.ts changes) feature -> script `src/feature`: [changes UC1](../../../src/feature/changes.spec.md#uc1--list-what-changed-in-a-feature-a1). Tests: vitest tests `src/feature/changes.test.ts#E1`, `src/feature/changes.test.ts#E2`, `src/feature/changes.test.ts#E3`, `src/feature/changes.test.ts#E4`, `src/feature/changes.test.ts#E5`, `src/feature/changes.test.ts#E6`.
 
 ## feature#R15
 
@@ -97,6 +98,7 @@ split (parent R209). An edge's tests are the eval cases of the called piece, car
 
 - R22-E1 (induced, from mapping.md R22) Council -> feature: [feature UC2](../../../skills/feature/feature.spec.md#uc2--update-a-feature-a1). Tests: feature cases `impl-new-behavior`, `impl-conflict-ask`.
 - R22-E2 (induced, from mapping.md R22) feature -> implement: [implement UC4](../../../skills/implement/implement.spec.md#uc4--reconcile-changed-code-into-statements-a1-a2). Tests: implement cases `reconcile-from-code`.
+- R22-E3 (induced, from src/feature/changes.ts changes) feature -> script `src/feature`: [changes UC1](../../../src/feature/changes.spec.md#uc1--list-what-changed-in-a-feature-a1). Tests: vitest tests `src/feature/changes.test.ts#E1`, `src/feature/changes.test.ts#E2`, `src/feature/changes.test.ts#E3`, `src/feature/changes.test.ts#E4`, `src/feature/changes.test.ts#E5`, `src/feature/changes.test.ts#E6`.
 
 ## feature#R23
 
@@ -125,6 +127,7 @@ split (parent R209). An edge's tests are the eval cases of the called piece, car
 ## feature#R28
 
 - R28-E1 (induced, from mapping.md R28) Council -> feature: [feature UC2](../../../skills/feature/feature.spec.md#uc2--update-a-feature-a1). Tests: feature cases `update-both-ends`.
+- R28-E2 (induced, from src/feature/changes.ts changes) feature -> script `src/feature`: [changes UC1](../../../src/feature/changes.spec.md#uc1--list-what-changed-in-a-feature-a1). Tests: vitest tests `src/feature/changes.test.ts#E1`, `src/feature/changes.test.ts#E2`, `src/feature/changes.test.ts#E3`, `src/feature/changes.test.ts#E4`, `src/feature/changes.test.ts#E5`, `src/feature/changes.test.ts#E6`.
 
 ## feature#R29
 
@@ -201,6 +204,7 @@ split (parent R209). An edge's tests are the eval cases of the called piece, car
 
 - R54-E1 (induced, from mapping.md R54) Council -> feature: [feature UC1](../../../skills/feature/feature.spec.md#uc1--create-a-feature-a1). Tests: feature cases `create-gate-stuck`, `gate-unattainable`, `gate-wrong-statement`.
 - R54-E2 (induced, from mapping.md R54) feature -> spec: [spec UC6](../../../skills/spec/spec.spec.md#uc6--revise-a-statement-after-a-failed-verdict-a1). Tests: spec cases `write-failed-evidence`.
+- R54-E3 (induced, from src/feature/revisions.ts revisions) feature -> script `src/feature`: [revisions UC1](../../../src/feature/revisions.spec.md#uc1--count-the-revisions-of-a-failure-a1). Tests: vitest tests `src/feature/revisions.test.ts#E1`, `src/feature/revisions.test.ts#E2`, `src/feature/revisions.test.ts#E3`, `src/feature/revisions.test.ts#E4`.
 
 ## feature#R59
 
@@ -243,6 +247,7 @@ split (parent R209). An edge's tests are the eval cases of the called piece, car
 ## feature#R78
 
 - R78-E1 (induced, from mapping.md R78) Council -> feature: [feature UC1](../../../skills/feature/feature.spec.md#uc1--create-a-feature-a1). Tests: feature cases `create-gate-stuck`, `gate-unattainable`.
+- R78-E2 (induced, from src/feature/revisions.ts revisions) feature -> script `src/feature`: [revisions UC1](../../../src/feature/revisions.spec.md#uc1--count-the-revisions-of-a-failure-a1). Tests: vitest tests `src/feature/revisions.test.ts#E1`, `src/feature/revisions.test.ts#E2`, `src/feature/revisions.test.ts#E3`, `src/feature/revisions.test.ts#E4`.
 
 ## feature#R100
 
@@ -270,4 +275,4 @@ split (parent R209). An edge's tests are the eval cases of the called piece, car
 
 ## Untraced
 
-None: every design criterion of the feature spec has a collaboration graph above (47 criteria, 116 edges).
+None: every design criterion of the feature spec has a collaboration graph above (47 criteria, 121 edges).

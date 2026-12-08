@@ -9,11 +9,16 @@
 //   | stale --recorded <the row's Inputs cell> | stale --file <record> --marks | stale --file <record> --criterion <id> (read.spec.md)
 //   | already-failing --base <verdict|none> --touched <yes|no> | flaky --result pass|fail ...
 //   | leftovers <feature> [--file <removed path>]... [--in spec,code,test,document,realization,verdict] (delete/leftovers.spec.md)
+//   | revisions --criterion <ID> --check "<failing check>" [--feature <name>] (feature/revisions.spec.md)
+//   | changes <feature> [--since <rev>] (feature/changes.spec.md) | save-facts <feature> [--branch <name>] (feature/save-facts.spec.md)
 //   | next --standing <verdict|none> --run <verdict> | config get <key> | config set <key> <value> [--user]
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { findLeftovers, KINDS, type Kind } from '../delete/leftovers.js'
+import { changes } from '../feature/changes.js'
+import { revisions } from '../feature/revisions.js'
+import { saveFacts } from '../feature/save-facts.js'
 import { conservativeOf } from '../spec/conservative.js'
 import { deprecate } from '../spec/deprecate.js'
 import { facts } from '../spec/facts.js'
@@ -181,6 +186,25 @@ export const commands = {
 		const result = guard(() => findLeftovers(process.cwd(), feature, flags.get('file') ?? [], kinds as Kind[]))
 		if (!result.clean) throw new Failed(result)
 		return result
+	},
+	revisions: (args: Args) => {
+		const { flags } = parse(args)
+		const feature = flags.has('feature') ? one(flags, 'feature') : undefined
+		return guard(() =>
+			revisions(process.cwd(), { criterion: one(flags, 'criterion'), check: one(flags, 'check'), feature }),
+		)
+	},
+	changes: (args: Args) => {
+		const { flags, rest } = parse(args)
+		const [feature] = rest
+		if (feature === undefined || rest.length !== 1) throw new UsageError('changes takes the feature')
+		return guard(() => changes(process.cwd(), feature, flags.has('since') ? one(flags, 'since') : undefined))
+	},
+	'save-facts': (args: Args) => {
+		const { flags, rest } = parse(args)
+		const [feature] = rest
+		if (feature === undefined || rest.length !== 1) throw new UsageError('save-facts takes the feature')
+		return guard(() => saveFacts(process.cwd(), feature, flags.has('branch') ? one(flags, 'branch') : undefined))
 	},
 	record: (args: Args) => {
 		const { flags, rest } = parse(args, ['remove'])

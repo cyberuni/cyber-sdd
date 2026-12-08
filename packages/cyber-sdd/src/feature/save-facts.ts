@@ -1,0 +1,126 @@
+// The facts `feature save` and `feature resume` need from the repository and the feature's spec (save-facts.spec.md):
+// the branch, HEAD, what is uncommitted or unpushed, where a branch is checked out, the statements by state, and the
+// known issues. It reads git and files and edits nothing; the next step and the questions stay with the session.
+import { existsSync, realpathSync } from 'node:fs'
+import { posix } from 'node:path'
+import { readRealizations } from '../realization/read.js'
+import { facts } from '../spec/facts.js'
+import { git } from '../spec/markdown.js'
+import { isSettled } from '../spec/statement.js'
+import { type KnownIssue, knownIssues } from '../verdicts/read.js'
+
+export type Uncommitted = { path: string; status: 'staged' | 'unstaged' | 'staged and unstaged' | 'untracked' }
+type Commit = { hash: string; subject: string }
+
+export type SaveFacts = {
+	feature: string
+	/** The checked-out branch, or null when HEAD is detached. */
+	branch: string | null
+	head: Commit
+	uncommitted: { count: number; files: Uncommitted[] }
+	/** The commits of the branch its upstream does not have; `upstream` is null when the branch has none. */
+	unpushed: { upstream: string | null; count: number; commits: Commit[] }
+	/** The other checkouts that have the named branch checked out. */
+	checkedOutElsewhere: { branch: string | null; paths: string[] }
+	spec: string | null
+	settled: { id: string; state: string }[]
+	unsettled: { id: string; state: string }[]
+	knownIssues: { paths: string[]; count: number; knownIssues: KnownIssue[] }
+}
+
+function mustGit(root: string, ...args: string[]): string {
+	const out = git(root, ...args)
+	if (out === undefined) throw new Error(`git ${args[0]} failed here: not a repository, or no commit yet`)
+	return out
+}
+
+/** E2: each changed or untracked path of `git status --porcelain=v1 -z`, with whether it is staged, unstaged, or untracked. */
+export function uncommittedOf(porcelain: string): Uncommitted[] {
+	const parts = porcelain.split('\0')
+	const out: Uncommitted[] = []
+	for (let i = 0; i < parts.length; i++) {
+		const entry = parts[i] as string
+		if (entry.length < 4) continue
+		const [x, y, path] = [entry[0] as string, entry[1] as string, entry.slice(3)]
+		if (x === 'R' || x === 'C') i++ // the original path of a rename follows
+		if (x === '?') out.push({ path, status: 'untracked' })
+		else if (x !== ' ' && y !== ' ') out.push({ path, status: 'staged and unstaged' })
+		else out.push({ path, status: x === ' ' ? 'unstaged' : 'staged' })
+	}
+	return out
+}
+
+/** E4: the paths of the checkouts that have `branch` checked out, from `git worktree list --porcelain`, but not `here`. */
+export function checkedOutElsewhere(porcelain: string, branch: string, here: string): string[] {
+	const paths: string[] = []
+	for (const block of porcelain.split(/\n\n+/)) {
+		const path = /^worktree (.+)$/m.exec(block)?.[1]
+		const ref = /^branch (.+)$/m.exec(block)?.[1]
+		if (path === undefined || ref !== `refs/heads/${branch}`) continue
+		if (!samePath(path, here)) paths.push(path)
+	}
+	return paths
+}
+
+function samePath(a: string, b: string): boolean {
+	try {
+		return realpathSync(a) === realpathSync(b)
+	} catch {
+		return a === b
+	}
+}
+
+const commitOf = (line: string): Commit => {
+	const [hash, ...subject] = line.split('\x1f')
+	return { hash: hash as string, subject: subject.join('\x1f') }
+}
+
+/** E6: the folders whose verdict records `known-issues` reads: the design spec's, and each functional spec's the realization cites. */
+function recordFolders(root: string, feature: string): string[] {
+	const folder = `.agents/spec/${feature}`
+	const folders = [folder]
+	for (const section of readRealizations(root, [feature]).get(feature) ?? []) {
+		for (const edge of section.edges) {
+			const target = edge.cite?.target.split('#')[0]
+			if (!target || /^[a-z][a-z0-9+.-]*:/i.test(target) || !target.endsWith('.spec.md')) continue
+			const dir = posix.dirname(posix.join(folder, target))
+			if (!dir.startsWith('..') && dir !== '.') folders.push(dir)
+		}
+	}
+	return [...new Set(folders)].filter((p) => existsSync(`${root}/${p}`))
+}
+
+/** E1 to E8: the facts a save or a resume reads, for `feature` and, for the checkout check, `branch` (default: the checked-out one). */
+export function saveFacts(root: string, feature: string, branch?: string): SaveFacts {
+	const current = git(root, 'symbolic-ref', '--quiet', '--short', 'HEAD')?.trim() || null
+	const head = commitOf(mustGit(root, 'log', '-1', '--format=%H%x1f%s').trim())
+	const status = uncommittedOf(mustGit(root, 'status', '--porcelain=v1', '-z', '--untracked-files=all'))
+	const upstream =
+		current === null ? null : (git(root, 'rev-parse', '--abbrev-ref', `${current}@{upstream}`)?.trim() ?? null)
+	const ahead =
+		upstream === null
+			? []
+			: mustGit(root, 'log', '--format=%H%x1f%s', `${upstream}..HEAD`).split('\n').filter(Boolean).map(commitOf)
+	const named = branch ?? current
+	const here = mustGit(root, 'rev-parse', '--show-toplevel').trim()
+	const elsewhere =
+		named === null ? [] : checkedOutElsewhere(git(root, 'worktree', 'list', '--porcelain') ?? '', named, here)
+	const designSpec = `.agents/spec/${feature}`
+	const hasSpec = existsSync(`${root}/${designSpec}/README.md`)
+	const f = hasSpec ? facts(`${root}/${designSpec}`) : undefined
+	const states = (f?.statements ?? []).filter((s) => s.state !== 'retired')
+	const paths = hasSpec ? recordFolders(root, feature) : []
+	const issues = paths.length > 0 ? knownIssues(root, paths) : []
+	return {
+		feature,
+		branch: current,
+		head,
+		uncommitted: { count: status.length, files: status },
+		unpushed: { upstream, count: ahead.length, commits: ahead },
+		checkedOutElsewhere: { branch: named, paths: elsewhere },
+		spec: hasSpec ? `${designSpec}/README.md` : null,
+		settled: states.filter((s) => isSettled(s.state)).map(({ id, state }) => ({ id, state })),
+		unsettled: states.filter((s) => !isSettled(s.state)).map(({ id, state }) => ({ id, state })),
+		knownIssues: { paths, count: issues.length, knownIssues: issues },
+	}
+}

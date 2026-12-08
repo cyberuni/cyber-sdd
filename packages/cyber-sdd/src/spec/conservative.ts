@@ -28,7 +28,7 @@ export type Conservative =
 const squash = (s: string): string => s.replace(/\s+/g, ' ').trim()
 
 /** The statements of a spec text by ID, and the IDs it labels more than once. */
-function entries(text: string): { byId: Map<string, Entry>; twice: string[] } {
+export function entries(text: string): { byId: Map<string, Entry>; twice: string[] } {
 	const doc = read(text)
 	const byId = new Map<string, Entry>()
 	const twice: string[] = []

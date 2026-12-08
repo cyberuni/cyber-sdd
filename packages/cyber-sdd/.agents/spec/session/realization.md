@@ -17,6 +17,7 @@ The pieces are the `feature` workflow, which holds `/feature save` and `/feature
 
 - R41-E1 (induced, from mapping.md R41) Council -> feature: [feature UC5](../../../skills/feature/feature.spec.md#uc5--save-the-work-on-a-feature-a1). Tests: feature cases `save-record`.
 - R41-E2 (induced, from parent R188) feature -> `repobuddy:checkpoint`: [parent R188](../README.md): `/feature save` and `/feature resume` go through `repobuddy:checkpoint`. The dependency is outside this repository, so it has no functional spec here.
+- R41-E3 (induced, from src/feature/save-facts.ts saveFacts) feature -> script `src/feature`: [save facts UC1](../../../src/feature/save-facts.spec.md#uc1--read-the-facts-of-a-save-or-a-resume-a1). Tests: vitest tests `src/feature/save-facts.test.ts#E1`, `src/feature/save-facts.test.ts#E2`, `src/feature/save-facts.test.ts#E3`, `src/feature/save-facts.test.ts#E4`, `src/feature/save-facts.test.ts#E5`, `src/feature/save-facts.test.ts#E6`, `src/feature/save-facts.test.ts#E7`, `src/feature/save-facts.test.ts#E8`.
 
 ## session#R42
 
@@ -25,6 +26,7 @@ The pieces are the `feature` workflow, which holds `/feature save` and `/feature
 ## session#R43
 
 - R43-E1 (induced, from mapping.md R43) Council -> feature: [feature UC5](../../../skills/feature/feature.spec.md#uc5--save-the-work-on-a-feature-a1). Tests: feature cases `save-uncommitted`, `save-record`.
+- R43-E2 (induced, from src/feature/save-facts.ts saveFacts) feature -> script `src/feature`: [save facts UC1](../../../src/feature/save-facts.spec.md#uc1--read-the-facts-of-a-save-or-a-resume-a1). Tests: vitest tests `src/feature/save-facts.test.ts#E1`, `src/feature/save-facts.test.ts#E2`, `src/feature/save-facts.test.ts#E3`, `src/feature/save-facts.test.ts#E4`, `src/feature/save-facts.test.ts#E5`, `src/feature/save-facts.test.ts#E6`, `src/feature/save-facts.test.ts#E7`, `src/feature/save-facts.test.ts#E8`.
 
 ## session#R44
 
@@ -61,6 +63,7 @@ The pieces are the `feature` workflow, which holds `/feature save` and `/feature
 
 - R51-E1 (induced, from mapping.md R51) Council -> feature: [feature UC6](../../../skills/feature/feature.spec.md#uc6--resume-the-work-on-a-feature-a1). Tests: feature cases `resume-other-checkout`.
 - R51-E2 (induced, from parent R188) feature -> `repobuddy:checkpoint`: [parent R188](../README.md): `/feature save` and `/feature resume` go through `repobuddy:checkpoint`. The dependency is outside this repository, so it has no functional spec here.
+- R51-E3 (induced, from src/feature/save-facts.ts saveFacts) feature -> script `src/feature`: [save facts UC1](../../../src/feature/save-facts.spec.md#uc1--read-the-facts-of-a-save-or-a-resume-a1). Tests: vitest tests `src/feature/save-facts.test.ts#E1`, `src/feature/save-facts.test.ts#E2`, `src/feature/save-facts.test.ts#E3`, `src/feature/save-facts.test.ts#E4`, `src/feature/save-facts.test.ts#E5`, `src/feature/save-facts.test.ts#E6`, `src/feature/save-facts.test.ts#E7`, `src/feature/save-facts.test.ts#E8`.
 
 ## session#R52
 
@@ -68,4 +71,4 @@ The pieces are the `feature` workflow, which holds `/feature save` and `/feature
 
 ## Untraced
 
-None: every design criterion of the session spec has a collaboration graph above (12 criteria, 17 edges).
+None: every design criterion of the session spec has a collaboration graph above (12 criteria, 20 edges).

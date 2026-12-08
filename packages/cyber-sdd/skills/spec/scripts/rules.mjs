@@ -1,7 +1,7 @@
 // Compiled by `universal-plugin plugin build` from src/skill-scripts/rules/spec.ts. Edit the source, not this file.
 globalThis.__SKILL_SCRIPT__ = {"package":null,"bin":null,"version":"0.2.0","entry":"skills/spec/scripts/rules.mjs","commands":{}};
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, statSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { basename, dirname, join, posix, resolve } from "node:path";
 import { createHash } from "node:crypto";
@@ -79,7 +79,7 @@ function kindOf(file) {
 	if (base.endsWith(".spec.md") || /^\.agents\/specs?\//.test(file)) return base.endsWith(".md") ? "spec" : "code";
 	return base.endsWith(".md") || base.endsWith(".mdx") ? "document" : "code";
 }
-const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const escapeRe$1 = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 function projectFiles(root) {
 	const out = execFileSync("git", [
 		"-C",
@@ -115,8 +115,8 @@ function namesRemoved(line, file, gone) {
 function findLeftovers(root, feature, removed = [], kinds = KINDS) {
 	const folder = `.agents/spec/${feature}/`;
 	const gone = removed.map((p) => posix.normalize(p.replace(/\\/g, "/")).replace(/^\.\//, ""));
-	const citation = new RegExp(`(?<![\\w-])${escapeRe(feature)}#R\\d+`);
-	const name = new RegExp(`(?<![\\w-])${escapeRe(feature)}(?![\\w-])`);
+	const citation = new RegExp(`(?<![\\w-])${escapeRe$1(feature)}#R\\d+`);
+	const name = new RegExp(`(?<![\\w-])${escapeRe$1(feature)}(?![\\w-])`);
 	const stillExists = [];
 	const leftovers = [];
 	for (const file of projectFiles(root)) {
@@ -156,6 +156,181 @@ function findLeftovers(root, feature, removed = [], kinds = KINDS) {
 		leftovers,
 		count: leftovers.length + stillExists.length,
 		clean: leftovers.length + stillExists.length === 0
+	};
+}
+//#endregion
+//#region src/realization/parse.ts
+var RealizationError = class extends Error {
+	file;
+	line;
+	constructor(file, line, message) {
+		super(`${file}:${line}: ${message}`);
+		this.file = file;
+		this.line = line;
+	}
+};
+const PARTY = String.raw`(?:[A-Za-z][A-Za-z0-9-]*|script \x60[^\x60]+\x60|\x60[^\x60]+\x60)`;
+const HEAD = new RegExp(String.raw`^- (R(\d+)-E\d+) \(([a-z-]+)((?:, [^()]+)*)\) (${PARTY}) -> (${PARTY}): (.+)$`);
+const CITE = /^\[([^\]]+)\]\(([^)\s]+)\)(?:: (.+)|\.(?: (Tests: ([a-z][a-z0-9-]*) (cases|tests) (\x60[^\x60]+\x60(?:, \x60[^\x60]+\x60)*)\.|The script has no piece spec yet\.))?)$/;
+const INTEGRATION = /^integration test `([^`]+)` `([^`]+)`\.$/;
+const HEADING = /^## ([a-z][a-z0-9-]*)#(R\d+)$/;
+function party(text) {
+	const script = /^script `([^`]+)`$/.exec(text);
+	if (script) return {
+		kind: "script",
+		name: script[1]
+	};
+	const external = /^`([^`]+)`$/.exec(text);
+	return external ? {
+		kind: "external",
+		name: external[1]
+	} : {
+		kind: "piece",
+		name: text
+	};
+}
+/**
+* Parses a realization. `feature` is the folder the file sits in; a section for any other feature is an error.
+* Throws a RealizationError naming the file and line of the first malformed one.
+*/
+function parseRealization(text, feature, file = "realization.md") {
+	const sections = [];
+	let current;
+	let free = true;
+	const lines = text.split(/\r?\n/);
+	for (const [i, line] of lines.entries()) {
+		const n = i + 1;
+		if (line.startsWith("## ")) {
+			if (line === "## Untraced") {
+				current = void 0;
+				free = true;
+				continue;
+			}
+			const h = HEADING.exec(line);
+			if (!h) throw new RealizationError(file, n, `a section heading is "## <feature>#R<n>" or "## Untraced", got: ${line}`);
+			if (h[1] !== feature) throw new RealizationError(file, n, `the section is for ${h[1]}, not ${feature}`);
+			if (sections.some((s) => s.key === `${h[1]}#${h[2]}`)) throw new RealizationError(file, n, `${h[1]}#${h[2]} appears twice`);
+			current = {
+				key: `${h[1]}#${h[2]}`,
+				feature,
+				criterion: h[2],
+				edges: [],
+				line: n
+			};
+			sections.push(current);
+			free = false;
+			continue;
+		}
+		if (free || line.trim() === "") continue;
+		if (!current) throw new RealizationError(file, n, "a line outside any section");
+		const h = HEAD.exec(line);
+		const rest = h?.[7] ?? "";
+		const cite = CITE.exec(rest);
+		const integration = INTEGRATION.exec(rest);
+		if (!h || !cite && !integration) throw new RealizationError(file, n, `not an edge line "- R<n>-E<m> (<state>[, <source>]...) <caller> -> <callee>: [<cite>](<link>). [Tests: <owner> cases|tests \`id\`, ...]" or "... <callee>: integration test \`<file>\` \`<title>\`.": ${line}`);
+		if (`R${h[2]}` !== current.criterion) throw new RealizationError(file, n, `edge ${h[1]} sits in the section of ${current.criterion}`);
+		if (current.edges.some((e) => e.id === h[1])) throw new RealizationError(file, n, `edge ${h[1]} appears twice`);
+		current.edges.push({
+			id: h[1],
+			state: h[3],
+			sources: (h[4] ?? "").split(", ").filter(Boolean),
+			caller: party(h[5]),
+			callee: party(h[6]),
+			cite: cite ? {
+				label: cite[1],
+				target: cite[2]
+			} : null,
+			tests: cite?.[5] ? {
+				owner: cite[5],
+				kind: cite[6],
+				ids: [...cite[7].matchAll(/`([^`]+)`/g)].map((x) => x[1])
+			} : integration ? {
+				owner: "integration",
+				kind: "tests",
+				ids: [`${integration[1]}#${integration[2]}`]
+			} : null,
+			noPieceSpec: cite?.[4] === "The script has no piece spec yet.",
+			note: cite?.[3] ?? null,
+			line: n
+		});
+	}
+	return sections;
+}
+//#endregion
+//#region src/realization/read.ts
+const REALIZATION = "realization.md";
+/** The parsed realization of one feature, or undefined when it has none. Throws a RealizationError on a malformed line. */
+function readRealization(root, feature) {
+	const path = join(root, ".agents/spec", feature, REALIZATION);
+	if (!existsSync(path)) return void 0;
+	return parseRealization(readFileSync(path, "utf8"), feature, `.agents/spec/${feature}/${REALIZATION}`);
+}
+/** The realizations of the named features, or of every feature that has one, as the reverse index needs. */
+function readRealizations(root, features) {
+	const names = features ?? (existsSync(join(root, ".agents/spec")) ? readdirSync(join(root, ".agents/spec"), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name).sort() : []);
+	const map = /* @__PURE__ */ new Map();
+	for (const feature of names) {
+		const parsed = readRealization(root, feature);
+		if (parsed) map.set(feature, parsed);
+	}
+	return map;
+}
+//#endregion
+//#region src/realization/select.ts
+const inside = (file, root) => file === root || file.startsWith(`${root}/`);
+const normalize$1 = (p) => posix.normalize(p.replace(/\\/g, "/")).replace(/^\.\//, "").replace(/\/+$/, "");
+/**
+* The paths an edge stands on, relative to the root (E77): for a called script, the script's path; for a called
+* piece, the folder of the file its cite links to. The file of an integration test and each file a source names
+* (`from <path> <symbol>`) are added.
+*/
+function footprint(feature, edge) {
+	const paths = [];
+	if (edge.callee.kind === "script") paths.push(normalize$1(edge.callee.name));
+	else if (edge.cite && !/^[a-z]+:/.test(edge.cite.target)) {
+		const file = edge.cite.target.split("#")[0];
+		const dir = posix.dirname(posix.join(".agents/spec", feature, file));
+		if (!dir.startsWith("..") && dir !== ".") paths.push(dir);
+	}
+	if (edge.tests?.owner === "integration") paths.push(normalize$1(edge.tests.ids[0].split("#")[0]));
+	for (const source of edge.sources) {
+		const m = /^from (\S+\/\S+\.\w+)(?:\s|$)/.exec(source);
+		if (m) paths.push(normalize$1(m[1]));
+	}
+	return paths;
+}
+/**
+* E77: the design criteria the changed files, or the named pieces, touch. A file touches an edge when it is, or sits
+* under, one of the edge's footprint paths; a piece touches the edges that call it. `unmatched` lists the changed
+* files no edge stands on.
+*/
+function reverseIndex(realizations, changed, pieces) {
+	const files = changed.map(normalize$1);
+	const wanted = pieces.map(normalize$1);
+	const matchedFiles = /* @__PURE__ */ new Set();
+	const touches = [];
+	for (const [feature, sections] of realizations) for (const section of sections) {
+		const edges = [];
+		for (const edge of section.edges) {
+			const via = [];
+			for (const root of footprint(feature, edge)) for (const f of files) if (inside(f, root)) {
+				matchedFiles.add(f);
+				via.push(f);
+			}
+			if (wanted.includes(normalize$1(edge.callee.name))) via.push(`piece ${edge.callee.name}`);
+			if (via.length > 0) edges.push({
+				id: edge.id,
+				via: [...new Set(via)]
+			});
+		}
+		if (edges.length > 0) touches.push({
+			ref: section.key,
+			edges
+		});
+	}
+	return {
+		touches,
+		unmatched: files.filter((f) => !matchedFiles.has(f))
 	};
 }
 //#endregion
@@ -526,7 +701,7 @@ function conservative(before, after) {
 	};
 }
 /** The text of a spec file at a revision, read where the file lives. */
-function atRevision$1(file, rev) {
+function atRevision$2(file, rev) {
 	try {
 		return execFileSync("git", ["show", `${rev}:./${basename(file)}`], {
 			cwd: dirname(file),
@@ -550,52 +725,192 @@ const spec = (path) => {
 /** Two spec files, or one spec file against its version at a revision (before is the revision). */
 function conservativeOf(input) {
 	const after = spec(input.after);
-	if (input.rev !== void 0) return conservative(atRevision$1(after, input.rev), readFileSync(after, "utf8"));
+	if (input.rev !== void 0) return conservative(atRevision$2(after, input.rev), readFileSync(after, "utf8"));
 	if (input.before === void 0) throw new Error("give the spec before the change, or --before <rev>");
 	return conservative(readFileSync(spec(input.before), "utf8"), readFileSync(after, "utf8"));
 }
 //#endregion
-//#region src/spec/deprecate.ts
-const value = (line) => {
-	if (line === void 0) return null;
-	const v = line.replace(/^[^:]+:\s*/, "").replace(/\s+#.*$/, "").replace(/^["']|["']$/g, "").trim();
-	return v === "" ? null : v;
+//#region src/feature/changes.ts
+const STATUS = {
+	A: "added",
+	D: "deleted"
 };
-function deprecate(file, replacement) {
-	if (!existsSync(file)) throw new Error(`no such file: ${file}`);
-	if (replacement !== void 0 && !/^[^\s:#]+$/.test(replacement)) throw new Error(`not a feature name: ${replacement}`);
-	const text = readFileSync(file, "utf8");
-	const eol = text.includes("\r\n") ? "\r\n" : "\n";
-	const lines = text.split(/\r?\n/);
-	const close = lines[0] === "---" ? lines.indexOf("---", 1) : -1;
-	const front = close > 0 ? lines.slice(1, close) : [];
-	const find = (key) => front.findIndex((l) => new RegExp(`^${key}:`).test(l));
-	const d = find("deprecated");
-	const r = find("replaced-by");
-	const marked = value(front[d]) === "true";
-	const current = value(front[r]);
-	const done = (action, replacedBy) => ({
-		action,
-		file,
-		replacedBy,
-		previous: action === "replacement-changed" ? current : null
+/** E1: the files that differ between a revision and the working tree, tracked or untracked and not ignored. */
+function changedSince(root, rev) {
+	const diff = git(root, "diff", "--name-status", "--no-renames", "--relative", "-z", rev, "--");
+	if (diff === void 0) throw new Error(`unknown revision: ${rev}`);
+	const parts = diff.split("\0").filter(Boolean);
+	const out = [];
+	for (let i = 0; i + 1 < parts.length; i += 2) out.push({
+		path: parts[i + 1],
+		status: STATUS[parts[i][0]] ?? "modified"
 	});
-	if (marked && (replacement === void 0 || replacement === current)) return done("unchanged", current);
-	const set = (key, v) => {
-		const i = find(key);
-		if (i >= 0) front[i] = `${key}: ${v}`;
-		else front.push(`${key}: ${v}`);
+	const others = git(root, "ls-files", "-z", "--others", "--exclude-standard") ?? "";
+	for (const path of others.split("\0").filter(Boolean)) out.push({
+		path,
+		status: "added",
+		untracked: true
+	});
+	return out;
+}
+function atRevision$1(root, rev, path) {
+	return git(root, "show", `${rev}:./${path}`) ?? "";
+}
+const sayState = (s) => s ?? "none";
+/** E3: the statements of a spec file that differ between its text then and now, by ID. */
+function statementChanges(file, before, after) {
+	const b = entries(before).byId;
+	const a = entries(after).byId;
+	const out = [];
+	for (const [id, now] of a) {
+		const old = b.get(id);
+		if (!old) out.push({
+			file,
+			id,
+			change: "added",
+			to: sayState(now.state)
+		});
+		else if (old.state !== now.state || old.text !== now.text) out.push({
+			file,
+			id,
+			change: "changed",
+			from: sayState(old.state),
+			to: sayState(now.state),
+			reworded: old.text !== now.text
+		});
+	}
+	for (const [id, old] of b) if (!a.has(id)) out.push({
+		file,
+		id,
+		change: "removed",
+		from: sayState(old.state)
+	});
+	return out;
+}
+/** The commit that last changed the design spec's statements: its folder, apart from the realization and the verdict records. */
+function lastSpecCommit(root, folder) {
+	return git(root, "log", "-1", "--format=%H", "--", folder, `:(exclude)${folder}realization.md`, `:(exclude)${folder}verdicts.md`, `:(exclude)${folder}*.verdicts.md`)?.trim() || void 0;
+}
+function classify(feature, file) {
+	const folder = `.agents/spec/${feature}/`;
+	const base = posix.basename(file.path);
+	if (file.path.startsWith(folder)) {
+		if (base === "realization.md") return {
+			kind: "realization",
+			end: "code"
+		};
+		if (base === "verdicts.md" || base.endsWith(".verdicts.md")) return {
+			kind: "verdict",
+			end: "record"
+		};
+		return base.endsWith(".md") ? {
+			kind: "design-spec",
+			end: "spec"
+		} : void 0;
+	}
+	const kind = kindOf(file.path);
+	if (kind === "spec") return {
+		kind: "functional-spec",
+		end: "code"
 	};
-	set("deprecated", "true");
-	if (replacement !== void 0) set("replaced-by", replacement);
-	const body = close > 0 ? lines.slice(close + 1) : lines;
-	writeFileSync(file, [
-		"---",
-		...front,
-		"---",
-		...body
-	].join(eol));
-	return done(marked ? "replacement-changed" : "marked", replacement ?? current);
+	if (kind === "test") return {
+		kind: "test",
+		end: "code"
+	};
+	if (kind === "code") return {
+		kind: "code",
+		end: "code"
+	};
+}
+/**
+* E1 to E7: what changed in the feature. Without `since`, the code is compared with the commit that last changed the
+* design spec (or HEAD when none did) and the design spec's statements with HEAD; with `since`, both are compared
+* with that revision.
+*/
+function changes(root, feature, since) {
+	const folder = `.agents/spec/${feature}/`;
+	const specBase = since ?? "HEAD";
+	const codeBase = since ?? lastSpecCommit(root, folder) ?? "HEAD";
+	const isDesignSpec = (p) => p.startsWith(folder) && classify(feature, {
+		path: p,
+		status: "modified"
+	})?.end === "spec";
+	const codeSide = changedSince(root, codeBase).filter((f) => !isDesignSpec(f.path));
+	const specSide = changedSince(root, specBase).filter((f) => isDesignSpec(f.path));
+	const outside = reverseIndex(readRealizations(root, [feature]), codeSide.filter((f) => classify(feature, f) && !f.path.startsWith(folder)).map((f) => f.path), []);
+	const unmatched = new Set(outside.unmatched);
+	const files = [];
+	for (const f of [...specSide, ...codeSide]) {
+		const c = classify(feature, f);
+		if (!c || unmatched.has(f.path)) continue;
+		files.push({
+			path: f.path,
+			status: f.status,
+			...c,
+			...f.untracked ? { untracked: true } : {}
+		});
+	}
+	files.sort((x, y) => x.path.localeCompare(y.path));
+	const statements = [];
+	for (const f of files) {
+		if (f.kind !== "design-spec" && f.kind !== "functional-spec") continue;
+		const now = f.status === "deleted" || !existsSync(`${root}/${f.path}`) ? "" : readFileSync(`${root}/${f.path}`, "utf8");
+		const base = f.kind === "design-spec" ? specBase : codeBase;
+		statements.push(...statementChanges(f.path, f.status === "added" ? "" : atRevision$1(root, base, f.path), now));
+	}
+	const spec = statements.some((s) => s.file.startsWith(folder));
+	const code = files.some((f) => f.end === "code");
+	return {
+		feature,
+		codeSince: codeBase,
+		specSince: specBase,
+		files,
+		statements,
+		unmatched: [...unmatched].sort(),
+		touches: outside.touches.map((t) => t.ref),
+		ends: {
+			spec,
+			code
+		},
+		both: spec && code
+	};
+}
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+/**
+* E1, E2: a revision's commit message holds `revise <criterion>`, the failing check in double quotes, and
+* `(revision <n>)`, as `fix(stale): revise R1 for "lists the oldest first" (revision 1)`.
+*/
+function revisionOf(subject, criterion, check, feature) {
+	if (feature !== void 0) {
+		if (/^[a-z]+(?:\(([^)]*)\))?!?:/.exec(subject)?.[1] !== feature) return void 0;
+	}
+	if (!new RegExp(`\\brevise ${escapeRe(criterion)}(?![\\w.-])`).test(subject)) return void 0;
+	if (!subject.includes(`"${check}"`)) return void 0;
+	const n = /\(revision (\d+)\)/.exec(subject)?.[1];
+	return { revision: n === void 0 ? null : Number(n) };
+}
+function revisions(root, input) {
+	const log = git(root, "log", "--format=%H%x1f%s");
+	if (log === void 0) throw new Error("no git history here");
+	const commits = [];
+	for (const line of log.split("\n")) {
+		const [hash, subject] = line.split("\u001F");
+		if (!hash || subject === void 0) continue;
+		const r = revisionOf(subject, input.criterion, input.check, input.feature);
+		if (r) commits.push({
+			hash,
+			subject,
+			revision: r.revision
+		});
+	}
+	return {
+		criterion: input.criterion,
+		check: input.check,
+		...input.feature === void 0 ? {} : { feature: input.feature },
+		count: commits.length,
+		commits,
+		stop: commits.length >= 2
+	};
 }
 //#endregion
 //#region src/spec/facts.ts
@@ -652,6 +967,609 @@ function facts(path) {
 		});
 	}
 	return out;
+}
+//#endregion
+//#region src/verdicts/hash.ts
+const sha = (data) => createHash("sha256").update(data).digest("hex").slice(0, 12);
+const SKIPPED$1 = /* @__PURE__ */ new Set([".git", "node_modules"]);
+function filesUnder(dir, prefix = "") {
+	return readdirSync(dir, { withFileTypes: true }).filter((e) => !SKIPPED$1.has(e.name)).flatMap((e) => {
+		const rel = prefix === "" ? e.name : `${prefix}/${e.name}`;
+		return e.isDirectory() ? filesUnder(join(dir, e.name), rel) : [rel];
+	});
+}
+const normalize = (p) => p.replace(/^\.\//, "").replace(/\/+$/, "");
+const escapeRegExp = (id) => id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+/** The lines of a statement (`- R7 ...` and the lines indented under it) or of a section (its heading to the next of its level). */
+function part(text, id) {
+	const lines = text.split(/\r?\n/);
+	const statement = new RegExp(`^- ${escapeRegExp(id)}(?=[ (:])`);
+	const at = lines.findIndex((l) => statement.test(l));
+	if (at >= 0) {
+		let end = at + 1;
+		while (end < lines.length && (lines[end] === "" || /^\s/.test(lines[end]))) end++;
+		while (end > at + 1 && lines[end - 1] === "") end--;
+		return lines.slice(at, end).join("\n");
+	}
+	const heading = new RegExp(`^(#{1,6}) (?:.*#)?${escapeRegExp(id)}\\s*$`);
+	const h = lines.findIndex((l) => heading.test(l));
+	if (h < 0) return void 0;
+	const level = /^#+/.exec(lines[h])[0].length;
+	let end = h + 1;
+	while (end < lines.length && !new RegExp(`^#{1,${level}} `).test(lines[end])) end++;
+	return lines.slice(h, end).join("\n").trimEnd();
+}
+/** The hash of one input, or `missing`. */
+function hashInput(root, input) {
+	const hash = input.lastIndexOf("#");
+	if (hash > 0 && /^[A-Za-z][\w-]*$/.test(input.slice(hash + 1))) {
+		const file = join(root, normalize(input.slice(0, hash)));
+		if (!existsSync(file) || statSync(file).isDirectory()) return "missing";
+		const found = part(readFileSync(file, "utf8"), input.slice(hash + 1));
+		return found === void 0 ? "missing" : sha(found);
+	}
+	const path = join(root, normalize(input));
+	if (!existsSync(path)) return "missing";
+	if (!statSync(path).isDirectory()) return sha(readFileSync(path));
+	const lines = filesUnder(path).sort().map((f) => `${f}:${sha(readFileSync(join(path, f)))}`);
+	return sha(lines.join("\n"));
+}
+/** The hashes of the inputs now. A part keeps its `#<ID>` after the normalized path. */
+function hashInputs(root, inputs) {
+	return inputs.map((i) => {
+		const at = i.lastIndexOf("#");
+		return {
+			path: at > 0 && /^[A-Za-z][\w-]*$/.test(i.slice(at + 1)) ? `${normalize(i.slice(0, at))}${i.slice(at)}` : normalize(i),
+			hash: hashInput(root, i)
+		};
+	});
+}
+/** The text a row records in its `Inputs` cell: `<path>@<hash>` entries separated by `; `. */
+function formatInputs(hashes) {
+	return hashes.map((h) => `${h.path}@${h.hash}`).join("; ");
+}
+/** Reads an `Inputs` cell back. An empty cell, `none`, or `-` reads as no hashes. Throws on a malformed entry. */
+function parseInputs(cell) {
+	const text = cell.trim();
+	if (text === "" || text === "none" || text === "-") return [];
+	return text.split(";").map((entry) => {
+		const e = entry.trim();
+		const at = e.lastIndexOf("@");
+		const hash = e.slice(at + 1);
+		if (at <= 0 || !/^([0-9a-f]{12}|missing)$/.test(hash)) throw new Error(`malformed input hash: ${e}`);
+		return {
+			path: e.slice(0, at),
+			hash
+		};
+	});
+}
+function staleness(root, recorded) {
+	if (recorded.length === 0) return {
+		stale: true,
+		unknown: true,
+		changed: []
+	};
+	const changed = recorded.filter((r) => hashInput(root, r.path) !== r.hash).map((r) => r.path);
+	return {
+		stale: changed.length > 0,
+		unknown: false,
+		changed
+	};
+}
+//#endregion
+//#region src/verdicts/verdicts.ts
+const VERDICTS = [
+	"strained",
+	"flaky",
+	"unevaluated",
+	"declined",
+	"known-issue",
+	"known-failing",
+	"holds"
+];
+function isVerdict(value) {
+	return VERDICTS.includes(value);
+}
+const RANK = Object.fromEntries(VERDICTS.map((v, i) => [v, i]));
+function rollUp(mapped, thin = false) {
+	if (thin) return {
+		verdict: "unevaluated",
+		untraced: false,
+		thin: true
+	};
+	if (mapped.length === 0) return {
+		verdict: "unevaluated",
+		untraced: true,
+		thin: false
+	};
+	return {
+		verdict: mapped.reduce((worst, v) => RANK[v] < RANK[worst] ? v : worst),
+		untraced: false,
+		thin: false
+	};
+}
+const PASSING = /* @__PURE__ */ new Set([
+	"holds",
+	"known-failing",
+	"known-issue"
+]);
+function passesGate(verdict) {
+	return PASSING.has(verdict);
+}
+function gate(verdicts) {
+	const blocking = verdicts.filter((v) => !passesGate(v));
+	return {
+		passes: blocking.length === 0,
+		blocking
+	};
+}
+function alreadyFailing(base, changeTouchedInputs) {
+	if (base === "none" || base === "unevaluated") return !changeTouchedInputs;
+	return base !== "holds" && base !== "flaky";
+}
+function flakyRerun(results, needed) {
+	const passing = results.length >= needed && results.slice(0, needed).every(Boolean);
+	const failed = results.some((r) => !r);
+	return {
+		verdict: passing && !failed ? "passing" : "flaky",
+		needed,
+		ran: results.length
+	};
+}
+function nextVerdict(standing, run) {
+	if (standing === "declined") return {
+		verdict: "declined",
+		run
+	};
+	if (standing === "known-issue") return run === "holds" ? {
+		verdict: "holds",
+		run,
+		cleared: "known-issue"
+	} : {
+		verdict: "known-issue",
+		run
+	};
+	return {
+		verdict: run,
+		run
+	};
+}
+function decideGate(input) {
+	const rows = (input.rows ?? []).map((r) => nextVerdict(r.standing, r.run));
+	const decision = { ...gate([...input.verdicts ?? [], ...rows.map((r) => r.verdict)]) };
+	if (input.rows !== void 0) decision.rows = rows;
+	if (input.scriptPassed === false) {
+		decision.passes = false;
+		decision.scriptFailed = true;
+	}
+	return decision;
+}
+//#endregion
+//#region src/verdicts/record.ts
+/** The columns of each kind of row, in order (E1, E3, E4). `Inputs` is always last (E5). */
+const columns = {
+	functional: [
+		"Criterion",
+		"Case",
+		"Verdict",
+		"Commit",
+		"Date",
+		"Judge",
+		"Unsettled",
+		"Reason",
+		"Inputs"
+	],
+	design: [
+		"Criterion",
+		"Verdict",
+		"Judged",
+		"Date",
+		"Commit",
+		"Reason",
+		"Inputs"
+	],
+	thin: [
+		"Criterion",
+		"Mark",
+		"Found",
+		"Date",
+		"Commit",
+		"Inputs"
+	]
+};
+const MARKS = "## Coverage marks";
+/** Splits a table line into its cells, keeping `\|` inside a cell. */
+function cells(line) {
+	const out = [];
+	let cell = "";
+	const body = line.trim().replace(/^\|/, "").replace(/\|$/, "");
+	for (let i = 0; i < body.length; i++) {
+		const c = body[i];
+		if (c === "\\" && body[i + 1] === "|") {
+			cell += "|";
+			i++;
+		} else if (c === "|") {
+			out.push(cell.trim());
+			cell = "";
+		} else cell += c;
+	}
+	out.push(cell.trim());
+	return out;
+}
+/** Reads each table of a record, by its column names (E21). A column the format does not name is an error. */
+function parseRecord(text) {
+	const lines = text.split(/\r?\n/);
+	const parsed = {
+		name: /^# Verdicts: (.+?)\s*$/m.exec(text)?.[1],
+		verdicts: [],
+		marks: [],
+		kind: void 0
+	};
+	let inMarks = false;
+	for (let i = 0; i < lines.length; i++) {
+		const line = lines[i];
+		if (line.startsWith("## ")) inMarks = line.trim() === MARKS;
+		if (!line.startsWith("|") || !(lines[i + 1] ?? "").startsWith("| ---")) continue;
+		const header = cells(line);
+		const kind = inMarks ? "thin" : header.includes("Case") ? "functional" : "design";
+		const known = columns[kind];
+		const unknown = header.filter((h) => !known.includes(h));
+		if (unknown.length > 0) throw new Error(`the record has a column the format does not name: ${unknown.join(", ")}`);
+		const rows = [];
+		for (i += 2; i < lines.length && lines[i].startsWith("|"); i++) {
+			const values = cells(lines[i]);
+			rows.push(Object.fromEntries(header.map((h, at) => [h, values[at] ?? ""])));
+		}
+		i--;
+		if (kind === "thin") parsed.marks = rows;
+		else {
+			parsed.verdicts = rows;
+			parsed.kind = kind;
+		}
+	}
+	return parsed;
+}
+const cell = (text) => (text ?? "").replace(/\s*\r?\n\s*/g, " ").replace(/\|/g, "\\|");
+function table(kind, rows) {
+	const cols = columns[kind];
+	return [
+		`| ${cols.join(" | ")} |`,
+		`| ${cols.map(() => "---").join(" | ")} |`,
+		...rows.map((row) => `| ${cols.map((c) => cell(row[c])).join(" | ")} |`)
+	].join("\n");
+}
+/** The text of a record (E6, E20). */
+function renderRecord(record) {
+	const parts = [`# Verdicts: ${record.name}`, table(record.kind, record.verdicts)];
+	if (record.marks.length > 0) parts.push(`${MARKS}\n\n${table("thin", record.marks)}`);
+	return `${parts.join("\n\n")}\n`;
+}
+function head(root) {
+	return execFileSync("git", [
+		"rev-parse",
+		"--short",
+		"HEAD"
+	], {
+		cwd: root,
+		encoding: "utf8"
+	}).trim();
+}
+function today() {
+	const d = /* @__PURE__ */ new Date();
+	const two = (n) => String(n).padStart(2, "0");
+	return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`;
+}
+/** The name in the title of a new record (E24). */
+function recordName(file) {
+	const base = basename(file);
+	return base === "verdicts.md" ? basename(dirname(resolve(file))) : base.replace(/\.verdicts\.md$/, "");
+}
+function upsert(rows, row) {
+	const at = rows.findIndex((r) => r.Criterion === row.Criterion);
+	if (at < 0) {
+		rows.push(row);
+		return "added";
+	}
+	rows[at] = row;
+	return "replaced";
+}
+/** Writes one row into a record, making the record when it is missing, and returns what was done (UC1 to UC3). */
+function writeRow(options) {
+	const root = options.root ?? process.cwd();
+	const path = join(root, options.file);
+	const { kind } = options;
+	if (options.criterion === "") throw new Error("the criterion is required");
+	const parsed = existsSync(path) ? parseRecord(readFileSync(path, "utf8")) : void 0;
+	const recordKind = kind === "functional" ? "functional" : "design";
+	if (parsed?.kind !== void 0 && parsed.kind !== recordKind) throw new Error(`${options.file} is a ${parsed.kind} record, and a ${kind} row belongs to a ${recordKind} one`);
+	const record = {
+		name: parsed?.name ?? recordName(path),
+		kind: recordKind,
+		verdicts: parsed?.verdicts ?? [],
+		marks: parsed?.marks ?? []
+	};
+	const save = (result) => {
+		mkdirSync(dirname(path), { recursive: true });
+		writeFileSync(path, renderRecord(record));
+		return result;
+	};
+	if (options.remove) {
+		if (kind !== "thin") throw new Error("only a thin mark row is removed");
+		const at = record.marks.findIndex((r) => r.Criterion === options.criterion);
+		if (at < 0) return {
+			file: options.file,
+			kind,
+			action: "unchanged"
+		};
+		record.marks.splice(at, 1);
+		return save({
+			file: options.file,
+			kind,
+			action: "removed"
+		});
+	}
+	const inputs = options.inputs ?? [];
+	if (inputs.length === 0) throw new Error("a row needs at least one input to hash");
+	const common = {
+		Criterion: options.criterion,
+		Date: options.date ?? today(),
+		Commit: options.commit ?? head(root),
+		Inputs: formatInputs(hashInputs(root, inputs))
+	};
+	let row;
+	let rows;
+	if (kind === "thin") {
+		if (!options.found) throw new Error("a thin mark needs what the Oracle found");
+		row = {
+			...common,
+			Mark: "thin",
+			Found: options.found
+		};
+		rows = record.marks;
+	} else {
+		const verdict = options.verdict;
+		if (verdict === void 0 || !isVerdict(verdict)) throw new Error(`unknown verdict: ${verdict ?? "(missing)"}`);
+		if ((verdict === "known-issue" || verdict === "known-failing") && !options.reason) throw new Error(`a ${verdict} row needs its reason`);
+		if (kind === "functional") {
+			if (!options.case) throw new Error("a functional row names the test or eval case it records");
+			row = {
+				...common,
+				Case: options.case,
+				Verdict: verdict,
+				Judge: options.judge ?? "",
+				Unsettled: options.unsettled ?? (verdict === "holds" ? "none" : ""),
+				Reason: options.reason ?? ""
+			};
+		} else {
+			if (!options.judged) throw new Error("a design row names what it judged");
+			row = {
+				...common,
+				Verdict: verdict,
+				Judged: options.judged,
+				Reason: options.reason ?? ""
+			};
+		}
+		rows = record.verdicts;
+	}
+	const action = upsert(rows, row);
+	return save({
+		file: options.file,
+		kind,
+		action,
+		row
+	});
+}
+//#endregion
+//#region src/verdicts/read.ts
+function recordAt(root, file) {
+	const path = join(root, file);
+	if (!existsSync(path)) throw new Error(`no record at ${file}`);
+	return parseRecord(readFileSync(path, "utf8"));
+}
+const rowStaleness = (root, row) => ({
+	criterion: row.Criterion ?? "",
+	...staleness(root, parseInputs(row.Inputs ?? ""))
+});
+/** UC1, E1: whether the verdict row of a criterion still stands, by the hashes it records. */
+function verdictRowStaleness(root, file, criterion) {
+	const row = recordAt(root, file).verdicts.find((r) => r.Criterion === criterion);
+	if (row === void 0) throw new Error(`${file} has no row for ${criterion}`);
+	return rowStaleness(root, row);
+}
+/** UC1, E2 to E4: each coverage mark row, whether it stands, and the criteria whose mark still stands, as the Ask names them. */
+function markStaleness(root, file) {
+	const marks = recordAt(root, file).marks.map((row) => rowStaleness(root, row));
+	const thin = marks.filter((m) => !m.stale).map((m) => m.criterion);
+	return {
+		marks,
+		thin,
+		ask: thin.length === 0 ? "" : `thin: ${thin.join(", ")}`
+	};
+}
+const SKIPPED = /* @__PURE__ */ new Set([".git", "node_modules"]);
+const isRecord = (name) => name === "verdicts.md" || name.endsWith(".verdicts.md");
+function recordsUnder(root, path) {
+	const full = join(root, path);
+	if (!existsSync(full)) throw new Error(`no such path: ${path}`);
+	if (!statSync(full).isDirectory()) return [path];
+	return readdirSync(full, { withFileTypes: true }).filter((e) => !SKIPPED.has(e.name)).sort((a, b) => a.name.localeCompare(b.name)).flatMap((e) => {
+		const rel = join(path, e.name);
+		return e.isDirectory() ? recordsUnder(root, rel) : isRecord(e.name) ? [rel] : [];
+	});
+}
+/** UC2, E5 to E8: the rows that read `known-issue`, with the Council's reason, in the records a path names. */
+function knownIssues(root, paths) {
+	return [...new Set(paths.flatMap((p) => recordsUnder(root, p.replace(/^\.\//, ""))))].flatMap((file) => recordAt(root, file).verdicts.filter((r) => r.Verdict === "known-issue").map((r) => ({
+		file,
+		criterion: r.Criterion ?? "",
+		reason: r.Reason ?? "",
+		...r.Case ? { case: r.Case } : {},
+		commit: r.Commit ?? "",
+		date: r.Date ?? ""
+	})));
+}
+//#endregion
+//#region src/feature/save-facts.ts
+function mustGit(root, ...args) {
+	const out = git(root, ...args);
+	if (out === void 0) throw new Error(`git ${args[0]} failed here: not a repository, or no commit yet`);
+	return out;
+}
+/** E2: each changed or untracked path of `git status --porcelain=v1 -z`, with whether it is staged, unstaged, or untracked. */
+function uncommittedOf(porcelain) {
+	const parts = porcelain.split("\0");
+	const out = [];
+	for (let i = 0; i < parts.length; i++) {
+		const entry = parts[i];
+		if (entry.length < 4) continue;
+		const [x, y, path] = [
+			entry[0],
+			entry[1],
+			entry.slice(3)
+		];
+		if (x === "R" || x === "C") i++;
+		if (x === "?") out.push({
+			path,
+			status: "untracked"
+		});
+		else if (x !== " " && y !== " ") out.push({
+			path,
+			status: "staged and unstaged"
+		});
+		else out.push({
+			path,
+			status: x === " " ? "unstaged" : "staged"
+		});
+	}
+	return out;
+}
+/** E4: the paths of the checkouts that have `branch` checked out, from `git worktree list --porcelain`, but not `here`. */
+function checkedOutElsewhere(porcelain, branch, here) {
+	const paths = [];
+	for (const block of porcelain.split(/\n\n+/)) {
+		const path = /^worktree (.+)$/m.exec(block)?.[1];
+		const ref = /^branch (.+)$/m.exec(block)?.[1];
+		if (path === void 0 || ref !== `refs/heads/${branch}`) continue;
+		if (!samePath(path, here)) paths.push(path);
+	}
+	return paths;
+}
+function samePath(a, b) {
+	try {
+		return realpathSync(a) === realpathSync(b);
+	} catch {
+		return a === b;
+	}
+}
+const commitOf = (line) => {
+	const [hash, ...subject] = line.split("\u001F");
+	return {
+		hash,
+		subject: subject.join("\u001F")
+	};
+};
+/** E6: the folders whose verdict records `known-issues` reads: the design spec's, and each functional spec's the realization cites. */
+function recordFolders(root, feature) {
+	const folder = `.agents/spec/${feature}`;
+	const folders = [folder];
+	for (const section of readRealizations(root, [feature]).get(feature) ?? []) for (const edge of section.edges) {
+		const target = edge.cite?.target.split("#")[0];
+		if (!target || /^[a-z][a-z0-9+.-]*:/i.test(target) || !target.endsWith(".spec.md")) continue;
+		const dir = posix.dirname(posix.join(folder, target));
+		if (!dir.startsWith("..") && dir !== ".") folders.push(dir);
+	}
+	return [...new Set(folders)].filter((p) => existsSync(`${root}/${p}`));
+}
+/** E1 to E8: the facts a save or a resume reads, for `feature` and, for the checkout check, `branch` (default: the checked-out one). */
+function saveFacts(root, feature, branch) {
+	const current = git(root, "symbolic-ref", "--quiet", "--short", "HEAD")?.trim() || null;
+	const head = commitOf(mustGit(root, "log", "-1", "--format=%H%x1f%s").trim());
+	const status = uncommittedOf(mustGit(root, "status", "--porcelain=v1", "-z", "--untracked-files=all"));
+	const upstream = current === null ? null : git(root, "rev-parse", "--abbrev-ref", `${current}@{upstream}`)?.trim() ?? null;
+	const ahead = upstream === null ? [] : mustGit(root, "log", "--format=%H%x1f%s", `${upstream}..HEAD`).split("\n").filter(Boolean).map(commitOf);
+	const named = branch ?? current;
+	const here = mustGit(root, "rev-parse", "--show-toplevel").trim();
+	const elsewhere = named === null ? [] : checkedOutElsewhere(git(root, "worktree", "list", "--porcelain") ?? "", named, here);
+	const designSpec = `.agents/spec/${feature}`;
+	const hasSpec = existsSync(`${root}/${designSpec}/README.md`);
+	const states = ((hasSpec ? facts(`${root}/${designSpec}`) : void 0)?.statements ?? []).filter((s) => s.state !== "retired");
+	const paths = hasSpec ? recordFolders(root, feature) : [];
+	const issues = paths.length > 0 ? knownIssues(root, paths) : [];
+	return {
+		feature,
+		branch: current,
+		head,
+		uncommitted: {
+			count: status.length,
+			files: status
+		},
+		unpushed: {
+			upstream,
+			count: ahead.length,
+			commits: ahead
+		},
+		checkedOutElsewhere: {
+			branch: named,
+			paths: elsewhere
+		},
+		spec: hasSpec ? `${designSpec}/README.md` : null,
+		settled: states.filter((s) => isSettled(s.state)).map(({ id, state }) => ({
+			id,
+			state
+		})),
+		unsettled: states.filter((s) => !isSettled(s.state)).map(({ id, state }) => ({
+			id,
+			state
+		})),
+		knownIssues: {
+			paths,
+			count: issues.length,
+			knownIssues: issues
+		}
+	};
+}
+//#endregion
+//#region src/spec/deprecate.ts
+const value = (line) => {
+	if (line === void 0) return null;
+	const v = line.replace(/^[^:]+:\s*/, "").replace(/\s+#.*$/, "").replace(/^["']|["']$/g, "").trim();
+	return v === "" ? null : v;
+};
+function deprecate(file, replacement) {
+	if (!existsSync(file)) throw new Error(`no such file: ${file}`);
+	if (replacement !== void 0 && !/^[^\s:#]+$/.test(replacement)) throw new Error(`not a feature name: ${replacement}`);
+	const text = readFileSync(file, "utf8");
+	const eol = text.includes("\r\n") ? "\r\n" : "\n";
+	const lines = text.split(/\r?\n/);
+	const close = lines[0] === "---" ? lines.indexOf("---", 1) : -1;
+	const front = close > 0 ? lines.slice(1, close) : [];
+	const find = (key) => front.findIndex((l) => new RegExp(`^${key}:`).test(l));
+	const d = find("deprecated");
+	const r = find("replaced-by");
+	const marked = value(front[d]) === "true";
+	const current = value(front[r]);
+	const done = (action, replacedBy) => ({
+		action,
+		file,
+		replacedBy,
+		previous: action === "replacement-changed" ? current : null
+	});
+	if (marked && (replacement === void 0 || replacement === current)) return done("unchanged", current);
+	const set = (key, v) => {
+		const i = find(key);
+		if (i >= 0) front[i] = `${key}: ${v}`;
+		else front.push(`${key}: ${v}`);
+	};
+	set("deprecated", "true");
+	if (replacement !== void 0) set("replaced-by", replacement);
+	const body = close > 0 ? lines.slice(close + 1) : lines;
+	writeFileSync(file, [
+		"---",
+		...front,
+		"---",
+		...body
+	].join(eol));
+	return done(marked ? "replacement-changed" : "marked", replacement ?? current);
 }
 //#endregion
 //#region src/spec/ids.ts
@@ -1187,94 +2105,6 @@ function validate$1(path, opts = {}) {
 	};
 }
 //#endregion
-//#region src/verdicts/verdicts.ts
-const VERDICTS = [
-	"strained",
-	"flaky",
-	"unevaluated",
-	"declined",
-	"known-issue",
-	"known-failing",
-	"holds"
-];
-function isVerdict(value) {
-	return VERDICTS.includes(value);
-}
-const RANK = Object.fromEntries(VERDICTS.map((v, i) => [v, i]));
-function rollUp(mapped, thin = false) {
-	if (thin) return {
-		verdict: "unevaluated",
-		untraced: false,
-		thin: true
-	};
-	if (mapped.length === 0) return {
-		verdict: "unevaluated",
-		untraced: true,
-		thin: false
-	};
-	return {
-		verdict: mapped.reduce((worst, v) => RANK[v] < RANK[worst] ? v : worst),
-		untraced: false,
-		thin: false
-	};
-}
-const PASSING = /* @__PURE__ */ new Set([
-	"holds",
-	"known-failing",
-	"known-issue"
-]);
-function passesGate(verdict) {
-	return PASSING.has(verdict);
-}
-function gate(verdicts) {
-	const blocking = verdicts.filter((v) => !passesGate(v));
-	return {
-		passes: blocking.length === 0,
-		blocking
-	};
-}
-function alreadyFailing(base, changeTouchedInputs) {
-	if (base === "none" || base === "unevaluated") return !changeTouchedInputs;
-	return base !== "holds" && base !== "flaky";
-}
-function flakyRerun(results, needed) {
-	const passing = results.length >= needed && results.slice(0, needed).every(Boolean);
-	const failed = results.some((r) => !r);
-	return {
-		verdict: passing && !failed ? "passing" : "flaky",
-		needed,
-		ran: results.length
-	};
-}
-function nextVerdict(standing, run) {
-	if (standing === "declined") return {
-		verdict: "declined",
-		run
-	};
-	if (standing === "known-issue") return run === "holds" ? {
-		verdict: "holds",
-		run,
-		cleared: "known-issue"
-	} : {
-		verdict: "known-issue",
-		run
-	};
-	return {
-		verdict: run,
-		run
-	};
-}
-function decideGate(input) {
-	const rows = (input.rows ?? []).map((r) => nextVerdict(r.standing, r.run));
-	const decision = { ...gate([...input.verdicts ?? [], ...rows.map((r) => r.verdict)]) };
-	if (input.rows !== void 0) decision.rows = rows;
-	if (input.scriptPassed === false) {
-		decision.passes = false;
-		decision.scriptFailed = true;
-	}
-	return decision;
-}
-//#endregion
 //#region src/verdicts/check.ts
 function isCheckBase(value) {
 	return value === "none" || value === "pass" || value === "fail" || isVerdict(value);
@@ -1301,309 +2131,6 @@ function checkVerdict(input) {
 		verdict: failing ? "known-failing" : "strained",
 		alreadyFailing: failing
 	};
-}
-//#endregion
-//#region src/verdicts/hash.ts
-const sha = (data) => createHash("sha256").update(data).digest("hex").slice(0, 12);
-const SKIPPED$1 = /* @__PURE__ */ new Set([".git", "node_modules"]);
-function filesUnder(dir, prefix = "") {
-	return readdirSync(dir, { withFileTypes: true }).filter((e) => !SKIPPED$1.has(e.name)).flatMap((e) => {
-		const rel = prefix === "" ? e.name : `${prefix}/${e.name}`;
-		return e.isDirectory() ? filesUnder(join(dir, e.name), rel) : [rel];
-	});
-}
-const normalize = (p) => p.replace(/^\.\//, "").replace(/\/+$/, "");
-const escapeRegExp = (id) => id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-/** The lines of a statement (`- R7 ...` and the lines indented under it) or of a section (its heading to the next of its level). */
-function part(text, id) {
-	const lines = text.split(/\r?\n/);
-	const statement = new RegExp(`^- ${escapeRegExp(id)}(?=[ (:])`);
-	const at = lines.findIndex((l) => statement.test(l));
-	if (at >= 0) {
-		let end = at + 1;
-		while (end < lines.length && (lines[end] === "" || /^\s/.test(lines[end]))) end++;
-		while (end > at + 1 && lines[end - 1] === "") end--;
-		return lines.slice(at, end).join("\n");
-	}
-	const heading = new RegExp(`^(#{1,6}) (?:.*#)?${escapeRegExp(id)}\\s*$`);
-	const h = lines.findIndex((l) => heading.test(l));
-	if (h < 0) return void 0;
-	const level = /^#+/.exec(lines[h])[0].length;
-	let end = h + 1;
-	while (end < lines.length && !new RegExp(`^#{1,${level}} `).test(lines[end])) end++;
-	return lines.slice(h, end).join("\n").trimEnd();
-}
-/** The hash of one input, or `missing`. */
-function hashInput(root, input) {
-	const hash = input.lastIndexOf("#");
-	if (hash > 0 && /^[A-Za-z][\w-]*$/.test(input.slice(hash + 1))) {
-		const file = join(root, normalize(input.slice(0, hash)));
-		if (!existsSync(file) || statSync(file).isDirectory()) return "missing";
-		const found = part(readFileSync(file, "utf8"), input.slice(hash + 1));
-		return found === void 0 ? "missing" : sha(found);
-	}
-	const path = join(root, normalize(input));
-	if (!existsSync(path)) return "missing";
-	if (!statSync(path).isDirectory()) return sha(readFileSync(path));
-	const lines = filesUnder(path).sort().map((f) => `${f}:${sha(readFileSync(join(path, f)))}`);
-	return sha(lines.join("\n"));
-}
-/** The hashes of the inputs now. A part keeps its `#<ID>` after the normalized path. */
-function hashInputs(root, inputs) {
-	return inputs.map((i) => {
-		const at = i.lastIndexOf("#");
-		return {
-			path: at > 0 && /^[A-Za-z][\w-]*$/.test(i.slice(at + 1)) ? `${normalize(i.slice(0, at))}${i.slice(at)}` : normalize(i),
-			hash: hashInput(root, i)
-		};
-	});
-}
-/** The text a row records in its `Inputs` cell: `<path>@<hash>` entries separated by `; `. */
-function formatInputs(hashes) {
-	return hashes.map((h) => `${h.path}@${h.hash}`).join("; ");
-}
-/** Reads an `Inputs` cell back. An empty cell, `none`, or `-` reads as no hashes. Throws on a malformed entry. */
-function parseInputs(cell) {
-	const text = cell.trim();
-	if (text === "" || text === "none" || text === "-") return [];
-	return text.split(";").map((entry) => {
-		const e = entry.trim();
-		const at = e.lastIndexOf("@");
-		const hash = e.slice(at + 1);
-		if (at <= 0 || !/^([0-9a-f]{12}|missing)$/.test(hash)) throw new Error(`malformed input hash: ${e}`);
-		return {
-			path: e.slice(0, at),
-			hash
-		};
-	});
-}
-function staleness(root, recorded) {
-	if (recorded.length === 0) return {
-		stale: true,
-		unknown: true,
-		changed: []
-	};
-	const changed = recorded.filter((r) => hashInput(root, r.path) !== r.hash).map((r) => r.path);
-	return {
-		stale: changed.length > 0,
-		unknown: false,
-		changed
-	};
-}
-//#endregion
-//#region src/verdicts/record.ts
-/** The columns of each kind of row, in order (E1, E3, E4). `Inputs` is always last (E5). */
-const columns = {
-	functional: [
-		"Criterion",
-		"Case",
-		"Verdict",
-		"Commit",
-		"Date",
-		"Judge",
-		"Unsettled",
-		"Reason",
-		"Inputs"
-	],
-	design: [
-		"Criterion",
-		"Verdict",
-		"Judged",
-		"Date",
-		"Commit",
-		"Reason",
-		"Inputs"
-	],
-	thin: [
-		"Criterion",
-		"Mark",
-		"Found",
-		"Date",
-		"Commit",
-		"Inputs"
-	]
-};
-const MARKS = "## Coverage marks";
-/** Splits a table line into its cells, keeping `\|` inside a cell. */
-function cells(line) {
-	const out = [];
-	let cell = "";
-	const body = line.trim().replace(/^\|/, "").replace(/\|$/, "");
-	for (let i = 0; i < body.length; i++) {
-		const c = body[i];
-		if (c === "\\" && body[i + 1] === "|") {
-			cell += "|";
-			i++;
-		} else if (c === "|") {
-			out.push(cell.trim());
-			cell = "";
-		} else cell += c;
-	}
-	out.push(cell.trim());
-	return out;
-}
-/** Reads each table of a record, by its column names (E21). A column the format does not name is an error. */
-function parseRecord(text) {
-	const lines = text.split(/\r?\n/);
-	const parsed = {
-		name: /^# Verdicts: (.+?)\s*$/m.exec(text)?.[1],
-		verdicts: [],
-		marks: [],
-		kind: void 0
-	};
-	let inMarks = false;
-	for (let i = 0; i < lines.length; i++) {
-		const line = lines[i];
-		if (line.startsWith("## ")) inMarks = line.trim() === MARKS;
-		if (!line.startsWith("|") || !(lines[i + 1] ?? "").startsWith("| ---")) continue;
-		const header = cells(line);
-		const kind = inMarks ? "thin" : header.includes("Case") ? "functional" : "design";
-		const known = columns[kind];
-		const unknown = header.filter((h) => !known.includes(h));
-		if (unknown.length > 0) throw new Error(`the record has a column the format does not name: ${unknown.join(", ")}`);
-		const rows = [];
-		for (i += 2; i < lines.length && lines[i].startsWith("|"); i++) {
-			const values = cells(lines[i]);
-			rows.push(Object.fromEntries(header.map((h, at) => [h, values[at] ?? ""])));
-		}
-		i--;
-		if (kind === "thin") parsed.marks = rows;
-		else {
-			parsed.verdicts = rows;
-			parsed.kind = kind;
-		}
-	}
-	return parsed;
-}
-const cell = (text) => (text ?? "").replace(/\s*\r?\n\s*/g, " ").replace(/\|/g, "\\|");
-function table(kind, rows) {
-	const cols = columns[kind];
-	return [
-		`| ${cols.join(" | ")} |`,
-		`| ${cols.map(() => "---").join(" | ")} |`,
-		...rows.map((row) => `| ${cols.map((c) => cell(row[c])).join(" | ")} |`)
-	].join("\n");
-}
-/** The text of a record (E6, E20). */
-function renderRecord(record) {
-	const parts = [`# Verdicts: ${record.name}`, table(record.kind, record.verdicts)];
-	if (record.marks.length > 0) parts.push(`${MARKS}\n\n${table("thin", record.marks)}`);
-	return `${parts.join("\n\n")}\n`;
-}
-function head(root) {
-	return execFileSync("git", [
-		"rev-parse",
-		"--short",
-		"HEAD"
-	], {
-		cwd: root,
-		encoding: "utf8"
-	}).trim();
-}
-function today() {
-	const d = /* @__PURE__ */ new Date();
-	const two = (n) => String(n).padStart(2, "0");
-	return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`;
-}
-/** The name in the title of a new record (E24). */
-function recordName(file) {
-	const base = basename(file);
-	return base === "verdicts.md" ? basename(dirname(resolve(file))) : base.replace(/\.verdicts\.md$/, "");
-}
-function upsert(rows, row) {
-	const at = rows.findIndex((r) => r.Criterion === row.Criterion);
-	if (at < 0) {
-		rows.push(row);
-		return "added";
-	}
-	rows[at] = row;
-	return "replaced";
-}
-/** Writes one row into a record, making the record when it is missing, and returns what was done (UC1 to UC3). */
-function writeRow(options) {
-	const root = options.root ?? process.cwd();
-	const path = join(root, options.file);
-	const { kind } = options;
-	if (options.criterion === "") throw new Error("the criterion is required");
-	const parsed = existsSync(path) ? parseRecord(readFileSync(path, "utf8")) : void 0;
-	const recordKind = kind === "functional" ? "functional" : "design";
-	if (parsed?.kind !== void 0 && parsed.kind !== recordKind) throw new Error(`${options.file} is a ${parsed.kind} record, and a ${kind} row belongs to a ${recordKind} one`);
-	const record = {
-		name: parsed?.name ?? recordName(path),
-		kind: recordKind,
-		verdicts: parsed?.verdicts ?? [],
-		marks: parsed?.marks ?? []
-	};
-	const save = (result) => {
-		mkdirSync(dirname(path), { recursive: true });
-		writeFileSync(path, renderRecord(record));
-		return result;
-	};
-	if (options.remove) {
-		if (kind !== "thin") throw new Error("only a thin mark row is removed");
-		const at = record.marks.findIndex((r) => r.Criterion === options.criterion);
-		if (at < 0) return {
-			file: options.file,
-			kind,
-			action: "unchanged"
-		};
-		record.marks.splice(at, 1);
-		return save({
-			file: options.file,
-			kind,
-			action: "removed"
-		});
-	}
-	const inputs = options.inputs ?? [];
-	if (inputs.length === 0) throw new Error("a row needs at least one input to hash");
-	const common = {
-		Criterion: options.criterion,
-		Date: options.date ?? today(),
-		Commit: options.commit ?? head(root),
-		Inputs: formatInputs(hashInputs(root, inputs))
-	};
-	let row;
-	let rows;
-	if (kind === "thin") {
-		if (!options.found) throw new Error("a thin mark needs what the Oracle found");
-		row = {
-			...common,
-			Mark: "thin",
-			Found: options.found
-		};
-		rows = record.marks;
-	} else {
-		const verdict = options.verdict;
-		if (verdict === void 0 || !isVerdict(verdict)) throw new Error(`unknown verdict: ${verdict ?? "(missing)"}`);
-		if ((verdict === "known-issue" || verdict === "known-failing") && !options.reason) throw new Error(`a ${verdict} row needs its reason`);
-		if (kind === "functional") {
-			if (!options.case) throw new Error("a functional row names the test or eval case it records");
-			row = {
-				...common,
-				Case: options.case,
-				Verdict: verdict,
-				Judge: options.judge ?? "",
-				Unsettled: options.unsettled ?? (verdict === "holds" ? "none" : ""),
-				Reason: options.reason ?? ""
-			};
-		} else {
-			if (!options.judged) throw new Error("a design row names what it judged");
-			row = {
-				...common,
-				Verdict: verdict,
-				Judged: options.judged,
-				Reason: options.reason ?? ""
-			};
-		}
-		rows = record.verdicts;
-	}
-	const action = upsert(rows, row);
-	return save({
-		file: options.file,
-		kind,
-		action,
-		row
-	});
 }
 //#endregion
 //#region src/verdicts/compare.ts
@@ -1749,55 +2276,6 @@ function setConfig(key, raw, where, loc) {
 		value: v.value,
 		path
 	};
-}
-//#endregion
-//#region src/verdicts/read.ts
-function recordAt(root, file) {
-	const path = join(root, file);
-	if (!existsSync(path)) throw new Error(`no record at ${file}`);
-	return parseRecord(readFileSync(path, "utf8"));
-}
-const rowStaleness = (root, row) => ({
-	criterion: row.Criterion ?? "",
-	...staleness(root, parseInputs(row.Inputs ?? ""))
-});
-/** UC1, E1: whether the verdict row of a criterion still stands, by the hashes it records. */
-function verdictRowStaleness(root, file, criterion) {
-	const row = recordAt(root, file).verdicts.find((r) => r.Criterion === criterion);
-	if (row === void 0) throw new Error(`${file} has no row for ${criterion}`);
-	return rowStaleness(root, row);
-}
-/** UC1, E2 to E4: each coverage mark row, whether it stands, and the criteria whose mark still stands, as the Ask names them. */
-function markStaleness(root, file) {
-	const marks = recordAt(root, file).marks.map((row) => rowStaleness(root, row));
-	const thin = marks.filter((m) => !m.stale).map((m) => m.criterion);
-	return {
-		marks,
-		thin,
-		ask: thin.length === 0 ? "" : `thin: ${thin.join(", ")}`
-	};
-}
-const SKIPPED = /* @__PURE__ */ new Set([".git", "node_modules"]);
-const isRecord = (name) => name === "verdicts.md" || name.endsWith(".verdicts.md");
-function recordsUnder(root, path) {
-	const full = join(root, path);
-	if (!existsSync(full)) throw new Error(`no such path: ${path}`);
-	if (!statSync(full).isDirectory()) return [path];
-	return readdirSync(full, { withFileTypes: true }).filter((e) => !SKIPPED.has(e.name)).sort((a, b) => a.name.localeCompare(b.name)).flatMap((e) => {
-		const rel = join(path, e.name);
-		return e.isDirectory() ? recordsUnder(root, rel) : isRecord(e.name) ? [rel] : [];
-	});
-}
-/** UC2, E5 to E8: the rows that read `known-issue`, with the Council's reason, in the records a path names. */
-function knownIssues(root, paths) {
-	return [...new Set(paths.flatMap((p) => recordsUnder(root, p.replace(/^\.\//, ""))))].flatMap((file) => recordAt(root, file).verdicts.filter((r) => r.Verdict === "known-issue").map((r) => ({
-		file,
-		criterion: r.Criterion ?? "",
-		reason: r.Reason ?? "",
-		...r.Case ? { case: r.Case } : {},
-		commit: r.Commit ?? "",
-		date: r.Date ?? ""
-	})));
 }
 //#endregion
 //#region src/skill-scripts/rules.ts
@@ -1949,6 +2427,27 @@ const commands = {
 		const result = guard(() => findLeftovers(process.cwd(), feature, flags.get("file") ?? [], kinds));
 		if (!result.clean) throw new Failed(result);
 		return result;
+	},
+	revisions: (args) => {
+		const { flags } = parse(args);
+		const feature = flags.has("feature") ? one(flags, "feature") : void 0;
+		return guard(() => revisions(process.cwd(), {
+			criterion: one(flags, "criterion"),
+			check: one(flags, "check"),
+			feature
+		}));
+	},
+	changes: (args) => {
+		const { flags, rest } = parse(args);
+		const [feature] = rest;
+		if (feature === void 0 || rest.length !== 1) throw new UsageError("changes takes the feature");
+		return guard(() => changes(process.cwd(), feature, flags.has("since") ? one(flags, "since") : void 0));
+	},
+	"save-facts": (args) => {
+		const { flags, rest } = parse(args);
+		const [feature] = rest;
+		if (feature === void 0 || rest.length !== 1) throw new UsageError("save-facts takes the feature");
+		return guard(() => saveFacts(process.cwd(), feature, flags.has("branch") ? one(flags, "branch") : void 0));
 	},
 	record: (args) => {
 		const { flags, rest } = parse(args, ["remove"]);

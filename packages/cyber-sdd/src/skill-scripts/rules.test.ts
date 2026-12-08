@@ -88,7 +88,7 @@ describe('each skill script serves only the subcommands its skill calls (R202)',
 		expect(JSON.parse(runIn('implement', cwd, 'check', '--kind', 'test', '--run', 'pass').out)).toEqual({
 			verdict: 'holds',
 		})
-		for (const sub of ['known-issues', 'compare']) {
+		for (const sub of ['known-issues', 'compare', 'revisions', 'changes', 'save-facts']) {
 			expect(runIn('implement', cwd, sub).err).toContain(`unknown subcommand: ${sub}`)
 			expect(runIn('spec', cwd, sub).code).toBe(2)
 			expect(runIn('feature', cwd, sub).err).not.toContain('unknown subcommand')

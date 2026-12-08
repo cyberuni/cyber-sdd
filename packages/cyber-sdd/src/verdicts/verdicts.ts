@@ -47,6 +47,11 @@ export function gate(verdicts: readonly Verdict[]): GateResult {
 	return { passes: blocking.length === 0, blocking }
 }
 
+/** A criterion with a standing row: its verdict and the verdict its check gave now. */
+export type GateRow = { standing: Verdict | 'none'; run: Verdict }
+
+export type GateDecision = GateResult & { rows?: NextRow[]; scriptFailed?: true }
+
 // The verdict a criterion had at the change's base: a verdict, or `none` when no row exists or the row is stale (R176).
 export type BaseVerdict = Verdict | 'none'
 
@@ -80,4 +85,22 @@ export function nextVerdict(standing: Verdict | 'none', run: Verdict): NextRow {
 		return run === 'holds' ? { verdict: 'holds', run, cleared: 'known-issue' } : { verdict: 'known-issue', run }
 	}
 	return { verdict: run, run }
+}
+
+// E50, R177, R182, R173: a gate decided in one call. A standing row is decided first, as `nextVerdict` says, and its
+// verdict joins the others; the gate passes only when the project's script passed too, when it says so.
+export function decideGate(input: {
+	verdicts?: readonly Verdict[]
+	rows?: readonly GateRow[]
+	scriptPassed?: boolean
+}): GateDecision {
+	const rows = (input.rows ?? []).map((r) => nextVerdict(r.standing, r.run))
+	const result = gate([...(input.verdicts ?? []), ...rows.map((r) => r.verdict)])
+	const decision: GateDecision = { ...result }
+	if (input.rows !== undefined) decision.rows = rows
+	if (input.scriptPassed === false) {
+		decision.passes = false
+		decision.scriptFailed = true
+	}
+	return decision
 }

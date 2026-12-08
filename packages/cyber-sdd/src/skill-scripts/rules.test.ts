@@ -80,8 +80,19 @@ describe('each skill script serves only the subcommands its skill calls (R202)',
 			blocking: ['flaky'],
 		})
 		expect(runIn('feature', cwd, 'stale', '--recorded', '-').code).toBe(0)
-		for (const sub of ['hash', 'already-failing', 'flaky', 'next', 'config'])
+		for (const sub of ['hash', 'already-failing', 'flaky', 'next', 'check', 'config'])
 			expect(runIn('feature', cwd, sub).code).toBe(2)
+	})
+	it('implement serves check, and feature serves known-issues and compare', () => {
+		const cwd = project({})
+		expect(JSON.parse(runIn('implement', cwd, 'check', '--kind', 'test', '--run', 'pass').out)).toEqual({
+			verdict: 'holds',
+		})
+		for (const sub of ['known-issues', 'compare']) {
+			expect(runIn('implement', cwd, sub).err).toContain(`unknown subcommand: ${sub}`)
+			expect(runIn('spec', cwd, sub).code).toBe(2)
+			expect(runIn('feature', cwd, sub).err).not.toContain('unknown subcommand')
+		}
 	})
 	it('spec serves the verdict record and the spec rules; config-sdd serves config only', () => {
 		const cwd = project({ 'a.md': 'x' })
@@ -205,5 +216,74 @@ describe('rules.mjs spec rules (src/spec/*.spec.md)', () => {
 		const cwd = project({})
 		expect(runIn('spec', cwd, 'repair', '--a', 'retired', '--b', 'assumed').code).toBe(2)
 		expect(runIn('spec', cwd, 'repair', '--a', 'assumed', '--b', 'assumed', '--evidence', 'x').code).toBe(2)
+	})
+})
+
+describe('rules.mjs check, gate, stale --file, known-issues, and compare', () => {
+	const rec = (verdict: string, inputs = '-') =>
+		[
+			'# Verdicts: a',
+			'',
+			'| Criterion | Verdict | Judged | Date | Commit | Reason | Inputs |',
+			'| --- | --- | --- | --- | --- | --- | --- |',
+			`| R1 | ${verdict} | edge | 2026-12-01 | abc | why | ${inputs} |`,
+			'',
+		].join('\n')
+	it('check prints the verdict of a failing test charged to the change, and asks for what is missing (exit 2)', () => {
+		const cwd = project({})
+		const args = ['check', '--kind', 'test', '--run', 'fail']
+		expect(JSON.parse(run(cwd, ...args, '--base', 'pass').out)).toEqual({ verdict: 'strained', alreadyFailing: false })
+		expect(JSON.parse(run(cwd, ...args, '--rerun', 'pass').out)).toEqual({ verdict: 'flaky' })
+		expect(run(cwd, ...args).code).toBe(2)
+		expect(run(cwd, 'check', '--kind', 'eval', '--run', 'fail', '--base', 'holds').err).toContain('reproducing run')
+		expect(run(cwd, 'check', '--kind', 'unit', '--run', 'pass').code).toBe(2)
+	})
+	it('gate decides standing rows and the script in one call', () => {
+		const cwd = project({})
+		expect(JSON.parse(run(cwd, 'gate', '--script', 'pass', '--row', 'known-issue:holds', 'holds').out)).toEqual({
+			passes: true,
+			blocking: [],
+			rows: [{ verdict: 'holds', run: 'holds', cleared: 'known-issue' }],
+		})
+		expect(JSON.parse(run(cwd, 'gate', '--script', 'fail', 'holds').out)).toMatchObject({
+			passes: false,
+			scriptFailed: true,
+		})
+		expect(JSON.parse(run(cwd, 'gate', '--row', 'declined:holds').out)).toMatchObject({ blocking: ['declined'] })
+		expect(run(cwd, 'gate', '--script', 'maybe').code).toBe(2)
+		expect(run(cwd, 'gate', '--row', 'declined').code).toBe(2)
+	})
+	it('stale --file reads the row from the record', () => {
+		const cwd = project({ 'a.md': 'one' })
+		const { inputs } = JSON.parse(run(cwd, 'hash', '--input', 'a.md').out)
+		writeFileSync(join(cwd, 'v.md'), rec('holds', inputs))
+		expect(JSON.parse(run(cwd, 'stale', '--file', 'v.md', '--criterion', 'R1').out)).toMatchObject({
+			criterion: 'R1',
+			stale: false,
+		})
+		writeFileSync(join(cwd, 'a.md'), 'two')
+		expect(JSON.parse(run(cwd, 'stale', '--file', 'v.md', '--criterion', 'R1').out)).toMatchObject({
+			changed: ['a.md'],
+		})
+		expect(JSON.parse(run(cwd, 'stale', '--file', 'v.md', '--marks').out)).toEqual({
+			file: 'v.md',
+			marks: [],
+			thin: [],
+			ask: '',
+		})
+		expect(run(cwd, 'stale', '--file', 'v.md').code).toBe(2)
+		expect(run(cwd, 'stale', '--file', 'v.md', '--criterion', 'R9').code).toBe(2)
+	})
+	it('known-issues lists them, and compare reports changed verdicts', () => {
+		const cwd = project({ 's/verdicts.md': rec('known-issue'), 'b.md': rec('holds'), 'c.md': rec('strained') })
+		expect(JSON.parse(runIn('feature', cwd, 'known-issues', 's').out)).toEqual({
+			count: 1,
+			knownIssues: [{ file: 's/verdicts.md', criterion: 'R1', reason: 'why', commit: 'abc', date: '2026-12-01' }],
+		})
+		expect(runIn('feature', cwd, 'known-issues').code).toBe(2)
+		const c = JSON.parse(runIn('feature', cwd, 'compare', 'b.md', 'c.md').out)
+		expect(c.changed).toEqual([{ criterion: 'R1', before: 'holds', after: 'strained', direction: 'newly-failing' }])
+		expect(runIn('feature', cwd, 'compare', 'b.md').code).toBe(2)
+		expect(runIn('feature', cwd, 'compare', 'b.md', 'nope.md').code).toBe(2)
 	})
 })

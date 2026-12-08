@@ -427,7 +427,7 @@ function conservative(before, after) {
 	};
 }
 /** The text of a spec file at a revision, read where the file lives. */
-function atRevision(file, rev) {
+function atRevision$1(file, rev) {
 	try {
 		return execFileSync("git", ["show", `${rev}:./${basename(file)}`], {
 			cwd: dirname(file),
@@ -451,7 +451,7 @@ const spec = (path) => {
 /** Two spec files, or one spec file against its version at a revision (before is the revision). */
 function conservativeOf(input) {
 	const after = spec(input.after);
-	if (input.rev !== void 0) return conservative(atRevision(after, input.rev), readFileSync(after, "utf8"));
+	if (input.rev !== void 0) return conservative(atRevision$1(after, input.rev), readFileSync(after, "utf8"));
 	if (input.before === void 0) throw new Error("give the spec before the change, or --before <rev>");
 	return conservative(readFileSync(spec(input.before), "utf8"), readFileSync(after, "utf8"));
 }
@@ -1152,11 +1152,127 @@ function setConfig(key, raw, where, loc) {
 	};
 }
 //#endregion
+//#region src/verdicts/verdicts.ts
+const VERDICTS = [
+	"strained",
+	"flaky",
+	"unevaluated",
+	"declined",
+	"known-issue",
+	"known-failing",
+	"holds"
+];
+function isVerdict(value) {
+	return VERDICTS.includes(value);
+}
+const RANK = Object.fromEntries(VERDICTS.map((v, i) => [v, i]));
+function rollUp(mapped, thin = false) {
+	if (thin) return {
+		verdict: "unevaluated",
+		untraced: false,
+		thin: true
+	};
+	if (mapped.length === 0) return {
+		verdict: "unevaluated",
+		untraced: true,
+		thin: false
+	};
+	return {
+		verdict: mapped.reduce((worst, v) => RANK[v] < RANK[worst] ? v : worst),
+		untraced: false,
+		thin: false
+	};
+}
+const PASSING = /* @__PURE__ */ new Set([
+	"holds",
+	"known-failing",
+	"known-issue"
+]);
+function passesGate(verdict) {
+	return PASSING.has(verdict);
+}
+function gate(verdicts) {
+	const blocking = verdicts.filter((v) => !passesGate(v));
+	return {
+		passes: blocking.length === 0,
+		blocking
+	};
+}
+function alreadyFailing(base, changeTouchedInputs) {
+	if (base === "none" || base === "unevaluated") return !changeTouchedInputs;
+	return base !== "holds" && base !== "flaky";
+}
+function flakyRerun(results, needed) {
+	const passing = results.length >= needed && results.slice(0, needed).every(Boolean);
+	const failed = results.some((r) => !r);
+	return {
+		verdict: passing && !failed ? "passing" : "flaky",
+		needed,
+		ran: results.length
+	};
+}
+function nextVerdict(standing, run) {
+	if (standing === "declined") return {
+		verdict: "declined",
+		run
+	};
+	if (standing === "known-issue") return run === "holds" ? {
+		verdict: "holds",
+		run,
+		cleared: "known-issue"
+	} : {
+		verdict: "known-issue",
+		run
+	};
+	return {
+		verdict: run,
+		run
+	};
+}
+function decideGate(input) {
+	const rows = (input.rows ?? []).map((r) => nextVerdict(r.standing, r.run));
+	const decision = { ...gate([...input.verdicts ?? [], ...rows.map((r) => r.verdict)]) };
+	if (input.rows !== void 0) decision.rows = rows;
+	if (input.scriptPassed === false) {
+		decision.passes = false;
+		decision.scriptFailed = true;
+	}
+	return decision;
+}
+//#endregion
+//#region src/verdicts/check.ts
+function isCheckBase(value) {
+	return value === "none" || value === "pass" || value === "fail" || isVerdict(value);
+}
+function baseVerdict(kind, base) {
+	if (base !== "pass" && base !== "fail") return base;
+	if (kind === "eval") throw new Error("an eval is not run at the base: give its standing row verdict, or none");
+	return base === "pass" ? "holds" : "known-failing";
+}
+/** E28 to E43: what a check's results make of its criterion. Throws when a failure needs what was not given. */
+function checkVerdict(input) {
+	const { kind, run } = input;
+	if (run === "none" || run === "error") return { verdict: "unevaluated" };
+	const reruns = input.reruns ?? [];
+	const results = [run === "pass", ...reruns];
+	if (results.some(Boolean) && results.some((r) => !r)) return { verdict: "flaky" };
+	if (run === "pass") return { verdict: "holds" };
+	if (kind === "eval" && reruns.length === 0) throw new Error("a failing eval counts only with a reproducing run: give the rerun results with --rerun");
+	if (input.base === void 0) throw new Error("a failing check needs --base: its verdict at the change base");
+	const base = baseVerdict(kind, input.base);
+	if ((base === "none" || base === "unevaluated") && input.touched === void 0) throw new Error("--touched is needed when the base has no verdict");
+	const failing = alreadyFailing(base, input.touched ?? false);
+	return {
+		verdict: failing ? "known-failing" : "strained",
+		alreadyFailing: failing
+	};
+}
+//#endregion
 //#region src/verdicts/hash.ts
 const sha = (data) => createHash("sha256").update(data).digest("hex").slice(0, 12);
-const SKIPPED = /* @__PURE__ */ new Set([".git", "node_modules"]);
+const SKIPPED$1 = /* @__PURE__ */ new Set([".git", "node_modules"]);
 function filesUnder(dir, prefix = "") {
-	return readdirSync(dir, { withFileTypes: true }).filter((e) => !SKIPPED.has(e.name)).flatMap((e) => {
+	return readdirSync(dir, { withFileTypes: true }).filter((e) => !SKIPPED$1.has(e.name)).flatMap((e) => {
 		const rel = prefix === "" ? e.name : `${prefix}/${e.name}`;
 		return e.isDirectory() ? filesUnder(join(dir, e.name), rel) : [rel];
 	});
@@ -1237,84 +1353,6 @@ function staleness(root, recorded) {
 		stale: changed.length > 0,
 		unknown: false,
 		changed
-	};
-}
-//#endregion
-//#region src/verdicts/verdicts.ts
-const VERDICTS = [
-	"strained",
-	"flaky",
-	"unevaluated",
-	"declined",
-	"known-issue",
-	"known-failing",
-	"holds"
-];
-function isVerdict(value) {
-	return VERDICTS.includes(value);
-}
-const RANK = Object.fromEntries(VERDICTS.map((v, i) => [v, i]));
-function rollUp(mapped, thin = false) {
-	if (thin) return {
-		verdict: "unevaluated",
-		untraced: false,
-		thin: true
-	};
-	if (mapped.length === 0) return {
-		verdict: "unevaluated",
-		untraced: true,
-		thin: false
-	};
-	return {
-		verdict: mapped.reduce((worst, v) => RANK[v] < RANK[worst] ? v : worst),
-		untraced: false,
-		thin: false
-	};
-}
-const PASSING = /* @__PURE__ */ new Set([
-	"holds",
-	"known-failing",
-	"known-issue"
-]);
-function passesGate(verdict) {
-	return PASSING.has(verdict);
-}
-function gate(verdicts) {
-	const blocking = verdicts.filter((v) => !passesGate(v));
-	return {
-		passes: blocking.length === 0,
-		blocking
-	};
-}
-function alreadyFailing(base, changeTouchedInputs) {
-	if (base === "none" || base === "unevaluated") return !changeTouchedInputs;
-	return base !== "holds" && base !== "flaky";
-}
-function flakyRerun(results, needed) {
-	const passing = results.length >= needed && results.slice(0, needed).every(Boolean);
-	const failed = results.some((r) => !r);
-	return {
-		verdict: passing && !failed ? "passing" : "flaky",
-		needed,
-		ran: results.length
-	};
-}
-function nextVerdict(standing, run) {
-	if (standing === "declined") return {
-		verdict: "declined",
-		run
-	};
-	if (standing === "known-issue") return run === "holds" ? {
-		verdict: "holds",
-		run,
-		cleared: "known-issue"
-	} : {
-		verdict: "known-issue",
-		run
-	};
-	return {
-		verdict: run,
-		run
 	};
 }
 //#endregion
@@ -1533,6 +1571,136 @@ function writeRow(options) {
 	});
 }
 //#endregion
+//#region src/verdicts/compare.ts
+function verdictsOf(text) {
+	const out = /* @__PURE__ */ new Map();
+	for (const row of parseRecord(text).verdicts) {
+		const criterion = row.Criterion ?? "";
+		const verdict = row.Verdict ?? "";
+		if (!isVerdict(verdict)) throw new Error(`${criterion} has an unknown verdict: ${verdict === "" ? "(none)" : verdict}`);
+		out.set(criterion, verdict);
+	}
+	return out;
+}
+function direction(before, after) {
+	if (passesGate(before) && !passesGate(after)) return "newly-failing";
+	if (after === "holds") return "newly-holding";
+	return "other";
+}
+/** E1 to E4: compares the verdict of each criterion in the record before with the record after. */
+function compareRecords(before, after) {
+	const b = verdictsOf(before);
+	const a = verdictsOf(after);
+	const result = {
+		same: true,
+		unchanged: [],
+		changed: [],
+		added: [],
+		removed: []
+	};
+	for (const [criterion, was] of b) {
+		const now = a.get(criterion);
+		if (now === void 0) result.removed.push({
+			criterion,
+			before: was
+		});
+		else if (now === was) result.unchanged.push({
+			criterion,
+			verdict: was
+		});
+		else result.changed.push({
+			criterion,
+			before: was,
+			after: now,
+			direction: direction(was, now)
+		});
+	}
+	for (const [criterion, now] of a) if (!b.has(criterion)) result.added.push({
+		criterion,
+		after: now
+	});
+	result.same = result.changed.length + result.added.length + result.removed.length === 0;
+	return result;
+}
+function atRevision(file, rev) {
+	try {
+		return execFileSync("git", ["show", `${rev}:./${basename(file)}`], {
+			cwd: dirname(file),
+			encoding: "utf8",
+			stdio: [
+				"ignore",
+				"pipe",
+				"pipe"
+			],
+			maxBuffer: 1 << 26
+		});
+	} catch {
+		throw new Error(`${basename(file)} has no version at ${rev}`);
+	}
+}
+const text = (file) => {
+	if (!existsSync(file)) throw new Error(`no record at ${file}`);
+	return readFileSync(file, "utf8");
+};
+/** Two record files, or one record file against its version at a revision (E5). */
+function compareFiles(input) {
+	if (input.rev !== void 0) {
+		text(input.after);
+		return compareRecords(atRevision(input.after, input.rev), text(input.after));
+	}
+	if (input.before === void 0) throw new Error("give the record before, or --before <rev>");
+	return compareRecords(text(input.before), text(input.after));
+}
+//#endregion
+//#region src/verdicts/read.ts
+function recordAt(root, file) {
+	const path = join(root, file);
+	if (!existsSync(path)) throw new Error(`no record at ${file}`);
+	return parseRecord(readFileSync(path, "utf8"));
+}
+const rowStaleness = (root, row) => ({
+	criterion: row.Criterion ?? "",
+	...staleness(root, parseInputs(row.Inputs ?? ""))
+});
+/** UC1, E1: whether the verdict row of a criterion still stands, by the hashes it records. */
+function verdictRowStaleness(root, file, criterion) {
+	const row = recordAt(root, file).verdicts.find((r) => r.Criterion === criterion);
+	if (row === void 0) throw new Error(`${file} has no row for ${criterion}`);
+	return rowStaleness(root, row);
+}
+/** UC1, E2 to E4: each coverage mark row, whether it stands, and the criteria whose mark still stands, as the Ask names them. */
+function markStaleness(root, file) {
+	const marks = recordAt(root, file).marks.map((row) => rowStaleness(root, row));
+	const thin = marks.filter((m) => !m.stale).map((m) => m.criterion);
+	return {
+		marks,
+		thin,
+		ask: thin.length === 0 ? "" : `thin: ${thin.join(", ")}`
+	};
+}
+const SKIPPED = /* @__PURE__ */ new Set([".git", "node_modules"]);
+const isRecord = (name) => name === "verdicts.md" || name.endsWith(".verdicts.md");
+function recordsUnder(root, path) {
+	const full = join(root, path);
+	if (!existsSync(full)) throw new Error(`no such path: ${path}`);
+	if (!statSync(full).isDirectory()) return [path];
+	return readdirSync(full, { withFileTypes: true }).filter((e) => !SKIPPED.has(e.name)).sort((a, b) => a.name.localeCompare(b.name)).flatMap((e) => {
+		const rel = join(path, e.name);
+		return e.isDirectory() ? recordsUnder(root, rel) : isRecord(e.name) ? [rel] : [];
+	});
+}
+/** UC2, E5 to E8: the rows that read `known-issue`, with the Council's reason, in the records a path names. */
+function knownIssues(root, paths) {
+	return [...new Set(paths.flatMap((p) => recordsUnder(root, p.replace(/^\.\//, ""))))].flatMap((file) => recordAt(root, file).verdicts.filter((r) => r.Verdict === "known-issue").map((r) => ({
+		file,
+		criterion: r.Criterion ?? "",
+		reason: r.Reason ?? "",
+		...r.Case ? { case: r.Case } : {},
+		commit: r.Commit ?? "",
+		date: r.Date ?? ""
+	})));
+}
+//#endregion
 //#region src/skill-scripts/rules.ts
 /** A failure of a rule's own code (a missing file, a bad name) is the caller's usage error. */
 function guard(run) {
@@ -1571,7 +1739,24 @@ const commands = {
 		const { flags, rest } = parse(args, ["thin"]);
 		return rollUp(rest.map(verdict), flags.has("thin"));
 	},
-	gate: (args) => gate(args.map(verdict)),
+	gate: (args) => {
+		const { flags, rest } = parse(args);
+		const script = flags.has("script") ? one(flags, "script") : void 0;
+		if (script !== void 0 && script !== "pass" && script !== "fail") throw new UsageError("--script is pass or fail");
+		const rows = (flags.get("row") ?? []).map((r) => {
+			const [standing, run, ...more] = r.split(":");
+			if (more.length > 0 || run === void 0) throw new UsageError(`--row is <standing>:<run>, got ${r}`);
+			return {
+				standing: base(standing),
+				run: verdict(run)
+			};
+		});
+		return decideGate({
+			verdicts: rest.map(verdict),
+			rows: flags.has("row") ? rows : void 0,
+			scriptPassed: script === void 0 ? void 0 : script === "pass"
+		});
+	},
 	hash: (args) => {
 		const { flags } = parse(args);
 		const inputs = flags.get("input") ?? [];
@@ -1579,7 +1764,18 @@ const commands = {
 		return { inputs: formatInputs(hashInputs(process.cwd(), inputs)) };
 	},
 	stale: (args) => {
-		const { flags } = parse(args);
+		const { flags } = parse(args, ["marks"]);
+		if (flags.has("file")) {
+			const file = one(flags, "file");
+			if (flags.has("marks") === flags.has("criterion")) throw new UsageError("stale --file takes --marks, or --criterion <id>");
+			return guard(() => flags.has("marks") ? {
+				file,
+				...markStaleness(process.cwd(), file)
+			} : {
+				file,
+				...verdictRowStaleness(process.cwd(), file, one(flags, "criterion"))
+			});
+		}
 		const recorded = flags.has("recorded") ? one(flags, "recorded") : "";
 		if (recorded === "" && !flags.has("commit") && !flags.has("recorded")) throw new UsageError("--recorded is required: the row's Inputs cell");
 		return staleness(process.cwd(), parseInputs(recorded));
@@ -1596,6 +1792,53 @@ const commands = {
 			if (r !== "pass" && r !== "fail") throw new UsageError(`--result is pass or fail, got ${r}`);
 			return r === "pass";
 		}), Number(getConfig("flakyReruns", location()).value));
+	},
+	check: (args) => {
+		const { flags } = parse(args);
+		const kind = one(flags, "kind");
+		if (kind !== "test" && kind !== "eval") throw new UsageError("--kind is test or eval");
+		const run = one(flags, "run");
+		if (![
+			"pass",
+			"fail",
+			"error",
+			"none"
+		].includes(run)) throw new UsageError("--run is pass, fail, error, or none");
+		const reruns = (flags.get("rerun") ?? []).map((r) => {
+			if (r !== "pass" && r !== "fail") throw new UsageError(`--rerun is pass or fail, got ${r}`);
+			return r === "pass";
+		});
+		const baseFlag = flags.has("base") ? one(flags, "base") : void 0;
+		if (baseFlag !== void 0 && !isCheckBase(baseFlag)) throw new UsageError(`unknown base: ${baseFlag}`);
+		const touched = flags.has("touched") ? one(flags, "touched") : void 0;
+		if (touched !== void 0 && touched !== "yes" && touched !== "no") throw new UsageError("--touched is yes or no");
+		return guard(() => checkVerdict({
+			kind,
+			run,
+			reruns,
+			base: baseFlag,
+			touched: touched === void 0 ? void 0 : touched === "yes"
+		}));
+	},
+	"known-issues": (args) => {
+		if (args.length === 0) throw new UsageError("known-issues takes a record file or a folder, once or more");
+		const found = guard(() => knownIssues(process.cwd(), args));
+		return {
+			count: found.length,
+			knownIssues: found
+		};
+	},
+	compare: (args) => {
+		const { flags, rest } = parse(args);
+		const rev = flags.has("before") ? one(flags, "before") : void 0;
+		if (rev !== void 0 && rest.length !== 1) throw new UsageError("compare --before <rev> takes the one record");
+		if (rev === void 0 && rest.length !== 2) throw new UsageError("compare takes the record before and after, or a record and --before <rev>");
+		const after = rest[rev === void 0 ? 1 : 0];
+		return guard(() => compareFiles({
+			before: rest[0],
+			after,
+			rev
+		}));
 	},
 	record: (args) => {
 		const { flags, rest } = parse(args, ["remove"]);

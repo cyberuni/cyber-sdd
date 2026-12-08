@@ -10,7 +10,7 @@ tests:
 # Verdicts: the rules that turn results into verdicts
 
 The functional spec of the rules `implement` and `feature` run as `scripts/rules.mjs roll-up`, `gate`,
-`already-failing`, `flaky`, and `next` (parent R174, R181, R172, R173, R176, R177, R182, R203, R210). They need no
+`already-failing`, `flaky`, `next`, and `gate --script --row` (parent R174, R181, R172, R173, R176, R177, R182, R203, R210). They need no
 judgment: an agent decides which criteria a change touches and what a check returned, and these rules decide the rest.
 So they are their own piece, with their code in `src/verdicts/verdicts.ts` and their criteria in its vitest tests
 (parent R194).
@@ -73,6 +73,18 @@ So they are their own piece, with their code in `src/verdicts/verdicts.ts` and t
 - **serves:** feature#R102
 - **Extensions:** none.
 
+### UC6 — Decide a whole gate in one call (A1)
+
+- **Trigger:** the gate runs over the verdicts of the referenced functional criteria, some with a standing row.
+- **Entry node:** `D` in the gate-decision flowchart.
+- **Entry points:** `rules.mjs gate [--script pass|fail] [--row <standing>:<run>]... <verdict>...` (primary).
+- **Inputs:** the verdicts of the criteria without a standing row, each standing row's verdict with the verdict its
+  check gave now, and whether the project's verify or test script passed.
+- **Success:** whether the gate passes, the verdicts that block it, each standing row's verdict now, and that the script
+  failed when it did.
+- **serves:** feature#R7, feature#R102
+- **Extensions:** none.
+
 ## Decision graph
 
 ```mermaid
@@ -101,6 +113,10 @@ flowchart TD
   N -->|E15: known-issue, and the run holds| cl[holds, noting the cleared issue]
   N -->|E16: known-issue, and the run does not hold| kk[known-issue]
   N -->|E17: any other, or none| rn[The run's verdict]
+  D([A gate over verdicts, standing rows, and the script])
+  D -->|E19: a standing row| nx[Its verdict is decided first, as the next-verdict flowchart says, and joins the others]
+  D -->|E18: the script failed| sf[The gate fails, whatever the verdicts]
+  D -->|E20: no flag| plain[As G: the verdicts alone]
 ```
 
 - E1 (directed; from parent R174): a design criterion reads the worst verdict mapped to it, in the order `strained`,
@@ -131,3 +147,9 @@ flowchart TD
   cleared.
 - E16 (directed; from parent R173): a `known-issue` whose check still fails stays `known-issue`.
 - E17 (induced; from parent R177): with any other standing verdict, or none, the run decides.
+- E18 (induced, from `implement.spec.md` E50) the gate passes only when the project's verify or test script passes,
+  so a call that says the script failed fails the gate whatever the verdicts are, and says so.
+- E19 (induced, from `implement.spec.md` E57, E58, E62, parent R177, R182) a criterion with a standing row is decided by E14 to E17 first, and the verdict that gives is the
+  criterion's verdict at the gate, so a `declined` row fails the gate and a `known-issue` row passes it.
+- E20 (assumed) a call with no `--script` and no `--row` answers as E5 and E6 do, with `passes` and `blocking` alone, so
+  the callers that pass verdicts only read what they read before.

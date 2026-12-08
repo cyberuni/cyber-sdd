@@ -43,6 +43,7 @@ The pieces are the `feature` workflow, which holds `/feature save` and `/feature
 
 - R47-E1 (induced, from mapping.md R47) Council -> feature: [feature UC6](../../../skills/feature/feature.spec.md#uc6--resume-the-work-on-a-feature-a1). Tests: feature cases `resume-basic`.
 - R47-E2 (induced, from parent R188) feature -> `repobuddy:checkpoint`: [parent R188](../README.md): `/feature save` and `/feature resume` go through `repobuddy:checkpoint`. The dependency is outside this repository, so it has no functional spec here.
+- R47-E3 (induced, from src/verdicts/read.ts knownIssues) feature -> script `src/verdicts`: [read UC2](../../../src/verdicts/read.spec.md#uc2--list-a-features-known-issues-a1). Tests: vitest tests `src/verdicts/read.test.ts#E5`, `src/verdicts/read.test.ts#E6`, `src/verdicts/read.test.ts#E7`, `src/verdicts/read.test.ts#E8`.
 
 ## session#R48
 
@@ -67,4 +68,4 @@ The pieces are the `feature` workflow, which holds `/feature save` and `/feature
 
 ## Untraced
 
-None: every design criterion of the session spec has a collaboration graph above (12 criteria, 16 edges).
+None: every design criterion of the session spec has a collaboration graph above (12 criteria, 17 edges).

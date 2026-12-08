@@ -1,0 +1,82 @@
+---
+implements:
+  - ../../.agents/spec/README.md
+  - ../../skills/implement/implement.spec.md
+  - ../../skills/feature/feature.spec.md
+tests:
+  - read.test.ts
+---
+
+# Read: what a verdict record says about its rows
+
+The functional spec of two reads of a verdict record, `scripts/rules.mjs stale --file` and `known-issues` (parent R82,
+R173, R176, R184, R196, R212). `hash.spec.md` decides whether the `Inputs` cell a caller hands over still stands; the
+caller still had to find the row and its cell. These reads take the record, so the agent hands over a path and reads an
+answer. They need no judgment, so they are their own piece, with their code in `src/verdicts/read.ts` and their
+criteria in its vitest tests (parent R194). What a stale row means for a `declined` or `known-issue` verdict is not
+decided here: the sources disagree, and the rule reports staleness and nothing more.
+
+- A1 `feature`, which sends the Oracle's thin marks that still stand with the Ask for verdicts, and lists a feature's
+  known issues when work on it resumes.
+- A2 `implement`, which checks a standing row before trusting it.
+
+## Use cases
+
+### UC1 — Decide whether the rows of a record still stand (A1, A2)
+
+- **Trigger:** the workflow reads the design spec's mark rows before an Ask, or `implement` is about to trust a standing
+  row.
+- **Entry node:** `S` in the read flowchart.
+- **Entry points:** `rules.mjs stale --file <record> --marks`, and `rules.mjs stale --file <record> --criterion <id>`
+  (primary).
+- **Inputs:** the record's path and, for a verdict row, its criterion; the files the row hashes are read as they are now.
+- **Success:** for the marks, each mark row's staleness and the criteria whose mark stands, with the words
+  `thin: R1, R2` for the Ask; for a verdict row, its staleness.
+- **serves:** feature#R102
+- **Extensions:**
+  - UC1.1 The record has no row for the criterion, or no such file: nothing is decided, and the error names it (E4).
+
+### UC2 — List a feature's known issues (A1)
+
+- **Trigger:** work on a feature resumes, by `/feature resume` or `/feature update`.
+- **Entry node:** `K` in the read flowchart.
+- **Entry points:** `rules.mjs known-issues <record or folder>...` (primary).
+- **Inputs:** the paths of the feature's verdict records: files, or folders searched for `verdicts.md` and
+  `<name>.verdicts.md`.
+- **Success:** each criterion whose row reads `known-issue`, with the Council's reason, the record it is in, and its case
+  for a functional row; and none when there is none.
+- **serves:** session#R47
+- **Extensions:** none.
+
+## Decision graph
+
+```mermaid
+flowchart TD
+  S([A record's rows])
+  S -->|E1: a verdict row| vs[Stale or standing, by hash.spec.md]
+  S -->|E2: each coverage mark row| ms[Stale or standing, by hash.spec.md]
+  ms -->|E3: the criteria whose mark stands| ask[Listed as thin: R1, R2 for the Ask]
+  S -->|E4: no such row or file| er[An error naming it]
+  K([The records of a feature])
+  K -->|E5: a row reads known-issue| li[Listed with its reason]
+  K -->|E6: no row does| no[None listed]
+  K -->|E7: a folder| fd[Searched for verdicts.md and name.verdicts.md files]
+  K -->|E8: a stale row| st[Listed all the same]
+```
+
+- E1 (induced, from implement.spec.md record paragraph, parent R82, R196) a verdict row stands only while every input it
+  records still hashes as recorded; the rule reads the row's `Inputs` cell from the record and decides as `stale
+  --recorded` does, so no agent copies the cell.
+- E2 (induced, from feature.spec.md E114, parent R212) a coverage mark row is decided the same way, since it records the
+  hashes of the design spec and the realization it rests on.
+- E3 (induced, from feature.spec.md E114) the marks that are not stale are the ones the workflow sends with the Ask, as
+  `thin: R1`; a stale mark, or one that records no hashes, is left out.
+- E4 (assumed) a criterion with no row in the record, or a record that does not exist, is an error, so a mistyped
+  criterion never reads as a standing row.
+- E5 (induced, from feature.spec.md E98, parent R173) each criterion whose row reads `known-issue` is listed, with the
+  reason the Council gave.
+- E6 (induced, from feature.spec.md E99) a feature with no known issue lists none.
+- E7 (assumed) a folder named is searched, however deep, for `verdicts.md` and `<name>.verdicts.md`, leaving out `.git`
+  and `node_modules`, and each file is listed once however many paths reach it.
+- E8 (assumed) a known issue is listed whether or not its row is stale: feature.spec.md E98 lists every known issue, and
+  the sources disagree on what a stale one means (see the intro), so staleness plays no part in the list.

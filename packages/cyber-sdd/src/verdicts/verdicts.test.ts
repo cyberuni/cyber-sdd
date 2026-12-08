@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest'
-import { alreadyFailing, flakyRerun, gate, isVerdict, nextVerdict, passesGate, rollUp, VERDICTS } from './verdicts.js'
+import {
+	alreadyFailing,
+	decideGate,
+	flakyRerun,
+	gate,
+	isVerdict,
+	nextVerdict,
+	passesGate,
+	rollUp,
+	VERDICTS,
+} from './verdicts.js'
 
 describe('roll-up (R174, R181, C17)', () => {
 	it('E1: R174: the worst mapped verdict wins, in order strained, flaky, unevaluated, declined, known-failing, holds', () => {
@@ -120,5 +130,43 @@ describe('next verdict (R177, R182, R173)', () => {
 	it('E17: R177: with another standing verdict, or none, the run decides', () => {
 		expect(nextVerdict('none', 'strained')).toEqual({ verdict: 'strained', run: 'strained' })
 		expect(nextVerdict('holds', 'flaky')).toEqual({ verdict: 'flaky', run: 'flaky' })
+	})
+})
+
+describe('a whole gate in one call (E50, R177, R182)', () => {
+	it('E18: implement E50: a failed project script fails the gate whatever the verdicts, and says so', () => {
+		expect(decideGate({ verdicts: ['holds'], scriptPassed: false })).toEqual({
+			passes: false,
+			blocking: [],
+			scriptFailed: true,
+		})
+		expect(decideGate({ verdicts: ['holds'], scriptPassed: true })).toEqual({ passes: true, blocking: [] })
+	})
+	it('E19: R177, R182: a standing row is decided first and its verdict joins the gate', () => {
+		const r = decideGate({
+			verdicts: ['holds'],
+			rows: [
+				{ standing: 'known-issue', run: 'strained' },
+				{ standing: 'known-issue', run: 'holds' },
+			],
+			scriptPassed: true,
+		})
+		expect(r.passes).toBe(true)
+		expect(r.rows).toEqual([
+			{ verdict: 'known-issue', run: 'strained' },
+			{ verdict: 'holds', run: 'holds', cleared: 'known-issue' },
+		])
+		const declined = decideGate({ rows: [{ standing: 'declined', run: 'holds' }] })
+		expect(declined).toMatchObject({ passes: false, blocking: ['declined'] })
+	})
+	it('E19: a row with no standing verdict takes the run', () => {
+		expect(decideGate({ rows: [{ standing: 'none', run: 'flaky' }] })).toMatchObject({
+			passes: false,
+			blocking: ['flaky'],
+		})
+	})
+	it('E20: with no row and no script it answers as gate does', () => {
+		expect(decideGate({ verdicts: ['holds', 'strained'] })).toEqual(gate(['holds', 'strained']))
+		expect(decideGate({})).toEqual({ passes: true, blocking: [] })
 	})
 })

@@ -3,5 +3,8 @@ import { main } from '../cli.js'
 import { serve } from '../rules.js'
 
 main(() =>
-	serve(['record', 'roll-up', 'gate', 'hash', 'stale', 'already-failing', 'flaky', 'next'], process.argv.slice(2)),
+	serve(
+		['record', 'roll-up', 'gate', 'hash', 'stale', 'already-failing', 'flaky', 'next', 'check'],
+		process.argv.slice(2),
+	),
 )

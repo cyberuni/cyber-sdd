@@ -5,7 +5,8 @@
 //   | lint <file> | statement "<line>" (statement.spec.md) | next-id <file> <prefix> [--also <file>]... (ids.spec.md) | repair --a <state> [--a-date <d>] --b <state> [--b-date <d>] [--evidence a|b|both|none] (repair.spec.md)
 //   | conservative <before spec> <after spec> | conservative <spec> --before <rev> (conservative.spec.md)
 //   | deprecate <spec path> [--replaced-by <feature>] (deprecate.spec.md) | facts <spec path> (facts.spec.md)
-//   | record functional|design|thin --file <path> --criterion <id> ... (record.spec.md) | roll-up [--thin] <verdict>... | gate <verdict>... | hash --input <path>... | stale --recorded <the row's Inputs cell>
+//   | record functional|design|thin --file <path> --criterion <id> ... (record.spec.md) | roll-up [--thin] <verdict>... | gate [--script pass|fail] [--row <standing>:<run>]... <verdict>... | hash --input <path>...
+//   | stale --recorded <the row's Inputs cell> | stale --file <record> --marks | stale --file <record> --criterion <id> (read.spec.md)
 //   | already-failing --base <verdict|none> --touched <yes|no> | flaky --result pass|fail ...
 //   | next --standing <verdict|none> --run <verdict> | config get <key> | config set <key> <value> [--user]
 import { execFileSync } from 'node:child_process'
@@ -19,14 +20,18 @@ import { specFile } from '../spec/markdown.js'
 import { type Evidence, parseSide, repair } from '../spec/repair.js'
 import { isStatementLine, lint, parseStatement } from '../spec/statement.js'
 import { validate } from '../spec/validate.js'
+import { type CheckBase, type CheckKind, type CheckRun, checkVerdict, isCheckBase } from '../verdicts/check.js'
+import { compareFiles } from '../verdicts/compare.js'
 import { type ConfigLocation, getConfig, isKey, setConfig } from '../verdicts/config.js'
 import { formatInputs, hashInputs, parseInputs, staleness } from '../verdicts/hash.js'
+import { knownIssues, markStaleness, verdictRowStaleness } from '../verdicts/read.js'
 import { writeRow } from '../verdicts/record.js'
 import {
 	alreadyFailing,
 	type BaseVerdict,
+	decideGate,
 	flakyRerun,
-	gate,
+	type GateRow,
 	isVerdict,
 	nextVerdict,
 	rollUp,
@@ -69,7 +74,21 @@ export const commands = {
 		const { flags, rest } = parse(args, ['thin'])
 		return rollUp(rest.map(verdict), flags.has('thin'))
 	},
-	gate: (args: Args) => gate(args.map(verdict)),
+	gate: (args: Args) => {
+		const { flags, rest } = parse(args)
+		const script = flags.has('script') ? one(flags, 'script') : undefined
+		if (script !== undefined && script !== 'pass' && script !== 'fail') throw new UsageError('--script is pass or fail')
+		const rows = (flags.get('row') ?? []).map((r): GateRow => {
+			const [standing, run, ...more] = r.split(':')
+			if (more.length > 0 || run === undefined) throw new UsageError(`--row is <standing>:<run>, got ${r}`)
+			return { standing: base(standing), run: verdict(run) }
+		})
+		return decideGate({
+			verdicts: rest.map(verdict),
+			rows: flags.has('row') ? rows : undefined,
+			scriptPassed: script === undefined ? undefined : script === 'pass',
+		})
+	},
 	hash: (args: Args) => {
 		const { flags } = parse(args)
 		const inputs = flags.get('input') ?? []
@@ -77,7 +96,18 @@ export const commands = {
 		return { inputs: formatInputs(hashInputs(process.cwd(), inputs)) }
 	},
 	stale: (args: Args) => {
-		const { flags } = parse(args)
+		const { flags } = parse(args, ['marks'])
+		if (flags.has('file')) {
+			const file = one(flags, 'file')
+			if (flags.has('marks') === flags.has('criterion')) {
+				throw new UsageError('stale --file takes --marks, or --criterion <id>')
+			}
+			return guard(() =>
+				flags.has('marks')
+					? { file, ...markStaleness(process.cwd(), file) }
+					: { file, ...verdictRowStaleness(process.cwd(), file, one(flags, 'criterion')) },
+			)
+		}
 		// A row that records only a commit, written before R196, has no hashes to compare: stale and unknown.
 		const recorded = flags.has('recorded') ? one(flags, 'recorded') : ''
 		if (recorded === '' && !flags.has('commit') && !flags.has('recorded')) {
@@ -99,6 +129,45 @@ export const commands = {
 		})
 		const needed = Number(getConfig('flakyReruns', location()).value)
 		return flakyRerun(results, needed)
+	},
+	check: (args: Args) => {
+		const { flags } = parse(args)
+		const kind = one(flags, 'kind')
+		if (kind !== 'test' && kind !== 'eval') throw new UsageError('--kind is test or eval')
+		const run = one(flags, 'run')
+		if (!['pass', 'fail', 'error', 'none'].includes(run)) throw new UsageError('--run is pass, fail, error, or none')
+		const reruns = (flags.get('rerun') ?? []).map((r) => {
+			if (r !== 'pass' && r !== 'fail') throw new UsageError(`--rerun is pass or fail, got ${r}`)
+			return r === 'pass'
+		})
+		const baseFlag = flags.has('base') ? one(flags, 'base') : undefined
+		if (baseFlag !== undefined && !isCheckBase(baseFlag)) throw new UsageError(`unknown base: ${baseFlag}`)
+		const touched = flags.has('touched') ? one(flags, 'touched') : undefined
+		if (touched !== undefined && touched !== 'yes' && touched !== 'no') throw new UsageError('--touched is yes or no')
+		return guard(() =>
+			checkVerdict({
+				kind: kind as CheckKind,
+				run: run as CheckRun,
+				reruns,
+				base: baseFlag as CheckBase | undefined,
+				touched: touched === undefined ? undefined : touched === 'yes',
+			}),
+		)
+	},
+	'known-issues': (args: Args) => {
+		if (args.length === 0) throw new UsageError('known-issues takes a record file or a folder, once or more')
+		const found = guard(() => knownIssues(process.cwd(), args))
+		return { count: found.length, knownIssues: found }
+	},
+	compare: (args: Args) => {
+		const { flags, rest } = parse(args)
+		const rev = flags.has('before') ? one(flags, 'before') : undefined
+		if (rev !== undefined && rest.length !== 1) throw new UsageError('compare --before <rev> takes the one record')
+		if (rev === undefined && rest.length !== 2) {
+			throw new UsageError('compare takes the record before and after, or a record and --before <rev>')
+		}
+		const after = rest[rev === undefined ? 1 : 0] as string
+		return guard(() => compareFiles({ before: rest[0], after, rev }))
 	},
 	record: (args: Args) => {
 		const { flags, rest } = parse(args, ['remove'])

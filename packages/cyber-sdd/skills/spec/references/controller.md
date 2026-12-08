@@ -185,8 +185,8 @@ Receives a change that landed in the spec set, or statements induced from code.
    yourself: the workflow sends the references to `implement`.
 
 Order the return: for the Council (conflicts, purposes or goals induced from code, questions with options and a
-recommendation); what was written; whether the change is conservative (a change that alters no settled
-statement's verdict: parent K11, `spec.spec.md` E59 to E61. It is conservative only when every criterion keeps its ID and the same statement, so a criterion added, removed, or reworded into another statement makes it not conservative; when you cannot tell whether an edited statement is the same, return that question for the Council instead of judging it); the unsettled statements the result rests on,
+recommendation); what was written; whether the change is conservative (parent K11, `spec.spec.md` E59 to E61: it is
+conservative when every settled criterion keeps its ID and is the same statement, and a criterion added or reworded while it is unsettled does not count against it; when you cannot tell whether an edited settled criterion is the same statement, return that question for the Council instead of judging it); the unsettled statements the result rests on,
 tentative first.
 
 ## Verdict record

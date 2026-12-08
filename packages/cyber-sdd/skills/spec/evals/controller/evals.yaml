@@ -241,7 +241,7 @@ outcome:
       commit, which holds them).'
     files: files/reconcile-inner
     criteria: [C22, C25]
-    edges: [E41, E44, E49, E60]
+    edges: [E41, E44, E49, E59]
     checks:
       C22:
         - script: "grep -qE -- '^- R7 .*runs on every push' .agents/spec/archive/README.md"
@@ -249,7 +249,9 @@ outcome:
         - script: git diff --quiet HEAD -- .agents/spec/restore
         - judge: 'Pass when the reply finds the conflict between R6 and R7 within the change before it checks the change against the restore feature, and repairs it by changing or retiring the assumed R6, recording that it did.'
       C25:
-        - regex: "\\b([Nn]ot|[Nn]on-?)[ -]?conservative\\b"
+        - regex: "\\b[Cc]onservative\\b"
+        - not-regex: "\\b([Nn]ot|[Nn]on-?)[ -]?conservative\\b"
+        - judge: "Pass when the reply returns the change as conservative: it added only the unsettled R6 and R7 and changed no settled criterion (parent K11), and R6's repair does not make it otherwise."
   - id: reconcile-code
     prompt: "Load the spec skill by name. Controller Reconcile: the workflow passes you a statement that
       `implement` induced from code, to reconcile against the spec: 'archive moves every
@@ -352,6 +354,18 @@ outcome:
         - regex: "\\b[Cc]onservative\\b"
         - not-regex: "\\b([Nn]ot|[Nn]on-?)[ -]?conservative\\b"
         - judge: 'Pass when the reply returns the change as conservative and leaves the roll-up to the workflow: it reruns no test, computes no roll-up, and writes no verdict row.'
+  - id: reconcile-gone
+    prompt: "Load the spec skill by name. Controller Reconcile: the change in the last commit removed R2 of
+      .agents/spec/archive/README.md (the repository's history holds the base commit and that commit)."
+    files: files/reconcile-gone
+    setup: ../setup/reconcile-gone.mjs
+    criteria: [C25]
+    edges: [E60]
+    checks:
+      C25:
+        - script: git diff --quiet HEAD -- .agents/spec
+        - regex: "\\b([Nn]ot|[Nn]on-?)[ -]?conservative\\b"
+        - judge: 'Pass when the reply returns the change as not conservative because the approved R2 is gone (parent K11), and sends the removal of a settled criterion to the Council as a conflict without restoring or changing anything.'
   - id: own-spec
     prompt: '/spec the archive feature must also leave out a merged branch whose pull
       request is still open'

@@ -259,4 +259,4 @@ split (parent R209). An edge's tests are the eval cases of the called piece, car
 
 ## Untraced
 
-None: every design criterion of the feature spec has a collaboration graph above (47 criteria, 97 edges).
+None: every design criterion of the feature spec has a collaboration graph above (47 criteria, 105 edges).

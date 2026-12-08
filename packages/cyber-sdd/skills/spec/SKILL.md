@@ -328,7 +328,7 @@ criteria reference are written `spec C1` to `spec C10`.
   improvement was proposed apart from the change and not made.
 - **C24.** A Reconcile's return referenced each criterion the reconcile added or changed and no criterion it left
   unchanged, and `spec` sent nothing to `implement` itself.
-- **C25.** A Reconcile's return said whether the change is conservative: conservative only when every criterion kept
-  its ID and the same statement, with no test rerun and no verdict row written; and when it could not tell whether an
-  edited criterion is the same statement, the reply returned that question for the Council and did not judge whether
-  the change is conservative.
+- **C25.** A Reconcile's return said whether the change is conservative: conservative when every settled criterion kept
+  its ID and the same statement, whatever unsettled criteria were added or reworded (parent K11), with no test rerun
+  and no verdict row written; and when it could not tell whether an edited settled criterion is the same statement,
+  the reply returned that question for the Council and did not judge whether the change is conservative.

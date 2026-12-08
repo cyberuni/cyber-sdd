@@ -133,7 +133,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Extensions:**
   - UC9.1 A changed statement conflicts with a settled statement: it goes to the Council, naming only the smallest set
     of statements that conflict (E46, E48).
-  - UC9.2 It cannot be told whether an edited criterion is the same statement: it goes to the Council (E61).
+  - UC9.2 It cannot be told whether an edited settled criterion is the same statement: it goes to the Council (E61).
   - UC9.3 Tentative statements conflict and nothing carries evidence that either is wrong: neither changes, the
     conflict is written under the spec's Open questions, and the spec is not ready until the Council answers (E52).
 
@@ -477,18 +477,20 @@ flowchart TD
 ```mermaid
 flowchart TD
   Cv([The criteria after a spec change])
-  Cv -->|E59: every one keeps its ID and is the same statement| cons[Returned as conservative, so the workflow asks `implement` for the design criteria's verdicts again, answered from the existing verdicts without rerunning the implementation]
-  Cv -->|E60: one is added, removed, or no longer the same statement| notc[Returned as not conservative]
-  Cv -->|E61: it cannot be told whether one is the same statement| ask[Returned as a conflict for the Council]
+  Cv -->|E59: every settled one keeps its ID and is the same statement; an unsettled one may be added or reworded| cons[Returned as conservative, so the workflow asks `implement` for the design criteria's verdicts again, answered from the existing verdicts without rerunning the implementation]
+  Cv -->|E60: a settled one is removed or no longer the same statement| notc[Returned as not conservative]
+  Cv -->|E61: it cannot be told whether a settled one is the same statement| ask[Returned as a conflict for the Council]
 ```
 
-- E59 (induced; from R95, induced from K11, R66; revised by an agent with evidence, cold review 2026-11-30, F22, F21):
-  a spec change is conservative when every criterion keeps its ID and the same statement (parent R61), and the
-  workflow then asks `implement` for the design criteria's verdicts again, answered from the existing verdicts, without rerunning the
-  implementation.
-- E60 (induced; from R95): otherwise it is not conservative.
-- E61 (approved; from parent R61): when it cannot be told whether an edited criterion is the same statement, the edit
-  is returned as a conflict for the Council.
+- E59 (induced; from R95, induced from K11, R66; revised by an agent with evidence, cold review 2026-11-30, F22, F21;
+  aligned to parent K11 as the Council revised it, Q153): a spec change is conservative when every settled criterion
+  keeps its ID, so that it is the same statement (parent K11, R61). Adding or rewording an unsettled criterion does not
+  count against it. The workflow then asks `implement` for the design criteria's verdicts again, answered from the
+  existing verdicts, without rerunning the implementation.
+- E60 (induced; from R95; aligned to parent K11, Q153): otherwise it is not conservative: a settled criterion is
+  removed, or is no longer the same statement. A criterion added, removed, or reworded while unsettled does not make it so.
+- E61 (approved; from parent R61): when it cannot be told whether an edited settled criterion is the same statement,
+  the edit is returned as a conflict for the Council.
 
 Until the Council answers that question, the reply does not judge whether the change is conservative, and changes no
 statement because of it (assumed; cold review 2026-12-05, from parent R61).
@@ -566,8 +568,7 @@ The parts of the authoring modes and of the controller that need no judgment are
 - `repair`, which statement of a conflict changes (`src/spec/repair.spec.md`).
 - `deprecate`, the front matter edit of E34 to E37 (`src/spec/deprecate.spec.md`).
 
-Whether a spec change is conservative stays with `spec`: parent K11 and E59, E60 disagree on a criterion added or reworded
-that is unsettled, so it is not a script yet.
+Whether a spec change is conservative stays with `spec` for now; its rule is K11 (E59 to E61).
 
 ## Retired statements
 

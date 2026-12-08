@@ -32,6 +32,7 @@
 				"skills/implement/evals/setup/gate-known-issue.mjs": "src/skill-scripts/implement-evals/gate-known-issue.ts",
 				"skills/implement/evals/setup/gate-known-issue-clears.mjs": "src/skill-scripts/implement-evals/gate-known-issue.ts",
 				"skills/spec/evals/setup/reconcile-conservative.mjs": "src/skill-scripts/spec-evals/reconcile-conservative.ts",
+				"skills/spec/evals/setup/reconcile-gone.mjs": "src/skill-scripts/spec-evals/reconcile-gone.ts",
 				"skills/spec/evals/setup/reconcile-unsure.mjs": "src/skill-scripts/spec-evals/reconcile-unsure.ts",
 				"skills/feature/evals/setup/calls.mjs": "src/skill-scripts/feature-evals/calls.ts",
 				"skills/feature/evals/setup/call-log.mjs": "src/skill-scripts/feature-evals/call-log.ts",

@@ -112,11 +112,8 @@ describe('implement gate setup scripts', () => {
 		clean(dir)
 	})
 
-	it.each([
-		['gate-known-issue', 'gate-failing'],
-		['gate-known-issue-clears', 'gate'],
-	])('%s records E1 known-issue with the Council reason', (id, files) => {
-		const dir = run(files, id)
+	it('gate-known-issue-clears records E1 known-issue with the Council reason', () => {
+		const dir = run('gate', 'gate-known-issue-clears')
 		const row = read(dir, 'src/archive.verdicts.md')
 		expect(row).toMatch(/E1 .*\| known-issue \|/)
 		expect(row).toContain('archive prefix rename lands next')

@@ -132,7 +132,7 @@ split (parent R209). An edge's tests are the eval cases of the called piece, car
 ## feature#R29
 
 - R29-E1 (induced, from mapping.md R29) Council -> feature: [feature UC3](../../../skills/feature/feature.spec.md#uc3--deprecate-a-feature-a1). Tests: feature cases `deprecate-basic`, `deprecate-with-dependents`.
-- R29-E2 (induced, from mapping.md R29) feature -> spec: [spec UC7](../../../skills/spec/spec.spec.md#uc7--mark-a-feature-deprecated-a1). Tests: spec cases `write-deprecate-replaced`, `write-deprecate-bare`, `write-deprecate-change`.
+- R29-E2 (induced, from mapping.md R29) feature -> spec: [spec UC7](../../../skills/spec/spec.spec.md#uc7--mark-a-feature-deprecated-a1). Tests: spec cases `write-deprecate-change`, `write-deprecate-same`.
 - R29-E3 (induced, from src/spec/deprecate.ts deprecate) spec -> script `src/spec`: [deprecate UC1](../../../src/spec/deprecate.spec.md#uc1--mark-a-features-design-spec-deprecated-a1). Tests: vitest tests `src/spec/deprecate.test.ts#E1`, `src/spec/deprecate.test.ts#E2`, `src/spec/deprecate.test.ts#E3`, `src/spec/deprecate.test.ts#E4`.
 
 ## feature#R30

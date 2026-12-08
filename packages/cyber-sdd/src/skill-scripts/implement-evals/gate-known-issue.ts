@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Setup of the implement acceptance cases gate-known-issue and gate-known-issue-clears: runs in the run's folder before
+// Setup of the implement acceptance case gate-known-issue-clears: runs in the run's folder before
 // the model starts. The fixture is committed; E1's row reads `known-issue`, marked by the Council, and is committed.
 import { commitAll, head, writeRecord } from './record.js'
 

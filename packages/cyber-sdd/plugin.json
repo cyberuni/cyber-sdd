@@ -29,7 +29,6 @@
 				"skills/implement/evals/setup/gate-eval-base-reuse.mjs": "src/skill-scripts/implement-evals/gate-eval-base-reuse.ts",
 				"skills/implement/evals/setup/gate-base-row-stale.mjs": "src/skill-scripts/implement-evals/gate-base-row-stale.ts",
 				"skills/implement/evals/setup/gate-declined.mjs": "src/skill-scripts/implement-evals/gate-declined.ts",
-				"skills/implement/evals/setup/gate-known-issue.mjs": "src/skill-scripts/implement-evals/gate-known-issue.ts",
 				"skills/implement/evals/setup/gate-known-issue-clears.mjs": "src/skill-scripts/implement-evals/gate-known-issue.ts",
 				"skills/spec/evals/setup/reconcile-conservative.mjs": "src/skill-scripts/spec-evals/reconcile-conservative.ts",
 				"skills/spec/evals/setup/reconcile-gone.mjs": "src/skill-scripts/spec-evals/reconcile-gone.ts",

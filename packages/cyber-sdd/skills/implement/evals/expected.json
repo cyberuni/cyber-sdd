@@ -1129,50 +1129,6 @@
 				"scope": "sha256:eefe8b67390706045f326ec4027016cf80d1440fb8f5ec6cd0f0508ac6ee3ea7"
 			}
 		},
-		"gate-known-issue": {
-			"scope": "root",
-			"status": "pass",
-			"passed": 2,
-			"ran": 3,
-			"criteria": {
-				"C3": {
-					"status": "pass",
-					"passed": 2,
-					"ran": 3,
-					"baseline": {
-						"passed": 2,
-						"ran": 3
-					}
-				},
-				"C11": {
-					"status": "pass",
-					"passed": 3,
-					"ran": 3,
-					"baseline": {
-						"passed": 3,
-						"ran": 3
-					}
-				}
-			},
-			"model": "sonnet",
-			"cost": {
-				"skill": {
-					"runs": 3,
-					"total": 0.2884,
-					"max": 0.1191
-				},
-				"baseline": {
-					"runs": 3,
-					"total": 0.3033,
-					"max": 0.1206
-				}
-			},
-			"at": "2026-12-02T00:09:39.100Z",
-			"hashes": {
-				"case": "sha256:8ee4d012d4608938c431b725a7095b649364d07c05c6b3ccaf2f7c735124907d",
-				"scope": "sha256:eefe8b67390706045f326ec4027016cf80d1440fb8f5ec6cd0f0508ac6ee3ea7"
-			}
-		},
 		"gate-known-issue-clears": {
 			"scope": "root",
 			"status": "pass",

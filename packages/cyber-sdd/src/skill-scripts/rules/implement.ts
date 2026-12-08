@@ -4,7 +4,7 @@ import { serve } from '../rules.js'
 
 main(() =>
 	serve(
-		['record', 'roll-up', 'gate', 'hash', 'stale', 'already-failing', 'flaky', 'next', 'check'],
+		['record', 'roll-up', 'gate', 'hash', 'stale', 'already-failing', 'flaky', 'next', 'check', 'leftovers'],
 		process.argv.slice(2),
 	),
 )

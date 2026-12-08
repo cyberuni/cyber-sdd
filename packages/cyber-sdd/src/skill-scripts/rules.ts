@@ -8,10 +8,12 @@
 //   | record functional|design|thin --file <path> --criterion <id> ... (record.spec.md) | roll-up [--thin] <verdict>... | gate [--script pass|fail] [--row <standing>:<run>]... <verdict>... | hash --input <path>...
 //   | stale --recorded <the row's Inputs cell> | stale --file <record> --marks | stale --file <record> --criterion <id> (read.spec.md)
 //   | already-failing --base <verdict|none> --touched <yes|no> | flaky --result pass|fail ...
+//   | leftovers <feature> [--file <removed path>]... [--in spec,code,test,document,realization,verdict] (delete/leftovers.spec.md)
 //   | next --standing <verdict|none> --run <verdict> | config get <key> | config set <key> <value> [--user]
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { homedir } from 'node:os'
+import { findLeftovers, KINDS, type Kind } from '../delete/leftovers.js'
 import { conservativeOf } from '../spec/conservative.js'
 import { deprecate } from '../spec/deprecate.js'
 import { facts } from '../spec/facts.js'
@@ -168,6 +170,17 @@ export const commands = {
 		}
 		const after = rest[rev === undefined ? 1 : 0] as string
 		return guard(() => compareFiles({ before: rest[0], after, rev }))
+	},
+	leftovers: (args: Args) => {
+		const { flags, rest } = parse(args)
+		const [feature] = rest
+		if (feature === undefined || rest.length !== 1) throw new UsageError('leftovers takes the deleted feature')
+		const kinds = flags.has('in') ? one(flags, 'in').split(',') : [...KINDS]
+		const unknown = kinds.filter((k) => !(KINDS as readonly string[]).includes(k))
+		if (unknown.length > 0) throw new UsageError(`--in names kinds from ${KINDS.join(', ')}, not ${unknown.join(', ')}`)
+		const result = guard(() => findLeftovers(process.cwd(), feature, flags.get('file') ?? [], kinds as Kind[]))
+		if (!result.clean) throw new Failed(result)
+		return result
 	},
 	record: (args: Args) => {
 		const { flags, rest } = parse(args, ['remove'])

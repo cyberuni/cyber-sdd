@@ -1,0 +1,72 @@
+import { spawnSync } from 'node:child_process'
+import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join, resolve } from 'node:path'
+import { describe, expect, it } from 'vitest'
+import { parseRealization } from './parse.js'
+import { describeServes, serves } from './serves.js'
+
+const script = resolve(import.meta.dirname, '../../skills/implement/scripts/select.mjs')
+
+const text = `# Realization: demo
+
+## demo#R1
+
+- R1-E1 (induced) Council -> demo: [demo UC1](../../../skills/demo/demo.spec.md#uc1). Tests: demo cases \`a\`.
+- R1-E2 (induced) demo -> script \`src/sel\`: [sel UC1](../../../src/sel/sel.spec.md#uc1). Tests: vitest tests \`src/sel/sel.test.ts#E1\`, \`src/sel/sel.test.ts#E2\`.
+
+## demo#R2
+
+- R2-E1 (induced) demo -> script \`src/sel\`: [sel UC2](../../../src/sel/sel.spec.md#uc2). Tests: vitest tests \`src/sel/sel.test.ts#E2\`.
+- R2-E2 (induced) demo -> script \`src/sel\`: integration test \`test/flow.test.ts\` \`flow works\`.
+`
+const realizations = new Map([['demo', parseRealization(text, 'demo')]])
+const refs = (q: string) =>
+	serves(realizations, [q])[0]?.serves.map((s) => `${s.ref}:${s.edges.map((e) => `${e.id}/${e.via}`).join('+')}`)
+
+describe('the design criteria a piece or a test serves', () => {
+	it('E1: a piece serves the criteria whose edges call it', () => {
+		expect(refs('demo')).toEqual(['demo#R1:R1-E1/callee'])
+		expect(refs('src/sel')).toEqual(['demo#R1:R1-E2/callee', 'demo#R2:R2-E1/callee+R2-E2/callee'])
+	})
+	it('E2: a piece named by its spec file serves the criteria whose edges cite it', () => {
+		expect(refs('src/sel/sel.spec.md')).toEqual(['demo#R1:R1-E2/cite', 'demo#R2:R2-E1/cite'])
+		expect(refs('skills/demo/demo.spec.md')).toEqual(['demo#R1:R1-E1/cite'])
+	})
+	it('E3: a test serves the criteria whose edges carry it, by ID, by file, or as skill:case', () => {
+		expect(refs('src/sel/sel.test.ts#E2')).toEqual(['demo#R1:R1-E2/test', 'demo#R2:R2-E1/test'])
+		expect(refs('src/sel/sel.test.ts')).toEqual(['demo#R1:R1-E2/test file', 'demo#R2:R2-E1/test file'])
+		expect(refs('demo:a')).toEqual(['demo#R1:R1-E1/test'])
+		expect(refs('a')).toEqual([])
+		expect(refs('test/flow.test.ts#flow works')).toEqual(['demo#R2:R2-E2/test'])
+	})
+	it('E4: a criterion several edges reach is listed once, with each edge', () => {
+		expect(refs('src/sel')?.filter((r) => r.startsWith('demo#R2'))).toHaveLength(1)
+		expect(describeServes(serves(realizations, ['src/sel']))).toContain('R2-E1 by callee, R2-E2 by callee')
+	})
+	describe('the command', () => {
+		const project = (body: string) => {
+			const root = mkdtempSync(join(tmpdir(), 'serves-'))
+			mkdirSync(join(root, '.agents/spec/demo'), { recursive: true })
+			writeFileSync(join(root, '.agents/spec/demo/realization.md'), body)
+			return root
+		}
+		const run = (root: string, ...args: string[]) =>
+			spawnSync(process.execPath, [script, '--root', root, '--serves', ...args], { encoding: 'utf8' })
+		it('E5: a malformed line fails with the file and line, and prints nothing', () => {
+			const r = run(project(`${text}\n- R2-E3 (induced) nope\n`), 'src/sel')
+			expect(r.status).toBe(1)
+			expect(r.stdout).toBe('')
+			expect(r.stderr).toContain('.agents/spec/demo/realization.md:')
+		})
+		it('E6: no name is a usage error', () => {
+			expect(run(project(text)).status).toBe(2)
+		})
+		it('E7: a name no edge stands on is listed with no criteria, and the command exits 0', () => {
+			const r = run(project(text), 'src/sel', 'src/none')
+			expect(r.status).toBe(0)
+			const out = JSON.parse(r.stdout)
+			expect(out.served.map((s: { serves: unknown[] }) => s.serves.length)).toEqual([2, 0])
+		})
+	})
+})

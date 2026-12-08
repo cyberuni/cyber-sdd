@@ -3,8 +3,11 @@
 // which design criteria a change touches (E77). Machine output is JSON on stdout; `--verbose` adds the readable form on stderr.
 // Usage: select.mjs [--design] <feature#R1,R2>... [--root <dir>] [--verbose]
 //   | select.mjs --touches [--piece <name>]... [--since <rev>] [<changed file>...] [--root <dir>] [--verbose]
+//   | select.mjs --check <feature> --design R1,R2 [--root <dir>]   (check.spec.md)
+//   | select.mjs --serves <piece or test>... [--root <dir>] [--verbose]   (serves.spec.md)
 import { execFileSync } from 'node:child_process'
 import { resolve } from 'node:path'
+import { checkRealization } from '../../realization/check.js'
 import { readRealizations } from '../../realization/read.js'
 import {
 	describeReverse,
@@ -15,13 +18,30 @@ import {
 	SelectError,
 	selectDesign,
 } from '../../realization/select.js'
-import { main, parse, UsageError } from '../cli.js'
+import { describeServes, serves } from '../../realization/serves.js'
+import { Failed, main, parse, UsageError } from '../cli.js'
 
 function run(argv: string[]): unknown {
-	const { flags, rest } = parse(argv, ['touches', 'verbose'])
+	const { flags, rest } = parse(argv, ['touches', 'serves', 'verbose'])
 	const root = resolve(flags.get('root')?.[0] ?? process.cwd())
 	const verbose = flags.has('verbose')
 	try {
+		if (flags.has('check')) {
+			const feature = flags.get('check')?.[0] as string
+			const criteria = (flags.get('design') ?? []).flatMap((d) => d.split(',').map((c) => c.replace(/\?$/, '')))
+			if (criteria.length === 0 || !criteria.every((c) => /^R\d+$/.test(c)))
+				throw new UsageError('--check <feature> takes --design R1,R2')
+			const result = checkRealization(root, feature, criteria)
+			if (verbose) for (const p of result.problems) process.stderr.write(`${p.message}\n`)
+			if (!result.ok) throw new Failed(result)
+			return result
+		}
+		if (flags.has('serves')) {
+			if (rest.length === 0) throw new UsageError('--serves needs a piece or a test')
+			const result = serves(readRealizations(root), rest)
+			if (verbose) process.stderr.write(`${describeServes(result)}\n`)
+			return { served: result }
+		}
 		if (flags.has('touches')) {
 			const changed = [...rest]
 			const since = flags.get('since')?.[0]

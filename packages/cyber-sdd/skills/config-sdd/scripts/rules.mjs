@@ -3,7 +3,7 @@ globalThis.__SKILL_SCRIPT__ = {"package":null,"bin":null,"version":"0.2.0","entr
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
-import { basename, dirname, join, resolve } from "node:path";
+import { basename, dirname, join, posix, resolve } from "node:path";
 import { createHash } from "node:crypto";
 //#region src/skill-scripts/cli.ts
 var UsageError = class extends Error {};
@@ -58,6 +58,105 @@ function main(run) {
 		process.stderr.write(`${e instanceof Error ? e.message : String(e)}\n`);
 		process.exitCode = e instanceof UsageError ? 2 : 1;
 	}
+}
+//#endregion
+//#region src/delete/leftovers.ts
+const KINDS = [
+	"spec",
+	"code",
+	"test",
+	"document",
+	"realization",
+	"verdict"
+];
+const MAX_BYTES = 1e6;
+/** E2: the kind of a file, by its name and place. */
+function kindOf(file) {
+	const base = posix.basename(file);
+	if (base === "realization.md") return "realization";
+	if (base === "verdicts.md" || base.endsWith(".verdicts.md")) return "verdict";
+	if (/(^|\/)(evals|tests?|__tests__)\//.test(file) || /\.(test|spec)\.[cm]?[jt]sx?$/.test(base) || base.endsWith(".feature")) return "test";
+	if (base.endsWith(".spec.md") || /^\.agents\/specs?\//.test(file)) return base.endsWith(".md") ? "spec" : "code";
+	return base.endsWith(".md") || base.endsWith(".mdx") ? "document" : "code";
+}
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+function projectFiles(root) {
+	const out = execFileSync("git", [
+		"-C",
+		root,
+		"ls-files",
+		"-z",
+		"--cached",
+		"--others",
+		"--exclude-standard"
+	], {
+		encoding: "utf8",
+		maxBuffer: 67108864
+	});
+	return [...new Set(out.split("\0").filter(Boolean))];
+}
+const skipped = (file) => file.startsWith(".changeset/") || /(^|\/)CHANGELOG\.md$/.test(file) || /(^|\/)node_modules\//.test(file);
+const stem = (p) => p.replace(/\.(?:[cm]?[jt]sx?|md|json|ya?ml)$/, "");
+/** E4: whether a line holds the path of a removed file, written whole or as a relative link or import from `file`. */
+function namesRemoved(line, file, gone) {
+	if (gone.some((p) => line.includes(p))) return true;
+	const wanted = new Set(gone.map(stem));
+	for (const m of line.matchAll(/\.{1,2}\/[\w./@-]+/g)) {
+		const target = posix.join(posix.dirname(file), m[0].replace(/[.,;:]+$/, ""));
+		if (wanted.has(stem(target))) return true;
+	}
+	return false;
+}
+/**
+* E1 to E8: the references left to the feature after its removal. A reference is a citation of the feature
+* (`name#R1`), the feature's spec folder, a removed file's path, or the bare name, the most specific one named for a
+* line. `removed` are the repository-relative paths the deletion removed.
+*/
+function findLeftovers(root, feature, removed = [], kinds = KINDS) {
+	const folder = `.agents/spec/${feature}/`;
+	const gone = removed.map((p) => posix.normalize(p.replace(/\\/g, "/")).replace(/^\.\//, ""));
+	const citation = new RegExp(`(?<![\\w-])${escapeRe(feature)}#R\\d+`);
+	const name = new RegExp(`(?<![\\w-])${escapeRe(feature)}(?![\\w-])`);
+	const stillExists = [];
+	const leftovers = [];
+	for (const file of projectFiles(root)) {
+		const kind = kindOf(file);
+		if (!kinds.includes(kind)) continue;
+		if (!existsSync(`${root}/${file}`)) continue;
+		if (file.startsWith(folder) || gone.includes(file)) {
+			stillExists.push({
+				kind,
+				file
+			});
+			continue;
+		}
+		if (skipped(file)) continue;
+		let text;
+		try {
+			if (statSync(`${root}/${file}`).size > MAX_BYTES) continue;
+			text = readFileSync(`${root}/${file}`, "utf8");
+		} catch {
+			continue;
+		}
+		if (text.includes("\0")) continue;
+		for (const [i, line] of text.split(/\r?\n/).entries()) {
+			const match = citation.test(line) ? "citation" : line.includes(folder) ? "folder" : namesRemoved(line, file, gone) ? "file" : name.test(line) ? "name" : void 0;
+			if (match) leftovers.push({
+				kind,
+				match,
+				file,
+				line: i + 1,
+				text: line.trim().slice(0, 160)
+			});
+		}
+	}
+	return {
+		feature,
+		stillExists,
+		leftovers,
+		count: leftovers.length + stillExists.length,
+		clean: leftovers.length + stillExists.length === 0
+	};
 }
 //#endregion
 //#region src/spec/markdown.ts
@@ -1088,70 +1187,6 @@ function validate$1(path, opts = {}) {
 	};
 }
 //#endregion
-//#region src/verdicts/config.ts
-const DEFAULTS = { flakyReruns: 5 };
-function isKey(key) {
-	return Object.hasOwn(DEFAULTS, key);
-}
-function configPath(where, loc) {
-	return join(where === "repo" ? loc.repoRoot : loc.home, ".agents", "cyber-sdd", "config.json");
-}
-function readFile(path) {
-	if (!existsSync(path)) return {};
-	try {
-		const parsed = JSON.parse(readFileSync(path, "utf8"));
-		return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
-	} catch {
-		return {};
-	}
-}
-function validate(key, raw) {
-	if (key === "flakyReruns") {
-		const n = typeof raw === "string" && raw.trim() !== "" ? Number(raw) : raw;
-		if (typeof n === "number" && Number.isInteger(n) && n >= 1) return {
-			ok: true,
-			value: n
-		};
-		return {
-			ok: false,
-			reason: "flakyReruns must be a whole number of at least 1"
-		};
-	}
-	return {
-		ok: false,
-		reason: `unknown setting: ${key}`
-	};
-}
-function getConfig(key, loc) {
-	for (const where of ["repo", "user"]) {
-		const file = readFile(configPath(where, loc));
-		if (Object.hasOwn(file, key) && validate(key, file[key]).ok) return {
-			value: file[key],
-			source: where
-		};
-	}
-	return {
-		value: DEFAULTS[key],
-		source: "default"
-	};
-}
-function setConfig(key, raw, where, loc) {
-	const v = validate(key, raw);
-	if (!v.ok) return v;
-	const path = configPath(where, loc);
-	const next = {
-		...readFile(path),
-		[key]: v.value
-	};
-	mkdirSync(dirname(path), { recursive: true });
-	writeFileSync(path, `${JSON.stringify(next, null, "	")}\n`);
-	return {
-		ok: true,
-		value: v.value,
-		path
-	};
-}
-//#endregion
 //#region src/verdicts/verdicts.ts
 const VERDICTS = [
 	"strained",
@@ -1652,6 +1687,70 @@ function compareFiles(input) {
 	return compareRecords(text(input.before), text(input.after));
 }
 //#endregion
+//#region src/verdicts/config.ts
+const DEFAULTS = { flakyReruns: 5 };
+function isKey(key) {
+	return Object.hasOwn(DEFAULTS, key);
+}
+function configPath(where, loc) {
+	return join(where === "repo" ? loc.repoRoot : loc.home, ".agents", "cyber-sdd", "config.json");
+}
+function readFile(path) {
+	if (!existsSync(path)) return {};
+	try {
+		const parsed = JSON.parse(readFileSync(path, "utf8"));
+		return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+	} catch {
+		return {};
+	}
+}
+function validate(key, raw) {
+	if (key === "flakyReruns") {
+		const n = typeof raw === "string" && raw.trim() !== "" ? Number(raw) : raw;
+		if (typeof n === "number" && Number.isInteger(n) && n >= 1) return {
+			ok: true,
+			value: n
+		};
+		return {
+			ok: false,
+			reason: "flakyReruns must be a whole number of at least 1"
+		};
+	}
+	return {
+		ok: false,
+		reason: `unknown setting: ${key}`
+	};
+}
+function getConfig(key, loc) {
+	for (const where of ["repo", "user"]) {
+		const file = readFile(configPath(where, loc));
+		if (Object.hasOwn(file, key) && validate(key, file[key]).ok) return {
+			value: file[key],
+			source: where
+		};
+	}
+	return {
+		value: DEFAULTS[key],
+		source: "default"
+	};
+}
+function setConfig(key, raw, where, loc) {
+	const v = validate(key, raw);
+	if (!v.ok) return v;
+	const path = configPath(where, loc);
+	const next = {
+		...readFile(path),
+		[key]: v.value
+	};
+	mkdirSync(dirname(path), { recursive: true });
+	writeFileSync(path, `${JSON.stringify(next, null, "	")}\n`);
+	return {
+		ok: true,
+		value: v.value,
+		path
+	};
+}
+//#endregion
 //#region src/verdicts/read.ts
 function recordAt(root, file) {
 	const path = join(root, file);
@@ -1839,6 +1938,17 @@ const commands = {
 			after,
 			rev
 		}));
+	},
+	leftovers: (args) => {
+		const { flags, rest } = parse(args);
+		const [feature] = rest;
+		if (feature === void 0 || rest.length !== 1) throw new UsageError("leftovers takes the deleted feature");
+		const kinds = flags.has("in") ? one(flags, "in").split(",") : [...KINDS];
+		const unknown = kinds.filter((k) => !KINDS.includes(k));
+		if (unknown.length > 0) throw new UsageError(`--in names kinds from ${KINDS.join(", ")}, not ${unknown.join(", ")}`);
+		const result = guard(() => findLeftovers(process.cwd(), feature, flags.get("file") ?? [], kinds));
+		if (!result.clean) throw new Failed(result);
+		return result;
 	},
 	record: (args) => {
 		const { flags, rest } = parse(args, ["remove"]);

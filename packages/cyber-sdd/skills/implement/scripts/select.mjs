@@ -2,7 +2,7 @@
 // Compiled by `universal-plugin plugin build` from src/skill-scripts/implement/select.ts. Edit the source, not this file.
 globalThis.__SKILL_SCRIPT__ = {"package":null,"bin":null,"version":"0.2.0","entry":"skills/implement/scripts/select.mjs","commands":{}};
 import { execFileSync } from "node:child_process";
-import { join, posix, resolve } from "node:path";
+import { dirname, join, posix, resolve } from "node:path";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 //#region src/realization/parse.ts
 var RealizationError = class extends Error {
@@ -100,6 +100,124 @@ function parseRealization(text, feature, file = "realization.md") {
 		});
 	}
 	return sections;
+}
+//#endregion
+//#region src/realization/check.ts
+const slug = (heading) => heading.toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, "").replace(/\s/g, "-");
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+function evalFiles(dir) {
+	if (!existsSync(dir)) return [];
+	return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+		const p = join(dir, e.name);
+		if (e.isDirectory()) return evalFiles(p);
+		return e.name === "evals.yaml" ? [p] : [];
+	});
+}
+/** E5: a test title is in the file as the first words of an `it(` or `test(` title, ended by `:` or the closing quote. */
+function hasTitle(text, title) {
+	return new RegExp(`\\b(?:it|test)\\(\\s*['"\`]${escapeRe(title)}(?:[:'"\`])`).test(text);
+}
+/** Checks the named criteria of a feature's realization under `root`. */
+function checkRealization(root, feature, criteria) {
+	const problems = [];
+	const done = () => ({
+		feature,
+		criteria: [...criteria],
+		ok: problems.length === 0,
+		problems
+	});
+	const rel = `.agents/spec/${feature}/realization.md`;
+	const file = join(root, rel);
+	if (!existsSync(file)) {
+		problems.push({
+			kind: "no-file",
+			message: `${rel} does not exist`
+		});
+		return done();
+	}
+	let sections;
+	try {
+		sections = parseRealization(readFileSync(file, "utf8"), feature, rel);
+	} catch (e) {
+		if (!(e instanceof RealizationError)) throw e;
+		problems.push({
+			kind: "malformed",
+			message: e.message
+		});
+		return done();
+	}
+	for (const criterion of criteria) {
+		const section = sections.find((s) => s.criterion === criterion);
+		if (!section) {
+			problems.push({
+				kind: "no-section",
+				criterion,
+				message: `${rel} has no section for ${feature}#${criterion}: the criterion is left unrealized`
+			});
+			continue;
+		}
+		if (section.edges.length === 0) {
+			problems.push({
+				kind: "no-edges",
+				criterion,
+				message: `${rel}:${section.line}: ${feature}#${criterion} has no edge: the criterion is left unrealized`
+			});
+			continue;
+		}
+		for (const edge of section.edges) {
+			const at = `${rel}:${edge.line}: ${edge.id}`;
+			if (edge.cite && !/^[a-z][a-z0-9+.-]*:/i.test(edge.cite.target)) {
+				const [path, anchor] = edge.cite.target.split("#");
+				const target = resolve(dirname(file), path);
+				if (!existsSync(target)) problems.push({
+					kind: "no-piece-spec",
+					criterion,
+					edge: edge.id,
+					message: `${at} cites ${edge.cite.target}, which does not exist`
+				});
+				else if (anchor !== void 0 && target.endsWith(".md")) {
+					if (![...readFileSync(target, "utf8").matchAll(/^#{1,6} (.+)$/gm)].map((m) => slug(m[1])).includes(anchor)) problems.push({
+						kind: "no-heading",
+						criterion,
+						edge: edge.id,
+						message: `${at} cites ${edge.cite.target}, which has no such heading`
+					});
+				}
+			}
+			if (!edge.tests) continue;
+			const { owner, kind, ids } = edge.tests;
+			if (kind === "tests") {
+				if (owner !== "vitest" && owner !== "integration") continue;
+				for (const id of ids) {
+					const [path, title] = id.split("#");
+					const test = join(root, path);
+					if (!existsSync(test)) problems.push({
+						kind: "no-test-file",
+						criterion,
+						edge: edge.id,
+						message: `${at} names ${id}, and ${path} does not exist`
+					});
+					else if (!hasTitle(readFileSync(test, "utf8"), title)) problems.push({
+						kind: "no-test",
+						criterion,
+						edge: edge.id,
+						message: `${at} names ${id}, and ${path} has no test titled ${title}`
+					});
+				}
+			} else {
+				const files = evalFiles(join(root, "skills", owner, "evals"));
+				if (files.length === 0) continue;
+				const text = files.map((f) => readFileSync(f, "utf8")).join("\n");
+				for (const id of ids) if (!new RegExp(`^\\s*-\\s*id:\\s*['"]?${escapeRe(id)}['"]?\\s*$`, "m").test(text)) problems.push({
+					kind: "no-case",
+					criterion,
+					edge: edge.id,
+					message: `${at} names ${owner} case ${id}, and skills/${owner}/evals has no case with that id`
+				});
+			}
+		}
+	}
+	return done();
 }
 //#endregion
 //#region src/realization/read.ts
@@ -200,7 +318,7 @@ function involvedTests(selections) {
 	return out;
 }
 const inside = (file, root) => file === root || file.startsWith(`${root}/`);
-const normalize = (p) => posix.normalize(p.replace(/\\/g, "/")).replace(/^\.\//, "").replace(/\/+$/, "");
+const normalize$1 = (p) => posix.normalize(p.replace(/\\/g, "/")).replace(/^\.\//, "").replace(/\/+$/, "");
 /**
 * The paths an edge stands on, relative to the root (E77): for a called script, the script's path; for a called
 * piece, the folder of the file its cite links to. The file of an integration test and each file a source names
@@ -208,16 +326,16 @@ const normalize = (p) => posix.normalize(p.replace(/\\/g, "/")).replace(/^\.\//,
 */
 function footprint(feature, edge) {
 	const paths = [];
-	if (edge.callee.kind === "script") paths.push(normalize(edge.callee.name));
+	if (edge.callee.kind === "script") paths.push(normalize$1(edge.callee.name));
 	else if (edge.cite && !/^[a-z]+:/.test(edge.cite.target)) {
 		const file = edge.cite.target.split("#")[0];
 		const dir = posix.dirname(posix.join(".agents/spec", feature, file));
 		if (!dir.startsWith("..") && dir !== ".") paths.push(dir);
 	}
-	if (edge.tests?.owner === "integration") paths.push(normalize(edge.tests.ids[0].split("#")[0]));
+	if (edge.tests?.owner === "integration") paths.push(normalize$1(edge.tests.ids[0].split("#")[0]));
 	for (const source of edge.sources) {
 		const m = /^from (\S+\/\S+\.\w+)(?:\s|$)/.exec(source);
-		if (m) paths.push(normalize(m[1]));
+		if (m) paths.push(normalize$1(m[1]));
 	}
 	return paths;
 }
@@ -227,8 +345,8 @@ function footprint(feature, edge) {
 * files no edge stands on.
 */
 function reverseIndex(realizations, changed, pieces) {
-	const files = changed.map(normalize);
-	const wanted = pieces.map(normalize);
+	const files = changed.map(normalize$1);
+	const wanted = pieces.map(normalize$1);
 	const matchedFiles = /* @__PURE__ */ new Set();
 	const touches = [];
 	for (const [feature, sections] of realizations) for (const section of sections) {
@@ -239,7 +357,7 @@ function reverseIndex(realizations, changed, pieces) {
 				matchedFiles.add(f);
 				via.push(f);
 			}
-			if (wanted.includes(normalize(edge.callee.name))) via.push(`piece ${edge.callee.name}`);
+			if (wanted.includes(normalize$1(edge.callee.name))) via.push(`piece ${edge.callee.name}`);
 			if (via.length > 0) edges.push({
 				id: edge.id,
 				via: [...new Set(via)]
@@ -273,6 +391,57 @@ function describeReverse(r) {
 	if (r.touches.length === 0) lines.push("no design criterion is touched");
 	for (const f of r.unmatched) lines.push(`unmatched: ${f}`);
 	return lines.join("\n");
+}
+//#endregion
+//#region src/realization/serves.ts
+const normalize = (p) => posix.normalize(p.replace(/\\/g, "/")).replace(/^\.\//, "").replace(/\/+$/, "");
+/** The repository-relative file an edge's cite links to, or undefined for an integration edge or an outside link. */
+function citedFile(feature, edge) {
+	if (!edge.cite || /^[a-z][a-z0-9+.-]*:/i.test(edge.cite.target)) return void 0;
+	const file = posix.join(".agents/spec", feature, edge.cite.target.split("#")[0]);
+	return file.startsWith("..") ? void 0 : file;
+}
+function viaOf(feature, edge, query) {
+	if (normalize(edge.callee.name) === query) return "callee";
+	if (citedFile(feature, edge) === query) return "cite";
+	for (const id of edge.tests?.ids ?? []) {
+		if (edge.tests?.kind === "tests" && id === query) return "test";
+		if (edge.tests?.kind === "tests" && id.includes("#") && id.split("#")[0] === query) return "test file";
+		if (edge.tests?.kind === "cases" && `${edge.tests.owner}:${id}` === query) return "test";
+	}
+}
+/**
+* E1 to E4: for each piece or test named, the design criteria it serves. A piece is named as an edge's callee, or by the
+* spec file the edge cites; a test by its ID as the realization writes it, by its file for a vitest or integration
+* test, or as `<skill>:<case>` for an eval case.
+*/
+function serves(realizations, queries) {
+	return queries.map((raw) => {
+		const query = normalize(raw);
+		const found = [];
+		for (const [feature, sections] of realizations) for (const section of sections) {
+			const edges = [];
+			for (const edge of section.edges) {
+				const via = viaOf(feature, edge, query);
+				if (via) edges.push({
+					id: edge.id,
+					via
+				});
+			}
+			if (edges.length > 0) found.push({
+				ref: section.key,
+				edges
+			});
+		}
+		return {
+			query: raw,
+			serves: found
+		};
+	});
+}
+/** The readable form, for `--verbose`. */
+function describeServes(result) {
+	return result.map((r) => `${r.query}: ${r.serves.length === 0 ? "serves no design criterion" : r.serves.map((s) => `${s.ref} (${s.edges.map((e) => `${e.id} by ${e.via}`).join(", ")})`).join("; ")}`).join("\n");
 }
 //#endregion
 //#region src/skill-scripts/cli.ts
@@ -327,10 +496,29 @@ function main(run) {
 //#endregion
 //#region src/skill-scripts/implement/select.ts
 function run(argv) {
-	const { flags, rest } = parse(argv, ["touches", "verbose"]);
+	const { flags, rest } = parse(argv, [
+		"touches",
+		"serves",
+		"verbose"
+	]);
 	const root = resolve(flags.get("root")?.[0] ?? process.cwd());
 	const verbose = flags.has("verbose");
 	try {
+		if (flags.has("check")) {
+			const feature = flags.get("check")?.[0];
+			const criteria = (flags.get("design") ?? []).flatMap((d) => d.split(",").map((c) => c.replace(/\?$/, "")));
+			if (criteria.length === 0 || !criteria.every((c) => /^R\d+$/.test(c))) throw new UsageError("--check <feature> takes --design R1,R2");
+			const result = checkRealization(root, feature, criteria);
+			if (verbose) for (const p of result.problems) process.stderr.write(`${p.message}\n`);
+			if (!result.ok) throw new Failed(result);
+			return result;
+		}
+		if (flags.has("serves")) {
+			if (rest.length === 0) throw new UsageError("--serves needs a piece or a test");
+			const result = serves(readRealizations(root), rest);
+			if (verbose) process.stderr.write(`${describeServes(result)}\n`);
+			return { served: result };
+		}
 		if (flags.has("touches")) {
 			const changed = [...rest];
 			const since = flags.get("since")?.[0];

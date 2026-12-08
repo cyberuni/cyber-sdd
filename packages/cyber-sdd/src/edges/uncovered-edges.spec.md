@@ -16,7 +16,8 @@ cover them (parent R168). Whether each edge has a test that names it needs no ju
 code in `src/edges/` (`parse-graph.ts`, `coverage.ts`) and its entry in `src/skill-scripts/implement/uncovered-edges.ts`,
 and its criteria in its vitest tests (parent R194). It reads files and edits nothing. The same two modules serve the
 piece-spec test (`piece-spec.test.ts`), which holds every piece spec under `src/` to the same rule with its vitest titles
-as the coverage source. Whether a test that names an edge decides it is not read here: that stays with the Oracle.
+as the coverage source. A vitest test can also cover an edge of a skill's functional spec when the test decides exactly
+what the edge says; its title then names the spec as well as the edge (parent R214). Whether a test that names an edge decides it is not read here: that stays with the Oracle.
 
 - A1 The repository's `verify`, which fails a change that leaves an edge of a functional spec uncovered or names one the
   graph does not declare.
@@ -24,13 +25,13 @@ as the coverage source. Whether a test that names an edge decides it is not read
 
 ## Use cases
 
-### UC1 — List the edges of each functional spec that no eval case covers (A1, A2)
+### UC1 — List the edges of each functional spec that no eval case or vitest test covers (A1, A2)
 
 - **Trigger:** `pnpm check:edges`, as part of `verify`, or a Builder checking its work.
 - **Entry node:** `U` in the edges flowchart.
 - **Entry points:** `uncovered-edges.mjs [--json] [<skill folder>...]` (primary), run at the package root.
 - **Inputs:** skill folders (by default every `skills/*/` folder holding a `*.spec.md`), each functional spec in them,
-  and the `evals.yaml` files under their `evals/` folder.
+  the `evals.yaml` files under their `evals/` folder, and the `*.test.ts` files under `src/`.
 - **Success:** for each spec, its declared edges, the uncovered ones, and the unknown ones, as lines or as JSON; exit 0
   when no spec has an uncovered or unknown edge, 1 otherwise.
 - **Extensions:**
@@ -59,7 +60,10 @@ flowchart TD
   P -->|E5: a heading line inside a code fence| sec[Does not end the section]
   C([A coverage source])
   C -->|E6: an edges field of an eval case| cv[Covered]
-  C -->|E7: a vitest title that starts E and a number, a colon| cv
+  C -->|E7: a vitest title that starts E and a number, a colon| pc[Covered, for a piece spec only]
+  C -->|E15: a vitest title that starts the spec's name, E and a number, a colon| cv
+  C -->|E16: a title that starts a name no checked spec has| ig[Ignored]
+  C -->|E17: a test file under src/| cv
   U([The declared and the covered edges])
   U -->|E8: declared and not covered| un[Uncovered]
   U -->|E9: covered and not declared| uk[Unknown]
@@ -82,10 +86,13 @@ flowchart TD
   the next `## ` heading is not read.
 - E5 (assumed): a line that starts with `## ` inside a code fence does not end the section, so a Mermaid block or an
   example cannot cut the graph short.
-- E6 (induced, from `src/edges/coverage.ts`, parent R167): an eval case covers the edges its `edges` field names, in any
+- E6 (induced, from `src/edges/coverage.ts`, parent R167; revised, directed, the Council 2026-12-08, Q169 O191: an eval
+  case is not the only coverage of a functional spec's edge, see E15): an eval case covers the edges its `edges` field names, in any
   list of cases of the evals file (`trigger`, `outcome`, or another).
-- E7 (induced, from `coverage.ts` and `piece-spec.test.ts`, parent R194): a vitest test whose title starts with an edge
-  ID and a colon (`E4: ...`) covers that edge, so a piece spec's tests are its coverage source.
+- E7 (induced, from `coverage.ts` and `piece-spec.test.ts`, parent R194; revised, directed, the Council 2026-12-08,
+  Q169 O191): a vitest test whose title starts with an edge ID and a colon (`E4: ...`) covers that edge of a piece spec,
+  so a piece spec's tests are its coverage source, and it covers no edge of a functional spec: the piece-spec test does
+  not count a title that starts with a spec's name.
 - E8 (induced, from the `check:edges` changeset): a declared edge no case or test names is uncovered.
 - E9 (induced, from the `check:edges` changeset): an edge a case or test names that the graph does not declare is
   unknown, so a renumbered or deleted edge cannot leave a case pointing at nothing.
@@ -100,3 +107,11 @@ flowchart TD
   and how many it checked, and exits 0, so a repository that has not yet written a decision graph does not fail.
 - E14 (assumed): `--json` prints the reports (the spec, its declared, uncovered, and unknown edges) as one JSON array
   in place of the lines, with the same exit code.
+- E15 (directed, the Council 2026-12-08, Q169 O191, amends O79; parent R214): a vitest test covers an edge of a
+  functional spec when the test decides exactly what the edge says. Its title starts with the spec's name (the spec
+  file's base name, so `spec.spec.md` is `spec`), a space, an edge ID, and a colon (`spec E57: ...`), and it covers
+  that edge of that spec. An edge such a title names that the spec does not declare is unknown, by E9.
+- E16 (assumed): a title that starts with a name no checked spec has is ignored, since it is taken to be some other
+  statement, not a coverage claim.
+- E17 (directed, the Council 2026-12-08, Q169 O191): the script reads every `*.test.ts` file under `src/` of the
+  current directory, at any depth, as a source of those titles, alongside the eval cases.

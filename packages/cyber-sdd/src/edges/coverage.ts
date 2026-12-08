@@ -27,6 +27,16 @@ export const evalsCoverage: CoverageSource = (yamlText) => {
 export const testTitleCoverage: CoverageSource = (source) =>
 	[...source.matchAll(/\b(?:it|test)\s*\(\s*(['"`])\s*(E\d+):/g)].map((m) => m[2])
 
+/**
+ * Edge IDs from test titles that start with a functional spec's name, a space, an edge ID, and a colon
+ * (`spec E57: ...`), for the spec of that name. A plain `E57:` title and a title of another name do not count.
+ */
+export function namedTestCoverage(source: string, specName: string): string[] {
+	const name = specName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+	const re = new RegExp(`\\b(?:it|test)\\s*\\(\\s*(['"\`])\\s*${name} (E\\d+):`, 'g')
+	return [...source.matchAll(re)].map((m) => m[2])
+}
+
 export interface EdgeReport {
 	declared: string[]
 	uncovered: string[]

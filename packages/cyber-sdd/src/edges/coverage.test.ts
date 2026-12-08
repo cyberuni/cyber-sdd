@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { compare, evalsCoverage, isClean, testTitleCoverage } from './coverage.js'
+import { compare, evalsCoverage, isClean, namedTestCoverage, testTitleCoverage } from './coverage.js'
 
 const evals = `
 trigger:
@@ -42,4 +42,21 @@ it('E9: lists an edge a case names that the graph does not declare as unknown', 
 it('E10: is clean when every edge is covered and none is unknown, or there are none', () => {
 	expect(isClean(compare(['E1'], ['E1']))).toBe(true)
 	expect(isClean(compare([], []))).toBe(true)
+})
+
+it('E7: does not count a title that starts with a spec name as a piece-spec edge', () => {
+	expect(testTitleCoverage('it(\'fixture E4: a\', () => {})\ntest("fixtureb E5: b", () => {})')).toEqual([])
+	expect(namedTestCoverage("it('E4: a', () => {})", 'fixture')).toEqual([])
+})
+
+it('E15: reads titles that start with the given spec name, an edge ID, and a colon', () => {
+	const source = 'it(\'fixture E4: a\', () => {})\ntest("fixture E5: b", () => {})\nit("fixtureb E6: c", () => {})'
+	expect(namedTestCoverage(source, 'fixture')).toEqual(['E4', 'E5'])
+	expect(namedTestCoverage(source, 'fixtureb')).toEqual(['E6'])
+	expect(namedTestCoverage('it("my.fx E1: a")\nit("myXfx E2: b")', 'my.fx')).toEqual(['E1'])
+	expect(compare(['E4'], namedTestCoverage('it("fixture E9: a")', 'fixture')).unknown).toEqual(['E9'])
+})
+
+it('E16: ignores a title that starts with a name no checked spec has', () => {
+	expect(namedTestCoverage('it("other E4: a")', 'fixture')).toEqual([])
 })

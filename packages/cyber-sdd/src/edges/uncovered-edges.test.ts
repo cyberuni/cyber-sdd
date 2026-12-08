@@ -68,3 +68,35 @@ it('E14: --json prints the reports as a JSON array with the same exit code', () 
 	expect(report).toMatchObject({ declared: ['E1', 'E2'], uncovered: ['E2'], unknown: [] })
 	expect(report.spec).toMatch(/a\.spec\.md$/)
 })
+
+it('E15: counts a test titled with the spec name and an edge as covering it, and a named undeclared edge as unknown', () => {
+	const files = {
+		'skills/a/a.spec.md': spec(['E1', 'E2']),
+		'src/x.test.ts': 'it("a E1: x", () => {})\nit("a E2: y", () => {})\n',
+	}
+	const ok = run(project(files))
+	expect(ok.code).toBe(0)
+	expect(ok.out).toContain('ok')
+	const bad = run(project({ ...files, 'src/y.test.ts': 'test("a E7: z", () => {})\n' }))
+	expect(bad.code).toBe(1)
+	expect(bad.out).toContain('unknown: E7')
+	const plain = run(project({ ...files, 'src/x.test.ts': 'it("E1: x", () => {})\nit("a E2: y", () => {})\n' }))
+	expect(plain.out).toContain('uncovered: E1')
+})
+
+it('E16: ignores a title that starts with a name no checked spec has', () => {
+	const r = run(
+		project({
+			'skills/a/a.spec.md': spec(['E1']),
+			'src/x.test.ts': 'it("a E1: x", () => {})\nit("b E9: y", () => {})\n',
+		}),
+	)
+	expect(r.code).toBe(0)
+	expect(r.out).not.toContain('E9')
+})
+
+it('E17: reads *.test.ts files under src/ at any depth, and no other file', () => {
+	const files = { 'skills/a/a.spec.md': spec(['E1']) }
+	expect(run(project({ ...files, 'src/d/e/x.test.ts': 'it("a E1: x", () => {})' })).code).toBe(0)
+	expect(run(project({ ...files, 'src/d/x.ts': 'it("a E1: x", () => {})' })).code).toBe(1)
+})

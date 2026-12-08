@@ -363,6 +363,10 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   test the call shapes and the handling of the replies, the contract, and not the controllers again, which cuts
   tokens. `sdd2.controllers` is a reference setting, layered plugin, user, repo, and managed like `sdd2.skill-method`,
   not a `config.json` value.
+- R214 (directed, the Council 2026-12-08, Q169 O191, amends O79; serves R167, R169): A vitest test covers a functional
+  spec's edge when the test decides exactly what the edge says, as when a script subcommand fully decides it. Its title
+  names the spec and the edge, as `spec E57: ...`. An eval case stays the coverage for an edge that needs a model's
+  behavior.
 - R116 (directed, P27; serves R105): The Oracle never writes a verdict. Its findings go back through the workflow as
   reconcile work, or to the Council when a settled statement is involved (R53).
 - R117 (directed, P29; serves R105): The Oracle's instructions are the reference `sdd2.feature-oracle`, which the

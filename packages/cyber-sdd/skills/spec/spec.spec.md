@@ -567,8 +567,8 @@ The parts of the authoring modes and of the controller that need no judgment are
 - `facts`, the IDs, states, sections, and links of a spec (`src/spec/facts.spec.md`).
 - `repair`, which statement of a conflict changes (`src/spec/repair.spec.md`).
 - `deprecate`, the front matter edit of E34 to E37 (`src/spec/deprecate.spec.md`).
-
-Whether a spec change is conservative stays with `spec` for now; its rule is K11 (E59 to E61).
+- `conservative`, E59 and E60 over the spec before and after the change; whether a reworded settled criterion is still
+  the same statement stays with `spec` (E61) (`src/spec/conservative.spec.md`).
 
 ## Retired statements
 

@@ -88,7 +88,7 @@ describe('each skill script serves only the subcommands its skill calls (R202)',
 		expect(runIn('spec', cwd, 'hash', '--input', 'a.md').code).toBe(0)
 		expect(runIn('spec', cwd, 'gate', 'holds').code).toBe(2)
 		expect(runIn('config-sdd', cwd, 'gate', 'holds').code).toBe(2)
-		for (const sub of ['validate', 'lint', 'statement', 'next-id', 'repair', 'deprecate', 'facts']) {
+		for (const sub of ['validate', 'lint', 'statement', 'next-id', 'repair', 'conservative', 'deprecate', 'facts']) {
 			expect(runIn('implement', cwd, sub).err).toContain(`unknown subcommand: ${sub}`)
 			expect(runIn('feature', cwd, sub).code).toBe(2)
 		}
@@ -191,6 +191,15 @@ describe('rules.mjs spec rules (src/spec/*.spec.md)', () => {
 		expect(JSON.parse(r.out)).toMatchObject({ action: 'marked', replacedBy: 'g' })
 		expect(JSON.parse(runIn('spec', cwd, 'deprecate', 'f', '--replaced-by', 'g').out).action).toBe('unchanged')
 		expect(runIn('spec', cwd, 'deprecate', 'nowhere').code).toBe(2)
+	})
+	it('conservative takes two specs or a spec and --before, and exits 2 on anything else', () => {
+		const cwd = project({ 'a.md': '- R1 (approved) one\n', 'b.md': '- R1 (approved) one\n- R2 (assumed) two\n' })
+		expect(JSON.parse(runIn('spec', cwd, 'conservative', 'a.md', 'b.md').out)).toMatchObject({
+			decision: 'conservative',
+		})
+		expect(runIn('spec', cwd, 'conservative', 'a.md').code).toBe(2)
+		expect(runIn('spec', cwd, 'conservative', 'a.md', '--before', 'HEAD').code).toBe(2)
+		expect(runIn('spec', cwd, 'conservative', 'a.md', 'missing.md').code).toBe(2)
 	})
 	it('repair rejects an unknown state and evidence', () => {
 		const cwd = project({})

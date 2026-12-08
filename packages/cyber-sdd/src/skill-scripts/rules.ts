@@ -3,6 +3,7 @@
 // serves only the subcommands its skill text calls (R202); any other is the usual usage error.
 // Full usage: rules.mjs validate <spec path> [--kind child|standalone] [--ready] [--review-since <rev>] [--split <commit>] [--tests <path>]... (src/spec/validate.spec.md)
 //   | lint <file> | statement "<line>" (statement.spec.md) | next-id <file> <prefix> [--also <file>]... (ids.spec.md) | repair --a <state> [--a-date <d>] --b <state> [--b-date <d>] [--evidence a|b|both|none] (repair.spec.md)
+//   | conservative <before spec> <after spec> | conservative <spec> --before <rev> (conservative.spec.md)
 //   | deprecate <spec path> [--replaced-by <feature>] (deprecate.spec.md) | facts <spec path> (facts.spec.md)
 //   | record functional|design|thin --file <path> --criterion <id> ... (record.spec.md) | roll-up [--thin] <verdict>... | gate <verdict>... | hash --input <path>... | stale --recorded <the row's Inputs cell>
 //   | already-failing --base <verdict|none> --touched <yes|no> | flaky --result pass|fail ...
@@ -10,6 +11,7 @@
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { homedir } from 'node:os'
+import { conservativeOf } from '../spec/conservative.js'
 import { deprecate } from '../spec/deprecate.js'
 import { facts } from '../spec/facts.js'
 import { nextId } from '../spec/ids.js'
@@ -171,6 +173,16 @@ export const commands = {
 		const side = (n: 'a' | 'b') =>
 			guard(() => parseSide(one(flags, n), flags.has(`${n}-date`) ? one(flags, `${n}-date`) : undefined))
 		return repair(side('a'), side('b'), evidence as Evidence)
+	},
+	conservative: (args: Args): unknown => {
+		const { flags, rest } = parse(args)
+		const rev = flags.has('before') ? one(flags, 'before') : undefined
+		if (rev !== undefined && rest.length !== 1)
+			throw new UsageError('conservative --before <rev> takes the one spec path')
+		if (rev === undefined && rest.length !== 2)
+			throw new UsageError('conservative takes the spec before and after, or a spec and --before <rev>')
+		const after = rest[rev === undefined ? 1 : 0] as string
+		return guard(() => conservativeOf({ before: rest[0], after, rev }))
 	},
 	deprecate: (args: Args): unknown => {
 		const { flags, rest } = parse(args)

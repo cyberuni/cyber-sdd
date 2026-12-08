@@ -186,7 +186,9 @@ Receives a change that landed in the spec set, or statements induced from code.
 
 Order the return: for the Council (conflicts, purposes or goals induced from code, questions with options and a
 recommendation); what was written; whether the change is conservative (parent K11, `spec.spec.md` E59 to E61: it is
-conservative when every settled criterion keeps its ID and is the same statement, and a criterion added or reworded while it is unsettled does not count against it; when you cannot tell whether an edited settled criterion is the same statement, return that question for the Council instead of judging it); the unsettled statements the result rests on,
+conservative when every settled criterion keeps its ID and is the same statement, and a criterion added or reworded while it is unsettled does not count against it; run
+`node <this skill's folder>/scripts/rules.mjs conservative <spec> --before <rev>` (`src/spec/conservative.spec.md`), which names each settled criterion that is gone or no longer settled, and when it answers `undecided` for
+a settled criterion with other words, decide whether it is the same statement, and when you cannot tell, return that question for the Council instead of judging it); the unsettled statements the result rests on,
 tentative first.
 
 ## Verdict record

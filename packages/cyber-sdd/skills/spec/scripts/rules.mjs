@@ -60,49 +60,6 @@ function main(run) {
 	}
 }
 //#endregion
-//#region src/spec/deprecate.ts
-const value = (line) => {
-	if (line === void 0) return null;
-	const v = line.replace(/^[^:]+:\s*/, "").replace(/\s+#.*$/, "").replace(/^["']|["']$/g, "").trim();
-	return v === "" ? null : v;
-};
-function deprecate(file, replacement) {
-	if (!existsSync(file)) throw new Error(`no such file: ${file}`);
-	if (replacement !== void 0 && !/^[^\s:#]+$/.test(replacement)) throw new Error(`not a feature name: ${replacement}`);
-	const text = readFileSync(file, "utf8");
-	const eol = text.includes("\r\n") ? "\r\n" : "\n";
-	const lines = text.split(/\r?\n/);
-	const close = lines[0] === "---" ? lines.indexOf("---", 1) : -1;
-	const front = close > 0 ? lines.slice(1, close) : [];
-	const find = (key) => front.findIndex((l) => new RegExp(`^${key}:`).test(l));
-	const d = find("deprecated");
-	const r = find("replaced-by");
-	const marked = value(front[d]) === "true";
-	const current = value(front[r]);
-	const done = (action, replacedBy) => ({
-		action,
-		file,
-		replacedBy,
-		previous: action === "replacement-changed" ? current : null
-	});
-	if (marked && (replacement === void 0 || replacement === current)) return done("unchanged", current);
-	const set = (key, v) => {
-		const i = find(key);
-		if (i >= 0) front[i] = `${key}: ${v}`;
-		else front.push(`${key}: ${v}`);
-	};
-	set("deprecated", "true");
-	if (replacement !== void 0) set("replaced-by", replacement);
-	const body = close > 0 ? lines.slice(close + 1) : lines;
-	writeFileSync(file, [
-		"---",
-		...front,
-		"---",
-		...body
-	].join(eol));
-	return done(marked ? "replacement-changed" : "marked", replacement ?? current);
-}
-//#endregion
 //#region src/spec/markdown.ts
 const ID = "[A-Z]{1,3}\\d+(?:\\.\\d+)*(?:-[A-Z]{1,3}\\d+(?:\\.\\d+)*)?";
 function read(text) {
@@ -385,6 +342,161 @@ function lint(text) {
 		});
 	});
 	return result;
+}
+//#endregion
+//#region src/spec/conservative.ts
+const squash = (s) => s.replace(/\s+/g, " ").trim();
+/** The statements of a spec text by ID, and the IDs it labels more than once. */
+function entries(text) {
+	const doc = read(text);
+	const byId = /* @__PURE__ */ new Map();
+	const twice = [];
+	doc.lines.forEach((line, i) => {
+		if (doc.skip[i] || !isStatementLine(line)) return;
+		const indent = /^\s*/.exec(line)[0].length;
+		const parsed = parseStatement(line);
+		let body = parsed.ok ? parsed.text : line.replace(/^\s*[-*+]\s+\S+\s*/, "");
+		for (let j = i + 1; j < doc.lines.length; j++) {
+			const next = doc.lines[j];
+			if (doc.skip[j] || next.trim() === "" || isStatementLine(next)) break;
+			if (/^\s*/.exec(next)[0].length <= indent) break;
+			body += ` ${next}`;
+		}
+		const id = parsed.id;
+		const state = parsed.ok ? parsed.state : /^\s*[-*+]\s+\S+\s+\(([a-z]+)/.exec(line)?.[1];
+		if (byId.has(id)) twice.push(id);
+		byId.set(id, {
+			id,
+			state,
+			text: squash(body),
+			line: i + 1
+		});
+	});
+	return {
+		byId,
+		twice: [...new Set(twice)]
+	};
+}
+/** Reads K11 for a spec change: every settled statement before keeps its ID, stays settled, and keeps its text. */
+function conservative(before, after) {
+	const b = entries(before);
+	const a = entries(after);
+	const notC = [];
+	const asked = [];
+	for (const id of [...b.twice, ...a.twice]) asked.push({
+		edge: "E8",
+		id,
+		reason: `${id} labels more than one statement, so which one is meant is not known`
+	});
+	let settled = 0;
+	for (const old of b.byId.values()) {
+		if (old.state === void 0 || !isSettled(old.state)) continue;
+		settled++;
+		const now = a.byId.get(old.id);
+		if (!now || now.state === "retired") notC.push({
+			edge: "E2",
+			id: old.id,
+			reason: `${old.state} ${old.id} is ${now ? "retired" : "gone"}`
+		});
+		else if (now.state === void 0 || !isSettled(now.state)) notC.push({
+			edge: "E3",
+			id: old.id,
+			reason: `${old.state} ${old.id} is ${now.state ?? "no state"} now`
+		});
+		else if (now.text !== old.text) asked.push({
+			edge: "E5",
+			id: old.id,
+			reason: `${old.id} keeps its ID with other words; is it the same statement?`
+		});
+	}
+	if (notC.length > 0) return {
+		decision: "not-conservative",
+		settled,
+		reasons: notC
+	};
+	if (asked.length > 0) return {
+		decision: "undecided",
+		settled,
+		reasons: asked,
+		question: "Is each statement named here still the same statement (parent R61)?"
+	};
+	return {
+		decision: "conservative",
+		settled,
+		reasons: []
+	};
+}
+/** The text of a spec file at a revision, read where the file lives. */
+function atRevision(file, rev) {
+	try {
+		return execFileSync("git", ["show", `${rev}:./${basename(file)}`], {
+			cwd: dirname(file),
+			encoding: "utf8",
+			stdio: [
+				"ignore",
+				"pipe",
+				"pipe"
+			],
+			maxBuffer: 1 << 26
+		});
+	} catch {
+		throw new Error(`${basename(file)} has no version at ${rev}`);
+	}
+}
+const spec = (path) => {
+	const file = specFile(path);
+	if (!file || !existsSync(file)) throw new Error(`no spec at ${path}`);
+	return file;
+};
+/** Two spec files, or one spec file against its version at a revision (before is the revision). */
+function conservativeOf(input) {
+	const after = spec(input.after);
+	if (input.rev !== void 0) return conservative(atRevision(after, input.rev), readFileSync(after, "utf8"));
+	if (input.before === void 0) throw new Error("give the spec before the change, or --before <rev>");
+	return conservative(readFileSync(spec(input.before), "utf8"), readFileSync(after, "utf8"));
+}
+//#endregion
+//#region src/spec/deprecate.ts
+const value = (line) => {
+	if (line === void 0) return null;
+	const v = line.replace(/^[^:]+:\s*/, "").replace(/\s+#.*$/, "").replace(/^["']|["']$/g, "").trim();
+	return v === "" ? null : v;
+};
+function deprecate(file, replacement) {
+	if (!existsSync(file)) throw new Error(`no such file: ${file}`);
+	if (replacement !== void 0 && !/^[^\s:#]+$/.test(replacement)) throw new Error(`not a feature name: ${replacement}`);
+	const text = readFileSync(file, "utf8");
+	const eol = text.includes("\r\n") ? "\r\n" : "\n";
+	const lines = text.split(/\r?\n/);
+	const close = lines[0] === "---" ? lines.indexOf("---", 1) : -1;
+	const front = close > 0 ? lines.slice(1, close) : [];
+	const find = (key) => front.findIndex((l) => new RegExp(`^${key}:`).test(l));
+	const d = find("deprecated");
+	const r = find("replaced-by");
+	const marked = value(front[d]) === "true";
+	const current = value(front[r]);
+	const done = (action, replacedBy) => ({
+		action,
+		file,
+		replacedBy,
+		previous: action === "replacement-changed" ? current : null
+	});
+	if (marked && (replacement === void 0 || replacement === current)) return done("unchanged", current);
+	const set = (key, v) => {
+		const i = find(key);
+		if (i >= 0) front[i] = `${key}: ${v}`;
+		else front.push(`${key}: ${v}`);
+	};
+	set("deprecated", "true");
+	if (replacement !== void 0) set("replaced-by", replacement);
+	const body = close > 0 ? lines.slice(close + 1) : lines;
+	writeFileSync(file, [
+		"---",
+		...front,
+		"---",
+		...body
+	].join(eol));
+	return done(marked ? "replacement-changed" : "marked", replacement ?? current);
 }
 //#endregion
 //#region src/spec/facts.ts
@@ -1560,6 +1672,18 @@ const commands = {
 		const side = (n) => guard(() => parseSide(one(flags, n), flags.has(`${n}-date`) ? one(flags, `${n}-date`) : void 0));
 		return repair(side("a"), side("b"), evidence);
 	},
+	conservative: (args) => {
+		const { flags, rest } = parse(args);
+		const rev = flags.has("before") ? one(flags, "before") : void 0;
+		if (rev !== void 0 && rest.length !== 1) throw new UsageError("conservative --before <rev> takes the one spec path");
+		if (rev === void 0 && rest.length !== 2) throw new UsageError("conservative takes the spec before and after, or a spec and --before <rev>");
+		const after = rest[rev === void 0 ? 1 : 0];
+		return guard(() => conservativeOf({
+			before: rest[0],
+			after,
+			rev
+		}));
+	},
 	deprecate: (args) => {
 		const { flags, rest } = parse(args);
 		const path = rest[0];
@@ -1615,6 +1739,7 @@ main(() => serve([
 	"statement",
 	"next-id",
 	"repair",
+	"conservative",
 	"deprecate",
 	"facts"
 ], process.argv.slice(2)));

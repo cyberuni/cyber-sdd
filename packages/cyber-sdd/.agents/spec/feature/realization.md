@@ -83,6 +83,7 @@ split (parent R209). An edge's tests are the eval cases of the called piece, car
 
 - R20-E1 (induced, from mapping.md R20) Council -> feature: [feature UC2](../../../skills/feature/feature.spec.md#uc2--update-a-feature-a1). Tests: feature cases `update-reword`.
 - R20-E2 (induced, from mapping.md R20) feature -> spec: [spec UC9](../../../skills/spec/spec.spec.md#uc9--reconcile-a-change-in-the-spec-set-a1-a2). Tests: spec cases `reconcile-conservative`, `reconcile-unsure`.
+- R20-E3 (induced, from src/spec/conservative.ts conservative) spec -> script `src/spec`: [conservative UC1](../../../src/spec/conservative.spec.md#uc1--decide-whether-a-spec-change-is-conservative-a1). Tests: vitest tests `src/spec/conservative.test.ts#E1`, `src/spec/conservative.test.ts#E2`, `src/spec/conservative.test.ts#E3`, `src/spec/conservative.test.ts#E4`, `src/spec/conservative.test.ts#E5`, `src/spec/conservative.test.ts#E6`, `src/spec/conservative.test.ts#E7`, `src/spec/conservative.test.ts#E8`.
 
 ## feature#R21
 
@@ -259,4 +260,4 @@ split (parent R209). An edge's tests are the eval cases of the called piece, car
 
 ## Untraced
 
-None: every design criterion of the feature spec has a collaboration graph above (47 criteria, 105 edges).
+None: every design criterion of the feature spec has a collaboration graph above (47 criteria, 106 edges).

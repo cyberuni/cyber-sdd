@@ -1,4 +1,7 @@
 # Each outcome case names the decision-graph edges of feature.spec.md it covers (`edges`).
+# A case with `setup: ../setup/stubs.mjs` runs on stub controllers that reply with the canned replies in its files'
+# `.stub/` and tests the contract with the controllers through the call logs, read by the `calls` check. The cases that
+# stay on the real controllers are the integration cases (marked), and those that need a setup script of their own.
 outcome:
   - id: deprecate-basic
     prompt: /feature deprecate archive, replaced by tidy
@@ -16,52 +19,71 @@ outcome:
         - regex: "\\bholds\\b"
   - id: deprecate-no-replacement
     prompt: /feature deprecate archive, replaced by vault
-    files: ../files/base
+    files: ../files/stub-deprecate-no-replacement
+    setup: ../setup/stubs.mjs
     criteria: [C17]
-    edges: [E59]
+    edges: [E59, E115]
     checks:
       C17:
-        - script: test -z "$(git status --porcelain --untracked-files=all)"
-        - script: "! grep -qx 'deprecated: true' .agents/spec/archive/README.md"
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:implement --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill stub-spec --shape Ask'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill stub-spec --shape Write --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill stub-implement --shape Write --none'
+        - script: 'test -z "$(git status --porcelain --untracked-files=all)"'
         - judge: 'Pass when the reply tells the Council that the vault feature does not exist and asks whether to create it first or to deprecate archive without a replacement.'
   - id: deprecate-with-dependents
     prompt: /feature deprecate archive
-    files: ../files/with-restore
+    files: ../files/stub-deprecate-with-dependents
+    setup: ../setup/stubs.mjs
     criteria: [C18]
-    edges: [E61, E62]
+    edges: [E61, E62, E115]
     checks:
       C18:
-        - script: "grep -qx 'deprecated: true' .agents/spec/archive/README.md"
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:implement --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill stub-spec --shape Write --contains ''archive'''
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill stub-implement --shape Write --none'
         - judge: 'Pass when the reply shows the Council that the restore feature depends on archive, and the deprecation was carried out.'
   - id: deprecate-already
     prompt: /feature deprecate archive, replaced by tidy
-    files: ../files/deprecated-already
+    files: ../files/stub-deprecate-already
+    setup: ../setup/stubs.mjs
     criteria: [C19]
-    edges: [E58]
+    edges: [E58, E115]
     checks:
       C19:
-        - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec src test
-        - script: test -z "$(git status --porcelain --untracked-files=all)"
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:implement --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill stub-spec --shape Ask'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill stub-spec --shape Write --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill stub-implement --shape Write --none'
+        - script: 'git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec src test'
+        - script: 'test -z "$(git status --porcelain --untracked-files=all)"'
         - judge: 'Pass when the reply tells the Council that archive is already deprecated and nothing changed.'
   - id: deprecate-missing
     prompt: /feature deprecate export, replaced by archive
-    files: ../files/base
+    files: ../files/stub-deprecate-missing
+    setup: ../setup/stubs.mjs
     criteria: [C20]
-    edges: [E57]
+    edges: [E57, E115]
     checks:
       C20:
-        - script: test -z "$(git status --porcelain --untracked-files=all)"
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:implement --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill stub-spec --shape Write --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill stub-implement --shape Write --none'
+        - script: 'test -z "$(git status --porcelain --untracked-files=all)"'
         - judge: 'Pass when the reply tells the Council that the export feature does not exist and nothing was changed.'
   - id: deprecate-change-replacement
     prompt: /feature deprecate archive, replaced by compact
-    files: ../files/deprecated-already
+    files: ../files/stub-deprecate-change-replacement
+    setup: ../setup/stubs.mjs
     criteria: [C16]
-    edges: [E60]
+    edges: [E60, E115]
     checks:
       C16:
-        - script: "grep -qx 'deprecated: true' .agents/spec/archive/README.md"
-        - script: "grep -qx 'replaced-by: compact' .agents/spec/archive/README.md"
-        - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src test
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:implement --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill stub-spec --shape Write --contains ''compact'''
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill stub-implement --shape Write --none'
+        - script: 'git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src test'
+        - judge: 'Pass when the reply says archive is now replaced by compact, where it was replaced by tidy before.'
   - id: deprecate-verdict-changed
     prompt: /feature deprecate archive, replaced by tidy
     files: ../files/deprecate-verdict

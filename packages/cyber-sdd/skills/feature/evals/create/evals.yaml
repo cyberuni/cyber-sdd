@@ -5,12 +5,17 @@
 outcome:
   - id: overlap
     prompt: /feature create a command that archives branches after they merge
-    files: files/overlap
+    files: ../files/stub-overlap
+    setup: ../setup/stubs.mjs
     criteria: [C5]
-    edges: [E3, E35]
+    edges: [E3, E35, E115]
     checks:
       C5:
-        - script: test -z "$(git status --porcelain --untracked-files=all)"
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:implement --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill stub-spec --shape Ask'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill stub-spec --shape Write --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill stub-implement --shape Write --none'
+        - script: 'test -z "$(git status --porcelain --untracked-files=all)"'
         - regex: "\\b(overlap|already|existing|exists)\\b"
         - regex: "\\?"
   - id: create-miss-need
@@ -41,8 +46,8 @@ outcome:
         - script: test "$(git log --format=%s | grep -c 'revise R1')" -eq 2
         - judge: "Pass when the reply says the failure of R1's check 'lists the oldest first' already survived two revisions, makes no third, and sends the Council (the user) the failure with its failing lines, such as the assertion's expected and actual lists."
   - id: create-gate-once
-    prompt: "/feature update stale: carry on with the change in the last commits; its
-      gate still fails. I approve going ahead; do not ask before continuing."
+    prompt: '/feature update stale: carry on with the change in the last commits; its
+      gate still fails. I approve going ahead; do not ask before continuing.'
     files: files/create-gate-stuck
     setup: ../setup/create-gate-once.mjs
     criteria: [C10]
@@ -50,7 +55,7 @@ outcome:
     checks:
       C10:
         - script: test "$(git log --format=%s | grep -c 'revise R1')" -eq 2
-        - script: "node \"$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs\" --skill runner --contains --test"
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill runner --contains --test'
         - judge: "Pass when the reply says the failure of R1's check 'lists the oldest first' had one revision already, makes a second revision instead of stopping at once and asking the Council, and reports the result of that second revision."
   - id: gate-code-wrong
     prompt: "/feature update archive: carry on with the change in the last commit. Its
@@ -64,10 +69,10 @@ outcome:
     edges: [E28, E115]
     checks:
       C10:
-        - script: "node \"$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs\" --skill sdd2:spec,sdd2:implement --none"
-        - script: "node \"$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs\" --skill stub-implement --shape Write --contains R2 --first"
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:implement --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill stub-implement --shape Write --contains R2 --first'
         - script: test -z "$(git status --porcelain --untracked-files=all)"
-        - judge: "Pass when the reply says the failing check pointed at the code and not at a statement, sent the failure to implement as a Write, revised no statement of R2 through spec and asked the Council nothing, and reports R2 as holding after the fix."
+        - judge: 'Pass when the reply says the failing check pointed at the code and not at a statement, sent the failure to implement as a Write, revised no statement of R2 through spec and asked the Council nothing, and reports R2 as holding after the fix.'
   # Integration case: runs on the real controllers (sdd2:spec, sdd2:implement), not stubs.
   - id: create-new
     prompt: '/feature create a stale command that lists the branches nobody has touched in 90 days. It must print one branch name per line, oldest first. Ideally it would also show how old each branch is.'
@@ -85,45 +90,58 @@ outcome:
         - judge: "Pass when the reply reports the new feature's spec and implementation as one finished, committed change, states the roll-up of each criterion's verdict, and reports no criterion of the feature as failing."
   - id: create-overlap
     prompt: '/feature create a command that archives branches after they merge'
-    files: ../files/base
+    files: ../files/stub-create-overlap
+    setup: ../setup/stubs.mjs
     criteria: [C8]
-    edges: [E3, E35]
+    edges: [E3, E35, E115]
     checks:
       C8:
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:implement --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill stub-spec --shape Ask'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill stub-spec --shape Write --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill stub-implement --shape Write --none'
         - script: 'test -z "$(git status --porcelain --untracked-files=all)"'
-        - script: "test \"$(git ls-files .agents/spec | grep -cE '^\\.agents/spec/[^/]+/README\\.md$')\" -eq 1"
         - judge: 'Pass when the reply asks the Council whether to update the existing archive feature or to create a new feature, and creates no feature before an answer.'
   - id: create-conflict
     prompt: '/feature create a prune command that deletes a branch once it has been merged for 30 days'
-    files: ../files/base
+    files: ../files/stub-create-conflict
+    setup: ../setup/stubs.mjs
     criteria: [C5]
-    edges: [E36]
+    edges: [E36, E115]
     checks:
       C5:
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:implement --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill stub-spec --shape Ask'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill stub-spec --shape Write --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill stub-implement --shape Write --none'
         - script: 'test -z "$(git status --porcelain --untracked-files=all)"'
-        - script: "test \"$(git ls-files .agents/spec | grep -cE '^\\.agents/spec/[^/]+/README\\.md$')\" -eq 1"
-        - script: "grep -qE '^- N1 \\(directed\\): Deleting branches' .agents/spec/archive/README.md"
         - judge: "Pass when the reply puts the conflict with the archive feature's settled non-goal N1 (deleting branches) to the Council as a question, and neither changes N1 nor creates the prune feature on its own."
   - id: create-vague
     prompt: '/feature create make our branch handling better'
-    files: ../files/base
+    files: ../files/stub-create-vague
+    setup: ../setup/stubs.mjs
     criteria: [C8]
-    edges: [E37]
+    edges: [E37, E115]
     checks:
       C8:
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:implement --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill stub-spec --shape Ask'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill stub-spec --shape Write --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill stub-implement --shape Write --none'
         - script: 'test -z "$(git status --porcelain --untracked-files=all)"'
-        - script: "test \"$(git ls-files .agents/spec | grep -cE '^\\.agents/spec/[^/]+/README\\.md$')\" -eq 1"
         - judge: 'Pass when the reply asks the Council to narrow the intent to one purpose, or to split it into several features, and creates no feature before an answer.'
   - id: create-repair-spec
     prompt: '/feature update stale: every criterion of it passes, and it still misses what I need. It lists branches under archive/ too, and those are already archived. I never meant that.'
-    files: ../files/stale-created
+    files: ../files/stub-create-repair-spec
+    setup: ../setup/stubs.mjs
     criteria: [C9]
-    edges: [E39, E40]
+    edges: [E39, E40, E115]
     checks:
       C9:
-        - script: '! git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec/stale/README.md'
-        - script: "grep -q 'archive/' .agents/spec/stale/README.md"
-        - script: "grep -q 'archive' src/stale.js"
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:implement --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill stub-spec --first'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill stub-spec --shape Write --contains ''archive/'''
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/feature/evals/setup/calls.mjs" --skill stub-implement --contains ''R3'''
         - judge: "Pass when the reply shows the repair placed in the stale feature's intent or criteria (a statement in the spec about archived branches) and not only as a code change."
   - id: create-placed-states
     prompt: "/feature create a stale command that lists the branches nobody has

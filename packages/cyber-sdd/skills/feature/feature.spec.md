@@ -616,7 +616,8 @@ flowchart TD
 - E73 (induced; from the feature design spec's R40): a part another feature uses goes to `implement`'s Write as
   shared, and is kept.
 - E74 (induced; from R143, the feature design spec's R36): each remaining reference goes to the controller whose set
-  holds it, until none remains.
+  holds it, until none remains. The references are found by `scripts/rules.mjs leftovers`, specified in
+  `src/delete/leftovers.spec.md` (parent R194).
 - E75 (induced; from R143): with none left, the loop goes on.
 
 ### Save

@@ -66,7 +66,7 @@ flowchart TD
 - E3 (induced): a path, statement, or section that does not exist hashes as `missing`, so deleting an input and
   creating a missing one both change it.
 - E4 (directed; from parent R82, R176): a row stands while every input hashes as recorded, whatever commits came since.
-- E5 (induced; from parent R82): a row with no hashes cannot be checked, so it is stale and unknown, and reads
+- E5 (induced; from parent R82, `implement.spec.md` E41): a row with no hashes cannot be checked, so it is stale and unknown, and reads
   `unevaluated` until it is run again.
 - E6 (directed; from parent R82, R176): a row is stale when an input hashes differently, and the inputs that changed are
   named.

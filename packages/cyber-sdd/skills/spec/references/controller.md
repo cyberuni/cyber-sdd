@@ -205,10 +205,8 @@ row are the criterion's statement in the design spec and its section in the real
 (`--input <design spec>#R1 --input <realization>#R1`). The script writes the commit as HEAD and the date as today. A design row
 also names the edge and test verdicts it rests on. Beneath the verdict table, a `## Coverage marks` section holds the
 Oracle's thin finding, one row per criterion, written by `record thin`; it is not a verdict, and a row of it goes stale as a
-verdict row does, when the design spec or the realization no longer hashes as recorded; naming the criterion's own
-statement and section keeps a change to another criterion from making it stale. A row stands while every input still
-hashes as recorded (R82), whatever commits came since, and `node <this skill's folder>/scripts/rules.mjs stale --recorded <the row's Inputs cell>` says so; a row with no
-hashes, as one written by commit only, is stale and unknown. The workflow asks `implement` for the verdict again on each change, so this record never decides a verdict
+verdict row does. Whether a row still stands is `node <this skill's folder>/scripts/rules.mjs stale --recorded <the row's Inputs cell>`'s to say
+(`src/verdicts/hash.spec.md` E4 to E9); a stale row reads `unevaluated`. The workflow asks `implement` for the verdict again on each change, so this record never decides a verdict
 on its own.
 
 ## Run on its own

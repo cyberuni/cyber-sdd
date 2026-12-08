@@ -137,7 +137,8 @@ One row per kind of part the deletion reaches. Every Ask row changes nothing.
   returns those changes so the workflow reconciles them as a change to the code.
 - E7 (directed; the Council 2026-12-01, Q91; from R150, R149): a deletion updates other features' documents that
   refer to the deleted feature, as it does their code and tests, and returns those changes so the workflow reconciles
-  them.
+  them. What still refers to the feature in the realizations and verdict records is found by `scripts/rules.mjs
+  leftovers`, specified in `src/delete/leftovers.spec.md` (parent R194).
 
 ### Split
 

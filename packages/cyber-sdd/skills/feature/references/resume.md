@@ -26,7 +26,7 @@ says.
    between the checkpoint's commit and the working tree. When files changed, call
    `implement`'s Reconcile on the changed code, and reconcile the statements it induces with the spec as `update`
    does for an edit of the implementation. Run again each verdict whose row no longer
-   stands: its inputs hash differently from its `Inputs` cell, or it records none. When the changes already complete the next step, tell the Council and stop.
+   stands, as `rules.mjs stale --file <record> --criterion <ID>` decides (`src/verdicts/read.spec.md` E1). When the changes already complete the next step, tell the Council and stop.
 5. **Continue** from the checkpoint's next step, through the loop of the command the work was in.
 
 ## Done when

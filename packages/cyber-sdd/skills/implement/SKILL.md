@@ -138,13 +138,15 @@ Only the test runner decides whether a criterion is met; no subagent judges one.
    reproducing run attached: run it again and pass each result as `--rerun pass|fail` to `check`. A failing
    deterministic test is its own evidence. A failure a rerun does not reproduce makes the criterion `flaky`, which
    `check` prints (implement.spec.md E36).
-7. A failure already there is one that also fails at the change's base: run a deterministic test there. For an eval, do not run it at the
-   base: its row standing at the base is its base verdict, even when this run disagrees with it (E39). Judge which of the criterion's inputs (its spec file, its mapped code,
-   its check) the change touched. A base row that `node <this skill's folder>/scripts/rules.mjs stale --file <name>.verdicts.md --criterion <ID>`
-   reports as stale counts as no base verdict (use `none`); so does a row with no hashes (`unknown`). Pass what you found to `check` as `--base` (a test run at the base: `pass` or `fail`; an eval: its standing row's
-   verdict, or `none`) and `--touched yes|no` (needed with `none`); it applies `already-failing` itself. When it prints
-   `known-failing`, record it with its reason, report it apart from the change's own failures, and do not let it fail
-   the gate; `strained` is the change's own failure, of a kind per C22.
+7. Charging a failure to the change or to its base is `check`'s call (`already-failing`, `src/verdicts/verdicts.spec.md`
+   UC3; `check.spec.md` E8 to E10); you give it what only a run can show. Run a deterministic test at the change's base.
+   For an eval, do not run it at the base: its row standing at the base is its base verdict, even when this run
+   disagrees with it (E39). Judge which of the criterion's inputs (its spec file, its mapped code, its check) the change
+   touched. A base row that `node <this skill's folder>/scripts/rules.mjs stale --file <name>.verdicts.md --criterion <ID>`
+   reports stale, `unknown` included, counts as no base verdict (use `none`). Pass what you found to `check` as `--base`
+   (a test run at the base: `pass` or `fail`; an eval: its standing row's verdict, or `none`) and `--touched yes|no`
+   (needed with `none`). When it prints `known-failing`, record it with its reason, report it apart from the change's own
+   failures, and do not let it fail the gate; `strained` is the change's own failure, of a kind per C22.
 8. Record one row per criterion in the verdict record beside the functional spec (`<name>.verdicts.md` beside
    `<name>.spec.md`) by script, as `src/verdicts/record.spec.md` says: `node <this skill's folder>/scripts/rules.mjs record functional
    --file <name>.verdicts.md --criterion <ID> --case "<the test or eval case it records>" --verdict <v> --input <path>... [--judge
@@ -156,9 +158,8 @@ Only the test runner decides whether a criterion is met; no subagent judges one.
    `known-failing`, and carries the Council's reason for `known-issue`. Name each criterion's inputs with `--input` (its spec
    file, its mapped code, its check). The script fills the commit (HEAD) the check ran at, the date, and the hashes of the
    inputs as they are now; never type those or the columns. Before trusting a standing row, run `node <this skill's
-   folder>/scripts/rules.mjs stale --file <name>.verdicts.md --criterion <ID>` (`src/verdicts/read.spec.md` E1): when `stale` is true, the row reads as
-   `unevaluated`; it is also stale, with `unknown` true, when the row records no hashes, as a row written by commit
-   only did (the record in implement.spec.md).
+   folder>/scripts/rules.mjs stale --file <name>.verdicts.md --criterion <ID>` (`src/verdicts/read.spec.md` E1, which
+   rests on `hash.spec.md` E4 to E6): when `stale` is true, the row reads as `unevaluated`.
 9. The Council's known-issue mark: when the call carries one (the criterion, the mark, and the Council's reason), or
    the Council marks a failing criterion `known-issue` while running `/implement` on its own, write `known-issue` with
    the reason to that criterion's row in `<name>.verdicts.md`, with `record functional --verdict known-issue --reason "<the

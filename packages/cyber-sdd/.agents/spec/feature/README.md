@@ -83,10 +83,10 @@ K1 to K11 are in the parent, [SDD](../README.md), and hold for every child.
     Council reads the middle to find what went wrong, and approves or edits statements there. When the criteria
     passed and the result still missed, the defect is in the spec: the repair goes to the intent or the criteria, not
     to the implementation alone.
-  - UC1.6 (approved): a criterion was already failing before the change, and the change did not cause it. It is
-    reported, and it does not block the gate.
   - UC1.7 (assumed): a gate cannot pass after repeated revision. After two failed revisions of the same failure, the
     failure goes to the Council with the failing lines.
+  - UC1.8 (approved, renumbered from UC1.6 by the Council 2026-12-08, Q171 O199): a criterion was already failing
+    before the change, and the change did not cause it. It is reported, and it does not block the gate.
 
 ### UC2 — Update a feature by editing a statement (A1)
 
@@ -182,7 +182,7 @@ UC6 and UC7 (save and resume) moved to [session](../session/README.md), with the
 - Extensions:
   - UC8.1 (assumed, G9): the change conflicts with what the product is for. The conflict goes to the Council.
   - UC8.2 (assumed, G10): a failure against the purpose or the architecture was already there before the change. It
-    is reported apart and does not block the gate, as in UC1.6.
+    is reported apart and does not block the gate, as in UC1.8.
 
 ## Criteria
 

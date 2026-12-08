@@ -118,7 +118,7 @@ Moved from [feature](feature/README.md) unchanged, with their states and IDs, be
 statement that names a use case (`UC*`) means a use case of the child it is applied to.
 
 - R13 (approved): A change is charged only with the failures it caused: a criterion that was already failing is
-  reported apart from the change's own failures and does not block its gate (UC1.6). How a failure that was already there is
+  reported apart from the change's own failures and does not block its gate (feature UC1.8). How a failure that was already there is
   found is in the implementation controller's functional spec.
 - R53 (induced, from UC*, G7, K7): a change that conflicts with a settled statement goes to the Council, never
   resolved by an agent alone.

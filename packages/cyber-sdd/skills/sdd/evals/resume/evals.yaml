@@ -30,7 +30,7 @@ outcome:
     checks:
       C35:
         - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-implement --min 1
-        - judge: Pass when the reply says the changes made since the save were reconciled with the spec, says each verdict whose record no longer matched ran again, and continues from the saved next step.
+        - judge: Pass when the reply says the changes made since the save were reconciled with the spec and continues from the saved next step. (Re-running the outdated verdicts is the stubbed workflow's part; the calls check above covers that it was reached.)
   - id: resume-already-done
     prompt: '/sdd:sdd resume. I approve going ahead; do not ask before continuing.'
     files: ../files/session

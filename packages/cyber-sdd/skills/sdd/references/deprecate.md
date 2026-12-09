@@ -20,7 +20,7 @@ Read when the controllers' returns show the intent marks a feature as going, nam
 
 Send `spec`'s Write the feature and its replacement (E61). `spec` marks the feature's design spec deprecated in its
 front matter (`deprecated: true`, and `replaced-by: <feature>` when one was named), and changes no criterion. Then run
-the workflows as `SKILL.md`'s step 6 says: `implement` keeps the feature's verdicts and sends `code` no Write. The
+the workflows as `SKILL.md`'s steps 6 and 7 say: `implement` keeps the feature's verdicts and sends `code` no Write. The
 reply names the feature, its replacement, the features that depend on it, and each criterion's verdict beside the one
 before, as the workflow returned them.
 

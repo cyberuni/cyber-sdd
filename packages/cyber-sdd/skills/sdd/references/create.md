@@ -24,12 +24,14 @@ that archives merged branches".
    says; keep a statement approved where you used its words unchanged. Show the Council the purpose, What, Goals,
    Non-goals, and Actors once, and take its edits before building.
 2. **Write the rest of the spec** as the explore method says: use cases and criteria, through `spec`. When the method
-   says to build, run the workflows as `SKILL.md`'s step 6 says (E38).
+   says to build, run the workflows as `SKILL.md`'s steps 6 and 7 say, once `spec` returns that the spec passes its
+   gate (E38, E142); a spike to test something out runs no workflow (E145).
 
 ## When the Council says the result misses its need
 
 Take its edits to any statement as approved. When every criterion passed, send the repair to `spec`'s Write first
-(E39), and run `implement` with only the references to the criteria `spec` returns as added or changed (E40); with
+(E39), and, once `spec` returns that the spec passes its gate, run `implement` with only the references to the
+criteria `spec` returns as added or changed (E40, E142); with
 none returned, run no workflow for this miss (E41). When a criterion did not pass, place the Council's words as
 `SKILL.md`'s step 5 says, and run them, with each statement it edited as approved, as an [update](update.md) of the
 feature (E42).

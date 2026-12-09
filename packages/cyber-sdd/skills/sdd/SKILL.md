@@ -77,14 +77,20 @@ the Council. A subagent's calls to `spec` place only induced or assumed statemen
    without asking covers only what an agent may decide.
 5. **Place the Council's words.** Send the parts to `spec` through `Write:`; `spec` places them and decides each
    one's state by its own rules (E6). Keep a statement approved where its words are the Council's, unchanged.
-6. **Find the workflows.** Run `node <this skill's folder>/scripts/rules.mjs workflows <set>...` over every set the
+6. **Gate each changed set first.** Find no workflow until every set the change touched has passed its gate (E142):
+   the spec set by what `spec` returned on the Write or Reconcile that changed it, for a new feature, an update, a
+   repair after a missed need, a deprecation, a deletion, or spec work; the implementation set, for a direct edit of
+   the code, by `code`'s Reconcile and then its gate over the criteria the edit touches (E144). When a gate fails, give
+   the Council its findings, run no workflow, and stop (E143). Code built only to test something out before the spec
+   is ready is a spike: it runs no workflow, and its findings go to `spec`'s Write (E145).
+7. **Find the workflows.** Run `node <this skill's folder>/scripts/rules.mjs workflows <set>...` over every set the
    intent or the edit touched, as the controllers' returns name them (E135). Run each workflow its `run` lists, in
-   that order, by name, with the intent and the references to the criteria `spec` returned (E136). Spec work runs them
-   only once the spec passes its gate; a change that fails it runs no workflow (E117, E138). A set no workflow declares is not written: tell the Council it is an obligation for a person.
-7. **Carry the Council's answers.** A workflow returns what only the Council can answer, such as a conflict, a
+   that order, by name, with the intent and the references to the criteria `spec` returned (E136). A set no workflow
+   declares is not written: tell the Council it is an obligation for a person.
+8. **Carry the Council's answers.** A workflow returns what only the Council can answer, such as a conflict, a
    question, or a purpose or goal induced from code. Put each to the Council, and send the answer back to the
    workflow on its next call, or to `spec`'s Write as approved.
-8. **Hand off.** Give the Council the hand-off each workflow returned, and add each criterion placed from the
+9. **Hand off.** Give the Council the hand-off each workflow returned, and add each criterion placed from the
    Council's words, with its state and verdict (E31), and for an update each statement the Council edited, with its
    state (E32). Do not push unless the Council asked.
 
@@ -97,7 +103,10 @@ Before reporting done, check each of these against the result. Report any that f
 - **C61.** Each controller was called by the name `sdd.controllers` gives, and this skill wrote no statement, verdict
   record, or mark itself.
 - **C62.** The workflows that ran were the ones `scripts/rules.mjs workflows` listed for the sets the intent touched,
-  each loaded by name, and spec work ran none.
+  each loaded by name, and none ran before every set the change touched passed its gate: a set whose gate failed ran
+  no workflow, and its findings went to the Council.
+- **C66.** Code built to test something out before the spec was ready was a spike: no workflow ran for it, its findings
+  went to `spec`'s Write, and no workflow ran before the spec passed its gate.
 - **C2.** Every statement in a spec the run wrote has an ID, except the purpose, and exactly one of the five states.
 
 Each kind of intent has its own criteria at the end of its file: [create](references/create.md#done-when),

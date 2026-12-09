@@ -30,8 +30,9 @@ the feature's realization stands on, for you to place.
 - Take as the Council's edits the statements named in its words, and those the script lists as changed in the
   feature's design spec since its last commit.
 - When the code induces no statement the spec lacks or contradicts and no statement was edited, tell the Council,
-  send `spec` nothing, and change no spec (E46). The code still changed, so run the workflows as `SKILL.md`'s step 6
-  says; they run only the implementation gate.
+  send `spec` nothing, and change no spec (E46). The code still changed, so run the workflows as `SKILL.md`'s steps 6
+  and 7 say: `code`'s Reconcile and its gate first (`sdd.spec.md` E144), then the workflows, which run only the
+  implementation gate.
 - When statements were edited, the spec end changed (E47); when the code induced one the spec lacks or contradicts,
   the code end changed (E48); when both, run both, and send `spec` every statement the code induces that the spec
   lacks, not only those that conflict (E49).
@@ -52,7 +53,7 @@ and stop, writing no file, when any of these holds:
 
 Then send `spec` the Write: each statement the Council edited is approved, and `spec` revises each unsettled
 statement derived from it and records the override; a settled one goes to the Council (E53). Run the workflows as
-`SKILL.md`'s step 6 says.
+`SKILL.md`'s steps 6 and 7 say: once `spec` returns the spec passes its gate (`sdd.spec.md` E142).
 
 ## Done when
 

@@ -439,6 +439,13 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   it affects any other rung. The set's gate runs first, and only a change that passes it is picked up by the workflows
   that read the set, by R221's lookup. A change that fails the gate stays in its set, and its findings go to the
   Council. So spec work on a new feature runs the spec gate, and `implement` picks the spec up only once it passes.
+- R232 (directed, the Council 2026-12-09, Q224 O338; refines R231; serves R221): Every workflow lookup runs only after
+  the gate of each set the change touched has passed: after `spec`'s Write for a new feature, an update, a repair
+  after a missed need, a deprecation, or a deletion, the spec set's gate; after a direct edit of the code, `code`'s
+  Reconcile and then its gate, before `implement` carries the change up. A set whose gate fails runs no workflow, and
+  its findings go to the Council. A spike is fine, especially to resolve a conflict in the spec: throwaway code, built
+  outside any workflow to test something out, whose findings feed the spec, which then passes its gate before any
+  workflow runs.
 - R116 (directed, P27; serves R105): The Oracle never writes a verdict. Its findings go back through the workflow as
   reconcile work, or to the Council when a settled statement is involved (R53).
 - R117 (directed, P29; revised by the Council 2026-12-08, Q186 O231; was: the reference was named `sdd2.feature-oracle`; serves R105): The Oracle's instructions are the reference `sdd.oracle`, which the

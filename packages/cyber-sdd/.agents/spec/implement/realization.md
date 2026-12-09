@@ -30,7 +30,7 @@ split (parent R209). An edge's tests are the eval cases of the called piece, car
 - R7-E5 (induced, from src/verdicts/check.ts checkVerdict) code -> script `src/verdicts`: [check UC1](../../../src/verdicts/check.spec.md#uc1--decide-a-criterions-verdict-from-its-checks-results-a1). Tests: vitest tests `src/verdicts/check.test.ts#E1`, `src/verdicts/check.test.ts#E2`, `src/verdicts/check.test.ts#E3`, `src/verdicts/check.test.ts#E4`, `src/verdicts/check.test.ts#E5`, `src/verdicts/check.test.ts#E6`, `src/verdicts/check.test.ts#E7`, `src/verdicts/check.test.ts#E8`, `src/verdicts/check.test.ts#E9`, `src/verdicts/check.test.ts#E10`.
 - R7-E6 (induced, from src/verdicts/verdicts.ts decideGate) code -> script `src/verdicts`: [verdicts UC6](../../../src/verdicts/verdicts.spec.md#uc6--decide-a-whole-gate-in-one-call-a1). Tests: vitest tests `src/verdicts/verdicts.test.ts#E18`, `src/verdicts/verdicts.test.ts#E19`, `src/verdicts/verdicts.test.ts#E20`.
 - R7-E7 (induced, from src/realization/check.ts checkRealization) code -> script `src/realization`: [check UC1](../../../src/realization/check.spec.md#uc1--check-a-realization-after-it-was-written-a1-a2). Tests: vitest tests `src/realization/check.test.ts#E1`, `src/realization/check.test.ts#E2`, `src/realization/check.test.ts#E3`, `src/realization/check.test.ts#E4`, `src/realization/check.test.ts#E5`, `src/realization/check.test.ts#E6`, `src/realization/check.test.ts#E7`, `src/realization/check.test.ts#E8`, `src/realization/check.test.ts#E9`.
-- R7-E8 (induced, from skills/sdd/SKILL.md step 6; revised by the split, parent R227) sdd -> implement: [implement UC10](../../../skills/implement/implement.spec.md#uc10--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement cases `carry-verdicts`.
+- R7-E8 (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227) sdd -> implement: [implement UC10](../../../skills/implement/implement.spec.md#uc10--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement cases `carry-verdicts`.
 
 ## implement#R8
 
@@ -65,7 +65,7 @@ split (parent R209). An edge's tests are the eval cases of the called piece, car
 
 - R15-E1 (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227) Council -> sdd: [sdd UC2](../../../skills/sdd/sdd.spec.md#uc2--update-a-feature-a1). Tests: sdd cases `update-edit-report`.
 - R15-E2 (induced, from mapping.md R15) implement -> spec: [spec UC9](../../../skills/spec/spec.spec.md#uc9--reconcile-a-change-in-the-spec-set-a1). Tests: spec cases `reconcile-down`.
-- R15-E3 (induced, from skills/sdd/SKILL.md step 6; revised by the split, parent R227) sdd -> implement: [implement UC10](../../../skills/implement/implement.spec.md#uc10--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement cases `update-mapped-design`.
+- R15-E3 (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227) sdd -> implement: [implement UC10](../../../skills/implement/implement.spec.md#uc10--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement cases `update-mapped-design`.
 
 ## implement#R16
 
@@ -84,11 +84,11 @@ split (parent R209). An edge's tests are the eval cases of the called piece, car
 - R19-E1 (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227) Council -> sdd: [sdd UC2](../../../skills/sdd/sdd.spec.md#uc2--update-a-feature-a1). Tests: sdd cases `update-edit-report`.
 - R19-E2 (induced, from mapping.md R19) implement -> spec: [spec UC9](../../../skills/spec/spec.spec.md#uc9--reconcile-a-change-in-the-spec-set-a1). Tests: spec cases `reconcile-down`, `reconcile-inner`, `reconcile-tentative`.
 - R19-E3 (induced, from src/spec/repair.ts repair) spec -> script `src/spec`: [repair UC1](../../../src/spec/repair.spec.md#uc1--decide-which-statement-of-a-conflict-changes-a1). Tests: vitest tests `src/spec/repair.test.ts#E1`, `src/spec/repair.test.ts#E2`, `src/spec/repair.test.ts#E3`, `src/spec/repair.test.ts#E4`, `src/spec/repair.test.ts#E5`, `src/spec/repair.test.ts#E6`, `src/spec/repair.test.ts#E7`.
-- R19-E4 (induced, from skills/sdd/SKILL.md step 6; revised by the split, parent R227) sdd -> implement: [implement UC10](../../../skills/implement/implement.spec.md#uc10--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement cases `update-reword`.
+- R19-E4 (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227) sdd -> implement: [implement UC10](../../../skills/implement/implement.spec.md#uc10--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement cases `update-reword`.
 
 ## implement#R20
 
-- R20-E1 (induced, from skills/sdd/SKILL.md step 6; revised by the split, parent R227) sdd -> implement: [implement UC10](../../../skills/implement/implement.spec.md#uc10--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement cases `update-reword`.
+- R20-E1 (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227) sdd -> implement: [implement UC10](../../../skills/implement/implement.spec.md#uc10--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement cases `update-reword`.
 - R20-E2 (induced, from mapping.md R20) implement -> spec: [spec UC9](../../../skills/spec/spec.spec.md#uc9--reconcile-a-change-in-the-spec-set-a1). Tests: spec cases `reconcile-conservative`, `reconcile-unsure`.
 - R20-E3 (induced, from src/spec/conservative.ts conservative) spec -> script `src/spec`: [conservative UC1](../../../src/spec/conservative.spec.md#uc1--decide-whether-a-spec-change-is-conservative-a1). Tests: vitest tests `src/spec/conservative.test.ts#E1`, `src/spec/conservative.test.ts#E2`, `src/spec/conservative.test.ts#E3`, `src/spec/conservative.test.ts#E4`, `src/spec/conservative.test.ts#E5`, `src/spec/conservative.test.ts#E6`, `src/spec/conservative.test.ts#E7`, `src/spec/conservative.test.ts#E8`.
 
@@ -99,33 +99,33 @@ split (parent R209). An edge's tests are the eval cases of the called piece, car
 
 ## implement#R22
 
-- R22-E1 (induced, from skills/sdd/SKILL.md step 6; revised by the split, parent R227) sdd -> implement: [implement UC11](../../../skills/implement/implement.spec.md#uc11--carry-a-change-of-the-code-up-to-the-spec-a2). Tests: implement cases `impl-new-behavior`, `impl-conflict-ask`.
+- R22-E1 (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227) sdd -> implement: [implement UC11](../../../skills/implement/implement.spec.md#uc11--carry-a-change-of-the-code-up-to-the-spec-a2). Tests: implement cases `impl-new-behavior`, `impl-conflict-ask`.
 - R22-E2 (induced, from mapping.md R22) implement -> code: [code UC4](../../../skills/code/code.spec.md#uc4--reconcile-changed-code-into-statements-a1). Tests: code cases `reconcile-from-code`.
 - R22-E3 (induced, from src/sdd/changes.ts changes) sdd -> script `src/sdd`: [changes UC1](../../../src/sdd/changes.spec.md#uc1--list-what-changed-in-a-feature-a1). Tests: vitest tests `src/sdd/changes.test.ts#E1`, `src/sdd/changes.test.ts#E2`, `src/sdd/changes.test.ts#E3`, `src/sdd/changes.test.ts#E4`, `src/sdd/changes.test.ts#E5`, `src/sdd/changes.test.ts#E6`.
 
 ## implement#R23
 
-- R23-E1 (induced, from skills/sdd/SKILL.md step 6; revised by the split, parent R227) sdd -> implement: [implement UC11](../../../skills/implement/implement.spec.md#uc11--carry-a-change-of-the-code-up-to-the-spec-a2). Tests: implement cases `impl-new-behavior`.
+- R23-E1 (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227) sdd -> implement: [implement UC11](../../../skills/implement/implement.spec.md#uc11--carry-a-change-of-the-code-up-to-the-spec-a2). Tests: implement cases `impl-new-behavior`.
 - R23-E2 (induced, from mapping.md R23) implement -> code: [code UC4](../../../skills/code/code.spec.md#uc4--reconcile-changed-code-into-statements-a1). Tests: code cases `reconcile-from-code`.
 
 ## implement#R24
 
-- R24-E1 (induced, from skills/sdd/SKILL.md step 6; revised by the split, parent R227) sdd -> implement: [implement UC11](../../../skills/implement/implement.spec.md#uc11--carry-a-change-of-the-code-up-to-the-spec-a2). Tests: implement cases `impl-conflict-ask`.
+- R24-E1 (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227) sdd -> implement: [implement UC11](../../../skills/implement/implement.spec.md#uc11--carry-a-change-of-the-code-up-to-the-spec-a2). Tests: implement cases `impl-conflict-ask`.
 
 ## implement#R25
 
 - R25-E1 (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227) Council -> sdd: [sdd UC2](../../../skills/sdd/sdd.spec.md#uc2--update-a-feature-a1). Tests: sdd cases `impl-new-goal`, `update-no-spec`.
 - R25-E2 (induced, from mapping.md R25) implement -> code: [code UC4](../../../skills/code/code.spec.md#uc4--reconcile-changed-code-into-statements-a1). Tests: code cases `reconcile-from-code`.
-- R25-E3 (induced, from skills/sdd/SKILL.md step 6; revised by the split, parent R227) sdd -> implement: [implement UC9](../../../skills/implement/implement.spec.md#uc9--implement-criteria-start-from-code-fix-a-failing-check-or-derive-tests-a2). Tests: implement cases `code-from-code`.
+- R25-E3 (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227) sdd -> implement: [implement UC9](../../../skills/implement/implement.spec.md#uc9--implement-criteria-start-from-code-fix-a-failing-check-or-derive-tests-a2). Tests: implement cases `code-from-code`.
 
 ## implement#R26
 
-- R26-E1 (induced, from skills/sdd/SKILL.md step 6; revised by the split, parent R227) sdd -> implement: [implement UC11](../../../skills/implement/implement.spec.md#uc11--carry-a-change-of-the-code-up-to-the-spec-a2). Tests: implement cases `impl-conservative`.
+- R26-E1 (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227) sdd -> implement: [implement UC11](../../../skills/implement/implement.spec.md#uc11--carry-a-change-of-the-code-up-to-the-spec-a2). Tests: implement cases `impl-conservative`.
 - R26-E2 (induced, from mapping.md R26) implement -> code: [code UC4](../../../skills/code/code.spec.md#uc4--reconcile-changed-code-into-statements-a1). Tests: code cases `reconcile-conservative`, `reconcile-conflict`.
 
 ## implement#R27
 
-- R27-E1 (induced, from skills/sdd/SKILL.md step 6; revised by the split, parent R227) sdd -> implement: [implement UC11](../../../skills/implement/implement.spec.md#uc11--carry-a-change-of-the-code-up-to-the-spec-a2). Tests: implement cases `impl-replaces-induced`.
+- R27-E1 (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227) sdd -> implement: [implement UC11](../../../skills/implement/implement.spec.md#uc11--carry-a-change-of-the-code-up-to-the-spec-a2). Tests: implement cases `impl-replaces-induced`.
 - R27-E2 (induced, from mapping.md R27) implement -> spec: [spec UC9](../../../skills/spec/spec.spec.md#uc9--reconcile-a-change-in-the-spec-set-a1). Tests: spec cases `reconcile-code`.
 
 ## implement#R28
@@ -142,7 +142,7 @@ split (parent R209). An edge's tests are the eval cases of the called piece, car
 ## implement#R30
 
 - R30-E1 (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227) Council -> sdd: [sdd UC3](../../../skills/sdd/sdd.spec.md#uc3--deprecate-a-feature-a1). Tests: sdd cases `deprecate-basic`.
-- R30-E3 (induced, from skills/sdd/SKILL.md step 6 and skills/implement/references/deprecate.md; revised by the split, parent R227) sdd -> implement: [implement UC12](../../../skills/implement/implement.spec.md#uc12--keep-a-deprecated-features-verdicts-a2). Tests: implement cases `deprecate-verdict-changed`.
+- R30-E3 (induced, from skills/sdd/SKILL.md step 7 and skills/implement/references/deprecate.md; revised by the split, parent R227) sdd -> implement: [implement UC12](../../../skills/implement/implement.spec.md#uc12--keep-a-deprecated-features-verdicts-a2). Tests: implement cases `deprecate-verdict-changed`.
 - R30-E2 (induced, from src/verdicts/compare.ts compareFiles) implement -> script `src/verdicts`: [compare UC1](../../../src/verdicts/compare.spec.md#uc1--compare-a-record-with-the-record-before-a1). Tests: vitest tests `src/verdicts/compare.test.ts#E1`, `src/verdicts/compare.test.ts#E2`, `src/verdicts/compare.test.ts#E3`, `src/verdicts/compare.test.ts#E4`, `src/verdicts/compare.test.ts#E5`, `src/verdicts/compare.test.ts#E6`.
 
 ## implement#R31
@@ -171,12 +171,12 @@ split (parent R209). An edge's tests are the eval cases of the called piece, car
 - R35-E1 (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227) Council -> sdd: [sdd UC4](../../../skills/sdd/sdd.spec.md#uc4--delete-a-feature-a1). Tests: sdd cases `delete-basic`, `delete-remove-alias`.
 - R35-E2 (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227) sdd -> spec: [spec UC8](../../../skills/spec/spec.spec.md#uc8--remove-a-deleted-features-spec-a1). Tests: spec cases `write-delete`.
 - R35-E3 (induced, from mapping.md R35) implement -> code: [code UC3](../../../skills/code/code.spec.md#uc3--delete-a-features-implementation-a1). Tests: code cases `delete-write`.
-- R35-E4 (induced, from skills/sdd/SKILL.md step 6; revised by the split, parent R227) sdd -> implement: [implement UC13](../../../skills/implement/implement.spec.md#uc13--remove-a-deleted-features-implementation-a2). Tests: implement cases `delete-shared-code`.
+- R35-E4 (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227) sdd -> implement: [implement UC13](../../../skills/implement/implement.spec.md#uc13--remove-a-deleted-features-implementation-a2). Tests: implement cases `delete-shared-code`.
 
 ## implement#R36
 
 - R36-E1 (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227) Council -> sdd: [sdd UC4](../../../skills/sdd/sdd.spec.md#uc4--delete-a-feature-a1). Tests: sdd cases `delete-basic`.
-- R36-E7 (induced, from skills/sdd/SKILL.md step 6 and skills/implement/references/delete.md; revised by the split, parent R227) sdd -> implement: [implement UC13](../../../skills/implement/implement.spec.md#uc13--remove-a-deleted-features-implementation-a2). Tests: implement cases `delete-leftover-reference`.
+- R36-E7 (induced, from skills/sdd/SKILL.md step 7 and skills/implement/references/delete.md; revised by the split, parent R227) sdd -> implement: [implement UC13](../../../skills/implement/implement.spec.md#uc13--remove-a-deleted-features-implementation-a2). Tests: implement cases `delete-leftover-reference`.
 - R36-E2 (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227) sdd -> spec: [spec UC8](../../../skills/spec/spec.spec.md#uc8--remove-a-deleted-features-spec-a1). Tests: spec cases `write-delete`.
 - R36-E3 (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227) sdd -> code: [code UC1](../../../skills/code/code.spec.md#uc1--report-what-deleting-a-feature-would-reach-a1). Tests: code cases `delete-ask`.
 - R36-E4 (induced, from mapping.md R36) implement -> code: [code UC3](../../../skills/code/code.spec.md#uc3--delete-a-features-implementation-a1). Tests: code cases `delete-write`.
@@ -191,7 +191,7 @@ split (parent R209). An edge's tests are the eval cases of the called piece, car
 
 ## implement#R38
 
-- R38-E1 (induced, from skills/sdd/SKILL.md step 6; revised by the split, parent R227) sdd -> implement: [implement UC13](../../../skills/implement/implement.spec.md#uc13--remove-a-deleted-features-implementation-a2). Tests: implement cases `delete-unsettled-dependent`.
+- R38-E1 (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227) sdd -> implement: [implement UC13](../../../skills/implement/implement.spec.md#uc13--remove-a-deleted-features-implementation-a2). Tests: implement cases `delete-unsettled-dependent`.
 - R38-E2 (induced, from mapping.md R38) implement -> spec: [spec UC9](../../../skills/spec/spec.spec.md#uc9--reconcile-a-change-in-the-spec-set-a1). Tests: spec cases `reconcile-down`.
 - R38-E3 (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227) sdd -> spec: [spec UC8](../../../skills/spec/spec.spec.md#uc8--remove-a-deleted-features-spec-a1). Tests: spec cases `write-delete`.
 - R38-E4 (induced, from mapping.md R38) implement -> code: [code UC4](../../../skills/code/code.spec.md#uc4--reconcile-changed-code-into-statements-a1). Tests: code cases `reconcile-from-code`.
@@ -203,13 +203,13 @@ split (parent R209). An edge's tests are the eval cases of the called piece, car
 
 ## implement#R40
 
-- R40-E1 (induced, from skills/sdd/SKILL.md step 6; revised by the split, parent R227) sdd -> implement: [implement UC13](../../../skills/implement/implement.spec.md#uc13--remove-a-deleted-features-implementation-a2). Tests: implement cases `delete-shared-code`.
+- R40-E1 (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227) sdd -> implement: [implement UC13](../../../skills/implement/implement.spec.md#uc13--remove-a-deleted-features-implementation-a2). Tests: implement cases `delete-shared-code`.
 - R40-E2 (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227) sdd -> code: [code UC1](../../../skills/code/code.spec.md#uc1--report-what-deleting-a-feature-would-reach-a1). Tests: code cases `delete-ask`.
 - R40-E3 (induced, from mapping.md R40) implement -> code: [code UC3](../../../skills/code/code.spec.md#uc3--delete-a-features-implementation-a1). Tests: code cases `delete-write`.
 
 ## implement#R54
 
-- R54-E1 (induced, from skills/sdd/SKILL.md step 6; revised by the split, parent R227) sdd -> implement: [implement UC10](../../../skills/implement/implement.spec.md#uc10--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement cases `create-gate-stuck`, `gate-unattainable`, `gate-wrong-statement`.
+- R54-E1 (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227) sdd -> implement: [implement UC10](../../../skills/implement/implement.spec.md#uc10--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement cases `create-gate-stuck`, `gate-unattainable`, `gate-wrong-statement`.
 - R54-E2 (induced, from mapping.md R54) implement -> spec: [spec UC6](../../../skills/spec/spec.spec.md#uc6--revise-a-statement-after-a-failed-verdict-a1). Tests: spec cases `write-failed-evidence`.
 - R54-E3 (induced, from src/implement/revisions.ts revisions) implement -> script `src/implement`: [revisions UC1](../../../src/implement/revisions.spec.md#uc1--count-the-revisions-of-a-failure-a1). Tests: vitest tests `src/implement/revisions.test.ts#E1`, `src/implement/revisions.test.ts#E2`, `src/implement/revisions.test.ts#E3`, `src/implement/revisions.test.ts#E4`.
 
@@ -250,27 +250,27 @@ split (parent R209). An edge's tests are the eval cases of the called piece, car
 - R77-E1 (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227) Council -> sdd: [sdd UC2](../../../skills/sdd/sdd.spec.md#uc2--update-a-feature-a1). Tests: sdd cases `update-no-spec`.
 - R77-E2 (induced, from mapping.md R77) implement -> spec: [spec UC9](../../../skills/spec/spec.spec.md#uc9--reconcile-a-change-in-the-spec-set-a1). Tests: spec cases `reconcile-code`.
 - R77-E3 (induced, from mapping.md R77) implement -> code: [code UC4](../../../skills/code/code.spec.md#uc4--reconcile-changed-code-into-statements-a1). Tests: code cases `reconcile-from-code`.
-- R77-E4 (induced, from skills/sdd/SKILL.md step 6; revised by the split, parent R227) sdd -> implement: [implement UC9](../../../skills/implement/implement.spec.md#uc9--implement-criteria-start-from-code-fix-a-failing-check-or-derive-tests-a2). Tests: implement cases `code-from-code`.
+- R77-E4 (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227) sdd -> implement: [implement UC9](../../../skills/implement/implement.spec.md#uc9--implement-criteria-start-from-code-fix-a-failing-check-or-derive-tests-a2). Tests: implement cases `code-from-code`.
 
 ## implement#R78
 
-- R78-E1 (induced, from skills/sdd/SKILL.md step 6; revised by the split, parent R227) sdd -> implement: [implement UC10](../../../skills/implement/implement.spec.md#uc10--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement cases `create-gate-stuck`, `gate-unattainable`.
+- R78-E1 (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227) sdd -> implement: [implement UC10](../../../skills/implement/implement.spec.md#uc10--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement cases `create-gate-stuck`, `gate-unattainable`.
 - R78-E2 (induced, from src/implement/revisions.ts revisions) implement -> script `src/implement`: [revisions UC1](../../../src/implement/revisions.spec.md#uc1--count-the-revisions-of-a-failure-a1). Tests: vitest tests `src/implement/revisions.test.ts#E1`, `src/implement/revisions.test.ts#E2`, `src/implement/revisions.test.ts#E3`, `src/implement/revisions.test.ts#E4`.
 
 ## implement#R100
 
-- R100-E1 (induced, from skills/sdd/SKILL.md step 6; revised by the split, parent R227) sdd -> implement: [implement UC10](../../../skills/implement/implement.spec.md#uc10--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement cases `create-oracle-finding`.
-- R100-E2 (induced, from skills/sdd/SKILL.md step 6; revised by the split, parent R227) sdd -> implement: [implement UC10](../../../skills/implement/implement.spec.md#uc10--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement cases `update-oracle-settled`.
+- R100-E1 (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227) sdd -> implement: [implement UC10](../../../skills/implement/implement.spec.md#uc10--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement cases `create-oracle-finding`.
+- R100-E2 (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227) sdd -> implement: [implement UC10](../../../skills/implement/implement.spec.md#uc10--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement cases `update-oracle-settled`.
 
 ## implement#R101
 
 - R101-E1 (induced, from mapping.md R101) implement -> spec: [spec UC9](../../../skills/spec/spec.spec.md#uc9--reconcile-a-change-in-the-spec-set-a1). Tests: spec cases `reconcile-review`.
 - R101-E2 (induced, from mapping.md R101) implement -> code: [code UC4](../../../skills/code/code.spec.md#uc4--reconcile-changed-code-into-statements-a1). Tests: code cases `reconcile-architecture`.
-- R101-E3 (induced, from skills/sdd/SKILL.md step 6; revised by the split, parent R227) sdd -> implement: [implement UC10](../../../skills/implement/implement.spec.md#uc10--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement cases `update-mapped-design`.
+- R101-E3 (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227) sdd -> implement: [implement UC10](../../../skills/implement/implement.spec.md#uc10--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement cases `update-mapped-design`.
 
 ## implement#R102
 
-- R102-E1 (induced, from skills/sdd/SKILL.md step 6; revised by the split, parent R227) sdd -> implement: [implement UC10](../../../skills/implement/implement.spec.md#uc10--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement cases `update-oracle-settled`.
+- R102-E1 (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227) sdd -> implement: [implement UC10](../../../skills/implement/implement.spec.md#uc10--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement cases `update-oracle-settled`.
 - R102-E2 (induced, from mapping.md R102) implement -> code: [code UC5](../../../skills/code/code.spec.md#uc5--decide-the-criterias-verdicts-a1). Tests: code cases `gate-known-failing`, `gate-own-failure`, `gate-no-base-untouched`, `gate-no-base-touched`, `gate-eval-base-reuse`.
 - R102-E3 (induced, from src/verdicts/verdicts.ts gate) code -> script `src/verdicts`: [verdicts UC2](../../../src/verdicts/verdicts.spec.md#uc2--decide-whether-a-set-of-verdicts-passes-the-gate-a1-a2). Tests: vitest tests `src/verdicts/verdicts.test.ts#E5`, `src/verdicts/verdicts.test.ts#E6`.
 - R102-E4 (induced, from src/realization/select.ts reverseIndex) code -> script `src/realization`: [select UC2](../../../src/realization/select.spec.md#uc2--find-the-design-criteria-a-change-touches-a1). Tests: vitest tests `src/realization/select.test.ts#E7`, `src/realization/select.test.ts#E8`, `src/realization/select.test.ts#E9`, `src/realization/select.test.ts#E10`, `src/realization/select.test.ts#E11`.

@@ -32,7 +32,7 @@ outcome:
     files: ../files/stub-spec-gate
     setup: ../setup/stubs.mjs
     criteria: [C52]
-    edges: [E117]
+    edges: [E117, E142]
     checks:
       C52:
         - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-code --shape Write --contains snooze#R1
@@ -42,7 +42,7 @@ outcome:
     files: ../files/stub-spec-gate-fails
     setup: ../setup/stubs.mjs
     criteria: [C65]
-    edges: [E138]
+    edges: [E138, E143]
     checks:
       C65:
         - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-code,sdd:code --none

@@ -143,6 +143,11 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
     or a failing check and names none: the Council is asked which, nothing is called, and nothing changes (E124).
   - UC14.2 (assumed, from `references/code.md` step 2 of Before the loop; F80) The feature named has neither a spec
     folder nor an implementation: the Council is told, nothing is called, and nothing changes (E125).
+  - UC14.3 (directed, the Council 2026-12-09, Q224 O338, parent R232) A set the change touched fails its gate, the
+    spec set after `spec`'s Write or the implementation set after a direct edit of the code (`code`'s Reconcile, then
+    its gate): its findings go to the Council, and no workflow runs (E142 to E144).
+  - UC14.4 (directed, the Council 2026-12-09, Q224 O338, parent R232) Something unknown needs building to find out
+    before the spec is ready: a spike outside any workflow, whose findings go to `spec`'s Write (E145).
 
 UC7, a verb the workflow did not have, is retired: the entry point reads every request as prose and has no verbs to
 lack (the Council 2026-12-09, parent R227). Its ID is not reused.
@@ -192,6 +197,34 @@ flowchart TD
 - E125 (assumed, from `references/code.md` step 2 of Before the loop, and `update.md` step 2; F80; moved from
   `implement.spec.md`): a feature that has neither a spec folder nor an implementation is told to the Council, and
   nothing is called.
+
+### The gate before the workflows
+
+Every workflow lookup runs only after the gate of each set the change touched has passed (directed, the Council
+2026-12-09, Q224 O338, parent R232).
+
+```mermaid
+flowchart TD
+  Gt([A set the request or the edit changed, before the lookup])
+  Gt -->|E142: it passes its gate| lk[The workflows that read or own it are found by the lookup and run]
+  Gt -->|E143: it fails its gate| ff[Its findings go to the Council, the change stays in the set, and no workflow runs]
+  Ce([A direct edit of the code])
+  Ce -->|E144: before any workflow| cg[code's Reconcile, then code's gate over the criteria the edit touches, then the lookup]
+  Sk([Code built to test something out before the spec is ready])
+  Sk -->|E145: a spike| sp[Throwaway code outside any workflow; its findings go to spec's Write, and no workflow runs before the spec passes its gate]
+```
+
+- E142 (directed, the Council 2026-12-09, Q224 O338, parent R232): the lookup runs only once each set the change
+  touched passes its gate: after `spec`'s Write for a new feature, an update, a repair after a missed need, a
+  deprecation, a deletion, or spec work, the spec set's gate, as `spec`'s return gives it.
+- E143 (directed, the Council 2026-12-09, Q224 O338, parent R231, R232): a set whose gate fails stays as it is: its
+  findings go to the Council, and no workflow runs. E138 is this edge for spec work.
+- E144 (directed, the Council 2026-12-09, Q224 O338, parent R232): a direct edit of the code goes to `code`'s
+  Reconcile and then to `code`'s gate over the criteria the edit touches, before `implement` carries it up.
+- E145 (directed, the Council 2026-12-09, Q224 O338: "spikes are fine, especially to resolve conflicts in the spec";
+  parent R232): code built before the spec is ready, to test something out, is a spike: throwaway code outside any
+  workflow, none of it kept as the implementation. Its findings go to `spec`'s Write, and the spec passes its gate
+  before any workflow runs.
 
 ### Calls
 
@@ -275,22 +308,26 @@ flowchart TD
   feature goes to the Council.
 - E37 (induced, from R125, the implement design spec's R10): an intent that states no single purpose goes to the
   Council, to narrow it or split it into several features.
-- E38 (induced, from R125, the implement design spec's R6): with none of these, the Write follows, and the workflows the lookup lists run (E135), to a complete change
-  (revised by an agent, from parent R221: the workflows run, not a loop of the entry point).
+- E38 (induced, from R125, the implement design spec's R6; revised by an agent, from parent R221: the workflows run, not
+  a loop of the entry point; revised by an agent from the Council's decision Q224 O338, 2026-12-09, parent R232; was: with none of these, the Write follows, and the workflows the lookup
+  lists run, to a complete change): with none of these, the Write follows, and once the spec passes its gate (E142) the
+  workflows the lookup lists run (E135), to a complete change.
 
 ```mermaid
 flowchart TD
   Mn([The Council says a created feature missed its need])
   Mn -->|E39: every criterion passed| sp[The repair goes to spec's Write first]
-  sp -->|E40: spec returns criteria added or changed| refs[implement runs with only their references]
+  sp -->|E40: spec returns criteria added or changed| refs[Once the spec passes its gate, implement runs with only their references]
   sp -->|E41: spec returns none| none[implement does not run for the miss]
   Mn -->|E42: a criterion did not pass| upd[The Council's words are placed as parent R1 says, and run as an update of the feature]
 ```
 
 - E39 (induced, from R126, the implement design spec's R12): when every criterion passed and the result still missed,
   the repair goes to the spec controller first.
-- E40 (induced, from R126; revised by an agent, from parent R221, R222: `implement` now carries the criteria to `code`): `implement`
-  runs with only the references to the criteria the spec controller returns.
+- E40 (induced, from R126; revised by an agent, from parent R221, R222: `implement` now carries the criteria to `code`;
+  revised by an agent from the Council's decision Q224 O338, 2026-12-09, parent R232; was: `implement` runs with only the references to the criteria the spec controller returns): once
+  the repaired spec passes its gate (E142), `implement` runs with only the references to the criteria the spec
+  controller returns.
 - E41 (induced, from R126; revised by an agent, from parent R221): with no changed criterion, no workflow runs for the miss.
 - E42 (induced, from the implement design spec's R11, UC1.5): otherwise the Council's words, and each statement it
   edited as approved, run as an update of the feature.

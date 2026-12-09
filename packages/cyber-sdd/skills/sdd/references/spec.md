@@ -22,7 +22,7 @@ user-invocable, and the entry point takes the Council's request for it (`sdd.spe
 4. **Hand back.** Give the Council what `spec` returned: the spec it wrote or the findings of its review, and each
    unsettled statement the result rests on. When the request wrote or revised the spec of a new
    feature, the spec's gate decides what follows: when it passes, find and run the workflows that read the spec as
-   `SKILL.md` step 6 says, with the references to its criteria (`sdd.spec.md` E117); when it fails, give the Council
+   `SKILL.md` steps 6 and 7 say, with the references to its criteria (`sdd.spec.md` E117); when it fails, give the Council
    the gate's findings and run no workflow (E138). Do not push or commit unless the Council asked.
 
 ## Done when

@@ -18,7 +18,7 @@ remove, or drop.
 
 Send `spec`'s Write the deletion: it removes the feature's spec folder, with its verdict record, and revises each
 unsettled statement of another feature that refers to it, recording each. Then run the workflows as `SKILL.md`'s
-step 6 says, with the parts `code`'s Ask returned as shared: `implement` removes the code and tests no other feature
+steps 6 and 7 say, with the parts `code`'s Ask returned as shared: `implement` removes the code and tests no other feature
 uses, keeps the shared parts, and looks for what remains. The reply names what was removed, what was kept because
 another feature uses it, each statement revised in another feature, and the warning when the feature was not
 deprecated first.

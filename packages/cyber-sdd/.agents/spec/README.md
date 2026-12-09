@@ -370,13 +370,13 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   their own expertise, so the unit a person installs is the domain, not the actor. The plugin holds every workflow and
   controller for building software, in one folder per set and per workflow. It depends on truss for the engine and
   contracts, and on no other domain plugin.
-- R221 (directed, the Council 2026-12-08, Q190, F95; revises R217): The plugin's main entry point is `/sdd:sdd`. A skill
+- R221 (directed, the Council 2026-12-08, Q190, F95; revises R217; refined by R227): The plugin's main entry point is `/sdd:sdd`. A skill
   named after its plugin is that plugin's main entry point. It takes a request (a prompt) or a direct edit to any set.
   A direct edit goes to the set's controller, which checks it within the set. Every workflow that declares a role for
   a set the request or edit touches picks it up, by a lookup over the declarations and not by a judgment, and an
   affected set a workflow cannot write is routed to the workflows that own it. A workflow is a declaration, not a skill,
   so the plugin ships a few entry points, and the workflows and controllers carry no description of their own.
-- R222 (directed, the Council 2026-12-08, Q204 O297, Q206 O300, Q207 O302; serves R221): Workflows are narrow: one per
+- R222 (directed, the Council 2026-12-08, Q204 O297, Q206 O300, Q207 O302; amended by R228; serves R221): Workflows are narrow: one per
   directed edge, unless a policy needs a chain. They are:
 
   | Workflow | Reads | Owns |
@@ -416,6 +416,20 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   transitions a reader acts on: start, blocked, a gate or a pull request, and done. A change that must propagate up is
   written promptly, or raised promptly as an obligation (R225), without waiting for a transition. A tracker comment
   notifies people and cannot be unread, so it is approved once at the start of the run, not at each comment.
+- R227 (directed, the Council 2026-12-09, Q219 O321; refines R221): The entry point is not a router. It reads a
+  request as prose, works out its intent, and finds the sets the intent touches by asking each set's controller; it
+  never picks a path by a verb or a keyword in the request. Its arguments are `save`, `resume`, or a prompt: `save` and
+  `resume` are the only words it routes by, and they stop and continue work on a feature as the session spec says.
+  Create, update, deprecate, and delete are kinds of intent, not commands.
+- R228 (directed, the Council 2026-12-09, Q215 O313; amends R222): A change that starts in the code reaches the spec
+  as it did before R222: the statements `code` induces from it are placed in the spec by `spec`, each as induced, and a
+  conflict with a settled statement goes to the Council. `implement` writes no statement itself; the placement is
+  `spec`'s, so `implement` still never writes its inputs.
+- R229 (directed, the Council 2026-12-09, Q217 O317): A verdict record is a record of a check, not a statement of the
+  spec set. `implement` sends each design criterion's verdict to `spec`'s Write, which records it in the design spec's
+  `verdicts.md`; this is not a write of `implement`'s inputs.
+- R230 (directed, the Council 2026-12-09, Q218): Each workflow decides which actors it needs. "The workflow" that R105
+  places the Oracle at is `implement`; a narrow workflow that needs no Oracle runs none.
 - R116 (directed, P27; serves R105): The Oracle never writes a verdict. Its findings go back through the workflow as
   reconcile work, or to the Council when a settled statement is involved (R53).
 - R117 (directed, P29; revised by the Council 2026-12-08, Q186 O231; was: the reference was named `sdd2.feature-oracle`; serves R105): The Oracle's instructions are the reference `sdd2.oracle`, which the
@@ -424,7 +438,7 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   The ID is not reused.
 - R70 (directed, revised by the Council 2026-12-08, Q176 O209, R216; was: a part of the workflow gives the same outcome whether it runs inside the workflow or on its own skill): A part of the workflow gives the same outcome however the
   workflow calls it.
-- R105 (approved, Q74; revised by the Council, P27 and P33, 2026-11-30): The Oracle sits at the workflow level and reviews
+- R105 (approved, Q74; revised by the Council, P27 and P33, 2026-11-30; "the workflow" read by R230): The Oracle sits at the workflow level and reviews
   every feature the change touched, across the spec set and the implementation set, against what the product is for;
   the Architect stays per rung, and checks the structure within one set against the architecture. Both reconcile what
   is wrong. They keep to the change's scope: it is charged only with what it caused (R13), and a wider improvement they
@@ -437,9 +451,7 @@ cyber-truss's terms: `skills/develop/develop.spec.md` for the workflow, and `ski
 
 ## Open questions
 
-- Q211 (2026-12-08, from R221 and R223): `develop`'s verbs (create, update, deprecate, delete, save, resume, `spec`,
-  `code`) need new homes: routes of `/sdd:sdd`, parts of `implement`, or other workflows. The build decides each one,
-  and asks the Council where a verb's outcome would change.
+- None open. Q211 was answered by R227: no verb keeps a home as a route.
 
 ## References
 

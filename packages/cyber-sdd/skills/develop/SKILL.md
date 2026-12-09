@@ -3,7 +3,7 @@ name: develop
 description: "Carries a change to a feature through its spec and implementation, and saves or resumes work on one. Create (add or build), update (including making its spec follow code edited by hand), deprecate, delete, or remove a feature, capability, or command; write, revise, backfill, review, split, or preview its design spec, or derive tests from it; implement its criteria, start it from existing code, or fix a failing check; or save or resume work on one, as in \"/develop create an archive command\", \"is the archive spec ready?\", \"implement R3 of archive\", \"deprecate the export feature\", or \"/develop resume\", even when no spec is mentioned. Asks the Council only what an agent may not decide, and hands back the purpose, goals, and result to judge."
 argument-hint: "create <what the feature is for> | update <feature> [change] | deprecate <feature> [replaced by <feature>] | delete <feature> | spec [what to do] [feature] | code [criteria | feature | failing check] | save [feature] | resume [feature]"
 metadata:
-  references: "sdd2.explore-method sdd2.oracle sdd2.architect sdd2.delegation sdd2.controllers"
+  references: "sdd.explore-method sdd.oracle sdd.architect sdd.delegation sdd.controllers"
 ---
 
 # Develop
@@ -37,8 +37,8 @@ each state means, and who may change it; this workflow writes no statement itsel
 
 `develop` is the workflow. It owns the feature's spec set and implementation set, and it changes neither itself.
 
-The controllers are the skills the `sdd2.controllers` setting names for `spec` and for `code`, `sdd2:spec` and
-`sdd2:code` by default. Wherever this workflow says `spec` or `code`, it means the skill the setting
+The controllers are the skills the `sdd.controllers` setting names for `spec` and for `code`, `sdd:spec` and
+`sdd:code` by default. Wherever this workflow says `spec` or `code`, it means the skill the setting
 names, never a skill it picks itself: call it by exactly that name, and never by a default name the setting does
 not give.
 
@@ -100,21 +100,21 @@ gate runs (E16), and a failure that two revisions left, with its failing lines (
 contradicts a settled one is not among them: `spec` revises the unsettled one, with the evidence recorded, and
 the run goes on.
 
-Load these with the `reference` skill of `cyber-agentkit` before Explore, and `sdd2.controllers` before any command except `save`, which calls no controller (`resume` calls `code`'s Reconcile). When that cannot run, read each bundled
+Load these with the `reference` skill of `cyber-agentkit` before Explore, and `sdd.controllers` before any command except `save`, which calls no controller (`resume` calls `code`'s Reconcile). When that cannot run, read each bundled
 default in `references/` instead:
 
-- `sdd2.explore-method`: how Explore writes the spec and the implementation
-  ([default](references/sdd2.explore-method.default.md)).
-- `sdd2.oracle`: the Oracle's instructions, on what the product is for, for the review of every touched
-  feature ([default](references/sdd2.oracle.default.md)).
-- `sdd2.architect`: the Architect's instructions, on the architecture
-  ([default](references/sdd2.architect.default.md)).
-- `sdd2.delegation`: which steps run on a subagent, and on which model
-  ([default](references/sdd2.delegation.default.md)).
-- `sdd2.controllers`: the skill that is each controller, by the name the Skill tool takes
-  ([default](references/sdd2.controllers.default.md)).
+- `sdd.explore-method`: how Explore writes the spec and the implementation
+  ([default](references/sdd.explore-method.default.md)).
+- `sdd.oracle`: the Oracle's instructions, on what the product is for, for the review of every touched
+  feature ([default](references/sdd.oracle.default.md)).
+- `sdd.architect`: the Architect's instructions, on the architecture
+  ([default](references/sdd.architect.default.md)).
+- `sdd.delegation`: which steps run on a subagent, and on which model
+  ([default](references/sdd.delegation.default.md)).
+- `sdd.controllers`: the skill that is each controller, by the name the Skill tool takes
+  ([default](references/sdd.controllers.default.md)).
 
-Delegate as `sdd2.delegation` says. This session keeps the Council: it asks the questions and records the Council's
+Delegate as `sdd.delegation` says. This session keeps the Council: it asks the questions and records the Council's
 answers. Give each subagent the Architect's instructions and the references it needs; the Oracle's instructions are for the
 review in step 6. A subagent's calls to `spec` place only induced or assumed statements: the Council's words go to
 `spec` from this session (`develop.spec.md` E7). A subagent
@@ -157,7 +157,7 @@ returns a conflict with a settled statement instead of resolving it.
       its evidence, to record in `verdicts.md`; `spec` judges nothing and runs no test. Report each verdict, the gate
       result, and the command you ran with what it printed.
 6. **Review across features.** Have the Oracle review every feature the change touched, across sets, with the
-   `sdd2.oracle` instructions: a fresh subagent that did not write the work, or this session. The Oracle writes
+   `sdd.oracle` instructions: a fresh subagent that did not write the work, or this session. The Oracle writes
    no verdict. Route each finding back as reconcile work through step 2, or to the Council when a settled statement is
    involved. A finding that a collaboration is thin is no reconcile work and you write no mark: send it to `spec` as a Write,
    which records the mark row in `verdicts.md`, and ask `code` again with the mark (step 4). When a revised

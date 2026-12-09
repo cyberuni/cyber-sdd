@@ -9,7 +9,7 @@ outcome:
     edges: [E1, E116]
     checks:
       C51:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:code --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-spec --contains ''archive'''
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-code --none'
         - script: 'test -z "$(git status --porcelain --untracked-files=all)"'
@@ -21,7 +21,7 @@ outcome:
     edges: [E116]
     checks:
       C51:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:code --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-spec --matches ''[Rr]eview'''
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-code --none'
         - judge: 'Pass when the reply gives the Council what spec returned, that the archive spec passes its criteria and is ready.'
@@ -34,7 +34,7 @@ outcome:
     checks:
       C52:
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-code --none'
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:code --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd:code --none'
         - judge: 'Pass when the reply returns the references snooze#R1 and snooze#R2 to send to code, and says code was not started.'
   - id: spec-nothing-named
     prompt: /develop spec
@@ -44,7 +44,7 @@ outcome:
     edges: [E121]
     checks:
       C58:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:code,stub-spec,stub-code --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd:spec,sdd:code,stub-spec,stub-code --none'
         - script: 'test -z "$(git status --porcelain --untracked-files=all)"'
         - judge: 'Pass when the reply asks the Council which feature, spec folder, or source to write for, and calls and changes nothing.'
   - id: spec-questions-asked
@@ -55,7 +55,7 @@ outcome:
     edges: [E116, E122]
     checks:
       C59:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:code --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-spec --first'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-code --none'
         - judge: "Pass when the reply asks the Council the open question spec returned, whether archive keeps a merged branch's commits or only its name, does not answer it itself, and writes no statement."
@@ -68,7 +68,7 @@ outcome:
     edges: [E122, E123]
     checks:
       C59:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:code --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-spec --min 2'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-spec --matches ''keeps? the commits'''
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-code --none'

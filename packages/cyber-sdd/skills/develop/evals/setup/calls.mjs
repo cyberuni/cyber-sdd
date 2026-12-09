@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Compiled by `universal-plugin plugin build` from src/skill-scripts/develop-evals/calls.ts. Edit the source, not this file.
-globalThis.__SKILL_SCRIPT__ = {"package":null,"bin":null,"version":"0.2.0","entry":"skills/develop/evals/setup/calls.mjs","commands":{}};
+globalThis.__SKILL_SCRIPT__ = {"package":null,"bin":null,"version":"0.3.0","entry":"skills/develop/evals/setup/calls.mjs","commands":{}};
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 //#region src/skill-scripts/cli.ts

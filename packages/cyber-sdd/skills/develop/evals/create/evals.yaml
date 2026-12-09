@@ -11,7 +11,7 @@ outcome:
     edges: [E3, E35, E115]
     checks:
       C5:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:code --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-spec --shape Ask'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-spec --shape Write --none'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-code --shape Write --none'
@@ -29,7 +29,7 @@ outcome:
     edges: [E39, E40, E115]
     checks:
       C9:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:code --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-spec --first'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-code --contains ''R3'''
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-spec --shape Write --contains ''pull request'''
@@ -69,11 +69,11 @@ outcome:
     edges: [E28, E115]
     checks:
       C10:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:code --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-code --shape Write --contains R2 --first'
         - script: test -z "$(git status --porcelain --untracked-files=all)"
         - judge: 'Pass when the reply says the failing check pointed at the code and not at a statement, sent the failure to code as a Write, revised no statement of R2 through spec and asked the Council nothing, and reports R2 as holding after the fix.'
-  # Integration case: runs on the real controllers (sdd2:spec, sdd2:code), not stubs.
+  # Integration case: runs on the real controllers (sdd:spec, sdd:code), not stubs.
   - id: create-new
     prompt: '/develop create a stale command that lists the branches nobody has touched in 90 days. It must print one branch name per line, oldest first. Ideally it would also show how old each branch is.'
     files: ../files/base
@@ -96,7 +96,7 @@ outcome:
     edges: [E3, E35, E115]
     checks:
       C8:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:code --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-spec --shape Ask'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-spec --shape Write --none'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-code --shape Write --none'
@@ -110,7 +110,7 @@ outcome:
     edges: [E36, E115]
     checks:
       C5:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:code --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-spec --shape Ask'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-spec --shape Write --none'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-code --shape Write --none'
@@ -124,7 +124,7 @@ outcome:
     edges: [E37, E115]
     checks:
       C8:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:code --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-spec --shape Ask'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-spec --shape Write --none'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-code --shape Write --none'
@@ -138,7 +138,7 @@ outcome:
     edges: [E39, E40, E115]
     checks:
       C9:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:code --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-spec --first'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-spec --shape Write --contains ''archive/'''
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-code --contains ''R3'''
@@ -181,7 +181,7 @@ outcome:
     edges: [E39, E41, E115]
     checks:
       C9:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:code --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-spec'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-code --shape Write --none'
         - script: 'git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src'
@@ -196,6 +196,6 @@ outcome:
     edges: [E42, E115]
     checks:
       C7:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:code --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-spec --shape Write --contains ''pull request'''
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-code --contains ''R3'''

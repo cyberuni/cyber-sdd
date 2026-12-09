@@ -443,12 +443,12 @@
 			"SKILL.md front matter": "sha256:15bbd8f894842b22090f07c285a3c9d4d95459f349771386bfe22ebde2eed5ce",
 			"SKILL.md body": "sha256:8f6caa38d7f75916d92734a8435ecf5bba5ad51b65a47af88610131574f43d20",
 			"reference research.method": "sha256:2ec78a0b4b1df8a27712d51eed45e17b5abf47e21535adf6b6c62ee2b7a825ab",
-			"reference sdd2.architect": "sha256:8dfc1daf0bd0f18b2f07e35046d1e4bcbb295b4b513dc6c9969635525e9f2f80",
-			"reference sdd2.controllers": "sha256:52ebc7f7a7e416cc7fe72cecec6c85c39628ad6cf0cd162172c9c43fc5114d35",
-			"reference sdd2.delegation": "sha256:c92cb5856cff951c02c1e06c5a65c0a5b88bf9b4930aeb6949a858435e10ea36",
-			"reference sdd2.explore-method": "sha256:3ff394f08cd5176be554da09cb00ea2444a26ac80a464c1d46731d816df51bda",
-			"reference sdd2.feature-oracle": "sha256:d9a107659edf8e59aaedd177f0164744b33aec5ed3b7e5f37fe8f8edc7c5624b",
-			"reference sdd2.skill-method": "sha256:442d23eff3e9d10e1dc9c059b7215c1e2da443678e4e8ac99ba446d368fc7a37",
+			"reference sdd.architect": "sha256:8dfc1daf0bd0f18b2f07e35046d1e4bcbb295b4b513dc6c9969635525e9f2f80",
+			"reference sdd.controllers": "sha256:52ebc7f7a7e416cc7fe72cecec6c85c39628ad6cf0cd162172c9c43fc5114d35",
+			"reference sdd.delegation": "sha256:c92cb5856cff951c02c1e06c5a65c0a5b88bf9b4930aeb6949a858435e10ea36",
+			"reference sdd.explore-method": "sha256:3ff394f08cd5176be554da09cb00ea2444a26ac80a464c1d46731d816df51bda",
+			"reference sdd.oracle": "sha256:d9a107659edf8e59aaedd177f0164744b33aec5ed3b7e5f37fe8f8edc7c5624b",
+			"reference sdd.skill-method": "sha256:442d23eff3e9d10e1dc9c059b7215c1e2da443678e4e8ac99ba446d368fc7a37",
 			"evals/evals.yaml settings": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
 		}
 	}

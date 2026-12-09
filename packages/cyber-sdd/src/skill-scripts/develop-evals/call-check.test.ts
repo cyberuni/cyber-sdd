@@ -15,7 +15,7 @@ function logs(): string {
 			{ skill: 'stub-spec', args: 'Write: archive#R3 holds, on the edge verdict of its test' },
 			{ skill: 'stub-spec', args: 'Write: archive#R1 strained' },
 			{ skill: 'stub-spec', args: 'Ask: a new intent' },
-			{ skill: 'sdd2:spec', args: 'Ask: real' },
+			{ skill: 'sdd:spec', args: 'Ask: real' },
 		]),
 	)
 	writeFileSync(
@@ -57,7 +57,7 @@ describe('calls', () => {
 		expect(run(dir, '--skill', 'stub-spec', '--shape', 'Write', '--count', '1')).toBe(false)
 		expect(run(dir, '--skill', 'stub-code', '--shape', 'Write', '--none')).toBe(true)
 		expect(run(dir, '--skill', 'stub-spec', '--shape', 'Write', '--none')).toBe(false)
-		expect(run(dir, '--skill', 'sdd2:spec,sdd2:code', '--none')).toBe(false)
+		expect(run(dir, '--skill', 'sdd:spec,sdd:code', '--none')).toBe(false)
 	})
 
 	it('requires at least N matching calls with --min', () => {

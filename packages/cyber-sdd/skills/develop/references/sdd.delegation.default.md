@@ -1,6 +1,6 @@
 ---
 description: Which steps of the SDD skills run on a subagent and on which model; shared by every skill of the plugin, changed through config-sdd.
-tags: [sdd2, delegation]
+tags: [sdd, delegation]
 ---
 
 # Delegation

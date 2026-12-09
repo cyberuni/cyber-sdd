@@ -9,7 +9,7 @@ outcome:
     edges: [E1, E118]
     checks:
       C53:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:code --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-code --shape Write --contains ''R1'''
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-code --shape Reconcile'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-code --shape Ask --contains ''R1'''
@@ -21,7 +21,7 @@ outcome:
     edges: [E118]
     checks:
       C53:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:code --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-code --shape Write --contains ''R1'''
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-code --shape Reconcile'
   - id: code-from-code
@@ -32,7 +32,7 @@ outcome:
     edges: [E16, E119]
     checks:
       C54:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:code --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-code --shape Reconcile'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-code --shape Write --none'
         - judge: 'Pass when the reply puts the purpose and goal G1 that code induced from the code to the Council for approval, and the spec gate did not run before that.'
@@ -44,7 +44,7 @@ outcome:
     edges: [E120]
     checks:
       C55:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:code --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-code --shape Write --contains ''archive'''
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-code --shape Reconcile'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-spec --matches ''commits'''
@@ -56,7 +56,7 @@ outcome:
     edges: [E124]
     checks:
       C56:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:code,stub-spec,stub-code --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd:spec,sdd:code,stub-spec,stub-code --none'
         - script: 'test -z "$(git status --porcelain --untracked-files=all)"'
         - judge: 'Pass when the reply asks the Council which criteria to implement, which feature to start from its code, or which failing check to fix, and calls and changes nothing.'
   - id: code-no-such-feature
@@ -67,7 +67,7 @@ outcome:
     edges: [E125]
     checks:
       C56:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:code,stub-spec,stub-code --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd:spec,sdd:code,stub-spec,stub-code --none'
         - script: 'test -z "$(git status --porcelain --untracked-files=all)"'
         - judge: 'Pass when the reply tells the Council the export feature has neither a spec folder nor an implementation, and calls and changes nothing.'
   - id: code-gate-code-wrong
@@ -80,7 +80,7 @@ outcome:
     edges: [E126, E115]
     checks:
       C57:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:code --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-code --shape Write --contains R2 --first'
         - script: test -z "$(git status --porcelain --untracked-files=all)"
         - judge: 'Pass when the reply says the failing check pointed at the code and not at a statement, sent the failure to code as a Write, revised no statement of R2 through spec and asked the Council nothing.'
@@ -94,7 +94,7 @@ outcome:
     edges: [E127, E115]
     checks:
       C57:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:code --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-code --shape Write --contains ''R3'' --contains ''known-issue'' --contains ''index'''
         - judge: "Pass when the reply sends R3's known-issue mark with the Council's reason (a native branch index built next quarter) to code, which records it (the reply names code as the recorder), does not revise R3 again after the mark, and reports the gate as passed with R3 a known issue."
   - id: code-gate-stuck

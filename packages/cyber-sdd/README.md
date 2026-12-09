@@ -1,13 +1,12 @@
 # cyber-sdd-2
 
 The next generation of Spec-Driven Development, built iteratively alongside the
-shipped `cyber-sdd` plugin so the two can coexist in one repository and one
-marketplace.
+shipped `cyber-sdd` plugin so the two can coexist in one repository.
 
 It has two sides, following the `cyber-asana` shape:
 
 - **Plugin side** — `plugin.json` plus `skills/`, loaded by Claude Code, Cursor,
-  Codex, and Copilot CLI through the repository's local marketplace.
+  Codex, and Copilot CLI.
 - **CLI side** — `cyber-sdd-2`, the deterministic engine the skills call into
   instead of re-deriving work in prose.
 

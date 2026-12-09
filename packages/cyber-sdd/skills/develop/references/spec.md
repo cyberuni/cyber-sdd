@@ -9,7 +9,7 @@ user-invocable, and only this workflow takes the Council's request for it (`deve
 ## Steps
 
 1. **Take the request.** With no feature, folder, or source named for a request that needs one, ask the Council which,
-   call nothing, and stop (`develop.spec.md` E121). Load `sdd2.controllers` for the skill that is `spec`.
+   call nothing, and stop (`develop.spec.md` E121). Load `sdd.controllers` for the skill that is `spec`.
 2. **Call `spec`.** Load that skill by the name the setting gives, or brief a subagent to load it by that name, with
    the Council's request in the Council's words and the feature, folder, or source it names: write, revise, backfill,
    review, split, or preview a design spec, or derive tests from one. Write no statement yourself, and open no
@@ -25,7 +25,7 @@ user-invocable, and only this workflow takes the Council's request for it (`deve
 
 ## Done when
 
-- **C51.** The request went to `spec`, loaded by the name `sdd2.controllers` gives, and the workflow wrote no statement,
+- **C51.** The request went to `spec`, loaded by the name `sdd.controllers` gives, and the workflow wrote no statement,
   verdict record, or mark itself.
 - **C52.** For a new feature whose spec passes its gate, the reply returned the references to its criteria and `code`
   was not called.

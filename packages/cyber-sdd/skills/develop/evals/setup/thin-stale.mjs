@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Compiled by `universal-plugin plugin build` from src/skill-scripts/develop-evals/thin-stale.ts. Edit the source, not this file.
-globalThis.__SKILL_SCRIPT__ = {"package":null,"bin":null,"version":"0.2.0","entry":"skills/develop/evals/setup/thin-stale.mjs","commands":{}};
+globalThis.__SKILL_SCRIPT__ = {"package":null,"bin":null,"version":"0.3.0","entry":"skills/develop/evals/setup/thin-stale.mjs","commands":{}};
 import { execFileSync, spawnSync } from "node:child_process";
 import { appendFileSync, chmodSync, copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync, writeSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
@@ -456,7 +456,7 @@ function git(...args) {
 		...args
 	], { encoding: "utf8" }).trim();
 }
-/** The stub controllers a develop eval case can point `sdd2.controllers` at: name, and the controller it stands for. */
+/** The stub controllers a develop eval case can point `sdd.controllers` at: name, and the controller it stands for. */
 const stubs = [{
 	name: "stub-spec",
 	controller: "spec",
@@ -488,7 +488,7 @@ but the one below.
    (Ask, Write, or Reconcile), the feature the call names, and how many calls of that verb it has answered.
 `;
 /**
-* Installs the stub controllers as project skills and points the repository tier of `sdd2.controllers` at them, so
+* Installs the stub controllers as project skills and points the repository tier of `sdd.controllers` at them, so
 * `develop` calls the stubs, which reply with the case's canned replies: `.stub/<feature>/<controller>.md` when the
 * call names a feature that has one, else `.stub/<controller>.md`, each with optional `## Ask`, `## Write`, and
 * `## Reconcile` sections, which may be numbered (`## Ask 2`) for the Nth call of that verb. Both the skills folder
@@ -502,16 +502,16 @@ function installStubs() {
 		writeFileSync(join(folder, "SKILL.md"), stubSkill(stub));
 	}
 	mkdirSync(join(".agents", "references"), { recursive: true });
-	writeFileSync(join(".agents", "references", "sdd2.controllers.md"), `---
+	writeFileSync(join(".agents", "references", "sdd.controllers.md"), `---
 description: The controllers of the SDD workflow, for a develop eval run, stubs that reply with the case's canned replies.
-tags: [sdd2, develop, controllers]
+tags: [sdd, develop, controllers]
 ---
 
 ## Controllers
 
 ${stubs.map((stub) => `- ${stub.controller}: \`${stub.name}\``).join("\n")}
 `);
-	appendFileSync(join(git("rev-parse", "--path-format=absolute", "--git-common-dir"), "info", "exclude"), "/.agents/references/sdd2.controllers.md\n");
+	appendFileSync(join(git("rev-parse", "--path-format=absolute", "--git-common-dir"), "info", "exclude"), "/.agents/references/sdd.controllers.md\n");
 }
 //#endregion
 //#region src/skill-scripts/develop-evals/thin-mark.ts

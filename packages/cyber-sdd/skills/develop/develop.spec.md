@@ -252,7 +252,7 @@ with its shape and a colon, `Ask:`, `Write:`, or `Reconcile:` (induced; from R83
 statement text, as E15 routes it (induced; from R93).
 
 - E115 (directed, the Council, O181, from R213, parent R70, R128): the controller each call goes to is the skill the
-  setting `sdd2.controllers` names, `sdd2:spec` and `sdd2:code` by default, loaded by that name with the Skill
+  setting `sdd.controllers` names, `sdd:spec` and `sdd:code` by default, loaded by that name with the Skill
   tool; a subagent that does a controller's work loads it by the same name, and no call is made to a controller
   the setting does not name.
 

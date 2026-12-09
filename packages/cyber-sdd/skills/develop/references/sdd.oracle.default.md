@@ -1,6 +1,6 @@
 ---
 description: The Oracle's instructions for the develop workflow, what every feature a change touched is reviewed against for the product's purpose; a repository or user adds its own through config-sdd.
-tags: [sdd2, develop, oracle]
+tags: [sdd, develop, oracle]
 ---
 
 # Oracle

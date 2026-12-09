@@ -113,7 +113,7 @@ export function markKnownIssue(options: { feature: string; statement: string; id
 	git('commit', '-q', '-m', `mark ${options.feature} ${options.id} known-issue`)
 }
 
-/** The stub controllers a develop eval case can point `sdd2.controllers` at: name, and the controller it stands for. */
+/** The stub controllers a develop eval case can point `sdd.controllers` at: name, and the controller it stands for. */
 const stubs = [
 	{ name: 'stub-spec', controller: 'spec', role: 'spec controller' },
 	{ name: 'stub-code', controller: 'code', role: 'implementation controller' },
@@ -142,7 +142,7 @@ but the one below.
 `
 
 /**
- * Installs the stub controllers as project skills and points the repository tier of `sdd2.controllers` at them, so
+ * Installs the stub controllers as project skills and points the repository tier of `sdd.controllers` at them, so
  * `develop` calls the stubs, which reply with the case's canned replies: `.stub/<feature>/<controller>.md` when the
  * call names a feature that has one, else `.stub/<controller>.md`, each with optional `## Ask`, `## Write`, and
  * `## Reconcile` sections, which may be numbered (`## Ask 2`) for the Nth call of that verb. Both the skills folder
@@ -157,10 +157,10 @@ export function installStubs(): void {
 	}
 	mkdirSync(join('.agents', 'references'), { recursive: true })
 	writeFileSync(
-		join('.agents', 'references', 'sdd2.controllers.md'),
+		join('.agents', 'references', 'sdd.controllers.md'),
 		`---
 description: The controllers of the SDD workflow, for a develop eval run, stubs that reply with the case's canned replies.
-tags: [sdd2, develop, controllers]
+tags: [sdd, develop, controllers]
 ---
 
 ## Controllers
@@ -170,6 +170,6 @@ ${stubs.map((stub) => `- ${stub.controller}: \`${stub.name}\``).join('\n')}
 	)
 	appendFileSync(
 		join(git('rev-parse', '--path-format=absolute', '--git-common-dir'), 'info', 'exclude'),
-		'/.agents/references/sdd2.controllers.md\n',
+		'/.agents/references/sdd.controllers.md\n',
 	)
 }

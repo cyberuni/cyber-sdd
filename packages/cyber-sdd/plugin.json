@@ -1,6 +1,6 @@
 {
 	"$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-	"name": "sdd2",
+	"name": "sdd",
 	"displayName": "Cyber SDD 2",
 	"version": "0.3.0",
 	"description": "Spec-Driven Development, second generation — the SDD process plugin and its CLI.",

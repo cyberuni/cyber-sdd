@@ -3,7 +3,7 @@ name: config-sdd
 description: "Shows or changes how the SDD plugin behaves in this repository or for you alone. Configure SDD, add the Oracle's or the Architect's own instructions, change how explore builds or which model does the writing, set a value such as `flakyReruns`, or show the current SDD settings, as in \"/config-sdd add our layering rules for the Architect\" or \"/config-sdd show\"."
 argument-hint: "[show | <setting> <change>]"
 metadata:
-  references: "sdd2.oracle sdd2.architect sdd2.explore-method sdd2.delegation sdd2.skill-method sdd2.controllers research.method"
+  references: "sdd.oracle sdd.architect sdd.explore-method sdd.delegation sdd.skill-method sdd.controllers research.method"
 ---
 
 # Config SDD
@@ -16,12 +16,12 @@ applies to every skill that reads it, not to one skill.
 
 | Setting | What it changes | Loaded by |
 | --- | --- | --- |
-| `sdd2.oracle` | what the workflow reviews every touched feature against for the product's purpose | the workflow (`develop`) |
-| `sdd2.architect` | what each rung a change touches is checked against for the architecture | the workflow skills, writing and gates |
-| `sdd2.delegation` | which steps run on a subagent, and on which model | the workflow skills |
-| `sdd2.explore-method` | when and how explore builds while it writes the spec | the workflow skills, explore |
-| `sdd2.skill-method` | how an agent skill in the implementation is built or changed | `code`: write |
-| `sdd2.controllers` | the skill that is the spec controller and the one that is the implementation controller, by name | the workflow (`develop`) |
+| `sdd.oracle` | what the workflow reviews every touched feature against for the product's purpose | the workflow (`develop`) |
+| `sdd.architect` | what each rung a change touches is checked against for the architecture | the workflow skills, writing and gates |
+| `sdd.delegation` | which steps run on a subagent, and on which model | the workflow skills |
+| `sdd.explore-method` | when and how explore builds while it writes the spec | the workflow skills, explore |
+| `sdd.skill-method` | how an agent skill in the implementation is built or changed | `code`: write |
+| `sdd.controllers` | the skill that is the spec controller and the one that is the implementation controller, by name | the workflow (`develop`) |
 | `research.method` | how a spec's idea, feasibility, and prior art are researched | `spec`: write |
 
 ## Value settings

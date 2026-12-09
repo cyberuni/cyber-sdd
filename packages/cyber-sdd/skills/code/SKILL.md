@@ -3,7 +3,7 @@ name: code
 description: By name only
 user-invocable: false
 metadata:
-  references: "sdd2.skill-method sdd2.architect"
+  references: "sdd.skill-method sdd.architect"
 ---
 
 # Code
@@ -39,9 +39,9 @@ the feature.
 ## Write
 
 1. Read each referenced criterion in the spec, and the spec's Non-goals.
-2. Plan the split (code.spec.md E8), as the Architect. Load `sdd2.architect` with the `reference` skill of
+2. Plan the split (code.spec.md E8), as the Architect. Load `sdd.architect` with the `reference` skill of
    `cyber-agentkit`, passing this skill's folder as the default
-   ([default](references/sdd2.architect.default.md)); when it cannot be loaded, read the default, and add the
+   ([default](references/sdd.architect.default.md)); when it cannot be loaded, read the default, and add the
    project's own architecture concerns. From the design criteria and those concerns, decide which pieces of the
    implementation change or are added, each with its own functional spec. Write the realization, as the Architect
    (code.spec.md E15): for each referenced design criterion, a collaboration graph over those pieces. The edges
@@ -56,9 +56,9 @@ the feature.
    E9): its intent, derived from the design criteria, then its criteria. Only then go to step 4.
 4. As the Builder, change the code and tests so each criterion is met, and cite each edge of the realization: the
    called piece's intent part, or the integration test. Change nothing the criteria do not reach. When the code is an
-   agent skill (a `SKILL.md` and its folder), build or change it by `sdd2.skill-method`: load it with the `reference`
+   agent skill (a `SKILL.md` and its folder), build or change it by `sdd.skill-method`: load it with the `reference`
    skill of `cyber-agentkit`, or, when that cannot run, read its
-   [default](references/sdd2.skill-method.default.md).
+   [default](references/sdd.skill-method.default.md).
 5. Validate the realization you wrote: run `node <this skill's folder>/scripts/select.mjs --check <feature> --design
    R1,R2` over the design criteria you were given (`src/realization/check.spec.md`). It reads the file from disk, so a
    new, untracked `realization.md` is checked as any other is; never decide that it exists or is right by `git diff`.
@@ -93,7 +93,7 @@ removed. Return those changes, so the workflow reconciles them.
    E26). A departure the change did not cause, such as one already in other code, is proposed apart from the change
    and left unchanged (E27).
 5. Check the changed code's structure against the architecture with a fresh subagent that has not seen the change's
-   reasoning (E25): brief it to read this `SKILL.md` and the `sdd2.architect` reference you loaded for Write, and to
+   reasoning (E25): brief it to read this `SKILL.md` and the `sdd.architect` reference you loaded for Write, and to
    report each departure it finds in the changed code, with the file and the concern. Reconcile what it reports as
    step 4 says.
 6. Decide whether the change is conservative: it is when the induced statements agree with every settled statement.
@@ -208,7 +208,7 @@ criteria a change touches (code.spec.md E65 to E77). Read the realization yourse
   Council.
 - **C3.** No subagent judged a criterion, the gate's verdict rows carry the commit the check ran at and the hashes
   of their inputs, and no failure without a reproducing run, where one is required, counted.
-- **C4.** When the code a Write changed is an agent skill, it was built or changed by the method `sdd2.skill-method`
+- **C4.** When the code a Write changed is an agent skill, it was built or changed by the method `sdd.skill-method`
   names (by default, the `skill` skill of `cyber-agentkit`), not edited by hand.
 - **C5.** On Ask with a feature to delete, the reply gave the feature's code and tests, each part another feature also
   uses, and each reference to the feature in other features' code, tests, or documents, and nothing changed.

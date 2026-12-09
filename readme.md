@@ -18,10 +18,10 @@ Part of [civitas](https://cyber-uni.github.io/civitas/), a self-contained system
 ## Install
 
 ```bash
-claude plugin marketplace add cyberuni/cyber-sdd
-claude plugin install sdd@cyber-sdd
-claude plugin install aced@cyber-sdd
-claude plugin install quill@cyber-sdd
+claude plugin marketplace add cyber-uni/marketplace
+claude plugin install sdd@cyber-uni
+claude plugin install aced@cyber-uni
+claude plugin install quill@cyber-uni
 ```
 
 ## Documentation

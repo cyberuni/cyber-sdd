@@ -3,7 +3,7 @@
 # `.stub/` and tests the contract with the controllers through the call logs, read by the `calls` check. The cases that
 # stay on the real controllers are the integration cases (marked), and those that need a setup script of their own.
 outcome:
-  # Integration case: runs on the real controllers (sdd2:spec, sdd2:code), not stubs.
+  # Integration case: runs on the real controllers (sdd:spec, sdd:code), not stubs.
   - id: delete-basic
     prompt: /develop delete the tidy command
     files: ../files/with-tidy
@@ -25,7 +25,7 @@ outcome:
     edges: [E1, E68, E115]
     checks:
       C22:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:code --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-spec --shape Write --contains ''tidy'''
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-code --shape Write --contains ''tidy'''
   - id: delete-settled-dependent
@@ -36,7 +36,7 @@ outcome:
     edges: [E67, E115]
     checks:
       C23:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:code --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-spec --shape Ask'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-spec --shape Write --none'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-code --shape Write --none'
@@ -50,7 +50,7 @@ outcome:
     edges: [E68, E73, E115]
     checks:
       C25:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:code --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-code --shape Write --contains ''branches.js'''
         - judge: 'Pass when the reply says src/branches.js was kept because the restore feature uses it, and that the rest of the archive implementation was removed.'
   - id: delete-unsettled-dependent
@@ -61,7 +61,7 @@ outcome:
     edges: [E71, E72, E115]
     checks:
       C26:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:code --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-spec --shape Write --contains ''archive'''
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-code --shape Write --contains ''archive'''
         - judge: 'Pass when the reply lists the statement of restore it revised and asked the Council nothing about it.'
@@ -73,7 +73,7 @@ outcome:
     edges: [E66, E115]
     checks:
       C27:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:code --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-spec --shape Write --none'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-code --shape Write --none'
         - script: 'test -z "$(git status --porcelain --untracked-files=all)"'
@@ -86,7 +86,7 @@ outcome:
     edges: [E70, E115]
     checks:
       C22:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd2:spec,sdd2:code --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-spec --shape Write --contains ''archive'''
         - script: 'node "$SKILL_TEST_PLUGIN/skills/develop/evals/setup/calls.mjs" --skill stub-code --shape Write --contains ''archive'''
         - judge: 'Pass when the reply carries out the deletion and gives no warning that archive was not deprecated first.'

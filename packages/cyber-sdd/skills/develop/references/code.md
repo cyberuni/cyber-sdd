@@ -8,7 +8,7 @@ words, such as "implement R3 of the archive spec", without the verb.
 
 ## Before the loop
 
-1. **Take the request.** With nothing named, ask the Council which, call nothing, and stop (`develop.spec.md` E124). Load `sdd2.controllers` for the skills
+1. **Take the request.** With nothing named, ask the Council which, call nothing, and stop (`develop.spec.md` E124). Load `sdd.controllers` for the skills
    that are `spec` and `code`.
 2. **Find the feature.** Take the feature as [update](update.md) step 2 does, and stop when it has neither a spec folder
    nor an implementation: tell the Council, call nothing, and change nothing (`develop.spec.md` E125).

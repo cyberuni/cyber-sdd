@@ -225,9 +225,9 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   precedence (R175). Each is TS under the package's `src/`, its criteria are its vitest tests (R167), and the skills
   call it as a skill script or a `cyber-sdd-2` subcommand instead of working the rule out. An agent keeps only the
   judgment: which criteria a change touches, and placing the Council's marks. The skills that call it are built with
-  the `sdd2.skill-method` setting (R128), `cyber-agentkit:skill`. This list is a set of instances of R194, not a
+  the `sdd.skill-method` setting (R128), `cyber-agentkit:skill`. This list is a set of instances of R194, not a
   closed list.
-- R188 (directed, the Council 2026-12-03, Q132 O125): sdd2 declares `repobuddy` as a dependency, as it declares
+- R188 (directed, the Council 2026-12-03, Q132 O125): sdd declares `repobuddy` as a dependency, as it declares
   `cyber-agentkit` (`dependencies` in `plugin.json`): `/develop save` and `/develop resume` save and resume through
   `repobuddy:checkpoint`.
 - R185 (directed, the Council 2026-12-01, Q118 O99; revises R112 and O72; serves R113, R105; superseded in part, Q138, O157, O158, and Q140, 2026-12-03, see its last sentence): A mapping row the Oracle
@@ -339,10 +339,10 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   row records the hashes of its inputs (R196), so it is stale when the realization or the criterion changes. The
   workflow still never reads `realization.md` (R189), and controllers still never talk to each other (R192).
 - R213 (directed, the Council 2026-12-04, O181; Q161 O185, 2026-12-04: a reference setting; serves R70, R128): `develop` resolves its controllers by the setting
-  `sdd2.controllers`, which defaults to `sdd2:spec` and `sdd2:code`, and calls each controller by name with the
+  `sdd.controllers`, which defaults to `sdd:spec` and `sdd:code`, and calls each controller by name with the
   Skill tool. An eval case can then point the setting at stub controller skills in its fixture, so the develop evals
   test the call shapes and the handling of the replies, the contract, and not the controllers again, which cuts
-  tokens. `sdd2.controllers` is a reference setting, layered plugin, user, repo, and managed like `sdd2.skill-method`,
+  tokens. `sdd.controllers` is a reference setting, layered plugin, user, repo, and managed like `sdd.skill-method`,
   not a `config.json` value.
 - R214 (directed, the Council 2026-12-08, Q169 O191, amends O79; serves R167, R169): A vitest test covers a functional
   spec's edge when the test decides exactly what the edge says, as when a script subcommand fully decides it. Its title
@@ -404,7 +404,7 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   shape, such as `implement`'s Write.
 - R224 (directed, the Council 2026-12-08, Q191 O257, Q200 O267; serves R220): The plugin's controllers include `spec`
   and `code`. There is one controller per set, never one per technology. `code` builds each kind of artifact by a
-  method reference for that kind, generalizing `sdd2.skill-method`, which a repository changes with the `reference`
+  method reference for that kind, generalizing `sdd.skill-method`, which a repository changes with the `reference`
   skill's customize. The parts no reference can change, how checks run and which tests a criterion selects, are runner
   adapters in code. A set with its own criteria and its own clock, such as end-to-end tests, gets its own controller.
 - R225 (directed, the Council 2026-12-08, Q208, F98): A workflow owns a set only if it can write it, and owning a set
@@ -432,7 +432,7 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   places the Oracle at is `implement`; a narrow workflow that needs no Oracle runs none.
 - R116 (directed, P27; serves R105): The Oracle never writes a verdict. Its findings go back through the workflow as
   reconcile work, or to the Council when a settled statement is involved (R53).
-- R117 (directed, P29; revised by the Council 2026-12-08, Q186 O231; was: the reference was named `sdd2.feature-oracle`; serves R105): The Oracle's instructions are the reference `sdd2.oracle`, which the
+- R117 (directed, P29; revised by the Council 2026-12-08, Q186 O231; was: the reference was named `sdd2.feature-oracle`; serves R105): The Oracle's instructions are the reference `sdd.oracle`, which the
   workflow loads and a repository or user may add to.
 - R118 (retired, the Council 2026-12-03, O157 and O158; was: the rows of `mapping.md` carry their own state, assumed until the Council or a later induction settles them): Retired with `mapping.md`, which `realization.md` replaces (R190).
   The ID is not reused.

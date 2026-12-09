@@ -1,4 +1,4 @@
-// The deterministic verdict rules of the sdd2 parent spec (R184). Each function is one rule; an agent supplies the
+// The deterministic verdict rules of the sdd parent spec (R184). Each function is one rule; an agent supplies the
 // judgment (which criteria a change touches, the Council's marks) and calls these for the rest.
 
 export const VERDICTS = [

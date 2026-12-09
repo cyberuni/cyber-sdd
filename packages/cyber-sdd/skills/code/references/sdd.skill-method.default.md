@@ -1,6 +1,6 @@
 ---
 description: How the SDD implementation controller builds or changes an agent skill; changed through config-sdd.
-tags: [sdd2, code, skill]
+tags: [sdd, code, skill]
 ---
 
 # Skill method

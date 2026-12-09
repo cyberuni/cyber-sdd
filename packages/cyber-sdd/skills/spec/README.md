@@ -69,5 +69,5 @@ are in the research record under [Research](#research).
 
 ## Install
 
-Ships with the `sdd2` plugin (`cyber-sdd-2`, not yet published). Install it from this repository's local marketplace;
-the skill is then available as `sdd2:spec`.
+Ships with the `sdd` plugin (`cyber-sdd-2`, not yet published). Install it from this repository's local marketplace;
+the skill is then available as `sdd:spec`.

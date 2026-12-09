@@ -1,9 +1,9 @@
 ---
-description: How the SDD implementation controller builds or changes an agent skill; changed through config-sdd.
-tags: [sdd, code, skill]
+description: How the SDD Builder builds or changes an agent skill, a piece of the agent set; changed through config-sdd.
+tags: [sdd, builder, agent, skill]
 ---
 
-# Skill method
+# Builder: agent skill
 
 Build or change an agent skill (a `SKILL.md` and its folder) with the `skill` skill of `cyber-agentkit`: its `create`
 command for a new skill, and its `update` command for an existing one. Pass the referenced criteria as the change.

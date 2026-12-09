@@ -436,13 +436,13 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
 - R183 (directed, the Council 2026-12-01, Q111: "generally yes, and when the Council invoke the controller skill (spec, implement) directly, no workflow is involved and the controller just write"; revised by the Council 2026-12-08, Q180 O217, R216; serves R173, R82): The Council's
   `known-issue` mark is written by the controller that owns the verdict record: `code` for a functional row,
   `spec` for a design row. Within the workflow, the workflow takes the Council's mark and sends it to that controller.
-- R184 (directed, the Council 2026-12-01, P36: "yes, and the skill should be develop with /cyber-agentkit:skill"; revised by the Council, Q134 O133, 2026-12-03; serves R167, R70, R194): A verdict rule that needs no judgment is code, not instructions: the roll-up order (R174, R181),
+- R184 (directed, the Council 2026-12-01, P36: "yes, and the skill should be develop with /cyber-agentkit:skill"; revised by the Council, Q134 O133, 2026-12-03; revised by an agent from the Council's decision Q239 O378, 2026-12-09, parent R240; was: the `sdd.skill-method` setting; serves R167, R70, R194): A verdict rule that needs no judgment is code, not instructions: the roll-up order (R174, R181),
   which verdicts pass a gate (K9), staleness of a row (R82, R176), whether a failure is already there at the base
   (R103), leaving `flaky` (R172), a `declined` that stands (R177), a known issue that clears (R182), and the config
   precedence (R175). Each is TS under the package's `src/`, its criteria are its vitest tests (R167), and the skills
   call it as a skill script or a `cyber-sdd-2` subcommand instead of working the rule out. An agent keeps only the
   judgment: which criteria a change touches, and placing the Council's marks. The skills that call it are built with
-  the `sdd.skill-method` setting (R128), `cyber-agentkit:skill`. This list is a set of instances of R194, not a
+  the `sdd.builder.agent.skill` setting (R128, R240), `cyber-agentkit:skill`. This list is a set of instances of R194, not a
   closed list.
 - R188 (directed, the Council 2026-12-03, Q132 O125; revised by an agent from the Council's decision Q219 O321,
   2026-12-09, parent R227; was: /develop save and /develop resume): sdd declares `repobuddy` as a dependency, as it
@@ -556,11 +556,11 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   mark with the Ask, such as `feature-a#R1, R2? thin: R1`, and `code` returns a thin criterion `unevaluated`. The
   row records the hashes of its inputs (R196), so it is stale when the realization or the criterion changes. The
   workflow still never reads `realization.md` (R189), and controllers still never talk to each other (R192).
-- R213 (directed, the Council 2026-12-04, O181; Q161 O185, 2026-12-04: a reference setting; serves R70, R128): `implement` resolves its controllers by the setting
+- R213 (directed, the Council 2026-12-04, O181; Q161 O185, 2026-12-04: a reference setting; revised by an agent from the Council's decision Q239 O378, 2026-12-09, parent R240; was: layered like `sdd.skill-method`; serves R70, R128): `implement` resolves its controllers by the setting
   `sdd.controllers`, which defaults to `sdd:spec` and `sdd:code`, and calls each controller by name with the
   Skill tool. An eval case can then point the setting at stub controller skills in its fixture, so the implement evals
   test the call shapes and the handling of the replies, the contract, and not the controllers again, which cuts
-  tokens. `sdd.controllers` is a reference setting, layered plugin, user, repo, and managed like `sdd.skill-method`,
+  tokens. `sdd.controllers` is a reference setting, layered plugin, user, repo, and managed like `sdd.builder.agent.skill`,
   not a `config.json` value.
 - R214 (directed, the Council 2026-12-08, Q169 O191, amends O79; serves R167, R169): A vitest test covers a functional
   spec's edge when the test decides exactly what the edge says, as when a script subcommand fully decides it. Its title
@@ -628,9 +628,9 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   both. `skills/skills.spec.md` records the name's history. The eval records that carry the controller's old ID are
   refreshed before the workflow has any. A check in `pnpm verify` flags `implement` used with a controller's call
   shape, such as `implement`'s Write.
-- R224 (directed, the Council 2026-12-08, Q191 O257, Q200 O267; serves R220): The plugin's controllers include `spec`
+- R224 (directed, the Council 2026-12-08, Q191 O257, Q200 O267; serves R220; revised by an agent from the Council's decision Q239 O378, 2026-12-09, parent R240; was: generalizing `sdd.skill-method`): The plugin's controllers include `spec`
   and `code`. There is one controller per set, never one per technology. `code` builds each kind of artifact by a
-  method reference for that kind, generalizing `sdd.skill-method`, which a repository changes with the `reference`
+  method reference for that kind, generalizing `sdd.builder.agent.skill`, which a repository changes with the `reference`
   skill's customize. The parts no reference can change, how checks run and which tests a criterion selects, are runner
   adapters in code. A set with its own criteria and its own clock, such as end-to-end tests, gets its own controller.
 - R225 (directed, the Council 2026-12-08, Q208, F98): A workflow owns a set only if it can write it, and owning a set

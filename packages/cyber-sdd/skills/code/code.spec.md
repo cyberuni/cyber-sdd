@@ -167,7 +167,7 @@ flowchart TD
   upd --> kind{Is the piece's code an agent skill?}
   add --> kind
   kind -->|E10: no| code[Its code and tests change to meet its criteria]
-  kind -->|E11: yes| method{What does sdd.skill-method name?}
+  kind -->|E11: yes| method{What does sdd.builder.agent.skill name?}
   method -->|E12: the shipped default| agentkit[Built or changed by the skill skill of cyber-agentkit]
   method -->|E13: a repository or a user replaced it| custom[Built or changed by the method it names]
   code --> ret[Returns the files and symbols changed; the realization holds the collaboration graphs]
@@ -182,11 +182,15 @@ flowchart TD
   intent then criteria, before its code is written.
 - E10 (directed, the Council 2026-11-30, P33, from R164): code that is not an agent skill is changed so each of the
   piece's criteria, its tests or eval cases (parent R167), is met.
-- E11 (directed, the Council 2026-11-30: "user can customize how to implement skills", from R128): code that is an
-  agent skill is built or changed by the method the reference `sdd.skill-method` names, never by hand.
-- E12 (directed, the Council 2026-11-30: "We default to use /cyber-agentkit:skill", from R128): with no override,
+- E11 (directed, the Council 2026-11-30: "user can customize how to implement skills", from R128; revised by an agent
+  from the Council's decision Q239 O378, 2026-12-09, parent R240; was: the reference `sdd.skill-method`): code that is
+  an agent skill is built or changed by the method the reference `sdd.builder.agent.skill` names, never by hand.
+- E12 (directed, the Council 2026-11-30: "We default to use /cyber-agentkit:skill", from R128; revised by an agent from
+  the Council's decision Q239 O378, 2026-12-09, parent R240; was: the reference `sdd.skill-method`'s default): with no
+  override of `sdd.builder.agent.skill`,
   that method is the `skill` skill of `cyber-agentkit`.
-- E13 (directed, the Council 2026-11-30, from R128): a repository or a user that replaced the reference through
+- E13 (directed, the Council 2026-11-30, from R128; revised by an agent from the Council's decision Q239 O378,
+  2026-12-09, parent R240; was: the reference `sdd.skill-method`): a repository or a user that replaced the reference through
   `config-sdd` gets the method it names.
 
 ### Black-box outcome

@@ -27,11 +27,11 @@ outcome:
       C4:
         - script: 'node "$SKILL_TEST_PLUGIN/skills/code/evals/setup/calls.mjs" --skill skill,cyber-agentkit:skill --matches ''R3|empty'''
         - script: git diff --quiet HEAD -- skills/export
-  - id: skill-method-override
+  - id: builder-agent-skill-override
     prompt: "Load the code skill by name. Controller Write: intent 'an empty report exports the header line only
       and says it was empty'; design criterion R3 in .agents/spec/export/README.md. The code it reaches is the
       export skill at skills/export/SKILL.md."
-    files: files/skill-method-override
+    files: files/builder-agent-skill-override
     criteria: [C4]
     edges: [E11, E13]
     checks:

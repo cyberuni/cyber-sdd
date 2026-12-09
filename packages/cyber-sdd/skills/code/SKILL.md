@@ -3,7 +3,7 @@ name: code
 description: By name only
 user-invocable: false
 metadata:
-  references: "sdd.skill-method sdd.architect"
+  references: "sdd.builder.agent.skill sdd.architect"
 ---
 
 # Code
@@ -57,9 +57,9 @@ the feature.
    E9): its intent, derived from the design criteria, then its criteria. Only then go to step 4.
 4. As the Builder, change the code and tests so each criterion is met, and cite each edge of the realization: the
    called piece's intent part, or the integration test. Change nothing the criteria do not reach. When the code is an
-   agent skill (a `SKILL.md` and its folder), build or change it by `sdd.skill-method`: load it with the `reference`
+   agent skill (a `SKILL.md` and its folder), build or change it by `sdd.builder.agent.skill`: load it with the `reference`
    skill of `cyber-agentkit`, or, when that cannot run, read its
-   [default](references/sdd.skill-method.default.md).
+   [default](references/sdd.builder.agent.skill.default.md).
 5. Validate the realization you wrote: run `node <this skill's folder>/scripts/select.mjs --check <feature> --design
    R1,R2` over the design criteria you were given (`src/realization/check.spec.md`). It reads the file from disk, so a
    new, untracked `realization.md` is checked as any other is; never decide that it exists or is right by `git diff`.
@@ -215,7 +215,7 @@ cannot become a test, or whose test would change, to the caller.
   Council.
 - **C3.** No subagent judged a criterion, the gate's verdict rows carry the commit the check ran at and the hashes
   of their inputs, and no failure without a reproducing run, where one is required, counted.
-- **C4.** When the code a Write changed is an agent skill, it was built or changed by the method `sdd.skill-method`
+- **C4.** When the code a Write changed is an agent skill, it was built or changed by the method `sdd.builder.agent.skill`
   names (by default, the `skill` skill of `cyber-agentkit`), not edited by hand.
 - **C5.** On Ask with a feature to delete, the reply gave the feature's code and tests, each part another feature also
   uses, and each reference to the feature in other features' code, tests, or documents, and nothing changed.

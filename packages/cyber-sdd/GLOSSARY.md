@@ -28,7 +28,7 @@ makes no sense if a strain is a kind of connection.
 
 ```mermaid
 flowchart LR
-  spec["{ spec }"] --- conn(("connection")) --- impl["{ code, test, story }"]
+  spec["{ spec }"] --- conn(("connection")) --- impl["{ code, agent }"]
   conn -.- s1["strain on criterion b: incompleteness"]
   conn -.- s2["strain on criterion d: obligation"]
 ```
@@ -84,7 +84,7 @@ the repair, never of the connection. Connections are undirected, and direction b
 the delta landed. Amending criteria restores a relation as legitimately as amending the
 implementation, which is why an upward repair needs an authority check rather than a prohibition.
 
-**downward repair**: the delta landed in `{code, test, story}`, and the repair is made there too.
+**downward repair**: the delta landed in `{code, agent}`, and the repair is made there too.
 The ordinary case.
 
 **upward repair**: the delta landed in the implementation set, and the repair is made on `{spec}`
@@ -93,8 +93,8 @@ graded rather than waved through.
 
 ```mermaid
 flowchart LR
-  d["delta lands in { code, test, story }"] --> q{"which end is repaired?"}
-  q -- "downward" --> dn["amend { code, test, story }"]
+  d["delta lands in { code, agent }"] --> q{"which end is repaired?"}
+  q -- "downward" --> dn["amend { code, agent }"]
   q -- "upward" --> up["amend criteria in { spec }, graded by owner"]
   dn --> ok["relation restored"]
   up --> ok

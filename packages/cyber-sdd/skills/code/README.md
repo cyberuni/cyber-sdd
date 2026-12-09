@@ -1,7 +1,8 @@
 # code
 
 Controls a feature's implementation set: it writes the code that meets the criteria referenced from above, induces
-statements from code that changed, keeps the code's interfaces consistent, holds the feature's realization, and runs the tests and evals that decide whether the criteria are met, answering per design criterion. It is called by name by
+statements from code that changed, keeps the code's interfaces consistent, holds the feature's realization, and runs the tests and evals that decide whether the criteria are met, answering per design criterion. It also derives
+tests from a spec, one native test per criterion ID, when `implement` asks for them (the Council 2026-12-09, Q222 O335). It is called by name by
 the entry point, [sdd](../sdd/README.md), and the workflow, [implement](../implement/README.md), never by the Council (the Council 2026-12-08, R216). It writes no statement; that is the `spec` skill.
 
 ## Research

@@ -18,14 +18,13 @@ Called by name by the entry point (`sdd`) and the workflow (`implement`); not us
 
 ## When the workflow calls it
 
-The Council asks the workflow for these; the workflow calls this skill by name.
+The Council asks the entry point, `sdd`, for these; the entry point calls this skill by name.
 
 - Spec a new capability, or backfill a spec for code that already exists.
 - Change what an existing spec says.
 - Judge whether a spec is good, or ready.
 - Split a spec that has grown past what its readers need.
 - Preview a whole spec at once, and test it by building from it before settling it.
-- Derive tests from a spec.
 
 Part of SDD 2 (`cyber-sdd-2`). It covers the design spec only; the functional spec beneath it is not built yet. A
 node of a first-generation SDD project spec (under `.agents/specs/`, with a `.feature` suite) belongs to the `sdd`
@@ -56,10 +55,8 @@ plugin's `start-mission`, not here.
   that only moves text.
 - **Placement** keeps outcomes in the design spec and moves encodings (names, codes, exit numbers, fields, flag
   syntax, wording) to the functional spec and tests beneath it, unless the actor needs that particular encoding.
-- **Derive tests** turns each criterion into a native, deterministic test of the project's own test stack, named by
-  its criterion ID. Criteria of a skill-instruction use case are checked by an eval run of the skill instead. A test
-  may pin an encoding the spec leaves open; changing what an existing test asserts goes to the owner. A criterion
-  whose verdict flipped on an unchanged state goes back to Write to split its graph path.
+- Deriving tests from a spec moved to `code`, which owns the test set for `implement` (the Council 2026-12-09, Q222
+  O335). A criterion whose verdict flipped on an unchanged state goes back to Write to split its graph path.
 - **Validate** (V1 to V14 in [`SKILL.md`](SKILL.md#validate)) is the self-check before handoff and the re-check a cold
   reader runs against the spec folder.
 

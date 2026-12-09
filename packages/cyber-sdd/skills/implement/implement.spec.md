@@ -129,7 +129,7 @@ flowchart TD
   Im -->|E118: criteria to implement| ic[code Write, then Reconcile, then its gate over the touched design criteria, with the statements Reconcile induced handed to spec]
   Im -->|E119: a feature starts from existing code| fc[code Reconcile only, with the induced purpose and goals returned for the Council before the spec gate]
   Im -->|E120: a check fails after the workflow handed off| fx[code Write of the fix, then Reconcile, with its statements sent up through spec, then its gate]
-  Im -->|E137: tests to derive from a spec| dt[spec's Write asks for the tests, as its Derive tests mode says, then the gate]
+  Im -->|E137: tests to derive from a spec| dt[code's Write asks for the tests, as its Derive tests part says, then the gate]
   Im -->|E126: a gate fails| gf[The failure is routed as any failed gate is, to spec, the Council, or code, and revised while fewer than two revisions have left it]
   Im -->|E127: the Council marks a failing criterion known-issue, with its reason| km[The mark goes to the controller that owns the verdict record, and the criterion passes the gate]
   Im -->|E128: two revisions left the same failure| st[Revising stops, and the Council gets the failure with the failing lines]
@@ -150,9 +150,13 @@ flowchart TD
 - E120 (directed, the Council 2026-12-08, Q177 O211, from retired `code.spec.md` E53, directed by the Council
   2026-11-29): a failure found after handoff, such as a failing CI check, is fixed through SDD: `code` Write of the
   fix, Reconcile induces its statements and returns them for `spec`, then the gate runs.
-- E137 (assumed, from parent R222 and `spec.spec.md`'s Derive tests mode): a request to derive tests from a spec reaches
-  this workflow, which owns the test set; it sends `spec` a Write that asks for the tests, which `spec` writes as its
-  Derive tests mode says, and then runs the gate. The workflow writes no test itself.
+- E137 (directed, the Council 2026-12-09, Q222 O335: derive tests belongs to `implement`, which owns `{test}`, carried
+  out by the controller `code`; was, assumed: a request to derive tests from a spec reaches this workflow, which owns
+  the test set; it sends `spec` a Write that asks for the tests, which `spec` writes as its Derive tests mode says, and
+  then runs the gate): a request to derive tests from a spec reaches this workflow, which owns the test set; it sends
+  `code` a Write that asks for the tests of the referenced criteria, which `code` writes as its Derive tests part says
+  (`code.spec.md` E116 to E118), and then runs the gate. A criterion `code` returns as unable to become a test goes to
+  `spec`'s Write. The workflow writes no test itself.
 - E126 (induced, from E26 to E29 and `references/create.md` When a gate fails; F79): a gate that fails in this route is handled as any failed gate is: by its evidence, to `spec`, the Council, or `code`, and revised again while
   fewer than two revisions have left it.
 - E127 (induced, from E96, parent R183; F79): the Council's `known-issue` mark of a criterion that fails in this route, with its reason, goes to the controller that owns the verdict record, which writes it; the criterion passes the

@@ -108,10 +108,13 @@ describe('each skill script serves only the subcommands its skill calls (R202)',
 		expect(runIn('spec', cwd, 'hash', '--input', 'a.md').code).toBe(0)
 		expect(runIn('spec', cwd, 'gate', 'holds').code).toBe(2)
 		expect(runIn('config-sdd', cwd, 'gate', 'holds').code).toBe(2)
-		for (const sub of ['validate', 'lint', 'statement', 'next-id', 'repair', 'conservative', 'deprecate', 'facts']) {
+		for (const sub of ['lint', 'statement', 'next-id', 'repair', 'conservative', 'deprecate', 'facts']) {
 			expect(runIn('code', cwd, sub).err).toContain(`unknown subcommand: ${sub}`)
 			expect(runIn('implement', cwd, sub).code).toBe(2)
 		}
+		// code runs validate for V12 after it derives tests (code.spec.md E116, Q222 O335)
+		expect(runIn('code', cwd, 'validate').err).not.toContain('unknown subcommand')
+		expect(runIn('implement', cwd, 'validate').code).toBe(2)
 		expect(runIn('config-sdd', cwd, 'config', 'get', 'flakyReruns').code).toBe(0)
 	})
 })

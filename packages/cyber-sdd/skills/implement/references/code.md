@@ -14,9 +14,10 @@ failing check, or a spec to derive tests from. The caller already asked the Coun
    and goals it induced to the caller, for the Council's approval before the spec gate (E119, E129).
 3. **Fix a failing check.** For a failure found after a hand-off, call `code`'s Write of the fix, then Reconcile, send
    the statements it induces up through `spec`, then run the gate as step 1 does (E120).
-4. **Derive tests.** For tests to derive from a spec, send `spec` a Write that asks it to derive them, with the
-   references to the criteria; `spec` writes them as its Derive tests mode says. Then run the gate as step 1 does.
-   Write no test yourself (E137).
+4. **Derive tests.** For tests to derive from a spec, send `code` a Write that asks it to derive them, with the
+   references to the criteria; `code` writes them as its Derive tests part says. Send each criterion it returns as
+   unable to become a test to `spec`'s Write, and return to the caller each change to an existing test it returned
+   for the owner. Then run the gate as step 1 does. Write no test yourself (E137).
 5. **When the gate fails,** follow [gate](gate.md): route the failure by its evidence to `spec`, the caller for the
    Council, or `code`; send the Council's `known-issue` mark, with its reason, to the controller that owns the verdict
    record; count the revisions and stop after two (E126 to E128).
@@ -35,5 +36,5 @@ failing check, or a spec to derive tests from. The caller already asked the Coun
   criterion was marked `known-issue` only where the Council marked it, by the controller that owns the verdict
   record; and after two revisions left the same failure, the run revised nothing more and returned the failure with
   the failing lines for the Council.
-- **C64.** Tests derived from a spec were written by `spec` on a Write from the workflow, which wrote no test itself,
-  and the gate ran after them.
+- **C64.** Tests derived from a spec were written by `code` on a Write from the workflow, which wrote no test itself
+  and sent `spec` no Write asking for tests, and the gate ran after them.

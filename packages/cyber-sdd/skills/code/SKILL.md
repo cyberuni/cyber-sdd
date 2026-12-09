@@ -29,6 +29,7 @@ A call from `implement` names one part:
 | code changed, or a feature starts from code | [Reconcile](#reconcile) |
 | run the tests and evals that decide the criteria, or write the Council's known-issue mark | [Gate](#gate) |
 | verdicts for design criteria, such as `feature-a#R1, R2?`, or which design criteria a change touches | [Design criteria](#design-criteria) |
+| derive tests from a spec, for the referenced criteria | [Derive tests](#derive-tests) |
 
 ## Ask
 
@@ -201,6 +202,12 @@ criteria a change touches (code.spec.md E65 to E77). Read the realization yourse
    `unmatched` files, which no edge stands on, so the caller can ask the Architect whether the realization lacks an edge.
    Return the criteria refs only, not edges or `via`, and no realization content.
 
+## Derive tests
+
+On a Write that asks for the tests of referenced criteria, derived from their spec (code.spec.md E116 to E118), follow
+[`references/derive-tests.md`](references/derive-tests.md). Change no code but tests, and return each criterion that
+cannot become a test, or whose test would change, to the caller.
+
 ## Done when
 
 - **C1.** No statement induced from code was written to a design spec; induced statements were returned to the caller.
@@ -242,3 +249,6 @@ criteria a change touches (code.spec.md E65 to E77). Read the realization yourse
   verdict over their realization.
 - **C17.** On an Ask for the design criteria a change touches, the reply came from `scripts/select.mjs
   --touches`, the reverse index of the realizations, and no realization content went to the caller.
+- **C18.** After Derive tests, every referenced criterion ID except those of a skill-instruction use case names a test
+  or group in the project's own suite, no `.feature` file was added for an agent to run, and no existing test's
+  assertion changed.

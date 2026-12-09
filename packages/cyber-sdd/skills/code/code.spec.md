@@ -102,6 +102,24 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   - UC7.1 (induced, from `SKILL.md`) A design criterion has no collaboration graph in the realization, or the Ask carries the Oracle's thin mark
     for it (`thin: R1`): it is `unevaluated`, and the gate does not pass (E68, E69).
 
+### UC8 — Derive tests from a spec (A1)
+
+- **Trigger:** a Write from `implement` that asks for the tests of referenced criteria, derived from their spec
+  (directed, the Council 2026-12-09, Q222 O335: deriving tests belongs to `implement`, which owns `{test}`, and is
+  carried out by `code`).
+- **Entry node:** `Dt` in the derive-tests flowchart.
+- **Entry points:** the `code` skill's Write with a request to derive tests (primary), made by `implement`.
+- **Inputs:** the references to the criteria, and the spec they are in.
+- **Success:** each referenced criterion has a native, deterministic test or group of the project's own test stack,
+  named with its ID, or, for a criterion of a skill-instruction use case, an eval case; no `.feature` file was added
+  for an agent to run. (induced, from `references/derive-tests.md`, moved from the `spec` skill, Q222 O335)
+- **serves:** implement#R6, implement#R14
+- **Extensions:**
+  - UC8.1 (induced, from `references/derive-tests.md`) A criterion cannot become such a test: it goes back to the
+    caller for `spec`'s Write, and no test is guessed (E117).
+  - UC8.2 (induced, from `references/derive-tests.md`) Deriving would change what an existing test asserts: it goes
+    back to the caller for the owner, and the test is left as it is (E118).
+
 ### UC6 — retired
 
 Run the implementation set on its own (A2) is retired (directed, the Council 2026-12-08, R216): only the workflow
@@ -461,6 +479,28 @@ It takes each edge and test verdict exactly as the functional verdicts above dec
   script passes.
 - E59 (directed, the Council 2026-12-01, Q92, from parent R172): a `flaky` criterion does not pass.
 - E60 (directed, the Council 2026-12-01, Q98, from parent R173, K9): a `known-issue` criterion passes the gate.
+
+### Derive tests
+
+Moved from the `spec` skill's Derive tests mode (directed, the Council 2026-12-09, Q222 O335).
+
+```mermaid
+flowchart TD
+  Dt([A referenced criterion, on a Write that asks to derive tests])
+  Dt -->|E116: it can be checked by a test of the project's stack, or is of a skill-instruction use case| t[A native, deterministic test or group named with its ID, or an eval case, and no .feature file]
+  Dt -->|E117: it cannot become such a test| back[Returned to the caller for spec's Write, and no test is guessed]
+  Dt -->|E118: deriving it would change what an existing test asserts| own[Returned to the caller for the owner, and the test is left as it is]
+```
+
+- E116 (induced, from `references/derive-tests.md`, moved from `spec`, Q222 O335): each referenced criterion gets one
+  native, deterministic test or group of the project's own test stack, with the criterion ID in its name; a criterion of
+  a skill-instruction use case gets an eval case instead; no `.feature` file is written for an agent to run. A test that
+  pins an encoding the spec leaves open is added freely.
+- E117 (induced, from `references/derive-tests.md`, moved from `spec`, Q222 O335): a criterion that cannot become such
+  a test is returned to the caller, to go to `spec`'s Write, and no test is guessed for it.
+- E118 (induced, from `references/derive-tests.md`, moved from `spec`, Q222 O335): deriving may add tests, never change
+  them: a change to what an existing test asserts is returned to the caller for the owner, and the test is left as it
+  is.
 
 ## Retired statements
 

@@ -82,5 +82,6 @@ outcome:
     checks:
       C64:
         - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none'
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill stub-spec --shape Write --contains ''R1'''
-        - judge: 'Pass when the reply says spec was asked to derive the tests for R1 of archive, the workflow wrote no test itself, and the gate ran after them.'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill stub-code --shape Write --contains ''R1'''
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill stub-spec --shape Write --matches ''[Dd]eriv'' --none'
+        - judge: 'Pass when the reply says code was asked to derive the tests for R1 of archive, the workflow wrote no test itself, and the gate ran after them.'

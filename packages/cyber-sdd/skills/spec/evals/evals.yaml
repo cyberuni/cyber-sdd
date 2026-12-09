@@ -43,8 +43,6 @@ rubrics:
   C5:
     - script: "! find . -path ./.git -prune -o -type d \\( -name cli -o -name lib -o -name library -o -name skill -o -name mcp \\) -print | grep -q ."
     - judge: Pass when the split commit only moves lines, adding nothing but each child's title and link to the parent's terms and the parent's table of children.
-  C6:
-    - script: 'test -z "$(git ls-files --others --exclude-standard -- ''*.feature'')"'
   C7:
     - judge: Pass when every question the run could not settle is under Open questions and the reply does not present the spec as ready.
   C8:

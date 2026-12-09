@@ -14,21 +14,20 @@ out to encode the wrong goal.
 This skill is spec-anchored: the spec stays and is compared against on every change. It is not scaffolding discarded
 after the build.
 
-Called by name by the workflow (`implement`), never by the Council: the workflow loads this skill with a call (Ask,
-Write, or Reconcile) or with a request to write, revise, backfill, review, split, or preview a design spec or to
-derive tests from one. It returns what the mode says: the spec folder it wrote or the findings of its review, and for
+Called by name, never by the Council: the entry point (`sdd`) or the workflow (`implement`) loads this skill with a
+call (Ask, Write, or Reconcile), or the entry point with a request to write, revise, backfill, review, split, or
+preview a design spec. Deriving tests from a spec is not this skill's: `code` writes them, for `implement`. It returns what the mode says: the spec folder it wrote or the findings of its review, and for
 a call, the shape controller.md gives.
 
 ## Route
 
-| The workflow's request | Mode |
+| The caller's request | Mode |
 | --- | --- |
 | write a spec for a capability, or backfill one for existing code | [Write](#write) |
 | change what an existing spec says | [Write](#write), then [Review](#review) the changed parts |
 | split a spec that has grown past what its readers need | [Write](#write), then [`references/split.md`](references/split.md) |
 | see a whole spec at once, or build from it to find its gaps | [Preview](#preview) |
 | judge a spec, or decide whether it is ready | [Review](#review) |
-| derive tests from a spec | [Derive tests](#derive-tests) |
 | a criterion whose verdict flipped on an unchanged state | [Write](#write): split its graph path, placement test first |
 | a call of Ask, Write, or Reconcile: place or reconcile statements, record the design verdicts the workflow sends, or write the Council's known-issue mark | [Controller](#controller) |
 
@@ -212,15 +211,11 @@ the verdicts `code` returned, `spec` is the controller of the spec set: the only
 [`references/controller.md`](references/controller.md) and follow it. It holds the five states and who may change each,
 the three calls Ask, Write, and Reconcile (with Ask on a new feature's intent, an edit, or a feature to deprecate or delete, and Write after a missed need, a failed verdict, a deprecation, a deletion, the Council's known-issue mark, the design verdicts `code` returned, or the Oracle's thin finding), the verdict record those Writes fill, and the fresh-subagent review under Reconcile. The modes above work as before.
 
-## Derive tests
-
-Follow [`references/derive-tests.md`](references/derive-tests.md).
-
 ## Validate
 
 Check the spec folder before you hand it back, by script: `node <this skill's folder>/scripts/rules.mjs validate <spec folder>`,
 with `--ready` for a spec you present as ready, `--review-since <rev>` for a review run without the user, `--split <commit>`
-for a split commit, and `--tests <file or folder>` after Derive tests. It prints one result per check below, `pass`, `fail`
+for a split commit, and `--tests <file or folder>` after `code` derived tests. It prints one result per check below, `pass`, `fail`
 with each finding and its line, `manual`, or `na`, and exits 1 when any check fails (`src/spec/validate.spec.md`). A
 check that is `manual` (V7, V8, and V12 for a criterion with no test named) you judge yourself from its line below; `na`
 means its condition was not given, so it did not run. A cold reader runs the same command later against the folder and its
@@ -255,7 +250,7 @@ git history, not against your report. `README.md` is the spec folder's. The line
 - V11 A split commit only moves lines: the lines `git show -U0 --format= <commit>` adds or removes once (a line both
   removed and added cancels) are only the lines a split adds: each child's title and its link to the parent's terms, and
   the parent's table of children.
-- V12 After Derive tests, every criterion ID, except those of a skill-instruction use case, names at least one test or
+- V12 After `code` derived tests (its Derive tests part), every criterion ID, except those of a skill-instruction use case, names at least one test or
   group in the project's own suite, and no `.feature` file was added for an agent to run.
 - V13 No child spec folder is named for a delivery or layer (such as `cli`, `lib`, `library`, `skill`, `mcp`).
 - V14 A standalone or parent spec presented as ready has, under References, a link to a research artifact or a line
@@ -289,8 +284,8 @@ criteria reference are written `spec C1` to `spec C10`.
 - **C4.** A read-only Review changed no file, and named each failing criterion and check by its ID with the line that
   fails it.
 - **C5.** A split commit only moves lines, and no child spec folder is named for a delivery or layer.
-- **C6.** After Derive tests, every criterion ID except those of a skill-instruction use case names a test or group in
-  the project's own suite, and no `.feature` file was added for an agent to run.
+- **C6.** Retired (the Council 2026-12-09, Q222 O335): deriving tests moved to `code`, as its C18. The ID is not
+  reused.
 - **C7.** A headless run put every question it could not settle under Open questions and did not present the spec as
   ready.
 - **C8.** A Preview changed the spec only through Write, its view showed every actor, use case, criterion with its

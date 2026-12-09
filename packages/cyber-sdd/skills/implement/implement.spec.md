@@ -153,7 +153,9 @@ flowchart TD
 - E137 (directed, the Council 2026-12-09, Q222 O335: derive tests belongs to `implement`, which owns `{test}`, carried
   out by the controller `code`; was, assumed: a request to derive tests from a spec reaches this workflow, which owns
   the test set; it sends `spec` a Write that asks for the tests, which `spec` writes as its Derive tests mode says, and
-  then runs the gate): a request to derive tests from a spec reaches this workflow, which owns the test set; it sends
+  then runs the gate; revised by an agent from the Council's decision Q240 O384, 2026-12-09, parent R241; was: ...
+  this workflow, which owns the test set; ...): a request to derive tests from a spec reaches this workflow, whose
+  sets `{code, agent}` each carry their own tests (parent R241); it sends
   `code` a Write that asks for the tests of the referenced criteria, which `code` writes as its Derive tests part says
   (`code.spec.md` E116 to E118), and then runs the gate. A criterion `code` returns as unable to become a test goes to
   `spec`'s Write. The workflow writes no test itself.

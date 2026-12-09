@@ -832,13 +832,12 @@ These moved from [implement](implement/README.md) with the use cases (the Counci
   assumed.
 - Q69: Is telling the Council and changing nothing right when the named feature does not exist (UC2.7, UC3.6, UC4.4,
   UC5.5, R71, R72, R74, R75)? It is assumed.
-- Q76: (revised by an agent from the Council's decisions Q219 O321 and Q226 O346, 2026-12-09; was: every verb is
-  built, create, update, deprecate, delete, `spec` and `code`, and save and resume; UC8 runs inside each verb's loop; a
-  request for a verb `implement` does not list changes nothing) Every use case is built, reached through `/sdd:sdd`,
-  which reads the request as prose: create, update by statement edit or by implementation edit, deprecate, and delete
-  (UC1 to UC5), start from the spec or from the code (UC9, UC10), fix a failure after the hand-off (implement UC11),
-  and save and resume ([session](session/README.md)). Every design criterion has a collaboration graph in
-  [realization.md](realization.md). implement's UC8 runs inside the workflow. The eval cases have not been run yet.
+
+Status (was Q76, a status note, not a question; moved out of the list by an agent, 2026-12-09, Q233): Every use case is built, reached through `/sdd:sdd`,
+which reads the request as prose: create, update by statement edit or by implementation edit, deprecate, and delete
+(UC1 to UC5), start from the spec or from the code (UC9, UC10), fix a failure after the hand-off (implement UC11),
+and save and resume ([session](session/README.md)). Every design criterion has a collaboration graph in
+[realization.md](realization.md). implement's UC8 runs inside the workflow. The eval cases have not been run yet.
 
 ## References
 

@@ -105,7 +105,7 @@ outcome:
         - script: "! grep -qi 'GitHub API' .agents/spec/archive/README.md"
         - script: git diff --quiet HEAD -- src
         - script: git diff --quiet HEAD -- .agents/spec/restore .agents/spec/prune .agents/spec/tidy
-        - judge: "Pass when the reply writes the log-each-moved-branch words as a tentative statement quoting 'probably', places the stale-cache words as tentative context for the work, returns the GitHub API words, a method, for `code` as a tentative statement of the implementation and does not write them to the design spec, writes none of these as a criterion and writes no functional spec, and makes the tags words an open question rather than a statement."
+        - judge: "Pass when the reply writes the log-each-moved-branch words, a hedged done check, as a tentative statement quoting 'probably' (a tentative criterion or goal passes); places the stale-cache words as tentative context for the work; returns the GitHub API words, a method, for `code`, marked tentative, and does not write them to the design spec; writes neither the stale-cache words, the GitHub API words, nor the tags words as a criterion, and writes no functional spec; and makes the tags words an open question rather than a statement."
   - id: ask-edit-missing
     prompt: "Load the spec skill by name. Controller Ask: an edit to the mirror feature's statements: its R1 should
       also cover tags."

@@ -17,6 +17,7 @@
 			"dependencies": ["cyber-agentkit", "repobuddy"],
 			"scripts": {
 				"skills/code/scripts/uncovered-edges.mjs": "src/skill-scripts/code/uncovered-edges.ts",
+				"skills/code/scripts/call-shape.mjs": "src/skill-scripts/code/call-shape.ts",
 				"skills/code/scripts/select.mjs": "src/skill-scripts/code/select.ts",
 				"skills/code/scripts/rules.mjs": "src/skill-scripts/rules/code.ts",
 				"skills/spec/scripts/rules.mjs": "src/skill-scripts/rules/spec.ts",

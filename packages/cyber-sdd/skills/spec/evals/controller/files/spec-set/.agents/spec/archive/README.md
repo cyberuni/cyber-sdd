@@ -17,5 +17,5 @@ Developers keep merged branches around, and the branch list grows until no one c
 ## Criteria
 
 - R1 (approved, G1): when a branch is merged, `archive` returns its name as `archive/<name>`.
-- R2 (directed, "must", session 2026-11-29; G1): `archive` must leave unmerged branches out.
-- R3 (assumed; G1): `archive` keeps the order of the branches it is given.
+- R2 (directed, "must", session 2026-11-29, G1): `archive` must leave unmerged branches out.
+- R3 (assumed, G1): `archive` keeps the order of the branches it is given.

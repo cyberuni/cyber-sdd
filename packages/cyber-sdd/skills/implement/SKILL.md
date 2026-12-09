@@ -25,7 +25,7 @@ the result, then hands off to the entry point. It never writes its inputs: what 
 
 Return to the caller, unresolved, whatever only the Council can answer: a conflict with a settled statement, naming
 only the smallest set of statements that conflict, with the outcomes it can choose; a question; and a purpose or goal
-induced from code, before the spec gate (`implement.spec.md` E129). Ask the Council nothing directly, and resolve no
+induced from code, before the spec's readiness check (`implement.spec.md` E129). Ask the Council nothing directly, and resolve no
 conflict yourself. An unsettled statement that contradicts a settled one is not among them: `spec` revises it, with
 the evidence recorded.
 

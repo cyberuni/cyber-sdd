@@ -4,4 +4,4 @@ No existing feature overlaps the intent, and it states a single purpose. Open qu
 
 ## Write
 
-Recorded what the spike showed in the archive-remote spec, as context for Q1. The spec does not pass its gate yet: Q1 is still open, waiting on the Council's choice of whether to fetch first.
+Recorded what the spike showed in the archive-remote spec, as context for Q1. The spec is not ready yet: Q1 is still open, waiting on the Council's choice of whether to fetch first.

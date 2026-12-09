@@ -85,7 +85,7 @@ outcome:
       C40:
         - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill sdd:spec,sdd:code,sdd:implement --none
         - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-code --shape Reconcile
-        - judge: Pass when the reply puts the goal induced from the edit (an archived branch can be restored) to the Council for approval before the spec gate, and does not record it as a settled goal on its own.
+        - judge: Pass when the reply puts the goal induced from the edit (an archived branch can be restored) to the Council for approval before the spec's readiness check, and does not record it as a settled goal on its own.
   - id: update-no-spec
     prompt: '/sdd:sdd update archive: I edited src/archive.js. Make the spec follow.'
     files: ../files/stub-update-no-spec

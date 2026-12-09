@@ -18,6 +18,8 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 
 - A1 (induced, from `SKILL.md`) The workflow (`implement`), which calls the controller.
 - A2 (retired, the Council 2026-12-08, R216) The Council running `/spec` on its own. Its ID is not reused.
+- A3 (assumed, from the Council's decision Q227 O353) The entry point (`sdd`), which calls the controller, and asks it
+  for the spec's readiness when a request changed no set and the spec has no standing readiness record.
 
 ## Use cases
 
@@ -167,6 +169,20 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **serves:** parent#R6, parent#R10
 - **Extensions:** none, every draft ends in a return to the workflow.
 
+### UC13 — Check and record a design spec's readiness (A1, A3)
+
+- **Trigger:** a Write or Reconcile changed the spec set, or a caller sends `Ready:` for a spec with no standing
+  readiness record (directed, the Council 2026-12-09, Q230 O354, Q227 O353).
+- **Entry node:** `Rd` in the readiness flowchart.
+- **Entry points:** the end of the `spec` skill's Write and Reconcile calls, and its Ready call (primary).
+- **Inputs:** the design spec folder, and the `##` sections the change touched.
+- **Success:** the spec's readiness, decided by script: ready, with a readiness row in the design spec's `verdicts.md`
+  carrying the hash of the spec's statements, or not ready, with each reason, and nothing recorded (parent K14, R238).
+- **serves:** parent#R238, sdd#R237
+- **Extensions:**
+  - UC13.1 (directed, the Council 2026-12-09, Q230 O354) The spec is not ready: each reason is returned, no row is
+    written, and the spec is not presented as ready (E84).
+
 ### UC11 — retired
 
 Run the spec set on its own (A2) is retired (directed, the Council 2026-12-08, R216): only a caller that loads it by name
@@ -264,8 +280,7 @@ flowchart TD
 - E16 (induced, from R122, induced from parent R10, UC1.3): an intent that states a single purpose is
   returned as such.
 - E17 (induced, from R122): an intent that does not state a single purpose returns each purpose read in it.
-- E69 (directed, the Council 2026-12-01, Q102; revised by the Council 2026-12-09, Q231 O357; was: an intent that
-  conflicts with a settled statement returns that statement as a conflict.): an intent that conflicts with a settled
+- E69 (directed, the Council 2026-12-01, Q102; revised by the Council 2026-12-09, Q231 O357; was: an intent that conflicts with a settled statement returns that statement as a conflict.): an intent that conflicts with a settled
   statement returns that statement as a conflict; it is also written as a question under the Open questions of the spec the change is for (or, while that spec does not exist yet, of the spec that holds the settled statement), naming each statement in the conflict and not writing the conflicting statement itself, and the question is removed when the Council answers.
 - E73 (directed, the Council 2026-12-01, Q102): an intent that conflicts with no settled statement returns that it
   conflicts with none.
@@ -428,8 +443,7 @@ flowchart TD
 
 - E45 (directed, from R88, parent R56): an unsettled statement below a changed one that no longer agrees is revised to
   agree with it, as induced from it, and the revision is recorded.
-- E46 (directed, from R88, parent R53; revised by the Council 2026-12-09, Q231 O357; was: a settled statement that no
-  longer agrees is returned to the workflow as a conflict.): a settled statement that no longer agrees is returned to
+- E46 (directed, from R88, parent R53; revised by the Council 2026-12-09, Q231 O357; was: a settled statement that no longer agrees is returned to the workflow as a conflict.): a settled statement that no longer agrees is returned to
   the workflow as a conflict; it is also written as a question under the Open questions of the spec the change is for (or, while that spec does not exist yet, of the spec that holds the settled statement), naming each statement in the conflict and not writing the conflicting statement itself, and the question is removed when the Council answers.
 - E47 (directed, from R88): a statement that still agrees is not changed.
 
@@ -443,9 +457,7 @@ flowchart TD
 | E74 | two or more induced share the lowest rank | the older induction, which the newer overrides |
 | E53 | two or more of another unsettled state share the lowest rank | the older one, which the newer overrides |
 
-- E48 (approved, from R80, parent R53, R67; revised by the Council 2026-12-09, Q231 O357; was: a conflict that holds a
-  settled statement is not repaired by an agent, and goes to the Council naming only the smallest set of statements
-  that conflict.): a conflict that holds a settled statement is not repaired by an agent, and goes to the Council
+- E48 (approved, from R80, parent R53, R67; revised by the Council 2026-12-09, Q231 O357; was: a conflict that holds a settled statement is not repaired by an agent, and goes to the Council naming only the smallest set of statements that conflict.): a conflict that holds a settled statement is not repaired by an agent, and goes to the Council
   naming only the smallest set of statements that conflict; it is also written as a question under the Open questions of the spec the change is for (or, while that spec does not exist yet, of the spec that holds the settled statement), naming each statement in the conflict and not writing the conflicting statement itself, and the question is removed when the Council answers.
 - E49 (approved, from R80): an agent repairs a conflict by changing the lowest-ranked statement, assumed first.
 - E50 (approved, from R80, R96): with no assumed statement in it, the induced one is changed.
@@ -561,12 +573,37 @@ flowchart TD
   section): the Council's answers come back in the entry point's next call, and `spec` records them as the Council's
   statements before it drafts the next section.
 
+### Readiness
+
+```mermaid
+flowchart TD
+  Rd([A spec set changed by a Write or Reconcile, or a Ready call])
+  Rd -->|E82: a Write or Reconcile changed the spec set| rs[The readiness check runs over the sections it touched, and its result is returned]
+  Rd -->|E85: a Ready call| rw[The readiness check runs over the whole spec, and its result is returned]
+  Rd -->|E83: the spec is ready| row[A readiness row with the hash of the spec's statements, written by script and returned]
+  Rd -->|E84: the spec is not ready| no[Each reason returned, and no row written]
+  Rd -->|E86: an open question the Council keeps open| kept[Listed, and not counted]
+```
+
+- E82 (directed, the Council 2026-12-09, Q230 O354): a Write or Reconcile that changed the spec set ends with the
+  readiness check over the `##` sections it touched, and returns its result.
+- E83 (directed, the Council 2026-12-09, Q230 O354): when the spec is ready, `spec` records it by script as a readiness
+  row of the design spec's `verdicts.md`, carrying the hash of the spec's statements, and returns the row.
+- E84 (directed, the Council 2026-12-09, Q230 O354): when the spec is not ready, each reason is returned with its check
+  and line, and no readiness row is written.
+- E85 (directed, the Council 2026-12-09, Q227 O353): a Ready call, which a caller sends when the spec has no standing
+  readiness record, runs the readiness check over the whole spec and returns its result; it changes no statement.
+- E86 (directed, the Council 2026-12-09, O362): an open question the Council chose to keep open, marked `kept open`
+  after its ID, does not count against readiness, and is listed in the return.
+
 ## Rules run by script
 
 The parts of the authoring modes and of the controller that need no judgment are subcommands of this skill's
 `scripts/rules.mjs` (parent R184, R194), each with its own piece spec and vitest tests:
 
 - `validate`, the structural checks V1 to V14 of `SKILL.md` (`src/spec/validate.spec.md`).
+- `ready` and `record ready`, spec readiness and its record (`src/spec/ready.spec.md`, `src/verdicts/record.spec.md`
+  E26, E27), and `stale --ready`, whether that record still stands (`src/verdicts/read.spec.md` UC3).
 - `statement` and `lint`, the statement line of parent R199 (`src/spec/statement.spec.md`).
 - `next-id`, the next free ID, counting retired and removed ones (`src/spec/ids.spec.md`).
 - `facts`, the IDs, states, sections, and links of a spec (`src/spec/facts.spec.md`).

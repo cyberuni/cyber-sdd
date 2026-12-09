@@ -85,10 +85,10 @@ Council 2026-12-09, parent R221, R227). It is A1 of `sdd.spec.md`. Its ID is not
 - **Inputs:** the criteria, the feature whose code to start from, or the failing check.
 - **Success:** the workflow called `code` by name, handed the statements it induced to `spec`, wrote no statement
   itself, and the entry point has the result, with each purpose or goal induced from code returned for the Council
-  before the spec gate.
+  before the spec's readiness check.
 - **Extensions:**
-  - UC9.1 (induced, from retired code.spec.md E52) The feature starts from existing code: only Reconcile runs, and the purpose and goals it
-    induced go back for the Council before the spec gate (E119, E129).
+  - UC9.1 (induced, from retired code.spec.md E52; the spec gate renamed the spec's readiness check by an agent from the Council's decision Q230 O354, 2026-12-09, parent R238) The feature starts from existing code: only Reconcile runs, and the purpose and goals it
+    induced go back for the Council before the spec's readiness check (E119, E129).
   - UC9.4 (induced, from `references/create.md` When a gate fails, the Council 2026-12-08, F79) A gate fails: the failure is routed as any failed
     gate is (E126), the Council's `known-issue` mark goes to the controller that owns the record (E127), and a
     failure two revisions left stops with the Council (E128).
@@ -127,7 +127,7 @@ reach this workflow through the entry point (directed, the Council 2026-12-08, Q
 flowchart TD
   Im(["A request to implement criteria, start a feature from code, fix a failing check, or derive tests, from the entry point"])
   Im -->|E118: criteria to implement| ic[code Write, then Reconcile, then its gate over the touched design criteria, with the statements Reconcile induced handed to spec]
-  Im -->|E119: a feature starts from existing code| fc[code Reconcile only, with the induced purpose and goals returned for the Council before the spec gate]
+  Im -->|E119: a feature starts from existing code| fc[code Reconcile only, with the induced purpose and goals returned for the Council before the spec's readiness check]
   Im -->|E120: a check fails after the workflow handed off| fx[code Write of the fix, then Reconcile, with its statements sent up through spec, then its gate]
   Im -->|E137: tests to derive from a spec| dt[code's Write asks for the tests, as its Derive tests part says, then the gate]
   Im -->|E126: a gate fails| gf[The failure is routed as any failed gate is, to spec, the Council, or code, and revised while fewer than two revisions have left it]
@@ -144,9 +144,9 @@ flowchart TD
   with the verdicts carried up as the loop's step 5 does. The workflow hands the statements Reconcile induced to
   `spec` for placement and writes none itself.
 - E119 (directed, the Council 2026-12-08, Q177 O211, from retired `code.spec.md` E52, directed by the Council
-  2026-11-29; revised by an agent from the Council's decision Q219 O321, 2026-12-09, parent R227; was: a feature that starts from existing code runs `code` Reconcile only; the
+  2026-11-29; revised by an agent from the Council's decision Q219 O321, 2026-12-09, parent R227; the spec gate renamed the spec's readiness check by an agent from the Council's decision Q230 O354, 2026-12-09, parent R238; was: a feature that starts from existing code runs `code` Reconcile only; the
   purpose and goals it induces go to the Council for approval before the spec gate (E16)): a feature that starts from existing code runs `code` Reconcile only; the purpose and goals it
-  induces go to the Council for approval before the spec gate, through the entry point (E129).
+  induces go to the Council for approval before the spec's readiness check, through the entry point (E129).
 - E120 (directed, the Council 2026-12-08, Q177 O211, from retired `code.spec.md` E53, directed by the Council
   2026-11-29): a failure found after handoff, such as a failing CI check, is fixed through SDD: `code` Write of the
   fix, Reconcile induces its statements and returns them for `spec`, then the gate runs.

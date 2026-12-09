@@ -27,7 +27,9 @@ over the pieces that carry it out (parent R204). Each section is one design crit
 ## sdd#R237
 
 - R237-E1 (assumed, from skills/sdd/SKILL.md step 7) sdd -> implement: [sdd UC14](../../../skills/sdd/sdd.spec.md#uc14--read-a-request-and-run-the-workflows-it-needs-a1). Tests: sdd cases `code-in-words`.
+- R237-E2 (assumed, from skills/sdd/SKILL.md step 6; Q227 O353) sdd -> script `src/verdicts`: [read UC3](../../../src/verdicts/read.spec.md#uc3--decide-whether-a-specs-readiness-record-still-stands-a3). Tests: vitest tests `src/verdicts/read.test.ts#E13`, `src/verdicts/read.test.ts#E14`, `src/verdicts/read.test.ts#E15`.
+- R237-E3 (assumed, from skills/sdd/SKILL.md step 6; Q227 O353) sdd -> spec: [spec UC13](../../../skills/spec/spec.spec.md#uc13--check-and-record-a-design-specs-readiness-a1-a3). Tests: sdd cases `code-in-words`, `code-ready-standing`, `code-not-ready`.
 
 ## Untraced
 
-None: every design criterion of the sdd spec has a collaboration graph above (5 criteria, 8 edges).
+None: every design criterion of the sdd spec has a collaboration graph above (5 criteria, 10 edges).

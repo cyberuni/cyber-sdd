@@ -8,14 +8,14 @@ import { fileURLToPath } from "node:url";
 // src/skill-scripts/implement-evals/eval-tools.ts
 /** The shape of a call to a controller: the verb its text starts with, or undefined when it names none. */
 function shapeOf(text) {
-	return /^\W*(Ask|Write|Reconcile)\b/.exec(text)?.[1];
+	return /^\W*(Ask|Write|Reconcile|Ready)\b/.exec(text)?.[1];
 }
-/** Splits a stub reply file into its `## Ask`, `## Write`, `## Reconcile` sections, each optionally numbered (`## Ask 2`). A file with none has no sections. */
+/** Splits a stub reply file into its `## Ask`, `## Write`, `## Reconcile`, `## Ready` sections, each optionally numbered (`## Ask 2`). A file with none has no sections. */
 function parseSections(file) {
 	const sections = [];
 	let current;
 	for (const line of file.split("\n")) {
-		const heading = /^## (Ask|Write|Reconcile)(?: (\d+))?\s*$/.exec(line);
+		const heading = /^## (Ask|Write|Reconcile|Ready)(?: (\d+))?\s*$/.exec(line);
 		if (heading) {
 			current = {
 				verb: heading[1],

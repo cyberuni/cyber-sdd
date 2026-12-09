@@ -6,9 +6,9 @@ records each design criterion's verdict, which `code` returned over the feature'
 <spec folder>`, not by parsing it: it prints the IDs per prefix, each statement with its state, the unsettled ones, the sections,
 and the links (`src/spec/facts.spec.md`).
 
-There are three call shapes: Ask, Write, and Reconcile. A call carries intent, or for a Write recording design
-verdicts the verdicts `code` returned, and references to criteria (IDs and the spec file), never the criteria's
-text. Within one session, a call
+There are four call shapes: Ask, Write, Reconcile, and Ready. A call carries intent, or for a Write recording design
+verdicts the verdicts `code` returned, or for Ready the design spec folder, and references to criteria (IDs and the
+spec file), never the criteria's text. Within one session, a call
 is this skill loaded by name, or a subagent briefed with the call's shape.
 
 ## States
@@ -196,6 +196,16 @@ conservative when every settled criterion keeps its ID and is the same statement
 `node <this skill's folder>/scripts/rules.mjs conservative <spec> --before <rev>` (`src/spec/conservative.spec.md`), which names each settled criterion that is gone or no longer settled, and when it answers `undecided` for
 a settled criterion with other words, decide whether it is the same statement, and when you cannot tell, return that question for the Council instead of judging it); the unsettled statements the result rests on,
 tentative first.
+
+## Ready
+
+Receives a design spec folder, from a caller that found no standing readiness record for it, such as the entry point
+on a request that changed no set (`sdd` R237). Run the readiness step of `SKILL.md`'s
+[Readiness](../SKILL.md#readiness) over the whole spec, and return what it printed. Change no statement.
+
+A Write or a Reconcile that changed the spec set also ends with that step, over the `##` sections it touched, and its
+return carries the result: ready with the row written, or not ready with each reason. A Write that records verdicts,
+a known-issue mark, or a thin mark changes no statement, so it runs no readiness step.
 
 ## Conflicts with a settled statement
 

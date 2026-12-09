@@ -27,7 +27,8 @@ a call, the shape controller.md gives.
 | change what an existing spec says | [Write](#write), then [Review](#review) the changed parts |
 | split a spec that has grown past what its readers need | [Write](#write), then [`references/split.md`](references/split.md) |
 | see a whole spec at once, or build from it to find its gaps | [Preview](#preview) |
-| judge a spec, or decide whether it is ready | [Review](#review) |
+| judge a spec | [Review](#review) |
+| decide whether a spec is ready before code is built from it, or a call of Ready | [Readiness](#readiness) |
 | a criterion whose verdict flipped on an unchanged state | [Write](#write): split its graph path, placement test first |
 | a call of Ask, Write, or Reconcile: place or reconcile statements, record the design verdicts the workflow sends, or write the Council's known-issue mark | [Controller](#controller) |
 
@@ -189,8 +190,8 @@ guess the build makes is a blind spot to fix or to ask. Follow
 
 ## Review
 
-Load the criteria reference and judge the spec against C1 to C10 in number order. A spec is ready when none of C1 to
-C10 fails, every check under [Validate](#validate) passes (`rules.mjs validate --ready` reports none failing), and Open questions is empty.
+Load the criteria reference and judge the spec against C1 to C10 in number order. A spec passes review when none of C1
+to C10 fails and it is ready, as [Readiness](#readiness) decides.
 
 Iterate before you present. After each judgment, fix every failing criterion in the spec yourself, then judge it again.
 Repeat a few times, stopping when none fails or when a round fixes nothing new. Churn signals misplacement: a
@@ -209,7 +210,28 @@ what is wrong and what would fix it.
 When the workflow (`implement`) calls it to place the Council's words, reconcile statements, or record
 the verdicts `code` returned, `spec` is the controller of the spec set: the only writer of the design spec's statements (the functional spec's are `code`'s). Load
 [`references/controller.md`](references/controller.md) and follow it. It holds the five states and who may change each,
-the three calls Ask, Write, and Reconcile (with Ask on a new feature's intent, an edit, or a feature to deprecate or delete, and Write after a missed need, a failed verdict, a deprecation, a deletion, the Council's known-issue mark, the design verdicts `code` returned, or the Oracle's thin finding), the verdict record those Writes fill, and the fresh-subagent review under Reconcile. The modes above work as before.
+the calls Ask, Write, Reconcile, and Ready (with Ask on a new feature's intent, an edit, or a feature to deprecate or delete, and Write after a missed need, a failed verdict, a deprecation, a deletion, the Council's known-issue mark, the design verdicts `code` returned, or the Oracle's thin finding), the verdict record those Writes fill, and the fresh-subagent review under Reconcile. The modes above work as before.
+
+## Readiness
+
+Spec readiness is the check a design spec passes before any workflow builds code from it (parent K14, R238). It is not
+the gate: a gate is decided from verdicts after `implement` has run. Readiness is decided by script, never by your
+judgment of the spec. A spec is ready when, for the sections the change touched, every check `validate --ready` runs
+passes, no open question is left, and no conflict with a settled statement waits on the Council, since each such
+conflict is held as an open question (`references/controller.md`). An open question the Council chose to keep open
+carries `kept open` in the parenthetical after its ID, as in `Q65: (kept open by the Council's choice, ...)`, and does
+not count.
+
+1. Run `node <this skill's folder>/scripts/rules.mjs record ready --file <design spec folder>/verdicts.md --spec <design
+   spec folder> --sections "<title>,<title>"`, naming the `##` sections the change touched, or none for the whole spec.
+   It runs the check (`src/spec/ready.spec.md`) and, only when the spec is ready, writes the readiness row into
+   `verdicts.md` with the hash of the spec's statements (`src/verdicts/record.spec.md` E26). You never type the row.
+2. Return what it printed: ready, with the row it wrote and any question kept open; or not ready, with each reason by
+   its check and line. A spec that is not ready is not presented as ready, and nothing is recorded.
+
+Run it at the end of every Write or Reconcile that changed the spec set, and when a caller sends `Ready: <design spec
+folder>`, over the whole spec. Whether a recorded row still stands is `rules.mjs stale --file <record> --ready --spec
+<design spec folder>`'s to say: it stands while the spec's statements hash as recorded.
 
 ## Validate
 
@@ -244,7 +266,8 @@ git history, not against your report. `README.md` is the spec folder's. The line
 - V8 The spec holds no implementation design, task list, stack choice, or alternatives analysis; rationale appears
   only as links.
 - V9 A spec presented as ready has no item under Open questions and no node in the Decision graph section marked
-  `open`.
+  `open`. An item that says none is open (`None open.`), one that lists questions moved elsewhere (`Q65, Q66 moved to
+  the parent`), and a question marked `kept open` after its ID are not open questions.
 - V10 A Review run without the user (headless, or read-only) added or removed no non-goal, actor, or use case: the
   diff of the spec over the review adds or removes no line that starts with an `N`, `A`, or `UC` ID.
 - V11 A split commit only moves lines: the lines `git show -U0 --format= <commit>` adds or removes once (a line both
@@ -338,6 +361,11 @@ criteria reference are written `spec C1` to `spec C10`.
   none, and drafted no section after one whose questions were unanswered.
 - **C27.** A Write that carried the Council's answers to returned questions recorded them as the Council's statements
   before it drafted the next section.
+- **C29.** A Write or Reconcile that changed the spec set, and a Ready call, ended with `rules.mjs record ready`, and
+  the reply gave its result as printed: ready with the readiness row it wrote, or not ready with each reason; no
+  readiness row was written or claimed for a spec that is not ready.
+- **C30.** Readiness was decided only by the script: the reply called a spec ready or not ready by what `record ready`
+  printed, not by its own judgment, and a question kept open by the Council was listed and not counted.
 - **C28.** Each conflict that holds a settled statement, returned by an Ask, a Write, or a Reconcile, was also written
   as a `Q<n>` under the Open questions of the spec the change is for, naming each statement in the conflict, and the
   conflicting statement itself was not written; a Write carrying the Council's answer removed that question.

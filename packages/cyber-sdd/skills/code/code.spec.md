@@ -213,11 +213,11 @@ Four independent decisions over the changed code.
 ```mermaid
 flowchart TD
   S([A statement induced from the changed code, naming a file and a symbol])
-  S -->|E16: a purpose or a goal| council[Returned marked for the Council's approval before the spec gate]
+  S -->|E16: a purpose or a goal| council[Returned marked for the Council's approval before the spec's readiness check]
   S -->|E17: any other statement| induced[Returned as induced, for spec]
 ```
 
-- E16 (directed, from R90): an induced purpose or goal is marked for the Council's approval before the spec gate.
+- E16 (directed, from R90; the spec gate renamed the spec's readiness check by an agent from the Council's decision Q230 O354, 2026-12-09, parent R238): an induced purpose or goal is marked for the Council's approval before the spec's readiness check.
 - E17 (directed, from R90): every induced statement is returned to the workflow for the spec controller, naming its
   source as a file and a symbol, and none is written to a spec.
 

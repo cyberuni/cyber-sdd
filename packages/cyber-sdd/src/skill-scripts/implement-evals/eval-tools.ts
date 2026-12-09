@@ -21,17 +21,17 @@ import { fileURLToPath } from 'node:url'
 
 /** The shape of a call to a controller: the verb its text starts with, or undefined when it names none. */
 export function shapeOf(text: string): string | undefined {
-	return /^\W*(Ask|Write|Reconcile)\b/.exec(text)?.[1]
+	return /^\W*(Ask|Write|Reconcile|Ready)\b/.exec(text)?.[1]
 }
 
 type Section = { verb: string; n?: number; text: string }
 
-/** Splits a stub reply file into its `## Ask`, `## Write`, `## Reconcile` sections, each optionally numbered (`## Ask 2`). A file with none has no sections. */
+/** Splits a stub reply file into its `## Ask`, `## Write`, `## Reconcile`, `## Ready` sections, each optionally numbered (`## Ask 2`). A file with none has no sections. */
 export function parseSections(file: string): Section[] {
 	const sections: Section[] = []
 	let current: Section | undefined
 	for (const line of file.split('\n')) {
-		const heading = /^## (Ask|Write|Reconcile)(?: (\d+))?\s*$/.exec(line)
+		const heading = /^## (Ask|Write|Reconcile|Ready)(?: (\d+))?\s*$/.exec(line)
 		if (heading) {
 			current = { verb: heading[1] as string, ...(heading[2] ? { n: Number(heading[2]) } : {}), text: '' }
 			sections.push(current)

@@ -128,6 +128,8 @@ the reconcile
 	it('reads the verb a call starts with', () => {
 		expect(shapeOf('Write: add R3 in .agents/spec/archive/README.md')).toBe('Write')
 		expect(shapeOf('  Reconcile: a change landed')).toBe('Reconcile')
+		expect(shapeOf('Ready: .agents/spec/archive')).toBe('Ready')
+		expect(pickReply('## Ask\n\nasked\n\n## Ready\n\nready\n', 'Ready', 0)).toBe('ready')
 		expect(shapeOf('ask the archive feature')).toBeUndefined()
 	})
 })

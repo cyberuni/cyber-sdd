@@ -413,7 +413,7 @@ but the one below.
    \`\`\`
 
 2. Reply with what it printed as it is, and nothing else. It chose the canned reply from \`.stub/\` by the call's verb
-   (Ask, Write, or Reconcile), the feature the call names, and how many calls of that verb it has answered.
+   (Ask, Write, Reconcile, or Ready), the feature the call names, and how many calls of that verb it has answered.
 `;
 /**
 * Installs the stub workflows as project skills and points the repository tier of `sdd.workflows` at them, so the entry

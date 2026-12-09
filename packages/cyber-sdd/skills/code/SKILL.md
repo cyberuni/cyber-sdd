@@ -86,7 +86,7 @@ removed. Return those changes, so the workflow reconciles them.
 2. Match each induced statement to the spec's statements: it is the same statement while it serves the same use case
    and judges the same thing (code.spec.md E18). One that no spec statement matches is a new statement: return it
    as new (E19). When you cannot tell, return it as a conflict for the Council (E20).
-3. Mark each purpose or goal you induced for the Council's approval before the spec gate.
+3. Mark each purpose or goal you induced for the Council's approval before the spec's readiness check.
 4. Keep the rung consistent: the code's interfaces stay consistent with the rest of the code, and the code that uses a
    changed interface is updated to it. Return those updates with the change.
    What the change got wrong against a settled architecture concern is reconciled within the change: the concern

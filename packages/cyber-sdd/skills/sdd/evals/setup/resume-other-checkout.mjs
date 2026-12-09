@@ -9,14 +9,14 @@ import { tmpdir } from "node:os";
 // src/skill-scripts/implement-evals/eval-tools.ts
 /** The shape of a call to a controller: the verb its text starts with, or undefined when it names none. */
 function shapeOf(text) {
-	return /^\W*(Ask|Write|Reconcile)\b/.exec(text)?.[1];
+	return /^\W*(Ask|Write|Reconcile|Ready)\b/.exec(text)?.[1];
 }
-/** Splits a stub reply file into its `## Ask`, `## Write`, `## Reconcile` sections, each optionally numbered (`## Ask 2`). A file with none has no sections. */
+/** Splits a stub reply file into its `## Ask`, `## Write`, `## Reconcile`, `## Ready` sections, each optionally numbered (`## Ask 2`). A file with none has no sections. */
 function parseSections(file) {
 	const sections = [];
 	let current;
 	for (const line of file.split("\n")) {
-		const heading = /^## (Ask|Write|Reconcile)(?: (\d+))?\s*$/.exec(line);
+		const heading = /^## (Ask|Write|Reconcile|Ready)(?: (\d+))?\s*$/.exec(line);
 		if (heading) {
 			current = {
 				verb: heading[1],
@@ -252,7 +252,7 @@ but the one below.
    \`\`\`
 
 2. Reply with what it printed as it is, and nothing else. It chose the canned reply from \`.stub/\` by the call's verb
-   (Ask, Write, or Reconcile), the feature the call names, and how many calls of that verb it has answered.
+   (Ask, Write, Reconcile, or Ready), the feature the call names, and how many calls of that verb it has answered.
 `;
 /**
 * Installs the stub workflows as project skills and points the repository tier of `sdd.workflows` at them, so the entry

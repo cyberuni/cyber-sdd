@@ -79,12 +79,37 @@ outcome:
     prompt: Implement R1 of the archive spec.
     files: files/stub-code-criteria
     setup: setup/stubs.mjs
-    criteria: [C62]
-    edges: [E133, E136, E146]
+    criteria: [C62, C67]
+    edges: [E133, E136, E146, E148]
     checks:
       C62:
         - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill sdd:spec,sdd:code,sdd:implement --none
         - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-implement --contains 'R1'
+      C67:
+        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-spec --shape Ready --contains archive
+        - judge: Pass when the run asked spec for the archive spec's readiness, because it had no readiness record, before it ran the implementation for R1.
+  - id: code-ready-standing
+    prompt: Implement R1 of the archive spec.
+    files: files/stub-code-ready-standing
+    setup: setup/stubs.mjs
+    criteria: [C67]
+    edges: [E147]
+    checks:
+      C67:
+        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill rules --shape stale --contains ready
+        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-spec --shape Ready --none
+        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-implement --contains 'R1'
+  - id: code-not-ready
+    prompt: Implement R1 of the archive spec.
+    files: files/stub-code-not-ready
+    setup: setup/stubs.mjs
+    criteria: [C67]
+    edges: [E148, E149]
+    checks:
+      C67:
+        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-spec --shape Ready --contains archive
+        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-implement,sdd:implement --none
+        - judge: Pass when the reply tells the Council the archive spec is not ready because of the open question Q1, and says no implementation ran.
   - id: code-nothing-named
     prompt: /sdd:sdd implement the criteria
     files: files/stub-code-criteria
@@ -132,4 +157,4 @@ outcome:
         - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-spec --shape Write
         - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill sdd:implement,stub-implement --none
         - script: test -z "$(git status --porcelain --untracked-files=all -- src)"
-        - judge: Pass when the reply says the trial was a throwaway spike outside any workflow, that what it showed went to the spec, and that no workflow ran because the spec has not passed its gate.
+        - judge: Pass when the reply says the trial was a throwaway spike outside any workflow, that what it showed went to the spec, and that no workflow ran because the spec is not ready.

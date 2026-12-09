@@ -14,7 +14,7 @@ edit of its statements, or after the Council edited its code.
    with a settled one goes back to the caller for the Council, with both outcomes: keep the edit and approve the new
    statement, or keep the settled one and undo the edit (E54, E129). One that conflicts only with unsettled statements
    replaces them, and `spec` records the replacement (E55). A purpose or goal among them goes back to the caller
-   before the spec gate (E129). A conservative change of the code changes no settled statement, and runs only the
+   before the spec's readiness check (E129). A conservative change of the code changes no settled statement, and runs only the
    implementation gate (E10).
 3. **Run `code`, carry the verdicts up, fan out, review, and hand off** as `SKILL.md` says. The hand-off of a change of
    the code gives the statements that changed (E33).

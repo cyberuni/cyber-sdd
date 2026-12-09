@@ -1,1 +1,1 @@
-Wrote the design spec for the new snooze feature. It passes its gate. Criteria to send down: snooze#R1, snooze#R2.
+Wrote the design spec for the new snooze feature. It is ready: `rules.mjs record ready` passed over the sections written, and the readiness row is recorded in .agents/spec/snooze/verdicts.md. Criteria to send down: snooze#R1, snooze#R2.

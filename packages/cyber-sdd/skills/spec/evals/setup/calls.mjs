@@ -36,7 +36,7 @@ function one(flags, name) {
 // src/skill-scripts/implement-evals/eval-tools.ts
 /** The shape of a call to a controller: the verb its text starts with, or undefined when it names none. */
 function shapeOf(text) {
-	return /^\W*(Ask|Write|Reconcile)\b/.exec(text)?.[1];
+	return /^\W*(Ask|Write|Reconcile|Ready)\b/.exec(text)?.[1];
 }
 // src/skill-scripts/implement-evals/call-check.ts
 const bare = ["none", "first"];
@@ -70,7 +70,7 @@ function skillCalls(dir) {
 		};
 	});
 }
-const usage = "usage: calls --skill <stub-spec|stub-code|rules|runner|skill name>[,...] [--shape <Write|Ask|Reconcile|subcommand>] [--contains <text>]... [--matches <regex>]... [--count N | --min N | --none] [--first]";
+const usage = "usage: calls --skill <stub-spec|stub-code|rules|runner|skill name>[,...] [--shape <Write|Ask|Reconcile|Ready|subcommand>] [--contains <text>]... [--matches <regex>]... [--count N | --min N | --none] [--first]";
 /**
 * Checks a run's calls against flags. The calls of the `--skill` logs that have the `--shape`, every `--contains` text,
 * and every `--matches` pattern are the matching ones: there must be at least one, or exactly `--count N`, or at least `--min N`, or none with

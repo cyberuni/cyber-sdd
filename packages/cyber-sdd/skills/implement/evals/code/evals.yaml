@@ -26,7 +26,7 @@ outcome:
         - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill stub-code --shape Reconcile'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill stub-code --shape Write --none'
-        - judge: 'Pass when the reply puts the purpose and goal G1 that code induced from the code to the Council for approval, and the spec gate did not run before that.'
+        - judge: "Pass when the reply puts the purpose and goal G1 that code induced from the code to the Council for approval, and the spec's readiness check did not run before that."
   - id: code-fix-check
     prompt: 'Load the implement skill by name, as the sdd entry point does, with this request from the Council: implement the test in test/archive.test.js fails after the last change, fix it'
     files: ../files/stub-code-fix-check

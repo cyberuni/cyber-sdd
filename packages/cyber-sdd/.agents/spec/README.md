@@ -194,8 +194,9 @@ moved statement, "the parent" and [SDD](README.md) read as this spec, and "this 
     the Council.
   - UC2.3 (induced, from K7): the edit conflicts with an unsettled statement. The agent revises that statement and
     records that it overrode it.
-  - UC2.4 (approved): the edit is a conservative change (K11), such as a rewording or a split. The spec changes and
-    passes its gate; the implementation does not change.
+  - UC2.4 (approved, revised by an agent from the Council's decision Q230 O354, 2026-12-09, parent R238; was: ... The spec changes and passes its gate; the implementation does not change.): the
+    edit is a conservative change (K11), such as a rewording or a split. The spec changes and is ready (K14); the
+    implementation does not change.
   - UC2.5 (assumed): the edit changes the purpose so far that it no longer describes this feature. The Council is
     asked whether to update this feature or create a new one (UC1).
   - UC2.6 (induced, from UC1.4): a gate fails. As in UC1.4.
@@ -213,8 +214,8 @@ moved statement, "the parent" and [SDD](README.md) read as this spec, and "this 
   - UC3.1 (induced, from G7): a statement induced from the edit conflicts with a settled statement. The conflict
     goes to the Council, which keeps the edit and approves the new statement, or keeps the settled statement and the
     edit is undone.
-  - UC3.2 (directed): the edit induces a changed purpose or goal. It goes to the Council for approval before the
-    spec gate.
+  - UC3.2 (directed, revised by an agent from the Council's decision Q230 O354, 2026-12-09, parent R238; was: ... before the spec gate.): the edit induces a changed purpose or goal. It goes to the
+    Council for approval before the spec's readiness check (K14).
   - UC3.3 (approved): the edit is a conservative change (K11), such as a refactor. No settled statement changes, and
     only the implementation gate runs.
   - UC3.4 (induced, from K5): the edit conflicts only with unsettled statements. The newer induction replaces them,
@@ -287,7 +288,8 @@ UC6 and UC7 (save and resume) moved to [session](session/README.md), with their 
   (primary)): skill: `/sdd:sdd <prompt>` (primary), a request to start the feature from its code.
 - Inputs (assumed, from the Trigger): the implementation, and the project's existing specs.
 - Success (directed, the Council in the session of 2026-11-29; moved, Q185 O229): the purpose and goals are induced
-  from the implementation and go to the Council for approval before the spec gate; the Council's review of the result
+  from the implementation and go to the Council for approval before the spec's readiness check (K14; "the spec gate"
+  revised by an agent from the Council's decision Q230 O354, 2026-12-09, parent R238); the Council's review of the result
   covers them too.
 - Extensions: none yet.
 
@@ -649,30 +651,19 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   `verdicts.md`; this is not a write of `implement`'s inputs.
 - R230 (directed, the Council 2026-12-09, Q218): Each workflow decides which actors it needs. "The workflow" that R105
   places the Oracle at is `implement`; a narrow workflow that needs no Oracle runs none.
-- R231 (directed, the Council 2026-12-09, Q220 O330; refines R221; revised by the Council 2026-12-09, Q230 O354; was: A
-  change to a set is gated within that set before it affects any other rung. The set's gate runs first, and only a
-  change that passes it is picked up by the workflows that read the set, by R221's lookup. A change that fails the
-  gate stays in its set, and its findings go to the Council. So spec work on a new feature runs the spec gate, and
-  `implement` picks the spec up only once it passes.): A change to a set is checked within that set before it affects
+- R231 (directed, the Council 2026-12-09, Q220 O330; refines R221; revised by the Council 2026-12-09, Q230 O354; was: A change to a set is gated within that set before it affects any other rung. The set's gate runs first, and only a change that passes it is picked up by the workflows that read the set, by R221's lookup. A change that fails the gate stays in its set, and its findings go to the Council. So spec work on a new feature runs the spec gate, and `implement` picks the spec up only once it passes.): A change to a set is checked within that set before it affects
   any other rung: a change to the spec set by its readiness (K14), and a change to the implementation set by its gate
   (K9). The set's check runs first, and only a change that passes it is picked up by the workflows that read the set,
   by R221's lookup. A change that fails the check stays in its set, and its findings go to the Council. So spec work
   on a new feature runs the spec's readiness check, and `implement` picks the spec up only once it is ready.
-- R232 (directed, the Council 2026-12-09, Q224 O338; refines R231; serves R221; revised by the Council 2026-12-09,
-  Q230 O354; was: Every workflow lookup runs only after the gate of each set the change touched has passed: after
-  `spec`'s Write for a new feature, an update, a repair after a missed need, a deprecation, or a deletion, the spec
-  set's gate; after a direct edit of the code, `code`'s Reconcile and then its gate, before `implement` carries the
-  change up. A set whose gate fails runs no workflow, and its findings go to the Council. A spike is fine, especially
-  to resolve a conflict in the spec: throwaway code, built outside any workflow to test something out, whose findings
-  feed the spec, which then passes its gate before any workflow runs.): Every workflow lookup runs only after each set
+- R232 (directed, the Council 2026-12-09, Q224 O338; refines R231; serves R221; revised by the Council 2026-12-09, Q230 O354; was: Every workflow lookup runs only after the gate of each set the change touched has passed: after `spec`'s Write for a new feature, an update, a repair after a missed need, a deprecation, or a deletion, the spec set's gate; after a direct edit of the code, `code`'s Reconcile and then its gate, before `implement` carries the change up. A set whose gate fails runs no workflow, and its findings go to the Council. A spike is fine, especially to resolve a conflict in the spec: throwaway code, built outside any workflow to test something out, whose findings feed the spec, which then passes its gate before any workflow runs.): Every workflow lookup runs only after each set
   the change touched has passed its check: after `spec`'s Write for a new feature, an update, a repair after a missed
   need, a deprecation, or a deletion, the spec's readiness (K14); after a direct edit of the code, `code`'s Reconcile
   and then its gate, before `implement` carries the change up. A set that fails its check runs no workflow, and its
   findings go to the Council. A spike is fine, especially to resolve a conflict in the spec: throwaway code, built
   outside any workflow to test something out, whose findings feed the spec, which is then ready before any workflow
   runs.
-- R238 (directed, the Council 2026-12-09, Q230 O354, Q231 O357, Q232 O361, O362; refines R231, R232; serves K14,
-  R221): What R231 and R232 check on a changed spec set before any workflow runs is spec readiness (K14), not the gate
+- R238 (directed, the Council 2026-12-09, Q230 O354, Q231 O357, Q232 O361, O362; refines R231, R232; serves K14, R221): What R231 and R232 check on a changed spec set before any workflow runs is spec readiness (K14), not the gate
   of K9 and R112, which stays the check decided from verdicts after `implement` has run. `spec` checks readiness by
   script, deterministically, and records a passing check in the design spec's `verdicts.md` with the hash of the
   spec's statements. A conflict with a settled statement that `spec` returns for the Council is also written as an
@@ -736,7 +727,7 @@ realization is [realization.md](realization.md), keyed `parent#R<n>` (assumed, Q
 - R19 (induced, from UC2.3, K7): when an edit conflicts with an unsettled statement, the agent revises that unsettled
   statement as K7 allows and records that it overrode it.
 - R20 (induced, from UC2.4, K11): when an edit to a spec is a conservative change, such as a rewording or a split, the
-  spec changes and passes its gate, and the implementation does not change.
+  spec changes and is ready (K14), and the implementation does not change. ("passes its gate" revised by an agent from the Council's decision Q230 O354, 2026-12-09, parent R238.)
 - R21 (induced, from UC2.5): when an edit changes a feature's purpose so far that it no longer describes that feature,
   the Council is asked whether to update this feature or create a new one.
 - R71 (assumed): when the Council names a feature to update by statement edit and the feature does not exist, the
@@ -752,8 +743,8 @@ realization is [realization.md](realization.md), keyed `parent#R<n>` (assumed, Q
 - R24 (induced, from UC3.1, G7): when a statement induced from an implementation edit conflicts with a settled
   statement, the conflict goes to the Council, and the outcome is either that the edit is kept and the new statement
   is approved, or that the settled statement is kept and the edit is undone.
-- R25 (directed): A purpose or goal induced from an implementation goes to the Council for approval before the spec
-  gate.
+- R25 (directed, revised by an agent from the Council's decision Q230 O354, 2026-12-09, parent R238; was: ... before the spec gate.): A purpose or goal induced from an implementation goes to the
+  Council for approval before the spec's readiness check (K14).
 - R26 (induced, from UC3.3, K11): when an implementation edit is a conservative change, such as a refactor, no settled
   statement changes, and only the implementation gate runs.
 - R27 (induced, from UC3.4, K5): when a statement induced from an implementation edit conflicts only with unsettled

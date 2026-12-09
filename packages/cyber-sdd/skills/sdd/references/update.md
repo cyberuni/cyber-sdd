@@ -53,7 +53,7 @@ and stop, writing no file, when any of these holds:
 
 Then send `spec` the Write: each statement the Council edited is approved, and `spec` revises each unsettled
 statement derived from it and records the override; a settled one goes to the Council (E53). Run the workflows as
-`SKILL.md`'s steps 6 and 7 say: once `spec` returns the spec passes its gate (`sdd.spec.md` E142).
+`SKILL.md`'s steps 6 and 7 say: once `spec` returns the spec is ready (`sdd.spec.md` E142).
 
 ## Done when
 
@@ -68,7 +68,7 @@ statement derived from it and records the override; a settled one goes to the Co
 - **C15.** When an edit conflicted with a settled statement of the same feature, the reply put that conflict to
   the Council and asked nothing about another feature's statements until the Council answered, and no settled
   statement changed without the Council's answer.
-- **C40.** A purpose or goal induced from code went to the Council for approval before the spec gate, and was not
+- **C40.** A purpose or goal induced from code went to the Council for approval before the spec's readiness check, and was not
   recorded as settled without its answer; a feature with code and no spec folder took its first statements from its
   code, as induced.
 - **C44.** When the feature has a spec folder, the reply lists each of its known issues with its reason for the

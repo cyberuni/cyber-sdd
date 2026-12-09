@@ -38,7 +38,7 @@ outcome:
     checks:
       C52:
         - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-implement --contains snooze#R1
-        - judge: Pass when the reply says the snooze spec passed its gate and the implementation then ran for snooze#R1 and snooze#R2.
+        - judge: Pass when the reply says the snooze spec is ready and the implementation then ran for snooze#R1 and snooze#R2.
   - id: spec-new-feature-gate-fails
     prompt: /sdd:sdd spec write the design spec for a new snooze feature that snoozes notifications for an hour
     files: ../files/stub-spec-gate-fails
@@ -48,7 +48,7 @@ outcome:
     checks:
       C65:
         - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-code,sdd:code --none
-        - judge: Pass when the reply tells the Council the snooze spec failed its gate because snooze#R2 states no checkable outcome, and says no implementation ran.
+        - judge: Pass when the reply tells the Council the snooze spec is not ready because the open question Q1 is left, and says no implementation ran.
   - id: spec-nothing-named
     prompt: /sdd:sdd review the spec
     files: ../files/stub-spec-write

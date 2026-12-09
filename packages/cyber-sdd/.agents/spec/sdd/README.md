@@ -33,16 +33,12 @@ a change between them (parent R221). (assumed, from parent R216, R221, R227; Q22
 - Success (directed, the Council 2026-12-09, Q226 O346): the changes in the Council's prose or edits are identified and
   extracted, each is sent to the controller of the set it changes, and the workflows the lookup lists are triggered.
 - Extensions:
-  - UC12.1 (assumed, from parent R232; revised by an agent from the Council's decision Q230 O354, 2026-12-09; was: A set
-    the change touched fails its gate: its findings go to the Council, and no workflow is triggered.) A set the change
+  - UC12.1 (assumed, from parent R232; revised by an agent from the Council's decision Q230 O354, 2026-12-09; was: A set the change touched fails its gate: its findings go to the Council, and no workflow is triggered.) A set the change
     touched fails its check, the spec set its readiness (parent K14) or the implementation set its gate: its findings go
     to the Council, and no workflow is triggered.
   - UC12.2 (assumed, from parent G7) The words leave a choice only the Council may make, such as which feature a
     change belongs to: the Council is asked, and nothing is sent until it answers.
-  - UC12.3 (assumed, Q226 O346; revised by an agent from the Council's decision Q227 O353, 2026-12-09; was: The
-    request changes no set, such as a request to implement criteria already in the spec, start a feature from its
-    code, or fix a failing check: there is no changed set to gate, and the lookup runs over the sets the controllers
-    name.) The request changes no set, such as a request to implement criteria already in the spec or fix a failing
+  - UC12.3 (assumed, Q226 O346; revised by an agent from the Council's decision Q227 O353, 2026-12-09; was: The request changes no set, such as a request to implement criteria already in the spec, start a feature from its code, or fix a failing check: there is no changed set to gate, and the lookup runs over the sets the controllers name.) The request changes no set, such as a request to implement criteria already in the spec or fix a failing
     check: the spec's readiness is checked only when it has no standing readiness record, and the lookup runs over the
     sets the controllers name.
 
@@ -66,14 +62,11 @@ IDs are shared with the parent, [SDD](../README.md), whose criteria every use ca
 
 - R233 (directed, the Council 2026-12-09, Q226 O346): the changes the interpreter sends are the ones it identified and
   extracted from the Council's prose or edits, each sent to the controller of the set it changes.
-- R234 (directed, the Council 2026-12-09, Q226 O346; revised by an agent from the Council's decision Q230 O354,
-  2026-12-09; was: the workflows a request triggers are the ones the lookup lists for the sets it touched (parent
-  R221), and none is triggered before each set the change touched passed its gate (parent R232).): the workflows a
+- R234 (directed, the Council 2026-12-09, Q226 O346; revised by an agent from the Council's decision Q230 O354, 2026-12-09; was: the workflows a request triggers are the ones the lookup lists for the sets it touched (parent R221), and none is triggered before each set the change touched passed its gate (parent R232).): the workflows a
   request triggers are the ones the lookup lists for the sets it touched (parent R221), and none is triggered before
   each set the change touched passed its check (parent R232): the spec set its readiness (parent K14), the
   implementation set its gate.
-- R237 (directed, the Council 2026-12-09, Q227 O353; was: a request that changes no set triggers the workflows the
-  lookup lists for the sets the controllers name, with no gate before them, since no set changed.): when a request
+- R237 (directed, the Council 2026-12-09, Q227 O353; was: a request that changes no set triggers the workflows the lookup lists for the sets the controllers name, with no gate before them, since no set changed.): when a request
   changes no set, such as a request to implement criteria already in the spec or to fix a failing check, the
   interpreter runs `spec`'s readiness check only when the spec has no standing readiness record for its current
   statements, and otherwise goes straight to the lookup. Starting a feature from its code is not such a request: the

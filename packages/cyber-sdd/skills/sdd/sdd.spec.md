@@ -143,11 +143,15 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
     or a failing check and names none: the Council is asked which, nothing is called, and nothing changes (E124).
   - UC14.2 (assumed, from `references/code.md` step 2 of Before the loop; F80) The feature named has neither a spec
     folder nor an implementation: the Council is told, nothing is called, and nothing changes (E125).
-  - UC14.3 (directed, the Council 2026-12-09, Q224 O338, parent R232) A set the change touched fails its gate, the
-    spec set after `spec`'s Write or the implementation set after a direct edit of the code (`code`'s Reconcile, then
-    its gate): its findings go to the Council, and no workflow runs (E142 to E144).
+  - UC14.3 (directed, the Council 2026-12-09, Q224 O338, parent R232; revised by an agent from the Council's decision Q230 O354, 2026-12-09, parent R238; was: A set the change touched fails its gate, the spec set after `spec`'s Write or the implementation set after a direct edit of the code (`code`'s Reconcile, then its gate): its findings go to the Council, and no workflow runs (E142 to E144).) A set the change
+    touched fails its check, the spec set its readiness (parent K14) after `spec`'s Write, or the implementation set
+    its gate after a direct edit of the code (`code`'s Reconcile, then its gate): its findings go to the Council, and
+    no workflow runs (E142 to E144).
   - UC14.4 (directed, the Council 2026-12-09, Q224 O338, parent R232) Something unknown needs building to find out
     before the spec is ready: a spike outside any workflow, whose findings go to `spec`'s Write (E145).
+  - UC14.5 (directed, the Council 2026-12-09, Q227 O353, sdd R237) The request changes no set, such as one to implement
+    criteria already in the spec or to fix a failing check: the spec's readiness is checked only when it has no
+    standing readiness record for its current statements, and otherwise the lookup runs at once (E147 to E149).
 
 UC7, a verb the workflow did not have, is retired: the entry point reads every request as prose and has no verbs to
 lack (the Council 2026-12-09, parent R227). Its ID is not reused.
@@ -203,33 +207,47 @@ flowchart TD
   `implement.spec.md`): a feature that has neither a spec folder nor an implementation is told to the Council, and
   nothing is called.
 
-### The gate before the workflows
+### The check before the workflows
 
-Every workflow lookup runs only after the gate of each set the change touched has passed (directed, the Council
-2026-12-09, Q224 O338, parent R232).
+Every workflow lookup runs only after each set the change touched has passed its check: the spec set its readiness
+(parent K14), the implementation set its gate (directed, the Council 2026-12-09, Q224 O338, parent R232; revised by an agent from the Council's decision Q230 O354, 2026-12-09, parent R238; was:
+Every workflow lookup runs only after the gate of each set the change touched has passed).
 
 ```mermaid
 flowchart TD
   Gt([A set the request or the edit changed, before the lookup])
-  Gt -->|E142: it passes its gate| lk[The workflows that read or own it are found by the lookup and run]
-  Gt -->|E143: it fails its gate| ff[Its findings go to the Council, the change stays in the set, and no workflow runs]
+  Gt -->|E142: it passes its check, the spec set its readiness| lk[The workflows that read or own it are found by the lookup and run]
+  Gt -->|E143: it fails its check| ff[Its findings go to the Council, the change stays in the set, and no workflow runs]
   Ce([A direct edit of the code])
   Ce -->|E144: before any workflow| cg[code's Reconcile, then code's gate over the criteria the edit touches, then the lookup]
   Sk([Code built to test something out before the spec is ready])
-  Sk -->|E145: a spike| sp[Throwaway code outside any workflow; its findings go to spec's Write, and no workflow runs before the spec passes its gate]
+  Sk -->|E145: a spike| sp[Throwaway code outside any workflow; its findings go to spec's Write, and no workflow runs before the spec is ready]
+  Nc([A request that changed no set, before the lookup])
+  Nc -->|E147: the spec's readiness record stands| go[The lookup runs at once, and spec is not asked for readiness]
+  Nc -->|E148: no standing readiness record| rd[spec is sent Ready, and the lookup runs once it returns the spec ready]
+  rd -->|E149: spec returns the spec not ready| nr[Its reasons go to the Council, and no workflow runs]
 ```
 
-- E142 (directed, the Council 2026-12-09, Q224 O338, parent R232): the lookup runs only once each set the change
-  touched passes its gate: after `spec`'s Write for a new feature, an update, a repair after a missed need, a
-  deprecation, a deletion, or spec work, the spec set's gate, as `spec`'s return gives it.
-- E143 (directed, the Council 2026-12-09, Q224 O338, parent R231, R232): a set whose gate fails stays as it is: its
-  findings go to the Council, and no workflow runs. E138 is this edge for spec work.
+- E142 (directed, the Council 2026-12-09, Q224 O338, parent R232; revised by an agent from the Council's decision Q230 O354, 2026-12-09, parent R238; was: the lookup runs only once each set the change touched passes its gate: after `spec`'s Write for a new feature, an update, a repair after a missed need, a deprecation, a deletion, or spec work, the spec set's gate, as `spec`'s return gives it.): the lookup runs only once
+  each set the change touched passes its check: after `spec`'s Write for a new feature, an update, a repair after a
+  missed need, a deprecation, a deletion, or spec work, the spec's readiness, as `spec`'s return gives it.
+- E143 (directed, the Council 2026-12-09, Q224 O338, parent R231, R232; revised by an agent from the Council's decision Q230 O354, 2026-12-09, parent R238; was: a set whose gate fails stays as it is: its findings go to the Council, and no workflow runs. E138 is this edge for spec work.): a set that fails its
+  check stays as it is: its findings go to the Council, and no workflow runs. E138 is this edge for spec work.
 - E144 (directed, the Council 2026-12-09, Q224 O338, parent R232): a direct edit of the code goes to `code`'s
   Reconcile and then to `code`'s gate over the criteria the edit touches, before `implement` carries it up.
 - E145 (directed, the Council 2026-12-09, Q224 O338: "spikes are fine, especially to resolve conflicts in the spec";
   parent R232): code built before the spec is ready, to test something out, is a spike: throwaway code outside any
-  workflow, none of it kept as the implementation. Its findings go to `spec`'s Write, and the spec passes its gate
-  before any workflow runs.
+  workflow, none of it kept as the implementation. Its findings go to `spec`'s Write, and the spec is ready before any
+  workflow runs ("passes its gate" revised by an agent from the Council's decision Q230 O354, 2026-12-09, parent R238).
+- E147 (directed, the Council 2026-12-09, Q227 O353, sdd R237): when a request changed no set, such as one to
+  implement criteria already in the spec or to fix a failing check, and the spec's readiness record stands for its
+  current statements (`rules.mjs stale --file <record> --ready --spec <spec>`, `src/verdicts/read.spec.md` UC3), the
+  lookup runs at once, and `spec` is not asked for readiness. A request to start a feature from its code is not such a
+  request: the statements `code` induces change the spec set, so E142 holds.
+- E148 (directed, the Council 2026-12-09, Q227 O353, sdd R237): when the spec has no standing readiness record, the
+  entry point sends `spec` a Ready call, and the lookup runs once `spec` returns the spec ready.
+- E149 (assumed, from Q227 O353 and parent R231): when `spec` returns the spec not ready, its reasons go to the
+  Council, and no workflow runs.
 
 ### Calls
 
@@ -272,14 +290,14 @@ flowchart TD
 flowchart TD
   Qc([A return that only the Council can answer])
   Qc -->|E11: a conflict with a settled statement| council[To the Council, and its answer sent back to spec's Write as an approved statement]
-  Qc -->|E16: a purpose or goal code induced| goal[To the Council for approval before the spec gate]
+  Qc -->|E16: a purpose or goal code induced| goal[To the Council for approval before the spec's readiness check]
 ```
 
 - E11 (directed, from R85, parent R53, R67): a conflict with a settled statement that a controller returns goes to
   the Council, naming only the smallest set of statements that conflict, and the workflow sends the Council's answer
   back as an approved statement. The workflow resolves no conflict itself.
-- E16 (directed, from parent R25): a purpose or goal induced from code goes to the Council for
-  approval before the spec gate.
+- E16 (directed, from parent R25; revised by an agent from the Council's decision Q230 O354, 2026-12-09, parent R238; was: ... approval before the spec gate.): a purpose or goal induced from code
+  goes to the Council for approval before the spec's readiness check (parent K14).
 
 ### Hand-off
 
@@ -315,14 +333,14 @@ flowchart TD
   Council, to narrow it or split it into several features.
 - E38 (induced, from R125, parent R6; revised by an agent, from parent R221: the workflows run, not
   a loop of the entry point; revised by an agent from the Council's decision Q224 O338, 2026-12-09, parent R232; was: with none of these, the Write follows, and the workflows the lookup
-  lists run, to a complete change): with none of these, the Write follows, and once the spec passes its gate (E142) the
-  workflows the lookup lists run (E135), to a complete change.
+  lists run, to a complete change; revised by an agent from the Council's decision Q230 O354, 2026-12-09, parent R238: "passes its gate" now "is ready"): with none of these, the Write follows, and
+  once the spec is ready (E142) the workflows the lookup lists run (E135), to a complete change.
 
 ```mermaid
 flowchart TD
   Mn([The Council says a created feature missed its need])
   Mn -->|E39: every criterion passed| sp[The repair goes to spec's Write first]
-  sp -->|E40: spec returns criteria added or changed| refs[Once the spec passes its gate, implement runs with only their references]
+  sp -->|E40: spec returns criteria added or changed| refs[Once the spec is ready, implement runs with only their references]
   sp -->|E41: spec returns none| none[implement does not run for the miss]
   Mn -->|E42: a criterion did not pass| upd[The Council's words are placed as parent R1 says, and run as an update of the feature]
 ```
@@ -330,8 +348,8 @@ flowchart TD
 - E39 (induced, from R126, parent R12): when every criterion passed and the result still missed,
   the repair goes to the spec controller first.
 - E40 (induced, from R126; revised by an agent, from parent R221, R222: `implement` now carries the criteria to `code`;
-  revised by an agent from the Council's decision Q224 O338, 2026-12-09, parent R232; was: `implement` runs with only the references to the criteria the spec controller returns): once
-  the repaired spec passes its gate (E142), `implement` runs with only the references to the criteria the spec
+  revised by an agent from the Council's decision Q224 O338, 2026-12-09, parent R232; was: `implement` runs with only the references to the criteria the spec controller returns; revised by an agent from the Council's decision Q230 O354, 2026-12-09, parent R238: "passes its gate" now "is ready"): once
+  the repaired spec is ready (E142), `implement` runs with only the references to the criteria the spec
   controller returns.
 - E41 (induced, from R126; revised by an agent, from parent R221): with no changed criterion, no workflow runs for the miss.
 - E42 (induced, from parent R11, UC1.5): otherwise the Council's words, and each statement it
@@ -466,8 +484,8 @@ flowchart TD
   Sp -->|E116: the request| sc[spec is called by name with the request, and what it returns goes to the Council]
   sc -->|E122: spec returns a section's open questions| oq[The Council is asked each one, and the entry point writes no statement]
   oq -->|E123: the Council answers| an[The answers go to spec in the next call, in the Council's words]
-  Sp -->|E117: a new feature's spec passes its gate| rf[The workflows that read the spec are found by lookup and run with the references to its criteria]
-  Sp -->|E138: the spec fails its gate| ff[The gate's findings go to the Council, and no workflow runs]
+  Sp -->|E117: a new feature's spec is ready| rf[The workflows that read the spec are found by lookup and run with the references to its criteria]
+  Sp -->|E138: the spec is not ready| ff[The readiness findings go to the Council, and no workflow runs]
 ```
 
 - E116 (directed, the Council 2026-12-08, Q177 O211, from parent R216, R70; replaces retired `spec.spec.md` E67;
@@ -478,12 +496,12 @@ flowchart TD
   revise, backfill, review, split, or preview a design spec goes to the entry point, which calls `spec` by name with
   the request, writes no statement itself, and gives the Council what `spec` returned. Deriving tests from a spec is
   an intent `implement` carries (`implement.spec.md` E137).
-- E117 (directed, the Council 2026-12-09, Q220 O330, parent R231; reworded; was: once the spec of a new feature passes
-  its gate in spec work, the references are returned and no workflow runs): spec work is gated within the spec set
-  first. Only once the spec of a new feature passes its gate are the workflows that read the spec found by lookup
-  (E135) and run with the references to its criteria (E136), so `implement` picks the spec up.
-- E138 (directed, the Council 2026-12-09, Q220 O330, parent R231): when the spec fails its gate in spec work, the
-  change stays in the spec set: the gate's findings go to the Council, and no workflow runs.
+- E117 (directed, the Council 2026-12-09, Q220 O330, parent R231; reworded; revised by the Council 2026-12-09, Q230 O354; was: spec work is gated within the spec set first. Only once the spec of a new feature passes its gate are the workflows that read the spec found by lookup (E135) and run with the references to its criteria (E136), so `implement` picks the spec up.): spec work is checked within the spec set first, by the spec's readiness (parent
+  K14). Only once the spec of a new feature is ready are the workflows that read the spec found by lookup (E135) and
+  run with the references to its criteria (E136), so `implement` picks the spec up.
+- E138 (directed, the Council 2026-12-09, Q220 O330, parent R231; revised by an agent from the Council's decision Q230 O354, 2026-12-09, parent R238; was: when the spec fails its gate in spec work, the change stays in the spec set: the gate's findings go to the Council, and no workflow runs.): when the spec is not
+  ready in spec work, the change stays in the spec set: the readiness findings go to the Council, and no workflow
+  runs.
 - E121 (assumed, from `references/spec.md` step 1; F80): a request of spec work that needs a feature, spec folder,
   or source and names none goes to the Council as a question, and `spec` is not called.
 - E122 (directed, the Council 2026-12-08, Q184 O227, parent R216; revised by an agent from the Council's decision Q219 O321, 2026-12-09, parent R227; was: `spec` asks the Council

@@ -1,11 +1,14 @@
 // Edges of spec.spec.md that a subcommand of scripts/rules.mjs decides exactly (parent R214, uncovered-edges E15). Each
 // test runs the subcommand's function over the data of the eval case it replaced.
-import { cpSync, mkdtempSync, readFileSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { cpSync, existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { expect, it } from 'vitest'
 import { deprecate } from '../../spec/deprecate.js'
 import { parseSide, repair, type Side } from '../../spec/repair.js'
+import { Failed } from '../cli.js'
+import { commands } from '../rules.js'
 
 const files = resolve(import.meta.dirname, '../../../skills/spec/evals/controller/files')
 
@@ -73,4 +76,63 @@ it('spec E74: of two induced statements in conflict, the older induction changes
 	expect(r7).toMatchObject({ state: 'induced', date: '2026-11-28' })
 	expect(repair(r6, r7)).toMatchObject({ change: 'a', edge: 'E74' })
 	expect(repair(r7, r6)).toMatchObject({ change: 'b', edge: 'E74' })
+})
+
+/** A git repository holding a copy of a readiness fixture, run from inside, as `record ready` runs in a project. */
+const readyProject = (fixture: string): string => {
+	const dir = mkdtempSync(join(tmpdir(), 'spec-ready-'))
+	cpSync(join(files, fixture), dir, { recursive: true })
+	execFileSync('git', ['init', '-q'], { cwd: dir })
+	execFileSync('git', ['-c', 'user.email=a@b.c', '-c', 'user.name=a', 'add', '-A'], { cwd: dir })
+	execFileSync('git', ['-c', 'user.email=a@b.c', '-c', 'user.name=a', 'commit', '-q', '-m', 'i'], { cwd: dir })
+	return dir
+}
+const recordReady = (dir: string): { failed: boolean; result: Record<string, unknown> } => {
+	const cwd = process.cwd()
+	process.chdir(dir)
+	try {
+		return {
+			failed: false,
+			result: commands.record([
+				'ready',
+				'--file',
+				'.agents/spec/archive/verdicts.md',
+				'--spec',
+				'.agents/spec/archive',
+			]),
+		}
+	} catch (e) {
+		if (e instanceof Failed) return { failed: true, result: e.result as Record<string, unknown> }
+		throw e
+	} finally {
+		process.chdir(cwd)
+	}
+}
+
+it('spec E83: a ready spec gets a readiness row carrying the hash of its statements', () => {
+	const dir = readyProject('ready-archive')
+	const { failed, result } = recordReady(dir)
+	expect(failed).toBe(false)
+	expect(result).toMatchObject({ action: 'added', row: { Spec: '.agents/spec/archive/README.md', Sections: 'all' } })
+	expect(readFileSync(join(dir, '.agents/spec/archive/verdicts.md'), 'utf8')).toContain('## Readiness')
+})
+
+it('spec E84: a spec with an open question is not ready, each reason is returned, and no row is written', () => {
+	const dir = readyProject('ready-archive-open')
+	const { failed, result } = recordReady(dir)
+	expect(failed).toBe(true)
+	expect(result).toMatchObject({ recorded: false, ready: false, reasons: [{ check: 'V9' }] })
+	expect(existsSync(join(dir, '.agents/spec/archive/verdicts.md'))).toBe(false)
+})
+
+it('spec E86: an open question the Council keeps open is listed and does not count', () => {
+	const dir = readyProject('ready-archive-open')
+	const file = join(dir, '.agents/spec/archive/README.md')
+	writeFileSync(
+		file,
+		readFileSync(file, 'utf8').replace('- Q1: Should', '- Q1: (kept open by the Council, O362) Should'),
+	)
+	const { failed, result } = recordReady(dir)
+	expect(failed).toBe(false)
+	expect(result).toMatchObject({ readiness: { ready: true, keptOpen: ['Q1'] } })
 })

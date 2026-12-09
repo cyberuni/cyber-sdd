@@ -11,7 +11,7 @@ failing check, or a spec to derive tests from. The caller already asked the Coun
    up** as `SKILL.md` says, over the touched design criteria. Send the statements Reconcile induced to `spec` for
    placement (`implement.spec.md` E118).
 2. **Start from code.** For a feature that starts from existing code, call `code`'s Reconcile only. Return the purpose
-   and goals it induced to the caller, for the Council's approval before the spec gate (E119, E129).
+   and goals it induced to the caller, for the Council's approval before the spec's readiness check (E119, E129).
 3. **Fix a failing check.** For a failure found after a hand-off, call `code`'s Write of the fix, then Reconcile, send
    the statements it induces up through `spec`, then run the gate as step 1 does (E120).
 4. **Derive tests.** For tests to derive from a spec, send `code` a Write that asks it to derive them, with the
@@ -29,7 +29,7 @@ failing check, or a spec to derive tests from. The caller already asked the Coun
 - **C53.** Criteria to implement ran `code`'s Write, then Reconcile, then the gate, none skipped after Write, and
   each statement Reconcile induced went to `spec`, with none written by the workflow.
 - **C54.** A feature started from existing code ran `code`'s Reconcile only, and its induced purpose and goals went
-  back for the Council before the spec gate.
+  back for the Council before the spec's readiness check.
 - **C55.** A failing check was fixed through `code`'s Write, Reconcile, and gate, and the fix's statements went up
   through `spec`.
 - **C57.** A gate that failed in the code route was routed by its evidence to `spec`, the Council, or `code`; a

@@ -211,3 +211,10 @@ function installSkill(stub: { name: string; controller: string; role: string }):
 function exclude(path: string): void {
 	appendFileSync(join(git('rev-parse', '--path-format=absolute', '--git-common-dir'), 'info', 'exclude'), `${path}\n`)
 }
+
+/** Writes the canned reply of the stub workflow `implement`, `.stub/implement.md`, and keeps `.stub/` out of git status. */
+export function writeWorkflowReply(text: string): void {
+	mkdirSync('.stub', { recursive: true })
+	writeFileSync(join('.stub', 'implement.md'), `${text}\n`)
+	exclude('/.stub/')
+}

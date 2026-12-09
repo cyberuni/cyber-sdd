@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Setup of the feature acceptance case resume-known-issues: runs in the run's folder before the model starts.
 // The stale feature with R4 marked known-issue by the Council, and a checkpoint at that commit.
-import { git, markKnownIssue, writeStaleCheckpoint } from './setup.js'
+import './tool-mode.js'
+import { git, installWorkflowStubs, markKnownIssue, writeStaleCheckpoint } from './setup.js'
 
 markKnownIssue({
 	feature: 'stale',
@@ -11,3 +12,4 @@ markKnownIssue({
 })
 git('tag', 'base')
 writeStaleCheckpoint()
+installWorkflowStubs()

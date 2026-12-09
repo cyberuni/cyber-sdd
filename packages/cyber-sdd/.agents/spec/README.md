@@ -673,6 +673,29 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   own specs (Q232 O361). An open question the Council keeps open carries a marker in its text and does not count
   against readiness (O362), and neither does one that only asks to confirm an assumed statement, which ends with
   `It is assumed.` (Q233: "assumed is not blocking").
+- R239 (directed, the Council 2026-12-09, Q234 O367, Q236 O371, Q237; refines R224; serves R220): The method
+  references of R224 are the Builder's instructions, named `sdd.builder.<set>[.<variant>]`, beside the role references
+  `sdd.oracle` and `sdd.architect`. The kind is the set; a variant names a craft that differs inside one set. Each
+  reference says how the Builder builds or changes that kind, not only which skill to use. A stack, such as React,
+  TypeScript, or Python, is no kind: the Builder reads it from the repository, and a repository's override of a
+  reference may say how each part of the repository is built. How checks run and which tests a criterion selects
+  stay runner adapters in code (R224).
+- R240 (directed, the Council 2026-12-09, Q237, Q239 O378; refines R224, R225): `{agent}` is a set, the agent
+  configuration: skills, `AGENTS.md`, subagents, and commands. A skill is prose, too different from code to be a
+  variant of `{code}`, so its reference is `sdd.builder.agent.skill`, whose default is the `skill` skill of
+  `cyber-agentkit` (was `sdd.skill-method`). `implement` owns `{agent}` with `{code}`, and the `code` controller builds
+  both, its Builder taking each piece's reference by the piece's set and variant. ACED may later become `{agent}`'s
+  controller.
+- R241 (directed, the Council 2026-12-09, Q240, Q242 O384; revises R222, R223): Tests are not a set. Each set carries
+  its own tests, written by its `.test` variant: `sdd.builder.code.test` for the code's tests, and
+  `sdd.builder.agent.test` for a skill's evals, whose default follows `sdd.builder.agent.skill`, since that method
+  writes the evals with the skill. `implement` reads `{spec}` and owns `{code, agent}`; R222's table, R223, and the
+  text that says `{code, test}` are revised to match.
+- R242 (directed, the Council 2026-12-09, Q234 O367, Q238, Q241 O382): `{docs}` is the product's documentation:
+  website content, blog posts, user guides, and manuals. JSDoc and code comments are part of `{code}`. `{docs}` is
+  owned by the Docs update workflow once it is built
+  ([cyber-sdd#246](https://github.com/cyberuni/cyber-sdd/issues/246)), and `sdd.builder.docs`, whose default is
+  `unional-skills:technical-writer`, ships with that workflow.
 - R116 (directed, P27; serves R105): The Oracle never writes a verdict. Its findings go back through the workflow as
   reconcile work, or to the Council when a settled statement is involved (R53).
 - R117 (directed, P29; revised by the Council 2026-12-08, Q186 O231; was: the reference was named `sdd2.feature-oracle`; serves R105): The Oracle's instructions are the reference `sdd.oracle`, which the

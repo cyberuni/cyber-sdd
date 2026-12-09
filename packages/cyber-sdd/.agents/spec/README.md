@@ -370,7 +370,7 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   their own expertise, so the unit a person installs is the domain, not the actor. The plugin holds every workflow and
   controller for building software, in one folder per set and per workflow. It depends on truss for the engine and
   contracts, and on no other domain plugin.
-- R221 (directed, the Council 2026-12-08, Q190, F95; revises R217; refined by R227): The plugin's main entry point is `/sdd:sdd`. A skill
+- R221 (directed, the Council 2026-12-08, Q190, F95; revises R217; refined by R227, R231): The plugin's main entry point is `/sdd:sdd`. A skill
   named after its plugin is that plugin's main entry point. It takes a request (a prompt) or a direct edit to any set.
   A direct edit goes to the set's controller, which checks it within the set. Every workflow that declares a role for
   a set the request or edit touches picks it up, by a lookup over the declarations and not by a judgment, and an
@@ -430,6 +430,10 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   `verdicts.md`; this is not a write of `implement`'s inputs.
 - R230 (directed, the Council 2026-12-09, Q218): Each workflow decides which actors it needs. "The workflow" that R105
   places the Oracle at is `implement`; a narrow workflow that needs no Oracle runs none.
+- R231 (directed, the Council 2026-12-09, Q220 O330; refines R221): A change to a set is gated within that set before
+  it affects any other rung. The set's gate runs first, and only a change that passes it is picked up by the workflows
+  that read the set, by R221's lookup. A change that fails the gate stays in its set, and its findings go to the
+  Council. So spec work on a new feature runs the spec gate, and `implement` picks the spec up only once it passes.
 - R116 (directed, P27; serves R105): The Oracle never writes a verdict. Its findings go back through the workflow as
   reconcile work, or to the Council when a settled statement is involved (R53).
 - R117 (directed, P29; revised by the Council 2026-12-08, Q186 O231; was: the reference was named `sdd2.feature-oracle`; serves R105): The Oracle's instructions are the reference `sdd.oracle`, which the

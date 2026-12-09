@@ -1,0 +1,1 @@
+Wrote the design spec for the new snooze feature. It fails its gate: snooze#R2 states no checkable outcome ("snoozing feels quick"), so no test can decide it. No criteria are sent down until it passes.

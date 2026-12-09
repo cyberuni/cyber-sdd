@@ -420,7 +420,8 @@ flowchart TD
   Sp -->|E116: the request| sc[spec is called by name with the request, and what it returns goes to the Council]
   sc -->|E122: spec returns a section's open questions| oq[The Council is asked each one, and the entry point writes no statement]
   oq -->|E123: the Council answers| an[The answers go to spec in the next call, in the Council's words]
-  Sp -->|E117: a new feature's spec passes its gate| rf[The references to its criteria are returned, and no workflow runs]
+  Sp -->|E117: a new feature's spec passes its gate| rf[The workflows that read the spec are found by lookup and run with the references to its criteria]
+  Sp -->|E138: the spec fails its gate| ff[The gate's findings go to the Council, and no workflow runs]
 ```
 
 - E116 (directed, the Council 2026-12-08, Q177 O211, from parent R216, R70; replaces retired `spec.spec.md` E67): a
@@ -429,9 +430,12 @@ flowchart TD
   Council what `spec` returned.
   (Revised by an agent from parent R227: the entry point reads the request, and no `spec` verb is left; and from parent
   R222: deriving tests writes the test set, which `implement` owns, so it is no longer spec work.)
-- E117 (induced, from retired `spec.spec.md` E68, directed by the Council 2026-12-01, Q99): once the spec of a new
-  feature passes its gate in spec work, the references to send to `code` are returned, and no workflow runs:
-  `implement` is not started by spec work, as the implement design spec's UC9 says.
+- E117 (directed, the Council 2026-12-09, Q220 O330, parent R231; reworded; was: once the spec of a new feature passes
+  its gate in spec work, the references are returned and no workflow runs): spec work is gated within the spec set
+  first. Only once the spec of a new feature passes its gate are the workflows that read the spec found by lookup
+  (E135) and run with the references to its criteria (E136), so `implement` picks the spec up.
+- E138 (directed, the Council 2026-12-09, Q220 O330, parent R231): when the spec fails its gate in spec work, the
+  change stays in the spec set: the gate's findings go to the Council, and no workflow runs.
 - E121 (assumed, from `references/spec.md` step 1; F80): a request of spec work that needs a feature, spec folder,
   or source and names none goes to the Council as a question, and `spec` is not called.
 - E122 (directed, the Council 2026-12-08, Q184 O227, parent R216): `spec` asks the Council nothing: it returns each

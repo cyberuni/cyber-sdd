@@ -190,9 +190,9 @@ UC6 and UC7 (save and resume) moved to [session](../session/README.md), with the
   the spec.
 - Entry points (directed, the Council 2026-12-08, Q177 O211; R217; revised by R227): skill: `/sdd:sdd <prompt>` (primary), a request to write or review the spec.
 - Inputs (assumed, from the Trigger): the spec the Council wrote or asked for, and the project's existing specs.
-- Success (directed, the Council in the session of 2026-11-29; moved, Q185 O229): once the spec passes its gate, the
-  implementation follows as in the implement workflow, which the Council asks for with a request to implement it and which
-  a request for spec work does not start itself (`skills/implement/implement.spec.md` E117).
+- Success (directed, the Council in the session of 2026-11-29; moved, Q185 O229; reworded by the Council 2026-12-09,
+  Q220 O330, parent R231): once the spec passes its gate, the implementation follows as in the implement workflow, which
+  picks the spec up only after that gate passes (`skills/sdd/sdd.spec.md` E117).
 - Extensions: none yet.
 
 ### UC10 — Start a feature from its implementation (A1)

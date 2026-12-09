@@ -79,8 +79,8 @@ the Council. A subagent's calls to `spec` place only induced or assumed statemen
    one's state by its own rules (E6). Keep a statement approved where its words are the Council's, unchanged.
 6. **Find the workflows.** Run `node <this skill's folder>/scripts/rules.mjs workflows <set>...` over every set the
    intent or the edit touched, as the controllers' returns name them (E135). Run each workflow its `run` lists, in
-   that order, by name, with the intent and the references to the criteria `spec` returned (E136). Spec work runs no
-   workflow (E117). A set no workflow declares is not written: tell the Council it is an obligation for a person.
+   that order, by name, with the intent and the references to the criteria `spec` returned (E136). Spec work runs them
+   only once the spec passes its gate; a change that fails it runs no workflow (E117, E138). A set no workflow declares is not written: tell the Council it is an obligation for a person.
 7. **Carry the Council's answers.** A workflow returns what only the Council can answer, such as a conflict, a
    question, or a purpose or goal induced from code. Put each to the Council, and send the answer back to the
    workflow on its next call, or to `spec`'s Write as approved.

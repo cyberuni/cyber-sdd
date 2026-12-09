@@ -1,7 +1,8 @@
 import { spawnSync } from 'node:child_process'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { isStatementLine, lint, parseStatement } from './statement.js'
+import { read } from './markdown.js'
+import { isStatementLine, lint, parseStatement, statementAt } from './statement.js'
 
 const script = resolve(import.meta.dirname, '../../skills/spec/scripts/rules.mjs')
 const cli = (...args: string[]) => {
@@ -91,6 +92,24 @@ describe('statement lines (R199)', () => {
 		expect(lint(text).statements).toBe(1)
 		expect(isStatementLine('- R5 x')).toBe(true)
 		expect(isStatementLine('- Rx x')).toBe(false)
+	})
+	it('E12: a statement wrapped onto indented lines reads as one, up to a blank line, a nested item, or the next statement', () => {
+		const text = [
+			'- R1 (directed, the Council; revised by an agent; was:',
+			'  the old words) the text',
+			'  goes on',
+			'  - a nested item',
+			'- R2 (induced, from R1',
+			'',
+			'  ) never closed before the blank line',
+		].join('\n')
+		expect(statementAt(read(text), 0)).toBe(
+			'- R1 (directed, the Council; revised by an agent; was: the old words) the text goes on',
+		)
+		const r = lint(text)
+		expect(r.statements).toBe(2)
+		expect(r.malformed.map((m) => [m.line, m.id, m.reason])).toEqual([[5, 'R2', 'unclosed']])
+		expect(ok(statementAt(read(text), 0)).text).toBe('the text goes on')
 	})
 	it('E11: statement fails with exit 1 on a malformed line, and prints JSON either way', () => {
 		const bad = cli('statement', '- R1 no state')

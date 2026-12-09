@@ -2,7 +2,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { definedIds, links, read, specFile } from './markdown.js'
-import { isSettled, isStatementLine, parseStatement } from './statement.js'
+import { isSettled, isStatementLine, parseStatement, statementAt } from './statement.js'
 
 export interface Facts {
 	file: string
@@ -45,7 +45,7 @@ export function facts(path: string): Facts {
 	for (const list of Object.values(out.ids)) list.sort((a, b) => a.localeCompare(b, 'en', { numeric: true }))
 	doc.lines.forEach((line, i) => {
 		if (doc.skip[i] || !isStatementLine(line)) return
-		const p = parseStatement(line)
+		const p = parseStatement(statementAt(doc, i))
 		if (!p.ok) {
 			out.malformed++
 			return

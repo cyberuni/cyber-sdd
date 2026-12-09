@@ -57,6 +57,7 @@ flowchart TD
   L -->|E10: a list item that starts with an ID| S
   L -->|E10: any other line, or a line in a fence or the front matter| skip[Not read]
   L -->|E11: one or more malformed| code[The command fails]
+  L -->|E12: a statement wrapped onto indented lines| S
 ```
 
 - E1 (induced, from parent R199, D14) a statement line is `- <ID> (<state>[, <source>]…) <text>`, and reads as its ID,
@@ -79,3 +80,7 @@ flowchart TD
 - E10 (assumed) a statement line is a list item whose first word is an ID; table rows, headings, bold labels, and prose
   are not read, and neither is a line in a code fence or the front matter.
 - E11 (assumed) `lint` and `statement` fail with exit code 1 when a line is malformed, and print the same JSON either way.
+- E12 (assumed, from F127, 2026-12-09: the house specs wrap a long provenance parenthesis onto the next lines) a
+  statement wrapped onto lines indented past its bullet reads as one line joined by spaces, up to a blank line, a fence,
+  a nested list item, or the next statement; its line number stays the first line's. `lint`, the spec facts, and the
+  conservative-change check read it so.

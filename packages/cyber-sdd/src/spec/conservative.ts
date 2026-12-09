@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 import { basename, dirname } from 'node:path'
 import { read, specFile } from './markdown.js'
-import { isSettled, isStatementLine, parseStatement } from './statement.js'
+import { isSettled, isStatementLine, parseStatement, statementSpan } from './statement.js'
 
 interface Entry {
 	id: string
@@ -35,9 +35,10 @@ export function entries(text: string): { byId: Map<string, Entry>; twice: string
 	doc.lines.forEach((line, i) => {
 		if (doc.skip[i] || !isStatementLine(line)) return
 		const indent = (/^\s*/.exec(line) as RegExpExecArray)[0].length
-		const parsed = parseStatement(line)
-		let body = parsed.ok ? parsed.text : line.replace(/^\s*[-*+]\s+\S+\s*/, '')
-		for (let j = i + 1; j < doc.lines.length; j++) {
+		const span = statementSpan(doc, i)
+		const parsed = parseStatement(span.text)
+		let body = parsed.ok ? parsed.text : span.text.replace(/^\s*[-*+]\s+\S+\s*/, '')
+		for (let j = span.end; j < doc.lines.length; j++) {
 			const next = doc.lines[j] as string
 			if (doc.skip[j] || next.trim() === '' || isStatementLine(next)) break
 			if ((/^\s*/.exec(next) as RegExpExecArray)[0].length <= indent) break

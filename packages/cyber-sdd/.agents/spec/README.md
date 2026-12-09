@@ -392,6 +392,10 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   workflow routes the root intent, unchanged, to the owners of an input set that does not hold the criteria the intent
   implies. Spec-first is `implement`'s strain policy: a code change whose intent the spec does not hold waits on the
   spec's owners. The three other workflows keep these descriptive labels until each is built.
+
+  > Design note (the Council 2026-12-08): narrow workflows, one-to-one and one hop each, are chosen for simplicity.
+  > A change that crosses several sets runs as several workflows, each one distilling, asking, and routing on its own.
+  > For efficiency, multi-hop workflows, one policy over a chain of sets, should be considered in the future.
 - R223 (directed, the Council 2026-12-08, Q204 O297; revises R217, R219): The workflow from `{spec}` to
   `{code, test}` is named `implement`, which `develop` was. The name was the controller's until it became `code`
   (9ea62b95). The reuse is made safe this way. The rename and the reuse ship in one release, whose changeset states

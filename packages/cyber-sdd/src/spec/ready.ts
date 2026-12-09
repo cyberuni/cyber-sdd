@@ -3,7 +3,7 @@
 // question, a pending conflict with a settled statement among them, whatever the sections. It judges nothing.
 import { readFileSync } from 'node:fs'
 import { read, section, specFile } from './markdown.js'
-import { KEPT_OPEN, type Options, validate } from './validate.js'
+import { ASSUMED, KEPT_OPEN, type Options, validate } from './validate.js'
 
 interface Reason {
 	check: string
@@ -20,6 +20,8 @@ export interface Readiness {
 	reasons: Reason[]
 	/** The open questions the Council keeps open, which do not count (E5). */
 	keptOpen: string[]
+	/** The open questions that only ask to confirm an assumed statement, which do not count (E8). */
+	assumed: string[]
 }
 
 /** The checks that need judgment or a condition readiness does not give: never part of readiness (E6). */
@@ -42,8 +44,13 @@ export function readiness(path: string, opts: { sections?: string[]; kind?: Opti
 	const result = validate(file, { kind: opts.kind, ready: true })
 	const reasons: Reason[] = []
 	let keptOpen: string[] = []
+	let assumed: string[] = []
 	for (const c of result.checks) {
-		if (c.id === 'V9' && c.note?.startsWith(KEPT_OPEN)) keptOpen = c.note.slice(KEPT_OPEN.length).split(', ')
+		if (c.id === 'V9' && c.note)
+			for (const part of c.note.split('; ')) {
+				if (part.startsWith(KEPT_OPEN)) keptOpen = part.slice(KEPT_OPEN.length).split(', ')
+				if (part.startsWith(ASSUMED)) assumed = part.slice(ASSUMED.length).split(', ')
+			}
 		if (NOT_READ.has(c.id) || c.status !== 'fail') continue
 		// E4: an open question counts whatever sections the change touched.
 		for (const f of c.findings)
@@ -56,5 +63,6 @@ export function readiness(path: string, opts: { sections?: string[]; kind?: Opti
 		ready: reasons.length === 0,
 		reasons,
 		keptOpen,
+		assumed,
 	}
 }

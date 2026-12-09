@@ -583,6 +583,13 @@ describe('validating a spec in the house format (Q232 O361)', () => {
 		const open = house((s) => s.replace('- None open.', '- Q4: (revised by an agent) Is it right?'))
 		expect(messages(open, 'V9', { ready: true })?.[0]).toContain('open question: Q4')
 	})
+	it('E27: an open question that only asks to confirm an assumed statement is not counted', () => {
+		const assumed = house((s) => s.replace('- None open.', '- Q4: Is the limit of two right (R1)? It is\n  assumed.'))
+		expect(status(assumed, 'V9', { ready: true })?.status).toBe('pass')
+		expect(status(assumed, 'V9', { ready: true })?.note).toContain('assumed statement, not counted: Q4')
+		const open = house((s) => s.replace('- None open.', '- Q4: Is it assumed that the limit is right?'))
+		expect(status(open, 'V9', { ready: true })?.status).toBe('fail')
+	})
 	it('E24: the house form of a use case passes V4, and a missing or misordered one fails', () => {
 		expect(status(house(), 'V4')?.status).toBe('pass')
 		expect(

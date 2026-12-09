@@ -136,3 +136,14 @@ it('spec E86: an open question the Council keeps open is listed and does not cou
 	expect(failed).toBe(false)
 	expect(result).toMatchObject({ readiness: { ready: true, keptOpen: ['Q1'] } })
 })
+
+it('spec E87: an open question that only asks to confirm an assumed statement is listed and does not count', () => {
+	const dir = readyProject('ready-archive-open')
+	const file = join(dir, '.agents/spec/archive/README.md')
+	const text = readFileSync(file, 'utf8')
+	const q1 = /- Q1: Should[^\n]*/.exec(text)?.[0] as string
+	writeFileSync(file, text.replace(q1, `${q1.replace(/\s*$/, '')} It is assumed.`))
+	const { failed, result } = recordReady(dir)
+	expect(failed).toBe(false)
+	expect(result).toMatchObject({ readiness: { ready: true, keptOpen: [], assumed: ['Q1'] } })
+})

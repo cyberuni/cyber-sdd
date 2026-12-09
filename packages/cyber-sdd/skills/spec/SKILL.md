@@ -220,13 +220,13 @@ judgment of the spec. A spec is ready when, for the sections the change touched,
 passes, no open question is left, and no conflict with a settled statement waits on the Council, since each such
 conflict is held as an open question (`references/controller.md`). An open question the Council chose to keep open
 carries `kept open` in the parenthetical after its ID, as in `Q65: (kept open by the Council's choice, ...)`, and does
-not count.
+not count; nor does one that only asks to confirm an assumed statement, ending with `It is assumed.`
 
 1. Run `node <this skill's folder>/scripts/rules.mjs record ready --file <design spec folder>/verdicts.md --spec <design
    spec folder> --sections "<title>,<title>"`, naming the `##` sections the change touched, or none for the whole spec.
    It runs the check (`src/spec/ready.spec.md`) and, only when the spec is ready, writes the readiness row into
    `verdicts.md` with the hash of the spec's statements (`src/verdicts/record.spec.md` E26). You never type the row.
-2. Return what it printed: ready, with the row it wrote and any question kept open; or not ready, with each reason by
+2. Return what it printed: ready, with the row it wrote, any question kept open, and any that only confirms an assumed statement; or not ready, with each reason by
    its check and line. A spec that is not ready is not presented as ready, and nothing is recorded.
 
 Run it at the end of every Write or Reconcile that changed the spec set, and when a caller sends `Ready: <design spec
@@ -267,7 +267,7 @@ git history, not against your report. `README.md` is the spec folder's. The line
   only as links.
 - V9 A spec presented as ready has no item under Open questions and no node in the Decision graph section marked
   `open`. An item that says none is open (`None open.`), one that lists questions moved elsewhere (`Q65, Q66 moved to
-  the parent`), and a question marked `kept open` after its ID are not open questions.
+  the parent`), a question marked `kept open` after its ID, and one ending with `It is assumed.` are not open questions.
 - V10 A Review run without the user (headless, or read-only) added or removed no non-goal, actor, or use case: the
   diff of the spec over the review adds or removes no line that starts with an `N`, `A`, or `UC` ID.
 - V11 A split commit only moves lines: the lines `git show -U0 --format= <commit>` adds or removes once (a line both

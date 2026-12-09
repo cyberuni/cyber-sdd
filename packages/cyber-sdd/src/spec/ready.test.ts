@@ -91,6 +91,19 @@ describe('spec readiness (ready.spec.md)', () => {
 		expect(r.ready).toBe(true)
 		expect(r.keptOpen).toEqual(['Q2'])
 	})
+	it('E8: an open question that only asks to confirm an assumed statement does not count, and is listed', () => {
+		const r = readiness(
+			spec((s) =>
+				s.replace(
+					'- None open.',
+					'- Q2: (kept open by the Council, O362) Is it right?\n- Q3: Is R1 right? It is assumed.',
+				),
+			),
+		)
+		expect(r.ready).toBe(true)
+		expect(r.keptOpen).toEqual(['Q2'])
+		expect(r.assumed).toEqual(['Q3'])
+	})
 	it('E6: the checks that take judgment or a condition not given are never read', () => {
 		const r = readiness(spec((s) => s.replace('## References', '## References\n\nSee src/archive.ts.')))
 		expect(r.reasons.some((x) => ['V7', 'V8', 'V10', 'V11', 'V12'].includes(x.check))).toBe(false)

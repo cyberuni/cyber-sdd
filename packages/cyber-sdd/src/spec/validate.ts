@@ -89,6 +89,10 @@ const isPointer = (text: string) => /^Q\d+(?:(?:,\s*(?:and\s+)?|\s+and\s+)Q\d+)+
 /** An open question the Council chose to keep open (E23): `kept open` in the parenthetical right after its ID, such as `Q65: (kept open by the Council, ...)`. */
 /** The start of V9's note that lists the questions kept open (E23), which `ready.ts` reads back. */
 export const KEPT_OPEN = 'kept open by the Council, not counted: '
+/** The start of V9's note part that lists the questions that only ask to confirm an assumed statement (E27). */
+export const ASSUMED = 'asks to confirm an assumed statement, not counted: '
+/** An open question that only asks to confirm an assumed statement (E27): its text ends with `It is assumed.` */
+const isAssumed = (text: string) => /\bIt is assumed\.\s*$/.test(text.trim())
 const isKeptOpen = (text: string) => /^Q\d+:?\s*\((?:[^()]|\([^()]*\))*\bkept open\b/i.test(text.trim())
 /** The items of a section that label an item of their own: the Open questions placeholder and pointers are not. */
 const labelled = (title: string, its: { line: number; text: string }[]) =>
@@ -452,15 +456,21 @@ function v9(s: Spec, ready: boolean | undefined): Check {
 	if (!ready) return other('V9', 'na', 'applies to a spec presented as ready; pass --ready')
 	const f: Finding[] = []
 	const kept: string[] = []
+	const assumed: string[] = []
 	const oq = s.sec('Open questions')
 	for (const it of oq ? labelled('Open questions', items(s.doc, oq)) : [])
 		if (isKeptOpen(it.text)) kept.push(leadingId(it.text) ?? `line ${it.line}`)
+		else if (isAssumed(it.text)) assumed.push(leadingId(it.text) ?? `line ${it.line}`)
 		else f.push({ line: it.line, message: `open question: ${it.text.slice(0, 60)}` })
 	const dg = s.sec('Decision graph')
 	if (dg)
 		for (const [id, label] of graph(s.doc, dg).nodes)
 			if (/\bopen\b/i.test(label)) f.push({ message: `node ${id} is marked open` })
-	return check('V9', f, kept.length > 0 ? `${KEPT_OPEN}${kept.join(', ')}` : undefined)
+	const note = [
+		...(kept.length > 0 ? [`${KEPT_OPEN}${kept.join(', ')}`] : []),
+		...(assumed.length > 0 ? [`${ASSUMED}${assumed.join(', ')}`] : []),
+	].join('; ')
+	return check('V9', f, note || undefined)
 }
 
 function v10(s: Spec, since: string | undefined): Check {

@@ -60,6 +60,7 @@ flowchart TD
   V -->|E24: a use case's bullets in the house form| c4
   V -->|E25: a criterion under a use case's heading| c5
   V -->|E26: a house spec's Actors| shared[Shared with the family, not a second label]
+  V -->|E27: an open question that only asks to confirm an assumed statement| kept
 ```
 
 - E1 (induced, from `spec` skill V1) a spec has one H1 title, followed (for a standalone or parent spec) by a one-sentence
@@ -80,7 +81,7 @@ flowchart TD
 - E7 (induced, from `spec` skill V7, V8) whether a criterion names the implementation or pins an encoding, and whether
   the spec holds design, tasks, a stack choice, or alternatives, takes judgment, so V7 and V8 read `manual`.
 - E8 (induced, from `spec` skill V9) with `--ready`, an item under Open questions or a node of the graph marked `open`
-  fails, except the items E21 to E23 name.
+  fails, except the items E21 to E23 and E27 name.
 - E9 (induced, from `spec` skill V10) with `--review-since <rev>`, a line of the diff of the spec since the revision that
   starts with an `N`, `A`, or `UC` ID, added or removed, fails.
 - E10 (induced, from `spec` skill V11) with `--split <commit>`, a line of the commit that `git show -U0` adds or removes
@@ -119,3 +120,7 @@ flowchart TD
   a heading beneath one, cites that use case for V5, and in a parent a `UC*` heading cites every use case.
 - E26 (assumed, Q232 O361) the items of a house spec's Actors section repeat the family's actors under the same IDs,
   so V2 does not read an actor ID in two specs of the family as one ID labelling two items.
+
+- E27 (directed, the Council 2026-12-09, Q233, "assumed is not blocking") an open question that only asks the Council to confirm an
+  assumed statement ends with `It is assumed.`; V9 does not count it and lists it in its note, since an assumed
+  statement is a state a ready spec may hold (parent K14).

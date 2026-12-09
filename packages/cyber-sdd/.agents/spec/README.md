@@ -88,12 +88,13 @@ Moved from [implement](implement/README.md) unchanged, with their states and IDs
   rung above the code has one gate (K9, R112). Roll-up: deriving a design criterion's verdict over its realization
   (R190), from the edge and test verdicts beneath it, which `code` does when the workflow asks it (R192); `spec`
   records the verdict.
-- K14 (directed, the Council 2026-12-09, Q230 O354, Q231 O357, O362) Spec readiness: the check a design spec passes
+- K14 (directed, the Council 2026-12-09, Q230 O354, Q231 O357, O362, Q233) Spec readiness: the check a design spec passes
   before any workflow builds from it, distinct from the gate of K9, which is decided from verdicts after `implement`
   has run. It is deterministic, not a judgment. A spec is ready when, for the sections the change touched, `spec`'s
   validate passes, no open question is left, and no conflict with a settled statement is unresolved. A conflict that
   waits on the Council is held as an open question of the spec until it answers, and an open question the Council
-  chose to keep open does not count. `spec` records a passing check as a row of the design spec's `verdicts.md`
+  chose to keep open does not count. Nor does one that only asks the Council to confirm an assumed statement: assumed
+  is not blocking (Q233). `spec` records a passing check as a row of the design spec's `verdicts.md`
   carrying a hash of the spec's statements.
 
 ## Goals
@@ -663,14 +664,15 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   findings go to the Council. A spike is fine, especially to resolve a conflict in the spec: throwaway code, built
   outside any workflow to test something out, whose findings feed the spec, which is then ready before any workflow
   runs.
-- R238 (directed, the Council 2026-12-09, Q230 O354, Q231 O357, Q232 O361, O362; refines R231, R232; serves K14, R221): What R231 and R232 check on a changed spec set before any workflow runs is spec readiness (K14), not the gate
+- R238 (directed, the Council 2026-12-09, Q230 O354, Q231 O357, Q232 O361, O362, Q233; refines R231, R232; serves K14, R221): What R231 and R232 check on a changed spec set before any workflow runs is spec readiness (K14), not the gate
   of K9 and R112, which stays the check decided from verdicts after `implement` has run. `spec` checks readiness by
   script, deterministically, and records a passing check in the design spec's `verdicts.md` with the hash of the
   spec's statements. A conflict with a settled statement that `spec` returns for the Council is also written as an
   open question of the spec, naming each statement in it but not writing the conflicting one, and is removed when the
   Council answers, so readiness sees it (Q231 O357). The spec rules' validate reads the house format of the project's
   own specs (Q232 O361). An open question the Council keeps open carries a marker in its text and does not count
-  against readiness (O362).
+  against readiness (O362), and neither does one that only asks to confirm an assumed statement, which ends with
+  `It is assumed.` (Q233: "assumed is not blocking").
 - R116 (directed, P27; serves R105): The Oracle never writes a verdict. Its findings go back through the workflow as
   reconcile work, or to the Council when a settled statement is involved (R53).
 - R117 (directed, P29; revised by the Council 2026-12-08, Q186 O231; was: the reference was named `sdd2.feature-oracle`; serves R105): The Oracle's instructions are the reference `sdd.oracle`, which the

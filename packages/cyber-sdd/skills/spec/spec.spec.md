@@ -583,6 +583,7 @@ flowchart TD
   Rd -->|E83: the spec is ready| row[A readiness row with the hash of the spec's statements, written by script and returned]
   Rd -->|E84: the spec is not ready| no[Each reason returned, and no row written]
   Rd -->|E86: an open question the Council keeps open| kept[Listed, and not counted]
+  Rd -->|E87: an open question that only asks to confirm an assumed statement| kept
 ```
 
 - E82 (directed, the Council 2026-12-09, Q230 O354): a Write or Reconcile that changed the spec set ends with the
@@ -595,6 +596,8 @@ flowchart TD
   readiness record, runs the readiness check over the whole spec and returns its result; it changes no statement.
 - E86 (directed, the Council 2026-12-09, O362): an open question the Council chose to keep open, marked `kept open`
   after its ID, does not count against readiness, and is listed in the return.
+- E87 (directed, the Council 2026-12-09, Q233, "assumed is not blocking"): an open question that only asks to confirm an assumed
+  statement, ending with `It is assumed.`, does not count against readiness, and is listed in the return.
 
 ## Rules run by script
 

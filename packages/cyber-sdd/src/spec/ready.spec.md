@@ -30,8 +30,8 @@ and whether that row still stands is `src/verdicts/read.spec.md`'s.
 - **Entry points:** `rules.mjs ready <spec> [--sections <title>,<title>...] [--kind child|standalone]` (primary), and
   `rules.mjs record ready --file <verdicts.md> --spec <spec> [--sections ...]`, which records it when it passes.
 - **Inputs:** the design spec folder or its README.md, and the titles of the `##` sections the change touched.
-- **Success:** ready or not ready, with each reason by its check and line, and the open questions kept open by the
-  Council, which do not count.
+- **Success:** ready or not ready, with each reason by its check and line, the open questions kept open by the
+  Council, and the ones that only ask to confirm an assumed statement, neither of which counts.
 - **serves:** parent#R238
 - **Extensions:**
   - UC1.1 (assumed) A section named is not in the spec: nothing is decided, and the error names it (E7).
@@ -48,6 +48,7 @@ flowchart TD
   R -->|E5: an open question kept open by the Council| kept[Listed, does not count]
   R -->|E6: V7, V8, V10, V11, V12| nr[Never read]
   R -->|E7: a section named that the spec lacks| err[An error naming it]
+  R -->|E8: an open question that only asks to confirm an assumed statement| kept
 ```
 
 - E1 (directed, the Council 2026-12-09, Q230 O354) a spec is ready when `validate --ready` reports no failing check
@@ -64,3 +65,5 @@ flowchart TD
 - E6 (directed, the Council 2026-12-09, Q230 O354, "deterministic, not a judgment") V7 and V8 take judgment, and V10,
   V11, and V12 need a condition readiness does not give, so none of them is read.
 - E7 (assumed) a section named that the spec does not have is an error, so a mistyped title never reads as ready.
+- E8 (directed, the Council 2026-12-09, Q233, "assumed is not blocking") an open question that only asks to confirm an assumed statement
+  (`validate.spec.md` E27) does not count, and the reply lists it apart from the questions kept open.

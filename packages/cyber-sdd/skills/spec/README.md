@@ -55,7 +55,7 @@ plugin's `start-mission`, not here.
   that only moves text.
 - **Placement** keeps outcomes in the design spec and moves encodings (names, codes, exit numbers, fields, flag
   syntax, wording) to the functional spec and tests beneath it, unless the actor needs that particular encoding.
-- Deriving tests from a spec moved to `code`, which owns the test set for `implement` (the Council 2026-12-09, Q222
+- Deriving tests from a spec moved to `code`, which writes each set's tests for `implement` (each set carries its own tests, parent R241) (the Council 2026-12-09, Q222
   O335). A criterion whose verdict flipped on an unchanged state goes back to Write to split its graph path.
 - **Validate** (V1 to V14 in [`SKILL.md`](SKILL.md#validate)) is the self-check before handoff and the re-check a cold
   reader runs against the spec folder.

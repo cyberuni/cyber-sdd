@@ -3,7 +3,8 @@
 Loaded by the `code` skill's Derive tests part, on a Write from `implement` that asks for the tests of referenced
 criteria (code.spec.md E116 to E118). Moved from the `spec` skill (the Council 2026-12-09, Q222 O335).
 
-Build tests from the referenced criteria, one test or group per criterion ID, as native, deterministic tests of the
+Build each test by `sdd.builder.code.test`, or by `sdd.builder.agent.test` for a skill's eval cases, so the `<spec> E<n>:` title
+convention of the first is met on this route too. Build tests from the referenced criteria, one test or group per criterion ID, as native, deterministic tests of the
 project's own test stack. Put the criterion ID in the name of its test or group. Do not write a feature file for an
 agent to run: an agent running prose scenarios spends tokens on every run and cannot be relied on to follow them. A
 criterion of a skill-instruction use case is the exception: write an eval case for it, which an eval run of the skill

@@ -8,7 +8,7 @@ metadata:
 
 # Code
 
-The controller of a feature's implementation set: its code and tests. Only `implement`, the workflow, calls it, by name,
+The controller of a feature's implementation set: its code and agent configuration, each with its own tests. Only `implement`, the workflow, calls it, by name,
 through Write, Reconcile, and the gate; the Council never runs it on its own. It returns the changes it made, the
 statements it induced, and the verdicts it reached, as each part below says. A call carries intent and references to criteria (IDs and the spec
 file), never the criteria's text; read the criteria from the spec. It decides how the code is split (Write) and updates the
@@ -213,7 +213,8 @@ criteria a change touches (code.spec.md E65 to E77). Read the realization yourse
 ## Derive tests
 
 On a Write that asks for the tests of referenced criteria, derived from their spec (code.spec.md E116 to E118), follow
-[`references/derive-tests.md`](references/derive-tests.md). Change no code but tests, and return each criterion that
+[`references/derive-tests.md`](references/derive-tests.md). Each test is built by `sdd.builder.code.test`, or by
+`sdd.builder.agent.test` for a skill's eval cases, as step 4 of Write says. Change no code but tests, and return each criterion that
 cannot become a test, or whose test would change, to the caller.
 
 ## Done when

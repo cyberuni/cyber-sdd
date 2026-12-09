@@ -43,7 +43,7 @@ relation that must hold. It is never a handler and never a trigger. A handler ne
 each end that can change, and nothing makes those rules produce the same result. The settled state
 would then depend on which end moved first, and that is the loss of **confluence**.
 
-> A change to `{test}` **unsettles** the `{spec} ↔ {test}` connection. The connection is
+> A change to the implementation `{code, agent}` **unsettles** the `{spec} ↔ {code, agent}` connection. The connection is
 > **evaluated**. Either the relation **holds**, or **strain is raised**. The strain is
 > **discharged** at a discharge point, and the connection is **settled**.
 

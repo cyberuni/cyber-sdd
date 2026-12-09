@@ -1,7 +1,7 @@
 # Spec work: write, revise, backfill, review, split, or preview a design spec
 
 Read when the intent is work on a design spec itself, as in "is the spec of archive ready?" or "write the design spec
-for the archive command". Deriving tests from a spec writes the test set, which `implement` owns, so it is not spec
+for the archive command". Deriving tests from a spec writes tests, and each set carries its own tests (parent R241), so it is not spec
 work: run `implement` for it.
 
 Spec work runs no workflow. It calls `spec` by name and gives the Council what comes back; `spec` is not

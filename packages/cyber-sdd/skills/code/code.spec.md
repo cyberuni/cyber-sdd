@@ -106,7 +106,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 
 - **Trigger:** a Write from `implement` that asks for the tests of referenced criteria, derived from their spec
   (directed, the Council 2026-12-09, Q222 O335: deriving tests belongs to `implement`, which owns `{test}`, and is
-  carried out by `code`).
+  carried out by `code`; revised by an agent from the Council's decision Q240 O384, 2026-12-09, parent R241; was: `implement` owns `{test}`; now each set carries its own tests, and `implement` owns `{code, agent}`).
 - **Entry node:** `Dt` in the derive-tests flowchart.
 - **Entry points:** the `code` skill's Write with a request to derive tests (primary), made by `implement`.
 - **Inputs:** the references to the criteria, and the spec they are in.

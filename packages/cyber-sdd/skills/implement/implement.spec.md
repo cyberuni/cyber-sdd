@@ -79,7 +79,7 @@ Council 2026-12-09, parent R221, R227). It is A1 of `sdd.spec.md`. Its ID is not
 
 - **Trigger:** the entry point runs `implement` for a request to implement a criterion, to start a feature from
   existing code, to fix a failing check, or to derive tests from a spec (directed, the Council 2026-12-08, Q177 O211;
-  derive tests added by an agent, from parent R222: the test set is `implement`'s).
+  derive tests added by an agent, from parent R222; revised by an agent from the Council's decision Q240 O384, 2026-12-09, parent R241; was: the test set is `implement`'s; now each set carries its own tests).
 - **Entry node:** `Im` in the code-route flowchart.
 - **Entry points:** `sdd:implement`, loaded by name (primary).
 - **Inputs:** the criteria, the feature whose code to start from, or the failing check.
@@ -153,8 +153,7 @@ flowchart TD
 - E137 (directed, the Council 2026-12-09, Q222 O335: derive tests belongs to `implement`, which owns `{test}`, carried
   out by the controller `code`; was, assumed: a request to derive tests from a spec reaches this workflow, which owns
   the test set; it sends `spec` a Write that asks for the tests, which `spec` writes as its Derive tests mode says, and
-  then runs the gate; revised by an agent from the Council's decision Q240 O384, 2026-12-09, parent R241; was: ...
-  this workflow, which owns the test set; ...): a request to derive tests from a spec reaches this workflow, whose
+  then runs the gate; revised by an agent from the Council's decision Q240 O384, 2026-12-09, parent R241; was: a request to derive tests from a spec reaches this workflow, which owns the test set; it sends `spec` a Write that asks for the tests, which `spec` writes as its Derive tests mode says, and then runs the gate): a request to derive tests from a spec reaches this workflow, whose
   sets `{code, agent}` each carry their own tests (parent R241); it sends
   `code` a Write that asks for the tests of the referenced criteria, which `code` writes as its Derive tests part says
   (`code.spec.md` E116 to E118), and then runs the gate. A criterion `code` returns as unable to become a test goes to

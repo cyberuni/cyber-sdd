@@ -495,8 +495,7 @@ flowchart TD
 ```
 
 - E116 (directed, the Council 2026-12-08, Q177 O211, from parent R216, R70; replaces retired `spec.spec.md` E67;
-  revised by an agent from the Council's decision Q219 O321, 2026-12-09, parent R227, and from the Council's decision Q222 O335, 2026-12-09, parent R222: deriving tests writes the
-  test set, which `implement` owns, so it is no longer spec work; was: a request to write, revise, backfill, review,
+  revised by an agent from the Council's decision Q219 O321, 2026-12-09, parent R227, and from the Council's decision Q222 O335, 2026-12-09, parent R222, and from the Council's decision Q240 O384, 2026-12-09, parent R241: deriving tests writes tests, which each set of `implement` carries (parent R241), so it is no longer spec work; was, in the earlier revision: deriving tests writes the test set, which `implement` owns, so it is no longer spec work; was: a request to write, revise, backfill, review,
   split, or preview a design spec, or to derive tests from one, runs the workflow's `spec` verb, which calls `spec` by
   name with the request, writes no statement itself, and gives the Council what `spec` returned): a request to write,
   revise, backfill, review, split, or preview a design spec goes to the entry point, which calls `spec` by name with

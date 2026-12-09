@@ -10,4 +10,7 @@ default, the `skill` skill of `cyber-agentkit` writes the eval cases of the skil
 reference adds no step of its own. A repository that replaced `sdd.builder.agent.skill` gets the evals its method
 writes.
 
+A skill's eval cases live in `skills/<name>/evals/evals.yaml`, one `- id: <id>` per case, because the realization
+checker (`src/realization/check.ts`) selects a case by that id.
+
 A repository's own copy of this reference may name another method for the evals, such as a different eval tool.

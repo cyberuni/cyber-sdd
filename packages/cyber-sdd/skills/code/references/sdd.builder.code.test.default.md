@@ -9,7 +9,8 @@ Write the tests of a piece's code from the piece's criteria, one or more tests f
 layout the repository already uses; read them from the repository.
 
 Title each test so the runner adapter can select it for its criterion. For a piece whose spec sits beside a skill, the
-title opens with the spec's name and the edge, `<spec> E<n>: ...`, such as `spec E57: ...`; for a piece whose spec sits
+title opens with the spec's name and the edge, `<spec> E<n>: ...`, such as `spec E57: ...`, because the realization cites the test as `<file>#<spec> E<n>` and the checker finds it by a title
+that starts with that text; for a piece whose spec sits
 beside its source, it opens with the edge alone, `E<n>: ...`. The realization lists the test file in the edge's
 `Tests: <owner> tests` line (`src/realization/select.spec.md` E12), and the title is how the adapter finds the test in
 that file.

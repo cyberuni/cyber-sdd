@@ -12,6 +12,8 @@ spec to the code. It is not a router: `save` and `resume` are the only words it 
 - Record: the parent design spec's R221 and R227, which make this skill the entry point and keep it from routing by
   verb, in
   [packages/cyber-sdd/.agents/spec](https://github.com/cyberuni/cyber-sdd/tree/main/packages/cyber-sdd/.agents/spec),
+  its own design spec, the interpreter's, in
+  [packages/cyber-sdd/.agents/spec/sdd](https://github.com/cyberuni/cyber-sdd/tree/main/packages/cyber-sdd/.agents/spec/sdd),
   and the design of the change workflow in
   [ADR-0038](https://github.com/cyberuni/cyber-sdd/blob/main/docs/adr/0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates.md).
 - Prior art: the `develop` workflow skill of this plugin, from which this skill took the Council's requests, and the
@@ -24,6 +26,14 @@ spec to the code. It is not a router: `save` and `resume` are the only words it 
   from its next step.
 - `<prompt>`: any other request, read as prose: add, change, deprecate, or delete a feature; edit, review, or write its
   design spec; implement its criteria, start it from code, fix a failing check, or derive tests.
+
+## Evals
+
+The cases test what the entry point sends to whom, on stub controllers and a stub `implement` workflow
+(`evals/setup/stubs.mjs`), or on the real controllers with the workflow stubbed (`evals/setup/stub-workflows.mjs`).
+A few end-to-end cases, at most one per use case of the parent spec, run the real composition; each is marked
+`End-to-end case` in its `evals.yaml`, so it can be run apart with `--case`. The `sdd.workflows` setting names the skill
+each workflow runs as, `sdd:implement` by default, and is how a case points the workflow at its stub.
 
 ## Scripts
 

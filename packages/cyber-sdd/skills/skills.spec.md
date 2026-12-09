@@ -1,6 +1,7 @@
 ---
 implements:
   - ../.agents/spec/README.md
+  - ../.agents/spec/sdd/README.md
   - ../.agents/spec/implement/README.md
   - ../.agents/spec/session/README.md
   - ../.agents/spec/spec/README.md
@@ -31,14 +32,19 @@ capability it serves. (directed)
   the set it holds, and a workflow skill with a verb for its act. The controllers are `spec` and `code`, so the skill
   once named `implement` is `code`, its folder is `code/`, and its design spec folder is `code/`, so R1 still holds. The
   workflow verb that routes to it is `code`, as in `/develop code`.
-- R6 (directed, the Council 2026-12-08, parent R217; Q178 O213; superseded by parent R223 and R227, see R8): the workflow skill, once `feature`, is named `develop`,
-  since it names the act and not the thing worked on, and its design spec folder is `develop/`, so R1 still holds. Its
-  verbs are create, update, deprecate, delete, save, and resume, plus `spec` and `code` (R217).
-
-- R7 (directed, the Council 2026-12-08 and 2026-12-09, parent R221, R227): the plugin's entry point is the skill named
-  after the plugin, `sdd` (`/sdd:sdd`). It serves the spec root's own README, the parent of the family, and no design
-  spec folder of its own, so R1 holds for every other skill. It is not a router: it reads the Council's request as
-  prose, and `save` and `resume` are the only words it routes by.
+- R6 (retired, the Council 2026-12-09, Q226 O346, replaced by R8; was: (directed, the Council 2026-12-08, parent R217;
+  Q178 O213; superseded by parent R223 and R227, see R8) the workflow skill, once `feature`, is named `develop`, since
+  it names the act and not the thing worked on, and its design spec folder is `develop/`, so R1 still holds. Its verbs
+  are create, update, deprecate, delete, save, and resume, plus `spec` and `code` (R217)): Its ID is not reused.
+- R7 (induced, from parent R221, R227, and the Council's decision Q226 O346; revised by an agent from the Council's
+  decision Q226 O346, 2026-12-09; was: (directed, the Council 2026-12-08 and 2026-12-09, parent R221, R227) the
+  plugin's entry point is the skill named after the plugin, `sdd` (`/sdd:sdd`). It serves the spec root's own README,
+  the parent of the family, and no design spec folder of its own, so R1 holds for every other skill. It is not a
+  router: it reads the Council's request as prose, and `save` and `resume` are the only words it routes by): the
+  plugin's entry point, the interpreter, is the skill named after the plugin, `sdd` (`/sdd:sdd`), and its design spec
+  folder is `sdd/`, so R1 holds for it as for every other skill. It is not a router: it reads the Council's request as
+  prose, and `save` and `resume` are the only words it routes by. The spec root's use cases are realized by the
+  composition of `sdd`, `spec`, `implement`, and `code`.
 - R8 (directed, the Council 2026-12-08, parent R223): the name `implement` has two lives. It named the controller of the
   implementation set until 9ea62b95, when that controller became `code` (R5). Since R223 it names the workflow from
   `{spec}` to `{code, test}`, once `feature` and then `develop` (R6), whose design spec folder is `implement/`, so R1
@@ -50,7 +56,7 @@ capability it serves. (directed)
 
 | Design spec folder | Skill | State |
 | --- | --- | --- |
-| the spec root (the parent) | `sdd` | built: the entry point |
+| `sdd/` | `sdd` | built: the entry point, the interpreter |
 | `implement/` | `implement` | built: the workflow from `{spec}` to `{code, test}` |
 | `spec/` | `spec` | built |
 | `code/` | `code` | built |
@@ -60,6 +66,7 @@ capability it serves. (directed)
 | `config/` | `config-sdd` | built |
 
 The spec root's own README is the parent of the family and has no skill: there is no router. (directed; superseded in
-part by parent R221 and R7: the parent is served by the entry point, `sdd`, which is not a router)
+part by parent R221 and R227: the entry point, `sdd`, reads every request as prose and is not a router, and the
+parent's use cases are realized by the composition of `sdd`, `spec`, `implement`, and `code`, Q226 O346)
 
 R4 is retired: the shared `reconcile` skill it named was dissolved into the controllers (Q64). Its ID is not reused.

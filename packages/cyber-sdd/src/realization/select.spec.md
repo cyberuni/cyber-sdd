@@ -33,7 +33,7 @@ cannot parse is an error, never a silent gap in a selection.
 - **Inputs:** the references, and the root holding `.agents/spec/`.
 - **Success:** one entry per referenced criterion, in the order given, holding its edges and the tests they carry, and
   the tests of all criteria without repeats, as JSON on stdout.
-- **serves:** implement#R7, implement#R102
+- **serves:** parent#R7, implement#R102
 - **Extensions:**
   - UC1.1 (induced, from `select.ts`) A criterion has no section, or its feature has no realization: it is listed untraced, with no edges (E5).
   - UC1.2 (induced, from `select.ts`) A reference is malformed: the script stops with a usage error and prints nothing (E2).
@@ -115,3 +115,6 @@ flowchart TD
 - E15 (induced, from `select.ts`): a `##` heading that is neither `<feature>#R<n>` of the feature whose folder holds the file nor
   `Untraced`, or a section that appears twice, is an error.
 - E16 (induced, from `select.ts`): the prose before the first section, and under `## Untraced`, is not parsed.
+- E17 (assumed, Q226 O346): the key `parent` names the spec root's own criteria, as `parent#R6`: its realization is
+  `.agents/spec/realization.md`, read with every feature's, and an edge's cite in it stands on a path resolved from
+  `.agents/spec/`.

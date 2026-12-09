@@ -2,6 +2,7 @@
 // over parsed realizations.
 import { posix } from 'node:path'
 import type { Edge } from './parse.js'
+import { specDir } from './read.js'
 import type { Realizations } from './select.js'
 
 const normalize = (p: string): string => posix.normalize(p.replace(/\\/g, '/')).replace(/^\.\//, '').replace(/\/+$/, '')
@@ -17,7 +18,7 @@ export type Served = {
 /** The repository-relative file an edge's cite links to, or undefined for an integration edge or an outside link. */
 function citedFile(feature: string, edge: Edge): string | undefined {
 	if (!edge.cite || /^[a-z][a-z0-9+.-]*:/i.test(edge.cite.target)) return undefined
-	const file = posix.join('.agents/spec', feature, edge.cite.target.split('#')[0] as string)
+	const file = posix.join(specDir(feature), edge.cite.target.split('#')[0] as string)
 	return file.startsWith('..') ? undefined : file
 }
 

@@ -9,7 +9,7 @@ tests:
 # Changes: what changed in a feature since a revision
 
 The functional spec of the rule `sdd` runs as `scripts/rules.mjs changes` (parent R184, R194; sdd.spec.md E45
-to E49; the implement design spec's R14, R22, R28). `update` finds which end changed by the statements the Council
+to E49; parent R14, R22, R28). `update` finds which end changed by the statements the Council
 edited in the feature's spec, and the code changed since the spec last changed (sdd.spec.md E46 to E49). Listing
 what differs and which end each difference sits at needs no judgment, so it is its own piece, with its code in
 `src/sdd/changes.ts` and its criteria in its vitest tests. It reads git and files and edits nothing. What the
@@ -29,7 +29,7 @@ with a change stay with the controllers and the Council.
 - **Success:** the feature's changed files, each with its status, kind, and end; each design-spec or functional-spec
   statement added, removed, or changed; the files no edge of the feature's realization stands on; the design criteria
   the changed files touch; and whether the spec end, the code end, or both changed.
-- **serves:** implement#R14, implement#R22, implement#R28
+- **serves:** parent#R14, parent#R22, parent#R28
 - **Extensions:**
   - UC1.1 (induced, from `changes.ts`) Nothing changed: the lists are empty and neither end is marked.
 
@@ -69,7 +69,7 @@ flowchart TD
   functional, are compared with the file at the base revision by ID: a new ID is added, a missing one removed, and one
   whose state or words differ changed, saying whether the words differ (spaces and line breaks aside) and its state before
   and after. The Council's edits are the changed statements of the design spec.
-- E4 (induced, from sdd.spec.md E49, the implement design spec's R28) the spec end changed when a statement of the
+- E4 (induced, from sdd.spec.md E49, parent R28) the spec end changed when a statement of the
   design spec was added, removed, or changed, and the code end when a code, test, functional-spec, or realization file of
   the feature changed; both is true when both did, and a verdict record changes neither end.
 - E5 (assumed) a changed file counts as the feature's when an edge of its realization stands on it, as `select.mjs

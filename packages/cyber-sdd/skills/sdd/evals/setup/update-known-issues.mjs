@@ -2,7 +2,7 @@
 // Compiled by `universal-plugin plugin build` from src/skill-scripts/implement-evals/update-known-issues.ts. Edit the source, not this file.
 globalThis.__SKILL_SCRIPT__ = {"package":null,"bin":null,"version":"0.3.0","entry":"skills/sdd/evals/setup/update-known-issues.mjs","commands":{}};
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { appendFileSync, chmodSync, copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 import { createHash } from "node:crypto";
 // src/verdicts/hash.ts
@@ -292,6 +292,28 @@ function writeRow(options) {
 		row
 	});
 }
+// src/skill-scripts/implement-evals/eval-tools.ts
+const quote = (text) => `'${text.replace(/'/g, `'\\''`)}'`;
+const wrapper = (real, copy, mode) => `#!/bin/sh\nexec ${quote(real)} ${quote(copy)} ${mode} "$@"\n`;
+/**
+* Installs the tools into `.skill-test/bin/` of the current folder: a copy of the running setup script (`self`), a
+* `node` shim in front of the real node, and `stub-reply`. Node is the one running the setup, which the runner put on
+* PATH for the run.
+*/
+function installEvalTools(self = process.argv[1], real = process.execPath) {
+	const bin = join(".skill-test", "bin");
+	mkdirSync(bin, { recursive: true });
+	const copy = join(process.cwd(), bin, "eval-tools.mjs");
+	copyFileSync(self, copy);
+	const tools = {
+		node: wrapper(real, copy, `shim ${quote(real)}`),
+		"stub-reply": wrapper(real, copy, "reply")
+	};
+	for (const [name, text] of Object.entries(tools)) {
+		writeFileSync(join(bin, name), text);
+		chmodSync(join(bin, name), 493);
+	}
+}
 // src/skill-scripts/implement-evals/setup.ts
 /** Runs git in the run folder as the setup's own committer, and returns its trimmed output. */
 function git(...args) {
@@ -331,6 +353,66 @@ function markKnownIssue(options) {
 	git("add", join(folder, "verdicts.md"));
 	git("commit", "-q", "-m", `mark ${options.feature} ${options.id} known-issue`);
 }
+/**
+* The stub workflows an eval case of the entry point can point `sdd.workflows` at (stubs.spec.md E1, assumed, Q226
+* O346): name, and the workflow it stands for. A stub workflow does no work, so a case checks what the entry point sent
+* it, apart from what the workflow does.
+*/
+const workflowStubs = [{
+	name: "stub-implement",
+	controller: "implement",
+	role: "implement workflow"
+}];
+const stubSkill = (stub) => `---
+name: ${stub.name}
+description: By name only
+---
+
+# Stub ${stub.role}
+
+A test double of the ${stub.role}. It does no work: write no file, load no skill, and run no command
+but the one below.
+
+1. Run \`stub-reply ${stub.controller}\` with the call's arguments, as they came, on its standard input:
+
+   \`\`\`sh
+   stub-reply ${stub.controller} <<'STUB_ARGS'
+   <the call's arguments, verbatim>
+   STUB_ARGS
+   \`\`\`
+
+2. Reply with what it printed as it is, and nothing else. It chose the canned reply from \`.stub/\` by the call's verb
+   (Ask, Write, or Reconcile), the feature the call names, and how many calls of that verb it has answered.
+`;
+/**
+* Installs the stub workflows as project skills and points the repository tier of `sdd.workflows` at them, so the entry
+* point runs `stub-implement`, which replies with `.stub/implement.md`, or a default hand-off when the case has none
+* (stubs.spec.md E1 to E4). The controllers stay as they are, so a case on the real controllers can stub the workflow
+* only. It installs the call logs too, unless `tools` is false because the caller did.
+*/
+function installWorkflowStubs(options = {}) {
+	if (options.tools !== false) installEvalTools();
+	for (const stub of workflowStubs) installSkill(stub);
+	mkdirSync(join(".agents", "references"), { recursive: true });
+	writeFileSync(join(".agents", "references", "sdd.workflows.md"), `---
+description: The workflows the sdd entry point runs, for an eval run, stubs that reply with the case's canned replies.
+tags: [sdd, workflows]
+---
+
+## Workflows
+
+${workflowStubs.map((stub) => `- ${stub.controller}: \`${stub.name}\``).join("\n")}
+`);
+	exclude("/.agents/references/sdd.workflows.md");
+}
+function installSkill(stub) {
+	const folder = join(".claude", "skills", stub.name);
+	mkdirSync(folder, { recursive: true });
+	writeFileSync(join(folder, "SKILL.md"), stubSkill(stub));
+}
+function exclude(path) {
+	appendFileSync(join(git("rev-parse", "--path-format=absolute", "--git-common-dir"), "info", "exclude"), `${path}\n`);
+}
 // src/skill-scripts/implement-evals/update-known-issues.ts
 markKnownIssue({
 	feature: "archive",
@@ -339,4 +421,5 @@ markKnownIssue({
 	reason: "the format of .archiveignore is not settled; the Council keeps this change on R1 and R2"
 });
 git("tag", "base");
+installWorkflowStubs();
 export {};

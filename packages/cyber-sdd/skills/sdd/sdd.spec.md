@@ -1,7 +1,7 @@
 ---
 implements:
   - ../../.agents/spec/README.md
-  - ../../.agents/spec/implement/README.md
+  - ../../.agents/spec/sdd/README.md
   - ../../.agents/spec/session/README.md
 ---
 
@@ -35,7 +35,7 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
 - **Inputs:** the Council's intent, and the project's specs and implementation.
 - **Success:** the feature's spec and implementation agree in a complete change, and the Council has the purpose, the
   goals, what the result does, and each unsettled statement it rests on.
-- **serves:** implement#R6, implement#R7, implement#R8, implement#R9, implement#R10, implement#R11, implement#R12, implement#R59
+- **serves:** parent#R6, parent#R7, parent#R8, parent#R9, parent#R10, parent#R11, parent#R12, parent#R59
 - **Extensions:**
   - UC1.1 (induced, from `SKILL.md`) The intent overlaps a feature, conflicts with a settled statement, or states no single purpose: the
     Council is asked, and nothing is written (E35, E36, E37).
@@ -52,7 +52,7 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
 - **Success:** the edit is held in a complete change in which the spec and the implementation agree, and the Council
   has the statements that changed, with their states, and the result. An update of a feature with a spec folder lists
   the feature's known issues for the Council to pick up (E98, E99).
-- **serves:** implement#R14, implement#R15, implement#R16, implement#R17, implement#R18, implement#R21, implement#R22, implement#R23, implement#R24, implement#R25, implement#R28, implement#R71, implement#R75, implement#R76, implement#R77
+- **serves:** parent#R14, parent#R15, parent#R16, parent#R17, parent#R18, parent#R21, parent#R22, parent#R23, parent#R24, parent#R25, parent#R28, parent#R71, parent#R75, parent#R76, parent#R77
 - **Extensions:**
   - UC2.1 (induced, from `SKILL.md`) The feature has no spec and no implementation: the Council is told, and nothing changes (E43).
   - UC2.2 (induced, from `SKILL.md`) The edit induces nothing the spec lacks: the Council is told, and the spec does not change (E46).
@@ -67,7 +67,7 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
 - **Inputs:** the feature, and the replacement named, if any.
 - **Success:** the feature's spec is marked deprecated and names its replacement, its code is unchanged, and every
   criterion keeps its verdict.
-- **serves:** implement#R29, implement#R31, implement#R32, implement#R33, implement#R34, implement#R72, implement#R73
+- **serves:** parent#R29, parent#R31, parent#R32, parent#R33, parent#R34, parent#R72, parent#R73
 - **Extensions:**
   - UC3.1 (induced, from `SKILL.md`) The feature has no spec, is already deprecated, or its replacement has none: the Council is told or asked,
     and nothing is written (E57, E58, E59).
@@ -80,7 +80,7 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
 - **Inputs:** the feature, and the project's specs and implementation.
 - **Success:** the feature's spec, implementation, and tests are gone in a complete change, and nothing in the project
   refers to them.
-- **serves:** implement#R35, implement#R37, implement#R39, implement#R74
+- **serves:** parent#R35, parent#R37, parent#R39, parent#R74
 - **Extensions:**
   - UC4.1 (induced, from `SKILL.md`) The feature does not exist: the Council is told, and nothing changes (E66).
   - UC4.2 (induced, from `SKILL.md`) A settled statement of another feature depends on it: the Council is asked, and nothing is deleted (E67).
@@ -137,7 +137,7 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
 - **Success:** the intent is worked out from the prose, each set's controller was asked what it implies, the Council
   was asked only what an agent may not decide, and each workflow the lookup listed ran by name, with no path picked by
   a verb or a keyword in the request. (assumed, from parent R221, R227)
-- **serves:** implement#R6, implement#R14, implement#R22
+- **serves:** parent#R6, parent#R14, parent#R22, sdd#R233, sdd#R234, sdd#R236, sdd#R237
 - **Extensions:**
   - UC14.1 (assumed, from `references/code.md` step 1 of Before the loop; F80) The request needs criteria, a feature,
     or a failing check and names none: the Council is asked which, nothing is called, and nothing changes (E124).
@@ -180,6 +180,7 @@ flowchart TD
   ask --> sets[The sets the intent or the edit touches]
   sets -->|E135: listed by scripts/rules.mjs workflows| look[The workflows that own or read each set, by their declarations]
   look -->|E136: each workflow listed| run[Run by name with the intent and the references, and what it returns goes to the Council]
+  run -->|E146: the name it runs by| wn[The skill sdd.workflows names for it, sdd:workflow by default, or a stub in a test]
 ```
 
 - E134 (directed, the Council 2026-12-09, parent R227): the entry point works out the intent from the request and
@@ -191,6 +192,10 @@ flowchart TD
   with the intent and the references to the criteria the controllers returned. It runs in this session, so its
   questions reach the Council through the entry point. A set no workflow declares is raised to the Council as an
   obligation and not written (parent R225).
+- E146 (assumed, Q226 O346): the skill a workflow runs as is the one the `sdd.workflows` setting names for it,
+  `sdd:<workflow>` by default, as `sdd.controllers` names the controllers; an eval of the entry point points it at a
+  stub workflow, so the case checks what the entry point sent, apart from what the workflow did
+  (`src/skill-scripts/implement-evals/stubs.spec.md`; [sdd](../../.agents/spec/sdd/README.md) R236).
 - E124 (assumed, from `references/code.md` step 1 of Before the loop; F80; moved from `implement.spec.md`): a request
   to implement criteria, start a feature from its code, or fix a failing check that names no criteria, feature, or
   failing check goes to the Council as a question, and nothing is called.
@@ -273,7 +278,7 @@ flowchart TD
 - E11 (directed, from R85, parent R53, R67): a conflict with a settled statement that a controller returns goes to
   the Council, naming only the smallest set of statements that conflict, and the workflow sends the Council's answer
   back as an approved statement. The workflow resolves no conflict itself.
-- E16 (directed, from the implement design spec's R25): a purpose or goal induced from code goes to the Council for
+- E16 (directed, from parent R25): a purpose or goal induced from code goes to the Council for
   approval before the spec gate.
 
 ### Hand-off
@@ -286,9 +291,9 @@ what only it knows: the Council's words it placed. (assumed, from parent R227)
 | E31 | a new feature | each unsettled statement the feature rests on, tentative first, and each criterion placed from the Council's words, with its verdict |
 | E32 | an update by an edit of statements | each statement the Council edited, with its state, and the unsettled statements the result rests on |
 
-- E31 (induced, from the implement design spec's R7, R59, parent R5, R57): the result of creating a feature names each
+- E31 (induced, from parent R7, R59, parent R5, R57): the result of creating a feature names each
   unsettled statement it rests on, and each criterion placed from the Council's words with its verdict.
-- E32 (induced, from R129, the implement design spec's R16): at the end of an update, the Council gets each statement it
+- E32 (induced, from R129, parent R16): at the end of an update, the Council gets each statement it
   edited, with its state, beside the criteria's verdicts and the unsettled statements the result rests on.
 
 ### Create
@@ -302,13 +307,13 @@ flowchart TD
   Cr -->|E38: none of these| wr[spec's Write places the words and writes the spec, and the workflows the lookup lists run]
 ```
 
-- E35 (induced, from R125, the implement design spec's R8, G7): before any Write for a new feature, the intent goes to
+- E35 (induced, from R125, parent R8, G7): before any Write for a new feature, the intent goes to
   `spec` in an Ask, and an overlapping feature it names is put to the Council: update it, or create a new one.
-- E36 (directed, from R85, the implement design spec's R9): an intent that conflicts with a settled statement of another
+- E36 (directed, from R85, parent R9): an intent that conflicts with a settled statement of another
   feature goes to the Council.
-- E37 (induced, from R125, the implement design spec's R10): an intent that states no single purpose goes to the
+- E37 (induced, from R125, parent R10): an intent that states no single purpose goes to the
   Council, to narrow it or split it into several features.
-- E38 (induced, from R125, the implement design spec's R6; revised by an agent, from parent R221: the workflows run, not
+- E38 (induced, from R125, parent R6; revised by an agent, from parent R221: the workflows run, not
   a loop of the entry point; revised by an agent from the Council's decision Q224 O338, 2026-12-09, parent R232; was: with none of these, the Write follows, and the workflows the lookup
   lists run, to a complete change): with none of these, the Write follows, and once the spec passes its gate (E142) the
   workflows the lookup lists run (E135), to a complete change.
@@ -322,14 +327,14 @@ flowchart TD
   Mn -->|E42: a criterion did not pass| upd[The Council's words are placed as parent R1 says, and run as an update of the feature]
 ```
 
-- E39 (induced, from R126, the implement design spec's R12): when every criterion passed and the result still missed,
+- E39 (induced, from R126, parent R12): when every criterion passed and the result still missed,
   the repair goes to the spec controller first.
 - E40 (induced, from R126; revised by an agent, from parent R221, R222: `implement` now carries the criteria to `code`;
   revised by an agent from the Council's decision Q224 O338, 2026-12-09, parent R232; was: `implement` runs with only the references to the criteria the spec controller returns): once
   the repaired spec passes its gate (E142), `implement` runs with only the references to the criteria the spec
   controller returns.
 - E41 (induced, from R126; revised by an agent, from parent R221): with no changed criterion, no workflow runs for the miss.
-- E42 (induced, from the implement design spec's R11, UC1.5): otherwise the Council's words, and each statement it
+- E42 (induced, from parent R11, UC1.5): otherwise the Council's words, and each statement it
   edited as approved, run as an update of the feature.
 
 ### Update
@@ -342,9 +347,9 @@ flowchart TD
   Uf -->|E45: it has a spec folder| end1[Which end changed is found]
 ```
 
-- E43 (induced, from R131, the implement design spec's R71, R75): a feature with no spec folder and no implementation is
+- E43 (induced, from R131, parent R71, R75): a feature with no spec folder and no implementation is
   reported to the Council, and nothing changes.
-- E44 (induced, from the implement design spec's R77): a feature with code and no spec gets its first statements from
+- E44 (induced, from parent R77): a feature with code and no spec gets its first statements from
   its code, and its purpose and goals go to the Council (E16).
 - E45 (approved, F16, from R104): a feature with a spec goes on to find which end changed.
 
@@ -357,12 +362,12 @@ flowchart TD
   Ue -->|E49: both| both[Both ends run in parallel and meet in one reconciled state]
 ```
 
-- E46 (induced, from R132, R104, the implement design spec's R76): when the induced statements agree with the spec's and
+- E46 (induced, from R132, R104, parent R76): when the induced statements agree with the spec's and
   no statement was edited, the Council is told, and the spec controller is sent nothing.
-- E47 (approved, F16, from R104, the implement design spec's R14): an edit of statements runs down from the spec.
-- E48 (approved, F16, from R104, the implement design spec's R22): an edit of the code runs up through the induced
+- E47 (approved, F16, from R104, parent R14): an edit of statements runs down from the spec.
+- E48 (approved, F16, from R104, parent R22): an edit of the code runs up through the induced
   statements (E15).
-- E49 (directed, from R63, the implement design spec's R28): when both ends changed, both run, and the result is one
+- E49 (directed, from R63, parent R28): when both ends changed, both run, and the result is one
   reconciled state in which each statement the Council edited is approved.
 
 ```mermaid
@@ -374,13 +379,13 @@ flowchart TD
   Ua -->|E53: none of these| wr[spec's Write: each edited statement approved, and each unsettled statement derived from one revised, with the revision recorded]
 ```
 
-- E50 (induced, from the implement design spec's R17, G7): the conflict goes to the Council before the edit is checked
+- E50 (induced, from parent R17, G7): the conflict goes to the Council before the edit is checked
   against other features.
-- E51 (induced, from R85, the implement design spec's R18): the conflict goes to the Council.
-- E52 (induced, from R130, the implement design spec's R21): before any Write, the edit goes to `spec` in an Ask, and an
+- E51 (induced, from R85, parent R18): the conflict goes to the Council.
+- E52 (induced, from R130, parent R21): before any Write, the edit goes to `spec` in an Ask, and an
   edit that changes the purpose so far that it no longer describes the feature is put to the Council; `create` runs
   when it picks a new feature.
-- E53 (induced, from the implement design spec's R15, R19): each statement the Council edited is approved, and each
+- E53 (induced, from parent R15, R19): each statement the Council edited is approved, and each
   unsettled statement derived from one is revised to agree with it, as K7 allows, with the revision recorded.
 
 ### Deprecate
@@ -395,14 +400,14 @@ One row per state of the Ask's return, before any Write.
 | E60 | has a spec | yes | another, with a spec | spec's Write changes the recorded replacement |
 | E61 | has a spec | no | one with a spec, or none | spec's Write marks it deprecated, naming the replacement |
 
-- E57 (induced, from R139, the implement design spec's R72): a feature that does not exist is reported, and nothing
+- E57 (induced, from R139, parent R72): a feature that does not exist is reported, and nothing
   changes.
-- E58 (induced, from R138, the implement design spec's R34): a feature already deprecated is reported, and no Write is
+- E58 (induced, from R138, parent R34): a feature already deprecated is reported, and no Write is
   sent, when the Council named no other replacement.
-- E59 (induced, from R136, the implement design spec's R32): when the replacement does not exist, the Council is asked
+- E59 (induced, from R136, parent R32): when the replacement does not exist, the Council is asked
   whether to create it first or to deprecate without it, and no Write is sent until it answers.
 - E60 (induced, from R138, R134): a different replacement goes on to the Write.
-- E61 (induced, from R134, the implement design spec's R29, R31, R73): `spec`'s Write names the feature and its
+- E61 (induced, from R134, parent R29, R31, R73): `spec`'s Write names the feature and its
   replacement, if one was named, so the spec is marked deprecated; the result is a complete change (parent K9).
 
 ```mermaid
@@ -412,7 +417,7 @@ flowchart TD
   Dd -->|E63: none| no[No dependent is shown]
 ```
 
-- E62 (induced, from R137, the implement design spec's R33): dependents are shown to the Council, and the deprecation
+- E62 (induced, from R137, parent R33): dependents are shown to the Council, and the deprecation
   goes on.
 - E63 (induced, from R137): with none, nothing about dependents is shown.
 
@@ -428,11 +433,11 @@ flowchart TD
   Dn -->|E70: it was| nowarn[No warning]
 ```
 
-- E66 (induced, from R147, the implement design spec's R74): a feature that does not exist is reported, and nothing
+- E66 (induced, from R147, parent R74): a feature that does not exist is reported, and nothing
   changes.
-- E67 (induced, from R144, the implement design spec's R37, G7): a settled statement of another feature that depends on
+- E67 (induced, from R144, parent R37, G7): a settled statement of another feature that depends on
   it goes to the Council, naming the smallest set of statements that conflict, and no Write is sent until it answers.
-- E69 (induced, from R145, the implement design spec's R39): a feature not deprecated first draws a warning in the
+- E69 (induced, from R145, parent R39): a feature not deprecated first draws a warning in the
   reply, and the deletion goes on without waiting.
 - E70 (induced, from R145): a deprecated feature draws no warning.
 

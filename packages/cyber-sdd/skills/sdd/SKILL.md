@@ -3,7 +3,7 @@ name: sdd
 description: "Carries a change to a feature through its spec and code, and saves or resumes work on one. Add, build, change, deprecate, delete, or remove a feature, capability, or command; make its spec follow code edited by hand; write, revise, backfill, review, split, or preview its design spec, or derive tests from it; implement its criteria, start it from existing code, or fix a failing check; or save or resume work on one, as in \"/sdd:sdd add an archive command\", \"is the archive spec ready?\", \"implement R3 of archive\", \"deprecate the export feature\", or \"/sdd:sdd resume\", even when no spec is mentioned. Asks the Council only what an agent may not decide."
 argument-hint: "[save | resume | <prompt>]"
 metadata:
-  references: "sdd.controllers sdd.explore-method sdd.delegation"
+  references: "sdd.controllers sdd.workflows sdd.explore-method sdd.delegation"
 ---
 
 # SDD
@@ -35,7 +35,8 @@ record, and no mark itself, and judges no criterion.
   or a subagent briefed with the call and told to load the controller by that name first.
 - A workflow carries a change between sets. It declares the sets it reads and owns in its `SKILL.md` front matter
   (`metadata.reads`, `metadata.owns`); `implement` reads `spec` and owns `code` and `test`. Run a workflow by
-  loading its skill by name, `sdd:<workflow>`, in this session, with the intent and the references to the criteria.
+  loading, in this session, the skill the `sdd.workflows` setting names for it, `sdd:<workflow>` by default, with the
+  intent and the references to the criteria.
 
 Start each call's text with its shape and a colon, then the intent and references, never the criteria's text:
 
@@ -47,11 +48,12 @@ Start each call's text with its shape and a colon, then the intent and reference
 
 ## Steps
 
-Load `sdd.controllers` and `sdd.delegation` with the `reference` skill of `cyber-agentkit` before step 2, and
-`sdd.explore-method` before a spec is written. When that cannot run, read each bundled default in `references/`
-instead: [sdd.controllers](references/sdd.controllers.default.md),
-[sdd.delegation](references/sdd.delegation.default.md), and
-[sdd.explore-method](references/sdd.explore-method.default.md). Delegate as `sdd.delegation` says; this session keeps
+Load `sdd.controllers` and `sdd.delegation` with the `reference` skill of `cyber-agentkit` before step 2,
+`sdd.explore-method` before a spec is written, and `sdd.workflows` before step 7. When that cannot run, read each
+bundled default in `references/` instead: [sdd.controllers](references/sdd.controllers.default.md),
+[sdd.delegation](references/sdd.delegation.default.md),
+[sdd.explore-method](references/sdd.explore-method.default.md), and
+[sdd.workflows](references/sdd.workflows.default.md). Delegate as `sdd.delegation` says; this session keeps
 the Council. A subagent's calls to `spec` place only induced or assumed statements (`sdd.spec.md` E7).
 
 1. **Read the request.** Lift the Council's words: split them into parts, read how firm each is, and note where the
@@ -85,7 +87,8 @@ the Council. A subagent's calls to `spec` place only induced or assumed statemen
    is ready is a spike: it runs no workflow, and its findings go to `spec`'s Write (E145).
 7. **Find the workflows.** Run `node <this skill's folder>/scripts/rules.mjs workflows <set>...` over every set the
    intent or the edit touched, as the controllers' returns name them (E135). Run each workflow its `run` lists, in
-   that order, by name, with the intent and the references to the criteria `spec` returned (E136). A set no workflow
+   that order, by the name `sdd.workflows` gives it, with the intent and the references to the criteria `spec`
+   returned (E136, E146). A set no workflow
    declares is not written: tell the Council it is an obligation for a person.
 8. **Carry the Council's answers.** A workflow returns what only the Council can answer, such as a conflict, a
    question, or a purpose or goal induced from code. Put each to the Council, and send the answer back to the
@@ -103,7 +106,7 @@ Before reporting done, check each of these against the result. Report any that f
 - **C61.** Each controller was called by the name `sdd.controllers` gives, and this skill wrote no statement, verdict
   record, or mark itself.
 - **C62.** The workflows that ran were the ones `scripts/rules.mjs workflows` listed for the sets the intent touched,
-  each loaded by name, and none ran before every set the change touched passed its gate: a set whose gate failed ran
+  each loaded by the name `sdd.workflows` gives, and none ran before every set the change touched passed its gate: a set whose gate failed ran
   no workflow, and its findings went to the Council.
 - **C66.** Code built to test something out before the spec was ready was a spike: no workflow ran for it, its findings
   went to `spec`'s Write, and no workflow ran before the spec passed its gate.

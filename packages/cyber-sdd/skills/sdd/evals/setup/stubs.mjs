@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Compiled by `universal-plugin plugin build` from src/skill-scripts/implement-evals/stubs.ts. Edit the source, not this file.
+// Compiled by `universal-plugin plugin build` from src/skill-scripts/implement-evals/sdd-stubs.ts. Edit the source, not this file.
 globalThis.__SKILL_SCRIPT__ = {"package":null,"bin":null,"version":"0.3.0","entry":"skills/sdd/evals/setup/stubs.mjs","commands":{}};
 import { execFileSync, spawnSync } from "node:child_process";
 import { appendFileSync, chmodSync, copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync, writeSync } from "node:fs";
@@ -59,6 +59,11 @@ function featureOf(args, stubDir) {
 	return found?.name;
 }
 /**
+* The reply of a stub with no canned reply in the case (stubs.spec.md E3, assumed, Q226 O346): a stub workflow hands off
+* as if every gate passed, so a case of the entry point needs no reply file unless it tests what the workflow returns.
+*/
+const defaultReplies = { implement: "implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council." };
+/**
 * The canned reply of a call to a stub controller, from the run folder's `.stub/`: `.stub/<feature>/<controller>.md`
 * when the call names a feature that has one, else `.stub/<controller>.md`. Counts the call in
 * `.skill-test/stub-counts.json`, so the Nth call of a verb to a file gets its Nth numbered section.
@@ -67,7 +72,7 @@ function stubReply(options) {
 	const stubDir = join(options.runDir, ".stub");
 	const feature = featureOf(options.args, stubDir);
 	const path = [...feature ? [join(stubDir, feature, `${options.controller}.md`)] : [], join(stubDir, `${options.controller}.md`)].find((candidate) => existsSync(candidate));
-	if (!path) return "stub: no canned reply";
+	if (!path) return defaultReplies[options.controller] ?? "stub: no canned reply";
 	const verb = shapeOf(options.args);
 	const countsPath = join(options.runDir, ".skill-test", "stub-counts.json");
 	const counts = existsSync(countsPath) ? JSON.parse(readFileSync(countsPath, "utf8")) : {};
@@ -182,6 +187,16 @@ const stubs = [{
 	controller: "code",
 	role: "implementation controller"
 }];
+/**
+* The stub workflows an eval case of the entry point can point `sdd.workflows` at (stubs.spec.md E1, assumed, Q226
+* O346): name, and the workflow it stands for. A stub workflow does no work, so a case checks what the entry point sent
+* it, apart from what the workflow does.
+*/
+const workflowStubs = [{
+	name: "stub-implement",
+	controller: "implement",
+	role: "implement workflow"
+}];
 const stubSkill = (stub) => `---
 name: ${stub.name}
 description: By name only
@@ -189,7 +204,7 @@ description: By name only
 
 # Stub ${stub.role}
 
-A test double of the ${stub.controller} controller. It does no work: write no file, load no skill, and run no command
+A test double of the ${stub.role}. It does no work: write no file, load no skill, and run no command
 but the one below.
 
 1. Run \`stub-reply ${stub.controller}\` with the call's arguments, as they came, on its standard input:
@@ -208,15 +223,13 @@ but the one below.
 * `implement` calls the stubs, which reply with the case's canned replies: `.stub/<feature>/<controller>.md` when the
 * call names a feature that has one, else `.stub/<controller>.md`, each with optional `## Ask`, `## Write`, and
 * `## Reconcile` sections, which may be numbered (`## Ask 2`) for the Nth call of that verb. Both the skills folder
-* and the override stay out of git status. It also installs the call logs (`installEvalTools`).
+* and the override stay out of git status. It also installs the call logs (`installEvalTools`). With `workflows`, it
+* also installs the stub workflows and points `sdd.workflows` at them, so the entry point runs `stub-implement`, which
+* replies with `.stub/implement.md`, or a default hand-off when the case has none (stubs.spec.md E1 to E3).
 */
-function installStubs() {
+function installStubs(options = {}) {
 	installEvalTools();
-	for (const stub of stubs) {
-		const folder = join(".claude", "skills", stub.name);
-		mkdirSync(folder, { recursive: true });
-		writeFileSync(join(folder, "SKILL.md"), stubSkill(stub));
-	}
+	for (const stub of stubs) installSkill(stub);
 	mkdirSync(join(".agents", "references"), { recursive: true });
 	writeFileSync(join(".agents", "references", "sdd.controllers.md"), `---
 description: The controllers of the SDD workflow, for an eval run, stubs that reply with the case's canned replies.
@@ -227,8 +240,38 @@ tags: [sdd, implement, controllers]
 
 ${stubs.map((stub) => `- ${stub.controller}: \`${stub.name}\``).join("\n")}
 `);
-	appendFileSync(join(git("rev-parse", "--path-format=absolute", "--git-common-dir"), "info", "exclude"), "/.agents/references/sdd.controllers.md\n");
+	exclude("/.agents/references/sdd.controllers.md");
+	if (options.workflows) installWorkflowStubs({ tools: false });
 }
-// src/skill-scripts/implement-evals/stubs.ts
-installStubs();
+/**
+* Installs the stub workflows as project skills and points the repository tier of `sdd.workflows` at them, so the entry
+* point runs `stub-implement`, which replies with `.stub/implement.md`, or a default hand-off when the case has none
+* (stubs.spec.md E1 to E4). The controllers stay as they are, so a case on the real controllers can stub the workflow
+* only. It installs the call logs too, unless `tools` is false because the caller did.
+*/
+function installWorkflowStubs(options = {}) {
+	if (options.tools !== false) installEvalTools();
+	for (const stub of workflowStubs) installSkill(stub);
+	mkdirSync(join(".agents", "references"), { recursive: true });
+	writeFileSync(join(".agents", "references", "sdd.workflows.md"), `---
+description: The workflows the sdd entry point runs, for an eval run, stubs that reply with the case's canned replies.
+tags: [sdd, workflows]
+---
+
+## Workflows
+
+${workflowStubs.map((stub) => `- ${stub.controller}: \`${stub.name}\``).join("\n")}
+`);
+	exclude("/.agents/references/sdd.workflows.md");
+}
+function installSkill(stub) {
+	const folder = join(".claude", "skills", stub.name);
+	mkdirSync(folder, { recursive: true });
+	writeFileSync(join(folder, "SKILL.md"), stubSkill(stub));
+}
+function exclude(path) {
+	appendFileSync(join(git("rev-parse", "--path-format=absolute", "--git-common-dir"), "info", "exclude"), `${path}\n`);
+}
+// src/skill-scripts/implement-evals/sdd-stubs.ts
+installStubs({ workflows: true });
 export {};

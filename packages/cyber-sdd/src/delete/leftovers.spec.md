@@ -10,7 +10,7 @@ tests:
 # Leftovers: what still refers to a deleted feature
 
 The functional spec of the rule `implement` and `code` run as `scripts/rules.mjs leftovers` (parent R184, R189, R194;
-implement.spec.md E17, E74, E75; the implement design spec's R36). After a feature's spec, implementation, and tests are
+implement.spec.md E17, E74, E75; parent R36). After a feature's spec, implementation, and tests are
 removed, no other spec, code, test, realization, or verdict record may refer to them, and the workflow sends each
 remaining reference to the controller whose set holds it, until none remains (`implement.spec.md` E74). Finding the
 references needs no judgment, so it is its own piece, with its code in `src/delete/leftovers.ts` and its criteria in
@@ -32,7 +32,7 @@ bare name is a real reference, stay with the controller that holds it.
 - **Inputs:** the deleted feature, the repository-relative paths the removal deleted, and the kinds to search.
 - **Success:** exit 0 and `clean` when no reference remains; otherwise exit 1 and each reference with its kind, how it
   matched, file, and line, and each path that should be gone and is not.
-- **serves:** implement#R36
+- **serves:** parent#R36
 - **Extensions:**
   - UC1.1 (induced, from `leftovers.ts`) A kind is not one of the six: a usage error (E3).
 
@@ -53,7 +53,7 @@ flowchart TD
   r -->|E6: some| bad[The list, exit 1]
 ```
 
-- E1 (induced, from implement.spec.md E74, the implement design spec's R36): a reference to a deleted feature is a reference
+- E1 (induced, from implement.spec.md E74, parent R36): a reference to a deleted feature is a reference
   to its spec, its implementation, or its tests, found in the project's specs, code, tests, realizations, and verdict
   records, and the search looks for the feature's name and its removed files.
 - E2 (assumed): a file's kind is decided by its name and place: `realization.md`; `verdicts.md` or `*.verdicts.md`;
@@ -67,7 +67,7 @@ flowchart TD
   extension), or the feature's name as a whole word (not part of a longer
   name joined by `-` or `_`); each line is reported once, as the most specific of those four. The bare name is the
   noisiest, so it is reported as such for the controller to judge.
-- E5 (induced, from the implement design spec's R35, delete.md C22): the feature's spec folder and the files the removal
+- E5 (induced, from parent R35, delete.md C22): the feature's spec folder and the files the removal
   named are gone after the removal, so one that is still there is reported as `stillExists`.
 - E6 (induced, from implement.spec.md E74, E75): with nothing remaining the rule says `clean` and exits 0, and the loop goes
   on; with any reference or path remaining it prints them all and exits 1, so the references go to their controllers and

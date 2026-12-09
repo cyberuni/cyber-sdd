@@ -2,7 +2,7 @@
 
 The Council's work on a feature survives a stop and continues later in another session, harness, or machine. (induced from UC6, UC7)
 
-Terms K1 to K11 and K13 are in the parent, [SDD](../README.md), and hold here. A use case or criterion that cites a statement not defined here, such as UC3 or R22, means that statement of [implement](../implement/README.md). These use cases are reached through `/sdd:sdd save` and `/sdd:sdd resume`, the entry point's two routed words (R227).
+Terms K1 to K11 and K13 are in the parent, [SDD](../README.md), and hold here. A use case or criterion that cites a statement not defined here, such as UC3 or R22, means that statement of the parent, [SDD](../README.md), where the plugin's use cases moved from implement (Q226 O346). These use cases are reached through `/sdd:sdd save` and `/sdd:sdd resume`, the entry point's two routed words (R227).
 
 ## What
 
@@ -16,7 +16,7 @@ This capability saves the work so a later session continues from its next step w
 
 ## Actors
 
-- A1 (directed): the Council, who owns the project's intent. The same A1 as in [implement](../implement/README.md).
+- A1 (directed): the Council, who owns the project's intent. The same A1 as in the parent, [SDD](../README.md), where it moved from implement (Q226 O346).
 
 ## Use cases
 
@@ -45,7 +45,7 @@ This capability saves the work so a later session continues from its next step w
 - Success (induced from UC6): the work continues from its next step, every settled statement stays settled, and the
   Council is not asked again what it answered.
 - Extensions:
-  - UC7.1 (assumed): the repository changed since the save. Statements the changes affect are reconciled as in [implement](../implement/README.md) UC3
+  - UC7.1 (assumed): the repository changed since the save. Statements the changes affect are reconciled as in the parent's ([SDD](../README.md)) UC3
     before the work continues, and each gate verdict whose record no longer matches runs again (K9); if the changes
     already completed the work, the Council is told.
   - UC7.2 (assumed): work on several features is saved. The Council is asked which to resume.
@@ -78,7 +78,7 @@ IDs are shared with the parent, [SDD](../README.md), whose criteria every use ca
 - R48 (induced, from UC7, K7): after work is resumed, every statement that was settled when it was saved is still
   settled, and the Council is not asked again a question it answered.
 - R49 (induced, from UC7.1, K9): when the repository changed since the work was saved, the statements the changes
-  affect are reconciled as an implementation edit is ([implement](../implement/README.md) R22) before the work continues, each gate verdict whose record
+  affect are reconciled as an implementation edit is ([SDD](../README.md) R22) before the work continues, each gate verdict whose record
   no longer matches runs again, and when the changes already completed the work, the Council is told.
 - R50 (induced, from UC7.2): when work on several features is saved, the Council is asked which to resume.
 - R51 (induced, from UC7.3): when the saved work's branch is checked out in another checkout, the Council is told
@@ -89,13 +89,13 @@ IDs are shared with the parent, [SDD](../README.md), whose criteria every use ca
 ## Open questions
 
 - Q68: Is "next step" (K12) the right name and meaning for where saved work resumes? It is assumed.
-- The assumed statements of this spec (K12, UC6 and UC7's inputs and extensions, and the criteria induced only from them) are kept unconfirmed by the Council's choice, as [implement](../implement/README.md) Q65 says.
+- The assumed statements of this spec (K12, UC6 and UC7's inputs and extensions, and the criteria induced only from them) are kept unconfirmed by the Council's choice, as the parent's ([SDD](../README.md)) Q65 says.
 - Save and resume are built as `/sdd:sdd save` and `/sdd:sdd resume`, in the `sdd` entry point (R227); UC6, UC7, and R41 to R52 are realized in
   [realization.md](realization.md). Their eval cases have not been run yet.
 
 ## References
 
-- [implement](../implement/README.md): the workflow whose work these use cases save and resume; `/sdd:sdd save` and `/sdd:sdd resume`, the entry point's two routed words (R227), are their entry points.
+- [SDD](../README.md): the parent, whose use cases (UC1 to UC5, UC9, UC10) are the work these use cases save and resume; `/sdd:sdd save` and `/sdd:sdd resume`, the entry point's two routed words (R227), are their entry points.
 - `repobuddy:checkpoint`: what UC6 and UC7 save and resume the work through (directed); they add the tracker
   update and the commit on top.
 - Evidence for the `repobuddy:checkpoint` dependency: it saves and resumes per branch across checkouts, records a

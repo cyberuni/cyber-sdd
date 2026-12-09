@@ -61,3 +61,5 @@ flowchart TD
 - E6 (assumed): asking with no name is a usage error (exit 2).
 - E7 (induced, from select.spec.md E11): a name no edge stands on is listed with no criteria and the command exits 0, so
   the caller sees what the realization does not cover and can ask the Architect whether an edge is missing.
+- E8 (assumed, Q226 O346): an edge of the spec root's realization, keyed `parent`, cites a file resolved from
+  `.agents/spec/`.

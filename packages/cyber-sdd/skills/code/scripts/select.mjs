@@ -101,6 +101,29 @@ function parseRealization(text, feature, file = "realization.md") {
 	}
 	return sections;
 }
+// src/realization/read.ts
+const REALIZATION = "realization.md";
+/** The folder, relative to the project root, that holds a key's design spec and realization. */
+function specDir(feature) {
+	return feature === "parent" ? ".agents/spec" : posix.join(".agents/spec", feature);
+}
+/** The parsed realization of one feature, or undefined when it has none. Throws a RealizationError on a malformed line. */
+function readRealization(root, feature) {
+	const rel = posix.join(specDir(feature), REALIZATION);
+	const path = join(root, rel);
+	if (!existsSync(path)) return void 0;
+	return parseRealization(readFileSync(path, "utf8"), feature, rel);
+}
+/** The realizations of the named features, or of every feature that has one, as the reverse index needs. */
+function readRealizations(root, features) {
+	const names = features ?? (existsSync(join(root, ".agents/spec")) ? [...existsSync(join(root, ".agents/spec", REALIZATION)) ? ["parent"] : [], ...readdirSync(join(root, ".agents/spec"), { withFileTypes: true }).filter((e) => e.isDirectory() && e.name !== "parent").map((e) => e.name).sort()] : []);
+	const map = /* @__PURE__ */ new Map();
+	for (const feature of names) {
+		const parsed = readRealization(root, feature);
+		if (parsed) map.set(feature, parsed);
+	}
+	return map;
+}
 // src/realization/check.ts
 const slug = (heading) => heading.toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, "").replace(/\s/g, "-");
 const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -125,7 +148,7 @@ function checkRealization(root, feature, criteria) {
 		ok: problems.length === 0,
 		problems
 	});
-	const rel = `.agents/spec/${feature}/realization.md`;
+	const rel = posix.join(specDir(feature), "realization.md");
 	const file = join(root, rel);
 	if (!existsSync(file)) {
 		problems.push({
@@ -218,24 +241,6 @@ function checkRealization(root, feature, criteria) {
 	}
 	return done();
 }
-// src/realization/read.ts
-const REALIZATION = "realization.md";
-/** The parsed realization of one feature, or undefined when it has none. Throws a RealizationError on a malformed line. */
-function readRealization(root, feature) {
-	const path = join(root, ".agents/spec", feature, REALIZATION);
-	if (!existsSync(path)) return void 0;
-	return parseRealization(readFileSync(path, "utf8"), feature, `.agents/spec/${feature}/${REALIZATION}`);
-}
-/** The realizations of the named features, or of every feature that has one, as the reverse index needs. */
-function readRealizations(root, features) {
-	const names = features ?? (existsSync(join(root, ".agents/spec")) ? readdirSync(join(root, ".agents/spec"), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name).sort() : []);
-	const map = /* @__PURE__ */ new Map();
-	for (const feature of names) {
-		const parsed = readRealization(root, feature);
-		if (parsed) map.set(feature, parsed);
-	}
-	return map;
-}
 // src/realization/select.ts
 var SelectError = class extends Error {};
 const FULL = /^([a-z][a-z0-9-]*)#(R\d+(?:,R\d+)*)$/;
@@ -326,7 +331,7 @@ function footprint(feature, edge) {
 	if (edge.callee.kind === "script") paths.push(normalize$1(edge.callee.name));
 	else if (edge.cite && !/^[a-z]+:/.test(edge.cite.target)) {
 		const file = edge.cite.target.split("#")[0];
-		const dir = posix.dirname(posix.join(".agents/spec", feature, file));
+		const dir = posix.dirname(posix.join(specDir(feature), file));
 		if (!dir.startsWith("..") && dir !== ".") paths.push(dir);
 	}
 	if (edge.tests?.owner === "integration") paths.push(normalize$1(edge.tests.ids[0].split("#")[0]));
@@ -394,7 +399,7 @@ const normalize = (p) => posix.normalize(p.replace(/\\/g, "/")).replace(/^\.\//,
 /** The repository-relative file an edge's cite links to, or undefined for an integration edge or an outside link. */
 function citedFile(feature, edge) {
 	if (!edge.cite || /^[a-z][a-z0-9+.-]*:/i.test(edge.cite.target)) return void 0;
-	const file = posix.join(".agents/spec", feature, edge.cite.target.split("#")[0]);
+	const file = posix.join(specDir(feature), edge.cite.target.split("#")[0]);
 	return file.startsWith("..") ? void 0 : file;
 }
 function viaOf(feature, edge, query) {

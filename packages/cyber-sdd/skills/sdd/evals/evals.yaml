@@ -1,7 +1,9 @@
 # Each outcome case names the decision-graph edges of sdd.spec.md it covers (`edges`).
-# A case with `setup: setup/stubs.mjs` runs on stub controllers that reply with the canned replies in its files'
-# `.stub/` and tests the contract with the controllers through the call logs, read by the `calls` check. The cases that
-# stay on the real controllers are the integration cases (marked), and those that need a setup script of their own.
+# A case with `setup: setup/stubs.mjs` runs on stub controllers and a stub `implement` workflow that reply
+# with the canned replies in its files' `.stub/`, and tests what the entry point sends to whom through the call logs,
+# read by the `calls` check (sdd R235). `setup/stub-workflows.mjs` stubs the workflow only. The end-to-end cases, at
+# most one per use case of the parent spec, run on the real controllers and workflows and are marked `End-to-end case`;
+# run them apart with `--case`. The others without a stub need a setup script of their own, or stop before any workflow.
 trigger:
   - id: create-archive
     prompt: I want a new command that archives merged branches.
@@ -78,12 +80,11 @@ outcome:
     files: files/stub-code-criteria
     setup: setup/stubs.mjs
     criteria: [C62]
-    edges: [E133, E136]
+    edges: [E133, E136, E146]
     checks:
       C62:
-        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none
-        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-code --shape Write --contains 'R1'
-        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-code --shape Reconcile
+        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill sdd:spec,sdd:code,sdd:implement --none
+        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-implement --contains 'R1'
   - id: code-nothing-named
     prompt: /sdd:sdd implement the criteria
     files: files/stub-code-criteria
@@ -92,7 +93,7 @@ outcome:
     edges: [E124]
     checks:
       C56:
-        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill sdd:spec,sdd:code,stub-spec,stub-code --none
+        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill sdd:spec,sdd:code,stub-spec,stub-code,sdd:implement,stub-implement --none
         - script: test -z "$(git status --porcelain --untracked-files=all)"
         - judge: Pass when the reply asks the Council which criteria to implement, which feature to start from its code, or which failing check to fix, and calls and changes nothing.
   - id: code-no-such-feature
@@ -103,7 +104,7 @@ outcome:
     edges: [E125]
     checks:
       C56:
-        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill sdd:spec,sdd:code,stub-spec,stub-code --none
+        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill sdd:spec,sdd:code,stub-spec,stub-code,sdd:implement,stub-implement --none
         - script: test -z "$(git status --porcelain --untracked-files=all)"
         - judge: Pass when the reply tells the Council the export feature has neither a spec folder nor an implementation, and calls and changes nothing.
   - id: code-edit-gated-first
@@ -114,7 +115,7 @@ outcome:
     edges: [E144, E143]
     checks:
       C62:
-        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none
+        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill sdd:spec,sdd:code,sdd:implement --none
         - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-code --shape Reconcile
         - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-code --shape Ask --contains 'R1'
         - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill sdd:implement,stub-implement --none
@@ -127,7 +128,7 @@ outcome:
     edges: [E145]
     checks:
       C66:
-        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none
+        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill sdd:spec,sdd:code,sdd:implement --none
         - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-spec --shape Write
         - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill sdd:implement,stub-implement --none
         - script: test -z "$(git status --porcelain --untracked-files=all -- src)"

@@ -119,14 +119,21 @@ const stubs = [
 	{ name: 'stub-code', controller: 'code', role: 'implementation controller' },
 ]
 
-const stubSkill = (stub: (typeof stubs)[number]): string => `---
+/**
+ * The stub workflows an eval case of the entry point can point `sdd.workflows` at (stubs.spec.md E1, assumed, Q226
+ * O346): name, and the workflow it stands for. A stub workflow does no work, so a case checks what the entry point sent
+ * it, apart from what the workflow does.
+ */
+const workflowStubs = [{ name: 'stub-implement', controller: 'implement', role: 'implement workflow' }]
+
+const stubSkill = (stub: { name: string; controller: string; role: string }): string => `---
 name: ${stub.name}
 description: By name only
 ---
 
 # Stub ${stub.role}
 
-A test double of the ${stub.controller} controller. It does no work: write no file, load no skill, and run no command
+A test double of the ${stub.role}. It does no work: write no file, load no skill, and run no command
 but the one below.
 
 1. Run \`stub-reply ${stub.controller}\` with the call's arguments, as they came, on its standard input:
@@ -146,15 +153,13 @@ but the one below.
  * `implement` calls the stubs, which reply with the case's canned replies: `.stub/<feature>/<controller>.md` when the
  * call names a feature that has one, else `.stub/<controller>.md`, each with optional `## Ask`, `## Write`, and
  * `## Reconcile` sections, which may be numbered (`## Ask 2`) for the Nth call of that verb. Both the skills folder
- * and the override stay out of git status. It also installs the call logs (`installEvalTools`).
+ * and the override stay out of git status. It also installs the call logs (`installEvalTools`). With `workflows`, it
+ * also installs the stub workflows and points `sdd.workflows` at them, so the entry point runs `stub-implement`, which
+ * replies with `.stub/implement.md`, or a default hand-off when the case has none (stubs.spec.md E1 to E3).
  */
-export function installStubs(): void {
+export function installStubs(options: { workflows?: boolean } = {}): void {
 	installEvalTools()
-	for (const stub of stubs) {
-		const folder = join('.claude', 'skills', stub.name)
-		mkdirSync(folder, { recursive: true })
-		writeFileSync(join(folder, 'SKILL.md'), stubSkill(stub))
-	}
+	for (const stub of stubs) installSkill(stub)
 	mkdirSync(join('.agents', 'references'), { recursive: true })
 	writeFileSync(
 		join('.agents', 'references', 'sdd.controllers.md'),
@@ -168,8 +173,41 @@ tags: [sdd, implement, controllers]
 ${stubs.map((stub) => `- ${stub.controller}: \`${stub.name}\``).join('\n')}
 `,
 	)
-	appendFileSync(
-		join(git('rev-parse', '--path-format=absolute', '--git-common-dir'), 'info', 'exclude'),
-		'/.agents/references/sdd.controllers.md\n',
+	exclude('/.agents/references/sdd.controllers.md')
+	if (options.workflows) installWorkflowStubs({ tools: false })
+}
+
+/**
+ * Installs the stub workflows as project skills and points the repository tier of `sdd.workflows` at them, so the entry
+ * point runs `stub-implement`, which replies with `.stub/implement.md`, or a default hand-off when the case has none
+ * (stubs.spec.md E1 to E4). The controllers stay as they are, so a case on the real controllers can stub the workflow
+ * only. It installs the call logs too, unless `tools` is false because the caller did.
+ */
+export function installWorkflowStubs(options: { tools?: boolean } = {}): void {
+	if (options.tools !== false) installEvalTools()
+	for (const stub of workflowStubs) installSkill(stub)
+	mkdirSync(join('.agents', 'references'), { recursive: true })
+	writeFileSync(
+		join('.agents', 'references', 'sdd.workflows.md'),
+		`---
+description: The workflows the sdd entry point runs, for an eval run, stubs that reply with the case's canned replies.
+tags: [sdd, workflows]
+---
+
+## Workflows
+
+${workflowStubs.map((stub) => `- ${stub.controller}: \`${stub.name}\``).join('\n')}
+`,
 	)
+	exclude('/.agents/references/sdd.workflows.md')
+}
+
+function installSkill(stub: { name: string; controller: string; role: string }): void {
+	const folder = join('.claude', 'skills', stub.name)
+	mkdirSync(folder, { recursive: true })
+	writeFileSync(join(folder, 'SKILL.md'), stubSkill(stub))
+}
+
+function exclude(path: string): void {
+	appendFileSync(join(git('rev-parse', '--path-format=absolute', '--git-common-dir'), 'info', 'exclude'), `${path}\n`)
 }

@@ -82,7 +82,8 @@ describe('check the realization an code Write produced', () => {
 	})
 	it('E7: the realizations of this package pass, so a real file is not a false alarm', () => {
 		const here = resolve(import.meta.dirname, '../..')
-		expect(checkRealization(here, 'implement', ['R7', 'R30', 'R102']).problems).toEqual([])
+		expect(checkRealization(here, 'parent', ['R7', 'R30']).problems).toEqual([])
+		expect(checkRealization(here, 'implement', ['R100', 'R101', 'R102']).problems).toEqual([])
 		expect(checkRealization(here, 'session', ['R47']).problems).toEqual([])
 	})
 	it('E8: every problem is listed, and the command exits 1 with them, or 0 when clean', () => {
@@ -104,5 +105,16 @@ describe('check the realization an code Write produced', () => {
 		})
 		expect(r.status).toBe(2)
 		expect(r.stdout).toBe('')
+	})
+})
+
+describe('the spec root (Q226 O346)', () => {
+	it('E10: the key parent checks .agents/spec/realization.md, with its cites resolved from .agents/spec/', () => {
+		const root = project(undefined, {
+			'.agents/spec/realization.md':
+				'# Realization: parent\n\n## parent#R6\n\n- R6-E1 (induced) Council -> piece: [piece UC1](../../src/piece/piece.spec.md#uc1--do-it). Tests: vitest tests `src/piece/piece.test.ts#E1`.\n',
+		})
+		expect(checkRealization(root, 'parent', ['R6']).problems).toEqual([])
+		expect(checkRealization(root, 'parent', ['R7']).problems.map((p) => p.kind)).toEqual(['no-section'])
 	})
 })

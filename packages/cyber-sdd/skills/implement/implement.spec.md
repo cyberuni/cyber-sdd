@@ -34,7 +34,7 @@ Council 2026-12-09, parent R221, R227). It is A1 of `sdd.spec.md`. Its ID is not
 - **Inputs:** the intent, and the references to the design criteria `spec` returned as added or changed.
 - **Success:** `code` wrote the code and tests the criteria need, the gate ran, each design criterion's verdict went to
   `spec`'s Write, the Oracle reviewed every touched feature, and the hand-off went back to the entry point.
-- **serves:** implement#R6, implement#R7, implement#R14, implement#R15, implement#R16, implement#R19, implement#R20, implement#R54, implement#R78, implement#R100, implement#R101, implement#R102
+- **serves:** parent#R6, parent#R7, parent#R14, parent#R15, parent#R16, parent#R19, parent#R20, parent#R54, parent#R78, implement#R100, implement#R101, implement#R102
 - **Extensions:**
   - UC10.1 (induced, from `SKILL.md`) A gate fails twice on the same failure: it goes back with the failing lines (E30).
   - UC10.2 (induced, from `SKILL.md`) The spec change is conservative: `code` answers from the existing verdicts, and the code does not change (E9).
@@ -47,7 +47,7 @@ Council 2026-12-09, parent R221, R227). It is A1 of `sdd.spec.md`. Its ID is not
 - **Inputs:** the intent, and the code that changed.
 - **Success:** `code` induced the statements of the change, `spec` placed each as induced, a conflict with a settled
   statement went back for the Council, and the gate ran. (assumed, from parent R228)
-- **serves:** implement#R22, implement#R23, implement#R24, implement#R26, implement#R27
+- **serves:** parent#R22, parent#R23, parent#R24, parent#R26, parent#R27
 - **Extensions:**
   - UC11.1 (induced, from `SKILL.md`) The code change is conservative: no settled statement changes, and only the implementation gate runs (E10).
 
@@ -58,7 +58,7 @@ Council 2026-12-09, parent R221, R227). It is A1 of `sdd.spec.md`. Its ID is not
 - **Entry points:** `sdd:implement`, loaded by name (primary).
 - **Inputs:** the deprecated feature and its verdict records.
 - **Success:** `code` got no Write, and each functional criterion's verdict is the one it had before the mark.
-- **serves:** implement#R30, implement#R73
+- **serves:** parent#R30, parent#R73
 - **Extensions:**
   - UC12.1 (induced, from `SKILL.md`) A verdict changed after the mark: it is a failed gate (E65).
 
@@ -70,7 +70,7 @@ Council 2026-12-09, parent R221, R227). It is A1 of `sdd.spec.md`. Its ID is not
 - **Inputs:** the deleted feature, and the parts `code`'s Ask returned as shared.
 - **Success:** the feature's implementation and tests are gone, the parts another feature uses are kept, and nothing in
   the project refers to the deleted feature.
-- **serves:** implement#R35, implement#R36, implement#R38, implement#R40
+- **serves:** parent#R35, parent#R36, parent#R38, parent#R40
 - **Extensions:**
   - UC13.1 (induced, from `SKILL.md`) Another feature's unsettled statement or code depends on it: it is revised or
     reconciled without asking the Council (E71, E72).
@@ -204,10 +204,10 @@ flowchart TD
 ```
 
 - E8 (approved, from R66, R63): a command of one half that is not conservative (parent K11) hands off to the other.
-- E9 (approved, from R66, and the implement design spec's R20): a conservative spec change is not handed off: the
+- E9 (approved, from R66, and parent R20): a conservative spec change is not handed off: the
   design criteria's verdicts are asked of `code` again, which answers from the existing verdicts, and the
   implementation does not change.
-- E10 (approved, from R66, and the implement design spec's R26): a conservative code change is not handed off: no
+- E10 (approved, from R66, and parent R26): a conservative code change is not handed off: no
   settled statement changes, and only the implementation gate runs.
 
 ### Routing a controller's return
@@ -390,23 +390,23 @@ flowchart TD
   Rv -->|E30: two revisions left it| stop[Revising stops, and the Council gets the failure with the failing lines]
 ```
 
-- E26 (induced, from R127, the implement design spec's R54, and `spec.spec.md` E32 and E33, which replaced its R124):
+- E26 (induced, from R127, parent R54, and `spec.spec.md` E32 and E33, which replaced its R124):
   when the evidence shows an unsettled statement was wrong, the failure goes to the spec controller with that
   evidence.
-- E27 (induced, from the implement design spec's R54, UC1.4): a fix that needs a settled statement changed goes to the
+- E27 (induced, from parent R54, UC1.4): a fix that needs a settled statement changed goes to the
   Council.
 - E28 (induced, from R127): otherwise the failure goes to the implementation controller.
 - E29 (induced, from R127, revised by the Council 2026-12-02, Q130 O120): the workflow counts the revisions of each
   failure, by criterion ID and failing check, and revises again while fewer than two have left it. Each revision is
   committed with the criterion ID, the failing check, and its number in the message, so a later session counts the
   revisions already made from the history.
-- E30 (induced, from R127, the implement design spec's R78): after two revisions that leave the same failure, it stops
+- E30 (induced, from R127, parent R78): after two revisions that leave the same failure, it stops
   revising and sends the Council the failure with the failing lines.
 
 ### Hand-off
 
 Every run hands the entry point, for the Council, the purpose, the goals, what the result does, and each criterion's
-verdict (induced; from the implement design spec's G6, R16, R23; revised by an agent from parent R227: the hand-off goes
+verdict (induced; from parent G6, R16, R23; revised by an agent from parent R227: the hand-off goes
 through the entry point, which adds the Council's placed words, `sdd.spec.md` E31 and E32). One row per run that adds
 to it.
 
@@ -417,13 +417,13 @@ to it.
 | E94 | any run whose gate read a known issue | each known issue, with the Council's reason, as passing the gate |
 | E95 | any run whose gate read a flaky criterion | each flaky criterion, as not passing the gate |
 
-- E33 (induced, from the implement design spec's R23): the result of an update by code edit gives the statements that
+- E33 (induced, from parent R23): the result of an update by code edit gives the statements that
   changed.
-- E34 (induced, from R127, the implement design spec's R54): the hand-off lists every statement revised after a failed
+- E34 (induced, from R127, parent R54): the hand-off lists every statement revised after a failed
   verdict.
-- E94 (induced, from parent R173, and the implement design spec's G6): the hand-off lists each known issue with the
+- E94 (induced, from parent R173, and parent G6): the hand-off lists each known issue with the
   Council's reason, as passing the gate.
-- E95 (induced, from parent R172, and the implement design spec's G6): the hand-off names each flaky criterion as not
+- E95 (induced, from parent R172, and parent G6): the hand-off names each flaky criterion as not
   passing the gate, never as holding.
 
 ### Induced statements
@@ -439,11 +439,11 @@ flowchart TD
   Ui -->|E56: it conflicts with none| placed[spec places it as induced]
 ```
 
-- E54 (induced, from the implement design spec's R24): a conflict with a settled statement goes to the Council, which
+- E54 (induced, from parent R24): a conflict with a settled statement goes to the Council, which
   keeps the edit and approves the new statement, or keeps the settled statement and the edit is undone.
-- E55 (induced, from the implement design spec's R27, parent K5): the newer induction replaces unsettled statements it
+- E55 (induced, from parent R27, parent K5): the newer induction replaces unsettled statements it
   conflicts with, and the agent records that it did.
-- E56 (induced, from R93, the implement design spec's R22): a new induced statement is reconciled into the spec as
+- E56 (induced, from R93, parent R22): a new induced statement is reconciled into the spec as
   induced.
 
 ### Deprecate
@@ -460,7 +460,7 @@ flowchart TD
   Dv -->|E65: it changed| fail[A failure of the deprecation, handled as a failed gate]
 ```
 
-- E64 (induced, from R135, the implement design spec's R30): after the mark, the implementation controller runs the
+- E64 (induced, from R135, parent R30): after the mark, the implementation controller runs the
   feature's functional criteria, and each verdict is reported beside the verdict it had before.
 - E65 (induced, from R135): a verdict that changed is a failure of the deprecation, handled as a failed gate is
   (E26 to E30).
@@ -473,7 +473,7 @@ flowchart TD
   Dl -->|E68: code's Write of the deletion| wr[code removes its implementation and tests, with its realization and its verdict record]
 ```
 
-- E68 (induced, from R142, the implement design spec's R35; revised by an agent from parent R221, R222: the entry point
+- E68 (induced, from R142, parent R35; revised by an agent from parent R221, R222: the entry point
   has `spec` remove the spec, `sdd.spec.md` E66 to E70): `code`'s Write removes the implementation and the tests, with
   the feature's `realization.md` and its verdict records, in a complete change (parent K9).
 
@@ -488,13 +488,13 @@ flowchart TD
   Dr -->|E75: none remains| gate[The gate runs over the criteria of the other features the change touched]
 ```
 
-- E71 (induced, from R146, the implement design spec's R38): an unsettled statement of another feature is revised by
+- E71 (induced, from R146, parent R38): an unsettled statement of another feature is revised by
   the spec controller, and the revision recorded.
-- E72 (induced, from R146, the implement design spec's R38): the changed code of another feature is reconciled as an
+- E72 (induced, from R146, parent R38): the changed code of another feature is reconciled as an
   implementation edit (E48).
-- E73 (induced, from the implement design spec's R40): a part another feature uses goes to `code`'s Write as
+- E73 (induced, from parent R40): a part another feature uses goes to `code`'s Write as
   shared, and is kept.
-- E74 (induced, from R143, the implement design spec's R36): each remaining reference goes to the controller whose set
+- E74 (induced, from R143, parent R36): each remaining reference goes to the controller whose set
   holds it, until none remains. The references are found by `scripts/rules.mjs leftovers`, specified in
   `src/delete/leftovers.spec.md` (parent R194).
 - E75 (induced, from R143): with none left, the loop goes on.

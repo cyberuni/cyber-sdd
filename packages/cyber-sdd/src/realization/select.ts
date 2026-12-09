@@ -3,6 +3,7 @@
 // the files.
 import { posix } from 'node:path'
 import type { Collaboration, Edge, EdgeTests } from './parse.js'
+import { specDir } from './read.js'
 
 export class SelectError extends Error {}
 
@@ -101,7 +102,7 @@ export function footprint(feature: string, edge: Edge): string[] {
 	if (edge.callee.kind === 'script') paths.push(normalize(edge.callee.name))
 	else if (edge.cite && !/^[a-z]+:/.test(edge.cite.target)) {
 		const file = edge.cite.target.split('#')[0] as string
-		const dir = posix.dirname(posix.join('.agents/spec', feature, file))
+		const dir = posix.dirname(posix.join(specDir(feature), file))
 		if (!dir.startsWith('..') && dir !== '.') paths.push(dir)
 	}
 	if (edge.tests?.owner === 'integration') paths.push(normalize((edge.tests.ids[0] as string).split('#')[0] as string))

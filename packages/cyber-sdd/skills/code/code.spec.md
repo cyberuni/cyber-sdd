@@ -34,7 +34,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Inputs:** the feature to delete.
 - **Success:** the feature's own code and tests, each part another feature also uses, and each place in other
   features' code, tests, or documents that refers to it are returned, and nothing changed.
-- **serves:** implement#R36, implement#R40
+- **serves:** parent#R36, parent#R40
 - **Extensions:** none, an Ask only reports, so every path reaches the goal.
 
 ### UC2 — Write the code that meets design criteria (A1)
@@ -55,7 +55,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Inputs:** the feature to delete.
 - **Success:** the feature's own code and tests are gone, the parts other features use remain, and the changes to
   other features are returned for reconcile.
-- **serves:** implement#R35, implement#R36, implement#R38, implement#R40
+- **serves:** parent#R35, parent#R36, parent#R38, parent#R40
 - **Extensions:** none, every part the deletion reaches is removed, kept, or updated and returned (E4 to E7).
 
 ### UC4 — Reconcile changed code into statements (A1)
@@ -66,7 +66,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Inputs:** the code that changed.
 - **Success:** the induced statements are returned with their sources, the code's interfaces are consistent, and the
   change is returned as conservative or not.
-- **serves:** implement#R22, implement#R23, implement#R25, implement#R26, implement#R38, implement#R77, implement#R101
+- **serves:** parent#R22, parent#R23, parent#R25, parent#R26, parent#R38, parent#R77, implement#R101
 - **Extensions:**
   - UC4.1 (induced, from `SKILL.md`) An induced statement conflicts with a settled statement: it goes to the Council, and the change is not
     conservative.
@@ -79,7 +79,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Entry points:** the `code` skill's gate call (primary), made by `implement`.
 - **Inputs:** the functional criteria referenced from above.
 - **Success:** each criterion has a verdict, recorded beside its functional spec, and the gate passes.
-- **serves:** implement#R7, implement#R102
+- **serves:** parent#R7, implement#R102
 - **Extensions:**
   - UC5.1 (induced, from `SKILL.md`) A criterion has no test or eval: it is unevaluated, and the gate does not pass.
   - UC5.2 (induced, from `SKILL.md`) The change caused a failure: the criterion is strained, and the gate does not pass.
@@ -97,7 +97,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Inputs:** the references to design criteria, with the Oracle's thin mark when the workflow holds one, or the change.
 - **Success:** each referenced design criterion has one verdict, with the edge and test verdicts that decide it as
   evidence, read from the realization by `code` itself; for the Ask, the design criteria the change touches.
-- **serves:** implement#R7, implement#R102
+- **serves:** parent#R7, implement#R102
 - **Extensions:**
   - UC7.1 (induced, from `SKILL.md`) A design criterion has no collaboration graph in the realization, or the Ask carries the Oracle's thin mark
     for it (`thin: R1`): it is `unevaluated`, and the gate does not pass (E68, E69).
@@ -113,7 +113,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Success:** each referenced criterion has a native, deterministic test or group of the project's own test stack,
   named with its ID, or, for a criterion of a skill-instruction use case, an eval case; no `.feature` file was added
   for an agent to run. (induced, from `references/derive-tests.md`, moved from the `spec` skill, Q222 O335)
-- **serves:** implement#R6, implement#R14
+- **serves:** parent#R6, parent#R14
 - **Extensions:**
   - UC8.1 (induced, from `references/derive-tests.md`) A criterion cannot become such a test: it goes back to the
     caller for `spec`'s Write, and no test is guessed (E117).

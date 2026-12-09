@@ -30,7 +30,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Success:** each part is placed by what it is, with the state its firmness decides, citing where the words are
   and quoting the words that decided its state; a Write writes each placed part of the design spec, and an Ask writes
   nothing.
-- **serves:** implement#R6, implement#R11, implement#R59
+- **serves:** parent#R6, parent#R11, parent#R59
 - **Extensions:**
   - UC1.1 (induced, from `SKILL.md`) A part has no lean: it becomes an open question, not a statement (E10).
 
@@ -43,7 +43,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Success:** each overlapping feature, or that none overlaps, whether the intent states a single purpose, and each
   settled statement the intent conflicts with, or that it conflicts with none, are returned, and nothing is placed or
   written.
-- **serves:** implement#R8, implement#R10
+- **serves:** parent#R8, parent#R10
 - **Extensions:** none, an Ask only reports, so every path reaches the goal.
 
 ### UC3 — Check an edit against the feature it names (A1)
@@ -54,7 +54,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Inputs:** the edit and the feature it names.
 - **Success:** whether the feature has a spec, and whether the edit changes the purpose so far that it no longer
   describes the feature, are returned, and nothing is placed or written.
-- **serves:** implement#R21, implement#R71
+- **serves:** parent#R21, parent#R71
 - **Extensions:** none, an Ask only reports, so every path reaches the goal.
 
 ### UC4 — Report what deprecating or deleting a feature would reach (A1)
@@ -66,7 +66,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Success:** whether the feature has a spec, whether it is already deprecated and its recorded replacement, whether
   a named replacement has a spec, and each statement of another feature that refers to it with that statement's
   state are returned, and nothing is placed or written.
-- **serves:** implement#R32, implement#R33, implement#R34, implement#R37, implement#R72, implement#R74
+- **serves:** parent#R32, parent#R33, parent#R34, parent#R37, parent#R72, parent#R74
 - **Extensions:** none, an Ask only reports, so every path reaches the goal.
 
 ### UC5 — Revise the spec after a missed need (A1)
@@ -77,7 +77,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Inputs:** the need and the feature.
 - **Success:** the feature's intent or criteria are revised to cover the need, and references to each criterion added
   or changed are returned.
-- **serves:** implement#R12
+- **serves:** parent#R12
 - **Extensions:**
   - UC5.1 (induced, from `SKILL.md`) The revision would change a settled statement: it is not made, and is returned as a conflict (E31).
 
@@ -89,7 +89,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Inputs:** the failed criterion, and any evidence that its statement, not the code, was wrong.
 - **Success:** with evidence, the unsettled statement is revised, the evidence is recorded on it, and the revision is
   returned for the hand-off.
-- **serves:** implement#R54
+- **serves:** parent#R54
 - **Extensions:**
   - UC6.1 (induced, from `SKILL.md`) The Write carries no such evidence: nothing is revised, and the reply says so (E33).
 
@@ -101,7 +101,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Inputs:** the feature, and the replacement named, if any.
 - **Success:** the feature's design spec is marked deprecated in its front matter, naming the replacement when one was
   named, and no functional spec or criterion changes.
-- **serves:** implement#R29, implement#R31, implement#R34
+- **serves:** parent#R29, parent#R31, parent#R34
 - **Extensions:**
   - UC7.1 (induced, from `SKILL.md`) The feature is already marked with the same replacement, or none is named: nothing changes, and the reply
     says so (E37).
@@ -114,7 +114,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Inputs:** the feature to delete.
 - **Success:** the feature's spec folder is gone, and each unsettled statement of another feature that referred to it
   is revised and the revision recorded.
-- **serves:** implement#R35, implement#R36, implement#R37, implement#R38
+- **serves:** parent#R35, parent#R36, parent#R37, parent#R38
 - **Extensions:**
   - UC8.1 (induced, from `SKILL.md`) A settled statement of another feature refers to it: it is not changed, and is returned as a conflict
     (E40).
@@ -129,7 +129,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Success:** the spec set is consistent with the change, each conflict an agent may repair is repaired, the rung's
   structure is reviewed, and references to each criterion added or changed are returned, with whether the change is
   conservative.
-- **serves:** implement#R15, implement#R19, implement#R20, implement#R27, implement#R38, implement#R77, implement#R101
+- **serves:** parent#R15, parent#R19, parent#R20, parent#R27, parent#R38, parent#R77, implement#R101
 - **Extensions:**
   - UC9.1 (induced, from `SKILL.md`) A changed statement conflicts with a settled statement: it goes to the Council, naming only the smallest set
     of statements that conflict (E46, E48).
@@ -164,7 +164,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Success:** each section is drafted in order, and each section's open questions are returned to the workflow, which
   asks the Council; `spec` asks the Council nothing, and the answers it receives are recorded as the Council's
   statements before the next section is drafted.
-- **serves:** implement#R6, implement#R10
+- **serves:** parent#R6, parent#R10
 - **Extensions:** none, every draft ends in a return to the workflow.
 
 ### UC11 — retired
@@ -258,10 +258,10 @@ flowchart TD
   C -->|E73: it conflicts with none| nconf[Returned that it conflicts with no settled statement]
 ```
 
-- E14 (induced, from R122, induced from the workflow design's R8, UC1.1): an intent that overlaps the purpose or goals
+- E14 (induced, from R122, induced from parent R8, UC1.1): an intent that overlaps the purpose or goals
   of an existing feature returns that feature.
 - E15 (induced, from R122): an intent that overlaps none returns that none does.
-- E16 (induced, from R122, induced from the workflow design's R10, UC1.3): an intent that states a single purpose is
+- E16 (induced, from R122, induced from parent R10, UC1.3): an intent that states a single purpose is
   returned as such.
 - E17 (induced, from R122): an intent that does not state a single purpose returns each purpose read in it.
 - E69 (directed, the Council 2026-12-01, Q102): an intent that conflicts with a settled statement returns that
@@ -281,10 +281,10 @@ flowchart TD
   D -->|E20: it has one, and the edit changes the purpose so far that it no longer describes the feature| new[Returned as no longer describing the feature]
 ```
 
-- E18 (induced, from R133, induced from the workflow design's R71, UC2.7): a named feature with no spec is returned as
+- E18 (induced, from R133, induced from parent R71, UC2.7): a named feature with no spec is returned as
   having none.
 - E19 (induced, from R133): an edit that keeps the purpose describing the feature is returned as such.
-- E20 (induced, from R133, induced from the workflow design's R21, UC2.5): an edit that changes the purpose so far
+- E20 (induced, from R133, induced from parent R21, UC2.5): an edit that changes the purpose so far
   that it no longer describes the feature is returned as such, so the workflow can ask the Council whether to update
   the feature or create a new one.
 
@@ -312,15 +312,15 @@ flowchart TD
 ```
 
 - E21 (induced, from R140): the return says the feature has a spec.
-- E22 (induced, from R140, induced from the workflow design's R72, R74): the return says the feature has no spec.
-- E23 (induced, from R140, induced from the workflow design's R34): an already deprecated feature is returned as such,
+- E22 (induced, from R140, induced from parent R72, R74): the return says the feature has no spec.
+- E23 (induced, from R140, induced from parent R34): an already deprecated feature is returned as such,
   with the replacement its front matter records.
 - E24 (induced, from R140): a feature not deprecated is returned as such.
 - E25 (induced, from R140): a named replacement with a spec is returned as having one.
-- E26 (induced, from R140, induced from the workflow design's R32): a named replacement with no spec is returned as
+- E26 (induced, from R140, induced from parent R32): a named replacement with no spec is returned as
   having none.
 - E27 (induced, from R140): with no replacement named, no replacement is reported.
-- E28 (induced, from R140, induced from the workflow design's R33, R37): each statement of another feature that refers
+- E28 (induced, from R140, induced from parent R33, R37): each statement of another feature that refers
   to the feature is returned with that statement's state.
 - E29 (induced, from R140): when no statement of another feature refers to it, the return says so.
 
@@ -335,7 +335,7 @@ flowchart TD
   Mn -->|E31: the revision would change a settled statement| conf[Not made, and returned as a conflict]
 ```
 
-- E30 (induced, from R123, induced from the workflow design's R12, UC1.5): the feature's intent or criteria are
+- E30 (induced, from R123, induced from parent R12, UC1.5): the feature's intent or criteria are
   revised to cover the need, and references to each criterion added or changed are returned.
 - E31 (induced, from R123): a change to a settled statement is not made, and is returned as a conflict.
 
@@ -348,7 +348,7 @@ flowchart TD
   Fv -->|E33: it carries no such evidence| none[Nothing revised, and the reply says so]
 ```
 
-- E32 (induced, from R124, induced from the workflow design's R54, UC1.4): with evidence, the unsettled statement is
+- E32 (induced, from R124, induced from parent R54, UC1.4): with evidence, the unsettled statement is
   revised, the evidence is recorded on it, and the revision is returned for the hand-off.
 - E33 (induced, from R124): without that evidence, nothing is revised, and the reply says so.
 
@@ -368,7 +368,7 @@ flowchart TD
 - E35 (directed, Q78, 2026-11-30, from R141): with no replacement named, it gets `deprecated: true` alone.
 - E36 (directed, Q78, 2026-11-30, from R141): a feature already marked whose named replacement differs gets
   `replaced-by` changed, and the change recorded.
-- E37 (directed, the Council 2026-12-01, Q96, as the workflow design's R34, from R141): a Write with a deprecation for
+- E37 (directed, the Council 2026-12-01, Q96, as parent R34, from R141): a Write with a deprecation for
   a feature already marked, naming the same replacement or none, changes nothing, and the reply says so. `rules.mjs
   deprecate` makes the front matter edit of E34 to E37 (the piece spec is `src/spec/deprecate.spec.md`).
 
@@ -383,10 +383,10 @@ On every path, it marks no functional spec, since one can serve several features
 | E39 | an unsettled statement of another feature that refers to the feature | revised as K7 allows, and the revision recorded |
 | E40 | a settled statement of another feature that refers to the feature | unchanged, and returned as a conflict |
 
-- E38 (induced, from R148, induced from the workflow design's R35): the feature's spec folder is removed.
-- E39 (induced, from R148, induced from the workflow design's R36, R38): each unsettled statement of another feature
+- E38 (induced, from R148, induced from parent R35): the feature's spec folder is removed.
+- E39 (induced, from R148, induced from parent R36, R38): each unsettled statement of another feature
   that refers to the deleted feature is revised, as K7 allows, and the revision is recorded.
-- E40 (induced, from R148, induced from the workflow design's R37): a settled statement that refers to it is not
+- E40 (induced, from R148, induced from parent R37): a settled statement that refers to it is not
   changed, and is returned as a conflict.
 
 ### Reconcile
@@ -414,7 +414,7 @@ flowchart TD
 
 - E43 (directed, from R64): a changed set is checked against the rest of the project after it is checked within
   itself.
-- E44 (directed, from R64, and the workflow design's R17): a conflict within the changed set is dealt with before the
+- E44 (directed, from R64, and parent R17): a conflict within the changed set is dealt with before the
   set is checked against the rest of the project.
 
 ```mermaid

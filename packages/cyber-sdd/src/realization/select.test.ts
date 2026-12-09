@@ -1,5 +1,9 @@
+import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { parseRealization } from './parse.js'
+import { readRealizations, specDir } from './read.js'
 import {
 	describeReverse,
 	describeSelection,
@@ -137,5 +141,23 @@ describe('reverse index (E77)', () => {
 		expect(r.touches.map((x) => x.ref)).toEqual(['demo#R2'])
 		expect(describeReverse(r)).toContain('unmatched: README.md')
 		expect(describeReverse(touch(['README.md']))).toContain('no design criterion is touched')
+	})
+})
+
+describe('the spec root (Q226 O346)', () => {
+	it('E17: the key parent reads .agents/spec/realization.md, and its cites resolve from .agents/spec/', () => {
+		const root = mkdtempSync(join(tmpdir(), 'parent-'))
+		mkdirSync(join(root, '.agents/spec/demo'), { recursive: true })
+		writeFileSync(
+			join(root, '.agents/spec/realization.md'),
+			'# Realization: parent\n\n## parent#R6\n\n- R6-E1 (induced) Council -> sdd: [sdd UC1](../../skills/sdd/sdd.spec.md#uc1). Tests: sdd cases `a`.\n',
+		)
+		writeFileSync(join(root, '.agents/spec/demo/realization.md'), text)
+		const all = readRealizations(root)
+		expect([...all.keys()]).toEqual(['parent', 'demo'])
+		const edge = all.get('parent')?.[0]?.edges[0]
+		expect(edge && footprint('parent', edge)).toEqual(['skills/sdd'])
+		expect(specDir('parent')).toBe('.agents/spec')
+		expect(specDir('demo')).toBe('.agents/spec/demo')
 	})
 })

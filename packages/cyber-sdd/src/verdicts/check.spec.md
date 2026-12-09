@@ -31,7 +31,7 @@ verdict (C22 of the criteria governance), and the reason of a `known-failing` on
   `none`), and whether the change touched one of the criterion's inputs.
 - **Success:** the verdict the criterion takes: `holds`, `unevaluated`, `flaky`, `known-failing`, or `strained`, and
   whether it was already failing.
-- **serves:** implement#R7, implement#R102
+- **serves:** parent#R7, implement#R102
 - **Extensions:**
   - UC1.1 (induced, from `check.ts`) An eval fails and no rerun is given: nothing is decided, since a failing eval counts only with a reproducing
     run (E5).

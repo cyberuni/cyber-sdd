@@ -1,7 +1,9 @@
 # Each outcome case names the decision-graph edges of sdd.spec.md it covers (`edges`).
-# A case with `setup: ../setup/stubs.mjs` runs on stub controllers that reply with the canned replies in its files'
-# `.stub/` and tests the contract with the controllers through the call logs, read by the `calls` check. The cases that
-# stay on the real controllers are the integration cases (marked), and those that need a setup script of their own.
+# A case with `setup: ../setup/stubs.mjs` runs on stub controllers and a stub `implement` workflow that reply
+# with the canned replies in its files' `.stub/`, and tests what the entry point sends to whom through the call logs,
+# read by the `calls` check (sdd R235). `setup/stub-workflows.mjs` stubs the workflow only. The end-to-end cases, at
+# most one per use case of the parent spec, run on the real controllers and workflows and are marked `End-to-end case`;
+# run them apart with `--case`. The others without a stub need a setup script of their own, or stop before any workflow.
 outcome:
   - id: save-record
     prompt: 'This session I created the stale feature. I approved G1 and R1, directed R2 (age counted in whole days), and answered the question whole days or hours with whole days. The code is in src/stale.js. I am stopping here. The next step is to add a test to test/stale.test.js that a branch exactly 90 days old is not stale. /sdd:sdd save. Decline the tracker update and the commit.'

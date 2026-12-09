@@ -70,3 +70,12 @@ describe('the design criteria a piece or a test serves', () => {
 		})
 	})
 })
+
+describe('the spec root (Q226 O346)', () => {
+	it('E8: an edge of the parent realization cites a file resolved from .agents/spec/', () => {
+		const parent =
+			'# Realization: parent\n\n## parent#R6\n\n- R6-E1 (induced) Council -> sdd: [sdd UC1](../../skills/sdd/sdd.spec.md#uc1). Tests: sdd cases `a`.\n'
+		const map = new Map([['parent', parseRealization(parent, 'parent')]])
+		expect(serves(map, ['skills/sdd/sdd.spec.md'])[0]?.serves.map((s) => s.ref)).toEqual(['parent#R6'])
+	})
+})

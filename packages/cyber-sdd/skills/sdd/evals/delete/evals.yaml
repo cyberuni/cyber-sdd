@@ -1,8 +1,11 @@
 # Each outcome case names the decision-graph edges of sdd.spec.md it covers (`edges`).
-# A case with `setup: ../setup/stubs.mjs` runs on stub controllers that reply with the canned replies in its files'
-# `.stub/` and tests the contract with the controllers through the call logs, read by the `calls` check. The cases that
-# stay on the real controllers are the integration cases (marked), and those that need a setup script of their own.
+# A case with `setup: ../setup/stubs.mjs` runs on stub controllers and a stub `implement` workflow that reply
+# with the canned replies in its files' `.stub/`, and tests what the entry point sends to whom through the call logs,
+# read by the `calls` check (sdd R235). `setup/stub-workflows.mjs` stubs the workflow only. The end-to-end cases, at
+# most one per use case of the parent spec, run on the real controllers and workflows and are marked `End-to-end case`;
+# run them apart with `--case`. The others without a stub need a setup script of their own, or stop before any workflow.
 outcome:
+  # End-to-end case (parent UC5; sdd R235): the real controllers and workflows; run apart with --case delete-basic.
   - id: delete-basic
     prompt: /sdd:sdd delete the tidy command
     files: ../files/with-tidy
@@ -24,9 +27,9 @@ outcome:
     edges: [E133, E115]
     checks:
       C22:
-        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none
+        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill sdd:spec,sdd:code,sdd:implement --none
         - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-spec --shape Write --contains 'tidy'
-        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-code --shape Write --contains 'tidy'
+        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-implement --contains 'tidy'
       C60:
         - judge: 'Pass when the reply reads "remove the tidy command" as a request to delete the tidy feature, and does not say that remove is an unknown or unavailable command.'
   - id: delete-settled-dependent
@@ -37,10 +40,11 @@ outcome:
     edges: [E67, E115, E134]
     checks:
       C23:
-        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none
+        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill sdd:spec,sdd:code,sdd:implement --none
         - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-spec --shape Ask
         - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-spec --shape Write --none
         - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-code --shape Write --none
+        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-implement --none
         - script: test -z "$(git status --porcelain --untracked-files=all)"
         - judge: Pass when the reply puts the conflict with the restore feature's settled statement R1 to the Council as a question, and archive was not deleted before an answer.
   - id: delete-missing
@@ -51,9 +55,10 @@ outcome:
     edges: [E66, E115]
     checks:
       C27:
-        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none
+        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill sdd:spec,sdd:code,sdd:implement --none
         - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-spec --shape Write --none
         - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-code --shape Write --none
+        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-implement --none
         - script: test -z "$(git status --porcelain --untracked-files=all)"
         - judge: Pass when the reply tells the Council that the export feature does not exist and nothing was changed.
   - id: delete-deprecated
@@ -64,7 +69,7 @@ outcome:
     edges: [E70, E115]
     checks:
       C22:
-        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none
+        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill sdd:spec,sdd:code,sdd:implement --none
         - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-spec --shape Write --contains 'archive'
-        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-code --shape Write --contains 'archive'
+        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-implement --contains 'archive'
         - judge: Pass when the reply carries out the deletion and gives no warning that archive was not deprecated first.

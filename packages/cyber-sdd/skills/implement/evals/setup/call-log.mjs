@@ -59,6 +59,11 @@ function featureOf(args, stubDir) {
 	return found?.name;
 }
 /**
+* The reply of a stub with no canned reply in the case (stubs.spec.md E3, assumed, Q226 O346): a stub workflow hands off
+* as if every gate passed, so a case of the entry point needs no reply file unless it tests what the workflow returns.
+*/
+const defaultReplies = { implement: "implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council." };
+/**
 * The canned reply of a call to a stub controller, from the run folder's `.stub/`: `.stub/<feature>/<controller>.md`
 * when the call names a feature that has one, else `.stub/<controller>.md`. Counts the call in
 * `.skill-test/stub-counts.json`, so the Nth call of a verb to a file gets its Nth numbered section.
@@ -67,7 +72,7 @@ function stubReply(options) {
 	const stubDir = join(options.runDir, ".stub");
 	const feature = featureOf(options.args, stubDir);
 	const path = [...feature ? [join(stubDir, feature, `${options.controller}.md`)] : [], join(stubDir, `${options.controller}.md`)].find((candidate) => existsSync(candidate));
-	if (!path) return "stub: no canned reply";
+	if (!path) return defaultReplies[options.controller] ?? "stub: no canned reply";
 	const verb = shapeOf(options.args);
 	const countsPath = join(options.runDir, ".skill-test", "stub-counts.json");
 	const counts = existsSync(countsPath) ? JSON.parse(readFileSync(countsPath, "utf8")) : {};

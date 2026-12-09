@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { parseRealization } from './parse.js'
+import { specDir } from './read.js'
 
 const root = resolve(import.meta.dirname, '../..')
 
@@ -14,8 +15,8 @@ const slug = (heading: string): string =>
 // R194: a script piece's spec and vitest tests are cited from the realization. Each cite must reach a spec heading, and
 // each `vitest tests` entry must name a test whose title starts with the edge ID it is cited as (`file#E3`).
 describe('the realization cites real specs and tests (R194)', () => {
-	for (const feature of ['implement', 'session']) {
-		const file = join(root, '.agents/spec', feature, 'realization.md')
+	for (const feature of ['parent', 'sdd', 'implement', 'session']) {
+		const file = join(root, specDir(feature), 'realization.md')
 		const edges = parseRealization(readFileSync(file, 'utf8'), feature, file).flatMap((c) => c.edges)
 		it(`${feature}: every cite of a repository file reaches the file and its heading`, () => {
 			for (const e of edges) {

@@ -25,7 +25,7 @@ judgment, so the skill reads one JSON summary and does not parse the spec itself
 - **Inputs:** a spec file, or a spec folder, whose README.md is read.
 - **Success:** the title, the sections, the IDs per prefix, the statements with their states, the unsettled ones, the
   retired ones, and the links.
-- **serves:** implement#R6
+- **serves:** parent#R6
 - **Extensions:** none, a spec that holds none of these reports them empty.
 
 ## Decision graph

@@ -29,7 +29,7 @@ whether the tests carry the criterion, stay with the Architect and the Oracle.
 - **Success:** exit 0 and `ok`, when the file parses and every named criterion is realized by edges whose cited specs
   and tests exist; otherwise exit 1 and every problem, each with its kind, the criterion and edge, and the file and
   line.
-- **serves:** implement#R7
+- **serves:** parent#R7
 - **Extensions:**
   - UC1.1 (induced, from `check.ts`) The file does not exist, or holds a line the grammar does not accept: one problem, naming the file and the
     first malformed line, and nothing else is checked (E2).
@@ -74,3 +74,5 @@ flowchart TD
 - E8 (assumed): the check lists every problem it finds, not the first, and exits non-zero when it finds any, so the
   Write fixes them in one pass; a clean check exits 0.
 - E9 (assumed): a criterion that is not an ID such as `R7` is a usage error (exit 2), not a missing criterion.
+- E10 (assumed, Q226 O346): the key `parent` names the spec root's own criteria, so its realization is
+  `.agents/spec/realization.md`, and its cites resolve from that folder.

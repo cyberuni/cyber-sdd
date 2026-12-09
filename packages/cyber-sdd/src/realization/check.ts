@@ -2,8 +2,9 @@
 // design criterion has a collaboration graph, and each piece spec and test an edge names exists. It reads the files and
 // edits nothing; whether the edges are the right ones stays with the Architect.
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
-import { dirname, join, resolve } from 'node:path'
+import { dirname, join, posix, resolve } from 'node:path'
 import { parseRealization, RealizationError } from './parse.js'
+import { specDir } from './read.js'
 
 type ProblemKind =
 	| 'no-file'
@@ -46,7 +47,7 @@ function hasTitle(text: string, title: string): boolean {
 export function checkRealization(root: string, feature: string, criteria: readonly string[]): CheckResult {
 	const problems: Problem[] = []
 	const done = (): CheckResult => ({ feature, criteria: [...criteria], ok: problems.length === 0, problems })
-	const rel = `.agents/spec/${feature}/realization.md`
+	const rel = posix.join(specDir(feature), 'realization.md')
 	const file = join(root, rel)
 	if (!existsSync(file)) {
 		problems.push({ kind: 'no-file', message: `${rel} does not exist` })

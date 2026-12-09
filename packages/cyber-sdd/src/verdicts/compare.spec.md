@@ -28,7 +28,7 @@ nothing and runs no check.
 - **Inputs:** the verdict record before and after; a verdict row is keyed by its criterion.
 - **Success:** each criterion's verdict before and after, which are unchanged, which changed (and whether it is newly
   failing or newly holding), which were added, which were removed, and whether the two are the same.
-- **serves:** implement#R30
+- **serves:** parent#R30
 - **Extensions:**
   - UC1.1 (induced, from `compare.ts`) A file does not exist, has no version at the revision, or holds a verdict word the format does not name: an
     error, and nothing is compared (E5).
@@ -47,7 +47,7 @@ flowchart TD
   P -->|E6: none changed, added, or removed| sm[same]
 ```
 
-- E1 (induced, from implement.spec.md E64, parent R30 of the implement design spec) a criterion whose verdict is the same
+- E1 (induced, from implement.spec.md E64, parent R30) a criterion whose verdict is the same
   after as before is unchanged, and is reported beside the verdict before.
 - E2 (induced, from implement.spec.md E65) a criterion whose verdict is another word after than before has changed, which
   is a failure for a change that must leave verdicts as they were.
@@ -55,7 +55,7 @@ flowchart TD
   `newly-holding` when it holds now and did not before, and `other` otherwise, so the report can say which way it
   moved; no spec statement names these words.
 - E4 (assumed) a criterion with a row after and none before is `added`, one with a row before and none after is
-  `removed`; the implement design spec's R30 keeps criteria with the verdicts they had, so a missing one is not the
+  `removed`; parent R30 keeps criteria with the verdicts they had, so a missing one is not the
   same.
 - E5 (assumed) a file that is not there, a record with no version at the revision, and a verdict word the format does
   not name are errors, so nothing is compared against a guess.

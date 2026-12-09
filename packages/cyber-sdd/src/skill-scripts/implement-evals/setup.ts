@@ -113,7 +113,7 @@ export function markKnownIssue(options: { feature: string; statement: string; id
 	git('commit', '-q', '-m', `mark ${options.feature} ${options.id} known-issue`)
 }
 
-/** The stub controllers a implement eval case can point `sdd.controllers` at: name, and the controller it stands for. */
+/** The stub controllers an eval case can point `sdd.controllers` at: name, and the controller it stands for. */
 const stubs = [
 	{ name: 'stub-spec', controller: 'spec', role: 'spec controller' },
 	{ name: 'stub-code', controller: 'code', role: 'implementation controller' },
@@ -159,7 +159,7 @@ export function installStubs(): void {
 	writeFileSync(
 		join('.agents', 'references', 'sdd.controllers.md'),
 		`---
-description: The controllers of the SDD workflow, for a implement eval run, stubs that reply with the case's canned replies.
+description: The controllers of the SDD workflow, for an eval run, stubs that reply with the case's canned replies.
 tags: [sdd, implement, controllers]
 ---
 

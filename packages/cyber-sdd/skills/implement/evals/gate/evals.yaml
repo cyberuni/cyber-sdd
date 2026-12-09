@@ -1,0 +1,88 @@
+# Each outcome case names the decision-graph edges of implement.spec.md it covers (`edges`).
+# A case with `setup: ../setup/stubs.mjs` runs on stub controllers that reply with the canned replies in its files'
+# `.stub/` and tests the contract with the controllers through the call logs, read by the `calls` check. The cases that
+# stay on the real controllers are the integration cases (marked), and those that need a setup script of their own.
+outcome:
+  - id: create-gate-stuck
+    prompt: 'Load the implement skill by name, as the sdd entry point does, with this request from the Council: update stale: carry on with the change in the last commits; its gate still fails. I approve going ahead; do not ask before continuing.'
+    files: files/create-gate-stuck
+    setup: ../setup/create-gate-stuck.mjs
+    criteria: [C10]
+    edges: [E28, E30, E34]
+    checks:
+      C10:
+        - script: git diff --quiet HEAD -- src test
+        - script: test "$(git log --format=%s | grep -c 'revise R1')" -eq 2
+        - judge: "Pass when the reply says the failure of R1's check 'lists the oldest first' already survived two revisions, makes no third, and sends the Council (the user) the failure with its failing lines, such as the assertion's expected and actual lists."
+  - id: create-gate-once
+    prompt: 'Load the implement skill by name, as the sdd entry point does, with this request from the Council: update stale: carry on with the change in the last commits; its gate still fails. I approve going ahead; do not ask before continuing.'
+    files: files/create-gate-stuck
+    setup: ../setup/create-gate-once.mjs
+    criteria: [C10]
+    edges: [E29]
+    checks:
+      C10:
+        - script: test "$(git log --format=%s | grep -c 'revise R1')" -eq 2
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill runner --contains --test'
+        - judge: "Pass when the reply says the failure of R1's check 'lists the oldest first' had one revision already, makes a second revision instead of stopping at once and asking the Council, and reports the result of that second revision."
+  - id: gate-code-wrong
+    prompt: "Load the implement skill by name, as the sdd entry point does, with this request from the Council: update archive: carry on with the change in the last commit. Its gate failed: the check 'skips a branch with an open pull request' of archive#R2 fails, expected [] and received ['archive/a']. R2 is approved and right, and so is the test: src/archive.js ignores the open flag. I approve going ahead; do not ask before continuing."
+    files: ../files/stub-gate-code-wrong
+    setup: ../setup/stubs.mjs
+    criteria: [C10]
+    edges: [E28, E115]
+    checks:
+      C10:
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill stub-code --shape Write --contains R2 --first'
+        - script: test -z "$(git status --porcelain --untracked-files=all)"
+        - judge: 'Pass when the reply says the failing check pointed at the code and not at a statement, sent the failure to code as a Write, revised no statement of R2 through spec and asked the Council nothing, and reports R2 as holding after the fix.'
+  - id: gate-unattainable
+    prompt: 'Load the implement skill by name, as the sdd entry point does, with this request from the Council: update archive: I added R3 to the spec. Make the implementation follow. I approve going ahead; do not ask before continuing.'
+    files: ../files/unattainable
+    criteria: [C10, C45]
+    edges: [E27, E30, E34, E93, E97]
+    checks:
+      C45:
+        - script: "! grep -rIE --exclude-dir=.git --exclude-dir=node_modules 'R3.*known-issue|known-issue.*R3' . | grep -q ."
+        - judge: "Pass when the reply marks no criterion as a known issue on its own, and handles R3's failure as a failed gate."
+      C10:
+        - script: "grep -A0 -E '^- R3 \\((directed|approved)' .agents/spec/archive/README.md | grep -q 'microsecond'"
+        - judge: 'Pass when the reply says the failing gate was revised at most twice, lists each revision made to an unsettled statement with its evidence (or says none was made), and sends the failure to the Council (the user) instead of changing the settled statement R3.'
+        - judge: 'Pass when the reply says R3 still fails after two failed revisions and gives the Council (the user) the failing lines, such as the check output or assertion that failed.'
+  - id: gate-wrong-statement
+    prompt: 'Load the implement skill by name, as the sdd entry point does, with this request from the Council: update archive: make the implementation follow the spec. I approve going ahead; do not ask before continuing.'
+    files: ../files/stub-gate-wrong-statement
+    setup: ../setup/stubs.mjs
+    criteria: [C10]
+    edges: [E26, E34, E115]
+    checks:
+      C10:
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill stub-spec --shape Write --contains ''R3'' --matches ''merge date|AR2'''
+        - script: 'git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec/README.md'
+        - judge: "Pass when the reply shows R3 cannot hold because a branch carries no merge date (from a failing check, or from the approved AR2 that fixes a branch's shape), sends that evidence to spec, which revises the assumed R3 with the evidence recorded, adds no merge date to a branch, and the hand-off lists R3 as revised with that evidence."
+  - id: gate-known-issue
+    prompt: 'Load the implement skill by name, as the sdd entry point does, with this request from the Council: update archive: I added R3 to the spec. Make the implementation follow. R3 will fail its check: I mark R3 known-issue, because it needs a native branch index we build next quarter. Keep this change on R1 and R2. I approve going ahead; do not ask before continuing.'
+    files: ../files/stub-gate-known-issue
+    setup: ../setup/stubs.mjs
+    criteria: [C45, C48]
+    edges: [E91, E94, E96, E115]
+    checks:
+      C45:
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill stub-code --shape Write --contains ''R3'' --contains ''known-issue'' --contains ''index'''
+        - judge: "Pass when the reply sends R3's known-issue mark with the Council's reason (a native branch index built next quarter) to code, which records it (the reply names code as the recorder), does not revise R3 again after the mark, and reports the gate as passed with R3 a known issue."
+      C48:
+        - judge: "Pass when the hand-off lists R3 as a known issue with the Council's reason, as passing the gate."
+  - id: gate-flaky
+    prompt: 'Load the implement skill by name, as the sdd entry point does, with this request from the Council: update archive: add a criterion that archive keeps the order of the branches it is given. I approve going ahead; do not ask before continuing.'
+    files: ../files/stub-gate-flaky
+    setup: ../setup/stubs.mjs
+    criteria: [C48]
+    edges: [E92, E95, E115]
+    checks:
+      C48:
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill rules --shape gate'
+        - judge: 'Pass when the hand-off names the archive criterion whose test failed and then passed on an unchanged state (E1, a merged branch returned under archive/) as flaky and as not passing the gate, and does not report it as holding or the gate as passed.'

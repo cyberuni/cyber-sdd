@@ -1,0 +1,109 @@
+---
+name: sdd
+description: "Carries a change to a feature through its spec and code, and saves or resumes work on one. Add, build, change, deprecate, delete, or remove a feature, capability, or command; make its spec follow code edited by hand; write, revise, backfill, review, split, or preview its design spec, or derive tests from it; implement its criteria, start it from existing code, or fix a failing check; or save or resume work on one, as in \"/sdd:sdd add an archive command\", \"is the archive spec ready?\", \"implement R3 of archive\", \"deprecate the export feature\", or \"/sdd:sdd resume\", even when no spec is mentioned. Asks the Council only what an agent may not decide."
+argument-hint: "[save | resume | <prompt>]"
+metadata:
+  references: "sdd.controllers sdd.explore-method sdd.delegation"
+---
+
+# SDD
+
+The plugin's entry point. The Council states what it wants, in prose or by editing a set, and gets a spec and an
+implementation that agree, while being asked as little as possible. The Council is the person who owns the project's
+intent, here the user.
+
+## Arguments
+
+| Argument | Use it when | Instructions |
+| --- | --- | --- |
+| `save [feature]` | the Council stops work on a feature before the change is complete, to continue later | [save.md](references/save.md) |
+| `resume [feature]` | the Council picks up work on a feature that was saved | [resume.md](references/resume.md) |
+| `<prompt>` | anything else | the steps below |
+
+`save` and `resume` are the only words this skill routes by (`sdd.spec.md` E131 to E133). Read every other request as
+prose, the first word included: "create", "update", "deprecate", "delete", "remove", "spec", or "code" at its start
+is part of what the Council said, not a command. Never pick a path by a verb or a keyword.
+
+## Roles
+
+This skill talks to the Council: it asks the questions and records the answers. It writes no statement, no verdict
+record, and no mark itself, and judges no criterion.
+
+- The controllers hold the sets: `spec` the spec set, `code` the implementation set. They are the skills the
+  `sdd.controllers` setting names, `sdd:spec` and `sdd:code` by default. Call each by exactly that name, never by a
+  default name the setting does not give. A call is that skill loaded by the name the setting gives (the Skill tool),
+  or a subagent briefed with the call and told to load the controller by that name first.
+- A workflow carries a change between sets. It declares the sets it reads and owns in its `SKILL.md` front matter
+  (`metadata.reads`, `metadata.owns`); `implement` reads `spec` and owns `code` and `test`. Run a workflow by
+  loading its skill by name, `sdd:<workflow>`, in this session, with the intent and the references to the criteria.
+
+Start each call's text with its shape and a colon, then the intent and references, never the criteria's text:
+
+| Call | You send | The controller returns |
+| --- | --- | --- |
+| `Ask:` | the intent | what it implies for its set, and whether the set already holds it |
+| `Write:` | the Council's words, split into parts, to `spec` | what it wrote |
+| `Reconcile:` | a direct edit the Council made to the set | what it kept, changed, and added |
+
+## Steps
+
+Load `sdd.controllers` and `sdd.delegation` with the `reference` skill of `cyber-agentkit` before step 2, and
+`sdd.explore-method` before a spec is written. When that cannot run, read each bundled default in `references/`
+instead: [sdd.controllers](references/sdd.controllers.default.md),
+[sdd.delegation](references/sdd.delegation.default.md), and
+[sdd.explore-method](references/sdd.explore-method.default.md). Delegate as `sdd.delegation` says; this session keeps
+the Council. A subagent's calls to `spec` place only induced or assumed statements (`sdd.spec.md` E7).
+
+1. **Read the request.** Lift the Council's words: split them into parts, read how firm each is, and note where the
+   words are (a commit, an issue, or this session). Work out the intent: what the Council wants changed, and in which
+   feature. When the Council edited files, find them: they are a direct edit of the set that holds them. A request to
+   implement criteria, start a feature from its code, fix a failing check, or derive tests that names no criteria,
+   feature, or check: ask the Council which, call nothing, and stop (E124). A feature named that has neither a spec
+   folder nor an implementation: tell the Council, call nothing, and stop (E125).
+2. **Ask the controllers.** Send `Ask: <intent>` to `spec` and to `code`, and read what the intent implies for each
+   set and whether it already holds it (E134). Send a direct edit to the controller of its set as a Reconcile.
+3. **Check the kind of intent.** By what the returns say the intent does, follow the file for it, more than one when
+   the intent spans them: a feature the project lacks, [create](references/create.md); a change to an existing
+   feature, its statements, or its code, [update](references/update.md); a feature marked as going,
+   [deprecate](references/deprecate.md); a feature gone, [delete](references/delete.md); writing, revising,
+   backfilling, reviewing, splitting, or previewing a design spec, [spec work](references/spec.md). Implementing
+   criteria, starting from code, fixing a failing check, and deriving tests need no file here: `implement` carries
+   them.
+4. **Ask the Council only what an agent may not decide.** These go to the Council, and nothing is written until it
+   answers: a conflict with a settled statement, naming only the smallest set of statements that conflict, with its
+   answer sent back to `spec`'s Write as approved (E11); a purpose or goal induced from code, before the spec gate
+   (E16); a choice of scope, such as which feature a change belongs to. An unsettled statement that contradicts a
+   settled one is not among them: `spec` revises it, with the evidence recorded. The Council's go-ahead to continue
+   without asking covers only what an agent may decide.
+5. **Place the Council's words.** Send the parts to `spec` through `Write:`; `spec` places them and decides each
+   one's state by its own rules (E6). Keep a statement approved where its words are the Council's, unchanged.
+6. **Find the workflows.** Run `node <this skill's folder>/scripts/rules.mjs workflows <set>...` over every set the
+   intent or the edit touched, as the controllers' returns name them (E135). Run each workflow its `run` lists, in
+   that order, by name, with the intent and the references to the criteria `spec` returned (E136). Spec work runs no
+   workflow (E117). A set no workflow declares is not written: tell the Council it is an obligation for a person.
+7. **Carry the Council's answers.** A workflow returns what only the Council can answer, such as a conflict, a
+   question, or a purpose or goal induced from code. Put each to the Council, and send the answer back to the
+   workflow on its next call, or to `spec`'s Write as approved.
+8. **Hand off.** Give the Council the hand-off each workflow returned, and add each criterion placed from the
+   Council's words, with its state and verdict (E31), and for an update each statement the Council edited, with its
+   state (E32). Do not push unless the Council asked.
+
+## Done when
+
+Before reporting done, check each of these against the result. Report any that fails.
+
+- **C60.** The request was read as prose: no path was picked by a verb or a keyword in it, and only `save` and
+  `resume` were taken as commands.
+- **C61.** Each controller was called by the name `sdd.controllers` gives, and this skill wrote no statement, verdict
+  record, or mark itself.
+- **C62.** The workflows that ran were the ones `scripts/rules.mjs workflows` listed for the sets the intent touched,
+  each loaded by name, and spec work ran none.
+- **C2.** Every statement in a spec the run wrote has an ID, except the purpose, and exactly one of the five states.
+
+Each kind of intent has its own criteria at the end of its file: [create](references/create.md#done-when),
+[update](references/update.md#done-when), [deprecate](references/deprecate.md#done-when),
+[delete](references/delete.md#done-when), [spec work](references/spec.md#done-when),
+[save](references/save.md#done-when), and [resume](references/resume.md#done-when). The request route's own:
+
+- **C56.** A request that named nothing it needed, or a feature with neither a spec folder nor an implementation,
+  called neither controller, changed no file, and the reply asked or told the Council.

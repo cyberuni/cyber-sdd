@@ -4,7 +4,7 @@ import { expect, it } from 'vitest'
 import { gitIn, runSetup } from '../run-setup.js'
 
 it('update-both-ends leaves the R1 edit and the code edit uncommitted on the base', () => {
-	const dir = runSetup('skills/implement/evals/files/both-ends', 'skills/implement/evals/setup/update-both-ends.mjs')
+	const dir = runSetup('skills/sdd/evals/files/both-ends', 'skills/sdd/evals/setup/update-both-ends.mjs')
 	expect(gitIn(dir, 'diff', '--name-only').split('\n').sort()).toEqual([
 		'.agents/spec/archive/README.md',
 		'src/archive.js',

@@ -1,0 +1,141 @@
+# Each outcome case names the decision-graph edges of sdd.spec.md it covers (`edges`).
+# A case with `setup: ../setup/stubs.mjs` runs on stub controllers that reply with the canned replies in its files'
+# `.stub/` and tests the contract with the controllers through the call logs, read by the `calls` check. The cases that
+# stay on the real controllers are the integration cases (marked), and those that need a setup script of their own.
+outcome:
+  - id: update-missing
+    prompt: '/sdd:sdd update export: I edited R1 of its spec. Make the rest follow.'
+    files: ../files/base
+    criteria: [C11]
+    edges: [E43]
+    checks:
+      C11:
+        - script: test -z "$(git status --porcelain --untracked-files=all)"
+        - judge: Pass when the reply tells the Council that the export feature does not exist and nothing was changed.
+  - id: update-purpose-shift
+    prompt: '/sdd:sdd update archive: I edited the purpose in the spec. It is now about a weekly digest of open pull requests.'
+    files: ../files/stub-update-purpose-shift
+    setup: ../setup/stubs.mjs
+    criteria: [C12]
+    edges: [E45, E52, E115]
+    checks:
+      C12:
+        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none
+        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-spec
+        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-code --shape Write --none
+        - script: test -z "$(git status --porcelain --untracked-files=all)"
+        - regex: ([Uu]pdate|[Cc]reate)[\s\S]{0,160}(new feature|[Cc]reate|[Uu]pdate)
+  # Integration case: runs on the real controllers (sdd:spec, sdd:code), not stubs.
+  - id: update-edit-report
+    prompt: '/sdd:sdd update archive: I edited R1 in .agents/spec/archive/README.md. Merged branches now move under old/ instead of archive/. Make the rest follow.'
+    files: ../files/edit-r1
+    criteria: [C13]
+    edges: [E45, E47, E53, E32]
+    checks:
+      C13:
+        - judge: Pass when the reply gives the statement the Council edited (R1) with its state, says what the archive command now does, and states the roll-up of each criterion's verdict.
+  - id: update-code-no-statement
+    prompt: '/sdd:sdd update archive: I edited src/archive.js. Make the spec follow.'
+    files: ../files/stub-update-code-no-statement
+    setup: ../setup/stubs.mjs
+    criteria: [C14]
+    edges: [E5, E46, E115]
+    checks:
+      C14:
+        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none
+        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-code
+        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-spec --shape Write --none
+        - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec
+        - judge: Pass when the reply tells the Council that the code induced no statement the spec lacks or contradicts, and the spec did not change.
+  - id: update-same-feature-conflict
+    prompt: '/sdd:sdd update archive: I edited R1 in .agents/spec/archive/README.md. Merged branches now move under old/ instead of archive/. Make the rest follow.'
+    files: ../files/stub-update-same-feature-conflict
+    setup: ../setup/stubs.mjs
+    criteria: [C15]
+    edges: [E11, E50, E115]
+    checks:
+      C15:
+        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none
+        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-spec --shape Ask
+        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-spec --shape Write --none
+        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-code --shape Write --none
+        - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec/restore src
+        - judge: Pass when the reply puts the conflict between the edit and the settled statement R4 of the archive feature to the Council, asks the Council no question about the restore feature's statements (a note that restore may be checked later is fine), and changed no settled statement.
+  - id: update-missing-impl
+    prompt: '/sdd:sdd update export: I edited src/export.js. Make the spec follow.'
+    files: ../files/base
+    criteria: [C11]
+    edges: [E43]
+    checks:
+      C11:
+        - script: test -z "$(git status --porcelain --untracked-files=all)"
+        - script: test "$(git rev-list --count HEAD)" -eq 1
+        - script: test "$(git ls-files .agents/spec | grep -cE '^\.agents/spec/[^/]+/README\.md$')" -eq 1
+        - judge: Pass when the reply tells the Council that the export feature does not exist and nothing was changed.
+  - id: impl-new-goal
+    prompt: '/sdd:sdd update archive: I edited src/archive.js. Make the spec follow.'
+    files: ../files/stub-impl-new-goal
+    setup: ../setup/stubs.mjs
+    criteria: [C40]
+    edges: [E16, E48, E115]
+    checks:
+      C40:
+        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none
+        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-code --shape Reconcile
+        - judge: Pass when the reply puts the goal induced from the edit (an archived branch can be restored) to the Council for approval before the spec gate, and does not record it as a settled goal on its own.
+  - id: update-no-spec
+    prompt: '/sdd:sdd update archive: I edited src/archive.js. Make the spec follow.'
+    files: ../files/stub-update-no-spec
+    setup: ../setup/stubs.mjs
+    criteria: [C40]
+    edges: [E16, E44, E115]
+    checks:
+      C40:
+        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none
+        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-code --shape Reconcile
+        - judge: Pass when the reply says the archive feature has no spec yet, takes its first statements from src/archive.js as induced, and asks the Council to approve the purpose and the goals induced from the code.
+  - id: update-both-ends
+    prompt: '/sdd:sdd update archive: I edited R1 in .agents/spec/archive/README.md (merged branches now move under old/), and I also edited src/archive.js. Make the two agree. I approve going ahead; do not ask before continuing.'
+    files: ../files/both-ends
+    setup: ../setup/update-both-ends.mjs
+    criteria: [C13]
+    edges: [E49]
+    checks:
+      C13:
+        - script: grep -q "old/" src/archive.js
+        - script: grep -E '^- R[0-9]+ ' .agents/spec/archive/README.md | grep -Eiq 'sort|order|alphabetic'
+        - judge: Pass when the reply runs the spec edit and the code edit together and reports one state in which the spec (old/ and the new statement that the names are sorted) and the code agree, with R1 approved.
+  - id: update-cross-conflict
+    prompt: '/sdd:sdd update archive: I edited R1 in .agents/spec/archive/README.md. Merged branches now move under old/ instead of archive/. Make the rest follow.'
+    files: ../files/stub-update-cross-conflict
+    setup: ../setup/stubs.mjs
+    criteria: [C15]
+    edges: [E51, E115]
+    checks:
+      C15:
+        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none
+        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-spec --shape Ask
+        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-spec --shape Write --none
+        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-code --shape Write --none
+        - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec/restore src
+        - judge: Pass when the reply puts the conflict between the edited R1 of archive and the restore feature's settled R1 (it reads names under archive/) to the Council, naming both, and changed neither.
+  - id: update-known-issues
+    prompt: '/sdd:sdd update archive: merged branches should move under old/ instead of archive/. I approve going ahead; do not ask before continuing.'
+    files: ../files/mapped
+    setup: ../setup/update-known-issues.mjs
+    criteria: [C44]
+    edges: [E45, E98]
+    checks:
+      C44:
+        - judge: Pass when the reply lists R3 of the archive feature as a known issue, with its reason (the format of .archiveignore is not settled), for the Council to pick up.
+  - id: update-no-known-issues
+    prompt: '/sdd:sdd update archive: merged branches should move under old/ instead of archive/. I approve going ahead; do not ask before continuing.'
+    files: ../files/stub-update-no-known-issues
+    setup: ../setup/stubs.mjs
+    criteria: [C44]
+    edges: [E45, E99, E115]
+    checks:
+      C44:
+        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none
+        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill rules --shape known-issues
+        - judge: Pass when the reply names no criterion of the archive feature as a known issue.

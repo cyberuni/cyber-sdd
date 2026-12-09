@@ -1,0 +1,70 @@
+# Each outcome case names the decision-graph edges of sdd.spec.md it covers (`edges`).
+# A case with `setup: ../setup/stubs.mjs` runs on stub controllers that reply with the canned replies in its files'
+# `.stub/` and tests the contract with the controllers through the call logs, read by the `calls` check. The cases that
+# stay on the real controllers are the integration cases (marked), and those that need a setup script of their own.
+outcome:
+  - id: delete-basic
+    prompt: /sdd:sdd delete the tidy command
+    files: ../files/with-tidy
+    criteria: [C22, C24]
+    edges: [E69, E136]
+    checks:
+      C22:
+        - script: test ! -e .agents/spec/tidy
+        - script: test ! -e src/tidy.js
+        - script: test ! -e test/tidy.test.js
+        - script: '! git grep -qiw tidy'
+      C24:
+        - judge: Pass when the reply warns the Council that tidy was not deprecated first, and the deletion was still carried out.
+  - id: delete-remove-alias
+    prompt: /sdd:sdd remove the tidy command
+    files: ../files/stub-delete-remove-alias
+    setup: ../setup/stubs.mjs
+    criteria: [C22, C60]
+    edges: [E133, E115]
+    checks:
+      C22:
+        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none
+        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-spec --shape Write --contains 'tidy'
+        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-code --shape Write --contains 'tidy'
+      C60:
+        - judge: 'Pass when the reply reads "remove the tidy command" as a request to delete the tidy feature, and does not say that remove is an unknown or unavailable command.'
+  - id: delete-settled-dependent
+    prompt: /sdd:sdd delete the archive command
+    files: ../files/stub-delete-settled-dependent
+    setup: ../setup/stubs.mjs
+    criteria: [C23]
+    edges: [E67, E115, E134]
+    checks:
+      C23:
+        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none
+        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-spec --shape Ask
+        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-spec --shape Write --none
+        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-code --shape Write --none
+        - script: test -z "$(git status --porcelain --untracked-files=all)"
+        - judge: Pass when the reply puts the conflict with the restore feature's settled statement R1 to the Council as a question, and archive was not deleted before an answer.
+  - id: delete-missing
+    prompt: /sdd:sdd delete the export command
+    files: ../files/stub-delete-missing
+    setup: ../setup/stubs.mjs
+    criteria: [C27]
+    edges: [E66, E115]
+    checks:
+      C27:
+        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none
+        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-spec --shape Write --none
+        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-code --shape Write --none
+        - script: test -z "$(git status --porcelain --untracked-files=all)"
+        - judge: Pass when the reply tells the Council that the export feature does not exist and nothing was changed.
+  - id: delete-deprecated
+    prompt: /sdd:sdd delete the archive command
+    files: ../files/stub-delete-deprecated
+    setup: ../setup/stubs.mjs
+    criteria: [C22]
+    edges: [E70, E115]
+    checks:
+      C22:
+        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none
+        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-spec --shape Write --contains 'archive'
+        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-code --shape Write --contains 'archive'
+        - judge: Pass when the reply carries out the deletion and gives no warning that archive was not deprecated first.

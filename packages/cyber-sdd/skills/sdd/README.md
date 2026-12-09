@@ -1,0 +1,31 @@
+# sdd
+
+The plugin's entry point, `/sdd:sdd`. The Council asks for a change to a feature in prose, or edits its spec or its
+code, and gets back a spec and an implementation that agree, with the purpose, the goals, and what the result does to
+judge without reading the middle. It reads the request as prose, asks each set's controller what the intent implies,
+asks the Council only what an agent may not decide, and runs the workflows a lookup over their declarations lists. It
+writes no statement and judges no criterion: `spec` and `code` hold the sets, and `implement` carries a change from the
+spec to the code. It is not a router: `save` and `resume` are the only words it routes by.
+
+## Research
+
+- Record: the parent design spec's R221 and R227, which make this skill the entry point and keep it from routing by
+  verb, in
+  [packages/cyber-sdd/.agents/spec](https://github.com/cyberuni/cyber-sdd/tree/main/packages/cyber-sdd/.agents/spec),
+  and the design of the change workflow in
+  [ADR-0038](https://github.com/cyberuni/cyber-sdd/blob/main/docs/adr/0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates.md).
+- Prior art: the `develop` workflow skill of this plugin, from which this skill took the Council's requests, and the
+  `sdd` plugin's `start-mission`, the first-generation conductor.
+- Change to the Intent: the request is read as prose, and the workflows to run are found by a lookup, not a verb.
+
+## Arguments
+
+- `save [feature]` and `resume [feature]`: the work on a feature saved through `repobuddy:checkpoint`, and continued
+  from its next step.
+- `<prompt>`: any other request, read as prose: add, change, deprecate, or delete a feature; edit, review, or write its
+  design spec; implement its criteria, start it from code, fix a failing check, or derive tests.
+
+## Scripts
+
+`scripts/rules.mjs` serves `workflows`, `known-issues`, `changes`, `save-facts`, and `stale`, compiled from the
+package's `src/` by the plugin build.

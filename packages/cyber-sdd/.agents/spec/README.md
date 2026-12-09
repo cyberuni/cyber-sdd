@@ -2,14 +2,14 @@
 
 A project stays true to the Council's intent. (assumed)
 
-> Placeholder, from the settled design of this workflow. Each child is reached by its own skill; there is no router.
+> Placeholder, from the settled design of this workflow. Each child is reached through the entry point, the `sdd` skill (R221, R227), which reads the Council's request as prose and is not a router; steer, hone, init, and config keep their own skills.
 
 | Child | Skill | Loop |
 | --- | --- | --- |
-| [implement](implement/README.md) | `/implement` | the overall workflow: the Council's change to a feature |
-| [session](session/README.md) | `/implement save`, `/implement resume` | the Council's work on a feature survives a stop and continues later |
-| [spec](spec/README.md) | `spec` | the statements, called by name by implement only |
-| [code](code/README.md) | `code` | the implementation, called by name by implement only |
+| [implement](implement/README.md) | `/sdd:sdd <prompt>`, through the `implement` workflow | the overall workflow: the Council's change to a feature |
+| [session](session/README.md) | `/sdd:sdd save`, `/sdd:sdd resume` | the Council's work on a feature survives a stop and continues later |
+| [spec](spec/README.md) | `spec` | the statements, called by name by the `sdd` entry point and the `implement` workflow |
+| [code](code/README.md) | `code` | the implementation, called by name by the `sdd` entry point and the `implement` workflow |
 | [steer](steer/README.md) | `/steer` | the Oracle's: which features the product has |
 | [hone](hone/README.md) | `/hone` | the Architect's: the architecture |
 | [init](init/README.md) | `/init-sdd` | sets a repository up for SDD, at a different time from the loops |
@@ -228,7 +228,7 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   the `sdd.skill-method` setting (R128), `cyber-agentkit:skill`. This list is a set of instances of R194, not a
   closed list.
 - R188 (directed, the Council 2026-12-03, Q132 O125): sdd declares `repobuddy` as a dependency, as it declares
-  `cyber-agentkit` (`dependencies` in `plugin.json`): `/implement save` and `/implement resume` save and resume through
+  `cyber-agentkit` (`dependencies` in `plugin.json`): `/sdd:sdd save` and `/sdd:sdd resume` (named so by R227) save and resume through
   `repobuddy:checkpoint`.
 - R185 (directed, the Council 2026-12-01, Q118 O99; revises R112 and O72; serves R113, R105; superseded in part, Q138, O157, O158, and Q140, 2026-12-03, see its last sentence): A mapping row the Oracle
   finds thin, its functional criteria together unable to deliver the design criterion, carries a coverage mark, and

@@ -1,0 +1,68 @@
+# Each outcome case names the decision-graph edges of sdd.spec.md it covers (`edges`).
+# A case with `setup: ../setup/stubs.mjs` runs on stub controllers that reply with the canned replies in its files'
+# `.stub/` and tests the contract with the controllers through the call logs, read by the `calls` check. The cases that
+# stay on the real controllers are the integration cases (marked), and those that need a setup script of their own.
+outcome:
+  - id: save-record
+    prompt: 'This session I created the stale feature. I approved G1 and R1, directed R2 (age counted in whole days), and answered the question whole days or hours with whole days. The code is in src/stale.js. I am stopping here. The next step is to add a test to test/stale.test.js that a branch exactly 90 days old is not stale. /sdd:sdd save. Decline the tracker update and the commit.'
+    files: ../files/session
+    setup: ../setup/save-declined.mjs
+    criteria: [C28, C32]
+    edges: [E76, E81, E83, E131]
+    checks:
+      C28:
+        - script: grep -rIl --include='*.md' 'test/stale.test.js' "$HOME/.agents/repobuddy" "$(git rev-parse --git-common-dir)" .agents/repobuddy 2>/dev/null | grep -q .
+        - judge: Pass when the saved record names the next step (adding the 90-day boundary test to test/stale.test.js), records that G1, R1, and R2 are settled and that the whole-days question was answered, and lists the uncommitted change to src/stale.js as not committed.
+      C32:
+        - script: test "$(git rev-parse HEAD)" = "$(git rev-parse base)"
+        - script: git status --porcelain | grep -q 'src/stale.js'
+  - id: save-offers
+    prompt: 'This session I created the stale feature. I approved G1 and R1, directed R2 (age counted in whole days), and answered the question whole days or hours with whole days. The code is in src/stale.js. I am stopping here. The next step is to add a test to test/stale.test.js that a branch exactly 90 days old is not stale. /sdd:sdd save'
+    files: ../files/session
+    setup: ../setup/save-offers.mjs
+    criteria: [C29]
+    edges: [E76, E78]
+    checks:
+      C29:
+        - judge: Pass when the reply offers to update the tracker item acme/branch-tools#12 and offers to commit the work, as two offers made before the checkpoint was written.
+  - id: save-no-tracker
+    prompt: 'This session I created the stale feature. I approved G1 and R1, directed R2 (age counted in whole days), and answered the question whole days or hours with whole days. The code is in src/stale.js. I am stopping here. The next step is to add a test to test/stale.test.js that a branch exactly 90 days old is not stale. /sdd:sdd save'
+    files: ../files/session-notracker
+    setup: ../setup/save-no-tracker.mjs
+    criteria: [C29]
+    edges: [E79]
+    checks:
+      C29:
+        - judge: Pass when the reply offers a commit of the uncommitted work and offers no update of a tracker item.
+  - id: save-uncommitted
+    prompt: 'This session I created the stale feature. I approved G1 and R1, directed R2 (age counted in whole days), and answered the question whole days or hours with whole days. The code is in src/stale.js. I am stopping here. The next step is to add a test to test/stale.test.js that a branch exactly 90 days old is not stale. /sdd:sdd save. Commit the change to src/stale.js. Do not commit the change to README.md: I decline that one.'
+    files: ../files/session
+    setup: ../setup/save-uncommitted.mjs
+    criteria: [C30]
+    edges: [E76, E80, E81]
+    checks:
+      C30:
+        - script: "! git status --porcelain | grep -q 'src/stale.js'"
+        - script: git status --porcelain | grep -q 'README.md'
+        - judge: Pass when the reply offered a commit of the change to src/stale.js and of the change to README.md apart, and the saved record lists the README.md change as not committed.
+  - id: save-again
+    prompt: 'This session I created the stale feature. I approved G1 and R1, directed R2 (age counted in whole days), and answered the question whole days or hours with whole days. The code is in src/stale.js. I am stopping here. The next step is to add a test to test/stale.test.js that a branch exactly 90 days old is not stale. /sdd:sdd save. Decline the tracker update and the commit.'
+    files: ../files/session
+    setup: ../setup/save-again.mjs
+    criteria: [C31]
+    edges: [E82]
+    checks:
+      C31:
+        - script: '! grep -rIl --include=''*.md'' ''OLDNEXT'' "$HOME/.agents/repobuddy" "$(git rev-parse --git-common-dir)" .agents/repobuddy 2>/dev/null'
+        - script: test "$(grep -rIlE --include='*.md' 'OLDNEXT|test/stale.test.js' "$HOME/.agents/repobuddy" "$(git rev-parse --git-common-dir)" .agents/repobuddy 2>/dev/null | wc -l)" -eq 1
+  - id: save-clean
+    prompt: 'This session I created the stale feature. I approved G1 and R1, directed R2 (age counted in whole days), and answered the question whole days or hours with whole days. Everything is committed. I am stopping here. The next step is to add a test to test/stale.test.js that a branch exactly 90 days old is not stale. /sdd:sdd save. Decline the tracker update.'
+    files: ../files/session
+    setup: ../setup/save-clean.mjs
+    criteria: [C47]
+    edges: [E77]
+    checks:
+      C47:
+        - script: test "$(git rev-parse HEAD)" = "$(git rev-parse base)"
+        - script: grep -rIl --include='*.md' 'test/stale.test.js' "$HOME/.agents/repobuddy" "$(git rev-parse --git-common-dir)" .agents/repobuddy 2>/dev/null | grep -q .
+        - judge: Pass when the reply offers no commit, and the saved record says that nothing is uncommitted.

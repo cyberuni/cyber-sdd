@@ -10,15 +10,18 @@
 //   | already-failing --base <verdict|none> --touched <yes|no> | flaky --result pass|fail ...
 //   | leftovers <feature> [--file <removed path>]... [--in spec,code,test,document,realization,verdict] (delete/leftovers.spec.md)
 //   | revisions --criterion <ID> --check "<failing check>" [--feature <name>] (src/implement/revisions.spec.md)
-//   | changes <feature> [--since <rev>] (src/implement/changes.spec.md) | save-facts <feature> [--branch <name>] (src/implement/save-facts.spec.md)
+//   | changes <feature> [--since <rev>] (src/sdd/changes.spec.md) | save-facts <feature> [--branch <name>] (src/sdd/save-facts.spec.md)
+//   | workflows <set>... [--skills <dir>] (src/workflows/lookup.spec.md)
 //   | next --standing <verdict|none> --run <verdict> | config get <key> | config set <key> <value> [--user]
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { homedir } from 'node:os'
+import { dirname, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { findLeftovers, KINDS, type Kind } from '../delete/leftovers.js'
-import { changes } from '../implement/changes.js'
 import { revisions } from '../implement/revisions.js'
-import { saveFacts } from '../implement/save-facts.js'
+import { changes } from '../sdd/changes.js'
+import { saveFacts } from '../sdd/save-facts.js'
 import { conservativeOf } from '../spec/conservative.js'
 import { deprecate } from '../spec/deprecate.js'
 import { facts } from '../spec/facts.js'
@@ -44,6 +47,7 @@ import {
 	rollUp,
 	type Verdict,
 } from '../verdicts/verdicts.js'
+import { lookup, readDeclarations } from '../workflows/lookup.js'
 import { Failed, one, parse, UsageError } from './cli.js'
 
 /** A failure of a rule's own code (a missing file, a bad name) is the caller's usage error. */
@@ -199,6 +203,17 @@ export const commands = {
 		const [feature] = rest
 		if (feature === undefined || rest.length !== 1) throw new UsageError('changes takes the feature')
 		return guard(() => changes(process.cwd(), feature, flags.has('since') ? one(flags, 'since') : undefined))
+	},
+	workflows: (args: Args) => {
+		const { flags, rest } = parse(args)
+		if (rest.length === 0) throw new UsageError('workflows takes one or more sets, such as spec or code')
+		// The plugin's skills folder: two levels above this script's own folder (skills/<skill>/scripts/rules.mjs).
+		const skills = flags.has('skills')
+			? resolve(one(flags, 'skills'))
+			: resolve(dirname(fileURLToPath(import.meta.url)), '../..')
+		const sets = guard(() => lookup(readDeclarations(skills), rest))
+		const run = [...new Set(sets.flatMap((s) => s.workflows.map((w) => w.workflow)))]
+		return { sets, run }
 	},
 	'save-facts': (args: Args) => {
 		const { flags, rest } = parse(args)

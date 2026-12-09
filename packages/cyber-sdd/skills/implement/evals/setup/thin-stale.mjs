@@ -451,7 +451,7 @@ function git(...args) {
 		...args
 	], { encoding: "utf8" }).trim();
 }
-/** The stub controllers a implement eval case can point `sdd.controllers` at: name, and the controller it stands for. */
+/** The stub controllers an eval case can point `sdd.controllers` at: name, and the controller it stands for. */
 const stubs = [{
 	name: "stub-spec",
 	controller: "spec",
@@ -498,7 +498,7 @@ function installStubs() {
 	}
 	mkdirSync(join(".agents", "references"), { recursive: true });
 	writeFileSync(join(".agents", "references", "sdd.controllers.md"), `---
-description: The controllers of the SDD workflow, for a implement eval run, stubs that reply with the case's canned replies.
+description: The controllers of the SDD workflow, for an eval run, stubs that reply with the case's canned replies.
 tags: [sdd, implement, controllers]
 ---
 

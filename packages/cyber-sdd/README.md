@@ -13,8 +13,8 @@ It has two sides, following the `cyber-asana` shape:
 ## Status
 
 Scaffold. The CLI exposes `--version` and `--help`. The plugin's entry point is the
-`implement` skill, the workflow the Council runs (`/implement create`, `/implement spec`,
-`/implement code`, and the other verbs). Its controllers, `spec` for the spec set and
+`sdd` skill, `/sdd:sdd`: the Council asks for a change in prose, and it runs the workflows that
+change needs, such as `implement`, from the spec to the code. `save` and `resume` are its only routed words. Its controllers, `spec` for the spec set and
 `code` for the implementation set, are called by name and are not user-invocable.
 Everything else is still to be built.
 

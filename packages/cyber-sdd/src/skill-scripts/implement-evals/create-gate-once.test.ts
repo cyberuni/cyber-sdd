@@ -6,7 +6,7 @@ import { gitIn, runSetup } from '../run-setup.js'
 
 it('create-gate-once leaves R1 failing after one committed revision of it, with the call logs installed', () => {
 	const dir = runSetup(
-		'skills/implement/evals/create/files/create-gate-stuck',
+		'skills/implement/evals/gate/files/create-gate-stuck',
 		'skills/implement/evals/setup/create-gate-once.mjs',
 	)
 	const log = gitIn(dir, 'log', '--format=%s')

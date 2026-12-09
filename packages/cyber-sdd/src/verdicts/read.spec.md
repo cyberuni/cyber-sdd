@@ -39,7 +39,7 @@ criteria in its vitest tests (parent R194). A row the Council gave, `declined` o
 
 ### UC2 — List a feature's known issues (A1)
 
-- **Trigger:** work on a feature resumes, by `/implement resume` or `/implement update`.
+- **Trigger:** work on a feature resumes, by `/sdd:sdd resume`, or a request to `/sdd:sdd` that changes the feature.
 - **Entry node:** `K` in the read flowchart.
 - **Entry points:** `rules.mjs known-issues <record or folder>...` (primary).
 - **Inputs:** the paths of the feature's verdict records: files, or folders searched for `verdicts.md` and

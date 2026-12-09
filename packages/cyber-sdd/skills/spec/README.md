@@ -3,7 +3,7 @@
 Writes, revises, and reviews a **design spec**: the document that states what a capability must do, in terms an
 outsider can check without reading the code. A design spec pairs **intent** (the problem, who has it, and what the
 capability does about it) with **criteria** (boolean statements about the outcome, each bound to a use case).
-Called by name by the workflow (`implement`); not user-invocable (the Council 2026-12-08, R216).
+Called by name by the entry point (`sdd`) and the workflow (`implement`); not user-invocable (the Council 2026-12-08, R216).
 
 ## Research
 

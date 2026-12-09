@@ -24,7 +24,7 @@ This capability saves the work so a later session continues from its next step w
 
 - Trigger (directed): the Council stops work on a feature before the change is complete, to continue it later in
   another session, harness, or machine.
-- Entry points (approved): skill: `/implement save` (primary).
+- Entry points (approved; revised by R227): skill: `/sdd:sdd save` (primary).
 - Inputs (assumed): the session's work on the feature; its statements and their states; its open questions; the
   feature's item in the project tracker, if any.
 - Success (directed): a later session can continue the work from its next step without asking the Council again what
@@ -39,7 +39,7 @@ This capability saves the work so a later session continues from its next step w
 ### UC7 — Resume the work on a feature (A1)
 
 - Trigger (directed): the Council picks up work on a feature that was saved.
-- Entry points (directed): skill: `/implement resume` (primary).
+- Entry points (directed; revised by R227): skill: `/sdd:sdd resume` (primary).
 - Inputs (assumed): the saved work; the repository as it now stands.
 - Success (induced from UC6): the work continues from its next step, every settled statement stays settled, and the
   Council is not asked again what it answered.
@@ -89,12 +89,12 @@ IDs are shared with the parent, [SDD](../README.md), whose criteria every use ca
 
 - Q68: Is "next step" (K12) the right name and meaning for where saved work resumes? It is assumed.
 - The assumed statements of this spec (K12, UC6 and UC7's inputs and extensions, and the criteria induced only from them) are kept unconfirmed by the Council's choice, as [implement](../implement/README.md) Q65 says.
-- Save and resume are built as `/implement save` and `/implement resume`; UC6, UC7, and R41 to R52 are realized in
+- Save and resume are built as `/sdd:sdd save` and `/sdd:sdd resume`, in the `sdd` entry point (R227); UC6, UC7, and R41 to R52 are realized in
   [realization.md](realization.md). Their eval cases have not been run yet.
 
 ## References
 
-- [implement](../implement/README.md): the workflow whose entry points `/implement save` and `/implement resume` these use cases are.
+- [implement](../implement/README.md): the workflow whose work these use cases save and resume; `/sdd:sdd save` and `/sdd:sdd resume`, the entry point's two routed words (R227), are their entry points.
 - `repobuddy:checkpoint`: what UC6 and UC7 save and resume the work through (directed); they add the tracker
   update and the commit on top.
 - Evidence for the `repobuddy:checkpoint` dependency: it saves and resumes per branch across checkouts, records a

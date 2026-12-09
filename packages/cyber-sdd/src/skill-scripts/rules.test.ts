@@ -73,7 +73,7 @@ describe('each skill script serves only the subcommands its skill calls (R202)',
 		expect(r.code).toBe(2)
 		expect(r.err).toContain('unknown subcommand: roll-up')
 	})
-	it('implement serves gate and stale only', () => {
+	it('implement serves gate and stale, and none of the code rules', () => {
 		const cwd = project({})
 		expect(JSON.parse(runIn('implement', cwd, 'gate', 'holds', 'flaky').out)).toEqual({
 			passes: false,
@@ -83,16 +83,25 @@ describe('each skill script serves only the subcommands its skill calls (R202)',
 		for (const sub of ['hash', 'already-failing', 'flaky', 'next', 'check', 'config'])
 			expect(runIn('implement', cwd, sub).code).toBe(2)
 	})
-	it('code serves check, and implement serves known-issues and compare', () => {
+	it('code serves check; implement serves compare, leftovers, and revisions; sdd serves known-issues, changes, save-facts, and workflows', () => {
 		const cwd = project({})
 		expect(JSON.parse(runIn('code', cwd, 'check', '--kind', 'test', '--run', 'pass').out)).toEqual({
 			verdict: 'holds',
 		})
-		for (const sub of ['known-issues', 'compare', 'revisions', 'changes', 'save-facts']) {
+		for (const sub of ['known-issues', 'compare', 'revisions', 'changes', 'save-facts', 'workflows']) {
 			expect(runIn('code', cwd, sub).err).toContain(`unknown subcommand: ${sub}`)
 			expect(runIn('spec', cwd, sub).code).toBe(2)
-			expect(runIn('implement', cwd, sub).err).not.toContain('unknown subcommand')
 		}
+		for (const sub of ['compare', 'leftovers', 'revisions']) {
+			expect(runIn('implement', cwd, sub).err).not.toContain('unknown subcommand')
+			expect(runIn('sdd', cwd, sub).err).toContain(`unknown subcommand: ${sub}`)
+		}
+		for (const sub of ['known-issues', 'changes', 'save-facts', 'workflows']) {
+			expect(runIn('sdd', cwd, sub).err).not.toContain('unknown subcommand')
+			expect(runIn('implement', cwd, sub).err).toContain(`unknown subcommand: ${sub}`)
+		}
+		expect(runIn('sdd', cwd, 'stale', '--recorded', '-').code).toBe(0)
+		expect(runIn('sdd', cwd, 'gate', 'holds').code).toBe(2)
 	})
 	it('spec serves the verdict record and the spec rules; config-sdd serves config only', () => {
 		const cwd = project({ 'a.md': 'x' })
@@ -276,11 +285,11 @@ describe('rules.mjs check, gate, stale --file, known-issues, and compare', () =>
 	})
 	it('known-issues lists them, and compare reports changed verdicts', () => {
 		const cwd = project({ 's/verdicts.md': rec('known-issue'), 'b.md': rec('holds'), 'c.md': rec('strained') })
-		expect(JSON.parse(runIn('implement', cwd, 'known-issues', 's').out)).toEqual({
+		expect(JSON.parse(runIn('sdd', cwd, 'known-issues', 's').out)).toEqual({
 			count: 1,
 			knownIssues: [{ file: 's/verdicts.md', criterion: 'R1', reason: 'why', commit: 'abc', date: '2026-12-01' }],
 		})
-		expect(runIn('implement', cwd, 'known-issues').code).toBe(2)
+		expect(runIn('sdd', cwd, 'known-issues').code).toBe(2)
 		const c = JSON.parse(runIn('implement', cwd, 'compare', 'b.md', 'c.md').out)
 		expect(c.changed).toEqual([{ criterion: 'R1', before: 'holds', after: 'strained', direction: 'newly-failing' }])
 		expect(runIn('implement', cwd, 'compare', 'b.md').code).toBe(2)

@@ -2,7 +2,7 @@
 
 A feature's implementation does what its spec states. (assumed)
 
-> Placeholder. Its own skill, `code`, called by name by [implement](../implement/README.md) for the implementation (not user-invocable, R216). Owns the
+> Placeholder. Its own skill, `code`, called by name by the `sdd` entry point and the [implement](../implement/README.md) workflow for the implementation (not user-invocable, R216). Owns the
 > implementation gate. Absorbs the earlier `induce` placeholder (alias: backfill). Hands behavior changes to
 > [spec](../spec/README.md).
 

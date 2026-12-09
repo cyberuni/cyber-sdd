@@ -209,6 +209,21 @@ flowchart TD
   reference `sdd.builder.agent.test` names, whose default follows `sdd.builder.agent.skill`: the `skill` skill of
   `cyber-agentkit` writes the evals along with the skill.
 
+### Runner adapters
+
+The parts no reference can change, how checks run and which tests a criterion selects, are runner adapters in code
+(directed, the Council 2026-12-09, parent R224, R239). A reference says how the Builder builds; an adapter decides how a
+test is found and run, and no repository override changes it. Two adapters exist, each named by the form an edge of the
+realization ends in (`src/realization/select.spec.md` E3, E12):
+
+| Adapter | An edge ends in | How a test is selected and run |
+| --- | --- | --- |
+| Vitest test titles | `Tests: <owner> tests `<id>`, ...` | a vitest test is selected by its title, which opens with the spec's name and the edge, `<spec> E<n>: ...`, found in the files the edge's owner lists; `select.mjs` lists it as `<file>#<edge ID of its spec>` and `code` runs the filtered list |
+| Skill eval cases | `Tests: <owner> cases `<id>`, ...` | an eval case of a skill is selected by its `id`, listed as `<skill> cases`, and run by the skill's own eval run |
+
+No adapter is written or changed by this section: it records the two that exist. A third kind of test needs a new
+adapter in code, not a reference.
+
 ### Black-box outcome
 
 ```mermaid

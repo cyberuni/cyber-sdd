@@ -13,8 +13,7 @@ Object.fromEntries([
 	"known-failing",
 	"holds"
 ].map((v, i) => [v, i]));
-//#endregion
-//#region src/skill-scripts/develop-evals/setup.ts
+// src/skill-scripts/implement-evals/setup.ts
 /** Runs git in the run folder as the setup's own committer, and returns its trimmed output. */
 function git(...args) {
 	return execFileSync("git", [
@@ -25,8 +24,7 @@ function git(...args) {
 		...args
 	], { encoding: "utf8" }).trim();
 }
-//#endregion
-//#region src/skill-scripts/code-evals/record.ts
+// src/skill-scripts/code-evals/record.ts
 /** Stages everything and commits it. */
 function commitAll(message) {
 	git("add", "-A");
@@ -47,11 +45,9 @@ function replaceIn(path, from, to) {
 function breakArchive() {
 	replaceIn("src/archive.js", "`archive/${b.name}`", "b.name");
 }
-//#endregion
-//#region src/skill-scripts/code-evals/gate-known-failing.ts
+// src/skill-scripts/code-evals/gate-known-failing.ts
 breakArchive();
 commitAll("archive: return the plain branch names");
 write("docs/archive.md", "# Archive\n\nThe archive command moves merged branches out of the way.\n");
 commitAll("docs: describe the archive command");
-//#endregion
 export {};

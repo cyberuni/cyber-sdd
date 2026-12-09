@@ -2,7 +2,7 @@
 implements:
   - ../../.agents/spec/README.md
   - ../../skills/code/code.spec.md
-  - ../../skills/develop/develop.spec.md
+  - ../../skills/implement/implement.spec.md
 tests:
   - read.test.ts
 ---
@@ -16,7 +16,7 @@ answer. They need no judgment, so they are their own piece, with their code in `
 criteria in its vitest tests (parent R194). A row the Council gave, `declined` or `known-issue`, is read differently
 (parent R215): it stands until its criterion's own statement changes, so the rule reads that one input and no other.
 
-- A1 (induced, from `read.ts`) `develop`, which sends the Oracle's thin marks that still stand with the Ask for verdicts, and lists a feature's
+- A1 (induced, from `read.ts`) `implement`, which sends the Oracle's thin marks that still stand with the Ask for verdicts, and lists a feature's
   known issues when work on it resumes.
 - A2 (induced, from `read.ts`) `code`, which checks a standing row before trusting it.
 
@@ -33,13 +33,13 @@ criteria in its vitest tests (parent R194). A row the Council gave, `declined` o
 - **Success:** for the marks, each mark row's staleness and the criteria whose mark stands, with the words
   `thin: R1, R2` for the Ask; for a verdict row, its staleness; for a `declined` or `known-issue` row, whether it
   stands, or that its statement changed so the caller asks the Council again.
-- **serves:** develop#R102
+- **serves:** implement#R102
 - **Extensions:**
   - UC1.1 (induced, from `read.ts`) The record has no row for the criterion, or no such file: nothing is decided, and the error names it (E4).
 
 ### UC2 — List a feature's known issues (A1)
 
-- **Trigger:** work on a feature resumes, by `/develop resume` or `/develop update`.
+- **Trigger:** work on a feature resumes, by `/implement resume` or `/implement update`.
 - **Entry node:** `K` in the read flowchart.
 - **Entry points:** `rules.mjs known-issues <record or folder>...` (primary).
 - **Inputs:** the paths of the feature's verdict records: files, or folders searched for `verdicts.md` and
@@ -72,18 +72,18 @@ flowchart TD
 - E1 (induced, from code.spec.md record paragraph, parent R82, R196) a verdict row, except E9's, stands only while every input it
   records still hashes as recorded; the rule reads the row's `Inputs` cell from the record and decides as `stale
   --recorded` does, so no agent copies the cell.
-- E2 (induced, from develop.spec.md E114, parent R212) a coverage mark row is decided the same way, since it records the
+- E2 (induced, from implement.spec.md E114, parent R212) a coverage mark row is decided the same way, since it records the
   hashes of the design spec and the realization it rests on.
-- E3 (induced, from develop.spec.md E114) the marks that are not stale are the ones the workflow sends with the Ask, as
+- E3 (induced, from implement.spec.md E114) the marks that are not stale are the ones the workflow sends with the Ask, as
   `thin: R1`; a stale mark, or one that records no hashes, is left out.
 - E4 (assumed) a criterion with no row in the record, or a record that does not exist, is an error, so a mistyped
   criterion never reads as a standing row.
-- E5 (induced, from develop.spec.md E98, parent R173) each criterion whose row reads `known-issue` is listed, with the
+- E5 (induced, from implement.spec.md E98, parent R173) each criterion whose row reads `known-issue` is listed, with the
   reason the Council gave.
-- E6 (induced, from develop.spec.md E99) a feature with no known issue lists none.
+- E6 (induced, from implement.spec.md E99) a feature with no known issue lists none.
 - E7 (assumed) a folder named is searched, however deep, for `verdicts.md` and `<name>.verdicts.md`, leaving out `.git`
   and `node_modules`, and each file is listed once however many paths reach it.
-- E8 (assumed) a known issue is listed whether or not its row is stale: develop.spec.md E98 lists every known issue, and
+- E8 (assumed) a known issue is listed whether or not its row is stale: implement.spec.md E98 lists every known issue, and
   one whose statement changed is on its way back to the Council (E11), so staleness plays no part in the list.
 - E9 (directed, the Council 2026-12-08, Q168 O190; from parent R215, code.spec.md E57, E58, E115) a row whose verdict
   is `declined` or `known-issue` is decided by its criterion's own statement alone: the `Inputs` entry

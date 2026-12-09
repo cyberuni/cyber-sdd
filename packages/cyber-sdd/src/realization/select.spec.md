@@ -27,13 +27,13 @@ cannot parse is an error, never a silent gap in a selection.
 
 ### UC1 — Select the tests a design criterion involves (A1, A2)
 
-- **Trigger:** references to design criteria such as `develop#R1,R2`.
+- **Trigger:** references to design criteria such as `implement#R1,R2`.
 - **Entry node:** `Q` in the selection flowchart.
 - **Entry points:** `select.mjs [--design] <ref>...` (primary).
 - **Inputs:** the references, and the root holding `.agents/spec/`.
 - **Success:** one entry per referenced criterion, in the order given, holding its edges and the tests they carry, and
   the tests of all criteria without repeats, as JSON on stdout.
-- **serves:** develop#R7, develop#R102
+- **serves:** implement#R7, implement#R102
 - **Extensions:**
   - UC1.1 (induced, from `select.ts`) A criterion has no section, or its feature has no realization: it is listed untraced, with no edges (E5).
   - UC1.2 (induced, from `select.ts`) A reference is malformed: the script stops with a usage error and prints nothing (E2).
@@ -46,7 +46,7 @@ cannot parse is an error, never a silent gap in a selection.
 - **Inputs:** the changed files or pieces, and every realization under the root.
 - **Success:** each design criterion with an edge the change stands on, the edges, and what matched each; the changed
   files no edge stands on are listed apart.
-- **serves:** develop#R102
+- **serves:** implement#R102
 - **Extensions:** none, a change that touches no edge prints an empty list, and its files as unmatched.
 
 ### UC3 — Fail on a realization the grammar does not accept (A1, A2)
@@ -63,7 +63,7 @@ cannot parse is an error, never a silent gap in a selection.
 ```mermaid
 flowchart TD
   Q([References to design criteria])
-  Q -->|E1: each is develop#R1,R2, or a bare R2 after one| refs[The references, in order, without repeats]
+  Q -->|E1: each is implement#R1,R2, or a bare R2 after one| refs[The references, in order, without repeats]
   Q -->|E2: one is neither| use[A usage error, and nothing is printed]
   refs --> sec{Has the realization a section for the criterion?}
   sec -->|E3: yes| edges[Its edges in the order written, and the tests they carry]
@@ -84,13 +84,13 @@ flowchart TD
   P -->|E16: prose before the first section, or under Untraced| skip[Ignored]
 ```
 
-- E1 (directed, the Council 2026-12-03, Q135 D10, from parent R195): a reference is `develop#R1,R2`, as the Ask writes it
-  (`develop#R1, R2?` reaches the script as `develop#R1,` and `R2?`), and a bare `R2` belongs to the feature before it.
+- E1 (directed, the Council 2026-12-03, Q135 D10, from parent R195): a reference is `implement#R1,R2`, as the Ask writes it
+  (`implement#R1, R2?` reaches the script as `implement#R1,` and `R2?`), and a bare `R2` belongs to the feature before it.
   The key joining a criterion to its realization is the citation ID, never free text.
 - E2 (induced, from `select.ts`): a token that is not a reference, such as free text or a bare ID with no feature before it, is a usage
   error, and the script prints nothing.
 - E3 (directed, from code.spec.md E66): a criterion with a section lists that section's edges in the order written,
-  and the tests each carries: eval cases of a skill (`develop cases`) or vitest tests (`vitest tests`).
+  and the tests each carries: eval cases of a skill (`implement cases`) or vitest tests (`vitest tests`).
 - E4 (induced, from `select.ts`): a test that several edges carry is listed once, with each edge it comes from.
 - E5 (directed, from code.spec.md E68): a criterion with no section, or whose feature has no `realization.md`, is
   listed as untraced with no edges and no tests; the roll-up reads it `unevaluated`.

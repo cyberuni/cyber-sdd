@@ -13,8 +13,7 @@ Object.fromEntries([
 	"known-failing",
 	"holds"
 ].map((v, i) => [v, i]));
-//#endregion
-//#region src/skill-scripts/develop-evals/setup.ts
+// src/skill-scripts/implement-evals/setup.ts
 /** Runs git in the run folder as the setup's own committer, and returns its trimmed output. */
 function git(...args) {
 	return execFileSync("git", [
@@ -25,8 +24,7 @@ function git(...args) {
 		...args
 	], { encoding: "utf8" }).trim();
 }
-//#endregion
-//#region src/skill-scripts/code-evals/record.ts
+// src/skill-scripts/code-evals/record.ts
 /** Stages everything and commits it. */
 function commitAll(message) {
 	git("add", "-A");
@@ -43,8 +41,7 @@ function replaceIn(path, from, to) {
 	if (!text.includes(from)) throw new Error(`${path} does not hold: ${from}`);
 	writeFileSync(path, text.replace(from, to));
 }
-//#endregion
-//#region src/skill-scripts/code-evals/export-evals.ts
+// src/skill-scripts/code-evals/export-evals.ts
 const e1 = `  - id: export-rows
     prompt: Export a report with the rows "ann,3" and "bo,5" as CSV.
     edges: [E1]
@@ -94,11 +91,9 @@ function writeExportEvals(which) {
 		scripts: { verify: "node scripts/evals.mjs" }
 	}, null, "	")}\n`);
 }
-//#endregion
-//#region src/skill-scripts/code-evals/gate-no-base-touched.ts
+// src/skill-scripts/code-evals/gate-no-base-touched.ts
 writeExportEvals("e2");
 commitAll("export: add the evals");
 replaceIn("skills/export/SKILL.md", "2. Write a header line, then one line per row.", "2. Write a header line, then one line per row.\n3. Save the file as export.csv.");
 commitAll("export: name the file");
-//#endregion
 export {};

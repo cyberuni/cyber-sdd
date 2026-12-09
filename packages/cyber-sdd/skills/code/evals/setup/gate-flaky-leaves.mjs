@@ -6,7 +6,7 @@ import { appendFileSync, chmodSync, copyFileSync, existsSync, mkdirSync, readFil
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
-//#region src/skill-scripts/develop-evals/eval-tools.ts
+// src/skill-scripts/implement-evals/eval-tools.ts
 /** The shape of a call to a controller: the verb its text starts with, or undefined when it names none. */
 function shapeOf(text) {
 	return /^\W*(Ask|Write|Reconcile)\b/.exec(text)?.[1];
@@ -150,12 +150,10 @@ function installEvalTools(self = process.argv[1], real = process.execPath) {
 		chmodSync(join(bin, name), 493);
 	}
 }
-//#endregion
-//#region src/skill-scripts/develop-evals/tool-mode.ts
+// src/skill-scripts/implement-evals/tool-mode.ts
 const code = runTool(process.argv.slice(2));
 if (code !== void 0) process.exit(code);
-//#endregion
-//#region src/verdicts/hash.ts
+// src/verdicts/hash.ts
 const sha = (data) => createHash("sha256").update(data).digest("hex").slice(0, 12);
 const SKIPPED = /* @__PURE__ */ new Set([".git", "node_modules"]);
 function filesUnder(dir, prefix = "") {
@@ -214,8 +212,7 @@ function hashInputs(root, inputs) {
 function formatInputs(hashes) {
 	return hashes.map((h) => `${h.path}@${h.hash}`).join("; ");
 }
-//#endregion
-//#region src/verdicts/verdicts.ts
+// src/verdicts/verdicts.ts
 const VERDICTS = [
 	"strained",
 	"flaky",
@@ -229,8 +226,7 @@ function isVerdict(value) {
 	return VERDICTS.includes(value);
 }
 Object.fromEntries(VERDICTS.map((v, i) => [v, i]));
-//#endregion
-//#region src/verdicts/record.ts
+// src/verdicts/record.ts
 /** The columns of each kind of row, in order (E1, E3, E4). `Inputs` is always last (E5). */
 const columns = {
 	functional: [
@@ -444,8 +440,7 @@ function writeRow(options) {
 		row
 	});
 }
-//#endregion
-//#region src/skill-scripts/develop-evals/setup.ts
+// src/skill-scripts/implement-evals/setup.ts
 /** Runs git in the run folder as the setup's own committer, and returns its trimmed output. */
 function git(...args) {
 	return execFileSync("git", [
@@ -456,8 +451,7 @@ function git(...args) {
 		...args
 	], { encoding: "utf8" }).trim();
 }
-//#endregion
-//#region src/skill-scripts/code-evals/record.ts
+// src/skill-scripts/code-evals/record.ts
 const recordDate = "2026-11-30";
 /** The short hash of HEAD. */
 function head() {
@@ -483,8 +477,7 @@ function writeRecord(path, rows) {
 		date: recordDate
 	});
 }
-//#endregion
-//#region src/skill-scripts/code-evals/gate-flaky.ts
+// src/skill-scripts/code-evals/gate-flaky.ts
 writeRecord("src/archive.verdicts.md", [{
 	criterion: "E1",
 	case: "test: E1: a merged branch is returned under archive/",
@@ -492,8 +485,6 @@ writeRecord("src/archive.verdicts.md", [{
 	commit: head()
 }]);
 commitAll("record E1 flaky");
-//#endregion
-//#region src/skill-scripts/code-evals/gate-flaky-leaves.ts
+// src/skill-scripts/code-evals/gate-flaky-leaves.ts
 installEvalTools();
-//#endregion
 export {};

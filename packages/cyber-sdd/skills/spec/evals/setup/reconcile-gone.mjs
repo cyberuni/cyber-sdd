@@ -12,8 +12,7 @@ Object.fromEntries([
 	"known-failing",
 	"holds"
 ].map((v, i) => [v, i]));
-//#endregion
-//#region src/skill-scripts/develop-evals/setup.ts
+// src/skill-scripts/implement-evals/setup.ts
 /** Runs git in the run folder as the setup's own committer, and returns its trimmed output. */
 function git(...args) {
 	return execFileSync("git", [
@@ -24,8 +23,7 @@ function git(...args) {
 		...args
 	], { encoding: "utf8" }).trim();
 }
-//#endregion
-//#region src/skill-scripts/code-evals/record.ts
+// src/skill-scripts/code-evals/record.ts
 /** Stages everything and commits it. */
 function commitAll(message) {
 	git("add", "-A");
@@ -37,8 +35,7 @@ function replaceIn(path, from, to) {
 	if (!text.includes(from)) throw new Error(`${path} does not hold: ${from}`);
 	writeFileSync(path, text.replace(from, to));
 }
-//#endregion
-//#region src/skill-scripts/spec-evals/reconcile-gone.ts
+// src/skill-scripts/spec-evals/reconcile-gone.ts
 const r1 = "- R1 (approved, G1): when a branch is merged, `archive` returns its name as `archive/<name>`.";
 const r2 = "- R2 (approved, the Council 2026-11-30; G1): `archive` leaves out a merged branch whose pull request is still open.";
 const path = ".agents/spec/archive/README.md";
@@ -46,5 +43,4 @@ replaceIn(path, r1, `${r1}\n${r2}`);
 commitAll("spec: archive R2 as the Council wrote it");
 replaceIn(path, `\n${r2}`, "");
 commitAll("spec: remove archive R2");
-//#endregion
 export {};

@@ -29,7 +29,7 @@ whether the tests carry the criterion, stay with the Architect and the Oracle.
 - **Success:** exit 0 and `ok`, when the file parses and every named criterion is realized by edges whose cited specs
   and tests exist; otherwise exit 1 and every problem, each with its kind, the criterion and edge, and the file and
   line.
-- **serves:** develop#R7
+- **serves:** implement#R7
 - **Extensions:**
   - UC1.1 (induced, from `check.ts`) The file does not exist, or holds a line the grammar does not accept: one problem, naming the file and the
     first malformed line, and nothing else is checked (E2).

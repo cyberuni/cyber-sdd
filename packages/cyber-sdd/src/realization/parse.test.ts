@@ -99,7 +99,7 @@ describe('the realization grammar (R199)', () => {
 		fails(`${head}## demo#R1\n\n## demo#R1\n`, 7, /appears twice/)
 	})
 	it('E12: reads every edge of this repository realizations, so a real file never fails the grammar', () => {
-		for (const feature of ['develop', 'session']) {
+		for (const feature of ['implement', 'session']) {
 			const file = join(import.meta.dirname, '../../.agents/spec', feature, 'realization.md')
 			const sections = parseRealization(readFileSync(file, 'utf8'), feature, file)
 			expect(sections.length).toBeGreaterThan(0)

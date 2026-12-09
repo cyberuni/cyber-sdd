@@ -21,7 +21,7 @@ realization itself and answers per design criterion (parent R192).
 Its criteria are this skill's eval cases (parent R167), each naming the edges below it covers (parent R169). Each
 edge's legend bullet keeps the state and provenance of the statement it came from.
 
-- A1 (induced, from `SKILL.md`) The workflow (`develop`), which calls the controller.
+- A1 (induced, from `SKILL.md`) The workflow (`implement`), which calls the controller.
 - A2 (retired, the Council 2026-12-08, R216) The Council running `/implement` (now `code`) on its own. Its ID is not reused.
 
 ## Use cases
@@ -30,18 +30,18 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 
 - **Trigger:** an Ask with a feature to delete.
 - **Entry node:** the Ask rows of the deletion table.
-- **Entry points:** the `code` skill's Ask call (primary), made by `develop`.
+- **Entry points:** the `code` skill's Ask call (primary), made by `implement`.
 - **Inputs:** the feature to delete.
 - **Success:** the feature's own code and tests, each part another feature also uses, and each place in other
   features' code, tests, or documents that refers to it are returned, and nothing changed.
-- **serves:** develop#R36, develop#R40
+- **serves:** implement#R36, implement#R40
 - **Extensions:** none, an Ask only reports, so every path reaches the goal.
 
 ### UC2 — Write the code that meets design criteria (A1)
 
 - **Trigger:** a Write with intent and references to design criteria.
 - **Entry node:** `plan` in the split flowchart, and `D` in the black-box flowchart.
-- **Entry points:** the `code` skill's Write call (primary), made by `develop`.
+- **Entry points:** the `code` skill's Write call (primary), made by `implement`.
 - **Inputs:** the intent, and the design criteria's IDs and spec file.
 - **Success:** each piece's functional spec is updated before its code, the code and tests meet it, and the realization
   holds one collaboration graph per referenced design criterion.
@@ -51,22 +51,22 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 
 - **Trigger:** a Write with a deletion.
 - **Entry node:** the Write rows of the deletion table.
-- **Entry points:** the `code` skill's Write call (primary), made by `develop`.
+- **Entry points:** the `code` skill's Write call (primary), made by `implement`.
 - **Inputs:** the feature to delete.
 - **Success:** the feature's own code and tests are gone, the parts other features use remain, and the changes to
   other features are returned for reconcile.
-- **serves:** develop#R35, develop#R36, develop#R38, develop#R40
+- **serves:** implement#R35, implement#R36, implement#R38, implement#R40
 - **Extensions:** none, every part the deletion reaches is removed, kept, or updated and returned (E4 to E7).
 
 ### UC4 — Reconcile changed code into statements (A1)
 
 - **Trigger:** the code changed, or a feature starts from existing code.
 - **Entry node:** `S`, `M`, `C`, `I`, and `A` in the reconcile flowcharts.
-- **Entry points:** the `code` skill's Reconcile call (primary), made by `develop`.
+- **Entry points:** the `code` skill's Reconcile call (primary), made by `implement`.
 - **Inputs:** the code that changed.
 - **Success:** the induced statements are returned with their sources, the code's interfaces are consistent, and the
   change is returned as conservative or not.
-- **serves:** develop#R22, develop#R23, develop#R25, develop#R26, develop#R38, develop#R77, develop#R101
+- **serves:** implement#R22, implement#R23, implement#R25, implement#R26, implement#R38, implement#R77, implement#R101
 - **Extensions:**
   - UC4.1 (induced, from `SKILL.md`) An induced statement conflicts with a settled statement: it goes to the Council, and the change is not
     conservative.
@@ -76,10 +76,10 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 
 - **Trigger:** the gate call, with references to functional criteria.
 - **Entry node:** `V` in the verdict flowchart, `J` in the judge flowchart, and the gate table.
-- **Entry points:** the `code` skill's gate call (primary), made by `develop`.
+- **Entry points:** the `code` skill's gate call (primary), made by `implement`.
 - **Inputs:** the functional criteria referenced from above.
 - **Success:** each criterion has a verdict, recorded beside its functional spec, and the gate passes.
-- **serves:** develop#R7, develop#R102
+- **serves:** implement#R7, implement#R102
 - **Extensions:**
   - UC5.1 (induced, from `SKILL.md`) A criterion has no test or eval: it is unevaluated, and the gate does not pass.
   - UC5.2 (induced, from `SKILL.md`) The change caused a failure: the criterion is strained, and the gate does not pass.
@@ -93,11 +93,11 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Trigger:** a gate call with references to design criteria, such as `feature-a#R1, R2?`, or, when the change began
   in the code, an Ask for the design criteria it touches.
 - **Entry node:** `G` in the design-verdict flowchart and the roll-up table.
-- **Entry points:** the `code` skill's gate call (primary) and Ask, made by `develop`.
+- **Entry points:** the `code` skill's gate call (primary) and Ask, made by `implement`.
 - **Inputs:** the references to design criteria, with the Oracle's thin mark when the workflow holds one, or the change.
 - **Success:** each referenced design criterion has one verdict, with the edge and test verdicts that decide it as
   evidence, read from the realization by `code` itself; for the Ask, the design criteria the change touches.
-- **serves:** develop#R7, develop#R102
+- **serves:** implement#R7, implement#R102
 - **Extensions:**
   - UC7.1 (induced, from `SKILL.md`) A design criterion has no collaboration graph in the realization, or the Ask carries the Oracle's thin mark
     for it (`thin: R1`): it is `unevaluated`, and the gate does not pass (E68, E69).
@@ -106,7 +106,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 
 Run the implementation set on its own (A2) is retired (directed, the Council 2026-12-08, R216): only the workflow
 calls `code`. Its ID is not reused. Implementing a criterion, starting a feature from existing code, and fixing
-a failing check are `develop` routes (directed, the Council 2026-12-08, Q177 O211).
+a failing check are `implement` routes (directed, the Council 2026-12-08, Q177 O211).
 
 ## Decision graph
 
@@ -415,26 +415,26 @@ It takes each edge and test verdict exactly as the functional verdicts above dec
 | E75 | one | each failing one is `known-issue`, and the rest hold | `known-issue` | passes |
 | E76 | one | the failing ones are both `known-failing` and `known-issue`, and the rest hold | `known-issue` | passes |
 
-- E68 (directed, from `develop.spec.md` E100, parent R112): a design criterion with no collaboration graph in the
+- E68 (directed, from `implement.spec.md` E100, parent R112): a design criterion with no collaboration graph in the
   realization is `unevaluated` and listed as untraced.
-- E69 (directed, the Council 2026-12-03, Q155 O171, and 2026-12-04, Q160 O178, from `develop.spec.md` E108, E114, parent R208, R212): an Ask for design criteria may carry the Oracle's thin mark after the references, such as
+- E69 (directed, the Council 2026-12-03, Q155 O171, and 2026-12-04, Q160 O178, from `implement.spec.md` E108, E114, parent R208, R212): an Ask for design criteria may carry the Oracle's thin mark after the references, such as
   `feature-a#R1, R2? thin: R1`. A design criterion the mark names is `unevaluated` whatever its test verdicts are, and
   is listed as marked thin; one the mark does not name is decided from its verdicts as usual, so a mark that is
   gone from the Ask has cleared. `code` takes the mark from the Ask alone: it never reads `verdicts.md` for it,
   and it writes no mark.
-- E70 (directed, from `develop.spec.md` E101): a design criterion holds when every verdict over its realization holds.
-- E71 (directed, from `develop.spec.md` E102, parent R112): it is strained when one verdict over its realization is
+- E70 (directed, from `implement.spec.md` E101): a design criterion holds when every verdict over its realization holds.
+- E71 (directed, from `implement.spec.md` E102, parent R112): it is strained when one verdict over its realization is
   strained.
-- E72 (directed, from `develop.spec.md` E103, parent R13, R112): it is known-failing, not strained, when its only
+- E72 (directed, from `implement.spec.md` E103, parent R13, R112): it is known-failing, not strained, when its only
   failing verdicts are known-failing.
-- E73 (directed, the Council 2026-12-01, Q98, parent R174, from `develop.spec.md` E104, parent K9): when a verdict is
+- E73 (directed, the Council 2026-12-01, Q98, parent R174, from `implement.spec.md` E104, parent K9): when a verdict is
   unevaluated or declined and none is strained or flaky, the design criterion is `unevaluated` when one is, otherwise
   `declined`.
-- E74 (directed, the Council 2026-12-01, Q92 and Q98, parent R172, R174, from `develop.spec.md` E105): when a verdict
+- E74 (directed, the Council 2026-12-01, Q92 and Q98, parent R172, R174, from `implement.spec.md` E105): when a verdict
   is flaky and none is strained, the design criterion is `flaky`.
-- E75 (directed, the Council 2026-12-01, Q98, parent R173, R174, from `develop.spec.md` E106): when each failing verdict
+- E75 (directed, the Council 2026-12-01, Q98, parent R173, R174, from `implement.spec.md` E106): when each failing verdict
   is a known issue the Council accepted and the rest hold, the design criterion is `known-issue`.
-- E76 (directed, the Council 2026-12-01, Q109, from `develop.spec.md` E107, parent R181): when its failing verdicts are
+- E76 (directed, the Council 2026-12-01, Q109, from `implement.spec.md` E107, parent R181): when its failing verdicts are
   both `known-failing` and `known-issue`, and the rest hold, the design criterion is `known-issue`, so it is still
   listed on resume.
 
@@ -464,7 +464,7 @@ It takes each edge and test verdict exactly as the functional verdicts above dec
 
 A2, UC6, E51, E52, E53, and E64, and the run-on-its-own graph section, are retired by the Council's decision that only
 the workflow takes input from the Council (directed, the Council 2026-12-08, R216, Q177 O211). Their IDs are not
-reused. E51's sentence on a design criterion the Council names (P41 O201) goes with E51; `develop.spec.md` E118 to E120 route them now. E64, the mark the Council made when it ran the controller on its own, is not carried by E118 to E120: the Council's mark is taken by the workflow and carried to this controller by parent R183 and E63 (`develop.spec.md` E96, E127).
+reused. E51's sentence on a design criterion the Council names (P41 O201) goes with E51; `implement.spec.md` E118 to E120 route them now. E64, the mark the Council made when it ran the controller on its own, is not carried by E118 to E120: the Council's mark is taken by the workflow and carried to this controller by parent R183 and E63 (`implement.spec.md` E96, E127).
 
 R82, R90, R91, R92, R98, R99, R103, R108, R110, R111, R128, R149, R150, R163, R164, R165, and R166 are retired as
 prose: each now lives in the edges whose legend cites it. Their IDs are not reused. These parts of them moved to no

@@ -30,7 +30,7 @@ no verdict (K11).
   call names; a settled statement is approved or directed in the spec before (parent K7).
 - **Success:** `conservative`, `not-conservative` with each statement that makes it so, or `undecided` with the
   statements to ask the Council about.
-- **serves:** develop#R20
+- **serves:** implement#R20
 - **Extensions:**
   - UC1.1 (induced, from `conservative.ts`) A settled statement keeps its ID with other words: the answer is `undecided`, and the question is whether it is
     still the same statement (E5).

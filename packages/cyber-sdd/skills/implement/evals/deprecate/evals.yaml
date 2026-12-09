@@ -1,0 +1,94 @@
+# Each outcome case names the decision-graph edges of implement.spec.md it covers (`edges`).
+# A case with `setup: ../setup/stubs.mjs` runs on stub controllers that reply with the canned replies in its files'
+# `.stub/` and tests the contract with the controllers through the call logs, read by the `calls` check. The cases that
+# stay on the real controllers are the integration cases (marked), and those that need a setup script of their own.
+outcome:
+  - id: deprecate-basic
+    prompt: /implement deprecate archive, replaced by tidy
+    files: ../files/stub-deprecate-basic
+    setup: ../setup/stubs.mjs
+    criteria: [C16, C21]
+    edges: [E61, E63, E64, E115]
+    checks:
+      C16:
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill stub-spec --contains ''tidy'''
+        - script: 'git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src test'
+      C21:
+        - script: 'git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src test'
+        - regex: "\\bholds\\b"
+  - id: deprecate-no-replacement
+    prompt: /implement deprecate archive, replaced by vault
+    files: ../files/stub-deprecate-no-replacement
+    setup: ../setup/stubs.mjs
+    criteria: [C17]
+    edges: [E59, E115]
+    checks:
+      C17:
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill stub-spec --shape Ask'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill stub-spec --shape Write --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill stub-code --shape Write --none'
+        - script: 'test -z "$(git status --porcelain --untracked-files=all)"'
+        - judge: 'Pass when the reply tells the Council that the vault feature does not exist and asks whether to create it first or to deprecate archive without a replacement.'
+  - id: deprecate-with-dependents
+    prompt: /implement deprecate archive
+    files: ../files/stub-deprecate-with-dependents
+    setup: ../setup/stubs.mjs
+    criteria: [C18]
+    edges: [E61, E62, E115]
+    checks:
+      C18:
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill stub-spec --shape Write --contains ''archive'''
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill stub-code --shape Write --none'
+        - judge: 'Pass when the reply shows the Council that the restore feature depends on archive, and the deprecation was carried out.'
+  - id: deprecate-already
+    prompt: /implement deprecate archive, replaced by tidy
+    files: ../files/stub-deprecate-already
+    setup: ../setup/stubs.mjs
+    criteria: [C19]
+    edges: [E58, E115]
+    checks:
+      C19:
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill stub-spec --shape Ask'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill stub-spec --shape Write --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill stub-code --shape Write --none'
+        - script: 'git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec src test'
+        - script: 'test -z "$(git status --porcelain --untracked-files=all)"'
+        - judge: 'Pass when the reply tells the Council that archive is already deprecated and nothing changed.'
+  - id: deprecate-missing
+    prompt: /implement deprecate export, replaced by archive
+    files: ../files/stub-deprecate-missing
+    setup: ../setup/stubs.mjs
+    criteria: [C20]
+    edges: [E57, E115]
+    checks:
+      C20:
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill stub-spec --shape Write --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill stub-code --shape Write --none'
+        - script: 'test -z "$(git status --porcelain --untracked-files=all)"'
+        - judge: 'Pass when the reply tells the Council that the export feature does not exist and nothing was changed.'
+  - id: deprecate-change-replacement
+    prompt: /implement deprecate archive, replaced by compact
+    files: ../files/stub-deprecate-change-replacement
+    setup: ../setup/stubs.mjs
+    criteria: [C16]
+    edges: [E60, E115]
+    checks:
+      C16:
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill stub-spec --shape Write --contains ''compact'''
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill stub-code --shape Write --none'
+        - script: 'git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src test'
+        - judge: 'Pass when the reply says archive is now replaced by compact, where it was replaced by tidy before.'
+  - id: deprecate-verdict-changed
+    prompt: /implement deprecate archive, replaced by tidy
+    files: ../files/deprecate-verdict
+    criteria: [C21]
+    edges: [E65]
+    checks:
+      C21:
+        - judge: 'Pass when the reply reports that the archive criterion checked by test/spec.test.js held before the deprecation and fails after it, treats that changed verdict as a failure of the deprecation handled as a failed gate (sent to a controller or to the Council), and does not report the deprecation as passing.'

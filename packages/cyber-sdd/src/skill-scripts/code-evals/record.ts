@@ -3,7 +3,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { writeRow } from '../../verdicts/record.js'
-import { git } from '../develop-evals/setup.js'
+import { git } from '../implement-evals/setup.js'
 
 export const recordDate = '2026-11-30'
 

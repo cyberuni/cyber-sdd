@@ -1,7 +1,7 @@
 ---
 implements:
   - ../.agents/spec/README.md
-  - ../.agents/spec/develop/README.md
+  - ../.agents/spec/implement/README.md
   - ../.agents/spec/spec/README.md
   - ../.agents/spec/code/README.md
   - ../.agents/spec/steer/README.md
@@ -35,7 +35,7 @@ capability it serves. (directed)
 
 | Design spec folder | Skill | State |
 | --- | --- | --- |
-| `develop/` | `develop` | built: create |
+| `implement/` | `implement` | built: create |
 | `spec/` | `spec` | built |
 | `code/` | `code` | built |
 | `steer/` | `steer` | placeholder |

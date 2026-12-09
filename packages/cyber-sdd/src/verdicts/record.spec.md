@@ -30,7 +30,7 @@ reads the same whichever skill, eval setup, or session wrote it.
 - **Inputs:** the record's path, the criterion, the case, the verdict, the paths the row rests on, and the optional
   words.
 - **Success:** the criterion's row in the record, with the commit, the date, and the hashes filled in.
-- **serves:** develop#R102
+- **serves:** implement#R102
 - **Extensions:**
   - UC1.1 (induced, from `record.ts`) The verdict is `known-issue` or `known-failing` and no reason came: nothing is written (E15).
 
@@ -43,7 +43,7 @@ reads the same whichever skill, eval setup, or session wrote it.
 - **Inputs:** the record's path, the design criterion, the verdict, the edge and test verdicts that are its evidence, and
   the paths the row rests on.
 - **Success:** the criterion's row in the design spec's record, with the commit, the date, and the hashes filled in.
-- **serves:** develop#R102
+- **serves:** implement#R102
 - **Extensions:** none.
 
 ### UC3 — Record or clear the Oracle's thin finding (A2)
@@ -55,7 +55,7 @@ reads the same whichever skill, eval setup, or session wrote it.
 - **Inputs:** the record's path, the criterion, what the Oracle found, and the criterion's statement and realization
   section.
 - **Success:** the criterion's row in the `## Coverage marks` section, or the row gone.
-- **serves:** develop#R102
+- **serves:** implement#R102
 - **Extensions:** none.
 
 ## Decision graph

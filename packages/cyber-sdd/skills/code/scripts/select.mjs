@@ -4,7 +4,7 @@ globalThis.__SKILL_SCRIPT__ = {"package":null,"bin":null,"version":"0.3.0","entr
 import { execFileSync } from "node:child_process";
 import { dirname, join, posix, resolve } from "node:path";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
-//#region src/realization/parse.ts
+// src/realization/parse.ts
 var RealizationError = class extends Error {
 	file;
 	line;
@@ -101,8 +101,7 @@ function parseRealization(text, feature, file = "realization.md") {
 	}
 	return sections;
 }
-//#endregion
-//#region src/realization/check.ts
+// src/realization/check.ts
 const slug = (heading) => heading.toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, "").replace(/\s/g, "-");
 const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 function evalFiles(dir) {
@@ -219,8 +218,7 @@ function checkRealization(root, feature, criteria) {
 	}
 	return done();
 }
-//#endregion
-//#region src/realization/read.ts
+// src/realization/read.ts
 const REALIZATION = "realization.md";
 /** The parsed realization of one feature, or undefined when it has none. Throws a RealizationError on a malformed line. */
 function readRealization(root, feature) {
@@ -238,14 +236,13 @@ function readRealizations(root, features) {
 	}
 	return map;
 }
-//#endregion
-//#region src/realization/select.ts
+// src/realization/select.ts
 var SelectError = class extends Error {};
 const FULL = /^([a-z][a-z0-9-]*)#(R\d+(?:,R\d+)*)$/;
 const BARE = /^R\d+(?:,R\d+)*$/;
 /**
-* Reads design-criterion references: `develop#R1,R2` (R195). A token written as the Ask is, `develop#R1, R2?`, reaches
-* the CLI as `develop#R1,` and `R2?`: a trailing `,` or `?` is dropped, and a bare `R2` belongs to the feature before it.
+* Reads design-criterion references: `implement#R1,R2` (R195). A token written as the Ask is, `implement#R1, R2?`, reaches
+* the CLI as `implement#R1,` and `R2?`: a trailing `,` or `?` is dropped, and a bare `R2` belongs to the feature before it.
 */
 function parseRefs(tokens) {
 	const refs = [];
@@ -258,7 +255,7 @@ function parseRefs(tokens) {
 			feature = full[1];
 			ids = full[2].split(",");
 		} else if (BARE.test(token) && feature !== void 0) ids = token.split(",");
-		else throw new SelectError(`not a design-criterion reference (develop#R1,R2): ${raw}`);
+		else throw new SelectError(`not a design-criterion reference (implement#R1,R2): ${raw}`);
 		for (const criterion of ids) {
 			const key = `${feature}#${criterion}`;
 			if (!refs.some((r) => r.key === key)) refs.push({
@@ -392,8 +389,7 @@ function describeReverse(r) {
 	for (const f of r.unmatched) lines.push(`unmatched: ${f}`);
 	return lines.join("\n");
 }
-//#endregion
-//#region src/realization/serves.ts
+// src/realization/serves.ts
 const normalize = (p) => posix.normalize(p.replace(/\\/g, "/")).replace(/^\.\//, "").replace(/\/+$/, "");
 /** The repository-relative file an edge's cite links to, or undefined for an integration edge or an outside link. */
 function citedFile(feature, edge) {
@@ -443,8 +439,7 @@ function serves(realizations, queries) {
 function describeServes(result) {
 	return result.map((r) => `${r.query}: ${r.serves.length === 0 ? "serves no design criterion" : r.serves.map((s) => `${s.ref} (${s.edges.map((e) => `${e.id} by ${e.via}`).join(", ")})`).join("; ")}`).join("\n");
 }
-//#endregion
-//#region src/skill-scripts/cli.ts
+// src/skill-scripts/cli.ts
 var UsageError = class extends Error {};
 /** A result that is printed as JSON like any other and then fails the command (exit 1), as a check that found a fault does. */
 var Failed = class {
@@ -493,8 +488,7 @@ function main(run) {
 		process.exitCode = e instanceof UsageError ? 2 : 1;
 	}
 }
-//#endregion
-//#region src/skill-scripts/code/select.ts
+// src/skill-scripts/code/select.ts
 function run(argv) {
 	const { flags, rest } = parse(argv, [
 		"touches",
@@ -552,5 +546,4 @@ function run(argv) {
 	}
 }
 main(() => run(process.argv.slice(2)));
-//#endregion
 export {};

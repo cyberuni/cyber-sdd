@@ -27,7 +27,7 @@ so it is its own piece, with its code in `src/verdicts/hash.ts` and its criteria
 - **Inputs:** the paths the row rests on: its spec file, its code, its check; for a design row, its statement in the
   design spec and its section in the realization (`README.md#R7`, `realization.md#R7`), or the whole files.
 - **Success:** the `Inputs` cell of the row, `<path>@<hash>` entries separated by `; `.
-- **serves:** develop#R102
+- **serves:** implement#R102
 - **Extensions:** none.
 
 ### UC2 — Decide whether a standing row still stands (A1, A2)
@@ -37,7 +37,7 @@ so it is its own piece, with its code in `src/verdicts/hash.ts` and its criteria
 - **Entry points:** `rules.mjs stale --recorded <the row's Inputs cell>` (primary).
 - **Inputs:** the row's `Inputs` cell.
 - **Success:** whether the row is stale, which inputs changed, and whether the row could not be checked.
-- **serves:** develop#R102
+- **serves:** implement#R102
 - **Extensions:**
   - UC2.1 (induced, from `hash.ts`) The row records no hashes, as a row written before R196 records only its commit: it is stale and unknown, and
     reads `unevaluated` (E5).
@@ -75,5 +75,5 @@ flowchart TD
   the lines indented under it, so a design row rests on its own criterion, and a change to another statement of the same
   spec leaves it standing.
 - E9 (induced, from parent R196, R212): an input written `<file>.md#R7` where the file holds no such statement hashes
-  the section whose heading is, or ends in, `R7`, as `## develop#R7` does in a realization, so a design row rests on
+  the section whose heading is, or ends in, `R7`, as `## implement#R7` does in a realization, so a design row rests on
   its own collaboration.

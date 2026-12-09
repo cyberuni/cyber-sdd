@@ -82,7 +82,7 @@ describe('check the realization an code Write produced', () => {
 	})
 	it('E7: the realizations of this package pass, so a real file is not a false alarm', () => {
 		const here = resolve(import.meta.dirname, '../..')
-		expect(checkRealization(here, 'develop', ['R7', 'R30', 'R102']).problems).toEqual([])
+		expect(checkRealization(here, 'implement', ['R7', 'R30', 'R102']).problems).toEqual([])
 		expect(checkRealization(here, 'session', ['R47']).problems).toEqual([])
 	})
 	it('E8: every problem is listed, and the command exits 1 with them, or 0 when clean', () => {

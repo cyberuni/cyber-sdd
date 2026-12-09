@@ -28,7 +28,7 @@ const text = `# Realization: demo
 const realizations: Realizations = new Map([['demo', parseRealization(text, 'demo')]])
 
 describe('references (R195)', () => {
-	it('E1: reads develop#R1,R2 as one reference per criterion, in order, without repeats', () => {
+	it('E1: reads implement#R1,R2 as one reference per criterion, in order, without repeats', () => {
 		expect(parseRefs(['demo#R1,R2', 'demo#R1']).map((r) => r.key)).toEqual(['demo#R1', 'demo#R2'])
 	})
 	it('E1: reads the Ask as the shell splits it: a trailing comma or question mark is dropped, a bare ID joins the feature before', () => {

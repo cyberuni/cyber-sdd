@@ -25,7 +25,7 @@ the script whether a line, or every line of a file, has the form, and does not r
 - **Entry points:** `rules.mjs statement "<line>"` (primary).
 - **Inputs:** one list-item line that starts with an ID.
 - **Success:** the ID, the state, the sources, and the text, or the reason the line is malformed.
-- **serves:** develop#R6
+- **serves:** implement#R6
 - **Extensions:** none, every line is read or refused with its reason.
 
 ### UC2 — Lint a spec file (A1)
@@ -36,7 +36,7 @@ the script whether a line, or every line of a file, has the form, and does not r
 - **Inputs:** the path of a spec file.
 - **Success:** every statement line of the file that is malformed, with its line number and the reason, and a failing
   exit code when there is one.
-- **serves:** develop#R6
+- **serves:** implement#R6
 - **Extensions:** none, a file with no malformed statement reports none.
 
 ## Decision graph

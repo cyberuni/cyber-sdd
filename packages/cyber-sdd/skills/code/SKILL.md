@@ -8,7 +8,7 @@ metadata:
 
 # Code
 
-The controller of a feature's implementation set: its code and tests. Only `develop`, the workflow, calls it, by name,
+The controller of a feature's implementation set: its code and tests. Only `implement`, the workflow, calls it, by name,
 through Write, Reconcile, and the gate; the Council never runs it on its own. It returns the changes it made, the
 statements it induced, and the verdicts it reached, as each part below says. A call carries intent and references to criteria (IDs and the spec
 file), never the criteria's text; read the criteria from the spec. It decides how the code is split (Write) and updates the
@@ -20,7 +20,7 @@ induced from code, goes back to the caller for `spec`.
 
 ## Route
 
-A call from `develop` names one part:
+A call from `implement` names one part:
 
 | The call | Part |
 | --- | --- |

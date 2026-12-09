@@ -16,7 +16,7 @@ call carries them and rolls up nothing. Only the workflow calls it, by name; the
 Its criteria are this skill's eval cases (parent R167), each naming the edges below it covers (parent R169). Each
 edge's legend bullet keeps the state and provenance of the statement it came from.
 
-- A1 (induced, from `SKILL.md`) The workflow (`develop`), which calls the controller.
+- A1 (induced, from `SKILL.md`) The workflow (`implement`), which calls the controller.
 - A2 (retired, the Council 2026-12-08, R216) The Council running `/spec` on its own. Its ID is not reused.
 
 ## Use cases
@@ -25,12 +25,12 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 
 - **Trigger:** an Ask or a Write that carries parts of the Council's words.
 - **Entry node:** the placement table, `F` in the firmness flowchart, and `P` in the call flowchart.
-- **Entry points:** the `spec` skill's Ask and Write calls (primary), made by `develop`.
+- **Entry points:** the `spec` skill's Ask and Write calls (primary), made by `implement`.
 - **Inputs:** the parts of the Council's words, how firm each is, and where the words are.
 - **Success:** each part is placed by what it is, with the state its firmness decides, citing where the words are
   and quoting the words that decided its state; a Write writes each placed part of the design spec, and an Ask writes
   nothing.
-- **serves:** develop#R6, develop#R11, develop#R59
+- **serves:** implement#R6, implement#R11, implement#R59
 - **Extensions:**
   - UC1.1 (induced, from `SKILL.md`) A part has no lean: it becomes an open question, not a statement (E10).
 
@@ -38,46 +38,46 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 
 - **Trigger:** an Ask with the intent for a feature the project does not have.
 - **Entry node:** `N`, `S`, and `C` in the new-intent flowcharts.
-- **Entry points:** the `spec` skill's Ask call (primary), made by `develop`.
+- **Entry points:** the `spec` skill's Ask call (primary), made by `implement`.
 - **Inputs:** the intent, the purpose and goals of each existing spec, and the settled statements of the spec set.
 - **Success:** each overlapping feature, or that none overlaps, whether the intent states a single purpose, and each
   settled statement the intent conflicts with, or that it conflicts with none, are returned, and nothing is placed or
   written.
-- **serves:** develop#R8, develop#R10
+- **serves:** implement#R8, implement#R10
 - **Extensions:** none, an Ask only reports, so every path reaches the goal.
 
 ### UC3 — Check an edit against the feature it names (A1)
 
 - **Trigger:** an Ask with an edit to an existing feature's statements.
 - **Entry node:** `D` in the edit flowchart.
-- **Entry points:** the `spec` skill's Ask call (primary), made by `develop`.
+- **Entry points:** the `spec` skill's Ask call (primary), made by `implement`.
 - **Inputs:** the edit and the feature it names.
 - **Success:** whether the feature has a spec, and whether the edit changes the purpose so far that it no longer
   describes the feature, are returned, and nothing is placed or written.
-- **serves:** develop#R21, develop#R71
+- **serves:** implement#R21, implement#R71
 - **Extensions:** none, an Ask only reports, so every path reaches the goal.
 
 ### UC4 — Report what deprecating or deleting a feature would reach (A1)
 
 - **Trigger:** an Ask with a feature to deprecate or delete.
 - **Entry node:** `H`, `M`, `W`, and `X` in the deprecation and deletion flowcharts.
-- **Entry points:** the `spec` skill's Ask call (primary), made by `develop`.
+- **Entry points:** the `spec` skill's Ask call (primary), made by `implement`.
 - **Inputs:** the feature, and the replacement named, if any.
 - **Success:** whether the feature has a spec, whether it is already deprecated and its recorded replacement, whether
   a named replacement has a spec, and each statement of another feature that refers to it with that statement's
   state are returned, and nothing is placed or written.
-- **serves:** develop#R32, develop#R33, develop#R34, develop#R37, develop#R72, develop#R74
+- **serves:** implement#R32, implement#R33, implement#R34, implement#R37, implement#R72, implement#R74
 - **Extensions:** none, an Ask only reports, so every path reaches the goal.
 
 ### UC5 — Revise the spec after a missed need (A1)
 
 - **Trigger:** a Write with a need the Council says a created feature missed while every criterion passed.
 - **Entry node:** `Mn` in the missed-need flowchart.
-- **Entry points:** the `spec` skill's Write call (primary), made by `develop`.
+- **Entry points:** the `spec` skill's Write call (primary), made by `implement`.
 - **Inputs:** the need and the feature.
 - **Success:** the feature's intent or criteria are revised to cover the need, and references to each criterion added
   or changed are returned.
-- **serves:** develop#R12
+- **serves:** implement#R12
 - **Extensions:**
   - UC5.1 (induced, from `SKILL.md`) The revision would change a settled statement: it is not made, and is returned as a conflict (E31).
 
@@ -85,11 +85,11 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 
 - **Trigger:** a Write after a failed verdict on a criterion.
 - **Entry node:** `Fv` in the failed-verdict flowchart.
-- **Entry points:** the `spec` skill's Write call (primary), made by `develop`.
+- **Entry points:** the `spec` skill's Write call (primary), made by `implement`.
 - **Inputs:** the failed criterion, and any evidence that its statement, not the code, was wrong.
 - **Success:** with evidence, the unsettled statement is revised, the evidence is recorded on it, and the revision is
   returned for the hand-off.
-- **serves:** develop#R54
+- **serves:** implement#R54
 - **Extensions:**
   - UC6.1 (induced, from `SKILL.md`) The Write carries no such evidence: nothing is revised, and the reply says so (E33).
 
@@ -97,11 +97,11 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 
 - **Trigger:** a Write with a deprecation.
 - **Entry node:** `Dp` in the deprecation flowchart.
-- **Entry points:** the `spec` skill's Write call (primary), made by `develop`.
+- **Entry points:** the `spec` skill's Write call (primary), made by `implement`.
 - **Inputs:** the feature, and the replacement named, if any.
 - **Success:** the feature's design spec is marked deprecated in its front matter, naming the replacement when one was
   named, and no functional spec or criterion changes.
-- **serves:** develop#R29, develop#R31, develop#R34
+- **serves:** implement#R29, implement#R31, implement#R34
 - **Extensions:**
   - UC7.1 (induced, from `SKILL.md`) The feature is already marked with the same replacement, or none is named: nothing changes, and the reply
     says so (E37).
@@ -110,11 +110,11 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 
 - **Trigger:** a Write with a deletion.
 - **Entry node:** the deletion table.
-- **Entry points:** the `spec` skill's Write call (primary), made by `develop`.
+- **Entry points:** the `spec` skill's Write call (primary), made by `implement`.
 - **Inputs:** the feature to delete.
 - **Success:** the feature's spec folder is gone, and each unsettled statement of another feature that referred to it
   is revised and the revision recorded.
-- **serves:** develop#R35, develop#R36, develop#R37, develop#R38
+- **serves:** implement#R35, implement#R36, implement#R37, implement#R38
 - **Extensions:**
   - UC8.1 (induced, from `SKILL.md`) A settled statement of another feature refers to it: it is not changed, and is returned as a conflict
     (E40).
@@ -124,12 +124,12 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Trigger:** a Reconcile with a change that landed in the spec set, or with statements induced from code.
 - **Entry node:** `In` in the source flowchart, `O` in the order flowchart, `B` in the propagation flowchart, the
   repair table, `Rv` in the review flowchart, `Rt` in the return flowchart, and `Cv` in the conservative flowchart.
-- **Entry points:** the `spec` skill's Reconcile call (primary), made by `develop`.
+- **Entry points:** the `spec` skill's Reconcile call (primary), made by `implement`.
 - **Inputs:** the change, or the induced statements.
 - **Success:** the spec set is consistent with the change, each conflict an agent may repair is repaired, the rung's
   structure is reviewed, and references to each criterion added or changed are returned, with whether the change is
   conservative.
-- **serves:** develop#R15, develop#R19, develop#R20, develop#R27, develop#R38, develop#R77, develop#R101
+- **serves:** implement#R15, implement#R19, implement#R20, implement#R27, implement#R38, implement#R77, implement#R101
 - **Extensions:**
   - UC9.1 (induced, from `SKILL.md`) A changed statement conflicts with a settled statement: it goes to the Council, naming only the smallest set
     of statements that conflict (E46, E48).
@@ -142,7 +142,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Trigger:** a Write carrying the verdicts `code` returned for the touched design criteria, one per design
   criterion.
 - **Entry node:** `Rw` in the verdict-record flowchart.
-- **Entry points:** the `spec` skill's Write call (primary), made by `develop`, beside Ask and Reconcile.
+- **Entry points:** the `spec` skill's Write call (primary), made by `implement`, beside Ask and Reconcile.
 - **Inputs:** each design criterion's verdict, and the edge and test verdicts `code` returned as its evidence.
 - **Success:** each design criterion has one row in the design spec's `verdicts.md`, with the verdict as the call
   carried it, the edge and test verdicts named as evidence, the commit, the date, and the hashes of its inputs; the rows
@@ -158,20 +158,20 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Trigger:** a request from the workflow to write, revise, backfill, or preview a design spec, in the Council's
   words (directed, the Council 2026-12-08, Q184 O227).
 - **Entry node:** `Dq` in the open-question flowchart.
-- **Entry points:** the `spec` skill's Write and Preview modes (primary), made by `develop`.
+- **Entry points:** the `spec` skill's Write and Preview modes (primary), made by `implement`.
 - **Inputs:** the Council's request, the feature or source it names, and, from the second call on, the Council's answers
   to the questions the last return held.
 - **Success:** each section is drafted in order, and each section's open questions are returned to the workflow, which
   asks the Council; `spec` asks the Council nothing, and the answers it receives are recorded as the Council's
   statements before the next section is drafted.
-- **serves:** develop#R6, develop#R10
+- **serves:** implement#R6, implement#R10
 - **Extensions:** none, every draft ends in a return to the workflow.
 
 ### UC11 — retired
 
 Run the spec set on its own (A2) is retired (directed, the Council 2026-12-08, R216): only the workflow calls `spec`.
 Its extensions UC11.1 and UC11.2 retire with it. Their IDs are not reused. Writing, revising, backfilling, reviewing,
-splitting, and previewing a design spec, and deriving tests from one, are `develop` routes (`develop.spec.md` E116 and E117, Q177 O211).
+splitting, and previewing a design spec, and deriving tests from one, are `implement` routes (`implement.spec.md` E116 and E117, Q177 O211).
 
 ## Decision graph
 
@@ -236,7 +236,7 @@ flowchart TD
 
 On a Write, only the session that talks with the Council has approved, directed, or tentative statements written; a
 Write made on a subagent's call writes only induced or assumed ones, and returns the rest for that session (assumed;
-cold review 2026-12-05, from `develop.spec.md` E6, E7).
+cold review 2026-12-05, from `implement.spec.md` E6, E7).
 
 ### New feature's intent
 
@@ -545,7 +545,7 @@ flowchart TD
 
 - E80 (directed, the Council 2026-12-08, Q184 O227, parent R216): Write and Preview draft a design spec one section at a
   time and return each section's open questions to their caller, the workflow; `spec` never asks the Council.
-- E81 (directed, the Council 2026-12-08, Q184 O227, `develop.spec.md` E123): the Council's answers come back in the
+- E81 (directed, the Council 2026-12-08, Q184 O227, `implement.spec.md` E123): the Council's answers come back in the
   workflow's next call, and `spec` records them as the Council's statements before it drafts the next section.
 
 ## Rules run by script

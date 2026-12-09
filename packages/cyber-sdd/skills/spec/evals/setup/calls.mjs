@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// Compiled by `universal-plugin plugin build` from src/skill-scripts/develop-evals/calls.ts. Edit the source, not this file.
+// Compiled by `universal-plugin plugin build` from src/skill-scripts/implement-evals/calls.ts. Edit the source, not this file.
 globalThis.__SKILL_SCRIPT__ = {"package":null,"bin":null,"version":"0.3.0","entry":"skills/spec/evals/setup/calls.mjs","commands":{}};
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-//#region src/skill-scripts/cli.ts
+// src/skill-scripts/cli.ts
 var UsageError = class extends Error {};
 function parse(args, bare = []) {
 	const flags = /* @__PURE__ */ new Map();
@@ -33,14 +33,12 @@ function one(flags, name) {
 	if (v?.length !== 1) throw new UsageError(`--${name} is required once`);
 	return v[0];
 }
-//#endregion
-//#region src/skill-scripts/develop-evals/eval-tools.ts
+// src/skill-scripts/implement-evals/eval-tools.ts
 /** The shape of a call to a controller: the verb its text starts with, or undefined when it names none. */
 function shapeOf(text) {
 	return /^\W*(Ask|Write|Reconcile)\b/.exec(text)?.[1];
 }
-//#endregion
-//#region src/skill-scripts/develop-evals/call-check.ts
+// src/skill-scripts/implement-evals/call-check.ts
 const bare = ["none", "first"];
 function lines(path) {
 	if (!existsSync(path)) return [];
@@ -105,8 +103,7 @@ function checkCalls(argv, dir) {
 		message: ok ? `calls: ok, ${found.length} matching call(s)` : `calls: wanted ${wanted}, found ${found.length} of the ${all.length} call(s) of ${skills.join(", ")}${seen ? `:\n${seen}` : ""}`
 	};
 }
-//#endregion
-//#region src/skill-scripts/develop-evals/calls.ts
+// src/skill-scripts/implement-evals/calls.ts
 try {
 	const result = checkCalls(process.argv.slice(2), ".skill-test");
 	process.stdout.write(`${result.message}\n`);
@@ -115,5 +112,4 @@ try {
 	process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n`);
 	process.exitCode = error instanceof UsageError ? 2 : 1;
 }
-//#endregion
 export {};

@@ -16,12 +16,12 @@ applies to every skill that reads it, not to one skill.
 
 | Setting | What it changes | Loaded by |
 | --- | --- | --- |
-| `sdd.oracle` | what the workflow reviews every touched feature against for the product's purpose | the workflow (`develop`) |
+| `sdd.oracle` | what the workflow reviews every touched feature against for the product's purpose | the workflow (`implement`) |
 | `sdd.architect` | what each rung a change touches is checked against for the architecture | the workflow skills, writing and gates |
 | `sdd.delegation` | which steps run on a subagent, and on which model | the workflow skills |
 | `sdd.explore-method` | when and how explore builds while it writes the spec | the workflow skills, explore |
 | `sdd.skill-method` | how an agent skill in the implementation is built or changed | `code`: write |
-| `sdd.controllers` | the skill that is the spec controller and the one that is the implementation controller, by name | the workflow (`develop`) |
+| `sdd.controllers` | the skill that is the spec controller and the one that is the implementation controller, by name | the workflow (`implement`) |
 | `research.method` | how a spec's idea, feasibility, and prior art are researched | `spec`: write |
 
 ## Value settings

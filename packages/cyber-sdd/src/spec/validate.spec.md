@@ -53,6 +53,13 @@ flowchart TD
   V -->|E14: a check whose condition was not given| na[na]
   V -->|E15: a child or a standalone spec| kind[The sections and checks that apply]
   V -->|E16: any check fails| code[The command fails]
+  V -->|E20: the sections in the house order| c1
+  V -->|E21: an Open questions item that says none is open| noq[No open question, and no ID needed]
+  V -->|E22: an Open questions item that lists IDs held elsewhere| noq
+  V -->|E23: an open question marked kept open| kept[Not counted by V9]
+  V -->|E24: a use case's bullets in the house form| c4
+  V -->|E25: a criterion under a use case's heading| c5
+  V -->|E26: a house spec's Actors| shared[Shared with the family, not a second label]
 ```
 
 - E1 (induced, from `spec` skill V1) a spec has one H1 title, followed (for a standalone or parent spec) by a one-sentence
@@ -73,7 +80,7 @@ flowchart TD
 - E7 (induced, from `spec` skill V7, V8) whether a criterion names the implementation or pins an encoding, and whether
   the spec holds design, tasks, a stack choice, or alternatives, takes judgment, so V7 and V8 read `manual`.
 - E8 (induced, from `spec` skill V9) with `--ready`, an item under Open questions or a node of the graph marked `open`
-  fails.
+  fails, except the items E21 to E23 name.
 - E9 (induced, from `spec` skill V10) with `--review-since <rev>`, a line of the diff of the spec since the revision that
   starts with an `N`, `A`, or `UC` ID, added or removed, fails.
 - E10 (induced, from `spec` skill V11) with `--split <commit>`, a line of the commit that `git show -U0` adds or removes
@@ -92,3 +99,23 @@ flowchart TD
 - E17 (assumed) a link is a research artifact when its text or its target contains `research`, any case.
 - E18 (assumed) a node of the graph is marked `open` when the word `open` is in its label.
 - E19 (assumed) an Entry node names a node when a backticked word in it is a node ID, or a node's label is in its text.
+- E20 (directed, the Council 2026-12-09, Q232 O361) V1 also passes the house order the project's own specs use: What,
+  Key terms, Goals, Non-goals, Actors, Use cases, What it serves, Decision graph, Criteria, Open questions, and
+  References, with What, Use cases, Criteria, Open questions, and References required of a standalone or parent spec
+  and Use cases, Criteria, and Open questions of a child; V1 reports the findings of whichever order finds fewer. V2
+  reads the house Goals (`G`) and Actors (`A`) items as it reads the skill's.
+- E21 (directed, the Council 2026-12-09, Q232 O361) an Open questions item whose text starts with `None`, such as
+  `None open.`, is no open question for V9 and needs no ID for V2.
+- E22 (directed, the Council 2026-12-09, Q232 O361) an Open questions item that starts with a list of question IDs,
+  such as `Q65, Q66, and Q67 moved to the parent`, points at questions held elsewhere: it labels none of them for V2
+  and is no open question for V9.
+- E23 (assumed, from the Council's decision O362, 2026-12-09) an open question the Council chose to keep open carries
+  `kept open` in the parenthetical right after its ID, such as `Q65: (kept open by the Council's choice, ...)`; V9
+  does not count it, so a spec can be ready while it stands.
+- E24 (directed, the Council 2026-12-09, Q232 O361) V4 also reads a use case's bullets in the house form,
+  `- Trigger (directed, ...): <text>`, whose parenthetical may nest parentheses, and accepts `Extensions: none yet.`
+  as it accepts `none, <why>`.
+- E25 (directed, the Council 2026-12-09, Q232 O361) a criterion under a `UCn` heading of the Criteria section, or under
+  a heading beneath one, cites that use case for V5, and in a parent a `UC*` heading cites every use case.
+- E26 (assumed, Q232 O361) the items of a house spec's Actors section repeat the family's actors under the same IDs,
+  so V2 does not read an actor ID in two specs of the family as one ID labelling two items.

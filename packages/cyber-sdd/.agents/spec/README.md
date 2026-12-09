@@ -283,6 +283,8 @@ UC6 and UC7 (save and resume) moved to [session](session/README.md), with their 
 
 ## Criteria
 
+### UC*
+
 Every child that takes the Council's words meets these.
 
 - R1 (approved, G11; revised by the Council, Q131 O170, 2026-12-03): each part of the Council's words is placed by what it is:
@@ -772,7 +774,7 @@ realization is [realization.md](realization.md), keyed `parent#R<n>` (assumed, Q
 - R74 (assumed): when the Council names a feature to delete and the feature does not exist, the Council is told and
   nothing changes.
 
-#### Every use case
+#### UC*: every use case
 
 - R54 (induced, from UC1.4, UC1.7, UC2.6, G7): when a gate fails, the agent revises unsettled statements (as K7
   allows) or the implementation, and a fix that needs a settled statement changed goes to the Council; after two
@@ -795,13 +797,13 @@ implementation set.
 
 These moved from [implement](implement/README.md) with the use cases (the Council 2026-12-09, Q226 O346):
 
-- Q65: (revised by an agent, cold review 2026-11-30, F28; revised by an agent from the Council's decision Q226 O346,
+- Q65: (kept open by the Council's choice, 2026-11-30, O362; revised by an agent, cold review 2026-11-30, F28; revised by an agent from the Council's decision Q226 O346,
   2026-12-09: A2, A3, UC8, and R100 to R102 stayed in implement, whose Q70 covers them; was: the list also named A2,
   A3, UC8, and R100 to R102) The assumed statements (G4, A4, UC1.7, UC2.5, UC2.7, UC3.6 to UC3.8, UC4.1 to UC4.4,
   UC5.2, UC5.4, UC5.5, R71, R72, and R74 to R78, and the criteria induced only from them) are kept unconfirmed by the
   Council's choice, to see how far the plugin gets with the least input (2026-11-30). The result of each change lists
   the ones it rests on (R7).
-- Q66: Statements placed before the parent's R3 do not cite where the Council's words are. They are known-failing against
+- Q66: (kept open by the Council, O362, 2026-12-09) Statements placed before the parent's R3 do not cite where the Council's words are. They are known-failing against
   R3, not charged to a later change (R13).
 - Q67: Is the limit of two failed revisions before a gate failure goes to the Council right (UC1.7, R78)? It is
   assumed.

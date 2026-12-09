@@ -103,9 +103,14 @@ function parseRealization(text, feature, file = "realization.md") {
 }
 // src/realization/read.ts
 const REALIZATION = "realization.md";
+/**
+* The key of the spec root's own criteria (parent R195): `parent#R6` is R6 of `.agents/spec/README.md`, realized in
+* `.agents/spec/realization.md`. Every other key is a feature folder under `.agents/spec/`. (assumed, Q226 O346)
+*/
+const PARENT = "parent";
 /** The folder, relative to the project root, that holds a key's design spec and realization. */
 function specDir(feature) {
-	return feature === "parent" ? ".agents/spec" : posix.join(".agents/spec", feature);
+	return feature === PARENT ? ".agents/spec" : posix.join(".agents/spec", feature);
 }
 /** The parsed realization of one feature, or undefined when it has none. Throws a RealizationError on a malformed line. */
 function readRealization(root, feature) {
@@ -116,7 +121,7 @@ function readRealization(root, feature) {
 }
 /** The realizations of the named features, or of every feature that has one, as the reverse index needs. */
 function readRealizations(root, features) {
-	const names = features ?? (existsSync(join(root, ".agents/spec")) ? [...existsSync(join(root, ".agents/spec", REALIZATION)) ? ["parent"] : [], ...readdirSync(join(root, ".agents/spec"), { withFileTypes: true }).filter((e) => e.isDirectory() && e.name !== "parent").map((e) => e.name).sort()] : []);
+	const names = features ?? (existsSync(join(root, ".agents/spec")) ? [...existsSync(join(root, ".agents/spec", REALIZATION)) ? [PARENT] : [], ...readdirSync(join(root, ".agents/spec"), { withFileTypes: true }).filter((e) => e.isDirectory() && e.name !== PARENT).map((e) => e.name).sort()] : []);
 	const map = /* @__PURE__ */ new Map();
 	for (const feature of names) {
 		const parsed = readRealization(root, feature);

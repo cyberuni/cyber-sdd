@@ -53,14 +53,44 @@ const STANDALONE = [
 	'References',
 ]
 const CHILD = ['Use cases', 'Decision graph', 'Criteria', 'Open questions']
+/** The house order the project's own specs use (E20): Goals and Actors as their own sections, What it serves after Use cases. */
+const HOUSE = [
+	'What',
+	'Key terms',
+	'Goals',
+	'Non-goals',
+	'Actors',
+	'Use cases',
+	'What it serves',
+	'Decision graph',
+	'Criteria',
+	'Open questions',
+	'References',
+]
+const HOUSE_REQUIRED = {
+	standalone: ['What', 'Use cases', 'Criteria', 'Open questions', 'References'],
+	child: ['Use cases', 'Criteria', 'Open questions'],
+}
 const PREFIX: [string, RegExp][] = [
 	['Non-goals', /^N\d+$/],
 	['Key terms', /^K\d+$/],
 	['Actors and goals', /^A\d+(\.\d+)?$/],
+	['Goals', /^G\d+$/],
+	['Actors', /^A\d+(\.\d+)?$/],
 	['Criteria', /^R\d+$/],
 	['Open questions', /^Q\d+$/],
 ]
 const DELIVERY = ['cli', 'lib', 'library', 'skill', 'mcp']
+
+/** An Open questions item that says none is open, such as `None open.` (E21): no question, and no ID to carry. */
+const isPlaceholder = (text: string) => /^none\b/i.test(text.trim())
+/** An item that starts with a list of IDs, such as `Q65, Q66, and Q67 moved to the parent` (E22): it points at items held elsewhere and labels none. */
+const isPointer = (text: string) => /^Q\d+(?:(?:,\s*(?:and\s+)?|\s+and\s+)Q\d+)+\b/.test(text.trim())
+/** An open question the Council chose to keep open (E23): `kept open` in the parenthetical right after its ID, such as `Q65: (kept open by the Council, ...)`. */
+const isKeptOpen = (text: string) => /^Q\d+:?\s*\((?:[^()]|\([^()]*\))*\bkept open\b/i.test(text.trim())
+/** The items of a section that label an item of their own: the Open questions placeholder and pointers are not. */
+const labelled = (title: string, its: { line: number; text: string }[]) =>
+	title.toLowerCase() === 'open questions' ? its.filter((it) => !isPlaceholder(it.text) && !isPointer(it.text)) : its
 
 const check = (id: string, findings: Finding[], note?: string): Check => ({
 	id,
@@ -139,20 +169,29 @@ function v1(s: Spec): Check {
 	if (first && s.kind === 'child' && !links(s.doc).some((l) => /^\.\./.test(l.target))) {
 		f.push({ line: first.line, message: "a child's README.md links the parent's terms" })
 	}
-	const want = s.kind === 'child' ? CHILD : STANDALONE
+	// The sections follow the skill's order or the house order (E20), whichever finds less wrong.
 	const got = s.doc.headings.filter((h) => h.level === 2)
-	let at = -1
-	for (const h of got) {
-		const i = want.findIndex((w) => w.toLowerCase() === h.text.toLowerCase())
-		if (i < 0) f.push({ line: h.line, message: `unexpected section: ${h.text}` })
-		else if (i <= at) f.push({ line: h.line, message: `section out of order: ${h.text}` })
-		else at = i
+	const order = (want: string[], required: string[]): Finding[] => {
+		const o: Finding[] = []
+		let at = -1
+		for (const h of got) {
+			const i = want.findIndex((w) => w.toLowerCase() === h.text.toLowerCase())
+			if (i < 0) o.push({ line: h.line, message: `unexpected section: ${h.text}` })
+			else if (i <= at) o.push({ line: h.line, message: `section out of order: ${h.text}` })
+			else at = i
+		}
+		for (const w of required) {
+			if (!got.some((h) => h.text.toLowerCase() === w.toLowerCase())) o.push({ message: `missing section: ${w}` })
+		}
+		return o
 	}
-	const optional = ['Decision graph']
-	for (const w of want) {
-		if (!optional.includes(w) && !got.some((h) => h.text.toLowerCase() === w.toLowerCase()))
-			f.push({ message: `missing section: ${w}` })
-	}
+	const skill = s.kind === 'child' ? CHILD : STANDALONE
+	const bySkill = order(
+		skill,
+		skill.filter((w) => w !== 'Decision graph'),
+	)
+	const byHouse = order(HOUSE, HOUSE_REQUIRED[s.kind])
+	f.push(...(byHouse.length < bySkill.length ? byHouse : bySkill))
 	return check('V1', f, 'that the outcome is one sentence is not judged')
 }
 
@@ -167,7 +206,7 @@ function v2(s: Spec, fam: Spec[]): Check {
 	for (const [title, pattern] of PREFIX) {
 		const range = s.sec(title)
 		if (!range) continue
-		for (const it of items(s.doc, range)) {
+		for (const it of labelled(title, items(s.doc, range))) {
 			const id = leadingId(it.text)
 			if (!id || !pattern.test(id))
 				f.push({
@@ -210,9 +249,10 @@ function v2(s: Spec, fam: Spec[]): Check {
 function ownIds(s: Spec): Defined[] {
 	const out: Defined[] = []
 	const add = (id: string | undefined, line: number) => id && out.push({ id, file: s.file, line })
-	for (const [title] of PREFIX) {
+	// A house spec's Actors repeat the family's actors under the same IDs (E26), so they label no item of their own here.
+	for (const [title] of PREFIX.filter(([t]) => t !== 'Actors')) {
 		const r = s.sec(title)
-		if (r) for (const it of items(s.doc, r)) add(leadingId(it.text), it.line)
+		if (r) for (const it of labelled(title, items(s.doc, r))) add(leadingId(it.text), it.line)
 	}
 	for (const u of useCases(s)) {
 		add(u.id, u.heading)
@@ -252,6 +292,33 @@ function v3(s: Spec): Check {
 
 const LABELS = ['Trigger', 'Entry node', 'Entry points', 'Inputs', 'Success', 'Extensions']
 
+/**
+ * A use case's labelled bullet: the skill's `- **Trigger:** text`, or the house form `- Trigger (directed, ...): text`
+ * and `- Extensions: none yet.` (E24). The house parenthetical may nest parentheses and run past the line; the text is
+ * what follows its colon on the same line, empty when it does not close there.
+ */
+function field(line: string): { label: string; text: string } | undefined {
+	const bold = /^- \*\*([^*:]+):?\*\*:?\s*(.*)$/.exec(line)
+	if (bold)
+		return LABELS.includes(bold[1] as string) ? { label: bold[1] as string, text: bold[2] as string } : undefined
+	const label = LABELS.find((l) => new RegExp(`^- ${l}(?=\\s*[(:])`).test(line))
+	if (!label) return undefined
+	let rest = line.slice(2 + label.length).trimStart()
+	if (rest.startsWith('(')) {
+		let depth = 0
+		let end = -1
+		for (let i = 0; i < rest.length; i++) {
+			if (rest[i] === '(') depth++
+			else if (rest[i] === ')' && --depth === 0) {
+				end = i
+				break
+			}
+		}
+		rest = end < 0 ? '' : rest.slice(end + 1)
+	}
+	return { label, text: rest.replace(/^:\s*/, '') }
+}
+
 function v4(s: Spec): Check {
 	const f: Finding[] = []
 	const dg = s.sec('Decision graph')
@@ -264,9 +331,8 @@ function v4(s: Spec): Check {
 		const body = s.doc.lines.slice(u.heading, u.end)
 		const at = new Map<string, { i: number; text: string }>()
 		body.forEach((l, i) => {
-			const b = /^- \*\*([^*:]+):?\*\*:?\s*(.*)$/.exec(l)
-			if (b && !s.doc.skip[u.heading + i] && LABELS.includes(b[1] as string))
-				at.set(b[1] as string, { i, text: b[2] as string })
+			const b = field(l)
+			if (b && !s.doc.skip[u.heading + i]) at.set(b.label, { i, text: b.text })
 		})
 		const need = g ? LABELS : LABELS.filter((l) => l !== 'Entry node')
 		let last = -1
@@ -289,7 +355,7 @@ function v4(s: Spec): Check {
 		if (ext) {
 			const subs = body.slice(ext.i + 1).filter((l) => /^\s+[-*+]\s/.test(l))
 			if (subs.length === 0) {
-				if (!/^(extensions:\s*)?none,\s*\S/i.test(ext.text))
+				if (!/^(extensions:\s*)?(none,\s*\S|none yet\b)/i.test(ext.text))
 					f.push({
 						line: u.heading + ext.i + 1,
 						message: `${u.id}: Extensions is neither UCn.m items nor "none, <why>"`,
@@ -322,9 +388,24 @@ function v5(s: Spec, fam: Spec[]): Check {
 	const dg = s.sec('Decision graph')
 	const g = dg ? graph(s.doc, dg) : undefined
 	const edgeIds = new Set(g?.edges.flatMap((e) => (e.id ? [e.id] : [])))
+	// A criterion under a `### UCn` (or, in a parent, `### UC*`) heading of Criteria cites that use case (E25).
+	// The headings a criterion sits under, nearest first: `### UC8`, or `#### UC2` under `### The plugin's use cases`.
+	const under = s.doc.headings.filter((h) => h.level >= 3 && h.line > crit.from && h.line <= crit.to)
+	const headingCite = (line: number) => {
+		let level = Number.POSITIVE_INFINITY
+		for (const h of under.filter((x) => x.line < line).reverse()) {
+			if (h.level >= level) continue
+			level = h.level
+			const m = /^(UC(?:\d+(?:\.\d+)?|\*))(?![\w.])/.exec(h.text)
+			if (m) return m[1]
+		}
+		return undefined
+	}
 	for (const it of items(s.doc, crit)) {
 		if (!leadingId(it.text)) continue
 		const c = citesOf(it.text)
+		const inherited = headingCite(it.line)
+		if (inherited && !c.uc.includes(inherited)) c.uc.push(inherited)
 		if (c.uc.length === 0) f.push({ line: it.line, message: `${leadingId(it.text)} cites no use case` })
 		for (const u of c.uc) {
 			if (u === 'UC*') {
@@ -369,8 +450,8 @@ function v9(s: Spec, ready: boolean | undefined): Check {
 	if (!ready) return other('V9', 'na', 'applies to a spec presented as ready; pass --ready')
 	const f: Finding[] = []
 	const oq = s.sec('Open questions')
-	for (const it of oq ? items(s.doc, oq) : [])
-		f.push({ line: it.line, message: `open question: ${it.text.slice(0, 60)}` })
+	for (const it of oq ? labelled('Open questions', items(s.doc, oq)) : [])
+		if (!isKeptOpen(it.text)) f.push({ line: it.line, message: `open question: ${it.text.slice(0, 60)}` })
 	const dg = s.sec('Decision graph')
 	if (dg)
 		for (const [id, label] of graph(s.doc, dg).nodes)

@@ -486,3 +486,139 @@ None.
 		).toContain('names no node')
 	})
 })
+
+const HOUSE = `# Archive
+
+A writer can restore a note they deleted.
+
+## What
+
+Writers lose notes. The archive keeps them.
+
+## Key terms
+
+- K1 (directed) Note: a piece of text.
+
+## Goals
+
+- G1 (directed, A1): The writer gets a deleted note back.
+
+## Non-goals
+
+- N1 (directed): Not a backup tool.
+
+## Actors
+
+- A1 (directed): the writer.
+
+## Use cases
+
+### UC1 — Restore a note (A1)
+
+- Trigger (directed, the Council 2026-12-09; was: the writer asks (in a hurry)): the writer asks for a note back.
+- Entry points (assumed): the restore command (primary).
+- Inputs (assumed, from the Trigger): the note's name.
+- Success (directed): the note is back.
+- Extensions: none yet.
+
+## Criteria
+
+### UC*
+
+- R1 (directed): nothing is lost.
+
+### The use cases
+
+#### UC1
+
+- R2 (directed): when the note exists it is restored.
+
+## Open questions
+
+- None open.
+- Q1, Q2, and Q3 moved to the parent.
+
+## References
+
+Research: skipped, a small change.
+`
+
+describe('validating a spec in the house format (Q232 O361)', () => {
+	const house = (over: (s: string) => string = (s) => s) => {
+		put('archive/README.md', over(HOUSE))
+		return join(root, 'archive/README.md')
+	}
+	it('E20: the house order passes V1, and its Goals and Actors items carry their IDs', () => {
+		const r = run(house(), { ready: true })
+		expect(r.checks.find((c) => c.id === 'V1')?.status).toBe('pass')
+		expect(r.checks.find((c) => c.id === 'V2')?.status).toBe('pass')
+		expect(
+			messages(
+				house((s) => s.replace('## Goals', '## Extra\n\n## Goals')),
+				'V1',
+			),
+		).toContain('unexpected section: Extra')
+		expect(
+			messages(
+				house((s) => s.replace('- G1 (directed', '- (directed')),
+				'V2',
+			)?.[0],
+		).toContain('Goals')
+	})
+	it('E21: an Open questions item that says none is open is no open question and needs no ID', () => {
+		expect(status(house(), 'V9', { ready: true })?.status).toBe('pass')
+		expect(status(house(), 'V2')?.status).toBe('pass')
+	})
+	it('E22: an item listing question IDs held elsewhere labels none and is no open question', () => {
+		put(
+			'archive/kid/README.md',
+			'# K\n\n[parent](../README.md)\n\n## Use cases\n\n## Criteria\n\n## Open questions\n\n- Q1: Which?\n',
+		)
+		expect(messages(join(root, 'archive/kid'), 'V2')?.some((m) => m.startsWith('Q1 labels two'))).toBeFalsy()
+		expect(status(house(), 'V9', { ready: true })?.status).toBe('pass')
+	})
+	it('E23: an open question marked kept open is not counted, and one not marked is', () => {
+		const kept = house((s) => s.replace('- None open.', '- Q4: (kept open by the Council, O362) Is it right?'))
+		expect(status(kept, 'V9', { ready: true })?.status).toBe('pass')
+		const open = house((s) => s.replace('- None open.', '- Q4: (revised by an agent) Is it right?'))
+		expect(messages(open, 'V9', { ready: true })?.[0]).toContain('open question: Q4')
+	})
+	it('E24: the house form of a use case passes V4, and a missing or misordered one fails', () => {
+		expect(status(house(), 'V4')?.status).toBe('pass')
+		expect(
+			messages(
+				house((s) => s.replace(/- Inputs \(.*\n/, '')),
+				'V4',
+			),
+		).toContain('UC1: missing Inputs')
+		expect(
+			messages(
+				house((s) => s.replace('- Extensions: none yet.', '- Extensions: maybe')),
+				'V4',
+			)?.[0],
+		).toContain('Extensions is neither')
+	})
+	it('E25: a criterion under a use case heading, or a UC* heading in a parent, cites it', () => {
+		expect(status(house(), 'V5')?.status).toBe('pass')
+		expect(
+			messages(
+				house((s) => s.replace('#### UC1', '#### Other')),
+				'V5',
+			),
+		).toContain('R2 cites no use case')
+		expect(
+			messages(
+				house((s) => s.replace('#### UC1', '#### UC7')),
+				'V5',
+			),
+		).toContain('R2 cites UC7, which does not exist')
+	})
+	it('E26: an actor repeated in a child under the same ID is not one ID labelling two items', () => {
+		house()
+		put(
+			'archive/kid/README.md',
+			"# K\n\n[parent](../README.md)\n\n## Actors\n\n- A1 (directed): the writer, the same as the parent's.\n\n## Use cases\n\n## Criteria\n\n## Open questions\n\n- None open.\n",
+		)
+		expect(messages(join(root, 'archive'), 'V2')?.some((m) => m.startsWith('A1 labels two'))).toBeFalsy()
+	})
+})

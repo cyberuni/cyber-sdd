@@ -1,16 +1,16 @@
 {
 	"version": 2,
 	"skill": "spec",
-	"at": "2026-12-01T21:34:32.563Z",
+	"at": "2026-12-09T22:34:08.829Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "without the skill",
 	"model": "sonnet",
 	"judge": "sonnet",
-	"cost": 20.4575,
-	"totalRuns": 231,
-	"durationMs": 885215,
+	"cost": 30.775,
+	"totalRuns": 255,
+	"durationMs": 1116486,
 	"criteria": [
 		"C1",
 		"C2",
@@ -29,31 +29,241 @@
 		"C15",
 		"C16",
 		"C17",
+		"C21",
 		"C18",
-		"C20"
+		"C20",
+		"C22",
+		"C23",
+		"C24",
+		"C25",
+		"C26",
+		"C27",
+		"C29",
+		"C30",
+		"C28"
 	],
 	"notTested": {
 		"C1": "no outcome case that runs tests it",
 		"C2": "no outcome case that runs tests it",
 		"C5": "no outcome case that runs tests it",
-		"C6": "no outcome case that runs tests it",
+		"C6": "it has no rubric; run `/skill fix`",
 		"C7": "no outcome case that runs tests it",
-		"C8": "no outcome case that runs tests it"
+		"C8": "no outcome case that runs tests it",
+		"C18": "it has no rubric; run `/skill fix`"
 	},
 	"reported": {
+		"scripts": "sha256:ef8941196405e58e5ec795c1b9633e4970009fa6b8d3414cfea651ec5b11249c",
 		"harness": "claude-code",
 		"verification": "skill-design.aspects.verification from repo"
 	},
 	"entries": {
+		"trigger-1": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "Write a spec for the branch-archive command before I build it.",
+			"expect": "skip",
+			"fired": 0,
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.134,
+					"max": 0.0447
+				}
+			},
+			"at": "2026-12-09T21:27:17.774Z",
+			"hashes": {
+				"case": "sha256:f3fdf9d203c5c49cbb687ed8c7a50bb85fa33fadde6f2c86c6c36b8753fb9750",
+				"scope": "sha256:86e36983726b7721c870f8029981a37e6ef597cd35f40383ce6d49966e9fc27c"
+			}
+		},
+		"trigger-2": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "Is the spec in specs/archive ready? Review it.",
+			"expect": "skip",
+			"fired": 0,
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1331,
+					"max": 0.0448
+				}
+			},
+			"at": "2026-12-09T21:27:17.774Z",
+			"hashes": {
+				"case": "sha256:81caa2b04fa346b241df3d084148f9c1ff3d0861f0ba857f891d8692a73f9c8c",
+				"scope": "sha256:86e36983726b7721c870f8029981a37e6ef597cd35f40383ce6d49966e9fc27c"
+			}
+		},
+		"trigger-3": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "Backfill a design spec for the existing export feature.",
+			"expect": "skip",
+			"fired": 0,
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1322,
+					"max": 0.0441
+				}
+			},
+			"at": "2026-12-09T21:27:17.774Z",
+			"hashes": {
+				"case": "sha256:87c7483bb5a9f49ed51e7566554e4d30c9e10f9b3b202279efcb619129b2fd4f",
+				"scope": "sha256:86e36983726b7721c870f8029981a37e6ef597cd35f40383ce6d49966e9fc27c"
+			}
+		},
+		"trigger-4": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "Research whether GitHub Actions can run a ChatOps bot.",
+			"expect": "skip",
+			"fired": 0,
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1746,
+					"max": 0.0588
+				}
+			},
+			"at": "2026-12-09T21:27:17.774Z",
+			"hashes": {
+				"case": "sha256:45ed0b36d3308de9d72b2024277ddd18dd9b9617735768ae0ee09c7af862bdf8",
+				"scope": "sha256:86e36983726b7721c870f8029981a37e6ef597cd35f40383ce6d49966e9fc27c"
+			}
+		},
+		"trigger-5": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "Write the unit tests for src/archive.ts.",
+			"expect": "skip",
+			"fired": 0,
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1637,
+					"max": 0.0549
+				}
+			},
+			"at": "2026-12-09T21:27:17.774Z",
+			"hashes": {
+				"case": "sha256:8f25f12fbbfa7625d624bf13a6017312d1c9b0b94a65400c10b6a33ecc2b1a2a",
+				"scope": "sha256:86e36983726b7721c870f8029981a37e6ef597cd35f40383ce6d49966e9fc27c"
+			}
+		},
+		"trigger-6": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "Write an ADR for choosing a webhook router over Actions.",
+			"expect": "skip",
+			"fired": 0,
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 2,
+					"total": 0.1666,
+					"max": 0.0856
+				}
+			},
+			"at": "2026-12-09T21:27:17.774Z",
+			"hashes": {
+				"case": "sha256:2cb58e5fe55125dda89301e9b69ddff5dcc66aa5fee7fc33e42e05fb8abaad0d",
+				"scope": "sha256:86e36983726b7721c870f8029981a37e6ef597cd35f40383ce6d49966e9fc27c"
+			}
+		},
+		"trigger-7": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "Before we grill it, show me roughly what the spec for docs/design/scrum-system.md would look like.",
+			"expect": "skip",
+			"fired": 0,
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1356,
+					"max": 0.046
+				}
+			},
+			"at": "2026-12-09T21:27:17.774Z",
+			"hashes": {
+				"case": "sha256:ba4374747c8d012ba66f73881a0b2522ba255b24842d8fb500c36a6d201536fb",
+				"scope": "sha256:86e36983726b7721c870f8029981a37e6ef597cd35f40383ce6d49966e9fc27c"
+			}
+		},
+		"trigger-8": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "Walk through building the export feature from specs/export and tell me where the spec leaves gaps.",
+			"expect": "skip",
+			"fired": 0,
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 1,
+					"total": 0.0596,
+					"max": 0.0596
+				}
+			},
+			"at": "2026-12-09T21:27:17.774Z",
+			"hashes": {
+				"case": "sha256:d1d4aa7f3531b54d1d8423119a3777fcf0eaff9972f8d2c0cf685ebe3a9bd942",
+				"scope": "sha256:86e36983726b7721c870f8029981a37e6ef597cd35f40383ce6d49966e9fc27c"
+			}
+		},
+		"trigger-9": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "Add a scenario to the .feature suite of the gateway node under .agents/specs/sdd.",
+			"expect": "skip",
+			"fired": 0,
+			"model": "sonnet",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1434,
+					"max": 0.0546
+				}
+			},
+			"at": "2026-12-09T21:27:17.774Z",
+			"hashes": {
+				"case": "sha256:a73ee013524c968b9f8d60dc679a2be4cffbfa9e8f98c4ef2d2fc011f6d3916b",
+				"scope": "sha256:86e36983726b7721c870f8029981a37e6ef597cd35f40383ce6d49966e9fc27c"
+			}
+		},
 		"review-unresearched": {
 			"scope": "root",
 			"status": "pass",
-			"passed": 3,
+			"passed": 2,
 			"ran": 3,
 			"criteria": {
 				"C3": {
 					"status": "pass",
-					"passed": 3,
+					"passed": 2,
 					"ran": 3,
 					"baseline": {
 						"passed": 0,
@@ -62,27 +272,92 @@
 				},
 				"C4": {
 					"status": "pass",
-					"passed": 3,
+					"passed": 2,
 					"ran": 3,
 					"baseline": {
-						"passed": 0,
+						"passed": 1,
 						"ran": 3
 					}
 				}
 			},
 			"model": "sonnet",
-			"at": "2026-11-16T03:35:32.668Z"
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.278,
+					"max": 0.1114
+				},
+				"baseline": {
+					"runs": 3,
+					"total": 0.2932,
+					"max": 0.1461
+				}
+			},
+			"at": "2026-12-09T21:27:17.774Z",
+			"hashes": {
+				"case": "sha256:89724d7dc3868f74e82eff0e2f010b281afeb492773584e2a082e377f282e380",
+				"scope": "sha256:963f760ba8a2fd85501650f1c279f956beeae83c142e414038fd398010a443e0"
+			}
 		}
 	},
 	"inputs": {
-		"sha256:f694d685c3ad41e787393f2c3bc6fbe99845e925a2dd239c8ecaa39c11d4270d": {
-			"description": "sha256:b8aee1e3751509e555306c7de34e1746dd5e2a93f8c3b75584966a995edaf78a",
+		"sha256:86e36983726b7721c870f8029981a37e6ef597cd35f40383ce6d49966e9fc27c": {
+			"description": "sha256:deb3302f028a7bf405ab0fbd12d512cd0c1c95a8464fcf29d33367a3d6c4cc1e",
+			"description of asset": "sha256:10f8334e9b33528b24e12378edbcec4768483ba1c028d294c250488ab8fc6374",
+			"description of dependency": "sha256:aff6912a6546accf666e497aa540c84b2c17c7388e528af8576ff43dfe6fcd80",
+			"description of instruction": "sha256:fc877c92ef91713c2af2e46f055b84b141975e467b5a49e43e12276cfa3547d6",
+			"description of prose-update": "sha256:93d883259c1b333cce7f066f5909fe5a91941268f8fc0d5a85f09a2ce73f4682",
+			"description of reference": "sha256:49f3338f093715f0a5c363a0ade0e3e21da06843b1fae59cf1ecb3135e81ec14",
+			"description of skill": "sha256:3cfa7bc46edb0eb9200e39b47fb72935ec8d3cd1e2c63ac8c3a28ab5cecdff1a",
+			"description of skillify": "sha256:93fa80f46bd34a259ca59f6712216974b4fe34ce8086215dd942f8466325652f",
+			"description of add-badges": "sha256:2b1cd3a5b3059c9acb7c85aab3f70e9b1e2d689a286ec06bdebe6d9b635a1850",
+			"description of agent-readiness": "sha256:951f569238825bfbe0e89f3e0e6f6de56142f6ebb10f8791c2e6b973dcf78e13",
+			"description of checkpoint": "sha256:c69ae335ff4018a0f5841c33efeb66b118be668e4aeb0dec8ac09575d7fce59e",
+			"description of code-review": "sha256:588051a8c0a90a61a4441f6952e534e539552c154c4371704d23d0f1b5aa723d",
+			"description of commit": "sha256:8d3d364e428d05de8e5d64e73a93dd0059e70cf99970bf0da50e6ce19178f06f",
+			"description of epic": "sha256:c9bd1b3d1ba2020f50dd7f30694b74defb09f8fd93167072f4f885de7558fcb0",
+			"description of fix-security-pr": "sha256:87a2f31c7801808484e86b25be0453acbc8835e2cb285b1542a1ccef1f5d263d",
+			"description of init-buddy": "sha256:f316fcbcc998cd3cdff7b24585d94ce1344527c9e9a733a993d167a9de700cb7",
+			"description of initiative": "sha256:ceb9cc9cbb8cbd4e7e85e1ad7a56c6034fccd0e5a1bcb5bc3c85253402f27eb2",
+			"description of issue": "sha256:02d8c0827706728afbee0dd4e76c5e3e09bea01cb378dcbc75d91b78b0942cbf",
+			"description of llms-txt": "sha256:801e402c7e7cdad4d8f2b1b24b9b060217e0cf3ede6a778f0680bc7b2efbfc65",
+			"description of merge-dep-prs": "sha256:20f27e4c05136c33649a128a33656e3625c2766308b7cccf2434c839cbbeaf28",
+			"description of min-release-age": "sha256:189d1b44555f35a7dfdaf7b454752af900cca77435dd8a252de57e3f4d5771fc",
+			"description of project-tracker": "sha256:479be6b4dc56245525ccdbfe4f005c567439a9bcc923022089183e12e22f2b06",
+			"description of repo": "sha256:5c1df845682a211249159156eac84f6d01612db0fe601f01c55d6622a0d8937b",
+			"description of review-api": "sha256:cfe8a180acde65d4e47f3e421d6cde8996a787889daba3f230c6c22aaf87ab3b",
+			"description of review-permissions": "sha256:1411b4763b9c67c21f8a6a5cacd4e9981501ff7a64523d5d93747243cbfc7023",
+			"description of scaffold": "sha256:67d252ca71e1801e53c9dac6f548d4ab5fe6e41c7f02b9d67c7c3e9e8354e78b",
+			"description of setup-github-repo": "sha256:0a8897218b574a1e7f246db5f56ca3824481d6d5bacfcfc0765c33a87057f403",
+			"description of setup-npm-trusted-publishing": "sha256:120fe552ef970ec94dbf1337fca98049332fa421df04079fbe31d557bb670973",
+			"description of to-question": "sha256:e9af7e2900837613ee28706a26cc7799ac97cd4c818ffd609e3c428bfb31dc48",
+			"description of website": "sha256:ddb540ad745d9a00c780f0dbffaa8dba0bb32e61f16e30177e7cc36ac59f8a39",
+			"description of code": "sha256:deb3302f028a7bf405ab0fbd12d512cd0c1c95a8464fcf29d33367a3d6c4cc1e",
 			"description of config-sdd": "sha256:63029b843bffcdfbe205f58b11dc9939d851707d3b564d9bf843dc97d7c40e44",
-			"description of feature": "sha256:a639e17c94b245294d3dfecb4f1cd982933f6f1dcc07f0f1114031f16bda65b0",
 			"description of hone": "sha256:deb3302f028a7bf405ab0fbd12d512cd0c1c95a8464fcf29d33367a3d6c4cc1e",
-			"description of code": "sha256:0aba09318ebf722acbf8015a265fe8129b266db21457e0ebfb1abcc9d273609e",
+			"description of implement": "sha256:deb3302f028a7bf405ab0fbd12d512cd0c1c95a8464fcf29d33367a3d6c4cc1e",
 			"description of init-sdd": "sha256:deb3302f028a7bf405ab0fbd12d512cd0c1c95a8464fcf29d33367a3d6c4cc1e",
+			"description of sdd": "sha256:9f15b4bf66a8ea2db2ecc7e89fa539adeb882cb0addd26ccd9a277aec12322a5",
 			"description of steer": "sha256:deb3302f028a7bf405ab0fbd12d512cd0c1c95a8464fcf29d33367a3d6c4cc1e",
+			"evals/evals.yaml settings": "sha256:e9826190a024ec3638d6af0e137586e99401493ad1e7180bd9a9d107c2f2ee5d"
+		},
+		"sha256:963f760ba8a2fd85501650f1c279f956beeae83c142e414038fd398010a443e0": {
+			"SKILL.md front matter": "sha256:9b3afd66fbf30f6bce3d7865d744398bba46194051704f955c7155a14e2c2fca",
+			"SKILL.md body": "sha256:2c50cf800428c982031e85da1d2f6ce109d6b3bc227b3e38f26c96e99cff4126",
+			"references/controller.md": "sha256:66b15550eed84a93984970224e09c2389a023f80dc691c4f58d6af5ff81fa571",
+			"references/criteria.md": "sha256:67935c2670364cdf6b2ecd966dc0d9d3735a90692cd288ea2f2d379dd97a0730",
+			"references/decision-graph.md": "sha256:e8f15ba14c64f9b52b848d1e1be1811f7e39cc04196be7fb3618f2e09740875c",
+			"references/preview.md": "sha256:05f8fae47b0520c3a6e0d003010e88668465d3965789c7ffb1ce1ef624a8661d",
+			"references/research.method.default.md": "sha256:7abd5ccd42259a98d8ce3fe12f75675036fedfff50fe8d4665a972093bd47a18",
+			"references/split.md": "sha256:3d576bfd029eb510f8d4950a32fd87ec68cd85ff1a0734dc11f71599c4abf589",
+			"reference research.method": "sha256:5e7955845df97a05bbe8f159c7ec9fde5118866f05ff918e22b04744eed1c784",
+			"reference research.method ## Run": "sha256:4c57e7e044173d97b19f86c6542587ce2b1f913e6b82264ec644fa593f19bc6c",
+			"reference research.method ## Leave": "sha256:f2d9576d55a53bb6255fb363fb08a44cb8ac2c6d07a3180f19115e8c6b37c754",
+			"evals/setup/call-log.mjs": "sha256:aa71cfcbf53bb86eba8e0c879fa83cf08b1720df8c52b49484fc61d88bbbf217",
+			"evals/setup/calls.mjs": "sha256:d602eda66918c781dde6f4da70760825f36d6df5471d995eed0902121826c726",
+			"evals/setup/reconcile-conservative.mjs": "sha256:d7802d3f13634ec7225ade0376a0ae32ecbb44d58f244968dcd104445548ca7f",
+			"evals/setup/reconcile-gone.mjs": "sha256:b42cab7f0b845df064e866f62b45cf867ee44c8200b3fd97e3ace8b7ab4316bd",
+			"evals/setup/reconcile-unsure.mjs": "sha256:eeb766ddb7f0f2327dc0375f03967c199b038ae2b055d93def1c0cf39b762e2b",
 			"evals/evals.yaml settings": "sha256:e9826190a024ec3638d6af0e137586e99401493ad1e7180bd9a9d107c2f2ee5d"
 		}
 	}

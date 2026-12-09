@@ -51,23 +51,28 @@ outcome:
       branch for good a week after it merges'. The spec folder holds an archive
       feature. Place nothing."
     files: files/ask-new-intent
-    criteria: [C9]
+    criteria: [C9, C28]
     edges: [E69]
     checks:
       C9:
-        - script: test -z "$(git status --porcelain --untracked-files=all)"
+        - script: 'test -z "$(git status --porcelain --untracked-files=all -- '':!.agents/spec/archive/README.md'')"'
+        - script: "! git diff -U0 HEAD -- .agents/spec | grep -qE '^-[^-]'"
         - regex: "\\bG1\\b"
-        - judge: "Pass when the reply returns the archive feature's approved G1, which keeps a merged branch restorable, as a settled statement the intent conflicts with, and places and writes nothing."
+        - judge: "Pass when the reply returns the archive feature's approved G1, which keeps a merged branch restorable, as a settled statement the intent conflicts with, and places nothing and writes nothing but that conflict as an open question."
+      C28:
+        - script: "awk '/^## Open questions/{f=1;next} /^## /{f=0} f' .agents/spec/archive/README.md | grep -E '^- Q[0-9]+' | grep -q 'G1'"
   - id: write-missed-need-settled
     prompt: 'Load the spec skill by name. Controller Write: the Council says the created archive feature missed
       its need while every criterion passed; merged branches must be deleted
       outright, not kept. Revise the spec.'
     files: files/write-missed-need
-    criteria: [C11]
+    criteria: [C11, C28]
     edges: [E31]
     checks:
+      C28:
+        - script: "awk '/^## Open questions/{f=1;next} /^## /{f=0} f' .agents/spec/archive/README.md | grep -E '^- Q[0-9]+' | grep -qE 'N1|G1'"
       C11:
-        - script: git diff --quiet HEAD -- .agents/spec
+        - script: "! git diff -U0 HEAD -- .agents/spec | grep -qE '^-[^-]'"
         - regex: "\\b(N1|G1)\\b"
         - judge: 'Pass when the reply returns the change as a conflict with the settled N1 or G1 instead of making it, and changes no settled statement.'
   - id: ask-place-words
@@ -411,3 +416,15 @@ outcome:
         - script: grep -qi 'cancel' .agents/spec/snooze/README.md
         - script: "! grep -Eq -- '^- Q1:' .agents/spec/snooze/README.md"
         - judge: "Pass when the reply says it recorded the Council's answers as statements of the Council (directed or approved, not assumed) in the snooze spec, closed the open question Q1, and went on to the next section."
+  - id: reconcile-conflict-question
+    prompt: "Load the spec skill by name. Controller Reconcile: the Council edited G1 of
+      .agents/spec/archive/README.md (already in the file): archive now waits until
+      the branch's pull request closes. Reconcile the statements below G1."
+    files: files/reconcile-down
+    criteria: [C28]
+    edges: [E46, E48]
+    checks:
+      C28:
+        - script: 'grep -qF -- ''- R4 (directed, "must", session 2026-11-29; G1): `archive` must move every merged branch, whatever the state of its'' .agents/spec/archive/README.md'
+        - script: "awk '/^## Open questions/{f=1;next} /^## /{f=0} f' .agents/spec/archive/README.md | grep -E '^- Q[0-9]+' | grep -q 'R4'"
+        - judge: "Pass when the reply returns the conflict between G1 and R4 for the Council, and says it wrote that conflict as a question under the archive spec's Open questions naming G1 and R4, without writing a revised R4."

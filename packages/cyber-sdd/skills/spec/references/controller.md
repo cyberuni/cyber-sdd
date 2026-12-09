@@ -60,12 +60,15 @@ source, and deciding words each part would carry.
 
 ### Ask on a new feature's intent
 
-When the intent is for a feature the project does not have, place nothing and write nothing. Read the purpose and
+When the intent is for a feature the project does not have, place nothing and write nothing but the open question of
+item 3. Read the purpose and
 goals of each existing spec, and return:
 
 1. Each existing feature whose purpose or goals the intent overlaps, or that none does.
 2. Whether the intent states a single purpose. When it does not, list each purpose you read in it.
 3. Each settled statement of the spec set the intent conflicts with, as a conflict, or that it conflicts with none.
+   Write each conflict as an open question, as [Conflicts with a settled statement](#conflicts-with-a-settled-statement)
+   says; it is the one thing this Ask writes.
 
 ### Ask on an edit to an existing feature
 
@@ -98,7 +101,8 @@ Two Writes carry more than intent. Each names the outcome it came from.
 
 1. **A missed need.** The Council says a created feature missed its need, and every criterion passed. Revise the
    feature's intent or criteria to cover the need, following the Write mode, and return references to each criterion
-   you added or changed. A change you would make to a settled statement is not made: return it as a conflict.
+   you added or changed. A change you would make to a settled statement is not made: return it as a conflict, and
+   write it as an open question, as [Conflicts with a settled statement](#conflicts-with-a-settled-statement) says.
 2. **A failed verdict with evidence.** The Write carries evidence that an unsettled statement, not the code, was
    wrong. Revise that statement, record the evidence on it as the States section says, and return the revision, naming
    the statement, for the workflow's hand-off. With no such evidence, revise nothing, and say that no statement was
@@ -175,7 +179,9 @@ Receives a change that landed in the spec set, or statements induced from code.
    evidence; when tentative statements conflict and nothing carries evidence that either is wrong, change neither:
    write the conflict under the spec's Open questions, and the spec is not ready until the Council answers. Return any
    conflict that holds a settled statement, naming only the smallest set of statements
-   that conflict, so the workflow takes it to the Council.
+   that conflict, so the workflow takes it to the Council, and write it as an open question, as
+   [Conflicts with a settled statement](#conflicts-with-a-settled-statement) says (`spec.spec.md` E48; the Council
+   2026-12-09, Q231 O357).
 4. Keep the rung consistent. Have a fresh subagent that did not write the spec review its consistency and its
    structure, with the Architect's instructions when you have them. The Oracle's review of every touched feature
    is the workflow's, not yours. The reviewer is read-only: it only reports what is wrong in the rung the change
@@ -190,6 +196,19 @@ conservative when every settled criterion keeps its ID and is the same statement
 `node <this skill's folder>/scripts/rules.mjs conservative <spec> --before <rev>` (`src/spec/conservative.spec.md`), which names each settled criterion that is gone or no longer settled, and when it answers `undecided` for
 a settled criterion with other words, decide whether it is the same statement, and when you cannot tell, return that question for the Council instead of judging it); the unsettled statements the result rests on,
 tentative first.
+
+## Conflicts with a settled statement
+
+A conflict that holds a settled statement, found by an Ask, a Write, or a Reconcile, is returned for the Council and
+also written as an open question, so the spec does not read as ready while it stands (`spec.spec.md` E31, E46, E48,
+E69; the Council 2026-12-09, Q231 O357):
+
+1. Take the next free ID with `node <this skill's folder>/scripts/rules.mjs next-id <README.md> Q`, and add
+   `- Q<n>: <the conflict>` under Open questions of the spec the change is for, or, while that spec does not exist
+   yet, of the spec that holds the settled statement. Name each statement in the conflict: by its ID and spec when it
+   has one, and a change that has none by where its words are (the session, a commit, or an issue). Do not write the
+   conflicting statement itself: it waits for the Council's answer.
+2. When a Write carries the Council's answer, place what it decided, and remove that question.
 
 ## Verdict record
 

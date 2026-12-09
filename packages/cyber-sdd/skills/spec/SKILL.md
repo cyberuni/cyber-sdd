@@ -338,3 +338,6 @@ criteria reference are written `spec C1` to `spec C10`.
   none, and drafted no section after one whose questions were unanswered.
 - **C27.** A Write that carried the Council's answers to returned questions recorded them as the Council's statements
   before it drafted the next section.
+- **C28.** Each conflict that holds a settled statement, returned by an Ask, a Write, or a Reconcile, was also written
+  as a `Q<n>` under the Open questions of the spec the change is for, naming each statement in the conflict, and the
+  conflicting statement itself was not written; a Write carrying the Council's answer removed that question.

@@ -71,9 +71,10 @@ the Council. A subagent's calls to `spec` place only induced or assumed statemen
    backfilling, reviewing, splitting, or previewing a design spec, [spec work](references/spec.md). Implementing
    criteria, starting from code, fixing a failing check, and deriving tests need no file here: `implement` carries
    them.
-4. **Ask the Council only what an agent may not decide.** These go to the Council, and nothing is written until it
+4. **Ask the Council only what an agent may not decide.** These go to the Council, and no statement is written until it
    answers: a conflict with a settled statement, naming only the smallest set of statements that conflict, with its
-   answer sent back to `spec`'s Write as approved (E11); a purpose or goal induced from code, before the spec gate
+   answer sent back to `spec`'s Write as approved (E11), while `spec` holds the conflict as an open question of the
+   spec, so the spec is not ready until that Write removes it (Q231 O357); a purpose or goal induced from code, before the spec gate
    (E16); a choice of scope, such as which feature a change belongs to. An unsettled statement that contradicts a
    settled one is not among them: `spec` revises it, with the evidence recorded. The Council's go-ahead to continue
    without asking covers only what an agent may decide.

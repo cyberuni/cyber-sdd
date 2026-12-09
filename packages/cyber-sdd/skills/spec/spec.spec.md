@@ -254,7 +254,7 @@ flowchart TD
   S -->|E16: a single purpose| one[Returned as stating a single purpose]
   S -->|E17: not a single purpose| many[Returned as not stating one, listing each purpose read in it]
   C([The intent, against each settled statement of the spec set])
-  C -->|E69: it conflicts with a settled statement| conf[That statement is returned as a conflict]
+  C -->|E69: it conflicts with a settled statement| conf[That statement is returned as a conflict, and written as an open question]
   C -->|E73: it conflicts with none| nconf[Returned that it conflicts with no settled statement]
 ```
 
@@ -264,12 +264,13 @@ flowchart TD
 - E16 (induced, from R122, induced from parent R10, UC1.3): an intent that states a single purpose is
   returned as such.
 - E17 (induced, from R122): an intent that does not state a single purpose returns each purpose read in it.
-- E69 (directed, the Council 2026-12-01, Q102): an intent that conflicts with a settled statement returns that
-  statement as a conflict.
+- E69 (directed, the Council 2026-12-01, Q102; revised by the Council 2026-12-09, Q231 O357; was: an intent that
+  conflicts with a settled statement returns that statement as a conflict.): an intent that conflicts with a settled
+  statement returns that statement as a conflict; it is also written as a question under the Open questions of the spec the change is for (or, while that spec does not exist yet, of the spec that holds the settled statement), naming each statement in the conflict and not writing the conflicting statement itself, and the question is removed when the Council answers.
 - E73 (directed, the Council 2026-12-01, Q102): an intent that conflicts with no settled statement returns that it
   conflicts with none.
 
-On this Ask the controller places nothing and writes nothing (induced; from R122).
+On this Ask the controller places nothing and writes nothing but the question of E69 (induced, from R122; revised by an agent from the Council's decision Q231 O357, 2026-12-09; was: On this Ask the controller places nothing and writes nothing).
 
 ### Edit to an existing feature
 
@@ -332,12 +333,12 @@ On this Ask the controller places nothing and writes nothing (induced; from R140
 flowchart TD
   Mn([A Write with a need the Council says a created feature missed, every criterion passed])
   Mn -->|E30: the revision changes no settled statement| rev[Intent or criteria revised, with references to each criterion added or changed returned]
-  Mn -->|E31: the revision would change a settled statement| conf[Not made, and returned as a conflict]
+  Mn -->|E31: the revision would change a settled statement| conf[Not made, returned as a conflict, and written as an open question]
 ```
 
 - E30 (induced, from R123, induced from parent R12, UC1.5): the feature's intent or criteria are
   revised to cover the need, and references to each criterion added or changed are returned.
-- E31 (induced, from R123): a change to a settled statement is not made, and is returned as a conflict.
+- E31 (induced, from R123; revised by the Council 2026-12-09, Q231 O357; was: a change to a settled statement is not made, and is returned as a conflict.): a change to a settled statement is not made, and is returned as a conflict; it is also written as a question under the Open questions of the spec the change is for (or, while that spec does not exist yet, of the spec that holds the settled statement), naming each statement in the conflict and not writing the conflicting statement itself, and the question is removed when the Council answers.
 
 ### Failed verdict
 
@@ -421,19 +422,20 @@ flowchart TD
 flowchart TD
   B([A statement below a changed one, deriving from it])
   B -->|E45: unsettled, and it no longer agrees| rev[Revised to agree, as induced from the changed one, and the revision recorded]
-  B -->|E46: settled, and it no longer agrees| conf[Unchanged, and returned to the workflow as a conflict]
+  B -->|E46: settled, and it no longer agrees| conf[Unchanged, returned to the workflow as a conflict, and written as an open question]
   B -->|E47: it still agrees| keep[Unchanged]
 ```
 
 - E45 (directed, from R88, parent R56): an unsettled statement below a changed one that no longer agrees is revised to
   agree with it, as induced from it, and the revision is recorded.
-- E46 (directed, from R88, parent R53): a settled statement that no longer agrees is returned to the workflow as a
-  conflict.
+- E46 (directed, from R88, parent R53; revised by the Council 2026-12-09, Q231 O357; was: a settled statement that no
+  longer agrees is returned to the workflow as a conflict.): a settled statement that no longer agrees is returned to
+  the workflow as a conflict; it is also written as a question under the Open questions of the spec the change is for (or, while that spec does not exist yet, of the spec that holds the settled statement), naming each statement in the conflict and not writing the conflicting statement itself, and the question is removed when the Council answers.
 - E47 (directed, from R88): a statement that still agrees is not changed.
 
 | Edge | The statements in a conflict | Changed by the agent |
 | --- | --- | --- |
-| E48 | one is settled | none: returned as a conflict for the Council, naming only the smallest set of statements that conflict |
+| E48 | one is settled | none: returned as a conflict for the Council, naming only the smallest set of statements that conflict, and written as a question under the spec's Open questions until the Council answers |
 | E49 | all unsettled, the lowest-ranked is assumed | that assumed one |
 | E50 | all unsettled, none assumed, the lowest-ranked is induced | that induced one |
 | E51 | all tentative, and the call carries evidence | a tentative one, with the evidence recorded |
@@ -441,8 +443,10 @@ flowchart TD
 | E74 | two or more induced share the lowest rank | the older induction, which the newer overrides |
 | E53 | two or more of another unsettled state share the lowest rank | the older one, which the newer overrides |
 
-- E48 (approved, from R80, parent R53, R67): a conflict that holds a settled statement is not repaired by an agent,
-  and goes to the Council naming only the smallest set of statements that conflict.
+- E48 (approved, from R80, parent R53, R67; revised by the Council 2026-12-09, Q231 O357; was: a conflict that holds a
+  settled statement is not repaired by an agent, and goes to the Council naming only the smallest set of statements
+  that conflict.): a conflict that holds a settled statement is not repaired by an agent, and goes to the Council
+  naming only the smallest set of statements that conflict; it is also written as a question under the Open questions of the spec the change is for (or, while that spec does not exist yet, of the spec that holds the settled statement), naming each statement in the conflict and not writing the conflicting statement itself, and the question is removed when the Council answers.
 - E49 (approved, from R80): an agent repairs a conflict by changing the lowest-ranked statement, assumed first.
 - E50 (approved, from R80, R96): with no assumed statement in it, the induced one is changed.
 - E51 (approved, from R80, parent K7): with only tentative statements in it, a tentative one is changed, and only with

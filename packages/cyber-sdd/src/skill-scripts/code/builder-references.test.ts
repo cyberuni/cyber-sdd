@@ -1,0 +1,36 @@
+// Edges of code.spec.md that the files of the skill decide exactly (E119 to E121): each Builder reference is declared,
+// shipped as a default, taken by set and variant in step 4, and listed in config-sdd.
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { describe, expect, it } from 'vitest'
+
+const skills = resolve(import.meta.dirname, '../../../skills')
+const read = (path: string) => readFileSync(resolve(skills, path), 'utf8')
+const codeSkill = read('code/SKILL.md')
+const defaultOf = (name: string) => read(`code/references/${name}.default.md`)
+const references = ['sdd.builder.code', 'sdd.builder.code.test', 'sdd.builder.agent.skill', 'sdd.builder.agent.test']
+
+describe('the Builder references of the code skill', () => {
+	it('code E119: each reference is declared, taken by set and variant in step 4, and listed in config-sdd', () => {
+		const declared = /references: "([^"]*)"/.exec(codeSkill)?.[1].split(' ')
+		const configSdd = read('config-sdd/SKILL.md')
+		expect(codeSkill).toContain('`sdd.builder.<set>[.<variant>]`')
+		for (const name of references) {
+			expect(declared).toContain(name)
+			expect(codeSkill).toContain(`references/${name}.default.md`)
+			expect(configSdd).toContain(`| \`${name}\` |`)
+		}
+		expect(codeSkill).not.toContain('sdd.skill-method')
+	})
+	it('code E120: the defaults for the code and its tests read the stack from the repository and title a test by its edge', () => {
+		expect(defaultOf('sdd.builder.code')).toContain('Read the stack')
+		expect(defaultOf('sdd.builder.code')).toContain('by path')
+		expect(defaultOf('sdd.builder.code.test')).toContain('`<spec> E<n>: ...`')
+		expect(defaultOf('sdd.builder.code.test')).toContain('by path')
+	})
+	it('code E121: the default for a skill evals follows sdd.builder.agent.skill and the skill skill of cyber-agentkit', () => {
+		const text = defaultOf('sdd.builder.agent.test')
+		expect(text).toContain('`sdd.builder.agent.skill`')
+		expect(text).toContain('`skill` skill of `cyber-agentkit`')
+	})
+})

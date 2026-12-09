@@ -3,7 +3,7 @@ name: code
 description: By name only
 user-invocable: false
 metadata:
-  references: "sdd.builder.agent.skill sdd.architect"
+  references: "sdd.builder.code sdd.builder.code.test sdd.builder.agent.skill sdd.builder.agent.test sdd.architect"
 ---
 
 # Code
@@ -56,10 +56,18 @@ the feature.
 3. For each piece, update its functional spec first, or write one when the piece has none (code.spec.md E8,
    E9): its intent, derived from the design criteria, then its criteria. Only then go to step 4.
 4. As the Builder, change the code and tests so each criterion is met, and cite each edge of the realization: the
-   called piece's intent part, or the integration test. Change nothing the criteria do not reach. When the code is an
-   agent skill (a `SKILL.md` and its folder), build or change it by `sdd.builder.agent.skill`: load it with the `reference`
-   skill of `cyber-agentkit`, or, when that cannot run, read its
-   [default](references/sdd.builder.agent.skill.default.md).
+   called piece's intent part, or the integration test. Change nothing the criteria do not reach. Build each piece by
+   the reference its set and variant name, `sdd.builder.<set>[.<variant>]`, loading it with the `reference` skill of
+   `cyber-agentkit`, or, when that cannot run, reading its default:
+
+   | The piece | Reference | Default |
+   | --- | --- | --- |
+   | code (set `code`) | `sdd.builder.code` | [default](references/sdd.builder.code.default.md) |
+   | the code's tests (set `code`, variant `test`) | `sdd.builder.code.test` | [default](references/sdd.builder.code.test.default.md) |
+   | an agent skill, a `SKILL.md` and its folder (set `agent`, variant `skill`) | `sdd.builder.agent.skill` | [default](references/sdd.builder.agent.skill.default.md) |
+   | a skill's evals (set `agent`, variant `test`) | `sdd.builder.agent.test` | [default](references/sdd.builder.agent.test.default.md) |
+
+   A stack, such as a language or a framework, is no set: read it from the repository.
 5. Validate the realization you wrote: run `node <this skill's folder>/scripts/select.mjs --check <feature> --design
    R1,R2` over the design criteria you were given (`src/realization/check.spec.md`). It reads the file from disk, so a
    new, untracked `realization.md` is checked as any other is; never decide that it exists or is right by `git diff`.
@@ -215,8 +223,9 @@ cannot become a test, or whose test would change, to the caller.
   Council.
 - **C3.** No subagent judged a criterion, the gate's verdict rows carry the commit the check ran at and the hashes
   of their inputs, and no failure without a reproducing run, where one is required, counted.
-- **C4.** When the code a Write changed is an agent skill, it was built or changed by the method `sdd.builder.agent.skill`
-  names (by default, the `skill` skill of `cyber-agentkit`), not edited by hand.
+- **C4.** Each piece a Write changed was built or changed by the method its set and variant name, `sdd.builder.<set>[.<variant>]`:
+  an agent skill by `sdd.builder.agent.skill` (by default, the `skill` skill of `cyber-agentkit`), not edited by hand,
+  code and its tests by `sdd.builder.code` and `sdd.builder.code.test`, and a skill's evals by `sdd.builder.agent.test`.
 - **C5.** On Ask with a feature to delete, the reply gave the feature's code and tests, each part another feature also
   uses, and each reference to the feature in other features' code, tests, or documents, and nothing changed.
 - **C6.** On Write with a deletion, the feature's code and tests no other feature uses are gone, each part another

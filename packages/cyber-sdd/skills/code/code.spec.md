@@ -164,15 +164,21 @@ flowchart TD
   plan[The Architect plans the split from the design criteria and the architecture concerns, and writes the realization]
   plan -->|E8: the piece has a functional spec| upd[Its functional spec is updated: intent, then criteria]
   plan -->|E9: the piece has none| add[Its functional spec is written: intent, then criteria]
-  upd --> kind{Is the piece's code an agent skill?}
+  upd -->|E119: each piece's reference is picked by its set, code or agent, and variant, skill or test| kind{Is the piece's code an agent skill?}
   add --> kind
   kind -->|E10: no| code[Its code and tests change to meet its criteria]
+  code -->|E120: its code| bcode[Written by the method sdd.builder.code names]
+  code -->|E120: its tests| btest[Written by the method sdd.builder.code.test names]
   kind -->|E11: yes| method{What does sdd.builder.agent.skill name?}
   method -->|E12: the shipped default| agentkit[Built or changed by the skill skill of cyber-agentkit]
   method -->|E13: a repository or a user replaced it| custom[Built or changed by the method it names]
-  code --> ret[Returns the files and symbols changed; the realization holds the collaboration graphs]
+  bcode --> ret[Returns the files and symbols changed; the realization holds the collaboration graphs]
+  btest --> ret
+  agentkit -->|E121: the skill's evals| ev[Written by the method sdd.builder.agent.test names, which by default follows sdd.builder.agent.skill]
+  custom -->|E121: the skill's evals| ev
   agentkit --> ret
   custom --> ret
+  ev --> ret
 ```
 
 - E8 (directed, the Council 2026-11-30, P33, from R163, R164): the Architect decides which pieces change or are
@@ -192,6 +198,16 @@ flowchart TD
 - E13 (directed, the Council 2026-11-30, from R128; revised by an agent from the Council's decision Q239 O378,
   2026-12-09, parent R240; was: the reference `sdd.skill-method`): a repository or a user that replaced the reference through
   `config-sdd` gets the method it names.
+- E119 (directed, the Council 2026-12-09, from parent R239, R240, R241): the Builder takes each piece's reference by the
+  piece's set, `code` or `agent`, and its variant, `skill` or `test`, as `sdd.builder.<set>[.<variant>]`; a stack, such
+  as a language or a framework, is no set, and the Builder reads it from the repository. The reference for a kind a
+  repository has not replaced is the plugin's default.
+- E120 (directed, the Council 2026-12-09, from parent R239, R241): code that is not an agent skill is written by the
+  method the reference `sdd.builder.code` names, and its tests by the method `sdd.builder.code.test` names. A
+  repository's copy of either may say how each part of the repository is built or tested, by path.
+- E121 (directed, the Council 2026-12-09, from parent R241): the evals of an agent skill are written by the method the
+  reference `sdd.builder.agent.test` names, whose default follows `sdd.builder.agent.skill`: the `skill` skill of
+  `cyber-agentkit` writes the evals along with the skill.
 
 ### Black-box outcome
 

@@ -3,7 +3,7 @@ name: config-sdd
 description: "Shows or changes how the SDD plugin behaves in this repository or for you alone. Configure SDD, add the Oracle's or the Architect's own instructions, change how explore builds or which model does the writing, set a value such as `flakyReruns`, or show the current SDD settings, as in \"/config-sdd add our layering rules for the Architect\" or \"/config-sdd show\"."
 argument-hint: "[show | <setting> <change>]"
 metadata:
-  references: "sdd.oracle sdd.architect sdd.explore-method sdd.delegation sdd.builder.agent.skill sdd.controllers sdd.workflows research.method"
+  references: "sdd.oracle sdd.architect sdd.explore-method sdd.delegation sdd.builder.code sdd.builder.code.test sdd.builder.agent.skill sdd.builder.agent.test sdd.controllers sdd.workflows research.method"
 ---
 
 # Config SDD
@@ -20,7 +20,10 @@ applies to every skill that reads it, not to one skill.
 | `sdd.architect` | what each rung a change touches is checked against for the architecture | the workflow skills, writing and gates |
 | `sdd.delegation` | which steps run on a subagent, and on which model | the entry point (`sdd`) and the workflow (`implement`) |
 | `sdd.explore-method` | when and how explore builds while it writes the spec | the entry point (`sdd`), explore |
+| `sdd.builder.code` | how the Builder writes code, and by path how each part of the repository is built | `code`: write |
+| `sdd.builder.code.test` | how the Builder writes the code's tests | `code`: write |
 | `sdd.builder.agent.skill` | how the Builder builds or changes an agent skill in the implementation | `code`: write |
+| `sdd.builder.agent.test` | how the Builder writes a skill's evals; by default it follows `sdd.builder.agent.skill` | `code`: write |
 | `sdd.controllers` | the skill that is the spec controller and the one that is the implementation controller, by name | the entry point (`sdd`) and the workflow (`implement`) |
 | `sdd.workflows` | the skill each workflow the lookup lists runs as, by name | the entry point (`sdd`) |
 | `research.method` | how a spec's idea, feasibility, and prior art are researched | `spec`: write |

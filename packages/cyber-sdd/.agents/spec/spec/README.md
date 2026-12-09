@@ -3,7 +3,7 @@
 A feature's spec states what it must do in terms an outsider can check. (induced)
 
 > Placeholder, induced from the `sdd:spec` skill. Its own skill, `spec`, called by name by the `sdd` entry point and the [implement](../implement/README.md)
-> workflow for the statements (not user-invocable, R216). Owns the spec gate. Commands that change no behavior, such as `split`, do not hand off to
+> workflow for the statements (not user-invocable, R216). Owns spec readiness (parent K14; was: the spec gate, renamed by the Council's decision Q230 O354). Commands that change no behavior, such as `split`, do not hand off to
 > [code](../code/README.md).
 
 ## Use cases

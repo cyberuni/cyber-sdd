@@ -1,17 +1,19 @@
 # Implement
 
-A spec that passes its gate is carried into the code and tests that realize it, with the least input from the
-Council. (assumed, from parent R222, R231, R232; Q226 O346)
+A spec that is ready (parent K14) is carried into the code and tests that realize it, with the least input from the
+Council. (assumed, from parent R222, R231, R232; Q226 O346; revised by an agent from the Council's decision Q230
+O354, 2026-12-09; was: A spec that passes its gate is carried ...)
 
-Terms K1 to K13 are in the parent, [SDD](../README.md), and hold here, with its goals, non-goals, and actors A1 and A4.
+Terms K1 to K14 are in the parent, [SDD](../README.md), and hold here, with its goals, non-goals, and actors A1 and A4.
 
 ## What
 
 `implement` is the narrow workflow from `{spec}` to `{code, test}` (parent R222, R223). The entry point, `sdd`, runs it
-by name once the spec set it reads has passed its gate (parent R231, R232), and it routes the change between the
+by name once the spec set it reads is ready (parent K14, R231, R232), and it routes the change between the
 controllers `spec` and `code`: down from the spec's criteria to the code and tests, and up from code that changed to
 the statements `spec` places as induced (parent R228). It runs the Oracle (parent R230). It never writes its inputs.
-(assumed, Q226 O346)
+(assumed, Q226 O346; "has passed its gate" revised to "is ready" by an agent from the Council's decision Q230 O354,
+2026-12-09)
 
 The plugin's use cases, which this spec held until the Council moved them to the parent (the Council 2026-12-09,
 Q226 O346), are realized by the composition of `sdd`, `spec`, `implement`, and `code`. This spec keeps the workflow's

@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { formatInputs, hashInputs } from './hash.js'
-import { knownIssues, markStaleness, verdictRowStaleness } from './read.js'
+import { knownIssues, markStaleness, readinessStaleness, verdictRowStaleness } from './read.js'
 
 let root: string
 const put = (path: string, text: string) => {
@@ -221,5 +221,54 @@ describe('the known issues of a feature', () => {
 			functional(['| R1 | t | known-issue | abc | 2026-12-01 |  |  | later | a.md@aaaaaaaaaaaa |']),
 		)
 		expect(knownIssues(root, ['src'])).toHaveLength(1)
+	})
+})
+
+describe('a spec readiness row (read.spec.md UC3)', () => {
+	const spec = '.agents/spec/archive/README.md'
+	const record = (cell: string) =>
+		[
+			'# Verdicts: archive',
+			'',
+			'| Criterion | Verdict | Judged | Date | Commit | Reason | Inputs |',
+			'| --- | --- | --- | --- | --- | --- | --- |',
+			'',
+			'## Readiness',
+			'',
+			'| Spec | Sections | Date | Commit | Inputs |',
+			'| --- | --- | --- | --- | --- |',
+			`| ${spec} | Criteria | 2026-12-09 | abc1234 | ${cell} |`,
+			'',
+		].join('\n')
+	it('E13: the row stands while the spec hashes as recorded, whatever else changed', () => {
+		put(spec, '- R1 (directed) one\n')
+		put('.agents/spec/archive/verdicts.md', record(inputs(spec)))
+		put('src/a.ts', 'changed')
+		expect(readinessStaleness(root, '.agents/spec/archive/verdicts.md', spec)).toMatchObject({
+			recorded: true,
+			stale: false,
+			sections: 'Criteria',
+			next: 'the spec is ready',
+		})
+	})
+	it('E14: no record, or no readiness row, is no standing record: stale, not an error', () => {
+		put(spec, '- R1 (directed) one\n')
+		expect(readinessStaleness(root, '.agents/spec/archive/verdicts.md', spec)).toMatchObject({
+			recorded: false,
+			stale: true,
+		})
+		put('.agents/spec/archive/verdicts.md', design([]))
+		expect(readinessStaleness(root, '.agents/spec/archive/verdicts.md', `./${spec}`)).toMatchObject({
+			recorded: false,
+			stale: true,
+		})
+	})
+	it('E15: the row is stale once the spec statements hash differently', () => {
+		put(spec, '- R1 (directed) one\n')
+		put('.agents/spec/archive/verdicts.md', record(inputs(spec)))
+		put(spec, '- R1 (directed) one, reworded\n')
+		const r = readinessStaleness(root, '.agents/spec/archive/verdicts.md', spec)
+		expect(r).toMatchObject({ recorded: true, stale: true, changed: [spec] })
+		expect(r.next).toMatch(/check readiness/)
 	})
 })

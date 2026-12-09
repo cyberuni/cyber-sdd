@@ -19,6 +19,8 @@ criteria in its vitest tests (parent R194). A row the Council gave, `declined` o
 - A1 (induced, from `read.ts`) `implement`, which sends the Oracle's thin marks that still stand with the Ask for verdicts, and lists a feature's
   known issues when work on it resumes.
 - A2 (induced, from `read.ts`) `code`, which checks a standing row before trusting it.
+- A3 (assumed, from Q227 O353) `sdd`, the interpreter, which reads whether a spec's readiness record stands before
+  the lookup.
 
 ## Use cases
 
@@ -49,6 +51,18 @@ criteria in its vitest tests (parent R194). A row the Council gave, `declined` o
 - **serves:** session#R47
 - **Extensions:** none.
 
+### UC3 — Decide whether a spec's readiness record still stands (A3)
+
+- **Trigger:** a request changed no set, and the interpreter reads whether the spec is still ready before the lookup
+  (sdd R237).
+- **Entry node:** `Y` in the read flowchart.
+- **Entry points:** `rules.mjs stale --file <record> --ready --spec <design spec>` (primary).
+- **Inputs:** the design spec's record and the spec; the spec is read as it is now.
+- **Success:** whether a readiness row is recorded for the spec, and whether it still stands, with what the caller does
+  next.
+- **serves:** sdd#R237
+- **Extensions:** none.
+
 ## Decision graph
 
 ```mermaid
@@ -67,6 +81,10 @@ flowchart TD
   K -->|E6: no row does| no[None listed]
   K -->|E7: a folder| fd[Searched for verdicts.md and name.verdicts.md files]
   K -->|E8: a stale row| st[Listed all the same]
+  Y([A spec's readiness row])
+  Y -->|E13: the spec's statements hash as recorded| ys[It stands: the spec is ready]
+  Y -->|E14: no record, or no row for the spec| yn[No standing record: check readiness]
+  Y -->|E15: the statements hash differently| yst[Stale: check readiness]
 ```
 
 - E1 (induced, from code.spec.md record paragraph, parent R82, R196) a verdict row, except E9's, stands only while every input it
@@ -97,3 +115,9 @@ flowchart TD
 - E12 (assumed) a row with no part entry for its criterion is decided conservatively: a change to a whole Markdown
   file it hashed, taken to be its spec file, counts as a statement change (E11); a row that hashes neither a part nor a
   Markdown file, or records no hashes, does not stand, and `unknown` is true.
+- E13 (directed, the Council 2026-12-09, Q227 O353) a readiness row stands while the spec's statements hash as
+  recorded, whatever commits came since, and the reply says the spec is ready.
+- E14 (assumed, from Q227 O353) a spec with no record, or with no readiness row in it, has no standing record: it reads
+  as stale, not as an error, and the reply says to check readiness.
+- E15 (directed, the Council 2026-12-09, Q227 O353) a readiness row is stale when the spec's statements hash
+  differently, and the reply says to check readiness.

@@ -1,0 +1,66 @@
+---
+implements:
+  - ../../.agents/spec/README.md
+  - ../../skills/spec/spec.spec.md
+tests:
+  - ready.test.ts
+---
+
+# Ready: whether a design spec is ready before code is built from it
+
+The functional spec of the rule `spec` runs as `scripts/rules.mjs ready` (parent K14, R238). Spec readiness is the
+check a design spec passes before any workflow builds from it, distinct from the gate of parent K9, which is decided
+from verdicts after `implement` has run. It is deterministic: `validate --ready` (`validate.spec.md`) over the
+sections the change touched, and every open question, which now holds each pending conflict with a settled statement
+(`spec.spec.md` E48). So it needs no judgment, and is its own piece, with its code in `src/spec/ready.ts` and its
+criteria in its vitest tests (parent R194). Recording a passing check is `src/verdicts/record.spec.md`'s readiness row,
+and whether that row still stands is `src/verdicts/read.spec.md`'s.
+
+- A1 (directed, the Council 2026-12-09, Q230 O354) `spec`, which checks readiness after a Write or Reconcile that
+  changed the spec set, and records a passing check.
+- A2 (directed, the Council 2026-12-09, Q227 O353) `sdd`, the interpreter, which runs no workflow lookup until the
+  spec is ready.
+
+## Use cases
+
+### UC1 — Check whether a design spec is ready (A1, A2)
+
+- **Trigger:** a change touched the spec set, or a request that changed no set finds no standing readiness record.
+- **Entry node:** `R` in the readiness flowchart.
+- **Entry points:** `rules.mjs ready <spec> [--sections <title>,<title>...] [--kind child|standalone]` (primary), and
+  `rules.mjs record ready --file <verdicts.md> --spec <spec> [--sections ...]`, which records it when it passes.
+- **Inputs:** the design spec folder or its README.md, and the titles of the `##` sections the change touched.
+- **Success:** ready or not ready, with each reason by its check and line, and the open questions kept open by the
+  Council, which do not count.
+- **serves:** parent#R238
+- **Extensions:**
+  - UC1.1 (assumed) A section named is not in the spec: nothing is decided, and the error names it (E7).
+
+## Decision graph
+
+```mermaid
+flowchart TD
+  R([A design spec, and the sections the change touched])
+  R -->|E1: validate --ready finds no failing check that counts| ok[Ready]
+  R -->|E2: a failing check that counts| no[Not ready, with each reason]
+  R -->|E3: a finding outside the sections touched| skip[Does not count]
+  R -->|E4: an open question, wherever the change was| oq[Counts]
+  R -->|E5: an open question kept open by the Council| kept[Listed, does not count]
+  R -->|E6: V7, V8, V10, V11, V12| nr[Never read]
+  R -->|E7: a section named that the spec lacks| err[An error naming it]
+```
+
+- E1 (directed, the Council 2026-12-09, Q230 O354) a spec is ready when `validate --ready` reports no failing check
+  that counts; the reply says ready, with no reason.
+- E2 (directed, the Council 2026-12-09, Q230 O354) a failing check that counts makes the spec not ready, and each of its
+  findings is a reason, with its check and its line; the command fails.
+- E3 (assumed, from Q230 O354 "for the sections the change touched") with `--sections`, a finding counts only when its
+  line is in one of the named `##` sections, or when it names no line, as a missing section or a removed ID does; with
+  no `--sections`, every finding counts.
+- E4 (assumed, from Q230 O354 and Q231 O357) every open question counts, whatever sections were touched, since a
+  pending conflict with a settled statement is written there and holds the whole spec back.
+- E5 (directed, the Council 2026-12-09, O362) an open question marked kept open (`validate.spec.md` E23) does not
+  count, and the reply lists it.
+- E6 (directed, the Council 2026-12-09, Q230 O354, "deterministic, not a judgment") V7 and V8 take judgment, and V10,
+  V11, and V12 need a condition readiness does not give, so none of them is read.
+- E7 (assumed) a section named that the spec does not have is an error, so a mistyped title never reads as ready.

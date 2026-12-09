@@ -3,6 +3,8 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { Failed } from '../skill-scripts/cli.js'
+import { commands } from '../skill-scripts/rules.js'
 import { columns, parseRecord, recordName, writeRow } from './record.js'
 
 let root: string
@@ -241,5 +243,42 @@ describe('verdict record rows', () => {
 	it('E25: a declined row carries the run beside it in its reason', () => {
 		writeRow(fn({ verdict: 'declined', reason: 'declined by the Council; run: holds' }))
 		expect(rows(FN).verdicts[0]).toMatchObject({ Verdict: 'declined', Reason: 'declined by the Council; run: holds' })
+	})
+	it('E26: a readiness row sits in the Readiness section, keyed by the spec, hashing the spec file alone', () => {
+		writeRow(design())
+		const spec = '.agents/spec/archive/README.md'
+		const first = writeRow({ file: DS, kind: 'ready', spec, sections: ['Criteria'], root, date: '2026-12-09' })
+		expect(first.action).toBe('added')
+		expect(first.row).toMatchObject({ Spec: spec, Sections: 'Criteria', Date: '2026-12-09' })
+		expect(first.row?.Inputs).toMatch(/^\.agents\/spec\/archive\/README\.md@[0-9a-f]{12}$/)
+		const text = read(DS)
+		expect(text).toContain('## Readiness\n\n| Spec | Sections | Date | Commit | Inputs |')
+		expect(text.indexOf('## Readiness')).toBeGreaterThan(text.indexOf('| R1 |'))
+		expect(rows(DS).verdicts).toHaveLength(1)
+		const again = writeRow({ file: DS, kind: 'ready', spec, root })
+		expect(again.action).toBe('replaced')
+		expect(rows(DS).ready).toEqual([expect.objectContaining({ Spec: spec, Sections: 'all' })])
+		expect(() => writeRow({ file: DS, kind: 'ready', root })).toThrow(/names the spec/)
+		writeRow(fn())
+		expect(() => writeRow({ file: FN, kind: 'ready', spec, root })).toThrow(/functional record/)
+	})
+	it('E27: record ready checks readiness itself and writes nothing for a spec that is not ready', () => {
+		const spec = '.agents/spec/archive/README.md'
+		put(spec, '# Archive\n\nOne line.\n\n## Use cases\n\n## Criteria\n\n## Open questions\n\n- Q1: which?\n')
+		const cwd = process.cwd()
+		process.chdir(root)
+		try {
+			let thrown: unknown
+			try {
+				commands.record(['ready', '--file', DS, '--spec', spec])
+			} catch (e) {
+				thrown = e
+			}
+			expect(thrown).toBeInstanceOf(Failed)
+			expect((thrown as Failed).result).toMatchObject({ recorded: false, ready: false })
+			expect(() => read(DS)).toThrow()
+		} finally {
+			process.chdir(cwd)
+		}
 	})
 })

@@ -73,6 +73,43 @@ export function markStaleness(root: string, file: string): MarkStaleness {
 	return { marks, thin, ask: thin.length === 0 ? '' : `thin: ${thin.join(', ')}` }
 }
 
+export type ReadinessStaleness = Staleness & {
+	spec: string
+	/** Whether the record holds a readiness row for the spec at all (E14). */
+	recorded: boolean
+	sections?: string
+	commit?: string
+	next: string
+}
+
+/**
+ * UC3, E13 to E15: whether the spec's readiness row still stands: it does while the spec's statements hash as recorded.
+ * No record, or no row for the spec, is no standing record: stale, and the caller checks readiness.
+ */
+export function readinessStaleness(root: string, file: string, spec: string): ReadinessStaleness {
+	const key = spec.replace(/^\.\//, '')
+	const path = join(root, file)
+	const row = existsSync(path) ? parseRecord(readFileSync(path, 'utf8')).ready.find((r) => r.Spec === key) : undefined
+	if (row === undefined)
+		return {
+			spec: key,
+			recorded: false,
+			stale: true,
+			unknown: true,
+			changed: [],
+			next: 'no readiness record: check readiness',
+		}
+	const s = staleness(root, parseInputs(row.Inputs ?? ''))
+	return {
+		spec: key,
+		recorded: true,
+		...s,
+		sections: row.Sections ?? '',
+		commit: row.Commit ?? '',
+		next: s.stale ? 'the statements changed since readiness was recorded: check readiness' : 'the spec is ready',
+	}
+}
+
 export type KnownIssue = {
 	file: string
 	criterion: string

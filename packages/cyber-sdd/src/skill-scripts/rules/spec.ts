@@ -9,6 +9,7 @@ main(() =>
 			'hash',
 			'stale',
 			'validate',
+			'ready',
 			'lint',
 			'statement',
 			'next-id',

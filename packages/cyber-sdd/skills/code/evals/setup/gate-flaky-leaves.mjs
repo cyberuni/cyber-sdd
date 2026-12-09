@@ -261,9 +261,18 @@ const columns = {
 		"Date",
 		"Commit",
 		"Inputs"
+	],
+	ready: [
+		"Spec",
+		"Sections",
+		"Date",
+		"Commit",
+		"Inputs"
 	]
 };
 const MARKS = "## Coverage marks";
+/** The section of a design record that holds the spec's passing readiness check (E26). */
+const READY = "## Readiness";
 /** Splits a table line into its cells, keeping `\|` inside a cell. */
 function cells(line) {
 	const out = [];
@@ -289,15 +298,16 @@ function parseRecord(text) {
 		name: /^# Verdicts: (.+?)\s*$/m.exec(text)?.[1],
 		verdicts: [],
 		marks: [],
+		ready: [],
 		kind: void 0
 	};
-	let inMarks = false;
+	let at = "verdicts";
 	for (let i = 0; i < lines.length; i++) {
 		const line = lines[i];
-		if (line.startsWith("## ")) inMarks = line.trim() === MARKS;
+		if (line.startsWith("## ")) at = line.trim() === MARKS ? "marks" : line.trim() === READY ? "ready" : "verdicts";
 		if (!line.startsWith("|") || !(lines[i + 1] ?? "").startsWith("| ---")) continue;
 		const header = cells(line);
-		const kind = inMarks ? "thin" : header.includes("Case") ? "functional" : "design";
+		const kind = at === "marks" ? "thin" : at === "ready" ? "ready" : header.includes("Case") ? "functional" : "design";
 		const known = columns[kind];
 		const unknown = header.filter((h) => !known.includes(h));
 		if (unknown.length > 0) throw new Error(`the record has a column the format does not name: ${unknown.join(", ")}`);
@@ -308,6 +318,7 @@ function parseRecord(text) {
 		}
 		i--;
 		if (kind === "thin") parsed.marks = rows;
+		else if (kind === "ready") parsed.ready = rows;
 		else {
 			parsed.verdicts = rows;
 			parsed.kind = kind;
@@ -328,6 +339,7 @@ function table(kind, rows) {
 function renderRecord(record) {
 	const parts = [`# Verdicts: ${record.name}`, table(record.kind, record.verdicts)];
 	if (record.marks.length > 0) parts.push(`${MARKS}\n\n${table("thin", record.marks)}`);
+	if (record.ready.length > 0) parts.push(`${READY}\n\n${table("ready", record.ready)}`);
 	return `${parts.join("\n\n")}\n`;
 }
 function head$1(root) {
@@ -350,8 +362,8 @@ function recordName(file) {
 	const base = basename(file);
 	return base === "verdicts.md" ? basename(dirname(resolve(file))) : base.replace(/\.verdicts\.md$/, "");
 }
-function upsert(rows, row) {
-	const at = rows.findIndex((r) => r.Criterion === row.Criterion);
+function upsert(rows, row, key = "Criterion") {
+	const at = rows.findIndex((r) => r[key] === row[key]);
 	if (at < 0) {
 		rows.push(row);
 		return "added";
@@ -364,7 +376,8 @@ function writeRow(options) {
 	const root = options.root ?? process.cwd();
 	const path = join(root, options.file);
 	const { kind } = options;
-	if (options.criterion === "") throw new Error("the criterion is required");
+	if (kind !== "ready" && !options.criterion) throw new Error("the criterion is required");
+	if (kind === "ready" && !options.spec) throw new Error("a readiness row names the spec it records");
 	const parsed = existsSync(path) ? parseRecord(readFileSync(path, "utf8")) : void 0;
 	const recordKind = kind === "functional" ? "functional" : "design";
 	if (parsed?.kind !== void 0 && parsed.kind !== recordKind) throw new Error(`${options.file} is a ${parsed.kind} record, and a ${kind} row belongs to a ${recordKind} one`);
@@ -372,7 +385,8 @@ function writeRow(options) {
 		name: parsed?.name ?? recordName(path),
 		kind: recordKind,
 		verdicts: parsed?.verdicts ?? [],
-		marks: parsed?.marks ?? []
+		marks: parsed?.marks ?? [],
+		ready: parsed?.ready ?? []
 	};
 	const save = (result) => {
 		mkdirSync(dirname(path), { recursive: true });
@@ -394,13 +408,30 @@ function writeRow(options) {
 			action: "removed"
 		});
 	}
-	const inputs = options.inputs ?? [];
+	const inputs = kind === "ready" ? [options.spec] : options.inputs ?? [];
 	if (inputs.length === 0) throw new Error("a row needs at least one input to hash");
-	const common = {
-		Criterion: options.criterion,
+	const stamp = {
 		Date: options.date ?? today(),
 		Commit: options.commit ?? head$1(root),
 		Inputs: formatInputs(hashInputs(root, inputs))
+	};
+	if (kind === "ready") {
+		const row = {
+			Spec: options.spec.replace(/^\.\//, ""),
+			Sections: options.sections && options.sections.length > 0 ? options.sections.join(", ") : "all",
+			...stamp
+		};
+		const action = upsert(record.ready, row, "Spec");
+		return save({
+			file: options.file,
+			kind,
+			action,
+			row
+		});
+	}
+	const common = {
+		Criterion: options.criterion,
+		...stamp
 	};
 	let row;
 	let rows;

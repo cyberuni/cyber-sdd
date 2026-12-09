@@ -46,6 +46,20 @@ reads the same whichever skill, eval setup, or session wrote it.
 - **serves:** implement#R102
 - **Extensions:** none.
 
+### UC4 — Record a passing readiness check (A2)
+
+- **Trigger:** `spec` checked a design spec's readiness after a Write or Reconcile, and it passed (parent K14, R238).
+- **Entry node:** `Y` in the record flowchart.
+- **Entry points:** `rules.mjs record ready --file <design spec folder>/verdicts.md --spec <design spec> [--sections
+  <title>,...]` (primary).
+- **Inputs:** the record's path, the design spec, and the sections the change touched.
+- **Success:** the spec's row in the `## Readiness` section, carrying the hash of the spec's statements, or nothing
+  written when the spec is not ready.
+- **serves:** parent#R238
+- **Extensions:**
+  - UC4.1 (directed, the Council 2026-12-09, Q230 O354) The spec is not ready: no row is written, and the reasons are
+    printed (E27).
+
 ### UC3 — Record or clear the Oracle's thin finding (A2)
 
 - **Trigger:** a Write carries that a collaboration is thin, or no longer thin.
@@ -69,6 +83,9 @@ flowchart TD
   T([The Oracle's thin finding])
   T -->|E4: columns| tr[One row in the Coverage marks section]
   T -->|E17: no longer thin| rm[The criterion's row removed]
+  Y([A passing readiness check])
+  Y -->|E26: columns| yr[One row in the Readiness section, keyed by the spec]
+  Y -->|E27: the spec is not ready| rej2[Nothing written]
   W([Any row to write])
   W -->|E10: HEAD and today's date| fill[The commit and date filled in by the script]
   W -->|E11: input paths| h[The Inputs cell, hashed by hash.ts]
@@ -143,3 +160,12 @@ flowchart TD
   without `.verdicts.md` for a `<name>.verdicts.md`.
 - E25 (assumed): the reason of a `declined` row carries the verdict of the run beside it (parent R177), and the reason of
   a row that cleared a `known-issue` carries the issue cleared (parent R182), as the caller words them.
+- E26 (directed, the Council 2026-12-09, Q230 O354; the columns assumed) a passing readiness check is a row of the
+  table in the `## Readiness` section of the design spec's record, after the verdict table and any `## Coverage marks`,
+  with the columns `Spec | Sections | Date | Commit | Inputs`: the design spec's `README.md`, the sections the check was
+  scoped to (`all` for the whole spec), the date, the commit, and the hash of the spec's statements, which is the hash of
+  that `README.md` as `hash.spec.md` E1 gives it, so writing the row into `verdicts.md` never changes it. A spec has one
+  row; a later passing check replaces it.
+- E27 (directed, the Council 2026-12-09, Q230 O354) `record ready` checks readiness itself (`src/spec/ready.spec.md`)
+  and writes the row only when the spec is ready; otherwise it writes nothing, prints the reasons, and fails, so no
+  record says a spec is ready that is not.

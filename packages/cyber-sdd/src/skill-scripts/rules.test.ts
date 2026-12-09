@@ -188,6 +188,78 @@ describe('rules.mjs record (record.spec.md)', () => {
 	})
 })
 
+describe('rules.mjs ready, record ready, and stale --ready (ready.spec.md, record.spec.md E26, read.spec.md UC3)', () => {
+	const SPEC = [
+		'# Archive',
+		'',
+		'Merged branches move out of the way.',
+		'',
+		'## What',
+		'',
+		'Branches pile up.',
+		'',
+		'## Use cases',
+		'',
+		'### UC1 — Archive a branch (A1)',
+		'',
+		'- Trigger (directed): a branch merges.',
+		'- Entry points (assumed): the archive command (primary).',
+		'- Inputs (assumed): the branch.',
+		'- Success (directed): the branch is archived.',
+		'- Extensions: none yet.',
+		'',
+		'## Criteria',
+		'',
+		'### UC1',
+		'',
+		'- R1 (directed): a merged branch is archived.',
+		'',
+		'## Open questions',
+		'',
+		'- None open.',
+		'',
+		'## References',
+		'',
+		'Research: skipped, a small change.',
+		'',
+	].join('\n')
+	const setup = (text = SPEC) => {
+		const cwd = project({ '.agents/spec/archive/README.md': text })
+		spawnSync('git', ['init', '-q'], { cwd })
+		spawnSync('git', ['-c', 'user.email=a@b.c', '-c', 'user.name=a', 'commit', '-q', '--allow-empty', '-m', 'i'], {
+			cwd,
+		})
+		return cwd
+	}
+	const record = ['--file', '.agents/spec/archive/verdicts.md', '--spec', '.agents/spec/archive']
+	it('ready prints ready and exits 0, or the reasons and exits 1; spec serves it and code does not', () => {
+		const cwd = setup()
+		expect(JSON.parse(runIn('spec', cwd, 'ready', '.agents/spec/archive').out)).toMatchObject({ ready: true })
+		const open = setup(SPEC.replace('- None open.', '- Q1: G1 conflicts with the settled R1.'))
+		const r = runIn('spec', open, 'ready', '.agents/spec/archive', '--sections', 'Criteria')
+		expect(r.code).toBe(1)
+		expect(JSON.parse(r.out).reasons[0]).toMatchObject({ check: 'V9' })
+		expect(runIn('code', cwd, 'ready', '.agents/spec/archive').err).toContain('unknown subcommand: ready')
+	})
+	it('record ready writes the row only for a ready spec, and stale --ready reads it until the spec changes', () => {
+		const open = setup(SPEC.replace('- None open.', '- Q1: which?'))
+		const refused = runIn('spec', open, 'record', 'ready', ...record)
+		expect(refused.code).toBe(1)
+		expect(JSON.parse(refused.out)).toMatchObject({ recorded: false, ready: false })
+		const cwd = setup()
+		const stale = () => JSON.parse(runIn('sdd', cwd, 'stale', '--ready', ...record).out)
+		expect(stale()).toMatchObject({ recorded: false, stale: true })
+		const written = JSON.parse(runIn('spec', cwd, 'record', 'ready', ...record, '--sections', 'Criteria').out)
+		expect(written).toMatchObject({
+			action: 'added',
+			row: { Spec: '.agents/spec/archive/README.md', Sections: 'Criteria' },
+		})
+		expect(stale()).toMatchObject({ recorded: true, stale: false })
+		writeFileSync(join(cwd, '.agents/spec/archive/README.md'), SPEC.replace('is archived', 'is archived at once'))
+		expect(stale()).toMatchObject({ recorded: true, stale: true })
+	})
+})
+
 describe('rules.mjs spec rules (src/spec/*.spec.md)', () => {
 	const spec = '- R1 (approved) one\n- R4 (induced; from R1) two\n'
 	it('lint prints each malformed statement and exits 1; a clean file exits 0', () => {

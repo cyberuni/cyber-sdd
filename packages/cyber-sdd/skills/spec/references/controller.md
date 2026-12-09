@@ -25,7 +25,9 @@ Every statement has exactly one state. Approved and directed are settled.
 
 Hedged words are a lean, such as "likely", "probably", or "I think". A cause or a method is tentative however firmly it
 is worded. A method is how the work is done, such as which data, tool, or algorithm to use ("read the size
-from the file's metadata"), even when it also pins down a term a criterion uses. An agent records each change it makes to an unsettled statement, with a pointer to its evidence, and keeps
+from the file's metadata"), even when it also pins down a term a criterion uses. A method is not written to the
+design spec, not even as a tentative statement or under a `## Context` section: return it for `code`, tentative, to
+carry into the implementation. An agent records each change it makes to an unsettled statement, with a pointer to its evidence, and keeps
 the statement's ID while it stays the same statement (it serves the same use case and judges the same thing). When you
 cannot tell whether an edit keeps a statement the same, treat it as a conflict with the Council: return that
 question (is the edited statement still the same one?), write it as a `Q<n>` open question, as
@@ -45,7 +47,7 @@ set and whether the set already holds it.
 | the proof of a done check | how that criterion is verified | directed, or tentative when hedged |
 | a constraint | a non-goal or a criterion | directed, or tentative when hedged |
 | what the Council knows or thinks is the cause | context for the work | tentative |
-| a method | the implementation | tentative |
+| a method | not the design spec: return it for `code`, to carry into the implementation | tentative |
 | a question | nothing: answer it, or propose, and wait for the answer | none |
 | no lean, such as "not sure" | an open question | none |
 

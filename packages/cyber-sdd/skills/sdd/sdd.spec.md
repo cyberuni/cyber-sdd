@@ -37,8 +37,10 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
   goals, what the result does, and each unsettled statement it rests on.
 - **serves:** parent#R6, parent#R7, parent#R8, parent#R9, parent#R10, parent#R11, parent#R12, parent#R59
 - **Extensions:**
-  - UC1.1 (induced, from `SKILL.md`) The intent overlaps a feature, conflicts with a settled statement, or states no single purpose: the
-    Council is asked, and nothing is written (E35, E36, E37).
+  - UC1.1 (induced, from `SKILL.md`; revised by an agent from the Council's decision Q231 O357, 2026-12-09; was: the
+    Council is asked, and nothing is written) The intent overlaps a feature, conflicts with a settled statement, or states no single purpose: the
+    Council is asked, and no statement is written; a conflict with a settled statement is held as an open question of
+    the spec until the Council answers (E35, E36, E37).
   - UC1.2 (induced, from `SKILL.md`) The result misses the Council's need: the repair goes to the spec first when every criterion passed (E39),
     and runs as an update otherwise (E42).
 
@@ -320,15 +322,17 @@ what only it knows: the Council's words it placed. (assumed, from parent R227)
 flowchart TD
   Cr([spec's return on the Ask with a new feature's intent, before any Write])
   Cr -->|E35: it names an overlapping feature| ov[The Council is asked whether to update that feature or create a new one, and nothing is written]
-  Cr -->|E36: the intent conflicts with a settled statement of another spec| cf[The Council is asked which holds, and nothing is written]
+  Cr -->|E36: the intent conflicts with a settled statement of another spec| cf[The Council is asked which holds; the conflict is held as an open question, and no statement is written]
   Cr -->|E37: the intent states no single purpose| np[The Council is asked to narrow it or split it, and nothing is written]
   Cr -->|E38: none of these| wr[spec's Write places the words and writes the spec, and the workflows the lookup lists run]
 ```
 
 - E35 (induced, from R125, parent R8, G7): before any Write for a new feature, the intent goes to
   `spec` in an Ask, and an overlapping feature it names is put to the Council: update it, or create a new one.
-- E36 (directed, from R85, parent R9): an intent that conflicts with a settled statement of another
-  feature goes to the Council.
+- E36 (directed, from R85, parent R9; revised by an agent from the Council's decision Q231 O357, 2026-12-09, parent
+  R238; was: goes to the Council, and nothing is written): an intent that conflicts with a settled statement of another
+  feature goes to the Council, and no statement is written; `spec` holds the conflict as an open question of the spec
+  until the Council answers (`spec.spec.md` E48).
 - E37 (induced, from R125, parent R10): an intent that states no single purpose goes to the
   Council, to narrow it or split it into several features.
 - E38 (induced, from R125, parent R6; revised by an agent, from parent R221: the workflows run, not
@@ -445,7 +449,7 @@ flowchart TD
 flowchart TD
   Dl([spec's and code's returns on the Ask with the feature, before any Write])
   Dl -->|E66: no spec folder and no implementation| none[The Council is told, and nothing changes]
-  Dl -->|E67: a settled statement of another feature depends on it| council[The Council is asked, naming the smallest set of statements that conflict, and nothing is written]
+  Dl -->|E67: a settled statement of another feature depends on it| council[The Council is asked, naming the smallest set of statements that conflict; the conflict is held as an open question, and nothing is deleted]
   Dn([Whether spec's return says the feature was deprecated])
   Dn -->|E69: it was not| warn[The Council is warned in the reply, and the deletion goes on]
   Dn -->|E70: it was| nowarn[No warning]
@@ -453,8 +457,10 @@ flowchart TD
 
 - E66 (induced, from R147, parent R74): a feature that does not exist is reported, and nothing
   changes.
-- E67 (induced, from R144, parent R37, G7): a settled statement of another feature that depends on
-  it goes to the Council, naming the smallest set of statements that conflict, and no Write is sent until it answers.
+- E67 (induced, from R144, parent R37, G7; revised by an agent from the Council's decision Q231 O357, 2026-12-09,
+  parent R238; was: and no Write is sent until it answers): a settled statement of another feature that depends on
+  it goes to the Council, naming the smallest set of statements that conflict; `spec` holds the conflict as an open
+  question of the spec (`spec.spec.md` E48), and nothing is deleted until the Council answers.
 - E69 (induced, from R145, parent R39): a feature not deprecated first draws a warning in the
   reply, and the deletion goes on without waiting.
 - E70 (induced, from R145): a deprecated feature draws no warning.

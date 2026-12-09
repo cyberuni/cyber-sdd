@@ -133,8 +133,8 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   conservative.
 - **serves:** parent#R15, parent#R19, parent#R20, parent#R27, parent#R38, parent#R77, implement#R101
 - **Extensions:**
-  - UC9.1 (induced, from `SKILL.md`) A changed statement conflicts with a settled statement: it goes to the Council, naming only the smallest set
-    of statements that conflict (E46, E48).
+  - UC9.1 (induced, from `SKILL.md`) A changed statement conflicts with a settled statement and the resolution would need a settled statement
+    changed: it goes to the Council, naming only the smallest set of statements that conflict (E46, E48).
   - UC9.2 (induced, from `SKILL.md`) It cannot be told whether an edited settled criterion is the same statement: it goes to the Council (E61).
   - UC9.3 (induced, from `SKILL.md`) Tentative statements conflict and nothing carries evidence that either is wrong: neither changes, the
     conflict is written under the spec's Open questions, and the spec is not ready until the Council answers (E52).
@@ -449,7 +449,7 @@ flowchart TD
 
 | Edge | The statements in a conflict | Changed by the agent |
 | --- | --- | --- |
-| E48 | one is settled | none: returned as a conflict for the Council, naming only the smallest set of statements that conflict, and written as a question under the spec's Open questions until the Council answers |
+| E48 | one is settled and one is unsettled | the unsettled one, revised or removed; only when the resolution would need a settled one changed, none: returned as a conflict for the Council, naming only the smallest set of statements that conflict, and written as a question under the spec's Open questions until the Council answers |
 | E49 | all unsettled, the lowest-ranked is assumed | that assumed one |
 | E50 | all unsettled, none assumed, the lowest-ranked is induced | that induced one |
 | E51 | all tentative, and the call carries evidence | a tentative one, with the evidence recorded |
@@ -457,8 +457,8 @@ flowchart TD
 | E74 | two or more induced share the lowest rank | the older induction, which the newer overrides |
 | E53 | two or more of another unsettled state share the lowest rank | the older one, which the newer overrides |
 
-- E48 (approved, from R80, parent R53, R67; revised by the Council 2026-12-09, Q231 O357; was: a conflict that holds a settled statement is not repaired by an agent, and goes to the Council naming only the smallest set of statements that conflict.): a conflict that holds a settled statement is not repaired by an agent, and goes to the Council
-  naming only the smallest set of statements that conflict; it is also written as a question under the Open questions of the spec the change is for (or, while that spec does not exist yet, of the spec that holds the settled statement), naming each statement in the conflict and not writing the conflicting statement itself, and the question is removed when the Council answers.
+- E48 (approved, from R80, parent R53, R67; revised by the Council 2026-12-09, Q231 O357; was: a conflict that holds a settled statement is not repaired by an agent, and goes to the Council naming only the smallest set of statements that conflict.; revised by an agent from the Council's decision Q244 O389, 2026-12-09; was: a conflict that holds a settled statement is not repaired by an agent, and goes to the Council naming only the smallest set of statements that conflict; it is also written as a question under the Open questions of the spec the change is for (or, while that spec does not exist yet, of the spec that holds the settled statement), naming each statement in the conflict and not writing the conflicting statement itself, and the question is removed when the Council answers.): a conflict between an unsettled statement and a settled one is repaired by an agent, by revising or removing the unsettled statement (E45, E55); only a resolution that would need a settled statement changed goes to the Council,
+  naming only the smallest set of statements that conflict, and it is also written as a question under the Open questions of the spec the change is for (or, while that spec does not exist yet, of the spec that holds the settled statement), naming each statement in the conflict and not writing the conflicting statement itself, and the question is removed when the Council answers.
 - E49 (approved, from R80): an agent repairs a conflict by changing the lowest-ranked statement, assumed first.
 - E50 (approved, from R80, R96): with no assumed statement in it, the induced one is changed.
 - E51 (approved, from R80, parent K7): with only tentative statements in it, a tentative one is changed, and only with

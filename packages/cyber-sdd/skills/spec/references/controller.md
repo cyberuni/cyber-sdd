@@ -28,7 +28,8 @@ is worded. A method is how the work is done, such as which data, tool, or algori
 from the file's metadata"), even when it also pins down a term a criterion uses. An agent records each change it makes to an unsettled statement, with a pointer to its evidence, and keeps
 the statement's ID while it stays the same statement (it serves the same use case and judges the same thing). When you
 cannot tell whether an edit keeps a statement the same, treat it as a conflict with the Council: return that
-question (is the edited statement still the same one?) and do not decide it yourself (parent R61, `spec.spec.md`
+question (is the edited statement still the same one?), write it as a `Q<n>` open question, as
+[Conflicts with a settled statement](#conflicts-with-a-settled-statement) says, and do not decide it yourself (parent R61, `spec.spec.md`
 E61). Until the Council answers, also do not judge whether the change is conservative, and change no statement because
 of it.
 
@@ -91,9 +92,14 @@ Receives the intent and references to the criteria above. Write each placed part
 following the Write mode. Each statement cites where the words are (a commit, an issue, or the session) and quotes the
 words that decided its state, such as "likely" or "must". Write each line in the statement form `- <ID> (<state>[, <source>]…) <text>` (parent R199) with the
 next free ID from `rules.mjs next-id`, and run `node <this skill's folder>/scripts/rules.mjs lint <the spec file>` on what you wrote: it lists each malformed
-statement with its line (`src/spec/statement.spec.md`), and you fix each. Return what you wrote. Only the session that talks with the
+statement with its line (`src/spec/statement.spec.md`), and you fix each line this call wrote; report any other malformed line without changing it. Return what you wrote. Only the session that talks with the
 Council writes approved, directed, or tentative statements; a subagent writes induced or assumed ones and returns the
 rest for the session.
+
+When a Write carries the Council's answers to questions you returned, record them as the Council's statements and remove
+each answered question, as [Conflicts with a settled statement](#conflicts-with-a-settled-statement) says for a conflict's.
+Then go on: draft the next section and return it with its questions (`SKILL.md` Write step 4, `spec.spec.md` E81), and
+run the readiness step after that.
 
 ### Write after a miss or a failed verdict
 
@@ -164,12 +170,12 @@ Receives a change that landed in the spec set, or statements induced from code.
 1. Check the changed statements against each other first, then against the rest of the project's specs.
 2. For each changed statement, find the unsettled statements below it that derive from it, and revise each that no
    longer agrees, as induced from the one above. A settled one that no longer agrees is a conflict.
-   A conflict with a settled statement goes to the Council, but it does not hold back this step: revise every
+   A conflict that needs a settled statement changed goes to the Council, but it does not hold back this step: revise every
    unsettled statement that no longer agrees in the same Reconcile (`spec.spec.md` E45, E46), and record each revision.
    The conflict names only the smallest set of statements that conflict, such as the changed statement and the one
    settled statement it contradicts, not every statement that mentions the same subject (parent R67, `spec.spec.md`
    E48).
-3. Repair a conflict only where every statement in it is unsettled. `node <this skill's folder>/scripts/rules.mjs repair --a <state>
+3. Repair a conflict where every statement in it is unsettled with the rule below. `node <this skill's folder>/scripts/rules.mjs repair --a <state>
    --a-date <date> --b <state> --b-date <date> [--evidence a|b|both|none]` says which statement changes, or that none does and where the
    conflict goes, or `undecided` when two of one state have no differing dates (`src/spec/repair.spec.md`: find which is older from the
    record on each or the commit that wrote it, and ask again); it edits nothing, and you
@@ -177,11 +183,14 @@ Receives a change that landed in the spec set, or statements induced from code.
    then induced, then tentative. Between two induced statements, change the older induction: the newer overrides it.
    Between two of another same state, change the older one: the newer wins. Change a tentative one only with
    evidence; when tentative statements conflict and nothing carries evidence that either is wrong, change neither:
-   write the conflict under the spec's Open questions, and the spec is not ready until the Council answers. Return any
-   conflict that holds a settled statement, naming only the smallest set of statements
-   that conflict, so the workflow takes it to the Council, and write it as an open question, as
+   write the conflict under the spec's Open questions, and the spec is not ready until the Council answers.
+   A conflict between an unsettled statement and a settled one is repaired the same way by you, without the script:
+   revise or remove the unsettled statement so it agrees with the settled one (`spec.spec.md` E45, E55), and record the
+   revision. Only a conflict whose resolution would need a settled statement changed (two settled statements, or a
+   change from the Council that contradicts a settled one) is returned, naming only the smallest set of statements
+   that conflict, so the workflow takes it to the Council, and written as an open question, as
    [Conflicts with a settled statement](#conflicts-with-a-settled-statement) says (`spec.spec.md` E48; the Council
-   2026-12-09, Q231 O357).
+   2026-12-09, Q231 O357, Q244 O389).
 4. Keep the rung consistent. Have a fresh subagent that did not write the spec review its consistency and its
    structure, with the Architect's instructions when you have them. The Oracle's review of every touched feature
    is the workflow's, not yours. The reviewer is read-only: it only reports what is wrong in the rung the change
@@ -194,7 +203,7 @@ Order the return: for the Council (conflicts, purposes or goals induced from cod
 recommendation); what was written; whether the change is conservative (parent K11, `spec.spec.md` E59 to E61: it is
 conservative when every settled criterion keeps its ID and is the same statement, and a criterion added or reworded while it is unsettled does not count against it; run
 `node <this skill's folder>/scripts/rules.mjs conservative <spec> --before <rev>` (`src/spec/conservative.spec.md`), which names each settled criterion that is gone or no longer settled, and when it answers `undecided` for
-a settled criterion with other words, decide whether it is the same statement, and when you cannot tell, return that question for the Council instead of judging it); the unsettled statements the result rests on,
+a settled criterion with other words, `undecided` is not "cannot tell": compare the two wordings, and when no case can be named where they judge differently (a reorder, a same-meaning reword), it is the same statement and the change is conservative; return the question for the Council only when such a case exists); the unsettled statements the result rests on,
 tentative first.
 
 ## Ready
@@ -209,16 +218,20 @@ a known-issue mark, or a thin mark changes no statement, so it runs no readiness
 
 ## Conflicts with a settled statement
 
-A conflict that holds a settled statement, found by an Ask, a Write, or a Reconcile, is returned for the Council and
-also written as an open question, so the spec does not read as ready while it stands (`spec.spec.md` E31, E46, E48,
-E69; the Council 2026-12-09, Q231 O357):
+A conflict whose resolution would need a settled statement changed, found by an Ask, a Write, or a Reconcile, is returned
+for the Council and also written as an open question, so the spec does not read as ready while it stands
+(`spec.spec.md` E31, E46, E48, E69; the Council 2026-12-09, Q231 O357, Q244 O389). This covers a change or an intent the
+Council gave that contradicts a settled statement, and two settled statements in conflict. A conflict between an
+unsettled statement and a settled one is not written this way: revise or remove the unsettled statement, as Reconcile
+step 3 says.
 
 1. Take the next free ID with `node <this skill's folder>/scripts/rules.mjs next-id <README.md> Q`, and add
    `- Q<n>: <the conflict>` under Open questions of the spec the change is for, or, while that spec does not exist
    yet, of the spec that holds the settled statement. Name each statement in the conflict: by its ID and spec when it
    has one, and a change that has none by where its words are (the session, a commit, or an issue). Do not write the
    conflicting statement itself: it waits for the Council's answer.
-2. When a Write carries the Council's answer, place what it decided, and remove that question.
+2. When a Write carries the Council's answer, place what it decided, remove that question, then go on to draft the next
+   section and return it with its questions (`SKILL.md` Write step 4, `spec.spec.md` E81). Run readiness after that.
 
 ## Verdict record
 

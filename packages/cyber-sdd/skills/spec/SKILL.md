@@ -98,8 +98,8 @@ each section:
    versus functional spec**) first, and tighten the text only after that. The readings are a check made while writing, not text in the spec.
 3. Return that section and the questions it raises, and nothing beyond it. The workflow asks the Council and sends the
    answers back in its next call.
-4. When the next call carries the answers, record them as the Council's statements and commit the section, then go to
-   the next.
+4. When the next call carries the answers, record them as the Council's statements, commit the section, and remove each
+   answered question, then draft the next section and return it with its questions.
 
 A change to an earlier section reopens every section after it. When the workflow says to draft without waiting for
 answers (a headless run), draft every section and put each question under Open questions; the spec is not ready until
@@ -218,7 +218,7 @@ Spec readiness is the check a design spec passes before any workflow builds code
 the gate: a gate is decided from verdicts after `implement` has run. Readiness is decided by script, never by your
 judgment of the spec. A spec is ready when, for the sections the change touched, every check `validate --ready` runs
 passes, no open question is left, and no conflict with a settled statement waits on the Council, since each such
-conflict is held as an open question (`references/controller.md`). An open question the Council chose to keep open
+conflict (one that needs a settled statement changed) is held as an open question (`references/controller.md`). An open question the Council chose to keep open
 carries `kept open` in the parenthetical after its ID, as in `Q65: (kept open by the Council's choice, ...)`, and does
 not count; nor does one that only asks to confirm an assumed statement, ending with `It is assumed.`
 
@@ -346,8 +346,10 @@ criteria reference are written `spec C1` to `spec C10`.
   with the revision recorded, and each statement that still agrees was left as it was; each conflict among unsettled
   statements was repaired by changing the lowest-ranked one (assumed, then induced, then tentative, the older of two in
   the same state), a tentative one only with the evidence recorded; tentative statements in conflict with no evidence
-  were both left as they were and their conflict written under the spec's Open questions; and each conflict that holds
-  a settled statement was returned for the Council, naming only the smallest set of statements that conflict.
+  were both left as they were and their conflict written under the spec's Open questions; each conflict between an
+  unsettled statement and a settled one was repaired by revising or removing the unsettled statement, with the revision
+  recorded; and each conflict whose resolution would need a settled statement changed was returned for the Council,
+  naming only the smallest set of statements that conflict.
 - **C23.** On a Reconcile, a fresh subagent that did not write the rung reviewed its consistency and its structure
   against the Architect's instructions; what the change got wrong was fixed within the change by `spec`, and a wider
   improvement was proposed apart from the change and not made.
@@ -366,6 +368,6 @@ criteria reference are written `spec C1` to `spec C10`.
   readiness row was written or claimed for a spec that is not ready.
 - **C30.** Readiness was decided only by the script: the reply called a spec ready or not ready by what `record ready`
   printed, not by its own judgment, and a question kept open by the Council was listed and not counted.
-- **C28.** Each conflict that holds a settled statement, returned by an Ask, a Write, or a Reconcile, was also written
+- **C28.** Each conflict whose resolution would need a settled statement changed, returned by an Ask, a Write, or a Reconcile, was also written
   as a `Q<n>` under the Open questions of the spec the change is for, naming each statement in the conflict, and the
   conflicting statement itself was not written; a Write carrying the Council's answer removed that question.

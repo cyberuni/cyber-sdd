@@ -135,12 +135,17 @@ flowchart TD
   Im -->|E128: two revisions left the same failure| st[Revising stops, and the Council gets the failure with the failing lines]
 ```
 
-- E118 (directed, the Council 2026-12-08, Q177 O211, from parent R216, R70; replaces retired `code.spec.md` E51):
+- E118 (directed, the Council 2026-12-08, Q177 O211, from parent R216, R70; replaces retired `code.spec.md` E51;
+  revised by an agent from the Council's decision Q219 O321, 2026-12-09, parent R227; was: a request to implement criteria, a design criterion the Council names included, runs the
+  workflow's `code` verb: `code` Write for them, Reconcile of the changed code, then its gate over the touched design
+  criteria, with the verdicts carried up as the loop's step 5 does; the workflow hands the statements Reconcile induced
+  to `spec` for placement and writes none itself):
   a request to implement criteria, a design criterion the Council names included, runs this workflow: `code` Write for them, Reconcile of the changed code, then its gate over the touched design criteria,
   with the verdicts carried up as the loop's step 5 does. The workflow hands the statements Reconcile induced to
   `spec` for placement and writes none itself.
 - E119 (directed, the Council 2026-12-08, Q177 O211, from retired `code.spec.md` E52, directed by the Council
-  2026-11-29): a feature that starts from existing code runs `code` Reconcile only; the purpose and goals it
+  2026-11-29; revised by an agent from the Council's decision Q219 O321, 2026-12-09, parent R227; was: a feature that starts from existing code runs `code` Reconcile only; the
+  purpose and goals it induces go to the Council for approval before the spec gate (E16)): a feature that starts from existing code runs `code` Reconcile only; the purpose and goals it
   induces go to the Council for approval before the spec gate, through the entry point (E129).
 - E120 (directed, the Council 2026-12-08, Q177 O211, from retired `code.spec.md` E53, directed by the Council
   2026-11-29): a failure found after handoff, such as a failing CI check, is fixed through SDD: `code` Write of the

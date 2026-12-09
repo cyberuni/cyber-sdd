@@ -11,7 +11,8 @@ implements:
 (a prompt) or a direct edit the Council made to any set. It is not a router: it reads the request as prose, works out
 its intent, asks each set's controller what the intent implies for its set, and runs the workflows a lookup over their
 declarations lists (directed, the Council 2026-12-09, parent R227). `save` and `resume` are the only words it routes by.
-It is the one skill that talks to the Council: it asks the questions and records the answers. It writes no statement
+It is the one skill through which the Council reaches the workflows and controllers: it asks the questions and records
+the answers. It writes no statement
 itself and judges no criterion: `spec` and `code` hold the sets, and a workflow, such as `implement`, carries a change
 between them. (assumed, from parent R216, R221, R227)
 
@@ -123,7 +124,8 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
 - **Extensions:**
   - UC8.1 (assumed, from `references/spec.md` step 1; F80) The request needs a feature, spec folder, or source and names none: the Council
     is asked which, `spec` is not called, and nothing changes (E121).
-  - UC8.2 (directed, the Council 2026-12-08, Q184 O227) `spec` returns a section's open questions: the Council is asked each
+  - UC8.2 (directed, the Council 2026-12-08, Q184 O227; revised by an agent from the Council's decision Q219 O321, 2026-12-09, parent R227; was: `spec` returns a section's open
+    questions: the Council is asked each one, and the answers go back to `spec` in the workflow's next call) `spec` returns a section's open questions: the Council is asked each
     one, and the answers go back to `spec` in the next call (E122, E123).
 
 ### UC14 — Read a request and run the workflows it needs (A1)
@@ -199,13 +201,13 @@ The entry point talks to a controller through the same three calls as a workflow
 
 | Edge | Call | The entry point sends | The controller returns |
 | --- | --- | --- | --- |
-| E3 | Ask | an intent | what it implies for its set, and whether the set already holds it |
-| E4 | Write | the Council's words, placed as parent R1 says | what it wrote |
-| E5 | Reconcile | a direct edit the Council made to the set | what it kept, changed, and added |
+| E139 | Ask | an intent | what it implies for its set, and whether the set already holds it |
+| E140 | Write | the Council's words, placed as parent R1 says | what it wrote |
+| E141 | Reconcile | a direct edit the Council made to the set | what it kept, changed, and added |
 
-- E3 (assumed, from `implement.spec.md` E3, parent R227): an Ask sends the intent and returns what it implies for the controller's set, and whether the set already holds it.
-- E4 (assumed, from `implement.spec.md` E4, E6): a Write sends the Council's words, split into parts, to `spec`, which places them and returns what it wrote.
-- E5 (assumed, from parent R221): a direct edit the Council made to a set goes to that set's controller as a Reconcile, which checks it within the set and returns what it kept, changed, and added.
+- E139 (assumed, from `implement.spec.md` E3, parent R227; renumbered from E3, 2026-12-09, so an ID names one statement in either spec): an Ask sends the intent and returns what it implies for the controller's set, and whether the set already holds it.
+- E140 (assumed, from `implement.spec.md` E4, E6; renumbered from E4, 2026-12-09): a Write sends the Council's words, split into parts, to `spec`, which places them and returns what it wrote.
+- E141 (assumed, from parent R221; renumbered from E5, 2026-12-09): a direct edit the Council made to a set goes to that set's controller as a Reconcile, which checks it within the set and returns what it kept, changed, and added.
 - E115 (directed, the Council, O181, from parent R213, R70, R128; shared with `implement.spec.md` E115): the controller each call goes to is the skill the
   setting `sdd.controllers` names, `sdd:spec` and `sdd:code` by default, loaded by that name with the Skill tool; a
   subagent that does a controller's work loads it by the same name, and no call is made to a controller the setting
@@ -406,7 +408,9 @@ flowchart TD
   Kl -->|E99: none| nols[No known issue is listed]
 ```
 
-- E98 (directed, the Council 2026-12-01, Q98, from parent R173): when work on a feature resumes, by `/sdd:sdd resume` or
+- E98 (directed, the Council 2026-12-01, Q98, from parent R173; revised by an agent from the Council's decision Q219 O321, 2026-12-09, parent R227; was: when work on a feature
+  resumes, by `/develop resume` or by `/develop update` of a feature that has a spec folder, each of its known issues
+  is listed, with its reason, for the Council to pick up): when work on a feature resumes, by `/sdd:sdd resume` or
   by an update of a feature that has a spec folder, each of its known issues is listed, with its reason, for
   the Council to pick up.
 - E99 (induced, from parent R173): a feature with no known issue has none listed.
@@ -424,12 +428,14 @@ flowchart TD
   Sp -->|E138: the spec fails its gate| ff[The gate's findings go to the Council, and no workflow runs]
 ```
 
-- E116 (directed, the Council 2026-12-08, Q177 O211, from parent R216, R70; replaces retired `spec.spec.md` E67): a
-  request to write, revise, backfill, review, split, or preview a design spec goes to the
-  entry point, which calls `spec` by name with the request, writes no statement itself, and gives the
-  Council what `spec` returned.
-  (Revised by an agent from parent R227: the entry point reads the request, and no `spec` verb is left; and from parent
-  R222: deriving tests writes the test set, which `implement` owns, so it is no longer spec work.)
+- E116 (directed, the Council 2026-12-08, Q177 O211, from parent R216, R70; replaces retired `spec.spec.md` E67;
+  revised by an agent from the Council's decision Q219 O321, 2026-12-09, parent R227, and from the Council's decision Q222 O335, 2026-12-09, parent R222: deriving tests writes the
+  test set, which `implement` owns, so it is no longer spec work; was: a request to write, revise, backfill, review,
+  split, or preview a design spec, or to derive tests from one, runs the workflow's `spec` verb, which calls `spec` by
+  name with the request, writes no statement itself, and gives the Council what `spec` returned): a request to write,
+  revise, backfill, review, split, or preview a design spec goes to the entry point, which calls `spec` by name with
+  the request, writes no statement itself, and gives the Council what `spec` returned. Deriving tests from a spec is
+  an intent `implement` carries (`implement.spec.md` E137).
 - E117 (directed, the Council 2026-12-09, Q220 O330, parent R231; reworded; was: once the spec of a new feature passes
   its gate in spec work, the references are returned and no workflow runs): spec work is gated within the spec set
   first. Only once the spec of a new feature passes its gate are the workflows that read the spec found by lookup
@@ -438,9 +444,12 @@ flowchart TD
   change stays in the spec set: the gate's findings go to the Council, and no workflow runs.
 - E121 (assumed, from `references/spec.md` step 1; F80): a request of spec work that needs a feature, spec folder,
   or source and names none goes to the Council as a question, and `spec` is not called.
-- E122 (directed, the Council 2026-12-08, Q184 O227, parent R216): `spec` asks the Council nothing: it returns each
+- E122 (directed, the Council 2026-12-08, Q184 O227, parent R216; revised by an agent from the Council's decision Q219 O321, 2026-12-09, parent R227; was: `spec` asks the Council
+  nothing: it returns each section's open questions to its caller, and the workflow puts each to the Council and writes
+  no statement itself): `spec` asks the Council nothing: it returns each
   section's open questions to its caller, and the entry point puts each to the Council and writes no statement itself.
-- E123 (directed, the Council 2026-12-08, Q184 O227): the Council's answers go back to `spec` in the entry point's next
+- E123 (directed, the Council 2026-12-08, Q184 O227; revised by an agent from the Council's decision Q219 O321, 2026-12-09, parent R227; was: the Council's answers go back to
+  `spec` in the workflow's next call, in the Council's words, and `spec` records them): the Council's answers go back to `spec` in the entry point's next
   call, in the Council's words, and `spec` records them (`spec.spec.md` E81).
 
 ### Save

@@ -169,9 +169,14 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 
 ### UC11 — retired
 
-Run the spec set on its own (A2) is retired (directed, the Council 2026-12-08, R216): only the workflow calls `spec`.
-Its extensions UC11.1 and UC11.2 retire with it. Their IDs are not reused. Writing, revising, backfilling, reviewing,
-splitting, and previewing a design spec, and deriving tests from one, are `implement` routes (`implement.spec.md` E116 and E117, Q177 O211).
+Run the spec set on its own (A2) is retired (directed, the Council 2026-12-08, R216): only a caller that loads it by name
+calls `spec`. Its extensions UC11.1 and UC11.2 retire with it. Their IDs are not reused. Writing, revising,
+backfilling, reviewing, splitting, and previewing a design spec are requests the Council makes to the entry point,
+which calls `spec` by name (`sdd.spec.md` E116, E117, Q177 O211); deriving tests from a spec is an intent `implement`
+carries, through `code` (`implement.spec.md` E137). (directed, the Council 2026-12-08, Q177 O211; revised by an agent from the Council's decision Q219 O321, 2026-12-09, parent R227, and from
+the Council's decision Q222 O335, 2026-12-09, parent R222; was: Writing, revising, backfilling, reviewing, splitting,
+and previewing a design spec, and deriving tests from one, are `implement` routes (`implement.spec.md` E116 and E117,
+Q177 O211).)
 
 ## Decision graph
 
@@ -539,14 +544,18 @@ flowchart TD
 ```mermaid
 flowchart TD
   Dq([A section of a design spec, drafted on a request from the workflow])
-  Dq -->|E80: the section raises open questions| rq[Returned to the workflow with the section, and the Council is not asked by spec]
+  Dq -->|E80: the section raises open questions| rq[Returned to the entry point with the section, and the Council is not asked by spec]
   Dq -->|E81: the next call carries the Council's answers| rec[Recorded as the Council's statements, then the next section is drafted]
 ```
 
-- E80 (directed, the Council 2026-12-08, Q184 O227, parent R216): Write and Preview draft a design spec one section at a
-  time and return each section's open questions to their caller, the workflow; `spec` never asks the Council.
-- E81 (directed, the Council 2026-12-08, Q184 O227, `implement.spec.md` E123): the Council's answers come back in the
-  workflow's next call, and `spec` records them as the Council's statements before it drafts the next section.
+- E80 (directed, the Council 2026-12-08, Q184 O227, parent R216; revised by an agent from the Council's decision Q219 O321, 2026-12-09, parent R227; was: Write and Preview draft a
+  design spec one section at a time and return each section's open questions to their caller, the workflow; `spec`
+  never asks the Council): Write and Preview draft a design spec one section at a time and return each section's open
+  questions to their caller, the entry point; `spec` never asks the Council.
+- E81 (directed, the Council 2026-12-08, Q184 O227, `sdd.spec.md` E123; revised by an agent from the Council's decision Q219 O321, 2026-12-09, parent R227; was: the Council's answers
+  come back in the workflow's next call, and `spec` records them as the Council's statements before it drafts the next
+  section): the Council's answers come back in the entry point's next call, and `spec` records them as the Council's
+  statements before it drafts the next section.
 
 ## Rules run by script
 

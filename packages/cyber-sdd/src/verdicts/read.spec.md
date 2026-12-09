@@ -78,12 +78,12 @@ flowchart TD
   `thin: R1`; a stale mark, or one that records no hashes, is left out.
 - E4 (assumed) a criterion with no row in the record, or a record that does not exist, is an error, so a mistyped
   criterion never reads as a standing row.
-- E5 (induced, from implement.spec.md E98, parent R173) each criterion whose row reads `known-issue` is listed, with the
+- E5 (induced, from sdd.spec.md E98, parent R173; source revised by an agent, 2026-12-09: E98 moved to sdd.spec.md) each criterion whose row reads `known-issue` is listed, with the
   reason the Council gave.
-- E6 (induced, from implement.spec.md E99) a feature with no known issue lists none.
+- E6 (induced, from sdd.spec.md E99; source revised by an agent, 2026-12-09) a feature with no known issue lists none.
 - E7 (assumed) a folder named is searched, however deep, for `verdicts.md` and `<name>.verdicts.md`, leaving out `.git`
   and `node_modules`, and each file is listed once however many paths reach it.
-- E8 (assumed) a known issue is listed whether or not its row is stale: implement.spec.md E98 lists every known issue, and
+- E8 (assumed) a known issue is listed whether or not its row is stale: sdd.spec.md E98 lists every known issue, and
   one whose statement changed is on its way back to the Council (E11), so staleness plays no part in the list.
 - E9 (directed, the Council 2026-12-08, Q168 O190; from parent R215, code.spec.md E57, E58, E115) a row whose verdict
   is `declined` or `known-issue` is decided by its criterion's own statement alone: the `Inputs` entry

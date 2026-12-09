@@ -106,7 +106,9 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 
 Run the implementation set on its own (A2) is retired (directed, the Council 2026-12-08, R216): only the workflow
 calls `code`. Its ID is not reused. Implementing a criterion, starting a feature from existing code, and fixing
-a failing check are `implement` routes (directed, the Council 2026-12-08, Q177 O211).
+a failing check reach `implement` through the entry point (`implement.spec.md` E118 to E120). (directed, the Council
+2026-12-08, Q177 O211; revised by an agent from the Council's decision Q219 O321, 2026-12-09, parent R227; was: Implementing a criterion, starting a feature from existing code, and
+fixing a failing check are `implement` routes)
 
 ## Decision graph
 

@@ -61,7 +61,8 @@ K1 to K11 are in the parent, [SDD](../README.md), and hold for every child.
 ### UC1 — Create a feature (A1)
 
 - Trigger (approved, G1): the Council asks for a new feature and states its intent in prose.
-- Entry points (approved; revised by R227): skill: `/sdd:sdd <prompt>` (primary), a request to add a feature.
+- Entry points (approved; revised by an agent from the Council's decision Q219 O321, 2026-12-09, parent R227; was: skill: `/develop create` (primary)): skill: `/sdd:sdd <prompt>` (primary), a
+  request to add a feature.
 - Inputs (approved, G1): the Council's intent; the project's existing specs and implementation.
 - Success (approved, G1, G6): the feature is complete: a complete change holds its spec and its implementation,
   and the Council has the purpose, the goals, and the result to judge. The result names each unsettled statement it
@@ -92,7 +93,8 @@ K1 to K11 are in the parent, [SDD](../README.md), and hold for every child.
 
 - Trigger (induced from G2): the Council edits, adds, removes, or approves a statement in the feature's spec, or
   states in prose a change to one.
-- Entry points (directed; revised by R227): skill: `/sdd:sdd <prompt>` (primary), a request to change a feature or an edit of its spec or code.
+- Entry points (directed; revised by an agent from the Council's decision Q219 O321, 2026-12-09, parent R227; was: skill: `/develop update` (primary)): skill: `/sdd:sdd <prompt>`
+  (primary), a request to change a feature or an edit of its spec.
 - Inputs (induced from G2): the Council's edit; the feature's spec and implementation; the project's other specs.
 - Success (induced from G2, G6): a complete change holds the edit. Each statement the Council edited is approved,
   each unsettled statement derived from one is revised to agree with it (a settled one goes to the Council, as in
@@ -115,7 +117,8 @@ K1 to K11 are in the parent, [SDD](../README.md), and hold for every child.
 ### UC3 — Update a feature by editing its implementation (A1)
 
 - Trigger (induced from G3): the Council has edited the feature's implementation and asks for the spec to follow.
-- Entry points (approved; revised by R227): skill: `/sdd:sdd <prompt>` (primary), the same entry as UC2.
+- Entry points (approved; revised by an agent from the Council's decision Q219 O321, 2026-12-09, parent R227; was: skill: `/develop update` (primary), the same entry as UC2): skill:
+  `/sdd:sdd <prompt>` (primary), the same entry as UC2.
 - Inputs (induced from G3): the edited implementation; the statements last induced from it; the feature's spec.
 - Success (induced from G3, G6, G8): a complete change holds the edit. Each statement newly induced from the edit is
   reconciled with the spec, and the Council has the statements that changed and the result to judge.
@@ -139,7 +142,8 @@ K1 to K11 are in the parent, [SDD](../README.md), and hold for every child.
 ### UC4 — Deprecate a feature (A1)
 
 - Trigger (induced from G4): the Council asks to deprecate a feature, naming what replaces it, if anything.
-- Entry points (directed; revised by R227): skill: `/sdd:sdd <prompt>` (primary), a request to deprecate a feature.
+- Entry points (directed; revised by an agent from the Council's decision Q219 O321, 2026-12-09, parent R227; was: skill: `/develop deprecate` (primary)): skill: `/sdd:sdd <prompt>`
+  (primary), a request to deprecate a feature.
 - Inputs (induced from G4): the feature; its replacement, if any; the project's other specs.
 - Success (induced from G4, G8): a complete change in which the feature still works, its spec is marked deprecated
   and names its replacement, and a later agent (A4) reading either can tell it is going.
@@ -154,7 +158,8 @@ K1 to K11 are in the parent, [SDD](../README.md), and hold for every child.
 ### UC5 — Delete a feature (A1)
 
 - Trigger (induced from G5): the Council asks to delete a feature.
-- Entry points (directed; revised by R227): skill: `/sdd:sdd <prompt>` (primary), a request to delete or remove a feature.
+- Entry points (directed; revised by an agent from the Council's decision Q219 O321, 2026-12-09, parent R227; was: skill: `/develop delete` (primary), `/develop remove` (alias)): skill:
+  `/sdd:sdd <prompt>` (primary), a request to delete or remove a feature.
 - Inputs (induced from G5): the feature; the project's other specs and implementation.
 - Success (induced from G5): a complete change in which the feature's spec, implementation, and tests are gone, and
   no other spec or implementation refers to them.
@@ -173,8 +178,9 @@ UC6 and UC7 (save and resume) moved to [session](../session/README.md), with the
 ### UC8 — The Oracle and the Architect check a change (A2, A3)
 
 - Trigger (assumed, G9, G10): a change reaches the design spec or the functional spec.
-- Entry points (assumed): none of its own; the Oracle runs inside the `implement` workflow (R230) across every feature the change touched,
-  and the Architect at each rung it touches (R105).
+- Entry points (assumed; revised by an agent from the Council's decision Q219 O321, 2026-12-09, parent R227, R230; was: none of its own; the Oracle runs inside `/develop` across every
+  feature the change touched, and the Architect at each rung it touches): none of its own; the Oracle runs inside the
+  `implement` workflow (R230) across every feature the change touched, and the Architect at each rung it touches (R105).
 - Inputs (assumed): the change's statements and implementation; what the product is for; the architecture; the
   change's base (R13).
 - Success (assumed, G9, G10): every feature the change touched is checked against what the product is for (A2), and
@@ -188,10 +194,13 @@ UC6 and UC7 (save and resume) moved to [session](../session/README.md), with the
 
 - Trigger (directed, the Council in the session of 2026-11-29; moved, Q185 O229): the Council starts a new feature from
   the spec.
-- Entry points (directed, the Council 2026-12-08, Q177 O211; R217; revised by R227): skill: `/sdd:sdd <prompt>` (primary), a request to write or review the spec.
+- Entry points (directed, the Council 2026-12-08, Q177 O211; R217; revised by an agent from the Council's decision Q219 O321, 2026-12-09, parent R227; was: skill: `/develop spec`
+  (primary)): skill: `/sdd:sdd <prompt>` (primary), a request to write or review the spec.
 - Inputs (assumed, from the Trigger): the spec the Council wrote or asked for, and the project's existing specs.
-- Success (directed, the Council in the session of 2026-11-29; moved, Q185 O229; reworded by the Council 2026-12-09,
-  Q220 O330, parent R231): once the spec passes its gate, the implementation follows as in the implement workflow, which
+- Success (directed, the Council in the session of 2026-11-29; moved, Q185 O229; revised by an agent from the
+  Council's decision Q220 O330, 2026-12-09, parent R231; was: once the spec passes its gate, the implementation follows
+  as in the implement workflow, which the Council asks for with a request to implement it and which a request for spec
+  work does not start itself (`skills/implement/implement.spec.md` E117)): once the spec passes its gate, the implementation follows as in the implement workflow, which
   picks the spec up only after that gate passes (`skills/sdd/sdd.spec.md` E117).
 - Extensions: none yet.
 
@@ -199,7 +208,8 @@ UC6 and UC7 (save and resume) moved to [session](../session/README.md), with the
 
 - Trigger (directed, the Council in the session of 2026-11-29; moved, Q185 O229): the Council starts a new feature from
   the implementation.
-- Entry points (directed, the Council 2026-12-08, Q177 O211; R217; revised by R227): skill: `/sdd:sdd <prompt>` (primary), a request to start the feature from its code.
+- Entry points (directed, the Council 2026-12-08, Q177 O211; R217; revised by an agent from the Council's decision Q219 O321, 2026-12-09, parent R227; was: skill: `/develop code`
+  (primary)): skill: `/sdd:sdd <prompt>` (primary), a request to start the feature from its code.
 - Inputs (assumed, from the Trigger): the implementation, and the project's existing specs.
 - Success (directed, the Council in the session of 2026-11-29; moved, Q185 O229): the purpose and goals are induced
   from the implementation and go to the Council for approval before the spec gate; the Council's review of the result
@@ -210,7 +220,8 @@ UC6 and UC7 (save and resume) moved to [session](../session/README.md), with the
 
 - Trigger (directed, the Council in the session of 2026-11-29; moved, Q185 O229): a failure is found after the workflow
   handed off, such as a failing CI check.
-- Entry points (directed, the Council 2026-12-08, Q177 O211; R217; revised by R227): skill: `/sdd:sdd <prompt>` (primary), a request to fix the failing check.
+- Entry points (directed, the Council 2026-12-08, Q177 O211; R217; revised by an agent from the Council's decision Q219 O321, 2026-12-09, parent R227; was: skill: `/develop code`
+  (primary)): skill: `/sdd:sdd <prompt>` (primary), a request to fix the failing check.
 - Inputs (assumed, from the Trigger): the failing check, and the feature it belongs to.
 - Success (directed, the Council in the session of 2026-11-29; moved, Q185 O229): the failure is triaged and fixed
   through SDD, not outside it: the fix is induced into statements and sent up through the spec, so the change is

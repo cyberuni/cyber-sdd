@@ -2,7 +2,7 @@
 
 The Council's work on a feature survives a stop and continues later in another session, harness, or machine. (induced from UC6, UC7)
 
-Terms K1 to K11 and K13 are in the parent, [SDD](../README.md), and hold here. A use case or criterion that cites a statement not defined here, such as UC3 or R22, means that statement of [implement](../implement/README.md), whose `/implement save` and `/implement resume` entry points these use cases are.
+Terms K1 to K11 and K13 are in the parent, [SDD](../README.md), and hold here. A use case or criterion that cites a statement not defined here, such as UC3 or R22, means that statement of [implement](../implement/README.md). These use cases are reached through `/sdd:sdd save` and `/sdd:sdd resume`, the entry point's two routed words (R227).
 
 ## What
 
@@ -24,7 +24,7 @@ This capability saves the work so a later session continues from its next step w
 
 - Trigger (directed): the Council stops work on a feature before the change is complete, to continue it later in
   another session, harness, or machine.
-- Entry points (approved; revised by R227): skill: `/sdd:sdd save` (primary).
+- Entry points (approved; revised by an agent from the Council's decision Q219 O321, 2026-12-09, parent R227; was: skill: `/develop save` (primary)): skill: `/sdd:sdd save` (primary).
 - Inputs (assumed): the session's work on the feature; its statements and their states; its open questions; the
   feature's item in the project tracker, if any.
 - Success (directed): a later session can continue the work from its next step without asking the Council again what
@@ -39,7 +39,8 @@ This capability saves the work so a later session continues from its next step w
 ### UC7 — Resume the work on a feature (A1)
 
 - Trigger (directed): the Council picks up work on a feature that was saved.
-- Entry points (directed; revised by R227): skill: `/sdd:sdd resume` (primary).
+- Entry points (directed; revised by an agent from the Council's decision Q219 O321, 2026-12-09, parent R227; was: skill: `/develop resume` (primary)): skill: `/sdd:sdd resume`
+  (primary).
 - Inputs (assumed): the saved work; the repository as it now stands.
 - Success (induced from UC6): the work continues from its next step, every settled statement stays settled, and the
   Council is not asked again what it answered.

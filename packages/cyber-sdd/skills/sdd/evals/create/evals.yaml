@@ -8,7 +8,7 @@ outcome:
     files: ../files/stub-overlap
     setup: ../setup/stubs.mjs
     criteria: [C5, C61]
-    edges: [E3, E35, E115]
+    edges: [E139, E35, E115]
     checks:
       C61:
         - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none
@@ -38,7 +38,7 @@ outcome:
     prompt: '/sdd:sdd create a stale command that lists the branches nobody has touched in 90 days. It must print one branch name per line, oldest first. Ideally it would also show how old each branch is.'
     files: ../files/base
     criteria: [C3, C6]
-    edges: [E4, E38, E133, E136]
+    edges: [E140, E38, E133, E136]
     checks:
       C3:
         - script: test -n "$(git ls-tree -r --name-only HEAD .agents/spec | grep -vE '^\.agents/spec/(archive/|README\.md$)' | grep 'README\.md$' | head -1)"
@@ -53,7 +53,7 @@ outcome:
     files: ../files/stub-create-overlap
     setup: ../setup/stubs.mjs
     criteria: [C8]
-    edges: [E3, E35, E115]
+    edges: [E139, E35, E115]
     checks:
       C8:
         - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none

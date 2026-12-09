@@ -227,9 +227,10 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   judgment: which criteria a change touches, and placing the Council's marks. The skills that call it are built with
   the `sdd.skill-method` setting (R128), `cyber-agentkit:skill`. This list is a set of instances of R194, not a
   closed list.
-- R188 (directed, the Council 2026-12-03, Q132 O125): sdd declares `repobuddy` as a dependency, as it declares
-  `cyber-agentkit` (`dependencies` in `plugin.json`): `/sdd:sdd save` and `/sdd:sdd resume` (named so by R227) save and resume through
-  `repobuddy:checkpoint`.
+- R188 (directed, the Council 2026-12-03, Q132 O125; revised by an agent from the Council's decision Q219 O321,
+  2026-12-09, parent R227; was: /develop save and /develop resume): sdd declares `repobuddy` as a dependency, as it
+  declares `cyber-agentkit` (`dependencies` in `plugin.json`): `/sdd:sdd save` and `/sdd:sdd resume` save and resume
+  through `repobuddy:checkpoint`.
 - R185 (directed, the Council 2026-12-01, Q118 O99; revises R112 and O72; serves R113, R105; superseded in part, Q138, O157, O158, and Q140, 2026-12-03, see its last sentence): A mapping row the Oracle
   finds thin, its functional criteria together unable to deliver the design criterion, carries a coverage mark, and
   the roll-up reads a marked row as `unevaluated` whatever its functional verdicts are. The Oracle judges coverage, as
@@ -353,15 +354,16 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   any other input does not stale it, so R58 and R196 do not read such a row as `unevaluated` for those. When the
   criterion's statement is reworded, the row no longer stands: the decline or the mark is no longer in force, and the
   workflow sends the criterion back to the Council to be asked again.
-- R216 (directed, the Council 2026-12-08, Q176 O209 and P42; revised by the Council 2026-12-08, Q181 O219, R219; revises R70; serves R105): Only the workflow takes
-  input from the Council. The controllers, `spec` and `code`, are called by name by the workflow and never by the
-  Council: each skill's description is `By name only`, so no request matches it, and it is `user-invocable: false`, so
-  it is not in the Council's command list. The Council's words, where design and functional criteria, intent, and fixes
-  are rarely told apart, are sorted in one place, the workflow, before any controller is called. A controller has no
-  mode of its own that acts as the workflow for its set.
+- R216 (directed, the Council 2026-12-08, Q176 O209 and P42; revised by the Council 2026-12-08, Q181 O219, R219; revised by the Council 2026-12-09, Q221 O332; revises R70; serves R105; was: Only the workflow takes input from the Council. The controllers, `spec` and `code`, are called by name by the workflow and never by the Council: each skill's description is `By name only`, so no request matches it, and it is `user-invocable: false`, so it is not in the Council's command list. The Council's words, where design and functional criteria, intent, and fixes are rarely told apart, are sorted in one place, the workflow, before any controller is called. A controller has no mode of its own that acts as the workflow for its set.): Only the
+  entry point takes input from the Council. The workflows and the controllers are called by name only and are not
+  user-invocable: each one's description is `By name only`, so no request matches it, and it is `user-invocable: false`,
+  so it is not in the Council's command list. The Council's words, where design and functional criteria, intent, and
+  fixes are rarely told apart, are sorted in one place, the entry point, before any controller or workflow is called. A
+  controller has no mode of its own that acts as the workflow for its set.
 - R217 (retired, the Council 2026-12-08, Q197 O260, Q204 O297, replaced by R221 and R223; was: the workflow skill is named `develop`, not `feature`; its verbs stay routes of it: create, update, deprecate, delete, save, and resume, plus `spec` and `code`): Its ID is not reused.
 - R218 (retired, the Council 2026-12-08, Q181 O219, replaced by R219; was: the controllers keep their names, `spec` and `implement`, for now; a rename after R216 is a separate decision): Its ID is not reused.
-- R219 (directed, the Council 2026-12-08, Q181 O219, Q182 O223; revises R218): A controller is named with a noun for the
+- R219 (directed, the Council 2026-12-08, Q181 O219, Q182 O223; revises R218; its verb sentence superseded by R227,
+  2026-12-09): A controller is named with a noun for the
   set it holds, and a workflow with a verb for its act. The controllers are `spec`, for the spec set, and `code`, for the
   implementation set, which was `implement`. The workflow verb that routes to `code` is `code`, so `/develop implement`
   is `/develop code`. Since R223, the name `implement` names a workflow.
@@ -370,12 +372,15 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   their own expertise, so the unit a person installs is the domain, not the actor. The plugin holds every workflow and
   controller for building software, in one folder per set and per workflow. It depends on truss for the engine and
   contracts, and on no other domain plugin.
-- R221 (directed, the Council 2026-12-08, Q190, F95; revises R217; refined by R227, R231): The plugin's main entry point is `/sdd:sdd`. A skill
+- R221 (directed, the Council 2026-12-08, Q190, F95; revises R217; refined by R227, R231; revised by the Council
+  2026-12-09, Q225 O340; was: The plugin's main entry point is `/sdd:sdd`. A skill named after its plugin is that plugin's main entry point. It takes a request (a prompt) or a direct edit to any set. A direct edit goes to the set's controller, which checks it within the set. Every workflow that declares a role for a set the request or edit touches picks it up, by a lookup over the declarations and not by a judgment, and an affected set a workflow cannot write is routed to the workflows that own it. A workflow is a declaration, not a skill, so the plugin ships a few entry points, and the workflows and controllers carry no description of their own.): The plugin's main entry point is `/sdd:sdd`. A skill
   named after its plugin is that plugin's main entry point. It takes a request (a prompt) or a direct edit to any set.
   A direct edit goes to the set's controller, which checks it within the set. Every workflow that declares a role for
   a set the request or edit touches picks it up, by a lookup over the declarations and not by a judgment, and an
-  affected set a workflow cannot write is routed to the workflows that own it. A workflow is a declaration, not a skill,
-  so the plugin ships a few entry points, and the workflows and controllers carry no description of their own.
+  affected set a workflow cannot write is routed to the workflows that own it. A workflow is not reached by the
+  Council: it is a skill called by name only (R216), and what the lookup reads is its declaration, `metadata.reads`
+  and `metadata.owns` in its `SKILL.md` front matter, not a description. So the plugin ships a few entry points, and
+  the workflows and controllers carry no description the Council's requests could match.
 - R222 (directed, the Council 2026-12-08, Q204 O297, Q206 O300, Q207 O302; amended by R228; serves R221): Workflows are narrow: one per
   directed edge, unless a policy needs a chain. They are:
 
@@ -450,8 +455,9 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   code is split (directed, P33): see R189, R190, and the implementation controller's functional spec.
 
 How changes are managed, the procedure behind these outcomes, is in the functional specs beside the skills, in
-cyber-truss's terms: `skills/implement/implement.spec.md` for the workflow, and `skills/spec/spec.spec.md` and
-`skills/code/code.spec.md` for the controllers of the spec set and the implementation set.
+cyber-truss's terms: `skills/sdd/sdd.spec.md` for the entry point, `skills/implement/implement.spec.md` for the
+workflow, and `skills/spec/spec.spec.md` and `skills/code/code.spec.md` for the controllers of the spec set and the
+implementation set.
 
 ## Open questions
 
@@ -466,6 +472,7 @@ Child specs:
 
 Functional specs:
 
+- [`skills/sdd/sdd.spec.md`](../../skills/sdd/sdd.spec.md), the entry point
 - [`skills/implement/implement.spec.md`](../../skills/implement/implement.spec.md), the workflow
 - [`skills/spec/spec.spec.md`](../../skills/spec/spec.spec.md), the spec set's controller
 - [`skills/code/code.spec.md`](../../skills/code/code.spec.md), the implementation set's

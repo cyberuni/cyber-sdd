@@ -359,14 +359,59 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   it is not in the Council's command list. The Council's words, where design and functional criteria, intent, and fixes
   are rarely told apart, are sorted in one place, the workflow, before any controller is called. A controller has no
   mode of its own that acts as the workflow for its set.
-- R217 (directed, the Council 2026-12-08, Q174 O206; extended Q179 O215; revised Q182 O223): The workflow skill is named `develop`, not `feature`, since it
-  names the act and not the thing worked on. Its verbs stay routes of it: create, update, deprecate, delete, save,
-  and resume, plus `spec` and `code`, which carry the requests the controllers took on their own before R216.
+- R217 (retired, the Council 2026-12-08, Q197 O260, Q204 O297, replaced by R221 and R223; was: the workflow skill is named `develop`, not `feature`; its verbs stay routes of it: create, update, deprecate, delete, save, and resume, plus `spec` and `code`): Its ID is not reused.
 - R218 (retired, the Council 2026-12-08, Q181 O219, replaced by R219; was: the controllers keep their names, `spec` and `implement`, for now; a rename after R216 is a separate decision): Its ID is not reused.
 - R219 (directed, the Council 2026-12-08, Q181 O219, Q182 O223; revises R218): A controller is named with a noun for the
   set it holds, and a workflow with a verb for its act. The controllers are `spec`, for the spec set, and `code`, for the
   implementation set, which was `implement`. The workflow verb that routes to `code` is `code`, so `/develop implement`
-  is `/develop code`.
+  is `/develop code`. Since R223, the name `implement` names a workflow.
+- R220 (directed, the Council 2026-12-08, Q197 O260, Q198; serves R105): The plugin is `sdd`, the software-development
+  plugin for every member of a team, whether PM, designer, engineer, or writer. With AI, each person works outside
+  their own expertise, so the unit a person installs is the domain, not the actor. The plugin holds every workflow and
+  controller for building software, in one folder per set and per workflow. It depends on truss for the engine and
+  contracts, and on no other domain plugin.
+- R221 (directed, the Council 2026-12-08, Q190, F95; revises R217): The plugin's main entry point is `/sdd:sdd`. A skill
+  named after its plugin is that plugin's main entry point. It takes a request (a prompt) or a direct edit to any set.
+  A direct edit goes to the set's controller, which checks it within the set. Every workflow that declares a role for
+  a set the request or edit touches picks it up, by a lookup over the declarations and not by a judgment, and an
+  affected set a workflow cannot write is routed to the workflows that own it. A workflow is a declaration, not a skill,
+  so the plugin ships a few entry points, and the workflows and controllers carry no description of their own.
+- R222 (directed, the Council 2026-12-08, Q204 O297, Q206 O300, Q207 O302; serves R221): Workflows are narrow: one per
+  directed edge, unless a policy needs a chain. They are:
+
+  | Workflow | Reads | Owns |
+  | --- | --- | --- |
+  | `implement` | `{spec}` | `{code, test}` |
+  | Spec from PRD | `{PRD}` | `{spec}` |
+  | Spec from Mockups | `{mockups}` | `{spec}` |
+  | Mockups from PRD, only where the mockups can be written | `{PRD}` | `{mockups}` |
+
+  A workflow never writes its inputs, so `implement` cannot rewrite the spec to fit the code. Each workflow distills a
+  change's intent within its own span, or abstains. Each controller induces the statements of its own set only. No
+  workflow runs backward. A change that starts in the code reaches the spec, the mockups, and the PRD by routing: each
+  workflow routes the root intent, unchanged, to the owners of an input set that does not hold the criteria the intent
+  implies. Spec-first is `implement`'s strain policy: a code change whose intent the spec does not hold waits on the
+  spec's owners. The three other workflows keep these descriptive labels until each is built.
+- R223 (directed, the Council 2026-12-08, Q204 O297; revises R217, R219): The workflow from `{spec}` to
+  `{code, test}` is named `implement`, which `develop` was. The name was the controller's until it became `code`
+  (9ea62b95). The reuse is made safe this way. The rename and the reuse ship in one release, whose changeset states
+  both. `skills/skills.spec.md` records the name's history. The eval records that carry the controller's old ID are
+  refreshed before the workflow has any. A check in `pnpm verify` flags `implement` used with a controller's call
+  shape, such as `implement`'s Write.
+- R224 (directed, the Council 2026-12-08, Q191 O257, Q200 O267; serves R220): The plugin's controllers include `spec`
+  and `code`. There is one controller per set, never one per technology. `code` builds each kind of artifact by a
+  method reference for that kind, generalizing `sdd2.skill-method`, which a repository changes with the `reference`
+  skill's customize. The parts no reference can change, how checks run and which tests a criterion selects, are runner
+  adapters in code. A set with its own criteria and its own clock, such as end-to-end tests, gets its own controller.
+- R225 (directed, the Council 2026-12-08, Q208, F98): A workflow owns a set only if it can write it, and owning a set
+  is a choice about how much autonomy agents have there. No workflow owns `{PRD}`. A change that reaches a set no
+  workflow owns, from below, is raised as an obligation to a person and is not written.
+- R226 (directed, the Council 2026-12-08, Q205 O299, Q210 O304; serves R221): Issues and epics are persisted sets: an
+  epic can hold a PRD, and an issue can hold stories. A request from a prompt is not a set. A persisted set, such as an
+  issue, an epic, or a checkpoint, is kept up to date like any other artifact. As a guideline, it is updated at the
+  transitions a reader acts on: start, blocked, a gate or a pull request, and done. A change that must propagate up is
+  written promptly, or raised promptly as an obligation (R225), without waiting for a transition. A tracker comment
+  notifies people and cannot be unread, so it is approved once at the start of the run, not at each comment.
 - R116 (directed, P27; serves R105): The Oracle never writes a verdict. Its findings go back through the workflow as
   reconcile work, or to the Council when a settled statement is involved (R53).
 - R117 (directed, P29; revised by the Council 2026-12-08, Q186 O231; was: the reference was named `sdd2.feature-oracle`; serves R105): The Oracle's instructions are the reference `sdd2.oracle`, which the
@@ -388,7 +433,9 @@ cyber-truss's terms: `skills/develop/develop.spec.md` for the workflow, and `ski
 
 ## Open questions
 
-None.
+- Q211 (2026-12-08, from R221 and R223): `develop`'s verbs (create, update, deprecate, delete, save, resume, `spec`,
+  `code`) need new homes: routes of `/sdd:sdd`, parts of `implement`, or other workflows. The build decides each one,
+  and asks the Council where a verb's outcome would change.
 
 ## References
 

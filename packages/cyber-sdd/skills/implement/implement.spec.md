@@ -6,8 +6,8 @@ implements:
 
 # Implement: the workflow from the spec to the code
 
-`implement` is the workflow from `{spec}` to `{code, test}`, in cyber-truss's terms (directed, the Council 2026-12-08,
-parent R222, R223). It reads the spec set and owns the implementation set: it routes a change between the two sets'
+`implement` is the workflow from `{spec}` to `{code, agent}`, in cyber-truss's terms (directed, the Council 2026-12-08,
+parent R222, R223; revised by an agent from the Council's decision Q240 O384, 2026-12-09, parent R241; was: `{code, test}`). It reads the spec set and owns the implementation set: it routes a change between the two sets'
 controllers, `spec`, which holds the spec set, and `code`, which holds the implementation set. It writes neither set
 itself, never writes its inputs, and does not judge whether criteria are met. The statements `code` induces from code
 reach the spec through `spec`, which places them as induced (parent R228), and each design criterion's verdict goes to

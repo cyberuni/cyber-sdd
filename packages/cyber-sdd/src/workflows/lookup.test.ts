@@ -26,8 +26,8 @@ const run = (...args: string[]) => {
 
 describe('the lookup over workflow declarations', () => {
 	it('E1: reads metadata.reads and metadata.owns, and names the workflow by its folder', () => {
-		const d = readDeclaration(skill('metadata:\n  reads: "spec"\n  owns: "code test"\n'), 'implement')
-		expect(d).toEqual({ workflow: 'implement', reads: ['spec'], owns: ['code', 'test'] })
+		const d = readDeclaration(skill('metadata:\n  reads: "spec"\n  owns: "code agent"\n'), 'implement')
+		expect(d).toEqual({ workflow: 'implement', reads: ['spec'], owns: ['code', 'agent'] })
 	})
 	it('E2: splits each value on spaces, and an absent key is an empty list', () => {
 		expect(readDeclaration(skill('metadata:\n  owns: "  mockups   spec "\n'), 'w')).toEqual({
@@ -86,7 +86,7 @@ describe('the lookup over workflow declarations', () => {
 	})
 	it('E9: prints the sets and the workflows to run as JSON, and writes no file', () => {
 		const dir = skills({
-			implement: skill('metadata:\n  reads: "spec"\n  owns: "code test"\n'),
+			implement: skill('metadata:\n  reads: "spec"\n  owns: "code agent"\n'),
 			other: skill('metadata:\n  owns: "spec"\n'),
 		})
 		const before = readdirSync(dir).map((n) => statSync(join(dir, n, 'SKILL.md')).mtimeMs)

@@ -7,7 +7,7 @@ A project stays true to the Council's intent. (assumed)
 | Child | Skill | Loop |
 | --- | --- | --- |
 | [sdd](sdd/README.md) | `/sdd:sdd <prompt>` | the interpreter: the Council's prose or direct edits become changes for the controllers, and the lookup triggers the workflows |
-| [implement](implement/README.md) | `implement`, run by the `sdd` entry point | the narrow workflow from `{spec}` to `{code, test}`, once the spec is ready (K14) |
+| [implement](implement/README.md) | `implement`, run by the `sdd` entry point | the narrow workflow from `{spec}` to `{code, agent}`, once the spec is ready (K14) |
 | [session](session/README.md) | `/sdd:sdd save`, `/sdd:sdd resume` | the Council's work on a feature survives a stop and continues later |
 | [spec](spec/README.md) | `spec` | the statements, called by name by the `sdd` entry point and the `implement` workflow |
 | [code](code/README.md) | `code` | the implementation, called by name by the `sdd` entry point and the `implement` workflow |
@@ -598,12 +598,14 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   Council: it is a skill called by name only (R216), and what the lookup reads is its declaration, `metadata.reads`
   and `metadata.owns` in its `SKILL.md` front matter, not a description. So the plugin ships a few entry points, and
   the workflows and controllers carry no description the Council's requests could match.
-- R222 (directed, the Council 2026-12-08, Q204 O297, Q206 O300, Q207 O302; amended by R228; serves R221): Workflows are narrow: one per
+- R222 (directed, the Council 2026-12-08, Q204 O297, Q206 O300, Q207 O302; amended by R228; serves R221; revised by an
+  agent from the Council's decision Q240 O384, 2026-12-09, parent R241; was, in the table: `implement` reads `{spec}`
+  and owns `{code, test}`): Workflows are narrow: one per
   directed edge, unless a policy needs a chain. They are:
 
   | Workflow | Reads | Owns |
   | --- | --- | --- |
-  | `implement` | `{spec}` | `{code, test}` |
+  | `implement` | `{spec}` | `{code, agent}` |
   | Spec from PRD | `{PRD}` | `{spec}` |
   | Spec from Mockups | `{mockups}` | `{spec}` |
   | Mockups from PRD, only where the mockups can be written | `{PRD}` | `{mockups}` |
@@ -618,8 +620,10 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   > Design note (the Council 2026-12-08): narrow workflows, one-to-one and one hop each, are chosen for simplicity.
   > A change that crosses several sets runs as several workflows, each one distilling, asking, and routing on its own.
   > For efficiency, multi-hop workflows, one policy over a chain of sets, should be considered in the future.
-- R223 (directed, the Council 2026-12-08, Q204 O297; revises R217, R219): The workflow from `{spec}` to
-  `{code, test}` is named `implement`, which `develop` was. The name was the controller's until it became `code`
+- R223 (directed, the Council 2026-12-08, Q204 O297; revises R217, R219; revised by an agent from the Council's
+  decision Q240 O384, 2026-12-09, parent R241; was, in the first sentence: The workflow from `{spec}` to
+  `{code, test}`): The workflow from `{spec}` to
+  `{code, agent}` is named `implement`, which `develop` was. The name was the controller's until it became `code`
   (9ea62b95). The reuse is made safe this way. The rename and the reuse ship in one release, whose changeset states
   both. `skills/skills.spec.md` records the name's history. The eval records that carry the controller's old ID are
   refreshed before the workflow has any. A check in `pnpm verify` flags `implement` used with a controller's call

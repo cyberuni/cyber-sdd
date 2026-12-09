@@ -55,7 +55,7 @@ flowchart TD
 - E1 (assumed, from parent R221, R222): a workflow declares the sets it reads and owns in its `SKILL.md` front matter as
   `metadata.reads` and `metadata.owns`; the workflow is named by its skill folder.
 - E2 (assumed, from the `metadata.references` form): each value is one string of set names separated by spaces, such as
-  `"code test"`.
+  `"code agent"`.
 - E3 (assumed): a value that is not a string is an error naming the skill and the key, so a malformed declaration is
   never read as no declaration.
 - E4 (assumed): a `SKILL.md` with no front matter, or whose `metadata` has neither key, declares no workflow, as a

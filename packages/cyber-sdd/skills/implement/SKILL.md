@@ -4,13 +4,13 @@ description: "By name only"
 user-invocable: false
 metadata:
   reads: "spec"
-  owns: "code test"
+  owns: "code agent"
   references: "sdd.oracle sdd.architect sdd.delegation sdd.controllers"
 ---
 
 # Implement
 
-The workflow from the spec set to the implementation set: it reads `{spec}` and owns `{code, test}`. The entry point,
+The workflow from the spec set to the implementation set: it reads `{spec}` and owns `{code, agent}`. The entry point,
 `sdd`, loads it by name with an intent and the references to the criteria it touches; the Council never runs it. It
 routes the change between the two sets' controllers, runs the gate, carries the verdicts up, and has the Oracle review
 the result, then hands off to the entry point. It never writes its inputs: what reaches the spec, `spec` places.

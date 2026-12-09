@@ -8,7 +8,7 @@ Terms K1 to K14 are in the parent, [SDD](../README.md), and hold here, with its 
 
 ## What
 
-`implement` is the narrow workflow from `{spec}` to `{code, test}` (parent R222, R223). The entry point, `sdd`, runs it
+`implement` is the narrow workflow from `{spec}` to `{code, agent}` (parent R222, R223). The entry point, `sdd`, runs it
 by name once the spec set it reads is ready (parent K14, R231, R232), and it routes the change between the
 controllers `spec` and `code`: down from the spec's criteria to the code and tests, and up from code that changed to
 the statements `spec` places as induced (parent R228). It runs the Oracle (parent R230). It never writes its inputs.

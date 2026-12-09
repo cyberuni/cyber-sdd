@@ -45,9 +45,10 @@ capability it serves. (directed)
   folder is `sdd/`, so R1 holds for it as for every other skill. It is not a router: it reads the Council's request as
   prose, and `save` and `resume` are the only words it routes by. The spec root's use cases are realized by the
   composition of `sdd`, `spec`, `implement`, and `code`.
-- R8 (directed, the Council 2026-12-08, parent R223): the name `implement` has two lives. It named the controller of the
+- R8 (directed, the Council 2026-12-08, parent R223; revised by an agent from the Council's decision Q240 O384,
+  2026-12-09, parent R241; was, in the second sentence: `{spec}` to `{code, test}`): the name `implement` has two lives. It named the controller of the
   implementation set until 9ea62b95, when that controller became `code` (R5). Since R223 it names the workflow from
-  `{spec}` to `{code, test}`, once `feature` and then `develop` (R6), whose design spec folder is `implement/`, so R1
+  `{spec}` to `{code, agent}`, once `feature` and then `develop` (R6), whose design spec folder is `implement/`, so R1
   still holds. The workflow is called by name only, by the entry point (R7); `implement` is never called with a
   controller's call shape, which a check in `pnpm verify` flags.
 - R9 (assumed, from parent R221 and R222): a workflow skill declares the sets it reads and owns in its front matter, as
@@ -57,7 +58,7 @@ capability it serves. (directed)
 | Design spec folder | Skill | State |
 | --- | --- | --- |
 | `sdd/` | `sdd` | built: the entry point, the interpreter |
-| `implement/` | `implement` | built: the workflow from `{spec}` to `{code, test}` |
+| `implement/` | `implement` | built: the workflow from `{spec}` to `{code, agent}` |
 | `spec/` | `spec` | built |
 | `code/` | `code` | built |
 | `steer/` | `steer` | placeholder |

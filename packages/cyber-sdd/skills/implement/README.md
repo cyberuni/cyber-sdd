@@ -1,6 +1,6 @@
 # implement
 
-The workflow from the spec set to the implementation set: it reads `{spec}` and owns `{code, test}`. The entry point,
+The workflow from the spec set to the implementation set: it reads `{spec}` and owns `{code, agent}`. The entry point,
 `sdd`, runs it by name after a change to a feature's spec or code, or for criteria to implement, a feature to start
 from its code, a failing check, or tests to derive. It routes the change between the `spec` and `code` controllers,
 runs the gate, carries each design criterion's verdict to `spec`'s Write, has the Oracle review every feature the
@@ -25,5 +25,5 @@ It is called by name only (`By name only`, `user-invocable: false`): the Council
 
 ## Declaration
 
-`metadata.reads: "spec"` and `metadata.owns: "code test"` in the front matter are this workflow's declaration; the
+`metadata.reads: "spec"` and `metadata.owns: "code agent"` in the front matter are this workflow's declaration; the
 entry point finds it by `scripts/rules.mjs workflows` in the `sdd` skill (`src/workflows/lookup.spec.md`).

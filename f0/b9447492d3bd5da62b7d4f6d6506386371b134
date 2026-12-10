@@ -1,0 +1,25 @@
+package.json
+  s_eb9b767e17b581::t_3da7519a558d2c 18,20
+packages/cyber-sdd/skills/spec/evals/controller/evals.yaml
+  s_eb9b767e17b581::t_a1508b20aa6b00 209,226,245,251,257,269,284,325,432
+packages/cyber-sdd/src/sdd/save-facts.test.ts
+  s_eb9b767e17b581::t_61d607a2cf1e55 2,107
+plugins/sdd/src/mission-graph/mission-graph.test.mts
+  s_eb9b767e17b581::t_e729f29178af87 1456-1457
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "f0b9447492d3bd5da62b7d4f6d6506386371b134",
+  "prompts": {},
+  "sessions": {
+    "s_eb9b767e17b581": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b576acf5-700f-4e2e-ae3c-a2615d928402",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "unional <homawong@gmail.com>"
+    }
+  }
+}

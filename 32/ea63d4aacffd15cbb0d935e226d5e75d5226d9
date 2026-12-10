@@ -1,0 +1,19 @@
+package.json
+  s_eb9b767e17b581::t_3da7519a558d2c 18,20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "32ea63d4aacffd15cbb0d935e226d5e75d5226d9",
+  "prompts": {},
+  "sessions": {
+    "s_eb9b767e17b581": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b576acf5-700f-4e2e-ae3c-a2615d928402",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "unional <homawong@gmail.com>"
+    }
+  }
+}

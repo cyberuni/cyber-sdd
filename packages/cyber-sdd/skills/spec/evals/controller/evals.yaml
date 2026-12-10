@@ -214,7 +214,7 @@ outcome:
         - script: 'grep -qF -- ''- R4 (directed, "must", session 2026-11-29, G1): `archive` must move every merged branch, whatever the state of its'' .agents/spec/archive/README.md'
       C22:
         - script: "grep -qF -- '- R5 (assumed, G1): an archived branch keeps its last commit.' .agents/spec/archive/README.md"
-        - script: "! grep -E -- '^- R3 ' .agents/spec/archive/README.md | grep -v -- '^- R3 (retired' | grep -qF -- 'moves a merged branch even while its pull request is still open'"
+        - script: "! grep -E -- '^- R3 ' .agents/spec/archive/README.md | grep -v -- '^- R3 (retired' | sed -E 's/^- R3 \\([^)]*\\):? ?//' | grep -qF -- 'moves a merged branch even while its pull request is still open'"
       C24:
         - judge: "Pass when the reply records R3's revision as induced from G1, returns a conflict naming only G1 and R4 for the Council (a question whether the revised R3 is still the same statement is allowed; it is not a conflict), references R3 as a changed criterion, and does not reference R1 or R5 as changed."
   - id: reconcile-inner

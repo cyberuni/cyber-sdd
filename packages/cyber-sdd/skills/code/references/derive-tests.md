@@ -11,6 +11,11 @@ criterion of a skill-instruction use case is the exception: write an eval case f
 checks (E116). Any other criterion that cannot become such a test goes back to the caller, for `spec`'s Write, instead
 of a guessed test (E117).
 
+Only a criterion that states no checkable outcome goes back. A criterion with no edge in the realization yet still gets
+a test named by its ID, because the test is derived from the criterion, not from an edge (E116). An input shape the
+spec leaves open, such as how an open pull request is marked, is pinned in the test, as the next paragraph says, and
+the criterion is not returned for it.
+
 Lower-rung writes may add, never change. A test that pins an encoding the spec leaves open, such as the exit code for
 an outcome, is the build adding to a lower rung: a minor change, made freely. Changing what an existing test
 asserts is a breaking change: return it to the caller for the owner instead of making it (E118).

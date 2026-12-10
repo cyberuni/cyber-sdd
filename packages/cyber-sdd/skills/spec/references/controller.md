@@ -27,9 +27,11 @@ Hedged words are a lean, such as "likely", "probably", or "I think". A cause or 
 is worded. A method is how the work is done, such as which data, tool, or algorithm to use ("read the size
 from the file's metadata"), even when it also pins down a term a criterion uses. A method is not written to the
 design spec, not even as a tentative statement or under a `## Context` section: return it for `code`, tentative, to
-carry into the implementation. A cause is written beside the statement it explains (or the goal, when it explains
-the feature's need), as a tentative statement naming the Council's session as its source, never under a `## Context`
-section; when evidence shows it wrong, retire it in place like any tentative statement, and re-judge the statements
+carry into the implementation. A cause is not a criterion: write it under the spec's `## Causes` section (between
+Criteria and Open questions; add the section when the spec has none) as a tentative statement with the next `W` ID,
+citing the statements it explains (or the goal, when it explains the feature's need) and naming the Council's session
+as its source, never under the Criteria or a `## Context` section; also return it for `code`, tentative, like a
+method. When evidence shows it wrong, retire it in place like any tentative statement, and re-judge the statements
 it explains. An agent records each change it makes to an unsettled statement on that statement, with a pointer to its evidence;
 to remove one, retire it in place as `- <ID> (retired, <why, with the evidence>) <its text>` instead of deleting its line
 (`src/spec/statement.spec.md` E3). It keeps the statement's ID while it stays the same statement (it serves the same use case and judges the same thing),
@@ -52,7 +54,7 @@ set and whether the set already holds it.
 | a done check | a criterion | directed, or tentative when hedged |
 | the proof of a done check | how that criterion is verified | directed, or tentative when hedged |
 | a constraint | a non-goal or a criterion | directed, or tentative when hedged |
-| what the Council knows or thinks is the cause | a tentative statement on the statement it explains, with its source; also returned for `code` | tentative |
+| what the Council knows or thinks is the cause | a `W` statement under Causes, citing the statements it explains, with its source; also returned for `code` | tentative |
 | a method | not the design spec: return it for `code`, to carry into the implementation | tentative |
 | a question | nothing: answer it, or propose, and wait for the answer | none |
 | no lean, such as "not sure" | an open question | none |

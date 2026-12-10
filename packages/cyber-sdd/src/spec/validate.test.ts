@@ -590,6 +590,17 @@ describe('validating a spec in the house format (Q232 O361)', () => {
 		const open = house((s) => s.replace('- None open.', '- Q4: Is it assumed that the limit is right?'))
 		expect(status(open, 'V9', { ready: true })?.status).toBe('fail')
 	})
+	it('E28: a Causes section between Criteria and Open questions passes V1, and its items carry W IDs', () => {
+		const withCauses = (item: string) => (s: string) =>
+			s.replace('## Open questions', `## Causes\n\n${item}\n\n## Open questions`)
+		const ok = house(withCauses('- W1 (tentative, the Council 2026-12-10, R1): the cache is stale.'))
+		expect(status(ok, 'V1')?.status).toBe('pass')
+		expect(status(ok, 'V2')?.status).toBe('pass')
+		expect(status(house(), 'V1')?.status).toBe('pass')
+		expect(messages(house(withCauses('- R9 (tentative): the cache is stale.')), 'V2')?.[0]).toContain('Causes')
+		const late = house((s) => s.replace('## References', '## References\n\n## Causes\n\n- W1 (tentative): x.'))
+		expect(messages(late, 'V1')?.join('\n')).toMatch(/Causes/)
+	})
 	it('E24: the house form of a use case passes V4, and a missing or misordered one fails', () => {
 		expect(status(house(), 'V4')?.status).toBe('pass')
 		expect(

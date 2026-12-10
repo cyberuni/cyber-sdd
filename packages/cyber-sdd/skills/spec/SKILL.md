@@ -63,14 +63,16 @@ Put one capability in one folder: `README.md` holds the spec, its decision graph
    `UC*` (V5), so a child added later is covered without editing the parent. Each is self-contained: decidable from its own text, with any
    context it depends on, such as the path or the use case, written into it. The cited use case and edge are a trace,
    not part of its meaning.
-8. **Open questions.** What is unresolved, marked. Empty before the spec is ready.
-9. **References.** Links to rationale, sibling specs, and the home of any shared fact, and the research line: a link
+8. **Causes.** Only when the spec holds one: what the Council knows or thinks causes a behavior, each a tentative
+   statement with a `W` ID that cites the statements it explains and names its source. A cause is not a criterion.
+9. **Open questions.** What is unresolved, marked. Empty before the spec is ready.
+10. **References.** Links to rationale, sibling specs, and the home of any shared fact, and the research line: a link
    to the research artifact, or `Research: skipped, <reason>`.
 
 **Give every item of these lists an ID** a reader can cite: `N1` for a non-goal, `K1` for a key term, `A1` for an actor and
-`A1.1` for its goal, `UC1` for a use case and `UC1.1` for its extension, `R1` for a criterion, `E1` for a graph edge,
+`A1.1` for its goal, `UC1` for a use case and `UC1.1` for its extension, `R1` for a criterion, `W1` for a cause, `E1` for a graph edge,
 `Q1` for an open question. An ID is never reused: a removed item retires its ID. Take the next free ID with `node <this
-skill's folder>/scripts/rules.mjs next-id <README.md> <prefix>` (`R`, `K`, `E`, or `UC1` for the next extension of `UC1`), with
+skill's folder>/scripts/rules.mjs next-id <README.md> <prefix>` (`R`, `K`, `W`, `E`, or `UC1` for the next extension of `UC1`), with
 `--also <file>` for each other file of a split spec: it counts retired and removed IDs, so never pick one by eye
 (`src/spec/ids.spec.md`).
 
@@ -245,11 +247,11 @@ git history, not against your report. `README.md` is the spec folder's. The line
 
 - V1 A standalone or parent `README.md` has an H1 title followed by a one-sentence outcome, then these `##` sections
   in this order: What, Non-goals, Key terms, Actors and goals, Use cases, Decision graph (only when the behavior
-  branches), Criteria, Open questions, References. A child's `README.md` has an H1 title with its own outcome, a link
-  to the parent's terms, then Use cases, Decision graph (only when it holds edges of its own), Criteria, and Open
-  questions.
-- V2 Every item under Non-goals, Key terms, Actors and goals, Use cases, Criteria, and Open questions, and every edge
-  in the Decision graph section, starts with its ID (`N`, `K`, `A`, `UC`, `R`, `Q`, `E`), and no ID labels two items
+  branches), Criteria, Causes (only when it holds a cause), Open questions, References. A child's `README.md` has an
+  H1 title with its own outcome, a link to the parent's terms, then Use cases, Decision graph (only when it holds edges
+  of its own), Criteria, Causes (only when it holds a cause), and Open questions.
+- V2 Every item under Non-goals, Key terms, Actors and goals, Use cases, Criteria, Causes, and Open questions, and every
+  edge in the Decision graph section, starts with its ID (`N`, `K`, `A`, `UC`, `R`, `W`, `Q`, `E`), and no ID labels two items
   across the parent and its children.
 - V3 No ID that `git log -p` shows removed from the spec labels a different item now.
 - V4 Each use case is a `### UCn — <title> (<actor IDs>)` heading with Trigger, Entry points, Inputs, Success, and

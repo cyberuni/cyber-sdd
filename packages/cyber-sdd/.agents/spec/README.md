@@ -300,7 +300,7 @@ UC6 and UC7 (save and resume) moved to [session](session/README.md), with their 
 
 Every child that takes the Council's words meets these.
 
-- R1 (approved, G11; revised by the Council, Q131 O170, 2026-12-03): each part of the Council's words is placed by what it is:
+- R1 (approved, G11; revised by the Council, Q131 O170, 2026-12-03; the cause row revised by the Council, O5, 2026-12-10): each part of the Council's words is placed by what it is:
 
   | The words are | Placed as | State |
   | --- | --- | --- |
@@ -308,7 +308,7 @@ Every child that takes the Council's words meets these.
   | a done check | a criterion | directed, or tentative when hedged |
   | the proof of a done check | how that criterion is verified | directed, or tentative when hedged |
   | a constraint | a non-goal or a criterion | directed, or tentative when hedged |
-  | what the Council knows or thinks is the cause | context for the work | tentative |
+  | what the Council knows or thinks is the cause | a `W` statement under the spec's Causes section, citing the statements it explains; not a criterion | tentative |
   | a method | the implementation | tentative |
 
   When the words could be either intent or a statement of the middle, they are placed as intent.

@@ -49,10 +49,13 @@ const STANDALONE = [
 	'Use cases',
 	'Decision graph',
 	'Criteria',
+	'Causes',
 	'Open questions',
 	'References',
 ]
-const CHILD = ['Use cases', 'Decision graph', 'Criteria', 'Open questions']
+const CHILD = ['Use cases', 'Decision graph', 'Criteria', 'Causes', 'Open questions']
+/** The sections a spec has only when it holds their items: the Decision graph, and Causes (E28). */
+const OPTIONAL = ['Decision graph', 'Causes']
 /** The house order the project's own specs use (E20): Goals and Actors as their own sections, What it serves after Use cases. */
 const HOUSE = [
 	'What',
@@ -64,6 +67,7 @@ const HOUSE = [
 	'What it serves',
 	'Decision graph',
 	'Criteria',
+	'Causes',
 	'Open questions',
 	'References',
 ]
@@ -78,6 +82,7 @@ const PREFIX: [string, RegExp][] = [
 	['Goals', /^G\d+$/],
 	['Actors', /^A\d+(\.\d+)?$/],
 	['Criteria', /^R\d+$/],
+	['Causes', /^W\d+$/],
 	['Open questions', /^Q\d+$/],
 ]
 const DELIVERY = ['cli', 'lib', 'library', 'skill', 'mcp']
@@ -194,7 +199,7 @@ function v1(s: Spec): Check {
 	const skill = s.kind === 'child' ? CHILD : STANDALONE
 	const bySkill = order(
 		skill,
-		skill.filter((w) => w !== 'Decision graph'),
+		skill.filter((w) => !OPTIONAL.includes(w)),
 	)
 	const byHouse = order(HOUSE, HOUSE_REQUIRED[s.kind])
 	f.push(...(byHouse.length < bySkill.length ? byHouse : bySkill))

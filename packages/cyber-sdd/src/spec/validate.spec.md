@@ -60,6 +60,7 @@ flowchart TD
   V -->|E24: a use case's bullets in the house form| c4
   V -->|E25: a criterion under a use case's heading| c5
   V -->|E26: a house spec's Actors| shared[Shared with the family, not a second label]
+  V -->|E28: a Causes section| c1
   V -->|E27: an open question that only asks to confirm an assumed statement| kept
 ```
 
@@ -124,3 +125,6 @@ flowchart TD
 - E27 (directed, the Council 2026-12-09, Q233, "assumed is not blocking") an open question that only asks the Council to confirm an
   assumed statement ends with `It is assumed.`; V9 does not count it and lists it in its note, since an assumed
   statement is a state a ready spec may hold (parent K14).
+- E28 (directed, the Council 2026-12-10) a spec may have a Causes section, between Criteria and Open questions in both
+  orders, for a parent, a standalone, or a child spec; it is never required. V2 reads each of its items as starting
+  with a `W` ID, and counts those IDs with the rest of the family's.

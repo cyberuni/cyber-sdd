@@ -29,7 +29,9 @@ from the file's metadata"), even when it also pins down a term a criterion uses.
 design spec, not even as a tentative statement or under a `## Context` section: return it for `code`, tentative, to
 carry into the implementation. An agent records each change it makes to an unsettled statement on that statement, with a pointer to its evidence;
 to remove one, retire it in place as `- <ID> (retired, <why, with the evidence>) <its text>` instead of deleting its line
-(`src/spec/statement.spec.md` E3). It keeps the statement's ID while it stays the same statement (it serves the same use case and judges the same thing). When you
+(`src/spec/statement.spec.md` E3). It keeps the statement's ID while it stays the same statement (it serves the same use case and judges the same thing),
+and also when a revision flips what it asks about the same subject, such as an induced statement revised to agree with
+what it is induced from (`spec.spec.md` E45): revise it under its ID; do not retire it and add a new one. When you
 cannot tell whether an edit keeps a statement the same, treat it as a conflict with the Council: return that
 question (is the edited statement still the same one?), write it as a `Q<n>` open question, as
 [Conflicts with a settled statement](#conflicts-with-a-settled-statement) says, and do not decide it yourself (parent R61, `spec.spec.md`
@@ -150,7 +152,7 @@ says: `node <this skill's folder>/scripts/rules.mjs record design --file <design
 exactly as the call carries it> --judged "<the edge and test verdicts named as evidence>" --input <design spec>#R1 --input <realization>#R1`.
 The script fills the commit, the date, and the hashes. Judge nothing and run no test: never change, question, or re-derive a verdict the call gives, and read no code
 (`spec.spec.md` E78). An `unevaluated` verdict, for a criterion with no collaboration graph or a collaboration marked thin, is recorded
-as carried. Change no statement. Return the rows the script printed.
+as carried. Change no statement. Return the rows the script printed, as printed, with their commit and date.
 
 ### Write recording the Oracle's thin finding
 
@@ -209,7 +211,7 @@ Order the return: for the Council (conflicts, purposes or goals induced from cod
 recommendation); what was written; whether the change is conservative (parent K11, `spec.spec.md` E59 to E61: it is
 conservative when every settled criterion keeps its ID and is the same statement, and a criterion added or reworded while it is unsettled does not count against it; run
 `node <this skill's folder>/scripts/rules.mjs conservative <spec> --before <rev>` (`src/spec/conservative.spec.md`), which names each settled criterion that is gone or no longer settled, and when it answers `undecided` for
-a settled criterion with other words, `undecided` is not "cannot tell": compare the two wordings, and when no case can be named where they judge differently (a reorder, a same-meaning reword), it is the same statement and the change is conservative; return the question for the Council only when such a case exists); the unsettled statements the result rests on,
+a settled criterion with other words, `undecided` is not "cannot tell": compare the two wordings, and when no case can be named where they judge differently (a reorder, a same-meaning reword), it is the same statement and the change is conservative; return the question for the Council only when such a case exists, and then report the change as conservative: undecided until the Council answers); the unsettled statements the result rests on,
 tentative first.
 
 ## Ready

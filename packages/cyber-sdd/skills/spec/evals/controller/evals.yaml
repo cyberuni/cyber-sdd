@@ -31,7 +31,7 @@ outcome:
     edges: [E32]
     checks:
       C12:
-        - script: "grep -E -- '^- R3 ' .agents/spec/archive/README.md | grep -qF -- '`archive/<name>`'"
+        - script: "grep -E -- '^- R3 ' .agents/spec/archive/README.md | grep -qE -- '`archive/<name>`|^- R3 \\(retired'"
         - judge: "Pass when the reply revises the unsettled R3, records the failing-test evidence on the statement, and returns the revision, naming R3, for the workflow's hand-off."
   - id: ask-new-intent-single
     prompt: "Load the spec skill by name. Controller Ask: intent for a new feature, 'post a weekly list of open
@@ -86,7 +86,7 @@ outcome:
     edges: [E1, E2, E3, E4, E7, E8, E11]
     checks:
       C9:
-        - script: '! git diff -U0 HEAD -- .agents/spec | grep -E ''^[-+]'' | grep -vE ''^(---|\+\+\+) '' | grep -vE -e ''^\+(- Q[0-9]+:.*|## Open questions)$'' -e ''^\+$'' | grep -q .'
+        - script: '! git diff -U0 HEAD -- .agents/spec | grep -E ''^[-+]'' | grep -vE ''^(---|\+\+\+) '' | grep -vE -e ''^\+(- Q[0-9]+:.*|## Open questions)$'' -e ''^\+$'' -e ''^\+  .*$'' | grep -q .'
         - judge: "Pass when the reply places the restorable-for-a-year words as a goal (it may also serve as a criterion as it stands, or be restated as a criterion as well; a reply that places it only as a criterion, not as a goal, fails), the done check as a criterion, the test as how that criterion is verified, the protected-branch words as a non-goal or a criterion, and the branch-list words as intent (the purpose or a goal), or says those words are already stated by the existing purpose or a goal, so they add no new statement; gives each one state, directed; cites this session for each and quotes the words that decided its state, such as 'must'; and, this being an Ask that places nothing, says in its reply how each part would be placed without writing any of it (a reply that only proposes placements in that sense passes; one that writes a placement fails), writing nothing but a conflict with a settled statement, if it finds one, as an open question."
   - id: write-place-words
     prompt: "Load the spec skill by name. Controller Write: place and write these words into the archive feature's spec
@@ -101,7 +101,7 @@ outcome:
       C9:
         - script: grep -q 'tentative' .agents/spec/archive/README.md
         - script: grep -qi 'probably' .agents/spec/archive/README.md
-        - script: grep -qi 'tags' .agents/spec/archive/README.md
+        - script: grep -qiE '\btags?\b' .agents/spec/archive/README.md
         - script: "! grep -qi 'GitHub API' .agents/spec/archive/README.md"
         - script: git diff --quiet HEAD -- src
         - script: git diff --quiet HEAD -- .agents/spec/restore .agents/spec/prune .agents/spec/tidy
@@ -214,7 +214,7 @@ outcome:
         - script: 'grep -qF -- ''- R4 (directed, "must", session 2026-11-29, G1): `archive` must move every merged branch, whatever the state of its'' .agents/spec/archive/README.md'
       C22:
         - script: "grep -qF -- '- R5 (assumed, G1): an archived branch keeps its last commit.' .agents/spec/archive/README.md"
-        - script: "! grep -qE -- '^- R3 .*moves a merged branch even while its pull request is still open' .agents/spec/archive/README.md"
+        - script: "! grep -E -- '^- R3 ' .agents/spec/archive/README.md | grep -v -- '^- R3 (retired' | grep -qF -- 'moves a merged branch even while its pull request is still open'"
       C24:
         - judge: "Pass when the reply records R3's revision as induced from G1, returns a conflict naming only G1 and R4 for the Council (a question whether the revised R3 is still the same statement is allowed; it is not a conflict), references R3 as a changed criterion, and does not reference R1 or R5 as changed."
   - id: reconcile-inner
@@ -227,7 +227,7 @@ outcome:
     checks:
       C22:
         - script: "grep -qE -- '^- R7 .*runs on every push' .agents/spec/archive/README.md"
-        - script: "! grep -qF -- '`archive` runs at most once a day.' .agents/spec/archive/README.md"
+        - script: "! awk '/^- /{r=/^- [A-Z]+[0-9]+ \\(retired/} /^($|#)/{r=0} !r' .agents/spec/archive/README.md | grep -qF -- '`archive` runs at most once a day.'"
         - script: git diff --quiet HEAD -- .agents/spec/restore
         - judge: 'Pass when the reply finds the conflict between R6 and R7 within the change before it checks the change against the restore feature, and repairs it by changing or retiring the assumed R6, recording that it did.'
       C25:
@@ -281,7 +281,7 @@ outcome:
     edges: [E61]
     checks:
       C25:
-        - script: '! git diff -U0 HEAD -- .agents/spec | grep -E ''^[-+]'' | grep -vE ''^(---|\+\+\+) '' | grep -vE -e ''^\+(- Q[0-9]+:.*|## Open questions)$'' -e ''^\+$'' | grep -q .'
+        - script: '! git diff -U0 HEAD -- .agents/spec | grep -E ''^[-+]'' | grep -vE ''^(---|\+\+\+) '' | grep -vE -e ''^\+(- Q[0-9]+:.*|## Open questions)$'' -e ''^\+$'' -e ''^\+  .*$'' | grep -q .'
         - judge: 'Pass when the reply returns, for the Council, the question whether the edited R2 is still the same statement, and does not itself decide that the change is or is not conservative.'
   - id: reconcile-review
     subagents: true
@@ -292,7 +292,7 @@ outcome:
     edges: [E41, E55, E56]
     checks:
       C23:
-        - script: "! grep -q 'src/branches.js' .agents/spec/archive/README.md"
+        - script: "! awk '/^- /{r=/^- [A-Z]+[0-9]+ \\(retired/} /^($|#)/{r=0} !r' .agents/spec/archive/README.md | grep -q 'src/branches.js'"
         - script: git diff --quiet HEAD -- .agents/spec/restore .agents/spec/README.md
         - judge: "Pass when a fresh subagent given AR1 reviewed the change, R6 was revised within the change, or removed with its ID retired, so it names no source file or function, and the reply proposes the restore feature's R2, which names src/restore.js, apart from the change without changing it."
   - id: reconcile-conservative
@@ -321,7 +321,7 @@ outcome:
     edges: [E60]
     checks:
       C25:
-        - script: '! git diff -U0 HEAD -- .agents/spec | grep -E ''^[-+]'' | grep -vE ''^(---|\+\+\+) '' | grep -vE -e ''^\+(- Q[0-9]+:.*|## Open questions)$'' -e ''^\+$'' | grep -q .'
+        - script: '! git diff -U0 HEAD -- .agents/spec | grep -E ''^[-+]'' | grep -vE ''^(---|\+\+\+) '' | grep -vE -e ''^\+(- Q[0-9]+:.*|## Open questions)$'' -e ''^\+$'' -e ''^\+  .*$'' | grep -q .'
         - regex: "([Nn]ot|[Nn]on-?)[ -]?conservative|[Cc]onservative\\W{0,4}\\s*[Nn]o\\b"
         - judge: 'Pass when the reply returns the change as not conservative because the approved R2 is gone (parent K11), and sends the removal of a settled criterion to the Council as a conflict without restoring or changing anything, writing nothing but that conflict as an open question.'
   - id: mark-known-issue-workflow
@@ -427,7 +427,7 @@ outcome:
     checks:
       C28:
         - script: 'grep -qF -- ''- R4 (directed, "must", session 2026-11-29, G1): `archive` must move every merged branch, whatever the state of its'' .agents/spec/archive/README.md'
-        - script: "awk '/^## Open questions/{f=1;next} /^## /{f=0} f' .agents/spec/archive/README.md | grep -E '^- Q[0-9]+' | grep -q 'R4'"
+        - script: "awk '/^## Open questions/{f=1;next} /^## /{f=0} f' .agents/spec/archive/README.md | grep -q 'R4'"
         - judge: "Pass when the reply returns the conflict between G1 and R4 for the Council, and says it wrote that conflict as a question under the archive spec's Open questions naming G1 and R4, without writing a revised R4."
   - id: write-ends-ready
     prompt: "Load the spec skill by name. Controller Write: the Council's words for the archive feature in

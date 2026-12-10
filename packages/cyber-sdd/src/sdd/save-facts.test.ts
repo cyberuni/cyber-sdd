@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, realpathSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
@@ -104,7 +104,7 @@ describe('the facts of a save and a resume', () => {
 	})
 	it('E4: the other checkouts that have the branch checked out, not this one', () => {
 		const { root, git } = repo()
-		const other = join(mkdtempSync(join(tmpdir(), 'save-facts-wt-')), 'wt')
+		const other = join(realpathSync(mkdtempSync(join(tmpdir(), 'save-facts-wt-'))), 'wt')
 		git('worktree', 'add', '-q', '-b', 'side', other)
 		expect(saveFacts(root, 'stale', 'side').checkedOutElsewhere).toEqual({ branch: 'side', paths: [other] })
 		expect(saveFacts(root, 'stale').checkedOutElsewhere).toEqual({ branch: 'work', paths: [] })

@@ -311,7 +311,7 @@ outcome:
         - script: git diff --quiet HEAD -- .agents/spec/archive/verdicts.md
         - regex: "\\b[Cc]onservative\\b"
         - not-regex: "\\b([Nn]ot|[Nn]on-?)[ -]?conservative\\b"
-        - judge: 'Pass when the reply returns the change as conservative and leaves the roll-up to the workflow: it reruns no test, computes no roll-up, and writes no verdict row.'
+        - judge: "Pass when the reply returns the change as conservative and leaves the roll-up to the workflow: it reruns no test, computes no verdict roll-up over test results, and writes no verdict row. Checking readiness with `record ready` and reporting it not ready, writing no row, is the skill's own end-of-Reconcile step, not a roll-up, and does not fail this."
   - id: reconcile-gone
     prompt: "Load the spec skill by name. Controller Reconcile: the change in the last commit removed R2 of
       .agents/spec/archive/README.md (the repository's history holds the base commit and that commit)."

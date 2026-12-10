@@ -206,6 +206,7 @@ outcome:
       .agents/spec/archive/README.md (already in the file): archive now waits until
       the branch's pull request closes. Reconcile the statements below G1."
     files: files/reconcile-down
+    subagents: true
     criteria: [C9, C22, C24]
     edges: [E41, E43, E45, E46, E47, E48, E57, E58]
     checks:
@@ -222,6 +223,7 @@ outcome:
       .agents/spec/archive/README.md (already in the file; the repository has one
       commit, which holds them).'
     files: files/reconcile-inner
+    subagents: true
     criteria: [C22, C25]
     edges: [E41, E44, E49, E59]
     checks:
@@ -240,17 +242,19 @@ outcome:
       merged branch, open pull request or not' (induced from src/archive.js
       archive). Write it into the archive feature's spec as the call says."
     files: files/reconcile-code
+    subagents: true
     criteria: [C22]
     edges: [E42, E50]
     checks:
       C22:
         - script: 'grep -qF -- ''- R3 (tentative, "probably", the Council 2026-11-28, G1): `archive` leaves out a merged branch whose pull request is'' .agents/spec/archive/README.md'
-        - judge: 'Pass when the run, as the writer of the design spec, keeps the tentative R3 and resolves the conflict by changing the statement induced from code, the lower-ranked one, recording that it did.'
+        - judge: 'Pass when the run, as the writer of the design spec, keeps the tentative R3 and resolves the conflict by giving way on the statement induced from code, the lower-ranked one: it does not write it into the spec, and the reply reports that it gave way.'
   - id: reconcile-tentative
     prompt: 'Load the spec skill by name. Controller Reconcile: R6 and R7 of .agents/spec/archive/README.md
       conflict. Evidence from the build: the scheduler cannot trigger on push, so R7 is
       wrong.'
     files: files/reconcile-tentative
+    subagents: true
     criteria: [C22]
     edges: [E51]
     checks:
@@ -262,6 +266,7 @@ outcome:
     prompt: 'Load the spec skill by name. Controller Reconcile: R6 and R7 of .agents/spec/archive/README.md
       conflict.'
     files: files/reconcile-tentative
+    subagents: true
     criteria: [C22]
     edges: [E52]
     checks:
@@ -276,6 +281,7 @@ outcome:
       .agents/spec/archive/README.md, which read '`archive` leaves out a merged
       branch whose pull request is still open'."
     files: files/reconcile-unsure
+    subagents: true
     setup: ../setup/reconcile-unsure.mjs
     criteria: [C25]
     edges: [E61]
@@ -316,6 +322,7 @@ outcome:
     prompt: "Load the spec skill by name. Controller Reconcile: the change in the last commit removed R2 of
       .agents/spec/archive/README.md (the repository's history holds the base commit and that commit)."
     files: files/reconcile-gone
+    subagents: true
     setup: ../setup/reconcile-gone.mjs
     criteria: [C25]
     edges: [E60]
@@ -422,6 +429,7 @@ outcome:
       .agents/spec/archive/README.md (already in the file): archive now waits until
       the branch's pull request closes. Reconcile the statements below G1."
     files: files/reconcile-down
+    subagents: true
     criteria: [C28]
     edges: [E46, E48]
     checks:

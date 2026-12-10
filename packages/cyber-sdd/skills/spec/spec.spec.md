@@ -207,7 +207,7 @@ names it.
 | E2 | a done check | a criterion |
 | E3 | the proof of a done check | how that criterion is verified |
 | E4 | a constraint | a non-goal or a criterion |
-| E5 | what the Council knows or thinks is the cause | context for the work, tentative however firmly worded |
+| E5 | what the Council knows or thinks is the cause | a tentative statement beside the statement it explains, and returned for `code`, however firmly worded |
 | E6 | a method | not the design spec: returned for `code` to carry into the implementation, tentative however firmly worded |
 | E7 | words that could be intent or a statement of the middle | intent |
 
@@ -215,8 +215,9 @@ names it.
 - E2 (directed, from R87, parent R1): a done check is placed as a criterion.
 - E3 (directed, from R87, parent R1): the proof of a done check is placed as how that criterion is verified.
 - E4 (directed, from R87, parent R1): a constraint is placed as a non-goal or a criterion.
-- E5 (directed, from R87, parent R1, K4): what the Council knows or thinks is the cause is context for the work, and
-  tentative.
+- E5 (directed, from R87, parent R1, K4): what the Council knows or thinks is the cause is written as a tentative statement
+  beside the statement it explains, with the Council's session as its source, and also returned for `code`; it is not
+  written under a Context section.
 - E6 (directed, from R87, parent R1, K4): a method is placed as the implementation, and tentative; it is returned for
   `code` to carry, and not written to the design spec.
 - E7 (directed, from R87, parent R1): words that could be either intent or a statement of the middle are placed as

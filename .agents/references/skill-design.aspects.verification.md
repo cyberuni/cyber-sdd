@@ -3,6 +3,8 @@ description: ACED's Verification aspect of /skill - a skill is verified by the f
 tags: [skill-design, aspect, verification, aced, feature]
 implements: skill-design.aspects.verification@1
 check-script: ../../plugins/aced/references/scripts/check-verification.mjs
+extends: [cyber-agentkit]
+declined: [aced]
 ---
 
 ## Draft

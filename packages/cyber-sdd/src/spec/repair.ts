@@ -23,8 +23,17 @@ export const parseSide = (state: string, date?: string): Side => {
 }
 
 export function repair(a: Side, b: Side, evidence: Evidence = 'none'): Repair {
-	if (isSettled(a.state) || isSettled(b.state)) {
-		return { change: 'none', edge: 'E48', reason: 'a settled statement is in the conflict', to: 'council' }
+	const settledA = isSettled(a.state)
+	if (settledA && isSettled(b.state)) {
+		return { change: 'none', edge: 'E48', reason: 'both statements are settled', to: 'council' }
+	}
+	if (settledA || isSettled(b.state)) {
+		return {
+			change: settledA ? 'b' : 'a',
+			edge: 'E48',
+			reason: 'the other statement is settled, so the unsettled one changes',
+			recordEvidence: false,
+		}
 	}
 	if (a.state !== b.state) {
 		const low = (rank[a.state] as number) < (rank[b.state] as number) ? 'a' : 'b'

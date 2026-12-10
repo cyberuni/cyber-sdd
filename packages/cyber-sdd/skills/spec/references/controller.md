@@ -177,17 +177,17 @@ Receives a change that landed in the spec set, or statements induced from code.
    The conflict names only the smallest set of statements that conflict, such as the changed statement and the one
    settled statement it contradicts, not every statement that mentions the same subject (parent R67, `spec.spec.md`
    E48).
-3. Repair a conflict where every statement in it is unsettled with the rule below. `node <this skill's folder>/scripts/rules.mjs repair --a <state>
-   --a-date <date> --b <state> --b-date <date> [--evidence a|b|both|none]` says which statement changes, or that none does and where the
-   conflict goes, or `undecided` when two of one state have no differing dates (`src/spec/repair.spec.md`: find which is older from the
+3. Repair a conflict with the rule below. `node <this skill's folder>/scripts/rules.mjs repair --a <state>
+   --a-date <date> --b <state> --b-date <date> [--evidence a|b|both|none]` says which statement changes (the unsettled one, when the other is settled), or that none does and where the
+   conflict goes (two settled statements go to the Council), or `undecided` when two of one state have no differing dates (`src/spec/repair.spec.md`: find which is older from the
    record on each or the commit that wrote it, and ask again); it edits nothing, and you
    make the change it names. The rule it applies: change the lowest-ranked statement, assumed first,
    then induced, then tentative. Between two induced statements, change the older induction: the newer overrides it.
    Between two of another same state, change the older one: the newer wins. Change a tentative one only with
    evidence; when tentative statements conflict and nothing carries evidence that either is wrong, change neither:
    write the conflict under the spec's Open questions, and the spec is not ready until the Council answers.
-   A conflict between an unsettled statement and a settled one is repaired the same way by you, without the script:
-   revise or remove the unsettled statement so it agrees with the settled one (`spec.spec.md` E45, E55), and record the
+   A conflict between an unsettled statement and a settled one is answered by the script too: the unsettled one
+   changes, and you revise or remove it so it agrees with the settled one (`spec.spec.md` E45, E55), and record the
    revision. Only a conflict whose resolution would need a settled statement changed (two settled statements, or a
    change from the Council that contradicts a settled one) is returned, naming only the smallest set of statements
    that conflict, so the workflow takes it to the Council, and written as an open question, as

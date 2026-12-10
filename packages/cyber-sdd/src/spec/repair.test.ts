@@ -4,12 +4,16 @@ import { parseSide, repair, type Side } from './repair.js'
 const s = (state: string, date?: string): Side => parseSide(state, date)
 
 describe('which statement of a conflict changes', () => {
-	it('E1: a settled statement in the conflict leaves the change to the Council', () => {
+	it('E1: of a settled and an unsettled statement, the unsettled one changes', () => {
 		for (const settled of ['approved', 'directed']) {
-			expect(repair(s(settled), s('assumed'))).toMatchObject({ change: 'none', edge: 'E48', to: 'council' })
-			expect(repair(s('tentative'), s(settled), 'a')).toMatchObject({ change: 'none', to: 'council' })
+			expect(repair(s(settled), s('assumed'))).toMatchObject({ change: 'b', edge: 'E48', recordEvidence: false })
+			expect(repair(s('tentative'), s(settled), 'a')).toMatchObject({ change: 'a', edge: 'E48' })
+			expect(repair(s('induced', '2026-12-01'), s(settled))).toMatchObject({ change: 'a' })
 		}
-		expect(repair(s('approved'), s('directed'))).toMatchObject({ change: 'none', to: 'council' })
+	})
+	it('E11: two settled statements change neither, and go to the Council', () => {
+		expect(repair(s('approved'), s('directed'))).toMatchObject({ change: 'none', edge: 'E48', to: 'council' })
+		expect(repair(s('directed'), s('directed'))).toMatchObject({ change: 'none', to: 'council' })
 	})
 	it('E2: of different states, an assumed one changes first', () => {
 		expect(repair(s('induced'), s('assumed'))).toMatchObject({ change: 'b', edge: 'E49' })

@@ -10,7 +10,8 @@ tests:
 
 The functional spec of the rule `spec` runs as `scripts/rules.mjs repair` (parent K2, R67, R179, R180, R184, R194).
 When two statements conflict, the state of each decides which, if either, an agent changes, and for two of one state
-the date decides. The decision needs no judgment, so it is its own piece, with its code in `src/spec/repair.ts` and its
+the date decides. A settled statement is never changed by an agent: against an unsettled one it stands and the
+unsettled one changes, and two settled ones go to the Council. The decision needs no judgment, so it is its own piece, with its code in `src/spec/repair.ts` and its
 criteria in its vitest tests. It is a pure decision: it edits no file, and says nothing of how the change is worded.
 
 - A1 (induced, from `repair.ts`) `spec`, which repairs conflicts in Reconcile.
@@ -35,7 +36,8 @@ criteria in its vitest tests. It is a pure decision: it edits no file, and says 
 ```mermaid
 flowchart TD
   C([Two statements in conflict])
-  C -->|E1: one is settled| council[None changes, and the conflict goes to the Council]
+  C -->|E1: one is settled, the other is not| unset[The unsettled one changes]
+  C -->|E11: both are settled| council[None changes, and the conflict goes to the Council]
   C -->|E2: the states differ, the lower is assumed| low[That assumed one changes]
   C -->|E3: the states differ, the lower is induced| low
   C -->|E4: two induced| old[The older induction changes]
@@ -47,8 +49,7 @@ flowchart TD
   C -->|E10: any call| pure[No file is read or written]
 ```
 
-- E1 (induced, from `spec.spec.md` E48, parent K7, R67) when either statement is settled (approved or directed), no agent
-  changes either, and the conflict goes to the Council.
+- E1 (induced, from `spec.spec.md` E48, parent K7, R67; revised by an agent from the Council's decision Q244 O389, 2026-12-09, parent R67; was: when either statement is settled (approved or directed), no agent changes either, and the conflict goes to the Council.) when one statement is settled (approved or directed) and the other is not, the unsettled one changes, by revision or removal, and the settled one stands.
 - E2 (induced, from `spec.spec.md` E49, parent K2) of two unsettled statements of different states, the lowest-ranked
   changes, and an assumed one ranks lowest.
 - E3 (induced, from `spec.spec.md` E50, parent K2) of an induced and a tentative statement, the induced one changes.
@@ -64,3 +65,5 @@ flowchart TD
 - E9 (assumed) two statements of one state with a date missing or the same date have no older one, so the answer is
   `undecided`, and the caller finds out which is older.
 - E10 (assumed) the decision is a pure function of the states, the dates, and the evidence; the command edits nothing.
+- E11 (induced, from `spec.spec.md` E48, parent R67) when both statements are settled, no agent changes either, and the
+  conflict goes to the Council.

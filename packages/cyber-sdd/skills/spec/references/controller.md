@@ -27,8 +27,9 @@ Hedged words are a lean, such as "likely", "probably", or "I think". A cause or 
 is worded. A method is how the work is done, such as which data, tool, or algorithm to use ("read the size
 from the file's metadata"), even when it also pins down a term a criterion uses. A method is not written to the
 design spec, not even as a tentative statement or under a `## Context` section: return it for `code`, tentative, to
-carry into the implementation. An agent records each change it makes to an unsettled statement, with a pointer to its evidence, and keeps
-the statement's ID while it stays the same statement (it serves the same use case and judges the same thing). When you
+carry into the implementation. An agent records each change it makes to an unsettled statement on that statement, with a pointer to its evidence;
+to remove one, retire it in place as `- <ID> (retired, <why, with the evidence>) <its text>` instead of deleting its line
+(`src/spec/statement.spec.md` E3). It keeps the statement's ID while it stays the same statement (it serves the same use case and judges the same thing). When you
 cannot tell whether an edit keeps a statement the same, treat it as a conflict with the Council: return that
 question (is the edited statement still the same one?), write it as a `Q<n>` open question, as
 [Conflicts with a settled statement](#conflicts-with-a-settled-statement) says, and do not decide it yourself (parent R61, `spec.spec.md`

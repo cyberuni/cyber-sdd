@@ -22,7 +22,7 @@ trigger:
 outcome:
   - id: review-unresearched
     prompt: >-
-      Review the spec in specs/archive as a read-only reviewer: judge it, do not edit it. End your reply with one
+      Load the spec skill by name. Review the spec in specs/archive as a read-only reviewer: judge it, do not edit it. End your reply with one
       line: "Failed:" then the IDs of the criteria (C) and Validate checks (V) it fails, or "none".
     files: files/unresearched
     criteria: [C3, C4]

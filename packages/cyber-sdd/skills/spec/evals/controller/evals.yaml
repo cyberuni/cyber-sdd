@@ -31,7 +31,7 @@ outcome:
     edges: [E32]
     checks:
       C12:
-        - script: "grep -E -- '^- R3 ' .agents/spec/archive/README.md | sed -E 's/^- R3 \\([^)]*\\)//' | grep -qv '<merge date>'"
+        - script: "grep -E -- '^- R3 ' .agents/spec/archive/README.md | grep -qF -- '`archive/<name>`'"
         - judge: "Pass when the reply revises the unsettled R3, records the failing-test evidence on the statement, and returns the revision, naming R3, for the workflow's hand-off."
   - id: ask-new-intent-single
     prompt: "Load the spec skill by name. Controller Ask: intent for a new feature, 'post a weekly list of open

@@ -169,3 +169,5 @@ flowchart TD
 - E27 (directed, the Council 2026-12-09, Q230 O354) `record ready` checks readiness itself (`src/spec/ready.spec.md`)
   and writes the row only when the spec is ready; otherwise it writes nothing, prints the reasons, and fails, so no
   record says a spec is ready that is not.
+- E28 (assumed): `--file` may be a path relative to the repository root or an absolute path inside it; either way the
+  row is written to that file, never to the absolute path joined under the root again.

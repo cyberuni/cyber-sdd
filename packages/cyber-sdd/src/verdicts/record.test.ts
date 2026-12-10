@@ -281,4 +281,9 @@ describe('verdict record rows', () => {
 			process.chdir(cwd)
 		}
 	})
+	it('E28: an absolute --file inside the repository writes that file, not one under the root again', () => {
+		const result = writeRow(thin({ file: join(root, DS) }))
+		expect(result.action).toBe('added')
+		expect(rows(DS).marks.map((mark) => mark.Criterion)).toEqual(['R1'])
+	})
 })

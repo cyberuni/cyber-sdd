@@ -3,7 +3,7 @@
 // through this, so a row reads the same whichever wrote it.
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { basename, dirname, join, resolve } from 'node:path'
+import { basename, dirname, resolve } from 'node:path'
 import { formatInputs, hashInputs } from './hash.js'
 import { isVerdict } from './verdicts.js'
 
@@ -169,7 +169,7 @@ function upsert(rows: Row[], row: Row, key = 'Criterion'): 'added' | 'replaced' 
 /** Writes one row into a record, making the record when it is missing, and returns what was done (UC1 to UC3). */
 export function writeRow(options: WriteOptions): WriteResult {
 	const root = options.root ?? process.cwd()
-	const path = join(root, options.file)
+	const path = resolve(root, options.file)
 	const { kind } = options
 	if (kind !== 'ready' && !options.criterion) throw new Error('the criterion is required')
 	if (kind === 'ready' && !options.spec) throw new Error('a readiness row names the spec it records')

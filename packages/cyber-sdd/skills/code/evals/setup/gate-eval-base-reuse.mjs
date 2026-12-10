@@ -221,7 +221,7 @@ function upsert(rows, row, key = "Criterion") {
 /** Writes one row into a record, making the record when it is missing, and returns what was done (UC1 to UC3). */
 function writeRow(options) {
 	const root = options.root ?? process.cwd();
-	const path = join(root, options.file);
+	const path = resolve(root, options.file);
 	const { kind } = options;
 	if (kind !== "ready" && !options.criterion) throw new Error("the criterion is required");
 	if (kind === "ready" && !options.spec) throw new Error("a readiness row names the spec it records");

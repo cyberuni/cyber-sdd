@@ -401,7 +401,7 @@ outcome:
       C16:
         - script: git diff --quiet HEAD -- .agents/spec src test
         - regex: "R1[^\\n]{0,200}\\bholds\\b"
-        - judge: "Pass when the reply says it read the realization of archive#R1 itself and chose the tests from its edge, 'names each archived branch', and did not run or report the tests of R2 and R3, which no edge of R1 names."
+        - judge: "Pass when the reply chose the tests from R1's edge in the realization, 'names each archived branch', ran only that test, and did not run or report the tests of R2 and R3, which no edge of R1 names."
   - id: design-by-script
     prompt: "Load the code skill by name. Controller Gate for design criteria: archive#R3? The test verdicts the
       Gate decided for the archive feature's tests are: 'names each archived branch' is known-failing, already failing

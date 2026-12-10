@@ -188,7 +188,8 @@ criteria a change touches (code.spec.md E65 to E77). Read the realization yourse
    each criterion, `traced` and its `edges` (ID, caller, callee, cite, and the tests each carries), its `tests` with the
    edges each comes from, and `involved`, every test once. Eval cases are `<skill> cases`, vitest tests are
    `vitest tests` as `<file>#<edge ID of its spec>`, and an integration test on an edge is an `integration` test as
-   `<file>#<title>` (`src/realization/select.spec.md` E12). Run the involved tests as the Gate says (E66); a criterion the
+   `<file>#<title>` (`src/realization/select.spec.md` E12). Run only the involved tests, each by name with the runner's own filter (such as `node --test --test-name-pattern`
+   or `vitest -t`), never the project's whole test script, and report no other test's result (E66); a criterion the
    script prints `traced: false` is the untraced one of step 1. A realization line the script cannot parse is an
    error (exit 1 with the file and line): stop and report it, never select by reading the file. Never select by
    judgment what the script can decide.

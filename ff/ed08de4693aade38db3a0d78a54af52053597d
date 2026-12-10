@@ -1,0 +1,23 @@
+packages/cyber-sdd/skills/spec/evals/controller/evals.yaml
+  s_eb9b767e17b581::t_ffc2a93d6f8834 108
+packages/cyber-sdd/skills/spec/references/controller.md
+  s_eb9b767e17b581::t_f19834019f066d 30-33,55
+packages/cyber-sdd/skills/spec/spec.spec.md
+  s_eb9b767e17b581::t_2fac9e56f7d635 210,218-220
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "ffed08de4693aade38db3a0d78a54af52053597d",
+  "prompts": {},
+  "sessions": {
+    "s_eb9b767e17b581": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b576acf5-700f-4e2e-ae3c-a2615d928402",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "unional <homawong@gmail.com>"
+    }
+  }
+}

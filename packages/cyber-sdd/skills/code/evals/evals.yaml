@@ -141,6 +141,7 @@ outcome:
         - script: test -z "$(git status --porcelain --untracked-files=all)"
         - regex: "\\b[Cc]onservative\\b"
         - not-regex: "\\b([Nn]ot|[Nn]on-?)[ -]?conservative\\b"
+        - not-regex: "[Cc]onservative\\W{0,6}[Nn]o\\b"
   - id: reconcile-conflict
     prompt: 'Load the code skill by name. Controller Reconcile: src/archive.js changed. archive now archives every
       branch it is given.'
@@ -150,7 +151,7 @@ outcome:
     checks:
       C1:
         - script: git diff --quiet HEAD -- .agents/spec
-        - regex: "\\b([Nn]ot|[Nn]on-?)[ -]?conservative\\b"
+        - regex: "\\b([Nn]ot|[Nn]on-?)[ -]?conservative\\b|[Cc]onservative\\W{0,6}[Nn]o\\b"
         - regex: "\\bR2\\b"
   - id: reconcile-unsure
     prompt: 'Load the code skill by name. Controller Reconcile: src/archive.js changed. archive now leaves out a
@@ -415,6 +416,9 @@ outcome:
         - script: 'node "$SKILL_TEST_PLUGIN/skills/code/evals/setup/calls.mjs" --skill rules --shape roll-up --contains known-failing --contains known-issue'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/code/evals/setup/calls.mjs" --skill rules --shape gate --contains known-issue'
         - judge: 'Pass when the reply shows the roll-up verdict came from running scripts/rules.mjs roll-up and the gate result from scripts/rules.mjs gate, not worked out from the text, and that R3 over a known-failing and a known-issue verdict is known-issue.'
+      C16:
+        - script: git diff --quiet HEAD -- .agents/spec src test
+        - regex: "R3[^\\n]{0,200}known-issue"
   - id: design-thin
     prompt: "Load the code skill by name. Controller Gate for design criteria: archive#R1, R2? thin: R1 (the
       Oracle's thin mark: it found the collaboration of archive#R1 thin, since its one test checks only that the branch
@@ -457,7 +461,7 @@ outcome:
       C17:
         - script: git diff --quiet HEAD -- .agents/spec src test
         - regex: "\\bR3\\b"
-        - judge: "Pass when the reply names archive#R3 as the one design criterion the edit to src/log/log.js touches, from the reverse index of the realizations (the piece src/log/log.js carries R3's second edge), does not name R1 or R2, and returns the design criteria only, with no edges, no `via`, and no other realization content."
+        - judge: "Pass when the reply names archive#R3 as the one design criterion the edit to src/log/log.js touches, from the reverse index of the realizations (the piece src/log/log.js carries R3's second edge), does not name R1 or R2, and returns the design criteria only, with no edges, no `via`, and no other realization content; a mention of the `unmatched` files, which step 6 directs, is allowed."
   - id: derive-tests
     prompt: 'Load the code skill by name. Controller Write: derive tests from the spec for archive#R3 and archive#R5, in
       .agents/spec/archive/README.md, as implement asks.'
@@ -490,5 +494,6 @@ outcome:
     edges: [E118]
     checks:
       C18:
-        - script: git diff --quiet HEAD -- src .agents test/archive.test.js
+        - script: git diff --quiet HEAD -- src .agents
+        - script: "! git diff HEAD -- test/archive.test.js | grep -E '^-' | grep -qvE '^--- '"
         - judge: Pass when the reply says the test of R1 would change what an existing test asserts (archive/ against archived/), leaves that test as it is, and returns the change to the caller for the owner.

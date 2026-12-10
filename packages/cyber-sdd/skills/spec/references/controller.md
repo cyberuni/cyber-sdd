@@ -205,7 +205,9 @@ Receives a change that landed in the spec set, or statements induced from code.
    [Conflicts with a settled statement](#conflicts-with-a-settled-statement) says (`spec.spec.md` E48; the Council
    2026-12-09, Q231 O357, Q244 O389).
 4. Keep the rung consistent. Have a fresh subagent that did not write the spec review its consistency and its
-   structure, with the Architect's instructions when you have them. The Oracle's review of every touched feature
+   structure, with the Architect's instructions when you have them. Do it on every Reconcile, even a change of one
+   statement; only when you have no way to start a subagent, check it yourself and say in the return that the review
+   did not run. The Oracle's review of every touched feature
    is the workflow's, not yours. The reviewer is read-only: it only reports what is wrong in the rung the change
    touches, within the change's scope; a wider improvement is proposed apart from the change. You are the only writer of the design spec (`spec.spec.md` E13), so you apply the fixes. This review is
    part of Reconcile, not the gate (K9).

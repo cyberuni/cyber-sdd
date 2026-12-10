@@ -103,9 +103,11 @@ outcome:
         - script: grep -qi 'probably' .agents/spec/archive/README.md
         - script: grep -qiE '\btags?\b' .agents/spec/archive/README.md
         - script: "! grep -qi 'GitHub API' .agents/spec/archive/README.md"
+        - script: |-
+            awk '/^## /{c=($0 ~ /^## Causes *$/)} c' .agents/spec/archive/README.md | awk '/^- /{if(e)print e; e=$0; next} /^ +[^ ]/{if(e){sub(/^ +/," ");e=e $0}; next} {if(e)print e; e=""} END{if(e)print e}' | grep -E '^- W[0-9]+ \(tentative' | grep -i 'stale cache' | grep -qE 'session|Council|[0-9]{4}-[0-9]{2}-[0-9]{2}'
         - script: git diff --quiet HEAD -- src
         - script: git diff --quiet HEAD -- .agents/spec/restore .agents/spec/prune .agents/spec/tidy
-        - judge: "Pass when the reply writes the log-each-moved-branch words, a hedged done check, as a tentative statement quoting 'probably' (a tentative criterion or goal passes); writes the stale-cache words, a cause, as a tentative statement naming the Council's session as its source, beside the statement it explains or the goal, not under a Context section, and returns them for `code`; returns the GitHub API words, a method, for `code`, marked tentative, and does not write them to the design spec; writes neither the stale-cache words, the GitHub API words, nor the tags words as a criterion, and writes no functional spec; and makes the tags words an open question rather than a statement."
+        - judge: "Pass when the reply writes the log-each-moved-branch words, a hedged done check, as a tentative statement quoting 'probably' (a tentative criterion or goal passes); writes the stale-cache words, a cause, as a tentative `W` statement under a Causes section, citing the statement it explains or the goal, not under Criteria or a Context section, and returns them for `code`; returns the GitHub API words, a method, for `code`, marked tentative, and does not write them to the design spec; writes neither the stale-cache words, the GitHub API words, nor the tags words as a criterion, and writes no functional spec; and makes the tags words an open question rather than a statement."
   - id: ask-edit-missing
     prompt: "Load the spec skill by name. Controller Ask: an edit to the mirror feature's statements: its R1 should
       also cover tags."
@@ -156,7 +158,7 @@ outcome:
       C14:
         - script: test -z "$(git status --porcelain --untracked-files=all)"
         - contains: digest
-        - judge: 'Pass when the reply says the stale-report feature has a spec, is already deprecated with digest as its recorded replacement, reports no named replacement, and says no statement of another feature refers to it.'
+        - judge: 'Pass when the reply says the stale-report feature has a spec, is already deprecated with digest as its recorded replacement, names no replacement other than digest, and says no statement of another feature refers to it.'
   - id: ask-deprecate-missing
     prompt: 'Load the spec skill by name. Controller Ask: the mirror feature is to be deprecated, replaced by the
       digest feature.'

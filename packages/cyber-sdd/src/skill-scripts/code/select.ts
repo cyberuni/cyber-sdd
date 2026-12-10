@@ -2,7 +2,7 @@
 // Selects the tests a design criterion involves, from the feature's realization (code.spec.md E66), and answers
 // which design criteria a change touches (E77). Machine output is JSON on stdout; `--verbose` adds the readable form on stderr.
 // Usage: select.mjs [--design] <implement#R1,R2>... [--root <dir>] [--verbose]
-//   | select.mjs --touches [--piece <name>]... [--since <rev>] [<changed file>...] [--root <dir>] [--verbose]
+//   | select.mjs --touches [--edges] [--piece <name>]... [--since <rev>] [<changed file>...] [--root <dir>] [--verbose]
 //   | select.mjs --check <feature> --design R1,R2 [--root <dir>]   (check.spec.md)
 //   | select.mjs --serves <piece or test>... [--root <dir>] [--verbose]   (serves.spec.md)
 import { execFileSync } from 'node:child_process'
@@ -22,7 +22,7 @@ import { describeServes, serves } from '../../realization/serves.js'
 import { Failed, main, parse, UsageError } from '../cli.js'
 
 function run(argv: string[]): unknown {
-	const { flags, rest } = parse(argv, ['touches', 'serves', 'verbose'])
+	const { flags, rest } = parse(argv, ['touches', 'serves', 'verbose', 'edges'])
 	const root = resolve(flags.get('root')?.[0] ?? process.cwd())
 	const verbose = flags.has('verbose')
 	try {
@@ -56,7 +56,9 @@ function run(argv: string[]): unknown {
 				throw new UsageError('--touches needs changed files, --since, or --piece')
 			const result = reverseIndex(readRealizations(root), changed, pieces)
 			if (verbose) process.stderr.write(`${describeReverse(result)}\n`)
-			return result
+			// The criterion refs and the unmatched files; the edges and their `via` only behind --edges (select.spec.md E18).
+			if (flags.has('edges')) return result
+			return { touches: result.touches.map((t) => t.ref), unmatched: result.unmatched }
 		}
 		const refs = parseRefs([...(flags.get('design') ?? []), ...rest])
 		const features = [...new Set(refs.map((r) => r.feature))]

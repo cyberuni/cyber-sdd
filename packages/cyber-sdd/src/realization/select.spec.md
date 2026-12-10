@@ -42,10 +42,10 @@ cannot parse is an error, never a silent gap in a selection.
 
 - **Trigger:** `--touches` with changed files, `--since <rev>`, or pieces.
 - **Entry node:** `C` in the reverse-index flowchart.
-- **Entry points:** `select.mjs --touches ...` (primary).
+- **Entry points:** `select.mjs --touches [--edges] ...` (primary).
 - **Inputs:** the changed files or pieces, and every realization under the root.
-- **Success:** each design criterion with an edge the change stands on, the edges, and what matched each; the changed
-  files no edge stands on are listed apart.
+- **Success:** each design criterion with an edge the change stands on; the changed files no edge stands on are listed
+  apart. The edges, and what matched each, are printed only with `--edges` (E18).
 - **serves:** implement#R102
 - **Extensions:** none, a change that touches no edge prints an empty list, and its files as unmatched.
 
@@ -118,3 +118,5 @@ flowchart TD
 - E17 (assumed, Q226 O346): the key `parent` names the spec root's own criteria, as `parent#R6`: its realization is
   `.agents/spec/realization.md`, read with every feature's, and an edge's cite in it stands on a path resolved from
   `.agents/spec/`.
+- E18 (directed, the Council 2026-12-09, F152, from code.spec.md E77): `--touches` prints only the criterion refs and the
+  unmatched files; the edges and what matched each (`via`) are printed only with `--edges`.

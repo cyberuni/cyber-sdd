@@ -503,7 +503,8 @@ function run(argv) {
 	const { flags, rest } = parse(argv, [
 		"touches",
 		"serves",
-		"verbose"
+		"verbose",
+		"edges"
 	]);
 	const root = resolve(flags.get("root")?.[0] ?? process.cwd());
 	const verbose = flags.has("verbose");
@@ -541,7 +542,11 @@ function run(argv) {
 			if (changed.length === 0 && pieces.length === 0) throw new UsageError("--touches needs changed files, --since, or --piece");
 			const result = reverseIndex(readRealizations(root), changed, pieces);
 			if (verbose) process.stderr.write(`${describeReverse(result)}\n`);
-			return result;
+			if (flags.has("edges")) return result;
+			return {
+				touches: result.touches.map((t) => t.ref),
+				unmatched: result.unmatched
+			};
 		}
 		const refs = parseRefs([...flags.get("design") ?? [], ...rest]);
 		const criteria = selectDesign(readRealizations(root, [...new Set(refs.map((r) => r.feature))]), refs);

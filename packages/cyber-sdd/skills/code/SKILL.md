@@ -208,7 +208,8 @@ criteria a change touches (code.spec.md E65 to E77). Read the realization yourse
    <changed file>...` (or `--since <rev>`, or `--piece <name>`) and return the design criteria it prints under
    `touches`, the reverse index of the realizations (E77); the caller then asks for their verdicts. Mention the
    `unmatched` files, which no edge stands on, so the caller can ask the Architect whether the realization lacks an edge.
-   Return the criteria refs only, not edges or `via`, and no realization content.
+   It prints the criteria refs only (`--edges` would add the edges and `via`, which this step never asks for); return
+   them with no edges, no `via`, and no realization content.
 
 ## Derive tests
 

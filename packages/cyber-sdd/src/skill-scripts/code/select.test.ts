@@ -62,8 +62,13 @@ describe('select.mjs', () => {
 		expect(r.out).toBe('')
 		expect(r.err).toContain('not a design-criterion reference')
 	})
-	it('E7: --touches names the criteria a changed file stands on, and E11 the files no edge covers', () => {
+	it('E7: --touches prints only the criteria a changed file stands on, and E11 the files no edge covers', () => {
 		const r = run(project(), '--touches', 'src/rules/rules.ts', 'docs/x.md')
+		expect(r.code).toBe(0)
+		expect(JSON.parse(r.out)).toEqual({ touches: ['demo#R1'], unmatched: ['docs/x.md'] })
+	})
+	it('E18: --touches --edges adds the edges and what matched each', () => {
+		const r = run(project(), '--touches', '--edges', 'src/rules/rules.ts', 'docs/x.md')
 		expect(r.code).toBe(0)
 		expect(JSON.parse(r.out)).toEqual({
 			touches: [{ ref: 'demo#R1', edges: [{ id: 'R1-E2', via: ['src/rules/rules.ts'] }] }],
@@ -72,7 +77,7 @@ describe('select.mjs', () => {
 	})
 	it('E10: --touches --piece names the criteria whose edges call the piece', () => {
 		const r = run(project(), '--touches', '--piece', 'demo')
-		expect(JSON.parse(r.out).touches.map((t: { ref: string }) => t.ref)).toEqual(['demo#R1', 'demo#R2'])
+		expect(JSON.parse(r.out).touches).toEqual(['demo#R1', 'demo#R2'])
 	})
 	it('--touches with nothing to look up is a usage error', () => {
 		expect(run(project(), '--touches').code).toBe(2)

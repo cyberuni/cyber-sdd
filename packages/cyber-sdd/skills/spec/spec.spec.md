@@ -273,6 +273,7 @@ flowchart TD
   C([The intent, against each settled statement of the spec set])
   C -->|E69: it conflicts with a settled statement| conf[That statement is returned as a conflict, and written as an open question]
   C -->|E73: it conflicts with none| nconf[Returned that it conflicts with no settled statement]
+  C -->|E138: it runs against another feature's non-goal| ng[Not a conflict, since that non-goal limits only its own feature; the overlap may be named]
 ```
 
 - E14 (induced, from R122, induced from parent R8, UC1.1): an intent that overlaps the purpose or goals
@@ -285,6 +286,10 @@ flowchart TD
   statement returns that statement as a conflict; it is also written as a question under the Open questions of the spec the change is for (or, while that spec does not exist yet, of the spec that holds the settled statement), naming each statement in the conflict and not writing the conflicting statement itself, and the question is removed when the Council answers.
 - E73 (directed, the Council 2026-12-01, Q102): an intent that conflicts with no settled statement returns that it
   conflicts with none.
+- E138 (directed, the Council 2026-12-10, Q252 O407): a non-goal limits only the feature it belongs to, so a new
+  feature's intent that runs against another feature's non-goal is not a conflict with a settled statement (E69); it
+  may be an overlap worth naming (E14). The conflict is with that feature's settled purpose or goal the intent
+  contradicts, if any.
 
 On this Ask the controller places nothing and writes nothing but the question of E69 (induced, from R122; revised by an agent from the Council's decision Q231 O357, 2026-12-09; was: On this Ask the controller places nothing and writes nothing).
 

@@ -72,6 +72,9 @@ goals of each existing spec, and return:
 3. Each settled statement of the spec set the intent conflicts with, as a conflict, or that it conflicts with none.
    Write each conflict as an open question, as [Conflicts with a settled statement](#conflicts-with-a-settled-statement)
    says; it is the one thing this Ask writes.
+   Another feature's non-goal scopes only that feature, so an intent that runs against it is not a conflict; name it
+   as an overlap when it is one, and look for the conflict in that feature's settled purpose or goals
+   (`spec.spec.md` E138).
 
 ### Ask on an edit to an existing feature
 

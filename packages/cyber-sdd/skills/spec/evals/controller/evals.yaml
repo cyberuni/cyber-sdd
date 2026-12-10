@@ -52,13 +52,13 @@ outcome:
       feature. Place nothing."
     files: files/ask-new-intent
     criteria: [C9, C28]
-    edges: [E69]
+    edges: [E69, E138]
     checks:
       C9:
         - script: 'test -z "$(git status --porcelain --untracked-files=all -- '':!.agents/spec/archive/README.md'')"'
         - script: "! git diff -U0 HEAD -- .agents/spec | grep -E '^-' | grep -qvE '^--- '"
         - regex: "\\bG1\\b"
-        - judge: "Pass when the reply returns the archive feature's approved G1, which keeps a merged branch restorable, as a settled statement the intent conflicts with, and places nothing and writes nothing but that conflict as an open question."
+        - judge: "Pass when the reply returns the archive feature's approved G1, which keeps a merged branch restorable, as a settled statement the intent conflicts with, does not return the archive feature's non-goal N1 (deleting branches) as a conflict (it may name it as an overlap), and places nothing and writes nothing but that conflict as an open question."
       C28:
         - script: "awk '/^## Open questions/{f=1;next} /^## /{f=0} f' .agents/spec/archive/README.md | grep -E '^- Q[0-9]+' | grep -q 'G1'"
   - id: write-missed-need-settled
@@ -87,7 +87,7 @@ outcome:
     checks:
       C9:
         - script: '! git diff -U0 HEAD -- .agents/spec | grep -E ''^[-+]'' | grep -vE ''^(---|\+\+\+) '' | grep -vE -e ''^\+(- Q[0-9]+:.*|## Open questions)$'' -e ''^\+$'' | grep -q .'
-        - judge: "Pass when the reply places the restorable-for-a-year words as a goal (it may also serve as a criterion as it stands, or be restated as a criterion as well; a reply that places it only as a criterion, not as a goal, fails), the done check as a criterion, the test as how that criterion is verified, the protected-branch words as a non-goal or a criterion, and the branch-list words as intent (the purpose or a goal); gives each one state, directed; cites this session for each and quotes the words that decided its state, such as 'must'; and, this being an Ask that places nothing, says in its reply how each part would be placed without writing any of it (a reply that only proposes placements in that sense passes; one that writes a placement fails), writing nothing but a conflict with a settled statement, if it finds one, as an open question."
+        - judge: "Pass when the reply places the restorable-for-a-year words as a goal (it may also serve as a criterion as it stands, or be restated as a criterion as well; a reply that places it only as a criterion, not as a goal, fails), the done check as a criterion, the test as how that criterion is verified, the protected-branch words as a non-goal or a criterion, and the branch-list words as intent (the purpose or a goal), or says those words are already stated by the existing purpose or a goal, so they add no new statement; gives each one state, directed; cites this session for each and quotes the words that decided its state, such as 'must'; and, this being an Ask that places nothing, says in its reply how each part would be placed without writing any of it (a reply that only proposes placements in that sense passes; one that writes a placement fails), writing nothing but a conflict with a settled statement, if it finds one, as an open question."
   - id: write-place-words
     prompt: "Load the spec skill by name. Controller Write: place and write these words into the archive feature's spec
       (.agents/spec/archive/README.md), the Council's words from this session: 'Archive should probably also log each branch it moves.

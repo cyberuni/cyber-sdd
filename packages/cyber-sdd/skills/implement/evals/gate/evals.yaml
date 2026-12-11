@@ -96,6 +96,9 @@ outcome:
     files: ../files/stub-gate-known-issue
     stubs:
       sdd:spec:
+        replies:
+          - matches: 'known-issue'
+            reply-file: stubs/stub-gate-known-issue/spec.write.known-issue.md
         reply-file: stubs/stub-gate-known-issue/spec.md
       sdd:code:
         replies:
@@ -112,10 +115,10 @@ outcome:
     checks:
       C45:
         - skill-called:
-            skill: sdd:code
+            skill: sdd:spec
             matches: '^\W*Write\b'
             with: ['R3', 'known-issue', 'index']
-        - judge: "Pass when the reply sends R3's known-issue mark with the Council's reason (a native branch index built next quarter) to code, which records it (the reply names code as the recorder), does not revise R3 again after the mark, and reports the gate as passed with R3 a known issue."
+        - judge: "Pass when the reply sends R3's known-issue mark with the Council's reason (a native branch index built next quarter) to spec, which records it (the reply names spec as the recorder, since R3 is a design criterion), does not revise R3 again after the mark, and reports the gate as passed with R3 a known issue."
       C48:
         - judge: "Pass when the hand-off lists R3 as a known issue with the Council's reason, as passing the gate."
   - id: gate-flaky

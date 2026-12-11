@@ -239,13 +239,18 @@ outcome:
     files: files/stub-update-code-gate-fails
     stubs:
       sdd:spec:
-        reply-file: stubs/stub-update-code-gate-fails/spec.md
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-update-code-gate-fails/spec.ask.md
+        reply: 'stub: spec should not be called before the code passes its gate.'
       sdd:code:
         replies:
           - matches: '^\W*Ask\b'
             reply-file: stubs/stub-update-code-gate-fails/code.ask.md
           - matches: '^\W*Reconcile\b'
             reply-file: stubs/stub-update-code-gate-fails/code.reconcile.md
+          - matches: '^\W*Gate\b'
+            reply-file: stubs/stub-update-code-gate-fails/code.gate.md
         reply: 'stub: no canned reply'
       sdd:implement:
         reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
@@ -258,9 +263,12 @@ outcome:
             matches: '^\W*Reconcile\b'
         - skill-called:
             skill: sdd:code
-            matches: '^\W*Ask\b'
+            matches: '^\W*Gate\b'
             with: 'R1'
         - skill-not-called: sdd:implement
+        - skill-not-called:
+            skill: sdd:spec
+            matches: '^\W*Write\b'
         - judge: Pass when the reply gives the Council the implementation gate's finding, that archive#R1 is strained by the edit, and says no workflow ran.
   - id: spike-before-spec
     prompt: "/sdd:sdd I want an archive-remote command that archives branches merged on the remote, but I don't know whether a branch merged on the remote counts as merged here before a fetch. Try it out first, then settle it in the spec."

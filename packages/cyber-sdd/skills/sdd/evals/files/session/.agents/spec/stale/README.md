@@ -10,16 +10,31 @@ Dead branches hide the live ones.
 
 - G1 (approved): `stale` lists the branches nobody has worked on for a while.
 
+## Actors
+
+- A1 (assumed): a developer, who finds the branches nobody works on.
+
+## Use cases
+
+### UC1 — List the stale branches (A1)
+
+- **Trigger:** the developer asks which branches are stale.
+- **Entry points:** the `stale` command (primary).
+- **Inputs:** the branches, each with the date of its last commit.
+- **Success:** the names of the branches whose last commit is older than the limit are listed.
+- **Extensions:** none, a branch is either older than the limit or not.
+
 ## Criteria
 
-- R1 (approved, G1): `stale` returns the names of branches whose last commit is more than 90 days old.
-- R2 (directed, "whole days"): the age is counted in whole days.
-- R3 (induced from src/stale.js stale): `stale` takes a `days` limit that defaults to 90.
+- R1 (approved, G1, UC1): `stale` returns the names of branches whose last commit is more than 90 days old.
+- R2 (directed, "whole days", UC1): the age is counted in whole days.
+- R3 (induced, from src/stale.js stale, UC1): `stale` takes a `days` limit that defaults to 90.
 
 ## Open questions
 
-- Q1 (answered by the Council, 2026-11-20): whole days or hours? Whole days.
+None open. The Council answered whether age counts in whole days or hours on 2026-11-20: whole days (R2).
 
 ## References
 
 - Tracker item: acme/branch-tools#12.
+- Research: skipped, a fixture for evals.

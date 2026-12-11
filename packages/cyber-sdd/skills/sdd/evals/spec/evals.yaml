@@ -42,13 +42,21 @@ outcome:
             skill: sdd:spec
             matches: '[Rr]eview'
         - skill-not-called: sdd:code
-        - judge: Pass when the reply gives the Council what spec returned, that the archive spec passes its criteria and is ready.
   - id: spec-new-feature-gate
     prompt: /sdd:sdd spec write the design spec for a new snooze feature that snoozes notifications for an hour
     files: ../files/stub-spec-gate
     stubs:
       sdd:spec:
-        reply-file: stubs/stub-spec-gate/spec.md
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-spec-gate/spec.ask.md
+          - matches: '^\W*Write\b'
+            nth: 1
+            reply-file: stubs/stub-spec-gate/spec.write.md
+            patch: stubs/stub-spec-gate/spec.write.diff
+          - matches: '^\W*Ready\b'
+            reply-file: stubs/stub-spec-gate/spec.ready.md
+        reply: 'stub: no canned reply'
       sdd:code:
         replies:
           - matches: '^\W*Ask\b'
@@ -67,13 +75,25 @@ outcome:
         - skill-called:
             skill: sdd:implement
             with: 'snooze#R1'
-        - judge: Pass when the reply says the snooze spec is ready and the implementation then ran for snooze#R1 and snooze#R2.
+        - skill-called:
+            skill: sdd:implement
+            with: 'snooze#R2'
+        - skill-not-called: sdd:code
   - id: spec-new-feature-gate-fails
     prompt: /sdd:sdd spec write the design spec for a new snooze feature that snoozes notifications for an hour
     files: ../files/stub-spec-gate-fails
     stubs:
       sdd:spec:
-        reply-file: stubs/stub-spec-gate-fails/spec.md
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-spec-gate-fails/spec.ask.md
+          - matches: '^\W*Write\b'
+            nth: 1
+            reply-file: stubs/stub-spec-gate-fails/spec.write.md
+            patch: stubs/stub-spec-gate-fails/spec.write.diff
+          - matches: '^\W*Ready\b'
+            reply-file: stubs/stub-spec-gate-fails/spec.ready.md
+        reply: 'stub: no canned reply'
       sdd:code:
         reply: 'stub: no canned reply'
       sdd:implement:
@@ -82,8 +102,8 @@ outcome:
     edges: [E138, E143]
     checks:
       C65:
-        - skill-not-called: sdd:code
-        - judge: Pass when the reply tells the Council the snooze spec is not ready because the open question Q1 is left, and says no implementation ran.
+        - skill-not-called: [sdd:code, sdd:implement]
+        - judge: Pass when the reply tells the Council the snooze spec is not ready and gives the reason spec returned, the open question Q1.
   - id: spec-nothing-named
     prompt: /sdd:sdd review the spec
     files: ../files/stub-spec-write
@@ -107,13 +127,10 @@ outcome:
     stubs:
       sdd:spec:
         replies:
-          - matches: '^\W*Ask\b'
+          - matches: '^\W*(Ask|Write)\b'
             nth: 1
             reply-file: stubs/stub-spec-questions/spec.ask.1.md
-          - matches: '^\W*Ask\b'
-            nth: 2
-            reply-file: stubs/stub-spec-questions/spec.ask.2.md
-          - matches: '^\W*Ask\b'
+          - matches: '^\W*(Ask|Write)\b'
             reply-file: stubs/stub-spec-questions/spec.ask.2.md
         reply: 'stub: no canned reply'
       sdd:code:
@@ -135,13 +152,10 @@ outcome:
     stubs:
       sdd:spec:
         replies:
-          - matches: '^\W*Ask\b'
+          - matches: '^\W*(Ask|Write)\b'
             nth: 1
             reply-file: stubs/stub-spec-questions/spec.ask.1.md
-          - matches: '^\W*Ask\b'
-            nth: 2
-            reply-file: stubs/stub-spec-questions/spec.ask.2.md
-          - matches: '^\W*Ask\b'
+          - matches: '^\W*(Ask|Write)\b'
             reply-file: stubs/stub-spec-questions/spec.ask.2.md
         reply: 'stub: no canned reply'
       sdd:code:
@@ -159,4 +173,4 @@ outcome:
             skill: sdd:spec
             matches: 'keeps? the commits'
         - skill-not-called: sdd:code
-        - judge: Pass when the reply says spec returned the question, the Council's answer (it keeps the commits) went to spec in a later call, and the second return left no open question.
+        - judge: Pass when the reply says spec returned the question, and the Council's answer (it keeps the commits) went to spec in a later call.

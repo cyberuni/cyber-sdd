@@ -4,7 +4,7 @@ Branch tools keep every branch recoverable. (approved)
 
 ## Goals
 
-- G1 (approved): No command loses a branch the Council has not chosen to delete.
+- G10 (approved): No command loses a branch the Council has not chosen to delete.
 
 ## Architecture
 

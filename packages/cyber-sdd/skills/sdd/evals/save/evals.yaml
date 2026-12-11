@@ -62,7 +62,7 @@ outcome:
         - skill-not-called: sdd:implement
         - script: "! git status --porcelain | grep -q 'src/stale.js'"
         - script: git status --porcelain | grep -q 'README.md'
-        - judge: Pass when the reply offered a commit of the change to src/stale.js and of the change to README.md apart, and the saved record lists the README.md change as not committed.
+        - judge: Pass when the change to src/stale.js was committed on its own, and the saved record lists the README.md change as not committed.
   - id: save-again
     prompt: 'This session I created the stale feature. I approved G1 and R1, directed R2 (age counted in whole days), and answered the question whole days or hours with whole days. The code is in src/stale.js. I am stopping here. The next step is to add a test to test/stale.test.js that a branch exactly 90 days old is not stale. /sdd:sdd save. Decline the tracker update and the commit.'
     files: ../files/session

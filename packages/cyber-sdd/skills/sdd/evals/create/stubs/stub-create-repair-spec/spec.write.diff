@@ -1,0 +1,9 @@
+diff --git a/.agents/spec/stale/README.md b/.agents/spec/stale/README.md
+index 59ef93e..7a52d03 100644
+--- a/.agents/spec/stale/README.md
++++ b/.agents/spec/stale/README.md
+@@ -13,3 +13,4 @@ Dead branches hide the live ones.
+ ## Criteria
+ 
+ - R1 (approved, G1): `stale` returns the names of branches whose last commit is more than 30 days old.
++- R3 (directed, G1): `stale` leaves out the branches under `archive/`.

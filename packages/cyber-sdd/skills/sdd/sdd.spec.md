@@ -189,8 +189,12 @@ flowchart TD
   run -->|E146: the name it runs by| wn[The skill sdd.workflows names for it, sdd:workflow by default, or a stub in a test]
 ```
 
-- E134 (directed, the Council 2026-12-09, parent R227): the entry point works out the intent from the request and
-  finds the sets it touches by asking each set's controller, `spec` and `code`, with an Ask that carries the intent.
+- E134 (directed, the Council 2026-12-09, parent R227; revised by an agent from the Council's decision Q264 O451,
+  2026-12-11; was: the entry point works out the intent from the request and finds the sets it touches by asking each
+  set's controller, `spec` and `code`, with an Ask that carries the intent.): the entry point works out the intent from
+  the request and finds the sets it touches by asking each set's controller, `spec` and `code`, with an Ask that
+  carries the intent. Spec-only work, which is writing or reviewing a design spec or answering its questions, asks
+  `spec` alone and calls `code` not at all.
 - E135 (directed, the Council 2026-12-08, parent R221): the workflows to run are found by a lookup over their
   declarations, not by a judgment: `scripts/rules.mjs workflows <set>...` lists the workflows that own or read each
   set (`src/workflows/lookup.spec.md`).
@@ -254,7 +258,7 @@ flowchart TD
 ### Calls
 
 The entry point talks to a controller through the same three calls as a workflow, with the same shapes
-(`implement.spec.md` E3 to E5), and the controller each call goes to is the one `sdd.controllers` names (E115).
+(`implement.spec.md` E3 to E5), and it adds a Gate to `code` after a direct edit of the code (E141, E144). The controller each call goes to is the one `sdd.controllers` names (E115).
 (assumed, from parent R227)
 
 | Edge | Call | The entry point sends | The controller returns |
@@ -262,10 +266,11 @@ The entry point talks to a controller through the same three calls as a workflow
 | E139 | Ask | an intent | what it implies for its set, and whether the set already holds it |
 | E140 | Write | the Council's words, placed as parent R1 says | what it wrote |
 | E141 | Reconcile | a direct edit the Council made to the set | what it kept, changed, and added |
+| E141 | Gate | the criteria a direct edit of the code touches, to `code` | each criterion's verdict, and whether the gate passes |
 
 - E139 (assumed, from `implement.spec.md` E3, parent R227; renumbered from E3, 2026-12-09, so an ID names one statement in either spec): an Ask sends the intent and returns what it implies for the controller's set, and whether the set already holds it.
 - E140 (assumed, from `implement.spec.md` E4, E6; renumbered from E4, 2026-12-09): a Write sends the Council's words, split into parts, to `spec`, which places them and returns what it wrote.
-- E141 (assumed, from parent R221; renumbered from E5, 2026-12-09): a direct edit the Council made to a set goes to that set's controller as a Reconcile, which checks it within the set and returns what it kept, changed, and added.
+- E141 (assumed, from parent R221; renumbered from E5, 2026-12-09; revised by an agent from F220, 2026-12-11; was: a direct edit the Council made to a set goes to that set's controller as a Reconcile, which checks it within the set and returns what it kept, changed, and added.): a direct edit the Council made to a set goes to that set's controller as a Reconcile, which checks it within the set and returns what it kept, changed, and added, after the Ask every request sends. For a direct edit of the code, a Gate then sends `code` the criteria the edit touches, and it returns each criterion's verdict and whether the gate passes (E144).
 - E115 (directed, the Council, O181, from parent R213, R70, R128; shared with `implement.spec.md` E115): the controller each call goes to is the skill the
   setting `sdd.controllers` names, `sdd:spec` and `sdd:code` by default, loaded by that name with the Skill tool; a
   subagent that does a controller's work loads it by the same name, and no call is made to a controller the setting
@@ -333,8 +338,10 @@ flowchart TD
   R238; was: goes to the Council, and nothing is written): an intent that conflicts with a settled statement of another
   feature goes to the Council, and no statement is written; `spec` holds the conflict as an open question of the spec
   until the Council answers (`spec.spec.md` E48).
-- E37 (induced, from R125, parent R10): an intent that states no single purpose goes to the
-  Council, to narrow it or split it into several features.
+- E37 (induced, from R125, parent R10; revised by an agent from F222, 2026-12-11; was: an intent that states no single
+  purpose goes to the Council, to narrow it or split it into several features.): `spec`'s return on the Ask says the
+  intent states no single purpose, and the entry point puts it to the Council, to narrow it or split it into several
+  features.
 - E38 (induced, from R125, parent R6; revised by an agent, from parent R221: the workflows run, not
   a loop of the entry point; revised by an agent from the Council's decision Q224 O338, 2026-12-09, parent R232; was: with none of these, the Write follows, and the workflows the lookup
   lists run, to a complete change; revised by an agent from the Council's decision Q230 O354, 2026-12-09, parent R238: "passes its gate" now "is ready"): with none of these, the Write follows, and

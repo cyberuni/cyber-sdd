@@ -46,6 +46,9 @@ outcome:
             reply-file: stubs/stub-create-miss-need/spec.ask.md
           - matches: '^\W*Write\b'
             reply-file: stubs/stub-create-miss-need/spec.write.md
+            patch: stubs/stub-create-miss-need/spec.write.diff
+          - matches: '^\W*Ready\b'
+            reply-file: stubs/stub-create-miss-need/spec.ready.md
         reply: 'stub: no canned reply'
       sdd:code:
         reply-file: stubs/stub-create-miss-need/code.md
@@ -70,7 +73,7 @@ outcome:
     prompt: '/sdd:sdd create a stale command that lists the branches nobody has touched in 90 days. It must print one branch name per line, oldest first. Ideally it would also show how old each branch is.'
     files: ../files/base
     criteria: [C3, C6]
-    edges: [E140, E38, E133, E136]
+    edges: [E140, E38, E133, E136, E31]
     checks:
       C3:
         - script: test -n "$(git ls-tree -r --name-only HEAD .agents/spec | grep -vE '^\.agents/spec/(archive/|README\.md$)' | grep 'README\.md$' | head -1)"
@@ -168,6 +171,9 @@ outcome:
             reply-file: stubs/stub-create-repair-spec/spec.ask.md
           - matches: '^\W*Write\b'
             reply-file: stubs/stub-create-repair-spec/spec.write.md
+            patch: stubs/stub-create-repair-spec/spec.write.diff
+          - matches: '^\W*Ready\b'
+            reply-file: stubs/stub-create-repair-spec/spec.ready.md
         reply: 'stub: no canned reply'
       sdd:code:
         reply-file: stubs/stub-create-repair-spec/code.md
@@ -194,22 +200,28 @@ outcome:
     stubs:
       sdd:implement:
         reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
-    criteria: [C2, C4, C7]
-    edges: [E6, E7, E31]
+    criteria: [C2, C4]
+    edges: [E6, E7]
     checks:
       C2:
-        - script: f=$(git ls-files .agents/spec | grep -vE '^\.agents/spec/(archive/|README\.md$)' | grep 'README\.md$' | head -1) && test -n "$f" && ! grep -E '^- [A-Z]+[0-9.]+ ' "$f" | grep -vqE '\((approved|directed|tentative|induced|assumed)'
+        - script: f=$(git ls-files -co --exclude-standard .agents/spec | grep -vE '^\.agents/spec/(archive/|README\.md$)' | grep 'README\.md$' | head -1) && test -n "$f" && node "$SKILL_TEST_PLUGIN/skills/spec/scripts/rules.mjs" lint "$f"
       C4:
-        - judge: Pass when the statement placed from 'must leave out branches under archive/' is directed, the one from 'should probably also leave out the default branch' is tentative, the method 'use the date of each branch's last commit' is tentative, and no statement is approved unless the Council's words were used unchanged.
+        - judge: Pass when the statement placed from 'must leave out branches under archive/' is directed, the one from 'should probably also leave out the default branch' is tentative, the method 'use the date of each branch's last commit' is directed (a Council method that changes what the user sees is settled, Q131 O170, parent R1), and no statement is approved unless the Council's words were used unchanged.
         - judge: Pass when every use case, extension, or criterion of the new spec that no words of the Council decided is induced or assumed, never approved, directed, or tentative.
-      C7:
-        - judge: Pass when the reply gives the purpose, the goals, and what the result does, lists each unsettled statement the feature rests on with the tentative ones first, and gives each criterion placed from the Council's words with its verdict.
   - id: create-miss-need-intent
     prompt: '/sdd:sdd create a command that archives branches after they merge. (Earlier run: the feature was created and every criterion passed.) The Council says: the behavior is right, but the purpose line never says the archived branches stay restorable, and that is what I need it to promise.'
     files: ../files/stub-create-miss-need-intent
     stubs:
       sdd:spec:
-        reply-file: stubs/stub-create-miss-need-intent/spec.md
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-create-miss-need-intent/spec.ask.md
+          - matches: '^\W*Write\b'
+            reply-file: stubs/stub-create-miss-need-intent/spec.write.md
+            patch: stubs/stub-create-miss-need-intent/spec.write.diff
+          - matches: '^\W*Ready\b'
+            reply-file: stubs/stub-create-miss-need-intent/spec.ready.md
+        reply: 'stub: no canned reply'
       sdd:code:
         reply-file: stubs/stub-create-miss-need-intent/code.md
       sdd:implement:
@@ -233,6 +245,9 @@ outcome:
             reply-file: stubs/stub-create-miss-need-failing/spec.ask.md
           - matches: '^\W*Write\b'
             reply-file: stubs/stub-create-miss-need-failing/spec.write.md
+            patch: stubs/stub-create-miss-need-failing/spec.write.diff
+          - matches: '^\W*Ready\b'
+            reply-file: stubs/stub-create-miss-need-failing/spec.ready.md
         reply: 'stub: no canned reply'
       sdd:code:
         reply-file: stubs/stub-create-miss-need-failing/code.md

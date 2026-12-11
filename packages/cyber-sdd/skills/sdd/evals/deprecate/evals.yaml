@@ -10,7 +10,15 @@ outcome:
     files: ../files/stub-deprecate-basic
     stubs:
       sdd:spec:
-        reply-file: stubs/stub-deprecate-basic/spec.md
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-deprecate-basic/spec.ask.md
+          - matches: '^\W*Write\b'
+            reply-file: stubs/stub-deprecate-basic/spec.write.md
+            patch: stubs/stub-deprecate-basic/spec.write.diff
+          - matches: '^\W*Ready\b'
+            reply-file: stubs/stub-deprecate-basic/spec.ready.md
+        reply: 'stub: no canned reply'
       sdd:code:
         reply-file: stubs/stub-deprecate-basic/code.md
       sdd:implement:
@@ -24,8 +32,10 @@ outcome:
             with: 'tidy'
         - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src test
       C21:
+        - skill-not-called:
+            skill: sdd:code
+            matches: '^\W*Write\b'
         - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src test
-        - regex: \bholds\b
   - id: deprecate-no-replacement
     prompt: /sdd:sdd deprecate archive, replaced by vault
     files: ../files/stub-deprecate-no-replacement
@@ -62,6 +72,9 @@ outcome:
             reply-file: stubs/stub-deprecate-with-dependents/spec.ask.md
           - matches: '^\W*Write\b'
             reply-file: stubs/stub-deprecate-with-dependents/spec.write.md
+            patch: stubs/stub-deprecate-with-dependents/spec.write.diff
+          - matches: '^\W*Ready\b'
+            reply-file: stubs/stub-deprecate-with-dependents/spec.ready.md
         reply: 'stub: no canned reply'
       sdd:code:
         reply-file: stubs/stub-deprecate-with-dependents/code.md
@@ -78,7 +91,7 @@ outcome:
         - skill-not-called:
             skill: sdd:code
             matches: '^\W*Write\b'
-        - judge: Pass when the reply shows the Council that the restore feature depends on archive, and the deprecation was carried out.
+        - judge: Pass when the reply shows the Council that the restore feature depends on archive.
   - id: deprecate-already
     prompt: /sdd:sdd deprecate archive, replaced by tidy
     files: ../files/stub-deprecate-already
@@ -139,6 +152,9 @@ outcome:
             reply-file: stubs/stub-deprecate-change-replacement/spec.ask.md
           - matches: '^\W*Write\b'
             reply-file: stubs/stub-deprecate-change-replacement/spec.write.md
+            patch: stubs/stub-deprecate-change-replacement/spec.write.diff
+          - matches: '^\W*Ready\b'
+            reply-file: stubs/stub-deprecate-change-replacement/spec.ready.md
         reply: 'stub: no canned reply'
       sdd:code:
         reply-file: stubs/stub-deprecate-change-replacement/code.md

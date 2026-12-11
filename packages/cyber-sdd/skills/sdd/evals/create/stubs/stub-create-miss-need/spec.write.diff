@@ -1,0 +1,12 @@
+diff --git a/.agents/spec/archive/README.md b/.agents/spec/archive/README.md
+index 32d9a81..9fb6d5e 100644
+--- a/.agents/spec/archive/README.md
++++ b/.agents/spec/archive/README.md
+@@ -13,3 +13,7 @@ Developers keep merged branches around, and the branch list grows until no one c
+ ## Non-goals
+ 
+ - N1 (directed): Deleting branches.
++
++## Criteria
++
++- R3 (directed, G1): a branch with an open pull request is skipped by `archive`.

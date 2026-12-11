@@ -45,6 +45,7 @@ Start each call's text with its shape and a colon, then the intent and reference
 | `Ask:` | the intent | what it implies for its set, and whether the set already holds it |
 | `Write:` | the Council's words, split into parts, to `spec` | what it wrote |
 | `Reconcile:` | a direct edit the Council made to the set | what it kept, changed, and added |
+| `Gate:` | the criteria a direct edit of the code touches, to `code` | each criterion's verdict, and whether the gate passes |
 | `Ready:` | a design spec folder with no standing readiness record, to `spec` | whether the spec is ready, and the row it recorded |
 
 ## Steps
@@ -60,9 +61,14 @@ statements (`sdd.spec.md` E7).
    feature. When the Council edited files, find them: they are a direct edit of the set that holds them. A request to
    implement criteria, start a feature from its code, fix a failing check, or derive tests that names no criteria,
    feature, or check: ask the Council which, call nothing, and stop (E124). A feature named that has neither a spec
-   folder nor an implementation: tell the Council, call nothing, and stop (E125).
-2. **Ask the controllers.** Send `Ask: <intent>` to `spec` and to `code`, and read what the intent implies for each
-   set and whether it already holds it (E134). Send a direct edit to the controller of its set as a Reconcile.
+   folder nor an implementation: tell the Council, call nothing, and stop (E125). Only these two stops come before the
+   Ask. Whether the intent states one purpose, is vague, or conflicts with a settled statement is what a controller
+   returns on the Ask, and step 4 puts it to the Council.
+2. **Ask the controllers.** Always send `Ask: <intent>` to `spec` and to `code`, and read what the intent implies for
+   each set and whether it already holds it (E134). Spec-only work, which is writing or reviewing a design spec or
+   answering its questions, sends the Ask to `spec` alone and calls `code` not at all
+   ([spec work](references/spec.md), E134). A direct edit is also sent, after the Ask, to the controller of its set as
+   a `Reconcile:` (E141).
 3. **Check the kind of intent.** By what the returns say the intent does, follow the file for it, more than one when
    the intent spans them: a feature the project lacks, [create](references/create.md); a change to an existing
    feature, its statements, or its code, [update](references/update.md); a feature marked as going,
@@ -83,7 +89,8 @@ statements (`sdd.spec.md` E7).
    spec set's check is its readiness, a deterministic check `spec` runs and records at the end of the Write or
    Reconcile that changed it, for a new feature, an update, a repair after a missed need, a deprecation, a deletion,
    or spec work: read it from what `spec` returned. The implementation set's check, for a direct edit of the code, is
-   `code`'s Reconcile and then its gate over the criteria the edit touches (E144). When a check fails, give the Council
+   `code`'s Reconcile and then `Gate: <the criteria the edit touches>` sent to `code`, which runs its gate over them
+   (E144). When a check fails, give the Council
    its findings, run no workflow, and stop (E143). Code built only to test something out before the spec is ready is
    a spike: it runs no workflow, and its findings go to `spec`'s Write (E145).
 

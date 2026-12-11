@@ -13,8 +13,9 @@ user-invocable, and the entry point takes the Council's request for it (`sdd.spe
    call nothing, and stop (`sdd.spec.md` E121). Load `sdd.controllers` for the skill that is `spec`.
 2. **Call `spec`.** Load that skill by the name the setting gives, or brief a subagent to load it by that name, with
    the Council's request in the Council's words and the feature, folder, or source it names: write, revise, backfill,
-   review, split, or preview a design spec. Write no statement yourself, and open no
-   `realization.md`.
+   review, split, or preview a design spec. Send the request as `Ask:` and the Council's words as `Write:`. Call `spec`
+   only, never `code`: spec-only work implies nothing for the implementation set (`sdd.spec.md` E134). Write no
+   statement yourself, and open no `realization.md`.
 3. **Run the questions.** `spec` asks the Council nothing: it returns each section's open questions. When a return
    holds questions, ask the Council each one, in the order `spec` returned them, and stop for the answers
    (`sdd.spec.md` E122). Send the answers to `spec` in the next call, in the Council's words, and take its next

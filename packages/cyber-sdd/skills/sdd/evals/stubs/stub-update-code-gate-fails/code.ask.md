@@ -1,1 +1,1 @@
-archive#R1: strained. Its test 'E1: a merged branch is returned under archive/' fails on the edit. The implementation gate does not pass.
+The edit of src/archive.js touches archive#R1. The implementation set holds the intent as an edit not yet gated.

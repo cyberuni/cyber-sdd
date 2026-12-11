@@ -1,1 +1,0 @@
-Wrote the design spec for the new snooze feature. It is not ready: `rules.mjs record ready` reports V9, the open question Q1 (does the snooze hour start when the notification arrives or when it is snoozed?), so no readiness row was written. No criteria are sent down until it is ready.

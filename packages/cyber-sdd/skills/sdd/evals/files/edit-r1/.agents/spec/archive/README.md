@@ -14,8 +14,30 @@ Developers keep merged branches around, and the branch list grows until no one c
 
 - N1 (directed): Deleting branches.
 
+## Actors
+
+- A1 (assumed): a developer, who finds live work among the branches.
+
+## Use cases
+
+### UC1 — Archive a merged branch (A1)
+
+- **Trigger:** a branch has merged.
+- **Entry points:** the `archive` command (primary).
+- **Inputs:** the branches, each marked merged or not.
+- **Success:** each merged branch is listed under its archive prefix, and no unmerged branch is.
+- **Extensions:** none, a branch is either merged or not.
+
 ## Criteria
 
-- R1 (induced from src/archive.js archive): when a branch is merged, `archive` returns its name as `old/<name>`.
-- R2 (induced from src/archive.js archive): `archive` leaves unmerged branches out.
-- R3 (induced from R1): every name `archive` returns starts with the prefix `archive/`.
+- R1 (approved, G1, UC1): when a branch is merged, `archive` returns its name as `old/<name>`.
+- R2 (induced, from src/archive.js archive, UC1): `archive` leaves unmerged branches out.
+- R3 (induced, from R1, UC1): every name `archive` returns starts with the prefix `archive/`.
+
+## Open questions
+
+None.
+
+## References
+
+Research: skipped, a fixture for evals.

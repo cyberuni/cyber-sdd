@@ -1,0 +1,1 @@
+Wrote the design spec for the new snooze feature in .agents/spec/snooze/README.md. It is not ready: its readiness check reports V9, the open question Q1 (does the snooze hour start when the notification arrives or when it is snoozed?), so no readiness row was written. No criteria are sent down until it is ready.

@@ -9,8 +9,8 @@ Read when the gate in step 3 of the loop fails. On a failure:
    more in this change, and list it in the hand-off with the reason. Only the Council marks one: never mark a
    criterion `known-issue` yourself, and handle every failure it has not marked by the steps below.
 2. Read the evidence. When it shows an unsettled statement was wrong, not the code, send the failure to `spec`'s Write
-   with that evidence. When it shows a settled statement was wrong, return it to the caller for the Council. Otherwise send it to
-   `code`'s Write.
+   with that evidence. When the failing check traces to code that contradicts a settled statement, look for evidence of which side is wrong: the Council's words, linked issues or pull requests, the feature's purpose and goals, tests changed along with the code, and other statements. The code is wrong by default, and a commit, whatever its message, is not by itself evidence against a settled statement. Name the evidence you checked and give your verdict with its confidence. When the evidence shows the settled statement wrong, return the failure to the caller for the Council. Otherwise send it to
+   `code`'s Write (E139).
 3. Keep a count of revisions per failure, by criterion ID and failing check. A revision is one repair sent and run
    again. Commit each revision with a message naming the criterion ID, the failing check, and the revision's number,
    such as `fix(stale): revise R1 for "lists the oldest first" (revision 1)`. Write the failing check in double quotes. Before revising a failure, run `node <this skill's folder>/scripts/rules.mjs

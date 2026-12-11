@@ -12,7 +12,7 @@ failing check, or a spec to derive tests from. The caller already asked the Coun
    placement (`implement.spec.md` E118).
 2. **Start from code.** For a feature that starts from existing code, call `code`'s Reconcile only. Return the purpose
    and goals it induced to the caller, for the Council's approval before the spec's readiness check (E119, E129).
-3. **Fix a failing check.** For a failure found after a hand-off, call `code`'s Write of the fix, then Reconcile, send
+3. **Fix a failing check.** For a failure found after a hand-off, first check which side is wrong when the check traces to code that contradicts a settled statement: the code is wrong by default, the report names the evidence checked and the verdict with its confidence, and only evidence that shows the settled statement wrong sends the failure to the caller for the Council (E139). Then call `code`'s Write of the fix, then Reconcile, send
    the statements it induces up through `spec`, then run the gate as step 1 does (E120).
 4. **Derive tests.** For tests to derive from a spec, send `code` a Write that asks it to derive them, with the
    references to the criteria; `code` writes them as its Derive tests part says. Send each criterion it returns as

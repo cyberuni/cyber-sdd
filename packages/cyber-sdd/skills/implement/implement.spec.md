@@ -152,6 +152,12 @@ flowchart TD
 - E120 (directed, the Council 2026-12-08, Q177 O211, from retired `code.spec.md` E53, directed by the Council
   2026-11-29): a failure found after handoff, such as a failing CI check, is fixed through SDD: `code` Write of the
   fix, Reconcile induces its statements and returns them for `spec`, then the gate runs.
+- E139 (directed, the Council 2026-12-11, Q257 O414): when a failing check traces to code that contradicts a settled
+  statement, the workflow looks for evidence of which side is wrong: the Council's words, linked issues or pull
+  requests, the feature's purpose and goals, tests changed along with the code, and other statements. The code is
+  wrong by default. A commit, whatever its message, is not by itself evidence against a settled statement. The report
+  names the evidence checked and gives its verdict with confidence. Only evidence that shows the settled statement
+  wrong sends the failure to the caller for the Council.
 - E137 (directed, the Council 2026-12-09, Q222 O335: derive tests belongs to `implement`, which owns `{test}`, carried
   out by the controller `code`; was, assumed: a request to derive tests from a spec reaches this workflow, which owns
   the test set; it sends `spec` a Write that asks for the tests, which `spec` writes as its Derive tests mode says, and

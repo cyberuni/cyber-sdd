@@ -35,8 +35,7 @@ The controllers are the skills the `sdd.controllers` setting names for `spec` an
 `sdd:code` by default. Call each by exactly that name, never by a default name the setting does not give. A call is
 that skill loaded by the name the setting gives (the Skill tool), or a subagent briefed with the call's shape and told
 to load the controller by that name before it does the controller's work. Doing a controller's work from its files
-without loading it is not a call: never write a statement, a verdict record, or a mark yourself. A controller's reply is what the call returns to this workflow, never your reply to the caller: read it, then go on with the next step until step 7 hands off.
-
+without loading it is not a call: never write a statement, a verdict record, or a mark yourself. 
 - `spec` controls the spec set: it places statements, reconciles them, records each design criterion's verdict in
   the design spec's `verdicts.md`, and records the Oracle's thin finding there as a coverage mark row. It decides no
   verdict.
@@ -61,6 +60,10 @@ Start each call's text with its shape and a colon, then the intent and reference
 | `Write:` | the intent and references to the criteria, or for a design criterion its verdict as `code` returned it | what it wrote |
 | `Reconcile:` | a change that landed | what it kept, changed, and added |
 
+Ask never asks a controller to change its set; a revision goes as a Write or a Reconcile.
+
+A controller's reply is never your final reply: when it returns, go on with the next step of this loop, until step 7 hands off.
+
 ## The loop
 
 Load these by name with the `reference` skill of `cyber-agentkit` before step 1; when that cannot run, read each one's
@@ -83,16 +86,16 @@ failing check, or tests to derive, [code](references/code.md). When a gate fails
 1. **Route the criteria down.** Send the references to `code`'s Write. It plans the split, updates the functional
    specs, then the code and tests, and returns what it wrote and the realization it updated; read neither. A design
    change goes as its key, such as `feature-a#R1`; a functional change reaches the design criteria that cite it with
-   `serves:`. When a change began in the code, ask `code` which design criteria it touches, and ask for their verdicts.
+   `serves:`. When a change began in the code, ask `code` which design criteria it touches, and ask for their verdicts. A controller's reply is never your final reply: when it returns, go on with the next step of this loop.
 2. **Reconcile both rungs.** Call Reconcile on each set as its change lands: on `spec` for changes to statements, and
-   on `code` for changes to code. The Architect checks the structure within each rung the change touches and
+   on `code` for changes to code or its tests. The Architect checks the structure within each rung the change touches and
    reconciles what is wrong within the change's scope; propose a wider improvement apart from the change. Send the
    statements `code` induced to `spec`, which places each as induced. A change hands off to the other half unless it is
    conservative (K11).
 3. **Run `code`.** Call its gate, with the references to the touched design criteria, such as `feature-a#R1, R2?`, and
    the Oracle's thin mark when `verdicts.md` holds one: run `node <this skill's folder>/scripts/rules.mjs stale --file
    <the design spec's verdicts.md> --marks` (`src/verdicts/read.spec.md` E2, E3). It drops each stale mark row and
-   prints `ask`, the marks that stand, such as `thin: R1`: add it to the Ask, and add nothing when it is empty. Report
+   prints `ask`, the marks that stand, such as `thin: R1`: add it to the Ask, and add nothing when it is empty. When `stale` prints no `ask`, or fails, such as with `no record`, add no mark: never take one from the finding or from `spec`'s reply. Report
    the verdicts as `code` returns them. A failure already there at the change's base is reported apart and does not
    block. On a failure, follow [gate](references/gate.md).
 4. **Carry the verdicts up.** Take each design criterion's verdict exactly as `code` returned it: run no test, roll
@@ -115,11 +118,12 @@ failing check, or tests to derive, [code](references/code.md). When a gate fails
 7. **Hand off.** Commit the work as the repository's conventions say. Return to the caller, each as its own part:
    - what the result does, and each criterion's verdict, with the design criteria that have no collaboration graph
      listed as untraced;
-   - for a change of the code, the statements that changed;
+   - for a change of the code, the statements that changed and, for a conservative change, that only the implementation
+     gate ran and the design spec gate did not (`implement.spec.md` E10);
    - the unsettled statements the result rests on, as one list: every tentative one first, then the induced and
      assumed ones, each with its ID and state;
    - the Oracle's findings, every statement overridden, and every statement revised after a failed verdict;
-   - each known issue with the Council's reason and the controller that recorded the mark (it passes the gate), and
+   - each known issue with the Council's reason, in its words, and the controller that recorded the mark (it passes the gate), and
      each `flaky` criterion (it does not pass);
    - the features recorded as issues, and what only the Council can answer.
 

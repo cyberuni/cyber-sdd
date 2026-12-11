@@ -7,8 +7,9 @@ and keeps the feature's code and tests.
 
 1. **Send `code` no Write.** The feature keeps its code and its tests. The change of the spec is conservative (K11), so
    nothing is routed down.
-2. **Run `code`.** Run the feature's functional criteria and compare each verdict with the one before: for each of the
-   feature's verdict records, run `node <this skill's folder>/scripts/rules.mjs compare <record> --before HEAD`
+2. **Run `code`.** Run the feature's functional criteria and compare each verdict with the one before. After `code`
+   returns this run's verdicts and `spec` records them, run `rules.mjs compare <record> --before HEAD` for each of the
+   feature's verdict records: `node <this skill's folder>/scripts/rules.mjs compare <record> --before HEAD`
    (`src/verdicts/compare.spec.md`), which prints each criterion's verdict as `unchanged`, `changed` (with `before` and
    `after`), `added`, or `removed`. Report each unchanged verdict beside the verdict before (`implement.spec.md` E64).
    A verdict in `changed` is a failure: follow [gate](gate.md) (E65). Never edit a test or the code to bring the

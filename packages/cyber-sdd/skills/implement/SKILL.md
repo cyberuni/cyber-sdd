@@ -35,7 +35,7 @@ The controllers are the skills the `sdd.controllers` setting names for `spec` an
 `sdd:code` by default. Call each by exactly that name, never by a default name the setting does not give. A call is
 that skill loaded by the name the setting gives (the Skill tool), or a subagent briefed with the call's shape and told
 to load the controller by that name before it does the controller's work. Doing a controller's work from its files
-without loading it is not a call: never write a statement, a verdict record, or a mark yourself.
+without loading it is not a call: never write a statement, a verdict record, or a mark yourself. A controller's reply is what the call returns to this workflow, never your reply to the caller: read it, then go on with the next step until step 7 hands off.
 
 - `spec` controls the spec set: it places statements, reconciles them, records each design criterion's verdict in
   the design spec's `verdicts.md`, and records the Oracle's thin finding there as a coverage mark row. It decides no
@@ -103,14 +103,13 @@ failing check, or tests to derive, [code](references/code.md). When a gate fails
       its evidence, to record in `verdicts.md`. Report each verdict, the gate result, and the command you ran with what
       it printed.
 5. **Fan out.** A change that induces a change of intent fans out to every feature whose spec the induced statements
-   touch. Carry each such feature as its own change through this loop. A feature that lives outside the current
+   touch. Carry each such feature as its own change through this loop. Send each feature's induced statements to `spec` in a call of its own, naming that feature. A feature that lives outside the current
    repository, or that the Council put out of the session's scope, is recorded as an issue in the project tracker,
    carrying the intent and references to its criteria, and none of its files change.
 6. **Review across features.** Have the Oracle review every feature the change touched, across sets, with the
    `sdd.oracle` instructions: a fresh subagent that did not write the work, or this session. Route each finding back as
    reconcile work through step 2, or to the caller for the Council when a settled statement is involved. A finding
-   that a collaboration is thin goes to `spec` as a Write, which records the mark row in `verdicts.md`; ask `code` again
-   with the mark. When a revised collaboration is no longer found thin, send that to `spec` as a Write, which removes
+   that a collaboration is thin goes to `spec` as a Write, which records the mark row in `verdicts.md`; then ask `code` again as step 3 says, adding the marks `rules.mjs stale --marks` prints, and none when it prints none. When a revised collaboration is no longer found thin, send that to `spec` as a Write, which removes
    the row, ask `code` for the verdict again without the mark, send the new verdict to `spec` as a Write, and run step 4
    again.
 7. **Hand off.** Commit the work as the repository's conventions say. Return to the caller, each as its own part:

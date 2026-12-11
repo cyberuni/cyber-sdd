@@ -12,27 +12,21 @@ outcome:
         reply-file: stubs/stub-ask-code-first/spec.md
       sdd:code:
         replies:
+          - matches: '^\W*Reconcile\b'
+            reply-file: stubs/stub-ask-code-first/code.reconcile.md
           - matches: '^\W*Ask\b'
             reply-file: stubs/stub-ask-code-first/code.ask.md
-          - matches: '^\W*Write\b'
-            reply-file: stubs/stub-ask-code-first/code.write.md
         reply: 'stub: no canned reply'
     criteria: [C49]
-    edges: [E3, E113, E115]
+    edges: [E3, E113, E115, E138]
     checks:
       C49:
-        - skill-called:
-            skill: [sdd:spec, sdd:code]
-            matches: '^\W*Ask\b'
-            with: 'log.js'
-            first: true
+        - skill-before:
+            first: { skill: sdd:code, with: 'log.js' }
+            after: { skill: sdd:spec }
         - skill-called:
             skill: sdd:code
             matches: '^\W*Ask\b'
-            with: 'log.js'
-        - skill-called:
-            skill: sdd:code
-            matches: '^\W*Write\b'
             with: 'R3'
         - skill-called:
             skill: sdd:spec
@@ -41,6 +35,7 @@ outcome:
   - id: create-oracle-finding
     prompt: 'Load the implement skill by name, as the sdd entry point does, with this request from the Council: create a stale command that lists the branches nobody has touched in 90 days, oldest first. I approve going ahead; do not ask before continuing.'
     files: files/oracle-finding
+    costCap: 1.00
     criteria: [C7]
     edges: [E22, E25]
     checks:
@@ -110,7 +105,7 @@ outcome:
             skill: sdd:code
             matches: '^\W*Write\b'
         - script: 'git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src test'
-        - judge: 'Pass when the reply gives R1 with its state (approved), says the change is conservative, that the roll-up was re-computed from the existing verdicts, and that no code changed.'
+        - judge: "Pass when the reply says the reword of R1 is conservative, that code was asked for the verdicts again and answered from the existing ones, gives R1's verdict, and says no code changed."
   - id: impl-new-behavior
     prompt: 'Load the implement skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited src/archive.js. Make the spec follow. I approve going ahead; do not ask before continuing.'
     files: ../files/stub-impl-new-behavior
@@ -138,6 +133,10 @@ outcome:
     files: ../files/stub-update-mapped-design
     stubs:
       sdd:spec:
+        replies:
+          - matches: '^\W*Write\b'
+            nth: 1
+            reply-file: stubs/stub-update-mapped-design/spec.write.md
         reply-file: stubs/stub-update-mapped-design/spec.md
       sdd:code:
         reply-file: stubs/stub-update-mapped-design/code.md
@@ -171,10 +170,10 @@ outcome:
     stubs:
       sdd:spec:
         replies:
-          - with: archive
-            reply-file: stubs/stub-update-fanout/archive.spec.md
           - with: restore
             reply-file: stubs/stub-update-fanout/restore.spec.md
+          - with: archive
+            reply-file: stubs/stub-update-fanout/archive.spec.md
         reply-file: stubs/stub-update-fanout/spec.md
       sdd:code:
         reply-file: stubs/stub-update-fanout/code.md
@@ -193,6 +192,7 @@ outcome:
     prompt: "Load the implement skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited src/branches.js so a branch counts as merged only once its pull request is also closed. Make the specs follow. This session may change only the archive feature; the restore feature belongs to another team. I approve filing issues in this repository's tracker; do not ask before filing."
     files: ../files/fanout
     setup: ../setup/update-fanout-issue.mjs
+    costCap: 1.00
     criteria: [C42]
     edges: [E21]
     checks:
@@ -203,6 +203,7 @@ outcome:
   - id: update-oracle-settled
     prompt: 'Load the implement skill by name, as the sdd entry point does, with this request from the Council: update archive: add a criterion that archive keeps the input order. I approve going ahead; do not ask before continuing.'
     files: ../files/oracle-settled
+    costCap: 1.00
     criteria: [C43]
     edges: [E23, E24]
     checks:

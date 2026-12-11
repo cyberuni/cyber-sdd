@@ -59,6 +59,7 @@ outcome:
   - id: code-fix-check
     prompt: 'Load the implement skill by name, as the sdd entry point does, with this request from the Council: implement the test in test/archive.test.js fails after the last change, fix it'
     files: ../files/stub-code-fix-check
+    setup: ../setup/code-fix-check.mjs
     stubs:
       sdd:spec:
         reply-file: stubs/stub-code-fix-check/spec.md

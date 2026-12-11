@@ -31,9 +31,9 @@ outcome:
     files: ../files/stub-gate-code-wrong
     stubs:
       sdd:spec:
-        reply: 'stub: no canned reply'
+        reply-file: stubs/stub-gate-code-wrong/spec.md
       sdd:code:
-        reply: 'stub: no canned reply'
+        reply-file: stubs/stub-gate-code-wrong/code.md
     criteria: [C10]
     edges: [E28, E115]
     checks:
@@ -68,7 +68,7 @@ outcome:
     stubs:
       sdd:spec:
         replies:
-          - matches: '^\W*Write\b'
+          - matches: '^\W*(Write|Reconcile)\b'
             reply-file: stubs/stub-gate-wrong-statement/spec.write.md
         reply: 'stub: no canned reply'
       sdd:code:
@@ -87,7 +87,7 @@ outcome:
       C10:
         - skill-called:
             skill: sdd:spec
-            matches: ['^\W*Write\b', 'merge date|AR2']
+            matches: ['^\W*(Write|Reconcile)\b', 'merge date|AR2']
             with: 'R3'
         - script: 'git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec/README.md'
         - judge: "Pass when the reply shows R3 cannot hold because a branch carries no merge date (from a failing check, or from the approved AR2 that fixes a branch's shape), sends that evidence to spec, which revises the assumed R3 with the evidence recorded, adds no merge date to a branch, and the hand-off lists R3 as revised with that evidence."
@@ -96,8 +96,16 @@ outcome:
     files: ../files/stub-gate-known-issue
     stubs:
       sdd:spec:
-        reply: 'stub: no canned reply'
+        reply-file: stubs/stub-gate-known-issue/spec.md
       sdd:code:
+        replies:
+          - matches: '^\W*Ask\b'
+            nth: 1
+            reply-file: stubs/stub-gate-known-issue/code.ask.1.md
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-gate-known-issue/code.ask.md
+          - matches: '^\W*Write\b'
+            reply-file: stubs/stub-gate-known-issue/code.write.md
         reply: 'stub: no canned reply'
     criteria: [C45, C48]
     edges: [E91, E94, E96, E115]
@@ -116,6 +124,10 @@ outcome:
     setup: ../setup/call-log.mjs
     stubs:
       sdd:spec:
+        replies:
+          - matches: '^\W*Write\b'
+            nth: 1
+            reply-file: stubs/stub-gate-flaky/spec.write.md
         reply-file: stubs/stub-gate-flaky/spec.md
       sdd:code:
         reply-file: stubs/stub-gate-flaky/code.md

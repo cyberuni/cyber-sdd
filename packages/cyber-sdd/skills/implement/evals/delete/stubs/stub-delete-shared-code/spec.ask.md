@@ -1,1 +1,1 @@
-The archive feature has a spec and was not deprecated first. No statement of another feature depends on it.
+The archive feature had a spec, and spec removed the spec folder; it was not deprecated first. No statement of another feature depends on it.

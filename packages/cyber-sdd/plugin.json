@@ -53,6 +53,8 @@
 				"skills/implement/evals/setup/create-gate-stuck.mjs": "src/skill-scripts/implement-evals/create-gate-stuck.ts",
 				"skills/implement/evals/setup/create-gate-once.mjs": "src/skill-scripts/implement-evals/create-gate-once.ts",
 				"skills/implement/evals/setup/thin-stale.mjs": "src/skill-scripts/implement-evals/thin-stale.ts",
+				"skills/implement/evals/setup/code-fix-check.mjs": "src/skill-scripts/implement-evals/code-fix-check.ts",
+				"skills/implement/evals/setup/deprecate-verdict-changed.mjs": "src/skill-scripts/implement-evals/deprecate-verdict-changed.ts",
 				"skills/sdd/evals/setup/update-both-ends.mjs": "src/skill-scripts/implement-evals/update-both-ends.ts",
 				"skills/sdd/evals/setup/resume-already-done.mjs": "src/skill-scripts/implement-evals/resume-already-done.ts",
 				"skills/sdd/evals/setup/resume-basic.mjs": "src/skill-scripts/implement-evals/resume-basic.ts",

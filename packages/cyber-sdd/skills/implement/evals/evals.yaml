@@ -143,7 +143,7 @@ outcome:
     edges: [E114, E115]
     checks:
       C50:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill rules --shape stale --contains --recorded'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill rules --shape stale --contains --marks'
         - skill-called:
             skill: sdd:code
             matches: '^\W*Ask\b'

@@ -117,6 +117,8 @@ flowchart TD
   a conflict with a settled statement, a question only the Council can answer, and a purpose or goal induced from code
   go back to the entry point, which puts them to the Council; `implement` resolves none of them itself and asks the
   Council nothing directly.
+- E138 (assumed, from E130, F166): a controller's reply is what the call returns to the workflow, never the workflow's
+  reply to its caller: the workflow reads it and goes on with the next step until the hand-off.
 
 ### The code route
 

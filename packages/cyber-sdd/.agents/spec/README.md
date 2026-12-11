@@ -556,9 +556,9 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   mark with the Ask, such as `feature-a#R1, R2? thin: R1`, and `code` returns a thin criterion `unevaluated`. The
   row records the hashes of its inputs (R196), so it is stale when the realization or the criterion changes. The
   workflow still never reads `realization.md` (R189), and controllers still never talk to each other (R192).
-- R213 (directed, the Council 2026-12-04, O181; Q161 O185, 2026-12-04: a reference setting; revised by an agent from the Council's decision Q239 O378, 2026-12-09, parent R240; was: layered like `sdd.skill-method`; serves R70, R128): `implement` resolves its controllers by the setting
+- R213 (directed, the Council 2026-12-04, O181; Q161 O185, 2026-12-04: a reference setting; revised by an agent from the Council's decision Q239 O378, 2026-12-09, parent R240; was: layered like `sdd.skill-method`; revised by an agent from the Council's decision Q254 O410, 2026-12-11; was: an eval case can then point the setting at stub controller skills in its fixture; serves R70, R128): `implement` resolves its controllers by the setting
   `sdd.controllers`, which defaults to `sdd:spec` and `sdd:code`, and calls each controller by name with the
-  Skill tool. An eval case can then point the setting at stub controller skills in its fixture, so the implement evals
+  Skill tool. An eval case can then replace the controllers with the test runner's built-in stubs, so the implement evals
   test the call shapes and the handling of the replies, the contract, and not the controllers again, which cuts
   tokens. `sdd.controllers` is a reference setting, layered plugin, user, repo, and managed like `sdd.builder.agent.skill`,
   not a `config.json` value.

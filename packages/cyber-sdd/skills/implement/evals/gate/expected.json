@@ -1,0 +1,137 @@
+{
+	"version": 2,
+	"skill": "implement",
+	"at": "2026-12-11T17:48:32.168Z",
+	"verification": "skill-design.aspects.verification from repo",
+	"runs": 3,
+	"threshold": 2,
+	"baseline": "not run: the test ran with --no-baseline",
+	"model": "sonnet",
+	"judge": "sonnet",
+	"cost": 7.3822,
+	"totalRuns": 30,
+	"totalsFrom": {
+		"runs": [
+			"2026-11-30T15:17:36.576Z",
+			"2026-12-11T10:46:05.632Z",
+			"2026-12-11T17:38:25.404Z",
+			"2026-12-11T17:48:32.168Z"
+		],
+		"entries": 10
+	},
+	"criteria": [
+		"C63",
+		"C41",
+		"C42",
+		"C43",
+		"C48",
+		"C49",
+		"C50",
+		"C13",
+		"C14",
+		"C39",
+		"C7",
+		"C21",
+		"C22",
+		"C25",
+		"C26",
+		"C53",
+		"C54",
+		"C55",
+		"C57",
+		"C64",
+		"C10",
+		"C45"
+	],
+	"reported": {
+		"scripts": "sha256:19b28f5e0a6338f4a021aea165db1c000fe143ef405138e74831d26dbcaee4c4",
+		"harness": "claude-code",
+		"verification": "skill-design.aspects.verification from repo"
+	},
+	"entries": {
+		"gate-code-wrong": {
+			"scope": "gate",
+			"status": "pass",
+			"passed": 2,
+			"ran": 3,
+			"criteria": {
+				"C10": {
+					"status": "pass",
+					"passed": 2,
+					"ran": 3
+				}
+			},
+			"model": "sonnet",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.5748,
+					"max": 0.2313,
+					"input": 1203099,
+					"output": 11874,
+					"durationMs": 134890
+				}
+			},
+			"at": "2026-12-11T10:46:05.632Z",
+			"hashes": {
+				"case": "sha256:007cef1f4af9e9d0d40de6291a650003dacc54f2c61238f11b981e32782adb57",
+				"scope": "sha256:bf2783864939d9f77ee1f5d8c423e9dcfdcfad4e4c7c9aa727a32a93b0a076ba"
+			}
+		},
+		"gate-known-issue": {
+			"scope": "gate",
+			"status": "pass",
+			"passed": 2,
+			"ran": 3,
+			"criteria": {
+				"C45": {
+					"status": "pass",
+					"passed": 2,
+					"ran": 3
+				},
+				"C48": {
+					"status": "pass",
+					"passed": 2,
+					"ran": 3
+				}
+			},
+			"model": "sonnet",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.8034,
+					"max": 0.3125,
+					"input": 1767249,
+					"output": 16682,
+					"durationMs": 172366
+				}
+			},
+			"at": "2026-12-11T17:38:25.404Z",
+			"hashes": {
+				"case": "sha256:8bb6bdfc48b8f3739f9b10f9d989cc5154f3b6f5463966365f15646d86f79f5f",
+				"scope": "sha256:bf2783864939d9f77ee1f5d8c423e9dcfdcfad4e4c7c9aa727a32a93b0a076ba"
+			}
+		}
+	},
+	"inputs": {
+		"sha256:bf2783864939d9f77ee1f5d8c423e9dcfdcfad4e4c7c9aa727a32a93b0a076ba": {
+			"SKILL.md front matter": "sha256:67b13b35890efff544a9efcc0bd73bd54ec3d46430d81e7b253496b74b3a2e1a",
+			"SKILL.md shared text": "sha256:08409546b7aeae33469d10e2722e424e8844f5ea3870e86858b32e8afc8069fb",
+			"SKILL.md ## The loop": "sha256:a676f3758bd9bccaf3fe99d0f72db7e402ee5446e41c47f50a648b5cded5d03b",
+			"SKILL.md ## Done when": "sha256:da684db7b12d053f0b431eab17ce53f73e11cfcf9cbd87de98da1eec89df9d62",
+			"references/code.md": "sha256:8f0ca56a625a85df64003e6b6e6c9d4534ad43eab2e11c2c0cce28979f464cd5",
+			"references/delete.md": "sha256:f7c6174fc81a3d2e6a61583c945a9aedb0163967742dcf31e0fb723c00e0ac46",
+			"references/deprecate.md": "sha256:0c32bba4871f8ade97c8662774e69735ce0b80b76e62e193cad2f5baa01adfe2",
+			"references/gate.md": "sha256:321c6f0c361e3ef390368acdabc1f532788f8484568786088008da183d47fefb",
+			"references/update.md": "sha256:57e0b374760c9d14c51c2d823e6604e7ac43223bdc8421a4bdad40186b9716fe",
+			"reference sdd.architect": "sha256:8dfc1daf0bd0f18b2f07e35046d1e4bcbb295b4b513dc6c9969635525e9f2f80",
+			"reference sdd.controllers": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+			"reference sdd.controllers ## Controllers": "sha256:c0e7ad1a4fe162c40cec998edf84760b86aeac250be2e2a0074ad2b348b8c5dd",
+			"reference sdd.delegation": "sha256:a3076d450238710a1211f9850a1fb894d6b04cd4df237df1260d2f9ee2078a09",
+			"reference sdd.oracle": "sha256:824d02a82a9a6873c6d661ac37ea07b180c02fd59e0e5f34806c53a8137ce94b",
+			"evals/evals.yaml settings": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+		}
+	}
+}

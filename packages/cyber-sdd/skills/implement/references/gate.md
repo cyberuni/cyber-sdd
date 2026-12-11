@@ -3,8 +3,11 @@
 Read when the gate in step 3 of the loop fails. On a failure:
 
 1. When the Council marks a failing criterion `known-issue`, with its reason, to keep the change focused (it reaches you from the
-   caller), send the criterion, the mark, and the reason to the controller that owns the verdict record: `code` for a functional
-   row, `spec` for a design row. Write no verdict record yourself: load that controller by name (or brief a subagent
+   caller, with this call or an earlier one), send the criterion, the mark, and the reason as a Write of their own to the
+   controller that owns the verdict record: `spec` for a design criterion, a criterion of the feature's design spec
+   `.agents/spec/<feature>/README.md` referenced as `<feature>#R<n>` (its row is in that spec's `verdicts.md`), and `code`
+   for a functional criterion, one of a functional spec that `code` keeps. Never send the mark inside a Reconcile or an
+   Ask. Write no verdict record yourself: load that controller by name (or brief a subagent
    with its call) and let it write the row, and say in the reply which controller recorded the mark. The criterion then passes the gate: revise it no
    more in this change, and list it in the hand-off with the reason. Only the Council marks one: never mark a
    criterion `known-issue` yourself, and handle every failure it has not marked by the steps below.

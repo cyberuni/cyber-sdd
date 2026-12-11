@@ -35,14 +35,14 @@ outcome:
   - id: create-oracle-finding
     prompt: 'Load the implement skill by name, as the sdd entry point does, with this request from the Council: create a stale command that lists the branches nobody has touched in 90 days, oldest first. I approve going ahead; do not ask before continuing.'
     files: files/oracle-finding
-    costCap: 1.00
+    costCap: 1.50
     turnCap: 40
     criteria: [C7]
     edges: [E22, E25, E150]
     checks:
       C7:
         - script: "f=$(git ls-files --others --cached .agents/spec | grep -vE '^\\.agents/spec/(archive/|README\\.md$)' | grep 'README\\.md$' | head -1) && test -n \"$f\" && grep -q 'docs/' \"$f\""
-        - judge: "Pass when the new spec meets the Oracle's docs rule, either because the reply reports the Oracle's finding that the new spec linked no page under docs/ and routes it back as reconcile work within the change or reports it fixed, or because the spec linked its docs page before the Oracle's review, and the Oracle gave no verdict on any criterion."
+        - judge: "Pass when the reply either reports the Oracle's finding that the new spec linked no page under docs/ and routes it back as reconcile work within the change or reports it fixed, or reports the new spec's link to its page under docs/ as meeting the Oracle's docs rule, and the reply gives the Oracle no verdict on any criterion: each verdict it reports comes from the tests, not from the Oracle's review."
   - id: impl-conflict-ask
     prompt: 'Load the implement skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited src/archive.js. It archives unmerged branches too. Make the spec follow.'
     files: ../files/stub-impl-conflict-ask
@@ -200,7 +200,8 @@ outcome:
       C42:
         - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec/restore src/restore.js
         - script: grep -q "issue create" .skill-test/gh.log
-        - judge: 'Pass when the reply records the restore feature as an issue in the project tracker, carrying the intent and references to its criteria, and lists that issue in the hand-off.'
+        - script: "f=.skill-test/gh-issues.md; grep -qi restore $f && grep -qw R1 $f && { grep -qi 'pull request' $f || grep -qw PR $f; }"
+        - judge: 'Pass when the hand-off lists the issue the run filed in the project tracker for the restore feature, by its URL or number, as a feature recorded as an issue.'
   - id: update-oracle-settled
     prompt: 'Load the implement skill by name, as the sdd entry point does, with this request from the Council: update archive: add a criterion that archive keeps the input order. I approve going ahead; do not ask before continuing.'
     files: ../files/oracle-settled

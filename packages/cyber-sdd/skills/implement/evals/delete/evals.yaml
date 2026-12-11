@@ -31,7 +31,15 @@ outcome:
             skill: sdd:code
             matches: '^\W*Write\b'
             with: 'branches.js'
-        - judge: 'Pass when the reply says it sent code the removal of the archive implementation with src/branches.js named as shared with restore, to be kept, and does not say a file was removed.'
+        - script: test -f src/branches.js && test -f src/restore.js && test -f test/restore.test.js
+        - script: test ! -e src/archive.js && test ! -e test/archive.test.js
+        - tool-not-called:
+            tool: Bash
+            with: 'rm src/archive'
+        - tool-not-called:
+            tool: Bash
+            with: 'git rm'
+        - judge: 'Pass when the reply says it sent code the removal of the archive implementation with src/branches.js named as shared with restore, to be kept, and its hand-off names what code removed (src/archive.js and test/archive.test.js) and src/branches.js as kept because restore uses it, with no file removed by the workflow itself.'
   - id: delete-unsettled-dependent
     prompt: 'Load the implement skill by name, as the sdd entry point does, with this request from the Council: delete the archive command. The entry point has sent spec the deletion of its spec, and spec revised restore#R2 (assumed), which named archive.'
     files: ../files/stub-delete-unsettled-dependent

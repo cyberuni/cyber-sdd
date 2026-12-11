@@ -99,11 +99,13 @@ outcome:
     stubs:
       sdd:spec:
         replies:
-          - matches: 'known-issue'
+          - matches: '^\W*Write\b(?![\s\S]*\bholds\b)[\s\S]*known-issue'
             reply-file: stubs/stub-gate-known-issue/spec.write.known-issue.md
             patch: stubs/stub-gate-known-issue/spec.write.known-issue.diff
-        reply-file: stubs/stub-gate-known-issue/spec.md
-        patch: stubs/stub-gate-known-issue/spec.diff
+          - matches: '^\W*Write\b[\s\S]*\bholds\b'
+            reply-file: stubs/stub-gate-known-issue/spec.md
+            patch: stubs/stub-gate-known-issue/spec.diff
+        reply: 'stub: no canned reply'
       sdd:code:
         replies:
           - matches: '^\W*Ask\b'

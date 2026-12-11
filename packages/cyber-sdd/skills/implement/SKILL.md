@@ -98,7 +98,8 @@ failing check, or tests to derive, [code](references/code.md). When a gate fails
    <the design spec's verdicts.md> --marks` (`src/verdicts/read.spec.md` E2, E3). It drops each stale mark row and
    prints `ask`, the marks that stand, such as `thin: R1`: add it to the Ask, and add nothing when it is empty. When `stale` prints no `ask`, or fails, such as with `no record`, add no mark: never take one from the finding or from `spec`'s reply. Report
    the verdicts as `code` returns them. A failure already there at the change's base is reported apart and does not
-   block. On a failure, follow [gate](references/gate.md).
+   block. On a failure, or when the caller sent the Council's `known-issue` mark of a criterion, follow
+   [gate](references/gate.md).
 4. **Carry the verdicts up.** Take each design criterion's verdict exactly as `code` returned it: run no test, roll
    nothing up, and change or question no verdict.
    1. Run `node <this skill's folder>/scripts/rules.mjs gate <verdict>...` over every touched design criterion's

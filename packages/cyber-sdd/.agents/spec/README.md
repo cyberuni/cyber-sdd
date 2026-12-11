@@ -300,7 +300,7 @@ UC6 and UC7 (save and resume) moved to [session](session/README.md), with their 
 
 Every child that takes the Council's words meets these.
 
-- R1 (approved, G11; revised by the Council, Q131 O170, 2026-12-03; the cause row revised by the Council, O5, 2026-12-10): each part of the Council's words is placed by what it is:
+- R1 (approved, G11; revised by the Council, Q131 O170, 2026-12-03; the cause row revised by the Council, O409, 2026-12-10): each part of the Council's words is placed by what it is:
 
   | The words are | Placed as | State |
   | --- | --- | --- |

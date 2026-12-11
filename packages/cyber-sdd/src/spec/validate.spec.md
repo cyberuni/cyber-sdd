@@ -125,6 +125,6 @@ flowchart TD
 - E27 (directed, the Council 2026-12-09, Q233, "assumed is not blocking") an open question that only asks the Council to confirm an
   assumed statement ends with `It is assumed.`; V9 does not count it and lists it in its note, since an assumed
   statement is a state a ready spec may hold (parent K14).
-- E28 (directed, the Council 2026-12-10) a spec may have a Causes section, between Criteria and Open questions in both
+- E28 (directed, the Council 2026-12-10, O409) a spec may have a Causes section, between Criteria and Open questions in both
   orders, for a parent, a standalone, or a child spec; it is never required. V2 reads each of its items as starting
   with a `W` ID, and counts those IDs with the rest of the family's.

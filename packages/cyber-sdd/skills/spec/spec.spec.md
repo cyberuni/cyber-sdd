@@ -215,7 +215,7 @@ names it.
 - E2 (directed, from R87, parent R1): a done check is placed as a criterion.
 - E3 (directed, from R87, parent R1): the proof of a done check is placed as how that criterion is verified.
 - E4 (directed, from R87, parent R1): a constraint is placed as a non-goal or a criterion.
-- E5 (directed, from R87, parent R1, K4; the Council 2026-12-10): what the Council knows or thinks is the cause is not a
+- E5 (directed, from R87, parent R1, K4; the Council 2026-12-10, O409): what the Council knows or thinks is the cause is not a
   criterion. It is written as a tentative statement with a `W` ID under the spec's Causes section, citing the
   statements it explains, with the Council's session as its source, and also returned for `code`; it is not written
   under Criteria or a Context section.

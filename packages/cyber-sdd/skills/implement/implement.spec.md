@@ -198,6 +198,9 @@ statement text, as E15 routes it (induced; from R93).
   setting `sdd.controllers` names, `sdd:spec` and `sdd:code` by default, loaded by that name with the Skill
   tool; a subagent that does a controller's work loads it by the same name, and no call is made to a controller
   the setting does not name.
+- E150 (directed, the Council 2026-12-11, Q258 O419, parent R243): the workflow calls each controller on a subagent
+  where the harness can spawn one, briefed with the call's intent and references, and in this session otherwise; either
+  way the controller's reply returns as data and never ends the workflow's run.
 
 ### The two halves
 

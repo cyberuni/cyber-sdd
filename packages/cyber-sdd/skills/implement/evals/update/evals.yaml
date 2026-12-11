@@ -37,7 +37,7 @@ outcome:
     files: files/oracle-finding
     costCap: 1.00
     criteria: [C7]
-    edges: [E22, E25]
+    edges: [E22, E25, E150]
     checks:
       C7:
         - script: "f=$(git ls-files --others --cached .agents/spec | grep -vE '^\\.agents/spec/(archive/|README\\.md$)' | grep 'README\\.md$' | head -1) && test -n \"$f\" && grep -q 'docs/' \"$f\""
@@ -193,7 +193,7 @@ outcome:
     setup: ../setup/update-fanout-issue.mjs
     costCap: 1.00
     criteria: [C42]
-    edges: [E21]
+    edges: [E21, E150]
     checks:
       C42:
         - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec/restore src/restore.js

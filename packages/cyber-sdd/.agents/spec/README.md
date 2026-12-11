@@ -700,6 +700,10 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   owned by the Docs update workflow once it is built
   ([cyber-sdd#246](https://github.com/cyberuni/cyber-sdd/issues/246)), and `sdd.builder.docs`, whose default is
   `unional-skills:technical-writer`, ships with that workflow.
+- R243 (directed, the Council 2026-12-11, Q258 O419; serves R213, R70): a workflow calls its controllers on a subagent
+  where the harness can spawn one, briefed with the call's intent and references, and in-session otherwise (the
+  `sdd.delegation` default says so). Either way, a controller's reply returns to the workflow as data and never ends
+  the workflow's run.
 - R116 (directed, P27; serves R105): The Oracle never writes a verdict. Its findings go back through the workflow as
   reconcile work, or to the Council when a settled statement is involved (R53).
 - R117 (directed, P29; revised by the Council 2026-12-08, Q186 O231; was: the reference was named `sdd2.feature-oracle`; serves R105): The Oracle's instructions are the reference `sdd.oracle`, which the

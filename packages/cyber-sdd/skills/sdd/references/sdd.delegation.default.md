@@ -8,7 +8,10 @@ tags: [sdd, delegation]
 | Work | Runs on |
 | --- | --- |
 | Talking with the Council, assigning approved and directed states, applying the leash | this session |
+| Calling a controller (`spec` or `code`) | a subagent where the harness can spawn one, briefed with the call's intent and references; this session otherwise |
 | Writing a spec's middle (use cases, extensions, criteria), building, and inducing | a subagent on a mid-tier model, such as Sonnet |
 | Judging an eval | a subagent with no context from this session, on the session's own model |
+
+A controller's reply returns to the workflow as data and never ends the workflow's run, whichever way the controller was called.
 
 Keep a step in this session instead when briefing it would take longer than doing it, such as a one-line fix.

@@ -7,8 +7,8 @@ import { join, resolve } from 'node:path'
 
 const packageRoot = resolve(import.meta.dirname, '../..')
 
-/** Copies a case's files folder into a repository with one commit, runs the setup script in it, and returns the folder. Both paths are from the package root. */
-export function runSetup(files: string, script: string): string {
+/** Copies a case's files folder into a repository with one commit, runs the setup script in it when there is one, and returns the folder. Both paths are from the package root. */
+export function runSetup(files: string, script?: string): string {
 	const dir = mkdtempSync(join(tmpdir(), 'setup-test-'))
 	const home = mkdtempSync(join(tmpdir(), 'setup-home-'))
 	cpSync(join(packageRoot, files), dir, { recursive: true })
@@ -20,11 +20,12 @@ export function runSetup(files: string, script: string): string {
 	git('add', '-A')
 	git('commit', '-q', '-m', 'case files')
 	mkdirSync(join(home, 'tmp'), { recursive: true })
-	execFileSync(process.execPath, [join(packageRoot, script)], {
-		cwd: dir,
-		env: { ...process.env, HOME: home },
-		stdio: 'pipe',
-	})
+	if (script)
+		execFileSync(process.execPath, [join(packageRoot, script)], {
+			cwd: dir,
+			env: { ...process.env, HOME: home },
+			stdio: 'pipe',
+		})
 	return dir
 }
 

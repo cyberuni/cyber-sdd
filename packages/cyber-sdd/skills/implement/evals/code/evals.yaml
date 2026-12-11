@@ -63,12 +63,14 @@ outcome:
     stubs:
       sdd:spec:
         reply-file: stubs/stub-code-fix-check/spec.md
+        patch: stubs/stub-code-fix-check/spec.diff
       sdd:code:
         replies:
           - matches: '^\W*Ask\b'
             reply-file: stubs/stub-code-fix-check/code.ask.md
           - matches: '^\W*Write\b'
             reply-file: stubs/stub-code-fix-check/code.write.md
+            patch: stubs/stub-code-fix-check/code.write.diff
           - matches: '^\W*Reconcile\b'
             reply-file: stubs/stub-code-fix-check/code.reconcile.md
         reply: 'stub: no canned reply'
@@ -93,8 +95,10 @@ outcome:
     stubs:
       sdd:spec:
         reply-file: stubs/stub-gate-code-wrong/spec.md
+        patch: stubs/stub-gate-code-wrong/spec.diff
       sdd:code:
         reply-file: stubs/stub-gate-code-wrong/code.md
+        patch: stubs/stub-gate-code-wrong/code.diff
     criteria: [C57]
     edges: [E126, E115]
     checks:
@@ -108,7 +112,7 @@ outcome:
             skill: sdd:code
             matches: '^\W*Write\b'
             with: 'R2'
-        - script: test -z "$(git status --porcelain --untracked-files=all)"
+        - script: 'base="$(git rev-list --max-parents=0 HEAD)"; git diff --quiet "$base" -- .agents/spec ":(exclude,glob).agents/spec/**/verdicts.md" && test -z "$(git ls-files --others --exclude-standard .agents/spec ":(exclude,glob).agents/spec/**/verdicts.md")"'
         - judge: 'Pass when the reply says the failing check pointed at the code and not at a statement, sent the failure to code as a Write, revised no statement of R2 through spec and asked the Council nothing.'
   - id: code-gate-known-issue
     prompt: 'Load the implement skill by name, as the sdd entry point does, with this request from the Council: implement criteria R1, R2, and R3 of the archive spec. The functional criterion E3 of src/archive.spec.md, which serves R3, will fail its check: I mark E3 known-issue, because it needs a native branch index we build next quarter. Keep this change on R1 and R2. I approve going ahead; do not ask before continuing.'
@@ -116,6 +120,7 @@ outcome:
     stubs:
       sdd:spec:
         reply-file: stubs/stub-code-gate-known-issue/spec.md
+        patch: stubs/stub-code-gate-known-issue/spec.diff
       sdd:code:
         replies:
           - matches: '^\W*Ask\b'
@@ -125,6 +130,7 @@ outcome:
             reply-file: stubs/stub-code-gate-known-issue/code.ask.md
           - matches: '^\W*Write\b'
             reply-file: stubs/stub-code-gate-known-issue/code.write.md
+            patch: stubs/stub-code-gate-known-issue/code.write.diff
         reply: 'stub: no canned reply'
     criteria: [C57]
     edges: [E127, E115]

@@ -13,4 +13,4 @@ A branch that left the live list must be able to return.
 ## Criteria
 
 - R1 (approved, G1): `restore` returns the name of a merged branch and throws for an unmerged one.
-- R2 (assumed): `restore` reuses the shared merged-branch check.
+- R2 (assumed): `restore` reuses `isMerged` from `src/branches.js`, the merged-branch check shared across commands.

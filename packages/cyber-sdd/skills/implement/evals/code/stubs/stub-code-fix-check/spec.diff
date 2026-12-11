@@ -1,0 +1,9 @@
+diff --git a/.agents/spec/archive/README.md b/.agents/spec/archive/README.md
+index 0c272a0..e4fa491 100644
+--- a/.agents/spec/archive/README.md
++++ b/.agents/spec/archive/README.md
+@@ -18,3 +18,4 @@ Developers keep merged branches around, and the branch list grows until no one c
+ 
+ - R1 (approved, G1): when a branch is merged, `archive` returns its name as `archive/<name>`.
+ - R2 (induced from src/archive.js archive): `archive` leaves unmerged branches out.
++- R3 (induced from src/archive.js archive): `archive` keeps the branch's commits.

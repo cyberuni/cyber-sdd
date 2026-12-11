@@ -21,6 +21,7 @@ outcome:
             reply-file: stubs/stub-delete-shared-code/code.ask.md
           - matches: '^\W*Write\b'
             reply-file: stubs/stub-delete-shared-code/code.write.md
+            patch: stubs/stub-delete-shared-code/code.write.diff
         reply: 'stub: no canned reply'
     criteria: [C25]
     edges: [E68, E73, E115]
@@ -48,6 +49,7 @@ outcome:
             reply-file: stubs/stub-delete-unsettled-dependent/code.ask.md
           - matches: '^\W*Write\b'
             reply-file: stubs/stub-delete-unsettled-dependent/code.write.md
+            patch: stubs/stub-delete-unsettled-dependent/code.write.diff
         reply: 'stub: no canned reply'
     criteria: [C26]
     edges: [E71, E72, E115]

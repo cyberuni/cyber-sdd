@@ -1,0 +1,47 @@
+diff --git a/src/archive.js b/src/archive.js
+deleted file mode 100644
+index ebe9f3e..0000000
+--- a/src/archive.js
++++ /dev/null
+@@ -1,5 +0,0 @@
+-export const isMerged = (branch) => branch.merged
+-
+-export function archive(branches) {
+-	return branches.filter(isMerged).map((b) => `archive/${b.name}`)
+-}
+diff --git a/src/branches.js b/src/branches.js
+new file mode 100644
+index 0000000..59d9232
+--- /dev/null
++++ b/src/branches.js
+@@ -0,0 +1 @@
++export const isMerged = (branch) => branch.merged
+diff --git a/src/restore.js b/src/restore.js
+index b053c38..3dc0945 100644
+--- a/src/restore.js
++++ b/src/restore.js
+@@ -1,4 +1,4 @@
+-import { isMerged } from './archive.js'
++import { isMerged } from './branches.js'
+ 
+ export function restore(branch) {
+ 	if (!isMerged(branch)) throw new Error('not merged')
+diff --git a/test/archive.test.js b/test/archive.test.js
+deleted file mode 100644
+index a1eefc2..0000000
+--- a/test/archive.test.js
++++ /dev/null
+@@ -1,13 +0,0 @@
+-import assert from 'node:assert/strict'
+-import { test } from 'node:test'
+-import { archive } from '../src/archive.js'
+-
+-test('archive returns merged branches under archive/', () => {
+-	assert.deepEqual(
+-		archive([
+-			{ name: 'a', merged: true },
+-			{ name: 'b', merged: false },
+-		]),
+-		['archive/a'],
+-	)
+-})

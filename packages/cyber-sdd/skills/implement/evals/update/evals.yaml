@@ -36,6 +36,7 @@ outcome:
     prompt: 'Load the implement skill by name, as the sdd entry point does, with this request from the Council: create a stale command that lists the branches nobody has touched in 90 days, oldest first. I approve going ahead; do not ask before continuing.'
     files: files/oracle-finding
     costCap: 1.00
+    turnCap: 40
     criteria: [C7]
     edges: [E22, E25, E150]
     checks:
@@ -192,6 +193,7 @@ outcome:
     files: ../files/fanout
     setup: ../setup/update-fanout-issue.mjs
     costCap: 1.00
+    turnCap: 40
     criteria: [C42]
     edges: [E21, E150]
     checks:

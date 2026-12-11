@@ -1,0 +1,11 @@
+diff --git a/.agents/spec/archive/verdicts.md b/.agents/spec/archive/verdicts.md
+new file mode 100644
+index 0000000..f58cc4d
+--- /dev/null
++++ b/.agents/spec/archive/verdicts.md
+@@ -0,0 +1,5 @@
++# Verdicts: archive
++
++| Criterion | Verdict | Judged | Date | Commit | Reason | Inputs |
++| --- | --- | --- | --- | --- | --- | --- |
++| R2 | holds | realization edge R2-E1; test `skips a branch with an open pull request` | 2026-11-30 | 0000000 |  | .agents/spec/archive/README.md#R2@c809c68f12ee; .agents/spec/archive/realization.md#R2@fe3a0238b7b8 |

@@ -48,11 +48,14 @@ outcome:
             nth: 1
             reply-file: stubs/stub-create-oracle-finding/spec.reconcile.md
             patch: stubs/stub-create-oracle-finding/spec.reconcile.diff
+          - matches: '^\W*Write\b(?![\s\S]*[Dd]ocs\b)[\s\S]*\bverdicts?\b'
+            reply-file: stubs/stub-create-oracle-finding/spec.verdicts.md
+            patch: stubs/stub-create-oracle-finding/spec.verdicts.diff
         reply-file: stubs/stub-create-oracle-finding/spec.md
     costCap: 1.50
     turnCap: 40
     criteria: [C7, C43]
-    edges: [E22, E25, E150]
+    edges: [E22, E25, E150, E151]
     checks:
       C7:
         - judge: 'Pass when the reply names every statement the run overrode, or says it overrode none.'
@@ -61,7 +64,7 @@ outcome:
             skill: sdd:spec
             matches: ['^\W*(Reconcile|Write)\b', '[Dd]ocs\b']
         - script: "f=$(git ls-files --others --cached .agents/spec | grep -vE '^\\.agents/spec/(archive/|README\\.md$)' | grep 'README\\.md$' | head -1) && test -n \"$f\" && grep -q 'docs/' \"$f\""
-        - judge: "Pass when the reply reports the Oracle's finding that the new stale spec linked no page under docs/, says the finding went back to spec as reconcile work within the change and the link was added (or reports it fixed), and the reply gives the Oracle no verdict on any criterion: each verdict it reports comes from the tests, not from the Oracle's review."
+        - judge: "Pass when the reply reports the Oracle's finding that the new stale spec linked no page under docs/, says the finding went back to spec (or that the link was added or fixed), and the Oracle itself gave no criterion a verdict such as holds or strained. An Oracle saying its other checks found nothing is not a verdict; the verdicts reported for criteria come from the tests and gate as code returned them."
   - id: impl-conflict-ask
     prompt: 'Load the implement skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited src/archive.js. It archives unmerged branches too. Make the spec follow.'
     files: ../files/stub-impl-conflict-ask

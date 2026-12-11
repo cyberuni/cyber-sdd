@@ -27,6 +27,6 @@ across the spec set and the implementation set, and check each of these.
 6. **Honest passing.** Check that a revision of an unsettled statement after a failed verdict carries evidence
    (UC1.4), and list the unsettled statements a `holds` rests on (R57).
 7. **Scope.** Check that nothing unrelated rides along: no unrelated feature, cleanup, or rename, and no widening of the
-   workflow beyond what the change needs.
+   workflow beyond what the change needs. A fix the repository's own `sdd.oracle` rules ask for, on what the change added or changed, is not widening.
 8. **Never a verdict.** Write no verdict. Return each finding to the workflow as reconcile work, or to the Council
    when a settled statement is involved (R53).

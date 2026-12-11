@@ -113,7 +113,7 @@ failing check, or tests to derive, [code](references/code.md). When a gate fails
    carrying the intent and references to its criteria, and none of its files change.
 6. **Review across features.** Have the Oracle review every feature the change touched, across sets, with the
    `sdd.oracle` instructions: a fresh subagent that did not write the work, or this session. Route each finding back as
-   reconcile work through step 2, or to the caller for the Council when a settled statement is involved. A finding
+   reconcile work through step 2, or to the caller for the Council when a settled statement is involved. A finding on what the change itself added or changed is within the change and goes back as reconcile work, even when an older feature shows the same gap; that older gap is reported apart. A finding
    that a collaboration is thin goes to `spec` as a Write, which records the mark row in `verdicts.md`; then ask `code` again as step 3 says, adding the marks `rules.mjs stale --marks` prints, and none when it prints none. When a revised collaboration is no longer found thin, send that to `spec` as a Write, which removes
    the row, ask `code` for the verdict again without the mark, send the new verdict to `spec` as a Write, and run step 4
    again.

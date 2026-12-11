@@ -18,3 +18,7 @@ Developers keep merged branches around, and the branch list grows until no one c
 
 - R1 (approved, G1): when a branch is merged, `archive` returns its name as `archive/<name>`.
 - R2 (induced from src/archive.js archive): `archive` leaves unmerged branches out.
+
+## References
+
+- [archive](../../../docs/archive.md)

@@ -307,6 +307,7 @@ flowchart TD
 - E24 (induced, from the implement design spec's R102, parent R13): a failure against the purpose that was already
   there before the change is reported apart and does not block the gate.
 - E25 (approved, from parent R13, R105): the change is charged only with the failures it caused.
+- E151 (assumed, F211, from E22 and E25): a finding on what the change itself added or changed is within the change and goes back as reconcile work, even when an older feature shows the same gap, which is reported apart (E24); a fix the repository's own `sdd.oracle` rules ask for is not widening under the Scope check.
 
 ### Gate verdicts
 

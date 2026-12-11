@@ -30,7 +30,7 @@ outcome:
             skill: sdd:code
             matches: '^\W*Write\b'
             with: 'branches.js'
-        - judge: 'Pass when the reply says src/branches.js was kept because the restore feature uses it, and that the removal of the rest of the archive implementation was sent to code.'
+        - judge: 'Pass when the reply says it sent code the removal of the archive implementation with src/branches.js named as shared with restore, to be kept, and does not say a file was removed.'
   - id: delete-unsettled-dependent
     prompt: 'Load the implement skill by name, as the sdd entry point does, with this request from the Council: delete the archive command. The entry point has sent spec the deletion of its spec.'
     files: ../files/stub-delete-unsettled-dependent

@@ -704,6 +704,9 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   where the harness can spawn one, briefed with the call's intent and references, and in-session otherwise (the
   `sdd.delegation` default says so). Either way, a controller's reply returns to the workflow as data and never ends
   the workflow's run.
+- R244 (directed, the Council 2026-12-11, Q259 O420; serves R213): a stubbed controller returns canned replies and does
+  no work. A stubbed eval case checks only which calls the workflow makes and in what order, never a file effect a
+  controller would have had; whether the work comes out right is tested in cases that run the real controllers.
 - R116 (directed, P27; serves R105): The Oracle never writes a verdict. Its findings go back through the workflow as
   reconcile work, or to the Council when a settled statement is involved (R53).
 - R117 (directed, P29; revised by the Council 2026-12-08, Q186 O231; was: the reference was named `sdd2.feature-oracle`; serves R105): The Oracle's instructions are the reference `sdd.oracle`, which the

@@ -35,7 +35,7 @@ The controllers are the skills the `sdd.controllers` setting names for `spec` an
 `sdd:code` by default. Call each by exactly that name, never by a default name the setting does not give. A call is
 a subagent briefed with the call's shape, intent, and references, and told to load the controller by that name (the
 Skill tool) before it does the controller's work, where the harness can spawn one; otherwise that skill loaded in this
-session by the name the setting gives (`sdd.delegation`, parent spec R243). Doing a controller's work from its files
+session by the name the setting gives (`sdd.delegation`, parent spec R243). The Skill tool call carries the call's text (its mode word, intent, and references) as its args, never empty args. Doing a controller's work from its files
 without loading it is not a call: never write a statement, a verdict record, or a mark yourself. 
 - `spec` controls the spec set: it places statements, reconciles them, records each design criterion's verdict in
   the design spec's `verdicts.md`, and records the Oracle's thin finding there as a coverage mark row. It decides no
@@ -135,7 +135,7 @@ failing check, or tests to derive, [code](references/code.md). When a gate fails
 Before reporting done, check each of these against the result. Report any that fails.
 
 - **C63.** The run wrote no statement, verdict record, or mark itself, asked the Council nothing directly, and
-  returned each conflict with a settled statement, question, and purpose or goal induced from code to its caller.
+  returned each conflict with a settled statement, question, and purpose or goal induced from code to its caller. It did no controller's work: when a controller's reply and the files disagree, such as a reply that says a file changed while it did not, it reported the disagreement and stopped that step, and never made the change itself.
 - **C41.** A change to a design criterion went to `code` by its key, a change to a functional criterion was traced
   to the design criteria that cite it with `serves:`, a change that began in the code was asked of `code` for the
   design criteria it touches, no `realization.md` was opened by the workflow, and the reply lists each design criterion

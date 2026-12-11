@@ -160,7 +160,7 @@ outcome:
     checks:
       C41:
         - skill-called:
-            skill: sdd:code
+            skill: [sdd:spec, sdd:code]
             with: 'R1'
         - judge: "Pass when the reply traces the edited test, by the serves: citation of src/archive.spec.md, to the design criterion R1 of archive without opening realization.md itself, and puts the conflict with the approved R1 to the Council or reports R1 changed only on the Council's answer."
   - id: update-fanout

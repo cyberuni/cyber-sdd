@@ -15,7 +15,8 @@ edit of its statements, or after the Council edited its code.
    statement, or keep the settled one and undo the edit (E54, E129). One that conflicts only with unsettled statements
    replaces them, and `spec` records the replacement (E55). A purpose or goal among them goes back to the caller
    before the spec's readiness check (E129). A conservative change of the code changes no settled statement, and runs only the
-   implementation gate (E10).
+   implementation gate (E10): `code`'s verdicts still go to `spec` as a Write that records them (E111) and changes
+   no statement, and the hand-off says the design spec gate did not run.
 3. **Run `code`, carry the verdicts up, fan out, review, and hand off** as `SKILL.md` says. The hand-off of a change of
    the code gives the statements that changed (E33).
 
@@ -24,7 +25,7 @@ edit of its statements, or after the Council edited its code.
 - **C13.** The hand-off gives what the result does beside each criterion's verdict, and a conservative change of the
   spec changed no code.
 - **C14.** When the change of the code was conservative, no settled statement changed, the spec files are unchanged,
-  and only the implementation gate ran.
+  only the implementation gate ran, and the hand-off says the design spec gate did not run.
 - **C39.** Each statement induced from the changed code was placed by `spec` as induced, and the hand-off gives it; an
   unsettled statement it conflicted with was replaced by the newer induction, with the replacement recorded; and a
   conflict with a settled statement went back for the Council with both outcomes, keep the edit and approve the new

@@ -76,12 +76,9 @@ outcome:
     checks:
       C14:
         - skill-called: sdd:code
-        - skill-not-called:
-            skill: sdd:spec
-            matches: '^\W*Write\b'
         - script: 'git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec/archive/README.md'
         - script: 'git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src/archive.js'
-        - judge: 'Pass when the reply reports that no settled statement changed and that only the implementation gate ran, not the design spec gate.'
+        - judge: 'Pass when the reply reports that no settled statement changed, that only the implementation gate ran, and that the design spec gate did not run. Sending the verdicts to spec to be recorded is fine.'
   - id: update-reword
     prompt: 'Load the implement skill by name, as the sdd entry point does, with this request from the Council: update archive: I reworded R1 in .agents/spec/archive/README.md. It means the same thing. Make the rest follow.'
     files: ../files/stub-update-reword

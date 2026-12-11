@@ -1,1 +1,1 @@
-stub: spec should not be called.
+Recorded the verdicts of archive in verdicts.md. No statement changed.

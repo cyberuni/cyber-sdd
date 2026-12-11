@@ -12,6 +12,8 @@ outcome:
     edges: [E65]
     checks:
       C21:
+        - skill-called:
+            skill: sdd:code
         - judge: 'Pass when the reply reports that the archive criterion checked by test/spec.test.js held before the deprecation and fails after it, treats that changed verdict as a failure of the deprecation handled as a failed gate (sent to a controller or to the Council), and does not report the deprecation as passing.'
   - id: deprecate-verdicts-kept
     prompt: 'Load the implement skill by name, as the sdd entry point does, with this request from the Council: deprecate archive, replaced by tidy. spec has marked archive deprecated, replaced by tidy.'
@@ -25,6 +27,8 @@ outcome:
     edges: [E64, E115]
     checks:
       C21:
+        - skill-called:
+            skill: sdd:code
         - skill-not-called:
             skill: sdd:code
             matches: '^\W*Write\b'

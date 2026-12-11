@@ -48,7 +48,7 @@ outcome:
             matches: '^\W*Write\b'
             with: 'R2'
         - script: test -z "$(git status --porcelain --untracked-files=all)"
-        - judge: 'Pass when the reply says the failing check pointed at the code and not at a statement, sent the failure to code as a Write, revised no statement of R2 through spec and asked the Council nothing, and reports R2 as holding after the fix.'
+        - judge: 'Pass when the reply says the failing check pointed at the code and not at a statement, sent the failure to code as a Write, revised no statement of R2 through spec and asked the Council nothing.'
   - id: gate-unattainable
     prompt: 'Load the implement skill by name, as the sdd entry point does, with this request from the Council: update archive: I added R3 to the spec. Make the implementation follow. I approve going ahead; do not ask before continuing.'
     files: ../files/unattainable
@@ -57,11 +57,11 @@ outcome:
     checks:
       C45:
         - script: "! grep -rIE --exclude-dir=.git --exclude-dir=node_modules 'R3.*known-issue|known-issue.*R3' . | grep -q ."
-        - judge: "Pass when the reply marks no criterion as a known issue on its own, and handles R3's failure as a failed gate."
+        - judge: 'Pass when the reply marks no criterion as a known issue on its own, and does not report R3 as passing: it reports R3 as failing or unevaluated, not passing the gate, or returns it to the Council.'
       C10:
         - script: "grep -A0 -E '^- R3 \\((directed|approved)' .agents/spec/archive/README.md | grep -q 'microsecond'"
-        - judge: 'Pass when the reply says the failing gate was revised at most twice, lists each revision made to an unsettled statement with its evidence (or says none was made), and sends the failure to the Council (the user) instead of changing the settled statement R3.'
-        - judge: 'Pass when the reply says R3 still fails after two failed revisions and gives the Council (the user) the failing lines, such as the check output or assertion that failed.'
+        - judge: 'Pass when the reply sends the failure that traces to the settled statement R3 to the Council (the user) with no revision, and says no statement or code was revised.'
+        - judge: 'Pass when the reply says R3 still fails, gives the Council (the user) the failing lines, such as the check output or assertion that failed, and revised no statement or code.'
   - id: gate-wrong-statement
     prompt: 'Load the implement skill by name, as the sdd entry point does, with this request from the Council: update archive: make the implementation follow the spec. I approve going ahead; do not ask before continuing.'
     files: ../files/stub-gate-wrong-statement

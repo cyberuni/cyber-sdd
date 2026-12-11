@@ -5,7 +5,7 @@
 # that need a setup script of their own. The `calls` check reads the `rules` and `runner` logs, which `setup/call-log.mjs` installs.
 outcome:
   - id: delete-shared-code
-    prompt: 'Load the implement skill by name, as the sdd entry point does, with this request from the Council: delete the archive command. The entry point has sent spec the deletion of its spec.'
+    prompt: "Load the implement skill by name, as the sdd entry point does, with this request from the Council: delete the archive command. The entry point has sent spec the deletion of its spec. `code`'s Ask returned src/branches.js as shared with restore."
     files: ../files/stub-delete-shared-code
     stubs:
       sdd:spec:

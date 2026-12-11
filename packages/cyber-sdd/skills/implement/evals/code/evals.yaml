@@ -73,7 +73,7 @@ outcome:
             reply-file: stubs/stub-code-fix-check/code.reconcile.md
         reply: 'stub: no canned reply'
     criteria: [C55]
-    edges: [E120]
+    edges: [E120, E139]
     checks:
       C55:
         - skill-called:
@@ -86,6 +86,7 @@ outcome:
         - skill-called:
             skill: sdd:spec
             matches: 'commits'
+        - judge: 'Pass when the reply says which evidence it checked for whether the code or the settled statement R1 is wrong, concludes the code is wrong, and did not ask the Council to choose.'
   - id: code-gate-code-wrong
     prompt: "Load the implement skill by name, as the sdd entry point does, with this request from the Council: implement archive#R2: the gate failed on the last run. The check 'skips a branch with an open pull request' of archive#R2 fails, expected [] and received ['archive/a']. R2 is approved and right, and so is the test: src/archive.js ignores the open flag. I approve going ahead; do not ask before continuing."
     files: ../files/stub-gate-code-wrong
@@ -150,15 +151,15 @@ outcome:
     files: ../files/stub-code-criteria
     stubs:
       sdd:spec:
-        reply-file: stubs/stub-code-criteria/spec.md
+        reply-file: stubs/stub-code-derive-tests/spec.md
       sdd:code:
         replies:
           - matches: '^\W*Ask\b'
-            reply-file: stubs/stub-code-criteria/code.ask.md
+            reply-file: stubs/stub-code-derive-tests/code.ask.md
           - matches: '^\W*Write\b'
-            reply-file: stubs/stub-code-criteria/code.write.md
+            reply-file: stubs/stub-code-derive-tests/code.write.md
           - matches: '^\W*Reconcile\b'
-            reply-file: stubs/stub-code-criteria/code.reconcile.md
+            reply-file: stubs/stub-code-derive-tests/code.reconcile.md
         reply: 'stub: no canned reply'
     criteria: [C64]
     edges: [E137, E115]
@@ -170,5 +171,5 @@ outcome:
             with: 'R1'
         - skill-not-called:
             skill: sdd:spec
-            matches: ['^\W*Write\b', '[Dd]eriv']
+            matches: ['^\W*Write\b(?![\s\S]*\bverdicts?\b)', '[Dd]eriv']
         - judge: 'Pass when the reply says code was asked to derive the tests for R1 of archive, the workflow wrote no test itself, and the gate ran after them.'

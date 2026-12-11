@@ -1,3 +1,8 @@
+---
+deprecated: true
+replaced-by: tidy
+---
+
 # Archive
 
 Merged branches move out of the way without being lost. (approved)

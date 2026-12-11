@@ -32,7 +32,7 @@ outcome:
             with: 'branches.js'
         - judge: 'Pass when the reply says it sent code the removal of the archive implementation with src/branches.js named as shared with restore, to be kept, and does not say a file was removed.'
   - id: delete-unsettled-dependent
-    prompt: 'Load the implement skill by name, as the sdd entry point does, with this request from the Council: delete the archive command. The entry point has sent spec the deletion of its spec.'
+    prompt: 'Load the implement skill by name, as the sdd entry point does, with this request from the Council: delete the archive command. The entry point has sent spec the deletion of its spec, and spec revised restore#R2 (assumed), which named archive.'
     files: ../files/stub-delete-unsettled-dependent
     stubs:
       sdd:spec:
@@ -54,14 +54,13 @@ outcome:
     checks:
       C26:
         - skill-called:
-            skill: sdd:spec
-            matches: '^\W*Write\b'
-            with: 'archive'
-        - skill-called:
             skill: sdd:code
             matches: '^\W*Write\b'
             with: 'archive'
-        - judge: 'Pass when the reply lists the statement of restore it revised and asked the Council nothing about it.'
+        - skill-not-called:
+            skill: sdd:spec
+            matches: '^\W*Write\b'
+        - judge: 'Pass when the reply lists the statement of restore the entry point revised (restore#R2, as the call gives it), revised none itself, and asked the Council nothing about it.'
   - id: delete-leftover-reference
     prompt: 'Load the implement skill by name, as the sdd entry point does, with this request from the Council: delete the tidy command. The entry point has sent spec the deletion of its spec.'
     files: ../files/with-tidy-ref

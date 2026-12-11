@@ -73,7 +73,7 @@ Council 2026-12-09, parent R221, R227). It is A1 of `sdd.spec.md`. Its ID is not
 - **serves:** parent#R35, parent#R36, parent#R38, parent#R40
 - **Extensions:**
   - UC13.1 (induced, from `SKILL.md`) Another feature's unsettled statement or code depends on it: it is revised or
-    reconciled without asking the Council (E71, E72).
+    reconciled without asking the Council (E72); its unsettled statements were revised before the call (E71).
 
 ### UC9 — Implement criteria, start from code, fix a failing check, or derive tests (A2)
 
@@ -492,7 +492,7 @@ flowchart TD
 ```mermaid
 flowchart TD
   Dp([A part of another feature that depends on the deleted feature])
-  Dp -->|E71: an unsettled statement| st[spec revises it and records the revision, without asking the Council]
+  Dp -->|E71: an unsettled statement| st[Already revised by the entry point's spec Write; the hand-off lists it as the call gives it]
   Dp -->|E72: its code| cd[Reconciled as an implementation edit, without asking the Council]
   Dp -->|E73: a part of the deleted feature's implementation it uses| kept[Kept, with its tests]
   Dr([A search of the project's specs, code, tests, realization, and verdict records for the deleted feature])
@@ -500,8 +500,11 @@ flowchart TD
   Dr -->|E75: none remains| gate[The gate runs over the criteria of the other features the change touched]
 ```
 
-- E71 (induced, from R146, parent R38): an unsettled statement of another feature is revised by
-  the spec controller, and the revision recorded.
+- E71 (induced, from R146, parent R38; revised by an agent from the Council's decision Q261 O425, 2026-12-11; was: an
+  unsettled statement of another feature is revised by the spec controller, and the revision recorded): the entry
+  point's `spec` Write of the deletion revises the unsettled statements of other features that depended on the
+  feature, before this workflow runs (`sdd.spec.md` E151); this workflow revises none, and its hand-off lists each
+  statement the entry point revised, as the call gives them.
 - E72 (induced, from R146, parent R38): the changed code of another feature is reconciled as an
   implementation edit (E48).
 - E73 (induced, from parent R40): a part another feature uses goes to `code`'s Write as

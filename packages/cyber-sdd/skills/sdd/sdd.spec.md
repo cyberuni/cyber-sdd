@@ -453,6 +453,8 @@ flowchart TD
   Dn([Whether spec's return says the feature was deprecated])
   Dn -->|E69: it was not| warn[The Council is warned in the reply, and the deletion goes on]
   Dn -->|E70: it was| nowarn[No warning]
+  Dw([spec's Write of the deletion returned])
+  Dw -->|E151: it reports each feature it revised ready| run[The workflows run with the parts code's Ask returned as shared]
 ```
 
 - E66 (induced, from R147, parent R74): a feature that does not exist is reported, and nothing
@@ -464,6 +466,9 @@ flowchart TD
 - E69 (induced, from R145, parent R39): a feature not deprecated first draws a warning in the
   reply, and the deletion goes on without waiting.
 - E70 (induced, from R145): a deprecated feature draws no warning.
+- E151 (directed, the Council 2026-12-11, Q261 O425, F193, sdd R237, E142): after `spec`'s Write of the deletion, which
+  revises the unsettled statements of other features that depended on the feature, the entry point waits for `spec` to
+  report each feature it revised ready before it runs the workflows, as it does after a Write that creates a feature.
 
 ### Known issues
 

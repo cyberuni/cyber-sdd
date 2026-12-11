@@ -40,7 +40,7 @@ outcome:
       sdd:implement:
         reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
     criteria: [C22, C60]
-    edges: [E133, E115]
+    edges: [E133, E115, E151]
     checks:
       C22:
         - skill-called:

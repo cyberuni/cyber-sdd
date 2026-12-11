@@ -29,5 +29,5 @@ it('thin-stale leaves a mark row that is stale, because R1 was reworded after it
 	expect(gitIn(dir, 'log', '--format=%s', '-1')).toBe('reword archive R1')
 	expect(markIsStale(dir)).toBe(true)
 	expect(gitIn(dir, 'status', '--porcelain', '--', '.', ':!.skill-test', ':!.claude')).toBe('')
-	expect(existsSync(join(dir, '.skill-test/bin/stub-reply'))).toBe(true)
+	expect(existsSync(join(dir, '.skill-test/bin/node'))).toBe(true)
 })

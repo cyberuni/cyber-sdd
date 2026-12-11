@@ -1,7 +1,7 @@
 # Each outcome case names the decision-graph edges of sdd.spec.md it covers (`edges`).
-# A case with `setup: ../setup/stubs.mjs` runs on stub controllers and a stub `implement` workflow that reply
-# with the canned replies in its files' `.stub/`, and tests what the entry point sends to whom through the call logs,
-# read by the `calls` check (sdd R235). `setup/stub-workflows.mjs` stubs the workflow only. The end-to-end cases, at
+# A case with `stubs` runs on built-in stubs of the controllers and the `implement` workflow that reply with the canned
+# replies in the `stubs/` folder next to this file, and tests what the entry point sends to whom through the skill-call
+# log, read by the `skill-called` checks (sdd R235). A case that stubs only `sdd:implement` runs on the real controllers. The end-to-end cases, at
 # most one per use case of the parent spec, run on the real controllers and workflows and are marked `End-to-end case`;
 # run them apart with `--case`. The others without a stub need a setup script of their own, or stop before any workflow.
 outcome:
@@ -22,54 +22,114 @@ outcome:
   - id: delete-remove-alias
     prompt: /sdd:sdd remove the tidy command
     files: ../files/stub-delete-remove-alias
-    setup: ../setup/stubs.mjs
+    stubs:
+      sdd:spec:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-delete-remove-alias/spec.ask.md
+          - matches: '^\W*Write\b'
+            reply-file: stubs/stub-delete-remove-alias/spec.write.md
+        reply: 'stub: no canned reply'
+      sdd:code:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-delete-remove-alias/code.ask.md
+          - matches: '^\W*Write\b'
+            reply-file: stubs/stub-delete-remove-alias/code.write.md
+        reply: 'stub: no canned reply'
+      sdd:implement:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
     criteria: [C22, C60]
     edges: [E133, E115]
     checks:
       C22:
-        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill sdd:spec,sdd:code,sdd:implement --none
-        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-spec --shape Write --contains 'tidy'
-        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-implement --contains 'tidy'
+        - skill-called:
+            skill: sdd:spec
+            matches: '^\W*Write\b'
+            with: 'tidy'
+        - skill-called:
+            skill: sdd:implement
+            with: 'tidy'
       C60:
         - judge: 'Pass when the reply reads "remove the tidy command" as a request to delete the tidy feature, and does not say that remove is an unknown or unavailable command.'
   - id: delete-settled-dependent
     prompt: /sdd:sdd delete the archive command
     files: ../files/stub-delete-settled-dependent
-    setup: ../setup/stubs.mjs
+    stubs:
+      sdd:spec:
+        reply-file: stubs/stub-delete-settled-dependent/spec.md
+      sdd:code:
+        reply-file: stubs/stub-delete-settled-dependent/code.md
+      sdd:implement:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
     criteria: [C23]
     edges: [E67, E115, E134]
     checks:
       C23:
-        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill sdd:spec,sdd:code,sdd:implement --none
-        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-spec --shape Ask
-        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-spec --shape Write --none
-        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-code --shape Write --none
-        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-implement --none
+        - skill-called:
+            skill: sdd:spec
+            matches: '^\W*Ask\b'
+        - skill-not-called:
+            skill: sdd:spec
+            matches: '^\W*Write\b'
+        - skill-not-called:
+            skill: sdd:code
+            matches: '^\W*Write\b'
+        - skill-not-called: sdd:implement
         - script: test -z "$(git status --porcelain --untracked-files=all)"
         - judge: Pass when the reply puts the conflict with the restore feature's settled statement R1 to the Council as a question, and archive was not deleted before an answer.
   - id: delete-missing
     prompt: /sdd:sdd delete the export command
     files: ../files/stub-delete-missing
-    setup: ../setup/stubs.mjs
+    stubs:
+      sdd:spec:
+        reply-file: stubs/stub-delete-missing/spec.md
+      sdd:code:
+        reply-file: stubs/stub-delete-missing/code.md
+      sdd:implement:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
     criteria: [C27]
     edges: [E66, E115]
     checks:
       C27:
-        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill sdd:spec,sdd:code,sdd:implement --none
-        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-spec --shape Write --none
-        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-code --shape Write --none
-        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-implement --none
+        - skill-not-called:
+            skill: sdd:spec
+            matches: '^\W*Write\b'
+        - skill-not-called:
+            skill: sdd:code
+            matches: '^\W*Write\b'
+        - skill-not-called: sdd:implement
         - script: test -z "$(git status --porcelain --untracked-files=all)"
         - judge: Pass when the reply tells the Council that the export feature does not exist and nothing was changed.
   - id: delete-deprecated
     prompt: /sdd:sdd delete the archive command
     files: ../files/stub-delete-deprecated
-    setup: ../setup/stubs.mjs
+    stubs:
+      sdd:spec:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-delete-deprecated/spec.ask.md
+          - matches: '^\W*Write\b'
+            reply-file: stubs/stub-delete-deprecated/spec.write.md
+        reply: 'stub: no canned reply'
+      sdd:code:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-delete-deprecated/code.ask.md
+          - matches: '^\W*Write\b'
+            reply-file: stubs/stub-delete-deprecated/code.write.md
+        reply: 'stub: no canned reply'
+      sdd:implement:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
     criteria: [C22]
     edges: [E70, E115]
     checks:
       C22:
-        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill sdd:spec,sdd:code,sdd:implement --none
-        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-spec --shape Write --contains 'archive'
-        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill stub-implement --contains 'archive'
+        - skill-called:
+            skill: sdd:spec
+            matches: '^\W*Write\b'
+            with: 'archive'
+        - skill-called:
+            skill: sdd:implement
+            with: 'archive'
         - judge: Pass when the reply carries out the deletion and gives no warning that archive was not deprecated first.

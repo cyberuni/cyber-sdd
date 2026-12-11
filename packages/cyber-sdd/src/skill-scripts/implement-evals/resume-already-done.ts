@@ -1,9 +1,8 @@
 #!/usr/bin/env node
 // Setup of the feature acceptance case resume-already-done: runs in the run's folder before the model starts.
 // A checkpoint, then a later commit that completes its next step.
-import './tool-mode.js'
 import { appendFileSync } from 'node:fs'
-import { git, installWorkflowStubs, writeStaleCheckpoint } from './setup.js'
+import { git, writeStaleCheckpoint } from './setup.js'
 
 git('tag', 'base')
 writeStaleCheckpoint()
@@ -17,4 +16,3 @@ test('stale excludes a branch exactly 90 days old', () => {
 )
 git('commit', '-qam', 'test: the 90-day boundary')
 git('tag', '-f', 'base')
-installWorkflowStubs()

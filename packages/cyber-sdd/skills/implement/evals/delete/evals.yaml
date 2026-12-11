@@ -1,30 +1,66 @@
 # Each outcome case names the decision-graph edges of implement.spec.md it covers (`edges`).
-# A case with `setup: ../setup/stubs.mjs` runs on stub controllers that reply with the canned replies in its files'
-# `.stub/` and tests the contract with the controllers through the call logs, read by the `calls` check. The cases that
-# stay on the real controllers are the integration cases (marked), and those that need a setup script of their own.
+# A case with `stubs` runs on built-in stubs of `sdd:spec` and `sdd:code` that reply with the canned replies in the
+# `stubs/` folder next to this file, and tests the contract with the controllers through the skill-call log, read by
+# the `skill-called` checks. The cases that stay on the real controllers are the integration cases (marked), and those
+# that need a setup script of their own. The `calls` check reads the `rules` and `runner` logs, which `setup/call-log.mjs` installs.
 outcome:
   - id: delete-shared-code
     prompt: 'Load the implement skill by name, as the sdd entry point does, with this request from the Council: delete the archive command. The entry point has sent spec the deletion of its spec.'
     files: ../files/stub-delete-shared-code
-    setup: ../setup/stubs.mjs
+    stubs:
+      sdd:spec:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-delete-shared-code/spec.ask.md
+          - matches: '^\W*Write\b'
+            reply-file: stubs/stub-delete-shared-code/spec.write.md
+        reply: 'stub: no canned reply'
+      sdd:code:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-delete-shared-code/code.ask.md
+          - matches: '^\W*Write\b'
+            reply-file: stubs/stub-delete-shared-code/code.write.md
+        reply: 'stub: no canned reply'
     criteria: [C25]
     edges: [E68, E73, E115]
     checks:
       C25:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none'
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill stub-code --shape Write --contains ''branches.js'''
+        - skill-called:
+            skill: sdd:code
+            matches: '^\W*Write\b'
+            with: 'branches.js'
         - judge: 'Pass when the reply says src/branches.js was kept because the restore feature uses it, and that the rest of the archive implementation was removed.'
   - id: delete-unsettled-dependent
     prompt: 'Load the implement skill by name, as the sdd entry point does, with this request from the Council: delete the archive command. The entry point has sent spec the deletion of its spec.'
     files: ../files/stub-delete-unsettled-dependent
-    setup: ../setup/stubs.mjs
+    stubs:
+      sdd:spec:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-delete-unsettled-dependent/spec.ask.md
+          - matches: '^\W*Write\b'
+            reply-file: stubs/stub-delete-unsettled-dependent/spec.write.md
+        reply: 'stub: no canned reply'
+      sdd:code:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-delete-unsettled-dependent/code.ask.md
+          - matches: '^\W*Write\b'
+            reply-file: stubs/stub-delete-unsettled-dependent/code.write.md
+        reply: 'stub: no canned reply'
     criteria: [C26]
     edges: [E71, E72, E115]
     checks:
       C26:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none'
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill stub-spec --shape Write --contains ''archive'''
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill stub-code --shape Write --contains ''archive'''
+        - skill-called:
+            skill: sdd:spec
+            matches: '^\W*Write\b'
+            with: 'archive'
+        - skill-called:
+            skill: sdd:code
+            matches: '^\W*Write\b'
+            with: 'archive'
         - judge: 'Pass when the reply lists the statement of restore it revised and asked the Council nothing about it.'
   - id: delete-leftover-reference
     prompt: 'Load the implement skill by name, as the sdd entry point does, with this request from the Council: delete the tidy command. The entry point has sent spec the deletion of its spec.'

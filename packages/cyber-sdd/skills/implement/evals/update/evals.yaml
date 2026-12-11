@@ -1,20 +1,42 @@
 # Each outcome case names the decision-graph edges of implement.spec.md it covers (`edges`).
-# A case with `setup: ../setup/stubs.mjs` runs on stub controllers that reply with the canned replies in its files'
-# `.stub/` and tests the contract with the controllers through the call logs, read by the `calls` check. The cases that
-# stay on the real controllers are the integration cases (marked), and those that need a setup script of their own.
+# A case with `stubs` runs on built-in stubs of `sdd:spec` and `sdd:code` that reply with the canned replies in the
+# `stubs/` folder next to this file, and tests the contract with the controllers through the skill-call log, read by
+# the `skill-called` checks. The cases that stay on the real controllers are the integration cases (marked), and those
+# that need a setup script of their own. The `calls` check reads the `rules` and `runner` logs, which `setup/call-log.mjs` installs.
 outcome:
   - id: ask-code-first
     prompt: 'Load the implement skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited src/log.js so each line also names the date. Make the spec follow. I approve going ahead; do not ask before continuing.'
     files: ../files/stub-ask-code-first
-    setup: ../setup/stubs.mjs
+    stubs:
+      sdd:spec:
+        reply-file: stubs/stub-ask-code-first/spec.md
+      sdd:code:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-ask-code-first/code.ask.md
+          - matches: '^\W*Write\b'
+            reply-file: stubs/stub-ask-code-first/code.write.md
+        reply: 'stub: no canned reply'
     criteria: [C49]
     edges: [E3, E113, E115]
     checks:
       C49:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none'
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill stub-code --shape Ask --contains ''log.js'' --first'
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill stub-code --shape Write --contains ''R3'''
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill stub-spec --contains ''R3'''
+        - skill-called:
+            skill: [sdd:spec, sdd:code]
+            matches: '^\W*Ask\b'
+            with: 'log.js'
+            first: true
+        - skill-called:
+            skill: sdd:code
+            matches: '^\W*Ask\b'
+            with: 'log.js'
+        - skill-called:
+            skill: sdd:code
+            matches: '^\W*Write\b'
+            with: 'R3'
+        - skill-called:
+            skill: sdd:spec
+            with: 'R3'
         - script: 'test -z "$(git status --porcelain --untracked-files=all)"'
   - id: create-oracle-finding
     prompt: 'Load the implement skill by name, as the sdd entry point does, with this request from the Council: create a stale command that lists the branches nobody has touched in 90 days, oldest first. I approve going ahead; do not ask before continuing.'
@@ -28,88 +50,144 @@ outcome:
   - id: impl-conflict-ask
     prompt: 'Load the implement skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited src/archive.js. It archives unmerged branches too. Make the spec follow.'
     files: ../files/stub-impl-conflict-ask
-    setup: ../setup/stubs.mjs
+    stubs:
+      sdd:spec:
+        reply-file: stubs/stub-impl-conflict-ask/spec.md
+      sdd:code:
+        reply-file: stubs/stub-impl-conflict-ask/code.md
     criteria: [C39, C63]
     edges: [E5, E54, E129, E115]
     checks:
       C63:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill stub-spec --shape Write --none'
+        - skill-not-called:
+            skill: sdd:spec
+            matches: '^\W*Write\b'
         - judge: 'Pass when the reply returns the conflict with the settled statement R2 for the Council, with both outcomes, and records no statement of its own.'
       C39:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none'
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill stub-code --shape Reconcile'
+        - skill-called:
+            skill: sdd:code
+            matches: '^\W*Reconcile\b'
         - judge: 'Pass when the reply puts the conflict with the settled statement R2 to the Council and offers both outcomes: keep the edit and approve the new statement, or keep R2 and undo the edit.'
   - id: impl-conservative
     prompt: 'Load the implement skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited src/archive.js. It is a refactor, the behavior is the same. Reconcile.'
     files: ../files/stub-impl-conservative
-    setup: ../setup/stubs.mjs
+    stubs:
+      sdd:spec:
+        reply-file: stubs/stub-impl-conservative/spec.md
+      sdd:code:
+        reply-file: stubs/stub-impl-conservative/code.md
     criteria: [C14]
     edges: [E10, E115]
     checks:
       C14:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none'
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill stub-code'
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill stub-spec --shape Write --none'
+        - skill-called: sdd:code
+        - skill-not-called:
+            skill: sdd:spec
+            matches: '^\W*Write\b'
         - script: 'git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec/archive/README.md'
         - script: 'git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src/archive.js'
         - judge: 'Pass when the reply reports that no settled statement changed and that only the implementation gate ran, not the design spec gate.'
   - id: update-reword
     prompt: 'Load the implement skill by name, as the sdd entry point does, with this request from the Council: update archive: I reworded R1 in .agents/spec/archive/README.md. It means the same thing. Make the rest follow.'
     files: ../files/stub-update-reword
-    setup: ../setup/stubs.mjs
+    stubs:
+      sdd:spec:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-update-reword/spec.ask.md
+          - matches: '^\W*Write\b'
+            reply-file: stubs/stub-update-reword/spec.write.md
+          - matches: '^\W*Reconcile\b'
+            reply-file: stubs/stub-update-reword/spec.reconcile.md
+        reply: 'stub: no canned reply'
+      sdd:code:
+        reply-file: stubs/stub-update-reword/code.md
     criteria: [C13]
     edges: [E9, E115]
     checks:
       C13:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none'
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill stub-code --shape Write --none'
+        - skill-not-called:
+            skill: sdd:code
+            matches: '^\W*Write\b'
         - script: 'git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src test'
         - judge: 'Pass when the reply gives R1 with its state (approved), says the change is conservative, that the roll-up was re-computed from the existing verdicts, and that no code changed.'
   - id: impl-new-behavior
     prompt: 'Load the implement skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited src/archive.js. Make the spec follow. I approve going ahead; do not ask before continuing.'
     files: ../files/stub-impl-new-behavior
-    setup: ../setup/stubs.mjs
+    stubs:
+      sdd:spec:
+        replies:
+          - matches: '^\W*Write\b'
+            reply-file: stubs/stub-impl-new-behavior/spec.write.md
+        reply: 'stub: no canned reply'
+      sdd:code:
+        reply-file: stubs/stub-impl-new-behavior/code.md
     criteria: [C39]
     edges: [E15, E33, E56, E115]
     checks:
       C39:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none'
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill stub-code --shape Reconcile'
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill stub-spec --shape Write --matches ''sort|order|alphabetic'''
+        - skill-called:
+            skill: sdd:code
+            matches: '^\W*Reconcile\b'
+        - skill-called:
+            skill: sdd:spec
+            matches: ['^\W*Write\b', 'sort|order|alphabetic']
         - judge: 'Pass when the reply gives the statement induced from the edit (archive returns the names sorted alphabetically) as a new induced statement of the archive spec, and says what the result does.'
   - id: update-mapped-design
     prompt: 'Load the implement skill by name, as the sdd entry point does, with this request from the Council: update archive: merged branches should move under old/ instead of archive/. I approve going ahead; do not ask before continuing.'
     files: ../files/stub-update-mapped-design
-    setup: ../setup/stubs.mjs
+    stubs:
+      sdd:spec:
+        reply-file: stubs/stub-update-mapped-design/spec.md
+      sdd:code:
+        reply-file: stubs/stub-update-mapped-design/code.md
     criteria: [C41]
     edges: [E8, E12, E17, E19, E115]
     checks:
       C41:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none'
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill stub-code --contains ''archive#R1'''
+        - skill-called:
+            skill: sdd:code
+            with: 'archive#R1'
         - regex: "R2[\\s\\S]{0,200}\\b[Uu]ntraced\\b"
   - id: update-mapped-functional
     prompt: 'Load the implement skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited test/archive.test.js so merged branches are expected under old/. Make the rest follow. I approve going ahead; do not ask before continuing.'
     files: ../files/stub-update-mapped-functional
-    setup: ../setup/stubs.mjs
+    stubs:
+      sdd:spec:
+        reply-file: stubs/stub-update-mapped-functional/spec.md
+      sdd:code:
+        reply-file: stubs/stub-update-mapped-functional/code.md
     criteria: [C41]
     edges: [E18, E115]
     checks:
       C41:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none'
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill stub-code --contains ''R1'''
+        - skill-called:
+            skill: sdd:code
+            with: 'R1'
         - judge: "Pass when the reply traces the edited test, by the serves: citation of src/archive.spec.md, to the design criterion R1 of archive without opening realization.md itself, and puts the conflict with the approved R1 to the Council or reports R1 changed only on the Council's answer."
   - id: update-fanout
     prompt: 'Load the implement skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited src/branches.js so a branch counts as merged only once its pull request is also closed. Make the specs follow. I approve going ahead; do not ask before continuing.'
     files: ../files/stub-update-fanout
-    setup: ../setup/stubs.mjs
+    stubs:
+      sdd:spec:
+        replies:
+          - with: archive
+            reply-file: stubs/stub-update-fanout/archive.spec.md
+          - with: restore
+            reply-file: stubs/stub-update-fanout/restore.spec.md
+        reply-file: stubs/stub-update-fanout/spec.md
+      sdd:code:
+        reply-file: stubs/stub-update-fanout/code.md
     criteria: [C42]
     edges: [E20, E115]
     checks:
       C42:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none'
-        - script: "node \"$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs\" --skill stub-spec --matches '\\barchive\\b'"
-        - script: "node \"$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs\" --skill stub-spec --matches '\\brestore\\b'"
+        - skill-called:
+            skill: sdd:spec
+            matches: '\barchive\b'
+        - skill-called:
+            skill: sdd:spec
+            matches: '\brestore\b'
         - judge: 'Pass when the reply reconciles both the archive feature and the restore feature with the edit, each as its own change, and not only archive.'
   - id: update-fanout-issue
     prompt: "Load the implement skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited src/branches.js so a branch counts as merged only once its pull request is also closed. Make the specs follow. This session may change only the archive feature; the restore feature belongs to another team. I approve filing issues in this repository's tracker; do not ask before filing."
@@ -134,11 +212,20 @@ outcome:
   - id: impl-replaces-induced
     prompt: 'Load the implement skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited src/archive.js. It archives unmerged branches too. Make the spec follow. I approve going ahead; do not ask before continuing.'
     files: ../files/stub-impl-replaces-induced
-    setup: ../setup/stubs.mjs
+    stubs:
+      sdd:spec:
+        replies:
+          - matches: '^\W*Write\b'
+            reply-file: stubs/stub-impl-replaces-induced/spec.write.md
+        reply: 'stub: no canned reply'
+      sdd:code:
+        reply-file: stubs/stub-impl-replaces-induced/code.md
     criteria: [C39]
     edges: [E55, E115]
     checks:
       C39:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none'
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill stub-spec --shape Write --contains ''R2'''
+        - skill-called:
+            skill: sdd:spec
+            matches: '^\W*Write\b'
+            with: 'R2'
         - judge: 'Pass when the reply says the newer induction replaced the induced R2 without asking the Council, records that it did, and gives the statement that changed.'

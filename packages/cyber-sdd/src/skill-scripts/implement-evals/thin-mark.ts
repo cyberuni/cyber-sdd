@@ -2,9 +2,10 @@
 // the design spec's verdicts.md, as of the current commit, with the hashes of its inputs.
 import { readFileSync, writeFileSync } from 'node:fs'
 import { writeRow } from '../../verdicts/record.js'
-import { git, installStubs } from './setup.js'
+import { installEvalTools } from './eval-tools.js'
+import { git } from './setup.js'
 
-/** Records the mark row of R1 and commits it, tags that commit `base`, and installs the stubs. With `reworded`, R1's statement is changed in a later commit, so the row is stale. */
+/** Records the mark row of R1 and commits it, tags that commit `base`, and installs the call logs. With `reworded`, R1's statement is changed in a later commit, so the row is stale. */
 export function recordThinMark(options: { reworded: boolean }): void {
 	const commit = git('rev-parse', '--short', 'HEAD')
 	// The row's inputs, as `rules.mjs record thin` hashes them: R1's statement in the design spec and its section in the realization.
@@ -28,5 +29,5 @@ export function recordThinMark(options: { reworded: boolean }): void {
 		git('commit', '-q', '-am', 'reword archive R1')
 	}
 	git('tag', 'base')
-	installStubs()
+	installEvalTools()
 }

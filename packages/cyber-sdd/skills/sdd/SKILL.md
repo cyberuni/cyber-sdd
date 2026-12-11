@@ -50,12 +50,10 @@ Start each call's text with its shape and a colon, then the intent and reference
 ## Steps
 
 Load `sdd.controllers` and `sdd.delegation` with the `reference` skill of `cyber-agentkit` before step 2,
-`sdd.explore-method` before a spec is written, and `sdd.workflows` before step 7. When that cannot run, read each
-bundled default in `references/` instead: [sdd.controllers](references/sdd.controllers.default.md),
-[sdd.delegation](references/sdd.delegation.default.md),
-[sdd.explore-method](references/sdd.explore-method.default.md), and
-[sdd.workflows](references/sdd.workflows.default.md). Delegate as `sdd.delegation` says; this session keeps
-the Council. A subagent's calls to `spec` place only induced or assumed statements (`sdd.spec.md` E7).
+`sdd.explore-method` before a spec is written, and `sdd.workflows` before step 7, each by its name. When that cannot
+run, read each one's bundled default in `references/`, the file named `<reference name>.default.md`, instead. Delegate
+as `sdd.delegation` says; this session keeps the Council. A subagent's calls to `spec` place only induced or assumed
+statements (`sdd.spec.md` E7).
 
 1. **Read the request.** Lift the Council's words: split them into parts, read how firm each is, and note where the
    words are (a commit, an issue, or this session). Work out the intent: what the Council wants changed, and in which

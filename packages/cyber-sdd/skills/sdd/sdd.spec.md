@@ -199,9 +199,9 @@ flowchart TD
   questions reach the Council through the entry point. A set no workflow declares is raised to the Council as an
   obligation and not written (parent R225).
 - E146 (assumed, Q226 O346): the skill a workflow runs as is the one the `sdd.workflows` setting names for it,
-  `sdd:<workflow>` by default, as `sdd.controllers` names the controllers; an eval of the entry point points it at a
-  stub workflow, so the case checks what the entry point sent, apart from what the workflow did
-  (`src/skill-scripts/implement-evals/stubs.spec.md`; [sdd](../../.agents/spec/sdd/README.md) R236).
+  `sdd:<workflow>` by default, as `sdd.controllers` names the controllers; an eval of the entry point replaces the
+  workflow's skill with a built-in stub of the eval runner, so the case checks what the entry point sent, apart from
+  what the workflow did ([sdd](../../.agents/spec/sdd/README.md) R236).
 - E124 (assumed, from `references/code.md` step 1 of Before the loop; F80; moved from `implement.spec.md`): a request
   to implement criteria, start a feature from its code, or fix a failing check that names no criteria, feature, or
   failing check goes to the Council as a question, and nothing is called.

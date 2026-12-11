@@ -91,5 +91,3 @@ Each criterion's collaboration graph is in [realization.md](realization.md).
 - [SDD](../README.md): the parent, which holds the plugin's use cases this interpreter starts.
 - [implement](../implement/README.md): the workflow the lookup triggers today.
 - [`skills/sdd/sdd.spec.md`](../../../skills/sdd/sdd.spec.md): the interpreter's functional spec.
-- [`src/skill-scripts/implement-evals/stubs.spec.md`](../../../src/skill-scripts/implement-evals/stubs.spec.md): the
-  stub workflow its evals use.

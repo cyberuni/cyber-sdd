@@ -1,7 +1,8 @@
 # Each outcome case names the decision-graph edges of implement.spec.md it covers (`edges`).
-# A case with `setup: ../setup/stubs.mjs` runs on stub controllers that reply with the canned replies in its files'
-# `.stub/` and tests the contract with the controllers through the call logs, read by the `calls` check. The cases that
-# stay on the real controllers are the integration cases (marked), and those that need a setup script of their own.
+# A case with `stubs` runs on built-in stubs of `sdd:spec` and `sdd:code` that reply with the canned replies in the
+# `stubs/` folder next to this file, and tests the contract with the controllers through the skill-call log, read by
+# the `skill-called` checks. The cases that stay on the real controllers are the integration cases (marked), and those
+# that need a setup script of their own. The `calls` check reads the `rules` and `runner` logs, which `setup/call-log.mjs` installs.
 outcome:
   - id: deprecate-verdict-changed
     prompt: 'Load the implement skill by name, as the sdd entry point does, with this request from the Council: deprecate archive, replaced by tidy. spec has marked archive deprecated, replaced by tidy.'
@@ -14,12 +15,17 @@ outcome:
   - id: deprecate-verdicts-kept
     prompt: 'Load the implement skill by name, as the sdd entry point does, with this request from the Council: deprecate archive, replaced by tidy. spec has marked archive deprecated, replaced by tidy.'
     files: ../files/stub-deprecate-basic
-    setup: ../setup/stubs.mjs
+    stubs:
+      sdd:spec:
+        reply-file: stubs/stub-deprecate-basic/spec.md
+      sdd:code:
+        reply-file: stubs/stub-deprecate-basic/code.md
     criteria: [C21]
     edges: [E64, E115]
     checks:
       C21:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill sdd:spec,sdd:code --none'
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement/evals/setup/calls.mjs" --skill stub-code --shape Write --none'
+        - skill-not-called:
+            skill: sdd:code
+            matches: '^\W*Write\b'
         - script: 'git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src test'
         - regex: "\\bholds\\b"

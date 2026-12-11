@@ -63,13 +63,13 @@ Start each call's text with its shape and a colon, then the intent and reference
 
 ## The loop
 
-Load these with the `reference` skill of `cyber-agentkit` before step 1; when that cannot run, read each bundled
-default in `references/` instead:
+Load these by name with the `reference` skill of `cyber-agentkit` before step 1; when that cannot run, read each one's
+bundled default in `references/`, the file named `<reference name>.default.md`, instead:
 
-- `sdd.controllers`: the skill that is each controller ([default](references/sdd.controllers.default.md)).
-- `sdd.architect`: the Architect's instructions ([default](references/sdd.architect.default.md)).
-- `sdd.oracle`: the Oracle's instructions, for step 6 ([default](references/sdd.oracle.default.md)).
-- `sdd.delegation`: which steps run on a subagent ([default](references/sdd.delegation.default.md)).
+- `sdd.controllers`: the skill that is each controller.
+- `sdd.architect`: the Architect's instructions.
+- `sdd.oracle`: the Oracle's instructions, for step 6.
+- `sdd.delegation`: which steps run on a subagent.
 
 Delegate as `sdd.delegation` says. Give each subagent the Architect's instructions and the references it needs. A
 subagent's calls to `spec` place only induced or assumed statements, and it returns a conflict with a settled

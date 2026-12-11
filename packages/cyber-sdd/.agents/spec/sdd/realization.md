@@ -17,12 +17,11 @@ over the pieces that carry it out (parent R204). Each section is one design crit
 
 ## sdd#R235
 
-- R235-E1 (assumed, from src/skill-scripts/implement-evals/sdd-stubs.ts) sdd -> script `src/skill-scripts/implement-evals`: [stubs UC1](../../../src/skill-scripts/implement-evals/stubs.spec.md#uc1--stand-stubs-in-for-the-controllers-and-the-workflows-a1-a2). Tests: vitest tests `src/skill-scripts/implement-evals/stubs.test.ts#E1`, `src/skill-scripts/implement-evals/stubs.test.ts#E5`.
+- R235-E1 (assumed, from skills/sdd/evals/evals.yaml `stubs`) sdd -> implement: [sdd UC14](../../../skills/sdd/sdd.spec.md#uc14--read-a-request-and-run-the-workflows-it-needs-a1). Tests: sdd cases `code-in-words`, `spike-before-spec`.
 
 ## sdd#R236
 
 - R236-E1 (assumed, from skills/sdd/SKILL.md step 7) sdd -> implement: [sdd UC14](../../../skills/sdd/sdd.spec.md#uc14--read-a-request-and-run-the-workflows-it-needs-a1). Tests: sdd cases `code-in-words`.
-- R236-E2 (assumed, from src/skill-scripts/implement-evals/setup.ts installStubs) sdd -> script `src/skill-scripts/implement-evals`: [stubs UC1](../../../src/skill-scripts/implement-evals/stubs.spec.md#uc1--stand-stubs-in-for-the-controllers-and-the-workflows-a1-a2). Tests: vitest tests `src/skill-scripts/implement-evals/stubs.test.ts#E1`, `src/skill-scripts/implement-evals/stubs.test.ts#E3`.
 
 ## sdd#R237
 

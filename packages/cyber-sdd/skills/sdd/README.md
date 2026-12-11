@@ -29,11 +29,12 @@ spec to the code. It is not a router: `save` and `resume` are the only words it 
 
 ## Evals
 
-The cases test what the entry point sends to whom, on stub controllers and a stub `implement` workflow
-(`evals/setup/stubs.mjs`), or on the real controllers with the workflow stubbed (`evals/setup/stub-workflows.mjs`).
+The cases test what the entry point sends to whom, on built-in stubs of the controllers and the `implement` workflow
+(the `stubs` of a case, with its canned replies in a `stubs/` folder next to the `evals.yaml`), or on the real
+controllers with only the workflow stubbed.
 A few end-to-end cases, at most one per use case of the parent spec, run the real composition; each is marked
 `End-to-end case` in its `evals.yaml`, so it can be run apart with `--case`. The `sdd.workflows` setting names the skill
-each workflow runs as, `sdd:implement` by default, and is how a case points the workflow at its stub.
+each workflow runs as, `sdd:implement` by default.
 
 ## Scripts
 

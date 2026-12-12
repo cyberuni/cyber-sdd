@@ -1,5 +1,4 @@
 {
-	"$schema": "https://json.schemastore.org/codex-plugin-manifest.json",
 	"name": "quill",
 	"version": "0.1.1",
 	"description": "Documentation SDD plugin. Spec, write, and verify documentation — guides, tutorials, articles, reference pages, and READMEs — as implementation artifacts with verifiable structure.",
@@ -8,6 +7,5 @@
 	},
 	"homepage": "https://github.com/cyberuni/cyber-sdd",
 	"repository": "https://github.com/cyberuni/cyber-sdd",
-	"skills": "./skills",
-	"agents": ["./agents/quill-doc-writer.md", "./agents/quill-judge.md", "./agents/quill-spec-writer.md"]
+	"skills": "./skills"
 }

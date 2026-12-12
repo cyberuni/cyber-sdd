@@ -42,9 +42,11 @@ publishing over OIDC).
 pnpm changeset     # describe the change and its bump level
 ```
 
-Merging to `main` opens a version PR; merging *that* publishes. `pnpm version` runs
-`scripts/sync-plugin-version.mjs`, which carries the new version into the plugin
-manifests under `plugins/cyberlegion/` — add any new manifest to that script's list.
+Merging to `main` opens a version PR; merging *that* publishes. `pnpm run version` runs
+`changeset version`, then `turbo run version`. Each plugin with a canonical `plugin.json`
+owns a `version` script: `universal-plugin plugin version --from-package`. Turbo runs every
+package that has one, including `cyber-quill`. `scripts/sync-plugin-versions.mjs` then copies
+the package version into any manifest the stamp did not write.
 
 ## Commits
 

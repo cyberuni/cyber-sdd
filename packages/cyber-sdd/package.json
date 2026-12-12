@@ -34,7 +34,8 @@
 		"check:call-shape": "node skills/code-controller/scripts/call-shape.mjs",
 		"dev": "tsx src/cli.ts",
 		"test": "vitest run src",
-		"typecheck": "tsc --noEmit"
+		"typecheck": "tsc --noEmit",
+		"version": "universal-plugin plugin version --from-package"
 	},
 	"dependencies": {
 		"clibuilder": "^12.2.0",

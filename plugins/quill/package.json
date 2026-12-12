@@ -12,13 +12,21 @@
 	"license": "MIT",
 	"type": "module",
 	"files": [
+		"plugin.json",
 		"skills",
 		"agents",
 		".plugin",
+		".claude-plugin",
 		".codex-plugin",
-		".claude-plugin"
+		".cursor-plugin",
+		"com.github.copilot"
 	],
 	"scripts": {
-		"check:spec": "node ../sdd/src/check-project-specs/check-project-specs.mts"
+		"check:scripts": "universal-plugin plugin build --check",
+		"check:spec": "node ../sdd/src/check-project-specs/check-project-specs.mts",
+		"version": "universal-plugin plugin version --from-package"
+	},
+	"devDependencies": {
+		"universal-plugin": "^0.24.0"
 	}
 }

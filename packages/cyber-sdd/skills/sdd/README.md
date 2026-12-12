@@ -1,6 +1,6 @@
 # sdd
 
-The plugin's entry point, `/sdd:sdd`. The Council asks for a change to a feature in prose, or edits its spec or its
+The plugin's entry point, `/sdd:sdd` (pnpm install: `pnpm-cyber-sdd-2-sdd`). The Council asks for a change to a feature in prose, or edits its spec or its
 code, and gets back a spec and an implementation that agree, with the purpose, the goals, and what the result does to
 judge without reading the middle. It reads the request as prose, asks each set's controller what the intent implies,
 asks the Council only what an agent may not decide, and runs the workflows a lookup over their declarations lists. It

@@ -24,7 +24,7 @@ the files changed since the feature's spec last changed, each by kind and end, a
 changed in the spec files; `ends` and `both` say which end changed, and `unmatched` lists the changed files no edge of
 the feature's realization stands on, for you to place.
 
-- Call `code-controller`'s Reconcile on the code files it lists, and compare the statements it induces with the spec's. An edit
+- Call `code-controller`'s Reconcile on the code files it lists, as its own call (never folded into an Ask) followed by its `Gate:` over the criteria the edit touches, both before any stop for the Council (`sdd.spec.md` E141, E144), and compare the statements it induces with the spec's. An edit
   the Council made to code, a test included, is a code edit: what it induces is placed as induced, and a conflict with
   a settled statement goes to the Council, even though the Council made the edit.
 - Take as the Council's edits the statements named in its words, and those the script lists as changed in the

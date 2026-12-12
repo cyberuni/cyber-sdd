@@ -1,6 +1,6 @@
 ---
 name: sdd
-description: "Carries a change to a feature through its spec and code, and saves or resumes work on one. Add, build, change, deprecate, delete, or remove a feature, capability, or command; make its spec follow code edited by hand; write, revise, backfill, review, split, or preview its design spec, or derive tests from it; implement its criteria, start it from existing code, or fix a failing check; or save or resume work on one, as in \"/sdd:sdd add an archive command\", \"is the archive spec ready?\", \"implement R3 of archive\", \"deprecate the export feature\", or \"/sdd:sdd resume\", even when no spec is mentioned. Asks the Council only what an agent may not decide."
+description: "Carries a change to a feature through its spec and code, and saves or resumes work on one. Add, build, change, deprecate, delete, or remove a feature, capability, or command, as in \"remove the tidy command completely, I no longer want it\" or \"add a feature that exports the report as CSV\"; make its spec follow code edited by hand; write, revise, backfill, review, split, or preview its design spec, as in \"walk through building it and tell me where the spec leaves gaps\", or derive tests from it; implement its criteria, start it from existing code, or fix a failing check; or save or resume work on one, as in \"/sdd:sdd add an archive command\", \"is the archive spec ready?\", \"implement R3 of archive\", \"deprecate the export feature\", or \"/sdd:sdd resume\", even when no spec is mentioned. Asks the Council only what an agent may not decide."
 argument-hint: "[save | resume | <prompt>]"
 metadata:
   references: "sdd.controllers sdd.workflows sdd.explore-method sdd.delegation"
@@ -67,8 +67,10 @@ statements (`sdd.spec.md` E7).
 2. **Ask the controllers.** Always send `Ask: <intent>` to `spec-controller` and to `code-controller`, and read what the intent implies for
    each set and whether it already holds it (E134). Spec-only work, which is writing or reviewing a design spec or
    answering its questions, sends the Ask to `spec-controller` alone and calls `code-controller` not at all
-   ([spec work](references/spec.md), E134). A direct edit is also sent, after the Ask, to the controller of its set as
-   a `Reconcile:` (E141).
+   ([spec work](references/spec.md), E134). A direct edit is also sent, right after the Ask, to the controller of its set as
+   its own `Reconcile:` call, never folded into the Ask's text (E141); for a direct edit of the code, a `Gate: <the
+   criteria the edit touches>` call to `code-controller` follows it (E144). Both come before step 4's stop: neither
+   writes a statement, and step 6 reads their results.
 3. **Check the kind of intent.** By what the returns say the intent does, follow the file for it, more than one when
    the intent spans them: a feature the project lacks, [create](references/create.md); a change to an existing
    feature, its statements, or its code, [update](references/update.md); a feature marked as going,

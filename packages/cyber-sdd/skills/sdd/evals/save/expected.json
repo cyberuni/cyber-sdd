@@ -1,15 +1,15 @@
 {
 	"version": 2,
 	"skill": "sdd",
-	"at": "2026-12-12T05:48:38.472Z",
+	"at": "2026-12-12T05:59:01.863Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "not run: the test ran with --no-baseline",
 	"model": "sonnet",
 	"judge": "sonnet",
-	"cost": 29.9288,
-	"totalRuns": 202,
+	"cost": 37.6286,
+	"totalRuns": 235,
 	"totalsFrom": {
 		"runs": [
 			"2026-12-12T05:20:31.102Z",
@@ -17,9 +17,10 @@
 			"2026-12-12T05:28:25.155Z",
 			"2026-12-12T05:33:28.472Z",
 			"2026-12-12T05:38:35.514Z",
-			"2026-12-12T05:48:38.472Z"
+			"2026-12-12T05:48:38.472Z",
+			"2026-12-12T05:59:01.863Z"
 		],
-		"entries": 68
+		"entries": 79
 	},
 	"criteria": [
 		"C60",

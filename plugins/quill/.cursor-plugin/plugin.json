@@ -1,0 +1,12 @@
+{
+	"name": "quill",
+	"version": "0.1.1",
+	"description": "Documentation SDD plugin. Spec, write, and verify documentation — guides, tutorials, articles, reference pages, and READMEs — as implementation artifacts with verifiable structure.",
+	"author": {
+		"name": "unional"
+	},
+	"homepage": "https://github.com/cyberuni/cyber-sdd",
+	"repository": "https://github.com/cyberuni/cyber-sdd",
+	"skills": "./skills",
+	"agents": "./agents"
+}

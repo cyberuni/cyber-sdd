@@ -8,6 +8,11 @@
 	},
 	"homepage": "https://github.com/cyberuni/cyber-sdd",
 	"repository": "https://github.com/cyberuni/cyber-sdd",
-	"skills": "./skills",
-	"agents": ["./agents/quill-doc-writer.md", "./agents/quill-judge.md", "./agents/quill-spec-writer.md"]
+	"extensions": {
+		"org.cyberuni.universal-plugin": {
+			"vendors": ["claude-code", "cursor", "codex", "copilot-cli"],
+			"skills": "./skills",
+			"agents": "./agents"
+		}
+	}
 }

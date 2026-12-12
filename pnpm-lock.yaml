@@ -282,7 +282,11 @@ importers:
         specifier: ^0.24.0
         version: 0.24.2
 
-  plugins/quill: {}
+  plugins/quill:
+    devDependencies:
+      universal-plugin:
+        specifier: ^0.24.0
+        version: 0.24.2
 
   plugins/sdd:
     devDependencies:

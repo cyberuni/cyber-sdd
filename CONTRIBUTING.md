@@ -45,8 +45,8 @@ pnpm changeset     # describe the change and its bump level
 Merging to `main` opens a version PR; merging *that* publishes. `pnpm run version` runs
 `changeset version`, then `turbo run version`. Each plugin with a canonical `plugin.json`
 owns a `version` script: `universal-plugin plugin version --from-package`. Turbo runs every
-package that has one. `scripts/sync-plugin-versions.mjs` then copies the package version
-into the other manifests, including `cyber-quill`.
+package that has one, including `cyber-quill`. `scripts/sync-plugin-versions.mjs` then copies
+the package version into any manifest the stamp did not write.
 
 ## Commits
 

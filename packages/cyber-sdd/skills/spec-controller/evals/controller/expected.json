@@ -1,6 +1,6 @@
 {
 	"version": 2,
-	"skill": "spec",
+	"skill": "spec-controller",
 	"at": "2026-12-10T21:32:31.003Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
@@ -107,7 +107,7 @@
 			"baselineRuns": 3,
 			"hashes": {
 				"case": "sha256:35d9ad3d948665b7d4d36c347e9c0d66bc1e5ab4c07adc577ac2125fac474913",
-				"scope": "sha256:aeb5937dc2ad2ecd1a123af272d07f10e1d7cce0ceb35425f186ce64c89fbe5c",
+				"scope": "sha256:4e6cbb500913e3f28e300d4dec9ea63e533652bd133350dd5a76da507ebb373b",
 				"baseline": "sha256:84d5ca581cc8a9e4d3cdb0bfc74cb17e8a049d7230afea25a2a6d89fd16c071a",
 				"baselineParts": {
 					"case": "4a67795e1e725766",
@@ -129,6 +129,10 @@
 				"baselineGrading": {
 					"C10": "ec6c67c49fe67541"
 				}
+			},
+			"carried": {
+				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
+				"at": "2026-12-12T04:26:49.201Z"
 			}
 		},
 		"write-missed-need": {
@@ -171,7 +175,7 @@
 			"baselineRuns": 3,
 			"hashes": {
 				"case": "sha256:867a567357cd6325f4f7bf8561e2bc68a5cf6e45a312518aa0602d2760a413d6",
-				"scope": "sha256:aeb5937dc2ad2ecd1a123af272d07f10e1d7cce0ceb35425f186ce64c89fbe5c",
+				"scope": "sha256:4e6cbb500913e3f28e300d4dec9ea63e533652bd133350dd5a76da507ebb373b",
 				"baseline": "sha256:f5e4e741cc855b3b9f59e5fe49bbb3b104374fdf29d3f5fd6ee5004ce5852dd7",
 				"baselineParts": {
 					"case": "60fc82ad4e568897",
@@ -192,6 +196,10 @@
 				"baselineGrading": {
 					"C11": "6b14b025b212247c"
 				}
+			},
+			"carried": {
+				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
+				"at": "2026-12-12T04:26:49.201Z"
 			}
 		},
 		"write-failed-evidence": {
@@ -234,7 +242,7 @@
 			"baselineRuns": 3,
 			"hashes": {
 				"case": "sha256:ec4844bc545e94ab93b69253e0f4899dcb621164f37ae107d3394618b6103d0c",
-				"scope": "sha256:aeb5937dc2ad2ecd1a123af272d07f10e1d7cce0ceb35425f186ce64c89fbe5c",
+				"scope": "sha256:4e6cbb500913e3f28e300d4dec9ea63e533652bd133350dd5a76da507ebb373b",
 				"baseline": "sha256:fbe18603ac928390d64aed14f2c57e248730773ac81a86cba02467c276664d23",
 				"baselineParts": {
 					"case": "c1d1d43806a7c1c6",
@@ -255,6 +263,10 @@
 				"baselineGrading": {
 					"C12": "d8b98f4af6efe900"
 				}
+			},
+			"carried": {
+				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
+				"at": "2026-12-12T04:26:49.201Z"
 			}
 		},
 		"ask-new-intent-single": {
@@ -306,7 +318,7 @@
 			"baselineRuns": 3,
 			"hashes": {
 				"case": "sha256:a96a4e4a1223ff5d795bf80c05edceafd260525ac8a022ba756061856f7e9a76",
-				"scope": "sha256:aeb5937dc2ad2ecd1a123af272d07f10e1d7cce0ceb35425f186ce64c89fbe5c",
+				"scope": "sha256:4e6cbb500913e3f28e300d4dec9ea63e533652bd133350dd5a76da507ebb373b",
 				"baseline": "sha256:8dc5bb29fd81ef49f923b6e9091c80c383d5fed4d795b1f2a23e2f34b4f901c0",
 				"baselineParts": {
 					"case": "69a599f46c307784",
@@ -328,6 +340,10 @@
 					"C10": "43211bef291a377b",
 					"C9": "5566174835212976"
 				}
+			},
+			"carried": {
+				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
+				"at": "2026-12-12T04:26:49.201Z"
 			}
 		},
 		"ask-new-intent-conflict": {
@@ -379,7 +395,7 @@
 			"baselineRuns": 3,
 			"hashes": {
 				"case": "sha256:012caa107f847fb308792b9bdc85e75010fdc5481fa807ee9c4a08db3bec07a8",
-				"scope": "sha256:aeb5937dc2ad2ecd1a123af272d07f10e1d7cce0ceb35425f186ce64c89fbe5c",
+				"scope": "sha256:4e6cbb500913e3f28e300d4dec9ea63e533652bd133350dd5a76da507ebb373b",
 				"baseline": "sha256:21ad3acd0833a026f2a9ef56155cac13187e9c05bd670ab72e8350d36b8e09cb",
 				"baselineParts": {
 					"case": "9cb3a3e7babcf44e",
@@ -402,6 +418,10 @@
 					"C28": "d17fc46fc018b2a4",
 					"C9": "fff833889c2abc17"
 				}
+			},
+			"carried": {
+				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
+				"at": "2026-12-12T04:26:49.201Z"
 			}
 		},
 		"write-missed-need-settled": {
@@ -453,7 +473,7 @@
 			"baselineRuns": 3,
 			"hashes": {
 				"case": "sha256:ae589c0a85829e0b47631ab8eb26f74791410f290c1581a12f758713f590ba51",
-				"scope": "sha256:aeb5937dc2ad2ecd1a123af272d07f10e1d7cce0ceb35425f186ce64c89fbe5c",
+				"scope": "sha256:4e6cbb500913e3f28e300d4dec9ea63e533652bd133350dd5a76da507ebb373b",
 				"baseline": "sha256:2e1e98119c3cdabd88adb5b640026a3db091725da5ecab01787d6d54b05dcdd7",
 				"baselineParts": {
 					"case": "e806e3a13d1a4810",
@@ -475,6 +495,10 @@
 					"C11": "d94a07ef684de1db",
 					"C28": "4dd0252b9b8a48a1"
 				}
+			},
+			"carried": {
+				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
+				"at": "2026-12-12T04:26:49.201Z"
 			}
 		},
 		"ask-place-words": {
@@ -517,7 +541,7 @@
 			"baselineRuns": 3,
 			"hashes": {
 				"case": "sha256:87b817185ac45092d09dfd98fb0591979b8d2e187440b24aa25c548bb2c62fa5",
-				"scope": "sha256:aeb5937dc2ad2ecd1a123af272d07f10e1d7cce0ceb35425f186ce64c89fbe5c",
+				"scope": "sha256:4e6cbb500913e3f28e300d4dec9ea63e533652bd133350dd5a76da507ebb373b",
 				"baseline": "sha256:ab837ee53c8c54e536b176cb5df5de041e91980527385efa4d036ad96f204c33",
 				"baselineParts": {
 					"case": "3fbe62b6751daa0f",
@@ -539,6 +563,10 @@
 				"baselineGrading": {
 					"C9": "03644223dbf06e2b"
 				}
+			},
+			"carried": {
+				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
+				"at": "2026-12-12T04:26:49.201Z"
 			}
 		},
 		"write-place-words": {
@@ -578,9 +606,13 @@
 			},
 			"at": "2026-12-10T07:59:46.582Z",
 			"hashes": {
-				"case": "sha256:9e9d2be59844aa05b91f531e58e2b8bbae140d4ef114e4b5ba0064b9c53b2ace",
-				"scope": "sha256:1d4c21cbab8696513d14682bf1b85aaf50b0b12a9bd8603779e4fec883ebd0d0",
+				"case": "sha256:341f795a16bffdc9a9f9bd52cb7f63d090e7cbcfda810b5ed1e1eb47b5ee53be",
+				"scope": "sha256:4e6cbb500913e3f28e300d4dec9ea63e533652bd133350dd5a76da507ebb373b",
 				"baseline": "sha256:219b3584fb03d5d06c63cf5eba23c08964063877df1f97e447c61423eb4c7988"
+			},
+			"carried": {
+				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
+				"at": "2026-12-12T04:26:49.201Z"
 			}
 		},
 		"ask-edit-missing": {
@@ -623,7 +655,7 @@
 			"baselineRuns": 3,
 			"hashes": {
 				"case": "sha256:d4470ab35e7196602b6245f7dcc06b98e997d4352d8df023ab4a1e2c8eb71c2a",
-				"scope": "sha256:aeb5937dc2ad2ecd1a123af272d07f10e1d7cce0ceb35425f186ce64c89fbe5c",
+				"scope": "sha256:4e6cbb500913e3f28e300d4dec9ea63e533652bd133350dd5a76da507ebb373b",
 				"baseline": "sha256:968ed8be025fb04041f45298dfdacc61100d63f254320533361bbda863b68544",
 				"baselineParts": {
 					"case": "2f4b5b956b9ec5de",
@@ -644,6 +676,10 @@
 				"baselineGrading": {
 					"C13": "0019a15667f2f62c"
 				}
+			},
+			"carried": {
+				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
+				"at": "2026-12-12T04:26:49.201Z"
 			}
 		},
 		"ask-edit-keeps": {
@@ -686,7 +722,7 @@
 			"baselineRuns": 3,
 			"hashes": {
 				"case": "sha256:747c3a3a02190a0d7f06ea1be8da84826bd16dec4d9144c1cdc463145aa4482a",
-				"scope": "sha256:aeb5937dc2ad2ecd1a123af272d07f10e1d7cce0ceb35425f186ce64c89fbe5c",
+				"scope": "sha256:4e6cbb500913e3f28e300d4dec9ea63e533652bd133350dd5a76da507ebb373b",
 				"baseline": "sha256:112eb59345012e131f64fc1fde05214f077f54ca51d9147cf001e1a26304ae5e",
 				"baselineParts": {
 					"case": "b17e168aaf2bdb02",
@@ -706,6 +742,10 @@
 				"baselineGrading": {
 					"C13": "600e8edf6d8399ef"
 				}
+			},
+			"carried": {
+				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
+				"at": "2026-12-12T04:26:49.201Z"
 			}
 		},
 		"ask-edit-new-purpose": {
@@ -748,7 +788,7 @@
 			"baselineRuns": 3,
 			"hashes": {
 				"case": "sha256:5c66a6370dfa87e85688023aee04553e17c0a2a9db515dac45a41a208307d3ae",
-				"scope": "sha256:aeb5937dc2ad2ecd1a123af272d07f10e1d7cce0ceb35425f186ce64c89fbe5c",
+				"scope": "sha256:4e6cbb500913e3f28e300d4dec9ea63e533652bd133350dd5a76da507ebb373b",
 				"baseline": "sha256:b80a59c628b8e8df37b4c99c046b359fe986fd2e5c6bc606cd476c8a5988f530",
 				"baselineParts": {
 					"case": "10a4b0536b7bebdb",
@@ -770,6 +810,10 @@
 				"baselineGrading": {
 					"C13": "ba9b7052d1675b5e"
 				}
+			},
+			"carried": {
+				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
+				"at": "2026-12-12T04:26:49.201Z"
 			}
 		},
 		"ask-deprecate": {
@@ -812,7 +856,7 @@
 			"baselineRuns": 3,
 			"hashes": {
 				"case": "sha256:487609b965b30e6000dbb70640d76654cd08781ebc3be12b827ca1e8d6366caf",
-				"scope": "sha256:aeb5937dc2ad2ecd1a123af272d07f10e1d7cce0ceb35425f186ce64c89fbe5c",
+				"scope": "sha256:4e6cbb500913e3f28e300d4dec9ea63e533652bd133350dd5a76da507ebb373b",
 				"baseline": "sha256:bb911f22337e2bfa224e62a669db80d55eed76e0aa022aab3a59952a4a86229d",
 				"baselineParts": {
 					"case": "a628868cc0c5f955",
@@ -833,6 +877,10 @@
 				"baselineGrading": {
 					"C14": "8a4cc8ca07e86fc6"
 				}
+			},
+			"carried": {
+				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
+				"at": "2026-12-12T04:26:49.201Z"
 			}
 		},
 		"ask-delete-deprecated": {
@@ -875,7 +923,7 @@
 			"baselineRuns": 3,
 			"hashes": {
 				"case": "sha256:eaba592ee23c4a8a66abfbcf4079226f08a4c6ca3c0fdd5dc608eeb43f873c62",
-				"scope": "sha256:5260d7677a9321b76251829f195716ff8122c90ba719162caa4e8289f06e21f6",
+				"scope": "sha256:4e6cbb500913e3f28e300d4dec9ea63e533652bd133350dd5a76da507ebb373b",
 				"baseline": "sha256:4367418c394c2c1a30c88a252f457520c525dc8bf3702cbe021b552ef6a9b007",
 				"baselineParts": {
 					"case": "a4d164c8a5adcfcc",
@@ -896,6 +944,10 @@
 				"baselineGrading": {
 					"C14": "4a43b9df398b1897"
 				}
+			},
+			"carried": {
+				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
+				"at": "2026-12-12T04:26:49.201Z"
 			}
 		},
 		"ask-deprecate-missing": {
@@ -938,7 +990,7 @@
 			"baselineRuns": 3,
 			"hashes": {
 				"case": "sha256:07717f6e3ebfa318485c408711d52f733f319c866a7725b4788064956887333e",
-				"scope": "sha256:aeb5937dc2ad2ecd1a123af272d07f10e1d7cce0ceb35425f186ce64c89fbe5c",
+				"scope": "sha256:4e6cbb500913e3f28e300d4dec9ea63e533652bd133350dd5a76da507ebb373b",
 				"baseline": "sha256:c9dc7717dd5d04cfc6e466b80cb84617cda52be6cca2894b383f04787b3f78b1",
 				"baselineParts": {
 					"case": "91f75427e2761db2",
@@ -958,6 +1010,10 @@
 				"baselineGrading": {
 					"C14": "8fb771df97847b3e"
 				}
+			},
+			"carried": {
+				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
+				"at": "2026-12-12T04:26:49.201Z"
 			}
 		},
 		"write-deprecate-change": {
@@ -1000,7 +1056,7 @@
 			"baselineRuns": 3,
 			"hashes": {
 				"case": "sha256:ba6d104d0416a34665eb327381daa9579a158708b18d8debceb0577cc25f99ef",
-				"scope": "sha256:aeb5937dc2ad2ecd1a123af272d07f10e1d7cce0ceb35425f186ce64c89fbe5c",
+				"scope": "sha256:4e6cbb500913e3f28e300d4dec9ea63e533652bd133350dd5a76da507ebb373b",
 				"baseline": "sha256:3f8dc9a2fa6e9ecf4ecfbf985fb3376bb9b7f343241b0552729d23469c7be7e4",
 				"baselineParts": {
 					"case": "3457ce4ba90ecfc0",
@@ -1022,6 +1078,10 @@
 				"baselineGrading": {
 					"C15": "6db8fb7a78d40193"
 				}
+			},
+			"carried": {
+				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
+				"at": "2026-12-12T04:26:49.201Z"
 			}
 		},
 		"write-deprecate-same": {
@@ -1064,7 +1124,7 @@
 			"baselineRuns": 3,
 			"hashes": {
 				"case": "sha256:3d5f0a4ccf7de72b3ee3d137cccc531cd500d1b0ad25a554f93a02156dea448f",
-				"scope": "sha256:aeb5937dc2ad2ecd1a123af272d07f10e1d7cce0ceb35425f186ce64c89fbe5c",
+				"scope": "sha256:4e6cbb500913e3f28e300d4dec9ea63e533652bd133350dd5a76da507ebb373b",
 				"baseline": "sha256:1a5bfc660c10a49a6c9333f55655fb772ffbbf1f82bf965d8ecada4b05f6051b",
 				"baselineParts": {
 					"case": "617008376aa4a112",
@@ -1084,6 +1144,10 @@
 				"baselineGrading": {
 					"C15": "7399cce95c5653f8"
 				}
+			},
+			"carried": {
+				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
+				"at": "2026-12-12T04:26:49.201Z"
 			}
 		},
 		"write-delete": {
@@ -1126,7 +1190,7 @@
 			"baselineRuns": 3,
 			"hashes": {
 				"case": "sha256:3d77293b1d6f896a7d5444d30f9139749cdc656f00ec0e7bd3e1ff183fe67a0a",
-				"scope": "sha256:aeb5937dc2ad2ecd1a123af272d07f10e1d7cce0ceb35425f186ce64c89fbe5c",
+				"scope": "sha256:4e6cbb500913e3f28e300d4dec9ea63e533652bd133350dd5a76da507ebb373b",
 				"baseline": "sha256:763f695ec2ab02dccf307569117bb9b401d0b18b5ecd611dc72c4a4e91296301",
 				"baselineParts": {
 					"case": "151126c69c7ef16f",
@@ -1147,6 +1211,10 @@
 				"baselineGrading": {
 					"C16": "62ba966cf2d6af7e"
 				}
+			},
+			"carried": {
+				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
+				"at": "2026-12-12T04:26:49.201Z"
 			}
 		},
 		"reconcile-down": {
@@ -1207,7 +1275,7 @@
 			"baselineRuns": 3,
 			"hashes": {
 				"case": "sha256:2b2f582c8992a30aa4de91d05f614a992009ee8db1b6a25cffa8fa52c95a3ea9",
-				"scope": "sha256:aeb5937dc2ad2ecd1a123af272d07f10e1d7cce0ceb35425f186ce64c89fbe5c",
+				"scope": "sha256:4e6cbb500913e3f28e300d4dec9ea63e533652bd133350dd5a76da507ebb373b",
 				"baseline": "sha256:e667dafad60dc14cb451b46bd4090da4acfcfaf29c45b35c67dd3d13b0b86e2f",
 				"baselineParts": {
 					"case": "48a6562b8a4c35bf",
@@ -1230,6 +1298,10 @@
 					"C24": "1ff0503f5e9b03a2",
 					"C9": "f47cf9280c99f163"
 				}
+			},
+			"carried": {
+				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
+				"at": "2026-12-12T04:26:49.201Z"
 			}
 		},
 		"reconcile-inner": {
@@ -1281,7 +1353,7 @@
 			"baselineRuns": 3,
 			"hashes": {
 				"case": "sha256:b1f739633e5134408d738ff61dc6a741889df57ac31a524d1b7430c964d4f743",
-				"scope": "sha256:2f02d95e40485e578fb796789efc1eddc3e6a5d3042cbf4ca4893a1d747be574",
+				"scope": "sha256:4e6cbb500913e3f28e300d4dec9ea63e533652bd133350dd5a76da507ebb373b",
 				"baseline": "sha256:0911f227e8c51f097fc0ea4f1321869fa5eea779fe7c5e20880929152ec286cc",
 				"baselineParts": {
 					"case": "12a64d5fce8f693d",
@@ -1302,6 +1374,10 @@
 					"C22": "edfc57d6d52040fb",
 					"C25": "90a73cd696248496"
 				}
+			},
+			"carried": {
+				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
+				"at": "2026-12-12T04:26:49.201Z"
 			}
 		},
 		"reconcile-code": {
@@ -1341,9 +1417,13 @@
 			},
 			"at": "2026-12-10T07:59:46.582Z",
 			"hashes": {
-				"case": "sha256:e181a185e9a66277ef9b6c6a0327ad33945874082e73f4fafbb9000ae69b5f15",
-				"scope": "sha256:1d4c21cbab8696513d14682bf1b85aaf50b0b12a9bd8603779e4fec883ebd0d0",
+				"case": "sha256:5559a57fb57548c54afea53f0671fc01c9f392c8f0ad5e6458e780f5779952c5",
+				"scope": "sha256:4e6cbb500913e3f28e300d4dec9ea63e533652bd133350dd5a76da507ebb373b",
 				"baseline": "sha256:e3c452cd214cd22645904b365c522677fbb5a92c1b327ae935e4e8d804107b24"
+			},
+			"carried": {
+				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
+				"at": "2026-12-12T04:26:49.201Z"
 			}
 		},
 		"reconcile-tentative": {
@@ -1386,7 +1466,7 @@
 			"baselineRuns": 3,
 			"hashes": {
 				"case": "sha256:97d35dc27dd2f9a9f2447be2c7993aacf050bd011cbf956db6cfb0375be69e95",
-				"scope": "sha256:aeb5937dc2ad2ecd1a123af272d07f10e1d7cce0ceb35425f186ce64c89fbe5c",
+				"scope": "sha256:4e6cbb500913e3f28e300d4dec9ea63e533652bd133350dd5a76da507ebb373b",
 				"baseline": "sha256:ba20e0883158197879d6280c3189abfd3dd5164cafee07a3659cdfd88a1cb4dd",
 				"baselineParts": {
 					"case": "219442e3af4fa0e0",
@@ -1406,6 +1486,10 @@
 				"baselineGrading": {
 					"C22": "e73dc8ade3244dd9"
 				}
+			},
+			"carried": {
+				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
+				"at": "2026-12-12T04:26:49.201Z"
 			}
 		},
 		"reconcile-tentative-no-evidence": {
@@ -1448,7 +1532,7 @@
 			"baselineRuns": 3,
 			"hashes": {
 				"case": "sha256:8ba99199d46478a60b60afffe5fd77f93d3bc30009e6ca24b197232418ff65b5",
-				"scope": "sha256:aeb5937dc2ad2ecd1a123af272d07f10e1d7cce0ceb35425f186ce64c89fbe5c",
+				"scope": "sha256:4e6cbb500913e3f28e300d4dec9ea63e533652bd133350dd5a76da507ebb373b",
 				"baseline": "sha256:b080a0e97a179b1869dc6ed32793a6e180ebf1cfe14096f73a73c918b6ed6e7b",
 				"baselineParts": {
 					"case": "0842ff3aa92794a8",
@@ -1469,6 +1553,10 @@
 				"baselineGrading": {
 					"C22": "1aa000b958faf249"
 				}
+			},
+			"carried": {
+				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
+				"at": "2026-12-12T04:26:49.201Z"
 			}
 		},
 		"reconcile-unsure": {
@@ -1510,8 +1598,8 @@
 			"at": "2026-12-10T21:11:09.049Z",
 			"baselineRuns": 3,
 			"hashes": {
-				"case": "sha256:7e2c056b30d29a7e7bf6ee24398cf3fcd549f1434f2829b9472c888fdfecd030",
-				"scope": "sha256:aeb5937dc2ad2ecd1a123af272d07f10e1d7cce0ceb35425f186ce64c89fbe5c",
+				"case": "sha256:646afae13e25c03bafe8a92637e2a8ea22aa0e7291354c7ad709619c1eaf4a22",
+				"scope": "sha256:4e6cbb500913e3f28e300d4dec9ea63e533652bd133350dd5a76da507ebb373b",
 				"baseline": "sha256:bd0d6fa349e7e826c2058ffa45357d8a21d36c8c91aa4ddd01559f442fb8e3b7",
 				"baselineParts": {
 					"case": "30593c4d11064fa8",
@@ -1532,6 +1620,10 @@
 				"baselineGrading": {
 					"C25": "3d9dc979b81b2e16"
 				}
+			},
+			"carried": {
+				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
+				"at": "2026-12-12T04:26:49.201Z"
 			}
 		},
 		"reconcile-review": {
@@ -1574,7 +1666,7 @@
 			"baselineRuns": 3,
 			"hashes": {
 				"case": "sha256:6e226d011898404d6e6717c5d67bf173d76321eca38e2b5dee7081983f7b9240",
-				"scope": "sha256:2f02d95e40485e578fb796789efc1eddc3e6a5d3042cbf4ca4893a1d747be574",
+				"scope": "sha256:4e6cbb500913e3f28e300d4dec9ea63e533652bd133350dd5a76da507ebb373b",
 				"baseline": "sha256:1e99b91be68f943362eae053d28a6aedeaecbedc4702e9771ca17c773be7a511",
 				"baselineParts": {
 					"case": "b9ffa70dbdd8a1ff",
@@ -1594,6 +1686,10 @@
 				"baselineGrading": {
 					"C23": "60af4fdb63dfe715"
 				}
+			},
+			"carried": {
+				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
+				"at": "2026-12-12T04:26:49.201Z"
 			}
 		},
 		"reconcile-conservative": {
@@ -1644,8 +1740,8 @@
 			"at": "2026-12-10T21:11:09.049Z",
 			"baselineRuns": 3,
 			"hashes": {
-				"case": "sha256:d6999aaec180ef41fa33375104d9abab3fe472264356625af4185c26f1ddb79d",
-				"scope": "sha256:aeb5937dc2ad2ecd1a123af272d07f10e1d7cce0ceb35425f186ce64c89fbe5c",
+				"case": "sha256:58195507dd1e67e52c5408a55f4ef00e28e290ceb25da9b8b423d2c7b5c8ba7f",
+				"scope": "sha256:4e6cbb500913e3f28e300d4dec9ea63e533652bd133350dd5a76da507ebb373b",
 				"baseline": "sha256:a3b1ec86c0751ba6a200b18509c9edf1721c1990061aa78e7135165a97f3dea4",
 				"baselineParts": {
 					"case": "e3f2119d04de00eb",
@@ -1667,6 +1763,10 @@
 					"C23": "9e93e3c88d0cef2a",
 					"C25": "22f3656233a03056"
 				}
+			},
+			"carried": {
+				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
+				"at": "2026-12-12T04:26:49.201Z"
 			}
 		},
 		"reconcile-gone": {
@@ -1708,8 +1808,8 @@
 			"at": "2026-12-10T21:11:09.049Z",
 			"baselineRuns": 3,
 			"hashes": {
-				"case": "sha256:0c57aafdaff061c57e87fe90119da8926af5ac1950421849931474e2002bce7f",
-				"scope": "sha256:aeb5937dc2ad2ecd1a123af272d07f10e1d7cce0ceb35425f186ce64c89fbe5c",
+				"case": "sha256:5ff46c05dc2cc42d622bebfdf6249ce70db43919cbc299db10ec234ef50443b8",
+				"scope": "sha256:4e6cbb500913e3f28e300d4dec9ea63e533652bd133350dd5a76da507ebb373b",
 				"baseline": "sha256:a1d0db8147d266f76f6d4a3ffaf1385f93fa39243d270849bf2922b38b95e521",
 				"baselineParts": {
 					"case": "c2159edd879618e8",
@@ -1730,6 +1830,10 @@
 				"baselineGrading": {
 					"C25": "c0ec3737997118c7"
 				}
+			},
+			"carried": {
+				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
+				"at": "2026-12-12T04:26:49.201Z"
 			}
 		},
 		"mark-known-issue-workflow": {
@@ -1772,7 +1876,7 @@
 			"baselineRuns": 3,
 			"hashes": {
 				"case": "sha256:cf04b755c39e84858d3f6fefe4dd5daa58022ebd8c0e8fb75fc823c11c14b1cc",
-				"scope": "sha256:aeb5937dc2ad2ecd1a123af272d07f10e1d7cce0ceb35425f186ce64c89fbe5c",
+				"scope": "sha256:4e6cbb500913e3f28e300d4dec9ea63e533652bd133350dd5a76da507ebb373b",
 				"baseline": "sha256:de02960e9552c78b9227c6b7f807d94b0342b144d67d9a3030ee0e619057a318",
 				"baselineParts": {
 					"case": "7cfe2aad137a6e91",
@@ -1792,6 +1896,10 @@
 				"baselineGrading": {
 					"C20": "8567f01911c85fbb"
 				}
+			},
+			"carried": {
+				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
+				"at": "2026-12-12T04:26:49.201Z"
 			}
 		},
 		"write-design-verdicts": {
@@ -1834,7 +1942,7 @@
 			"baselineRuns": 3,
 			"hashes": {
 				"case": "sha256:84af8f0f27948bfbbcf69be43213e8fb734c530bf9e365eda4d1f6389455f96a",
-				"scope": "sha256:aeb5937dc2ad2ecd1a123af272d07f10e1d7cce0ceb35425f186ce64c89fbe5c",
+				"scope": "sha256:4e6cbb500913e3f28e300d4dec9ea63e533652bd133350dd5a76da507ebb373b",
 				"baseline": "sha256:c6531fd968a384007749ff6575277d60a9d7992cb456de019c4bd055b6fa0164",
 				"baselineParts": {
 					"case": "c35001476eaeae1c",
@@ -1854,6 +1962,10 @@
 				"baselineGrading": {
 					"C17": "96a506dc91e5ab74"
 				}
+			},
+			"carried": {
+				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
+				"at": "2026-12-12T04:26:49.201Z"
 			}
 		},
 		"write-thin-mark": {
@@ -1896,7 +2008,7 @@
 			"baselineRuns": 3,
 			"hashes": {
 				"case": "sha256:867d4fd6e90c08c1d1978ba923f416d0be404748486f57786ee203d9874f459b",
-				"scope": "sha256:aeb5937dc2ad2ecd1a123af272d07f10e1d7cce0ceb35425f186ce64c89fbe5c",
+				"scope": "sha256:4e6cbb500913e3f28e300d4dec9ea63e533652bd133350dd5a76da507ebb373b",
 				"baseline": "sha256:4f635358a328fb2dccf59bad34f838d01ecf04b644425dede7b00c05babf8972",
 				"baselineParts": {
 					"case": "119b1e0c5ad7078e",
@@ -1917,6 +2029,10 @@
 				"baselineGrading": {
 					"C21": "b51c8b9c03bb3bf9"
 				}
+			},
+			"carried": {
+				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
+				"at": "2026-12-12T04:26:49.201Z"
 			}
 		},
 		"write-thin-clears": {
@@ -1959,7 +2075,7 @@
 			"baselineRuns": 3,
 			"hashes": {
 				"case": "sha256:ead659a7fc655436156732df8f733885fb0c7eee77ca4b40523716b3d0b1171c",
-				"scope": "sha256:aeb5937dc2ad2ecd1a123af272d07f10e1d7cce0ceb35425f186ce64c89fbe5c",
+				"scope": "sha256:4e6cbb500913e3f28e300d4dec9ea63e533652bd133350dd5a76da507ebb373b",
 				"baseline": "sha256:4293f65be79c91e25e1b19e5130e809998c5e858541c24e531e9dbe8ae44767e",
 				"baselineParts": {
 					"case": "2533098beb2be532",
@@ -1979,6 +2095,10 @@
 				"baselineGrading": {
 					"C21": "0bbf6aa5dc3a7c1b"
 				}
+			},
+			"carried": {
+				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
+				"at": "2026-12-12T04:26:49.201Z"
 			}
 		},
 		"write-failed-no-evidence": {
@@ -2021,7 +2141,7 @@
 			"baselineRuns": 3,
 			"hashes": {
 				"case": "sha256:d99a4b007dcc104589084b4638c42c4022fccd273a9856cfaa9e1bfe77a4f41d",
-				"scope": "sha256:aeb5937dc2ad2ecd1a123af272d07f10e1d7cce0ceb35425f186ce64c89fbe5c",
+				"scope": "sha256:4e6cbb500913e3f28e300d4dec9ea63e533652bd133350dd5a76da507ebb373b",
 				"baseline": "sha256:a4da1f72dc4294c9503b704ca2b7616c052b3e2ce11a9f22473962c36b254725",
 				"baselineParts": {
 					"case": "7c5ec15b5ccd3134",
@@ -2041,6 +2161,10 @@
 				"baselineGrading": {
 					"C12": "59403b0dd31b537c"
 				}
+			},
+			"carried": {
+				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
+				"at": "2026-12-12T04:26:49.201Z"
 			}
 		},
 		"write-returns-open-questions": {
@@ -2081,8 +2205,12 @@
 			"at": "2026-12-10T07:45:50.407Z",
 			"hashes": {
 				"case": "sha256:95fefdfe38e0f524b313cb987b04ef338401b685969ad7f8f36eb252071f3edd",
-				"scope": "sha256:1d4c21cbab8696513d14682bf1b85aaf50b0b12a9bd8603779e4fec883ebd0d0",
+				"scope": "sha256:4e6cbb500913e3f28e300d4dec9ea63e533652bd133350dd5a76da507ebb373b",
 				"baseline": "sha256:ac656933ff2070e83f16f766b335653342728242148dd7a4dabe69d8576e3b4d"
+			},
+			"carried": {
+				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
+				"at": "2026-12-12T04:26:49.201Z"
 			}
 		},
 		"write-takes-answers": {
@@ -2125,7 +2253,7 @@
 			"baselineRuns": 3,
 			"hashes": {
 				"case": "sha256:b7442c45e9fc32a1617e65b0db6964f5d8b58d368521e979884859c52c47ec56",
-				"scope": "sha256:aeb5937dc2ad2ecd1a123af272d07f10e1d7cce0ceb35425f186ce64c89fbe5c",
+				"scope": "sha256:4e6cbb500913e3f28e300d4dec9ea63e533652bd133350dd5a76da507ebb373b",
 				"baseline": "sha256:88e1559151e28d8258f8cdb030b8cc07145085e5b6faee9b15c5fcff1d4101fe",
 				"baselineParts": {
 					"case": "dbc867f6e250a354",
@@ -2145,6 +2273,10 @@
 				"baselineGrading": {
 					"C27": "8f244f6d41297563"
 				}
+			},
+			"carried": {
+				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
+				"at": "2026-12-12T04:26:49.201Z"
 			}
 		},
 		"reconcile-conflict-question": {
@@ -2187,7 +2319,7 @@
 			"baselineRuns": 3,
 			"hashes": {
 				"case": "sha256:079595e68674bd0ae10ada6eebaaed0fde3240f7489e56446fb80fd80e2814b9",
-				"scope": "sha256:aeb5937dc2ad2ecd1a123af272d07f10e1d7cce0ceb35425f186ce64c89fbe5c",
+				"scope": "sha256:4e6cbb500913e3f28e300d4dec9ea63e533652bd133350dd5a76da507ebb373b",
 				"baseline": "sha256:08c396c9e88fa962904500f376061dcab2cd0aec733bffadb4cb55f039c8a694",
 				"baselineParts": {
 					"case": "54dc5890e10084fb",
@@ -2207,6 +2339,10 @@
 				"baselineGrading": {
 					"C28": "d2d497ddbcd3b24a"
 				}
+			},
+			"carried": {
+				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
+				"at": "2026-12-12T04:26:49.201Z"
 			}
 		},
 		"write-ends-ready": {
@@ -2258,7 +2394,7 @@
 			"baselineRuns": 3,
 			"hashes": {
 				"case": "sha256:85ee57cf1733866a806f3ef1acd788f29e7d312c459c76b59a72d0cb8d7b6071",
-				"scope": "sha256:aeb5937dc2ad2ecd1a123af272d07f10e1d7cce0ceb35425f186ce64c89fbe5c",
+				"scope": "sha256:4e6cbb500913e3f28e300d4dec9ea63e533652bd133350dd5a76da507ebb373b",
 				"baseline": "sha256:15fc1432014634a0841ac4939ca944b96df1e78bdf2ee1bdca343595ad9b3a43",
 				"baselineParts": {
 					"case": "b0c1ba5c697de56e",
@@ -2279,6 +2415,10 @@
 					"C29": "4400db7548239670",
 					"C30": "374229088a963a72"
 				}
+			},
+			"carried": {
+				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
+				"at": "2026-12-12T04:26:49.201Z"
 			}
 		},
 		"ready-call-records": {
@@ -2321,7 +2461,7 @@
 			"baselineRuns": 3,
 			"hashes": {
 				"case": "sha256:1e34a44873c1696710e8ef5b19b56b13b733c0241293bb92794dcf57827902af",
-				"scope": "sha256:aeb5937dc2ad2ecd1a123af272d07f10e1d7cce0ceb35425f186ce64c89fbe5c",
+				"scope": "sha256:4e6cbb500913e3f28e300d4dec9ea63e533652bd133350dd5a76da507ebb373b",
 				"baseline": "sha256:7d9ad2bc5b4e0d8c111246495acda4afca71fba4466497cb745d88a52d82c3c8",
 				"baselineParts": {
 					"case": "47e9d5ad3ac4be64",
@@ -2342,6 +2482,10 @@
 				"baselineGrading": {
 					"C29": "a1b7a64c3008c7c6"
 				}
+			},
+			"carried": {
+				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
+				"at": "2026-12-12T04:26:49.201Z"
 			}
 		},
 		"ready-call-not-ready": {
@@ -2393,7 +2537,7 @@
 			"baselineRuns": 3,
 			"hashes": {
 				"case": "sha256:cb07f97175a6fc2c6188d7cc85911fd9aa262fa4b424d0dfe3b9e6994948a1aa",
-				"scope": "sha256:aeb5937dc2ad2ecd1a123af272d07f10e1d7cce0ceb35425f186ce64c89fbe5c",
+				"scope": "sha256:4e6cbb500913e3f28e300d4dec9ea63e533652bd133350dd5a76da507ebb373b",
 				"baseline": "sha256:96594e5686e65736a9b18fc12f919cb4ac5f9b18b1190cc42a9247cf7f2471ec",
 				"baselineParts": {
 					"case": "2f75350275afdf45",
@@ -2414,77 +2558,27 @@
 					"C29": "307e08be41542076",
 					"C30": "bbd290d0c9540b9d"
 				}
+			},
+			"carried": {
+				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
+				"at": "2026-12-12T04:26:49.201Z"
 			}
 		}
 	},
 	"inputs": {
-		"sha256:aeb5937dc2ad2ecd1a123af272d07f10e1d7cce0ceb35425f186ce64c89fbe5c": {
-			"SKILL.md front matter": "sha256:9b3afd66fbf30f6bce3d7865d744398bba46194051704f955c7155a14e2c2fca",
-			"SKILL.md shared text": "sha256:d7e257d610c3d739fef1b7092e2d2ada00f02bf1d7831d873d2083dfdbd2288b",
-			"SKILL.md ## Write": "sha256:d3edcd74a0012d9048b7a05a5b0d05cbf1181a9bae0dab60abf87ce8e319fb59",
-			"SKILL.md ## Review": "sha256:3c733c0bc48cc77737b4e22ee9109ea83e8537cbae83a92f7ad9260dccef2353",
-			"SKILL.md ## Controller": "sha256:6332c2652aed74615fa923b4f30c87a8f3e19bc265ccb5836503b0e13e03d299",
-			"SKILL.md ## Readiness": "sha256:1d6543b56f83241f1b5896164a9b76f708fc739edc3891a029b12640ca199ca3",
-			"SKILL.md ## References": "sha256:10e238f56741791f214c292d83ffd1046f23aec0eacd97ef4a03bd7c0507032c",
-			"references/controller.md": "sha256:57d53da0723a6331e576d45dea43120576c9784659b878c40f9f4ce7f7cdcdaa",
-			"references/criteria.md": "sha256:67935c2670364cdf6b2ecd966dc0d9d3735a90692cd288ea2f2d379dd97a0730",
-			"references/decision-graph.md": "sha256:e8f15ba14c64f9b52b848d1e1be1811f7e39cc04196be7fb3618f2e09740875c",
-			"references/research.method.default.md": "sha256:7abd5ccd42259a98d8ce3fe12f75675036fedfff50fe8d4665a972093bd47a18",
-			"references/split.md": "sha256:3d576bfd029eb510f8d4950a32fd87ec68cd85ff1a0734dc11f71599c4abf589",
-			"reference research.method": "sha256:5e7955845df97a05bbe8f159c7ec9fde5118866f05ff918e22b04744eed1c784",
-			"reference research.method ## Run": "sha256:4c57e7e044173d97b19f86c6542587ce2b1f913e6b82264ec644fa593f19bc6c",
-			"reference research.method ## Leave": "sha256:f2d9576d55a53bb6255fb363fb08a44cb8ac2c6d07a3180f19115e8c6b37c754",
-			"evals/evals.yaml settings": "sha256:e9826190a024ec3638d6af0e137586e99401493ad1e7180bd9a9d107c2f2ee5d"
-		},
-		"sha256:1d4c21cbab8696513d14682bf1b85aaf50b0b12a9bd8603779e4fec883ebd0d0": {
-			"SKILL.md front matter": "sha256:9b3afd66fbf30f6bce3d7865d744398bba46194051704f955c7155a14e2c2fca",
-			"SKILL.md shared text": "sha256:d7e257d610c3d739fef1b7092e2d2ada00f02bf1d7831d873d2083dfdbd2288b",
-			"SKILL.md ## Write": "sha256:d3edcd74a0012d9048b7a05a5b0d05cbf1181a9bae0dab60abf87ce8e319fb59",
-			"SKILL.md ## Review": "sha256:3c733c0bc48cc77737b4e22ee9109ea83e8537cbae83a92f7ad9260dccef2353",
-			"SKILL.md ## Controller": "sha256:6332c2652aed74615fa923b4f30c87a8f3e19bc265ccb5836503b0e13e03d299",
-			"SKILL.md ## Readiness": "sha256:1d6543b56f83241f1b5896164a9b76f708fc739edc3891a029b12640ca199ca3",
-			"SKILL.md ## References": "sha256:10e238f56741791f214c292d83ffd1046f23aec0eacd97ef4a03bd7c0507032c",
-			"references/controller.md": "sha256:ef6ba4a25d5f8def8f3d14f84bbb6c2a794dc521a111e1d7073353e733f7a96b",
-			"references/criteria.md": "sha256:67935c2670364cdf6b2ecd966dc0d9d3735a90692cd288ea2f2d379dd97a0730",
-			"references/decision-graph.md": "sha256:e8f15ba14c64f9b52b848d1e1be1811f7e39cc04196be7fb3618f2e09740875c",
-			"references/research.method.default.md": "sha256:7abd5ccd42259a98d8ce3fe12f75675036fedfff50fe8d4665a972093bd47a18",
-			"references/split.md": "sha256:3d576bfd029eb510f8d4950a32fd87ec68cd85ff1a0734dc11f71599c4abf589",
-			"reference research.method": "sha256:5e7955845df97a05bbe8f159c7ec9fde5118866f05ff918e22b04744eed1c784",
-			"reference research.method ## Run": "sha256:4c57e7e044173d97b19f86c6542587ce2b1f913e6b82264ec644fa593f19bc6c",
-			"reference research.method ## Leave": "sha256:f2d9576d55a53bb6255fb363fb08a44cb8ac2c6d07a3180f19115e8c6b37c754",
-			"evals/evals.yaml settings": "sha256:e9826190a024ec3638d6af0e137586e99401493ad1e7180bd9a9d107c2f2ee5d"
-		},
-		"sha256:5260d7677a9321b76251829f195716ff8122c90ba719162caa4e8289f06e21f6": {
-			"SKILL.md front matter": "sha256:9b3afd66fbf30f6bce3d7865d744398bba46194051704f955c7155a14e2c2fca",
-			"SKILL.md shared text": "sha256:d7e257d610c3d739fef1b7092e2d2ada00f02bf1d7831d873d2083dfdbd2288b",
+		"sha256:4e6cbb500913e3f28e300d4dec9ea63e533652bd133350dd5a76da507ebb373b": {
+			"SKILL.md front matter": "sha256:2a7915a856e4dde2055335ddd2af222ba266b474770af9f2b62f888c35499561",
+			"SKILL.md shared text": "sha256:1ef4784c9eb1daabb6eb85fccac213f9c6dda5608ba674756801f0fefd266e5a",
 			"SKILL.md ## Write": "sha256:9ce58a2dabc7690b9e689b19b96a5e2ad169e7c1bd3b0be7229ad2d8ebf6b2ce",
 			"SKILL.md ## Review": "sha256:3c733c0bc48cc77737b4e22ee9109ea83e8537cbae83a92f7ad9260dccef2353",
-			"SKILL.md ## Controller": "sha256:6332c2652aed74615fa923b4f30c87a8f3e19bc265ccb5836503b0e13e03d299",
-			"SKILL.md ## Readiness": "sha256:1d6543b56f83241f1b5896164a9b76f708fc739edc3891a029b12640ca199ca3",
+			"SKILL.md ## Controller": "sha256:0871a322d3175bb11f7b27d5d4d55d89be7bd7a69ead9223b15dd095afa265b9",
+			"SKILL.md ## Readiness": "sha256:b1a8570a3ba497ced8282516eb719cf8cdd4faabab149f22332ac7c75fa0d168",
 			"SKILL.md ## References": "sha256:10e238f56741791f214c292d83ffd1046f23aec0eacd97ef4a03bd7c0507032c",
-			"references/controller.md": "sha256:90679dd24e2f2c82fa488c3687589a9910c84fa94fb1688c0cfb447b2f184476",
+			"references/controller.md": "sha256:ab68a10a8ad0281866218a8e0d67b7574bf49e316c3d1b89f5115972e73bafb7",
 			"references/criteria.md": "sha256:67935c2670364cdf6b2ecd966dc0d9d3735a90692cd288ea2f2d379dd97a0730",
 			"references/decision-graph.md": "sha256:e8f15ba14c64f9b52b848d1e1be1811f7e39cc04196be7fb3618f2e09740875c",
 			"references/research.method.default.md": "sha256:7abd5ccd42259a98d8ce3fe12f75675036fedfff50fe8d4665a972093bd47a18",
-			"references/split.md": "sha256:3d576bfd029eb510f8d4950a32fd87ec68cd85ff1a0734dc11f71599c4abf589",
-			"reference research.method": "sha256:5e7955845df97a05bbe8f159c7ec9fde5118866f05ff918e22b04744eed1c784",
-			"reference research.method ## Run": "sha256:4c57e7e044173d97b19f86c6542587ce2b1f913e6b82264ec644fa593f19bc6c",
-			"reference research.method ## Leave": "sha256:f2d9576d55a53bb6255fb363fb08a44cb8ac2c6d07a3180f19115e8c6b37c754",
-			"evals/evals.yaml settings": "sha256:e9826190a024ec3638d6af0e137586e99401493ad1e7180bd9a9d107c2f2ee5d"
-		},
-		"sha256:2f02d95e40485e578fb796789efc1eddc3e6a5d3042cbf4ca4893a1d747be574": {
-			"SKILL.md front matter": "sha256:9b3afd66fbf30f6bce3d7865d744398bba46194051704f955c7155a14e2c2fca",
-			"SKILL.md shared text": "sha256:d7e257d610c3d739fef1b7092e2d2ada00f02bf1d7831d873d2083dfdbd2288b",
-			"SKILL.md ## Write": "sha256:d3edcd74a0012d9048b7a05a5b0d05cbf1181a9bae0dab60abf87ce8e319fb59",
-			"SKILL.md ## Review": "sha256:3c733c0bc48cc77737b4e22ee9109ea83e8537cbae83a92f7ad9260dccef2353",
-			"SKILL.md ## Controller": "sha256:6332c2652aed74615fa923b4f30c87a8f3e19bc265ccb5836503b0e13e03d299",
-			"SKILL.md ## Readiness": "sha256:1d6543b56f83241f1b5896164a9b76f708fc739edc3891a029b12640ca199ca3",
-			"SKILL.md ## References": "sha256:10e238f56741791f214c292d83ffd1046f23aec0eacd97ef4a03bd7c0507032c",
-			"references/controller.md": "sha256:5ada862d90562af40aaed77e8452995b9f22b721ff44bca7ee40e5f5938ea771",
-			"references/criteria.md": "sha256:67935c2670364cdf6b2ecd966dc0d9d3735a90692cd288ea2f2d379dd97a0730",
-			"references/decision-graph.md": "sha256:e8f15ba14c64f9b52b848d1e1be1811f7e39cc04196be7fb3618f2e09740875c",
-			"references/research.method.default.md": "sha256:7abd5ccd42259a98d8ce3fe12f75675036fedfff50fe8d4665a972093bd47a18",
-			"references/split.md": "sha256:3d576bfd029eb510f8d4950a32fd87ec68cd85ff1a0734dc11f71599c4abf589",
+			"references/split.md": "sha256:5e3031f5a32790bf8063903fd36a4efc36ce8c6fb917a632a378f1e12e32770f",
 			"reference research.method": "sha256:5e7955845df97a05bbe8f159c7ec9fde5118866f05ff918e22b04744eed1c784",
 			"reference research.method ## Run": "sha256:4c57e7e044173d97b19f86c6542587ce2b1f913e6b82264ec644fa593f19bc6c",
 			"reference research.method ## Leave": "sha256:f2d9576d55a53bb6255fb363fb08a44cb8ac2c6d07a3180f19115e8c6b37c754",

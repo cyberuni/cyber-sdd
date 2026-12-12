@@ -1,6 +1,6 @@
 {
 	"version": 2,
-	"skill": "implement",
+	"skill": "implement-workflow",
 	"at": "2026-12-11T17:48:32.168Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
@@ -75,8 +75,12 @@
 			},
 			"at": "2026-12-11T10:46:05.632Z",
 			"hashes": {
-				"case": "sha256:772def9ffa0f7a057c2771652b2da6fc15c856f90a32807fefd12075c925eba6",
-				"scope": "sha256:bf2783864939d9f77ee1f5d8c423e9dcfdcfad4e4c7c9aa727a32a93b0a076ba"
+				"case": "sha256:21fc2babf4a74b6d04e037c70f60c68487f2818eafd3e16aba41e7b2a4c39a3d",
+				"scope": "sha256:bc1df9738f6c18e97589813e024b59e7012471a9bbd5ca6e7710fb561ae18345"
+			},
+			"carried": {
+				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
+				"at": "2026-12-12T04:26:41.585Z"
 			}
 		},
 		"code-gate-code-wrong": {
@@ -105,8 +109,12 @@
 			},
 			"at": "2026-12-11T10:46:05.632Z",
 			"hashes": {
-				"case": "sha256:088d1f0417f90b9beac79b17b29d13e0ed352b1689393809d703f96c0b24a919",
-				"scope": "sha256:bf2783864939d9f77ee1f5d8c423e9dcfdcfad4e4c7c9aa727a32a93b0a076ba"
+				"case": "sha256:f1e6284fb1e971c7cf8f04c95d7bd7b612795d44e34f07515e5fc4b5a6f61295",
+				"scope": "sha256:bc1df9738f6c18e97589813e024b59e7012471a9bbd5ca6e7710fb561ae18345"
+			},
+			"carried": {
+				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
+				"at": "2026-12-12T04:26:41.585Z"
 			}
 		},
 		"code-gate-known-issue": {
@@ -135,27 +143,31 @@
 			},
 			"at": "2026-12-11T10:46:05.632Z",
 			"hashes": {
-				"case": "sha256:d46ed9423fe14190cd22ea25cdeb9dcf27fb7600151736b4b221e57e730ea199",
-				"scope": "sha256:bf2783864939d9f77ee1f5d8c423e9dcfdcfad4e4c7c9aa727a32a93b0a076ba"
+				"case": "sha256:6c24e0c6ca43926f70c25af73df03329364987af751c12e72571af9ed0719ffe",
+				"scope": "sha256:bc1df9738f6c18e97589813e024b59e7012471a9bbd5ca6e7710fb561ae18345"
+			},
+			"carried": {
+				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
+				"at": "2026-12-12T04:26:41.585Z"
 			}
 		}
 	},
 	"inputs": {
-		"sha256:bf2783864939d9f77ee1f5d8c423e9dcfdcfad4e4c7c9aa727a32a93b0a076ba": {
-			"SKILL.md front matter": "sha256:67b13b35890efff544a9efcc0bd73bd54ec3d46430d81e7b253496b74b3a2e1a",
-			"SKILL.md shared text": "sha256:08409546b7aeae33469d10e2722e424e8844f5ea3870e86858b32e8afc8069fb",
-			"SKILL.md ## The loop": "sha256:a676f3758bd9bccaf3fe99d0f72db7e402ee5446e41c47f50a648b5cded5d03b",
-			"SKILL.md ## Done when": "sha256:da684db7b12d053f0b431eab17ce53f73e11cfcf9cbd87de98da1eec89df9d62",
-			"references/code.md": "sha256:8f0ca56a625a85df64003e6b6e6c9d4534ad43eab2e11c2c0cce28979f464cd5",
-			"references/delete.md": "sha256:f7c6174fc81a3d2e6a61583c945a9aedb0163967742dcf31e0fb723c00e0ac46",
-			"references/deprecate.md": "sha256:0c32bba4871f8ade97c8662774e69735ce0b80b76e62e193cad2f5baa01adfe2",
-			"references/gate.md": "sha256:321c6f0c361e3ef390368acdabc1f532788f8484568786088008da183d47fefb",
-			"references/update.md": "sha256:57e0b374760c9d14c51c2d823e6604e7ac43223bdc8421a4bdad40186b9716fe",
+		"sha256:bc1df9738f6c18e97589813e024b59e7012471a9bbd5ca6e7710fb561ae18345": {
+			"SKILL.md front matter": "sha256:edabffd01ee738282ba6d6e6158f5a3d7ce8624cecb52e84b1de98bcd4b7a15b",
+			"SKILL.md shared text": "sha256:2172429bb5ef295ef66e5879d1cdce1930c64520043d3a92828f8a82c93acba1",
+			"SKILL.md ## The loop": "sha256:5d60e0292b636c66ac741e4d75837ca8f839eff258485979b5284e07af981650",
+			"SKILL.md ## Done when": "sha256:3f948c7dfbc880762223f7f12c653a358f5e693c4bc9c16c8ce1253935c4f239",
+			"references/code.md": "sha256:3684c7da05cd171678c6e86c3e59e999ce080c2599d46d9f214826f1d579ca7f",
+			"references/delete.md": "sha256:d40ccc7ffae895d987fa3b44776b75cdb3319055393dfe2153f70a93f971f181",
+			"references/deprecate.md": "sha256:032941214ffd2c3d557a6168bd623b744bb054b95b9fc23b64597e84108be77c",
+			"references/gate.md": "sha256:c356fcbe9a92f88a67429f4ee4c8840e47e6155df696daf67c33e8756644e364",
+			"references/update.md": "sha256:ab3839c234ae3bd56ee92a12d27cfdf8a40b87bfa4998e10426f35c6c1e6fcec",
 			"reference sdd.architect": "sha256:8dfc1daf0bd0f18b2f07e35046d1e4bcbb295b4b513dc6c9969635525e9f2f80",
 			"reference sdd.controllers": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-			"reference sdd.controllers ## Controllers": "sha256:c0e7ad1a4fe162c40cec998edf84760b86aeac250be2e2a0074ad2b348b8c5dd",
-			"reference sdd.delegation": "sha256:a3076d450238710a1211f9850a1fb894d6b04cd4df237df1260d2f9ee2078a09",
-			"reference sdd.oracle": "sha256:824d02a82a9a6873c6d661ac37ea07b180c02fd59e0e5f34806c53a8137ce94b",
+			"reference sdd.controllers ## Controllers": "sha256:e354b769673698addc24f2c0abfc37f642ee2598f69b3167df6651e1db15b923",
+			"reference sdd.delegation": "sha256:9910a9746dd2bd36c3985caa8fd56ed6f4baca65a92e2d6c41011a02d19a4f38",
+			"reference sdd.oracle": "sha256:0dfbfa0ef0bdc7b4a0485c53e2e8a5c86de14c407bd9d49ff9061b630c8a6ad8",
 			"evals/evals.yaml settings": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
 		}
 	}

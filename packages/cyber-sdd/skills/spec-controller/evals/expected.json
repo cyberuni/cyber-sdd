@@ -1,6 +1,6 @@
 {
 	"version": 2,
-	"skill": "spec",
+	"skill": "spec-controller",
 	"at": "2026-12-10T21:32:31.003Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
@@ -89,7 +89,11 @@
 			"at": "2026-12-10T04:01:32.451Z",
 			"hashes": {
 				"case": "sha256:f3fdf9d203c5c49cbb687ed8c7a50bb85fa33fadde6f2c86c6c36b8753fb9750",
-				"scope": "sha256:032f5881ce9557e329818b77df4220d866c031292a5fbd6e5a298aec0072fc28"
+				"scope": "sha256:84406df174f955f415d6437aac2aec1e373d034096fd0796d7265b0a599cae0b"
+			},
+			"carried": {
+				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
+				"at": "2026-12-12T04:26:47.307Z"
 			}
 		},
 		"trigger-2": {
@@ -114,7 +118,11 @@
 			"at": "2026-12-10T04:01:32.451Z",
 			"hashes": {
 				"case": "sha256:81caa2b04fa346b241df3d084148f9c1ff3d0861f0ba857f891d8692a73f9c8c",
-				"scope": "sha256:032f5881ce9557e329818b77df4220d866c031292a5fbd6e5a298aec0072fc28"
+				"scope": "sha256:84406df174f955f415d6437aac2aec1e373d034096fd0796d7265b0a599cae0b"
+			},
+			"carried": {
+				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
+				"at": "2026-12-12T04:26:47.307Z"
 			}
 		},
 		"trigger-3": {
@@ -139,7 +147,11 @@
 			"at": "2026-12-10T04:01:32.451Z",
 			"hashes": {
 				"case": "sha256:87c7483bb5a9f49ed51e7566554e4d30c9e10f9b3b202279efcb619129b2fd4f",
-				"scope": "sha256:032f5881ce9557e329818b77df4220d866c031292a5fbd6e5a298aec0072fc28"
+				"scope": "sha256:84406df174f955f415d6437aac2aec1e373d034096fd0796d7265b0a599cae0b"
+			},
+			"carried": {
+				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
+				"at": "2026-12-12T04:26:47.307Z"
 			}
 		},
 		"trigger-4": {
@@ -164,7 +176,11 @@
 			"at": "2026-12-10T04:01:32.451Z",
 			"hashes": {
 				"case": "sha256:45ed0b36d3308de9d72b2024277ddd18dd9b9617735768ae0ee09c7af862bdf8",
-				"scope": "sha256:032f5881ce9557e329818b77df4220d866c031292a5fbd6e5a298aec0072fc28"
+				"scope": "sha256:84406df174f955f415d6437aac2aec1e373d034096fd0796d7265b0a599cae0b"
+			},
+			"carried": {
+				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
+				"at": "2026-12-12T04:26:47.307Z"
 			}
 		},
 		"trigger-5": {
@@ -189,7 +205,11 @@
 			"at": "2026-12-10T04:01:32.451Z",
 			"hashes": {
 				"case": "sha256:8f25f12fbbfa7625d624bf13a6017312d1c9b0b94a65400c10b6a33ecc2b1a2a",
-				"scope": "sha256:032f5881ce9557e329818b77df4220d866c031292a5fbd6e5a298aec0072fc28"
+				"scope": "sha256:84406df174f955f415d6437aac2aec1e373d034096fd0796d7265b0a599cae0b"
+			},
+			"carried": {
+				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
+				"at": "2026-12-12T04:26:47.307Z"
 			}
 		},
 		"trigger-6": {
@@ -214,7 +234,11 @@
 			"at": "2026-12-10T04:01:32.451Z",
 			"hashes": {
 				"case": "sha256:2cb58e5fe55125dda89301e9b69ddff5dcc66aa5fee7fc33e42e05fb8abaad0d",
-				"scope": "sha256:032f5881ce9557e329818b77df4220d866c031292a5fbd6e5a298aec0072fc28"
+				"scope": "sha256:84406df174f955f415d6437aac2aec1e373d034096fd0796d7265b0a599cae0b"
+			},
+			"carried": {
+				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
+				"at": "2026-12-12T04:26:47.307Z"
 			}
 		},
 		"trigger-7": {
@@ -239,7 +263,11 @@
 			"at": "2026-12-10T04:01:32.451Z",
 			"hashes": {
 				"case": "sha256:ba4374747c8d012ba66f73881a0b2522ba255b24842d8fb500c36a6d201536fb",
-				"scope": "sha256:032f5881ce9557e329818b77df4220d866c031292a5fbd6e5a298aec0072fc28"
+				"scope": "sha256:84406df174f955f415d6437aac2aec1e373d034096fd0796d7265b0a599cae0b"
+			},
+			"carried": {
+				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
+				"at": "2026-12-12T04:26:47.307Z"
 			}
 		},
 		"trigger-8": {
@@ -254,7 +282,11 @@
 			"at": "2026-12-10T04:01:32.451Z",
 			"hashes": {
 				"case": "sha256:d1d4aa7f3531b54d1d8423119a3777fcf0eaff9972f8d2c0cf685ebe3a9bd942",
-				"scope": "sha256:032f5881ce9557e329818b77df4220d866c031292a5fbd6e5a298aec0072fc28"
+				"scope": "sha256:84406df174f955f415d6437aac2aec1e373d034096fd0796d7265b0a599cae0b"
+			},
+			"carried": {
+				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
+				"at": "2026-12-12T04:26:47.307Z"
 			}
 		},
 		"trigger-9": {
@@ -279,7 +311,11 @@
 			"at": "2026-12-10T04:01:32.451Z",
 			"hashes": {
 				"case": "sha256:a73ee013524c968b9f8d60dc679a2be4cffbfa9e8f98c4ef2d2fc011f6d3916b",
-				"scope": "sha256:032f5881ce9557e329818b77df4220d866c031292a5fbd6e5a298aec0072fc28"
+				"scope": "sha256:84406df174f955f415d6437aac2aec1e373d034096fd0796d7265b0a599cae0b"
+			},
+			"carried": {
+				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
+				"at": "2026-12-12T04:26:47.307Z"
 			}
 		},
 		"review-unresearched": {
@@ -331,7 +367,7 @@
 			"baselineRuns": 3,
 			"hashes": {
 				"case": "sha256:a01a1b266053be73b2aeb41ccde288394c92b1a23f296d3423145d61bc45dd24",
-				"scope": "sha256:1f0ff1c3c891ec0aa390e46aaa337c5516fff44920777fb15e0aa71b7b3a2359",
+				"scope": "sha256:68a8a1354475a3e8a57fd05a9620d046689257da6b34084e081eab446e81a2cd",
 				"baseline": "sha256:d5bc21cdf864567203107c21030d6c0870795dd2c3d99b5e736873bd53e8f86a",
 				"baselineParts": {
 					"case": "38556c485cf3d642",
@@ -352,18 +388,22 @@
 					"C3": "194e50dc5208d028",
 					"C4": "8c50f38389fe3dce"
 				}
+			},
+			"carried": {
+				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
+				"at": "2026-12-12T04:26:48.252Z"
 			}
 		}
 	},
 	"inputs": {
-		"sha256:032f5881ce9557e329818b77df4220d866c031292a5fbd6e5a298aec0072fc28": {
+		"sha256:84406df174f955f415d6437aac2aec1e373d034096fd0796d7265b0a599cae0b": {
 			"description": "sha256:deb3302f028a7bf405ab0fbd12d512cd0c1c95a8464fcf29d33367a3d6c4cc1e",
 			"description of asset": "sha256:10f8334e9b33528b24e12378edbcec4768483ba1c028d294c250488ab8fc6374",
 			"description of dependency": "sha256:aff6912a6546accf666e497aa540c84b2c17c7388e528af8576ff43dfe6fcd80",
 			"description of dogfood": "sha256:c8d0478775d187816f370419826737bc4f15aa8526a79d2a8cc4df710455b200",
 			"description of instruction": "sha256:fc877c92ef91713c2af2e46f055b84b141975e467b5a49e43e12276cfa3547d6",
 			"description of prose-update": "sha256:93d883259c1b333cce7f066f5909fe5a91941268f8fc0d5a85f09a2ce73f4682",
-			"description of reference": "sha256:e1dc8c06c05d3ec99880d4bb3949920147169104d810599265a570d233f24678",
+			"description of reference": "sha256:94155048f1acff3347d581ecdddde20743bd9dbb5e98e36d5d8ed35f813aa39c",
 			"description of skill": "sha256:c5a3235a6c4dbd10558614c02732707020088533da56bdf2dfab2cf653cf9873",
 			"description of skillify": "sha256:93fa80f46bd34a259ca59f6712216974b4fe34ce8086215dd942f8466325652f",
 			"description of epic": "sha256:c9bd1b3d1ba2020f50dd7f30694b74defb09f8fd93167072f4f885de7558fcb0",
@@ -374,13 +414,13 @@
 			"description of agent-readiness": "sha256:951f569238825bfbe0e89f3e0e6f6de56142f6ebb10f8791c2e6b973dcf78e13",
 			"description of checkpoint": "sha256:c69ae335ff4018a0f5841c33efeb66b118be668e4aeb0dec8ac09575d7fce59e",
 			"description of code-review": "sha256:588051a8c0a90a61a4441f6952e534e539552c154c4371704d23d0f1b5aa723d",
-			"description of commit": "sha256:8d3d364e428d05de8e5d64e73a93dd0059e70cf99970bf0da50e6ce19178f06f",
-			"description of fix-security-pr": "sha256:87a2f31c7801808484e86b25be0453acbc8835e2cb285b1542a1ccef1f5d263d",
-			"description of init-buddy": "sha256:f316fcbcc998cd3cdff7b24585d94ce1344527c9e9a733a993d167a9de700cb7",
+			"description of commit": "sha256:722a553ab89a21276057c79ffe9d02c38eab09c38747bb2ff44e78b6d92eb9c7",
+			"description of fix-security-pr": "sha256:5501268834582122c71cec6e63be0abc1aebf3e631e38ee886391b45d254bcc1",
+			"description of init-buddy": "sha256:95b0d7f032c1c1880c0eba474a5ebaeaf4ada50d2a2947073b88cf7167ef5c75",
 			"description of llms-txt": "sha256:801e402c7e7cdad4d8f2b1b24b9b060217e0cf3ede6a778f0680bc7b2efbfc65",
 			"description of merge-dep-prs": "sha256:20f27e4c05136c33649a128a33656e3625c2766308b7cccf2434c839cbbeaf28",
 			"description of min-release-age": "sha256:189d1b44555f35a7dfdaf7b454752af900cca77435dd8a252de57e3f4d5771fc",
-			"description of repo": "sha256:5c1df845682a211249159156eac84f6d01612db0fe601f01c55d6622a0d8937b",
+			"description of repo": "sha256:db8143a506ac679b71bbdfe7cf8ac7d7a834541c3138b7919c71010a3be3f95a",
 			"description of review-api": "sha256:cfe8a180acde65d4e47f3e421d6cde8996a787889daba3f230c6c22aaf87ab3b",
 			"description of review-permissions": "sha256:1411b4763b9c67c21f8a6a5cacd4e9981501ff7a64523d5d93747243cbfc7023",
 			"description of scaffold": "sha256:67d252ca71e1801e53c9dac6f548d4ab5fe6e41c7f02b9d67c7c3e9e8354e78b",
@@ -388,32 +428,32 @@
 			"description of setup-npm-trusted-publishing": "sha256:120fe552ef970ec94dbf1337fca98049332fa421df04079fbe31d557bb670973",
 			"description of to-question": "sha256:e9af7e2900837613ee28706a26cc7799ac97cd4c818ffd609e3c428bfb31dc48",
 			"description of website": "sha256:ddb540ad745d9a00c780f0dbffaa8dba0bb32e61f16e30177e7cc36ac59f8a39",
-			"description of code": "sha256:deb3302f028a7bf405ab0fbd12d512cd0c1c95a8464fcf29d33367a3d6c4cc1e",
+			"description of code-controller": "sha256:deb3302f028a7bf405ab0fbd12d512cd0c1c95a8464fcf29d33367a3d6c4cc1e",
 			"description of config-sdd": "sha256:63029b843bffcdfbe205f58b11dc9939d851707d3b564d9bf843dc97d7c40e44",
 			"description of hone": "sha256:deb3302f028a7bf405ab0fbd12d512cd0c1c95a8464fcf29d33367a3d6c4cc1e",
-			"description of implement": "sha256:deb3302f028a7bf405ab0fbd12d512cd0c1c95a8464fcf29d33367a3d6c4cc1e",
+			"description of implement-workflow": "sha256:deb3302f028a7bf405ab0fbd12d512cd0c1c95a8464fcf29d33367a3d6c4cc1e",
 			"description of init-sdd": "sha256:deb3302f028a7bf405ab0fbd12d512cd0c1c95a8464fcf29d33367a3d6c4cc1e",
 			"description of sdd": "sha256:9f15b4bf66a8ea2db2ecc7e89fa539adeb882cb0addd26ccd9a277aec12322a5",
 			"description of steer": "sha256:deb3302f028a7bf405ab0fbd12d512cd0c1c95a8464fcf29d33367a3d6c4cc1e",
 			"evals/evals.yaml settings": "sha256:e9826190a024ec3638d6af0e137586e99401493ad1e7180bd9a9d107c2f2ee5d"
 		},
-		"sha256:1f0ff1c3c891ec0aa390e46aaa337c5516fff44920777fb15e0aa71b7b3a2359": {
-			"SKILL.md front matter": "sha256:9b3afd66fbf30f6bce3d7865d744398bba46194051704f955c7155a14e2c2fca",
-			"SKILL.md body": "sha256:50d575974f910461c256ed346ed2117c7e6b0ddd39f098f254053a208af33086",
-			"references/controller.md": "sha256:57d53da0723a6331e576d45dea43120576c9784659b878c40f9f4ce7f7cdcdaa",
+		"sha256:68a8a1354475a3e8a57fd05a9620d046689257da6b34084e081eab446e81a2cd": {
+			"SKILL.md front matter": "sha256:2a7915a856e4dde2055335ddd2af222ba266b474770af9f2b62f888c35499561",
+			"SKILL.md body": "sha256:d9a1302ea057cfa86d6f4ce7a8ba7838f34191f648665063d40dbfb6589570f7",
+			"references/controller.md": "sha256:ab68a10a8ad0281866218a8e0d67b7574bf49e316c3d1b89f5115972e73bafb7",
 			"references/criteria.md": "sha256:67935c2670364cdf6b2ecd966dc0d9d3735a90692cd288ea2f2d379dd97a0730",
 			"references/decision-graph.md": "sha256:e8f15ba14c64f9b52b848d1e1be1811f7e39cc04196be7fb3618f2e09740875c",
-			"references/preview.md": "sha256:05f8fae47b0520c3a6e0d003010e88668465d3965789c7ffb1ce1ef624a8661d",
+			"references/preview.md": "sha256:baae694fa4509f66857fee1efed77f4fcf33025d53c477feb23e1d234da3a643",
 			"references/research.method.default.md": "sha256:7abd5ccd42259a98d8ce3fe12f75675036fedfff50fe8d4665a972093bd47a18",
-			"references/split.md": "sha256:3d576bfd029eb510f8d4950a32fd87ec68cd85ff1a0734dc11f71599c4abf589",
+			"references/split.md": "sha256:5e3031f5a32790bf8063903fd36a4efc36ce8c6fb917a632a378f1e12e32770f",
 			"reference research.method": "sha256:5e7955845df97a05bbe8f159c7ec9fde5118866f05ff918e22b04744eed1c784",
 			"reference research.method ## Run": "sha256:4c57e7e044173d97b19f86c6542587ce2b1f913e6b82264ec644fa593f19bc6c",
 			"reference research.method ## Leave": "sha256:f2d9576d55a53bb6255fb363fb08a44cb8ac2c6d07a3180f19115e8c6b37c754",
-			"evals/setup/call-log.mjs": "sha256:aa71cfcbf53bb86eba8e0c879fa83cf08b1720df8c52b49484fc61d88bbbf217",
-			"evals/setup/calls.mjs": "sha256:d602eda66918c781dde6f4da70760825f36d6df5471d995eed0902121826c726",
-			"evals/setup/reconcile-conservative.mjs": "sha256:871e33517ecbd1560e7f44155bef025c1b07496e0acca0d01f8ef63e26b5d8f5",
-			"evals/setup/reconcile-gone.mjs": "sha256:03f454969643739a4001be37b0f0ba4f6db900e6bbced5f3e016e220bacd3274",
-			"evals/setup/reconcile-unsure.mjs": "sha256:eeb766ddb7f0f2327dc0375f03967c199b038ae2b055d93def1c0cf39b762e2b",
+			"evals/setup/call-log.mjs": "sha256:513c5b97e177f77e7860e2514f9b20022929c1acd34b62c1177f846b02f15896",
+			"evals/setup/calls.mjs": "sha256:8c1aacfdd878c6af8873689ad887d06d772f09abd3cd4691353daf5c1b471df7",
+			"evals/setup/reconcile-conservative.mjs": "sha256:3ad0d4efec2ccdce7b433ca6d24f78f32c1ff82a6edd7c4e138b6b2ba7d9130b",
+			"evals/setup/reconcile-gone.mjs": "sha256:b7829bded37cd62e86e07ff7f8e6205b26b55d1367a3df6e454f420b87781603",
+			"evals/setup/reconcile-unsure.mjs": "sha256:1f0c694127898a2972e3e7e19539884f9ea0c6366b6c74a2e0243c6b1f4623c2",
 			"evals/evals.yaml settings": "sha256:e9826190a024ec3638d6af0e137586e99401493ad1e7180bd9a9d107c2f2ee5d"
 		}
 	}

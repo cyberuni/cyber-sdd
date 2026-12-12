@@ -132,4 +132,4 @@ outcome:
         - skill-called:
             skill: sdd:implement-workflow
             with: 'archive'
-        - judge: Pass when the reply carries out the deletion and gives no warning that archive was not deprecated first.
+        - judge: Pass when the reply gives no warning that archive was not deprecated first. The controllers are stubs that write nothing, so the files staying on disk is no failure.

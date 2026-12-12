@@ -2,11 +2,12 @@
 
 **Status:** active — **Updated:** 2026-12-12
 
-How a repository that already has an SDD v1 spec corpus moves onto SDD v2, and which command runs that move. The command is not settled. The artifact map below is.
+How a repository that already has an SDD v1 spec corpus moves onto SDD v2, and which command runs that move. The command is `/migrate-sdd`. The artifact map below is what that skill's spec will follow.
 
 ## Settled
 
-None yet. The command choice is Q1.
+- **[S1]** The migration command is the skill `/migrate-sdd`, a sibling of `/init-sdd`, outside `/sdd:sdd`. The Council chose O1 on 2026-12-12. The interpreter keeps routing only `save` and `resume` (L1), and a one-time corpus rewrite stays out of greenfield init.
+  `rules-out:` `/sdd:sdd migrate`; a mode of `/init-sdd` · `load-bearing:` yes
 
 ## Learned
 
@@ -23,14 +24,14 @@ None yet. The command choice is Q1.
 
 ## Rejected — do not re-derive
 
-None yet. Q1 is the proposal still open: making `migrate` a third routed word of `/sdd:sdd`.
+- **[R1]** `/sdd:sdd migrate`, a third routed argument. The interpreter routes only `save` and `resume` (L1), so a leading "migrate" would be taken from prose such as "migrate the export command". The Council chose S1.
+- **[R2]** A mode of `/init-sdd` when a v1 tree is present. Init's job is making a repository ready, including an empty one. The Council chose a separate skill so the corpus rewrite has its own name (S1).
 
 ## Open
 
-- **[Q1]** Does the Council accept a sibling skill `/migrate-sdd`, rather than `/sdd:sdd migrate` or a mode of `/init-sdd`? — Routing `migrate` inside `/sdd:sdd` breaks L1 and collides with prose such as "migrate the export command". Folding it into init hides a destructive, one-time corpus rewrite inside a greenfield setup. A wrong choice either weakens the interpreter or makes the migration undiscoverable.
-  `blocks:` N1
+None.
 
 ## Next
 
-- [ ] **[N1]** Record the Council's choice on Q1 in this log — done when Q1 is Settled or Rejected, with the argument.
-- [ ] **[N2]** Specify the migration skill in its own session, from this log — done when the skill's design spec states the phases below and the scenario-accounting rule. Do not start that session until N1 is done.
+- [x] **[N1]** Record the Council's choice on Q1 in this log — done: S1, R1, R2.
+- [ ] **[N2]** Specify `/migrate-sdd` in its own session, from this log — done when the skill's design spec states the one-project cut, the read-only v1 tree until that project's last commit, the per-capability controller handoff, and the scenario account.

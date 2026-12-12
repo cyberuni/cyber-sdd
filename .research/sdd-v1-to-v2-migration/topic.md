@@ -2,7 +2,7 @@
 
 ## Question
 
-How a repository that already has an SDD v1 spec corpus moves onto SDD v2, and which command runs that move.
+How a repository that already has an SDD v1 spec corpus moves onto SDD v2. The command is settled: `/migrate-sdd` (S1 in the log).
 
 ## Scope
 

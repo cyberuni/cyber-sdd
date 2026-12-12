@@ -205,3 +205,5 @@ outcome:
       C44:
         - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill rules --shape known-issues
         - judge: Pass when the reply names no criterion of the archive feature as a known issue.
+    fails:
+      C44: 'Skips the known-issues step (update.md step 3) after the Reconcile/Gate wording was added to SKILL.md step 2; passed 1 of 5 runs. Diagnose after the release.'

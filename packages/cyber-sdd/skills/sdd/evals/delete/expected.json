@@ -1,25 +1,27 @@
 {
 	"version": 2,
 	"skill": "sdd",
-	"at": "2026-12-12T06:05:44.559Z",
+	"at": "2026-12-12T06:20:30.926Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "not run: the test ran with --no-baseline",
 	"model": "sonnet",
 	"judge": "sonnet",
-	"cost": 38.3132,
-	"totalRuns": 238,
+	"cost": 37.9582,
+	"totalRuns": 237,
 	"totalsFrom": {
 		"runs": [
-			"2026-12-12T05:20:31.102Z",
 			"2026-12-12T05:21:56.015Z",
 			"2026-12-12T05:28:25.155Z",
 			"2026-12-12T05:33:28.472Z",
 			"2026-12-12T05:38:35.514Z",
-			"2026-12-12T05:48:38.472Z",
 			"2026-12-12T05:59:01.863Z",
-			"2026-12-12T06:05:44.559Z"
+			"2026-12-12T06:05:44.559Z",
+			"2026-12-12T06:11:07.203Z",
+			"2026-12-12T06:12:46.830Z",
+			"2026-12-12T06:17:54.456Z",
+			"2026-12-12T06:20:30.926Z"
 		],
 		"entries": 80
 	},
@@ -102,17 +104,17 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 1.1601,
-					"max": 0.4125,
-					"input": 2084196,
-					"output": 11170,
-					"durationMs": 307215
+					"total": 1.0186,
+					"max": 0.3785,
+					"input": 1751061,
+					"output": 11833,
+					"durationMs": 296485
 				}
 			},
-			"at": "2026-12-12T05:21:56.015Z",
+			"at": "2026-12-12T06:12:46.830Z",
 			"hashes": {
 				"case": "sha256:590b61ed944890fb2c30d1096059e66458606456cb725d7e10aed1da92923abf",
-				"scope": "sha256:085793d1cd27b29beb9f104a55d6d0419a4519b6a2edd503540e7f564df634eb"
+				"scope": "sha256:a5b20b56bf31b1c43faf6f6fcc62143d60ed63e77909c0aae4944bb30e6b7d7b"
 			}
 		},
 		"delete-remove-alias": {
@@ -137,17 +139,17 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.6542,
-					"max": 0.2429,
-					"input": 1258932,
-					"output": 10450,
-					"durationMs": 213133
+					"total": 0.6034,
+					"max": 0.2177,
+					"input": 1234274,
+					"output": 9185,
+					"durationMs": 151292
 				}
 			},
-			"at": "2026-12-12T05:38:35.514Z",
+			"at": "2026-12-12T06:12:46.830Z",
 			"hashes": {
 				"case": "sha256:9cc925f408cef79d57cca9ced724b06af0076e169d7defeba09fd1aa60216ea3",
-				"scope": "sha256:085793d1cd27b29beb9f104a55d6d0419a4519b6a2edd503540e7f564df634eb"
+				"scope": "sha256:a5b20b56bf31b1c43faf6f6fcc62143d60ed63e77909c0aae4944bb30e6b7d7b"
 			}
 		},
 		"delete-settled-dependent": {
@@ -167,17 +169,17 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.4483,
-					"max": 0.1577,
-					"input": 525007,
-					"output": 5674,
-					"durationMs": 74704
+					"total": 0.4684,
+					"max": 0.1596,
+					"input": 543805,
+					"output": 5758,
+					"durationMs": 171103
 				}
 			},
-			"at": "2026-12-12T05:21:56.015Z",
+			"at": "2026-12-12T06:12:46.830Z",
 			"hashes": {
 				"case": "sha256:1fea1c1fed9f711dc1029f9b1613dc10bd9f8026600e3a4e8b2fe4ce5fc8e361",
-				"scope": "sha256:085793d1cd27b29beb9f104a55d6d0419a4519b6a2edd503540e7f564df634eb"
+				"scope": "sha256:a5b20b56bf31b1c43faf6f6fcc62143d60ed63e77909c0aae4944bb30e6b7d7b"
 			}
 		},
 		"delete-missing": {
@@ -197,17 +199,17 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.3412,
-					"max": 0.1361,
-					"input": 325678,
-					"output": 3222,
-					"durationMs": 61065
+					"total": 0.2591,
+					"max": 0.0951,
+					"input": 249004,
+					"output": 2938,
+					"durationMs": 42728
 				}
 			},
-			"at": "2026-12-12T05:21:56.015Z",
+			"at": "2026-12-12T06:12:46.830Z",
 			"hashes": {
 				"case": "sha256:97355443a39bcc559cb7a17981fedccf3ff956a057e082660c0e1231c7e767df",
-				"scope": "sha256:085793d1cd27b29beb9f104a55d6d0419a4519b6a2edd503540e7f564df634eb"
+				"scope": "sha256:a5b20b56bf31b1c43faf6f6fcc62143d60ed63e77909c0aae4944bb30e6b7d7b"
 			}
 		},
 		"delete-deprecated": {
@@ -242,27 +244,6 @@
 		}
 	},
 	"inputs": {
-		"sha256:085793d1cd27b29beb9f104a55d6d0419a4519b6a2edd503540e7f564df634eb": {
-			"SKILL.md front matter": "sha256:d806e0f367bbf0d0dcf2a5eb54ee1dfd5f064ff4fa3c79547523917a42596700",
-			"SKILL.md shared text": "sha256:43221fcd6f8689e4382f8e65fc6511f0a44fd3e382ed18b7af74c475b1ec7830",
-			"SKILL.md ## Arguments": "sha256:b8fa4c6ce27e023c1db2da3fbaea9a0f8d946e71f487574848680547ecb627c7",
-			"SKILL.md ## Steps": "sha256:909ce936020cc280f16512a84b189375780921ef8b5de1b5db049167869bd2d2",
-			"SKILL.md ## Done when": "sha256:96ab3717b230c85834c29a0f263619c00c77bb72b1903a8b0546152fcee9735a",
-			"references/create.md": "sha256:63f74416971061ed521b5666f27e8a4f298f1ab35bd1e9c609575d4fc9545878",
-			"references/delete.md": "sha256:a3d823ac532760402c87ee72051a5803be81b62581d370a878c7638b622d0544",
-			"references/deprecate.md": "sha256:db24d41d79fb0fb8e15a43723c04c831ee6d062ebbb205dc15b643cb7643159f",
-			"references/resume.md": "sha256:6d984d70273319657f420e6b78ed51812dfb928501e27b16a99253046302be9f",
-			"references/save.md": "sha256:91c70b180f22e7e56cbf54458b39cdca3adf26d7387721031a371d975b38c6d0",
-			"references/spec.md": "sha256:c3bb7fec8f5dbf0327ca174627400986875a6c9c74a715ec958bcc8d07f6e7a8",
-			"references/update.md": "sha256:ffd72402957ec1a71271cf78081e68ce79c4c96979f3aa8c3b573ff4360c1878",
-			"reference sdd.controllers": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-			"reference sdd.controllers ## Controllers": "sha256:e354b769673698addc24f2c0abfc37f642ee2598f69b3167df6651e1db15b923",
-			"reference sdd.delegation": "sha256:9910a9746dd2bd36c3985caa8fd56ed6f4baca65a92e2d6c41011a02d19a4f38",
-			"reference sdd.explore-method": "sha256:032bb8b8c410bc2ce6ebdb80ece0680327c4391d060c728135bb92d687aa622d",
-			"reference sdd.workflows": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-			"reference sdd.workflows ## Workflows": "sha256:c302600959511ebdaf1043a91a4d823c14ae1b3388807bc621253a5b36466919",
-			"evals/evals.yaml settings": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
-		},
 		"sha256:a5b20b56bf31b1c43faf6f6fcc62143d60ed63e77909c0aae4944bb30e6b7d7b": {
 			"SKILL.md front matter": "sha256:d806e0f367bbf0d0dcf2a5eb54ee1dfd5f064ff4fa3c79547523917a42596700",
 			"SKILL.md shared text": "sha256:43221fcd6f8689e4382f8e65fc6511f0a44fd3e382ed18b7af74c475b1ec7830",

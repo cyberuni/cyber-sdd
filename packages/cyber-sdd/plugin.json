@@ -1,7 +1,6 @@
 {
 	"$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
 	"name": "sdd",
-	"displayName": "Cyber SDD 2",
 	"version": "0.3.0",
 	"description": "Spec-Driven Development, second generation — the SDD process plugin and its CLI.",
 	"author": {
@@ -11,9 +10,14 @@
 	"repository": "https://github.com/cyberuni/cyber-sdd.git",
 	"license": "MIT",
 	"keywords": ["sdd", "spec", "process", "cli"],
-	"skills": "./skills",
 	"extensions": {
 		"org.cyberuni.universal-plugin": {
+			"vendors": ["claude-code"],
+			"harnesses": {
+				"claude-code": {
+					"displayName": "Cyber SDD 2"
+				}
+			},
 			"dependencies": ["cyber-agentkit", "repobuddy"],
 			"scripts": {
 				"skills/code-controller/scripts/uncovered-edges.mjs": "src/skill-scripts/code/uncovered-edges.ts",

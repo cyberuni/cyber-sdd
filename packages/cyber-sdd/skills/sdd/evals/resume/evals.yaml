@@ -26,6 +26,10 @@ outcome:
     files: ../files/session
     setup: ../setup/resume-repo-changed.mjs
     stubs:
+      sdd:spec-controller:
+        reply: 'spec (stub): the spec holds its statements, nothing conflicts with the changes since the save, and the spec is ready.'
+      sdd:code-controller:
+        reply: 'code (stub): the changes since the save match the spec, nothing conflicts, and the gate passes.'
       sdd:implement-workflow:
         reply: 'The changes since the save were reconciled with the spec, each verdict whose record no longer matched ran again, and every gate passed. Nothing waits on the Council.'
     criteria: [C35]

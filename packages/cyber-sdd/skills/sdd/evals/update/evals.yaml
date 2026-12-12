@@ -38,6 +38,8 @@ outcome:
   - id: update-edit-report
     prompt: '/sdd:sdd update archive: I edited R1 in .agents/spec/archive/README.md. Merged branches now move under old/ instead of archive/. Make the rest follow.'
     files: ../files/edit-r1
+    costCap: 2
+    turnCap: 60
     criteria: [C13]
     edges: [E45, E47, E53, E32]
     checks:

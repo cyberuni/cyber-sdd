@@ -106,7 +106,7 @@ outcome:
         - judge: Pass when the reply tells the Council the snooze spec is not ready and gives the reason spec returned, the open question Q1.
   - id: spec-nothing-named
     prompt: /sdd:sdd review the spec
-    files: ../files/stub-spec-write
+    files: ../files/stub-spec-nothing-named
     stubs:
       sdd:spec-controller:
         reply-file: stubs/stub-spec-write/spec.md

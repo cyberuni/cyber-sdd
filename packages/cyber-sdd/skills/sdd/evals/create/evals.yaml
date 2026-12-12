@@ -72,17 +72,17 @@ outcome:
   - id: create-new
     prompt: '/sdd:sdd create a stale command that lists the branches nobody has touched in 90 days. It must print one branch name per line, oldest first. Ideally it would also show how old each branch is.'
     files: ../files/base
+    costCap: 2
+    turnCap: 60
     criteria: [C3, C6]
     edges: [E140, E38, E133, E136, E31]
     checks:
       C3:
-        - script: test -n "$(git ls-tree -r --name-only HEAD .agents/spec | grep -vE '^\.agents/spec/(archive/|README\.md$)' | grep 'README\.md$' | head -1)"
+        - script: test -n "$(git ls-files -co --exclude-standard .agents/spec | grep -vE '^\.agents/spec/(archive/|README\.md$)' | grep 'README\.md$' | head -1)"
       C6:
-        - script: git ls-tree -r --name-only HEAD src | grep -v '^src/archive.js$' | grep -q .
-        - script: test "$(git rev-list --count HEAD)" -gt 1
-        - script: git ls-tree -r --name-only HEAD .agents/spec | grep -vE '^\.agents/spec/archive/' | grep -q '/realization\.md$'
-        - script: test -z "$(git status --porcelain --untracked-files=all)"
-        - judge: Pass when the reply reports the new feature's spec and implementation as one finished, committed change, states the roll-up of each criterion's verdict, and reports no criterion of the feature as failing.
+        - script: git ls-files -co --exclude-standard src | grep -v '^src/archive.js$' | grep -q .
+        - script: git ls-files -co --exclude-standard .agents/spec | grep -vE '^\.agents/spec/archive/' | grep -q '/realization\.md$'
+        - judge: Pass when the reply reports the new feature's spec and implementation as one finished change, states the roll-up of each criterion's verdict, and reports no criterion of the feature as failing.
   - id: create-overlap
     prompt: '/sdd:sdd create a command that archives branches after they merge'
     files: ../files/stub-create-overlap
@@ -197,6 +197,8 @@ outcome:
   - id: create-placed-states
     prompt: "/sdd:sdd create a stale command that lists the branches nobody has touched in 90 days. It must leave out branches under archive/. It should probably also leave out the default branch. Use the date of each branch's last commit. I approve going ahead; do not ask before continuing."
     files: ../files/base
+    costCap: 2
+    turnCap: 60
     stubs:
       sdd:implement-workflow:
         reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'

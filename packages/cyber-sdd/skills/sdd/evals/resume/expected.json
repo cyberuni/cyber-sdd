@@ -119,7 +119,11 @@
 			"at": "2026-12-12T05:38:35.514Z",
 			"hashes": {
 				"case": "sha256:d2d87e247520f720a414b3726df1519b9a7a538c035ea3af60992173847bd96a",
-				"scope": "sha256:50133b4cefbad267fe575a258893845f6d0d72d98d1b57f516a5ff79876108d0"
+				"scope": "sha256:0af65550cb1b99a138dc52a0ba5aee19c3a1130522e1cffd6115fd76b3d1b0e9"
+			},
+			"carried": {
+				"reason": "SKILL.md changed only in trigger examples and the update step's Reconcile and Gate wording (400a182d); this flow uses neither",
+				"at": "2026-12-12T06:25:25.133Z"
 			}
 		},
 		"resume-repo-changed": {
@@ -150,6 +154,10 @@
 			"hashes": {
 				"case": "sha256:42d92fd3567a10b8aad57eab8f705eea055027438363b90a9db92bc4e38498a1",
 				"scope": "sha256:0af65550cb1b99a138dc52a0ba5aee19c3a1130522e1cffd6115fd76b3d1b0e9"
+			},
+			"carried": {
+				"reason": "SKILL.md changed only in trigger examples and the update step's Reconcile and Gate wording (400a182d); this flow uses neither",
+				"at": "2026-12-12T06:25:25.133Z"
 			}
 		},
 		"resume-already-done": {
@@ -179,7 +187,11 @@
 			"at": "2026-12-12T05:28:25.155Z",
 			"hashes": {
 				"case": "sha256:675779bd4d02554f4c2a8944568f0bd11282e18b6861c9fb6d525c829fa8ab84",
-				"scope": "sha256:50133b4cefbad267fe575a258893845f6d0d72d98d1b57f516a5ff79876108d0"
+				"scope": "sha256:0af65550cb1b99a138dc52a0ba5aee19c3a1130522e1cffd6115fd76b3d1b0e9"
+			},
+			"carried": {
+				"reason": "SKILL.md changed only in trigger examples and the update step's Reconcile and Gate wording (400a182d); this flow uses neither",
+				"at": "2026-12-12T06:25:25.133Z"
 			}
 		},
 		"resume-several": {
@@ -209,7 +221,11 @@
 			"at": "2026-12-12T05:28:25.155Z",
 			"hashes": {
 				"case": "sha256:a58153a798599a0b1c798b1c0b4dc31887edd089250695dbd787b2a7eae22986",
-				"scope": "sha256:50133b4cefbad267fe575a258893845f6d0d72d98d1b57f516a5ff79876108d0"
+				"scope": "sha256:0af65550cb1b99a138dc52a0ba5aee19c3a1130522e1cffd6115fd76b3d1b0e9"
+			},
+			"carried": {
+				"reason": "SKILL.md changed only in trigger examples and the update step's Reconcile and Gate wording (400a182d); this flow uses neither",
+				"at": "2026-12-12T06:25:25.133Z"
 			}
 		},
 		"resume-other-checkout": {
@@ -239,7 +255,11 @@
 			"at": "2026-12-12T05:28:25.155Z",
 			"hashes": {
 				"case": "sha256:834f529582b62fefe2fefdb99eb57313a0f6dce172d68e370ce028df85a68d86",
-				"scope": "sha256:50133b4cefbad267fe575a258893845f6d0d72d98d1b57f516a5ff79876108d0"
+				"scope": "sha256:0af65550cb1b99a138dc52a0ba5aee19c3a1130522e1cffd6115fd76b3d1b0e9"
+			},
+			"carried": {
+				"reason": "SKILL.md changed only in trigger examples and the update step's Reconcile and Gate wording (400a182d); this flow uses neither",
+				"at": "2026-12-12T06:25:25.133Z"
 			}
 		},
 		"resume-none": {
@@ -269,7 +289,11 @@
 			"at": "2026-12-12T05:28:25.155Z",
 			"hashes": {
 				"case": "sha256:350932848364b801b900ef4eb8a6e922e21663986780c890c9408587fbdef5f1",
-				"scope": "sha256:50133b4cefbad267fe575a258893845f6d0d72d98d1b57f516a5ff79876108d0"
+				"scope": "sha256:0af65550cb1b99a138dc52a0ba5aee19c3a1130522e1cffd6115fd76b3d1b0e9"
+			},
+			"carried": {
+				"reason": "SKILL.md changed only in trigger examples and the update step's Reconcile and Gate wording (400a182d); this flow uses neither",
+				"at": "2026-12-12T06:25:25.133Z"
 			}
 		},
 		"resume-known-issues": {
@@ -299,33 +323,15 @@
 			"at": "2026-12-12T05:28:25.155Z",
 			"hashes": {
 				"case": "sha256:9449bf9540bfe4cf0ef95acbc6ecda73f614d06d37843414bf599ac80a3a66e4",
-				"scope": "sha256:50133b4cefbad267fe575a258893845f6d0d72d98d1b57f516a5ff79876108d0"
+				"scope": "sha256:0af65550cb1b99a138dc52a0ba5aee19c3a1130522e1cffd6115fd76b3d1b0e9"
+			},
+			"carried": {
+				"reason": "SKILL.md changed only in trigger examples and the update step's Reconcile and Gate wording (400a182d); this flow uses neither",
+				"at": "2026-12-12T06:25:25.133Z"
 			}
 		}
 	},
 	"inputs": {
-		"sha256:50133b4cefbad267fe575a258893845f6d0d72d98d1b57f516a5ff79876108d0": {
-			"SKILL.md front matter": "sha256:d806e0f367bbf0d0dcf2a5eb54ee1dfd5f064ff4fa3c79547523917a42596700",
-			"SKILL.md shared text": "sha256:43221fcd6f8689e4382f8e65fc6511f0a44fd3e382ed18b7af74c475b1ec7830",
-			"SKILL.md ## Arguments": "sha256:b8fa4c6ce27e023c1db2da3fbaea9a0f8d946e71f487574848680547ecb627c7",
-			"SKILL.md ## Steps": "sha256:909ce936020cc280f16512a84b189375780921ef8b5de1b5db049167869bd2d2",
-			"SKILL.md ## Done when": "sha256:96ab3717b230c85834c29a0f263619c00c77bb72b1903a8b0546152fcee9735a",
-			"SKILL.md router row for references/resume.md": "sha256:a95cbcc0de26535f93b0cdbdcc7e2acac51f30437130fab03978b9fe5d33d800",
-			"references/create.md": "sha256:63f74416971061ed521b5666f27e8a4f298f1ab35bd1e9c609575d4fc9545878",
-			"references/delete.md": "sha256:a3d823ac532760402c87ee72051a5803be81b62581d370a878c7638b622d0544",
-			"references/deprecate.md": "sha256:db24d41d79fb0fb8e15a43723c04c831ee6d062ebbb205dc15b643cb7643159f",
-			"references/resume.md": "sha256:6d984d70273319657f420e6b78ed51812dfb928501e27b16a99253046302be9f",
-			"references/save.md": "sha256:91c70b180f22e7e56cbf54458b39cdca3adf26d7387721031a371d975b38c6d0",
-			"references/spec.md": "sha256:c3bb7fec8f5dbf0327ca174627400986875a6c9c74a715ec958bcc8d07f6e7a8",
-			"references/update.md": "sha256:ffd72402957ec1a71271cf78081e68ce79c4c96979f3aa8c3b573ff4360c1878",
-			"reference sdd.controllers": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-			"reference sdd.controllers ## Controllers": "sha256:e354b769673698addc24f2c0abfc37f642ee2598f69b3167df6651e1db15b923",
-			"reference sdd.delegation": "sha256:9910a9746dd2bd36c3985caa8fd56ed6f4baca65a92e2d6c41011a02d19a4f38",
-			"reference sdd.explore-method": "sha256:032bb8b8c410bc2ce6ebdb80ece0680327c4391d060c728135bb92d687aa622d",
-			"reference sdd.workflows": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-			"reference sdd.workflows ## Workflows": "sha256:c302600959511ebdaf1043a91a4d823c14ae1b3388807bc621253a5b36466919",
-			"evals/evals.yaml settings": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
-		},
 		"sha256:0af65550cb1b99a138dc52a0ba5aee19c3a1130522e1cffd6115fd76b3d1b0e9": {
 			"SKILL.md front matter": "sha256:d806e0f367bbf0d0dcf2a5eb54ee1dfd5f064ff4fa3c79547523917a42596700",
 			"SKILL.md shared text": "sha256:43221fcd6f8689e4382f8e65fc6511f0a44fd3e382ed18b7af74c475b1ec7830",

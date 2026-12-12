@@ -34,3 +34,10 @@
 - Why: steps are not translated and ACED is not changed now, and the scenarios stay available for a later ACED.
 - Entries added: S4.
 - Entries superseded: Q2, answered by S4. The "delete the `.feature` at the cut" branch of Q2 is dropped.
+
+## 2026-12-12
+
+- Changed: recorded how `artifact-type` sits against a truss artifact-set.
+- Why: the Council asked whether the v1 field is what detects the workflow.
+- Entries added: L16.
+- Entries superseded: none.

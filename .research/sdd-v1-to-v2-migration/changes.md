@@ -13,3 +13,10 @@
 - Why: O1 keeps the interpreter's save/resume contract and gives the corpus rewrite its own skill.
 - Entries added: S1, R1, R2.
 - Entries superseded: Q1, answered by S1. N1 is done.
+
+## 2026-12-12
+
+- Changed: a colliding v1 tree is parked, and an open plan becomes a checkpoint.
+- Why: the Council corrected F2 (v1 already uses `<project>/.agents/spec/`) and F4 (convert plans to `repobuddy:checkpoint`).
+- Entries added: S2, S3.
+- Entries superseded: none. L4 and L9 corrected in place. L8 gained the migration consequence.

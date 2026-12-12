@@ -18,7 +18,7 @@
 		"test": "turbo run test --filter=!cyber-aced",
 		"typecheck": "turbo run typecheck",
 		"verify": "pnpm check && turbo run build typecheck && pnpm test && pnpm check:skills && pnpm check:private-skills && pnpm check:plugins && pnpm check:fields && pnpm check:specs && pnpm --filter cyber-sdd-2 check:edges && pnpm --filter cyber-sdd-2 check:call-shape && pnpm knip",
-		"version": "changeset version && node scripts/sync-plugin-versions.mjs && pnpm --filter cyber-aced --filter cyber-sdd build:skills",
+		"version": "changeset version && turbo run version && node scripts/sync-plugin-versions.mjs",
 		"web": "turbo run --filter=@cyberuni/web"
 	},
 	"devDependencies": {

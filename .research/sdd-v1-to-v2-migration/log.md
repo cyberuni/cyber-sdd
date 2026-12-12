@@ -25,6 +25,11 @@ How a repository that already has an SDD v1 spec corpus moves onto SDD v2, and w
 - **[L8]** In-flight v1 work is `.agents/plans/<cr-ref>.plan.md` plus its combat log and optional briefs, outside the spec tree. v1 itself deletes that set at retro (`.agents/specs/sdd/design/provenance-model.md`). Migration converts an open plan before that deletion (S3). `repobuddy:checkpoint` save, when `pause-mission` is available, leaves an in-progress plan out of checkpoints so the plan stays the only copy (`checkpoint` save, step 3). That handoff ends once the plan format is gone.
 - **[L9]** v1 discovery scans the three anchors in L4, and `check:specs` follows them. A hoisted tree can stay in place until the project's last commit, and the v1 checker still sees it. A tree parked at `<project>/.agents/spec-v1/` (S2) leaves those anchors, so the checker stops seeing that project for the rest of the migration. The cut that deletes the park, or the hoisted tree, is the moment that project leaves v1. The v1 checker is still not edited.
 - **[L10]** `spec-controller` writes the design spec and its readiness row. It does not write `realization.md` (parent R193). `code-controller` writes the functional spec and the tests. A migration that invents a realization, or that rewrites code, is doing another skill's job.
+- **[L11]** A v2 eval case is an `evals.yaml` entry: a prompt, files, optional stubs, the decision-graph edges it covers, and checks (`script`, `judge`, `regex`, `skill-called`). Established by `packages/cyber-sdd/skills/sdd/evals/update/evals.yaml`. ACED scores a frozen `.feature`: `aced-case-judge` receives the feature path and the scenario name, and never the scenario body (`.agents/specs/aced/eval-run/run/README.md`).
+- **[L12]** ADR-0038 sends agent-instruction suites to evals run by `cyber-agentkit:skill`, and code suites to the project's test runner. It says the existing `.feature` suites convert to evals, and that this does not wait on an analysis of BDD in ACED. The same decision also lists `.feature` parsing, on gherkin-cli, among the v2 CLI's jobs.
+- **[L13]** `spec-type` declares a v1 node's shape (descriptive, reference, behavioral) because the checker cannot infer it from the path (`.agents/specs/sdd/design/spec-structure.md`). v2's kind is the path: a design spec is a folder under `<project>/.agents/spec/`, a functional spec is `<subject>.spec.md`, a governance is a file under `governances/`.
+- **[L14]** `artifact-type` is the v1 squad key, and it is resolved per file, not stored on the spec node. The owning doc says a node README carries `spec-type` only and never an artifact-type field (`.agents/specs/sdd/design/artifact-type.md`). No spec in this repo has an `artifact-types:` field. v2's package has no squad router.
+- **[L15]** `concept:` is the second axis of a v1 project-spec: the folder tree is by capability, and a concern that crosses capabilities is a tag, re-unified by a generated index (`spec-structure.md`). ADR-0038 names that index as a v2 CLI job. Discovery in the same decision is a nearest-ancestor lookup with no index. The v2 package has no concept index.
 
 ## Rejected — do not re-derive
 
@@ -33,9 +38,10 @@ How a repository that already has an SDD v1 spec corpus moves onto SDD v2, and w
 
 ## Open
 
-None.
+- **[Q2]** Which of O4, O5, and O6 does migrate do with a `.feature`? O4 translates each Gherkin step into a test or an eval. O5 keeps the Gherkin and updates ACED now so its runner consumes it as v2's suite. O6 accounts for every scenario — a criterion, the test the scenario-bridge already names, or an eval case authored from the outcome — and leaves ACED alone. — O4 produces cases in a shape v2 does not run (L11) and copies the encoding the design spec must not hold (L7). O5 is an ACED release: its judge, run policy, and `@frozen` contract all assume the v1 suite, and ADR-0038 already refused to wait on it (L12). O6 deletes the `.feature` at the project's cut, so choosing O5 later means keeping those files. A wrong choice either blocks migrate on ACED or throws away the suite form someone still meant to run.
+  `blocks:` N2
 
 ## Next
 
 - [x] **[N1]** Record the Council's choice on Q1 in this log — done: S1, R1, R2.
-- [ ] **[N2]** Specify `/migrate-sdd` in its own session, from this log — done when the skill's design spec states the one-project cut, the park at `<project>/.agents/spec-v1/` for a colliding tree (S2), the checkpoint conversion of an open plan (S3), the per-capability controller handoff, and the scenario account.
+- [ ] **[N2]** Specify `/migrate-sdd` in its own session, from this log — done when the skill's design spec states the one-project cut, the park at `<project>/.agents/spec-v1/` for a colliding tree (S2), the checkpoint conversion of an open plan (S3), the per-capability controller handoff, the scenario account, and the suite choice Q2 settles. Do not start until Q2 is settled.

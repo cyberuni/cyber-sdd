@@ -20,3 +20,10 @@
 - Why: the Council corrected F2 (v1 already uses `<project>/.agents/spec/`) and F4 (convert plans to `repobuddy:checkpoint`).
 - Entries added: S2, S3.
 - Entries superseded: none. L4 and L9 corrected in place. L8 gained the migration consequence.
+
+## 2026-12-12
+
+- Changed: recorded what a v2 eval is, what the three v1 classification fields actually are, and left the suite choice open.
+- Why: the Council asked whether to translate Gherkin steps, whether to teach ACED to consume them now, and whether `concept`, `spec-type`, and `artifact-types` are a gap.
+- Entries added: L11–L15, Q2.
+- Entries superseded: none. N2 now waits on Q2.

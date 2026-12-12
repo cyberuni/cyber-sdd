@@ -7,7 +7,7 @@ implements:
 
 # SDD: the plugin's entry point
 
-`sdd` is the plugin's main entry point, `/sdd:sdd` (directed, the Council 2026-12-08, parent R221). It takes a request
+`sdd` is the plugin's main entry point, `/sdd:sdd` (pnpm install: `pnpm-cyber-sdd-2-sdd`) (directed, the Council 2026-12-08, parent R221). It takes a request
 (a prompt) or a direct edit the Council made to any set. It is not a router: it reads the request as prose, works out
 its intent, asks each set's controller what the intent implies for its set, and runs the workflows a lookup over their
 declarations lists (directed, the Council 2026-12-09, parent R227). `save` and `resume` are the only words it routes by.
@@ -22,7 +22,7 @@ took from the workflow keep their IDs, as moved from `implement-workflow.spec.md
 one takes the next ID above the workflow's, so an ID names one statement in either spec. In a moved statement,
 "the workflow" that talks with the Council or puts a question to it reads as this entry point (parent R227).
 
-- A1 (induced, from `SKILL.md`) The Council, which runs `/sdd:sdd` and owns the project's intent.
+- A1 (induced, from `SKILL.md`) The Council, which runs `/sdd:sdd` (pnpm install: `pnpm-cyber-sdd-2-sdd`) and owns the project's intent.
 
 ## Use cases
 
@@ -132,7 +132,7 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
 
 ### UC14 — Read a request and run the workflows it needs (A1)
 
-- **Trigger:** the Council runs `/sdd:sdd` with a prompt, or with a direct edit it made to a set.
+- **Trigger:** the Council runs `/sdd:sdd` (pnpm install: `pnpm-cyber-sdd-2-sdd`) with a prompt, or with a direct edit it made to a set.
 - **Entry node:** `A` in the arguments flowchart, then `Q` in the request flowchart.
 - **Entry points:** `/sdd:sdd <prompt>` (primary).
 - **Inputs:** the Council's words, the files it edited, the controllers' returns, and the workflows' declarations.

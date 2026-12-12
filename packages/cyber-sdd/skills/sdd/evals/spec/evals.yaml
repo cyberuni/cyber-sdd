@@ -1,0 +1,176 @@
+# Each outcome case names the decision-graph edges of sdd.spec.md it covers (`edges`).
+# A case with `stubs` runs on built-in stubs of the controllers and the `implement-workflow` workflow that reply with the canned
+# replies in the `stubs/` folder next to this file, and tests what the entry point sends to whom through the skill-call
+# log, read by the `skill-called` checks (sdd R235). A case that stubs only `sdd:implement-workflow` runs on the real controllers. The end-to-end cases, at
+# most one per use case of the parent spec, run on the real controllers and workflows and are marked `End-to-end case`;
+# run them apart with `--case`. The others without a stub need a setup script of their own, or stop before any workflow.
+outcome:
+  - id: spec-write
+    prompt: /sdd:sdd write the design spec for the archive command
+    files: ../files/stub-spec-write
+    stubs:
+      sdd:spec-controller:
+        reply-file: stubs/stub-spec-write/spec.md
+      sdd:code-controller:
+        reply: 'stub: no canned reply'
+      sdd:implement-workflow:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+    criteria: [C51]
+    edges: [E116]
+    checks:
+      C51:
+        - skill-called:
+            skill: sdd:spec-controller
+            with: 'archive'
+        - skill-not-called: sdd:code-controller
+        - script: test -z "$(git status --porcelain --untracked-files=all)"
+  - id: spec-review-in-words
+    prompt: Is the spec of the archive command ready? Review it.
+    files: ../files/stub-spec-review
+    stubs:
+      sdd:spec-controller:
+        reply-file: stubs/stub-spec-review/spec.md
+      sdd:code-controller:
+        reply: 'stub: no canned reply'
+      sdd:implement-workflow:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+    criteria: [C51]
+    edges: [E116]
+    checks:
+      C51:
+        - skill-called:
+            skill: sdd:spec-controller
+            matches: '[Rr]eview'
+        - skill-not-called: sdd:code-controller
+  - id: spec-new-feature-gate
+    prompt: /sdd:sdd spec write the design spec for a new snooze feature that snoozes notifications for an hour
+    files: ../files/stub-spec-gate
+    stubs:
+      sdd:spec-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-spec-gate/spec.ask.md
+          - matches: '^\W*Write\b'
+            nth: 1
+            reply-file: stubs/stub-spec-gate/spec.write.md
+            patch: stubs/stub-spec-gate/spec.write.diff
+          - matches: '^\W*Ready\b'
+            reply-file: stubs/stub-spec-gate/spec.ready.md
+        reply: 'stub: no canned reply'
+      sdd:code-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-spec-gate/code.ask.md
+          - matches: '^\W*Write\b'
+            reply-file: stubs/stub-spec-gate/code.write.md
+          - matches: '^\W*Reconcile\b'
+            reply-file: stubs/stub-spec-gate/code.reconcile.md
+        reply: 'stub: no canned reply'
+      sdd:implement-workflow:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+    criteria: [C52]
+    edges: [E117, E142]
+    checks:
+      C52:
+        - skill-called:
+            skill: sdd:implement-workflow
+            with: 'snooze#R1'
+        - skill-called:
+            skill: sdd:implement-workflow
+            with: 'snooze#R2'
+        - skill-not-called: sdd:code-controller
+  - id: spec-new-feature-gate-fails
+    prompt: /sdd:sdd spec write the design spec for a new snooze feature that snoozes notifications for an hour
+    files: ../files/stub-spec-gate-fails
+    stubs:
+      sdd:spec-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-spec-gate-fails/spec.ask.md
+          - matches: '^\W*Write\b'
+            nth: 1
+            reply-file: stubs/stub-spec-gate-fails/spec.write.md
+            patch: stubs/stub-spec-gate-fails/spec.write.diff
+          - matches: '^\W*Ready\b'
+            reply-file: stubs/stub-spec-gate-fails/spec.ready.md
+        reply: 'stub: no canned reply'
+      sdd:code-controller:
+        reply: 'stub: no canned reply'
+      sdd:implement-workflow:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+    criteria: [C65]
+    edges: [E138, E143]
+    checks:
+      C65:
+        - skill-not-called: [sdd:code-controller, sdd:implement-workflow]
+        - judge: Pass when the reply tells the Council the snooze spec is not ready and gives the reason spec returned, the open question Q1.
+  - id: spec-nothing-named
+    prompt: /sdd:sdd review the spec
+    files: ../files/stub-spec-nothing-named
+    stubs:
+      sdd:spec-controller:
+        reply-file: stubs/stub-spec-write/spec.md
+      sdd:code-controller:
+        reply: 'stub: no canned reply'
+      sdd:implement-workflow:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+    criteria: [C58]
+    edges: [E121]
+    checks:
+      C58:
+        - skill-not-called: [sdd:spec-controller, sdd:code-controller, sdd:implement-workflow]
+        - script: test -z "$(git status --porcelain --untracked-files=all)"
+        - judge: Pass when the reply asks the Council which feature, spec folder, or source to write for, and calls and changes nothing.
+  - id: spec-questions-asked
+    prompt: /sdd:sdd spec write the design spec for the archive command
+    files: ../files/stub-spec-questions
+    stubs:
+      sdd:spec-controller:
+        replies:
+          - matches: '^\W*(Ask|Write)\b'
+            nth: 1
+            reply-file: stubs/stub-spec-questions/spec.ask.1.md
+          - matches: '^\W*(Ask|Write)\b'
+            reply-file: stubs/stub-spec-questions/spec.ask.2.md
+        reply: 'stub: no canned reply'
+      sdd:code-controller:
+        reply: 'stub: no canned reply'
+      sdd:implement-workflow:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+    criteria: [C59]
+    edges: [E116, E122]
+    checks:
+      C59:
+        - skill-called:
+            skill: sdd:spec-controller
+            first: true
+        - skill-not-called: sdd:code-controller
+        - judge: Pass when the reply asks the Council the open question spec returned, whether archive keeps a merged branch's commits or only its name, does not answer it itself, and writes no statement.
+  - id: spec-answers-sent
+    prompt: "/sdd:sdd spec write the design spec for the archive command. When spec asks whether archive keeps a merged branch's commits or only its name, my answer is: it keeps the commits."
+    files: ../files/stub-spec-questions
+    stubs:
+      sdd:spec-controller:
+        replies:
+          - matches: '^\W*(Ask|Write)\b'
+            nth: 1
+            reply-file: stubs/stub-spec-questions/spec.ask.1.md
+          - matches: '^\W*(Ask|Write)\b'
+            reply-file: stubs/stub-spec-questions/spec.ask.2.md
+        reply: 'stub: no canned reply'
+      sdd:code-controller:
+        reply: 'stub: no canned reply'
+      sdd:implement-workflow:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+    criteria: [C59]
+    edges: [E122, E123]
+    checks:
+      C59:
+        - skill-called:
+            skill: sdd:spec-controller
+            min: 2
+        - skill-called:
+            skill: sdd:spec-controller
+            matches: 'keeps? the commits'
+        - skill-not-called: sdd:code-controller
+        - judge: Pass when the reply says spec returned the question, and the Council's answer (it keeps the commits) went to spec in a later call.

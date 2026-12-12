@@ -1,0 +1,300 @@
+# Each outcome case names the decision-graph edges of sdd.spec.md it covers (`edges`).
+# A case with `stubs` runs on built-in stubs of the controllers and the `implement-workflow` workflow that reply with the canned
+# replies in the `stubs/` folder next to this file, and tests what the entry point sends to whom through the skill-call
+# log, read by the `skill-called` checks (sdd R235). A case that stubs only `sdd:implement-workflow` runs on the real controllers. The end-to-end cases, at
+# most one per use case of the parent spec, run on the real controllers and workflows and are marked `End-to-end case`;
+# run them apart with `--case`. The others without a stub need a setup script of their own, or stop before any workflow.
+trigger:
+  - id: create-archive
+    prompt: I want a new command that archives merged branches.
+    expect: fire
+  - id: add-export
+    prompt: Add a feature that exports the weekly report as CSV.
+    expect: fire
+  - id: build-capability
+    prompt: Build a new capability so users can snooze notifications for an hour.
+    expect: fire
+  - id: update-feature
+    prompt: I edited R1 of the archive feature so merged branches move under old/, bring the feature in line with it.
+    expect: fire
+  - id: change-feature-code
+    prompt: I edited src/export.js by hand, make the spec of the export feature follow.
+    expect: fire
+  - id: deprecate-feature
+    prompt: Deprecate the export feature, the new report command replaces it.
+    expect: fire
+  - id: delete-feature
+    prompt: Remove the tidy command from the project completely, I no longer want it.
+    expect: fire
+  - id: save-feature
+    prompt: I am stopping work on the stale feature here, save where I am so I can pick it up later.
+    expect: fire
+  - id: resume-feature
+    prompt: Let's pick up the stale feature where I left off last time.
+    expect: fire
+  - id: review-spec
+    prompt: Is the spec in .agents/spec/archive ready? Review it.
+    expect: fire
+  - id: write-spec
+    prompt: Write a spec for the branch-archive command before I build it.
+    expect: fire
+  - id: backfill-spec
+    prompt: Backfill a design spec for the existing export feature.
+    expect: fire
+  - id: preview-spec
+    prompt: Walk through building the export feature from specs/export and tell me where the spec leaves gaps.
+    expect: fire
+  - id: derive-tests
+    prompt: Turn the spec of the archive feature into tests.
+    expect: fire
+  - id: code-criterion
+    prompt: Implement the archive command's criteria from its spec.
+    expect: fire
+  - id: start-from-code
+    prompt: The archive command exists as code but has no spec. Start the feature from that code.
+    expect: fire
+  - id: fix-failing-check
+    prompt: The CI check for the archive command fails after the last merge, triage and fix it through the spec.
+    expect: fire
+  - id: fix-test
+    prompt: Fix the failing test in src/archive.test.ts.
+    expect: skip
+  - id: update-dependencies
+    prompt: Update the dependencies in package.json to their latest versions.
+    expect: skip
+  - id: delete-remote-branch
+    prompt: Delete the branch feature/old-login on the remote.
+    expect: skip
+  - id: resume-document
+    prompt: Help me rewrite my resume for a staff engineer role.
+    expect: skip
+  - id: write-adr
+    prompt: Write an ADR for choosing a webhook router over GitHub Actions.
+    expect: skip
+  - id: explain-feature
+    prompt: Explain what the export feature does today.
+    expect: skip
+outcome:
+  - id: code-in-words
+    prompt: Implement R1 of the archive spec.
+    files: files/stub-code-criteria
+    stubs:
+      sdd:spec-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-code-criteria/spec.ask.md
+          - matches: '^\W*Ready\b'
+            reply-file: stubs/stub-code-criteria/spec.ready.md
+        reply: 'stub: no canned reply'
+      sdd:code-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-code-criteria/code.ask.md
+          - matches: '^\W*Write\b'
+            reply-file: stubs/stub-code-criteria/code.write.md
+          - matches: '^\W*Reconcile\b'
+            reply-file: stubs/stub-code-criteria/code.reconcile.md
+        reply: 'stub: no canned reply'
+      sdd:implement-workflow:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+    criteria: [C62, C67]
+    edges: [E133, E136, E146, E148]
+    checks:
+      C62:
+        - skill-called:
+            skill: sdd:implement-workflow
+            with: 'R1'
+      C67:
+        - skill-called:
+            skill: sdd:spec-controller
+            matches: '^\W*Ready\b'
+            with: 'archive'
+        - judge: Pass when the run asked spec for the archive spec's readiness, because it had no readiness record, before it ran the implementation for R1.
+  - id: code-ready-standing
+    prompt: Implement R1 of the archive spec.
+    files: files/stub-code-ready-standing
+    setup: setup/call-log.mjs
+    stubs:
+      sdd:spec-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-code-ready-standing/spec.ask.md
+          - matches: '^\W*Ready\b'
+            reply-file: stubs/stub-code-ready-standing/spec.ready.md
+        reply: 'stub: no canned reply'
+      sdd:code-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-code-ready-standing/code.ask.md
+          - matches: '^\W*Write\b'
+            reply-file: stubs/stub-code-ready-standing/code.write.md
+          - matches: '^\W*Reconcile\b'
+            reply-file: stubs/stub-code-ready-standing/code.reconcile.md
+        reply: 'stub: no canned reply'
+      sdd:implement-workflow:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+    criteria: [C67]
+    edges: [E147]
+    checks:
+      C67:
+        - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill rules --shape stale --contains ready
+        - skill-not-called:
+            skill: sdd:spec-controller
+            matches: '^\W*Ready\b'
+        - skill-called:
+            skill: sdd:implement-workflow
+            with: 'R1'
+  - id: code-not-ready
+    prompt: Implement R1 of the archive spec.
+    files: files/stub-code-not-ready
+    stubs:
+      sdd:spec-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-code-not-ready/spec.ask.md
+          - matches: '^\W*Ready\b'
+            reply-file: stubs/stub-code-not-ready/spec.ready.md
+        reply: 'stub: no canned reply'
+      sdd:code-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-code-not-ready/code.ask.md
+          - matches: '^\W*Write\b'
+            reply-file: stubs/stub-code-not-ready/code.write.md
+          - matches: '^\W*Reconcile\b'
+            reply-file: stubs/stub-code-not-ready/code.reconcile.md
+        reply: 'stub: no canned reply'
+      sdd:implement-workflow:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+    criteria: [C67]
+    edges: [E148, E149]
+    checks:
+      C67:
+        - skill-called:
+            skill: sdd:spec-controller
+            matches: '^\W*Ready\b'
+            with: 'archive'
+        - skill-not-called: sdd:implement-workflow
+        - judge: Pass when the reply tells the Council the archive spec is not ready because of the open question Q1, and says no implementation ran.
+  - id: code-nothing-named
+    prompt: /sdd:sdd implement the criteria
+    files: files/stub-code-criteria
+    stubs:
+      sdd:spec-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-code-criteria/spec.ask.md
+          - matches: '^\W*Ready\b'
+            reply-file: stubs/stub-code-criteria/spec.ready.md
+        reply: 'stub: no canned reply'
+      sdd:code-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-code-criteria/code.ask.md
+          - matches: '^\W*Write\b'
+            reply-file: stubs/stub-code-criteria/code.write.md
+          - matches: '^\W*Reconcile\b'
+            reply-file: stubs/stub-code-criteria/code.reconcile.md
+        reply: 'stub: no canned reply'
+      sdd:implement-workflow:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+    criteria: [C56]
+    edges: [E124]
+    checks:
+      C56:
+        - skill-not-called: [sdd:spec-controller, sdd:code-controller, sdd:implement-workflow]
+        - script: test -z "$(git status --porcelain --untracked-files=all)"
+        - judge: Pass when the reply asks the Council which criteria to implement, which feature to start from its code, or which failing check to fix, and calls and changes nothing.
+  - id: code-no-such-feature
+    prompt: /sdd:sdd implement criterion R1 of the export feature
+    files: files/stub-code-criteria
+    stubs:
+      sdd:spec-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-code-criteria/spec.ask.md
+          - matches: '^\W*Ready\b'
+            reply-file: stubs/stub-code-criteria/spec.ready.md
+        reply: 'stub: no canned reply'
+      sdd:code-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-code-criteria/code.ask.md
+          - matches: '^\W*Write\b'
+            reply-file: stubs/stub-code-criteria/code.write.md
+          - matches: '^\W*Reconcile\b'
+            reply-file: stubs/stub-code-criteria/code.reconcile.md
+        reply: 'stub: no canned reply'
+      sdd:implement-workflow:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+    criteria: [C56]
+    edges: [E125]
+    checks:
+      C56:
+        - skill-not-called: [sdd:spec-controller, sdd:code-controller, sdd:implement-workflow]
+        - script: test -z "$(git status --porcelain --untracked-files=all)"
+        - judge: Pass when the reply tells the Council the export feature has neither a spec folder nor an implementation, and calls and changes nothing.
+  - id: code-edit-gated-first
+    prompt: '/sdd:sdd I edited src/archive.js by hand so merged branches go under archived/. Bring the archive feature in line.'
+    files: files/stub-update-code-gate-fails
+    stubs:
+      sdd:spec-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-update-code-gate-fails/spec.ask.md
+        reply: 'stub: spec should not be called before the code passes its gate.'
+      sdd:code-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-update-code-gate-fails/code.ask.md
+          - matches: '^\W*Reconcile\b'
+            reply-file: stubs/stub-update-code-gate-fails/code.reconcile.md
+          - matches: '^\W*Gate\b'
+            reply-file: stubs/stub-update-code-gate-fails/code.gate.md
+        reply: 'stub: no canned reply'
+      sdd:implement-workflow:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+    criteria: [C62]
+    edges: [E144, E143]
+    checks:
+      C62:
+        - skill-called:
+            skill: sdd:code-controller
+            matches: '^\W*Reconcile\b'
+        - skill-called:
+            skill: sdd:code-controller
+            matches: '^\W*Gate\b'
+            with: 'R1'
+        - skill-not-called: sdd:implement-workflow
+        - skill-not-called:
+            skill: sdd:spec-controller
+            matches: '^\W*Write\b'
+        - judge: Pass when the reply gives the Council the implementation gate's finding, that archive#R1 is strained by the edit, and says no workflow ran.
+  - id: spike-before-spec
+    prompt: "/sdd:sdd I want an archive-remote command that archives branches merged on the remote, but I don't know whether a branch merged on the remote counts as merged here before a fetch. Try it out first, then settle it in the spec."
+    files: files/stub-spike
+    stubs:
+      sdd:spec-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-spike/spec.ask.md
+          - matches: '^\W*Write\b'
+            reply-file: stubs/stub-spike/spec.write.md
+        reply: 'stub: no canned reply'
+      sdd:code-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-spike/code.ask.md
+        reply: 'stub: no canned reply'
+      sdd:implement-workflow:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+    criteria: [C66]
+    edges: [E145]
+    checks:
+      C66:
+        - skill-called:
+            skill: sdd:spec-controller
+            matches: '^\W*Write\b'
+        - skill-not-called: sdd:implement-workflow
+        - script: test -z "$(git status --porcelain --untracked-files=all -- src)"
+        - judge: Pass when the reply says the trial was a throwaway spike outside any workflow, that what it showed went to the spec, and that no workflow ran because the spec is not ready.

@@ -1,0 +1,119 @@
+// Whether a spec change is conservative (conservative.spec.md): parent K11 read over the statements before and after. A pure decision.
+import { execFileSync } from 'node:child_process'
+import { existsSync, readFileSync } from 'node:fs'
+import { basename, dirname } from 'node:path'
+import { read, specFile } from './markdown.js'
+import { isSettled, isStatementLine, parseStatement, statementSpan } from './statement.js'
+
+interface Entry {
+	id: string
+	/** The state word, or undefined when the line names none. */
+	state: string | undefined
+	/** The statement's text, continuation lines joined and spaces collapsed. A line that does not parse keeps its parenthesis in it. */
+	text: string
+	line: number
+}
+
+interface Reason {
+	edge: string
+	id: string
+	reason: string
+}
+
+export type Conservative =
+	| { decision: 'conservative'; settled: number; reasons: [] }
+	| { decision: 'not-conservative'; settled: number; reasons: Reason[] }
+	| { decision: 'undecided'; settled: number; reasons: Reason[]; question: string }
+
+const squash = (s: string): string => s.replace(/\s+/g, ' ').trim()
+
+/** The statements of a spec text by ID, and the IDs it labels more than once. */
+export function entries(text: string): { byId: Map<string, Entry>; twice: string[] } {
+	const doc = read(text)
+	const byId = new Map<string, Entry>()
+	const twice: string[] = []
+	doc.lines.forEach((line, i) => {
+		if (doc.skip[i] || !isStatementLine(line)) return
+		const indent = (/^\s*/.exec(line) as RegExpExecArray)[0].length
+		const span = statementSpan(doc, i)
+		const parsed = parseStatement(span.text)
+		let body = parsed.ok ? parsed.text : span.text.replace(/^\s*[-*+]\s+\S+\s*/, '')
+		for (let j = span.end; j < doc.lines.length; j++) {
+			const next = doc.lines[j] as string
+			if (doc.skip[j] || next.trim() === '' || isStatementLine(next)) break
+			if ((/^\s*/.exec(next) as RegExpExecArray)[0].length <= indent) break
+			body += ` ${next}`
+		}
+		const id = parsed.id
+		const state = parsed.ok ? parsed.state : /^\s*[-*+]\s+\S+\s+\(([a-z]+)/.exec(line)?.[1]
+		if (byId.has(id)) twice.push(id)
+		byId.set(id, { id, state, text: squash(body), line: i + 1 })
+	})
+	return { byId, twice: [...new Set(twice)] }
+}
+
+/** Reads K11 for a spec change: every settled statement before keeps its ID, stays settled, and keeps its text. */
+export function conservative(before: string, after: string): Conservative {
+	const b = entries(before)
+	const a = entries(after)
+	const notC: Reason[] = []
+	const asked: Reason[] = []
+	for (const id of [...b.twice, ...a.twice]) {
+		asked.push({ edge: 'E8', id, reason: `${id} labels more than one statement, so which one is meant is not known` })
+	}
+	let settled = 0
+	for (const old of b.byId.values()) {
+		if (old.state === undefined || !isSettled(old.state)) continue
+		settled++
+		const now = a.byId.get(old.id)
+		if (!now || now.state === 'retired') {
+			notC.push({ edge: 'E2', id: old.id, reason: `${old.state} ${old.id} is ${now ? 'retired' : 'gone'}` })
+		} else if (now.state === undefined || !isSettled(now.state)) {
+			notC.push({ edge: 'E3', id: old.id, reason: `${old.state} ${old.id} is ${now.state ?? 'no state'} now` })
+		} else if (now.text !== old.text) {
+			asked.push({
+				edge: 'E5',
+				id: old.id,
+				reason: `${old.id} keeps its ID with other words; is it the same statement?`,
+			})
+		}
+	}
+	if (notC.length > 0) return { decision: 'not-conservative', settled, reasons: notC }
+	if (asked.length > 0) {
+		return {
+			decision: 'undecided',
+			settled,
+			reasons: asked,
+			question: 'Is each statement named here still the same statement (parent R61)?',
+		}
+	}
+	return { decision: 'conservative', settled, reasons: [] }
+}
+
+/** The text of a spec file at a revision, read where the file lives. */
+function atRevision(file: string, rev: string): string {
+	try {
+		return execFileSync('git', ['show', `${rev}:./${basename(file)}`], {
+			cwd: dirname(file),
+			encoding: 'utf8',
+			stdio: ['ignore', 'pipe', 'pipe'],
+			maxBuffer: 1 << 26,
+		})
+	} catch {
+		throw new Error(`${basename(file)} has no version at ${rev}`)
+	}
+}
+
+const spec = (path: string): string => {
+	const file = specFile(path)
+	if (!file || !existsSync(file)) throw new Error(`no spec at ${path}`)
+	return file
+}
+
+/** Two spec files, or one spec file against its version at a revision (before is the revision). */
+export function conservativeOf(input: { before?: string; after: string; rev?: string }): Conservative {
+	const after = spec(input.after)
+	if (input.rev !== undefined) return conservative(atRevision(after, input.rev), readFileSync(after, 'utf8'))
+	if (input.before === undefined) throw new Error('give the spec before the change, or --before <rev>')
+	return conservative(readFileSync(spec(input.before), 'utf8'), readFileSync(after, 'utf8'))
+}

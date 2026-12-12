@@ -4,7 +4,7 @@
 // instead of dropping out of a selection.
 
 /**
- * One owner's tests an edge carries: eval cases of a skill (`feature cases`), vitest tests (`vitest tests`), or an
+ * One owner's tests an edge carries: eval cases of a skill (`implement cases`), vitest tests (`vitest tests`), or an
  * integration test written on the edge (owner `integration`, the ID `<file>#<title>`).
  */
 export type EdgeTests = { owner: string; kind: 'cases' | 'tests'; ids: string[] }

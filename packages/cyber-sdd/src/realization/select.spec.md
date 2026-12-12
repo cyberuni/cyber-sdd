@@ -1,52 +1,52 @@
 ---
 implements:
   - ../../.agents/spec/README.md
-  - ../../skills/implement/implement.spec.md
+  - ../../skills/code-controller/code-controller.spec.md
 tests:
   - parse.test.ts
   - select.test.ts
-  - ../skill-scripts/implement/select.test.ts
+  - ../skill-scripts/code/select.test.ts
 ---
 
 # Select: the tests a design criterion involves
 
-The functional spec of the script `implement` runs as `scripts/select.mjs` (parent R192, R194; implement.spec.md E66,
+The functional spec of the script `code-controller` runs as `scripts/select.mjs` (parent R192, R194; code-controller.spec.md E66,
 E77). Given references to design criteria, it reads each feature's realization, `.agents/spec/<feature>/realization.md`,
-and prints, for each criterion, the edges of its collaboration graph and the tests those edges carry, so `implement`
+and prints, for each criterion, the edges of its collaboration graph and the tests those edges carry, so `code-controller`
 runs that filtered list and never picks tests by judgment. Given changed files or pieces, it prints the design
 criteria they touch. It needs no judgment, so it is its own piece, with its code in `src/realization/` and its
-criteria in its vitest tests (parent R194, R167); `implement` cites it from the realization.
+criteria in its vitest tests (parent R194, R167); `code-controller` cites it from the realization.
 
 The grammar of an edge line is the statement-line form of parent R199, and the script reads it strictly: a line it
 cannot parse is an error, never a silent gap in a selection.
 
-- A1 `implement`, which runs the script over the references it was given.
-- A2 The Council, which runs it by hand to see what a criterion rests on.
+- A1 (induced, from `select.ts`) `code-controller`, which runs the script over the references it was given.
+- A2 (induced, from `select.ts`) The Council, which runs it by hand to see what a criterion rests on.
 
 ## Use cases
 
 ### UC1 — Select the tests a design criterion involves (A1, A2)
 
-- **Trigger:** references to design criteria such as `feature#R1,R2`.
+- **Trigger:** references to design criteria such as `implement#R1,R2`.
 - **Entry node:** `Q` in the selection flowchart.
 - **Entry points:** `select.mjs [--design] <ref>...` (primary).
 - **Inputs:** the references, and the root holding `.agents/spec/`.
 - **Success:** one entry per referenced criterion, in the order given, holding its edges and the tests they carry, and
   the tests of all criteria without repeats, as JSON on stdout.
-- **serves:** feature#R7, feature#R102
+- **serves:** parent#R7, implement#R102
 - **Extensions:**
-  - UC1.1 A criterion has no section, or its feature has no realization: it is listed untraced, with no edges (E5).
-  - UC1.2 A reference is malformed: the script stops with a usage error and prints nothing (E2).
+  - UC1.1 (induced, from `select.ts`) A criterion has no section, or its feature has no realization: it is listed untraced, with no edges (E5).
+  - UC1.2 (induced, from `select.ts`) A reference is malformed: the script stops with a usage error and prints nothing (E2).
 
 ### UC2 — Find the design criteria a change touches (A1)
 
 - **Trigger:** `--touches` with changed files, `--since <rev>`, or pieces.
 - **Entry node:** `C` in the reverse-index flowchart.
-- **Entry points:** `select.mjs --touches ...` (primary).
+- **Entry points:** `select.mjs --touches [--edges] ...` (primary).
 - **Inputs:** the changed files or pieces, and every realization under the root.
-- **Success:** each design criterion with an edge the change stands on, the edges, and what matched each; the changed
-  files no edge stands on are listed apart.
-- **serves:** feature#R102
+- **Success:** each design criterion with an edge the change stands on; the changed files no edge stands on are listed
+  apart. The edges, and what matched each, are printed only with `--edges` (E18).
+- **serves:** implement#R102
 - **Extensions:** none, a change that touches no edge prints an empty list, and its files as unmatched.
 
 ### UC3 — Fail on a realization the grammar does not accept (A1, A2)
@@ -63,7 +63,7 @@ cannot parse is an error, never a silent gap in a selection.
 ```mermaid
 flowchart TD
   Q([References to design criteria])
-  Q -->|E1: each is feature#R1,R2, or a bare R2 after one| refs[The references, in order, without repeats]
+  Q -->|E1: each is implement#R1,R2, or a bare R2 after one| refs[The references, in order, without repeats]
   Q -->|E2: one is neither| use[A usage error, and nothing is printed]
   refs --> sec{Has the realization a section for the criterion?}
   sec -->|E3: yes| edges[Its edges in the order written, and the tests they carry]
@@ -84,34 +84,39 @@ flowchart TD
   P -->|E16: prose before the first section, or under Untraced| skip[Ignored]
 ```
 
-- E1 (directed; the Council 2026-12-03, Q135 D10; from parent R195): a reference is `feature#R1,R2`, as the Ask writes it
-  (`feature#R1, R2?` reaches the script as `feature#R1,` and `R2?`), and a bare `R2` belongs to the feature before it.
+- E1 (directed, the Council 2026-12-03, Q135 D10, from parent R195): a reference is `implement#R1,R2`, as the Ask writes it
+  (`implement#R1, R2?` reaches the script as `implement#R1,` and `R2?`), and a bare `R2` belongs to the feature before it.
   The key joining a criterion to its realization is the citation ID, never free text.
-- E2 (induced): a token that is not a reference, such as free text or a bare ID with no feature before it, is a usage
+- E2 (induced, from `select.ts`): a token that is not a reference, such as free text or a bare ID with no feature before it, is a usage
   error, and the script prints nothing.
-- E3 (directed; from implement.spec.md E66): a criterion with a section lists that section's edges in the order written,
-  and the tests each carries: eval cases of a skill (`feature cases`) or vitest tests (`vitest tests`).
-- E4 (induced): a test that several edges carry is listed once, with each edge it comes from.
-- E5 (directed; from implement.spec.md E68): a criterion with no section, or whose feature has no `realization.md`, is
+- E3 (directed, from code-controller.spec.md E66): a criterion with a section lists that section's edges in the order written,
+  and the tests each carries: eval cases of a skill (`implement cases`) or vitest tests (`vitest tests`).
+- E4 (induced, from `select.ts`): a test that several edges carry is listed once, with each edge it comes from.
+- E5 (directed, from code-controller.spec.md E68): a criterion with no section, or whose feature has no `realization.md`, is
   listed as untraced with no edges and no tests; the roll-up reads it `unevaluated`.
-- E6 (induced): the tests of all the criteria, without repeats, are listed as the set to run.
-- E7 (induced; from implement.spec.md E77): a changed file touches an edge whose callee is a script when the file is that
+- E6 (induced, from `select.ts`): the tests of all the criteria, without repeats, are listed as the set to run.
+- E7 (induced, from code-controller.spec.md E77): a changed file touches an edge whose callee is a script when the file is that
   script's path or sits under it.
-- E8 (induced; from implement.spec.md E77): a changed file touches an edge whose callee is a piece when the file sits
+- E8 (induced, from code-controller.spec.md E77): a changed file touches an edge whose callee is a piece when the file sits
   under the folder of the file the edge's cite links to.
-- E9 (induced): a changed file touches an edge whose source names it, as in `from src/verdicts/verdicts.ts gate`.
-- E10 (induced): a piece named with `--piece` touches the edges that call it.
-- E11 (induced): a changed file that no edge stands on is listed as unmatched, so a caller sees what the index did not
+- E9 (induced, from `select.ts`): a changed file touches an edge whose source names it, as in `from src/verdicts/verdicts.ts gate`.
+- E10 (induced, from `select.ts`): a piece named with `--piece` touches the edges that call it.
+- E11 (induced, from `select.ts`): a changed file that no edge stands on is listed as unmatched, so a caller sees what the index did not
   cover.
-- E12 (directed; the Council 2026-12-03, Q135 D14; from parent R199): an edge line is
+- E12 (directed, the Council 2026-12-03, Q135 D14, from parent R199): an edge line is
   `- R<n>-E<m> (<state>[, <source>]...) <caller> -> <callee>: [<cite>](<link>).`, ending in `Tests: <owner> cases|tests
   `<id>`, ...`, in `The script has no piece spec yet.`, or in nothing; or, for a piece outside this repository, in `:`
   and a note. An edge may instead end its callee in `integration test `<file>` `<title>`.`, which carries that test
   and cites no piece; the test is listed as an `integration` test with the ID `<file>#<title>`.
-- E13 (directed; from parent R199, R184): a line in a section that is not an edge line is an error naming the file and
+- E13 (directed, from parent R199, R184): a line in a section that is not an edge line is an error naming the file and
   line; the script never skips it.
-- E14 (induced): an edge whose ID names another criterion than its section, or an edge ID that appears twice, is an
+- E14 (induced, from `select.ts`): an edge whose ID names another criterion than its section, or an edge ID that appears twice, is an
   error.
-- E15 (induced): a `##` heading that is neither `<feature>#R<n>` of the feature whose folder holds the file nor
+- E15 (induced, from `select.ts`): a `##` heading that is neither `<feature>#R<n>` of the feature whose folder holds the file nor
   `Untraced`, or a section that appears twice, is an error.
-- E16 (induced): the prose before the first section, and under `## Untraced`, is not parsed.
+- E16 (induced, from `select.ts`): the prose before the first section, and under `## Untraced`, is not parsed.
+- E17 (assumed, Q226 O346): the key `parent` names the spec root's own criteria, as `parent#R6`: its realization is
+  `.agents/spec/realization.md`, read with every feature's, and an edge's cite in it stands on a path resolved from
+  `.agents/spec/`.
+- E18 (directed, the Council 2026-12-09, F152, from code-controller.spec.md E77): `--touches` prints only the criterion refs and the
+  unmatched files; the edges and what matched each (`via`) are printed only with `--edges`.

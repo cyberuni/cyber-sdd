@@ -1453,7 +1453,8 @@ test('sync leaves no scratch refs behind on the divergence path', () => {
 		const result = syncStore(clone, 'origin')
 		assert.equal(result.action, 'refuse') // the path under test was actually taken
 
-		const created = listRefs(clone).filter((r) => !before.includes(r))
+		// refs/notes/* come from a git wrapper such as git-ai that records a note per commit; sync does not create them
+		const created = listRefs(clone).filter((r) => !before.includes(r) && !r.startsWith('refs/notes/'))
 		assert.deepEqual(created, [], `sync created refs it should not have: ${created.join(', ')}`)
 		assert.deepEqual(
 			listRefs(clone).filter((r) => r.startsWith('refs/mission-graph-sync/')),

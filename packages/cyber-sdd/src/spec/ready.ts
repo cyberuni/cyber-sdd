@@ -1,0 +1,68 @@
+// Spec readiness (ready.spec.md, parent K14, R238): the deterministic check a design spec passes before any code is
+// built from it. It runs validate with --ready and keeps the findings in the sections the change touched, and every open
+// question, a pending conflict with a settled statement among them, whatever the sections. It judges nothing.
+import { readFileSync } from 'node:fs'
+import { read, section, specFile } from './markdown.js'
+import { ASSUMED, KEPT_OPEN, type Options, validate } from './validate.js'
+
+interface Reason {
+	check: string
+	line?: number
+	message: string
+}
+
+export interface Readiness {
+	file: string
+	/** The sections the check was scoped to, or `all`. */
+	sections: string[] | 'all'
+	ready: boolean
+	/** Each failing finding that counts, by its check (E1 to E4). */
+	reasons: Reason[]
+	/** The open questions the Council keeps open, which do not count (E5). */
+	keptOpen: string[]
+	/** The open questions that only ask to confirm an assumed statement, which do not count (E8). */
+	assumed: string[]
+}
+
+/** The checks that need judgment or a condition readiness does not give: never part of readiness (E6). */
+const NOT_READ = new Set(['V7', 'V8', 'V10', 'V11', 'V12'])
+
+/** UC1: whether the spec is ready, for the sections the change touched or for the whole spec. */
+export function readiness(path: string, opts: { sections?: string[]; kind?: Options['kind'] } = {}): Readiness {
+	const file = specFile(path)
+	if (!file) throw new Error(`no spec at ${path}`)
+	const doc = read(readFileSync(file, 'utf8'))
+	const scoped = opts.sections !== undefined && opts.sections.length > 0
+	const ranges = (opts.sections ?? []).map((title) => {
+		const r = section(doc, title)
+		if (!r) throw new Error(`the spec has no section ${title}`)
+		return r
+	})
+	// E3: a finding counts when the whole spec is read, when it names no line, or when its line is in a touched section.
+	const inScope = (line: number | undefined) =>
+		!scoped || line === undefined || ranges.some((r) => line >= r.from && line <= r.to)
+	const result = validate(file, { kind: opts.kind, ready: true })
+	const reasons: Reason[] = []
+	let keptOpen: string[] = []
+	let assumed: string[] = []
+	for (const c of result.checks) {
+		if (c.id === 'V9' && c.note)
+			for (const part of c.note.split('; ')) {
+				if (part.startsWith(KEPT_OPEN)) keptOpen = part.slice(KEPT_OPEN.length).split(', ')
+				if (part.startsWith(ASSUMED)) assumed = part.slice(ASSUMED.length).split(', ')
+			}
+		if (NOT_READ.has(c.id) || c.status !== 'fail') continue
+		// E4: an open question counts whatever sections the change touched.
+		for (const f of c.findings)
+			if (c.id === 'V9' || inScope(f.line))
+				reasons.push({ check: c.id, ...(f.line === undefined ? {} : { line: f.line }), message: f.message })
+	}
+	return {
+		file,
+		sections: scoped ? (opts.sections as string[]) : 'all',
+		ready: reasons.length === 0,
+		reasons,
+		keptOpen,
+		assumed,
+	}
+}

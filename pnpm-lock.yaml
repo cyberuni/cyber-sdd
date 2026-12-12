@@ -204,8 +204,8 @@ importers:
         specifier: ^26.0.0
         version: 26.6.11
       cyber-agentkit:
-        specifier: ^2.9.0
-        version: 2.17.0(clibuilder@12.4.1(js-yaml@4.3.3))
+        specifier: ^2.25.0
+        version: 2.25.0(clibuilder@12.4.1(js-yaml@4.3.3))
       husky:
         specifier: ^9.1.7
         version: 9.1.7
@@ -262,6 +262,9 @@ importers:
       typescript:
         specifier: ^7.0.2
         version: 7.0.2
+      universal-plugin:
+        specifier: ^0.24.2
+        version: 0.24.2
       vitest:
         specifier: ^5.0.0
         version: 5.1.2(@types/node@26.6.11)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
@@ -270,7 +273,7 @@ importers:
     dependencies:
       cyber-agentkit:
         specifier: ^2.1.0
-        version: 2.17.0(clibuilder@12.4.1(js-yaml@4.3.3))
+        version: 2.25.0(clibuilder@12.4.1(js-yaml@4.3.3))
     devDependencies:
       tsdown:
         specifier: ^0.23.0
@@ -2392,8 +2395,8 @@ packages:
     resolution: {integrity: sha512-0LrrStPOdJj+SPCCrGhzryycLjwcgUSHBtxNA8aIDxf0GLsRh1cKYhB00Gd1lDOS4yGH69+SNn13+TWbVHETFQ==}
     engines: {node: ^10 || ^12.20.0 || ^14.13.0 || >=15.0.0, npm: '>=7.0.0'}
 
-  cyber-agentkit@2.17.0:
-    resolution: {integrity: sha512-uZUPfcNii5PMLXyO+E+uTXBwFiJe3531oAENVhz8F9zngNUDABBuaL5za4/nApIniKaLPeOby5K1oqoWI7TN4A==}
+  cyber-agentkit@2.25.0:
+    resolution: {integrity: sha512-DAECNH7BAIoHF87Uj9s+wUKf4syJ/6Y6+T11F7bDU9iojEsHvoouDz8+T4V4DzbTqrBipfy8/7mJLo1bHcbrxQ==}
     engines: {node: ^22.12 || >=24}
     hasBin: true
     peerDependencies:
@@ -2628,6 +2631,7 @@ packages:
   dts-resolver@3.0.0:
     resolution: {integrity: sha512-1T1f+z+4tl9XD+m+0HBgWoL/nm0bOIffyWaUuUSBlFg/86IWvfx+wjNaO/ybU0AJzG9/Mi5hBUgGV6zCmWEN7Q==}
     engines: {node: ^22.18.0 || >=24.0.0}
+    deprecated: 'Deprecated: oxc-resolver now has a built-in .d.ts resolver. Use ResolverFactory#resolveDtsSync from oxc-resolver >= 11.25.0 instead. See https://github.com/sxzz/dts-resolver#migration'
     peerDependencies:
       oxc-resolver: '>=11.0.0'
     peerDependenciesMeta:
@@ -5877,7 +5881,7 @@ snapshots:
     dependencies:
       css-tree: 2.2.1
 
-  cyber-agentkit@2.17.0(clibuilder@12.4.1(js-yaml@4.3.3)):
+  cyber-agentkit@2.25.0(clibuilder@12.4.1(js-yaml@4.3.3)):
     optionalDependencies:
       clibuilder: 12.4.1(js-yaml@4.3.3)
 

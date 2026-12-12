@@ -28,7 +28,7 @@ makes no sense if a strain is a kind of connection.
 
 ```mermaid
 flowchart LR
-  spec["{ spec }"] --- conn(("connection")) --- impl["{ code, test, story }"]
+  spec["{ spec }"] --- conn(("connection")) --- impl["{ code, agent }"]
   conn -.- s1["strain on criterion b: incompleteness"]
   conn -.- s2["strain on criterion d: obligation"]
 ```
@@ -43,7 +43,7 @@ relation that must hold. It is never a handler and never a trigger. A handler ne
 each end that can change, and nothing makes those rules produce the same result. The settled state
 would then depend on which end moved first, and that is the loss of **confluence**.
 
-> A change to `{test}` **unsettles** the `{spec} ↔ {test}` connection. The connection is
+> A change to the implementation `{code, agent}` **unsettles** the `{spec} ↔ {code, agent}` connection. The connection is
 > **evaluated**. Either the relation **holds**, or **strain is raised**. The strain is
 > **discharged** at a discharge point, and the connection is **settled**.
 
@@ -84,7 +84,7 @@ the repair, never of the connection. Connections are undirected, and direction b
 the delta landed. Amending criteria restores a relation as legitimately as amending the
 implementation, which is why an upward repair needs an authority check rather than a prohibition.
 
-**downward repair**: the delta landed in `{code, test, story}`, and the repair is made there too.
+**downward repair**: the delta landed in `{code, agent}`, and the repair is made there too.
 The ordinary case.
 
 **upward repair**: the delta landed in the implementation set, and the repair is made on `{spec}`
@@ -93,8 +93,8 @@ graded rather than waved through.
 
 ```mermaid
 flowchart LR
-  d["delta lands in { code, test, story }"] --> q{"which end is repaired?"}
-  q -- "downward" --> dn["amend { code, test, story }"]
+  d["delta lands in { code, agent }"] --> q{"which end is repaired?"}
+  q -- "downward" --> dn["amend { code, agent }"]
   q -- "upward" --> up["amend criteria in { spec }, graded by owner"]
   dn --> ok["relation restored"]
   up --> ok
@@ -164,7 +164,7 @@ rung is identified across artifact types is open in truss.
 
 **functional spec** *(SDD 2)*: the rung below the design spec, kept beside the component it
 specifies. One component may serve several capabilities, so a functional spec is not one design
-spec's child or copy. The `spec` skill writes the design spec only.
+spec's child or copy. The `spec-controller` skill writes the design spec only.
 
 **split** *(SDD 2)*: dividing one design spec into a **parent** and **child** design specs, each
 child a narrower capability. A split stays on one rung, so a child is never the functional spec.

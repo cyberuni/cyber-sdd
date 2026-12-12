@@ -1,0 +1,12 @@
+diff --git a/.agents/spec/stale/README.md b/.agents/spec/stale/README.md
+index c01ed3c..2180869 100644
+--- a/.agents/spec/stale/README.md
++++ b/.agents/spec/stale/README.md
+@@ -14,3 +14,7 @@ Developers keep branches around that nobody touches again, and the branch list h
+ 
+ - R1 (approved, G1): when a branch's last commit is more than 90 days old, `stale` lists its name.
+ - R2 (approved, G1): `stale` lists the branches oldest first.
++
++## References
++
++- [stale](../../../docs/stale.md)

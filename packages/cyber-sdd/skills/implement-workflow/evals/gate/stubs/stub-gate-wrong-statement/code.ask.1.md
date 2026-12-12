@@ -1,0 +1,1 @@
+The check of archive#R3 fails: expected the names sorted by merge date, received them unsorted. A branch carries no merge date; the approved AR2 fixes a branch's shape as a name and a merged flag. R3 (assumed) cannot hold.

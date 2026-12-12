@@ -1,24 +1,65 @@
 // The deterministic verdict rules (parent spec R184) as a CLI. It parses arguments and prints JSON; the rules are in src/verdicts/.
 // This is the one shared source (R201): the table of subcommands. Each skill's own entry, src/skill-scripts/rules/<skill>.ts,
 // serves only the subcommands its skill text calls (R202); any other is the usual usage error.
-// Full usage: rules.mjs roll-up [--thin] <verdict>... | gate <verdict>... | hash --input <path>... | stale --recorded <the row's Inputs cell>
+// Full usage: rules.mjs validate <spec path> [--kind child|standalone] [--ready] [--review-since <rev>] [--split <commit>] [--tests <path>]... (src/spec/validate.spec.md)
+//   | lint <file> | statement "<line>" (statement.spec.md) | next-id <file> <prefix> [--also <file>]... (ids.spec.md) | repair --a <state> [--a-date <d>] --b <state> [--b-date <d>] [--evidence a|b|both|none] (repair.spec.md)
+//   | conservative <before spec> <after spec> | conservative <spec> --before <rev> (conservative.spec.md)
+//   | deprecate <spec path> [--replaced-by <feature>] (deprecate.spec.md) | facts <spec path> (facts.spec.md)
+//   | record functional|design|thin --file <path> --criterion <id> ... (record.spec.md) | roll-up [--thin] <verdict>... | gate [--script pass|fail] [--row <standing>:<run>]... <verdict>... | hash --input <path>...
+//   | stale --recorded <the row's Inputs cell> | stale --file <record> --marks | stale --file <record> --criterion <id> | stale --file <record> --ready --spec <spec> (read.spec.md)
+//   | ready <spec> [--sections <title>,<title>...] [--kind child|standalone] (src/spec/ready.spec.md) | record ready --file <record> --spec <spec> [--sections ...]
 //   | already-failing --base <verdict|none> --touched <yes|no> | flaky --result pass|fail ...
+//   | leftovers <feature> [--file <removed path>]... [--in spec,code,test,document,realization,verdict] (delete/leftovers.spec.md)
+//   | revisions --criterion <ID> --check "<failing check>" [--feature <name>] (src/implement/revisions.spec.md)
+//   | changes <feature> [--since <rev>] (src/sdd/changes.spec.md) | save-facts <feature> [--branch <name>] (src/sdd/save-facts.spec.md)
+//   | workflows <set>... [--skills <dir>] (src/workflows/lookup.spec.md)
 //   | next --standing <verdict|none> --run <verdict> | config get <key> | config set <key> <value> [--user]
 import { execFileSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
 import { homedir } from 'node:os'
+import { dirname, relative, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { findLeftovers, KINDS, type Kind } from '../delete/leftovers.js'
+import { revisions } from '../implement/revisions.js'
+import { changes } from '../sdd/changes.js'
+import { saveFacts } from '../sdd/save-facts.js'
+import { conservativeOf } from '../spec/conservative.js'
+import { deprecate } from '../spec/deprecate.js'
+import { facts } from '../spec/facts.js'
+import { nextId } from '../spec/ids.js'
+import { specFile } from '../spec/markdown.js'
+import { readiness } from '../spec/ready.js'
+import { type Evidence, parseSide, repair } from '../spec/repair.js'
+import { isStatementLine, lint, parseStatement } from '../spec/statement.js'
+import { validate } from '../spec/validate.js'
+import { type CheckBase, type CheckKind, type CheckRun, checkVerdict, isCheckBase } from '../verdicts/check.js'
+import { compareFiles } from '../verdicts/compare.js'
 import { type ConfigLocation, getConfig, isKey, setConfig } from '../verdicts/config.js'
 import { formatInputs, hashInputs, parseInputs, staleness } from '../verdicts/hash.js'
+import { knownIssues, markStaleness, readinessStaleness, verdictRowStaleness } from '../verdicts/read.js'
+import { writeRow } from '../verdicts/record.js'
 import {
 	alreadyFailing,
 	type BaseVerdict,
+	decideGate,
 	flakyRerun,
-	gate,
+	type GateRow,
 	isVerdict,
 	nextVerdict,
 	rollUp,
 	type Verdict,
 } from '../verdicts/verdicts.js'
-import { one, parse, UsageError } from './cli.js'
+import { lookup, readDeclarations } from '../workflows/lookup.js'
+import { Failed, one, parse, UsageError } from './cli.js'
+
+/** A failure of a rule's own code (a missing file, a bad name) is the caller's usage error. */
+function guard<T>(run: () => T): T {
+	try {
+		return run()
+	} catch (e) {
+		throw new UsageError(e instanceof Error ? e.message : String(e))
+	}
+}
 
 function verdict(v: string | undefined): Verdict {
 	if (v === undefined || !isVerdict(v)) throw new UsageError(`unknown verdict: ${v ?? '(missing)'}`)
@@ -27,6 +68,24 @@ function verdict(v: string | undefined): Verdict {
 
 function base(v: string | undefined): BaseVerdict {
 	return v === 'none' ? 'none' : verdict(v)
+}
+
+/** `--sections <title>,<title>`, repeatable: the `##` sections a change touched. */
+function sectionsOf(flags: Map<string, string[]>): string[] | undefined {
+	const all = (flags.get('sections') ?? []).flatMap((v) => v.split(',')).map((t) => t.trim())
+	return all.length > 0 ? all.filter((t) => t !== '') : undefined
+}
+
+/** A design spec as a readiness row names it: its README.md, from the current folder, so a row never hashes its own record. */
+function specPath(path: string): string {
+	return relative(process.cwd(), resolve(specFile(path) ?? path))
+}
+
+function kindOf(flags: Map<string, string[]>): 'child' | 'standalone' | undefined {
+	const kind = flags.has('kind') ? one(flags, 'kind') : undefined
+	if (kind !== undefined && kind !== 'child' && kind !== 'standalone')
+		throw new UsageError('--kind is child or standalone')
+	return kind
 }
 
 function location(): ConfigLocation {
@@ -46,7 +105,21 @@ export const commands = {
 		const { flags, rest } = parse(args, ['thin'])
 		return rollUp(rest.map(verdict), flags.has('thin'))
 	},
-	gate: (args: Args) => gate(args.map(verdict)),
+	gate: (args: Args) => {
+		const { flags, rest } = parse(args)
+		const script = flags.has('script') ? one(flags, 'script') : undefined
+		if (script !== undefined && script !== 'pass' && script !== 'fail') throw new UsageError('--script is pass or fail')
+		const rows = (flags.get('row') ?? []).map((r): GateRow => {
+			const [standing, run, ...more] = r.split(':')
+			if (more.length > 0 || run === undefined) throw new UsageError(`--row is <standing>:<run>, got ${r}`)
+			return { standing: base(standing), run: verdict(run) }
+		})
+		return decideGate({
+			verdicts: rest.map(verdict),
+			rows: flags.has('row') ? rows : undefined,
+			scriptPassed: script === undefined ? undefined : script === 'pass',
+		})
+	},
 	hash: (args: Args) => {
 		const { flags } = parse(args)
 		const inputs = flags.get('input') ?? []
@@ -54,7 +127,23 @@ export const commands = {
 		return { inputs: formatInputs(hashInputs(process.cwd(), inputs)) }
 	},
 	stale: (args: Args) => {
-		const { flags } = parse(args)
+		const { flags } = parse(args, ['marks', 'ready'])
+		if (flags.has('file')) {
+			const file = one(flags, 'file')
+			if (flags.has('ready')) {
+				if (flags.has('marks') || flags.has('criterion'))
+					throw new UsageError('stale --ready takes --spec, not --marks or --criterion')
+				return guard(() => ({ file, ...readinessStaleness(process.cwd(), file, specPath(one(flags, 'spec'))) }))
+			}
+			if (flags.has('marks') === flags.has('criterion')) {
+				throw new UsageError('stale --file takes --marks, --criterion <id>, or --ready --spec <spec>')
+			}
+			return guard(() =>
+				flags.has('marks')
+					? { file, ...markStaleness(process.cwd(), file) }
+					: { file, ...verdictRowStaleness(process.cwd(), file, one(flags, 'criterion')) },
+			)
+		}
 		// A row that records only a commit, written before R196, has no hashes to compare: stale and unknown.
 		const recorded = flags.has('recorded') ? one(flags, 'recorded') : ''
 		if (recorded === '' && !flags.has('commit') && !flags.has('recorded')) {
@@ -76,6 +165,200 @@ export const commands = {
 		})
 		const needed = Number(getConfig('flakyReruns', location()).value)
 		return flakyRerun(results, needed)
+	},
+	check: (args: Args) => {
+		const { flags } = parse(args)
+		const kind = one(flags, 'kind')
+		if (kind !== 'test' && kind !== 'eval') throw new UsageError('--kind is test or eval')
+		const run = one(flags, 'run')
+		if (!['pass', 'fail', 'error', 'none'].includes(run)) throw new UsageError('--run is pass, fail, error, or none')
+		const reruns = (flags.get('rerun') ?? []).map((r) => {
+			if (r !== 'pass' && r !== 'fail') throw new UsageError(`--rerun is pass or fail, got ${r}`)
+			return r === 'pass'
+		})
+		const baseFlag = flags.has('base') ? one(flags, 'base') : undefined
+		if (baseFlag !== undefined && !isCheckBase(baseFlag)) throw new UsageError(`unknown base: ${baseFlag}`)
+		const touched = flags.has('touched') ? one(flags, 'touched') : undefined
+		if (touched !== undefined && touched !== 'yes' && touched !== 'no') throw new UsageError('--touched is yes or no')
+		return guard(() =>
+			checkVerdict({
+				kind: kind as CheckKind,
+				run: run as CheckRun,
+				reruns,
+				base: baseFlag as CheckBase | undefined,
+				touched: touched === undefined ? undefined : touched === 'yes',
+			}),
+		)
+	},
+	'known-issues': (args: Args) => {
+		if (args.length === 0) throw new UsageError('known-issues takes a record file or a folder, once or more')
+		const found = guard(() => knownIssues(process.cwd(), args))
+		return { count: found.length, knownIssues: found }
+	},
+	compare: (args: Args) => {
+		const { flags, rest } = parse(args)
+		const rev = flags.has('before') ? one(flags, 'before') : undefined
+		if (rev !== undefined && rest.length !== 1) throw new UsageError('compare --before <rev> takes the one record')
+		if (rev === undefined && rest.length !== 2) {
+			throw new UsageError('compare takes the record before and after, or a record and --before <rev>')
+		}
+		const after = rest[rev === undefined ? 1 : 0] as string
+		return guard(() => compareFiles({ before: rest[0], after, rev }))
+	},
+	leftovers: (args: Args) => {
+		const { flags, rest } = parse(args)
+		const [feature] = rest
+		if (feature === undefined || rest.length !== 1) throw new UsageError('leftovers takes the deleted feature')
+		const kinds = flags.has('in') ? one(flags, 'in').split(',') : [...KINDS]
+		const unknown = kinds.filter((k) => !(KINDS as readonly string[]).includes(k))
+		if (unknown.length > 0) throw new UsageError(`--in names kinds from ${KINDS.join(', ')}, not ${unknown.join(', ')}`)
+		const result = guard(() => findLeftovers(process.cwd(), feature, flags.get('file') ?? [], kinds as Kind[]))
+		if (!result.clean) throw new Failed(result)
+		return result
+	},
+	revisions: (args: Args) => {
+		const { flags } = parse(args)
+		const feature = flags.has('feature') ? one(flags, 'feature') : undefined
+		return guard(() =>
+			revisions(process.cwd(), { criterion: one(flags, 'criterion'), check: one(flags, 'check'), feature }),
+		)
+	},
+	changes: (args: Args) => {
+		const { flags, rest } = parse(args)
+		const [feature] = rest
+		if (feature === undefined || rest.length !== 1) throw new UsageError('changes takes the feature')
+		return guard(() => changes(process.cwd(), feature, flags.has('since') ? one(flags, 'since') : undefined))
+	},
+	workflows: (args: Args) => {
+		const { flags, rest } = parse(args)
+		if (rest.length === 0) throw new UsageError('workflows takes one or more sets, such as spec or code')
+		// The plugin's skills folder: two levels above this script's own folder (skills/<skill>/scripts/rules.mjs).
+		const skills = flags.has('skills')
+			? resolve(one(flags, 'skills'))
+			: resolve(dirname(fileURLToPath(import.meta.url)), '../..')
+		const sets = guard(() => lookup(readDeclarations(skills), rest))
+		const run = [...new Set(sets.flatMap((s) => s.workflows.map((w) => w.workflow)))]
+		return { sets, run }
+	},
+	'save-facts': (args: Args) => {
+		const { flags, rest } = parse(args)
+		const [feature] = rest
+		if (feature === undefined || rest.length !== 1) throw new UsageError('save-facts takes the feature')
+		return guard(() => saveFacts(process.cwd(), feature, flags.has('branch') ? one(flags, 'branch') : undefined))
+	},
+	record: (args: Args) => {
+		const { flags, rest } = parse(args, ['remove'])
+		const kind = rest[0]
+		if (kind !== 'functional' && kind !== 'design' && kind !== 'thin' && kind !== 'ready') {
+			throw new UsageError('record takes functional, design, thin, or ready')
+		}
+		const optional = (name: string) => (flags.has(name) ? one(flags, name) : undefined)
+		if (kind === 'ready') {
+			// ready.spec.md UC1, record.spec.md E26: only a passing check is recorded, and the script checks it itself.
+			const file = one(flags, 'file')
+			const spec = one(flags, 'spec')
+			const sections = sectionsOf(flags)
+			const check = guard(() => readiness(spec, { sections, kind: kindOf(flags) }))
+			if (!check.ready) throw new Failed({ recorded: false, ...check })
+			return guard(() => ({ readiness: check, ...writeRow({ file, kind, spec: specPath(check.file), sections }) }))
+		}
+		try {
+			return writeRow({
+				file: one(flags, 'file'),
+				kind,
+				criterion: one(flags, 'criterion'),
+				verdict: optional('verdict'),
+				case: optional('case'),
+				judged: optional('judged'),
+				judge: optional('judge'),
+				unsettled: optional('unsettled'),
+				reason: optional('reason'),
+				found: optional('found'),
+				inputs: flags.get('input'),
+				remove: flags.has('remove'),
+			})
+		} catch (e) {
+			throw new UsageError(e instanceof Error ? e.message : String(e))
+		}
+	},
+	ready: (args: Args): unknown => {
+		const { flags, rest } = parse(args)
+		const path = rest[0]
+		if (path === undefined || rest.length !== 1) throw new UsageError('ready takes a spec path')
+		const result = guard(() => readiness(path, { sections: sectionsOf(flags), kind: kindOf(flags) }))
+		if (!result.ready) throw new Failed(result)
+		return result
+	},
+	validate: (args: Args): unknown => {
+		const { flags, rest } = parse(args, ['ready'])
+		const path = rest[0]
+		if (path === undefined) throw new UsageError('validate takes a spec path')
+		const kind = flags.has('kind') ? one(flags, 'kind') : undefined
+		if (kind !== undefined && kind !== 'child' && kind !== 'standalone')
+			throw new UsageError('--kind is child or standalone')
+		const result = guard(() =>
+			validate(path, {
+				kind,
+				ready: flags.has('ready'),
+				reviewSince: flags.has('review-since') ? one(flags, 'review-since') : undefined,
+				split: flags.has('split') ? one(flags, 'split') : undefined,
+				tests: flags.get('tests'),
+			}),
+		)
+		if (!result.ok) throw new Failed(result)
+		return result
+	},
+	lint: (args: Args): unknown => {
+		const file = args[0]
+		if (file === undefined) throw new UsageError('lint takes a file')
+		const result = guard(() => ({ file, ...lint(readFileSync(file, 'utf8')) }))
+		if (result.malformed.length > 0) throw new Failed(result)
+		return result
+	},
+	statement: (args: Args): unknown => {
+		const line = args[0]
+		if (line === undefined || !isStatementLine(line))
+			throw new UsageError('statement takes one statement line, "- <ID> (<state>) <text>"')
+		const result = parseStatement(line)
+		if (!result.ok) throw new Failed(result)
+		return result
+	},
+	'next-id': (args: Args): unknown => {
+		const { flags, rest } = parse(args)
+		const [file, prefix] = rest
+		if (file === undefined || prefix === undefined) throw new UsageError('next-id takes a file and a prefix')
+		return guard(() => nextId(file, prefix, flags.get('also')))
+	},
+	repair: (args: Args): unknown => {
+		const { flags } = parse(args)
+		const evidence = flags.has('evidence') ? one(flags, 'evidence') : 'none'
+		if (!['a', 'b', 'both', 'none'].includes(evidence)) throw new UsageError('--evidence is a, b, both, or none')
+		const side = (n: 'a' | 'b') =>
+			guard(() => parseSide(one(flags, n), flags.has(`${n}-date`) ? one(flags, `${n}-date`) : undefined))
+		return repair(side('a'), side('b'), evidence as Evidence)
+	},
+	conservative: (args: Args): unknown => {
+		const { flags, rest } = parse(args)
+		const rev = flags.has('before') ? one(flags, 'before') : undefined
+		if (rev !== undefined && rest.length !== 1)
+			throw new UsageError('conservative --before <rev> takes the one spec path')
+		if (rev === undefined && rest.length !== 2)
+			throw new UsageError('conservative takes the spec before and after, or a spec and --before <rev>')
+		const after = rest[rev === undefined ? 1 : 0] as string
+		return guard(() => conservativeOf({ before: rest[0], after, rev }))
+	},
+	deprecate: (args: Args): unknown => {
+		const { flags, rest } = parse(args)
+		const path = rest[0]
+		if (path === undefined) throw new UsageError('deprecate takes the design spec path')
+		const file = specFile(path)
+		if (!file) throw new UsageError(`no spec at ${path}`)
+		return guard(() => deprecate(file, flags.has('replaced-by') ? one(flags, 'replaced-by') : undefined))
+	},
+	facts: (args: Args): unknown => {
+		const path = args[0]
+		if (path === undefined) throw new UsageError('facts takes a spec path')
+		return guard(() => facts(path))
 	},
 	next: (args: Args) => {
 		const { flags } = parse(args)

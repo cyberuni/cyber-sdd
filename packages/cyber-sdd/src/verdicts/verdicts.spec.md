@@ -1,7 +1,7 @@
 ---
 implements:
   - ../../.agents/spec/README.md
-  - ../../skills/implement/implement.spec.md
+  - ../../skills/code-controller/code-controller.spec.md
 tests:
   - verdicts.test.ts
   - ../skill-scripts/rules.test.ts
@@ -9,14 +9,14 @@ tests:
 
 # Verdicts: the rules that turn results into verdicts
 
-The functional spec of the rules `implement` and `feature` run as `scripts/rules.mjs roll-up`, `gate`,
-`already-failing`, `flaky`, and `next` (parent R174, R181, R172, R173, R176, R177, R182, R203, R210). They need no
+The functional spec of the rules `code-controller` and `implement-workflow` run as `scripts/rules.mjs roll-up`, `gate`,
+`already-failing`, `flaky`, `next`, and `gate --script --row` (parent R174, R181, R172, R173, R176, R177, R182, R203, R210). They need no
 judgment: an agent decides which criteria a change touches and what a check returned, and these rules decide the rest.
 So they are their own piece, with their code in `src/verdicts/verdicts.ts` and their criteria in its vitest tests
 (parent R194).
 
-- A1 `implement`, which rolls up, gates, and decides what a failure is charged to.
-- A2 `feature`, which runs the gate over the verdicts `implement` returns.
+- A1 (induced, from `verdicts.ts`) `code-controller`, which rolls up, gates, and decides what a failure is charged to.
+- A2 (induced, from `verdicts.ts`) `implement-workflow`, which runs the gate over the verdicts `code-controller` returns.
 
 ## Use cases
 
@@ -28,7 +28,7 @@ So they are their own piece, with their code in `src/verdicts/verdicts.ts` and t
 - **Inputs:** the verdicts of the functional criteria mapped to the design criterion, and whether the Oracle marked its
   coverage thin.
 - **Success:** the design criterion's verdict, and whether it is untraced or thin.
-- **serves:** feature#R7, feature#R102
+- **serves:** parent#R7, implement#R102
 - **Extensions:** none.
 
 ### UC2 — Decide whether a set of verdicts passes the gate (A1, A2)
@@ -38,7 +38,7 @@ So they are their own piece, with their code in `src/verdicts/verdicts.ts` and t
 - **Entry points:** `rules.mjs gate <verdict>...` (primary).
 - **Inputs:** the verdicts.
 - **Success:** whether the gate passes, and the verdicts that block it.
-- **serves:** feature#R7, feature#R102
+- **serves:** parent#R7, implement#R102
 - **Extensions:** none.
 
 ### UC3 — Decide whether a failure was already there (A1)
@@ -50,7 +50,7 @@ So they are their own piece, with their code in `src/verdicts/verdicts.ts` and t
   touched any of its inputs.
 - **Success:** whether the failure is already there, so it is marked `known-failing` and does not fail the gate, or is
   the change's own.
-- **serves:** feature#R102
+- **serves:** implement#R102
 - **Extensions:** none.
 
 ### UC4 — Decide whether a flaky criterion leaves flaky (A1)
@@ -60,7 +60,7 @@ So they are their own piece, with their code in `src/verdicts/verdicts.ts` and t
 - **Entry points:** `rules.mjs flaky --result pass|fail ...` (primary).
 - **Inputs:** the result of each rerun, in order; the number needed is `flakyReruns` from the config.
 - **Success:** `passing` or `flaky`, with the number needed and run.
-- **serves:** feature#R102
+- **serves:** implement#R102
 - **Extensions:** none.
 
 ### UC5 — Decide what a row reads after its check runs again (A1)
@@ -70,7 +70,19 @@ So they are their own piece, with their code in `src/verdicts/verdicts.ts` and t
 - **Entry points:** `rules.mjs next --standing <verdict|none> --run <verdict>` (primary).
 - **Inputs:** the standing verdict and the run's verdict.
 - **Success:** the verdict the row reads now, the run's verdict beside it, and the issue it cleared, if any.
-- **serves:** feature#R102
+- **serves:** implement#R102
+- **Extensions:** none.
+
+### UC6 — Decide a whole gate in one call (A1)
+
+- **Trigger:** the gate runs over the verdicts of the referenced functional criteria, some with a standing row.
+- **Entry node:** `D` in the gate-decision flowchart.
+- **Entry points:** `rules.mjs gate [--script pass|fail] [--row <standing>:<run>]... <verdict>...` (primary).
+- **Inputs:** the verdicts of the criteria without a standing row, each standing row's verdict with the verdict its
+  check gave now, and whether the project's verify or test script passed.
+- **Success:** whether the gate passes, the verdicts that block it, each standing row's verdict now, and that the script
+  failed when it did.
+- **serves:** parent#R7, implement#R102
 - **Extensions:** none.
 
 ## Decision graph
@@ -101,33 +113,43 @@ flowchart TD
   N -->|E15: known-issue, and the run holds| cl[holds, noting the cleared issue]
   N -->|E16: known-issue, and the run does not hold| kk[known-issue]
   N -->|E17: any other, or none| rn[The run's verdict]
+  D([A gate over verdicts, standing rows, and the script])
+  D -->|E19: a standing row| nx[Its verdict is decided first, as the next-verdict flowchart says, and joins the others]
+  D -->|E18: the script failed| sf[The gate fails, whatever the verdicts]
+  D -->|E20: no flag| plain[As G: the verdicts alone]
 ```
 
-- E1 (directed; from parent R174): a design criterion reads the worst verdict mapped to it, in the order `strained`,
+- E1 (directed, from parent R174): a design criterion reads the worst verdict mapped to it, in the order `strained`,
   `flaky`, `unevaluated`, `declined`, then `known-failing` and `known-issue`, then `holds`, whatever order they arrive
   in.
-- E2 (directed; from parent R181): `known-issue` ranks just above `known-failing`, so a mix of the two reads
+- E2 (directed, from parent R181): `known-issue` ranks just above `known-failing`, so a mix of the two reads
   `known-issue` and is still listed on resume.
-- E3 (directed; from parent R112, R174): a design criterion with no mapping row reads `unevaluated` and untraced.
-- E4 (directed; from parent R185): a row marked thin reads `unevaluated` whatever its verdicts, is traced, and does not
+- E3 (directed, from parent R112, R174): a design criterion with no mapping row reads `unevaluated` and untraced.
+- E4 (directed, from parent R185): a row marked thin reads `unevaluated` whatever its verdicts, is traced, and does not
   pass the gate.
-- E5 (directed; from parent R112, R172, R173): `holds`, `known-failing`, and `known-issue` pass the gate, and an empty
+- E5 (directed, from parent R112, R172, R173, `code-controller.spec.md` E46, E60): `holds`, `known-failing`, and `known-issue` pass the gate, and an empty
   gate passes.
-- E6 (directed; from parent R112, R172): `strained`, `flaky`, `unevaluated`, and `declined` do not pass, so the gate
+- E6 (directed, from parent R112, R172, `code-controller.spec.md` E47 to E49, E59): `strained`, `flaky`, `unevaluated`, and `declined` do not pass, so the gate
   fails and names them.
-- E7 (directed; from parent R13): a criterion that held at the base fails because of the change.
-- E8 (directed; from parent R103): a criterion that was `strained` or `known-failing` at the base was already failing.
-- E9 (directed; from parent R176): with no base verdict, a failure is already there only when the change touched none
+- E7 (directed, from parent R13, `code-controller.spec.md` E38): a criterion that held at the base fails because of the change.
+- E8 (directed, from parent R103, `code-controller.spec.md` E37): a criterion that was `strained` or `known-failing` at the base was already failing.
+- E9 (directed, from parent R176, `code-controller.spec.md` E41 to E43, E61): with no base verdict, a failure is already there only when the change touched none
   of the criterion's inputs; a stale `unevaluated` row counts as no base verdict.
-- E10 (directed; the Council 2026-12-03, Q154 O168; from parent R203): a `flaky` base is not already failing: the
+- E10 (directed, the Council 2026-12-03, Q154 O168, from parent R203): a `flaky` base is not already failing: the
   reruns decide, and a failure on every rerun is charged to the change.
-- E11 (directed; the Council 2026-12-03, Q157 O175; from parent R210): a `known-issue` or `declined` base is already
+- E11 (directed, the Council 2026-12-03, Q157 O175, from parent R210): a `known-issue` or `declined` base is already
   failing, since the Council accepted that failure.
-- E12 (directed; from parent R172): a `flaky` criterion leaves `flaky` only when its check, run on its own the needed
+- E12 (directed, from parent R172, `code-controller.spec.md` E55): a `flaky` criterion leaves `flaky` only when its check, run on its own the needed
   number of times in a row, passes every time.
-- E13 (directed; from parent R172): any failure keeps it `flaky`, and so does a short series or none.
-- E14 (directed; from parent R177): a `declined` row stays `declined`, the run's verdict beside it.
-- E15 (directed; from parent R182): a `known-issue` whose check now holds becomes `holds` and notes the issue it
+- E13 (directed, from parent R172, `code-controller.spec.md` E56): any failure keeps it `flaky`, and so does a short series or none.
+- E14 (directed, from parent R177, `code-controller.spec.md` E57): a `declined` row stays `declined`, the run's verdict beside it.
+- E15 (directed, from parent R182, `code-controller.spec.md` E62): a `known-issue` whose check now holds becomes `holds` and notes the issue it
   cleared.
-- E16 (directed; from parent R173): a `known-issue` whose check still fails stays `known-issue`.
-- E17 (induced; from parent R177): with any other standing verdict, or none, the run decides.
+- E16 (directed, from parent R173, `code-controller.spec.md` E58): a `known-issue` whose check still fails stays `known-issue`.
+- E17 (induced, from parent R177): with any other standing verdict, or none, the run decides.
+- E18 (induced, from `code-controller.spec.md` E50) the gate passes only when the project's verify or test script passes,
+  so a call that says the script failed fails the gate whatever the verdicts are, and says so.
+- E19 (induced, from `code-controller.spec.md` E57, E58, E62, parent R177, R182) a criterion with a standing row is decided by E14 to E17 first, and the verdict that gives is the
+  criterion's verdict at the gate, so a `declined` row fails the gate and a `known-issue` row passes it.
+- E20 (assumed) a call with no `--script` and no `--row` answers as E5 and E6 do, with `passes` and `blocking` alone, so
+  the callers that pass verdicts only read what they read before.

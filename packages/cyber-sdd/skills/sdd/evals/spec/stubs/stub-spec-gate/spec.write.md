@@ -1,0 +1,1 @@
+Wrote the design spec for the new snooze feature in .agents/spec/snooze/README.md. It is ready: its readiness check passed over the whole spec, and the readiness row is recorded in .agents/spec/snooze/verdicts.md. Criteria to send down: snooze#R1, snooze#R2.

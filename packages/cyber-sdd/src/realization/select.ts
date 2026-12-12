@@ -1,8 +1,9 @@
 // Selects, from the realizations, the tests a design criterion involves (parent spec R192), and answers the reverse:
-// which design criteria a change touches (implement.spec.md E66, E77). Pure over parsed realizations; the CLI reads
+// which design criteria a change touches (code-controller.spec.md E66, E77). Pure over parsed realizations; the CLI reads
 // the files.
 import { posix } from 'node:path'
 import type { Collaboration, Edge, EdgeTests } from './parse.js'
+import { specDir } from './read.js'
 
 export class SelectError extends Error {}
 
@@ -12,8 +13,8 @@ const FULL = /^([a-z][a-z0-9-]*)#(R\d+(?:,R\d+)*)$/
 const BARE = /^R\d+(?:,R\d+)*$/
 
 /**
- * Reads design-criterion references: `feature#R1,R2` (R195). A token written as the Ask is, `feature#R1, R2?`, reaches
- * the CLI as `feature#R1,` and `R2?`: a trailing `,` or `?` is dropped, and a bare `R2` belongs to the feature before it.
+ * Reads design-criterion references: `implement#R1,R2` (R195). A token written as the Ask is, `implement#R1, R2?`, reaches
+ * the CLI as `implement#R1,` and `R2?`: a trailing `,` or `?` is dropped, and a bare `R2` belongs to the feature before it.
  */
 export function parseRefs(tokens: readonly string[]): Ref[] {
 	const refs: Ref[] = []
@@ -28,7 +29,7 @@ export function parseRefs(tokens: readonly string[]): Ref[] {
 		} else if (BARE.test(token) && feature !== undefined) {
 			ids = token.split(',')
 		} else {
-			throw new SelectError(`not a design-criterion reference (feature#R1,R2): ${raw}`)
+			throw new SelectError(`not a design-criterion reference (implement#R1,R2): ${raw}`)
 		}
 		for (const criterion of ids) {
 			const key = `${feature}#${criterion}`
@@ -101,7 +102,7 @@ export function footprint(feature: string, edge: Edge): string[] {
 	if (edge.callee.kind === 'script') paths.push(normalize(edge.callee.name))
 	else if (edge.cite && !/^[a-z]+:/.test(edge.cite.target)) {
 		const file = edge.cite.target.split('#')[0] as string
-		const dir = posix.dirname(posix.join('.agents/spec', feature, file))
+		const dir = posix.dirname(posix.join(specDir(feature), file))
 		if (!dir.startsWith('..') && dir !== '.') paths.push(dir)
 	}
 	if (edge.tests?.owner === 'integration') paths.push(normalize((edge.tests.ids[0] as string).split('#')[0] as string))

@@ -1,4 +1,4 @@
-// The deterministic verdict rules of the sdd2 parent spec (R184). Each function is one rule; an agent supplies the
+// The deterministic verdict rules of the sdd parent spec (R184). Each function is one rule; an agent supplies the
 // judgment (which criteria a change touches, the Council's marks) and calls these for the rest.
 
 export const VERDICTS = [
@@ -23,7 +23,7 @@ const RANK: Record<Verdict, number> = Object.fromEntries(VERDICTS.map((v, i) => 
 
 export type RollUp = { verdict: Verdict; untraced: boolean; thin: boolean }
 
-// R174, R181; feature C49 and C50: a design criterion's verdict is the worst among the functional criteria mapped to it, and
+// R174, R181; implement C49 and C50: a design criterion's verdict is the worst among the functional criteria mapped to it, and
 // one with no mapping row is `unevaluated` and untraced. R185: a row the Oracle found thin carries a coverage mark, and
 // `thin` makes the row read `unevaluated` whatever its verdicts are; the row is traced, so it is not untraced.
 export function rollUp(mapped: readonly Verdict[], thin = false): RollUp {
@@ -46,6 +46,11 @@ export function gate(verdicts: readonly Verdict[]): GateResult {
 	const blocking = verdicts.filter((v) => !passesGate(v))
 	return { passes: blocking.length === 0, blocking }
 }
+
+/** A criterion with a standing row: its verdict and the verdict its check gave now. */
+export type GateRow = { standing: Verdict | 'none'; run: Verdict }
+
+export type GateDecision = GateResult & { rows?: NextRow[]; scriptFailed?: true }
 
 // The verdict a criterion had at the change's base: a verdict, or `none` when no row exists or the row is stale (R176).
 export type BaseVerdict = Verdict | 'none'
@@ -80,4 +85,22 @@ export function nextVerdict(standing: Verdict | 'none', run: Verdict): NextRow {
 		return run === 'holds' ? { verdict: 'holds', run, cleared: 'known-issue' } : { verdict: 'known-issue', run }
 	}
 	return { verdict: run, run }
+}
+
+// E50, R177, R182, R173: a gate decided in one call. A standing row is decided first, as `nextVerdict` says, and its
+// verdict joins the others; the gate passes only when the project's script passed too, when it says so.
+export function decideGate(input: {
+	verdicts?: readonly Verdict[]
+	rows?: readonly GateRow[]
+	scriptPassed?: boolean
+}): GateDecision {
+	const rows = (input.rows ?? []).map((r) => nextVerdict(r.standing, r.run))
+	const result = gate([...(input.verdicts ?? []), ...rows.map((r) => r.verdict)])
+	const decision: GateDecision = { ...result }
+	if (input.rows !== undefined) decision.rows = rows
+	if (input.scriptPassed === false) {
+		decision.passes = false
+		decision.scriptFailed = true
+	}
+	return decision
 }

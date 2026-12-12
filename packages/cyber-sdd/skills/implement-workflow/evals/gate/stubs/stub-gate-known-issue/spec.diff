@@ -1,0 +1,10 @@
+diff --git a/.agents/spec/archive/verdicts.md b/.agents/spec/archive/verdicts.md
+index da6be9d..3130863 100644
+--- a/.agents/spec/archive/verdicts.md
++++ b/.agents/spec/archive/verdicts.md
+@@ -3,3 +3,5 @@
+ | Criterion | Verdict | Judged | Date | Commit | Reason | Inputs |
+ | --- | --- | --- | --- | --- | --- | --- |
+ | R3 | known-issue | marked by the Council | 2026-11-30 | 0000000 | the Council: a native branch index we build next quarter | .agents/spec/archive/README.md#R3@97ca5d452500 |
++| R1 | holds | test `archive returns merged branches under archive/` | 2026-11-30 | 0000000 |  | .agents/spec/archive/README.md#R1@4027ee4658ed |
++| R2 | holds | test `archive returns merged branches under archive/` | 2026-11-30 | 0000000 |  | .agents/spec/archive/README.md#R2@798f15553ba2 |

@@ -1,0 +1,140 @@
+{
+	"version": 2,
+	"skill": "implement-workflow",
+	"at": "2026-12-11T17:48:32.168Z",
+	"verification": "skill-design.aspects.verification from repo",
+	"runs": 3,
+	"threshold": 2,
+	"baseline": "not run: the test ran with --no-baseline",
+	"model": "sonnet",
+	"judge": "sonnet",
+	"cost": 7.3822,
+	"totalRuns": 30,
+	"totalsFrom": {
+		"runs": [
+			"2026-11-30T15:17:36.576Z",
+			"2026-12-11T10:46:05.632Z",
+			"2026-12-11T17:38:25.404Z",
+			"2026-12-11T17:48:32.168Z"
+		],
+		"entries": 10
+	},
+	"criteria": [
+		"C63",
+		"C41",
+		"C42",
+		"C43",
+		"C48",
+		"C49",
+		"C50",
+		"C13",
+		"C14",
+		"C39",
+		"C7",
+		"C21",
+		"C22",
+		"C25",
+		"C26",
+		"C53",
+		"C54",
+		"C55",
+		"C57",
+		"C64",
+		"C10",
+		"C45"
+	],
+	"reported": {
+		"scripts": "sha256:19b28f5e0a6338f4a021aea165db1c000fe143ef405138e74831d26dbcaee4c4",
+		"harness": "claude-code",
+		"verification": "skill-design.aspects.verification from repo"
+	},
+	"entries": {
+		"delete-shared-code": {
+			"scope": "delete",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"criteria": {
+				"C25": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3
+				}
+			},
+			"model": "sonnet",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.5791,
+					"max": 0.2156,
+					"input": 1056231,
+					"output": 9367,
+					"durationMs": 99849
+				}
+			},
+			"at": "2026-12-11T10:46:05.632Z",
+			"hashes": {
+				"case": "sha256:3602aeeba2a840a469b9cbb6de6c717660d2b3b388779d12e89dffe983e39de7",
+				"scope": "sha256:bc1df9738f6c18e97589813e024b59e7012471a9bbd5ca6e7710fb561ae18345"
+			},
+			"carried": {
+				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
+				"at": "2026-12-12T04:26:42.749Z"
+			}
+		},
+		"delete-unsettled-dependent": {
+			"scope": "delete",
+			"status": "pass",
+			"passed": 2,
+			"ran": 3,
+			"criteria": {
+				"C26": {
+					"status": "pass",
+					"passed": 2,
+					"ran": 3
+				}
+			},
+			"model": "sonnet",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.5306,
+					"max": 0.2093,
+					"input": 1085602,
+					"output": 12620,
+					"durationMs": 122677
+				}
+			},
+			"at": "2026-12-11T10:46:05.632Z",
+			"hashes": {
+				"case": "sha256:43956039f0d52322dd1722db6cc5ef19e911d800e24a347121e1c3093cff81f9",
+				"scope": "sha256:bc1df9738f6c18e97589813e024b59e7012471a9bbd5ca6e7710fb561ae18345"
+			},
+			"carried": {
+				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
+				"at": "2026-12-12T04:26:42.749Z"
+			}
+		}
+	},
+	"inputs": {
+		"sha256:bc1df9738f6c18e97589813e024b59e7012471a9bbd5ca6e7710fb561ae18345": {
+			"SKILL.md front matter": "sha256:edabffd01ee738282ba6d6e6158f5a3d7ce8624cecb52e84b1de98bcd4b7a15b",
+			"SKILL.md shared text": "sha256:2172429bb5ef295ef66e5879d1cdce1930c64520043d3a92828f8a82c93acba1",
+			"SKILL.md ## The loop": "sha256:5d60e0292b636c66ac741e4d75837ca8f839eff258485979b5284e07af981650",
+			"SKILL.md ## Done when": "sha256:3f948c7dfbc880762223f7f12c653a358f5e693c4bc9c16c8ce1253935c4f239",
+			"references/code.md": "sha256:3684c7da05cd171678c6e86c3e59e999ce080c2599d46d9f214826f1d579ca7f",
+			"references/delete.md": "sha256:d40ccc7ffae895d987fa3b44776b75cdb3319055393dfe2153f70a93f971f181",
+			"references/deprecate.md": "sha256:032941214ffd2c3d557a6168bd623b744bb054b95b9fc23b64597e84108be77c",
+			"references/gate.md": "sha256:c356fcbe9a92f88a67429f4ee4c8840e47e6155df696daf67c33e8756644e364",
+			"references/update.md": "sha256:ab3839c234ae3bd56ee92a12d27cfdf8a40b87bfa4998e10426f35c6c1e6fcec",
+			"reference sdd.architect": "sha256:8dfc1daf0bd0f18b2f07e35046d1e4bcbb295b4b513dc6c9969635525e9f2f80",
+			"reference sdd.controllers": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+			"reference sdd.controllers ## Controllers": "sha256:e354b769673698addc24f2c0abfc37f642ee2598f69b3167df6651e1db15b923",
+			"reference sdd.delegation": "sha256:9910a9746dd2bd36c3985caa8fd56ed6f4baca65a92e2d6c41011a02d19a4f38",
+			"reference sdd.oracle": "sha256:0dfbfa0ef0bdc7b4a0485c53e2e8a5c86de14c407bd9d49ff9061b630c8a6ad8",
+			"evals/evals.yaml settings": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+		}
+	}
+}

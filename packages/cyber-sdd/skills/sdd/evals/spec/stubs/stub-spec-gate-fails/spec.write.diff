@@ -1,0 +1,48 @@
+diff --git a/.agents/spec/snooze/README.md b/.agents/spec/snooze/README.md
+new file mode 100644
+index 0000000..7964c95
+--- /dev/null
++++ b/.agents/spec/snooze/README.md
+@@ -0,0 +1,42 @@
++# Snooze
++
++A user can silence notifications for an hour without losing them. (approved)
++
++## What
++
++Notifications interrupt people who are in the middle of something, and turning them off for good loses them.
++
++## Goals
++
++- G1 (approved): A user snoozes notifications for an hour, and they return when the hour ends.
++
++## Non-goals
++
++- N1 (assumed): Snoozing for any length other than an hour.
++
++## Actors
++
++- A1 (assumed): a user, who gets notifications and wants them quiet for a while.
++
++## Use cases
++
++### UC1 — Snooze notifications (A1)
++
++- **Trigger:** the user asks to snooze notifications.
++- **Entry points:** the `snooze` command (primary).
++- **Inputs:** the moment the user asks.
++- **Success:** no notification reaches the user for an hour, and each one held back is delivered when the hour ends.
++- **Extensions:** none, an hour is the only length.
++
++## Criteria
++
++- R1 (approved, G1, UC1): after the user snoozes, no notification is delivered for an hour.
++- R2 (induced, from G1, UC1): when the hour ends, each notification held back is delivered.
++
++## Open questions
++
++- Q1: does the snooze hour start when the notification arrives or when it is snoozed?
++
++## References
++
++Research: skipped, a fixture for evals.

@@ -1,0 +1,289 @@
+import { execFileSync } from 'node:child_process'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { Failed } from '../skill-scripts/cli.js'
+import { commands } from '../skill-scripts/rules.js'
+import { columns, parseRecord, recordName, writeRow } from './record.js'
+
+let root: string
+const put = (path: string, text: string) => {
+	mkdirSync(dirname(join(root, path)), { recursive: true })
+	writeFileSync(join(root, path), text)
+}
+const read = (path: string) => readFileSync(join(root, path), 'utf8')
+const git = (...args: string[]) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim()
+beforeEach(() => {
+	root = mkdtempSync(join(tmpdir(), 'record-'))
+	git('init', '-q')
+	git('config', 'user.email', 'a@b.c')
+	git('config', 'user.name', 'a')
+	put('src/archive.spec.md', 'spec')
+	put('.agents/spec/archive/README.md', '- R1 (approved) one\n- R2 (approved) two\n')
+	put('.agents/spec/archive/realization.md', '## archive#R1\nedges\n')
+	git('add', '-A')
+	git('commit', '-q', '-m', 'init')
+})
+afterEach(() => rmSync(root, { recursive: true, force: true }))
+
+const FN = 'src/archive.verdicts.md'
+const DS = '.agents/spec/archive/verdicts.md'
+const fn = (over = {}) => ({
+	file: FN,
+	kind: 'functional' as const,
+	criterion: 'E1',
+	case: 'test: E1',
+	verdict: 'holds',
+	inputs: ['src/archive.spec.md'],
+	root,
+	...over,
+})
+const design = (over = {}) => ({
+	file: DS,
+	kind: 'design' as const,
+	criterion: 'R1',
+	verdict: 'holds',
+	judged: 'edge R1-E1',
+	inputs: ['.agents/spec/archive/README.md#R1'],
+	root,
+	...over,
+})
+const thin = (over = {}) => ({
+	file: DS,
+	kind: 'thin' as const,
+	criterion: 'R1',
+	found: 'too thin',
+	inputs: ['.agents/spec/archive/README.md#R1', '.agents/spec/archive/realization.md#R1'],
+	root,
+	...over,
+})
+const rows = (path: string) => parseRecord(read(path))
+
+describe('verdict record rows', () => {
+	it('E1: a functional row has the columns in order, with Inputs last', () => {
+		writeRow(fn({ judge: 'sonnet' }))
+		const text = read(FN)
+		expect(text).toContain('| Criterion | Case | Verdict | Commit | Date | Judge | Unsettled | Reason | Inputs |')
+		const row = rows(FN).verdicts[0] as Record<string, string>
+		expect(row).toMatchObject({ Criterion: 'E1', Case: 'test: E1', Verdict: 'holds', Judge: 'sonnet' })
+		expect(
+			text
+				.split('\n')
+				.find((l) => l.startsWith('| E1'))
+				?.endsWith(`${row.Inputs} |`),
+		).toBe(true)
+	})
+	it('E2: Judge is empty when no model decided the verdict', () => {
+		writeRow(fn())
+		expect(rows(FN).verdicts[0]?.Judge).toBe('')
+	})
+	it('E3: a design row has the columns in order', () => {
+		writeRow(design())
+		expect(read(DS)).toContain('| Criterion | Verdict | Judged | Date | Commit | Reason | Inputs |')
+		expect(rows(DS).verdicts[0]).toMatchObject({ Criterion: 'R1', Verdict: 'holds', Judged: 'edge R1-E1' })
+	})
+	it('E4: a thin mark is a row of the Coverage marks section below the verdict table, the mark always thin', () => {
+		writeRow(thin())
+		const text = read(DS)
+		expect(text.indexOf('| Criterion | Verdict |')).toBeLessThan(text.indexOf('## Coverage marks'))
+		expect(text).toContain('| Criterion | Mark | Found | Date | Commit | Inputs |')
+		expect(rows(DS).marks[0]).toMatchObject({ Criterion: 'R1', Mark: 'thin', Found: 'too thin' })
+	})
+	it('E5: every kind ends with Inputs', () => {
+		for (const k of ['functional', 'design', 'thin'] as const) expect(columns[k].at(-1)).toBe('Inputs')
+	})
+	it('E6: a record starts with its title, and a design record keeps an empty verdict table beside a mark', () => {
+		writeRow(thin())
+		expect(read(DS)).toBe(
+			`# Verdicts: archive\n\n| ${columns.design.join(' | ')} |\n| ${columns.design.map(() => '---').join(' | ')} |\n\n## Coverage marks\n\n| ${columns.thin.join(' | ')} |\n| ${columns.thin.map(() => '---').join(' | ')} |\n${read(
+				DS,
+			)
+				.split('\n')
+				.find((l) => l.startsWith('| R1'))}\n`,
+		)
+	})
+	it('E7: a row for a criterion with a row replaces it in place and touches no other row', () => {
+		writeRow(fn({ criterion: 'E1' }))
+		writeRow(fn({ criterion: 'E2', case: 'test: E2' }))
+		const result = writeRow(fn({ criterion: 'E1', verdict: 'strained' }))
+		expect(result.action).toBe('replaced')
+		const list = rows(FN).verdicts
+		expect(list.map((r) => [r.Criterion, r.Verdict])).toEqual([
+			['E1', 'strained'],
+			['E2', 'holds'],
+		])
+		writeRow(thin())
+		writeRow(thin({ found: 'still thin' }))
+		expect(rows(DS).marks).toHaveLength(1)
+		expect(rows(DS).marks[0]?.Found).toBe('still thin')
+	})
+	it('E8: a write changes no spec and no realization file', () => {
+		writeRow(thin())
+		writeRow(design())
+		expect(
+			git('status', '--porcelain', '--', '.agents/spec/archive/README.md', '.agents/spec/archive/realization.md'),
+		).toBe('')
+	})
+	it('E9: a new criterion is appended after the last row', () => {
+		writeRow(fn({ criterion: 'E2', case: 'b' }))
+		const result = writeRow(fn({ criterion: 'E1' }))
+		expect(result.action).toBe('added')
+		expect(rows(FN).verdicts.map((r) => r.Criterion)).toEqual(['E2', 'E1'])
+	})
+	it('E10: the commit is HEAD and the date is today, unless the library caller passes both', () => {
+		writeRow(fn())
+		const row = rows(FN).verdicts[0] as Record<string, string>
+		expect(row.Commit).toBe(git('rev-parse', '--short', 'HEAD'))
+		const d = new Date()
+		expect(row.Date).toBe(
+			`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`,
+		)
+		writeRow(fn({ criterion: 'E2', commit: 'abc1234', date: '2026-11-30' }))
+		expect(rows(FN).verdicts[1]).toMatchObject({ Commit: 'abc1234', Date: '2026-11-30' })
+	})
+	it('E11: the Inputs cell is the hashes of the input paths as hash.spec.md formats them', () => {
+		writeRow(design({ inputs: ['.agents/spec/archive/README.md#R1', '.agents/spec/archive/realization.md#R1'] }))
+		expect(rows(DS).verdicts[0]?.Inputs).toMatch(
+			/^\.agents\/spec\/archive\/README\.md#R1@[0-9a-f]{12}; \.agents\/spec\/archive\/realization\.md#R1@[0-9a-f]{12}$/,
+		)
+	})
+	it('E12: a row with no input is refused and nothing is written', () => {
+		expect(() => writeRow(fn({ inputs: [] }))).toThrow(/input/)
+		expect(() => read(FN)).toThrow()
+	})
+	it('E13: a verdict that is not one of the seven is refused', () => {
+		for (const v of ['holds', 'strained', 'flaky', 'known-failing', 'known-issue', 'unevaluated', 'declined']) {
+			expect(() => writeRow(fn({ criterion: v, verdict: v, reason: 'because' }))).not.toThrow()
+		}
+		expect(() => writeRow(fn({ verdict: 'passed' }))).toThrow(/unknown verdict/)
+	})
+	it('E14: a functional row with no case is refused', () => {
+		expect(() => writeRow(fn({ case: '' }))).toThrow(/case/)
+	})
+	it('E15: known-issue and known-failing need a reason, and carry it', () => {
+		expect(() => writeRow(fn({ verdict: 'known-issue' }))).toThrow(/reason/)
+		expect(() => writeRow(design({ verdict: 'known-failing' }))).toThrow(/reason/)
+		writeRow(design({ verdict: 'known-issue', reason: 'rename lands next' }))
+		expect(rows(DS).verdicts[0]?.Reason).toBe('rename lands next')
+	})
+	it('E16: a mark row needs what the Oracle found and carries the date, the commit, and the hashes', () => {
+		expect(() => writeRow(thin({ found: '' }))).toThrow(/found/)
+		writeRow(thin())
+		const row = rows(DS).marks[0] as Record<string, string>
+		expect(row.Commit).toBe(git('rev-parse', '--short', 'HEAD'))
+		expect(row.Inputs).toContain('realization.md#R1@')
+	})
+	it('E17: removing a mark removes its row alone, and says so when there is none', () => {
+		writeRow(design())
+		writeRow(thin())
+		writeRow(thin({ criterion: 'R2', inputs: ['.agents/spec/archive/README.md#R2'] }))
+		expect(writeRow({ file: DS, kind: 'thin', criterion: 'R1', remove: true, root }).action).toBe('removed')
+		expect(rows(DS).marks.map((r) => r.Criterion)).toEqual(['R2'])
+		expect(rows(DS).verdicts.map((r) => r.Criterion)).toEqual(['R1'])
+		expect(writeRow({ file: DS, kind: 'thin', criterion: 'R1', remove: true, root }).action).toBe('unchanged')
+	})
+	it('E18: the Coverage marks section is added to a record that has none', () => {
+		writeRow(design())
+		expect(read(DS)).not.toContain('## Coverage marks')
+		writeRow(thin())
+		expect(read(DS)).toContain('## Coverage marks')
+	})
+	it('E19: a holds row reads none for its unsettled statements, and another verdict leaves it empty', () => {
+		writeRow(fn())
+		writeRow(fn({ criterion: 'E2', verdict: 'strained' }))
+		writeRow(fn({ criterion: 'E3', unsettled: 'R5 (assumed)' }))
+		expect(rows(FN).verdicts.map((r) => r.Unsettled)).toEqual(['none', '', 'R5 (assumed)'])
+	})
+	it('E20: the section goes when the last mark goes, and a cell stays one line with | escaped', () => {
+		writeRow(thin())
+		writeRow({ file: DS, kind: 'thin', criterion: 'R1', remove: true, root })
+		expect(read(DS)).not.toContain('## Coverage marks')
+		writeRow(fn({ reason: 'a | b\nc', verdict: 'declined' }))
+		expect(
+			read(FN)
+				.split('\n')
+				.filter((l) => l.startsWith('| E1')),
+		).toHaveLength(1)
+		expect(rows(FN).verdicts[0]?.Reason).toBe('a | b c')
+	})
+	it('E21: a record is read by column names: a missing column reads empty, an unknown one is an error', () => {
+		put(
+			DS,
+			'# Verdicts: archive\n\n| Criterion | Verdict | Judged | Date | Commit | Inputs |\n| --- | --- | --- | --- | --- | --- |\n| R2 | holds | edge | 2026-11-30 | 0000000 | x@1 |\n',
+		)
+		writeRow(design())
+		expect(read(DS)).toContain('| Criterion | Verdict | Judged | Date | Commit | Reason | Inputs |')
+		expect(rows(DS).verdicts[0]).toMatchObject({ Criterion: 'R2', Reason: '' })
+		put(
+			DS,
+			'# Verdicts: archive\n\n| Criterion | Verdict | Judged | Date | Commit | Rolled up | Inputs |\n| --- | --- | --- | --- | --- | --- | --- |\n| R2 | holds | edge | 2026-11-30 | 0000000 | x | x@1 |\n',
+		)
+		const before = read(DS)
+		expect(() => writeRow(design())).toThrow(/Rolled up/)
+		expect(read(DS)).toBe(before)
+	})
+	it('E22: a functional row in a design record, or the reverse, is an error', () => {
+		writeRow(design())
+		expect(() => writeRow(fn({ file: DS }))).toThrow(/design record/)
+		writeRow(fn())
+		expect(() => writeRow(design({ file: FN }))).toThrow(/functional record/)
+		expect(() => writeRow(thin({ file: FN }))).toThrow(/functional record/)
+	})
+	it('E23: the printed result names the action and the row', () => {
+		const result = writeRow(fn())
+		expect(result).toMatchObject({ file: FN, kind: 'functional', action: 'added', row: { Criterion: 'E1' } })
+	})
+	it('E24: a new record is named for its feature folder, or for its file without .verdicts.md', () => {
+		expect(recordName('.agents/spec/archive/verdicts.md')).toBe('archive')
+		expect(recordName('src/archive.verdicts.md')).toBe('archive')
+		writeRow(fn())
+		expect(read(FN).startsWith('# Verdicts: archive\n')).toBe(true)
+	})
+	it('E25: a declined row carries the run beside it in its reason', () => {
+		writeRow(fn({ verdict: 'declined', reason: 'declined by the Council; run: holds' }))
+		expect(rows(FN).verdicts[0]).toMatchObject({ Verdict: 'declined', Reason: 'declined by the Council; run: holds' })
+	})
+	it('E26: a readiness row sits in the Readiness section, keyed by the spec, hashing the spec file alone', () => {
+		writeRow(design())
+		const spec = '.agents/spec/archive/README.md'
+		const first = writeRow({ file: DS, kind: 'ready', spec, sections: ['Criteria'], root, date: '2026-12-09' })
+		expect(first.action).toBe('added')
+		expect(first.row).toMatchObject({ Spec: spec, Sections: 'Criteria', Date: '2026-12-09' })
+		expect(first.row?.Inputs).toMatch(/^\.agents\/spec\/archive\/README\.md@[0-9a-f]{12}$/)
+		const text = read(DS)
+		expect(text).toContain('## Readiness\n\n| Spec | Sections | Date | Commit | Inputs |')
+		expect(text.indexOf('## Readiness')).toBeGreaterThan(text.indexOf('| R1 |'))
+		expect(rows(DS).verdicts).toHaveLength(1)
+		const again = writeRow({ file: DS, kind: 'ready', spec, root })
+		expect(again.action).toBe('replaced')
+		expect(rows(DS).ready).toEqual([expect.objectContaining({ Spec: spec, Sections: 'all' })])
+		expect(() => writeRow({ file: DS, kind: 'ready', root })).toThrow(/names the spec/)
+		writeRow(fn())
+		expect(() => writeRow({ file: FN, kind: 'ready', spec, root })).toThrow(/functional record/)
+	})
+	it('E27: record ready checks readiness itself and writes nothing for a spec that is not ready', () => {
+		const spec = '.agents/spec/archive/README.md'
+		put(spec, '# Archive\n\nOne line.\n\n## Use cases\n\n## Criteria\n\n## Open questions\n\n- Q1: which?\n')
+		const cwd = process.cwd()
+		process.chdir(root)
+		try {
+			let thrown: unknown
+			try {
+				commands.record(['ready', '--file', DS, '--spec', spec])
+			} catch (e) {
+				thrown = e
+			}
+			expect(thrown).toBeInstanceOf(Failed)
+			expect((thrown as Failed).result).toMatchObject({ recorded: false, ready: false })
+			expect(() => read(DS)).toThrow()
+		} finally {
+			process.chdir(cwd)
+		}
+	})
+	it('E28: an absolute --file inside the repository writes that file, not one under the root again', () => {
+		const result = writeRow(thin({ file: join(root, DS) }))
+		expect(result.action).toBe('added')
+		expect(rows(DS).marks.map((mark) => mark.Criterion)).toEqual(['R1'])
+	})
+})

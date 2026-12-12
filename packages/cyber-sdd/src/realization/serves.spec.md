@@ -1,0 +1,65 @@
+---
+implements:
+  - ../../.agents/spec/README.md
+  - ../../skills/code-controller/code-controller.spec.md
+tests:
+  - serves.test.ts
+---
+
+# Serves: the design criteria a piece or a test serves
+
+The functional spec of the script `code-controller` runs as `scripts/select.mjs --serves` (parent R190, R192, R194;
+code-controller.spec.md E77). `select` goes from a design criterion to the pieces and tests that carry it out; this is its
+reverse. When `code-controller` returns what it changed, it names the design criteria each changed piece and test serves; that
+is read off the realization's edges, so it needs no judgment, and is its own piece, with its code in
+`src/realization/serves.ts` and its criteria in its vitest tests (parent R194). It reads the realizations and edits
+nothing. A change that began in a file, not a named piece or test, is `select.mjs --touches` (`select.spec.md` UC2).
+
+- A1 (induced, from `serves.ts`) `code-controller`, which names the criteria each piece or test it changed serves.
+- A2 (induced, from `serves.ts`) The Council, which runs it by hand to see what a piece or a test is for.
+
+## Use cases
+
+### UC1 — Name the design criteria a piece or a test serves (A1, A2)
+
+- **Trigger:** `code-controller` returns what its Write changed, or the Council asks what a piece or a test is for.
+- **Entry node:** `Q` in the serves flowchart.
+- **Entry points:** `select.mjs --serves <piece or test>... [--root <dir>] [--verbose]` (primary).
+- **Inputs:** pieces and tests, and every realization under the root.
+- **Success:** for each name given, in order, the design criteria it serves, each with its edges and how the name
+  matched, as JSON on stdout; a name that serves none has an empty list.
+- **serves:** implement#R102
+- **Extensions:**
+  - UC1.1 (induced, from `serves.ts`) A realization holds a malformed line: exit non-zero naming the file and line (E5).
+  - UC1.2 (induced, from `serves.ts`) No name is given: a usage error (E6).
+
+## Decision graph
+
+```mermaid
+flowchart TD
+  Q([A piece or a test])
+  Q -->|E1: it is named as an edge's callee| hit[The criterion of that edge, and the edge]
+  Q -->|E2: it is the spec file an edge cites| hit
+  Q -->|E3: it is a test an edge carries, by ID, by file, or as skill:case| hit
+  hit -->|E4: several edges of one criterion| once[The criterion once, with each edge]
+  Q -->|E7: no edge| none[An empty list, and exit 0]
+  Q -->|E5: a malformed realization line| err[An error naming the file and line]
+  Q -->|E6: no name| use[A usage error]
+```
+
+- E1 (induced, from select.spec.md E10, code-controller.spec.md E77): a piece serves the design criteria whose edges call it,
+  as `select.mjs --touches --piece` finds them.
+- E2 (assumed): a piece named by its spec file serves the design criteria whose edges cite that file; no spec
+  statement names a piece by its file, and the edge's cite is how the realization joins an edge to a piece's spec.
+- E3 (assumed): a test serves the criteria whose edges carry it: named by its ID as the realization writes it
+  (`src/a.test.ts#E1`, `src/a.test.ts#<title>`), by its file for a vitest or integration test (every test of the file),
+  or as `<skill>:<case>` for an eval case, since a bare case ID is the same in two skills.
+- E4 (induced, from select.spec.md E4): a criterion several edges reach is listed once, with each edge and how it
+  matched.
+- E5 (induced, from select.spec.md E13): a realization line the grammar does not accept stops the lookup with the file
+  and line; the lookup never skips it.
+- E6 (assumed): asking with no name is a usage error (exit 2).
+- E7 (induced, from select.spec.md E11): a name no edge stands on is listed with no criteria and the command exits 0, so
+  the caller sees what the realization does not cover and can ask the Architect whether an edge is missing.
+- E8 (assumed, Q226 O346): an edge of the spec root's realization, keyed `parent`, cites a file resolved from
+  `.agents/spec/`.

@@ -1,0 +1,274 @@
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { formatInputs, hashInputs } from './hash.js'
+import { knownIssues, markStaleness, readinessStaleness, verdictRowStaleness } from './read.js'
+
+let root: string
+const put = (path: string, text: string) => {
+	mkdirSync(dirname(join(root, path)), { recursive: true })
+	writeFileSync(join(root, path), text)
+}
+beforeEach(() => {
+	root = mkdtempSync(join(tmpdir(), 'read-'))
+})
+afterEach(() => rmSync(root, { recursive: true, force: true }))
+
+const inputs = (...paths: string[]) => formatInputs(hashInputs(root, paths))
+
+const design = (rows: string[], marks: string[] = []) =>
+	[
+		'# Verdicts: archive',
+		'',
+		'| Criterion | Verdict | Judged | Date | Commit | Reason | Inputs |',
+		'| --- | --- | --- | --- | --- | --- | --- |',
+		...rows,
+		...(marks.length === 0
+			? []
+			: [
+					'',
+					'## Coverage marks',
+					'',
+					'| Criterion | Mark | Found | Date | Commit | Inputs |',
+					'| --- | --- | --- | --- | --- | --- |',
+					...marks,
+				]),
+		'',
+	].join('\n')
+
+const functional = (rows: string[]) =>
+	[
+		'# Verdicts: archive',
+		'',
+		'| Criterion | Case | Verdict | Commit | Date | Judge | Unsettled | Reason | Inputs |',
+		'| --- | --- | --- | --- | --- | --- | --- | --- | --- |',
+		...rows,
+		'',
+	].join('\n')
+
+describe('whether the rows of a record still stand', () => {
+	const spec =
+		'# Spec\n\n- E1 (approved) a branch is returned under archive/.\n- E2 (assumed) an unmerged branch is left out.\n'
+	const council = (verdict: string, ...paths: string[]) => {
+		put('s.spec.md', spec)
+		put('code.js', 'one')
+		put(
+			's.verdicts.md',
+			functional([`| E1 | case | ${verdict} | abc | 2026-12-01 |  | none | why | ${inputs(...paths)} |`]),
+		)
+	}
+	it('E9: a declined or known-issue row ignores a change to its code, its check, and its other statements', () => {
+		for (const verdict of ['declined', 'known-issue']) {
+			council(verdict, 's.spec.md#E1', 'code.js', 's.spec.md#E2')
+			put('code.js', 'two')
+			put('s.spec.md', spec.replace('an unmerged branch is left out', 'an unmerged branch is skipped'))
+			expect(verdictRowStaleness(root, 's.verdicts.md', 'E1')).toMatchObject({ stale: false, changed: [] })
+		}
+	})
+	it('E10: a declined or known-issue row stands while its statement hashes as recorded, and says so', () => {
+		council('declined', 's.spec.md#E1', 'code.js')
+		expect(verdictRowStaleness(root, 's.verdicts.md', 'E1')).toEqual({
+			criterion: 'E1',
+			verdict: 'declined',
+			stale: false,
+			unknown: false,
+			changed: [],
+			stands: true,
+			next: 'the row stands',
+		})
+	})
+	it('E11: a reworded statement ends the row, names the statement, and sends the caller back to the Council', () => {
+		council('known-issue', 's.spec.md#E1', 'code.js')
+		put('s.spec.md', spec.replace('under archive/', 'under old/'))
+		expect(verdictRowStaleness(root, 's.verdicts.md', 'E1')).toMatchObject({
+			verdict: 'known-issue',
+			stale: true,
+			unknown: false,
+			changed: ['s.spec.md#E1'],
+			stands: false,
+			next: expect.stringContaining('ask the Council again'),
+		})
+	})
+	it('E12: a row that hashed the whole spec file counts a change to it, and a row with no statement does not stand', () => {
+		council('declined', 's.spec.md', 'code.js')
+		expect(verdictRowStaleness(root, 's.verdicts.md', 'E1')).toMatchObject({ stale: false, stands: true })
+		put('code.js', 'two')
+		expect(verdictRowStaleness(root, 's.verdicts.md', 'E1')).toMatchObject({ stale: false, stands: true })
+		put('s.spec.md', spec.replace('is left out', 'is skipped'))
+		expect(verdictRowStaleness(root, 's.verdicts.md', 'E1')).toMatchObject({
+			stale: true,
+			changed: ['s.spec.md'],
+			stands: false,
+		})
+		council('declined', 'code.js')
+		expect(verdictRowStaleness(root, 's.verdicts.md', 'E1')).toMatchObject({
+			stale: true,
+			unknown: true,
+			stands: false,
+		})
+		put('s.verdicts.md', functional(['| E1 | case | known-issue | abc | 2026-12-01 |  | none | why | - |']))
+		expect(verdictRowStaleness(root, 's.verdicts.md', 'E1')).toMatchObject({
+			stale: true,
+			unknown: true,
+			stands: false,
+		})
+	})
+	it('E1: a verdict row stands while its hashes match, and is stale, naming the input, once one changes', () => {
+		put('a.md', 'one')
+		put('v.md', design([`| R1 | holds | edge | 2026-12-01 | abc |  | ${inputs('a.md')} |`]))
+		expect(verdictRowStaleness(root, 'v.md', 'R1')).toEqual({
+			criterion: 'R1',
+			stale: false,
+			unknown: false,
+			changed: [],
+		})
+		put('a.md', 'two')
+		expect(verdictRowStaleness(root, 'v.md', 'R1')).toEqual({
+			criterion: 'R1',
+			stale: true,
+			unknown: false,
+			changed: ['a.md'],
+		})
+	})
+	it('E1: a verdict row with no hashes is stale and unknown', () => {
+		put('v.md', design(['| R1 | holds | edge | 2026-12-01 | abc |  | - |']))
+		expect(verdictRowStaleness(root, 'v.md', 'R1')).toMatchObject({ stale: true, unknown: true })
+	})
+	it('E2: each mark row is decided, and the marks that stand are named for the Ask (E3)', () => {
+		put('a.md', 'one')
+		put('b.md', 'two')
+		put(
+			'v.md',
+			design(
+				[],
+				[
+					`| R1 | thin | too thin | 2026-12-01 | abc | ${inputs('a.md')} |`,
+					`| R2 | thin | too thin | 2026-12-01 | abc | ${inputs('b.md')} |`,
+					'| R3 | thin | too thin | 2026-12-01 | abc | - |',
+				],
+			),
+		)
+		put('b.md', 'changed')
+		const r = markStaleness(root, 'v.md')
+		expect(r.marks.map((m) => [m.criterion, m.stale])).toEqual([
+			['R1', false],
+			['R2', true],
+			['R3', true],
+		])
+		expect(r.marks[2]).toMatchObject({ unknown: true })
+		expect(r.thin).toEqual(['R1'])
+		expect(r.ask).toBe('thin: R1')
+	})
+	it('E3: a record whose marks are all stale, or that has none, sends no mark', () => {
+		put('v.md', design(['| R1 | holds | edge | 2026-12-01 | abc |  | - |']))
+		expect(markStaleness(root, 'v.md')).toEqual({ marks: [], thin: [], ask: '' })
+	})
+	it('E4: a criterion with no row, and a record that is not there, are errors', () => {
+		put('v.md', design(['| R1 | holds | edge | 2026-12-01 | abc |  | - |']))
+		expect(() => verdictRowStaleness(root, 'v.md', 'R9')).toThrow('no row for R9')
+		expect(() => markStaleness(root, 'gone.md')).toThrow('no record at gone.md')
+	})
+})
+
+describe('the known issues of a feature', () => {
+	const kiRow = (c: string, reason: string) =>
+		`| ${c} | t.test.ts | known-issue | abc | 2026-12-01 |  |  | ${reason} | - |`
+	it('E5: each known-issue row is listed with its reason, record, and case', () => {
+		put(
+			'src/a.verdicts.md',
+			functional([kiRow('R1', 'later'), '| R2 | t | holds | abc | 2026-12-01 |  | none |  | - |']),
+		)
+		expect(knownIssues(root, ['src/a.verdicts.md'])).toEqual([
+			{
+				file: 'src/a.verdicts.md',
+				criterion: 'R1',
+				reason: 'later',
+				case: 't.test.ts',
+				commit: 'abc',
+				date: '2026-12-01',
+			},
+		])
+	})
+	it('E5: a design record lists its known issues too, with no case', () => {
+		put(
+			's/verdicts.md',
+			design(['| R4 | known-issue | marked by the Council | 2026-12-01 | abc | not wired in yet | - |']),
+		)
+		expect(knownIssues(root, ['s/verdicts.md'])).toEqual([
+			{ file: 's/verdicts.md', criterion: 'R4', reason: 'not wired in yet', commit: 'abc', date: '2026-12-01' },
+		])
+	})
+	it('E6: records with no known-issue row list none', () => {
+		put('s/verdicts.md', design(['| R4 | holds | edge | 2026-12-01 | abc |  | - |']))
+		expect(knownIssues(root, ['s'])).toEqual([])
+	})
+	it('E7: a folder is searched for records, without .git and node_modules, and each file is listed once', () => {
+		put('s/verdicts.md', design(['| R4 | known-issue | x | 2026-12-01 | abc | one | - |']))
+		put('s/deep/b.verdicts.md', functional([kiRow('R1', 'two')]))
+		put('s/node_modules/c.verdicts.md', functional([kiRow('R1', 'skipped')]))
+		put('s/notes.md', 'not a record')
+		const found = knownIssues(root, ['s', './s/verdicts.md'])
+		expect(found.map((k) => [k.file, k.reason])).toEqual([
+			['s/deep/b.verdicts.md', 'two'],
+			['s/verdicts.md', 'one'],
+		])
+		expect(() => knownIssues(root, ['nope'])).toThrow('no such path')
+	})
+	it('E8: a known issue is listed even when its row is stale', () => {
+		put(
+			'src/a.verdicts.md',
+			functional(['| R1 | t | known-issue | abc | 2026-12-01 |  |  | later | a.md@aaaaaaaaaaaa |']),
+		)
+		expect(knownIssues(root, ['src'])).toHaveLength(1)
+	})
+})
+
+describe('a spec readiness row (read.spec.md UC3)', () => {
+	const spec = '.agents/spec/archive/README.md'
+	const record = (cell: string) =>
+		[
+			'# Verdicts: archive',
+			'',
+			'| Criterion | Verdict | Judged | Date | Commit | Reason | Inputs |',
+			'| --- | --- | --- | --- | --- | --- | --- |',
+			'',
+			'## Readiness',
+			'',
+			'| Spec | Sections | Date | Commit | Inputs |',
+			'| --- | --- | --- | --- | --- |',
+			`| ${spec} | Criteria | 2026-12-09 | abc1234 | ${cell} |`,
+			'',
+		].join('\n')
+	it('E13: the row stands while the spec hashes as recorded, whatever else changed', () => {
+		put(spec, '- R1 (directed) one\n')
+		put('.agents/spec/archive/verdicts.md', record(inputs(spec)))
+		put('src/a.ts', 'changed')
+		expect(readinessStaleness(root, '.agents/spec/archive/verdicts.md', spec)).toMatchObject({
+			recorded: true,
+			stale: false,
+			sections: 'Criteria',
+			next: 'the spec is ready',
+		})
+	})
+	it('E14: no record, or no readiness row, is no standing record: stale, not an error', () => {
+		put(spec, '- R1 (directed) one\n')
+		expect(readinessStaleness(root, '.agents/spec/archive/verdicts.md', spec)).toMatchObject({
+			recorded: false,
+			stale: true,
+		})
+		put('.agents/spec/archive/verdicts.md', design([]))
+		expect(readinessStaleness(root, '.agents/spec/archive/verdicts.md', `./${spec}`)).toMatchObject({
+			recorded: false,
+			stale: true,
+		})
+	})
+	it('E15: the row is stale once the spec statements hash differently', () => {
+		put(spec, '- R1 (directed) one\n')
+		put('.agents/spec/archive/verdicts.md', record(inputs(spec)))
+		put(spec, '- R1 (directed) one, reworded\n')
+		const r = readinessStaleness(root, '.agents/spec/archive/verdicts.md', spec)
+		expect(r).toMatchObject({ recorded: true, stale: true, changed: [spec] })
+		expect(r.next).toMatch(/check readiness/)
+	})
+})

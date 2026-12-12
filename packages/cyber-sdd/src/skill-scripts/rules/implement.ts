@@ -2,4 +2,4 @@
 import { main } from '../cli.js'
 import { serve } from '../rules.js'
 
-main(() => serve(['roll-up', 'gate', 'hash', 'stale', 'already-failing', 'flaky', 'next'], process.argv.slice(2)))
+main(() => serve(['gate', 'stale', 'compare', 'leftovers', 'revisions'], process.argv.slice(2)))

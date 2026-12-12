@@ -40,7 +40,7 @@ describe('the realization grammar (R199)', () => {
 	it('E12: reads a script callee, vitest tests, and an edge with several sources', () => {
 		const [c] = parseRealization(
 			sec(
-				'- R1-E1 (directed, the Council 2026-12-03, from src/x.ts f) implement -> script `src/x`: [x UC1](../../../src/x/x.spec.md). Tests: vitest tests `src/x/x.test.ts#E1`.',
+				'- R1-E1 (directed, the Council 2026-12-03, from src/x.ts f) code -> script `src/x`: [x UC1](../../../src/x/x.spec.md). Tests: vitest tests `src/x/x.test.ts#E1`.',
 			),
 			'demo',
 		)
@@ -55,7 +55,7 @@ describe('the realization grammar (R199)', () => {
 		const [c] = parseRealization(
 			sec(
 				'- R1-E1 (induced) Council -> demo: [demo UC1](a.md).',
-				'- R1-E2 (induced, from src/v.ts g) implement -> script `src/v`: [UC5](a.md#uc5). The script has no piece spec yet.',
+				'- R1-E2 (induced, from src/v.ts g) code -> script `src/v`: [UC5](a.md#uc5). The script has no piece spec yet.',
 				'- R1-E3 (induced) demo -> `repobuddy:checkpoint`: [parent R188](../README.md): it has no spec here.',
 			),
 			'demo',
@@ -99,7 +99,7 @@ describe('the realization grammar (R199)', () => {
 		fails(`${head}## demo#R1\n\n## demo#R1\n`, 7, /appears twice/)
 	})
 	it('E12: reads every edge of this repository realizations, so a real file never fails the grammar', () => {
-		for (const feature of ['feature', 'session']) {
+		for (const feature of ['implement', 'session']) {
 			const file = join(import.meta.dirname, '../../.agents/spec', feature, 'realization.md')
 			const sections = parseRealization(readFileSync(file, 'utf8'), feature, file)
 			expect(sections.length).toBeGreaterThan(0)

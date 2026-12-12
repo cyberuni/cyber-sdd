@@ -2,7 +2,7 @@
 // Setup of the spec acceptance case reconcile-unsure: runs in the run's folder before the model starts.
 // The case's files hold the edited R2. The base commit gets the old R2 (a merged branch whose pull request is still
 // open), and the change commit edits it to the awaiting-review wording, so the last commit is the edit.
-import { commitAll, replaceIn } from '../implement-evals/record.js'
+import { commitAll, replaceIn } from '../code-evals/record.js'
 
 const edited = '`archive` leaves out a merged branch whose pull request is still awaiting\n  review.'
 const old = '`archive` leaves out a merged branch whose pull request is still open.'

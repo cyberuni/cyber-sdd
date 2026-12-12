@@ -1,0 +1,114 @@
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { readiness } from './ready.js'
+
+let root: string
+const put = (path: string, text: string) => {
+	mkdirSync(dirname(join(root, path)), { recursive: true })
+	writeFileSync(join(root, path), text)
+}
+beforeEach(() => {
+	root = mkdtempSync(join(tmpdir(), 'ready-'))
+})
+afterEach(() => rmSync(root, { recursive: true, force: true }))
+
+const SPEC = `# Archive
+
+A writer can restore a note they deleted.
+
+## What
+
+Writers lose notes. The archive keeps them.
+
+## Goals
+
+- G1 (directed, A1): The writer gets a deleted note back.
+
+## Actors
+
+- A1 (directed): the writer.
+
+## Use cases
+
+### UC1 — Restore a note (A1)
+
+- Trigger (directed): the writer asks for a note back.
+- Entry points (assumed): the restore command (primary).
+- Inputs (assumed): the note's name.
+- Success (directed): the note is back.
+- Extensions: none yet.
+
+## Criteria
+
+### UC1
+
+- R1 (directed): when the note exists it is restored.
+
+## Open questions
+
+- None open.
+
+## References
+
+Research: skipped, a small change.
+`
+const spec = (over: (s: string) => string = (s) => s) => {
+	put('archive/README.md', over(SPEC))
+	return join(root, 'archive')
+}
+
+describe('spec readiness (ready.spec.md)', () => {
+	it('E1: a spec validate --ready passes is ready, with no reason', () => {
+		const r = readiness(spec())
+		expect(r.ready).toBe(true)
+		expect(r.reasons).toEqual([])
+		expect(r.sections).toBe('all')
+	})
+	it('E2: a failing check makes it not ready, each finding a reason with its check and line', () => {
+		const r = readiness(spec((s) => s.replace('- R1 (directed)', '- (directed)')))
+		expect(r.ready).toBe(false)
+		expect(r.reasons).toContainEqual(expect.objectContaining({ check: 'V2', line: expect.any(Number) }))
+	})
+	it('E3: with --sections, a finding outside them does not count, and one inside does', () => {
+		const broken = spec((s) => s.replace('- G1 (directed', '- (directed'))
+		expect(readiness(broken, { sections: ['Criteria'] }).ready).toBe(true)
+		const r = readiness(broken, { sections: ['Goals'] })
+		expect(r.ready).toBe(false)
+		expect(r.sections).toEqual(['Goals'])
+	})
+	it('E4: an open question counts whatever sections were touched, a pending conflict among them', () => {
+		const r = readiness(
+			spec((s) => s.replace('- None open.', '- Q1: R1 conflicts with the settled G1; which holds?')),
+			{ sections: ['Criteria'] },
+		)
+		expect(r.ready).toBe(false)
+		expect(r.reasons[0]).toMatchObject({ check: 'V9' })
+	})
+	it('E5: an open question kept open by the Council does not count, and is listed', () => {
+		const r = readiness(spec((s) => s.replace('- None open.', '- Q2: (kept open by the Council, O362) Is it right?')))
+		expect(r.ready).toBe(true)
+		expect(r.keptOpen).toEqual(['Q2'])
+	})
+	it('E8: an open question that only asks to confirm an assumed statement does not count, and is listed', () => {
+		const r = readiness(
+			spec((s) =>
+				s.replace(
+					'- None open.',
+					'- Q2: (kept open by the Council, O362) Is it right?\n- Q3: Is R1 right? It is assumed.',
+				),
+			),
+		)
+		expect(r.ready).toBe(true)
+		expect(r.keptOpen).toEqual(['Q2'])
+		expect(r.assumed).toEqual(['Q3'])
+	})
+	it('E6: the checks that take judgment or a condition not given are never read', () => {
+		const r = readiness(spec((s) => s.replace('## References', '## References\n\nSee src/archive.ts.')))
+		expect(r.reasons.some((x) => ['V7', 'V8', 'V10', 'V11', 'V12'].includes(x.check))).toBe(false)
+	})
+	it('E7: a section the spec does not have is an error', () => {
+		expect(() => readiness(spec(), { sections: ['Nope'] })).toThrow(/no section Nope/)
+	})
+})

@@ -20,11 +20,11 @@ Aspiration belongs here and nowhere else, which is what stops it becoming a fals
 | | |
 |---|---|
 | **Purpose** | Let a project's specification run ahead of its code without lying about what is built, and let the executable suite iterate without ceremony. |
-| **Frame** | SDD 2 is the **two-set instance** of the truss model: `{spec}` and `{code, test, story}`, one connection, discharge at the impl gate. |
+| **Frame** | SDD 2 is the **spec-to-implementation instance** of the truss model: `{spec}` on one side, and on the other the implementation sets `{code}` and `{agent}`, which one workflow (`implement-workflow`) owns; one connection, discharge at the impl gate. Tests are not a set: each set carries its own (the parent spec's R240, R241). |
 | **Serves** | An agent amending a spec mid-mission; a producer whose implementation meets a criterion it cannot satisfy; a reader asking what a project actually guarantees today. |
 | **Does not serve** | Replacing v1. The two coexist while this is built. SDD 2 re-implements none of v1's machinery for running a change from request to handoff. |
 | **Direction** | Move checks from judged to computed wherever the same defect can be caught either way. |
-| **Roles** | The **spec-producer** writes intent and criteria; the **spec-judge** grades them. The **impl-producer** reads the spec read-only and acts on `{code, test, story}`; the **impl-judge** re-runs the deterministic checks, grades the internal consistency of that set, and grades the criteria against the implementation. |
+| **Roles** | The **spec-producer** writes intent and criteria; the **spec-judge** grades them. The **impl-producer** reads the spec read-only and acts on `{code, agent}`; the **impl-judge** re-runs the deterministic checks, grades the internal consistency of each set, and grades the criteria against the implementation. |
 
 **Use cases are intent, not criteria.** v1 already chains
 `## Use Cases → ## Control Flow → ## Scenario map → scenarios`: use cases name what the thing
@@ -52,7 +52,7 @@ stands behind it. `computed` needs no agent. `tested` has trial evidence. `reaso
 ### A · Specification shape
 
 **C1.** A node's specification is **intent + criteria**. Criteria live in `{spec}`. The
-executable suite lives in `{code, test, story}`. *(tested)*
+executable suite lives in the implementation sets `{code, agent}`, each set carrying its own tests. *(tested)*
 
 > Only the executable half crosses the boundary. ADR-0034 rejected moving the suite down because
 > that direction deleted the criteria, leaving ADR-0016 nothing to re-derive from.
@@ -91,7 +91,7 @@ flowchart LR
       v2i["intent"]
       v2c["criteria"]
     end
-    subgraph v2impl["{ code, test, story }"]
+    subgraph v2impl["{ code, agent }"]
       v2s["executable suite, iterates"]
     end
     v2spec -- "evaluated per criterion" --> v2impl
@@ -129,7 +129,7 @@ flowchart TB
     criteria["criteria"]
     intent ---|"covered by? judged, never computed (C6)"| criteria
   end
-  criteria ---|"met by? evaluated per criterion, as strain (C22)"| impl["{ code, test, story }"]
+  criteria ---|"met by? evaluated per criterion, as strain (C22)"| impl["{ code, agent }"]
   criteria --> roll["roll-up: meets its criteria, never serves its intent (C19)"]
 ```
 
@@ -140,7 +140,8 @@ served, and why C31 computes when the judgment is owed rather than pretending to
 ### B · Artifact-sets
 
 **C4.** Artifact-sets are drawn by **agent responsibility**, which is truss's unit-of-change axis.
-`{code, test, story}` is one set with one owner. *(reasoned)*
+Tests are not a set of their own: each set carries its own, so `{code}` holds the code with its tests and
+stories, and `{agent}` holds a skill with its evals. Both have one owner, `implement-workflow`. *(reasoned)*
 
 > Splitting code from test forces a traversal order: test-first is TDD, code-first reaches for
 > what the code does and not for what it must never do. One set removes the question instead of
@@ -153,12 +154,12 @@ substitute for them. *(reasoned)*
 > mean coarse reporting.
 
 **C6.** Consistency *inside* a set is the **controller's** job, not a connection's. For
-`{code, test, story}` that controller is the impl-judge's pass over the internal consistency of
-`code ↔ test ↔ story`. For `{spec}` it is the spec gate's **oracle lens**, judging whether the
+`{code}` and `{agent}` that controller is the impl-judge's pass over the internal consistency of
+each set: `code ↔ test ↔ story` in `{code}`, and a skill ↔ its evals in `{agent}`. For `{spec}` it is the spec gate's **oracle lens**, judging whether the
 criteria cover the intent, and that judgment is **judged, never computed**. *(reasoned)*
 
 > Strain is a property of a connection, and there are no connections inside a set. So a defect
-> wholly inside `{code, test, story}`, such as code shipped without a test, is the controller's to
+> wholly inside `{code}`, such as code shipped without a test, is the controller's to
 > catch and not the connection's. That is what removes the need for a second, separate pair of sets
 > declared only to police coverage.
 >
@@ -169,15 +170,15 @@ criteria cover the intent, and that judgment is **judged, never computed**. *(re
 
 ```mermaid
 flowchart LR
-  spec["{ spec }<br/>criteria a, b, c"] --- conn(("one connection")) --- impl["{ code, test, story }<br/>one set, one owner"]
+  spec["{ spec }<br/>criteria a, b, c"] --- conn(("one connection")) --- impl["{ code, agent }<br/>each set carries its own tests, one owner"]
   conn --> ev["evaluation: one verdict per criterion<br/>a: holds<br/>b: strained<br/>c: unevaluated"]
-  impl -.- ctl["inside the set: kept consistent by the controller, not by a connection"]
+  impl -.- ctl["inside each set: kept consistent by the controller, not by a connection"]
 ```
 
 *The set is the unit of ownership; the criterion is the unit of evaluation (C4, C5).* One connection
-joins the two sets, and evaluating it returns a verdict for each criterion it carries. There is no
-connection inside `{code, test, story}`: keeping code, test and story consistent with each other is
-the controller's job (C6).
+joins `{spec}` to the implementation, and evaluating it returns a verdict for each criterion it carries. There is no
+connection inside `{code}` or `{agent}`: keeping each set consistent with its own tests is the
+controller's job (C6).
 
 ### C · Connections and strain
 
@@ -372,7 +373,7 @@ unchanged, is no change and is not classified. *(v1 has this, on the suite; reas
 
 **C10.** A criteria edit classified `breaking` against its approve baseline **escalates, and is
 never silently absorbed**, unless the change request pre-authorized that change. `additive`
-self-clears. Once a breaking edit lands, the work in `{ code, test, story }` that was judged
+self-clears. Once a breaking edit lands, the work in `{code, agent}` that was judged
 against a text it took away is **judged again** against the current criteria, and only the work
 that fails is redone. *(v1 has the detector; tested, re-judging reasoned)*
 
@@ -425,7 +426,7 @@ flowchart TB
   subgraph v2["SDD 2"]
     direction TB
     d2["criteria diff"] --> c2["criteria, in { spec }"]
-    subgraph suites["{ code, test, story }: domain-specific, never the ratchet surface"]
+    subgraph suites["{ code, agent }: each set's own tests, domain-specific, never the ratchet surface"]
       direction LR
       vt["Vitest"]
       ev["evals.json"]
@@ -544,7 +545,7 @@ that reach. *(v1 grades on reach; reasoned)*
 
 ```mermaid
 flowchart TB
-  dl["delta in { code, test }"] --> dir{"repair direction?"}
+  dl["delta in { code, agent }"] --> dir{"repair direction?"}
   dir -- downward --> dn["fix the code: ordinary, discharged at the impl gate"]
   dir -- upward --> own{"amend criteria: who owns the criterion?"}
   own -- node --> nd["the criteria diff is reviewed"]

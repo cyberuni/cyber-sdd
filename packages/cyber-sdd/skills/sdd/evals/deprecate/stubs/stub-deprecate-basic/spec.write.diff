@@ -1,0 +1,13 @@
+diff --git a/.agents/spec/archive/README.md b/.agents/spec/archive/README.md
+index 0c272a0..85aa8a6 100644
+--- a/.agents/spec/archive/README.md
++++ b/.agents/spec/archive/README.md
+@@ -1,3 +1,8 @@
++---
++deprecated: true
++replaced-by: tidy
++---
++
+ # Archive
+ 
+ Merged branches move out of the way without being lost. (approved)

@@ -1,0 +1,173 @@
+---
+implements:
+  - ../../.agents/spec/README.md
+  - ../../skills/code-controller/code-controller.spec.md
+  - ../../skills/spec-controller/spec-controller.spec.md
+tests:
+  - record.test.ts
+---
+
+# Record: the rows of a verdict record
+
+The functional spec of the rule `code-controller` and `spec-controller` run as `scripts/rules.mjs record` (parent R82, R173, R183, R184,
+R196, R212). A verdict record, a `verdicts.md` or `<name>.verdicts.md`, holds one row per criterion, and each row
+records the verdict, the commit it ran at, the date, and the hashes of its inputs. The format of a row needs no
+judgment, so it is its own piece, with its code in `src/verdicts/record.ts` and its criteria in its vitest tests
+(parent R194). The skills pass what only they know, the verdict and the words, and the script fills the rest, so a row
+reads the same whichever skill, eval setup, or session wrote it.
+
+- A1 (induced, from `record.ts`) `code-controller`, which writes the functional record beside a functional spec.
+- A2 (induced, from `record.ts`) `spec-controller`, which writes the design spec's record, including the coverage mark rows.
+
+## Use cases
+
+### UC1 — Record a functional verdict (A1)
+
+- **Trigger:** the gate decided a functional criterion's verdict, or the Council marked one `known-issue`.
+- **Entry node:** `F` in the record flowchart.
+- **Entry points:** `rules.mjs record functional --file <path> --criterion <id> --case <test or eval case> --verdict <v>
+  --input <path>... [--reason <text>] [--judge <model>] [--unsettled <text>]` (primary).
+- **Inputs:** the record's path, the criterion, the case, the verdict, the paths the row rests on, and the optional
+  words.
+- **Success:** the criterion's row in the record, with the commit, the date, and the hashes filled in.
+- **serves:** implement#R102
+- **Extensions:**
+  - UC1.1 (induced, from `record.ts`) The verdict is `known-issue` or `known-failing` and no reason came: nothing is written (E15).
+
+### UC2 — Record a design verdict (A2)
+
+- **Trigger:** a Write carries a design criterion's verdict from `code-controller`, or the Council's `known-issue` mark.
+- **Entry node:** `D` in the record flowchart.
+- **Entry points:** `rules.mjs record design --file <path> --criterion <id> --verdict <v> --judged <text> --input
+  <path>... [--reason <text>]` (primary).
+- **Inputs:** the record's path, the design criterion, the verdict, the edge and test verdicts that are its evidence, and
+  the paths the row rests on.
+- **Success:** the criterion's row in the design spec's record, with the commit, the date, and the hashes filled in.
+- **serves:** implement#R102
+- **Extensions:** none.
+
+### UC4 — Record a passing readiness check (A2)
+
+- **Trigger:** `spec-controller` checked a design spec's readiness after a Write or Reconcile, and it passed (parent K14, R238).
+- **Entry node:** `Y` in the record flowchart.
+- **Entry points:** `rules.mjs record ready --file <design spec folder>/verdicts.md --spec <design spec> [--sections
+  <title>,...]` (primary).
+- **Inputs:** the record's path, the design spec, and the sections the change touched.
+- **Success:** the spec's row in the `## Readiness` section, carrying the hash of the spec's statements, or nothing
+  written when the spec is not ready.
+- **serves:** parent#R238
+- **Extensions:**
+  - UC4.1 (directed, the Council 2026-12-09, Q230 O354) The spec is not ready: no row is written, and the reasons are
+    printed (E27).
+
+### UC3 — Record or clear the Oracle's thin finding (A2)
+
+- **Trigger:** a Write carries that a collaboration is thin, or no longer thin.
+- **Entry node:** `T` in the record flowchart.
+- **Entry points:** `rules.mjs record thin --file <path> --criterion <id> --found <text> --input <path>...`, and
+  `rules.mjs record thin --remove --file <path> --criterion <id>` (primary).
+- **Inputs:** the record's path, the criterion, what the Oracle found, and the criterion's statement and realization
+  section.
+- **Success:** the criterion's row in the `## Coverage marks` section, or the row gone.
+- **serves:** implement#R102
+- **Extensions:** none.
+
+## Decision graph
+
+```mermaid
+flowchart TD
+  F([A functional verdict])
+  F -->|E1: columns| fr[One row in the functional table]
+  D([A design verdict])
+  D -->|E3: columns| dr[One row in the design table]
+  T([The Oracle's thin finding])
+  T -->|E4: columns| tr[One row in the Coverage marks section]
+  T -->|E17: no longer thin| rm[The criterion's row removed]
+  Y([A passing readiness check])
+  Y -->|E26: columns| yr[One row in the Readiness section, keyed by the spec]
+  Y -->|E27: the spec is not ready| rej2[Nothing written]
+  W([Any row to write])
+  W -->|E10: HEAD and today's date| fill[The commit and date filled in by the script]
+  W -->|E11: input paths| h[The Inputs cell, hashed by hash.ts]
+  W -->|E12: no input path| rej[Refused]
+  W -->|E13: not a verdict| rej
+  W -->|E14: a functional row with no case| rej
+  W -->|E15: known-issue or known-failing with no reason| rej
+  W -->|E7: the criterion has a row| rep[Replaced in its place, no other row touched]
+  W -->|E9: the criterion has no row| add[Appended]
+  P([An existing record])
+  P -->|E21: a column of the format is missing| rd[Read as empty, rendered with the whole format]
+  P -->|E21: a column the format does not name| er[An error, nothing written]
+  P -->|E22: the other kind of record| er
+```
+
+- E1 (induced, from `code-controller.spec.md` record paragraph, parent R178, R196, `code-controller` step 8, the fixtures `*.verdicts.md` of the eval cases): a functional row has the columns `Criterion | Case | Verdict | Commit | Date |
+  Judge | Unsettled | Reason | Inputs`, in that order, with `Inputs` last: the ID, the test or eval case it records,
+  the verdict, the commit its check ran at, the date, the judge model of a verdict a model decided, the unsettled
+  statements a `holds` rests on, the reason, and the hashes of its inputs.
+- E2 (assumed): the judge model of E1 has a column named `Judge`, placed after `Date` as the `code-controller` text lists it,
+  and is empty when a script or another deterministic check decided the verdict (`code-controller.spec.md` E44, E45 name the
+  record of the model, not a column).
+- E3 (induced, from `spec-controller` `controller.md` Verdict record, `spec-controller.spec.md` E77, parent R173, R196, the fixtures `.agents/spec/<feature>/verdicts.md`): a design verdict row has the columns `Criterion | Verdict | Judged | Date |
+  Commit | Reason | Inputs`, in that order: the design criterion's ID, the verdict, what it judged (the edge and test
+  verdicts it rests on, or `marked by the Council`), the date, the commit, the reason, and the hashes.
+- E4 (induced, from `spec-controller` `controller.md` Verdict record, `spec-controller.spec.md` E79, parent R212): the Oracle's thin finding
+  is a row of the table in the `## Coverage marks` section, below the verdict table, with the columns `Criterion | Mark
+  | Found | Date | Commit | Inputs`, the mark always `thin`.
+- E5 (induced, from `code-controller.spec.md` record paragraph, parent R196): the `Inputs` cell is the last column of every
+  row and holds the hashes of its inputs as `hash.spec.md` formats them.
+- E6 (induced, from the fixtures): a record starts with `# Verdicts: <name>`, then a blank line and its table. A design
+  record's verdict table is always there, even with no row, and its `## Coverage marks` section follows it when it has a
+  row.
+- E7 (induced, from `code-controller` step 8, `spec-controller` `controller.md`, parent R195): the key of a row is its criterion ID,
+  such as `R1` or `E1`, so a record has one row per criterion. A row written for a criterion that has one replaces it
+  in its place and changes no other row, so a verdict and a mark each keep one row per criterion.
+- E8 (induced, from `spec-controller` `controller.md`): a row written changes no statement of a spec and no other row, and the
+  script reads a realization only to hash it.
+- E9 (assumed): a row for a criterion with no row is appended after the last row of its table.
+- E10 (induced, from `code-controller` step 8, `spec-controller` `controller.md`, parent R196, the fixtures): the script fills the
+  `Commit` with the short hash of the repository's `HEAD` at the moment it writes, and the `Date` with that day as
+  `YYYY-MM-DD`, so no skill types either. A caller of the library may pass both, as an eval setup does for a fixed
+  date; the command line takes neither (E23).
+- E11 (induced, from parent R196, `hash.spec.md` UC1): each `--input <path>` is one input of the row, and the script
+  writes the `Inputs` cell as `hash.spec.md` does, hashing the paths as they are at the moment of writing. For a design
+  row they are the criterion's statement and section, `<design spec>#R1` and `<realization>#R1`.
+- E12 (assumed): a row written with no input is refused, since a row with no hashes reads as stale and unknown
+  (`hash.spec.md` E5) the moment it is written.
+- E13 (induced, from parent R173, R174, `code-controller` step 8, `controller.md`): a verdict is one of `holds`, `strained`,
+  `flaky`, `known-failing`, `known-issue`, `unevaluated`, or `declined`; any other is refused.
+- E14 (induced, from parent R178): a functional row names its test or eval case, so one with no case is refused.
+- E15 (induced, from parent R173, `code-controller` steps 7 and 9): a `known-issue` row carries the Council's reason, and a
+  `known-failing` row carries its reason, so either with no reason is refused.
+- E16 (induced, from `spec-controller` `controller.md`, parent R208, R212): a mark row records the criterion, `thin`, what the
+  Oracle found (it is required), the date, the commit, and the hashes, and a criterion that already has a mark row has
+  it replaced.
+- E17 (induced, from `spec-controller` `controller.md`, `spec-controller.spec.md` E79): `record thin --remove` removes the criterion's mark
+  row and changes no verdict row; with no such row, nothing changes and the script says so.
+- E18 (induced, from `spec-controller` `controller.md`): the `## Coverage marks` section is added when it is missing.
+- E19 (induced, from `code-controller` step 8): a `holds` functional row with no unsettled statement given reads `none` in
+  `Unsettled`; any other verdict leaves it empty unless the caller gives them.
+- E20 (assumed): the section is left out of the record when no mark row is left, and a text cell is one line, so a
+  newline is written as a space and a `|` as `\|`.
+- E21 (assumed): an existing record is read by its column names: a column of the format that the table lacks reads as
+  empty, and the record is written back with the whole format; a column the format does not name is an error and
+  nothing is written, so no cell is dropped silently.
+- E22 (assumed): a record whose verdict table has a `Case` column is a functional record, and one without it is a
+  design record; asking `functional` of a design record, or `design` or `thin` of a functional one, is an error.
+- E23 (assumed): the command line cannot set the commit or the date, and prints the row it wrote, or the action taken,
+  as JSON.
+- E24 (assumed): the name in the title of a new record is the feature's folder for a `verdicts.md` and the file's name
+  without `.verdicts.md` for a `<name>.verdicts.md`.
+- E25 (assumed): the reason of a `declined` row carries the verdict of the run beside it (parent R177), and the reason of
+  a row that cleared a `known-issue` carries the issue cleared (parent R182), as the caller words them.
+- E26 (directed, the Council 2026-12-09, Q230 O354; the columns assumed) a passing readiness check is a row of the
+  table in the `## Readiness` section of the design spec's record, after the verdict table and any `## Coverage marks`,
+  with the columns `Spec | Sections | Date | Commit | Inputs`: the design spec's `README.md`, the sections the check was
+  scoped to (`all` for the whole spec), the date, the commit, and the hash of the spec's statements, which is the hash of
+  that `README.md` as `hash.spec.md` E1 gives it, so writing the row into `verdicts.md` never changes it. A spec has one
+  row; a later passing check replaces it.
+- E27 (directed, the Council 2026-12-09, Q230 O354) `record ready` checks readiness itself (`src/spec/ready.spec.md`)
+  and writes the row only when the spec is ready; otherwise it writes nothing, prints the reasons, and fails, so no
+  record says a spec is ready that is not.
+- E28 (assumed): `--file` may be a path relative to the repository root or an absolute path inside it; either way the
+  row is written to that file, never to the absolute path joined under the root again.

@@ -1,7 +1,7 @@
 ---
 implements:
   - ../../.agents/spec/README.md
-  - ../../skills/implement/implement.spec.md
+  - ../../skills/code-controller/code-controller.spec.md
 tests:
   - hash.test.ts
   - ../skill-scripts/rules.test.ts
@@ -9,13 +9,13 @@ tests:
 
 # Hash: the input hashes of a verdict row
 
-The functional spec of the rule `implement` and `spec` run as `scripts/rules.mjs hash` and `stale --recorded` (parent
+The functional spec of the rule `code-controller` and `spec-controller` run as `scripts/rules.mjs hash` and `stale --recorded` (parent
 R82, R176, R196). Each verdict row records the hashes of its inputs, and a row is stale when one of them no longer
 hashes as recorded, so staleness no longer depends on which commit a row was written at. The rule needs no judgment,
 so it is its own piece, with its code in `src/verdicts/hash.ts` and its criteria in its vitest tests (parent R194).
 
-- A1 `implement`, which records a row's hashes and checks a standing row.
-- A2 `spec`, which does the same for the design spec's `verdicts.md`.
+- A1 (induced, from `hash.ts`) `code-controller`, which records a row's hashes and checks a standing row.
+- A2 (induced, from `hash.ts`) `spec-controller`, which does the same for the design spec's `verdicts.md`.
 
 ## Use cases
 
@@ -27,7 +27,7 @@ so it is its own piece, with its code in `src/verdicts/hash.ts` and its criteria
 - **Inputs:** the paths the row rests on: its spec file, its code, its check; for a design row, its statement in the
   design spec and its section in the realization (`README.md#R7`, `realization.md#R7`), or the whole files.
 - **Success:** the `Inputs` cell of the row, `<path>@<hash>` entries separated by `; `.
-- **serves:** feature#R102
+- **serves:** implement#R102
 - **Extensions:** none.
 
 ### UC2 — Decide whether a standing row still stands (A1, A2)
@@ -37,9 +37,9 @@ so it is its own piece, with its code in `src/verdicts/hash.ts` and its criteria
 - **Entry points:** `rules.mjs stale --recorded <the row's Inputs cell>` (primary).
 - **Inputs:** the row's `Inputs` cell.
 - **Success:** whether the row is stale, which inputs changed, and whether the row could not be checked.
-- **serves:** feature#R102
+- **serves:** implement#R102
 - **Extensions:**
-  - UC2.1 The row records no hashes, as a row written before R196 records only its commit: it is stale and unknown, and
+  - UC2.1 (induced, from `hash.ts`) The row records no hashes, as a row written before R196 records only its commit: it is stale and unknown, and
     reads `unevaluated` (E5).
 
 ## Decision graph
@@ -59,21 +59,21 @@ flowchart TD
   S -->|E7: an entry is malformed| err[An error, never a standing row]
 ```
 
-- E1 (directed; the Council 2026-12-03, Q135 D11; from parent R196): a file hashes by its bytes, so the same text
+- E1 (directed, the Council 2026-12-03, Q135 D11, from parent R196): a file hashes by its bytes, so the same text
   hashes the same wherever it sits and a commit that does not change it leaves the hash alone.
-- E2 (induced; from parent R196): a folder hashes by the name and bytes of every file under it, so adding, removing,
+- E2 (induced, from parent R196): a folder hashes by the name and bytes of every file under it, so adding, removing,
   renaming, or editing a file changes it; `.git` and `node_modules` are left out.
-- E3 (induced): a path, statement, or section that does not exist hashes as `missing`, so deleting an input and
+- E3 (induced, from `hash.ts`): a path, statement, or section that does not exist hashes as `missing`, so deleting an input and
   creating a missing one both change it.
-- E4 (directed; from parent R82, R176): a row stands while every input hashes as recorded, whatever commits came since.
-- E5 (induced; from parent R82): a row with no hashes cannot be checked, so it is stale and unknown, and reads
+- E4 (directed, from parent R82, R176): a row stands while every input hashes as recorded, whatever commits came since.
+- E5 (induced, from parent R82, `code-controller.spec.md` E41): a row with no hashes cannot be checked, so it is stale and unknown, and reads
   `unevaluated` until it is run again.
-- E6 (directed; from parent R82, R176): a row is stale when an input hashes differently, and the inputs that changed are
+- E6 (directed, from parent R82, R176): a row is stale when an input hashes differently, and the inputs that changed are
   named.
-- E7 (induced): a malformed `Inputs` entry is an error, so a garbled cell never reads as a standing row.
-- E8 (induced; from parent R196, R212): an input written `<file>.md#R7` hashes the text of the statement `- R7 ...` and
+- E7 (induced, from `hash.ts`): a malformed `Inputs` entry is an error, so a garbled cell never reads as a standing row.
+- E8 (induced, from parent R196, R212): an input written `<file>.md#R7` hashes the text of the statement `- R7 ...` and
   the lines indented under it, so a design row rests on its own criterion, and a change to another statement of the same
   spec leaves it standing.
-- E9 (induced; from parent R196, R212): an input written `<file>.md#R7` where the file holds no such statement hashes
-  the section whose heading is, or ends in, `R7`, as `## feature#R7` does in a realization, so a design row rests on
+- E9 (induced, from parent R196, R212): an input written `<file>.md#R7` where the file holds no such statement hashes
+  the section whose heading is, or ends in, `R7`, as `## implement#R7` does in a realization, so a design row rests on
   its own collaboration.

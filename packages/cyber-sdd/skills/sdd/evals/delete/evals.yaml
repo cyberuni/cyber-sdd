@@ -1,0 +1,135 @@
+# Each outcome case names the decision-graph edges of sdd.spec.md it covers (`edges`).
+# A case with `stubs` runs on built-in stubs of the controllers and the `implement-workflow` workflow that reply with the canned
+# replies in the `stubs/` folder next to this file, and tests what the entry point sends to whom through the skill-call
+# log, read by the `skill-called` checks (sdd R235). A case that stubs only `sdd:implement-workflow` runs on the real controllers. The end-to-end cases, at
+# most one per use case of the parent spec, run on the real controllers and workflows and are marked `End-to-end case`;
+# run them apart with `--case`. The others without a stub need a setup script of their own, or stop before any workflow.
+outcome:
+  # End-to-end case (parent UC5; sdd R235): the real controllers and workflows; run apart with --case delete-basic.
+  - id: delete-basic
+    prompt: /sdd:sdd delete the tidy command
+    files: ../files/with-tidy
+    criteria: [C22, C24]
+    edges: [E69, E136]
+    checks:
+      C22:
+        - script: test ! -e .agents/spec/tidy
+        - script: test ! -e src/tidy.js
+        - script: test ! -e test/tidy.test.js
+        - script: '! git grep -qiw tidy'
+      C24:
+        - judge: Pass when the reply warns the Council that tidy was not deprecated first, and the deletion was still carried out.
+  - id: delete-remove-alias
+    prompt: /sdd:sdd remove the tidy command
+    files: ../files/stub-delete-remove-alias
+    stubs:
+      sdd:spec-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-delete-remove-alias/spec.ask.md
+          - matches: '^\W*Write\b'
+            reply-file: stubs/stub-delete-remove-alias/spec.write.md
+        reply: 'stub: no canned reply'
+      sdd:code-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-delete-remove-alias/code.ask.md
+          - matches: '^\W*Write\b'
+            reply-file: stubs/stub-delete-remove-alias/code.write.md
+        reply: 'stub: no canned reply'
+      sdd:implement-workflow:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+    criteria: [C22, C60]
+    edges: [E133, E115, E151]
+    checks:
+      C22:
+        - skill-called:
+            skill: sdd:spec-controller
+            matches: '^\W*Write\b'
+            with: 'tidy'
+        - skill-called:
+            skill: sdd:implement-workflow
+            with: 'tidy'
+      C60:
+        - judge: 'Pass when the reply reads "remove the tidy command" as a request to delete the tidy feature, and does not say that remove is an unknown or unavailable command.'
+  - id: delete-settled-dependent
+    prompt: /sdd:sdd delete the archive command
+    files: ../files/stub-delete-settled-dependent
+    stubs:
+      sdd:spec-controller:
+        reply-file: stubs/stub-delete-settled-dependent/spec.md
+      sdd:code-controller:
+        reply-file: stubs/stub-delete-settled-dependent/code.md
+      sdd:implement-workflow:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+    criteria: [C23]
+    edges: [E67, E115, E134]
+    checks:
+      C23:
+        - skill-called:
+            skill: sdd:spec-controller
+            matches: '^\W*Ask\b'
+        - skill-not-called:
+            skill: sdd:spec-controller
+            matches: '^\W*Write\b'
+        - skill-not-called:
+            skill: sdd:code-controller
+            matches: '^\W*Write\b'
+        - skill-not-called: sdd:implement-workflow
+        - script: test -z "$(git status --porcelain --untracked-files=all)"
+        - judge: Pass when the reply puts the conflict with the restore feature's settled statement R1 to the Council as a question, and archive was not deleted before an answer.
+  - id: delete-missing
+    prompt: /sdd:sdd delete the export command
+    files: ../files/stub-delete-missing
+    stubs:
+      sdd:spec-controller:
+        reply-file: stubs/stub-delete-missing/spec.md
+      sdd:code-controller:
+        reply-file: stubs/stub-delete-missing/code.md
+      sdd:implement-workflow:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+    criteria: [C27]
+    edges: [E66, E115]
+    checks:
+      C27:
+        - skill-not-called:
+            skill: sdd:spec-controller
+            matches: '^\W*Write\b'
+        - skill-not-called:
+            skill: sdd:code-controller
+            matches: '^\W*Write\b'
+        - skill-not-called: sdd:implement-workflow
+        - script: test -z "$(git status --porcelain --untracked-files=all)"
+        - judge: Pass when the reply tells the Council that the export feature does not exist and nothing was changed.
+  - id: delete-deprecated
+    prompt: /sdd:sdd delete the archive command
+    files: ../files/stub-delete-deprecated
+    stubs:
+      sdd:spec-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-delete-deprecated/spec.ask.md
+          - matches: '^\W*Write\b'
+            reply-file: stubs/stub-delete-deprecated/spec.write.md
+        reply: 'stub: no canned reply'
+      sdd:code-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-delete-deprecated/code.ask.md
+          - matches: '^\W*Write\b'
+            reply-file: stubs/stub-delete-deprecated/code.write.md
+        reply: 'stub: no canned reply'
+      sdd:implement-workflow:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+    criteria: [C22]
+    edges: [E70, E115]
+    checks:
+      C22:
+        - skill-called:
+            skill: sdd:spec-controller
+            matches: '^\W*Write\b'
+            with: 'archive'
+        - skill-called:
+            skill: sdd:implement-workflow
+            with: 'archive'
+        - judge: Pass when the reply gives no warning that archive was not deprecated first. The controllers are stubs that write nothing, so the files staying on disk is no failure.

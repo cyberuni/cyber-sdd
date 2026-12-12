@@ -1,0 +1,73 @@
+---
+implements:
+  - ../../.agents/spec/README.md
+  - ../../skills/spec-controller/spec-controller.spec.md
+tests:
+  - conservative.test.ts
+---
+
+# Conservative: whether a spec change leaves every settled statement as it is
+
+The functional spec of the rule `spec-controller` runs as `scripts/rules.mjs conservative` (parent K11, R61, R184, R194). Parent K11,
+as the Council revised it (Q153), is the one definition of a conservative spec change: every settled statement keeps its
+ID, so that it is the same statement, and adding or rewording an unsettled statement does not count against it. Most
+of that is a comparison of two versions of a spec. Whether a reworded settled statement is still the same statement
+takes judgment (parent R61), so it is not decided here, and the answer is `undecided` with that question. The code is in
+`src/spec/conservative.ts` and the criteria in its vitest tests. It is a pure decision: it edits no file, and judges
+no verdict (K11).
+
+- A1 (induced, from `conservative.ts`) `spec-controller`, which returns whether a Reconcile's change is conservative (`spec-controller.spec.md` E59 to E61).
+
+## Use cases
+
+### UC1 — Decide whether a spec change is conservative (A1)
+
+- **Trigger:** Reconcile finishes a change to a spec.
+- **Entry node:** `Cv` in the conservative flowchart.
+- **Entry points:** `rules.mjs conservative <before spec> <after spec>`, or `rules.mjs conservative <spec> --before
+  <rev>` for the spec as it was at a revision (primary).
+- **Inputs:** the spec before the change and after it. A statement is a statement line of parent R199, in any file the
+  call names; a settled statement is approved or directed in the spec before (parent K7).
+- **Success:** `conservative`, `not-conservative` with each statement that makes it so, or `undecided` with the
+  statements to ask the Council about.
+- **serves:** parent#R20
+- **Extensions:**
+  - UC1.1 (induced, from `conservative.ts`) A settled statement keeps its ID with other words: the answer is `undecided`, and the question is whether it is
+    still the same statement (E5).
+
+## Decision graph
+
+```mermaid
+flowchart TD
+  Cv([The spec before and after a change])
+  Cv -->|E1: every settled statement keeps its ID, state, and text| yes[conservative]
+  Cv -->|E2: a settled statement is gone or retired| no[not-conservative]
+  Cv -->|E3: a settled statement is no longer settled| no
+  Cv -->|E4: an unsettled statement is added, removed, or reworded| yes
+  Cv -->|E5: a settled statement keeps its ID with other words| und[undecided, with the question]
+  Cv -->|E6: both E2 or E3 and E5| no
+  Cv -->|E7: any call| pure[No file is written, no verdict read]
+  Cv -->|E8: an ID labels two statements| und
+```
+
+- E1 (induced, from `spec-controller.spec.md` E59, parent K11) when every statement settled before the change is still in the spec
+  under its ID, is still settled, and has the same text, the change is conservative.
+- E2 (induced, from `spec-controller.spec.md` E60, parent K11, R60) when a statement settled before the change is gone, or retired
+  (parent R60), the change is not conservative, and the answer names it.
+- E3 (assumed) when a statement settled before the change is unsettled after it, the change is not conservative: K11
+  leaves every settled statement as it is, and its state is part of it.
+- E4 (induced, from `spec-controller.spec.md` E59, parent K11) a statement that was unsettled before the change counts for
+  nothing, whether it is added, removed, reworded, or settled by the change: only the settled statements before it are
+  compared.
+- E5 (induced, from `spec-controller.spec.md` E61, parent R61) when a statement settled before the change keeps its ID with other
+  words, whether it is the same statement is a judgment this rule does not make, so the answer is `undecided` and asks
+  it, naming each such statement. Words that differ only in spaces or line breaks are the same words, and so is a
+  change in the sources inside the state's parenthesis.
+- E6 (assumed) a settled statement that is gone or no longer settled decides the answer as not conservative whatever
+  the answer to a question under E5 or E8, since no answer to it can make the change conservative.
+- E7 (assumed) the decision is a pure function of the two texts; the command edits nothing and reads no verdict.
+- E8 (assumed) an ID that labels two statements in either version leaves it unknown which one is meant, so the answer is
+  `undecided`, naming it, unless E2 or E3 already settles the answer.
+
+The text of a statement that does not parse as a statement line of parent R199 is the whole line after its ID, so any edit
+to such a line counts as other words (E5); its state is the first word in its parenthesis.

@@ -28,7 +28,10 @@
 	],
 	"scripts": {
 		"build": "tsdown",
-		"check:edges": "node skills/implement/scripts/uncovered-edges.mjs",
+		"build:skills": "universal-plugin plugin build",
+		"check:scripts": "universal-plugin plugin build --check",
+		"check:edges": "node skills/code-controller/scripts/uncovered-edges.mjs",
+		"check:call-shape": "node skills/code-controller/scripts/call-shape.mjs",
 		"dev": "tsx src/cli.ts",
 		"test": "vitest run src",
 		"typecheck": "tsc --noEmit"
@@ -42,6 +45,7 @@
 		"tsdown": "^0.23.0",
 		"tsx": "^4.23.13",
 		"typescript": "^7.0.2",
+		"universal-plugin": "^0.24.2",
 		"vitest": "^5.0.0"
 	},
 	"engines": {

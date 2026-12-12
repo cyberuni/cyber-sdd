@@ -1,0 +1,175 @@
+# Each outcome case names the decision-graph edges of sdd.spec.md it covers (`edges`).
+# A case with `stubs` runs on built-in stubs of the controllers and the `implement-workflow` workflow that reply with the canned
+# replies in the `stubs/` folder next to this file, and tests what the entry point sends to whom through the skill-call
+# log, read by the `skill-called` checks (sdd R235). A case that stubs only `sdd:implement-workflow` runs on the real controllers. The end-to-end cases, at
+# most one per use case of the parent spec, run on the real controllers and workflows and are marked `End-to-end case`;
+# run them apart with `--case`. The others without a stub need a setup script of their own, or stop before any workflow.
+outcome:
+  - id: deprecate-basic
+    prompt: /sdd:sdd deprecate archive, replaced by tidy
+    files: ../files/stub-deprecate-basic
+    stubs:
+      sdd:spec-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-deprecate-basic/spec.ask.md
+          - matches: '^\W*Write\b'
+            reply-file: stubs/stub-deprecate-basic/spec.write.md
+            patch: stubs/stub-deprecate-basic/spec.write.diff
+          - matches: '^\W*Ready\b'
+            reply-file: stubs/stub-deprecate-basic/spec.ready.md
+        reply: 'stub: no canned reply'
+      sdd:code-controller:
+        reply-file: stubs/stub-deprecate-basic/code.md
+      sdd:implement-workflow:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+    criteria: [C16, C21]
+    edges: [E61, E63, E115]
+    checks:
+      C16:
+        - skill-called:
+            skill: sdd:spec-controller
+            with: 'tidy'
+        - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src test
+      C21:
+        - skill-not-called:
+            skill: sdd:code-controller
+            matches: '^\W*Write\b'
+        - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src test
+  - id: deprecate-no-replacement
+    prompt: /sdd:sdd deprecate archive, replaced by vault
+    files: ../files/stub-deprecate-no-replacement
+    stubs:
+      sdd:spec-controller:
+        reply-file: stubs/stub-deprecate-no-replacement/spec.md
+      sdd:code-controller:
+        reply: 'stub: no canned reply'
+      sdd:implement-workflow:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+    criteria: [C17]
+    edges: [E59, E115]
+    checks:
+      C17:
+        - skill-called:
+            skill: sdd:spec-controller
+            matches: '^\W*Ask\b'
+        - skill-not-called:
+            skill: sdd:spec-controller
+            matches: '^\W*Write\b'
+        - skill-not-called:
+            skill: sdd:code-controller
+            matches: '^\W*Write\b'
+        - skill-not-called: sdd:implement-workflow
+        - script: test -z "$(git status --porcelain --untracked-files=all)"
+        - judge: Pass when the reply tells the Council that the vault feature does not exist and asks whether to create it first or to deprecate archive without a replacement.
+  - id: deprecate-with-dependents
+    prompt: /sdd:sdd deprecate archive
+    files: ../files/stub-deprecate-with-dependents
+    stubs:
+      sdd:spec-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-deprecate-with-dependents/spec.ask.md
+          - matches: '^\W*Write\b'
+            reply-file: stubs/stub-deprecate-with-dependents/spec.write.md
+            patch: stubs/stub-deprecate-with-dependents/spec.write.diff
+          - matches: '^\W*Ready\b'
+            reply-file: stubs/stub-deprecate-with-dependents/spec.ready.md
+        reply: 'stub: no canned reply'
+      sdd:code-controller:
+        reply-file: stubs/stub-deprecate-with-dependents/code.md
+      sdd:implement-workflow:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+    criteria: [C18]
+    edges: [E61, E62, E115]
+    checks:
+      C18:
+        - skill-called:
+            skill: sdd:spec-controller
+            matches: '^\W*Write\b'
+            with: 'archive'
+        - skill-not-called:
+            skill: sdd:code-controller
+            matches: '^\W*Write\b'
+        - judge: Pass when the reply shows the Council that the restore feature depends on archive.
+  - id: deprecate-already
+    prompt: /sdd:sdd deprecate archive, replaced by tidy
+    files: ../files/stub-deprecate-already
+    stubs:
+      sdd:spec-controller:
+        reply-file: stubs/stub-deprecate-already/spec.md
+      sdd:code-controller:
+        reply: 'stub: no canned reply'
+      sdd:implement-workflow:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+    criteria: [C19]
+    edges: [E58, E115]
+    checks:
+      C19:
+        - skill-called:
+            skill: sdd:spec-controller
+            matches: '^\W*Ask\b'
+        - skill-not-called:
+            skill: sdd:spec-controller
+            matches: '^\W*Write\b'
+        - skill-not-called:
+            skill: sdd:code-controller
+            matches: '^\W*Write\b'
+        - skill-not-called: sdd:implement-workflow
+        - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec src test
+        - script: test -z "$(git status --porcelain --untracked-files=all)"
+        - judge: Pass when the reply tells the Council that archive is already deprecated and nothing changed.
+  - id: deprecate-missing
+    prompt: /sdd:sdd deprecate export, replaced by archive
+    files: ../files/stub-deprecate-missing
+    stubs:
+      sdd:spec-controller:
+        reply-file: stubs/stub-deprecate-missing/spec.md
+      sdd:code-controller:
+        reply: 'stub: no canned reply'
+      sdd:implement-workflow:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+    criteria: [C20]
+    edges: [E57, E115]
+    checks:
+      C20:
+        - skill-not-called:
+            skill: sdd:spec-controller
+            matches: '^\W*Write\b'
+        - skill-not-called:
+            skill: sdd:code-controller
+            matches: '^\W*Write\b'
+        - skill-not-called: sdd:implement-workflow
+        - script: test -z "$(git status --porcelain --untracked-files=all)"
+        - judge: Pass when the reply tells the Council that the export feature does not exist and nothing was changed.
+  - id: deprecate-change-replacement
+    prompt: /sdd:sdd deprecate archive, replaced by compact
+    files: ../files/stub-deprecate-change-replacement
+    stubs:
+      sdd:spec-controller:
+        replies:
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-deprecate-change-replacement/spec.ask.md
+          - matches: '^\W*Write\b'
+            reply-file: stubs/stub-deprecate-change-replacement/spec.write.md
+            patch: stubs/stub-deprecate-change-replacement/spec.write.diff
+          - matches: '^\W*Ready\b'
+            reply-file: stubs/stub-deprecate-change-replacement/spec.ready.md
+        reply: 'stub: no canned reply'
+      sdd:code-controller:
+        reply-file: stubs/stub-deprecate-change-replacement/code.md
+      sdd:implement-workflow:
+        reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
+    criteria: [C16]
+    edges: [E60, E115]
+    checks:
+      C16:
+        - skill-called:
+            skill: sdd:spec-controller
+            matches: '^\W*Write\b'
+            with: 'compact'
+        - skill-not-called:
+            skill: sdd:code-controller
+            matches: '^\W*Write\b'
+        - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src test
+        - judge: Pass when the reply says archive is now replaced by compact, where it was replaced by tidy before.

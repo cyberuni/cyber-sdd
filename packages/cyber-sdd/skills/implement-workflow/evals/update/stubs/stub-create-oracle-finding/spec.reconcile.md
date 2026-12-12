@@ -1,0 +1,1 @@
+Reconciled the stale design spec: it now has a References section that links its page under docs/, docs/stale.md. Nothing else in the spec set needed to change: the statements induced from the code stay in the functional spec. Returned as changed: stale.

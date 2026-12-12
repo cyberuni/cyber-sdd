@@ -12,6 +12,8 @@ How a repository that already has an SDD v1 spec corpus moves onto SDD v2, and w
   `rules-out:` writing v2 design specs into a directory that still holds the v1 tree; leaving a colliding tree in place until the cut · `load-bearing:` yes
 - **[S3]** An open v1 plan is converted to a `repobuddy:checkpoint` checkpoint, one plan to one checkpoint, and the plan's transient files are then deleted (F4). The slug is the plan's `cr`. `## NEXT` and the unfinished todos carry over; `name` and `overview` become the goal; the CR url is cited under `## Touched`. The checkpoint is written and committed under `.agents/repobuddy/checkpoints/` so it travels with the branch. A plan whose todos are all completed is retired with no checkpoint. Migration does not call `pause-mission`, because that keeps the plan. The Council, 2026-12-12.
   `rules-out:` blocking migration on an open plan; dropping an open plan; calling `pause-mission` · `load-bearing:` yes
+- **[S4]** Migrate accounts for every `.feature` scenario and does not translate its steps (Q2, O6). A code scenario keeps the test the scenario-bridge already names. A skill scenario becomes an eval case authored from the outcome, in the `evals.yaml` shape (L11). ACED is unchanged now. The `.feature` file itself is kept, byte for byte, under `<project>/.agents/v1-features/` with its old path beneath that folder, so a later ACED can use the scenarios as test cases. That folder is not a v1 discovery anchor and not the suite v2 runs. The rest of the v1 tree still goes at the project's cut. The Council, 2026-12-12.
+  `rules-out:` translating Gherkin steps into tests or evals; updating ACED as part of migrate; deleting the `.feature` files at the cut · `load-bearing:` yes
 
 ## Learned
 
@@ -38,10 +40,9 @@ How a repository that already has an SDD v1 spec corpus moves onto SDD v2, and w
 
 ## Open
 
-- **[Q2]** Which of O4, O5, and O6 does migrate do with a `.feature`? O4 translates each Gherkin step into a test or an eval. O5 keeps the Gherkin and updates ACED now so its runner consumes it as v2's suite. O6 accounts for every scenario — a criterion, the test the scenario-bridge already names, or an eval case authored from the outcome — and leaves ACED alone. — O4 produces cases in a shape v2 does not run (L11) and copies the encoding the design spec must not hold (L7). O5 is an ACED release: its judge, run policy, and `@frozen` contract all assume the v1 suite, and ADR-0038 already refused to wait on it (L12). O6 deletes the `.feature` at the project's cut, so choosing O5 later means keeping those files. A wrong choice either blocks migrate on ACED or throws away the suite form someone still meant to run.
-  `blocks:` N2
+None. Q2 is answered by S4. The Council kept O6 and added that the `.feature` files stay as the backup for a later ACED.
 
 ## Next
 
 - [x] **[N1]** Record the Council's choice on Q1 in this log — done: S1, R1, R2.
-- [ ] **[N2]** Specify `/migrate-sdd` in its own session, from this log — done when the skill's design spec states the one-project cut, the park at `<project>/.agents/spec-v1/` for a colliding tree (S2), the checkpoint conversion of an open plan (S3), the per-capability controller handoff, the scenario account, and the suite choice Q2 settles. Do not start until Q2 is settled.
+- [ ] **[N2]** Specify `/migrate-sdd` in its own session, from this log — done when the skill's design spec states the one-project cut, the park at `<project>/.agents/spec-v1/` for a colliding tree (S2), the checkpoint conversion of an open plan (S3), the per-capability controller handoff, the scenario account, and the `.feature` backup at `<project>/.agents/v1-features/` (S4).

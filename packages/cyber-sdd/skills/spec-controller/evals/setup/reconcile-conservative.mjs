@@ -120,15 +120,15 @@ const columns = {
 const MARKS = "## Coverage marks";
 /** The section of a design record that holds the spec's passing readiness check (E26). */
 const READY = "## Readiness";
-/** Splits a table line into its cells, keeping `\|` inside a cell. */
+/** Splits a table line into its cells, keeping `\|` and `\\` inside a cell. */
 function cells(line) {
 	const out = [];
 	let cell = "";
 	const body = line.trim().replace(/^\|/, "").replace(/\|$/, "");
 	for (let i = 0; i < body.length; i++) {
 		const c = body[i];
-		if (c === "\\" && body[i + 1] === "|") {
-			cell += "|";
+		if (c === "\\" && (body[i + 1] === "|" || body[i + 1] === "\\")) {
+			cell += body[i + 1];
 			i++;
 		} else if (c === "|") {
 			out.push(cell.trim());
@@ -173,7 +173,7 @@ function parseRecord(text) {
 	}
 	return parsed;
 }
-const cell = (text) => (text ?? "").replace(/\s*\r?\n\s*/g, " ").replace(/\|/g, "\\|");
+const cell = (text) => (text ?? "").replace(/\s*\r?\n\s*/g, " ").replace(/\\/g, "\\\\").replace(/\|/g, "\\|");
 function table(kind, rows) {
 	const cols = columns[kind];
 	return [

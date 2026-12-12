@@ -30,15 +30,15 @@ type Parsed = {
 	kind: 'functional' | 'design' | undefined
 }
 
-/** Splits a table line into its cells, keeping `\|` inside a cell. */
+/** Splits a table line into its cells, keeping `\|` and `\\` inside a cell. */
 function cells(line: string): string[] {
 	const out: string[] = []
 	let cell = ''
 	const body = line.trim().replace(/^\|/, '').replace(/\|$/, '')
 	for (let i = 0; i < body.length; i++) {
 		const c = body[i] as string
-		if (c === '\\' && body[i + 1] === '|') {
-			cell += '|'
+		if (c === '\\' && (body[i + 1] === '|' || body[i + 1] === '\\')) {
+			cell += body[i + 1]
 			i++
 		} else if (c === '|') {
 			out.push(cell.trim())
@@ -80,7 +80,11 @@ export function parseRecord(text: string): Parsed {
 	return parsed
 }
 
-const cell = (text: string | undefined): string => (text ?? '').replace(/\s*\r?\n\s*/g, ' ').replace(/\|/g, '\\|')
+const cell = (text: string | undefined): string =>
+	(text ?? '')
+		.replace(/\s*\r?\n\s*/g, ' ')
+		.replace(/\\/g, '\\\\')
+		.replace(/\|/g, '\\|')
 
 function table(kind: RecordKind, rows: Row[]): string {
 	const cols = columns[kind]

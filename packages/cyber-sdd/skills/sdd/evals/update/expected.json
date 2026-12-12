@@ -1,15 +1,15 @@
 {
 	"version": 2,
 	"skill": "sdd",
-	"at": "2026-12-12T06:20:30.926Z",
+	"at": "2026-12-12T06:25:52.498Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "not run: the test ran with --no-baseline",
 	"model": "sonnet",
 	"judge": "sonnet",
-	"cost": 37.9582,
-	"totalRuns": 237,
+	"cost": 38.2919,
+	"totalRuns": 239,
 	"totalsFrom": {
 		"runs": [
 			"2026-12-12T05:21:56.015Z",
@@ -21,7 +21,8 @@
 			"2026-12-12T06:11:07.203Z",
 			"2026-12-12T06:12:46.830Z",
 			"2026-12-12T06:17:54.456Z",
-			"2026-12-12T06:20:30.926Z"
+			"2026-12-12T06:20:30.926Z",
+			"2026-12-12T06:25:52.498Z"
 		],
 		"entries": 80
 	},
@@ -115,31 +116,35 @@
 		"update-purpose-shift": {
 			"scope": "update",
 			"status": "pass",
-			"passed": 3,
-			"ran": 3,
+			"passed": 4,
+			"ran": 5,
 			"criteria": {
 				"C12": {
 					"status": "pass",
-					"passed": 3,
-					"ran": 3
+					"passed": 4,
+					"ran": 5
 				}
 			},
 			"model": "sonnet",
 			"actualModel": "claude-sonnet-5-5",
 			"cost": {
 				"skill": {
-					"runs": 3,
-					"total": 0.505,
-					"max": 0.171,
-					"input": 558884,
-					"output": 6336,
-					"durationMs": 97216
+					"runs": 5,
+					"total": 0.8387,
+					"max": 0.1764,
+					"input": 1045233,
+					"output": 11497,
+					"durationMs": 129898
 				}
 			},
-			"at": "2026-12-12T05:33:28.472Z",
+			"runCount": {
+				"runs": 5,
+				"threshold": 4
+			},
+			"at": "2026-12-12T06:25:52.498Z",
 			"hashes": {
 				"case": "sha256:3d042fac714ba6077f641755bb5972874ae250ef8a9fce8488f529dc9d59df53",
-				"scope": "sha256:085793d1cd27b29beb9f104a55d6d0419a4519b6a2edd503540e7f564df634eb"
+				"scope": "sha256:a5b20b56bf31b1c43faf6f6fcc62143d60ed63e77909c0aae4944bb30e6b7d7b"
 			}
 		},
 		"update-edit-report": {

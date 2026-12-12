@@ -8,15 +8,15 @@ Terms K1 to K14 are in the parent, [SDD](../README.md), and hold here, with its 
 
 ## What
 
-`implement` is the narrow workflow from `{spec}` to `{code, agent}` (parent R222, R223). The entry point, `sdd`, runs it
+`implement-workflow` is the narrow workflow from `{spec}` to `{code, agent}` (parent R222, R223). The entry point, `sdd`, runs it
 by name once the spec set it reads is ready (parent K14, R231, R232), and it routes the change between the
-controllers `spec` and `code`: down from the spec's criteria to the code and tests, and up from code that changed to
-the statements `spec` places as induced (parent R228). It runs the Oracle (parent R230). It never writes its inputs.
+controllers `spec-controller` and `code-controller`: down from the spec's criteria to the code and tests, and up from code that changed to
+the statements `spec-controller` places as induced (parent R228). It runs the Oracle (parent R230). It never writes its inputs.
 (assumed, Q226 O346; "has passed its gate" revised to "is ready" by an agent from the Council's decision Q230 O354,
 2026-12-09)
 
 The plugin's use cases, which this spec held until the Council moved them to the parent (the Council 2026-12-09,
-Q226 O346), are realized by the composition of `sdd`, `spec`, `implement`, and `code`. This spec keeps the workflow's
+Q226 O346), are realized by the composition of `sdd`, `spec-controller`, `implement-workflow`, and `code-controller`. This spec keeps the workflow's
 own part: the Oracle's and the Architect's check (UC8), and the fix of a failure found after the hand-off (UC11).
 
 ## Goals
@@ -40,7 +40,7 @@ A1 and A4 moved to the parent with the plugin's use cases (Q226 O346). Their IDs
 - Trigger (assumed, G9, G10): a change reaches the design spec or the functional spec.
 - Entry points (assumed; revised by an agent from the Council's decision Q219 O321, 2026-12-09, parent R227, R230; was: none of its own; the Oracle runs inside `/develop` across every
   feature the change touched, and the Architect at each rung it touches): none of its own; the Oracle runs inside the
-  `implement` workflow (R230) across every feature the change touched, and the Architect at each rung it touches (R105).
+  `implement-workflow` workflow (R230) across every feature the change touched, and the Architect at each rung it touches (R105).
 - Inputs (assumed): the change's statements and implementation; what the product is for; the architecture; the
   change's base (R13).
 - Success (assumed, G9, G10): every feature the change touched is checked against what the product is for (A2), and
@@ -69,7 +69,7 @@ here.
 ## What it serves
 
 The workflow carries part of the plugin's use cases. The criteria whose realization has an edge into or out of
-`implement` are, in the parent: R7, R15, R19, R20, R22 to R27, R30, R35, R36, R38, R40, R54, R77, and R78
+`implement-workflow` are, in the parent: R7, R15, R19, R20, R22 to R27, R30, R35, R36, R38, R40, R54, R77, and R78
 (`parent#R<n>` in [the parent's realization](../realization.md)). (induced, from ../realization.md; Q226 O346)
 
 ## Criteria
@@ -96,7 +96,7 @@ and R71 to R78 moved there with the plugin's use cases (Q226 O346); their IDs ar
 - [spec](../spec/README.md): the skill this workflow calls by name for the statements; the Council reaches it through
   `/sdd:sdd` (R216, R227).
 - [code](../code/README.md): the skill this workflow calls by name for the implementation; the Council reaches it
-  through `/sdd:sdd` and the `implement` workflow (R216, R227).
+  through `/sdd:sdd` and the `implement-workflow` workflow (R216, R227).
 - [sdd](../sdd/README.md): the interpreter that runs this workflow by name, after the lookup (R221, R232).
 - Research behind this spec: [ADR-0038](../../../../../docs/adr/0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates.md),
   [ADR-0037](../../../../../docs/adr/0037-sdd-v2-keeps-design-spec-and-functional-spec.md),

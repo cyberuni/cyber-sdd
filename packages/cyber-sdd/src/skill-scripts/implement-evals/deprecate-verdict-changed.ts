@@ -2,7 +2,7 @@
 // Setup of the feature acceptance case deprecate-verdict-changed: runs in the run's folder before the model starts.
 // The archive spec's R1 holds, recorded in its verdicts.md, and test/spec.test.js passes. The last commit marks the
 // archive spec deprecated, which makes that test fail, so a verdict compared with the one at HEAD would change
-// (implement.spec.md E65).
+// (implement-workflow.spec.md E65).
 import { readFileSync, writeFileSync } from 'node:fs'
 import { writeRow } from '../../verdicts/record.js'
 import { git } from './setup.js'

@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { expect, it } from 'vitest'
 
-const script = resolve(import.meta.dirname, '../../skills/code/scripts/uncovered-edges.mjs')
+const script = resolve(import.meta.dirname, '../../skills/code-controller/scripts/uncovered-edges.mjs')
 
 const spec = (ids: string[]) =>
 	`# S\n\n## Decision graph\n\n\`\`\`mermaid\nflowchart TD\n${ids.map((id) => `  A -->|${id}: x| B`).join('\n')}\n\`\`\`\n`

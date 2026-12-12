@@ -1,14 +1,14 @@
 ---
 implements:
   - ../../.agents/spec/README.md
-  - ../../skills/spec/spec.spec.md
+  - ../../skills/spec-controller/spec-controller.spec.md
 tests:
   - conservative.test.ts
 ---
 
 # Conservative: whether a spec change leaves every settled statement as it is
 
-The functional spec of the rule `spec` runs as `scripts/rules.mjs conservative` (parent K11, R61, R184, R194). Parent K11,
+The functional spec of the rule `spec-controller` runs as `scripts/rules.mjs conservative` (parent K11, R61, R184, R194). Parent K11,
 as the Council revised it (Q153), is the one definition of a conservative spec change: every settled statement keeps its
 ID, so that it is the same statement, and adding or rewording an unsettled statement does not count against it. Most
 of that is a comparison of two versions of a spec. Whether a reworded settled statement is still the same statement
@@ -16,7 +16,7 @@ takes judgment (parent R61), so it is not decided here, and the answer is `undec
 `src/spec/conservative.ts` and the criteria in its vitest tests. It is a pure decision: it edits no file, and judges
 no verdict (K11).
 
-- A1 (induced, from `conservative.ts`) `spec`, which returns whether a Reconcile's change is conservative (`spec.spec.md` E59 to E61).
+- A1 (induced, from `conservative.ts`) `spec-controller`, which returns whether a Reconcile's change is conservative (`spec-controller.spec.md` E59 to E61).
 
 ## Use cases
 
@@ -50,16 +50,16 @@ flowchart TD
   Cv -->|E8: an ID labels two statements| und
 ```
 
-- E1 (induced, from `spec.spec.md` E59, parent K11) when every statement settled before the change is still in the spec
+- E1 (induced, from `spec-controller.spec.md` E59, parent K11) when every statement settled before the change is still in the spec
   under its ID, is still settled, and has the same text, the change is conservative.
-- E2 (induced, from `spec.spec.md` E60, parent K11, R60) when a statement settled before the change is gone, or retired
+- E2 (induced, from `spec-controller.spec.md` E60, parent K11, R60) when a statement settled before the change is gone, or retired
   (parent R60), the change is not conservative, and the answer names it.
 - E3 (assumed) when a statement settled before the change is unsettled after it, the change is not conservative: K11
   leaves every settled statement as it is, and its state is part of it.
-- E4 (induced, from `spec.spec.md` E59, parent K11) a statement that was unsettled before the change counts for
+- E4 (induced, from `spec-controller.spec.md` E59, parent K11) a statement that was unsettled before the change counts for
   nothing, whether it is added, removed, reworded, or settled by the change: only the settled statements before it are
   compared.
-- E5 (induced, from `spec.spec.md` E61, parent R61) when a statement settled before the change keeps its ID with other
+- E5 (induced, from `spec-controller.spec.md` E61, parent R61) when a statement settled before the change keeps its ID with other
   words, whether it is the same statement is a judgment this rule does not make, so the answer is `undecided` and asks
   it, naming each such statement. Words that differ only in spaces or line breaks are the same words, and so is a
   change in the sources inside the state's parenthesis.

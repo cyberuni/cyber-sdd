@@ -429,7 +429,7 @@ None.
 		expect(run(join(root, 'archive/kid'), { kind: 'standalone' }).kind).toBe('standalone')
 	})
 	it('E16: the command prints JSON and exits 1 when a check fails, 0 when none does', () => {
-		const script = resolve(import.meta.dirname, '../../skills/spec/scripts/rules.mjs')
+		const script = resolve(import.meta.dirname, '../../skills/spec-controller/scripts/rules.mjs')
 		const cli = (...args: string[]) => spawnSync(process.execPath, [script, 'validate', ...args], { encoding: 'utf8' })
 		const good = cli(spec())
 		expect(good.status).toBe(0)

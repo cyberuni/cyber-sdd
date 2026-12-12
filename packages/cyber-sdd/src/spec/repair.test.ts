@@ -59,7 +59,7 @@ describe('which statement of a conflict changes', () => {
 	it('E10: the same inputs always give the same answer, and the command edits no file', async () => {
 		const { spawnSync } = await import('node:child_process')
 		const { resolve } = await import('node:path')
-		const script = resolve(import.meta.dirname, '../../skills/spec/scripts/rules.mjs')
+		const script = resolve(import.meta.dirname, '../../skills/spec-controller/scripts/rules.mjs')
 		const run = () =>
 			spawnSync(process.execPath, [script, 'repair', '--a', 'assumed', '--b', 'induced'], {
 				encoding: 'utf8',

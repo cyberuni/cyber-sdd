@@ -5,7 +5,7 @@ import { dirname, join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { findCallShapes } from './call-shape.js'
 
-const script = resolve(import.meta.dirname, '../../skills/code/scripts/call-shape.mjs')
+const script = resolve(import.meta.dirname, '../../skills/code-controller/scripts/call-shape.mjs')
 const pkg = resolve(import.meta.dirname, '../..')
 const flags = (line: string, file = 'skills/x/SKILL.md') => findCallShapes(line, file).length > 0
 
@@ -27,11 +27,11 @@ describe('a line', () => {
 	it('E1: the possessive of implement, then a call shape, is flagged', () => {
 		expect(flags("Send the references to `implement`'s Write.")).toBe(true)
 		expect(flags("call implement's Reconcile on the change")).toBe(true)
-		expect(flags('Load `sdd:implement`’s Ask first.')).toBe(true)
+		expect(flags('Load `sdd:implement-workflow`’s Ask first.')).toBe(true)
 	})
 	it('E2: a call text that starts with a shape and a colon, sent to implement, is flagged', () => {
 		expect(flags('Send `Write: feature-a#R1` to `implement`.')).toBe(true)
-		expect(flags('Send `Ask: the intent` to sdd:implement.')).toBe(true)
+		expect(flags('Send `Ask: the intent` to sdd:implement-workflow.')).toBe(true)
 	})
 	it('E3: a verb of calling, implement, then a call shape, is flagged', () => {
 		expect(flags('Send `implement` a Write with the references.')).toBe(true)

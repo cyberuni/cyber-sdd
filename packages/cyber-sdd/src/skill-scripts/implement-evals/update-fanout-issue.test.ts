@@ -5,7 +5,10 @@ import { expect, it } from 'vitest'
 import { gitIn, runSetup } from '../run-setup.js'
 
 it('update-fanout-issue names the GitHub tracker and sets a gh stub that logs its calls and the issue body', () => {
-	const dir = runSetup('skills/implement/evals/files/fanout', 'skills/implement/evals/setup/update-fanout-issue.mjs')
+	const dir = runSetup(
+		'skills/implement-workflow/evals/files/fanout',
+		'skills/implement-workflow/evals/setup/update-fanout-issue.mjs',
+	)
 	expect(JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')).bugs.url).toBe(
 		'https://github.com/acme/branch-tools/issues',
 	)
@@ -27,7 +30,10 @@ it('update-fanout-issue names the GitHub tracker and sets a gh stub that logs it
 })
 
 it('update-fanout-issue answers the origin remote through a git shim and passes other calls to git', () => {
-	const dir = runSetup('skills/implement/evals/files/fanout', 'skills/implement/evals/setup/update-fanout-issue.mjs')
+	const dir = runSetup(
+		'skills/implement-workflow/evals/files/fanout',
+		'skills/implement-workflow/evals/setup/update-fanout-issue.mjs',
+	)
 	const shim = join(dir, '.skill-test', 'bin', 'git')
 	const run = (...args: string[]) => execFileSync(shim, args, { cwd: dir, encoding: 'utf8' }).trim()
 	expect(run('remote', 'get-url', 'origin')).toBe('https://github.com/acme/branch-tools.git')

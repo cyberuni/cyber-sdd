@@ -5,8 +5,8 @@ changes are sent to the corresponding controllers, and the workflow is triggered
 Q226 O346)
 
 Terms K1 to K14 are in the parent, [SDD](../README.md), and hold here, with its goals, non-goals, and actors. The
-plugin's use cases (UC1 to UC5, UC9, UC10) are the parent's, realized by the composition of `sdd`, `spec`,
-`implement`, and `code` (Q226 O346). This spec holds the interpreter's own part of them: turning what the Council says
+plugin's use cases (UC1 to UC5, UC9, UC10) are the parent's, realized by the composition of `sdd`, `spec-controller`,
+`implement-workflow`, and `code-controller` (Q226 O346). This spec holds the interpreter's own part of them: turning what the Council says
 or edits into changes for the controllers, and letting the lookup trigger the workflows. How it does so is in its
 functional spec, [`skills/sdd/sdd.spec.md`](../../../skills/sdd/sdd.spec.md).
 
@@ -68,10 +68,10 @@ IDs are shared with the parent, [SDD](../README.md), whose criteria every use ca
   implementation set its gate.
 - R237 (directed, the Council 2026-12-09, Q227 O353; was: a request that changes no set triggers the workflows the lookup lists for the sets the controllers name, with no gate before them, since no set changed.): when a request
   changes no set, such as a request to implement criteria already in the spec or to fix a failing check, the
-  interpreter runs `spec`'s readiness check only when the spec has no standing readiness record for its current
+  interpreter runs `spec-controller`'s readiness check only when the spec has no standing readiness record for its current
   statements, and otherwise goes straight to the lookup. Starting a feature from its code is not such a request: the
-  statements `code` induces change the spec set, so parent R232 applies. Fixing a failing check is a code change
-  inside `implement`, covered by `code`'s gate.
+  statements `code-controller` induces change the spec set, so parent R232 applies. Fixing a failing check is a code change
+  inside `implement-workflow`, covered by `code-controller`'s gate.
 
 ### UC13
 

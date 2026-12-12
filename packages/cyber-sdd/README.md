@@ -14,13 +14,13 @@ It has two sides, following the `cyber-asana` shape:
 
 Scaffold. The CLI exposes `--version` and `--help`. The plugin's entry point is the
 `sdd` skill, `/sdd:sdd`: the Council asks for a change in prose, and it runs the workflows that
-change needs, such as `implement`, from the spec to the code. `save` and `resume` are its only routed words. Its controllers, `spec` for the spec set and
-`code` for the implementation set, are called by name and are not user-invocable.
+change needs, such as `implement-workflow`, from the spec to the code. `save` and `resume` are its only routed words. Its controllers, `spec-controller` for the spec set and
+`code-controller` for the implementation set, are called by name and are not user-invocable.
 Everything else is still to be built.
 
 ## Next: the functional spec
 
-The `spec` skill covers the design spec: what a consumer of a capability is
+The `spec-controller` skill covers the design spec: what a consumer of a capability is
 judged against. The functional spec beneath it is missing: the spec colocated
 with the implementation, holding internal contracts, module behavior, and
 scenarios. Until it exists, SDD 2 has no counterpart to the first generation's
@@ -35,7 +35,7 @@ To settle, in a session of its own:
   `.feature` file for an agent to run (decision D11 in
   [`.research/design-spec-criteria`](../../.research/design-spec-criteria/conclusion.md)).
 - Who produces it and who judges it.
-- How the `spec` skill's criteria (C1 to C10) relate to the draft
+- How the `spec-controller` skill's criteria (C1 to C10) relate to the draft
   [criteria governance](.agents/spec/governances/criteria-governance.md), which
   numbers its own criteria from C1 as well.
 - When `start-mission` hands spec work to SDD 2.

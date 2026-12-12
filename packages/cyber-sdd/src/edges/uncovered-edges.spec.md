@@ -1,7 +1,7 @@
 ---
 implements:
   - ../../.agents/spec/README.md
-  - ../../skills/code/code.spec.md
+  - ../../skills/code-controller/code-controller.spec.md
 tests:
   - parse-graph.test.ts
   - coverage.test.ts
@@ -21,7 +21,7 @@ what the edge says; its title then names the spec as well as the edge (parent R2
 
 - A1 (induced, from `coverage.ts`) The repository's `verify`, which fails a change that leaves an edge of a functional spec uncovered or names one the
   graph does not declare.
-- A2 (induced, from `coverage.ts`) `code`, which reads an eval case's `edges` to know what the case decides.
+- A2 (induced, from `coverage.ts`) `code-controller`, which reads an eval case's `edges` to know what the case decides.
 
 ## Use cases
 
@@ -107,7 +107,7 @@ flowchart TD
   in place of the lines, with the same exit code.
 - E15 (directed, the Council 2026-12-08, Q169 O191, amends O79; parent R214): a vitest test covers an edge of a
   functional spec when the test decides exactly what the edge says. Its title starts with the spec's name (the spec
-  file's base name, so `spec.spec.md` is `spec`), a space, an edge ID, and a colon (`spec E57: ...`), and it covers
+  file's base name, so `spec-controller.spec.md` is `spec-controller`), a space, an edge ID, and a colon (`spec-controller E57: ...`), and it covers
   that edge of that spec. An edge such a title names that the spec does not declare is unknown, by E9.
 - E16 (assumed): a title that starts with a name no checked spec has is ignored, since it is taken to be some other
   statement, not a coverage claim.

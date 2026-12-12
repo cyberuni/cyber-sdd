@@ -1,8 +1,8 @@
 ---
 implements:
   - ../../.agents/spec/README.md
-  - ../../skills/code/code.spec.md
-  - ../../skills/implement/implement.spec.md
+  - ../../skills/code-controller/code-controller.spec.md
+  - ../../skills/implement-workflow/implement-workflow.spec.md
 tests:
   - read.test.ts
 ---
@@ -16,9 +16,9 @@ answer. They need no judgment, so they are their own piece, with their code in `
 criteria in its vitest tests (parent R194). A row the Council gave, `declined` or `known-issue`, is read differently
 (parent R215): it stands until its criterion's own statement changes, so the rule reads that one input and no other.
 
-- A1 (induced, from `read.ts`) `implement`, which sends the Oracle's thin marks that still stand with the Ask for verdicts, and lists a feature's
+- A1 (induced, from `read.ts`) `implement-workflow`, which sends the Oracle's thin marks that still stand with the Ask for verdicts, and lists a feature's
   known issues when work on it resumes.
-- A2 (induced, from `read.ts`) `code`, which checks a standing row before trusting it.
+- A2 (induced, from `read.ts`) `code-controller`, which checks a standing row before trusting it.
 - A3 (assumed, from Q227 O353) `sdd`, the interpreter, which reads whether a spec's readiness record stands before
   the lookup.
 
@@ -26,7 +26,7 @@ criteria in its vitest tests (parent R194). A row the Council gave, `declined` o
 
 ### UC1 — Decide whether the rows of a record still stand (A1, A2)
 
-- **Trigger:** the workflow reads the design spec's mark rows before an Ask, or `code` is about to trust a standing
+- **Trigger:** the workflow reads the design spec's mark rows before an Ask, or `code-controller` is about to trust a standing
   row.
 - **Entry node:** `S` in the read flowchart.
 - **Entry points:** `rules.mjs stale --file <record> --marks`, and `rules.mjs stale --file <record> --criterion <id>`
@@ -87,12 +87,12 @@ flowchart TD
   Y -->|E15: the statements hash differently| yst[Stale: check readiness]
 ```
 
-- E1 (induced, from code.spec.md record paragraph, parent R82, R196) a verdict row, except E9's, stands only while every input it
+- E1 (induced, from code-controller.spec.md record paragraph, parent R82, R196) a verdict row, except E9's, stands only while every input it
   records still hashes as recorded; the rule reads the row's `Inputs` cell from the record and decides as `stale
   --recorded` does, so no agent copies the cell.
-- E2 (induced, from implement.spec.md E114, parent R212) a coverage mark row is decided the same way, since it records the
+- E2 (induced, from implement-workflow.spec.md E114, parent R212) a coverage mark row is decided the same way, since it records the
   hashes of the design spec and the realization it rests on.
-- E3 (induced, from implement.spec.md E114) the marks that are not stale are the ones the workflow sends with the Ask, as
+- E3 (induced, from implement-workflow.spec.md E114) the marks that are not stale are the ones the workflow sends with the Ask, as
   `thin: R1`; a stale mark, or one that records no hashes, is left out.
 - E4 (assumed) a criterion with no row in the record, or a record that does not exist, is an error, so a mistyped
   criterion never reads as a standing row.
@@ -103,7 +103,7 @@ flowchart TD
   and `node_modules`, and each file is listed once however many paths reach it.
 - E8 (assumed) a known issue is listed whether or not its row is stale: sdd.spec.md E98 lists every known issue, and
   one whose statement changed is on its way back to the Council (E11), so staleness plays no part in the list.
-- E9 (directed, the Council 2026-12-08, Q168 O190; from parent R215, code.spec.md E57, E58, E115) a row whose verdict
+- E9 (directed, the Council 2026-12-08, Q168 O190; from parent R215, code-controller.spec.md E57, E58, E115) a row whose verdict
   is `declined` or `known-issue` is decided by its criterion's own statement alone: the `Inputs` entry
   `<spec file>#<ID>` for that criterion. No other input is read, so a change to its code, its check, or any other input
   does not stale it.

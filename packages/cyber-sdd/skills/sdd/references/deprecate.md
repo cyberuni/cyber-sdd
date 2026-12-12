@@ -5,7 +5,7 @@ Read when the controllers' returns show the intent marks a feature as going, nam
 ## Before any Write
 
 1. **Take the feature.** With no feature named, ask the Council which feature, and stop.
-2. **Check what exists.** Read `spec`'s return on the Ask with the feature and the replacement, if any, and send no
+2. **Check what exists.** Read `spec-controller`'s return on the Ask with the feature and the replacement, if any, and send no
    Write until the Council has answered every question below. Stop, writing no file, when any of these holds:
    - The feature has no spec folder: tell the Council (`sdd.spec.md` E57).
    - The feature is already deprecated, and the Council named no replacement other than the one recorded: tell the
@@ -18,9 +18,9 @@ Read when the controllers' returns show the intent marks a feature as going, nam
 
 ## Mark it
 
-Send `spec`'s Write the feature and its replacement (E61). `spec` marks the feature's design spec deprecated in its
+Send `spec-controller`'s Write the feature and its replacement (E61). `spec-controller` marks the feature's design spec deprecated in its
 front matter (`deprecated: true`, and `replaced-by: <feature>` when one was named), and changes no criterion. Then run
-the workflows as `SKILL.md`'s steps 6 and 7 say: `implement` keeps the feature's verdicts and sends `code` no Write. The
+the workflows as `SKILL.md`'s steps 6 and 7 say: `implement-workflow` keeps the feature's verdicts and sends `code-controller` no Write. The
 reply names the feature, its replacement, the features that depend on it, and each criterion's verdict beside the one
 before, as the workflow returned them.
 
@@ -34,5 +34,5 @@ before, as the workflow returned them.
 - **C19.** When the feature was already deprecated and the Council named no other replacement, the reply says so and
   no file changed.
 - **C20.** When the named feature has no spec folder, the reply tells the Council, and no file changed.
-- **C21.** `code` was sent no Write for the deprecation, and the reply gives each criterion's verdict beside the
+- **C21.** `code-controller` was sent no Write for the deprecation, and the reply gives each criterion's verdict beside the
   verdict it had before.

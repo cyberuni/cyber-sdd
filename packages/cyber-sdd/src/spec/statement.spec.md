@@ -1,26 +1,26 @@
 ---
 implements:
   - ../../.agents/spec/README.md
-  - ../../skills/spec/spec.spec.md
+  - ../../skills/spec-controller/spec-controller.spec.md
 tests:
   - statement.test.ts
 ---
 
 # Statement: the line of a statement and its lint
 
-The functional spec of the rule `spec` runs as `scripts/rules.mjs statement` and `lint` (parent R199, K1, K2, R55, R184,
+The functional spec of the rule `spec-controller` runs as `scripts/rules.mjs statement` and `lint` (parent R199, K1, K2, R55, R184,
 R194). A statement is one line of a spec with an ID and a state, and parent R199 gives its form,
 `- <ID> (<state>[, <source>]…) <text>`, and says a validator checks it. Reading the form needs no judgment, so it is its
 own piece, with its code in `src/spec/statement.ts` and its criteria in its vitest tests (parent R194). The skill asks
 the script whether a line, or every line of a file, has the form, and does not read the form itself.
 
-- A1 (induced, from `statement.ts`) `spec`, which writes statements and checks the ones it, a subagent, or the Council wrote.
+- A1 (induced, from `statement.ts`) `spec-controller`, which writes statements and checks the ones it, a subagent, or the Council wrote.
 
 ## Use cases
 
 ### UC1 — Read one statement line (A1)
 
-- **Trigger:** `spec` has a line and needs its ID, state, sources, and text, or needs to know it is malformed.
+- **Trigger:** `spec-controller` has a line and needs its ID, state, sources, and text, or needs to know it is malformed.
 - **Entry node:** `S` in the statement flowchart.
 - **Entry points:** `rules.mjs statement "<line>"` (primary).
 - **Inputs:** one list-item line that starts with an ID.
@@ -30,7 +30,7 @@ the script whether a line, or every line of a file, has the form, and does not r
 
 ### UC2 — Lint a spec file (A1)
 
-- **Trigger:** `spec` finishes a Write or a Reconcile, or reviews a spec.
+- **Trigger:** `spec-controller` finishes a Write or a Reconcile, or reviews a spec.
 - **Entry node:** `L` in the lint flowchart.
 - **Entry points:** `rules.mjs lint <file>` (primary).
 - **Inputs:** the path of a spec file.

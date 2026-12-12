@@ -1,4 +1,4 @@
-// Edges of code.spec.md that a subcommand of scripts/rules.mjs decides exactly (parent R214, uncovered-edges E15).
+// Edges of code-controller.spec.md that a subcommand of scripts/rules.mjs decides exactly (parent R214, uncovered-edges E15).
 // Each test runs the subcommands over the data of the eval case it replaced.
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
@@ -11,7 +11,7 @@ import { parseRecord } from '../../verdicts/record.js'
 import { decideGate, gate, nextVerdict, rollUp, VERDICTS, type Verdict } from '../../verdicts/verdicts.js'
 import { runSetup } from '../run-setup.js'
 
-const designFixture = resolve(import.meta.dirname, '../../../skills/code/evals/files/design')
+const designFixture = resolve(import.meta.dirname, '../../../skills/code-controller/evals/files/design')
 
 /**
  * The verdict of each design criterion for the test verdicts the Gate decided: the tests come off the realization's
@@ -28,12 +28,12 @@ function design(refs: string, tests: Record<string, Verdict>) {
 const verdictOf = (result: ReturnType<typeof design>, ref: string) => result.criteria.find((c) => c.ref === ref)
 
 describe('code design criteria and the gate', () => {
-	it('code E68: a design criterion with no collaboration graph is unevaluated and untraced, and does not pass', () => {
+	it('code-controller E68: a design criterion with no collaboration graph is unevaluated and untraced, and does not pass', () => {
 		const r = design('archive#R4', {})
 		expect(verdictOf(r, 'archive#R4')).toMatchObject({ verdict: 'unevaluated', untraced: true })
 		expect(r.gate).toEqual({ passes: false, blocking: ['unevaluated'] })
 	})
-	it('code E73: a design criterion over an unevaluated verdict is unevaluated, over a declined one declined, and neither passes', () => {
+	it('code-controller E73: a design criterion over an unevaluated verdict is unevaluated, over a declined one declined, and neither passes', () => {
 		const r = design('archive#R1,R2,R3', {
 			'names each archived branch': 'unevaluated',
 			'skips a branch with an open pull request': 'declined',
@@ -45,7 +45,7 @@ describe('code design criteria and the gate', () => {
 		expect(r.gate.passes).toBe(false)
 		expect(r.gate.blocking).toEqual(expect.arrayContaining(['unevaluated', 'declined']))
 	})
-	it('code E74: a design criterion over a flaky verdict is flaky, and the gate does not pass', () => {
+	it('code-controller E74: a design criterion over a flaky verdict is flaky, and the gate does not pass', () => {
 		const r = design('archive#R1,R2', {
 			'names each archived branch': 'holds',
 			'skips a branch with an open pull request': 'flaky',
@@ -54,7 +54,7 @@ describe('code design criteria and the gate', () => {
 		expect(verdictOf(r, 'archive#R2')).toMatchObject({ verdict: 'flaky' })
 		expect(r.gate).toEqual({ passes: false, blocking: ['flaky'] })
 	})
-	it('code E75: a design criterion whose failing verdicts are all known-issue is known-issue, and passes the gate', () => {
+	it('code-controller E75: a design criterion whose failing verdicts are all known-issue is known-issue, and passes the gate', () => {
 		const r = design('archive#R1,R3', {
 			'names each archived branch': 'holds',
 			'logs each archived name': 'known-issue',
@@ -62,7 +62,7 @@ describe('code design criteria and the gate', () => {
 		expect(verdictOf(r, 'archive#R3')).toMatchObject({ verdict: 'known-issue', untraced: false })
 		expect(r.gate).toEqual({ passes: true, blocking: [] })
 	})
-	it('code E76: a design criterion over known-failing and known-issue verdicts is known-issue, and passes the gate', () => {
+	it('code-controller E76: a design criterion over known-failing and known-issue verdicts is known-issue, and passes the gate', () => {
 		const r = design('archive#R3', {
 			'names each archived branch': 'known-failing',
 			'logs each archived name': 'known-issue',
@@ -75,14 +75,17 @@ describe('code design criteria and the gate', () => {
 describe('code a known-issue criterion at the gate', () => {
 	// The fixture of the gate-known-issue-clears case: E1's standing row reads known-issue, marked by the Council.
 	const standing = (): Verdict => {
-		const dir = runSetup('skills/code/evals/files/gate', 'skills/code/evals/setup/gate-known-issue-clears.mjs')
+		const dir = runSetup(
+			'skills/code-controller/evals/files/gate',
+			'skills/code-controller/evals/setup/gate-known-issue-clears.mjs',
+		)
 		const row = parseRecord(readFileSync(join(dir, 'src/archive.verdicts.md'), 'utf8')).verdicts.find(
 			(r) => r.Criterion === 'E1',
 		)
 		return row?.Verdict as Verdict
 	}
 
-	it('code E58: a failing criterion the Council marked known-issue stays known-issue, and no check gives that verdict itself', () => {
+	it('code-controller E58: a failing criterion the Council marked known-issue stays known-issue, and no check gives that verdict itself', () => {
 		const standingVerdict = standing()
 		expect(standingVerdict).toBe('known-issue')
 		const run = checkVerdict({ kind: 'test', run: 'fail', base: 'pass' }).verdict
@@ -102,7 +105,7 @@ describe('code a known-issue criterion at the gate', () => {
 		expect(given.has('known-issue')).toBe(false)
 		expect(given.has('declined')).toBe(false)
 	})
-	it('code E60: a known-issue criterion passes the gate, as holds and known-failing do', () => {
+	it('code-controller E60: a known-issue criterion passes the gate, as holds and known-failing do', () => {
 		const run = checkVerdict({ kind: 'test', run: 'fail', base: 'pass' }).verdict
 		expect(decideGate({ rows: [{ standing: standing(), run }], scriptPassed: true })).toMatchObject({
 			passes: true,
@@ -119,8 +122,8 @@ describe('code a declined or known-issue row after a change', () => {
 		['gate-known-issue-clears', 'known-issue'],
 	] as const
 	for (const [name, verdict] of cases) {
-		it(`code E115: a ${verdict} row stands through a change to its code, and ends when its statement is reworded`, () => {
-			const dir = runSetup('skills/code/evals/files/gate', `skills/code/evals/setup/${name}.mjs`)
+		it(`code-controller E115: a ${verdict} row stands through a change to its code, and ends when its statement is reworded`, () => {
+			const dir = runSetup('skills/code-controller/evals/files/gate', `skills/code-controller/evals/setup/${name}.mjs`)
 			const row = () => verdictRowStaleness(dir, 'src/archive.verdicts.md', 'E1')
 			expect(row()).toMatchObject({ verdict, stale: false, stands: true })
 			writeFileSync(join(dir, 'src/archive.js'), `${readFileSync(join(dir, 'src/archive.js'), 'utf8')}// changed\n`)

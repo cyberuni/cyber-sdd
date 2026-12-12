@@ -1,20 +1,20 @@
 ---
 implements:
   - ../../.agents/spec/README.md
-  - ../../skills/spec/spec.spec.md
+  - ../../skills/spec-controller/spec-controller.spec.md
 tests:
   - deprecate.test.ts
 ---
 
 # Deprecate: the front matter that marks a feature deprecated
 
-The functional spec of the rule `spec` runs as `scripts/rules.mjs deprecate` (parent R184, R194; `spec.spec.md` E34 to
+The functional spec of the rule `spec-controller` runs as `scripts/rules.mjs deprecate` (parent R184, R194; `spec-controller.spec.md` E34 to
 E37). A Write with a deprecation sets `deprecated: true`, and `replaced-by` when a replacement is named, in the front
 matter of the feature's design spec. That edit needs no judgment, so it is its own piece, with its code in
 `src/spec/deprecate.ts` and its criteria in its vitest tests. Whether to deprecate, and the replacement, are the
 Council's and arrive with the call.
 
-- A1 (induced, from `deprecate.ts`) `spec`, which writes the deprecation the workflow sends.
+- A1 (induced, from `deprecate.ts`) `spec-controller`, which writes the deprecation the workflow sends.
 
 ## Use cases
 
@@ -45,14 +45,14 @@ flowchart TD
   D -->|E9: a name that is not a feature name, or no file| rej[Refused]
 ```
 
-- E1 (induced, from `spec.spec.md` E34, parent R184) a design spec not yet marked gets `deprecated: true` and
+- E1 (induced, from `spec-controller.spec.md` E34, parent R184) a design spec not yet marked gets `deprecated: true` and
   `replaced-by: <feature>` in its front matter.
-- E2 (induced, from `spec.spec.md` E35) with no replacement named, it gets `deprecated: true` alone.
-- E3 (induced, from `spec.spec.md` E36) a feature already marked whose named replacement differs gets `replaced-by`
+- E2 (induced, from `spec-controller.spec.md` E35) with no replacement named, it gets `deprecated: true` alone.
+- E3 (induced, from `spec-controller.spec.md` E36) a feature already marked whose named replacement differs gets `replaced-by`
   changed; the result reports the previous value, so the change is recorded by the caller.
-- E4 (induced, from `spec.spec.md` E37) a feature already marked, naming the same replacement or none, changes nothing,
+- E4 (induced, from `spec-controller.spec.md` E37) a feature already marked, naming the same replacement or none, changes nothing,
   and the result says it is unchanged.
-- E5 (induced, from `spec.spec.md` on every path: no functional spec is marked and no criterion changes, `references/controller.md` Write with a deprecation) only the front matter of the file given changes; every other byte stays.
+- E5 (induced, from `spec-controller.spec.md` on every path: no functional spec is marked and no criterion changes, `references/controller.md` Write with a deprecation) only the front matter of the file given changes; every other byte stays.
 - E6 (assumed) a design spec with no front matter gets a front matter holding the keys, above its text.
 - E7 (assumed) `deprecated: false` is read as not marked, and is set to `true` in its place.
 - E8 (assumed) a feature marked with no `replaced-by` that is now given a replacement counts as a differing replacement

@@ -5,7 +5,7 @@
 /** One place in a file that uses `implement` with a controller's call shape. */
 export type Finding = { file: string; line: number; text: string }
 
-const name = String.raw`\`?(?:sdd:)?implement\`?`
+const name = String.raw`\`?(?:sdd:)?implement(?:-workflow)?\`?`
 const shape = '(?:Write|Ask|Reconcile)'
 
 /** The forms of a call shape addressed to `implement`. The shapes are capitalized, so "a write of" is prose. */

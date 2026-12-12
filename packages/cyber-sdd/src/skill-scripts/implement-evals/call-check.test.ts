@@ -11,10 +11,22 @@ function logs(): string {
 	writeFileSync(
 		join(dir, 'rules-calls.jsonl'),
 		jsonl([
-			{ skill: 'implement', script: '/p/skills/implement/scripts/rules.mjs', args: ['gate', 'holds', 'known-issue'] },
-			{ skill: 'implement', script: '/p/skills/implement/scripts/rules.mjs', args: ['gate', 'strained', 'R1'] },
-			{ skill: 'implement', script: '/p/skills/implement/scripts/rules.mjs', args: ['gate', 'holds', 'R2'] },
-			{ skill: 'implement', script: '/p/skills/implement/scripts/rules.mjs', args: ['stale', '--recorded', 'abc'] },
+			{
+				skill: 'implement',
+				script: '/p/skills/implement-workflow/scripts/rules.mjs',
+				args: ['gate', 'holds', 'known-issue'],
+			},
+			{
+				skill: 'implement',
+				script: '/p/skills/implement-workflow/scripts/rules.mjs',
+				args: ['gate', 'strained', 'R1'],
+			},
+			{ skill: 'implement', script: '/p/skills/implement-workflow/scripts/rules.mjs', args: ['gate', 'holds', 'R2'] },
+			{
+				skill: 'implement',
+				script: '/p/skills/implement-workflow/scripts/rules.mjs',
+				args: ['stale', '--recorded', 'abc'],
+			},
 		]),
 	)
 	writeFileSync(join(dir, 'runner-calls.jsonl'), jsonl([{ args: ['--test'], cwd: '/run' }]))
@@ -75,7 +87,7 @@ describe('calls', () => {
 		expect(() => checkCalls([], dir)).toThrow(/--skill/)
 		expect(() => checkCalls(['--skill', 'rules', '--none', '--count', '1'], dir)).toThrow(/exclude/)
 		expect(() => checkCalls(['--skill', 'rules', '--count', 'x'], dir)).toThrow(/number/)
-		expect(() => checkCalls(['--skill', 'sdd:spec'], dir)).toThrow(/skill-called/)
+		expect(() => checkCalls(['--skill', 'sdd:spec-controller'], dir)).toThrow(/skill-called/)
 	})
 
 	it('names the calls it saw when it fails', () => {
@@ -86,7 +98,7 @@ describe('calls', () => {
 })
 
 describe('the compiled calls check', () => {
-	const script = resolve(import.meta.dirname, '../../../skills/implement/evals/setup/calls.mjs')
+	const script = resolve(import.meta.dirname, '../../../skills/implement-workflow/evals/setup/calls.mjs')
 
 	function inRun(...argv: string[]) {
 		const run = mkdtempSync(join(tmpdir(), 'calls-run-'))

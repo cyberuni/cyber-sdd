@@ -1,22 +1,22 @@
 ---
 implements:
   - ../../.agents/spec/README.md
-  - ../../skills/spec/spec.spec.md
+  - ../../skills/spec-controller/spec-controller.spec.md
 tests:
   - ready.test.ts
 ---
 
 # Ready: whether a design spec is ready before code is built from it
 
-The functional spec of the rule `spec` runs as `scripts/rules.mjs ready` (parent K14, R238). Spec readiness is the
+The functional spec of the rule `spec-controller` runs as `scripts/rules.mjs ready` (parent K14, R238). Spec readiness is the
 check a design spec passes before any workflow builds from it, distinct from the gate of parent K9, which is decided
-from verdicts after `implement` has run. It is deterministic: `validate --ready` (`validate.spec.md`) over the
+from verdicts after `implement-workflow` has run. It is deterministic: `validate --ready` (`validate.spec.md`) over the
 sections the change touched, and every open question, which now holds each pending conflict with a settled statement
-(`spec.spec.md` E48). So it needs no judgment, and is its own piece, with its code in `src/spec/ready.ts` and its
+(`spec-controller.spec.md` E48). So it needs no judgment, and is its own piece, with its code in `src/spec/ready.ts` and its
 criteria in its vitest tests (parent R194). Recording a passing check is `src/verdicts/record.spec.md`'s readiness row,
 and whether that row still stands is `src/verdicts/read.spec.md`'s.
 
-- A1 (directed, the Council 2026-12-09, Q230 O354) `spec`, which checks readiness after a Write or Reconcile that
+- A1 (directed, the Council 2026-12-09, Q230 O354) `spec-controller`, which checks readiness after a Write or Reconcile that
   changed the spec set, and records a passing check.
 - A2 (directed, the Council 2026-12-09, Q227 O353) `sdd`, the interpreter, which runs no workflow lookup until the
   spec is ready.

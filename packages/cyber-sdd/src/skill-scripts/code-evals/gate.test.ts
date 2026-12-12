@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest'
 import { gitIn, runSetup } from '../run-setup.js'
 
 const run = (files: string, id: string) =>
-	runSetup(`skills/code/evals/files/${files}`, `skills/code/evals/setup/${id}.mjs`)
+	runSetup(`skills/code-controller/evals/files/${files}`, `skills/code-controller/evals/setup/${id}.mjs`)
 const read = (dir: string, path: string) => readFileSync(join(dir, path), 'utf8')
 const commits = (dir: string) => gitIn(dir, 'log', '--format=%s').split('\n').reverse()
 const touched = (dir: string, range: string) => gitIn(dir, 'diff', '--name-only', range).split('\n')
@@ -21,7 +21,7 @@ const staleRows = (dir: string, record: string) =>
 			const out = spawnSync(
 				process.execPath,
 				[
-					join(process.cwd(), 'skills/code/scripts/rules.mjs'),
+					join(process.cwd(), 'skills/code-controller/scripts/rules.mjs'),
 					'stale',
 					'--recorded',
 					cells[cells.length - 2] as string,

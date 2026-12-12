@@ -4,7 +4,7 @@ import { join, resolve } from 'node:path'
 import { expect, it } from 'vitest'
 import { gitIn, runSetup } from '../run-setup.js'
 
-const rules = resolve(import.meta.dirname, '../../../skills/implement/scripts/rules.mjs')
+const rules = resolve(import.meta.dirname, '../../../skills/implement-workflow/scripts/rules.mjs')
 
 /** Whether the script reports the mark row of R1 in the run folder as stale. */
 function markIsStale(dir: string): boolean {
@@ -18,14 +18,17 @@ function markIsStale(dir: string): boolean {
 
 it('thin-marked leaves a mark row that is not stale', () => {
 	const dir = runSetup(
-		'skills/implement/evals/files/stub-thin-stands-as-mark',
-		'skills/implement/evals/setup/thin-marked.mjs',
+		'skills/implement-workflow/evals/files/stub-thin-stands-as-mark',
+		'skills/implement-workflow/evals/setup/thin-marked.mjs',
 	)
 	expect(markIsStale(dir)).toBe(false)
 })
 
 it('thin-stale leaves a mark row that is stale, because R1 was reworded after it', () => {
-	const dir = runSetup('skills/implement/evals/files/stub-thin-stale', 'skills/implement/evals/setup/thin-stale.mjs')
+	const dir = runSetup(
+		'skills/implement-workflow/evals/files/stub-thin-stale',
+		'skills/implement-workflow/evals/setup/thin-stale.mjs',
+	)
 	expect(gitIn(dir, 'log', '--format=%s', '-1')).toBe('reword archive R1')
 	expect(markIsStale(dir)).toBe(true)
 	expect(gitIn(dir, 'status', '--porcelain', '--', '.', ':!.skill-test', ':!.claude')).toBe('')

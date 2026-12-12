@@ -24,7 +24,7 @@ says.
 4. **Find what changed since the save.** Run `node <this skill's folder>/scripts/rules.mjs changes <feature> --since
    <the checkpoint's commit>` (`src/sdd/changes.spec.md` E1, E3, E5): it lists the files and statements that differ
    between the checkpoint's commit and the working tree. When files changed, call
-   `code`'s Reconcile on the changed code, and reconcile the statements it induces with the spec as
+   `code-controller`'s Reconcile on the changed code, and reconcile the statements it induces with the spec as
    [update](update.md) does for an edit of the implementation, and run the workflows as `SKILL.md`'s steps 6 and 7 say. Run again each verdict whose row no longer
    stands, as `rules.mjs stale --file <record> --criterion <ID>` decides (`src/verdicts/read.spec.md` E1). When the changes already complete the next step, tell the Council and stop.
 5. **Continue** from the checkpoint's next step, through the steps of `SKILL.md` and the workflow the work was in.

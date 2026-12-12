@@ -115,7 +115,7 @@ describe('the plugin declares its workflows (parent R222)', () => {
 		const r = run('spec', 'code', 'test')
 		expect(r.code).toBe(0)
 		const out = JSON.parse(r.out) as { run: string[] }
-		expect(out.run).toEqual(['implement'])
-		expect(readDeclarations(pluginSkills).map((d) => d.workflow)).toEqual(['implement'])
+		expect(out.run).toEqual(['implement-workflow'])
+		expect(readDeclarations(pluginSkills).map((d) => d.workflow)).toEqual(['implement-workflow'])
 	})
 })

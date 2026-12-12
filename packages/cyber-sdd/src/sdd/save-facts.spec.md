@@ -32,7 +32,7 @@ Council stay with the session.
   the branch, the feature's statements by settled or unsettled, and its known issues.
 - **serves:** session#R41, session#R43, session#R51
 - **Extensions:**
-  - UC1.1 (induced, from `save-facts.ts`) The feature has no spec: its statements and known issues are empty, and `spec` is null.
+  - UC1.1 (induced, from `save-facts.ts`) The feature has no spec: its statements and known issues are empty, and `spec-controller` is null.
   - UC1.2 (induced, from `save-facts.ts`) HEAD is detached: the branch is null, and nothing is unpushed.
 
 ## Decision graph

@@ -5,7 +5,7 @@ import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { revisionOf, revisions } from './revisions.js'
 
-const script = resolve(import.meta.dirname, '../../skills/implement/scripts/rules.mjs')
+const script = resolve(import.meta.dirname, '../../skills/implement-workflow/scripts/rules.mjs')
 
 function repo(subjects: string[]): string {
 	const root = mkdtempSync(join(tmpdir(), 'revisions-'))

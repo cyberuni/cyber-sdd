@@ -1,28 +1,28 @@
 ---
 implements:
   - ../../.agents/spec/README.md
-  - ../../skills/code/code.spec.md
+  - ../../skills/code-controller/code-controller.spec.md
 tests:
   - check.test.ts
 ---
 
-# Check: the realization an `code` Write produced
+# Check: the realization an `code-controller` Write produced
 
-The functional spec of the script `code` runs as `scripts/select.mjs --check` (parent R190, R194; code.spec.md
-E15). After `code`'s Write has written a feature's `realization.md`, whether the file reads in its strict form,
+The functional spec of the script `code-controller` runs as `scripts/select.mjs --check` (parent R190, R194; code-controller.spec.md
+E15). After `code-controller`'s Write has written a feature's `realization.md`, whether the file reads in its strict form,
 whether each design criterion the Write was given has a collaboration graph, and whether each piece spec and test an
 edge names exists need no judgment, so it is its own piece, with its code in `src/realization/check.ts` and its criteria
 in its vitest tests (parent R194). It reads the files and edits nothing. Whether the edges are the right ones, and
 whether the tests carry the criterion, stay with the Architect and the Oracle.
 
-- A1 (induced, from `check.ts`) `code`, which runs the check at the end of its Write, before it returns.
+- A1 (induced, from `check.ts`) `code-controller`, which runs the check at the end of its Write, before it returns.
 - A2 (induced, from `check.ts`) The Council, which runs it by hand over a realization.
 
 ## Use cases
 
 ### UC1 — Check a realization after it was written (A1, A2)
 
-- **Trigger:** `code`'s Write has written or updated a feature's realization for design criteria.
+- **Trigger:** `code-controller`'s Write has written or updated a feature's realization for design criteria.
 - **Entry node:** `R` in the check flowchart.
 - **Entry points:** `select.mjs --check <feature> --design R1,R2 [--root <dir>]` (primary).
 - **Inputs:** the feature, the design criteria the Write was given, and the root holding `.agents/spec/`.
@@ -54,7 +54,7 @@ flowchart TD
   all -->|E8: every problem is listed, and any fails the command| out[Exit 1 with the problems, or exit 0]
 ```
 
-- E1 (induced, from code.spec.md E15, parent R190, R189): every design criterion the Write was given has a section
+- E1 (induced, from code-controller.spec.md E15, parent R190, R189): every design criterion the Write was given has a section
   in the realization with at least one edge; one with no section, or a section with no edge, is left unrealized and is a
   problem.
 - E2 (induced, from select.spec.md E13 to E15, parent R199): a realization that does not exist, or that holds a line the
@@ -69,7 +69,7 @@ flowchart TD
   `- id: <id>` line in an `evals.yaml`; no spec statement says how an eval case is found.
 - E6 (assumed): a test of an owner this check does not know, and an owner with no `skills/<owner>/evals/` folder, is
   not judged: the check never reports a problem it cannot establish.
-- E7 (induced, from the `code` skill's Write, step 5): the file is read from disk, so a new, untracked
+- E7 (induced, from the `code-controller` skill's Write, step 5): the file is read from disk, so a new, untracked
   `realization.md` is checked as any other is; `git diff` reports nothing for it, so the check never asks git.
 - E8 (assumed): the check lists every problem it finds, not the first, and exits non-zero when it finds any, so the
   Write fixes them in one pass; a clean check exits 0.

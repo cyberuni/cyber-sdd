@@ -16,17 +16,17 @@ applies to every skill that reads it, not to one skill.
 
 | Setting | What it changes | Loaded by |
 | --- | --- | --- |
-| `sdd.oracle` | what the workflow reviews every touched feature against for the product's purpose | the workflow (`implement`) |
+| `sdd.oracle` | what the workflow reviews every touched feature against for the product's purpose | the workflow (`implement-workflow`) |
 | `sdd.architect` | what each rung a change touches is checked against for the architecture | the workflow skills, writing and gates |
-| `sdd.delegation` | which steps run on a subagent, and on which model | the entry point (`sdd`) and the workflow (`implement`) |
+| `sdd.delegation` | which steps run on a subagent, and on which model | the entry point (`sdd`) and the workflow (`implement-workflow`) |
 | `sdd.explore-method` | when and how explore builds while it writes the spec | the entry point (`sdd`), explore |
-| `sdd.builder.code` | how the Builder writes code, and by path how each part of the repository is built | `code`: write |
-| `sdd.builder.code.test` | how the Builder writes the code's tests | `code`: write |
-| `sdd.builder.agent.skill` | how the Builder builds or changes an agent skill in the implementation | `code`: write |
-| `sdd.builder.agent.test` | how the Builder writes a skill's evals; by default it follows `sdd.builder.agent.skill` | `code`: write |
-| `sdd.controllers` | the skill that is the spec controller and the one that is the implementation controller, by name | the entry point (`sdd`) and the workflow (`implement`) |
+| `sdd.builder.code` | how the Builder writes code, and by path how each part of the repository is built | `code-controller`: write |
+| `sdd.builder.code.test` | how the Builder writes the code's tests | `code-controller`: write |
+| `sdd.builder.agent.skill` | how the Builder builds or changes an agent skill in the implementation | `code-controller`: write |
+| `sdd.builder.agent.test` | how the Builder writes a skill's evals; by default it follows `sdd.builder.agent.skill` | `code-controller`: write |
+| `sdd.controllers` | the skill that is the spec controller and the one that is the implementation controller, by name | the entry point (`sdd`) and the workflow (`implement-workflow`) |
 | `sdd.workflows` | the skill each workflow the lookup lists runs as, by name | the entry point (`sdd`) |
-| `research.method` | how a spec's idea, feasibility, and prior art are researched | `spec`: write |
+| `research.method` | how a spec's idea, feasibility, and prior art are researched | `spec-controller`: write |
 
 ## Value settings
 
@@ -38,7 +38,7 @@ Each value setting is a key of a JSON object in a config file. The first file th
 
 | Key | What it changes | Default | Read by |
 | --- | --- | --- | --- |
-| `flakyReruns` | how many times in a row a `flaky` criterion's check runs on its own, each passing, before it leaves `flaky`; a whole number of at least 1 | 5 | `code`: gate |
+| `flakyReruns` | how many times in a row a `flaky` criterion's check runs on its own, each passing, before it leaves `flaky`; a whole number of at least 1 | 5 | `code-controller`: gate |
 
 ## Steps
 

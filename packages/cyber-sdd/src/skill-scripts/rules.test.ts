@@ -4,7 +4,13 @@ import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
-const scriptOf = (skill: string) => resolve(import.meta.dirname, `../../skills/${skill}/scripts/rules.mjs`)
+const folderOf: Record<string, string> = {
+	implement: 'implement-workflow',
+	spec: 'spec-controller',
+	code: 'code-controller',
+}
+const scriptOf = (skill: string) =>
+	resolve(import.meta.dirname, `../../skills/${folderOf[skill] ?? skill}/scripts/rules.mjs`)
 
 function project(files: Record<string, string>): string {
 	const cwd = mkdtempSync(join(tmpdir(), 'rules-'))
@@ -112,7 +118,7 @@ describe('each skill script serves only the subcommands its skill calls (R202)',
 			expect(runIn('code', cwd, sub).err).toContain(`unknown subcommand: ${sub}`)
 			expect(runIn('implement', cwd, sub).code).toBe(2)
 		}
-		// code runs validate for V12 after it derives tests (code.spec.md E116, Q222 O335)
+		// code runs validate for V12 after it derives tests (code-controller.spec.md E116, Q222 O335)
 		expect(runIn('code', cwd, 'validate').err).not.toContain('unknown subcommand')
 		expect(runIn('implement', cwd, 'validate').code).toBe(2)
 		expect(runIn('config-sdd', cwd, 'config', 'get', 'flakyReruns').code).toBe(0)

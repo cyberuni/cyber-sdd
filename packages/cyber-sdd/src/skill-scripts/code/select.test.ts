@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
-const script = resolve(import.meta.dirname, '../../../skills/code/scripts/select.mjs')
+const script = resolve(import.meta.dirname, '../../../skills/code-controller/scripts/select.mjs')
 
 const realization = (extra = '') => `# Realization: demo
 

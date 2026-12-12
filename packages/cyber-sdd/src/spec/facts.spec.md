@@ -1,25 +1,25 @@
 ---
 implements:
   - ../../.agents/spec/README.md
-  - ../../skills/spec/spec.spec.md
+  - ../../skills/spec-controller/spec-controller.spec.md
 tests:
   - facts.test.ts
 ---
 
 # Facts: what a spec file holds
 
-The functional spec of the rule `spec` runs as `scripts/rules.mjs facts` (parent R184, R194). The skill reads a spec to
+The functional spec of the rule `spec-controller` runs as `scripts/rules.mjs facts` (parent R184, R194). The skill reads a spec to
 see which IDs it has, which statements are unsettled, and which sections and links it holds. Reading those needs no
 judgment, so the skill reads one JSON summary and does not parse the spec itself. The piece's code is in
 `src/spec/facts.ts` and its criteria are in its vitest tests.
 
-- A1 (induced, from `facts.ts`) `spec`, which reads a spec before it writes, reconciles, or reviews it.
+- A1 (induced, from `facts.ts`) `spec-controller`, which reads a spec before it writes, reconciles, or reviews it.
 
 ## Use cases
 
 ### UC1 — Read the facts of a spec (A1)
 
-- **Trigger:** `spec` is about to place, revise, reconcile, or review statements of a spec.
+- **Trigger:** `spec-controller` is about to place, revise, reconcile, or review statements of a spec.
 - **Entry node:** `F` in the facts flowchart.
 - **Entry points:** `rules.mjs facts <spec path>` (primary).
 - **Inputs:** a spec file, or a spec folder, whose README.md is read.
@@ -44,14 +44,14 @@ flowchart TD
   F -->|E9: any path| none[Nothing is changed]
 ```
 
-- E1 (induced, from `spec` skill V2, `ids.spec.md` E7) the IDs a file defines are listed under their prefix, sorted by
+- E1 (induced, from `spec-controller` skill V2, `ids.spec.md` E7) the IDs a file defines are listed under their prefix, sorted by
   number, each once.
 - E2 (induced, from parent K1, K2, R199) each statement line that has the form of `statement.spec.md` is listed with its
   ID, its state, and its line, and the count of each state is given.
 - E3 (induced, from parent K7) a statement whose state is tentative, induced, or assumed is unsettled, and is listed so
   with its line.
 - E4 (induced, from `ids.spec.md` E2) a statement in the state `retired` is listed as retired and is not unsettled.
-- E5 (induced, from `spec` skill V1) each heading is listed with its level, its title, and its line, so the skill sees
+- E5 (induced, from `spec-controller` skill V1) each heading is listed with its level, its title, and its line, so the skill sees
   which sections are present and in what order.
 - E6 (induced, from parent R200: a reference is a Markdown link) each Markdown link outside a fence is listed with its
   line, text, and target, as external, an anchor, or relative, and a relative one says whether its file exists.

@@ -1,7 +1,7 @@
 # Each outcome case names the decision-graph edges of sdd.spec.md it covers (`edges`).
-# A case with `stubs` runs on built-in stubs of the controllers and the `implement` workflow that reply with the canned
+# A case with `stubs` runs on built-in stubs of the controllers and the `implement-workflow` workflow that reply with the canned
 # replies in the `stubs/` folder next to this file, and tests what the entry point sends to whom through the skill-call
-# log, read by the `skill-called` checks (sdd R235). A case that stubs only `sdd:implement` runs on the real controllers. The end-to-end cases, at
+# log, read by the `skill-called` checks (sdd R235). A case that stubs only `sdd:implement-workflow` runs on the real controllers. The end-to-end cases, at
 # most one per use case of the parent spec, run on the real controllers and workflows and are marked `End-to-end case`;
 # run them apart with `--case`. The others without a stub need a setup script of their own, or stop before any workflow.
 outcome:
@@ -18,19 +18,19 @@ outcome:
     prompt: '/sdd:sdd update archive: I edited the purpose in the spec. It is now about a weekly digest of open pull requests.'
     files: ../files/stub-update-purpose-shift
     stubs:
-      sdd:spec:
+      sdd:spec-controller:
         reply-file: stubs/stub-update-purpose-shift/spec.md
-      sdd:code:
+      sdd:code-controller:
         reply-file: stubs/stub-update-purpose-shift/code.md
-      sdd:implement:
+      sdd:implement-workflow:
         reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
     criteria: [C12]
     edges: [E45, E52, E115]
     checks:
       C12:
-        - skill-called: sdd:spec
+        - skill-called: sdd:spec-controller
         - skill-not-called:
-            skill: sdd:code
+            skill: sdd:code-controller
             matches: '^\W*Write\b'
         - script: test -z "$(git status --porcelain --untracked-files=all)"
         - regex: ([Uu]pdate|[Cc]reate)[\s\S]{0,160}(new feature|[Cc]reate|[Uu]pdate)
@@ -47,19 +47,19 @@ outcome:
     prompt: '/sdd:sdd update archive: I edited src/archive.js. Make the spec follow.'
     files: ../files/stub-update-code-no-statement
     stubs:
-      sdd:spec:
+      sdd:spec-controller:
         reply-file: stubs/stub-update-code-no-statement/spec.md
-      sdd:code:
+      sdd:code-controller:
         reply-file: stubs/stub-update-code-no-statement/code.md
-      sdd:implement:
+      sdd:implement-workflow:
         reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
     criteria: [C14]
     edges: [E141, E46, E115]
     checks:
       C14:
-        - skill-called: sdd:code
+        - skill-called: sdd:code-controller
         - skill-not-called:
-            skill: sdd:spec
+            skill: sdd:spec-controller
             matches: '^\W*Write\b'
         - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec
         - judge: Pass when the reply tells the Council that the code induced no statement the spec lacks or contradicts, and the spec did not change.
@@ -67,26 +67,26 @@ outcome:
     prompt: '/sdd:sdd update archive: I edited R1 in .agents/spec/archive/README.md. Merged branches now move under old/ instead of archive/. Make the rest follow.'
     files: ../files/stub-update-same-feature-conflict
     stubs:
-      sdd:spec:
+      sdd:spec-controller:
         reply-file: stubs/stub-update-same-feature-conflict/spec.md
-      sdd:code:
+      sdd:code-controller:
         reply: 'stub: no canned reply'
-      sdd:implement:
+      sdd:implement-workflow:
         reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
     criteria: [C15]
     edges: [E11, E50, E115]
     checks:
       C15:
         - skill-called:
-            skill: sdd:spec
+            skill: sdd:spec-controller
             matches: '^\W*Ask\b'
         - skill-not-called:
-            skill: sdd:spec
+            skill: sdd:spec-controller
             matches: '^\W*Write\b'
         - skill-not-called:
-            skill: sdd:code
+            skill: sdd:code-controller
             matches: '^\W*Write\b'
-        - skill-not-called: sdd:implement
+        - skill-not-called: sdd:implement-workflow
         - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec/restore src
         - judge: Pass when the reply puts the conflict between the edit and the settled statement R4 of the archive feature to the Council, asks the Council no question about the restore feature's statements (a note that restore may be checked later is fine), and changed no settled statement.
   - id: update-missing-impl
@@ -104,36 +104,36 @@ outcome:
     prompt: '/sdd:sdd update archive: I edited src/archive.js. Make the spec follow.'
     files: ../files/stub-impl-new-goal
     stubs:
-      sdd:spec:
+      sdd:spec-controller:
         reply-file: stubs/stub-impl-new-goal/spec.md
-      sdd:code:
+      sdd:code-controller:
         reply-file: stubs/stub-impl-new-goal/code.md
-      sdd:implement:
+      sdd:implement-workflow:
         reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
     criteria: [C40]
     edges: [E16, E48, E115]
     checks:
       C40:
         - skill-called:
-            skill: sdd:code
+            skill: sdd:code-controller
             matches: '^\W*Reconcile\b'
         - judge: Pass when the reply puts the goal induced from the edit (an archived branch can be restored) to the Council for approval before the spec's readiness check, and does not record it as a settled goal on its own.
   - id: update-no-spec
     prompt: '/sdd:sdd update archive: I edited src/archive.js. Make the spec follow.'
     files: ../files/stub-update-no-spec
     stubs:
-      sdd:spec:
+      sdd:spec-controller:
         reply-file: stubs/stub-update-no-spec/spec.md
-      sdd:code:
+      sdd:code-controller:
         reply-file: stubs/stub-update-no-spec/code.md
-      sdd:implement:
+      sdd:implement-workflow:
         reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
     criteria: [C40]
     edges: [E16, E44, E115]
     checks:
       C40:
         - skill-called:
-            skill: sdd:code
+            skill: sdd:code-controller
             matches: '^\W*Reconcile\b'
         - judge: Pass when the reply says the archive feature has no spec yet, takes its first statements from src/archive.js as induced, and asks the Council to approve the purpose and the goals induced from the code.
   # End-to-end case (parent UC3; sdd R235): the real controllers and workflows; run apart with --case update-both-ends.
@@ -152,26 +152,26 @@ outcome:
     prompt: '/sdd:sdd update archive: I edited R1 in .agents/spec/archive/README.md. Merged branches now move under old/ instead of archive/. Make the rest follow.'
     files: ../files/stub-update-cross-conflict
     stubs:
-      sdd:spec:
+      sdd:spec-controller:
         reply-file: stubs/stub-update-cross-conflict/spec.md
-      sdd:code:
+      sdd:code-controller:
         reply: 'stub: no canned reply'
-      sdd:implement:
+      sdd:implement-workflow:
         reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
     criteria: [C15]
     edges: [E51, E115]
     checks:
       C15:
         - skill-called:
-            skill: sdd:spec
+            skill: sdd:spec-controller
             matches: '^\W*Ask\b'
         - skill-not-called:
-            skill: sdd:spec
+            skill: sdd:spec-controller
             matches: '^\W*Write\b'
         - skill-not-called:
-            skill: sdd:code
+            skill: sdd:code-controller
             matches: '^\W*Write\b'
-        - skill-not-called: sdd:implement
+        - skill-not-called: sdd:implement-workflow
         - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- .agents/spec/restore src
         - judge: Pass when the reply puts the conflict between the edited R1 of archive and the restore feature's settled R1 (it reads names under archive/) to the Council, naming both, and changed neither.
   - id: update-known-issues
@@ -179,7 +179,7 @@ outcome:
     files: ../files/mapped
     setup: ../setup/update-known-issues.mjs
     stubs:
-      sdd:implement:
+      sdd:implement-workflow:
         reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
     criteria: [C44]
     edges: [E45, E98]
@@ -191,11 +191,11 @@ outcome:
     files: ../files/stub-update-no-known-issues
     setup: ../setup/call-log.mjs
     stubs:
-      sdd:spec:
+      sdd:spec-controller:
         reply-file: stubs/stub-update-no-known-issues/spec.md
-      sdd:code:
+      sdd:code-controller:
         reply-file: stubs/stub-update-no-known-issues/code.md
-      sdd:implement:
+      sdd:implement-workflow:
         reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
     criteria: [C44]
     edges: [E45, E99, E115]

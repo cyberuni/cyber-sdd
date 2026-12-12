@@ -6,8 +6,8 @@ const test = (dir: string) => spawnSync(process.execPath, ['--test'], { cwd: dir
 
 it('code-fix-check leaves the test of archive failing after the last commit', () => {
 	const dir = runSetup(
-		'skills/implement/evals/files/stub-code-fix-check',
-		'skills/implement/evals/setup/code-fix-check.mjs',
+		'skills/implement-workflow/evals/files/stub-code-fix-check',
+		'skills/implement-workflow/evals/setup/code-fix-check.mjs',
 	)
 	expect(test(dir)).not.toBe(0)
 	expect(gitIn(dir, 'status', '--porcelain')).toBe('')

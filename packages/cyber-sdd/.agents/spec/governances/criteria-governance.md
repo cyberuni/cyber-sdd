@@ -20,7 +20,7 @@ Aspiration belongs here and nowhere else, which is what stops it becoming a fals
 | | |
 |---|---|
 | **Purpose** | Let a project's specification run ahead of its code without lying about what is built, and let the executable suite iterate without ceremony. |
-| **Frame** | SDD 2 is the **spec-to-implementation instance** of the truss model: `{spec}` on one side, and on the other the implementation sets `{code}` and `{agent}`, which one workflow (`implement`) owns; one connection, discharge at the impl gate. Tests are not a set: each set carries its own (the parent spec's R240, R241). |
+| **Frame** | SDD 2 is the **spec-to-implementation instance** of the truss model: `{spec}` on one side, and on the other the implementation sets `{code}` and `{agent}`, which one workflow (`implement-workflow`) owns; one connection, discharge at the impl gate. Tests are not a set: each set carries its own (the parent spec's R240, R241). |
 | **Serves** | An agent amending a spec mid-mission; a producer whose implementation meets a criterion it cannot satisfy; a reader asking what a project actually guarantees today. |
 | **Does not serve** | Replacing v1. The two coexist while this is built. SDD 2 re-implements none of v1's machinery for running a change from request to handoff. |
 | **Direction** | Move checks from judged to computed wherever the same defect can be caught either way. |
@@ -141,7 +141,7 @@ served, and why C31 computes when the judgment is owed rather than pretending to
 
 **C4.** Artifact-sets are drawn by **agent responsibility**, which is truss's unit-of-change axis.
 Tests are not a set of their own: each set carries its own, so `{code}` holds the code with its tests and
-stories, and `{agent}` holds a skill with its evals. Both have one owner, `implement`. *(reasoned)*
+stories, and `{agent}` holds a skill with its evals. Both have one owner, `implement-workflow`. *(reasoned)*
 
 > Splitting code from test forces a traversal order: test-first is TDD, code-first reaches for
 > what the code does and not for what it must never do. One set removes the question instead of

@@ -5,5 +5,5 @@ tags: [sdd, implement, controllers]
 
 ## Controllers
 
-- spec: `sdd:spec`
-- code: `sdd:code`
+- spec: `sdd:spec-controller`
+- code: `sdd:code-controller`

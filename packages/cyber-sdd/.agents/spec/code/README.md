@@ -2,11 +2,11 @@
 
 A feature's implementation does what its spec states. (assumed)
 
-> Placeholder. Its own skill, `code`, called by name by the `sdd` entry point and the [implement](../implement/README.md) workflow for the implementation (not user-invocable, R216). Owns the
+> Placeholder. Its own skill, `code-controller`, called by name by the `sdd` entry point and the [implement](../implement/README.md) workflow for the implementation (not user-invocable, R216). Owns the
 > implementation gate. Absorbs the earlier `induce` placeholder (alias: backfill). Hands behavior changes to
 > [spec](../spec/README.md).
 
-The controller holds two sets, `{code}` and `{agent}`, which `implement` owns (parent R240, R241). Its Builder builds
+The controller holds two sets, `{code}` and `{agent}`, which `implement-workflow` owns (parent R240, R241). Its Builder builds
 each piece by the reference its set and variant name, `sdd.builder.<set>[.<variant>]`: `sdd.builder.code` and
 `sdd.builder.code.test` for code and its tests, `sdd.builder.agent.skill` and `sdd.builder.agent.test` for a skill and
 its evals (parent R239). How checks run and which tests a criterion selects are runner adapters in code, which no

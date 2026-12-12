@@ -8,7 +8,10 @@ const packageRoot = resolve(import.meta.dirname, '../../..')
 
 /** A run folder set up as a case with the call logs is: the compiled `call-log.mjs` run over a case's files. */
 function callLogRun(): string {
-	return runSetup('skills/implement/evals/files/stub-carry-verdicts', 'skills/implement/evals/setup/call-log.mjs')
+	return runSetup(
+		'skills/implement-workflow/evals/files/stub-carry-verdicts',
+		'skills/implement-workflow/evals/setup/call-log.mjs',
+	)
 }
 
 function inRun(dir: string, command: string, args: string[], input?: string) {
@@ -30,7 +33,7 @@ describe('the node shim', () => {
 	it('logs a run of a skill rules.mjs and still runs it', () => {
 		const dir = callLogRun()
 		const run = inRun(dir, 'node', [
-			join(packageRoot, 'skills/implement/scripts/rules.mjs'),
+			join(packageRoot, 'skills/implement-workflow/scripts/rules.mjs'),
 			'gate',
 			'holds',
 			'known-issue',
@@ -39,8 +42,8 @@ describe('the node shim', () => {
 		expect(JSON.parse(run.stdout)).toHaveProperty('passes', true)
 		expect(lines(join(dir, '.skill-test/rules-calls.jsonl'))).toEqual([
 			{
-				skill: 'implement',
-				script: join(packageRoot, 'skills/implement/scripts/rules.mjs'),
+				skill: 'implement-workflow',
+				script: join(packageRoot, 'skills/implement-workflow/scripts/rules.mjs'),
 				args: ['gate', 'holds', 'known-issue'],
 			},
 		])
@@ -72,8 +75,8 @@ describe('the node shim', () => {
 describe('the call-log setup', () => {
 	it('installs the shim and no stub', () => {
 		const dir = runSetup(
-			'skills/implement/evals/files/stub-carry-verdicts',
-			'skills/implement/evals/setup/call-log.mjs',
+			'skills/implement-workflow/evals/files/stub-carry-verdicts',
+			'skills/implement-workflow/evals/setup/call-log.mjs',
 		)
 		expect(existsSync(join(dir, '.skill-test/bin/node'))).toBe(true)
 		expect(existsSync(join(dir, '.claude/skills/stub-spec'))).toBe(false)

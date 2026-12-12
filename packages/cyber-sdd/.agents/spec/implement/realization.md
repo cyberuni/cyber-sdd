@@ -3,7 +3,7 @@
 The realization of the [implement](README.md) design spec: for each design criterion, a collaboration graph over the pieces
 that carry it out, after the use-case realization of the Rational Unified Process (parent R204). It differs from
 RUP's in grain (a design criterion, not a use case), in being partly checked by script, and in being written by the
-implementation's Architect, and it shows how the parts carry a criterion out, not that the criterion is met. `code`
+implementation's Architect, and it shows how the parts carry a criterion out, not that the criterion is met. `code-controller`
 holds it (parent R189, R193).
 
 The criteria of the plugin's use cases moved to the parent with their realization, now
@@ -15,19 +15,19 @@ split (parent R209). An edge's tests are the eval cases of the called piece, car
 
 ## implement#R100
 
-- R100-E1 (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227) sdd -> implement: [implement UC10](../../../skills/implement/implement.spec.md#uc10--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement cases `create-oracle-finding`.
-- R100-E2 (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227) sdd -> implement: [implement UC10](../../../skills/implement/implement.spec.md#uc10--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement cases `update-oracle-settled`.
+- R100-E1 (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227) sdd -> implement: [implement UC10](../../../skills/implement-workflow/implement-workflow.spec.md#uc10--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement-workflow cases `create-oracle-finding`.
+- R100-E2 (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227) sdd -> implement: [implement UC10](../../../skills/implement-workflow/implement-workflow.spec.md#uc10--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement-workflow cases `update-oracle-settled`.
 
 ## implement#R101
 
-- R101-E1 (induced, from mapping.md R101) implement -> spec: [spec UC9](../../../skills/spec/spec.spec.md#uc9--reconcile-a-change-in-the-spec-set-a1). Tests: spec cases `reconcile-review`.
-- R101-E2 (induced, from mapping.md R101) implement -> code: [code UC4](../../../skills/code/code.spec.md#uc4--reconcile-changed-code-into-statements-a1). Tests: code cases `reconcile-architecture`.
-- R101-E3 (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227) sdd -> implement: [implement UC10](../../../skills/implement/implement.spec.md#uc10--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement cases `update-mapped-design`.
+- R101-E1 (induced, from mapping.md R101) implement -> spec: [spec UC9](../../../skills/spec-controller/spec-controller.spec.md#uc9--reconcile-a-change-in-the-spec-set-a1). Tests: spec-controller cases `reconcile-review`.
+- R101-E2 (induced, from mapping.md R101) implement -> code: [code UC4](../../../skills/code-controller/code-controller.spec.md#uc4--reconcile-changed-code-into-statements-a1). Tests: code-controller cases `reconcile-architecture`.
+- R101-E3 (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227) sdd -> implement: [implement UC10](../../../skills/implement-workflow/implement-workflow.spec.md#uc10--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement-workflow cases `update-mapped-design`.
 
 ## implement#R102
 
-- R102-E1 (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227) sdd -> implement: [implement UC10](../../../skills/implement/implement.spec.md#uc10--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement cases `update-oracle-settled`.
-- R102-E2 (induced, from mapping.md R102) implement -> code: [code UC5](../../../skills/code/code.spec.md#uc5--decide-the-criterias-verdicts-a1). Tests: code cases `gate-known-failing`, `gate-own-failure`, `gate-no-base-untouched`, `gate-no-base-touched`, `gate-eval-base-reuse`.
+- R102-E1 (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227) sdd -> implement: [implement UC10](../../../skills/implement-workflow/implement-workflow.spec.md#uc10--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement-workflow cases `update-oracle-settled`.
+- R102-E2 (induced, from mapping.md R102) implement -> code: [code UC5](../../../skills/code-controller/code-controller.spec.md#uc5--decide-the-criterias-verdicts-a1). Tests: code-controller cases `gate-known-failing`, `gate-own-failure`, `gate-no-base-untouched`, `gate-no-base-touched`, `gate-eval-base-reuse`.
 - R102-E3 (induced, from src/verdicts/verdicts.ts gate) code -> script `src/verdicts`: [verdicts UC2](../../../src/verdicts/verdicts.spec.md#uc2--decide-whether-a-set-of-verdicts-passes-the-gate-a1-a2). Tests: vitest tests `src/verdicts/verdicts.test.ts#E5`, `src/verdicts/verdicts.test.ts#E6`.
 - R102-E4 (induced, from src/realization/select.ts reverseIndex) code -> script `src/realization`: [select UC2](../../../src/realization/select.spec.md#uc2--find-the-design-criteria-a-change-touches-a1). Tests: vitest tests `src/realization/select.test.ts#E7`, `src/realization/select.test.ts#E8`, `src/realization/select.test.ts#E9`, `src/realization/select.test.ts#E10`, `src/realization/select.test.ts#E11`.
 - R102-E5 (induced, from src/verdicts/hash.ts hashInputs) code -> script `src/verdicts`: [hash UC1](../../../src/verdicts/hash.spec.md#uc1--record-the-hashes-a-row-rests-on-a1-a2). Tests: vitest tests `src/verdicts/hash.test.ts#E1`, `src/verdicts/hash.test.ts#E2`, `src/verdicts/hash.test.ts#E3`, `src/verdicts/hash.test.ts#E4`.

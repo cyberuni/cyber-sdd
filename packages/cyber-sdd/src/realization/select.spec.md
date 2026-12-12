@@ -1,7 +1,7 @@
 ---
 implements:
   - ../../.agents/spec/README.md
-  - ../../skills/code/code.spec.md
+  - ../../skills/code-controller/code-controller.spec.md
 tests:
   - parse.test.ts
   - select.test.ts
@@ -10,17 +10,17 @@ tests:
 
 # Select: the tests a design criterion involves
 
-The functional spec of the script `code` runs as `scripts/select.mjs` (parent R192, R194; code.spec.md E66,
+The functional spec of the script `code-controller` runs as `scripts/select.mjs` (parent R192, R194; code-controller.spec.md E66,
 E77). Given references to design criteria, it reads each feature's realization, `.agents/spec/<feature>/realization.md`,
-and prints, for each criterion, the edges of its collaboration graph and the tests those edges carry, so `code`
+and prints, for each criterion, the edges of its collaboration graph and the tests those edges carry, so `code-controller`
 runs that filtered list and never picks tests by judgment. Given changed files or pieces, it prints the design
 criteria they touch. It needs no judgment, so it is its own piece, with its code in `src/realization/` and its
-criteria in its vitest tests (parent R194, R167); `code` cites it from the realization.
+criteria in its vitest tests (parent R194, R167); `code-controller` cites it from the realization.
 
 The grammar of an edge line is the statement-line form of parent R199, and the script reads it strictly: a line it
 cannot parse is an error, never a silent gap in a selection.
 
-- A1 (induced, from `select.ts`) `code`, which runs the script over the references it was given.
+- A1 (induced, from `select.ts`) `code-controller`, which runs the script over the references it was given.
 - A2 (induced, from `select.ts`) The Council, which runs it by hand to see what a criterion rests on.
 
 ## Use cases
@@ -89,15 +89,15 @@ flowchart TD
   The key joining a criterion to its realization is the citation ID, never free text.
 - E2 (induced, from `select.ts`): a token that is not a reference, such as free text or a bare ID with no feature before it, is a usage
   error, and the script prints nothing.
-- E3 (directed, from code.spec.md E66): a criterion with a section lists that section's edges in the order written,
+- E3 (directed, from code-controller.spec.md E66): a criterion with a section lists that section's edges in the order written,
   and the tests each carries: eval cases of a skill (`implement cases`) or vitest tests (`vitest tests`).
 - E4 (induced, from `select.ts`): a test that several edges carry is listed once, with each edge it comes from.
-- E5 (directed, from code.spec.md E68): a criterion with no section, or whose feature has no `realization.md`, is
+- E5 (directed, from code-controller.spec.md E68): a criterion with no section, or whose feature has no `realization.md`, is
   listed as untraced with no edges and no tests; the roll-up reads it `unevaluated`.
 - E6 (induced, from `select.ts`): the tests of all the criteria, without repeats, are listed as the set to run.
-- E7 (induced, from code.spec.md E77): a changed file touches an edge whose callee is a script when the file is that
+- E7 (induced, from code-controller.spec.md E77): a changed file touches an edge whose callee is a script when the file is that
   script's path or sits under it.
-- E8 (induced, from code.spec.md E77): a changed file touches an edge whose callee is a piece when the file sits
+- E8 (induced, from code-controller.spec.md E77): a changed file touches an edge whose callee is a piece when the file sits
   under the folder of the file the edge's cite links to.
 - E9 (induced, from `select.ts`): a changed file touches an edge whose source names it, as in `from src/verdicts/verdicts.ts gate`.
 - E10 (induced, from `select.ts`): a piece named with `--piece` touches the edges that call it.
@@ -118,5 +118,5 @@ flowchart TD
 - E17 (assumed, Q226 O346): the key `parent` names the spec root's own criteria, as `parent#R6`: its realization is
   `.agents/spec/realization.md`, read with every feature's, and an edge's cite in it stands on a path resolved from
   `.agents/spec/`.
-- E18 (directed, the Council 2026-12-09, F152, from code.spec.md E77): `--touches` prints only the criterion refs and the
+- E18 (directed, the Council 2026-12-09, F152, from code-controller.spec.md E77): `--touches` prints only the criterion refs and the
   unmatched files; the edges and what matched each (`via`) are printed only with `--edges`.

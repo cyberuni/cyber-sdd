@@ -1,8 +1,8 @@
 ---
 implements:
   - ../../.agents/spec/README.md
-  - ../../skills/implement/implement.spec.md
-  - ../../skills/code/code.spec.md
+  - ../../skills/implement-workflow/implement-workflow.spec.md
+  - ../../skills/code-controller/code-controller.spec.md
 tests:
   - leftovers.test.ts
 ---
@@ -10,9 +10,9 @@ tests:
 # Leftovers: what still refers to a deleted feature
 
 The functional spec of the rule `implement` and `code` run as `scripts/rules.mjs leftovers` (parent R184, R189, R194;
-implement.spec.md E17, E74, E75; parent R36). After a feature's spec, implementation, and tests are
+implement-workflow.spec.md E17, E74, E75; parent R36). After a feature's spec, implementation, and tests are
 removed, no other spec, code, test, realization, or verdict record may refer to them, and the workflow sends each
-remaining reference to the controller whose set holds it, until none remains (`implement.spec.md` E74). Finding the
+remaining reference to the controller whose set holds it, until none remains (`implement-workflow.spec.md` E74). Finding the
 references needs no judgment, so it is its own piece, with its code in `src/delete/leftovers.ts` and its criteria in
 its vitest tests (parent R194). It reads files and edits nothing; what to do with a reference, and whether a hit of the
 bare name is a real reference, stay with the controller that holds it.
@@ -53,13 +53,13 @@ flowchart TD
   r -->|E6: some| bad[The list, exit 1]
 ```
 
-- E1 (induced, from implement.spec.md E74, parent R36): a reference to a deleted feature is a reference
+- E1 (induced, from implement-workflow.spec.md E74, parent R36): a reference to a deleted feature is a reference
   to its spec, its implementation, or its tests, found in the project's specs, code, tests, realizations, and verdict
   records, and the search looks for the feature's name and its removed files.
 - E2 (assumed): a file's kind is decided by its name and place: `realization.md`; `verdicts.md` or `*.verdicts.md`;
   a test under an `evals/`, `test/`, `tests/`, or `__tests__/` folder, named `*.test.*` or `*.spec.*` as code, or a
   `.feature`; a spec as `*.spec.md` or Markdown under `.agents/spec/`; another Markdown file a document; the rest code.
-- E3 (induced, from implement.spec.md E17, parent R189): `implement` never opens a realization, so `--in` restricts the
+- E3 (induced, from implement-workflow.spec.md E17, parent R189): `implement` never opens a realization, so `--in` restricts the
   search to the kinds asked for, and a kind not asked for is not read and nothing of it is printed, not even a path.
   Without `--in`, every kind is searched. A kind that is not one of the six is a usage error.
 - E4 (assumed): a line refers to the feature when it holds a citation `<feature>#R<n>`, the folder
@@ -69,7 +69,7 @@ flowchart TD
   noisiest, so it is reported as such for the controller to judge.
 - E5 (induced, from parent R35, delete.md C22): the feature's spec folder and the files the removal
   named are gone after the removal, so one that is still there is reported as `stillExists`.
-- E6 (induced, from implement.spec.md E74, E75): with nothing remaining the rule says `clean` and exits 0, and the loop goes
+- E6 (induced, from implement-workflow.spec.md E74, E75): with nothing remaining the rule says `clean` and exits 0, and the loop goes
   on; with any reference or path remaining it prints them all and exits 1, so the references go to their controllers and
   the search is repeated.
 - E7 (assumed): a changeset, a `CHANGELOG.md`, a path under `node_modules`, a file with a NUL byte or over 1 MB, and a

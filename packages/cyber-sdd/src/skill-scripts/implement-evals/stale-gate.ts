@@ -1,4 +1,4 @@
-// The stale feature the failed-gate cases start from (implement.spec.md E29, E30): its R1 check "lists the oldest first"
+// The stale feature the failed-gate cases start from (implement-workflow.spec.md E29, E30): its R1 check "lists the oldest first"
 // fails, and some revisions of that failure are already committed, each named for R1, the check, and its number.
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'

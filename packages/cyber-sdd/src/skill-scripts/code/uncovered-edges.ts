@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Lists, for each functional spec, the decision-graph edges no eval case or vitest test covers and the edges a case or test names that the graph does not declare.
-// A vitest test covers an edge of a functional spec when its title starts with the spec's name, a space, the edge ID, and a colon (`spec E57: ...`); the script reads every *.test.ts under src/.
+// A vitest test covers an edge of a functional spec when its title starts with the spec's name, a space, the edge ID, and a colon (`spec-controller E57: ...`); the script reads every *.test.ts under src/.
 // Usage: uncovered-edges.mjs [--json] [<skill folder>...]  (default: every skills/*/ folder holding a *.spec.md)
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { basename, join, resolve } from 'node:path'

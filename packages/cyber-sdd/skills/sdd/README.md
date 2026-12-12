@@ -4,7 +4,7 @@ The plugin's entry point, `/sdd:sdd`. The Council asks for a change to a feature
 code, and gets back a spec and an implementation that agree, with the purpose, the goals, and what the result does to
 judge without reading the middle. It reads the request as prose, asks each set's controller what the intent implies,
 asks the Council only what an agent may not decide, and runs the workflows a lookup over their declarations lists. It
-writes no statement and judges no criterion: `spec` and `code` hold the sets, and `implement` carries a change from the
+writes no statement and judges no criterion: `spec-controller` and `code-controller` hold the sets, and `implement-workflow` carries a change from the
 spec to the code. It is not a router: `save` and `resume` are the only words it routes by.
 
 ## Research
@@ -29,12 +29,12 @@ spec to the code. It is not a router: `save` and `resume` are the only words it 
 
 ## Evals
 
-The cases test what the entry point sends to whom, on built-in stubs of the controllers and the `implement` workflow
+The cases test what the entry point sends to whom, on built-in stubs of the controllers and the `implement-workflow` workflow
 (the `stubs` of a case, with its canned replies in a `stubs/` folder next to the `evals.yaml`), or on the real
 controllers with only the workflow stubbed.
 A few end-to-end cases, at most one per use case of the parent spec, run the real composition; each is marked
 `End-to-end case` in its `evals.yaml`, so it can be run apart with `--case`. The `sdd.workflows` setting names the skill
-each workflow runs as, `sdd:implement` by default.
+each workflow runs as, `sdd:implement-workflow` by default.
 
 ## Scripts
 

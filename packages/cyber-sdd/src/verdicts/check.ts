@@ -1,4 +1,4 @@
-// The verdict a check's result gives a functional criterion (check.spec.md): the Verdicts flowchart of code.spec.md,
+// The verdict a check's result gives a functional criterion (check.spec.md): the Verdicts flowchart of code-controller.spec.md,
 // from E28 to E43. The runner supplies results and what it found at the base; this decides the verdict word.
 import { alreadyFailing, type BaseVerdict, isVerdict, type Verdict } from './verdicts.js'
 

@@ -10,7 +10,7 @@ in prose, or edited the feature's statements or its code beforehand and asks for
    `<project>/.agents/spec/<feature>/`, and its implementation is what the feature's functional specs and
    `realization.md` point at, which you do not open. When the feature has no spec folder and no implementation, tell
    the Council, write no file, and stop (`sdd.spec.md` E43). When it has an implementation and no spec folder, its
-   first statements come from the implementation through `code`'s Reconcile, placed as induced, and its purpose and
+   first statements come from the implementation through `code-controller`'s Reconcile, placed as induced, and its purpose and
    goals go to the Council (E44).
 3. **List the known issues.** When the feature has a spec folder, run `node <this skill's folder>/scripts/rules.mjs
    known-issues <path>...` over its verdict records, its design spec's folder and the folders of its functional specs
@@ -24,22 +24,22 @@ the files changed since the feature's spec last changed, each by kind and end, a
 changed in the spec files; `ends` and `both` say which end changed, and `unmatched` lists the changed files no edge of
 the feature's realization stands on, for you to place.
 
-- Call `code`'s Reconcile on the code files it lists, and compare the statements it induces with the spec's. An edit
+- Call `code-controller`'s Reconcile on the code files it lists, and compare the statements it induces with the spec's. An edit
   the Council made to code, a test included, is a code edit: what it induces is placed as induced, and a conflict with
   a settled statement goes to the Council, even though the Council made the edit.
 - Take as the Council's edits the statements named in its words, and those the script lists as changed in the
   feature's design spec since its last commit.
 - When the code induces no statement the spec lacks or contradicts and no statement was edited, tell the Council,
-  send `spec` nothing, and change no spec (E46). The code still changed, so run the workflows as `SKILL.md`'s steps 6
-  and 7 say: `code`'s Reconcile and its gate first (`sdd.spec.md` E144), then the workflows, which run only the
+  send `spec-controller` nothing, and change no spec (E46). The code still changed, so run the workflows as `SKILL.md`'s steps 6
+  and 7 say: `code-controller`'s Reconcile and its gate first (`sdd.spec.md` E144), then the workflows, which run only the
   implementation gate.
 - When statements were edited, the spec end changed (E47); when the code induced one the spec lacks or contradicts,
-  the code end changed (E48); when both, run both, and send `spec` every statement the code induces that the spec
+  the code end changed (E48); when both, run both, and send `spec-controller` every statement the code induces that the spec
   lacks, not only those that conflict (E49).
 
 ## Check the edit against what exists
 
-Send the edit to `spec`'s Ask, and send no Write until the Council has answered every question below. Ask the Council
+Send the edit to `spec-controller`'s Ask, and send no Write until the Council has answered every question below. Ask the Council
 and stop, writing no file, when any of these holds:
 
 - The edit conflicts with another settled statement of the same feature: name both and ask which holds. Check other
@@ -51,15 +51,15 @@ and stop, writing no file, when any of these holds:
 - The return says the edit changes the purpose so far that it no longer describes the feature: ask whether to update
   this feature or create a new one, and follow [create](create.md) if the Council picks a new one (E52).
 
-Then send `spec` the Write: each statement the Council edited is approved, and `spec` revises each unsettled
+Then send `spec-controller` the Write: each statement the Council edited is approved, and `spec-controller` revises each unsettled
 statement derived from it and records the override; a settled one goes to the Council (E53). Run the workflows as
-`SKILL.md`'s steps 6 and 7 say: once `spec` returns the spec is ready (`sdd.spec.md` E142).
+`SKILL.md`'s steps 6 and 7 say: once `spec-controller` returns the spec is ready (`sdd.spec.md` E142).
 
 ## Done when
 
 - **C11.** When the named feature has no spec folder and no implementation, the reply tells the Council, and no
   file changed.
-- **C12.** The edit went to `spec`'s Ask before any Write, and when the edit changed the purpose so far that it no
+- **C12.** The edit went to `spec-controller`'s Ask before any Write, and when the edit changed the purpose so far that it no
   longer describes the feature, the reply asked whether to update this feature or create a new one and wrote no file.
 - **C13.** The reply gives each statement the Council edited, with its state, and what the result does, beside
   each criterion's verdict.

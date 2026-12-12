@@ -6,19 +6,19 @@ remove, or drop.
 ## Before any Write
 
 1. **Take the feature.** With no feature named, ask the Council which feature, and stop.
-2. **Check what exists.** Read `spec`'s and `code`'s returns on the Ask with the feature (`sdd.spec.md` E134), and
+2. **Check what exists.** Read `spec-controller`'s and `code-controller`'s returns on the Ask with the feature (`sdd.spec.md` E134), and
    send no Write until the Council has answered every question below. Tell the Council and stop, writing no file,
    when the feature has no spec folder and no implementation (E66). Ask the Council and stop, writing no file, when a
    settled statement of another feature depends on the feature: name the smallest set of statements that conflict,
    and ask which holds (E67).
-3. **Warn when it was not deprecated.** When `spec`'s return says the feature was not deprecated first, warn the
+3. **Warn when it was not deprecated.** When `spec-controller`'s return says the feature was not deprecated first, warn the
    Council in the reply, and go on (E69); give no warning when it was (E70). Deletion does not wait for a deprecation.
 
 ## Remove it
 
-Send `spec`'s Write the deletion: it removes the feature's spec folder, with its verdict record, and revises each
-unsettled statement of another feature that refers to it, recording each. Wait for `spec` to report each feature it
-revised ready (E151, E142). Then run the workflows as `SKILL.md`'s steps 6 and 7 say, with the parts `code`'s Ask returned as shared: `implement` removes the code and tests no other feature
+Send `spec-controller`'s Write the deletion: it removes the feature's spec folder, with its verdict record, and revises each
+unsettled statement of another feature that refers to it, recording each. Wait for `spec-controller` to report each feature it
+revised ready (E151, E142). Then run the workflows as `SKILL.md`'s steps 6 and 7 say, with the parts `code-controller`'s Ask returned as shared: `implement-workflow` removes the code and tests no other feature
 uses, keeps the shared parts, and looks for what remains. The reply names what was removed, what was kept because
 another feature uses it, each statement revised in another feature, and the warning when the feature was not
 deprecated first.

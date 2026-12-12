@@ -30,11 +30,11 @@ This skill talks to the Council: it asks the questions and records the answers. 
 record, and no mark itself, and judges no criterion.
 
 - The controllers hold the sets: `spec` the spec set, `code` the implementation set. They are the skills the
-  `sdd.controllers` setting names, `sdd:spec` and `sdd:code` by default. Call each by exactly that name, never by a
+  `sdd.controllers` setting names, `sdd:spec-controller` and `sdd:code-controller` by default. Call each by exactly that name, never by a
   default name the setting does not give. A call is that skill loaded by the name the setting gives (the Skill tool),
   or a subagent briefed with the call and told to load the controller by that name first.
 - A workflow carries a change between sets. It declares the sets it reads and owns in its `SKILL.md` front matter
-  (`metadata.reads`, `metadata.owns`); `implement` reads `spec` and owns `code` and `test`. Run a workflow by
+  (`metadata.reads`, `metadata.owns`); `implement-workflow` reads `spec` and owns `code` and `test`. Run a workflow by
   loading, in this session, the skill the `sdd.workflows` setting names for it, `sdd:<workflow>` by default, with the
   intent and the references to the criteria.
 
@@ -43,17 +43,17 @@ Start each call's text with its shape and a colon, then the intent and reference
 | Call | You send | The controller returns |
 | --- | --- | --- |
 | `Ask:` | the intent | what it implies for its set, and whether the set already holds it |
-| `Write:` | the Council's words, split into parts, to `spec` | what it wrote |
+| `Write:` | the Council's words, split into parts, to `spec-controller` | what it wrote |
 | `Reconcile:` | a direct edit the Council made to the set | what it kept, changed, and added |
-| `Gate:` | the criteria a direct edit of the code touches, to `code` | each criterion's verdict, and whether the gate passes |
-| `Ready:` | a design spec folder with no standing readiness record, to `spec` | whether the spec is ready, and the row it recorded |
+| `Gate:` | the criteria a direct edit of the code touches, to `code-controller` | each criterion's verdict, and whether the gate passes |
+| `Ready:` | a design spec folder with no standing readiness record, to `spec-controller` | whether the spec is ready, and the row it recorded |
 
 ## Steps
 
 Load `sdd.controllers` and `sdd.delegation` with the `reference` skill of `cyber-agentkit` before step 2,
 `sdd.explore-method` before a spec is written, and `sdd.workflows` before step 7, each by its name. When that cannot
 run, read each one's bundled default in `references/`, the file named `<reference name>.default.md`, instead. Delegate
-as `sdd.delegation` says; this session keeps the Council. A subagent's calls to `spec` place only induced or assumed
+as `sdd.delegation` says; this session keeps the Council. A subagent's calls to `spec-controller` place only induced or assumed
 statements (`sdd.spec.md` E7).
 
 1. **Read the request.** Lift the Council's words: split them into parts, read how firm each is, and note where the
@@ -64,9 +64,9 @@ statements (`sdd.spec.md` E7).
    folder nor an implementation: tell the Council, call nothing, and stop (E125). Only these two stops come before the
    Ask. Whether the intent states one purpose, is vague, or conflicts with a settled statement is what a controller
    returns on the Ask, and step 4 puts it to the Council.
-2. **Ask the controllers.** Always send `Ask: <intent>` to `spec` and to `code`, and read what the intent implies for
+2. **Ask the controllers.** Always send `Ask: <intent>` to `spec-controller` and to `code-controller`, and read what the intent implies for
    each set and whether it already holds it (E134). Spec-only work, which is writing or reviewing a design spec or
-   answering its questions, sends the Ask to `spec` alone and calls `code` not at all
+   answering its questions, sends the Ask to `spec-controller` alone and calls `code-controller` not at all
    ([spec work](references/spec.md), E134). A direct edit is also sent, after the Ask, to the controller of its set as
    a `Reconcile:` (E141).
 3. **Check the kind of intent.** By what the returns say the intent does, follow the file for it, more than one when
@@ -74,41 +74,41 @@ statements (`sdd.spec.md` E7).
    feature, its statements, or its code, [update](references/update.md); a feature marked as going,
    [deprecate](references/deprecate.md); a feature gone, [delete](references/delete.md); writing, revising,
    backfilling, reviewing, splitting, or previewing a design spec, [spec work](references/spec.md). Implementing
-   criteria, starting from code, fixing a failing check, and deriving tests need no file here: `implement` carries
+   criteria, starting from code, fixing a failing check, and deriving tests need no file here: `implement-workflow` carries
    them.
 4. **Ask the Council only what an agent may not decide.** These go to the Council, and no statement is written until it
    answers: a conflict with a settled statement, naming only the smallest set of statements that conflict, with its
-   answer sent back to `spec`'s Write as approved (E11), while `spec` holds the conflict as an open question of the
+   answer sent back to `spec-controller`'s Write as approved (E11), while `spec-controller` holds the conflict as an open question of the
    spec, so the spec is not ready until that Write removes it (Q231 O357); a purpose or goal induced from code, before the spec's readiness
    check (E16); a choice of scope, such as which feature a change belongs to. An unsettled statement that contradicts a
-   settled one is not among them: `spec` revises it, with the evidence recorded. The Council's go-ahead to continue
+   settled one is not among them: `spec-controller` revises it, with the evidence recorded. The Council's go-ahead to continue
    without asking covers only what an agent may decide.
-5. **Place the Council's words.** Send the parts to `spec` through `Write:`; `spec` places them and decides each
+5. **Place the Council's words.** Send the parts to `spec-controller` through `Write:`; `spec-controller` places them and decides each
    one's state by its own rules (E6). Keep a statement approved where its words are the Council's, unchanged.
 6. **Check each set first.** Find no workflow until every set the change touched has passed its check (E142). The
-   spec set's check is its readiness, a deterministic check `spec` runs and records at the end of the Write or
+   spec set's check is its readiness, a deterministic check `spec-controller` runs and records at the end of the Write or
    Reconcile that changed it, for a new feature, an update, a repair after a missed need, a deprecation, a deletion,
-   or spec work: read it from what `spec` returned. The implementation set's check, for a direct edit of the code, is
-   `code`'s Reconcile and then `Gate: <the criteria the edit touches>` sent to `code`, which runs its gate over them
+   or spec work: read it from what `spec-controller` returned. The implementation set's check, for a direct edit of the code, is
+   `code-controller`'s Reconcile and then `Gate: <the criteria the edit touches>` sent to `code-controller`, which runs its gate over them
    (E144). When a check fails, give the Council
    its findings, run no workflow, and stop (E143). Code built only to test something out before the spec is ready is
-   a spike: it runs no workflow, and its findings go to `spec`'s Write (E145).
+   a spike: it runs no workflow, and its findings go to `spec-controller`'s Write (E145).
 
    A request that changed no set, such as one to implement criteria already in the spec or to fix a failing check,
-   still needs a ready spec. Starting a feature from its code is not such a request: what `code` induces changes the
+   still needs a ready spec. Starting a feature from its code is not such a request: what `code-controller` induces changes the
    spec set, so the paragraph above holds. Read whether the spec's readiness record stands: `node <this skill's
    folder>/scripts/rules.mjs stale --file <design spec folder>/verdicts.md --ready --spec <design spec folder>`. When
-   it prints `stale: false`, go to step 7 at once, and do not ask `spec` (E147). Otherwise send `spec` `Ready: <design
+   it prints `stale: false`, go to step 7 at once, and do not ask `spec-controller` (E147). Otherwise send `spec-controller` `Ready: <design
    spec folder>`, and go on only when it returns the spec ready (E148); when it returns it not ready, give the Council
    its reasons, run no workflow, and stop (E149).
 7. **Find the workflows.** Run `node <this skill's folder>/scripts/rules.mjs workflows <set>...` over every set the
    intent or the edit touched, as the controllers' returns name them (E135). Run each workflow its `run` lists, in
-   that order, by the name `sdd.workflows` gives it, with the intent and the references to the criteria `spec`
+   that order, by the name `sdd.workflows` gives it, with the intent and the references to the criteria `spec-controller`
    returned (E136, E146). A set no workflow
    declares is not written: tell the Council it is an obligation for a person.
 8. **Carry the Council's answers.** A workflow returns what only the Council can answer, such as a conflict, a
    question, or a purpose or goal induced from code. Put each to the Council, and send the answer back to the
-   workflow on its next call, or to `spec`'s Write as approved.
+   workflow on its next call, or to `spec-controller`'s Write as approved.
 9. **Hand off.** Give the Council the hand-off each workflow returned, and add each criterion placed from the
    Council's words, with its state and verdict (E31), and for an update each statement the Council edited, with its
    state (E32). Do not push unless the Council asked.
@@ -125,10 +125,10 @@ Before reporting done, check each of these against the result. Report any that f
   each loaded by the name `sdd.workflows` gives, and none ran before every set the change touched passed its check,
   the spec set its readiness: a set that failed its check ran no workflow, and its findings went to the Council.
 - **C66.** Code built to test something out before the spec was ready was a spike: no workflow ran for it, its findings
-  went to `spec`'s Write, and no workflow ran before the spec was ready.
+  went to `spec-controller`'s Write, and no workflow ran before the spec was ready.
 - **C67.** For a request that changed no set, the run read the spec's readiness record with `rules.mjs stale --ready`
-  first: with a standing record it sent `spec` no Ready call and went to the lookup; with none it sent `Ready:`, ran
-  the lookup only once `spec` returned the spec ready, and otherwise gave the Council the reasons and ran no workflow.
+  first: with a standing record it sent `spec-controller` no Ready call and went to the lookup; with none it sent `Ready:`, ran
+  the lookup only once `spec-controller` returned the spec ready, and otherwise gave the Council the reasons and ran no workflow.
 - **C2.** Every statement in a spec the run wrote has an ID, except the purpose, and exactly one of the five states.
 
 Each kind of intent has its own criteria at the end of its file: [create](references/create.md#done-when),

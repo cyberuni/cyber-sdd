@@ -29,7 +29,7 @@ export const testTitleCoverage: CoverageSource = (source) =>
 
 /**
  * Edge IDs from test titles that start with a functional spec's name, a space, an edge ID, and a colon
- * (`spec E57: ...`), for the spec of that name. A plain `E57:` title and a title of another name do not count.
+ * (`spec-controller E57: ...`), for the spec of that name. A plain `E57:` title and a title of another name do not count.
  */
 export function namedTestCoverage(source: string, specName: string): string[] {
 	const name = specName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')

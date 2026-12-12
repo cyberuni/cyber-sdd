@@ -26,7 +26,7 @@ touches stays with the entry point and the controllers it asks (parent R227).
 - **Trigger:** the entry point has the sets an intent or a direct edit touches.
 - **Entry node:** `W` in the lookup flowchart.
 - **Entry points:** `rules.mjs workflows <set>... [--skills <dir>]` (primary), run anywhere.
-- **Inputs:** one or more set names, such as `spec` or `code`, and the plugin's skills folder, by default the folder two
+- **Inputs:** one or more set names, such as `spec-controller` or `code-controller`, and the plugin's skills folder, by default the folder two
   levels above the script.
 - **Success:** for each set, the workflows that own it and then those that read it, and the workflows to run, each
   once, as JSON.

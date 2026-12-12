@@ -1,24 +1,24 @@
 ---
 implements:
   - ../../.agents/spec/README.md
-  - ../../skills/spec/spec.spec.md
+  - ../../skills/spec-controller/spec-controller.spec.md
 tests:
   - ids.test.ts
 ---
 
 # Ids: the next free ID of a spec
 
-The functional spec of the rule `spec` runs as `scripts/rules.mjs next-id` (parent R184, R194). A spec gives each item an
-ID, and an ID is never reused: a removed item retires its ID (`spec` skill, Write; V3). Finding the next free ID needs
+The functional spec of the rule `spec-controller` runs as `scripts/rules.mjs next-id` (parent R184, R194). A spec gives each item an
+ID, and an ID is never reused: a removed item retires its ID (`spec-controller` skill, Write; V3). Finding the next free ID needs
 no judgment, so it is its own piece, with its code in `src/spec/ids.ts` and its criteria in its vitest tests.
 
-- A1 (induced, from `ids.ts`) `spec`, which adds an item to a spec and must not take an ID that was ever used.
+- A1 (induced, from `ids.ts`) `spec-controller`, which adds an item to a spec and must not take an ID that was ever used.
 
 ## Use cases
 
 ### UC1 — Take the next ID for a prefix (A1)
 
-- **Trigger:** `spec` adds a criterion, a key term, an edge, or any other item.
+- **Trigger:** `spec-controller` adds a criterion, a key term, an edge, or any other item.
 - **Entry node:** `N` in the next-id flowchart.
 - **Entry points:** `rules.mjs next-id <file> <prefix> [--also <file>]...` (primary).
 - **Inputs:** the spec file, the prefix (`R`, `K`, `E`, `UC1`), and the other files of the spec's family.
@@ -41,13 +41,13 @@ flowchart TD
   N -->|E8: a bad prefix or a missing file| rej[Refused]
 ```
 
-- E1 (induced, from `spec` skill Write: an ID is never reused, V2) the next ID of a prefix is the highest number of
+- E1 (induced, from `spec-controller` skill Write: an ID is never reused, V2) the next ID of a prefix is the highest number of
   that prefix among the IDs the file defines, plus one.
-- E2 (induced, from `spec.spec.md` retired statements: "Their IDs are not reused here", parent R186) a retired
+- E2 (induced, from `spec-controller.spec.md` retired statements: "Their IDs are not reused here", parent R186) a retired
   statement still defines its ID, so its number counts.
-- E3 (induced, from `spec` skill V3: an ID `git log -p` shows removed) an ID that a commit in the file's history
+- E3 (induced, from `spec-controller` skill V3: an ID `git log -p` shows removed) an ID that a commit in the file's history
   removed counts although the file no longer holds it.
-- E4 (induced, from `spec` skill V2, `references/split.md` step 4: IDs are shared across the parent and its children) the IDs of each `--also` file, and of its history, count too.
+- E4 (induced, from `spec-controller` skill V2, `references/split.md` step 4: IDs are shared across the parent and its children) the IDs of each `--also` file, and of its history, count too.
 - E5 (assumed) the next number is above the highest, never the lowest gap, since a gap may be a retired ID.
 - E6 (assumed) a prefix that is an ID, such as `UC1` or `A1`, gives the next extension of it, `UC1.2` or `A1.2`.
 - E7 (assumed) an ID defines an item only where a list item, a table row, a heading, or an edge label starts with it; one

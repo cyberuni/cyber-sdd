@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { read } from './markdown.js'
 import { isStatementLine, lint, parseStatement, statementAt } from './statement.js'
 
-const script = resolve(import.meta.dirname, '../../skills/spec/scripts/rules.mjs')
+const script = resolve(import.meta.dirname, '../../skills/spec-controller/scripts/rules.mjs')
 const cli = (...args: string[]) => {
 	const r = spawnSync(process.execPath, [script, ...args], { encoding: 'utf8' })
 	return { code: r.status, out: r.stdout.trim() }

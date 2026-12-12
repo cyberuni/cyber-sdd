@@ -1,26 +1,26 @@
 ---
 implements:
   - ../../.agents/spec/README.md
-  - ../../skills/implement/implement.spec.md
+  - ../../skills/implement-workflow/implement-workflow.spec.md
 tests:
   - compare.test.ts
 ---
 
 # Compare: the verdicts of a record before and after
 
-The functional spec of the rule `implement` runs as `scripts/rules.mjs compare` (parent R184, R194; implement design spec
+The functional spec of the rule `implement-workflow` runs as `scripts/rules.mjs compare` (parent R184, R194; implement design spec
 R30). Some steps put a verdict beside the one it had before: a deprecation leaves every criterion's verdict as it was
-(`implement.spec.md` E64, E65). Which criteria changed needs no judgment, so it is its own piece, with its code in
+(`implement-workflow.spec.md` E64, E65). Which criteria changed needs no judgment, so it is its own piece, with its code in
 `src/verdicts/compare.ts` and its criteria in its vitest tests. It is a pure decision over two records: it edits
 nothing and runs no check.
 
-- A1 (induced, from `compare.ts`) `implement`, which reports each criterion's verdict beside the one before, and treats a changed one as a failure.
+- A1 (induced, from `compare.ts`) `implement-workflow`, which reports each criterion's verdict beside the one before, and treats a changed one as a failure.
 
 ## Use cases
 
 ### UC1 — Compare a record with the record before (A1)
 
-- **Trigger:** `code` has run the feature's criteria after a change that must leave their verdicts as they were,
+- **Trigger:** `code-controller` has run the feature's criteria after a change that must leave their verdicts as they were,
   such as a deprecation.
 - **Entry node:** `P` in the compare flowchart.
 - **Entry points:** `rules.mjs compare <record before> <record after>`, or `rules.mjs compare <record> --before <rev>`
@@ -47,9 +47,9 @@ flowchart TD
   P -->|E6: none changed, added, or removed| sm[same]
 ```
 
-- E1 (induced, from implement.spec.md E64, parent R30) a criterion whose verdict is the same
+- E1 (induced, from implement-workflow.spec.md E64, parent R30) a criterion whose verdict is the same
   after as before is unchanged, and is reported beside the verdict before.
-- E2 (induced, from implement.spec.md E65) a criterion whose verdict is another word after than before has changed, which
+- E2 (induced, from implement-workflow.spec.md E65) a criterion whose verdict is another word after than before has changed, which
   is a failure for a change that must leave verdicts as they were.
 - E3 (assumed) a changed verdict is `newly-failing` when it passed the gate before (parent K9) and does not now,
   `newly-holding` when it holds now and did not before, and `other` otherwise, so the report can say which way it
@@ -59,5 +59,5 @@ flowchart TD
   same.
 - E5 (assumed) a file that is not there, a record with no version at the revision, and a verdict word the format does
   not name are errors, so nothing is compared against a guess.
-- E6 (induced, from implement.spec.md E64, E65) the two records are the same only when no criterion changed, was added, or
+- E6 (induced, from implement-workflow.spec.md E64, E65) the two records are the same only when no criterion changed, was added, or
   was removed.

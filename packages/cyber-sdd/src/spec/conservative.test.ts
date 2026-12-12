@@ -89,7 +89,7 @@ describe('whether a spec change is conservative', () => {
 			expect(() => conservativeOf({ after: dir, rev: 'nope' })).toThrow('no version at nope')
 			expect(() => conservativeOf({ after: join(dir, 'x.md') })).toThrow('no spec at')
 			expect(() => conservativeOf({ after: dir })).toThrow('--before')
-			const script = resolve(import.meta.dirname, '../../skills/spec/scripts/rules.mjs')
+			const script = resolve(import.meta.dirname, '../../skills/spec-controller/scripts/rules.mjs')
 			const r = spawnSync(process.execPath, [script, 'conservative', 'before.md', 'README.md'], {
 				cwd: dir,
 				encoding: 'utf8',

@@ -14,7 +14,7 @@ export type Revisions = {
 	stop: boolean
 }
 
-/** E3: the limit (implement.spec.md E29, E30). */
+/** E3: the limit (implement-workflow.spec.md E29, E30). */
 const REVISION_LIMIT = 2
 
 const escapeRe = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')

@@ -3,7 +3,7 @@
 The realization of the [session](README.md) design spec: for each design criterion, a collaboration graph over the pieces
 that carry it out, after the use-case realization of the Rational Unified Process (parent R204). It differs from
 RUP's in grain (a design criterion, not a use case), in being partly checked by script, and in being written by the
-implementation's Architect, and it shows how the parts carry a criterion out, not that the criterion is met. `code`
+implementation's Architect, and it shows how the parts carry a criterion out, not that the criterion is met. `code-controller`
 holds it (parent R189, R193).
 
 Each section is one design criterion, joined by its key `session#R<n>` (parent R195). Each line is one edge, in the

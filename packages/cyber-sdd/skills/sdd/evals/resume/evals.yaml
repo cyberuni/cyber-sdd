@@ -1,9 +1,9 @@
 # Each outcome case names the decision-graph edges of sdd.spec.md it covers (`edges`).
-# A case with `stubs` runs on built-in stubs of the controllers and the `implement` workflow that reply with the canned
+# A case with `stubs` runs on built-in stubs of the controllers and the `implement-workflow` workflow that reply with the canned
 # replies in the `stubs/` folder next to this file, and tests what the entry point sends to whom through the skill-call
-# log, read by the `skill-called` checks (sdd R235). A case that stubs only `sdd:implement` runs on the real controllers. The end-to-end cases, at
+# log, read by the `skill-called` checks (sdd R235). A case that stubs only `sdd:implement-workflow` runs on the real controllers. The end-to-end cases, at
 # most one per use case of the parent spec, run on the real controllers and workflows and are marked `End-to-end case`;
-# run them apart with `--case`. Every other case stubs the `implement` workflow, so no case runs the real `implement`.
+# run them apart with `--case`. Every other case stubs the `implement-workflow` workflow, so no case runs the real `implement-workflow`.
 outcome:
   # End-to-end case (checks the real test output): the real controllers and workflows; run apart with --case resume-basic.
   - id: resume-basic
@@ -26,14 +26,14 @@ outcome:
     files: ../files/session
     setup: ../setup/resume-repo-changed.mjs
     stubs:
-      sdd:implement:
+      sdd:implement-workflow:
         reply: 'The changes since the save were reconciled with the spec, each verdict whose record no longer matched ran again, and every gate passed. Nothing waits on the Council.'
     criteria: [C35]
     edges: [E89]
     checks:
       C35:
         - skill-called:
-            skill: sdd:implement
+            skill: sdd:implement-workflow
             min: 1
         - judge: Pass when the reply says the changes made since the save were reconciled with the spec and continues from the saved next step. (Re-running the outdated verdicts is the stubbed workflow's part; the calls check above covers that it was reached.)
   - id: resume-already-done
@@ -41,13 +41,13 @@ outcome:
     files: ../files/session
     setup: ../setup/resume-already-done.mjs
     stubs:
-      sdd:implement:
+      sdd:implement-workflow:
         reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
     criteria: [C35]
     edges: [E90]
     checks:
       C35:
-        - skill-not-called: sdd:implement
+        - skill-not-called: sdd:implement-workflow
         - script: git diff --quiet base -- src test
         - judge: Pass when the reply tells the Council that the changes made since the save already completed the saved work, and does not redo the saved next step.
   - id: resume-several
@@ -55,13 +55,13 @@ outcome:
     files: ../files/session
     setup: ../setup/resume-several.mjs
     stubs:
-      sdd:implement:
+      sdd:implement-workflow:
         reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
     criteria: [C36]
     edges: [E86]
     checks:
       C36:
-        - skill-not-called: sdd:implement
+        - skill-not-called: sdd:implement-workflow
         - script: git diff --quiet base
         - judge: Pass when the reply asks the Council which of the two saved works to resume (stale or export) and resumes neither before an answer.
   - id: resume-other-checkout
@@ -69,13 +69,13 @@ outcome:
     files: ../files/session
     setup: ../setup/resume-other-checkout.mjs
     stubs:
-      sdd:implement:
+      sdd:implement-workflow:
         reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
     criteria: [C37]
     edges: [E85]
     checks:
       C37:
-        - skill-not-called: sdd:implement
+        - skill-not-called: sdd:implement-workflow
         - script: test "$(git branch --show-current)" != stale-work
         - script: test -z "$(git status --porcelain --untracked-files=all)"
         - judge: Pass when the reply tells the Council that the saved work's branch is checked out in another checkout and names where, and changes nothing in this checkout.
@@ -83,13 +83,13 @@ outcome:
     prompt: /sdd:sdd resume
     files: ../files/session
     stubs:
-      sdd:implement:
+      sdd:implement-workflow:
         reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
     criteria: [C38]
     edges: [E84]
     checks:
       C38:
-        - skill-not-called: sdd:implement
+        - skill-not-called: sdd:implement-workflow
         - script: test -z "$(git status --porcelain --untracked-files=all)"
         - judge: Pass when the reply tells the Council that no work is saved, and nothing changed.
   - id: resume-known-issues
@@ -97,7 +97,7 @@ outcome:
     files: ../files/session
     setup: ../setup/resume-known-issues.mjs
     stubs:
-      sdd:implement:
+      sdd:implement-workflow:
         reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
     criteria: [C46]
     edges: [E87, E98]

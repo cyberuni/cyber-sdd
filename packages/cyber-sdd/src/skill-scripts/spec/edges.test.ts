@@ -1,4 +1,4 @@
-// Edges of spec.spec.md that a subcommand of scripts/rules.mjs decides exactly (parent R214, uncovered-edges E15). Each
+// Edges of spec-controller.spec.md that a subcommand of scripts/rules.mjs decides exactly (parent R214, uncovered-edges E15). Each
 // test runs the subcommand's function over the data of the eval case it replaced.
 import { execFileSync } from 'node:child_process'
 import { cpSync, existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
@@ -10,7 +10,7 @@ import { parseSide, repair, type Side } from '../../spec/repair.js'
 import { Failed } from '../cli.js'
 import { commands } from '../rules.js'
 
-const files = resolve(import.meta.dirname, '../../../skills/spec/evals/controller/files')
+const files = resolve(import.meta.dirname, '../../../skills/spec-controller/evals/controller/files')
 
 /** A copy of one feature's design spec from an eval fixture, so the test edits the copy. */
 const copyOf = (fixture: string, feature: string): string => {
@@ -43,7 +43,7 @@ const conflicts = {
 const sideOf = (line: string) =>
 	parseSide(/^- \S+ \((\w+)/.exec(line)?.[1] as string, /\d{4}-\d{2}-\d{2}/.exec(line)?.[0])
 
-it('spec E34: a feature not yet marked gets deprecated: true and replaced-by in its front matter, and nothing else', () => {
+it('spec-controller E34: a feature not yet marked gets deprecated: true and replaced-by in its front matter, and nothing else', () => {
 	const file = copyOf('spec-set', 'prune')
 	const before = readFileSync(file, 'utf8')
 	expect(split(before).front).toEqual([])
@@ -53,7 +53,7 @@ it('spec E34: a feature not yet marked gets deprecated: true and replaced-by in 
 	expect(after.body).toBe(before)
 })
 
-it('spec E35: with no replacement named, a feature not yet marked gets deprecated: true alone', () => {
+it('spec-controller E35: with no replacement named, a feature not yet marked gets deprecated: true alone', () => {
 	const file = copyOf('spec-set', 'digest')
 	const before = readFileSync(file, 'utf8')
 	expect(deprecate(file)).toMatchObject({ action: 'marked', replacedBy: null })
@@ -62,7 +62,7 @@ it('spec E35: with no replacement named, a feature not yet marked gets deprecate
 	expect(after.body).toBe(before)
 })
 
-it('spec E53: of two assumed statements in conflict, the older one changes and the newer wins', () => {
+it('spec-controller E53: of two assumed statements in conflict, the older one changes and the newer wins', () => {
 	const [r6, r7] = conflicts.assumed.map(sideOf) as [Side, Side]
 	expect(r6).toMatchObject({ state: 'assumed', date: '2026-11-20' })
 	expect(r7).toMatchObject({ state: 'assumed', date: '2026-11-28' })
@@ -70,7 +70,7 @@ it('spec E53: of two assumed statements in conflict, the older one changes and t
 	expect(repair(r7, r6)).toMatchObject({ change: 'b', edge: 'E53' })
 })
 
-it('spec E74: of two induced statements in conflict, the older induction changes and the newer overrides it', () => {
+it('spec-controller E74: of two induced statements in conflict, the older induction changes and the newer overrides it', () => {
 	const [r6, r7] = conflicts.induced.map(sideOf) as [Side, Side]
 	expect(r6).toMatchObject({ state: 'induced', date: '2026-11-20' })
 	expect(r7).toMatchObject({ state: 'induced', date: '2026-11-28' })
@@ -109,7 +109,7 @@ const recordReady = (dir: string): { failed: boolean; result: Record<string, unk
 	}
 }
 
-it('spec E83: a ready spec gets a readiness row carrying the hash of its statements', () => {
+it('spec-controller E83: a ready spec gets a readiness row carrying the hash of its statements', () => {
 	const dir = readyProject('ready-archive')
 	const { failed, result } = recordReady(dir)
 	expect(failed).toBe(false)
@@ -117,7 +117,7 @@ it('spec E83: a ready spec gets a readiness row carrying the hash of its stateme
 	expect(readFileSync(join(dir, '.agents/spec/archive/verdicts.md'), 'utf8')).toContain('## Readiness')
 })
 
-it('spec E84: a spec with an open question is not ready, each reason is returned, and no row is written', () => {
+it('spec-controller E84: a spec with an open question is not ready, each reason is returned, and no row is written', () => {
 	const dir = readyProject('ready-archive-open')
 	const { failed, result } = recordReady(dir)
 	expect(failed).toBe(true)
@@ -125,7 +125,7 @@ it('spec E84: a spec with an open question is not ready, each reason is returned
 	expect(existsSync(join(dir, '.agents/spec/archive/verdicts.md'))).toBe(false)
 })
 
-it('spec E86: an open question the Council keeps open is listed and does not count', () => {
+it('spec-controller E86: an open question the Council keeps open is listed and does not count', () => {
 	const dir = readyProject('ready-archive-open')
 	const file = join(dir, '.agents/spec/archive/README.md')
 	writeFileSync(
@@ -137,7 +137,7 @@ it('spec E86: an open question the Council keeps open is listed and does not cou
 	expect(result).toMatchObject({ readiness: { ready: true, keptOpen: ['Q1'] } })
 })
 
-it('spec E87: an open question that only asks to confirm an assumed statement is listed and does not count', () => {
+it('spec-controller E87: an open question that only asks to confirm an assumed statement is listed and does not count', () => {
 	const dir = readyProject('ready-archive-open')
 	const file = join(dir, '.agents/spec/archive/README.md')
 	const text = readFileSync(file, 'utf8')

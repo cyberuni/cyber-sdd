@@ -30,8 +30,8 @@
 		"build": "tsdown",
 		"build:skills": "universal-plugin plugin build",
 		"check:scripts": "universal-plugin plugin build --check",
-		"check:edges": "node skills/code/scripts/uncovered-edges.mjs",
-		"check:call-shape": "node skills/code/scripts/call-shape.mjs",
+		"check:edges": "node skills/code-controller/scripts/uncovered-edges.mjs",
+		"check:call-shape": "node skills/code-controller/scripts/call-shape.mjs",
 		"dev": "tsx src/cli.ts",
 		"test": "vitest run src",
 		"typecheck": "tsc --noEmit"

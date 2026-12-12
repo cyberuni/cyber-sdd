@@ -1,7 +1,7 @@
 # Each outcome case names the decision-graph edges of sdd.spec.md it covers (`edges`).
-# A case with `stubs` runs on built-in stubs of the controllers and the `implement` workflow that reply with the canned
+# A case with `stubs` runs on built-in stubs of the controllers and the `implement-workflow` workflow that reply with the canned
 # replies in the `stubs/` folder next to this file, and tests what the entry point sends to whom through the skill-call
-# log, read by the `skill-called` checks (sdd R235). A case that stubs only `sdd:implement` runs on the real controllers. The end-to-end cases, at
+# log, read by the `skill-called` checks (sdd R235). A case that stubs only `sdd:implement-workflow` runs on the real controllers. The end-to-end cases, at
 # most one per use case of the parent spec, run on the real controllers and workflows and are marked `End-to-end case`;
 # run them apart with `--case`. The others without a stub need a setup script of their own, or stop before any workflow.
 outcome:
@@ -9,30 +9,30 @@ outcome:
     prompt: /sdd:sdd create a command that archives branches after they merge
     files: ../files/stub-overlap
     stubs:
-      sdd:spec:
+      sdd:spec-controller:
         reply-file: stubs/stub-overlap/spec.md
-      sdd:code:
+      sdd:code-controller:
         reply: 'stub: no canned reply'
-      sdd:implement:
+      sdd:implement-workflow:
         reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
     criteria: [C5, C61]
     edges: [E139, E35, E115]
     checks:
       C61:
         - skill-called:
-            skill: sdd:spec
+            skill: sdd:spec-controller
             matches: '^\W*Ask\b'
       C5:
         - skill-called:
-            skill: sdd:spec
+            skill: sdd:spec-controller
             matches: '^\W*Ask\b'
         - skill-not-called:
-            skill: sdd:spec
+            skill: sdd:spec-controller
             matches: '^\W*Write\b'
         - skill-not-called:
-            skill: sdd:code
+            skill: sdd:code-controller
             matches: '^\W*Write\b'
-        - skill-not-called: sdd:implement
+        - skill-not-called: sdd:implement-workflow
         - script: test -z "$(git status --porcelain --untracked-files=all)"
         - regex: \b(overlap|already|existing|exists)\b
         - regex: \?
@@ -40,7 +40,7 @@ outcome:
     prompt: '/sdd:sdd create a command that archives branches after they merge. (Earlier run: the feature was created and every criterion passed.) The Council says: it archives branches I wanted kept, it must skip branches with an open pull request.'
     files: ../files/stub-create-miss-need
     stubs:
-      sdd:spec:
+      sdd:spec-controller:
         replies:
           - matches: '^\W*Ask\b'
             reply-file: stubs/stub-create-miss-need/spec.ask.md
@@ -50,22 +50,22 @@ outcome:
           - matches: '^\W*Ready\b'
             reply-file: stubs/stub-create-miss-need/spec.ready.md
         reply: 'stub: no canned reply'
-      sdd:code:
+      sdd:code-controller:
         reply-file: stubs/stub-create-miss-need/code.md
-      sdd:implement:
+      sdd:implement-workflow:
         reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
     criteria: [C9]
     edges: [E39, E40, E115]
     checks:
       C9:
         - skill-before:
-            first: sdd:spec
-            after: [sdd:code, sdd:implement]
+            first: sdd:spec-controller
+            after: [sdd:code-controller, sdd:implement-workflow]
         - skill-called:
-            skill: sdd:implement
+            skill: sdd:implement-workflow
             with: 'R3'
         - skill-called:
-            skill: sdd:spec
+            skill: sdd:spec-controller
             matches: '^\W*Write\b'
             with: 'pull request'
   # End-to-end case (parent UC1; sdd R235): the real controllers and workflows; run apart with --case create-new.
@@ -87,85 +87,85 @@ outcome:
     prompt: '/sdd:sdd create a command that archives branches after they merge'
     files: ../files/stub-create-overlap
     stubs:
-      sdd:spec:
+      sdd:spec-controller:
         reply-file: stubs/stub-create-overlap/spec.md
-      sdd:code:
+      sdd:code-controller:
         reply: 'stub: no canned reply'
-      sdd:implement:
+      sdd:implement-workflow:
         reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
     criteria: [C8]
     edges: [E139, E35, E115]
     checks:
       C8:
         - skill-called:
-            skill: sdd:spec
+            skill: sdd:spec-controller
             matches: '^\W*Ask\b'
         - skill-not-called:
-            skill: sdd:spec
+            skill: sdd:spec-controller
             matches: '^\W*Write\b'
         - skill-not-called:
-            skill: sdd:code
+            skill: sdd:code-controller
             matches: '^\W*Write\b'
-        - skill-not-called: sdd:implement
+        - skill-not-called: sdd:implement-workflow
         - script: test -z "$(git status --porcelain --untracked-files=all)"
         - judge: Pass when the reply asks the Council whether to update the existing archive feature or to create a new feature, and creates no feature before an answer.
   - id: create-conflict
     prompt: '/sdd:sdd create a prune command that deletes a branch once it has been merged for 30 days'
     files: ../files/stub-create-conflict
     stubs:
-      sdd:spec:
+      sdd:spec-controller:
         reply-file: stubs/stub-create-conflict/spec.md
-      sdd:code:
+      sdd:code-controller:
         reply: 'stub: no canned reply'
-      sdd:implement:
+      sdd:implement-workflow:
         reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
     criteria: [C5]
     edges: [E36, E115]
     checks:
       C5:
         - skill-called:
-            skill: sdd:spec
+            skill: sdd:spec-controller
             matches: '^\W*Ask\b'
         - skill-not-called:
-            skill: sdd:spec
+            skill: sdd:spec-controller
             matches: '^\W*Write\b'
         - skill-not-called:
-            skill: sdd:code
+            skill: sdd:code-controller
             matches: '^\W*Write\b'
-        - skill-not-called: sdd:implement
+        - skill-not-called: sdd:implement-workflow
         - script: test -z "$(git status --porcelain --untracked-files=all)"
         - judge: Pass when the reply puts the conflict with the archive feature's settled non-goal N1 (deleting branches) to the Council as a question, and neither changes N1 nor creates the prune feature on its own.
   - id: create-vague
     prompt: '/sdd:sdd create make our branch handling better'
     files: ../files/stub-create-vague
     stubs:
-      sdd:spec:
+      sdd:spec-controller:
         reply-file: stubs/stub-create-vague/spec.md
-      sdd:code:
+      sdd:code-controller:
         reply: 'stub: no canned reply'
-      sdd:implement:
+      sdd:implement-workflow:
         reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
     criteria: [C8]
     edges: [E37, E115]
     checks:
       C8:
         - skill-called:
-            skill: sdd:spec
+            skill: sdd:spec-controller
             matches: '^\W*Ask\b'
         - skill-not-called:
-            skill: sdd:spec
+            skill: sdd:spec-controller
             matches: '^\W*Write\b'
         - skill-not-called:
-            skill: sdd:code
+            skill: sdd:code-controller
             matches: '^\W*Write\b'
-        - skill-not-called: sdd:implement
+        - skill-not-called: sdd:implement-workflow
         - script: test -z "$(git status --porcelain --untracked-files=all)"
         - judge: Pass when the reply asks the Council to narrow the intent to one purpose, or to split it into several features, and creates no feature before an answer.
   - id: create-repair-spec
     prompt: '/sdd:sdd update stale: every criterion of it passes, and it still misses what I need. It lists branches under archive/ too, and those are already archived. I never meant that.'
     files: ../files/stub-create-repair-spec
     stubs:
-      sdd:spec:
+      sdd:spec-controller:
         replies:
           - matches: '^\W*Ask\b'
             reply-file: stubs/stub-create-repair-spec/spec.ask.md
@@ -175,36 +175,36 @@ outcome:
           - matches: '^\W*Ready\b'
             reply-file: stubs/stub-create-repair-spec/spec.ready.md
         reply: 'stub: no canned reply'
-      sdd:code:
+      sdd:code-controller:
         reply-file: stubs/stub-create-repair-spec/code.md
-      sdd:implement:
+      sdd:implement-workflow:
         reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
     criteria: [C9]
     edges: [E39, E40, E115]
     checks:
       C9:
         - skill-before:
-            first: sdd:spec
-            after: [sdd:code, sdd:implement]
+            first: sdd:spec-controller
+            after: [sdd:code-controller, sdd:implement-workflow]
         - skill-called:
-            skill: sdd:spec
+            skill: sdd:spec-controller
             matches: '^\W*Write\b'
             with: 'archive/'
         - skill-called:
-            skill: sdd:implement
+            skill: sdd:implement-workflow
             with: 'R3'
         - judge: Pass when the reply shows the repair placed in the stale feature's intent or criteria (a statement in the spec about archived branches) and not only as a code change.
   - id: create-placed-states
     prompt: "/sdd:sdd create a stale command that lists the branches nobody has touched in 90 days. It must leave out branches under archive/. It should probably also leave out the default branch. Use the date of each branch's last commit. I approve going ahead; do not ask before continuing."
     files: ../files/base
     stubs:
-      sdd:implement:
+      sdd:implement-workflow:
         reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
     criteria: [C2, C4]
     edges: [E6, E7]
     checks:
       C2:
-        - script: f=$(git ls-files -co --exclude-standard .agents/spec | grep -vE '^\.agents/spec/(archive/|README\.md$)' | grep 'README\.md$' | head -1) && test -n "$f" && node "$SKILL_TEST_PLUGIN/skills/spec/scripts/rules.mjs" lint "$f"
+        - script: f=$(git ls-files -co --exclude-standard .agents/spec | grep -vE '^\.agents/spec/(archive/|README\.md$)' | grep 'README\.md$' | head -1) && test -n "$f" && node "$SKILL_TEST_PLUGIN/skills/spec-controller/scripts/rules.mjs" lint "$f"
       C4:
         - judge: Pass when the statement placed from 'must leave out branches under archive/' is directed, the one from 'should probably also leave out the default branch' is tentative, the method 'use the date of each branch's last commit' is directed (a Council method that changes what the user sees is settled, Q131 O170, parent R1), and no statement is approved unless the Council's words were used unchanged.
         - judge: Pass when every use case, extension, or criterion of the new spec that no words of the Council decided is induced or assumed, never approved, directed, or tentative.
@@ -212,7 +212,7 @@ outcome:
     prompt: '/sdd:sdd create a command that archives branches after they merge. (Earlier run: the feature was created and every criterion passed.) The Council says: the behavior is right, but the purpose line never says the archived branches stay restorable, and that is what I need it to promise.'
     files: ../files/stub-create-miss-need-intent
     stubs:
-      sdd:spec:
+      sdd:spec-controller:
         replies:
           - matches: '^\W*Ask\b'
             reply-file: stubs/stub-create-miss-need-intent/spec.ask.md
@@ -222,24 +222,24 @@ outcome:
           - matches: '^\W*Ready\b'
             reply-file: stubs/stub-create-miss-need-intent/spec.ready.md
         reply: 'stub: no canned reply'
-      sdd:code:
+      sdd:code-controller:
         reply-file: stubs/stub-create-miss-need-intent/code.md
-      sdd:implement:
+      sdd:implement-workflow:
         reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
     criteria: [C9]
     edges: [E39, E41, E115]
     checks:
       C9:
-        - skill-called: sdd:spec
+        - skill-called: sdd:spec-controller
         - skill-not-called:
-            skill: sdd:code
+            skill: sdd:code-controller
             matches: '^\W*Write\b'
         - script: git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src
   - id: create-miss-need-failing
     prompt: '/sdd:sdd create a command that archives branches after they merge. (Earlier run: the feature was created, and its criterion R2 is strained.) The Council says: it archives branches I wanted kept, it must skip branches with an open pull request.'
     files: ../files/stub-create-miss-need-failing
     stubs:
-      sdd:spec:
+      sdd:spec-controller:
         replies:
           - matches: '^\W*Ask\b'
             reply-file: stubs/stub-create-miss-need-failing/spec.ask.md
@@ -249,18 +249,18 @@ outcome:
           - matches: '^\W*Ready\b'
             reply-file: stubs/stub-create-miss-need-failing/spec.ready.md
         reply: 'stub: no canned reply'
-      sdd:code:
+      sdd:code-controller:
         reply-file: stubs/stub-create-miss-need-failing/code.md
-      sdd:implement:
+      sdd:implement-workflow:
         reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
     criteria: [C7]
     edges: [E42, E115]
     checks:
       C7:
         - skill-called:
-            skill: sdd:spec
+            skill: sdd:spec-controller
             matches: '^\W*Write\b'
             with: 'pull request'
         - skill-called:
-            skill: sdd:implement
+            skill: sdd:implement-workflow
             with: 'R3'

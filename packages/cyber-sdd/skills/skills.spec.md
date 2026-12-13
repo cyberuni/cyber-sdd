@@ -9,6 +9,7 @@ implements:
   - ../.agents/spec/steer/README.md
   - ../.agents/spec/hone/README.md
   - ../.agents/spec/init/README.md
+  - ../.agents/spec/migrate/README.md
   - ../.agents/spec/config/README.md
 ---
 
@@ -22,9 +23,7 @@ capability it serves. (directed)
 ### UC1 — Name a capability's skill
 
 - R1 (directed): a skill is named for the folder of the design spec it serves, under `.agents/spec/`.
-- R2 (approved, Q48): the skills of `init` and `config` take the `<verb>-<plugin>` form, `init-sdd` and `config-sdd`,
-  because a bare `/init` or `/config` collides with a harness built-in where skills carry no plugin prefix. No other
-  skill takes it.
+- R2 (approved, Q48; revised by the Council, O7, 2026-12-12, migration log S1; was: the skills of `init` and `config` take the `<verb>-<plugin>` form, `init-sdd` and `config-sdd`, because a bare `/init` or `/config` collides with a harness built-in where skills carry no plugin prefix. No other skill takes it.): the skills of `init` and `config` take the `<verb>-<plugin>` form, `init-sdd` and `config-sdd`, because a bare `/init` or `/config` collides with a harness built-in where skills carry no plugin prefix. `migrate` takes the same form, `migrate-sdd`, because the Council named it as a sibling of `/init-sdd`. No other skill takes it.
 - R3 (directed): a skill not yet built is a placeholder named as R1 and R2 say, so the name is fixed before its design
   spec is settled.
 - R5 (directed, the Council 2026-12-08, parent R219; Q181 O219, Q182 O223; its last sentence superseded by parent
@@ -64,6 +63,7 @@ capability it serves. (directed)
 | `steer/` | `steer` | placeholder |
 | `hone/` | `hone` | placeholder |
 | `init/` | `init-sdd` | placeholder |
+| `migrate/` | `migrate-sdd` | built |
 | `config/` | `config-sdd` | built |
 
 The spec root's own README is the parent of the family and has no skill: there is no router. (directed; superseded in

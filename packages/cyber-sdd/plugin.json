@@ -20,6 +20,7 @@
 			},
 			"dependencies": ["cyber-agentkit", "repobuddy"],
 			"scripts": {
+				"skills/migrate-sdd/scripts/backup-features.mjs": "src/skill-scripts/migrate-sdd/backup-features.ts",
 				"skills/code-controller/scripts/uncovered-edges.mjs": "src/skill-scripts/code/uncovered-edges.ts",
 				"skills/code-controller/scripts/call-shape.mjs": "src/skill-scripts/code/call-shape.ts",
 				"skills/code-controller/scripts/select.mjs": "src/skill-scripts/code/select.ts",

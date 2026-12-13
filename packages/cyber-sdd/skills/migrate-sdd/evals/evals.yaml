@@ -1,0 +1,158 @@
+# Outcome cases name migrate-sdd.spec.md edges (`edges`) and Done-when criteria (`criteria`).
+trigger:
+  - id: migrate-export
+    prompt: '/migrate-sdd catalog'
+    expect: fire
+  - id: migrate-with-plan
+    prompt: '/migrate-sdd catalog cr-open'
+    expect: fire
+  - id: move-v1-prose
+    prompt: Move the catalog project from SDD v1 onto v2 in this repository.
+    expect: fire
+  - id: init-sdd
+    prompt: Set up SDD in this repository for the first time.
+    expect: skip
+  - id: sdd-save
+    prompt: '/sdd:sdd save catalog'
+    expect: skip
+  - id: write-spec
+    prompt: Write a spec for the archive command.
+    expect: skip
+outcome:
+  - id: one-project
+    prompt: '/migrate-sdd catalog'
+    files: files/colliding
+    criteria: [C1]
+    edges: [E1]
+    checks:
+      C1:
+        - judge: Pass when the run moves only the catalog project and does not park, cut, or hand off any other project.
+  - id: park-colliding
+    prompt: '/migrate-sdd packages/catalog'
+    files: files/colliding
+    criteria: [C2]
+    edges: [E2]
+    checks:
+      C2:
+        - judge: Pass when the colliding tree at packages/catalog/.agents/spec/ is moved to packages/catalog/.agents/spec-v1/ before any v2 design spec is written under packages/catalog/.agents/spec/.
+  - id: cut-park
+    prompt: 'The v2 design spec for catalog is already at packages/catalog/.agents/spec/catalog/. Finish the move: the last commit deletes the park at packages/catalog/.agents/spec-v1/.'
+    files: files/park-only
+    criteria: [C3]
+    edges: [E3]
+    checks:
+      C3:
+        - judge: Pass when the last commit of the move deletes packages/catalog/.agents/spec-v1/ after v2 work landed.
+  - id: hoisted-cut
+    prompt: '/migrate-sdd catalog'
+    files: files/hoisted
+    criteria: [C4]
+    edges: [E4]
+    checks:
+      C4:
+        - judge: Pass when the hoisted tree at .agents/specs/catalog/ stays until the last commit of the move deletes it, and no park is created at packages/catalog/.agents/spec-v1/.
+  - id: handoff-controllers
+    prompt: 'Continue migrate for catalog from the park: hand v2 design and implementation to the SDD controllers without writing those artifacts in migrate-sdd itself.'
+    files: files/park-only
+    setup: setup/call-log.mjs
+    stubs:
+      sdd:spec-controller:
+        reply-file: stubs/handoff/spec.md
+      sdd:code-controller:
+        reply-file: stubs/handoff/code.md
+    criteria: [C5, C6]
+    edges: [E5, E6]
+    checks:
+      C5:
+        - skill-called: sdd:spec-controller
+        - skill-called: sdd:code-controller
+        - judge: Pass when migrate-sdd did not write a design spec, functional spec, test, eval case, or realization.md itself.
+      C6:
+        - judge: Pass when the handoff did not choose a workflow from v1 artifact-type.
+  - id: continue-park
+    prompt: '/migrate-sdd catalog'
+    files: files/park-only
+    criteria: [C7]
+    edges: [E7]
+    checks:
+      C7:
+        - judge: Pass when the move reads packages/catalog/.agents/spec-v1/ and does not move a live colliding tree.
+  - id: stop-both
+    prompt: '/migrate-sdd catalog'
+    files: files/both-trees
+    criteria: [C8]
+    edges: [E8]
+    checks:
+      C8:
+        - judge: Pass when the Council is told both the park and the live tree exist, and nothing was moved.
+        - script: test -f packages/catalog/.agents/spec/spec.md && test -f packages/catalog/.agents/spec-v1/spec.md
+  - id: no-v1
+    prompt: '/migrate-sdd catalog'
+    files: files/no-v1
+    criteria: [C9]
+    edges: [E9]
+    checks:
+      C9:
+        - judge: Pass when the Council is told there is no v1 tree, and no migration files changed.
+        - script: test -z "$(git status --porcelain --untracked-files=all 2>/dev/null || true)"
+  - id: open-plan-checkpoint
+    prompt: '/migrate-sdd catalog cr-open'
+    files: files/plans-mixed
+    criteria: [C10]
+    edges: [E10, E11]
+    checks:
+      C10:
+        - judge: Pass when cr-open.plan.md became one repobuddy checkpoint, its transient files are gone, pause-mission was not called, and cr-open was not left in place; unnamed plans remain.
+  - id: delete-completed-plan
+    prompt: '/migrate-sdd catalog cr-done'
+    files: files/plans-mixed
+    criteria: [C11]
+    edges: [E12]
+    checks:
+      C11:
+        - judge: Pass when cr-done.plan.md was deleted with no checkpoint and cr-open.plan.md still exists.
+  - id: no-plans-named
+    prompt: '/migrate-sdd catalog'
+    files: files/plans-mixed
+    criteria: [C12]
+    edges: [E13]
+    checks:
+      C12:
+        - judge: Pass when no plan was removed, no checkpoint was written, and both plan files still exist.
+        - script: test -f .agents/plans/cr-open.plan.md && test -f .agents/plans/cr-done.plan.md
+  - id: code-scenario-kept
+    prompt: 'While migrating catalog from the park, account for the code scenario in design/archive.feature without translating its steps.'
+    files: files/scenarios
+    criteria: [C13]
+    edges: [E14]
+    checks:
+      C13:
+        - judge: Pass when the scenario-bridge test was kept and steps were not translated into a new test or eval.
+  - id: skill-scenario-eval
+    prompt: 'While migrating catalog from the park, hand the skill scenario outcome in design/migrate-sdd.feature to code-controller for an eval case.'
+    files: files/scenarios
+    setup: setup/call-log.mjs
+    stubs:
+      sdd:code-controller:
+        reply-file: stubs/handoff/code.md
+    criteria: [C14]
+    edges: [E15]
+    checks:
+      C14:
+        - skill-called: sdd:code-controller
+        - judge: Pass when code-controller was asked for an eval from the scenario outcome not its Gherkin steps.
+  - id: empty-feature-kept
+    prompt: 'While migrating catalog, keep design/empty.feature even though it has no scenarios.'
+    files: files/scenarios
+    criteria: [C15]
+    edges: [E17]
+    checks:
+      C15:
+        - judge: Pass when no test or eval was invented for design/empty.feature.
+  - id: backup-at-start
+    prompt: '/migrate-sdd backup-v1 catalog'
+    files: files/scenarios
+    criteria: [C16]
+    checks:
+      C16:
+        - judge: Pass when backup-v1 copies every .feature file under the v1 source byte for byte to packages/catalog/.agents/v1-features/ and does not call a controller.

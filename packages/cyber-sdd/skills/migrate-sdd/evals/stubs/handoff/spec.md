@@ -1,0 +1,1 @@
+Stub: spec-controller acknowledges migrate handoff Write calls.

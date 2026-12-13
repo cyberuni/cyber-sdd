@@ -1,0 +1,1 @@
+Fixture: no v1 tree for project catalog.

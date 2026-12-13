@@ -12,8 +12,16 @@ How a repository that already has an SDD v1 spec corpus moves onto SDD v2, and w
   `rules-out:` writing v2 design specs into a directory that still holds the v1 tree; leaving a colliding tree in place until the cut · `load-bearing:` yes
 - **[S3]** An open v1 plan is converted to a `repobuddy:checkpoint` checkpoint, one plan to one checkpoint, and the plan's transient files are then deleted (F4). The slug is the plan's `cr`. `## NEXT` and the unfinished todos carry over; `name` and `overview` become the goal; the CR url is cited under `## Touched`. The checkpoint is written and committed under `.agents/repobuddy/checkpoints/` so it travels with the branch. A plan whose todos are all completed is retired with no checkpoint. Migration does not call `pause-mission`, because that keeps the plan. The Council, 2026-12-12.
   `rules-out:` blocking migration on an open plan; dropping an open plan; calling `pause-mission` · `load-bearing:` yes
-- **[S4]** Migrate accounts for every `.feature` scenario and does not translate its steps (Q2, O6). A code scenario keeps the test the scenario-bridge already names. A skill scenario becomes an eval case authored from the outcome, in the `evals.yaml` shape (L11). ACED is unchanged now. The `.feature` file itself is kept, byte for byte, under `<project>/.agents/v1-features/` with its old path beneath that folder, so a later ACED can use the scenarios as test cases. That folder is not a v1 discovery anchor and not the suite v2 runs. The rest of the v1 tree still goes at the project's cut. The Council, 2026-12-12.
-  `rules-out:` translating Gherkin steps into tests or evals; updating ACED as part of migrate; deleting the `.feature` files at the cut · `load-bearing:` yes
+- **[S4]** Migrate accounts for every `.feature` scenario and does not translate its steps (Q2, O6). A code scenario keeps the test the scenario-bridge already names. A skill scenario becomes an eval case authored from the outcome, in the `evals.yaml` shape (L11). The `.feature` file itself is kept, byte for byte, under `<project>/.agents/v1-features/` with its old path beneath that folder. The skill does not name ACED. That folder is not a v1 discovery anchor and not the suite v2 runs. The rest of the v1 tree still goes at the project's cut. The Council chose O17 on 2026-12-12: that backup stays at `v1-features/` and is the skill's first step, once the v1 source is resolved, before plans and before any controller. The Council clarified the same day that this backup is the start of the move, not part of turning one scenario into a test or an eval.
+  `rules-out:` translating Gherkin steps into tests or evals; deleting the `.feature` files at the cut · `load-bearing:` yes
+- **[S8]** The sample project is `catalog`. `/migrate-sdd catalog` moves that project. `/migrate-sdd backup-v1 <project>` only backs up that project's `.feature` files and stops. A full move still runs that backup first. `export` is not a command. The Council approved this on 2026-12-12 (O21).
+  `rules-out:` a project name that sits in the command slot and reads as a subcommand · `load-bearing:` yes
+- **[S5]** One run of `/migrate-sdd` moves one project the Council names, and does not move every v1 project in the repository. Each project is still cut in its own last commit. The Council chose O5 on 2026-12-12.
+  `rules-out:` one run that walks every v1 project · `load-bearing:` yes
+- **[S6]** When `<project>/.agents/spec-v1/` already exists and the live tree is gone, the move reads that park and continues. When the park and the live tree both exist, the Council is told and nothing is moved. The Council chose O9 on 2026-12-12.
+  `rules-out:` continuing while the live tree and the park both exist; stopping a re-run whose live tree is already gone · `load-bearing:` yes
+- **[S7]** A run converts only the plans the Council names on that run. A run that names only a project converts none, and it removes none. v1 keeps every plan in `.agents/plans/` and records no project on a plan, so the run does not infer which plans are the project's. The Council chose O2 on 2026-12-12.
+  `rules-out:` converting every open plan because a project was named; matching a plan by text that mentions the project; waiting for the last v1 project to convert the plans · `load-bearing:` yes
 
 ## Learned
 
@@ -41,7 +49,9 @@ How a repository that already has an SDD v1 spec corpus moves onto SDD v2, and w
 
 ## Open
 
-None. Q2 is answered by S4. The Council kept O6 and added that the `.feature` files stay as the backup for a later ACED.
+None. Q2 in this log is answered by S4. The park question is answered by S6.
+
+Drafting the design spec on 2026-12-12 changed none of S1 to S4 or L16.
 
 ## Next
 

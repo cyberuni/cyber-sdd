@@ -1,0 +1,146 @@
+import { spawnSync } from 'node:child_process'
+import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join, resolve } from 'node:path'
+import { describe, expect, it } from 'vitest'
+import { checkTrace } from './trace.js'
+
+const script = resolve(import.meta.dirname, '../../skills/code-controller/scripts/select.mjs')
+
+// A design spec whose Criteria hold R1 to R4 in force, across two subsections, and R5 retired; R6 sits outside Criteria.
+const spec = `# Demo
+
+## Use cases
+
+- R6 (directed): not a criterion, since it sits outside Criteria.
+
+## Criteria
+
+### UC*
+
+- R1 (directed): one.
+- R2 (induced, from UC1): two, its text
+  wrapped onto a second line.
+
+#### Retired
+
+- R5 (retired, the Council 2026-12-01): Its ID is not reused.
+
+### The plugin's use cases
+
+#### UC1
+
+- R3 (assumed): three.
+- R4 (tentative): four.
+
+## Open questions
+
+- R7 (directed): not a criterion either.
+`
+
+const section = (n: number) =>
+	`## demo#R${n}\n\n- R${n}-E1 (induced) Council -> piece: [piece UC1](../../../src/piece/piece.spec.md#uc1--do-it).\n\n`
+
+const realization = (graphed: number[], untraced: string) =>
+	`# Realization: demo\n\nProse before the first section.\n\n${graphed.map(section).join('')}## Untraced\n\n${untraced}`
+
+function project(files: Record<string, string>): string {
+	const root = mkdtempSync(join(tmpdir(), 'trace-'))
+	for (const [path, text] of Object.entries(files)) {
+		mkdirSync(join(root, dirname(path)), { recursive: true })
+		writeFileSync(join(root, path), text)
+	}
+	return root
+}
+
+const demo = (real: string | undefined, readme: string | null = spec) =>
+	project({
+		...(readme === null ? {} : { '.agents/spec/demo/README.md': readme }),
+		...(real === undefined ? {} : { '.agents/spec/demo/realization.md': real }),
+	})
+
+const kinds = (root: string) =>
+	checkTrace(root, 'demo').problems.map((p) => `${p.kind}${p.criterion ? `:${p.criterion}` : ''}`)
+
+const good = realization([1, 3], '- demo#R2\n- demo#R4\n')
+
+describe('each criterion in force is graphed or listed untraced (parent R254)', () => {
+	it('E1: the criteria in force are the R statements under Criteria, at any depth, that are not retired', () => {
+		const r = checkTrace(demo(good), 'demo')
+		expect(r.inForce).toEqual(['R1', 'R2', 'R3', 'R4'])
+		// A statement whose state cannot be read is in force.
+		const unread = spec.replace('- R4 (tentative): four.', '- R4 (tentative four.')
+		expect(checkTrace(demo(good, unread), 'demo').inForce).toEqual(['R1', 'R2', 'R3', 'R4'])
+	})
+	it('E2: a section with an edge is a graph, and a section with no edge is not', () => {
+		expect(checkTrace(demo(good), 'demo').graphed).toEqual(['R1', 'R3'])
+		const empty = good.replace('## Untraced', '## demo#R2\n\n## Untraced').replace('- demo#R2\n', '')
+		expect(kinds(demo(empty))).toEqual(['unlisted:R2'])
+	})
+	it('E3: the untraced list is one "- <feature>#R<n>" per line under ## Untraced, and nothing else', () => {
+		expect(checkTrace(demo(good), 'demo').untraced).toEqual(['R2', 'R4'])
+		expect(kinds(demo(realization([1, 2, 3, 4], '')))).toEqual([])
+		expect(kinds(demo(realization([1, 2, 3, 4], '').replace('\n## Untraced\n\n', '\n')))).toEqual([])
+		for (const bad of [
+			'None: every criterion has a graph.\n',
+			'- demo#R2: a reason\n- demo#R4\n',
+			'- R2\n- demo#R4\n',
+			'- other#R2\n- demo#R4\n',
+			'- demo#R2\n- demo#R2\n- demo#R4\n',
+			'- demo#R2\n\n## Untraced\n\n- demo#R4\n',
+		]) {
+			const r = checkTrace(demo(realization([1, 3], bad)), 'demo')
+			expect(r.problems.map((p) => p.kind)).toEqual(['malformed'])
+		}
+	})
+	it('E4: a criterion in force that is neither graphed nor listed is a problem', () => {
+		const r = checkTrace(demo(realization([1, 3], '- demo#R4\n')), 'demo')
+		expect(r.problems.map((p) => p.kind)).toEqual(['unlisted'])
+		expect(r.problems[0]?.message).toMatch(/^\.agents\/spec\/demo\/README\.md:\d+: R2 is in force/)
+	})
+	it('E5: no spec, no realization, or a malformed line is one problem, and nothing else is checked', () => {
+		expect(kinds(demo(good, null))).toEqual(['no-spec'])
+		expect(kinds(demo(undefined))).toEqual(['no-file'])
+		const r = checkTrace(demo(realization([1], '').replace('## Untraced', '- not an edge\n\n## Untraced')), 'demo')
+		expect(r.problems).toHaveLength(1)
+		expect(r.problems[0]?.kind).toBe('malformed')
+		expect(r.problems[0]?.message).toContain('.agents/spec/demo/realization.md:')
+	})
+	it('E6: a section or an entry naming a retired criterion, or one the spec does not hold, is a problem', () => {
+		const r = checkTrace(demo(realization([1, 3, 5], '- demo#R2\n- demo#R4\n- demo#R6\n')), 'demo')
+		expect(r.problems.map((p) => `${p.kind}:${p.criterion}`)).toEqual(['not-in-force:R5', 'not-in-force:R6'])
+		expect(r.problems[0]?.message).toContain('retired')
+		expect(r.problems[1]?.message).toContain('does not hold')
+	})
+	it('E7: a criterion both graphed and listed is a problem on the entry', () => {
+		const r = checkTrace(demo(realization([1, 2, 3], '- demo#R2\n- demo#R4\n')), 'demo')
+		expect(r.problems.map((p) => `${p.kind}:${p.criterion}`)).toEqual(['graphed-and-listed:R2'])
+		expect(r.problems[0]?.message).toMatch(/realization\.md:\d+: demo#R2/)
+	})
+	it('E8: every problem is listed, and the command exits 1 with them, or 0 and ok when clean', () => {
+		const run = (root: string) =>
+			spawnSync(process.execPath, [script, '--root', root, '--trace', 'demo'], { encoding: 'utf8' })
+		const failed = run(demo(realization([1, 5], '- demo#R2\n- demo#R1\n')))
+		expect(failed.status).toBe(1)
+		const out = JSON.parse(failed.stdout)
+		expect(out.ok).toBe(false)
+		expect(out.problems.map((p: { kind: string }) => p.kind)).toEqual([
+			'not-in-force',
+			'graphed-and-listed',
+			'unlisted',
+			'unlisted',
+		])
+		const clean = run(demo(good))
+		expect(clean.status).toBe(0)
+		expect(JSON.parse(clean.stdout)).toMatchObject({ ok: true, graphed: ['R1', 'R3'], untraced: ['R2', 'R4'] })
+	})
+	it('E8: the spec root of this package passes, so its realization is not a false alarm', () => {
+		const here = resolve(import.meta.dirname, '../..')
+		expect(checkTrace(here, 'parent').problems).toEqual([])
+	})
+	it('E9: a key that is not a feature key is a usage error that prints nothing', () => {
+		const r = spawnSync(process.execPath, [script, '--root', demo(good), '--trace', 'Demo#R1'], { encoding: 'utf8' })
+		expect(r.status).toBe(2)
+		expect(r.stdout).toBe('')
+	})
+})

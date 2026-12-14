@@ -13,6 +13,11 @@ Each line is one edge, in the statement-line form of R199: an ID, a state, and t
 the called piece and cites the called piece's intent part with a link. The edges are induced, since the Architect
 reads them off how the code is split (R209).
 
+Not every criterion has a graph yet. `## Untraced`, the last section, lists each criterion in force that has none, one
+`- parent#R<n>` per line. The repository's verify fails while a criterion in force has neither a graph nor an entry,
+or while a graph or an entry names a criterion that is not in force (R254); the form of this file and of the list is
+[trace](../../src/realization/trace.spec.md)'s (E2, E3). Writing a criterion's graph removes its entry.
+
 ## parent#R6
 
 - R6-E1 (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227) Council -> sdd: [sdd UC1](../../skills/sdd/sdd.spec.md#uc1--create-a-feature-a1). Tests: sdd cases `create-new`, `create-placed-states`.
@@ -313,6 +318,118 @@ reads them off how the code is split (R209).
 - R238-E2 (induced, from src/verdicts/record.ts record ready; record.spec.md E26, E29) spec -> script `src/verdicts`: [record UC4](../../src/verdicts/record.spec.md#uc4--record-a-passing-readiness-check-a2). Tests: vitest tests `src/verdicts/record.test.ts#E26`, `src/verdicts/record.test.ts#E29`.
 - R238-E3 (induced, from src/verdicts/read.ts stale; read.spec.md E16, E17) spec -> script `src/verdicts`: [read UC3](../../src/verdicts/read.spec.md#uc3--decide-whether-a-specs-readiness-record-still-stands-a3). Tests: vitest tests `src/verdicts/read.test.ts#E16`, `src/verdicts/read.test.ts#E17`.
 
+## parent#R254
+
+- R254-E1 (induced, from package.json check:trace and src/realization/trace.ts checkTrace) verify -> script `src/realization`: [trace UC1](../../src/realization/trace.spec.md#uc1--check-that-each-criterion-in-force-is-graphed-or-listed-untraced-a1-a2). Tests: vitest tests `src/realization/trace.test.ts#E1`, `src/realization/trace.test.ts#E2`, `src/realization/trace.test.ts#E3`, `src/realization/trace.test.ts#E4`, `src/realization/trace.test.ts#E5`, `src/realization/trace.test.ts#E6`, `src/realization/trace.test.ts#E7`, `src/realization/trace.test.ts#E8`, `src/realization/trace.test.ts#E9`.
+
 ## Untraced
 
-None: every criterion of the plugin's use cases has a collaboration graph above (55 criteria, 135 edges).
+- parent#R1
+- parent#R2
+- parent#R3
+- parent#R4
+- parent#R5
+- parent#R13
+- parent#R53
+- parent#R55
+- parent#R56
+- parent#R57
+- parent#R58
+- parent#R60
+- parent#R61
+- parent#R62
+- parent#R67
+- parent#R68
+- parent#R69
+- parent#R70
+- parent#R105
+- parent#R113
+- parent#R116
+- parent#R117
+- parent#R167
+- parent#R168
+- parent#R169
+- parent#R170
+- parent#R171
+- parent#R172
+- parent#R173
+- parent#R174
+- parent#R175
+- parent#R176
+- parent#R177
+- parent#R178
+- parent#R179
+- parent#R180
+- parent#R181
+- parent#R182
+- parent#R183
+- parent#R184
+- parent#R187
+- parent#R188
+- parent#R189
+- parent#R190
+- parent#R191
+- parent#R192
+- parent#R193
+- parent#R194
+- parent#R195
+- parent#R196
+- parent#R197
+- parent#R198
+- parent#R199
+- parent#R200
+- parent#R201
+- parent#R202
+- parent#R203
+- parent#R208
+- parent#R209
+- parent#R210
+- parent#R212
+- parent#R213
+- parent#R214
+- parent#R215
+- parent#R216
+- parent#R220
+- parent#R221
+- parent#R222
+- parent#R223
+- parent#R224
+- parent#R225
+- parent#R226
+- parent#R227
+- parent#R228
+- parent#R229
+- parent#R230
+- parent#R231
+- parent#R232
+- parent#R239
+- parent#R240
+- parent#R241
+- parent#R242
+- parent#R243
+- parent#R244
+- parent#R252
+- parent#R253
+- parent#R255
+- parent#R256
+- parent#R257
+- parent#R259
+- parent#R260
+- parent#R261
+- parent#R262
+- parent#R263
+- parent#R264
+- parent#R265
+- parent#R266
+- parent#R267
+- parent#R268
+- parent#R269
+- parent#R270
+- parent#R271
+- parent#R272
+- parent#R273
+- parent#R274
+- parent#R275
+- parent#R276
+- parent#R277
+- parent#R278

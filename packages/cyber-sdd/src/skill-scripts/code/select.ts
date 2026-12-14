@@ -5,6 +5,7 @@
 //   | select.mjs --touches [--edges] [--piece <name>]... [--since <rev>] [<changed file>...] [--root <dir>] [--verbose]
 //   | select.mjs --check <feature> --design R1,R2 [--root <dir>]   (check.spec.md)
 //   | select.mjs --serves <piece or test>... [--root <dir>] [--verbose]   (serves.spec.md)
+//   | select.mjs --trace <feature> [--root <dir>] [--verbose]   (trace.spec.md)
 import { execFileSync } from 'node:child_process'
 import { resolve } from 'node:path'
 import { checkRealization } from '../../realization/check.js'
@@ -19,6 +20,7 @@ import {
 	selectDesign,
 } from '../../realization/select.js'
 import { describeServes, serves } from '../../realization/serves.js'
+import { checkTrace, describeTrace } from '../../realization/trace.js'
 import { Failed, main, parse, UsageError } from '../cli.js'
 
 function run(argv: string[]): unknown {
@@ -33,6 +35,14 @@ function run(argv: string[]): unknown {
 				throw new UsageError('--check <feature> takes --design R1,R2')
 			const result = checkRealization(root, feature, criteria)
 			if (verbose) for (const p of result.problems) process.stderr.write(`${p.message}\n`)
+			if (!result.ok) throw new Failed(result)
+			return result
+		}
+		if (flags.has('trace')) {
+			const feature = flags.get('trace')?.[0] as string
+			if (!/^[a-z][a-z0-9-]*$/.test(feature)) throw new UsageError('--trace takes a feature key, such as parent')
+			const result = checkTrace(root, feature)
+			if (verbose) process.stderr.write(`${describeTrace(result)}\n`)
 			if (!result.ok) throw new Failed(result)
 			return result
 		}

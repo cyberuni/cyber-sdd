@@ -1,6 +1,6 @@
 # SDD
 
-The Council's intent is realized with the least input from the Council. (approved)
+Each human in the loop gets their outcome with the least input from them, the Council's intent first. (approved, revised by the Council 2026-12-14, Q29)
 
 > Each child is reached through the entry point, the `sdd` skill (R221, R227), which reads the Council's request as prose and is not a router; steer, hone, init, and config keep their own skills. The plugin's use cases are below, realized by the composition of `sdd`, `spec-controller`, `implement-workflow`, and `code-controller` (Q226 O346).
 
@@ -20,16 +20,21 @@ How each skill is named is recorded in the skills' functional spec, `skills/skil
 
 ## What
 
-The purpose above and this section moved from [implement](implement/README.md), unchanged (the Council 2026-12-09,
-Q226 O346).
+The purpose above and this section moved from [implement](implement/README.md) (the Council 2026-12-09, Q226 O346),
+and were widened to every human in the loop (the Council 2026-12-14, Q29).
 
 The Council directs a project through agents and has no time to read everything they produce. Without this
 capability, nothing records what a change the Council asked for was meant to do. The Council reads the
 implementation to learn whether a change did what it meant. An agent can quietly undo an earlier decision while
-making a new one. A gap an agent filled by guessing looks the same as a choice the Council made.
+making a new one. A gap an agent filled by guessing looks the same as a choice the Council made. The other humans in
+the loop lose time too: a maintainer cannot tell whether a customization changed a verdict, a teammate on the tracker
+cannot see where the work stands, and a plugin developer cannot test a workflow without its controllers.
 
 This capability carries each change the Council makes to a feature, from either end, to a state where the spec and
-the implementation agree, and asks the Council only what an agent may not decide.
+the implementation agree, and asks the Council only what an agent may not decide. Each other human gets their outcome
+with as little input: a repository maintainer (A5) fits the plugin to the repository without changing a verdict (G14),
+a person who follows the tracker (A6) sees where the work stands and is handed what the plugin cannot write (G15), and
+a plugin developer (A7) tests a workflow apart from its controllers (G16).
 
 ## Key terms
 

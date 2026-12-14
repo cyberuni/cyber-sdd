@@ -303,7 +303,7 @@ reads them off how the code is split (R209).
 
 ## parent#R247
 
-- R247-E1 (induced, from skills/spec-controller/SKILL.md step 7 and references/judge.md; spec-controller.spec.md E139 to E143) sdd -> spec: [spec UC13](../../skills/spec-controller/spec-controller.spec.md#uc13--check-and-record-a-design-specs-readiness-a1-a3). Tests: spec-controller cases `write-cold-judge`, `ready-judge-findings-only`, `ready-self-judged`.
+- R247-E1 (induced, from skills/spec-controller/SKILL.md step 7 and references/judge.md; spec-controller.spec.md E139 to E143) sdd -> spec: [spec UC13](../../skills/spec-controller/spec-controller.spec.md#uc13--check-and-record-a-design-specs-readiness-a1-a3). Tests: spec-controller cases `write-cold-judge`, `ready-judge-findings-only`, `ready-no-subagent`.
 - R247-E2 (induced, from src/spec/ready.ts readiness; ready.spec.md E9) spec -> script `src/spec`: [ready UC1](../../src/spec/ready.spec.md#uc1--check-whether-a-design-spec-is-ready-a1-a2). Tests: vitest tests `src/spec/ready.test.ts#E9`.
 - R247-E3 (induced, from src/verdicts/record.ts record ready; record.spec.md E26, E30) spec -> script `src/verdicts`: [record UC4](../../src/verdicts/record.spec.md#uc4--record-a-passing-readiness-check-a2). Tests: vitest tests `src/verdicts/record.test.ts#E26`, `src/verdicts/record.test.ts#E30`.
 

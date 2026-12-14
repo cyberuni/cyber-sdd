@@ -596,7 +596,7 @@ flowchart TD
   Rd -->|E140: the judge answers| fi[Findings, not a verdict]
   Rd -->|E141: the script passes, and a judge pass is not yet recorded| nj[Not ready, and no row written]
   Rd -->|E141: the judge passed it| jr[The row records the judge's model]
-  Rd -->|E142: no cold reader can be started| sj[The writer's own check, returned as self-judged for the Council]
+  Rd -->|E145: no subagent can be started for the judge| sj[No judged pass recorded, and the Council told]
   Rd -->|E143: the harness has a second model| dm[The judge runs on a different model, and records it]
 ```
 
@@ -621,12 +621,13 @@ flowchart TD
 - E141 (directed, the Council 2026-12-13, Q214 O11, parent K14, R238): a spec is ready only when the script passes and a
   spec judge's pass is recorded: `spec-controller` records the readiness row with the judge's model after the judge's
   findings leave nothing that counts, and a spec with no recorded judge pass is not called ready.
-- E142 (directed, the Council 2026-12-13, parent R247): when no cold reader can be started, the writer's own check is
-  returned as self-judged, and the Council ratifies it; a readiness row is written for it only when the call carries
-  that ratification, marked self-judged. Reconcile's own-check fallback (E54) is this same path.
 - E143 (approved, the Council 2026-12-13, plan P5, parent R249; Q215 assumed, recommended: run and record): the spec
   judge runs on a different model from the writer's by default, and records its model; when the harness has none other,
   it runs on the same model and records that.
+- E145 (directed, the Council 2026-12-14, Q27 O77, parent R278): the spec judge, and Reconcile's review (E54), always
+  run on a subagent, never in the session that wrote the spec. When no subagent can be started, the writer does not
+  grade the spec itself, no judged pass and no readiness row is recorded, and the return tells the Council the spec
+  was not judged.
 
 ## Rules run by script
 
@@ -659,6 +660,10 @@ Their IDs are not reused. The authoring uses `/spec` served standalone now go th
 
 Edges E62 to E66 and E70 to E72, the roll-up table, are retired: the roll-up is `code-controller`'s (parent R192, which
 replaced R186), and those edges now live in `code-controller.spec.md` as E68 to E76. Their IDs are not reused here.
+
+E142, the writer's own check returned as self-judged for the Council to ratify, is retired (directed, the Council
+2026-12-14, Q27 O77, parent R278): a judge always runs on a subagent, and E145 holds what happens when none can be
+started. Its ID is not reused.
 
 R64, R79, R80, R87, R88, R89, R95, R96, R97, R122, R123, R124, R133, R140, R141, and R148 are retired as prose: each
 now lives in the edges whose legend cites it. Their IDs are not reused. These parts of them moved to no edge:

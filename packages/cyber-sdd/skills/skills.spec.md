@@ -75,3 +75,11 @@ part by parent R221 and R227: the entry point, `sdd`, reads every request as pro
 parent's use cases are realized by the composition of `sdd`, `spec-controller`, `implement-workflow`, and `code-controller`, Q226 O346)
 
 R4 is retired: the shared `reconcile` skill it named was dissolved into the controllers (Q64). Its ID is not reused.
+
+### UC2 — Ship the scripts a skill calls
+
+- R11 (directed, parent R201, R202, the Council's acceptance of the agent's choice, Q135 D16 and D17; moved here from
+  parent R201 and R202 by an agent from the Council's decision 2026-12-13, Q10 O18, to fix the cold spec judge's
+  finding J19 (V8)): the verdict rules and commands the skills call share one source, the package's `src/`, not one
+  per skill. Each skill that calls them ships its own `scripts/` folder, built from that source, so a script that
+  records verdicts is the controller's own, `spec-controller`'s included.

@@ -20,6 +20,10 @@ A further pass on the same decision moved more of the same kind out: the naming 
 retired, and part of R223), a reason (part of R220), and plans for later (parts of R222, R240, and R242). Those
 statements keep their outcome in the spec; D6 to D11 hold what moved.
 
+A third round of the cold spec judge found more reasons stated inside criteria (its finding J20, against V8). On
+2026-12-13 the Council decided to fix all of that round's findings (Q10 O18). R213, R225, R226, and R245 keep their
+outcome in the spec; D12 to D15 hold the reasons that moved.
+
 ## Decision
 
 - **D1** (was R204; the Council 2026-12-03, RUP). "Realization" cites the use-case realization of the Rational
@@ -62,6 +66,15 @@ statements keep their outcome in the spec; D6 to D11 hold what moved.
   `sdd.builder.docs`, whose default is `unional-skills:technical-writer`, ships with that workflow.
 - **D11** (from R222; the Council 2026-12-08). The three workflows besides `implement-workflow` keep their
   descriptive labels (Spec from PRD, Spec from Mockups, Mockups from PRD) until each is built.
+- **D12** (from R213; the Council 2026-12-04, O181). Why `implement-workflow`'s evals replace the controllers with
+  stubs: they test the call shapes and the handling of the replies without running the controllers again, which cuts
+  tokens.
+- **D13** (from R226; the Council 2026-12-08, Q205 O299, Q210 O304). Why a tracker comment is approved once at the
+  start of a run, not at each comment: a tracker comment notifies people and cannot be unread.
+- **D14** (from R245; the Council 2026-12-13, plan P1). Why a repository that overrides a lens reference overrides
+  its build half and its grade half together: so the producer and the judge cannot drift apart.
+- **D15** (from R225; the Council 2026-12-08, Q208, F98). Whether a workflow owns a set is a choice about how much
+  autonomy agents have there.
 
 ## Consequences
 

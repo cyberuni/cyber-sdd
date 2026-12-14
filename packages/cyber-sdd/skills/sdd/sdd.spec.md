@@ -201,7 +201,7 @@ flowchart TD
 - E136 (assumed, from parent R221, R222, R223): each workflow the lookup lists is loaded by name, `sdd:<workflow>`,
   with the intent and the references to the criteria the controllers returned. It runs in this session, so its
   questions reach the Council through the entry point. A set no workflow declares is raised to the Council as an
-  obligation and not written (parent R225).
+  obligation and not written (parent R257; was R225, before R257 was split from it).
 - E146 (assumed, Q226 O346): the skill a workflow runs as is the one the `sdd.workflows` setting names for it,
   `sdd:<workflow>` by default, as `sdd.controllers` names the controllers; an eval of the entry point replaces the
   workflow's skill with a built-in stub of the eval runner, so the case checks what the entry point sent, apart from

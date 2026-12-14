@@ -501,11 +501,10 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
 - R69 (directed, revised by the Council, F18, 2026-11-30; from UC*, G6, K9): Each verdict a gate uses is decided by a test runner, or by
   a judge model that did not write the work, or is a mark only the Council sets, `known-issue` (R173) or `declined`
   (R177).
-- R112 (directed, F18; revised by the Council, P28 and O72, 2026-11-30, and O157 and O158, 2026-12-03, and by the Council 2026-12-13, plan P2, confirmed by the Council 2026-12-13, O8; serves K9; from UC*, G6, K9): The gates by rung: the gate of the
+- R112 (directed, F18; revised by the Council, P28 and O72, 2026-11-30, and O157 and O158, 2026-12-03, and by the Council 2026-12-13, plan P2, confirmed by the Council 2026-12-13, O8; revised by an agent from the Council's decision 2026-12-14, Q19 O50, to fix J123; serves K9; from UC*, G6, K9): The gates by rung: the gate of the
   functional spec is decided by the test runner's verdicts over the code and by the judge's verdict on each changed
   piece (R246, R253). A touched design criterion passes the gate of
-  the design spec when its roll-up over its realization (R190, R192) holds, known-failing counting as it does for any
-  verdict. Nothing else decides a design criterion's verdict (directed, O72): there is no separate
+  the design spec when its roll-up over its realization (R190, R192) is a verdict that passes a gate (K9). Nothing else decides a design criterion's verdict (directed, O72): there is no separate
   per-design-criterion acceptance check. A design outcome that needs a black-box test is written by `code-controller` as an
   integration test on an edge of the realization (R190). A design criterion with no collaboration graph in the
   realization is unevaluated and is listed as untraced.
@@ -680,7 +679,7 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   repository that uses SDD, each criterion in force (not retired) under the Criteria of each design spec either has a
   collaboration graph in that spec's realization, keyed by its citation ID (R195), or is named in that realization's
   list of untraced criteria. That list is a list of criterion IDs the check reads, not prose. No collaboration graph or
-  untraced entry names a criterion not in force, and no realization's section for a criterion holds no edge.
+  untraced entry names a criterion not in force, and every realization section for a criterion holds an edge.
   `code-controller`'s Write checks this before it returns and fixes what fails, and a
   repository's verify that runs the check fails on it. The form of the realization's sections and of the list is the check's functional spec's.
 

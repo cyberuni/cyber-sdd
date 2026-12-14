@@ -884,7 +884,7 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
 - R226 (directed, the Council 2026-12-08, Q205 O299, Q210 O304; revised by the Council 2026-12-14, Q28 O72; serves R221; from UC16, G15): A persisted set (K20) on the
   project's tracker, the issue or epic that holds the work (R277), is updated at each transition (K21). A checkpoint is not:
   only `/sdd:sdd save` writes it (K26, the [session](session/README.md) spec).
-- R277 (assumed, approved by the Council 2026-12-14, Q28 O72; the Council 2026-12-14, F2, F3; from UC16, G15): The issue or epic that holds the work is the
+- R277 (assumed, kept as the interim rule by the Council 2026-12-14, Q28 O72, until cyber-sdd#279 settles it; the Council 2026-12-14, F2, F3; from UC16, G15): The issue or epic that holds the work is the
   one the Council names in the request; failing that, the one the change's pull request links. When neither exists, no
   tracker write is made and the hand-off says so. Which link answers when a pull request links several, what holds the
   work before a pull request exists, and whether it persists across runs are settled by the tracker set's design,

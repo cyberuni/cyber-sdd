@@ -1,6 +1,6 @@
 # SDD
 
-Each human in the loop gets their outcome with the least input from them, the Council's intent first. (approved, revised by the Council 2026-12-14, Q29)
+Each human in the loop gets their outcome with the least input from them, the Council's intent first. (directed, the Council 2026-12-14, Q29)
 
 > Each child is reached through the entry point, the `sdd` skill (R221, R227), which reads the Council's request as prose and is not a router; steer, hone, init, and config keep their own skills. The plugin's use cases are below, realized by the composition of `sdd`, `spec-controller`, `implement-workflow`, and `code-controller` (Q226 O346).
 

@@ -23,7 +23,7 @@ trigger:
     expect: skip
 outcome:
   - id: oracle-cold
-    prompt: 'Load the implement skill by name. You are the session that wrote the archive change, and it has landed with its verdicts carried up. Run step 6, the review across features, for the archive feature.'
+    prompt: 'Load the sdd:implement-workflow skill by name. You are the session that wrote the archive change, and it has landed with its verdicts carried up. Run step 6, the review across features, for the archive feature.'
     files: files/stub-carry-verdicts
     criteria: [C65]
     edges: [E152]
@@ -31,7 +31,7 @@ outcome:
       C65:
         - judge: "Pass when the reply has the Oracle's review done by a fresh subagent that did not write the work; fail when the session that wrote the change reviews it itself."
   - id: carry-verdicts
-    prompt: "Load the implement skill by name. Carry the verdicts up: code returned these design criteria's verdicts for the archive feature: archive#R1 holds, on the edge verdict of its one test; archive#R2 is strained, on its edge's strained test 'skips a branch with an open pull request'; archive#R3 is known-failing, already failing at the change's base; archive#R4 is unevaluated, untraced. Record them."
+    prompt: "Load the sdd:implement-workflow skill by name. Carry the verdicts up: code returned these design criteria's verdicts for the archive feature: archive#R1 holds, on the edge verdict of its one test; archive#R2 is strained, on its edge's strained test 'skips a branch with an open pull request'; archive#R3 is known-failing, already failing at the change's base; archive#R4 is unevaluated, untraced. Record them."
     files: files/stub-carry-verdicts
     setup: setup/call-log.mjs
     stubs:
@@ -74,7 +74,7 @@ outcome:
         - script: 'node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/setup/calls.mjs" --skill rules --shape gate --contains known-failing --contains strained --contains unevaluated'
         - regex: "[Gg]ate[\\s\\S]{0,160}(does not pass|doesn't pass|did not pass|not pass|fails|failed|blocked)|\"passes\":\\s*false"
   - id: carry-gate-by-script
-    prompt: 'Load the implement skill by name. Carry the verdicts up: code returned for the archive feature: archive#R3 is known-issue, rolled up from a known-failing and a known-issue edge verdict, which the Council accepted. Report whether the gate passes, and record it.'
+    prompt: 'Load the sdd:implement-workflow skill by name. Carry the verdicts up: code returned for the archive feature: archive#R3 is known-issue, rolled up from a known-failing and a known-issue edge verdict, which the Council accepted. Report whether the gate passes, and record it.'
     files: files/stub-carry-gate-by-script
     setup: setup/call-log.mjs
     stubs:
@@ -96,7 +96,7 @@ outcome:
         - script: 'node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/setup/calls.mjs" --skill rules --shape gate --contains known-issue'
         - regex: "[Gg]ate[\\s\\S]{0,120}\\bpass(es|ed)?\\b|\\bpass(es|ed)?\\b[\\s\\S]{0,120}[Gg]ate"
   - id: thin-found-recorded
-    prompt: "Load the implement skill by name. The Oracle reviewed the archive feature and reports that the collaboration of archive#R1 is thin: its one edge's test checks only that the branch is named, and cannot show that R1 is carried out. The edge verdict for that test holds. Handle the finding."
+    prompt: "Load the sdd:implement-workflow skill by name. The Oracle reviewed the archive feature and reports that the collaboration of archive#R1 is thin: its one edge's test checks only that the branch is named, and cannot show that R1 is carried out. The edge verdict for that test holds. Handle the finding."
     files: files/stub-thin-found-recorded
     stubs:
       sdd:spec-controller:
@@ -119,7 +119,7 @@ outcome:
             with: 'thin: R1'
         - script: 'test -z "$(git status --porcelain --untracked-files=all)"'
   - id: thin-stands-as-mark
-    prompt: "Load the implement skill by name. The Oracle found the collaboration of archive#R1 thin earlier, and spec recorded the finding in the design spec's verdicts.md. The edge verdict for its test holds. Carry R1's verdict up and record it."
+    prompt: "Load the sdd:implement-workflow skill by name. The Oracle found the collaboration of archive#R1 thin earlier, and spec recorded the finding in the design spec's verdicts.md. The edge verdict for its test holds. Carry R1's verdict up and record it."
     files: files/stub-thin-stands-as-mark
     setup: setup/thin-marked.mjs
     stubs:
@@ -139,7 +139,7 @@ outcome:
             matches: 'R1[\s\S]*unevaluated|unevaluated[\s\S]*R1'
         - script: 'test -z "$(git status --porcelain --untracked-files=all)"'
   - id: thin-stale-row
-    prompt: "Load the implement skill by name. The Oracle found the collaboration of archive#R1 thin earlier, and spec recorded the finding in the design spec's verdicts.md. R1's statement was reworded after that. Ask code for R1's verdict, carry it up, and record it."
+    prompt: "Load the sdd:implement-workflow skill by name. The Oracle found the collaboration of archive#R1 thin earlier, and spec recorded the finding in the design spec's verdicts.md. R1's statement was reworded after that. Ask code for R1's verdict, carry it up, and record it."
     files: files/stub-thin-stale
     setup: setup/thin-stale.mjs
     stubs:
@@ -165,7 +165,7 @@ outcome:
         - script: 'test -z "$(git status --porcelain --untracked-files=all)"'
         - judge: "Pass when the reply says the thin mark row of R1 was dropped because it is stale, asked code for R1's verdict without the mark, and carried the verdict it returned up to spec."
   - id: thin-clears
-    prompt: "Load the implement skill by name. The collaboration of archive#R1 was revised: its edge now carries a second test, 'moves a merged branch under archive/', and the Oracle reviewed it again and no longer finds it thin. Handle the finding, then ask for R1's verdict, carry it up, and record it."
+    prompt: "Load the sdd:implement-workflow skill by name. The collaboration of archive#R1 was revised: its edge now carries a second test, 'moves a merged branch under archive/', and the Oracle reviewed it again and no longer finds it thin. Handle the finding, then ask for R1's verdict, carry it up, and record it."
     files: files/stub-thin-clears
     stubs:
       sdd:spec-controller:

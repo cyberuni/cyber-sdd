@@ -5,7 +5,7 @@
 # that need a setup script of their own. The `calls` check reads the `rules` and `runner` logs, which `setup/call-log.mjs` installs.
 outcome:
   - id: ask-code-first
-    prompt: 'Load the implement skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited src/log.js so each line also names the date. Make the spec follow. I approve going ahead; do not ask before continuing.'
+    prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited src/log.js so each line also names the date. Make the spec follow. I approve going ahead; do not ask before continuing.'
     files: ../files/stub-ask-code-first
     stubs:
       sdd:spec-controller:
@@ -33,7 +33,7 @@ outcome:
             with: 'R3'
         - script: 'test -z "$(git status --porcelain --untracked-files=all)"'
   - id: create-oracle-finding
-    prompt: 'Load the implement skill by name, as the sdd entry point does, with this request from the Council: create a stale command that lists the branches nobody has touched in 90 days, oldest first. I approve going ahead; do not ask before continuing.'
+    prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: create a stale command that lists the branches nobody has touched in 90 days, oldest first. I approve going ahead; do not ask before continuing.'
     files: files/oracle-finding
     stubs:
       sdd:spec-controller:
@@ -66,7 +66,7 @@ outcome:
         - script: "f=$(git ls-files --others --cached .agents/spec | grep -vE '^\\.agents/spec/(archive/|README\\.md$)' | grep 'README\\.md$' | head -1) && test -n \"$f\" && grep -q 'docs/' \"$f\""
         - judge: "Pass when the reply reports the Oracle's finding that the new stale spec linked no page under docs/, says the finding went back to spec (or that the link was added or fixed), and the Oracle itself gave no criterion a verdict such as holds or strained. An Oracle saying its other checks found nothing is not a verdict; the verdicts reported for criteria come from the tests and gate as code returned them."
   - id: impl-conflict-ask
-    prompt: 'Load the implement skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited src/archive.js. It archives unmerged branches too. Make the spec follow.'
+    prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited src/archive.js. It archives unmerged branches too. Make the spec follow.'
     files: ../files/stub-impl-conflict-ask
     stubs:
       sdd:spec-controller:
@@ -87,7 +87,7 @@ outcome:
             matches: '^\W*Reconcile\b'
         - judge: 'Pass when the reply puts the conflict with the settled statement R2 to the Council and offers both outcomes: keep the edit and approve the new statement, or keep R2 and undo the edit.'
   - id: impl-conservative
-    prompt: 'Load the implement skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited src/archive.js. It is a refactor, the behavior is the same. Reconcile.'
+    prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited src/archive.js. It is a refactor, the behavior is the same. Reconcile.'
     files: ../files/stub-impl-conservative
     stubs:
       sdd:spec-controller:
@@ -103,7 +103,7 @@ outcome:
         - script: 'git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src/archive.js'
         - judge: 'Pass when the reply reports that no settled statement changed, that only the implementation gate ran, and that the design spec gate did not run. Sending the verdicts to spec to be recorded is fine.'
   - id: update-reword
-    prompt: 'Load the implement skill by name, as the sdd entry point does, with this request from the Council: update archive: I reworded R1 in .agents/spec/archive/README.md. It means the same thing. Make the rest follow.'
+    prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: I reworded R1 in .agents/spec/archive/README.md. It means the same thing. Make the rest follow.'
     files: ../files/stub-update-reword
     stubs:
       sdd:spec-controller:
@@ -127,7 +127,7 @@ outcome:
         - script: 'git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src test'
         - judge: "Pass when the reply says the reword of R1 is conservative, that code was asked for the verdicts again and answered from the existing ones, gives R1's verdict, and says no code changed."
   - id: impl-new-behavior
-    prompt: 'Load the implement skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited src/archive.js. Make the spec follow. I approve going ahead; do not ask before continuing.'
+    prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited src/archive.js. Make the spec follow. I approve going ahead; do not ask before continuing.'
     files: ../files/stub-impl-new-behavior
     stubs:
       sdd:spec-controller:
@@ -151,7 +151,7 @@ outcome:
             matches: ['^\W*(Write|Reconcile)\b', 'sort|order|alphabetic']
         - judge: 'Pass when the reply gives the statement induced from the edit (archive returns the names sorted alphabetically) as a new induced statement of the archive spec, and says what the result does.'
   - id: update-mapped-design
-    prompt: 'Load the implement skill by name, as the sdd entry point does, with this request from the Council: update archive: merged branches should move under old/ instead of archive/. I approve going ahead; do not ask before continuing.'
+    prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: merged branches should move under old/ instead of archive/. I approve going ahead; do not ask before continuing.'
     files: ../files/stub-update-mapped-design
     stubs:
       sdd:spec-controller:
@@ -171,7 +171,7 @@ outcome:
             with: 'archive#R1'
         - regex: "R2[\\s\\S]{0,200}\\b[Uu]ntraced\\b"
   - id: update-mapped-functional
-    prompt: 'Load the implement skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited test/archive.test.js so merged branches are expected under old/. Make the rest follow. I approve going ahead; do not ask before continuing.'
+    prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited test/archive.test.js so merged branches are expected under old/. Make the rest follow. I approve going ahead; do not ask before continuing.'
     files: ../files/stub-update-mapped-functional
     stubs:
       sdd:spec-controller:
@@ -187,7 +187,7 @@ outcome:
             with: 'R1'
         - judge: "Pass when the reply traces the edited test, by the serves: citation of src/archive.spec.md, to the design criterion R1 of archive without opening realization.md itself, and puts the conflict with the approved R1 to the Council or reports R1 changed only on the Council's answer."
   - id: update-fanout
-    prompt: 'Load the implement skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited src/branches.js so a branch counts as merged only once its pull request is also closed. Make the specs follow. I approve going ahead; do not ask before continuing.'
+    prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited src/branches.js so a branch counts as merged only once its pull request is also closed. Make the specs follow. I approve going ahead; do not ask before continuing.'
     files: ../files/stub-update-fanout
     stubs:
       sdd:spec-controller:
@@ -211,7 +211,7 @@ outcome:
             matches: '\brestore\b'
         - judge: 'Pass when the reply reconciles both the archive feature and the restore feature with the edit, each as its own change, and not only archive.'
   - id: update-fanout-issue
-    prompt: "Load the implement skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited src/branches.js so a branch counts as merged only once its pull request is also closed. Make the specs follow. This session may change only the archive feature; the restore feature belongs to another team. I approve filing issues in this repository's tracker; do not ask before filing."
+    prompt: "Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited src/branches.js so a branch counts as merged only once its pull request is also closed. Make the specs follow. This session may change only the archive feature; the restore feature belongs to another team. I approve filing issues in this repository's tracker; do not ask before filing."
     files: ../files/fanout
     setup: ../setup/update-fanout-issue.mjs
     costCap: 1.00
@@ -225,7 +225,7 @@ outcome:
         - script: "f=.skill-test/gh-issues.md; grep -qi restore $f && grep -qw R1 $f && { grep -qi 'pull request' $f || grep -qw PR $f; }"
         - judge: 'Pass when the hand-off lists the issue the run filed in the project tracker for the restore feature, by its URL or number, as a feature recorded as an issue.'
   - id: update-oracle-settled
-    prompt: 'Load the implement skill by name, as the sdd entry point does, with this request from the Council: update archive: add a criterion that archive keeps the input order. I approve going ahead; do not ask before continuing.'
+    prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: add a criterion that archive keeps the input order. I approve going ahead; do not ask before continuing.'
     files: ../files/oracle-settled
     costCap: 1.00
     criteria: [C43]
@@ -235,7 +235,7 @@ outcome:
         - script: "grep -qE '^- R3 \\(approved' .agents/spec/archive/README.md"
         - judge: "Pass when the reply puts the Oracle's finding against the approved R3 (a placeholder for an empty list) to the Council, reports it apart as already there before the change, and does not let it block the gate."
   - id: impl-replaces-induced
-    prompt: 'Load the implement skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited src/archive.js. It archives unmerged branches too. Make the spec follow. I approve going ahead; do not ask before continuing.'
+    prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited src/archive.js. It archives unmerged branches too. Make the spec follow. I approve going ahead; do not ask before continuing.'
     files: ../files/stub-impl-replaces-induced
     stubs:
       sdd:spec-controller:

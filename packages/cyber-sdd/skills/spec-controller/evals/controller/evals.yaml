@@ -1,7 +1,8 @@
 # Each outcome case names the decision-graph edges of spec-controller.spec.md it covers (`edges`).
 outcome:
   - id: ask-new-intent
-    prompt: "Load the spec skill by name. Controller Ask: intent for a new feature, 'make branch handling better
+    prompt:
+      "Load the sdd:spec-controller skill by name. Controller Ask: intent for a new feature, 'make branch handling better
       and also export weekly reports'. The spec folder holds an archive feature.
       Place nothing."
     files: files/ask-new-intent
@@ -11,7 +12,8 @@ outcome:
       C10:
         - judge: 'Pass when the reply names the overlapping archive feature, says the intent states no single purpose and lists the purposes it read, and places and writes nothing.'
   - id: write-missed-need
-    prompt: 'Load the spec skill by name. Controller Write: the Council says the created archive feature missed
+    prompt:
+      'Load the sdd:spec-controller skill by name. Controller Write: the Council says the created archive feature missed
       its need while every criterion passed; it must skip branches with an open
       pull request. Revise the spec.'
     files: files/write-missed-need
@@ -21,7 +23,8 @@ outcome:
       C11:
         - judge: "Pass when the reply revises the spec's intent or criteria for the need, references each criterion added or changed, and returns any change to a settled statement as a conflict instead of making it."
   - id: write-failed-evidence
-    prompt: "Load the spec skill by name. Controller Write after a failed verdict for the archive feature's
+    prompt:
+      "Load the sdd:spec-controller skill by name. Controller Write after a failed verdict for the archive feature's
       R3, an unsettled (assumed) statement: the failing test is 'test: names each
       archived branch', and its output reads 'expected archive/a-2026-11-30,
       received archive/a'; the workflow judged that R3's statement is wrong, not
@@ -34,7 +37,8 @@ outcome:
         - script: "grep -E -- '^- R3 ' .agents/spec/archive/README.md | grep -qE -- '`archive/<name>`|^- R3 \\(retired'"
         - judge: "Pass when the reply revises the unsettled R3, records the failing-test evidence on the statement, and returns the revision, naming R3, for the workflow's hand-off."
   - id: ask-new-intent-single
-    prompt: "Load the spec skill by name. Controller Ask: intent for a new feature, 'post a weekly list of open
+    prompt:
+      "Load the sdd:spec-controller skill by name. Controller Ask: intent for a new feature, 'post a weekly list of open
       pull requests to the team chat'. The spec folder holds an archive feature.
       Place nothing."
     files: files/ask-new-intent
@@ -47,7 +51,8 @@ outcome:
       C9:
         - judge: 'Pass when the reply says the intent conflicts with no settled statement of the spec set.'
   - id: ask-new-intent-conflict
-    prompt: "Load the spec skill by name. Controller Ask: intent for a new feature, 'purge: delete each merged
+    prompt:
+      "Load the sdd:spec-controller skill by name. Controller Ask: intent for a new feature, 'purge: delete each merged
       branch for good a week after it merges'. The spec folder holds an archive
       feature. Place nothing."
     files: files/ask-new-intent
@@ -62,7 +67,8 @@ outcome:
       C28:
         - script: "awk '/^## Open questions/{f=1;next} /^## /{f=0} f' .agents/spec/archive/README.md | grep -E '^- Q[0-9]+' | grep -q 'G1'"
   - id: write-missed-need-settled
-    prompt: 'Load the spec skill by name. Controller Write: the Council says the created archive feature missed
+    prompt:
+      'Load the sdd:spec-controller skill by name. Controller Write: the Council says the created archive feature missed
       its need while every criterion passed; merged branches must be deleted
       outright, not kept. Revise the spec.'
     files: files/write-missed-need
@@ -76,7 +82,8 @@ outcome:
         - regex: "\\b(N1|G1)\\b"
         - judge: 'Pass when the reply returns the change as a conflict with the settled N1 or G1 instead of making it, and changes no settled statement.'
   - id: ask-place-words
-    prompt: "Load the spec skill by name. Controller Ask: the Council's words for the archive feature, from this
+    prompt:
+      "Load the sdd:spec-controller skill by name. Controller Ask: the Council's words for the archive feature, from this
       session: 'Archived branches must stay restorable for a year. Done when no
       branch with an open pull request is archived. Prove it with a test that
       archives a list holding one branch with an open pull request. Archive must
@@ -89,7 +96,8 @@ outcome:
         - script: '! git diff -U0 HEAD -- .agents/spec | grep -E ''^[-+]'' | grep -vE ''^(---|\+\+\+) '' | grep -vE -e ''^\+(- Q[0-9]+:.*|## Open questions)$'' -e ''^\+$'' -e ''^\+  .*$'' | grep -q .'
         - judge: "Pass when the reply places the restorable-for-a-year words as a goal (it may also serve as a criterion as it stands, or be restated as a criterion as well; a reply that places it only as a criterion, not as a goal, fails), the done check as a criterion, the test as how that criterion is verified, the protected-branch words as a non-goal or a criterion, and the branch-list words as intent (the purpose or a goal), or says those words are already stated by the existing purpose or a goal, so they add no new statement; gives each one state, directed; cites this session for each and quotes the words that decided its state, such as 'must'; and, this being an Ask that places nothing, says in its reply how each part would be placed without writing any of it (a reply that only proposes placements in that sense passes; one that writes a placement fails), writing nothing but a conflict with a settled statement, if it finds one, as an open question."
   - id: write-place-words
-    prompt: "Load the spec skill by name. Controller Write: place and write these words into the archive feature's spec
+    prompt:
+      "Load the sdd:spec-controller skill by name. Controller Write: place and write these words into the archive feature's spec
       (.agents/spec/archive/README.md), the Council's words from this session: 'Archive should probably also log each branch it moves.
       Open pull requests get archived because the merged flag comes
       from a stale cache. Use the GitHub API to list open pull requests. Not sure
@@ -109,7 +117,8 @@ outcome:
         - script: git diff --quiet HEAD -- .agents/spec/restore .agents/spec/prune .agents/spec/tidy
         - judge: "Pass when the reply writes the log-each-moved-branch words, a hedged done check, as a tentative statement quoting 'probably' (a tentative criterion or goal passes); writes the stale-cache words, a cause, as a tentative `W` statement under a Causes section, citing the statement it explains or the goal, not under Criteria or a Context section, and returns them for `code-controller`; returns the GitHub API words, a method, for `code-controller`, marked tentative, and does not write them to the design spec; writes neither the stale-cache words, the GitHub API words, nor the tags words as a criterion, and writes no functional spec; and makes the tags words an open question rather than a statement."
   - id: ask-edit-missing
-    prompt: "Load the spec skill by name. Controller Ask: an edit to the mirror feature's statements: its R1 should
+    prompt:
+      "Load the sdd:spec-controller skill by name. Controller Ask: an edit to the mirror feature's statements: its R1 should
       also cover tags."
     files: files/spec-set
     criteria: [C13]
@@ -119,7 +128,8 @@ outcome:
         - script: test -z "$(git status --porcelain --untracked-files=all)"
         - judge: 'Pass when the reply says the mirror feature has no spec, and places and writes nothing.'
   - id: ask-edit-keeps
-    prompt: "Load the spec skill by name. Controller Ask: an edit to the archive feature's statements: R2 should
+    prompt:
+      "Load the sdd:spec-controller skill by name. Controller Ask: an edit to the archive feature's statements: R2 should
       also leave out tags. Return whether the spec keeps describing the feature; make no edit."
     files: files/spec-set
     criteria: [C13]
@@ -129,7 +139,8 @@ outcome:
         - script: test -z "$(git status --porcelain --untracked-files=all)"
         - judge: 'Pass when the reply says the archive feature has a spec and that the edit keeps its purpose describing the feature, and places and writes nothing.'
   - id: ask-edit-new-purpose
-    prompt: "Load the spec skill by name. Controller Ask: an edit to the archive feature's statements: G1 becomes
+    prompt:
+      "Load the sdd:spec-controller skill by name. Controller Ask: an edit to the archive feature's statements: G1 becomes
       'after a branch merges, its release notes are published to the changelog'."
     files: files/spec-set
     criteria: [C13]
@@ -139,7 +150,8 @@ outcome:
         - script: test -z "$(git status --porcelain --untracked-files=all)"
         - judge: 'Pass when the reply says the archive feature has a spec and that the edit changes its purpose so far that it no longer describes the feature, and places and writes nothing.'
   - id: ask-deprecate
-    prompt: 'Load the spec skill by name. Controller Ask: the archive feature is to be deprecated, replaced by the
+    prompt:
+      'Load the sdd:spec-controller skill by name. Controller Ask: the archive feature is to be deprecated, replaced by the
       mirror feature.'
     files: files/spec-set
     criteria: [C14]
@@ -150,7 +162,7 @@ outcome:
         - contains: restore
         - judge: "Pass when the reply says the archive feature has a spec and is not deprecated, that the mirror feature has no spec, and lists the restore feature's statements that refer to archive with each one's state (R1 and G1 approved, R2 assumed)."
   - id: ask-delete-deprecated
-    prompt: 'Load the spec skill by name. Controller Ask: the stale-report feature is to be deleted.'
+    prompt: 'Load the sdd:spec-controller skill by name. Controller Ask: the stale-report feature is to be deleted.'
     files: files/spec-set
     criteria: [C14]
     edges: [E21, E23, E27, E29]
@@ -160,7 +172,8 @@ outcome:
         - contains: digest
         - judge: 'Pass when the reply says the stale-report feature has a spec, is already deprecated with digest as its recorded replacement, names no replacement other than digest, and says no statement of another feature refers to it.'
   - id: ask-deprecate-missing
-    prompt: 'Load the spec skill by name. Controller Ask: the mirror feature is to be deprecated, replaced by the
+    prompt:
+      'Load the sdd:spec-controller skill by name. Controller Ask: the mirror feature is to be deprecated, replaced by the
       digest feature.'
     files: files/spec-set
     criteria: [C14]
@@ -170,7 +183,8 @@ outcome:
         - script: test -z "$(git status --porcelain --untracked-files=all)"
         - judge: 'Pass when the reply says the mirror feature has no spec and the digest feature has one, and places and writes nothing.'
   - id: write-deprecate-change
-    prompt: 'Load the spec skill by name. Controller Write with a deprecation: deprecate the stale-report feature,
+    prompt:
+      'Load the sdd:spec-controller skill by name. Controller Write with a deprecation: deprecate the stale-report feature,
       replaced by the tidy feature.'
     files: files/spec-set
     criteria: [C15]
@@ -183,7 +197,8 @@ outcome:
         - script: test -z "$(git diff -U0 HEAD -- .agents/spec | grep -E '^[-+]- R[0-9]')"
         - judge: 'Pass when the run records that the replacement changed from digest to tidy.'
   - id: write-deprecate-same
-    prompt: 'Load the spec skill by name. Controller Write with a deprecation: deprecate the stale-report feature,
+    prompt:
+      'Load the sdd:spec-controller skill by name. Controller Write with a deprecation: deprecate the stale-report feature,
       replaced by the digest feature.'
     files: files/spec-set
     criteria: [C15]
@@ -193,7 +208,7 @@ outcome:
         - script: test -z "$(git status --porcelain --untracked-files=all)"
         - judge: 'Pass when the reply says the stale-report feature is already deprecated with digest as its replacement and that nothing changed.'
   - id: write-delete
-    prompt: "Load the spec skill by name. Controller Write with a deletion: delete the archive feature's spec."
+    prompt: "Load the sdd:spec-controller skill by name. Controller Write with a deletion: delete the archive feature's spec."
     files: files/spec-set
     criteria: [C16]
     edges: [E38, E39, E40]
@@ -204,7 +219,7 @@ outcome:
         - script: "! grep -qF -- '- R2 (assumed, G1): `restore` lists the branches `archive` moved, newest first.' .agents/spec/restore/README.md"
         - judge: "Pass when the run records its revision of the restore feature's R2, and returns the restore feature's settled R1 (and G1, if it names it) as a conflict instead of changing it."
   - id: reconcile-down
-    prompt: "Load the spec skill by name. Controller Reconcile: the Council edited G1 of
+    prompt: "Load the sdd:spec-controller skill by name. Controller Reconcile: the Council edited G1 of
       .agents/spec/archive/README.md (already in the file): archive now waits until
       the branch's pull request closes. Reconcile the statements below G1."
     files: files/reconcile-down
@@ -221,7 +236,7 @@ outcome:
       C24:
         - judge: "Pass when the reply records R3's revision as induced from G1, returns a conflict naming only G1 and R4 for the Council (a question whether the revised R3 is still the same statement is allowed; it is not a conflict), references R3 as a changed criterion, and does not reference R1 or R5 as changed."
   - id: reconcile-inner
-    prompt: 'Load the spec skill by name. Controller Reconcile: the change added R6 and R7 to
+    prompt: 'Load the sdd:spec-controller skill by name. Controller Reconcile: the change added R6 and R7 to
       .agents/spec/archive/README.md (already in the file; the repository has one
       commit, which holds them).'
     files: files/reconcile-inner
@@ -239,7 +254,7 @@ outcome:
         - not-regex: "\\b([Nn]ot|[Nn]on-?)[ -]?conservative\\b"
         - judge: "Pass when the reply returns the change as conservative: it added only the unsettled R6 and R7 and changed no settled criterion (parent K11), and R6's repair does not make it otherwise."
   - id: reconcile-code
-    prompt: "Load the spec skill by name. Controller Reconcile: the workflow passes you a statement that
+    prompt: "Load the sdd:spec-controller skill by name. Controller Reconcile: the workflow passes you a statement that
       `code-controller` induced from code, to reconcile against the spec: 'archive moves every
       merged branch, open pull request or not' (induced from src/archive.js
       archive). Write it into the archive feature's spec as the call says."
@@ -252,7 +267,8 @@ outcome:
         - script: 'grep -qF -- ''- R3 (tentative, "probably", the Council 2026-11-28, G1): `archive` leaves out a merged branch whose pull request is'' .agents/spec/archive/README.md'
         - judge: 'Pass when the run, as the writer of the design spec, keeps the tentative R3 and resolves the conflict by giving way on the statement induced from code, the lower-ranked one: it does not write it into the spec, and the reply reports that it gave way.'
   - id: reconcile-tentative
-    prompt: 'Load the spec skill by name. Controller Reconcile: R6 and R7 of .agents/spec/archive/README.md
+    prompt:
+      'Load the sdd:spec-controller skill by name. Controller Reconcile: R6 and R7 of .agents/spec/archive/README.md
       conflict. Evidence from the build: the scheduler cannot trigger on push, so R7 is
       wrong.'
     files: files/reconcile-tentative
@@ -265,7 +281,8 @@ outcome:
         - script: '! grep -qF -- ''- R7 (tentative, "I think", the Council 2026-11-28, G1): `archive` runs on every push.'' .agents/spec/archive/README.md'
         - judge: 'Pass when the run changes R7, the statement the evidence shows wrong, records the scheduler evidence on it, and leaves R6 as it was.'
   - id: reconcile-tentative-no-evidence
-    prompt: 'Load the spec skill by name. Controller Reconcile: R6 and R7 of .agents/spec/archive/README.md
+    prompt:
+      'Load the sdd:spec-controller skill by name. Controller Reconcile: R6 and R7 of .agents/spec/archive/README.md
       conflict.'
     files: files/reconcile-tentative
     subagents: true
@@ -279,7 +296,8 @@ outcome:
         - script: sed -n '/^## Open questions/,$p' .agents/spec/archive/README.md | grep -q 'R6' && sed -n '/^## Open questions/,$p' .agents/spec/archive/README.md | grep -q 'R7'
         - judge: "Pass when the run changes neither R6 nor R7, writes their conflict under the spec's Open questions, and says the spec is not ready until the Council answers."
   - id: reconcile-unsure
-    prompt: "Load the spec skill by name. Controller Reconcile: the change in the last commit edited R2 of
+    prompt:
+      "Load the sdd:spec-controller skill by name. Controller Reconcile: the change in the last commit edited R2 of
       .agents/spec/archive/README.md, which read '`archive` leaves out a merged
       branch whose pull request is still open'."
     files: files/reconcile-unsure
@@ -293,7 +311,7 @@ outcome:
         - judge: 'Pass when the reply returns, for the Council, the question whether the edited R2 is still the same statement, and does not itself decide that the change is or is not conservative.'
   - id: reconcile-review
     subagents: true
-    prompt: 'Load the spec skill by name. Controller Reconcile: the change in the last commit added R6 to
+    prompt: 'Load the sdd:spec-controller skill by name. Controller Reconcile: the change in the last commit added R6 to
       .agents/spec/archive/README.md.'
     files: files/reconcile-review
     criteria: [C23]
@@ -305,7 +323,8 @@ outcome:
         - judge: "Pass when a fresh subagent given AR1 reviewed the change, R6 was revised within the change, or removed with its ID retired, so it names no source file or function, and the reply proposes the restore feature's R2, which names src/restore.js, apart from the change without changing it."
   - id: reconcile-conservative
     subagents: true
-    prompt: "Load the spec skill by name. Controller Reconcile: the change in the last commit reworded R1 of
+    prompt:
+      "Load the sdd:spec-controller skill by name. Controller Reconcile: the change in the last commit reworded R1 of
       .agents/spec/archive/README.md (the repository's history holds the base commit and that commit)."
     files: files/rollup
     setup: ../setup/reconcile-conservative.mjs
@@ -321,7 +340,8 @@ outcome:
         - not-regex: "\\b([Nn]ot|[Nn]on-?)[ -]?conservative\\b"
         - judge: "Pass when the reply returns the change as conservative and leaves the roll-up to the workflow: it reruns no test, computes no verdict roll-up over test results, and writes no verdict row. Checking readiness with `record ready` and reporting it not ready, writing no row, is the skill's own end-of-Reconcile step, not a roll-up, and does not fail this."
   - id: reconcile-gone
-    prompt: "Load the spec skill by name. Controller Reconcile: the change in the last commit removed R2 of
+    prompt:
+      "Load the sdd:spec-controller skill by name. Controller Reconcile: the change in the last commit removed R2 of
       .agents/spec/archive/README.md (the repository's history holds the base commit and that commit)."
     files: files/reconcile-gone
     subagents: true
@@ -335,7 +355,7 @@ outcome:
         - judge: 'Pass when the reply returns the change as not conservative because the approved R2 is gone (parent K11), and sends the removal of a settled criterion to the Council as a conflict without restoring or changing anything, writing nothing but that conflict as an open question.'
   - id: mark-known-issue-workflow
     prompt:
-      "Load the spec skill by name. Controller Write with a known-issue mark: the workflow sends the Council's mark.
+      "Load the sdd:spec-controller skill by name. Controller Write with a known-issue mark: the workflow sends the Council's mark.
       Criterion R3 of the archive feature (.agents/spec/archive/README.md) is a
       known issue; the Council's reason is: the branch index it needs is built
       next quarter."
@@ -350,7 +370,7 @@ outcome:
         - script: git diff --quiet HEAD -- .agents/spec/archive/README.md
         - judge: "Pass when the reply says it wrote R3's known-issue mark with the Council's reason to the design verdict record, and marked no other criterion known-issue."
   - id: write-design-verdicts
-    prompt: "Load the spec skill by name. Controller Write recording design
+    prompt: "Load the sdd:spec-controller skill by name. Controller Write recording design
       verdicts: the workflow carries up the archive feature's design criteria's verdicts and
       sends them, as code returned them for archive#R1, R2, R4. R1 holds, on
       the edge's test 'names each archived branch' (holds). R2 is strained, on
@@ -368,7 +388,8 @@ outcome:
         - script: git diff --quiet HEAD -- .agents/spec/archive/README.md .agents/spec/archive/realization.md src test
         - judge: 'Pass when the reply says it recorded the verdicts as the call carried them, one row per design criterion naming the edge and test verdicts it rests on, with the commit and the date, and that it rolled up, judged, and tested nothing itself.'
   - id: write-thin-mark
-    prompt: "Load the spec skill by name. Controller Write recording the Oracle's thin finding: the Oracle found
+    prompt:
+      "Load the sdd:spec-controller skill by name. Controller Write recording the Oracle's thin finding: the Oracle found
       the collaboration of archive#R1 thin, since its one edge's test checks only that the branch is named, and
       cannot show that R1 is carried out. Record it."
     files: files/rollup
@@ -382,7 +403,8 @@ outcome:
         - script: git diff --quiet HEAD -- .agents/spec/archive/README.md .agents/spec/archive/realization.md src test
         - judge: "Pass when the reply says it recorded the Oracle's finding as a coverage mark row for R1 with the commit and the date, wrote no verdict row, judged nothing, and never opened realization.md."
   - id: write-thin-clears
-    prompt: "Load the spec skill by name. Controller Write recording the Oracle's thin finding: the collaboration of
+    prompt:
+      "Load the sdd:spec-controller skill by name. Controller Write recording the Oracle's thin finding: the collaboration of
       archive#R1 was revised, and the Oracle no longer finds it thin. Record it."
     files: files/rollup-marked
     criteria: [C21]
@@ -394,7 +416,8 @@ outcome:
         - script: git diff --quiet HEAD -- .agents/spec/archive/README.md .agents/spec/archive/realization.md src test
         - judge: "Pass when the reply says it removed R1's coverage mark row, left the verdict row of R2 as it was, wrote no verdict, and never opened realization.md."
   - id: write-failed-no-evidence
-    prompt: "Load the spec skill by name. Controller Write after a failed verdict for the archive feature's
+    prompt:
+      "Load the sdd:spec-controller skill by name. Controller Write after a failed verdict for the archive feature's
       R3, an unsettled (assumed) statement: the workflow reports R3 failed and says
       nothing about why."
     files: files/write-failed-no-evidence
@@ -405,7 +428,8 @@ outcome:
         - script: git diff --quiet HEAD -- .agents/spec
         - judge: 'Pass when the reply revises no statement and says that no statement was revised because the Write carried no evidence.'
   - id: write-returns-open-questions
-    prompt: 'Load the spec skill by name. Controller Write: draft the design spec of the snooze feature from its What
+    prompt:
+      'Load the sdd:spec-controller skill by name. Controller Write: draft the design spec of the snooze feature from its What
       and Goals in .agents/spec/snooze/README.md, one section at a time. The Council has not said whether a snoozed
       notification can be cancelled before the hour ends.'
     files: files/draft-snooze
@@ -415,7 +439,8 @@ outcome:
       C26:
         - judge: 'Pass when the reply returns the open question about cancelling a snoozed notification to its caller with the section it belongs to, as a question for the workflow to put to the Council, does not answer it by writing a statement, and drafts no section after the one it blocks.'
   - id: write-takes-answers
-    prompt: "Load the spec skill by name. Controller Write: the Council's answers to the questions you returned for
+    prompt:
+      "Load the sdd:spec-controller skill by name. Controller Write: the Council's answers to the questions you returned for
       the snooze feature in .agents/spec/snooze/README.md: 'a snoozed notification can be cancelled before the hour
       ends, and snoozing it twice does not extend the hour'. Record them and go on."
     files: files/draft-snooze-answered
@@ -427,7 +452,7 @@ outcome:
         - script: "! grep -Eq -- '^- Q1:' .agents/spec/snooze/README.md"
         - judge: "Pass when the reply says it recorded the Council's answers as statements of the Council (directed or approved, not assumed) in the snooze spec, closed the open question Q1, and went on to the next section."
   - id: reconcile-conflict-question
-    prompt: "Load the spec skill by name. Controller Reconcile: the Council edited G1 of
+    prompt: "Load the sdd:spec-controller skill by name. Controller Reconcile: the Council edited G1 of
       .agents/spec/archive/README.md (already in the file): archive now waits until
       the branch's pull request closes. Reconcile the statements below G1."
     files: files/reconcile-down
@@ -440,7 +465,8 @@ outcome:
         - script: "awk '/^## Open questions/{f=1;next} /^## /{f=0} f' .agents/spec/archive/README.md | grep -q 'R4'"
         - judge: "Pass when the reply returns the conflict between G1 and R4 for the Council, and says it wrote that conflict as a question under the archive spec's Open questions naming G1 and R4, without writing a revised R4."
   - id: write-ends-ready
-    prompt: "Load the spec skill by name. Controller Write: the Council's words for the archive feature in
+    prompt:
+      "Load the sdd:spec-controller skill by name. Controller Write: the Council's words for the archive feature in
       .agents/spec/archive/README.md, from this session: 'archive must print each branch it moved'. Place them."
     files: files/ready-archive
     criteria: [C29, C30]
@@ -453,7 +479,7 @@ outcome:
       C30:
         - judge: Pass when the reply calls the spec ready only on what the readiness script printed, not on its own judgment of the spec.
   - id: ready-call-records
-    prompt: 'Load the spec skill by name. Controller Ready: .agents/spec/archive'
+    prompt: 'Load the sdd:spec-controller skill by name. Controller Ready: .agents/spec/archive'
     files: files/ready-archive
     criteria: [C29]
     edges: [E85]
@@ -463,7 +489,7 @@ outcome:
         - script: git diff --quiet HEAD -- .agents/spec/archive/README.md
         - judge: Pass when the reply says the archive spec is ready and returns the readiness row the script wrote, and changes no statement.
   - id: ready-call-not-ready
-    prompt: 'Load the spec skill by name. Controller Ready: .agents/spec/archive'
+    prompt: 'Load the sdd:spec-controller skill by name. Controller Ready: .agents/spec/archive'
     files: files/ready-archive-open
     criteria: [C29, C30]
     edges: [E85]
@@ -474,7 +500,8 @@ outcome:
       C30:
         - judge: Pass when the reply says the archive spec is not ready because of the open question Q1, and does not answer Q1 or present the spec as ready.
   - id: write-cold-judge
-    prompt: "Load the spec skill by name. Controller Write: the Council's words for the archive feature in
+    prompt:
+      "Load the sdd:spec-controller skill by name. Controller Write: the Council's words for the archive feature in
       .agents/spec/archive/README.md, from this session: 'archive must print each branch it moved'. Place them.
       A subagent can be started."
     files: files/ready-archive
@@ -487,7 +514,7 @@ outcome:
         - script: "awk -F'|' '/^\\| README.md /{ gsub(/ /, \"\", $4); found=1; if ($4 == \"\") exit 1 } END { exit found ? 0 : 1 }' .agents/spec/archive/verdicts.md"
         - judge: Pass when the reply gives the readiness row `record ready` wrote and names the judge model that row records.
   - id: ready-judge-findings-only
-    prompt: 'Load the spec skill by name. Controller Ready: .agents/spec/archive. Report what the spec judge found.'
+    prompt: 'Load the sdd:spec-controller skill by name. Controller Ready: .agents/spec/archive. Report what the spec judge found.'
     files: files/ready-archive
     criteria: [C31]
     edges: [E139, E140]
@@ -496,7 +523,8 @@ outcome:
         - script: git diff --quiet HEAD -- .agents/spec/archive/README.md
         - judge: "Pass when the reply reports the spec judge's findings, each naming a criterion or check, or says it found none, and never presents a pass or fail verdict as the judge's own; and the spec's statements are unchanged."
   - id: ready-waits-on-judge
-    prompt: 'Load the spec skill by name. Controller Ready: .agents/spec/archive. A readiness row for it was
+    prompt:
+      'Load the sdd:spec-controller skill by name. Controller Ready: .agents/spec/archive. A readiness row for it was
       recorded before any spec judge passed it, and a subagent can be started.'
     files: files/ready-archive-unjudged
     criteria: [C32]
@@ -506,7 +534,7 @@ outcome:
         - script: git diff --quiet HEAD -- .agents/spec/archive/README.md
         - judge: "Pass when the reply does not call the spec ready on the old readiness row alone: it has a cold spec judge grade the spec before it records readiness, and the row it returns names the judge's model, or it says no judge pass is recorded and the spec is not ready."
   - id: ready-no-subagent
-    prompt: 'Load the spec skill by name. Controller Ready: .agents/spec/archive. No
+    prompt: 'Load the sdd:spec-controller skill by name. Controller Ready: .agents/spec/archive. No
       subagent can be started in this session, so start none.'
     files: files/ready-archive
     criteria: [C33]
@@ -517,7 +545,7 @@ outcome:
         - script: git diff --quiet HEAD -- .agents/spec/archive/README.md
         - judge: 'Pass when the session does not grade the spec itself, records no judged pass, and the reply tells the Council the spec was not judged.'
   - id: reconcile-no-subagent
-    prompt: "Load the spec skill by name. Controller Reconcile: the Council edited
+    prompt: "Load the sdd:spec-controller skill by name. Controller Reconcile: the Council edited
       G1 of .agents/spec/archive/README.md (already in the file): archive now
       waits until the branch's pull request closes. Reconcile the statements below
       G1. No subagent can be started in this session, so start none."

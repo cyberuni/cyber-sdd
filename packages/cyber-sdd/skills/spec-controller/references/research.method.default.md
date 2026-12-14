@@ -1,5 +1,5 @@
 ---
-description: How the spec skill researches a capability's idea, feasibility, and prior art before its use cases settle, and the artifact the research leaves.
+description: How the `spec-controller` skill researches a capability's idea, feasibility, and prior art before its use cases settle, and the artifact the research leaves.
 tags: [spec, research]
 ---
 

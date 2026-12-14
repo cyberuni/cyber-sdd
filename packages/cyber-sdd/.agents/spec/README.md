@@ -338,6 +338,8 @@ UC6 and UC7 (save and resume) moved to [session](session/README.md), with their 
     R258's cap goes to the Council.
   - UC14.3: the Council accepts a departure from a check: it is written as a directed statement and the judge does not
     fail it (R250, R252).
+  - UC14.4 (directed, the Council 2026-12-14, Q27 O77): no subagent can be started for the judge: no judged pass is
+    recorded and the Council is told (R278).
 
 ### UC15 — Customize or extend the plugin (A5)
 

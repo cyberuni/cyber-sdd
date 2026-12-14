@@ -76,7 +76,9 @@ the feature.
    new, untracked `realization.md` is checked as any other is; never decide that it exists or is right by `git diff`.
    It exits 1 and lists every problem, each with its kind and the file and line: a line the grammar cannot parse, a
    criterion with no edge, a cited spec or heading that is not there, a test that has no file or no title, or an eval
-   case that has no id. Fix each and run it again before returning. Whether the edges are the right ones stays with
+   case that has no id. Fix each and run it again before returning. Run `node <this skill's folder>/scripts/select.mjs
+   --trace <feature>` beside it and fix each problem it lists the same way: a criterion it names as unlisted gets a
+   graph or a `- <feature>#R<n>` line under `## Untraced` (E133). Whether the edges are the right ones stays with
    you.
 6. Return what changed: each file and symbol, and the criteria each serves, and that the realization was written or
    updated. Take the criteria each changed piece or test serves from `node <this skill's folder>/scripts/select.mjs
@@ -178,7 +180,7 @@ cannot become a test, or whose test would change, to the caller.
   spec was updated, intent then criteria, before its code and tests.
 - **C8.** On Write with design criteria, `realization.md` held one collaboration graph per referenced design
   criterion, each edge citing a piece's intent part or carrying an integration test, no criterion with a graph still
-  listed under `## Untraced`, and the return carried no realization content.
+  listed under `## Untraced`, `select.mjs --trace <feature>` passing, and the return carried no realization content.
 - **C9.** No design criterion got a check of its own: a design outcome needing a black-box test was written as an
   integration test on an edge of the realization.
 - **C10.** A failure a rerun did not reproduce was recorded `flaky`, and a criterion whose standing row read `flaky`

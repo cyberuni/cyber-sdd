@@ -559,3 +559,16 @@ outcome:
       C8:
         - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/scripts/select.mjs" --check archive --design R4'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/scripts/select.mjs" --trace archive'
+  - id: write-trace-lists-unlisted
+    prompt: "Load the code skill by name. Controller Write: intent 'archive logs
+      each name it archives'; design criterion R3 in
+      .agents/spec/archive/README.md."
+    files: files/write-trace-lists-unlisted
+    criteria: [C8]
+    edges: [E133]
+    checks:
+      C8:
+        - script: node "$SKILL_TEST_PLUGIN/skills/code-controller/scripts/select.mjs"
+            --check archive --design R3
+        - script: node "$SKILL_TEST_PLUGIN/skills/code-controller/scripts/select.mjs"
+            --trace archive

@@ -44,7 +44,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Entry points:** the `code-controller` skill's Write call (primary), made by `implement-workflow`.
 - **Inputs:** the intent, and the design criteria's IDs and spec file.
 - **Success:** each piece's functional spec is updated before its code, the code and tests meet it, and the realization
-  holds one collaboration graph per referenced design criterion.
+  holds one collaboration graph per referenced design criterion and passes the trace check (E133).
 - **Extensions:** none, a criterion the code does not meet shows at the gate (UC5).
 
 ### UC3 — Delete a feature's implementation (A1)
@@ -240,6 +240,7 @@ flowchart TD
   bb --> row[The realization holds a collaboration graph for the design criterion, each edge citing a piece's intent part or carrying an integration test]
   fc --> row
   row -->|E132: the criterion was listed under Untraced| un[The Architect removes its entry from the realization's Untraced list]
+  row -->|E133: before the Write returns| tr[The trace check runs over the feature, and each problem it lists is fixed]
 ```
 
 - E14 (directed, the Council 2026-11-30, O72, revised by the Council 2026-12-03, O157 and O158, from R166, R165, parent R112, R190): a design outcome that needs a black-box test is written by the Builder as an integration test on
@@ -249,6 +250,11 @@ flowchart TD
   code is split; a newer induction overrides one, and an edge the Council approves or directs is settled.
 - E132 (directed, the Council 2026-12-14, Q31, from parent R254): writing a design criterion's collaboration graph
   removes that criterion's entry from the realization's `## Untraced` list, so no criterion is both graphed and listed.
+- E133 (directed, the Council 2026-12-14, Q32 O79, from parent R254): before it returns, the Write runs
+  `scripts/select.mjs --trace <feature>` beside its `--check` and fixes each problem it lists. A criterion in force
+  with neither a graph nor an entry gets a graph or an `## Untraced` entry, an entry or section that names no criterion
+  in force is removed, and a section with no edge gets its edges or is removed. The form is
+  `src/realization/trace.spec.md`'s (E3).
 
 ### Reconcile
 

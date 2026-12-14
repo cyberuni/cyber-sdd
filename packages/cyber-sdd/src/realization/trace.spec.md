@@ -7,8 +7,8 @@ tests:
 
 # Trace: each criterion in force is graphed or listed untraced
 
-The functional spec of the script `check:trace` runs as `scripts/select.mjs --trace [<feature>]` (parent R254, R190,
-R195). A design spec's realization holds a collaboration graph for some of its criteria; R254 makes the rest visible,
+The functional spec of the script `check:trace` and `code-controller`'s Write run as `scripts/select.mjs --trace
+[<feature>]` (parent R254, R190, R195). A design spec's realization holds a collaboration graph for some of its criteria; R254 makes the rest visible,
 in every design spec of the repository: each criterion in force either has a graph or is named in the realization's
 list of untraced criteria, no graph or entry names a criterion that is not in force, and no section holds no edge.
 Which criteria are in force, which have a graph, and which are listed is
@@ -20,12 +20,16 @@ edges stays with that check (`check.spec.md`).
 - A1 (induced, from `trace.ts`) The repository's `verify`, which runs `check:trace` over every design spec, so a change
   that leaves a criterion in force untraced and unlisted fails.
 - A2 (induced, from `trace.ts`) The Council, which runs it by hand over a design spec and its realization.
+- A3 (directed, the Council 2026-12-14, Q32 O79, from parent R254) `code-controller`'s Write, which runs it over the
+  feature it wrote a realization for, before it returns, and fixes each problem it lists (`code-controller.spec.md`
+  E133), so the rule holds in any repository that uses SDD.
 
 ## Use cases
 
-### UC1 — Check that each criterion in force is graphed or listed untraced (A1, A2)
+### UC1 — Check that each criterion in force is graphed or listed untraced (A1, A2, A3)
 
-- **Trigger:** `pnpm check:trace`, as part of `verify`, or the Council or a Builder checking a realization.
+- **Trigger:** `pnpm check:trace`, as part of `verify`, `code-controller`'s Write before it returns, or the Council
+  checking a realization.
 - **Entry node:** `T` in the trace flowchart.
 - **Entry points:** `select.mjs --trace [<feature>] [--root <dir>] [--verbose]` (primary).
 - **Inputs:** a feature's key, or none for every design spec (E11), and the root holding `.agents/spec/`; the key

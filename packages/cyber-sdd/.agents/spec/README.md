@@ -676,13 +676,13 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   the edge as R169 says. The Builder that writes the test attests by that name that the test decides the edge; the
   judge that grades the piece (R246) grades whether it does, and the edge check does not. An eval case
   stays the coverage for an edge that needs a model's behavior.
-- R254 (directed, the Council 2026-12-13, F4b: "check:edges ok, fix it"; revised by the Council 2026-12-14, D7, D8; from UC*, G6, A1; serves R112, R190, R195): The repository's
-  verify fails unless each criterion in force (not retired) under the Criteria of each design spec in the repository
-  either has a collaboration graph in that spec's realization, keyed by its citation ID (R195), or is named in that
-  realization's list of untraced criteria. That list is a list of criterion IDs the check reads, not prose. Verify
-  also fails when a collaboration graph or an untraced entry names no criterion in force, or when a realization's
-  section for a criterion holds no edge. The form of the realization's sections and of the list is the check's
-  functional spec's.
+- R254 (directed, the Council 2026-12-13, F4b: "check:edges ok, fix it"; revised by the Council 2026-12-14, D7, D8; revised by the Council 2026-12-14, Q32 O79; from UC*, G6, A1; serves R112, R190, R195): In any
+  repository that uses SDD, each criterion in force (not retired) under the Criteria of each design spec either has a
+  collaboration graph in that spec's realization, keyed by its citation ID (R195), or is named in that realization's
+  list of untraced criteria. That list is a list of criterion IDs the check reads, not prose. No collaboration graph or
+  untraced entry names a criterion not in force, and no realization's section for a criterion holds no edge.
+  `code-controller`'s Write checks this before it returns and fixes what fails, and the repository's verify fails on
+  it. The form of the realization's sections and of the list is the check's functional spec's.
 
 #### Judges and the Oracle
 

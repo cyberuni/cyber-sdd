@@ -13,6 +13,9 @@ split (parent R209). An edge's tests are the eval cases of the called piece, car
 
 The pieces are the `sdd` entry point, which holds `/sdd:sdd save` and `/sdd:sdd resume`, and `repobuddy:checkpoint`, which it saves and resumes through.
 
+Every design criterion of the session spec has a collaboration graph below, so the file lists no untraced criterion
+(parent R254).
+
 ## session#R41
 
 - R41-E1 (induced, from mapping.md R41) Council -> sdd: [sdd UC5](../../../skills/sdd/sdd.spec.md#uc5--save-the-work-on-a-feature-a1). Tests: sdd cases `save-record`.
@@ -68,7 +71,3 @@ The pieces are the `sdd` entry point, which holds `/sdd:sdd save` and `/sdd:sdd 
 ## session#R52
 
 - R52-E1 (induced, from mapping.md R52) Council -> sdd: [sdd UC6](../../../skills/sdd/sdd.spec.md#uc6--resume-the-work-on-a-feature-a1). Tests: sdd cases `resume-none`.
-
-## Untraced
-
-None: every design criterion of the session spec has a collaboration graph above (12 criteria, 20 edges).

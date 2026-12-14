@@ -13,6 +13,9 @@ statement-line form of parent R199: an ID, a state, and the text, which names th
 the called piece's intent part with a link. The edges are induced, since the Architect reads them off how the code is
 split (parent R209). An edge's tests are the eval cases of the called piece, carried over from the retired `mapping.md`.
 
+Every design criterion of the implement spec has a collaboration graph below, so the file lists no untraced criterion
+(parent R254).
+
 ## implement#R100
 
 - R100-E1 (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227) sdd -> implement: [implement UC10](../../../skills/implement-workflow/implement-workflow.spec.md#uc10--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement-workflow cases `create-oracle-finding`.
@@ -37,7 +40,3 @@ split (parent R209). An edge's tests are the eval cases of the called piece, car
 - R102-E9 (induced, from src/verdicts/read.ts markStaleness) code -> script `src/verdicts`: [read UC1](../../../src/verdicts/read.spec.md#uc1--decide-whether-the-rows-of-a-record-still-stand-a1-a2). Tests: vitest tests `src/verdicts/read.test.ts#E1`, `src/verdicts/read.test.ts#E2`, `src/verdicts/read.test.ts#E3`, `src/verdicts/read.test.ts#E4`.
 - R102-E10 (induced, from src/verdicts/verdicts.ts decideGate) code -> script `src/verdicts`: [verdicts UC6](../../../src/verdicts/verdicts.spec.md#uc6--decide-a-whole-gate-in-one-call-a1). Tests: vitest tests `src/verdicts/verdicts.test.ts#E18`, `src/verdicts/verdicts.test.ts#E19`, `src/verdicts/verdicts.test.ts#E20`.
 - R102-E11 (induced, from src/realization/serves.ts serves) code -> script `src/realization`: [serves UC1](../../../src/realization/serves.spec.md#uc1--name-the-design-criteria-a-piece-or-a-test-serves-a1-a2). Tests: vitest tests `src/realization/serves.test.ts#E1`, `src/realization/serves.test.ts#E2`, `src/realization/serves.test.ts#E3`, `src/realization/serves.test.ts#E4`, `src/realization/serves.test.ts#E5`, `src/realization/serves.test.ts#E6`, `src/realization/serves.test.ts#E7`.
-
-## Untraced
-
-None: every design criterion of the implement spec has a collaboration graph above (3 criteria, 16 edges).

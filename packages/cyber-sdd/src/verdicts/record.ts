@@ -162,7 +162,7 @@ export function recordName(file: string): string {
 }
 
 /** The Judge cell the retired in-session fallback wrote: it names no judge, so it is no judged pass (E30, read E16). */
-export const NOT_A_JUDGE = 'self-judged'
+const NOT_A_JUDGE = 'self-judged'
 
 /** Whether a Judge cell names a spec judge's model, the only judged pass (E30, read E16). */
 export function namesJudge(judge: string | undefined): judge is string {

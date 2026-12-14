@@ -210,9 +210,11 @@ function recordName(file) {
 	const base = basename(file);
 	return base === "verdicts.md" ? basename(dirname(resolve(file))) : base.replace(/\.verdicts\.md$/, "");
 }
+/** The Judge cell the retired in-session fallback wrote: it names no judge, so it is no judged pass (E30, read E16). */
+const NOT_A_JUDGE = "self-judged";
 /** Whether a Judge cell names a spec judge's model, the only judged pass (E30, read E16). */
 function namesJudge(judge) {
-	return judge !== void 0 && judge !== "" && judge !== "self-judged";
+	return judge !== void 0 && judge !== "" && judge !== NOT_A_JUDGE;
 }
 /** A spec path given from `root`, as the record's folder reads it (E29). */
 function specFrom(root, home, spec) {

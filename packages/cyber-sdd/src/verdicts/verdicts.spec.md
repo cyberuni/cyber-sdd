@@ -95,7 +95,7 @@ flowchart TD
   R -->|E3: none mapped| un[unevaluated and untraced]
   R -->|E4: the Oracle marked the coverage thin| th[unevaluated and thin, whatever the verdicts]
   G([Verdicts over the touched criteria])
-  G -->|E5: each is holds, known-failing, or known-issue| gp[The gate passes]
+  G -->|E5: each is holds, known-failing, known-issue, or declined| gp[The gate passes]
   G -->|E6: any other| gb[The gate fails, naming those verdicts]
   F([A failing criterion and its base verdict])
   F -->|E7: holds| ch[The change's own failure]
@@ -120,16 +120,16 @@ flowchart TD
 ```
 
 - E1 (directed, from parent R174): a design criterion reads the worst verdict mapped to it, in the order `strained`,
-  `flaky`, `unevaluated`, `declined`, then `known-failing` and `known-issue`, then `holds`, whatever order they arrive
-  in.
+  `flaky`, `unevaluated`, then `declined`, then `known-failing` and `known-issue`, then `holds`, whatever order they
+  arrive in.
 - E2 (directed, from parent R181): `known-issue` ranks just above `known-failing`, so a mix of the two reads
   `known-issue` and is still listed on resume.
 - E3 (directed, from parent R112, R174): a design criterion with no mapping row reads `unevaluated` and untraced.
 - E4 (directed, from parent R185): a row marked thin reads `unevaluated` whatever its verdicts, is traced, and does not
   pass the gate.
-- E5 (directed, from parent R112, R172, R173, `code-controller.spec.md` E46, E60): `holds`, `known-failing`, and `known-issue` pass the gate, and an empty
+- E5 (directed, from parent R112, R172, R173, `code-controller.spec.md` E46, E49, E60; revised by the Council 2026-12-14, Q19 O50, from parent K9, R177, R210): `holds`, `known-failing`, `known-issue`, and `declined` pass the gate, and an empty
   gate passes.
-- E6 (directed, from parent R112, R172, `code-controller.spec.md` E47 to E49, E59): `strained`, `flaky`, `unevaluated`, and `declined` do not pass, so the gate
+- E6 (directed, from parent R112, R172, `code-controller.spec.md` E47, E48, E59; revised by the Council 2026-12-14, Q19 O50, from parent K9): `strained`, `flaky`, and `unevaluated` do not pass, so the gate
   fails and names them.
 - E7 (directed, from parent R13, `code-controller.spec.md` E38): a criterion that held at the base fails because of the change.
 - E8 (directed, from parent R13, `code-controller.spec.md` E37): a criterion that was `strained` or `known-failing` at the base was already failing.
@@ -149,7 +149,7 @@ flowchart TD
 - E17 (induced, from parent R177): with any other standing verdict, or none, the run decides.
 - E18 (induced, from `code-controller.spec.md` E50) the gate passes only when the project's verify or test script passes,
   so a call that says the script failed fails the gate whatever the verdicts are, and says so.
-- E19 (induced, from `code-controller.spec.md` E57, E58, E62, parent R177, R182) a criterion with a standing row is decided by E14 to E17 first, and the verdict that gives is the
-  criterion's verdict at the gate, so a `declined` row fails the gate and a `known-issue` row passes it.
+- E19 (induced, from `code-controller.spec.md` E57, E58, E62, parent R177, R182; revised by the Council 2026-12-14, Q19 O50, from parent K9) a criterion with a standing row is decided by E14 to E17 first, and the verdict that gives is the
+  criterion's verdict at the gate, so a `declined` row and a `known-issue` row each pass it, whatever the run gave.
 - E20 (assumed) a call with no `--script` and no `--row` answers as E5 and E6 do, with `passes` and `blocking` alone, so
   the callers that pass verdicts only read what they read before.

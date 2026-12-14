@@ -50,11 +50,14 @@ describe('roll-up (R174, R181, C17)', () => {
 })
 
 describe('gate (K9, R112, R172, R173)', () => {
-	it('E5: K9: holds, known-failing, and known-issue pass', () => {
-		for (const v of ['holds', 'known-failing', 'known-issue'] as const) expect(passesGate(v)).toBe(true)
+	it('E5: K9: holds, known-failing, known-issue, and declined pass', () => {
+		for (const v of ['holds', 'known-failing', 'known-issue', 'declined'] as const) expect(passesGate(v)).toBe(true)
 	})
-	it('E6: K9: unevaluated, strained, flaky, and declined do not pass', () => {
-		for (const v of ['unevaluated', 'strained', 'flaky', 'declined'] as const) expect(passesGate(v)).toBe(false)
+	it('E5: K9, R177: a declined criterion does not block the gate', () => {
+		expect(gate(['holds', 'declined'])).toEqual({ passes: true, blocking: [] })
+	})
+	it('E6: K9: unevaluated, strained, and flaky do not pass', () => {
+		for (const v of ['unevaluated', 'strained', 'flaky'] as const) expect(passesGate(v)).toBe(false)
 	})
 	it('E6: R172: a flaky criterion blocks the gate', () => {
 		expect(gate(['holds', 'flaky'])).toEqual({ passes: false, blocking: ['flaky'] })
@@ -156,8 +159,10 @@ describe('a whole gate in one call (E50, R177, R182)', () => {
 			{ verdict: 'known-issue', run: 'strained' },
 			{ verdict: 'holds', run: 'holds', cleared: 'known-issue' },
 		])
-		const declined = decideGate({ rows: [{ standing: 'declined', run: 'holds' }] })
-		expect(declined).toMatchObject({ passes: false, blocking: ['declined'] })
+		for (const run of ['holds', 'strained'] as const) {
+			const declined = decideGate({ rows: [{ standing: 'declined', run }], scriptPassed: true })
+			expect(declined).toMatchObject({ passes: true, blocking: [], rows: [{ verdict: 'declined', run }] })
+		}
 	})
 	it('E19: a row with no standing verdict takes the run', () => {
 		expect(decideGate({ rows: [{ standing: 'none', run: 'flaky' }] })).toMatchObject({

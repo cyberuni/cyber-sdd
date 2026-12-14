@@ -185,8 +185,8 @@ cannot become a test, or whose test would change, to the caller.
   had its check run on its own `flakyReruns` times in a row: it left `flaky` only when every run passed, and the
   gate did not pass while any referenced criterion stayed `flaky`.
 - **C11.** No criterion got `declined` or `known-issue` from the run: a declined criterion stayed `declined` with the
-  run's verdict recorded beside it, and a failing criterion the Council marked `known-issue` stayed `known-issue` and
-  did not fail the gate.
+  run's verdict recorded beside it, a failing criterion the Council marked `known-issue` stayed `known-issue`, and
+  neither failed the gate.
 - **C12.** Each verdict row names the test or eval case it records.
 - **C13.** On Write with a deletion, other features' documents that referred to the deleted feature were updated, and
   those changes were returned with the changes to their code and tests.

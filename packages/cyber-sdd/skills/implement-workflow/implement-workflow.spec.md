@@ -319,16 +319,16 @@ A gate reads the verdict of each criterion the change touched; the workflow deci
 ```mermaid
 flowchart TD
   Gv([A touched criterion's verdict at a gate])
-  Gv -->|E91: holds, known-failing, or known-issue| pass[It passes the gate]
+  Gv -->|E91: holds, known-failing, known-issue, or declined| pass[It passes the gate]
   Gv -->|E92: flaky| fl[It does not pass, and the gate fails]
-  Gv -->|E93: strained, unevaluated, or declined| fail[It does not pass, and the gate fails]
+  Gv -->|E93: strained or unevaluated| fail[It does not pass, and the gate fails]
   Jp([The judge's verdict on a changed piece, from code-controller])
   Jp -->|E153: strained| fail
   Jp -->|E153: holds| pass
 ```
 
-- E91 (directed, the Council 2026-12-01, Q98, from parent K9, R173): a criterion that holds, is known-failing, or is a
-  known issue the Council accepted passes the gate.
+- E91 (directed, the Council 2026-12-01, Q98, from parent K9, R173; revised by the Council 2026-12-14, Q19 O50, from parent K9, R177): a criterion that holds, is known-failing, is a
+  known issue the Council accepted, or is declined by the Council passes the gate.
 - E92 (directed, the Council 2026-12-01, Q92, from parent R172): a `flaky` criterion, whose check gives different
   results on an unchanged state, does not pass the gate.
 - E93 (induced, from parent K9): a criterion of any other verdict does not pass the gate.

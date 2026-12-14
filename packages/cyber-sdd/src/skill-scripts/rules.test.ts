@@ -345,7 +345,7 @@ describe('rules.mjs check, gate, stale --file, known-issues, and compare', () =>
 			passes: false,
 			scriptFailed: true,
 		})
-		expect(JSON.parse(run(cwd, 'gate', '--row', 'declined:holds').out)).toMatchObject({ blocking: ['declined'] })
+		expect(JSON.parse(run(cwd, 'gate', '--row', 'declined:strained').out)).toMatchObject({ passes: true, blocking: [] })
 		expect(run(cwd, 'gate', '--script', 'maybe').code).toBe(2)
 		expect(run(cwd, 'gate', '--row', 'declined').code).toBe(2)
 	})
@@ -420,13 +420,23 @@ describe('rules.mjs roll-up, gate, already-failing, and flaky as commands (src/v
 		expect(JSON.parse(ok.out)).toEqual({ passes: true, blocking: [] })
 		const no = call(cwd, 'gate', 'holds', 'declined', 'unevaluated')
 		expect(no.code).toBe(0)
-		expect(JSON.parse(no.out)).toEqual({ passes: false, blocking: ['declined', 'unevaluated'] })
+		expect(JSON.parse(no.out)).toEqual({ passes: false, blocking: ['unevaluated'] })
 		expect(JSON.parse(call(cwd, 'gate').out)).toEqual({ passes: true, blocking: [] })
 	})
 	it('UC2: gate reads --script and repeated --row, and rejects each malformed one with exit 2', () => {
-		const r = call(cwd, 'gate', '--script', 'pass', '--row', 'declined:holds', '--row', 'known-issue:strained', 'holds')
+		const r = call(
+			cwd,
+			'gate',
+			'--script',
+			'pass',
+			'--row',
+			'declined:holds',
+			'--row',
+			'known-issue:strained',
+			'unevaluated',
+		)
 		expect(r.code).toBe(0)
-		expect(JSON.parse(r.out)).toMatchObject({ passes: false, blocking: ['declined'] })
+		expect(JSON.parse(r.out)).toMatchObject({ passes: false, blocking: ['unevaluated'] })
 		expect(call(cwd, 'gate', '--script').code).toBe(2)
 		expect(call(cwd, 'gate', '--script', 'maybe').err).toContain('--script is pass or fail')
 		expect(call(cwd, 'gate', '--row', 'declined:holds:extra').code).toBe(2)

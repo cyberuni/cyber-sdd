@@ -33,9 +33,10 @@ export function rollUp(mapped: readonly Verdict[], thin = false): RollUp {
 	return { verdict, untraced: false, thin: false }
 }
 
-const PASSING: ReadonlySet<Verdict> = new Set<Verdict>(['holds', 'known-failing', 'known-issue'])
+const PASSING: ReadonlySet<Verdict> = new Set<Verdict>(['holds', 'known-failing', 'known-issue', 'declined'])
 
-// K9, R112, R172, R173: only `holds`, `known-failing`, and `known-issue` pass a gate.
+// K9, R112, R172, R173, R177, R210: only `holds`, `known-failing`, `known-issue`, and `declined` pass a gate. The last
+// two only the Council gives (the Council 2026-12-14, Q19 O50).
 export function passesGate(verdict: Verdict): boolean {
 	return PASSING.has(verdict)
 }
@@ -88,7 +89,8 @@ export function nextVerdict(standing: Verdict | 'none', run: Verdict): NextRow {
 }
 
 // E50, R177, R182, R173: a gate decided in one call. A standing row is decided first, as `nextVerdict` says, and its
-// verdict joins the others; the gate passes only when the project's script passed too, when it says so.
+// verdict joins the others, so a `declined` row passes whatever its run gave; the gate passes only when the project's
+// script passed too, when it says so.
 export function decideGate(input: {
 	verdicts?: readonly Verdict[]
 	rows?: readonly GateRow[]

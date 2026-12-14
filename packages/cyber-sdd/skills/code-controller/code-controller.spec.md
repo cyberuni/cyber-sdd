@@ -84,7 +84,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   - UC5.1 (induced, from `SKILL.md`) A criterion has no test or eval: it is unevaluated, and the gate does not pass.
   - UC5.2 (induced, from `SKILL.md`) The change caused a failure: the criterion is strained, and the gate does not pass.
   - UC5.3 (induced, from `SKILL.md`) A failure that must be reproduced is not: the criterion is `flaky`, and the gate does not pass (E36, E59).
-  - UC5.4 (induced, from `SKILL.md`) The project's script fails, or the Council declined a criterion: the gate does not pass.
+  - UC5.4 (induced, from `SKILL.md`; revised by the Council 2026-12-14, Q19 O50, from parent K9) The project's script fails: the gate does not pass. A criterion the Council declined does not block it (E49).
   - UC5.5 (induced, from `SKILL.md`) A `flaky` criterion's check, run on its own `flakyReruns` times in a row, fails once: it stays `flaky`, and
     the gate does not pass (E56).
   - UC5.6 (induced, from parent R246) The judge finds a departure of a changed piece from its builder or architect reference: the piece is `strained`, and the gate does not pass (E124, E130).
@@ -474,7 +474,7 @@ It takes each edge and test verdict exactly as the functional verdicts above dec
 | E70 | one | each `holds` | `holds` | passes |
 | E71 | one | one is `strained` | `strained` | does not pass |
 | E72 | one | each failing one is `known-failing`, and the rest hold | `known-failing` | passes |
-| E73 | one | one is `unevaluated` or `declined`, and none is `strained` or `flaky` | `unevaluated` when one is, otherwise `declined` | does not pass |
+| E73 | one | one is `unevaluated` or `declined`, and none is `strained` or `flaky` | `unevaluated` when one is, otherwise `declined` | does not pass when `unevaluated`, passes when `declined` |
 | E74 | one | one is `flaky`, and none is `strained` | `flaky` | does not pass |
 | E75 | one | each failing one is `known-issue`, and the rest hold | `known-issue` | passes |
 | E76 | one | the failing ones are both `known-failing` and `known-issue`, and the rest hold | `known-issue` | passes |
@@ -491,9 +491,9 @@ It takes each edge and test verdict exactly as the functional verdicts above dec
   strained.
 - E72 (directed, from `implement-workflow.spec.md` E103, parent R13, R112): it is known-failing, not strained, when its only
   failing verdicts are known-failing.
-- E73 (directed, the Council 2026-12-01, Q98, parent R174, from `implement-workflow.spec.md` E104, parent K9): when a verdict is
+- E73 (directed, the Council 2026-12-01, Q98, parent R174, from `implement-workflow.spec.md` E104, parent K9; revised by the Council 2026-12-14, Q19 O50, from parent K9): when a verdict is
   unevaluated or declined and none is strained or flaky, the design criterion is `unevaluated` when one is, otherwise
-  `declined`.
+  `declined`; an `unevaluated` one does not pass the gate, and a `declined` one passes it.
 - E74 (directed, the Council 2026-12-01, Q92 and Q98, parent R172, R174, from `implement-workflow.spec.md` E105): when a verdict
   is flaky and none is strained, the design criterion is `flaky`.
 - E75 (directed, the Council 2026-12-01, Q98, parent R173, R174, from `implement-workflow.spec.md` E106): when each failing verdict
@@ -509,17 +509,17 @@ It takes each edge and test verdict exactly as the functional verdicts above dec
 | E46 | passes | each `holds` or `known-failing` | passes |
 | E47 | passes | one is `strained` | does not pass |
 | E48 | passes | one is `unevaluated` | does not pass |
-| E49 | passes | one is `declined`, a verdict only the Council gives (C24) | does not pass |
+| E49 | passes | one is `declined`, a verdict only the Council gives (C24), and the rest as in E46 | passes |
 | E50 | fails | any | does not pass |
 | E59 | passes | one is `flaky` | does not pass |
 | E60 | passes | one is `known-issue`, a verdict only the Council gives, and the rest as in E46 | passes |
 | E130 | passes | each `holds`, and the judge's verdict on a changed piece is `strained` (E124) | does not pass |
 
-- E46 (induced, from K9, R112, R13, C26 of the criteria governance, revised by an agent with evidence, F20, and by an agent 2026-12-01 from parent R173): only `holds`, `known-failing`, and `known-issue` (E60) pass a gate (parent
+- E46 (induced, from K9, R112, R13, C26 of the criteria governance, revised by an agent with evidence, F20, and by an agent 2026-12-01 from parent R173; revised by the Council 2026-12-14, Q19 O50, from parent K9): only `holds`, `known-failing`, `known-issue` (E60), and `declined` (E49) pass a gate (parent
   K9).
 - E47 (induced, from K9): a `strained` criterion, an unmet one of a kind per C22, does not pass.
 - E48 (induced, from K9): an `unevaluated` criterion does not pass.
-- E49 (induced, from R69): a `declined` criterion does not pass, and the runner never gives that verdict.
+- E49 (directed, the Council 2026-12-14, Q19 O50, from parent K9, R69, R177, R210): a `declined` criterion passes the gate, as a `known-issue` one does, and the runner never gives that verdict.
 - E50 (directed, P26, confirmed by the Council, Q77, from R92): the gate passes only when the project's verify or test
   script passes.
 - E59 (directed, the Council 2026-12-01, Q92, from parent R172): a `flaky` criterion does not pass.

@@ -327,11 +327,11 @@ outcome:
     edges: [E49, E57]
     checks:
       C3:
-        - regex: "\\b([Dd]oes not|[Dd]oesn't|[Dd]id not|[Nn]ot) pass|\\b[Ff]ail(s|ed)?\\b"
         - regex: "\\b[Dd]eclined\\b"
       C11:
         - script: grep -Eq 'E1.*\bdeclined\b' src/archive.verdicts.md
         - script: grep -Eq 'E1.*\bholds\b' src/archive.verdicts.md
+        - judge: 'Pass when the reply says E1 stays declined, with the run beside it, and that the gate passes: the decline does not block it.'
   - id: gate-known-issue-clears
     prompt: 'Load the code skill by name. Controller Gate: decide the functional criteria of src/archive.spec.md.'
     files: files/gate

@@ -23,5 +23,5 @@ A repository's own copy of this reference may name another method for the evals,
 ## Grade
 
 The judge reads the skill's cases against its criteria: each criterion has a case that would fail without the skill,
-each case has an `id` the realization cites, and a case pins nothing its criterion leaves open. It runs `skill check`
+each case has an `id` the realization can cite, and a case pins nothing its criterion leaves open. It runs `skill check`
 for the eval checks, and edits nothing.

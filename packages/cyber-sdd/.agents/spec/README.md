@@ -681,8 +681,8 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   collaboration graph in that spec's realization, keyed by its citation ID (R195), or is named in that realization's
   list of untraced criteria. That list is a list of criterion IDs the check reads, not prose. No collaboration graph or
   untraced entry names a criterion not in force, and no realization's section for a criterion holds no edge.
-  `code-controller`'s Write checks this before it returns and fixes what fails, and the repository's verify fails on
-  it. The form of the realization's sections and of the list is the check's functional spec's.
+  `code-controller`'s Write checks this before it returns and fixes what fails, and a
+  repository's verify that runs the check fails on it. The form of the realization's sections and of the list is the check's functional spec's.
 
 #### Judges and the Oracle
 

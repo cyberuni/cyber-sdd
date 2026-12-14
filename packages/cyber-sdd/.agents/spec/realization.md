@@ -320,7 +320,7 @@ or while a graph or an entry names a criterion that is not in force (R254); the 
 
 ## parent#R254
 
-- R254-E1 (induced, from package.json check:trace and src/realization/trace.ts checkTrace) verify -> script `src/realization`: [trace UC1](../../src/realization/trace.spec.md#uc1--check-that-each-criterion-in-force-is-graphed-or-listed-untraced-a1-a2). Tests: vitest tests `src/realization/trace.test.ts#E1`, `src/realization/trace.test.ts#E2`, `src/realization/trace.test.ts#E3`, `src/realization/trace.test.ts#E4`, `src/realization/trace.test.ts#E5`, `src/realization/trace.test.ts#E6`, `src/realization/trace.test.ts#E7`, `src/realization/trace.test.ts#E8`, `src/realization/trace.test.ts#E9`.
+- R254-E1 (induced, from package.json check:trace and src/realization/trace.ts checkTraces) verify -> script `src/realization`: [trace UC1](../../src/realization/trace.spec.md#uc1--check-that-each-criterion-in-force-is-graphed-or-listed-untraced-a1-a2). Tests: vitest tests `src/realization/trace.test.ts#E1`, `src/realization/trace.test.ts#E2`, `src/realization/trace.test.ts#E3`, `src/realization/trace.test.ts#E4`, `src/realization/trace.test.ts#E5`, `src/realization/trace.test.ts#E6`, `src/realization/trace.test.ts#E7`, `src/realization/trace.test.ts#E8`, `src/realization/trace.test.ts#E9`, `src/realization/trace.test.ts#E10`, `src/realization/trace.test.ts#E11`.
 
 ## Untraced
 

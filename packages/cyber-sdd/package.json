@@ -32,7 +32,7 @@
 		"check:scripts": "universal-plugin plugin build --check",
 		"check:edges": "node skills/code-controller/scripts/uncovered-edges.mjs",
 		"check:call-shape": "node skills/code-controller/scripts/call-shape.mjs",
-		"check:trace": "node skills/code-controller/scripts/select.mjs --trace parent --verbose",
+		"check:trace": "node skills/code-controller/scripts/select.mjs --trace --verbose",
 		"dev": "tsx src/cli.ts",
 		"test": "vitest run src",
 		"typecheck": "tsc --noEmit",

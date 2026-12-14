@@ -1,14 +1,15 @@
 // Checks that each criterion in force of a design spec has a collaboration graph in its realization or is named in the
-// realization's list of untraced criteria, and that no graph or entry names a criterion not in force (trace.spec.md,
-// parent R254). It reads the files and edits nothing; whether a graph is the right one stays with the Architect.
-import { existsSync, readFileSync } from 'node:fs'
+// realization's list of untraced criteria, that no graph or entry names a criterion not in force, and that no section
+// holds no edge, over one design spec or every one (trace.spec.md, parent R254). It reads the files and edits nothing;
+// whether a graph is the right one stays with the Architect.
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, posix } from 'node:path'
 import { read, section } from '../spec/markdown.js'
 import { isStatementLine, parseStatement, statementAt } from '../spec/statement.js'
 import { parseRealization, RealizationError } from './parse.js'
 import { specDir } from './read.js'
 
-type ProblemKind = 'no-spec' | 'no-file' | 'malformed' | 'unlisted' | 'not-in-force' | 'graphed-and-listed'
+type ProblemKind = 'no-spec' | 'malformed' | 'unlisted' | 'not-in-force' | 'graphed-and-listed' | 'no-edge'
 
 type Problem = { kind: ProblemKind; criterion?: string; message: string }
 
@@ -91,11 +92,8 @@ export function checkTrace(root: string, feature: string): TraceResult {
 		problems.push({ kind: 'no-spec', message: `${specRel} does not exist` })
 		return done()
 	}
-	if (!existsSync(join(root, rel))) {
-		problems.push({ kind: 'no-file', message: `${rel} does not exist` })
-		return done()
-	}
-	const text = readFileSync(join(root, rel), 'utf8')
+	// E5: a spec with no realization graphs and lists nothing, so each criterion in force is unlisted (E4).
+	const text = existsSync(join(root, rel)) ? readFileSync(join(root, rel), 'utf8') : ''
 	let sections: ReturnType<typeof parseRealization>
 	let entries: Entry[]
 	try {
@@ -112,6 +110,12 @@ export function checkTrace(root: string, feature: string): TraceResult {
 	const isGraphed = new Set(sections.filter((s) => s.edges.length > 0).map((s) => s.criterion))
 	const isListed = new Set(entries.map((e) => e.criterion))
 	for (const s of sections) {
+		if (s.edges.length === 0)
+			problems.push({
+				kind: 'no-edge',
+				criterion: s.criterion,
+				message: `${rel}:${s.line}: the section ${s.key} holds no edge: a collaboration graph has at least one`,
+			})
 		if (spec.inForce.has(s.criterion)) continue
 		problems.push({
 			kind: 'not-in-force',
@@ -148,8 +152,32 @@ export function checkTrace(root: string, feature: string): TraceResult {
 	return done()
 }
 
-/** The readable form of a result: one line of counts, then each problem. */
-export function describeTrace(result: TraceResult): string {
+export type TraceAllResult = { ok: boolean; traces: TraceResult[] }
+
+/**
+ * E11: the keys of every design spec under `root`: `parent` when `.agents/spec/` holds a README.md or a realization.md,
+ * then each folder under it that holds either, by name.
+ */
+export function designSpecs(root: string): string[] {
+	const base = join(root, '.agents/spec')
+	if (!existsSync(base)) return []
+	const holds = (dir: string) => existsSync(join(dir, 'README.md')) || existsSync(join(dir, 'realization.md'))
+	const folders = readdirSync(base, { withFileTypes: true })
+		.filter((e) => e.isDirectory() && e.name !== 'parent' && holds(join(base, e.name)))
+		.map((e) => e.name)
+		.sort()
+	return [...(holds(base) ? ['parent'] : []), ...folders]
+}
+
+/** Checks every design spec under `root`, each against its own realization; any problem in any of them fails all. */
+export function checkTraces(root: string): TraceAllResult {
+	const traces = designSpecs(root).map((feature) => checkTrace(root, feature))
+	return { ok: traces.every((t) => t.ok), traces }
+}
+
+/** The readable form of a result, or of every spec's: per spec, one line of counts, then each problem. */
+export function describeTrace(result: TraceResult | TraceAllResult): string {
+	if ('traces' in result) return result.traces.map(describeTrace).join('\n')
 	const head = `trace ${result.feature}: ${result.inForce.length} criteria in force, ${result.graphed.length} graphed, ${result.untraced.length} untraced`
 	return [head, ...result.problems.map((p) => p.message)].join('\n')
 }

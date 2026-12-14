@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { checkTrace } from './trace.js'
+import { checkTrace, checkTraces, designSpecs } from './trace.js'
 
 const script = resolve(import.meta.dirname, '../../skills/code-controller/scripts/select.mjs')
 
@@ -72,10 +72,11 @@ describe('each criterion in force is graphed or listed untraced (parent R254)', 
 		const unread = spec.replace('- R4 (tentative): four.', '- R4 (tentative four.')
 		expect(checkTrace(demo(good, unread), 'demo').inForce).toEqual(['R1', 'R2', 'R3', 'R4'])
 	})
-	it('E2: a section with an edge is a graph, and a section with no edge is not', () => {
+	it('E2: a section with an edge is a graph, and a section with no edge is not, and is a problem', () => {
 		expect(checkTrace(demo(good), 'demo').graphed).toEqual(['R1', 'R3'])
 		const empty = good.replace('## Untraced', '## demo#R2\n\n## Untraced').replace('- demo#R2\n', '')
-		expect(kinds(demo(empty))).toEqual(['unlisted:R2'])
+		expect(checkTrace(demo(empty), 'demo').graphed).toEqual(['R1', 'R3'])
+		expect(kinds(demo(empty))).toEqual(['no-edge:R2', 'unlisted:R2'])
 	})
 	it('E3: the untraced list is one "- <feature>#R<n>" per line under ## Untraced, and nothing else', () => {
 		expect(checkTrace(demo(good), 'demo').untraced).toEqual(['R2', 'R4'])
@@ -98,9 +99,9 @@ describe('each criterion in force is graphed or listed untraced (parent R254)', 
 		expect(r.problems.map((p) => p.kind)).toEqual(['unlisted'])
 		expect(r.problems[0]?.message).toMatch(/^\.agents\/spec\/demo\/README\.md:\d+: R2 is in force/)
 	})
-	it('E5: no spec, no realization, or a malformed line is one problem, and nothing else is checked', () => {
+	it('E5: no spec or a malformed line is one problem, and no realization graphs and lists nothing', () => {
 		expect(kinds(demo(good, null))).toEqual(['no-spec'])
-		expect(kinds(demo(undefined))).toEqual(['no-file'])
+		expect(kinds(demo(undefined))).toEqual(['unlisted:R1', 'unlisted:R2', 'unlisted:R3', 'unlisted:R4'])
 		const r = checkTrace(demo(realization([1], '').replace('## Untraced', '- not an edge\n\n## Untraced')), 'demo')
 		expect(r.problems).toHaveLength(1)
 		expect(r.problems[0]?.kind).toBe('malformed')
@@ -134,13 +135,58 @@ describe('each criterion in force is graphed or listed untraced (parent R254)', 
 		expect(clean.status).toBe(0)
 		expect(JSON.parse(clean.stdout)).toMatchObject({ ok: true, graphed: ['R1', 'R3'], untraced: ['R2', 'R4'] })
 	})
-	it('E8: the spec root of this package passes, so its realization is not a false alarm', () => {
-		const here = resolve(import.meta.dirname, '../..')
-		expect(checkTrace(here, 'parent').problems).toEqual([])
+	it('E9: a key that is not a feature key, or more than one key, is a usage error that prints nothing', () => {
+		for (const keys of [['Demo#R1'], ['demo', 'parent']]) {
+			const r = spawnSync(process.execPath, [script, '--root', demo(good), '--trace', ...keys], { encoding: 'utf8' })
+			expect(r.status).toBe(2)
+			expect(r.stdout).toBe('')
+		}
 	})
-	it('E9: a key that is not a feature key is a usage error that prints nothing', () => {
-		const r = spawnSync(process.execPath, [script, '--root', demo(good), '--trace', 'Demo#R1'], { encoding: 'utf8' })
-		expect(r.status).toBe(2)
-		expect(r.stdout).toBe('')
+	it('E10: a section holding no edge is a problem on its line, even when the criterion is listed', () => {
+		const listed = good.replace('## Untraced', '## demo#R2\n\n## Untraced')
+		const r = checkTrace(demo(listed), 'demo')
+		expect(r.problems.map((p) => `${p.kind}:${p.criterion}`)).toEqual(['no-edge:R2'])
+		expect(r.problems[0]?.message).toMatch(/realization\.md:\d+: the section demo#R2 holds no edge/)
+		const retired = good.replace('## Untraced', '## demo#R5\n\n## Untraced')
+		expect(kinds(demo(retired))).toEqual(['no-edge:R5', 'not-in-force:R5'])
+	})
+	it('E11: with no key, every design spec is checked against its own realization, and any problem fails all', () => {
+		const root = project({
+			'.agents/spec/README.md': spec,
+			'.agents/spec/realization.md': realization([1, 3], '- parent#R2\n- parent#R4\n').replaceAll('demo#', 'parent#'),
+			'.agents/spec/demo/README.md': spec,
+			'.agents/spec/demo/realization.md': good,
+			'.agents/spec/bare/README.md': spec,
+			'.agents/spec/plain/README.md': '# Plain\n\nNo criteria.\n',
+			'.agents/spec/governances/notes.md': '# Not a design spec\n',
+		})
+		expect(designSpecs(root)).toEqual(['parent', 'bare', 'demo', 'plain'])
+		const all = checkTraces(root)
+		expect(all.ok).toBe(false)
+		expect(all.traces.map((t) => [t.feature, t.problems.length])).toEqual([
+			['parent', 0],
+			['bare', 4],
+			['demo', 0],
+			['plain', 0],
+		])
+		const run = spawnSync(process.execPath, [script, '--root', root, '--trace'], { encoding: 'utf8' })
+		expect(run.status).toBe(1)
+		expect(JSON.parse(run.stdout).traces.map((t: { feature: string }) => t.feature)).toEqual([
+			'parent',
+			'bare',
+			'demo',
+			'plain',
+		])
+		writeFileSync(
+			join(root, '.agents/spec/bare/realization.md'),
+			realization([1, 2, 3, 4], '').replaceAll('demo', 'bare'),
+		)
+		const clean = spawnSync(process.execPath, [script, '--root', root, '--trace'], { encoding: 'utf8' })
+		expect(clean.status).toBe(0)
+		expect(JSON.parse(clean.stdout).ok).toBe(true)
+	})
+	it('E11: every design spec of this package passes, so its realizations are not a false alarm', () => {
+		const here = resolve(import.meta.dirname, '../..')
+		expect(checkTraces(here).traces.flatMap((t) => t.problems)).toEqual([])
 	})
 })

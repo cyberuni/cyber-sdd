@@ -679,14 +679,7 @@ function checkTrace(root, feature) {
 		});
 		return done();
 	}
-	if (!existsSync(join(root, rel))) {
-		problems.push({
-			kind: "no-file",
-			message: `${rel} does not exist`
-		});
-		return done();
-	}
-	const text = readFileSync(join(root, rel), "utf8");
+	const text = existsSync(join(root, rel)) ? readFileSync(join(root, rel), "utf8") : "";
 	let sections;
 	let entries;
 	try {
@@ -705,6 +698,11 @@ function checkTrace(root, feature) {
 	const isGraphed = new Set(sections.filter((s) => s.edges.length > 0).map((s) => s.criterion));
 	const isListed = new Set(entries.map((e) => e.criterion));
 	for (const s of sections) {
+		if (s.edges.length === 0) problems.push({
+			kind: "no-edge",
+			criterion: s.criterion,
+			message: `${rel}:${s.line}: the section ${s.key} holds no edge: a collaboration graph has at least one`
+		});
 		if (spec.inForce.has(s.criterion)) continue;
 		problems.push({
 			kind: "not-in-force",
@@ -735,8 +733,28 @@ function checkTrace(root, feature) {
 	untraced = [...isListed].filter((c) => spec.inForce.has(c) && !isGraphed.has(c)).sort(byNumber);
 	return done();
 }
-/** The readable form of a result: one line of counts, then each problem. */
+/**
+* E11: the keys of every design spec under `root`: `parent` when `.agents/spec/` holds a README.md or a realization.md,
+* then each folder under it that holds either, by name.
+*/
+function designSpecs(root) {
+	const base = join(root, ".agents/spec");
+	if (!existsSync(base)) return [];
+	const holds = (dir) => existsSync(join(dir, "README.md")) || existsSync(join(dir, "realization.md"));
+	const folders = readdirSync(base, { withFileTypes: true }).filter((e) => e.isDirectory() && e.name !== "parent" && holds(join(base, e.name))).map((e) => e.name).sort();
+	return [...holds(base) ? ["parent"] : [], ...folders];
+}
+/** Checks every design spec under `root`, each against its own realization; any problem in any of them fails all. */
+function checkTraces(root) {
+	const traces = designSpecs(root).map((feature) => checkTrace(root, feature));
+	return {
+		ok: traces.every((t) => t.ok),
+		traces
+	};
+}
+/** The readable form of a result, or of every spec's: per spec, one line of counts, then each problem. */
 function describeTrace(result) {
+	if ("traces" in result) return result.traces.map(describeTrace).join("\n");
 	return [`trace ${result.feature}: ${result.inForce.length} criteria in force, ${result.graphed.length} graphed, ${result.untraced.length} untraced`, ...result.problems.map((p) => p.message)].join("\n");
 }
 // src/skill-scripts/cli.ts
@@ -793,6 +811,7 @@ function run(argv) {
 	const { flags, rest } = parse(argv, [
 		"touches",
 		"serves",
+		"trace",
 		"verbose",
 		"edges"
 	]);
@@ -809,9 +828,8 @@ function run(argv) {
 			return result;
 		}
 		if (flags.has("trace")) {
-			const feature = flags.get("trace")?.[0];
-			if (!/^[a-z][a-z0-9-]*$/.test(feature)) throw new UsageError("--trace takes a feature key, such as parent");
-			const result = checkTrace(root, feature);
+			if (rest.length > 1 || !rest.every((f) => /^[a-z][a-z0-9-]*$/.test(f))) throw new UsageError("--trace takes at most one feature key, such as parent");
+			const result = rest.length === 0 ? checkTraces(root) : checkTrace(root, rest[0]);
 			if (verbose) process.stderr.write(`${describeTrace(result)}\n`);
 			if (!result.ok) throw new Failed(result);
 			return result;

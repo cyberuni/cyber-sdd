@@ -53,12 +53,12 @@ Moved from [implement](implement/README.md) unchanged, with their states and IDs
   induced one with a newer induction, an assumed one freely.
 - K8 (directed) Middle: the statements between a feature's goals and its result: its use cases, extensions, and
   criteria.
-- K9 (approved, revised by the Council, F18 and P30, 2026-11-30; revised by the Council 2026-12-13, F5: "A finding from the cold judge (K16, R246) on a changed piece blocks the gate as a `strained` verdict does.") Complete change: committed work in which every rung
+- K9 (approved, revised by the Council, F18 and P30, 2026-11-30; revised by the Council 2026-12-13, F5; revised by the Council 2026-12-14, Q19 O50) Complete change: committed work in which every rung
   it touches passes its gate, and every statement induced from the work is reconciled with the spec. A gate is the
   check that the work beneath a rung meets that rung's criteria; it is decided from verdicts, never from an agent's
   judgment of the spec. Which verdicts each gate reads is set by R112. A rung passes its gate when every criterion of
-  it that the change touches holds by those verdicts, is known-failing (already failing at the change's base), or is a
-  known issue the Council accepted (R173). A finding from the cold judge (K16, R246) on a changed piece blocks the gate
+  it that the change touches holds by those verdicts, is known-failing (already failing at the change's base), is a
+  known issue the Council accepted (R173), or is declined by the Council (R177, R210). A finding from the cold judge (K16, R246) on a changed piece blocks the gate
   as a `strained` verdict does. Each
   verdict records the commit its check ran at; a verdict reads as unevaluated, not as passed, once a later commit has
   changed the criterion's inputs: its spec text, its code in the realization (R190), or its check (R196), except a `declined` or `known-issue` row, which stands until its criterion's own statement changes (R215). Publishing the change for
@@ -429,9 +429,11 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
 - R179 (directed, the Council 2026-12-01, Q108; serves R67): When two tentative statements conflict and nothing
   carries evidence that either is wrong, neither changes; the conflict is written under the spec's Open questions and
   the spec is not ready until the Council answers.
-- R180 (directed, the Council 2026-12-01, F36; revised by the Council, Q152 O164, 2026-12-03; from UC2.3, UC3.4, K5, K7): When two
+- R180 (directed, the Council 2026-12-01, F36; revised by the Council, Q152 O164, 2026-12-03; revised by the Council 2026-12-14, Q18 O47; from UC2.3, UC3.4, K5, K7): When two
   induced statements conflict, or two assumed ones, the older one is changed and the newer one wins; for induced
-  statements this is K5's newer induction. It does not govern two tentative statements: K7 and R179 do.
+  statements this is K5's newer induction. It does not govern two tentative statements: K7 and R179 do. When two
+  unsettled statements of different states conflict, the one K7 lets an agent override more freely yields; where
+  neither may override the other, the conflict goes under Open questions, as R179 says.
 - R187 (directed, the Council 2026-12-01, Q126: "they can be both. The intent is what Council focus on, and the intent can be used as criteria as is if the message is clear"; the Council's follow-up: "We can recite it, and especially if we go through use cases -> decision graph -> criteria"; serves R1; from UC*, G11; the Council 2026-12-13, Q13 O28): A goal placed by R1 whose words alone let a reader decide whether a result meets it is a criterion
   as it stands: it gets a verdict as any criterion does, and the gate reads it (K9). A goal whose words do not decide
   that gets no verdict of its own; it is met through the criteria derived from it through the use cases and the
@@ -570,7 +572,7 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   relations between them.
   For each design criterion it holds a collaboration graph over pieces. Each
   edge cites a piece's intent part or carries an integration test. It replaces `mapping.md`, and the black-box tests
-  R112 named move into it. A feature of one piece may inline it. Evidence for the name:
+  R112 named move into it. Every feature has a `realization.md` (revised by the Council 2026-12-14, Q20 O52). Evidence for the name:
   [`.research/use-case-realization/conclusion.md`](../../../../.research/use-case-realization/conclusion.md), and the
   name's rationale is [ADR-0040](../../../../docs/adr/0040-sdd-v2-design-spec-rationale-moved-out.md).
 - R191 (directed, the Council 2026-12-03, Q138; serves R190, R113, R168; from UC2, UC3, G6, K9): A design criterion links to the intent parts
@@ -673,8 +675,8 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   and the sets it owns, kept with the skill, not a description; the declaration's form is the skills' functional
   spec's. So the plugin ships a few entry points, and
   the workflows and controllers carry no description the Council's requests could match.
-- R222 (directed, the Council 2026-12-08, Q204 O297, Q206 O300, Q207 O302; amended by R228, R241; serves R221; from UC2, UC3, UC9, G2, G3): Workflows are narrow: one per
-  directed edge between sets. A workflow that carries one policy over a chain of sets exists only where the Council
+- R222 (directed, the Council 2026-12-08, Q204 O297, Q206 O300, Q207 O302; amended by R228, R241; revised by the Council 2026-12-14, Q16, Q21 O54; serves R221; from UC2, UC3, UC9, G2, G3): Workflows are narrow: one
+  workflow per input set and owned group of sets (R224). A workflow that carries one policy over a chain of sets exists only where the Council
   directs one (ADR-0039). They are:
 
   | Workflow | Reads | Owns |
@@ -682,7 +684,10 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   | `implement-workflow` | `{spec}` | `{code, agent}` |
   | Spec from PRD | `{PRD}` | `{spec}` |
   | Spec from Mockups | `{mockups}` | `{spec}` |
-  | Mockups from PRD, only where the mockups can be written | `{PRD}` | `{mockups}` |
+  | Mockups from PRD, unbuilt | `{PRD}` | `{mockups}` |
+
+  Mockups from PRD is built by [cyber-sdd#250](https://github.com/cyberuni/cyber-sdd/issues/250), which settles
+  where the mockups can be written.
 
   A workflow never writes its inputs, so `implement-workflow` cannot rewrite the spec to fit the code. A workflow writes a
   change into the sets it owns only when the sets it reads hold the criteria the change's intent implies; otherwise it
@@ -736,17 +741,19 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   `sdd.controllers`, which defaults to `sdd:spec-controller` and `sdd:code-controller`, and calls each controller by name. An eval case can then replace the controllers with the test runner's built-in stubs, so the implement evals
   test the call shapes and the handling of the replies, the contract, and not the controllers again. `sdd.controllers` is a reference setting, not a value setting (R175): like `sdd.builder.agent.skill`, a managed
   copy answers over the repository's, the repository's over the user's, and the user's over the plugin's default.
-- R220 (directed, the Council 2026-12-08, Q197 O260, Q198; serves R105; from UC15, G14): The plugin is `sdd`, the software-development
+- R220 (directed, the Council 2026-12-08, Q197 O260, Q198; revised by the Council 2026-12-14, Q21 O54; serves R105; from UC15, G14): The plugin is `sdd`, the software-development
   plugin for every member of a team, whether PM, designer, engineer, or writer. The unit a person installs is the
   domain, not the actor. The plugin holds every workflow and
-  controller for building software: one controller per set (R224) and the workflows R222 lists,
+  controller for building software: one controller per owned group of sets (R224) and the workflows R222 lists,
   each a skill of its own, named as [`skills/skills.spec.md`](../../skills/skills.spec.md) says. It depends on truss for the engine and
   contracts, and on no other domain plugin.
-- R224 (directed, the Council 2026-12-08, Q191 O257, Q200 O267; serves R220; from UC15, UC15.2, G14): The plugin's controllers include `spec-controller`
-  and `code-controller`. There is one controller per set, never one per technology. `code-controller` builds each kind of artifact by a
+- R224 (directed, the Council 2026-12-08, Q191 O257, Q200 O267; revised by the Council 2026-12-14, Q21 O54; serves R220; from UC15, UC15.2, G14): The plugin's controllers include `spec-controller`
+  and `code-controller`. There is one controller per owned group of sets, never one per technology: the sets one
+  workflow owns are one group, so `{code, agent}`, which `implement-workflow` owns, has one controller. `code-controller` builds each kind of artifact by a
   method reference for that kind, generalizing `sdd.builder.agent.skill`, which a repository changes with the `reference`
   skill's customize. A repository's override of a method reference never changes how checks run or which tests a
-  criterion selects. A set with its own criteria and its own clock, such as the mockups (R222), gets its own controller.
+  criterion selects. A set with criteria of its own and a check of its own (R231), rather than a share of a group's
+  gate, is a group of its own and gets its own controller, such as the mockups (R222).
 - R239 (directed, the Council 2026-12-09, Q234 O367, Q236 O371, Q237; refines R224; serves R220; from UC15, G14): The method
   references of R224 are the Builder's instructions, named `sdd.builder.<set>[.<variant>]`, beside the role references
   `sdd.oracle` and `sdd.architect`. The kind is the set; a variant names a craft that differs inside one set. Each
@@ -754,11 +761,11 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   TypeScript, or Python, is no kind: the Builder reads it from the repository, and a repository's override of a
   reference may say how each part of the repository is built. How checks run and which tests a criterion selects
   stay outside every reference (R224).
-- R240 (directed, the Council 2026-12-09, Q237, Q239 O378; refines R224, R225, R257; from UC15, G14): `{agent}` is a set, the agent
+- R240 (directed, the Council 2026-12-09, Q237, Q239 O378; revised by the Council 2026-12-14, Q21 O54; refines R224, R225, R257; from UC15, G14): `{agent}` is a set, the agent
   configuration: skills, `AGENTS.md`, subagents, and commands. A skill is prose, too different from code to be a
   variant of `{code}`, so its reference is `sdd.builder.agent.skill`, whose default is the `skill` skill of
-  `cyber-agentkit`. The `code` controller builds `{agent}` and `{code}`, the sets `implement-workflow` owns (R222),
-  its Builder taking each piece's reference by the piece's set and variant.
+  `cyber-agentkit`. `code-controller` controls `{code, agent}`, the one group of sets `implement-workflow` owns (R222,
+  R224), its Builder taking each piece's reference by the piece's set and variant.
 - R241 (directed, the Council 2026-12-09, Q240, Q242 O384; revises R222, R223; from UC15, G14): Tests are not a set. Each set carries
   its own tests, written by its `.test` variant: `sdd.builder.code.test` for the code's tests, and
   `sdd.builder.agent.test` for a skill's evals, whose default follows `sdd.builder.agent.skill`, since that method
@@ -783,8 +790,9 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
 
 #### Sets no workflow owns, and persisted sets
 
-- R225 (directed, the Council 2026-12-08, Q208, F98; from UC3, UC16.1, G3, G15): A workflow owns a set only if it can write
-  it. No workflow owns `{PRD}`.
+- R225 (directed, the Council 2026-12-08, Q208, F98; revised by the Council 2026-12-14, Q16; from UC3, UC16.1, G3, G15): A workflow owns a set only if it can write
+  it. No workflow owns `{PRD}`. Whether a workflow can write `{mockups}` is settled when
+  [cyber-sdd#250](https://github.com/cyberuni/cyber-sdd/issues/250) builds Mockups from PRD (R222).
 - R226 (directed, the Council 2026-12-08, Q205 O299, Q210 O304; serves R221; from UC16, UC16.2, G15): Issues and epics are persisted sets: an
   epic can hold a PRD, and an issue can hold stories. A request from a prompt is not a set. A persisted set, such as an
   issue, an epic, or a checkpoint, is updated at each transition a reader acts on: when the work starts, when it is

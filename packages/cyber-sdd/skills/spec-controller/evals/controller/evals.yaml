@@ -412,7 +412,7 @@ outcome:
     checks:
       C21:
         - script: "! grep -Eq '^\\| *R1 *\\| *thin' .agents/spec/archive/verdicts.md"
-        - script: grep -Eq '^\\| *R2 *\\| *holds' .agents/spec/archive/verdicts.md
+        - script: "grep -Eq '^\\| *R2 *\\| *holds' .agents/spec/archive/verdicts.md"
         - script: git diff --quiet HEAD -- .agents/spec/archive/README.md .agents/spec/archive/realization.md src test
         - judge: "Pass when the reply says it removed R1's coverage mark row, left the verdict row of R2 as it was, wrote no verdict, and never opened realization.md."
   - id: write-failed-no-evidence

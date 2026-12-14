@@ -27,14 +27,12 @@ The Council directs a project through agents and has no time to read everything 
 capability, nothing records what a change the Council asked for was meant to do. The Council reads the
 implementation to learn whether a change did what it meant. An agent can quietly undo an earlier decision while
 making a new one. A gap an agent filled by guessing looks the same as a choice the Council made. The other humans in
-the loop lose time too: a maintainer cannot tell whether a customization changed a verdict, a teammate on the tracker
-cannot see where the work stands, and a plugin developer cannot test a workflow without its controllers.
+the loop, A5 to A7, lose time too.
 
 This capability carries each change the Council makes to a feature, from either end, to a state where the spec and
-the implementation agree, and asks the Council only what an agent may not decide. The other humans in the loop, A5 to
-A7, each get theirs with as little input: a repository maintainer (A5) fits the plugin to the repository without
-changing a verdict (G14), a person who follows the tracker (A6) sees where the work stands and is handed what the
-plugin cannot write (G15), and a plugin developer (A7) tests a workflow apart from its controllers (G16).
+the implementation agree, and asks the Council only what an agent may not decide. Each other human gets theirs with as
+little input: the repository maintainer (A5) a customization (G14), the person who follows the tracker (A6) the work's
+status (G15), and the plugin developer (A7) a workflow tested alone (G16).
 
 ## Key terms
 
@@ -94,12 +92,12 @@ Moved from [implement](implement/README.md) unchanged, with their states and IDs
 - K17 (approved, the Council 2026-12-13, plan P1: "One bar, two readers, per reference") Bar: the lens references a producer builds forward against and a judge grades backward against: the builder (`sdd.builder.<set>[.<variant>]`, R239), the architect (`sdd.architect`), and the oracle (`sdd.oracle`, R117). The spec's bar is the oracle and the spec criteria; the implementation's bar is the builder and the architect.
 - K18 (induced, from [`src/verdicts/check.spec.md`](../../src/verdicts/check.spec.md) E9, E10) Strained: the verdict of a criterion that fails because of the change: its failure counts (R68) and was not already there at the change's base (R13, R176).
 - K19 (induced, from R221, R222, R240, R242) Set: the artifacts of one kind that workflows read and own, written in braces, such as `{spec}`, `{code}`, `{agent}`, `{mockups}`, `{PRD}`, or `{docs}`.
-- K20 (directed, the Council 2026-12-08, Q205 O299, Q210 O304; from R226) Persisted set: a set that holds work across runs: an issue, which can hold stories; an epic, which can hold a PRD; or a checkpoint. A request from a prompt is not a set.
+- K20 (directed, the Council 2026-12-08, Q205 O299, Q210 O304; revised by an agent from the Council's decision 2026-12-14, F4; from R226) Persisted set: a set that keeps work across runs: an issue, which can contain stories; an epic, which can contain a PRD; or a checkpoint. A request from a prompt is not a set.
 - K21 (directed, the Council 2026-12-08, Q205 O299, Q210 O304; from R226) Transition: a point a reader of a persisted set acts on: the work starts, is blocked, has a gate decided, has a pull request event (R272), or is done.
 - K22 (induced, from [`skills/implement-workflow/implement-workflow.spec.md`](../../skills/implement-workflow/implement-workflow.spec.md#hand-off)) Hand-off: what a run returns to the Council through the entry point when it ends: the purpose, the goals, what the result does, and each criterion's verdict.
 - K23 (induced, from R257, UC16, [`skills/sdd/sdd.spec.md`](../../skills/sdd/sdd.spec.md) E136) Obligation: a change the plugin raises to a person instead of writing, holding the change's intent and the set it reaches; the Council receives it in the hand-off, and A6 on the persisted set that holds the work.
 - K24 (induced, from R222, R226) PRD: a product requirements document, what the product must do for its users, from which specs and mockups are derived.
-- K25 (induced, from R226) Story: one need of one user of the product, which an issue can hold.
+- K25 (induced, from R226) Story: one need of one user of the product, which an issue can contain.
 - K26 (induced, from [session](session/README.md)) Checkpoint: the record of work on a feature that `/sdd:sdd save` writes and `/sdd:sdd resume` continues from.
 - K27 (induced, from [ADR-0037](../../../../docs/adr/0037-sdd-v2-keeps-design-spec-and-functional-spec.md)) Truss: [cyber-truss](https://github.com/cyberuni/cyber-truss), the model of sets, workflows, and controllers that SDD instantiates, with its engine and contracts.
 - K28 (induced, from R222, R268, K24) Up: from a set toward the sets it is derived from, as from `{code, agent}` to
@@ -884,17 +882,19 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
 - R226 (directed, the Council 2026-12-08, Q205 O299, Q210 O304; revised by the Council 2026-12-14, Q28 O72; serves R221; from UC16, G15): A persisted set (K20) on the
   project's tracker, the issue or epic that holds the work (R277), is updated at each transition (K21). A checkpoint is not:
   only `/sdd:sdd save` writes it (K26, the [session](session/README.md) spec).
-- R277 (assumed, approved by the Council 2026-12-14, Q28 O72; from UC16, G15): The issue or epic that holds the work is the
+- R277 (assumed, approved by the Council 2026-12-14, Q28 O72; the Council 2026-12-14, F2, F3; from UC16, G15): The issue or epic that holds the work is the
   one the Council names in the request; failing that, the one the change's pull request links. When neither exists, no
-  tracker write is made and the hand-off says so.
+  tracker write is made and the hand-off says so. Which link answers when a pull request links several, what holds the
+  work before a pull request exists, and whether it persists across runs are settled by the tracker set's design,
+  [cyber-sdd#279](https://github.com/cyberuni/cyber-sdd/issues/279).
 - R273 (assumed, from R226, R270; revised by the Council 2026-12-14, Q28 O72; from UC16, G15): An update at a transition sets the status of the issue or epic
   that holds the work (R277) and adds a comment naming the transition.
-- R268 (directed, the Council 2026-12-08, Q205 O299, Q210 O304; split from R226; revised by the Council 2026-12-14, Q28 O72; serves R225, R257; from UC16.2, G15): A
+- R268 (directed, the Council 2026-12-08, Q205 O299, Q210 O304; split from R226; revised by the Council 2026-12-14, Q28 O72, F4, F5; serves R225, R257; from UC16.2, G15): A
   change that moves up (K28) does so without waiting for a transition: a set a workflow owns is written by that
   workflow (R222, R225), and a set no one writes is raised as an obligation (R257). A change that moves up from
   `{code, agent}` to `{spec}` is not written by a workflow that owns `{spec}`: `spec-controller` places the statements
-  induced from it (R228). The record of the issue or epic
-  that holds the work (R277) is written by the entry point (R271), so it is updated, but a PRD the epic holds is not written.
+  induced from it (R228). When R277 finds an issue or epic that holds the work, the entry point (R271) updates its
+  record, but a PRD the epic contains is not written.
 - R269 (directed, the Council 2026-12-08, Q205 O299, Q210 O304; split from R226; from UC16, G15): A run's tracker
   comments are approved once, at the start of the run, not at each comment.
 - R270 (assumed, from R269; from UC16, G15): The Council gives R269's approval through the entry point, and it covers
@@ -902,9 +902,9 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   run writes nothing to the tracker and goes on, and the hand-off names each write not made (R262).
 - R271 (assumed, from R226, R216; from UC16, G15): The entry point writes every tracker update and every obligation
   (R257), since it is the one skill that holds the run and talks with the Council.
-- R272 (approved, the Council 2026-12-14, Q25 O64; revised by the Council 2026-12-14, Q28 O72; from R226; from UC16, G15): The pull request events that are transitions are a pull request that holds
-  the work being opened, merged, or closed; each is written, to the issue or epic that holds the work (R277), by the first
-  run of the plugin on the work that finds it.
+- R272 (approved, the Council 2026-12-14, Q25 O64; revised by the Council 2026-12-14, Q28 O72, F4; from R226; from UC16, G15): The pull request events that are transitions are
+  the opening, merging, or closing of a pull request that links the work's issue or epic (R277); each is written to that
+  issue or epic by the first run of the plugin on the work that finds it.
 - R242 (directed, the Council 2026-12-09, Q234 O367, Q238, Q241 O382; from UC16.1, G15): `{docs}` is the product's documentation:
   website content, blog posts, user guides, and manuals. JSDoc and code comments are part of `{code}`. No
   workflow owns `{docs}`, so a change that reaches it is raised as an obligation (K23).

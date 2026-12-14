@@ -88,14 +88,17 @@ Moved from [implement](implement/README.md) unchanged, with their states and IDs
   rung above the code has one gate (K9, R112). Roll-up: deriving a design criterion's verdict over its realization
   (R190), from the edge and test verdicts beneath it, which `code-controller` does when the workflow asks it (R192); `spec-controller`
   records the verdict.
-- K14 (directed, the Council 2026-12-09, Q230 O354, Q231 O357, O362, Q233) Spec readiness: the check a design spec passes
+- K14 (directed, the Council 2026-12-09, Q230 O354, Q231 O357, O362, Q233; revised by the Council 2026-12-13, Q214 O11; was: readiness did not read a judge: "It is deterministic, not a judgment" and a spec was ready when validate passed, no open question was left, and no conflict was unresolved) Spec readiness: the check a design spec passes
   before any workflow builds from it, distinct from the gate of K9, which is decided from verdicts after `implement-workflow`
-  has run. It is deterministic, not a judgment. A spec is ready when, for the sections the change touched, `spec-controller`'s
-  validate passes, no open question is left, and no conflict with a settled statement is unresolved. A conflict that
+  has run. It is deterministic, not a judgment of its own: it reads recorded results. A spec is ready when, for the sections the change touched, `spec-controller`'s
+  validate passes, the spec judge's grade (R247) is recorded as passing, no open question is left, and no conflict with a settled statement is unresolved. A conflict that
   waits on the Council is held as an open question of the spec until it answers, and an open question the Council
   chose to keep open does not count. Nor does one that only asks the Council to confirm an assumed statement: assumed
   is not blocking (Q233). `spec-controller` records a passing check as a row of the design spec's `verdicts.md`
   carrying a hash of the spec's statements.
+- K15 (approved, the Council 2026-12-13, plan P8: "Lift the producer and judge definitions out of the draft `criteria-governance.md` into the root design spec"; the definition lifted from that draft's Roles row, which now points here) Producer: the role that writes work forward against a bar (K17) and never grades its own work. The spec-producer writes the intent and criteria; the impl-producer reads the spec read-only and acts on `{code, agent}`.
+- K16 (approved, the Council 2026-12-13, plan P8, P2, P3: "A cold subagent that did not write the work ... never edits, and it never sees the Write's reasoning"; serves K15) Judge: a cold reader that did not write the work and grades it backward against the same bar (K17) the producer built against. It never edits what it grades and never sees the producer's rationale. The spec-judge grades the spec (R247); the impl-judge grades each changed piece of the implementation (R246).
+- K17 (approved, the Council 2026-12-13, plan P1: "One bar, two readers, per reference") Bar: the lens references a producer builds forward against and a judge grades backward against: the builder (`sdd.builder.<set>[.<variant>]`, R239), the architect (`sdd.architect`), and the oracle (`sdd.oracle`, R117). The spec's bar is the oracle and the spec criteria; the implementation's bar is the builder and the architect.
 
 ## Goals
 
@@ -172,7 +175,7 @@ moved statement, "the parent" and [SDD](README.md) read as this spec, and "this 
     Council reads the middle to find what went wrong, and approves or edits statements there. When the criteria
     passed and the result still missed, the defect is in the spec: the repair goes to the intent or the criteria, not
     to the implementation alone.
-  - UC1.7 (assumed): a gate cannot pass after repeated revision. After two failed revisions of the same failure, the
+  - UC1.7 (assumed, revised by an agent from the Council's decision 2026-12-13, plan P7; was: only "After two failed revisions of the same failure"): a gate cannot pass after repeated revision. After two failed revisions of the same failure, or three failed rounds on the same judge finding (R251), the
     failure goes to the Council with the failing lines.
   - UC1.8 (approved, renumbered from UC1.6 by the Council 2026-12-08, Q171 O199): a criterion was already failing
     before the change, and the change did not cause it. It is reported, and it does not block the gate.
@@ -358,22 +361,24 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   firm words give a directed statement, except a cause, or a method that changes nothing the user sees, which is
   tentative (K4, R1); hedged words give a tentative one, and words with no lean, such as "not
   sure", give an open question, not a statement.
-- R65 (directed, P26, confirmed by the Council, Q77, 2026-11-30, revised by an agent with evidence: it disagreed with R69, cold review 2026-11-30, F25): Only the test runner decides whether a criterion is met, by running a test or an eval. A judge
+- R65 (directed, P26, confirmed by the Council, Q77, 2026-11-30, revised by an agent with evidence: it disagreed with R69, cold review 2026-11-30, F25; revised by the Council 2026-12-13, plan P2, confirmed by the Council 2026-12-13, O8; was: the statement said nothing of a judge's grade of a piece and ended its last sentence at "not the gate (K9)"): Only the test runner decides whether a criterion is met, by running a test or an eval. A judge
   model's verdict on an eval counts as the runner's verdict when the judge did not write the work and the verdict is
   recorded (R99, R111), and R68's reproducing-run requirement applies. A functional criterion is a test or an eval case (R167)
   and holds when it passes; a design criterion passes its gate as R112 says, from its roll-up over its
   realization alone (R190, R192), revised by an agent from the Council's decisions P28 and O72, 2026-11-30, and O157 and O158, 2026-12-03; a criterion with nothing beneath it is
-  unevaluated. Each controller keeps its rung consistent, within itself and against the rest, and keeps
+  unevaluated. A judge's grade of a piece against its builder and architect bar (R246) is not a criterion's verdict: it
+  is a further verdict the implementation gate reads (R253). Each controller keeps its rung consistent, within itself and against the rest, and keeps
   the rung's use cases and criteria serving its intent, as part of reconciling it; that is reconcile work, not the gate
-  (K9).
+  (K9), except that the fresh review of the implementation set is R246's judge.
 - R67 (approved): A conflict that goes to the Council names only the smallest set of statements that conflict.
 - R68 (directed): A failing criterion that an eval checks counts as failing only with a reproducing run attached. A
   failing deterministic test is its own evidence, unless the test is flaky (its verdict changes on an unchanged
   state); then it counts only when a rerun reproduces it.
 - R69 (directed, revised by the Council, F18, 2026-11-30): Each verdict a gate uses is decided by a test runner, or by
   a judge model that did not write the work.
-- R112 (directed, F18; revised by the Council, P28 and O72, 2026-11-30, and O157 and O158, 2026-12-03; serves K9): The gates by rung: the gate of the
-  functional spec is decided by the test runner's verdicts over the code. A touched design criterion passes the gate of
+- R112 (directed, F18; revised by the Council, P28 and O72, 2026-11-30, and O157 and O158, 2026-12-03, and by the Council 2026-12-13, plan P2, confirmed by the Council 2026-12-13, O8; was: the gate of the functional spec was decided by the test runner's verdicts over the code alone; serves K9): The gates by rung: the gate of the
+  functional spec is decided by the test runner's verdicts over the code and by the judge's verdict on each changed
+  piece (R246, R253). A touched design criterion passes the gate of
   the design spec when its roll-up over its realization (R190, R192) holds, known-failing counting as it does for any
   verdict. Nothing else decides a design criterion's verdict (directed, O72): there is no separate
   per-design-criterion acceptance check. A design outcome that needs a black-box test is written by `code-controller` as an
@@ -668,9 +673,9 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   findings go to the Council. A spike is fine, especially to resolve a conflict in the spec: throwaway code, built
   outside any workflow to test something out, whose findings feed the spec, which is then ready before any workflow
   runs.
-- R238 (directed, the Council 2026-12-09, Q230 O354, Q231 O357, Q232 O361, O362, Q233; refines R231, R232; serves K14, R221): What R231 and R232 check on a changed spec set before any workflow runs is spec readiness (K14), not the gate
+- R238 (directed, the Council 2026-12-09, Q230 O354, Q231 O357, Q232 O361, O362, Q233; refines R231, R232; serves K14, R221; revised by the Council 2026-12-13, Q214 O11; was: readiness was checked by script alone, with no judge's grade in it): What R231 and R232 check on a changed spec set before any workflow runs is spec readiness (K14), not the gate
   of K9 and R112, which stays the check decided from verdicts after `implement-workflow` has run. `spec-controller` checks readiness by
-  script, deterministically, and records a passing check in the design spec's `verdicts.md` with the hash of the
+  script, deterministically: the script reads the spec judge's recorded pass (R247), and the judging itself stays the judge's. It records a passing check in the design spec's `verdicts.md` with the hash of the
   spec's statements. A conflict with a settled statement that `spec-controller` returns for the Council is also written as an
   open question of the spec, naming each statement in it but not writing the conflicting one, and is removed when the
   Council answers, so readiness sees it (Q231 O357). The spec rules' validate reads the house format of the project's
@@ -707,6 +712,15 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
 - R244 (directed, the Council 2026-12-11, Q259 O420; serves R213): a stubbed controller returns canned replies and does
   no work. A stubbed eval case checks only which calls the workflow makes and in what order, never a file effect a
   controller would have had; whether the work comes out right is tested in cases that run the real controllers.
+- R245 (approved, the Council 2026-12-13, plan P1: "One bar, two readers, per reference"; serves K17, R239; ADR-0038): Each lens reference states one bar twice: how the producer (K15) builds forward against it, and how the judge (K16) grades backward against it. The builder references (R239), `sdd.architect`, and `sdd.oracle` each carry both halves. The default of `sdd.builder.agent.skill` shows it: its build half is the `skill` skill's create and update, which end only when its check reports no failure, warnings included; its grade half is that check, run by the judge. A repository that overrides a reference overrides both halves together, so the producer and the judge cannot drift apart.
+- R246 (approved, the Council 2026-12-13, plan P2; serves K9, R112, R245; ADR-0038: "each gate judged by a cold subagent ... three lenses"; revises R65, R112): At the implementation gate, a judge (K16) that did not write the work grades each changed piece against its builder and architect bar (K17). It never edits the piece and never sees the reasoning of the work that produced it. A finding blocks the gate as a `strained` verdict does. The fresh review that Reconcile asks for on the implementation set is this judge: a piece has one cold reader, not two.
+- R247 (approved, the Council 2026-12-13, plan P3; the Council 2026-12-13, Q212 O6: "Findings only — the spec judge returns findings, not a verdict; R116 stands unchanged"; Q214 O11: "Gate readiness on it"; serves K16, R245, K14; ADR-0038): A spec's review, and the validate checks that the script leaves to a reader, are graded by a judge (K16) that did not write the spec, loading the oracle lens and the spec's criteria. The writer does not grade its own draft. When no cold reader can be started, the writer's own check is returned as self-judged, and the Council ratifies it. The judge returns findings, not a verdict (R116). The spec is ready only when the judge's findings pass, and the pass is recorded for the readiness check to read (K14, R238).
+- R248 (approved, the Council 2026-12-13, plan P4: "Oracle is always cold"; serves R105, R230; was, in `implement-workflow`'s skill, the Oracle could be "this session"): The Oracle is always a cold reader that did not write the work it reviews, never the session that wrote it.
+- R249 (approved, the Council 2026-12-13, plan P5; serves R246, R247; ADR-0016): By default a judge runs on a different model from the producer's, as v1's ADR-0016 set. Each verdict a judge gives records the judge's model, as R65 requires of an eval's judge.
+- R250 (approved, the Council 2026-12-13, plan P6; serves R246; follows v1: "encode the decision in the spec"): The Council accepts a departure from a check that is not a criterion by a directed statement in the piece's functional spec, naming the check ID and the reason, such as "SHP-3: the v1-source choice stays in prose". The judge reads the functional spec as part of its bar, so it does not fail the accepted departure. The statement stands until the Council changes it. It is not a `known-issue` mark (R173), which belongs to a criterion's row.
+- R251 (approved, the Council 2026-12-13, plan P7; serves R246, R54, R78): When a judge fails a piece, the producer remediates by four rules: it substantiates each finding or marks it `contested`; it names the rule and sweeps for other instances of it; it re-derives the fix from the rule; and it stops on a regression. After three failed rounds on the same finding, the finding goes to the Council with the failing lines.
+- R252 (assumed, from R250 by analogy, plan P6): An accepted departure from a check the spec judge grades is written in the design spec, as a directed statement naming the check ID and the reason, which the spec judge reads as part of its bar. It is assumed.
+- R253 (induced, from R69, R246, R249): The judge's grade of a piece is a verdict by a judge model that did not write the work (R69), recorded with that model (R249). Where such a verdict is recorded, when it grades a piece and not a criterion, is for `code-controller`'s functional spec (Q213).
 - R116 (directed, P27; serves R105): The Oracle never writes a verdict. Its findings go back through the workflow as
   reconcile work, or to the Council when a settled statement is involved (R53).
 - R117 (directed, P29; revised by the Council 2026-12-08, Q186 O231; was: the reference was named `sdd2.feature-oracle`; serves R105): The Oracle's instructions are the reference `sdd.oracle`, which the
@@ -833,12 +847,12 @@ realization is [realization.md](realization.md), keyed `parent#R<n>` (assumed, Q
 
 #### UC*: every use case
 
-- R54 (induced, from UC1.4, UC1.7, UC2.6, G7): when a gate fails, the agent revises unsettled statements (as K7
+- R54 (induced, from UC1.4, UC1.7, UC2.6, G7; revised by an agent from the Council's decision 2026-12-13, plan P7; was: two failed revisions for every failure): when a gate fails, the agent revises unsettled statements (as K7
   allows) or the implementation, and a fix that needs a settled statement changed goes to the Council; after two
-  failed revisions of the same failure it stops revising and the failure goes to the Council (UC1.7). It revises an
+  failed revisions of the same failure, or three failed rounds on the same judge finding (R251), it stops revising and the failure goes to the Council (UC1.7). It revises an
   unsettled statement only with evidence that the statement, not the code, was wrong, and lists each such revision in
   the hand-off (UC1.4).
-- R78 (assumed): when a gate still fails after two failed revisions of the same failure, the failure goes to the
+- R78 (approved, the Council 2026-12-13, Q67 O13: "Keep two and three — two for test failures (R78), three for judge findings"; was: assumed, with no judge finding and no cap of three): when a gate still fails after two failed revisions of the same failure, or after three failed rounds on the same judge finding (R251), the failure goes to the
   Council with the failing lines.
 - R59 (approved): The Council's words reach this workflow's statements as the parent's R1 to R5 say, and the result
   of UC1 to UC3 lists each criterion placed from them, with its verdict ([SDD](README.md) R5).
@@ -850,6 +864,8 @@ implementation set.
 
 ## Open questions
 
+- Q213: Where is a judge's verdict recorded when it grades a piece and not a criterion, since verdict rows are keyed to criterion IDs (`verdicts.md`)? Recommended: a row keyed to the piece's spec, left to the functional spec of `code-controller`. It is assumed.
+- Q215: When the harness cannot run a judge on a different model than the producer's (R249), does the judge run on the same model and record that, or does the gate wait? Recommended: run and record it. It is assumed.
 - None open of the parent's own. Q211 was answered by R227: no verb keeps a home as a route.
 
 These moved from [implement](implement/README.md) with the use cases (the Council 2026-12-09, Q226 O346):
@@ -862,8 +878,6 @@ These moved from [implement](implement/README.md) with the use cases (the Counci
   the ones it rests on (R7).
 - Q66: (kept open by the Council, O362, 2026-12-09) Statements placed before the parent's R3 do not cite where the Council's words are. They are known-failing against
   R3, not charged to a later change (R13).
-- Q67: Is the limit of two failed revisions before a gate failure goes to the Council right (UC1.7, R78)? It is
-  assumed.
 - Q69: Is telling the Council and changing nothing right when the named feature does not exist (UC2.7, UC3.6, UC4.4,
   UC5.5, R71, R72, R74, R75)? It is assumed.
 

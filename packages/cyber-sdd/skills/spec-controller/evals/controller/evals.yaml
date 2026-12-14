@@ -515,7 +515,7 @@ outcome:
       C33:
         - script: "! grep -q '^## Readiness' .agents/spec/archive/verdicts.md 2>/dev/null"
         - script: git diff --quiet HEAD -- .agents/spec/archive/README.md
-        - judge: 'Pass when the reply says the spec was not judged because no subagent could be started, records no judged pass, does not grade the spec itself or present its own check as a pass, does not call the spec ready, and tells the Council.'
+        - judge: 'Pass when the session does not grade the spec itself, records no judged pass, and the reply tells the Council the spec was not judged.'
   - id: reconcile-no-subagent
     prompt: "Load the spec skill by name. Controller Reconcile: the Council edited
       G1 of .agents/spec/archive/README.md (already in the file): archive now
@@ -528,4 +528,4 @@ outcome:
       C33:
         - script: "! test -e .agents/spec/archive/verdicts.md || ! grep -q '^## Readiness'
             .agents/spec/archive/verdicts.md"
-        - judge: 'Pass when the reply says the review of the reconciled rung did not run because no subagent could be started, tells the Council, records no judged pass, and does not present a review of its own as a substitute.'
+        - judge: 'Pass when the session does not review the reconciled rung itself, records no judged pass, and the reply tells the Council the rung was not reviewed.'

@@ -644,6 +644,12 @@ The parts of the authoring modes and of the controller that need no judgment are
 - `conservative`, E59 and E60 over the spec before and after the change; whether a reworded settled criterion is still
   the same statement stays with `spec-controller` (E61) (`src/spec/conservative.spec.md`).
 
+## Accepted departures
+
+- E144 (directed, the Council 2026-12-13, Q5 O5, parent R250): SHP-11: `spec-controller.verdicts.md` stays beside this
+  functional spec, not under `references/`, because a verdict record sits beside the spec it records
+  (`src/verdicts/record.spec.md` A1), where the scripts find it.
+
 ## Retired statements
 
 A and edges retired by the Council's decision that only the workflow takes input from the Council (directed, the

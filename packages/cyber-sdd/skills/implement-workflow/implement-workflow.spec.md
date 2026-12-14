@@ -526,6 +526,12 @@ flowchart TD
   `src/delete/leftovers.spec.md` (parent R194).
 - E75 (induced, from R143): with none left, the loop goes on.
 
+## Accepted departures
+
+- E155 (directed, the Council 2026-12-13, Q5 O5, parent R250): SHP-11: `implement-workflow.verdicts.md` stays beside this
+  functional spec, not under `references/`, because a verdict record sits beside the spec it records
+  (`src/verdicts/record.spec.md` A1), where the scripts find it.
+
 ## Retired statements
 
 The Council's requests moved to the entry point, `sdd` (the Council 2026-12-09, parent R221, R227), with the edges

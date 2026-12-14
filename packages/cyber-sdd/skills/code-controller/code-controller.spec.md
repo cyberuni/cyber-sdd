@@ -592,6 +592,12 @@ flowchart TD
   them: a change to what an existing test asserts is returned to the caller for the owner, and the test is left as it
   is.
 
+## Accepted departures
+
+- E131 (directed, the Council 2026-12-13, Q5 O5, parent R250): SHP-11: `code-controller.verdicts.md` stays beside this
+  functional spec, not under `references/`, because a verdict record sits beside the spec it records
+  (`src/verdicts/record.spec.md` A1), where the scripts find it.
+
 ## Retired statements
 
 A2, UC6, E51, E52, E53, and E64, and the run-on-its-own graph section, are retired by the Council's decision that only

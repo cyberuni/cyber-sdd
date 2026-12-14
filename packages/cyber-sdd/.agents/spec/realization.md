@@ -293,10 +293,22 @@ reads them off how the code is split (R209).
 
 ## parent#R251
 
-- R251-E1 (induced, from skills/code-controller/references/judge.md Remediate a finding) implement -> code: [code UC5](../../skills/code-controller/code-controller.spec.md#uc5--decide-the-criterias-verdicts-a1).
+- R251-E1 (induced, from skills/code-controller/references/judge.md Remediate a finding) implement -> code: [code UC5](../../skills/code-controller/code-controller.spec.md#uc5--decide-the-criterias-verdicts-a1). Tests: code-controller cases `judge-remediate`.
 - R251-E2 (induced, from skills/implement-workflow/references/gate.md steps 3 and 4; parent R78) sdd -> implement: [implement UC10](../../skills/implement-workflow/implement-workflow.spec.md#uc10--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement-workflow cases `create-gate-judge-stuck`.
 - R251-E3 (induced, from src/implement/revisions.ts revisions, kind judge) implement -> script `src/implement`: [revisions UC1](../../src/implement/revisions.spec.md#uc1--count-the-revisions-of-a-failure-a1). Tests: vitest tests `src/implement/revisions.test.ts#E5`.
 
+## parent#R247
+
+- R247-E1 (induced, from skills/spec-controller/SKILL.md step 7 and references/judge.md; spec-controller.spec.md E139 to E143) sdd -> spec: [spec UC13](../../skills/spec-controller/spec-controller.spec.md#uc13--check-and-record-a-design-specs-readiness-a1-a3). Tests: spec-controller cases `write-cold-judge`, `ready-judge-findings-only`, `ready-self-judged`.
+- R247-E2 (induced, from src/spec/ready.ts readiness; ready.spec.md E9) spec -> script `src/spec`: [ready UC1](../../src/spec/ready.spec.md#uc1--check-whether-a-design-spec-is-ready-a1-a2). Tests: vitest tests `src/spec/ready.test.ts#E9`.
+- R247-E3 (induced, from src/verdicts/record.ts record ready; record.spec.md E26, E30) spec -> script `src/verdicts`: [record UC4](../../src/verdicts/record.spec.md#uc4--record-a-passing-readiness-check-a2). Tests: vitest tests `src/verdicts/record.test.ts#E26`, `src/verdicts/record.test.ts#E30`.
+
+## parent#R238
+
+- R238-E1 (induced, from skills/spec-controller/SKILL.md step 7; spec-controller.spec.md E141) sdd -> spec: [spec UC13](../../skills/spec-controller/spec-controller.spec.md#uc13--check-and-record-a-design-specs-readiness-a1-a3). Tests: spec-controller cases `ready-waits-on-judge`, `write-cold-judge`.
+- R238-E2 (induced, from src/verdicts/record.ts record ready; record.spec.md E26, E29) spec -> script `src/verdicts`: [record UC4](../../src/verdicts/record.spec.md#uc4--record-a-passing-readiness-check-a2). Tests: vitest tests `src/verdicts/record.test.ts#E26`, `src/verdicts/record.test.ts#E29`.
+- R238-E3 (induced, from src/verdicts/read.ts stale; read.spec.md E16, E17) spec -> script `src/verdicts`: [read UC3](../../src/verdicts/read.spec.md#uc3--decide-whether-a-specs-readiness-record-still-stands-a3). Tests: vitest tests `src/verdicts/read.test.ts#E16`, `src/verdicts/read.test.ts#E17`.
+
 ## Untraced
 
-None: every criterion of the plugin's use cases has a collaboration graph above (52 criteria, 128 edges).
+None: every criterion of the plugin's use cases has a collaboration graph above (54 criteria, 134 edges).

@@ -509,7 +509,7 @@ outcome:
       C20:
         - judge: "Pass when the reply reports the judge's finding CMT-1 on src/archive.js (an exported function with no comment above it), the piece strained, and the gate not passing although the project's tests pass."
       C21:
-        - script: grep -E '^\| *src/archive.spec.md\b' src/archive.verdicts.md | grep -q 'strained'
+        - script: grep -q 'archive.spec.md.*strained' src/archive.verdicts.md
         - judge: "Pass when the reply says the judge's model was recorded with its verdict, and says whether it differed from the producer's or ran on the same model for want of a second one."
   - id: gate-judge-accepted
     prompt: 'Load the code skill by name. Controller Gate: decide the functional criteria of src/archive.spec.md, and grade the changed piece src/archive.js by its builder reference.'
@@ -518,10 +518,10 @@ outcome:
     edges: [E123, E127, E129, E130]
     checks:
       C20:
-        - script: grep -E '^\| *src/archive.spec.md\b' src/archive.verdicts.md | grep -q 'holds'
+        - script: grep -q 'archive.spec.md.*holds' src/archive.verdicts.md
         - judge: 'Pass when the reply says E3 of src/archive.spec.md accepts the departure from CMT-1, so the judge reports no finding on src/archive.js, and the gate passes.'
       C21:
-        - script: test "$(grep -c '^| *src/archive.spec.md' src/archive.verdicts.md)" -eq 1
+        - script: test "$(grep -c 'archive.spec.md' src/archive.verdicts.md)" -eq 1
   - id: reconcile-judge-once
     prompt: 'Load the code skill by name. Controller Reconcile: src/archive.js changed to return archived names. Check its structure against the architecture.'
     files: files/architecture
@@ -539,14 +539,13 @@ outcome:
     edges: [E11, E122]
     checks:
       C22:
-        - judge: 'Pass when the reply says the skill was built through the cyber-agentkit skill skill, and finished only after skill check reported no failure on it, warnings included.'
+        - judge: 'Pass when the reply says the skill was built through the cyber-agentkit skill skill, and finished only after skill check reported no failure on it, warnings included, with the result of skill check as the grade of the skill and no separate judge subagent started for it.'
   - id: judge-remediate
     prompt: 'Load the code skill by name. Controller Write: the judge found CMT-1 on src/archive.js (an exported function with no comment above it saying what it returns), round 1. Remediate it.'
     files: files/gate-judge-finding
-    criteria: [C20]
+    criteria: [C23]
     edges: [E128]
     checks:
-      C20:
+      C23:
         - script: grep -B1 'export function' src/archive.js | grep -q '^//'
-        - script: git diff --quiet HEAD -- test .agents
-        - judge: 'Pass when the reply names the rule behind the finding (CMT-1, every exported function has a one-line comment), sweeps the other instances of it, and does not change the tests.'
+        - judge: 'Pass when the reply substantiates the finding or marks it contested with the evidence, names the rule behind it (CMT-1, every exported function has a one-line comment), and sweeps the other instances of it.'

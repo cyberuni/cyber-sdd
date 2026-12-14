@@ -603,7 +603,8 @@ flowchart TD
 - E82 (directed, the Council 2026-12-09, Q230 O354): a Write or Reconcile that changed the spec set ends with the
   readiness check over the `##` sections it touched, and returns its result.
 - E83 (directed, the Council 2026-12-09, Q230 O354): when the spec is ready, `spec-controller` records it by script as a readiness
-  row of the design spec's `verdicts.md`, carrying the hash of the spec's statements, and returns the row.
+  row of the design spec's `verdicts.md`, carrying the hash of the spec's statements and the spec's path read from that record's own
+  folder (`record.spec.md` E29), and returns the row.
 - E84 (directed, the Council 2026-12-09, Q230 O354): when the spec is not ready, each reason is returned with its check
   and line, and no readiness row is written.
 - E85 (directed, the Council 2026-12-09, Q227 O353): a Ready call, which a caller sends when the spec has no standing

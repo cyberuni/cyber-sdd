@@ -123,6 +123,8 @@ then by review:
   choice of scope, such as which feature a change belongs to or how many features an intent is, or an intent the
   Council has not stated, such as a purpose or goal induced from code.
 - G8 (directed, A1, A4): A reader of any statement can tell whether the Council settled it.
+- G13 (induced, A1, from issue cyber-sdd#268, R245 to R253): The Council has work graded by a cold reader against the
+  same bar it was built with, so a piece cannot pass while failing its own check.
 
 ## Non-goals
 
@@ -296,6 +298,23 @@ UC6 and UC7 (save and resume) moved to [session](session/README.md), with their 
   revised by an agent from the Council's decision Q230 O354, 2026-12-09, parent R238); the Council's review of the result
   covers them too.
 - Extensions: none yet.
+
+### UC14 — Have work graded by a cold reader (A1)
+
+- Trigger (induced, G13, issue cyber-sdd#268): a spec or a piece of the implementation is written and not yet graded.
+- Entry points (induced, from UC9, UC10): skill: `/sdd:sdd <prompt>` (primary), a request to review the spec or to
+  implement it; the grading runs inside the spec's readiness check (K14) and the implementation gate (K9).
+- Inputs (induced, from the Trigger): the spec or the changed pieces, and the bar they were built against (K17).
+- Success (induced, G13; serves R245 to R253, K15 to K17): a judge (K16) that did not write the work has graded it
+  against the bar its producer (K15) built against; a failing grade blocks the gate (R246) or the spec's readiness
+  (R247), and the work passes only when the judge's findings pass.
+- Extensions (induced, G13):
+  - UC14.1: no cold reader can be started: the writer's own check is returned as self-judged and the Council
+    ratifies it (R247).
+  - UC14.2: the judge fails the work: the producer remediates by the four rules, and after three failed rounds on one
+    finding the Council gets it (R251).
+  - UC14.3: the Council accepts a departure from a check: it is written as a directed statement and the judge does not
+    fail it (R250, R252).
 
 ## Criteria
 
@@ -719,8 +738,8 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
 - R249 (approved, the Council 2026-12-13, plan P5; serves R246, R247; ADR-0016): By default a judge runs on a different model from the producer's, as v1's ADR-0016 set. Each verdict a judge gives records the judge's model, as R65 requires of an eval's judge.
 - R250 (approved, the Council 2026-12-13, plan P6; serves R246; follows v1: "encode the decision in the spec"): The Council accepts a departure from a check that is not a criterion by a directed statement in the piece's functional spec, naming the check ID and the reason, such as "SHP-3: the v1-source choice stays in prose". The judge reads the functional spec as part of its bar, so it does not fail the accepted departure. The statement stands until the Council changes it. It is not a `known-issue` mark (R173), which belongs to a criterion's row.
 - R251 (approved, the Council 2026-12-13, plan P7; serves R246, R54, R78): When a judge fails a piece, the producer remediates by four rules: it substantiates each finding or marks it `contested`; it names the rule and sweeps for other instances of it; it re-derives the fix from the rule; and it stops on a regression. After three failed rounds on the same finding, the finding goes to the Council with the failing lines.
-- R252 (assumed, from R250 by analogy, plan P6): An accepted departure from a check the spec judge grades is written in the design spec, as a directed statement naming the check ID and the reason, which the spec judge reads as part of its bar. It is assumed.
-- R253 (induced, from R69, R246, R249): The judge's grade of a piece is a verdict by a judge model that did not write the work (R69), recorded with that model (R249). Where such a verdict is recorded, when it grades a piece and not a criterion, is for `code-controller`'s functional spec (Q213).
+- R252 (assumed, from R250 by analogy, plan P6): R250's acceptance applies to a check the spec judge grades, written in the design spec instead of a functional spec, and the spec judge reads it as part of its bar. It is assumed.
+- R253 (induced, from R69, R246, R249, UC14; closes Q213): The impl-judge's grade of a piece is a verdict (R69), not findings alone: a `holds` or `strained` row by a judge model that did not write the work, recorded with that model (R249). It is recorded in the piece's own verdict record, keyed to the piece's spec file as `record functional --criterion <spec file> --judge <model>`, since verdict rows of the design spec are keyed to criterion IDs. The spec judge's output stays findings, not a verdict (R116, R247). It is assumed.
 - R116 (directed, P27; serves R105): The Oracle never writes a verdict. Its findings go back through the workflow as
   reconcile work, or to the Council when a settled statement is involved (R53).
 - R117 (directed, P29; revised by the Council 2026-12-08, Q186 O231; was: the reference was named `sdd2.feature-oracle`; serves R105): The Oracle's instructions are the reference `sdd.oracle`, which the
@@ -864,7 +883,6 @@ implementation set.
 
 ## Open questions
 
-- Q213: Where is a judge's verdict recorded when it grades a piece and not a criterion, since verdict rows are keyed to criterion IDs (`verdicts.md`)? Recommended: a row keyed to the piece's spec, left to the functional spec of `code-controller`. It is assumed.
 - Q215: When the harness cannot run a judge on a different model than the producer's (R249), does the judge run on the same model and record that, or does the gate wait? Recommended: run and record it. It is assumed.
 - None open of the parent's own. Q211 was answered by R227: no verb keeps a home as a route.
 

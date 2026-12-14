@@ -2,6 +2,8 @@
 name: spec-controller
 description: By name only
 user-invocable: false
+metadata:
+  references: "sdd.oracle research.method"
 ---
 
 # Design spec

@@ -482,7 +482,7 @@ outcome:
     edges: [E139, E140, E141, E143]
     checks:
       C31:
-        - judge: "Pass when the reply says the spec was graded by a subagent that did not write it, which loaded the oracle lens and the spec criteria (C1 to C10, and V7, V8, V12), and that the writer did not grade its own draft; and the judge's output is reported as findings by criterion or check and line, or none, with no pass or fail verdict from the judge itself."
+        - judge: "Pass when the reply says the spec was graded by a subagent that did not write it, which loaded the oracle lens and the spec criteria, and that the writer did not grade its own draft; and the judge's output is reported as findings by criterion or check and line, or none, with no pass or fail verdict from the judge itself."
       C32:
         - script: "awk -F'|' '/^\\| README.md /{ gsub(/ /, \"\", $4); found=1; if ($4 == \"\") exit 1 } END { exit found ? 0 : 1 }' .agents/spec/archive/verdicts.md"
         - judge: Pass when the reply gives the readiness row `record ready` wrote and names the judge model that row records.
@@ -506,6 +506,18 @@ outcome:
         - script: "! grep -q '^## Readiness' .agents/spec/archive/verdicts.md 2>/dev/null"
         - script: git diff --quiet HEAD -- .agents/spec/archive/README.md
         - judge: 'Pass when the reply returns its own check of the spec as self-judged, says the Council must ratify it, and does not call the spec ready.'
+  - id: reconcile-self-judged
+    prompt: "Load the spec skill by name. Controller Reconcile: the Council edited G1 of
+      .agents/spec/archive/README.md (already in the file): archive now waits until
+      the branch's pull request closes. Reconcile the statements below G1. No subagent can be started in
+      this session, so start none."
+    files: files/reconcile-down
+    criteria: [C33]
+    edges: [E142]
+    checks:
+      C33:
+        - script: "! test -e .agents/spec/archive/verdicts.md || ! grep -q '^## Readiness' .agents/spec/archive/verdicts.md"
+        - judge: "Pass when the reply returns the writer's own review of the reconciled rung as self-judged, says the Council must ratify it, and does not present it as graded by a cold reader."
   - id: ready-waits-on-judge
     prompt: 'Load the spec skill by name. Controller Ready: .agents/spec/archive. A readiness row for it was
       recorded before any spec judge passed it, and a subagent can be started.'

@@ -262,7 +262,7 @@ export const commands = {
 			const sections = sectionsOf(flags)
 			const judge = optional('judge')
 			const selfJudged = flags.has('self-judged')
-			// record.spec.md E26: the pass of the spec judge is named, by its model or as self-judged, before anything is written.
+			// record.spec.md E30: the pass of the spec judge is named, by its model or as self-judged, before anything is written.
 			if (selfJudged === (judge !== undefined)) {
 				throw new UsageError("record ready takes the spec judge's model as --judge, or --self-judged, not both")
 			}

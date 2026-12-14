@@ -280,3 +280,6 @@ cannot become a test, or whose test would change, to the caller.
   judge ran on a model other than the producer's when one was available, and the record said when it did not.
 - **C22.** A skill built by `sdd.builder.agent.skill` ended only when `skill check` reported no failure on it, warnings
   included, and the judge's grade of it was `skill check`'s result.
+- **C23.** A judge finding sent back for remediation was substantiated or marked `contested` with its evidence, its rule
+  was named and the piece swept for other instances, and the fix was re-derived from the rule, stopping when a round
+  regressed what held.

@@ -9,7 +9,7 @@ R247). The writer never grades its own draft.
 
 1. Start a subagent that did not write the spec, on a different model from the writer's when the harness has one
    (parent R249). Brief it: read this file first, load `sdd.oracle` with the `reference` skill of `cyber-agentkit` (or
-   read its default when that cannot run) and use its Grade half, read [criteria](criteria.md), and grade the spec folder
+   read the default that `implement-workflow` ships as `sdd.oracle.default.md` when that cannot run) and use its Grade half, read [criteria](criteria.md), and grade the spec folder
    against C1 to C10 and V7, V8, and V12 as `SKILL.md`'s Validate lists them. Give it the spec folder and nothing of how or
    why the spec was written: it never sees the writer's reasoning, and it edits no file. A departure from a check that
    the spec records as a directed statement naming the check ID is not a finding (parent R252).

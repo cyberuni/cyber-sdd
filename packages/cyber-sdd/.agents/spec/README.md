@@ -11,7 +11,7 @@ The Council's intent is realized with the least input from the Council. (approve
 | [session](session/README.md) | `/sdd:sdd save`, `/sdd:sdd resume` | the Council's work on a feature survives a stop and continues later |
 | [spec](spec/README.md) | `spec-controller` | the statements, called by name by the `sdd` entry point and the `implement-workflow` workflow |
 | [code](code/README.md) | `code-controller` | the implementation, called by name by the `sdd` entry point and the `implement-workflow` workflow |
-| [steer](steer/README.md) | `/steer` | the Oracle's: which features the product has |
+| [steer](steer/README.md) | `/steer` | the Council's: which features the product has (N2) |
 | [hone](hone/README.md) | `/hone` | the Architect's: the architecture |
 | [init](init/README.md) | `/init-sdd` | sets a repository up for SDD, at a different time from the loops |
 | [config](config/README.md) | `/config-sdd` | changes the plugin's settings, across every skill |
@@ -99,6 +99,15 @@ Moved from [implement](implement/README.md) unchanged, with their states and IDs
 - K27 (induced, from [ADR-0037](../../../../docs/adr/0037-sdd-v2-keeps-design-spec-and-functional-spec.md)) Truss: [cyber-truss](https://github.com/cyberuni/cyber-truss), the model of sets, workflows, and controllers that SDD instantiates, with its engine and contracts.
 - K28 (induced, from R222, R232, K24) Up: from a set toward the sets it is derived from, as from `{code, agent}` to
   `{spec}`, and from `{spec}` to `{mockups}` or `{PRD}`. A change moves up when it reaches such a set.
+- K29 (induced, from UC1 to UC5, R190) Feature: a capability of the product with one design spec and its
+  implementation, which the Council creates, changes, deprecates, or deletes.
+- K30 (induced, from K9, K18, R172, R173, R177, R253, [`src/verdicts/check.spec.md`](../../src/verdicts/check.spec.md))
+  Verdict: the recorded result of a check. A criterion's verdict is `holds`, `strained` (K18), `flaky` (R172),
+  `unevaluated`, or `known-failing`, as `src/verdicts/check.spec.md` defines them, or `known-issue` (R173) or
+  `declined` (R177), which only the Council sets; a piece's is the impl-judge's pass or fail (R253). Which verdicts
+  pass a gate is K9's.
+- K31 (induced, from R105, R117, R248) Oracle: the cold reviewer at the workflow that reviews every feature a change
+  touched against what the product is for, by the instructions `sdd.oracle`, and writes no verdict.
 
 ## Goals
 
@@ -124,7 +133,7 @@ then by review:
   choice of scope, such as which feature a change belongs to or how many features an intent is, or an intent the
   Council has not stated, such as a purpose or goal induced from code.
 - G8 (directed, A1, A4): A reader of any statement can tell whether the Council settled it.
-- G13 (induced, A1, from issue cyber-sdd#268, R245 to R253): The Council has work graded by a cold reader against the
+- G13 (induced, A1, from issue [cyber-sdd#268](https://github.com/cyberuni/cyber-sdd/issues/268), R245 to R253): The Council has work graded by a cold reader against the
   same bar it was built with, so a piece cannot pass while failing its own check.
 - G14 (approved, the Council 2026-12-13, Q14 O32; A5, from R220, R224, R239): A repository maintainer fits the plugin to the repository by its
   settings and references, and every verdict is decided as it would be without the repository's customization.
@@ -312,7 +321,7 @@ UC6 and UC7 (save and resume) moved to [session](session/README.md), with their 
 
 ### UC14 — Have work graded by a cold reader (A1)
 
-- Trigger (induced, G13, issue cyber-sdd#268): a spec or a piece of the implementation is written and not yet graded.
+- Trigger (induced, G13, issue [cyber-sdd#268](https://github.com/cyberuni/cyber-sdd/issues/268)): a spec or a piece of the implementation is written and not yet graded.
 - Entry points (induced, from UC9, UC10): skill: `/sdd:sdd <prompt>` (primary), a request to review the spec or to
   implement it; the grading runs inside the spec's readiness check (K14) and the implementation gate (K9).
 - Inputs (induced, from the Trigger): the spec or the changed pieces, and the bar they were built against (K17).
@@ -1083,3 +1092,16 @@ Research behind the plugin's use cases, moved with them from implement/:
 [design-spec-criteria](../../../../.research/design-spec-criteria/conclusion.md),
 [pstack](../../../../.research/pstack/conclusion.md), and
 [open-ontologies](../../../../.research/open-ontologies/conclusion.md).
+
+Research behind this spec's own goals:
+
+- G13: [ADR-0038](../../../../docs/adr/0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates.md),
+  [impl-judge-independence](../../../../.research/impl-judge-independence/conclusion.md), and
+  [cyber-sdd#268](https://github.com/cyberuni/cyber-sdd/issues/268).
+- G14: Research: skipped, the customization reuses the layering of `cyber-agentkit`'s `reference` skill and the
+  plugin's config files (R175), so it adds no idea of its own to survey.
+- G15: Research: skipped, the tracker transitions and obligations are the Council's decisions (Q205 O299, Q208,
+  Q210 O304), and no survey of how trackers follow agent work was run.
+- G16: [ADR-0039](../../../../docs/adr/0039-sdd-v2-workflows-are-narrow.md) covers the workflows a developer tests.
+  Research: skipped, testing a workflow apart from its controllers is the Council's decision (O38, Q259 O420), made
+  without a survey.

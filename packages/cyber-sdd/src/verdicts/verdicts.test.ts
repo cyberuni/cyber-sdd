@@ -20,6 +20,11 @@ describe('roll-up (R174, R181, C17)', () => {
 		expect(rollUp(['holds', 'declined']).verdict).toBe('declined')
 		expect(rollUp(['holds', 'holds']).verdict).toBe('holds')
 	})
+	it('E1: R174: the verdicts are the seven E1 names, in its order, and no other word is one', () => {
+		expect(VERDICTS).toEqual(['strained', 'flaky', 'unevaluated', 'known-issue', 'known-failing', 'declined', 'holds'])
+		expect(VERDICTS.every(isVerdict)).toBe(true)
+		expect(isVerdict('maybe')).toBe(false)
+	})
 	it('E1: R174: order does not change the result', () => {
 		expect(rollUp(['holds', 'strained']).verdict).toBe(rollUp(['strained', 'holds']).verdict)
 	})
@@ -72,9 +77,13 @@ describe('gate (K9, R112, R172, R173)', () => {
 	it('E5: K9: an empty gate passes', () => {
 		expect(gate([]).passes).toBe(true)
 	})
-	it('E6: K9: every verdict is known', () => {
-		expect(VERDICTS.every(isVerdict)).toBe(true)
-		expect(isVerdict('maybe')).toBe(false)
+	it('E6: K9: a gate with strained, flaky, or unevaluated fails and names each of them', () => {
+		expect(gate(['holds', 'strained', 'declined', 'flaky', 'unevaluated'])).toEqual({
+			passes: false,
+			blocking: ['strained', 'flaky', 'unevaluated'],
+		})
+		for (const v of ['strained', 'flaky', 'unevaluated'] as const)
+			expect(gate(['holds', v])).toEqual({ passes: false, blocking: [v] })
 	})
 })
 

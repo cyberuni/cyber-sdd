@@ -37,7 +37,8 @@ function councilRowStaleness(root: string, row: Record<string, string>, verdict:
 	const criterion = row.Criterion ?? ''
 	const recorded = parseInputs(row.Inputs ?? '')
 	const parts = recorded.filter((r) => isPart(r.path, criterion))
-	// E11: an older row that hashed the whole spec file has no part to read, so a change to that file counts.
+	// E12: an older row that hashed the whole spec file has no part to read, so a change to that file counts as a
+	// statement change (E11).
 	const statement = parts.length > 0 ? parts : recorded.filter((r) => isWholeMarkdown(r.path))
 	const unknown = statement.length === 0
 	const changed = unknown ? [] : staleness(root, statement).changed

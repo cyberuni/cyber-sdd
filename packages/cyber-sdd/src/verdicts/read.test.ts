@@ -135,7 +135,7 @@ describe('whether the rows of a record still stand', () => {
 		put('v.md', design(['| R1 | holds | edge | 2026-12-01 | abc |  | - |']))
 		expect(verdictRowStaleness(root, 'v.md', 'R1')).toMatchObject({ stale: true, unknown: true })
 	})
-	it('E2: each mark row is decided, and the marks that stand are named for the Ask (E3)', () => {
+	const marked = () => {
 		put('a.md', 'one')
 		put('b.md', 'two')
 		put(
@@ -149,18 +149,33 @@ describe('whether the rows of a record still stand', () => {
 				],
 			),
 		)
+	}
+	it('E2: each mark row is decided by its hashes, as a verdict row is', () => {
+		marked()
 		put('b.md', 'changed')
 		const r = markStaleness(root, 'v.md')
-		expect(r.marks.map((m) => [m.criterion, m.stale])).toEqual([
-			['R1', false],
-			['R2', true],
-			['R3', true],
+		expect(r.marks).toEqual([
+			{ criterion: 'R1', stale: false, unknown: false, changed: [] },
+			{ criterion: 'R2', stale: true, unknown: false, changed: ['b.md'] },
+			{ criterion: 'R3', stale: true, unknown: true, changed: [] },
 		])
-		expect(r.marks[2]).toMatchObject({ unknown: true })
+	})
+	it('E3: only the marks that stand are named for the Ask; a stale mark and a mark with no hashes are left out', () => {
+		marked()
+		put('b.md', 'changed')
+		const r = markStaleness(root, 'v.md')
 		expect(r.thin).toEqual(['R1'])
 		expect(r.ask).toBe('thin: R1')
 	})
-	it('E3: a record whose marks are all stale, or that has none, sends no mark', () => {
+	it('E3: a record whose marks are all stale, or have no hashes, sends no mark', () => {
+		marked()
+		put('a.md', 'changed')
+		put('b.md', 'changed')
+		const r = markStaleness(root, 'v.md')
+		expect(r.marks.every((m) => m.stale)).toBe(true)
+		expect(r).toMatchObject({ thin: [], ask: '' })
+	})
+	it('E3: a record with no mark rows sends no mark', () => {
 		put('v.md', design(['| R1 | holds | edge | 2026-12-01 | abc |  | - |']))
 		expect(markStaleness(root, 'v.md')).toEqual({ marks: [], thin: [], ask: '' })
 	})

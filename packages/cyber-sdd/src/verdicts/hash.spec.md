@@ -52,6 +52,7 @@ flowchart TD
   H -->|E8: a statement, such as spec.md#R7| st[The text of the statement and its indented lines]
   H -->|E9: a section, such as realization.md#R7| se[The text of the section whose heading ends in R7]
   H -->|E3: no such path, or no such statement or section| m[missing]
+  H -->|E10: written with a leading ./ or a trailing /| same[The same input, named without them]
   S([A row's Inputs cell])
   S -->|E4: each recorded hash matches the hash now| stand[The row stands]
   S -->|E6: one differs, or an input was deleted or created| stale[Stale, naming the inputs that changed]
@@ -77,3 +78,6 @@ flowchart TD
 - E9 (induced, from parent R196, R212): an input written `<file>.md#R7` where the file holds no such statement hashes
   the section whose heading is, or ends in, `R7`, as `## implement#R7` does in a realization, so a design row rests on
   its own collaboration.
+- E10 (induced, from `hash.ts`; added by an agent 2026-12-14 to fix J126): an input written with a leading `./` or a
+  trailing `/` is the same input as the path without them, hashes the same, and its `Inputs` entry names it without
+  them, so one input never reads as two.

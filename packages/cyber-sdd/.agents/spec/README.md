@@ -370,7 +370,8 @@ UC6 and UC7 (save and resume) moved to [session](session/README.md), with their 
   holds the work, which the plugin updates (R226); skill: `/sdd:sdd <prompt>`, a question about where a feature's work
   stands, such as whether its spec is ready. A6 does not run the plugin's main work, such as creating or changing a
   feature.
-- Inputs (approved, the Council 2026-12-13, Q14 O32; from R226): the persisted sets the change touches.
+- Inputs (approved, the Council 2026-12-13, Q14 O32; revised by the Council 2026-12-14, Q28 O72; from R226): the persisted sets the change touches, the issue or
+  epic that holds the work (R277) among them.
 - Success (approved, the Council 2026-12-13, Q14 O32; G15, from R226, R257): A6 sees the work's state at each transition a reader acts on, and is
   handed, as an obligation, each change that reaches a set the plugin cannot write.
 - Extensions (approved, the Council 2026-12-13, Q14 O32; G15):
@@ -873,17 +874,20 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   it. No workflow owns `{PRD}`. Whether a workflow can write `{mockups}` is settled when
   [cyber-sdd#250](https://github.com/cyberuni/cyber-sdd/issues/250) builds Mockups from PRD (R222). Until then no
   workflow owns `{mockups}`, so a change that reaches it is raised as an obligation (R257).
-- R226 (directed, the Council 2026-12-08, Q205 O299, Q210 O304; serves R221; from UC16, G15): A persisted set (K20) on the
-  project's tracker, an issue or an epic, that holds the work is updated at each transition (K21). A checkpoint is not:
+- R226 (directed, the Council 2026-12-08, Q205 O299, Q210 O304; revised by the Council 2026-12-14, Q28 O72; serves R221; from UC16, G15): A persisted set (K20) on the
+  project's tracker, the issue or epic that holds the work (R277), is updated at each transition (K21). A checkpoint is not:
   only `/sdd:sdd save` writes it (K26, the [session](session/README.md) spec).
-- R273 (assumed, from R226, R270; from UC16, G15): An update at a transition sets the status of the issue or epic
-  and adds a comment naming the transition.
-- R268 (directed, the Council 2026-12-08, Q205 O299, Q210 O304; split from R226; serves R225, R257; from UC16.2, G15): A
+- R277 (assumed, approved by the Council 2026-12-14, Q28 O72; from UC16, G15): The issue or epic that holds the work is the
+  one the Council names in the request; failing that, the one the change's pull request links. When neither exists, no
+  tracker write is made and the hand-off says so.
+- R273 (assumed, from R226, R270; revised by the Council 2026-12-14, Q28 O72; from UC16, G15): An update at a transition sets the status of the issue or epic
+  that holds the work (R277) and adds a comment naming the transition.
+- R268 (directed, the Council 2026-12-08, Q205 O299, Q210 O304; split from R226; revised by the Council 2026-12-14, Q28 O72; serves R225, R257; from UC16.2, G15): A
   change that moves up (K28) does so without waiting for a transition: a set a workflow owns is written by that
   workflow (R222, R225), and a set no one writes is raised as an obligation (R257). A change that moves up from
   `{code, agent}` to `{spec}` is not written by a workflow that owns `{spec}`: `spec-controller` places the statements
-  induced from it (R228). The record of an issue or an epic
-  that holds the work is written by the entry point (R271), so it is updated, but a PRD the epic holds is not written.
+  induced from it (R228). The record of the issue or epic
+  that holds the work (R277) is written by the entry point (R271), so it is updated, but a PRD the epic holds is not written.
 - R269 (directed, the Council 2026-12-08, Q205 O299, Q210 O304; split from R226; from UC16, G15): A run's tracker
   comments are approved once, at the start of the run, not at each comment.
 - R270 (assumed, from R269; from UC16, G15): The Council gives R269's approval through the entry point, and it covers
@@ -891,8 +895,9 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   run writes nothing to the tracker and goes on, and the hand-off names each write not made (R262).
 - R271 (assumed, from R226, R216; from UC16, G15): The entry point writes every tracker update and every obligation
   (R257), since it is the one skill that holds the run and talks with the Council.
-- R272 (approved, the Council 2026-12-14, Q25 O64; from R226; from UC16, G15): The pull request events that are transitions are a pull request that holds
-  the work being opened, merged, or closed; each is written by the first run of the plugin on the work that finds it.
+- R272 (approved, the Council 2026-12-14, Q25 O64; revised by the Council 2026-12-14, Q28 O72; from R226; from UC16, G15): The pull request events that are transitions are a pull request that holds
+  the work being opened, merged, or closed; each is written, to the issue or epic that holds the work (R277), by the first
+  run of the plugin on the work that finds it.
 - R242 (directed, the Council 2026-12-09, Q234 O367, Q238, Q241 O382; from UC16.1, G15): `{docs}` is the product's documentation:
   website content, blog posts, user guides, and manuals. JSDoc and code comments are part of `{code}`. No
   workflow owns `{docs}`, so a change that reaches it is raised as an obligation (K23).
@@ -1063,7 +1068,7 @@ These moved from [implement](implement/README.md) with the use cases (the Counci
 
 - Q65: (kept open by the Council's choice, 2026-11-30, O362) The
   assumed statements (G4, A4, UC2.5, UC2.7, UC3.6 to UC3.9, UC4.1 to UC4.4, UC5.2, UC5.4, UC5.5, R71, R72, R74
-  to R77, R276, R252, UC15.6, UC16.3, R260, R262, R270, R271, R273, R274, the Inputs and Extensions of UC9 and UC10, and the realization key of the plugin's use cases, and the
+  to R77, R276, R252, UC15.6, UC16.3, R260, R262, R270, R271, R273, R274, R277, the Inputs and Extensions of UC9 and UC10, and the realization key of the plugin's use cases, and the
   criteria induced only from them) are kept unconfirmed by the
   Council's choice, to see how far the plugin gets with the least input (2026-11-30). The result of each change lists
   the ones it rests on (R7).

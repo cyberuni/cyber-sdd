@@ -256,6 +256,8 @@ moved statement, "the parent" and [SDD](README.md) read as this spec, and "this 
   - UC3.7 (assumed): the edit induces no statement. The Council is told, and the spec does not change.
   - UC3.8 (assumed): the feature has no spec yet. The first statements induced from its code become its spec, and its
     purpose and goals go to the Council as in UC3.2.
+  - UC3.9 (assumed, modeled on UC3.1): the Council does not approve the changed purpose or goal of UC3.2. The edit is
+    kept with the purpose or goal the Council approves, or the edit is undone.
 
 ### UC4 — Deprecate a feature (A1)
 
@@ -304,7 +306,7 @@ UC6 and UC7 (save and resume) moved to [session](session/README.md), with their 
   spec is ready (K14), the implementation follows as in the implement workflow, which picks the spec up only after it
   is ready (`skills/sdd/sdd.spec.md` E117).
 - Extensions (assumed): none, because UC9 is UC1 entered at the spec: each path from its trigger that misses
-  the goal is one of UC1's extensions (UC1.1 to UC1.8), and a spec that is not ready stays in its set (R231).
+  the goal is one of UC1's extensions (UC1.1 to UC1.5, UC1.7, UC1.8), and a spec that is not ready stays in its set (R231).
 
 ### UC10 — Start a feature from its implementation (A1)
 
@@ -316,7 +318,7 @@ UC6 and UC7 (save and resume) moved to [session](session/README.md), with their 
   from the implementation and go to the Council for approval before the spec's readiness check (K14); the Council's review of the result
   covers them too.
 - Extensions (assumed): none, because UC10 is UC3 for a feature with no spec (UC3.8): each path from its
-  trigger that misses the goal is one of UC3's extensions (UC3.1 to UC3.8), then UC1's once the induced spec is
+  trigger that misses the goal is one of UC3's extensions (UC3.1 to UC3.9), then UC1's once the induced spec is
   written.
 
 ### UC14 — Have work graded by a cold reader (A1)
@@ -989,6 +991,8 @@ and read as [Use cases](#use-cases) says. Their realization is [realization.md](
 - R76 (assumed, from UC3.7): when an implementation edit induces no statement, the Council is told and the spec does not change.
 - R77 (assumed, from UC3.8): when a feature has no spec yet, the first statements induced from its implementation become its
   spec, and its purpose and goals go to the Council as in R25.
+- R276 (assumed, from UC3.9, G7): when the Council does not approve a purpose or goal induced from an implementation
+  edit, the edit is kept only with a purpose or goal the Council approves, or it is undone.
 
 #### UC4
 
@@ -1056,8 +1060,8 @@ implementation set.
 These moved from [implement](implement/README.md) with the use cases (the Council 2026-12-09, Q226 O346):
 
 - Q65: (kept open by the Council's choice, 2026-11-30, O362) The
-  assumed statements (G4, A4, UC2.5, UC2.7, UC3.6 to UC3.8, UC4.1 to UC4.4, UC5.2, UC5.4, UC5.5, R71, R72, R74
-  to R77, R252, UC15.6, UC16.3, R260, R262, R270, R271, R273, R274, the Inputs and Extensions of UC9 and UC10, and the realization key of the plugin's use cases, and the
+  assumed statements (G4, A4, UC2.5, UC2.7, UC3.6 to UC3.9, UC4.1 to UC4.4, UC5.2, UC5.4, UC5.5, R71, R72, R74
+  to R77, R276, R252, UC15.6, UC16.3, R260, R262, R270, R271, R273, R274, the Inputs and Extensions of UC9 and UC10, and the realization key of the plugin's use cases, and the
   criteria induced only from them) are kept unconfirmed by the
   Council's choice, to see how far the plugin gets with the least input (2026-11-30). The result of each change lists
   the ones it rests on (R7).

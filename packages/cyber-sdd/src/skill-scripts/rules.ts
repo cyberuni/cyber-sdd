@@ -163,7 +163,7 @@ export const commands = {
 			if (r !== 'pass' && r !== 'fail') throw new UsageError(`--result is pass or fail, got ${r}`)
 			return r === 'pass'
 		})
-		const needed = Number(getConfig('flakyReruns', location()).value)
+		const needed = getConfig('flakyReruns', location()).value
 		return flakyRerun(results, needed)
 	},
 	check: (args: Args) => {

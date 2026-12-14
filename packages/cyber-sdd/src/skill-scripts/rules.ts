@@ -7,7 +7,7 @@
 //   | deprecate <spec path> [--replaced-by <feature>] (deprecate.spec.md) | facts <spec path> (facts.spec.md)
 //   | record functional|design|thin --file <path> --criterion <id> ... (record.spec.md) | roll-up [--thin] <verdict>... | gate [--script pass|fail] [--row <standing>:<run>]... <verdict>... | hash --input <path>...
 //   | stale --recorded <the row's Inputs cell> | stale --file <record> --marks | stale --file <record> --criterion <id> | stale --file <record> --ready --spec <spec> (read.spec.md)
-//   | ready <spec> [--sections <title>,<title>...] [--kind child|standalone] (src/spec/ready.spec.md) | record ready --file <record> --spec <spec> [--sections ...] (--judge <model> | --self-judged)
+//   | ready <spec> [--sections <title>,<title>...] [--kind child|standalone] (src/spec/ready.spec.md) | record ready --file <record> --spec <spec> [--sections ...] --judge <model>
 //   | already-failing --base <verdict|none> --touched <yes|no> | flaky --result pass|fail ...
 //   | leftovers <feature> [--file <removed path>]... [--in spec,code,test,document,realization,verdict] (delete/leftovers.spec.md)
 //   | revisions --criterion <ID> --check "<failing check>" [--feature <name>] [--kind test|judge] (src/implement/revisions.spec.md)
@@ -37,7 +37,7 @@ import { compareFiles } from '../verdicts/compare.js'
 import { type ConfigLocation, getConfig, isKey, setConfig } from '../verdicts/config.js'
 import { formatInputs, hashInputs, parseInputs, staleness } from '../verdicts/hash.js'
 import { knownIssues, markStaleness, readinessStaleness, verdictRowStaleness } from '../verdicts/read.js'
-import { writeRow } from '../verdicts/record.js'
+import { namesJudge, writeRow } from '../verdicts/record.js'
 import {
 	alreadyFailing,
 	type BaseVerdict,
@@ -249,7 +249,7 @@ export const commands = {
 		return guard(() => saveFacts(process.cwd(), feature, flags.has('branch') ? one(flags, 'branch') : undefined))
 	},
 	record: (args: Args) => {
-		const { flags, rest } = parse(args, ['remove', 'self-judged'])
+		const { flags, rest } = parse(args, ['remove'])
 		const kind = rest[0]
 		if (kind !== 'functional' && kind !== 'design' && kind !== 'thin' && kind !== 'ready') {
 			throw new UsageError('record takes functional, design, thin, or ready')
@@ -261,16 +261,13 @@ export const commands = {
 			const spec = one(flags, 'spec')
 			const sections = sectionsOf(flags)
 			const judge = optional('judge')
-			const selfJudged = flags.has('self-judged')
-			// record.spec.md E30: the pass of the spec judge is named, by its model or as self-judged, before anything is written.
-			if (selfJudged === (judge !== undefined)) {
-				throw new UsageError("record ready takes the spec judge's model as --judge, or --self-judged, not both")
-			}
+			// record.spec.md E30: the pass of the spec judge is named by its model before anything is written.
+			if (!namesJudge(judge)) throw new UsageError("record ready takes the spec judge's model as --judge")
 			const check = guard(() => readiness(spec, { sections, kind: kindOf(flags) }))
 			if (!check.ready) throw new Failed({ recorded: false, ...check })
 			return guard(() => ({
 				readiness: check,
-				...writeRow({ file, kind, spec: specPath(check.file), sections, judge, selfJudged }),
+				...writeRow({ file, kind, spec: specPath(check.file), sections, judge }),
 			}))
 		}
 		try {

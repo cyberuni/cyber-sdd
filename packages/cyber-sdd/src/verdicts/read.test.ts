@@ -273,7 +273,7 @@ describe('a spec readiness row (read.spec.md UC3)', () => {
 		expect(r).toMatchObject({ recorded: true, stale: true, changed: ['README.md'] })
 		expect(r.next).toMatch(/check readiness/)
 	})
-	it('E16: a row that records no spec judge pass does not stand; a self-judged one does, marked as ratified', () => {
+	it('E16: a row that records no spec judge pass, or a self-judged one, does not stand', () => {
 		put(spec, '- R1 (directed) one\n')
 		put('.agents/spec/archive/verdicts.md', record(homeInputs(), ''))
 		expect(readinessStaleness(root, '.agents/spec/archive/verdicts.md', spec)).toMatchObject({
@@ -283,9 +283,13 @@ describe('a spec readiness row (read.spec.md UC3)', () => {
 			next: expect.stringMatching(/judged/),
 		})
 		put('.agents/spec/archive/verdicts.md', record(homeInputs(), 'self-judged'))
-		const r = readinessStaleness(root, '.agents/spec/archive/verdicts.md', spec)
-		expect(r).toMatchObject({ judged: true, judge: 'self-judged', stale: false })
-		expect(r.next).toMatch(/ratified/)
+		expect(readinessStaleness(root, '.agents/spec/archive/verdicts.md', spec)).toMatchObject({
+			recorded: true,
+			judged: false,
+			judge: 'self-judged',
+			stale: true,
+			next: expect.stringMatching(/judged/),
+		})
 	})
 	it('E17: the spec and the row are read from the record folder, whatever folder the command runs in', () => {
 		put(spec, '- R1 (directed) one\n')

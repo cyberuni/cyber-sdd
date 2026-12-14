@@ -3,7 +3,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { parseInputs, type Staleness, staleness } from './hash.js'
-import { parseRecord, SELF_JUDGED, specFrom } from './record.js'
+import { namesJudge, parseRecord, specFrom } from './record.js'
 
 export type RowStaleness = Staleness & { criterion: string }
 
@@ -77,9 +77,9 @@ export type ReadinessStaleness = Staleness & {
 	spec: string
 	/** Whether the record holds a readiness row for the spec at all (E14). */
 	recorded: boolean
-	/** Whether the row records a spec judge's pass, by its model or as self-judged (E16). */
+	/** Whether the row records a spec judge's pass, by the judge's model (E16). */
 	judged?: boolean
-	/** The Judge cell of the row: the judge's model, or `self-judged`. */
+	/** The Judge cell of the row, as recorded. */
 	judge?: string
 	sections?: string
 	commit?: string
@@ -111,23 +111,20 @@ export function readinessStaleness(root: string, file: string, spec: string): Re
 		spec: key,
 		recorded: true,
 		...s,
-		judged: judge !== '',
+		judged: namesJudge(judge),
 		judge,
 		sections: row.Sections ?? '',
 		commit: row.Commit ?? '',
 	}
 	if (s.stale) return { ...base, next: 'the statements changed since readiness was recorded: check readiness' }
-	if (judge === '') {
+	if (!namesJudge(judge)) {
 		return {
 			...base,
 			stale: true,
 			next: 'no spec judge pass is recorded for this spec: have the spec judged, then check readiness',
 		}
 	}
-	return {
-		...base,
-		next: judge === SELF_JUDGED ? 'the spec is ready, on a self-judged pass the Council ratified' : 'the spec is ready',
-	}
+	return { ...base, next: 'the spec is ready' }
 }
 
 export type KnownIssue = {

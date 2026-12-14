@@ -256,6 +256,8 @@ describe('rules.mjs ready, record ready, and stale --ready (ready.spec.md, recor
 		const stale = () => JSON.parse(runIn('sdd', cwd, 'stale', '--ready', ...record).out)
 		expect(stale()).toMatchObject({ recorded: false, stale: true })
 		expect(runIn('spec', cwd, 'record', 'ready', ...record).code).toBe(2)
+		expect(runIn('spec', cwd, 'record', 'ready', ...record, '--judge', 'self-judged').code).toBe(2)
+		expect(runIn('spec', cwd, 'record', 'ready', ...record, '--self-judged').code).toBe(2)
 		expect(stale()).toMatchObject({ recorded: false })
 		const written = JSON.parse(
 			runIn('spec', cwd, 'record', 'ready', ...record, '--sections', 'Criteria', '--judge', 'haiku').out,

@@ -305,21 +305,18 @@ describe('verdict record rows', () => {
 		expect(text).toContain('## Readiness\n\n| Spec | Sections | Judge | Date | Commit | Inputs |')
 		expect(text.indexOf('## Readiness')).toBeGreaterThan(text.indexOf('| R1 |'))
 		expect(rows(DS).verdicts).toHaveLength(1)
-		const again = writeRow({ file: DS, kind: 'ready', spec, selfJudged: true, root })
+		const again = writeRow({ file: DS, kind: 'ready', spec, judge: 'sonnet', root })
 		expect(again.action).toBe('replaced')
-		expect(rows(DS).ready).toEqual([
-			expect.objectContaining({ Spec: 'README.md', Sections: 'all', Judge: 'self-judged' }),
-		])
+		expect(rows(DS).ready).toEqual([expect.objectContaining({ Spec: 'README.md', Sections: 'all', Judge: 'sonnet' })])
 		expect(() => writeRow({ file: DS, kind: 'ready', judge: 'haiku', root })).toThrow(/names the spec/)
 		writeRow(fn())
 		expect(() => writeRow({ file: FN, kind: 'ready', spec, judge: 'haiku', root })).toThrow(/functional record/)
 	})
-	it('E30: a readiness row names exactly one judge: a model, or self-judged', () => {
+	it('E30: a readiness row names the spec judge by its model; none, or self-judged, writes nothing', () => {
 		const spec = '.agents/spec/archive/README.md'
 		expect(() => writeRow({ file: DS, kind: 'ready', spec, root })).toThrow(/names the judge/)
-		expect(() => writeRow({ file: DS, kind: 'ready', spec, judge: 'haiku', selfJudged: true, root })).toThrow(
-			/not both/,
-		)
+		expect(() => writeRow({ file: DS, kind: 'ready', spec, judge: '', root })).toThrow(/names the judge/)
+		expect(() => writeRow({ file: DS, kind: 'ready', spec, judge: 'self-judged', root })).toThrow(/names the judge/)
 		expect(() => read(DS)).toThrow()
 	})
 	it('E29: the row reads the same whichever folder the command runs in', () => {

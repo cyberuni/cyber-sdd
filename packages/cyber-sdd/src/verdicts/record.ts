@@ -124,8 +124,6 @@ export type WriteOptions = {
 	judged?: string
 	/** The model that decided a verdict, or the spec judge's model for a readiness row (E26). */
 	judge?: string
-	/** A readiness row whose pass is the writer's own check, ratified by the Council (E26). */
-	selfJudged?: boolean
 	unsettled?: string
 	reason?: string
 	found?: string
@@ -163,8 +161,13 @@ export function recordName(file: string): string {
 	return base === 'verdicts.md' ? basename(dirname(resolve(file))) : base.replace(/\.verdicts\.md$/, '')
 }
 
-/** The Judge cell of a readiness row whose pass is the writer's own check (E26). */
-export const SELF_JUDGED = 'self-judged'
+/** The Judge cell the retired in-session fallback wrote: it names no judge, so it is no judged pass (E30, read E16). */
+export const NOT_A_JUDGE = 'self-judged'
+
+/** Whether a Judge cell names a spec judge's model, the only judged pass (E30, read E16). */
+export function namesJudge(judge: string | undefined): judge is string {
+	return judge !== undefined && judge !== '' && judge !== NOT_A_JUDGE
+}
 
 /** A spec path given from `root`, as the record's folder reads it (E29). */
 export function specFrom(root: string, home: string, spec: string): string {
@@ -226,15 +229,13 @@ export function writeRow(options: WriteOptions): WriteResult {
 		Inputs: formatInputs(hashInputs(kind === 'ready' ? home : root, inputs)),
 	}
 	if (kind === 'ready') {
-		if (Boolean(options.selfJudged) === (options.judge !== undefined && options.judge !== '')) {
-			throw new Error(
-				"a readiness row names the judge that passed the spec: the judge's model, or self-judged, not both",
-			)
+		if (!namesJudge(options.judge)) {
+			throw new Error("a readiness row names the judge that passed the spec by the judge's model")
 		}
 		const row = {
 			Spec: inputs[0] as string,
 			Sections: options.sections && options.sections.length > 0 ? options.sections.join(', ') : 'all',
-			Judge: options.selfJudged ? SELF_JUDGED : (options.judge as string),
+			Judge: options.judge,
 			...stamp,
 		}
 		const action = upsert(record.ready, row, 'Spec')

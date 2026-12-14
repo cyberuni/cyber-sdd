@@ -271,8 +271,10 @@ function recordName(file) {
 	const base = basename(file);
 	return base === "verdicts.md" ? basename(dirname(resolve(file))) : base.replace(/\.verdicts\.md$/, "");
 }
-/** The Judge cell of a readiness row whose pass is the writer's own check (E26). */
-const SELF_JUDGED = "self-judged";
+/** Whether a Judge cell names a spec judge's model, the only judged pass (E30, read E16). */
+function namesJudge(judge) {
+	return judge !== void 0 && judge !== "" && judge !== "self-judged";
+}
 /** A spec path given from `root`, as the record's folder reads it (E29). */
 function specFrom(root, home, spec) {
 	return relative(home, resolve(root, spec)).split("\\").join("/");
@@ -332,11 +334,11 @@ function writeRow(options) {
 		Inputs: formatInputs(hashInputs(kind === "ready" ? home : root, inputs))
 	};
 	if (kind === "ready") {
-		if (Boolean(options.selfJudged) === (options.judge !== void 0 && options.judge !== "")) throw new Error("a readiness row names the judge that passed the spec: the judge's model, or self-judged, not both");
+		if (!namesJudge(options.judge)) throw new Error("a readiness row names the judge that passed the spec by the judge's model");
 		const row = {
 			Spec: inputs[0],
 			Sections: options.sections && options.sections.length > 0 ? options.sections.join(", ") : "all",
-			Judge: options.selfJudged ? SELF_JUDGED : options.judge,
+			Judge: options.judge,
 			...stamp
 		};
 		const action = upsert(record.ready, row, "Spec");

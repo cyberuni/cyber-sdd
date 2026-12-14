@@ -17,7 +17,7 @@ code in `src/edges/` (`parse-graph.ts`, `coverage.ts`) and its entry in `src/ski
 and its criteria in its vitest tests (parent R194). It reads files and edits nothing. The same two modules serve the
 piece-spec test (`piece-spec.test.ts`), which holds every piece spec under `src/` to the same rule with its vitest titles
 as the coverage source. A vitest test can also cover an edge of a skill's functional spec when the test decides exactly
-what the edge says; its title then names the spec as well as the edge (parent R214). Whether a test that names an edge decides it is not read here: that stays with the Oracle.
+what the edge says; its title then names the spec as well as the edge (parent R214). Whether a test that names an edge decides it is not read here: the Builder that writes the test attests it by the name, and the judge that grades the piece grades it (parent R214, R246).
 
 - A1 (induced, from `coverage.ts`) The repository's `verify`, which fails a change that leaves an edge of a functional spec uncovered or names one the
   graph does not declare.

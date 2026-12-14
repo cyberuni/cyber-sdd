@@ -54,6 +54,10 @@ capability it serves. (directed)
 - R9 (assumed, from parent R221 and R222): a workflow skill declares the sets it reads and owns in its front matter, as
   `metadata.reads` and `metadata.owns`, each a string of set names separated by spaces; the entry point finds the
   workflows to run by a lookup over these declarations (`src/workflows/lookup.spec.md`).
+- R10 (induced, from parent R216; the form moved here from parent R216 by an agent from the Council's decision
+  2026-12-13, Q7 O12): a workflow or controller skill, which is called by name only, has the description `By name
+  only`, so no request matches it, and `user-invocable: false` in its front matter, so it is not in the Council's
+  command list.
 
 | Design spec folder | Skill | State |
 | --- | --- | --- |

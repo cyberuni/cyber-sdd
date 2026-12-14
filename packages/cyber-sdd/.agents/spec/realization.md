@@ -2,7 +2,7 @@
 
 The realization of the plugin's use cases, the criteria of the spec root, [SDD](README.md): for each design criterion,
 a collaboration graph over the pieces that carry it out, after the use-case realization of the Rational Unified
-Process (parent R204). It differs from RUP's in grain (a design criterion, not a use case), in being partly checked by
+Process (parent R190; [ADR-0040](../../../../docs/adr/0040-sdd-v2-design-spec-rationale-moved-out.md) D1, which holds the retired R204). It differs from RUP's in grain (a design criterion, not a use case), in being partly checked by
 script, and in being written by the implementation's Architect, and it shows how the parts carry a criterion out, not
 that the criterion is met. `code-controller` holds it (R189, R193).
 

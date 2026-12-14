@@ -566,7 +566,9 @@ flowchart TD
   instances of it; it re-derives the fix from the rule; and it stops on a regression. After three failed rounds on one
   finding, the finding goes to the Council with the failing lines.
 - E129 (induced, from parent R253; Q213 recommended: a row keyed by the piece's spec): the piece's verdict is one row in
-  `<name>.verdicts.md` beside the piece's functional spec, its criterion column the spec file's path, written by
+  `<name>.verdicts.md` beside the piece's functional spec, its criterion column the spec file's path relative to the
+  package (the Council, F1 O1; the form moved here from parent R253 by an agent from the Council's decision
+  2026-12-13, Q7 O12), written by
   `rules.mjs record functional --criterion <spec file> --verdict holds|strained --judge <model>`, with the finding in
   `--reason` for `strained`.
 

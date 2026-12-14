@@ -367,10 +367,12 @@ flowchart TD
 - E110 (directed, the Council 2026-12-03, Q155 O171, and 2026-12-04, Q160 O178, from parent R208, R212): the mark clears
   when the collaboration is revised and the Oracle no longer finds it thin: the workflow sends that to `spec-controller` as a
   Write, which removes the mark's row (`spec-controller.spec.md` E79).
-- E114 (directed, the Council 2026-12-04, Q160 O178, from parent R212, R189, R192): when the workflow asks `code-controller`
-  for design criteria's verdicts, it reads the mark rows of the design spec's `verdicts.md`, drops each row that
-  `scripts/rules.mjs stale --recorded` reports as stale (the hashes of the design spec and the realization its row
-  records, so the workflow never opens the realization),
+- E114 (directed, the Council 2026-12-04, Q160 O178, from parent R212, R189, R192; the command revised by an agent
+  2026-12-14 to fix J139, as `src/verdicts/read.spec.md` E1 to E3 decide each mark row the way `stale --recorded` does
+  and read its cell from the record, so no agent copies it; was: `scripts/rules.mjs stale --recorded`): when the
+  workflow asks `code-controller` for design criteria's verdicts, it reads the mark rows of the design spec's
+  `verdicts.md`, drops each row that `scripts/rules.mjs stale --file <verdicts.md> --marks` reports as stale (the
+  hashes of the design spec and the realization its row records, so the workflow never opens the realization),
   and sends the rest with the Ask, such as `feature-a#R1, R2? thin: R1`.
   `code-controller` returns a thin criterion `unevaluated` (`code-controller.spec.md` E69). The workflow never opens
   `realization.md`, and sends nothing to `code-controller` but the Ask.

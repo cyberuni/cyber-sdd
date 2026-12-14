@@ -1,0 +1,1 @@
+Fixture: nested project `catalog` with a colliding v1 tree at `packages/catalog/.agents/spec/`.

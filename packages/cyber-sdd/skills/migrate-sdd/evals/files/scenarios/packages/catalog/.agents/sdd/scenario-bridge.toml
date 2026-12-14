@@ -1,0 +1,4 @@
+[[sources]]
+adapter = "vitest"
+command = "pnpm test"
+reportPath = "reports/scenarios.json"

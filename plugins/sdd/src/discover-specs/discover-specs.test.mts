@@ -135,6 +135,7 @@ test('collectSpecs finds specs at all three locations and excludes non-specs', (
 		seed(dir, '.agents/specs/notaspec/spec.md', 'title: not a spec') // no status
 		seed(dir, 'src/feature/spec.md', 'status: approved') // outside the locations
 		seed(dir, 'node_modules/pkg/.agents/spec/spec.md', 'status: draft') // skipped dir
+		seed(dir, 'skills/migrate/evals/files/fixture/.agents/spec/spec.md', 'status: draft') // eval fixture
 		assert.deepEqual(
 			collectSpecs(dir).map((s) => s.path),
 			['.agents/spec', '.agents/specs/sdd', 'packages/web/.agents/spec'],

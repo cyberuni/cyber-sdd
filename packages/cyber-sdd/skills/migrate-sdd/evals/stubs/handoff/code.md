@@ -1,0 +1,1 @@
+Stub: code-controller acknowledges migrate handoff Write calls.

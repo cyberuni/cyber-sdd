@@ -2,7 +2,7 @@
 
 A project stays true to the Council's intent. (assumed)
 
-> Each child is reached through the entry point, the `sdd` skill (R221, R227), which reads the Council's request as prose and is not a router; steer, hone, init, and config keep their own skills. The plugin's use cases are below, realized by the composition of `sdd`, `spec-controller`, `implement-workflow`, and `code-controller` (Q226 O346).
+> Each child is reached through the entry point, the `sdd` skill (R221, R227), which reads the Council's request as prose and is not a router; steer, hone, init, config, and migrate keep their own skills. Migrate is outside that entry point by the Council's choice on 2026-12-12 (migration log S1). The plugin's use cases are below, realized by the composition of `sdd`, `spec-controller`, `implement-workflow`, and `code-controller` (Q226 O346).
 
 | Child | Skill | Loop |
 | --- | --- | --- |
@@ -14,6 +14,7 @@ A project stays true to the Council's intent. (assumed)
 | [steer](steer/README.md) | `/steer` | the Oracle's: which features the product has |
 | [hone](hone/README.md) | `/hone` | the Architect's: the architecture |
 | [init](init/README.md) | `/init-sdd` | sets a repository up for SDD, at a different time from the loops |
+| [migrate](migrate/README.md) | `/migrate-sdd` | moves one v1 project onto v2, outside the feature loop |
 | [config](config/README.md) | `/config-sdd` | changes the plugin's settings, across every skill |
 
 How each skill is named is recorded in the skills' functional spec, `skills/skills.spec.md`.

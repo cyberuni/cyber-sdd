@@ -19,7 +19,8 @@ const SKIP_DIRS = /* @__PURE__ */ new Set([
 	"dist",
 	".turbo",
 	".next",
-	"coverage"
+	"coverage",
+	"evals"
 ]);
 /**
 * A directory that is itself a checkout is a DIFFERENT repository's tree, not part of this corpus.

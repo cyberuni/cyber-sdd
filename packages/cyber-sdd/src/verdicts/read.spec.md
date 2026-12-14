@@ -123,8 +123,9 @@ flowchart TD
   as stale, not as an error, and the reply says to check readiness.
 - E15 (directed, the Council 2026-12-09, Q227 O353) a readiness row is stale when the spec's statements hash
   differently, and the reply says to check readiness.
-- E16 (directed, the Council 2026-12-13, Q214 O11, parent K14, R238, R247) a readiness row that records no spec judge's
-  pass (an empty `Judge` cell) does not stand: `stale` is true, `judged` is false, and the reply says to have the spec
-  judged. A row whose `Judge` reads `self-judged` stands, and the reply says the Council ratified that pass.
+- E16 (directed, the Council 2026-12-13, Q214 O11, parent K14, R238, R247; revised by the Council 2026-12-14, Q27 O77,
+  parent R278) a readiness row that records no spec judge's pass does not stand: `stale` is true, `judged` is false,
+  and the reply says to have the spec judged. A `Judge` cell that is empty or reads `self-judged` records no judge's
+  pass, since a judge always runs on a subagent.
 - E17 (assumed, from E13) the spec named by `--spec` and the row's paths are read from the record's folder, so the
   row is found, and its hashes compared, from whatever folder the command runs in.

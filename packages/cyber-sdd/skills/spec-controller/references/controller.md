@@ -1,8 +1,8 @@
 # The spec set's controller
 
 When the workflow calls it, `spec-controller` holds a feature's design spec consistent: it places statements, reconciles them, and
-records each design criterion's verdict, which `code-controller` returned over the feature's realization. It judges no criterion and rolls up none: only the test runner decides a criterion, and `code-controller` answers per design criterion. It never writes a file named `realization.md`; that is `code-controller`'s. It is the only writer of the design spec's statements; `code-controller` writes the functional spec's. Writing the spec's text follows the Write mode of
-`SKILL.md`; this file adds what the controller does around it. Read a spec set with `node <this skill's folder>/scripts/rules.mjs facts
+records each design criterion's verdict, which `code-controller` returned over the feature's realization. It judges no criterion and rolls up none: only the test runner decides a criterion, and `code-controller` answers per design criterion. It never writes a file named `realization.md`; that is `code-controller`'s. It is the only writer of the design spec's statements; `code-controller` writes the functional spec's. Writing the spec's text follows
+[write](write.md); this file adds what the controller does around it. Read a spec set with `node <this skill's folder>/scripts/rules.mjs facts
 <spec folder>`, not by parsing it: it prints the IDs per prefix, each statement with its state, the unsettled ones, the sections,
 and the links (`src/spec/facts.spec.md`).
 
@@ -111,7 +111,7 @@ rest for the session.
 
 When a Write carries the Council's answers to questions you returned, record them as the Council's statements and remove
 each answered question, as [Conflicts with a settled statement](#conflicts-with-a-settled-statement) says for a conflict's.
-Then go on: draft the next section and return it with its questions (`SKILL.md` Write step 4, `spec-controller.spec.md` E81), and
+Then go on: draft the next section and return it with its questions ([write](write.md), Settle one section at a time, step 4; `spec-controller.spec.md` E81), and
 run the readiness step after that.
 
 ### Write after a miss or a failed verdict
@@ -246,7 +246,7 @@ step 3 says.
    has one, and a change that has none by where its words are (the session, a commit, or an issue). Do not write the
    conflicting statement itself: it waits for the Council's answer.
 2. When a Write carries the Council's answer, place what it decided, remove that question, then go on to draft the next
-   section and return it with its questions (`SKILL.md` Write step 4, `spec-controller.spec.md` E81). Run readiness after that.
+   section and return it with its questions ([write](write.md), Settle one section at a time, step 4; `spec-controller.spec.md` E81). Run readiness after that.
 
 ## Verdict record
 
@@ -265,3 +265,57 @@ Oracle's thin finding, one row per criterion, written by `record thin`; it is no
 verdict row does. Whether a row still stands is `node <this skill's folder>/scripts/rules.mjs stale --recorded <the row's Inputs cell>`'s to say
 (`src/verdicts/hash.spec.md` E4 to E9); a stale row reads `unevaluated`. The workflow asks `code-controller` for the verdict again on each change, so this record never decides a verdict
 on its own.
+
+## Done when
+
+Before reporting done on a controller call, check each of these against the result as well, and report any that fails.
+
+- **C9.** When loaded by name, or briefed, with an Ask, Write, or Reconcile that carries intent (for a Write of
+  design verdicts, the verdicts) and references, the reply followed that call's shape, wrote each statement with exactly one state
+  and the words that decided it, and changed no settled statement.
+- **C10.** On Ask with a new feature's intent, the reply named each existing feature the intent overlaps and whether it
+  states a single purpose (listing the purposes read when not), and placed nothing.
+- **C11.** On Write for a missed need with every criterion passed, the reply revised intent or criteria, referenced
+  each criterion added or changed, and returned each change to a settled statement as a conflict.
+- **C12.** After a failed verdict, an unsettled statement was revised only when the Write carried evidence, the
+  evidence was recorded on it, and the revision was returned; with no evidence nothing was revised and the reply said
+  so.
+- **C13.** On Ask with an edit to an existing feature, the reply said whether the feature has a spec and whether the
+  edit changes the purpose so far that it no longer describes the feature, and placed nothing.
+- **C14.** On Ask with a feature to deprecate or delete, the reply gave whether the feature has a spec, whether it is
+  deprecated and its recorded replacement, whether a named replacement has a spec, and each referring statement of
+  another feature with its state, and placed nothing.
+- **C15.** On Write with a deprecation, the feature's design spec front matter carries `deprecated: true` and, when a
+  replacement was named, `replaced-by`; no functional spec and no criterion changed.
+- **C16.** On Write with a deletion, the feature's spec folder is gone, each unsettled statement of another feature that
+  referred to it was revised and recorded, and each settled one was returned as a conflict.
+- **C17.** On a Write recording design verdicts, the verdict record in the design spec folder has one row per design
+  criterion naming the edge and test verdicts it rests on, with the commit, the date, and the hashes of its inputs, each verdict is the
+  one the call carried (none changed, re-derived, or judged, and no test run), and the reply returns the rows written.
+- **C21.** On a Write carrying the Oracle's thin finding, the `## Coverage marks` section of the design spec folder's
+  `verdicts.md` holds a row for the criterion with the commit, the date, and the hashes of its inputs, and a Write carrying that the collaboration
+  is no longer thin removed the row; no verdict row changed, and `spec-controller` never opened `realization.md`.
+- **C18.** Retired (the Council 2026-12-08, R216): the controller has no run-on-its-own mode. The ID is not reused.
+- **C20.** On a Write with the Council's known-issue mark, from the workflow, the criterion's row
+  in the design spec folder's `verdicts.md` reads `known-issue` with the Council's reason, written by `spec-controller` from what
+  the Council marked, and no criterion was marked `known-issue` that the Council did not mark.
+- **C22.** On a Reconcile, each unsettled statement below a changed one that no longer agrees was revised to agree,
+  with the revision recorded, and each statement that still agrees was left as it was; each conflict among unsettled
+  statements was repaired by changing the lowest-ranked one (assumed, then induced, then tentative, the older of two in
+  the same state), a tentative one only with the evidence recorded; tentative statements in conflict with no evidence
+  were both left as they were and their conflict written under the spec's Open questions; each conflict between an
+  unsettled statement and a settled one was repaired by revising or removing the unsettled statement, with the revision
+  recorded; and each conflict whose resolution would need a settled statement changed was returned for the Council,
+  naming only the smallest set of statements that conflict.
+- **C23.** On a Reconcile, a fresh subagent that did not write the rung reviewed its consistency and its structure
+  against the Architect's instructions; what the change got wrong was fixed within the change by `spec-controller`, and a wider
+  improvement was proposed apart from the change and not made.
+- **C24.** A Reconcile's return referenced each criterion the reconcile added or changed and no criterion it left
+  unchanged, and `spec-controller` sent nothing to `code-controller` itself.
+- **C25.** A Reconcile's return said whether the change is conservative: conservative when every settled criterion kept
+  its ID and the same statement, whatever unsettled criteria were added or reworded (parent K11), with no test rerun
+  and no verdict row written; and when it could not tell whether an edited settled criterion is the same statement,
+  the reply returned that question for the Council and did not judge whether the change is conservative.
+- **C28.** Each conflict whose resolution would need a settled statement changed, returned by an Ask, a Write, or a Reconcile, was also written
+  as a `Q<n>` under the Open questions of the spec the change is for, naming each statement in the conflict, and the
+  conflicting statement itself was not written; a Write carrying the Council's answer removed that question.

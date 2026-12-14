@@ -1,0 +1,149 @@
+# Write a design spec
+
+Read for the Write mode: writing, backfilling, changing, or splitting a design spec, and each section a Write call
+drafts. A Review reads its **Design spec versus functional spec** part for the placement test.
+
+Put one capability in one folder: `README.md` holds the spec, its decision graph included. Write these sections of
+`README.md`, in order. When the behavior branches, a Decision graph section sits between Use cases and Criteria (see
+**Decision graph** below). Keep each section as short as it can be.
+
+1. **Title and outcome.** One sentence naming the single outcome.
+2. **What.** Open with the problem: who has it, and what goes wrong without this capability. Then the intent: what the
+   capability does about it. Legible to a non-engineer. A definition belongs in Key terms, not here.
+3. **Non-goals.** Plausible goals this capability excludes. "Must not crash" is not a non-goal.
+4. **Key terms.** Each term a criterion leans on, defined once.
+5. **Actors and goals.** A table of ID, actor, and goal (`A1.1`, `A1.2`, ...), one row per goal. Include people affected
+   by the outcome who never invoke it; a missed use case usually hides there. Derive use cases from actors, never by
+   walking the interface.
+6. **Use cases.** One per actor goal, each its own heading `### UCn — <title> (<actor IDs>)` with these labelled
+   bullets, in this order: **Trigger**, **Entry node** (only when the spec has a Decision graph section: the graph node the trigger
+   enters at), **Entry points** (grouped by surface, the primary delivery first and named as such), **Inputs**, **Success**, and **Extensions**, every path from the trigger that does not reach the goal, as
+   `UCn.m` sub-bullets. A use case with no extensions says `extensions: none, <why>`. The use case states the goal and
+   result and is delivery agnostic; the delivery (a skill, a command, a library call) appears only under Entry points,
+   and in the criteria group for that adapter.
+7. **Criteria.** A list of boolean statements about the outcome, one per line, each with an ID and bound to a use
+   case and, where a graph exists, to an edge in it. A parent criterion that holds for every use case under it cites
+   `UC*` (V5), so a child added later is covered without editing the parent. Each is self-contained: decidable from its own text, with any
+   context it depends on, such as the path or the use case, written into it. The cited use case and edge are a trace,
+   not part of its meaning.
+8. **Causes.** Only when the spec holds one: what the Council knows or thinks causes a behavior, each a tentative
+   statement with a `W` ID that cites the statements it explains and names its source. A cause is not a criterion.
+9. **Open questions.** What is unresolved, marked. Empty before the spec is ready.
+10. **References.** Links to rationale, sibling specs, and the home of any shared fact, and the research line: a link
+   to the research artifact, or `Research: skipped, <reason>`.
+
+**Give every item of these lists an ID** a reader can cite: `N1` for a non-goal, `K1` for a key term, `A1` for an actor and
+`A1.1` for its goal, `UC1` for a use case and `UC1.1` for its extension, `R1` for a criterion, `W1` for a cause, `E1` for a graph edge,
+`Q1` for an open question. An ID is never reused: a removed item retires its ID. Take the next free ID with `node <this
+skill's folder>/scripts/rules.mjs next-id <README.md> <prefix>` (`R`, `K`, `W`, `E`, or `UC1` for the next extension of `UC1`), with
+`--also <file>` for each other file of a split spec: it counts retired and removed IDs, so never pick one by eye
+(`src/spec/ids.spec.md`).
+
+**A bare ID is the spec's own.** When the spec links a source with its own IDs (a design record with `K1`, `R1`,
+`D1`), cite the source's IDs with its name, such as `scrum-system D4`. Reuse the IDs a source took from an
+earlier draft of this spec.
+
+**An ID labels a criterion's text; the text is the criterion.** Use the ID to cite it and to name its tests. Before
+the spec is first ready, revise criteria freely. After that, changing a criterion's text retires its ID, gives the
+criterion a new one, and rechecks the tests derived from it. A key term counts as part of the text of every criterion
+that names it, so changing a key term changes every such criterion and retires each one's ID.
+
+**Settle one section at a time.** Draft the spec one section at a time, in the order above, and return each section's
+open questions to the caller; you never ask the Council yourself, because only the workflow takes the Council's input.
+Each section is derived from the ones before it, so a wrong outcome or a missed actor carries into every criterion. For
+each section:
+
+1. Draft it. In a backfill the code supplies the draft, and it still goes through these steps: code shows what the
+   capability does, not what it should do. Decided behavior the code lacks is still written as a criterion; the gap
+   goes to the tracker.
+2. Have the draft graded by the cold spec judge ([`judge.md`](judge.md)), against the criteria that
+   apply to it: C1 on the outcome, C2 on the non-goals, C3 on the actors and use cases, C4 to C6 on the criteria, C8 on
+   the open questions, C10 on the research line. You do not grade your own draft. Bracket each criterion as you write it: state its
+   strictest and its most lenient reasonable reading, and check both against the use case's extensions and its graph
+   paths. If they agree, the criterion is crisp. If they disagree, apply the placement test (under **Design spec
+   versus functional spec**) first, and tighten the text only after that. The readings are a check made while writing, not text in the spec; the judge's findings are fixed before the section is returned.
+3. Return that section and the questions it raises, and nothing beyond it. The workflow asks the Council and sends the
+   answers back in its next call.
+4. When the next call carries the answers, record them as the Council's statements, commit the section, and remove each
+   answered question, then draft the next section and return it with its questions.
+
+A change to an earlier section reopens every section after it. When the workflow says to draft without waiting for
+answers (a headless run), draft every section and put each question under Open questions; the spec is not ready until
+they are answered.
+
+**Research before the use cases.** Once What and Actors and goals are agreed, and before Use cases and Criteria are
+settled, research the idea, its feasibility, and prior art. Load `research.method` with the `reference` skill of
+`cyber-agentkit` and follow it, giving it the outcome, the What, and the actors and goals as drafted; its default
+delegates to `research-workbench:deep-research`. Then act on what it returns:
+
+1. Link the artifact it produced under References. Do not copy its findings into the spec.
+2. Write each feasibility limit that constrains behavior as a criterion, or as a non-goal when it rules a goal out.
+   Everything else stays in the artifact.
+3. When a finding changes the intent (adopt or extend an existing solution, a use case cut by a limit), reopen the
+   section it changes and return it with its question, to be settled again. The change is recorded in the artifact.
+
+A small change, such as a bug fix or a revision that leaves the What and the actors as they were, skips the research:
+write `Research: skipped, <reason>` under References instead. A revision whose What or actors changed researches the
+change. With no user to ask, run the research; when it cannot run, or its finding changes the intent, put the
+question under Open questions.
+
+**Split by capability, never by layer.** A child spec is a capability an actor can name (what they get), such as
+`update` or `history`, so the folder names say what the system does. A split stays on one rung: a child is a design
+spec for a narrower capability, never the functional spec, even when it is about specs. Never split into a library
+spec, a CLI spec, and a skill spec: one capability reached through three deliveries is one spec, whose use cases list
+the deliveries as entry points. A layer split writes the functional spec early and scatters one outcome across files.
+
+**Size the spec by the tasks that read it.** When the actors and use cases are settled, list the tasks that will read
+the spec: changing one behavior, deriving its tests, checking scope, a consumer checking its contract. If most of them
+need less than half of it, split the capability into child specs along the line those tasks share, each with its own
+outcome; the parent keeps the shared terms and links each child. Do not split by section type, such as a separate
+criteria file: every task needs a slice of every section.
+
+**Split a spec** by the steps in [`split.md`](split.md), once the use cases are settled.
+
+Leave out implementation design, task lists, stack choices, alternatives analysis, and whether a criterion is built
+yet. The gap between the criteria and the code is found by checking one against the other; the work to close it lives
+in the project tracker, linked by criterion ID. Link rationale (an ADR, an issue, a research topic) and do not copy it
+in.
+
+**Design spec versus functional spec.** Each rung specifies the one beneath it: design spec, functional spec, then
+code and test. Rungs are not parent and child, and not one to one: a functional spec covers a component that several
+capabilities may use.
+
+| | Design spec | Functional spec |
+| --- | --- | --- |
+| Named for | a capability: what an actor gets | a component or artifact of the implementation |
+| Lives | in the project's spec folder, one folder per capability | next to the code it specifies |
+| Use cases | what an actor gets: "merge only changes whose spec and tests agree" | how the code is used: "share state across components through context" |
+
+One design use case may need several functional ones, and many functional ones (wiring, composition, internal
+contracts) trace to no single design use case.
+
+The design spec states outcomes: what the actor gets or can tell apart. An encoding is how an outcome is spelled or
+carried: names, literal values and codes, exit numbers, output fields and formats, flag syntax, message wording, the
+order of checks when every order gives the same kind of outcome. Encodings, internal contracts, module behavior, and
+scenarios belong to the rungs below.
+
+- **Hold the outcome, vary the encoding.** If the actor reaches the goal under any encoding that is stable and keeps
+  distinct outcomes distinct, the encoding belongs to a lower rung. The design spec keeps the outcome and the
+  property the actor needs ("distinct per cause", "stable"). A program actor reads encodings but needs no particular
+  one, so it is judged the same way. Only a case whose outcome differs between two readings of a criterion is a grain
+  defect in the design spec; a difference in encoding alone moves the encoding down. This is the placement test.
+- **Decide in prose only what building cannot settle.** The design spec holds what must be judged: which goal and
+  which outcome are wanted. What writing and running the code settles goes to the rung that runs it, where a
+  deterministic test gives one verdict per state. A prose scenario an agent interprets does not.
+
+**Notation.** The design spec names no scenario form. Use cases and criteria are the contract. A use case may carry
+Gherkin or EARS for one scenario when it clarifies; the functional spec or test plan owns the form of the rest.
+
+**Several surfaces.** When the same code is reached through several adapters (a CLI, a library, an MCP server), state
+each outcome once without naming an adapter: "the reference is reported missing", not "exit 1". One criteria group,
+`Adapters`, states what each adapter's actor needs of its form, such as each outcome told apart, distinct per cause,
+and stable. The mapping from each outcome to an exit code, stream, return value, or thrown error belongs to a lower
+rung, pinned by its tests. Group a use case's entry points by surface. Behavior that a skill's instructions add on top, such as a fallback or what to tell the user,
+is its own use case. Its criteria are checked by an eval run of the skill, not by a deterministic test.
+
+**Decision graph.** When the behavior branches, draw the decisions in a `## Decision graph` section of `README.md`,
+between Use cases and Criteria, in the format of the decision graph reference, and cite its edge IDs from the criteria.
+The graph is part of the spec, so an edit to it makes the verdicts derived from it stale. Omit it for a spec that states
+facts or a table.

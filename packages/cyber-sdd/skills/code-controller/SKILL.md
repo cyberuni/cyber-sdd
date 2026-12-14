@@ -27,7 +27,7 @@ A call from `implement-workflow` names one part:
 | what deleting a feature would reach | [Ask](#ask) |
 | write the code that meets the referenced criteria | [Write](#write) |
 | code changed, or a feature starts from code | [Reconcile](#reconcile) |
-| run the tests and evals that decide the criteria, or write the Council's known-issue mark | [Gate](#gate) |
+| run the tests and evals that decide the criteria, or write the Council's known-issue mark | [Gate](references/gate.md) |
 | verdicts for design criteria, such as `feature-a#R1, R2?`, or which design criteria a change touches | [Design criteria](#design-criteria) |
 | derive tests from a spec, for the referenced criteria | [Derive tests](#derive-tests) |
 
@@ -41,9 +41,8 @@ the feature.
 
 1. Read each referenced criterion in the spec, and the spec's Non-goals.
 2. Plan the split (code-controller.spec.md E8), as the Architect. Load `sdd.architect` with the `reference` skill of
-   `cyber-agentkit`, passing this skill's folder as the default
-   ([default](references/sdd.architect.default.md)); when it cannot be loaded, read the default, and add the
-   project's own architecture concerns. From the design criteria and those concerns, decide which pieces of the
+   `cyber-agentkit`, passing this skill's folder as the default; when it cannot be loaded, read its bundled default
+   in `references/`, the file named `<reference name>.default.md`, and add the project's own architecture concerns. From the design criteria and those concerns, decide which pieces of the
    implementation change or are added, each with its own functional spec. Write the realization, as the Architect
    (code-controller.spec.md E15): for each referenced design criterion, a collaboration graph over those pieces. The edges
    are induced from how the code is split: a newer induction overrides one, and an edge the Council approves or
@@ -58,15 +57,15 @@ the feature.
 4. As the Builder, change the code and tests so each criterion is met, and cite each edge of the realization: the
    called piece's intent part, or the integration test. Change nothing the criteria do not reach. Build each piece by
    the Build half of the reference its set and variant name, `sdd.builder.<set>[.<variant>]`, loading it with the
-   `reference` skill of `cyber-agentkit`, or, when that cannot run, reading its default; the Grade half is what the
-   gate's judge grades the piece by (E122):
+   `reference` skill of `cyber-agentkit`, or, when that cannot run, reading its bundled default; the Grade half is what
+   the gate's judge grades the piece by (E122):
 
-   | The piece | Reference | Default |
+   | The piece | Reference | Bundled default |
    | --- | --- | --- |
-   | code (set `code`) | `sdd.builder.code` | [default](references/sdd.builder.code.default.md) |
-   | the code's tests (set `code`, variant `test`) | `sdd.builder.code.test` | [default](references/sdd.builder.code.test.default.md) |
-   | an agent skill, a `SKILL.md` and its folder (set `agent`, variant `skill`) | `sdd.builder.agent.skill` | [default](references/sdd.builder.agent.skill.default.md) |
-   | a skill's evals (set `agent`, variant `test`) | `sdd.builder.agent.test` | [default](references/sdd.builder.agent.test.default.md) |
+   | code (set `code`) | `sdd.builder.code` | `references/sdd.builder.code.default.md` |
+   | the code's tests (set `code`, variant `test`) | `sdd.builder.code.test` | `references/sdd.builder.code.test.default.md` |
+   | an agent skill, a `SKILL.md` and its folder (set `agent`, variant `skill`) | `sdd.builder.agent.skill` | `references/sdd.builder.agent.skill.default.md` |
+   | a skill's evals (set `agent`, variant `test`) | `sdd.builder.agent.test` | `references/sdd.builder.agent.test.default.md` |
 
    A stack, such as a language or a framework, is no set: read it from the repository. An agent skill is finished
    only when `skill check` reports no failure on it, warnings included. A departure from a check that the Council
@@ -116,72 +115,6 @@ removed. Return those changes, so the workflow reconciles them.
    induced statements with their sources, and whether the change is conservative. Return every statement you
    induced, each with the spec statement it matches, if any: one that agrees with an existing statement is still
    returned, so `spec-controller` reconciles it.
-
-## Gate
-
-Only the test runner decides whether a criterion is met; no subagent judges one. A judge grades each changed piece
-against its builder and architect bar (step 10), a further verdict that the gate reads, not a criterion's.
-
-1. Run the project's verify or test script, and the evals, over each functional criterion referenced from above.
-2. Turn each check's results into the criterion's verdict by script, never by reading them
-   (`src/verdicts/check.spec.md`): `node <this skill's folder>/scripts/rules.mjs check --kind test|eval --run
-   pass|fail|error|none [--rerun pass|fail]... [--base <verdict|none|pass|fail>] [--touched yes|no]`. A criterion holds
-   when its tests or evals pass, and one with no test or eval is `unevaluated` (`--run none`). Steps 6 and 7 say what
-   to give it for a failure. Return each verdict to the caller.
-3. An eval whose verdict a model decides uses a judge model that did not write the work, and its row records that
-   judge model (code-controller.spec.md E45).
-4. A criterion whose standing row reads `flaky`: run its check on its own, one run after another, until it fails once
-   or has run `flakyReruns` times, passing every result so far to
-   `node <this skill's folder>/scripts/rules.mjs flaky --result pass|fail ...` after each run. It reads `flakyReruns` from the config files (default 5)
-   and prints `needed` and `ran`, so you know how many runs are left: stop when a run failed or `ran` reaches `needed`.
-   Its `verdict` then reads: `passing` means the criterion leaves `flaky` and is decided as a passing check, `flaky`
-   means it stays (code-controller.spec.md E54 to E56).
-5. Keep the Council's verdicts. Never give `declined` or `known-issue` yourself (E57, E58). Such a row stands until its
-   criterion's own statement changes, whatever changed in the code or tests (E115). For a criterion whose
-   standing row reads `declined` or `known-issue`, take the verdict `check` prints (a failing check takes the standing
-   verdict as its `--base`, since that failure is already accepted, `verdicts.spec.md` E11), then run `node <this skill's
-   folder>/scripts/rules.mjs next --standing <verdict> --run <verdict the check gave>` and record its `verdict` as step 8 does, with `run` beside it in `--reason`, and note
-   `cleared` there when it prints one (E57, E58, E62; `record.spec.md` E25).
-6. A failing eval-checked criterion, or a flaky test (its verdict changes on an unchanged state), counts only with a
-   reproducing run attached: run it again and pass each result as `--rerun pass|fail` to `check`. A failing
-   deterministic test is its own evidence. A failure a rerun does not reproduce makes the criterion `flaky`, which
-   `check` prints (code-controller.spec.md E36).
-7. Charging a failure to the change or to its base is `check`'s call (`already-failing`, `src/verdicts/verdicts.spec.md`
-   UC3; `check.spec.md` E8 to E10); you give it what only a run can show. A failure already there is one that also fails at the change's base. Run a deterministic test at the change's base.
-   For an eval, do not run it at the base: its row standing at the base is its base verdict, even when this run
-   disagrees with it (E39). Judge which of the criterion's inputs (its spec file, its mapped code, its check) the change
-   touched. A base row that `node <this skill's folder>/scripts/rules.mjs stale --file <name>.verdicts.md --criterion <ID>`
-   reports stale, `unknown` included, counts as no base verdict (use `none`). Pass what you found to `check` as `--base`
-   (a test run at the base: `pass` or `fail`; an eval: its standing row's verdict, or `none`) and `--touched yes|no`
-   (needed with `none`). When it prints `known-failing`, record it with its reason, report it apart from the change's own
-   failures, and do not let it fail the gate; `strained` is the change's own failure, of a kind per C22.
-8. Record one row per criterion in the verdict record beside the functional spec (`<name>.verdicts.md` beside
-   `<name>.spec.md`) by script, as `src/verdicts/record.spec.md` says: `node <this skill's folder>/scripts/rules.mjs record functional
-   --file <name>.verdicts.md --criterion <ID> --case "<the test or eval case it records>" --verdict <v> --input <path>... [--judge
-   <model>] [--unsettled "<statements>"] [--reason "<reason>"]`. The verdict is `holds`, `strained` with its kind per
-   C22 of the criteria governance, `flaky`, `known-failing`, or `unevaluated`; `declined` and `known-issue` come only
-   from the Council, per C24 and parent R173. Give `--judge` for a verdict a model decided, and `--unsettled` for the
-   unsettled statements a `holds` rests on (the script writes `none` when you give none). A criterion that is itself
-   unsettled, such as an `assumed` one, counts as a statement its own `holds` rests on. `--reason` is required for
-   `known-failing`, and carries the Council's reason for `known-issue`. Name each criterion's inputs with `--input` (its own statement as `<spec file>#<ID>`, its mapped
-   code, its check). The script fills the commit (HEAD) the check ran at, the date, and the hashes of the
-   inputs as they are now; never type those or the columns. Before trusting a standing row, run `node <this skill's
-   folder>/scripts/rules.mjs stale --file <name>.verdicts.md --criterion <ID>` (`src/verdicts/read.spec.md` E1, which
-   rests on `hash.spec.md` E4 to E6): when `stale` is true, the row reads as `unevaluated`. A `declined` or `known-issue` row is
-   the exception: it stands until its criterion's own statement changes, and when `stale` is true for it, return the
-   criterion to the caller as needing the Council's decision again (E115).
-9. The Council's known-issue mark: when the call carries one (the criterion, the mark, and the Council's reason), write `known-issue` with
-   the reason to that criterion's row in `<name>.verdicts.md`, with `record functional --verdict known-issue --reason "<the
-   Council's reason>"` as step 8 records a row (code-controller.spec.md E63).
-   Write it only from what the Council marked; never mark one yourself (E58).
-10. Have each changed piece graded by a cold judge, as [judge](references/judge.md) says (E123 to E129): a finding
-    makes the piece `strained`, and a piece with none `holds`. Record one row per piece, keyed by its spec file, with the
-    judge's model.
-11. Decide the gate in one call (`src/verdicts/verdicts.spec.md` UC6): `node <this skill's folder>/scripts/rules.mjs gate
-   --script pass|fail [--row <standing>:<run>]... <verdict>...`, with the project's script result from step 1, each
-   criterion whose standing row reads `declined` or `known-issue` as a `--row` (its standing verdict, then the verdict
-   its check gave, as step 5 passes to `next`), and the verdicts of every other referenced functional criterion and of the judge's verdict on each changed piece. The
-   gate passes only when this prints `"passes":true`; return its `blocking` verdicts to the caller.
 
 ## Design criteria
 

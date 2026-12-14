@@ -69,7 +69,9 @@ A controller's reply is never your final reply: when it returns, go on with the 
 ## The loop
 
 Load these by name with the `reference` skill of `cyber-agentkit` before step 1; when that cannot run, read each one's
-bundled default in `references/`, the file named `<reference name>.default.md`, instead:
+bundled default in `references/`, the file named `<reference name>.default.md`, instead. Two defaults ship with a
+sibling skill of this plugin, not here: `sdd.architect`'s with `code-controller` and `sdd.delegation`'s with `sdd`.
+When the load cannot run, or reports either name missing, read that skill's `<reference name>.default.md` instead:
 
 - `sdd.controllers`: the skill that is each controller.
 - `sdd.architect`: the Architect's instructions.
@@ -80,10 +82,15 @@ Delegate as `sdd.delegation` says. Give each subagent the Architect's instructio
 subagent's calls to `spec-controller` place only induced or assumed statements, and it returns a conflict with a settled
 statement instead of resolving it.
 
-By what the caller sent, follow the file for the change as well: a change of the spec or the code,
-[update](references/update.md); a feature `spec-controller` marked deprecated, [deprecate](references/deprecate.md); a feature
-whose spec `spec-controller` removed, [delete](references/delete.md); criteria to implement, a feature to start from its code, a
-failing check, or tests to derive, [code](references/code.md). When a gate fails, follow [gate](references/gate.md).
+By what the caller sent, follow the file for the change as well, and the file for a failed gate when one fails:
+
+| What the caller sent | File |
+| --- | --- |
+| a change of the spec or the code | [update](references/update.md) |
+| a feature `spec-controller` marked deprecated | [deprecate](references/deprecate.md) |
+| a feature whose spec `spec-controller` removed | [delete](references/delete.md) |
+| criteria to implement, a feature to start from its code, a failing check, or tests to derive | [code](references/code.md) |
+| a gate that fails, or the Council's `known-issue` mark of a criterion | [gate](references/gate.md) |
 
 1. **Route the criteria down.** Send the references to `code-controller`'s Write. It plans the split, updates the functional
    specs, then the code and tests, and returns what it wrote and the realization it updated; read neither. A design
@@ -100,7 +107,7 @@ failing check, or tests to derive, [code](references/code.md). When a gate fails
    prints `ask`, the marks that stand, such as `thin: R1`: add it to the Ask, and add nothing when it is empty. When `stale` prints no `ask`, or fails, such as with `no record`, add no mark: never take one from the finding or from `spec-controller`'s reply. Report
    the verdicts as `code-controller` returns them. A failure already there at the change's base is reported apart and does not
    block. A piece the judge finds fault with is `strained` and blocks as a failed criterion does (E153). On a failure, or when the caller sent the Council's `known-issue` mark of a criterion, follow
-   [gate](references/gate.md).
+   the gate file the table above names.
 4. **Carry the verdicts up.** Take each design criterion's verdict exactly as `code-controller` returned it: run no test, roll
    nothing up, and change or question no verdict.
    1. Run `node <this skill's folder>/scripts/rules.mjs gate <verdict>...` over every touched design criterion's
@@ -161,6 +168,4 @@ Before reporting done, check each of these against the result. Report any that f
   removed the row.
 - **C65.** The Oracle was a fresh subagent that did not write the work, never the session that wrote it.
 
-Each path's own criteria are at the end of its file: [update](references/update.md#done-when),
-[deprecate](references/deprecate.md#done-when), [delete](references/delete.md#done-when),
-[code](references/code.md#done-when), and [gate](references/gate.md#done-when).
+Each path's own criteria are at the end of its file, in the table above.

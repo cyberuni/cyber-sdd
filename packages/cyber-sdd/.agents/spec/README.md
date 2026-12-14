@@ -40,18 +40,8 @@ Moved from [implement](implement/README.md) unchanged, with their states and IDs
 
 - K1 (directed) Statement: one line of a spec with an ID and a state, such as a goal, a non-goal, a key term, a use
   case, an extension, or a criterion.
-- K2 (approved, revised by the Council, Q131 O170, 2026-12-03) State: where a statement came from. Every statement has exactly one: approved, directed, tentative,
-  induced, or assumed. Two of them are settled (K7):
-
-  | State | Comes from | Settled | Who may change it |
-  | --- | --- | --- | --- |
-  | approved | the Council wrote, edited, or approved it | yes | the Council |
-  | directed | an agent, from the Council's firm words | yes | the Council |
-  | tentative | an agent, from the Council's hedged words, or a cause it named, or a method that changes nothing the user sees (R1) | no | an agent, with evidence |
-  | induced | an agent, from the implementation or another statement | no | an agent, by a newer induction |
-  | assumed | an agent, with nothing behind it | no | an agent, freely |
-
-  An agent records each change it makes to an unsettled statement.
+- K2 (approved, revised by the Council, Q131 O170, 2026-12-03; revised by an agent from the Council's decision 2026-12-13 to fix the cold spec judge's finding J5, one home per fact; was: a table repeating where each state comes from, whether it is settled, and who may change it, and "An agent records each change it makes to an unsettled statement", which K3 to K7 and K10 state) State: where a statement came from. Every statement has exactly one: approved (K3), directed (K4), tentative (K10),
+  induced (K5), or assumed (K6). Which of them are settled, and who may change each, is K7.
 - K3 (directed) Approved: the Council wrote, edited, or approved the statement.
 - K4 (approved, revised by the Council, Q131 O170, 2026-12-03) Directed: an agent wrote the statement from the Council's firm words, such as "must", "should be",
   or a plain statement, about a goal or a done check. A cause in the Council's words is never directed, however firmly
@@ -66,12 +56,13 @@ Moved from [implement](implement/README.md) unchanged, with their states and IDs
   induced one with a newer induction, an assumed one freely.
 - K8 (directed) Middle: the statements between a feature's goals and its result: its use cases, extensions, and
   criteria.
-- K9 (approved, revised by the Council, F18 and P30, 2026-11-30) Complete change: committed work in which every rung
+- K9 (approved, revised by the Council, F18 and P30, 2026-11-30; revised by the Council 2026-12-13, F5: "A finding from the cold judge (K16, R246) on a changed piece blocks the gate as a `strained` verdict does."; was: K9 said nothing of the cold judge's finding) Complete change: committed work in which every rung
   it touches passes its gate, and every statement induced from the work is reconciled with the spec. A gate is the
   check that the work beneath a rung meets that rung's criteria; it is decided from verdicts, never from an agent's
   judgment of the spec. Which verdicts each gate reads is set by R112. A rung passes its gate when every criterion of
   it that the change touches holds by those verdicts, is known-failing (already failing at the change's base), or is a
-  known issue the Council accepted (R173). Each
+  known issue the Council accepted (R173). A finding from the cold judge (K16, R246) on a changed piece blocks the gate
+  as a `strained` verdict does. Each
   verdict records the commit its check ran at; a verdict reads as unevaluated, not as passed, once a later commit has
   changed the criterion's inputs: its spec text, its code in the realization (R190), or its check (R82), except a `declined` or `known-issue` row, which stands until its criterion's own statement changes (R215). Publishing the change for
   review, such as opening a pull request, is outside this workflow.
@@ -88,11 +79,11 @@ Moved from [implement](implement/README.md) unchanged, with their states and IDs
   rung above the code has one gate (K9, R112). Roll-up: deriving a design criterion's verdict over its realization
   (R190), from the edge and test verdicts beneath it, which `code-controller` does when the workflow asks it (R192); `spec-controller`
   records the verdict.
-- K14 (directed, the Council 2026-12-09, Q230 O354, Q231 O357, O362, Q233; revised by the Council 2026-12-13, Q214 O11; was: readiness did not read a judge: "It is deterministic, not a judgment" and a spec was ready when validate passed, no open question was left, and no conflict was unresolved) Spec readiness: the check a design spec passes
+- K14 (directed, the Council 2026-12-09, Q230 O354, Q231 O357, O362, Q233; revised by the Council 2026-12-13, Q214 O11; was: readiness did not read a judge: "It is deterministic, not a judgment" and a spec was ready when validate passed, no open question was left, and no conflict was unresolved; revised by an agent from the Council's decision 2026-12-13 to fix the cold spec judge's finding J5, one home per fact; was: "A conflict that waits on the Council is held as an open question of the spec until it answers", which R238 states) Spec readiness: the check a design spec passes
   before any workflow builds from it, distinct from the gate of K9, which is decided from verdicts after `implement-workflow`
   has run. It is deterministic, not a judgment of its own: it reads recorded results. A spec is ready when, for the sections the change touched, `spec-controller`'s
   validate passes, the spec judge's grade (R247) is recorded as passing, no open question is left, and no conflict with a settled statement is unresolved. A conflict that
-  waits on the Council is held as an open question of the spec until it answers, and an open question the Council
+  waits on the Council counts as an open question of the spec (R238). An open question the Council
   chose to keep open does not count. Nor does one that only asks the Council to confirm an assumed statement: assumed
   is not blocking (Q233). `spec-controller` records a passing check as a row of the design spec's `verdicts.md`
   carrying a hash of the spec's statements.
@@ -177,7 +168,7 @@ moved statement, "the parent" and [SDD](README.md) read as this spec, and "this 
     Council reads the middle to find what went wrong, and approves or edits statements there. When the criteria
     passed and the result still missed, the defect is in the spec: the repair goes to the intent or the criteria, not
     to the implementation alone.
-  - UC1.7 (assumed, revised by an agent from the Council's decision 2026-12-13, plan P7; was: only "After two failed revisions of the same failure"): a gate cannot pass after repeated revision. After two failed revisions of the same failure, or three failed rounds on the same judge finding (R251), the
+  - UC1.7 (assumed, revised by an agent from the Council's decision 2026-12-13, plan P7; was: only "After two failed revisions of the same failure"; revised by an agent from the Council's decision 2026-12-13 to fix the cold spec judge's finding J5, one home per fact; was also: it stated the revision cap, which R78 holds): a gate cannot pass after repeated revision. Once the revisions reach R78's cap, the
     failure goes to the Council with the failing lines.
   - UC1.8 (approved, renumbered from UC1.6 by the Council 2026-12-08, Q171 O199): a criterion was already failing
     before the change, and the change did not cause it. It is reported, and it does not block the gate.
@@ -284,7 +275,8 @@ UC6 and UC7 (save and resume) moved to [session](session/README.md), with their 
   implement workflow, which picks the spec up only after that gate passes (`skills/sdd/sdd.spec.md` E117)): once the
   spec is ready (K14), the implementation follows as in the implement workflow, which picks the spec up only after it
   is ready (`skills/sdd/sdd.spec.md` E117).
-- Extensions: none yet.
+- Extensions (assumed, revised by an agent from the Council's decision 2026-12-13 to fix the cold spec judge's finding J4 (C6, C8); was: "none yet."): none, because UC9 is UC1 entered at the spec: each path from its trigger that misses
+  the goal is one of UC1's extensions (UC1.1 to UC1.8), and a spec that is not ready stays in its set (R231).
 
 ### UC10 — Start a feature from its implementation (A1)
 
@@ -297,7 +289,9 @@ UC6 and UC7 (save and resume) moved to [session](session/README.md), with their 
   from the implementation and go to the Council for approval before the spec's readiness check (K14; "the spec gate"
   revised by an agent from the Council's decision Q230 O354, 2026-12-09, parent R238); the Council's review of the result
   covers them too.
-- Extensions: none yet.
+- Extensions (assumed, revised by an agent from the Council's decision 2026-12-13 to fix the cold spec judge's finding J4 (C6, C8); was: "none yet."): none, because UC10 is UC3 for a feature with no spec (UC3.8): each path from its
+  trigger that misses the goal is one of UC3's extensions (UC3.1 to UC3.8), then UC1's once the induced spec is
+  written.
 
 ### UC14 — Have work graded by a cold reader (A1)
 
@@ -311,8 +305,8 @@ UC6 and UC7 (save and resume) moved to [session](session/README.md), with their 
 - Extensions (induced, G13):
   - UC14.1: no cold reader can be started: the writer's own check is returned as self-judged and the Council
     ratifies it (R247).
-  - UC14.2: the judge fails the work: the producer remediates by the four rules, and after three failed rounds on one
-    finding the Council gets it (R251).
+  - UC14.2: the judge fails the work: the producer remediates by R251's rules, and a finding it cannot clear within
+    R78's cap goes to the Council.
   - UC14.3: the Council accepts a departure from a check: it is written as a directed statement and the judge does not
     fail it (R250, R252).
 
@@ -366,8 +360,7 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   as K7 allows for that statement's state.
 - R57 (induced, from UC*, K10, G6): when the Council judges a result, each tentative statement (K10) it rests on is
   listed for the Council to confirm or change.
-- R58 (induced, from UC*, K9): a verdict whose record no longer matches the work (K9) reads as unevaluated, not
-  as passed, except a `declined` or `known-issue` row, which stands until its criterion's own statement changes (R215).
+- R58 (induced, from UC*, K9; revised by an agent from the Council's decision 2026-12-13 to fix the cold spec judge's finding J5, one home per fact; was: it restated K9's rule on when a verdict reads as unevaluated, with R215's exception): every gate of a child reads each verdict by K9's rule for a verdict whose inputs changed after its commit, and by no looser rule.
 - R60 (tentative, "likely too strict", "I'm even thinking", revised by an agent with evidence: it conflicted with the approved R61, spec gate 2026-11-30): A statement keeps its ID through any edit that keeps it
   the same statement by R61's test, even one that flips its verdict, and an edited key term retires no ID. An ID is
   retired only when the statement no longer passes that test, so that two changes made in parallel are never reconciled as
@@ -403,6 +396,12 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   per-design-criterion acceptance check. A design outcome that needs a black-box test is written by `code-controller` as an
   integration test on an edge of the realization (R190). A design criterion with no collaboration graph in the
   realization is unevaluated and is listed as untraced.
+- R254 (directed, the Council 2026-12-13, F4b: "check:edges ok, fix it"; serves R112, R190, R195): The repository's
+  verify fails unless each criterion in force (not retired) under this spec's Criteria either has a collaboration
+  graph in this spec's realization, keyed by its citation ID (R195), or is named in the realization's list of
+  untraced criteria. That list is a list of criterion IDs the check reads, not prose. Verify also fails when a
+  collaboration graph or an untraced entry names no criterion in force. The form of the realization's sections and of
+  the list is the check's functional spec's.
 - R113 (directed, P28 and P33; revised by the Council, O157 and O158, 2026-12-03; serves R112): Design criteria and
   functional criteria relate n-to-n, because code organization follows the architecture (layers, redux, a single
   component), so no functional spec owns a design criterion. The link is the feature's realization (R190), held by
@@ -450,9 +449,9 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
 - R179 (directed, the Council 2026-12-01, Q108; serves R67): When two tentative statements conflict and nothing
   carries evidence that either is wrong, neither changes; the conflict is written under the spec's Open questions and
   the spec is not ready until the Council answers.
-- R180 (directed, the Council 2026-12-01, F36; revised by the Council, Q152 O164, 2026-12-03; serves K2): When two
+- R180 (directed, the Council 2026-12-01, F36; revised by the Council, Q152 O164, 2026-12-03; serves K2; citation revised by an agent 2026-12-13, since K2 no longer repeats K5 (cold spec judge's finding J5); was: "K2's newer induction"): When two
   unsettled statements of the same state conflict, the older one is changed and the newer one wins, for every state;
-  for induced statements this is K2's newer induction.
+  for induced statements this is K5's newer induction.
 - R181 (directed, the Council 2026-12-01, Q109; serves R174, R173): When a design criterion's failing realization verdicts
   are both `known-failing` and `known-issue`, it rolls up to `known-issue`, so it is still listed on resume.
 - R182 (directed, the Council 2026-12-01, Q110; serves R173): A `known-issue` criterion whose check passes again
@@ -460,11 +459,11 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
 - R183 (directed, the Council 2026-12-01, Q111: "generally yes, and when the Council invoke the controller skill (spec, implement) directly, no workflow is involved and the controller just write"; revised by the Council 2026-12-08, Q180 O217, R216; serves R173, R82): The Council's
   `known-issue` mark is written by the controller that owns the verdict record: `code-controller` for a functional row,
   `spec-controller` for a design row. Within the workflow, the workflow takes the Council's mark and sends it to that controller.
-- R184 (directed, the Council 2026-12-01, P36: "yes, and the skill should be develop with /cyber-agentkit:skill"; revised by the Council, Q134 O133, 2026-12-03; revised by an agent from the Council's decision Q239 O378, 2026-12-09, parent R240; was: the `sdd.skill-method` setting; serves R167, R70, R194): A verdict rule that needs no judgment is code, not instructions: the roll-up order (R174, R181),
+- R184 (directed, the Council 2026-12-01, P36: "yes, and the skill should be develop with /cyber-agentkit:skill"; revised by the Council, Q134 O133, 2026-12-03; revised by an agent from the Council's decision Q239 O378, 2026-12-09, parent R240; was: the `sdd.skill-method` setting; revised by an agent from the Council's decision 2026-12-13 to fix the cold spec judge's finding J1 (V7, V8); was: "Each is TS under the package's `src/`, its criteria are its vitest tests (R167), and the skills call it as a skill script or a `cyber-sdd-2` subcommand"; serves R167, R70, R194): A verdict rule that needs no judgment is code, not instructions: the roll-up order (R174, R181),
   which verdicts pass a gate (K9), staleness of a row (R82, R176), whether a failure is already there at the base
   (R103), leaving `flaky` (R172), a `declined` that stands (R177), a known issue that clears (R182), and the config
-  precedence (R175). Each is TS under the package's `src/`, its criteria are its vitest tests (R167), and the skills
-  call it as a skill script or a `cyber-sdd-2` subcommand instead of working the rule out. An agent keeps only the
+  precedence (R175). Each is a piece of code whose criteria are its tests (R167, R194), and the skills call it instead
+  of working the rule out; where the code lives and how a skill calls it are the realization's (R190). An agent keeps only the
   judgment: which criteria a change touches, and placing the Council's marks. The skills that call it are built with
   the `sdd.builder.agent.skill` setting (R128, R240), `cyber-agentkit:skill`. This list is a set of instances of R194, not a
   closed list.
@@ -528,19 +527,21 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   commits: the change base is the merge-base of the work with trunk; the spec revision is the commit at which the spec
   last changed; the checkpoint commit is the commit a saved checkpoint records. A statement says which it means.
   [Evidence](../../../../.research/deterministic-extraction/conclusion.md), F3.
-- R198 (directed, agent choice accepted, Q135 D13; serves R82): A commit that revises a spec carries a trailer such as
-  `Spec-Revision: feature-a R12`. [Evidence](../../../../.research/deterministic-extraction/conclusion.md), F4.
-- R199 (directed, agent choice accepted, Q135 D14; serves K1, R55): A statement line has the form
-  `- <ID> (<state>[, <source>]…) <text>`, and a validator checks it.
+- R198 (directed, agent choice accepted, Q135 D13; serves R82; revised by an agent from the Council's decision 2026-12-13 to fix the cold spec judge's finding J1 (V7, V8); was: "carries a trailer such as `Spec-Revision: feature-a R12`"): A commit that revises a spec records in itself
+  which spec and which statements it revised, in a form a script reads without judgment; the form is the one the
+  evidence names. [Evidence](../../../../.research/deterministic-extraction/conclusion.md), F4.
+- R199 (directed, agent choice accepted, Q135 D14; serves K1, R55; revised by an agent from the Council's decision 2026-12-13 to fix the cold spec judge's finding J1 (V7, V8); was: the line's form spelled out): Every statement line carries its ID, its
+  state, its sources, and its text in one fixed form, and a validator checks it. The form is the statement piece's
+  ([`src/spec/statement.spec.md`](../../src/spec/statement.spec.md)).
   [Evidence](../../../../.research/deterministic-extraction/conclusion.md), F5.
 - R200 (directed, agent choice accepted, Q135 D15; serves R191): A reference to a statement is a Markdown link or an ID
   citation, never a word match. [Evidence](../../../../.research/deterministic-extraction/conclusion.md), F8.
-- R201 (directed, agent choice accepted, Q135 D16; serves R184): The new verdict rules and commands share one source,
-  `src/skill-scripts/rules.ts`, not one per skill.
+- R201 (directed, agent choice accepted, Q135 D16; serves R184; revised by an agent from the Council's decision 2026-12-13 to fix the cold spec judge's finding J1 (V7, V8); was: it named the shared source file): The new verdict rules and commands share one source,
+  not one per skill, so a rule is decided the same way whichever skill calls it.
   [Evidence](../../../../.research/deterministic-extraction/conclusion.md), F10.
-- R202 (directed, agent choice accepted, Q135 D17; serves R184, R201): Each controller gets its own `scripts/` folder,
-  built from that shared source, so a script that records verdicts sits in the controller's folder, `spec-controller`'s
-  included. [Evidence](../../../../.research/deterministic-extraction/conclusion.md), F11.
+- R202 (directed, agent choice accepted, Q135 D17; serves R184, R201; revised by an agent from the Council's decision 2026-12-13 to fix the cold spec judge's finding J1 (V7, V8); was: it named each controller's `scripts/` folder): Each controller ships, with itself, the
+  scripts it calls, built from that shared source, so a script that records verdicts is the controller's own,
+  `spec-controller`'s included. [Evidence](../../../../.research/deterministic-extraction/conclusion.md), F11.
 - R203 (directed, the Council 2026-12-03, Q154 O168; serves R13, R172, R176): A `flaky` base verdict is not already
   failing. The reruns R172 sets decide: a criterion that fails on every rerun is charged to the change.
   [Evidence](../../../../.research/deterministic-extraction/conclusion.md), F9.
@@ -624,7 +625,7 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   the workflows and controllers carry no description the Council's requests could match.
 - R222 (directed, the Council 2026-12-08, Q204 O297, Q206 O300, Q207 O302; amended by R228; serves R221; revised by an
   agent from the Council's decision Q240 O384, 2026-12-09, parent R241; was, in the table: `implement-workflow` reads `{spec}`
-  and owns `{code, test}`): Workflows are narrow: one per
+  and owns `{code, test}`; revised by an agent from the Council's decision 2026-12-13 to fix the cold spec judge's finding J2 (V8); was: it ended with a design note giving the reason and a future alternative, now [ADR-0039](../../../../docs/adr/0039-sdd-v2-workflows-are-narrow.md)): Workflows are narrow: one per
   directed edge, unless a policy needs a chain. They are:
 
   | Workflow | Reads | Owns |
@@ -639,19 +640,15 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   workflow runs backward. A change that starts in the code reaches the spec, the mockups, and the PRD by routing: each
   workflow routes the root intent, unchanged, to the owners of an input set that does not hold the criteria the intent
   implies. Spec-first is `implement-workflow`'s strain policy: a code change whose intent the spec does not hold waits on the
-  spec's owners. The three other workflows keep these descriptive labels until each is built.
-
-  > Design note (the Council 2026-12-08): narrow workflows, one-to-one and one hop each, are chosen for simplicity.
-  > A change that crosses several sets runs as several workflows, each one distilling, asking, and routing on its own.
-  > For efficiency, multi-hop workflows, one policy over a chain of sets, should be considered in the future.
+  spec's owners. The three other workflows keep these descriptive labels until each is built. Rationale:
+  [ADR-0039](../../../../docs/adr/0039-sdd-v2-workflows-are-narrow.md).
 - R223 (directed, the Council 2026-12-08, Q204 O297; revises R217, R219; revised by an agent from the Council's
   decision Q240 O384, 2026-12-09, parent R241; was, in the first sentence: The workflow from `{spec}` to
-  `{code, test}`): The workflow from `{spec}` to
+  `{code, test}`; revised by an agent from the Council's decision 2026-12-13 to fix the cold spec judge's finding J2 (V8); was: "The reuse is made safe this way. The rename and the reuse ship in one release, whose changeset states both. `skills/skills.spec.md` records the name's history. The eval records that carry the controller's old ID are refreshed before the workflow has any. A check in `pnpm verify` flags ...", release tasks dropped): The workflow from `{spec}` to
   `{code, agent}` is named `implement-workflow`, which `develop` was. The name was the controller's until it became `code`
-  (9ea62b95). The reuse is made safe this way. The rename and the reuse ship in one release, whose changeset states
-  both. `skills/skills.spec.md` records the name's history. The eval records that carry the controller's old ID are
-  refreshed before the workflow has any. A check in `pnpm verify` flags `implement-workflow` used with a controller's call
-  shape, such as `implement-workflow`'s Write.
+  (9ea62b95). Reusing the name confuses no reader: the name's history is recorded with the skills' names
+  (`skills/skills.spec.md`), and the repository's verify fails when `implement-workflow` is used with a controller's
+  call shape, such as `implement-workflow`'s Write.
 - R224 (directed, the Council 2026-12-08, Q191 O257, Q200 O267; serves R220; revised by an agent from the Council's decision Q239 O378, 2026-12-09, parent R240; was: generalizing `sdd.skill-method`): The plugin's controllers include `spec-controller`
   and `code-controller`. There is one controller per set, never one per technology. `code-controller` builds each kind of artifact by a
   method reference for that kind, generalizing `sdd.builder.agent.skill`, which a repository changes with the `reference`
@@ -660,11 +657,11 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
 - R225 (directed, the Council 2026-12-08, Q208, F98): A workflow owns a set only if it can write it, and owning a set
   is a choice about how much autonomy agents have there. No workflow owns `{PRD}`. A change that reaches a set no
   workflow owns, from below, is raised as an obligation to a person and is not written.
-- R226 (directed, the Council 2026-12-08, Q205 O299, Q210 O304; serves R221): Issues and epics are persisted sets: an
+- R226 (directed, the Council 2026-12-08, Q205 O299, Q210 O304; serves R221; revised by an agent from the Council's decision 2026-12-13 to fix the cold spec judge's finding J7 (C5); was: "written" and "raised" each carried an adverb of speed with no measure): Issues and epics are persisted sets: an
   epic can hold a PRD, and an issue can hold stories. A request from a prompt is not a set. A persisted set, such as an
   issue, an epic, or a checkpoint, is kept up to date like any other artifact. As a guideline, it is updated at the
   transitions a reader acts on: start, blocked, a gate or a pull request, and done. A change that must propagate up is
-  written promptly, or raised promptly as an obligation (R225), without waiting for a transition. A tracker comment
+  written, or raised as an obligation (R225), without waiting for a transition. A tracker comment
   notifies people and cannot be unread, so it is approved once at the start of the run, not at each comment.
 - R227 (directed, the Council 2026-12-09, Q219 O321; refines R221): The entry point is not a router. It reads a
   request as prose, works out its intent, and finds the sets the intent touches by asking each set's controller; it
@@ -692,15 +689,12 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   findings go to the Council. A spike is fine, especially to resolve a conflict in the spec: throwaway code, built
   outside any workflow to test something out, whose findings feed the spec, which is then ready before any workflow
   runs.
-- R238 (directed, the Council 2026-12-09, Q230 O354, Q231 O357, Q232 O361, O362, Q233; refines R231, R232; serves K14, R221; revised by the Council 2026-12-13, Q214 O11; was: readiness was checked by script alone, with no judge's grade in it): What R231 and R232 check on a changed spec set before any workflow runs is spec readiness (K14), not the gate
-  of K9 and R112, which stays the check decided from verdicts after `implement-workflow` has run. `spec-controller` checks readiness by
-  script, deterministically: the script reads the spec judge's recorded pass (R247), and the judging itself stays the judge's. It records a passing check in the design spec's `verdicts.md` with the hash of the
-  spec's statements. A conflict with a settled statement that `spec-controller` returns for the Council is also written as an
+- R238 (directed, the Council 2026-12-09, Q230 O354, Q231 O357, Q232 O361, O362, Q233; refines R231, R232; serves K14, R221; revised by the Council 2026-12-13, Q214 O11; was: readiness was checked by script alone, with no judge's grade in it; revised by an agent from the Council's decision 2026-12-13 to fix the cold spec judge's finding J5, one home per fact; was also: it restated K14's distinction from the gate, the recorded row with its hash, and that a question kept open or one confirming an assumed statement does not count): What R231 and R232 check on a changed spec set before any workflow runs is spec readiness as K14 defines it, not the gate
+  of K9 and R112. `spec-controller` checks it by script; the judging itself stays the judge's (R247). A conflict with a settled statement that `spec-controller` returns for the Council is also written as an
   open question of the spec, naming each statement in it but not writing the conflicting one, and is removed when the
   Council answers, so readiness sees it (Q231 O357). The spec rules' validate reads the house format of the project's
-  own specs (Q232 O361). An open question the Council keeps open carries a marker in its text and does not count
-  against readiness (O362), and neither does one that only asks to confirm an assumed statement, which ends with
-  `It is assumed.` (Q233: "assumed is not blocking").
+  own specs (Q232 O361). An open question that K14 does not count (O362, Q233) is marked in its text, so the script
+  tells it apart without judgment.
 - R239 (directed, the Council 2026-12-09, Q234 O367, Q236 O371, Q237; refines R224; serves R220): The method
   references of R224 are the Builder's instructions, named `sdd.builder.<set>[.<variant>]`, beside the role references
   `sdd.oracle` and `sdd.architect`. The kind is the set; a variant names a craft that differs inside one set. Each
@@ -732,12 +726,12 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   no work. A stubbed eval case checks only which calls the workflow makes and in what order, never a file effect a
   controller would have had; whether the work comes out right is tested in cases that run the real controllers.
 - R245 (approved, the Council 2026-12-13, plan P1: "One bar, two readers, per reference"; serves K17, R239; ADR-0038): Each lens reference states one bar twice: how the producer (K15) builds forward against it, and how the judge (K16) grades backward against it. The builder references (R239), `sdd.architect`, and `sdd.oracle` each carry both halves. The default of `sdd.builder.agent.skill` shows it: its build half is the `skill` skill's create and update, which end only when its check reports no failure, warnings included; its grade half is that check, run by the judge. A repository that overrides a reference overrides both halves together, so the producer and the judge cannot drift apart.
-- R246 (approved, the Council 2026-12-13, plan P2; serves K9, R112, R245; ADR-0038: "each gate judged by a cold subagent ... three lenses"; revises R65, R112): At the implementation gate, a judge (K16) that did not write the work grades each changed piece against its builder and architect bar (K17). It never edits the piece and never sees the reasoning of the work that produced it. A finding blocks the gate as a `strained` verdict does. The fresh review that Reconcile asks for on the implementation set is this judge: a piece has one cold reader, not two.
+- R246 (approved, the Council 2026-12-13, plan P2; serves K9, R112, R245; ADR-0038: "each gate judged by a cold subagent ... three lenses"; revises R65, R112; revised by an agent from the Council's decision 2026-12-13, F5, which put "A finding ... blocks the gate as a `strained` verdict does" in K9, so the fact has one home; was: "A finding blocks the gate as a `strained` verdict does."): At the implementation gate, a judge (K16) that did not write the work grades each changed piece against its builder and architect bar (K17). It never edits the piece and never sees the reasoning of the work that produced it. Its finding blocks the gate as K9 says. The fresh review that Reconcile asks for on the implementation set is this judge: a piece has one cold reader, not two.
 - R247 (approved, the Council 2026-12-13, plan P3; the Council 2026-12-13, Q212 O6: "Findings only — the spec judge returns findings, not a verdict; R116 stands unchanged"; Q214 O11: "Gate readiness on it"; serves K16, R245, K14; ADR-0038): A spec's review, and the validate checks that the script leaves to a reader, are graded by a judge (K16) that did not write the spec, loading the oracle lens and the spec's criteria. The writer does not grade its own draft. When no cold reader can be started, the writer's own check is returned as self-judged, and the Council ratifies it. The judge returns findings, not a verdict (R116). The spec is ready only when the judge's findings pass, and the pass is recorded for the readiness check to read (K14, R238).
 - R248 (approved, the Council 2026-12-13, plan P4: "Oracle is always cold"; serves R105, R230; was, in `implement-workflow`'s skill, the Oracle could be "this session"): The Oracle is always a cold reader that did not write the work it reviews, never the session that wrote it.
 - R249 (approved, the Council 2026-12-13, plan P5; serves R246, R247; ADR-0016): By default a judge runs on a different model from the producer's, as v1's ADR-0016 set. Each verdict a judge gives records the judge's model, as R65 requires of an eval's judge.
 - R250 (approved, the Council 2026-12-13, plan P6; serves R246; follows v1: "encode the decision in the spec"): The Council accepts a departure from a check that is not a criterion by a directed statement in the piece's functional spec, naming the check ID and the reason, such as "SHP-3: the v1-source choice stays in prose". The judge reads the functional spec as part of its bar, so it does not fail the accepted departure. The statement stands until the Council changes it. It is not a `known-issue` mark (R173), which belongs to a criterion's row.
-- R251 (approved, the Council 2026-12-13, plan P7; serves R246, R54, R78): When a judge fails a piece, the producer remediates by four rules: it substantiates each finding or marks it `contested`; it names the rule and sweeps for other instances of it; it re-derives the fix from the rule; and it stops on a regression. After three failed rounds on the same finding, the finding goes to the Council with the failing lines.
+- R251 (approved, the Council 2026-12-13, plan P7; serves R246, R54, R78; revised by an agent from the Council's decision 2026-12-13 to fix the cold spec judge's finding J5, one home per fact; was: "After three failed rounds on the same finding, the finding goes to the Council with the failing lines.", which R78 holds): When a judge fails a piece, the producer remediates by four rules: it substantiates each finding or marks it `contested`; it names the rule and sweeps for other instances of it; it re-derives the fix from the rule; and it stops on a regression. A finding still failing at R78's cap goes to the Council as R78 says.
 - R252 (assumed, from R250 by analogy, plan P6): R250's acceptance applies to a check the spec judge grades, written in the design spec instead of a functional spec, and the spec judge reads it as part of its bar. It is assumed.
 - R253 (induced, from R69, R246, R249, UC14; closes Q213): The impl-judge's grade of a piece is a verdict (R69), not findings alone: a `holds` or `strained` row by a judge model that did not write the work, recorded with that model (R249). It is recorded in the piece's own verdict record, keyed to the piece's spec file as `record functional --criterion <spec file> --judge <model>`, since verdict rows of the design spec are keyed to criterion IDs. The spec judge's output stays findings, not a verdict (R116, R247). It is assumed.
 - R116 (directed, P27; serves R105): The Oracle never writes a verdict. Its findings go back through the workflow as
@@ -866,9 +860,9 @@ realization is [realization.md](realization.md), keyed `parent#R<n>` (assumed, Q
 
 #### UC*: every use case
 
-- R54 (induced, from UC1.4, UC1.7, UC2.6, G7; revised by an agent from the Council's decision 2026-12-13, plan P7; was: two failed revisions for every failure): when a gate fails, the agent revises unsettled statements (as K7
-  allows) or the implementation, and a fix that needs a settled statement changed goes to the Council; after two
-  failed revisions of the same failure, or three failed rounds on the same judge finding (R251), it stops revising and the failure goes to the Council (UC1.7). It revises an
+- R54 (induced, from UC1.4, UC1.7, UC2.6, G7; revised by an agent from the Council's decision 2026-12-13, plan P7; was: two failed revisions for every failure; revised by an agent from the Council's decision 2026-12-13 to fix the cold spec judge's finding J5, one home per fact; was also: it stated the revision cap, which R78 holds): when a gate fails, the agent revises unsettled statements (as K7
+  allows) or the implementation, and a fix that needs a settled statement changed goes to the Council; once the
+  revisions reach R78's cap, it stops revising (UC1.7). It revises an
   unsettled statement only with evidence that the statement, not the code, was wrong, and lists each such revision in
   the hand-off (UC1.4).
 - R78 (approved, the Council 2026-12-13, Q67 O13: "Keep two and three — two for test failures (R78), three for judge findings"; was: assumed, with no judge finding and no cap of three): when a gate still fails after two failed revisions of the same failure, or after three failed rounds on the same judge finding (R251), the failure goes to the

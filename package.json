@@ -6,7 +6,7 @@
 		"build": "turbo run build",
 		"check": "biome check",
 		"check:fix": "biome check --write",
-		"check:skills": "cyber-agentkit skill check --dir 'plugins/*/skills'",
+		"check:skills": "cyber-agentkit skill check --dir 'plugins/*/skills' --dir 'packages/cyber-sdd/skills'",
 		"check:private-skills": "node plugins/aced/src/repair-private-skills/repair-private-skills.mts --root . validate",
 		"check:plugins": "node plugins/sdd/src/check-plugin-manifests/check-plugin-manifests.mts --root . && node scripts/sync-plugin-versions.mjs --check && pnpm --recursive --if-present run check:scripts",
 		"check:fields": "node plugins/sdd/src/check-field-mandates/check-field-mandates.mts --root .",

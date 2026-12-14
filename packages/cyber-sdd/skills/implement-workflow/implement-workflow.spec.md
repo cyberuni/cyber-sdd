@@ -34,7 +34,7 @@ Council 2026-12-09, parent R221, R227). It is A1 of `sdd.spec.md`. Its ID is not
 - **Inputs:** the intent, and the references to the design criteria `spec-controller` returned as added or changed.
 - **Success:** `code-controller` wrote the code and tests the criteria need, the gate ran, each design criterion's verdict went to
   `spec-controller`'s Write, the Oracle reviewed every touched feature, and the hand-off went back to the entry point.
-- **serves:** parent#R6, parent#R7, parent#R14, parent#R15, parent#R16, parent#R19, parent#R20, parent#R54, parent#R78, implement#R100, implement#R101, implement#R102
+- **serves:** parent#R6, parent#R7, parent#R14, parent#R15, parent#R16, parent#R19, parent#R20, parent#R54, parent#R78, parent#R258, implement#R100, implement#R101, implement#R102
 - **Extensions:**
   - UC10.1 (induced, from `SKILL.md`) A gate fails twice on the same test failure, or three rounds on the same judge finding: it goes back with the failing lines (E30, E154).
   - UC10.2 (induced, from `SKILL.md`) The spec change is conservative: `code-controller` answers from the existing verdicts, and the code does not change (E9).
@@ -425,7 +425,7 @@ flowchart TD
   revisions already made from the history.
 - E30 (induced, from R127, parent R78): after two revisions that leave the same test failure, it stops
   revising and sends the Council the failure with the failing lines.
-- E154 (induced, from parent R78, R251; Q67 O13: "two for test failures, three for judge findings"): a judge finding is revised by `code-controller`'s remediation rules (`code-controller.spec.md` E128) and counted as a failure is, with the piece's spec file as the criterion and the finding's check ID as the check, by `rules.mjs revisions --kind judge`: after three failed rounds on the same finding it stops revising and sends the Council the finding with the failing lines.
+- E154 (induced, from parent R258, R251; revised by an agent from the Council's decision 2026-12-13, Q12 O25, to fix J32, which split R78's judge cap into R258; was: parent R78; Q67 O13: "two for test failures, three for judge findings"): a judge finding is revised by `code-controller`'s remediation rules (`code-controller.spec.md` E128) and counted as a failure is, with the piece's spec file as the criterion and the finding's check ID as the check, by `rules.mjs revisions --kind judge`: after three failed rounds on the same finding it stops revising and sends the Council the finding with the failing lines.
 
 ### Hand-off
 

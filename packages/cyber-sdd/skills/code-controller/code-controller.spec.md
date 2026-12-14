@@ -566,7 +566,7 @@ flowchart TD
   directed statement in the piece's functional spec naming the check ID and the reason, such as `SHP-3: the v1-source
   choice stays in prose`. The judge reads it and does not report that departure; it stands until the Council changes it,
   and it is not a `known-issue` mark (parent R173), which belongs to a criterion's row.
-- E128 (induced, from parent R251, R78; Q67 O13): when the judge fails a piece, the producer remediates by four rules:
+- E128 (induced, from parent R251, R258; revised by an agent from the Council's decision 2026-12-13, Q12 O25, to fix J32, which split R78's judge cap into R258; was: parent R78; Q67 O13): when the judge fails a piece, the producer remediates by four rules:
   it substantiates the finding or marks it `contested`; it names the rule behind the finding and sweeps the other
   instances of it; it re-derives the fix from the rule; and it stops on a regression. After three failed rounds on one
   finding, the finding goes to the Council with the failing lines.

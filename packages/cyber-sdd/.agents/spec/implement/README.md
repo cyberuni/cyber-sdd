@@ -69,8 +69,8 @@ here.
 ## What it serves
 
 The workflow carries part of the plugin's use cases. The criteria whose realization has an edge into or out of
-`implement-workflow` are, in the parent: R7, R15, R19, R20, R22 to R27, R30, R35, R36, R38, R40, R54, R77, and R78
-(`parent#R<n>` in [the parent's realization](../realization.md)). (induced, from ../realization.md; Q226 O346)
+`implement-workflow` are, in the parent: R7, R15, R19, R20, R22 to R27, R30, R35, R36, R38, R40, R54, R77, R78, and R258
+(`parent#R<n>` in [the parent's realization](../realization.md)). (induced, from ../realization.md; Q226 O346; R258 added by an agent from the Council's decision 2026-12-13, Q12 O25, which split it from R78 to fix J32)
 
 ## Criteria
 

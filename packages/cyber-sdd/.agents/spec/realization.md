@@ -258,7 +258,11 @@ reads them off how the code is split (R209).
 
 - R78-E1 (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227) sdd -> implement: [implement UC10](../../skills/implement-workflow/implement-workflow.spec.md#uc10--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement-workflow cases `create-gate-stuck`, `gate-unattainable`.
 - R78-E2 (induced, from src/implement/revisions.ts revisions) implement -> script `src/implement`: [revisions UC1](../../src/implement/revisions.spec.md#uc1--count-the-revisions-of-a-failure-a1). Tests: vitest tests `src/implement/revisions.test.ts#E1`, `src/implement/revisions.test.ts#E2`, `src/implement/revisions.test.ts#E3`, `src/implement/revisions.test.ts#E4`.
-- R78-E3 (induced, from src/implement/revisions.ts revisions, kind judge) implement -> script `src/implement`: [revisions UC1](../../src/implement/revisions.spec.md#uc1--count-the-revisions-of-a-failure-a1). Tests: vitest tests `src/implement/revisions.test.ts#E5`.
+
+## parent#R258
+
+- R258-E1 (induced, from src/implement/revisions.ts revisions, kind judge; moved from R78-E3, whose ID is not reused, by an agent from the Council's decision 2026-12-13, Q12 O25, to fix J32) implement -> script `src/implement`: [revisions UC1](../../src/implement/revisions.spec.md#uc1--count-the-revisions-of-a-failure-a1). Tests: vitest tests `src/implement/revisions.test.ts#E5`.
+- R258-E2 (induced, from skills/implement-workflow/references/gate.md steps 3 and 4) sdd -> implement: [implement UC10](../../skills/implement-workflow/implement-workflow.spec.md#uc10--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement-workflow cases `create-gate-judge-stuck`.
 
 ## parent#R65
 
@@ -294,7 +298,7 @@ reads them off how the code is split (R209).
 ## parent#R251
 
 - R251-E1 (induced, from skills/code-controller/references/judge.md Remediate a finding) implement -> code: [code UC5](../../skills/code-controller/code-controller.spec.md#uc5--decide-the-criterias-verdicts-a1). Tests: code-controller cases `judge-remediate`.
-- R251-E2 (induced, from skills/implement-workflow/references/gate.md steps 3 and 4; parent R78) sdd -> implement: [implement UC10](../../skills/implement-workflow/implement-workflow.spec.md#uc10--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement-workflow cases `create-gate-judge-stuck`.
+- R251-E2 (induced, from skills/implement-workflow/references/gate.md steps 3 and 4; parent R258, was parent R78 until the split for J32) sdd -> implement: [implement UC10](../../skills/implement-workflow/implement-workflow.spec.md#uc10--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement-workflow cases `create-gate-judge-stuck`.
 - R251-E3 (induced, from src/implement/revisions.ts revisions, kind judge) implement -> script `src/implement`: [revisions UC1](../../src/implement/revisions.spec.md#uc1--count-the-revisions-of-a-failure-a1). Tests: vitest tests `src/implement/revisions.test.ts#E5`.
 
 ## parent#R247
@@ -311,4 +315,4 @@ reads them off how the code is split (R209).
 
 ## Untraced
 
-None: every criterion of the plugin's use cases has a collaboration graph above (54 criteria, 134 edges).
+None: every criterion of the plugin's use cases has a collaboration graph above (55 criteria, 135 edges).

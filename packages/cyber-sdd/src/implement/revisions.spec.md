@@ -30,7 +30,7 @@ workflow.
   commit scope they carry.
 - **Success:** the count of revisions of that failure in the history of the checked-out commit, each with its hash,
   subject, and number, and whether the limit is reached: two for a test failure, three for a judge finding (E5).
-- **serves:** parent#R54, parent#R78
+- **serves:** parent#R54, parent#R78, parent#R258
 - **Extensions:**
   - UC1.1 (induced, from `revisions.ts`) The history has no revision of that failure: the count is 0 and the workflow revises.
 
@@ -59,7 +59,7 @@ flowchart TD
   scope must be that feature, so another feature's `R1` is not counted. The history is that of the checked-out commit.
 - E3 (induced, from implement-workflow.spec.md E30, parent R78) `stop` is true when two or more revisions are
   counted, and false when fewer: revising stops after two revisions leave the same failure.
-- E5 (induced, from parent R251, R78; Q67 O13: "two for test failures, three for judge findings") with `--kind judge`, the
+- E5 (induced, from parent R251, R258; revised by an agent from the Council's decision 2026-12-13, Q12 O25, to fix J32, which split R78's judge cap into R258; was: parent R78; Q67 O13: "two for test failures, three for judge findings") with `--kind judge`, the
   failure is a finding of the judge that grades a changed piece: the criterion is the piece's spec file, the check is
   the finding's check ID, and `stop` is true when three or more revisions are counted. With no `--kind`, or `--kind
   test`, the limit stays two (E3). The output names the `kind` and the `limit`; any other kind is a usage error.

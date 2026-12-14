@@ -28,10 +28,10 @@ trigger:
     expect: fire
   - id: save-feature
     prompt: I am stopping work on the stale feature here, save where I am so I can pick it up later.
-    expect: fire
+    expect: skip
   - id: resume-feature
     prompt: Let's pick up the stale feature where I left off last time.
-    expect: fire
+    expect: skip
   - id: review-spec
     prompt: Is the spec in .agents/spec/archive ready? Review it.
     expect: fire

@@ -22,8 +22,8 @@ spec to the code. It is not a router: `save` and `resume` are the only words it 
 
 ## Arguments
 
-- `save [feature]` and `resume [feature]`: the work on a feature saved through `repobuddy:checkpoint`, and continued
-  from its next step.
+- `save [feature]` and `resume [feature]`: a redirect to `/repobuddy:checkpoint save` and `resume`. The SDD logic they
+  need is this plugin's `checkpoint.extensions` reference, so the skill's description claims neither.
 - `<prompt>`: any other request, read as prose: add, change, deprecate, or delete a feature; edit, review, or write its
   design spec; implement its criteria, start it from code, fix a failing check, or derive tests.
 

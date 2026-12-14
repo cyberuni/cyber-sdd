@@ -1,6 +1,6 @@
 ---
 name: sdd
-description: "Carries a change to a feature through its spec and code, and saves or resumes work on one. Add, build, change, deprecate, delete, or remove a feature, capability, or command, as in \"remove the tidy command completely, I no longer want it\" or \"add a feature that exports the report as CSV\"; make its spec follow code edited by hand; write, revise, backfill, review, split, or preview its design spec, as in \"walk through building it and tell me where the spec leaves gaps\", or derive tests from it; implement its criteria, start it from existing code, or fix a failing check; or save or resume work on one, as in \"`/sdd:sdd` (pnpm install: `pnpm-cyber-sdd-2-sdd`) add an archive command\", \"is the archive spec ready?\", \"implement R3 of archive\", \"deprecate the export feature\", or \"`/sdd:sdd` (pnpm install: `pnpm-cyber-sdd-2-sdd`) resume\", even when no spec is mentioned. Asks the Council only what an agent may not decide."
+description: "Carries a change to a feature through its spec and code. Add, build, change, deprecate, delete, or remove a feature, capability, or command, as in \"remove the tidy command completely, I no longer want it\" or \"add a feature that exports the report as CSV\"; make its spec follow code edited by hand; write, revise, backfill, review, split, or preview its design spec, as in \"walk through building it and tell me where the spec leaves gaps\", or derive tests from it; implement its criteria, start it from existing code, or fix a failing check; or save or resume work on one, as in \"`/sdd:sdd` (pnpm install: `pnpm-cyber-sdd-2-sdd`) add an archive command\", \"is the archive spec ready?\", \"implement R3 of archive\", \"deprecate the export feature\", or \"`/sdd:sdd` (pnpm install: `pnpm-cyber-sdd-2-sdd`) resume\", even when no spec is mentioned. Asks the Council only what an agent may not decide."
 argument-hint: "[save | resume | <prompt>]"
 metadata:
   references: "sdd.controllers sdd.workflows sdd.explore-method sdd.delegation"
@@ -16,8 +16,8 @@ intent, here the user.
 
 | Argument | Use it when | Instructions |
 | --- | --- | --- |
-| `save [feature]` | the Council stops work on a feature before the change is complete, to continue later | [save.md](references/save.md) |
-| `resume [feature]` | the Council picks up work on a feature that was saved | [resume.md](references/resume.md) |
+| `save [feature]` | the Council stops work on a feature before the change is complete, to continue later | redirect to `/repobuddy:checkpoint save`, [save.md](references/save.md) |
+| `resume [feature]` | the Council picks up work on a feature that was saved | redirect to `/repobuddy:checkpoint resume`, [resume.md](references/resume.md) |
 | `<prompt>` | anything else | the steps below |
 
 `save` and `resume` are the only words this skill routes by (`sdd.spec.md` E131 to E133). Read every other request as

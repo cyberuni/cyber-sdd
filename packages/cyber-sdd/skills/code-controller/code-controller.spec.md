@@ -210,6 +210,11 @@ flowchart TD
   reference `sdd.builder.agent.test` names, whose default follows `sdd.builder.agent.skill`: the `skill` skill of
   `cyber-agentkit` writes the evals along with the skill.
 
+A rule that needs no judgment is split out as its own piece, with its code, a functional spec, and tests the
+project's own test runner runs, and the realization cites it (directed, the Council 2026-12-03, Q134 O133, parent
+R194; moved here from parent R194 by an agent from the Council's decision 2026-12-13, Q11 O22, to fix the cold spec
+judge's finding J22, so the design spec states the outcome and this spec the split).
+
 ### Runner adapters
 
 The parts no reference can change, how checks run and which tests a criterion selects, are runner adapters in code

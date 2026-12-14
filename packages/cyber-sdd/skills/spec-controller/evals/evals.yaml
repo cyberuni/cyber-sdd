@@ -34,7 +34,8 @@ outcome:
         - script: 'test -z "$(git status --porcelain --untracked-files=all)"'
         - regex: "Failed:[^\\n]*\\b[CV]\\d+\\b"
 # Rubrics for the Done when items no outcome case tests yet. C1, C2, C5's move-only half, C7, and C8 need a judge, since
-# no script decides them from a run's folder; a test names a judge to run them.
+# no script decides them from a run's folder; a test names a judge to run them. The cases come with cyber-sdd#283
+# (https://github.com/cyberuni/cyber-sdd/issues/283), an accepted departure until then (spec-controller.spec.md E146).
 rubrics:
   C1:
     - judge: Pass when every Validate check (V1 to V14) passes on the spec folder handed back, or the reply names each one that fails.

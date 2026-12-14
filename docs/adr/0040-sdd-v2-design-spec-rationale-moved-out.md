@@ -16,6 +16,10 @@ fix all of the judge's findings (Q7 O12). The statements are retired in the spec
 content is recorded here, unchanged in substance, so that the spec carries rationale only as a link, as
 [ADR-0039](0039-sdd-v2-workflows-are-narrow.md) did for R222.
 
+A further pass on the same decision moved more of the same kind out: the naming rule and its history (R219, now
+retired, and part of R223), a reason (part of R220), and plans for later (parts of R222, R240, and R242). Those
+statements keep their outcome in the spec; D6 to D11 hold what moved.
+
 ## Decision
 
 - **D1** (was R204; the Council 2026-12-03, RUP). "Realization" cites the use-case realization of the Rational
@@ -39,6 +43,25 @@ content is recorded here, unchanged in substance, so that the spec carries ratio
   of its definition: the Oracle, the Architect, the Strategist, and others such as a Designer or a Doc Writer may each
   act in a workflow or in a controller. A statement names the place where it matters, as in "the Architect, in the
   `code-controller` controller".
+
+- **D6** (was R219; the Council 2026-12-08, Q181 O219, Q182 O223). A controller is named with a noun for the set
+  it holds, and a workflow with a verb for its act. The controllers are `spec`, for the spec set, and `code`, for the
+  implementation set, which was `implement`; the workflow verb that routed to `code` was `code`, so `/develop
+  implement` became `/develop code`, a verb sentence R227 later superseded. The rule's home is
+  [`skills/skills.spec.md`](../../packages/cyber-sdd/skills/skills.spec.md) R5.
+- **D7** (from R223; the Council 2026-12-08, Q204 O297). The workflow `implement-workflow` was `develop`, and the
+  name `implement` was the controller's until it became `code` (9ea62b95). Reusing the name confuses no reader,
+  because the history is recorded with the skills' names (`skills/skills.spec.md` R8) and verify flags a workflow
+  called with a controller's call shape.
+- **D8** (from R220; the Council 2026-12-08, Q197 O260, Q198). Why the unit a person installs is the domain, not the
+  actor: with AI, each person works outside their own expertise.
+- **D9** (from R240; the Council 2026-12-09, Q237, Q239 O378). `sdd.builder.agent.skill` was named
+  `sdd.skill-method`. ACED may later become `{agent}`'s controller; nothing is decided about that here.
+- **D10** (from R242; the Council 2026-12-09, Q234 O367, Q238, Q241 O382). `{docs}` is to be owned by a Docs update
+  workflow once it is built ([cyber-sdd#246](https://github.com/cyberuni/cyber-sdd/issues/246)), and
+  `sdd.builder.docs`, whose default is `unional-skills:technical-writer`, ships with that workflow.
+- **D11** (from R222; the Council 2026-12-08). The three workflows besides `implement-workflow` keep their
+  descriptive labels (Spec from PRD, Spec from Mockups, Mockups from PRD) until each is built.
 
 ## Consequences
 

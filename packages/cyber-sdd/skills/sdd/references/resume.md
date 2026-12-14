@@ -4,7 +4,8 @@ Arguments: `[<feature>]`. With none, the saved work is the repository's.
 
 Run `/repobuddy:checkpoint resume <feature>`. This skill claims no resume of its own: the logic SDD needs (the branch
 check, the settled statements, the changes since the save, the known issues) is the `check` and `reload` points of its
-checkpoint-extensions reference (`references/checkpoint.extensions.md` of this plugin), which `repobuddy:checkpoint` loads.
+checkpoint-extensions reference (`references/checkpoint.extensions.md` of this plugin), which `repobuddy:checkpoint` loads. Its `reload` point runs before the next step starts: changes since the save are
+reconciled first.
 
 ## Done when
 

@@ -34,9 +34,9 @@ Run `<rules> save-facts <feature> --branch <the saved branch>`. When `checkedOut
 
 1. Take each statement the checkpoint records as settled as settled, and each question it records as answered as
    answered; ask the Council none of them again.
-2. Run `<rules> changes <feature> --since <the checkpoint's commit>`. When files changed, call `code-controller`'s
+2. Before any work on the next step, run `<rules> changes <feature> --since <the checkpoint's commit>`. When files changed, call `code-controller`'s
    Reconcile on the changed code, reconcile the statements it induces with the spec as `sdd`'s update steps do for an
-   edit of the implementation, run the workflows as `sdd`'s steps 6 and 7 say, and run again each verdict whose row no
+   edit of the implementation, run the workflows `sdd`'s steps 6 and 7 find by loading `sdd:implement-workflow` (the next step is not done until they have run; a change is never too small to run them, because the controllers and workflows judge whether it matters, never this session), and run again each verdict whose row no
    longer stands (`<rules> stale --file <record> --criterion <ID>`). When the changes already complete the next step,
    tell the Council and stop.
 3. List each known issue with its reason for the Council to pick up; list none when it has none.

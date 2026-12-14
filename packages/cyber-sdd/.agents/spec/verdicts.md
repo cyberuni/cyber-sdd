@@ -5,6 +5,6 @@
 
 ## Readiness
 
-| Spec | Sections | Date | Commit | Inputs |
-| --- | --- | --- | --- | --- |
-| README.md | Key terms, Criteria, Open questions | 2026-12-13 | 9470a411 | README.md@680466399b92 |
+| Spec | Sections | Judge | Date | Commit | Inputs |
+| --- | --- | --- | --- | --- | --- |
+| README.md | all | claude-sonnet-5-5 | 2026-12-14 | 235a8bf9 | README.md@e86751e3b472 |

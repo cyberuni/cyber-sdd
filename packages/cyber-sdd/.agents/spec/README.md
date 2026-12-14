@@ -725,8 +725,8 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   policy is what it does with a change whose intent its input sets do not hold; `implement-workflow`'s is spec-first: a
   code change whose intent the spec does not hold waits until the spec holds it and is ready (R228, R231). Rationale:
   [ADR-0039](../../../../docs/adr/0039-sdd-v2-workflows-are-narrow.md).
-- R223 (directed, the Council 2026-12-08, Q204 O297; revises R217, R219; amended by R241; from UC17.2, G16): The repository's verify fails when a line of the plugin's skills or specs addresses a controller's
-  call, Ask, Write, or Reconcile, to `implement-workflow`, the workflow R222's table names; verify reads the lines
+- R223 (directed, the Council 2026-12-08, Q204 O297; revises R217, R219; amended by R241; from UC17.2, G16): The repository's verify fails when a line of the plugin's skills or specs addresses an
+  operation a controller's spec declares to `implement-workflow`, the workflow R222's table names; verify reads the lines
   without running a skill.
 - R227 (directed, the Council 2026-12-09, Q219 O321; refines R221; from UC*, G11): The entry point is not a router. It reads a
   request as prose, works out its intent, and finds the sets the intent touches by asking each set's controller; it
@@ -743,13 +743,16 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   (K9). The set's check runs first, and only a change that passes it is picked up by the workflows that read the set,
   by R221's lookup. A change that fails the check stays in its set, and its findings go to the Council. So spec work
   on a new feature runs the spec's readiness check, and `implement-workflow` picks the spec up only once it is ready.
-- R232 (directed, the Council 2026-12-09, Q224 O338; refines R231; serves R221; revised by the Council 2026-12-09, Q230 O354; from UC*, UC3, UC9, G1, G3): Every workflow lookup runs only after each set
+- R232 (directed, the Council 2026-12-09, Q224 O338; refines R231; serves R221; revised by the Council 2026-12-09, Q230 O354; revised by the Council 2026-12-14, Q23; from UC*, UC3, UC9, G1, G3): Every workflow lookup runs only after each set
   the change touched has passed its check: after `spec-controller`'s Write for a new feature, an update, a repair after a missed
   need, a deprecation, or a deletion, the spec's readiness (K14); after a direct edit of the code, `code-controller`'s Reconcile
   and then its gate, before `implement-workflow` carries the change up. A set that fails its check runs no workflow, and its
-  findings go to the Council. A spike is fine, especially to resolve a conflict in the spec: throwaway code, built
-  outside any workflow to test something out, whose findings feed the spec, which is then ready before any workflow
-  runs.
+  findings go to the Council. Build-along
+  ([ADR-0038](../../../../docs/adr/0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates.md)) may run at any point,
+  before the spec is ready too: an agent builds one implementation or several, outside any workflow, to inform a
+  decision the spec has not made, and what it shows goes to `spec-controller`'s Write. Code is kept only where the
+  ready spec holds what it does, and the rest is removed; kept code is a direct edit of the code, so no workflow
+  carries it up before the spec is ready and its gate passes.
 - R238 (directed, the Council 2026-12-09, Q230 O354; refines R231, R232; serves K14, R221; revised by the Council 2026-12-13, Q214 O11; from UC9, UC10, UC2.4, G7): What R231 and R232 check on a changed spec set before any workflow runs is spec readiness as K14 defines it, not the gate
   of K9 and R112. `spec-controller` checks it by script; the judging itself stays the judge's (R247).
 - R265 (directed, the Council 2026-12-09, Q231 O357; split from R238; serves K14; from UC9, UC10, G7): A conflict with a

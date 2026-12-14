@@ -575,7 +575,10 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   derived from the graph's edges, one per pair of path class and edge, where a path class is the paths into an edge
   that give it the same outcome. A decision table takes the
   graph's place when the behavior is a combination of conditions, and a state list when the behavior is a set of
-  states and the moves between them. The design spec keeps its own graph.
+  states and the moves between them. For a decision table the coverage unit is a row, and for a state list a move
+  between two states; a test cites that unit as R169 says, and "edge" in R169, R190, and R254 reads as that unit
+  (induced, from [`src/edges/uncovered-edges.spec.md`](../../src/edges/uncovered-edges.spec.md) E2). The design spec
+  keeps its own graph.
 - R169 (directed, the Council 2026-11-30, O81; serves R168): Each test or eval case names the graph edge it covers,
   and the functional spec the edge belongs to where its place does not already name it, in the one form the edge
   check's functional spec ([`src/edges/uncovered-edges.spec.md`](../../src/edges/uncovered-edges.spec.md)) gives. The
@@ -864,26 +867,28 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   and adds a comment naming the transition.
 - R268 (directed, the Council 2026-12-08, Q205 O299, Q210 O304; split from R226; serves R225, R257; from UC16.2, G15): A
   change that moves up (K28) does so without waiting for a transition: a set a workflow owns is written by that
-  workflow (R222, R225), and a set no one writes is raised as an obligation (R257). The record of an issue or an epic
+  workflow (R222, R225), and a set no one writes is raised as an obligation (R257). A change that moves up from
+  `{code, agent}` to `{spec}` is not written by a workflow that owns `{spec}`: `spec-controller` places the statements
+  induced from it (R228). The record of an issue or an epic
   that holds the work is written by the entry point (R271), so it is updated, but a PRD the epic holds is not written.
 - R269 (directed, the Council 2026-12-08, Q205 O299, Q210 O304; split from R226; from UC16, G15): A run's tracker
   comments are approved once, at the start of the run, not at each comment.
 - R270 (assumed, from R269; from UC16, G15): The Council gives R269's approval through the entry point, and it covers
   every tracker write of the run, comments and updates of a body or a status alike. When the Council declines it, the
   run writes nothing to the tracker and goes on, and the hand-off names each write not made (R262).
-- R271 (assumed, from R226, R216; from UC16, G15): The entry point writes every tracker update and obligation that
-  R226, R257, and R268 require, since it is the one skill that holds the run and talks with the Council.
+- R271 (assumed, from R226, R216; from UC16, G15): The entry point writes every tracker update and every obligation
+  (R257), since it is the one skill that holds the run and talks with the Council.
 - R272 (approved, the Council 2026-12-14, Q25 O64; from R226; from UC16, G15): The pull request events that are transitions are a pull request that holds
   the work being opened, merged, or closed; each is written by the first run of the plugin on the work that finds it.
 - R242 (directed, the Council 2026-12-09, Q234 O367, Q238, Q241 O382; from UC16.1, G15): `{docs}` is the product's documentation:
   website content, blog posts, user guides, and manuals. JSDoc and code comments are part of `{code}`. No
   workflow owns `{docs}`, so a change that reaches it is raised as an obligation (K23).
-- R257 (directed, the Council 2026-12-08, Q208, F98; from UC16.1, G15): A change that moves up (K28)
-  to a set that no workflow owns and the entry point does not write (R271), such as `{PRD}`, is raised as an
-  obligation to a person and is not written.
-- R262 (assumed, from UC16.3, G15, R226, R257, R268): when a tracker write that R226, R257, or R268 requires is
-  refused, or the tracker cannot be reached, the work goes on, and the hand-off names each write not made, so an
-  obligation the tracker did not receive still reaches the Council.
+- R257 (directed, the Council 2026-12-08, Q208, F98; from UC16.1, G15, R242): A change that reaches any set that no
+  workflow owns and the entry point does not write (R271), `{PRD}` and `{docs}` included, is raised as an obligation
+  to a person and is not written.
+- R262 (assumed, from UC16.3, G15, R226, R257, R268): when a tracker write the run makes, an update or an obligation
+  (R257), is refused, or the tracker cannot be reached, the work goes on, and the hand-off names each write not made,
+  so an obligation the tracker did not receive still reaches the Council.
 
 #### Retired
 

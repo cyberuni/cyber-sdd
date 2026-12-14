@@ -31,10 +31,10 @@ the loop lose time too: a maintainer cannot tell whether a customization changed
 cannot see where the work stands, and a plugin developer cannot test a workflow without its controllers.
 
 This capability carries each change the Council makes to a feature, from either end, to a state where the spec and
-the implementation agree, and asks the Council only what an agent may not decide. Each other human gets their outcome
-with as little input: a repository maintainer (A5) fits the plugin to the repository without changing a verdict (G14),
-a person who follows the tracker (A6) sees where the work stands and is handed what the plugin cannot write (G15), and
-a plugin developer (A7) tests a workflow apart from its controllers (G16).
+the implementation agree, and asks the Council only what an agent may not decide. The other humans in the loop, A5 to
+A7, each get theirs with as little input: a repository maintainer (A5) fits the plugin to the repository without
+changing a verdict (G14), a person who follows the tracker (A6) sees where the work stands and is handed what the
+plugin cannot write (G15), and a plugin developer (A7) tests a workflow apart from its controllers (G16).
 
 ## Key terms
 
@@ -386,6 +386,8 @@ UC6 and UC7 (save and resume) moved to [session](session/README.md), with their 
     waiting for a transition (R268).
   - UC16.3 (assumed): a tracker write is refused, or the tracker cannot be reached: the work goes on, and the hand-off
     names each write not made, an obligation among them (R262).
+  - UC16.4 (induced, from R277): no issue or epic holds the work, since the Council named none and no pull request of
+    the change links one: no tracker write is made, and the hand-off says so (R277).
 
 ### UC17 — Test a workflow of the plugin (A7)
 

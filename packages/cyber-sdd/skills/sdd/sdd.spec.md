@@ -596,3 +596,10 @@ flowchart TD
   each verdict whose record no longer matches (parent R58) runs again.
 - E90 (induced, from R159): when the changes already completed the next step, the Council is told, and the step is
   not redone.
+
+## Accepted departures
+
+- E152 (directed, the Council 2026-12-14, J141 O84): SHP-22: the shared sections of `SKILL.md` link the references
+  each workflow reads, though each is used by only some of the parts, so an edit to one makes every case stale. It
+  stands until the references move into the parts that use them
+  ([cyber-sdd#282](https://github.com/cyberuni/cyber-sdd/issues/282)).

@@ -117,7 +117,7 @@ then by review:
   settings and references, and every verdict is decided as it would be without the change.
 - G15 (approved, the Council 2026-12-13, Q14 O32; A6, from R226, R257): A person who follows the work on the project's tracker sees where it
   stands, and is handed each change the plugin cannot write.
-- G16 (induced, A7, from R213, R223, R244): A plugin developer tests a workflow apart from its controllers, and a
+- G16 (approved, the Council 2026-12-13, O38; A7, from R213, R223, R244): A plugin developer tests a workflow apart from its controllers, and a
   workflow called the wrong way fails the repository's verify.
 
 ## Non-goals
@@ -143,7 +143,7 @@ Moved from [implement](implement/README.md) with the plugin's use cases (Q226 O3
 - A6 (directed, the Council 2026-12-13, Q14 O32: "for UC16, I think A6 "never invokes the plugin" is off. You can say A6 doesn't invoke the main work of the plugin (sdd create etc.), but it does interact with the plugin to get that tracking info."; from R226, R257): a person on the team who follows the work on the project's tracker. A6
   does not run the plugin's main work, such as creating or changing a feature through `/sdd:sdd`, but interacts with
   the plugin to get the tracking information.
-- A7 (induced, from R213, R223, R244): a plugin developer, who changes the plugin's workflows and controllers and
+- A7 (approved, the Council 2026-12-13, O38; from R213, R223, R244): a plugin developer, who changes the plugin's workflows and controllers and
   tests them in the plugin's repository.
 
 ## Use cases
@@ -357,16 +357,16 @@ UC6 and UC7 (save and resume) moved to [session](session/README.md), with their 
 
 ### UC17 — Test a workflow of the plugin (A7)
 
-- Trigger (induced, G16, from R213, R223, R244): a plugin developer changes a workflow or a controller's call shape
+- Trigger (approved, the Council 2026-12-13, O38; G16, from R213, R223, R244): a plugin developer changes a workflow or a controller's call shape
   and tests the workflow.
-- Entry points (induced, from R213, R223): the eval run of the workflow's skill (primary); the plugin repository's
+- Entry points (approved, the Council 2026-12-13, O38; from R213, R223): the eval run of the workflow's skill (primary); the plugin repository's
   verify.
-- Inputs (induced, from R213, R244): the workflow's eval cases, with the controllers replaced by stubs, and the
+- Inputs (approved, the Council 2026-12-13, O38; from R213, R244): the workflow's eval cases, with the controllers replaced by stubs, and the
   plugin's skills.
-- Success (induced, G16, from R213, R223, R244): the workflow's evals test its calls and its handling of the replies
+- Success (approved, the Council 2026-12-13, O38; G16, from R213, R223, R244): the workflow's evals test its calls and its handling of the replies
   without testing the controllers again, and the repository's verify passes only when no workflow is called with a
   controller's call shape.
-- Extensions (induced, G16):
+- Extensions (approved, the Council 2026-12-13, O38; G16):
   - UC17.1: an eval case of a workflow replaces the controllers with stubs: it checks only which calls the workflow
     makes and in what order (R213, R244).
   - UC17.2: a workflow is called with a controller's call shape: the repository's verify fails (R223).
@@ -566,12 +566,13 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
 - R190 (directed, the Council 2026-12-03, O157 and O158; revises R112, R113, R118, R167; serves R112, K13; from UC*, G6, K9): Each
   feature gets a realization, the functional spec of the feature, in a file named `realization.md` that sits with the
   feature's design spec.
-  `code-controller` holds it, and its Architect writes it (the motive model's Architect owns the relations between parts).
+  `code-controller` holds it, and its Architect writes it, since the Architect splits the implementation into pieces (R189) and so owns the
+  relations between them.
   For each design criterion it holds a collaboration graph over pieces. Each
   edge cites a piece's intent part or carries an integration test. It replaces `mapping.md`, and the black-box tests
   R112 named move into it. A feature of one piece may inline it. Evidence for the name:
   [`.research/use-case-realization/conclusion.md`](../../../../.research/use-case-realization/conclusion.md), and the
-  name's rationale is [ADR-0040](../../../../docs/adr/0040-sdd-v2-design-spec-rationale-moved-out.md) (retired R204).
+  name's rationale is [ADR-0040](../../../../docs/adr/0040-sdd-v2-design-spec-rationale-moved-out.md).
 - R191 (directed, the Council 2026-12-03, Q138; serves R190, R113, R168; from UC2, UC3, G6, K9): A design criterion links to the intent parts
   of the functional specs that serve it by a citation written in the functional spec, which names the criterion by its citation ID (R195) and is read
   without judgment; its form is [`skills/implement-workflow/implement-workflow.spec.md`](../../skills/implement-workflow/implement-workflow.spec.md)'s (E18). Inside a
@@ -617,8 +618,9 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   `code-controller` returns a thin criterion `unevaluated`. The
   row is stale once the realization or the criterion changes (R196).
 - R214 (directed, the Council 2026-12-08, Q169 O191, amends O79; serves R167, R169): A test the project's own test runner runs covers a functional
-  spec's edge when the test decides exactly what the edge says, as when a script subcommand fully decides it. Its title
-  names the spec and the edge it covers, so that the edge check reads the coverage from the title alone. An eval case
+  spec's edge when the test decides exactly what the edge says, as when a script subcommand fully decides it. The test
+  names the spec and the edge it covers, so that the edge check reads the coverage without judgment and without
+  running the test; the form of that name is the edge check's functional spec's. An eval case
   stays the coverage for an edge that needs a model's behavior.
 - R254 (directed, the Council 2026-12-13, F4b: "check:edges ok, fix it"; from UC*, G6, A1; serves R112, R190, R195): The repository's
   verify fails unless each criterion in force (not retired) under this spec's Criteria either has a collaboration
@@ -726,17 +728,19 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   the repository's file, over the user's file, over the plugin's defaults, so the first layer that sets a value
   answers. Where each file sits is the config piece's functional spec's. A setting that is instructions stays a
   reference. `config-sdd` changes both.
-- R188 (directed, the Council 2026-12-03, Q132 O125; from session UC6, UC7): sdd declares `repobuddy` as a plugin dependency, as it
-  declares `cyber-agentkit`: `/sdd:sdd save` and `/sdd:sdd resume` save and resume
-  through `repobuddy:checkpoint`.
+- R188 (directed, the Council 2026-12-03, Q132 O125; from session UC6, UC7): `/sdd:sdd save` and `/sdd:sdd resume` save and resume
+  the work through a checkpoint skill of a plugin that sdd declares as a plugin dependency, as it declares
+  `cyber-agentkit` for building skills (R240); which plugin and skill is the [session](session/README.md) spec's. Such
+  a plugin supplies a tool, not a domain, so R220's limit on domain plugins does not cover it.
 - R213 (directed, the Council 2026-12-04, O181; Q161 O185, 2026-12-04: a reference setting; Q254 O410, 2026-12-11; serves R70, R128; from UC17, UC17.1, G16): `implement-workflow` resolves its controllers by the setting
   `sdd.controllers`, which defaults to `sdd:spec-controller` and `sdd:code-controller`, and calls each controller by name. An eval case can then replace the controllers with the test runner's built-in stubs, so the implement evals
-  test the call shapes and the handling of the replies, the contract, and not the controllers again. `sdd.controllers` is a reference setting, layered plugin, user, repo, and managed like `sdd.builder.agent.skill`,
-  not a value setting (R175).
+  test the call shapes and the handling of the replies, the contract, and not the controllers again. `sdd.controllers` is a reference setting, not a value setting (R175): like `sdd.builder.agent.skill`, a managed
+  copy answers over the repository's, the repository's over the user's, and the user's over the plugin's default.
 - R220 (directed, the Council 2026-12-08, Q197 O260, Q198; serves R105; from UC15, G14): The plugin is `sdd`, the software-development
   plugin for every member of a team, whether PM, designer, engineer, or writer. The unit a person installs is the
   domain, not the actor. The plugin holds every workflow and
-  controller for building software, in one folder per set and per workflow. It depends on truss for the engine and
+  controller for building software: one controller per set (R224) and the workflows R222 lists,
+  each a skill of its own, named as [`skills/skills.spec.md`](../../skills/skills.spec.md) says. It depends on truss for the engine and
   contracts, and on no other domain plugin.
 - R224 (directed, the Council 2026-12-08, Q191 O257, Q200 O267; serves R220; from UC15, UC15.2, G14): The plugin's controllers include `spec-controller`
   and `code-controller`. There is one controller per set, never one per technology. `code-controller` builds each kind of artifact by a

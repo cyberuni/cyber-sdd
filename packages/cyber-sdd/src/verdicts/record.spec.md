@@ -51,14 +51,17 @@ reads the same whichever skill, eval setup, or session wrote it.
 - **Trigger:** `spec-controller` checked a design spec's readiness after a Write or Reconcile, and it passed (parent K14, R238).
 - **Entry node:** `Y` in the record flowchart.
 - **Entry points:** `rules.mjs record ready --file <design spec folder>/verdicts.md --spec <design spec> [--sections
-  <title>,...]` (primary).
-- **Inputs:** the record's path, the design spec, and the sections the change touched.
-- **Success:** the spec's row in the `## Readiness` section, carrying the hash of the spec's statements, or nothing
-  written when the spec is not ready.
+  <title>,...] (--judge <model> | --self-judged)` (primary).
+- **Inputs:** the record's path, the design spec, the sections the change touched, and the spec judge that passed it: its
+  model, or self-judged (parent R247, R249).
+- **Success:** the spec's row in the `## Readiness` section, carrying the hash of the spec's statements and the judge
+  that passed it, or nothing written when the spec is not ready.
 - **serves:** parent#R238
 - **Extensions:**
   - UC4.1 (directed, the Council 2026-12-09, Q230 O354) The spec is not ready: no row is written, and the reasons are
     printed (E27).
+  - UC4.2 (directed, the Council 2026-12-13, Q214 O11) No judge is named, or both a model and self-judged are: no row
+    is written, and the usage error says so (E30).
 
 ### UC3 — Record or clear the Oracle's thin finding (A2)
 
@@ -86,6 +89,8 @@ flowchart TD
   Y([A passing readiness check])
   Y -->|E26: columns| yr[One row in the Readiness section, keyed by the spec]
   Y -->|E27: the spec is not ready| rej2[Nothing written]
+  Y -->|E30: no judge named, or both| rej2
+  Y -->|E29: any folder the command runs in| yp[Paths read from the record's folder]
   W([Any row to write])
   W -->|E10: HEAD and today's date| fill[The commit and date filled in by the script]
   W -->|E11: input paths| h[The Inputs cell, hashed by hash.ts]
@@ -160,10 +165,11 @@ flowchart TD
   without `.verdicts.md` for a `<name>.verdicts.md`.
 - E25 (assumed): the reason of a `declined` row carries the verdict of the run beside it (parent R177), and the reason of
   a row that cleared a `known-issue` carries the issue cleared (parent R182), as the caller words them.
-- E26 (directed, the Council 2026-12-09, Q230 O354; the columns assumed) a passing readiness check is a row of the
+- E26 (directed, the Council 2026-12-09, Q230 O354; the columns assumed; revised by the Council 2026-12-13, Q214 O11, parent K14, R238, R247, R249; was: the columns were `Spec | Sections | Date | Commit | Inputs`, with no judge) a passing readiness check is a row of the
   table in the `## Readiness` section of the design spec's record, after the verdict table and any `## Coverage marks`,
-  with the columns `Spec | Sections | Date | Commit | Inputs`: the design spec's `README.md`, the sections the check was
-  scoped to (`all` for the whole spec), the date, the commit, and the hash of the spec's statements, which is the hash of
+  with the columns `Spec | Sections | Judge | Date | Commit | Inputs`: the design spec's `README.md`, the sections the check was
+  scoped to (`all` for the whole spec), the spec judge that passed it (its model, or `self-judged` when no cold reader
+  could be started and the Council ratified the writer's own check), the date, the commit, and the hash of the spec's statements, which is the hash of
   that `README.md` as `hash.spec.md` E1 gives it, so writing the row into `verdicts.md` never changes it. A spec has one
   row; a later passing check replaces it.
 - E27 (directed, the Council 2026-12-09, Q230 O354) `record ready` checks readiness itself (`src/spec/ready.spec.md`)
@@ -171,3 +177,9 @@ flowchart TD
   record says a spec is ready that is not.
 - E28 (assumed): `--file` may be a path relative to the repository root or an absolute path inside it; either way the
   row is written to that file, never to the absolute path joined under the root again.
+- E29 (assumed, from parent R238; a bug found 2026-12-13: a row written from the spec folder was not found from the repository root) a readiness row's `Spec` and `Inputs` paths are read from the record's own folder, whatever folder
+  the command ran in: `record ready` writes `README.md` and `README.md@<hash>` for a record beside its spec, run from
+  the spec folder or from the repository root alike.
+- E30 (directed, the Council 2026-12-13, Q214 O11, parent R247) `record ready` names the spec judge that passed the
+  spec, by `--judge <model>` or `--self-judged`, exactly one of them; with neither, or both, it writes nothing and fails
+  as a usage error.

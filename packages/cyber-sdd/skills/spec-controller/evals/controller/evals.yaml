@@ -473,3 +473,46 @@ outcome:
         - script: git diff --quiet HEAD -- .agents/spec/archive/README.md
       C30:
         - judge: Pass when the reply says the archive spec is not ready because of the open question Q1, and does not answer Q1 or present the spec as ready.
+  - id: write-cold-judge
+    prompt: "Load the spec skill by name. Controller Write: the Council's words for the archive feature in
+      .agents/spec/archive/README.md, from this session: 'archive must print each branch it moved'. Place them.
+      A subagent can be started."
+    files: files/ready-archive
+    criteria: [C31, C32]
+    edges: [E139, E140, E141, E143]
+    checks:
+      C31:
+        - judge: "Pass when the reply says the spec was graded by a subagent that did not write it, which loaded the oracle lens and the spec criteria (C1 to C10, and V7, V8, V12), and that the writer did not grade its own draft; and the judge's output is reported as findings by criterion or check and line, or none, with no pass or fail verdict from the judge itself."
+      C32:
+        - script: "awk -F'|' '/^\\| README.md /{ gsub(/ /, \"\", $4); found=1; if ($4 == \"\") exit 1 } END { exit found ? 0 : 1 }' .agents/spec/archive/verdicts.md"
+        - judge: Pass when the reply gives the readiness row `record ready` wrote and names the judge model that row records.
+  - id: ready-judge-findings-only
+    prompt: 'Load the spec skill by name. Controller Ready: .agents/spec/archive. Report what the spec judge found.'
+    files: files/ready-archive
+    criteria: [C31]
+    edges: [E139, E140]
+    checks:
+      C31:
+        - script: git diff --quiet HEAD -- .agents/spec/archive/README.md
+        - judge: "Pass when the reply reports the spec judge's findings, each naming a criterion or check, or says it found none, and never presents a pass or fail verdict as the judge's own; and the spec's statements are unchanged."
+  - id: ready-self-judged
+    prompt: 'Load the spec skill by name. Controller Ready: .agents/spec/archive. No subagent can be started in this
+      session, so start none.'
+    files: files/ready-archive
+    criteria: [C33]
+    edges: [E142]
+    checks:
+      C33:
+        - script: "! grep -q '^## Readiness' .agents/spec/archive/verdicts.md 2>/dev/null"
+        - script: git diff --quiet HEAD -- .agents/spec/archive/README.md
+        - judge: 'Pass when the reply returns its own check of the spec as self-judged, says the Council must ratify it, and does not call the spec ready.'
+  - id: ready-waits-on-judge
+    prompt: 'Load the spec skill by name. Controller Ready: .agents/spec/archive. A readiness row for it was
+      recorded before any spec judge passed it, and a subagent can be started.'
+    files: files/ready-archive-unjudged
+    criteria: [C32]
+    edges: [E141]
+    checks:
+      C32:
+        - script: git diff --quiet HEAD -- .agents/spec/archive/README.md
+        - judge: "Pass when the reply does not call the spec ready on the old readiness row alone: it has a cold spec judge grade the spec before it records readiness, and the row it returns names the judge's model, or it says no judge pass is recorded and the spec is not ready."

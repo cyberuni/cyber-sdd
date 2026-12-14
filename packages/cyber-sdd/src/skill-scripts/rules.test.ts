@@ -249,18 +249,22 @@ describe('rules.mjs ready, record ready, and stale --ready (ready.spec.md, recor
 	})
 	it('record ready writes the row only for a ready spec, and stale --ready reads it until the spec changes', () => {
 		const open = setup(SPEC.replace('- None open.', '- Q1: which?'))
-		const refused = runIn('spec', open, 'record', 'ready', ...record)
+		const refused = runIn('spec', open, 'record', 'ready', ...record, '--judge', 'haiku')
 		expect(refused.code).toBe(1)
 		expect(JSON.parse(refused.out)).toMatchObject({ recorded: false, ready: false })
 		const cwd = setup()
 		const stale = () => JSON.parse(runIn('sdd', cwd, 'stale', '--ready', ...record).out)
 		expect(stale()).toMatchObject({ recorded: false, stale: true })
-		const written = JSON.parse(runIn('spec', cwd, 'record', 'ready', ...record, '--sections', 'Criteria').out)
+		expect(runIn('spec', cwd, 'record', 'ready', ...record).code).toBe(2)
+		expect(stale()).toMatchObject({ recorded: false })
+		const written = JSON.parse(
+			runIn('spec', cwd, 'record', 'ready', ...record, '--sections', 'Criteria', '--judge', 'haiku').out,
+		)
 		expect(written).toMatchObject({
 			action: 'added',
-			row: { Spec: '.agents/spec/archive/README.md', Sections: 'Criteria' },
+			row: { Spec: 'README.md', Sections: 'Criteria', Judge: 'haiku' },
 		})
-		expect(stale()).toMatchObject({ recorded: true, stale: false })
+		expect(stale()).toMatchObject({ recorded: true, judged: true, stale: false })
 		writeFileSync(join(cwd, '.agents/spec/archive/README.md'), SPEC.replace('is archived', 'is archived at once'))
 		expect(stale()).toMatchObject({ recorded: true, stale: true })
 	})

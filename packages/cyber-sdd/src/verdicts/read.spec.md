@@ -58,8 +58,8 @@ criteria in its vitest tests (parent R194). A row the Council gave, `declined` o
 - **Entry node:** `Y` in the read flowchart.
 - **Entry points:** `rules.mjs stale --file <record> --ready --spec <design spec>` (primary).
 - **Inputs:** the design spec's record and the spec; the spec is read as it is now.
-- **Success:** whether a readiness row is recorded for the spec, and whether it still stands, with what the caller does
-  next.
+- **Success:** whether a readiness row is recorded for the spec, whether it records a spec judge's pass, and whether it
+  still stands, with what the caller does next.
 - **serves:** sdd#R237
 - **Extensions:** none.
 
@@ -85,6 +85,8 @@ flowchart TD
   Y -->|E13: the spec's statements hash as recorded| ys[It stands: the spec is ready]
   Y -->|E14: no record, or no row for the spec| yn[No standing record: check readiness]
   Y -->|E15: the statements hash differently| yst[Stale: check readiness]
+  Y -->|E16: the row records no spec judge's pass| yj[Stale: have the spec judged]
+  Y -->|E17: any folder the command runs in| yp[Paths read from the record's folder]
 ```
 
 - E1 (induced, from code-controller.spec.md record paragraph, parent R82, R196) a verdict row, except E9's, stands only while every input it
@@ -121,3 +123,8 @@ flowchart TD
   as stale, not as an error, and the reply says to check readiness.
 - E15 (directed, the Council 2026-12-09, Q227 O353) a readiness row is stale when the spec's statements hash
   differently, and the reply says to check readiness.
+- E16 (directed, the Council 2026-12-13, Q214 O11, parent K14, R238, R247) a readiness row that records no spec judge's
+  pass (an empty `Judge` cell) does not stand: `stale` is true, `judged` is false, and the reply says to have the spec
+  judged. A row whose `Judge` reads `self-judged` stands, and the reply says the Council ratified that pass.
+- E17 (assumed, from E13) the spec named by `--spec` and the row's paths are read from the record's folder, so the
+  row is found, and its hashes compared, from whatever folder the command runs in.

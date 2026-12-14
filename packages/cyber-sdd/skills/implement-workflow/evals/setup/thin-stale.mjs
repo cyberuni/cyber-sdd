@@ -3,7 +3,7 @@
 globalThis.__SKILL_SCRIPT__ = {"package":null,"bin":null,"version":"0.4.0","entry":"skills/implement-workflow/evals/setup/thin-stale.mjs","commands":{}};
 import { execFileSync, spawnSync } from "node:child_process";
 import { appendFileSync, chmodSync, copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
-import { basename, dirname, join, resolve } from "node:path";
+import { basename, dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 // src/skill-scripts/implement-evals/eval-tools.ts
@@ -173,6 +173,7 @@ const columns = {
 	ready: [
 		"Spec",
 		"Sections",
+		"Judge",
 		"Date",
 		"Commit",
 		"Inputs"
@@ -270,6 +271,12 @@ function recordName(file) {
 	const base = basename(file);
 	return base === "verdicts.md" ? basename(dirname(resolve(file))) : base.replace(/\.verdicts\.md$/, "");
 }
+/** The Judge cell of a readiness row whose pass is the writer's own check (E26). */
+const SELF_JUDGED = "self-judged";
+/** A spec path given from `root`, as the record's folder reads it (E29). */
+function specFrom(root, home, spec) {
+	return relative(home, resolve(root, spec)).split("\\").join("/");
+}
 function upsert(rows, row, key = "Criterion") {
 	const at = rows.findIndex((r) => r[key] === row[key]);
 	if (at < 0) {
@@ -316,17 +323,20 @@ function writeRow(options) {
 			action: "removed"
 		});
 	}
-	const inputs = kind === "ready" ? [options.spec] : options.inputs ?? [];
+	const home = dirname(path);
+	const inputs = kind === "ready" ? [specFrom(root, home, options.spec)] : options.inputs ?? [];
 	if (inputs.length === 0) throw new Error("a row needs at least one input to hash");
 	const stamp = {
 		Date: options.date ?? today(),
 		Commit: options.commit ?? head(root),
-		Inputs: formatInputs(hashInputs(root, inputs))
+		Inputs: formatInputs(hashInputs(kind === "ready" ? home : root, inputs))
 	};
 	if (kind === "ready") {
+		if (Boolean(options.selfJudged) === (options.judge !== void 0 && options.judge !== "")) throw new Error("a readiness row names the judge that passed the spec: the judge's model, or self-judged, not both");
 		const row = {
-			Spec: options.spec.replace(/^\.\//, ""),
+			Spec: inputs[0],
 			Sections: options.sections && options.sections.length > 0 ? options.sections.join(", ") : "all",
+			Judge: options.selfJudged ? SELF_JUDGED : options.judge,
 			...stamp
 		};
 		const action = upsert(record.ready, row, "Spec");

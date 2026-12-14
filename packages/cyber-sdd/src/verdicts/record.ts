@@ -3,7 +3,7 @@
 // through this, so a row reads the same whichever wrote it.
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { basename, dirname, resolve } from 'node:path'
+import { basename, dirname, relative, resolve } from 'node:path'
 import { formatInputs, hashInputs } from './hash.js'
 import { isVerdict } from './verdicts.js'
 
@@ -15,7 +15,7 @@ export const columns = {
 	functional: ['Criterion', 'Case', 'Verdict', 'Commit', 'Date', 'Judge', 'Unsettled', 'Reason', 'Inputs'],
 	design: ['Criterion', 'Verdict', 'Judged', 'Date', 'Commit', 'Reason', 'Inputs'],
 	thin: ['Criterion', 'Mark', 'Found', 'Date', 'Commit', 'Inputs'],
-	ready: ['Spec', 'Sections', 'Date', 'Commit', 'Inputs'],
+	ready: ['Spec', 'Sections', 'Judge', 'Date', 'Commit', 'Inputs'],
 } as const
 
 const MARKS = '## Coverage marks'
@@ -115,14 +115,17 @@ export type WriteOptions = {
 	kind: RecordKind
 	/** The criterion of a verdict or mark row; a readiness row has none. */
 	criterion?: string
-	/** The design spec a readiness row records, from `root` (E26). */
+	/** The design spec a readiness row records, from `root`; the row names it from the record's folder (E26). */
 	spec?: string
 	/** The sections its check was scoped to; none means the whole spec. */
 	sections?: string[]
 	verdict?: string
 	case?: string
 	judged?: string
+	/** The model that decided a verdict, or the spec judge's model for a readiness row (E26). */
 	judge?: string
+	/** A readiness row whose pass is the writer's own check, ratified by the Council (E26). */
+	selfJudged?: boolean
 	unsettled?: string
 	reason?: string
 	found?: string
@@ -158,6 +161,14 @@ function today(): string {
 export function recordName(file: string): string {
 	const base = basename(file)
 	return base === 'verdicts.md' ? basename(dirname(resolve(file))) : base.replace(/\.verdicts\.md$/, '')
+}
+
+/** The Judge cell of a readiness row whose pass is the writer's own check (E26). */
+export const SELF_JUDGED = 'self-judged'
+
+/** A spec path given from `root`, as the record's folder reads it (E29). */
+export function specFrom(root: string, home: string, spec: string): string {
+	return relative(home, resolve(root, spec)).split('\\').join('/')
 }
 
 function upsert(rows: Row[], row: Row, key = 'Criterion'): 'added' | 'replaced' {
@@ -204,18 +215,26 @@ export function writeRow(options: WriteOptions): WriteResult {
 		return save({ file: options.file, kind, action: 'removed' })
 	}
 
-	// E26: a readiness row rests on the spec's statements, the whole spec file, and nothing else.
-	const inputs = kind === 'ready' ? [options.spec as string] : (options.inputs ?? [])
+	// E26: a readiness row rests on the spec's statements, the whole spec file, and nothing else. Its paths are read from
+	// the record's own folder, so the row reads the same whichever folder the command ran in (E29).
+	const home = dirname(path)
+	const inputs = kind === 'ready' ? [specFrom(root, home, options.spec as string)] : (options.inputs ?? [])
 	if (inputs.length === 0) throw new Error('a row needs at least one input to hash')
 	const stamp = {
 		Date: options.date ?? today(),
 		Commit: options.commit ?? head(root),
-		Inputs: formatInputs(hashInputs(root, inputs)),
+		Inputs: formatInputs(hashInputs(kind === 'ready' ? home : root, inputs)),
 	}
 	if (kind === 'ready') {
+		if (Boolean(options.selfJudged) === (options.judge !== undefined && options.judge !== '')) {
+			throw new Error(
+				"a readiness row names the judge that passed the spec: the judge's model, or self-judged, not both",
+			)
+		}
 		const row = {
-			Spec: (options.spec as string).replace(/^\.\//, ''),
+			Spec: inputs[0] as string,
 			Sections: options.sections && options.sections.length > 0 ? options.sections.join(', ') : 'all',
+			Judge: options.selfJudged ? SELF_JUDGED : (options.judge as string),
 			...stamp,
 		}
 		const action = upsert(record.ready, row, 'Spec')

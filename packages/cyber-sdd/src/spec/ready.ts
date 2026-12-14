@@ -1,6 +1,8 @@
 // Spec readiness (ready.spec.md, parent K14, R238): the deterministic check a design spec passes before any code is
 // built from it. It runs validate with --ready and keeps the findings in the sections the change touched, and every open
-// question, a pending conflict with a settled statement among them, whatever the sections. It judges nothing.
+// question, a pending conflict with a settled statement among them, whatever the sections. It judges nothing: the checks
+// that take judgment (V7, V8, V12) are graded by the spec judge (parent R247), and readiness reads that judge's recorded
+// pass in the readiness row (src/verdicts/read.ts), not here.
 import { readFileSync } from 'node:fs'
 import { read, section, specFile } from './markdown.js'
 import { ASSUMED, KEPT_OPEN, type Options, validate } from './validate.js'
@@ -24,7 +26,7 @@ export interface Readiness {
 	assumed: string[]
 }
 
-/** The checks that need judgment or a condition readiness does not give: never part of readiness (E6). */
+/** The checks that need judgment or a condition readiness does not give: this script never runs them (E6); the spec judge's recorded pass stands for V7, V8, and V12 (E9). */
 const NOT_READ = new Set(['V7', 'V8', 'V10', 'V11', 'V12'])
 
 /** UC1: whether the spec is ready, for the sections the change touched or for the whole spec. */

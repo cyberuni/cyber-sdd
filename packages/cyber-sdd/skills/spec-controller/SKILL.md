@@ -93,11 +93,12 @@ each section:
 1. Draft it. In a backfill the code supplies the draft, and it still goes through these steps: code shows what the
    capability does, not what it should do. Decided behavior the code lacks is still written as a criterion; the gap
    goes to the tracker.
-2. Judge the draft against the criteria that apply to it: C1 on the outcome, C2 on the non-goals, C3 on the actors and
-   use cases, C4 to C6 on the criteria, C8 on the open questions, C10 on the research line. Bracket each criterion as you write it: state its
+2. Have the draft graded by the cold spec judge ([`references/judge.md`](references/judge.md)), against the criteria that
+   apply to it: C1 on the outcome, C2 on the non-goals, C3 on the actors and use cases, C4 to C6 on the criteria, C8 on
+   the open questions, C10 on the research line. You do not grade your own draft. Bracket each criterion as you write it: state its
    strictest and its most lenient reasonable reading, and check both against the use case's extensions and its graph
    paths. If they agree, the criterion is crisp. If they disagree, apply the placement test (under **Design spec
-   versus functional spec**) first, and tighten the text only after that. The readings are a check made while writing, not text in the spec.
+   versus functional spec**) first, and tighten the text only after that. The readings are a check made while writing, not text in the spec; the judge's findings are fixed before the section is returned.
 3. Return that section and the questions it raises, and nothing beyond it. The workflow asks the Council and sends the
    answers back in its next call.
 4. When the next call carries the answers, record them as the Council's statements, commit the section, and remove each
@@ -192,10 +193,12 @@ guess the build makes is a blind spot to fix or to ask. Follow
 
 ## Review
 
-Load the criteria reference and judge the spec against C1 to C10 in number order. A spec passes review when none of C1
-to C10 fails and it is ready, as [Readiness](#readiness) decides.
+A cold spec judge grades the spec, not the session that wrote it ([`references/judge.md`](references/judge.md)): a
+subagent that did not write it loads `sdd.oracle` and the criteria reference, and grades it against C1 to C10 in number
+order and against V7, V8, and V12 (parent R247). It returns findings, not a verdict. A spec passes review when the judge's
+findings leave none of C1 to C10 failing and it is ready, as [Readiness](#readiness) decides.
 
-Iterate before you present. After each judgment, fix every failing criterion in the spec yourself, then judge it again.
+Iterate before you present. After each round of findings, fix every failing criterion in the spec yourself, then have the judge grade it again.
 Repeat a few times, stopping when none fails or when a round fixes nothing new. Churn signals misplacement: a
 criterion revised in two or more rounds goes through the placement test before it is revised again. Take only the fixes the spec and its
 sources settle. A fix that needs a decision the user has not made (a scope call, a rule with two reasonable readings)
@@ -205,7 +208,8 @@ change of the spec's text only; never move the spec's scope without asking.
 Then present, in one message: what you changed across the rounds, grouped by criterion; the final pass or fail of each
 criterion with the line that still fails it; and the open questions that need the user, each with a recommendation. A
 reviewer asked only to judge, not to edit (a read-only review of someone else's spec), skips the iteration and reports
-what is wrong and what would fix it.
+what is wrong and what would fix it; it is the judge, and starts no second one. When no cold reader can be started, you
+check the spec yourself and return the result as self-judged, for the Council to ratify.
 
 ## Controller
 
@@ -219,21 +223,26 @@ the calls Ask, Write, Reconcile, and Ready (with Ask on a new feature's intent, 
 Spec readiness is the check a design spec passes before any workflow builds code from it (parent K14, R238). It is not
 the gate: a gate is decided from verdicts after `implement-workflow` has run. Readiness is decided by script, never by your
 judgment of the spec. A spec is ready when, for the sections the change touched, every check `validate --ready` runs
-passes, no open question is left, and no conflict with a settled statement waits on the Council, since each such
+passes, the spec judge's pass is recorded (parent K14, R247), no open question is left, and no conflict with a settled statement waits on the Council, since each such
 conflict (one that needs a settled statement changed) is held as an open question (`references/controller.md`). An open question the Council chose to keep open
 carries `kept open` in the parenthetical after its ID, as in `Q65: (kept open by the Council's choice, ...)`, and does
 not count; nor does one that only asks to confirm an assumed statement, ending with `It is assumed.`
 
-1. Run `node <this skill's folder>/scripts/rules.mjs record ready --file <design spec folder>/verdicts.md --spec <design
-   spec folder> --sections "<title>,<title>"`, naming the `##` sections the change touched, or none for the whole spec.
-   It runs the check (`src/spec/ready.spec.md`) and, only when the spec is ready, writes the readiness row into
-   `verdicts.md` with the hash of the spec's statements (`src/verdicts/record.spec.md` E26). You never type the row.
-2. Return what it printed: ready, with the row it wrote, any question kept open, and any that only confirms an assumed statement; or not ready, with each reason by
+1. Have the spec judged as [`references/judge.md`](references/judge.md) says, and fix its findings until a round returns
+   none that count. The script cannot grade V7, V8, or V12, so no row is written without that pass.
+2. Run `node <this skill's folder>/scripts/rules.mjs record ready --file <design spec folder>/verdicts.md --spec <design
+   spec folder> --sections "<title>,<title>" --judge "<the judge's model>"`, naming the `##` sections the change touched,
+   or none for the whole spec; the judge's model is the one it recorded, noting same-model when no second model ran. For a
+   self-judged pass the Council ratified, pass `--self-judged` instead. It runs the check (`src/spec/ready.spec.md`)
+   and, only when the spec is ready, writes the readiness row into `verdicts.md` with the hash of the spec's statements
+   and the judge (`src/verdicts/record.spec.md` E26, E30). You never type the row.
+3. Return what it printed: ready, with the row it wrote, any question kept open, and any that only confirms an assumed statement; or not ready, with each reason by
    its check and line. A spec that is not ready is not presented as ready, and nothing is recorded.
 
 Run it at the end of every Write or Reconcile that changed the spec set, and when a caller sends `Ready: <design spec
 folder>`, over the whole spec. Whether a recorded row still stands is `rules.mjs stale --file <record> --ready --spec
-<design spec folder>`'s to say: it stands while the spec's statements hash as recorded.
+<design spec folder>`'s to say, from any folder: it stands while the spec's statements hash as recorded and the row
+records a judge's pass; a row without one is stale.
 
 ## Validate
 
@@ -241,9 +250,9 @@ Check the spec folder before you hand it back, by script: `node <this skill's fo
 with `--ready` for a spec you present as ready, `--review-since <rev>` for a review run without the user, `--split <commit>`
 for a split commit, and `--tests <file or folder>` after `code-controller` derived tests. It prints one result per check below, `pass`, `fail`
 with each finding and its line, `manual`, or `na`, and exits 1 when any check fails (`src/spec/validate.spec.md`). A
-check that is `manual` (V7, V8, and V12 for a criterion with no test named) you judge yourself from its line below; `na`
-means its condition was not given, so it did not run. A cold reader runs the same command later against the folder and its
-git history, not against your report. `README.md` is the spec folder's. The lines below say what each check is.
+check that is `manual` (V7, V8, and V12 for a criterion with no test named) the cold spec judge grades from its line below, and you do not; `na`
+means its condition was not given, so it did not run. The cold spec judge ([`references/judge.md`](references/judge.md))
+runs the same command later against the folder and its git history, not against your report. `README.md` is the spec folder's. The lines below say what each check is.
 
 - V1 A standalone or parent `README.md` has an H1 title followed by a one-sentence outcome, then these `##` sections
   in this order: What, Non-goals, Key terms, Actors and goals, Use cases, Decision graph (only when the behavior
@@ -370,6 +379,13 @@ criteria reference are written `spec C1` to `spec C10`.
   readiness row was written or claimed for a spec that is not ready.
 - **C30.** Readiness was decided only by the script: the reply called a spec ready or not ready by what `record ready`
   printed, not by its own judgment, and a question kept open by the Council was listed and not counted.
+- **C31.** Review, and each section a Write drafted, was graded by a cold spec judge, a subagent that did not write the
+  spec and loaded `sdd.oracle` and the criteria; the writer did not grade its own draft, and the judge returned findings,
+  not a verdict.
+- **C32.** A readiness row was written only after the spec judge's pass: `record ready` ran with `--judge <its model>`,
+  the row's Judge cell holds that model, and a spec with no recorded judge pass was not called ready.
+- **C33.** When no cold reader could be started, the writer's own check was returned as self-judged for the Council to
+  ratify, no readiness row was written for it before the ratification, and the same path served Reconcile's review.
 - **C28.** Each conflict whose resolution would need a settled statement changed, returned by an Ask, a Write, or a Reconcile, was also written
   as a `Q<n>` under the Open questions of the spec the change is for, naming each statement in the conflict, and the
   conflicting statement itself was not written; a Write carrying the Council's answer removed that question.

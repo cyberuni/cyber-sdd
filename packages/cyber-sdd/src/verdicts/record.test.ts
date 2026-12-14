@@ -27,6 +27,48 @@ beforeEach(() => {
 })
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 
+/** A design spec every check of `readiness` passes (the one src/spec/ready.test.ts uses). */
+const READY_SPEC = `# Archive
+
+A writer can restore a note they deleted.
+
+## What
+
+Writers lose notes. The archive keeps them.
+
+## Goals
+
+- G1 (directed, A1): The writer gets a deleted note back.
+
+## Actors
+
+- A1 (directed): the writer.
+
+## Use cases
+
+### UC1 — Restore a note (A1)
+
+- Trigger (directed): the writer asks for a note back.
+- Entry points (assumed): the restore command (primary).
+- Inputs (assumed): the note's name.
+- Success (directed): the note is back.
+- Extensions: none yet.
+
+## Criteria
+
+### UC1
+
+- R1 (directed): when the note exists it is restored.
+
+## Open questions
+
+- None open.
+
+## References
+
+Research: skipped, a small change.
+`
+
 const FN = 'src/archive.verdicts.md'
 const DS = '.agents/spec/archive/verdicts.md'
 const fn = (over = {}) => ({
@@ -244,23 +286,88 @@ describe('verdict record rows', () => {
 		writeRow(fn({ verdict: 'declined', reason: 'declined by the Council; run: holds' }))
 		expect(rows(FN).verdicts[0]).toMatchObject({ Verdict: 'declined', Reason: 'declined by the Council; run: holds' })
 	})
-	it('E26: a readiness row sits in the Readiness section, keyed by the spec, hashing the spec file alone', () => {
+	it('E26: a readiness row sits in the Readiness section, keyed by the spec, naming its judge, hashing the spec file alone', () => {
 		writeRow(design())
 		const spec = '.agents/spec/archive/README.md'
-		const first = writeRow({ file: DS, kind: 'ready', spec, sections: ['Criteria'], root, date: '2026-12-09' })
+		const first = writeRow({
+			file: DS,
+			kind: 'ready',
+			spec,
+			sections: ['Criteria'],
+			judge: 'haiku',
+			root,
+			date: '2026-12-09',
+		})
 		expect(first.action).toBe('added')
-		expect(first.row).toMatchObject({ Spec: spec, Sections: 'Criteria', Date: '2026-12-09' })
-		expect(first.row?.Inputs).toMatch(/^\.agents\/spec\/archive\/README\.md@[0-9a-f]{12}$/)
+		expect(first.row).toMatchObject({ Spec: 'README.md', Sections: 'Criteria', Judge: 'haiku', Date: '2026-12-09' })
+		expect(first.row?.Inputs).toMatch(/^README\.md@[0-9a-f]{12}$/)
 		const text = read(DS)
-		expect(text).toContain('## Readiness\n\n| Spec | Sections | Date | Commit | Inputs |')
+		expect(text).toContain('## Readiness\n\n| Spec | Sections | Judge | Date | Commit | Inputs |')
 		expect(text.indexOf('## Readiness')).toBeGreaterThan(text.indexOf('| R1 |'))
 		expect(rows(DS).verdicts).toHaveLength(1)
-		const again = writeRow({ file: DS, kind: 'ready', spec, root })
+		const again = writeRow({ file: DS, kind: 'ready', spec, selfJudged: true, root })
 		expect(again.action).toBe('replaced')
-		expect(rows(DS).ready).toEqual([expect.objectContaining({ Spec: spec, Sections: 'all' })])
-		expect(() => writeRow({ file: DS, kind: 'ready', root })).toThrow(/names the spec/)
+		expect(rows(DS).ready).toEqual([
+			expect.objectContaining({ Spec: 'README.md', Sections: 'all', Judge: 'self-judged' }),
+		])
+		expect(() => writeRow({ file: DS, kind: 'ready', judge: 'haiku', root })).toThrow(/names the spec/)
 		writeRow(fn())
-		expect(() => writeRow({ file: FN, kind: 'ready', spec, root })).toThrow(/functional record/)
+		expect(() => writeRow({ file: FN, kind: 'ready', spec, judge: 'haiku', root })).toThrow(/functional record/)
+	})
+	it('E30: a readiness row names exactly one judge: a model, or self-judged', () => {
+		const spec = '.agents/spec/archive/README.md'
+		expect(() => writeRow({ file: DS, kind: 'ready', spec, root })).toThrow(/names the judge/)
+		expect(() => writeRow({ file: DS, kind: 'ready', spec, judge: 'haiku', selfJudged: true, root })).toThrow(
+			/not both/,
+		)
+		expect(() => read(DS)).toThrow()
+	})
+	it('E29: the row reads the same whichever folder the command runs in', () => {
+		const spec = '.agents/spec/archive/README.md'
+		const cwd = process.cwd()
+		const run = (dir: string, file: string, specArg: string) => {
+			process.chdir(join(root, dir))
+			try {
+				return commands.record([
+					'ready',
+					'--file',
+					file,
+					'--spec',
+					specArg,
+					'--judge',
+					'haiku',
+					'--kind',
+					'standalone',
+				]) as {
+					row: Record<string, string>
+				}
+			} catch (e) {
+				return e as Failed
+			} finally {
+				process.chdir(cwd)
+			}
+		}
+		put(spec, READY_SPEC)
+		const fromRoot = run('.', DS, '.agents/spec/archive')
+		const fromFolder = run('.agents/spec/archive', 'verdicts.md', '.')
+		expect(fromRoot).not.toBeInstanceOf(Failed)
+		expect((fromRoot as { row: Record<string, string> }).row).toMatchObject({
+			Spec: 'README.md',
+			Inputs: expect.stringMatching(/^README\.md@/),
+		})
+		expect((fromFolder as { row: Record<string, string> }).row).toMatchObject(
+			(fromRoot as { row: Record<string, string> }).row,
+		)
+		process.chdir(root)
+		try {
+			const found = commands.stale(['--file', DS, '--ready', '--spec', '.agents/spec/archive']) as Record<
+				string,
+				unknown
+			>
+			expect(found).toMatchObject({ recorded: true, judged: true, judge: 'haiku', stale: false })
+		} finally {
+			process.chdir(cwd)
+		}
 	})
 	it('E27: record ready checks readiness itself and writes nothing for a spec that is not ready', () => {
 		const spec = '.agents/spec/archive/README.md'
@@ -270,7 +377,7 @@ describe('verdict record rows', () => {
 		try {
 			let thrown: unknown
 			try {
-				commands.record(['ready', '--file', DS, '--spec', spec])
+				commands.record(['ready', '--file', DS, '--spec', spec, '--judge', 'haiku'])
 			} catch (e) {
 				thrown = e
 			}

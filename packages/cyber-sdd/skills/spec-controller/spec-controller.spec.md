@@ -592,6 +592,12 @@ flowchart TD
   Rd -->|E84: the spec is not ready| no[Each reason returned, and no row written]
   Rd -->|E86: an open question the Council keeps open| kept[Listed, and not counted]
   Rd -->|E87: an open question that only asks to confirm an assumed statement| kept
+  Rd -->|E139: the draft or the spec is graded| jd[A cold spec judge grades it; the writer does not]
+  Rd -->|E140: the judge answers| fi[Findings, not a verdict]
+  Rd -->|E141: the script passes, and a judge pass is not yet recorded| nj[Not ready, and no row written]
+  Rd -->|E141: the judge passed it| jr[The row records the judge's model]
+  Rd -->|E142: no cold reader can be started| sj[The writer's own check, returned as self-judged for the Council]
+  Rd -->|E143: the harness has a second model| dm[The judge runs on a different model, and records it]
 ```
 
 - E82 (directed, the Council 2026-12-09, Q230 O354): a Write or Reconcile that changed the spec set ends with the
@@ -606,6 +612,20 @@ flowchart TD
   after its ID, does not count against readiness, and is listed in the return.
 - E87 (directed, the Council 2026-12-09, Q233, "assumed is not blocking"): an open question that only asks to confirm an assumed
   statement, ending with `It is assumed.`, does not count against readiness, and is listed in the return.
+- E139 (directed, the Council 2026-12-13, Q212 O6, parent R247, K16): a spec's review, a draft section's check, and the
+  validate checks the script leaves to a reader (V7, V8, V12) are graded by a cold spec judge, a subagent that did not
+  write the spec, loading `sdd.oracle` and the spec's criteria (C1 to C10); the writer does not grade its own draft.
+- E140 (directed, the Council 2026-12-13, Q212 O6, parent R116, R247): the spec judge returns findings, not a verdict;
+  what to do with them stays with the writer and the Council.
+- E141 (directed, the Council 2026-12-13, Q214 O11, parent K14, R238): a spec is ready only when the script passes and a
+  spec judge's pass is recorded: `spec-controller` records the readiness row with the judge's model after the judge's
+  findings leave nothing that counts, and a spec with no recorded judge pass is not called ready.
+- E142 (directed, the Council 2026-12-13, parent R247): when no cold reader can be started, the writer's own check is
+  returned as self-judged, and the Council ratifies it; a readiness row is written for it only when the call carries
+  that ratification, marked self-judged. Reconcile's own-check fallback (E54) is this same path.
+- E143 (approved, the Council 2026-12-13, plan P5, parent R249; Q215 assumed, recommended: run and record): the spec
+  judge runs on a different model from the writer's by default, and records its model; when the harness has none other,
+  it runs on the same model and records that.
 
 ## Rules run by script
 

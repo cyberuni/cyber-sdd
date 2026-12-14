@@ -549,7 +549,7 @@ flowchart TD
   the Oracle's finding that a design criterion's collaboration is thin. `spec-controller` records it as a row in the `## Coverage
   marks` section of the design spec folder's `verdicts.md`: the criterion, `thin`, what the Oracle found, the date, and
   the commit, and the hashes of its inputs, the criterion's statement in the design spec and its section in the
-  realization, which is how the row goes stale (parent R196, R82): it stands only while both still hash as recorded. When the Write carries that the collaboration is no longer thin, `spec-controller` removes the criterion's row.
+  realization, which is how the row goes stale (parent R196): it stands only while both still hash as recorded. When the Write carries that the collaboration is no longer thin, `spec-controller` removes the criterion's row.
   Either way `spec-controller` changes no verdict row, never opens `realization.md`, and judges nothing.
 
 ### The Council's known-issue mark

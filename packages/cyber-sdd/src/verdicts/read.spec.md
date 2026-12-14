@@ -9,7 +9,7 @@ tests:
 
 # Read: what a verdict record says about its rows
 
-The functional spec of two reads of a verdict record, `scripts/rules.mjs stale --file` and `known-issues` (parent R82,
+The functional spec of two reads of a verdict record, `scripts/rules.mjs stale --file` and `known-issues` (parent
 R173, R176, R184, R196, R212). `hash.spec.md` decides whether the `Inputs` cell a caller hands over still stands; the
 caller still had to find the row and its cell. These reads take the record, so the agent hands over a path and reads an
 answer. They need no judgment, so they are their own piece, with their code in `src/verdicts/read.ts` and their
@@ -89,7 +89,7 @@ flowchart TD
   Y -->|E17: any folder the command runs in| yp[Paths read from the record's folder]
 ```
 
-- E1 (induced, from code-controller.spec.md record paragraph, parent R82, R196) a verdict row, except E9's, stands only while every input it
+- E1 (induced, from code-controller.spec.md record paragraph, parent R196) a verdict row, except E9's, stands only while every input it
   records still hashes as recorded; the rule reads the row's `Inputs` cell from the record and decides as `stale
   --recorded` does, so no agent copies the cell.
 - E2 (induced, from implement-workflow.spec.md E114, parent R212) a coverage mark row is decided the same way, since it records the

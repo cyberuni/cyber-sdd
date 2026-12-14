@@ -1,6 +1,6 @@
 # SDD
 
-A project stays true to the Council's intent. (assumed)
+The Council's intent is realized with the least input from the Council. (approved)
 
 > Each child is reached through the entry point, the `sdd` skill (R221, R227), which reads the Council's request as prose and is not a router; steer, hone, init, and config keep their own skills. The plugin's use cases are below, realized by the composition of `sdd`, `spec-controller`, `implement-workflow`, and `code-controller` (Q226 O346).
 
@@ -19,8 +19,6 @@ A project stays true to the Council's intent. (assumed)
 How each skill is named is recorded in the skills' functional spec, `skills/skills.spec.md`.
 
 ## What
-
-The Council's intent is realized with the least input from the Council. (approved)
 
 The purpose above and this section moved from [implement](implement/README.md), unchanged (the Council 2026-12-09,
 Q226 O346).
@@ -63,7 +61,7 @@ Moved from [implement](implement/README.md) unchanged, with their states and IDs
   known issue the Council accepted (R173). A finding from the cold judge (K16, R246) on a changed piece blocks the gate
   as a `strained` verdict does. Each
   verdict records the commit its check ran at; a verdict reads as unevaluated, not as passed, once a later commit has
-  changed the criterion's inputs: its spec text, its code in the realization (R190), or its check (R82), except a `declined` or `known-issue` row, which stands until its criterion's own statement changes (R215). Publishing the change for
+  changed the criterion's inputs: its spec text, its code in the realization (R190), or its check (R196), except a `declined` or `known-issue` row, which stands until its criterion's own statement changes (R215). Publishing the change for
   review, such as opening a pull request, is outside this workflow.
 - K10 (approved) Tentative: an agent wrote the statement from the Council's hedged words, such as "likely",
   "probably", or "I think", and cites those words. It is unsettled: an agent overrides it only with evidence, such as
@@ -115,10 +113,12 @@ then by review:
 - G8 (directed, A1, A4): A reader of any statement can tell whether the Council settled it.
 - G13 (induced, A1, from issue cyber-sdd#268, R245 to R253): The Council has work graded by a cold reader against the
   same bar it was built with, so a piece cannot pass while failing its own check.
-- G14 (induced, A5, from R220, R224, R239): A repository maintainer fits the plugin to the repository by its
+- G14 (approved, the Council 2026-12-13, Q14 O32; A5, from R220, R224, R239): A repository maintainer fits the plugin to the repository by its
   settings and references, and every verdict is decided as it would be without the change.
-- G15 (induced, A6, from R226, R257): A person who follows the work on the project's tracker sees where it
+- G15 (approved, the Council 2026-12-13, Q14 O32; A6, from R226, R257): A person who follows the work on the project's tracker sees where it
   stands, and is handed each change the plugin cannot write.
+- G16 (induced, A7, from R213, R223, R244): A plugin developer tests a workflow apart from its controllers, and a
+  workflow called the wrong way fails the repository's verify.
 
 ## Non-goals
 
@@ -138,10 +138,13 @@ Moved from [implement](implement/README.md) with the plugin's use cases (Q226 O3
 
 - A1 (directed): the Council, who owns the project's intent.
 - A4 (assumed): a later agent on the project, who never invokes this capability but acts on its statements.
-- A5 (induced, from R220, R224): a repository maintainer, who installs the plugin and customizes or extends it
+- A5 (approved, the Council 2026-12-13, Q14 O32; from R220, R224): a repository maintainer, who installs the plugin and customizes or extends it
   in a repository.
-- A6 (induced, from R226, R257): a person on the team who follows the work on the project's tracker and never
-  invokes the plugin.
+- A6 (directed, the Council 2026-12-13, Q14 O32: "for UC16, I think A6 "never invokes the plugin" is off. You can say A6 doesn't invoke the main work of the plugin (sdd create etc.), but it does interact with the plugin to get that tracking info."; from R226, R257): a person on the team who follows the work on the project's tracker. A6
+  does not run the plugin's main work, such as creating or changing a feature through `/sdd:sdd`, but interacts with
+  the plugin to get the tracking information.
+- A7 (induced, from R213, R223, R244): a plugin developer, who changes the plugin's workflows and controllers and
+  tests them in the plugin's repository.
 
 ## Use cases
 
@@ -311,37 +314,62 @@ UC6 and UC7 (save and resume) moved to [session](session/README.md), with their 
 
 ### UC15 — Customize or extend the plugin (A5)
 
-- Trigger (induced, G14, from R224, R239): a repository maintainer changes how the plugin builds, calls, or
-  delegates its parts in the repository, or tests a workflow of it.
-- Entry points (induced, from R175, R224): skill: `/config-sdd` (primary), a change of a setting or a reference;
+- Trigger (approved, the Council 2026-12-13, Q14 O32; G14, from R224, R239): a repository maintainer changes how the plugin builds, calls, or
+  delegates its parts in the repository.
+- Entry points (approved, the Council 2026-12-13, Q14 O32; from R175, R224): skill: `/config-sdd` (primary), a change of a setting or a reference;
   the `reference` skill's customize, for a repository's copy of a method reference.
-- Inputs (induced, from R175, R239): the plugin's settings and references, and the repository's and the user's copies
+- Inputs (approved, the Council 2026-12-13, Q14 O32; from R175, R239): the plugin's settings and references, and the repository's and the user's copies
   of them.
-- Success (induced, G14, from R220, R224, R239 to R241, R243): the plugin builds each kind of artifact by the method
+- Success (approved, the Council 2026-12-13, Q14 O32; G14, from R220, R224, R239 to R241, R243): the plugin builds each kind of artifact by the method
   the maintainer's reference names, calls and delegates to its controllers as the settings say, and decides every
   verdict as it would without the change.
-- Extensions (induced, G14):
+- Extensions (approved, the Council 2026-12-13, Q14 O32; G14):
   - UC15.1: a value is set in more than one layer: the first layer that sets it answers (R175).
   - UC15.2: an override of a method reference would change how checks run or which tests a criterion selects: it
     does not change them (R224, R239).
-  - UC15.3: an eval case of a workflow replaces the controllers with stubs: it checks only which calls the workflow
-    makes and in what order (R213, R244).
-  - UC15.4: a workflow is called with a controller's call shape: the repository's verify fails (R223).
+  - UC15.5 (induced, from `skills/implement-workflow/SKILL.md`, `skills/sdd/SKILL.md`, and `skills/code-controller/SKILL.md`,
+    where each loads its references): a reference the repository configured, such as `sdd.controllers` or a builder
+    reference, cannot be loaded: the skill uses the plugin's bundled default for it (R259).
+  - UC15.6 (assumed): `sdd.controllers` names a skill that is not installed: no controller is called and no verdict is
+    recorded, and the Council is told which name did not resolve (R260).
+  - UC15.7 (induced, from [`src/verdicts/config.spec.md`](../../src/verdicts/config.spec.md) UC1, UC2.1): a
+    `flakyReruns` value is outside R172's bound: setting it writes nothing and returns the reason, and a layer whose
+    file holds it is passed over, so the next layer that sets a valid value answers (R261).
 
 ### UC16 — Follow the work from the tracker (A6)
 
-- Trigger (induced, G15, from R226, R257): a change is under way on work a persisted set, such as an issue or
+- Trigger (approved, the Council 2026-12-13, Q14 O32; G15, from R226, R257): a change is under way on work a persisted set, such as an issue or
   an epic, holds, or a change reaches a set no workflow owns.
-- Entry points (induced, from R226): the project's tracker (primary): the issue, epic, or checkpoint that holds the
-  work. A6 never invokes the plugin.
-- Inputs (induced, from R226): the persisted sets the change touches.
-- Success (induced, G15, from R226, R257): A6 sees the work's state at each transition a reader acts on, and is
+- Entry points (directed, the Council 2026-12-13, Q14 O32; from R226): the project's tracker (primary): the issue, epic, or checkpoint that
+  holds the work, which the plugin updates (R226); skill: `/sdd:sdd <prompt>`, a question about where a feature's work
+  stands, such as whether its spec is ready. A6 does not run the plugin's main work, such as creating or changing a
+  feature.
+- Inputs (approved, the Council 2026-12-13, Q14 O32; from R226): the persisted sets the change touches.
+- Success (approved, the Council 2026-12-13, Q14 O32; G15, from R226, R257): A6 sees the work's state at each transition a reader acts on, and is
   handed, as an obligation, each change that reaches a set the plugin cannot write.
-- Extensions (induced, G15):
+- Extensions (approved, the Council 2026-12-13, Q14 O32; G15):
   - UC16.1: the change reaches a set no workflow owns, such as the PRD or the documentation: it is raised as an
     obligation to a person and is not written (R225, R242, R257).
   - UC16.2: the change must propagate up between transitions: it is written, or raised as an obligation, without
     waiting for a transition (R226).
+  - UC16.3 (assumed): an update of a persisted set at a transition is refused, or the tracker cannot be reached: the
+    work goes on, and the hand-off names each update not written (R262).
+
+### UC17 — Test a workflow of the plugin (A7)
+
+- Trigger (induced, G16, from R213, R223, R244): a plugin developer changes a workflow or a controller's call shape
+  and tests the workflow.
+- Entry points (induced, from R213, R223): the eval run of the workflow's skill (primary); the plugin repository's
+  verify.
+- Inputs (induced, from R213, R244): the workflow's eval cases, with the controllers replaced by stubs, and the
+  plugin's skills.
+- Success (induced, G16, from R213, R223, R244): the workflow's evals test its calls and its handling of the replies
+  without testing the controllers again, and the repository's verify passes only when no workflow is called with a
+  controller's call shape.
+- Extensions (induced, G16):
+  - UC17.1: an eval case of a workflow replaces the controllers with stubs: it checks only which calls the workflow
+    makes and in what order (R213, R244).
+  - UC17.2: a workflow is called with a controller's call shape: the repository's verify fails (R223).
 
 ## Criteria
 
@@ -366,10 +394,10 @@ Every child that takes the Council's words meets these.
   as a criterion, directed, or tentative when hedged. Any other method is placed in the implementation, in the
   realization or a piece's spec (R190), tentative. "Use the date of each branch's last commit" is a directed
   criterion.
-- R187 (directed, the Council 2026-12-01, Q126: "they can be both. The intent is what Council focus on, and the intent can be used as criteria as is if the message is clear"; serves R1; from UC*, G11): When the words of a goal placed by R1 are clear enough to check, the goal can also serve as a
-  criterion as it stands, its verdict decided as any criterion's is. It may also be restated as criteria, as when
-  criteria are derived from it through the use cases and the decision graph (Q126 follow-up: "We can recite it,
-  and especially if we go through use cases -> decision graph -> criteria").
+- R187 (directed, the Council 2026-12-01, Q126: "they can be both. The intent is what Council focus on, and the intent can be used as criteria as is if the message is clear"; the Council's follow-up: "We can recite it, and especially if we go through use cases -> decision graph -> criteria"; serves R1; from UC*, G11; the Council 2026-12-13, Q13 O28): A goal placed by R1 whose words alone let a reader decide whether a result meets it is a criterion
+  as it stands: it gets a verdict as any criterion does, and the gate reads it (K9). A goal whose words do not decide
+  that gets no verdict of its own; it is met through the criteria derived from it through the use cases and the
+  decision graph.
 - R2 (tentative, "I assume", G11): a question from the Council starts an exchange with the Council to find the
   answer. Statements and the implementation change only from the Council's answer, placed by R1.
 - R3 (approved, G11): each statement placed from the Council's words cites where those words are, such as a commit,
@@ -449,13 +477,13 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   states and the moves between them. The design spec keeps its own graph.
 - R169 (directed, the Council 2026-11-30, O81; serves R168): Each test or eval case names the graph edge it covers.
   The spec carries no table that links edges to tests; a check lists each edge that no test covers.
-- R170 (directed, the Council 2026-11-30, O82; serves R168, R82): A spec's decision graph is a section of the spec
-  file, at both rungs, so an edit to the graph makes the verdicts derived from it stale (R82). There is no separate
+- R170 (directed, the Council 2026-11-30, O82; serves R168, R196): A spec's decision graph is a section of the spec
+  file, at both rungs, so an edit to the graph makes the verdicts derived from it stale (R196). There is no separate
   `graph.md`. A feature has one flowchart for each independent decision.
 - R171 (directed, the Council 2026-11-30, O84; from UC*, G6): A spec carries only the diagrams its tests are derived from. A diagram
   that explains, such as a sequence, architecture, or data-flow diagram, goes to the documentation: the website for
   the product, the README for how the code is built. A design spec may keep one that helps the Council judge it.
-- R172 (directed, the Council 2026-12-01, Q92: "add a specific `flaky` state for it so that we can identify them. If we run them specifically n times and it keep passing, we can mark it out of the `flaky` state"; and Q105, Q106; serves R82; from UC1.8, G6, R203): A criterion whose check gives different results on an unchanged state is `flaky`. A `flaky` criterion does not
+- R172 (directed, the Council 2026-12-01, Q92: "add a specific `flaky` state for it so that we can identify them. If we run them specifically n times and it keep passing, we can mark it out of the `flaky` state"; and Q105, Q106; from UC1.8, G6, R203): A criterion whose check gives different results on an unchanged state is `flaky`. A `flaky` criterion does not
   pass a gate. It leaves `flaky` only when its check, run on its own the configured number of times in a row, passes
   every time; any failure keeps it `flaky`. That number is the `flakyReruns` setting (R175), which has a fixed default; its value is the config piece's functional spec's. The reruns
   happen at the gate, for each criterion whose standing row reads `flaky` (directed, Q112), and `flakyReruns` is a
@@ -471,13 +499,13 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   the repository's file, over the user's file, over the plugin's defaults, so the first layer that sets a value
   answers. Where each file sits is the config piece's functional spec's. A setting that is instructions stays a
   reference. `config-sdd` changes both.
-- R176 (directed, the Council 2026-12-01, Q93 O86; serves R103; from UC1.8, G6): A base verdict that reads as unevaluated because a
+- R176 (directed, the Council 2026-12-01, Q93 O86; serves R13; from UC1.8, G6): A base verdict that reads as unevaluated because a
   later commit changed its inputs counts as no base verdict, so a failure is already there only when the change
   touched none of the criterion's inputs.
 - R177 (directed, the Council 2026-12-01, Q95; serves R173): A criterion the Council declined stays `declined` when its
   check runs again; the run's verdict is recorded beside it, and only the Council lifts the decline, until the criterion's statement is
   reworded (R215).
-- R178 (directed, the Council 2026-12-01, Q94; serves R167, R82): A functional verdict row names the test or eval case
+- R178 (directed, the Council 2026-12-01, Q94; serves R167, R196): A functional verdict row names the test or eval case
   it records; the edges it covers are read from the case.
 - R179 (directed, the Council 2026-12-01, Q108; serves R67): When two tentative statements conflict and nothing
   carries evidence that either is wrong, neither changes; the conflict is written under the spec's Open questions and
@@ -489,12 +517,12 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   are both `known-failing` and `known-issue`, it rolls up to `known-issue`, so it is still listed on resume.
 - R182 (directed, the Council 2026-12-01, Q110; serves R173): A `known-issue` criterion whose check passes again
   becomes `holds`, and its row notes the known issue it cleared.
-- R183 (directed, the Council 2026-12-01, Q111: "generally yes, and when the Council invoke the controller skill (spec, implement) directly, no workflow is involved and the controller just write"; revised by the Council 2026-12-08, Q180 O217, R216; serves R173, R82): The Council's
+- R183 (directed, the Council 2026-12-01, Q111: "generally yes, and when the Council invoke the controller skill (spec, implement) directly, no workflow is involved and the controller just write"; revised by the Council 2026-12-08, Q180 O217, R216; serves R173, R229): The Council's
   `known-issue` mark is written by the controller that owns the verdict record: `code-controller` for a functional row,
   `spec-controller` for a design row. Within the workflow, the workflow takes the Council's mark and sends it to that controller.
 - R184 (directed, the Council 2026-12-01, P36: "yes, and the skill should be develop with /cyber-agentkit:skill"; revised by the Council, Q134 O133, 2026-12-03; serves R167, R70, R194): These verdict rules need no judgment, so each gives the same answer on every run over the same input and is tested, as R194 says, and none is left to an agent's reading of instructions: the roll-up order (R174, R181),
-  which verdicts pass a gate (K9), staleness of a row (R82, R176), whether a failure is already there at the base
-  (R103), leaving `flaky` (R172), a `declined` that stands (R177), a known issue that clears (R182), and the config
+  which verdicts pass a gate (K9), staleness of a row (R196, R176), whether a failure is already there at the base
+  (R13), leaving `flaky` (R172), a `declined` that stands (R177), a known issue that clears (R182), and the config
   precedence (R175). The skills apply that tested rule instead of working it out; where the rule is carried out and how a skill
   reaches it are the realization's (R190). An agent keeps only the
   judgment: which criteria a change touches, and placing the Council's marks. The skills that call it are built with
@@ -551,14 +579,14 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   realization, its citations, and its verdicts is the citation ID: stable, unique to one criterion of one spec, and
   never free text. Its form is the realization selector's functional spec's.
   [Evidence](../../../../.research/deterministic-extraction/conclusion.md), F1.
-- R196 (directed, agent choice accepted, Q135 D11; serves R82, R58; from UC*, G6, K9): Each verdict row records what its inputs were when it
+- R196 (directed, agent choice accepted, Q135 D11; serves R58; from UC*, G6, K9): Each verdict row records what its inputs were when it
   was written, so that once any of them has changed the row is read as stale, never as passing, except as R215 says,
   and is recomputed; how the inputs are recorded is [`src/verdicts/hash.spec.md`](../../src/verdicts/hash.spec.md)'s. [Evidence](../../../../.research/deterministic-extraction/conclusion.md), F2.
-- R197 (directed, agent choice accepted, Q135 D12; serves R13, R82; from UC1.8, G6): "Base" has three names, one for each of three
+- R197 (directed, agent choice accepted, Q135 D12; serves R13; from UC1.8, G6): "Base" has three names, one for each of three
   commits: the change base is the last commit the work shares with trunk; the spec revision is the commit at which the spec
   last changed; the checkpoint commit is the commit a saved checkpoint records. A statement says which it means.
   [Evidence](../../../../.research/deterministic-extraction/conclusion.md), F3.
-- R198 (directed, agent choice accepted, Q135 D13; serves R82; from UC*, G6, K9): A commit that revises a spec records in itself
+- R198 (directed, agent choice accepted, Q135 D13; serves R196; from UC*, G6, K9): A commit that revises a spec records in itself
   which spec and which statements it revised, in a form a script reads without judgment; the form is the one the
   evidence names. [Evidence](../../../../.research/deterministic-extraction/conclusion.md), F4.
 - R199 (directed, agent choice accepted, Q135 D14; serves K1, R55; from UC*, G8, A4): Every statement line carries its ID, its
@@ -600,7 +628,7 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   mark with the Ask: the Ask names the design criteria asked for and which of them the mark finds thin, and
   `code-controller` returns a thin criterion `unevaluated`. The
   row is stale once the realization or the criterion changes (R196).
-- R213 (directed, the Council 2026-12-04, O181; Q161 O185, 2026-12-04: a reference setting; Q254 O410, 2026-12-11; serves R70, R128): `implement-workflow` resolves its controllers by the setting
+- R213 (directed, the Council 2026-12-04, O181; Q161 O185, 2026-12-04: a reference setting; Q254 O410, 2026-12-11; serves R70, R128; from UC17, UC17.1, G16): `implement-workflow` resolves its controllers by the setting
   `sdd.controllers`, which defaults to `sdd:spec-controller` and `sdd:code-controller`, and calls each controller by name. An eval case can then replace the controllers with the test runner's built-in stubs, so the implement evals
   test the call shapes and the handling of the replies, the contract, and not the controllers again. `sdd.controllers` is a reference setting, layered plugin, user, repo, and managed like `sdd.builder.agent.skill`,
   not a value setting (R175).
@@ -655,9 +683,8 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   implies. Spec-first is `implement-workflow`'s strain policy: a code change whose intent the spec does not hold waits on the
   spec's owners. Rationale:
   [ADR-0039](../../../../docs/adr/0039-sdd-v2-workflows-are-narrow.md).
-- R223 (directed, the Council 2026-12-08, Q204 O297; revises R217, R219; amended by R241; from UC15.4, G14): The workflow from `{spec}` to
-  `{code, agent}` is named `implement-workflow`. The repository's verify fails when `implement-workflow` is called
-  with a controller's call shape, such as a Write.
+- R223 (directed, the Council 2026-12-08, Q204 O297; revises R217, R219; amended by R241; from UC17.2, G16): The repository's verify fails when `implement-workflow`, the workflow R222's table names, is called with a
+  controller's call shape, such as a Write.
 - R224 (directed, the Council 2026-12-08, Q191 O257, Q200 O267; serves R220; from UC15, UC15.2, G14): The plugin's controllers include `spec-controller`
   and `code-controller`. There is one controller per set, never one per technology. `code-controller` builds each kind of artifact by a
   method reference for that kind, generalizing `sdd.builder.agent.skill`, which a repository changes with the `reference`
@@ -715,21 +742,31 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
 - R240 (directed, the Council 2026-12-09, Q237, Q239 O378; refines R224, R225, R257; from UC15, G14): `{agent}` is a set, the agent
   configuration: skills, `AGENTS.md`, subagents, and commands. A skill is prose, too different from code to be a
   variant of `{code}`, so its reference is `sdd.builder.agent.skill`, whose default is the `skill` skill of
-  `cyber-agentkit`. `implement-workflow` owns `{agent}` with `{code}`, and the `code` controller builds
-  both, its Builder taking each piece's reference by the piece's set and variant.
+  `cyber-agentkit`. The `code` controller builds `{agent}` and `{code}`, the sets `implement-workflow` owns (R222),
+  its Builder taking each piece's reference by the piece's set and variant.
 - R241 (directed, the Council 2026-12-09, Q240, Q242 O384; revises R222, R223; from UC15, G14): Tests are not a set. Each set carries
   its own tests, written by its `.test` variant: `sdd.builder.code.test` for the code's tests, and
   `sdd.builder.agent.test` for a skill's evals, whose default follows `sdd.builder.agent.skill`, since that method
-  writes the evals with the skill. `implement-workflow` reads `{spec}` and owns `{code, agent}`.
+  writes the evals with the skill.
 - R242 (directed, the Council 2026-12-09, Q234 O367, Q238, Q241 O382; from UC16.1, G15): `{docs}` is the product's documentation:
   website content, blog posts, user guides, and manuals. JSDoc and code comments are part of `{code}`. No built
   workflow owns `{docs}`, so a change that reaches it is raised as an obligation (R257).
 - R243 (directed, the Council 2026-12-11, Q258 O419; serves R213, R70; from UC15, G14): by default (the `sdd.delegation` setting), a workflow calls its controllers on a subagent
   where the harness can spawn one, and in-session otherwise. Either way, a controller's reply returns to the workflow as data and never ends
   the workflow's run.
-- R244 (directed, the Council 2026-12-11, Q259 O420; serves R213; from UC15.3, G14): a stubbed controller returns canned replies and does
+- R244 (directed, the Council 2026-12-11, Q259 O420; serves R213; from UC17.1, G16): a stubbed controller returns canned replies and does
   no work. A stubbed eval case checks only which calls the workflow makes and in what order, never a file effect a
   controller would have had; whether the work comes out right is tested in cases that run the real controllers.
+- R259 (induced, from UC15.5, G14, `skills/implement-workflow/SKILL.md`, `skills/sdd/SKILL.md`, `skills/code-controller/SKILL.md`): when a
+  reference the repository configured, such as `sdd.controllers` or a builder reference, cannot be loaded, the skill
+  that needs it uses the plugin's bundled default for that reference.
+- R260 (assumed, from UC15.6, G14): when `sdd.controllers` names a skill that is not installed, no controller is
+  called and no verdict is recorded, and the Council is told which name did not resolve.
+- R261 (induced, from UC15.7, G14, R172, R175, [`src/verdicts/config.spec.md`](../../src/verdicts/config.spec.md) UC1, UC2.1): a
+  `flakyReruns` value outside R172's bound is never used: setting it writes nothing and returns the reason, and a
+  layer whose file holds it is passed over, so the next layer that sets a valid value answers.
+- R262 (assumed, from UC16.3, G15, R226): when an update of a persisted set at a transition is refused, or the
+  tracker cannot be reached, the work goes on, and the hand-off names each update not written.
 - R245 (approved, the Council 2026-12-13, plan P1: "One bar, two readers, per reference"; serves K17, R239; ADR-0038; from UC14): Each lens reference states one bar twice: how the producer (K15) builds forward against it, and how the judge (K16) grades backward against it. The builder references (R239), `sdd.architect`, and `sdd.oracle` each carry both halves. The default of `sdd.builder.agent.skill` shows it: its build half is the `skill` skill's create and update, which end only when its check reports no failure, warnings included; its grade half is that check, run by the judge. A repository that overrides a reference overrides both halves together.
 - R246 (approved, the Council 2026-12-13, plan P2; serves K9, R112, R245; ADR-0038: "each gate judged by a cold subagent ... three lenses"; revises R65, R112; from UC14): At the implementation gate, a judge (K16) grades each changed piece against its builder and architect bar (K17). Its finding blocks the gate as K9 says. The fresh review that Reconcile asks for on the implementation set is this judge: a piece has one cold reader, not two.
 - R247 (approved, the Council 2026-12-13, plan P3; the Council 2026-12-13, Q212 O6: "Findings only — the spec judge returns findings, not a verdict; R116 stands unchanged"; Q214 O11: "Gate readiness on it"; serves K16, R245, K14; ADR-0038; from UC14): A spec's review, and the validate checks that the script leaves to a reader, are graded by a judge (K16), loading the oracle lens and the spec's criteria. When no cold reader can be started, the writer's own check is returned as self-judged, and the Council ratifies it. The judge returns findings, not a verdict (R116). Its pass counts toward the spec's readiness as K14 says.
@@ -738,7 +775,7 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
 - R250 (approved, the Council 2026-12-13, plan P6; serves R246; follows v1: "encode the decision in the spec"; from UC14): The Council accepts a departure from a check that is not a criterion by a directed statement in the piece's functional spec, naming the check ID and the reason, such as "SHP-3: the v1-source choice stays in prose". The judge reads the functional spec as part of its bar, so it does not fail the accepted departure. The statement stands until the Council changes it. It is not a `known-issue` mark (R173), which belongs to a criterion's row.
 - R251 (approved, the Council 2026-12-13, plan P7; serves R246, R54, R258; from UC14): When a judge fails a piece, the producer remediates by four rules: it substantiates each finding or marks it `contested`; it names the rule and sweeps for other instances of it; it re-derives the fix from the rule; and it stops on a regression. A finding still failing at R258's cap goes to the Council as R258 says.
 - R252 (assumed, from R250 by analogy, plan P6; from UC14): R250's acceptance applies to a check the spec judge grades, written in the design spec instead of a functional spec, and the spec judge reads it as part of its bar. It is assumed.
-- R256 (directed, the Council 2026-12-13, Q8 O15: "Record one directed departure from C4/V7 under R252: the root design spec of a plugin names its skills, settings, references and files, because repositories type these names to call, customize or find its work"; serves R252, R250): C4, V7: the root design spec of a plugin names its skills, settings, references and files, because repositories type these names to call, customize or find its work. The departure covers the plugin's skills and their steps, such as `spec-controller`'s Write and `code-controller`'s Architect; its settings, such as `flakyReruns`, `sdd.controllers`, and `sdd.delegation`; its references and their defaults, `sdd.builder.<set>[.<variant>]`, `sdd.oracle`, and `sdd.architect`; and its artifact files, `realization.md`, `verdicts.md`, and `mapping.md`. The spec judge does not fail these names under C4 or V7.
+- R256 (directed, the Council 2026-12-13, Q8 O15: "Record one directed departure from C4/V7 under R252: the root design spec of a plugin names its skills, settings, references and files, because repositories type these names to call, customize or find its work"; serves R252, R250): C4, V7: the root design spec of a plugin names its skills, settings, references and files, because repositories type these names to call, customize or find its work. The departure covers the plugin's skills and their steps, such as `spec-controller`'s Write and `code-controller`'s Architect; its settings, such as `flakyReruns`, `sdd.controllers`, and `sdd.delegation`; its references and their defaults, `sdd.builder.<set>[.<variant>]`, `sdd.oracle`, and `sdd.architect`; and its artifact files, `realization.md` and `verdicts.md`. The spec judge does not fail these names under C4 or V7.
 - R253 (induced, from R69, R246, R249, UC14): The impl-judge's grade of a piece is a verdict (R69), not findings alone: a row that passes or fails the piece, given by a judge (K16) and recorded with its model (R249). It is recorded in the piece's own verdict record and keyed to the piece, not to a criterion ID, since verdict rows of the design spec are keyed to criterion IDs; the key's form is `code-controller`'s functional spec's. The spec judge's output stays findings, not a verdict (R116, R247).
 - R116 (directed, P27; serves R105): The Oracle never writes a verdict. Its findings go back through the workflow as
   reconcile work, or to the Council when a settled statement is involved (R53).
@@ -890,8 +927,8 @@ implementation set.
 These moved from [implement](implement/README.md) with the use cases (the Council 2026-12-09, Q226 O346):
 
 - Q65: (kept open by the Council's choice, 2026-11-30, O362) The
-  assumed statements (the outcome under the title, G4, A4, UC1.7, UC2.5, UC2.7, UC3.6 to UC3.8, UC4.1 to UC4.4, UC5.2, UC5.4, UC5.5, R71, R72, R74
-  to R77, R252, the Inputs and Extensions of UC9 and UC10, and the realization key of the plugin's use cases, and the
+  assumed statements (G4, A4, UC1.7, UC2.5, UC2.7, UC3.6 to UC3.8, UC4.1 to UC4.4, UC5.2, UC5.4, UC5.5, R71, R72, R74
+  to R77, R252, UC15.6, UC16.3, R260, R262, the Inputs and Extensions of UC9 and UC10, and the realization key of the plugin's use cases, and the
   criteria induced only from them) are kept unconfirmed by the
   Council's choice, to see how far the plugin gets with the least input (2026-11-30). The result of each change lists
   the ones it rests on (R7).

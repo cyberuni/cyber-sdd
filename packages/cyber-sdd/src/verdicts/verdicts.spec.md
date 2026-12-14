@@ -132,7 +132,7 @@ flowchart TD
 - E6 (directed, from parent R112, R172, `code-controller.spec.md` E47 to E49, E59): `strained`, `flaky`, `unevaluated`, and `declined` do not pass, so the gate
   fails and names them.
 - E7 (directed, from parent R13, `code-controller.spec.md` E38): a criterion that held at the base fails because of the change.
-- E8 (directed, from parent R103, `code-controller.spec.md` E37): a criterion that was `strained` or `known-failing` at the base was already failing.
+- E8 (directed, from parent R13, `code-controller.spec.md` E37): a criterion that was `strained` or `known-failing` at the base was already failing.
 - E9 (directed, from parent R176, `code-controller.spec.md` E41 to E43, E61): with no base verdict, a failure is already there only when the change touched none
   of the criterion's inputs; a stale `unevaluated` row counts as no base verdict.
 - E10 (directed, the Council 2026-12-03, Q154 O168, from parent R203): a `flaky` base is not already failing: the

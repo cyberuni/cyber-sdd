@@ -9,8 +9,8 @@ tests:
 
 # Record: the rows of a verdict record
 
-The functional spec of the rule `code-controller` and `spec-controller` run as `scripts/rules.mjs record` (parent R82, R173, R183, R184,
-R196, R212). A verdict record, a `verdicts.md` or `<name>.verdicts.md`, holds one row per criterion, and each row
+The functional spec of the rule `code-controller` and `spec-controller` run as `scripts/rules.mjs record` (parent R173, R183, R184,
+R196, R212, R229). A verdict record, a `verdicts.md` or `<name>.verdicts.md`, holds one row per criterion, and each row
 records the verdict, the commit it ran at, the date, and the hashes of its inputs. The format of a row needs no
 judgment, so it is its own piece, with its code in `src/verdicts/record.ts` and its criteria in its vitest tests
 (parent R194). The skills pass what only they know, the verdict and the words, and the script fills the rest, so a row

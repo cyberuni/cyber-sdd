@@ -10,7 +10,7 @@ tests:
 # Hash: the input hashes of a verdict row
 
 The functional spec of the rule `code-controller` and `spec-controller` run as `scripts/rules.mjs hash` and `stale --recorded` (parent
-R82, R176, R196). Each verdict row records the hashes of its inputs, and a row is stale when one of them no longer
+R176, R196). Each verdict row records the hashes of its inputs, and a row is stale when one of them no longer
 hashes as recorded, so staleness no longer depends on which commit a row was written at. The rule needs no judgment,
 so it is its own piece, with its code in `src/verdicts/hash.ts` and its criteria in its vitest tests (parent R194).
 
@@ -65,10 +65,10 @@ flowchart TD
   renaming, or editing a file changes it; `.git` and `node_modules` are left out.
 - E3 (induced, from `hash.ts`): a path, statement, or section that does not exist hashes as `missing`, so deleting an input and
   creating a missing one both change it.
-- E4 (directed, from parent R82, R176): a row stands while every input hashes as recorded, whatever commits came since.
-- E5 (induced, from parent R82, `code-controller.spec.md` E41): a row with no hashes cannot be checked, so it is stale and unknown, and reads
+- E4 (directed, from parent R196, R176): a row stands while every input hashes as recorded, whatever commits came since.
+- E5 (induced, from parent R196, `code-controller.spec.md` E41): a row with no hashes cannot be checked, so it is stale and unknown, and reads
   `unevaluated` until it is run again.
-- E6 (directed, from parent R82, R176): a row is stale when an input hashes differently, and the inputs that changed are
+- E6 (directed, from parent R196, R176): a row is stale when an input hashes differently, and the inputs that changed are
   named.
 - E7 (induced, from `hash.ts`): a malformed `Inputs` entry is an error, so a garbled cell never reads as a standing row.
 - E8 (induced, from parent R196, R212): an input written `<file>.md#R7` hashes the text of the statement `- R7 ...` and

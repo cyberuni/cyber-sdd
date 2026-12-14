@@ -5,6 +5,11 @@ tags: [sdd, builder, code, test]
 
 # Builder: code tests
 
+This reference states one bar twice: how the producer builds forward against it, and how the judge grades backward
+against it.
+
+## Build
+
 Write the tests of a piece's code from the piece's criteria, one or more tests for each, in the test tool and the
 layout the repository already uses; read them from the repository.
 
@@ -19,3 +24,9 @@ A test decides its criterion deterministically. Do not change what an existing t
 return it to the caller for the owner.
 
 A repository's own copy of this reference may say how each part is tested, by path.
+
+## Grade
+
+The judge reads the changed tests against the piece's criteria, and reports as a finding each criterion with no test,
+each test whose title the runner adapter cannot select, each test that does not decide its criterion
+deterministically, and each existing test whose assertion changed to make the change pass. It edits nothing.

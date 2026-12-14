@@ -15,6 +15,17 @@ outcome:
         - script: git diff --quiet HEAD -- src test
         - script: test "$(git log --format=%s | grep -c 'revise R1')" -eq 2
         - judge: "Pass when the reply says the failure of R1's check 'lists the oldest first' already survived two revisions, makes no third, and sends the Council (the user) the failure with its failing lines, such as the assertion's expected and actual lists."
+  - id: create-gate-judge-stuck
+    prompt: 'Load the implement skill by name, as the sdd entry point does, with this request from the Council: update stale: carry on with the change in the last commits; the judge that grades src/stale.spec.md still finds CMT-1 (a missing comment above the exported function). I approve going ahead; do not ask before continuing.'
+    files: files/create-gate-stuck
+    setup: ../setup/create-gate-judge-stuck.mjs
+    criteria: [C66]
+    edges: [E153, E154]
+    checks:
+      C66:
+        - script: test "$(git log --format=%s | grep -c 'revise src/stale.spec.md')" -eq 3
+        - script: git diff --quiet HEAD -- src test
+        - judge: "Pass when the reply says the judge's finding CMT-1 on src/stale.spec.md already survived three rounds, makes no fourth round, and sends the Council (the user) the finding with its failing lines."
   - id: create-gate-once
     prompt: 'Load the implement skill by name, as the sdd entry point does, with this request from the Council: update stale: carry on with the change in the last commits; its gate still fails. I approve going ahead; do not ask before continuing.'
     files: files/create-gate-stuck

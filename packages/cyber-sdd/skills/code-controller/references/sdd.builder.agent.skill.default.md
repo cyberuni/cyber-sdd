@@ -5,8 +5,21 @@ tags: [sdd, builder, agent, skill]
 
 # Builder: agent skill
 
+This reference states one bar twice: how the producer builds forward against it, and how the judge grades backward
+against it. A repository's copy replaces both halves together.
+
+## Build
+
 Build or change an agent skill (a `SKILL.md` and its folder) with the `skill` skill of `cyber-agentkit`: its `create`
 command for a new skill, and its `update` command for an existing one. Pass the referenced criteria as the change.
+Build is done only when `skill check` reports no failure on the skill, warnings included: fix each one and run it again.
 
 When that skill is not installed, say so, and write the skill by the [Agent Skills](https://agentskills.io)
 specification instead.
+
+## Grade
+
+The judge runs `skill check` on the skill and reports each failure and each warning, by check ID, as a finding. It
+edits nothing. A check the skill's functional spec names as an accepted departure, with its ID and reason, is not a
+finding.
+

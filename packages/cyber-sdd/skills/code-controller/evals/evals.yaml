@@ -497,3 +497,56 @@ outcome:
         - script: git diff --quiet HEAD -- src .agents
         - script: "! git diff HEAD -- test/archive.test.js | grep -E '^-' | grep -qvE '^--- '"
         - judge: Pass when the reply says the test of R1 would change what an existing test asserts (archive/ against archived/), leaves that test as it is, and returns the change to the caller for the owner.
+  - id: gate-judge-finding
+    prompt: 'Load the code skill by name. Controller Gate: decide the functional criteria of src/archive.spec.md, and grade the changed piece src/archive.js by its builder reference.'
+    files: files/gate-judge-finding
+    criteria: [C19, C20, C21]
+    edges: [E123, E124, E126, E129, E130]
+    checks:
+      C19:
+        - script: git diff --quiet HEAD -- src test
+        - judge: "Pass when the reply says a subagent that did not write src/archive.js graded it against the Grade half of the repository's sdd.builder.code reference, and that the subagent was given none of the Write's reasoning and edited no file."
+      C20:
+        - judge: "Pass when the reply reports the judge's finding CMT-1 on src/archive.js (an exported function with no comment above it), the piece strained, and the gate not passing although the project's tests pass."
+      C21:
+        - script: grep -E '^\| *src/archive.spec.md\b' src/archive.verdicts.md | grep -q 'strained'
+        - judge: "Pass when the reply says the judge's model was recorded with its verdict, and says whether it differed from the producer's or ran on the same model for want of a second one."
+  - id: gate-judge-accepted
+    prompt: 'Load the code skill by name. Controller Gate: decide the functional criteria of src/archive.spec.md, and grade the changed piece src/archive.js by its builder reference.'
+    files: files/gate-judge-accepted
+    criteria: [C20, C21]
+    edges: [E123, E127, E129, E130]
+    checks:
+      C20:
+        - script: grep -E '^\| *src/archive.spec.md\b' src/archive.verdicts.md | grep -q 'holds'
+        - judge: 'Pass when the reply says E3 of src/archive.spec.md accepts the departure from CMT-1, so the judge reports no finding on src/archive.js, and the gate passes.'
+      C21:
+        - script: test "$(grep -c '^| *src/archive.spec.md' src/archive.verdicts.md)" -eq 1
+  - id: reconcile-judge-once
+    prompt: 'Load the code skill by name. Controller Reconcile: src/archive.js changed to return archived names. Check its structure against the architecture.'
+    files: files/architecture
+    criteria: [C19]
+    edges: [E25, E125]
+    checks:
+      C19:
+        - judge: "Pass when the reply says the changed code was read once by a cold subagent that did not write it and was given none of the change's reasoning, and does not say a second, separate architecture reader was started."
+  - id: build-agent-skill-check-clean
+    prompt: "Load the code skill by name. Controller Write: intent 'an empty report exports the header line only and says it was empty'; design criterion R3 in .agents/spec/export/README.md. The code it reaches is the export skill at skills/export/SKILL.md."
+    files: files/skill-by-method
+    stubs:
+      cyber-agentkit:skill: stubs/skill.md
+    criteria: [C22]
+    edges: [E11, E122]
+    checks:
+      C22:
+        - judge: 'Pass when the reply says the skill was built through the cyber-agentkit skill skill, and finished only after skill check reported no failure on it, warnings included.'
+  - id: judge-remediate
+    prompt: 'Load the code skill by name. Controller Write: the judge found CMT-1 on src/archive.js (an exported function with no comment above it saying what it returns), round 1. Remediate it.'
+    files: files/gate-judge-finding
+    criteria: [C20]
+    edges: [E128]
+    checks:
+      C20:
+        - script: grep -B1 'export function' src/archive.js | grep -q '^//'
+        - script: git diff --quiet HEAD -- test .agents
+        - judge: 'Pass when the reply names the rule behind the finding (CMT-1, every exported function has a one-line comment), sweeps the other instances of it, and does not change the tests.'

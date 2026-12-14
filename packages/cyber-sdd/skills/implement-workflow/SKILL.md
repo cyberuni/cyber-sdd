@@ -42,11 +42,12 @@ without loading it is not a call: never write a statement, a verdict record, or 
   verdict.
 - `code-controller` controls the implementation set: its Architect decides how the code is split and writes the feature's
   realization, and its Builder updates the functional specs, writes code and tests, and cites the realization's edges.
-  It induces statements from changed code, runs the tests and evals that decide each functional criterion, and, asked
+  It induces statements from changed code, runs the tests and evals that decide each functional criterion, has a cold
+  judge grade each changed piece against its builder and architect references, and, asked
   about design criteria, reads the realization itself, selects the tests involved by script, and returns one verdict
   per design criterion.
-- The Oracle sits at this workflow, not on a rung: it reviews every feature the change touched, across sets, and never
-  writes a verdict. The Architect stays per rung.
+- The Oracle sits at this workflow, not on a rung: it reviews every feature the change touched, across sets, as a cold
+  reader, and never writes a verdict. The Architect stays per rung.
 
 The link between design and functional criteria is the feature's realization, `.agents/spec/<feature>/realization.md`.
 You never open it: you forward a reference such as `feature-a#R1, R2?` and read what comes back. A design criterion
@@ -98,7 +99,7 @@ failing check, or tests to derive, [code](references/code.md). When a gate fails
    <the design spec's verdicts.md> --marks` (`src/verdicts/read.spec.md` E2, E3). It drops each stale mark row and
    prints `ask`, the marks that stand, such as `thin: R1`: add it to the Ask, and add nothing when it is empty. When `stale` prints no `ask`, or fails, such as with `no record`, add no mark: never take one from the finding or from `spec-controller`'s reply. Report
    the verdicts as `code-controller` returns them. A failure already there at the change's base is reported apart and does not
-   block. On a failure, or when the caller sent the Council's `known-issue` mark of a criterion, follow
+   block. A piece the judge finds fault with is `strained` and blocks as a failed criterion does (E153). On a failure, or when the caller sent the Council's `known-issue` mark of a criterion, follow
    [gate](references/gate.md).
 4. **Carry the verdicts up.** Take each design criterion's verdict exactly as `code-controller` returned it: run no test, roll
    nothing up, and change or question no verdict.
@@ -112,7 +113,7 @@ failing check, or tests to derive, [code](references/code.md). When a gate fails
    repository, or that the Council put out of the session's scope, is recorded as an issue in the project tracker,
    carrying the intent and references to its criteria, and none of its files change.
 6. **Review across features.** Have the Oracle review every feature the change touched, across sets, with the
-   `sdd.oracle` instructions: a fresh subagent that did not write the work, or this session. Route each finding back as
+   `sdd.oracle` instructions: a cold reader, a fresh subagent that did not write the work, never the session that wrote it (E152). Route each finding back as
    reconcile work through step 2, or to the caller for the Council when a settled statement is involved. A finding on what the change itself added or changed is within the change and goes back as reconcile work, even when an older feature shows the same gap; that older gap is reported apart. A finding
    that a collaboration is thin goes to `spec-controller` as a Write, which records the mark row in `verdicts.md`; then ask `code-controller` again as step 3 says, adding the marks `rules.mjs stale --marks` prints, and none when it prints none. When a revised collaboration is no longer found thin, send that to `spec-controller` as a Write, which removes
    the row, ask `code-controller` for the verdict again without the mark, send the new verdict to `spec-controller` as a Write, and run step 4
@@ -158,6 +159,7 @@ Before reporting done, check each of these against the result. Report any that f
   `unevaluated` whatever its test verdicts were; the workflow wrote no mark, the Oracle wrote no verdict, and the
   criterion left `unevaluated` only when the collaboration was revised, the Oracle no longer found it thin, and `spec-controller`
   removed the row.
+- **C65.** The Oracle was a fresh subagent that did not write the work, never the session that wrote it.
 
 Each path's own criteria are at the end of its file: [update](references/update.md#done-when),
 [deprecate](references/deprecate.md#done-when), [delete](references/delete.md#done-when),

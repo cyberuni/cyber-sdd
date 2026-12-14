@@ -56,6 +56,7 @@
 				"skills/implement-workflow/evals/setup/update-fanout-issue.mjs": "src/skill-scripts/implement-evals/update-fanout-issue.ts",
 				"skills/implement-workflow/evals/setup/create-gate-stuck.mjs": "src/skill-scripts/implement-evals/create-gate-stuck.ts",
 				"skills/implement-workflow/evals/setup/create-gate-once.mjs": "src/skill-scripts/implement-evals/create-gate-once.ts",
+				"skills/implement-workflow/evals/setup/create-gate-judge-stuck.mjs": "src/skill-scripts/implement-evals/create-gate-judge-stuck.ts",
 				"skills/implement-workflow/evals/setup/thin-stale.mjs": "src/skill-scripts/implement-evals/thin-stale.ts",
 				"skills/implement-workflow/evals/setup/code-fix-check.mjs": "src/skill-scripts/implement-evals/code-fix-check.ts",
 				"skills/implement-workflow/evals/setup/deprecate-verdict-changed.mjs": "src/skill-scripts/implement-evals/deprecate-verdict-changed.ts",

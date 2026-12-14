@@ -8,14 +8,20 @@ export type Revisions = {
 	criterion: string
 	check: string
 	feature?: string
+	kind: RevisionKind
+	/** E3, E5: the cap of this kind of failure. */
+	limit: number
 	count: number
 	commits: Revision[]
-	/** E3: two revisions have already left the failure, so revising stops and the Council gets it. */
+	/** E3, E5: the cap of revisions have already left the failure, so revising stops and the Council gets it. */
 	stop: boolean
 }
 
-/** E3: the limit (implement-workflow.spec.md E29, E30). */
-const REVISION_LIMIT = 2
+/** E5: a failing test, or a finding of the judge that grades a changed piece (parent R251, R78). */
+export type RevisionKind = 'test' | 'judge'
+
+/** E3, E5: two failed revisions of a test failure, three rounds on one judge finding (implement-workflow.spec.md E29, E30). */
+const REVISION_LIMITS: Record<RevisionKind, number> = { test: 2, judge: 3 }
 
 const escapeRe = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
@@ -39,7 +45,10 @@ export function revisionOf(
 	return { revision: n === undefined ? null : Number(n) }
 }
 
-export function revisions(root: string, input: { criterion: string; check: string; feature?: string }): Revisions {
+export function revisions(
+	root: string,
+	input: { criterion: string; check: string; feature?: string; kind?: RevisionKind },
+): Revisions {
 	const log = git(root, 'log', '--format=%H%x1f%s')
 	if (log === undefined) throw new Error('no git history here')
 	const commits: Revision[] = []
@@ -49,12 +58,16 @@ export function revisions(root: string, input: { criterion: string; check: strin
 		const r = revisionOf(subject, input.criterion, input.check, input.feature)
 		if (r) commits.push({ hash, subject, revision: r.revision })
 	}
+	const kind = input.kind ?? 'test'
+	const limit = REVISION_LIMITS[kind]
 	return {
 		criterion: input.criterion,
 		check: input.check,
 		...(input.feature === undefined ? {} : { feature: input.feature }),
+		kind,
+		limit,
 		count: commits.length,
 		commits,
-		stop: commits.length >= REVISION_LIMIT,
+		stop: commits.length >= limit,
 	}
 }

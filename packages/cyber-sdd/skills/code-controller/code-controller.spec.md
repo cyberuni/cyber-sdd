@@ -75,7 +75,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 ### UC5 — Decide the criteria's verdicts (A1)
 
 - **Trigger:** the gate call, with references to functional criteria.
-- **Entry node:** `V` in the verdict flowchart, `J` in the judge flowchart, and the gate table.
+- **Entry node:** `V` in the verdict flowchart, `J` in the judge flowchart, `P` in the piece-judge flowchart, and the gate table.
 - **Entry points:** the `code-controller` skill's gate call (primary), made by `implement-workflow`.
 - **Inputs:** the functional criteria referenced from above.
 - **Success:** each criterion has a verdict, recorded beside its functional spec, and the gate passes.
@@ -87,6 +87,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   - UC5.4 (induced, from `SKILL.md`) The project's script fails, or the Council declined a criterion: the gate does not pass.
   - UC5.5 (induced, from `SKILL.md`) A `flaky` criterion's check, run on its own `flakyReruns` times in a row, fails once: it stays `flaky`, and
     the gate does not pass (E56).
+  - UC5.6 (induced, from parent R246) The judge finds a departure of a changed piece from its builder or architect reference: the piece is `strained`, and the gate does not pass (E124, E130).
 
 ### UC7 — Decide the design criteria's verdicts (A1)
 
@@ -296,9 +297,9 @@ flowchart TD
 - E23 (directed, from R108): code that uses a changed interface is updated to it, so the code's interfaces stay
   consistent.
 - E24 (directed, from R108): an interface no other code uses changes no other code.
-- E25 (induced, revised by an agent, cold review 2026-11-30, F21, and from the Council's decision P27, from R110): a
+- E25 (induced, revised by an agent, cold review 2026-11-30, F21, and from the Council's decision P27, from R110; revised by an agent 2026-12-13 from parent R246, plan P2: the fresh review is the judge's, E125): a
   fresh subagent given the Architect's instructions checks the changed code's structure against the architecture as
-  part of reconciling it.
+  part of reconciling it; that subagent is the judge of E123, so the changed pieces are read cold once.
 - E26 (approved, Q74, revised by the Council, P27 and P33, from R110, parent R105): what the change got wrong
   against the architecture is reconciled.
 - E27 (approved, Q74, revised by the Council, P27 and P33, from parent R105, R13): a wider improvement it sees is
@@ -504,6 +505,7 @@ It takes each edge and test verdict exactly as the functional verdicts above dec
 | E50 | fails | any | does not pass |
 | E59 | passes | one is `flaky` | does not pass |
 | E60 | passes | one is `known-issue`, a verdict only the Council gives, and the rest as in E46 | passes |
+| E130 | passes | each `holds`, and the judge's verdict on a changed piece is `strained` (E124) | does not pass |
 
 - E46 (induced, from R98, R82, R13, C26 of the criteria governance, revised by an agent with evidence, F20, and by an agent 2026-12-01 from parent R173): only `holds`, `known-failing`, and `known-issue` (E60) pass a gate (parent
   K9).
@@ -514,6 +516,59 @@ It takes each edge and test verdict exactly as the functional verdicts above dec
   script passes.
 - E59 (directed, the Council 2026-12-01, Q92, from parent R172): a `flaky` criterion does not pass.
 - E60 (directed, the Council 2026-12-01, Q98, from parent R173, K9): a `known-issue` criterion passes the gate.
+- E130 (induced, from parent R112, R246, R253): the gate passes only when the judge's verdict on each changed piece
+  holds as well (E124); the piece's `strained` verdict is read as a criterion's is (E47).
+
+### Judge
+
+After the runner decides the functional criteria, a judge grades each changed piece against the bar the producer built
+it against (parent K15 to K17, R245, R246). The judge's grade is a further verdict of the piece, not a criterion's
+(parent R65, R253).
+
+```mermaid
+flowchart TD
+  Ref([A lens reference default: a builder, the architect, or the oracle])
+  Ref -->|E122: it states one bar twice| halves[A Build half for the producer, a Grade half for the judge]
+  P([A piece the change changed, once the runner has decided the criteria])
+  P -->|E123: a subagent that did not write it grades it, and never edits| g{Does it depart from its builder or architect reference?}
+  g -->|E124: no, or only an accepted departure| holds[holds]
+  g -->|E127: a departure the Council accepted in the piece's functional spec| holds
+  g -->|E124: a finding| strained[strained, and the gate does not pass]
+  P -->|E125: Reconcile's fresh architecture review| g
+  P -->|E126: the judge's model is not the producer's, or the same one, recorded as such| model[The verdict records the judge's model]
+  strained -->|E128: the producer remediates by four rules| again[Graded again, up to three rounds per finding]
+  again -->|E128: three failed rounds on one finding| council[The Council gets the finding]
+  holds --> row[E129: one row keyed by the piece's spec, in the record beside it]
+  strained --> row
+```
+
+- E122 (induced, from parent R245; ADR-0038): each lens reference's default, the builders, `sdd.architect`, and
+  `sdd.oracle`, carries a Build half, how the producer builds forward against it, and a Grade half, how the judge grades
+  backward against it. A repository's copy replaces both halves together. The default `sdd.builder.agent.skill`: build is
+  `skill`'s `create` or `update`, finished only when `skill check` reports no failure, warnings included; grade is the
+  judge running `skill check`.
+- E123 (induced, from parent R246, K16; ADR-0038): the gate has each changed piece graded by a subagent that did not
+  write it, loading the piece's builder reference (E119) and `sdd.architect`. It reads the piece, its functional spec, and
+  those references; it never edits the piece and is never shown the Write's reasoning.
+- E124 (induced, from parent R246, R253): a finding on a piece is that piece's verdict `strained`, and the gate does
+  not pass while it stands, as for a criterion's `strained` verdict (E47); a piece with no finding holds.
+- E125 (induced, from parent R246; revises E25): the fresh review of the changed code's structure that Reconcile asks is
+  this judge: one cold reader of the implementation set, not two.
+- E126 (induced, from parent R249; Q215 recommended: run and record): by default the judge runs on a model other than
+  the producer's, and its verdict records its model. When the harness has no second model, the judge runs on the
+  producer's model and the record says so.
+- E127 (induced, from parent R250): a departure from a check that is not a criterion, which the Council accepted, is a
+  directed statement in the piece's functional spec naming the check ID and the reason, such as `SHP-3: the v1-source
+  choice stays in prose`. The judge reads it and does not report that departure; it stands until the Council changes it,
+  and it is not a `known-issue` mark (parent R173), which belongs to a criterion's row.
+- E128 (induced, from parent R251, R78; Q67 O13): when the judge fails a piece, the producer remediates by four rules:
+  it substantiates the finding or marks it `contested`; it names the rule behind the finding and sweeps the other
+  instances of it; it re-derives the fix from the rule; and it stops on a regression. After three failed rounds on one
+  finding, the finding goes to the Council with the failing lines.
+- E129 (induced, from parent R253; Q213 recommended: a row keyed by the piece's spec): the piece's verdict is one row in
+  `<name>.verdicts.md` beside the piece's functional spec, its criterion column the spec file's path, written by
+  `rules.mjs record functional --criterion <spec file> --verdict holds|strained --judge <model>`, with the finding in
+  `--reason` for `strained`.
 
 ### Derive tests
 

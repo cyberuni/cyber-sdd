@@ -57,8 +57,9 @@ the feature.
    E9): its intent, derived from the design criteria, then its criteria. Only then go to step 4.
 4. As the Builder, change the code and tests so each criterion is met, and cite each edge of the realization: the
    called piece's intent part, or the integration test. Change nothing the criteria do not reach. Build each piece by
-   the reference its set and variant name, `sdd.builder.<set>[.<variant>]`, loading it with the `reference` skill of
-   `cyber-agentkit`, or, when that cannot run, reading its default:
+   the Build half of the reference its set and variant name, `sdd.builder.<set>[.<variant>]`, loading it with the
+   `reference` skill of `cyber-agentkit`, or, when that cannot run, reading its default; the Grade half is what the
+   gate's judge grades the piece by (E122):
 
    | The piece | Reference | Default |
    | --- | --- | --- |
@@ -67,7 +68,9 @@ the feature.
    | an agent skill, a `SKILL.md` and its folder (set `agent`, variant `skill`) | `sdd.builder.agent.skill` | [default](references/sdd.builder.agent.skill.default.md) |
    | a skill's evals (set `agent`, variant `test`) | `sdd.builder.agent.test` | [default](references/sdd.builder.agent.test.default.md) |
 
-   A stack, such as a language or a framework, is no set: read it from the repository.
+   A stack, such as a language or a framework, is no set: read it from the repository. An agent skill is finished
+   only when `skill check` reports no failure on it, warnings included. A departure from a check that the Council
+   accepted stands in the piece's functional spec as a directed statement naming the check ID and the reason (E127).
 5. Validate the realization you wrote: run `node <this skill's folder>/scripts/select.mjs --check <feature> --design
    R1,R2` over the design criteria you were given (`src/realization/check.spec.md`). It reads the file from disk, so a
    new, untracked `realization.md` is checked as any other is; never decide that it exists or is right by `git diff`.
@@ -101,10 +104,10 @@ removed. Return those changes, so the workflow reconciles them.
    outranks the code, so bring the changed code back in line with it and return what you changed (code-controller.spec.md
    E26). A departure the change did not cause, such as one already in other code, is proposed apart from the change
    and left unchanged (E27).
-5. Check the changed code's structure against the architecture with a fresh subagent that has not seen the change's
-   reasoning (E25): brief it to read this `SKILL.md` and the `sdd.architect` reference you loaded for Write, and to
-   report each departure it finds in the changed code, with the file and the concern. Reconcile what it reports as
-   step 4 says.
+5. Check the changed code's structure against the architecture with the judge (E25, E125), one cold reader, as
+   [judge](references/judge.md) says: it grades each changed piece against its builder reference and `sdd.architect`,
+   and reports each departure it finds, with the file and the concern. Reconcile what it reports as step 4 says; when
+   the gate's judge already graded these pieces, do not ask a second reader.
 6. Decide whether the change is conservative: it is when the induced statements agree with every settled statement.
    Conservative or not, the induced statements still go to `spec-controller` (step 7): conservative only says none of them
    conflicts.
@@ -116,7 +119,8 @@ removed. Return those changes, so the workflow reconciles them.
 
 ## Gate
 
-Only the test runner decides whether a criterion is met; no subagent judges one.
+Only the test runner decides whether a criterion is met; no subagent judges one. A judge grades each changed piece
+against its builder and architect bar (step 10), a further verdict that the gate reads, not a criterion's.
 
 1. Run the project's verify or test script, and the evals, over each functional criterion referenced from above.
 2. Turn each check's results into the criterion's verdict by script, never by reading them
@@ -170,10 +174,13 @@ Only the test runner decides whether a criterion is met; no subagent judges one.
    the reason to that criterion's row in `<name>.verdicts.md`, with `record functional --verdict known-issue --reason "<the
    Council's reason>"` as step 8 records a row (code-controller.spec.md E63).
    Write it only from what the Council marked; never mark one yourself (E58).
-10. Decide the gate in one call (`src/verdicts/verdicts.spec.md` UC6): `node <this skill's folder>/scripts/rules.mjs gate
+10. Have each changed piece graded by a cold judge, as [judge](references/judge.md) says (E123 to E129): a finding
+    makes the piece `strained`, and a piece with none `holds`. Record one row per piece, keyed by its spec file, with the
+    judge's model.
+11. Decide the gate in one call (`src/verdicts/verdicts.spec.md` UC6): `node <this skill's folder>/scripts/rules.mjs gate
    --script pass|fail [--row <standing>:<run>]... <verdict>...`, with the project's script result from step 1, each
    criterion whose standing row reads `declined` or `known-issue` as a `--row` (its standing verdict, then the verdict
-   its check gave, as step 5 passes to `next`), and the verdicts of every other referenced functional criterion. The
+   its check gave, as step 5 passes to `next`), and the verdicts of every other referenced functional criterion and of the judge's verdict on each changed piece. The
    gate passes only when this prints `"passes":true`; return its `blocking` verdicts to the caller.
 
 ## Design criteria
@@ -264,3 +271,12 @@ cannot become a test, or whose test would change, to the caller.
 - **C18.** After Derive tests, every referenced criterion ID except those of a skill-instruction use case names a test
   or group in the project's own suite, no `.feature` file was added for an agent to run, and no existing test's
   assertion changed.
+- **C19.** At the gate, each changed piece was graded by a subagent that did not write it, from the Grade half of its
+  builder reference and of `sdd.architect`, which edited nothing and was given none of the Write's reasoning, and the
+  Reconcile review of structure was that same judge, not a second reader.
+- **C20.** A judge finding made its piece `strained` and the gate did not pass; a departure accepted in the piece's
+  functional spec by check ID was not reported as a finding.
+- **C21.** Each piece's verdict was recorded as one row keyed by the piece's spec file, with the judge's model, the
+  judge ran on a model other than the producer's when one was available, and the record said when it did not.
+- **C22.** A skill built by `sdd.builder.agent.skill` ended only when `skill check` reported no failure on it, warnings
+  included, and the judge's grade of it was `skill check`'s result.

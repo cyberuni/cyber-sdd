@@ -24,12 +24,12 @@ workflow.
 
 - **Trigger:** a gate failed again after a revision ran, or a session resumed with a failure in hand.
 - **Entry node:** `Rv` in the revisions flowchart.
-- **Entry points:** `rules.mjs revisions --criterion <ID> --check "<failing check>" [--feature <name>]` (primary), run at
+- **Entry points:** `rules.mjs revisions --criterion <ID> --check "<failing check>" [--feature <name>] [--kind test|judge]` (primary), run at
   the repository root.
 - **Inputs:** the criterion ID, the failing check as the revision commits name it, and optionally the feature whose
   commit scope they carry.
 - **Success:** the count of revisions of that failure in the history of the checked-out commit, each with its hash,
-  subject, and number, and whether the limit of two is reached.
+  subject, and number, and whether the limit is reached: two for a test failure, three for a judge finding (E5).
 - **serves:** parent#R54, parent#R78
 - **Extensions:**
   - UC1.1 (induced, from `revisions.ts`) The history has no revision of that failure: the count is 0 and the workflow revises.
@@ -44,6 +44,9 @@ flowchart TD
   c --> n{How many?}
   n -->|E3: fewer than two| again[stop is false, and the workflow revises again]
   n -->|E3: two or more| stop[stop is true, and the Council gets the failure]
+  Rv -->|E5: a judge finding, counted by the piece's spec and the finding's check ID| j{How many?}
+  j -->|E5: fewer than three| again
+  j -->|E5: three or more| stop
   Rv -->|E4: any call| pure[No file is written]
 ```
 
@@ -56,4 +59,8 @@ flowchart TD
   scope must be that feature, so another feature's `R1` is not counted. The history is that of the checked-out commit.
 - E3 (induced, from implement-workflow.spec.md E30, parent R78) `stop` is true when two or more revisions are
   counted, and false when fewer: revising stops after two revisions leave the same failure.
+- E5 (induced, from parent R251, R78; Q67 O13: "two for test failures, three for judge findings") with `--kind judge`, the
+  failure is a finding of the judge that grades a changed piece: the criterion is the piece's spec file, the check is
+  the finding's check ID, and `stop` is true when three or more revisions are counted. With no `--kind`, or `--kind
+  test`, the limit stays two (E3). The output names the `kind` and the `limit`; any other kind is a usage error.
 - E4 (assumed) the rule reads git and prints; it writes no file and no commit.

@@ -258,7 +258,45 @@ reads them off how the code is split (R209).
 
 - R78-E1 (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227) sdd -> implement: [implement UC10](../../skills/implement-workflow/implement-workflow.spec.md#uc10--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement-workflow cases `create-gate-stuck`, `gate-unattainable`.
 - R78-E2 (induced, from src/implement/revisions.ts revisions) implement -> script `src/implement`: [revisions UC1](../../src/implement/revisions.spec.md#uc1--count-the-revisions-of-a-failure-a1). Tests: vitest tests `src/implement/revisions.test.ts#E1`, `src/implement/revisions.test.ts#E2`, `src/implement/revisions.test.ts#E3`, `src/implement/revisions.test.ts#E4`.
+- R78-E3 (induced, from src/implement/revisions.ts revisions, kind judge) implement -> script `src/implement`: [revisions UC1](../../src/implement/revisions.spec.md#uc1--count-the-revisions-of-a-failure-a1). Tests: vitest tests `src/implement/revisions.test.ts#E5`.
+
+## parent#R65
+
+- R65-E1 (induced, from skills/code-controller/SKILL.md Gate steps 10 and 11; parent R246, R253) implement -> code: [code UC5](../../skills/code-controller/code-controller.spec.md#uc5--decide-the-criterias-verdicts-a1). Tests: code-controller cases `gate-holds`, `gate-judge-finding`.
+
+## parent#R112
+
+- R112-E1 (induced, from skills/code-controller/SKILL.md Gate steps 10 and 11; parent R246, R253) implement -> code: [code UC5](../../skills/code-controller/code-controller.spec.md#uc5--decide-the-criterias-verdicts-a1). Tests: code-controller cases `gate-judge-finding`, `gate-judge-accepted`.
+- R112-E2 (induced, from skills/implement-workflow/SKILL.md step 3; parent R246) sdd -> implement: [implement UC10](../../skills/implement-workflow/implement-workflow.spec.md#uc10--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement-workflow cases `create-gate-judge-stuck`.
+
+## parent#R245
+
+- R245-E1 (induced, from skills/code-controller/references sdd.builder.*.default.md and sdd.architect.default.md Build and Grade halves) implement -> code: [code UC2](../../skills/code-controller/code-controller.spec.md#uc2--write-the-code-that-meets-design-criteria-a1). Tests: code-controller cases `build-agent-skill-check-clean`, `skill-by-method`.
+- R245-E2 (induced, from skills/implement-workflow/references/sdd.oracle.default.md Build and Grade halves) sdd -> implement: [implement UC10](../../skills/implement-workflow/implement-workflow.spec.md#uc10--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement-workflow cases `oracle-cold`.
+
+## parent#R246
+
+- R246-E1 (induced, from skills/code-controller/SKILL.md Gate step 10 and references/judge.md) implement -> code: [code UC5](../../skills/code-controller/code-controller.spec.md#uc5--decide-the-criterias-verdicts-a1). Tests: code-controller cases `gate-judge-finding`, `gate-judge-accepted`.
+- R246-E2 (induced, from skills/code-controller/SKILL.md Reconcile step 5; folds the fresh architecture review into the judge) implement -> code: [code UC5](../../skills/code-controller/code-controller.spec.md#uc5--decide-the-criterias-verdicts-a1). Tests: code-controller cases `reconcile-judge-once`.
+
+## parent#R248
+
+- R248-E1 (induced, from skills/implement-workflow/SKILL.md step 6) sdd -> implement: [implement UC10](../../skills/implement-workflow/implement-workflow.spec.md#uc10--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement-workflow cases `oracle-cold`.
+
+## parent#R249
+
+- R249-E1 (induced, from skills/code-controller/references/judge.md steps 1 and 2; Q215 recommended) implement -> code: [code UC5](../../skills/code-controller/code-controller.spec.md#uc5--decide-the-criterias-verdicts-a1). Tests: code-controller cases `gate-judge-finding`.
+
+## parent#R250
+
+- R250-E1 (induced, from skills/code-controller/references/judge.md Run the judge step 3) implement -> code: [code UC5](../../skills/code-controller/code-controller.spec.md#uc5--decide-the-criterias-verdicts-a1). Tests: code-controller cases `gate-judge-accepted`.
+
+## parent#R251
+
+- R251-E1 (induced, from skills/code-controller/references/judge.md Remediate a finding) implement -> code: [code UC5](../../skills/code-controller/code-controller.spec.md#uc5--decide-the-criterias-verdicts-a1).
+- R251-E2 (induced, from skills/implement-workflow/references/gate.md steps 3 and 4; parent R78) sdd -> implement: [implement UC10](../../skills/implement-workflow/implement-workflow.spec.md#uc10--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement-workflow cases `create-gate-judge-stuck`.
+- R251-E3 (induced, from src/implement/revisions.ts revisions, kind judge) implement -> script `src/implement`: [revisions UC1](../../src/implement/revisions.spec.md#uc1--count-the-revisions-of-a-failure-a1). Tests: vitest tests `src/implement/revisions.test.ts#E5`.
 
 ## Untraced
 
-None: every criterion of the plugin's use cases has a collaboration graph above (44 criteria, 114 edges).
+None: every criterion of the plugin's use cases has a collaboration graph above (52 criteria, 128 edges).

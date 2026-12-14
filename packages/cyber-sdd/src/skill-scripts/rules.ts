@@ -10,7 +10,7 @@
 //   | ready <spec> [--sections <title>,<title>...] [--kind child|standalone] (src/spec/ready.spec.md) | record ready --file <record> --spec <spec> [--sections ...]
 //   | already-failing --base <verdict|none> --touched <yes|no> | flaky --result pass|fail ...
 //   | leftovers <feature> [--file <removed path>]... [--in spec,code,test,document,realization,verdict] (delete/leftovers.spec.md)
-//   | revisions --criterion <ID> --check "<failing check>" [--feature <name>] (src/implement/revisions.spec.md)
+//   | revisions --criterion <ID> --check "<failing check>" [--feature <name>] [--kind test|judge] (src/implement/revisions.spec.md)
 //   | changes <feature> [--since <rev>] (src/sdd/changes.spec.md) | save-facts <feature> [--branch <name>] (src/sdd/save-facts.spec.md)
 //   | workflows <set>... [--skills <dir>] (src/workflows/lookup.spec.md)
 //   | next --standing <verdict|none> --run <verdict> | config get <key> | config set <key> <value> [--user]
@@ -219,8 +219,10 @@ export const commands = {
 	revisions: (args: Args) => {
 		const { flags } = parse(args)
 		const feature = flags.has('feature') ? one(flags, 'feature') : undefined
+		const kind = flags.has('kind') ? one(flags, 'kind') : 'test'
+		if (kind !== 'test' && kind !== 'judge') throw new UsageError('--kind is test or judge')
 		return guard(() =>
-			revisions(process.cwd(), { criterion: one(flags, 'criterion'), check: one(flags, 'check'), feature }),
+			revisions(process.cwd(), { criterion: one(flags, 'criterion'), check: one(flags, 'check'), feature, kind }),
 		)
 	},
 	changes: (args: Args) => {

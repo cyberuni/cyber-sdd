@@ -1,0 +1,36 @@
+# Judge: grade each changed piece cold
+
+Read when the gate runs its judge step, or when Reconcile reviews the changed code's structure (they are one judge,
+code-controller.spec.md E125). The judge grades each piece the change changed against the bar its producer built it
+against: the piece's builder reference and `sdd.architect` (parent R246).
+
+## Run the judge
+
+1. Start a subagent that did not write the piece, on a different model from the producer's when the harness has one
+   (E126). Say in the brief: read this file first, load the piece's builder reference (`sdd.builder.<set>[.<variant>]`,
+   [SKILL.md](../SKILL.md) Write step 4) and `sdd.architect` with the `reference` skill of `cyber-agentkit`, or read
+   each default when that cannot run, and use each one's Grade half. Give it the changed pieces' files and their
+   functional specs. Give it no account of how or why the change was made: it never sees the Write's reasoning, and it
+   edits no file (E123).
+2. When no second model is available, run the judge on the producer's model and record that (E126).
+3. The judge returns, for each piece, its findings, each with the check or rule it comes from, the file, and the line;
+   or none. A departure the piece's functional spec accepts as a directed statement naming that check ID is not a finding
+   (E127).
+
+## Decide and record
+
+1. A piece with a finding is `strained`, and a piece with none `holds` (E124). Record one row per piece, keyed by the
+   piece's functional spec file, in the verdict record beside it (E129): `node <this skill's folder>/scripts/rules.mjs
+   record functional --file <name>.verdicts.md --criterion <the spec file> --case "judge: <piece>" --verdict
+   holds|strained --judge <the judge's model, noting same-model when no second model ran> --input <the spec file>
+   --input <the piece's files> [--reason "<the findings>"]`.
+2. Pass each piece's verdict to the gate command with the criteria's verdicts (E130).
+3. Council-accepted departures are never written here: the Council directs them into the piece's functional spec as
+   `<check ID>: <reason>` (E127). Mark none yourself.
+
+## Remediate a finding
+
+When the workflow sends a judge finding back, as the producer: substantiate the finding, or mark it `contested` with
+the evidence; name the rule behind it and sweep the other instances of that rule in the piece; re-derive the fix from
+the rule, not the instance; and stop when a round regresses what held before (E128). Return the round to the workflow
+for grading again. The workflow counts rounds, and after three failed rounds on one finding the Council gets it.

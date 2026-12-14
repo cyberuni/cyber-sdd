@@ -36,7 +36,7 @@ Council 2026-12-09, parent R221, R227). It is A1 of `sdd.spec.md`. Its ID is not
   `spec-controller`'s Write, the Oracle reviewed every touched feature, and the hand-off went back to the entry point.
 - **serves:** parent#R6, parent#R7, parent#R14, parent#R15, parent#R16, parent#R19, parent#R20, parent#R54, parent#R78, implement#R100, implement#R101, implement#R102
 - **Extensions:**
-  - UC10.1 (induced, from `SKILL.md`) A gate fails twice on the same failure: it goes back with the failing lines (E30).
+  - UC10.1 (induced, from `SKILL.md`) A gate fails twice on the same test failure, or three rounds on the same judge finding: it goes back with the failing lines (E30, E154).
   - UC10.2 (induced, from `SKILL.md`) The spec change is conservative: `code-controller` answers from the existing verdicts, and the code does not change (E9).
 
 ### UC11 — Carry a change of the code up to the spec (A2)
@@ -297,6 +297,8 @@ flowchart TD
   Or([A finding of the Oracle's review])
   Or -->|E22: it involves no settled statement, and is no thin collaboration| rec[Routed back as reconcile work]
   Or -->|E23: it involves a settled statement| council[To the Council]
+  Or2([The Oracle, whoever asks for the review])
+  Or2 -->|E152: it did not write the work it reviews| cold[It is a cold reader, never the session that wrote the work]
   Ob([Where the finding started])
   Ob -->|E24: it was already there at the change's base| apart[Reported apart, and it does not block the gate]
   Ob -->|E25: the change caused it| own[Charged to the change]
@@ -307,6 +309,7 @@ flowchart TD
 - E24 (induced, from the implement design spec's R102, parent R13): a failure against the purpose that was already
   there before the change is reported apart and does not block the gate.
 - E25 (approved, from parent R13, R105): the change is charged only with the failures it caused.
+- E152 (induced, from parent R248, R105, R230; plan P4: "Oracle is always cold"): the Oracle is always a cold reader that did not write the work it reviews: a fresh subagent, never the session that wrote it.
 - E151 (assumed, F211, from E22 and E25): a finding on what the change itself added or changed is within the change and goes back as reconcile work, even when an older feature shows the same gap, which is reported apart (E24); a fix the repository's own `sdd.oracle` rules ask for is not widening under the Scope check.
 
 ### Gate verdicts
@@ -319,6 +322,9 @@ flowchart TD
   Gv -->|E91: holds, known-failing, or known-issue| pass[It passes the gate]
   Gv -->|E92: flaky| fl[It does not pass, and the gate fails]
   Gv -->|E93: strained, unevaluated, or declined| fail[It does not pass, and the gate fails]
+  Jp([The judge's verdict on a changed piece, from code-controller])
+  Jp -->|E153: strained| fail
+  Jp -->|E153: holds| pass
 ```
 
 - E91 (directed, the Council 2026-12-01, Q98, from parent K9, R173): a criterion that holds, is known-failing, or is a
@@ -326,6 +332,7 @@ flowchart TD
 - E92 (directed, the Council 2026-12-01, Q92, from parent R172): a `flaky` criterion, whose check gives different
   results on an unchanged state, does not pass the gate.
 - E93 (induced, from parent K9): a criterion of any other verdict does not pass the gate.
+- E153 (induced, from parent R65, R112, R246, R253): the gate also reads the judge's verdict on each changed piece, which `code-controller` decides and records (`code-controller.spec.md` E123 to E129): a piece the judge finds fault with is `strained` and the gate does not pass, as for a criterion. The workflow grades no piece itself.
 
 A design criterion's verdict at its gate is the verdict `code-controller` returns for it (E14): the worst verdict over its realization, in this order
 from worst: `strained`, `flaky`, `unevaluated`, `declined`, then `known-failing` and `known-issue`, then `holds`
@@ -401,6 +408,9 @@ flowchart TD
   Rv([The same failure, by criterion ID and failing check, after a revision ran again])
   Rv -->|E29: fewer than two revisions have left it| again[Revised again]
   Rv -->|E30: two revisions left it| stop[Revising stops, and the Council gets the failure with the failing lines]
+  Rj([A judge finding on a piece, by the piece's spec and the finding's check ID])
+  Rj -->|E154: fewer than three rounds have left it| again
+  Rj -->|E154: three rounds left it| stop
 ```
 
 - E26 (induced, from R127, parent R54, and `spec-controller.spec.md` E32 and E33, which replaced its R124):
@@ -413,8 +423,9 @@ flowchart TD
   failure, by criterion ID and failing check, and revises again while fewer than two have left it. Each revision is
   committed with the criterion ID, the failing check, and its number in the message, so a later session counts the
   revisions already made from the history.
-- E30 (induced, from R127, parent R78): after two revisions that leave the same failure, it stops
+- E30 (induced, from R127, parent R78): after two revisions that leave the same test failure, it stops
   revising and sends the Council the failure with the failing lines.
+- E154 (induced, from parent R78, R251; Q67 O13: "two for test failures, three for judge findings"): a judge finding is revised by `code-controller`'s remediation rules (`code-controller.spec.md` E128) and counted as a failure is, with the piece's spec file as the criterion and the finding's check ID as the check, by `rules.mjs revisions --kind judge`: after three failed rounds on the same finding it stops revising and sends the Council the finding with the failing lines.
 
 ### Hand-off
 

@@ -69,9 +69,9 @@ const VERDICTS = [
 	"strained",
 	"flaky",
 	"unevaluated",
-	"declined",
 	"known-issue",
 	"known-failing",
+	"declined",
 	"holds"
 ];
 function isVerdict(value) {

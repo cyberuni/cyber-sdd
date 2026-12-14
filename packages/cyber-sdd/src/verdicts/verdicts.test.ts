@@ -12,12 +12,12 @@ import {
 } from './verdicts.js'
 
 describe('roll-up (R174, R181, C17)', () => {
-	it('E1: R174: the worst mapped verdict wins, in order strained, flaky, unevaluated, declined, known-failing, holds', () => {
+	it('E1: R174: the worst mapped verdict wins, in order strained, flaky, unevaluated, known-issue, known-failing, declined, holds', () => {
 		expect(rollUp(['holds', 'strained', 'flaky']).verdict).toBe('strained')
 		expect(rollUp(['holds', 'flaky', 'unevaluated']).verdict).toBe('flaky')
-		expect(rollUp(['holds', 'unevaluated', 'declined']).verdict).toBe('unevaluated')
-		expect(rollUp(['holds', 'declined', 'known-failing']).verdict).toBe('declined')
-		expect(rollUp(['holds', 'known-failing']).verdict).toBe('known-failing')
+		expect(rollUp(['holds', 'unevaluated', 'known-issue']).verdict).toBe('unevaluated')
+		expect(rollUp(['holds', 'declined', 'known-failing']).verdict).toBe('known-failing')
+		expect(rollUp(['holds', 'declined']).verdict).toBe('declined')
 		expect(rollUp(['holds', 'holds']).verdict).toBe('holds')
 	})
 	it('E1: R174: order does not change the result', () => {
@@ -26,6 +26,10 @@ describe('roll-up (R174, R181, C17)', () => {
 	it('E2: R181: known-failing and known-issue together roll up to known-issue', () => {
 		expect(rollUp(['known-failing', 'known-issue']).verdict).toBe('known-issue')
 		expect(rollUp(['known-issue', 'known-failing', 'holds']).verdict).toBe('known-issue')
+	})
+	it('E2: R174: known-issue and declined together roll up to known-issue', () => {
+		expect(rollUp(['declined', 'known-issue']).verdict).toBe('known-issue')
+		expect(rollUp(['holds', 'known-issue', 'declined', 'known-failing']).verdict).toBe('known-issue')
 	})
 	it('E2: R174: known-issue alone rolls up to known-issue, above holds', () => {
 		expect(rollUp(['holds', 'known-issue']).verdict).toBe('known-issue')

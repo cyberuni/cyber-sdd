@@ -335,8 +335,8 @@ flowchart TD
 - E153 (induced, from parent R65, R112, R246, R253): the gate also reads the judge's verdict on each changed piece, which `code-controller` decides and records (`code-controller.spec.md` E123 to E129): a piece the judge finds fault with is `strained` and the gate does not pass, as for a criterion. The workflow grades no piece itself.
 
 A design criterion's verdict at its gate is the verdict `code-controller` returns for it (E14): the worst verdict over its realization, in this order
-from worst: `strained`, `flaky`, `unevaluated`, `declined`, then `known-failing` and `known-issue`, then `holds`
-(directed; the Council 2026-12-01, Q98; from parent R174, R192). `code-controller` decides it (`code-controller.spec.md` E68 to
+from worst: `strained`, `flaky`, `unevaluated`, `known-issue`, `known-failing`, `declined`, then `holds`
+(directed; the Council 2026-12-01, Q98; revised by the Council 2026-12-14, D12 O82; from parent R174, R192). `code-controller` decides it (`code-controller.spec.md` E68 to
 E76); the workflow only reads whether it passes.
 
 ### Design criteria's verdicts

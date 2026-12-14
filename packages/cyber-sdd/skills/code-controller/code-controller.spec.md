@@ -462,7 +462,7 @@ Architect whether the realization lacks an edge (assumed; cold review 2026-12-05
 `src/realization/select.spec.md` E11).
 
 A design criterion's verdict is the worst verdict among the verdicts over its realization, in this order from worst:
-`strained`, `flaky`, `unevaluated`, `declined`, then `known-failing` and `known-issue`, then `holds` (parent R174, R181).
+`strained`, `flaky`, `unevaluated`, `known-issue`, `known-failing`, `declined`, then `holds` (parent R174, R181).
 It takes each edge and test verdict exactly as the functional verdicts above decide it.
 `scripts/rules.mjs roll-up` decides it, and `scripts/rules.mjs gate` the gate column; their piece spec is
 [`src/verdicts/verdicts.spec.md`](../../src/verdicts/verdicts.spec.md) (parent R184, R194).
@@ -474,7 +474,7 @@ It takes each edge and test verdict exactly as the functional verdicts above dec
 | E70 | one | each `holds` | `holds` | passes |
 | E71 | one | one is `strained` | `strained` | does not pass |
 | E72 | one | each failing one is `known-failing`, and the rest hold | `known-failing` | passes |
-| E73 | one | one is `unevaluated` or `declined`, and none is `strained` or `flaky` | `unevaluated` when one is, otherwise `declined` | does not pass when `unevaluated`, passes when `declined` |
+| E73 | one | one is `unevaluated` or `declined`, and none is `strained` or `flaky` | `unevaluated` when one is, otherwise the worst of the rest, in the order `known-issue`, `known-failing`, `declined` | does not pass when `unevaluated`, passes otherwise |
 | E74 | one | one is `flaky`, and none is `strained` | `flaky` | does not pass |
 | E75 | one | each failing one is `known-issue`, and the rest hold | `known-issue` | passes |
 | E76 | one | the failing ones are both `known-failing` and `known-issue`, and the rest hold | `known-issue` | passes |
@@ -491,9 +491,10 @@ It takes each edge and test verdict exactly as the functional verdicts above dec
   strained.
 - E72 (directed, from `implement-workflow.spec.md` E103, parent R13, R112): it is known-failing, not strained, when its only
   failing verdicts are known-failing.
-- E73 (directed, the Council 2026-12-01, Q98, parent R174, from `implement-workflow.spec.md` E104, parent K9; revised by the Council 2026-12-14, Q19 O50, from parent K9): when a verdict is
-  unevaluated or declined and none is strained or flaky, the design criterion is `unevaluated` when one is, otherwise
-  `declined`; an `unevaluated` one does not pass the gate, and a `declined` one passes it.
+- E73 (directed, the Council 2026-12-01, Q98, parent R174, from `implement-workflow.spec.md` E104, parent K9; revised by the Council 2026-12-14, Q19 O50, from parent K9; revised by the Council 2026-12-14, D12 O82, from parent R174): when a verdict is
+  unevaluated or declined and none is strained or flaky, the design criterion is `unevaluated` when one is; otherwise
+  a `known-issue` or `known-failing` verdict outranks `declined`, so it reads `known-issue`, then `known-failing`,
+  then `declined`. An `unevaluated` one does not pass the gate, and the others pass it.
 - E74 (directed, the Council 2026-12-01, Q92 and Q98, parent R172, R174, from `implement-workflow.spec.md` E105): when a verdict
   is flaky and none is strained, the design criterion is `flaky`.
 - E75 (directed, the Council 2026-12-01, Q98, parent R173, R174, from `implement-workflow.spec.md` E106): when each failing verdict

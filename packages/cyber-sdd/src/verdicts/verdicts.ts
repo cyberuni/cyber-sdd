@@ -5,9 +5,9 @@ export const VERDICTS = [
 	'strained',
 	'flaky',
 	'unevaluated',
-	'declined',
 	'known-issue',
 	'known-failing',
+	'declined',
 	'holds',
 ] as const
 
@@ -17,8 +17,9 @@ export function isVerdict(value: string): value is Verdict {
 	return (VERDICTS as readonly string[]).includes(value)
 }
 
-// R174 and R181: worst first. `known-issue` sits just above `known-failing`, so a mix of the two rolls up as
-// `known-issue` and is still listed on resume.
+// R174 and R181: worst first. The verdicts that pass the gate rank by what still needs attention: `known-issue`, then
+// `known-failing`, then `declined`. So a mix of `known-issue` with either rolls up as `known-issue` and is still listed
+// on resume.
 const RANK: Record<Verdict, number> = Object.fromEntries(VERDICTS.map((v, i) => [v, i])) as Record<Verdict, number>
 
 export type RollUp = { verdict: Verdict; untraced: boolean; thin: boolean }

@@ -518,9 +518,10 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   part of a feature. A `known-issue` passes the gate. Resuming work on the feature lists each of its known issues for
   the Council to pick up. It does not replace `declined`: a known issue is to be done later, a declined criterion
   never.
-- R174 (directed, the Council 2026-12-01, Q98; serves R112, R173): A design criterion's roll-up is the worst verdict
-  among the verdicts over its realization (R190), in this order from worst: `strained`, `flaky`, `unevaluated`,
-  `declined`, then `known-failing` and `known-issue`, then `holds`.
+- R174 (directed, the Council 2026-12-01, Q98; revised by the Council 2026-12-14, D12 O82; serves R112, R173): A design
+  criterion's roll-up is the worst verdict among the verdicts over its realization (R190), in this order from worst:
+  `strained`, `flaky`, `unevaluated`, `known-issue`, `known-failing`, `declined`, then `holds`. The verdicts that pass
+  the gate rank by what still needs attention.
 - R176 (directed, the Council 2026-12-01, Q93 O86; serves R13; from UC1.8, G6): A base verdict that reads as unevaluated because a
   later commit changed its inputs counts as no base verdict. With no base verdict, a failure was already there when the
   change touched none of the criterion's inputs, and is charged to the change when it touched any of them.

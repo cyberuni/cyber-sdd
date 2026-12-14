@@ -91,7 +91,7 @@ So they are their own piece, with their code in `src/verdicts/verdicts.ts` and t
 flowchart TD
   R([Verdicts mapped to a design criterion])
   R -->|E1: the worst one| w[The worst, in the order of parent R174]
-  R -->|E2: known-failing and known-issue together| ki[known-issue]
+  R -->|E2: known-issue with known-failing or declined| ki[known-issue]
   R -->|E3: none mapped| un[unevaluated and untraced]
   R -->|E4: the Oracle marked the coverage thin| th[unevaluated and thin, whatever the verdicts]
   G([Verdicts over the touched criteria])
@@ -119,11 +119,11 @@ flowchart TD
   D -->|E20: no flag| plain[As G: the verdicts alone]
 ```
 
-- E1 (directed, from parent R174): a design criterion reads the worst verdict mapped to it, in the order `strained`,
-  `flaky`, `unevaluated`, then `declined`, then `known-failing` and `known-issue`, then `holds`, whatever order they
-  arrive in.
-- E2 (directed, from parent R181): `known-issue` ranks just above `known-failing`, so a mix of the two reads
-  `known-issue` and is still listed on resume.
+- E1 (directed, from parent R174; revised by the Council 2026-12-14, D12 O82): a design criterion reads the worst
+  verdict mapped to it, in the order `strained`, `flaky`, `unevaluated`, `known-issue`, `known-failing`, `declined`,
+  then `holds`, whatever order they arrive in.
+- E2 (directed, from parent R181; revised by the Council 2026-12-14, D12 O82, from parent R174): `known-issue` ranks
+  above `known-failing` and `declined`, so a mix of it with either reads `known-issue` and is still listed on resume.
 - E3 (directed, from parent R112, R174): a design criterion with no mapping row reads `unevaluated` and untraced.
 - E4 (directed, from parent R185): a row marked thin reads `unevaluated` whatever its verdicts, is traced, and does not
   pass the gate.

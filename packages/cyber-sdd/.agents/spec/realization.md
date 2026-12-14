@@ -15,7 +15,8 @@ reads them off how the code is split (R209).
 
 Not every criterion has a graph yet. `## Untraced`, the last section, lists each criterion in force that has none, one
 `- parent#R<n>` per line. The repository's verify fails while a criterion in force has neither a graph nor an entry,
-or while a graph or an entry names a criterion that is not in force (R254); the form of this file and of the list is
+while a graph or an entry names a criterion that is not in force, or while a criterion's section holds no edge
+(R254); the form of this file and of the list is
 [trace](../../src/realization/trace.spec.md)'s (E2, E3). Writing a criterion's graph removes its entry.
 
 ## parent#R6

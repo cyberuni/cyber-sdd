@@ -46,6 +46,18 @@ reads the same whichever skill, eval setup, or session wrote it.
 - **serves:** implement#R102
 - **Extensions:** none.
 
+### UC3 — Record or clear the Oracle's thin finding (A2)
+
+- **Trigger:** a Write carries that a collaboration is thin, or no longer thin.
+- **Entry node:** `T` in the record flowchart.
+- **Entry points:** `rules.mjs record thin --file <path> --criterion <id> --found <text> --input <path>...`, and
+  `rules.mjs record thin --remove --file <path> --criterion <id>` (primary).
+- **Inputs:** the record's path, the criterion, what the Oracle found, and the criterion's statement and realization
+  section.
+- **Success:** the criterion's row in the `## Coverage marks` section, or the row gone.
+- **serves:** implement#R102
+- **Extensions:** none.
+
 ### UC4 — Record a passing readiness check (A2)
 
 - **Trigger:** `spec-controller` checked a design spec's readiness after a Write or Reconcile, and it passed (parent K14, R238).
@@ -62,18 +74,6 @@ reads the same whichever skill, eval setup, or session wrote it.
     printed (E27).
   - UC4.2 (directed, the Council 2026-12-13, Q214 O11; revised by the Council 2026-12-14, Q27 O77, parent R278) No
     judge's model is named: no row is written, and the usage error says so (E30).
-
-### UC3 — Record or clear the Oracle's thin finding (A2)
-
-- **Trigger:** a Write carries that a collaboration is thin, or no longer thin.
-- **Entry node:** `T` in the record flowchart.
-- **Entry points:** `rules.mjs record thin --file <path> --criterion <id> --found <text> --input <path>...`, and
-  `rules.mjs record thin --remove --file <path> --criterion <id>` (primary).
-- **Inputs:** the record's path, the criterion, what the Oracle found, and the criterion's statement and realization
-  section.
-- **Success:** the criterion's row in the `## Coverage marks` section, or the row gone.
-- **serves:** implement#R102
-- **Extensions:** none.
 
 ## Decision graph
 

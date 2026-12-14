@@ -17,9 +17,9 @@ export type Comparison = {
 	removed: { criterion: string; before: Verdict }[]
 }
 
-function verdictsOf(text: string): Map<string, Verdict> {
+function verdictsOf(record: string): Map<string, Verdict> {
 	const out = new Map<string, Verdict>()
-	for (const row of parseRecord(text).verdicts) {
+	for (const row of parseRecord(record).verdicts) {
 		const criterion = row.Criterion ?? ''
 		const verdict = row.Verdict ?? ''
 		if (!isVerdict(verdict))

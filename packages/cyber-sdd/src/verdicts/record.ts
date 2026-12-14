@@ -54,20 +54,21 @@ export function parseRecord(text: string): Parsed {
 	const lines = text.split(/\r?\n/)
 	const name = /^# Verdicts: (.+?)\s*$/m.exec(text)?.[1]
 	const parsed: Parsed = { name, verdicts: [], marks: [], ready: [], kind: undefined }
-	let at: 'verdicts' | 'marks' | 'ready' = 'verdicts'
+	let section: 'verdicts' | 'marks' | 'ready' = 'verdicts'
 	for (let i = 0; i < lines.length; i++) {
 		const line = lines[i] as string
-		if (line.startsWith('## ')) at = line.trim() === MARKS ? 'marks' : line.trim() === READY ? 'ready' : 'verdicts'
+		if (line.startsWith('## ')) section = line.trim() === MARKS ? 'marks' : line.trim() === READY ? 'ready' : 'verdicts'
 		if (!line.startsWith('|') || !(lines[i + 1] ?? '').startsWith('| ---')) continue
 		const header = cells(line)
-		const kind = at === 'marks' ? 'thin' : at === 'ready' ? 'ready' : header.includes('Case') ? 'functional' : 'design'
+		const kind =
+			section === 'marks' ? 'thin' : section === 'ready' ? 'ready' : header.includes('Case') ? 'functional' : 'design'
 		const known: readonly string[] = columns[kind]
 		const unknown = header.filter((h) => !known.includes(h))
 		if (unknown.length > 0) throw new Error(`the record has a column the format does not name: ${unknown.join(', ')}`)
 		const rows: Row[] = []
 		for (i += 2; i < lines.length && (lines[i] as string).startsWith('|'); i++) {
 			const values = cells(lines[i] as string)
-			rows.push(Object.fromEntries(header.map((h, at) => [h, values[at] ?? ''])))
+			rows.push(Object.fromEntries(header.map((h, c) => [h, values[c] ?? ''])))
 		}
 		i--
 		if (kind === 'thin') parsed.marks = rows

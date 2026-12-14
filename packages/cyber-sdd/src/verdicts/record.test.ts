@@ -2,8 +2,8 @@ import { execFileSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { Failed } from '../skill-scripts/cli.js'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { Failed, main, UsageError } from '../skill-scripts/cli.js'
 import { commands } from '../skill-scripts/rules.js'
 import { columns, parseRecord, recordName, writeRow } from './record.js'
 
@@ -272,9 +272,56 @@ describe('verdict record rows', () => {
 		expect(() => writeRow(design({ file: FN }))).toThrow(/functional record/)
 		expect(() => writeRow(thin({ file: FN }))).toThrow(/functional record/)
 	})
-	it('E23: the printed result names the action and the row', () => {
-		const result = writeRow(fn())
-		expect(result).toMatchObject({ file: FN, kind: 'functional', action: 'added', row: { Criterion: 'E1' } })
+	it('E23: the command line cannot set the commit or the date, and prints the row it wrote, or the action taken, as JSON', () => {
+		const cwd = process.cwd()
+		const printed: string[] = []
+		const write = vi.spyOn(process.stdout, 'write').mockImplementation((chunk) => {
+			printed.push(String(chunk))
+			return true
+		})
+		const cli = (...args: string[]) => {
+			printed.length = 0
+			main(() => commands.record(args))
+			return JSON.parse(printed.join(''))
+		}
+		process.chdir(root)
+		try {
+			const added = cli(
+				'functional',
+				'--file',
+				FN,
+				'--criterion',
+				'E1',
+				'--case',
+				'test: E1',
+				'--verdict',
+				'holds',
+				'--input',
+				'src/archive.spec.md',
+				'--commit',
+				'deadbee',
+				'--date',
+				'1999-01-01',
+			)
+			expect(added).toMatchObject({
+				file: FN,
+				kind: 'functional',
+				action: 'added',
+				row: { Criterion: 'E1', Commit: git('rev-parse', '--short', 'HEAD') },
+			})
+			expect(added.row.Date).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+			expect(added.row.Date).not.toBe('1999-01-01')
+			expect(rows(FN).verdicts[0]).toMatchObject({ Commit: added.row.Commit, Date: added.row.Date })
+			expect(cli('thin', '--remove', '--file', DS, '--criterion', 'R1')).toEqual({
+				file: DS,
+				kind: 'thin',
+				action: 'unchanged',
+			})
+		} finally {
+			process.chdir(cwd)
+			write.mockRestore()
+		}
+		expect(process.exitCode ?? 0).toBe(0)
 	})
 	it('E24: a new record is named for its feature folder, or for its file without .verdicts.md', () => {
 		expect(recordName('.agents/spec/archive/verdicts.md')).toBe('archive')
@@ -317,6 +364,16 @@ describe('verdict record rows', () => {
 		expect(() => writeRow({ file: DS, kind: 'ready', spec, root })).toThrow(/names the judge/)
 		expect(() => writeRow({ file: DS, kind: 'ready', spec, judge: '', root })).toThrow(/names the judge/)
 		expect(() => writeRow({ file: DS, kind: 'ready', spec, judge: 'self-judged', root })).toThrow(/names the judge/)
+		put(spec, READY_SPEC)
+		const cwd = process.cwd()
+		process.chdir(root)
+		try {
+			for (const judge of [[], ['--judge', 'self-judged']]) {
+				expect(() => commands.record(['ready', '--file', DS, '--spec', spec, ...judge])).toThrow(UsageError)
+			}
+		} finally {
+			process.chdir(cwd)
+		}
 		expect(() => read(DS)).toThrow()
 	})
 	it('E29: the row reads the same whichever folder the command runs in', () => {

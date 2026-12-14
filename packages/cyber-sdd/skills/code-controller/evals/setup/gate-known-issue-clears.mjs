@@ -149,20 +149,20 @@ function parseRecord(text) {
 		ready: [],
 		kind: void 0
 	};
-	let at = "verdicts";
+	let section = "verdicts";
 	for (let i = 0; i < lines.length; i++) {
 		const line = lines[i];
-		if (line.startsWith("## ")) at = line.trim() === MARKS ? "marks" : line.trim() === READY ? "ready" : "verdicts";
+		if (line.startsWith("## ")) section = line.trim() === MARKS ? "marks" : line.trim() === READY ? "ready" : "verdicts";
 		if (!line.startsWith("|") || !(lines[i + 1] ?? "").startsWith("| ---")) continue;
 		const header = cells(line);
-		const kind = at === "marks" ? "thin" : at === "ready" ? "ready" : header.includes("Case") ? "functional" : "design";
+		const kind = section === "marks" ? "thin" : section === "ready" ? "ready" : header.includes("Case") ? "functional" : "design";
 		const known = columns[kind];
 		const unknown = header.filter((h) => !known.includes(h));
 		if (unknown.length > 0) throw new Error(`the record has a column the format does not name: ${unknown.join(", ")}`);
 		const rows = [];
 		for (i += 2; i < lines.length && lines[i].startsWith("|"); i++) {
 			const values = cells(lines[i]);
-			rows.push(Object.fromEntries(header.map((h, at) => [h, values[at] ?? ""])));
+			rows.push(Object.fromEntries(header.map((h, c) => [h, values[c] ?? ""])));
 		}
 		i--;
 		if (kind === "thin") parsed.marks = rows;

@@ -185,7 +185,7 @@ describe('each criterion in force is graphed or listed untraced (parent R254)', 
 		expect(clean.status).toBe(0)
 		expect(JSON.parse(clean.stdout).ok).toBe(true)
 	})
-	it('E11: every design spec of this package passes, so its realizations are not a false alarm', () => {
+	it('this package: every design spec passes the check, so its realizations are not a false alarm (check:trace)', () => {
 		const here = resolve(import.meta.dirname, '../..')
 		expect(checkTraces(here).traces.flatMap((t) => t.problems)).toEqual([])
 	})

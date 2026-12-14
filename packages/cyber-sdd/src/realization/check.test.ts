@@ -80,7 +80,7 @@ describe('check the realization an code Write produced', () => {
 		const r = checkRealization(project(good), 'demo', ['R1', 'R2'])
 		expect(r.ok).toBe(true)
 	})
-	it('E7: the realizations of this package pass, so a real file is not a false alarm', () => {
+	it('this package: its realizations pass the check, so a real file is not a false alarm', () => {
 		const here = resolve(import.meta.dirname, '../..')
 		expect(checkRealization(here, 'parent', ['R7', 'R30']).problems).toEqual([])
 		expect(checkRealization(here, 'implement', ['R100', 'R101', 'R102']).problems).toEqual([])

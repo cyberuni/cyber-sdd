@@ -17,10 +17,10 @@ export type Revisions = {
 	stop: boolean
 }
 
-/** E5: a failing test, or a finding of the judge that grades a changed piece (parent R251, R78). */
+/** E5: a failing test, or a finding of the judge that grades a changed piece (parent R251, R258). */
 export type RevisionKind = 'test' | 'judge'
 
-/** E3, E5: two failed revisions of a test failure, three rounds on one judge finding (implement-workflow.spec.md E29, E30). */
+/** E3, E5: two failed revisions of a test failure, three rounds on one judge finding (implement-workflow.spec.md E29, E30, E154). */
 const REVISION_LIMITS: Record<RevisionKind, number> = { test: 2, judge: 3 }
 
 const escapeRe = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')

@@ -352,13 +352,13 @@ flowchart TD
 
 E54, E57, E58, E62, and E115 are decided before the other edges from `V`.
 
-- E28 (induced, from R98, R92, revised by an agent, cold review 2026-11-30, F20): a criterion with no test or eval
+- E28 (induced, from R65, R92, revised by an agent, cold review 2026-11-30, F20): a criterion with no test or eval
   is unevaluated.
 - E29 (directed, P26, confirmed by the Council, Q77, from R92): the runner runs the project's tests and evals over
   each functional criterion, and a criterion holds when its test or eval passes; no subagent judges one.
-- E30 (approved, Q59, revised by the Council, F17 and O55, from R82, R98): a `holds` that rests on unsettled
+- E30 (approved, Q59, revised by the Council, F17 and O55): a `holds` that rests on unsettled
   statements names them in its row.
-- E31 (approved, Q59, revised by the Council, F17 and O55, from R82): a `holds` on settled statements alone names
+- E31 (approved, Q59, revised by the Council, F17 and O55): a `holds` on settled statements alone names
   none.
 - E32 (directed, P26, confirmed by the Council, Q77, from R92, parent R68): a failing deterministic test is its own
   evidence.
@@ -370,19 +370,19 @@ E54, E57, E58, E62, and E115 are decided before the other edges from `V`.
   base check.
 - E36 (directed, the Council 2026-12-01, Q92, from R92, parent R172): a failure a rerun does not reproduce is a
   check giving different results on an unchanged state, so the criterion is `flaky`.
-- E37 (approved, F16, from R103): a test that also fails when run at the base was already there, and is marked
+- E37 (approved, F16, from R13): a test that also fails when run at the base was already there, and is marked
   known-failing with its reason, apart from the change's own failures.
-- E38 (approved, F16, from R103, R98): a test that passes at the base failed by the change, and is strained.
-- E39 (approved, F16, and Q59 revised by the Council, F17 and O55, from R103, R82): an eval reuses the verdict
+- E38 (approved, F16, from R13, K9): a test that passes at the base failed by the change, and is strained.
+- E39 (approved, F16, and Q59 revised by the Council, F17 and O55, from R13, R196): an eval reuses the verdict
   recorded at the base, a row that still stands there; a failing one makes the criterion known-failing.
-- E40 (approved, F16, from R103, R82): a base row that holds makes the criterion strained.
-- E41 (directed, the Council 2026-12-01, Q93 O86, from R82, R103, parent R176): an eval whose base row reads as
+- E40 (approved, F16, from R13, R196): a base row that holds makes the criterion strained.
+- E41 (directed, the Council 2026-12-01, Q93 O86, from R196, parent R176): an eval whose base row reads as
   unevaluated, because one of its inputs no longer hashes as the row recorded (parent R196), or because the row records no
   hashes, counts as having no base verdict, and E42 and E43 decide
   it.
-- E42 (approved, F16, from R103): with no base verdict, a failure is already there when the change touched none of
+- E42 (approved, F16, from R176): with no base verdict, a failure is already there when the change touched none of
   the criterion's inputs: the statements and the implementation it was derived from.
-- E43 (approved, F16, from R103): with no base verdict, a change that touched one of those inputs caused it.
+- E43 (approved, F16, from R176): with no base verdict, a change that touched one of those inputs caused it.
 - E54 (directed, the Council 2026-12-01, Q92, Q105, Q106, from parent R172, R175): a criterion whose standing row
   reads `flaky` has its check run on its own `flakyReruns` times in a row, a value read from the config file (5 by
   default).
@@ -404,10 +404,10 @@ E54, E57, E58, E62, and E115 are decided before the other edges from `V`.
   its criterion's own statement changes; a change to its code, its check, or its other inputs does not stale it. When
   the statement changed, the row no longer stands: the decline or the mark is no longer in force, `code-controller` returns
   the criterion to the caller as needing the Council's decision again, and does not carry the old verdict forward.
-- E61 (induced, split by an agent 2026-12-01 out of E42 and E43, approved in F16, from R103): a failure with no base verdict goes to whether the change
+- E61 (induced, split by an agent 2026-12-01 out of E42 and E43, approved in F16, from R176): a failure with no base verdict goes to whether the change
   touched one of the criterion's inputs.
 
-The record (approved, Q59, revised by the Council, F17 and O55, from R82; and directed, the Council 2026-12-01, Q94,
+The record (approved, Q59, revised by the Council, F17 and O55, from R229; and directed, the Council 2026-12-01, Q94,
 from parent R178): one row per criterion beside the functional spec, holding its ID, the test or eval case it records
 (the edges it covers are read from the case), its verdict, the commit its check ran at, the date, the unsettled
 statements a `holds` rests on, and the hashes of its inputs (parent R196). The inputs are the criterion's spec file, its
@@ -512,11 +512,11 @@ It takes each edge and test verdict exactly as the functional verdicts above dec
 | E60 | passes | one is `known-issue`, a verdict only the Council gives, and the rest as in E46 | passes |
 | E130 | passes | each `holds`, and the judge's verdict on a changed piece is `strained` (E124) | does not pass |
 
-- E46 (induced, from R98, R82, R13, C26 of the criteria governance, revised by an agent with evidence, F20, and by an agent 2026-12-01 from parent R173): only `holds`, `known-failing`, and `known-issue` (E60) pass a gate (parent
+- E46 (induced, from K9, R112, R13, C26 of the criteria governance, revised by an agent with evidence, F20, and by an agent 2026-12-01 from parent R173): only `holds`, `known-failing`, and `known-issue` (E60) pass a gate (parent
   K9).
-- E47 (induced, from R98): a `strained` criterion, an unmet one of a kind per C22, does not pass.
-- E48 (induced, from R98): an `unevaluated` criterion does not pass.
-- E49 (induced, from R98): a `declined` criterion does not pass, and the runner never gives that verdict.
+- E47 (induced, from K9): a `strained` criterion, an unmet one of a kind per C22, does not pass.
+- E48 (induced, from K9): an `unevaluated` criterion does not pass.
+- E49 (induced, from R69): a `declined` criterion does not pass, and the runner never gives that verdict.
 - E50 (directed, P26, confirmed by the Council, Q77, from R92): the gate passes only when the project's verify or test
   script passes.
 - E59 (directed, the Council 2026-12-01, Q92, from parent R172): a `flaky` criterion does not pass.

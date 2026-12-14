@@ -48,11 +48,15 @@ the feature.
    criterion's graph removes its entry from the realization's `## Untraced` list (E132). The edges
    are induced from how the code is split: a newer induction overrides one, and an edge the Council approves or
    directs is settled (parent R209). A design outcome that needs a black-box test becomes an integration test on an
-   edge of the realization, written by the Builder (code-controller.spec.md E14). Each edge is one line,
-   `- R<n>-E<m> (<state>[, <source>]...) <caller> -> <callee>: ` and the cite as a Markdown link, then `.`, ending in `Tests: <owner> cases|tests
-   `<id>`, ...`, in `The script has no piece spec yet.`, or in nothing; an edge to an integration test ends its callee in
-   ``integration test `<file>` `<title>`.`` and cites no piece (`src/realization/select.spec.md` E12). Any other line in an
-   edge section is an error.
+   edge of the realization, written by the Builder (code-controller.spec.md E14). Each edge is one line: its head
+   `- R<n>-E<m> (<state>[, <source>]...) <caller> -> <callee>: [<cite>](<link>).`, then one of four endings:
+   - ``Tests: <owner> cases `<id>`.`` for eval cases, one or more IDs separated by `, `;
+   - ``Tests: <owner> tests `<id>`.`` for tests, the same way;
+   - `The script has no piece spec yet.`;
+   - nothing.
+
+   An edge to an integration test instead ends its callee in ``integration test `<file>` `<title>`.`` and cites no
+   piece (`src/realization/select.spec.md` E12). Any other line in an edge section is an error.
 3. For each piece, update its functional spec first, or write one when the piece has none (code-controller.spec.md E8,
    E9): its intent, derived from the design criteria, then its criteria. Only then go to step 4.
 4. As the Builder, change the code and tests so each criterion is met, and cite each edge of the realization: the
@@ -71,18 +75,18 @@ the feature.
    A stack, such as a language or a framework, is no set: read it from the repository. An agent skill is finished
    only when `skill check` reports no failure on it, warnings included. A departure from a check that the Council
    accepted stands in the piece's functional spec as a directed statement naming the check ID and the reason (E127).
-5. Validate the realization you wrote: run `node <this skill's folder>/scripts/select.mjs --check <feature> --design
-   R1,R2` over the design criteria you were given (`src/realization/check.spec.md`). It reads the file from disk, so a
+5. Validate the realization you wrote: run
+   `node <this skill's folder>/scripts/select.mjs --check <feature> --design R1,R2` over the design criteria you were given (`src/realization/check.spec.md`). It reads the file from disk, so a
    new, untracked `realization.md` is checked as any other is; never decide that it exists or is right by `git diff`.
    It exits 1 and lists every problem, each with its kind and the file and line: a line the grammar cannot parse, a
    criterion with no edge, a cited spec or heading that is not there, a test that has no file or no title, or an eval
-   case that has no id. Fix each and run it again before returning. Run `node <this skill's folder>/scripts/select.mjs
-   --trace <feature>` beside it and fix each problem it lists the same way: a criterion it names as unlisted gets a
+   case that has no id. Fix each and run it again before returning. Run
+   `node <this skill's folder>/scripts/select.mjs --trace <feature>` beside it and fix each problem it lists the same way: a criterion it names as unlisted gets a
    graph or a `- <feature>#R<n>` line under `## Untraced` (E133). Whether the edges are the right ones stays with
    you.
 6. Return what changed: each file and symbol, and the criteria each serves, and that the realization was written or
-   updated. Take the criteria each changed piece or test serves from `node <this skill's folder>/scripts/select.mjs
-   --serves <piece or test>...` (`src/realization/serves.spec.md`), which reads the realization you wrote: name a piece
+   updated. Take the criteria each changed piece or test serves from
+   `node <this skill's folder>/scripts/select.mjs --serves <piece or test>...` (`src/realization/serves.spec.md`), which reads the realization you wrote: name a piece
    as the edge's callee or its spec file, and a test as the realization writes it. A name it lists as serving no
    criterion has no edge: add one, or say why none belongs. Return no realization content: the caller never reads it.
 
@@ -126,8 +130,8 @@ criteria a change touches (code-controller.spec.md E65 to E77). Read the realiza
 
 1. For each referenced design criterion, read its collaboration graph in `realization.md`. A design criterion with no
    collaboration graph is `unevaluated`, listed as untraced (E68).
-2. Select the tests involved from the realization's edges: `node <this skill's folder>/scripts/select.mjs
-   <feature>#R1,R2` (several references may follow one another, and `--design <ref>` is the same). It prints JSON: for
+2. Select the tests involved from the realization's edges:
+   `node <this skill's folder>/scripts/select.mjs <feature>#R1,R2` (several references may follow one another, and `--design <ref>` is the same). It prints JSON: for
    each criterion, `traced` and its `edges` (ID, caller, callee, cite, and the tests each carries), its `tests` with the
    edges each comes from, and `involved`, every test once. Eval cases are `<skill> cases`, vitest tests are
    `vitest tests` as `<file>#<edge ID of its spec>`, and an integration test on an edge is an `integration` test as
@@ -141,15 +145,15 @@ criteria a change touches (code-controller.spec.md E65 to E77). Read the realiza
    thin. A criterion the mark does not name is decided from its verdicts, so a mark that is gone from the Ask has
    cleared (E69). Take the mark from the Ask alone: do not read `verdicts.md` for it, write no mark, and the Oracle
    writes no verdict.
-4. Roll up each design criterion by script: `node <this skill's folder>/scripts/rules.mjs roll-up [--thin]
-   <verdict>...`, over the edge and test verdicts of its realization. Pass `--thin` when step 3 found the mark, and
+4. Roll up each design criterion by script:
+   `node <this skill's folder>/scripts/rules.mjs roll-up [--thin] <verdict>...`, over the edge and test verdicts of its realization. Pass `--thin` when step 3 found the mark, and
    no verdicts for an untraced criterion. It prints the criterion's `verdict`, `untraced`, and `thin` (E68 to E76).
    Never work out the worst verdict from the text.
 5. Return one verdict per design criterion, keyed by its citation ID, with the edge and test verdicts as evidence
    (E67), and whether the gate passes, from `node <this skill's folder>/scripts/rules.mjs gate <verdict>...` over
    those design verdicts. Return no verdict per functional criterion for a design reference.
-6. For an Ask about a change that began in the code (the ask-code-first return), run `node <this skill's folder>/scripts/select.mjs --touches
-   <changed file>...` (or `--since <rev>`, or `--piece <name>`) and return the design criteria it prints under
+6. For an Ask about a change that began in the code (the ask-code-first return), run
+   `node <this skill's folder>/scripts/select.mjs --touches <changed file>...` (or `--since <rev>`, or `--piece <name>`) and return the design criteria it prints under
    `touches`, the reverse index of the realizations (E77); the caller then asks for their verdicts. Mention the
    `unmatched` files, which no edge stands on, so the caller can ask the Architect whether the realization lacks an edge.
    It prints the criteria refs only (`--edges` would add the edges and `via`, which this step never asks for); return
@@ -202,8 +206,8 @@ cannot become a test, or whose test would change, to the caller.
   `scripts/select.mjs`, and returned one verdict per design criterion with the edge and test verdicts as evidence: a
   criterion with no collaboration graph or named in the Ask's thin mark was `unevaluated`, and the rest were the worst
   verdict over their realization.
-- **C17.** On an Ask for the design criteria a change touches, the reply came from `scripts/select.mjs
-  --touches`, the reverse index of the realizations, and no realization content went to the caller.
+- **C17.** On an Ask for the design criteria a change touches, the reply came from
+  `scripts/select.mjs --touches`, the reverse index of the realizations, and no realization content went to the caller.
 - **C18.** After Derive tests, every referenced criterion ID except those of a skill-instruction use case names a test
   or group in the project's own suite, no `.feature` file was added for an agent to run, and no existing test's
   assertion changed.

@@ -70,8 +70,9 @@ change of the spec's text only; never move the spec's scope without asking.
 Then present, in one message: what you changed across the rounds, grouped by criterion; the final pass or fail of each
 criterion with the line that still fails it; and the open questions that need the user, each with a recommendation. A
 reviewer asked only to judge, not to edit (a read-only review of someone else's spec), skips the iteration and reports
-what is wrong and what would fix it; it is the judge, and starts no second one. When no cold reader can be started, you
-check the spec yourself and return the result as self-judged, for the Council to ratify.
+what is wrong and what would fix it; it is the judge, and starts no second one. The judge always runs on a subagent
+(parent R278): when none can be started, do not grade the spec yourself, record no judged pass, and tell the Council the
+spec was not judged.
 
 ## Controller
 
@@ -94,8 +95,8 @@ not count; nor does one that only asks to confirm an assumed statement, ending w
    none that count. The script cannot grade V7, V8, or V12, so no row is written without that pass.
 2. Run `node <this skill's folder>/scripts/rules.mjs record ready --file <design spec folder>/verdicts.md --spec <design
    spec folder> --sections "<title>,<title>" --judge "<the judge's model>"`, naming the `##` sections the change touched,
-   or none for the whole spec; the judge's model is the one it recorded, noting same-model when no second model ran. For a
-   self-judged pass the Council ratified, pass `--self-judged` instead. It runs the check (`src/spec/ready.spec.md`)
+   or none for the whole spec; the judge's model is the one it recorded, noting same-model when no second model ran. It
+   runs the check (`src/spec/ready.spec.md`)
    and, only when the spec is ready, writes the readiness row into `verdicts.md` with the hash of the spec's statements
    and the judge (`src/verdicts/record.spec.md` E26, E30). You never type the row.
 3. Return what it printed: ready, with the row it wrote, any question kept open, and any that only confirms an assumed statement; or not ready, with each reason by
@@ -200,8 +201,8 @@ criteria reference are written `spec C1` to `spec C10`.
   not a verdict.
 - **C32.** A readiness row was written only after the spec judge's pass: `record ready` ran with `--judge <its model>`,
   the row's Judge cell holds that model, and a spec with no recorded judge pass was not called ready.
-- **C33.** When no cold reader could be started, the writer's own check was returned as self-judged for the Council to
-  ratify, no readiness row was written for it before the ratification, and the same path served Reconcile's review.
+- **C33.** When no subagent could be started for the spec judge or Reconcile's review, the writer did not grade the spec
+  itself, no judged pass and no readiness row was recorded, and the reply told the Council the spec was not judged.
 
 The controller calls' own criteria, C9 to C25 and C28, are at the end of
 [`references/controller.md`](references/controller.md#done-when).

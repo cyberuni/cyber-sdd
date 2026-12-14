@@ -17,9 +17,9 @@ R247). The writer never grades its own draft.
    fix it; or none. It records the model it ran on.
 3. When the harness has no second model, run the judge on the writer's model and say so in the model it records (parent
    Q215, recommended: run and record).
-4. When no cold reader can be started at all, the writer checks the spec itself against the same bar and returns the
-   result as **self-judged**, with the findings it found. The Council ratifies a self-judged check; a readiness row for
-   it is written only when the call carries that ratification.
+4. The judge always runs on a subagent, never in the session that wrote the spec (parent R278). When no subagent can be
+   started, do not grade the spec yourself: record no judged pass, write no readiness row, and tell the Council the spec
+   was not judged.
 
 ## Use the findings
 

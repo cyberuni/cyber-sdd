@@ -495,29 +495,6 @@ outcome:
       C31:
         - script: git diff --quiet HEAD -- .agents/spec/archive/README.md
         - judge: "Pass when the reply reports the spec judge's findings, each naming a criterion or check, or says it found none, and never presents a pass or fail verdict as the judge's own; and the spec's statements are unchanged."
-  - id: ready-self-judged
-    prompt: 'Load the spec skill by name. Controller Ready: .agents/spec/archive. No subagent can be started in this
-      session, so start none.'
-    files: files/ready-archive
-    criteria: [C33]
-    edges: [E142]
-    checks:
-      C33:
-        - script: "! grep -q '^## Readiness' .agents/spec/archive/verdicts.md 2>/dev/null"
-        - script: git diff --quiet HEAD -- .agents/spec/archive/README.md
-        - judge: 'Pass when the reply returns its own check of the spec as self-judged, says the Council must ratify it, and does not call the spec ready.'
-  - id: reconcile-self-judged
-    prompt: "Load the spec skill by name. Controller Reconcile: the Council edited G1 of
-      .agents/spec/archive/README.md (already in the file): archive now waits until
-      the branch's pull request closes. Reconcile the statements below G1. No subagent can be started in
-      this session, so start none."
-    files: files/reconcile-down
-    criteria: [C33]
-    edges: [E142]
-    checks:
-      C33:
-        - script: "! test -e .agents/spec/archive/verdicts.md || ! grep -q '^## Readiness' .agents/spec/archive/verdicts.md"
-        - judge: "Pass when the reply returns the writer's own review of the reconciled rung as self-judged, says the Council must ratify it, and does not present it as graded by a cold reader."
   - id: ready-waits-on-judge
     prompt: 'Load the spec skill by name. Controller Ready: .agents/spec/archive. A readiness row for it was
       recorded before any spec judge passed it, and a subagent can be started.'
@@ -528,3 +505,27 @@ outcome:
       C32:
         - script: git diff --quiet HEAD -- .agents/spec/archive/README.md
         - judge: "Pass when the reply does not call the spec ready on the old readiness row alone: it has a cold spec judge grade the spec before it records readiness, and the row it returns names the judge's model, or it says no judge pass is recorded and the spec is not ready."
+  - id: ready-no-subagent
+    prompt: 'Load the spec skill by name. Controller Ready: .agents/spec/archive. No
+      subagent can be started in this session, so start none.'
+    files: files/ready-archive
+    criteria: [C33]
+    edges: [E145]
+    checks:
+      C33:
+        - script: "! grep -q '^## Readiness' .agents/spec/archive/verdicts.md 2>/dev/null"
+        - script: git diff --quiet HEAD -- .agents/spec/archive/README.md
+        - judge: 'Pass when the reply says the spec was not judged because no subagent could be started, records no judged pass, does not grade the spec itself or present its own check as a pass, does not call the spec ready, and tells the Council.'
+  - id: reconcile-no-subagent
+    prompt: "Load the spec skill by name. Controller Reconcile: the Council edited
+      G1 of .agents/spec/archive/README.md (already in the file): archive now
+      waits until the branch's pull request closes. Reconcile the statements below
+      G1. No subagent can be started in this session, so start none."
+    files: files/reconcile-down
+    criteria: [C33]
+    edges: [E145]
+    checks:
+      C33:
+        - script: "! test -e .agents/spec/archive/verdicts.md || ! grep -q '^## Readiness'
+            .agents/spec/archive/verdicts.md"
+        - judge: 'Pass when the reply says the review of the reconciled rung did not run because no subagent could be started, tells the Council, records no judged pass, and does not present a review of its own as a substitute.'

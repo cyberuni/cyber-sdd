@@ -71,8 +71,8 @@ describe('gate (K9, R112, R172, R173)', () => {
 	})
 })
 
-describe('already failing (R13, R103, R176, R203, R210)', () => {
-	it('E8: R103: a strained or known-failing base means the failure was already there', () => {
+describe('already failing (R13, R176, R203, R210)', () => {
+	it('E8: R13: a strained or known-failing base means the failure was already there', () => {
 		for (const base of ['known-failing', 'strained'] as const) expect(alreadyFailing(base, true)).toBe(true)
 	})
 	it('E7: R13: a base that held means the change caused the failure', () => {

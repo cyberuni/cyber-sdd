@@ -55,7 +55,7 @@ export type GateDecision = GateResult & { rows?: NextRow[]; scriptFailed?: true 
 // The verdict a criterion had at the change's base: a verdict, or `none` when no row exists or the row is stale (R176).
 export type BaseVerdict = Verdict | 'none'
 
-// R13, R103, R176, R203, R210: a failure is already there when it was not holding at the base; with no base verdict
+// R13, R176, R203, R210: a failure is already there when it was not holding at the base; with no base verdict
 // (none, or a stale `unevaluated` row), when the change touched none of the criterion's inputs. A `flaky` base is not
 // already failing: the reruns decide, and a failure on every rerun is charged to the change (R203). A `known-issue` or
 // `declined` base is, since the Council already accepted that failure (R210).

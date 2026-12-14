@@ -96,7 +96,7 @@ export function parseInputs(cell: string): InputHash[] {
 
 export type Staleness = { stale: boolean; unknown: boolean; changed: string[] }
 
-// R82, R176, R196: a row stands only while every recorded input still hashes as recorded. A row with no hashes, such
+// R176, R196: a row stands only while every recorded input still hashes as recorded. A row with no hashes, such
 // as a commit-only row written before R196, cannot be checked: it is stale and unknown, so it reads `unevaluated`.
 export function staleness(root: string, recorded: readonly InputHash[]): Staleness {
 	if (recorded.length === 0) return { stale: true, unknown: true, changed: [] }

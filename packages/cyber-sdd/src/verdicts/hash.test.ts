@@ -139,7 +139,7 @@ describe('the Inputs cell (R196)', () => {
 	})
 })
 
-describe('staleness by hashes (R82, R176, R196)', () => {
+describe('staleness by hashes (R176, R196)', () => {
 	it('E4: a row whose inputs hash as recorded stands', () => {
 		put('a.md', 'x')
 		expect(staleness(root, hashInputs(root, ['a.md']))).toEqual({ stale: false, unknown: false, changed: [] })

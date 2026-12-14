@@ -1,9 +1,9 @@
-#!/usr/bin/env node
 // Flags `implement` used with a controller's call shape in the package's skills and specs (parent R223).
-// Usage: call-shape.mjs [--json] [<folder>...]  (default: skills, .agents/spec, and src, at the package root)
+// Usage: tsx src/call-shape/check-call-shape.ts [--json] [<folder>...]  (default: skills, .agents/spec, and src, at the package root)
+// Run at the package root as `pnpm check:call-shape`. It is the repository's check, so no skill ships it.
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
-import { type Finding, findCallShapes } from '../../call-shape/call-shape.js'
+import { type Finding, findCallShapes } from './call-shape.js'
 
 const skipped = new Set(['node_modules', 'dist', 'files', 'accepted'])
 

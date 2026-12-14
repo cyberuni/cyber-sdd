@@ -10,10 +10,12 @@ tests:
 
 # Uncovered edges: the decision-graph edges no test or eval names
 
-The functional spec of the script `check:edges` runs as `scripts/uncovered-edges.mjs` (parent R167, R168, R194). A
+The functional spec of the script `check:edges` runs from its source, `src/edges/uncovered-edges.ts` (parent R167, R168,
+R194). It is the repository's check, and no skill runs it, so no skill ships it (moved out of the `code-controller`
+skill's `scripts/` by an agent 2026-12-14 to fix J138; was: `scripts/uncovered-edges.mjs`). A
 functional spec's criteria are its tests, and the chain inside it runs from the decision graph's edges to the tests that
 cover them (parent R168). Whether each edge has a test that names it needs no judgment, so it is its own piece, with its
-code in `src/edges/` (`parse-graph.ts`, `coverage.ts`) and its entry in `src/skill-scripts/code/uncovered-edges.ts`,
+code in `src/edges/` (`parse-graph.ts`, `coverage.ts`) and its entry in `src/edges/uncovered-edges.ts`,
 and its criteria in its vitest tests (parent R194). It reads files and edits nothing. The same two modules serve the
 piece-spec test (`piece-spec.test.ts`), which holds every piece spec under `src/` to the same rule with its vitest titles
 as the coverage source. A vitest test can also cover an edge of a skill's functional spec when the test decides exactly
@@ -29,7 +31,7 @@ what the edge says; its title then names the spec as well as the edge (parent R2
 
 - **Trigger:** `pnpm check:edges`, as part of `verify`, or a Builder checking its work.
 - **Entry node:** `U` in the edges flowchart.
-- **Entry points:** `uncovered-edges.mjs [--json] [<skill folder>...]` (primary), run at the package root.
+- **Entry points:** `uncovered-edges.ts [--json] [<skill folder>...]` (primary), run by `tsx` at the package root.
 - **Inputs:** skill folders (by default every `skills/*/` folder holding a `*.spec.md`), each functional spec in them,
   the `evals.yaml` files under their `evals/` folder, and the `*.test.ts` files under `src/`.
 - **Success:** for each spec, its declared edges, the uncovered ones, and the unknown ones, as lines or as JSON; exit 0

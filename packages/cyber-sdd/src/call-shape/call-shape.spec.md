@@ -8,11 +8,13 @@ tests:
 
 # Call shape: the workflow `implement` is never called as a controller
 
-The functional spec of the script `check:call-shape` runs as `scripts/call-shape.mjs` of the `code` skill (parent R223,
-R194; `skills/skills.spec.md` R8). The name `implement` was the controller's until 9ea62b95 and is the workflow's since
+The functional spec of the script `check:call-shape` runs from its source, `src/call-shape/check-call-shape.ts` (parent
+R223, R194; `skills/skills.spec.md` R8). It is the repository's check, and no skill runs it, so no skill ships it (moved
+out of the `code-controller` skill's `scripts/` by an agent 2026-12-14 to fix J138; was: `scripts/call-shape.mjs` of
+the `code` skill). The name `implement` was the controller's until 9ea62b95 and is the workflow's since
 R223; the workflow is called by name only and takes none of a controller's call shapes, Write, Ask, or Reconcile. Whether
 a line addresses one of those shapes to `implement` needs no judgment, so it is its own piece, with its code in
-`src/call-shape/call-shape.ts` and its entry in `src/skill-scripts/code/call-shape.ts`, and its criteria in its vitest
+`src/call-shape/call-shape.ts` and its entry in `src/call-shape/check-call-shape.ts`, and its criteria in its vitest
 tests. It reads files and edits nothing. Whether a line it does not flag still treats the workflow as a controller stays
 with the Oracle.
 
@@ -25,7 +27,7 @@ with the Oracle.
 
 - **Trigger:** `pnpm check:call-shape`, as part of `verify`.
 - **Entry node:** `L` in the call-shape flowchart.
-- **Entry points:** `call-shape.mjs [--json] [<folder>...]` (primary), run at the package root; `findCallShapes(text,
+- **Entry points:** `check-call-shape.ts [--json] [<folder>...]` (primary), run by `tsx` at the package root; `findCallShapes(text,
   file)` of `src/call-shape/`.
 - **Inputs:** the Markdown files under `skills/`, `.agents/spec/`, and `src/`, or under the folders given, leaving out
   `node_modules`, `dist`, eval fixtures (`files/`), eval records (`accepted/`), and `CHANGELOG.md`.

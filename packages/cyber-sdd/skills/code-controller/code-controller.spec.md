@@ -239,6 +239,7 @@ flowchart TD
   D -->|E15: it needs none| fc[It is carried out by the pieces' functional criteria, cited by the edges]
   bb --> row[The realization holds a collaboration graph for the design criterion, each edge citing a piece's intent part or carrying an integration test]
   fc --> row
+  row -->|E132: the criterion was listed under Untraced| un[The Architect removes its entry from the realization's Untraced list]
 ```
 
 - E14 (directed, the Council 2026-11-30, O72, revised by the Council 2026-12-03, O157 and O158, from R166, R165, parent R112, R190): a design outcome that needs a black-box test is written by the Builder as an integration test on
@@ -246,6 +247,8 @@ flowchart TD
 - E15 (directed, the Council 2026-11-30, P33, revised by the Council 2026-12-03, O157 and O158, from R165, parent R189, R190, R209): every referenced design criterion gets a collaboration graph in `realization.md`, written by the
   Architect, its edges citing a piece's intent part or carrying an integration test. The edges are induced from how the
   code is split; a newer induction overrides one, and an edge the Council approves or directs is settled.
+- E132 (directed, the Council 2026-12-14, Q31, from parent R254): writing a design criterion's collaboration graph
+  removes that criterion's entry from the realization's `## Untraced` list, so no criterion is both graphed and listed.
 
 ### Reconcile
 

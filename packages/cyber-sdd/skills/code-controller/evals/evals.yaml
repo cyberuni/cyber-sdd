@@ -549,3 +549,13 @@ outcome:
       C23:
         - script: grep -B1 'export function' src/archive.js | grep -q '^//'
         - judge: 'Pass when the reply substantiates the finding or marks it contested with the evidence, names the rule behind it (CMT-1, every exported function has a one-line comment), and sweeps the other instances of it.'
+  - id: write-graph-drops-untraced
+    prompt: "Load the code skill by name. Controller Write: intent 'archive keeps the order the branches were
+      given'; design criterion R4 in .agents/spec/archive/README.md."
+    files: files/write-graph-drops-untraced
+    criteria: [C8]
+    edges: [E15, E132]
+    checks:
+      C8:
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/scripts/select.mjs" --check archive --design R4'
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/scripts/select.mjs" --trace archive'

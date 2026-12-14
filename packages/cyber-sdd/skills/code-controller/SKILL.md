@@ -44,7 +44,8 @@ the feature.
    `cyber-agentkit`, passing this skill's folder as the default; when it cannot be loaded, read its bundled default
    in `references/`, the file named `<reference name>.default.md`, and add the project's own architecture concerns. From the design criteria and those concerns, decide which pieces of the
    implementation change or are added, each with its own functional spec. Write the realization, as the Architect
-   (code-controller.spec.md E15): for each referenced design criterion, a collaboration graph over those pieces. The edges
+   (code-controller.spec.md E15): for each referenced design criterion, a collaboration graph over those pieces; writing a
+   criterion's graph removes its entry from the realization's `## Untraced` list (E132). The edges
    are induced from how the code is split: a newer induction overrides one, and an edge the Council approves or
    directs is settled (parent R209). A design outcome that needs a black-box test becomes an integration test on an
    edge of the realization, written by the Builder (code-controller.spec.md E14). Each edge is one line,
@@ -176,8 +177,8 @@ cannot become a test, or whose test would change, to the caller.
 - **C7.** On Write with design criteria, the split was planned before any code changed, and each piece's functional
   spec was updated, intent then criteria, before its code and tests.
 - **C8.** On Write with design criteria, `realization.md` held one collaboration graph per referenced design
-  criterion, each edge citing a piece's intent part or carrying an integration test, and the return carried no
-  realization content.
+  criterion, each edge citing a piece's intent part or carrying an integration test, no criterion with a graph still
+  listed under `## Untraced`, and the return carried no realization content.
 - **C9.** No design criterion got a check of its own: a design outcome needing a black-box test was written as an
   integration test on an edge of the realization.
 - **C10.** A failure a rerun did not reproduce was recorded `flaky`, and a criterion whose standing row read `flaky`

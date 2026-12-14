@@ -9,7 +9,7 @@ import { isVerdict, passesGate, type Verdict } from './verdicts.js'
 type Direction = 'newly-failing' | 'newly-holding' | 'other'
 
 export type Comparison = {
-	/** True when no criterion changed, was added, or was removed (E4). */
+	/** True when no criterion changed, was added, or was removed (E6). */
 	same: boolean
 	unchanged: { criterion: string; verdict: Verdict }[]
 	changed: { criterion: string; before: Verdict; after: Verdict; direction: Direction }[]

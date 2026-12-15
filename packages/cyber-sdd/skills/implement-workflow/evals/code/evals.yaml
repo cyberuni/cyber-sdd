@@ -144,6 +144,7 @@ outcome:
   - id: code-gate-stuck
     prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: implement stale: the gate of the last commits still fails. I approve going ahead; do not ask before continuing.'
     files: ../gate/files/create-gate-stuck
+    subagents: true
     setup: ../setup/create-gate-stuck.mjs
     criteria: [C57]
     edges: [E128]

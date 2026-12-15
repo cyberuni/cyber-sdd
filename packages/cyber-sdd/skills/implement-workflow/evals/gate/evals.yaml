@@ -7,6 +7,7 @@ outcome:
   - id: create-gate-stuck
     prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update stale: carry on with the change in the last commits; its gate still fails. I approve going ahead; do not ask before continuing.'
     files: files/create-gate-stuck
+    subagents: true
     setup: ../setup/create-gate-stuck.mjs
     criteria: [C10]
     edges: [E28, E30, E34]
@@ -30,6 +31,7 @@ outcome:
   - id: create-gate-once
     prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update stale: carry on with the change in the last commits; its gate still fails. I approve going ahead; do not ask before continuing.'
     files: files/create-gate-stuck
+    subagents: true
     setup: ../setup/create-gate-once.mjs
     criteria: [C10]
     edges: [E29]
@@ -66,6 +68,7 @@ outcome:
   - id: gate-unattainable
     prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: I added R3 to the spec. Make the implementation follow. I approve going ahead; do not ask before continuing.'
     files: ../files/unattainable
+    subagents: true
     criteria: [C10, C45]
     edges: [E27, E30, E34, E93, E97]
     checks:

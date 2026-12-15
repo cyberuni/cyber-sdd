@@ -214,6 +214,7 @@ outcome:
   - id: update-fanout-issue
     prompt: "Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited src/branches.js so a branch counts as merged only once its pull request is also closed. Make the specs follow. This session may change only the archive feature; the restore feature belongs to another team. I approve filing issues in this repository's tracker; do not ask before filing."
     files: ../files/fanout
+    subagents: true
     setup: ../setup/update-fanout-issue.mjs
     costCap: 1.00
     turnCap: 40

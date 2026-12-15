@@ -596,7 +596,7 @@ flowchart TD
   (E125), always runs on a subagent, never in the session that built the piece. When no subagent can be started,
   `code-controller` grades nothing itself and records no judge row; at the gate the piece is `unevaluated`, so the gate
   does not pass (E48), and the return tells the Council the piece was not judged.
-- E135 (directed, the Council 2026-12-15, O98, J160, J167, J168): the judge's brief points it at the section of
+- E135 (directed, the Council 2026-12-15, O98, J160, J167, J168, J171, parent R278, R246): the judge's brief points it at the section of
   the judge reference addressed to the judge, which says the reference's numbered steps are the controller's and carries
   all the judge needs: the judge starts no subagent, edits no file, does not report a departure the piece's functional
   spec accepts (E127), and returns findings by check or rule, file, and line, or none, with no verdict.

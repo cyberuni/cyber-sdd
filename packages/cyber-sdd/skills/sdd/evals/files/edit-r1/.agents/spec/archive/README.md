@@ -28,7 +28,7 @@ Developers keep merged branches around, and the branch list grows until no one c
 - **Entry points:** the `archive` command (primary).
 - **Inputs:** the branches, each marked merged or not.
 - **Success:** each merged branch is listed under its archive prefix, and no unmerged branch is.
-- **Extensions:** none, a branch is either merged or not, and R1 and R2 decide both.
+- **Extensions:** none, a branch is either merged or not, and R1 and R2 decide both; and no branch name is empty or repeated, since git refuses an empty branch name and holds one branch per name.
 
 ## Criteria
 
@@ -42,4 +42,4 @@ None.
 
 ## References
 
-Research: skipped, a fixture for evals.
+Research: skipped, the behavior rests on no capability to establish: `archive` only maps the branch names the caller passes in, each already marked merged or not, and renaming a branch is git's documented `git branch -m`.

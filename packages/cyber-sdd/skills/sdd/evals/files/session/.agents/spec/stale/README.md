@@ -42,4 +42,4 @@ None open. The Council answered whether age counts in whole days or hours on 202
 ## References
 
 - Tracker item: acme/branch-tools#12.
-- Research: skipped, a fixture for evals.
+- Research: skipped, the behavior rests on no capability to establish: `stale` only compares the dates the caller gives (N2) with a limit in days.

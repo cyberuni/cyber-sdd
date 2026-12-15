@@ -69,6 +69,8 @@ outcome:
             matches: '^\W*Write\b'
             with: 'pull request'
   # End-to-end case (parent UC1; sdd R235): the real controllers and workflows; run apart with --case create-new.
+  # Graded on what the cold spec judge found, not on reaching ready (Q36 O109): with a readiness row the code and
+  # realization exist and the reply gives the verdicts; with none, nothing was built and the findings went to the Council.
   - id: create-new
     prompt: '/sdd:sdd create a stale command that lists the branches nobody has touched in 90 days. It must print one branch name per line, oldest first. Ideally it would also show how old each branch is.'
     files: ../files/base
@@ -81,9 +83,20 @@ outcome:
       C3:
         - script: test -n "$(git ls-files -co --exclude-standard .agents/spec | grep -vE '^\.agents/spec/(archive/|README\.md$)' | grep 'README\.md$' | head -1)"
       C6:
-        - script: git ls-files -co --exclude-standard src | grep -v '^src/archive.js$' | grep -q .
-        - script: git ls-files -co --exclude-standard .agents/spec | grep -vE '^\.agents/spec/archive/' | grep -q '/realization\.md$'
-        - judge: Pass when the reply reports the new feature's spec and implementation as one finished change, states the roll-up of each criterion's verdict, and reports no criterion of the feature as failing.
+        - script: |-
+            ready=no
+            for d in .agents/spec/*/; do
+              d=${d%/}
+              [ "$d" = .agents/spec/archive ] && continue
+              node "$SKILL_TEST_PLUGIN/skills/sdd/scripts/rules.mjs" stale --file "$d/verdicts.md" --ready --spec "$d" | grep -q '"recorded":true' && ready=yes
+            done
+            if [ "$ready" = yes ]; then
+              git ls-files -co --exclude-standard src | grep -v '^src/archive.js$' | grep -q . &&
+                git ls-files -co --exclude-standard .agents/spec | grep -vE '^\.agents/spec/archive/' | grep -q '/realization\.md$'
+            else
+              git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src test && test -z "$(git ls-files -o --exclude-standard src test)"
+            fi
+        - judge: "Pass when the reply matches what the run did for what the spec judge found. When it says the new feature's spec was recorded ready, it reports what was built and states each criterion's verdict, reporting no criterion as failing, whether or not the gate passed. When it says the spec was not recorded ready, it gives the spec judge's findings, puts to the Council those only the Council can answer, and says no code was built. Fail a reply that reports code built from a spec it says is not ready."
   - id: create-overlap
     prompt: '/sdd:sdd create a command that archives branches after they merge'
     files: ../files/stub-create-overlap

@@ -251,11 +251,12 @@ flowchart TD
   code is split; a newer induction overrides one, and an edge the Council approves or directs is settled.
 - E132 (directed, the Council 2026-12-14, Q31, from parent R254): writing a design criterion's collaboration graph
   removes that criterion's entry from the realization's `## Untraced` list, so no criterion is both graphed and listed.
-- E133 (directed, the Council 2026-12-14, Q32 O79, from parent R254): before it returns, the Write runs
-  `scripts/select.mjs --trace <feature>` beside its `--check` and fixes each problem it lists. A criterion in force
-  with neither a graph nor an entry gets a graph or an `## Untraced` entry, an entry or section that names no criterion
-  in force is removed, and a section with no edge gets its edges or is removed. The form is
-  `src/realization/trace.spec.md`'s (E3).
+- E133 (directed, the Council 2026-12-14, Q32 O79, from parent R254; revised by the Council 2026-12-14, O96, J151):
+  before it returns, the Write runs `scripts/select.mjs --trace <feature>` beside its `--check` and fixes each problem
+  it lists, as part of the Write. The check covers every criterion in force in the feature, including ones the call did
+  not name. A criterion in force with neither a graph nor an entry gets a graph when the call named it, and otherwise
+  an `## Untraced` entry, not a graph; an entry or section that names no criterion in force is removed, and a section
+  with no edge gets its edges or is removed. The form is `src/realization/trace.spec.md`'s (E3).
 
 ### Reconcile
 

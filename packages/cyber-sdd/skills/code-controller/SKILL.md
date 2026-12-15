@@ -60,7 +60,7 @@ the feature.
 3. For each piece, update its functional spec first, or write one when the piece has none (code-controller.spec.md E8,
    E9): its intent, derived from the design criteria, then its criteria. Only then go to step 4.
 4. As the Builder, change the code and tests so each criterion is met, and cite each edge of the realization: the
-   called piece's intent part, or the integration test. Change nothing the criteria do not reach. Build each piece by
+   called piece's intent part, or the integration test. Change nothing the criteria do not reach, beyond step 5's trace fixes. Build each piece by
    the Build half of the reference its set and variant name, `sdd.builder.<set>[.<variant>]`, loading it with the
    `reference` skill of `cyber-agentkit`, or, when that cannot run, reading its bundled default; the Grade half is what
    the gate's judge grades the piece by (E122):
@@ -81,9 +81,10 @@ the feature.
    It exits 1 and lists every problem, each with its kind and the file and line: a line the grammar cannot parse, a
    criterion with no edge, a cited spec or heading that is not there, a test that has no file or no title, or an eval
    case that has no id. Fix each and run it again before returning. Run
-   `node <this skill's folder>/scripts/select.mjs --trace <feature>` beside it and fix each problem it lists the same way: a criterion it names as unlisted gets a
-   graph or a `- <feature>#R<n>` line under `## Untraced` (E133). Whether the edges are the right ones stays with
-   you.
+   `node <this skill's folder>/scripts/select.mjs --trace <feature>` beside it and fix each problem it lists the same way, as part of
+   this Write: it covers every criterion in force in the feature, including ones the call did not name. A criterion it
+   names as unlisted gets its graph when the call named it, and otherwise a `- <feature>#R<n>` line under `## Untraced`,
+   not a graph (E133). Whether the edges are the right ones stays with you.
 6. Return what changed: each file and symbol, and the criteria each serves, and that the realization was written or
    updated. Take the criteria each changed piece or test serves from
    `node <this skill's folder>/scripts/select.mjs --serves <piece or test>...` (`src/realization/serves.spec.md`), which reads the realization you wrote: name a piece

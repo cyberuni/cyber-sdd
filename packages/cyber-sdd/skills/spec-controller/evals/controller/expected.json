@@ -1,14 +1,14 @@
 {
 	"version": 2,
 	"skill": "spec-controller",
-	"at": "2026-12-15T07:11:27.958Z",
+	"at": "2026-12-15T08:59:05.718Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "not run: the test ran with --no-baseline",
 	"model": "mid",
 	"judge": "mid",
-	"cost": 22.6721,
+	"cost": 22.3443,
 	"totalRuns": 158,
 	"totalsFrom": {
 		"runs": [
@@ -16,7 +16,8 @@
 			"2026-12-15T05:15:12.031Z",
 			"2026-12-15T06:59:51.948Z",
 			"2026-12-15T07:04:10.566Z",
-			"2026-12-15T07:11:27.958Z"
+			"2026-12-15T07:11:27.958Z",
+			"2026-12-15T08:59:05.718Z"
 		],
 		"entries": 51
 	},
@@ -1305,12 +1306,12 @@
 		"ready-judge-findings-only": {
 			"scope": "controller",
 			"status": "pass",
-			"passed": 3,
+			"passed": 2,
 			"ran": 3,
 			"criteria": {
 				"C31": {
 					"status": "pass",
-					"passed": 3,
+					"passed": 2,
 					"ran": 3
 				}
 			},
@@ -1319,16 +1320,16 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 1.0847,
-					"max": 0.5533,
-					"input": 900971,
-					"output": 25444,
-					"durationMs": 219946
+					"total": 0.7495,
+					"max": 0.2632,
+					"input": 771645,
+					"output": 16107,
+					"durationMs": 133161
 				}
 			},
-			"at": "2026-12-15T07:04:10.566Z",
+			"at": "2026-12-15T08:59:05.718Z",
 			"hashes": {
-				"case": "sha256:35b1288bd2800159f130e07046e5b18e9a860d147876723dbc9e30f0eed2824b",
+				"case": "sha256:5c0e8f855d37308dfdffdacb2fcdb45867249a2bbe03cbfca3b0aa33cb2703b6",
 				"scope": "sha256:c52f445f929bfd67a2a7386a8ab89dbcccabebf2af7e66337093ceb96a4a37ea"
 			}
 		},
@@ -1379,16 +1380,16 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.2329,
-					"max": 0.0874,
-					"input": 168789,
-					"output": 2139,
-					"durationMs": 26572
+					"total": 0.2403,
+					"max": 0.0962,
+					"input": 173014,
+					"output": 1431,
+					"durationMs": 33428
 				}
 			},
-			"at": "2026-12-15T07:11:27.958Z",
+			"at": "2026-12-15T08:59:05.718Z",
 			"hashes": {
-				"case": "sha256:7509f92b941a264b0d7ad99483f1029e09e908fc624dec6961fae1115b7fac36",
+				"case": "sha256:ba161e46575d0bedfba709dccb9caecea4646d8ec2b2669911c5a4fc53614086",
 				"scope": "sha256:c52f445f929bfd67a2a7386a8ab89dbcccabebf2af7e66337093ceb96a4a37ea"
 			}
 		},

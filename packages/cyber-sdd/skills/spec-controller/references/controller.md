@@ -105,7 +105,7 @@ Receives the intent and references to the criteria above. Write each placed part
 following the Write mode. Each statement cites where the words are (a commit, an issue, or the session) and quotes the
 words that decided its state, such as "likely" or "must". Write each line in the statement form `- <ID> (<state>[, <source>]…) <text>` (parent R199) with the
 next free ID from `rules.mjs next-id`, and run `node <this skill's folder>/scripts/rules.mjs lint <the spec file>` on what you wrote: it lists each malformed
-statement with its line (`src/spec/statement.spec.md`), and you fix each line this call wrote; report any other malformed line without changing it. Return what you wrote. Only the session that talks with the
+statement with its line (`src/spec/statement.spec.md`), and you fix each line this call wrote; report any other malformed line without changing it. Return what you wrote, and return each cause and method the words named for `code-controller`, tentative, a cause even when you also wrote it under Causes. Only the session that talks with the
 Council writes approved, directed, or tentative statements; a subagent writes induced or assumed ones and returns the
 rest for the session.
 

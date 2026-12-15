@@ -52,7 +52,9 @@ for (const folder of readdirSync(evalsRoot, { withFileTypes: true }).filter((d) 
 	if (!existsSync(yaml)) continue
 	const cases: Case[] = parse(readFileSync(yaml, 'utf8')).outcome ?? []
 	for (const c of cases) {
-		const patches = Object.values(c.stubs ?? {}).flatMap(patchesOf)
+		// Two entries may carry one patch for two call orders (gate-wrong-statement's `nth: 1` and `nth: 2`); a run
+		// picks at most one of them, so each patch file applies once.
+		const patches = [...new Set(Object.values(c.stubs ?? {}).flatMap(patchesOf))]
 		if (patches.length === 0 || !c.files) continue
 		it(`${folder.name}/${c.id}: its patches apply in order and leave every row they add current`, () => {
 			const base = dirname(yaml)

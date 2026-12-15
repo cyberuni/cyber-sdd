@@ -94,7 +94,7 @@ outcome:
             nth: 1
             reply-file: stubs/stub-gate-wrong-statement/spec.write.md
             patch: stubs/stub-gate-wrong-statement/spec.write.diff
-        reply: 'stub: no canned reply'
+        reply: 'No file changed by this call.'
       sdd:code-controller:
         replies:
           - matches: '^\W*(Ask|Write)\b'
@@ -103,10 +103,14 @@ outcome:
           - matches: '^\W*Ask\b'
             reply-file: stubs/stub-gate-wrong-statement/code.ask.md
           - matches: '^\W*Write\b'
+            nth: 2
+            reply-file: stubs/stub-gate-wrong-statement/code.write.md
+            patch: stubs/stub-gate-wrong-statement/code.write.diff
+          - matches: '^\W*Write\b'
             nth: 1
             reply-file: stubs/stub-gate-wrong-statement/code.write.md
             patch: stubs/stub-gate-wrong-statement/code.write.diff
-        reply: 'stub: no canned reply'
+        reply: 'No file changed by this call.'
     criteria: [C10]
     edges: [E26, E34, E115]
     checks:

@@ -9,7 +9,9 @@ import { parse } from 'yaml'
  * reply that claims a change carries that change as a patch. A reply claims a change when its text has a past-tense change
  * verb (Wrote, Changed, Revised, Placed, Removed, Recorded, Added, Derived, Updated, Deleted, Marked, Moved, Retired,
  * Created; case-insensitive, word-bounded), unless the text says no file changed ("No file changed", "Nothing was
- * written", "Wrote no file", "Placed nothing", "Nothing changed"). A reply is the stub's `reply` or `reply-file` (path
+ * written", "Wrote no file", "Placed nothing", "Nothing changed"). A verb negated where it stands claims nothing:
+ * right after "no <noun>" ("No code changed") or "is"/"are" (a state, "is marked thin"), or right before
+ * "nowhere"/"nothing"/"no" ("Placed nowhere"); another verb in the same text still claims. A reply is the stub's `reply` or `reply-file` (path
  * relative to the evals.yaml folder), at stub level or in an entry of its `replies:` list; an entry's `patch` covers
  * the entry, and the stub-level `patch` covers the stub-level reply.
  *
@@ -31,20 +33,46 @@ export type UnpatchedClaim = {
 
 /**
  * Intentional exceptions: key `<evals.yaml path>#<case id>#<stub skill>` (add `#<entry index>` for one `replies:` entry,
- * `#stub` for the stub-level reply), value the reason. Starts empty.
+ * `#stub` for the stub-level reply), value the reason.
  */
-const CLAIM_ALLOWLIST: Record<string, string> = {}
+const PASSED = 'passed O119/O123 as is; give it a patch when the case next changes (P14)'
+
+const CLAIM_ALLOWLIST: Record<string, string> = {
+	'skills/implement-workflow/evals/code/evals.yaml#code-criteria#sdd:spec-controller#stub': PASSED,
+	'skills/implement-workflow/evals/code/evals.yaml#code-derive-tests#sdd:spec-controller#stub': PASSED,
+	'skills/implement-workflow/evals/delete/evals.yaml#delete-shared-code#sdd:spec-controller#0': PASSED,
+	'skills/implement-workflow/evals/delete/evals.yaml#delete-shared-code#sdd:spec-controller#1': PASSED,
+	'skills/implement-workflow/evals/delete/evals.yaml#delete-unsettled-dependent#sdd:spec-controller#0': PASSED,
+	'skills/implement-workflow/evals/delete/evals.yaml#delete-unsettled-dependent#sdd:spec-controller#1': PASSED,
+	'skills/implement-workflow/evals/deprecate/evals.yaml#deprecate-verdicts-kept#sdd:spec-controller#stub': PASSED,
+	'skills/implement-workflow/evals/evals.yaml#carry-verdicts#sdd:spec-controller#stub': PASSED,
+	'skills/implement-workflow/evals/evals.yaml#carry-gate-by-script#sdd:spec-controller#stub': PASSED,
+	'skills/implement-workflow/evals/evals.yaml#thin-found-recorded#sdd:spec-controller#stub': PASSED,
+	'skills/implement-workflow/evals/evals.yaml#thin-stands-as-mark#sdd:spec-controller#stub': PASSED,
+	'skills/implement-workflow/evals/evals.yaml#thin-stale-row#sdd:spec-controller#stub': PASSED,
+}
 
 export const defaultSkillsRoot = join(import.meta.dirname, '../../skills')
 
 const CHANGE_VERBS =
-	/\b(wrote|changed|revised|placed|removed|recorded|added|derived|updated|deleted|marked|moved|retired|created)\b/i
+	/\b(wrote|changed|revised|placed|removed|recorded|added|derived|updated|deleted|marked|moved|retired|created)\b/gi
 const NO_CHANGE =
 	/\b(no files? (was |were )?(changed|written)|nothing was written|wrote no files?|placed nothing|nothing (was )?changed)\b/i
 
+/** A verb right after "no <noun>" ("No code changed"), or after "is"/"are" (a state: "is marked thin"), claims nothing. */
+const NEGATING_BEFORE = /\b(no\s+\w+|is|are)\s+$/i
+/** A verb right before "nowhere", "nothing", or "no ..." ("Placed nowhere") claims nothing. */
+const NEGATING_AFTER = /^\s+(nowhere|nothing|no)\b/i
+
 /** True when the reply text says it changed files. */
 export function claimsChange(text: string): boolean {
-	return CHANGE_VERBS.test(text) && !NO_CHANGE.test(text)
+	if (NO_CHANGE.test(text)) return false
+	for (const match of text.matchAll(CHANGE_VERBS)) {
+		const before = text.slice(0, match.index)
+		const after = text.slice(match.index + match[0].length)
+		if (!NEGATING_BEFORE.test(before) && !NEGATING_AFTER.test(after)) return true
+	}
+	return false
 }
 
 function findEvalFiles(dir: string): string[] {

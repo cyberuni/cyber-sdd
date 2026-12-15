@@ -39,6 +39,18 @@ describe('stub replies that claim a change', () => {
 		expect(claimsChange('Ask: which command?')).toBe(false)
 	})
 
+	it('does not count a verb negated where it stands, but still flags another claim in the text', () => {
+		expect(claimsChange('Induced a statement. Placed nowhere; for spec.')).toBe(false)
+		expect(claimsChange('Revised nothing.')).toBe(false)
+		expect(claimsChange('The reword is conservative: no statement changed in meaning.')).toBe(false)
+		expect(claimsChange('No code changed: src/archive.js still returns it.')).toBe(false)
+		expect(claimsChange('Recorded the verdicts of archive. No statement changed.')).toBe(true)
+		expect(claimsChange('No code changed; Placed archive#R3.')).toBe(true)
+		expect(claimsChange('archive#R1: unevaluated, the collaboration is marked thin.')).toBe(false)
+		expect(claimsChange('The rows are recorded in verdicts.md.')).toBe(false)
+		expect(claimsChange('Marked archive thin.')).toBe(true)
+	})
+
 	it('resolves reply-file relative to the evals.yaml folder, in nested suites', () => {
 		const root = plant({
 			'a/evals/n/evals.yaml': suite('        reply-file: stubs/r.md'),

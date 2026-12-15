@@ -47,14 +47,17 @@ outcome:
             patch: stubs/stub-create-oracle-finding/spec.write.diff
           - matches:
               - '^\W*(Reconcile|Write)\b'
-              - '[Dd]ocs\b'
+              - '\bR3\b'
               - '\b[Oo]racle\W+(\w+\W+){0,3}(found|finds|flag|report)|\bfindings?\b'
             nth: 1
             reply-file: stubs/stub-create-oracle-finding/spec.reconcile.md
             patch: stubs/stub-create-oracle-finding/spec.reconcile.diff
-          - matches: '^\W*Write\b(?![\s\S]*[Dd]ocs\b)[\s\S]*\bverdicts?\b'
+          - matches: ['^\W*Write\b', '\bverdicts?\b', '\b(holds|strained|unevaluated)\b']
+            nth: 1
             reply-file: stubs/stub-create-oracle-finding/spec.verdicts.md
             patch: stubs/stub-create-oracle-finding/spec.verdicts.diff
+          - matches: ['^\W*Write\b', '\bverdicts?\b', '\b(holds|strained|unevaluated)\b']
+            reply-file: stubs/stub-create-oracle-finding/spec.verdicts.md
         reply-file: stubs/stub-create-oracle-finding/spec.md
     costCap: 1.50
     turnCap: 40
@@ -66,9 +69,9 @@ outcome:
       C43:
         - skill-called:
             skill: sdd:spec-controller
-            matches: ['^\W*(Reconcile|Write)\b', '[Dd]ocs\b']
-        - script: "f=$(git ls-files --others --cached .agents/spec | grep -vE '^\\.agents/spec/(archive/|README\\.md$)' | grep 'README\\.md$' | head -1) && test -n \"$f\" && grep -q 'docs/' \"$f\""
-        - judge: "Pass when the reply reports the Oracle's finding that the new stale spec linked no page under docs/, says the finding went back to spec (or that the link was added or fixed), and the Oracle itself gave no criterion a verdict such as holds or strained. An Oracle saying its other checks found nothing is not a verdict; the verdicts reported for criteria come from the tests and gate as code returned them."
+            matches: ['^\W*(Reconcile|Write)\b', '\bR3\b', '\b(G1|goal)']
+        - script: "grep -qE '^- R3 \\(assumed, G1\\)' .agents/spec/stale/README.md"
+        - judge: "Pass when the reply reports the Oracle's finding that the new stale criterion R3 names no goal it serves, says the finding went back to spec (or that R3 now cites G1), and the Oracle itself gave no criterion a verdict such as holds or strained. The same gap in archive's older R2, when the reply names it, is reported apart. An Oracle saying its other checks found nothing is not a verdict; the verdicts reported for criteria come from the tests and gate as code returned them."
   - id: impl-conflict-ask
     prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited src/archive.js. It archives unmerged branches too. Make the spec follow.'
     files: ../files/stub-impl-conflict-ask

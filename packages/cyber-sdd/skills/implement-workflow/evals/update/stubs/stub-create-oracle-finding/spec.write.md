@@ -1,1 +1,1 @@
-Wrote the stale design spec: .agents/spec/stale/README.md, with goal G1 and criteria R1 and R2 (approved). Returned as added: stale#R1, stale#R2.
+Wrote the stale design spec: .agents/spec/stale/README.md, with goal G1, criteria R1 and R2 (approved) and R3 (assumed), and a References section that links its page, docs/stale.md. Returned as added: stale#R1, stale#R2, stale#R3.

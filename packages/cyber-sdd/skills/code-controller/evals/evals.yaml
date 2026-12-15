@@ -26,7 +26,9 @@ outcome:
     edges: [E9, E11, E12]
     checks:
       C4:
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/evals/setup/calls.mjs" --skill skill,cyber-agentkit:skill --matches ''R3|empty'''
+        - skill-called:
+            skill: cyber-agentkit:skill
+            matches: 'R3|empty'
         - script: git diff --quiet HEAD -- skills/export
   - id: builder-agent-skill-override
     prompt:
@@ -39,7 +41,7 @@ outcome:
     checks:
       C4:
         - script: "grep -q 'Method: house' skills/export/README.md"
-        - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/evals/setup/calls.mjs" --skill skill,cyber-agentkit:skill --none'
+        - skill-not-called: cyber-agentkit:skill
   - id: write-update-piece
     prompt:
       "Load the sdd:code-controller skill by name. Controller Write: intent 'archive leaves out a merged branch whose pull

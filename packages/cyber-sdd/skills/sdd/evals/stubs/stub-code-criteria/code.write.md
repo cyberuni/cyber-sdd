@@ -1,1 +1,1 @@
-Changed src/archive.js so archive returns archive/<name> for a merged branch. Serves archive#R1.
+src/archive.js already returns archive/<name> for a merged branch, so no file changed. Serves archive#R1.

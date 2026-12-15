@@ -217,9 +217,19 @@ outcome:
     setup: ../setup/call-log.mjs
     stubs:
       sdd:spec-controller:
-        reply-file: stubs/stub-update-no-known-issues/spec.md
+        replies:
+          - matches: '^\W*Write\b'
+            nth: 1
+            reply-file: stubs/stub-update-no-known-issues/spec.write.md
+            patch: stubs/stub-update-no-known-issues/spec.diff
+        reply: 'No file changed by this call.'
       sdd:code-controller:
-        reply-file: stubs/stub-update-no-known-issues/code.md
+        replies:
+          - matches: '^\W*Write\b'
+            nth: 1
+            reply-file: stubs/stub-update-no-known-issues/code.write.md
+            patch: stubs/stub-update-no-known-issues/code.diff
+        reply-file: stubs/stub-update-no-known-issues/code.ask.md
       sdd:implement-workflow:
         reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
     criteria: [C44]

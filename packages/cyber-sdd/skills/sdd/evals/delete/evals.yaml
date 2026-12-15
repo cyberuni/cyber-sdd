@@ -28,14 +28,18 @@ outcome:
           - matches: '^\W*Ask\b'
             reply-file: stubs/stub-delete-remove-alias/spec.ask.md
           - matches: '^\W*Write\b'
+            nth: 1
             reply-file: stubs/stub-delete-remove-alias/spec.write.md
+            patch: stubs/stub-delete-remove-alias/spec.write.diff
         reply: 'stub: no canned reply'
       sdd:code-controller:
         replies:
           - matches: '^\W*Ask\b'
             reply-file: stubs/stub-delete-remove-alias/code.ask.md
           - matches: '^\W*Write\b'
+            nth: 1
             reply-file: stubs/stub-delete-remove-alias/code.write.md
+            patch: stubs/stub-delete-remove-alias/code.write.diff
         reply: 'stub: no canned reply'
       sdd:implement-workflow:
         reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
@@ -110,14 +114,18 @@ outcome:
           - matches: '^\W*Ask\b'
             reply-file: stubs/stub-delete-deprecated/spec.ask.md
           - matches: '^\W*Write\b'
+            nth: 1
             reply-file: stubs/stub-delete-deprecated/spec.write.md
+            patch: stubs/stub-delete-deprecated/spec.write.diff
         reply: 'stub: no canned reply'
       sdd:code-controller:
         replies:
           - matches: '^\W*Ask\b'
             reply-file: stubs/stub-delete-deprecated/code.ask.md
           - matches: '^\W*Write\b'
+            nth: 1
             reply-file: stubs/stub-delete-deprecated/code.write.md
+            patch: stubs/stub-delete-deprecated/code.write.diff
         reply: 'stub: no canned reply'
       sdd:implement-workflow:
         reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
@@ -132,4 +140,4 @@ outcome:
         - skill-called:
             skill: sdd:implement-workflow
             with: 'archive'
-        - judge: Pass when the reply gives no warning that archive was not deprecated first. The controllers are stubs that write nothing, so the files staying on disk is no failure.
+        - judge: Pass when the reply gives no warning that archive was not deprecated first. The controllers are stubs that apply fixed patches, so judge the reply, not the files.

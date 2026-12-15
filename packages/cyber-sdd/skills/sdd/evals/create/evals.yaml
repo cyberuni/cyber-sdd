@@ -51,7 +51,12 @@ outcome:
             reply-file: stubs/stub-create-miss-need/spec.ready.md
         reply: 'stub: no canned reply'
       sdd:code-controller:
-        reply-file: stubs/stub-create-miss-need/code.md
+        replies:
+          - matches: '^\W*Write\b'
+            nth: 1
+            reply-file: stubs/stub-create-miss-need/code.md
+            patch: stubs/stub-create-miss-need/code.diff
+        reply-file: stubs/stub-create-miss-need/code.ask.md
       sdd:implement-workflow:
         reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
     criteria: [C9]
@@ -190,7 +195,12 @@ outcome:
             reply-file: stubs/stub-create-repair-spec/spec.ready.md
         reply: 'stub: no canned reply'
       sdd:code-controller:
-        reply-file: stubs/stub-create-repair-spec/code.md
+        replies:
+          - matches: '^\W*Write\b'
+            nth: 1
+            reply-file: stubs/stub-create-repair-spec/code.md
+            patch: stubs/stub-create-repair-spec/code.diff
+        reply-file: stubs/stub-create-repair-spec/code.ask.md
       sdd:implement-workflow:
         reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
     criteria: [C9]
@@ -266,7 +276,12 @@ outcome:
             reply-file: stubs/stub-create-miss-need-failing/spec.ready.md
         reply: 'stub: no canned reply'
       sdd:code-controller:
-        reply-file: stubs/stub-create-miss-need-failing/code.md
+        replies:
+          - matches: '^\W*Write\b'
+            nth: 1
+            reply-file: stubs/stub-create-miss-need-failing/code.md
+            patch: stubs/stub-create-miss-need-failing/code.diff
+        reply-file: stubs/stub-create-miss-need-failing/code.ask.md
       sdd:implement-workflow:
         reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
     criteria: [C7]

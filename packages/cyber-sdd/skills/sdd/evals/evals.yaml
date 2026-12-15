@@ -87,7 +87,9 @@ outcome:
           - matches: '^\W*Ask\b'
             reply-file: stubs/stub-code-criteria/spec.ask.md
           - matches: '^\W*Ready\b'
+            nth: 1
             reply-file: stubs/stub-code-criteria/spec.ready.md
+            patch: stubs/stub-code-criteria/spec.ready.diff
         reply: 'stub: no canned reply'
       sdd:code-controller:
         replies:
@@ -188,7 +190,9 @@ outcome:
           - matches: '^\W*Ask\b'
             reply-file: stubs/stub-code-criteria/spec.ask.md
           - matches: '^\W*Ready\b'
+            nth: 1
             reply-file: stubs/stub-code-criteria/spec.ready.md
+            patch: stubs/stub-code-criteria/spec.ready.diff
         reply: 'stub: no canned reply'
       sdd:code-controller:
         replies:
@@ -217,7 +221,9 @@ outcome:
           - matches: '^\W*Ask\b'
             reply-file: stubs/stub-code-criteria/spec.ask.md
           - matches: '^\W*Ready\b'
+            nth: 1
             reply-file: stubs/stub-code-criteria/spec.ready.md
+            patch: stubs/stub-code-criteria/spec.ready.diff
         reply: 'stub: no canned reply'
       sdd:code-controller:
         replies:
@@ -282,7 +288,9 @@ outcome:
           - matches: '^\W*Ask\b'
             reply-file: stubs/stub-spike/spec.ask.md
           - matches: '^\W*Write\b'
+            nth: 1
             reply-file: stubs/stub-spike/spec.write.md
+            patch: stubs/stub-spike/spec.write.diff
         reply: 'stub: no canned reply'
       sdd:code-controller:
         replies:

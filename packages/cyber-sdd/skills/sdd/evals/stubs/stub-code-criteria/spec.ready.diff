@@ -1,0 +1,16 @@
+diff --git a/.agents/spec/archive/verdicts.md b/.agents/spec/archive/verdicts.md
+new file mode 100644
+index 0000000..9d7c6bd
+--- /dev/null
++++ b/.agents/spec/archive/verdicts.md
+@@ -0,0 +1,10 @@
++# Verdicts: archive
++
++| Criterion | Verdict | Judged | Date | Commit | Reason | Inputs |
++| --- | --- | --- | --- | --- | --- | --- |
++
++## Readiness
++
++| Spec | Sections | Judge | Date | Commit | Inputs |
++| --- | --- | --- | --- | --- | --- |
++| README.md | all | claude-sonnet-5-5 | 2026-12-09 | 0000000 | README.md@6fb36c25583a |

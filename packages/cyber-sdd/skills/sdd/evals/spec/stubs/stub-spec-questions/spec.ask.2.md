@@ -1,2 +1,1 @@
-Recorded the Council's answer to Q1 as a statement of the Council. Drafted Non-goals, Key terms, and the sections after
-them, with no open question left.
+Recorded the Council's answer to Q1 as G2 (directed): archive keeps the commits of a merged branch. Added the Key terms section; Non-goals already stood, with no open question left.

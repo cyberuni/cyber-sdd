@@ -88,6 +88,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   - UC5.5 (induced, from `SKILL.md`) A `flaky` criterion's check, run on its own `flakyReruns` times in a row, fails once: it stays `flaky`, and
     the gate does not pass (E56).
   - UC5.6 (induced, from parent R246) The judge finds a departure of a changed piece from its builder or architect reference: the piece is `strained`, and the gate does not pass (E124, E130).
+  - UC5.7 (directed, the Council 2026-12-14, O96, J150, parent R278) No subagent can be started for the judge: no piece is graded, the piece is `unevaluated`, the gate does not pass, and the Council is told (E134).
 
 ### UC7 — Decide the design criteria's verdicts (A1)
 
@@ -551,6 +552,7 @@ flowchart TD
   g -->|E124: a finding| strained[strained, and the gate does not pass]
   P -->|E125: Reconcile's fresh architecture review| g
   P -->|E126: the judge's model is not the producer's, or the same one, recorded as such| model[The verdict records the judge's model]
+  P -->|E134: no subagent can be started for the judge| nj[No grade and no row; the piece is unevaluated, and the Council is told]
   strained -->|E128: the producer remediates by four rules| again[Graded again, up to three rounds per finding]
   again -->|E128: three failed rounds on one finding| council[The Council gets the finding]
   holds --> row[E129: one row keyed by the piece's spec, in the record beside it]
@@ -586,6 +588,10 @@ flowchart TD
   2026-12-13, Q7 O12), written by
   `rules.mjs record functional --criterion <spec file> --verdict holds|strained --judge <model>`, with the finding in
   `--reason` for `strained`.
+- E134 (directed, the Council 2026-12-14, O96, J150, parent R278): the judge, at the gate and in Reconcile's review
+  (E125), always runs on a subagent, never in the session that built the piece. When no subagent can be started,
+  `code-controller` grades nothing itself and records no judge row; at the gate the piece is `unevaluated`, so the gate
+  does not pass (E48), and the return tells the Council the piece was not judged.
 
 ### Derive tests
 

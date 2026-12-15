@@ -60,7 +60,8 @@ against its builder and architect bar (step 10), a further verdict that the gate
    Write it only from what the Council marked; never mark one yourself (E58).
 10. Have each changed piece graded by a cold judge, as [judge](judge.md) says (E123 to E129): a finding
     makes the piece `strained`, and a piece with none `holds`. Record one row per piece, keyed by its spec file, with the
-    judge's model.
+    judge's model. When no subagent can be started, a piece is `unevaluated` with no row, and the Council is told it
+    was not judged (judge step 4, E134).
 11. Decide the gate in one call (`src/verdicts/verdicts.spec.md` UC6): `node <this skill's folder>/scripts/rules.mjs gate
    --script pass|fail [--row <standing>:<run>]... <verdict>...`, with the project's script result from step 1, each
    criterion whose standing row reads `declined` or `known-issue` as a `--row` (its standing verdict, then the verdict

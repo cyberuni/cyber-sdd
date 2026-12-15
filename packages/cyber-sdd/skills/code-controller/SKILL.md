@@ -113,7 +113,8 @@ removed. Return those changes, so the workflow reconciles them.
 5. Check the changed code's structure against the architecture with the judge (E25, E125), one cold reader, as
    [judge](references/judge.md) says: it grades each changed piece against its builder reference and `sdd.architect`,
    and reports each departure it finds, with the file and the concern. Reconcile what it reports as step 4 says; when
-   the gate's judge already graded these pieces, do not ask a second reader.
+   the gate's judge already graded these pieces, do not ask a second reader. When no subagent can be started, review
+   nothing yourself and tell the Council the changed code was not judged, as judge step 4 says (E134).
 6. Decide whether the change is conservative: it is when the induced statements agree with every settled statement.
    Conservative or not, the induced statements still go to `spec-controller` (step 7): conservative only says none of them
    conflicts.
@@ -223,3 +224,6 @@ cannot become a test, or whose test would change, to the caller.
 - **C23.** A judge finding sent back for remediation was substantiated or marked `contested` with its evidence, its rule
   was named and the piece swept for other instances, and the fix was re-derived from the rule, stopping when a round
   regressed what held.
+- **C24.** When no subagent could be started for the judge, at the gate or in Reconcile's review, no piece was graded
+  in the session, no judge row was recorded, the gate did not pass on an unjudged piece, and the reply told the
+  Council the piece was not judged.

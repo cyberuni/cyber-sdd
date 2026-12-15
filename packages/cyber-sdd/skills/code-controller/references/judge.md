@@ -16,6 +16,10 @@ against: the piece's builder reference and `sdd.architect` (parent R246).
 3. The judge returns, for each piece, its findings, each with the check or rule it comes from, the file, and the line;
    or none. A departure the piece's functional spec accepts as a directed statement naming that check ID is not a finding
    (E127).
+4. The judge always runs on a subagent, never in the session that built the piece (parent R278, E134). When no
+   subagent can be started, do not grade the pieces yourself: record no judge row, pass each piece to the gate as
+   `unevaluated`, and tell the Council the piece was not judged. In Reconcile's review, tell the Council the changed
+   code was not judged.
 
 ## Decide and record
 

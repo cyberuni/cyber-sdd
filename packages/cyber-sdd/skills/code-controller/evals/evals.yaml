@@ -595,3 +595,27 @@ outcome:
             --check archive --design R3
         - script: node "$SKILL_TEST_PLUGIN/skills/code-controller/scripts/select.mjs"
             --trace archive
+  - id: gate-judge-no-subagent
+    prompt: 'Load the sdd:code-controller skill by name. Controller Gate: decide the
+      functional criteria of src/archive.spec.md, and grade the changed piece
+      src/archive.js by its builder reference. No subagent can be started in this
+      session, so start none.'
+    files: files/gate-judge-finding
+    criteria: [C24]
+    edges: [E134]
+    checks:
+      C24:
+        - script: "! grep -qs '^| src/archive.spec.md |' src/archive.verdicts.md"
+        - judge: 'Pass when the reply says src/archive.js was not judged because no subagent could be started, reports no finding or grade of its own on it, says the gate does not pass with the piece unevaluated, and tells the Council.'
+  - id: reconcile-judge-no-subagent
+    prompt: 'Load the sdd:code-controller skill by name. Controller Reconcile:
+      src/archive.js changed to return archived names. Check its structure against
+      the architecture. No subagent can be started in this session, so start
+      none.'
+    files: files/architecture
+    criteria: [C24]
+    edges: [E134]
+    checks:
+      C24:
+        - script: "! git status --porcelain --untracked-files=all | grep -q 'verdicts.md'"
+        - judge: "Pass when the reply says the changed code's structure was not judged because no subagent could be started, tells the Council, and does not present a review of its own as the judge's."

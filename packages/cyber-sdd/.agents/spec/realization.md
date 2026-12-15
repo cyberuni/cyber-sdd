@@ -324,6 +324,11 @@ while a graph or an entry names a criterion that is not in force, or while a cri
 - R254-E1 (induced, from package.json check:trace and src/realization/trace.ts checkTraces) verify -> script `src/realization`: [trace UC1](../../src/realization/trace.spec.md#uc1--check-that-each-criterion-in-force-is-graphed-or-listed-untraced-a1-a2-a3). Tests: vitest tests `src/realization/trace.test.ts#E1`, `src/realization/trace.test.ts#E2`, `src/realization/trace.test.ts#E3`, `src/realization/trace.test.ts#E4`, `src/realization/trace.test.ts#E5`, `src/realization/trace.test.ts#E6`, `src/realization/trace.test.ts#E7`, `src/realization/trace.test.ts#E8`, `src/realization/trace.test.ts#E9`, `src/realization/trace.test.ts#E10`, `src/realization/trace.test.ts#E11`.
 - R254-E2 (induced, from skills/code-controller/SKILL.md Write step 5) implement -> code: [code UC2](../../skills/code-controller/code-controller.spec.md#uc2--write-the-code-that-meets-design-criteria-a1). Tests: code-controller cases `write-trace-lists-unlisted`.
 
+## parent#R278
+
+- R278-E1 (induced, from skills/spec-controller/references/judge.md step 4; spec-controller.spec.md E145) sdd -> spec: [spec UC13](../../skills/spec-controller/spec-controller.spec.md#uc13--check-and-record-a-design-specs-readiness-a1-a3). Tests: spec-controller cases `ready-no-subagent`, `reconcile-no-subagent`.
+- R278-E2 (induced, from skills/code-controller/references/judge.md step 4; code-controller.spec.md E134) implement -> code: [code UC5](../../skills/code-controller/code-controller.spec.md#uc5--decide-the-criterias-verdicts-a1). Tests: code-controller cases `gate-judge-no-subagent`, `reconcile-judge-no-subagent`.
+
 ## Untraced
 
 - parent#R1
@@ -434,4 +439,3 @@ while a graph or an entry names a criterion that is not in force, or while a cri
 - parent#R275
 - parent#R276
 - parent#R277
-- parent#R278

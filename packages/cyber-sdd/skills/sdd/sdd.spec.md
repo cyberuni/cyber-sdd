@@ -603,3 +603,6 @@ flowchart TD
   each workflow reads, though each is used by only some of the parts, so an edit to one makes every case stale. It
   stands until the references move into the parts that use them
   ([cyber-sdd#282](https://github.com/cyberuni/cyber-sdd/issues/282)).
+- E153 (directed, the Council 2026-12-15, O111): SHP-25: the bundled default copy of `sdd.controllers` stays identical
+  to the copy `implement-workflow` ships, checked by `src/references/copies.test.ts`, until plugin-level reference
+  owners replace the copies.

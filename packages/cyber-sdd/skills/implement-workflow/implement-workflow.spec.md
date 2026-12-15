@@ -201,8 +201,9 @@ statement text, as E15 routes it (induced; from R93).
 - E150 (directed, the Council 2026-12-11, Q258 O419, parent R243): the workflow calls each controller on a subagent
   where the harness can spawn one, briefed with the call's intent and references, and in this session otherwise; either
   way the controller's reply returns as data and never ends the workflow's run.
-- E157 (directed, the Council 2026-12-15, J174): a subagent's brief gives the call's text to pass verbatim as the
-  controller's args, mode word and colon first, so the controller can tell the call's shape.
+- E157 (directed, the Council 2026-12-15, J174): a controller call's brief is the call's text alone, as a block
+  whose contents (without the fence) the subagent passes verbatim as the controller's args, mode word and colon
+  first, so the controller can tell the call's shape.
 
 ### The two halves
 

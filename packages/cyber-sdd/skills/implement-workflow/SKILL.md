@@ -34,10 +34,9 @@ the evidence recorded.
 The controllers are the skills the `sdd.controllers` setting names for `spec-controller` and for `code-controller`, `sdd:spec-controller` and
 `sdd:code-controller` by default. Call each by exactly that name, never by a default name the setting does not give. A call is
 a subagent where the harness can spawn one; otherwise that skill loaded in this session by the name the setting gives
-(`sdd.delegation`, parent spec R243). Brief the subagent with the call's text in a fenced block, and tell it to load the
-controller by that name with the Skill tool, passing that block verbatim as the args, mode word and colon first (as in
-`Write: …`), before it does the controller's work. The Skill tool call carries the call's text (its mode word, intent,
-and references) as its args, never empty args. Doing a controller's work from its files
+(`sdd.delegation`, parent spec R243). Brief the subagent with the call's text (its mode word, intent, and references) in a fenced block, and tell it to load the
+controller by that name with the Skill tool, passing the block's contents, without the fence, as the args, mode word and colon first (as in
+`Write: …`), never empty args, before it does the controller's work. A controller call's brief is that block alone: nothing to wrap or reword. Doing a controller's work from its files
 without loading it is not a call: never write a statement, a verdict record, or a mark yourself. 
 - `spec-controller` controls the spec set: it places statements, reconciles them, records each design criterion's verdict in
   the design spec's `verdicts.md`, and records the Oracle's thin finding there as a coverage mark row. It decides no
@@ -80,7 +79,7 @@ When the load cannot run, or reports either name missing, read that skill's `<re
 - `sdd.oracle`: the Oracle's instructions, for step 6.
 - `sdd.delegation`: which steps run on a subagent.
 
-Delegate as `sdd.delegation` says. Give each subagent the Architect's instructions and the references it needs. A
+Delegate as `sdd.delegation` says. Give each subagent the Architect's instructions and the references it needs, except for a controller call (see Roles). A
 subagent's calls to `spec-controller` place only induced or assumed statements, and it returns a conflict with a settled
 statement instead of resolving it.
 

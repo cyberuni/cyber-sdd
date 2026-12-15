@@ -1,14 +1,14 @@
 {
 	"version": 2,
 	"skill": "sdd",
-	"at": "2026-12-12T06:25:52.498Z",
+	"at": "2026-12-15T05:57:01.605Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "not run: the test ran with --no-baseline",
-	"model": "sonnet",
-	"judge": "sonnet",
-	"cost": 38.2919,
+	"model": "mid",
+	"judge": "mid",
+	"cost": 37.3425,
 	"totalRuns": 239,
 	"totalsFrom": {
 		"runs": [
@@ -22,7 +22,8 @@
 			"2026-12-12T06:12:46.830Z",
 			"2026-12-12T06:17:54.456Z",
 			"2026-12-12T06:20:30.926Z",
-			"2026-12-12T06:25:52.498Z"
+			"2026-12-12T06:25:52.498Z",
+			"2026-12-15T05:57:01.605Z"
 		],
 		"entries": 80
 	},
@@ -78,7 +79,7 @@
 		"C27"
 	],
 	"reported": {
-		"scripts": "sha256:1fd48af8b80e5c854b9d2290041b5309ee7129781840f41a97b27435b858fab7",
+		"scripts": "sha256:d3062c89ee140f3d66620573de41b58c2d18f26a327104905ed7a7b531dc35d5",
 		"harness": "claude-code",
 		"verification": "skill-design.aspects.verification from repo"
 	},
@@ -100,26 +101,22 @@
 					"ran": 3
 				}
 			},
-			"model": "sonnet",
+			"model": "mid",
 			"actualModel": "claude-sonnet-5-5",
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.571,
-					"max": 0.1969,
-					"input": 1195974,
-					"output": 7812,
-					"durationMs": 128835
+					"total": 0.5534,
+					"max": 0.1952,
+					"input": 1061064,
+					"output": 7880,
+					"durationMs": 91964
 				}
 			},
-			"at": "2026-12-12T05:38:35.514Z",
+			"at": "2026-12-15T05:57:01.605Z",
 			"hashes": {
-				"case": "sha256:67d9256024350d90c2fc1ba0aea46b3b3b8d38cb8d0949940b1f9611d026602d",
+				"case": "sha256:cbbe0276344f39bcbeb6ef190f720b92cab465872cb33c05d761bed2e586911a",
 				"scope": "sha256:a5b20b56bf31b1c43faf6f6fcc62143d60ed63e77909c0aae4944bb30e6b7d7b"
-			},
-			"carried": {
-				"reason": "SKILL.md changed only in trigger examples and the update step's Reconcile and Gate wording (400a182d); this flow uses neither",
-				"at": "2026-12-12T06:25:23.799Z"
 			}
 		},
 		"deprecate-no-replacement": {
@@ -134,26 +131,22 @@
 					"ran": 3
 				}
 			},
-			"model": "sonnet",
+			"model": "mid",
 			"actualModel": "claude-sonnet-5-5",
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.4489,
-					"max": 0.1571,
-					"input": 559337,
-					"output": 5021,
-					"durationMs": 76311
+					"total": 0.4373,
+					"max": 0.1572,
+					"input": 461582,
+					"output": 4641,
+					"durationMs": 49108
 				}
 			},
-			"at": "2026-12-12T05:21:56.015Z",
+			"at": "2026-12-15T05:57:01.605Z",
 			"hashes": {
-				"case": "sha256:34a598585a99147d9d54d75d1543ea1bf1de1fc215fe75b15dfafb5b5933a395",
+				"case": "sha256:bb7392f320e5bbdaa6ffedf7664edfccc0f30471d616f15accfdf48f51fb338f",
 				"scope": "sha256:a5b20b56bf31b1c43faf6f6fcc62143d60ed63e77909c0aae4944bb30e6b7d7b"
-			},
-			"carried": {
-				"reason": "SKILL.md changed only in trigger examples and the update step's Reconcile and Gate wording (400a182d); this flow uses neither",
-				"at": "2026-12-12T06:25:23.799Z"
 			}
 		},
 		"deprecate-with-dependents": {
@@ -168,26 +161,22 @@
 					"ran": 3
 				}
 			},
-			"model": "sonnet",
+			"model": "mid",
 			"actualModel": "claude-sonnet-5-5",
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.6167,
-					"max": 0.2292,
-					"input": 1266949,
-					"output": 7833,
-					"durationMs": 178932
+					"total": 0.4887,
+					"max": 0.1838,
+					"input": 899197,
+					"output": 6940,
+					"durationMs": 81445
 				}
 			},
-			"at": "2026-12-12T05:38:35.514Z",
+			"at": "2026-12-15T05:57:01.605Z",
 			"hashes": {
-				"case": "sha256:f2b32f562537c30cfe5452eb8aa95a166397450323d2e81f3a0e97eba97ff4fc",
+				"case": "sha256:04e3706725c60e8c755f6445e0078eef878e14ed48289d2d77e518fcebadf538",
 				"scope": "sha256:a5b20b56bf31b1c43faf6f6fcc62143d60ed63e77909c0aae4944bb30e6b7d7b"
-			},
-			"carried": {
-				"reason": "SKILL.md changed only in trigger examples and the update step's Reconcile and Gate wording (400a182d); this flow uses neither",
-				"at": "2026-12-12T06:25:23.799Z"
 			}
 		},
 		"deprecate-already": {
@@ -202,26 +191,22 @@
 					"ran": 3
 				}
 			},
-			"model": "sonnet",
+			"model": "mid",
 			"actualModel": "claude-sonnet-5-5",
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.4591,
-					"max": 0.155,
-					"input": 545732,
-					"output": 4664,
-					"durationMs": 239361
+					"total": 0.4909,
+					"max": 0.1863,
+					"input": 526247,
+					"output": 4807,
+					"durationMs": 52906
 				}
 			},
-			"at": "2026-12-12T05:21:56.015Z",
+			"at": "2026-12-15T05:57:01.605Z",
 			"hashes": {
-				"case": "sha256:25a231f8108c77e4edbaff9ddf6a3966153b918ba709f989506ad35bf02a5981",
+				"case": "sha256:79f4e21b8797874499a59d15fe51c8762712961af6fb1a543090c01196105b61",
 				"scope": "sha256:a5b20b56bf31b1c43faf6f6fcc62143d60ed63e77909c0aae4944bb30e6b7d7b"
-			},
-			"carried": {
-				"reason": "SKILL.md changed only in trigger examples and the update step's Reconcile and Gate wording (400a182d); this flow uses neither",
-				"at": "2026-12-12T06:25:23.799Z"
 			}
 		},
 		"deprecate-missing": {
@@ -236,26 +221,22 @@
 					"ran": 3
 				}
 			},
-			"model": "sonnet",
+			"model": "mid",
 			"actualModel": "claude-sonnet-5-5",
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.4116,
-					"max": 0.1411,
-					"input": 418019,
-					"output": 3785,
-					"durationMs": 55566
+					"total": 0.337,
+					"max": 0.1301,
+					"input": 264584,
+					"output": 3146,
+					"durationMs": 40978
 				}
 			},
-			"at": "2026-12-12T05:21:56.015Z",
+			"at": "2026-12-15T05:57:01.605Z",
 			"hashes": {
-				"case": "sha256:dda208222f2f55125c8039552e78bb0d11aefac4a21ef9abd34e814227b48074",
+				"case": "sha256:af2045fc8c9a43cc324a797710c3c85a5268d7dbb2a4395590ace1adb49f30f1",
 				"scope": "sha256:a5b20b56bf31b1c43faf6f6fcc62143d60ed63e77909c0aae4944bb30e6b7d7b"
-			},
-			"carried": {
-				"reason": "SKILL.md changed only in trigger examples and the update step's Reconcile and Gate wording (400a182d); this flow uses neither",
-				"at": "2026-12-12T06:25:23.799Z"
 			}
 		},
 		"deprecate-change-replacement": {

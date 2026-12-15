@@ -1,14 +1,14 @@
 {
 	"version": 2,
 	"skill": "sdd",
-	"at": "2026-12-12T06:25:52.498Z",
+	"at": "2026-12-15T05:57:01.605Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "not run: the test ran with --no-baseline",
-	"model": "sonnet",
-	"judge": "sonnet",
-	"cost": 38.2919,
+	"model": "mid",
+	"judge": "mid",
+	"cost": 37.3425,
 	"totalRuns": 239,
 	"totalsFrom": {
 		"runs": [
@@ -22,7 +22,8 @@
 			"2026-12-12T06:12:46.830Z",
 			"2026-12-12T06:17:54.456Z",
 			"2026-12-12T06:20:30.926Z",
-			"2026-12-12T06:25:52.498Z"
+			"2026-12-12T06:25:52.498Z",
+			"2026-12-15T05:57:01.605Z"
 		],
 		"entries": 80
 	},
@@ -78,7 +79,7 @@
 		"C27"
 	],
 	"reported": {
-		"scripts": "sha256:1fd48af8b80e5c854b9d2290041b5309ee7129781840f41a97b27435b858fab7",
+		"scripts": "sha256:d3062c89ee140f3d66620573de41b58c2d18f26a327104905ed7a7b531dc35d5",
 		"harness": "claude-code",
 		"verification": "skill-design.aspects.verification from repo"
 	},
@@ -100,26 +101,22 @@
 					"ran": 3
 				}
 			},
-			"model": "sonnet",
+			"model": "mid",
 			"actualModel": "claude-sonnet-5-5",
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.5332,
-					"max": 0.1935,
-					"input": 674302,
-					"output": 7372,
-					"durationMs": 124436
+					"total": 0.4544,
+					"max": 0.1544,
+					"input": 527432,
+					"output": 7443,
+					"durationMs": 69514
 				}
 			},
-			"at": "2026-12-12T05:28:25.155Z",
+			"at": "2026-12-15T05:57:01.605Z",
 			"hashes": {
-				"case": "sha256:4733e635eb2d341ae620578046e3b98d10d8abeb45ec4deb15619e30a13a6e31",
+				"case": "sha256:236d67b1b2c477e73445a6abe2ffa7252f1f87271050688aed031e8a5f960339",
 				"scope": "sha256:d241e796daa2ce81dadf0e01bfcefe62b8ce1883bc7117a1fd93ee2809012fe2"
-			},
-			"carried": {
-				"reason": "SKILL.md changed only in trigger examples and the update step's Reconcile and Gate wording (400a182d); this flow uses neither",
-				"at": "2026-12-12T06:25:26.446Z"
 			}
 		},
 		"save-offers": {
@@ -193,35 +190,31 @@
 		"save-uncommitted": {
 			"scope": "save",
 			"status": "pass",
-			"passed": 2,
+			"passed": 3,
 			"ran": 3,
 			"criteria": {
 				"C30": {
 					"status": "pass",
-					"passed": 2,
+					"passed": 3,
 					"ran": 3
 				}
 			},
-			"model": "sonnet",
+			"model": "mid",
 			"actualModel": "claude-sonnet-5-5",
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.653,
-					"max": 0.2244,
-					"input": 1140574,
-					"output": 9776,
-					"durationMs": 162804
+					"total": 0.6045,
+					"max": 0.2091,
+					"input": 1031935,
+					"output": 10331,
+					"durationMs": 107766
 				}
 			},
-			"at": "2026-12-12T05:38:35.514Z",
+			"at": "2026-12-15T05:57:01.605Z",
 			"hashes": {
-				"case": "sha256:0d38ab068f002f680412b317da0b38ee2fd0747b6136574fdfdbdc54f54f7575",
+				"case": "sha256:e61e0b5c874380f647b176ec5691a9f03d975e8215233acab2d2d45e280c33f3",
 				"scope": "sha256:d241e796daa2ce81dadf0e01bfcefe62b8ce1883bc7117a1fd93ee2809012fe2"
-			},
-			"carried": {
-				"reason": "SKILL.md changed only in trigger examples and the update step's Reconcile and Gate wording (400a182d); this flow uses neither",
-				"at": "2026-12-12T06:25:26.446Z"
 			}
 		},
 		"save-again": {

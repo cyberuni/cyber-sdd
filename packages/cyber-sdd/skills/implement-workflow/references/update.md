@@ -13,11 +13,11 @@ Write (`implement-workflow.spec.md` E156).
    (`implement-workflow.spec.md` E8, E12, E17, E18). A conservative change of the spec, such as a rewording or a split, changes
    no code and routes nothing down: ask `code-controller` for the design criteria's verdicts again, answered from the existing
    verdicts, and report them (E9).
-2. **A change of the code or its tests.** Call `code-controller`'s Reconcile on what changed first, before any call to `spec-controller`, even when you can see the edit conflicts with a statement: the conflict and the criteria it touches come from Reconcile's return. Send each statement it induces to
+2. **A change of the code or its tests.** Call `code-controller`'s Reconcile on what changed first, before any call to `spec-controller`, even when you can see the edit conflicts with a statement: the conflict and the criteria it touches come from Reconcile's return. Never read the feature's folder in bulk: open only the files named, and never `realization.md`. Send each statement it induces to
    `spec-controller`, which places it as induced (E15, E56); `implement-workflow` writes none (parent R228). A statement that conflicts
    with a settled one goes back to the caller for the Council, with both outcomes: keep the edit and approve the new
    statement, or keep the settled one and undo the edit (E54, E129). Send no Write that changes a settled statement
-   until the Council's answer names that change (E158). A statement that conflicts only with unsettled statements
+   until the Council's answer names that change (E158). The request that started the run is not that answer: the Council has not answered a conflict the run raises until it replies to it. A statement that conflicts only with unsettled statements
    replaces them, and `spec-controller` records the replacement (E55). A purpose or goal among them goes back to the caller
    before the spec's readiness check (E129). A conservative change of the code changes no settled statement, and runs only the
    implementation gate (E10): `code-controller`'s verdicts still go to `spec-controller` as a Write that records them (E111) and changes

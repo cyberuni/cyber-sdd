@@ -45,7 +45,10 @@ outcome:
             nth: 1
             reply-file: stubs/stub-create-oracle-finding/spec.write.md
             patch: stubs/stub-create-oracle-finding/spec.write.diff
-          - matches: ['^\W*(Reconcile|Write)\b', '[Dd]ocs\b']
+          - matches:
+              - '^\W*(Reconcile|Write)\b'
+              - '[Dd]ocs\b'
+              - '\b[Oo]racle\W+(\w+\W+){0,3}(found|finds|flag|report)|\bfindings?\b'
             nth: 1
             reply-file: stubs/stub-create-oracle-finding/spec.reconcile.md
             patch: stubs/stub-create-oracle-finding/spec.reconcile.diff

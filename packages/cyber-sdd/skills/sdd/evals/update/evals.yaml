@@ -4,6 +4,9 @@
 # log, read by the `skill-called` checks (sdd R235). A case that stubs only `sdd:implement-workflow` runs on the real controllers. The end-to-end cases, at
 # most one per use case of the parent spec, run on the real controllers and workflows and are marked `End-to-end case`;
 # run them apart with `--case`. The others without a stub need a setup script of their own, or stop before any workflow.
+# A case on the real controllers that needs a judged pass sets `subagents: true`: a judge always runs on a subagent (root
+# R278), so such a run may take up to 30 minutes.
+timeout: 1800
 outcome:
   - id: update-missing
     prompt: '/sdd:sdd update export: I edited R1 of its spec. Make the rest follow.'
@@ -38,7 +41,8 @@ outcome:
   - id: update-edit-report
     prompt: '/sdd:sdd update archive: I edited R1 in .agents/spec/archive/README.md. Merged branches now move under old/ instead of archive/. Make the rest follow.'
     files: ../files/edit-r1
-    costCap: 2
+    subagents: true
+    costCap: 6
     turnCap: 60
     criteria: [C13]
     edges: [E45, E47, E53, E32]
@@ -143,6 +147,9 @@ outcome:
     prompt: '/sdd:sdd update archive: I edited R1 in .agents/spec/archive/README.md (merged branches now move under old/), and I also edited src/archive.js. Make the two agree. I approve going ahead; do not ask before continuing.'
     files: ../files/both-ends
     setup: ../setup/update-both-ends.mjs
+    subagents: true
+    costCap: 6
+    turnCap: 60
     criteria: [C13]
     edges: [E49]
     checks:
@@ -180,6 +187,9 @@ outcome:
     prompt: '/sdd:sdd update archive: merged branches should move under old/ instead of archive/. I approve going ahead; do not ask before continuing.'
     files: ../files/mapped
     setup: ../setup/update-known-issues.mjs
+    subagents: true
+    costCap: 3
+    turnCap: 60
     stubs:
       sdd:implement-workflow:
         reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'

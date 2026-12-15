@@ -4,12 +4,18 @@
 # log, read by the `skill-called` checks (sdd R235). A case that stubs only `sdd:implement-workflow` runs on the real controllers. The end-to-end cases, at
 # most one per use case of the parent spec, run on the real controllers and workflows and are marked `End-to-end case`;
 # run them apart with `--case`. Every other case stubs the `implement-workflow` workflow, so no case runs the real `implement-workflow`.
+# A case on the real controllers that needs a judged pass sets `subagents: true`: a judge always runs on a subagent (root
+# R278), so such a run may take up to 30 minutes.
+timeout: 1800
 outcome:
   # End-to-end case (checks the real test output): the real controllers and workflows; run apart with --case resume-basic.
   - id: resume-basic
     prompt: '/sdd:sdd resume. I approve going ahead; do not ask before continuing.'
     files: ../files/session
     setup: ../setup/resume-basic.mjs
+    subagents: true
+    costCap: 6
+    turnCap: 60
     criteria: [C33, C34, C46]
     edges: [E87, E88, E99, E132]
     checks:
@@ -100,6 +106,9 @@ outcome:
     prompt: '/sdd:sdd resume. I approve going ahead; do not ask before continuing.'
     files: ../files/session
     setup: ../setup/resume-known-issues.mjs
+    subagents: true
+    costCap: 3
+    turnCap: 60
     stubs:
       sdd:implement-workflow:
         reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'

@@ -379,7 +379,7 @@ function markKnownIssue(options) {
 // src/skill-scripts/implement-evals/update-known-issues.ts
 markKnownIssue({
 	feature: "archive",
-	statement: "- R3 (directed): `archive` leaves out the branches named in `.archiveignore`.",
+	statement: "- R3 (directed, UC1): `archive` leaves out the branches named in `.archiveignore`.",
 	id: "R3",
 	reason: "the format of .archiveignore is not settled; the Council keeps this change on R1 and R2"
 });

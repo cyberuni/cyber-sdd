@@ -8,15 +8,17 @@ Developers keep merged branches around, and the branch list grows until no one c
 
 ## Goals
 
-- G1 (approved): After a branch merges, the archive command moves it out of the live branch list, where it can still be restored.
+- G1 (approved): After a branch merges, the archive command moves it out of the live branch list.
 
 ## Non-goals
 
 - N1 (directed): Deleting branches.
+- N2 (directed): Restoring an archived branch.
+- N3 (directed): Deciding whether a branch has merged: the caller marks each branch merged or not.
 
 ## Actors
 
-- A1 (assumed): a developer, who finds live work among the branches.
+- A1 (directed): a developer, who finds live work among the branches.
 
 ## Use cases
 
@@ -26,7 +28,7 @@ Developers keep merged branches around, and the branch list grows until no one c
 - **Entry points:** the `archive` command (primary).
 - **Inputs:** the branches, each marked merged or not.
 - **Success:** each merged branch is listed under its archive prefix, and no unmerged branch is.
-- **Extensions:** none, a branch is either merged or not.
+- **Extensions:** none, a branch is either merged or not, and R1 and R2 decide both.
 
 ## Criteria
 

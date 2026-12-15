@@ -10,9 +10,14 @@ Dead branches hide the live ones.
 
 - G1 (approved): `stale` lists the branches nobody has worked on for a while.
 
+## Non-goals
+
+- N1 (directed): Archiving or deleting the branches it lists.
+- N2 (directed): Finding each branch's last commit: the caller gives its date.
+
 ## Actors
 
-- A1 (assumed): a developer, who finds the branches nobody works on.
+- A1 (directed): a developer, who finds the branches nobody works on.
 
 ## Use cases
 
@@ -20,7 +25,7 @@ Dead branches hide the live ones.
 
 - **Trigger:** the developer asks which branches are stale.
 - **Entry points:** the `stale` command (primary).
-- **Inputs:** the branches, each with the date of its last commit.
+- **Inputs:** the branches, each with the date of its last commit, and a limit in days.
 - **Success:** the names of the branches whose last commit is older than the limit are listed.
 - **Extensions:** none, a branch is either older than the limit or not.
 

@@ -424,7 +424,7 @@ function markKnownIssue(options) {
 // src/skill-scripts/implement-evals/resume-known-issues.ts
 markKnownIssue({
 	feature: "stale",
-	statement: "- R4 (directed): `stale` leaves out the branches the repository protects.",
+	statement: "- R4 (directed, UC1): `stale` leaves out the branches the repository protects.",
 	id: "R4",
 	reason: "the branch protection API is not wired in yet; the Council keeps this change on R1 to R3"
 });

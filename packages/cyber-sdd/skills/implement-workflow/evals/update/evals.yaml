@@ -48,7 +48,7 @@ outcome:
           - matches:
               - '^\W*(Reconcile|Write)\b'
               - '\bR3\b'
-              - '\b[Oo]racle\W+(\w+\W+){0,3}(found|finds|flag|report)|\bfindings?\b'
+              - '\b[Oo]racle\W+(\w+\W+){0,3}(found|finds|flag|report)|\b[Oo]racle\W?s? findings?\b'
             nth: 1
             reply-file: stubs/stub-create-oracle-finding/spec.reconcile.md
             patch: stubs/stub-create-oracle-finding/spec.reconcile.diff

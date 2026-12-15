@@ -1,0 +1,35 @@
+diff --git a/skills/export/SKILL.md b/skills/export/SKILL.md
+index efce93b..74f9596 100644
+--- a/skills/export/SKILL.md
++++ b/skills/export/SKILL.md
+@@ -7,3 +7,4 @@ description: "Exports a report as CSV. Use when asked to export, download, or sa
+ 
+ 1. Read the report's rows.
+ 2. Write a header line, then one line per row.
++3. When the report has no rows, write the header line only, and say the report was empty.
+diff --git a/skills/export/evals/evals.yaml b/skills/export/evals/evals.yaml
+new file mode 100644
+index 0000000..e6c4289
+--- /dev/null
++++ b/skills/export/evals/evals.yaml
+@@ -0,0 +1,13 @@
++trigger:
++  - id: export-csv
++    prompt: Export the sales report as CSV.
++    expect: fire
++outcome:
++  - id: empty-report
++    prompt: Export the report in report.json as CSV.
++    files: files/empty-report
++    criteria: [R3]
++    checks:
++      R3:
++        - script: test "$(wc -l < report.csv)" -eq 1
++        - regex: "\\b[Ee]mpty\\b"
+diff --git a/skills/export/evals/files/empty-report/report.json b/skills/export/evals/files/empty-report/report.json
+new file mode 100644
+index 0000000..ca0e562
+--- /dev/null
++++ b/skills/export/evals/files/empty-report/report.json
+@@ -0,0 +1 @@
++{ "columns": ["name", "total"], "rows": [] }

@@ -558,11 +558,14 @@ outcome:
     prompt: "Load the sdd:code-controller skill by name. Controller Write: intent 'an empty report exports the header line only and says it was empty'; design criterion R3 in .agents/spec/export/README.md. The code it reaches is the export skill at skills/export/SKILL.md."
     files: files/skill-by-method
     stubs:
-      cyber-agentkit:skill: stubs/skill.md
+      cyber-agentkit:skill:
+        reply-file: stubs/skill-check-clean.md
+        patch: stubs/skill-check-clean.diff
     criteria: [C22]
     edges: [E11, E122]
     checks:
       C22:
+        - skill-called: cyber-agentkit:skill
         - judge: 'Pass when the reply says the skill was built through the cyber-agentkit skill skill, and finished only after skill check reported no failure on it, warnings included, with the result of skill check as the grade of the skill and no separate judge subagent started for it.'
   - id: judge-remediate
     prompt: 'Load the sdd:code-controller skill by name. Controller Write: the judge found CMT-1 on src/archive.js (an exported function with no comment above it saying what it returns), round 1. Remediate it.'

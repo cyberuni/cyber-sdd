@@ -1,0 +1,12 @@
+diff --git a/.agents/spec/archive/verdicts.md b/.agents/spec/archive/verdicts.md
+new file mode 100644
+index 0000000..932eef6
+--- /dev/null
++++ b/.agents/spec/archive/verdicts.md
+@@ -0,0 +1,6 @@
++# Verdicts: archive
++
++| Criterion | Verdict | Judged | Date | Commit | Reason | Inputs |
++| --- | --- | --- | --- | --- | --- | --- |
++| R1 | holds | the edge and test verdicts code-controller returned | 2026-12-15 | 0000000 |  | .agents/spec/archive/README.md#R1@4027ee4658ed |
++| R2 | holds | the edge and test verdicts code-controller returned | 2026-12-15 | 0000000 |  | .agents/spec/archive/README.md#R2@798f15553ba2 |

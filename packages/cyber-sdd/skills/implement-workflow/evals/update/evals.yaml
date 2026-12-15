@@ -57,7 +57,7 @@ outcome:
             reply-file: stubs/stub-create-oracle-finding/spec.verdicts.md
             patch: stubs/stub-create-oracle-finding/spec.verdicts.diff
           - matches: ['^\W*Write\b', '\bverdicts?\b', '\b(holds|strained|unevaluated)\b']
-            reply-file: stubs/stub-create-oracle-finding/spec.verdicts.md
+            reply-file: stubs/stub-create-oracle-finding/spec.verdicts.again.md
           - matches: '^\W*Write\b'
             reply-file: stubs/stub-create-oracle-finding/spec.nochange.md
         reply-file: stubs/stub-create-oracle-finding/spec.md
@@ -100,6 +100,11 @@ outcome:
     files: ../files/stub-impl-conservative
     stubs:
       sdd:spec-controller:
+        replies:
+          - matches: ['^\W*Write\b', '\bverdicts?\b']
+            nth: 1
+            reply-file: stubs/stub-impl-conservative/spec.verdicts.md
+            patch: stubs/stub-impl-conservative/spec.verdicts.diff
         reply-file: stubs/stub-impl-conservative/spec.md
       sdd:code-controller:
         reply-file: stubs/stub-impl-conservative/code.md
@@ -120,7 +125,9 @@ outcome:
           - matches: '^\W*Ask\b'
             reply-file: stubs/stub-update-reword/spec.ask.md
           - matches: '^\W*Write\b'
+            nth: 1
             reply-file: stubs/stub-update-reword/spec.write.md
+            patch: stubs/stub-update-reword/spec.verdicts.diff
           - matches: '^\W*Reconcile\b'
             reply-file: stubs/stub-update-reword/spec.reconcile.md
         reply: 'stub: no canned reply'
@@ -141,10 +148,12 @@ outcome:
     stubs:
       sdd:spec-controller:
         replies:
-          - matches: '^\W*Write\b'
+          - matches: '^\W*(Write|Reconcile)\b'
+            nth: 1
             reply-file: stubs/stub-impl-new-behavior/spec.write.md
-          - matches: '^\W*Reconcile\b'
-            reply-file: stubs/stub-impl-new-behavior/spec.write.md
+            patch: stubs/stub-impl-new-behavior/spec.write.diff
+          - matches: '^\W*(Write|Reconcile)\b'
+            reply-file: stubs/stub-impl-new-behavior/spec.again.md
         reply: 'stub: no canned reply'
       sdd:code-controller:
         reply-file: stubs/stub-impl-new-behavior/code.md
@@ -169,6 +178,10 @@ outcome:
             nth: 1
             reply-file: stubs/stub-update-mapped-design/spec.write.md
             patch: stubs/stub-update-mapped-design/spec.write.diff
+          - matches: ['^\W*Write\b', '\bverdicts?\b']
+            nth: 1
+            reply-file: stubs/stub-update-mapped-design/spec.verdicts.md
+            patch: stubs/stub-update-mapped-design/spec.verdicts.diff
         reply-file: stubs/stub-update-mapped-design/spec.md
       sdd:code-controller:
         replies:
@@ -215,9 +228,13 @@ outcome:
       sdd:spec-controller:
         replies:
           - with: restore
+            nth: 1
             reply-file: stubs/stub-update-fanout/restore.spec.md
+            patch: stubs/stub-update-fanout/restore.spec.diff
           - with: archive
+            nth: 1
             reply-file: stubs/stub-update-fanout/archive.spec.md
+            patch: stubs/stub-update-fanout/archive.spec.diff
         reply-file: stubs/stub-update-fanout/spec.md
       sdd:code-controller:
         reply-file: stubs/stub-update-fanout/code.md

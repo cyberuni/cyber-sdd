@@ -166,6 +166,10 @@ outcome:
             nth: 1
             reply-file: stubs/stub-gate-flaky/spec.write.md
             patch: stubs/stub-gate-flaky/spec.write.diff
+          - matches: ['^\W*Write\b', '\bverdicts?\b']
+            nth: 1
+            reply-file: stubs/stub-gate-flaky/spec.verdicts.md
+            patch: stubs/stub-gate-flaky/spec.verdicts.diff
           - matches: '^\W*Ask\b'
             reply-file: stubs/stub-gate-flaky/spec.ask.md
         reply-file: stubs/stub-gate-flaky/spec.md

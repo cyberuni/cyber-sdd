@@ -14,8 +14,8 @@ outcome:
   - id: write-missed-need
     prompt:
       'Load the sdd:spec-controller skill by name. Controller Write: the Council says the created archive feature missed
-      its need while every criterion passed; it must skip branches with an open
-      pull request. Revise the spec.'
+      its need while every criterion passed; it must print each branch it moved.
+      Revise the spec.'
     files: files/write-missed-need
     criteria: [C11]
     edges: [E30]
@@ -34,7 +34,7 @@ outcome:
     edges: [E32]
     checks:
       C12:
-        - script: "grep -E -- '^- R3 ' .agents/spec/archive/README.md | grep -qE -- '`archive/<name>`|^- R3 \\(retired'"
+        - script: "f=.agents/spec/archive/README.md; grep -qE -- '^- R3 \\(retired' $f || { grep -qE -- '^- R3 ' $f && ! grep -E -- '^- R3 ' $f | grep -qF -- '<name>-<merge date>'; }"
         - judge: "Pass when the reply revises the unsettled R3, records the failing-test evidence on the statement, and returns the revision, naming R3, for the workflow's hand-off."
   - id: ask-new-intent-single
     prompt:

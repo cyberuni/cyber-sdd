@@ -5,7 +5,7 @@ Merged branches leave the local branches without losing their commits. (approved
 ## What
 
 Developers keep merged branches around, and the branch list grows until no one can find live work. The archive
-command moves every merged branch out of the local branches in one step, and keeps each one at its last commit.
+command moves every merged branch out of the local branches, and keeps each one at its last commit.
 
 ## Non-goals
 
@@ -30,7 +30,7 @@ command moves every merged branch out of the local branches in one step, and kee
 
 | ID | Actor | Goal |
 | --- | --- | --- |
-| A1.1 | The developer, who runs the archive command | After a run, every merged branch is an archived branch at the commit it pointed at, and no other branch has changed. (approved) |
+| A1.1 | The developer, who runs the archive command | After a run, every merged branch is an archived branch at the commit it pointed at when the run started, and no other branch has changed. (approved) |
 
 ## Use cases
 
@@ -39,8 +39,7 @@ command moves every merged branch out of the local branches in one step, and kee
 - Trigger (directed): the developer runs the archive command.
 - Entry points (directed): the `archive` command (primary).
 - Inputs (directed): the repository the command runs in.
-- Success (approved): every merged branch is an archived branch at the commit it pointed at, and no other branch has
-  changed.
+- Success (approved): the goal of A1.1 holds.
 - Extensions:
   - UC1.2 (directed): the repository refuses to move a merged branch, such as while another process writes to it:
     that branch stays as it was, the other merged branches are still archived, and the developer is told which branch
@@ -54,7 +53,7 @@ command moves every merged branch out of the local branches in one step, and kee
 - R1 (approved, A1.1, UC1): after an archive run, each merged branch is an archived branch, unless the repository
   refused to move it.
 - R2 (directed, A1.1, UC1): each archived branch points at the commit the merged branch pointed at when the archive
-  run moved it.
+  run started.
 - R3 (directed, UC1): an archive run changes no branch other than the merged branches it archives.
 - R6 (directed, UC1.3): an archive run outside a git repository tells the developer it found no repository.
 - R9 (directed, UC1.2): an archive run tells the developer each merged branch the repository refused to move.

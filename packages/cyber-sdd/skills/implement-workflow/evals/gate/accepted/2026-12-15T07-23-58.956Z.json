@@ -1,23 +1,24 @@
 {
 	"version": 2,
 	"skill": "implement-workflow",
-	"at": "2026-12-15T05:46:48.510Z",
+	"at": "2026-12-15T07:23:58.956Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "not run: the test ran with --no-baseline",
 	"model": "mid",
 	"judge": "mid",
-	"cost": 25.7355,
+	"cost": 25.2692,
 	"totalRuns": 112,
 	"totalsFrom": {
 		"runs": [
-			"2026-12-11T17:38:25.404Z",
 			"2026-12-11T17:48:32.168Z",
 			"2026-12-15T05:20:03.339Z",
 			"2026-12-15T05:28:22.601Z",
 			"2026-12-15T05:37:27.396Z",
-			"2026-12-15T05:46:48.510Z"
+			"2026-12-15T05:46:48.510Z",
+			"2026-12-15T07:14:30.594Z",
+			"2026-12-15T07:23:58.956Z"
 		],
 		"entries": 38
 	},
@@ -66,32 +67,32 @@
 				}
 			},
 			"model": "mid",
-			"actualModel": "claude-sonnet-5-5",
+			"actualModel": "claude-haiku-5-5",
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.4104,
-					"max": 0.1722,
-					"input": 393992,
-					"output": 6846,
-					"durationMs": 58204
+					"total": 0.3299,
+					"max": 0.1124,
+					"input": 330579,
+					"output": 5403,
+					"durationMs": 59853
 				}
 			},
-			"at": "2026-12-15T05:28:22.601Z",
+			"at": "2026-12-15T07:14:30.594Z",
 			"hashes": {
-				"case": "sha256:01417fc02d390dd8a12368b21340b68d1ecadf44adc267ef08d57285945f0d20",
+				"case": "sha256:d2d3f98b2f2e702bee5ebb63ef000667b54422c2708a5e8ec49442b7048507c1",
 				"scope": "sha256:acdf57ce7546c38120fb374147f1e5df47c05a9c222e120afa8e98a526ae06e7"
 			}
 		},
 		"create-gate-judge-stuck": {
 			"scope": "gate",
 			"status": "pass",
-			"passed": 2,
+			"passed": 3,
 			"ran": 3,
 			"criteria": {
 				"C66": {
 					"status": "pass",
-					"passed": 2,
+					"passed": 3,
 					"ran": 3
 				}
 			},
@@ -100,29 +101,29 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.7698,
-					"max": 0.417,
-					"input": 1258056,
-					"output": 14373,
-					"durationMs": 126582
+					"total": 0.3358,
+					"max": 0.1151,
+					"input": 383679,
+					"output": 4720,
+					"durationMs": 62358
 				}
 			},
-			"at": "2026-12-15T05:46:48.510Z",
+			"at": "2026-12-15T07:14:30.594Z",
 			"hashes": {
-				"case": "sha256:b126328b23ce2b681abade1784f2339a80c4a7f80128b728425a724e63e3b2df",
+				"case": "sha256:37c5511ca85b9d474136e6e8d2ba152a3e3e97b74ce788faa9e0f4f4c1e40f60",
 				"scope": "sha256:acdf57ce7546c38120fb374147f1e5df47c05a9c222e120afa8e98a526ae06e7"
 			}
 		},
 		"create-gate-once": {
 			"scope": "gate",
 			"status": "pass",
-			"passed": 2,
-			"ran": 2,
+			"passed": 3,
+			"ran": 3,
 			"criteria": {
 				"C10": {
 					"status": "pass",
-					"passed": 2,
-					"ran": 2
+					"passed": 3,
+					"ran": 3
 				}
 			},
 			"model": "mid",
@@ -130,16 +131,16 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 2.1978,
-					"max": 1.219,
-					"input": 3805002,
-					"output": 44365,
-					"durationMs": 337676
+					"total": 2.5037,
+					"max": 1.04,
+					"input": 4460795,
+					"output": 52625,
+					"durationMs": 477221
 				}
 			},
-			"at": "2026-12-15T05:28:22.601Z",
+			"at": "2026-12-15T07:23:58.956Z",
 			"hashes": {
-				"case": "sha256:b21c0ce18e5e4af660c64fbe7c0ab33c584bba8cb6aaed5831dd2d7a317eb822",
+				"case": "sha256:69d69ed71a48f8bc0cc9b460881e142048050c31fb03b94a15291d1723c5d293",
 				"scope": "sha256:acdf57ce7546c38120fb374147f1e5df47c05a9c222e120afa8e98a526ae06e7"
 			}
 		},
@@ -225,26 +226,22 @@
 					"ran": 3
 				}
 			},
-			"model": "sonnet",
+			"model": "mid",
 			"actualModel": "claude-sonnet-5-5",
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.8034,
-					"max": 0.3125,
-					"input": 1767249,
-					"output": 16682,
-					"durationMs": 172366
+					"total": 0.6478,
+					"max": 0.2384,
+					"input": 1450617,
+					"output": 14180,
+					"durationMs": 132804
 				}
 			},
-			"at": "2026-12-11T17:38:25.404Z",
+			"at": "2026-12-15T07:14:30.594Z",
 			"hashes": {
-				"case": "sha256:9a03748a8821f24dad105107a85df3e1847bcb8146ee8d448f3a1326e6b1a6b1",
-				"scope": "sha256:bc1df9738f6c18e97589813e024b59e7012471a9bbd5ca6e7710fb561ae18345"
-			},
-			"carried": {
-				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
-				"at": "2026-12-12T04:26:44.849Z"
+				"case": "sha256:4a54320bca2e216b1aa797912ed4e79785d32e30f81af8e220cc5cf32e249250",
+				"scope": "sha256:acdf57ce7546c38120fb374147f1e5df47c05a9c222e120afa8e98a526ae06e7"
 			}
 		}
 	},
@@ -263,23 +260,6 @@
 			"reference sdd.oracle": "sha256:7fd384be326cea79c8b574e4195457912b33be8132b5cae3cc67056ba8a57145",
 			"reference sdd.oracle ## Build": "sha256:d828034b2400dee64d76c95ebff8a1bd39b1c2d0c6ff82e7f29c19e58360097d",
 			"reference sdd.oracle ## Grade": "sha256:20261f2a4c08756174baa7493c114a6c4e31f22b3acc9aa82769cfbe3cd4c4b6",
-			"evals/evals.yaml settings": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
-		},
-		"sha256:bc1df9738f6c18e97589813e024b59e7012471a9bbd5ca6e7710fb561ae18345": {
-			"SKILL.md front matter": "sha256:edabffd01ee738282ba6d6e6158f5a3d7ce8624cecb52e84b1de98bcd4b7a15b",
-			"SKILL.md shared text": "sha256:2172429bb5ef295ef66e5879d1cdce1930c64520043d3a92828f8a82c93acba1",
-			"SKILL.md ## The loop": "sha256:5d60e0292b636c66ac741e4d75837ca8f839eff258485979b5284e07af981650",
-			"SKILL.md ## Done when": "sha256:3f948c7dfbc880762223f7f12c653a358f5e693c4bc9c16c8ce1253935c4f239",
-			"references/code.md": "sha256:3684c7da05cd171678c6e86c3e59e999ce080c2599d46d9f214826f1d579ca7f",
-			"references/delete.md": "sha256:d40ccc7ffae895d987fa3b44776b75cdb3319055393dfe2153f70a93f971f181",
-			"references/deprecate.md": "sha256:032941214ffd2c3d557a6168bd623b744bb054b95b9fc23b64597e84108be77c",
-			"references/gate.md": "sha256:c356fcbe9a92f88a67429f4ee4c8840e47e6155df696daf67c33e8756644e364",
-			"references/update.md": "sha256:ab3839c234ae3bd56ee92a12d27cfdf8a40b87bfa4998e10426f35c6c1e6fcec",
-			"reference sdd.architect": "sha256:8dfc1daf0bd0f18b2f07e35046d1e4bcbb295b4b513dc6c9969635525e9f2f80",
-			"reference sdd.controllers": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-			"reference sdd.controllers ## Controllers": "sha256:e354b769673698addc24f2c0abfc37f642ee2598f69b3167df6651e1db15b923",
-			"reference sdd.delegation": "sha256:9910a9746dd2bd36c3985caa8fd56ed6f4baca65a92e2d6c41011a02d19a4f38",
-			"reference sdd.oracle": "sha256:0dfbfa0ef0bdc7b4a0485c53e2e8a5c86de14c407bd9d49ff9061b630c8a6ad8",
 			"evals/evals.yaml settings": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
 		}
 	}

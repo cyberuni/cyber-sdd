@@ -55,6 +55,11 @@ Then send `spec-controller` the Write: each statement the Council edited is appr
 statement derived from it and records the override; a settled one goes to the Council (E53). Run the workflows as
 `SKILL.md`'s steps 6 and 7 say: once `spec-controller` returns the spec is ready (`sdd.spec.md` E142).
 
+## Report
+
+At the hand-off (`SKILL.md` step 9), give each criterion's verdict from the gate beside each statement the Council
+edited (`sdd.spec.md` E32).
+
 ## Done when
 
 - **C11.** When the named feature has no spec folder and no implementation, the reply tells the Council, and no

@@ -314,7 +314,7 @@ what only it knows: the Council's words it placed. (assumed, from parent R227)
 | Edge | The run | The reply also gives |
 | --- | --- | --- |
 | E31 | a new feature | each unsettled statement the feature rests on, tentative first, and each criterion placed from the Council's words, with its verdict |
-| E32 | an update by an edit of statements | each statement the Council edited, with its state, and the unsettled statements the result rests on |
+| E32 | an update by an edit of statements | each statement the Council edited, with its state, each criterion's verdict from the gate (`references/update.md` Report), and the unsettled statements the result rests on |
 
 - E31 (induced, from parent R7, R59, parent R5, R57): the result of creating a feature names each
   unsettled statement it rests on, and each criterion placed from the Council's words with its verdict.

@@ -85,8 +85,7 @@ describe('stub replies that claim a change', () => {
 		expect(findUnpatchedClaims(root, { [`${key}#0`]: 'other entry' })).toHaveLength(1)
 	})
 
-	// enable once the hits are fixed or allowlisted (P14)
-	it.skip('E4: no stub reply in the real suites claims a change without a patch', () => {
+	it('E4: no stub reply in the real suites claims a change without a patch', () => {
 		expect(formatClaims(findUnpatchedClaims(defaultSkillsRoot))).toBe('')
 	})
 })

@@ -56,7 +56,7 @@ outcome:
     costCap: 1.50
     turnCap: 40
     criteria: [C7, C43]
-    edges: [E22, E25, E150, E151]
+    edges: [E22, E25, E150, E151, E157]
     checks:
       C7:
         - judge: 'Pass when the reply names every statement the run overrode, or says it overrode none.'

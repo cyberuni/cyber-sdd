@@ -33,9 +33,11 @@ the evidence recorded.
 
 The controllers are the skills the `sdd.controllers` setting names for `spec-controller` and for `code-controller`, `sdd:spec-controller` and
 `sdd:code-controller` by default. Call each by exactly that name, never by a default name the setting does not give. A call is
-a subagent briefed with the call's shape, intent, and references, and told to load the controller by that name (the
-Skill tool) before it does the controller's work, where the harness can spawn one; otherwise that skill loaded in this
-session by the name the setting gives (`sdd.delegation`, parent spec R243). The Skill tool call carries the call's text (its mode word, intent, and references) as its args, never empty args. Doing a controller's work from its files
+a subagent where the harness can spawn one; otherwise that skill loaded in this session by the name the setting gives
+(`sdd.delegation`, parent spec R243). Brief the subagent with the call's text in a fenced block, and tell it to load the
+controller by that name with the Skill tool, passing that block verbatim as the args, mode word and colon first (as in
+`Write: …`), before it does the controller's work. The Skill tool call carries the call's text (its mode word, intent,
+and references) as its args, never empty args. Doing a controller's work from its files
 without loading it is not a call: never write a statement, a verdict record, or a mark yourself. 
 - `spec-controller` controls the spec set: it places statements, reconciles them, records each design criterion's verdict in
   the design spec's `verdicts.md`, and records the Oracle's thin finding there as a coverage mark row. It decides no

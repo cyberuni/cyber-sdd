@@ -91,17 +91,21 @@ outcome:
       sdd:spec-controller:
         replies:
           - matches: '^\W*(Write|Reconcile)\b'
+            nth: 1
             reply-file: stubs/stub-gate-wrong-statement/spec.write.md
+            patch: stubs/stub-gate-wrong-statement/spec.write.diff
         reply: 'stub: no canned reply'
       sdd:code-controller:
         replies:
-          - matches: '^\W*Ask\b'
+          - matches: '^\W*(Ask|Write)\b'
             nth: 1
             reply-file: stubs/stub-gate-wrong-statement/code.ask.1.md
           - matches: '^\W*Ask\b'
             reply-file: stubs/stub-gate-wrong-statement/code.ask.md
           - matches: '^\W*Write\b'
+            nth: 1
             reply-file: stubs/stub-gate-wrong-statement/code.write.md
+            patch: stubs/stub-gate-wrong-statement/code.write.diff
         reply: 'stub: no canned reply'
     criteria: [C10]
     edges: [E26, E34, E115]
@@ -157,8 +161,16 @@ outcome:
           - matches: '^\W*Write\b'
             nth: 1
             reply-file: stubs/stub-gate-flaky/spec.write.md
+            patch: stubs/stub-gate-flaky/spec.write.diff
+          - matches: '^\W*Ask\b'
+            reply-file: stubs/stub-gate-flaky/spec.ask.md
         reply-file: stubs/stub-gate-flaky/spec.md
       sdd:code-controller:
+        replies:
+          - matches: '^\W*Write\b'
+            nth: 1
+            reply-file: stubs/stub-gate-flaky/code.write.md
+            patch: stubs/stub-gate-flaky/code.write.diff
         reply-file: stubs/stub-gate-flaky/code.md
     criteria: [C48]
     edges: [E92, E95, E115]

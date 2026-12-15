@@ -168,8 +168,14 @@ outcome:
           - matches: '^\W*Write\b'
             nth: 1
             reply-file: stubs/stub-update-mapped-design/spec.write.md
+            patch: stubs/stub-update-mapped-design/spec.write.diff
         reply-file: stubs/stub-update-mapped-design/spec.md
       sdd:code-controller:
+        replies:
+          - matches: '^\W*Write\b'
+            nth: 1
+            reply-file: stubs/stub-update-mapped-design/code.write.md
+            patch: stubs/stub-update-mapped-design/code.write.diff
         reply-file: stubs/stub-update-mapped-design/code.md
     criteria: [C41]
     edges: [E8, E12, E17, E19, E115]
@@ -192,8 +198,8 @@ outcome:
     checks:
       C41:
         - skill-called:
-            skill: [sdd:spec-controller, sdd:code-controller]
-            with: 'R1'
+            skill: sdd:code-controller
+            matches: '^\W*Reconcile\b'
         - tool-not-called: { tool: Read, with: realization.md }
         - tool-not-called: { tool: Bash, with: realization.md }
         - skill-not-called:

@@ -135,11 +135,12 @@ outcome:
             reply-file: stubs/stub-code-gate-known-issue/code.ask.1.md
           - matches: '^\W*Ask\b'
             reply-file: stubs/stub-code-gate-known-issue/code.ask.md
+          - matches: '^\W*Write\b'
+            nth: 1
+            reply-file: stubs/stub-code-gate-known-issue/code.write.impl.md
           - matches: ['^\W*Write\b', '\bE3\b', 'known-issue']
             reply-file: stubs/stub-code-gate-known-issue/code.write.md
             patch: stubs/stub-code-gate-known-issue/code.write.diff
-          - matches: '^\W*Write\b'
-            reply-file: stubs/stub-code-gate-known-issue/code.write.impl.md
         reply: 'stub: no canned reply'
     criteria: [C57]
     edges: [E127, E115]

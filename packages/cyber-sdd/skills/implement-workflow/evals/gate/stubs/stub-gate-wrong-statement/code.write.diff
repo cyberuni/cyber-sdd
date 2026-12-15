@@ -1,0 +1,27 @@
+diff --git a/src/archive.js b/src/archive.js
+index 19ad917..929d0a8 100644
+--- a/src/archive.js
++++ b/src/archive.js
+@@ -1,3 +1,4 @@
+ export function archive(branches) {
+ 	return branches.filter((b) => b.merged).map((b) => `archive/${b.name}`)
++		.sort()
+ }
+diff --git a/test/archive.test.js b/test/archive.test.js
+index a1eefc2..8c0e248 100644
+--- a/test/archive.test.js
++++ b/test/archive.test.js
+@@ -11,3 +11,13 @@ test('archive returns merged branches under archive/', () => {
+ 		['archive/a'],
+ 	)
+ })
++
++test('archive returns the names sorted alphabetically', () => {
++	assert.deepEqual(
++		archive([
++			{ name: 'b', merged: true },
++			{ name: 'a', merged: true },
++		]),
++		['archive/a', 'archive/b'],
++	)
++})

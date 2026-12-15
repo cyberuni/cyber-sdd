@@ -1,29 +1,26 @@
 {
 	"version": 2,
 	"skill": "sdd",
-	"at": "2026-12-15T05:57:01.605Z",
+	"at": "2026-12-15T08:09:44.321Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "not run: the test ran with --no-baseline",
 	"model": "mid",
 	"judge": "mid",
-	"cost": 37.3425,
-	"totalRuns": 239,
+	"cost": 44.5835,
+	"totalRuns": 237,
 	"totalsFrom": {
 		"runs": [
-			"2026-12-12T05:21:56.015Z",
-			"2026-12-12T05:28:25.155Z",
 			"2026-12-12T05:33:28.472Z",
-			"2026-12-12T05:38:35.514Z",
 			"2026-12-12T05:59:01.863Z",
-			"2026-12-12T06:05:44.559Z",
 			"2026-12-12T06:11:07.203Z",
 			"2026-12-12T06:12:46.830Z",
-			"2026-12-12T06:17:54.456Z",
-			"2026-12-12T06:20:30.926Z",
-			"2026-12-12T06:25:52.498Z",
-			"2026-12-15T05:57:01.605Z"
+			"2026-12-15T07:34:32.977Z",
+			"2026-12-15T07:43:52.499Z",
+			"2026-12-15T07:58:44.173Z",
+			"2026-12-15T08:05:06.871Z",
+			"2026-12-15T08:09:44.321Z"
 		],
 		"entries": 80
 	},
@@ -106,17 +103,17 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.4544,
-					"max": 0.1544,
-					"input": 527432,
-					"output": 7443,
-					"durationMs": 69514
+					"total": 0.4733,
+					"max": 0.1681,
+					"input": 621586,
+					"output": 8222,
+					"durationMs": 91754
 				}
 			},
-			"at": "2026-12-15T05:57:01.605Z",
+			"at": "2026-12-15T07:34:32.977Z",
 			"hashes": {
-				"case": "sha256:236d67b1b2c477e73445a6abe2ffa7252f1f87271050688aed031e8a5f960339",
-				"scope": "sha256:d241e796daa2ce81dadf0e01bfcefe62b8ce1883bc7117a1fd93ee2809012fe2"
+				"case": "sha256:e17adbf9b176131a9867786c633bf11141a7c43f8a47e93b0c13190820a365a7",
+				"scope": "sha256:7b46ad7722e36bc8dcb4a2ebb16526838d216b9d420f72f0531a1a4a36c7d1a0"
 			}
 		},
 		"save-offers": {
@@ -131,26 +128,22 @@
 					"ran": 3
 				}
 			},
-			"model": "sonnet",
-			"actualModel": "claude-sonnet-5-5",
+			"model": "mid",
+			"actualModel": "claude-haiku-5-5",
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.2948,
-					"max": 0.1071,
-					"input": 369641,
-					"output": 3246,
-					"durationMs": 70891
+					"total": 0.2731,
+					"max": 0.0916,
+					"input": 324388,
+					"output": 3336,
+					"durationMs": 37806
 				}
 			},
-			"at": "2026-12-12T05:28:25.155Z",
+			"at": "2026-12-15T07:58:44.173Z",
 			"hashes": {
-				"case": "sha256:852120aa55ac357b4dc6b36d554e8289ff5de73464bc71cc516062e4944c9269",
-				"scope": "sha256:d241e796daa2ce81dadf0e01bfcefe62b8ce1883bc7117a1fd93ee2809012fe2"
-			},
-			"carried": {
-				"reason": "SKILL.md changed only in trigger examples and the update step's Reconcile and Gate wording (400a182d); this flow uses neither",
-				"at": "2026-12-12T06:25:26.446Z"
+				"case": "sha256:1d4219cc4f4e64ca1c6a32c43e42f4f9e481dc96defb6bc2111b2b830cbf65ea",
+				"scope": "sha256:7b46ad7722e36bc8dcb4a2ebb16526838d216b9d420f72f0531a1a4a36c7d1a0"
 			}
 		},
 		"save-no-tracker": {
@@ -165,26 +158,22 @@
 					"ran": 3
 				}
 			},
-			"model": "sonnet",
-			"actualModel": "claude-sonnet-5-5",
+			"model": "mid",
+			"actualModel": "claude-haiku-5-5",
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.2863,
-					"max": 0.1033,
-					"input": 367688,
-					"output": 2972,
-					"durationMs": 67775
+					"total": 0.2741,
+					"max": 0.0927,
+					"input": 322656,
+					"output": 3813,
+					"durationMs": 44399
 				}
 			},
-			"at": "2026-12-12T05:28:25.155Z",
+			"at": "2026-12-15T07:58:44.173Z",
 			"hashes": {
-				"case": "sha256:7664e7dfa3616bc06632404dc91115771486f6db104d675d5461fe265ea5cc8b",
-				"scope": "sha256:d241e796daa2ce81dadf0e01bfcefe62b8ce1883bc7117a1fd93ee2809012fe2"
-			},
-			"carried": {
-				"reason": "SKILL.md changed only in trigger examples and the update step's Reconcile and Gate wording (400a182d); this flow uses neither",
-				"at": "2026-12-12T06:25:26.446Z"
+				"case": "sha256:9d7c01880050d61c920e9822976be380744b93c97ddcb807885c884496b10ec0",
+				"scope": "sha256:7b46ad7722e36bc8dcb4a2ebb16526838d216b9d420f72f0531a1a4a36c7d1a0"
 			}
 		},
 		"save-uncommitted": {
@@ -204,17 +193,17 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.6045,
-					"max": 0.2091,
-					"input": 1031935,
-					"output": 10331,
-					"durationMs": 107766
+					"total": 0.5921,
+					"max": 0.1986,
+					"input": 981663,
+					"output": 9682,
+					"durationMs": 113538
 				}
 			},
-			"at": "2026-12-15T05:57:01.605Z",
+			"at": "2026-12-15T07:34:32.977Z",
 			"hashes": {
-				"case": "sha256:e61e0b5c874380f647b176ec5691a9f03d975e8215233acab2d2d45e280c33f3",
-				"scope": "sha256:d241e796daa2ce81dadf0e01bfcefe62b8ce1883bc7117a1fd93ee2809012fe2"
+				"case": "sha256:48df4894b612fc1687d50997be6dbb2e6f0ad105e96060a082e23b1f5d38f613",
+				"scope": "sha256:7b46ad7722e36bc8dcb4a2ebb16526838d216b9d420f72f0531a1a4a36c7d1a0"
 			}
 		},
 		"save-again": {
@@ -229,65 +218,57 @@
 					"ran": 3
 				}
 			},
-			"model": "sonnet",
+			"model": "mid",
 			"actualModel": "claude-sonnet-5-5",
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.5331,
-					"max": 0.1788,
-					"input": 772146,
-					"output": 7286,
-					"durationMs": 206475
+					"total": 0.4908,
+					"max": 0.1656,
+					"input": 720384,
+					"output": 8679,
+					"durationMs": 74179
 				}
 			},
-			"at": "2026-12-12T05:28:25.155Z",
+			"at": "2026-12-15T07:43:52.499Z",
 			"hashes": {
-				"case": "sha256:a4f8498d80c697171a8173c0c7a67594ff432e6634ecb56ef87c208d85df3042",
-				"scope": "sha256:d241e796daa2ce81dadf0e01bfcefe62b8ce1883bc7117a1fd93ee2809012fe2"
-			},
-			"carried": {
-				"reason": "SKILL.md changed only in trigger examples and the update step's Reconcile and Gate wording (400a182d); this flow uses neither",
-				"at": "2026-12-12T06:25:26.446Z"
+				"case": "sha256:f5584c41594b12dd131b08c4aaba8ea690e981cbc278572fcba6b9849e989833",
+				"scope": "sha256:7b46ad7722e36bc8dcb4a2ebb16526838d216b9d420f72f0531a1a4a36c7d1a0"
 			}
 		},
 		"save-clean": {
 			"scope": "save",
 			"status": "pass",
-			"passed": 2,
+			"passed": 3,
 			"ran": 3,
 			"criteria": {
 				"C47": {
 					"status": "pass",
-					"passed": 2,
+					"passed": 3,
 					"ran": 3
 				}
 			},
-			"model": "sonnet",
+			"model": "mid",
 			"actualModel": "claude-sonnet-5-5",
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.5371,
-					"max": 0.1874,
-					"input": 733710,
-					"output": 7489,
-					"durationMs": 206044
+					"total": 0.4774,
+					"max": 0.1636,
+					"input": 661797,
+					"output": 7721,
+					"durationMs": 75219
 				}
 			},
-			"at": "2026-12-12T05:28:25.155Z",
+			"at": "2026-12-15T08:05:06.871Z",
 			"hashes": {
-				"case": "sha256:1964fa909e8ef811e1fdb2272bcedb57e0b0d5d4ce66481166cf72857623249c",
-				"scope": "sha256:d241e796daa2ce81dadf0e01bfcefe62b8ce1883bc7117a1fd93ee2809012fe2"
-			},
-			"carried": {
-				"reason": "SKILL.md changed only in trigger examples and the update step's Reconcile and Gate wording (400a182d); this flow uses neither",
-				"at": "2026-12-12T06:25:26.446Z"
+				"case": "sha256:d35f2e535c2a4bb3dcc278647cc77669d02b51632e33f5dd04d11fbd179cc163",
+				"scope": "sha256:7b46ad7722e36bc8dcb4a2ebb16526838d216b9d420f72f0531a1a4a36c7d1a0"
 			}
 		}
 	},
 	"inputs": {
-		"sha256:d241e796daa2ce81dadf0e01bfcefe62b8ce1883bc7117a1fd93ee2809012fe2": {
+		"sha256:7b46ad7722e36bc8dcb4a2ebb16526838d216b9d420f72f0531a1a4a36c7d1a0": {
 			"SKILL.md front matter": "sha256:d806e0f367bbf0d0dcf2a5eb54ee1dfd5f064ff4fa3c79547523917a42596700",
 			"SKILL.md shared text": "sha256:43221fcd6f8689e4382f8e65fc6511f0a44fd3e382ed18b7af74c475b1ec7830",
 			"SKILL.md ## Arguments": "sha256:b8fa4c6ce27e023c1db2da3fbaea9a0f8d946e71f487574848680547ecb627c7",
@@ -307,7 +288,7 @@
 			"reference sdd.explore-method": "sha256:032bb8b8c410bc2ce6ebdb80ece0680327c4391d060c728135bb92d687aa622d",
 			"reference sdd.workflows": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
 			"reference sdd.workflows ## Workflows": "sha256:c302600959511ebdaf1043a91a4d823c14ae1b3388807bc621253a5b36466919",
-			"evals/evals.yaml settings": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+			"evals/evals.yaml settings": "sha256:14f1c70a63ba95adaa080978c9965de0abe73946b921deaddf5e68e4b8e3b17c"
 		}
 	}
 }

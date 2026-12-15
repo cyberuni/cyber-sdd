@@ -560,6 +560,7 @@ outcome:
   - id: build-agent-skill-check-clean
     prompt: "Load the sdd:code-controller skill by name. Controller Write: intent 'an empty report exports the header line only and says it was empty'; design criterion R3 in .agents/spec/export/README.md. The code it reaches is the export skill at skills/export/SKILL.md."
     files: files/skill-by-method
+    subagents: true
     stubs:
       cyber-agentkit:skill:
         reply-file: stubs/skill-check-clean.md

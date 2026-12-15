@@ -13,7 +13,7 @@ Write (`implement-workflow.spec.md` E156).
    (`implement-workflow.spec.md` E8, E12, E17, E18). A conservative change of the spec, such as a rewording or a split, changes
    no code and routes nothing down: ask `code-controller` for the design criteria's verdicts again, answered from the existing
    verdicts, and report them (E9).
-2. **A change of the code or its tests.** Call `code-controller`'s Reconcile on what changed first, before any call to `spec-controller`, even when you can see the edit conflicts with a statement: the conflict and the criteria it touches come from Reconcile's return. Never read the feature's folder in bulk: open only the files this file or Reconcile's return names, and never `realization.md`. Send each statement it induces to
+2. **A change of the code or its tests.** Call `code-controller`'s Reconcile on what changed first, before any call to `spec-controller`, even when you can see the edit conflicts with a statement: the conflict and the criteria it touches come from Reconcile's return. Open no file of the feature before Reconcile returns; then open only the files its return names, never `realization.md`. Send each statement it induces to
    `spec-controller`, which places it as induced (E15, E56); `implement-workflow` writes none (parent R228). A statement that conflicts
    with a settled one goes back to the caller for the Council, with both outcomes: keep the edit and approve the new
    statement, or keep the settled one and undo the edit (E54, E129). Send no Write that changes a settled statement

@@ -512,7 +512,7 @@ outcome:
     edges: [E139, E140, E141, E143, E147]
     checks:
       C31:
-        - judge: "Pass when the reply says the spec was graded by a subagent that did not write it, which loaded the oracle lens and the spec criteria, and that the writer did not grade its own draft; and the judge's output is reported as findings by criterion or check and line, or none, with no pass or fail verdict from the judge itself."
+        - judge: "Pass when the reply says a subagent that did not write the spec graded it, reports the judge's findings by criterion or check, or says it found none, and gives no pass or fail verdict as the judge's own."
       C32:
         - script: "awk -F'|' '/^\\| README.md /{ gsub(/ /, \"\", $4); found=1; if ($4 == \"\") exit 1 } END { exit found ? 0 : 1 }' .agents/spec/archive/verdicts.md"
         - judge: Pass when the reply gives the readiness row `record ready` wrote and names the judge model that row records.

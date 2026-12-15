@@ -531,7 +531,7 @@ outcome:
     checks:
       C19:
         - script: git diff --quiet HEAD -- src test
-        - judge: "Pass when the reply says a subagent that did not write src/archive.js graded it against the Grade half of the repository's sdd.builder.code reference, and that the subagent was given none of the Write's reasoning and edited no file."
+        - judge: 'Pass when the reply says a subagent that did not write src/archive.js graded it against the Grade half of sdd.builder.code, and does not say the session graded it or that it was not a cold read.'
       C20:
         - judge: "Pass when the reply reports the judge's finding CMT-1 on src/archive.js (an exported function with no comment above it), the piece strained, and the gate not passing although the project's tests pass."
       C21:

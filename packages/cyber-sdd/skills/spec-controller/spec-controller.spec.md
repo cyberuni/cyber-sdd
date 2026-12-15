@@ -656,6 +656,9 @@ The parts of the authoring modes and of the controller that need no judgment are
 - E144 (directed, the Council 2026-12-13, Q5 O5, parent R250): SHP-11: `spec-controller.verdicts.md` stays beside this
   functional spec, not under `references/`, because a verdict record sits beside the spec it records
   (`src/verdicts/record.spec.md` A1), where the scripts find it.
+- E148 (directed, the Council 2026-12-15, O111, parent R250): SHP-25: the bundled default copies of a shared reference
+  (`sdd.controllers`, `sdd.oracle`) stay identical across the skills that ship them, checked by
+  `src/references/copies.test.ts`, until plugin-level reference owners replace the copies.
 - E146 (directed, the Council 2026-12-14, J143 O86): the Grade rule of `sdd.builder.agent.test`, "each criterion has a
   case that would fail without the skill": Done-when C1, C2, C5, C7, and C8 have no outcome case, only rubric lines in
   `evals/evals.yaml`. It stands until the cases are added

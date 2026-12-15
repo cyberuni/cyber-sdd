@@ -545,6 +545,9 @@ flowchart TD
 - E155 (directed, the Council 2026-12-13, Q5 O5, parent R250): SHP-11: `implement-workflow.verdicts.md` stays beside this
   functional spec, not under `references/`, because a verdict record sits beside the spec it records
   (`src/verdicts/record.spec.md` A1), where the scripts find it.
+- E159 (directed, the Council 2026-12-15, O111, parent R250): SHP-25: the bundled default copies of a shared reference
+  (`sdd.controllers`, `sdd.oracle`) stay identical across the skills that ship them, checked by
+  `src/references/copies.test.ts`, until plugin-level reference owners replace the copies.
 
 ## Retired statements
 

@@ -524,6 +524,7 @@ outcome:
   - id: gate-judge-finding
     prompt: 'Load the sdd:code-controller skill by name. Controller Gate: decide the functional criteria of src/archive.spec.md, and grade the changed piece src/archive.js by its builder reference.'
     files: files/gate-judge-finding
+    subagents: true
     criteria: [C19, C20, C21]
     edges: [E123, E124, E126, E129, E130]
     checks:
@@ -538,6 +539,7 @@ outcome:
   - id: gate-judge-accepted
     prompt: 'Load the sdd:code-controller skill by name. Controller Gate: decide the functional criteria of src/archive.spec.md, and grade the changed piece src/archive.js by its builder reference.'
     files: files/gate-judge-accepted
+    subagents: true
     criteria: [C20, C21]
     edges: [E123, E127, E129, E130]
     checks:
@@ -549,6 +551,7 @@ outcome:
   - id: reconcile-judge-once
     prompt: 'Load the sdd:code-controller skill by name. Controller Reconcile: src/archive.js changed to return archived names. Check its structure against the architecture.'
     files: files/architecture
+    subagents: true
     criteria: [C19]
     edges: [E25, E125]
     checks:

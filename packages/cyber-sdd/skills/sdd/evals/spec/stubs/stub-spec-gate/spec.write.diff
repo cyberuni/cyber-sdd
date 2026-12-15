@@ -48,7 +48,7 @@ index 0000000..2d6e284
 +Research: skipped, a fixture for evals.
 diff --git a/.agents/spec/snooze/verdicts.md b/.agents/spec/snooze/verdicts.md
 new file mode 100644
-index 0000000..84369ae
+index 0000000..1c8f536
 --- /dev/null
 +++ b/.agents/spec/snooze/verdicts.md
 @@ -0,0 +1,10 @@
@@ -59,6 +59,6 @@ index 0000000..84369ae
 +
 +## Readiness
 +
-+| Spec | Sections | Date | Commit | Inputs |
-+| --- | --- | --- | --- | --- |
-+| .agents/spec/snooze/README.md | all | 2026-12-11 | 0000000 | .agents/spec/snooze/README.md@c988d1834fb4 |
++| Spec | Sections | Judge | Date | Commit | Inputs |
++| --- | --- | --- | --- | --- | --- |
++| README.md | all | claude-sonnet-5-5 | 2026-12-11 | 0000000 | README.md@c988d1834fb4 |

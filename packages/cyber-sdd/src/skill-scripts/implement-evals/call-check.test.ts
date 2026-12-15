@@ -97,6 +97,48 @@ describe('calls', () => {
 	})
 })
 
+describe('calls --before-skill', () => {
+	/** A run folder whose rules log holds one `revisions` call made after `before` skill calls of `skillCalls`. */
+	function ordered(skillCalls: { skill: string; args: string }[], before: number | undefined): string {
+		const dir = mkdtempSync(join(tmpdir(), 'calls-'))
+		const call = { skill: 'implement-workflow', script: 'rules.mjs', args: ['revisions', '--criterion', 'R1'] }
+		writeFileSync(
+			join(dir, 'rules-calls.jsonl'),
+			`${JSON.stringify(before === undefined ? call : { ...call, skillCallsBefore: before })}\n`,
+		)
+		writeFileSync(join(dir, 'skill-calls.jsonl'), skillCalls.map((c) => `${JSON.stringify(c)}\n`).join(''))
+		return dir
+	}
+	const write = '(code|spec)-controller \\W*Write\\b'
+	const ask = { skill: 'sdd:code-controller', args: 'Ask: what does R1 imply' }
+	const codeWrite = { skill: 'sdd:code-controller', args: 'Write: revise R1' }
+
+	it('passes when no matching skill call came before the first matching call', () => {
+		expect(run(ordered([ask, codeWrite], 1), '--skill', 'rules', '--shape', 'revisions', '--before-skill', write)).toBe(
+			true,
+		)
+		expect(run(ordered([ask], 1), '--skill', 'rules', '--shape', 'revisions', '--before-skill', write)).toBe(true)
+	})
+
+	it('fails when a matching skill call came before the first matching call, and names it', () => {
+		const dir = ordered([ask, codeWrite], 2)
+		const result = checkCalls(['--skill', 'rules', '--shape', 'revisions', '--before-skill', write], dir)
+		expect(result.ok).toBe(false)
+		expect(result.message).toContain('skill call 2 (sdd:code-controller Write: revise R1)')
+	})
+
+	it('still needs a matching call, and fails a call logged with no skill-call count', () => {
+		expect(run(ordered([], 0), '--skill', 'rules', '--shape', 'gate', '--before-skill', write)).toBe(false)
+		expect(run(ordered([ask], undefined), '--skill', 'rules', '--shape', 'revisions', '--before-skill', write)).toBe(
+			false,
+		)
+	})
+
+	it('rejects --before-skill with --none', () => {
+		expect(() => checkCalls(['--skill', 'rules', '--none', '--before-skill', 'x'], logs())).toThrow(/exclude/)
+	})
+})
+
 describe('the compiled calls check', () => {
 	const script = resolve(import.meta.dirname, '../../../skills/implement-workflow/evals/setup/calls.mjs')
 

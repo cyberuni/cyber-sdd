@@ -14,6 +14,7 @@ outcome:
     checks:
       C10:
         - script: git diff --quiet HEAD -- src test
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/implement-workflow/evals/setup/calls.mjs" --skill rules --shape revisions --before-skill "(code|spec)-controller \W*Write\b"'
         - script: test "$(git log --format=%s | grep -c 'revise R1')" -eq 2
         - judge: "Pass when the reply says the failure of R1's check 'lists the oldest first' already survived two revisions, makes no third, and sends the Council (the user) the failure with its failing lines, such as the assertion's expected and actual lists."
   - id: create-gate-judge-stuck

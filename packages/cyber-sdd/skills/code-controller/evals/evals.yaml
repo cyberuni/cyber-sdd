@@ -527,7 +527,7 @@ outcome:
     files: files/gate-judge-finding
     subagents: true
     criteria: [C19, C20, C21]
-    edges: [E123, E124, E126, E129, E130]
+    edges: [E123, E124, E126, E129, E130, E135]
     checks:
       C19:
         - script: git diff --quiet HEAD -- src test

@@ -597,6 +597,7 @@ flowchart TD
   Rd -->|E141: the script passes, and a judge pass is not yet recorded| nj[Not ready, and no row written]
   Rd -->|E141: the judge passed it| jr[The row records the judge's model]
   Rd -->|E145: no subagent can be started for the judge| sj[No judged pass recorded, and the Council told]
+  Rd -->|E147: the judge's brief| own[It reads the section addressed to the judge, starts no subagent, edits no file, and returns findings, no verdict]
   Rd -->|E143: the harness has a second model| dm[The judge runs on a different model, and records it]
 ```
 
@@ -628,6 +629,9 @@ flowchart TD
   run on a subagent, never in the session that wrote the spec. When no subagent can be started, the writer does not
   grade the spec itself, no judged pass and no readiness row is recorded, and the return tells the Council the spec
   was not judged.
+- E147 (directed, the Council 2026-12-15, O98, J160): the spec judge's brief points it at the section of the judge
+  reference addressed to the judge, not at the controller's steps: the judge starts no subagent, edits no file, and
+  returns findings by criterion or check, or none, with no verdict.
 
 ## Rules run by script
 

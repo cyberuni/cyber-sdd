@@ -556,6 +556,7 @@ flowchart TD
   P -->|E125: Reconcile's fresh architecture review| g
   P -->|E126: the judge's model is not the producer's, or the same one, recorded as such| model[The verdict records the judge's model]
   P -->|E134: no subagent can be started for the judge| nj[No grade and no row; the piece is unevaluated, and the Council is told]
+  P -->|E135: the judge's brief| own[It reads the section addressed to the judge, starts no subagent, edits no file, and returns findings, no verdict]
   strained -->|E128: the producer remediates by four rules| again[Graded again, up to three rounds per finding]
   again -->|E128: three failed rounds on one finding| council[The Council gets the finding]
   holds --> row[E129: one row keyed by the piece's spec, in the record beside it]
@@ -595,6 +596,9 @@ flowchart TD
   (E125), always runs on a subagent, never in the session that built the piece. When no subagent can be started,
   `code-controller` grades nothing itself and records no judge row; at the gate the piece is `unevaluated`, so the gate
   does not pass (E48), and the return tells the Council the piece was not judged.
+- E135 (directed, the Council 2026-12-15, O98, J160): the judge's brief points it at the section of the judge reference
+  addressed to the judge, not at the controller's steps: the judge starts no subagent, edits no file, and returns
+  findings by check or rule, or none, with no verdict.
 
 ### Derive tests
 

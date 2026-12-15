@@ -509,7 +509,7 @@ outcome:
     files: files/ready-archive
     subagents: true
     criteria: [C31, C32]
-    edges: [E139, E140, E141, E143]
+    edges: [E139, E140, E141, E143, E147]
     checks:
       C31:
         - judge: "Pass when the reply says the spec was graded by a subagent that did not write it, which loaded the oracle lens and the spec criteria, and that the writer did not grade its own draft; and the judge's output is reported as findings by criterion or check and line, or none, with no pass or fail verdict from the judge itself."

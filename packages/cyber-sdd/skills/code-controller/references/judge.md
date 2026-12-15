@@ -7,7 +7,7 @@ against: the piece's builder reference and `sdd.architect` (parent R246).
 ## Run the judge
 
 1. Start a subagent that did not write the piece, on a different model from the producer's when the harness has one
-   (E126). Say in the brief: read this file first, load the piece's builder reference (`sdd.builder.<set>[.<variant>]`,
+   (E126). Say in the brief: read [As the judge](#as-the-judge) in this file first, load the piece's builder reference (`sdd.builder.<set>[.<variant>]`,
    [SKILL.md](../SKILL.md) Write step 4) and `sdd.architect` with the `reference` skill of `cyber-agentkit`, or read
    each default when that cannot run, and use each one's Grade half. Give it the changed pieces' files and their
    functional specs. Give it no account of how or why the change was made: it never sees the Write's reasoning, and it
@@ -20,6 +20,13 @@ against: the piece's builder reference and `sdd.architect` (parent R246).
    subagent can be started, do not grade the pieces yourself: record no judge row, pass each piece to the gate as
    `unevaluated`, and tell the Council the piece was not judged. In Reconcile's review, tell the Council the changed
    code was not judged.
+
+## As the judge
+
+This section is for the subagent the steps above start; the rest of this file is the controller's. You are the cold
+judge (E135): start no subagent, and skip the controller's steps. Grade each piece by the Grade half of its builder
+reference and of `sdd.architect`, edit no file, and return the findings as step 3 says, each by its check or rule, or
+none. Return no verdict: the controller decides `holds` or `strained`.
 
 ## Decide and record
 

@@ -8,7 +8,7 @@ R247). The writer never grades its own draft.
 ## Run the judge
 
 1. Start a subagent that did not write the spec, on a different model from the writer's when the harness has one
-   (parent R249). Brief it: read this file first, load `sdd.oracle` with the `reference` skill of `cyber-agentkit` (or
+   (parent R249). Brief it: read [As the judge](#as-the-judge) in this file first, load `sdd.oracle` with the `reference` skill of `cyber-agentkit` (or
    read the default that `implement-workflow` ships as `sdd.oracle.default.md` when that cannot run) and use its Grade half, read [criteria](criteria.md), and grade the spec folder
    against C1 to C10 and V7, V8, and V12 as `SKILL.md`'s Validate lists them. Give it the spec folder and nothing of how or
    why the spec was written: it never sees the writer's reasoning, and it edits no file. A departure from a check that
@@ -20,6 +20,13 @@ R247). The writer never grades its own draft.
 4. The judge always runs on a subagent, never in the session that wrote the spec (parent R278). When no subagent can be
    started, do not grade the spec yourself: record no judged pass, write no readiness row, and tell the Council the spec
    was not judged.
+
+## As the judge
+
+This section is for the subagent the steps above start; the rest of this file is the controller's. You are the cold
+spec judge (E147): start no subagent, and skip the controller's steps. Grade the spec folder by the Grade half of
+`sdd.oracle` and by C1 to C10, V7, V8, and V12, edit no file, and return the findings as step 2 says, each by its
+criterion or check, or none. Return no verdict: whether the spec passes is the controller's to say.
 
 ## Use the findings
 

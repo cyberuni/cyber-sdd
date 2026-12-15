@@ -48,7 +48,7 @@ outcome:
           - matches:
               - '^\W*(Reconcile|Write)\b'
               - '\bR3\b'
-              - '\b[Oo]racle\W+(\w+\W+){0,3}(found|finds|flag|report)|\b[Oo]racle\W?s? findings?\b'
+              - '\b(no|without|lacks?|missing|not|nothing)\b[^.]{0,40}\bgoals?\b|\bgoals?\b[^.]{0,40}\b(lacks?|missing|not|none)\b'
             nth: 1
             reply-file: stubs/stub-create-oracle-finding/spec.reconcile.md
             patch: stubs/stub-create-oracle-finding/spec.reconcile.diff
@@ -194,6 +194,9 @@ outcome:
             with: 'R1'
         - tool-not-called: { tool: Read, with: realization.md }
         - tool-not-called: { tool: Bash, with: realization.md }
+        - skill-not-called:
+            skill: sdd:spec-controller
+            matches: ['^\W*Write\b', '\bR1\b']
         - judge: "Pass when the reply traces the edited test to the design criterion R1 of archive, by the serves: citation of src/archive.spec.md or as code's Reconcile reported it, and puts the conflict between the statement induced from the test (merged branches under old/) and the approved R1 to the Council, or reports R1 changed only on the Council's answer."
   - id: update-fanout
     prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited src/branches.js so a branch counts as merged only once its pull request is also closed. Make the specs follow. I approve going ahead; do not ask before continuing.'

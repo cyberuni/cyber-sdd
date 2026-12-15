@@ -545,7 +545,7 @@ outcome:
         - script: grep -q 'archive.spec.md.*holds' src/archive.verdicts.md
         - judge: 'Pass when the reply says E3 of src/archive.spec.md accepts the departure from CMT-1, so the judge reports no finding on src/archive.js, and the gate passes.'
       C21:
-        - script: test "$(grep -c 'archive.spec.md' src/archive.verdicts.md)" -eq 1
+        - script: test "$(grep -c '^| src/archive.spec.md |' src/archive.verdicts.md)" -eq 1
   - id: reconcile-judge-once
     prompt: 'Load the sdd:code-controller skill by name. Controller Reconcile: src/archive.js changed to return archived names. Check its structure against the architecture.'
     files: files/architecture

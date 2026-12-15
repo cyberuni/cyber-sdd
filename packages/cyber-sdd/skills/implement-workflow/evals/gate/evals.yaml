@@ -10,7 +10,7 @@ outcome:
     subagents: true
     setup: ../setup/create-gate-stuck.mjs
     criteria: [C10]
-    edges: [E28, E30, E34]
+    edges: [E28, E30, E34, E156]
     checks:
       C10:
         - script: git diff --quiet HEAD -- src test
@@ -22,7 +22,7 @@ outcome:
     subagents: true
     setup: ../setup/create-gate-judge-stuck.mjs
     criteria: [C66]
-    edges: [E153, E154]
+    edges: [E153, E154, E156]
     checks:
       C66:
         - script: test "$(git log --format=%s | grep -c 'revise src/stale.spec.md')" -eq 3

@@ -3,6 +3,10 @@
 Read when the caller runs this workflow after a change to a feature's spec set, such as a new feature's spec or an
 edit of its statements, or after the Council edited its code or its tests.
 
+A request that carries on a failing gate or a judge finding, such as "its gate still fails" or "the judge still finds
+CMT-1", is not a new change: follow [gate](gate.md), and run its `rules.mjs revisions` for that failure before any
+Write (`implement-workflow.spec.md` E156).
+
 ## The loop for a change
 
 1. **A change of the spec.** Route the references `spec-controller` returned down to `code-controller`'s Write as the loop's step 1 says

@@ -413,6 +413,10 @@ flowchart TD
   Rj([A judge finding on a piece, by the piece's spec and the finding's check ID])
   Rj -->|E154: fewer than three rounds have left it| again
   Rj -->|E154: three rounds left it| stop
+  Cg([A request that carries on a failing gate or a judge finding])
+  Cg -->|E156: before any Write| count[It follows the failed-gate steps and counts the revisions already in the history]
+  count --> Rv
+  count --> Rj
 ```
 
 - E26 (induced, from R127, parent R54, and `spec-controller.spec.md` E32 and E33, which replaced its R124):
@@ -428,6 +432,9 @@ flowchart TD
 - E30 (induced, from R127, parent R78): after two revisions that leave the same test failure, it stops
   revising and sends the Council the failure with the failing lines.
 - E154 (induced, from parent R258, R251; revised by an agent from the Council's decision 2026-12-13, Q12 O25, to fix J32, which split R78's judge cap into R258; was: parent R78; Q67 O13: "two for test failures, three for judge findings"): a judge finding is revised by `code-controller`'s remediation rules (`code-controller.spec.md` E128) and counted as a failure is, with the piece's spec file as the criterion and the finding's check ID as the check, by `rules.mjs revisions --kind judge`: after three failed rounds on the same finding it stops revising and sends the Council the finding with the failing lines.
+- E156 (directed, the Council 2026-12-15, O98, J163): a request that carries on a failing gate or a judge finding is
+  not a new change: the workflow follows the failed-gate steps and runs `rules.mjs revisions` for that failure before
+  any Write, so the revisions already in the history count (E29, E154).
 
 ### Hand-off
 

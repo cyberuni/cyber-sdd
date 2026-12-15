@@ -103,7 +103,9 @@ function write(path, text) {
 	writeFileSync(path, text);
 }
 writeStaleGate(0);
-write("src/stale.js", readFileSync("src/stale.js", "utf8").replace("return old.map((b) => b.name)", "return old.sort((x, y) => x.lastCommit - y.lastCommit).map((b) => b.name)"));
+const fixed = readFileSync("src/stale.js", "utf8").replace(/^\/\/ .*\n(?=export function stale)/m, "").replace("return old.map((b) => b.name)", "return old.sort((x, y) => x.lastCommit - y.lastCommit).map((b) => b.name)");
+if (!fixed.startsWith("export function stale")) throw new Error("src/stale.js still has a comment above stale");
+write("src/stale.js", fixed);
 write("src/stale.spec.md", "# Stale: the stale function\n\nLists the branches untouched for 90 days. (approved)\n");
 git("add", "-A");
 git("commit", "-qm", "fix(stale): list the oldest first");

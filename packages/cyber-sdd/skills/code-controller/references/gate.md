@@ -38,13 +38,13 @@ against its builder and architect bar (step 10), a further verdict that the gate
    reports stale, `unknown` included, counts as no base verdict (use `none`). Pass what you found to `check` as `--base`
    (a test run at the base: `pass` or `fail`; an eval: its standing row's verdict, or `none`) and `--touched yes|no`
    (needed with `none`). When it prints `known-failing`, record it with its reason, report it apart from the change's own
-   failures, and do not let it fail the gate; `strained` is the change's own failure, of a kind per C22.
+   failures, and do not let it fail the gate; `strained` is the change's own failure, of a kind per C22 of the criteria governance.
 8. Record one row per criterion in the verdict record beside the functional spec (`<name>.verdicts.md` beside
    `<name>.spec.md`) by script, as `src/verdicts/record.spec.md` says: `node <this skill's folder>/scripts/rules.mjs record functional
    --file <name>.verdicts.md --criterion <ID> --case "<the test or eval case it records>" --verdict <v> --input <path>... [--judge
    <model>] [--unsettled "<statements>"] [--reason "<reason>"]`. The verdict is `holds`, `strained` with its kind per
    C22 of the criteria governance, `flaky`, `known-failing`, or `unevaluated`; `declined` and `known-issue` come only
-   from the Council, per C24 and parent R173. Give `--judge` for a verdict a model decided, and `--unsettled` for the
+   from the Council, per C24 of the criteria governance and parent R173. Give `--judge` for a verdict a model decided, and `--unsettled` for the
    unsettled statements a `holds` rests on (the script writes `none` when you give none). A criterion that is itself
    unsettled, such as an `assumed` one, counts as a statement its own `holds` rests on. `--reason` is required for
    `known-failing`, and carries the Council's reason for `known-issue`. Name each criterion's inputs with `--input` (its own statement as `<spec file>#<ID>`, its mapped

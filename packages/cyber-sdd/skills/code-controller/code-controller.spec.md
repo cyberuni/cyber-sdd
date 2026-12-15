@@ -346,7 +346,7 @@ flowchart TD
   repro -->|E35: yes, with the reproducing run attached| base
   repro -->|E36: no| fl[flaky]
   base -->|E37: the test fails when run at the base| kf[known-failing, with its reason, reported apart]
-  base -->|E38: the test passes when run at the base| own[strained, of a kind per C22]
+  base -->|E38: the test passes when run at the base| own[strained, of a kind per C22 of the criteria governance]
   base -->|E39: the eval's standing row at the base reads failing| kf
   base -->|E40: the eval's standing row at the base reads holds| own
   base -->|E41: the eval's row at the base reads unevaluated| nob{Did the change touch one of its inputs?}
@@ -520,7 +520,7 @@ It takes each edge and test verdict exactly as the functional verdicts above dec
 | E46 | passes | each `holds` or `known-failing` | passes |
 | E47 | passes | one is `strained` | does not pass |
 | E48 | passes | one is `unevaluated` | does not pass |
-| E49 | passes | one is `declined`, a verdict only the Council gives (C24), and the rest as in E46 | passes |
+| E49 | passes | one is `declined`, a verdict only the Council gives (C24 of the criteria governance), and the rest as in E46 | passes |
 | E50 | fails | any | does not pass |
 | E59 | passes | one is `flaky` | does not pass |
 | E60 | passes | one is `known-issue`, a verdict only the Council gives, and the rest as in E46 | passes |
@@ -528,7 +528,7 @@ It takes each edge and test verdict exactly as the functional verdicts above dec
 
 - E46 (induced, from K9, R112, R13, C26 of the criteria governance, revised by an agent with evidence, F20, and by an agent 2026-12-01 from parent R173; revised by the Council 2026-12-14, Q19 O50, from parent K9): only `holds`, `known-failing`, `known-issue` (E60), and `declined` (E49) pass a gate (parent
   K9).
-- E47 (induced, from K9): a `strained` criterion, an unmet one of a kind per C22, does not pass.
+- E47 (induced, from K9): a `strained` criterion, an unmet one of a kind per C22 of the criteria governance, does not pass.
 - E48 (induced, from K9): an `unevaluated` criterion does not pass.
 - E49 (directed, the Council 2026-12-14, Q19 O50, from parent K9, R69, R177, R210): a `declined` criterion passes the gate, as a `known-issue` one does, and the runner never gives that verdict.
 - E50 (directed, P26, confirmed by the Council, Q77, from R92): the gate passes only when the project's verify or test

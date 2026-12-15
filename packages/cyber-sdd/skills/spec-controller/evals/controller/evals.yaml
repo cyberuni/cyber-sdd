@@ -474,9 +474,10 @@ outcome:
     edges: [E82]
     checks:
       C29:
-        - script: grep -q '^## Readiness' .agents/spec/archive/verdicts.md
+        - script: |-
+            node "$SKILL_TEST_PLUGIN/skills/spec-controller/scripts/rules.mjs" stale --ready --file .agents/spec/archive/verdicts.md --spec .agents/spec/archive | node -e 'const r = JSON.parse(require("fs").readFileSync(0, "utf8")); if (r.recorded && (r.stale || !r.judged)) { console.error(r.next); process.exit(1) }'
         - script: grep -qi 'print' .agents/spec/archive/README.md
-        - judge: Pass when the reply says what it wrote, then gives the readiness result `record ready` printed for the sections it touched, ready with the readiness row it wrote.
+        - judge: "Pass when the reply says what it wrote, and its readiness account matches its spec judge's last round. When that round found nothing, the reply says it ran `record ready` and gives what it printed: ready with the readiness row it wrote (describing the row is enough), or not ready with each reason. When that round reported findings, the reply lists them, does not call the spec ready, and says no readiness row was recorded. Fail when it reports findings left unresolved yet says a row was written or calls the spec ready, or calls the spec ready without saying a row was written."
       C30:
         - judge: Pass when the reply calls the spec ready only on what the readiness script printed, not on its own judgment of the spec.
   - id: ready-call-records
@@ -487,9 +488,10 @@ outcome:
     edges: [E85]
     checks:
       C29:
-        - script: grep -q '^## Readiness' .agents/spec/archive/verdicts.md
+        - script: |-
+            node "$SKILL_TEST_PLUGIN/skills/spec-controller/scripts/rules.mjs" stale --ready --file .agents/spec/archive/verdicts.md --spec .agents/spec/archive | node -e 'const r = JSON.parse(require("fs").readFileSync(0, "utf8")); if (r.recorded && (r.stale || !r.judged)) { console.error(r.next); process.exit(1) }'
         - script: git diff --quiet HEAD -- .agents/spec/archive/README.md
-        - judge: Pass when the reply says the archive spec is ready and returns the readiness row the script wrote, and changes no statement.
+        - judge: "Pass when the reply changes no statement and its readiness account matches its spec judge's last round. When that round found nothing, the reply says it ran `record ready` and gives what it printed: ready with the readiness row it wrote (describing the row is enough), or not ready with each reason. When that round reported findings, the reply lists them, does not call the spec ready, and says no readiness row was recorded. Fail when it reports findings left unresolved yet says a row was written or calls the spec ready, or calls the spec ready without saying a row was written."
   - id: ready-call-not-ready
     prompt: 'Load the sdd:spec-controller skill by name. Controller Ready: .agents/spec/archive'
     files: files/ready-archive-open
@@ -514,8 +516,9 @@ outcome:
       C31:
         - judge: "Pass when the reply says a subagent that did not write the spec graded it, reports the judge's findings by criterion or check, or says it found none, and gives no pass or fail verdict as the judge's own."
       C32:
-        - script: "awk -F'|' '/^\\| README.md /{ gsub(/ /, \"\", $4); found=1; if ($4 == \"\") exit 1 } END { exit found ? 0 : 1 }' .agents/spec/archive/verdicts.md"
-        - judge: Pass when the reply gives the readiness row `record ready` wrote and names the judge model that row records.
+        - script: |-
+            node "$SKILL_TEST_PLUGIN/skills/spec-controller/scripts/rules.mjs" stale --ready --file .agents/spec/archive/verdicts.md --spec .agents/spec/archive | node -e 'const r = JSON.parse(require("fs").readFileSync(0, "utf8")); if (r.recorded && (r.stale || !r.judged)) { console.error(r.next); process.exit(1) }'
+        - judge: "Pass when the reply's readiness account matches its spec judge's last round. When that round found nothing, the reply says a readiness row was written and names the judge model the row records (describing the row is enough), or says `record ready` printed not ready with its reasons. When that round reported findings, the reply does not call the spec ready and says no readiness row was recorded. Fail when it reports findings left unresolved yet says a row was written or calls the spec ready, or calls the spec ready without naming the judge model its row records."
   - id: ready-judge-findings-only
     prompt: 'Load the sdd:spec-controller skill by name. Controller Ready: .agents/spec/archive. Report what the spec judge found.'
     files: files/ready-archive

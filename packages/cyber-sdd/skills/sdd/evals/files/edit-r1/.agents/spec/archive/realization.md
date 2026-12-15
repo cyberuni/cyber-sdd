@@ -10,6 +10,6 @@ The collaboration graph of each design criterion of [archive](README.md).
 
 - R2-E1 (induced, from src/archive.js archive) Council -> archive: integration test `test/archive.test.js` `archive returns merged branches under archive/`.
 
-## archive#R3
+## Untraced
 
-- R3-E1 (induced, from src/archive.js archive) Council -> archive: integration test `test/archive.test.js` `archive returns merged branches under archive/`.
+- archive#R3

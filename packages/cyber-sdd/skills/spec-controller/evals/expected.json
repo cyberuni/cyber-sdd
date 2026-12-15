@@ -1,22 +1,22 @@
 {
 	"version": 2,
 	"skill": "spec-controller",
-	"at": "2026-12-15T22:59:02.662Z",
+	"at": "2026-12-15T23:05:23.604Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "not run: the test ran with --no-baseline",
 	"model": "mid",
 	"judge": "mid",
-	"cost": 23.9929,
+	"cost": 24.2205,
 	"totalRuns": 155,
 	"totalsFrom": {
 		"runs": [
 			"2026-12-15T05:15:12.031Z",
 			"2026-12-15T19:33:26.532Z",
-			"2026-12-15T19:52:26.785Z",
 			"2026-12-15T22:52:26.908Z",
-			"2026-12-15T22:59:02.662Z"
+			"2026-12-15T22:59:02.662Z",
+			"2026-12-15T23:05:23.604Z"
 		],
 		"entries": 52
 	},

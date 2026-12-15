@@ -13,23 +13,27 @@ R247). The writer never grades its own draft.
    against C1 to C10 and V7, V8, and V12 as `SKILL.md`'s Validate lists them. Give it the spec folder and nothing of how or
    why the spec was written: it never sees the writer's reasoning, and it edits no file. A departure from a check that
    the spec records as a directed statement naming the check ID is not a finding (parent R252).
-2. The judge returns findings, not a verdict (parent R116): each names the criterion or check, the line, and what would
-   fix it; or none. It records the model it ran on.
+2. The judge returns findings, not a verdict (parent R116): each names the criterion or check, the file and line, and
+   what would fix it; or none. It records the model it ran on.
 3. When the harness has no second model, run the judge on the writer's model and say so in the model it records (parent
    Q215, recommended: run and record).
 4. The judge always runs on a subagent, never in the session that wrote the spec (parent R278). When no subagent can be
    started, do not grade the spec yourself: record no judged pass, write no readiness row, and tell the Council the spec
    was not judged.
 
-## As the judge
-
-This section is for the subagent the steps above start; the rest of this file is the controller's. You are the cold
-spec judge (E147): start no subagent, and skip the controller's steps. Grade the spec folder by the Grade half of
-`sdd.oracle` and by C1 to C10, V7, V8, and V12, edit no file, and return the findings as step 2 says, each by its
-criterion or check, or none. Return no verdict: whether the spec passes is the controller's to say.
-
 ## Use the findings
 
 Fix each finding the spec and its sources settle, then have the judge grade again, as Review's iteration says. A finding
 that needs a decision the Council has not made goes under Open questions with the options and a recommendation. The
 spec is judged passing when a round returns no finding that counts.
+
+## As the judge
+
+This section is for the cold spec judge (E147), the subagent that [Run the judge](#run-the-judge) starts. The rest of this file is the
+controller's: its numbered steps are the controller's, not yours.
+
+Start no subagent and edit no file. Grade the spec folder you are given by the Grade half of `sdd.oracle`, by C1 to C10
+of [criteria](criteria.md), and by V7, V8, and V12 as `SKILL.md`'s Validate lists them. A departure from a check that
+the spec records as a directed statement naming that check ID is not a finding (parent R252). Return the findings,
+each naming the criterion or check, the file and line, and what would fix it; or say there are none. Name the model
+you ran on. Return no verdict: whether the spec passes is the controller's to say.

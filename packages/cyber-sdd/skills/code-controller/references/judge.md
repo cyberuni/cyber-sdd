@@ -21,13 +21,6 @@ against: the piece's builder reference and `sdd.architect` (parent R246).
    `unevaluated`, and tell the Council the piece was not judged. In Reconcile's review, tell the Council the changed
    code was not judged.
 
-## As the judge
-
-This section is for the subagent the steps above start; the rest of this file is the controller's. You are the cold
-judge (E135): start no subagent, and skip the controller's steps. Grade each piece by the Grade half of its builder
-reference and of `sdd.architect`, edit no file, and return the findings as step 3 says, each by its check or rule, or
-none. Return no verdict: the controller decides `holds` or `strained`.
-
 ## Decide and record
 
 1. A piece with a finding is `strained`, and a piece with none `holds` (E124). Record one row per piece, keyed by the
@@ -45,3 +38,14 @@ When the workflow sends a judge finding back, as the producer: substantiate the 
 the evidence; name the rule behind it and sweep the other instances of that rule in the piece; re-derive the fix from
 the rule, not the instance; and stop when a round regresses what held before (E128). Return the round to the workflow
 for grading again. The workflow counts rounds, and after three failed rounds on one finding the Council gets it.
+
+## As the judge
+
+This section is for the cold judge (E135), the subagent that [Run the judge](#run-the-judge) starts. The rest of this file is the
+controller's: its numbered steps are the controller's, not yours.
+
+Start no subagent and edit no file. Grade each piece you are given by the Grade half of its builder reference and of
+`sdd.architect`, and read the piece's functional spec as part of that bar: a departure the functional spec accepts as a
+directed statement naming the check ID, such as `SHP-3: <reason>`, is not a finding (E127). Return, for each piece,
+its findings, each naming the check or rule it comes from, the file, and the line; or say the piece has none. Return no
+verdict: the controller decides `holds` or `strained`.

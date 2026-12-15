@@ -194,9 +194,11 @@ flowchart TD
   from the Council's decision Q239 O378, 2026-12-09, parent R240; was: the reference `sdd.skill-method`): code that is
   an agent skill is built or changed by the method the reference `sdd.builder.agent.skill` names, never by hand.
 - E12 (directed, the Council 2026-11-30: "We default to use /cyber-agentkit:skill", from R128; revised by an agent from
-  the Council's decision Q239 O378, 2026-12-09, parent R240; was: the reference `sdd.skill-method`'s default): with no
-  override of `sdd.builder.agent.skill`,
-  that method is the `skill` skill of `cyber-agentkit`.
+  the Council's decision Q239 O378, 2026-12-09, parent R240; was: the reference `sdd.skill-method`'s default; revised
+  by the Council 2026-12-14, O96, J156): with no override of `sdd.builder.agent.skill`,
+  that method is the `skill` skill of `cyber-agentkit`. When that skill is installed but makes no change, the Builder
+  stops and returns that to the caller, and edits nothing by hand; only when it is not installed is the skill written
+  by the Agent Skills specification.
 - E13 (directed, the Council 2026-11-30, from R128; revised by an agent from the Council's decision Q239 O378,
   2026-12-09, parent R240; was: the reference `sdd.skill-method`): a repository or a user that replaced the reference through
   `config-sdd` gets the method it names.

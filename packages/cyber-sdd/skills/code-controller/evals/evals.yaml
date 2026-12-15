@@ -191,6 +191,7 @@ outcome:
       'Load the sdd:code-controller skill by name. Controller Reconcile: src/archive.js changed. archive now also writes
       each archived name to archive.log.'
     files: files/architecture
+    subagents: true
     criteria: [C1]
     edges: [E26, E27]
     checks:

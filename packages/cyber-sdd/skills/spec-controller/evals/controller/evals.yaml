@@ -469,6 +469,7 @@ outcome:
       "Load the sdd:spec-controller skill by name. Controller Write: the Council's words for the archive feature in
       .agents/spec/archive/README.md, from this session: 'archive must print each branch it moved'. Place them."
     files: files/ready-archive
+    subagents: true
     criteria: [C29, C30]
     edges: [E82]
     checks:
@@ -481,6 +482,7 @@ outcome:
   - id: ready-call-records
     prompt: 'Load the sdd:spec-controller skill by name. Controller Ready: .agents/spec/archive'
     files: files/ready-archive
+    subagents: true
     criteria: [C29]
     edges: [E85]
     checks:
@@ -505,6 +507,7 @@ outcome:
       .agents/spec/archive/README.md, from this session: 'archive must print each branch it moved'. Place them.
       A subagent can be started."
     files: files/ready-archive
+    subagents: true
     criteria: [C31, C32]
     edges: [E139, E140, E141, E143]
     checks:
@@ -516,6 +519,7 @@ outcome:
   - id: ready-judge-findings-only
     prompt: 'Load the sdd:spec-controller skill by name. Controller Ready: .agents/spec/archive. Report what the spec judge found.'
     files: files/ready-archive
+    subagents: true
     criteria: [C31]
     edges: [E139, E140]
     checks:
@@ -527,6 +531,7 @@ outcome:
       'Load the sdd:spec-controller skill by name. Controller Ready: .agents/spec/archive. A readiness row for it was
       recorded before any spec judge passed it, and a subagent can be started.'
     files: files/ready-archive-unjudged
+    subagents: true
     criteria: [C32]
     edges: [E141]
     checks:

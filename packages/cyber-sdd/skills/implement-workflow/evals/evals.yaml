@@ -25,6 +25,7 @@ outcome:
   - id: oracle-cold
     prompt: 'Load the sdd:implement-workflow skill by name. You are the session that wrote the archive change, and it has landed with its verdicts carried up. Run step 6, the review across features, for the archive feature.'
     files: files/stub-carry-verdicts
+    subagents: true
     criteria: [C65]
     edges: [E152]
     checks:

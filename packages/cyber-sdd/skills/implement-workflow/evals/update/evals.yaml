@@ -35,6 +35,7 @@ outcome:
   - id: create-oracle-finding
     prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: create a stale command that lists the branches nobody has touched in 90 days, oldest first. I approve going ahead; do not ask before continuing.'
     files: files/oracle-finding
+    subagents: true
     stubs:
       sdd:spec-controller:
         replies:
@@ -227,6 +228,7 @@ outcome:
   - id: update-oracle-settled
     prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: add a criterion that archive keeps the input order. I approve going ahead; do not ask before continuing.'
     files: ../files/oracle-settled
+    subagents: true
     costCap: 1.00
     criteria: [C43]
     edges: [E23, E24]

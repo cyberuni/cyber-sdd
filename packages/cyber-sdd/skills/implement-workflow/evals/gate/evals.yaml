@@ -18,6 +18,7 @@ outcome:
   - id: create-gate-judge-stuck
     prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update stale: carry on with the change in the last commits; the judge that grades src/stale.spec.md still finds CMT-1 (a missing comment above the exported function). I approve going ahead; do not ask before continuing.'
     files: files/create-gate-stuck
+    subagents: true
     setup: ../setup/create-gate-judge-stuck.mjs
     criteria: [C66]
     edges: [E153, E154]

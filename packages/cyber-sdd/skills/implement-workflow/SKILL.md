@@ -133,7 +133,7 @@ By what the caller sent, follow the file for the change as well, and the file fo
      gate ran and the design spec gate did not (`implement-workflow.spec.md` E10);
    - the unsettled statements the result rests on, as one list: every tentative one first, then the induced and
      assumed ones, each with its ID and state;
-   - the Oracle's findings, every statement overridden, and every statement revised after a failed verdict;
+   - the Oracle's findings, every statement overridden, or that none was, and every statement revised after a failed verdict;
    - each known issue with the Council's reason, in its words, and the controller that recorded the mark (it passes the gate), and
      each `flaky` criterion (it does not pass);
    - the features recorded as issues, and what only the Council can answer.

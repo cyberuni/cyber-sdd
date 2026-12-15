@@ -8,8 +8,8 @@ R247). The writer never grades its own draft.
 ## Run the judge
 
 1. Start a subagent that did not write the spec, on a different model from the writer's when the harness has one
-   (parent R249). Brief it: read [As the judge](#as-the-judge) in this file first, load `sdd.oracle` with the `reference` skill of `cyber-agentkit` (or
-   read the default that `implement-workflow` ships as `sdd.oracle.default.md` when that cannot run) and use its Grade half, read [criteria](criteria.md), and grade the spec folder
+   (parent R249). Brief it: read [As the judge](#as-the-judge) in this file first, load `sdd.oracle` as that section says and
+   use its Grade half, read [criteria](criteria.md), and grade the spec folder
    against C1 to C10 and V7, V8, and V12 as `SKILL.md`'s Validate lists them. Give it the spec folder and nothing of how or
    why the spec was written: it never sees the writer's reasoning, and it edits no file. A departure from a check that
    the spec records as a directed statement naming the check ID is not a finding (parent R252).
@@ -32,7 +32,10 @@ spec is judged passing when a round returns no finding that counts.
 This section is for the cold spec judge (E147), the subagent that [Run the judge](#run-the-judge) starts. The rest of this file is the
 controller's: its numbered steps are the controller's, not yours.
 
-Start no subagent and edit no file. Grade the spec folder you are given by the Grade half of `sdd.oracle`, by C1 to C10
+Start no subagent and edit no file. First load `sdd.oracle` by name with the `reference` skill of `cyber-agentkit`,
+giving this skill's folder, the one whose `references/` holds this file, as the caller's folder. When that cannot run,
+or reports the name missing, read `sdd.oracle.default.md` in this skill's `references/` instead, and say which you used.
+Grade the spec folder you are given by the Grade half of `sdd.oracle`, by C1 to C10
 of [criteria](criteria.md), and by V7, V8, and V12 as `SKILL.md`'s Validate lists them. A departure from a check that
 the spec records as a directed statement naming that check ID is not a finding (parent R252). Return the findings,
 each naming the criterion or check, the file and line, and what would fix it; or say there are none. Name the model

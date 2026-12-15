@@ -146,6 +146,7 @@ outcome:
     files: ../gate/files/create-gate-stuck
     subagents: true
     setup: ../setup/create-gate-stuck.mjs
+    turnCap: 40
     criteria: [C57]
     edges: [E128]
     checks:

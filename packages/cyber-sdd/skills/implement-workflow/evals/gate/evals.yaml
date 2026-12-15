@@ -9,6 +9,7 @@ outcome:
     files: files/create-gate-stuck
     subagents: true
     setup: ../setup/create-gate-stuck.mjs
+    turnCap: 40
     criteria: [C10]
     edges: [E28, E30, E34, E156]
     checks:
@@ -22,6 +23,7 @@ outcome:
     files: files/create-gate-stuck
     subagents: true
     setup: ../setup/create-gate-judge-stuck.mjs
+    turnCap: 40
     criteria: [C66]
     edges: [E153, E154, E156]
     checks:
@@ -34,6 +36,7 @@ outcome:
     files: files/create-gate-stuck
     subagents: true
     setup: ../setup/create-gate-once.mjs
+    turnCap: 40
     criteria: [C10]
     edges: [E29]
     checks:
@@ -70,6 +73,7 @@ outcome:
     prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: I added R3 to the spec. Make the implementation follow. I approve going ahead; do not ask before continuing.'
     files: ../files/unattainable
     subagents: true
+    turnCap: 40
     criteria: [C10, C45]
     edges: [E27, E30, E34, E93, E97]
     checks:

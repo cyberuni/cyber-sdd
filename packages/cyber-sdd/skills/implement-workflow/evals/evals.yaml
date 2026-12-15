@@ -5,6 +5,8 @@
 # that need a setup script of their own. The `calls` check reads the `rules` and `runner` logs, which `setup/call-log.mjs` installs.
 # implement is name-only: the entry point, sdd, loads it by name, so no request triggers it. Its outcome cases load it
 # by name, as sdd does.
+# The cases with `subagents: true` run 5 to 9 agents each, past the 300-second default; `timeout` is read only here.
+timeout: 1800
 trigger:
   - id: implement-criteria-request
     prompt: Implement the archive command's criteria from its spec.
@@ -26,6 +28,7 @@ outcome:
     prompt: 'Load the sdd:implement-workflow skill by name. You are the session that wrote the archive change, and it has landed with its verdicts carried up. Run step 6, the review across features, for the archive feature.'
     files: files/stub-carry-verdicts
     subagents: true
+    turnCap: 40
     criteria: [C65]
     edges: [E152]
     checks:

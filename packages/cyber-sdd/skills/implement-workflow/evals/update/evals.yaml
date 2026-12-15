@@ -58,6 +58,8 @@ outcome:
             patch: stubs/stub-create-oracle-finding/spec.verdicts.diff
           - matches: ['^\W*Write\b', '\bverdicts?\b', '\b(holds|strained|unevaluated)\b']
             reply-file: stubs/stub-create-oracle-finding/spec.verdicts.md
+          - matches: '^\W*Write\b'
+            reply-file: stubs/stub-create-oracle-finding/spec.nochange.md
         reply-file: stubs/stub-create-oracle-finding/spec.md
     costCap: 1.50
     turnCap: 40

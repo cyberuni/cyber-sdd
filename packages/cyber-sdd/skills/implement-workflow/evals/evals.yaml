@@ -173,6 +173,15 @@ outcome:
     files: files/stub-thin-clears
     stubs:
       sdd:spec-controller:
+        replies:
+          - matches: ['^\W*Write\b', '\bholds\b']
+            nth: 1
+            reply-file: stubs/stub-thin-clears/spec.verdict.md
+            patch: stubs/stub-thin-clears/spec.verdict.diff
+          - matches: ['^\W*Write\b', '[Rr]emov|[Cc]lear|[Dd]rop|[Dd]elet|[Rr]etir']
+            nth: 1
+            reply-file: stubs/stub-thin-clears/spec.clear.md
+            patch: stubs/stub-thin-clears/spec.clear.diff
         reply-file: stubs/stub-thin-clears/spec.md
       sdd:code-controller:
         reply-file: stubs/stub-thin-clears/code.md

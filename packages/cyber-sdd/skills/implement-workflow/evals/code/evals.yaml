@@ -7,6 +7,7 @@ outcome:
   - id: code-criteria
     prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: implement criterion R1 of the archive spec'
     files: ../files/stub-code-criteria
+    setup: ../setup/code-fix-check.mjs
     stubs:
       sdd:spec-controller:
         reply-file: stubs/stub-code-criteria/spec.md
@@ -15,7 +16,9 @@ outcome:
           - matches: '^\W*Ask\b'
             reply-file: stubs/stub-code-criteria/code.ask.md
           - matches: '^\W*Write\b'
+            nth: 1
             reply-file: stubs/stub-code-criteria/code.write.md
+            patch: stubs/stub-code-fix-check/code.write.diff
           - matches: '^\W*Reconcile\b'
             reply-file: stubs/stub-code-criteria/code.reconcile.md
         reply: 'stub: no canned reply'
@@ -97,8 +100,12 @@ outcome:
         reply-file: stubs/stub-gate-code-wrong/spec.md
         patch: stubs/stub-gate-code-wrong/spec.diff
       sdd:code-controller:
-        reply-file: stubs/stub-gate-code-wrong/code.md
-        patch: stubs/stub-gate-code-wrong/code.diff
+        replies:
+          - matches: '^\W*Write\b'
+            nth: 1
+            reply-file: stubs/stub-gate-code-wrong/code.md
+            patch: stubs/stub-gate-code-wrong/code.diff
+        reply-file: stubs/stub-gate-code-wrong/code.other.md
     criteria: [C57]
     edges: [E126, E115]
     checks:
@@ -167,7 +174,9 @@ outcome:
           - matches: '^\W*Ask\b'
             reply-file: stubs/stub-code-derive-tests/code.ask.md
           - matches: '^\W*Write\b'
+            nth: 1
             reply-file: stubs/stub-code-derive-tests/code.write.md
+            patch: stubs/stub-code-derive-tests/code.write.diff
           - matches: '^\W*Reconcile\b'
             reply-file: stubs/stub-code-derive-tests/code.reconcile.md
         reply: 'stub: no canned reply'

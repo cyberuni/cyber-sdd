@@ -476,6 +476,8 @@ flowchart TD
 
 - E54 (induced, from parent R24): a conflict with a settled statement goes to the Council, which
   keeps the edit and approves the new statement, or keeps the settled statement and the edit is undone.
+- E158 (directed, the Council 2026-12-15, J179): the workflow sends no Write that changes a settled statement until
+  the Council's answer names that change.
 - E55 (induced, from parent R27, parent K5): the newer induction replaces unsettled statements it
   conflicts with, and the agent records that it did.
 - E56 (induced, from R93, parent R22): a new induced statement is reconciled into the spec as

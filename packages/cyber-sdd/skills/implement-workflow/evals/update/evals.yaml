@@ -282,10 +282,12 @@ outcome:
     stubs:
       sdd:spec-controller:
         replies:
-          - matches: '^\W*Write\b'
+          - matches: '^\W*(Write|Reconcile)\b'
+            nth: 1
             reply-file: stubs/stub-impl-replaces-induced/spec.write.md
-          - matches: '^\W*Reconcile\b'
-            reply-file: stubs/stub-impl-replaces-induced/spec.write.md
+            patch: stubs/stub-impl-replaces-induced/spec.write.diff
+          - matches: '^\W*(Write|Reconcile)\b'
+            reply-file: stubs/stub-impl-replaces-induced/spec.again.md
         reply: 'stub: no canned reply'
       sdd:code-controller:
         reply-file: stubs/stub-impl-replaces-induced/code.md

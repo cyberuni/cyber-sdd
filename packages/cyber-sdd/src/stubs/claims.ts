@@ -55,7 +55,7 @@ const CLAIM_ALLOWLIST: Record<string, string> = {
 export const defaultSkillsRoot = join(import.meta.dirname, '../../skills')
 
 const CHANGE_VERBS =
-	/\b(wrote|changed|revised|placed|removed|recorded|added|derived|updated|deleted|marked|moved|retired|created)\b/gi
+	/\b(wrote|changed|revised|placed|removed|recorded|added|derived|updated|deleted|marked|moved|retired|created|replaced)\b/gi
 const NO_CHANGE =
 	/\b(no files? (was |were )?(changed|written)|nothing was written|wrote no files?|placed nothing|nothing (was )?changed)\b/i
 
@@ -63,6 +63,9 @@ const NO_CHANGE =
 const NEGATING_BEFORE = /\b(no\s+\w+|is|are)\s+$/i
 /** A verb right before "nowhere", "nothing", or "no ..." ("Placed nowhere") claims nothing. */
 const NEGATING_AFTER = /^\s+(nowhere|nothing|no)\b/i
+/** A participle set off by a comma and followed by "by" ("deprecated, replaced by tidy") names a state, not a change. */
+const STATE_BEFORE = /,\s*$/
+const STATE_AFTER = /^\s+by\b/i
 
 /** True when the reply text says it changed files. */
 export function claimsChange(text: string): boolean {
@@ -70,6 +73,7 @@ export function claimsChange(text: string): boolean {
 	for (const match of text.matchAll(CHANGE_VERBS)) {
 		const before = text.slice(0, match.index)
 		const after = text.slice(match.index + match[0].length)
+		if (STATE_BEFORE.test(before) && STATE_AFTER.test(after)) continue
 		if (!NEGATING_BEFORE.test(before) && !NEGATING_AFTER.test(after)) return true
 	}
 	return false

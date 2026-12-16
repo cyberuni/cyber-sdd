@@ -49,6 +49,8 @@ describe('stub replies that claim a change', () => {
 		expect(claimsChange('archive#R1: unevaluated, the collaboration is marked thin.')).toBe(false)
 		expect(claimsChange('The rows are recorded in verdicts.md.')).toBe(false)
 		expect(claimsChange('Marked archive thin.')).toBe(true)
+		expect(claimsChange('Archive is already deprecated, replaced by tidy.')).toBe(false)
+		expect(claimsChange('Replaced the induced R2 with the newer induction.')).toBe(true)
 	})
 
 	it('resolves reply-file relative to the evals.yaml folder, in nested suites', () => {

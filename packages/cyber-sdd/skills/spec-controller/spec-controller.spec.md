@@ -621,7 +621,9 @@ flowchart TD
   what to do with them stays with the writer and the Council.
 - E141 (directed, the Council 2026-12-13, Q214 O11, parent K14, R238): a spec is ready only when the script passes and a
   spec judge's pass is recorded: `spec-controller` records the readiness row with the judge's model after the judge's
-  findings leave nothing that counts, and a spec with no recorded judge pass is not called ready.
+  findings leave nothing that counts, and a spec with no recorded judge pass is not called ready. A finding counts
+  until a later round no longer returns it or it is written under Open questions (directed, the Council 2026-12-15,
+  Q46 O132, J228).
 - E143 (approved, the Council 2026-12-13, plan P5, parent R249; Q215 assumed, recommended: run and record): the spec
   judge runs on a different model from the writer's by default, and records its model; when the harness has none other,
   it runs on the same model and records that.

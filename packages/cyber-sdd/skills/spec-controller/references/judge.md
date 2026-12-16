@@ -24,8 +24,10 @@ R247). The writer never grades its own draft.
 ## Use the findings
 
 Fix each finding the spec and its sources settle, then have the judge grade again, as Review's iteration says. A finding
-that needs a decision the Council has not made goes under Open questions with the options and a recommendation. The
-spec is judged passing when a round returns no finding that counts.
+that needs a decision the Council has not made goes under Open questions with the options and a recommendation. A
+finding counts until a later round no longer returns it or it is written under Open questions. The spec is judged
+passing when a round returns no finding that counts. Report the judge's findings, or that it returned none; a pass is
+yours to state, never a grade you give as the judge's.
 
 ## As the judge
 

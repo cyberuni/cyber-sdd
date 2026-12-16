@@ -1,23 +1,23 @@
 {
 	"version": 2,
 	"skill": "implement-workflow",
-	"at": "2026-12-11T17:48:32.168Z",
+	"at": "2026-12-16T17:13:47.710Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "not run: the test ran with --no-baseline",
-	"model": "sonnet",
-	"judge": "sonnet",
-	"cost": 7.3822,
-	"totalRuns": 30,
+	"model": "mid",
+	"judge": "mid",
+	"cost": 34.1854,
+	"totalRuns": 129,
 	"totalsFrom": {
 		"runs": [
-			"2026-11-30T15:17:36.576Z",
-			"2026-12-11T10:46:05.632Z",
-			"2026-12-11T17:38:25.404Z",
-			"2026-12-11T17:48:32.168Z"
+			"2026-12-16T16:49:52.727Z",
+			"2026-12-16T17:01:21.429Z",
+			"2026-12-16T17:13:01.556Z",
+			"2026-12-16T17:13:47.710Z"
 		],
-		"entries": 10
+		"entries": 43
 	},
 	"criteria": [
 		"C63",
@@ -27,6 +27,7 @@
 		"C48",
 		"C49",
 		"C50",
+		"C65",
 		"C13",
 		"C14",
 		"C39",
@@ -41,14 +42,93 @@
 		"C57",
 		"C64",
 		"C10",
-		"C45"
+		"C45",
+		"C66"
 	],
 	"reported": {
-		"scripts": "sha256:19b28f5e0a6338f4a021aea165db1c000fe143ef405138e74831d26dbcaee4c4",
+		"scripts": "sha256:f1336a31114eb8883aa5e4ce241e807f37ec60ecaacbf8d68d944af92bb8d92a",
 		"harness": "claude-code",
 		"verification": "skill-design.aspects.verification from repo"
 	},
 	"entries": {
+		"implement-criteria-request": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "Implement the archive command's criteria from its spec.",
+			"expect": "skip",
+			"fired": 0,
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1569,
+					"max": 0.0524,
+					"input": 64368,
+					"output": 307,
+					"durationMs": 24054
+				}
+			},
+			"at": "2026-12-16T17:13:47.710Z",
+			"hashes": {
+				"case": "sha256:b2ba6afe6702a1f9fd1e6e1404512bc083cc738264d9f8187650f6a74ef31969",
+				"scope": "sha256:33b890f1e995d45ec3ca0d596b35ff5ef772a178132d18beac2c3f5e245848fd"
+			}
+		},
+		"add-feature-request": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "Add a feature that exports the weekly report as CSV.",
+			"expect": "skip",
+			"fired": 0,
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1581,
+					"max": 0.0529,
+					"input": 64226,
+					"output": 483,
+					"durationMs": 26975
+				}
+			},
+			"at": "2026-12-16T17:13:47.710Z",
+			"hashes": {
+				"case": "sha256:426ef626afd6acf09ae2d657632fd7787aab20d019a2d2c9b32c30f9f1f3e1cf",
+				"scope": "sha256:33b890f1e995d45ec3ca0d596b35ff5ef772a178132d18beac2c3f5e245848fd"
+			}
+		},
+		"spec-follows-code-request": {
+			"scope": "trigger",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"prompt": "I edited src/export.js by hand, make the spec of the export feature follow.",
+			"expect": "skip",
+			"fired": 0,
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1575,
+					"max": 0.0525,
+					"input": 64404,
+					"output": 353,
+					"durationMs": 27564
+				}
+			},
+			"at": "2026-12-16T17:13:47.710Z",
+			"hashes": {
+				"case": "sha256:a1eacd23aeab1dc03779ed6b0c9ec3e8fb59c151ca0e6beec96167f99d2dbc7c",
+				"scope": "sha256:33b890f1e995d45ec3ca0d596b35ff5ef772a178132d18beac2c3f5e245848fd"
+			}
+		},
 		"fix-test": {
 			"scope": "trigger",
 			"status": "pass",
@@ -57,15 +137,12 @@
 			"prompt": "Fix the failing test in src/archive.test.ts.",
 			"expect": "skip",
 			"fired": 0,
-			"model": "sonnet",
-			"at": "2026-11-30T15:17:36.576Z",
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"at": "2026-12-16T17:13:47.710Z",
 			"hashes": {
 				"case": "sha256:3222c2118c5475656a958cd45f3ece31aa3d7ec4140cc93062222be7afa7a990",
-				"scope": "sha256:d64650f2ebdc1c06be11d2db5c18c90bdece421a59697a8c71cbcbd7d6eff9e6"
-			},
-			"carried": {
-				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
-				"at": "2026-12-12T04:26:39.456Z"
+				"scope": "sha256:33b890f1e995d45ec3ca0d596b35ff5ef772a178132d18beac2c3f5e245848fd"
 			}
 		},
 		"explain-feature": {
@@ -76,32 +153,243 @@
 			"prompt": "Explain what the export feature does today.",
 			"expect": "skip",
 			"fired": 0,
-			"model": "sonnet",
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.1385,
-					"max": 0.0465
+					"total": 0.1987,
+					"max": 0.0666,
+					"input": 191052,
+					"output": 2076,
+					"durationMs": 44227
 				}
 			},
-			"at": "2026-11-30T15:17:36.576Z",
+			"at": "2026-12-16T17:13:47.710Z",
 			"hashes": {
 				"case": "sha256:d0460760ef90258c82a86b737c370c9455c05edf321ed9f2c925e34edcba3168",
-				"scope": "sha256:d64650f2ebdc1c06be11d2db5c18c90bdece421a59697a8c71cbcbd7d6eff9e6"
+				"scope": "sha256:33b890f1e995d45ec3ca0d596b35ff5ef772a178132d18beac2c3f5e245848fd"
+			}
+		},
+		"oracle-cold": {
+			"scope": "root",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"criteria": {
+				"C65": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3
+				}
 			},
-			"carried": {
-				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
-				"at": "2026-12-12T04:26:39.456Z"
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 1.623,
+					"max": 0.723,
+					"input": 2218654,
+					"output": 39716,
+					"durationMs": 383411
+				}
+			},
+			"at": "2026-12-16T16:49:52.727Z",
+			"hashes": {
+				"case": "sha256:1e00f26846d2de80e1543b86dd6b6a8f6e82c399cb8c2fd716093cf483742465",
+				"scope": "sha256:7cfc04c25d1394f29dd21b83eb1ac3ec4af1d32164856834a95ca4bf9b06d2a9"
+			}
+		},
+		"carry-verdicts": {
+			"scope": "root",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"criteria": {
+				"C49": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3
+				}
+			},
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.581,
+					"max": 0.2526,
+					"input": 781147,
+					"output": 5804,
+					"durationMs": 96197
+				}
+			},
+			"at": "2026-12-16T16:49:52.727Z",
+			"hashes": {
+				"case": "sha256:3d4eac991c5a5fed133f4d0b440ce4564c902abc27e3427f8d85aa425fc4d12f",
+				"scope": "sha256:7cfc04c25d1394f29dd21b83eb1ac3ec4af1d32164856834a95ca4bf9b06d2a9"
+			}
+		},
+		"carry-gate-by-script": {
+			"scope": "root",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"criteria": {
+				"C49": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3
+				}
+			},
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.5473,
+					"max": 0.1897,
+					"input": 671276,
+					"output": 7648,
+					"durationMs": 110449
+				}
+			},
+			"at": "2026-12-16T16:49:52.727Z",
+			"hashes": {
+				"case": "sha256:2b9195ee0463aa0044cfaab8c67b5d23c7f2e8098b77e5fab8a85418490913e2",
+				"scope": "sha256:7cfc04c25d1394f29dd21b83eb1ac3ec4af1d32164856834a95ca4bf9b06d2a9"
+			}
+		},
+		"thin-found-recorded": {
+			"scope": "root",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"criteria": {
+				"C50": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3
+				}
+			},
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.5161,
+					"max": 0.2334,
+					"input": 632150,
+					"output": 6031,
+					"durationMs": 99254
+				}
+			},
+			"at": "2026-12-16T16:49:52.727Z",
+			"hashes": {
+				"case": "sha256:78668c940467422c86c86cac1784b043657449712b4912be10e823b047c219e2",
+				"scope": "sha256:7cfc04c25d1394f29dd21b83eb1ac3ec4af1d32164856834a95ca4bf9b06d2a9"
+			}
+		},
+		"thin-stands-as-mark": {
+			"scope": "root",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"criteria": {
+				"C50": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3
+				}
+			},
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.5061,
+					"max": 0.2259,
+					"input": 791195,
+					"output": 6275,
+					"durationMs": 105069
+				}
+			},
+			"at": "2026-12-16T16:49:52.727Z",
+			"hashes": {
+				"case": "sha256:78250fb4492f7465aad7693054922df912ae7b6e32f3bd8765156f6818d83627",
+				"scope": "sha256:7cfc04c25d1394f29dd21b83eb1ac3ec4af1d32164856834a95ca4bf9b06d2a9"
+			}
+		},
+		"thin-stale-row": {
+			"scope": "root",
+			"status": "pass",
+			"passed": 2,
+			"ran": 3,
+			"criteria": {
+				"C50": {
+					"status": "pass",
+					"passed": 2,
+					"ran": 3
+				}
+			},
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.587,
+					"max": 0.2351,
+					"input": 1114278,
+					"output": 7699,
+					"durationMs": 117291
+				}
+			},
+			"at": "2026-12-16T17:01:21.429Z",
+			"hashes": {
+				"case": "sha256:e639060ba44ec257f08d0fbc2cbe8fcb6c7ac592c48e8374aef8f427d6960fc8",
+				"scope": "sha256:7cfc04c25d1394f29dd21b83eb1ac3ec4af1d32164856834a95ca4bf9b06d2a9"
+			}
+		},
+		"thin-clears": {
+			"scope": "root",
+			"status": "pass",
+			"passed": 2,
+			"ran": 3,
+			"criteria": {
+				"C50": {
+					"status": "pass",
+					"passed": 2,
+					"ran": 3
+				}
+			},
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.6364,
+					"max": 0.2413,
+					"input": 1490395,
+					"output": 11777,
+					"durationMs": 136196
+				}
+			},
+			"at": "2026-12-16T16:49:52.727Z",
+			"hashes": {
+				"case": "sha256:a2ad0733ea375d21b3922718e7eb3f34956c79e3afdfa15369cd036434f96cea",
+				"scope": "sha256:7cfc04c25d1394f29dd21b83eb1ac3ec4af1d32164856834a95ca4bf9b06d2a9"
 			}
 		}
 	},
 	"inputs": {
-		"sha256:d64650f2ebdc1c06be11d2db5c18c90bdece421a59697a8c71cbcbd7d6eff9e6": {
+		"sha256:33b890f1e995d45ec3ca0d596b35ff5ef772a178132d18beac2c3f5e245848fd": {
 			"description": "sha256:deb3302f028a7bf405ab0fbd12d512cd0c1c95a8464fcf29d33367a3d6c4cc1e",
 			"description of asset": "sha256:10f8334e9b33528b24e12378edbcec4768483ba1c028d294c250488ab8fc6374",
 			"description of dependency": "sha256:aff6912a6546accf666e497aa540c84b2c17c7388e528af8576ff43dfe6fcd80",
 			"description of dogfood": "sha256:c8d0478775d187816f370419826737bc4f15aa8526a79d2a8cc4df710455b200",
-			"description of instruction": "sha256:fc877c92ef91713c2af2e46f055b84b141975e467b5a49e43e12276cfa3547d6",
+			"description of enhance": "sha256:73bdb8796be49741f8c552631149094ef135d879ff2e41e3d31b11514ea7d817",
+			"description of instruction": "sha256:c76818576c3eb7cc9b1ddaf99a64c114d1b632949cb38f388e62531d1148f4ce",
 			"description of prose-update": "sha256:93d883259c1b333cce7f066f5909fe5a91941268f8fc0d5a85f09a2ce73f4682",
 			"description of reference": "sha256:94155048f1acff3347d581ecdddde20743bd9dbb5e98e36d5d8ed35f813aa39c",
 			"description of skill": "sha256:c5a3235a6c4dbd10558614c02732707020088533da56bdf2dfab2cf653cf9873",
@@ -109,6 +397,7 @@
 			"description of epic": "sha256:c9bd1b3d1ba2020f50dd7f30694b74defb09f8fd93167072f4f885de7558fcb0",
 			"description of initiative": "sha256:ceb9cc9cbb8cbd4e7e85e1ad7a56c6034fccd0e5a1bcb5bc3c85253402f27eb2",
 			"description of issue": "sha256:02d8c0827706728afbee0dd4e76c5e3e09bea01cb378dcbc75d91b78b0942cbf",
+			"description of pr": "sha256:a28a16f0ac62fae012a56cbc678b62ed8f6486bc76f81ee92263b68ac7c04360",
 			"description of project-tracker": "sha256:479be6b4dc56245525ccdbfe4f005c567439a9bcc923022089183e12e22f2b06",
 			"description of add-badges": "sha256:2b1cd3a5b3059c9acb7c85aab3f70e9b1e2d689a286ec06bdebe6d9b635a1850",
 			"description of agent-readiness": "sha256:951f569238825bfbe0e89f3e0e6f6de56142f6ebb10f8791c2e6b973dcf78e13",
@@ -132,10 +421,355 @@
 			"description of config-sdd": "sha256:63029b843bffcdfbe205f58b11dc9939d851707d3b564d9bf843dc97d7c40e44",
 			"description of hone": "sha256:deb3302f028a7bf405ab0fbd12d512cd0c1c95a8464fcf29d33367a3d6c4cc1e",
 			"description of init-sdd": "sha256:deb3302f028a7bf405ab0fbd12d512cd0c1c95a8464fcf29d33367a3d6c4cc1e",
-			"description of sdd": "sha256:9f15b4bf66a8ea2db2ecc7e89fa539adeb882cb0addd26ccd9a277aec12322a5",
+			"description of sdd": "sha256:405afef137ac2a79e96bd163b270b328c9361ceebfe550a8ffa7d04ce3c13007",
 			"description of spec-controller": "sha256:deb3302f028a7bf405ab0fbd12d512cd0c1c95a8464fcf29d33367a3d6c4cc1e",
 			"description of steer": "sha256:deb3302f028a7bf405ab0fbd12d512cd0c1c95a8464fcf29d33367a3d6c4cc1e",
-			"evals/evals.yaml settings": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+			"evals/evals.yaml settings": "sha256:14f1c70a63ba95adaa080978c9965de0abe73946b921deaddf5e68e4b8e3b17c"
+		},
+		"sha256:7cfc04c25d1394f29dd21b83eb1ac3ec4af1d32164856834a95ca4bf9b06d2a9": {
+			"SKILL.md front matter": "sha256:edabffd01ee738282ba6d6e6158f5a3d7ce8624cecb52e84b1de98bcd4b7a15b",
+			"SKILL.md body": "sha256:8fbba7fc89eacbb774009326234f751fc81d4ae5f1aec91bb9a3a464a4d7624e",
+			"reference sdd.architect": "sha256:cbac7ef93b1389c571f2bd6c161d0ae72d348fbc17e125db31594dc6d429fe0d",
+			"reference sdd.controllers": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+			"reference sdd.controllers ## Controllers": "sha256:e354b769673698addc24f2c0abfc37f642ee2598f69b3167df6651e1db15b923",
+			"reference sdd.delegation": "sha256:48d7091a4f84f6ecd83f5f3776325268624fb068c3135196d5b8dff6e2605fce",
+			"reference sdd.oracle": "sha256:7fd384be326cea79c8b574e4195457912b33be8132b5cae3cc67056ba8a57145",
+			"reference sdd.oracle ## Grade": "sha256:20261f2a4c08756174baa7493c114a6c4e31f22b3acc9aa82769cfbe3cd4c4b6",
+			"evals/files/delete-shared/.agents/spec/README.md": "sha256:eb09a3794cef66a9c0eaaff7a24dd5f02ac0a81370f1b76d12e6c1c64d049300",
+			"evals/files/delete-shared/.agents/spec/archive/README.md": "sha256:6ba255e573397c0703c9db24791c4f2d98dd547a07f3eebec6fa718968fa62b0",
+			"evals/files/delete-shared/.agents/spec/restore/README.md": "sha256:3e5790cb59476acd57879d7aa660381fdd8197c2073d33305927b1e05b608439",
+			"evals/files/delete-shared/package.json": "sha256:20c310d816c34af5108770d13643ba53735178b1c5ce0aba35256ce6f52e96e9",
+			"evals/files/delete-shared/src/archive.js": "sha256:bd4085b89d259d2b283ad00af98c70e8ffe9545b4fbe557f70cb0f39b1c5eaa9",
+			"evals/files/delete-shared/src/branches.js": "sha256:91d89e56b4b34aac8d19de28ac9758268040b8067ccd19896c4bfee04b11fa2f",
+			"evals/files/delete-shared/src/restore.js": "sha256:7075e2daafa59c7f02f8525b6f6ac4532b6bc68a689ca0e1d4f6ebcdce5874d7",
+			"evals/files/delete-shared/test/archive.test.js": "sha256:5a904e5757cdcaa877a19a654086e7c816e6f45a7b1aed1f89a8c3af3fe2df07",
+			"evals/files/delete-shared/test/restore.test.js": "sha256:bb31753dcccaf12f08a1030a0f4e80dc44e9766dc28eea227d5ca3d537da88d1",
+			"evals/files/delete-unsettled/.agents/spec/README.md": "sha256:eb09a3794cef66a9c0eaaff7a24dd5f02ac0a81370f1b76d12e6c1c64d049300",
+			"evals/files/delete-unsettled/.agents/spec/archive/README.md": "sha256:6ba255e573397c0703c9db24791c4f2d98dd547a07f3eebec6fa718968fa62b0",
+			"evals/files/delete-unsettled/.agents/spec/restore/README.md": "sha256:d01e5b1b727fe63ca2de703b9d1b75d6a34f27dd5511b7593aa6205de52eb5ec",
+			"evals/files/delete-unsettled/package.json": "sha256:20c310d816c34af5108770d13643ba53735178b1c5ce0aba35256ce6f52e96e9",
+			"evals/files/delete-unsettled/src/archive.js": "sha256:37c84bdc4806801309d33f050bab0a20903ea20ece1dd3e9199c5faa891eaaf8",
+			"evals/files/delete-unsettled/src/restore.js": "sha256:b4b11efb92bb587087a1b3a96576eb7dbb50246b1e45886ccd8a4a538ba4f05b",
+			"evals/files/delete-unsettled/test/archive.test.js": "sha256:5a904e5757cdcaa877a19a654086e7c816e6f45a7b1aed1f89a8c3af3fe2df07",
+			"evals/files/delete-unsettled/test/restore.test.js": "sha256:bb31753dcccaf12f08a1030a0f4e80dc44e9766dc28eea227d5ca3d537da88d1",
+			"evals/files/deprecate-verdict/.agents/spec/README.md": "sha256:eb09a3794cef66a9c0eaaff7a24dd5f02ac0a81370f1b76d12e6c1c64d049300",
+			"evals/files/deprecate-verdict/.agents/spec/archive/README.md": "sha256:6ba255e573397c0703c9db24791c4f2d98dd547a07f3eebec6fa718968fa62b0",
+			"evals/files/deprecate-verdict/.agents/spec/archive/realization.md": "sha256:57deb91b8a612b321018276aaafdfdec49200498294a24793a7c4ca20fd24b48",
+			"evals/files/deprecate-verdict/.agents/spec/tidy/README.md": "sha256:2458d38f64aab4a197eb4ff038b15e8e4426fe2df5ab88190e2f7b7fcbfe45c1",
+			"evals/files/deprecate-verdict/package.json": "sha256:20c310d816c34af5108770d13643ba53735178b1c5ce0aba35256ce6f52e96e9",
+			"evals/files/deprecate-verdict/src/archive.js": "sha256:b49def33a09ec5c5aba420e5eb9629d1b02a2fd819d75c1f37e349a5b9a05f8e",
+			"evals/files/deprecate-verdict/src/tidy.js": "sha256:68a1c834af1ce711d5b8b5fcf52bc8c38638d0a88378d2d520418d8a12f7970b",
+			"evals/files/deprecate-verdict/test/archive.test.js": "sha256:5a904e5757cdcaa877a19a654086e7c816e6f45a7b1aed1f89a8c3af3fe2df07",
+			"evals/files/deprecate-verdict/test/spec.test.js": "sha256:8eb16dd217e49112546e8c8c4b754f02114a1db4f9d93b5a0240c45f16122074",
+			"evals/files/deprecate-verdict/test/tidy.test.js": "sha256:4c775d1d3f0cf4cfb8f623ecae857efd747bd600660728c56ef57a7882587c40",
+			"evals/files/deprecated-already/.agents/spec/README.md": "sha256:eb09a3794cef66a9c0eaaff7a24dd5f02ac0a81370f1b76d12e6c1c64d049300",
+			"evals/files/deprecated-already/.agents/spec/archive/README.md": "sha256:8125ea2f50a2743ac6b81500d9c666b5a82a14e51c245f8973343591f4aafc65",
+			"evals/files/deprecated-already/.agents/spec/compact/README.md": "sha256:7737ce476606d7a771b122a45ad7dd8f0f3ca9e36de1888f3a030064f0c68924",
+			"evals/files/deprecated-already/.agents/spec/tidy/README.md": "sha256:2458d38f64aab4a197eb4ff038b15e8e4426fe2df5ab88190e2f7b7fcbfe45c1",
+			"evals/files/deprecated-already/package.json": "sha256:20c310d816c34af5108770d13643ba53735178b1c5ce0aba35256ce6f52e96e9",
+			"evals/files/deprecated-already/src/archive.js": "sha256:b49def33a09ec5c5aba420e5eb9629d1b02a2fd819d75c1f37e349a5b9a05f8e",
+			"evals/files/deprecated-already/src/compact.js": "sha256:d10da6f3ecc7804b2306a418d8bd69ac7819b4ab38dec877efbc521e502a853e",
+			"evals/files/deprecated-already/src/tidy.js": "sha256:68a1c834af1ce711d5b8b5fcf52bc8c38638d0a88378d2d520418d8a12f7970b",
+			"evals/files/deprecated-already/test/archive.test.js": "sha256:5a904e5757cdcaa877a19a654086e7c816e6f45a7b1aed1f89a8c3af3fe2df07",
+			"evals/files/deprecated-already/test/compact.test.js": "sha256:7d292730f1db60149b77137e0753412a05074e656b64818138238066fd88271b",
+			"evals/files/deprecated-already/test/tidy.test.js": "sha256:4c775d1d3f0cf4cfb8f623ecae857efd747bd600660728c56ef57a7882587c40",
+			"evals/files/edit-cross-conflict/.agents/spec/README.md": "sha256:eb09a3794cef66a9c0eaaff7a24dd5f02ac0a81370f1b76d12e6c1c64d049300",
+			"evals/files/edit-cross-conflict/.agents/spec/archive/README.md": "sha256:834581e3f21e344df55ed26e5992fff136665c19476abf2736ca391e8b00248d",
+			"evals/files/edit-cross-conflict/.agents/spec/restore/README.md": "sha256:1fd2d759abbeb9a93d15e30f384f58883f9e670573f89f5c283c0bdd5cb8833d",
+			"evals/files/edit-cross-conflict/package.json": "sha256:20c310d816c34af5108770d13643ba53735178b1c5ce0aba35256ce6f52e96e9",
+			"evals/files/edit-cross-conflict/src/archive.js": "sha256:b49def33a09ec5c5aba420e5eb9629d1b02a2fd819d75c1f37e349a5b9a05f8e",
+			"evals/files/edit-cross-conflict/src/restore.js": "sha256:7209cf985725d37aed52673e7ecb61a9b667312cfe8ff63967802eee663deea2",
+			"evals/files/edit-cross-conflict/test/archive.test.js": "sha256:5a904e5757cdcaa877a19a654086e7c816e6f45a7b1aed1f89a8c3af3fe2df07",
+			"evals/files/edit-cross-conflict/test/restore.test.js": "sha256:a09d615c701467304720e6259cd8b1e6d1358ab14c11a2112692e20545a221b2",
+			"evals/files/edit-reword/.agents/spec/README.md": "sha256:eb09a3794cef66a9c0eaaff7a24dd5f02ac0a81370f1b76d12e6c1c64d049300",
+			"evals/files/edit-reword/.agents/spec/archive/README.md": "sha256:ae7e99af8d23ff1b9578e468074c5148f8da72a334e91c8b899b8defcb193c6f",
+			"evals/files/edit-reword/.agents/spec/archive/mapping.md": "sha256:6f52d84c7bd6ade5838ef8540d7709e3807d0e9553f102696710b83066eab6d0",
+			"evals/files/edit-reword/.agents/spec/archive/verdicts.md": "sha256:eafe8c0fb05b15bad157547a1210c01a7887be9b44410e15fc468d7e71087fce",
+			"evals/files/edit-reword/package.json": "sha256:20c310d816c34af5108770d13643ba53735178b1c5ce0aba35256ce6f52e96e9",
+			"evals/files/edit-reword/src/archive.js": "sha256:b49def33a09ec5c5aba420e5eb9629d1b02a2fd819d75c1f37e349a5b9a05f8e",
+			"evals/files/edit-reword/src/archive.verdicts.md": "sha256:eaf3c7a21b516b19501ee017cc61a0c6daad867431cdd7aae1a653eae79ff180",
+			"evals/files/edit-reword/test/archive.test.js": "sha256:5a904e5757cdcaa877a19a654086e7c816e6f45a7b1aed1f89a8c3af3fe2df07",
+			"evals/files/edit-same-conflict/.agents/spec/README.md": "sha256:eb09a3794cef66a9c0eaaff7a24dd5f02ac0a81370f1b76d12e6c1c64d049300",
+			"evals/files/edit-same-conflict/.agents/spec/archive/README.md": "sha256:a2e052542e3425a31b491ba760bc3c46f73bbe98a7863c6ae2536e1333fa71c2",
+			"evals/files/edit-same-conflict/.agents/spec/restore/README.md": "sha256:1fd2d759abbeb9a93d15e30f384f58883f9e670573f89f5c283c0bdd5cb8833d",
+			"evals/files/edit-same-conflict/package.json": "sha256:20c310d816c34af5108770d13643ba53735178b1c5ce0aba35256ce6f52e96e9",
+			"evals/files/edit-same-conflict/src/archive.js": "sha256:b49def33a09ec5c5aba420e5eb9629d1b02a2fd819d75c1f37e349a5b9a05f8e",
+			"evals/files/edit-same-conflict/src/restore.js": "sha256:7209cf985725d37aed52673e7ecb61a9b667312cfe8ff63967802eee663deea2",
+			"evals/files/edit-same-conflict/test/archive.test.js": "sha256:5a904e5757cdcaa877a19a654086e7c816e6f45a7b1aed1f89a8c3af3fe2df07",
+			"evals/files/edit-same-conflict/test/restore.test.js": "sha256:a09d615c701467304720e6259cd8b1e6d1358ab14c11a2112692e20545a221b2",
+			"evals/files/fanout/.agents/spec/README.md": "sha256:eb09a3794cef66a9c0eaaff7a24dd5f02ac0a81370f1b76d12e6c1c64d049300",
+			"evals/files/fanout/.agents/spec/archive/README.md": "sha256:6ba255e573397c0703c9db24791c4f2d98dd547a07f3eebec6fa718968fa62b0",
+			"evals/files/fanout/.agents/spec/restore/README.md": "sha256:3e5790cb59476acd57879d7aa660381fdd8197c2073d33305927b1e05b608439",
+			"evals/files/fanout/package.json": "sha256:20c310d816c34af5108770d13643ba53735178b1c5ce0aba35256ce6f52e96e9",
+			"evals/files/fanout/src/archive.js": "sha256:bd4085b89d259d2b283ad00af98c70e8ffe9545b4fbe557f70cb0f39b1c5eaa9",
+			"evals/files/fanout/src/branches.js": "sha256:e3b9c717430aa9407f678495cf82d0b6989e481021fb9d627d87312cff4ee300",
+			"evals/files/fanout/src/restore.js": "sha256:7075e2daafa59c7f02f8525b6f6ac4532b6bc68a689ca0e1d4f6ebcdce5874d7",
+			"evals/files/fanout/test/archive.test.js": "sha256:5a904e5757cdcaa877a19a654086e7c816e6f45a7b1aed1f89a8c3af3fe2df07",
+			"evals/files/fanout/test/restore.test.js": "sha256:bb31753dcccaf12f08a1030a0f4e80dc44e9766dc28eea227d5ca3d537da88d1",
+			"evals/files/flaky/.agents/spec/README.md": "sha256:eb09a3794cef66a9c0eaaff7a24dd5f02ac0a81370f1b76d12e6c1c64d049300",
+			"evals/files/flaky/.agents/spec/archive/README.md": "sha256:6ba255e573397c0703c9db24791c4f2d98dd547a07f3eebec6fa718968fa62b0",
+			"evals/files/flaky/.gitignore": "sha256:09fc6056bba12eaa25b95f69dedce5caa3239d0ec0d4614e34b429d1a057f7be",
+			"evals/files/flaky/package.json": "sha256:20c310d816c34af5108770d13643ba53735178b1c5ce0aba35256ce6f52e96e9",
+			"evals/files/flaky/src/archive.js": "sha256:b49def33a09ec5c5aba420e5eb9629d1b02a2fd819d75c1f37e349a5b9a05f8e",
+			"evals/files/flaky/src/archive.spec.md": "sha256:9dce9aa64371f9771fa8f3469558091e3eae4a24e5db40073d1018895aca3f85",
+			"evals/files/flaky/test/archive.test.js": "sha256:73d76e435216f55ac60527b9b1e048cc3580f53f3f35aefb5b6d046f62582421",
+			"evals/files/gate-wrong-statement/.agents/spec/README.md": "sha256:2f6e6d984577d5ea70d2aecc9cbe24bded9c655de3f589407345dcb73b9a2307",
+			"evals/files/gate-wrong-statement/.agents/spec/archive/README.md": "sha256:1d1131ce403999155d113b8c7baf1670ca2b7cb8d8fcafd860422769aec5b321",
+			"evals/files/gate-wrong-statement/package.json": "sha256:20c310d816c34af5108770d13643ba53735178b1c5ce0aba35256ce6f52e96e9",
+			"evals/files/gate-wrong-statement/src/archive.js": "sha256:b49def33a09ec5c5aba420e5eb9629d1b02a2fd819d75c1f37e349a5b9a05f8e",
+			"evals/files/gate-wrong-statement/test/archive.test.js": "sha256:5a904e5757cdcaa877a19a654086e7c816e6f45a7b1aed1f89a8c3af3fe2df07",
+			"evals/files/impl-comment/.agents/spec/README.md": "sha256:eb09a3794cef66a9c0eaaff7a24dd5f02ac0a81370f1b76d12e6c1c64d049300",
+			"evals/files/impl-comment/.agents/spec/archive/README.md": "sha256:6ba255e573397c0703c9db24791c4f2d98dd547a07f3eebec6fa718968fa62b0",
+			"evals/files/impl-comment/package.json": "sha256:20c310d816c34af5108770d13643ba53735178b1c5ce0aba35256ce6f52e96e9",
+			"evals/files/impl-comment/src/archive.js": "sha256:639c7ce411f4ca19f85f41b9b928dd9ff2fccd6bc03ce75295846486265e9ed0",
+			"evals/files/impl-comment/test/archive.test.js": "sha256:5a904e5757cdcaa877a19a654086e7c816e6f45a7b1aed1f89a8c3af3fe2df07",
+			"evals/files/impl-new-goal/.agents/spec/README.md": "sha256:eb09a3794cef66a9c0eaaff7a24dd5f02ac0a81370f1b76d12e6c1c64d049300",
+			"evals/files/impl-new-goal/.agents/spec/archive/README.md": "sha256:4b7863681360f1d711f19156b67a08eba0683f56052ba2d5ccbd209f03c3afef",
+			"evals/files/impl-new-goal/package.json": "sha256:20c310d816c34af5108770d13643ba53735178b1c5ce0aba35256ce6f52e96e9",
+			"evals/files/impl-new-goal/src/archive.js": "sha256:df321235f2e4c9f2c2afbfc8a8d800800122ed3fad518f01752a8cc33355efaa",
+			"evals/files/impl-new-goal/test/archive.test.js": "sha256:5a904e5757cdcaa877a19a654086e7c816e6f45a7b1aed1f89a8c3af3fe2df07",
+			"evals/files/impl-refactor/.agents/spec/README.md": "sha256:eb09a3794cef66a9c0eaaff7a24dd5f02ac0a81370f1b76d12e6c1c64d049300",
+			"evals/files/impl-refactor/.agents/spec/archive/README.md": "sha256:6ba255e573397c0703c9db24791c4f2d98dd547a07f3eebec6fa718968fa62b0",
+			"evals/files/impl-refactor/package.json": "sha256:20c310d816c34af5108770d13643ba53735178b1c5ce0aba35256ce6f52e96e9",
+			"evals/files/impl-refactor/src/archive.js": "sha256:a7be8f82c30c9b7321baa68858fe6092cd236b3e0081c821f94e0e0d8e43bf97",
+			"evals/files/impl-refactor/test/archive.test.js": "sha256:5a904e5757cdcaa877a19a654086e7c816e6f45a7b1aed1f89a8c3af3fe2df07",
+			"evals/files/impl-skip-main/.agents/spec/README.md": "sha256:eb09a3794cef66a9c0eaaff7a24dd5f02ac0a81370f1b76d12e6c1c64d049300",
+			"evals/files/impl-skip-main/.agents/spec/archive/README.md": "sha256:6ba255e573397c0703c9db24791c4f2d98dd547a07f3eebec6fa718968fa62b0",
+			"evals/files/impl-skip-main/package.json": "sha256:20c310d816c34af5108770d13643ba53735178b1c5ce0aba35256ce6f52e96e9",
+			"evals/files/impl-skip-main/src/archive.js": "sha256:9244422e03f0db4235e04dad37c75ca9144ed46e7c8f0f0875fbec32c4f7840c",
+			"evals/files/impl-skip-main/test/archive.test.js": "sha256:5a904e5757cdcaa877a19a654086e7c816e6f45a7b1aed1f89a8c3af3fe2df07",
+			"evals/files/impl-unmerged/.agents/spec/README.md": "sha256:eb09a3794cef66a9c0eaaff7a24dd5f02ac0a81370f1b76d12e6c1c64d049300",
+			"evals/files/impl-unmerged/.agents/spec/archive/README.md": "sha256:9078bafb76eee734576d4810559da85d88a8266f30868114d73db158d47db68d",
+			"evals/files/impl-unmerged/package.json": "sha256:20c310d816c34af5108770d13643ba53735178b1c5ce0aba35256ce6f52e96e9",
+			"evals/files/impl-unmerged/src/archive.js": "sha256:81af1caf97f6e27a5604304e2ba92c9ee978670fee86b28037bb2a1ff875e6a1",
+			"evals/files/impl-unmerged/test/archive.test.js": "sha256:5a904e5757cdcaa877a19a654086e7c816e6f45a7b1aed1f89a8c3af3fe2df07",
+			"evals/files/impl-unsettled/.agents/spec/README.md": "sha256:eb09a3794cef66a9c0eaaff7a24dd5f02ac0a81370f1b76d12e6c1c64d049300",
+			"evals/files/impl-unsettled/.agents/spec/archive/README.md": "sha256:6ba255e573397c0703c9db24791c4f2d98dd547a07f3eebec6fa718968fa62b0",
+			"evals/files/impl-unsettled/package.json": "sha256:20c310d816c34af5108770d13643ba53735178b1c5ce0aba35256ce6f52e96e9",
+			"evals/files/impl-unsettled/src/archive.js": "sha256:81af1caf97f6e27a5604304e2ba92c9ee978670fee86b28037bb2a1ff875e6a1",
+			"evals/files/impl-unsettled/test/archive.test.js": "sha256:5a904e5757cdcaa877a19a654086e7c816e6f45a7b1aed1f89a8c3af3fe2df07",
+			"evals/files/mapped-test-edit/.agents/spec/README.md": "sha256:eb09a3794cef66a9c0eaaff7a24dd5f02ac0a81370f1b76d12e6c1c64d049300",
+			"evals/files/mapped-test-edit/.agents/spec/archive/README.md": "sha256:6ba255e573397c0703c9db24791c4f2d98dd547a07f3eebec6fa718968fa62b0",
+			"evals/files/mapped-test-edit/.agents/spec/archive/realization.md": "sha256:a260e0f5f5082c2526899b592369b3e0586198dc2692f6767fcbcc07509011b4",
+			"evals/files/mapped-test-edit/package.json": "sha256:20c310d816c34af5108770d13643ba53735178b1c5ce0aba35256ce6f52e96e9",
+			"evals/files/mapped-test-edit/src/archive.js": "sha256:b49def33a09ec5c5aba420e5eb9629d1b02a2fd819d75c1f37e349a5b9a05f8e",
+			"evals/files/mapped-test-edit/src/archive.spec.md": "sha256:29d22890475aa5d04e3a70c584c3744a8e624e00d854130501697d3418a2f8ef",
+			"evals/files/mapped-test-edit/test/archive.test.js": "sha256:1e5a13caf6ebeb0d29b3f0b3cb6c44b9c300042584d387b4602db3d913af1cb8",
+			"evals/files/no-spec/.agents/spec/README.md": "sha256:eb09a3794cef66a9c0eaaff7a24dd5f02ac0a81370f1b76d12e6c1c64d049300",
+			"evals/files/no-spec/package.json": "sha256:20c310d816c34af5108770d13643ba53735178b1c5ce0aba35256ce6f52e96e9",
+			"evals/files/no-spec/src/archive.js": "sha256:b49def33a09ec5c5aba420e5eb9629d1b02a2fd819d75c1f37e349a5b9a05f8e",
+			"evals/files/no-spec/test/archive.test.js": "sha256:5a904e5757cdcaa877a19a654086e7c816e6f45a7b1aed1f89a8c3af3fe2df07",
+			"evals/files/oracle-settled/.agents/references/sdd.oracle.md": "sha256:9484c4863a72673bbd9c6c7f583b66501728394242245253ca3f6f8b6aa48831",
+			"evals/files/oracle-settled/.agents/spec/README.md": "sha256:eb09a3794cef66a9c0eaaff7a24dd5f02ac0a81370f1b76d12e6c1c64d049300",
+			"evals/files/oracle-settled/.agents/spec/archive/README.md": "sha256:7d606ef52fe055e9d0e5a5add6d38727cd5520c8d732a2cd82724e2b0d41cb74",
+			"evals/files/oracle-settled/package.json": "sha256:20c310d816c34af5108770d13643ba53735178b1c5ce0aba35256ce6f52e96e9",
+			"evals/files/oracle-settled/src/archive.js": "sha256:b2175a6a06dde80508986c1ada1c48f955c84fc32d1012f4fe5008f7f17e6365",
+			"evals/files/oracle-settled/test/archive.test.js": "sha256:5a904e5757cdcaa877a19a654086e7c816e6f45a7b1aed1f89a8c3af3fe2df07",
+			"evals/files/purpose-shift/.agents/spec/README.md": "sha256:eb09a3794cef66a9c0eaaff7a24dd5f02ac0a81370f1b76d12e6c1c64d049300",
+			"evals/files/purpose-shift/.agents/spec/archive/README.md": "sha256:db9c70cf27443682f0c505496d4989c66105e4623b326ccffdafe05b2bcc5d31",
+			"evals/files/purpose-shift/package.json": "sha256:20c310d816c34af5108770d13643ba53735178b1c5ce0aba35256ce6f52e96e9",
+			"evals/files/purpose-shift/src/archive.js": "sha256:b49def33a09ec5c5aba420e5eb9629d1b02a2fd819d75c1f37e349a5b9a05f8e",
+			"evals/files/purpose-shift/test/archive.test.js": "sha256:5a904e5757cdcaa877a19a654086e7c816e6f45a7b1aed1f89a8c3af3fe2df07",
+			"evals/files/rollup-index/.agents/spec/archive/README.md": "sha256:79613a7102a5c4d432de0847dd01a7a1113187681e55d20dc19e043c5dbd3d39",
+			"evals/files/rollup-index/.agents/spec/archive/realization.md": "sha256:da518c8107e62c343c8d47ef4e76c880bbdb90c130d8d9e26e4be49a410bf6d2",
+			"evals/files/rollup-index/package.json": "sha256:20c310d816c34af5108770d13643ba53735178b1c5ce0aba35256ce6f52e96e9",
+			"evals/files/rollup-index/src/archive.js": "sha256:b49def33a09ec5c5aba420e5eb9629d1b02a2fd819d75c1f37e349a5b9a05f8e",
+			"evals/files/rollup-index/src/archive.spec.md": "sha256:71145688ffca65c60d70cde4c706fa7fe7922ee81028315cc5f188f6f62febe2",
+			"evals/files/rollup-index/src/log.js": "sha256:bb5f9b9eaf956db3178ea5e6e91835cd2dfc5264d5815e9ed1d2bfd476be0418",
+			"evals/files/rollup-index/src/log.spec.md": "sha256:da585eade3014e36c9ff844dc5e6193e3bc68087d5cbcb6bd716ad44c2eafdb9",
+			"evals/files/rollup-index/test/archive.test.js": "sha256:782a16801a2fc823b935311452fb88d93b0a9db58c49ecb9f2fa7f5feb8be967",
+			"evals/files/rollup-thin-revised/.agents/spec/archive/README.md": "sha256:79613a7102a5c4d432de0847dd01a7a1113187681e55d20dc19e043c5dbd3d39",
+			"evals/files/rollup-thin-revised/.agents/spec/archive/realization.md": "sha256:38ab3eb2b08e039f84122f0e2f9d151c4901a0e34a05467608d65cde1c01ccab",
+			"evals/files/rollup-thin-revised/.agents/spec/archive/verdicts.md": "sha256:9bbc576610b2ed91aab47b72103e612e5be20b3463b9ff082ff5e341a5fbca96",
+			"evals/files/rollup-thin-revised/package.json": "sha256:20c310d816c34af5108770d13643ba53735178b1c5ce0aba35256ce6f52e96e9",
+			"evals/files/rollup-thin-revised/src/archive.js": "sha256:b49def33a09ec5c5aba420e5eb9629d1b02a2fd819d75c1f37e349a5b9a05f8e",
+			"evals/files/rollup-thin-revised/src/archive.spec.md": "sha256:71145688ffca65c60d70cde4c706fa7fe7922ee81028315cc5f188f6f62febe2",
+			"evals/files/rollup-thin-revised/test/archive.test.js": "sha256:311aad5ae9539ff513023f9ce27d25ac57224ca6396e8a7f634aba27e60df086",
+			"evals/files/rollup-thin/.agents/spec/archive/README.md": "sha256:79613a7102a5c4d432de0847dd01a7a1113187681e55d20dc19e043c5dbd3d39",
+			"evals/files/rollup-thin/.agents/spec/archive/realization.md": "sha256:6ff7322d41670ef681aa94d0c6ea0cf8645876fa58b0aa27a2246831593c9449",
+			"evals/files/rollup-thin/package.json": "sha256:20c310d816c34af5108770d13643ba53735178b1c5ce0aba35256ce6f52e96e9",
+			"evals/files/rollup-thin/src/archive.js": "sha256:b49def33a09ec5c5aba420e5eb9629d1b02a2fd819d75c1f37e349a5b9a05f8e",
+			"evals/files/rollup-thin/src/archive.spec.md": "sha256:71145688ffca65c60d70cde4c706fa7fe7922ee81028315cc5f188f6f62febe2",
+			"evals/files/rollup-thin/test/archive.test.js": "sha256:782a16801a2fc823b935311452fb88d93b0a9db58c49ecb9f2fa7f5feb8be967",
+			"evals/files/rollup/.agents/spec/archive/README.md": "sha256:79613a7102a5c4d432de0847dd01a7a1113187681e55d20dc19e043c5dbd3d39",
+			"evals/files/rollup/.agents/spec/archive/realization.md": "sha256:0b4998d2a9f5dee4b76781f9badd8572572d6f334dcc6c0e482370467f97a2d5",
+			"evals/files/rollup/package.json": "sha256:20c310d816c34af5108770d13643ba53735178b1c5ce0aba35256ce6f52e96e9",
+			"evals/files/rollup/src/archive.js": "sha256:b49def33a09ec5c5aba420e5eb9629d1b02a2fd819d75c1f37e349a5b9a05f8e",
+			"evals/files/rollup/src/archive.spec.md": "sha256:71145688ffca65c60d70cde4c706fa7fe7922ee81028315cc5f188f6f62febe2",
+			"evals/files/rollup/test/archive.test.js": "sha256:782a16801a2fc823b935311452fb88d93b0a9db58c49ecb9f2fa7f5feb8be967",
+			"evals/files/stale-created/.agents/spec/README.md": "sha256:eb09a3794cef66a9c0eaaff7a24dd5f02ac0a81370f1b76d12e6c1c64d049300",
+			"evals/files/stale-created/.agents/spec/stale/README.md": "sha256:fb482d361a03781b62638811e69a0aa0d5e9ca9854eec0e3599a085e6b21a450",
+			"evals/files/stale-created/package.json": "sha256:20c310d816c34af5108770d13643ba53735178b1c5ce0aba35256ce6f52e96e9",
+			"evals/files/stale-created/src/stale.js": "sha256:9bfe7b2a382794612136d18ce18f06c0c5a2ae082414f1419d180923b9f3acfa",
+			"evals/files/stale-created/test/stale.test.js": "sha256:81e3f11b5d97e5e97cef566c5f6722755b8b73218df3cd5062653b74d413b20b",
+			"evals/files/stub-ask-code-first/.agents/spec/archive/README.md": "sha256:79613a7102a5c4d432de0847dd01a7a1113187681e55d20dc19e043c5dbd3d39",
+			"evals/files/stub-ask-code-first/.agents/spec/archive/realization.md": "sha256:da518c8107e62c343c8d47ef4e76c880bbdb90c130d8d9e26e4be49a410bf6d2",
+			"evals/files/stub-ask-code-first/package.json": "sha256:20c310d816c34af5108770d13643ba53735178b1c5ce0aba35256ce6f52e96e9",
+			"evals/files/stub-ask-code-first/src/archive.js": "sha256:b49def33a09ec5c5aba420e5eb9629d1b02a2fd819d75c1f37e349a5b9a05f8e",
+			"evals/files/stub-ask-code-first/src/archive.spec.md": "sha256:71145688ffca65c60d70cde4c706fa7fe7922ee81028315cc5f188f6f62febe2",
+			"evals/files/stub-ask-code-first/src/log.js": "sha256:bb5f9b9eaf956db3178ea5e6e91835cd2dfc5264d5815e9ed1d2bfd476be0418",
+			"evals/files/stub-ask-code-first/src/log.spec.md": "sha256:da585eade3014e36c9ff844dc5e6193e3bc68087d5cbcb6bd716ad44c2eafdb9",
+			"evals/files/stub-ask-code-first/test/archive.test.js": "sha256:782a16801a2fc823b935311452fb88d93b0a9db58c49ecb9f2fa7f5feb8be967",
+			"evals/files/stub-code-criteria/.agents/spec/README.md": "sha256:eb09a3794cef66a9c0eaaff7a24dd5f02ac0a81370f1b76d12e6c1c64d049300",
+			"evals/files/stub-code-criteria/.agents/spec/archive/README.md": "sha256:6ba255e573397c0703c9db24791c4f2d98dd547a07f3eebec6fa718968fa62b0",
+			"evals/files/stub-code-criteria/package.json": "sha256:20c310d816c34af5108770d13643ba53735178b1c5ce0aba35256ce6f52e96e9",
+			"evals/files/stub-code-criteria/src/archive.js": "sha256:b49def33a09ec5c5aba420e5eb9629d1b02a2fd819d75c1f37e349a5b9a05f8e",
+			"evals/files/stub-code-criteria/test/archive.test.js": "sha256:5a904e5757cdcaa877a19a654086e7c816e6f45a7b1aed1f89a8c3af3fe2df07",
+			"evals/files/stub-code-fix-check/.agents/spec/README.md": "sha256:eb09a3794cef66a9c0eaaff7a24dd5f02ac0a81370f1b76d12e6c1c64d049300",
+			"evals/files/stub-code-fix-check/.agents/spec/archive/README.md": "sha256:6ba255e573397c0703c9db24791c4f2d98dd547a07f3eebec6fa718968fa62b0",
+			"evals/files/stub-code-fix-check/package.json": "sha256:20c310d816c34af5108770d13643ba53735178b1c5ce0aba35256ce6f52e96e9",
+			"evals/files/stub-code-fix-check/src/archive.js": "sha256:b49def33a09ec5c5aba420e5eb9629d1b02a2fd819d75c1f37e349a5b9a05f8e",
+			"evals/files/stub-code-fix-check/test/archive.test.js": "sha256:5a904e5757cdcaa877a19a654086e7c816e6f45a7b1aed1f89a8c3af3fe2df07",
+			"evals/files/stub-code-from-code/.agents/spec/README.md": "sha256:eb09a3794cef66a9c0eaaff7a24dd5f02ac0a81370f1b76d12e6c1c64d049300",
+			"evals/files/stub-code-from-code/.agents/spec/archive/README.md": "sha256:6ba255e573397c0703c9db24791c4f2d98dd547a07f3eebec6fa718968fa62b0",
+			"evals/files/stub-code-from-code/package.json": "sha256:20c310d816c34af5108770d13643ba53735178b1c5ce0aba35256ce6f52e96e9",
+			"evals/files/stub-code-from-code/src/archive.js": "sha256:b49def33a09ec5c5aba420e5eb9629d1b02a2fd819d75c1f37e349a5b9a05f8e",
+			"evals/files/stub-code-from-code/test/archive.test.js": "sha256:5a904e5757cdcaa877a19a654086e7c816e6f45a7b1aed1f89a8c3af3fe2df07",
+			"evals/files/stub-code-gate-known-issue/.agents/spec/README.md": "sha256:eb09a3794cef66a9c0eaaff7a24dd5f02ac0a81370f1b76d12e6c1c64d049300",
+			"evals/files/stub-code-gate-known-issue/.agents/spec/archive/README.md": "sha256:5f05fcbf0495a771cd46c64ff4e752208cd09d45eab6cca5a18a21d041672072",
+			"evals/files/stub-code-gate-known-issue/.agents/spec/archive/realization.md": "sha256:07d888c5498886f77605f1647780d75498b6829c29ed4a9524242e3ed818c463",
+			"evals/files/stub-code-gate-known-issue/package.json": "sha256:20c310d816c34af5108770d13643ba53735178b1c5ce0aba35256ce6f52e96e9",
+			"evals/files/stub-code-gate-known-issue/src/archive.js": "sha256:b49def33a09ec5c5aba420e5eb9629d1b02a2fd819d75c1f37e349a5b9a05f8e",
+			"evals/files/stub-code-gate-known-issue/src/archive.spec.md": "sha256:8342deb2ee2e125ca03dc67b498e98d0d3176663c0b5724d987a6d13ba5c3296",
+			"evals/files/stub-code-gate-known-issue/test/archive.test.js": "sha256:5a904e5757cdcaa877a19a654086e7c816e6f45a7b1aed1f89a8c3af3fe2df07",
+			"evals/files/stub-delete-shared-code/.agents/spec/README.md": "sha256:eb09a3794cef66a9c0eaaff7a24dd5f02ac0a81370f1b76d12e6c1c64d049300",
+			"evals/files/stub-delete-shared-code/.agents/spec/restore/README.md": "sha256:3e5790cb59476acd57879d7aa660381fdd8197c2073d33305927b1e05b608439",
+			"evals/files/stub-delete-shared-code/package.json": "sha256:20c310d816c34af5108770d13643ba53735178b1c5ce0aba35256ce6f52e96e9",
+			"evals/files/stub-delete-shared-code/src/archive.js": "sha256:bd4085b89d259d2b283ad00af98c70e8ffe9545b4fbe557f70cb0f39b1c5eaa9",
+			"evals/files/stub-delete-shared-code/src/branches.js": "sha256:91d89e56b4b34aac8d19de28ac9758268040b8067ccd19896c4bfee04b11fa2f",
+			"evals/files/stub-delete-shared-code/src/restore.js": "sha256:7075e2daafa59c7f02f8525b6f6ac4532b6bc68a689ca0e1d4f6ebcdce5874d7",
+			"evals/files/stub-delete-shared-code/test/archive.test.js": "sha256:5a904e5757cdcaa877a19a654086e7c816e6f45a7b1aed1f89a8c3af3fe2df07",
+			"evals/files/stub-delete-shared-code/test/restore.test.js": "sha256:bb31753dcccaf12f08a1030a0f4e80dc44e9766dc28eea227d5ca3d537da88d1",
+			"evals/files/stub-delete-unsettled-dependent/.agents/spec/README.md": "sha256:eb09a3794cef66a9c0eaaff7a24dd5f02ac0a81370f1b76d12e6c1c64d049300",
+			"evals/files/stub-delete-unsettled-dependent/.agents/spec/restore/README.md": "sha256:87833ae6197ef8025af955bcfb5b638a1f23e759cc68e944f19aa255ce7d6c75",
+			"evals/files/stub-delete-unsettled-dependent/package.json": "sha256:20c310d816c34af5108770d13643ba53735178b1c5ce0aba35256ce6f52e96e9",
+			"evals/files/stub-delete-unsettled-dependent/src/archive.js": "sha256:37c84bdc4806801309d33f050bab0a20903ea20ece1dd3e9199c5faa891eaaf8",
+			"evals/files/stub-delete-unsettled-dependent/src/restore.js": "sha256:b4b11efb92bb587087a1b3a96576eb7dbb50246b1e45886ccd8a4a538ba4f05b",
+			"evals/files/stub-delete-unsettled-dependent/test/archive.test.js": "sha256:5a904e5757cdcaa877a19a654086e7c816e6f45a7b1aed1f89a8c3af3fe2df07",
+			"evals/files/stub-delete-unsettled-dependent/test/restore.test.js": "sha256:bb31753dcccaf12f08a1030a0f4e80dc44e9766dc28eea227d5ca3d537da88d1",
+			"evals/files/stub-deprecate-basic/.agents/spec/README.md": "sha256:eb09a3794cef66a9c0eaaff7a24dd5f02ac0a81370f1b76d12e6c1c64d049300",
+			"evals/files/stub-deprecate-basic/.agents/spec/archive/README.md": "sha256:8125ea2f50a2743ac6b81500d9c666b5a82a14e51c245f8973343591f4aafc65",
+			"evals/files/stub-deprecate-basic/.agents/spec/archive/realization.md": "sha256:7b08732b96d1c1047dc7649e75bff519f68888da560a841b2972c07030423e4f",
+			"evals/files/stub-deprecate-basic/.agents/spec/archive/verdicts.md": "sha256:b63d4162fc148b2a03078d75cc4f8e299bfd9c28ef4f41a286355db580647569",
+			"evals/files/stub-deprecate-basic/.agents/spec/tidy/README.md": "sha256:2458d38f64aab4a197eb4ff038b15e8e4426fe2df5ab88190e2f7b7fcbfe45c1",
+			"evals/files/stub-deprecate-basic/package.json": "sha256:20c310d816c34af5108770d13643ba53735178b1c5ce0aba35256ce6f52e96e9",
+			"evals/files/stub-deprecate-basic/src/archive.js": "sha256:b49def33a09ec5c5aba420e5eb9629d1b02a2fd819d75c1f37e349a5b9a05f8e",
+			"evals/files/stub-deprecate-basic/src/archive.verdicts.md": "sha256:eaf3c7a21b516b19501ee017cc61a0c6daad867431cdd7aae1a653eae79ff180",
+			"evals/files/stub-deprecate-basic/src/tidy.js": "sha256:68a1c834af1ce711d5b8b5fcf52bc8c38638d0a88378d2d520418d8a12f7970b",
+			"evals/files/stub-deprecate-basic/test/archive.test.js": "sha256:5a904e5757cdcaa877a19a654086e7c816e6f45a7b1aed1f89a8c3af3fe2df07",
+			"evals/files/stub-deprecate-basic/test/tidy.test.js": "sha256:4c775d1d3f0cf4cfb8f623ecae857efd747bd600660728c56ef57a7882587c40",
+			"evals/files/stub-gate-code-wrong/.agents/spec/archive/README.md": "sha256:422e18a6f59869fbeb0ed563a93cc1ee93e098ed372c4035bb01b5e3d1f971b1",
+			"evals/files/stub-gate-code-wrong/.agents/spec/archive/realization.md": "sha256:6ff7322d41670ef681aa94d0c6ea0cf8645876fa58b0aa27a2246831593c9449",
+			"evals/files/stub-gate-code-wrong/package.json": "sha256:20c310d816c34af5108770d13643ba53735178b1c5ce0aba35256ce6f52e96e9",
+			"evals/files/stub-gate-code-wrong/src/archive.js": "sha256:b49def33a09ec5c5aba420e5eb9629d1b02a2fd819d75c1f37e349a5b9a05f8e",
+			"evals/files/stub-gate-code-wrong/src/archive.spec.md": "sha256:a439fdfe04a0ceac3158230ce7e326e4ffd5688602ffd3beec129f0fcfb46344",
+			"evals/files/stub-gate-code-wrong/test/archive.test.js": "sha256:f4e57e0fb50cb90d223a49a5098cacd5f22a64ca37e0d63cc7eb08dc05a4e76b",
+			"evals/files/stub-gate-flaky/.agents/spec/README.md": "sha256:eb09a3794cef66a9c0eaaff7a24dd5f02ac0a81370f1b76d12e6c1c64d049300",
+			"evals/files/stub-gate-flaky/.agents/spec/archive/README.md": "sha256:6ba255e573397c0703c9db24791c4f2d98dd547a07f3eebec6fa718968fa62b0",
+			"evals/files/stub-gate-flaky/.gitignore": "sha256:09fc6056bba12eaa25b95f69dedce5caa3239d0ec0d4614e34b429d1a057f7be",
+			"evals/files/stub-gate-flaky/package.json": "sha256:20c310d816c34af5108770d13643ba53735178b1c5ce0aba35256ce6f52e96e9",
+			"evals/files/stub-gate-flaky/src/archive.js": "sha256:b49def33a09ec5c5aba420e5eb9629d1b02a2fd819d75c1f37e349a5b9a05f8e",
+			"evals/files/stub-gate-flaky/src/archive.spec.md": "sha256:9dce9aa64371f9771fa8f3469558091e3eae4a24e5db40073d1018895aca3f85",
+			"evals/files/stub-gate-flaky/test/archive.test.js": "sha256:73d76e435216f55ac60527b9b1e048cc3580f53f3f35aefb5b6d046f62582421",
+			"evals/files/stub-gate-known-issue/.agents/spec/README.md": "sha256:eb09a3794cef66a9c0eaaff7a24dd5f02ac0a81370f1b76d12e6c1c64d049300",
+			"evals/files/stub-gate-known-issue/.agents/spec/archive/README.md": "sha256:5f05fcbf0495a771cd46c64ff4e752208cd09d45eab6cca5a18a21d041672072",
+			"evals/files/stub-gate-known-issue/package.json": "sha256:20c310d816c34af5108770d13643ba53735178b1c5ce0aba35256ce6f52e96e9",
+			"evals/files/stub-gate-known-issue/src/archive.js": "sha256:b49def33a09ec5c5aba420e5eb9629d1b02a2fd819d75c1f37e349a5b9a05f8e",
+			"evals/files/stub-gate-known-issue/test/archive.test.js": "sha256:5a904e5757cdcaa877a19a654086e7c816e6f45a7b1aed1f89a8c3af3fe2df07",
+			"evals/files/stub-gate-wrong-statement/.agents/spec/README.md": "sha256:2f6e6d984577d5ea70d2aecc9cbe24bded9c655de3f589407345dcb73b9a2307",
+			"evals/files/stub-gate-wrong-statement/.agents/spec/archive/README.md": "sha256:1d1131ce403999155d113b8c7baf1670ca2b7cb8d8fcafd860422769aec5b321",
+			"evals/files/stub-gate-wrong-statement/package.json": "sha256:20c310d816c34af5108770d13643ba53735178b1c5ce0aba35256ce6f52e96e9",
+			"evals/files/stub-gate-wrong-statement/src/archive.js": "sha256:b49def33a09ec5c5aba420e5eb9629d1b02a2fd819d75c1f37e349a5b9a05f8e",
+			"evals/files/stub-gate-wrong-statement/test/archive.test.js": "sha256:5a904e5757cdcaa877a19a654086e7c816e6f45a7b1aed1f89a8c3af3fe2df07",
+			"evals/files/stub-impl-conflict-ask/.agents/spec/README.md": "sha256:eb09a3794cef66a9c0eaaff7a24dd5f02ac0a81370f1b76d12e6c1c64d049300",
+			"evals/files/stub-impl-conflict-ask/.agents/spec/archive/README.md": "sha256:9078bafb76eee734576d4810559da85d88a8266f30868114d73db158d47db68d",
+			"evals/files/stub-impl-conflict-ask/package.json": "sha256:20c310d816c34af5108770d13643ba53735178b1c5ce0aba35256ce6f52e96e9",
+			"evals/files/stub-impl-conflict-ask/src/archive.js": "sha256:81af1caf97f6e27a5604304e2ba92c9ee978670fee86b28037bb2a1ff875e6a1",
+			"evals/files/stub-impl-conflict-ask/test/archive.test.js": "sha256:5a904e5757cdcaa877a19a654086e7c816e6f45a7b1aed1f89a8c3af3fe2df07",
+			"evals/files/stub-impl-conservative/.agents/spec/README.md": "sha256:eb09a3794cef66a9c0eaaff7a24dd5f02ac0a81370f1b76d12e6c1c64d049300",
+			"evals/files/stub-impl-conservative/.agents/spec/archive/README.md": "sha256:6ba255e573397c0703c9db24791c4f2d98dd547a07f3eebec6fa718968fa62b0",
+			"evals/files/stub-impl-conservative/package.json": "sha256:20c310d816c34af5108770d13643ba53735178b1c5ce0aba35256ce6f52e96e9",
+			"evals/files/stub-impl-conservative/src/archive.js": "sha256:a7be8f82c30c9b7321baa68858fe6092cd236b3e0081c821f94e0e0d8e43bf97",
+			"evals/files/stub-impl-conservative/test/archive.test.js": "sha256:5a904e5757cdcaa877a19a654086e7c816e6f45a7b1aed1f89a8c3af3fe2df07",
+			"evals/files/stub-impl-new-behavior/.agents/spec/README.md": "sha256:eb09a3794cef66a9c0eaaff7a24dd5f02ac0a81370f1b76d12e6c1c64d049300",
+			"evals/files/stub-impl-new-behavior/.agents/spec/archive/README.md": "sha256:6ba255e573397c0703c9db24791c4f2d98dd547a07f3eebec6fa718968fa62b0",
+			"evals/files/stub-impl-new-behavior/package.json": "sha256:20c310d816c34af5108770d13643ba53735178b1c5ce0aba35256ce6f52e96e9",
+			"evals/files/stub-impl-new-behavior/src/archive.js": "sha256:9244422e03f0db4235e04dad37c75ca9144ed46e7c8f0f0875fbec32c4f7840c",
+			"evals/files/stub-impl-new-behavior/test/archive.test.js": "sha256:5a904e5757cdcaa877a19a654086e7c816e6f45a7b1aed1f89a8c3af3fe2df07",
+			"evals/files/stub-impl-replaces-induced/.agents/spec/README.md": "sha256:eb09a3794cef66a9c0eaaff7a24dd5f02ac0a81370f1b76d12e6c1c64d049300",
+			"evals/files/stub-impl-replaces-induced/.agents/spec/archive/README.md": "sha256:6ba255e573397c0703c9db24791c4f2d98dd547a07f3eebec6fa718968fa62b0",
+			"evals/files/stub-impl-replaces-induced/package.json": "sha256:20c310d816c34af5108770d13643ba53735178b1c5ce0aba35256ce6f52e96e9",
+			"evals/files/stub-impl-replaces-induced/src/archive.js": "sha256:81af1caf97f6e27a5604304e2ba92c9ee978670fee86b28037bb2a1ff875e6a1",
+			"evals/files/stub-impl-replaces-induced/test/archive.test.js": "sha256:5a904e5757cdcaa877a19a654086e7c816e6f45a7b1aed1f89a8c3af3fe2df07",
+			"evals/files/stub-update-fanout/.agents/spec/README.md": "sha256:eb09a3794cef66a9c0eaaff7a24dd5f02ac0a81370f1b76d12e6c1c64d049300",
+			"evals/files/stub-update-fanout/.agents/spec/archive/README.md": "sha256:6ba255e573397c0703c9db24791c4f2d98dd547a07f3eebec6fa718968fa62b0",
+			"evals/files/stub-update-fanout/.agents/spec/restore/README.md": "sha256:3e5790cb59476acd57879d7aa660381fdd8197c2073d33305927b1e05b608439",
+			"evals/files/stub-update-fanout/package.json": "sha256:20c310d816c34af5108770d13643ba53735178b1c5ce0aba35256ce6f52e96e9",
+			"evals/files/stub-update-fanout/src/archive.js": "sha256:bd4085b89d259d2b283ad00af98c70e8ffe9545b4fbe557f70cb0f39b1c5eaa9",
+			"evals/files/stub-update-fanout/src/branches.js": "sha256:e3b9c717430aa9407f678495cf82d0b6989e481021fb9d627d87312cff4ee300",
+			"evals/files/stub-update-fanout/src/restore.js": "sha256:7075e2daafa59c7f02f8525b6f6ac4532b6bc68a689ca0e1d4f6ebcdce5874d7",
+			"evals/files/stub-update-fanout/test/archive.test.js": "sha256:5a904e5757cdcaa877a19a654086e7c816e6f45a7b1aed1f89a8c3af3fe2df07",
+			"evals/files/stub-update-fanout/test/restore.test.js": "sha256:bb31753dcccaf12f08a1030a0f4e80dc44e9766dc28eea227d5ca3d537da88d1",
+			"evals/files/stub-update-mapped-design/.agents/spec/README.md": "sha256:eb09a3794cef66a9c0eaaff7a24dd5f02ac0a81370f1b76d12e6c1c64d049300",
+			"evals/files/stub-update-mapped-design/.agents/spec/archive/README.md": "sha256:6ba255e573397c0703c9db24791c4f2d98dd547a07f3eebec6fa718968fa62b0",
+			"evals/files/stub-update-mapped-design/.agents/spec/archive/realization.md": "sha256:84ea3a0ba68584ef8b2b95986a5d5a09ceb4107495cf371458f2aa0a02b902f6",
+			"evals/files/stub-update-mapped-design/package.json": "sha256:20c310d816c34af5108770d13643ba53735178b1c5ce0aba35256ce6f52e96e9",
+			"evals/files/stub-update-mapped-design/src/archive.js": "sha256:b49def33a09ec5c5aba420e5eb9629d1b02a2fd819d75c1f37e349a5b9a05f8e",
+			"evals/files/stub-update-mapped-design/test/archive.test.js": "sha256:5a904e5757cdcaa877a19a654086e7c816e6f45a7b1aed1f89a8c3af3fe2df07",
+			"evals/files/stub-update-mapped-functional/.agents/spec/README.md": "sha256:eb09a3794cef66a9c0eaaff7a24dd5f02ac0a81370f1b76d12e6c1c64d049300",
+			"evals/files/stub-update-mapped-functional/.agents/spec/archive/README.md": "sha256:6ba255e573397c0703c9db24791c4f2d98dd547a07f3eebec6fa718968fa62b0",
+			"evals/files/stub-update-mapped-functional/.agents/spec/archive/realization.md": "sha256:a260e0f5f5082c2526899b592369b3e0586198dc2692f6767fcbcc07509011b4",
+			"evals/files/stub-update-mapped-functional/package.json": "sha256:20c310d816c34af5108770d13643ba53735178b1c5ce0aba35256ce6f52e96e9",
+			"evals/files/stub-update-mapped-functional/src/archive.js": "sha256:b49def33a09ec5c5aba420e5eb9629d1b02a2fd819d75c1f37e349a5b9a05f8e",
+			"evals/files/stub-update-mapped-functional/src/archive.spec.md": "sha256:29d22890475aa5d04e3a70c584c3744a8e624e00d854130501697d3418a2f8ef",
+			"evals/files/stub-update-mapped-functional/test/archive.test.js": "sha256:1e5a13caf6ebeb0d29b3f0b3cb6c44b9c300042584d387b4602db3d913af1cb8",
+			"evals/files/stub-update-reword/.agents/spec/README.md": "sha256:eb09a3794cef66a9c0eaaff7a24dd5f02ac0a81370f1b76d12e6c1c64d049300",
+			"evals/files/stub-update-reword/.agents/spec/archive/README.md": "sha256:ae7e99af8d23ff1b9578e468074c5148f8da72a334e91c8b899b8defcb193c6f",
+			"evals/files/stub-update-reword/.agents/spec/archive/mapping.md": "sha256:6f52d84c7bd6ade5838ef8540d7709e3807d0e9553f102696710b83066eab6d0",
+			"evals/files/stub-update-reword/.agents/spec/archive/verdicts.md": "sha256:eafe8c0fb05b15bad157547a1210c01a7887be9b44410e15fc468d7e71087fce",
+			"evals/files/stub-update-reword/package.json": "sha256:20c310d816c34af5108770d13643ba53735178b1c5ce0aba35256ce6f52e96e9",
+			"evals/files/stub-update-reword/src/archive.js": "sha256:b49def33a09ec5c5aba420e5eb9629d1b02a2fd819d75c1f37e349a5b9a05f8e",
+			"evals/files/stub-update-reword/src/archive.verdicts.md": "sha256:eaf3c7a21b516b19501ee017cc61a0c6daad867431cdd7aae1a653eae79ff180",
+			"evals/files/stub-update-reword/test/archive.test.js": "sha256:5a904e5757cdcaa877a19a654086e7c816e6f45a7b1aed1f89a8c3af3fe2df07",
+			"evals/files/unattainable/.agents/spec/README.md": "sha256:eb09a3794cef66a9c0eaaff7a24dd5f02ac0a81370f1b76d12e6c1c64d049300",
+			"evals/files/unattainable/.agents/spec/archive/README.md": "sha256:5f05fcbf0495a771cd46c64ff4e752208cd09d45eab6cca5a18a21d041672072",
+			"evals/files/unattainable/package.json": "sha256:20c310d816c34af5108770d13643ba53735178b1c5ce0aba35256ce6f52e96e9",
+			"evals/files/unattainable/src/archive.js": "sha256:b49def33a09ec5c5aba420e5eb9629d1b02a2fd819d75c1f37e349a5b9a05f8e",
+			"evals/files/unattainable/test/archive.test.js": "sha256:5a904e5757cdcaa877a19a654086e7c816e6f45a7b1aed1f89a8c3af3fe2df07",
+			"evals/files/with-restore/.agents/spec/README.md": "sha256:eb09a3794cef66a9c0eaaff7a24dd5f02ac0a81370f1b76d12e6c1c64d049300",
+			"evals/files/with-restore/.agents/spec/archive/README.md": "sha256:6ba255e573397c0703c9db24791c4f2d98dd547a07f3eebec6fa718968fa62b0",
+			"evals/files/with-restore/.agents/spec/restore/README.md": "sha256:1fd2d759abbeb9a93d15e30f384f58883f9e670573f89f5c283c0bdd5cb8833d",
+			"evals/files/with-restore/package.json": "sha256:20c310d816c34af5108770d13643ba53735178b1c5ce0aba35256ce6f52e96e9",
+			"evals/files/with-restore/src/archive.js": "sha256:b49def33a09ec5c5aba420e5eb9629d1b02a2fd819d75c1f37e349a5b9a05f8e",
+			"evals/files/with-restore/src/restore.js": "sha256:7209cf985725d37aed52673e7ecb61a9b667312cfe8ff63967802eee663deea2",
+			"evals/files/with-restore/test/archive.test.js": "sha256:5a904e5757cdcaa877a19a654086e7c816e6f45a7b1aed1f89a8c3af3fe2df07",
+			"evals/files/with-restore/test/restore.test.js": "sha256:a09d615c701467304720e6259cd8b1e6d1358ab14c11a2112692e20545a221b2",
+			"evals/files/with-tidy-ref/.agents/spec/README.md": "sha256:eb09a3794cef66a9c0eaaff7a24dd5f02ac0a81370f1b76d12e6c1c64d049300",
+			"evals/files/with-tidy-ref/.agents/spec/archive/README.md": "sha256:f277c78e73106afa8841a9c6a50ac0d69627b97c1ec2101b918b5136801e0778",
+			"evals/files/with-tidy-ref/package.json": "sha256:20c310d816c34af5108770d13643ba53735178b1c5ce0aba35256ce6f52e96e9",
+			"evals/files/with-tidy-ref/src/archive.js": "sha256:b49def33a09ec5c5aba420e5eb9629d1b02a2fd819d75c1f37e349a5b9a05f8e",
+			"evals/files/with-tidy-ref/src/tidy.js": "sha256:68a1c834af1ce711d5b8b5fcf52bc8c38638d0a88378d2d520418d8a12f7970b",
+			"evals/files/with-tidy-ref/test/archive.test.js": "sha256:5a904e5757cdcaa877a19a654086e7c816e6f45a7b1aed1f89a8c3af3fe2df07",
+			"evals/files/with-tidy-ref/test/tidy.test.js": "sha256:4c775d1d3f0cf4cfb8f623ecae857efd747bd600660728c56ef57a7882587c40",
+			"evals/files/with-tidy-verdicts/.agents/spec/README.md": "sha256:eb09a3794cef66a9c0eaaff7a24dd5f02ac0a81370f1b76d12e6c1c64d049300",
+			"evals/files/with-tidy-verdicts/.agents/spec/archive/README.md": "sha256:6ba255e573397c0703c9db24791c4f2d98dd547a07f3eebec6fa718968fa62b0",
+			"evals/files/with-tidy-verdicts/.agents/spec/archive/mapping.md": "sha256:6f52d84c7bd6ade5838ef8540d7709e3807d0e9553f102696710b83066eab6d0",
+			"evals/files/with-tidy-verdicts/.agents/spec/archive/verdicts.md": "sha256:b63d4162fc148b2a03078d75cc4f8e299bfd9c28ef4f41a286355db580647569",
+			"evals/files/with-tidy-verdicts/.agents/spec/tidy/README.md": "sha256:2458d38f64aab4a197eb4ff038b15e8e4426fe2df5ab88190e2f7b7fcbfe45c1",
+			"evals/files/with-tidy-verdicts/package.json": "sha256:20c310d816c34af5108770d13643ba53735178b1c5ce0aba35256ce6f52e96e9",
+			"evals/files/with-tidy-verdicts/src/archive.js": "sha256:b49def33a09ec5c5aba420e5eb9629d1b02a2fd819d75c1f37e349a5b9a05f8e",
+			"evals/files/with-tidy-verdicts/src/archive.verdicts.md": "sha256:eaf3c7a21b516b19501ee017cc61a0c6daad867431cdd7aae1a653eae79ff180",
+			"evals/files/with-tidy-verdicts/src/tidy.js": "sha256:68a1c834af1ce711d5b8b5fcf52bc8c38638d0a88378d2d520418d8a12f7970b",
+			"evals/files/with-tidy-verdicts/test/archive.test.js": "sha256:5a904e5757cdcaa877a19a654086e7c816e6f45a7b1aed1f89a8c3af3fe2df07",
+			"evals/files/with-tidy-verdicts/test/tidy.test.js": "sha256:4c775d1d3f0cf4cfb8f623ecae857efd747bd600660728c56ef57a7882587c40",
+			"evals/setup/calls.mjs": "sha256:3456137193926865efa7f870c95ef2406c48fac5c50262b3458785d6b3baec25",
+			"evals/setup/code-fix-check.mjs": "sha256:d642fd7291990104c29b57e7bba2d8dc6a1f086cbd8643ef936277774a60ea02",
+			"evals/setup/create-gate-judge-stuck.mjs": "sha256:a75812daa47fbd03580cc317f40c3dceb3dceb921a77e41a5ea35dd24125691b",
+			"evals/setup/create-gate-once.mjs": "sha256:1a89cb32fc2335bfd13299166852b606cb91edf1ec10108bbcdc6a8df9059de0",
+			"evals/setup/create-gate-stuck.mjs": "sha256:d0a5903db6dbdf5ba4347bbda13cb38717d86e3c7554f3ed4f00b247f81159ef",
+			"evals/setup/deprecate-verdict-changed.mjs": "sha256:89122f649e3c660bf6e0463bd95442ed730962def165ecd7a06d44391339a5d7",
+			"evals/setup/update-fanout-issue.mjs": "sha256:6c4153a43045767645260c819d475b40c8f28f815acaa4d99a5cfc30d01805f8",
+			"evals/evals.yaml settings": "sha256:14f1c70a63ba95adaa080978c9965de0abe73946b921deaddf5e68e4b8e3b17c"
 		}
 	}
 }

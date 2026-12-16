@@ -1,0 +1,8 @@
+diff --git a/.agents/spec/archive/verdicts.md b/.agents/spec/archive/verdicts.md
+index 7e5e7f3..1cc6e4c 100644
+--- a/.agents/spec/archive/verdicts.md
++++ b/.agents/spec/archive/verdicts.md
+@@ -4,2 +4,3 @@
+ | --- | --- | --- | --- | --- | --- | --- |
++| R1 | holds | the edge verdict of its two tests | 2026-12-15 | 0000000 |  | .agents/spec/archive/README.md#R1@4027ee4658ed |
+ 

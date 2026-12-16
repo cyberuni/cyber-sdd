@@ -45,9 +45,21 @@ describe('the node shim', () => {
 				skill: 'implement-workflow',
 				script: join(packageRoot, 'skills/implement-workflow/scripts/rules.mjs'),
 				args: ['gate', 'holds', 'known-issue'],
+				skillCallsBefore: 0,
 			},
 		])
 		expect(existsSync(join(dir, '.skill-test/runner-calls.jsonl'))).toBe(false)
+	})
+
+	it('logs with a rules.mjs run how many skill calls the eval runner had logged before it', () => {
+		const dir = callLogRun()
+		writeFileSync(
+			join(dir, '.skill-test/skill-calls.jsonl'),
+			'{"skill":"sdd:code-controller","args":"Ask"}\n{"skill":"sdd:spec-controller","args":"Ask"}\n',
+		)
+		inRun(dir, 'node', [join(packageRoot, 'skills/implement-workflow/scripts/rules.mjs'), 'gate', 'holds'])
+		const [call] = lines(join(dir, '.skill-test/rules-calls.jsonl')) as { skillCallsBefore: number }[]
+		expect(call?.skillCallsBefore).toBe(2)
 	})
 
 	it('logs a test-runner run and returns its exit code', () => {

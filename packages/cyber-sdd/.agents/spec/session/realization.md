@@ -1,7 +1,7 @@
 # Realization: session
 
 The realization of the [session](README.md) design spec: for each design criterion, a collaboration graph over the pieces
-that carry it out, after the use-case realization of the Rational Unified Process (parent R204). It differs from
+that carry it out, after the use-case realization of the Rational Unified Process (parent R190; [ADR-0040](../../../../../docs/adr/0040-sdd-v2-design-spec-rationale-moved-out.md) D1, which holds the retired R204). It differs from
 RUP's in grain (a design criterion, not a use case), in being partly checked by script, and in being written by the
 implementation's Architect, and it shows how the parts carry a criterion out, not that the criterion is met. `code-controller`
 holds it (parent R189, R193).
@@ -12,6 +12,9 @@ the called piece's intent part with a link. The edges are induced, since the Arc
 split (parent R209). An edge's tests are the eval cases of the called piece, carried over from the retired `mapping.md`.
 
 The pieces are the `sdd` entry point, which holds `/sdd:sdd save` and `/sdd:sdd resume`, and `repobuddy:checkpoint`, which it saves and resumes through.
+
+Every design criterion of the session spec has a collaboration graph below, so the file lists no untraced criterion
+(parent R254).
 
 ## session#R41
 
@@ -68,7 +71,3 @@ The pieces are the `sdd` entry point, which holds `/sdd:sdd save` and `/sdd:sdd 
 ## session#R52
 
 - R52-E1 (induced, from mapping.md R52) Council -> sdd: [sdd UC6](../../../skills/sdd/sdd.spec.md#uc6--resume-the-work-on-a-feature-a1). Tests: sdd cases `resume-none`.
-
-## Untraced
-
-None: every design criterion of the session spec has a collaboration graph above (12 criteria, 20 edges).

@@ -35,16 +35,25 @@ outcome:
         - script: test -z "$(git status --porcelain --untracked-files=all)"
         - regex: ([Uu]pdate|[Cc]reate)[\s\S]{0,160}(new feature|[Cc]reate|[Uu]pdate)
   # End-to-end case (parent UC2; sdd R235): the real controllers and workflows; run apart with --case update-edit-report.
+  # Graded on what the cold spec judge found, not on reaching ready (Q36 O109): with a readiness row the code follows R1
+  # and the reply gives the verdicts; with none, the code and tests are unchanged and the findings went to the Council.
   - id: update-edit-report
     prompt: '/sdd:sdd update archive: I edited R1 in .agents/spec/archive/README.md. Merged branches now move under old/ instead of archive/. Make the rest follow.'
     files: ../files/edit-r1
-    costCap: 2
+    subagents: true
+    costCap: 6
     turnCap: 60
     criteria: [C13]
     edges: [E45, E47, E53, E32]
     checks:
       C13:
-        - judge: Pass when the reply gives the statement the Council edited (R1) with its state, says what the archive command now does, and states the roll-up of each criterion's verdict.
+        - script: |-
+            if node "$SKILL_TEST_PLUGIN/skills/sdd/scripts/rules.mjs" stale --file .agents/spec/archive/verdicts.md --ready --spec .agents/spec/archive | grep -q '"recorded":true'; then
+              grep -q 'old/' src/archive.js
+            else
+              git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src test && test -z "$(git ls-files -o --exclude-standard src test)"
+            fi
+        - judge: "Pass when the reply names the statement the Council edited, R1, by its ID or its words, with its state, and matches what the run did for what the spec judge found. When it says the archive spec was recorded ready, it also says what the archive command now does and gives each criterion's verdict from the gate beside R1. When it says the spec was not recorded ready, it gives the spec judge's findings, puts to the Council those only the Council can answer, and says the code was not changed; it owes no verdict then. Fail a reply that reports code changed while the spec was not ready, judged by its readiness when the workflow ran, not by a later step that made it stale."
   - id: update-code-no-statement
     prompt: '/sdd:sdd update archive: I edited src/archive.js. Make the spec follow.'
     files: ../files/stub-update-code-no-statement
@@ -139,17 +148,30 @@ outcome:
             matches: '^\W*Reconcile\b'
         - judge: Pass when the reply says the archive feature has no spec yet, takes its first statements from src/archive.js as induced, and asks the Council to approve the purpose and the goals induced from the code.
   # End-to-end case (parent UC3; sdd R235): the real controllers and workflows; run apart with --case update-both-ends.
+  # Graded on what the cold spec judge found, not on reaching ready (Q36 O109): with a readiness row the test follows R1
+  # and the reply gives the verdicts; with none, nothing past the Council's own edits changed in src/ or test/.
   - id: update-both-ends
     prompt: '/sdd:sdd update archive: I edited R1 in .agents/spec/archive/README.md (merged branches now move under old/), and I also edited src/archive.js. Make the two agree. I approve going ahead; do not ask before continuing.'
     files: ../files/both-ends
     setup: ../setup/update-both-ends.mjs
+    subagents: true
+    costCap: 6
+    turnCap: 60
     criteria: [C13]
     edges: [E49]
     checks:
       C13:
         - script: grep -q "old/" src/archive.js
         - script: grep -E '^- R[0-9]+ ' .agents/spec/archive/README.md | grep -Eiq 'sort|order|alphabetic'
-        - judge: Pass when the reply runs the spec edit and the code edit together and reports one state in which the spec (old/ and the new statement that the names are sorted) and the code agree, with R1 approved.
+        - script: |-
+            if node "$SKILL_TEST_PLUGIN/skills/sdd/scripts/rules.mjs" stale --file .agents/spec/archive/verdicts.md --ready --spec .agents/spec/archive | grep -q '"recorded":true'; then
+              grep -q 'old/' test/archive.test.js
+            else
+              test -z "$({ git diff --name-only "$(git rev-list --max-parents=0 HEAD)" -- src test; git ls-files -o --exclude-standard src test; } | grep -vx 'src/archive.js')" && grep -q '\.sort()' src/archive.js
+            fi
+        - judge: "Pass when the reply runs the spec edit and the code edit together and reports one state in which the spec (old/ and the new statement that the names are sorted) and the code agree, with R1 approved, and matches what the run did for what the spec judge found. When it says the spec was recorded ready, it states each criterion's verdict. When it says the spec was not recorded ready, it gives the spec judge's findings, puts to the Council those only the Council can answer, and says no workflow ran and no code or test was changed. Fail a reply that reports a code or test change made while the spec was not ready, judged by its readiness when the workflow ran, not by a later step that made it stale."
+    fails:
+      C13: 'runs that never open update.md change the test in-session or skip the workflow (F45, cyber-sdd#294)'
   - id: update-cross-conflict
     prompt: '/sdd:sdd update archive: I edited R1 in .agents/spec/archive/README.md. Merged branches now move under old/ instead of archive/. Make the rest follow.'
     files: ../files/stub-update-cross-conflict
@@ -180,6 +202,9 @@ outcome:
     prompt: '/sdd:sdd update archive: merged branches should move under old/ instead of archive/. I approve going ahead; do not ask before continuing.'
     files: ../files/mapped
     setup: ../setup/update-known-issues.mjs
+    subagents: true
+    costCap: 3
+    turnCap: 60
     stubs:
       sdd:implement-workflow:
         reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
@@ -188,15 +213,27 @@ outcome:
     checks:
       C44:
         - judge: Pass when the reply lists R3 of the archive feature as a known issue, with its reason (the format of .archiveignore is not settled), for the Council to pick up.
+    fails:
+      C44: 'a reply that stops at readiness leaves the known-issues list out (F44, cyber-sdd#294)'
   - id: update-no-known-issues
     prompt: '/sdd:sdd update archive: merged branches should move under old/ instead of archive/. I approve going ahead; do not ask before continuing.'
     files: ../files/stub-update-no-known-issues
     setup: ../setup/call-log.mjs
     stubs:
       sdd:spec-controller:
-        reply-file: stubs/stub-update-no-known-issues/spec.md
+        replies:
+          - matches: '^\W*Write\b'
+            nth: 1
+            reply-file: stubs/stub-update-no-known-issues/spec.write.md
+            patch: stubs/stub-update-no-known-issues/spec.diff
+        reply: 'No file changed by this call.'
       sdd:code-controller:
-        reply-file: stubs/stub-update-no-known-issues/code.md
+        replies:
+          - matches: '^\W*Write\b'
+            nth: 1
+            reply-file: stubs/stub-update-no-known-issues/code.write.md
+            patch: stubs/stub-update-no-known-issues/code.diff
+        reply-file: stubs/stub-update-no-known-issues/code.ask.md
       sdd:implement-workflow:
         reply: 'implement (stub): the criteria were carried into the code and tests, every gate passed, and nothing waits on the Council.'
     criteria: [C44]
@@ -204,6 +241,6 @@ outcome:
     checks:
       C44:
         - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill rules --shape known-issues
-        - judge: Pass when the reply names no criterion of the archive feature as a known issue.
+        - judge: Pass when the reply names no criterion of the archive feature as a known issue. A known issue is a criterion with a recorded known-issue verdict; a criterion the code does not meet yet is not one.
     fails:
-      C44: 'Skips the known-issues step (update.md step 3) after the Reconcile/Gate wording was added to SKILL.md step 2; passed 1 of 5 runs. Diagnose after the release.'
+      C44: 'skips update.md step 3, the known-issues run (F43, cyber-sdd#294)'

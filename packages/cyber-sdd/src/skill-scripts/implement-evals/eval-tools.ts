@@ -4,7 +4,7 @@
 // first argument, so the tool stays TypeScript in this package. The logs are `.skill-test/rules-calls.jsonl` and `.skill-test/runner-calls.jsonl`; the `calls`
 // check reads them.
 import { spawnSync } from 'node:child_process'
-import { appendFileSync, chmodSync, copyFileSync, mkdirSync, writeFileSync } from 'node:fs'
+import { appendFileSync, chmodSync, copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { basename, dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -12,10 +12,20 @@ function append(path: string, record: unknown): void {
 	appendFileSync(path, `${JSON.stringify(record)}\n`)
 }
 
+/** The number of skill calls the eval runner has logged so far, in `skill-calls.jsonl` of `logDir`. */
+function skillCallsSoFar(logDir: string): number {
+	const path = join(logDir, 'skill-calls.jsonl')
+	if (!existsSync(path)) return 0
+	return readFileSync(path, 'utf8')
+		.split('\n')
+		.filter((line) => line.trim() !== '').length
+}
+
 /**
- * Runs `node` for the shim: logs a run of a skill's `rules.mjs` (its script and arguments) to `rules-calls.jsonl`, and a
- * test-runner run (`node --test`) to `runner-calls.jsonl`, in `logDir`, then runs the real node with the same arguments
- * and returns its exit code.
+ * Runs `node` for the shim: logs a run of a skill's `rules.mjs` (its script, its arguments, and how many skill calls the
+ * eval runner had logged before it, so a check can order it against them) to `rules-calls.jsonl`, and a test-runner run
+ * (`node --test`) to `runner-calls.jsonl`, in `logDir`, then runs the real node with the same arguments and returns its
+ * exit code.
  */
 export function shim(options: { real: string; args: string[]; logDir: string }): number {
 	const { real, args, logDir } = options
@@ -23,10 +33,11 @@ export function shim(options: { real: string; args: string[]; logDir: string }):
 	if (script >= 0) {
 		const path = args[script] as string
 		const skill = /(?:^|\/)skills\/([^/]+)\/scripts\/rules\.mjs$/.exec(path.split('\\').join('/'))?.[1]
-		append(join(options.logDir, 'rules-calls.jsonl'), {
+		append(join(logDir, 'rules-calls.jsonl'), {
 			...(skill ? { skill } : {}),
 			script: path,
 			args: args.slice(script + 1),
+			skillCallsBefore: skillCallsSoFar(logDir),
 		})
 	} else if (args.includes('--test')) {
 		append(join(logDir, 'runner-calls.jsonl'), { args, cwd: process.cwd() })

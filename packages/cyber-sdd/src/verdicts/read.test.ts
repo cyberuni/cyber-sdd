@@ -135,7 +135,7 @@ describe('whether the rows of a record still stand', () => {
 		put('v.md', design(['| R1 | holds | edge | 2026-12-01 | abc |  | - |']))
 		expect(verdictRowStaleness(root, 'v.md', 'R1')).toMatchObject({ stale: true, unknown: true })
 	})
-	it('E2: each mark row is decided, and the marks that stand are named for the Ask (E3)', () => {
+	const marked = () => {
 		put('a.md', 'one')
 		put('b.md', 'two')
 		put(
@@ -149,18 +149,33 @@ describe('whether the rows of a record still stand', () => {
 				],
 			),
 		)
+	}
+	it('E2: each mark row is decided by its hashes, as a verdict row is', () => {
+		marked()
 		put('b.md', 'changed')
 		const r = markStaleness(root, 'v.md')
-		expect(r.marks.map((m) => [m.criterion, m.stale])).toEqual([
-			['R1', false],
-			['R2', true],
-			['R3', true],
+		expect(r.marks).toEqual([
+			{ criterion: 'R1', stale: false, unknown: false, changed: [] },
+			{ criterion: 'R2', stale: true, unknown: false, changed: ['b.md'] },
+			{ criterion: 'R3', stale: true, unknown: true, changed: [] },
 		])
-		expect(r.marks[2]).toMatchObject({ unknown: true })
+	})
+	it('E3: only the marks that stand are named for the Ask; a stale mark and a mark with no hashes are left out', () => {
+		marked()
+		put('b.md', 'changed')
+		const r = markStaleness(root, 'v.md')
 		expect(r.thin).toEqual(['R1'])
 		expect(r.ask).toBe('thin: R1')
 	})
-	it('E3: a record whose marks are all stale, or that has none, sends no mark', () => {
+	it('E3: a record whose marks are all stale, or have no hashes, sends no mark', () => {
+		marked()
+		put('a.md', 'changed')
+		put('b.md', 'changed')
+		const r = markStaleness(root, 'v.md')
+		expect(r.marks.every((m) => m.stale)).toBe(true)
+		expect(r).toMatchObject({ thin: [], ask: '' })
+	})
+	it('E3: a record with no mark rows sends no mark', () => {
 		put('v.md', design(['| R1 | holds | edge | 2026-12-01 | abc |  | - |']))
 		expect(markStaleness(root, 'v.md')).toEqual({ marks: [], thin: [], ask: '' })
 	})
@@ -226,7 +241,9 @@ describe('the known issues of a feature', () => {
 
 describe('a spec readiness row (read.spec.md UC3)', () => {
 	const spec = '.agents/spec/archive/README.md'
-	const record = (cell: string) =>
+	/** The Inputs cell of a row, hashed from the record's own folder (E17). */
+	const homeInputs = () => formatInputs(hashInputs(join(root, '.agents/spec/archive'), ['README.md']))
+	const record = (cell: string, judge = 'haiku') =>
 		[
 			'# Verdicts: archive',
 			'',
@@ -235,14 +252,14 @@ describe('a spec readiness row (read.spec.md UC3)', () => {
 			'',
 			'## Readiness',
 			'',
-			'| Spec | Sections | Date | Commit | Inputs |',
-			'| --- | --- | --- | --- | --- |',
-			`| ${spec} | Criteria | 2026-12-09 | abc1234 | ${cell} |`,
+			'| Spec | Sections | Judge | Date | Commit | Inputs |',
+			'| --- | --- | --- | --- | --- | --- |',
+			`| README.md | Criteria | ${judge} | 2026-12-09 | abc1234 | ${cell} |`,
 			'',
 		].join('\n')
 	it('E13: the row stands while the spec hashes as recorded, whatever else changed', () => {
 		put(spec, '- R1 (directed) one\n')
-		put('.agents/spec/archive/verdicts.md', record(inputs(spec)))
+		put('.agents/spec/archive/verdicts.md', record(homeInputs()))
 		put('src/a.ts', 'changed')
 		expect(readinessStaleness(root, '.agents/spec/archive/verdicts.md', spec)).toMatchObject({
 			recorded: true,
@@ -265,10 +282,37 @@ describe('a spec readiness row (read.spec.md UC3)', () => {
 	})
 	it('E15: the row is stale once the spec statements hash differently', () => {
 		put(spec, '- R1 (directed) one\n')
-		put('.agents/spec/archive/verdicts.md', record(inputs(spec)))
+		put('.agents/spec/archive/verdicts.md', record(homeInputs()))
 		put(spec, '- R1 (directed) one, reworded\n')
 		const r = readinessStaleness(root, '.agents/spec/archive/verdicts.md', spec)
-		expect(r).toMatchObject({ recorded: true, stale: true, changed: [spec] })
+		expect(r).toMatchObject({ recorded: true, stale: true, changed: ['README.md'] })
 		expect(r.next).toMatch(/check readiness/)
+	})
+	it('E16: a row that records no spec judge pass, or a self-judged one, does not stand', () => {
+		put(spec, '- R1 (directed) one\n')
+		put('.agents/spec/archive/verdicts.md', record(homeInputs(), ''))
+		expect(readinessStaleness(root, '.agents/spec/archive/verdicts.md', spec)).toMatchObject({
+			recorded: true,
+			judged: false,
+			stale: true,
+			next: expect.stringMatching(/judged/),
+		})
+		put('.agents/spec/archive/verdicts.md', record(homeInputs(), 'self-judged'))
+		expect(readinessStaleness(root, '.agents/spec/archive/verdicts.md', spec)).toMatchObject({
+			recorded: true,
+			judged: false,
+			judge: 'self-judged',
+			stale: true,
+			next: expect.stringMatching(/judged/),
+		})
+	})
+	it('E17: the spec and the row are read from the record folder, whatever folder the command runs in', () => {
+		put(spec, '- R1 (directed) one\n')
+		put('.agents/spec/archive/verdicts.md', record(homeInputs()))
+		expect(readinessStaleness(join(root, 'src'), '../.agents/spec/archive/verdicts.md', `../${spec}`)).toMatchObject({
+			recorded: true,
+			stale: false,
+			spec: 'README.md',
+		})
 	})
 })

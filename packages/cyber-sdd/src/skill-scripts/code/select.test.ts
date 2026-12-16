@@ -91,7 +91,7 @@ describe('select.mjs', () => {
 			expect(r.err).toContain('.agents/spec/demo/realization.md:7: not an edge line')
 		}
 	})
-	it('E3: reads the realizations of this package, so the real parent#R7 selects its tests', () => {
+	it('this package: its realizations read, so the real parent#R7 selects its tests', () => {
 		const r = spawnSync(process.execPath, [script, 'parent#R7'], {
 			encoding: 'utf8',
 			cwd: resolve(import.meta.dirname, '../../..'),

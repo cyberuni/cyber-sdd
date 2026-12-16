@@ -1,11 +1,14 @@
 import { spawnSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { findCallShapes } from './call-shape.js'
 
-const script = resolve(import.meta.dirname, '../../skills/code-controller/scripts/call-shape.mjs')
+// The repository's check runs from its source, as package.json's script does.
+const script = resolve(import.meta.dirname, 'check-call-shape.ts')
+const tsx = createRequire(import.meta.url).resolve('tsx/cli')
 const pkg = resolve(import.meta.dirname, '../..')
 const flags = (line: string, file = 'skills/x/SKILL.md') => findCallShapes(line, file).length > 0
 
@@ -19,7 +22,7 @@ function project(files: Record<string, string>): string {
 }
 
 const run = (cwd: string, ...args: string[]) => {
-	const r = spawnSync(process.execPath, [script, ...args], { cwd, encoding: 'utf8' })
+	const r = spawnSync(process.execPath, [tsx, script, ...args], { cwd, encoding: 'utf8' })
 	return { code: r.status, out: r.stdout.trim() }
 }
 

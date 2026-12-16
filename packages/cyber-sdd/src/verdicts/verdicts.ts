@@ -5,9 +5,9 @@ export const VERDICTS = [
 	'strained',
 	'flaky',
 	'unevaluated',
-	'declined',
 	'known-issue',
 	'known-failing',
+	'declined',
 	'holds',
 ] as const
 
@@ -17,8 +17,9 @@ export function isVerdict(value: string): value is Verdict {
 	return (VERDICTS as readonly string[]).includes(value)
 }
 
-// R174 and R181: worst first. `known-issue` sits just above `known-failing`, so a mix of the two rolls up as
-// `known-issue` and is still listed on resume.
+// R174 and R181: worst first. The verdicts that pass the gate rank by what still needs attention: `known-issue`, then
+// `known-failing`, then `declined`. So a mix of `known-issue` with either rolls up as `known-issue` and is still listed
+// on resume.
 const RANK: Record<Verdict, number> = Object.fromEntries(VERDICTS.map((v, i) => [v, i])) as Record<Verdict, number>
 
 export type RollUp = { verdict: Verdict; untraced: boolean; thin: boolean }
@@ -33,9 +34,10 @@ export function rollUp(mapped: readonly Verdict[], thin = false): RollUp {
 	return { verdict, untraced: false, thin: false }
 }
 
-const PASSING: ReadonlySet<Verdict> = new Set<Verdict>(['holds', 'known-failing', 'known-issue'])
+const PASSING: ReadonlySet<Verdict> = new Set<Verdict>(['holds', 'known-failing', 'known-issue', 'declined'])
 
-// K9, R112, R172, R173: only `holds`, `known-failing`, and `known-issue` pass a gate.
+// K9, R112, R172, R173, R177, R210: only `holds`, `known-failing`, `known-issue`, and `declined` pass a gate. The last
+// two only the Council gives (the Council 2026-12-14, Q19 O50).
 export function passesGate(verdict: Verdict): boolean {
 	return PASSING.has(verdict)
 }
@@ -55,7 +57,7 @@ export type GateDecision = GateResult & { rows?: NextRow[]; scriptFailed?: true 
 // The verdict a criterion had at the change's base: a verdict, or `none` when no row exists or the row is stale (R176).
 export type BaseVerdict = Verdict | 'none'
 
-// R13, R103, R176, R203, R210: a failure is already there when it was not holding at the base; with no base verdict
+// R13, R176, R203, R210: a failure is already there when it was not holding at the base; with no base verdict
 // (none, or a stale `unevaluated` row), when the change touched none of the criterion's inputs. A `flaky` base is not
 // already failing: the reruns decide, and a failure on every rerun is charged to the change (R203). A `known-issue` or
 // `declined` base is, since the Council already accepted that failure (R210).
@@ -88,7 +90,8 @@ export function nextVerdict(standing: Verdict | 'none', run: Verdict): NextRow {
 }
 
 // E50, R177, R182, R173: a gate decided in one call. A standing row is decided first, as `nextVerdict` says, and its
-// verdict joins the others; the gate passes only when the project's script passed too, when it says so.
+// verdict joins the others, so a `declined` row passes whatever its run gave; the gate passes only when the project's
+// script passed too, when it says so.
 export function decideGate(input: {
 	verdicts?: readonly Verdict[]
 	rows?: readonly GateRow[]

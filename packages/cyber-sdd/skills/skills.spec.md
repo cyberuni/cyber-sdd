@@ -54,6 +54,10 @@ capability it serves. (directed)
 - R9 (assumed, from parent R221 and R222): a workflow skill declares the sets it reads and owns in its front matter, as
   `metadata.reads` and `metadata.owns`, each a string of set names separated by spaces; the entry point finds the
   workflows to run by a lookup over these declarations (`src/workflows/lookup.spec.md`).
+- R10 (induced, from parent R216; the form moved here from parent R216 by an agent from the Council's decision
+  2026-12-13, Q7 O12): a workflow or controller skill, which is called by name only, has the description `By name
+  only`, so no request matches it, and `user-invocable: false` in its front matter, so it is not in the Council's
+  command list.
 
 | Design spec folder | Skill | State |
 | --- | --- | --- |
@@ -71,3 +75,11 @@ part by parent R221 and R227: the entry point, `sdd`, reads every request as pro
 parent's use cases are realized by the composition of `sdd`, `spec-controller`, `implement-workflow`, and `code-controller`, Q226 O346)
 
 R4 is retired: the shared `reconcile` skill it named was dissolved into the controllers (Q64). Its ID is not reused.
+
+### UC2 — Ship the scripts a skill calls
+
+- R11 (directed, parent R201, R202, the Council's acceptance of the agent's choice, Q135 D16 and D17; moved here from
+  parent R201 and R202 by an agent from the Council's decision 2026-12-13, Q10 O18, to fix the cold spec judge's
+  finding J19 (V8)): the verdict rules and commands the skills call share one source, the package's `src/`, not one
+  per skill. Each skill that calls them ships its own `scripts/` folder, built from that source, so a script that
+  records verdicts is the controller's own, `spec-controller`'s included.

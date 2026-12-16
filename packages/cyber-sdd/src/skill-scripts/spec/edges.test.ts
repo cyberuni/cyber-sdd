@@ -99,6 +99,8 @@ const recordReady = (dir: string): { failed: boolean; result: Record<string, unk
 				'.agents/spec/archive/verdicts.md',
 				'--spec',
 				'.agents/spec/archive',
+				'--judge',
+				'haiku',
 			]),
 		}
 	} catch (e) {
@@ -113,7 +115,7 @@ it('spec-controller E83: a ready spec gets a readiness row carrying the hash of 
 	const dir = readyProject('ready-archive')
 	const { failed, result } = recordReady(dir)
 	expect(failed).toBe(false)
-	expect(result).toMatchObject({ action: 'added', row: { Spec: '.agents/spec/archive/README.md', Sections: 'all' } })
+	expect(result).toMatchObject({ action: 'added', row: { Spec: 'README.md', Sections: 'all', Judge: 'haiku' } })
 	expect(readFileSync(join(dir, '.agents/spec/archive/verdicts.md'), 'utf8')).toContain('## Readiness')
 })
 

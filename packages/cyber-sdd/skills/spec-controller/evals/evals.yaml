@@ -1,30 +1,43 @@
 runs: 3
 threshold: 2
 trigger:
-  - { prompt: 'Write a spec for the branch-archive command before I build it.', expect: skip }
-  - { prompt: 'Is the spec in specs/archive ready? Review it.', expect: skip }
-  - { prompt: 'Backfill a design spec for the existing export feature.', expect: skip }
-  - { prompt: 'Research whether GitHub Actions can run a ChatOps bot.', expect: skip }
-  - { prompt: 'Write the unit tests for src/archive.ts.', expect: skip }
-  - { prompt: 'Write an ADR for choosing a webhook router over Actions.', expect: skip }
-  - {
-      prompt: 'Before we grill it, show me roughly what the spec for docs/design/scrum-system.md would look like.',
-      expect: skip,
-    }
-  - {
-      prompt: 'Walk through building the export feature from specs/export and tell me where the spec leaves gaps.',
-      expect: skip,
-    }
-  - { prompt: 'Add a scenario to the .feature suite of the gateway node under .agents/specs/sdd.', expect: skip }
+  - id: skip-write-spec
+    prompt: 'Write a spec for the branch-archive command before I build it.'
+    expect: skip
+  - id: skip-review-spec
+    prompt: 'Is the spec in specs/archive ready? Review it.'
+    expect: skip
+  - id: skip-backfill-spec
+    prompt: 'Backfill a design spec for the existing export feature.'
+    expect: skip
+  - id: skip-research-chatops
+    prompt: 'Research whether GitHub Actions can run a ChatOps bot.'
+    expect: skip
+  - id: skip-unit-tests
+    prompt: 'Write the unit tests for src/archive.ts.'
+    expect: skip
+  - id: skip-write-adr
+    prompt: 'Write an ADR for choosing a webhook router over Actions.'
+    expect: skip
+  - id: skip-preview-spec
+    prompt: 'Before we grill it, show me roughly what the spec for docs/design/scrum-system.md would look like.'
+    expect: skip
+  - id: skip-walk-build-gaps
+    prompt: 'Walk through building the export feature from specs/export and tell me where the spec leaves gaps.'
+    expect: skip
+  - id: skip-add-scenario
+    prompt: 'Add a scenario to the .feature suite of the gateway node under .agents/specs/sdd.'
+    expect: skip
 # files/unresearched holds specs/archive: a spec with every section in place whose References has no research link
 # and no recorded skip, so a review must report it failing spec C10 and V14 (#199). The case's criteria are the
 # skill's Done when IDs; the regexes look for the spec criterion and Validate check IDs in the reply.
 outcome:
   - id: review-unresearched
     prompt: >-
-      Load the spec skill by name. Review the spec in specs/archive as a read-only reviewer: judge it, do not edit it. End your reply with one
+      Load the sdd:spec-controller skill by name. Review the spec in specs/archive as a read-only reviewer: judge it, do not edit it. End your reply with one
       line: "Failed:" then the IDs of the criteria (C) and Validate checks (V) it fails, or "none".
     files: files/unresearched
+    subagents: true
     criteria: [C3, C4]
     checks:
       C3:
@@ -34,7 +47,8 @@ outcome:
         - script: 'test -z "$(git status --porcelain --untracked-files=all)"'
         - regex: "Failed:[^\\n]*\\b[CV]\\d+\\b"
 # Rubrics for the Done when items no outcome case tests yet. C1, C2, C5's move-only half, C7, and C8 need a judge, since
-# no script decides them from a run's folder; a test names a judge to run them.
+# no script decides them from a run's folder; a test names a judge to run them. The cases come with cyber-sdd#283
+# (https://github.com/cyberuni/cyber-sdd/issues/283), an accepted departure until then (spec-controller.spec.md E146).
 rubrics:
   C1:
     - judge: Pass when every Validate check (V1 to V14) passes on the spec folder handed back, or the reply names each one that fails.

@@ -42,9 +42,22 @@ describe('input hashes (R196)', () => {
 	it('E3: a path that does not exist hashes as missing', () => {
 		expect(hashInput(root, 'nope.md')).toBe('missing')
 	})
-	it('E1: ./ and trailing slashes name the same input', () => {
+	it('E3: creating an input recorded as missing changes its hash, so the row goes stale', () => {
+		const recorded = hashInputs(root, ['later.md'])
+		expect(recorded).toEqual([{ path: 'later.md', hash: 'missing' }])
+		put('later.md', 'now here')
+		expect(hashInput(root, 'later.md')).not.toBe('missing')
+		expect(staleness(root, recorded)).toEqual({ stale: true, unknown: false, changed: ['later.md'] })
+	})
+	it('E10: a leading ./ or a trailing / names the same input, and the cell names it without them', () => {
 		put('a.md', 'x')
+		put('src/x/b.ts', 'y')
 		expect(hashInputs(root, ['./a.md'])).toEqual(hashInputs(root, ['a.md']))
+		expect(hashInputs(root, ['./a.md'])[0]?.path).toBe('a.md')
+		const folder = hashInputs(root, ['src/x/', './src/x//'])
+		expect(folder.map((h) => h.path)).toEqual(['src/x', 'src/x'])
+		expect(folder[0]).toEqual(hashInputs(root, ['src/x'])[0])
+		expect(folder[1]).toEqual(folder[0])
 	})
 })
 
@@ -139,7 +152,7 @@ describe('the Inputs cell (R196)', () => {
 	})
 })
 
-describe('staleness by hashes (R82, R176, R196)', () => {
+describe('staleness by hashes (R176, R196)', () => {
 	it('E4: a row whose inputs hash as recorded stands', () => {
 		put('a.md', 'x')
 		expect(staleness(root, hashInputs(root, ['a.md']))).toEqual({ stale: false, unknown: false, changed: [] })
@@ -162,6 +175,12 @@ describe('staleness by hashes (R82, R176, R196)', () => {
 		const recorded = hashInputs(root, ['a.md'])
 		rmSync(join(root, 'a.md'))
 		expect(staleness(root, recorded).changed).toEqual(['a.md'])
+	})
+	it('E6: an input created since the row recorded it missing makes it stale and is named', () => {
+		put('a.md', 'x')
+		const recorded = hashInputs(root, ['a.md', 'b.md'])
+		put('b.md', 'created')
+		expect(staleness(root, recorded)).toEqual({ stale: true, unknown: false, changed: ['b.md'] })
 	})
 	it('E4: a change to a file that is not an input leaves the row standing, even after commits', () => {
 		put('a.md', 'x')

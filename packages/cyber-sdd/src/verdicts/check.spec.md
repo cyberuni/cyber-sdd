@@ -8,7 +8,7 @@ tests:
 
 # Check: the verdict a check's result gives a criterion
 
-The functional spec of the rule `code-controller` runs as `scripts/rules.mjs check` (parent R103, R172, R176, R184, R203,
+The functional spec of the rule `code-controller` runs as `scripts/rules.mjs check` (parent R13, R172, R176, R184, R203,
 R210). The test runner decides whether a criterion is met; what that result makes of the criterion, a verdict word, needs
 no judgment, so it is its own piece, with its code in `src/verdicts/check.ts` and its criteria in its vitest tests
 (parent R194). The runner supplies what it ran: the first result, the rerun results, what the check gave at the change's
@@ -57,7 +57,7 @@ flowchart TD
   af -->|E10: the change's own| st
 ```
 
-- E1 (induced, from code-controller.spec.md E28, parent R98) a criterion with no test or eval is `unevaluated`.
+- E1 (induced, from code-controller.spec.md E28, parent R65) a criterion with no test or eval is `unevaluated`.
 - E2 (assumed) a run that gave no result, because the runner errored, decides nothing about the criterion, so it is
   `unevaluated`, which does not pass the gate: no spec statement says what an error makes of a criterion.
 - E3 (induced, from parent R172, code-controller.spec.md E33, E36) a check whose results differ on an unchanged state, the

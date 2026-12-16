@@ -1,25 +1,23 @@
 {
 	"version": 2,
 	"skill": "spec-controller",
-	"at": "2026-12-10T21:32:31.003Z",
+	"at": "2026-12-16T00:16:09.385Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
 	"threshold": 2,
-	"baseline": "without the skill",
-	"model": "sonnet",
-	"judge": "sonnet",
-	"cost": 31.8849,
-	"totalRuns": 248,
+	"baseline": "not run: the test ran with --no-baseline",
+	"model": "mid",
+	"judge": "mid",
+	"cost": 24.4585,
+	"totalRuns": 155,
 	"totalsFrom": {
 		"runs": [
-			"2026-12-10T04:01:32.451Z",
-			"2026-12-10T07:45:50.407Z",
-			"2026-12-10T07:59:46.582Z",
-			"2026-12-10T21:11:09.049Z",
-			"2026-12-10T21:18:52.773Z",
-			"2026-12-10T21:32:31.003Z"
+			"2026-12-15T05:15:12.031Z",
+			"2026-12-16T00:05:06.336Z",
+			"2026-12-16T00:09:59.621Z",
+			"2026-12-16T00:16:09.385Z"
 		],
-		"entries": 46
+		"entries": 52
 	},
 	"criteria": [
 		"C1",
@@ -30,6 +28,13 @@
 		"C6",
 		"C7",
 		"C8",
+		"C26",
+		"C27",
+		"C29",
+		"C30",
+		"C31",
+		"C32",
+		"C33",
 		"C9",
 		"C10",
 		"C11",
@@ -46,10 +51,6 @@
 		"C23",
 		"C24",
 		"C25",
-		"C26",
-		"C27",
-		"C29",
-		"C30",
 		"C28"
 	],
 	"notTested": {
@@ -62,12 +63,12 @@
 		"C18": "it has no rubric; run `/skill fix`"
 	},
 	"reported": {
-		"scripts": "sha256:e9de3e756ea68ff36ff2d98a101d9741a0dd52ea007c9a2e175a3664d1f20425",
+		"scripts": "sha256:a361a39bf81aae250eb21e5da69ee2feac58630c63476ee10602df468e70a66c",
 		"harness": "claude-code",
 		"verification": "skill-design.aspects.verification from repo"
 	},
 	"entries": {
-		"trigger-1": {
+		"skip-write-spec": {
 			"scope": "trigger",
 			"status": "pass",
 			"passed": 3,
@@ -75,28 +76,25 @@
 			"prompt": "Write a spec for the branch-archive command before I build it.",
 			"expect": "skip",
 			"fired": 0,
-			"model": "sonnet",
+			"model": "mid",
+			"actualModel": "claude-haiku-5-5",
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.1366,
-					"max": 0.046,
-					"input": 53572,
-					"output": 463,
-					"durationMs": 61578
+					"total": 0.1382,
+					"max": 0.0463,
+					"input": 53984,
+					"output": 462,
+					"durationMs": 17571
 				}
 			},
-			"at": "2026-12-10T04:01:32.451Z",
+			"at": "2026-12-15T05:15:12.031Z",
 			"hashes": {
-				"case": "sha256:f3fdf9d203c5c49cbb687ed8c7a50bb85fa33fadde6f2c86c6c36b8753fb9750",
-				"scope": "sha256:84406df174f955f415d6437aac2aec1e373d034096fd0796d7265b0a599cae0b"
-			},
-			"carried": {
-				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
-				"at": "2026-12-12T04:26:47.307Z"
+				"case": "sha256:ff08429db3c91a1f08d951ceecf99eded692069dec236ce25e7688795a8b3a92",
+				"scope": "sha256:551a3f097af8cd15f3844d6df69dc8a514aaa81148fce58d3038a2201b094c7d"
 			}
 		},
-		"trigger-2": {
+		"skip-review-spec": {
 			"scope": "trigger",
 			"status": "pass",
 			"passed": 3,
@@ -104,28 +102,25 @@
 			"prompt": "Is the spec in specs/archive ready? Review it.",
 			"expect": "skip",
 			"fired": 0,
-			"model": "sonnet",
+			"model": "mid",
+			"actualModel": "claude-haiku-5-5",
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.1368,
-					"max": 0.0458,
-					"input": 53546,
-					"output": 505,
-					"durationMs": 64057
+					"total": 0.1367,
+					"max": 0.0459,
+					"input": 53949,
+					"output": 331,
+					"durationMs": 24516
 				}
 			},
-			"at": "2026-12-10T04:01:32.451Z",
+			"at": "2026-12-15T05:15:12.031Z",
 			"hashes": {
-				"case": "sha256:81caa2b04fa346b241df3d084148f9c1ff3d0861f0ba857f891d8692a73f9c8c",
-				"scope": "sha256:84406df174f955f415d6437aac2aec1e373d034096fd0796d7265b0a599cae0b"
-			},
-			"carried": {
-				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
-				"at": "2026-12-12T04:26:47.307Z"
+				"case": "sha256:41a78ce5da3673d771a0312e4878fd26f4d35f8126993d9184ee06bc47d1dd49",
+				"scope": "sha256:551a3f097af8cd15f3844d6df69dc8a514aaa81148fce58d3038a2201b094c7d"
 			}
 		},
-		"trigger-3": {
+		"skip-backfill-spec": {
 			"scope": "trigger",
 			"status": "pass",
 			"passed": 3,
@@ -133,28 +128,25 @@
 			"prompt": "Backfill a design spec for the existing export feature.",
 			"expect": "skip",
 			"fired": 0,
-			"model": "sonnet",
+			"model": "mid",
+			"actualModel": "claude-haiku-5-5",
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.1346,
-					"max": 0.0451,
-					"input": 53442,
-					"output": 312,
-					"durationMs": 48230
+					"total": 0.136,
+					"max": 0.0454,
+					"input": 53788,
+					"output": 314,
+					"durationMs": 19492
 				}
 			},
-			"at": "2026-12-10T04:01:32.451Z",
+			"at": "2026-12-15T05:15:12.031Z",
 			"hashes": {
-				"case": "sha256:87c7483bb5a9f49ed51e7566554e4d30c9e10f9b3b202279efcb619129b2fd4f",
-				"scope": "sha256:84406df174f955f415d6437aac2aec1e373d034096fd0796d7265b0a599cae0b"
-			},
-			"carried": {
-				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
-				"at": "2026-12-12T04:26:47.307Z"
+				"case": "sha256:9f76c0233eb1fdc0265e6a99c45536f13790cd98c61f5d7fa4992c179fc0d557",
+				"scope": "sha256:551a3f097af8cd15f3844d6df69dc8a514aaa81148fce58d3038a2201b094c7d"
 			}
 		},
-		"trigger-4": {
+		"skip-research-chatops": {
 			"scope": "trigger",
 			"status": "pass",
 			"passed": 3,
@@ -162,28 +154,25 @@
 			"prompt": "Research whether GitHub Actions can run a ChatOps bot.",
 			"expect": "skip",
 			"fired": 0,
-			"model": "sonnet",
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.1743,
-					"max": 0.0594,
-					"input": 53498,
-					"output": 4279,
-					"durationMs": 54575
+					"total": 0.1734,
+					"max": 0.0591,
+					"input": 53971,
+					"output": 4000,
+					"durationMs": 42826
 				}
 			},
-			"at": "2026-12-10T04:01:32.451Z",
+			"at": "2026-12-15T05:15:12.031Z",
 			"hashes": {
-				"case": "sha256:45ed0b36d3308de9d72b2024277ddd18dd9b9617735768ae0ee09c7af862bdf8",
-				"scope": "sha256:84406df174f955f415d6437aac2aec1e373d034096fd0796d7265b0a599cae0b"
-			},
-			"carried": {
-				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
-				"at": "2026-12-12T04:26:47.307Z"
+				"case": "sha256:99fb9bf28f4c48cc3ca9ec6d28753185c70ba2de7cba534680faaefe89b385a7",
+				"scope": "sha256:551a3f097af8cd15f3844d6df69dc8a514aaa81148fce58d3038a2201b094c7d"
 			}
 		},
-		"trigger-5": {
+		"skip-unit-tests": {
 			"scope": "trigger",
 			"status": "pass",
 			"passed": 3,
@@ -191,28 +180,25 @@
 			"prompt": "Write the unit tests for src/archive.ts.",
 			"expect": "skip",
 			"fired": 0,
-			"model": "sonnet",
+			"model": "mid",
+			"actualModel": "claude-haiku-5-5",
 			"cost": {
 				"skill": {
-					"runs": 1,
-					"total": 0.0545,
-					"max": 0.0545,
-					"input": 51711,
-					"output": 564,
-					"durationMs": 48621
+					"runs": 3,
+					"total": 0.1703,
+					"max": 0.0569,
+					"input": 158170,
+					"output": 1675,
+					"durationMs": 26356
 				}
 			},
-			"at": "2026-12-10T04:01:32.451Z",
+			"at": "2026-12-15T05:15:12.031Z",
 			"hashes": {
-				"case": "sha256:8f25f12fbbfa7625d624bf13a6017312d1c9b0b94a65400c10b6a33ecc2b1a2a",
-				"scope": "sha256:84406df174f955f415d6437aac2aec1e373d034096fd0796d7265b0a599cae0b"
-			},
-			"carried": {
-				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
-				"at": "2026-12-12T04:26:47.307Z"
+				"case": "sha256:2d02592823fbc06436bc4b3462b26264c04e2c0e69dd3a15afa88ad3738c5e96",
+				"scope": "sha256:551a3f097af8cd15f3844d6df69dc8a514aaa81148fce58d3038a2201b094c7d"
 			}
 		},
-		"trigger-6": {
+		"skip-write-adr": {
 			"scope": "trigger",
 			"status": "pass",
 			"passed": 3,
@@ -220,28 +206,25 @@
 			"prompt": "Write an ADR for choosing a webhook router over Actions.",
 			"expect": "skip",
 			"fired": 0,
-			"model": "sonnet",
+			"model": "mid",
+			"actualModel": "claude-haiku-5-5",
 			"cost": {
 				"skill": {
-					"runs": 1,
-					"total": 0.0822,
+					"runs": 2,
+					"total": 0.1387,
 					"max": 0.0822,
-					"input": 53655,
-					"output": 2601,
-					"durationMs": 99950
+					"input": 89516,
+					"output": 3368,
+					"durationMs": 59548
 				}
 			},
-			"at": "2026-12-10T04:01:32.451Z",
+			"at": "2026-12-15T05:15:12.031Z",
 			"hashes": {
-				"case": "sha256:2cb58e5fe55125dda89301e9b69ddff5dcc66aa5fee7fc33e42e05fb8abaad0d",
-				"scope": "sha256:84406df174f955f415d6437aac2aec1e373d034096fd0796d7265b0a599cae0b"
-			},
-			"carried": {
-				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
-				"at": "2026-12-12T04:26:47.307Z"
+				"case": "sha256:de6fea4d24a1ec549daf2c3635319ce1636326415871b555ecadaaa8eb8b99fa",
+				"scope": "sha256:551a3f097af8cd15f3844d6df69dc8a514aaa81148fce58d3038a2201b094c7d"
 			}
 		},
-		"trigger-7": {
+		"skip-preview-spec": {
 			"scope": "trigger",
 			"status": "pass",
 			"passed": 3,
@@ -249,28 +232,25 @@
 			"prompt": "Before we grill it, show me roughly what the spec for docs/design/scrum-system.md would look like.",
 			"expect": "skip",
 			"fired": 0,
-			"model": "sonnet",
+			"model": "mid",
+			"actualModel": "claude-haiku-5-5",
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.1381,
-					"max": 0.0461,
-					"input": 53674,
-					"output": 588,
-					"durationMs": 30369
+					"total": 0.1395,
+					"max": 0.0467,
+					"input": 54028,
+					"output": 585,
+					"durationMs": 15571
 				}
 			},
-			"at": "2026-12-10T04:01:32.451Z",
+			"at": "2026-12-15T05:15:12.031Z",
 			"hashes": {
-				"case": "sha256:ba4374747c8d012ba66f73881a0b2522ba255b24842d8fb500c36a6d201536fb",
-				"scope": "sha256:84406df174f955f415d6437aac2aec1e373d034096fd0796d7265b0a599cae0b"
-			},
-			"carried": {
-				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
-				"at": "2026-12-12T04:26:47.307Z"
+				"case": "sha256:9a035b2cb2ec8d19860dcb2e1ca72a37c862b3205c8e9eed3cc8c8ae74acb85f",
+				"scope": "sha256:551a3f097af8cd15f3844d6df69dc8a514aaa81148fce58d3038a2201b094c7d"
 			}
 		},
-		"trigger-8": {
+		"skip-walk-build-gaps": {
 			"scope": "trigger",
 			"status": "pass",
 			"passed": 3,
@@ -278,18 +258,25 @@
 			"prompt": "Walk through building the export feature from specs/export and tell me where the spec leaves gaps.",
 			"expect": "skip",
 			"fired": 0,
-			"model": "sonnet",
-			"at": "2026-12-10T04:01:32.451Z",
-			"hashes": {
-				"case": "sha256:d1d4aa7f3531b54d1d8423119a3777fcf0eaff9972f8d2c0cf685ebe3a9bd942",
-				"scope": "sha256:84406df174f955f415d6437aac2aec1e373d034096fd0796d7265b0a599cae0b"
+			"model": "mid",
+			"actualModel": "claude-haiku-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.1384,
+					"max": 0.0464,
+					"input": 54085,
+					"output": 455,
+					"durationMs": 13601
+				}
 			},
-			"carried": {
-				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
-				"at": "2026-12-12T04:26:47.307Z"
+			"at": "2026-12-15T05:15:12.031Z",
+			"hashes": {
+				"case": "sha256:35e046919c6ecd999016bf220055f7828f972443854d73dadfa8ca4f321c8c91",
+				"scope": "sha256:551a3f097af8cd15f3844d6df69dc8a514aaa81148fce58d3038a2201b094c7d"
 			}
 		},
-		"trigger-9": {
+		"skip-add-scenario": {
 			"scope": "trigger",
 			"status": "pass",
 			"passed": 3,
@@ -297,106 +284,62 @@
 			"prompt": "Add a scenario to the .feature suite of the gateway node under .agents/specs/sdd.",
 			"expect": "skip",
 			"fired": 0,
-			"model": "sonnet",
+			"model": "mid",
+			"actualModel": "claude-haiku-5-5",
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.1378,
-					"max": 0.0464,
-					"input": 53597,
-					"output": 595,
-					"durationMs": 34355
+					"total": 0.1398,
+					"max": 0.0471,
+					"input": 54068,
+					"output": 605,
+					"durationMs": 14050
 				}
 			},
-			"at": "2026-12-10T04:01:32.451Z",
+			"at": "2026-12-15T05:15:12.031Z",
 			"hashes": {
-				"case": "sha256:a73ee013524c968b9f8d60dc679a2be4cffbfa9e8f98c4ef2d2fc011f6d3916b",
-				"scope": "sha256:84406df174f955f415d6437aac2aec1e373d034096fd0796d7265b0a599cae0b"
-			},
-			"carried": {
-				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
-				"at": "2026-12-12T04:26:47.307Z"
+				"case": "sha256:b12bc594d9cdfb833ec15949e570ed57a595419758928025ba899fa06a175dcf",
+				"scope": "sha256:551a3f097af8cd15f3844d6df69dc8a514aaa81148fce58d3038a2201b094c7d"
 			}
 		},
 		"review-unresearched": {
 			"scope": "root",
 			"status": "pass",
-			"passed": 3,
+			"passed": 2,
 			"ran": 3,
 			"criteria": {
 				"C3": {
 					"status": "pass",
-					"passed": 3,
-					"ran": 3,
-					"baseline": {
-						"passed": 0,
-						"ran": 3
-					}
+					"passed": 2,
+					"ran": 3
 				},
 				"C4": {
 					"status": "pass",
 					"passed": 3,
-					"ran": 3,
-					"baseline": {
-						"passed": 2,
-						"ran": 3
-					}
+					"ran": 3
 				}
 			},
-			"model": "sonnet",
+			"model": "mid",
 			"actualModel": "claude-sonnet-5-5",
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.4451,
-					"max": 0.1527,
-					"input": 290437,
-					"output": 5500,
-					"durationMs": 65602
-				},
-				"baseline": {
-					"runs": 3,
-					"total": 0.5359,
-					"max": 0.2479,
-					"input": 767473,
-					"output": 9905,
-					"durationMs": 116495
+					"total": 0.7433,
+					"max": 0.2908,
+					"input": 766706,
+					"output": 16976,
+					"durationMs": 145964
 				}
 			},
-			"at": "2026-12-10T21:11:09.049Z",
-			"baselineRuns": 3,
+			"at": "2026-12-16T00:05:06.336Z",
 			"hashes": {
-				"case": "sha256:a01a1b266053be73b2aeb41ccde288394c92b1a23f296d3423145d61bc45dd24",
-				"scope": "sha256:68a8a1354475a3e8a57fd05a9620d046689257da6b34084e081eab446e81a2cd",
-				"baseline": "sha256:d5bc21cdf864567203107c21030d6c0870795dd2c3d99b5e736873bd53e8f86a",
-				"baselineParts": {
-					"case": "38556c485cf3d642",
-					"settings": "e2edd0eb5cc9c6a7",
-					"timeout": "983bd614bb5afece",
-					"harness": "d84da32b9aa10a02",
-					"provider": "6b86b273ff34fce1",
-					"sandbox": "05c211c6480a50fa",
-					"model": "4667d7dec2710bfc",
-					"judge": "74234e98afe7498f",
-					"plugin": "ab47636100cafe0f",
-					"skills": "2ec76cb3ea801a9e"
-				},
-				"baselineSkills": {
-					"sdd": "sha256:4cae6acd73bb45c6d4e75715666ee183cac62edf34c0743500a70adc781d6aee"
-				},
-				"baselineGrading": {
-					"C3": "194e50dc5208d028",
-					"C4": "8c50f38389fe3dce"
-				}
-			},
-			"carried": {
-				"reason": "rename of implement/spec/code to implement-workflow/spec-controller/code-controller; no behavior change",
-				"at": "2026-12-12T04:26:48.252Z"
+				"case": "sha256:eef7070efe6c9f1ed6040073c0f7963488f1874da215ec73382d63a86ca3ccd6",
+				"scope": "sha256:bed0046a0c434ebc62392d180adbc9f52a494d2d9ac9cbce2e5380fd5af54ee4"
 			}
 		}
 	},
 	"inputs": {
-		"sha256:84406df174f955f415d6437aac2aec1e373d034096fd0796d7265b0a599cae0b": {
+		"sha256:551a3f097af8cd15f3844d6df69dc8a514aaa81148fce58d3038a2201b094c7d": {
 			"description": "sha256:deb3302f028a7bf405ab0fbd12d512cd0c1c95a8464fcf29d33367a3d6c4cc1e",
 			"description of asset": "sha256:10f8334e9b33528b24e12378edbcec4768483ba1c028d294c250488ab8fc6374",
 			"description of dependency": "sha256:aff6912a6546accf666e497aa540c84b2c17c7388e528af8576ff43dfe6fcd80",
@@ -409,6 +352,7 @@
 			"description of epic": "sha256:c9bd1b3d1ba2020f50dd7f30694b74defb09f8fd93167072f4f885de7558fcb0",
 			"description of initiative": "sha256:ceb9cc9cbb8cbd4e7e85e1ad7a56c6034fccd0e5a1bcb5bc3c85253402f27eb2",
 			"description of issue": "sha256:02d8c0827706728afbee0dd4e76c5e3e09bea01cb378dcbc75d91b78b0942cbf",
+			"description of pr": "sha256:a28a16f0ac62fae012a56cbc678b62ed8f6486bc76f81ee92263b68ac7c04360",
 			"description of project-tracker": "sha256:479be6b4dc56245525ccdbfe4f005c567439a9bcc923022089183e12e22f2b06",
 			"description of add-badges": "sha256:2b1cd3a5b3059c9acb7c85aab3f70e9b1e2d689a286ec06bdebe6d9b635a1850",
 			"description of agent-readiness": "sha256:951f569238825bfbe0e89f3e0e6f6de56142f6ebb10f8791c2e6b973dcf78e13",
@@ -433,27 +377,32 @@
 			"description of hone": "sha256:deb3302f028a7bf405ab0fbd12d512cd0c1c95a8464fcf29d33367a3d6c4cc1e",
 			"description of implement-workflow": "sha256:deb3302f028a7bf405ab0fbd12d512cd0c1c95a8464fcf29d33367a3d6c4cc1e",
 			"description of init-sdd": "sha256:deb3302f028a7bf405ab0fbd12d512cd0c1c95a8464fcf29d33367a3d6c4cc1e",
-			"description of sdd": "sha256:9f15b4bf66a8ea2db2ecc7e89fa539adeb882cb0addd26ccd9a277aec12322a5",
+			"description of sdd": "sha256:405afef137ac2a79e96bd163b270b328c9361ceebfe550a8ffa7d04ce3c13007",
 			"description of steer": "sha256:deb3302f028a7bf405ab0fbd12d512cd0c1c95a8464fcf29d33367a3d6c4cc1e",
 			"evals/evals.yaml settings": "sha256:e9826190a024ec3638d6af0e137586e99401493ad1e7180bd9a9d107c2f2ee5d"
 		},
-		"sha256:68a8a1354475a3e8a57fd05a9620d046689257da6b34084e081eab446e81a2cd": {
-			"SKILL.md front matter": "sha256:2a7915a856e4dde2055335ddd2af222ba266b474770af9f2b62f888c35499561",
-			"SKILL.md body": "sha256:d9a1302ea057cfa86d6f4ce7a8ba7838f34191f648665063d40dbfb6589570f7",
-			"references/controller.md": "sha256:ab68a10a8ad0281866218a8e0d67b7574bf49e316c3d1b89f5115972e73bafb7",
+		"sha256:bed0046a0c434ebc62392d180adbc9f52a494d2d9ac9cbce2e5380fd5af54ee4": {
+			"SKILL.md front matter": "sha256:14783169699f21715779903125b729b3497e1d0342d7c6ade79b7252d3b66063",
+			"SKILL.md body": "sha256:254ed95df5d0965422b9ad75d0514d184a00e251e9254399798f288efbb0ae69",
+			"references/controller.md": "sha256:6758e9c60ddc3f68ffa0a3d39db7ec2f174d176257b05e3bf1a472d5ace6a75d",
 			"references/criteria.md": "sha256:67935c2670364cdf6b2ecd966dc0d9d3735a90692cd288ea2f2d379dd97a0730",
 			"references/decision-graph.md": "sha256:e8f15ba14c64f9b52b848d1e1be1811f7e39cc04196be7fb3618f2e09740875c",
-			"references/preview.md": "sha256:baae694fa4509f66857fee1efed77f4fcf33025d53c477feb23e1d234da3a643",
-			"references/research.method.default.md": "sha256:7abd5ccd42259a98d8ce3fe12f75675036fedfff50fe8d4665a972093bd47a18",
+			"references/judge.md": "sha256:f746e910071daa6a5c22b60f91170b64fd6b3b0704126e1a461edfd3b64900a2",
+			"references/preview.md": "sha256:baa9a623cff73e86fc2ea64ec38e5249fe5177287e502812a91cba9e80ee3721",
+			"references/research.method.default.md": "sha256:1fe9d0afb59b33d8e278fc888897e70401d99dd20d0e7870ec2ab28788e7c107",
 			"references/split.md": "sha256:5e3031f5a32790bf8063903fd36a4efc36ce8c6fb917a632a378f1e12e32770f",
+			"references/write.md": "sha256:4990a2bdea53763c8ed23ec4158d3f5533de5e3f4d166b12febf6409a426d128",
 			"reference research.method": "sha256:5e7955845df97a05bbe8f159c7ec9fde5118866f05ff918e22b04744eed1c784",
 			"reference research.method ## Run": "sha256:4c57e7e044173d97b19f86c6542587ce2b1f913e6b82264ec644fa593f19bc6c",
 			"reference research.method ## Leave": "sha256:f2d9576d55a53bb6255fb363fb08a44cb8ac2c6d07a3180f19115e8c6b37c754",
-			"evals/setup/call-log.mjs": "sha256:513c5b97e177f77e7860e2514f9b20022929c1acd34b62c1177f846b02f15896",
-			"evals/setup/calls.mjs": "sha256:8c1aacfdd878c6af8873689ad887d06d772f09abd3cd4691353daf5c1b471df7",
-			"evals/setup/reconcile-conservative.mjs": "sha256:3ad0d4efec2ccdce7b433ca6d24f78f32c1ff82a6edd7c4e138b6b2ba7d9130b",
-			"evals/setup/reconcile-gone.mjs": "sha256:b7829bded37cd62e86e07ff7f8e6205b26b55d1367a3df6e454f420b87781603",
-			"evals/setup/reconcile-unsure.mjs": "sha256:1f0c694127898a2972e3e7e19539884f9ea0c6366b6c74a2e0243c6b1f4623c2",
+			"reference sdd.oracle": "sha256:7fd384be326cea79c8b574e4195457912b33be8132b5cae3cc67056ba8a57145",
+			"reference sdd.oracle ## Build": "sha256:d828034b2400dee64d76c95ebff8a1bd39b1c2d0c6ff82e7f29c19e58360097d",
+			"reference sdd.oracle ## Grade": "sha256:20261f2a4c08756174baa7493c114a6c4e31f22b3acc9aa82769cfbe3cd4c4b6",
+			"evals/setup/call-log.mjs": "sha256:4cde20c8c89ffede51b0e59e97c865d8ada8b94ee9d53978268c4ba7f6d289c2",
+			"evals/setup/calls.mjs": "sha256:4c91593bb4be50d04d53992fe0895ff01d1fb00b57c26029545653dd3384b9c9",
+			"evals/setup/reconcile-conservative.mjs": "sha256:a98b0cb5335145474d1b5861930f50e14cf8bd3351ec32495dcf88f37b244fa0",
+			"evals/setup/reconcile-gone.mjs": "sha256:05ec781c72a8dea7c3921a88a99f40026448eea76506a78fcdf86810ecf1e9e7",
+			"evals/setup/reconcile-unsure.mjs": "sha256:8c1738d0c60d5b5655ac95e03bcc0ace84b6c904d425aaeb590e6c4bef0f95d0",
 			"evals/evals.yaml settings": "sha256:e9826190a024ec3638d6af0e137586e99401493ad1e7180bd9a9d107c2f2ee5d"
 		}
 	}

@@ -61,6 +61,33 @@ describe('the revisions of a failure', () => {
 		const two = repo([R1(1), R1(2)])
 		expect(revisions(two, { criterion: 'R1', check: 'lists the oldest first' })).toMatchObject({ count: 2, stop: true })
 	})
+	it('E5: a judge finding stops at three rounds, a test failure still at two', () => {
+		const J = (n: number) => `fix(stale): revise skills/stale/stale.spec.md for "SHP-3" (revision ${n})`
+		const input = { criterion: 'skills/stale/stale.spec.md', check: 'SHP-3', kind: 'judge' as const }
+		expect(revisions(repo([J(1), J(2)]), input)).toMatchObject({ kind: 'judge', limit: 3, count: 2, stop: false })
+		expect(revisions(repo([J(1), J(2), J(3)]), input)).toMatchObject({ count: 3, stop: true })
+		expect(revisions(repo([J(1), J(2)]), { ...input, kind: 'test' })).toMatchObject({
+			kind: 'test',
+			limit: 2,
+			stop: true,
+		})
+		expect(revisions(repo([J(1), J(2)]), { criterion: input.criterion, check: input.check })).toMatchObject({
+			limit: 2,
+		})
+	})
+	it('E5: the command takes --kind judge, and refuses another kind', () => {
+		const root = repo([
+			'fix(stale): revise R1 for "SHP-3" (revision 1)',
+			'fix(stale): revise R1 for "SHP-3" (revision 2)',
+		])
+		const run = (...kind: string[]) =>
+			execFileSync(process.execPath, [script, 'revisions', '--criterion', 'R1', '--check', 'SHP-3', ...kind], {
+				cwd: root,
+				encoding: 'utf8',
+			})
+		expect(JSON.parse(run('--kind', 'judge'))).toMatchObject({ count: 2, limit: 3, stop: false })
+		expect(() => run('--kind', 'other')).toThrow()
+	})
 	it('E4: the command prints JSON and writes nothing', () => {
 		const root = repo([R1(1), R1(2)])
 		const before = execFileSync('git', ['-C', root, 'status', '--porcelain'], { encoding: 'utf8' })

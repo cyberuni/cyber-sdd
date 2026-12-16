@@ -1,10 +1,13 @@
 import { spawnSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { expect, it } from 'vitest'
 
-const script = resolve(import.meta.dirname, '../../skills/code-controller/scripts/uncovered-edges.mjs')
+// The repository's check runs from its source, as package.json's script does.
+const script = resolve(import.meta.dirname, 'uncovered-edges.ts')
+const tsx = createRequire(import.meta.url).resolve('tsx/cli')
 
 const spec = (ids: string[]) =>
 	`# S\n\n## Decision graph\n\n\`\`\`mermaid\nflowchart TD\n${ids.map((id) => `  A -->|${id}: x| B`).join('\n')}\n\`\`\`\n`
@@ -20,7 +23,7 @@ function project(files: Record<string, string>): string {
 }
 
 const run = (cwd: string, ...args: string[]) => {
-	const r = spawnSync(process.execPath, [script, ...args], { cwd, encoding: 'utf8' })
+	const r = spawnSync(process.execPath, [tsx, script, ...args], { cwd, encoding: 'utf8' })
 	return { code: r.status, out: r.stdout.trim() }
 }
 

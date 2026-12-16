@@ -1,1 +1,1 @@
-Recorded the verdicts of archive in verdicts.md.
+Recorded the verdict of archive#R1 in verdicts.md.

@@ -20,7 +20,7 @@ Lower-rung writes may add, never change. A test that pins an encoding the spec l
 an outcome, is the build adding to a lower rung: a minor change, made freely. Changing what an existing test
 asserts is a breaking change: return it to the caller for the owner instead of making it (E118).
 
-When the tests are written, run `node <the code skill's folder>/scripts/rules.mjs validate <spec folder> --tests <test
+When the tests are written, run `node <this skill's folder>/scripts/rules.mjs validate <spec folder> --tests <test
 file or folder>...` and read its V12 line: every criterion ID, except those of a skill-instruction use case, names a
 test or group, and no `.feature` file was added. Return the tests written, by criterion ID, and each criterion sent
 back with why.

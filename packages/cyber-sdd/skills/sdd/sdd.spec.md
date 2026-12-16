@@ -201,7 +201,7 @@ flowchart TD
 - E136 (assumed, from parent R221, R222, R223): each workflow the lookup lists is loaded by name, `sdd:<workflow>`,
   with the intent and the references to the criteria the controllers returned. It runs in this session, so its
   questions reach the Council through the entry point. A set no workflow declares is raised to the Council as an
-  obligation and not written (parent R225).
+  obligation and not written (parent R257; was R225, before R257 was split from it).
 - E146 (assumed, Q226 O346): the skill a workflow runs as is the one the `sdd.workflows` setting names for it,
   `sdd:<workflow>` by default, as `sdd.controllers` names the controllers; an eval of the entry point replaces the
   workflow's skill with a built-in stub of the eval runner, so the case checks what the entry point sent, apart from
@@ -314,7 +314,7 @@ what only it knows: the Council's words it placed. (assumed, from parent R227)
 | Edge | The run | The reply also gives |
 | --- | --- | --- |
 | E31 | a new feature | each unsettled statement the feature rests on, tentative first, and each criterion placed from the Council's words, with its verdict |
-| E32 | an update by an edit of statements | each statement the Council edited, with its state, and the unsettled statements the result rests on |
+| E32 | an update by an edit of statements | each statement the Council edited, with its state, each criterion's verdict from the gate (`references/update.md` Report), and the unsettled statements the result rests on |
 
 - E31 (induced, from parent R7, R59, parent R5, R57): the result of creating a feature names each
   unsettled statement it rests on, and each criterion placed from the Council's words with its verdict.
@@ -590,9 +590,22 @@ flowchart TD
   resume, and none is resumed before the answer.
 - E87 (induced, from R157, R158, the session spec's R47, R48, parent K7): after a resume, each statement the
   checkpoint records as settled is still settled, and the Council is asked nothing the checkpoint records as answered.
-- E88 (induced, from R157, the session spec's R47): the work continues from the checkpoint's next step.
+- E88 (induced, from R157, the session spec's R47; revised by an agent from the Council's decision F34 O158,
+  2026-12-16; was: the work continues from the checkpoint's next step.): the work continues from the checkpoint's
+  next step, and the session changes no code or test itself: a next step that would change one goes through the
+  readiness check (E147, E148), then the workflow the lookup finds.
 - E89 (induced, from R159, the session spec's R49, parent K9): the implementation controller induces statements from
   the changed code, which are reconciled with the spec as an edit of the implementation before the work continues, and
   each verdict whose record no longer matches (parent R58) runs again.
 - E90 (induced, from R159): when the changes already completed the next step, the Council is told, and the step is
   not redone.
+
+## Accepted departures
+
+- E152 (directed, the Council 2026-12-14, J141 O84): SHP-22: the shared sections of `SKILL.md` link the references
+  each workflow reads, though each is used by only some of the parts, so an edit to one makes every case stale. It
+  stands until the references move into the parts that use them
+  ([cyber-sdd#282](https://github.com/cyberuni/cyber-sdd/issues/282)).
+- E153 (directed, the Council 2026-12-15, O111): SHP-25: the bundled default copy of `sdd.controllers` stays identical
+  to the copy `implement-workflow` ships, checked by `src/references/copies.test.ts`, until plugin-level reference
+  owners replace the copies.

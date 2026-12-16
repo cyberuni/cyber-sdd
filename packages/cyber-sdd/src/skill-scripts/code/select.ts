@@ -5,6 +5,7 @@
 //   | select.mjs --touches [--edges] [--piece <name>]... [--since <rev>] [<changed file>...] [--root <dir>] [--verbose]
 //   | select.mjs --check <feature> --design R1,R2 [--root <dir>]   (check.spec.md)
 //   | select.mjs --serves <piece or test>... [--root <dir>] [--verbose]   (serves.spec.md)
+//   | select.mjs --trace [<feature>] [--root <dir>] [--verbose]   (trace.spec.md)
 import { execFileSync } from 'node:child_process'
 import { resolve } from 'node:path'
 import { checkRealization } from '../../realization/check.js'
@@ -19,10 +20,11 @@ import {
 	selectDesign,
 } from '../../realization/select.js'
 import { describeServes, serves } from '../../realization/serves.js'
+import { checkTrace, checkTraces, describeTrace } from '../../realization/trace.js'
 import { Failed, main, parse, UsageError } from '../cli.js'
 
 function run(argv: string[]): unknown {
-	const { flags, rest } = parse(argv, ['touches', 'serves', 'verbose', 'edges'])
+	const { flags, rest } = parse(argv, ['touches', 'serves', 'trace', 'verbose', 'edges'])
 	const root = resolve(flags.get('root')?.[0] ?? process.cwd())
 	const verbose = flags.has('verbose')
 	try {
@@ -33,6 +35,15 @@ function run(argv: string[]): unknown {
 				throw new UsageError('--check <feature> takes --design R1,R2')
 			const result = checkRealization(root, feature, criteria)
 			if (verbose) for (const p of result.problems) process.stderr.write(`${p.message}\n`)
+			if (!result.ok) throw new Failed(result)
+			return result
+		}
+		if (flags.has('trace')) {
+			// With no key, every design spec; with one, that spec alone (trace.spec.md E9, E11).
+			if (rest.length > 1 || !rest.every((f) => /^[a-z][a-z0-9-]*$/.test(f)))
+				throw new UsageError('--trace takes at most one feature key, such as parent')
+			const result = rest.length === 0 ? checkTraces(root) : checkTrace(root, rest[0] as string)
+			if (verbose) process.stderr.write(`${describeTrace(result)}\n`)
 			if (!result.ok) throw new Failed(result)
 			return result
 		}

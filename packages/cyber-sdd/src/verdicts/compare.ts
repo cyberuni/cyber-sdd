@@ -9,7 +9,7 @@ import { isVerdict, passesGate, type Verdict } from './verdicts.js'
 type Direction = 'newly-failing' | 'newly-holding' | 'other'
 
 export type Comparison = {
-	/** True when no criterion changed, was added, or was removed (E4). */
+	/** True when no criterion changed, was added, or was removed (E6). */
 	same: boolean
 	unchanged: { criterion: string; verdict: Verdict }[]
 	changed: { criterion: string; before: Verdict; after: Verdict; direction: Direction }[]
@@ -17,9 +17,9 @@ export type Comparison = {
 	removed: { criterion: string; before: Verdict }[]
 }
 
-function verdictsOf(text: string): Map<string, Verdict> {
+function verdictsOf(record: string): Map<string, Verdict> {
 	const out = new Map<string, Verdict>()
-	for (const row of parseRecord(text).verdicts) {
+	for (const row of parseRecord(record).verdicts) {
 		const criterion = row.Criterion ?? ''
 		const verdict = row.Verdict ?? ''
 		if (!isVerdict(verdict))

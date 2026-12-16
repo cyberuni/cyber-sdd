@@ -34,9 +34,9 @@ Council 2026-12-09, parent R221, R227). It is A1 of `sdd.spec.md`. Its ID is not
 - **Inputs:** the intent, and the references to the design criteria `spec-controller` returned as added or changed.
 - **Success:** `code-controller` wrote the code and tests the criteria need, the gate ran, each design criterion's verdict went to
   `spec-controller`'s Write, the Oracle reviewed every touched feature, and the hand-off went back to the entry point.
-- **serves:** parent#R6, parent#R7, parent#R14, parent#R15, parent#R16, parent#R19, parent#R20, parent#R54, parent#R78, implement#R100, implement#R101, implement#R102
+- **serves:** parent#R6, parent#R7, parent#R14, parent#R15, parent#R16, parent#R19, parent#R20, parent#R54, parent#R78, parent#R258, implement#R100, implement#R101, implement#R102
 - **Extensions:**
-  - UC10.1 (induced, from `SKILL.md`) A gate fails twice on the same failure: it goes back with the failing lines (E30).
+  - UC10.1 (induced, from `SKILL.md`) A gate fails twice on the same test failure, or three rounds on the same judge finding: it goes back with the failing lines (E30, E154).
   - UC10.2 (induced, from `SKILL.md`) The spec change is conservative: `code-controller` answers from the existing verdicts, and the code does not change (E9).
 
 ### UC11 — Carry a change of the code up to the spec (A2)
@@ -201,6 +201,9 @@ statement text, as E15 routes it (induced; from R93).
 - E150 (directed, the Council 2026-12-11, Q258 O419, parent R243): the workflow calls each controller on a subagent
   where the harness can spawn one, briefed with the call's intent and references, and in this session otherwise; either
   way the controller's reply returns as data and never ends the workflow's run.
+- E157 (directed, the Council 2026-12-15, J174): a controller call's brief is the call's text alone, as a block
+  whose contents (without the fence) the subagent passes verbatim as the controller's args, mode word and colon
+  first, so the controller can tell the call's shape.
 
 ### The two halves
 
@@ -297,6 +300,8 @@ flowchart TD
   Or([A finding of the Oracle's review])
   Or -->|E22: it involves no settled statement, and is no thin collaboration| rec[Routed back as reconcile work]
   Or -->|E23: it involves a settled statement| council[To the Council]
+  Or2([The Oracle, whoever asks for the review])
+  Or2 -->|E152: it did not write the work it reviews| cold[It is a cold reader, never the session that wrote the work]
   Ob([Where the finding started])
   Ob -->|E24: it was already there at the change's base| apart[Reported apart, and it does not block the gate]
   Ob -->|E25: the change caused it| own[Charged to the change]
@@ -304,10 +309,12 @@ flowchart TD
 
 - E22 (directed, P27, from R121): a finding is routed back as reconcile work, except a thin collaboration (E109).
 - E23 (directed, P27, from R121, parent R53): a finding that involves a settled statement goes to the Council.
-- E24 (induced, from the implement design spec's R102, parent R13): a failure against the purpose that was already
-  there before the change is reported apart and does not block the gate.
+- E24 (induced, from the implement design spec's R102, parent R13; revised by an agent, the Council 2026-12-16, Q52, J239): a
+  failure against the purpose that was already there before the change, a judge's fault on it included, is reported
+  apart and does not block the gate.
 - E25 (approved, from parent R13, R105): the change is charged only with the failures it caused.
-- E151 (assumed, F211, from E22 and E25): a finding on what the change itself added or changed is within the change and goes back as reconcile work, even when an older feature shows the same gap, which is reported apart (E24); a fix the repository's own `sdd.oracle` rules ask for is not widening under the Scope check.
+- E152 (induced, from parent R248, R105, R230; plan P4: "Oracle is always cold"): the Oracle is always a cold reader that did not write the work it reviews: a fresh subagent, never the session that wrote it.
+- E151 (assumed, F211, from E22 and E25): a finding on what the change itself added or changed is within the change and goes back as reconcile work, even when an older feature shows the same gap, which is reported apart (E24) and goes to the caller for the Council when it involves a settled statement (Q52, J240); a fix the repository's own `sdd.oracle` rules ask for is not widening under the Scope check.
 
 ### Gate verdicts
 
@@ -316,20 +323,24 @@ A gate reads the verdict of each criterion the change touched; the workflow deci
 ```mermaid
 flowchart TD
   Gv([A touched criterion's verdict at a gate])
-  Gv -->|E91: holds, known-failing, or known-issue| pass[It passes the gate]
+  Gv -->|E91: holds, known-failing, known-issue, or declined| pass[It passes the gate]
   Gv -->|E92: flaky| fl[It does not pass, and the gate fails]
-  Gv -->|E93: strained, unevaluated, or declined| fail[It does not pass, and the gate fails]
+  Gv -->|E93: strained or unevaluated| fail[It does not pass, and the gate fails]
+  Jp([The judge's verdict on a changed piece, from code-controller])
+  Jp -->|E153: strained| fail
+  Jp -->|E153: holds| pass
 ```
 
-- E91 (directed, the Council 2026-12-01, Q98, from parent K9, R173): a criterion that holds, is known-failing, or is a
-  known issue the Council accepted passes the gate.
+- E91 (directed, the Council 2026-12-01, Q98, from parent K9, R173; revised by the Council 2026-12-14, Q19 O50, from parent K9, R177): a criterion that holds, is known-failing, is a
+  known issue the Council accepted, or is declined by the Council passes the gate.
 - E92 (directed, the Council 2026-12-01, Q92, from parent R172): a `flaky` criterion, whose check gives different
   results on an unchanged state, does not pass the gate.
 - E93 (induced, from parent K9): a criterion of any other verdict does not pass the gate.
+- E153 (induced, from parent R65, R112, R246, R253): the gate also reads the judge's verdict on each changed piece, which `code-controller` decides and records (`code-controller.spec.md` E123 to E129): a piece the judge finds fault with is `strained` and the gate does not pass, as for a criterion. The workflow grades no piece itself.
 
 A design criterion's verdict at its gate is the verdict `code-controller` returns for it (E14): the worst verdict over its realization, in this order
-from worst: `strained`, `flaky`, `unevaluated`, `declined`, then `known-failing` and `known-issue`, then `holds`
-(directed; the Council 2026-12-01, Q98; from parent R174, R192). `code-controller` decides it (`code-controller.spec.md` E68 to
+from worst: `strained`, `flaky`, `unevaluated`, `known-issue`, `known-failing`, `declined`, then `holds`
+(directed; the Council 2026-12-01, Q98; revised by the Council 2026-12-14, D12 O82; from parent R174, R192). `code-controller` decides it (`code-controller.spec.md` E68 to
 E76); the workflow only reads whether it passes.
 
 ### Design criteria's verdicts
@@ -360,10 +371,12 @@ flowchart TD
 - E110 (directed, the Council 2026-12-03, Q155 O171, and 2026-12-04, Q160 O178, from parent R208, R212): the mark clears
   when the collaboration is revised and the Oracle no longer finds it thin: the workflow sends that to `spec-controller` as a
   Write, which removes the mark's row (`spec-controller.spec.md` E79).
-- E114 (directed, the Council 2026-12-04, Q160 O178, from parent R212, R189, R192): when the workflow asks `code-controller`
-  for design criteria's verdicts, it reads the mark rows of the design spec's `verdicts.md`, drops each row that
-  `scripts/rules.mjs stale --recorded` reports as stale (the hashes of the design spec and the realization its row
-  records, so the workflow never opens the realization),
+- E114 (directed, the Council 2026-12-04, Q160 O178, from parent R212, R189, R192; the command revised by an agent
+  2026-12-14 to fix J139, as `src/verdicts/read.spec.md` E1 to E3 decide each mark row the way `stale --recorded` does
+  and read its cell from the record, so no agent copies it; was: `scripts/rules.mjs stale --recorded`): when the
+  workflow asks `code-controller` for design criteria's verdicts, it reads the mark rows of the design spec's
+  `verdicts.md`, drops each row that `scripts/rules.mjs stale --file <verdicts.md> --marks` reports as stale (the
+  hashes of the design spec and the realization its row records, so the workflow never opens the realization),
   and sends the rest with the Ask, such as `feature-a#R1, R2? thin: R1`.
   `code-controller` returns a thin criterion `unevaluated` (`code-controller.spec.md` E69). The workflow never opens
   `realization.md`, and sends nothing to `code-controller` but the Ask.
@@ -401,6 +414,13 @@ flowchart TD
   Rv([The same failure, by criterion ID and failing check, after a revision ran again])
   Rv -->|E29: fewer than two revisions have left it| again[Revised again]
   Rv -->|E30: two revisions left it| stop[Revising stops, and the Council gets the failure with the failing lines]
+  Rj([A judge finding on a piece, by the piece's spec and the finding's check ID])
+  Rj -->|E154: fewer than three rounds have left it| again
+  Rj -->|E154: three rounds left it| stop
+  Cg([A request that carries on a failing gate or a judge finding])
+  Cg -->|E156: before any Write| count[It follows the failed-gate steps and counts the revisions already in the history]
+  count --> Rv
+  count --> Rj
 ```
 
 - E26 (induced, from R127, parent R54, and `spec-controller.spec.md` E32 and E33, which replaced its R124):
@@ -413,8 +433,12 @@ flowchart TD
   failure, by criterion ID and failing check, and revises again while fewer than two have left it. Each revision is
   committed with the criterion ID, the failing check, and its number in the message, so a later session counts the
   revisions already made from the history.
-- E30 (induced, from R127, parent R78): after two revisions that leave the same failure, it stops
+- E30 (induced, from R127, parent R78): after two revisions that leave the same test failure, it stops
   revising and sends the Council the failure with the failing lines.
+- E154 (induced, from parent R258, R251; revised by an agent from the Council's decision 2026-12-13, Q12 O25, to fix J32, which split R78's judge cap into R258; was: parent R78; Q67 O13: "two for test failures, three for judge findings"): a judge finding is revised by `code-controller`'s remediation rules (`code-controller.spec.md` E128) and counted as a failure is, with the piece's spec file as the criterion and the finding's check ID as the check, by `rules.mjs revisions --kind judge`: after three failed rounds on the same finding it stops revising and sends the Council the finding with the failing lines.
+- E156 (directed, the Council 2026-12-15, O98, J163, J171, parent R54, R78, R258, R275): a request that carries on a failing gate or a judge finding is
+  not a new change: the workflow follows the failed-gate steps and runs `rules.mjs revisions` for that failure before
+  any Write, so the revisions already in the history count (E29, E154).
 
 ### Hand-off
 
@@ -432,8 +456,8 @@ to it.
 
 - E33 (induced, from parent R23): the result of an update by code edit gives the statements that
   changed.
-- E34 (induced, from R127, parent R54): the hand-off lists every statement revised after a failed
-  verdict.
+- E34 (induced, from R127, parent R54; revised by an agent, the Council 2026-12-16, Q52, J238): the hand-off lists
+  every statement revised during the run, with what led to it, such as a failed verdict, a Reconcile, or a finding.
 - E94 (induced, from parent R173, and parent G6): the hand-off lists each known issue with the
   Council's reason, as passing the gate.
 - E95 (induced, from parent R172, and parent G6): the hand-off names each flaky criterion as not
@@ -454,6 +478,8 @@ flowchart TD
 
 - E54 (induced, from parent R24): a conflict with a settled statement goes to the Council, which
   keeps the edit and approves the new statement, or keeps the settled statement and the edit is undone.
+- E158 (directed, the Council 2026-12-15, J179): the workflow sends no Write that changes a settled statement until
+  the Council's answer names that change.
 - E55 (induced, from parent R27, parent K5): the newer induction replaces unsettled statements it
   conflicts with, and the agent records that it did.
 - E56 (induced, from R93, parent R22): a new induced statement is reconciled into the spec as
@@ -514,6 +540,15 @@ flowchart TD
   holds it, until none remains. The references are found by `scripts/rules.mjs leftovers`, specified in
   `src/delete/leftovers.spec.md` (parent R194).
 - E75 (induced, from R143): with none left, the loop goes on.
+
+## Accepted departures
+
+- E155 (directed, the Council 2026-12-13, Q5 O5, parent R250): SHP-11: `implement-workflow.verdicts.md` stays beside this
+  functional spec, not under `references/`, because a verdict record sits beside the spec it records
+  (`src/verdicts/record.spec.md` A1), where the scripts find it.
+- E159 (directed, the Council 2026-12-15, O111, parent R250): SHP-25: the bundled default copies of a shared reference
+  (`sdd.controllers`, `sdd.oracle`) stay identical across the skills that ship them, checked by
+  `src/references/copies.test.ts`, until plugin-level reference owners replace the copies.
 
 ## Retired statements
 

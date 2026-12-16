@@ -44,19 +44,30 @@ function readCalls(dir, skill) {
 	if (skill !== "rules" && skill !== "runner") throw new UsageError(`--skill is rules or runner, not ${skill}; a skill call is a skill-called check`);
 	return lines(join(dir, `${skill}-calls.jsonl`)).map((record, index) => {
 		const args = (record.args ?? []).map(String);
+		const before = record.skillCallsBefore;
 		return {
 			skill,
 			shape: args[0],
 			text: args.join(" "),
-			index
+			index,
+			...typeof before === "number" ? { skillCallsBefore: before } : {}
 		};
 	});
 }
-const usage = "usage: calls --skill <rules|runner>[,...] [--shape <subcommand>] [--contains <text>]... [--matches <regex>]... [--count N | --min N | --none]";
+/** The eval runner's skill calls, in order, each as `<skill> <args>`, from its `skill-calls.jsonl`. */
+function readSkillCalls(dir) {
+	return lines(join(dir, "skill-calls.jsonl")).map((record) => {
+		const { skill, args } = record;
+		return `${String(skill ?? "").trim()} ${String(args ?? "")}`;
+	});
+}
+const usage = "usage: calls --skill <rules|runner>[,...] [--shape <subcommand>] [--contains <text>]... [--matches <regex>]... [--count N | --min N | --none] [--before-skill <regex>]";
 /**
 * Checks a run's calls against flags. The calls of the `--skill` logs that have the `--shape`, every `--contains` text,
 * and every `--matches` pattern are the matching ones: there must be at least one, or exactly `--count N`, or at least
-* `--min N`, or none with `--none`.
+* `--min N`, or none with `--none`. With `--before-skill <regex>`, the first matching call must also come before every skill
+* call of the eval runner's log whose `<skill> <args>` the pattern matches, as the shim's count of the skill calls logged
+* before it shows.
 */
 function checkCalls(argv, dir) {
 	const { flags, rest } = parse(argv, bare);
@@ -72,14 +83,39 @@ function checkCalls(argv, dir) {
 	const minText = flags.get("min")?.[0];
 	if (minText !== void 0 && !/^\d+$/.test(minText)) throw new UsageError("--min needs a number");
 	if (minText !== void 0 && (none || countText !== void 0)) throw new UsageError("--min excludes --none and --count");
+	const beforeText = flags.get("before-skill")?.[0];
+	if (beforeText !== void 0 && none) throw new UsageError("--before-skill excludes --none");
+	const before = beforeText === void 0 ? void 0 : new RegExp(beforeText);
 	const all = skills.flatMap((skill) => readCalls(dir, skill));
 	const found = all.filter((call) => (shape === void 0 || call.shape === shape) && contains.every((text) => call.text.includes(text)) && matches.every((pattern) => pattern.test(call.text)));
-	const ok = none ? found.length === 0 : countText !== void 0 ? found.length === Number(countText) : found.length >= Number(minText ?? 1);
+	const counted = none ? found.length === 0 : countText !== void 0 ? found.length === Number(countText) : found.length >= Number(minText ?? 1);
+	const order = before && found[0] ? orderOf(found[0], before, readSkillCalls(dir)) : void 0;
+	const ok = counted && (order === void 0 || order.ok);
 	const wanted = none ? "no matching call" : countText !== void 0 ? `exactly ${countText} matching call(s)` : `at least ${minText ?? 1} matching call(s)`;
 	const seen = all.map((call) => `  ${call.skill} ${call.shape ?? "-"}: ${call.text.slice(0, 160)}`).join("\n");
+	if (counted && order && !order.ok) return {
+		ok,
+		message: `calls: ${order.message}`
+	};
 	return {
 		ok,
 		message: ok ? `calls: ok, ${found.length} matching call(s)` : `calls: wanted ${wanted}, found ${found.length} of the ${all.length} call(s) of ${skills.join(", ")}${seen ? `:\n${seen}` : ""}`
+	};
+}
+/** Whether `call` came before the first skill call that `pattern` matches, by the count the shim logged with it. */
+function orderOf(call, pattern, skillCalls) {
+	if (call.skillCallsBefore === void 0) return {
+		ok: false,
+		message: `the ${call.skill} call "${call.text}" carries no skill-call count to order it by`
+	};
+	const later = skillCalls.findIndex((text) => pattern.test(text));
+	if (later < 0 || later >= call.skillCallsBefore) return {
+		ok: true,
+		message: ""
+	};
+	return {
+		ok: false,
+		message: `skill call ${later + 1} (${skillCalls[later]?.slice(0, 160)}) matches /${pattern.source}/ and came before the first matching ${call.skill} call "${call.text}", made after ${call.skillCallsBefore} skill call(s)`
 	};
 }
 // src/skill-scripts/implement-evals/calls.ts

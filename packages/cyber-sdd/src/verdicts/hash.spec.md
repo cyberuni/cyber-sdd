@@ -10,7 +10,7 @@ tests:
 # Hash: the input hashes of a verdict row
 
 The functional spec of the rule `code-controller` and `spec-controller` run as `scripts/rules.mjs hash` and `stale --recorded` (parent
-R82, R176, R196). Each verdict row records the hashes of its inputs, and a row is stale when one of them no longer
+R176, R196). Each verdict row records the hashes of its inputs, and a row is stale when one of them no longer
 hashes as recorded, so staleness no longer depends on which commit a row was written at. The rule needs no judgment,
 so it is its own piece, with its code in `src/verdicts/hash.ts` and its criteria in its vitest tests (parent R194).
 
@@ -52,6 +52,7 @@ flowchart TD
   H -->|E8: a statement, such as spec.md#R7| st[The text of the statement and its indented lines]
   H -->|E9: a section, such as realization.md#R7| se[The text of the section whose heading ends in R7]
   H -->|E3: no such path, or no such statement or section| m[missing]
+  H -->|E10: written with a leading ./ or a trailing /| same[The same input, named without them]
   S([A row's Inputs cell])
   S -->|E4: each recorded hash matches the hash now| stand[The row stands]
   S -->|E6: one differs, or an input was deleted or created| stale[Stale, naming the inputs that changed]
@@ -65,10 +66,10 @@ flowchart TD
   renaming, or editing a file changes it; `.git` and `node_modules` are left out.
 - E3 (induced, from `hash.ts`): a path, statement, or section that does not exist hashes as `missing`, so deleting an input and
   creating a missing one both change it.
-- E4 (directed, from parent R82, R176): a row stands while every input hashes as recorded, whatever commits came since.
-- E5 (induced, from parent R82, `code-controller.spec.md` E41): a row with no hashes cannot be checked, so it is stale and unknown, and reads
+- E4 (directed, from parent R196, R176): a row stands while every input hashes as recorded, whatever commits came since.
+- E5 (induced, from parent R196, `code-controller.spec.md` E41): a row with no hashes cannot be checked, so it is stale and unknown, and reads
   `unevaluated` until it is run again.
-- E6 (directed, from parent R82, R176): a row is stale when an input hashes differently, and the inputs that changed are
+- E6 (directed, from parent R196, R176): a row is stale when an input hashes differently, and the inputs that changed are
   named.
 - E7 (induced, from `hash.ts`): a malformed `Inputs` entry is an error, so a garbled cell never reads as a standing row.
 - E8 (induced, from parent R196, R212): an input written `<file>.md#R7` hashes the text of the statement `- R7 ...` and
@@ -77,3 +78,6 @@ flowchart TD
 - E9 (induced, from parent R196, R212): an input written `<file>.md#R7` where the file holds no such statement hashes
   the section whose heading is, or ends in, `R7`, as `## implement#R7` does in a realization, so a design row rests on
   its own collaboration.
+- E10 (induced, from `hash.ts`; added by an agent 2026-12-14 to fix J126): an input written with a leading `./` or a
+  trailing `/` is the same input as the path without them, hashes the same, and its `Inputs` entry names it without
+  them, so one input never reads as two.

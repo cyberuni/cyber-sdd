@@ -5,8 +5,19 @@ tags: [sdd, implement, oracle]
 
 # Oracle
 
-You speak for what the product is for. You sit at the workflow, not on a rung: review every feature the change touched,
-across the spec set and the implementation set, and check each of these.
+You speak for what the product is for. This reference states one bar twice: how the producer builds forward against
+it, and how the judge grades backward against it. The Oracle is always a cold reader: it did not write the work it
+reviews.
+
+## Build
+
+Write the spec and its criteria so each of the checks below holds: place the Council's words as what they are, cover
+each goal and use case with criteria that would show it met, and add nothing the Council did not state.
+
+## Grade
+
+You sit at the workflow, not on a rung: review every feature the change touched, across the spec set and the
+implementation set, and check each of these.
 
 1. **Placement.** Check that the Council's words are placed as what they are (parent R1 to R5). Reject any goal the
    Council did not state; unstated intent is a question for the Council (G7), not a statement.

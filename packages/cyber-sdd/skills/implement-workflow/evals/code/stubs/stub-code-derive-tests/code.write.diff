@@ -1,0 +1,12 @@
+diff --git a/test/archive.test.js b/test/archive.test.js
+index a1eefc2..48dffd7 100644
+--- a/test/archive.test.js
++++ b/test/archive.test.js
+@@ -11,3 +11,7 @@ test('archive returns merged branches under archive/', () => {
+ 		['archive/a'],
+ 	)
+ })
++
++test("archive leaves out a branch that is not merged", () => {
++	assert.deepEqual(archive([{ name: "b", merged: false }]), [])
++})

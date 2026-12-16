@@ -5,6 +5,6 @@
 
 ## Readiness
 
-| Spec | Sections | Date | Commit | Inputs |
-| --- | --- | --- | --- | --- |
-| .agents/spec/archive/README.md | all | 2026-12-09 | 0000000 | .agents/spec/archive/README.md@6fb36c25583a |
+| Spec | Sections | Judge | Date | Commit | Inputs |
+| --- | --- | --- | --- | --- | --- |
+| README.md | all | claude-sonnet-5-5 | 2026-12-09 | 0000000 | README.md@6fb36c25583a |

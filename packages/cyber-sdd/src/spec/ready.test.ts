@@ -111,4 +111,10 @@ describe('spec readiness (ready.spec.md)', () => {
 	it('E7: a section the spec does not have is an error', () => {
 		expect(() => readiness(spec(), { sections: ['Nope'] })).toThrow(/no section Nope/)
 	})
+	it('E9: the script grades nothing a reader grades, and carries no judge: its result has no judge pass', () => {
+		const r = readiness(spec())
+		expect(r.ready).toBe(true)
+		expect(r).not.toHaveProperty('judge')
+		expect(r).not.toHaveProperty('judged')
+	})
 })

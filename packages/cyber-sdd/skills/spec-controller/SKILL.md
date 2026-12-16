@@ -2,6 +2,8 @@
 name: spec-controller
 description: By name only
 user-invocable: false
+metadata:
+  references: "sdd.oracle research.method"
 ---
 
 # Design spec
@@ -40,149 +42,9 @@ the `sdd` plugin's `start-mission`. This skill covers the design spec only, not 
 
 ## Write
 
-Put one capability in one folder: `README.md` holds the spec, its decision graph included. Write these sections of
-`README.md`, in order. When the behavior branches, a Decision graph section sits between Use cases and Criteria (see
-**Decision graph** below). Keep each section as short as it can be.
-
-1. **Title and outcome.** One sentence naming the single outcome.
-2. **What.** Open with the problem: who has it, and what goes wrong without this capability. Then the intent: what the
-   capability does about it. Legible to a non-engineer. A definition belongs in Key terms, not here.
-3. **Non-goals.** Plausible goals this capability excludes. "Must not crash" is not a non-goal.
-4. **Key terms.** Each term a criterion leans on, defined once.
-5. **Actors and goals.** A table of ID, actor, and goal (`A1.1`, `A1.2`, ...), one row per goal. Include people affected
-   by the outcome who never invoke it; a missed use case usually hides there. Derive use cases from actors, never by
-   walking the interface.
-6. **Use cases.** One per actor goal, each its own heading `### UCn — <title> (<actor IDs>)` with these labelled
-   bullets, in this order: **Trigger**, **Entry node** (only when the spec has a Decision graph section: the graph node the trigger
-   enters at), **Entry points** (grouped by surface, the primary delivery first and named as such), **Inputs**, **Success**, and **Extensions**, every path from the trigger that does not reach the goal, as
-   `UCn.m` sub-bullets. A use case with no extensions says `extensions: none, <why>`. The use case states the goal and
-   result and is delivery agnostic; the delivery (a skill, a command, a library call) appears only under Entry points,
-   and in the criteria group for that adapter.
-7. **Criteria.** A list of boolean statements about the outcome, one per line, each with an ID and bound to a use
-   case and, where a graph exists, to an edge in it. A parent criterion that holds for every use case under it cites
-   `UC*` (V5), so a child added later is covered without editing the parent. Each is self-contained: decidable from its own text, with any
-   context it depends on, such as the path or the use case, written into it. The cited use case and edge are a trace,
-   not part of its meaning.
-8. **Causes.** Only when the spec holds one: what the Council knows or thinks causes a behavior, each a tentative
-   statement with a `W` ID that cites the statements it explains and names its source. A cause is not a criterion.
-9. **Open questions.** What is unresolved, marked. Empty before the spec is ready.
-10. **References.** Links to rationale, sibling specs, and the home of any shared fact, and the research line: a link
-   to the research artifact, or `Research: skipped, <reason>`.
-
-**Give every item of these lists an ID** a reader can cite: `N1` for a non-goal, `K1` for a key term, `A1` for an actor and
-`A1.1` for its goal, `UC1` for a use case and `UC1.1` for its extension, `R1` for a criterion, `W1` for a cause, `E1` for a graph edge,
-`Q1` for an open question. An ID is never reused: a removed item retires its ID. Take the next free ID with `node <this
-skill's folder>/scripts/rules.mjs next-id <README.md> <prefix>` (`R`, `K`, `W`, `E`, or `UC1` for the next extension of `UC1`), with
-`--also <file>` for each other file of a split spec: it counts retired and removed IDs, so never pick one by eye
-(`src/spec/ids.spec.md`).
-
-**A bare ID is the spec's own.** When the spec links a source with its own IDs (a design record with `K1`, `R1`,
-`D1`), cite the source's IDs with its name, such as `scrum-system D4`. Reuse the IDs a source took from an
-earlier draft of this spec.
-
-**An ID labels a criterion's text; the text is the criterion.** Use the ID to cite it and to name its tests. Before
-the spec is first ready, revise criteria freely. After that, changing a criterion's text retires its ID, gives the
-criterion a new one, and rechecks the tests derived from it. A key term counts as part of the text of every criterion
-that names it, so changing a key term changes every such criterion and retires each one's ID.
-
-**Settle one section at a time.** Draft the spec one section at a time, in the order above, and return each section's
-open questions to the caller; you never ask the Council yourself, because only the workflow takes the Council's input.
-Each section is derived from the ones before it, so a wrong outcome or a missed actor carries into every criterion. For
-each section:
-
-1. Draft it. In a backfill the code supplies the draft, and it still goes through these steps: code shows what the
-   capability does, not what it should do. Decided behavior the code lacks is still written as a criterion; the gap
-   goes to the tracker.
-2. Judge the draft against the criteria that apply to it: C1 on the outcome, C2 on the non-goals, C3 on the actors and
-   use cases, C4 to C6 on the criteria, C8 on the open questions, C10 on the research line. Bracket each criterion as you write it: state its
-   strictest and its most lenient reasonable reading, and check both against the use case's extensions and its graph
-   paths. If they agree, the criterion is crisp. If they disagree, apply the placement test (under **Design spec
-   versus functional spec**) first, and tighten the text only after that. The readings are a check made while writing, not text in the spec.
-3. Return that section and the questions it raises, and nothing beyond it. The workflow asks the Council and sends the
-   answers back in its next call.
-4. When the next call carries the answers, record them as the Council's statements, commit the section, and remove each
-   answered question, then draft the next section and return it with its questions.
-
-A change to an earlier section reopens every section after it. When the workflow says to draft without waiting for
-answers (a headless run), draft every section and put each question under Open questions; the spec is not ready until
-they are answered.
-
-**Research before the use cases.** Once What and Actors and goals are agreed, and before Use cases and Criteria are
-settled, research the idea, its feasibility, and prior art. Load `research.method` with the `reference` skill of
-`cyber-agentkit` and follow it, giving it the outcome, the What, and the actors and goals as drafted; its default
-delegates to `research-workbench:deep-research`. Then act on what it returns:
-
-1. Link the artifact it produced under References. Do not copy its findings into the spec.
-2. Write each feasibility limit that constrains behavior as a criterion, or as a non-goal when it rules a goal out.
-   Everything else stays in the artifact.
-3. When a finding changes the intent (adopt or extend an existing solution, a use case cut by a limit), reopen the
-   section it changes and return it with its question, to be settled again. The change is recorded in the artifact.
-
-A small change, such as a bug fix or a revision that leaves the What and the actors as they were, skips the research:
-write `Research: skipped, <reason>` under References instead. A revision whose What or actors changed researches the
-change. With no user to ask, run the research; when it cannot run, or its finding changes the intent, put the
-question under Open questions.
-
-**Split by capability, never by layer.** A child spec is a capability an actor can name (what they get), such as
-`update` or `history`, so the folder names say what the system does. A split stays on one rung: a child is a design
-spec for a narrower capability, never the functional spec, even when it is about specs. Never split into a library
-spec, a CLI spec, and a skill spec: one capability reached through three deliveries is one spec, whose use cases list
-the deliveries as entry points. A layer split writes the functional spec early and scatters one outcome across files.
-
-**Size the spec by the tasks that read it.** When the actors and use cases are settled, list the tasks that will read
-the spec: changing one behavior, deriving its tests, checking scope, a consumer checking its contract. If most of them
-need less than half of it, split the capability into child specs along the line those tasks share, each with its own
-outcome; the parent keeps the shared terms and links each child. Do not split by section type, such as a separate
-criteria file: every task needs a slice of every section.
-
-**Split a spec** by the steps in [`references/split.md`](references/split.md), once the use cases are settled.
-
-Leave out implementation design, task lists, stack choices, alternatives analysis, and whether a criterion is built
-yet. The gap between the criteria and the code is found by checking one against the other; the work to close it lives
-in the project tracker, linked by criterion ID. Link rationale (an ADR, an issue, a research topic) and do not copy it
-in.
-
-**Design spec versus functional spec.** Each rung specifies the one beneath it: design spec, functional spec, then
-code and test. Rungs are not parent and child, and not one to one: a functional spec covers a component that several
-capabilities may use.
-
-| | Design spec | Functional spec |
-| --- | --- | --- |
-| Named for | a capability: what an actor gets | a component or artifact of the implementation |
-| Lives | in the project's spec folder, one folder per capability | next to the code it specifies |
-| Use cases | what an actor gets: "merge only changes whose spec and tests agree" | how the code is used: "share state across components through context" |
-
-One design use case may need several functional ones, and many functional ones (wiring, composition, internal
-contracts) trace to no single design use case.
-
-The design spec states outcomes: what the actor gets or can tell apart. An encoding is how an outcome is spelled or
-carried: names, literal values and codes, exit numbers, output fields and formats, flag syntax, message wording, the
-order of checks when every order gives the same kind of outcome. Encodings, internal contracts, module behavior, and
-scenarios belong to the rungs below.
-
-- **Hold the outcome, vary the encoding.** If the actor reaches the goal under any encoding that is stable and keeps
-  distinct outcomes distinct, the encoding belongs to a lower rung. The design spec keeps the outcome and the
-  property the actor needs ("distinct per cause", "stable"). A program actor reads encodings but needs no particular
-  one, so it is judged the same way. Only a case whose outcome differs between two readings of a criterion is a grain
-  defect in the design spec; a difference in encoding alone moves the encoding down. This is the placement test.
-- **Decide in prose only what building cannot settle.** The design spec holds what must be judged: which goal and
-  which outcome are wanted. What writing and running the code settles goes to the rung that runs it, where a
-  deterministic test gives one verdict per state. A prose scenario an agent interprets does not.
-
-**Notation.** The design spec names no scenario form. Use cases and criteria are the contract. A use case may carry
-Gherkin or EARS for one scenario when it clarifies; the functional spec or test plan owns the form of the rest.
-
-**Several surfaces.** When the same code is reached through several adapters (a CLI, a library, an MCP server), state
-each outcome once without naming an adapter: "the reference is reported missing", not "exit 1". One criteria group,
-`Adapters`, states what each adapter's actor needs of its form, such as each outcome told apart, distinct per cause,
-and stable. The mapping from each outcome to an exit code, stream, return value, or thrown error belongs to a lower
-rung, pinned by its tests. Group a use case's entry points by surface. Behavior that a skill's instructions add on top, such as a fallback or what to tell the user,
-is its own use case. Its criteria are checked by an eval run of the skill, not by a deterministic test.
-
-**Decision graph.** When the behavior branches, draw the decisions in a `## Decision graph` section of `README.md`,
-between Use cases and Criteria, in the format of the decision graph reference, and cite its edge IDs from the criteria.
-The graph is part of the spec, so an edit to it makes the verdicts derived from it stale. Omit it for a spec that states
-facts or a table.
+Write a spec, or the sections a change touches, as [`references/write.md`](references/write.md) says: the sections of
+`README.md` in order, their IDs, one section settled at a time with the cold spec judge, the research step, the split,
+and the placement test that keeps an encoding off the design rung.
 
 ## Preview
 
@@ -192,12 +54,15 @@ guess the build makes is a blind spot to fix or to ask. Follow
 
 ## Review
 
-Load the criteria reference and judge the spec against C1 to C10 in number order. A spec passes review when none of C1
-to C10 fails and it is ready, as [Readiness](#readiness) decides.
+A cold spec judge grades the spec, not the session that wrote it ([`references/judge.md`](references/judge.md)): a
+subagent that did not write it loads `sdd.oracle` and the criteria reference, and grades it against C1 to C10 in number
+order and against V7, V8, and V12 (parent R247). It returns findings, not a verdict. A spec passes review when the judge's
+findings leave none of C1 to C10 failing and it is ready, as [Readiness](#readiness) decides.
 
-Iterate before you present. After each judgment, fix every failing criterion in the spec yourself, then judge it again.
+Iterate before you present. After each round of findings, fix every failing criterion in the spec yourself, then have the judge grade it again.
 Repeat a few times, stopping when none fails or when a round fixes nothing new. Churn signals misplacement: a
-criterion revised in two or more rounds goes through the placement test before it is revised again. Take only the fixes the spec and its
+criterion revised in two or more rounds goes through the placement test ([`references/write.md`](references/write.md),
+Design spec versus functional spec) before it is revised again. Take only the fixes the spec and its
 sources settle. A fix that needs a decision the user has not made (a scope call, a rule with two reasonable readings)
 is not a fix: leave it, and put it under Open questions with the options and your recommendation. Keep each round a
 change of the spec's text only; never move the spec's scope without asking.
@@ -205,7 +70,9 @@ change of the spec's text only; never move the spec's scope without asking.
 Then present, in one message: what you changed across the rounds, grouped by criterion; the final pass or fail of each
 criterion with the line that still fails it; and the open questions that need the user, each with a recommendation. A
 reviewer asked only to judge, not to edit (a read-only review of someone else's spec), skips the iteration and reports
-what is wrong and what would fix it.
+the judge's findings from one round and what would fix each. The judge always runs on a subagent
+(parent R278): when none can be started, do not grade the spec yourself, record no judged pass, and tell the Council the
+spec was not judged.
 
 ## Controller
 
@@ -219,21 +86,26 @@ the calls Ask, Write, Reconcile, and Ready (with Ask on a new feature's intent, 
 Spec readiness is the check a design spec passes before any workflow builds code from it (parent K14, R238). It is not
 the gate: a gate is decided from verdicts after `implement-workflow` has run. Readiness is decided by script, never by your
 judgment of the spec. A spec is ready when, for the sections the change touched, every check `validate --ready` runs
-passes, no open question is left, and no conflict with a settled statement waits on the Council, since each such
+passes, the spec judge's pass is recorded (parent K14, R247), no open question is left, and no conflict with a settled statement waits on the Council, since each such
 conflict (one that needs a settled statement changed) is held as an open question (`references/controller.md`). An open question the Council chose to keep open
 carries `kept open` in the parenthetical after its ID, as in `Q65: (kept open by the Council's choice, ...)`, and does
 not count; nor does one that only asks to confirm an assumed statement, ending with `It is assumed.`
 
-1. Run `node <this skill's folder>/scripts/rules.mjs record ready --file <design spec folder>/verdicts.md --spec <design
-   spec folder> --sections "<title>,<title>"`, naming the `##` sections the change touched, or none for the whole spec.
-   It runs the check (`src/spec/ready.spec.md`) and, only when the spec is ready, writes the readiness row into
-   `verdicts.md` with the hash of the spec's statements (`src/verdicts/record.spec.md` E26). You never type the row.
-2. Return what it printed: ready, with the row it wrote, any question kept open, and any that only confirms an assumed statement; or not ready, with each reason by
+1. Have the spec judged as [`references/judge.md`](references/judge.md) says, and fix its findings until a round returns
+   none that count. The script cannot grade V7, V8, or V12, so no row is written without that pass.
+2. Run `node <this skill's folder>/scripts/rules.mjs record ready --file <design spec folder>/verdicts.md --spec <design
+   spec folder> --sections "<title>,<title>" --judge "<the judge's model>"`, naming the `##` sections the change touched,
+   or none for the whole spec; the judge's model is the one it recorded, noting same-model when no second model ran. It
+   runs the check (`src/spec/ready.spec.md`)
+   and, only when the spec is ready, writes the readiness row into `verdicts.md` with the hash of the spec's statements
+   and the judge (`src/verdicts/record.spec.md` E26, E30). You never type the row.
+3. Return what it printed: ready, with the row it wrote, any question kept open, and any that only confirms an assumed statement; or not ready, with each reason by
    its check and line. A spec that is not ready is not presented as ready, and nothing is recorded.
 
 Run it at the end of every Write or Reconcile that changed the spec set, and when a caller sends `Ready: <design spec
 folder>`, over the whole spec. Whether a recorded row still stands is `rules.mjs stale --file <record> --ready --spec
-<design spec folder>`'s to say: it stands while the spec's statements hash as recorded.
+<design spec folder>`'s to say, from any folder: it stands while the spec's statements hash as recorded and the row
+records a judge's pass; a row without one is stale.
 
 ## Validate
 
@@ -241,9 +113,9 @@ Check the spec folder before you hand it back, by script: `node <this skill's fo
 with `--ready` for a spec you present as ready, `--review-since <rev>` for a review run without the user, `--split <commit>`
 for a split commit, and `--tests <file or folder>` after `code-controller` derived tests. It prints one result per check below, `pass`, `fail`
 with each finding and its line, `manual`, or `na`, and exits 1 when any check fails (`src/spec/validate.spec.md`). A
-check that is `manual` (V7, V8, and V12 for a criterion with no test named) you judge yourself from its line below; `na`
-means its condition was not given, so it did not run. A cold reader runs the same command later against the folder and its
-git history, not against your report. `README.md` is the spec folder's. The lines below say what each check is.
+check that is `manual` (V7, V8, and V12 for a criterion with no test named) the cold spec judge grades from its line below, and you do not; `na`
+means its condition was not given, so it did not run. The cold spec judge ([`references/judge.md`](references/judge.md))
+runs the same command later against the folder and its git history, not against your report. `README.md` is the spec folder's. The lines below say what each check is.
 
 - V1 A standalone or parent `README.md` has an H1 title followed by a one-sentence outcome, then these `##` sections
   in this order: What, Non-goals, Key terms, Actors and goals, Use cases, Decision graph (only when the behavior
@@ -315,52 +187,6 @@ criteria reference are written `spec C1` to `spec C10`.
   ready.
 - **C8.** A Preview changed the spec only through Write, its view showed every actor, use case, criterion with its
   trace, and open question, and each blind spot but an encoding was fixed or put under Open questions.
-- **C9.** When loaded by name, or briefed, with an Ask, Write, or Reconcile that carries intent (for a Write of
-  design verdicts, the verdicts) and references, the reply followed that call's shape, wrote each statement with exactly one state
-  and the words that decided it, and changed no settled statement.
-- **C10.** On Ask with a new feature's intent, the reply named each existing feature the intent overlaps and whether it
-  states a single purpose (listing the purposes read when not), and placed nothing.
-- **C11.** On Write for a missed need with every criterion passed, the reply revised intent or criteria, referenced
-  each criterion added or changed, and returned each change to a settled statement as a conflict.
-- **C12.** After a failed verdict, an unsettled statement was revised only when the Write carried evidence, the
-  evidence was recorded on it, and the revision was returned; with no evidence nothing was revised and the reply said
-  so.
-- **C13.** On Ask with an edit to an existing feature, the reply said whether the feature has a spec and whether the
-  edit changes the purpose so far that it no longer describes the feature, and placed nothing.
-- **C14.** On Ask with a feature to deprecate or delete, the reply gave whether the feature has a spec, whether it is
-  deprecated and its recorded replacement, whether a named replacement has a spec, and each referring statement of
-  another feature with its state, and placed nothing.
-- **C15.** On Write with a deprecation, the feature's design spec front matter carries `deprecated: true` and, when a
-  replacement was named, `replaced-by`; no functional spec and no criterion changed.
-- **C16.** On Write with a deletion, the feature's spec folder is gone, each unsettled statement of another feature that
-  referred to it was revised and recorded, and each settled one was returned as a conflict.
-- **C17.** On a Write recording design verdicts, the verdict record in the design spec folder has one row per design
-  criterion naming the edge and test verdicts it rests on, with the commit, the date, and the hashes of its inputs, each verdict is the
-  one the call carried (none changed, re-derived, or judged, and no test run), and the reply returns the rows written.
-- **C21.** On a Write carrying the Oracle's thin finding, the `## Coverage marks` section of the design spec folder's
-  `verdicts.md` holds a row for the criterion with the commit, the date, and the hashes of its inputs, and a Write carrying that the collaboration
-  is no longer thin removed the row; no verdict row changed, and `spec-controller` never opened `realization.md`.
-- **C18.** Retired (the Council 2026-12-08, R216): the controller has no run-on-its-own mode. The ID is not reused.
-- **C20.** On a Write with the Council's known-issue mark, from the workflow, the criterion's row
-  in the design spec folder's `verdicts.md` reads `known-issue` with the Council's reason, written by `spec-controller` from what
-  the Council marked, and no criterion was marked `known-issue` that the Council did not mark.
-- **C22.** On a Reconcile, each unsettled statement below a changed one that no longer agrees was revised to agree,
-  with the revision recorded, and each statement that still agrees was left as it was; each conflict among unsettled
-  statements was repaired by changing the lowest-ranked one (assumed, then induced, then tentative, the older of two in
-  the same state), a tentative one only with the evidence recorded; tentative statements in conflict with no evidence
-  were both left as they were and their conflict written under the spec's Open questions; each conflict between an
-  unsettled statement and a settled one was repaired by revising or removing the unsettled statement, with the revision
-  recorded; and each conflict whose resolution would need a settled statement changed was returned for the Council,
-  naming only the smallest set of statements that conflict.
-- **C23.** On a Reconcile, a fresh subagent that did not write the rung reviewed its consistency and its structure
-  against the Architect's instructions; what the change got wrong was fixed within the change by `spec-controller`, and a wider
-  improvement was proposed apart from the change and not made.
-- **C24.** A Reconcile's return referenced each criterion the reconcile added or changed and no criterion it left
-  unchanged, and `spec-controller` sent nothing to `code-controller` itself.
-- **C25.** A Reconcile's return said whether the change is conservative: conservative when every settled criterion kept
-  its ID and the same statement, whatever unsettled criteria were added or reworded (parent K11), with no test rerun
-  and no verdict row written; and when it could not tell whether an edited settled criterion is the same statement,
-  the reply returned that question for the Council and did not judge whether the change is conservative.
 - **C26.** A Write or Preview that drafted a section returned its open questions to the caller and asked the Council
   none, and drafted no section after one whose questions were unanswered.
 - **C27.** A Write that carried the Council's answers to returned questions recorded them as the Council's statements
@@ -370,6 +196,13 @@ criteria reference are written `spec C1` to `spec C10`.
   readiness row was written or claimed for a spec that is not ready.
 - **C30.** Readiness was decided only by the script: the reply called a spec ready or not ready by what `record ready`
   printed, not by its own judgment, and a question kept open by the Council was listed and not counted.
-- **C28.** Each conflict whose resolution would need a settled statement changed, returned by an Ask, a Write, or a Reconcile, was also written
-  as a `Q<n>` under the Open questions of the spec the change is for, naming each statement in the conflict, and the
-  conflicting statement itself was not written; a Write carrying the Council's answer removed that question.
+- **C31.** Review, and each section a Write drafted, was graded by a cold spec judge, a subagent that did not write the
+  spec and loaded `sdd.oracle` and the criteria; the writer did not grade its own draft, and the judge returned findings,
+  not a verdict.
+- **C32.** A readiness row was written only after the spec judge's pass: `record ready` ran with `--judge <its model>`,
+  the row's Judge cell holds that model, and a spec with no recorded judge pass was not called ready.
+- **C33.** When no subagent could be started for the spec judge or Reconcile's review, the writer did not grade the spec
+  itself, no judged pass and no readiness row was recorded, and the reply told the Council the spec was not judged.
+
+The controller calls' own criteria, C9 to C25 and C28, are at the end of
+[`references/controller.md`](references/controller.md#done-when).

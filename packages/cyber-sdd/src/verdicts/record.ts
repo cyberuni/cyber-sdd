@@ -3,7 +3,7 @@
 // through this, so a row reads the same whichever wrote it.
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { basename, dirname, resolve } from 'node:path'
+import { basename, dirname, relative, resolve } from 'node:path'
 import { formatInputs, hashInputs } from './hash.js'
 import { isVerdict } from './verdicts.js'
 
@@ -15,7 +15,7 @@ export const columns = {
 	functional: ['Criterion', 'Case', 'Verdict', 'Commit', 'Date', 'Judge', 'Unsettled', 'Reason', 'Inputs'],
 	design: ['Criterion', 'Verdict', 'Judged', 'Date', 'Commit', 'Reason', 'Inputs'],
 	thin: ['Criterion', 'Mark', 'Found', 'Date', 'Commit', 'Inputs'],
-	ready: ['Spec', 'Sections', 'Date', 'Commit', 'Inputs'],
+	ready: ['Spec', 'Sections', 'Judge', 'Date', 'Commit', 'Inputs'],
 } as const
 
 const MARKS = '## Coverage marks'
@@ -54,20 +54,21 @@ export function parseRecord(text: string): Parsed {
 	const lines = text.split(/\r?\n/)
 	const name = /^# Verdicts: (.+?)\s*$/m.exec(text)?.[1]
 	const parsed: Parsed = { name, verdicts: [], marks: [], ready: [], kind: undefined }
-	let at: 'verdicts' | 'marks' | 'ready' = 'verdicts'
+	let section: 'verdicts' | 'marks' | 'ready' = 'verdicts'
 	for (let i = 0; i < lines.length; i++) {
 		const line = lines[i] as string
-		if (line.startsWith('## ')) at = line.trim() === MARKS ? 'marks' : line.trim() === READY ? 'ready' : 'verdicts'
+		if (line.startsWith('## ')) section = line.trim() === MARKS ? 'marks' : line.trim() === READY ? 'ready' : 'verdicts'
 		if (!line.startsWith('|') || !(lines[i + 1] ?? '').startsWith('| ---')) continue
 		const header = cells(line)
-		const kind = at === 'marks' ? 'thin' : at === 'ready' ? 'ready' : header.includes('Case') ? 'functional' : 'design'
+		const kind =
+			section === 'marks' ? 'thin' : section === 'ready' ? 'ready' : header.includes('Case') ? 'functional' : 'design'
 		const known: readonly string[] = columns[kind]
 		const unknown = header.filter((h) => !known.includes(h))
 		if (unknown.length > 0) throw new Error(`the record has a column the format does not name: ${unknown.join(', ')}`)
 		const rows: Row[] = []
 		for (i += 2; i < lines.length && (lines[i] as string).startsWith('|'); i++) {
 			const values = cells(lines[i] as string)
-			rows.push(Object.fromEntries(header.map((h, at) => [h, values[at] ?? ''])))
+			rows.push(Object.fromEntries(header.map((h, c) => [h, values[c] ?? ''])))
 		}
 		i--
 		if (kind === 'thin') parsed.marks = rows
@@ -115,13 +116,14 @@ export type WriteOptions = {
 	kind: RecordKind
 	/** The criterion of a verdict or mark row; a readiness row has none. */
 	criterion?: string
-	/** The design spec a readiness row records, from `root` (E26). */
+	/** The design spec a readiness row records, from `root`; the row names it from the record's folder (E26). */
 	spec?: string
 	/** The sections its check was scoped to; none means the whole spec. */
 	sections?: string[]
 	verdict?: string
 	case?: string
 	judged?: string
+	/** The model that decided a verdict, or the spec judge's model for a readiness row (E26). */
 	judge?: string
 	unsettled?: string
 	reason?: string
@@ -158,6 +160,19 @@ function today(): string {
 export function recordName(file: string): string {
 	const base = basename(file)
 	return base === 'verdicts.md' ? basename(dirname(resolve(file))) : base.replace(/\.verdicts\.md$/, '')
+}
+
+/** The Judge cell the retired in-session fallback wrote: it names no judge, so it is no judged pass (E30, read E16). */
+const NOT_A_JUDGE = 'self-judged'
+
+/** Whether a Judge cell names a spec judge's model, the only judged pass (E30, read E16). */
+export function namesJudge(judge: string | undefined): judge is string {
+	return judge !== undefined && judge !== '' && judge !== NOT_A_JUDGE
+}
+
+/** A spec path given from `root`, as the record's folder reads it (E29). */
+export function specFrom(root: string, home: string, spec: string): string {
+	return relative(home, resolve(root, spec)).split('\\').join('/')
 }
 
 function upsert(rows: Row[], row: Row, key = 'Criterion'): 'added' | 'replaced' {
@@ -204,18 +219,24 @@ export function writeRow(options: WriteOptions): WriteResult {
 		return save({ file: options.file, kind, action: 'removed' })
 	}
 
-	// E26: a readiness row rests on the spec's statements, the whole spec file, and nothing else.
-	const inputs = kind === 'ready' ? [options.spec as string] : (options.inputs ?? [])
+	// E26: a readiness row rests on the spec's statements, the whole spec file, and nothing else. Its paths are read from
+	// the record's own folder, so the row reads the same whichever folder the command ran in (E29).
+	const home = dirname(path)
+	const inputs = kind === 'ready' ? [specFrom(root, home, options.spec as string)] : (options.inputs ?? [])
 	if (inputs.length === 0) throw new Error('a row needs at least one input to hash')
 	const stamp = {
 		Date: options.date ?? today(),
 		Commit: options.commit ?? head(root),
-		Inputs: formatInputs(hashInputs(root, inputs)),
+		Inputs: formatInputs(hashInputs(kind === 'ready' ? home : root, inputs)),
 	}
 	if (kind === 'ready') {
+		if (!namesJudge(options.judge)) {
+			throw new Error("a readiness row names the judge that passed the spec by the judge's model")
+		}
 		const row = {
-			Spec: (options.spec as string).replace(/^\.\//, ''),
+			Spec: inputs[0] as string,
 			Sections: options.sections && options.sections.length > 0 ? options.sections.join(', ') : 'all',
+			Judge: options.judge,
 			...stamp,
 		}
 		const action = upsert(record.ready, row, 'Spec')

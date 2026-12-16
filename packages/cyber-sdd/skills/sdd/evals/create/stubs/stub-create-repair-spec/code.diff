@@ -1,0 +1,22 @@
+diff --git a/src/stale.js b/src/stale.js
+index 9ed8463..8a321b7 100644
+--- a/src/stale.js
++++ b/src/stale.js
+@@ -1,4 +1,4 @@
+ export function stale(branches, now, days = 30) {
+ 	const limit = days * 86400000
+-	return branches.filter((b) => now - b.lastCommit > limit).map((b) => b.name)
++	return branches.filter((b) => now - b.lastCommit > limit && !b.name.startsWith('archive/')).map((b) => b.name)
+ }
+diff --git a/test/stale.test.js b/test/stale.test.js
+index dfd47a7..887f3c8 100644
+--- a/test/stale.test.js
++++ b/test/stale.test.js
+@@ -16,3 +16,7 @@ test('stale returns branches older than 30 days', () => {
+ 		['a'],
+ 	)
+ })
++
++test('stale leaves out branches under archive/', () => {
++	assert.deepEqual(stale([{ name: 'archive/a', lastCommit: 0 }], 41 * day), [])
++})

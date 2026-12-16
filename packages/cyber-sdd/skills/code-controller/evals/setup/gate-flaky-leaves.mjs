@@ -3,17 +3,24 @@
 globalThis.__SKILL_SCRIPT__ = {"package":null,"bin":null,"version":"0.4.0","entry":"skills/code-controller/evals/setup/gate-flaky-leaves.mjs","commands":{}};
 import { execFileSync, spawnSync } from "node:child_process";
 import { appendFileSync, chmodSync, copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
-import { basename, dirname, join, resolve } from "node:path";
+import { basename, dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 // src/skill-scripts/implement-evals/eval-tools.ts
 function append(path, record) {
 	appendFileSync(path, `${JSON.stringify(record)}\n`);
 }
+/** The number of skill calls the eval runner has logged so far, in `skill-calls.jsonl` of `logDir`. */
+function skillCallsSoFar(logDir) {
+	const path = join(logDir, "skill-calls.jsonl");
+	if (!existsSync(path)) return 0;
+	return readFileSync(path, "utf8").split("\n").filter((line) => line.trim() !== "").length;
+}
 /**
-* Runs `node` for the shim: logs a run of a skill's `rules.mjs` (its script and arguments) to `rules-calls.jsonl`, and a
-* test-runner run (`node --test`) to `runner-calls.jsonl`, in `logDir`, then runs the real node with the same arguments
-* and returns its exit code.
+* Runs `node` for the shim: logs a run of a skill's `rules.mjs` (its script, its arguments, and how many skill calls the
+* eval runner had logged before it, so a check can order it against them) to `rules-calls.jsonl`, and a test-runner run
+* (`node --test`) to `runner-calls.jsonl`, in `logDir`, then runs the real node with the same arguments and returns its
+* exit code.
 */
 function shim(options) {
 	const { real, args, logDir } = options;
@@ -21,10 +28,11 @@ function shim(options) {
 	if (script >= 0) {
 		const path = args[script];
 		const skill = /(?:^|\/)skills\/([^/]+)\/scripts\/rules\.mjs$/.exec(path.split("\\").join("/"))?.[1];
-		append(join(options.logDir, "rules-calls.jsonl"), {
+		append(join(logDir, "rules-calls.jsonl"), {
 			...skill ? { skill } : {},
 			script: path,
-			args: args.slice(script + 1)
+			args: args.slice(script + 1),
+			skillCallsBefore: skillCallsSoFar(logDir)
 		});
 	} else if (args.includes("--test")) append(join(logDir, "runner-calls.jsonl"), {
 		args,
@@ -130,9 +138,9 @@ const VERDICTS = [
 	"strained",
 	"flaky",
 	"unevaluated",
-	"declined",
 	"known-issue",
 	"known-failing",
+	"declined",
 	"holds"
 ];
 function isVerdict(value) {
@@ -173,6 +181,7 @@ const columns = {
 	ready: [
 		"Spec",
 		"Sections",
+		"Judge",
 		"Date",
 		"Commit",
 		"Inputs"
@@ -209,20 +218,20 @@ function parseRecord(text) {
 		ready: [],
 		kind: void 0
 	};
-	let at = "verdicts";
+	let section = "verdicts";
 	for (let i = 0; i < lines.length; i++) {
 		const line = lines[i];
-		if (line.startsWith("## ")) at = line.trim() === MARKS ? "marks" : line.trim() === READY ? "ready" : "verdicts";
+		if (line.startsWith("## ")) section = line.trim() === MARKS ? "marks" : line.trim() === READY ? "ready" : "verdicts";
 		if (!line.startsWith("|") || !(lines[i + 1] ?? "").startsWith("| ---")) continue;
 		const header = cells(line);
-		const kind = at === "marks" ? "thin" : at === "ready" ? "ready" : header.includes("Case") ? "functional" : "design";
+		const kind = section === "marks" ? "thin" : section === "ready" ? "ready" : header.includes("Case") ? "functional" : "design";
 		const known = columns[kind];
 		const unknown = header.filter((h) => !known.includes(h));
 		if (unknown.length > 0) throw new Error(`the record has a column the format does not name: ${unknown.join(", ")}`);
 		const rows = [];
 		for (i += 2; i < lines.length && lines[i].startsWith("|"); i++) {
 			const values = cells(lines[i]);
-			rows.push(Object.fromEntries(header.map((h, at) => [h, values[at] ?? ""])));
+			rows.push(Object.fromEntries(header.map((h, c) => [h, values[c] ?? ""])));
 		}
 		i--;
 		if (kind === "thin") parsed.marks = rows;
@@ -270,6 +279,16 @@ function recordName(file) {
 	const base = basename(file);
 	return base === "verdicts.md" ? basename(dirname(resolve(file))) : base.replace(/\.verdicts\.md$/, "");
 }
+/** The Judge cell the retired in-session fallback wrote: it names no judge, so it is no judged pass (E30, read E16). */
+const NOT_A_JUDGE = "self-judged";
+/** Whether a Judge cell names a spec judge's model, the only judged pass (E30, read E16). */
+function namesJudge(judge) {
+	return judge !== void 0 && judge !== "" && judge !== NOT_A_JUDGE;
+}
+/** A spec path given from `root`, as the record's folder reads it (E29). */
+function specFrom(root, home, spec) {
+	return relative(home, resolve(root, spec)).split("\\").join("/");
+}
 function upsert(rows, row, key = "Criterion") {
 	const at = rows.findIndex((r) => r[key] === row[key]);
 	if (at < 0) {
@@ -316,17 +335,20 @@ function writeRow(options) {
 			action: "removed"
 		});
 	}
-	const inputs = kind === "ready" ? [options.spec] : options.inputs ?? [];
+	const home = dirname(path);
+	const inputs = kind === "ready" ? [specFrom(root, home, options.spec)] : options.inputs ?? [];
 	if (inputs.length === 0) throw new Error("a row needs at least one input to hash");
 	const stamp = {
 		Date: options.date ?? today(),
 		Commit: options.commit ?? head$1(root),
-		Inputs: formatInputs(hashInputs(root, inputs))
+		Inputs: formatInputs(hashInputs(kind === "ready" ? home : root, inputs))
 	};
 	if (kind === "ready") {
+		if (!namesJudge(options.judge)) throw new Error("a readiness row names the judge that passed the spec by the judge's model");
 		const row = {
-			Spec: options.spec.replace(/^\.\//, ""),
+			Spec: inputs[0],
 			Sections: options.sections && options.sections.length > 0 ? options.sections.join(", ") : "all",
+			Judge: options.judge,
 			...stamp
 		};
 		const action = upsert(record.ready, row, "Spec");

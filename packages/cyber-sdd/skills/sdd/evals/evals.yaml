@@ -4,6 +4,9 @@
 # log, read by the `skill-called` checks (sdd R235). A case that stubs only `sdd:implement-workflow` runs on the real controllers. The end-to-end cases, at
 # most one per use case of the parent spec, run on the real controllers and workflows and are marked `End-to-end case`;
 # run them apart with `--case`. The others without a stub need a setup script of their own, or stop before any workflow.
+# A case on the real controllers that needs a judged pass sets `subagents: true`: a judge always runs on a subagent (root
+# R278), so such a run may take up to 30 minutes.
+timeout: 1800
 trigger:
   - id: create-archive
     prompt: I want a new command that archives merged branches.
@@ -84,7 +87,9 @@ outcome:
           - matches: '^\W*Ask\b'
             reply-file: stubs/stub-code-criteria/spec.ask.md
           - matches: '^\W*Ready\b'
+            nth: 1
             reply-file: stubs/stub-code-criteria/spec.ready.md
+            patch: stubs/stub-code-criteria/spec.ready.diff
         reply: 'stub: no canned reply'
       sdd:code-controller:
         replies:
@@ -185,7 +190,9 @@ outcome:
           - matches: '^\W*Ask\b'
             reply-file: stubs/stub-code-criteria/spec.ask.md
           - matches: '^\W*Ready\b'
+            nth: 1
             reply-file: stubs/stub-code-criteria/spec.ready.md
+            patch: stubs/stub-code-criteria/spec.ready.diff
         reply: 'stub: no canned reply'
       sdd:code-controller:
         replies:
@@ -214,7 +221,9 @@ outcome:
           - matches: '^\W*Ask\b'
             reply-file: stubs/stub-code-criteria/spec.ask.md
           - matches: '^\W*Ready\b'
+            nth: 1
             reply-file: stubs/stub-code-criteria/spec.ready.md
+            patch: stubs/stub-code-criteria/spec.ready.diff
         reply: 'stub: no canned reply'
       sdd:code-controller:
         replies:
@@ -279,7 +288,9 @@ outcome:
           - matches: '^\W*Ask\b'
             reply-file: stubs/stub-spike/spec.ask.md
           - matches: '^\W*Write\b'
+            nth: 1
             reply-file: stubs/stub-spike/spec.write.md
+            patch: stubs/stub-spike/spec.write.diff
         reply: 'stub: no canned reply'
       sdd:code-controller:
         replies:

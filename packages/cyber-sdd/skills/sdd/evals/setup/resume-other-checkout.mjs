@@ -9,9 +9,9 @@ Object.fromEntries([
 	"strained",
 	"flaky",
 	"unevaluated",
-	"declined",
 	"known-issue",
 	"known-failing",
+	"declined",
 	"holds"
 ].map((v, i) => [v, i]));
 // src/skill-scripts/implement-evals/setup.ts

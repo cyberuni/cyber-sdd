@@ -449,6 +449,314 @@ function serves(realizations, queries) {
 function describeServes(result) {
 	return result.map((r) => `${r.query}: ${r.serves.length === 0 ? "serves no design criterion" : r.serves.map((s) => `${s.ref} (${s.edges.map((e) => `${e.id} by ${e.via}`).join(", ")})`).join("; ")}`).join("\n");
 }
+// src/spec/markdown.ts
+const ID = "[A-Z]{1,3}\\d+(?:\\.\\d+)*(?:-[A-Z]{1,3}\\d+(?:\\.\\d+)*)?";
+function read(text) {
+	const lines = text.split(/\r?\n/);
+	const skip = lines.map(() => false);
+	const headings = [];
+	let i = 0;
+	if (lines[0] === "---") {
+		const close = lines.indexOf("---", 1);
+		if (close > 0) for (; i <= close; i++) skip[i] = true;
+	}
+	let fence;
+	for (; i < lines.length; i++) {
+		const line = lines[i];
+		const f = /^\s*(```|~~~)/.exec(line);
+		if (f) {
+			skip[i] = true;
+			if (fence === void 0) fence = f[1];
+			else if (fence === f[1]) fence = void 0;
+			continue;
+		}
+		if (fence !== void 0) {
+			skip[i] = true;
+			continue;
+		}
+		const h = /^(#{1,6})\s+(.*?)\s*#*\s*$/.exec(line);
+		if (h) headings.push({
+			level: h[1].length,
+			text: h[2],
+			line: i + 1
+		});
+	}
+	return {
+		lines,
+		skip,
+		headings
+	};
+}
+/** The section under the first heading of the level whose text is the title, up to the next heading of its level or above. */
+function section(doc, title, level = 2) {
+	const at = doc.headings.findIndex((h) => h.level === level && h.text.toLowerCase() === title.toLowerCase());
+	if (at < 0) return void 0;
+	const heading = doc.headings[at];
+	const next = doc.headings.slice(at + 1).find((h) => h.level <= level);
+	return {
+		from: heading.line,
+		to: next ? next.line - 1 : doc.lines.length,
+		heading
+	};
+}
+new RegExp(`^\\**\`?(${ID})\`?\\**(?=[\\s:.,;)|]|$)`);
+const LIFECYCLE = [...[
+	"approved",
+	"directed",
+	"tentative",
+	"induced",
+	"assumed"
+], "retired"];
+const start = new RegExp(`^(\\s*)[-*+]\\s+(${ID})(?=\\s|$)(.*)$`);
+/** Whether a line opens a statement: a list item that starts with an ID. */
+const isStatementLine = (line) => start.test(line);
+/**
+* The statement that starts at line `i` of a document, with the lines it wraps onto joined by a space (E12): each
+* following line indented past the item's bullet, up to a blank line, a fence, another statement, or a nested item.
+*/
+function statementAt(doc, i) {
+	return statementSpan(doc, i).text;
+}
+/** The statement at line `i` (E12), and the index of the line after the last one it wraps onto. */
+function statementSpan(doc, i) {
+	const line = doc.lines[i];
+	const indent = /^\s*/.exec(line)[0].length;
+	let text = line.trimEnd();
+	let j = i + 1;
+	for (; j < doc.lines.length; j++) {
+		const next = doc.lines[j];
+		if (doc.skip[j] || next.trim() === "" || isStatementLine(next) || /^\s*([-*+]|\d+\.)\s/.test(next)) break;
+		if (/^\s*/.exec(next)[0].length <= indent) break;
+		text += ` ${next.trim()}`;
+	}
+	return {
+		text,
+		end: j
+	};
+}
+/** Splits at commas outside quotes and brackets. */
+function topLevel(s) {
+	const parts = [];
+	let depth = 0;
+	let quoted = false;
+	let cur = "";
+	for (const c of s) {
+		if (c === "\"") quoted = !quoted;
+		if (!quoted && (c === "(" || c === "[")) depth++;
+		if (!quoted && (c === ")" || c === "]")) depth--;
+		if (c === "," && depth === 0 && !quoted) {
+			parts.push(cur.trim());
+			cur = "";
+		} else cur += c;
+	}
+	parts.push(cur.trim());
+	return parts;
+}
+/** Parses one statement line. A line that is not a statement line throws; ask `isStatementLine` first. */
+function parseStatement(line) {
+	const m = start.exec(line);
+	if (!m) throw new Error(`not a statement line: ${line}`);
+	const id = m[2];
+	const rest = m[3];
+	const bad = (reason, message) => ({
+		ok: false,
+		id,
+		reason,
+		message
+	});
+	if (!rest.startsWith(" (")) return bad("no-state", `${id} has no (<state>) after its ID`);
+	let depth = 0;
+	let quoted = false;
+	let close = -1;
+	for (let i = 1; i < rest.length && close < 0; i++) {
+		const c = rest[i];
+		if (c === "\"") quoted = !quoted;
+		if (quoted) continue;
+		if (c === "(") depth++;
+		if (c === ")" && --depth === 0) close = i;
+	}
+	if (close < 0) return bad("unclosed", `${id} opens a parenthesis it never closes`);
+	const parts = topLevel(rest.slice(2, close));
+	const state = parts[0];
+	if (!LIFECYCLE.includes(state)) {
+		const word = /^[a-z]+/.exec(state)?.[0] ?? "";
+		if (LIFECYCLE.includes(word)) return bad("bad-separator", `${id}: the state ${word} must be followed by a comma or the closing parenthesis`);
+		return bad("unknown-state", `${id}: ${state === "" ? "no state" : `"${state}"`} is not a state`);
+	}
+	const sources = parts.slice(1);
+	if (sources.some((s) => s === "")) return bad("empty-source", `${id} has an empty source`);
+	if (sources.some((s) => LIFECYCLE.includes(s))) return bad("two-states", `${id} names a second state; a statement has exactly one`);
+	const text = rest.slice(close + 1).trim();
+	if (text === "") return bad("no-text", `${id} has no text after its parenthesis`);
+	if (state === "induced" && sources.length === 0) return bad("induced-no-source", `${id} is induced and names no source`);
+	return {
+		ok: true,
+		id,
+		state,
+		sources,
+		text
+	};
+}
+// src/realization/trace.ts
+const byNumber = (a, b) => Number(a.slice(1)) - Number(b.slice(1));
+/**
+* E1: the `R<n>` statements under the spec's `## Criteria`, at any depth of its subsections, by state: retired, or in
+* force. A statement whose state cannot be read is in force.
+*/
+function criteria(text) {
+	const inForce = /* @__PURE__ */ new Map();
+	const retired = /* @__PURE__ */ new Set();
+	const doc = read(text);
+	const range = section(doc, "Criteria", 2);
+	if (!range) return {
+		inForce,
+		retired
+	};
+	for (let i = range.from; i < range.to; i++) {
+		if (doc.skip[i] || !isStatementLine(doc.lines[i])) continue;
+		const parsed = parseStatement(statementAt(doc, i));
+		if (!/^R\d+$/.test(parsed.id)) continue;
+		if (parsed.ok && parsed.state === "retired") retired.add(parsed.id);
+		else inForce.set(parsed.id, i + 1);
+	}
+	return {
+		inForce,
+		retired
+	};
+}
+const ENTRY = /^- ([a-z][a-z0-9-]*)#(R\d+)$/;
+/**
+* E3: the entries of `## Untraced`, each `- <feature>#R<n>` on its own line, down to the next level-2 heading. Any
+* other line, an entry for another key, an entry twice, or the section twice throws a RealizationError.
+*/
+function parseUntraced(text, feature, file = "realization.md") {
+	const entries = [];
+	let inside = false;
+	let seen = false;
+	for (const [i, line] of text.split(/\r?\n/).entries()) {
+		const n = i + 1;
+		if (line.startsWith("## ")) {
+			if (line === "## Untraced") {
+				if (seen) throw new RealizationError(file, n, "## Untraced appears twice");
+				seen = true;
+				inside = true;
+			} else inside = false;
+			continue;
+		}
+		if (!inside || line.trim() === "") continue;
+		const m = ENTRY.exec(line);
+		if (!m) throw new RealizationError(file, n, `a line under ## Untraced is an entry "- ${feature}#R<n>", got: ${line}`);
+		if (m[1] !== feature) throw new RealizationError(file, n, `the entry is for ${m[1]}, not ${feature}`);
+		const criterion = m[2];
+		if (entries.some((e) => e.criterion === criterion)) throw new RealizationError(file, n, `${feature}#${criterion} is listed twice`);
+		entries.push({
+			criterion,
+			line: n
+		});
+	}
+	return entries;
+}
+/** Checks that each criterion in force of a feature's design spec under `root` is graphed or listed untraced. */
+function checkTrace(root, feature) {
+	const problems = [];
+	let inForce = [];
+	let graphed = [];
+	let untraced = [];
+	const done = () => ({
+		feature,
+		ok: problems.length === 0,
+		inForce,
+		graphed,
+		untraced,
+		problems
+	});
+	const specRel = posix.join(specDir(feature), "README.md");
+	const rel = posix.join(specDir(feature), "realization.md");
+	if (!existsSync(join(root, specRel))) {
+		problems.push({
+			kind: "no-spec",
+			message: `${specRel} does not exist`
+		});
+		return done();
+	}
+	const text = existsSync(join(root, rel)) ? readFileSync(join(root, rel), "utf8") : "";
+	let sections;
+	let entries;
+	try {
+		sections = parseRealization(text, feature, rel);
+		entries = parseUntraced(text, feature, rel);
+	} catch (e) {
+		if (!(e instanceof RealizationError)) throw e;
+		problems.push({
+			kind: "malformed",
+			message: e.message
+		});
+		return done();
+	}
+	const spec = criteria(readFileSync(join(root, specRel), "utf8"));
+	const why = (criterion) => spec.retired.has(criterion) ? "which is retired" : `which ${specRel} does not hold under Criteria`;
+	const isGraphed = new Set(sections.filter((s) => s.edges.length > 0).map((s) => s.criterion));
+	const isListed = new Set(entries.map((e) => e.criterion));
+	for (const s of sections) {
+		if (s.edges.length === 0) problems.push({
+			kind: "no-edge",
+			criterion: s.criterion,
+			message: `${rel}:${s.line}: the section ${s.key} holds no edge: a collaboration graph has at least one`
+		});
+		if (spec.inForce.has(s.criterion)) continue;
+		problems.push({
+			kind: "not-in-force",
+			criterion: s.criterion,
+			message: `${rel}:${s.line}: the section ${s.key} names ${s.criterion}, ${why(s.criterion)}`
+		});
+	}
+	for (const e of entries) if (!spec.inForce.has(e.criterion)) problems.push({
+		kind: "not-in-force",
+		criterion: e.criterion,
+		message: `${rel}:${e.line}: the untraced entry names ${e.criterion}, ${why(e.criterion)}`
+	});
+	else if (isGraphed.has(e.criterion)) problems.push({
+		kind: "graphed-and-listed",
+		criterion: e.criterion,
+		message: `${rel}:${e.line}: ${feature}#${e.criterion} has a collaboration graph and is listed untraced: remove the entry`
+	});
+	for (const [criterion, line] of spec.inForce) {
+		if (isGraphed.has(criterion) || isListed.has(criterion)) continue;
+		problems.push({
+			kind: "unlisted",
+			criterion,
+			message: `${specRel}:${line}: ${criterion} is in force, and ${rel} has no collaboration graph for it and does not list it under ## Untraced`
+		});
+	}
+	inForce = [...spec.inForce.keys()].sort(byNumber);
+	graphed = [...isGraphed].filter((c) => spec.inForce.has(c)).sort(byNumber);
+	untraced = [...isListed].filter((c) => spec.inForce.has(c) && !isGraphed.has(c)).sort(byNumber);
+	return done();
+}
+/**
+* E11: the keys of every design spec under `root`: `parent` when `.agents/spec/` holds a README.md or a realization.md,
+* then each folder under it that holds either, by name.
+*/
+function designSpecs(root) {
+	const base = join(root, ".agents/spec");
+	if (!existsSync(base)) return [];
+	const holds = (dir) => existsSync(join(dir, "README.md")) || existsSync(join(dir, "realization.md"));
+	const folders = readdirSync(base, { withFileTypes: true }).filter((e) => e.isDirectory() && e.name !== "parent" && holds(join(base, e.name))).map((e) => e.name).sort();
+	return [...holds(base) ? ["parent"] : [], ...folders];
+}
+/** Checks every design spec under `root`, each against its own realization; any problem in any of them fails all. */
+function checkTraces(root) {
+	const traces = designSpecs(root).map((feature) => checkTrace(root, feature));
+	return {
+		ok: traces.every((t) => t.ok),
+		traces
+	};
+}
+/** The readable form of a result, or of every spec's: per spec, one line of counts, then each problem. */
+function describeTrace(result) {
+	if ("traces" in result) return result.traces.map(describeTrace).join("\n");
+	return [`trace ${result.feature}: ${result.inForce.length} criteria in force, ${result.graphed.length} graphed, ${result.untraced.length} untraced`, ...result.problems.map((p) => p.message)].join("\n");
+}
 // src/skill-scripts/cli.ts
 var UsageError = class extends Error {};
 /** A result that is printed as JSON like any other and then fails the command (exit 1), as a check that found a fault does. */
@@ -503,6 +811,7 @@ function run(argv) {
 	const { flags, rest } = parse(argv, [
 		"touches",
 		"serves",
+		"trace",
 		"verbose",
 		"edges"
 	]);
@@ -515,6 +824,13 @@ function run(argv) {
 			if (criteria.length === 0 || !criteria.every((c) => /^R\d+$/.test(c))) throw new UsageError("--check <feature> takes --design R1,R2");
 			const result = checkRealization(root, feature, criteria);
 			if (verbose) for (const p of result.problems) process.stderr.write(`${p.message}\n`);
+			if (!result.ok) throw new Failed(result);
+			return result;
+		}
+		if (flags.has("trace")) {
+			if (rest.length > 1 || !rest.every((f) => /^[a-z][a-z0-9-]*$/.test(f))) throw new UsageError("--trace takes at most one feature key, such as parent");
+			const result = rest.length === 0 ? checkTraces(root) : checkTrace(root, rest[0]);
+			if (verbose) process.stderr.write(`${describeTrace(result)}\n`);
 			if (!result.ok) throw new Failed(result);
 			return result;
 		}

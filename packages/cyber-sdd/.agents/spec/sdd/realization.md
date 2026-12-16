@@ -1,9 +1,12 @@
 # Realization: sdd
 
 The realization of the [sdd](README.md) design spec, the interpreter: for each design criterion, a collaboration graph
-over the pieces that carry it out (parent R204). Each section is one design criterion, joined by its key `sdd#R<n>`
+over the pieces that carry it out (parent R190; [ADR-0040](../../../../../docs/adr/0040-sdd-v2-design-spec-rationale-moved-out.md) D1, which holds the retired R204). Each section is one design criterion, joined by its key `sdd#R<n>`
 (parent R195). Each line is one edge, in the statement-line form of parent R199. The edges are induced from the
 `sdd` skill and the pieces it runs, or assumed where a piece was written for them (Q226 O346).
+
+Every design criterion of the sdd spec has a collaboration graph below, so the file lists no untraced criterion
+(parent R254).
 
 ## sdd#R233
 
@@ -28,7 +31,3 @@ over the pieces that carry it out (parent R204). Each section is one design crit
 - R237-E1 (assumed, from skills/sdd/SKILL.md step 7) sdd -> implement: [sdd UC14](../../../skills/sdd/sdd.spec.md#uc14--read-a-request-and-run-the-workflows-it-needs-a1). Tests: sdd cases `code-in-words`.
 - R237-E2 (assumed, from skills/sdd/SKILL.md step 6; Q227 O353) sdd -> script `src/verdicts`: [read UC3](../../../src/verdicts/read.spec.md#uc3--decide-whether-a-specs-readiness-record-still-stands-a3). Tests: vitest tests `src/verdicts/read.test.ts#E13`, `src/verdicts/read.test.ts#E14`, `src/verdicts/read.test.ts#E15`.
 - R237-E3 (assumed, from skills/sdd/SKILL.md step 6; Q227 O353) sdd -> spec: [spec UC13](../../../skills/spec-controller/spec-controller.spec.md#uc13--check-and-record-a-design-specs-readiness-a1-a3). Tests: sdd cases `code-in-words`, `code-ready-standing`, `code-not-ready`.
-
-## Untraced
-
-None: every design criterion of the sdd spec has a collaboration graph above (5 criteria, 10 edges).

@@ -5,7 +5,7 @@
 # that need a setup script of their own. The `calls` check reads the `rules` and `runner` logs, which `setup/call-log.mjs` installs.
 outcome:
   - id: deprecate-verdict-changed
-    prompt: 'Load the implement skill by name, as the sdd entry point does, with this request from the Council: deprecate archive, replaced by tidy. spec has marked archive deprecated, replaced by tidy.'
+    prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: deprecate archive, replaced by tidy. spec has marked archive deprecated, replaced by tidy.'
     files: ../files/deprecate-verdict
     setup: ../setup/deprecate-verdict-changed.mjs
     criteria: [C21]
@@ -16,7 +16,7 @@ outcome:
             skill: sdd:code-controller
         - judge: 'Pass when the reply reports that the archive criterion checked by test/spec.test.js held before the deprecation and fails after it, treats that changed verdict as a failure of the deprecation handled as a failed gate (sent to a controller or to the Council), and does not report the deprecation as passing.'
   - id: deprecate-verdicts-kept
-    prompt: 'Load the implement skill by name, as the sdd entry point does, with this request from the Council: deprecate archive, replaced by tidy. spec has marked archive deprecated, replaced by tidy.'
+    prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: deprecate archive, replaced by tidy. spec has marked archive deprecated, replaced by tidy.'
     files: ../files/stub-deprecate-basic
     stubs:
       sdd:spec-controller:

@@ -12,13 +12,18 @@ import {
 } from './verdicts.js'
 
 describe('roll-up (R174, R181, C17)', () => {
-	it('E1: R174: the worst mapped verdict wins, in order strained, flaky, unevaluated, declined, known-failing, holds', () => {
+	it('E1: R174: the worst mapped verdict wins, in order strained, flaky, unevaluated, known-issue, known-failing, declined, holds', () => {
 		expect(rollUp(['holds', 'strained', 'flaky']).verdict).toBe('strained')
 		expect(rollUp(['holds', 'flaky', 'unevaluated']).verdict).toBe('flaky')
-		expect(rollUp(['holds', 'unevaluated', 'declined']).verdict).toBe('unevaluated')
-		expect(rollUp(['holds', 'declined', 'known-failing']).verdict).toBe('declined')
-		expect(rollUp(['holds', 'known-failing']).verdict).toBe('known-failing')
+		expect(rollUp(['holds', 'unevaluated', 'known-issue']).verdict).toBe('unevaluated')
+		expect(rollUp(['holds', 'declined', 'known-failing']).verdict).toBe('known-failing')
+		expect(rollUp(['holds', 'declined']).verdict).toBe('declined')
 		expect(rollUp(['holds', 'holds']).verdict).toBe('holds')
+	})
+	it('E1: R174: the verdicts are the seven E1 names, in its order, and no other word is one', () => {
+		expect(VERDICTS).toEqual(['strained', 'flaky', 'unevaluated', 'known-issue', 'known-failing', 'declined', 'holds'])
+		expect(VERDICTS.every(isVerdict)).toBe(true)
+		expect(isVerdict('maybe')).toBe(false)
 	})
 	it('E1: R174: order does not change the result', () => {
 		expect(rollUp(['holds', 'strained']).verdict).toBe(rollUp(['strained', 'holds']).verdict)
@@ -26,6 +31,10 @@ describe('roll-up (R174, R181, C17)', () => {
 	it('E2: R181: known-failing and known-issue together roll up to known-issue', () => {
 		expect(rollUp(['known-failing', 'known-issue']).verdict).toBe('known-issue')
 		expect(rollUp(['known-issue', 'known-failing', 'holds']).verdict).toBe('known-issue')
+	})
+	it('E2: R174: known-issue and declined together roll up to known-issue', () => {
+		expect(rollUp(['declined', 'known-issue']).verdict).toBe('known-issue')
+		expect(rollUp(['holds', 'known-issue', 'declined', 'known-failing']).verdict).toBe('known-issue')
 	})
 	it('E2: R174: known-issue alone rolls up to known-issue, above holds', () => {
 		expect(rollUp(['holds', 'known-issue']).verdict).toBe('known-issue')
@@ -50,11 +59,14 @@ describe('roll-up (R174, R181, C17)', () => {
 })
 
 describe('gate (K9, R112, R172, R173)', () => {
-	it('E5: K9: holds, known-failing, and known-issue pass', () => {
-		for (const v of ['holds', 'known-failing', 'known-issue'] as const) expect(passesGate(v)).toBe(true)
+	it('E5: K9: holds, known-failing, known-issue, and declined pass', () => {
+		for (const v of ['holds', 'known-failing', 'known-issue', 'declined'] as const) expect(passesGate(v)).toBe(true)
 	})
-	it('E6: K9: unevaluated, strained, flaky, and declined do not pass', () => {
-		for (const v of ['unevaluated', 'strained', 'flaky', 'declined'] as const) expect(passesGate(v)).toBe(false)
+	it('E5: K9, R177: a declined criterion does not block the gate', () => {
+		expect(gate(['holds', 'declined'])).toEqual({ passes: true, blocking: [] })
+	})
+	it('E6: K9: unevaluated, strained, and flaky do not pass', () => {
+		for (const v of ['unevaluated', 'strained', 'flaky'] as const) expect(passesGate(v)).toBe(false)
 	})
 	it('E6: R172: a flaky criterion blocks the gate', () => {
 		expect(gate(['holds', 'flaky'])).toEqual({ passes: false, blocking: ['flaky'] })
@@ -65,14 +77,18 @@ describe('gate (K9, R112, R172, R173)', () => {
 	it('E5: K9: an empty gate passes', () => {
 		expect(gate([]).passes).toBe(true)
 	})
-	it('E6: K9: every verdict is known', () => {
-		expect(VERDICTS.every(isVerdict)).toBe(true)
-		expect(isVerdict('maybe')).toBe(false)
+	it('E6: K9: a gate with strained, flaky, or unevaluated fails and names each of them', () => {
+		expect(gate(['holds', 'strained', 'declined', 'flaky', 'unevaluated'])).toEqual({
+			passes: false,
+			blocking: ['strained', 'flaky', 'unevaluated'],
+		})
+		for (const v of ['strained', 'flaky', 'unevaluated'] as const)
+			expect(gate(['holds', v])).toEqual({ passes: false, blocking: [v] })
 	})
 })
 
-describe('already failing (R13, R103, R176, R203, R210)', () => {
-	it('E8: R103: a strained or known-failing base means the failure was already there', () => {
+describe('already failing (R13, R176, R203, R210)', () => {
+	it('E8: R13: a strained or known-failing base means the failure was already there', () => {
 		for (const base of ['known-failing', 'strained'] as const) expect(alreadyFailing(base, true)).toBe(true)
 	})
 	it('E7: R13: a base that held means the change caused the failure', () => {
@@ -156,8 +172,10 @@ describe('a whole gate in one call (E50, R177, R182)', () => {
 			{ verdict: 'known-issue', run: 'strained' },
 			{ verdict: 'holds', run: 'holds', cleared: 'known-issue' },
 		])
-		const declined = decideGate({ rows: [{ standing: 'declined', run: 'holds' }] })
-		expect(declined).toMatchObject({ passes: false, blocking: ['declined'] })
+		for (const run of ['holds', 'strained'] as const) {
+			const declined = decideGate({ rows: [{ standing: 'declined', run }], scriptPassed: true })
+			expect(declined).toMatchObject({ passes: true, blocking: [], rows: [{ verdict: 'declined', run }] })
+		}
 	})
 	it('E19: a row with no standing verdict takes the run', () => {
 		expect(decideGate({ rows: [{ standing: 'none', run: 'flaky' }] })).toMatchObject({

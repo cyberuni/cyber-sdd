@@ -36,10 +36,13 @@ function validate(key: ConfigKey, raw: unknown): { ok: true; value: number } | {
 	return { ok: false, reason: `unknown setting: ${key}` }
 }
 
-export function getConfig(key: ConfigKey, loc: ConfigLocation): { value: unknown; source: Source } {
+// E4, E6: a layer answers only with a valid value, and answers it in its typed form, so `"3"` reads as 3.
+export function getConfig(key: ConfigKey, loc: ConfigLocation): { value: number; source: Source } {
 	for (const where of ['repo', 'user'] as const) {
 		const file = readFile(configPath(where, loc))
-		if (Object.hasOwn(file, key) && validate(key, file[key]).ok) return { value: file[key], source: where }
+		if (!Object.hasOwn(file, key)) continue
+		const v = validate(key, file[key])
+		if (v.ok) return { value: v.value, source: where }
 	}
 	return { value: DEFAULTS[key], source: 'default' }
 }

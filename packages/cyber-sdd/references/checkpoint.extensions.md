@@ -41,6 +41,8 @@ Run `<rules> save-facts <feature> --branch <the saved branch>`. When `checkedOut
    tell the Council and stop.
 3. List each known issue with its reason for the Council to pick up; list none when it has none.
 4. Continue from the checkpoint's next step, through the steps of `sdd` and the workflow the work was in.
+   The session changes no code or test itself: a next step that would change one goes through `sdd`'s step 6
+   readiness check, then the workflow (step 7).
 
 ## offer
 

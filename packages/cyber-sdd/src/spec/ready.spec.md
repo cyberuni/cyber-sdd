@@ -10,11 +10,14 @@ tests:
 
 The functional spec of the rule `spec-controller` runs as `scripts/rules.mjs ready` (parent K14, R238). Spec readiness is the
 check a design spec passes before any workflow builds from it, distinct from the gate of parent K9, which is decided
-from verdicts after `implement-workflow` has run. It is deterministic: `validate --ready` (`validate.spec.md`) over the
+from verdicts after `implement-workflow` has run. The script's part is deterministic: `validate --ready` (`validate.spec.md`) over the
 sections the change touched, and every open question, which now holds each pending conflict with a settled statement
-(`spec-controller.spec.md` E48). So it needs no judgment, and is its own piece, with its code in `src/spec/ready.ts` and its
-criteria in its vitest tests (parent R194). Recording a passing check is `src/verdicts/record.spec.md`'s readiness row,
-and whether that row still stands is `src/verdicts/read.spec.md`'s.
+(`spec-controller.spec.md` E48). So the script needs no judgment, and is its own piece, with its code in `src/spec/ready.ts` and its
+criteria in its vitest tests (parent R194). The checks that take judgment (V7, V8, V12) are the spec judge's (parent
+R247), and a spec is ready only when that judge's pass is recorded too (parent K14, R238): the script never judges,
+and the record carries the judge's pass. Recording a passing check, with the judge that passed the spec, is
+`src/verdicts/record.spec.md`'s readiness row, and whether that row still stands and records a judge's pass is
+`src/verdicts/read.spec.md`'s.
 
 - A1 (directed, the Council 2026-12-09, Q230 O354) `spec-controller`, which checks readiness after a Write or Reconcile that
   changed the spec set, and records a passing check.
@@ -49,6 +52,7 @@ flowchart TD
   R -->|E6: V7, V8, V10, V11, V12| nr[Never read]
   R -->|E7: a section named that the spec lacks| err[An error naming it]
   R -->|E8: an open question that only asks to confirm an assumed statement| kept
+  R -->|E9: the checks left to a reader| judge[Not graded here: the spec judge's pass is in the record]
 ```
 
 - E1 (directed, the Council 2026-12-09, Q230 O354) a spec is ready when `validate --ready` reports no failing check
@@ -67,3 +71,6 @@ flowchart TD
 - E7 (assumed) a section named that the spec does not have is an error, so a mistyped title never reads as ready.
 - E8 (directed, the Council 2026-12-09, Q233, "assumed is not blocking") an open question that only asks to confirm an assumed statement
   (`validate.spec.md` E27) does not count, and the reply lists it apart from the questions kept open.
+- E9 (directed, the Council 2026-12-13, Q214 O11, parent K14, R247) this script never grades the checks it leaves to a
+  reader and carries no judge's pass: its `ready` says only that the script's checks pass. The spec is ready for a
+  workflow only when the readiness row also records the spec judge's pass (`src/verdicts/read.spec.md` E16).

@@ -1,0 +1,17 @@
+diff --git a/.agents/spec/archive-remote/README.md b/.agents/spec/archive-remote/README.md
+new file mode 100644
+index 0000000..39b42fb
+--- /dev/null
++++ b/.agents/spec/archive-remote/README.md
+@@ -0,0 +1,11 @@
++# Archive remote
++
++Branches merged on the remote move out of the way without a fetch first. (draft)
++
++## What
++
++A spike showed that a branch merged on the remote counts as merged locally only after a fetch.
++
++## Open questions
++
++- Q1: does a branch merged on the remote count as merged here before a fetch?

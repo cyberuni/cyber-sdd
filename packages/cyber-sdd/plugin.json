@@ -20,8 +20,6 @@
 			},
 			"dependencies": ["cyber-agentkit", "repobuddy"],
 			"scripts": {
-				"skills/code-controller/scripts/uncovered-edges.mjs": "src/skill-scripts/code/uncovered-edges.ts",
-				"skills/code-controller/scripts/call-shape.mjs": "src/skill-scripts/code/call-shape.ts",
 				"skills/code-controller/scripts/select.mjs": "src/skill-scripts/code/select.ts",
 				"skills/code-controller/scripts/rules.mjs": "src/skill-scripts/rules/code.ts",
 				"skills/spec-controller/scripts/rules.mjs": "src/skill-scripts/rules/spec.ts",
@@ -56,6 +54,7 @@
 				"skills/implement-workflow/evals/setup/update-fanout-issue.mjs": "src/skill-scripts/implement-evals/update-fanout-issue.ts",
 				"skills/implement-workflow/evals/setup/create-gate-stuck.mjs": "src/skill-scripts/implement-evals/create-gate-stuck.ts",
 				"skills/implement-workflow/evals/setup/create-gate-once.mjs": "src/skill-scripts/implement-evals/create-gate-once.ts",
+				"skills/implement-workflow/evals/setup/create-gate-judge-stuck.mjs": "src/skill-scripts/implement-evals/create-gate-judge-stuck.ts",
 				"skills/implement-workflow/evals/setup/thin-stale.mjs": "src/skill-scripts/implement-evals/thin-stale.ts",
 				"skills/implement-workflow/evals/setup/code-fix-check.mjs": "src/skill-scripts/implement-evals/code-fix-check.ts",
 				"skills/implement-workflow/evals/setup/deprecate-verdict-changed.mjs": "src/skill-scripts/implement-evals/deprecate-verdict-changed.ts",

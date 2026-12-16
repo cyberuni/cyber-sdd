@@ -9,7 +9,7 @@ specifies from the spec alone. The build is the test: each place the builder has
 
 - **A spec folder:** preview it as it stands.
 - **A source document with no spec yet** (a design record, a brief): first draft the whole spec from it by
-  [Write](../SKILL.md#write) as a headless run, into a scratch folder, every child included. Link the source under
+  [Write](write.md) as a headless run, into a scratch folder, every child included. Link the source under
   References. When the source records its own research (an API check, prior art), link it as the research artifact;
   otherwise record `Research: skipped, preview`. Report what the spec drops from the source and what it adds: actors,
   paths that miss a goal, and decisions the source never made.

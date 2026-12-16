@@ -64,7 +64,7 @@ flowchart TD
   the same on every run.
 - E6 (assumed, from parent R221, R225): for each set asked, the result lists the workflows that own it, then those that
   only read it, each once with its role; `run` lists every workflow named, once, in that order.
-- E7 (assumed, from parent R225): a set that no workflow declares gets an empty list; what the entry point does with it
+- E7 (assumed, from parent R225, R257): a set that no workflow declares gets an empty list; what the entry point does with it
   is its own decision.
 - E8 (assumed): a call with no set is a usage error, exit 2.
 - E9 (assumed): the result is printed as JSON, and no file is written.

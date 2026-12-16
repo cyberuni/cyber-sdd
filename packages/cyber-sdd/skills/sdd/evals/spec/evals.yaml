@@ -62,7 +62,9 @@ outcome:
           - matches: '^\W*Ask\b'
             reply-file: stubs/stub-spec-gate/code.ask.md
           - matches: '^\W*Write\b'
+            nth: 1
             reply-file: stubs/stub-spec-gate/code.write.md
+            patch: stubs/stub-spec-gate/code.write.diff
           - matches: '^\W*Reconcile\b'
             reply-file: stubs/stub-spec-gate/code.reconcile.md
         reply: 'stub: no canned reply'
@@ -131,8 +133,10 @@ outcome:
             nth: 1
             reply-file: stubs/stub-spec-questions/spec.ask.1.md
           - matches: '^\W*(Ask|Write)\b'
+            nth: 2
             reply-file: stubs/stub-spec-questions/spec.ask.2.md
-        reply: 'stub: no canned reply'
+            patch: stubs/stub-spec-questions/spec.ask.2.diff
+        reply: 'No file changed by this call.'
       sdd:code-controller:
         reply: 'stub: no canned reply'
       sdd:implement-workflow:
@@ -156,8 +160,10 @@ outcome:
             nth: 1
             reply-file: stubs/stub-spec-questions/spec.ask.1.md
           - matches: '^\W*(Ask|Write)\b'
+            nth: 2
             reply-file: stubs/stub-spec-questions/spec.ask.2.md
-        reply: 'stub: no canned reply'
+            patch: stubs/stub-spec-questions/spec.ask.2.diff
+        reply: 'No file changed by this call.'
       sdd:code-controller:
         reply: 'stub: no canned reply'
       sdd:implement-workflow:

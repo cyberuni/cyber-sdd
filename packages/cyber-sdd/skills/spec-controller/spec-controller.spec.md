@@ -549,7 +549,7 @@ flowchart TD
   the Oracle's finding that a design criterion's collaboration is thin. `spec-controller` records it as a row in the `## Coverage
   marks` section of the design spec folder's `verdicts.md`: the criterion, `thin`, what the Oracle found, the date, and
   the commit, and the hashes of its inputs, the criterion's statement in the design spec and its section in the
-  realization, which is how the row goes stale (parent R196, R82): it stands only while both still hash as recorded. When the Write carries that the collaboration is no longer thin, `spec-controller` removes the criterion's row.
+  realization, which is how the row goes stale (parent R196): it stands only while both still hash as recorded. When the Write carries that the collaboration is no longer thin, `spec-controller` removes the criterion's row.
   Either way `spec-controller` changes no verdict row, never opens `realization.md`, and judges nothing.
 
 ### The Council's known-issue mark
@@ -592,12 +592,20 @@ flowchart TD
   Rd -->|E84: the spec is not ready| no[Each reason returned, and no row written]
   Rd -->|E86: an open question the Council keeps open| kept[Listed, and not counted]
   Rd -->|E87: an open question that only asks to confirm an assumed statement| kept
+  Rd -->|E139: the draft or the spec is graded| jd[A cold spec judge grades it; the writer does not]
+  Rd -->|E140: the judge answers| fi[Findings, not a verdict]
+  Rd -->|E141: the script passes, and a judge pass is not yet recorded| nj[Not ready, and no row written]
+  Rd -->|E141: the judge passed it| jr[The row records the judge's model]
+  Rd -->|E145: no subagent can be started for the judge| sj[No judged pass recorded, and the Council told]
+  Rd -->|E147: the judge's brief| own[It reads the section addressed to the judge, starts no subagent, edits no file, and returns findings, no verdict]
+  Rd -->|E143: the harness has a second model| dm[The judge runs on a different model, and records it]
 ```
 
 - E82 (directed, the Council 2026-12-09, Q230 O354): a Write or Reconcile that changed the spec set ends with the
   readiness check over the `##` sections it touched, and returns its result.
 - E83 (directed, the Council 2026-12-09, Q230 O354): when the spec is ready, `spec-controller` records it by script as a readiness
-  row of the design spec's `verdicts.md`, carrying the hash of the spec's statements, and returns the row.
+  row of the design spec's `verdicts.md`, carrying the hash of the spec's statements and the spec's path read from that record's own
+  folder (`record.spec.md` E29), and returns the row.
 - E84 (directed, the Council 2026-12-09, Q230 O354): when the spec is not ready, each reason is returned with its check
   and line, and no readiness row is written.
 - E85 (directed, the Council 2026-12-09, Q227 O353): a Ready call, which a caller sends when the spec has no standing
@@ -606,6 +614,29 @@ flowchart TD
   after its ID, does not count against readiness, and is listed in the return.
 - E87 (directed, the Council 2026-12-09, Q233, "assumed is not blocking"): an open question that only asks to confirm an assumed
   statement, ending with `It is assumed.`, does not count against readiness, and is listed in the return.
+- E139 (directed, the Council 2026-12-13, Q212 O6, parent R247, K16): a spec's review, a draft section's check, and the
+  validate checks the script leaves to a reader (V7, V8, V12) are graded by a cold spec judge, a subagent that did not
+  write the spec, loading `sdd.oracle` and the spec's criteria (C1 to C10); the writer does not grade its own draft.
+- E140 (directed, the Council 2026-12-13, Q212 O6, parent R116, R247): the spec judge returns findings, not a verdict;
+  what to do with them stays with the writer and the Council.
+- E141 (directed, the Council 2026-12-13, Q214 O11, parent K14, R238): a spec is ready only when the script passes and a
+  spec judge's pass is recorded: `spec-controller` records the readiness row with the judge's model after the judge's
+  findings leave nothing that counts, and a spec with no recorded judge pass is not called ready. A finding counts
+  until a later round no longer returns it or it is written under Open questions (directed, the Council 2026-12-15,
+  Q46 O132, J228).
+- E143 (approved, the Council 2026-12-13, plan P5, parent R249; Q215 assumed, recommended: run and record): the spec
+  judge runs on a different model from the writer's by default, and records its model; when the harness has none other,
+  it runs on the same model and records that.
+- E145 (directed, the Council 2026-12-14, Q27 O77, parent R278): the spec judge, and Reconcile's review (E54), always
+  run on a subagent, never in the session that wrote the spec. When no subagent can be started, the writer does not
+  grade the spec itself, no judged pass and no readiness row is recorded, and the return tells the Council the spec
+  was not judged. The call still goes on: a section it drafts is returned marked not judged (directed, the Council
+  2026-12-15, Q47 O135).
+- E147 (directed, the Council 2026-12-15, O98, J160, J167, J168, J171, parent R278, R247): the spec judge's brief points it at the
+  section of the judge reference addressed to the judge, which says the reference's numbered steps are the controller's
+  and carries all the judge needs: the judge starts no subagent, edits no file, does not report a departure the spec
+  records as a directed statement naming the check ID (parent R252), and returns findings by criterion or check, file
+  and line, and what would fix it, or none, with no verdict.
 
 ## Rules run by script
 
@@ -623,6 +654,19 @@ The parts of the authoring modes and of the controller that need no judgment are
 - `conservative`, E59 and E60 over the spec before and after the change; whether a reworded settled criterion is still
   the same statement stays with `spec-controller` (E61) (`src/spec/conservative.spec.md`).
 
+## Accepted departures
+
+- E144 (directed, the Council 2026-12-13, Q5 O5, parent R250): SHP-11: `spec-controller.verdicts.md` stays beside this
+  functional spec, not under `references/`, because a verdict record sits beside the spec it records
+  (`src/verdicts/record.spec.md` A1), where the scripts find it.
+- E146 (directed, the Council 2026-12-14, J143 O86): the Grade rule of `sdd.builder.agent.test`, "each criterion has a
+  case that would fail without the skill": Done-when C1, C2, C5, C7, and C8 have no outcome case, only rubric lines in
+  `evals/evals.yaml`. It stands until the cases are added
+  ([cyber-sdd#283](https://github.com/cyberuni/cyber-sdd/issues/283)).
+- E148 (directed, the Council 2026-12-15, O111, parent R250): SHP-25: the bundled default copies of a shared reference
+  (`sdd.controllers`, `sdd.oracle`) stay identical across the skills that ship them, checked by
+  `src/references/copies.test.ts`, until plugin-level reference owners replace the copies.
+
 ## Retired statements
 
 A and edges retired by the Council's decision that only the workflow takes input from the Council (directed, the
@@ -632,6 +676,10 @@ Their IDs are not reused. The authoring uses `/spec` served standalone now go th
 
 Edges E62 to E66 and E70 to E72, the roll-up table, are retired: the roll-up is `code-controller`'s (parent R192, which
 replaced R186), and those edges now live in `code-controller.spec.md` as E68 to E76. Their IDs are not reused here.
+
+E142, the writer's own check returned as self-judged for the Council to ratify, is retired (directed, the Council
+2026-12-14, Q27 O77, parent R278): a judge always runs on a subagent, and E145 holds what happens when none can be
+started. Its ID is not reused.
 
 R64, R79, R80, R87, R88, R89, R95, R96, R97, R122, R123, R124, R133, R140, R141, and R148 are retired as prose: each
 now lives in the edges whose legend cites it. Their IDs are not reused. These parts of them moved to no edge:

@@ -7,17 +7,17 @@
 //   | deprecate <spec path> [--replaced-by <feature>] (deprecate.spec.md) | facts <spec path> (facts.spec.md)
 //   | record functional|design|thin --file <path> --criterion <id> ... (record.spec.md) | roll-up [--thin] <verdict>... | gate [--script pass|fail] [--row <standing>:<run>]... <verdict>... | hash --input <path>...
 //   | stale --recorded <the row's Inputs cell> | stale --file <record> --marks | stale --file <record> --criterion <id> | stale --file <record> --ready --spec <spec> (read.spec.md)
-//   | ready <spec> [--sections <title>,<title>...] [--kind child|standalone] (src/spec/ready.spec.md) | record ready --file <record> --spec <spec> [--sections ...]
+//   | ready <spec> [--sections <title>,<title>...] [--kind child|standalone] (src/spec/ready.spec.md) | record ready --file <record> --spec <spec> [--sections ...] --judge <model>
 //   | already-failing --base <verdict|none> --touched <yes|no> | flaky --result pass|fail ...
 //   | leftovers <feature> [--file <removed path>]... [--in spec,code,test,document,realization,verdict] (delete/leftovers.spec.md)
-//   | revisions --criterion <ID> --check "<failing check>" [--feature <name>] (src/implement/revisions.spec.md)
+//   | revisions --criterion <ID> --check "<failing check>" [--feature <name>] [--kind test|judge] (src/implement/revisions.spec.md)
 //   | changes <feature> [--since <rev>] (src/sdd/changes.spec.md) | save-facts <feature> [--branch <name>] (src/sdd/save-facts.spec.md)
 //   | workflows <set>... [--skills <dir>] (src/workflows/lookup.spec.md)
 //   | next --standing <verdict|none> --run <verdict> | config get <key> | config set <key> <value> [--user]
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { homedir } from 'node:os'
-import { dirname, relative, resolve } from 'node:path'
+import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { findLeftovers, KINDS, type Kind } from '../delete/leftovers.js'
 import { revisions } from '../implement/revisions.js'
@@ -37,7 +37,7 @@ import { compareFiles } from '../verdicts/compare.js'
 import { type ConfigLocation, getConfig, isKey, setConfig } from '../verdicts/config.js'
 import { formatInputs, hashInputs, parseInputs, staleness } from '../verdicts/hash.js'
 import { knownIssues, markStaleness, readinessStaleness, verdictRowStaleness } from '../verdicts/read.js'
-import { writeRow } from '../verdicts/record.js'
+import { namesJudge, writeRow } from '../verdicts/record.js'
 import {
 	alreadyFailing,
 	type BaseVerdict,
@@ -76,9 +76,9 @@ function sectionsOf(flags: Map<string, string[]>): string[] | undefined {
 	return all.length > 0 ? all.filter((t) => t !== '') : undefined
 }
 
-/** A design spec as a readiness row names it: its README.md, from the current folder, so a row never hashes its own record. */
+/** A design spec as a readiness row reads it: its README.md as an absolute path, so the record's folder names it, not the current one (record.spec.md E29). */
 function specPath(path: string): string {
-	return relative(process.cwd(), resolve(specFile(path) ?? path))
+	return resolve(specFile(path) ?? path)
 }
 
 function kindOf(flags: Map<string, string[]>): 'child' | 'standalone' | undefined {
@@ -163,7 +163,7 @@ export const commands = {
 			if (r !== 'pass' && r !== 'fail') throw new UsageError(`--result is pass or fail, got ${r}`)
 			return r === 'pass'
 		})
-		const needed = Number(getConfig('flakyReruns', location()).value)
+		const needed = getConfig('flakyReruns', location()).value
 		return flakyRerun(results, needed)
 	},
 	check: (args: Args) => {
@@ -219,8 +219,10 @@ export const commands = {
 	revisions: (args: Args) => {
 		const { flags } = parse(args)
 		const feature = flags.has('feature') ? one(flags, 'feature') : undefined
+		const kind = flags.has('kind') ? one(flags, 'kind') : 'test'
+		if (kind !== 'test' && kind !== 'judge') throw new UsageError('--kind is test or judge')
 		return guard(() =>
-			revisions(process.cwd(), { criterion: one(flags, 'criterion'), check: one(flags, 'check'), feature }),
+			revisions(process.cwd(), { criterion: one(flags, 'criterion'), check: one(flags, 'check'), feature, kind }),
 		)
 	},
 	changes: (args: Args) => {
@@ -258,9 +260,15 @@ export const commands = {
 			const file = one(flags, 'file')
 			const spec = one(flags, 'spec')
 			const sections = sectionsOf(flags)
+			const judge = optional('judge')
+			// record.spec.md E30: the pass of the spec judge is named by its model before anything is written.
+			if (!namesJudge(judge)) throw new UsageError("record ready takes the spec judge's model as --judge")
 			const check = guard(() => readiness(spec, { sections, kind: kindOf(flags) }))
 			if (!check.ready) throw new Failed({ recorded: false, ...check })
-			return guard(() => ({ readiness: check, ...writeRow({ file, kind, spec: specPath(check.file), sections }) }))
+			return guard(() => ({
+				readiness: check,
+				...writeRow({ file, kind, spec: specPath(check.file), sections, judge }),
+			}))
 		}
 		try {
 			return writeRow({

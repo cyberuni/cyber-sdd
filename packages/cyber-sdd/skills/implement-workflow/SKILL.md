@@ -106,8 +106,8 @@ By what the caller sent, follow the file for the change as well, and the file fo
    the Oracle's thin mark when `verdicts.md` holds one: run `node <this skill's folder>/scripts/rules.mjs stale --file
    <the design spec's verdicts.md> --marks` (`src/verdicts/read.spec.md` E2, E3). It drops each stale mark row and
    prints `ask`, the marks that stand, such as `thin: R1`: add it to the Ask, and add nothing when it is empty. When `stale` prints no `ask`, or fails, such as with `no record`, add no mark: never take one from the finding or from `spec-controller`'s reply. Report
-   the verdicts as `code-controller` returns them. A failure already there at the change's base is reported apart and does not
-   block. A piece the judge finds fault with is `strained` and blocks as a failed criterion does (E153). On a failure, or when the caller sent the Council's `known-issue` mark of a criterion, follow
+   the verdicts as `code-controller` returns them. A failure already there at the change's base, a judge's fault included, is reported apart
+   and does not block. Any other piece the judge finds fault with is `strained` and blocks as a failed criterion does (E153). On a failure, or when the caller sent the Council's `known-issue` mark of a criterion, follow
    the gate file the table above names.
 4. **Carry the verdicts up.** Take each design criterion's verdict exactly as `code-controller` returned it: run no test, roll
    nothing up, and change or question no verdict.
@@ -122,7 +122,7 @@ By what the caller sent, follow the file for the change as well, and the file fo
    carrying the intent and references to its criteria, and none of its files change.
 6. **Review across features.** Have the Oracle review every feature the change touched, across sets, with the
    `sdd.oracle` instructions: a cold reader, a fresh subagent that did not write the work, never the session that wrote it (E152). Route each finding back as
-   reconcile work through step 2, or to the caller for the Council when a settled statement is involved. A finding on what the change itself added or changed is within the change and goes back as reconcile work, even when an older feature shows the same gap; that older gap is reported apart. A finding
+   reconcile work through step 2, or to the caller for the Council when a settled statement is involved. A finding on what the change itself added or changed is within the change and goes back as reconcile work, even when an older feature shows the same gap; that older gap is reported apart, and goes to the caller for the Council when it involves a settled statement. A finding
    that a collaboration is thin goes to `spec-controller` as a Write, which records the mark row in `verdicts.md`; then ask `code-controller` again as step 3 says, adding the marks `rules.mjs stale --marks` prints, and none when it prints none. When a revised collaboration is no longer found thin, send that to `spec-controller` as a Write, which removes
    the row, ask `code-controller` for the verdict again without the mark, send the new verdict to `spec-controller` as a Write, and run step 4
    again.
@@ -133,7 +133,7 @@ By what the caller sent, follow the file for the change as well, and the file fo
      gate ran and the design spec gate did not (`implement-workflow.spec.md` E10);
    - the unsettled statements the result rests on, as one list: every tentative one first, then the induced and
      assumed ones, each with its ID and state;
-   - the Oracle's findings, every statement overridden, or that none was, and every statement revised after a failed verdict;
+   - the Oracle's findings, every statement overridden, or that none was, and every statement revised during the run, with what led to it, such as a failed verdict, a Reconcile, or a finding;
    - each known issue with the Council's reason, in its words, and the controller that recorded the mark (it passes the gate), and
      each `flaky` criterion (it does not pass);
    - the features recorded as issues, and what only the Council can answer.

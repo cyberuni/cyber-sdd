@@ -309,11 +309,12 @@ flowchart TD
 
 - E22 (directed, P27, from R121): a finding is routed back as reconcile work, except a thin collaboration (E109).
 - E23 (directed, P27, from R121, parent R53): a finding that involves a settled statement goes to the Council.
-- E24 (induced, from the implement design spec's R102, parent R13): a failure against the purpose that was already
-  there before the change is reported apart and does not block the gate.
+- E24 (induced, from the implement design spec's R102, parent R13; revised by an agent, the Council 2026-12-16, Q52, J239): a
+  failure against the purpose that was already there before the change, a judge's fault on it included, is reported
+  apart and does not block the gate.
 - E25 (approved, from parent R13, R105): the change is charged only with the failures it caused.
 - E152 (induced, from parent R248, R105, R230; plan P4: "Oracle is always cold"): the Oracle is always a cold reader that did not write the work it reviews: a fresh subagent, never the session that wrote it.
-- E151 (assumed, F211, from E22 and E25): a finding on what the change itself added or changed is within the change and goes back as reconcile work, even when an older feature shows the same gap, which is reported apart (E24); a fix the repository's own `sdd.oracle` rules ask for is not widening under the Scope check.
+- E151 (assumed, F211, from E22 and E25): a finding on what the change itself added or changed is within the change and goes back as reconcile work, even when an older feature shows the same gap, which is reported apart (E24) and goes to the caller for the Council when it involves a settled statement (Q52, J240); a fix the repository's own `sdd.oracle` rules ask for is not widening under the Scope check.
 
 ### Gate verdicts
 
@@ -455,8 +456,8 @@ to it.
 
 - E33 (induced, from parent R23): the result of an update by code edit gives the statements that
   changed.
-- E34 (induced, from R127, parent R54): the hand-off lists every statement revised after a failed
-  verdict.
+- E34 (induced, from R127, parent R54; revised by an agent, the Council 2026-12-16, Q52, J238): the hand-off lists
+  every statement revised during the run, with what led to it, such as a failed verdict, a Reconcile, or a finding.
 - E94 (induced, from parent R173, and parent G6): the hand-off lists each known issue with the
   Council's reason, as passing the gate.
 - E95 (induced, from parent R172, and parent G6): the hand-off names each flaky criterion as not

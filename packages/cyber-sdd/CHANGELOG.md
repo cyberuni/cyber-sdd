@@ -1,5 +1,23 @@
 # cyber-sdd-2
 
+## 0.5.0
+
+### Minor Changes
+
+- 9e631c8: `select.mjs --trace <feature>` checks that each criterion in force under a design spec's Criteria has a collaboration graph in its realization or is listed under the realization's `## Untraced`, one `- <feature>#R<n>` per line, and that no graph or entry names a criterion that is not in force. The repository's verify runs it over the spec root as `check:trace`.
+- 333b9ec: `/sdd save` and `/sdd resume` now redirect to `/repobuddy:checkpoint save|resume`. The SDD logic they need moved into a `checkpoint.extensions` reference, and the `sdd` skill's description no longer claims save or resume.
+
+### Patch Changes
+
+- e3ae254: A criterion the Council declined now passes the gate, as a known issue does (root spec K9): `rules.mjs gate` no longer lists `declined` among the blocking verdicts, a `--row declined:<run>` passes whatever the run gave, and a design criterion that rolls up to `declined` passes. The runner still never gives `declined`; only the Council sets it.
+- 8b4ac5f: `record ready` no longer takes `--self-judged`: a readiness row names the spec judge by its model with `--judge`, and `--judge self-judged` is refused. A judge always runs on a subagent, so `stale --ready` no longer lets a row whose `Judge` cell reads `self-judged` stand: it is no judged pass, and the reply says to have the spec judged.
+- d7dbdf1: A design criterion's roll-up now ranks the verdicts that pass the gate by what still needs attention (root spec R174): `known-issue`, then `known-failing`, then `declined`. So `rules.mjs roll-up` over `known-issue` and `declined` reads `known-issue`, and over `known-failing` and `declined` reads `known-failing`. No gate result changes.
+- 300c3ba: `select.mjs --trace` with no feature key checks every design spec under `.agents/spec/`, each against its own realization, and `check:trace` runs it so. A spec with no realization fails on each criterion in force, and a realization section that holds no edge is a problem of its own, even when its criterion is listed under `## Untraced`. `select.mjs --trace <feature>` still checks one spec.
+- 79b150a: `code-controller`'s Write removes a design criterion's entry from the realization's `## Untraced` list when it writes that criterion's collaboration graph, so `check:trace` no longer fails on a criterion both graphed and listed.
+- 74af4a4: `code-controller`'s Write now runs `select.mjs --trace <feature>` beside its `--check` and fixes each problem before it returns, so every criterion in force has a collaboration graph or an `## Untraced` entry in any project that uses SDD, not only where verify runs `check:trace` (root spec R254).
+- b8c4d5c: `sdd`'s save and resume steps name the plugin's `checkpoint.extensions` reference by name instead of a path inside the skill that does not exist, so `skill check` no longer fails them on SHP-2.
+- 2a5cafa: `/sdd resume` now reconciles the changes since the save, through the controllers and the workflows they find, before it starts the checkpoint's next step.
+
 ## 0.4.0
 
 ### Minor Changes

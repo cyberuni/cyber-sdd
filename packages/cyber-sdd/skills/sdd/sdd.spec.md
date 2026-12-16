@@ -590,7 +590,10 @@ flowchart TD
   resume, and none is resumed before the answer.
 - E87 (induced, from R157, R158, the session spec's R47, R48, parent K7): after a resume, each statement the
   checkpoint records as settled is still settled, and the Council is asked nothing the checkpoint records as answered.
-- E88 (induced, from R157, the session spec's R47): the work continues from the checkpoint's next step.
+- E88 (induced, from R157, the session spec's R47; revised by an agent from the Council's decision F34 O158,
+  2026-12-16; was: the work continues from the checkpoint's next step.): the work continues from the checkpoint's
+  next step, and the session changes no code or test itself: a next step that would change one goes through the
+  readiness check (E147, E148), then the workflow the lookup finds.
 - E89 (induced, from R159, the session spec's R49, parent K9): the implementation controller induces statements from
   the changed code, which are reconciled with the spec as an edit of the implementation before the work continues, and
   each verdict whose record no longer matches (parent R58) runs again.

@@ -28,6 +28,8 @@ says.
    [update](update.md) does for an edit of the implementation, and run the workflows as `SKILL.md`'s steps 6 and 7 say. Run again each verdict whose row no longer
    stands, as `rules.mjs stale --file <record> --criterion <ID>` decides (`src/verdicts/read.spec.md` E1). When the changes already complete the next step, tell the Council and stop.
 5. **Continue** from the checkpoint's next step, through the steps of `SKILL.md` and the workflow the work was in.
+   The session changes no code or test itself: a next step that would change one goes through `SKILL.md` step 6's
+   readiness check, then the workflow (step 7).
 
 ## Done when
 

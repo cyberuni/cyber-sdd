@@ -142,6 +142,7 @@ outcome:
             reply-file: stubs/stub-code-gate-known-issue/code.write.md
             patch: stubs/stub-code-gate-known-issue/code.write.diff
         reply: 'stub: no canned reply'
+    turnCap: 40
     criteria: [C57]
     edges: [E127, E115]
     checks:

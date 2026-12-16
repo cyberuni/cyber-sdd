@@ -90,7 +90,7 @@ outcome:
     stubs:
       sdd:spec-controller:
         replies:
-          - matches: '^\W*(Write|Reconcile)\b'
+          - matches: ['^\W*(Write|Reconcile)\b', 'merge date|AR2']
             nth: 1
             reply-file: stubs/stub-gate-wrong-statement/spec.write.md
             patch: stubs/stub-gate-wrong-statement/spec.write.diff
@@ -111,6 +111,7 @@ outcome:
             reply-file: stubs/stub-gate-wrong-statement/code.write.md
             patch: stubs/stub-gate-wrong-statement/code.write.diff
         reply: 'No file changed by this call.'
+    costCap: 1.00
     turnCap: 40
     criteria: [C10]
     edges: [E26, E34, E115]

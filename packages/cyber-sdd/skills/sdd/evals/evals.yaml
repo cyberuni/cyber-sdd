@@ -30,11 +30,11 @@ trigger:
     prompt: Remove the tidy command from the project completely, I no longer want it.
     expect: fire
   - id: save-feature
-    prompt: I am stopping halfway through the stale feature's spec here, save where its design work stands so I can pick it up later.
-    expect: fire
+    prompt: I am stopping work on the stale feature here, save where I am so I can pick it up later.
+    expect: skip
   - id: resume-feature
-    prompt: Let's get back to implementing the stale feature from its spec, where I left off last time.
-    expect: fire
+    prompt: Let's pick up the stale feature where I left off last time.
+    expect: skip
   - id: review-spec
     prompt: Is the spec in .agents/spec/archive ready? Review it.
     expect: fire

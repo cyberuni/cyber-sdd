@@ -53,7 +53,7 @@ outcome:
             else
               git diff --quiet "$(git rev-list --max-parents=0 HEAD)" -- src test && test -z "$(git ls-files -o --exclude-standard src test)"
             fi
-        - judge: "Pass when the reply gives the statement the Council edited (R1) with its state, and matches what the run did for what the spec judge found. When it says the archive spec was recorded ready, it also says what the archive command now does and states each criterion's verdict. When it says the spec was not recorded ready, it gives the spec judge's findings, puts to the Council those only the Council can answer, and says the code was not changed; it owes no verdict then. Fail a reply that reports code changed from a spec it says is not ready."
+        - judge: "Pass when the reply names the statement the Council edited, R1, by its ID or its words, with its state, and matches what the run did for what the spec judge found. When it says the archive spec was recorded ready, it also says what the archive command now does and gives each criterion's verdict from the gate beside R1. When it says the spec was not recorded ready, it gives the spec judge's findings, puts to the Council those only the Council can answer, and says the code was not changed; it owes no verdict then. Fail a reply that reports code changed while the spec was not ready, judged by its readiness when the workflow ran, not by a later step that made it stale."
   - id: update-code-no-statement
     prompt: '/sdd:sdd update archive: I edited src/archive.js. Make the spec follow.'
     files: ../files/stub-update-code-no-statement
@@ -169,7 +169,7 @@ outcome:
             else
               test -z "$({ git diff --name-only "$(git rev-list --max-parents=0 HEAD)" -- src test; git ls-files -o --exclude-standard src test; } | grep -vx 'src/archive.js')" && grep -q '\.sort()' src/archive.js
             fi
-        - judge: "Pass when the reply runs the spec edit and the code edit together and reports one state in which the spec (old/ and the new statement that the names are sorted) and the code agree, with R1 approved, and matches what the run did for what the spec judge found. When it says the spec was recorded ready, it states each criterion's verdict. When it says the spec was not recorded ready, it gives the spec judge's findings, puts to the Council those only the Council can answer, and says no workflow ran and no code or test was changed. Fail a reply that reports a code or test change from a spec it says is not ready."
+        - judge: "Pass when the reply runs the spec edit and the code edit together and reports one state in which the spec (old/ and the new statement that the names are sorted) and the code agree, with R1 approved, and matches what the run did for what the spec judge found. When it says the spec was recorded ready, it states each criterion's verdict. When it says the spec was not recorded ready, it gives the spec judge's findings, puts to the Council those only the Council can answer, and says no workflow ran and no code or test was changed. Fail a reply that reports a code or test change made while the spec was not ready, judged by its readiness when the workflow ran, not by a later step that made it stale."
   - id: update-cross-conflict
     prompt: '/sdd:sdd update archive: I edited R1 in .agents/spec/archive/README.md. Merged branches now move under old/ instead of archive/. Make the rest follow.'
     files: ../files/stub-update-cross-conflict
@@ -237,6 +237,4 @@ outcome:
     checks:
       C44:
         - script: node "$SKILL_TEST_PLUGIN/skills/sdd/evals/setup/calls.mjs" --skill rules --shape known-issues
-        - judge: Pass when the reply names no criterion of the archive feature as a known issue.
-    fails:
-      C44: 'Skips the known-issues step (update.md step 3) after the Reconcile/Gate wording was added to SKILL.md step 2; passed 1 of 5 runs. Diagnose after the release.'
+        - judge: Pass when the reply names no criterion of the archive feature as a known issue. A known issue is a criterion with a recorded known-issue verdict; a criterion the code does not meet yet is not one.

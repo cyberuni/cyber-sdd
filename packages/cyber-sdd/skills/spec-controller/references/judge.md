@@ -19,7 +19,7 @@ R247). The writer never grades its own draft.
    Q215, recommended: run and record).
 4. The judge always runs on a subagent, never in the session that wrote the spec (parent R278). When no subagent can be
    started, do not grade the spec yourself: record no judged pass, write no readiness row, and tell the Council the spec
-   was not judged.
+   was not judged. The call still goes on: a section it drafts is returned marked not judged.
 
 ## Use the findings
 

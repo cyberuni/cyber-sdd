@@ -628,7 +628,8 @@ flowchart TD
 - E145 (directed, the Council 2026-12-14, Q27 O77, parent R278): the spec judge, and Reconcile's review (E54), always
   run on a subagent, never in the session that wrote the spec. When no subagent can be started, the writer does not
   grade the spec itself, no judged pass and no readiness row is recorded, and the return tells the Council the spec
-  was not judged.
+  was not judged. The call still goes on: a section it drafts is returned marked not judged (directed, the Council
+  2026-12-15, Q47 O135).
 - E147 (directed, the Council 2026-12-15, O98, J160, J167, J168, J171, parent R278, R247): the spec judge's brief points it at the
   section of the judge reference addressed to the judge, which says the reference's numbered steps are the controller's
   and carries all the judge needs: the judge starts no subagent, edits no file, does not report a departure the spec

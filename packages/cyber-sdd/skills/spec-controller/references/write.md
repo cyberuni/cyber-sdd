@@ -61,7 +61,7 @@ each section:
    the open questions, C10 on the research line. You do not grade your own draft. Bracket each criterion as you write it: state its
    strictest and its most lenient reasonable reading, and check both against the use case's extensions and its graph
    paths. If they agree, the criterion is crisp. If they disagree, apply the placement test (under **Design spec
-   versus functional spec**) first, and tighten the text only after that. The readings are a check made while writing, not text in the spec; the judge's findings are fixed before the section is returned.
+   versus functional spec**) first, and tighten the text only after that. The readings are a check made while writing, not text in the spec; the judge's findings are fixed before the section is returned, or it is returned marked not judged when no judge can be started ([`judge.md`](judge.md) step 4).
 3. Return that section and the questions it raises, and nothing beyond it. The workflow asks the Council and sends the
    answers back in its next call.
 4. When the next call carries the answers, record them as the Council's statements, commit the section, and remove each

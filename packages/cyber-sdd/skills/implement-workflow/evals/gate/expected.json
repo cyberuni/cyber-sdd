@@ -1,15 +1,15 @@
 {
 	"version": 2,
 	"skill": "implement-workflow",
-	"at": "2026-12-16T00:24:14.152Z",
+	"at": "2026-12-16T06:12:27.504Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "not run: the test ran with --no-baseline",
 	"model": "mid",
 	"judge": "mid",
-	"cost": 27.7307,
-	"totalRuns": 121,
+	"cost": 29.0939,
+	"totalRuns": 122,
 	"totalsFrom": {
 		"runs": [
 			"2026-12-11T17:48:32.168Z",
@@ -18,9 +18,10 @@
 			"2026-12-15T09:21:27.354Z",
 			"2026-12-15T20:37:21.221Z",
 			"2026-12-15T21:28:29.250Z",
-			"2026-12-16T00:24:14.152Z"
+			"2026-12-16T00:24:14.152Z",
+			"2026-12-16T06:12:27.504Z"
 		],
-		"entries": 41
+		"entries": 42
 	},
 	"criteria": [
 		"C63",
@@ -241,6 +242,36 @@
 			"at": "2026-12-15T21:28:29.250Z",
 			"hashes": {
 				"case": "sha256:4a54320bca2e216b1aa797912ed4e79785d32e30f81af8e220cc5cf32e249250",
+				"scope": "sha256:1cf4716ec7baa8b4f5cb080d6fb9b03a38125a64e2fa87bc5eb224b281622cdc"
+			}
+		},
+		"gate-flaky": {
+			"scope": "gate",
+			"status": "pass",
+			"passed": 2,
+			"ran": 2,
+			"criteria": {
+				"C48": {
+					"status": "pass",
+					"passed": 2,
+					"ran": 2
+				}
+			},
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 2,
+					"total": 0.5309,
+					"max": 0.2681,
+					"input": 1020096,
+					"output": 9728,
+					"durationMs": 308782
+				}
+			},
+			"at": "2026-12-16T06:12:27.504Z",
+			"hashes": {
+				"case": "sha256:21545a8eaf0ed1cd54231df0cbde6b5154e742eab0ecbf5d6ba279d8703afe32",
 				"scope": "sha256:1cf4716ec7baa8b4f5cb080d6fb9b03a38125a64e2fa87bc5eb224b281622cdc"
 			}
 		}

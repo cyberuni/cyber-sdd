@@ -1,26 +1,25 @@
 {
 	"version": 2,
 	"skill": "sdd",
-	"at": "2026-12-15T08:09:44.321Z",
+	"at": "2026-12-16T19:40:02.327Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "not run: the test ran with --no-baseline",
 	"model": "mid",
 	"judge": "mid",
-	"cost": 44.5835,
+	"cost": 42.6993,
 	"totalRuns": 237,
 	"totalsFrom": {
 		"runs": [
 			"2026-12-12T05:33:28.472Z",
 			"2026-12-12T05:59:01.863Z",
 			"2026-12-12T06:11:07.203Z",
-			"2026-12-12T06:12:46.830Z",
 			"2026-12-15T07:34:32.977Z",
 			"2026-12-15T07:43:52.499Z",
 			"2026-12-15T07:58:44.173Z",
 			"2026-12-15T08:05:06.871Z",
-			"2026-12-15T08:09:44.321Z"
+			"2026-12-16T19:40:02.327Z"
 		],
 		"entries": 80
 	},
@@ -119,12 +118,12 @@
 		"delete-remove-alias": {
 			"scope": "delete",
 			"status": "pass",
-			"passed": 3,
+			"passed": 2,
 			"ran": 3,
 			"criteria": {
 				"C22": {
 					"status": "pass",
-					"passed": 3,
+					"passed": 2,
 					"ran": 3
 				},
 				"C60": {
@@ -138,16 +137,16 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.5968,
-					"max": 0.209,
-					"input": 1131292,
-					"output": 9871,
-					"durationMs": 91878
+					"total": 0.6296,
+					"max": 0.2171,
+					"input": 1284536,
+					"output": 9300,
+					"durationMs": 95050
 				}
 			},
-			"at": "2026-12-15T07:34:32.977Z",
+			"at": "2026-12-16T19:40:02.327Z",
 			"hashes": {
-				"case": "sha256:50b373b0127c6ac24090226c21478d2f6163dcd55f2ca349b8462f2404ff359e",
+				"case": "sha256:0c597754a6cc5aa2d411eb25561f94a2ac85eedaa8b44021c6516262e0f6b149",
 				"scope": "sha256:54ac00ce35a7b12758ade2eef49831dae39b50e6f278a5d0dba1e380c4613ce1"
 			}
 		},
@@ -214,12 +213,12 @@
 		"delete-deprecated": {
 			"scope": "delete",
 			"status": "pass",
-			"passed": 2,
+			"passed": 3,
 			"ran": 3,
 			"criteria": {
 				"C22": {
 					"status": "pass",
-					"passed": 2,
+					"passed": 3,
 					"ran": 3
 				}
 			},
@@ -228,16 +227,16 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.5721,
-					"max": 0.1982,
-					"input": 984096,
-					"output": 8961,
-					"durationMs": 79453
+					"total": 0.6144,
+					"max": 0.2085,
+					"input": 1229642,
+					"output": 8898,
+					"durationMs": 92733
 				}
 			},
-			"at": "2026-12-15T07:43:52.499Z",
+			"at": "2026-12-16T19:40:02.327Z",
 			"hashes": {
-				"case": "sha256:2bdc7d1cbf53f222cc7e898bd77f5c5aa6337f931bb9b7186a39144e6699845e",
+				"case": "sha256:4d8dc68f7b9cef11ccc681106bca42d56986c30ad7a58e2dddc8a7c2d45828be",
 				"scope": "sha256:54ac00ce35a7b12758ade2eef49831dae39b50e6f278a5d0dba1e380c4613ce1"
 			}
 		}

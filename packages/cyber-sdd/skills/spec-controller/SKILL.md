@@ -70,7 +70,7 @@ change of the spec's text only; never move the spec's scope without asking.
 Then present, in one message: what you changed across the rounds, grouped by criterion; the final pass or fail of each
 criterion with the line that still fails it; and the open questions that need the user, each with a recommendation. A
 reviewer asked only to judge, not to edit (a read-only review of someone else's spec), skips the iteration and reports
-what is wrong and what would fix it; it is the judge, and starts no second one. The judge always runs on a subagent
+the judge's findings from one round and what would fix each. The judge always runs on a subagent
 (parent R278): when none can be started, do not grade the spec yourself, record no judged pass, and tell the Council the
 spec was not judged.
 

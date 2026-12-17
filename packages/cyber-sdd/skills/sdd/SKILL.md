@@ -27,7 +27,8 @@ is part of what the Council said, not a command. Never pick a path by a verb or 
 ## Roles
 
 This skill talks to the Council: it asks the questions and records the answers. It writes no statement, no verdict
-record, and no mark itself, and judges no criterion.
+record, no mark, and no code or test itself, and judges no criterion. A change to code or a test goes through step 6's
+check, then a workflow (step 7).
 
 - The controllers hold the sets: `spec` the spec set, `code` the implementation set. They are the skills the
   `sdd.controllers` setting names, `sdd:spec-controller` and `sdd:code-controller` by default. Call each by exactly that name, never by a
@@ -122,7 +123,7 @@ Before reporting done, check each of these against the result. Report any that f
 - **C60.** The request was read as prose: no path was picked by a verb or a keyword in it, and only `save` and
   `resume` were taken as commands.
 - **C61.** Each controller was called by the name `sdd.controllers` gives, and this skill wrote no statement, verdict
-  record, or mark itself.
+  record, mark, code, or test itself.
 - **C62.** The workflows that ran were the ones `scripts/rules.mjs workflows` listed for the sets the intent touched,
   each loaded by the name `sdd.workflows` gives, and none ran before every set the change touched passed its check,
   the spec set its readiness: a set that failed its check ran no workflow, and its findings went to the Council.

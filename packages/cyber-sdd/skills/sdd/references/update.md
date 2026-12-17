@@ -3,6 +3,15 @@
 Read when the controllers' returns show the intent changes a feature the project has: the Council states the change
 in prose, or edited the feature's statements or its code beforehand and asks for the rest to follow.
 
+## Every reply
+
+Every reply this change gives the Council, wherever the run stops (a question, a conflict, a failed check, or the
+hand-off), lists the feature's known issues for the Council to pick up. When the feature has a spec folder, run `node
+<this skill's folder>/scripts/rules.mjs known-issues <path>...` over its verdict records, its design spec's folder and
+the folders of its functional specs (`src/verdicts/read.spec.md` E5 to E8) before the first reply, and list each
+criterion it prints, with its reason; list none when it prints none (`sdd.spec.md` E98, E99). A hand-off (`SKILL.md`
+step 9) also gives each criterion's verdict from the gate beside each statement the Council edited (E32).
+
 ## Find the feature
 
 1. **Take the feature.** With no feature named, ask the Council which feature, and stop.
@@ -12,10 +21,6 @@ in prose, or edited the feature's statements or its code beforehand and asks for
    the Council, write no file, and stop (`sdd.spec.md` E43). When it has an implementation and no spec folder, its
    first statements come from the implementation through `code-controller`'s Reconcile, placed as induced, and its purpose and
    goals go to the Council (E44).
-3. **List the known issues.** When the feature has a spec folder, run `node <this skill's folder>/scripts/rules.mjs
-   known-issues <path>...` over its verdict records, its design spec's folder and the folders of its functional specs
-   (`src/verdicts/read.spec.md` E5 to E8), and list each criterion it prints, with its reason, for the Council to pick
-   up. List none when it prints none (E98, E99).
 
 ## Find which end changed
 
@@ -54,14 +59,6 @@ and stop, writing no file, when any of these holds:
 Then send `spec-controller` the Write: each statement the Council edited is approved, and `spec-controller` revises each unsettled
 statement derived from it and records the override; a settled one goes to the Council (E53). Run the workflows as
 `SKILL.md`'s steps 6 and 7 say: once `spec-controller` returns the spec is ready (`sdd.spec.md` E142).
-
-The session changes no code or test itself: a change to one goes through `SKILL.md` step 6's readiness check, then
-the workflow (step 7).
-
-## Report
-
-At the hand-off (`SKILL.md` step 9), give each criterion's verdict from the gate beside each statement the Council
-edited (`sdd.spec.md` E32).
 
 ## Done when
 

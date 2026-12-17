@@ -12,9 +12,10 @@ implements:
 its intent, asks each set's controller what the intent implies for its set, and runs the workflows a lookup over their
 declarations lists (directed, the Council 2026-12-09, parent R227). `save` and `resume` are the only words it routes by.
 It is the one skill through which the Council reaches the workflows and controllers: it asks the questions and records
-the answers. It writes no statement
-itself and judges no criterion: `spec-controller` and `code-controller` hold the sets, and a workflow, such as `implement-workflow`, carries a change
-between them. (assumed, from parent R216, R221, R227)
+the answers. It writes no statement, no verdict record, no mark, and no code or test itself, and judges no criterion:
+`spec-controller` and `code-controller` hold the sets, and a workflow, such as `implement-workflow`, carries a change
+between them. (assumed, from parent R216, R221, R227; revised by an agent from the Council's decision F45,
+cyber-sdd#294, 2026-12-17)
 
 Its criteria are this skill's eval cases (parent R167), each naming the edges below it covers (parent R169). Each
 edge's legend bullet keeps the state and provenance of the statement it came from. The use cases and edges this skill
@@ -314,7 +315,7 @@ what only it knows: the Council's words it placed. (assumed, from parent R227)
 | Edge | The run | The reply also gives |
 | --- | --- | --- |
 | E31 | a new feature | each unsettled statement the feature rests on, tentative first, and each criterion placed from the Council's words, with its verdict |
-| E32 | an update by an edit of statements | each statement the Council edited, with its state, each criterion's verdict from the gate (`references/update.md` Report), and the unsettled statements the result rests on |
+| E32 | an update by an edit of statements | each statement the Council edited, with its state, each criterion's verdict from the gate (`references/update.md` Every reply), and the unsettled statements the result rests on |
 
 - E31 (induced, from parent R7, R59, parent R5, R57): the result of creating a feature names each
   unsettled statement it rests on, and each criterion placed from the Council's words with its verdict.

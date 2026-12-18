@@ -1,24 +1,25 @@
 {
 	"version": 2,
 	"skill": "code-controller",
-	"at": "2026-12-18T18:57:19.543Z",
+	"at": "2026-12-18T19:26:12.160Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "not run: the test ran with --no-baseline",
 	"model": "mid",
 	"judge": "mid",
-	"cost": 21.4486,
-	"totalRuns": 162,
+	"cost": 21.919,
+	"totalRuns": 165,
 	"totalsFrom": {
 		"runs": [
 			"2026-12-15T03:33:24.081Z",
 			"2026-12-15T06:46:19.019Z",
 			"2026-12-15T06:52:53.709Z",
 			"2026-12-15T06:57:05.918Z",
-			"2026-12-18T18:57:19.543Z"
+			"2026-12-18T18:57:19.543Z",
+			"2026-12-18T19:26:12.160Z"
 		],
-		"entries": 54
+		"entries": 55
 	},
 	"criteria": [
 		"C1",
@@ -1664,6 +1665,36 @@
 			"hashes": {
 				"case": "sha256:ab34755d58bb5cbd298a51d8225c91ba69e1b8a7909a3e5ae8b286cefc804dd8",
 				"scope": "sha256:709923c167c46e0b250817dd2ef66688e382a0b477c2af8c9248bb1902b8eb6c"
+			}
+		},
+		"write-adds-record-entry": {
+			"scope": "root",
+			"status": "pass",
+			"passed": 3,
+			"ran": 3,
+			"criteria": {
+				"C25": {
+					"status": "pass",
+					"passed": 3,
+					"ran": 3
+				}
+			},
+			"model": "mid",
+			"actualModel": "claude-sonnet-5-5",
+			"cost": {
+				"skill": {
+					"runs": 3,
+					"total": 0.4704,
+					"max": 0.1606,
+					"input": 536217,
+					"output": 8919,
+					"durationMs": 96956
+				}
+			},
+			"at": "2026-12-18T19:26:12.160Z",
+			"hashes": {
+				"case": "sha256:187e66592780e4bddd16974fb25a11efc14c9a92be77e3e4316bc3e7abe4693b",
+				"scope": "sha256:069fc4c2b40ce32e9baceb8c8bb445fd11da1f3d3e9ddfb6401221ccc23de5a0"
 			}
 		},
 		"write-revises-record-paragraph": {

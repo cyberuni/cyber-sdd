@@ -406,6 +406,10 @@ Record before 2026-12-18: (directed, the Council 2026-12-14, J141 O84)
 
 Record before 2026-12-18: (directed, the Council 2026-12-15, O111)
 
+## E154
+
+Directed by the Council's decision cyber-sdd#289 Q140 O351, 2026-12-18, on the cold judge's SHP-11 finding at revision 1 of the gate repair: `sdd.changes.md` and `sdd.verdicts.md` stay beside the spec they record (`src/spec/record.spec.md` E4, `src/verdicts/record.spec.md` A1), as `code-controller.spec.md` E131, `spec-controller.spec.md` E144, and `implement-workflow.spec.md` E155 accept for those skills.
+
 ## Section: SDD: the plugin's entry point
 
 Record before 2026-12-18: (directed, the Council 2026-12-08, parent R221) (directed, the Council 2026-12-09, parent R227) (assumed, from parent R216, R221, R227; revised by an agent from the Council's decision F45, cyber-sdd#294, 2026-12-17) on the line "`sdd` is the plugin's main entry point, `/sdd:sdd` (pnpm install: `pnpm-cyber-sdd-2-sdd`)…"

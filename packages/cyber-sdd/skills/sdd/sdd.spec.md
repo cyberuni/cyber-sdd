@@ -687,6 +687,10 @@ flowchart TD
 
 ## Accepted departures
 
+- E154 (directed) SHP-11: `sdd.verdicts.md` and `sdd.changes.md` stay beside this functional
+  spec, not under `references/`, because a verdict record and a statement record each sit beside the spec they record
+  (`src/verdicts/record.spec.md` A1, `src/spec/record.spec.md` E4), where the scripts find them.
+  <!-- ail id: E154; sdd.from: cyber-sdd#289 Q140 O351 -->
 - E152 (directed) SHP-22: the shared sections of `SKILL.md` link the references
   each workflow reads, though each is used by only some of the parts, so an edit to one makes every case stale. It
   stands until the references move into the parts that use them

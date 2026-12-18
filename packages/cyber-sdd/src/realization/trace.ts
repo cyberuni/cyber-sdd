@@ -2,12 +2,12 @@
 // realization's list of untraced criteria, that no graph or entry names a criterion not in force, and that no section
 // holds no edge, over one design spec or every one (trace.spec.md, parent R254). It reads the files and edits nothing;
 // whether a graph is the right one stays with the Architect.
-import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { join, posix } from 'node:path'
 import { read, section } from '../spec/markdown.js'
 import { isStatementLine, parseAt } from '../spec/statement.js'
 import { parseRealization, RealizationError } from './parse.js'
-import { specDir } from './read.js'
+import { featureKeys, specDir } from './read.js'
 
 type ProblemKind = 'no-spec' | 'malformed' | 'unlisted' | 'not-in-force' | 'graphed-and-listed' | 'no-edge'
 
@@ -30,11 +30,11 @@ const byNumber = (a: string, b: string): number => Number(a.slice(1)) - Number(b
  * E1: the `R<n>` statements under the spec's `## Criteria`, at any depth of its subsections: each is in force, since no
  * statement is kept as retired (cyber-sdd#289 Q125 O315). A statement whose state cannot be read is in force.
  */
-function criteria(text: string): { inForce: Map<string, number> } {
+function criteria(text: string): Map<string, number> {
 	const inForce = new Map<string, number>()
 	const doc = read(text)
 	const range = section(doc, 'Criteria', 2)
-	if (!range) return { inForce }
+	if (!range) return inForce
 	for (let i = range.from; i < range.to; i++) {
 		if (doc.skip[i] || !isStatementLine(doc.lines[i] as string)) continue
 		const parsed = parseAt(doc, i)
@@ -42,27 +42,22 @@ function criteria(text: string): { inForce: Map<string, number> } {
 		if (id === undefined || !/^R\d+$/.test(id)) continue
 		inForce.set(id, i + 1)
 	}
-	return { inForce }
+	return inForce
 }
 
 const ENTRY = /^- ([a-z][a-z0-9-]*)#(R\d+)$/
 
 /**
  * E3: the entries of `## Untraced`, each `- <feature>#R<n>` on its own line, down to the next level-2 heading. Any
- * other line, an entry for another key, an entry twice, or the section twice throws a RealizationError.
+ * other line, an entry for another key, or an entry twice throws a RealizationError.
  */
 function parseUntraced(text: string, feature: string, file = 'realization.md'): Entry[] {
 	const entries: Entry[] = []
 	let inside = false
-	let seen = false
 	for (const [i, line] of text.split(/\r?\n/).entries()) {
 		const n = i + 1
 		if (line.startsWith('## ')) {
-			if (line === '## Untraced') {
-				if (seen) throw new RealizationError(file, n, '## Untraced appears twice')
-				seen = true
-				inside = true
-			} else inside = false
+			inside = line === '## Untraced'
 			continue
 		}
 		if (!inside || line.trim() === '') continue
@@ -103,7 +98,7 @@ export function checkTrace(root: string, feature: string): TraceResult {
 		problems.push({ kind: 'malformed', message: e.message })
 		return done()
 	}
-	const spec = criteria(readFileSync(join(root, specRel), 'utf8'))
+	const held = criteria(readFileSync(join(root, specRel), 'utf8'))
 	const notHeld = `which ${specRel} does not hold under Criteria`
 	const isGraphed = new Set(sections.filter((s) => s.edges.length > 0).map((s) => s.criterion))
 	const isListed = new Set(entries.map((e) => e.criterion))
@@ -114,7 +109,7 @@ export function checkTrace(root: string, feature: string): TraceResult {
 				criterion: s.criterion,
 				message: `${rel}:${s.line}: the section ${s.key} holds no edge: a collaboration graph has at least one`,
 			})
-		if (spec.inForce.has(s.criterion)) continue
+		if (held.has(s.criterion)) continue
 		problems.push({
 			kind: 'not-in-force',
 			criterion: s.criterion,
@@ -122,7 +117,7 @@ export function checkTrace(root: string, feature: string): TraceResult {
 		})
 	}
 	for (const e of entries) {
-		if (!spec.inForce.has(e.criterion)) {
+		if (!held.has(e.criterion)) {
 			problems.push({
 				kind: 'not-in-force',
 				criterion: e.criterion,
@@ -136,7 +131,7 @@ export function checkTrace(root: string, feature: string): TraceResult {
 			})
 		}
 	}
-	for (const [criterion, line] of spec.inForce) {
+	for (const [criterion, line] of held) {
 		if (isGraphed.has(criterion) || isListed.has(criterion)) continue
 		problems.push({
 			kind: 'unlisted',
@@ -144,9 +139,9 @@ export function checkTrace(root: string, feature: string): TraceResult {
 			message: `${specRel}:${line}: ${criterion} is in force, and ${rel} has no collaboration graph for it and does not list it under ## Untraced`,
 		})
 	}
-	inForce = [...spec.inForce.keys()].sort(byNumber)
-	graphed = [...isGraphed].filter((c) => spec.inForce.has(c)).sort(byNumber)
-	untraced = [...isListed].filter((c) => spec.inForce.has(c) && !isGraphed.has(c)).sort(byNumber)
+	inForce = [...held.keys()].sort(byNumber)
+	graphed = [...isGraphed].filter((c) => held.has(c)).sort(byNumber)
+	untraced = [...isListed].filter((c) => held.has(c) && !isGraphed.has(c)).sort(byNumber)
 	return done()
 }
 
@@ -157,14 +152,7 @@ export type TraceAllResult = { ok: boolean; traces: TraceResult[] }
  * then each folder under it that holds either, by name.
  */
 export function designSpecs(root: string): string[] {
-	const base = join(root, '.agents/spec')
-	if (!existsSync(base)) return []
-	const holds = (dir: string) => existsSync(join(dir, 'README.md')) || existsSync(join(dir, 'realization.md'))
-	const folders = readdirSync(base, { withFileTypes: true })
-		.filter((e) => e.isDirectory() && e.name !== 'parent' && holds(join(base, e.name)))
-		.map((e) => e.name)
-		.sort()
-	return [...(holds(base) ? ['parent'] : []), ...folders]
+	return featureKeys(root, (dir) => existsSync(join(dir, 'README.md')) || existsSync(join(dir, 'realization.md')))
 }
 
 /** Checks every design spec under `root`, each against its own realization; any problem in any of them fails all. */

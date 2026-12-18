@@ -26,6 +26,8 @@ Record before 2026-12-18: (induced, from `select.ts`)
 
 Record before 2026-12-18: (induced, from parent R254)
 
+Revised at revision 2 of cyber-sdd#289 (the cold judge's finding at the gate after revision 1, spec text): the closing fragment "On the spec root that holds both `### UC*` and `### The plugin's use cases`." is now a sentence, "This holds on the spec root, where the criteria sit under both `### UC*` and `### The plugin's use cases`." What the statement says is unchanged.
+
 ## E2
 
 Record before 2026-12-18: (directed, the Council 2026-12-14, D7)

@@ -77,7 +77,7 @@ flowchart TD
 - E1 (induced) the criteria in force are the statements of the feature's design spec,
   `README.md` in the folder `check.spec.md` E10 names, whose ID is `R<n>`, that sit under its level-2 heading
   `## Criteria`, down to the next level-2 heading, at any depth of its subsections, and every one is in force, since no statement is kept as retired (cyber-sdd#289 Q125 O315).
-  On the spec root that holds both `### UC*` and `### The plugin's use cases`. A statement whose state cannot be read is in force.
+  This holds on the spec root, where the criteria sit under both `### UC*` and `### The plugin's use cases`. A statement whose state cannot be read is in force.
   <!-- ail id: E1; sdd.from: parent R254 -->
 - E2 (directed) a criterion is graphed when the realization has a section
   `## <feature>#R<n>`, as `select.spec.md` E12 to E15 read it, holding at least one edge; a section with no edge is no

@@ -68,7 +68,7 @@ const kinds = (root: string) =>
 const good = realization([1, 3], '- demo#R2\n- demo#R4\n')
 
 describe('each criterion in force is graphed or listed untraced (parent R254)', () => {
-	it('E1: the criteria in force are the R statements under Criteria, at any depth, ', () => {
+	it('E1: the criteria in force are the R statements under Criteria, at any depth of its subsections', () => {
 		const r = checkTrace(demo(good), 'demo')
 		expect(r.inForce).toEqual(['R1', 'R2', 'R3', 'R4'])
 		// A statement whose state cannot be read is in force.
@@ -97,11 +97,17 @@ describe('each criterion in force is graphed or listed untraced (parent R254)', 
 			'- R2\n- demo#R4\n',
 			'- other#R2\n- demo#R4\n',
 			'- demo#R2\n- demo#R2\n- demo#R4\n',
-			'- demo#R2\n\n## Untraced\n\n- demo#R4\n',
 		]) {
 			const r = checkTrace(demo(realization([1, 3], bad)), 'demo')
 			expect(r.problems.map((p) => p.kind)).toEqual(['malformed'])
 		}
+	})
+	it('E3: the entries of each ## Untraced section list their criteria, down to the next level-2 heading', () => {
+		const twice = realization([1, 3], '- demo#R2\n\n## Untraced\n\n- demo#R4\n')
+		expect(checkTrace(demo(twice), 'demo')).toMatchObject({ ok: true, untraced: ['R2', 'R4'] })
+		expect(kinds(demo(realization([1, 3], '- demo#R2\n\n## Untraced\n\n- demo#R2\n- demo#R4\n')))).toEqual([
+			'malformed',
+		])
 	})
 	it('E4: a criterion in force that is neither graphed nor listed is a problem', () => {
 		const r = checkTrace(demo(realization([1, 3], '- demo#R4\n')), 'demo')

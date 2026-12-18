@@ -12,6 +12,8 @@ Source: the cold judge's finding on `src/spec/resolve.ts` at the gate of cyber-s
 
 Revised by the agent at the same repair, from the cold judge's finding on `resolve.ts` (a statement departing from the code): E1 now says a commit hash is not all digits, which the code and its test already held.
 
+Revised at cyber-sdd#289 O3 (the Oracle's finding that a decision ID with a letter suffix, such as `F4b`, failed V2 and the migration dropped it from R254's sources): E1 now accepts one optional lowercase letter after the number, and the form is defined once, in `resolve.ts`, which the migration reads too.
+
 ## E2
 
 Source: the cold judge's finding on `src/spec/resolve.ts` at the gate of cyber-sdd#289 (F82): the piece had no functional spec. Induced from `idResolves` and the range check.

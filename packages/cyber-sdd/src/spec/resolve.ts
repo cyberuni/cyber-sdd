@@ -7,8 +7,8 @@ import { definedIds, ID, read } from './markdown.js'
 import { isRecordPath } from './record.js'
 
 export const SKIPPED = new Set(['node_modules', 'dist', '.git', '.turbo'])
-/** The ID prefixes that name a decision or a finding (R295): checked by form only. */
-const DECISION = '[QOPDFJ]\\d+'
+/** The form of a decision or a finding ID (R295, cyber-sdd#289 O3): a prefix, a number, and one optional lowercase letter, checked by form only. */
+export const DECISION = '[QOPDFJ]\\d+[a-z]?'
 const STATEMENT_ID = new RegExp(`^${ID}$`)
 const FILE_NAME = /\.(?:md|ts|mts|mjs|js|json|ya?ml|feature|diff|sh|txt)$/
 

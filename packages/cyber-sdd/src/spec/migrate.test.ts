@@ -143,6 +143,8 @@ describe('the migration into the annotated form (parent R283)', () => {
 			'`x.spec.md` E59',
 			'cyber-sdd#289 Q65 O189',
 		])
+		// a decision ID takes one optional lowercase letter (cyber-sdd#289 O3)
+		expect(map('directed', 'cyber-sdd#289 F4b, Q7').from).toEqual(['cyber-sdd#289 F4b', 'Q7'])
 		expect(map('induced', 'from `src/a.ts` keep and src/a.ts step 2').from).toEqual(['src/a.ts'])
 		expect(
 			map('induced', 'from [the code](src/a.ts#keep), [cyber-sdd#289](https://github.com/x/y/issues/289)').from,

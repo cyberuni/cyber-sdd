@@ -53,8 +53,8 @@ flowchart TD
   S -->|E8: a file or an item| pr[Its package root, or whether it is a bare statement ID]
 ```
 
-- E1 (induced) a decision or a finding ID (`Q`, `O`, `P`, `D`, `F`, or `J` and a number, alone, in a run such as `Q1 O2`, or after `<repository>#<number>`), a commit hash of 7 to 40 hexadecimal characters that is not all digits, an issue or pull request reference, a URL, and `Council <date>` resolve by their form, with nothing fetched, so a commit a squash merge leaves unreachable still resolves.
-  <!-- ail id: E1; sdd.from: src/spec/resolve.ts, parent R295 -->
+- E1 (induced) a decision or a finding ID (`Q`, `O`, `P`, `D`, `F`, or `J`, a number, and one optional lowercase letter such as `F4b`, alone, in a run such as `Q1 O2`, or after `<repository>#<number>`), a commit hash of 7 to 40 hexadecimal characters that is not all digits, an issue or pull request reference, a URL, and `Council <date>` resolve by their form, with nothing fetched, so a commit a squash merge leaves unreachable still resolves.
+  <!-- ail id: E1; sdd.from: src/spec/resolve.ts, parent R295, cyber-sdd#289 O3 -->
 - E2 (induced) a statement ID resolves when the spec, its parent, or its children define it; a wildcard such as `UC*` when any ID of that prefix is defined there; a range such as `R1 to R3` when both ends resolve; any other is no item of the spec, its parent, or its children, and the reason says so.
   <!-- ail id: E2; sdd.from: src/spec/resolve.ts, parent R295 -->
 - E3 (induced) an ID qualified by `parent`, a path, a file name, or the name of a spec resolves when that spec or file defines it; a qualifier that names no spec or file, and an ID that file does not define, each have a reason.

@@ -510,6 +510,17 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 - R301-E3 (induced) spec -> script `src/spec`: [deprecate UC1](../../src/spec/deprecate.spec.md#uc1--mark-a-features-design-spec-deprecated-a1). Tests: vitest tests `src/spec/deprecate.test.ts#E6`.
   <!-- ail id: R301-E3; sdd.from: src/spec/deprecate.ts -->
 
+## parent#R302
+
+- R302-E1 (induced) spec -> script `src/spec`: [statement UC2](../../src/spec/statement.spec.md#uc2--lint-a-spec-file-a1). Tests: vitest tests `src/spec/statement.test.ts#E20`.
+  <!-- ail id: R302-E1; sdd.from: src/spec/statement.ts -->
+- R302-E2 (induced) spec -> script `src/spec`: [statement UC2](../../src/spec/statement.spec.md#uc2--lint-a-spec-file-a1). Tests: vitest tests `src/spec/statement.test.ts#E26`.
+  <!-- ail id: R302-E2; sdd.from: src/spec/statement.ts -->
+- R302-E3 (induced) spec -> script `src/spec`: [migrate UC2](../../src/spec/migrate.spec.md#uc2--rewrite-every-spec-in-one-pass-a1-a2). Tests: vitest tests `src/spec/migrate.test.ts#E14`.
+  <!-- ail id: R302-E3; sdd.from: src/spec/migrate.ts -->
+- R302-E4 (induced) spec -> script `src/spec`: [deprecate UC1](../../src/spec/deprecate.spec.md#uc1--mark-a-features-design-spec-deprecated-a1). Tests: vitest tests `src/spec/deprecate.test.ts#E6`.
+  <!-- ail id: R302-E4; sdd.from: src/spec/deprecate.ts -->
+
 ## parent#R199
 
 - R199-E1 (induced) spec -> script `src/spec`: [statement UC1](../../src/spec/statement.spec.md#uc1--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E1`, `src/spec/statement.test.ts#E7`, `src/spec/statement.test.ts#E14`, `src/spec/statement.test.ts#E21`, `src/spec/statement.test.ts#E23`, `src/spec/statement.test.ts#E24`.

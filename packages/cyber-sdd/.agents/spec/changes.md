@@ -488,6 +488,8 @@ Record before 2026-12-18: (directed, agent choice accepted, Q135 D14; revised by
 
 Reworded by the agent after the Council's decision of 2026-12-18 on cyber-sdd#289 Q133, option O334 (R284): "a missing opt-in line (R284)" became "a missing opt-in (R284)", because the opt-in is no longer always a line. The list of statements that carry the annotation and the record (R279 to R289, R291 to R295, R299) also gained R301. Still directed; `cyber-sdd#289 Q133 O334` added to `sdd.from`.
 
+Citation updated by the agent: the list of statements that carry the annotation and the record gained R302, the statement split from R301 (the Oracle's finding O1 on cyber-sdd#289). No other word changed; still directed.
+
 ## R200
 
 Record before 2026-12-18: (directed, agent choice accepted, Q135 D15; serves R191; from UC*, G8, A4)
@@ -528,7 +530,13 @@ Revised by the agent, from the Council's words of 2026-12-18 on cyber-sdd#289 Q1
 
 ## R301
 
-Placed by the agent, induced from R284 and from cyber-agentkit 2.29.0's `instruction check` behavior reported in cyber-sdd#289 F84, as the agent decision cyber-sdd#289 F85, told to the Council on 2026-12-18: a file with front matter is opted in only by `metadata.ail`, and a leftover comment, or a value other than "1.0", does not opt it in. F84 is the finding of that behavior, F85 the decision drawn from it. It is induced because the behavior reported in F84 entails it: a file with front matter opted in only by a comment would be skipped by the AIL tools. The value rule, that only the YAML string "1.0" opts a file in and an unquoted number or other value does not, is the agent's own choice (cyber-sdd#289 F86, told to the Council), recorded alongside. Reason: this matches `instruction check`, so sdd never passes a file the AIL tools skip. Induced because no Council words settle it; the Council may overrule it.
+Placed by the agent, induced from R284 and from cyber-agentkit 2.29.0's `instruction check` behavior reported in cyber-sdd#289 F84, as the agent decision cyber-sdd#289 F85, told to the Council on 2026-12-18: a file with front matter is opted in only by `metadata.ail`, and a leftover comment does not opt it in. F84 is the finding of that behavior, F85 the decision drawn from it. It is induced because the behavior reported in F84 entails it: a file with front matter opted in only by a comment would be skipped by the AIL tools. Reason: this matches `instruction check`, so sdd never passes a file the AIL tools skip. Induced because no Council words settle it; the Council may overrule it.
+
+Split by the agent, from the Oracle's finding O1 on cyber-sdd#289: R301 held two things of different weight. The value rule, that only the YAML string "1.0" opts a file in, is not entailed by F84; it moved to R302, assumed, and `cyber-sdd#289 F86` left R301's `sdd.from`. State unchanged: induced.
+
+## R302
+
+Placed by the agent, split from R301 (the Oracle's finding O1 on cyber-sdd#289). The rule that only the YAML string "1.0" opts a file in, and that an unquoted `ail: 1.0` (a number) or any other value does not, is the agent's own strictness, told to the Council as cyber-sdd#289 F86; no Council words settle it, and F84 does not entail it. It is assumed, with nothing behind it but R284 and the wish that sdd never pass a file the AIL tools might skip; the Council may overrule it. The realization's R301 edges (R301-E1 to R301-E3, statement E20, migrate E14, deprecate E6) also carry R302; the code-controller splits the edges.
 
 ## R285
 
@@ -555,6 +563,8 @@ Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q73 O202, revise
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q84 O210, revised by the Council 2026-12-17, cyber-sdd#289 Q89 O222, revised by the agent, cyber-sdd#289 round 5 J248, revised by the agent, cyber-sdd#289 round 6 J265, revised by the agent, cyber-sdd#289 round 10 J301, revised by the agent, cyber-sdd#289 round 11 J325 J326, revised by the agent, cyber-sdd#289 round 12 J333, confirmed by the Council 2026-12-18, cyber-sdd#289 Q124 O313, revised by the agent, cyber-sdd#289 round 13 J345, revised by the Council 2026-12-18, cyber-sdd#289 Q125 O315, revised by the agent, cyber-sdd#289 round 16 J370; serves R199, R252; from UC*, G8, A4)
 
 Reworded by the agent after the Council's decision of 2026-12-18 on cyber-sdd#289 Q133, option O334 (R284): the exemption of the `<!-- ail 1.0 -->` opt-in line now also names the `metadata.ail` front matter key (R284, R301), so a statement that names that key is not failed under C4 or V7. Still directed; `cyber-sdd#289 Q133 O334` added to `sdd.from`.
+
+Citation updated by the agent: the exemption of the opt-in line and the `metadata.ail` key now reads (R284, R301, R302), since R302 was split from R301 (the Oracle's finding O1 on cyber-sdd#289). No other word changed; still directed.
 
 ## R292
 
@@ -1901,6 +1911,22 @@ Placed by the agent, induced from `src/spec/migrate.ts`, `withOptIn`, when it ga
 ## R301-E3
 
 Placed by the agent, induced from `src/spec/deprecate.ts`, `deprecate`, when it gave R301 its graph for the Council's decision cyber-sdd#289 Q133 O334 (revise R284 to opt such files in with `metadata.ail` front matter): deprecate UC1 adds the key and drops the comment when it creates front matter on a comment-only file. R199 and R291 stay untraced: R199 is the umbrella of the statement form, and R291 is the judges' exemption, which no piece here holds.
+
+## R302-E1
+
+Placed by the agent, induced from `src/spec/statement.ts`, `optedIn`, when it gave R302 its own graph, split from R301 (the Oracle's finding O1 on cyber-sdd#289): statement UC2 (lint) fails a file with front matter whose `metadata.ail` is an unquoted number or any value other than the string "1.0". The same test, E20, also checks R301's comment rule, so R301-E1 stays.
+
+## R302-E2
+
+Placed by the agent, induced from `src/spec/statement.ts`, `withOptIn`, when it gave R302 its own graph, split from R301 (the Oracle's finding O1 on cyber-sdd#289): statement UC2 writes the key as the quoted string "1.0" and turns an unquoted `ail: 1.0` into it, which test E26 checks.
+
+## R302-E3
+
+Placed by the agent, induced from `src/spec/migrate.ts`, `withOptIn`, when it gave R302 its own graph, split from R301 (the Oracle's finding O1 on cyber-sdd#289): migrate UC2 writes `metadata.ail: "1.0"` as a string, which test E14 checks beside R301's comment removal.
+
+## R302-E4
+
+Placed by the agent, induced from `src/spec/deprecate.ts`, `deprecate`, when it gave R302 its own graph, split from R301 (the Oracle's finding O1 on cyber-sdd#289): deprecate UC1 writes `metadata.ail: "1.0"` as a string when it creates front matter, which test E6 checks beside R301's comment removal.
 
 ## R295-E2
 

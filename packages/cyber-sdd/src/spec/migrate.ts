@@ -5,7 +5,7 @@ import { existsSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync 
 import { basename, dirname, join, relative, resolve } from 'node:path'
 import { ID, read } from './markdown.js'
 import { entryHeadings, isRecordPath, recordFileOf, recordSource, sectionHeading } from './record.js'
-import { isBareId, makeResolver, SKIPPED, specFiles } from './resolve.js'
+import { DECISION, isBareId, makeResolver, SKIPPED, specFiles } from './resolve.js'
 import {
 	closeOf,
 	FIELDS,
@@ -119,7 +119,7 @@ function topColon(s: string): number {
 
 const squash = (s: string): string => s.replace(/\s+/g, ' ').trim()
 const DATE = /\b\d{4}-\d{2}-\d{2}\b/
-const ID_TOKEN = new RegExp(`^(?:${ID}|[A-Z]{1,3}\\*)$`)
+const ID_TOKEN = new RegExp(`^(?:${ID}|${DECISION}|[A-Z]{1,3}\\*)$`)
 const ISSUE = /^[A-Za-z0-9_.-]+#\d+$/
 const FILE_NAME = /^[\w.@*-]+\.(?:md|ts|mts|mjs|js|json|ya?ml|feature|diff|sh|txt)$/
 /**
@@ -281,7 +281,7 @@ function mapSource(source: string, here: string, root: string): Item {
 			const near = tokens[j - 1] as string
 			const qualifier = kinds[j - 1] === 'word' && near !== 'parent' ? tokens.slice(i, j).join(' ') : near
 			const run = tokens.slice(j, end)
-			if (/^[QOPDFJ]\d+$/.test(run[0] as string)) values.push(`${qualifier} ${run.join(' ')}`)
+			if (DECISION_FORM.test(run[0] as string)) values.push(`${qualifier} ${run.join(' ')}`)
 			else {
 				// Each ID, with its range, takes the qualifier (E28).
 				for (let x = 0; x < run.length; x++) {
@@ -322,7 +322,8 @@ interface Mapped {
 	problems: string[]
 }
 
-const DECISION_TOKEN = /\b[QOPDFJ]\d+\b/
+const DECISION_FORM = new RegExp(`^${DECISION}$`)
+const DECISION_TOKEN = new RegExp(`\\b${DECISION}\\b`)
 
 /**
  * Maps the inside of an old parenthesis after its state (E4 to E11). `id` is the statement's ID, or undefined on a field

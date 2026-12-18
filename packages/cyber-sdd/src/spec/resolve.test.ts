@@ -31,6 +31,8 @@ describe('whether an item of sdd.from or sdd.serves resolves (parent R295)', () 
 			'Q1 O2',
 			'cyber-sdd#289 Q65 O189',
 			'F84',
+			'F4b',
+			'cyber-sdd#289 F4b O3',
 			'J12',
 			'deadbeef1',
 			'cyber-sdd#289',
@@ -125,6 +127,7 @@ describe('whether an item of sdd.from or sdd.serves resolves (parent R295)', () 
 		expect(isBareId('R12')).toBe(true)
 		expect(isBareId('E3-E1')).toBe(true)
 		expect(isBareId('Q12')).toBe(false)
+		expect(isBareId('F4b')).toBe(false)
 		expect(isBareId('src/a.ts')).toBe(false)
 	})
 })

@@ -1,0 +1,71 @@
+---
+implements:
+  - ../../.agents/spec/README.md
+  - ../../skills/spec-controller/spec-controller.spec.md
+tests:
+  - resolve.test.ts
+metadata:
+  ail: "1.0"
+---
+
+# Resolve: whether an item of `sdd.from` or `sdd.serves` names something
+
+The functional spec of the piece that decides whether an item of an annotation resolves to what it names (parent R295), with its code in `src/spec/resolve.ts` and its criteria in its vitest tests. Whether an item resolves needs no judgment, so it is one piece: the validation asks it for every item of every statement on every write, and the migration asks it for the items it writes and for which bare IDs name a statement rather than a decision, so neither spells the rule out again. It reads files and edits nothing; it fetches nothing.
+
+- A1 (induced) The validation and the migration of `spec-controller`, which ask whether an item of an annotation resolves, and which spec files a package holds.
+  <!-- ail id: A1; sdd.from: src/spec/resolve.ts, parent R295 -->
+
+## Use cases
+
+### UC1 — Decide whether an item resolves (A1)
+
+- **Trigger:** a tool has an item of `sdd.from` or `sdd.serves` of a spec file, and needs to know whether it names something that exists.
+- **Entry node:** `I` in the resolve flowchart.
+- **Entry points:** `makeResolver(root, removed).why(item, file)` in `src/spec/resolve.ts` (primary).
+- **Inputs:** the item as written, the spec file it is in, and the package root.
+- **Success:** nothing when the item resolves, or the reason it does not, which the validation names in its finding.
+- **serves:** parent#R295
+- **Extensions:** none, every item resolves or has a reason.
+
+### UC2 — Find the spec files and the package root (A1)
+
+- **Trigger:** a tool needs every spec file under a folder, the package root of a file, or whether an item is a bare statement ID.
+- **Entry node:** `S` in the resolve flowchart.
+- **Entry points:** `specFiles(root)`, `packageRootOf(file)`, and `isBareId(item)` in `src/spec/resolve.ts`.
+- **Inputs:** a folder, a file, or an item.
+- **Success:** the spec files of the folder, the nearest folder above the file that holds a `package.json`, or whether the item is a statement ID and no decision or finding.
+- **serves:** parent#R295
+- **Extensions:** none, a folder that does not exist holds no spec file.
+
+## Decision graph
+
+```mermaid
+flowchart TD
+  I([An item of sdd.from or sdd.serves])
+  I -->|E1: a decision, a finding, a commit, a reference, a URL, or Council and a date| fm[Resolves by its form, nothing fetched]
+  I -->|E2: an ID, a range, or a wildcard| id[Resolves when the spec, its parent, or its children define it]
+  I -->|E3: an ID qualified by a spec or a file| qf[Resolves when that spec or file defines it]
+  I -->|E4: a path| pa[Resolves when the file exists under the package root]
+  I -->|E5: anything else| no[Does not resolve, with its reason]
+  I -->|E6: an ID the migration removed| rm[Does not resolve]
+  S([A folder, a file, or an item])
+  S -->|E7: a folder| sf[Its spec files, in name order]
+  S -->|E8: a file or an item| pr[Its package root, or whether it is a bare statement ID]
+```
+
+- E1 (induced) a decision or a finding ID (`Q`, `O`, `P`, `D`, `F`, or `J` and a number, alone, in a run such as `Q1 O2`, or after `<repository>#<number>`), a commit hash of 7 to 40 hexadecimal characters that is not all digits, an issue or pull request reference, a URL, and `Council <date>` resolve by their form, with nothing fetched, so a commit a squash merge leaves unreachable still resolves.
+  <!-- ail id: E1; sdd.from: src/spec/resolve.ts, parent R295 -->
+- E2 (induced) a statement ID resolves when the spec, its parent, or its children define it; a wildcard such as `UC*` when any ID of that prefix is defined there; a range such as `R1 to R3` when both ends resolve; any other is no item of the spec, its parent, or its children, and the reason says so.
+  <!-- ail id: E2; sdd.from: src/spec/resolve.ts, parent R295 -->
+- E3 (induced) an ID qualified by `parent`, a path, a file name, or the name of a spec resolves when that spec or file defines it; a qualifier that names no spec or file, and an ID that file does not define, each have a reason.
+  <!-- ail id: E3; sdd.from: src/spec/resolve.ts, parent R295 -->
+- E4 (induced) a path resolves when the file exists under the package root, and has the reason that it is no file there when it does not.
+  <!-- ail id: E4; sdd.from: src/spec/resolve.ts, parent R295 -->
+- E5 (induced) an item that is none of these, or is empty, has the reason that it is neither an ID, a path, a decision, a commit, a reference, a URL, nor a Council date, or that it is empty.
+  <!-- ail id: E5; sdd.from: src/spec/resolve.ts, parent R295 -->
+- E6 (induced) an ID the migration is about to remove from a file (cyber-sdd#289 Q125 O315) no longer resolves there, though the file still holds it.
+  <!-- ail id: E6; sdd.from: src/spec/resolve.ts, cyber-sdd#289 Q125 O315 -->
+- E7 (induced) the spec files of a folder are every `*.spec.md` and every Markdown file under a `.agents/spec/` folder, in name order, with record files, the eval stubs under an `evals/` folder, and `node_modules`, `dist`, `.git`, and `.turbo` left out; a folder that does not exist holds none.
+  <!-- ail id: E7; sdd.from: src/spec/resolve.ts, parent R283 -->
+- E8 (induced) the package root of a file is the nearest folder above it that holds a `package.json`, or the file's own folder when none does; an item is a bare statement ID when it is a statement ID and not a decision or a finding (cyber-sdd#289 Q109 O273).
+  <!-- ail id: E8; sdd.from: src/spec/resolve.ts, cyber-sdd#289 Q109 O273 -->

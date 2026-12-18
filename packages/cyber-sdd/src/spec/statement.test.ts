@@ -257,6 +257,9 @@ describe('statement lines and their annotations (R199)', () => {
 		expect(withOptIn(done)).toBe(done)
 		expect(() => withOptIn(`---\nmetadata: x\n---\n${text}`)).toThrow('not a map')
 		expect(() => withOptIn(`---\nmetadata: [\n---\n${text}`)).toThrow('not valid YAML')
+		// a sequence, or an empty metadata, is no map either: the refusal is E26's, not the YAML library's
+		expect(() => withOptIn(`---\nmetadata: [a]\n---\n${text}`)).toThrow('not a map')
+		expect(() => withOptIn(`---\nmetadata:\n---\n${text}`)).toThrow('not a map')
 		// a fenced comment before the first heading is no opt-in and is not removed
 		const fenced = `---\nimplements: x\n---\n\`\`\`\n<!-- ail 1.0 -->\n\`\`\`\n\n${text}`
 		expect(withOptIn(fenced)).toBe(fenced.replace('implements: x\n', 'implements: x\nmetadata:\n  ail: "1.0"\n'))

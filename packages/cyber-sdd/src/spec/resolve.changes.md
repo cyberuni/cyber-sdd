@@ -1,0 +1,41 @@
+# Changes
+
+The record of the statements of `resolve.spec.md` (parent R295).
+
+## A1
+
+Source: the cold judge's finding on `src/spec/resolve.ts` at the gate of cyber-sdd#289 (F82): the piece had no functional spec. Placement: the actor, induced from the callers of `makeResolver` in `validate.ts` and `migrate.ts`.
+
+## E1
+
+Source: the cold judge's finding on `src/spec/resolve.ts` at the gate of cyber-sdd#289 (F82): the piece had no functional spec. Induced from the form checks at the top of `why`.
+
+Revised by the agent at the same repair, from the cold judge's finding on `resolve.ts` (a statement departing from the code): E1 now says a commit hash is not all digits, which the code and its test already held.
+
+## E2
+
+Source: the cold judge's finding on `src/spec/resolve.ts` at the gate of cyber-sdd#289 (F82): the piece had no functional spec. Induced from `idResolves` and the range check.
+
+## E3
+
+Source: the cold judge's finding on `src/spec/resolve.ts` at the gate of cyber-sdd#289 (F82): the piece had no functional spec. Induced from `qualified`.
+
+## E4
+
+Source: the cold judge's finding on `src/spec/resolve.ts` at the gate of cyber-sdd#289 (F82): the piece had no functional spec. Induced from the path check at the end of `why`.
+
+## E5
+
+Source: the cold judge's finding on `src/spec/resolve.ts` at the gate of cyber-sdd#289 (F82): the piece had no functional spec. Induced from the last line of `why` and its empty check.
+
+## E6
+
+Source: the cold judge's finding on `src/spec/resolve.ts` at the gate of cyber-sdd#289 (F82): the piece had no functional spec. Induced from the `removed` argument of `makeResolver`; the Council's decision on retired statements is cyber-sdd#289 Q125 O315.
+
+## E7
+
+Source: the cold judge's finding on `src/spec/resolve.ts` at the gate of cyber-sdd#289 (F82): the piece had no functional spec. Induced from `specFiles`, which `migrate.ts` held a second copy of until this change.
+
+## E8
+
+Source: the cold judge's finding on `src/spec/resolve.ts` at the gate of cyber-sdd#289 (F82): the piece had no functional spec. Induced from `packageRootOf` and `isBareId`; the Council's decision on bare IDs is cyber-sdd#289 Q109 O273.

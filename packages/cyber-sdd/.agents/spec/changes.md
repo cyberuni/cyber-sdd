@@ -1899,3 +1899,195 @@ Placed by the agent, induced from `src/spec/migrate.ts`, `withOptIn`, when it ga
 ## R301-E3
 
 Placed by the agent, induced from `src/spec/deprecate.ts`, `deprecate`, when it gave R301 its graph for the Council's decision cyber-sdd#289 Q133 O334 (revise R284 to opt such files in with `metadata.ail` front matter): deprecate UC1 adds the key and drops the comment when it creates front matter on a comment-only file. R199 and R291 stay untraced: R199 is the umbrella of the statement form, and R291 is the judges' exemption, which no piece here holds.
+
+## R295-E2
+
+Placed by the agent, induced from `src/spec/resolve.ts`, `makeResolver`, when it gave `resolve.spec.md` its criteria at the repair after the failed gate of cyber-sdd#289 (F82: the piece had no functional spec): resolve UC1 decides whether an item of `sdd.from` or `sdd.serves` resolves, which R295 requires.
+
+## R295-E3
+
+Placed by the agent, induced from `src/spec/resolve.ts`, `specFiles`, `packageRootOf`, and `isBareId`, when it gave `resolve.spec.md` its criteria at the repair after the failed gate of cyber-sdd#289 (F82): resolve UC2 finds the spec files the resolver looks an ID up in and the package root a path is relative to.
+
+## R199-E1
+
+Placed by the agent, induced from `src/spec/statement.ts`, when it gave R199 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): statement UC1 holds the criteria its tests name, which the functional specs cite as serving R199.
+
+## R199-E2
+
+Placed by the agent, induced from `src/spec/statement.ts`, when it gave R199 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): statement UC2 holds the criteria its tests name, which the functional specs cite as serving R199.
+
+## R199-E3
+
+Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R199 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the functional specs cite as serving R199.
+
+## R199-E4
+
+Placed by the agent, induced from `src/spec/validate.ts`, when it gave R199 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): validate UC1 holds the criteria its tests name, which the functional specs cite as serving R199.
+
+## R199-E5
+
+Placed by the agent, induced from `src/spec/facts.ts`, when it gave R199 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): facts UC1 holds the criteria its tests name, which the functional specs cite as serving R199.
+
+## R199-E6
+
+Placed by the agent, induced from `src/spec/ids.ts`, when it gave R199 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): ids UC1 holds the criteria its tests name, which the functional specs cite as serving R199.
+
+## R199-E7
+
+Placed by the agent, induced from `src/realization/parse.ts`, when it gave R199 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): select UC3 holds the criteria its tests name, which the functional specs cite as serving R199.
+
+## R199-E8
+
+Placed by the agent, induced from `src/realization/check.ts`, when it gave R199 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): check UC1 holds the criteria its tests name, which the functional specs cite as serving R199.
+
+## R279-E1
+
+Placed by the agent, induced from `src/spec/statement.ts`, when it gave R279 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): statement UC1 holds the criteria its tests name, which the functional specs cite as serving R279.
+
+## R279-E2
+
+Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R279 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the functional specs cite as serving R279.
+
+## R279-E3
+
+Placed by the agent, induced from `src/spec/facts.ts`, when it gave R279 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): facts UC1 holds the criteria its tests name, which the functional specs cite as serving R279.
+
+## R279-E4
+
+Placed by the agent, induced from `src/spec/conservative.ts`, when it gave R279 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): conservative UC1 holds the criteria its tests name, which the functional specs cite as serving R279.
+
+## R279-E5
+
+Placed by the agent, induced from `skills/spec-controller/spec-controller.spec.md E12`, when it gave R279 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): spec UC1 holds the criteria its tests name, which the functional specs cite as serving R279.
+
+## R280-E1
+
+Placed by the agent, induced from `src/spec/statement.ts`, when it gave R280 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): statement UC1 holds the criteria its tests name, which the functional specs cite as serving R280.
+
+## R280-E2
+
+Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R280 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the functional specs cite as serving R280.
+
+## R280-E3
+
+Placed by the agent, induced from `src/spec/ids.ts`, when it gave R280 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): ids UC1 holds the criteria its tests name, which the functional specs cite as serving R280.
+
+## R280-E4
+
+Placed by the agent, induced from `src/spec/validate.ts`, when it gave R280 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): validate UC1 holds the criteria its tests name, which the functional specs cite as serving R280.
+
+## R280-E5
+
+Placed by the agent, induced from `src/verdicts/hash.ts`, when it gave R280 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): hash UC1 holds the criteria its tests name, which the functional specs cite as serving R280.
+
+## R280-E6
+
+Placed by the agent, induced from `skills/spec-controller/spec-controller.spec.md E12`, when it gave R280 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): spec UC1 holds the criteria its tests name, which the functional specs cite as serving R280.
+
+## R281-E1
+
+Placed by the agent, induced from `src/spec/statement.ts`, when it gave R281 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): statement UC1 holds the criteria its tests name, which the functional specs cite as serving R281.
+
+## R282-E1
+
+Placed by the agent, induced from `src/spec/statement.ts`, when it gave R282 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): statement UC1 holds the criteria its tests name, which the functional specs cite as serving R282.
+
+## R282-E2
+
+Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R282 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the functional specs cite as serving R282.
+
+## R283-E1
+
+Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R283 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC1 holds the criteria its tests name, which the functional specs cite as serving R283.
+
+## R283-E2
+
+Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R283 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the functional specs cite as serving R283.
+
+## R283-E3
+
+Placed by the agent, induced from `src/spec/record.ts`, when it gave R283 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): record UC3 holds the criteria its tests name, which the functional specs cite as serving R283.
+
+## R283-E4
+
+Placed by the agent, induced from `src/spec/statement.ts`, when it gave R283 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): statement UC1 holds the criteria its tests name, which the functional specs cite as serving R283.
+
+## R283-E5
+
+Placed by the agent, induced from `src/spec/validate.ts`, when it gave R283 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): validate UC1 holds the criteria its tests name, which the functional specs cite as serving R283.
+
+## R283-E6
+
+Placed by the agent, induced from `skills/spec-controller/spec-controller.spec.md E150`, when it gave R283 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): spec UC9 holds the criteria its tests name, which the functional specs cite as serving R283.
+
+## R285-E1
+
+Placed by the agent, induced from `src/realization/check.ts`, when it gave R285 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): check UC1 holds the criteria its tests name, which the functional specs cite as serving R285.
+
+## R285-E2
+
+Placed by the agent, induced from `src/realization/parse.ts`, when it gave R285 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): select UC3 holds the criteria its tests name, which the functional specs cite as serving R285.
+
+## R285-E3
+
+Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R285 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the functional specs cite as serving R285.
+
+## R286-E1
+
+Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R286 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the functional specs cite as serving R286.
+
+## R286-E2
+
+Placed by the agent, induced from `src/spec/facts.ts`, when it gave R286 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): facts UC1 holds the criteria its tests name, which the functional specs cite as serving R286.
+
+## R287-E1
+
+Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R287 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the functional specs cite as serving R287.
+
+## R287-E2
+
+Placed by the agent, induced from `skills/spec-controller/spec-controller.spec.md E12`, when it gave R287 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): spec UC1 holds the criteria its tests name, which the functional specs cite as serving R287.
+
+## R288-E1
+
+Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R288 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the functional specs cite as serving R288.
+
+## R289-E1
+
+Placed by the agent, induced from `src/spec/statement.ts`, when it gave R289 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): statement UC1 holds the criteria its tests name, which the functional specs cite as serving R289.
+
+## R289-E2
+
+Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R289 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the functional specs cite as serving R289.
+
+## R293-E1
+
+Placed by the agent, induced from `skills/spec-controller/spec-controller.spec.md E149`, when it gave R293 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): spec UC1 holds the criteria its tests name, which the functional specs cite as serving R293.
+
+## R293-E2
+
+Placed by the agent, induced from `skills/spec-controller/spec-controller.spec.md E151`, when it gave R293 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): spec UC6 holds the criteria its tests name, which the functional specs cite as serving R293.
+
+## R293-E3
+
+Placed by the agent, induced from `skills/spec-controller/spec-controller.spec.md E153`, when it gave R293 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): spec UC9 holds the criteria its tests name, which the functional specs cite as serving R293.
+
+## R293-E4
+
+Placed by the agent, induced from `skills/code-controller/code-controller.spec.md E136`, when it gave R293 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): code UC2 holds the criteria its tests name, which the functional specs cite as serving R293.
+
+## R293-E5
+
+Placed by the agent, induced from `skills/code-controller/code-controller.spec.md E139`, when it gave R293 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): code UC4 holds the criteria its tests name, which the functional specs cite as serving R293.
+
+## R294-E1
+
+Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R294 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the functional specs cite as serving R294.
+
+## R294-E2
+
+Placed by the agent, induced from `skills/spec-controller/spec-controller.spec.md E12`, when it gave R294 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): spec UC1 holds the criteria its tests name, which the functional specs cite as serving R294.
+
+## R294-E3
+
+Placed by the agent, induced from `skills/code-controller/code-controller.spec.md E137`, when it gave R294 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): code UC2 holds the criteria its tests name, which the functional specs cite as serving R294.

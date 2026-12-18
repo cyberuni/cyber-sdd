@@ -1,7 +1,7 @@
 // The statement of parent R199 (statement.spec.md): the line `- <ID> (<state>) <text>` and the `ail` annotation under
 // it, `<!-- ail id: <ID>; sdd.from: <sources>; sdd.serves: <IDs>; sdd.why: <reason> -->`, their parse, the writing of an
 // annotation, and the lint of a file. It is the one reader of the form; no tool reads the old form (parent R283).
-import { parse, parseDocument } from 'yaml'
+import { isMap, parse, parseDocument } from 'yaml'
 import { type Doc, ID, isAnnotationLine, read } from './markdown.js'
 
 export { isAnnotationLine }
@@ -70,6 +70,8 @@ export type Parsed =
 			id?: string
 			/** The label of a use-case field bullet, such as `Trigger`; absent on a statement. */
 			field?: string
+			/** True on a line with a state and no ID that opens with it (E23): neither a statement nor a field bullet. */
+			bare?: true
 			state: string
 			text: string
 			from: string[]
@@ -245,16 +247,20 @@ export function writeAnnotation(a: Partial<Annotation>): string {
 	return parts.length === 0 ? '<!-- ail -->' : `<!-- ail ${parts.join('; ')} -->`
 }
 
-/** The end of the parenthesis that opens `rest` at index 1, read past nested parentheses and quotes; -1 when unclosed. */
-export function closeOf(rest: string): number {
+/**
+ * The end of the parenthesis that opens at index `open` of `rest` (1 when `rest` opens with a space), read past nested
+ * parentheses, quotes, and backticks; -1 when unclosed.
+ */
+export function closeOf(rest: string, open = 1): number {
 	let depth = 0
 	let quoted = false
-	for (let i = 1; i < rest.length; i++) {
+	let code = false
+	for (let i = open; i < rest.length; i++) {
 		const c = rest[i]
-		if (c === '"') quoted = !quoted
-		if (quoted) continue
-		if (c === '(') depth++
-		if (c === ')' && --depth === 0) return i
+		if (c === '`' && !quoted) code = !code
+		else if (c === '"' && !code) quoted = !quoted
+		else if (!quoted && !code && c === '(') depth++
+		else if (!quoted && !code && c === ')' && --depth === 0) return i
 	}
 	return -1
 }
@@ -269,7 +275,7 @@ export function parseStatement(line: string, annotation?: string): Parsed {
 	const b = s || f ? undefined : stateStart.exec(line)
 	if (!s && !f && !b) throw new Error(`not a statement line: ${line}`)
 	const heading = headingStart.test(line)
-	const id = s ? (heading ? (s[2] as string) : (s[2] as string)) : undefined
+	const id = s ? (s[2] as string) : undefined
 	const label = (id ?? (f ? (f[2] as string) : 'the line')) as string
 	const rest = b ? ` ${line.slice(line.indexOf('('))}` : (((s ?? f) as RegExpExecArray)[3] as string)
 	const bad = (reason: Reason, message: string): Parsed => ({ ok: false, id: label, reason, message })
@@ -380,9 +386,8 @@ export function withOptIn(text: string): string {
 	const y = parseDocument(doc.front)
 	if (y.errors.length > 0) throw new Error(`front matter is not valid YAML: ${y.errors[0]?.message}`)
 	if (!optedIn(doc)) {
-		const meta = y.get('metadata')
-		if (meta !== undefined && meta !== null && !(typeof meta === 'object' && 'items' in meta))
-			throw new Error('front matter has a metadata that is not a map')
+		const meta = y.get('metadata', true)
+		if (meta !== undefined && !isMap(meta)) throw new Error('front matter has a metadata that is not a map')
 		y.setIn(['metadata', 'ail'], OPT_IN_VALUE)
 	}
 	if (at >= 0) {

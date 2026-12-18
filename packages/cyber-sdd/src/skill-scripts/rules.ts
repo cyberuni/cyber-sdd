@@ -53,7 +53,6 @@ import {
 import { lookup, readDeclarations } from '../workflows/lookup.js'
 import { Failed, one, parse, UsageError } from './cli.js'
 
-/** A failure of a rule's own code (a missing file, a bad name) is the caller's usage error. */
 /** The mappings of a worklist, one JSON object a line (`migrate.spec.md` E33). */
 function readMappings(path: string): Mapping[] {
 	try {
@@ -66,6 +65,7 @@ function readMappings(path: string): Mapping[] {
 	}
 }
 
+/** A failure of a rule's own code (a missing file, a bad name) is the caller's usage error. */
 function guard<T>(run: () => T): T {
 	try {
 		return run()

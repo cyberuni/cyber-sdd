@@ -482,6 +482,10 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 
 - R295-E1 (induced) spec -> script `src/spec`: [validate UC1](../../src/spec/validate.spec.md#uc1--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E33`.
   <!-- ail id: R295-E1; sdd.from: src/spec/resolve.ts -->
+- R295-E2 (induced) spec -> script `src/spec`: [resolve UC1](../../src/spec/resolve.spec.md#uc1--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E1`, `src/spec/resolve.test.ts#E2`, `src/spec/resolve.test.ts#E3`, `src/spec/resolve.test.ts#E4`, `src/spec/resolve.test.ts#E5`, `src/spec/resolve.test.ts#E6`.
+  <!-- ail id: R295-E2; sdd.from: src/spec/resolve.ts -->
+- R295-E3 (induced) spec -> script `src/spec`: [resolve UC2](../../src/spec/resolve.spec.md#uc2--find-the-spec-files-and-the-package-root-a1). Tests: vitest tests `src/spec/resolve.test.ts#E7`, `src/spec/resolve.test.ts#E8`.
+  <!-- ail id: R295-E3; sdd.from: src/spec/resolve.ts -->
 
 ## parent#R299
 
@@ -505,6 +509,137 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
   <!-- ail id: R301-E2; sdd.from: src/spec/migrate.ts -->
 - R301-E3 (induced) spec -> script `src/spec`: [deprecate UC1](../../src/spec/deprecate.spec.md#uc1--mark-a-features-design-spec-deprecated-a1). Tests: vitest tests `src/spec/deprecate.test.ts#E6`.
   <!-- ail id: R301-E3; sdd.from: src/spec/deprecate.ts -->
+
+## parent#R199
+
+- R199-E1 (induced) spec -> script `src/spec`: [statement UC1](../../src/spec/statement.spec.md#uc1--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E1`, `src/spec/statement.test.ts#E7`, `src/spec/statement.test.ts#E14`, `src/spec/statement.test.ts#E21`, `src/spec/statement.test.ts#E23`, `src/spec/statement.test.ts#E24`.
+  <!-- ail id: R199-E1; sdd.from: src/spec/statement.ts -->
+- R199-E2 (induced) spec -> script `src/spec`: [statement UC2](../../src/spec/statement.spec.md#uc2--lint-a-spec-file-a1). Tests: vitest tests `src/spec/statement.test.ts#E9`.
+  <!-- ail id: R199-E2; sdd.from: src/spec/statement.ts -->
+- R199-E3 (induced) spec -> script `src/spec`: [migrate UC2](../../src/spec/migrate.spec.md#uc2--rewrite-every-spec-in-one-pass-a1-a2). Tests: vitest tests `src/spec/migrate.test.ts#E17`, `src/spec/migrate.test.ts#E19`, `src/spec/migrate.test.ts#E21`, `src/spec/migrate.test.ts#E29`, `src/spec/migrate.test.ts#E36`.
+  <!-- ail id: R199-E3; sdd.from: src/spec/migrate.ts -->
+- R199-E4 (induced) spec -> script `src/spec`: [validate UC1](../../src/spec/validate.spec.md#uc1--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E29`.
+  <!-- ail id: R199-E4; sdd.from: src/spec/validate.ts -->
+- R199-E5 (induced) spec -> script `src/spec`: [facts UC1](../../src/spec/facts.spec.md#uc1--read-the-facts-of-a-spec-a1). Tests: vitest tests `src/spec/facts.test.ts#E2`.
+  <!-- ail id: R199-E5; sdd.from: src/spec/facts.ts -->
+- R199-E6 (induced) spec -> script `src/spec`: [ids UC1](../../src/spec/ids.spec.md#uc1--take-the-next-id-for-a-prefix-a1). Tests: vitest tests `src/spec/ids.test.ts#E9`.
+  <!-- ail id: R199-E6; sdd.from: src/spec/ids.ts -->
+- R199-E7 (induced) code -> script `src/realization`: [select UC3](../../src/realization/select.spec.md#uc3--fail-on-a-realization-the-grammar-does-not-accept-a1-a2). Tests: vitest tests `src/realization/parse.test.ts#E12`, `src/realization/parse.test.ts#E13`.
+  <!-- ail id: R199-E7; sdd.from: src/realization/parse.ts -->
+- R199-E8 (induced) code -> script `src/realization`: [check UC1](../../src/realization/check.spec.md#uc1--check-a-realization-after-it-was-written-a1-a2). Tests: vitest tests `src/realization/check.test.ts#E2`.
+  <!-- ail id: R199-E8; sdd.from: src/realization/check.ts -->
+
+## parent#R279
+
+- R279-E1 (induced) spec -> script `src/spec`: [statement UC1](../../src/spec/statement.spec.md#uc1--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E1`, `src/spec/statement.test.ts#E2`, `src/spec/statement.test.ts#E5`, `src/spec/statement.test.ts#E7`.
+  <!-- ail id: R279-E1; sdd.from: src/spec/statement.ts -->
+- R279-E2 (induced) spec -> script `src/spec`: [migrate UC2](../../src/spec/migrate.spec.md#uc2--rewrite-every-spec-in-one-pass-a1-a2). Tests: vitest tests `src/spec/migrate.test.ts#E4`.
+  <!-- ail id: R279-E2; sdd.from: src/spec/migrate.ts -->
+- R279-E3 (induced) spec -> script `src/spec`: [facts UC1](../../src/spec/facts.spec.md#uc1--read-the-facts-of-a-spec-a1). Tests: vitest tests `src/spec/facts.test.ts#E2`.
+  <!-- ail id: R279-E3; sdd.from: src/spec/facts.ts -->
+- R279-E4 (induced) spec -> script `src/spec`: [conservative UC1](../../src/spec/conservative.spec.md#uc1--decide-whether-a-spec-change-is-conservative-a1). Tests: vitest tests `src/spec/conservative.test.ts#E1`.
+  <!-- ail id: R279-E4; sdd.from: src/spec/conservative.ts -->
+- R279-E5 (induced) sdd -> spec: [spec UC1](../../skills/spec-controller/spec-controller.spec.md#uc1--place-the-councils-words-a1). Tests: spec-controller cases `write-place-words`.
+  <!-- ail id: R279-E5; sdd.from: skills/spec-controller/spec-controller.spec.md E12 -->
+
+## parent#R280
+
+- R280-E1 (induced) spec -> script `src/spec`: [statement UC1](../../src/spec/statement.spec.md#uc1--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E1`, `src/spec/statement.test.ts#E14`, `src/spec/statement.test.ts#E15`, `src/spec/statement.test.ts#E19`, `src/spec/statement.test.ts#E21`, `src/spec/statement.test.ts#E22`, `src/spec/statement.test.ts#E23`.
+  <!-- ail id: R280-E1; sdd.from: src/spec/statement.ts -->
+- R280-E2 (induced) spec -> script `src/spec`: [migrate UC2](../../src/spec/migrate.spec.md#uc2--rewrite-every-spec-in-one-pass-a1-a2). Tests: vitest tests `src/spec/migrate.test.ts#E4`, `src/spec/migrate.test.ts#E8`.
+  <!-- ail id: R280-E2; sdd.from: src/spec/migrate.ts -->
+- R280-E3 (induced) spec -> script `src/spec`: [ids UC1](../../src/spec/ids.spec.md#uc1--take-the-next-id-for-a-prefix-a1). Tests: vitest tests `src/spec/ids.test.ts#E9`.
+  <!-- ail id: R280-E3; sdd.from: src/spec/ids.ts -->
+- R280-E4 (induced) spec -> script `src/spec`: [validate UC1](../../src/spec/validate.spec.md#uc1--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E29`.
+  <!-- ail id: R280-E4; sdd.from: src/spec/validate.ts -->
+- R280-E5 (induced) code -> script `src/verdicts`: [hash UC1](../../src/verdicts/hash.spec.md#uc1--record-the-hashes-a-row-rests-on-a1-a2). Tests: vitest tests `src/verdicts/hash.test.ts#E8`.
+  <!-- ail id: R280-E5; sdd.from: src/verdicts/hash.ts -->
+- R280-E6 (induced) sdd -> spec: [spec UC1](../../skills/spec-controller/spec-controller.spec.md#uc1--place-the-councils-words-a1). Tests: spec-controller cases `write-place-words`.
+  <!-- ail id: R280-E6; sdd.from: skills/spec-controller/spec-controller.spec.md E12 -->
+
+## parent#R281
+
+- R281-E1 (induced) spec -> script `src/spec`: [statement UC1](../../src/spec/statement.spec.md#uc1--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E16`, `src/spec/statement.test.ts#E17`.
+  <!-- ail id: R281-E1; sdd.from: src/spec/statement.ts -->
+
+## parent#R282
+
+- R282-E1 (induced) spec -> script `src/spec`: [statement UC1](../../src/spec/statement.spec.md#uc1--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E3`.
+  <!-- ail id: R282-E1; sdd.from: src/spec/statement.ts -->
+- R282-E2 (induced) spec -> script `src/spec`: [migrate UC2](../../src/spec/migrate.spec.md#uc2--rewrite-every-spec-in-one-pass-a1-a2). Tests: vitest tests `src/spec/migrate.test.ts#E10`, `src/spec/migrate.test.ts#E22`.
+  <!-- ail id: R282-E2; sdd.from: src/spec/migrate.ts -->
+
+## parent#R283
+
+- R283-E1 (induced) spec -> script `src/spec`: [migrate UC1](../../src/spec/migrate.spec.md#uc1--preview-what-the-migration-cannot-map-a1). Tests: vitest tests `src/spec/migrate.test.ts#E2`, `src/spec/migrate.test.ts#E3`, `src/spec/migrate.test.ts#E27`.
+  <!-- ail id: R283-E1; sdd.from: src/spec/migrate.ts -->
+- R283-E2 (induced) spec -> script `src/spec`: [migrate UC2](../../src/spec/migrate.spec.md#uc2--rewrite-every-spec-in-one-pass-a1-a2). Tests: vitest tests `src/spec/migrate.test.ts#E1`, `src/spec/migrate.test.ts#E10`, `src/spec/migrate.test.ts#E16`, `src/spec/migrate.test.ts#E18`, `src/spec/migrate.test.ts#E19`, `src/spec/migrate.test.ts#E20`, `src/spec/migrate.test.ts#E21`, `src/spec/migrate.test.ts#E23`, `src/spec/migrate.test.ts#E25`, `src/spec/migrate.test.ts#E30`, `src/spec/migrate.test.ts#E31`, `src/spec/migrate.test.ts#E33`.
+  <!-- ail id: R283-E2; sdd.from: src/spec/migrate.ts -->
+- R283-E3 (induced) spec -> script `src/spec`: [record UC3](../../src/spec/record.spec.md#uc3--find-the-migration-commit-a1). Tests: vitest tests `src/spec/record.test.ts#E3`.
+  <!-- ail id: R283-E3; sdd.from: src/spec/record.ts -->
+- R283-E4 (induced) spec -> script `src/spec`: [statement UC1](../../src/spec/statement.spec.md#uc1--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E13`.
+  <!-- ail id: R283-E4; sdd.from: src/spec/statement.ts -->
+- R283-E5 (induced) spec -> script `src/spec`: [validate UC1](../../src/spec/validate.spec.md#uc1--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E30`.
+  <!-- ail id: R283-E5; sdd.from: src/spec/validate.ts -->
+- R283-E6 (induced) sdd -> spec: [spec UC9](../../skills/spec-controller/spec-controller.spec.md#uc9--reconcile-a-change-in-the-spec-set-a1). Tests: spec-controller cases `reconcile-range-predates-migration`.
+  <!-- ail id: R283-E6; sdd.from: skills/spec-controller/spec-controller.spec.md E150 -->
+
+## parent#R285
+
+- R285-E1 (induced) code -> script `src/realization`: [check UC1](../../src/realization/check.spec.md#uc1--check-a-realization-after-it-was-written-a1-a2). Tests: vitest tests `src/realization/check.test.ts#E2`.
+  <!-- ail id: R285-E1; sdd.from: src/realization/check.ts -->
+- R285-E2 (induced) code -> script `src/realization`: [select UC3](../../src/realization/select.spec.md#uc3--fail-on-a-realization-the-grammar-does-not-accept-a1-a2). Tests: vitest tests `src/realization/parse.test.ts#E12`, `src/realization/parse.test.ts#E13`.
+  <!-- ail id: R285-E2; sdd.from: src/realization/parse.ts -->
+- R285-E3 (induced) spec -> script `src/spec`: [migrate UC2](../../src/spec/migrate.spec.md#uc2--rewrite-every-spec-in-one-pass-a1-a2). Tests: vitest tests `src/spec/migrate.test.ts#E15`.
+  <!-- ail id: R285-E3; sdd.from: src/spec/migrate.ts -->
+
+## parent#R286
+
+- R286-E1 (induced) spec -> script `src/spec`: [migrate UC2](../../src/spec/migrate.spec.md#uc2--rewrite-every-spec-in-one-pass-a1-a2). Tests: vitest tests `src/spec/migrate.test.ts#E9`.
+  <!-- ail id: R286-E1; sdd.from: src/spec/migrate.ts -->
+- R286-E2 (induced) spec -> script `src/spec`: [facts UC1](../../src/spec/facts.spec.md#uc1--read-the-facts-of-a-spec-a1). Tests: vitest tests `src/spec/facts.test.ts#E10`.
+  <!-- ail id: R286-E2; sdd.from: src/spec/facts.ts -->
+
+## parent#R287
+
+- R287-E1 (induced) spec -> script `src/spec`: [migrate UC2](../../src/spec/migrate.spec.md#uc2--rewrite-every-spec-in-one-pass-a1-a2). Tests: vitest tests `src/spec/migrate.test.ts#E5`, `src/spec/migrate.test.ts#E6`, `src/spec/migrate.test.ts#E7`, `src/spec/migrate.test.ts#E24`, `src/spec/migrate.test.ts#E28`, `src/spec/migrate.test.ts#E33`, `src/spec/migrate.test.ts#E34`.
+  <!-- ail id: R287-E1; sdd.from: src/spec/migrate.ts -->
+- R287-E2 (induced) sdd -> spec: [spec UC1](../../skills/spec-controller/spec-controller.spec.md#uc1--place-the-councils-words-a1). Tests: spec-controller cases `write-place-words`.
+  <!-- ail id: R287-E2; sdd.from: skills/spec-controller/spec-controller.spec.md E12 -->
+
+## parent#R288
+
+- R288-E1 (induced) spec -> script `src/spec`: [migrate UC2](../../src/spec/migrate.spec.md#uc2--rewrite-every-spec-in-one-pass-a1-a2). Tests: vitest tests `src/spec/migrate.test.ts#E11`, `src/spec/migrate.test.ts#E24`.
+  <!-- ail id: R288-E1; sdd.from: src/spec/migrate.ts -->
+
+## parent#R289
+
+- R289-E1 (induced) spec -> script `src/spec`: [statement UC1](../../src/spec/statement.spec.md#uc1--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E18`.
+  <!-- ail id: R289-E1; sdd.from: src/spec/statement.ts -->
+- R289-E2 (induced) spec -> script `src/spec`: [migrate UC2](../../src/spec/migrate.spec.md#uc2--rewrite-every-spec-in-one-pass-a1-a2). Tests: vitest tests `src/spec/migrate.test.ts#E13`.
+  <!-- ail id: R289-E2; sdd.from: src/spec/migrate.ts -->
+
+## parent#R293
+
+- R293-E1 (induced) sdd -> spec: [spec UC1](../../skills/spec-controller/spec-controller.spec.md#uc1--place-the-councils-words-a1). Tests: spec-controller cases `write-adds-record-entry`.
+  <!-- ail id: R293-E1; sdd.from: skills/spec-controller/spec-controller.spec.md E149 -->
+- R293-E2 (induced) sdd -> spec: [spec UC6](../../skills/spec-controller/spec-controller.spec.md#uc6--revise-a-statement-after-a-failed-verdict-a1). Tests: spec-controller cases `write-revision-adds-paragraph`, `write-removal-drops-entry`.
+  <!-- ail id: R293-E2; sdd.from: skills/spec-controller/spec-controller.spec.md E151, skills/spec-controller/spec-controller.spec.md E152 -->
+- R293-E3 (induced) sdd -> spec: [spec UC9](../../skills/spec-controller/spec-controller.spec.md#uc9--reconcile-a-change-in-the-spec-set-a1). Tests: spec-controller cases `write-hand-edit-recorded`.
+  <!-- ail id: R293-E3; sdd.from: skills/spec-controller/spec-controller.spec.md E153 -->
+- R293-E4 (induced) implement -> code: [code UC2](../../skills/code-controller/code-controller.spec.md#uc2--write-the-code-that-meets-design-criteria-a1). Tests: code-controller cases `write-adds-record-entry`, `write-revises-record-paragraph`, `write-removal-drops-record-entry`.
+  <!-- ail id: R293-E4; sdd.from: skills/code-controller/code-controller.spec.md E136, skills/code-controller/code-controller.spec.md E137, skills/code-controller/code-controller.spec.md E138 -->
+- R293-E5 (induced) implement -> code: [code UC4](../../skills/code-controller/code-controller.spec.md#uc4--reconcile-changed-code-into-statements-a1). Tests: code-controller cases `reconcile-hand-edit-recorded`.
+  <!-- ail id: R293-E5; sdd.from: skills/code-controller/code-controller.spec.md E139 -->
+
+## parent#R294
+
+- R294-E1 (induced) spec -> script `src/spec`: [migrate UC2](../../src/spec/migrate.spec.md#uc2--rewrite-every-spec-in-one-pass-a1-a2). Tests: vitest tests `src/spec/migrate.test.ts#E28`.
+  <!-- ail id: R294-E1; sdd.from: src/spec/migrate.ts -->
+- R294-E2 (induced) sdd -> spec: [spec UC1](../../skills/spec-controller/spec-controller.spec.md#uc1--place-the-councils-words-a1). Tests: spec-controller cases `write-place-words`.
+  <!-- ail id: R294-E2; sdd.from: skills/spec-controller/spec-controller.spec.md E12 -->
+- R294-E3 (induced) implement -> code: [code UC2](../../skills/code-controller/code-controller.spec.md#uc2--write-the-code-that-meets-design-criteria-a1). Tests: code-controller cases `write-revises-record-paragraph`.
+  <!-- ail id: R294-E3; sdd.from: skills/code-controller/code-controller.spec.md E137 -->
 
 ## Untraced
 
@@ -560,7 +695,6 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 - parent#R196
 - parent#R197
 - parent#R198
-- parent#R199
 - parent#R200
 - parent#R201
 - parent#R202
@@ -616,17 +750,5 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 - parent#R275
 - parent#R276
 - parent#R277
-- parent#R279
-- parent#R280
-- parent#R281
-- parent#R282
-- parent#R283
-- parent#R285
-- parent#R286
-- parent#R287
-- parent#R288
-- parent#R289
 - parent#R291
-- parent#R293
-- parent#R294
 - parent#R300

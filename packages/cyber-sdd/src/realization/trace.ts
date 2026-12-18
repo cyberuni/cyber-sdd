@@ -104,7 +104,7 @@ export function checkTrace(root: string, feature: string): TraceResult {
 		return done()
 	}
 	const spec = criteria(readFileSync(join(root, specRel), 'utf8'))
-	const why = (): string => `which ${specRel} does not hold under Criteria`
+	const notHeld = `which ${specRel} does not hold under Criteria`
 	const isGraphed = new Set(sections.filter((s) => s.edges.length > 0).map((s) => s.criterion))
 	const isListed = new Set(entries.map((e) => e.criterion))
 	for (const s of sections) {
@@ -118,7 +118,7 @@ export function checkTrace(root: string, feature: string): TraceResult {
 		problems.push({
 			kind: 'not-in-force',
 			criterion: s.criterion,
-			message: `${rel}:${s.line}: the section ${s.key} names ${s.criterion}, ${why()}`,
+			message: `${rel}:${s.line}: the section ${s.key} names ${s.criterion}, ${notHeld}`,
 		})
 	}
 	for (const e of entries) {
@@ -126,7 +126,7 @@ export function checkTrace(root: string, feature: string): TraceResult {
 			problems.push({
 				kind: 'not-in-force',
 				criterion: e.criterion,
-				message: `${rel}:${e.line}: the untraced entry names ${e.criterion}, ${why()}`,
+				message: `${rel}:${e.line}: the untraced entry names ${e.criterion}, ${notHeld}`,
 			})
 		} else if (isGraphed.has(e.criterion)) {
 			problems.push({

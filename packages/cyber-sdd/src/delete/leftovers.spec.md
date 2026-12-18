@@ -63,7 +63,7 @@ flowchart TD
   to its spec, its implementation, or its tests, found in the project's specs, code, tests, realizations, and verdict
   records, and the search looks for the feature's name and its removed files.
   <!-- ail id: E1; sdd.from: implement-workflow.spec.md E74, parent R36 -->
-- E2 (assumed): a file's kind is decided by its name and place: `realization.md`; `verdicts.md` or `*.verdicts.md`; a record file, `changes.md` beside a `README.md` or `realization.md` under `.agents/spec/` or `<name>.changes.md` beside a `<name>.spec.md`, which is history (parent R292), is not read and not reported, as a changelog is (E7);
+- E2 (assumed): a file's kind is decided by its name and place: `realization.md`; `verdicts.md` or `*.verdicts.md`; a record file, as [record](../spec/record.spec.md) names it, `changes.md` or `<name>.changes.md`, which is history (parent R292), is not read and not reported, as a changelog is (E7);
   a test under an `evals/`, `test/`, `tests/`, or `__tests__/` folder, named `*.test.*` or `*.spec.*` as code, or a
   `.feature`; a spec as `*.spec.md` or Markdown under `.agents/spec/`; another Markdown file a document; the rest code.
   <!-- ail id: E2 -->

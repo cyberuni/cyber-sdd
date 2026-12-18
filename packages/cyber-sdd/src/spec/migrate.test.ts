@@ -295,10 +295,14 @@ describe('the migration into the annotated form (parent R283)', () => {
 	})
 	it('E14: a file whose front matter cannot take the key is listed, and nothing is written', () => {
 		put('src/bad.spec.md', '---\nmetadata: x\n---\n\n# B\n\n- E1 (assumed) a thing.\n')
-		const r = migrate(root, { date: DATE, dryRun: true })
+		const files = ['src/bad.spec.md', '.agents/spec/feature/README.md', '.agents/spec/feature/changes.md']
+		const before = files.map((f) => (existsSync(join(root, f)) ? get(f) : undefined))
+		const r = migrate(root, { date: DATE })
 		expect(r.unmapped.map((u) => `${u.file}: ${u.reason}`)).toEqual([
 			'src/bad.spec.md: cannot be opted in: front matter has a metadata that is not a map',
 		])
+		expect(r.written).toBe(false)
+		expect(files.map((f) => (existsSync(join(root, f)) ? get(f) : undefined))).toEqual(before)
 	})
 	it('E15: an edge line of a realization is rewritten as a statement is', () => {
 		put(
@@ -696,6 +700,15 @@ describe('the migration into the annotated form (parent R283)', () => {
 		expect(get('src/b.spec.md')).toContain('- E1 (assumed) a thing.')
 		expect(get('src/b.changes.md')).toContain('State changed from induced to assumed')
 		expect(lint(get('src/b.spec.md')).malformed).toEqual([])
+	})
+	it('E33: a mapping cannot give a statement the state retired, which the spec has removed (cyber-sdd#289 Q125 O315)', () => {
+		put('src/b.spec.md', '# B\n\n- E1 (induced, from the changeset) a thing.\n')
+		const mappings = [{ file: 'src/b.spec.md', line: 3, state: 'retired', confirmed: true }]
+		const r = migrate(root, { date: DATE, dryRun: true, mappings })
+		expect(r.unmapped.map((u) => u.reason)).toContain('a mapped state is not a state: retired')
+		const before = get('src/b.spec.md')
+		expect(migrate(root, { date: DATE, mappings }).written).toBe(false)
+		expect(get('src/b.spec.md')).toBe(before)
 	})
 	it('E30: removing an inline state keeps a continuation line indented, joins one that starts with punctuation, and leaves no blank line before the annotation', () => {
 		put(

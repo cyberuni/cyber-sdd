@@ -3,12 +3,13 @@
 // decisions, commits, references, URLs, and `Council <date>` by their form, with nothing fetched.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { basename, dirname, join, relative, resolve } from 'node:path'
-import { definedIds, read } from './markdown.js'
+import { definedIds, ID, read } from './markdown.js'
+import { isRecordFile } from './record.js'
 
-const SKIPPED = new Set(['node_modules', 'dist', '.git', '.turbo'])
+export const SKIPPED = new Set(['node_modules', 'dist', '.git', '.turbo'])
 /** The ID prefixes that name a decision or a finding (R295): checked by form only. */
 const DECISION = '[QOPDFJ]\\d+'
-const STATEMENT_ID = /^[A-Z]{1,3}\d+(?:\.\d+)*(?:-[A-Z]{1,3}\d+(?:\.\d+)*)?$/
+const STATEMENT_ID = new RegExp(`^${ID}$`)
 const FILE_NAME = /\.(?:md|ts|mts|mjs|js|json|ya?ml|feature|diff|sh|txt)$/
 
 /** The package root of a file: the nearest folder above it that holds a `package.json`, else the folder it is in. */
@@ -22,22 +23,25 @@ export function packageRootOf(file: string): string {
 /** Whether an item is a bare statement ID, one that is not a decision or a finding (cyber-sdd#289 Q109 O273). */
 export const isBareId = (item: string): boolean => STATEMENT_ID.test(item) && !new RegExp(`^${DECISION}$`).test(item)
 
-/** The spec files under a root: every `*.spec.md`, and every Markdown file of a `.agents/spec/` folder, record files left out. */
-function specFilesUnder(root: string): string[] {
+/**
+ * The spec files under a root, in name order (migrate UC1 Inputs): every `*.spec.md`, and every Markdown file of a
+ * `.agents/spec/` folder, record files and eval stubs left out. A root that is no folder holds none.
+ */
+export function specFiles(root: string): string[] {
 	const out: string[] = []
 	const walk = (dir: string, inSpec: boolean) => {
-		if (!existsSync(dir)) return
-		for (const e of readdirSync(dir, { withFileTypes: true })) {
+		for (const e of readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
 			if (SKIPPED.has(e.name)) continue
+			// A stub's reply file named `<x>.spec.md` is a reply, not a spec (migrate E18).
 			if (e.isDirectory() && e.name === 'stubs' && /(^|[\\/])evals([\\/]|$)/.test(dir)) continue
 			const p = join(dir, e.name)
 			const spec = inSpec || (e.name === 'spec' && basename(dir) === '.agents')
 			if (e.isDirectory()) walk(p, spec)
-			else if (e.name === 'changes.md' || e.name.endsWith('.changes.md')) continue
+			else if (isRecordFile(e.name)) continue
 			else if (e.name.endsWith('.spec.md') || (inSpec && e.name.endsWith('.md'))) out.push(p)
 		}
 	}
-	walk(root, false)
+	if (existsSync(root) && statSync(root).isDirectory()) walk(root, false)
 	return out
 }
 
@@ -64,7 +68,7 @@ export function makeResolver(root: string, removed: ReadonlyMap<string, Readonly
 		return set
 	}
 	let all: string[] | undefined
-	const specs = () => (all ??= specFilesUnder(root))
+	const specs = () => (all ??= specFiles(root))
 	/** The parent of a spec file, and its children (R295). */
 	const family = (file: string): string[] => {
 		const f = resolve(file)

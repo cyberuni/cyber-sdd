@@ -3,12 +3,12 @@
 // `code`.
 import { existsSync, readFileSync } from 'node:fs'
 import { posix } from 'node:path'
-import { isRecordFile, kindOf } from '../delete/leftovers.js'
+import { kindOf } from '../delete/leftovers.js'
 import { readRealizations } from '../realization/read.js'
 import { reverseIndex } from '../realization/select.js'
 import { entries } from '../spec/conservative.js'
 import { git } from '../spec/markdown.js'
-import { predatesMigration } from '../spec/record.js'
+import { isRecordFile, predatesMigration } from '../spec/record.js'
 
 type FileKind = 'design-spec' | 'functional-spec' | 'realization' | 'verdict' | 'record' | 'test' | 'code'
 type End = 'spec' | 'code' | 'record'
@@ -113,7 +113,7 @@ function lastSpecCommit(root: string, folder: string): string | undefined {
 function classify(feature: string, file: Raw): { kind: FileKind; end: End } | undefined {
 	const folder = `.agents/spec/${feature}/`
 	const base = posix.basename(file.path)
-	if (isRecordFile(file.path)) return { kind: 'record', end: 'record' }
+	if (isRecordFile(base)) return { kind: 'record', end: 'record' }
 	if (file.path.startsWith(folder)) {
 		if (base === 'realization.md') return { kind: 'realization', end: 'code' }
 		if (base === 'verdicts.md' || base.endsWith('.verdicts.md')) return { kind: 'verdict', end: 'record' }

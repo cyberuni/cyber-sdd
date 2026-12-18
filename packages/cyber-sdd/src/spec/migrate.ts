@@ -5,12 +5,14 @@ import { existsSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync 
 import { basename, dirname, join, relative, resolve } from 'node:path'
 import { ID, read } from './markdown.js'
 import { entryHeadings, isRecordFile, recordFileOf, recordSource, sectionHeading } from './record.js'
-import { isBareId, makeResolver } from './resolve.js'
+import { isBareId, makeResolver, SKIPPED, specFiles } from './resolve.js'
 import {
 	closeOf,
 	FIELDS,
 	isAnnotationLine,
 	isFieldLine,
+	isSettled,
+	isState,
 	isStatementLine,
 	lowestWeight,
 	optedIn,
@@ -21,7 +23,6 @@ import {
 import { isRequiredSection } from './validate.js'
 
 const LIFECYCLE = ['approved', 'directed', 'tentative', 'induced', 'assumed', 'retired']
-const SKIPPED = new Set(['node_modules', 'dist', '.git', '.turbo'])
 
 /** A line, a fixture, or a file the migration cannot map (E2), with its file relative to the root and its reason. */
 interface Unmapped {
@@ -73,25 +74,6 @@ export interface Mapping {
 	/** A state the Council gave the statement in place of its own, such as `assumed` for an induced one with no source. */
 	state?: string
 	confirmed?: boolean
-}
-
-/** The spec files under a root (UC1 Inputs): every `*.spec.md`, and every Markdown file under a `.agents/spec/` folder. */
-function specFiles(root: string): string[] {
-	const out: string[] = []
-	const walk = (dir: string, inSpec: boolean) => {
-		for (const e of readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
-			if (SKIPPED.has(e.name)) continue
-			// A stub's reply file named `<x>.spec.md` is a reply, not a spec (E18).
-			if (e.isDirectory() && e.name === 'stubs' && /(^|[\\/])evals([\\/]|$)/.test(dir)) continue
-			const p = join(dir, e.name)
-			const spec = inSpec || (e.name === 'spec' && basename(dir) === '.agents')
-			if (e.isDirectory()) walk(p, spec)
-			else if (isRecordFile(e.name)) continue
-			else if (e.name.endsWith('.spec.md') || (inSpec && e.name.endsWith('.md'))) out.push(p)
-		}
-	}
-	if (existsSync(root) && statSync(root).isDirectory()) walk(root, false)
-	return out
 }
 
 /** Splits at a separator outside double quotes, backticks, brackets, and parentheses. */
@@ -484,22 +466,6 @@ interface FileWork {
 }
 
 const STATE_PAREN = /^\((approved|directed|tentative|induced|assumed)(?=[\s,;)])/
-const SETTLED = new Set(['approved', 'directed'])
-
-/** The index of the parenthesis that closes the one opening at `open`, past nested ones, quotes, and backticks; -1 when unclosed. */
-function closeParen(s: string, open: number): number {
-	let depth = 0
-	let quoted = false
-	let code = false
-	for (let i = open; i < s.length; i++) {
-		const c = s[i]
-		if (c === '`' && !quoted) code = !code
-		else if (c === '"' && !code) quoted = !quoted
-		else if (!quoted && !code && c === '(') depth++
-		else if (!quoted && !code && c === ')' && --depth === 0) return i
-	}
-	return -1
-}
 
 /** Each parenthesis in a text that opens with a state (E30), outside backticks. */
 function inlineStates(text: string): { start: number; end: number; inside: string; state: string }[] {
@@ -511,7 +477,7 @@ function inlineStates(text: string): { start: number; end: number; inside: strin
 		if (code || c !== '(') continue
 		const m = STATE_PAREN.exec(text.slice(i))
 		if (!m) continue
-		const close = closeParen(text, i)
+		const close = closeOf(text, i)
 		if (close < 0) continue
 		out.push({ start: i, end: close + 1, inside: text.slice(i + 1, close), state: m[1] as string })
 		i = close
@@ -673,7 +639,7 @@ function readFile(file: string, root: string, unmapped: Unmapped[]): FileWork {
 				for (const v of m2.from) if (!mapped.from.includes(v)) mapped.from.push(v)
 				for (const v of m2.serves) if (!mapped.serves.includes(v)) mapped.serves.push(v)
 				inline.push(`(${f.inside.replace(/\s*\n\s*/g, ' ')})`)
-				if (SETTLED.has(split.state) && !SETTLED.has(state))
+				if (isSettled(split.state) && !isSettled(state))
 					list(`${label}: the text holds a ${split.state} state and the statement is ${state}`)
 			}
 			afterText = found.length > 0 ? without(afterText, found).replace(/\s+$/, '') : afterText
@@ -755,9 +721,9 @@ function readFile(file: string, root: string, unmapped: Unmapped[]): FileWork {
 		const low = lowestWeight(states) as string
 		for (const p of parts)
 			if (
-				SETTLED.has((p.split as { state: string }).state) &&
+				isSettled((p.split as { state: string }).state) &&
 				(p.split as { state: string }).state !== low &&
-				!SETTLED.has(low)
+				!isSettled(low)
 			)
 				list(`a line with no ID holds a ${(p.split as { state: string }).state} state and opens with ${low}`)
 		const mapped: Mapped = { from: [], serves: [], problems: [] }
@@ -1036,7 +1002,7 @@ export function migrate(rootPath: string, opts: Options = {}): Migration {
 				}
 			}
 			if (mapping?.state !== undefined && mapping.state !== s.state) {
-				if (!LIFECYCLE.includes(mapping.state))
+				if (!isState(mapping.state))
 					result.unmapped.push({ file: rel, line: s.at + 1, reason: `a mapped state is not a state: ${mapping.state}` })
 				else {
 					s.head[0] = (s.head[0] as string).replace(`(${s.state})`, `(${mapping.state})`)
@@ -1057,7 +1023,7 @@ export function migrate(rootPath: string, opts: Options = {}): Migration {
 							u.file === rel &&
 							u.line === s.at + 1 &&
 							(/no source of it is left/.test(u.reason) ||
-								(confirmed && !/semicolon|cannot be read|no record file/.test(u.reason)))
+								(confirmed && !/semicolon|cannot be read|no record file|is not a state/.test(u.reason)))
 						),
 				)
 			for (const list of [s.mapped.from, s.mapped.serves]) {
@@ -1076,7 +1042,7 @@ export function migrate(rootPath: string, opts: Options = {}): Migration {
 					list.splice(list.indexOf(item), 1)
 					const id = s.id ?? s.field ?? s.snippet
 					result.worklist.push({ file: rel, line: s.at + 1, id, state: s.state, item, reason: why })
-					if (SETTLED.has(s.state) && (!confirmed || given.has(item)))
+					if (isSettled(s.state) && (!confirmed || given.has(item)))
 						result.unmapped.push({
 							file: rel,
 							line: s.at + 1,

@@ -2,7 +2,7 @@
 // This is the one shared source (R201): the table of subcommands. Each skill's own entry, src/skill-scripts/rules/<skill>.ts,
 // serves only the subcommands its skill text calls (R202); any other is the usual usage error.
 // Full usage: rules.mjs validate <spec path> [--kind child|standalone] [--ready] [--review-since <rev>] [--split <commit>] [--tests <path>]... (src/spec/validate.spec.md)
-//   | lint <file> | statement "<line>" (statement.spec.md) | next-id <file> <prefix> [--also <file>]... (ids.spec.md) | repair --a <state> [--a-date <d>] --b <state> [--b-date <d>] [--evidence a|b|both|none] (repair.spec.md)
+//   | lint <file> | statement "<line>" ["<annotation>"] (statement.spec.md) | migrate [--dry-run] [<root>] (migrate.spec.md) | next-id <file> <prefix> [--also <file>]... (ids.spec.md) | repair --a <state> [--a-date <d>] --b <state> [--b-date <d>] [--evidence a|b|both|none] (repair.spec.md)
 //   | conservative <before spec> <after spec> | conservative <spec> --before <rev> (conservative.spec.md)
 //   | deprecate <spec path> [--replaced-by <feature>] (deprecate.spec.md) | facts <spec path> (facts.spec.md)
 //   | record functional|design|thin --file <path> --criterion <id> ... (record.spec.md) | roll-up [--thin] <verdict>... | gate [--script pass|fail] [--row <standing>:<run>]... <verdict>... | hash --input <path>...
@@ -28,9 +28,10 @@ import { deprecate } from '../spec/deprecate.js'
 import { facts } from '../spec/facts.js'
 import { nextId } from '../spec/ids.js'
 import { specFile } from '../spec/markdown.js'
+import { migrate } from '../spec/migrate.js'
 import { readiness } from '../spec/ready.js'
 import { type Evidence, parseSide, repair } from '../spec/repair.js'
-import { isStatementLine, lint, parseStatement } from '../spec/statement.js'
+import { isAnnotationLine, isFieldLine, isStatementLine, lint, parseStatement } from '../spec/statement.js'
 import { validate } from '../spec/validate.js'
 import { type CheckBase, type CheckKind, type CheckRun, checkVerdict, isCheckBase } from '../verdicts/check.js'
 import { compareFiles } from '../verdicts/compare.js'
@@ -324,11 +325,22 @@ export const commands = {
 		return result
 	},
 	statement: (args: Args): unknown => {
-		const line = args[0]
-		if (line === undefined || !isStatementLine(line))
-			throw new UsageError('statement takes one statement line, "- <ID> (<state>) <text>"')
-		const result = parseStatement(line)
+		// The statement line and the annotation line under it, as one argument with a newline or as two (statement.spec.md UC1).
+		const lines = args.flatMap((a) => a.split('\n')).filter((l) => l.trim() !== '')
+		const head = lines[0]
+		if (head === undefined || !(isStatementLine(head) || isFieldLine(head)))
+			throw new UsageError(
+				'statement takes a statement line, "- <ID> (<state>) <text>", and the annotation line under it, "  <!-- ail id: <ID>; ... -->"',
+			)
+		const last = lines.length > 1 && isAnnotationLine(`  ${(lines.at(-1) as string).trim()}`) ? lines.pop() : undefined
+		const result = parseStatement(lines.map((l, i) => (i === 0 ? l.trimEnd() : l.trim())).join(' '), last?.trim())
 		if (!result.ok) throw new Failed(result)
+		return result
+	},
+	migrate: (args: Args): unknown => {
+		const { flags, rest } = parse(args, ['dry-run'])
+		const result = guard(() => migrate(rest[0] ?? '.', { dryRun: flags.has('dry-run') }))
+		if (result.unmapped.length > 0) throw new Failed(result)
 		return result
 	},
 	'next-id': (args: Args): unknown => {

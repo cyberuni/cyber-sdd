@@ -14,6 +14,9 @@ import {
 	section,
 	specFile,
 } from './markdown.js'
+import { entryKind, predatesMigration, recordFileOf, sectionHeading } from './record.js'
+import { makeResolver, packageRootOf } from './resolve.js'
+import { isFieldLine, isHeadingStatement, isStateLine, isStatementLine, lint, parseAt } from './statement.js'
 
 type Status = 'pass' | 'fail' | 'manual' | 'na'
 interface Finding {
@@ -74,6 +77,13 @@ const HOUSE = [
 const HOUSE_REQUIRED = {
 	standalone: ['What', 'Use cases', 'Criteria', 'Open questions', 'References'],
 	child: ['Use cases', 'Criteria', 'Open questions'],
+}
+/** Whether a section title is one the spec's form requires, so a migration that empties it leaves its heading (cyber-sdd#289 Q125 O315). */
+export function isRequiredSection(title: string): boolean {
+	const t = title.toLowerCase()
+	return [...STANDALONE, ...CHILD, ...HOUSE, ...HOUSE_REQUIRED.standalone, ...HOUSE_REQUIRED.child].some(
+		(w) => w.toLowerCase() === t,
+	)
 }
 const PREFIX: [string, RegExp][] = [
 	['Non-goals', /^N\d+$/],
@@ -212,6 +222,79 @@ interface Defined {
 	line: number
 }
 
+/** The statement IDs of a spec file, and its use cases that hold a field bullet with a state (E32). */
+function heldBy(file: string): { ids: Set<string>; useCases: Set<string>; sections: Set<string> } {
+	const ids = new Set<string>()
+	const useCases = new Set<string>()
+	const sections = new Set<string>()
+	if (!existsSync(file)) return { ids, useCases, sections }
+	const doc = read(readFileSync(file, 'utf8'))
+	const headingAt = new Map(doc.headings.map((h) => [h.line - 1, h]))
+	let useCase: string | undefined
+	let heading: string | undefined
+	doc.lines.forEach((line, i) => {
+		const h = headingAt.get(i)
+		if (h) {
+			heading = h.text
+			useCase = /^(UC\d+)\b/.exec(h.text)?.[1] ?? (h.level <= 3 ? undefined : useCase)
+		}
+		if (doc.skip[i]) return
+		if (isHeadingStatement(line)) useCases.add(/^#+\s+(UC\d+)/.exec(line)?.[1] as string)
+		else if (isStatementLine(line)) ids.add(leadingId(line.replace(/^\s*[-*+]\s+/, '')) as string)
+		else if (isFieldLine(line) && useCase) useCases.add(useCase)
+		else if (isStateLine(line) && heading !== undefined) sections.add(sectionHeading(heading))
+	})
+	return { ids, useCases, sections }
+}
+
+/**
+ * E32: the record file of a spec matches its statements by `##` heading: `changes.md` the statements of `README.md` and
+ * `realization.md`, `<name>.changes.md` those of `<name>.spec.md`, and `## UC<n>` the field bullets of a use case.
+ */
+function records(file: string): Finding[] {
+	const rf = recordFileOf(file)
+	if (!rf) return []
+	const name = basename(rf)
+	const held = heldBy(file)
+	if (basename(file) === 'README.md') {
+		const r = heldBy(join(dirname(file), 'realization.md'))
+		for (const id of r.ids) held.ids.add(id)
+		for (const sec of r.sections) held.sections.add(sec)
+	}
+	const f: Finding[] = []
+	const seen = new Set<string>()
+	if (existsSync(rf)) {
+		const doc = read(readFileSync(rf, 'utf8'))
+		for (const h of doc.headings.filter((x) => x.level === 2)) {
+			const key = h.text.trim()
+			if (seen.has(key)) f.push({ message: `${key}: the heading appears twice in ${name}` })
+			seen.add(key)
+			const kind = entryKind(key).kind
+			if (
+				kind === 'section'
+					? !held.sections.has(key)
+					: kind === 'use-case'
+						? !held.useCases.has(key)
+						: !held.ids.has(key)
+			)
+				f.push({
+					message:
+						kind === 'section'
+							? `${key}: the entry in ${name} names no heading of the spec above a line with a state and no ID`
+							: kind === 'use-case'
+								? `${key}: the entry in ${name} names no use case of the spec with a field bullet or a heading that carries a state`
+								: `${key}: the entry in ${name} names no statement of the spec`,
+				})
+		}
+	}
+	for (const id of held.ids) if (!seen.has(id)) f.push({ message: `${id} has no entry in ${name}` })
+	for (const uc of held.useCases)
+		if (!seen.has(uc)) f.push({ message: `${uc} has field bullets with a state and no entry in ${name}` })
+	for (const sec of held.sections)
+		if (!seen.has(sec)) f.push({ message: `${sec}: a line with a state and no ID has no entry in ${name}` })
+	return f
+}
+
 function v2(s: Spec, fam: Spec[]): Check {
 	const f: Finding[] = []
 	for (const [title, pattern] of PREFIX) {
@@ -238,6 +321,26 @@ function v2(s: Spec, fam: Spec[]): Check {
 		for (const e of graph(s.doc, dg).edges)
 			if (!e.id) f.push({ line: e.line, message: `Decision graph: edge has no ID: ${e.label || e.from}` })
 	}
+	// E30: a statement the form refuses, in the old form or with no annotation, is a finding with the form's reason.
+	for (const m of lint(s.doc.lines.join('\n')).malformed)
+		f.push({ line: m.line, message: `${m.id ? `${m.id}: ` : ''}${m.message}` })
+	// R295: every item of sdd.from and sdd.serves resolves to what it names.
+	const resolver = makeResolver(packageRootOf(s.file))
+	s.doc.lines.forEach((line, i) => {
+		if (s.doc.skip[i] || !(isStatementLine(line) || isFieldLine(line) || isStateLine(line) || isHeadingStatement(line)))
+			return
+		const p = parseAt(s.doc, i)
+		if (!p.ok) return
+		for (const item of [...p.from, ...p.serves]) {
+			const why = resolver.why(item, s.file)
+			if (why !== undefined)
+				f.push({
+					line: i + 1,
+					message: `${p.id ?? p.field ?? 'the line'}: the item "${item}" does not resolve: ${why}`,
+				})
+		}
+	})
+	f.push(...records(s.file))
 	const seen = new Map<string, Defined>()
 	for (const m of fam) {
 		for (const id of ownIds(m)) {
@@ -304,8 +407,8 @@ function v3(s: Spec): Check {
 const LABELS = ['Trigger', 'Entry node', 'Entry points', 'Inputs', 'Success', 'Extensions']
 
 /**
- * A use case's labelled bullet: the skill's `- **Trigger:** text`, or the house form `- Trigger (directed, ...): text`
- * and `- Extensions: none yet.` (E24). The house parenthetical may nest parentheses and run past the line; the text is
+ * A use case's labelled bullet: the skill's `- **Trigger:** text`, or the house form `- Trigger (directed) text` with
+ * its annotation under it, and `- Extensions: none yet.` (E24). The house parenthetical may nest parentheses and run past the line; the text is
  * what follows its colon on the same line, empty when it does not close there.
  */
 function field(line: string): { label: string; text: string } | undefined {
@@ -327,7 +430,7 @@ function field(line: string): { label: string; text: string } | undefined {
 		}
 		rest = end < 0 ? '' : rest.slice(end + 1)
 	}
-	return { label, text: rest.replace(/^:\s*/, '') }
+	return { label, text: rest.replace(/^\s*:?\s*/, '') }
 }
 
 function v4(s: Spec): Check {
@@ -335,8 +438,9 @@ function v4(s: Spec): Check {
 	const dg = s.sec('Decision graph')
 	const g = dg ? graph(s.doc, dg) : undefined
 	for (const u of useCases(s)) {
-		const m = /^(UC\d+) — (.+) \(([^)]*)\)$/.exec(u.title)
-		if (!m) f.push({ line: u.heading, message: `heading is not "### UCn — <title> (<actor IDs>)": ${u.title}` })
+		const m = /^(UC\d+)(?: \((?:approved|directed|tentative|induced|assumed)\))? — (.+) \(([^)]*)\)$/.exec(u.title)
+		if (!m)
+			f.push({ line: u.heading, message: `heading is not "### UCn (<state>) — <title> (<actor IDs>)": ${u.title}` })
 		else if (!(m[3] as string).split(',').every((a) => /^A\d+(\.\d+)?$/.test(a.trim())))
 			f.push({ line: u.heading, message: `${m[1]}: actor IDs are not A<n> or A<n>.<m>: ${m[3]}` })
 		const body = s.doc.lines.slice(u.heading, u.end)
@@ -480,7 +584,9 @@ function v9(s: Spec, ready: boolean | undefined): Check {
 
 function v10(s: Spec, since: string | undefined): Check {
 	if (!since) return other('V10', 'na', 'applies to a review run without the user; pass --review-since <rev>')
-	const diff = git(s.dir, 'diff', '-U0', since, '--', s.file)
+	// E9: a revision older than the migration commit is diffed from that commit, as changes.spec.md E3 does.
+	const m = predatesMigration(s.dir, since)
+	const diff = git(s.dir, 'diff', '-U0', m?.predates ? m.commit : since, '--', s.file)
 	if (diff === undefined) return other('V10', 'manual', `git could not diff the spec against ${since}`)
 	const f = diff
 		.split('\n')
@@ -559,6 +665,13 @@ function v14(s: Spec, ready: boolean | undefined): Check {
 export function validate(path: string, opts: Options = {}): Validation {
 	const file = specFile(path)
 	if (!file) throw new Error(`no spec at ${path}`)
+	// A functional spec runs only the record check of E32 (UC1 Inputs).
+	if (basename(file).endsWith('.spec.md')) {
+		const v2 = check('V2', records(file))
+		const summary: Record<Status, number> = { pass: 0, fail: 0, manual: 0, na: 0 }
+		summary[v2.status]++
+		return { file, kind: 'standalone', checks: [v2], summary, ok: v2.status === 'pass' }
+	}
 	const s = load(file, opts.kind)
 	const fam = family(s)
 	const checks: Check[] = [

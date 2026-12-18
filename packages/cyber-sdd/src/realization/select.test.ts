@@ -20,14 +20,19 @@ const text = `# Realization: demo
 
 ## demo#R1
 
-- R1-E1 (induced, from mapping.md R1) Council -> demo: [demo UC1](../../../skills/demo/demo.spec.md#uc1). Tests: demo cases \`a\`, \`b\`.
-- R1-E2 (induced, from mapping.md R1) demo -> other: [other UC1](../../../skills/other/other.spec.md#uc1). Tests: other cases \`c\`, \`b\`.
-- R1-E3 (induced, from src/rules/rules.ts gate) other -> script \`src/rules\`: [other UC2](../../../skills/other/other.spec.md#uc2). The script has no piece spec yet.
+- R1-E1 (induced) Council -> demo: [demo UC1](../../../skills/demo/demo.spec.md#uc1). Tests: demo cases \`a\`, \`b\`.
+  <!-- ail id: R1-E1; sdd.from: mapping.md R1 -->
+- R1-E2 (induced) demo -> other: [other UC1](../../../skills/other/other.spec.md#uc1). Tests: other cases \`c\`, \`b\`.
+  <!-- ail id: R1-E2; sdd.from: mapping.md R1 -->
+- R1-E3 (induced) other -> script \`src/rules\`: [other UC2](../../../skills/other/other.spec.md#uc2). The script has no piece spec yet.
+  <!-- ail id: R1-E3; sdd.from: src/rules/rules.ts gate -->
 
 ## demo#R2
 
-- R2-E1 (induced, from mapping.md R2) Council -> demo: [demo UC1](../../../skills/demo/demo.spec.md#uc1). Tests: demo cases \`a\`, \`d\`.
+- R2-E1 (induced) Council -> demo: [demo UC1](../../../skills/demo/demo.spec.md#uc1). Tests: demo cases \`a\`, \`d\`.
+  <!-- ail id: R2-E1; sdd.from: mapping.md R2 -->
 - R2-E2 (induced) demo -> script \`src/sel\`: [sel UC1](../../../src/sel/sel.spec.md). Tests: vitest tests \`src/sel/sel.test.ts#E1\`.
+  <!-- ail id: R2-E2; sdd.from: src/demo.ts -->
 `
 const realizations: Realizations = new Map([['demo', parseRealization(text, 'demo')]])
 
@@ -120,7 +125,7 @@ describe('reverse index (E77)', () => {
 	})
 	it('E7: the file of an integration test an edge carries touches it', () => {
 		const withTest = parseRealization(
-			'## demo#R1\n\n- R1-E1 (induced) Council -> demo: integration test `test/a.test.js` `a works`.\n',
+			'## demo#R1\n\n- R1-E1 (induced) Council -> demo: integration test `test/a.test.js` `a works`.\n  <!-- ail id: R1-E1; sdd.from: src/demo.ts -->\n',
 			'demo',
 		)
 		const r = reverseIndex(new Map([['demo', withTest]]), ['test/a.test.js'], [])
@@ -150,7 +155,7 @@ describe('the spec root (Q226 O346)', () => {
 		mkdirSync(join(root, '.agents/spec/demo'), { recursive: true })
 		writeFileSync(
 			join(root, '.agents/spec/realization.md'),
-			'# Realization: parent\n\n## parent#R6\n\n- R6-E1 (induced) Council -> sdd: [sdd UC1](../../skills/sdd/sdd.spec.md#uc1). Tests: sdd cases `a`.\n',
+			'# Realization: parent\n\n## parent#R6\n\n- R6-E1 (induced) Council -> sdd: [sdd UC1](../../skills/sdd/sdd.spec.md#uc1). Tests: sdd cases `a`.\n  <!-- ail id: R6-E1; sdd.from: Q1 -->\n',
 		)
 		writeFileSync(join(root, '.agents/spec/demo/realization.md'), text)
 		const all = readRealizations(root)

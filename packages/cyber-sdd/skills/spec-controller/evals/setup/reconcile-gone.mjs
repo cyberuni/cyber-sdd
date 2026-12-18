@@ -3,6 +3,7 @@
 globalThis.__SKILL_SCRIPT__ = {"package":null,"bin":null,"version":"0.5.0","entry":"skills/spec-controller/evals/setup/reconcile-gone.mjs","commands":{}};
 import { readFileSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
+new RegExp(`^\\**\`?([A-Z]{1,3}\\d+(?:\\.\\d+)*(?:-[A-Z]{1,3}\\d+(?:\\.\\d+)*)?)\`?\\**(?=[\\s:.,;)|]|$)`);
 Object.fromEntries([
 	"strained",
 	"flaky",
@@ -36,10 +37,12 @@ function replaceIn(path, from, to) {
 	writeFileSync(path, text.replace(from, to));
 }
 // src/skill-scripts/spec-evals/reconcile-gone.ts
-const r1 = "- R1 (approved, G1): when a branch is merged, `archive` returns its name as `archive/<name>`.";
-const r2 = "- R2 (approved, the Council 2026-11-30, G1): `archive` leaves out a merged branch whose pull request is still open.";
+const r2 = "- R2 (approved) `archive` leaves out a merged branch whose pull request is still open.\n  <!-- ail id: R2; sdd.serves: G1 -->";
 const path = ".agents/spec/archive/README.md";
-replaceIn(path, r1, `${r1}\n${r2}`);
+const text = readFileSync(path, "utf8");
+const r1 = /^- R1 \(approved\)[^\n]*\n {2}<!-- ail[^\n]*-->$/m.exec(text)?.[0];
+if (r1 === void 0) throw new Error(`${path} holds no R1 with its annotation`);
+writeFileSync(path, text.replace(r1, `${r1}\n${r2}`));
 commitAll("spec: archive R2 as the Council wrote it");
 replaceIn(path, `\n${r2}`, "");
 commitAll("spec: remove archive R2");

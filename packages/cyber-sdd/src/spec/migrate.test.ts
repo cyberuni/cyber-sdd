@@ -1,0 +1,552 @@
+import { execFileSync, spawnSync } from 'node:child_process'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join, resolve } from 'node:path'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { hashInput } from '../verdicts/hash.js'
+import { conservative } from './conservative.js'
+import { mapParenthesis, migrate } from './migrate.js'
+import { migrationCommit, predatesMigration } from './record.js'
+import { lint } from './statement.js'
+
+const script = resolve(import.meta.dirname, '../../skills/spec-controller/scripts/rules.mjs')
+let root: string
+const put = (path: string, text: string) => {
+	mkdirSync(dirname(join(root, path)), { recursive: true })
+	writeFileSync(join(root, path), text)
+}
+const get = (path: string) => readFileSync(join(root, path), 'utf8')
+const git = (...args: string[]) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim()
+const commit = (msg: string) => {
+	git('add', '-A')
+	git('commit', '-q', '-m', msg)
+	return git('rev-parse', 'HEAD')
+}
+const DATE = '2026-12-18'
+const run = (dryRun = false) => migrate(root, { date: DATE, dryRun })
+const reasons = () => run(true).unmapped.map((u) => `${u.file}:${u.line ?? ''} ${u.reason}`)
+/** A spec as its reader sees the lines: the opt-in and the annotation lines left out. */
+const visible = (text: string) =>
+	text
+		.split('\n')
+		.filter((l) => !/^\s*<!-- ail/.test(l))
+		.join('\n')
+		.replace(/^\n/, '')
+/** An old-form spec with only the state left in each parenthesis. */
+const reduced = (text: string) => text.replace(/^(\s*- \S+(?: \S+)? \()(\w+)[,;][^)]*\)/gm, '$1$2)')
+/** The old-form fixture as the migration leaves it for a reader: the retired item gone, the use case heading with its state. */
+const unchanged = (text: string) =>
+	reduced(text).replace('- R3 (retired) Retired.\n', '').replace('### UC1 — ', '### UC1 (assumed) — ')
+const map = (state: string, after: string, id: string | undefined = 'R1') =>
+	mapParenthesis(state, after, id, root, root)
+
+const README = [
+	'# Feature',
+	'',
+	'## Actors',
+	'',
+	'- A1 (directed): the writer.',
+	'',
+	'## Goals',
+	'',
+	'- G1 (directed, A1): the writer keeps notes.',
+	'- G8 (directed, A1): the writer trusts notes.',
+	'',
+	'## Key terms',
+	'',
+	'- K1 (approved): a note.',
+	'',
+	'## Use cases',
+	'',
+	'### UC1 — Keep a note (A1)',
+	'',
+	'- Trigger (approved, G1): the writer asks.',
+	'- Inputs (assumed): a note.',
+	'- Extensions:',
+	'  - UC1.1 (assumed, G1) The note is empty.',
+	'',
+	'## Criteria',
+	'',
+	'- R1 (directed, the Council 2026-12-14, Q18 O47; serves K1, R55; from UC*, G8): every note is kept.',
+	'- R2 (induced, from `src/a.ts` keep, parent R3: the code keeps it) the second',
+	'  line of R2.',
+	'- R3 (retired, the Council 2026-12-03, was: roll-up) Retired.',
+	'- R55 (directed): the fifty-fifth.',
+	'',
+].join('\n')
+
+beforeEach(() => {
+	root = mkdtempSync(join(tmpdir(), 'migrate-'))
+	git('init', '-q')
+	git('config', 'user.email', 'a@b.c')
+	git('config', 'user.name', 'a')
+	put('src/a.ts', 'export const keep = 1\n')
+	put('.agents/spec/feature/README.md', README)
+})
+afterEach(() => rmSync(root, { recursive: true, force: true }))
+
+describe('the migration into the annotated form (parent R283)', () => {
+	it('E1: every statement line of every spec file under the root is rewritten in one pass', () => {
+		put('src/b.spec.md', '# B\n\n- E1 (assumed) a thing.\n')
+		put(
+			'.agents/spec/feature/realization.md',
+			'# R\n\n## feature#R1\n\n- R1-E1 (induced, from src/a.ts) a -> b: [b](b.md).\n',
+		)
+		const r = run()
+		expect(r.written).toBe(true)
+		expect(r.files).toBe(3)
+		for (const f of ['.agents/spec/feature/README.md', 'src/b.spec.md', '.agents/spec/feature/realization.md'])
+			expect(lint(get(f)).malformed).toEqual([])
+	})
+	it('E2: while a line cannot be mapped, it is listed with its file, line, and reason, and nothing is written', () => {
+		put('src/b.spec.md', '# B\n\n- E1 (induced, from the fixtures) a thing.\n')
+		const before = get('.agents/spec/feature/README.md')
+		const r = run()
+		expect(r.written).toBe(false)
+		expect(r.unmapped).toEqual([
+			{ file: 'src/b.spec.md', line: 3, reason: 'E1 is induced, and no source of it is left for sdd.from' },
+		])
+		expect(get('.agents/spec/feature/README.md')).toBe(before)
+		expect(existsSync(join(root, '.agents/spec/feature/changes.md'))).toBe(false)
+		expect(map('induced', 'from `controller.md` Verdict record').problems[0]).toContain(
+			'a file name with no path that resolves',
+		)
+		expect(map('directed', 'ADR-0099').problems).toEqual(['an ADR with no record under docs/adr/: ADR-0099'])
+	})
+	it('E3: the dry run lists what cannot be mapped and writes nothing, whether or not anything is listed', () => {
+		const before = get('.agents/spec/feature/README.md')
+		const clean = run(true)
+		expect(clean).toMatchObject({ written: false, unmapped: [], files: 1, statements: 10, removed: 1 })
+		expect(get('.agents/spec/feature/README.md')).toBe(before)
+		const cli = spawnSync(process.execPath, [script, 'migrate', '--dry-run', root], { encoding: 'utf8' })
+		expect(cli.status).toBe(0)
+		expect(JSON.parse(cli.stdout)).toMatchObject({ written: false, unmapped: [] })
+		put('src/b.spec.md', '# B\n\n- E1 (induced, the fixtures) a thing.\n')
+		const listed = spawnSync(process.execPath, [script, 'migrate', '--dry-run', root], { encoding: 'utf8' })
+		expect(listed.status).toBe(1)
+		expect(JSON.parse(listed.stdout).unmapped).toHaveLength(1)
+	})
+	it('E4: the parenthesis keeps only the state, and the kept sources become sdd.from in order', () => {
+		run()
+		const text = get('.agents/spec/feature/README.md')
+		expect(text).toContain(
+			'- R1 (directed): every note is kept.\n  <!-- ail id: R1; sdd.from: Q18 O47, UC*, G8; sdd.serves: K1, R55 -->',
+		)
+	})
+	it('E5: a cited ID, a qualified reference, a path, and a link are kept as written; words after a path are not', () => {
+		expect(map('directed', 'Q135 D14, parent R3, `x.spec.md` E59, cyber-sdd#289 Q65 O189').from).toEqual([
+			'Q135 D14',
+			'parent R3',
+			'`x.spec.md` E59',
+			'cyber-sdd#289 Q65 O189',
+		])
+		expect(map('induced', 'from `src/a.ts` keep and src/a.ts step 2').from).toEqual(['src/a.ts'])
+		expect(
+			map('induced', 'from [the code](src/a.ts#keep), [cyber-sdd#289](https://github.com/x/y/issues/289)').from,
+		).toEqual(['src/a.ts', 'cyber-sdd#289'])
+		expect(map('directed', 'revised by the Council 2026-12-14, Q18 O47').from).toEqual(['Q18 O47'])
+		expect(map('induced', 'from update.md step 4 of the sdd skill').problems).toHaveLength(1)
+	})
+	it('E5: a file name a source qualifies by a skill is its path when the skill folder holds exactly one of that name', () => {
+		put('skills/sdd/SKILL.md', '# sdd\n')
+		put('skills/sdd/references/update.md', 'x\n')
+		put('skills/spec-controller/SKILL.md', '# spec\n')
+		put('skills/spec-controller/references/controller.md', 'x\n')
+		put('skills/spec-controller/evals/controller.md', 'x\n')
+		expect(map('induced', 'from update.md step 4 of the sdd skill')).toMatchObject({
+			from: ['skills/sdd/references/update.md'],
+			problems: [],
+		})
+		expect(map('induced', 'from `spec-controller` `controller.md` Verdict record').problems[0]).toContain(
+			'a file name with no path that resolves',
+		)
+	})
+	it('E5: an ADR name is the path of its record under docs/adr/, and an external link its bare URL', () => {
+		put('docs/adr/0038-the-loop.md', '# 38\n')
+		expect(map('directed', 'ADR-0038, Q1').from).toEqual(['docs/adr/0038-the-loop.md', 'Q1'])
+		expect(map('directed', '[load steps 3 and 4](https://github.com/x/y/blob/main/load.md), Q2').from).toEqual([
+			'https://github.com/x/y/blob/main/load.md',
+			'Q2',
+		])
+	})
+	it('E6: quotes, dates, the Council, agent choice accepted, an amended-by list, and a was trail stay out of sdd.from', () => {
+		expect(
+			map(
+				'directed',
+				'"must", agent choice accepted, Q1; amended by the Council 2026-12-14, Q9; was: an older text, R8',
+			),
+		).toMatchObject({ from: ['Q1'], problems: [] })
+	})
+	it('E7: the Council with a date becomes Council <date>; with no date it adds no item', () => {
+		expect(map('approved', 'the Council 2026-12-14').from).toEqual(['Council 2026-12-14'])
+		expect(map('approved', 'the Council').from).toEqual([])
+		expect(map('approved', 'the Council in the session of 2026-11-29').from).toEqual(['Council 2026-11-29'])
+		expect(map('directed', '"must", session 2026-11-29').from).toEqual(['Council 2026-11-29'])
+		expect(map('directed', 'cold review 2026-11-30, `code-controller` step 8, the Trigger')).toMatchObject({
+			from: [],
+			problems: [],
+		})
+	})
+	it('E8: a statement with no source gets no sdd.from, and still an annotation with its id', () => {
+		put('src/b.spec.md', '# B\n\n- E1 (assumed) a thing.\n')
+		run()
+		expect(get('src/b.spec.md')).toContain('- E1 (assumed) a thing.\n  <!-- ail id: E1 -->')
+	})
+	it("E9: serves, a goal's actor, and a use case's goals go to sdd.serves; an explicit from stays in sdd.from", () => {
+		run()
+		const text = get('.agents/spec/feature/README.md')
+		expect(text).toContain('- G1 (directed): the writer keeps notes.\n  <!-- ail id: G1; sdd.serves: A1 -->')
+		expect(text).toContain('- Trigger (approved): the writer asks.\n  <!-- ail sdd.serves: G1 -->')
+		expect(text).toContain('  - UC1.1 (assumed) The note is empty.\n    <!-- ail id: UC1.1; sdd.serves: G1 -->')
+		expect(map('directed', 'from G8, A4').from).toEqual(['G8', 'A4'])
+		expect(map('directed', 'G8, R245 to R253').from).toEqual(['G8', 'R245 to R253'])
+	})
+	it('E9: an induced field bullet whose only cited IDs are goals has them in sdd.from', () => {
+		expect(mapParenthesis('induced', 'G13; serves R245 to R253, K15', undefined, root, root)).toMatchObject({
+			from: ['G13'],
+			serves: ['R245 to R253', 'K15'],
+		})
+		expect(mapParenthesis('approved', 'G1', undefined, root, root)).toMatchObject({ from: [], serves: ['G1'] })
+	})
+	it('E10: a list item marked retired, with or without an ID, is deleted, with a lead-in or heading it leaves empty', () => {
+		put(
+			'src/b.spec.md',
+			[
+				'# B',
+				'',
+				'## What',
+				'',
+				'Kept prose.',
+				'',
+				'## Criteria',
+				'',
+				'- E1 (retired, the Council, was: x) Old.',
+				'- E2 (directed, replaces E1, Q1) New.',
+				'- (retired, R216, moved) a line with no ID.',
+				'',
+				'## Retired statements',
+				'',
+				'- E3 (retired, Q2) Gone, and its nested line:',
+				'  - nested under it.',
+				'',
+				'## Moved out',
+				'',
+				'Statements that moved:',
+				'',
+				'- (retired, R9) one.',
+				'',
+				'## Open questions',
+				'',
+				'- None.',
+				'',
+			].join('\n'),
+		)
+		expect(run(true).unmapped).toEqual([])
+		expect(run(true).removed).toBe(5)
+		run()
+		const text = get('src/b.spec.md')
+		expect(visible(text)).toBe(
+			'# B\n\n## What\n\nKept prose.\n\n## Criteria\n\n- E2 (directed) New.\n\n## Open questions\n\n- None.\n',
+		)
+		expect(text).not.toMatch(/retired|Retired|Moved out|nested/)
+		expect(lint(text).malformed).toEqual([])
+		// A required section heading stays when its items are all deleted.
+		put('src/c.spec.md', '# C\n\n## Criteria\n\n- E1 (retired, Q1) Old.\n\n## Open questions\n\n- None.\n')
+		run()
+		expect(visible(get('src/c.spec.md'))).toBe('# C\n\n## Criteria\n\n## Open questions\n\n- None.\n')
+	})
+	it('E11: a reason after a colon of an assumed or induced statement moves to sdd.why; on another state it does not', () => {
+		run()
+		expect(get('.agents/spec/feature/README.md')).toContain(
+			'- R2 (induced) the second\n  line of R2.\n  <!-- ail id: R2; sdd.from: src/a.ts; sdd.why: the code keeps it -->',
+		)
+		expect(map('assumed', 'from R1: a reason; serves R2')).toMatchObject({
+			from: ['R1'],
+			serves: ['R2'],
+			why: 'a reason',
+		})
+		expect(map('directed', 'Q1 text: "quoted words"').from).toEqual(['Q1'])
+		expect(map('directed', 'Q1 text: "quoted words"').why).toBeUndefined()
+	})
+	it('E13: a value that would hold a semicolon is listed', () => {
+		expect(map('assumed', 'R8: a "reason; with" quote').problems[0]).toContain('semicolon')
+		expect(map('assumed', 'R8: a reason; was: (directed, Q1; R2)')).toMatchObject({
+			from: ['R8'],
+			why: 'a reason',
+			problems: [],
+		})
+	})
+	it('E14: a file with statements is opted in before its first heading', () => {
+		put('src/b.spec.md', '---\nimplements: []\n---\n\n# B\n\n- E1 (assumed) a thing.\n')
+		put('src/none.spec.md', '# None\n\nNo statement.\n')
+		run()
+		expect(get('src/b.spec.md')).toMatch(/^---\nimplements: \[\]\n---\n<!-- ail 1\.0 -->\n\n\n# B/)
+		expect(get('.agents/spec/feature/README.md').startsWith('<!-- ail 1.0 -->\n\n# Feature')).toBe(true)
+		expect(get('src/none.spec.md')).toBe('# None\n\nNo statement.\n')
+	})
+	it('E15: an edge line of a realization is rewritten as a statement is', () => {
+		put(
+			'.agents/spec/feature/realization.md',
+			'# R\n\n## feature#R1\n\n- R1-E1 (induced, from src/a.ts keep) a -> b: [b](b.md).\n',
+		)
+		run()
+		expect(get('.agents/spec/feature/realization.md')).toContain(
+			'- R1-E1 (induced) a -> b: [b](b.md).\n  <!-- ail id: R1-E1; sdd.from: src/a.ts -->',
+		)
+	})
+	it('E16: a line already in the new form is left as it is, so a second run changes nothing', () => {
+		run()
+		const once = get('.agents/spec/feature/README.md')
+		const record = get('.agents/spec/feature/changes.md')
+		expect(run()).toMatchObject({ written: true, unmapped: [], statements: 0 })
+		expect(get('.agents/spec/feature/README.md')).toBe(once)
+		expect(get('.agents/spec/feature/changes.md')).toBe(record)
+	})
+	it('E17: the ID, the state, and the text of a line are unchanged', () => {
+		const before = get('.agents/spec/feature/README.md')
+		run()
+		const after = get('.agents/spec/feature/README.md')
+		expect(visible(after)).toBe(unchanged(before))
+		expect(after).toContain('- R2 (induced) the second\n  line of R2.')
+	})
+	it('E18: a file that is not a spec file is neither read nor written', () => {
+		put('skills/x/SKILL.md', '# X\n\n- R1 (directed, Q1) a skill line.\n')
+		put('docs/notes.md', '- R1 (directed, Q1) a document line.\n')
+		run()
+		expect(get('skills/x/SKILL.md')).toBe('# X\n\n- R1 (directed, Q1) a skill line.\n')
+		expect(get('docs/notes.md')).toBe('- R1 (directed, Q1) a document line.\n')
+	})
+	it('E19: a field bullet is rewritten with no id key; state then from with no comma is a source; other words are listed', () => {
+		put(
+			'.agents/spec/feature/README.md',
+			README.replace(
+				'- Inputs (assumed): a note.',
+				'- Inputs (induced from G1): a note.\n- Success (induced G1): done.',
+			),
+		)
+		expect(reasons()).toEqual([
+			'.agents/spec/feature/README.md:22 Success: the state induced is followed by words with no comma: (induced G1)',
+		])
+		put(
+			'.agents/spec/feature/README.md',
+			README.replace('- Inputs (assumed): a note.', '- Inputs (induced from G1): a note.'),
+		)
+		run()
+		expect(get('.agents/spec/feature/README.md')).toContain('- Inputs (induced): a note.\n  <!-- ail sdd.from: G1 -->')
+		rmSync(join(root, '.agents/spec/feature/changes.md'))
+		put(
+			'.agents/spec/feature/README.md',
+			README.replace('- Inputs (assumed): a note.', '- Inputs (assumed): a note.\n- **serves:** parent#R6'),
+		)
+		run()
+		expect(get('.agents/spec/feature/README.md')).toContain(
+			'- Inputs (assumed): a note.\n  <!-- ail -->\n- **serves:** parent#R6',
+		)
+	})
+	it('E20: an eval fixture spec migrates; a fixture that is not a spec file with an old-form line is listed', () => {
+		put('skills/x/evals/files/case/.agents/spec/a/README.md', '# A\n\n- R1 (directed, Q1) a fixture.\n')
+		put(
+			'skills/x/evals/stubs/spec.diff',
+			'@@ -1 +1 @@\n-- R1 (directed, Q1) a fixture.\n+- R1 (directed, Q2) a fixture.\n',
+		)
+		expect(reasons()).toEqual([
+			'skills/x/evals/stubs/spec.diff:2 a fixture that is not a spec file holds a statement in the old form; fix it by hand',
+		])
+		rmSync(join(root, 'skills/x/evals/stubs/spec.diff'))
+		run()
+		expect(get('skills/x/evals/files/case/.agents/spec/a/README.md')).toContain('<!-- ail id: R1; sdd.from: Q1 -->')
+	})
+	it('E21: the migration keeps every statement the same, so the conservative check over it would agree', () => {
+		const before = get('.agents/spec/feature/README.md')
+		const hash = hashInput(root, '.agents/spec/feature/README.md#R1')
+		run()
+		const after = get('.agents/spec/feature/README.md')
+		expect(conservative(after, after).decision).toBe('conservative')
+		expect(visible(after)).toBe(unchanged(before))
+		expect(hashInput(root, '.agents/spec/feature/README.md#R1')).not.toBe(hash)
+	})
+	it('E22: removing a retired statement drops its ID from every sdd.from and sdd.serves citing it, and each citing entry gets a paragraph', () => {
+		put(
+			'src/b.spec.md',
+			'# B\n\n- E1 (retired, the Council, was: x) Old.\n- E2 (directed, E1, Q1; serves E1, E2) New.\n- E3 (directed, `b.spec.md` E1, Q2) Cites it by its file.\n',
+		)
+		expect(run(true).unmapped).toEqual([])
+		run()
+		const text = get('src/b.spec.md')
+		expect(text).toContain('- E2 (directed) New.\n  <!-- ail id: E2; sdd.from: Q1; sdd.serves: E2 -->')
+		expect(text).toContain('- E3 (directed) Cites it by its file.\n  <!-- ail id: E3; sdd.from: Q2 -->')
+		const record = get('src/b.changes.md')
+		expect(record).not.toContain('## E1')
+		expect(record).toContain('## E2\n\nRecord before')
+		expect(record.match(/Removed E1, which this statement cited/g)).toHaveLength(3)
+	})
+	it('E23: an unreadable file is listed; a write that fails partway restores every file and removes new records', () => {
+		const before = get('.agents/spec/feature/README.md')
+		put('src/b.spec.md', '# B\n\n- E1 (assumed) a thing.\n')
+		let n = 0
+		expect(() =>
+			migrate(root, {
+				date: DATE,
+				write: (p, t) => {
+					if (++n === 2) throw new Error('disk full')
+					writeFileSync(p, t)
+				},
+			}),
+		).toThrow('restored')
+		expect(get('.agents/spec/feature/README.md')).toBe(before)
+		expect(get('src/b.spec.md')).toBe('# B\n\n- E1 (assumed) a thing.\n')
+		expect(existsSync(join(root, '.agents/spec/feature/changes.md'))).toBe(false)
+		mkdirSync(join(root, 'src/dir.spec.md'))
+		put('src/dir.spec.md/x', '')
+		expect(run(true).unmapped).toEqual([])
+	})
+	it('E24: the whole old parenthesis goes to the record entry, one heading per ID, and a UC heading for field bullets', () => {
+		put('src/b.spec.md', '# B\n\n- E1 (assumed, from R1: why) a thing.\n')
+		run()
+		expect(get('src/b.changes.md')).toContain(`## E1\n\nRecord before ${DATE}: (assumed, from R1: why)\n`)
+		const record = get('.agents/spec/feature/changes.md')
+		expect(record).toContain(
+			`## R1\n\nRecord before ${DATE}: (directed, the Council 2026-12-14, Q18 O47; serves K1, R55; from UC*, G8)\n`,
+		)
+		expect(record).toContain(
+			`## UC1\n\nRecord before ${DATE}: Trigger (approved, G1)\n\nRecord before ${DATE}: Inputs (assumed)\n`,
+		)
+		expect(record).toContain(
+			`## R2\n\nRecord before ${DATE}: (induced, from \`src/a.ts\` keep, parent R3: the code keeps it)\n`,
+		)
+		expect([...record.matchAll(/^## /gm)]).toHaveLength(9)
+	})
+	it('E25: an existing record keeps its entries; a statement still in the old form with an entry is listed', () => {
+		put('.agents/spec/feature/changes.md', '# Changes\n\n## R9\n\nKept as is.\n')
+		run()
+		const record = get('.agents/spec/feature/changes.md')
+		expect(record.startsWith('# Changes\n\n## R9\n\nKept as is.\n')).toBe(true)
+		expect(record).toContain('## R1\n')
+		put('src/b.spec.md', '# B\n\n- E1 (assumed) a thing.\n')
+		put('src/b.changes.md', '# Changes\n\n## E1\n\nAlready.\n')
+		expect(reasons()).toEqual(['src/b.spec.md:3 E1 is still in the old form and already has an entry in b.changes.md'])
+	})
+	it('E26: the migration commit is the first commit with the opt-in before the first heading of a spec file', () => {
+		put('docs/x.spec.md', 'Prose that mentions `<!-- ail 1.0 -->`.\n')
+		put('skills/x/evals/files/a/.agents/spec/a/README.md', '<!-- ail 1.0 -->\n\n# A\n')
+		const before = commit('before')
+		expect(migrationCommit(root)).toBeUndefined()
+		expect(predatesMigration(root, before)).toBeUndefined()
+		run()
+		const migration = commit('the migration')
+		put('src/c.ts', 'x\n')
+		const after = commit('after')
+		expect(migrationCommit(root)).toBe(migration)
+		expect(predatesMigration(root, before)).toEqual({ commit: migration, predates: true })
+		expect(predatesMigration(root, migration)).toEqual({ commit: migration, predates: false })
+		expect(predatesMigration(root, after)).toEqual({ commit: migration, predates: false })
+	})
+	it('E27: a root that is missing, or holds no spec file, lists nothing and writes nothing', () => {
+		expect(migrate(join(root, 'nowhere'), { date: DATE })).toMatchObject({ written: false, unmapped: [], files: 0 })
+		const empty = mkdtempSync(join(tmpdir(), 'migrate-empty-'))
+		expect(migrate(empty, { date: DATE, dryRun: true })).toMatchObject({ written: false, unmapped: [], files: 0 })
+		expect(migrate(empty, { date: DATE })).toMatchObject({ unmapped: [], files: 0, statements: 0 })
+		rmSync(empty, { recursive: true, force: true })
+	})
+	it('E28: a qualifier covers each bare ID after it, up to the next item that is not a bare ID or the semicolon', () => {
+		expect(map('induced', 'from parent R3, R4, Q5 O6, R7').from).toEqual(['parent R3', 'parent R4', 'Q5 O6', 'R7'])
+		expect(map('induced', 'parent R239 R241; R5').from).toEqual(['parent R239', 'parent R241', 'R5'])
+		expect(map('directed', '`x.spec.md` E59, E60').from).toEqual(['`x.spec.md` E59', '`x.spec.md` E60'])
+		expect(map('directed', 'cyber-sdd#289 Q65 O189, Q7').from).toEqual(['cyber-sdd#289 Q65 O189', 'Q7'])
+	})
+	it('E29: a line with no ID that holds a state opens with the lowest state, and its record entry is its section', () => {
+		put(
+			'src/b.spec.md',
+			'# B\n\n## What\n\nA paragraph that says what it is (directed, Q1) and goes on (assumed, from G1).\n\n- an item (approved, Q2) here\n\n## Criteria\n\n- E1 (assumed) a thing.\n',
+		)
+		expect(reasons()).toEqual(['src/b.spec.md:5 a line with no ID holds a directed state and opens with assumed'])
+		put(
+			'src/b.spec.md',
+			'# B\n\n## What\n\nA paragraph that says what it is (approved, Q1) and goes on (directed, E1, Q3).\n\n- an item (approved, Q2) here\n\n## Criteria\n\n- E1 (assumed) a thing.\n',
+		)
+		run()
+		const text = get('src/b.spec.md')
+		expect(text).toContain(
+			'(directed) A paragraph that says what it is and goes on.\n  <!-- ail sdd.from: Q1, E1, Q3 -->',
+		)
+		expect(text).toContain('- (approved) an item here\n  <!-- ail sdd.from: Q2 -->')
+		expect(lint(text).malformed).toEqual([])
+		const record = get('src/b.changes.md')
+		expect(record).toContain(
+			'## Section: What\n\nRecord before 2026-12-18: (approved, Q1) (directed, E1, Q3) on the line "A paragraph that says what it is and…"',
+		)
+		expect(record).toContain('Record before 2026-12-18: (approved, Q2) on the line "an item here…"')
+	})
+	it('E30: a state written inside a statement folds into it, and is listed when it is settled and the statement is not', () => {
+		put('src/b.spec.md', '# B\n\n- E1 (assumed, Q1) a thing (approved, Q3) more.\n')
+		expect(reasons()).toEqual(['src/b.spec.md:3 E1: the text holds a approved state and the statement is assumed'])
+		put('src/b.spec.md', '# B\n\n- E1 (directed, Q1) a thing (induced, from src/a.ts) more.\n')
+		run()
+		expect(get('src/b.spec.md')).toContain(
+			'- E1 (directed) a thing more.\n  <!-- ail id: E1; sdd.from: Q1, src/a.ts -->',
+		)
+		expect(get('src/b.changes.md')).toContain(
+			'Record before 2026-12-18: (directed, Q1) Folded from its text: (induced, from src/a.ts).',
+		)
+	})
+	it('E31: a use-case heading takes the lowest weight of its field bullets, and an extension with no state takes its Extensions bullet', () => {
+		put(
+			'src/b.spec.md',
+			'# B\n\n## Use cases\n\n### UC1 — Keep (A1)\n\n- Trigger (approved): x\n- Success (tentative): y\n- Extensions (directed):\n  - UC1.1 The note is empty.\n  - UC1.2 (assumed) Another.\n\n### UC2 — Plain (A1)\n\n- **Trigger:** none stateful\n',
+		)
+		run()
+		const text = get('src/b.spec.md')
+		expect(text).toContain('### UC1 (tentative) — Keep (A1)\n<!-- ail id: UC1 -->')
+		expect(text).toContain('  - UC1.1 (directed) The note is empty.\n    <!-- ail id: UC1.1 -->')
+		expect(text).toContain('### UC2 — Plain (A1)\n')
+		expect(lint(text).malformed).toEqual([])
+		expect(get('src/b.changes.md')).toContain('## UC1\n\nRecord before 2026-12-18: Trigger (approved)')
+	})
+	it('E32: an item that does not resolve stays out of the annotation and is on the worklist, and listed too when the statement is settled', () => {
+		put('src/b.spec.md', '# B\n\n- E1 (assumed, R99, src/a.ts) a thing.\n- E2 (directed, R98, Q1) another.\n')
+		const dry = run(true)
+		expect(dry.worklist.filter((w) => w.file === 'src/b.spec.md').map((w) => [w.id, w.item])).toEqual([
+			['E1', 'R99'],
+			['E2', 'R98'],
+		])
+		expect(dry.unmapped.map((u) => u.reason)).toEqual([
+			'E2 is directed, and its source "R98" does not resolve: R98 is no item of the spec, its parent, or its children',
+		])
+		put('src/b.spec.md', '# B\n\n- E1 (assumed, R99, src/a.ts) a thing.\n')
+		run()
+		expect(get('src/b.spec.md')).toContain('<!-- ail id: E1; sdd.from: src/a.ts -->')
+	})
+	it('E34: a path is relative to the package root, a link read from its file folder, and an ADR from the repo root docs/adr', () => {
+		put('src/c.ts', 'x\n')
+		put('src/deep/d.ts', 'x\n')
+		put('docs/adr/0001-first.md', '# 1\n')
+		put('src/b.spec.md', '# B\n\n- E1 (induced, from [c](c.ts#x), `deep/d.ts`, ADR-0001) a thing.\n')
+		run()
+		expect(get('src/b.spec.md')).toContain('sdd.from: src/c.ts, src/deep/d.ts, docs/adr/0001-first.md')
+	})
+	it('E33: the script maps the clear-cut sources, and the rest wait: a worklist for the agent, a listing for the Council', () => {
+		put(
+			'src/b.spec.md',
+			'# B\n\n- E1 (assumed, from src/a.ts, parent R77) clear-cut and a worklist item.\n- E2 (induced, the Council) induced with no source.\n- E3 (directed, R98) settled with an unresolved source.\n- E4 (assumed, R1: a "reason; with" semicolon) refused.\n',
+		)
+		const first = run(true)
+		const again = run(true)
+		expect(again).toEqual(first)
+		const mine = (x: typeof first) =>
+			x.unmapped.filter((u) => u.file === 'src/b.spec.md').map((u) => `${u.line} ${u.reason}`)
+		expect(mine(first).sort()).toEqual(
+			[
+				'4 E2 is induced, and no source of it is left for sdd.from',
+				'5 E3 is directed, and its source "R98" does not resolve: R98 is no item of the spec, its parent, or its children',
+				'6 E4: a reason that holds a semicolon: a "reason; with" semicolon',
+			].sort(),
+		)
+		expect(first.worklist.filter((w) => w.file === 'src/b.spec.md').map((w) => w.item)).toEqual([
+			'parent R77',
+			'R98',
+			'R1',
+		])
+		expect(first.written).toBe(false)
+		expect(get('src/b.spec.md')).toContain('(assumed, from src/a.ts, parent R77)')
+	})
+})

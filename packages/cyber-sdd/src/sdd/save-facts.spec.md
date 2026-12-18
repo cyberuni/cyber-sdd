@@ -61,8 +61,7 @@ flowchart TD
 - E4 (induced, from sdd.spec.md E85, the session spec's R51) the other checkouts that have the named branch checked out
   are listed by path, from the repository's worktrees; the checkout the rule runs in is not one of them, and the
   branch named is the checked-out one unless `--branch` names another, as a resume names the saved work's.
-- E5 (induced, from sdd.spec.md E87, the session spec's R41, parent K7) each statement of the feature's design spec,
-  apart from the retired ones, is listed with its state, as settled when approved or directed and as unsettled when
+- E5 (induced, from sdd.spec.md E87, the session spec's R41, parent K7) each statement of the feature's design spec is listed with its state, as settled when approved or directed and as unsettled when
   tentative, induced, or assumed, as `facts` reads them.
 - E6 (induced, from resume.md step 3, update.md step 3, `read.spec.md` E5 to E8) the known issues are those of `known-issues` over the
   verdict records in the feature's spec folder and in the folder of each functional spec its realization cites (the

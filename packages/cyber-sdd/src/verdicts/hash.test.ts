@@ -66,12 +66,15 @@ describe('parts of a Markdown file (R196, R212)', () => {
 
 ## Criteria
 
-- R1 (approved): first
+- R1 (approved) first
   continued here.
-- R2 (approved, G1): second.
+  <!-- ail id: R1 -->
+- R2 (approved) second.
+  <!-- ail id: R2; sdd.serves: G1 -->
 
   A second paragraph, still R2.
-- R10 (assumed): tenth.
+- R10 (assumed) tenth.
+  <!-- ail id: R10 -->
 
 ## Other
 `
@@ -80,10 +83,12 @@ describe('parts of a Markdown file (R196, R212)', () => {
 ## demo#R1
 
 - R1-E1 (induced) a -> b: [x](y.md).
+  <!-- ail id: R1-E1; sdd.from: src/demo.ts -->
 
 ## demo#R2
 
 - R2-E1 (induced) a -> b: [x](y.md).
+  <!-- ail id: R2-E1; sdd.from: src/demo.ts -->
 
 ## Untraced
 
@@ -96,6 +101,17 @@ None.
 		put('spec.md', spec.replace('second.', 'second, reworded.'))
 		expect(hashInput(root, 'spec.md#R1')).toBe(r1)
 		expect(hashInput(root, 'spec.md#R10')).toBe(r10)
+		expect(hashInput(root, 'spec.md#R2')).not.toBe(r2)
+	})
+	it('E8: the ail annotation under a statement is not hashed, so a change to it leaves the row standing', () => {
+		put('spec.md', spec)
+		const r2 = hashInput(root, 'spec.md#R2')
+		put(
+			'spec.md',
+			spec.replace('<!-- ail id: R2; sdd.serves: G1 -->', '<!-- ail id: R2; sdd.from: Q1 O2; sdd.serves: G1, G2 -->'),
+		)
+		expect(hashInput(root, 'spec.md#R2')).toBe(r2)
+		put('spec.md', spec.replace('- R2 (approved) second.', '- R2 (directed) second.'))
 		expect(hashInput(root, 'spec.md#R2')).not.toBe(r2)
 	})
 	it('E8: a statement holds its indented continuation, so an edit to it changes the hash', () => {

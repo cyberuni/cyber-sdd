@@ -40,18 +40,18 @@ Moved from [implement](implement/README.md) unchanged, with their states and IDs
 
 - K1 (directed) Statement: one line of a spec with an ID and a state, such as a goal, a non-goal, a key term, a use
   case, an extension, or a criterion.
-- K2 (approved, revised by the Council, Q131 O170, 2026-12-03) State: where a statement came from. Every statement has exactly one: approved (K3), directed (K4), tentative (K10),
-  induced (K5), or assumed (K6). Which of them are settled, and who may change each, is K7.
+- K2 (approved, revised by the Council, Q131 O170, 2026-12-03, revised by the Council 2026-12-18, cyber-sdd#289 Q118 O301, "It indicates the weight of the statement", revised by the Council 2026-12-18, cyber-sdd#289 Q125 O315, revised by the Council 2026-12-18, cyber-sdd#289 Q126 O317, revised by the agent, cyber-sdd#289 round 16 J368) State: the weight a statement carries: which statements an agent may change by itself, and which it must stop and ask the Council about. Every statement has exactly one: approved (K3), directed (K4), tentative (K10),
+  induced (K5), or assumed (K6). Their weight runs in that order, from approved, the heaviest, to assumed, the lightest; which unsettled statement yields in a conflict is R180's. Which of them are settled, and who may change each, is K7.
 - K3 (directed) Approved: the Council wrote, edited, or approved the statement.
 - K4 (approved, revised by the Council, Q131 O170, 2026-12-03) Directed: an agent wrote the statement from the Council's firm words, such as "must", "should be",
   or a plain statement, about a goal or a done check. A cause in the Council's words is never directed, however firmly
   it is worded: it is tentative, and the work tests it. So is a method that would change nothing the user sees if it
   were done differently. A method that would change it is a constraint, placed as R1 says.
-- K5 (approved) Induced: an agent inferred the statement from the implementation or from another statement, at any
-  level, and names its source: a statement, `(induced from G1)`, or a place in the implementation, such as a file and
-  a symbol. A newer induction of a statement outweighs an older one.
+- K5 (approved, revised by the Council, cyber-sdd#289 Q95 O241, 2026-12-17, revised by the Council 2026-12-17, cyber-sdd#289 Q99 O252) Induced: an agent inferred the statement from the implementation or from another statement, at any
+  level, and names its source in `sdd.from`, not as `(induced from G1)`: a statement such as G1, or a file in the implementation, by its path; the symbol
+  or step goes in the statement's record entry. A newer induction of a statement outweighs an older one.
 - K6 (directed) Assumed: an agent wrote the statement to fill a gap, with no statement or implementation behind it.
-- K7 (approved) Settled: approved or directed. A change that conflicts with a settled statement goes to the Council.
+- K7 (approved, revised by the Council 2026-12-18, cyber-sdd#289 Q118 O301, revised by the Council 2026-12-18, cyber-sdd#289 Q125 O315) Settled: approved or directed. A change that conflicts with a settled statement goes to the Council.
   An agent may override an unsettled statement and records that it did: a tentative one only with evidence, an
   induced one with a newer induction, an assumed one freely.
 - K8 (directed) Middle: the statements between a feature's goals and its result: its use cases, extensions, and
@@ -156,6 +156,10 @@ Moved from [implement](implement/README.md) with the plugin's use cases (Q226 O3
 - N5 (directed): Renumbering statement IDs. That is the tidy step of `steer`.
 - N6 (directed): Improving the process itself. That is `repobuddy:retro`.
 - N7 (directed): Publishing a change for review, such as opening a pull request. That is outside SDD.
+- N8 (directed, the Council, cyber-sdd#289 Q68 O188, cyber-sdd#289 Q63 O176): Opting the plugin's skills into the annotation language (R199); the form covers spec files only. That is
+  [cyber-sdd#297](https://github.com/cyberuni/cyber-sdd/issues/297).
+- N9 (directed, the Council 2026-12-18, cyber-sdd#289 Q115 O290, revised by the agent, cyber-sdd#289 round 11 J317, round 13 J350, confirmed by the Council 2026-12-18, cyber-sdd#289 Q124 O313): Migrating any spec outside `packages/cyber-sdd`, such as another repository's (R283).
+- N10 (directed, the Council, cyber-sdd#289 Q86 O216, revised by the agent, cyber-sdd#289 round 11 J328, confirmed by the Council 2026-12-18, cyber-sdd#289 Q124 O313): Protecting a use-case field bullet's state from an agent's change: that is [cyber-sdd#298](https://github.com/cyberuni/cyber-sdd/issues/298).
 
 ## Actors
 
@@ -329,11 +333,11 @@ UC6 and UC7 (save and resume) moved to [session](session/README.md), with their 
 - Trigger (induced, G13, issue [cyber-sdd#268](https://github.com/cyberuni/cyber-sdd/issues/268)): a spec or a piece of the implementation is written and not yet graded.
 - Entry points (induced, from UC9, UC10): skill: `/sdd:sdd <prompt>` (primary), a request to review the spec or to
   implement it; the grading runs inside the spec's readiness check (K14) and the implementation gate (K9).
-- Inputs (induced, from the Trigger): the spec or the changed pieces, and the bar they were built against (K17).
-- Success (induced, G13; serves R245 to R253, K15 to K17): a judge (K16) that did not write the work has graded it
+- Inputs (induced, from G13, issue [cyber-sdd#268](https://github.com/cyberuni/cyber-sdd/issues/268), source set by the Council 2026-12-18, cyber-sdd#289 Q111 O279, cyber-sdd#289 Q119 O298, revised by the agent, cyber-sdd#289 round 9 J290): the spec or the changed pieces, and the bar they were built against (K17).
+- Success (induced, G13, from G13, issue [cyber-sdd#268](https://github.com/cyberuni/cyber-sdd/issues/268), source set by the Council 2026-12-18, cyber-sdd#289 Q111 O279, cyber-sdd#289 Q119 O298, revised by the agent, cyber-sdd#289 round 9 J290 J291): a judge (K16) that did not write the work has graded it
   against the bar its producer (K15) built against; a finding that counts blocks the gate (R246) or the spec's
   readiness (R247), and the work passes when a round of the judge returns none.
-- Extensions (induced, G13):
+- Extensions (induced, G13, from G13, issue [cyber-sdd#268](https://github.com/cyberuni/cyber-sdd/issues/268), source set by the Council 2026-12-18, cyber-sdd#289 Q111 O279, cyber-sdd#289 Q119 O298, revised by the agent, cyber-sdd#289 round 9 J290):
   - UC14.2: a round of the judge returns findings that count: the producer remediates by R251's rules, and a finding it cannot clear within
     R258's cap goes to the Council.
   - UC14.3: the Council accepts a departure from a check: it is written as a directed statement and the judge does not
@@ -435,8 +439,9 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
 - R2 (tentative, "I assume", G11): a question from the Council starts an exchange with the Council to find the
   answer. The statements and the implementation the question is about change only from the Council's answer, placed by
   R1.
-- R3 (approved, G11): each statement placed from the Council's words cites where those words are, such as a commit,
-  an issue, or a session record, and quotes the words that decided its state, such as "likely" or "must".
+- R3 (approved, G11; revised by the Council 2026-12-17, cyber-sdd#289 Q89 O222): each statement placed from the Council's words cites where those words are in its `sdd.from`, such as a
+  commit, an issue, or a session record (each a place the words are, so each a source, R287), and its record entry (R292) quotes the words that decided its state, such as
+  "likely" or "must".
 - R4 (approved, G11): placing a part starts the reconcile both ways: the levels below it and the implementation
   follow it, and the levels above it are checked against it.
 - R5 (approved, G11): the result the Council judges lists each criterion placed from the Council's words, with its
@@ -444,15 +449,14 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
 - R53 (induced, from UC*, G7, K7): a change that conflicts with a settled statement goes to the Council, never
   resolved by an agent alone.
 - R55 (induced, from UC*, G8, K2): every statement of the child's spec has exactly one state.
-- R56 (induced, from UC*, K2, K7): each change an agent makes to an unsettled statement is recorded, and is made only
+- R56 (directed, from UC*, K2, K7; revised by the Council 2026-12-17, cyber-sdd#289 Q89 O222, placed directed by the Council 2026-12-17, cyber-sdd#289 Q100 O253): each change an agent makes to an unsettled statement is recorded in the statement's record entry (R292, R293), and is made only
   as K7 allows for that statement's state.
 - R57 (induced, from UC*, K10, G6): when the Council judges a result, each tentative statement (K10) it rests on is
   listed for the Council to confirm or change.
-- R60 (tentative, "likely too strict", "I'm even thinking"; revised by an agent with evidence: it conflicted with the approved R61; from UC2, G2): A statement keeps its ID through any edit that keeps it
-  the same statement by R61's test, even one that flips its verdict, and an edited key term retires no ID. An ID is
-  retired only when the statement no longer passes that test, so that two changes made in parallel are never reconciled as
-  one statement when they are about different things. An edit to a criterion's text rechecks the tests derived from
-  it.
+- R60 (tentative, "likely too strict", "I'm even thinking"; revised by an agent with evidence: it conflicted with the approved R61; wording revised by the agent to follow cyber-sdd#289 Q125 O315, retired statements removed, and cyber-sdd#289 round 14 J356, round 16 J369; from UC2, G2): A statement keeps its ID through any edit that keeps it
+  the same statement by R61's test, even one that flips its verdict, and editing a key term ends no ID of the statements that use it. Through an edit, an ID ends
+  only when the statement no longer passes that test, and then the edit is a new statement with a new ID; a statement that no longer holds is removed as R282 says.
+- R300 (tentative, split from R60 by the agent, cyber-sdd#289 round 16 J369; from UC2, G2, R60): An edit to a criterion's text rechecks the tests derived from it.
 - R61 (approved, from UC2, G2, G7): A statement stays the same one while a reader would check it against the same thing: a criterion,
   while it names the same observable outcome for the same use case; a goal, a use case, or an extension, while it names
   the same result for the same actor; a key term or a non-goal, while it names or excludes the same thing.
@@ -474,12 +478,46 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   as it stands: it gets a verdict as any criterion does, and the gate reads it (K9). A goal whose words do not decide
   that gets no verdict of its own; it is met through the criteria derived from it through the use cases and the
   decision graph.
-- R199 (directed, agent choice accepted, Q135 D14; serves K1, R55; from UC*, G8, A4): Every statement line carries its ID, its
-  state, its sources, and its text in one fixed form, and a validator checks it. The form is the statement piece's
+- R199 (directed, agent choice accepted, Q135 D14; revised by the Council, cyber-sdd#289 Q64 O178, cyber-sdd#289 Q65 O189, cyber-sdd#289 Q86 O216, cyber-sdd#289 Q89 O222, revised by the agent, cyber-sdd#289 round 12 J337, revised by the Council 2026-12-18, cyber-sdd#289 Q117 O303, revised by the agent, cyber-sdd#289 round 13 J347, revised by the Council 2026-12-18, cyber-sdd#289 Q123 O311, revised by the agent, cyber-sdd#289 round 14 J355, round 15 J366; serves K1, R55; from UC*, G8, A4): Every statement other than a use case is a list line `- <ID> (<state>) <text>`, followed by an indented `ail` annotation on its own
+  line, `<!-- ail id: <ID>; <key>: <value>; ... -->`, with `id` first and equal to the line's ID; the annotation is part of the statement. A line that carries a state and no ID, such as a use-case field bullet (`- Trigger (approved) ...`) or a spec's outcome line, is not a statement (K1), yet it carries its state and
+  its provenance in the same form, with an annotation that has no `id` key (the Council, cyber-sdd#289 Q74 O203, cyber-sdd#289 Q86 O216, cyber-sdd#289 Q123 O311; N10). Such a line's state follows its field name, as in a field bullet, or opens it when it has none, as `(approved) <text>` for an outcome line or a prose paragraph, whose annotation follows its last line. A use case is a statement (K1): its heading carries its state the same way, `### UC<n> (<state>) — <title> (<actor IDs>)`, with its annotation on the line under the heading, and its record entry is `## UC<n>` (R292); the use-case heading check (V4) reads this form. The line carries its ID,
+  its state, and its text; what the annotation and the record carry is R280's and R292's (R279 to R289, R291 to R295, and R299). A line that breaks the form, an annotation key R280 does not allow, and a missing opt-in line (R284) each fail the spec's validation. The form is the statement piece's
   ([`src/spec/statement.spec.md`](../../src/spec/statement.spec.md)).
   [Evidence](../../../../.research/deterministic-extraction/evidence.md), F5.
 - R200 (directed, agent choice accepted, Q135 D15; serves R191; from UC*, G8, A4): A reference to a statement is a Markdown link or an ID
   citation, never a word match. [Evidence](../../../../.research/deterministic-extraction/evidence.md), F8.
+- R279 (directed, the Council, cyber-sdd#289 Q65 O189, revised by the Council 2026-12-18, cyber-sdd#289 Q118 O301, revised by the Council 2026-12-18, cyber-sdd#289 Q125 O315, revised by the agent, cyber-sdd#289 round 16 J375; serves R199, K2; from UC*, G8, A4): A statement's state is always visible right after its ID, as `(approved)`, `(directed)`, `(tentative)`,
+  `(assumed)`, or `(induced)`, and it is in no annotation key (R280 holds the annotation's keys). The
+  state is a closed set at a fixed place, read by a fixed rule (K2).
+- R280 (directed, the Council, cyber-sdd#289 Q64 O178, revised by the Council 2026-12-17, cyber-sdd#289 Q89 O222, revised by the agent, cyber-sdd#289 round 13 J350, revised by the Council 2026-12-18, cyber-sdd#289 Q123 O311, revised by the agent, cyber-sdd#289 round 14 J358; serves R199, K1; from UC*, G8, A4): Only provenance moves out of the line, into its annotation: the sources to `sdd.from`, the upward links to `sdd.serves`, and the reason to `sdd.why`. The annotation
+  has these keys and no other: `sdd.from`, `sdd.serves`, and `sdd.why`, and `id` on a line that has an ID. A statement with no source has no `sdd.from` key, its `sdd.serves` follows R286, and `sdd.why` is optional on any line,
+  so its annotation holds `id` and what those give it, and a line with no ID and nothing to hold has `<!-- ail -->`; an induced statement's source is K5's.
+- R281 (directed, the Council, cyber-sdd#289 P25; serves R199; from UC*, G8, A4): `sdd.from` and `sdd.serves` are lists, comma-separated, and `id` and `sdd.why` hold one value each. A decision
+  such as `Q230 O354` is one item. A range such as `R245 to R253` and a wildcard such as `UC*` are each one item as
+  written. A reason reads back as written when each of its commas is followed by one space, and a reason whose commas had other spacing reads back with a comma and a space in their place.
+- R289 (directed, the Council, cyber-sdd#289 P25, revised by the agent, cyber-sdd#289 round 5 J246, revised by the agent, cyber-sdd#289 round 12 J337, confirmed by the Council 2026-12-18, cyber-sdd#289 Q124 O313; serves R281; from UC*, G8, A4): A value never contains a semicolon: one fails the spec's validation, and the migration refuses to write one ([cyber-agentkit#737](https://github.com/cyber-uni/cyber-agentkit/issues/737)).
+- R282 (directed, the Council, cyber-sdd#289 Q66 O183, revised by the Council 2026-12-18, cyber-sdd#289 Q104 O263, cyber-sdd#289 Q110 O276, revised by the agent, cyber-sdd#289 round 9 J289, revised by the Council 2026-12-18, cyber-sdd#289 Q114 O288, revised by the agent, cyber-sdd#289 round 10 J301, revised by the Council 2026-12-18, cyber-sdd#289 Q116 O292, revised by the agent, cyber-sdd#289 round 12 J341, confirmed by the Council 2026-12-18, cyber-sdd#289 Q124 O313, revised by the Council 2026-12-18, cyber-sdd#289 Q125 O315, revised by the agent, cyber-sdd#289 round 14 J353 J358, round 15 J361 J365; serves R199, R60; from UC*, G8, A4): A statement that no longer holds is removed from its spec, with its record entry as R292 says, and its ID is not reused (V3). No statement is kept as retired. The removal drops its ID from every `sdd.from` and `sdd.serves` that cites it, and each citing statement's record entry gets a paragraph naming the removed ID.
+- R283 (directed, the Council, cyber-sdd#289 Q67 O185, revised by the Council 2026-12-18, cyber-sdd#289 Q115 O290, revised by the agent, cyber-sdd#289 round 11 J317, round 13 J343, revised by the Council 2026-12-18, cyber-sdd#289 Q125 O315, revised by the agent, cyber-sdd#289 round 14 J354 J355 J359, round 15 J362 J363, from cyber-sdd#289 Q120 O304, cyber-sdd#289 Q121 O307, cyber-sdd#289 Q126 O317, round 16 J372 J373; serves R199; from UC*, G8, A4): Every spec under `packages/cyber-sdd` is rewritten into the form in one pass, by a one-time migration
+  ([`src/spec/migrate.spec.md`](../../src/spec/migrate.spec.md)), which maps each old line by that file's rules, and removes every list item marked retired, with or without an ID, as R282 says, with any lead-in or subsection heading the removal leaves with nothing under it; a section heading the spec's form requires stays. A use case takes the lowest weight (K2) among its stateful field bullets, and an extension with no state of its own takes its Extensions bullet's state. A state written inside a statement's text folds into that statement: its parenthesis goes to the statement's record entry and its sources to its `sdd.from`, and when that inline state is settled and the statement's is not, the line is listed for the Council. A line with no ID that holds more than one state opens with the lowest of them (K2), and the others fold into its record the same way; when one it drops is settled, the line is listed for the Council. While any line is listed, the migration writes nothing until the Council answers (cyber-sdd#289 Q116 O292). Afterwards the tools read only the new form, with no
+  backward compatibility: a spec still in the old form fails the spec's validation (R299).
+- R299 (induced, from `src/spec/statement.ts`, revised by the agent, cyber-sdd#289 round 11 J329, revised by the agent, cyber-sdd#289 round 12 J338; serves R283; from UC*, G8, A4): The validation of a spec that still holds a statement in the old form, such as one in a repository the migration did not run over (N9), names each such line and says it is in the old form, the form that wrote a statement's sources after its state inside the parenthesis (`- <ID> (<state>, <sources>) <text>`).
+- R284 (directed, the Council, cyber-sdd#289 Q68 O188, cyber-sdd#289 Q63 O176, revised by the agent, cyber-sdd#289 round 13 J351; serves R199; from UC*, G8, A4): Each spec
+  file that holds a statement is opted in with `<!-- ail 1.0 -->` before its first heading.
+- R285 (directed, the Council, cyber-sdd#289 Q69 O192; serves R199, R195; from UC*, G8, A4): A realization's edge lines (`R<n>-E<m>`) take the same form as statements: the line carries the ID, the state,
+  and the edge, and an annotation under it carries the sources.
+- R286 (directed, the Council, cyber-sdd#289 Q70 O195; serves R199; from UC*, G8, A4): Links that point up at what a statement exists for go to `sdd.serves`: a criterion's `serves R...`; the bare `A` ID a goal cites; and the bare `G` and `A` IDs a use case's field bullets and extension statements cite
+  (`Trigger (approved, G1)`, `UC1.2` citing `G7`). An explicit `from X` is always `sdd.from`, which holds origins only, where the statement came from. The bold
+  `- **serves:** parent#R6` bullets of functional specs are not statements and stay as they are.
+- R287 (directed, the Council, cyber-sdd#289 Q71 P24, cyber-sdd#289 Q72 O197, revised by the Council 2026-12-17, cyber-sdd#289 Q89 O222, revised by the Council 2026-12-17, cyber-sdd#289 Q96 O243, revised by the Council 2026-12-17, cyber-sdd#289 Q99 O252, revised by the agent, cyber-sdd#289 round 8 J272, revised by the Council 2026-12-18, cyber-sdd#289 Q102 O258, cyber-sdd#289 Q103 O261, cyber-sdd#289 Q109 O273, cyber-sdd#289 Q110 O276, cyber-sdd#289 Q113 O285, cyber-sdd#289 Q114 O288, revised by the agent, cyber-sdd#289 round 10 J294 J300, revised by the Council 2026-12-18, cyber-sdd#289 Q116 O292, revised by the agent, cyber-sdd#289 round 11 J327, revised by the agent, cyber-sdd#289 round 12 J333 J335, revised by the Council 2026-12-18, cyber-sdd#289 Q125 O315, revised by the agent, cyber-sdd#289 round 15 J364, round 16 J374; serves R280; from UC*, G8, A4): `sdd.from` holds only the origins a statement cites, where its words came from: decisions and findings, the IDs of statements and other spec items, commits, files, issues or pull requests, URLs, and `Council <date>`, including the decisions that revised or confirmed the statement. Quotes, other dates, history, and free phrases are not in the annotation: they are in the statement's record entry (R292), which holds the whole old parenthesis. That a statement replaces or revises another is history, in its record entry, and the ID of the statement it replaces or revises is not an item of its `sdd.from`; how the migration reads each old source is [`src/spec/migrate.spec.md`](../../src/spec/migrate.spec.md)'s.
+- R295 (directed, the Council 2026-12-18, cyber-sdd#289 Q113 O285, revised by the agent, cyber-sdd#289 round 9 J280, revised by the agent, cyber-sdd#289 round 10 J298, revised by the agent, cyber-sdd#289 round 11 J313, revised by the agent, cyber-sdd#289 round 12 J332 J339, confirmed by the Council 2026-12-18, cyber-sdd#289 Q124 O313, revised by the agent, cyber-sdd#289 round 16 J376; serves R287, R3; from UC*, G8, A4): Every item of `sdd.from` and of `sdd.serves` resolves to what it names: a `UC`, `G`, `K`, `A`, `N`, `R`, `E`, or `W` ID to an item of the spec, its parent, or its children; such an ID qualified by a spec or a file to an item there; a range when both its ends resolve, and a wildcard such as `UC*` as V5 expands it; a path to a file that exists. A `Q`, `O`, `P`, `D`, `F`, or `J` ID is a decision or a finding, and it, a commit, an issue or pull request reference, a URL, and `Council <date>` are checked by their form, with nothing fetched, so a commit a squash merge leaves unreachable still resolves. An item that does not resolve fails the spec's validation on every write.
+- R288 (directed, the Council, cyber-sdd#289 Q73 O202, revised by the Council 2026-12-17, cyber-sdd#289 Q89 O222, revised by the Council 2026-12-18, cyber-sdd#289 Q125 O315, revised by the agent, cyber-sdd#289 round 15 J364; serves R280; from UC*, G8, A4): A reason written after a colon inside the parenthesis of an assumed or induced statement in the old form goes to its own key, `sdd.why`, not
+  to `sdd.from`, a `was:` trail aside, which is in the record entry only. How the migration finds the reason is [`src/spec/migrate.spec.md`](../../src/spec/migrate.spec.md)'s. On any other state, the text after a colon, and any `was:` trail, is in the record entry only.
+- R291 (directed, the Council, cyber-sdd#289 Q84 O210, revised by the Council 2026-12-17, cyber-sdd#289 Q89 O222, revised by the agent, cyber-sdd#289 round 5 J248, revised by the agent, cyber-sdd#289 round 6 J265, revised by the agent, cyber-sdd#289 round 10 J301, revised by the agent, cyber-sdd#289 round 11 J325 J326, revised by the agent, cyber-sdd#289 round 12 J333, confirmed by the Council 2026-12-18, cyber-sdd#289 Q124 O313, revised by the agent, cyber-sdd#289 round 13 J345, revised by the Council 2026-12-18, cyber-sdd#289 Q125 O315, revised by the agent, cyber-sdd#289 round 16 J370; serves R199, R252; from UC*, G8, A4): C4, V7: a statement that names the annotation syntax or a `sdd.*` key, the line form `- <ID> (<state>) <text>` and its states, the use-case heading form `### UC<n> (<state>) — <title> (<actor IDs>)`, the forms of a line with a state and no ID (`- <field> (<state>) <text>`, `(<state>) <text>`, and its annotation after its last line), the file names of the record, its `##` heading per ID and its `## Section: <title>` heading, the `Record before` opener (R199, R279, R292), the `Council <date>` item (R287), or the `<!-- ail 1.0 -->` opt-in line (R284), is not failed under C4 or V7.
+- R292 (directed, the Council 2026-12-17, cyber-sdd#289 Q89 O222, revised by the agent, cyber-sdd#289 round 5 J249, revised by the Council 2026-12-18, cyber-sdd#289 Q125 O315, revised by the agent, cyber-sdd#289 round 14 J355, revised by the agent, cyber-sdd#289 round 16 J371; serves R199, R3; from UC*, G8, A4): A statement's history, the Council's quoted words, and its evidence are in a record file beside its spec, one `##` heading per statement ID: `changes.md` beside a `README.md`, holding the entries of `README.md` and `realization.md` alike, and
+  `<name>.changes.md` beside `<name>.spec.md`, as `<name>.verdicts.md` sits beside it. A use case's field bullets are under the heading `## UC<n>` of their use case, which holds one `Record before <date>: …` line per migrated field bullet, each naming its field (Trigger, Inputs, …). Any other line with a state and no ID, such as an outcome line or a prose paragraph (R199), is under a heading `## Section: <the title of the nearest heading above it>`, which no statement ID or `UC<n>` heading can share, with one such line per migrated line. There is no link key. The record holds no criteria. An entry opens with `Record before <date>: <the old parenthesis, whole>` for a migrated statement, or with the statement's placement, its source and the quote or evidence, for a statement written later, then one paragraph per later change, naming its source, the quote or evidence, and what
+  changed ([an example](https://github.com/cyber-uni/cyber-agentkit/pull/735)). A statement with no entry, an entry whose heading names neither a statement nor a section of the spec, and a heading that appears twice in one record file each fail the spec's validation. A statement moved to another spec takes its entry with it. A statement removed loses its entry in the same change (cyber-sdd#289 Q94 O239, cyber-sdd#289 Q125 O315): git keeps both.
+- R293 (directed, the Council 2026-12-17, cyber-sdd#289 Q89 O222, revised by the agent, cyber-sdd#289 round 5 J243 J245 J246, revised by the agent, cyber-sdd#289 round 7 J268, revised by the agent, cyber-sdd#289 round 8 J275, revised by the Council 2026-12-18, cyber-sdd#289 Q117 O303; serves R292, R56; from UC*, G8, A4): Each controller writes a record entry for every statement it adds and a paragraph for every revision it makes to one it writes: the spec controller for the design spec's statements, in a Write and in a Reconcile, and `code-controller` for the functional specs' statements and the realization's edges. Each also records the Council's hand additions and changes to the statements it holds: it opens the entry of each statement the Council added and adds a paragraph for each one the Council changed, citing the edit. This holds for a use case and its stateful field bullets too: the use case opens its `## UC<n>` entry; a bullet added to it adds a placement paragraph under that entry, a revision of a bullet adds a paragraph under it, and removing a stateful field bullet adds a paragraph naming the removed field. A controller that removes a statement removes its entry in the same change (R292), also when the Council's hand edit removed the statement. It likewise removes a use case's `## UC<n>` entry in the same change when the use case is removed, also when the Council's hand edit removed it. The entry of a revision of an unsettled statement from evidence holds the evidence, with its location in `sdd.from`.
+- R294 (directed, the Council 2026-12-17, cyber-sdd#289 Q89 O222, revised by the Council 2026-12-18, cyber-sdd#289 Q109 O273, cyber-sdd#289 Q116 O292; serves R199; from UC*, G8, A4): A decision ID that a controller's Write or Reconcile cites in `sdd.from` (R293) is qualified by where it was recorded when known, such as `cyber-sdd#289 Q65 O189`.
 
 #### Verdicts and the gate
 
@@ -675,11 +713,11 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   the edge as R169 says. The Builder that writes the test attests by that name that the test decides the edge; the
   judge that grades the piece (R246) grades whether it does, and the edge check does not. An eval case
   stays the coverage for an edge that needs a model's behavior.
-- R254 (directed, the Council 2026-12-13, F4b: "check:edges ok, fix it"; revised by the Council 2026-12-14, D7, D8; revised by the Council 2026-12-14, Q32 O79; from UC*, G6, A1; serves R112, R190, R195): In any
-  repository that uses SDD, each criterion in force (not retired) under the Criteria of each design spec either has a
+- R254 (directed, the Council 2026-12-13, F4b: "check:edges ok, fix it"; revised by the Council 2026-12-14, D7, D8; revised by the Council 2026-12-14, Q32 O79; revised by the Council 2026-12-18, cyber-sdd#289 Q125 O315, revised by the agent, cyber-sdd#289 round 14 J357; from UC*, G6, A1; serves R112, R190, R195): In any
+  repository that uses SDD, each criterion under the Criteria of each design spec either has a
   collaboration graph in that spec's realization, keyed by its citation ID (R195), or is named in that realization's
   list of untraced criteria. That list is a list of criterion IDs the check reads, not prose. No collaboration graph or
-  untraced entry names a criterion not in force, and every realization section for a criterion holds an edge.
+  untraced entry names an ID that is not a criterion under that design spec's Criteria, and every realization section for a criterion holds an edge.
   `code-controller`'s Write checks this before it returns and fixes what fails, and a
   repository's verify that runs the check fails on it. The form of the realization's sections and of the list is the check's functional spec's.
 
@@ -920,6 +958,7 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
 
 #### Retired
 
+- R290 (retired, the Council 2026-12-17, cyber-sdd#289 Q87 O218): a build decision, not behavior; the decision is on cyber-sdd#289. Its ID is not reused.
 - R114 (retired, O72, 2026-11-30): Retired by the Council's decision
   O72. The ID is not reused.
 - R115 (retired, O72, 2026-11-30): Retired by the Council's decision O72. The ID is not reused.
@@ -1113,6 +1152,10 @@ Research behind the plugin's use cases, moved with them from implement/:
 [design-spec-criteria](../../../../.research/design-spec-criteria/conclusion.md),
 [pstack](../../../../.research/pstack/conclusion.md), and
 [open-ontologies](../../../../.research/open-ontologies/conclusion.md).
+
+Research behind G8, which moved from implement: the statement form (R199, R279 to R289, R291 to R295, and R299) rests on the Council's decisions on [cyber-sdd#289](https://github.com/cyberuni/cyber-sdd/issues/289) and on the earlier
+[deterministic-extraction](../../../../.research/deterministic-extraction/conclusion.md) research; the tests of the `ail` 2.29.0 behavior it uses are recorded in
+[the comment that holds them](https://github.com/cyberuni/cyber-sdd/issues/289#issuecomment-7819633751).
 
 Research behind this spec's own goals:
 

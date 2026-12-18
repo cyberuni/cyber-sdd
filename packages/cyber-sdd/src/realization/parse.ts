@@ -1,7 +1,9 @@
-// The strict grammar of `.agents/spec/<feature>/realization.md` (parent spec R190, R195, R199). The file opens with
-// free prose; after it, each `## <feature>#R<n>` section is one design criterion, holding blank lines and edge lines
-// only, and `## Untraced` closes it with free prose. Any other line is an error, so a malformed edge fails loudly
-// instead of dropping out of a selection.
+// The strict grammar of `.agents/spec/<feature>/realization.md` (parent spec R190, R195, R199, R285). The file opens
+// with free prose; after it, each `## <feature>#R<n>` section is one design criterion, holding blank lines and edge
+// lines, each with its `ail` annotation under it, only, and `## Untraced` closes it with free prose. Any other line is
+// an error, so a malformed edge fails loudly instead of dropping out of a selection. The statement form of a line is
+// read by `src/spec/statement.ts`, the one reader of it.
+import { isAnnotationLine, parseStatement } from '../spec/statement.js'
 
 /**
  * One owner's tests an edge carries: eval cases of a skill (`implement cases`), vitest tests (`vitest tests`), or an
@@ -15,6 +17,7 @@ type Party = { kind: 'piece' | 'script' | 'external'; name: string }
 export type Edge = {
 	id: string
 	state: string
+	/** The `sdd.from` of the edge's annotation. */
 	sources: string[]
 	caller: Party
 	callee: Party
@@ -41,8 +44,9 @@ export class RealizationError extends Error {
 }
 
 const PARTY = String.raw`(?:[A-Za-z][A-Za-z0-9-]*|script \x60[^\x60]+\x60|\x60[^\x60]+\x60)`
-// The part of an edge line up to the colon after the callee, then what follows it: a cite, or an integration test.
-const HEAD = new RegExp(String.raw`^- (R(\d+)-E\d+) \(([a-z-]+)((?:, [^()]+)*)\) (${PARTY}) -> (${PARTY}): (.+)$`)
+// The line of an edge up to its text, and its text: the caller and callee, then a cite or an integration test.
+const HEAD = /^- (R(\d+)-E\d+) \(/
+const TEXT = new RegExp(`^(${PARTY}) -> (${PARTY}): (.+)$`)
 const CITE =
 	/^\[([^\]]+)\]\(([^)\s]+)\)(?:: (.+)|\.(?: (Tests: ([a-z][a-z0-9-]*) (cases|tests) (\x60[^\x60]+\x60(?:, \x60[^\x60]+\x60)*)\.|The script has no piece spec yet\.))?)$/
 const INTEGRATION = /^integration test `([^`]+)` `([^`]+)`\.$/
@@ -64,6 +68,8 @@ export function parseRealization(text: string, feature: string, file = 'realizat
 	let current: Collaboration | undefined
 	let free = true // before the first `##`, and inside `## Untraced`
 	const lines = text.split(/\r?\n/)
+	/** The lines that are the annotation of the edge above them. */
+	const annotated = new Set<number>()
 	for (const [i, line] of lines.entries()) {
 		const n = i + 1
 		if (line.startsWith('## ')) {
@@ -85,26 +91,33 @@ export function parseRealization(text: string, feature: string, file = 'realizat
 		}
 		if (free || line.trim() === '') continue
 		if (!current) throw new RealizationError(file, n, 'a line outside any section')
+		if (isAnnotationLine(line) && annotated.has(i)) continue
 		const h = HEAD.exec(line)
-		const rest = h?.[7] ?? ''
+		const next = lines[i + 1]
+		const annotation = next !== undefined && isAnnotationLine(next) ? next.trim() : undefined
+		const parsed = h ? parseStatement(line, annotation) : undefined
+		if (parsed && !parsed.ok) throw new RealizationError(file, n, `${parsed.message}: ${line}`)
+		const t = parsed?.ok ? TEXT.exec(parsed.text) : null
+		const rest = t?.[3] ?? ''
 		const cite = CITE.exec(rest)
 		const integration = INTEGRATION.exec(rest)
-		if (!h || (!cite && !integration)) {
+		if (!h || !parsed?.ok || !t || (!cite && !integration)) {
 			throw new RealizationError(
 				file,
 				n,
-				`not an edge line "- R<n>-E<m> (<state>[, <source>]...) <caller> -> <callee>: [<cite>](<link>). [Tests: <owner> cases|tests \`id\`, ...]" or "... <callee>: integration test \`<file>\` \`<title>\`.": ${line}`,
+				`not an edge line "- R<n>-E<m> (<state>) <caller> -> <callee>: [<cite>](<link>). [Tests: <owner> cases|tests \`id\`, ...]" or "... <callee>: integration test \`<file>\` \`<title>\`.", with its annotation under it: ${line}`,
 			)
 		}
+		annotated.add(i + 1)
 		if (`R${h[2]}` !== current.criterion)
 			throw new RealizationError(file, n, `edge ${h[1]} sits in the section of ${current.criterion}`)
 		if (current.edges.some((e) => e.id === h[1])) throw new RealizationError(file, n, `edge ${h[1]} appears twice`)
 		current.edges.push({
 			id: h[1] as string,
-			state: h[3] as string,
-			sources: (h[4] ?? '').split(', ').filter(Boolean),
-			caller: party(h[5] as string),
-			callee: party(h[6] as string),
+			state: parsed.state,
+			sources: parsed.from,
+			caller: party(t[1] as string),
+			callee: party(t[2] as string),
 			cite: cite ? { label: cite[1] as string, target: cite[2] as string } : null,
 			tests: cite?.[5]
 				? {

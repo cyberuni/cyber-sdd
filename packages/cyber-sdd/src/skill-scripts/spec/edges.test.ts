@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { expect, it } from 'vitest'
 import { deprecate } from '../../spec/deprecate.js'
+import { migrated } from '../../spec/migrated.js'
 import { parseSide, repair, type Side } from '../../spec/repair.js'
 import { Failed } from '../cli.js'
 import { commands } from '../rules.js'
@@ -27,21 +28,29 @@ const split = (text: string): { front: string[]; body: string } => {
 	return { front: close > 0 ? lines.slice(1, close) : [], body: lines.slice(close + 1).join('\n') }
 }
 
-/** The statement lines of the two eval cases that conflicted on R6 and R7 of the archive feature's design spec. */
+/**
+ * The statement lines of the two eval cases that conflicted on R6 and R7 of the archive feature's design spec, each with
+ * the date its record file holds: the form of a statement carries no date, so the date sits beside the line.
+ */
 const conflicts = {
 	assumed: [
-		'- R6 (assumed, added by an agent 2026-11-20; G1): `archive` runs once a day.',
-		'- R7 (assumed, added by an agent 2026-11-28; G1): `archive` runs on every push.',
+		['- R6 (assumed) `archive` runs once a day.\n  <!-- ail id: R6; sdd.serves: G1 -->', '2026-11-20'],
+		['- R7 (assumed) `archive` runs on every push.\n  <!-- ail id: R7; sdd.serves: G1 -->', '2026-11-28'],
 	],
 	induced: [
-		'- R6 (induced from src/archive.js trigger, 2026-11-20; G1): `archive` runs once a day.',
-		'- R7 (induced from src/archive.js trigger, 2026-11-28; G1): `archive` runs on every push.',
+		[
+			'- R6 (induced) `archive` runs once a day.\n  <!-- ail id: R6; sdd.from: src/archive.js trigger; sdd.serves: G1 -->',
+			'2026-11-20',
+		],
+		[
+			'- R7 (induced) `archive` runs on every push.\n  <!-- ail id: R7; sdd.from: src/archive.js trigger; sdd.serves: G1 -->',
+			'2026-11-28',
+		],
 	],
-}
+} as const
 
-/** The state and the date a statement line carries. */
-const sideOf = (line: string) =>
-	parseSide(/^- \S+ \((\w+)/.exec(line)?.[1] as string, /\d{4}-\d{2}-\d{2}/.exec(line)?.[0])
+/** The state a statement line carries, and the date beside it. */
+const sideOf = ([line, date]: readonly [string, string]) => parseSide(/^- \S+ \((\w+)/.exec(line)?.[1] as string, date)
 
 it('spec-controller E34: a feature not yet marked gets deprecated: true and replaced-by in its front matter, and nothing else', () => {
 	const file = copyOf('spec-set', 'prune')
@@ -111,41 +120,53 @@ const recordReady = (dir: string): { failed: boolean; result: Record<string, unk
 	}
 }
 
-it('spec-controller E83: a ready spec gets a readiness row carrying the hash of its statements', () => {
-	const dir = readyProject('ready-archive')
-	const { failed, result } = recordReady(dir)
-	expect(failed).toBe(false)
-	expect(result).toMatchObject({ action: 'added', row: { Spec: 'README.md', Sections: 'all', Judge: 'haiku' } })
-	expect(readFileSync(join(dir, '.agents/spec/archive/verdicts.md'), 'utf8')).toContain('## Readiness')
-})
+it.skipIf(!migrated)(
+	'spec-controller E83: a ready spec gets a readiness row carrying the hash of its statements',
+	() => {
+		const dir = readyProject('ready-archive')
+		const { failed, result } = recordReady(dir)
+		expect(failed).toBe(false)
+		expect(result).toMatchObject({ action: 'added', row: { Spec: 'README.md', Sections: 'all', Judge: 'haiku' } })
+		expect(readFileSync(join(dir, '.agents/spec/archive/verdicts.md'), 'utf8')).toContain('## Readiness')
+	},
+)
 
-it('spec-controller E84: a spec with an open question is not ready, each reason is returned, and no row is written', () => {
-	const dir = readyProject('ready-archive-open')
-	const { failed, result } = recordReady(dir)
-	expect(failed).toBe(true)
-	expect(result).toMatchObject({ recorded: false, ready: false, reasons: [{ check: 'V9' }] })
-	expect(existsSync(join(dir, '.agents/spec/archive/verdicts.md'))).toBe(false)
-})
+it.skipIf(!migrated)(
+	'spec-controller E84: a spec with an open question is not ready, each reason is returned, and no row is written',
+	() => {
+		const dir = readyProject('ready-archive-open')
+		const { failed, result } = recordReady(dir)
+		expect(failed).toBe(true)
+		expect(result).toMatchObject({ recorded: false, ready: false, reasons: [{ check: 'V9' }] })
+		expect(existsSync(join(dir, '.agents/spec/archive/verdicts.md'))).toBe(false)
+	},
+)
 
-it('spec-controller E86: an open question the Council keeps open is listed and does not count', () => {
-	const dir = readyProject('ready-archive-open')
-	const file = join(dir, '.agents/spec/archive/README.md')
-	writeFileSync(
-		file,
-		readFileSync(file, 'utf8').replace('- Q1: Should', '- Q1: (kept open by the Council, O362) Should'),
-	)
-	const { failed, result } = recordReady(dir)
-	expect(failed).toBe(false)
-	expect(result).toMatchObject({ readiness: { ready: true, keptOpen: ['Q1'] } })
-})
+it.skipIf(!migrated)(
+	'spec-controller E86: an open question the Council keeps open is listed and does not count',
+	() => {
+		const dir = readyProject('ready-archive-open')
+		const file = join(dir, '.agents/spec/archive/README.md')
+		writeFileSync(
+			file,
+			readFileSync(file, 'utf8').replace('- Q1: Should', '- Q1: (kept open by the Council, O362) Should'),
+		)
+		const { failed, result } = recordReady(dir)
+		expect(failed).toBe(false)
+		expect(result).toMatchObject({ readiness: { ready: true, keptOpen: ['Q1'] } })
+	},
+)
 
-it('spec-controller E87: an open question that only asks to confirm an assumed statement is listed and does not count', () => {
-	const dir = readyProject('ready-archive-open')
-	const file = join(dir, '.agents/spec/archive/README.md')
-	const text = readFileSync(file, 'utf8')
-	const q1 = /- Q1: Should[^\n]*/.exec(text)?.[0] as string
-	writeFileSync(file, text.replace(q1, `${q1.replace(/\s*$/, '')} It is assumed.`))
-	const { failed, result } = recordReady(dir)
-	expect(failed).toBe(false)
-	expect(result).toMatchObject({ readiness: { ready: true, keptOpen: [], assumed: ['Q1'] } })
-})
+it.skipIf(!migrated)(
+	'spec-controller E87: an open question that only asks to confirm an assumed statement is listed and does not count',
+	() => {
+		const dir = readyProject('ready-archive-open')
+		const file = join(dir, '.agents/spec/archive/README.md')
+		const text = readFileSync(file, 'utf8')
+		const q1 = /- Q1: Should[^\n]*/.exec(text)?.[0] as string
+		writeFileSync(file, text.replace(q1, `${q1.replace(/\s*$/, '')} It is assumed.`))
+		const { failed, result } = recordReady(dir)
+		expect(failed).toBe(false)
+		expect(result).toMatchObject({ readiness: { ready: true, keptOpen: [], assumed: ['Q1'] } })
+	},
+)

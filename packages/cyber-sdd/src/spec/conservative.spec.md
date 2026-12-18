@@ -41,7 +41,7 @@ no verdict (K11).
 flowchart TD
   Cv([The spec before and after a change])
   Cv -->|E1: every settled statement keeps its ID, state, and text| yes[conservative]
-  Cv -->|E2: a settled statement is gone or retired| no[not-conservative]
+  Cv -->|E2: a settled statement is gone| no[not-conservative]
   Cv -->|E3: a settled statement is no longer settled| no
   Cv -->|E4: an unsettled statement is added, removed, or reworded| yes
   Cv -->|E5: a settled statement keeps its ID with other words| und[undecided, with the question]
@@ -50,19 +50,19 @@ flowchart TD
   Cv -->|E8: an ID labels two statements| und
 ```
 
-- E1 (induced, from `spec-controller.spec.md` E59, parent K11) when every statement settled before the change is still in the spec
-  under its ID, is still settled, and has the same text, the change is conservative.
-- E2 (induced, from `spec-controller.spec.md` E60, parent K11, R60) when a statement settled before the change is gone, or retired
-  (parent R60), the change is not conservative, and the answer names it.
+- E1 (directed, from `spec-controller.spec.md` E59, parent K11, R279; revised by the Council, cyber-sdd#289 Q65 O189, placed directed by the Council 2026-12-17, cyber-sdd#289 Q100 O253) when every statement settled before the change is still in the spec
+  under its ID, is still settled (its state is the word after the ID), and has the same text, the change is conservative.
+- E2 (induced, from `spec-controller.spec.md` E60, parent K11, R60) when a statement settled before the change is gone
+  (parent R60, cyber-sdd#289 Q125 O315: no statement is kept as retired), the change is not conservative, and the answer names it.
 - E3 (assumed) when a statement settled before the change is unsettled after it, the change is not conservative: K11
   leaves every settled statement as it is, and its state is part of it.
 - E4 (induced, from `spec-controller.spec.md` E59, parent K11) a statement that was unsettled before the change counts for
   nothing, whether it is added, removed, reworded, or settled by the change: only the settled statements before it are
   compared.
-- E5 (induced, from `spec-controller.spec.md` E61, parent R61) when a statement settled before the change keeps its ID with other
+- E5 (directed, from `spec-controller.spec.md` E61, parent R61; revised by the Council, cyber-sdd#289 Q64 O178, placed directed by the Council 2026-12-17, cyber-sdd#289 Q100 O253) when a statement settled before the change keeps its ID with other
   words, whether it is the same statement is a judgment this rule does not make, so the answer is `undecided` and asks
   it, naming each such statement. Words that differ only in spaces or line breaks are the same words, and so is a
-  change in the sources inside the state's parenthesis.
+  change in the annotation under the statement (its `sdd.from`, `sdd.serves`, or `sdd.why`, parent R280), which is not part of its words.
 - E6 (assumed) a settled statement that is gone or no longer settled decides the answer as not conservative whatever
   the answer to a question under E5 or E8, since no answer to it can make the change conservative.
 - E7 (assumed) the decision is a pure function of the two texts; the command edits nothing and reads no verdict.

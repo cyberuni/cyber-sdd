@@ -13,12 +13,16 @@ const text = `# Realization: demo
 ## demo#R1
 
 - R1-E1 (induced) Council -> demo: [demo UC1](../../../skills/demo/demo.spec.md#uc1). Tests: demo cases \`a\`.
+  <!-- ail id: R1-E1; sdd.from: src/demo.ts -->
 - R1-E2 (induced) demo -> script \`src/sel\`: [sel UC1](../../../src/sel/sel.spec.md#uc1). Tests: vitest tests \`src/sel/sel.test.ts#E1\`, \`src/sel/sel.test.ts#E2\`.
+  <!-- ail id: R1-E2; sdd.from: src/demo.ts -->
 
 ## demo#R2
 
 - R2-E1 (induced) demo -> script \`src/sel\`: [sel UC2](../../../src/sel/sel.spec.md#uc2). Tests: vitest tests \`src/sel/sel.test.ts#E2\`.
+  <!-- ail id: R2-E1; sdd.from: src/demo.ts -->
 - R2-E2 (induced) demo -> script \`src/sel\`: integration test \`test/flow.test.ts\` \`flow works\`.
+  <!-- ail id: R2-E2; sdd.from: src/demo.ts -->
 `
 const realizations = new Map([['demo', parseRealization(text, 'demo')]])
 const refs = (q: string) =>
@@ -54,7 +58,10 @@ describe('the design criteria a piece or a test serves', () => {
 		const run = (root: string, ...args: string[]) =>
 			spawnSync(process.execPath, [script, '--root', root, '--serves', ...args], { encoding: 'utf8' })
 		it('E5: a malformed line fails with the file and line, and prints nothing', () => {
-			const r = run(project(`${text}\n- R2-E3 (induced) nope\n`), 'src/sel')
+			const r = run(
+				project(`${text}\n- R2-E3 (induced) nope\n  <!-- ail id: R2-E3; sdd.from: src/demo.ts -->\n`),
+				'src/sel',
+			)
 			expect(r.status).toBe(1)
 			expect(r.stdout).toBe('')
 			expect(r.stderr).toContain('.agents/spec/demo/realization.md:')
@@ -74,7 +81,7 @@ describe('the design criteria a piece or a test serves', () => {
 describe('the spec root (Q226 O346)', () => {
 	it('E8: an edge of the parent realization cites a file resolved from .agents/spec/', () => {
 		const parent =
-			'# Realization: parent\n\n## parent#R6\n\n- R6-E1 (induced) Council -> sdd: [sdd UC1](../../skills/sdd/sdd.spec.md#uc1). Tests: sdd cases `a`.\n'
+			'# Realization: parent\n\n## parent#R6\n\n- R6-E1 (induced) Council -> sdd: [sdd UC1](../../skills/sdd/sdd.spec.md#uc1). Tests: sdd cases `a`.\n  <!-- ail id: R6-E1; sdd.from: src/demo.ts -->\n'
 		const map = new Map([['parent', parseRealization(parent, 'parent')]])
 		expect(serves(map, ['skills/sdd/sdd.spec.md'])[0]?.serves.map((s) => s.ref)).toEqual(['parent#R6'])
 	})

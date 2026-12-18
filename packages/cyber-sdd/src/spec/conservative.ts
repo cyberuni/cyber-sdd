@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 import { basename, dirname } from 'node:path'
 import { read, specFile } from './markdown.js'
-import { isSettled, isStatementLine, parseStatement, statementSpan } from './statement.js'
+import { isAnnotationLine, isSettled, isStatementLine, parseStatement, statementSpan } from './statement.js'
 
 interface Entry {
 	id: string
@@ -11,6 +11,8 @@ interface Entry {
 	state: string | undefined
 	/** The statement's text, continuation lines joined and spaces collapsed. A line that does not parse keeps its parenthesis in it. */
 	text: string
+	/** The annotation line under it, which is not part of its words (E5), or undefined. */
+	annotation: string | undefined
 	line: number
 }
 
@@ -36,18 +38,19 @@ export function entries(text: string): { byId: Map<string, Entry>; twice: string
 		if (doc.skip[i] || !isStatementLine(line)) return
 		const indent = (/^\s*/.exec(line) as RegExpExecArray)[0].length
 		const span = statementSpan(doc, i)
-		const parsed = parseStatement(span.text)
+		const parsed = parseStatement(span.text, span.annotation)
 		let body = parsed.ok ? parsed.text : span.text.replace(/^\s*[-*+]\s+\S+\s*/, '')
+		// The lines nested under it are part of its words; an annotation line is not (E5, parent R280).
 		for (let j = span.end; j < doc.lines.length; j++) {
 			const next = doc.lines[j] as string
 			if (doc.skip[j] || next.trim() === '' || isStatementLine(next)) break
 			if ((/^\s*/.exec(next) as RegExpExecArray)[0].length <= indent) break
-			body += ` ${next}`
+			if (!isAnnotationLine(next)) body += ` ${next}`
 		}
-		const id = parsed.id
+		const id = parsed.ok ? (parsed.id as string) : parsed.id
 		const state = parsed.ok ? parsed.state : /^\s*[-*+]\s+\S+\s+\(([a-z]+)/.exec(line)?.[1]
 		if (byId.has(id)) twice.push(id)
-		byId.set(id, { id, state, text: squash(body), line: i + 1 })
+		byId.set(id, { id, state, text: squash(body), annotation: span.annotation, line: i + 1 })
 	})
 	return { byId, twice: [...new Set(twice)] }
 }
@@ -66,8 +69,8 @@ export function conservative(before: string, after: string): Conservative {
 		if (old.state === undefined || !isSettled(old.state)) continue
 		settled++
 		const now = a.byId.get(old.id)
-		if (!now || now.state === 'retired') {
-			notC.push({ edge: 'E2', id: old.id, reason: `${old.state} ${old.id} is ${now ? 'retired' : 'gone'}` })
+		if (!now) {
+			notC.push({ edge: 'E2', id: old.id, reason: `${old.state} ${old.id} is gone` })
 		} else if (now.state === undefined || !isSettled(now.state)) {
 			notC.push({ edge: 'E3', id: old.id, reason: `${old.state} ${old.id} is ${now.state ?? 'no state'} now` })
 		} else if (now.text !== old.text) {

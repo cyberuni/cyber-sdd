@@ -1,13 +1,14 @@
 // R196: each verdict row records the hashes of its inputs, and a row is stale when a recorded hash no longer matches.
 // An input is a file, a folder, or one part of a Markdown file, named relative to the root. A file hashes by its bytes;
 // a folder by the sorted `<relative path>:<file hash>` lines of every file under it (`.git` and `node_modules` left
-// out); a part, `<file>.md#R7`, by the text of the statement `- R7 ...` with its indented lines, or of the section
-// whose heading ends in `R7` (as in `## implement#R7`), so a row rests on its own criterion and its own collaboration,
-// not on the whole spec. A path or part that does not exist hashes as `missing`, so a deleted input makes the row
+// out); a part, `<file>.md#R7`, by the text of the statement `- R7 ...` with its indented lines but not its `ail`
+// annotation, or of the section whose heading ends in `R7` (as in `## implement#R7`), so a row rests on its own
+// criterion and its own collaboration, not on the whole spec. A path or part that does not exist hashes as `missing`, so a deleted input makes the row
 // stale, and a created one does too.
 import { createHash } from 'node:crypto'
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
+import { isAnnotationLine } from '../spec/markdown.js'
 
 const sha = (data: string | Buffer): string => createHash('sha256').update(data).digest('hex').slice(0, 12)
 
@@ -26,7 +27,10 @@ const normalize = (p: string): string => p.replace(/^\.\//, '').replace(/\/+$/, 
 
 const escapeRegExp = (id: string): string => id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
-/** The lines of a statement (`- R7 ...` and the lines indented under it) or of a section (its heading to the next of its level). */
+/**
+ * The lines of a statement (`- R7 ...` and the lines indented under it, its `ail` annotation left out, E8) or of a
+ * section (its heading to the next of its level).
+ */
 function part(text: string, id: string): string | undefined {
 	const lines = text.split(/\r?\n/)
 	const statement = new RegExp(`^- ${escapeRegExp(id)}(?=[ (:])`)
@@ -35,7 +39,10 @@ function part(text: string, id: string): string | undefined {
 		let end = at + 1
 		while (end < lines.length && (lines[end] === '' || /^\s/.test(lines[end] as string))) end++
 		while (end > at + 1 && lines[end - 1] === '') end--
-		return lines.slice(at, end).join('\n')
+		return lines
+			.slice(at, end)
+			.filter((l) => !isAnnotationLine(l))
+			.join('\n')
 	}
 	const heading = new RegExp(`^(#{1,6}) (?:.*#)?${escapeRegExp(id)}\\s*$`)
 	const h = lines.findIndex((l) => heading.test(l))

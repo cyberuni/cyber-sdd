@@ -40,7 +40,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 ### UC2 — Write the code that meets design criteria (A1)
 
 - **Trigger:** a Write with intent and references to design criteria.
-- **Entry node:** `plan` in the split flowchart, and `D` in the black-box flowchart.
+- **Entry node:** `plan` in the split flowchart, `D` in the black-box flowchart, and `W` in the record-entries flowchart.
 - **Entry points:** the `code-controller` skill's Write call (primary), made by `implement-workflow`.
 - **Inputs:** the intent, and the design criteria's IDs and spec file.
 - **Success:** each piece's functional spec is updated before its code, the code and tests meet it, and the realization
@@ -61,7 +61,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 ### UC4 — Reconcile changed code into statements (A1)
 
 - **Trigger:** the code changed, or a feature starts from existing code.
-- **Entry node:** `S`, `M`, `C`, `I`, and `A` in the reconcile flowcharts.
+- **Entry node:** `S`, `M`, `C`, `I`, and `A` in the reconcile flowcharts, and `W` in the record-entries flowchart.
 - **Entry points:** the `code-controller` skill's Reconcile call (primary), made by `implement-workflow`.
 - **Inputs:** the code that changed.
 - **Success:** the induced statements are returned with their sources, the code's interfaces are consistent, and the
@@ -259,6 +259,25 @@ flowchart TD
   not name. A criterion in force with neither a graph nor an entry gets a graph when the call named it, and otherwise
   an `## Untraced` entry, not a graph; an entry or section that names no criterion in force is removed, and a section
   with no edge gets its edges or is removed. The form is `src/realization/trace.spec.md`'s (E3).
+
+### Record entries
+
+```mermaid
+flowchart TD
+  W([A statement the implementation set writes or revises])
+  W -->|E136: a statement added, or a use case's first stateful field bullet| rc[An opening in the statement's record entry, under the heading that is its ID, or `## UC<n>` for the first field bullet]
+  W -->|E136: a later stateful field bullet added to a use case that has the entry| pp[A placement paragraph under the existing `## UC<n>` entry]
+  W -->|E137: a revision| rv[A paragraph in the record entry, under the heading that is its ID, or `## UC<n>` for a field bullet]
+  W -->|E138: a statement removed, or a use case's stateful field bullet| rm[Its record entry removed in the same change; a `## UC<n>` entry removed with the use case or its last stateful field bullet, and a paragraph naming the removed field added when the bullet is not the last]
+  W -->|E139: a hand edit of the Council to a statement it holds| ce[An entry opened for an added statement, a paragraph added for a changed one, an entry removed for a removed one; for a removed field bullet that is not the last, a paragraph naming the field added]
+  W -->|E140: a functional spec written or revised, or an edge written| vl[rules.mjs validate runs, and the work stops on a failure]
+```
+
+- E136 (directed, the Council 2026-12-17, cyber-sdd#289 Q89 O222, parent R293, R292, R189, revised by the agent, cyber-sdd#289 round 5 J243 J247, revised by the agent, cyber-sdd#289 round 7 J268): the statements `code-controller` writes, the functional specs' that the Builder writes (parent R189) and the realization's edge lines that the Architect writes (parent R285), are added only together with a record entry: every statement it adds gets an entry that opens with its placement (its source and the quote or evidence). The record entry is in `<name>.changes.md` beside the functional spec `<name>.spec.md`, or `changes.md` beside the design spec's `realization.md`, under the heading that is its ID. Only a use case's first stateful field bullet it adds opens that use case's `## UC<n>` entry; a bullet it adds to a use case that already has the entry adds a placement paragraph under it. The entries of the design spec's own statements are `spec-controller`'s (`spec-controller.spec.md` E149).
+- E137 (directed, the Council 2026-12-17, cyber-sdd#289 Q89 O222, parent R293, R292, split from E136 by the agent, cyber-sdd#289 round 5 J243 J247): every revision `code-controller` makes to a statement it writes adds a paragraph to the record entry of the statement, naming the source of the change, the quote or evidence, and what changed, a new decision ID in its `sdd.from` being qualified by where it was recorded when known (parent R294). A revision of a use case's stateful field bullet adds a paragraph under that use case's `## UC<n>` entry.
+- E138 (directed, the Council 2026-12-17, cyber-sdd#289 Q89 O222, parent R293, R292, split from E136 by the agent, cyber-sdd#289 round 5 J247, revised by the agent, cyber-sdd#289 round 7 J268, revised by the agent, cyber-sdd#289 round 8 J275): a statement `code-controller` removes has its record entry removed in the same change, and so does a use case's `## UC<n>` entry when `code-controller` removes the use case or its last stateful field bullet. When it removes a stateful field bullet that is not the use case's last, it adds a paragraph to the `## UC<n>` entry naming the removed field.
+- E139 (directed, the Council 2026-12-17, cyber-sdd#289 Q89 O222, parent R293, split from E136 by the agent, cyber-sdd#289 round 5 J245 J247, revised by the agent, cyber-sdd#289 round 7 J268, revised by the agent, cyber-sdd#289 round 8 J275): an edit the Council made by hand to a statement `code-controller` holds is recorded as `spec-controller.spec.md` E153 gives for the design spec: the entry of each statement the Council added is opened, a paragraph citing the edit is added for each one the Council changed, and the entry of each one the Council removed is removed in the same change; a use case's `## UC<n>` entry follows the same rules as there (opened by the first stateful field bullet, a paragraph for a later or changed bullet, removed with the use case or its last stateful field bullet, and a paragraph naming the removed field added when a bullet that is not the last is removed).
+- E140 (directed, the Council 2026-12-17, cyber-sdd#289 Q89 O222, parent R293, split from E136 by the agent, cyber-sdd#289 round 5 J247): `code-controller` runs `rules.mjs validate` on each functional spec it writes or revises, and on the design folder after it writes an edge, which runs the record check (`src/spec/validate.spec.md` E32), and stops on a failure.
 
 ### Reconcile
 

@@ -12,6 +12,7 @@ main(() =>
 			'ready',
 			'lint',
 			'statement',
+			'migrate',
 			'next-id',
 			'repair',
 			'conservative',

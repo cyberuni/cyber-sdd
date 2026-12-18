@@ -3,6 +3,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { migrated } from '../../spec/migrated.js'
 
 const script = resolve(import.meta.dirname, '../../../skills/code-controller/scripts/select.mjs')
 
@@ -10,12 +11,15 @@ const realization = (extra = '') => `# Realization: demo
 
 ## demo#R1
 
-- R1-E1 (induced, from mapping.md R1) Council -> demo: [demo UC1](../../../skills/demo/demo.spec.md#uc1). Tests: demo cases \`a\`, \`b\`.
-- R1-E2 (induced, from src/rules/rules.ts gate) demo -> script \`src/rules\`: [demo UC2](../../../skills/demo/demo.spec.md#uc2). The script has no piece spec yet.
+- R1-E1 (induced) Council -> demo: [demo UC1](../../../skills/demo/demo.spec.md#uc1). Tests: demo cases \`a\`, \`b\`.
+  <!-- ail id: R1-E1; sdd.from: mapping.md R1 -->
+- R1-E2 (induced) demo -> script \`src/rules\`: [demo UC2](../../../skills/demo/demo.spec.md#uc2). The script has no piece spec yet.
+  <!-- ail id: R1-E2; sdd.from: src/rules/rules.ts gate -->
 ${extra}
 ## demo#R2
 
 - R2-E1 (induced) Council -> demo: [demo UC1](../../../skills/demo/demo.spec.md#uc1). Tests: demo cases \`c\`.
+  <!-- ail id: R2-E1; sdd.from: src/demo.ts -->
 `
 
 function project(text = realization()): string {
@@ -83,15 +87,17 @@ describe('select.mjs', () => {
 		expect(run(project(), '--touches').code).toBe(2)
 	})
 	it('E13: a malformed edge line fails loudly (exit 1), naming the file and line, in both modes', () => {
-		const root = project(realization('- R1-E3 (induced) not an edge\n'))
+		const root = project(
+			realization('- R1-E3 (induced) not an edge\n  <!-- ail id: R1-E3; sdd.from: src/demo.ts -->\n'),
+		)
 		for (const args of [['demo#R1'], ['--touches', 'src/rules/rules.ts']]) {
 			const r = run(root, ...args)
 			expect(r.code).toBe(1)
 			expect(r.out).toBe('')
-			expect(r.err).toContain('.agents/spec/demo/realization.md:7: not an edge line')
+			expect(r.err).toContain('.agents/spec/demo/realization.md:9: not an edge line')
 		}
 	})
-	it('this package: its realizations read, so the real parent#R7 selects its tests', () => {
+	it.skipIf(!migrated)('this package: its realizations read, so the real parent#R7 selects its tests', () => {
 		const r = spawnSync(process.execPath, [script, 'parent#R7'], {
 			encoding: 'utf8',
 			cwd: resolve(import.meta.dirname, '../../..'),

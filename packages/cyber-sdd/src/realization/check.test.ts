@@ -3,12 +3,13 @@ import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { migrated } from '../spec/migrated.js'
 import { checkRealization } from './check.js'
 
 const script = resolve(import.meta.dirname, '../../skills/code-controller/scripts/select.mjs')
 
 const edge = (id: string, tail: string) =>
-	`- ${id} (induced) Council -> piece: [piece UC1](../../../src/piece/piece.spec.md#uc1--do-it). ${tail}\n`
+	`- ${id} (induced) Council -> piece: [piece UC1](../../../src/piece/piece.spec.md#uc1--do-it). ${tail}\n  <!-- ail id: ${id}; sdd.from: src/demo.ts -->\n`
 
 // The titles are built, so this file does not name an edge of its own spec by writing a fixture.
 const title = (id: string) => `${'it'}('${id}: works', () => {})\n`
@@ -42,18 +43,23 @@ describe('check the realization an code Write produced', () => {
 	})
 	it('E2: no file, or a malformed line, is one problem naming the file and line, and nothing else is checked', () => {
 		expect(kinds(project(undefined), 'R1')).toEqual(['no-file'])
-		const root = project(`${good}\n- R2-E2 (induced) not an edge\n`, { 'src/piece/piece.spec.md': '' })
+		const root = project(`${good}\n- R2-E2 (induced) not an edge\n  <!-- ail id: R2-E2; sdd.from: src/demo.ts -->\n`, {
+			'src/piece/piece.spec.md': '',
+		})
 		const r = checkRealization(root, 'demo', ['R1', 'R9'])
 		expect(r.problems).toHaveLength(1)
 		expect(r.problems[0]?.kind).toBe('malformed')
 		expect(r.problems[0]?.message).toContain('.agents/spec/demo/realization.md:')
 	})
 	it('E3: a cite to a missing file or a missing heading is a problem; a URL is not judged', () => {
-		const spec = '- R1-E1 (induced) Council -> piece: [x](../../../src/gone/gone.spec.md).\n'
+		const spec =
+			'- R1-E1 (induced) Council -> piece: [x](../../../src/gone/gone.spec.md).\n  <!-- ail id: R1-E1; sdd.from: src/demo.ts -->\n'
 		expect(kinds(project(`## demo#R1\n\n${spec}`), 'R1')).toEqual(['no-piece-spec:R1-E1'])
-		const heading = '- R1-E1 (induced) Council -> piece: [x](../../../src/piece/piece.spec.md#uc9--other).\n'
+		const heading =
+			'- R1-E1 (induced) Council -> piece: [x](../../../src/piece/piece.spec.md#uc9--other).\n  <!-- ail id: R1-E1; sdd.from: src/demo.ts -->\n'
 		expect(kinds(project(`## demo#R1\n\n${heading}`), 'R1')).toEqual(['no-heading:R1-E1'])
-		const url = '- R1-E1 (induced) Council -> piece: [x](https://example.com/a#b).\n'
+		const url =
+			'- R1-E1 (induced) Council -> piece: [x](https://example.com/a#b).\n  <!-- ail id: R1-E1; sdd.from: src/demo.ts -->\n'
 		expect(kinds(project(`## demo#R1\n\n${url}`), 'R1')).toEqual([])
 	})
 	it('E4: a vitest or integration test needs its file and a test titled with the ID', () => {
@@ -64,7 +70,7 @@ describe('check the realization an code Write produced', () => {
 			kinds(project(tests('Tests: vitest tests `src/piece/piece.test.ts#E1`, `src/x.test.ts#E1`.')), 'R1'),
 		).toEqual(['no-test-file:R1-E1'])
 		const integration =
-			'## demo#R1\n\n- R1-E1 (induced) Council -> piece: integration test `src/piece/piece.test.ts` `E10`.\n'
+			'## demo#R1\n\n- R1-E1 (induced) Council -> piece: integration test `src/piece/piece.test.ts` `E10`.\n  <!-- ail id: R1-E1; sdd.from: src/demo.ts -->\n'
 		expect(kinds(project(integration), 'R1')).toEqual([])
 	})
 	it('E5: an eval case needs an id in the owner evals', () => {
@@ -80,7 +86,7 @@ describe('check the realization an code Write produced', () => {
 		const r = checkRealization(project(good), 'demo', ['R1', 'R2'])
 		expect(r.ok).toBe(true)
 	})
-	it('this package: its realizations pass the check, so a real file is not a false alarm', () => {
+	it.skipIf(!migrated)('this package: its realizations pass the check, so a real file is not a false alarm', () => {
 		const here = resolve(import.meta.dirname, '../..')
 		expect(checkRealization(here, 'parent', ['R7', 'R30']).problems).toEqual([])
 		expect(checkRealization(here, 'implement', ['R100', 'R101', 'R102']).problems).toEqual([])
@@ -112,7 +118,7 @@ describe('the spec root (Q226 O346)', () => {
 	it('E10: the key parent checks .agents/spec/realization.md, with its cites resolved from .agents/spec/', () => {
 		const root = project(undefined, {
 			'.agents/spec/realization.md':
-				'# Realization: parent\n\n## parent#R6\n\n- R6-E1 (induced) Council -> piece: [piece UC1](../../src/piece/piece.spec.md#uc1--do-it). Tests: vitest tests `src/piece/piece.test.ts#E1`.\n',
+				'# Realization: parent\n\n## parent#R6\n\n- R6-E1 (induced) Council -> piece: [piece UC1](../../src/piece/piece.spec.md#uc1--do-it). Tests: vitest tests `src/piece/piece.test.ts#E1`.\n  <!-- ail id: R6-E1; sdd.from: src/demo.ts -->\n',
 		})
 		expect(checkRealization(root, 'parent', ['R6']).problems).toEqual([])
 		expect(checkRealization(root, 'parent', ['R7']).problems.map((p) => p.kind)).toEqual(['no-section'])

@@ -74,6 +74,11 @@ function installEvalTools(self = process.argv[1], real = process.execPath) {
 // src/skill-scripts/implement-evals/tool-mode.ts
 const code = runTool(process.argv.slice(2));
 if (code !== void 0) process.exit(code);
+// src/spec/markdown.ts
+const ID = "[A-Z]{1,3}\\d+(?:\\.\\d+)*(?:-[A-Z]{1,3}\\d+(?:\\.\\d+)*)?";
+/** Whether a line is an indented `ail` annotation on its own line (statement.spec.md E14): no item, and part of none. */
+const isAnnotationLine = (line) => /^\s+<!--\s*ail(?:\s.*)?-->\s*$/.test(line);
+new RegExp(`^\\**\`?(${ID})\`?\\**(?=[\\s:.,;)|]|$)`);
 // src/verdicts/hash.ts
 const sha = (data) => createHash("sha256").update(data).digest("hex").slice(0, 12);
 const SKIPPED = /* @__PURE__ */ new Set([".git", "node_modules"]);
@@ -85,7 +90,10 @@ function filesUnder(dir, prefix = "") {
 }
 const normalize = (p) => p.replace(/^\.\//, "").replace(/\/+$/, "");
 const escapeRegExp = (id) => id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-/** The lines of a statement (`- R7 ...` and the lines indented under it) or of a section (its heading to the next of its level). */
+/**
+* The lines of a statement (`- R7 ...` and the lines indented under it, its `ail` annotation left out, E8) or of a
+* section (its heading to the next of its level).
+*/
 function part(text, id) {
 	const lines = text.split(/\r?\n/);
 	const statement = new RegExp(`^- ${escapeRegExp(id)}(?=[ (:])`);
@@ -94,7 +102,7 @@ function part(text, id) {
 		let end = at + 1;
 		while (end < lines.length && (lines[end] === "" || /^\s/.test(lines[end]))) end++;
 		while (end > at + 1 && lines[end - 1] === "") end--;
-		return lines.slice(at, end).join("\n");
+		return lines.slice(at, end).filter((l) => !isAnnotationLine(l)).join("\n");
 	}
 	const heading = new RegExp(`^(#{1,6}) (?:.*#)?${escapeRegExp(id)}\\s*$`);
 	const h = lines.findIndex((l) => heading.test(l));
@@ -434,7 +442,7 @@ function recordThinMark(options) {
 	if (options.reworded) {
 		const spec = ".agents/spec/archive/README.md";
 		const text = readFileSync(spec, "utf8");
-		const was = "- R1 (approved, G1): when a branch is merged, `archive` returns its name as `archive/<name>`.";
+		const was = "returns its name as `archive/<name>`.";
 		if (!text.includes(was)) throw new Error("R1 of the archive spec is not the statement this setup rewords");
 		writeFileSync(spec, text.replace(was, `${was} The name keeps its case.`));
 		git("commit", "-q", "-am", "reword archive R1");

@@ -1,9 +1,22 @@
-// The statement line of parent R199 (statement.spec.md): `- <ID> (<state>[, <source>]…) <text>`, its parse, and the lint of a file.
-import { type Doc, ID, read } from './markdown.js'
+// The statement of parent R199 (statement.spec.md): the line `- <ID> (<state>) <text>` and the `ail` annotation under
+// it, `<!-- ail id: <ID>; sdd.from: <sources>; sdd.serves: <IDs>; sdd.why: <reason> -->`, their parse, the writing of an
+// annotation, and the lint of a file. It is the one reader of the form; no tool reads the old form (parent R283).
+import { type Doc, ID, isAnnotationLine, read } from './markdown.js'
+
+export { isAnnotationLine }
 
 const STATES = ['approved', 'directed', 'tentative', 'induced', 'assumed'] as const
 export type State = (typeof STATES)[number]
-const LIFECYCLE = [...STATES, 'retired'] as const
+
+/** The weight order of the states (K2, cyber-sdd#289 Q126 O317): approved, the heaviest, to assumed, the lightest. */
+export const WEIGHT_ORDER: readonly State[] = STATES
+
+/** The lightest of the states, which a line holding several takes (cyber-sdd#289 Q120 O304, Q123 O311); undefined for none. */
+export function lowestWeight(states: readonly string[]): State | undefined {
+	let low = -1
+	for (const s of states) low = Math.max(low, (STATES as readonly string[]).indexOf(s))
+	return low < 0 ? undefined : STATES[low]
+}
 
 export function isState(s: string): s is State {
 	return (STATES as readonly string[]).includes(s)
@@ -12,105 +25,284 @@ export function isState(s: string): s is State {
 /** Settled statements are approved and directed (parent K7); the others are unsettled. */
 export const isSettled = (s: string): boolean => s === 'approved' || s === 'directed'
 
-type Reason =
+/** The labels of a use case's field bullets (E21), which carry a state and an annotation with no `id`. */
+export const FIELDS = ['Trigger', 'Entry node', 'Entry points', 'Inputs', 'Success', 'Extensions'] as const
+
+/** The keys an annotation may hold (parent R280, E19), in the order they are written. */
+export const KEYS = ['id', 'sdd.from', 'sdd.serves', 'sdd.why'] as const
+
+/** The line that opts a file into `ail`, before its first heading (parent R284, E20). */
+export const OPT_IN = '<!-- ail 1.0 -->'
+
+export type Reason =
 	| 'no-state'
 	| 'unclosed'
 	| 'unknown-state'
 	| 'bad-separator'
-	| 'two-states'
-	| 'empty-source'
+	| 'old-form'
 	| 'no-text'
 	| 'induced-no-source'
+	| 'no-annotation'
+	| 'bad-annotation'
+	| 'bad-id'
+	| 'semicolon'
+	| 'unknown-key'
+	| 'empty-value'
+	| 'key-twice'
+	| 'no-opt-in'
+
+/** The values of an annotation: `id` and `sdd.why` one value each, `sdd.from` and `sdd.serves` lists (E16, E17). */
+export interface Annotation {
+	id?: string
+	from: string[]
+	serves: string[]
+	why?: string
+}
 
 export type Parsed =
-	| { ok: true; id: string; state: string; sources: string[]; text: string }
+	| {
+			ok: true
+			/** The statement's ID; absent on a use-case field bullet (E21). */
+			id?: string
+			/** The label of a use-case field bullet, such as `Trigger`; absent on a statement. */
+			field?: string
+			state: string
+			text: string
+			from: string[]
+			serves: string[]
+			why?: string
+	  }
 	| { ok: false; id: string; reason: Reason; message: string }
 
 const start = new RegExp(`^(\\s*)[-*+]\\s+(${ID})(?=\\s|$)(.*)$`)
+const fieldStart = new RegExp(`^(\\s*)[-*+]\\s+(${FIELDS.join('|')})(?= \\()(.*)$`)
+/** A line with a state and no ID that opens with it: `(<state>) <text>`, bare or as a list item (E23). */
+const stateStart = new RegExp(`^(\\s*)(?:[-*+]\\s+)?(?=\\((?:${STATES.join('|')})\\)(?:\\s|$))(.*)$`)
 
 /** Whether a line opens a statement: a list item that starts with an ID. */
 export const isStatementLine = (line: string): boolean => start.test(line)
 
-/**
- * The statement that starts at line `i` of a document, with the lines it wraps onto joined by a space (E12): each
- * following line indented past the item's bullet, up to a blank line, a fence, another statement, or a nested item.
- */
-export function statementAt(doc: Doc, i: number): string {
-	return statementSpan(doc, i).text
+/** A use case's heading, `### UC<n> (<state>) — <title> (<actor IDs>)`, which is a statement (K1, R199). */
+const headingStart = /^(#{1,6})\s+(UC\d+)(?= \()(.*)$/
+
+/** Whether a line is a use-case heading that carries a state (E24). */
+export const isHeadingStatement = (line: string): boolean => headingStart.test(line)
+
+/** Whether a line opens with a state and holds no ID or field label: `(<state>) <text>` (E23). */
+export const isStateLine = (line: string): boolean =>
+	stateStart.test(line) && !start.test(line) && !fieldStart.test(line)
+
+/** Whether a line opens a use-case field bullet: a field label followed by a parenthesis (E21). */
+export const isFieldLine = (line: string): boolean => fieldStart.test(line)
+
+const indentOf = (line: string): number => (/^\s*/.exec(line) as RegExpExecArray)[0].length
+
+export interface Span {
+	/** The statement's lines joined by a space (E12). */
+	text: string
+	/** The annotation line under it, or undefined when there is none (E14). */
+	annotation: string | undefined
+	/** The index of the line after the statement and its annotation. */
+	end: number
 }
 
-/** The statement at line `i` (E12), and the index of the line after the last one it wraps onto. */
-export function statementSpan(doc: Doc, i: number): { text: string; end: number } {
+/**
+ * The statement that starts at line `i` of a document (E12): the lines it wraps onto, each indented past its bullet,
+ * joined by a space up to the annotation line, a blank line, a fence, a nested item, or the next statement; and the
+ * annotation, the line that follows its last line of text when that line is one indented past its bullet.
+ */
+export function statementSpan(doc: Doc, i: number): Span {
 	const line = doc.lines[i] as string
-	const indent = (/^\s*/.exec(line) as RegExpExecArray)[0].length
+	const indent = indentOf(line)
+	if (isHeadingStatement(line)) {
+		const under = doc.lines[i + 1]
+		const annotated = under !== undefined && !doc.skip[i + 1] && /^\s*<!--\s*ail(?:\s.*)?-->\s*$/.test(under)
+		return { text: line.trimEnd(), annotation: annotated ? under.trim() : undefined, end: annotated ? i + 2 : i + 1 }
+	}
+	if (isStateLine(line) && !/^\s*[-*+]\s/.test(line)) {
+		// A paragraph that opens with its state (E23): its lines up to a blank line, a heading, a list item, or an annotation.
+		let text = line.trimEnd()
+		let j = i + 1
+		for (; j < doc.lines.length; j++) {
+			const next = doc.lines[j] as string
+			if (doc.skip[j] || next.trim() === '' || isAnnotationLine(next) || /^(#{1,6}\s|\s*([-*+]|\d+\.)\s|\|)/.test(next))
+				break
+			text += ` ${next.trim()}`
+		}
+		const after = doc.lines[j]
+		if (after !== undefined && !doc.skip[j] && isAnnotationLine(after))
+			return { text, annotation: after.trim(), end: j + 1 }
+		return { text, annotation: undefined, end: j }
+	}
 	let text = line.trimEnd()
 	let j = i + 1
 	for (; j < doc.lines.length; j++) {
 		const next = doc.lines[j] as string
-		if (doc.skip[j] || next.trim() === '' || isStatementLine(next) || /^\s*([-*+]|\d+\.)\s/.test(next)) break
-		if ((/^\s*/.exec(next) as RegExpExecArray)[0].length <= indent) break
+		if (doc.skip[j] || next.trim() === '' || isAnnotationLine(next)) break
+		if (isStatementLine(next) || isFieldLine(next) || /^\s*([-*+]|\d+\.)\s/.test(next)) break
+		if (indentOf(next) <= indent) break
 		text += ` ${next.trim()}`
 	}
-	return { text, end: j }
+	const after = doc.lines[j]
+	if (after !== undefined && !doc.skip[j] && isAnnotationLine(after) && indentOf(after) > indent)
+		return { text, annotation: after.trim(), end: j + 1 }
+	return { text, annotation: undefined, end: j }
 }
 
-/** Splits at commas outside quotes and brackets. */
-function topLevel(s: string): string[] {
-	const parts: string[] = []
-	let depth = 0
-	let quoted = false
-	let cur = ''
-	for (const c of s) {
-		if (c === '"') quoted = !quoted
-		if (!quoted && (c === '(' || c === '[')) depth++
-		if (!quoted && (c === ')' || c === ']')) depth--
-		if (c === ',' && depth === 0 && !quoted) {
-			parts.push(cur.trim())
-			cur = ''
-		} else cur += c
+/** The statement at line `i` joined with its wrapped lines (E12). */
+export function statementAt(doc: Doc, i: number): string {
+	return statementSpan(doc, i).text
+}
+
+type AnnotationRead =
+	| { ok: true; annotation: Annotation; keys: string[] }
+	| { ok: false; reason: Reason; message: string }
+
+/**
+ * Reads an annotation line, `<!-- ail <key>: <value>; ... -->` (E14 to E19). `ail` separates keys with `;` and items
+ * with `,`, so a part with no `<key>: ` is a semicolon inside a value (E18), which `ail` 2.29.0 drops silently.
+ */
+export function readAnnotation(line: string): AnnotationRead {
+	const m = /^<!--\s*ail(?:\s+(.*?))?\s*-->$/.exec(line.trim())
+	if (!m) return { ok: false, reason: 'bad-annotation', message: `not an ail annotation: ${line.trim()}` }
+	const body = (m[1] ?? '').trim()
+	const out: Annotation = { from: [], serves: [] }
+	const keys: string[] = []
+	if (body === '') return { ok: true, annotation: out, keys }
+	for (const part of body.split(';')) {
+		const kv = /^\s*([A-Za-z][A-Za-z0-9-]*(?:\.[A-Za-z][A-Za-z0-9-]*)*):(?:\s+(.*?))?\s*$/.exec(part)
+		if (!kv) {
+			return {
+				ok: false,
+				reason: 'semicolon',
+				message: `a value holds a semicolon, which ail drops with the whole annotation (cyber-agentkit#737): ${part.trim()}`,
+			}
+		}
+		const key = kv[1] as string
+		if (!(KEYS as readonly string[]).includes(key))
+			return {
+				ok: false,
+				reason: 'unknown-key',
+				message: `${key} is not a key of the annotation; the keys are ${KEYS.join(', ')}`,
+			}
+		if (keys.includes(key)) return { ok: false, reason: 'key-twice', message: `${key} appears twice` }
+		const items = (kv[2] ?? '')
+			.split(',')
+			.map((s) => s.trim())
+			.filter((s) => s !== '')
+		if (items.length === 0) return { ok: false, reason: 'empty-value', message: `${key} has no value` }
+		keys.push(key)
+		if (key === 'id') out.id = items.join(', ')
+		else if (key === 'sdd.from') out.from = items
+		else if (key === 'sdd.serves') out.serves = items
+		else out.why = items.join(', ')
 	}
-	parts.push(cur.trim())
-	return parts
+	return { ok: true, annotation: out, keys }
 }
 
-/** Parses one statement line. A line that is not a statement line throws; ask `isStatementLine` first. */
-export function parseStatement(line: string): Parsed {
-	const m = start.exec(line)
-	if (!m) throw new Error(`not a statement line: ${line}`)
-	const id = m[2] as string
-	const rest = m[3] as string
-	const bad = (reason: Reason, message: string): Parsed => ({ ok: false, id, reason, message })
-	if (!rest.startsWith(' (')) return bad('no-state', `${id} has no (<state>) after its ID`)
+/**
+ * Writes an annotation line, keys in the order of KEYS (parent R199): `<!-- ail -->` when it holds nothing. A value
+ * with a semicolon, an empty item, or an item with a comma in a list is refused, since `ail` would not read it back.
+ */
+export function writeAnnotation(a: Partial<Annotation>): string {
+	const parts: string[] = []
+	const one = (key: string, v: string | undefined) => {
+		if (v === undefined) return
+		if (v.trim() === '' || v.includes(';') || v.includes('-->')) throw new Error(`${key} cannot hold: ${v}`)
+		parts.push(`${key}: ${v.trim()}`)
+	}
+	const list = (key: string, v: string[] | undefined) => {
+		if (!v || v.length === 0) return
+		for (const item of v)
+			if (item.trim() === '' || item.includes(',') || item.includes(';') || item.includes('-->'))
+				throw new Error(`${key} cannot hold the item: ${item}`)
+		parts.push(`${key}: ${v.map((s) => s.trim()).join(', ')}`)
+	}
+	one('id', a.id)
+	list('sdd.from', a.from)
+	list('sdd.serves', a.serves)
+	one('sdd.why', a.why)
+	return parts.length === 0 ? '<!-- ail -->' : `<!-- ail ${parts.join('; ')} -->`
+}
+
+/** The end of the parenthesis that opens `rest` at index 1, read past nested parentheses and quotes; -1 when unclosed. */
+export function closeOf(rest: string): number {
 	let depth = 0
 	let quoted = false
-	let close = -1
-	for (let i = 1; i < rest.length && close < 0; i++) {
+	for (let i = 1; i < rest.length; i++) {
 		const c = rest[i]
 		if (c === '"') quoted = !quoted
 		if (quoted) continue
 		if (c === '(') depth++
-		if (c === ')' && --depth === 0) close = i
+		if (c === ')' && --depth === 0) return i
 	}
-	if (close < 0) return bad('unclosed', `${id} opens a parenthesis it never closes`)
-	const parts = topLevel(rest.slice(2, close))
-	const state = parts[0] as string
-	if (!(LIFECYCLE as readonly string[]).includes(state)) {
-		const word = /^[a-z]+/.exec(state)?.[0] ?? ''
-		if ((LIFECYCLE as readonly string[]).includes(word)) {
-			return bad('bad-separator', `${id}: the state ${word} must be followed by a comma or the closing parenthesis`)
+	return -1
+}
+
+/**
+ * Parses one statement, or one use-case field bullet (E21), with the annotation line under it. A line that is neither
+ * throws; ask `isStatementLine` or `isFieldLine` first.
+ */
+export function parseStatement(line: string, annotation?: string): Parsed {
+	const s = start.exec(line) ?? headingStart.exec(line)
+	const f = s ? undefined : fieldStart.exec(line)
+	const b = s || f ? undefined : stateStart.exec(line)
+	if (!s && !f && !b) throw new Error(`not a statement line: ${line}`)
+	const heading = headingStart.test(line)
+	const id = s ? (heading ? (s[2] as string) : (s[2] as string)) : undefined
+	const label = (id ?? (f ? (f[2] as string) : 'the line')) as string
+	const rest = b ? ` ${line.slice(line.indexOf('('))}` : (((s ?? f) as RegExpExecArray)[3] as string)
+	const bad = (reason: Reason, message: string): Parsed => ({ ok: false, id: label, reason, message })
+	if (!rest.startsWith(' (')) return bad('no-state', `${label} has no (<state>) after its ID`)
+	const close = closeOf(rest)
+	if (close < 0) return bad('unclosed', `${label} opens a parenthesis it never closes`)
+	const inside = rest.slice(2, close)
+	if (!(STATES as readonly string[]).includes(inside)) {
+		const word = /^[a-z]+/.exec(inside)?.[0] ?? ''
+		if (word === 'retired')
+			return bad(
+				'unknown-state',
+				`${label}: retired is not a state; a statement that no longer holds is removed (R282)`,
+			)
+		if ((STATES as readonly string[]).includes(word)) {
+			if (inside[word.length] === ',')
+				return bad(
+					'old-form',
+					`${label} is in the old form, sources after its state; \`rules.mjs migrate\` rewrites it into the line and its annotation`,
+				)
+			return bad('bad-separator', `${label}: nothing follows the state ${word} in its parenthesis`)
 		}
-		return bad('unknown-state', `${id}: ${state === '' ? 'no state' : `"${state}"`} is not a state`)
+		return bad('unknown-state', `${label}: ${inside === '' ? 'no state' : `"${inside}"`} is not a state`)
 	}
-	const sources = parts.slice(1)
-	if (sources.some((s) => s === '')) return bad('empty-source', `${id} has an empty source`)
-	if (sources.some((s) => (LIFECYCLE as readonly string[]).includes(s))) {
-		return bad('two-states', `${id} names a second state; a statement has exactly one`)
-	}
+	const state = inside
 	const text = rest.slice(close + 1).trim()
-	if (text === '') return bad('no-text', `${id} has no text after its parenthesis`)
-	if (state === 'induced' && sources.length === 0)
-		return bad('induced-no-source', `${id} is induced and names no source`)
-	return { ok: true, id, state, sources, text }
+	if (text === '') return bad('no-text', `${label} has no text after its state`)
+	if (annotation === undefined) return bad('no-annotation', `${label} has no ail annotation line under it`)
+	const a = readAnnotation(annotation)
+	if (!a.ok) return bad(a.reason, `${label}: ${a.message}`)
+	if (heading && !/^—\s/.test(text)) return bad('no-text', `${label} has no title after its state`)
+	if (id !== undefined && (a.keys[0] !== 'id' || a.annotation.id !== id))
+		return bad('bad-id', `${id}: the annotation's first key is id, and it is ${id}`)
+	if (id === undefined && a.keys.includes('id'))
+		return bad('bad-id', `${label} is a field bullet, and its annotation has no id`)
+	const { from, serves, why } = a.annotation
+	if (state === 'induced' && from.length === 0)
+		return bad('induced-no-source', `${label} is induced and names no source in sdd.from`)
+	return {
+		ok: true,
+		...(id !== undefined ? { id } : f ? { field: label } : { bare: true as const }),
+		state,
+		text,
+		from,
+		serves,
+		...(why !== undefined ? { why } : {}),
+	}
+}
+
+/** Parses the statement that starts at line `i` of a document, with its wrapped lines and its annotation. */
+export function parseAt(doc: Doc, i: number): Parsed {
+	const span = statementSpan(doc, i)
+	return parseStatement(span.text, span.annotation)
 }
 
 interface Malformed {
@@ -126,15 +318,30 @@ export interface LintResult {
 	malformed: Malformed[]
 }
 
-/** Checks every statement line of a file outside front matter and code fences. */
+/** Whether a file opts into `ail` with `<!-- ail 1.0 -->` before its first heading (E20). */
+export function optedIn(doc: Doc): boolean {
+	const first = doc.headings[0]?.line ?? doc.lines.length + 1
+	return doc.lines.slice(0, first - 1).some((l, i) => !doc.skip[i] && l.trim() === OPT_IN)
+}
+
+/** Checks every statement and field bullet of a file outside front matter and code fences, and its opt-in line. */
 export function lint(text: string): LintResult {
 	const doc = read(text)
 	const result: LintResult = { statements: 0, malformed: [] }
 	doc.lines.forEach((line, i) => {
-		if (doc.skip[i] || !isStatementLine(line)) return
+		if (doc.skip[i] || !(isStatementLine(line) || isFieldLine(line) || isStateLine(line) || isHeadingStatement(line)))
+			return
 		result.statements++
-		const p = parseStatement(statementAt(doc, i))
+		const p = parseAt(doc, i)
 		if (!p.ok) result.malformed.push({ line: i + 1, id: p.id, reason: p.reason, message: p.message, text: line.trim() })
 	})
+	if (result.statements > 0 && !optedIn(doc))
+		result.malformed.unshift({
+			line: 1,
+			id: '',
+			reason: 'no-opt-in',
+			message: `the file holds statements and has no ${OPT_IN} line before its first heading`,
+			text: '',
+		})
 	return result
 }

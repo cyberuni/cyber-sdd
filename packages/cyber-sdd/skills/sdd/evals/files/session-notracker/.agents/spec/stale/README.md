@@ -18,4 +18,4 @@ Dead branches hide the live ones.
 
 ## Open questions
 
-- Q1 (answered by the Council, 2026-11-20): whole days or hours? Whole days.
+- Q1 (directed, the Council 2026-11-20): whole days or hours? Whole days.

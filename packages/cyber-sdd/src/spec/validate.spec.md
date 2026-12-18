@@ -25,7 +25,7 @@ tests. A check that needs judgment is reported `manual`, and one whose condition
 - **Entry node:** `V` in the validate flowchart.
 - **Entry points:** `rules.mjs validate <spec path> [--kind child|standalone] [--ready] [--review-since <rev>] [--split
   <commit>] [--tests <path>]...` (primary).
-- **Inputs:** the spec folder or its README.md, and the context some checks need: whether it is a child, whether it is
+- **Inputs:** the spec folder or its README.md, or a functional spec (`<name>.spec.md`), for which only the record check of E32 runs, and the context some checks need: whether it is a child, whether it is
   presented as ready, the revision a review started from, a split commit, the project's tests.
 - **Success:** one result per check, `pass`, `fail` with each finding and its line, `manual`, or `na`, and a failing exit
   code when any check fails.
@@ -62,6 +62,11 @@ flowchart TD
   V -->|E26: a house spec's Actors| shared[Shared with the family, not a second label]
   V -->|E28: a Causes section| c1
   V -->|E27: an open question that only asks to confirm an assumed statement| kept
+  V -->|E29: a statement's annotation line| ann[Not an item, and no ID counted from it]
+  V -->|E30: a statement the form refuses| fm[Reported by V2 with the form's reason]
+  V -->|E31: a record file beside a spec| rc[Not read as a spec, and no ID counted from it]
+  V -->|E32: a statement with no entry, an entry naming no statement, or a heading twice| rk[Each fails V2, naming the ID and the record file]
+  V -->|E33: an item of sdd.from or sdd.serves that does not resolve| rs[Fails V2, naming the item]
 ```
 
 - E1 (induced, from `spec-controller` skill V1) a spec has one H1 title, followed (for a standalone or parent spec) by a one-sentence
@@ -83,8 +88,8 @@ flowchart TD
   the spec holds design, tasks, a stack choice, or alternatives, takes judgment, so V7 and V8 read `manual`.
 - E8 (induced, from `spec-controller` skill V9) with `--ready`, an item under Open questions or a node of the graph marked `open`
   fails, except the items E21 to E23 and E27 name.
-- E9 (induced, from `spec-controller` skill V10) with `--review-since <rev>`, a line of the diff of the spec since the revision that
-  starts with an `N`, `A`, or `UC` ID, added or removed, fails.
+- E9 (induced, from `spec-controller` skill V10, revised by the agent, cyber-sdd#289 round 6 J256) with `--review-since <rev>`, a line of the diff of the spec since the revision that
+  starts with an `N`, `A`, or `UC` ID, added or removed, fails; when the revision predates the migration commit (`migrate.spec.md` E26), the diff is taken from the migration commit, as `src/sdd/changes.spec.md` E3 does.
 - E10 (induced, from `spec-controller` skill V11) with `--split <commit>`, a line of the commit that `git show -U0` adds or removes
   once, and that is not a title, a link to the parent, or a table row, fails.
 - E11 (induced, from `spec-controller` skill V12) with `--tests`, a `.feature` file in the spec folder fails, and a criterion named by
@@ -114,9 +119,9 @@ flowchart TD
 - E23 (assumed, from the Council's decision O362, 2026-12-09) an open question the Council chose to keep open carries
   `kept open` in the parenthetical right after its ID, such as `Q65: (kept open by the Council's choice, ...)`; V9
   does not count it, so a spec can be ready while it stands.
-- E24 (directed, the Council 2026-12-09, Q232 O361) V4 also reads a use case's bullets in the house form,
-  `- Trigger (directed, ...): <text>`, whose parenthetical may nest parentheses, and accepts `Extensions: none yet.`
-  as it accepts `none, <why>`.
+- E24 (directed, the Council 2026-12-09, Q232 O361; revised for cyber-sdd#289 Q74 O203) V4 also reads a use case's bullets in the house form,
+  `- Trigger (directed) <text>` and its annotation (`statement.spec.md` E21), and accepts `Extensions: none yet.`
+  as it accepts `none, <why>`; and a use case's heading `### UCn (<state>) — <title> (<actor IDs>)` (`statement.spec.md` E24) as it accepts the heading without its state.
 - E25 (directed, the Council 2026-12-09, Q232 O361) a criterion under a `UCn` heading of the Criteria section, or under
   a heading beneath one, cites that use case for V5, and in a parent a `UC*` heading cites every use case.
 - E26 (assumed, Q232 O361) the items of a house spec's Actors section repeat the family's actors under the same IDs,
@@ -128,3 +133,10 @@ flowchart TD
 - E28 (directed, the Council 2026-12-10, O409) a spec may have a Causes section, between Criteria and Open questions in both
   orders, for a parent, a standalone, or a child spec; it is never required. V2 reads each of its items as starting
   with a `W` ID, and counts those IDs with the rest of the family's.
+- E29 (induced, from parent R199, R280, `ids.spec.md` E9) the annotation line under a statement is not an item: V2 reads the ID of a statement from its line, counts none from the
+  annotation, and reads an `id` that repeats the line's ID as the same item, not a second label.
+- E30 (assumed, from cyber-sdd#289 Q67 O185, parent R283) a statement line the form of `statement.spec.md` refuses, in the old form or with no annotation, is a finding of V2 with that
+  reason, so a spec not yet migrated never validates; V2 reads no old form.
+- E31 (directed, the Council 2026-12-17, cyber-sdd#289 Q89 O222, parent R292) a record file, `changes.md` or `<name>.changes.md` beside a spec, is not part of the spec: V1 and V2 count no ID from its `##` headings, which repeat the IDs of the spec, and E32 is the only reading of it.
+- E32 (directed, the Council 2026-12-17, cyber-sdd#289 Q89 O222, parent R292, revised by the agent, cyber-sdd#289 round 7 J268) V2 reads the record file of a spec only to match its `##` headings with the statements of the spec, those of `README.md` and `realization.md` for `changes.md` and those of the functional spec for its `<name>.changes.md`: a statement with no entry, an entry whose heading names no statement of the spec, and a heading that appears twice in one record file each fail V2, naming the ID and the record file. A `## UC<n>` heading is the entry of a use case's field bullets: it is valid when the spec has that use case with a field bullet that carries a state, and a use case with such a bullet and no such entry fails, as does an entry of a use case the spec no longer has or that has no such bullet; a use case with none needs none. The controller that adds, revises, or removes such a bullet or its use case writes or removes the entry (`spec-controller.spec.md` E149, E151, E152, and E153, `code-controller.spec.md` E136 to E139). A field bullet of a use case is matched by the heading of its use case, and a spec with no statement needs no record file. A `## Section: <title>` heading is the entry of a line with a state and no ID (`statement.spec.md` E23): it is valid when the spec has a heading of that title above such a line, and a spec with such a line and no entry for its section fails, as does an entry for a section with no such line (cyber-sdd#289 Q123 O311).
+- E33 (directed, the Council 2026-12-18, cyber-sdd#289 Q113 O285, parent R295) V2 resolves every item of every `sdd.from` and `sdd.serves` of the spec: a `UC`, `G`, `K`, `A`, `N`, `R`, `E`, or `W` ID, to an item of the spec, its parent, or its children; one qualified by a spec or a file, to an item there; a range, when both its ends resolve; a wildcard, when an item has its prefix; a path, relative to the package root, to a file that exists. A decision or finding (`Q`, `O`, `P`, `D`, `F`, `J`), a commit, an issue or pull request reference, a URL, and `Council <date>` are checked by their form, with nothing fetched. An item that does not resolve fails V2, naming the statement and the item.

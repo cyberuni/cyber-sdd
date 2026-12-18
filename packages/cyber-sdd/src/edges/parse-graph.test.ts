@@ -13,8 +13,10 @@ flowchart TD
   D --> E
 \`\`\`
 
-- E1 (directed; from R92): no base verdict
-- E2 (directed): stale
+- E1 (directed) no base verdict
+  <!-- ail id: E1; sdd.from: R92 -->
+- E2 (directed) stale
+  <!-- ail id: E2 -->
 
 ## Next
 - E9 not in the section

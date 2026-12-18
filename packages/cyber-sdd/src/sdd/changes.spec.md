@@ -53,25 +53,26 @@ flowchart TD
   ce --> bo
   bo -->|E4: yes| both[both is true]
   Ch -->|E6: any call| pure[No file is written]
+  Ch -->|E3: a revision that predates the migration| pm[Statements compared from the migration commit, and the files changed between the revision and the migration commit, listed for review]
 ```
 
 - E1 (induced, from update.md step 4 of the sdd skill, sdd.spec.md E46) without a revision, the code, tests, and functional specs are
   compared with the commit that last changed the design spec, and the design spec's statements with HEAD, so the
   statements changed since its last commit are found; with a revision, both are compared with it, as `resume` compares the
   saved commit with the working tree.
-- E2 (assumed) a file under `.agents/spec/<feature>/` is the design spec when it is Markdown other than `realization.md`
-  and the verdict records, and its end is the spec; `realization.md` is a realization and a verdict record a verdict, ends
-  of the code and of the record. Another file is a functional spec when it is a `*.spec.md`, a test or code by its
+- E2 (assumed) a file under `.agents/spec/<feature>/` is the design spec when it is Markdown other than `realization.md`,
+  the verdict records, and the record files (`changes.md`), and its end is the spec; `realization.md` is a realization, and a verdict record a verdict; a record file (`changes.md`, `<name>.changes.md`) is a record. None of them marks the spec end. Another file is a functional spec when it is a `*.spec.md`, a test or code by its
   name and place as `leftovers` reads them, and its end is the code, since the implementation set holds them;
   other files, such as documents, are not listed. The commit that last changed the design spec leaves out the
-  realization and the verdict records, which `code-controller` and `spec-controller` write after it.
+  realization, the verdict records, and the record files; `code-controller` writes the realization after it, and its record entries with it.
 - E3 (induced, from update.md step 4 of the sdd skill, sdd.spec.md E47) the statements of each changed spec file, design or
   functional, are compared with the file at the base revision by ID: a new ID is added, a missing one removed, and one
   whose state or words differ changed, saying whether the words differ (spaces and line breaks aside) and its state before
-  and after. The Council's edits are the changed statements of the design spec.
+  and after. A change only to the annotation under a statement, its `sdd.from`, `sdd.serves`, or `sdd.why`, is not a change
+  of its words, and is listed as changed with its words the same (parent R280); it is not an edit of the statement's words, as `conservative.spec.md` E1 and E5 read it. The Council's edits are the statements of the design spec whose words or state changed. When the base revision predates the migration (`migrate.spec.md` E26), the statements are compared from the migration commit instead, and the files changed between the base and the migration commit, read from git whatever their form, are listed for review with the statement that the base predates the migration (cyber-sdd#289 Q93 O238); no old-form file is read (parent R283).
 - E4 (induced, from sdd.spec.md E49, parent R28) the spec end changed when a statement of the
-  design spec was added, removed, or changed, and the code end when a code, test, functional-spec, or realization file of
-  the feature changed; both is true when both did, and a verdict record changes neither end.
+  design spec was added, removed, or its words or state changed (an annotation-only change, E3, is not one), and the code end when a code, test, functional-spec, or realization file of
+  the feature changed; both is true when both did, and a verdict record or a record file changes neither end.
 - E5 (assumed) a changed file counts as the feature's when an edge of its realization stands on it, as `select.mjs
   --reverse` reads the edges (the piece's folder, the cited spec's folder, an integration test, a cited source); the others are listed as
   `unmatched` and decide neither end. A feature with no realization has every changed file outside its spec folder

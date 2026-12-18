@@ -1,0 +1,70 @@
+import { execFileSync } from 'node:child_process'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import {
+	entryHeadings,
+	entryKind,
+	isRecordFile,
+	migrationCommit,
+	predatesMigration,
+	recordFileOf,
+	recordSource,
+	sectionHeading,
+} from './record.js'
+
+describe('the record of a spec (parent R292)', () => {
+	it('E1: the record file is changes.md beside a README.md or realization.md, and <name>.changes.md beside <name>.spec.md', () => {
+		expect(recordFileOf('/a/.agents/spec/x/README.md')).toBe('/a/.agents/spec/x/changes.md')
+		expect(recordFileOf('/a/.agents/spec/x/realization.md')).toBe('/a/.agents/spec/x/changes.md')
+		expect(recordFileOf('/a/src/ids.spec.md')).toBe('/a/src/ids.changes.md')
+		expect(recordFileOf('/a/src/ids.ts')).toBeUndefined()
+		expect(isRecordFile('changes.md')).toBe(true)
+		expect(isRecordFile('ids.changes.md')).toBe(true)
+		expect(isRecordFile('ids.spec.md')).toBe(false)
+		expect(recordSource('/a/ids.changes.md')).toBe('ids.spec.md')
+	})
+	it('E2: a heading names a statement, a use case, or a section', () => {
+		expect(entryKind('R1')).toEqual({ kind: 'statement', id: 'R1' })
+		expect(entryKind('UC2')).toEqual({ kind: 'use-case', id: 'UC2' })
+		expect(entryKind('Section: Goals and intent')).toEqual({ kind: 'section', title: 'Goals and intent' })
+		expect(sectionHeading(' Goals ')).toBe('Section: Goals')
+		expect(entryHeadings('# Changes\n\n## R1\n\ntext\n\n### note\n\n## Section: Goals\n')).toEqual([
+			'R1',
+			'Section: Goals',
+		])
+	})
+})
+
+describe('the migration commit (parent R283)', () => {
+	let root: string
+	const put = (path: string, text: string) => {
+		mkdirSync(dirname(join(root, path)), { recursive: true })
+		writeFileSync(join(root, path), text)
+	}
+	const git = (...args: string[]) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim()
+	const commit = (msg: string) => {
+		git('add', '-A')
+		git('commit', '-q', '-m', msg)
+		return git('rev-parse', 'HEAD')
+	}
+	beforeEach(() => {
+		root = mkdtempSync(join(tmpdir(), 'record-'))
+		git('init', '-q')
+		git('config', 'user.email', 'a@b.c')
+		git('config', 'user.name', 'a')
+	})
+	afterEach(() => rmSync(root, { recursive: true, force: true }))
+	it('E3: the migration commit is the first commit with the opt-in before the first heading, and a revision predates it unless it holds it', () => {
+		put('a.spec.md', '# A\n\n- E1 (assumed, x) a.\n')
+		const before = commit('old form')
+		expect(migrationCommit(root)).toBeUndefined()
+		expect(predatesMigration(root, before)).toBeUndefined()
+		put('a.spec.md', '<!-- ail 1.0 -->\n\n# A\n\n- E1 (assumed) a.\n  <!-- ail id: E1 -->\n')
+		const migration = commit('migrate')
+		expect(migrationCommit(root)).toBe(migration)
+		expect(predatesMigration(root, before)).toEqual({ commit: migration, predates: true })
+		expect(predatesMigration(root, migration)).toEqual({ commit: migration, predates: false })
+	})
+})

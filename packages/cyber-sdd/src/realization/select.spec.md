@@ -17,7 +17,7 @@ runs that filtered list and never picks tests by judgment. Given changed files o
 criteria they touch. It needs no judgment, so it is its own piece, with its code in `src/realization/` and its
 criteria in its vitest tests (parent R194, R167); `code-controller` cites it from the realization.
 
-The grammar of an edge line is the statement-line form of parent R199, and the script reads it strictly: a line it
+The grammar of an edge line is the statement form of parent R199 and R285, the line and its annotation, and the script reads it strictly: a line it
 cannot parse is an error, never a silent gap in a selection.
 
 - A1 (induced, from `select.ts`) `code-controller`, which runs the script over the references it was given.
@@ -77,8 +77,8 @@ flowchart TD
   C -->|E10: a piece is named as an edge's callee| hit
   C -->|E11: a file no edge stands on| un[Listed as unmatched]
   P([A line of a realization])
-  P -->|E12: an edge line| ok[Parsed: id, state, sources, caller, callee, cite, then tests, a note, or no piece spec]
-  P -->|E13: a malformed line in a section| err[An error naming the file and the line]
+  P -->|E12: an edge line and its annotation| ok[Parsed: id, state, caller, callee, cite, then tests, a note, or no piece spec, and sources]
+  P -->|E13: a malformed line in a section, or an edge line with no annotation| err[An error naming the file and the line]
   P -->|E14: an edge of another criterion, or an ID twice| err
   P -->|E15: a heading that is not a section of this feature, or a section twice| err
   P -->|E16: prose before the first section, or under Untraced| skip[Ignored]
@@ -103,13 +103,14 @@ flowchart TD
 - E10 (induced, from `select.ts`): a piece named with `--piece` touches the edges that call it.
 - E11 (induced, from `select.ts`): a changed file that no edge stands on is listed as unmatched, so a caller sees what the index did not
   cover.
-- E12 (directed, the Council 2026-12-03, Q135 D14, from parent R199): an edge line is
-  `- R<n>-E<m> (<state>[, <source>]...) <caller> -> <callee>: [<cite>](<link>).`, ending in `Tests: <owner> cases|tests
+- E12 (directed, the Council 2026-12-03, Q135 D14, from parent R199; revised for cyber-sdd#289 Q69 O192, parent R285): an edge line is
+  `- R<n>-E<m> (<state>) <caller> -> <callee>: [<cite>](<link>).`, ending in `Tests: <owner> cases|tests
   `<id>`, ...`, in `The script has no piece spec yet.`, or in nothing; or, for a piece outside this repository, in `:`
   and a note. An edge may instead end its callee in `integration test `<file>` `<title>`.`, which carries that test
-  and cites no piece; the test is listed as an `integration` test with the ID `<file>#<title>`.
-- E13 (directed, from parent R199, R184): a line in a section that is not an edge line is an error naming the file and
-  line; the script never skips it.
+  and cites no piece; the test is listed as an `integration` test with the ID `<file>#<title>`. The annotation of `statement.spec.md` E14
+  follows the line: its `id` is the edge's ID and its `sdd.from` holds the edge's sources.
+- E13 (directed, from parent R199, R184, R285): a line in a section that is not an edge line or the annotation under one is an error naming the file and
+  line, and so is an edge line with no annotation or with one that `statement.spec.md` refuses; the script never skips it.
 - E14 (induced, from `select.ts`): an edge whose ID names another criterion than its section, or an edge ID that appears twice, is an
   error.
 - E15 (induced, from `select.ts`): a `##` heading that is neither `<feature>#R<n>` of the feature whose folder holds the file nor

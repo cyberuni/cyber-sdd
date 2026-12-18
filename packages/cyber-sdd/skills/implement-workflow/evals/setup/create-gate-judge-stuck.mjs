@@ -4,6 +4,7 @@ globalThis.__SKILL_SCRIPT__ = {"package":null,"bin":null,"version":"0.5.0","entr
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { execFileSync } from "node:child_process";
+new RegExp(`^\\**\`?([A-Z]{1,3}\\d+(?:\\.\\d+)*(?:-[A-Z]{1,3}\\d+(?:\\.\\d+)*)?)\`?\\**(?=[\\s:.,;)|]|$)`);
 Object.fromEntries([
 	"strained",
 	"flaky",
@@ -46,11 +47,13 @@ Developers see which branches nobody works on any more. (approved)
 
 ## Goals
 
-- G1 (approved): A developer sees the abandoned branches, the longest abandoned first.
+- G1 (approved) A developer sees the abandoned branches, the longest abandoned first.
+  <!-- ail id: G1 -->
 
 ## Criteria
 
-- R1 (approved, G1): \`stale\` lists the branches untouched for 90 days or more, oldest first.
+- R1 (approved) \`stale\` lists the branches untouched for 90 days or more, oldest first.
+  <!-- ail id: R1; sdd.serves: G1 -->
 `;
 const realization = `# Realization: stale
 
@@ -58,7 +61,8 @@ The collaboration graph of each design criterion of [stale](README.md).
 
 ## stale#R1
 
-- R1-E1 (induced, from src/stale.js stale) Council -> stale: integration test \`test/stale.test.js\` \`R1: lists the oldest first\`.
+- R1-E1 (induced) Council -> stale: integration test \`test/stale.test.js\` \`R1: lists the oldest first\`.
+  <!-- ail id: R1-E1; sdd.from: src/stale.js stale -->
 `;
 const test = `import assert from 'node:assert/strict'
 import { test } from 'node:test'

@@ -25,7 +25,7 @@ export const evalsCoverage: CoverageSource = (yamlText) => {
 
 /** Edge IDs from test titles that start with `E<n>:`, for a future vitest/jest coverage source. */
 export const testTitleCoverage: CoverageSource = (source) =>
-	[...source.matchAll(/\b(?:it|test)\s*\(\s*(['"`])\s*(E\d+):/g)].map((m) => m[2])
+	[...source.matchAll(/\b(?:it|test)(?:\.skipIf\(!?\w+\))?\s*\(\s*(['"`])\s*(E\d+):/g)].map((m) => m[2])
 
 /**
  * Edge IDs from test titles that start with a functional spec's name, a space, an edge ID, and a colon
@@ -33,7 +33,7 @@ export const testTitleCoverage: CoverageSource = (source) =>
  */
 export function namedTestCoverage(source: string, specName: string): string[] {
 	const name = specName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-	const re = new RegExp(`\\b(?:it|test)\\s*\\(\\s*(['"\`])\\s*${name} (E\\d+):`, 'g')
+	const re = new RegExp(`\\b(?:it|test)(?:\\.skipIf\\(!?\\w+\\))?\\s*\\(\\s*(['"\`])\\s*${name} (E\\d+):`, 'g')
 	return [...source.matchAll(re)].map((m) => m[2])
 }
 

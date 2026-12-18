@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { findLeftovers, kindOf } from './leftovers.js'
+import { findLeftovers, isRecordFile, kindOf } from './leftovers.js'
 
 const script = resolve(import.meta.dirname, '../../skills/implement-workflow/scripts/rules.mjs')
 
@@ -59,6 +59,14 @@ describe('what still refers to a deleted feature', () => {
 			'document',
 			'code',
 		])
+		expect(
+			['.agents/spec/f/changes.md', '.agents/spec/changes.md', 'src/a.changes.md', 'docs/changes.md'].map(isRecordFile),
+		).toEqual([true, true, true, false])
+		const root = project({
+			'.agents/spec/other/changes.md': '## R1\n\nRecord before 2026-12-18: (directed, from archive R3)\n',
+			'src/other.changes.md': '## E1\n\narchive\n',
+		})
+		expect(hits(root)).toEqual([])
 	})
 	it('E3: a kind not asked for is not read, and nothing of it is printed, not even a path', () => {
 		const root = project({

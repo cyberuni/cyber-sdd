@@ -52,7 +52,7 @@ flowchart TD
   A([No feature key])
   A -->|E11: each design spec under .agents/spec/, as its key| T
   T([A feature key])
-  T -->|E1: the statements under the spec's Criteria whose state is not retired| inforce[The criteria in force]
+  T -->|E1: the statements under the spec's Criteria| inforce[The criteria in force]
   T -->|E2: each section with at least one edge| graphed[The graphed criteria]
   T -->|E3: each entry line under Untraced| listed[The listed criteria]
   T -->|E5: no spec, or a line the form rejects| mal[One problem, and nothing else is checked]
@@ -69,9 +69,8 @@ flowchart TD
 
 - E1 (induced, from parent R254): the criteria in force are the statements of the feature's design spec,
   `README.md` in the folder `check.spec.md` E10 names, whose ID is `R<n>`, that sit under its level-2 heading
-  `## Criteria`, down to the next level-2 heading, at any depth of its subsections, and whose state is not `retired`.
-  On the spec root that holds both `### UC*`, retired ones under `#### Retired` included, and
-  `### The plugin's use cases`. A statement whose state cannot be read is in force, since nothing shows it retired.
+  `## Criteria`, down to the next level-2 heading, at any depth of its subsections, and every one is in force, since no statement is kept as retired (cyber-sdd#289 Q125 O315).
+  On the spec root that holds both `### UC*` and `### The plugin's use cases`. A statement whose state cannot be read is in force.
 - E2 (directed, the Council 2026-12-14, D7): a criterion is graphed when the realization has a section
   `## <feature>#R<n>`, as `select.spec.md` E12 to E15 read it, holding at least one edge; a section with no edge is no
   graph, as `check.spec.md` E1 says, and is a problem of its own (E10).
@@ -88,7 +87,7 @@ flowchart TD
   else in that spec is checked against files that cannot be read. A realization that does not exist is read as an
   empty one: it graphs and lists nothing, so each criterion in force is unlisted (E4).
 - E6 (directed, from parent R254): a section or an entry that names a criterion that is not in force, one the spec
-  does not hold or one that is retired, is a problem naming the line.
+  does not hold, is a problem naming the line.
 - E7 (assumed): a criterion both graphed and listed is a problem naming the entry's line, since the list claims it has
   no graph; the entry is removed when its graph is written.
 - E8 (assumed, modeled on `check.spec.md` E8): the check lists every problem it finds, not the first, and exits 1

@@ -23,8 +23,7 @@ judgment, so the skill reads one JSON summary and does not parse the spec itself
 - **Entry node:** `F` in the facts flowchart.
 - **Entry points:** `rules.mjs facts <spec path>` (primary).
 - **Inputs:** a spec file, or a spec folder, whose README.md is read.
-- **Success:** the title, the sections, the IDs per prefix, the statements with their states, the unsettled ones, the
-  retired ones, and the links.
+- **Success:** the title, the sections, the IDs per prefix, the statements with their states, the unsettled ones, and the links.
 - **serves:** parent#R6
 - **Extensions:** none, a spec that holds none of these reports them empty.
 
@@ -35,8 +34,8 @@ flowchart TD
   F([A spec path])
   F -->|E1: the IDs the file defines| ids[IDs per prefix, in number order]
   F -->|E2: each statement line| st[Its ID, state, and line, and a count per state]
+  F -->|E10: the annotation under a statement| an[Its sources, upward links, and reason]
   F -->|E3: a tentative, induced, or assumed statement| un[Listed as unsettled]
-  F -->|E4: a retired statement| rt[Listed as retired]
   F -->|E5: each heading| sec[Its level, title, and line]
   F -->|E6: each Markdown link| lk[Its target, its kind, and whether a relative one resolves]
   F -->|E7: a malformed statement line| mal[Counted, and not read]
@@ -46,15 +45,17 @@ flowchart TD
 
 - E1 (induced, from `spec-controller` skill V2, `ids.spec.md` E7) the IDs a file defines are listed under their prefix, sorted by
   number, each once.
-- E2 (induced, from parent K1, K2, R199) each statement line that has the form of `statement.spec.md` is listed with its
-  ID, its state, and its line, and the count of each state is given.
+- E2 (directed, from parent K1, K2, R199, R279; revised by the Council, cyber-sdd#289 Q65 O189, placed directed by the Council 2026-12-17, cyber-sdd#289 Q100 O253) each statement line that has the form of `statement.spec.md` is listed with its
+  ID, its state (the word after the ID), and its line, and the count of each state is given.
 - E3 (induced, from parent K7) a statement whose state is tentative, induced, or assumed is unsettled, and is listed so
   with its line.
-- E4 (induced, from `ids.spec.md` E2) a statement in the state `retired` is listed as retired and is not unsettled.
 - E5 (induced, from `spec-controller` skill V1) each heading is listed with its level, its title, and its line, so the skill sees
   which sections are present and in what order.
 - E6 (induced, from parent R200: a reference is a Markdown link) each Markdown link outside a fence is listed with its
   line, text, and target, as external, an anchor, or relative, and a relative one says whether its file exists.
-- E7 (assumed) a statement line that is malformed is counted, not listed as a statement; `lint` says which.
+- E7 (directed, revised by the Council, cyber-sdd#289 Q67 O185, placed directed by the Council 2026-12-17, cyber-sdd#289 Q100 O253) a statement line that is malformed, in the old form or with no annotation (`statement.spec.md` E13, E14), is counted, not listed as a statement; `lint` says which.
 - E8 (assumed) a spec folder is read through its README.md; a path with no spec is refused.
 - E9 (assumed) the command reads and prints, and changes no file.
+- E10 (directed, the Council, cyber-sdd#289 Q70 O195, cyber-sdd#289 P25, parent R286) the annotation under a statement is listed with it: its `sdd.from` items, its `sdd.serves` items, and its `sdd.why`,
+  each as the lists and value `statement.spec.md` E16 and E17 read, so the skill reads a statement's upward links and
+  origins from this summary and does not parse the annotation.

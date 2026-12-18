@@ -2,7 +2,7 @@
 
 The realization of the [sdd](README.md) design spec, the interpreter: for each design criterion, a collaboration graph
 over the pieces that carry it out (parent R190; [ADR-0040](../../../../../docs/adr/0040-sdd-v2-design-spec-rationale-moved-out.md) D1, which holds the retired R204). Each section is one design criterion, joined by its key `sdd#R<n>`
-(parent R195). Each line is one edge, in the statement-line form of parent R199. The edges are induced from the
+(parent R195). Each line is one edge, in the statement form of parent R199 and R285: the line holds an ID, a state, and the text, and the annotation sits under it. The edges are induced from the
 `sdd` skill and the pieces it runs, or assumed where a piece was written for them (Q226 O346).
 
 Every design criterion of the sdd spec has a collaboration graph below, so the file lists no untraced criterion

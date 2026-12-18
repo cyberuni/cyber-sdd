@@ -89,7 +89,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Entry node:** `Fv` in the failed-verdict flowchart.
 - **Entry points:** the `spec-controller` skill's Write call (primary), made by `implement-workflow`.
 - **Inputs:** the failed criterion, and any evidence that its statement, not the code, was wrong.
-- **Success:** with evidence, the unsettled statement is revised, the evidence is recorded on it, and the revision is
+- **Success:** with evidence, the unsettled statement is revised, the evidence is written in its record entry and its location in the `sdd.from` of the statement (E151; revised by the Council 2026-12-17, cyber-sdd#289 Q89 O222), and the revision is
   returned for the hand-off.
 - **serves:** parent#R54
 - **Extensions:**
@@ -247,16 +247,27 @@ flowchart TD
 flowchart TD
   P([A placed part, on the call that carries it])
   P -->|E11: Ask| ret[Returned with its placement and state, citing where the words are and quoting the words that decided its state, and nothing written]
-  P -->|E12: Write, a part of the design spec| wr[Written to the design spec as a statement with its ID and state, citing where the words are and quoting the words that decided its state]
+  P -->|E12: Write, a part of the design spec| wr[Written to the design spec as a statement with its ID and state, and its annotation citing where the words are]
   P -->|E13: Write, a part placed as the implementation| none[Not written by spec, the only writer of the design spec's statements, which writes no functional spec: the implementation controller writes those]
+  P -->|E149: a statement added, or a use case's first stateful field bullet| rec[Its record entry gets an opening, under the heading that is its ID, or `## UC<n>` for the first field bullet]
+  P -->|E149: a later stateful field bullet added to a use case that has the entry| pp[A placement paragraph is added under the existing `## UC<n>` entry]
+  P -->|E151: a revision spec makes, in a Write or a Reconcile| rv[A paragraph is added to the record entry, under the heading that is its ID, or `## UC<n>` for a field bullet]
+  P -->|E152: a statement spec removes, or a use case's stateful field bullet| rm[Its record entry is removed in the same change; a `## UC<n>` entry is removed with the use case or its last stateful field bullet, and a paragraph naming the removed field is added when the bullet is not the last]
+  P -->|E153: a hand edit of the Council to a statement in the design spec| ce[Its entry is opened for an added statement, a paragraph is added for a changed one, and its entry is removed for a removed one; for a removed field bullet that is not the last, a paragraph naming the field is added]
 ```
 
 - E11 (directed, from R87, and the workflow's R83): an Ask places each part, cites where its words are and quotes the
   words that decided its state, and writes nothing.
-- E12 (directed, from R87, parent R3): a Write writes each placed part of the design spec as a statement with exactly
-  one state (parent R55), citing where the words are and quoting the words that decided its state.
+- E12 (directed, from R87, parent R3, R279, R280, R287, revised by the Council 2026-12-17, cyber-sdd#289 Q89 O222): a Write writes each placed part of the design spec as a statement with exactly
+  one state (parent R55), written only after its ID, and an annotation under it whose `sdd.from` cites where the words
+  are, by what parent R287 allows it to hold, a new decision ID being qualified by where it was recorded when known (parent R294). The Council's quoted words that decided its state are not in the statement:
+  they are in its record entry (E149).
 - E13 (directed, O74, 2026-11-30, from R87): `spec-controller` is the only writer of the design spec's statements, and writes no
   functional spec: the implementation controller writes those.
+- E149 (directed, the Council 2026-12-17, cyber-sdd#289 Q89 O222, parent R292, R293, R3, R56, revised by the agent, cyber-sdd#289 round 5 J243 J247, revised by the agent, cyber-sdd#289 round 7 J268): a statement `spec-controller` writes (E13) is added only together with its record entry, `changes.md` beside the design spec's `README.md`, under the heading that is its ID: the entry opens with its placement (its source and the quote or evidence). A statement placed from the Council's words has an entry that quotes the words that decided its state. Only a use case's first stateful field bullet it adds opens that use case's `## UC<n>` entry; a bullet it adds to a use case that already has the entry adds a placement paragraph under it. The entries of the statements `code-controller` writes are its own (`code-controller.spec.md` E136).
+- E151 (directed, the Council 2026-12-17, cyber-sdd#289 Q89 O222, parent R292, R293, split from E149 by the agent, cyber-sdd#289 round 5 J243 J246 J247): every revision `spec-controller` makes to a statement it writes, in a Write and in a Reconcile, adds a paragraph to the record entry of the statement, under the heading that is its ID, naming the source of the change, the quote or evidence, and what changed. A revision of an unsettled statement from evidence has a paragraph that holds the evidence, its location being in the statement's `sdd.from`. A new decision ID that the revision cites in `sdd.from`, in a Write and in a Reconcile, is qualified by where it was recorded when known (parent R294). A revision of a use case's stateful field bullet adds a paragraph under that use case's `## UC<n>` entry.
+- E152 (directed, the Council 2026-12-17, cyber-sdd#289 Q89 O222, parent R292, R293, split from E149 by the agent, cyber-sdd#289 round 5 J247, revised by the agent, cyber-sdd#289 round 7 J268, revised by the agent, cyber-sdd#289 round 8 J275): a statement `spec-controller` removes has its record entry removed in the same change, and so does a use case's `## UC<n>` entry when `spec-controller` removes the use case or its last stateful field bullet. When it removes a stateful field bullet that is not the use case's last, it adds a paragraph to the `## UC<n>` entry naming the removed field.
+- E153 (directed, the Council 2026-12-17, cyber-sdd#289 Q89 O222, parent R293, split from E149 by the agent, cyber-sdd#289 round 5 J247, revised by the agent, cyber-sdd#289 round 7 J268, revised by the agent, cyber-sdd#289 round 8 J275): the Write or Reconcile that carries an edit the Council made by hand opens the entry of each statement the Council added, adds a paragraph, citing the edit, for each one the Council changed, and removes the entry of each statement the Council removed. For a use case's `## UC<n>` entry it does the same: it opens the entry for a use case's first stateful field bullet the Council added, adds a paragraph under an existing entry for a bullet the Council added or changed, and removes the entry of a use case the Council removed or left with no stateful field bullet; for a stateful field bullet the Council removed that is not the use case's last, it adds a paragraph under the entry naming the removed field.
 
 On a Write, only the session that talks with the Council has approved, directed, or tentative statements written; a
 Write made on a subagent's call writes only induced or assumed ones, and returns the rest for that session (assumed;
@@ -368,12 +379,12 @@ flowchart TD
 ```mermaid
 flowchart TD
   Fv([A Write after a failed verdict on a criterion whose statement is unsettled])
-  Fv -->|E32: it carries evidence that the statement, not the code, was wrong| rev[The statement is revised, the evidence recorded on it, and the revision returned for the hand-off]
+  Fv -->|E32: it carries evidence that the statement, not the code, was wrong| rev[The statement is revised, the evidence written in its record entry, and the revision returned for the hand-off]
   Fv -->|E33: it carries no such evidence| none[Nothing revised, and the reply says so]
 ```
 
-- E32 (induced, from R124, induced from parent R54, UC1.4): with evidence, the unsettled statement is
-  revised, the evidence is recorded on it, and the revision is returned for the hand-off.
+- E32 (directed, from R124, parent R54, UC1.4; revised by the Council 2026-12-17, cyber-sdd#289 Q89 O222, placed directed by the Council 2026-12-17, cyber-sdd#289 Q100 O253): with evidence, the unsettled statement is
+  revised, the evidence is written in its record entry and its location is in the statement's `sdd.from` (E151), and the revision is returned for the hand-off.
 - E33 (induced, from R124): without that evidence, nothing is revised, and the reply says so.
 
 ### Deprecation
@@ -404,12 +415,12 @@ On every path, it marks no functional spec, since one can serve several features
 | Edge | What the deletion reaches | Outcome |
 | --- | --- | --- |
 | E38 | the feature's spec folder | removed |
-| E39 | an unsettled statement of another feature that refers to the feature | revised as K7 allows, and the revision recorded |
+| E39 | an unsettled statement of another feature that refers to the feature | revised as K7 allows, and the revision written in its record entry (E151) |
 | E40 | a settled statement of another feature that refers to the feature | unchanged, and returned as a conflict |
 
 - E38 (induced, from R148, induced from parent R35): the feature's spec folder is removed.
-- E39 (induced, from R148, induced from parent R36, R38): each unsettled statement of another feature
-  that refers to the deleted feature is revised, as K7 allows, and the revision is recorded.
+- E39 (directed, from R148, parent R36, R38; revised by the Council 2026-12-17, cyber-sdd#289 Q89 O222, placed directed by the Council 2026-12-17, cyber-sdd#289 Q100 O253): each unsettled statement of another feature
+  that refers to the deleted feature is revised, as K7 allows, and the revision is written in its record entry (E151).
 - E40 (induced, from R148, induced from parent R37): a settled statement that refers to it is not
   changed, and is returned as a conflict.
 
@@ -449,8 +460,8 @@ flowchart TD
   B -->|E47: it still agrees| keep[Unchanged]
 ```
 
-- E45 (directed, from R88, parent R56): an unsettled statement below a changed one that no longer agrees is revised to
-  agree with it, as induced from it, and the revision is recorded.
+- E45 (directed, from R88, parent R56; revised by the Council 2026-12-17, cyber-sdd#289 Q89 O222): an unsettled statement below a changed one that no longer agrees is revised to
+  agree with it, as induced from it, and the revision is written in its record entry (E151).
 - E46 (directed, from R88, parent R53; revised by the Council 2026-12-09, Q231 O357; was: a settled statement that no longer agrees is returned to the workflow as a conflict.): a settled statement that no longer agrees is returned to
   the workflow as a conflict; it is also written as a question under the Open questions of the spec the change is for (or, while that spec does not exist yet, of the spec that holds the settled statement), naming each statement in the conflict and not writing the conflicting statement itself, and the question is removed when the Council answers.
 - E47 (directed, from R88): a statement that still agrees is not changed.
@@ -460,7 +471,7 @@ flowchart TD
 | E48 | one is settled and one is unsettled | the unsettled one, revised or removed; only when the resolution would need a settled one changed, none: returned as a conflict for the Council, naming only the smallest set of statements that conflict, and written as a question under the spec's Open questions until the Council answers |
 | E49 | all unsettled, the lowest-ranked is assumed | that assumed one |
 | E50 | all unsettled, none assumed, the lowest-ranked is induced | that induced one |
-| E51 | all tentative, and the call carries evidence | a tentative one, with the evidence recorded |
+| E51 | all tentative, and the call carries evidence | a tentative one, with the evidence written in its record entry (E151) |
 | E52 | all tentative, and nothing carries evidence that one is wrong | none: the conflict is written under the spec's Open questions, and the spec is not ready until the Council answers |
 | E74 | two or more induced share the lowest rank | the older induction, which the newer overrides |
 | E53 | two or more of another unsettled state share the lowest rank | the older one, which the newer overrides |
@@ -469,8 +480,8 @@ flowchart TD
   naming only the smallest set of statements that conflict, and it is also written as a question under the Open questions of the spec the change is for (or, while that spec does not exist yet, of the spec that holds the settled statement), naming each statement in the conflict and not writing the conflicting statement itself, and the question is removed when the Council answers.
 - E49 (approved, from R80): an agent repairs a conflict by changing the lowest-ranked statement, assumed first.
 - E50 (approved, from R80, R96): with no assumed statement in it, the induced one is changed.
-- E51 (approved, from R80, parent K7): with only tentative statements in it, a tentative one is changed, and only with
-  evidence, which is recorded.
+- E51 (approved, from R80, parent K7; revised by the Council 2026-12-17, cyber-sdd#289 Q89 O222): with only tentative statements in it, a tentative one is changed, and only with
+  evidence, which is written in the record entry of the statement it changes (E151).
 - E52 (directed, the Council 2026-12-01, Q108, parent R179, from R80, parent K7): when tentative statements conflict
   and nothing carries evidence that either is wrong, neither changes; the conflict is written under the spec's Open
   questions, and the spec is not ready until the Council answers.
@@ -513,6 +524,8 @@ flowchart TD
   Cv -->|E59: every settled one keeps its ID and is the same statement; an unsettled one may be added or reworded| cons[Returned as conservative, so the workflow asks `code-controller` for the design criteria's verdicts again, answered from the existing verdicts without rerunning the implementation]
   Cv -->|E60: a settled one is removed or no longer the same statement| notc[Returned as not conservative]
   Cv -->|E61: it cannot be told whether a settled one is the same statement| ask[Returned as a conflict for the Council]
+  Cv -->|E150: the change is the migration commit itself| mg[The check is not run, and the migration's own criteria stand in for it]
+  Cv -->|E150: the range's base is older than the migration commit| pb[The check runs from the migration commit to the head, the files changed before it are listed for review, and the return is conservative or not over the part checked, as E59 and E60 say]
 ```
 
 - E59 (induced, from R95, induced from K11, R66, revised by an agent with evidence, cold review 2026-11-30, F22, F21, aligned to parent K11 as the Council revised it, Q153): a spec change is conservative when every settled criterion
@@ -523,6 +536,7 @@ flowchart TD
   removed, or is no longer the same statement. A criterion added, removed, or reworded while unsettled does not make it so.
 - E61 (approved, from parent R61): when it cannot be told whether an edited settled criterion is the same statement,
   the edit is returned as a conflict for the Council.
+- E150 (directed, the Council 2026-12-17, cyber-sdd#289 Q67 O185, cyber-sdd#289 Q93 O238, parent R283, `migrate.spec.md` E21, revised by the agent, cyber-sdd#289 round 5 J242): Reconcile skips the conservative check (`src/spec/conservative.spec.md`) only for the migration commit itself, as `migrate.spec.md` E26 finds it, and `migrate.spec.md` E21 holds why. When a Reconcile range's base is older than the migration commit, the check runs over the statements from the migration commit to the head, as `src/sdd/changes.spec.md` E3 compares them, and the files changed between the base and the migration commit are listed for review. Reconcile then returns conservative (E59) or not conservative (E60) over the part it checked, and says that the part before the migration commit was listed, not checked.
 
 Until the Council answers that question, the reply does not judge whether the change is conservative, and changes no
 statement because of it (assumed; cold review 2026-12-05, from parent R61).
@@ -646,7 +660,8 @@ The parts of the authoring modes and of the controller that need no judgment are
 - `validate`, the structural checks V1 to V14 of `SKILL.md` (`src/spec/validate.spec.md`).
 - `ready` and `record ready`, spec readiness and its record (`src/spec/ready.spec.md`, `src/verdicts/record.spec.md`
   E26, E27), and `stale --ready`, whether that record still stands (`src/verdicts/read.spec.md` UC3).
-- `statement` and `lint`, the statement line of parent R199 (`src/spec/statement.spec.md`).
+- `statement` and `lint`, the statement line and its annotation of parent R199 (`src/spec/statement.spec.md`).
+- `migrate`, the one-pass rewrite of every spec into that form (parent R283, `src/spec/migrate.spec.md`).
 - `next-id`, the next free ID, counting retired and removed ones (`src/spec/ids.spec.md`).
 - `facts`, the IDs, states, sections, and links of a spec (`src/spec/facts.spec.md`).
 - `repair`, which statement of a conflict changes (`src/spec/repair.spec.md`).

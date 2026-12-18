@@ -9,14 +9,12 @@ that the criterion is met. `code-controller` holds it (R189, R193).
 These sections moved from [implement's realization](implement/realization.md) with the criteria they realize (the
 Council 2026-12-09, Q226 O346), each re-keyed from `implement#R<n>` to `parent#R<n>`, the key of the spec root's own
 criteria (assumed, Q226 O346). The criteria are realized by the composition of `sdd`, `spec-controller`, `implement-workflow`, and `code-controller`.
-Each line is one edge, in the statement-line form of R199: an ID, a state, and the text, which names the caller and
+Each line is one edge, in the statement form of R199 and R285: the line holds an ID, a state, and the text, and the annotation sits under it; the text names the caller and
 the called piece and cites the called piece's intent part with a link. The edges are induced, since the Architect
 reads them off how the code is split (R209).
 
-Not every criterion has a graph yet. `## Untraced`, the last section, lists each criterion in force that has none, one
-`- parent#R<n>` per line. The repository's verify fails while a criterion in force has neither a graph nor an entry,
-while a graph or an entry names a criterion that is not in force, or while a criterion's section holds no edge
-(R254); the form of this file and of the list is
+Not every criterion has a graph yet. `## Untraced`, the last section, lists each criterion that has none, one
+`- parent#R<n>` per line, as [R254](README.md) says; the form of this file and of the list is
 [trace](../../src/realization/trace.spec.md)'s (E2, E3). Writing a criterion's graph removes its entry.
 
 ## parent#R6
@@ -439,3 +437,21 @@ while a graph or an entry names a criterion that is not in force, or while a cri
 - parent#R275
 - parent#R276
 - parent#R277
+- parent#R279
+- parent#R280
+- parent#R281
+- parent#R282
+- parent#R283
+- parent#R284
+- parent#R285
+- parent#R286
+- parent#R287
+- parent#R288
+- parent#R289
+- parent#R291
+- parent#R292
+- parent#R293
+- parent#R294
+- parent#R295
+- parent#R299
+- parent#R300

@@ -1,0 +1,87 @@
+// The record of a spec (record.spec.md, parent R292): where its record file is, how its entries are headed, and which
+// commit is the migration commit. The validation, the changes classifier, the leftovers sweep, the call-shape check,
+// the conservative check, and the migration use it, so none of them spells these out again.
+import { basename, dirname, join } from 'node:path'
+import { git, read } from './markdown.js'
+import { OPT_IN, optedIn } from './statement.js'
+
+/** A record file by its name (E1): `changes.md`, or `<name>.changes.md`. */
+export const isRecordFile = (name: string): boolean => name === 'changes.md' || name.endsWith('.changes.md')
+
+/** The record file of a spec file (E1): `changes.md` beside a README.md or realization.md, `<name>.changes.md` beside `<name>.spec.md`. */
+export function recordFileOf(file: string): string | undefined {
+	const name = basename(file)
+	if (name === 'README.md' || name === 'realization.md') return join(dirname(file), 'changes.md')
+	if (name.endsWith('.spec.md')) return join(dirname(file), `${name.slice(0, -'.spec.md'.length)}.changes.md`)
+	return undefined
+}
+
+/** The spec file(s) a record file holds the entries of, for its opening line (E1). */
+export function recordSource(rf: string): string {
+	const name = basename(rf)
+	return name === 'changes.md' ? 'README.md` and `realization.md' : `${name.slice(0, -'.changes.md'.length)}.spec.md`
+}
+
+/** The heading of the entry of a line with a state and no ID (E2): `## Section: <title of the nearest heading above it>`. */
+export const sectionHeading = (title: string): string => `Section: ${title.trim()}`
+
+export type EntryKind =
+	| { kind: 'statement'; id: string }
+	| { kind: 'use-case'; id: string }
+	| { kind: 'section'; title: string }
+
+/** What a `##` heading of a record file names (E2): a statement ID, a use case `UC<n>`, or `Section: <title>`. */
+export function entryKind(heading: string): EntryKind {
+	const key = heading.trim()
+	const sec = /^Section:\s+(.+)$/.exec(key)
+	if (sec) return { kind: 'section', title: sec[1] as string }
+	if (/^UC\d+$/.test(key)) return { kind: 'use-case', id: key }
+	return { kind: 'statement', id: key }
+}
+
+/** The `##` headings of a record file's text, in order (E2). */
+export function entryHeadings(text: string): string[] {
+	return read(text)
+		.headings.filter((h) => h.level === 2)
+		.map((h) => h.text.trim())
+}
+
+/**
+ * The migration commit (E3): the first commit that holds `<!-- ail 1.0 -->` before the first heading of a spec file
+ * the migration rewrites, eval and test fixtures excluded; undefined when the spec set has none.
+ */
+export function migrationCommit(cwd: string): string | undefined {
+	const top = git(cwd, 'rev-parse', '--show-toplevel')?.trim()
+	if (!top) return undefined
+	const log = git(
+		top,
+		'log',
+		'--reverse',
+		'--format=%H',
+		`-G^${OPT_IN.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`,
+		'--',
+		':(glob)**/*.spec.md',
+		':(glob)**/.agents/spec/**/*.md',
+		':(exclude,glob)**/evals/**',
+		':(exclude,glob)**/__fixtures__/**',
+	)
+	for (const commit of (log ?? '').split('\n').filter(Boolean)) {
+		const files = git(top, 'show', '--format=', '--name-only', commit) ?? ''
+		for (const f of files.split('\n').filter(Boolean)) {
+			if (/\/evals\//.test(f) || isRecordFile(basename(f))) continue
+			if (!(f.endsWith('.spec.md') || /(^|\/)\.agents\/spec\//.test(f))) continue
+			const text = git(top, 'show', `${commit}:${f}`)
+			if (text !== undefined && optedIn(read(text))) return commit
+		}
+	}
+	return undefined
+}
+
+/** Whether a revision predates the migration commit (E3): the commit is not its ancestor or itself. */
+export function predatesMigration(cwd: string, rev: string): { commit: string; predates: boolean } | undefined {
+	const commit = migrationCommit(cwd)
+	if (!commit) return undefined
+	const top = git(cwd, 'rev-parse', '--show-toplevel')?.trim() as string
+	const ancestor = git(top, 'merge-base', '--is-ancestor', commit, rev) !== undefined
+	return { commit, predates: !ancestor }
+}

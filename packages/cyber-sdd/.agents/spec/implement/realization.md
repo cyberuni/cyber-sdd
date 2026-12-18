@@ -9,7 +9,7 @@ holds it (parent R189, R193).
 The criteria of the plugin's use cases moved to the parent with their realization, now
 [`../realization.md`](../realization.md), keyed `parent#R<n>` (the Council 2026-12-09, Q226 O346). Each section here is
 one design criterion of the workflow's own, joined by its key `implement#R<n>` (parent R195). Each line is one edge, in the
-statement-line form of parent R199: an ID, a state, and the text, which names the caller and the called piece and cites
+statement form of parent R199 and R285: the line holds an ID, a state, and the text, with the annotation under it, and the text names the caller and the called piece and cites
 the called piece's intent part with a link. The edges are induced, since the Architect reads them off how the code is
 split (parent R209). An edge's tests are the eval cases of the called piece, carried over from the retired `mapping.md`.
 

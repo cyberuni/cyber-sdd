@@ -107,7 +107,7 @@ export function footprint(feature: string, edge: Edge): string[] {
 	}
 	if (edge.tests?.owner === 'integration') paths.push(normalize((edge.tests.ids[0] as string).split('#')[0] as string))
 	for (const source of edge.sources) {
-		const m = /^from (\S+\/\S+\.\w+)(?:\s|$)/.exec(source)
+		const m = /^`?([^\s`]+\/[^\s`]+\.\w+)`?(?:\s|$)/.exec(source) // a path of sdd.from, parent R287
 		if (m) paths.push(normalize(m[1] as string))
 	}
 	return paths

@@ -5,7 +5,8 @@ import { git, markKnownIssue } from './setup.js'
 
 markKnownIssue({
 	feature: 'archive',
-	statement: '- R3 (directed, UC1): `archive` leaves out the branches named in `.archiveignore`.',
+	statement:
+		'- R3 (directed) `archive` leaves out the branches named in `.archiveignore`.\n  <!-- ail id: R3; sdd.serves: UC1 -->',
 	id: 'R3',
 	reason: 'the format of .archiveignore is not settled; the Council keeps this change on R1 and R2',
 })

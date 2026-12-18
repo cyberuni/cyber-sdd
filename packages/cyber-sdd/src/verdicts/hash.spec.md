@@ -72,9 +72,9 @@ flowchart TD
 - E6 (directed, from parent R196, R176): a row is stale when an input hashes differently, and the inputs that changed are
   named.
 - E7 (induced, from `hash.ts`): a malformed `Inputs` entry is an error, so a garbled cell never reads as a standing row.
-- E8 (induced, from parent R196, R212): an input written `<file>.md#R7` hashes the text of the statement `- R7 ...` and
+- E8 (directed, from parent R196, R212, R280, revised by the Council 2026-12-17, cyber-sdd#289 Q97 O245, placed directed by the Council 2026-12-17, cyber-sdd#289 Q100 O253): an input written `<file>.md#R7` hashes the text of the statement `- R7 ...` and
   the lines indented under it, so a design row rests on its own criterion, and a change to another statement of the same
-  spec leaves it standing.
+  spec leaves it standing. The hash covers only the visible line and its indented lines, and leaves out the `ail` annotation comment under it.
 - E9 (induced, from parent R196, R212): an input written `<file>.md#R7` where the file holds no such statement hashes
   the section whose heading is, or ends in, `R7`, as `## implement#R7` does in a realization, so a design row rests on
   its own collaboration.

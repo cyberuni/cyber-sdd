@@ -108,7 +108,7 @@ export function saveFacts(root: string, feature: string, branch?: string): SaveF
 	const designSpec = `.agents/spec/${feature}`
 	const hasSpec = existsSync(`${root}/${designSpec}/README.md`)
 	const f = hasSpec ? facts(`${root}/${designSpec}`) : undefined
-	const states = (f?.statements ?? []).filter((s) => s.state !== 'retired')
+	const states = f?.statements ?? []
 	const paths = hasSpec ? recordFolders(root, feature) : []
 	const issues = paths.length > 0 ? knownIssues(root, paths) : []
 	return {

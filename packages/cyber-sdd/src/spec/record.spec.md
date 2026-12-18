@@ -1,0 +1,67 @@
+---
+implements:
+  - ../../.agents/spec/README.md
+  - ../../skills/spec-controller/spec-controller.spec.md
+tests:
+  - record.test.ts
+---
+
+# Record: where the record of a spec is, how its entries are headed, and the migration commit
+
+The functional spec of the piece the spec tools share for the record of a spec (parent R292, R283, R194). A statement's history, the Council's quoted words, and its evidence are in a record file beside its spec, one `##` heading per entry. Where that file is, what a heading names, and which commit is the migration commit need no judgment, so they are one piece, with its code in `src/spec/record.ts` and its criteria in its vitest tests, and the validation, the changes classifier, the leftovers sweep, the call-shape check, the conservative check, and the migration use it instead of each spelling these out (cyber-sdd#289 P26).
+
+- A1 (induced, from `record.ts`) The tools of `spec-controller` that read or write a record file, or that ask whether a revision predates the migration.
+
+## Use cases
+
+### UC1 — Find the record file of a spec file (A1)
+
+- **Trigger:** a tool has a spec file and needs its record file, or has a file name and needs to know whether it is a record file.
+- **Entry node:** `F` in the record flowchart.
+- **Entry points:** `recordFileOf(file)`, `isRecordFile(name)`, and `recordSource(recordFile)` in `src/spec/record.ts` (primary).
+- **Inputs:** a spec file path, or a file name.
+- **Success:** the path of its record file, or that it has none.
+- **serves:** parent#R292
+- **Extensions:** none, a file that is not a spec file has no record file.
+
+### UC2 — Read what an entry heading names (A1)
+
+- **Trigger:** a tool reads or writes a `##` heading of a record file.
+- **Entry node:** `H` in the record flowchart.
+- **Entry points:** `entryKind(heading)`, `entryHeadings(text)`, and `sectionHeading(title)` in `src/spec/record.ts` (primary).
+- **Inputs:** a heading text, or the text of a record file, or the title of a heading of the spec.
+- **Success:** whether the heading names a statement, a use case, or a section, and the heading of the section entry for a title.
+- **serves:** parent#R292
+- **Extensions:** none, every heading is one of the three.
+
+### UC3 — Find the migration commit (A1)
+
+- **Trigger:** a tool diffs a revision of a spec set against the current one, and the revision may predate the migration.
+- **Entry node:** `C` in the record flowchart.
+- **Entry points:** `migrationCommit(cwd)` and `predatesMigration(cwd, rev)` in `src/spec/record.ts` (primary).
+- **Inputs:** a folder in the repository, and a revision.
+- **Success:** the migration commit, and whether the revision predates it.
+- **serves:** parent#R283
+- **Extensions:**
+  - UC3.1 (assumed, from parent R283) The spec set has no commit with the opt-in line: it has not been migrated, nothing is returned, and no revision predates it (E3).
+
+## Decision graph
+
+```mermaid
+flowchart TD
+  F([A spec file or a file name])
+  F -->|E1: README.md or realization.md| cm[changes.md beside it]
+  F -->|E1: name.spec.md| nc[name.changes.md beside it]
+  F -->|E1: any other file| none[No record file]
+  H([A heading of a record file])
+  H -->|E2: UC and a number| uc[A use case entry]
+  H -->|E2: Section and a title| sc[A section entry]
+  H -->|E2: any other text| st[A statement entry]
+  C([A folder and a revision])
+  C -->|E3: the first commit with the opt-in line before the first heading of a spec file| mc[The migration commit]
+  C -->|E3: no such commit| nm[Not migrated, no revision predates it]
+```
+
+- E1 (directed, the Council, cyber-sdd#289 Q89 O222, cyber-sdd#289 P26, parent R292) the record file of a `README.md` or a `realization.md` is `changes.md` beside it, one file for both, and of a `<name>.spec.md` it is `<name>.changes.md` beside it; any other file has none. A record file is named `changes.md` or `<name>.changes.md`, and is not a spec file.
+- E2 (directed, the Council, cyber-sdd#289 Q123 O311, cyber-sdd#289 P26, parent R292) a `##` heading of a record file names a statement by its ID, a use case by `UC<n>`, or a section by `Section: <title>`, the title being that of the nearest heading above a line with a state and no ID; `Section: <title>` is the heading of that line's entry, and no statement ID or `UC<n>` can be the same text.
+- E3 (directed, the Council 2026-12-17, cyber-sdd#289 Q93 O238, cyber-sdd#289 P26, parent R283) the migration commit is found by git, not by reading the old form: it is the first commit in the history of the spec set that holds the opt-in line `<!-- ail 1.0 -->` before the first heading in a spec file, with eval and test fixtures excluded and prose that merely mentions the string not counting; a revision predates the migration when that commit is not its ancestor or itself, and a spec set with no such commit has not been migrated, so no revision predates it.

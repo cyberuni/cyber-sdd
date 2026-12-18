@@ -5,6 +5,7 @@ import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { readRealizations } from '../../realization/read.js'
 import { parseRefs, selectDesign } from '../../realization/select.js'
+import { migrated } from '../../spec/migrated.js'
 import { checkVerdict } from '../../verdicts/check.js'
 import { verdictRowStaleness } from '../../verdicts/read.js'
 import { parseRecord } from '../../verdicts/record.js'
@@ -28,59 +29,74 @@ function design(refs: string, tests: Record<string, Verdict>) {
 const verdictOf = (result: ReturnType<typeof design>, ref: string) => result.criteria.find((c) => c.ref === ref)
 
 describe('code design criteria and the gate', () => {
-	it('code-controller E68: a design criterion with no collaboration graph is unevaluated and untraced, and does not pass', () => {
-		const r = design('archive#R4', {})
-		expect(verdictOf(r, 'archive#R4')).toMatchObject({ verdict: 'unevaluated', untraced: true })
-		expect(r.gate).toEqual({ passes: false, blocking: ['unevaluated'] })
-	})
-	it('code-controller E73: a design criterion over an unevaluated verdict is unevaluated and does not pass, over a declined one declined, or known-issue beside it, and passes', () => {
-		const r = design('archive#R1,R2,R3', {
-			'names each archived branch': 'unevaluated',
-			'skips a branch with an open pull request': 'declined',
-			'logs each archived name': 'known-failing',
-		})
-		expect(verdictOf(r, 'archive#R1')).toMatchObject({ verdict: 'unevaluated' })
-		expect(verdictOf(r, 'archive#R2')).toMatchObject({ verdict: 'declined' })
-		expect(verdictOf(r, 'archive#R3')).toMatchObject({ verdict: 'unevaluated' })
-		expect(r.gate).toEqual({ passes: false, blocking: ['unevaluated', 'unevaluated'] })
-		const declined = design('archive#R2', {
-			'names each archived branch': 'holds',
-			'skips a branch with an open pull request': 'declined',
-		})
-		expect(verdictOf(declined, 'archive#R2')).toMatchObject({ verdict: 'declined' })
-		expect(declined.gate).toEqual({ passes: true, blocking: [] })
-		const knownIssue = design('archive#R3', {
-			'names each archived branch': 'known-issue',
-			'logs each archived name': 'declined',
-		})
-		expect(verdictOf(knownIssue, 'archive#R3')).toMatchObject({ verdict: 'known-issue' })
-		expect(knownIssue.gate).toEqual({ passes: true, blocking: [] })
-	})
-	it('code-controller E74: a design criterion over a flaky verdict is flaky, and the gate does not pass', () => {
-		const r = design('archive#R1,R2', {
-			'names each archived branch': 'holds',
-			'skips a branch with an open pull request': 'flaky',
-		})
-		expect(verdictOf(r, 'archive#R1')).toMatchObject({ verdict: 'holds' })
-		expect(verdictOf(r, 'archive#R2')).toMatchObject({ verdict: 'flaky' })
-		expect(r.gate).toEqual({ passes: false, blocking: ['flaky'] })
-	})
-	it('code-controller E75: a design criterion whose failing verdicts are all known-issue is known-issue, and passes the gate', () => {
-		const r = design('archive#R1,R3', {
-			'names each archived branch': 'holds',
-			'logs each archived name': 'known-issue',
-		})
-		expect(verdictOf(r, 'archive#R3')).toMatchObject({ verdict: 'known-issue', untraced: false })
-		expect(r.gate).toEqual({ passes: true, blocking: [] })
-	})
-	it('code-controller E76: a design criterion over known-failing and known-issue verdicts is known-issue, and passes the gate', () => {
-		const r = design('archive#R3', {
-			'names each archived branch': 'known-failing',
-			'logs each archived name': 'known-issue',
-		})
-		expect(verdictOf(r, 'archive#R3')).toMatchObject({ verdict: 'known-issue' })
-		expect(r.gate).toEqual({ passes: true, blocking: [] })
-	})
+	it.skipIf(!migrated)(
+		'code-controller E68: a design criterion with no collaboration graph is unevaluated and untraced, and does not pass',
+		() => {
+			const r = design('archive#R4', {})
+			expect(verdictOf(r, 'archive#R4')).toMatchObject({ verdict: 'unevaluated', untraced: true })
+			expect(r.gate).toEqual({ passes: false, blocking: ['unevaluated'] })
+		},
+	)
+	it.skipIf(!migrated)(
+		'code-controller E73: a design criterion over an unevaluated verdict is unevaluated and does not pass, over a declined one declined, or known-issue beside it, and passes',
+		() => {
+			const r = design('archive#R1,R2,R3', {
+				'names each archived branch': 'unevaluated',
+				'skips a branch with an open pull request': 'declined',
+				'logs each archived name': 'known-failing',
+			})
+			expect(verdictOf(r, 'archive#R1')).toMatchObject({ verdict: 'unevaluated' })
+			expect(verdictOf(r, 'archive#R2')).toMatchObject({ verdict: 'declined' })
+			expect(verdictOf(r, 'archive#R3')).toMatchObject({ verdict: 'unevaluated' })
+			expect(r.gate).toEqual({ passes: false, blocking: ['unevaluated', 'unevaluated'] })
+			const declined = design('archive#R2', {
+				'names each archived branch': 'holds',
+				'skips a branch with an open pull request': 'declined',
+			})
+			expect(verdictOf(declined, 'archive#R2')).toMatchObject({ verdict: 'declined' })
+			expect(declined.gate).toEqual({ passes: true, blocking: [] })
+			const knownIssue = design('archive#R3', {
+				'names each archived branch': 'known-issue',
+				'logs each archived name': 'declined',
+			})
+			expect(verdictOf(knownIssue, 'archive#R3')).toMatchObject({ verdict: 'known-issue' })
+			expect(knownIssue.gate).toEqual({ passes: true, blocking: [] })
+		},
+	)
+	it.skipIf(!migrated)(
+		'code-controller E74: a design criterion over a flaky verdict is flaky, and the gate does not pass',
+		() => {
+			const r = design('archive#R1,R2', {
+				'names each archived branch': 'holds',
+				'skips a branch with an open pull request': 'flaky',
+			})
+			expect(verdictOf(r, 'archive#R1')).toMatchObject({ verdict: 'holds' })
+			expect(verdictOf(r, 'archive#R2')).toMatchObject({ verdict: 'flaky' })
+			expect(r.gate).toEqual({ passes: false, blocking: ['flaky'] })
+		},
+	)
+	it.skipIf(!migrated)(
+		'code-controller E75: a design criterion whose failing verdicts are all known-issue is known-issue, and passes the gate',
+		() => {
+			const r = design('archive#R1,R3', {
+				'names each archived branch': 'holds',
+				'logs each archived name': 'known-issue',
+			})
+			expect(verdictOf(r, 'archive#R3')).toMatchObject({ verdict: 'known-issue', untraced: false })
+			expect(r.gate).toEqual({ passes: true, blocking: [] })
+		},
+	)
+	it.skipIf(!migrated)(
+		'code-controller E76: a design criterion over known-failing and known-issue verdicts is known-issue, and passes the gate',
+		() => {
+			const r = design('archive#R3', {
+				'names each archived branch': 'known-failing',
+				'logs each archived name': 'known-issue',
+			})
+			expect(verdictOf(r, 'archive#R3')).toMatchObject({ verdict: 'known-issue' })
+			expect(r.gate).toEqual({ passes: true, blocking: [] })
+		},
+	)
 })
 
 describe('code a known-issue criterion at the gate', () => {

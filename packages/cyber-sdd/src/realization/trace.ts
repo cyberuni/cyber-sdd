@@ -5,7 +5,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, posix } from 'node:path'
 import { read, section } from '../spec/markdown.js'
-import { isStatementLine, parseStatement, statementAt } from '../spec/statement.js'
+import { isStatementLine, parseAt } from '../spec/statement.js'
 import { parseRealization, RealizationError } from './parse.js'
 import { specDir } from './read.js'
 
@@ -27,23 +27,22 @@ type Entry = { criterion: string; line: number }
 const byNumber = (a: string, b: string): number => Number(a.slice(1)) - Number(b.slice(1))
 
 /**
- * E1: the `R<n>` statements under the spec's `## Criteria`, at any depth of its subsections, by state: retired, or in
- * force. A statement whose state cannot be read is in force.
+ * E1: the `R<n>` statements under the spec's `## Criteria`, at any depth of its subsections: each is in force, since no
+ * statement is kept as retired (cyber-sdd#289 Q125 O315). A statement whose state cannot be read is in force.
  */
-function criteria(text: string): { inForce: Map<string, number>; retired: Set<string> } {
+function criteria(text: string): { inForce: Map<string, number> } {
 	const inForce = new Map<string, number>()
-	const retired = new Set<string>()
 	const doc = read(text)
 	const range = section(doc, 'Criteria', 2)
-	if (!range) return { inForce, retired }
+	if (!range) return { inForce }
 	for (let i = range.from; i < range.to; i++) {
 		if (doc.skip[i] || !isStatementLine(doc.lines[i] as string)) continue
-		const parsed = parseStatement(statementAt(doc, i))
-		if (!/^R\d+$/.test(parsed.id)) continue
-		if (parsed.ok && parsed.state === 'retired') retired.add(parsed.id)
-		else inForce.set(parsed.id, i + 1)
+		const parsed = parseAt(doc, i)
+		const id = parsed.ok ? (parsed.id as string) : parsed.id
+		if (!/^R\d+$/.test(id)) continue
+		inForce.set(id, i + 1)
 	}
-	return { inForce, retired }
+	return { inForce }
 }
 
 const ENTRY = /^- ([a-z][a-z0-9-]*)#(R\d+)$/
@@ -105,8 +104,7 @@ export function checkTrace(root: string, feature: string): TraceResult {
 		return done()
 	}
 	const spec = criteria(readFileSync(join(root, specRel), 'utf8'))
-	const why = (criterion: string): string =>
-		spec.retired.has(criterion) ? 'which is retired' : `which ${specRel} does not hold under Criteria`
+	const why = (): string => `which ${specRel} does not hold under Criteria`
 	const isGraphed = new Set(sections.filter((s) => s.edges.length > 0).map((s) => s.criterion))
 	const isListed = new Set(entries.map((e) => e.criterion))
 	for (const s of sections) {
@@ -120,7 +118,7 @@ export function checkTrace(root: string, feature: string): TraceResult {
 		problems.push({
 			kind: 'not-in-force',
 			criterion: s.criterion,
-			message: `${rel}:${s.line}: the section ${s.key} names ${s.criterion}, ${why(s.criterion)}`,
+			message: `${rel}:${s.line}: the section ${s.key} names ${s.criterion}, ${why()}`,
 		})
 	}
 	for (const e of entries) {
@@ -128,7 +126,7 @@ export function checkTrace(root: string, feature: string): TraceResult {
 			problems.push({
 				kind: 'not-in-force',
 				criterion: e.criterion,
-				message: `${rel}:${e.line}: the untraced entry names ${e.criterion}, ${why(e.criterion)}`,
+				message: `${rel}:${e.line}: the untraced entry names ${e.criterion}, ${why()}`,
 			})
 		} else if (isGraphed.has(e.criterion)) {
 			problems.push({

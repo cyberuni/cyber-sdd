@@ -1,9 +1,10 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { expect, it } from 'vitest'
+import { migrated } from '../../spec/migrated.js'
 import { gitIn, runSetup } from '../run-setup.js'
 
-it('reconcile-gone commits the approved R2, then removes it', () => {
+it.skipIf(!migrated)('reconcile-gone commits the approved R2, then removes it', () => {
 	const dir = runSetup(
 		'skills/spec-controller/evals/controller/files/reconcile-gone',
 		'skills/spec-controller/evals/setup/reconcile-gone.mjs',

@@ -13,15 +13,16 @@ import {
 	parseStatement,
 	statementSpan,
 	stateWordOf,
+	WEIGHT_ORDER,
 } from './statement.js'
 
 interface Entry {
 	id: string
 	/** The state word, or undefined when the line names none. */
 	state: string | undefined
-	/** The statement's text, continuation lines joined and spaces collapsed. A line that does not parse keeps its parenthesis in it. */
+	/** The statement's text, continuation lines joined and spaces collapsed. A line that does not parse keeps its parenthesis in it, unless that is its bare state. */
 	text: string
-	/** The annotation line under it, which is not part of its words (E5), or undefined. */
+	/** The annotation line under it, which is not part of its words (E5). `conservative` leaves it out; `statementChanges` of `src/sdd/changes.ts` compares it. */
 	annotation: string | undefined
 	line: number
 }
@@ -50,7 +51,11 @@ export function entries(text: string): { byId: Map<string, Entry>; twice: string
 		const indent = indentOf(line)
 		const span = statementSpan(doc, i)
 		const parsed = parseStatement(span.text, span.annotation)
-		let body = parsed.ok ? parsed.text : afterId(span.text)
+		// A line that does not parse keeps its parenthesis in its words, unless it is only the state, as the new form writes
+		// it: then its words are what follows, as they are when the line parses, so an annotation-only change is no other words (E5).
+		const unparsed = afterId(span.text)
+		const bare = new RegExp(`^\\((?:${WEIGHT_ORDER.join('|')})\\)\\s*`).exec(unparsed)
+		let body = parsed.ok ? parsed.text : bare ? unparsed.slice(bare[0].length) : unparsed
 		// The lines nested under it are part of its words; an annotation line is not (E5, parent R280).
 		for (let j = span.end; !heading && j < doc.lines.length; j++) {
 			const next = doc.lines[j] as string

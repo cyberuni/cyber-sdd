@@ -59,6 +59,13 @@ describe('whether a spec change is conservative', () => {
 		).toBe('conservative')
 		expect(conservative(before, spec('- R1 (approved) one\n  and different')).decision).toBe('undecided')
 	})
+	it('E5: a statement that stops parsing, or starts, with only its annotation changed has the same words', () => {
+		const annotated = spec('- R1 (approved) one\n  <!-- ail id: R1; sdd.from: Q1 -->')
+		const bare = '- R1 (approved) one\n'
+		expect(conservative(annotated, bare).decision).toBe('conservative')
+		expect(conservative(bare, annotated).decision).toBe('conservative')
+		expect(conservative(bare, '- R1 (approved) other\n').decision).toBe('undecided')
+	})
 	it('E5: a line that does not parse keeps its parenthesis in the text, and its first state word', () => {
 		const odd = spec('- K1 (approved; revised by the Council) one')
 		expect(conservative(odd, odd)).toMatchObject({ decision: 'conservative', settled: 1 })
@@ -75,6 +82,8 @@ describe('whether a spec change is conservative', () => {
 		const twice = `${base}- R3 (assumed) again\n`
 		expect(conservative(base, twice)).toMatchObject({ decision: 'undecided', reasons: [{ edge: 'E8', id: 'R3' }] })
 		expect(conservative(`${base}- R9 (approved) nine\n`, twice).decision).toBe('not-conservative')
+		// the same ID twice in the version before the change asks as well
+		expect(conservative(twice, base)).toMatchObject({ decision: 'undecided', reasons: [{ edge: 'E8', id: 'R3' }] })
 	})
 	it('E9: a settled use-case heading that is gone or weakened is not conservative, and reworded is undecided', () => {
 		const uc = (state: string, title = 'Decide it') => `### UC1 (${state}) — ${title} (A1)\n<!-- ail id: UC1 -->\n`
@@ -98,7 +107,7 @@ describe('whether a spec change is conservative', () => {
 			'conservative',
 		)
 	})
-	it('statements inside code fences and front matter are not statements', () => {
+	it('E1: statements inside code fences and front matter are not statements of the spec', () => {
 		const fenced = spec('```', '- R1 (approved) shown', '```')
 		expect(conservative(fenced, spec('')).decision).toBe('conservative')
 	})

@@ -4,9 +4,9 @@ implements:
   - ../../skills/skills.spec.md
 tests:
   - call-shape.test.ts
+metadata:
+  ail: "1.0"
 ---
-<!-- ail 1.0 -->
-
 
 # Call shape: the workflow `implement` is never called as a controller
 

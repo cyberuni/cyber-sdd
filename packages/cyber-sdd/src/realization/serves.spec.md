@@ -4,9 +4,9 @@ implements:
   - ../../skills/code-controller/code-controller.spec.md
 tests:
   - serves.test.ts
+metadata:
+  ail: "1.0"
 ---
-<!-- ail 1.0 -->
-
 
 # Serves: the design criteria a piece or a test serves
 

@@ -4,9 +4,9 @@ implements:
   - ../../skills/spec-controller/spec-controller.spec.md
 tests:
   - statement.test.ts
+metadata:
+  ail: "1.0"
 ---
-<!-- ail 1.0 -->
-
 
 # Statement: the line of a statement and its lint
 
@@ -78,8 +78,12 @@ flowchart TD
   L -->|E10: any other line, or a line in a fence or the front matter| skip[Not read]
   L -->|E11: one or more malformed| code[The command fails]
   L -->|E12: a statement wrapped onto indented lines| S
-  L -->|E20: a file with a statement and no ail opt-in before its first heading| rep
-  L -->|E20: a file with a statement and no ail opt-in before its first heading| code
+  W([A file to opt in])
+  W -->|E26: a file with front matter| key[metadata.ail 1.0 in its front matter, the comment removed]
+  W -->|E26: a file with none| cm[ail 1.0 before its first heading]
+  W -->|E26: front matter that is not valid YAML or holds a metadata that is not a map| wr[Refused]
+  L -->|E20: a file with a statement and no ail opt-in| rep
+  L -->|E20: a file with a statement and no ail opt-in| code
 ```
 
 - E1 (induced) a statement is a list item `- <ID> (<state>) <text>` followed by an
@@ -139,9 +143,9 @@ flowchart TD
 - E19 (assumed) a key of the annotation other than `id`, `sdd.from`, `sdd.serves`, and `sdd.why` is refused, so a mistyped key never
   reads as no sources; this includes `sdd.state` and any key for history or quotes, which are in the record (parent R292).
   <!-- ail id: E19; sdd.from: parent R280 -->
-- E20 (directed) a file that holds a statement and has no `<!-- ail 1.0 -->` line before its first heading is
-  reported by `lint` once, and that fails the command as E11 does for a malformed line, since without it the annotations are not read as `ail`.
-  <!-- ail id: E20; sdd.from: cyber-sdd#289 Q68 O188, parent R284, cyber-sdd#289 J264 -->
+- E20 (directed) a file that holds a statement is opted in by `metadata.ail: "1.0"` in its front matter when it has front matter, and by `<!-- ail 1.0 -->` before its first heading when it has none (parent R284). In a file with front matter only the key opts it in: a leftover `<!-- ail 1.0 -->` comment, a `metadata.ail` of another value, and an unquoted `ail: 1.0`, which YAML reads as a number, do not (parent R301). A file that holds a statement and is not opted in is
+  reported by `lint` once, and that fails the command as E11 does for a malformed line, since without it the annotations are not read as `ail`; the message names the form the file's front matter calls for.
+  <!-- ail id: E20; sdd.from: cyber-sdd#289 Q68 O188, parent R284, cyber-sdd#289 J264, cyber-sdd#289 Q133 O334, parent R301 -->
 - E21 (directed) a use-case field bullet (`- Trigger (approved) ...`, `- Entry node`, `- Entry points`, `- Inputs`, `- Success`, `- Extensions`) is not a statement (parent K1) and has no ID, yet it takes the
   same form, with a state in its parenthesis and an annotation holding the keys of parent R280 except `id`, so `sdd.from`, `sdd.serves`, and `sdd.why` are allowed and the `id` key is not (E15); its history is in the record under the heading of its use case (parent R292). A field bullet with no annotation line under it is refused, as E14 refuses a statement, and a bullet with nothing to hold carries the empty `<!-- ail -->` (parent R280). No check protects its state (cyber-sdd#298). A bullet with no parenthesized state, bold or not (`- **Trigger:**`, `- **serves:**`, `- Extensions:`), is not a field bullet: it carries no state, is not read, and the migration leaves it untouched (parent R286, `migrate.spec.md` E19).
   <!-- ail id: E21; sdd.from: cyber-sdd#289 Q74 O203, cyber-sdd#289 Q86 O216, cyber-sdd#289 J244 J254, cyber-sdd#289 J263, parent R199, parent R280 -->
@@ -153,3 +157,5 @@ flowchart TD
   <!-- ail id: E24; sdd.from: cyber-sdd#289 Q120 O304, parent R199 -->
 - E25 (directed) the weight order of the states is approved, directed, tentative, induced, assumed, from the heaviest to the lightest, and a set of states takes its lightest, as a use-case heading takes the lowest weight among its stateful field bullets (cyber-sdd#289 Q120 O304) and a line holding several states opens with the lowest (cyber-sdd#289 Q123 O311).
   <!-- ail id: E25; sdd.from: cyber-sdd#289 Q126 O317, parent K2 -->
+- E26 (induced) the opt-in of a file is written in the form E20 reads: `metadata.ail: "1.0"` goes into the front matter of a file that has front matter, into its `metadata` map when it holds one, with the rest of the front matter kept, and a `<!-- ail 1.0 -->` comment before the first heading is removed; a file without front matter gets `<!-- ail 1.0 -->` before its first heading; a file already opted in is unchanged; front matter that is not valid YAML, or whose `metadata` is not a map, is refused. `lint` says of front matter that is not valid YAML that it opts in nothing.
+  <!-- ail id: E26; sdd.from: src/spec/statement.ts, parent R284, parent R301 -->

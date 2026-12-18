@@ -4,9 +4,9 @@ implements:
   - ../../skills/spec-controller/spec-controller.spec.md
 tests:
   - migrate.test.ts
+metadata:
+  ail: "1.0"
 ---
-<!-- ail 1.0 -->
-
 
 # Migrate: every statement of every spec into the annotated form
 
@@ -41,7 +41,7 @@ runs once, over the whole spec set, and afterwards the tools read only the new f
 - **Entry node:** `M` in the migration flowchart.
 - **Entry points:** `rules.mjs migrate [<root>]` (primary).
 - **Inputs:** the same root.
-- **Success:** every statement line of every file in the new form, each file that holds a statement opted in (E14), its record file written (E24), a count of what was written, and `spec-controller`'s tools reading only the new form afterwards.
+- **Success:** every statement line of every file in the new form, each file that holds a statement opted in (E14, parent R284), its record file written (E24), a count of what was written, and `spec-controller`'s tools reading only the new form afterwards.
 - **serves:** parent#R283
 - **Extensions:**
   - UC2.1 (assumed) A line the migration cannot map, a fixture, or an unreadable file remains: nothing is written, and they are listed as the dry run lists them (E2).
@@ -79,11 +79,11 @@ flowchart TD
   M -->|E33: the worklist| ag[Mapped by an agent from the old words, sampled by a cold judge]
   M -->|E34: a path| rp[Relative to the package root]
   M -->|E25: a record file or an entry already exists, or a second run| nw[No entry overwritten, and a migrated statement unchanged]
-  M -->|E26: the commit that first holds the ail 1.0 opt-in line before the first heading of a file E1 rewrites| mc[The migration commit, found by git]
+  M -->|E26: the commit that first holds the opt-in, the key or the line, in a file E1 rewrites| mc[The migration commit, found by git]
   D -->|E27: a root that is missing, or holds no spec file| ne[Nothing listed and nothing written, for the dry run and the write]
   M -->|E27: a root that is missing, or holds no spec file| ne
   M -->|E13: a value with a semicolon| sc[Listed, as a line it cannot map]
-  M -->|E14: a file with statements| oi[Opted in with ail 1.0 before its first heading]
+  M -->|E14: a file with statements| oi[Opted in by metadata.ail in its front matter, or by ail 1.0 before its first heading when it has none]
   M -->|E15: an edge line of a realization| ed[Rewritten as a statement is]
   M -->|E16: a line already in the new form| id[Left as it is]
   M -->|E17: the ID, the state, and the text of a line| keep[Unchanged]
@@ -126,8 +126,8 @@ flowchart TD
 - E13 (directed) a value that would hold a semicolon is a line the migration cannot map, and is listed (E2), since `ail` 2.29.0 drops such an
   annotation silently (cyber-agentkit#737).
   <!-- ail id: E13; sdd.from: cyber-sdd#289 P25, parent R289 -->
-- E14 (directed) a file with a statement gets `<!-- ail 1.0 -->` before its first heading when it has none.
-  <!-- ail id: E14; sdd.from: cyber-sdd#289 Q68 O188, parent R284 -->
+- E14 (directed) a file with a statement is opted in as parent R284 says. A file with front matter gets `metadata.ail: "1.0"` in it, written into the `metadata` map when it holds one and with the rest of the front matter kept, and a `<!-- ail 1.0 -->` comment it holds before its first heading is removed (parent R301); a file without front matter gets `<!-- ail 1.0 -->` before its first heading.
+  <!-- ail id: E14; sdd.from: cyber-sdd#289 Q68 O188, parent R284, cyber-sdd#289 Q133 O334, parent R301 -->
 - E15 (directed) an edge line of a `realization.md` is rewritten as any statement is.
   <!-- ail id: E15; sdd.from: cyber-sdd#289 Q69 O192, parent R285 -->
 - E16 (assumed) a line already followed by an annotation is left as it is, so a second run changes nothing.
@@ -152,8 +152,8 @@ flowchart TD
   <!-- ail id: E24; sdd.from: cyber-sdd#289 Q89 O222, parent R292, parent R287, parent R288, cyber-sdd#289 J249 -->
 - E25 (directed) when a record file already exists, or a statement already has an entry, the run creates an entry only for a statement that is still in the old form and has none, and never overwrites or edits an entry that exists; a statement already in the new form is left as it is (E16), so a second run changes no statement and no record file, and a statement still in the old form with an entry already is listed (E2) for the Council.
   <!-- ail id: E25; sdd.from: cyber-sdd#289 Q89 O222, parent R292, parent R283, `statement.spec.md` E13 -->
-- E26 (directed) the commit of the migration is found by git, not by reading the old form: it is the first commit in the history of the spec set that holds the opt-in line `<!-- ail 1.0 -->` standing before the first heading (as E14 places it) in a file of the spec set that E1 rewrites, with eval and test fixtures excluded and prose that merely mentions the string not counting, and a revision predates the migration when that commit is not its ancestor or itself; a spec set with no such commit has not been migrated, and no revision predates it.
-  <!-- ail id: E26; sdd.from: cyber-sdd#289 Q93 O238, parent R283, cyber-sdd#289 J250 -->
+- E26 (directed) the commit of the migration is found by git, not by reading the old form: it is the first commit in the history of the spec set that holds the opt-in (as E14 places it: the line `<!-- ail 1.0 -->` before the first heading, or `metadata.ail: "1.0"` in the front matter) in a file of the spec set that E1 rewrites, with eval and test fixtures excluded and prose that merely mentions the string not counting, and a revision predates the migration when that commit is not its ancestor or itself; a spec set with no such commit has not been migrated, and no revision predates it.
+  <!-- ail id: E26; sdd.from: cyber-sdd#289 Q93 O238, parent R283, cyber-sdd#289 J250, cyber-sdd#289 Q133 O334, parent R301 -->
 - E27 (assumed) a root that is missing, or that holds no spec file, lists nothing and writes nothing, in the dry run and in the write, so a run over it ends with an empty list and no file changed.
   <!-- ail id: E27; sdd.from: parent R283 -->
 - E28 (directed) a qualifier before IDs is never stripped: it stays on each bare ID it covers, which are the IDs that follow it up to the next item that is not a bare ID, or the `;`, so `parent R3, R4, Q5 O6, R7` is `parent R3`, `parent R4`, `Q5 O6`, `R7`, and `parent R239 R241` is `parent R239` and `parent R241`; a decision after a qualifier stays one item with it (`cyber-sdd#289 Q65 O189`). A bare ID the old line wrote with no qualifier stays bare.

@@ -4,9 +4,9 @@ implements:
   - ../../skills/code-controller/code-controller.spec.md
 tests:
   - check.test.ts
+metadata:
+  ail: "1.0"
 ---
-<!-- ail 1.0 -->
-
 
 # Check: the realization an `code-controller` Write produced
 

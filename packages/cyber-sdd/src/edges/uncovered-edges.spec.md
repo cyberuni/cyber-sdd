@@ -6,9 +6,9 @@ tests:
   - parse-graph.test.ts
   - coverage.test.ts
   - uncovered-edges.test.ts
+metadata:
+  ail: "1.0"
 ---
-<!-- ail 1.0 -->
-
 
 # Uncovered edges: the decision-graph edges no test or eval names
 

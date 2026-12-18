@@ -4,9 +4,9 @@ implements:
   - ../../skills/spec-controller/spec-controller.spec.md
 tests:
   - validate.test.ts
+metadata:
+  ail: "1.0"
 ---
-<!-- ail 1.0 -->
-
 
 # Validate: the structural checks of a design spec
 

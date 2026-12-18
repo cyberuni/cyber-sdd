@@ -2,9 +2,9 @@
 implements:
   - ../../.agents/spec/README.md
   - ../../.agents/spec/code/README.md
+metadata:
+  ail: "1.0"
 ---
-<!-- ail 1.0 -->
-
 
 # Code: the implementation set's controller
 

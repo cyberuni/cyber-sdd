@@ -5,9 +5,9 @@ implements:
   - ../../skills/implement-workflow/implement-workflow.spec.md
 tests:
   - read.test.ts
+metadata:
+  ail: "1.0"
 ---
-<!-- ail 1.0 -->
-
 
 # Read: what a verdict record says about its rows
 

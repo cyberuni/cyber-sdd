@@ -725,6 +725,12 @@ describe('statements, their annotations, and the record file (parent R199, R292)
 		expect(messages(bare, 'V2')?.some((m) => m.startsWith('R2: R2 has no ail annotation'))).toBe(true)
 		const noOptIn = spec((s) => s.replace('<!-- ail 1.0 -->\n\n', ''))
 		expect(messages(noOptIn, 'V2')?.some((m) => m.includes('<!-- ail 1.0 -->'))).toBe(true)
+		const keyless = spec((s) => `---\nimplements: x\n---\n${s}`)
+		expect(messages(keyless, 'V2')?.some((m) => m.includes('metadata.ail: "1.0"'))).toBe(true)
+		const keyed = spec(
+			(s) => `---\nimplements: x\nmetadata:\n  ail: "1.0"\n---\n${s.replace('<!-- ail 1.0 -->\n\n', '')}`,
+		)
+		expect(messages(keyed, 'V2')?.some((m) => m.includes('opt-in') || m.includes('metadata.ail'))).toBeFalsy()
 	})
 	it('E31: a record file is not part of the spec: no ID is counted from its headings', () => {
 		const p = spec()

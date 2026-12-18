@@ -1,9 +1,9 @@
 ---
 deprecated: true
 replaced-by: tidy
+metadata:
+  ail: "1.0"
 ---
-<!-- ail 1.0 -->
-
 
 # Archive
 

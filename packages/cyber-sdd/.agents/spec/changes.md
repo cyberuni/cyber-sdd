@@ -486,6 +486,8 @@ Record before 2026-12-18: (directed, the Council 2026-12-01, Q126: "they can be 
 
 Record before 2026-12-18: (directed, agent choice accepted, Q135 D14; revised by the Council, cyber-sdd#289 Q64 O178, cyber-sdd#289 Q65 O189, cyber-sdd#289 Q86 O216, cyber-sdd#289 Q89 O222, revised by the agent, cyber-sdd#289 round 12 J337, revised by the Council 2026-12-18, cyber-sdd#289 Q117 O303, revised by the agent, cyber-sdd#289 round 13 J347, revised by the Council 2026-12-18, cyber-sdd#289 Q123 O311, revised by the agent, cyber-sdd#289 round 14 J355, round 15 J366; serves K1, R55; from UC*, G8, A4)
 
+Reworded by the agent after the Council's decision of 2026-12-18 on cyber-sdd#289 Q133, option O334 (R284): "a missing opt-in line (R284)" became "a missing opt-in (R284)", because the opt-in is no longer always a line. The list of statements that carry the annotation and the record (R279 to R289, R291 to R295, R299) also gained R301. Still directed; `cyber-sdd#289 Q133 O334` added to `sdd.from`.
+
 ## R200
 
 Record before 2026-12-18: (directed, agent choice accepted, Q135 D15; serves R191; from UC*, G8, A4)
@@ -522,6 +524,12 @@ Record before 2026-12-18: (induced, from `src/spec/statement.ts`, revised by the
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q68 O188, cyber-sdd#289 Q63 O176, revised by the agent, cyber-sdd#289 round 13 J351; serves R199; from UC*, G8, A4)
 
+Revised by the agent, from the Council's words of 2026-12-18 on cyber-sdd#289 Q133, option O334: "revise R284 to opt such files in with `metadata.ail` front matter". This answers F84: cyber-agentkit 2.29.0's `instruction check` reads the `<!-- ail 1.0 -->` comment only in a file with no front matter, so every spec with front matter (functional specs with `implements:`, `skills/*/*.spec.md`) reported not-opted-in and the AIL tools skipped its annotations. The statement now names both forms, the front matter key `metadata.ail: "1.0"` and the comment before the first heading, and stays directed. `cyber-sdd#289 Q133 O334` is added to `sdd.from`. The agent's refinement that a file with front matter is opted in only by the key is R301.
+
+## R301
+
+Placed by the agent, induced from R284 and from cyber-agentkit 2.29.0's `instruction check` behavior reported in cyber-sdd#289 F84, as the agent decision cyber-sdd#289 F85, told to the Council on 2026-12-18: a file with front matter is opted in only by `metadata.ail`, and a leftover comment, or a value other than "1.0", does not opt it in. F84 is the finding of that behavior, F85 the decision drawn from it. It is induced because the behavior reported in F84 entails it: a file with front matter opted in only by a comment would be skipped by the AIL tools. The value rule, that only the YAML string "1.0" opts a file in and an unquoted number or other value does not, is the agent's own choice (cyber-sdd#289 F86, told to the Council), recorded alongside. Reason: this matches `instruction check`, so sdd never passes a file the AIL tools skip. Induced because no Council words settle it; the Council may overrule it.
+
 ## R285
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q69 O192; serves R199, R195; from UC*, G8, A4)
@@ -545,6 +553,8 @@ Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q73 O202, revise
 ## R291
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q84 O210, revised by the Council 2026-12-17, cyber-sdd#289 Q89 O222, revised by the agent, cyber-sdd#289 round 5 J248, revised by the agent, cyber-sdd#289 round 6 J265, revised by the agent, cyber-sdd#289 round 10 J301, revised by the agent, cyber-sdd#289 round 11 J325 J326, revised by the agent, cyber-sdd#289 round 12 J333, confirmed by the Council 2026-12-18, cyber-sdd#289 Q124 O313, revised by the agent, cyber-sdd#289 round 13 J345, revised by the Council 2026-12-18, cyber-sdd#289 Q125 O315, revised by the agent, cyber-sdd#289 round 16 J370; serves R199, R252; from UC*, G8, A4)
+
+Reworded by the agent after the Council's decision of 2026-12-18 on cyber-sdd#289 Q133, option O334 (R284): the exemption of the `<!-- ail 1.0 -->` opt-in line now also names the `metadata.ail` front matter key (R284, R301), so a statement that names that key is not failed under C4 or V7. Still directed; `cyber-sdd#289 Q133 O334` added to `sdd.from`.
 
 ## R292
 
@@ -1865,3 +1875,27 @@ Placed by the agent, induced from `src/spec/resolve.ts`, `makeResolver`, when it
 ## R299-E1
 
 Placed by the agent, induced from `src/spec/statement.ts`, the `old-form` reason of `parseStatement`, when it gave R292, R295 and R299 their graphs (cyber-sdd#289 F77, the Council's brief of 2026-12-18). R300 stays untraced: it is tentative, and no piece holds the recheck of tests on an edit.
+
+## R284-E1
+
+Placed by the agent, induced from `src/spec/statement.ts`, `optedIn` and `lint`, when it gave R284 its graph for the Council's decision cyber-sdd#289 Q133 O334 (revise R284 to opt such files in with `metadata.ail` front matter): statement UC2 (lint) reads the key or the comment as R284 says. R199 and R291 stay untraced: R199 is the umbrella of the statement form, and R291 is the judges' exemption, which no piece here holds.
+
+## R284-E2
+
+Placed by the agent, induced from `src/spec/migrate.ts`, `rewrite` through `withOptIn`, when it gave R284 its graph for the Council's decision cyber-sdd#289 Q133 O334 (revise R284 to opt such files in with `metadata.ail` front matter): migrate UC2 writes the opt-in in the form R284 says. R199 and R291 stay untraced: R199 is the umbrella of the statement form, and R291 is the judges' exemption, which no piece here holds.
+
+## R284-E3
+
+Placed by the agent, induced from `src/spec/record.ts`, `migrationCommit`, when it gave R284 its graph for the Council's decision cyber-sdd#289 Q133 O334 (revise R284 to opt such files in with `metadata.ail` front matter): record UC3 finds the commit that holds either form. R199 and R291 stay untraced: R199 is the umbrella of the statement form, and R291 is the judges' exemption, which no piece here holds.
+
+## R301-E1
+
+Placed by the agent, induced from `src/spec/statement.ts`, `optedIn`, when it gave R301 its graph for the Council's decision cyber-sdd#289 Q133 O334 (revise R284 to opt such files in with `metadata.ail` front matter): statement UC2 (lint) fails a file with front matter that holds only the comment, or a `metadata.ail` that is not the string "1.0". R199 and R291 stay untraced: R199 is the umbrella of the statement form, and R291 is the judges' exemption, which no piece here holds.
+
+## R301-E2
+
+Placed by the agent, induced from `src/spec/migrate.ts`, `withOptIn`, when it gave R301 its graph for the Council's decision cyber-sdd#289 Q133 O334 (revise R284 to opt such files in with `metadata.ail` front matter): migrate UC2 moves a leftover comment of a file with front matter into the key. R199 and R291 stay untraced: R199 is the umbrella of the statement form, and R291 is the judges' exemption, which no piece here holds.
+
+## R301-E3
+
+Placed by the agent, induced from `src/spec/deprecate.ts`, `deprecate`, when it gave R301 its graph for the Council's decision cyber-sdd#289 Q133 O334 (revise R284 to opt such files in with `metadata.ail` front matter): deprecate UC1 adds the key and drops the comment when it creates front matter on a comment-only file. R199 and R291 stay untraced: R199 is the umbrella of the statement form, and R291 is the judges' exemption, which no piece here holds.

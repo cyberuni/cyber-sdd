@@ -6,9 +6,9 @@ tests:
   - parse.test.ts
   - select.test.ts
   - ../skill-scripts/code/select.test.ts
+metadata:
+  ail: "1.0"
 ---
-<!-- ail 1.0 -->
-
 
 # Select: the tests a design criterion involves
 

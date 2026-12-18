@@ -3,9 +3,9 @@ implements:
   - ../../.agents/spec/README.md
   - ../../.agents/spec/sdd/README.md
   - ../../.agents/spec/session/README.md
+metadata:
+  ail: "1.0"
 ---
-<!-- ail 1.0 -->
-
 
 # SDD: the plugin's entry point
 

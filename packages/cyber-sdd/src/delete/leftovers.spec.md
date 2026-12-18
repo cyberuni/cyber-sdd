@@ -5,9 +5,9 @@ implements:
   - ../../skills/code-controller/code-controller.spec.md
 tests:
   - leftovers.test.ts
+metadata:
+  ail: "1.0"
 ---
-<!-- ail 1.0 -->
-
 
 # Leftovers: what still refers to a deleted feature
 

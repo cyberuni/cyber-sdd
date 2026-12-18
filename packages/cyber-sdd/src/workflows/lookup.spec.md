@@ -4,9 +4,9 @@ implements:
   - ../../skills/sdd/sdd.spec.md
 tests:
   - lookup.test.ts
+metadata:
+  ail: "1.0"
 ---
-<!-- ail 1.0 -->
-
 
 # Lookup: the workflows that read or own a set
 

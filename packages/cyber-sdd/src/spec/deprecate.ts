@@ -1,5 +1,7 @@
 // The front matter edit that deprecates a feature (deprecate.spec.md): `deprecated: true` and `replaced-by`, in the design spec only.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { read } from './markdown.js'
+import { optedIn, withOptIn } from './statement.js'
 
 export interface Deprecation {
 	action: 'marked' | 'replacement-changed' | 'unchanged'
@@ -48,6 +50,8 @@ export function deprecate(file: string, replacement?: string): Deprecation {
 	set('deprecated', 'true')
 	if (replacement !== undefined) set('replaced-by', replacement)
 	const body = close > 0 ? lines.slice(close + 1) : lines
-	writeFileSync(file, ['---', ...front, '---', ...body].join(eol))
+	const next = ['---', ...front, '---', ...body].join(eol)
+	// A file opted in by the comment that gains front matter is opted in by the key instead (parent R284, R301).
+	writeFileSync(file, close <= 0 && optedIn(read(text)) ? withOptIn(next) : next)
 	return done(marked ? 'replacement-changed' : 'marked', replacement ?? current)
 }

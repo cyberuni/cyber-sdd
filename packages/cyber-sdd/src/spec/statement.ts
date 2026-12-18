@@ -1,6 +1,7 @@
 // The statement of parent R199 (statement.spec.md): the line `- <ID> (<state>) <text>` and the `ail` annotation under
 // it, `<!-- ail id: <ID>; sdd.from: <sources>; sdd.serves: <IDs>; sdd.why: <reason> -->`, their parse, the writing of an
 // annotation, and the lint of a file. It is the one reader of the form; no tool reads the old form (parent R283).
+import { parse, parseDocument } from 'yaml'
 import { type Doc, ID, isAnnotationLine, read } from './markdown.js'
 
 export { isAnnotationLine }
@@ -31,8 +32,11 @@ export const FIELDS = ['Trigger', 'Entry node', 'Entry points', 'Inputs', 'Succe
 /** The keys an annotation may hold (parent R280, E19), in the order they are written. */
 const KEYS = ['id', 'sdd.from', 'sdd.serves', 'sdd.why'] as const
 
-/** The line that opts a file into `ail`, before its first heading (parent R284, E20). */
+/** The line that opts a file without front matter into `ail`, before its first heading (parent R284, E20). */
 export const OPT_IN = '<!-- ail 1.0 -->'
+
+/** The value of `metadata.ail` in front matter that opts a file into `ail`: the YAML string "1.0", never the number (parent R284, R301). */
+export const OPT_IN_VALUE = '1.0'
 
 type Reason =
 	| 'no-state'
@@ -334,11 +338,65 @@ export interface LintResult {
 	malformed: Malformed[]
 }
 
-/** Whether a file opts into `ail` with `<!-- ail 1.0 -->` before its first heading (E20). */
+/**
+ * Whether a file opts into `ail` (parent R284, R301, E20): with front matter, only by `metadata.ail: "1.0"`, the YAML
+ * string; without it, by `<!-- ail 1.0 -->` before its first heading.
+ */
 export function optedIn(doc: Doc): boolean {
-	const first = doc.headings[0]?.line ?? doc.lines.length + 1
-	return doc.lines.slice(0, first - 1).some((l, i) => !doc.skip[i] && l.trim() === OPT_IN)
+	if (doc.front !== undefined) {
+		try {
+			const meta = (parse(doc.front) as { metadata?: { ail?: unknown } } | null)?.metadata
+			return typeof meta === 'object' && meta !== null && meta.ail === OPT_IN_VALUE
+		} catch {
+			return false
+		}
+	}
+	return commentAt(doc) >= 0
 }
+
+/** The index of the `<!-- ail 1.0 -->` line before the first heading of a file, outside front matter and fences; -1 for none. */
+function commentAt(doc: Doc): number {
+	const first = doc.headings[0]?.line ?? doc.lines.length + 1
+	return doc.lines.slice(0, first - 1).findIndex((l, i) => !doc.skip[i] && l.trim() === OPT_IN)
+}
+
+/**
+ * The text of a file with its opt-in written (parent R284, R301, E26): `metadata.ail: "1.0"` into its front matter,
+ * added to an existing `metadata` map, and a `<!-- ail 1.0 -->` comment left before its first heading removed, with the
+ * blank line it leaves doubled; a file without front matter gets the comment before its first heading. A file already
+ * opted in comes back unchanged. It throws for front matter that is not valid YAML or whose `metadata` is not a map.
+ */
+export function withOptIn(text: string): string {
+	const doc = read(text)
+	const at = commentAt(doc)
+	if (optedIn(doc) && (doc.front === undefined || at < 0)) return text
+	const eol = text.includes('\r\n') ? '\r\n' : '\n'
+	const lines = text.split(/\r?\n/)
+	if (doc.front === undefined) {
+		const first = doc.headings[0] ? doc.headings[0].line - 1 : lines.length
+		lines.splice(first, 0, OPT_IN, '')
+		return lines.join(eol)
+	}
+	const y = parseDocument(doc.front)
+	if (y.errors.length > 0) throw new Error(`front matter is not valid YAML: ${y.errors[0]?.message}`)
+	if (!optedIn(doc)) {
+		const meta = y.get('metadata')
+		if (meta !== undefined && meta !== null && !(typeof meta === 'object' && 'items' in meta))
+			throw new Error('front matter has a metadata that is not a map')
+		y.setIn(['metadata', 'ail'], OPT_IN_VALUE)
+	}
+	if (at >= 0) {
+		lines.splice(at, 1)
+		// the blank line the comment stood beside stays, but two in a row close up
+		if (lines[at] === '' && (lines[at - 1] === '' || lines[at + 1] === '')) lines.splice(at, 1)
+	}
+	const close = lines.indexOf('---', 1)
+	const front = y.toString({ lineWidth: 0 }).replace(/\n$/, '')
+	return ['---', ...front.split('\n'), ...lines.slice(close)].join(eol)
+}
+
+/** Whether a file's front matter is not valid YAML, so that no key of it can be read. */
+const frontInvalid = (doc: Doc): boolean => doc.front !== undefined && parseDocument(doc.front).errors.length > 0
 
 /** Checks every statement and field bullet of a file outside front matter and code fences, and its opt-in line. */
 export function lint(text: string): LintResult {
@@ -356,7 +414,12 @@ export function lint(text: string): LintResult {
 			line: 1,
 			id: '',
 			reason: 'no-opt-in',
-			message: `the file holds statements and has no ${OPT_IN} line before its first heading`,
+			message:
+				doc.front === undefined
+					? `the file holds statements and has no ${OPT_IN} line before its first heading`
+					: frontInvalid(doc)
+						? 'the file holds statements and its front matter is not valid YAML, so it opts in nothing'
+						: `the file holds statements and its front matter has no metadata.ail: "${OPT_IN_VALUE}" (a string; ${OPT_IN} does not opt in a file with front matter)`,
 			text: '',
 		})
 	return result

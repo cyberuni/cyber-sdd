@@ -218,9 +218,13 @@ Record before 2026-12-18: (induced, from R124)
 
 Record before 2026-12-18: (directed, Q78, 2026-11-30, from R141)
 
+Revised by agent, from Council's words 2026-12-18 on cyber-sdd#289 Q133, option O334: "revise R284 to opt such files in with `metadata.ail` front matter", and parent R301. The deprecation now also moves the opt-in of a comment-only design spec into `metadata.ail: "1.0"` in the front matter it creates, and drops the comment, as `deprecate.spec.md` E6 says. `cyber-sdd#289 Q133 O334` and `parent R301` added to `sdd.from`; state stays directed.
+
 ## E35
 
 Record before 2026-12-18: (directed, Q78, 2026-11-30, from R141)
+
+Revised by agent, from Council's words 2026-12-18 on cyber-sdd#289 Q133, option O334: "revise R284 to opt such files in with `metadata.ail` front matter", and parent R301. The same opt-in move as E34 for a deprecation with no replacement. `cyber-sdd#289 Q133 O334` and `parent R301` added to `sdd.from`; state stays directed.
 
 ## E36
 

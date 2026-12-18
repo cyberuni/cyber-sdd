@@ -5,9 +5,9 @@ implements:
   - ../../skills/spec-controller/spec-controller.spec.md
 tests:
   - record.test.ts
+metadata:
+  ail: "1.0"
 ---
-<!-- ail 1.0 -->
-
 
 # Record: the rows of a verdict record
 

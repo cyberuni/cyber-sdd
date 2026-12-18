@@ -1,9 +1,9 @@
 ---
 implements:
   - ../.agents/spec/archive/README.md
+metadata:
+  ail: "1.0"
 ---
-<!-- ail 1.0 -->
-
 
 # Archive: the archive function
 

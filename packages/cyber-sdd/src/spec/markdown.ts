@@ -17,6 +17,8 @@ export interface Doc {
 	/** True for a line inside the front matter or a code fence, the fence lines included. */
 	skip: boolean[]
 	headings: Heading[]
+	/** The text between the front matter's `---` lines, or undefined when the file has none. */
+	front: string | undefined
 }
 
 export function read(text: string): Doc {
@@ -24,9 +26,13 @@ export function read(text: string): Doc {
 	const skip: boolean[] = lines.map(() => false)
 	const headings: Heading[] = []
 	let i = 0
+	let front: string | undefined
 	if (lines[0] === '---') {
 		const close = lines.indexOf('---', 1)
-		if (close > 0) for (; i <= close; i++) skip[i] = true
+		if (close > 0) {
+			front = lines.slice(1, close).join('\n')
+			for (; i <= close; i++) skip[i] = true
+		}
 	}
 	let fence: string | undefined
 	for (; i < lines.length; i++) {
@@ -45,7 +51,7 @@ export function read(text: string): Doc {
 		const h = /^(#{1,6})\s+(.*?)\s*#*\s*$/.exec(line)
 		if (h) headings.push({ level: (h[1] as string).length, text: h[2] as string, line: i + 1 })
 	}
-	return { lines, skip, headings }
+	return { lines, skip, headings, front }
 }
 
 export interface Range {

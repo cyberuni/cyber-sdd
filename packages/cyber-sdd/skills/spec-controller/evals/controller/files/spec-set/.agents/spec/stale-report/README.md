@@ -1,9 +1,9 @@
 ---
 deprecated: true
 replaced-by: digest
+metadata:
+  ail: "1.0"
 ---
-<!-- ail 1.0 -->
-
 
 # Stale report
 

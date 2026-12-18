@@ -4,9 +4,9 @@ implements:
   - ../../skills/sdd/sdd.spec.md
 tests:
   - changes.test.ts
+metadata:
+  ail: "1.0"
 ---
-<!-- ail 1.0 -->
-
 
 # Changes: what changed in a feature since a revision
 

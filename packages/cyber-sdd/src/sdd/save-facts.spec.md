@@ -5,9 +5,9 @@ implements:
   - ../../skills/sdd/sdd.spec.md
 tests:
   - save-facts.test.ts
+metadata:
+  ail: "1.0"
 ---
-<!-- ail 1.0 -->
-
 
 # Save facts: what a save and a resume read from the repository
 

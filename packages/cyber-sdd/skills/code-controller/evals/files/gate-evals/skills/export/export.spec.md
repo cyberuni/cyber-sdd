@@ -1,9 +1,9 @@
 ---
 implements:
   - ../../.agents/spec/export/README.md
+metadata:
+  ail: "1.0"
 ---
-<!-- ail 1.0 -->
-
 
 # Export: the export skill
 

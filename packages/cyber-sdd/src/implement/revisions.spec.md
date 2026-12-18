@@ -4,9 +4,9 @@ implements:
   - ../../skills/implement-workflow/implement-workflow.spec.md
 tests:
   - revisions.test.ts
+metadata:
+  ail: "1.0"
 ---
-<!-- ail 1.0 -->
-
 
 # Revisions: how many times a failure was already revised
 

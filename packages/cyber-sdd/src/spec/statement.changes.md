@@ -82,6 +82,8 @@ Record before 2026-12-18: (assumed, from parent R280)
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q68 O188, parent R284, revised by the agent, cyber-sdd#289 round 6 J264)
 
+Revised by agent, from Council's words 2026-12-18 on cyber-sdd#289 Q133, option O334: "revise R284 to opt such files in with `metadata.ail` front matter", and parent R301 (agent decisions F85, F86). Statement named only the comment before the first heading, which `instruction check` of cyber-agentkit does not read in a file with front matter. Now a file with front matter is opted in only by `metadata.ail: "1.0"` (YAML string), and a leftover comment, another value, or an unquoted number does not opt it in. The comment stays the form of a file without front matter. `cyber-sdd#289 Q133 O334` and `parent R301` added to `sdd.from`; the message of the lint names the form the front matter calls for.
+
 ## E21
 
 Record before 2026-12-18: (directed, the Council 2026-12-17, cyber-sdd#289 Q74 O203, cyber-sdd#289 Q86 O216, revised by the agent, cyber-sdd#289 round 5 J244 J254, revised by the agent, cyber-sdd#289 round 6 J263, parent R199, R280: "They don't need id as long as no one references them.")
@@ -101,3 +103,7 @@ Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q120 O304, paren
 ## E25
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q126 O317, parent K2)
+
+## E26
+
+Placed by the agent, induced from `src/spec/statement.ts`, `withOptIn`, when it built cyber-sdd#289 Q133 O334 (revise R284 to opt such files in with `metadata.ail` front matter) and parent R301: `migrate.spec.md` E14 and `deprecate.spec.md` E6 both write the opt-in, and the cold judge found its writer held by no criterion of the piece that holds the reader. A cold judge also found the fenced comment and the invalid front matter cases, now part of the criterion.

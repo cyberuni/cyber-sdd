@@ -10,9 +10,9 @@ implements:
   - ../.agents/spec/hone/README.md
   - ../.agents/spec/init/README.md
   - ../.agents/spec/config/README.md
+metadata:
+  ail: "1.0"
 ---
-<!-- ail 1.0 -->
-
 
 # Skills
 

@@ -13,9 +13,9 @@ import {
 	isFieldLine,
 	isStatementLine,
 	lowestWeight,
-	OPT_IN,
 	optedIn,
 	statementSpan,
+	withOptIn,
 	writeAnnotation,
 } from './statement.js'
 import { isRequiredSection } from './validate.js'
@@ -796,6 +796,14 @@ function readFile(file: string, root: string, unmapped: Unmapped[]): FileWork {
 		})
 	}
 	work.optIn = (any || work.headings.some((x) => x.states.length > 0)) && !optedIn(doc)
+	if (work.optIn) {
+		// A file whose front matter cannot take the key is listed now, as any line the migration cannot map is (E2).
+		try {
+			withOptIn(text)
+		} catch (e) {
+			unmapped.push({ file: rel, reason: `cannot be opted in: ${(e as Error).message}` })
+		}
+	}
 	return work
 }
 
@@ -854,15 +862,8 @@ function rewrite(work: FileWork): string {
 	}
 	for (const e of edits.sort((a, b) => b.at - a.at || b.end - a.end)) lines.splice(e.at, e.end - e.at, ...e.lines)
 	if (work.removals.length > 0) tidy(lines)
-	if (work.optIn) {
-		const doc = read(work.text)
-		let at = 0
-		if (lines[0] === '---') at = lines.indexOf('---', 1) + 1
-		const first = doc.headings[0] ? doc.headings[0].line - 1 : lines.length
-		at = Math.min(at, first)
-		lines.splice(at, 0, OPT_IN, '')
-	}
-	return lines.join('\n')
+	const out = lines.join('\n')
+	return work.optIn ? withOptIn(out) : out
 }
 
 /**

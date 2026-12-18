@@ -4,9 +4,9 @@ implements:
   - ../../skills/spec-controller/spec-controller.spec.md
 tests:
   - record.test.ts
+metadata:
+  ail: "1.0"
 ---
-<!-- ail 1.0 -->
-
 
 # Record: where the record of a spec is, how its entries are headed, and the migration commit
 
@@ -46,7 +46,7 @@ The functional spec of the piece the spec tools share for the record of a spec (
 - **Success:** the migration commit, and whether the revision predates it.
 - **serves:** parent#R283
 - **Extensions:**
-  - UC3.1 (assumed) The spec set has no commit with the opt-in line: it has not been migrated, nothing is returned, and no revision predates it (E3).
+  - UC3.1 (assumed) The spec set has no commit with the opt-in, the line or the key: it has not been migrated, nothing is returned, and no revision predates it (E3).
     <!-- ail id: UC3.1; sdd.from: parent R283 -->
 
 ## Decision graph
@@ -62,7 +62,7 @@ flowchart TD
   H -->|E2: Section and a title| sc[A section entry]
   H -->|E2: any other text| st[A statement entry]
   C([A folder and a revision])
-  C -->|E3: the first commit with the opt-in line before the first heading of a spec file| mc[The migration commit]
+  C -->|E3: the first commit with the opt-in, the line or the key, in a spec file| mc[The migration commit]
   C -->|E3: no such commit| nm[Not migrated, no revision predates it]
 ```
 
@@ -70,5 +70,5 @@ flowchart TD
   <!-- ail id: E1; sdd.from: cyber-sdd#289 Q89 O222, cyber-sdd#289 P26, parent R292 -->
 - E2 (directed) a `##` heading of a record file names a statement by its ID, a use case by `UC<n>`, or a section by `Section: <title>`, the title being that of the nearest heading above a line with a state and no ID; `Section: <title>` is the heading of that line's entry, and no statement ID or `UC<n>` can be the same text.
   <!-- ail id: E2; sdd.from: cyber-sdd#289 Q123 O311, cyber-sdd#289 P26, parent R292 -->
-- E3 (directed) the migration commit is found by git, not by reading the old form: it is the first commit in the history of the spec set that holds the opt-in line `<!-- ail 1.0 -->` before the first heading in a spec file, with eval and test fixtures excluded and prose that merely mentions the string not counting; a revision predates the migration when that commit is not its ancestor or itself, and a spec set with no such commit has not been migrated, so no revision predates it.
-  <!-- ail id: E3; sdd.from: cyber-sdd#289 Q93 O238, cyber-sdd#289 P26, parent R283 -->
+- E3 (directed) the migration commit is found by git, not by reading the old form: it is the first commit in the history of the spec set that holds the opt-in (parent R284), the line `<!-- ail 1.0 -->` before the first heading or `metadata.ail: "1.0"` in the front matter, in a spec file, with eval and test fixtures excluded and prose that merely mentions the string not counting; a revision predates the migration when that commit is not its ancestor or itself, and a spec set with no such commit has not been migrated, so no revision predates it.
+  <!-- ail id: E3; sdd.from: cyber-sdd#289 Q93 O238, cyber-sdd#289 P26, parent R283, cyber-sdd#289 Q133 O334, parent R301 -->

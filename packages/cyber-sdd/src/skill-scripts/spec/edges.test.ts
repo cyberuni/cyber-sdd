@@ -7,6 +7,7 @@ import { join, resolve } from 'node:path'
 import { expect, it } from 'vitest'
 import { deprecate } from '../../spec/deprecate.js'
 import { parseSide, repair, type Side } from '../../spec/repair.js'
+import { OPT_IN } from '../../spec/statement.js'
 import { Failed } from '../cli.js'
 import { commands } from '../rules.js'
 
@@ -19,6 +20,9 @@ const copyOf = (fixture: string, feature: string): string => {
 	cpSync(join(files, fixture, '.agents/spec', feature, 'README.md'), file)
 	return file
 }
+
+/** The opt-in comment line of a design spec without front matter. */
+const OPT_IN_LINES = `${OPT_IN}\n`
 
 /** The front matter lines and the body of a design spec. */
 const split = (text: string): { front: string[]; body: string } => {
@@ -51,14 +55,15 @@ const conflicts = {
 /** The state a statement line carries, and the date beside it. */
 const sideOf = ([line, date]: readonly [string, string]) => parseSide(/^- \S+ \((\w+)/.exec(line)?.[1] as string, date)
 
-it('spec-controller E34: a feature not yet marked gets deprecated: true and replaced-by in its front matter, and nothing else', () => {
+it('spec-controller E34: a feature not yet marked gets deprecated: true and replaced-by in its front matter, and a comment opt-in moves into metadata.ail', () => {
 	const file = copyOf('spec-set', 'prune')
 	const before = readFileSync(file, 'utf8')
 	expect(split(before).front).toEqual([])
 	expect(deprecate(file, 'tidy')).toMatchObject({ action: 'marked', replacedBy: 'tidy' })
 	const after = split(readFileSync(file, 'utf8'))
-	expect(after.front).toEqual(['deprecated: true', 'replaced-by: tidy'])
-	expect(after.body).toBe(before)
+	// The fixture is opted in by the comment, which the new front matter replaces with the key (parent R284, R301).
+	expect(after.front).toEqual(['deprecated: true', 'replaced-by: tidy', 'metadata:', '  ail: "1.0"'])
+	expect(after.body).toBe(before.replace(OPT_IN_LINES, ''))
 })
 
 it('spec-controller E35: with no replacement named, a feature not yet marked gets deprecated: true alone', () => {
@@ -66,8 +71,8 @@ it('spec-controller E35: with no replacement named, a feature not yet marked get
 	const before = readFileSync(file, 'utf8')
 	expect(deprecate(file)).toMatchObject({ action: 'marked', replacedBy: null })
 	const after = split(readFileSync(file, 'utf8'))
-	expect(after.front).toEqual(['deprecated: true'])
-	expect(after.body).toBe(before)
+	expect(after.front).toEqual(['deprecated: true', 'metadata:', '  ail: "1.0"'])
+	expect(after.body).toBe(before.replace(OPT_IN_LINES, ''))
 })
 
 it('spec-controller E53: of two assumed statements in conflict, the older one changes and the newer wins', () => {

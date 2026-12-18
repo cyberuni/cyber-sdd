@@ -13,6 +13,7 @@ import {
 	readAnnotation,
 	statementSpan,
 	WEIGHT_ORDER,
+	withOptIn,
 	writeAnnotation,
 } from './statement.js'
 
@@ -114,9 +115,11 @@ describe('statement lines and their annotations (R199)', () => {
 	it('E10: a list item that starts with an ID, or a field bullet, is read, outside fences and front matter', () => {
 		const text = [
 			'---',
-			'- R9 front matter',
+			'metadata:',
+			'  ail: "1.0"',
+			'  list:',
+			'    - R9 front matter',
 			'---',
-			'<!-- ail 1.0 -->',
 			'| R1 | table |',
 			'## R2 heading',
 			'- **Trigger:** bold label',
@@ -212,13 +215,52 @@ describe('statement lines and their annotations (R199)', () => {
 		for (const key of ['sdd.state', 'sdd.history', 'from', 'depends'])
 			expect(reason('- R1 (approved) text', `<!-- ail id: R1; ${key}: x -->`)).toBe('unknown-key')
 	})
-	it('E20: a file with a statement and no ail opt-in before its first heading is reported once, and fails', () => {
+	it('E20: a file with a statement and no ail opt-in is reported once, and fails', () => {
 		const text = '# T\n\n- R1 (approved) a\n  <!-- ail id: R1 -->\n- R2 (approved) b\n  <!-- ail id: R2 -->\n'
 		const r = lint(text)
 		expect(r.malformed.map((m) => m.reason)).toEqual(['no-opt-in'])
 		expect(lint(`<!-- ail 1.0 -->\n\n${text}`).malformed).toEqual([])
 		expect(lint('# T\n\nno statements\n').malformed).toEqual([])
 		expect(lintCli(text).code).toBe(1)
+	})
+	it('E20: a file with front matter is opted in only by metadata.ail "1.0", the YAML string', () => {
+		const text = '# T\n\n- R1 (approved) a\n  <!-- ail id: R1 -->\n'
+		const front = (meta: string) => `---\nimplements: x\n${meta}---\n${text}`
+		const reasons = (t: string) => lint(t).malformed.map((m) => m.reason)
+		expect(reasons(front('metadata:\n  ail: "1.0"\n'))).toEqual([])
+		expect(reasons(front("metadata:\n  ail: '1.0'\n  other: 1\n"))).toEqual([])
+		// the comment alone, wherever it stands, does not opt in a file with front matter
+		expect(reasons(`---\nimplements: x\n---\n<!-- ail 1.0 -->\n\n${text}`)).toEqual(['no-opt-in'])
+		expect(reasons(front('<!-- ail 1.0 -->\n'))).toEqual(['no-opt-in'])
+		// an unquoted 1.0 is a number, and any other value or place is no opt-in
+		expect(reasons(front('metadata:\n  ail: 1.0\n'))).toEqual(['no-opt-in'])
+		expect(reasons(front('metadata:\n  ail: "2.0"\n'))).toEqual(['no-opt-in'])
+		expect(reasons(front('ail: "1.0"\n'))).toEqual(['no-opt-in'])
+		expect(reasons(front('metadata: x\n'))).toEqual(['no-opt-in'])
+		expect(reasons(front('metadata: [\n'))).toEqual(['no-opt-in'])
+		const bad = lint(front('metadata:\n  ail: 1.0\n')).malformed[0]
+		expect(bad?.message).toContain('metadata.ail: "1.0"')
+		expect(lintCli(front('metadata:\n  ail: 1.0\n')).code).toBe(1)
+		expect(lintCli(front('metadata:\n  ail: "1.0"\n')).code).toBe(0)
+	})
+	it('E26: withOptIn writes the key into the front matter, in an existing metadata map, and removes the comment', () => {
+		const text = '# T\n\n- R1 (approved) a\n  <!-- ail id: R1 -->\n'
+		expect(withOptIn(`---\nimplements: x\n---\n<!-- ail 1.0 -->\n\n${text}`)).toBe(
+			`---\nimplements: x\nmetadata:\n  ail: "1.0"\n---\n\n${text}`,
+		)
+		expect(withOptIn(`---\n# kept\nmetadata:\n  version: 2\n  ail: 1.0\nz: 1\n---\n\n${text}`)).toBe(
+			`---\n# kept\nmetadata:\n  version: 2\n  ail: "1.0"\nz: 1\n---\n\n${text}`,
+		)
+		expect(withOptIn(`---\n---\n${text}`)).toBe(`---\nmetadata:\n  ail: "1.0"\n---\n${text}`)
+		expect(withOptIn(text)).toBe(`<!-- ail 1.0 -->\n\n${text}`)
+		const done = `---\nmetadata:\n  ail: "1.0"\n---\n${text}`
+		expect(withOptIn(done)).toBe(done)
+		expect(() => withOptIn(`---\nmetadata: x\n---\n${text}`)).toThrow('not a map')
+		expect(() => withOptIn(`---\nmetadata: [\n---\n${text}`)).toThrow('not valid YAML')
+		// a fenced comment before the first heading is no opt-in and is not removed
+		const fenced = `---\nimplements: x\n---\n\`\`\`\n<!-- ail 1.0 -->\n\`\`\`\n\n${text}`
+		expect(withOptIn(fenced)).toBe(fenced.replace('implements: x\n', 'implements: x\nmetadata:\n  ail: "1.0"\n'))
+		expect(lint(`---\nmetadata: [\n---\n${text}`).malformed[0]?.message).toContain('not valid YAML')
 	})
 	it('E21: a use-case field bullet reads with no id, needs its annotation, and a bold bullet is not read', () => {
 		expect(ok('- Trigger (approved) the Council asks', '<!-- ail sdd.serves: G1 -->')).toEqual({

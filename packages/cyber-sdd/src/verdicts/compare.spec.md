@@ -4,9 +4,9 @@ implements:
   - ../../skills/implement-workflow/implement-workflow.spec.md
 tests:
   - compare.test.ts
+metadata:
+  ail: "1.0"
 ---
-<!-- ail 1.0 -->
-
 
 # Compare: the verdicts of a record before and after
 

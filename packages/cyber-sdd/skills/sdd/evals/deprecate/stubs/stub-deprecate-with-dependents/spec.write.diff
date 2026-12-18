@@ -1,13 +1,13 @@
 diff --git a/.agents/spec/archive/README.md b/.agents/spec/archive/README.md
 --- a/.agents/spec/archive/README.md
 +++ b/.agents/spec/archive/README.md
-@@ -1,5 +1,9 @@
+@@ -1,4 +1,8 @@
+-<!-- ail 1.0 -->
 +---
 +deprecated: true
++metadata:
++  ail: "1.0"
 +---
- <!-- ail 1.0 -->
  
-+
  # Archive
  
- (approved) Merged branches move out of the way without being lost.

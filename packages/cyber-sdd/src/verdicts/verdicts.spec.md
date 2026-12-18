@@ -5,9 +5,9 @@ implements:
 tests:
   - verdicts.test.ts
   - ../skill-scripts/rules.test.ts
+metadata:
+  ail: "1.0"
 ---
-<!-- ail 1.0 -->
-
 
 # Verdicts: the rules that turn results into verdicts
 

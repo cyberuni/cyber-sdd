@@ -276,13 +276,29 @@ describe('the migration into the annotated form (parent R283)', () => {
 			problems: [],
 		})
 	})
-	it('E14: a file with statements is opted in before its first heading', () => {
+	it('E14: a file with statements is opted in: by metadata.ail in its front matter, or before its first heading without it', () => {
 		put('src/b.spec.md', '---\nimplements: []\n---\n\n# B\n\n- E1 (assumed) a thing.\n')
+		put(
+			'src/m.spec.md',
+			'---\nimplements: []\nmetadata:\n  k: v\n---\n<!-- ail 1.0 -->\n\n# M\n\n- E1 (assumed) a thing.\n',
+		)
 		put('src/none.spec.md', '# None\n\nNo statement.\n')
 		run()
-		expect(get('src/b.spec.md')).toMatch(/^---\nimplements: \[\]\n---\n<!-- ail 1\.0 -->\n\n\n# B/)
+		expect(get('src/b.spec.md')).toBe(
+			'---\nimplements: []\nmetadata:\n  ail: "1.0"\n---\n\n# B\n\n- E1 (assumed) a thing.\n  <!-- ail id: E1 -->\n',
+		)
+		expect(get('src/m.spec.md')).toBe(
+			'---\nimplements: []\nmetadata:\n  k: v\n  ail: "1.0"\n---\n\n# M\n\n- E1 (assumed) a thing.\n  <!-- ail id: E1 -->\n',
+		)
 		expect(get('.agents/spec/feature/README.md').startsWith('<!-- ail 1.0 -->\n\n# Feature')).toBe(true)
 		expect(get('src/none.spec.md')).toBe('# None\n\nNo statement.\n')
+	})
+	it('E14: a file whose front matter cannot take the key is listed, and nothing is written', () => {
+		put('src/bad.spec.md', '---\nmetadata: x\n---\n\n# B\n\n- E1 (assumed) a thing.\n')
+		const r = migrate(root, { date: DATE, dryRun: true })
+		expect(r.unmapped.map((u) => `${u.file}: ${u.reason}`)).toEqual([
+			'src/bad.spec.md: cannot be opted in: front matter has a metadata that is not a map',
+		])
 	})
 	it('E15: an edge line of a realization is rewritten as a statement is', () => {
 		put(
@@ -431,7 +447,7 @@ describe('the migration into the annotated form (parent R283)', () => {
 		put('src/b.changes.md', '# Changes\n\n## E1\n\nAlready.\n')
 		expect(reasons()).toEqual(['src/b.spec.md:3 E1 is still in the old form and already has an entry in b.changes.md'])
 	})
-	it('E26: the migration commit is the first commit with the opt-in before the first heading of a spec file', () => {
+	it('E26: the migration commit is the first commit with the opt-in, the line or the key, of a spec file', () => {
 		put('docs/x.spec.md', 'Prose that mentions `<!-- ail 1.0 -->`.\n')
 		put('skills/x/evals/files/a/.agents/spec/a/README.md', '<!-- ail 1.0 -->\n\n# A\n')
 		const before = commit('before')
@@ -445,6 +461,17 @@ describe('the migration into the annotated form (parent R283)', () => {
 		expect(predatesMigration(root, before)).toEqual({ commit: migration, predates: true })
 		expect(predatesMigration(root, migration)).toEqual({ commit: migration, predates: false })
 		expect(predatesMigration(root, after)).toEqual({ commit: migration, predates: false })
+	})
+	it('E26: a commit that holds the key in front matter is the migration commit as the line is', () => {
+		put('x.spec.md', '---\nimplements: []\n---\n# X\n')
+		const before = commit('before')
+		put(
+			'x.spec.md',
+			'---\nimplements: []\nmetadata:\n  ail: "1.0"\n---\n# X\n\n- E1 (assumed) a.\n  <!-- ail id: E1 -->\n',
+		)
+		const migration = commit('the migration')
+		expect(migrationCommit(root)).toBe(migration)
+		expect(predatesMigration(root, before)).toEqual({ commit: migration, predates: true })
 	})
 	it('E27: a root that is missing, or holds no spec file, lists nothing and writes nothing', () => {
 		expect(migrate(join(root, 'nowhere'), { date: DATE })).toMatchObject({ written: false, unmapped: [], files: 0 })

@@ -4,9 +4,9 @@ implements:
   - ../../.agents/spec/config/README.md
 tests:
   - config.test.ts
+metadata:
+  ail: "1.0"
 ---
-<!-- ail 1.0 -->
-
 
 # Config: the value settings and where they are read from
 

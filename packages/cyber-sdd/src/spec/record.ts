@@ -3,7 +3,9 @@
 // the conservative check, and the migration use it, so none of them spells these out again.
 import { basename, dirname, join } from 'node:path'
 import { git, read } from './markdown.js'
-import { OPT_IN, optedIn } from './statement.js'
+import { OPT_IN, OPT_IN_VALUE, optedIn } from './statement.js'
+
+const escapeRe = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
 /** A record file by its name (E1): `changes.md`, or `<name>.changes.md`. */
 export const isRecordFile = (name: string): boolean => name === 'changes.md' || name.endsWith('.changes.md')
@@ -47,8 +49,9 @@ export function entryHeadings(text: string): string[] {
 }
 
 /**
- * The migration commit (E3): the first commit that holds `<!-- ail 1.0 -->` before the first heading of a spec file
- * the migration rewrites, eval and test fixtures excluded; undefined when the spec set has none.
+ * The migration commit (E3): the first commit that holds the opt-in (parent R284), `<!-- ail 1.0 -->` before the first
+ * heading or `metadata.ail: "1.0"` in the front matter, of a spec file the migration rewrites, eval and test fixtures
+ * excluded; undefined when the spec set has none.
  */
 export function migrationCommit(cwd: string): string | undefined {
 	const top = git(cwd, 'rev-parse', '--show-toplevel')?.trim()
@@ -58,7 +61,8 @@ export function migrationCommit(cwd: string): string | undefined {
 		'log',
 		'--reverse',
 		'--format=%H',
-		`-G^${OPT_IN.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`,
+		// a candidate filter: the comment line, or any `ail:` set to 1.0 in a front matter form; `optedIn` decides below
+		`-G^(${escapeRe(OPT_IN)}|.*ail["']?:[ \t]*["']?${escapeRe(OPT_IN_VALUE)}.*)$`,
 		'--',
 		':(glob)**/*.spec.md',
 		':(glob)**/.agents/spec/**/*.md',

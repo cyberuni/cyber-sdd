@@ -5,9 +5,9 @@ implements:
 tests:
   - hash.test.ts
   - ../skill-scripts/rules.test.ts
+metadata:
+  ail: "1.0"
 ---
-<!-- ail 1.0 -->
-
 
 # Hash: the input hashes of a verdict row
 

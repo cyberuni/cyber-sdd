@@ -2,9 +2,9 @@
 implements:
   - ../../.agents/spec/README.md
   - ../../.agents/spec/implement/README.md
+metadata:
+  ail: "1.0"
 ---
-<!-- ail 1.0 -->
-
 
 # Implement: the workflow from the spec to the code
 

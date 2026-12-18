@@ -67,4 +67,29 @@ describe('the migration commit (parent R283)', () => {
 		expect(predatesMigration(root, before)).toEqual({ commit: migration, predates: true })
 		expect(predatesMigration(root, migration)).toEqual({ commit: migration, predates: false })
 	})
+	it('E3: the key in front matter is the opt-in of a file with front matter, and the comment there is not', () => {
+		put('a.spec.md', '---\nimplements: x\n---\n<!-- ail 1.0 -->\n\n# A\n\n- E1 (assumed) a.\n  <!-- ail id: E1 -->\n')
+		commit('comment after front matter')
+		expect(migrationCommit(root)).toBeUndefined()
+		put(
+			'a.spec.md',
+			'---\nimplements: x\nmetadata:\n  ail: 1.0\n---\n# A\n\n- E1 (assumed) a.\n  <!-- ail id: E1 -->\n',
+		)
+		commit('a number')
+		expect(migrationCommit(root)).toBeUndefined()
+		put(
+			'a.spec.md',
+			'---\nimplements: x\nmetadata:\n  ail: "1.0"\n---\n# A\n\n- E1 (assumed) a.\n  <!-- ail id: E1 -->\n',
+		)
+		const migration = commit('the key')
+		expect(migrationCommit(root)).toBe(migration)
+	})
+	it('E3: the key is found in the other forms front matter holds it', () => {
+		put('a.spec.md', "---\nmetadata: {ail: '1.0'}\n---\n# A\n\n- E1 (assumed) a.\n  <!-- ail id: E1 -->\n")
+		const migration = commit('flow map')
+		expect(migrationCommit(root)).toBe(migration)
+		put('a.spec.md', "---\nmetadata:\n  ail: '1.0' # opted in\n---\n# A\n\n- E1 (assumed) a.\n  <!-- ail id: E1 -->\n")
+		commit('single quotes')
+		expect(migrationCommit(root)).toBe(migration)
+	})
 })

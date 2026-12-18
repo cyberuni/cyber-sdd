@@ -2,9 +2,9 @@
 implements:
   - ../../.agents/spec/README.md
   - ../../.agents/spec/spec/README.md
+metadata:
+  ail: "1.0"
 ---
-<!-- ail 1.0 -->
-
 
 # Spec: the spec set's controller
 
@@ -458,10 +458,10 @@ flowchart TD
 ```
 
 - E34 (directed): the design spec's front matter gets `deprecated: true` and
-  `replaced-by: <feature>`.
-  <!-- ail id: E34; sdd.from: Q78, R141 -->
-- E35 (directed): with no replacement named, it gets `deprecated: true` alone.
-  <!-- ail id: E35; sdd.from: Q78, R141 -->
+  `replaced-by: <feature>`; a design spec opted in by the `<!-- ail 1.0 -->` comment, which has no front matter to hold it, also gets `metadata.ail: "1.0"` in it and loses the comment (parent R284, R301; `src/spec/deprecate.spec.md` E6).
+  <!-- ail id: E34; sdd.from: Q78, R141, cyber-sdd#289 Q133 O334, parent R301 -->
+- E35 (directed): with no replacement named, it gets `deprecated: true` alone, and the same opt-in key as E34 when it was opted in by the comment.
+  <!-- ail id: E35; sdd.from: Q78, R141, cyber-sdd#289 Q133 O334, parent R301 -->
 - E36 (directed): a feature already marked whose named replacement differs gets
   `replaced-by` changed, and the change recorded.
   <!-- ail id: E36; sdd.from: Q78, R141 -->

@@ -488,6 +488,24 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 - R299-E1 (induced) spec -> script `src/spec`: [statement UC1](../../src/spec/statement.spec.md#uc1--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E13`.
   <!-- ail id: R299-E1; sdd.from: src/spec/statement.ts -->
 
+## parent#R284
+
+- R284-E1 (induced) spec -> script `src/spec`: [statement UC2](../../src/spec/statement.spec.md#uc2--lint-a-spec-file-a1). Tests: vitest tests `src/spec/statement.test.ts#E20`, `src/spec/statement.test.ts#E26`.
+  <!-- ail id: R284-E1; sdd.from: src/spec/statement.ts -->
+- R284-E2 (induced) spec -> script `src/spec`: [migrate UC2](../../src/spec/migrate.spec.md#uc2--rewrite-every-spec-in-one-pass-a1-a2). Tests: vitest tests `src/spec/migrate.test.ts#E14`.
+  <!-- ail id: R284-E2; sdd.from: src/spec/migrate.ts -->
+- R284-E3 (induced) spec -> script `src/spec`: [record UC3](../../src/spec/record.spec.md#uc3--find-the-migration-commit-a1). Tests: vitest tests `src/spec/record.test.ts#E3`.
+  <!-- ail id: R284-E3; sdd.from: src/spec/record.ts -->
+
+## parent#R301
+
+- R301-E1 (induced) spec -> script `src/spec`: [statement UC2](../../src/spec/statement.spec.md#uc2--lint-a-spec-file-a1). Tests: vitest tests `src/spec/statement.test.ts#E20`.
+  <!-- ail id: R301-E1; sdd.from: src/spec/statement.ts -->
+- R301-E2 (induced) spec -> script `src/spec`: [migrate UC2](../../src/spec/migrate.spec.md#uc2--rewrite-every-spec-in-one-pass-a1-a2). Tests: vitest tests `src/spec/migrate.test.ts#E14`.
+  <!-- ail id: R301-E2; sdd.from: src/spec/migrate.ts -->
+- R301-E3 (induced) spec -> script `src/spec`: [deprecate UC1](../../src/spec/deprecate.spec.md#uc1--mark-a-features-design-spec-deprecated-a1). Tests: vitest tests `src/spec/deprecate.test.ts#E6`.
+  <!-- ail id: R301-E3; sdd.from: src/spec/deprecate.ts -->
+
 ## Untraced
 
 - parent#R1
@@ -603,7 +621,6 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 - parent#R281
 - parent#R282
 - parent#R283
-- parent#R284
 - parent#R285
 - parent#R286
 - parent#R287

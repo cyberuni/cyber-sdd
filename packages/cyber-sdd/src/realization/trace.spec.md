@@ -3,9 +3,9 @@ implements:
   - ../../.agents/spec/README.md
 tests:
   - trace.test.ts
+metadata:
+  ail: "1.0"
 ---
-<!-- ail 1.0 -->
-
 
 # Trace: each criterion in force is graphed or listed untraced
 

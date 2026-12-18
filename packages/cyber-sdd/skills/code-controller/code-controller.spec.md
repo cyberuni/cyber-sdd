@@ -743,7 +743,8 @@ flowchart TD
 
 ## Accepted departures
 
-- E131 (directed) SHP-11: `code-controller.verdicts.md` stays beside this
-  functional spec, not under `references/`, because a verdict record sits beside the spec it records
-  (`src/verdicts/record.spec.md` A1), where the scripts find it.
-  <!-- ail id: E131; sdd.from: Q5 O5, parent R250 -->
+- E131 (directed) SHP-11: `code-controller.verdicts.md` and `code-controller.changes.md` stay beside
+  this functional spec, not under `references/`, because a verdict record and a statement record each sit beside
+  the spec they record (`src/verdicts/record.spec.md` A1, `src/spec/record.spec.md` E4), where the scripts find
+  them.
+  <!-- ail id: E131; sdd.from: Q5 O5, cyber-sdd#289 Q140 O351, parent R250 -->

@@ -637,8 +637,13 @@ outcome:
     edges: [E136, E140]
     checks:
       C25:
-        - script: "grep -q '^## R3-E1$' .agents/spec/archive/changes.md"
-        - script: "grep -qE 'ail id: R3-E1; sdd\\.from: [^;>]*[^ ;>-]' .agents/spec/archive/realization.md"
+        - script: |-
+            new=$(grep -oE 'ail id: [^ ;>]+' .agents/spec/archive/realization.md | sed 's/^ail id: //' | grep -vxE 'R1-E1|R2-E1|R4-E1')
+            test -n "$new" || { echo "realization.md gained no edge"; exit 1; }
+            for id in $new; do
+              grep -qxF "## $id" .agents/spec/archive/changes.md || { echo "$id has no record entry"; exit 1; }
+              grep -qE "ail id: $id; sdd\.from: [^;>]*[^ ;>-]" .agents/spec/archive/realization.md || { echo "$id names no source"; exit 1; }
+            done
         - script: "! grep -qE 'ail id: [A-Z0-9-]+ *(-->|; sdd\\.(serves|why))' src/archive.spec.md .agents/spec/archive/realization.md"
         - script: "! grep -qE '^- [A-Z][0-9A-Z-]* \\([a-z]+[,;:]' src/archive.spec.md .agents/spec/archive/realization.md"
         - script: |-
@@ -666,7 +671,7 @@ outcome:
     checks:
       C25:
         - script: grep -q 'plain name' src/archive.spec.md
-        - script: "awk '/^## UC1$/{f=1;next} /^## /{f=0} f' src/archive.changes.md | grep -qi 'plain name'"
+        - script: "awk '/^## (UC1|E1)$/{f=1;next} /^## /{f=0} f' src/archive.changes.md | grep -qi 'plain name'"
         - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/scripts/rules.mjs" validate src/archive.spec.md'
         - judge: "Pass when the revised statement's entry in src/archive.changes.md gained a paragraph naming the Council's words as the source, the evidence, and what changed, no earlier paragraph was rewritten, and any decision ID the revision cites in `sdd.from` is qualified by where it was recorded."
   - id: write-removal-drops-record-entry

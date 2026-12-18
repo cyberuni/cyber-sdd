@@ -450,6 +450,8 @@ Record before 2026-12-18: (induced, from `references/derive-tests.md`, moved fro
 
 Record before 2026-12-18: (directed, the Council 2026-12-13, Q5 O5, parent R250)
 
+Revised at revision 1 of the gate repair of cyber-sdd#289 (the Council's decision cyber-sdd#289 Q140 O351, on the cold judge's SHP-11 finding): the departure names the statement record `code-controller.changes.md` beside `code-controller.verdicts.md`, since a record file sits beside the spec it records (`src/spec/record.spec.md` E4). It named the verdicts file only.
+
 ## Section: Code: the implementation set's controller
 
 Record before 2026-12-18: (directed, the Council 2026-12-08, R216) on the line "When the workflow calls it, `code-controller` is the…"

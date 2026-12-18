@@ -29,6 +29,11 @@ interface Unmapped {
 	file: string
 	line?: number
 	reason: string
+	/**
+	 * What a mapping does to the listing: `refused` is a value parent R289 refuses, which stays listed even when the
+	 * Council confirmed the mapping; `no-source` is an induced statement left with none, which any source clears.
+	 */
+	kind?: 'refused' | 'no-source'
 }
 
 export interface Migration {
@@ -320,6 +325,8 @@ interface Mapped {
 	serves: string[]
 	why?: string
 	problems: string[]
+	/** The problems that are values parent R289 refuses, which a Council confirmation does not clear (E33). */
+	refused: string[]
 }
 
 const DECISION_FORM = new RegExp(`^${DECISION}$`)
@@ -336,7 +343,7 @@ export function mapParenthesis(
 	here: string,
 	root: string,
 ): Mapped {
-	const out: Mapped = { from: [], serves: [], problems: [] }
+	const out: Mapped = { from: [], serves: [], problems: [], refused: [] }
 	const rest = after.trim()
 	if (rest === '') return out
 	const servesBare = (v: string): boolean =>
@@ -355,8 +362,10 @@ export function mapParenthesis(
 			// A reason of an assumed or induced statement goes to sdd.why (E11); on any other state it is in the record only.
 			if ((state === 'assumed' || state === 'induced') && !/\bwas\s*$/.test(before) && reason !== '') {
 				if (out.why !== undefined) out.problems.push(`a second reason after a colon: ${reason}`)
-				else if (reason.includes(';')) out.problems.push(`a reason that holds a semicolon: ${squash(reason)}`)
-				else out.why = reason.replace(/\s+/g, ' ')
+				else if (reason.includes(';')) {
+					out.problems.push(`a reason that holds a semicolon: ${squash(reason)}`)
+					out.refused.push(`a reason that holds a semicolon: ${squash(reason)}`)
+				} else out.why = reason.replace(/\s+/g, ' ')
 			}
 			group = before
 		}
@@ -413,8 +422,10 @@ export function mapParenthesis(
 				const bare = k === undefined && servesBare(v)
 				if (bare && /^G\d+$/.test(v)) bareGoals.push(v)
 				const list = k === 'serves' || bare ? out.serves : out.from
-				if (v.includes(';')) out.problems.push(`a value that holds a semicolon: ${squash(v)}`)
-				else if (!list.includes(v)) list.push(v) // the same item twice is one item; the record keeps both
+				if (v.includes(';')) {
+					out.problems.push(`a value that holds a semicolon: ${squash(v)}`)
+					out.refused.push(`a value that holds a semicolon: ${squash(v)}`)
+				} else if (!list.includes(v)) list.push(v) // the same item twice is one item; the record keeps both
 			}
 		})
 	}
@@ -448,7 +459,7 @@ interface Statement {
 	head: string[]
 	indent: string
 	mapped: Mapped
-	/** The paragraphs that the removal of an ID this statement cited adds to its entry (E26). */
+	/** The paragraphs that the removal of an ID this statement cited adds to its entry (E22). */
 	extra: string[]
 }
 
@@ -561,7 +572,8 @@ function readFile(file: string, root: string, unmapped: Unmapped[]): FileWork {
 		}
 		if (doc.skip[i] || covered.has(i)) continue
 		const line = doc.lines[i] as string
-		const list = (reason: string) => unmapped.push({ file: rel, line: i + 1, reason })
+		const list = (reason: string, kind?: Unmapped['kind']) =>
+			unmapped.push({ file: rel, line: i + 1, reason, ...(kind ? { kind } : {}) })
 		const mark = (to: number) => {
 			for (let j = i; j < to; j++) covered.add(j)
 		}
@@ -641,6 +653,7 @@ function readFile(file: string, root: string, unmapped: Unmapped[]): FileWork {
 				if (!split) continue
 				const m2 = mapParenthesis(split.state, split.after, id, dirname(file), root)
 				for (const p of m2.problems) mapped.problems.push(p)
+				mapped.refused.push(...m2.refused)
 				for (const v of m2.from) if (!mapped.from.includes(v)) mapped.from.push(v)
 				for (const v of m2.serves) if (!mapped.serves.includes(v)) mapped.serves.push(v)
 				inline.push(`(${f.inside.replace(/\s*\n\s*/g, ' ')})`)
@@ -648,9 +661,9 @@ function readFile(file: string, root: string, unmapped: Unmapped[]): FileWork {
 					list(`${label}: the text holds a ${split.state} state and the statement is ${state}`)
 			}
 			afterText = found.length > 0 ? without(afterText, found).replace(/\s+$/, '') : afterText
-			for (const p of mapped.problems) list(`${label}: ${p}`)
+			for (const p of mapped.problems) list(`${label}: ${p}`, mapped.refused.includes(p) ? 'refused' : undefined)
 			if (state === 'induced' && mapped.from.length === 0 && mapped.problems.length === 0)
-				list(`${label} is induced, and no source of it is left for sdd.from`)
+				list(`${label} is induced, and no source of it is left for sdd.from`, 'no-source')
 			if (id === undefined && useCase === undefined) list(`the field bullet ${label} is under no use case heading`)
 			if (id === undefined) {
 				if (label === 'Extensions') {
@@ -732,20 +745,21 @@ function readFile(file: string, root: string, unmapped: Unmapped[]): FileWork {
 				!isSettled(low)
 			)
 				list(`a line with no ID holds a ${(p.split as { state: string }).state} state and opens with ${low}`)
-		const mapped: Mapped = { from: [], serves: [], problems: [] }
+		const mapped: Mapped = { from: [], serves: [], problems: [], refused: [] }
 		for (const p of parts) {
 			const sp = p.split as { state: string; after: string }
 			const m2 = mapParenthesis(sp.state, sp.after, undefined, dirname(file), root)
 			mapped.problems.push(...m2.problems)
+			mapped.refused.push(...m2.refused)
 			for (const v of m2.from) if (!mapped.from.includes(v)) mapped.from.push(v)
 			for (const v of m2.serves) if (!mapped.serves.includes(v)) mapped.serves.push(v)
 			if (m2.why !== undefined && mapped.why === undefined) mapped.why = m2.why
 		}
-		for (const p of mapped.problems) list(`a line with no ID: ${p}`)
+		for (const p of mapped.problems) list(`a line with no ID: ${p}`, mapped.refused.includes(p) ? 'refused' : undefined)
 		if (heading === undefined)
 			list('a line with a state and no ID stands above the first heading, so it has no section for its record entry')
 		if (low === 'induced' && mapped.from.length === 0 && mapped.problems.length === 0)
-			list('a line with no ID is induced, and no source of it is left for sdd.from')
+			list('a line with no ID is induced, and no source of it is left for sdd.from', 'no-source')
 		const stripped = without(body, found).replace(/^\s+/, '').replace(/\s+$/, '')
 		const paren = parts.map((p) => `(${p.inside.replace(/\s*\n\s*/g, ' ')})`)
 		work.statements.push({
@@ -1003,17 +1017,23 @@ export function migrate(rootPath: string, opts: Options = {}): Migration {
 							file: rel,
 							line: s.at + 1,
 							reason: `a mapped reason holds a semicolon, which parent R289 refuses: ${mapping.why}`,
+							kind: 'refused',
 						})
 					else s.mapped.why = mapping.why
 				}
 			}
 			if (mapping?.state !== undefined && mapping.state !== s.state) {
 				if (!isState(mapping.state))
-					result.unmapped.push({ file: rel, line: s.at + 1, reason: `a mapped state is not a state: ${mapping.state}` })
+					result.unmapped.push({
+						file: rel,
+						line: s.at + 1,
+						reason: `a mapped state is not a state: ${mapping.state}`,
+						kind: 'refused',
+					})
 				else {
 					s.head[0] = (s.head[0] as string).replace(`(${s.state})`, `(${mapping.state})`)
 					s.extra.push(
-						`State changed from ${s.state} to ${mapping.state} by the migration, as the Council decided (cyber-sdd#289 Q130 O327): its old parenthesis above is the record of what it was.`,
+						`State changed from ${s.state} to ${mapping.state} by the migration, as the Council decided in its mapping: its old parenthesis above is the record of what it was.`,
 					)
 					s.state = mapping.state
 				}
@@ -1025,12 +1045,7 @@ export function migrate(rootPath: string, opts: Options = {}): Migration {
 			if (confirmed || s.mapped.from.length > 0)
 				result.unmapped = result.unmapped.filter(
 					(u) =>
-						!(
-							u.file === rel &&
-							u.line === s.at + 1 &&
-							(/no source of it is left/.test(u.reason) ||
-								(confirmed && !/semicolon|cannot be read|no record file|is not a state/.test(u.reason)))
-						),
+						!(u.file === rel && u.line === s.at + 1 && (u.kind === 'no-source' || (confirmed && u.kind !== 'refused'))),
 				)
 			for (const list of [s.mapped.from, s.mapped.serves]) {
 				for (const item of [...list]) {
@@ -1059,11 +1074,12 @@ export function migrate(rootPath: string, opts: Options = {}): Migration {
 			// An induced statement left with no source once the unresolved are out of it is listed (E2, `statement.spec.md` E6).
 			if (s.state === 'induced' && s.mapped.from.length === 0 && s.mapped.problems.length === 0 && !confirmed) {
 				const at = s.at + 1
-				if (!result.unmapped.some((u) => u.file === rel && u.line === at && /no source of it is left/.test(u.reason)))
+				if (!result.unmapped.some((u) => u.file === rel && u.line === at && u.kind === 'no-source'))
 					result.unmapped.push({
 						file: rel,
 						line: at,
 						reason: `${s.id ?? s.field ?? 'a line with no ID'} is induced, and no source of it is left for sdd.from`,
+						kind: 'no-source',
 					})
 			}
 		}
@@ -1155,19 +1171,19 @@ export function migrate(rootPath: string, opts: Options = {}): Migration {
 	const done: { path: string; before: string | undefined }[] = []
 	try {
 		for (const w of changed) {
-			write(w.file, rewrite(w))
 			done.push({ path: w.file, before: w.text })
+			write(w.file, rewrite(w))
 		}
 		for (const [rf, r] of records) {
 			if (r.add.length === 0) continue
 			const head = r.existing ?? `# Changes\n\nThe record of the statements of \`${recordSource(rf)}\` (parent R292).\n`
-			write(rf, `${head.trimEnd()}\n\n${r.add.join('\n')}`)
 			done.push({ path: rf, before: r.existing })
+			write(rf, `${head.trimEnd()}\n\n${r.add.join('\n')}`)
 		}
 	} catch (e) {
 		for (const d of done.reverse()) {
 			if (d.before === undefined) rmSync(d.path, { force: true })
-			else writeFileSync(d.path, d.before)
+			else write(d.path, d.before)
 		}
 		throw new Error(`the migration failed partway, and every file is restored: ${(e as Error).message}`)
 	}

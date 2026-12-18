@@ -107,7 +107,12 @@ describe('the migration into the annotated form (parent R283)', () => {
 		const r = run()
 		expect(r.written).toBe(false)
 		expect(r.unmapped).toEqual([
-			{ file: 'src/b.spec.md', line: 3, reason: 'E1 is induced, and no source of it is left for sdd.from' },
+			{
+				file: 'src/b.spec.md',
+				line: 3,
+				reason: 'E1 is induced, and no source of it is left for sdd.from',
+				kind: 'no-source',
+			},
 		])
 		expect(get('.agents/spec/feature/README.md')).toBe(before)
 		expect(existsSync(join(root, '.agents/spec/feature/changes.md'))).toBe(false)
@@ -442,6 +447,28 @@ describe('the migration into the annotated form (parent R283)', () => {
 		expect(get('.agents/spec/feature/README.md')).toBe(before)
 		expect(get('src/b.spec.md')).toBe('# B\n\n- E1 (assumed) a thing.\n')
 		expect(existsSync(join(root, '.agents/spec/feature/changes.md'))).toBe(false)
+		// A failure at the second record file, after both specs and the first record were written, restores them all, and a
+		// write that fails after it wrote part of a file leaves that file as it was.
+		const log: string[] = []
+		let records = 0
+		expect(() =>
+			migrate(root, {
+				date: DATE,
+				write: (p, t) => {
+					log.push(p)
+					if (p.endsWith('changes.md') && ++records === 2) {
+						writeFileSync(p, 'half')
+						throw new Error('disk full')
+					}
+					writeFileSync(p, t)
+				},
+			}),
+		).toThrow('restored')
+		expect(log.filter((p) => p.endsWith('changes.md')).length).toBeGreaterThanOrEqual(2)
+		expect(get('.agents/spec/feature/README.md')).toBe(before)
+		expect(get('src/b.spec.md')).toBe('# B\n\n- E1 (assumed) a thing.\n')
+		expect(existsSync(join(root, '.agents/spec/feature/changes.md'))).toBe(false)
+		expect(existsSync(join(root, 'src/b.changes.md'))).toBe(false)
 		mkdirSync(join(root, 'src/dir.spec.md'))
 		put('src/dir.spec.md/x', '')
 		expect(run(true).unmapped).toEqual([])
@@ -628,6 +655,12 @@ describe('the migration into the annotated form (parent R283)', () => {
 		run()
 		expect(get('src/b.spec.md')).toContain('sdd.from: src/c.ts, src/deep/d.ts, docs/adr/0001-first.md')
 	})
+	it('E34: an ADR at the repo root is written relative to a package root below it, with its ../', () => {
+		put('docs/adr/0001-first.md', '# 1\n')
+		put('pkg/src/b.spec.md', '# B\n\n- E1 (induced, from ADR-0001) a thing.\n')
+		migrate(join(root, 'pkg'), { date: DATE })
+		expect(get('pkg/src/b.spec.md')).toContain('sdd.from: ../docs/adr/0001-first.md')
+	})
 	it('E33: the script maps the clear-cut sources, and the rest wait: a worklist for the agent, a listing for the Council', () => {
 		put(
 			'src/b.spec.md',
@@ -656,9 +689,18 @@ describe('the migration into the annotated form (parent R283)', () => {
 	it('E5: a path that starts with a dot keeps its dots, as .agents/ and ../', () => {
 		put('.agents/spec/feature/README.md', '# F\n')
 		put('docs/adr/0001-first.md', '# 1\n')
-		put('src/b.spec.md', '# B\n\n- E1 (induced, from .agents/spec/feature/README.md, ../x/../src/b.spec.md) a thing.\n')
 		const mapped = mapParenthesis('induced', ' from .agents/spec/feature/README.md', 'E1', join(root, 'src'), root)
 		expect(mapped.from).toEqual(['.agents/spec/feature/README.md'])
+		// A path that leaves the package root keeps its `../`, read from the spec's folder.
+		mkdirSync(join(root, 'pkg/src'), { recursive: true })
+		const up = mapParenthesis(
+			'induced',
+			' from ../../docs/adr/0001-first.md',
+			'E1',
+			join(root, 'pkg/src'),
+			join(root, 'pkg'),
+		)
+		expect(up.from).toEqual(['../docs/adr/0001-first.md'])
 	})
 	it('E33: an agent mapping fills a worklist statement, and a Council-confirmed one is not listed again', () => {
 		put('src/a.ts', 'x\n')

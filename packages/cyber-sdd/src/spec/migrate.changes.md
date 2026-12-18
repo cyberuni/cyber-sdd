@@ -132,6 +132,8 @@ Record before 2026-12-18: (directed, the Council 2026-12-17, cyber-sdd#289 Q93 O
 
 Revised by agent, from Council's words 2026-12-18 on cyber-sdd#289 Q133, option O334: "revise R284 to opt such files in with `metadata.ail` front matter", and parent R301. The migration commit was the first to hold the comment before the first heading; it is now the first to hold either form, the comment or `metadata.ail: "1.0"` in the front matter, in a file E1 rewrites. `cyber-sdd#289 Q133 O334` and `parent R301` added to `sdd.from`.
 
+Revised by agent, from the gate judge's architect finding on cyber-sdd#289: the statement restated `record.spec.md` E3, which holds the rule for finding the migration commit. It now names that statement and keeps the rule only there; the meaning is unchanged. `` `record.spec.md` E3 `` added to `sdd.from`.
+
 ## E27
 
 Record before 2026-12-18: (assumed, from parent R283)

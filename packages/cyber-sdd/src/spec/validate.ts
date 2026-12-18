@@ -232,7 +232,12 @@ interface Defined {
 	line: number
 }
 
-/** The statement IDs of a spec file, and its use cases that hold a field bullet with a state (E32). */
+/**
+ * What a spec file holds that its record file needs an entry for (E32): `ids`, its statement IDs; `useCases`, its use
+ * cases that hold a field bullet with a state or a stateful heading (`### UC<n> (<state>) ...`); `bullets`, the subset of
+ * those held by a field bullet, so a missing entry is worded for bullets and not for a heading; and `sections`, the
+ * headings above a line with a state and no ID.
+ */
 function heldBy(file: string): {
 	ids: Set<string>
 	useCases: Set<string>
@@ -271,7 +276,8 @@ function heldBy(file: string): {
 
 /**
  * E32: the record file of a spec matches its statements by `##` heading: `changes.md` the statements of `README.md` and
- * `realization.md`, `<name>.changes.md` those of `<name>.spec.md`, and `## UC<n>` the field bullets of a use case.
+ * `realization.md`, `<name>.changes.md` those of `<name>.spec.md`, `## UC<n>` the field bullets of a use case or its
+ * stateful heading, and a `##` heading of the spec's own text the lines with a state and no ID beneath it.
  */
 function records(file: string): Finding[] {
 	const rf = recordFileOf(file)

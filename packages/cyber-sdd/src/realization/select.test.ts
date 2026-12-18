@@ -123,6 +123,17 @@ describe('reverse index (E77)', () => {
 		])
 		expect(touch(['./src/rules/rules.ts']).touches[0]?.edges[0]?.via).toEqual(['src/rules/rules.ts'])
 	})
+	it('E9: a path of sdd.from in backticks, with or without a symbol, touches the edge as a bare one does', () => {
+		const ticked = parseRealization(
+			'## demo#R1\n\n- R1-E1 (induced) Council -> demo: integration test `test/a.test.js` `a works`.\n  <!-- ail id: R1-E1; sdd.from: `src/rules/rules.ts` gate, `src/other/x.ts` -->\n',
+			'demo',
+		)
+		expect(footprint('demo', ticked[0]?.edges[0] as never)).toEqual([
+			'test/a.test.js',
+			'src/rules/rules.ts',
+			'src/other/x.ts',
+		])
+	})
 	it('E7: the file of an integration test an edge carries touches it', () => {
 		const withTest = parseRealization(
 			'## demo#R1\n\n- R1-E1 (induced) Council -> demo: integration test `test/a.test.js` `a works`.\n  <!-- ail id: R1-E1; sdd.from: src/demo.ts -->\n',

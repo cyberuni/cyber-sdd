@@ -40,13 +40,13 @@ describe('the realization grammar (R199)', () => {
 	it('E12: reads a script callee, vitest tests, and an edge with several sources', () => {
 		const [c] = parseRealization(
 			sec(
-				'- R1-E1 (directed) code -> script `src/x`: [x UC1](../../../src/x/x.spec.md). Tests: vitest tests `src/x/x.test.ts#E1`.\n  <!-- ail id: R1-E1; sdd.from: src/x.ts f -->',
+				'- R1-E1 (directed) code -> script `src/x`: [x UC1](../../../src/x/x.spec.md). Tests: vitest tests `src/x/x.test.ts#E1`.\n  <!-- ail id: R1-E1; sdd.from: src/x.ts f, parent R6 -->',
 			),
 			'demo',
 		)
 		expect(c?.edges[0]).toMatchObject({
 			state: 'directed',
-			sources: ['src/x.ts f'],
+			sources: ['src/x.ts f', 'parent R6'],
 			callee: { kind: 'script', name: 'src/x' },
 			tests: { owner: 'vitest', kind: 'tests', ids: ['src/x/x.test.ts#E1'] },
 		})
@@ -104,6 +104,27 @@ describe('the realization grammar (R199)', () => {
 			/not an edge line/,
 		)
 		fails(sec('- R1-E1 Council -> demo: [x](a.md).'), 7, /not an edge line/)
+	})
+	it('E13: an edge line with no annotation is an error naming the file and line', () => {
+		fails(sec('- R1-E1 (induced) Council -> demo: [x](a.md).'), 7, /R1-E1 has no ail annotation line under it/)
+		fails(
+			sec(edge, '- R1-E2 (induced) Council -> demo: [x](a.md).', '', '- R1-E3 (induced) a -> b: [x](a.md).'),
+			9,
+			/R1-E2 has no ail annotation/,
+		)
+	})
+	it('E13: an annotation that statement.spec.md refuses is an error naming the file and line', () => {
+		for (const annotation of [
+			'  <!-- ail id: R1-E1; sdd.from: a; b -->',
+			'  <!-- ail id: R1-E1; sdd.nope: a -->',
+			'  <!-- ail id: R1-E1; sdd.from: src/demo.ts; sdd.from: src/demo.ts -->',
+			'  <!-- ail sdd.from: src/demo.ts -->',
+		])
+			fails(sec(`- R1-E1 (induced) Council -> demo: [x](a.md).\n${annotation}`), 7, /R1-E1/)
+	})
+	it('E13: an annotation with no edge line above it is an error naming the file and line', () => {
+		fails(sec(edge, '  <!-- ail id: R1-E9; sdd.from: src/demo.ts -->'), 9, /not an edge line/)
+		fails(sec('  <!-- ail id: R1-E1; sdd.from: src/demo.ts -->'), 7, /not an edge line/)
 	})
 	it('E14: an edge of another criterion, or an edge ID twice, is an error', () => {
 		fails(

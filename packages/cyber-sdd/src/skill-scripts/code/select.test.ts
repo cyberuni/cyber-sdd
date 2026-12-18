@@ -96,6 +96,19 @@ describe('select.mjs', () => {
 			expect(r.err).toContain('.agents/spec/demo/realization.md:9: not an edge line')
 		}
 	})
+	it('E13: an edge line with no annotation, an annotation the form refuses, and an orphan annotation fail loudly (exit 1)', () => {
+		for (const [line, message] of [
+			['- R1-E3 (induced) demo -> demo: [x](a.md).\n', 'R1-E3 has no ail annotation line under it'],
+			['- R1-E3 (induced) demo -> demo: [x](a.md).\n  <!-- ail id: R1-E3; sdd.nope: a -->\n', 'R1-E3'],
+			['  <!-- ail id: R1-E3; sdd.from: src/demo.ts -->\n', 'not an edge line'],
+		] as const) {
+			const r = run(project(realization(line)), 'demo#R1')
+			expect(r.code, line).toBe(1)
+			expect(r.out).toBe('')
+			expect(r.err).toContain('.agents/spec/demo/realization.md:9:')
+			expect(r.err).toContain(message)
+		}
+	})
 	it('this package: its realizations read, so the real parent#R7 selects its tests', () => {
 		const r = spawnSync(process.execPath, [script, 'parent#R7'], {
 			encoding: 'utf8',

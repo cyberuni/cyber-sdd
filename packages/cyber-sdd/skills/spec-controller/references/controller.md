@@ -102,8 +102,9 @@ When the call names a feature to deprecate or delete (`spec-controller.spec.md` 
 ## Write
 
 Receives the intent and references to the criteria above. Write each placed part as a statement with its ID and state,
-following the Write mode. Each statement cites where the words are (a commit, an issue, or the session) and quotes the
-words that decided its state, such as "likely" or "must". Write each line in the statement form `- <ID> (<state>) <text>` with its `ail` annotation on the line under it,
+following the Write mode. Each statement cites where the words are in its `sdd.from` (a commit, an issue, or the session
+as `Council <date>`; see [Record entries](#record-entries)), and its record entry quotes the words that decided its state,
+such as "likely" or "must". Write each line in the statement form `- <ID> (<state>) <text>` with its `ail` annotation on the line under it,
 `<!-- ail id: <ID>; sdd.from: <sources>; sdd.serves: <IDs>; sdd.why: <reason> -->` (parent R199, R280; `src/spec/statement.spec.md`), with the
 next free ID from `rules.mjs next-id`, and the record entry of [Record entries](#record-entries) in the same change, and run `node <this skill's folder>/scripts/rules.mjs lint <the spec file>` on what you wrote: it lists each malformed
 statement with its line (`src/spec/statement.spec.md`), and you fix each line this call wrote; report any other malformed line without changing it. Return what you wrote, and return each cause and method the words named for `code-controller`, tentative, a cause even when you also wrote it under Causes. Only the session that talks with the
@@ -260,8 +261,10 @@ step 3 says.
 
 A statement's history, quotes and evidence are not on its line: they go to the record file beside the spec, `changes.md` beside the design spec's `README.md` (parent R292, R293; `src/spec/record.spec.md`). Each entry's heading is the statement's ID (`## R3`); a use case's stateful field bullets share one `## UC<n>` entry, and a line with a state but no ID has a `## Section: <title of the nearest heading above it>` entry. You never write the annotation's sources into the record or the record's words into the annotation.
 
+`sdd.from` holds only origins, and `validate` fails any item that does not resolve (parent R287, R295): an ID of the spec, its parent, or its children; a qualified decision ID; a commit; the path of a file that exists; an issue or pull request reference; a URL; or `Council <date>` for the Council's words in this session, with today's date, as `Council 2026-11-29`. A test's title, its output, a quote, and a phrase such as `session 2026-11-29` or `the Council 2026-11-29` are not origins: they go in the record entry.
+
 1. **Adding.** Add the statement and its entry in the same change. The entry opens with the placement: its source and the quote or evidence that decided its state. A use case's first stateful field bullet opens the `## UC<n>` entry; a later one adds a paragraph (`spec-controller.spec.md` E149).
-2. **Revising.** Add a paragraph to the entry naming the source of the change, the quote or evidence, and what changed. The evidence's location goes in the statement's `sdd.from` (`spec-controller.spec.md` E151).
+2. **Revising.** Add a paragraph to the entry naming the source of the change, the quote or evidence, and what changed. A revision from evidence puts the evidence's location in the statement's `sdd.from`, such as the path of the failing test's file, and the test's title and output in the paragraph (`spec-controller.spec.md` E151).
 3. **Removing.** Remove the statement and its entry in the same change; no statement is kept as retired. Drop its ID from every `sdd.from` and `sdd.serves` that cites it, and add a paragraph to the entry of each statement that cited it, naming the removal (`spec-controller.spec.md` E152; the Council, cyber-sdd#289 Q125 O315). Removing a use case's last stateful field bullet, or the use case, removes its `## UC<n>` entry; removing another bullet adds a paragraph naming the field.
 4. **The Council's hand edits.** Open an entry for each statement the Council added, add a paragraph citing the edit for each one it changed, and remove the entry of each one it removed (`spec-controller.spec.md` E153).
 5. **Decision IDs.** A decision ID in `sdd.from` or the record is qualified by where it was recorded when known, as `cyber-sdd#289 Q65 O189`, never a bare `Q65` (parent R294).

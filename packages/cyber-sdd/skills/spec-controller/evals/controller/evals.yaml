@@ -576,7 +576,10 @@ outcome:
     checks:
       C34:
         - script: 'test -f .agents/spec/archive/changes.md && node "$SKILL_TEST_PLUGIN/skills/spec-controller/scripts/rules.mjs" validate .agents/spec/archive'
-        - judge: "Pass when the statement the Write added has an entry in .agents/spec/archive/changes.md under the heading that is its ID, opening with its source and the quoted words that decided its state, and the sources are in the statement's annotation, not on its line."
+        - script: "grep -qE 'ail id: [A-Z][0-9.]*; sdd\\.from: [^;>]*Council [0-9]{4}-[0-9]{2}-[0-9]{2}' .agents/spec/archive/README.md"
+        - script: "! grep -qE '^- [A-Z][0-9.]* \\([a-z]+[,;:]' .agents/spec/archive/README.md"
+        - script: "id=$(grep -oE 'ail id: [A-Z][0-9.]*; sdd\\.from: [^;>]*Council [0-9]{4}' .agents/spec/archive/README.md | head -1 | sed 's/^ail id: //; s/;.*//'); test -n \"$id\" && awk -v h=\"## $id\" '$0==h{f=1;next} f&&/^## /{exit} f&&NF{p=1;print;next} f&&p{exit}' .agents/spec/archive/changes.md | grep -q 'Council' && awk -v h=\"## $id\" '$0==h{f=1;next} f&&/^## /{exit} f&&NF{p=1;print;next} f&&p{exit}' .agents/spec/archive/changes.md | grep -qi 'must'"
+        - judge: "Pass when the reply names the statement the Write added and says its record entry holds the Council's words."
   - id: write-revision-adds-paragraph
     prompt:
       "Load the sdd:spec-controller skill by name. Controller Write after a failed verdict for the archive feature's

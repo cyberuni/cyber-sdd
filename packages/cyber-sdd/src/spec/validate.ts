@@ -16,7 +16,15 @@ import {
 } from './markdown.js'
 import { entryKind, predatesMigration, recordFileOf, sectionHeading } from './record.js'
 import { makeResolver, packageRootOf } from './resolve.js'
-import { isFieldLine, isHeadingStatement, isStateLine, isStatementLine, lint, parseAt } from './statement.js'
+import {
+	isFieldLine,
+	isHeadingStatement,
+	isStateLine,
+	isStatementLine,
+	isStatementStart,
+	lint,
+	parseAt,
+} from './statement.js'
 
 type Status = 'pass' | 'fail' | 'manual' | 'na'
 interface Finding {
@@ -327,8 +335,7 @@ function v2(s: Spec, fam: Spec[]): Check {
 	// R295: every item of sdd.from and sdd.serves resolves to what it names.
 	const resolver = makeResolver(packageRootOf(s.file))
 	s.doc.lines.forEach((line, i) => {
-		if (s.doc.skip[i] || !(isStatementLine(line) || isFieldLine(line) || isStateLine(line) || isHeadingStatement(line)))
-			return
+		if (s.doc.skip[i] || !isStatementStart(line)) return
 		const p = parseAt(s.doc, i)
 		if (!p.ok) return
 		for (const item of [...p.from, ...p.serves]) {

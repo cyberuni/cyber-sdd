@@ -79,8 +79,11 @@ export interface Item {
 
 const bullet = /^([-*+]|\d+\.)\s+(.*)$/
 
+/** Whether a line is an `ail` comment on its own line, indented or not. */
+export const isAnnotationComment = (line: string): boolean => /^\s*<!--\s*ail(?:\s.*)?-->\s*$/.test(line)
+
 /** Whether a line is an indented `ail` annotation on its own line (statement.spec.md E14): no item, and part of none. */
-export const isAnnotationLine = (line: string): boolean => /^\s+<!--\s*ail(?:\s.*)?-->\s*$/.test(line)
+export const isAnnotationLine = (line: string): boolean => /^\s/.test(line) && isAnnotationComment(line)
 
 /** The list items that start at column 0 in a range, and the body rows of its tables. */
 export function items(doc: Doc, range: Range): Item[] {

@@ -76,8 +76,10 @@ const code = runTool(process.argv.slice(2));
 if (code !== void 0) process.exit(code);
 // src/spec/markdown.ts
 const ID = "[A-Z]{1,3}\\d+(?:\\.\\d+)*(?:-[A-Z]{1,3}\\d+(?:\\.\\d+)*)?";
+/** Whether a line is an `ail` comment on its own line, indented or not. */
+const isAnnotationComment = (line) => /^\s*<!--\s*ail(?:\s.*)?-->\s*$/.test(line);
 /** Whether a line is an indented `ail` annotation on its own line (statement.spec.md E14): no item, and part of none. */
-const isAnnotationLine = (line) => /^\s+<!--\s*ail(?:\s.*)?-->\s*$/.test(line);
+const isAnnotationLine = (line) => /^\s/.test(line) && isAnnotationComment(line);
 new RegExp(`^\\**\`?(${ID})\`?\\**(?=[\\s:.,;)|]|$)`);
 // src/verdicts/hash.ts
 const sha = (data) => createHash("sha256").update(data).digest("hex").slice(0, 12);

@@ -2,7 +2,7 @@
 // it, `<!-- ail id: <ID>; sdd.from: <sources>; sdd.serves: <IDs>; sdd.why: <reason> -->`, their parse, the writing of an
 // annotation, and the lint of a file. It is the one reader of the form; no tool reads the old form (parent R283).
 import { isMap, parse, parseDocument } from 'yaml'
-import { type Doc, ID, isAnnotationLine, read } from './markdown.js'
+import { type Doc, ID, isAnnotationComment, isAnnotationLine, read } from './markdown.js'
 
 export { isAnnotationLine }
 
@@ -107,6 +107,10 @@ export const isStateLine = (line: string): boolean =>
 /** Whether a line opens a use-case field bullet: a field label followed by a parenthesis (E21). */
 export const isFieldLine = (line: string): boolean => fieldStart.test(line)
 
+/** Whether a line opens a statement of any form: an ID line, a field bullet, a state line, or a use-case heading (E12). */
+export const isStatementStart = (line: string): boolean =>
+	isStatementLine(line) || isFieldLine(line) || isStateLine(line) || isHeadingStatement(line)
+
 const indentOf = (line: string): number => (/^\s*/.exec(line) as RegExpExecArray)[0].length
 
 export interface Span {
@@ -128,7 +132,7 @@ export function statementSpan(doc: Doc, i: number): Span {
 	const indent = indentOf(line)
 	if (isHeadingStatement(line)) {
 		const under = doc.lines[i + 1]
-		const annotated = under !== undefined && !doc.skip[i + 1] && /^\s*<!--\s*ail(?:\s.*)?-->\s*$/.test(under)
+		const annotated = under !== undefined && !doc.skip[i + 1] && isAnnotationComment(under)
 		return { text: line.trimEnd(), annotation: annotated ? under.trim() : undefined, end: annotated ? i + 2 : i + 1 }
 	}
 	if (isStateLine(line) && !/^\s*[-*+]\s/.test(line)) {
@@ -415,8 +419,7 @@ export function lint(text: string): LintResult {
 	const doc = read(text)
 	const result: LintResult = { statements: 0, malformed: [] }
 	doc.lines.forEach((line, i) => {
-		if (doc.skip[i] || !(isStatementLine(line) || isFieldLine(line) || isStateLine(line) || isHeadingStatement(line)))
-			return
+		if (doc.skip[i] || !isStatementStart(line)) return
 		result.statements++
 		const p = parseAt(doc, i)
 		if (!p.ok) result.malformed.push({ line: i + 1, id: p.id, reason: p.reason, message: p.message, text: line.trim() })

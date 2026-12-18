@@ -265,6 +265,37 @@ describe('the migration into the annotated form (parent R283)', () => {
 		run()
 		expect(visible(get('src/c.spec.md'))).toBe('# C\n\n## Criteria\n\n## Open questions\n\n- None.\n')
 	})
+	it('E10: of the sections a deletion empties, those the form requires stay whatever their case, and the others go', () => {
+		put(
+			'src/d.spec.md',
+			[
+				'# D',
+				'',
+				'## Non-goals',
+				'',
+				'- (retired, N1) Gone.',
+				'',
+				'## use CASES',
+				'',
+				'- (retired, UC1) Gone.',
+				'',
+				'## Decision graph',
+				'',
+				'- (retired, G1) Gone.',
+				'',
+				'## Notes',
+				'',
+				'- (retired, G2) Gone.',
+				'',
+				'## References',
+				'',
+				'- None.',
+				'',
+			].join('\n'),
+		)
+		run()
+		expect(visible(get('src/d.spec.md'))).toBe('# D\n\n## Non-goals\n\n## use CASES\n\n## References\n\n- None.\n')
+	})
 	it('E11: a reason after a colon of an assumed or induced statement moves to sdd.why; on another state it does not', () => {
 		run()
 		expect(get('.agents/spec/feature/README.md')).toContain(

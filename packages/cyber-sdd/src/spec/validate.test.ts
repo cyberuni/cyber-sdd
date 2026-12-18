@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { isRequiredSection, type Options, validate } from './validate.js'
+import { type Options, validate } from './validate.js'
 
 let root: string
 const put = (path: string, text: string) => {
@@ -149,11 +149,6 @@ describe('validating a design spec', () => {
 				'V1',
 			)?.status,
 		).toBe('pass')
-	})
-	it('E1: a section the form lists is required, whatever its case, and any other is not', () => {
-		for (const title of ['What', 'Use cases', 'use CASES', 'What it serves', 'Open questions', 'References'])
-			expect(isRequiredSection(title), title).toBe(true)
-		for (const title of ['Notes', 'Appendix', 'Use cases and more']) expect(isRequiredSection(title), title).toBe(false)
 	})
 	it('E1: a child has its title, a link to the parent, and its four sections', () => {
 		put('archive/README.md', GOOD)
@@ -686,6 +681,13 @@ describe('validating a spec in the house format (Q232 O361)', () => {
 			)?.[0],
 		).toContain('Extensions is neither')
 	})
+	it('E24: a use case heading that carries a state passes V4, and one with no title or actors fails', () => {
+		const headed = (heading: string) =>
+			spec((s) => s.replace('### UC1 — Restore a note (A1.1)', `${heading}\n<!-- ail id: UC1 -->`))
+		expect(status(headed('### UC1 (directed) — Restore a note (A1.1)'), 'V4')?.status).toBe('pass')
+		expect(status(headed('### UC1 (directed) Restore a note (A1.1)'), 'V4')?.status).toBe('fail')
+		expect(status(headed('### UC1 (directed) — Restore a note'), 'V4')?.status).toBe('fail')
+	})
 	it('E25: a criterion under a use case heading, or a UC* heading in a parent, cites it', () => {
 		expect(status(house(), 'V5')?.status).toBe('pass')
 		expect(
@@ -787,6 +789,15 @@ describe('statements, their annotations, and the record file (parent R199, R292)
 			'UC1: the entry in changes.md names no use case of the spec with a field bullet or a heading that carries a state',
 			'UC7: the entry in changes.md names no use case of the spec with a field bullet or a heading that carries a state',
 		])
+	})
+	it('E32: a use case heading that carries a state needs its UC entry, and the finding says it is the heading', () => {
+		const p = spec((s) =>
+			s.replace('### UC1 — Restore a note (A1.1)', '### UC1 (directed) — Restore a note (A1.1)\n<!-- ail id: UC1 -->'),
+		)
+		put('archive/changes.md', recordFor(GOOD))
+		expect(messages(p, 'V2')).toEqual(['UC1 has a heading with a state and no entry in changes.md'])
+		put('archive/changes.md', `${recordFor(GOOD)}\n## UC1\n\nRecord.\n`)
+		expect(messages(p, 'V2')).toEqual([])
 	})
 	it('E32: a line with a state and no ID needs its Section entry, and a Section entry names a heading above such a line', () => {
 		const p = spec((s) => s.replace('# Archive', '# Archive\n\n(approved) An outcome line.\n  <!-- ail -->'))

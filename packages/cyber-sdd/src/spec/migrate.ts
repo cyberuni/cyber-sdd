@@ -20,7 +20,7 @@ import {
 	withOptIn,
 	writeAnnotation,
 } from './statement.js'
-import { isRequiredSection } from './validate.js'
+import { REQUIRED_SECTIONS } from './validate.js'
 
 const LIFECYCLE = ['approved', 'directed', 'tentative', 'induced', 'assumed', 'retired']
 
@@ -808,6 +808,13 @@ function entriesOf(text: string): Set<string> {
 }
 
 const REMOVED = '\u0000removed\u0000'
+
+/** Whether a section title is one the spec's form requires, so a deletion that empties it leaves its heading (E10, cyber-sdd#289 Q125 O315). */
+function isRequiredSection(title: string): boolean {
+	const t = title.toLowerCase()
+	const forms = [...Object.values(REQUIRED_SECTIONS.skill), ...Object.values(REQUIRED_SECTIONS.house)]
+	return forms.some((sections) => sections.some((w) => w.toLowerCase() === t))
+}
 
 /** The rewritten text of a file: each old-form statement as its line and annotation (E4), the opt-in (E14), and the deletions (E10). */
 function rewrite(work: FileWork): string {

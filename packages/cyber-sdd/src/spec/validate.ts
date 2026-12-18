@@ -88,12 +88,16 @@ const HOUSE_REQUIRED = {
 	standalone: ['What', 'Use cases', 'Criteria', 'Open questions', 'References'],
 	child: ['Use cases', 'Criteria', 'Open questions'],
 }
-/** Whether a section title is one the spec's form requires, so a migration that empties it leaves its heading (cyber-sdd#289 Q125 O315). */
-export function isRequiredSection(title: string): boolean {
-	const t = title.toLowerCase()
-	return [...STANDALONE, ...CHILD, ...HOUSE, ...HOUSE_REQUIRED.standalone, ...HOUSE_REQUIRED.child].some(
-		(w) => w.toLowerCase() === t,
-	)
+/**
+ * The sections each form requires of each kind of spec (E1): the skill's form without its optional sections, and the
+ * house form. V1 holds a spec to them, and the migration keeps a heading of any of them when it empties one (migrate E10).
+ */
+export const REQUIRED_SECTIONS = {
+	skill: {
+		standalone: STANDALONE.filter((w) => !OPTIONAL.includes(w)),
+		child: CHILD.filter((w) => !OPTIONAL.includes(w)),
+	},
+	house: HOUSE_REQUIRED,
 }
 const PREFIX: [string, RegExp][] = [
 	['Non-goals', /^N\d+$/],
@@ -216,12 +220,8 @@ function v1(s: Spec): Check {
 		}
 		return o
 	}
-	const skill = s.kind === 'child' ? CHILD : STANDALONE
-	const bySkill = order(
-		skill,
-		skill.filter((w) => !OPTIONAL.includes(w)),
-	)
-	const byHouse = order(HOUSE, HOUSE_REQUIRED[s.kind])
+	const bySkill = order(s.kind === 'child' ? CHILD : STANDALONE, REQUIRED_SECTIONS.skill[s.kind])
+	const byHouse = order(HOUSE, REQUIRED_SECTIONS.house[s.kind])
 	f.push(...(byHouse.length < bySkill.length ? byHouse : bySkill))
 	return check('V1', f, 'that the outcome is one sentence is not judged')
 }
@@ -233,11 +233,17 @@ interface Defined {
 }
 
 /** The statement IDs of a spec file, and its use cases that hold a field bullet with a state (E32). */
-function heldBy(file: string): { ids: Set<string>; useCases: Set<string>; sections: Set<string> } {
+function heldBy(file: string): {
+	ids: Set<string>
+	useCases: Set<string>
+	bullets: Set<string>
+	sections: Set<string>
+} {
 	const ids = new Set<string>()
 	const useCases = new Set<string>()
+	const bullets = new Set<string>()
 	const sections = new Set<string>()
-	if (!existsSync(file)) return { ids, useCases, sections }
+	if (!existsSync(file)) return { ids, useCases, bullets, sections }
 	const doc = read(readFileSync(file, 'utf8'))
 	const headingAt = new Map(doc.headings.map((h) => [h.line - 1, h]))
 	let useCase: string | undefined
@@ -255,10 +261,12 @@ function heldBy(file: string): { ids: Set<string>; useCases: Set<string>; sectio
 		} else if (isStatementLine(line)) {
 			const id = leadingId(line.replace(/^\s*[-*+]\s+/, ''))
 			if (id) ids.add(id)
-		} else if (isFieldLine(line) && useCase) useCases.add(useCase)
-		else if (isStateLine(line) && heading !== undefined) sections.add(sectionHeading(heading))
+		} else if (isFieldLine(line) && useCase) {
+			useCases.add(useCase)
+			bullets.add(useCase)
+		} else if (isStateLine(line) && heading !== undefined) sections.add(sectionHeading(heading))
 	})
-	return { ids, useCases, sections }
+	return { ids, useCases, bullets, sections }
 }
 
 /**
@@ -303,7 +311,10 @@ function records(file: string): Finding[] {
 	}
 	for (const id of held.ids) if (!seen.has(id)) f.push({ message: `${id} has no entry in ${name}` })
 	for (const uc of held.useCases)
-		if (!seen.has(uc)) f.push({ message: `${uc} has field bullets with a state and no entry in ${name}` })
+		if (!seen.has(uc))
+			f.push({
+				message: `${uc} has ${held.bullets.has(uc) ? 'field bullets' : 'a heading'} with a state and no entry in ${name}`,
+			})
 	for (const sec of held.sections)
 		if (!seen.has(sec)) f.push({ message: `${sec}: a line with a state and no ID has no entry in ${name}` })
 	return f
@@ -423,7 +434,7 @@ const LABELS: readonly string[] = FIELDS
 /**
  * A use case's labelled bullet: the skill's `- **Trigger:** text`, or the house form `- Trigger (directed) text` with
  * its annotation under it, and `- Extensions: none yet.` (E24). The house parenthetical may nest parentheses and run past the line; the text is
- * what follows its colon on the same line, empty when it does not close there.
+ * what follows it on the same line, after a colon when there is one, empty when the parenthetical does not close there.
  */
 function field(line: string): { label: string; text: string } | undefined {
 	const bold = /^- \*\*([^*:]+):?\*\*:?\s*(.*)$/.exec(line)

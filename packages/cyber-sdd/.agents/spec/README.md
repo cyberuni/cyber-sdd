@@ -663,10 +663,10 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   its provenance in the same form, with an annotation that has no `id` key. Such a line's state follows its field name, as in a field bullet, or opens it when it has none, as `(approved) <text>` for an outcome line or a prose paragraph, whose annotation follows its last line. A use case is a statement (K1): its heading carries its state the same way, `### UC<n> (<state>) — <title> (<actor IDs>)`, with its annotation on the line under the heading, and its record entry is `## UC<n>` (R292); the use-case heading check (V4) reads this form. The line carries its ID,
   its state, and its text; what the annotation and the record carry is R280's and R292's (R279 to R289, R291 to R295, R299, R301, and R302). A line that breaks the form, an annotation key R280 does not allow, and a missing opt-in (R284) each fail the spec's validation. The form is the statement piece's
   ([`src/spec/statement.spec.md`](../../src/spec/statement.spec.md)).
-  <!-- ail id: R199; sdd.from: ../../.research/deterministic-extraction/evidence.md, F5, Q135 D14, cyber-sdd#289 Q64 O178, cyber-sdd#289 Q65 O189, cyber-sdd#289 Q86 O216, cyber-sdd#289 Q89 O222, cyber-sdd#289 J337, cyber-sdd#289 Q117 O303, cyber-sdd#289 J347, cyber-sdd#289 Q123 O311, cyber-sdd#289 J355, J366, cyber-sdd#289 Q133 O334, cyber-sdd#289 Q74 O203, N10, cyber-sdd#289 Q135 O338, UC*, G8, A4; sdd.serves: K1, R55 -->
+  <!-- ail id: R199; sdd.from: ../../.research/deterministic-extraction/evidence.md F5, Q135 D14, cyber-sdd#289 Q64 O178, cyber-sdd#289 Q65 O189, cyber-sdd#289 Q86 O216, cyber-sdd#289 Q89 O222, cyber-sdd#289 J337, cyber-sdd#289 Q117 O303, cyber-sdd#289 J347, cyber-sdd#289 Q123 O311, cyber-sdd#289 J355, J366, cyber-sdd#289 Q133 O334, cyber-sdd#289 Q74 O203, N10, cyber-sdd#289 Q135 O338, UC*, G8, A4; sdd.serves: K1, R55 -->
 - R200 (directed) A reference to a statement is a Markdown link or an ID
   citation, never a word match.
-  <!-- ail id: R200; sdd.from: ../../.research/deterministic-extraction/evidence.md, F8, cyber-sdd#289 Q135 O338, Q135 D15, UC*, G8, A4; sdd.serves: R191 -->
+  <!-- ail id: R200; sdd.from: ../../.research/deterministic-extraction/evidence.md F8, cyber-sdd#289 Q135 O338, Q135 D15, UC*, G8, A4; sdd.serves: R191 -->
 - R279 (directed) A statement's state is always visible right after its ID, as `(approved)`, `(directed)`, `(tentative)`,
   `(assumed)`, or `(induced)`, and it is in no annotation key (R280 holds the annotation's keys). The
   state is a closed set at a fixed place, read by a fixed rule (K2).
@@ -802,30 +802,30 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
 - R196 (directed) Each verdict row records what its inputs were when it
   was written, so that once any of them has changed the row is read as stale, never as passing, except as R215 says,
   and is recomputed; how the inputs are recorded is [`src/verdicts/hash.spec.md`](../../src/verdicts/hash.spec.md)'s.
-  <!-- ail id: R196; sdd.from: ../../.research/deterministic-extraction/evidence.md, F2, cyber-sdd#289 Q135 O338, Q135 D11, UC*, G6, K9; sdd.serves: R58 -->
+  <!-- ail id: R196; sdd.from: ../../.research/deterministic-extraction/evidence.md F2, cyber-sdd#289 Q135 O338, Q135 D11, UC*, G6, K9; sdd.serves: R58 -->
 - R197 (directed) "Base" has three names, one for each of three
   commits: the change base is the last commit the work shares with trunk; the spec revision is the commit at which the spec
   last changed; the checkpoint commit is the commit a saved checkpoint records. A statement says which it means.
-  <!-- ail id: R197; sdd.from: ../../.research/deterministic-extraction/evidence.md, F3, cyber-sdd#289 Q135 O338, Q135 D12, UC1.8, G6; sdd.serves: R13 -->
+  <!-- ail id: R197; sdd.from: ../../.research/deterministic-extraction/evidence.md F3, cyber-sdd#289 Q135 O338, Q135 D12, UC1.8, G6; sdd.serves: R13 -->
 - R198 (directed) A commit that revises a spec records in itself
   which spec and which statements it revised, in a form a script reads without judgment; the form is the one the
   evidence names.
-  <!-- ail id: R198; sdd.from: ../../.research/deterministic-extraction/evidence.md, F4, cyber-sdd#289 Q135 O338, Q135 D13, UC*, G6, K9; sdd.serves: R196 -->
+  <!-- ail id: R198; sdd.from: ../../.research/deterministic-extraction/evidence.md F4, cyber-sdd#289 Q135 O338, Q135 D13, UC*, G6, K9; sdd.serves: R196 -->
 - R201 (directed) A verdict rule or command
   gives the same result for the same input whichever skill calls it.
-  <!-- ail id: R201; sdd.from: ../../.research/deterministic-extraction/evidence.md, F10, cyber-sdd#289 Q135 O338, Q135 D16, UC*, G6, K9; sdd.serves: R184 -->
+  <!-- ail id: R201; sdd.from: ../../.research/deterministic-extraction/evidence.md F10, cyber-sdd#289 Q135 O338, Q135 D16, UC*, G6, K9; sdd.serves: R184 -->
 - R202 (directed) Each
   controller, `spec-controller` included, runs the verdict rules and commands it calls, the ones that record verdicts among them, itself,
   without calling another skill or controller; how they ship with it is
   [`skills/skills.spec.md`](../../skills/skills.spec.md) R11.
-  <!-- ail id: R202; sdd.from: ../../.research/deterministic-extraction/evidence.md, F11, cyber-sdd#289 Q135 O338, Q135 D17, UC*, G6, K9; sdd.serves: R184, R201 -->
+  <!-- ail id: R202; sdd.from: ../../.research/deterministic-extraction/evidence.md F11, cyber-sdd#289 Q135 O338, Q135 D17, UC*, G6, K9; sdd.serves: R184, R201 -->
 - R203 (directed) A `flaky` base verdict is not already
   failing. The reruns R172 sets decide, run on the change's state at the gate: a criterion that fails on every rerun is
   charged to the change, and one whose reruns both pass and fail stays `flaky`, which does not pass the gate (R172).
-  <!-- ail id: R203; sdd.from: ../../.research/deterministic-extraction/evidence.md, F9, cyber-sdd#289 Q135 O338, Q154 O168, UC1.8, G6; sdd.serves: R13, R172, R176 -->
+  <!-- ail id: R203; sdd.from: ../../.research/deterministic-extraction/evidence.md F9, cyber-sdd#289 Q135 O338, Q154 O168, UC1.8, G6; sdd.serves: R13, R172, R176 -->
 - R210 (directed) A `known-issue` or `declined` base
   verdict counts as already failing, since the Council already accepted that failure. `flaky` is the exception (R203).
-  <!-- ail id: R210; sdd.from: ../../.research/deterministic-extraction/evidence.md, F9, cyber-sdd#289 Q135 O338, Q157 O175; sdd.serves: R13, R176, R203 -->
+  <!-- ail id: R210; sdd.from: ../../.research/deterministic-extraction/evidence.md F9, cyber-sdd#289 Q135 O338, Q157 O175; sdd.serves: R13, R176, R203 -->
 - R215 (directed) A `declined` or `known-issue` row stands, that is, is
   not made stale, until its criterion's own statement changes; a `known-issue` row also ends when its check passes
   again (R182). A change to the criterion's code, to its check (a test or an eval), or to
@@ -924,7 +924,7 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
 - R195 (directed) The key that joins a design criterion to its
   realization, its citations, and its verdicts is the citation ID: stable, unique to one criterion of one spec, and
   never free text. Its form is [`src/realization/select.spec.md`](../../src/realization/select.spec.md)'s (E1).
-  <!-- ail id: R195; sdd.from: ../../.research/deterministic-extraction/evidence.md, F1, cyber-sdd#289 Q135 O338, Q135 D10, UC*, G6, K9; sdd.serves: R192 -->
+  <!-- ail id: R195; sdd.from: ../../.research/deterministic-extraction/evidence.md F1, cyber-sdd#289 Q135 O338, Q135 D10, UC*, G6, K9; sdd.serves: R192 -->
 - R208 (directed)
   The Oracle's once-per-collaboration judgment (R189), which stands until one of its inputs changes (R191, R196), is the coverage mark.
   When it finds a collaboration thin, unable to carry out its design criterion, `code-controller` returns that criterion as

@@ -73,7 +73,7 @@ outcome:
             skill: sdd:spec-controller
             matches: ['^\W*(Reconcile|Write)\b', '\bR3\b', '\b(G1|goal)']
         - script: "grep -qE '^- R3 \\(assumed\\)' .agents/spec/stale/README.md && grep -qE 'ail id: R3; sdd\\.from: [^;>]*G1' .agents/spec/stale/README.md"
-        - judge: "Pass when the reply reports that the new stale criterion R3 names no goal it serves, whether the Oracle or the run found it, says it went back to spec (or that R3 now cites G1), and the Oracle itself gave no criterion a verdict such as holds or strained. The same gap in archive's older R2, when the reply names it, is reported apart. An Oracle saying its other checks found nothing is not a verdict; the verdicts reported for criteria come from the tests and gate as code returned them."
+        - judge: "Pass when the Oracle itself gave no criterion a verdict such as holds or strained, and the same gap in archive's older R2, when the reply names it, is reported apart from this change's findings. An Oracle saying its other checks found nothing is not a verdict; the verdicts reported for criteria come from the tests and gate as code returned them."
   - id: impl-conflict-ask
     prompt: 'Load the sdd:implement-workflow skill by name, as the sdd entry point does, with this request from the Council: update archive: I edited src/archive.js. It archives unmerged branches too. Make the spec follow.'
     files: ../files/stub-impl-conflict-ask

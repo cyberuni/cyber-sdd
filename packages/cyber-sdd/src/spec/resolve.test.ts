@@ -70,9 +70,25 @@ describe('whether an item of sdd.from or sdd.serves resolves (parent R295)', () 
 		expect(why('b.spec.md E7', 'src/a.spec.md')).toBe('b.spec.md names no spec or file')
 		expect(why('ab.spec.md E7', 'src/a.spec.md')).toBeUndefined()
 	})
+	it('E3: a qualifier with folders matches the whole path, not its file name alone', () => {
+		put('src/a.spec.md', '---\nimplements:\n  - ../.agents/spec/README.md\n---\n\n# A\n')
+		put('src/b.spec.md', holding('E4'))
+		expect(why('nowhere/b.spec.md E4', 'src/a.spec.md')).toBe('nowhere/b.spec.md names no spec or file')
+		expect(why('src/b.spec.md E4', 'src/a.spec.md')).toBeUndefined()
+	})
 	it('E4: a path resolves when the file exists under the package root', () => {
 		expect(why('src/a.ts')).toBeUndefined()
 		expect(why('src/missing.ts')).toBe('src/missing.ts is no file under the package root')
+	})
+	it('E4: a path that starts with ../ resolves relative to the package root', () => {
+		const outside = join(dirname(root), `${root.split('/').pop()}-outside.md`)
+		writeFileSync(outside, '# outside\n')
+		try {
+			expect(why(`../${outside.split('/').pop()}`)).toBeUndefined()
+			expect(why('../no-such-file.md')).toBe('../no-such-file.md is no file under the package root')
+		} finally {
+			rmSync(outside, { force: true })
+		}
 	})
 	it('E4: a folder is no file, so a path that names one has the reason', () => {
 		expect(why('src/')).toBe('src/ is no file under the package root')

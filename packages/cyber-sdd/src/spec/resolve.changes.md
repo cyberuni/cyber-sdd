@@ -26,6 +26,8 @@ Source: the cold judge's finding on `src/spec/resolve.ts` at the gate of cyber-s
 
 Source: the cold judge's finding on `src/spec/resolve.ts` at the gate of cyber-sdd#289 (F82): the piece had no functional spec. Induced from the path check at the end of `why`.
 
+Revised in revision 3 of the gate of cyber-sdd#289, on the cold judge's finding: the text said "under the package root", but the code, and `migrate.spec.md` E34, resolve a `../` path relative to the root, and `.agents/spec/README.md` cites one in `sdd.from`. The text now says a path resolves relative to the package root when the file exists there, `../` included, as the code does; the rule did not change.
+
 ## E5
 
 Source: the cold judge's finding on `src/spec/resolve.ts` at the gate of cyber-sdd#289 (F82): the piece had no functional spec. Induced from the last line of `why` and its empty check.

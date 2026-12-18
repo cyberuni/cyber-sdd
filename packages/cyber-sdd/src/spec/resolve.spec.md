@@ -45,7 +45,7 @@ flowchart TD
   I -->|E1: a decision, a finding, a commit, a reference, a URL, or Council and a date| fm[Resolves by its form, nothing fetched]
   I -->|E2: an ID, a range, or a wildcard| id[Resolves when the spec, its parent, or its children define it]
   I -->|E3: an ID qualified by a spec or a file| qf[Resolves when that spec or file defines it]
-  I -->|E4: a path| pa[Resolves when the file exists under the package root]
+  I -->|E4: a path| pa[Resolves when the file exists relative to the package root, ../ included]
   I -->|E5: anything else| no[Does not resolve, with its reason]
   I -->|E6: an ID the migration removed| rm[Does not resolve]
   S([A folder, a file, or an item])
@@ -59,7 +59,7 @@ flowchart TD
   <!-- ail id: E2; sdd.from: src/spec/resolve.ts, parent R295 -->
 - E3 (induced) an ID qualified by `parent`, a path, a file name, or the name of a spec resolves when that spec or file defines it; a qualifier that names no spec or file, and an ID that file does not define, each have a reason.
   <!-- ail id: E3; sdd.from: src/spec/resolve.ts, parent R295 -->
-- E4 (induced) a path resolves when the file exists under the package root, and has the reason that it is no file there when it does not.
+- E4 (induced) a path resolves when the file exists relative to the package root, a path that starts with `../` included, and has the reason that it is no file there when it does not.
   <!-- ail id: E4; sdd.from: src/spec/resolve.ts, parent R295 -->
 - E5 (induced) an item that is none of these, or is empty, has the reason that it is neither an ID, a path, a decision, a commit, a reference, a URL, nor a Council date, or that it is empty.
   <!-- ail id: E5; sdd.from: src/spec/resolve.ts, parent R295 -->

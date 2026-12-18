@@ -110,7 +110,9 @@ export function makeResolver(root: string, removed: ReadonlyMap<string, Readonly
 		// A name or a path matches whole path parts: `b.spec.md` is `src/b.spec.md`, and is not `src/ab.spec.md` (E3).
 		return specs().filter((p) => {
 			const rel = relative(root, p).split('\\').join('/')
-			return basename(p) === basename(q) || basename(p) === `${q}.spec.md` || rel === q || rel.endsWith(`/${q}`)
+			if (q.includes('/'))
+				return rel === q || rel.endsWith(`/${q}`) || rel === `${q}.spec.md` || rel.endsWith(`/${q}.spec.md`)
+			return basename(p) === q || basename(p) === `${q}.spec.md`
 		})
 	}
 	const idResolves = (id: string, files: string[]): boolean => {

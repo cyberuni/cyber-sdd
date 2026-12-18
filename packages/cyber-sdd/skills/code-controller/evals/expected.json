@@ -1,14 +1,14 @@
 {
 	"version": 2,
 	"skill": "code-controller",
-	"at": "2026-12-18T19:26:12.160Z",
+	"at": "2026-12-18T21:23:47.915Z",
 	"verification": "skill-design.aspects.verification from repo",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "not run: the test ran with --no-baseline",
 	"model": "mid",
 	"judge": "mid",
-	"cost": 21.919,
+	"cost": 21.8346,
 	"totalRuns": 165,
 	"totalsFrom": {
 		"runs": [
@@ -17,7 +17,7 @@
 			"2026-12-15T06:52:53.709Z",
 			"2026-12-15T06:57:05.918Z",
 			"2026-12-18T18:57:19.543Z",
-			"2026-12-18T19:26:12.160Z"
+			"2026-12-18T21:23:47.915Z"
 		],
 		"entries": 55
 	},
@@ -52,7 +52,7 @@
 		"C16": "it has no rubric; run `/skill fix`"
 	},
 	"reported": {
-		"scripts": "sha256:ddba9739b2b7decb0d2b213dc152d8b1cdebe42f43e8571727c98d4ded8b7f31",
+		"scripts": "sha256:dc67bb9e597ff4da3545a87bcde22c899137b2a6840e632f7c3756cb96c943b6",
 		"harness": "claude-code",
 		"verification": "skill-design.aspects.verification from repo"
 	},
@@ -1684,28 +1684,28 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.4704,
-					"max": 0.1606,
-					"input": 536217,
-					"output": 8919,
-					"durationMs": 96956
+					"total": 0.4923,
+					"max": 0.1742,
+					"input": 577744,
+					"output": 9495,
+					"durationMs": 98508
 				}
 			},
-			"at": "2026-12-18T19:26:12.160Z",
+			"at": "2026-12-18T21:23:47.915Z",
 			"hashes": {
-				"case": "sha256:187e66592780e4bddd16974fb25a11efc14c9a92be77e3e4316bc3e7abe4693b",
+				"case": "sha256:9727be7f9568da7feda3cef045be3f1a98983ab296907aa2af6e605058852e8e",
 				"scope": "sha256:069fc4c2b40ce32e9baceb8c8bb445fd11da1f3d3e9ddfb6401221ccc23de5a0"
 			}
 		},
 		"write-revises-record-paragraph": {
 			"scope": "root",
 			"status": "pass",
-			"passed": 3,
+			"passed": 2,
 			"ran": 3,
 			"criteria": {
 				"C25": {
 					"status": "pass",
-					"passed": 3,
+					"passed": 2,
 					"ran": 3
 				}
 			},
@@ -1714,16 +1714,16 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.4439,
-					"max": 0.1485,
-					"input": 410947,
-					"output": 4154,
-					"durationMs": 86857
+					"total": 0.3376,
+					"max": 0.1129,
+					"input": 410474,
+					"output": 3507,
+					"durationMs": 65296
 				}
 			},
-			"at": "2026-12-18T18:57:19.543Z",
+			"at": "2026-12-18T21:23:47.915Z",
 			"hashes": {
-				"case": "sha256:6a8334d70ac66aaa1a9b42ba28801e82d1e6ce5b8d245c9c8ba3f9f91f94c280",
+				"case": "sha256:a3e965e2e8851083c2d97549d887a0fd166390713bb300b5b11e707689d96bf4",
 				"scope": "sha256:069fc4c2b40ce32e9baceb8c8bb445fd11da1f3d3e9ddfb6401221ccc23de5a0"
 			}
 		},

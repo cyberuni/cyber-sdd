@@ -1,0 +1,171 @@
+# Changes
+
+The record of the statements of `migrate.spec.md` (parent R292).
+
+## A1
+
+Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q67 O185)
+
+## A2
+
+Record before 2026-12-18: (induced, from parent R283)
+
+## UC1.1
+
+Record before 2026-12-18: (assumed, from parent R283)
+
+## UC2.1
+
+Record before 2026-12-18: (assumed, from parent R283)
+
+## UC2.2
+
+Record before 2026-12-18: (assumed, from parent R283)
+
+## UC2.3
+
+Record before 2026-12-18: (assumed, from parent R283)
+
+## E1
+
+Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q67 O185, parent R283)
+
+## E2
+
+Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q67 O185, revised by the Council 2026-12-18, cyber-sdd#289 Q102 O258, cyber-sdd#289 Q116 O292, parent R283)
+
+## E3
+
+Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q67 O185, parent R283)
+
+## E4
+
+Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q65 O189, cyber-sdd#289 Q64 O178, parent R279, R280, revised by the agent, cyber-sdd#289 round 5 J251)
+
+## E5
+
+Record before 2026-12-18: (directed, the Council, revised by the Council 2026-12-18, cyber-sdd#289 Q102 O258, cyber-sdd#289 Q103 O261, cyber-sdd#289 F54, cyber-sdd#289 Q71 P24, cyber-sdd#289 Q72 O197, revised by the Council 2026-12-17, cyber-sdd#289 Q96 O243, revised by the Council 2026-12-17, cyber-sdd#289 Q99 O252, revised by the agent, cyber-sdd#289 round 8 J272, parent R287)
+
+## E6
+
+Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q71 P24, cyber-sdd#289 Q89 O222, parent R287)
+
+## E7
+
+Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q71 P24, revised by the Council 2026-12-18, cyber-sdd#289 Q102 O258, cyber-sdd#289 F51, cyber-sdd#289 F55, parent R287)
+
+## E8
+
+Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q64 O178, parent R280)
+
+## E9
+
+Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q70 O195, revised by the Council 2026-12-18, cyber-sdd#289 Q105 O265, parent R286)
+
+## E10
+
+Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q125 O315, parent R282, R283)
+
+## E11
+
+Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q73 O202, cyber-sdd#289 Q89 O222, parent R288)
+
+## E13
+
+Record before 2026-12-18: (directed, the Council, cyber-sdd#289 P25, parent R289)
+
+## E14
+
+Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q68 O188, parent R284)
+
+## E15
+
+Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q69 O192, parent R285)
+
+## E16
+
+Record before 2026-12-18: (assumed, from parent R283)
+
+## E17
+
+Record before 2026-12-18: (assumed, from parent R199)
+
+## E18
+
+Record before 2026-12-18: (assumed, from parent R283)
+
+## E19
+
+Record before 2026-12-18: (directed, the Council 2026-12-17, cyber-sdd#289 Q67 O185, cyber-sdd#289 Q74 O203, revised by the Council 2026-12-18, cyber-sdd#289 F52, parent R283, R199)
+
+## E20
+
+Record before 2026-12-18: (directed, the Council 2026-12-17, cyber-sdd#289 Q67 O185, parent R283)
+
+## E21
+
+Record before 2026-12-18: (directed, the Council 2026-12-17, cyber-sdd#289 Q67 O185, parent R283, R199)
+
+## E22
+
+Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q125 O315, parent R282)
+
+## E23
+
+Record before 2026-12-18: (assumed, from parent R283)
+
+## E24
+
+Record before 2026-12-18: (directed, the Council 2026-12-17, cyber-sdd#289 Q89 O222, parent R292, R287, R288, revised by the agent, cyber-sdd#289 round 5 J249)
+
+## E25
+
+Record before 2026-12-18: (directed, the Council 2026-12-17, cyber-sdd#289 Q89 O222, parent R292, R283, `statement.spec.md` E13)
+
+## E26
+
+Record before 2026-12-18: (directed, the Council 2026-12-17, cyber-sdd#289 Q93 O238, parent R283, revised by the agent, cyber-sdd#289 round 5 J250)
+
+## E27
+
+Record before 2026-12-18: (assumed, from parent R283)
+
+## E28
+
+Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q109 O273, cyber-sdd#289 Q116 O292, J277, parent R287, R294)
+
+## E29
+
+Record before 2026-12-18: (directed, the Council 2026-12-18, cyber-sdd#289 Q123 O311, parent R199, R292)
+
+## E30
+
+Record before 2026-12-18: (directed, the Council 2026-12-18, cyber-sdd#289 Q123 O311, parent R283)
+
+## E31
+
+Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q120 O304, cyber-sdd#289 Q121 O307, cyber-sdd#289 Q126 O317, parent R283) Folded from its text: (approved, directed, tentative, induced, assumed, parent K2).
+
+## E32
+
+Record before 2026-12-18: (directed, the Council 2026-12-18, cyber-sdd#289 Q113 O285, cyber-sdd#289 Q116 O292, parent R295)
+
+## E33
+
+Record before 2026-12-18: (directed, the Council 2026-12-18, cyber-sdd#289 Q113 O285, cyber-sdd#289 Q114 O288, cyber-sdd#289 Q116 O292, parent R283, R287)
+
+## E34
+
+Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q110 O276, parent R287)
+
+## E35
+
+Placed by the agent when the review of the first migration found that Q120 O304: the heading takes its state from its field bullets, and its sources from them too (cyber-sdd#289 F83, the Council's brief of 2026-12-18).
+
+## E36
+
+Placed by the agent when the review of the first migration found that Q121 O307: an extension with no state takes its Extensions bullet (cyber-sdd#289 F83, the Council's brief of 2026-12-18).
+
+## E37
+
+Placed by the agent when the review of the first migration found that F83: `ail` reads an item annotation as the last line of the item (cyber-sdd#289 F83, the Council's brief of 2026-12-18).

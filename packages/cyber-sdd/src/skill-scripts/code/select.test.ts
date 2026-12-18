@@ -3,7 +3,6 @@ import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { migrated } from '../../spec/migrated.js'
 
 const script = resolve(import.meta.dirname, '../../../skills/code-controller/scripts/select.mjs')
 
@@ -97,7 +96,7 @@ describe('select.mjs', () => {
 			expect(r.err).toContain('.agents/spec/demo/realization.md:9: not an edge line')
 		}
 	})
-	it.skipIf(!migrated)('this package: its realizations read, so the real parent#R7 selects its tests', () => {
+	it('this package: its realizations read, so the real parent#R7 selects its tests', () => {
 		const r = spawnSync(process.execPath, [script, 'parent#R7'], {
 			encoding: 'utf8',
 			cwd: resolve(import.meta.dirname, '../../..'),

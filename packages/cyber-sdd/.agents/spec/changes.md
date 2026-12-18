@@ -1,0 +1,1867 @@
+# Changes
+
+The record of the statements of `README.md` and `realization.md` (parent R292).
+
+## K1
+
+Record before 2026-12-18: (directed)
+
+## K2
+
+Record before 2026-12-18: (approved, revised by the Council, Q131 O170, 2026-12-03, revised by the Council 2026-12-18, cyber-sdd#289 Q118 O301, "It indicates the weight of the statement", revised by the Council 2026-12-18, cyber-sdd#289 Q125 O315, revised by the Council 2026-12-18, cyber-sdd#289 Q126 O317, revised by the agent, cyber-sdd#289 round 16 J368)
+
+## K3
+
+Record before 2026-12-18: (directed)
+
+## K4
+
+Record before 2026-12-18: (approved, revised by the Council, Q131 O170, 2026-12-03)
+
+## K5
+
+Record before 2026-12-18: (approved, revised by the Council, cyber-sdd#289 Q95 O241, 2026-12-17, revised by the Council 2026-12-17, cyber-sdd#289 Q99 O252)
+
+## K6
+
+Record before 2026-12-18: (directed)
+
+## K7
+
+Record before 2026-12-18: (approved, revised by the Council 2026-12-18, cyber-sdd#289 Q118 O301, revised by the Council 2026-12-18, cyber-sdd#289 Q125 O315)
+
+## K8
+
+Record before 2026-12-18: (directed)
+
+## K9
+
+Record before 2026-12-18: (approved, revised by the Council, F18 and P30, 2026-11-30; revised by the Council 2026-12-13, F5; revised by the Council 2026-12-14, Q19 O50)
+
+## K10
+
+Record before 2026-12-18: (approved)
+
+## K11
+
+Record before 2026-12-18: (approved, revised by the Council, Q153 O166, 2026-12-03)
+
+## K13
+
+Record before 2026-12-18: (approved, revised by the Council, P30, 2026-11-30, and Q137 O136, 2026-12-03)
+
+## K14
+
+Record before 2026-12-18: (directed, the Council 2026-12-09, Q230 O354, Q231 O357, O362, Q233; revised by the Council 2026-12-13, Q214 O11)
+
+## K15
+
+Record before 2026-12-18: (approved, the Council 2026-12-13, plan P8: "Lift the producer and judge definitions out of the draft `criteria-governance.md` into the root design spec")
+
+## K16
+
+Record before 2026-12-18: (approved, the Council 2026-12-13, plan P8, P2, P3: "A cold subagent that did not write the work ... never edits, and it never sees the Write's reasoning"; serves K15)
+
+## K17
+
+Record before 2026-12-18: (approved, the Council 2026-12-13, plan P1: "One bar, two readers, per reference")
+
+## K18
+
+Record before 2026-12-18: (induced, from [`src/verdicts/check.spec.md`](../../src/verdicts/check.spec.md) E9, E10)
+
+## K19
+
+Record before 2026-12-18: (induced, from R221, R222, R240, R242)
+
+## K20
+
+Record before 2026-12-18: (directed, the Council 2026-12-08, Q205 O299, Q210 O304; revised by an agent from the Council's decision 2026-12-14, F4; from R226)
+
+## K21
+
+Record before 2026-12-18: (directed, the Council 2026-12-08, Q205 O299, Q210 O304; from R226)
+
+## K22
+
+Record before 2026-12-18: (induced, from [`skills/implement-workflow/implement-workflow.spec.md`](../../skills/implement-workflow/implement-workflow.spec.md#hand-off))
+
+## K23
+
+Record before 2026-12-18: (induced, from R257, UC16, [`skills/sdd/sdd.spec.md`](../../skills/sdd/sdd.spec.md) E136)
+
+## K24
+
+Record before 2026-12-18: (induced, from R222, R226)
+
+## K25
+
+Record before 2026-12-18: (induced, from R226)
+
+## K26
+
+Record before 2026-12-18: (induced, from [session](session/README.md))
+
+## K27
+
+Record before 2026-12-18: (induced, from [ADR-0037](../../../../docs/adr/0037-sdd-v2-keeps-design-spec-and-functional-spec.md))
+
+## K28
+
+Record before 2026-12-18: (induced, from R222, R268, K24)
+
+## K29
+
+Record before 2026-12-18: (induced, from UC1 to UC5, R190)
+
+## K30
+
+Record before 2026-12-18: (induced, from K9, K18, R172, R173, R177, R253, [`src/verdicts/check.spec.md`](../../src/verdicts/check.spec.md))
+
+## K31
+
+Record before 2026-12-18: (induced, from R105, R117, R248)
+
+## G11
+
+Record before 2026-12-18: (approved, the Council)
+
+## G1
+
+Record before 2026-12-18: (directed, A1)
+
+## G2
+
+Record before 2026-12-18: (directed, A1)
+
+## G3
+
+Record before 2026-12-18: (directed, A1)
+
+## G4
+
+Record before 2026-12-18: (assumed, A1)
+
+## G5
+
+Record before 2026-12-18: (directed, A1)
+
+## G6
+
+Record before 2026-12-18: (directed, A1)
+
+## G7
+
+Record before 2026-12-18: (approved, A1)
+
+## G8
+
+Record before 2026-12-18: (directed, A1, A4)
+
+## G13
+
+Record before 2026-12-18: (induced, A1, from issue [cyber-sdd#268](https://github.com/cyberuni/cyber-sdd/issues/268), R245 to R253)
+
+## G14
+
+Record before 2026-12-18: (approved, the Council 2026-12-13, Q14 O32; A5, from R220, R224, R239)
+
+## G15
+
+Record before 2026-12-18: (approved, the Council 2026-12-13, Q14 O32; A6, from R226, R257)
+
+## G16
+
+Record before 2026-12-18: (approved, the Council 2026-12-13, O38; A7, from R213, R223, R244)
+
+## N1
+
+Record before 2026-12-18: (directed)
+
+## N2
+
+Record before 2026-12-18: (directed)
+
+## N3
+
+Record before 2026-12-18: (directed)
+
+## N5
+
+Record before 2026-12-18: (directed)
+
+## N6
+
+Record before 2026-12-18: (directed)
+
+## N7
+
+Record before 2026-12-18: (directed)
+
+## N8
+
+Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q68 O188, cyber-sdd#289 Q63 O176)
+
+## N9
+
+Record before 2026-12-18: (directed, the Council 2026-12-18, cyber-sdd#289 Q115 O290, revised by the agent, cyber-sdd#289 round 11 J317, round 13 J350, confirmed by the Council 2026-12-18, cyber-sdd#289 Q124 O313)
+
+## N10
+
+Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q86 O216, revised by the agent, cyber-sdd#289 round 11 J328, confirmed by the Council 2026-12-18, cyber-sdd#289 Q124 O313)
+
+## A1
+
+Record before 2026-12-18: (directed)
+
+## A4
+
+Record before 2026-12-18: (assumed)
+
+## A5
+
+Record before 2026-12-18: (approved, the Council 2026-12-13, Q14 O32; from R220, R224)
+
+## A6
+
+Record before 2026-12-18: (directed, the Council 2026-12-13, Q14 O32: "for UC16, I think A6 "never invokes the plugin" is off. You can say A6 doesn't invoke the main work of the plugin (sdd create etc.), but it does interact with the plugin to get that tracking info."; from R226, R257)
+
+## A7
+
+Record before 2026-12-18: (approved, the Council 2026-12-13, O38; from R213, R223, R244)
+
+## UC1.1
+
+Record before 2026-12-18: (approved)
+
+## UC1.2
+
+Record before 2026-12-18: (approved, G7)
+
+## UC1.3
+
+Record before 2026-12-18: (approved)
+
+## UC1.4
+
+Record before 2026-12-18: (approved, G7; revised by the Council, F26, 2026-11-30)
+
+## UC1.5
+
+Record before 2026-12-18: (directed, G6)
+
+## UC1.7
+
+Record before 2026-12-18: (directed, revised by the Council 2026-12-14, Q26 O67)
+
+## UC1.8
+
+Record before 2026-12-18: (approved, renumbered from UC1.6 by the Council 2026-12-08, Q171 O199)
+
+## UC2.1
+
+Record before 2026-12-18: (induced, from G7)
+
+## UC2.2
+
+Record before 2026-12-18: (induced, from G7)
+
+## UC2.3
+
+Record before 2026-12-18: (induced, from K7)
+
+## UC2.4
+
+Record before 2026-12-18: (approved)
+
+## UC2.5
+
+Record before 2026-12-18: (assumed)
+
+## UC2.6
+
+Record before 2026-12-18: (induced, from UC1.4)
+
+## UC2.7
+
+Record before 2026-12-18: (assumed)
+
+## UC3.1
+
+Record before 2026-12-18: (induced, from G7)
+
+## UC3.2
+
+Record before 2026-12-18: (directed)
+
+## UC3.3
+
+Record before 2026-12-18: (approved)
+
+## UC3.4
+
+Record before 2026-12-18: (induced, from K7, R180)
+
+## UC3.5
+
+Record before 2026-12-18: (directed)
+
+## UC3.6
+
+Record before 2026-12-18: (assumed)
+
+## UC3.7
+
+Record before 2026-12-18: (assumed)
+
+## UC3.8
+
+Record before 2026-12-18: (assumed)
+
+## UC3.9
+
+Record before 2026-12-18: (assumed, modeled on UC3.1)
+
+## UC4.1
+
+Record before 2026-12-18: (assumed)
+
+## UC4.2
+
+Record before 2026-12-18: (assumed)
+
+## UC4.3
+
+Record before 2026-12-18: (assumed)
+
+## UC4.4
+
+Record before 2026-12-18: (assumed)
+
+## UC5.1
+
+Record before 2026-12-18: (induced, from G7)
+
+## UC5.2
+
+Record before 2026-12-18: (assumed)
+
+## UC5.3
+
+Record before 2026-12-18: (approved)
+
+## UC5.4
+
+Record before 2026-12-18: (assumed)
+
+## UC5.5
+
+Record before 2026-12-18: (assumed)
+
+## UC14.2
+
+Record before 2026-12-18: (no parenthesis of its own, its state and its sources taken from its Extensions bullet, cyber-sdd#289 Q121 O307)
+
+## UC14.3
+
+Record before 2026-12-18: (no parenthesis of its own, its state and its sources taken from its Extensions bullet, cyber-sdd#289 Q121 O307)
+
+## UC14.4
+
+Record before 2026-12-18: (directed, the Council 2026-12-14, Q27 O77)
+
+## UC15.1
+
+Record before 2026-12-18: (no parenthesis of its own, its state and its sources taken from its Extensions bullet, cyber-sdd#289 Q121 O307)
+
+## UC15.2
+
+Record before 2026-12-18: (no parenthesis of its own, its state and its sources taken from its Extensions bullet, cyber-sdd#289 Q121 O307)
+
+## UC15.5
+
+Record before 2026-12-18: (induced, from R259)
+
+## UC15.6
+
+Record before 2026-12-18: (assumed)
+
+## UC15.7
+
+Record before 2026-12-18: (induced, from [`src/verdicts/config.spec.md`](../../src/verdicts/config.spec.md) UC1, UC2.1)
+
+## UC16.1
+
+Record before 2026-12-18: (no parenthesis of its own, its state and its sources taken from its Extensions bullet, cyber-sdd#289 Q121 O307)
+
+## UC16.2
+
+Record before 2026-12-18: (no parenthesis of its own, its state and its sources taken from its Extensions bullet, cyber-sdd#289 Q121 O307)
+
+## UC16.3
+
+Record before 2026-12-18: (assumed)
+
+## UC16.4
+
+Record before 2026-12-18: (induced, from R277)
+
+## UC17.1
+
+Record before 2026-12-18: (no parenthesis of its own, its state and its sources taken from its Extensions bullet, cyber-sdd#289 Q121 O307)
+
+## UC17.2
+
+Record before 2026-12-18: (no parenthesis of its own, its state and its sources taken from its Extensions bullet, cyber-sdd#289 Q121 O307)
+
+## R1
+
+Record before 2026-12-18: (approved, G11; revised by the Council, Q131 O170, 2026-12-03; the cause row revised by the Council, O409, 2026-12-10)
+
+## R2
+
+Record before 2026-12-18: (tentative, "I assume", G11)
+
+## R3
+
+Record before 2026-12-18: (approved, G11; revised by the Council 2026-12-17, cyber-sdd#289 Q89 O222)
+
+## R4
+
+Record before 2026-12-18: (approved, G11)
+
+## R5
+
+Record before 2026-12-18: (approved, G11)
+
+## R53
+
+Record before 2026-12-18: (induced, from UC*, G7, K7)
+
+## R55
+
+Record before 2026-12-18: (induced, from UC*, G8, K2)
+
+## R56
+
+Record before 2026-12-18: (directed, from UC*, K2, K7; revised by the Council 2026-12-17, cyber-sdd#289 Q89 O222, placed directed by the Council 2026-12-17, cyber-sdd#289 Q100 O253)
+
+## R57
+
+Record before 2026-12-18: (induced, from UC*, K10, G6)
+
+## R60
+
+Record before 2026-12-18: (tentative, "likely too strict", "I'm even thinking"; revised by an agent with evidence: it conflicted with the approved R61; wording revised by the agent to follow cyber-sdd#289 Q125 O315, retired statements removed, and cyber-sdd#289 round 14 J356, round 16 J369; from UC2, G2)
+
+## R300
+
+Record before 2026-12-18: (tentative, split from R60 by the agent, cyber-sdd#289 round 16 J369; from UC2, G2, R60)
+
+## R61
+
+Record before 2026-12-18: (approved, from UC2, G2, G7)
+
+## R62
+
+Record before 2026-12-18: (approved, revised by the Council, Q131 O170, 2026-12-03; from UC*, G8, G11)
+
+## R67
+
+Record before 2026-12-18: (approved, from UC*, G7)
+
+## R179
+
+Record before 2026-12-18: (directed, the Council 2026-12-01, Q108; serves R67)
+
+## R180
+
+Record before 2026-12-18: (directed, the Council 2026-12-01, F36; revised by the Council, Q152 O164, 2026-12-03; revised by the Council 2026-12-14, Q18 O47; from UC2.3, UC3.4, K5, K7)
+
+## R187
+
+Record before 2026-12-18: (directed, the Council 2026-12-01, Q126: "they can be both. The intent is what Council focus on, and the intent can be used as criteria as is if the message is clear"; the Council's follow-up: "We can recite it, and especially if we go through use cases -> decision graph -> criteria"; serves R1; from UC*, G11; the Council 2026-12-13, Q13 O28)
+
+## R199
+
+Record before 2026-12-18: (directed, agent choice accepted, Q135 D14; revised by the Council, cyber-sdd#289 Q64 O178, cyber-sdd#289 Q65 O189, cyber-sdd#289 Q86 O216, cyber-sdd#289 Q89 O222, revised by the agent, cyber-sdd#289 round 12 J337, revised by the Council 2026-12-18, cyber-sdd#289 Q117 O303, revised by the agent, cyber-sdd#289 round 13 J347, revised by the Council 2026-12-18, cyber-sdd#289 Q123 O311, revised by the agent, cyber-sdd#289 round 14 J355, round 15 J366; serves K1, R55; from UC*, G8, A4)
+
+## R200
+
+Record before 2026-12-18: (directed, agent choice accepted, Q135 D15; serves R191; from UC*, G8, A4)
+
+## R279
+
+Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q65 O189, revised by the Council 2026-12-18, cyber-sdd#289 Q118 O301, revised by the Council 2026-12-18, cyber-sdd#289 Q125 O315, revised by the agent, cyber-sdd#289 round 16 J375; serves R199, K2; from UC*, G8, A4)
+
+## R280
+
+Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q64 O178, revised by the Council 2026-12-17, cyber-sdd#289 Q89 O222, revised by the agent, cyber-sdd#289 round 13 J350, revised by the Council 2026-12-18, cyber-sdd#289 Q123 O311, revised by the agent, cyber-sdd#289 round 14 J358; serves R199, K1; from UC*, G8, A4)
+
+## R281
+
+Record before 2026-12-18: (directed, the Council, cyber-sdd#289 P25; serves R199; from UC*, G8, A4)
+
+## R289
+
+Record before 2026-12-18: (directed, the Council, cyber-sdd#289 P25, revised by the agent, cyber-sdd#289 round 5 J246, revised by the agent, cyber-sdd#289 round 12 J337, confirmed by the Council 2026-12-18, cyber-sdd#289 Q124 O313; serves R281; from UC*, G8, A4)
+
+## R282
+
+Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q66 O183, revised by the Council 2026-12-18, cyber-sdd#289 Q104 O263, cyber-sdd#289 Q110 O276, revised by the agent, cyber-sdd#289 round 9 J289, revised by the Council 2026-12-18, cyber-sdd#289 Q114 O288, revised by the agent, cyber-sdd#289 round 10 J301, revised by the Council 2026-12-18, cyber-sdd#289 Q116 O292, revised by the agent, cyber-sdd#289 round 12 J341, confirmed by the Council 2026-12-18, cyber-sdd#289 Q124 O313, revised by the Council 2026-12-18, cyber-sdd#289 Q125 O315, revised by the agent, cyber-sdd#289 round 14 J353 J358, round 15 J361 J365; serves R199, R60; from UC*, G8, A4)
+
+## R283
+
+Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q67 O185, revised by the Council 2026-12-18, cyber-sdd#289 Q115 O290, revised by the agent, cyber-sdd#289 round 11 J317, round 13 J343, revised by the Council 2026-12-18, cyber-sdd#289 Q125 O315, revised by the agent, cyber-sdd#289 round 14 J354 J355 J359, round 15 J362 J363, from cyber-sdd#289 Q120 O304, cyber-sdd#289 Q121 O307, cyber-sdd#289 Q126 O317, round 16 J372 J373; serves R199; from UC*, G8, A4)
+
+## R299
+
+Record before 2026-12-18: (induced, from `src/spec/statement.ts`, revised by the agent, cyber-sdd#289 round 11 J329, revised by the agent, cyber-sdd#289 round 12 J338; serves R283; from UC*, G8, A4)
+
+## R284
+
+Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q68 O188, cyber-sdd#289 Q63 O176, revised by the agent, cyber-sdd#289 round 13 J351; serves R199; from UC*, G8, A4)
+
+## R285
+
+Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q69 O192; serves R199, R195; from UC*, G8, A4)
+
+## R286
+
+Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q70 O195; serves R199; from UC*, G8, A4)
+
+## R287
+
+Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q71 P24, cyber-sdd#289 Q72 O197, revised by the Council 2026-12-17, cyber-sdd#289 Q89 O222, revised by the Council 2026-12-17, cyber-sdd#289 Q96 O243, revised by the Council 2026-12-17, cyber-sdd#289 Q99 O252, revised by the agent, cyber-sdd#289 round 8 J272, revised by the Council 2026-12-18, cyber-sdd#289 Q102 O258, cyber-sdd#289 Q103 O261, cyber-sdd#289 Q109 O273, cyber-sdd#289 Q110 O276, cyber-sdd#289 Q113 O285, cyber-sdd#289 Q114 O288, revised by the agent, cyber-sdd#289 round 10 J294 J300, revised by the Council 2026-12-18, cyber-sdd#289 Q116 O292, revised by the agent, cyber-sdd#289 round 11 J327, revised by the agent, cyber-sdd#289 round 12 J333 J335, revised by the Council 2026-12-18, cyber-sdd#289 Q125 O315, revised by the agent, cyber-sdd#289 round 15 J364, round 16 J374; serves R280; from UC*, G8, A4)
+
+## R295
+
+Record before 2026-12-18: (directed, the Council 2026-12-18, cyber-sdd#289 Q113 O285, revised by the agent, cyber-sdd#289 round 9 J280, revised by the agent, cyber-sdd#289 round 10 J298, revised by the agent, cyber-sdd#289 round 11 J313, revised by the agent, cyber-sdd#289 round 12 J332 J339, confirmed by the Council 2026-12-18, cyber-sdd#289 Q124 O313, revised by the agent, cyber-sdd#289 round 16 J376; serves R287, R3; from UC*, G8, A4)
+
+## R288
+
+Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q73 O202, revised by the Council 2026-12-17, cyber-sdd#289 Q89 O222, revised by the Council 2026-12-18, cyber-sdd#289 Q125 O315, revised by the agent, cyber-sdd#289 round 15 J364; serves R280; from UC*, G8, A4)
+
+## R291
+
+Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q84 O210, revised by the Council 2026-12-17, cyber-sdd#289 Q89 O222, revised by the agent, cyber-sdd#289 round 5 J248, revised by the agent, cyber-sdd#289 round 6 J265, revised by the agent, cyber-sdd#289 round 10 J301, revised by the agent, cyber-sdd#289 round 11 J325 J326, revised by the agent, cyber-sdd#289 round 12 J333, confirmed by the Council 2026-12-18, cyber-sdd#289 Q124 O313, revised by the agent, cyber-sdd#289 round 13 J345, revised by the Council 2026-12-18, cyber-sdd#289 Q125 O315, revised by the agent, cyber-sdd#289 round 16 J370; serves R199, R252; from UC*, G8, A4)
+
+## R292
+
+Record before 2026-12-18: (directed, the Council 2026-12-17, cyber-sdd#289 Q89 O222, revised by the agent, cyber-sdd#289 round 5 J249, revised by the Council 2026-12-18, cyber-sdd#289 Q125 O315, revised by the agent, cyber-sdd#289 round 14 J355, revised by the agent, cyber-sdd#289 round 16 J371; serves R199, R3; from UC*, G8, A4)
+
+## R293
+
+Record before 2026-12-18: (directed, the Council 2026-12-17, cyber-sdd#289 Q89 O222, revised by the agent, cyber-sdd#289 round 5 J243 J245 J246, revised by the agent, cyber-sdd#289 round 7 J268, revised by the agent, cyber-sdd#289 round 8 J275, revised by the Council 2026-12-18, cyber-sdd#289 Q117 O303; serves R292, R56; from UC*, G8, A4)
+
+## R294
+
+Record before 2026-12-18: (directed, the Council 2026-12-17, cyber-sdd#289 Q89 O222, revised by the Council 2026-12-18, cyber-sdd#289 Q109 O273, cyber-sdd#289 Q116 O292; serves R199; from UC*, G8, A4)
+
+## R13
+
+Record before 2026-12-18: (approved, from UC1.8, G6)
+
+## R58
+
+Record before 2026-12-18: (induced, from UC*, K9)
+
+## R65
+
+Record before 2026-12-18: (directed, P26, confirmed by the Council, Q77, 2026-11-30; its design-criterion clause from the Council's decisions P28 and O72, 2026-11-30, and O157 and O158, 2026-12-03; revised by the Council 2026-12-13, plan P2, confirmed by the Council 2026-12-13, O8; from UC*, G6, K9)
+
+## R68
+
+Record before 2026-12-18: (directed, from UC*, G6, K9)
+
+## R69
+
+Record before 2026-12-18: (directed, revised by the Council, F18, 2026-11-30; from UC*, G6, K9)
+
+## R112
+
+Record before 2026-12-18: (directed, F18; revised by the Council, P28 and O72, 2026-11-30, and O157 and O158, 2026-12-03, and by the Council 2026-12-13, plan P2, confirmed by the Council 2026-12-13, O8; revised by an agent from the Council's decision 2026-12-14, Q19 O50, to fix J123; serves K9; from UC*, G6, K9) Folded from its text: (directed, O72).
+
+## R172
+
+Record before 2026-12-18: (directed, the Council 2026-12-01, Q92: "add a specific `flaky` state for it so that we can identify them. If we run them specifically n times and it keep passing, we can mark it out of the `flaky` state"; and Q105, Q106; from UC1.8, G6, R203) Folded from its text: (directed, Q112). Folded from its text: (directed, Q113).
+
+## R173
+
+Record before 2026-12-18: (directed, the Council 2026-12-01, Q98: "even if the gate failed, the Council may override that and push forward ... allow other parts to fail as `known-issue`, so that they can keep the work focused on one thing. When resume working on that feature, agent should show these issues so the Council can pick them up"; and Q107; serves K9, R13)
+
+## R174
+
+Record before 2026-12-18: (directed, the Council 2026-12-01, Q98; revised by the Council 2026-12-14, D12 O82; serves R112, R173)
+
+## R176
+
+Record before 2026-12-18: (directed, the Council 2026-12-01, Q93 O86; serves R13; from UC1.8, G6)
+
+## R177
+
+Record before 2026-12-18: (directed, the Council 2026-12-01, Q95; serves R173)
+
+## R178
+
+Record before 2026-12-18: (directed, the Council 2026-12-01, Q94; serves R167, R196)
+
+## R181
+
+Record before 2026-12-18: (directed, the Council 2026-12-01, Q109; serves R174, R173)
+
+## R182
+
+Record before 2026-12-18: (directed, the Council 2026-12-01, Q110; serves R173)
+
+## R183
+
+Record before 2026-12-18: (directed, the Council 2026-12-01, Q111: "generally yes, and when the Council invoke the controller skill (spec, implement) directly, no workflow is involved and the controller just write"; revised by the Council 2026-12-08, Q180 O217, R216; serves R173, R229)
+
+## R184
+
+Record before 2026-12-18: (directed, the Council 2026-12-01, P36: "yes, and the skill should be develop with /cyber-agentkit:skill"; revised by the Council, Q134 O133, 2026-12-03; serves R167, R70, R194)
+
+## R196
+
+Record before 2026-12-18: (directed, agent choice accepted, Q135 D11; serves R58; from UC*, G6, K9)
+
+## R197
+
+Record before 2026-12-18: (directed, agent choice accepted, Q135 D12; serves R13; from UC1.8, G6)
+
+## R198
+
+Record before 2026-12-18: (directed, agent choice accepted, Q135 D13; serves R196; from UC*, G6, K9)
+
+## R201
+
+Record before 2026-12-18: (directed, agent choice accepted, Q135 D16; serves R184; from UC*, G6, K9)
+
+## R202
+
+Record before 2026-12-18: (directed, agent choice accepted, Q135 D17; serves R184, R201; from UC*, G6, K9)
+
+## R203
+
+Record before 2026-12-18: (directed, the Council 2026-12-03, Q154 O168; serves R13, R172, R176; from UC1.8, G6)
+
+## R210
+
+Record before 2026-12-18: (directed, the Council 2026-12-03, Q157 O175; serves R13, R176, R203)
+
+## R215
+
+Record before 2026-12-18: (directed, the Council 2026-12-08, Q168 O190; serves R173, R177, R196)
+
+## R229
+
+Record before 2026-12-18: (directed, the Council 2026-12-09, Q217 O317; from UC*, G6, K9)
+
+## R113
+
+Record before 2026-12-18: (directed, P28 and P33; revised by the Council, O157 and O158, 2026-12-03; serves R112)
+
+## R167
+
+Record before 2026-12-18: (directed, the Council 2026-11-30, Q86: "The criteria IS evals for skills, and the criteria IS vitest tests for TS/JS code (or jest or bun test or storybook stories), and the criteria IS pytest tests for python code"; revised by the Council, O157 and O158, 2026-12-03; serves R112, R113)
+
+## R168
+
+Record before 2026-12-18: (directed, the Council 2026-11-30, P34: "the graph is very important to reduce the chance of ambiguous tests that flip-flop"; serves R167) Folded from its text: (induced, from [`src/edges/uncovered-edges.spec.md`](../../src/edges/uncovered-edges.spec.md) E2).
+
+## R169
+
+Record before 2026-12-18: (directed, the Council 2026-11-30, O81; serves R168)
+
+## R170
+
+Record before 2026-12-18: (directed, the Council 2026-11-30, O82; serves R168, R196)
+
+## R171
+
+Record before 2026-12-18: (directed, the Council 2026-11-30, O84; from UC*, G6)
+
+## R189
+
+Record before 2026-12-18: (directed, the Council 2026-12-03, Q140, confirmed; serves R105, R190; from UC*, G6, K9)
+
+## R190
+
+Record before 2026-12-18: (directed, the Council 2026-12-03, O157 and O158; revises R112, R113, R118, R167; serves R112, K13; from UC*, G6, K9)
+
+Removed R118, which this statement cited as `R118`: its ID is no longer in `sdd.from` or `sdd.serves` (no statement is kept as retired).
+
+## R191
+
+Record before 2026-12-18: (directed, the Council 2026-12-03, Q138; serves R190, R113, R168; from UC2, UC3, G6, K9)
+
+## R192
+
+Record before 2026-12-18: (directed, the Council 2026-12-03, Q137 O136, and its idea of 2026-12-02: "the impl controller only need to run a filtered list of check/test"; replaces R186; serves R112, K13, R184; from UC2, UC3, G6, K9)
+
+## R193
+
+Record before 2026-12-18: (directed, the Council 2026-12-03, Q151 O162; serves R190, R189; from UC*, G6, K9)
+
+## R194
+
+Record before 2026-12-18: (directed, the Council 2026-12-03, Q134 O133; serves R184, R190; from UC*, G6, K9)
+
+## R195
+
+Record before 2026-12-18: (directed, agent choice accepted, Q135 D10; serves R192; from UC*, G6, K9)
+
+## R208
+
+Record before 2026-12-18: (directed, the Council 2026-12-03, Q155 O171; revised by the Council, Q160 O178, 2026-12-04; replaces R185; serves R189, R191, R192)
+
+## R209
+
+Record before 2026-12-18: (directed, the Council 2026-12-03, Q156 O173; replaces R118; serves K2, R190)
+
+## R212
+
+Record before 2026-12-18: (directed, the Council 2026-12-04, Q160 O178; revises R208; serves R189, R191, R192, R196)
+
+## R214
+
+Record before 2026-12-18: (directed, the Council 2026-12-08, Q169 O191, amends O79; serves R167, R169)
+
+## R254
+
+Record before 2026-12-18: (directed, the Council 2026-12-13, F4b: "check:edges ok, fix it"; revised by the Council 2026-12-14, D7, D8; revised by the Council 2026-12-14, Q32 O79; revised by the Council 2026-12-18, cyber-sdd#289 Q125 O315, revised by the agent, cyber-sdd#289 round 14 J357; from UC*, G6, A1; serves R112, R190, R195)
+
+## R105
+
+Record before 2026-12-18: (approved, Q74; revised by the Council, P27 and P33, 2026-11-30; "the workflow" read by R230; from UC*, G6, G13) Folded from its text: (directed, P33).
+
+## R116
+
+Record before 2026-12-18: (directed, P27; serves R105)
+
+## R117
+
+Record before 2026-12-18: (directed, P29; revised by the Council 2026-12-08, Q186 O231; serves R105)
+
+## R230
+
+Record before 2026-12-18: (directed, the Council 2026-12-09, Q218; from UC*, G6)
+
+## R245
+
+Record before 2026-12-18: (approved, the Council 2026-12-13, plan P1: "One bar, two readers, per reference"; serves K17, R239; ADR-0038; from UC14)
+
+## R246
+
+Record before 2026-12-18: (approved, the Council 2026-12-13, plan P2; serves K9, R112, R245; ADR-0038: "each gate judged by a cold subagent ... three lenses"; revises R65, R112; from UC14)
+
+## R247
+
+Record before 2026-12-18: (approved, the Council 2026-12-13, plan P3; the Council 2026-12-13, Q212 O6: "Findings only — the spec judge returns findings, not a verdict; R116 stands unchanged"; Q214 O11: "Gate readiness on it"; revised by the Council 2026-12-14, Q27 O77; serves K16, R245, K14; ADR-0038; from UC14)
+
+## R248
+
+Record before 2026-12-18: (approved, the Council 2026-12-13, plan P4: "Oracle is always cold"; serves R105, R230; from UC14)
+
+## R278
+
+Record before 2026-12-18: (directed, the Council 2026-12-14, Q27 O77; serves K16, R246, R247; from UC14, G13)
+
+## R249
+
+Record before 2026-12-18: (approved, the Council 2026-12-13, plan P5; serves R246, R247; ADR-0016; from UC14)
+
+## R250
+
+Record before 2026-12-18: (approved, the Council 2026-12-13, plan P6; serves R246; follows v1: "encode the decision in the spec"; from UC14)
+
+## R251
+
+Record before 2026-12-18: (approved, the Council 2026-12-13, plan P7; serves R246, R54, R258; from UC14)
+
+## R274
+
+Record before 2026-12-18: (assumed, from R251, R258, `skills/code-controller/references/judge.md`; from UC14.2, G13)
+
+## R252
+
+Record before 2026-12-18: (assumed, from R250 by analogy, plan P6; from UC14)
+
+## R253
+
+Record before 2026-12-18: (induced, from R69, R246, R249, UC14)
+
+## R256
+
+Record before 2026-12-18: (directed, the Council 2026-12-13, Q8 O15: "Record one directed departure from C4/V7 under R252: the root design spec of a plugin names its skills, settings, references and files, because repositories type these names to call, customize or find its work"; serves R252, R250)
+
+## R70
+
+Record before 2026-12-18: (directed, revised by the Council 2026-12-08, Q176 O209, R216; from UC*, G1, G2, G3)
+
+## R216
+
+Record before 2026-12-18: (directed, the Council 2026-12-08, Q176 O209 and P42; revised by the Council 2026-12-08, Q181 O219; revised by the Council 2026-12-09, Q221 O332; revises R70; serves R105)
+
+## R221
+
+Record before 2026-12-18: (directed, the Council 2026-12-08, Q190, F95; revises R217; refined by R227, R231; revised by the Council 2026-12-09, Q225 O340; from UC*, G11)
+
+## R222
+
+Record before 2026-12-18: (directed, the Council 2026-12-08, Q204 O297, Q206 O300, Q207 O302; amended by R228, R241; revised by the Council 2026-12-14, Q16, Q21 O54; serves R221; from UC2, UC3, UC9, G2, G3)
+
+## R223
+
+Record before 2026-12-18: (directed, the Council 2026-12-08, Q204 O297; revises R217, R219; amended by R241; from UC17.2, G16)
+
+Removed R219, which this statement cited as `R219`: its ID is no longer in `sdd.from` or `sdd.serves` (no statement is kept as retired).
+
+## R227
+
+Record before 2026-12-18: (directed, the Council 2026-12-09, Q219 O321; refines R221; from UC*, G11)
+
+## R228
+
+Record before 2026-12-18: (directed, the Council 2026-12-09, Q215 O313; amends R222; from UC3, G3, G7)
+
+## R231
+
+Record before 2026-12-18: (directed, the Council 2026-12-09, Q220 O330; refines R221; revised by the Council 2026-12-09, Q230 O354; from UC9, UC2.4, G1)
+
+## R232
+
+Record before 2026-12-18: (directed, the Council 2026-12-09, Q224 O338; refines R231; serves R221; revised by the Council 2026-12-09, Q230 O354; revised by the Council 2026-12-14, Q23; from UC*, UC3, UC9, G1, G3)
+
+## R238
+
+Record before 2026-12-18: (directed, the Council 2026-12-09, Q230 O354; refines R231, R232; serves K14, R221; revised by the Council 2026-12-13, Q214 O11; from UC9, UC10, UC2.4, G7)
+
+## R265
+
+Record before 2026-12-18: (directed, the Council 2026-12-09, Q231 O357; split from R238; serves K14; from UC9, UC10, G7)
+
+## R266
+
+Record before 2026-12-18: (directed, the Council 2026-12-09, Q232 O361; split from R238; serves K14; from UC9, UC10, G7)
+
+## R267
+
+Record before 2026-12-18: (directed, the Council 2026-12-09, O362, Q233; split from R238; serves K14; from UC9, UC10, G7)
+
+## R175
+
+Record before 2026-12-18: (directed, the Council 2026-12-01, Q106: "add a config file for deterministic values. Instructions uses references"; the reference order from R213, Q161 O185; from UC15, UC15.1, G14)
+
+## R188
+
+Record before 2026-12-18: (directed, the Council 2026-12-03, Q132 O125; from session UC6, UC7)
+
+## R213
+
+Record before 2026-12-18: (directed, the Council 2026-12-04, O181; Q161 O185, 2026-12-04: a reference setting; Q254 O410, 2026-12-11; serves R70, R128; from UC17, UC17.1, G16)
+
+## R220
+
+Record before 2026-12-18: (directed, the Council 2026-12-08, Q197 O260, Q198; revised by the Council 2026-12-14, Q21 O54; serves R105; from UC15, G14)
+
+## R224
+
+Record before 2026-12-18: (directed, the Council 2026-12-08, Q191 O257, Q200 O267; revised by the Council 2026-12-14, Q21 O54; serves R220; from UC15, UC15.2, G14)
+
+## R239
+
+Record before 2026-12-18: (directed, the Council 2026-12-09, Q234 O367, Q236 O371, Q237; refines R224; serves R220; from UC15, G14)
+
+## R240
+
+Record before 2026-12-18: (directed, the Council 2026-12-09, Q237, Q239 O378; revised by the Council 2026-12-14, Q21 O54; refines R224, R225, R257; from UC15, G14)
+
+## R241
+
+Record before 2026-12-18: (directed, the Council 2026-12-09, Q240, Q242 O384; revises R222, R223; from UC15, G14)
+
+## R243
+
+Record before 2026-12-18: (directed, the Council 2026-12-11, Q258 O419; revised by the Council 2026-12-14, Q27 O77; serves R213, R70; from UC15, G14)
+
+## R244
+
+Record before 2026-12-18: (directed, the Council 2026-12-11, Q259 O420; serves R213; from UC17.1, G16)
+
+## R255
+
+Record before 2026-12-18: (directed, P26, confirmed by the Council, Q77, 2026-11-30; plan P2, O8, 2026-12-13; from UC*, G2, G3)
+
+## R259
+
+Record before 2026-12-18: (induced, from UC15.5, G14, [cyber-agentkit reference resolve R15, E17](https://github.com/cyber-uni/cyber-agentkit/blob/main/packages/cyber-agentkit/.agents/spec/reference/resolve/README.md), its [load steps 3 and 4](https://github.com/cyber-uni/cyber-agentkit/blob/main/packages/cyber-agentkit/skills/reference/references/load.md), `skills/implement-workflow/SKILL.md`, `skills/sdd/SKILL.md`, `skills/code-controller/SKILL.md`)
+
+## R260
+
+Record before 2026-12-18: (assumed, from UC15.6, G14)
+
+## R261
+
+Record before 2026-12-18: (induced, from UC15.7, G14, R172, R175, [`src/verdicts/config.spec.md`](../../src/verdicts/config.spec.md) UC1, UC2.1)
+
+## R263
+
+Record before 2026-12-18: (induced, from `skills/sdd/SKILL.md`, `skills/sdd/references/sdd.delegation.default.md`; serves R243; from UC15, G14)
+
+## R264
+
+Record before 2026-12-18: (approved, the Council 2026-12-14, Q24 O61; from `skills/code-controller/SKILL.md` Write step 4, which names references only for code, its tests, a skill, and a skill's evals; refines R240; from UC15, G14)
+
+## R225
+
+Record before 2026-12-18: (directed, the Council 2026-12-08, Q208, F98; revised by the Council 2026-12-14, Q16; from UC3, UC16.1, G3, G15)
+
+## R226
+
+Record before 2026-12-18: (directed, the Council 2026-12-08, Q205 O299, Q210 O304; revised by the Council 2026-12-14, Q28 O72; serves R221; from UC16, G15)
+
+## R277
+
+Record before 2026-12-18: (assumed, kept as the interim rule by the Council 2026-12-14, Q28 O72, until cyber-sdd#279 settles it; the Council 2026-12-14, F2, F3; from UC16, G15)
+
+## R273
+
+Record before 2026-12-18: (assumed, from R226, R270; revised by the Council 2026-12-14, Q28 O72; from UC16, G15)
+
+## R268
+
+Record before 2026-12-18: (directed, the Council 2026-12-08, Q205 O299, Q210 O304; split from R226; revised by the Council 2026-12-14, Q28 O72, F4, F5; serves R225, R257; from UC16.2, G15)
+
+## R269
+
+Record before 2026-12-18: (directed, the Council 2026-12-08, Q205 O299, Q210 O304; split from R226; from UC16, G15)
+
+## R270
+
+Record before 2026-12-18: (assumed, from R269; from UC16, G15)
+
+## R271
+
+Record before 2026-12-18: (assumed, from R226, R216; from UC16, G15)
+
+## R272
+
+Record before 2026-12-18: (approved, the Council 2026-12-14, Q25 O64; revised by the Council 2026-12-14, Q28 O72, F4; from R226; from UC16, G15)
+
+## R242
+
+Record before 2026-12-18: (directed, the Council 2026-12-09, Q234 O367, Q238, Q241 O382; from UC16.1, G15)
+
+## R257
+
+Record before 2026-12-18: (directed, the Council 2026-12-08, Q208, F98; from UC16.1, G15, R242)
+
+## R262
+
+Record before 2026-12-18: (assumed, from UC16.3, G15, R226, R257, R268)
+
+## R6
+
+Record before 2026-12-18: (induced, from UC1, G1)
+
+## R7
+
+Record before 2026-12-18: (induced, from UC1, G6)
+
+## R8
+
+Record before 2026-12-18: (induced, from UC1.1)
+
+## R9
+
+Record before 2026-12-18: (induced, from UC1.2, G7)
+
+## R10
+
+Record before 2026-12-18: (induced, from UC1.3)
+
+## R11
+
+Record before 2026-12-18: (induced, from UC1.5, G2)
+
+## R12
+
+Record before 2026-12-18: (induced, from UC1.5)
+
+## R14
+
+Record before 2026-12-18: (induced, from UC2, G2)
+
+## R15
+
+Record before 2026-12-18: (induced, from UC2, G2)
+
+## R16
+
+Record before 2026-12-18: (induced, from UC2, G6)
+
+## R17
+
+Record before 2026-12-18: (induced, from UC2.1, G7)
+
+## R18
+
+Record before 2026-12-18: (induced, from UC2.2, G7)
+
+## R19
+
+Record before 2026-12-18: (induced, from UC2.3, K7)
+
+## R20
+
+Record before 2026-12-18: (induced, from UC2.4, K11)
+
+## R21
+
+Record before 2026-12-18: (induced, from UC2.5)
+
+## R71
+
+Record before 2026-12-18: (assumed, from UC2.7)
+
+## R22
+
+Record before 2026-12-18: (induced, from UC3, G3)
+
+## R23
+
+Record before 2026-12-18: (induced, from UC3, G6)
+
+## R24
+
+Record before 2026-12-18: (induced, from UC3.1, G7)
+
+## R25
+
+Record before 2026-12-18: (directed, from UC3.2, UC10, G7)
+
+## R26
+
+Record before 2026-12-18: (induced, from UC3.3, K11)
+
+## R27
+
+Record before 2026-12-18: (induced, from UC3.4, R180)
+
+## R28
+
+Record before 2026-12-18: (induced, from UC3.5)
+
+## R75
+
+Record before 2026-12-18: (assumed, from UC3.6)
+
+## R76
+
+Record before 2026-12-18: (assumed, from UC3.7)
+
+## R77
+
+Record before 2026-12-18: (assumed, from UC3.8)
+
+## R276
+
+Record before 2026-12-18: (assumed, from UC3.9, G7)
+
+## R29
+
+Record before 2026-12-18: (induced, from UC4, G4)
+
+## R30
+
+Record before 2026-12-18: (induced, from UC4, G4)
+
+## R31
+
+Record before 2026-12-18: (induced, from UC4, G8, `skills/sdd/references/deprecate.md`)
+
+## R32
+
+Record before 2026-12-18: (induced, from UC4.1)
+
+## R33
+
+Record before 2026-12-18: (induced, from UC4.2)
+
+## R34
+
+Record before 2026-12-18: (induced, from UC4.3)
+
+## R72
+
+Record before 2026-12-18: (assumed, from UC4.4)
+
+## R73
+
+Record before 2026-12-18: (induced, from UC4, G4, K9)
+
+## R35
+
+Record before 2026-12-18: (induced, from UC5, G5)
+
+## R36
+
+Record before 2026-12-18: (induced, from UC5, G5)
+
+## R37
+
+Record before 2026-12-18: (induced, from UC5.1, G7)
+
+## R38
+
+Record before 2026-12-18: (induced, from UC5.2, UC3)
+
+## R39
+
+Record before 2026-12-18: (induced, from UC5.3)
+
+## R40
+
+Record before 2026-12-18: (induced, from UC5.4)
+
+## R74
+
+Record before 2026-12-18: (assumed, from UC5.5)
+
+## R54
+
+Record before 2026-12-18: (induced, from UC1.4, UC1.7, UC2.6, G7)
+
+## R78
+
+Record before 2026-12-18: (approved, the Council 2026-12-13, Q67 O13: "Keep two and three — two for test failures (R78), three for judge findings"; from UC1.7, G7)
+
+## R275
+
+Record before 2026-12-18: (directed, the Council 2026-12-14, Q26 O67; from UC1.7, G7)
+
+## R258
+
+Record before 2026-12-18: (approved, the Council 2026-12-13, Q67 O13: "three for judge findings"; from UC14.2, G13)
+
+## R59
+
+Record before 2026-12-18: (approved, from UC1, UC2, UC3, G11)
+
+## Section: SDD
+
+Record before 2026-12-18: (approved, the Council 2026-12-14, Q29) on the line "Each human in the loop gets their outcome…"
+
+## Section: Use cases
+
+Record before 2026-12-18: (directed, the Council 2026-12-09, Q226 O346) on the line "Moved from [implement](implement/README.md) with their states, IDs, and…"
+
+## UC1
+
+Record before 2026-12-18: Trigger (approved, G1)
+
+Record before 2026-12-18: Entry points (approved, R227)
+
+Record before 2026-12-18: Inputs (approved, G1)
+
+Record before 2026-12-18: Success (approved, G1, G6)
+
+## UC2
+
+Record before 2026-12-18: Trigger (induced from G2)
+
+Record before 2026-12-18: Entry points (directed, R227)
+
+Record before 2026-12-18: Inputs (induced from G2)
+
+Record before 2026-12-18: Success (induced from G2, G6)
+
+## UC3
+
+Record before 2026-12-18: Trigger (induced from G3)
+
+Record before 2026-12-18: Entry points (approved, R227)
+
+Record before 2026-12-18: Inputs (induced from G3)
+
+Record before 2026-12-18: Success (induced from G3, G6, G8)
+
+## UC4
+
+Record before 2026-12-18: Trigger (induced from G4)
+
+Record before 2026-12-18: Entry points (directed, R227)
+
+Record before 2026-12-18: Inputs (induced from G4)
+
+Record before 2026-12-18: Success (induced from G4, G8, `skills/sdd/references/deprecate.md`, which sends `code-controller` no Write)
+
+## UC5
+
+Record before 2026-12-18: Trigger (induced from G5)
+
+Record before 2026-12-18: Entry points (directed, R227)
+
+Record before 2026-12-18: Inputs (induced from G5)
+
+Record before 2026-12-18: Success (induced from G5)
+
+## UC9
+
+Record before 2026-12-18: Trigger (directed, the Council in the session of 2026-11-29)
+
+Record before 2026-12-18: Entry points (directed, the Council 2026-12-08, Q177 O211; R227)
+
+Record before 2026-12-18: Inputs (assumed, from the Trigger)
+
+Record before 2026-12-18: Success (directed, the Council in the session of 2026-11-29; R231, R238)
+
+Record before 2026-12-18: Extensions (assumed)
+
+## UC10
+
+Record before 2026-12-18: Trigger (directed, the Council in the session of 2026-11-29)
+
+Record before 2026-12-18: Entry points (directed, the Council 2026-12-08, Q177 O211; R227)
+
+Record before 2026-12-18: Inputs (assumed, from the Trigger)
+
+Record before 2026-12-18: Success (directed, the Council in the session of 2026-11-29)
+
+Record before 2026-12-18: Extensions (assumed)
+
+## UC14
+
+Record before 2026-12-18: Trigger (induced, G13, issue [cyber-sdd#268](https://github.com/cyberuni/cyber-sdd/issues/268))
+
+Record before 2026-12-18: Entry points (induced, from UC9, UC10)
+
+Record before 2026-12-18: Inputs (induced, from G13, issue [cyber-sdd#268](https://github.com/cyberuni/cyber-sdd/issues/268), source set by the Council 2026-12-18, cyber-sdd#289 Q111 O279, cyber-sdd#289 Q119 O298, revised by the agent, cyber-sdd#289 round 9 J290)
+
+Record before 2026-12-18: Success (induced, G13, from G13, issue [cyber-sdd#268](https://github.com/cyberuni/cyber-sdd/issues/268), source set by the Council 2026-12-18, cyber-sdd#289 Q111 O279, cyber-sdd#289 Q119 O298, revised by the agent, cyber-sdd#289 round 9 J290 J291)
+
+Record before 2026-12-18: Extensions (induced, G13, from G13, issue [cyber-sdd#268](https://github.com/cyberuni/cyber-sdd/issues/268), source set by the Council 2026-12-18, cyber-sdd#289 Q111 O279, cyber-sdd#289 Q119 O298, revised by the agent, cyber-sdd#289 round 9 J290)
+
+## UC15
+
+Record before 2026-12-18: Trigger (approved, the Council 2026-12-13, Q14 O32; G14, from R224, R239)
+
+Record before 2026-12-18: Entry points (approved, the Council 2026-12-13, Q14 O32; from R175, R224)
+
+Record before 2026-12-18: Inputs (approved, the Council 2026-12-13, Q14 O32; from R175, R239)
+
+Record before 2026-12-18: Success (approved, the Council 2026-12-13, Q14 O32; G14, from R220, R224, R239 to R241, R243)
+
+Record before 2026-12-18: Extensions (approved, the Council 2026-12-13, Q14 O32; G14)
+
+## UC16
+
+Record before 2026-12-18: Trigger (approved, the Council 2026-12-13, Q14 O32; G15, from R226, R257)
+
+Record before 2026-12-18: Entry points (directed, the Council 2026-12-13, Q14 O32; from R226)
+
+Record before 2026-12-18: Inputs (approved, the Council 2026-12-13, Q14 O32; revised by the Council 2026-12-14, Q28 O72; from R226)
+
+Record before 2026-12-18: Success (approved, the Council 2026-12-13, Q14 O32; G15, from R226, R257)
+
+Record before 2026-12-18: Extensions (approved, the Council 2026-12-13, Q14 O32; G15)
+
+## UC17
+
+Record before 2026-12-18: Trigger (approved, the Council 2026-12-13, O38; G16, from R213, R223, R244)
+
+Record before 2026-12-18: Entry points (approved, the Council 2026-12-13, O38; from R213, R223)
+
+Record before 2026-12-18: Inputs (approved, the Council 2026-12-13, O38; from R213, R244)
+
+Record before 2026-12-18: Success (approved, the Council 2026-12-13, O38; G16, from R213, R223, R244)
+
+Record before 2026-12-18: Extensions (approved, the Council 2026-12-13, O38; G16)
+
+## Section: The plugin's use cases
+
+Record before 2026-12-18: (directed, the Council 2026-12-09, Q226 O346) (assumed, Q226 O346) on the line "Moved from [implement](implement/README.md) with their states, IDs, and…"
+
+## R6-E1
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
+
+## R6-E2
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
+
+## R6-E3
+
+Record before 2026-12-18: (induced, from src/spec/validate.ts validate)
+
+## R6-E4
+
+Record before 2026-12-18: (induced, from src/spec/statement.ts parseStatement)
+
+## R6-E5
+
+Record before 2026-12-18: (induced, from src/spec/statement.ts lint)
+
+## R6-E6
+
+Record before 2026-12-18: (induced, from src/spec/ids.ts nextId)
+
+## R6-E7
+
+Record before 2026-12-18: (induced, from src/spec/facts.ts facts)
+
+## R7-E1
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
+
+## R7-E2
+
+Record before 2026-12-18: (induced, from mapping.md R7)
+
+## R7-E3
+
+Record before 2026-12-18: (induced, from src/verdicts/verdicts.ts gate)
+
+## R7-E4
+
+Record before 2026-12-18: (induced, from src/realization/select.ts selectDesign)
+
+## R7-E5
+
+Record before 2026-12-18: (induced, from src/verdicts/check.ts checkVerdict)
+
+## R7-E6
+
+Record before 2026-12-18: (induced, from src/verdicts/verdicts.ts decideGate)
+
+## R7-E7
+
+Record before 2026-12-18: (induced, from src/realization/check.ts checkRealization)
+
+## R7-E8
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
+
+## R8-E1
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
+
+## R8-E2
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
+
+## R9-E1
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
+
+## R10-E1
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
+
+## R10-E2
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
+
+## R11-E1
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
+
+## R11-E2
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
+
+## R12-E1
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
+
+## R12-E2
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
+
+## R14-E1
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
+
+## R14-E2
+
+Record before 2026-12-18: (induced, from src/sdd/changes.ts changes)
+
+## R15-E1
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
+
+## R15-E2
+
+Record before 2026-12-18: (induced, from mapping.md R15)
+
+## R15-E3
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
+
+## R16-E1
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
+
+## R17-E1
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
+
+## R18-E1
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
+
+## R19-E1
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
+
+## R19-E2
+
+Record before 2026-12-18: (induced, from mapping.md R19)
+
+## R19-E3
+
+Record before 2026-12-18: (induced, from src/spec/repair.ts repair)
+
+## R19-E4
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
+
+## R20-E1
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
+
+## R20-E2
+
+Record before 2026-12-18: (induced, from mapping.md R20)
+
+## R20-E3
+
+Record before 2026-12-18: (induced, from src/spec/conservative.ts conservative)
+
+## R21-E1
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
+
+## R21-E2
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
+
+## R22-E1
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
+
+## R22-E2
+
+Record before 2026-12-18: (induced, from mapping.md R22)
+
+## R22-E3
+
+Record before 2026-12-18: (induced, from src/sdd/changes.ts changes)
+
+## R23-E1
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
+
+## R23-E2
+
+Record before 2026-12-18: (induced, from mapping.md R23)
+
+## R24-E1
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
+
+## R25-E1
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
+
+## R25-E2
+
+Record before 2026-12-18: (induced, from mapping.md R25)
+
+## R25-E3
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
+
+## R26-E1
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
+
+## R26-E2
+
+Record before 2026-12-18: (induced, from mapping.md R26)
+
+## R27-E1
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
+
+## R27-E2
+
+Record before 2026-12-18: (induced, from mapping.md R27)
+
+## R28-E1
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
+
+## R28-E2
+
+Record before 2026-12-18: (induced, from src/sdd/changes.ts changes)
+
+## R29-E1
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
+
+## R29-E2
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
+
+## R29-E3
+
+Record before 2026-12-18: (induced, from src/spec/deprecate.ts deprecate)
+
+## R30-E1
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
+
+## R30-E3
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7 and skills/implement-workflow/references/deprecate.md; revised by the split, parent R227)
+
+## R30-E2
+
+Record before 2026-12-18: (induced, from src/verdicts/compare.ts compareFiles)
+
+## R31-E1
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
+
+## R31-E2
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
+
+## R32-E1
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
+
+## R32-E2
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
+
+## R33-E1
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
+
+## R33-E2
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
+
+## R34-E1
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
+
+## R34-E2
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
+
+## R34-E3
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
+
+## R35-E1
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
+
+## R35-E2
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
+
+## R35-E3
+
+Record before 2026-12-18: (induced, from mapping.md R35)
+
+## R35-E4
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
+
+## R36-E1
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
+
+## R36-E7
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7 and skills/implement-workflow/references/delete.md; revised by the split, parent R227)
+
+## R36-E2
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
+
+## R36-E3
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
+
+## R36-E4
+
+Record before 2026-12-18: (induced, from mapping.md R36)
+
+## R36-E5
+
+Record before 2026-12-18: (induced, from src/delete/leftovers.ts findLeftovers)
+
+## R36-E6
+
+Record before 2026-12-18: (induced, from src/delete/leftovers.ts findLeftovers)
+
+## R37-E1
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
+
+## R37-E2
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
+
+## R37-E3
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
+
+## R38-E1
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
+
+## R38-E2
+
+Record before 2026-12-18: (induced, from mapping.md R38)
+
+## R38-E3
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
+
+## R38-E4
+
+Record before 2026-12-18: (induced, from mapping.md R38)
+
+## R38-E5
+
+Record before 2026-12-18: (induced, from mapping.md R38)
+
+## R39-E1
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
+
+## R40-E1
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
+
+## R40-E2
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
+
+## R40-E3
+
+Record before 2026-12-18: (induced, from mapping.md R40)
+
+## R54-E1
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
+
+## R54-E2
+
+Record before 2026-12-18: (induced, from mapping.md R54)
+
+## R54-E3
+
+Record before 2026-12-18: (induced, from src/implement/revisions.ts revisions)
+
+## R59-E1
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
+
+## R59-E2
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
+
+## R71-E1
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
+
+## R71-E2
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
+
+## R72-E1
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
+
+## R72-E2
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
+
+## R73-E1
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
+
+## R74-E1
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
+
+## R74-E2
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
+
+## R75-E1
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
+
+## R76-E1
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
+
+## R77-E1
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
+
+## R77-E2
+
+Record before 2026-12-18: (induced, from mapping.md R77)
+
+## R77-E3
+
+Record before 2026-12-18: (induced, from mapping.md R77)
+
+## R77-E4
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
+
+## R78-E1
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
+
+## R78-E2
+
+Record before 2026-12-18: (induced, from src/implement/revisions.ts revisions)
+
+## R258-E1
+
+Record before 2026-12-18: (induced, from src/implement/revisions.ts revisions, kind judge; moved from R78-E3, whose ID is not reused, by an agent from the Council's decision 2026-12-13, Q12 O25, to fix J32)
+
+## R258-E2
+
+Record before 2026-12-18: (induced, from skills/implement-workflow/references/gate.md steps 3 and 4)
+
+## R65-E1
+
+Record before 2026-12-18: (induced, from skills/code-controller/SKILL.md Gate steps 10 and 11; parent R246, R253)
+
+## R112-E1
+
+Record before 2026-12-18: (induced, from skills/code-controller/SKILL.md Gate steps 10 and 11; parent R246, R253)
+
+## R112-E2
+
+Record before 2026-12-18: (induced, from skills/implement-workflow/SKILL.md step 3; parent R246)
+
+## R245-E1
+
+Record before 2026-12-18: (induced, from skills/code-controller/references sdd.builder.*.default.md and sdd.architect.default.md Build and Grade halves)
+
+The migration kept `skills/code-controller/references/sdd.architect.default.md` as its `sdd.from`, the one file the old words name that is a single file (the `sdd.builder.*.default.md` glob names several), so that an induced statement keeps a source (cyber-sdd#289 Q131 O329).
+
+## R245-E2
+
+Record before 2026-12-18: (induced, from skills/implement-workflow/references/sdd.oracle.default.md Build and Grade halves)
+
+## R246-E1
+
+Record before 2026-12-18: (induced, from skills/code-controller/SKILL.md Gate step 10 and references/judge.md)
+
+## R246-E2
+
+Record before 2026-12-18: (induced, from skills/code-controller/SKILL.md Reconcile step 5; folds the fresh architecture review into the judge)
+
+## R248-E1
+
+Record before 2026-12-18: (induced, from skills/implement-workflow/SKILL.md step 6)
+
+## R249-E1
+
+Record before 2026-12-18: (induced, from skills/code-controller/references/judge.md steps 1 and 2; Q215 recommended)
+
+## R250-E1
+
+Record before 2026-12-18: (induced, from skills/code-controller/references/judge.md Run the judge step 3)
+
+## R251-E1
+
+Record before 2026-12-18: (induced, from skills/code-controller/references/judge.md Remediate a finding)
+
+## R251-E2
+
+Record before 2026-12-18: (induced, from skills/implement-workflow/references/gate.md steps 3 and 4; parent R258, was parent R78 until the split for J32)
+
+## R251-E3
+
+Record before 2026-12-18: (induced, from src/implement/revisions.ts revisions, kind judge)
+
+## R247-E1
+
+Record before 2026-12-18: (induced, from skills/spec-controller/SKILL.md step 7 and references/judge.md; spec-controller.spec.md E139 to E143)
+
+## R247-E2
+
+Record before 2026-12-18: (induced, from src/spec/ready.ts readiness; ready.spec.md E9)
+
+## R247-E3
+
+Record before 2026-12-18: (induced, from src/verdicts/record.ts record ready; record.spec.md E26, E30)
+
+## R238-E1
+
+Record before 2026-12-18: (induced, from skills/spec-controller/SKILL.md step 7; spec-controller.spec.md E141)
+
+## R238-E2
+
+Record before 2026-12-18: (induced, from src/verdicts/record.ts record ready; record.spec.md E26, E29)
+
+## R238-E3
+
+Record before 2026-12-18: (induced, from src/verdicts/read.ts stale; read.spec.md E16, E17)
+
+## R254-E1
+
+Record before 2026-12-18: (induced, from package.json check:trace and src/realization/trace.ts checkTraces)
+
+## R254-E2
+
+Record before 2026-12-18: (induced, from skills/code-controller/SKILL.md Write step 5)
+
+## R278-E1
+
+Record before 2026-12-18: (induced, from skills/spec-controller/references/judge.md step 4; spec-controller.spec.md E145)
+
+## R278-E2
+
+Record before 2026-12-18: (induced, from skills/code-controller/references/judge.md step 4; code-controller.spec.md E134)
+
+## Section: Realization: the plugin's use cases
+
+Record before 2026-12-18: (assumed, Q226 O346) on the line "These sections moved from [implement's realization](implement/realization.md) with the…"
+
+## R292-E1
+
+Placed by the agent, induced from `src/spec/record.ts`, `recordFileOf` and `isRecordFile`, when it gave R292, R295 and R299 their graphs (cyber-sdd#289 F77, the Council's brief of 2026-12-18). R300 stays untraced: it is tentative, and no piece holds the recheck of tests on an edit.
+
+## R292-E2
+
+Placed by the agent, induced from `src/spec/record.ts`, `entryKind` and `entryHeadings`, when it gave R292, R295 and R299 their graphs (cyber-sdd#289 F77, the Council's brief of 2026-12-18). R300 stays untraced: it is tentative, and no piece holds the recheck of tests on an edit.
+
+## R292-E3
+
+Placed by the agent, induced from `src/spec/validate.ts`, the record check, when it gave R292, R295 and R299 their graphs (cyber-sdd#289 F77, the Council's brief of 2026-12-18). R300 stays untraced: it is tentative, and no piece holds the recheck of tests on an edit.
+
+## R295-E1
+
+Placed by the agent, induced from `src/spec/resolve.ts`, `makeResolver`, when it gave R292, R295 and R299 their graphs (cyber-sdd#289 F77, the Council's brief of 2026-12-18). R300 stays untraced: it is tentative, and no piece holds the recheck of tests on an edit.
+
+## R299-E1
+
+Placed by the agent, induced from `src/spec/statement.ts`, the `old-form` reason of `parseStatement`, when it gave R292, R295 and R299 their graphs (cyber-sdd#289 F77, the Council's brief of 2026-12-18). R300 stays untraced: it is tentative, and no piece holds the recheck of tests on an edit.

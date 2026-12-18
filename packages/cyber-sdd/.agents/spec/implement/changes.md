@@ -1,0 +1,135 @@
+# Changes
+
+The record of the statements of `README.md` and `realization.md` (parent R292).
+
+## G9
+
+Record before 2026-12-18: (approved, A2)
+
+## G10
+
+Record before 2026-12-18: (approved, A3)
+
+## A2
+
+Record before 2026-12-18: (assumed)
+
+## A3
+
+Record before 2026-12-18: (assumed)
+
+## UC8.1
+
+Record before 2026-12-18: (assumed, G9)
+
+## UC8.2
+
+Record before 2026-12-18: (assumed, G10)
+
+## R100
+
+Record before 2026-12-18: (induced, from UC8, G9, revised by an agent from the Council's decision P27, 2026-11-30)
+
+## R101
+
+Record before 2026-12-18: (induced, from UC8, G10, revised by an agent from the Council's decision P27, 2026-11-30)
+
+## R102
+
+Record before 2026-12-18: (induced, from UC8.2, G9, G10, R13)
+
+## Section: Implement
+
+Record before 2026-12-18: (assumed, from parent R222, R231, R232; Q226 O346; revised by an agent from the Council's decision Q230 O354, 2026-12-09; was: A spec that passes its gate is carried ...) on the line "A spec that is ready (parent K14) is…"
+
+## Section: What
+
+Record before 2026-12-18: (assumed, Q226 O346; "has passed its gate" revised to "is ready" by an agent from the Council's decision Q230 O354, 2026-12-09) on the line "`implement-workflow` is the narrow workflow from `{spec}` to…"
+
+## UC8
+
+Record before 2026-12-18: Trigger (assumed, G9, G10)
+
+Record before 2026-12-18: Entry points (assumed; revised by an agent from the Council's decision Q219 O321, 2026-12-09, parent R227, R230; was: none of its own; the Oracle runs inside `/develop` across every feature the change touched, and the Architect at each rung it touches)
+
+Record before 2026-12-18: Inputs (assumed)
+
+Record before 2026-12-18: Success (assumed, G9, G10)
+
+## UC11
+
+Record before 2026-12-18: Trigger (directed, the Council in the session of 2026-11-29; moved, Q185 O229)
+
+Record before 2026-12-18: Entry points (directed, the Council 2026-12-08, Q177 O211; R217; revised by an agent from the Council's decision Q219 O321, 2026-12-09, parent R227; was: skill: `/develop code` (primary))
+
+Record before 2026-12-18: Inputs (assumed, from the Trigger)
+
+Record before 2026-12-18: Success (directed, the Council in the session of 2026-11-29; moved, Q185 O229)
+
+## Section: What it serves
+
+Record before 2026-12-18: (induced, from ../realization.md; Q226 O346; R258 added by an agent from the Council's decision 2026-12-13, Q12 O25, which split it from R78 to fix J32) on the line "The workflow carries part of the plugin's use…"
+
+## R100-E1
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
+
+## R100-E2
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
+
+## R101-E1
+
+Record before 2026-12-18: (induced, from mapping.md R101)
+
+## R101-E2
+
+Record before 2026-12-18: (induced, from mapping.md R101)
+
+## R101-E3
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
+
+## R102-E1
+
+Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
+
+## R102-E2
+
+Record before 2026-12-18: (induced, from mapping.md R102)
+
+## R102-E3
+
+Record before 2026-12-18: (induced, from src/verdicts/verdicts.ts gate)
+
+## R102-E4
+
+Record before 2026-12-18: (induced, from src/realization/select.ts reverseIndex)
+
+## R102-E5
+
+Record before 2026-12-18: (induced, from src/verdicts/hash.ts hashInputs)
+
+## R102-E6
+
+Record before 2026-12-18: (induced, from src/verdicts/hash.ts staleness)
+
+## R102-E7
+
+Record before 2026-12-18: (induced, from src/verdicts/record.ts writeRow)
+
+## R102-E8
+
+Record before 2026-12-18: (induced, from src/verdicts/check.ts checkVerdict)
+
+## R102-E9
+
+Record before 2026-12-18: (induced, from src/verdicts/read.ts markStaleness)
+
+## R102-E10
+
+Record before 2026-12-18: (induced, from src/verdicts/verdicts.ts decideGate)
+
+## R102-E11
+
+Record before 2026-12-18: (induced, from src/realization/serves.ts serves)

@@ -497,15 +497,62 @@ describe('the migration into the annotated form (parent R283)', () => {
 	it('E31: a use-case heading takes the lowest weight of its field bullets, and an extension with no state takes its Extensions bullet', () => {
 		put(
 			'src/b.spec.md',
-			'# B\n\n## Use cases\n\n### UC1 — Keep (A1)\n\n- Trigger (approved): x\n- Success (tentative): y\n- Extensions (directed):\n  - UC1.1 The note is empty.\n  - UC1.2 (assumed) Another.\n\n### UC2 — Plain (A1)\n\n- **Trigger:** none stateful\n',
+			'# B\n\n## Use cases\n\n### UC1 — Keep (A1)\n\n- Trigger (approved): x\n- Success (tentative): y\n- Extensions (directed):\n  - UC1.1: The note is empty.\n  - UC1.2 (assumed) Another.\n\n### UC2 — Plain (A1)\n\n- **Trigger:** none stateful\n\n### UC3 — Found (A1)\n\n- Trigger (induced, from src/a.ts): x\n- Inputs (induced, from src/a.ts, src/c.ts): y\n- Extensions (induced, from src/c.ts):\n  - UC3.1: A case.\n',
 		)
+		put('src/a.ts', 'x\n')
+		put('src/c.ts', 'x\n')
+		expect(reasons()).toEqual([])
 		run()
 		const text = get('src/b.spec.md')
 		expect(text).toContain('### UC1 (tentative) — Keep (A1)\n<!-- ail id: UC1 -->')
-		expect(text).toContain('  - UC1.1 (directed) The note is empty.\n    <!-- ail id: UC1.1 -->')
+		// The annotation of an item that holds a nested item is its last line, after it, where ail reads it.
+		expect(text).toContain(
+			'- Extensions (directed):\n  - UC1.1 (directed) The note is empty.\n    <!-- ail id: UC1.1 -->\n  - UC1.2 (assumed) Another.\n    <!-- ail id: UC1.2 -->\n  <!-- ail -->\n',
+		)
 		expect(text).toContain('### UC2 — Plain (A1)\n')
+		// An induced heading names the sources of its induced bullets once each, and an extension takes its bullet's.
+		expect(text).toContain('### UC3 (induced) — Found (A1)\n<!-- ail id: UC3; sdd.from: src/a.ts, src/c.ts -->')
+		expect(text).toContain('  - UC3.1 (induced) A case.\n    <!-- ail id: UC3.1; sdd.from: src/c.ts -->')
 		expect(lint(text).malformed).toEqual([])
 		expect(get('src/b.changes.md')).toContain('## UC1\n\nRecord before 2026-12-18: Trigger (approved)')
+		expect(get('src/b.changes.md')).toContain('cyber-sdd#289 Q121 O307')
+	})
+	it('E35: an induced heading takes the sources of its induced field bullets, each once', () => {
+		put('src/a.ts', 'x\n')
+		put('src/c.ts', 'x\n')
+		put(
+			'src/b.spec.md',
+			'# B\n\n### UC1 — Found (A1)\n\n- Trigger (induced, from src/a.ts): x\n- Inputs (induced, from src/a.ts, src/c.ts): y\n',
+		)
+		run()
+		expect(get('src/b.spec.md')).toContain(
+			'### UC1 (induced) — Found (A1)\n<!-- ail id: UC1; sdd.from: src/a.ts, src/c.ts -->',
+		)
+	})
+	it('E36: an extension written with a colon takes the state and the sources of its Extensions bullet', () => {
+		put('src/c.ts', 'x\n')
+		put('src/b.spec.md', '# B\n\n### UC1 — Found (A1)\n\n- Extensions (induced, from src/c.ts):\n  - UC1.1: A case.\n')
+		run()
+		expect(get('src/b.spec.md')).toContain(
+			'  - UC1.1 (induced) A case.\n    <!-- ail id: UC1.1; sdd.from: src/c.ts -->',
+		)
+		expect(get('src/b.changes.md')).toContain('Q121 O307')
+	})
+	it('E37: the annotation of an item that holds a nested item is its last line, and a table too', () => {
+		put(
+			'src/b.spec.md',
+			'# B\n\n- E1 (assumed) a thing:\n\n  | a | b |\n  | - | - |\n  | 1 | 2 |\n- E2 (assumed) next\n',
+		)
+		run()
+		expect(get('src/b.spec.md')).toContain(
+			'  | 1 | 2 |\n  <!-- ail id: E1 -->\n- E2 (assumed) next\n  <!-- ail id: E2 -->',
+		)
+		expect(lint(get('src/b.spec.md')).malformed).toEqual([])
+	})
+	it('E35: an induced heading whose induced bullets name no source is listed, and nothing is written', () => {
+		put('src/b.spec.md', '# B\n\n### UC1 — Keep (A1)\n\n- Trigger (induced, the Council): x\n')
+		const r = run(true)
+		expect(r.unmapped.map((u) => u.reason).join('\n')).toMatch(/UC1 comes out induced|no source of it is left/)
 	})
 	it('E32: an item that does not resolve stays out of the annotation and is on the worklist, and listed too when the statement is settled', () => {
 		put('src/b.spec.md', '# B\n\n- E1 (assumed, R99, src/a.ts) a thing.\n- E2 (directed, R98, Q1) another.\n')
@@ -613,5 +660,26 @@ describe('the migration into the annotated form (parent R283)', () => {
 				{ file: 'src/b.spec.md', line: 5, confirmed: true },
 			]),
 		).toEqual([])
+	})
+	it('E33: a mapping may give an induced statement with no source the state assumed, and the record says so', () => {
+		put('src/b.spec.md', '# B\n\n- E1 (induced, from the changeset) a thing.\n')
+		const mappings = [{ file: 'src/b.spec.md', line: 3, state: 'assumed', confirmed: true }]
+		expect(migrate(root, { date: DATE, dryRun: true, mappings }).unmapped).toEqual([])
+		migrate(root, { date: DATE, mappings })
+		expect(get('src/b.spec.md')).toContain('- E1 (assumed) a thing.')
+		expect(get('src/b.changes.md')).toContain('State changed from induced to assumed')
+		expect(lint(get('src/b.spec.md')).malformed).toEqual([])
+	})
+	it('E30: removing an inline state keeps a continuation line indented, joins one that starts with punctuation, and leaves no blank line before the annotation', () => {
+		put(
+			'src/b.spec.md',
+			'# B\n\n- E1 (assumed) first line\n  second line\n  (induced, from src/a.ts). Third part\n  keeps going.\n- E2 (assumed) tail\n  (induced, from src/a.ts)\n',
+		)
+		put('src/a.ts', 'x\n')
+		run()
+		const text = get('src/b.spec.md')
+		expect(text).toContain('- E1 (assumed) first line\n  second line. Third part\n  keeps going.\n  <!-- ail id: E1;')
+		expect(text).toContain('- E2 (assumed) tail\n  <!-- ail id: E2;')
+		expect(lint(text).malformed).toEqual([])
 	})
 })

@@ -6,7 +6,6 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { expect, it } from 'vitest'
 import { deprecate } from '../../spec/deprecate.js'
-import { migrated } from '../../spec/migrated.js'
 import { parseSide, repair, type Side } from '../../spec/repair.js'
 import { Failed } from '../cli.js'
 import { commands } from '../rules.js'
@@ -120,53 +119,41 @@ const recordReady = (dir: string): { failed: boolean; result: Record<string, unk
 	}
 }
 
-it.skipIf(!migrated)(
-	'spec-controller E83: a ready spec gets a readiness row carrying the hash of its statements',
-	() => {
-		const dir = readyProject('ready-archive')
-		const { failed, result } = recordReady(dir)
-		expect(failed).toBe(false)
-		expect(result).toMatchObject({ action: 'added', row: { Spec: 'README.md', Sections: 'all', Judge: 'haiku' } })
-		expect(readFileSync(join(dir, '.agents/spec/archive/verdicts.md'), 'utf8')).toContain('## Readiness')
-	},
-)
+it('spec-controller E83: a ready spec gets a readiness row carrying the hash of its statements', () => {
+	const dir = readyProject('ready-archive')
+	const { failed, result } = recordReady(dir)
+	expect(failed).toBe(false)
+	expect(result).toMatchObject({ action: 'added', row: { Spec: 'README.md', Sections: 'all', Judge: 'haiku' } })
+	expect(readFileSync(join(dir, '.agents/spec/archive/verdicts.md'), 'utf8')).toContain('## Readiness')
+})
 
-it.skipIf(!migrated)(
-	'spec-controller E84: a spec with an open question is not ready, each reason is returned, and no row is written',
-	() => {
-		const dir = readyProject('ready-archive-open')
-		const { failed, result } = recordReady(dir)
-		expect(failed).toBe(true)
-		expect(result).toMatchObject({ recorded: false, ready: false, reasons: [{ check: 'V9' }] })
-		expect(existsSync(join(dir, '.agents/spec/archive/verdicts.md'))).toBe(false)
-	},
-)
+it('spec-controller E84: a spec with an open question is not ready, each reason is returned, and no row is written', () => {
+	const dir = readyProject('ready-archive-open')
+	const { failed, result } = recordReady(dir)
+	expect(failed).toBe(true)
+	expect(result).toMatchObject({ recorded: false, ready: false, reasons: [{ check: 'V9' }] })
+	expect(existsSync(join(dir, '.agents/spec/archive/verdicts.md'))).toBe(false)
+})
 
-it.skipIf(!migrated)(
-	'spec-controller E86: an open question the Council keeps open is listed and does not count',
-	() => {
-		const dir = readyProject('ready-archive-open')
-		const file = join(dir, '.agents/spec/archive/README.md')
-		writeFileSync(
-			file,
-			readFileSync(file, 'utf8').replace('- Q1: Should', '- Q1: (kept open by the Council, O362) Should'),
-		)
-		const { failed, result } = recordReady(dir)
-		expect(failed).toBe(false)
-		expect(result).toMatchObject({ readiness: { ready: true, keptOpen: ['Q1'] } })
-	},
-)
+it('spec-controller E86: an open question the Council keeps open is listed and does not count', () => {
+	const dir = readyProject('ready-archive-open')
+	const file = join(dir, '.agents/spec/archive/README.md')
+	writeFileSync(
+		file,
+		readFileSync(file, 'utf8').replace('- Q1: Should', '- Q1: (kept open by the Council, O362) Should'),
+	)
+	const { failed, result } = recordReady(dir)
+	expect(failed).toBe(false)
+	expect(result).toMatchObject({ readiness: { ready: true, keptOpen: ['Q1'] } })
+})
 
-it.skipIf(!migrated)(
-	'spec-controller E87: an open question that only asks to confirm an assumed statement is listed and does not count',
-	() => {
-		const dir = readyProject('ready-archive-open')
-		const file = join(dir, '.agents/spec/archive/README.md')
-		const text = readFileSync(file, 'utf8')
-		const q1 = /- Q1: Should[^\n]*/.exec(text)?.[0] as string
-		writeFileSync(file, text.replace(q1, `${q1.replace(/\s*$/, '')} It is assumed.`))
-		const { failed, result } = recordReady(dir)
-		expect(failed).toBe(false)
-		expect(result).toMatchObject({ readiness: { ready: true, keptOpen: [], assumed: ['Q1'] } })
-	},
-)
+it('spec-controller E87: an open question that only asks to confirm an assumed statement is listed and does not count', () => {
+	const dir = readyProject('ready-archive-open')
+	const file = join(dir, '.agents/spec/archive/README.md')
+	const text = readFileSync(file, 'utf8')
+	const q1 = /- Q1: Should[^\n]*/.exec(text)?.[0] as string
+	writeFileSync(file, text.replace(q1, `${q1.replace(/\s*$/, '')} It is assumed.`))
+	const { failed, result } = recordReady(dir)
+	expect(failed).toBe(false)
+	expect(result).toMatchObject({ readiness: { ready: true, keptOpen: [], assumed: ['Q1'] } })
+})

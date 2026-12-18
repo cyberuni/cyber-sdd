@@ -5,6 +5,8 @@ implements:
 tests:
   - ready.test.ts
 ---
+<!-- ail 1.0 -->
+
 
 # Ready: whether a design spec is ready before code is built from it
 
@@ -19,10 +21,12 @@ and the record carries the judge's pass. Recording a passing check, with the jud
 `src/verdicts/record.spec.md`'s readiness row, and whether that row still stands and records a judge's pass is
 `src/verdicts/read.spec.md`'s.
 
-- A1 (directed, the Council 2026-12-09, Q230 O354) `spec-controller`, which checks readiness after a Write or Reconcile that
+- A1 (directed) `spec-controller`, which checks readiness after a Write or Reconcile that
   changed the spec set, and records a passing check.
-- A2 (directed, the Council 2026-12-09, Q227 O353) `sdd`, the interpreter, which runs no workflow lookup until the
+  <!-- ail id: A1; sdd.from: Q230 O354 -->
+- A2 (directed) `sdd`, the interpreter, which runs no workflow lookup until the
   spec is ready.
+  <!-- ail id: A2; sdd.from: Q227 O353 -->
 
 ## Use cases
 
@@ -38,6 +42,7 @@ and the record carries the judge's pass. Recording a passing check, with the jud
 - **serves:** parent#R238
 - **Extensions:**
   - UC1.1 (assumed) A section named is not in the spec: nothing is decided, and the error names it (E7).
+    <!-- ail id: UC1.1 -->
 
 ## Decision graph
 
@@ -55,22 +60,31 @@ flowchart TD
   R -->|E9: the checks left to a reader| judge[Not graded here: the spec judge's pass is in the record]
 ```
 
-- E1 (directed, the Council 2026-12-09, Q230 O354) a spec is ready when `validate --ready` reports no failing check
+- E1 (directed) a spec is ready when `validate --ready` reports no failing check
   that counts; the reply says ready, with no reason.
-- E2 (directed, the Council 2026-12-09, Q230 O354) a failing check that counts makes the spec not ready, and each of its
+  <!-- ail id: E1; sdd.from: Q230 O354 -->
+- E2 (directed) a failing check that counts makes the spec not ready, and each of its
   findings is a reason, with its check and its line; the command fails.
-- E3 (assumed, from Q230 O354 "for the sections the change touched") with `--sections`, a finding counts only when its
+  <!-- ail id: E2; sdd.from: Q230 O354 -->
+- E3 (assumed) with `--sections`, a finding counts only when its
   line is in one of the named `##` sections, or when it names no line, as a missing section or a removed ID does; with
   no `--sections`, every finding counts.
-- E4 (assumed, from Q230 O354 and Q231 O357) every open question counts, whatever sections were touched, since a
+  <!-- ail id: E3; sdd.from: Q230 O354 -->
+- E4 (assumed) every open question counts, whatever sections were touched, since a
   pending conflict with a settled statement is written there and holds the whole spec back.
-- E5 (directed, the Council 2026-12-09, O362) an open question marked kept open (`validate.spec.md` E23) does not
+  <!-- ail id: E4; sdd.from: Q230 O354, Q231 O357 -->
+- E5 (directed) an open question marked kept open (`validate.spec.md` E23) does not
   count, and the reply lists it.
-- E6 (directed, the Council 2026-12-09, Q230 O354, "deterministic, not a judgment") V7 and V8 take judgment, and V10,
+  <!-- ail id: E5; sdd.from: O362 -->
+- E6 (directed) V7 and V8 take judgment, and V10,
   V11, and V12 need a condition readiness does not give, so none of them is read.
+  <!-- ail id: E6; sdd.from: Q230 O354 -->
 - E7 (assumed) a section named that the spec does not have is an error, so a mistyped title never reads as ready.
-- E8 (directed, the Council 2026-12-09, Q233, "assumed is not blocking") an open question that only asks to confirm an assumed statement
+  <!-- ail id: E7 -->
+- E8 (directed) an open question that only asks to confirm an assumed statement
   (`validate.spec.md` E27) does not count, and the reply lists it apart from the questions kept open.
-- E9 (directed, the Council 2026-12-13, Q214 O11, parent K14, R247) this script never grades the checks it leaves to a
+  <!-- ail id: E8; sdd.from: Q233 -->
+- E9 (directed) this script never grades the checks it leaves to a
   reader and carries no judge's pass: its `ready` says only that the script's checks pass. The spec is ready for a
   workflow only when the readiness row also records the spec judge's pass (`src/verdicts/read.spec.md` E16).
+  <!-- ail id: E9; sdd.from: Q214 O11, parent K14, parent R247 -->

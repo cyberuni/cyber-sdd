@@ -6,6 +6,8 @@ implements:
 tests:
   - save-facts.test.ts
 ---
+<!-- ail 1.0 -->
+
 
 # Save facts: what a save and a resume read from the repository
 
@@ -17,8 +19,9 @@ is its own piece, with its code in `src/sdd/save-facts.ts` and its criteria in i
 files and edits nothing. The next step, each question answered or open, the tracker item, and every offer to the
 Council stay with the session.
 
-- A1 (induced, from `save-facts.ts`) `sdd`, the entry point, which reads these facts for `save` before it writes the checkpoint, and for `resume` before it
+- A1 (induced) `sdd`, the entry point, which reads these facts for `save` before it writes the checkpoint, and for `resume` before it
   continues.
+  <!-- ail id: A1; sdd.from: src/sdd/save-facts.ts -->
 
 ## Use cases
 
@@ -32,8 +35,10 @@ Council stay with the session.
   the branch, the feature's statements by settled or unsettled, and its known issues.
 - **serves:** session#R41, session#R43, session#R51
 - **Extensions:**
-  - UC1.1 (induced, from `save-facts.ts`) The feature has no spec: its statements and known issues are empty, and `spec-controller` is null.
-  - UC1.2 (induced, from `save-facts.ts`) HEAD is detached: the branch is null, and nothing is unpushed.
+  - UC1.1 (induced) The feature has no spec: its statements and known issues are empty, and `spec-controller` is null.
+    <!-- ail id: UC1.1; sdd.from: src/sdd/save-facts.ts -->
+  - UC1.2 (induced) HEAD is detached: the branch is null, and nothing is unpushed.
+    <!-- ail id: UC1.2; sdd.from: src/sdd/save-facts.ts -->
 
 ## Decision graph
 
@@ -50,22 +55,30 @@ flowchart TD
   Sf -->|E8: any call| pure[No file is written]
 ```
 
-- E1 (induced, from the session spec's R41, sdd.spec.md E83) the branch checked out and HEAD's commit are given, so
+- E1 (induced) the branch checked out and HEAD's commit are given, so
   the checkpoint names the commit the work stood at; a detached HEAD has no branch.
-- E2 (induced, from sdd.spec.md E76, E77, E81, the session spec's R43) the uncommitted changes are the files `git status`
+  <!-- ail id: E1; sdd.from: sdd.spec.md E83, .agents/spec/session/README.md R41 -->
+- E2 (induced) the uncommitted changes are the files `git status`
   lists, tracked or untracked and not ignored, each staged, unstaged, or both, or untracked; with none, the count is 0,
   which is the checkpoint's "nothing is uncommitted".
+  <!-- ail id: E2; sdd.from: sdd.spec.md E76, sdd.spec.md E77, sdd.spec.md E81, .agents/spec/session/README.md R43 -->
 - E3 (assumed) the commits of the branch that its upstream branch lacks are listed, so a later session on another
   machine knows what is not pushed; a branch with no upstream, or a detached HEAD, reports `upstream: null` and no
   unpushed commits.
-- E4 (induced, from sdd.spec.md E85, the session spec's R51) the other checkouts that have the named branch checked out
+  <!-- ail id: E3 -->
+- E4 (induced) the other checkouts that have the named branch checked out
   are listed by path, from the repository's worktrees; the checkout the rule runs in is not one of them, and the
   branch named is the checked-out one unless `--branch` names another, as a resume names the saved work's.
-- E5 (induced, from sdd.spec.md E87, the session spec's R41, parent K7) each statement of the feature's design spec is listed with its state, as settled when approved or directed and as unsettled when
+  <!-- ail id: E4; sdd.from: sdd.spec.md E85, .agents/spec/session/README.md R51 -->
+- E5 (induced) each statement of the feature's design spec is listed with its state, as settled when approved or directed and as unsettled when
   tentative, induced, or assumed, as `facts` reads them.
-- E6 (induced, from resume.md step 3, update.md step 3, `read.spec.md` E5 to E8) the known issues are those of `known-issues` over the
+  <!-- ail id: E5; sdd.from: sdd.spec.md E87, parent K7, .agents/spec/session/README.md R41 -->
+- E6 (induced) the known issues are those of `known-issues` over the
   verdict records in the feature's spec folder and in the folder of each functional spec its realization cites (the
   Council's reasons included); a folder that does not exist is left out, and the folders read are listed.
+  <!-- ail id: E6; sdd.from: `read.spec.md` E5 to E8, skills/sdd/references/resume.md -->
 - E7 (assumed) a feature with no design spec has `spec: null`, no statements, and no known issues; the git facts are
   still given.
+  <!-- ail id: E7 -->
 - E8 (assumed) the rule reads git and files and prints; it writes no file.
+  <!-- ail id: E8 -->

@@ -74,6 +74,17 @@ describe('statement lines and their annotations (R199)', () => {
 		expect(reason('- R1 (induced) text', '<!-- ail id: R1; sdd.serves: G1 -->')).toBe('induced-no-source')
 		expect(reason('- R1 (induced) text', '<!-- ail id: R1; sdd.from: R2 -->')).toBe('ok')
 	})
+	it('E6: a use case heading that is induced names its sources in sdd.from like any induced statement (K5)', () => {
+		expect(reason('### UC1 (induced) — Title (A1)', '<!-- ail id: UC1 -->')).toBe('induced-no-source')
+		expect(reason('### UC1 (induced) — Title (A1)', '<!-- ail id: UC1; sdd.from: G1 -->')).toBe('ok')
+	})
+	it('E7: an extension written with a colon in place of its state is refused (R199)', () => {
+		expect(reason('  - UC1.1: the note is empty', '<!-- ail id: UC1.1 -->')).toBe('no-state')
+		const r = lint(
+			'<!-- ail 1.0 -->\n### UC1 (approved) — T (A1)\n<!-- ail id: UC1 -->\n\n- Extensions (approved):\n  - UC1.1: x\n  <!-- ail -->\n',
+		)
+		expect(r.malformed.map((m) => [m.id, m.reason])).toEqual([['UC1.1', 'no-state']])
+	})
 	it('E7: no state, an unclosed parenthesis, or no text is refused', () => {
 		expect(reason('- R1 the text with no state', '<!-- ail id: R1 -->')).toBe('no-state')
 		expect(reason('- R1 (approved text', '<!-- ail id: R1 -->')).toBe('unclosed')
@@ -134,26 +145,29 @@ describe('statement lines and their annotations (R199)', () => {
 		expect(lintBad.code).toBe(1)
 		expect(JSON.parse(lintBad.out)).toMatchObject({ malformed: [{ reason: 'no-annotation' }] })
 	})
-	it('E12: a statement wrapped onto indented lines reads as one, and its annotation is the line after its text', () => {
+	it('E12: a statement wrapped onto indented lines reads as one, and its annotation is the last line of its item', () => {
 		const text = [
 			'- R1 (directed) the text',
 			'  goes on',
-			'  <!-- ail id: R1; sdd.from: Q1 -->',
 			'  - a nested item',
-			'- R2 (induced) never annotated',
+			'  <!-- ail id: R1; sdd.from: Q1 -->',
+			'- R2 (induced) a loose item, as ail reads it, takes its annotation after a blank line',
 			'',
 			'  <!-- ail id: R2; sdd.from: R1 -->',
+			'- R3 (directed) the annotation is amid its content',
+			'  <!-- ail id: R3 -->',
+			'  - a nested item',
 		].join('\n')
 		const doc = read(text)
 		expect(statementSpan(doc, 0)).toEqual({
 			text: '- R1 (directed) the text goes on',
 			annotation: '<!-- ail id: R1; sdd.from: Q1 -->',
-			end: 3,
+			end: 2,
 		})
 		expect(parseAt(doc, 0)).toMatchObject({ ok: true, text: 'the text goes on', from: ['Q1'] })
 		const r = lint(`<!-- ail 1.0 -->\n${text}`)
-		expect(r.statements).toBe(2)
-		expect(r.malformed.map((m) => [m.line, m.id, m.reason])).toEqual([[6, 'R2', 'no-annotation']])
+		expect(r.statements).toBe(3)
+		expect(r.malformed.map((m) => [m.line, m.id, m.reason])).toEqual([[9, 'R3', 'no-annotation']])
 	})
 	it('E13: a line in the old form is refused, and the reason names the migration', () => {
 		const p = parseStatement('- R1 (induced, from X) text', '<!-- ail id: R1; sdd.from: X -->')

@@ -1,5 +1,8 @@
+<!-- ail 1.0 -->
+
 # Init SDD
 
-A repository is ready to use SDD. (assumed)
+(assumed) A repository is ready to use SDD.
+  <!-- ail -->
 
 > Placeholder, from v1's `init` skill. It runs at a different time from the workflow skills, so it is its own skill.

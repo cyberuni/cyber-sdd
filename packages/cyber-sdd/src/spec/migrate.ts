@@ -24,7 +24,7 @@ const LIFECYCLE = ['approved', 'directed', 'tentative', 'induced', 'assumed', 'r
 const SKIPPED = new Set(['node_modules', 'dist', '.git', '.turbo'])
 
 /** A line, a fixture, or a file the migration cannot map (E2), with its file relative to the root and its reason. */
-export interface Unmapped {
+interface Unmapped {
 	file: string
 	line?: number
 	reason: string
@@ -70,11 +70,13 @@ export interface Mapping {
 	from?: string[]
 	serves?: string[]
 	why?: string
+	/** A state the Council gave the statement in place of its own, such as `assumed` for an induced one with no source. */
+	state?: string
 	confirmed?: boolean
 }
 
 /** The spec files under a root (UC1 Inputs): every `*.spec.md`, and every Markdown file under a `.agents/spec/` folder. */
-export function specFiles(root: string): string[] {
+function specFiles(root: string): string[] {
 	const out: string[] = []
 	const walk = (dir: string, inSpec: boolean) => {
 		for (const e of readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
@@ -521,12 +523,16 @@ function inlineStates(text: string): { start: number; end: number; inside: strin
 function without(text: string, spans: { start: number; end: number }[]): string {
 	let out = text
 	for (const sp of [...spans].sort((a, b) => b.start - a.start)) {
-		let a = sp.start
+		let ws = sp.start
 		let b = sp.end
-		while (a > 0 && (out[a - 1] === ' ' || out[a - 1] === '\t')) a--
-		const atLineStart = a === 0 || out[a - 1] === '\n'
-		if (atLineStart) while (b < out.length && (out[b] === ' ' || out[b] === '\t')) b++
-		out = out.slice(0, a) + out.slice(b)
+		while (ws > 0 && (out[ws - 1] === ' ' || out[ws - 1] === '\t')) ws--
+		const atLineStart = ws === 0 || out[ws - 1] === '\n'
+		if (atLineStart) {
+			while (b < out.length && (out[b] === ' ' || out[b] === '\t')) b++
+			// A line of continuation keeps its indent; one that starts with punctuation joins the line before it.
+			if (ws > 0 && /[.,;:]/.test(out[b] ?? '')) out = out.slice(0, ws - 1) + out.slice(b)
+			else out = out.slice(0, sp.start) + out.slice(b)
+		} else out = out.slice(0, ws) + out.slice(b)
 	}
 	return out.replace(/\n[ \t]*\n/g, '\n').replace(/[ \t]+\n/g, '\n')
 }
@@ -567,6 +573,7 @@ function readFile(file: string, root: string, unmapped: Unmapped[]): FileWork {
 	let useCase: string | undefined
 	let heading: string | undefined
 	let extState: string | undefined
+	let extFrom: string[] = []
 	let any = false
 	const headingAt = new Map(doc.headings.map((h) => [h.line - 1, h]))
 	const covered = new Set<number>()
@@ -576,6 +583,7 @@ function readFile(file: string, root: string, unmapped: Unmapped[]): FileWork {
 			heading = h.text
 			useCase = /^(UC\d+)\b/.exec(h.text)?.[1] ?? (h.level <= 3 ? undefined : useCase)
 			extState = undefined
+			extFrom = []
 			const uc = /^#{3}\s+(UC\d+)\s+—\s/.exec(doc.lines[i] as string)
 			if (uc && !doc.skip[i]) work.headings.push({ at: i, uc: uc[1] as string, states: [] })
 			continue
@@ -603,7 +611,7 @@ function readFile(file: string, root: string, unmapped: Unmapped[]): FileWork {
 				mark(span.end)
 				continue // already in the new form (E16)
 			}
-			const m = new RegExp(`^(\\s*)([-*+]\\s+)(${ID}|${FIELDS.join('|')})(?=\\s|$)`).exec(line) as RegExpExecArray
+			const m = new RegExp(`^(\\s*)([-*+]\\s+)(${ID}|${FIELDS.join('|')})(?=\\s|:\\s|$)`).exec(line) as RegExpExecArray
 			const indent = m[1] as string
 			const label = m[3] as string
 			const id = isId ? label : undefined
@@ -620,7 +628,7 @@ function readFile(file: string, root: string, unmapped: Unmapped[]): FileWork {
 				if (id !== undefined && /^UC\d+\.\d+$/.test(id) && extState !== undefined && rest.trim() !== '') {
 					state = extState
 					after = ''
-					afterText = rest
+					afterText = rest.replace(/^:/, '').replace(/^(?=\S)/, ' ')
 				} else {
 					list(`${label} has no parenthesized state, so it is in neither form`)
 					continue
@@ -652,6 +660,8 @@ function readFile(file: string, root: string, unmapped: Unmapped[]): FileWork {
 				afterText = rest.slice(close + 1)
 			}
 			const mapped = mapParenthesis(state, after, id, dirname(file), root)
+			// An extension with no state takes the sources of its Extensions bullet along with its state (E31, K5).
+			if (paren === '') for (const v of extFrom) if (!mapped.from.includes(v)) mapped.from.push(v)
 			// A state written inside the text folds into the statement (E30).
 			const found = inlineStates(afterText)
 			const inline: string[] = []
@@ -666,13 +676,16 @@ function readFile(file: string, root: string, unmapped: Unmapped[]): FileWork {
 				if (SETTLED.has(split.state) && !SETTLED.has(state))
 					list(`${label}: the text holds a ${split.state} state and the statement is ${state}`)
 			}
-			afterText = found.length > 0 ? without(afterText, found) : afterText
+			afterText = found.length > 0 ? without(afterText, found).replace(/\s+$/, '') : afterText
 			for (const p of mapped.problems) list(`${label}: ${p}`)
 			if (state === 'induced' && mapped.from.length === 0 && mapped.problems.length === 0)
 				list(`${label} is induced, and no source of it is left for sdd.from`)
 			if (id === undefined && useCase === undefined) list(`the field bullet ${label} is under no use case heading`)
 			if (id === undefined) {
-				if (label === 'Extensions') extState = state
+				if (label === 'Extensions') {
+					extState = state
+					extFrom = [...mapped.from]
+				}
 				const uc = work.headings.find((x) => x.uc === useCase)
 				if (uc) uc.states.push(state)
 			}
@@ -761,7 +774,7 @@ function readFile(file: string, root: string, unmapped: Unmapped[]): FileWork {
 			list('a line with a state and no ID stands above the first heading, so it has no section for its record entry')
 		if (low === 'induced' && mapped.from.length === 0 && mapped.problems.length === 0)
 			list('a line with no ID is induced, and no source of it is left for sdd.from')
-		const stripped = without(body, found).replace(/^\s+/, '')
+		const stripped = without(body, found).replace(/^\s+/, '').replace(/\s+$/, '')
 		const paren = parts.map((p) => `(${p.inside.replace(/\s*\n\s*/g, ' ')})`)
 		work.statements.push({
 			file,
@@ -786,6 +799,15 @@ function readFile(file: string, root: string, unmapped: Unmapped[]): FileWork {
 	return work
 }
 
+/** The sources of an induced use case heading: those of its induced field bullets, once each, as the state comes from them (E31, K5). */
+function headingSources(work: FileWork, uc: string): string[] {
+	const out: string[] = []
+	for (const s of work.statements)
+		if (s.kind === 'field' && s.useCase === uc && s.state === 'induced')
+			for (const v of s.mapped.from) if (!out.includes(v)) out.push(v)
+	return out
+}
+
 /** The `##` headings of a record file. */
 function entriesOf(text: string): Set<string> {
 	return new Set(entryHeadings(text))
@@ -796,6 +818,7 @@ const REMOVED = '\u0000removed\u0000'
 /** The rewritten text of a file: each old-form statement as its line and annotation (E4), the opt-in (E14), and the deletions (E10). */
 function rewrite(work: FileWork): string {
 	const lines = work.text.split('\n')
+	const skip = read(work.text).skip
 	type Edit = { at: number; end: number; lines: string[] }
 	const edits: Edit[] = []
 	for (const s of work.statements) {
@@ -805,16 +828,31 @@ function rewrite(work: FileWork): string {
 			serves: s.mapped.serves,
 			why: s.mapped.why,
 		})
-		edits.push({ at: s.at, end: s.end, lines: [...s.head, `${s.indent}${annotation}`] })
+		// A list item that holds a nested item or a table takes its annotation as its last line, after them, which is where
+		// `ail` reads it from (E4); any other statement takes it right under its text.
+		const item = /^\s*([-*+]|\d+\.)\s/.test(lines[s.at] as string)
+		const tail = item ? itemEnd(lines, skip, s.at) : s.end
+		if (tail > s.end) {
+			edits.push({ at: s.at, end: s.end, lines: s.head })
+			edits.push({ at: tail, end: tail, lines: [`${s.indent}${annotation}`] })
+		} else edits.push({ at: s.at, end: s.end, lines: [...s.head, `${s.indent}${annotation}`] })
 	}
 	for (const r of work.removals) edits.push({ at: r.at, end: r.end, lines: [REMOVED] })
 	for (const h of work.headings) {
 		const low = lowestWeight(h.states)
 		if (low === undefined) continue
 		const m = /^(#{3}\s+UC\d+)(\s+—\s.*)$/.exec(lines[h.at] as string)
-		if (m) edits.push({ at: h.at, end: h.at + 1, lines: [`${m[1]} (${low})${m[2]}`, writeAnnotation({ id: h.uc })] })
+		if (m)
+			edits.push({
+				at: h.at,
+				end: h.at + 1,
+				lines: [
+					`${m[1]} (${low})${m[2]}`,
+					writeAnnotation({ id: h.uc, from: low === 'induced' ? headingSources(work, h.uc) : [] }),
+				],
+			})
 	}
-	for (const e of edits.sort((a, b) => b.at - a.at)) lines.splice(e.at, e.end - e.at, ...e.lines)
+	for (const e of edits.sort((a, b) => b.at - a.at || b.end - a.end)) lines.splice(e.at, e.end - e.at, ...e.lines)
 	if (work.removals.length > 0) tidy(lines)
 	if (work.optIn) {
 		const doc = read(work.text)
@@ -996,6 +1034,17 @@ export function migrate(rootPath: string, opts: Options = {}): Migration {
 					else s.mapped.why = mapping.why
 				}
 			}
+			if (mapping?.state !== undefined && mapping.state !== s.state) {
+				if (!LIFECYCLE.includes(mapping.state))
+					result.unmapped.push({ file: rel, line: s.at + 1, reason: `a mapped state is not a state: ${mapping.state}` })
+				else {
+					s.head[0] = (s.head[0] as string).replace(`(${s.state})`, `(${mapping.state})`)
+					s.extra.push(
+						`State changed from ${s.state} to ${mapping.state} by the migration, as the Council decided (cyber-sdd#289 Q130 O327): its old parenthesis above is the record of what it was.`,
+					)
+					s.state = mapping.state
+				}
+			}
 			const confirmed = mapping?.confirmed === true
 			// What the file's reading listed for this statement goes once a mapping gives it a source, or the Council confirmed
 			// the mapping: an induced statement with no source, a file name with no path that resolves, a line that
@@ -1045,6 +1094,14 @@ export function migrate(rootPath: string, opts: Options = {}): Migration {
 					})
 			}
 		}
+		// A use case heading that comes out induced takes the sources of its induced field bullets; with none it is listed (E31, K5).
+		for (const h of w.headings)
+			if (lowestWeight(h.states) === 'induced' && headingSources(w, h.uc).length === 0)
+				result.unmapped.push({
+					file: rel,
+					line: h.at + 1,
+					reason: `${h.uc} comes out induced, and none of its induced field bullets names a source for its sdd.from`,
+				})
 	}
 	// The record entries (E24, E25), one record file per spec, or per folder for README.md and realization.md.
 	const date = opts.date ?? new Date().toISOString().slice(0, 10)
@@ -1086,7 +1143,7 @@ export function migrate(rootPath: string, opts: Options = {}): Migration {
 				}
 				r.entries.add(heading)
 				const body = [
-					`Record before ${date}: ${s.paren || '(no parenthesis of its own, its state taken from its Extensions bullet)'}${folded}`,
+					`Record before ${date}: ${s.paren || '(no parenthesis of its own, its state and its sources taken from its Extensions bullet, cyber-sdd#289 Q121 O307)'}${folded}`,
 					...s.extra,
 				]
 				r.add.push(`## ${heading}\n\n${body.join('\n\n')}\n`)

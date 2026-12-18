@@ -5,6 +5,8 @@ implements:
 tests:
   - ids.test.ts
 ---
+<!-- ail 1.0 -->
+
 
 # Ids: the next free ID of a spec
 
@@ -12,7 +14,8 @@ The functional spec of the rule `spec-controller` runs as `scripts/rules.mjs nex
 ID, and an ID is never reused: a removed item's ID stays taken (`spec-controller` skill, Write; V3), since no statement is kept as retired (cyber-sdd#289 Q125 O315). Finding the next free ID needs
 no judgment, so it is its own piece, with its code in `src/spec/ids.ts` and its criteria in its vitest tests.
 
-- A1 (induced, from `ids.ts`) `spec-controller`, which adds an item to a spec and must not take an ID that was ever used.
+- A1 (induced) `spec-controller`, which adds an item to a spec and must not take an ID that was ever used.
+  <!-- ail id: A1; sdd.from: src/spec/ids.ts -->
 
 ## Use cases
 
@@ -41,16 +44,24 @@ flowchart TD
   N -->|E8: a bad prefix or a missing file| rej[Refused]
 ```
 
-- E1 (induced, from `spec-controller` skill Write: an ID is never reused, V2) the next ID of a prefix is the highest number of
+- E1 (induced) the next ID of a prefix is the highest number of
   that prefix among the IDs the file defines, plus one.
-- E3 (induced, from `spec-controller` skill V3: an ID `git log -p` shows removed) an ID that a commit in the file's history
+  <!-- ail id: E1; sdd.from: skills/spec-controller/SKILL.md V2; sdd.why: an ID is never reused, V2 -->
+- E3 (induced) an ID that a commit in the file's history
   removed counts although the file no longer holds it.
-- E4 (induced, from `spec-controller` skill V2, `references/split.md` step 4: IDs are shared across the parent and its children) the IDs of each `--also` file, and of its history, count too.
+  <!-- ail id: E3; sdd.from: skills/spec-controller/SKILL.md V3; sdd.why: an ID `git log -p` shows removed -->
+- E4 (induced) the IDs of each `--also` file, and of its history, count too.
+  <!-- ail id: E4; sdd.from: skills/spec-controller/SKILL.md V2, skills/spec-controller/references/split.md; sdd.why: IDs are shared across the parent and its children -->
 - E5 (assumed) the next number is above the highest, never the lowest gap, since a gap may be the ID of a removed statement (E3, cyber-sdd#289 Q125 O315).
+  <!-- ail id: E5 -->
 - E6 (assumed) a prefix that is an ID, such as `UC1` or `A1`, gives the next extension of it, `UC1.2` or `A1.2`.
+  <!-- ail id: E6 -->
 - E7 (assumed) an ID defines an item only where a list item, a table row, a heading, or an edge label starts with it; one
   cited in prose, or in another spec's text, does not.
+  <!-- ail id: E7 -->
 - E8 (assumed) a prefix that is neither capital letters nor an ID of them, or a file that does not exist, is refused, so
   a typo never answers 1.
-- E9 (induced, from parent R199, R280, cyber-sdd#289 Q64 O178) an ID in the annotation under a statement, as its `id`, or among its `sdd.from` or `sdd.serves` items, defines no item and is
+  <!-- ail id: E8 -->
+- E9 (induced) an ID in the annotation under a statement, as its `id`, or among its `sdd.from` or `sdd.serves` items, defines no item and is
   not counted: the `id` repeats the ID of the line above it, and the others cite.
+  <!-- ail id: E9; sdd.from: parent R199, parent R280, cyber-sdd#289 Q64 O178 -->

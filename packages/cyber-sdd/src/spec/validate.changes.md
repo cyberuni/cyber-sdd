@@ -1,0 +1,143 @@
+# Changes
+
+The record of the statements of `validate.spec.md` (parent R292).
+
+## A1
+
+Record before 2026-12-18: (induced, from `validate.ts`)
+
+## A2
+
+Record before 2026-12-18: (induced, from `validate.ts`)
+
+## E1
+
+Record before 2026-12-18: (induced, from `spec-controller` skill V1)
+
+## E2
+
+Record before 2026-12-18: (induced, from `spec-controller` skill V2)
+
+## E3
+
+Record before 2026-12-18: (induced, from `spec-controller` skill V3)
+
+## E4
+
+Record before 2026-12-18: (induced, from `spec-controller` skill V4)
+
+## E5
+
+Record before 2026-12-18: (induced, from `spec-controller` skill V5)
+
+## E6
+
+Record before 2026-12-18: (induced, from `spec-controller` skill V6)
+
+## E7
+
+Record before 2026-12-18: (induced, from `spec-controller` skill V7, V8)
+
+## E8
+
+Record before 2026-12-18: (induced, from `spec-controller` skill V9)
+
+## E9
+
+Record before 2026-12-18: (induced, from `spec-controller` skill V10, revised by the agent, cyber-sdd#289 round 6 J256)
+
+## E10
+
+Record before 2026-12-18: (induced, from `spec-controller` skill V11)
+
+## E11
+
+Record before 2026-12-18: (induced, from `spec-controller` skill V12)
+
+## E12
+
+Record before 2026-12-18: (induced, from `spec-controller` skill V13)
+
+## E13
+
+Record before 2026-12-18: (induced, from `spec-controller` skill V14)
+
+## E14
+
+Record before 2026-12-18: (assumed)
+
+## E15
+
+Record before 2026-12-18: (assumed)
+
+## E16
+
+Record before 2026-12-18: (assumed)
+
+## E17
+
+Record before 2026-12-18: (assumed)
+
+## E18
+
+Record before 2026-12-18: (assumed)
+
+## E19
+
+Record before 2026-12-18: (assumed)
+
+## E20
+
+Record before 2026-12-18: (directed, the Council 2026-12-09, Q232 O361)
+
+## E21
+
+Record before 2026-12-18: (directed, the Council 2026-12-09, Q232 O361)
+
+## E22
+
+Record before 2026-12-18: (directed, the Council 2026-12-09, Q232 O361)
+
+## E23
+
+Record before 2026-12-18: (assumed, from the Council's decision O362, 2026-12-09)
+
+## E24
+
+Record before 2026-12-18: (directed, the Council 2026-12-09, Q232 O361; revised for cyber-sdd#289 Q74 O203)
+
+## E25
+
+Record before 2026-12-18: (directed, the Council 2026-12-09, Q232 O361)
+
+## E26
+
+Record before 2026-12-18: (assumed, Q232 O361)
+
+## E27
+
+Record before 2026-12-18: (directed, the Council 2026-12-09, Q233, "assumed is not blocking")
+
+## E28
+
+Record before 2026-12-18: (directed, the Council 2026-12-10, O409)
+
+## E29
+
+Record before 2026-12-18: (induced, from parent R199, R280, `ids.spec.md` E9)
+
+## E30
+
+Record before 2026-12-18: (assumed, from cyber-sdd#289 Q67 O185, parent R283)
+
+## E31
+
+Record before 2026-12-18: (directed, the Council 2026-12-17, cyber-sdd#289 Q89 O222, parent R292)
+
+## E32
+
+Record before 2026-12-18: (directed, the Council 2026-12-17, cyber-sdd#289 Q89 O222, parent R292, revised by the agent, cyber-sdd#289 round 7 J268)
+
+## E33
+
+Record before 2026-12-18: (directed, the Council 2026-12-18, cyber-sdd#289 Q113 O285, parent R295)

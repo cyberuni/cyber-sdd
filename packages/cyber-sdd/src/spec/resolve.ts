@@ -23,7 +23,7 @@ export function packageRootOf(file: string): string {
 export const isBareId = (item: string): boolean => STATEMENT_ID.test(item) && !new RegExp(`^${DECISION}$`).test(item)
 
 /** The spec files under a root: every `*.spec.md`, and every Markdown file of a `.agents/spec/` folder, record files left out. */
-export function specFilesUnder(root: string): string[] {
+function specFilesUnder(root: string): string[] {
 	const out: string[] = []
 	const walk = (dir: string, inSpec: boolean) => {
 		if (!existsSync(dir)) return

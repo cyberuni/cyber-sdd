@@ -3,7 +3,6 @@ import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { migrated } from '../spec/migrated.js'
 import { checkTrace, checkTraces, designSpecs } from './trace.js'
 
 const script = resolve(import.meta.dirname, '../../skills/code-controller/scripts/select.mjs')
@@ -189,11 +188,8 @@ describe('each criterion in force is graphed or listed untraced (parent R254)', 
 		expect(clean.status).toBe(0)
 		expect(JSON.parse(clean.stdout).ok).toBe(true)
 	})
-	it.skipIf(!migrated)(
-		'this package: every design spec passes the check, so its realizations are not a false alarm (check:trace)',
-		() => {
-			const here = resolve(import.meta.dirname, '../..')
-			expect(checkTraces(here).traces.flatMap((t) => t.problems)).toEqual([])
-		},
-	)
+	it('this package: every design spec passes the check, so its realizations are not a false alarm (check:trace)', () => {
+		const here = resolve(import.meta.dirname, '../..')
+		expect(checkTraces(here).traces.flatMap((t) => t.problems)).toEqual([])
+	})
 })

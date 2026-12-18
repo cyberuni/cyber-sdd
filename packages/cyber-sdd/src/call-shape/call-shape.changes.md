@@ -1,0 +1,51 @@
+# Changes
+
+The record of the statements of `call-shape.spec.md` (parent R292).
+
+## A1
+
+Record before 2026-12-18: (assumed, from parent R223)
+
+## E1
+
+Record before 2026-12-18: (assumed, from parent R223's example)
+
+## E2
+
+Record before 2026-12-18: (assumed, from parent R223 and the call texts of the workflows, which start with the shape and a colon)
+
+## E3
+
+Record before 2026-12-18: (assumed, from parent R223)
+
+## E4
+
+Record before 2026-12-18: (assumed, from parent R223)
+
+## E5
+
+Record before 2026-12-18: (assumed)
+
+## E6
+
+Record before 2026-12-18: (assumed)
+
+## E7
+
+Record before 2026-12-18: (assumed, from the B2 rule that history keeps old names)
+
+## E8
+
+Record before 2026-12-18: (assumed)
+
+## E9
+
+Record before 2026-12-18: (assumed)
+
+## E10
+
+Record before 2026-12-18: (assumed)
+
+## E11
+
+Record before 2026-12-18: (assumed)

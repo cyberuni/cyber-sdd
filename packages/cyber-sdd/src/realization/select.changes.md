@@ -1,0 +1,91 @@
+# Changes
+
+The record of the statements of `select.spec.md` (parent R292).
+
+## A1
+
+Record before 2026-12-18: (induced, from `select.ts`)
+
+## A2
+
+Record before 2026-12-18: (induced, from `select.ts`)
+
+## UC1.1
+
+Record before 2026-12-18: (induced, from `select.ts`)
+
+## UC1.2
+
+Record before 2026-12-18: (induced, from `select.ts`)
+
+## E1
+
+Record before 2026-12-18: (directed, the Council 2026-12-03, Q135 D10, from parent R195)
+
+## E2
+
+Record before 2026-12-18: (induced, from `select.ts`)
+
+## E3
+
+Record before 2026-12-18: (directed, from code-controller.spec.md E66)
+
+## E4
+
+Record before 2026-12-18: (induced, from `select.ts`)
+
+## E5
+
+Record before 2026-12-18: (directed, from code-controller.spec.md E68)
+
+## E6
+
+Record before 2026-12-18: (induced, from `select.ts`)
+
+## E7
+
+Record before 2026-12-18: (induced, from code-controller.spec.md E77)
+
+## E8
+
+Record before 2026-12-18: (induced, from code-controller.spec.md E77)
+
+## E9
+
+Record before 2026-12-18: (induced, from `select.ts`)
+
+## E10
+
+Record before 2026-12-18: (induced, from `select.ts`)
+
+## E11
+
+Record before 2026-12-18: (induced, from `select.ts`)
+
+## E12
+
+Record before 2026-12-18: (directed, the Council 2026-12-03, Q135 D14, from parent R199; revised for cyber-sdd#289 Q69 O192, parent R285)
+
+## E13
+
+Record before 2026-12-18: (directed, from parent R199, R184, R285)
+
+## E14
+
+Record before 2026-12-18: (induced, from `select.ts`)
+
+## E15
+
+Record before 2026-12-18: (induced, from `select.ts`)
+
+## E16
+
+Record before 2026-12-18: (induced, from `select.ts`)
+
+## E17
+
+Record before 2026-12-18: (assumed, Q226 O346)
+
+## E18
+
+Record before 2026-12-18: (directed, the Council 2026-12-09, F152, from code-controller.spec.md E77)

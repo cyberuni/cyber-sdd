@@ -5,6 +5,8 @@ implements:
 tests:
   - deprecate.test.ts
 ---
+<!-- ail 1.0 -->
+
 
 # Deprecate: the front matter that marks a feature deprecated
 
@@ -14,7 +16,8 @@ matter of the feature's design spec. That edit needs no judgment, so it is its o
 `src/spec/deprecate.ts` and its criteria in its vitest tests. Whether to deprecate, and the replacement, are the
 Council's and arrive with the call.
 
-- A1 (induced, from `deprecate.ts`) `spec-controller`, which writes the deprecation the workflow sends.
+- A1 (induced) `spec-controller`, which writes the deprecation the workflow sends.
+  <!-- ail id: A1; sdd.from: src/spec/deprecate.ts -->
 
 ## Use cases
 
@@ -45,16 +48,25 @@ flowchart TD
   D -->|E9: a name that is not a feature name, or no file| rej[Refused]
 ```
 
-- E1 (induced, from `spec-controller.spec.md` E34, parent R184) a design spec not yet marked gets `deprecated: true` and
+- E1 (induced) a design spec not yet marked gets `deprecated: true` and
   `replaced-by: <feature>` in its front matter.
-- E2 (induced, from `spec-controller.spec.md` E35) with no replacement named, it gets `deprecated: true` alone.
-- E3 (induced, from `spec-controller.spec.md` E36) a feature already marked whose named replacement differs gets `replaced-by`
+  <!-- ail id: E1; sdd.from: `spec-controller.spec.md` E34, parent R184 -->
+- E2 (induced) with no replacement named, it gets `deprecated: true` alone.
+  <!-- ail id: E2; sdd.from: `spec-controller.spec.md` E35 -->
+- E3 (induced) a feature already marked whose named replacement differs gets `replaced-by`
   changed; the result reports the previous value, so the change is recorded by the caller.
-- E4 (induced, from `spec-controller.spec.md` E37) a feature already marked, naming the same replacement or none, changes nothing,
+  <!-- ail id: E3; sdd.from: `spec-controller.spec.md` E36 -->
+- E4 (induced) a feature already marked, naming the same replacement or none, changes nothing,
   and the result says it is unchanged.
-- E5 (induced, from `spec-controller.spec.md` on every path: no functional spec is marked and no criterion changes, `references/controller.md` Write with a deprecation) only the front matter of the file given changes; every other byte stays.
+  <!-- ail id: E4; sdd.from: `spec-controller.spec.md` E37 -->
+- E5 (induced) only the front matter of the file given changes; every other byte stays.
+  <!-- ail id: E5; sdd.from: skills/spec-controller/spec-controller.spec.md; sdd.why: no functional spec is marked and no criterion changes, `references/controller.md` Write with a deprecation -->
 - E6 (assumed) a design spec with no front matter gets a front matter holding the keys, above its text.
+  <!-- ail id: E6 -->
 - E7 (assumed) `deprecated: false` is read as not marked, and is set to `true` in its place.
+  <!-- ail id: E7 -->
 - E8 (assumed) a feature marked with no `replaced-by` that is now given a replacement counts as a differing replacement
   (E3), and the previous value reported is empty.
+  <!-- ail id: E8 -->
 - E9 (assumed) a replacement with whitespace, a colon, or a hash in it, and a path with no file, are refused.
+  <!-- ail id: E9 -->

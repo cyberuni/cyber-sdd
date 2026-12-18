@@ -5,6 +5,8 @@ implements:
 tests:
   - changes.test.ts
 ---
+<!-- ail 1.0 -->
+
 
 # Changes: what changed in a feature since a revision
 
@@ -16,7 +18,8 @@ what differs and which end each difference sits at needs no judgment, so it is i
 changed code induces (`code-controller`'s Reconcile), whether a changed statement conflicts with another, and what to do
 with a change stay with the controllers and the Council.
 
-- A1 (induced, from `changes.ts`) `sdd`, the entry point, which finds which end changed on `update`, and what changed since a save on `resume`.
+- A1 (induced) `sdd`, the entry point, which finds which end changed on `update`, and what changed since a save on `resume`.
+  <!-- ail id: A1; sdd.from: src/sdd/changes.ts -->
 
 ## Use cases
 
@@ -31,7 +34,8 @@ with a change stay with the controllers and the Council.
   the changed files touch; and whether the spec end, the code end, or both changed.
 - **serves:** parent#R14, parent#R22, parent#R28
 - **Extensions:**
-  - UC1.1 (induced, from `changes.ts`) Nothing changed: the lists are empty and neither end is marked.
+  - UC1.1 (induced) Nothing changed: the lists are empty and neither end is marked.
+    <!-- ail id: UC1.1; sdd.from: src/sdd/changes.ts -->
 
 ## Decision graph
 
@@ -56,25 +60,31 @@ flowchart TD
   Ch -->|E3: a revision that predates the migration| pm[Statements compared from the migration commit, and the files changed between the revision and the migration commit, listed for review]
 ```
 
-- E1 (induced, from update.md step 4 of the sdd skill, sdd.spec.md E46) without a revision, the code, tests, and functional specs are
+- E1 (induced) without a revision, the code, tests, and functional specs are
   compared with the commit that last changed the design spec, and the design spec's statements with HEAD, so the
   statements changed since its last commit are found; with a revision, both are compared with it, as `resume` compares the
   saved commit with the working tree.
+  <!-- ail id: E1; sdd.from: skills/sdd/references/update.md, sdd.spec.md E46 -->
 - E2 (assumed) a file under `.agents/spec/<feature>/` is the design spec when it is Markdown other than `realization.md`,
   the verdict records, and the record files (`changes.md`), and its end is the spec; `realization.md` is a realization, and a verdict record a verdict; a record file (`changes.md`, `<name>.changes.md`) is a record. None of them marks the spec end. Another file is a functional spec when it is a `*.spec.md`, a test or code by its
   name and place as `leftovers` reads them, and its end is the code, since the implementation set holds them;
   other files, such as documents, are not listed. The commit that last changed the design spec leaves out the
   realization, the verdict records, and the record files; `code-controller` writes the realization after it, and its record entries with it.
-- E3 (induced, from update.md step 4 of the sdd skill, sdd.spec.md E47) the statements of each changed spec file, design or
+  <!-- ail id: E2 -->
+- E3 (induced) the statements of each changed spec file, design or
   functional, are compared with the file at the base revision by ID: a new ID is added, a missing one removed, and one
   whose state or words differ changed, saying whether the words differ (spaces and line breaks aside) and its state before
   and after. A change only to the annotation under a statement, its `sdd.from`, `sdd.serves`, or `sdd.why`, is not a change
   of its words, and is listed as changed with its words the same (parent R280); it is not an edit of the statement's words, as `conservative.spec.md` E1 and E5 read it. The Council's edits are the statements of the design spec whose words or state changed. When the base revision predates the migration (`migrate.spec.md` E26), the statements are compared from the migration commit instead, and the files changed between the base and the migration commit, read from git whatever their form, are listed for review with the statement that the base predates the migration (cyber-sdd#289 Q93 O238); no old-form file is read (parent R283).
-- E4 (induced, from sdd.spec.md E49, parent R28) the spec end changed when a statement of the
+  <!-- ail id: E3; sdd.from: skills/sdd/references/update.md, sdd.spec.md E47 -->
+- E4 (induced) the spec end changed when a statement of the
   design spec was added, removed, or its words or state changed (an annotation-only change, E3, is not one), and the code end when a code, test, functional-spec, or realization file of
   the feature changed; both is true when both did, and a verdict record or a record file changes neither end.
+  <!-- ail id: E4; sdd.from: sdd.spec.md E49, parent R28 -->
 - E5 (assumed) a changed file counts as the feature's when an edge of its realization stands on it, as `select.mjs
   --reverse` reads the edges (the piece's folder, the cited spec's folder, an integration test, a cited source); the others are listed as
   `unmatched` and decide neither end. A feature with no realization has every changed file outside its spec folder
   unmatched, for the workflow to place. The design criteria the feature's files touch are listed.
+  <!-- ail id: E5 -->
 - E6 (assumed) the rule reads git and files and prints; it writes no file.
+  <!-- ail id: E6 -->

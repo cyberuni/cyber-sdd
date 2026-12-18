@@ -5,6 +5,8 @@ implements:
 tests:
   - compare.test.ts
 ---
+<!-- ail 1.0 -->
+
 
 # Compare: the verdicts of a record before and after
 
@@ -14,7 +16,8 @@ R30). Some steps put a verdict beside the one it had before: a deprecation leave
 `src/verdicts/compare.ts` and its criteria in its vitest tests. It is a pure decision over two records: it edits
 nothing and runs no check.
 
-- A1 (induced, from `compare.ts`) `implement-workflow`, which reports each criterion's verdict beside the one before, and treats a changed one as a failure.
+- A1 (induced) `implement-workflow`, which reports each criterion's verdict beside the one before, and treats a changed one as a failure.
+  <!-- ail id: A1; sdd.from: src/verdicts/compare.ts -->
 
 ## Use cases
 
@@ -30,8 +33,9 @@ nothing and runs no check.
   failing or newly holding), which were added, which were removed, and whether the two are the same.
 - **serves:** parent#R30
 - **Extensions:**
-  - UC1.1 (induced, from `compare.ts`) A file does not exist, has no version at the revision, or holds a verdict word the format does not name: an
+  - UC1.1 (induced) A file does not exist, has no version at the revision, or holds a verdict word the format does not name: an
     error, and nothing is compared (E5).
+    <!-- ail id: UC1.1; sdd.from: src/verdicts/compare.ts -->
 
 ## Decision graph
 
@@ -47,17 +51,23 @@ flowchart TD
   P -->|E6: none changed, added, or removed| sm[same]
 ```
 
-- E1 (induced, from implement-workflow.spec.md E64, parent R30) a criterion whose verdict is the same
+- E1 (induced) a criterion whose verdict is the same
   after as before is unchanged, and is reported beside the verdict before.
-- E2 (induced, from implement-workflow.spec.md E65) a criterion whose verdict is another word after than before has changed, which
+  <!-- ail id: E1; sdd.from: implement-workflow.spec.md E64, parent R30 -->
+- E2 (induced) a criterion whose verdict is another word after than before has changed, which
   is a failure for a change that must leave verdicts as they were.
+  <!-- ail id: E2; sdd.from: implement-workflow.spec.md E65 -->
 - E3 (assumed) a changed verdict is `newly-failing` when it passed the gate before (parent K9) and does not now,
   `newly-holding` when it holds now and did not before, and `other` otherwise, so the report can say which way it
   moved; no spec statement names these words.
+  <!-- ail id: E3 -->
 - E4 (assumed) a criterion with a row after and none before is `added`, one with a row before and none after is
   `removed`; parent R30 keeps criteria with the verdicts they had, so a missing one is not the
   same.
+  <!-- ail id: E4 -->
 - E5 (assumed) a file that is not there, a record with no version at the revision, and a verdict word the format does
   not name are errors, so nothing is compared against a guess.
-- E6 (induced, from implement-workflow.spec.md E64, E65) the two records are the same only when no criterion changed, was added, or
+  <!-- ail id: E5 -->
+- E6 (induced) the two records are the same only when no criterion changed, was added, or
   was removed.
+  <!-- ail id: E6; sdd.from: implement-workflow.spec.md E64, implement-workflow.spec.md E65 -->

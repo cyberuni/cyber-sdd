@@ -1,5 +1,4 @@
 diff --git a/.agents/spec/archive/README.md b/.agents/spec/archive/README.md
-index 85aa8a6..6e11927 100644
 --- a/.agents/spec/archive/README.md
 +++ b/.agents/spec/archive/README.md
 @@ -1,6 +1,6 @@
@@ -8,5 +7,5 @@ index 85aa8a6..6e11927 100644
 -replaced-by: tidy
 +replaced-by: compact
  ---
+ <!-- ail 1.0 -->
  
- # Archive

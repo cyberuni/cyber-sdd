@@ -3,7 +3,6 @@ import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { migrated } from '../spec/migrated.js'
 import { checkRealization } from './check.js'
 
 const script = resolve(import.meta.dirname, '../../skills/code-controller/scripts/select.mjs')
@@ -86,7 +85,7 @@ describe('check the realization an code Write produced', () => {
 		const r = checkRealization(project(good), 'demo', ['R1', 'R2'])
 		expect(r.ok).toBe(true)
 	})
-	it.skipIf(!migrated)('this package: its realizations pass the check, so a real file is not a false alarm', () => {
+	it('this package: its realizations pass the check, so a real file is not a false alarm', () => {
 		const here = resolve(import.meta.dirname, '../..')
 		expect(checkRealization(here, 'parent', ['R7', 'R30']).problems).toEqual([])
 		expect(checkRealization(here, 'implement', ['R100', 'R101', 'R102']).problems).toEqual([])

@@ -5,6 +5,8 @@ implements:
 tests:
   - config.test.ts
 ---
+<!-- ail 1.0 -->
+
 
 # Config: the value settings and where they are read from
 
@@ -16,8 +18,10 @@ the file locations that parent R175 named before the cold spec judge's finding J
 list, R1 to R3, until an agent brought them into the edge form 2026-12-14 to fix J134: R1 is now E1, R2 is E2, and R3
 is E3.
 
-- A1 (induced, from `config.ts`) `config-sdd`, which shows and changes a value setting.
-- A2 (induced, from `rules.ts`) `code-controller`, which reads `flakyReruns` for the reruns of a `flaky` criterion.
+- A1 (induced) `config-sdd`, which shows and changes a value setting.
+  <!-- ail id: A1; sdd.from: src/verdicts/config.ts -->
+- A2 (induced) `code-controller`, which reads `flakyReruns` for the reruns of a `flaky` criterion.
+  <!-- ail id: A2; sdd.from: src/skill-scripts/rules.ts -->
 
 ## Use cases
 
@@ -29,8 +33,9 @@ is E3.
 - **Success:** the setting's value and the layer that answered: `repo`, `user`, or `default`.
 - **Extensions:** a layer whose file is missing, unreadable, or sets no valid value for the key passes the key to the
   next layer, and the plugin's default always answers, so only an unknown key misses the goal:
-  - UC1.1 (induced, from `rules.ts`) The key is not a known setting: no value is returned, and the key is reported
+  - UC1.1 (induced) The key is not a known setting: no value is returned, and the key is reported
     unknown. The same holds for `config set`.
+    <!-- ail id: UC1.1; sdd.from: src/skill-scripts/rules.ts -->
 
 ### UC2 — Change a value setting (A1)
 
@@ -40,8 +45,9 @@ is E3.
 - **Success:** the value is written to that layer's file, which is created when missing, and the file's other keys
   are kept.
 - **Extensions:**
-  - UC2.1 (induced, from `config.ts`) The value is not valid for the key, as a `flakyReruns` that is not a whole
+  - UC2.1 (induced) The value is not valid for the key, as a `flakyReruns` that is not a whole
     number of at least 1: nothing is written, and the reason is returned.
+    <!-- ail id: UC2.1; sdd.from: src/verdicts/config.ts -->
 
 ## Decision graph
 
@@ -63,21 +69,29 @@ flowchart TD
   S -->|E8: not valid for the key| r[Nothing written, and the reason returned]
 ```
 
-- E1 (directed, from parent R175, the Council 2026-12-01, Q106; was R1, renamed by an agent 2026-12-14 to fix J134) the
+- E1 (directed) the
   repository's layer is the file `.agents/cyber-sdd/config.json` under the repository root.
-- E2 (directed, from parent R175, the Council 2026-12-01, Q106; was R2, renamed by an agent 2026-12-14 to fix J134) the
+  <!-- ail id: E1; sdd.from: parent R175, Q106 -->
+- E2 (directed) the
   user's layer is the file `.agents/cyber-sdd/config.json` under the user's home folder,
   `~/.agents/cyber-sdd/config.json`.
-- E3 (directed, from parent R172, R175; was R3, renamed by an agent 2026-12-14 to fix J134) the plugin's defaults answer
+  <!-- ail id: E2; sdd.from: parent R175, Q106 -->
+- E3 (directed) the plugin's defaults answer
   last; `flakyReruns` defaults to 5.
-- E4 (induced, from UC1's extensions and `config.ts`; added by an agent 2026-12-14 to fix J133) a layer whose file is
+  <!-- ail id: E3; sdd.from: parent R172, parent R175 -->
+- E4 (induced) a layer whose file is
   missing, unreadable (not JSON, or JSON that is not an object), or sets no valid value for the key passes the key to
   the next layer, so a malformed repository file never hides the user's value.
-- E5 (induced, from UC1.1 and `rules.ts`; added by an agent 2026-12-14 to fix J133) a key that is not a known setting
+  <!-- ail id: E4; sdd.from: src/verdicts/config.ts, J133 -->
+- E5 (induced) a key that is not a known setting
   gets no value and is reported unknown, by `config get` and `config set` alike.
-- E6 (induced, from `config.ts`; added by an agent 2026-12-14 to fix J132) a layer's value answers in its typed form:
+  <!-- ail id: E5; sdd.from: J133, src/skill-scripts/rules.ts -->
+- E6 (induced) a layer's value answers in its typed form:
   a `flakyReruns` written as the string `"3"` is valid and answers as the number 3, as `config set` writes it.
-- E7 (induced, from UC2 and `config.ts`; added by an agent 2026-12-14 to fix J134) `config set` writes the value to
+  <!-- ail id: E6; sdd.from: src/verdicts/config.ts, J132 -->
+- E7 (induced) `config set` writes the value to
   the repository's layer, or the user's with `--user`, making the file when it is missing and keeping its other keys.
-- E8 (induced, from UC2.1 and `config.ts`; added by an agent 2026-12-14 to fix J134) a value that is not valid for the
+  <!-- ail id: E7; sdd.from: UC2, src/verdicts/config.ts, J134 -->
+- E8 (induced) a value that is not valid for the
   key, such as a `flakyReruns` that is not a whole number of at least 1, writes nothing, and the reason is returned.
+  <!-- ail id: E8; sdd.from: UC2.1, src/verdicts/config.ts, J134 -->

@@ -85,8 +85,13 @@ const start = new RegExp(`^(\\s*)[-*+]\\s+(${ID})(?=\\s|$)(.*)$`);
 const fieldStart = new RegExp(`^(\\s*)[-*+]\\s+(${FIELDS.join("|")})(?= \\()(.*)$`);
 /** A line with a state and no ID that opens with it: `(<state>) <text>`, bare or as a list item (E23). */
 const stateStart = new RegExp(`^(\\s*)(?:[-*+]\\s+)?(?=\\((?:${STATES.join("|")})\\)(?:\\s|$))(.*)$`);
+/**
+* An extension written as `- UC<n>.<m>: <text>`, with a colon where its state belongs. It has no state of its own,
+* which R199 requires of every ID line, so it is a statement that fails validation (E6, E31 of migrate).
+*/
+const extensionStart = /^(\s*)[-*+]\s+(UC\d+\.\d+)(?=:\s)(.*)$/;
 /** Whether a line opens a statement: a list item that starts with an ID. */
-const isStatementLine = (line) => start.test(line);
+const isStatementLine = (line) => start.test(line) || extensionStart.test(line);
 /** A use case's heading, `### UC<n> (<state>) — <title> (<actor IDs>)`, which is a statement (K1, R199). */
 const headingStart = /^(#{1,6})\s+(UC\d+)(?= \()(.*)$/;
 /** Whether a line is a use-case heading that carries a state (E24). */
@@ -142,17 +147,30 @@ function statementSpan(doc, i) {
 		if (indentOf(next) <= indent) break;
 		text += ` ${next.trim()}`;
 	}
-	const after = doc.lines[j];
-	if (after !== void 0 && !doc.skip[j] && isAnnotationLine(after) && indentOf(after) > indent) return {
+	const tail = itemTail(doc, i, indent, /^(\s*[-*+]\s+)/.exec(line)?.[1]?.length ?? indent + 2);
+	if (tail !== void 0) return {
 		text,
-		annotation: after.trim(),
-		end: j + 1
+		annotation: doc.lines[tail].trim(),
+		end: tail === j ? j + 1 : j
 	};
 	return {
 		text,
 		annotation: void 0,
 		end: j
 	};
+}
+/** The index of the annotation line that ends the list item at line `i`, or undefined when the item does not end in one. */
+function itemTail(doc, i, indent, content) {
+	let last = -1;
+	for (let k = i + 1; k < doc.lines.length; k++) {
+		const l = doc.lines[k];
+		if (l.trim() === "") continue;
+		if (indentOf(l) <= indent) break;
+		last = k;
+	}
+	if (last < 0 || doc.skip[last]) return void 0;
+	const l = doc.lines[last];
+	return isAnnotationLine(l) && indentOf(l) === content ? last : void 0;
 }
 /**
 * Reads an annotation line, `<!-- ail <key>: <value>; ... -->` (E14 to E19). `ail` separates keys with `;` and items
@@ -230,7 +248,7 @@ function closeOf(rest) {
 * throws; ask `isStatementLine` or `isFieldLine` first.
 */
 function parseStatement(line, annotation) {
-	const s = start.exec(line) ?? headingStart.exec(line);
+	const s = start.exec(line) ?? extensionStart.exec(line) ?? headingStart.exec(line);
 	const f = s ? void 0 : fieldStart.exec(line);
 	const b = s || f ? void 0 : stateStart.exec(line);
 	if (!s && !f && !b) throw new Error(`not a statement line: ${line}`);

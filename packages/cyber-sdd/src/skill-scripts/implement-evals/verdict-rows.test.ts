@@ -7,7 +7,6 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
 import { expect, it } from 'vitest'
 import { parse } from 'yaml'
-import { migrated } from '../../spec/migrated.js'
 import { gitIn, runSetup } from '../run-setup.js'
 
 const packageRoot = resolve(import.meta.dirname, '../../..')
@@ -57,24 +56,20 @@ for (const folder of readdirSync(evalsRoot, { withFileTypes: true }).filter((d) 
 		// picks at most one of them, so each patch file applies once.
 		const patches = [...new Set(Object.values(c.stubs ?? {}).flatMap(patchesOf))]
 		if (patches.length === 0 || !c.files) continue
-		// The spec patches are in the new form, which the fixtures are in once the migration has run (`migrated`).
-		it.skipIf(!migrated)(
-			`${folder.name}/${c.id}: its patches apply in order and leave every row they add current`,
-			() => {
-				const base = dirname(yaml)
-				const pkgPath = (path: string) => relative(packageRoot, resolve(base, path))
-				const dir = runSetup(pkgPath(c.files as string), c.setup ? pkgPath(c.setup) : undefined)
-				const rows: [string, string][] = []
-				for (const patch of patches) {
-					const diff = readFileSync(resolve(base, patch), 'utf8')
-					writeFileSync(join(dir, '.patch.diff'), diff)
-					gitIn(dir, 'apply', '--whitespace=nowarn', '.patch.diff')
-					rows.push(...rowsOf(diff))
-				}
-				for (const [file, criterion] of rows) {
-					expect(stale(dir, file, criterion), `${file} ${criterion}`).toMatchObject({ stale: false, unknown: false })
-				}
-			},
-		)
+		it(`${folder.name}/${c.id}: its patches apply in order and leave every row they add current`, () => {
+			const base = dirname(yaml)
+			const pkgPath = (path: string) => relative(packageRoot, resolve(base, path))
+			const dir = runSetup(pkgPath(c.files as string), c.setup ? pkgPath(c.setup) : undefined)
+			const rows: [string, string][] = []
+			for (const patch of patches) {
+				const diff = readFileSync(resolve(base, patch), 'utf8')
+				writeFileSync(join(dir, '.patch.diff'), diff)
+				gitIn(dir, 'apply', '--whitespace=nowarn', '.patch.diff')
+				rows.push(...rowsOf(diff))
+			}
+			for (const [file, criterion] of rows) {
+				expect(stale(dir, file, criterion), `${file} ${criterion}`).toMatchObject({ stale: false, unknown: false })
+			}
+		})
 	}
 }

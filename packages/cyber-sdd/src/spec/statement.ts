@@ -29,12 +29,12 @@ export const isSettled = (s: string): boolean => s === 'approved' || s === 'dire
 export const FIELDS = ['Trigger', 'Entry node', 'Entry points', 'Inputs', 'Success', 'Extensions'] as const
 
 /** The keys an annotation may hold (parent R280, E19), in the order they are written. */
-export const KEYS = ['id', 'sdd.from', 'sdd.serves', 'sdd.why'] as const
+const KEYS = ['id', 'sdd.from', 'sdd.serves', 'sdd.why'] as const
 
 /** The line that opts a file into `ail`, before its first heading (parent R284, E20). */
 export const OPT_IN = '<!-- ail 1.0 -->'
 
-export type Reason =
+type Reason =
 	| 'no-state'
 	| 'unclosed'
 	| 'unknown-state'
@@ -79,8 +79,14 @@ const fieldStart = new RegExp(`^(\\s*)[-*+]\\s+(${FIELDS.join('|')})(?= \\()(.*)
 /** A line with a state and no ID that opens with it: `(<state>) <text>`, bare or as a list item (E23). */
 const stateStart = new RegExp(`^(\\s*)(?:[-*+]\\s+)?(?=\\((?:${STATES.join('|')})\\)(?:\\s|$))(.*)$`)
 
+/**
+ * An extension written as `- UC<n>.<m>: <text>`, with a colon where its state belongs. It has no state of its own,
+ * which R199 requires of every ID line, so it is a statement that fails validation (E6, E31 of migrate).
+ */
+const extensionStart = /^(\s*)[-*+]\s+(UC\d+\.\d+)(?=:\s)(.*)$/
+
 /** Whether a line opens a statement: a list item that starts with an ID. */
-export const isStatementLine = (line: string): boolean => start.test(line)
+export const isStatementLine = (line: string): boolean => start.test(line) || extensionStart.test(line)
 
 /** A use case's heading, `### UC<n> (<state>) — <title> (<actor IDs>)`, which is a statement (K1, R199). */
 const headingStart = /^(#{1,6})\s+(UC\d+)(?= \()(.*)$/
@@ -143,15 +149,25 @@ export function statementSpan(doc: Doc, i: number): Span {
 		if (indentOf(next) <= indent) break
 		text += ` ${next.trim()}`
 	}
-	const after = doc.lines[j]
-	if (after !== undefined && !doc.skip[j] && isAnnotationLine(after) && indentOf(after) > indent)
-		return { text, annotation: after.trim(), end: j + 1 }
+	// The annotation is the item's own indented line at the end of the item, after any nested item or table it holds,
+	// as `ail` reads a list item's annotation; one amid the item's content describes nothing (E14).
+	const tail = itemTail(doc, i, indent, /^(\s*[-*+]\s+)/.exec(line)?.[1]?.length ?? indent + 2)
+	if (tail !== undefined) return { text, annotation: (doc.lines[tail] as string).trim(), end: tail === j ? j + 1 : j }
 	return { text, annotation: undefined, end: j }
 }
 
-/** The statement at line `i` joined with its wrapped lines (E12). */
-export function statementAt(doc: Doc, i: number): string {
-	return statementSpan(doc, i).text
+/** The index of the annotation line that ends the list item at line `i`, or undefined when the item does not end in one. */
+function itemTail(doc: Doc, i: number, indent: number, content: number): number | undefined {
+	let last = -1
+	for (let k = i + 1; k < doc.lines.length; k++) {
+		const l = doc.lines[k] as string
+		if (l.trim() === '') continue
+		if (indentOf(l) <= indent) break
+		last = k
+	}
+	if (last < 0 || doc.skip[last]) return undefined
+	const l = doc.lines[last] as string
+	return isAnnotationLine(l) && indentOf(l) === content ? last : undefined
 }
 
 type AnnotationRead =
@@ -244,7 +260,7 @@ export function closeOf(rest: string): number {
  * throws; ask `isStatementLine` or `isFieldLine` first.
  */
 export function parseStatement(line: string, annotation?: string): Parsed {
-	const s = start.exec(line) ?? headingStart.exec(line)
+	const s = start.exec(line) ?? extensionStart.exec(line) ?? headingStart.exec(line)
 	const f = s ? undefined : fieldStart.exec(line)
 	const b = s || f ? undefined : stateStart.exec(line)
 	if (!s && !f && !b) throw new Error(`not a statement line: ${line}`)

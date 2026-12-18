@@ -222,6 +222,13 @@ conservative when every settled criterion keeps its ID and is the same statement
 a settled criterion with other words, `undecided` is not "cannot tell": compare the two wordings, and when no case can be named where they judge differently (a reorder, a same-meaning reword), it is the same statement and the change is conservative; return the question for the Council only when such a case exists, and then report the change as conservative: undecided until the Council answers); the unsettled statements the result rests on,
 tentative first.
 
+The migration commit is the first commit that holds a spec file opted into `ail` (`src/spec/migrate.spec.md` E26). On
+that commit itself, run no conservative check: the migration's own criteria stand in for it. When the range's base is
+older than it, read no old-form file: run `conservative` with `--before <the migration commit>`, list the files changed
+between the base and the migration commit for review, return conservative or not over the part you checked, and say
+that the part before the migration commit was listed, not checked (`spec-controller.spec.md` E150; cyber-sdd#289 Q93
+O238).
+
 ## Ready
 
 Receives a design spec folder, from a caller that found no standing readiness record for it, such as the entry point

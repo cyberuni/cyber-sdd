@@ -100,6 +100,8 @@ removed. Return those changes, so the workflow reconciles them.
 
 ## Reconcile
 
+Record the Council's hand edit of a functional spec first, as [record-entries](references/record-entries.md) says (E139).
+
 1. Induce statements from the code that changed. Give each statement the state `induced`, its source file in `sdd.from`, and the symbol in its record entry. A newer induction of a statement outweighs an older one.
 2. Match each induced statement to the spec's statements: it is the same statement while it serves the same use case
    and judges the same thing (code-controller.spec.md E18). One that no spec statement matches is a new statement: return it

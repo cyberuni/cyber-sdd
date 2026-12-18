@@ -38,8 +38,8 @@ function criteria(text: string): { inForce: Map<string, number> } {
 	for (let i = range.from; i < range.to; i++) {
 		if (doc.skip[i] || !isStatementLine(doc.lines[i] as string)) continue
 		const parsed = parseAt(doc, i)
-		const id = parsed.ok ? (parsed.id as string) : parsed.id
-		if (!/^R\d+$/.test(id)) continue
+		const id = parsed.id
+		if (id === undefined || !/^R\d+$/.test(id)) continue
 		inForce.set(id, i + 1)
 	}
 	return { inForce }

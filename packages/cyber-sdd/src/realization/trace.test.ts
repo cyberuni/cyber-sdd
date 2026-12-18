@@ -75,6 +75,12 @@ describe('each criterion in force is graphed or listed untraced (parent R254)', 
 		const unread = spec.replace('- R4 (tentative) four.', '- R4 (tentative four.')
 		expect(checkTrace(demo(good, unread), 'demo').inForce).toEqual(['R1', 'R2', 'R3', 'R4'])
 	})
+	it('E1: every statement under Criteria is in force, whatever its state, and one that no longer reads is too', () => {
+		const states = ['approved', 'directed', 'tentative', 'induced', 'assumed', 'retired']
+		const criteria = states.map((state, i) => `- R${i + 1} (${state}) text.\n  <!-- ail id: R${i + 1} -->`).join('\n')
+		const text = `<!-- ail 1.0 -->\n# Demo\n\n## Criteria\n\n${criteria}\n\n## Open questions\n`
+		expect(checkTrace(demo(good, text), 'demo').inForce).toEqual(['R1', 'R2', 'R3', 'R4', 'R5', 'R6'])
+	})
 	it('E2: a section with an edge is a graph, and a section with no edge is not, and is a problem', () => {
 		expect(checkTrace(demo(good), 'demo').graphed).toEqual(['R1', 'R3'])
 		const empty = good.replace('## Untraced', '## demo#R2\n\n## Untraced').replace('- demo#R2\n', '')

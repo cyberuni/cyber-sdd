@@ -14,4 +14,4 @@
 
 | Spec | Sections | Judge | Date | Commit | Inputs |
 | --- | --- | --- | --- | --- | --- |
-| README.md | all | claude-opus-5-5 (same-model, no judge ran this round) | 2026-12-18 | 677b52a7 | README.md@413fd43f604c |
+| README.md | all | claude-opus-5-5 (same-model, no judge ran this round) | 2026-12-18 | 704b56db | README.md@bf240e742cb5 |

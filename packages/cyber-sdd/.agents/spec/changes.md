@@ -752,6 +752,8 @@ Record before 2026-12-18: (directed, the Council 2026-12-08, Q169 O191, amends O
 
 Record before 2026-12-18: (directed, the Council 2026-12-13, F4b: "check:edges ok, fix it"; revised by the Council 2026-12-14, D7, D8; revised by the Council 2026-12-14, Q32 O79; revised by the Council 2026-12-18, cyber-sdd#289 Q125 O315, revised by the agent, cyber-sdd#289 round 14 J357; from UC*, G6, A1; serves R112, R190, R195)
 
+Oracle O3 of cyber-sdd#289, 2026-12-18: the annotation's `sdd.from` named `Council 2026-12-13` where the first record names the decision F4b ("check:edges ok, fix it"); restored F4b to `sdd.from`. No wording and no state changed.
+
 ## R105
 
 Record before 2026-12-18: (approved, Q74; revised by the Council, P27 and P33, 2026-11-30; "the workflow" read by R230; from UC*, G6, G13) Folded from its text: (directed, P33).

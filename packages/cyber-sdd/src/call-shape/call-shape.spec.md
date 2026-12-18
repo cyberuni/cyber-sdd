@@ -58,7 +58,7 @@ flowchart TD
 
 - E1 (assumed) a line holding the workflow's name, backticked or not, or with the plugin
   prefix `sdd:`, in the possessive and followed by `Write`, `Ask`, or `Reconcile`, is flagged.
-  <!-- ail id: E1 -->
+  <!-- ail id: E1; sdd.from: parent R223 -->
 - E2 (assumed) a
   backticked call text that starts `Write:`, `Ask:`, or `Reconcile:` and is sent to or on `implement` is flagged.
   <!-- ail id: E2; sdd.from: parent R223 -->

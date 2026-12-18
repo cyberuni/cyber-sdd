@@ -318,6 +318,8 @@ Record before 2026-12-18: (directed, the Council 2026-12-03, Q137 O136, from par
 
 Record before 2026-12-18: (directed, the Council 2026-12-03, Q137 O136, and its idea of 2026-12-02: "the impl controller only need to run a filtered list of check/test", from parent R192, R184)
 
+Repaired by cyber-sdd#289 Q143 O357: restored the sources the migration dropped: parent R192, parent R184.
+
 ## E67
 
 Record before 2026-12-18: (directed, the Council 2026-12-03, Q137 O136, from parent R192, R195)

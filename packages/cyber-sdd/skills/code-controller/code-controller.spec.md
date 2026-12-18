@@ -544,7 +544,7 @@ flowchart TD
 - E66 (directed) the tests involved are selected by `scripts/select.mjs`, which
   reads them off the realization's edges and prints them per criterion as JSON. It is its own piece, specified in
   `src/realization/select.spec.md` (parent R194), and it fails on a realization line its grammar does not accept.
-  <!-- ail id: E66; sdd.from: Q137 O136 -->
+  <!-- ail id: E66; sdd.from: Q137 O136, parent R192, parent R184 -->
 - E67 (directed) `code-controller` returns one verdict per
   design criterion, keyed by its citation ID, with the edge and test verdicts as evidence; it never returns a verdict
   per functional criterion for a design reference.

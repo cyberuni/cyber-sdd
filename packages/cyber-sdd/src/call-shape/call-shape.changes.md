@@ -10,6 +10,8 @@ Record before 2026-12-18: (assumed, from parent R223)
 
 Record before 2026-12-18: (assumed, from parent R223's example)
 
+Repaired by cyber-sdd#289 Q143 O357: restored the sources the migration dropped: parent R223.
+
 ## E2
 
 Record before 2026-12-18: (assumed, from parent R223 and the call texts of the workflows, which start with the shape and a colon)

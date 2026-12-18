@@ -34,9 +34,13 @@ Record before 2026-12-18: (directed, from parent R172, R175; was R3, renamed by 
 
 Record before 2026-12-18: (induced, from UC1's extensions and `config.ts`; added by an agent 2026-12-14 to fix J133)
 
+Repaired by cyber-sdd#289 Q143 O357: restored the sources the migration dropped: UC1.
+
 ## E5
 
 Record before 2026-12-18: (induced, from UC1.1 and `rules.ts`; added by an agent 2026-12-14 to fix J133)
+
+Repaired by cyber-sdd#289 Q143 O357: restored the sources the migration dropped: UC1.1.
 
 ## E6
 

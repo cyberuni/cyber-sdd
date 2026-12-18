@@ -82,10 +82,10 @@ flowchart TD
 - E4 (induced) a layer whose file is
   missing, unreadable (not JSON, or JSON that is not an object), or sets no valid value for the key passes the key to
   the next layer, so a malformed repository file never hides the user's value.
-  <!-- ail id: E4; sdd.from: src/verdicts/config.ts, J133 -->
+  <!-- ail id: E4; sdd.from: src/verdicts/config.ts, J133, UC1 -->
 - E5 (induced) a key that is not a known setting
   gets no value and is reported unknown, by `config get` and `config set` alike.
-  <!-- ail id: E5; sdd.from: J133, src/skill-scripts/rules.ts -->
+  <!-- ail id: E5; sdd.from: J133, src/skill-scripts/rules.ts, UC1.1 -->
 - E6 (induced) a layer's value answers in its typed form:
   a `flakyReruns` written as the string `"3"` is valid and answers as the number 3, as `config set` writes it.
   <!-- ail id: E6; sdd.from: src/verdicts/config.ts, J132 -->

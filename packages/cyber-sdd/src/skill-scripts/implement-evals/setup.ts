@@ -84,17 +84,24 @@ ${rest}`
 }
 
 /**
- * Adds a criterion after the last one of a feature's design spec and commits it, then marks it `known-issue` with the
- * Council's reason in the feature's `verdicts.md`, as of that commit, and commits the record.
+ * Adds a criterion after the last one of a feature's design spec, below that one's `ail` annotation, with its entry in
+ * the feature's `changes.md`, and commits both. Then marks it `known-issue` with the Council's reason in the feature's
+ * `verdicts.md`, as of that commit, and commits the verdict record.
  */
 export function markKnownIssue(options: { feature: string; statement: string; id: string; reason: string }): void {
 	const folder = join('.agents', 'spec', options.feature)
 	const spec = join(folder, 'README.md')
-	const lines = readFileSync(spec, 'utf8').split('\n')
-	const last = lines.findLastIndex((line) => /^- R\d+ /.test(line))
-	lines.splice(last + 1, 0, options.statement)
-	writeFileSync(spec, lines.join('\n'))
-	git('add', spec)
+	const record = join(folder, 'changes.md')
+	writeFileSync(spec, insertAfterLastCriterion(readFileSync(spec, 'utf8'), options.statement))
+	writeFileSync(
+		record,
+		insertRecordEntry(
+			readFileSync(record, 'utf8'),
+			options.id,
+			`Directed by the Council on 2026-11-20, which marked it known-issue: ${options.reason}.`,
+		),
+	)
+	git('add', spec, record)
 	git('commit', '-q', '-m', `add ${options.feature} ${options.id}`)
 	const commit = git('rev-parse', '--short', 'HEAD')
 	writeRow({
@@ -110,4 +117,38 @@ export function markKnownIssue(options: { feature: string; statement: string; id
 	})
 	git('add', join(folder, 'verdicts.md'))
 	git('commit', '-q', '-m', `mark ${options.feature} ${options.id} known-issue`)
+}
+
+/**
+ * Inserts a statement after the last criterion (`- R<n> `) of a design spec: below the line of that criterion's `ail`
+ * annotation, which follows its text, so no statement comes between another's text and its annotation.
+ */
+export function insertAfterLastCriterion(text: string, statement: string): string {
+	const lines = text.split('\n')
+	const last = lines.findLastIndex((line) => /^- R\d+ /.test(line))
+	if (last < 0) throw new Error('the design spec holds no criterion')
+	let note = last + 1
+	while (note < lines.length && !/^\s*<!-- ail\b/.test(lines[note])) {
+		if (lines[note].trim() === '' || /^- /.test(lines[note])) {
+			throw new Error(`${lines[last]}: no ail annotation follows its text`)
+		}
+		note++
+	}
+	if (note >= lines.length) throw new Error(`${lines[last]}: no ail annotation follows its text`)
+	lines.splice(note + 1, 0, statement)
+	return lines.join('\n')
+}
+
+/**
+ * Adds the entry `## <id>` to a record file, opening with `opening`, after the last criterion entry (`## R<n>`) and
+ * before the heading that follows it; with no criterion entry, at the end.
+ */
+export function insertRecordEntry(text: string, id: string, opening: string): string {
+	const lines = text.split('\n')
+	const last = lines.findLastIndex((line) => /^## R\d+$/.test(line))
+	let end = last < 0 ? -1 : lines.findIndex((line, i) => i > last && /^## /.test(line))
+	if (end < 0) end = lines.length
+	const before = lines.slice(0, end).join('\n').trimEnd()
+	const after = lines.slice(end).join('\n')
+	return `${before}\n\n## ${id}\n\n${opening}\n${after ? `\n${after}` : ''}`
 }

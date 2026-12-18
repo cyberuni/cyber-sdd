@@ -617,10 +617,11 @@ flowchart TD
 
 ## Accepted departures
 
-- E155 (directed) SHP-11: `implement-workflow.verdicts.md` stays beside this
-  functional spec, not under `references/`, because a verdict record sits beside the spec it records
-  (`src/verdicts/record.spec.md` A1), where the scripts find it.
-  <!-- ail id: E155; sdd.from: Q5 O5, parent R250 -->
+- E155 (directed) SHP-11: `implement-workflow.verdicts.md` and `implement-workflow.changes.md` stay beside
+  this functional spec, not under `references/`, because a verdict record and a statement record each sit beside
+  the spec they record (`src/verdicts/record.spec.md` A1, `src/spec/record.spec.md` E4), where the scripts find
+  them.
+  <!-- ail id: E155; sdd.from: Q5 O5, cyber-sdd#289 Q140 O351, parent R250 -->
 - E159 (directed) SHP-25: the bundled default copies of a shared reference
   (`sdd.controllers`, `sdd.oracle`) stay identical across the skills that ship them, checked by
   `src/references/copies.test.ts`, until plugin-level reference owners replace the copies.

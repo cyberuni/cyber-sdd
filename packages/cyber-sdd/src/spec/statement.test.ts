@@ -5,6 +5,7 @@ import { join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { read } from './markdown.js'
 import {
+	isStateLine,
 	isStatementLine,
 	lint,
 	lowestWeight,
@@ -313,6 +314,15 @@ describe('statement lines and their annotations (R199)', () => {
 		expect(lint(file('- (approved) An item.', '  <!-- ail sdd.from: Q1 -->'))).toEqual({ statements: 1, malformed: [] })
 		expect(lint(file('- (approved) An item.')).malformed[0]?.reason).toBe('no-annotation')
 		expect(lint(file('(assumed) A prose line.')).malformed[0]?.reason).toBe('no-annotation')
+		// a colon straight after the state is reported, and parseStatement never throws on what lint passes
+		for (const line of ['(assumed): text', '- (assumed): text', '- (assumed):']) {
+			expect(isStateLine(line)).toBe(true)
+			const r = lint(file(line, '<!-- ail -->'))
+			expect(r.malformed).toHaveLength(1)
+			expect(() => parseStatement(line, '<!-- ail -->')).not.toThrow()
+		}
+		expect(reason('(assumed): text', '<!-- ail -->')).toBe('bad-separator')
+		expect(reason('- (assumed):', '<!-- ail -->')).toBe('no-text')
 		const wrapped = read(file('(approved) A paragraph', 'on two lines.', '  <!-- ail -->'))
 		expect(
 			statementSpan(

@@ -82,8 +82,12 @@ export type Parsed =
 
 const start = new RegExp(`^(\\s*)[-*+]\\s+(${ID})(?=\\s|$)(.*)$`)
 const fieldStart = new RegExp(`^(\\s*)[-*+]\\s+(${FIELDS.join('|')})(?= \\()(.*)$`)
-/** A line with a state and no ID that opens with it: `(<state>) <text>`, bare or as a list item (E23). */
-const stateStart = new RegExp(`^(\\s*)(?:[-*+]\\s+)?(?=\\((?:${STATES.join('|')})\\)(?:\\s|$))(.*)$`)
+/**
+ * A line with a state and no ID that opens with it: `(<state>) <text>`, bare or as a list item (E23). A colon after the
+ * state counts as the opening too, so lint reports `(<state>): <text>` as a malformed line and `parseStatement` has a
+ * reason for it, rather than the line passing unseen.
+ */
+const stateStart = new RegExp(`^(\\s*)(?:[-*+]\\s+)?(?=\\((?:${STATES.join('|')})\\)(?:\\s|:|$))(.*)$`)
 
 /**
  * An extension written as `- UC<n>.<m>: <text>`, with a colon where its state belongs. It has no state of its own,
@@ -193,7 +197,9 @@ type AnnotationRead =
 
 /**
  * Reads an annotation line, `<!-- ail <key>: <value>; ... -->` (E14 to E19). `ail` separates keys with `;` and items
- * with `,`, so a part with no `<key>: ` is a semicolon inside a value (E18), which `ail` 2.29.0 drops silently.
+ * with `,`, so a part with no `<key>: ` that follows another is a semicolon inside a value (E18), which `ail` 2.29.0
+ * drops silently, and is refused as `semicolon`; one that opens the annotation is no `<key>: <value>` at all, and is
+ * refused as `bad-annotation`.
  */
 export function readAnnotation(line: string): AnnotationRead {
 	const m = /^<!--\s*ail(?:\s+(.*?))?\s*-->$/.exec(line.trim())

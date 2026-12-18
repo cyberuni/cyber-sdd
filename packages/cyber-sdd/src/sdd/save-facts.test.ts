@@ -21,8 +21,8 @@ Purpose. (approved)
   <!-- ail id: R3; sdd.from: R1 -->
 - R4 (assumed) fourth.
   <!-- ail id: R4 -->
-- R5 (retired) gone.
-  <!-- ail id: R5; sdd.why: gone -->
+- R5 (tentative) fifth.
+  <!-- ail id: R5 -->
 `
 const realization = `# Realization: stale
 
@@ -117,7 +117,7 @@ describe('the facts of a save and a resume', () => {
 		const text = 'worktree /a\nHEAD x\nbranch refs/heads/work\n\nworktree /b\nHEAD y\nbranch refs/heads/work\n'
 		expect(checkedOutElsewhere(text, 'work', '/a')).toEqual(['/b'])
 	})
-	it('E5: the design spec statements by settled and unsettled, retired ones left out', () => {
+	it('E5: the design spec statements by settled (approved, directed) and unsettled (tentative, induced, assumed)', () => {
 		const { root } = repo()
 		const r = saveFacts(root, 'stale')
 		expect(r.spec).toBe('.agents/spec/stale/README.md')
@@ -128,6 +128,7 @@ describe('the facts of a save and a resume', () => {
 		expect(r.unsettled).toEqual([
 			{ id: 'R3', state: 'induced' },
 			{ id: 'R4', state: 'assumed' },
+			{ id: 'R5', state: 'tentative' },
 		])
 	})
 	it('E6: the known issues of the spec folder and of the functional spec folders the realization cites', () => {

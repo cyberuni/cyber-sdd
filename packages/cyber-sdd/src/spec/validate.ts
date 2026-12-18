@@ -17,6 +17,7 @@ import {
 import { entryKind, predatesMigration, recordFileOf, sectionHeading } from './record.js'
 import { makeResolver, packageRootOf } from './resolve.js'
 import {
+	FIELDS,
 	isFieldLine,
 	isHeadingStatement,
 	isStateLine,
@@ -24,6 +25,7 @@ import {
 	isStatementStart,
 	lint,
 	parseAt,
+	WEIGHT_ORDER,
 } from './statement.js'
 
 type Status = 'pass' | 'fail' | 'manual' | 'na'
@@ -247,9 +249,13 @@ function heldBy(file: string): { ids: Set<string>; useCases: Set<string>; sectio
 			useCase = /^(UC\d+)\b/.exec(h.text)?.[1] ?? (h.level <= 3 ? undefined : useCase)
 		}
 		if (doc.skip[i]) return
-		if (isHeadingStatement(line)) useCases.add(/^#+\s+(UC\d+)/.exec(line)?.[1] as string)
-		else if (isStatementLine(line)) ids.add(leadingId(line.replace(/^\s*[-*+]\s+/, '')) as string)
-		else if (isFieldLine(line) && useCase) useCases.add(useCase)
+		if (isHeadingStatement(line)) {
+			const uc = /^#+\s+(UC\d+)/.exec(line)?.[1]
+			if (uc) useCases.add(uc)
+		} else if (isStatementLine(line)) {
+			const id = leadingId(line.replace(/^\s*[-*+]\s+/, ''))
+			if (id) ids.add(id)
+		} else if (isFieldLine(line) && useCase) useCases.add(useCase)
 		else if (isStateLine(line) && heading !== undefined) sections.add(sectionHeading(heading))
 	})
 	return { ids, useCases, sections }
@@ -411,7 +417,8 @@ function v3(s: Spec): Check {
 	)
 }
 
-const LABELS = ['Trigger', 'Entry node', 'Entry points', 'Inputs', 'Success', 'Extensions']
+/** A use case's field labels, the statement form's (`statement.spec.md` E21). */
+const LABELS: readonly string[] = FIELDS
 
 /**
  * A use case's labelled bullet: the skill's `- **Trigger:** text`, or the house form `- Trigger (directed) text` with
@@ -440,12 +447,14 @@ function field(line: string): { label: string; text: string } | undefined {
 	return { label, text: rest.replace(/^\s*:?\s*/, '') }
 }
 
+const UC_TITLE = new RegExp(`^(UC\\d+)(?: \\((?:${WEIGHT_ORDER.join('|')})\\))? — (.+) \\(([^)]*)\\)$`)
+
 function v4(s: Spec): Check {
 	const f: Finding[] = []
 	const dg = s.sec('Decision graph')
 	const g = dg ? graph(s.doc, dg) : undefined
 	for (const u of useCases(s)) {
-		const m = /^(UC\d+)(?: \((?:approved|directed|tentative|induced|assumed)\))? — (.+) \(([^)]*)\)$/.exec(u.title)
+		const m = UC_TITLE.exec(u.title)
 		if (!m)
 			f.push({ line: u.heading, message: `heading is not "### UCn (<state>) — <title> (<actor IDs>)": ${u.title}` })
 		else if (!(m[3] as string).split(',').every((a) => /^A\d+(\.\d+)?$/.test(a.trim())))

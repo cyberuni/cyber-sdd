@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { type Options, validate } from './validate.js'
+import { isRequiredSection, type Options, validate } from './validate.js'
 
 let root: string
 const put = (path: string, text: string) => {
@@ -149,6 +149,11 @@ describe('validating a design spec', () => {
 				'V1',
 			)?.status,
 		).toBe('pass')
+	})
+	it('E1: a section the form lists is required, whatever its case, and any other is not', () => {
+		for (const title of ['What', 'Use cases', 'use CASES', 'What it serves', 'Open questions', 'References'])
+			expect(isRequiredSection(title), title).toBe(true)
+		for (const title of ['Notes', 'Appendix', 'Use cases and more']) expect(isRequiredSection(title), title).toBe(false)
 	})
 	it('E1: a child has its title, a link to the parent, and its four sections', () => {
 		put('archive/README.md', GOOD)

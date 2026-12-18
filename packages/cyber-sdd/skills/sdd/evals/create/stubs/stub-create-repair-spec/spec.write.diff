@@ -1,9 +1,23 @@
 diff --git a/.agents/spec/stale/README.md b/.agents/spec/stale/README.md
-index 59ef93e..7a52d03 100644
 --- a/.agents/spec/stale/README.md
 +++ b/.agents/spec/stale/README.md
-@@ -13,3 +13,4 @@ Dead branches hide the live ones.
- ## Criteria
+@@ -18,3 +18,5 @@ Dead branches hide the live ones.
  
- - R1 (approved, G1): `stale` returns the names of branches whose last commit is more than 30 days old.
-+- R3 (directed, G1): `stale` leaves out the branches under `archive/`.
+ - R1 (approved): `stale` returns the names of branches whose last commit is more than 30 days old.
+   <!-- ail id: R1; sdd.from: G1 -->
++- R3 (directed): `stale` leaves out the branches under `archive/`.
++  <!-- ail id: R3; sdd.from: G1 -->
+diff --git a/.agents/spec/stale/changes.md b/.agents/spec/stale/changes.md
+--- a/.agents/spec/stale/changes.md
++++ b/.agents/spec/stale/changes.md
+@@ -10,6 +10,10 @@ Record before 2026-12-18: (approved)
+ 
+ Record before 2026-12-18: (approved, G1)
+ 
++## R3
++
++Record before 2026-12-18: (directed, G1)
++
+ ## Section: Stale
+ 
+ Record before 2026-12-18: (approved) on the line "Developers can find branches nobody works on.…"

@@ -1,13 +1,24 @@
 diff --git a/.agents/spec/stale/README.md b/.agents/spec/stale/README.md
-index b7f299e..4bf6e5e 100644
 --- a/.agents/spec/stale/README.md
 +++ b/.agents/spec/stale/README.md
-@@ -14,7 +14,7 @@ Developers keep branches around that nobody touches again, and the branch list h
- 
- - R1 (approved, G1): when a branch's last commit is more than 90 days old, `stale` lists its name.
- - R2 (approved, G1): `stale` lists the branches oldest first.
--- R3 (assumed): `stale` leaves out a branch whose last commit is exactly 90 days old.
-+- R3 (assumed, G1): `stale` leaves out a branch whose last commit is exactly 90 days old.
+@@ -21,7 +21,7 @@ Developers keep branches around that nobody touches again, and the branch list h
+ - R2 (approved): `stale` lists the branches oldest first.
+   <!-- ail id: R2; sdd.from: G1 -->
+ - R3 (assumed): `stale` leaves out a branch whose last commit is exactly 90 days old.
+-  <!-- ail id: R3 -->
++  <!-- ail id: R3; sdd.from: G1 -->
  
  ## References
+ 
+diff --git a/.agents/spec/stale/changes.md b/.agents/spec/stale/changes.md
+--- a/.agents/spec/stale/changes.md
++++ b/.agents/spec/stale/changes.md
+@@ -16,7 +16,7 @@ Record before 2026-12-18: (approved, G1)
+ 
+ ## R3
+ 
+-Record before 2026-12-18: (assumed)
++Record before 2026-12-18: (assumed, G1)
+ 
+ ## Section: Stale
  

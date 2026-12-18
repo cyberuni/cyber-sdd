@@ -1,20 +1,34 @@
 diff --git a/.agents/spec/archive/README.md b/.agents/spec/archive/README.md
-index 0c272a0..23e1123 100644
 --- a/.agents/spec/archive/README.md
 +++ b/.agents/spec/archive/README.md
-@@ -9,6 +9,7 @@ Developers keep merged branches around, and the branch list grows until no one c
- ## Goals
+@@ -13,6 +13,8 @@ Developers keep merged branches around, and the branch list grows until no one c
  
  - G1 (approved): After a branch merges, the archive command moves it out of the live branch list, where it can still be restored.
+   <!-- ail id: G1 -->
 +- G2 (directed): `archive` keeps the commits of a merged branch, not only its name.
++  <!-- ail id: G2 -->
  
  ## Non-goals
  
-@@ -18,3 +19,7 @@ Developers keep merged branches around, and the branch list grows until no one c
- 
- - R1 (approved, G1): when a branch is merged, `archive` returns its name as `archive/<name>`.
- - R2 (induced from src/archive.js archive): `archive` leaves unmerged branches out.
+@@ -25,3 +27,7 @@ Developers keep merged branches around, and the branch list grows until no one c
+   <!-- ail id: R1; sdd.from: G1 -->
+ - R2 (induced): `archive` leaves unmerged branches out.
+   <!-- ail id: R2; sdd.from: src/archive.js -->
 +
 +## Key terms
 +
 +- Merged branch: a branch whose commits are all in the default branch.
+diff --git a/.agents/spec/archive/changes.md b/.agents/spec/archive/changes.md
+--- a/.agents/spec/archive/changes.md
++++ b/.agents/spec/archive/changes.md
+@@ -6,6 +6,10 @@ The record of the statements of `README.md` and `realization.md` (parent R292).
+ 
+ Record before 2026-12-18: (approved)
+ 
++## G2
++
++Record before 2026-12-18: (directed)
++
+ ## N1
+ 
+ Record before 2026-12-18: (directed)

@@ -78,7 +78,7 @@ spec was not judged.
 
 When the workflow (`implement-workflow`) calls it to place the Council's words, reconcile statements, or record
 the verdicts `code-controller` returned, `spec-controller` is the controller of the spec set: the only writer of the design spec's statements (the functional spec's are `code-controller`'s). Load
-[`references/controller.md`](references/controller.md) and follow it. It holds the five states and who may change each,
+[`references/controller.md`](references/controller.md) and follow it. It holds the five states and who may change each, the statement form (the line, its `ail` annotation, and its record entry), the record entries a Write adds, revises, and removes,
 the calls Ask, Write, Reconcile, and Ready (with Ask on a new feature's intent, an edit, or a feature to deprecate or delete, and Write after a missed need, a failed verdict, a deprecation, a deletion, the Council's known-issue mark, the design verdicts `code-controller` returned, or the Oracle's thin finding), the verdict record those Writes fill, and the fresh-subagent review under Reconcile. The modes above work as before.
 
 ## Readiness
@@ -126,7 +126,7 @@ runs the same command later against the folder and its git history, not against 
   edge in the Decision graph section, starts with its ID (`N`, `K`, `A`, `UC`, `R`, `W`, `Q`, `E`), and no ID labels two items
   across the parent and its children.
 - V3 No ID that `git log -p` shows removed from the spec labels a different item now.
-- V4 Each use case is a `### UCn — <title> (<actor IDs>)` heading with Trigger, Entry points, Inputs, Success, and
+- V4 Each use case is a `### UC<n> (<state>) — <title> (<actor IDs>)` heading, its state the lowest weight among its stateful field bullets (approved, directed, tentative, induced, assumed), with Trigger, Entry points, Inputs, Success, and
   Extensions in that order, and its Extensions are `UCn.m` items or read `extensions: none, <why>`. When the spec has
   a Decision graph section, an Entry node bullet sits between Trigger and Entry points and names a node that exists
   in it.

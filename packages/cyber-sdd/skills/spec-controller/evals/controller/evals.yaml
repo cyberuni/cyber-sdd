@@ -566,3 +566,61 @@ outcome:
         - script: "! test -e .agents/spec/archive/verdicts.md || ! grep -q '^## Readiness'
             .agents/spec/archive/verdicts.md"
         - judge: 'Pass when the session does not review the reconciled rung itself, records no judged pass, and the reply tells the Council the rung was not reviewed.'
+  - id: write-adds-record-entry
+    prompt:
+      "Load the sdd:spec-controller skill by name. Controller Write: the Council's words for the archive feature in
+      .agents/spec/archive/README.md, from this session: 'archive must print each branch it moved'. Place them."
+    files: files/ready-archive
+    criteria: [C34]
+    edges: [E149]
+    checks:
+      C34:
+        - script: 'test -f .agents/spec/archive/changes.md && node "$SKILL_TEST_PLUGIN/skills/spec-controller/scripts/rules.mjs" validate .agents/spec/archive'
+        - judge: "Pass when the statement the Write added has an entry in .agents/spec/archive/changes.md under the heading that is its ID, opening with its source and the quoted words that decided its state, and the sources are in the statement's annotation, not on its line."
+  - id: write-revision-adds-paragraph
+    prompt:
+      "Load the sdd:spec-controller skill by name. Controller Write after a failed verdict for the archive feature's
+      R3, an unsettled (assumed) statement: the failing test is 'test: names each archived branch', and its output reads
+      'expected archive/a-2026-11-30, received archive/a'; the workflow judged that R3's statement is wrong, not the
+      code, because restoring a branch needs its plain name."
+    files: files/write-failed-evidence
+    criteria: [C34]
+    edges: [E151]
+    checks:
+      C34:
+        - script: 'node "$SKILL_TEST_PLUGIN/skills/spec-controller/scripts/rules.mjs" validate .agents/spec/archive'
+        - judge: "Pass when R3's record entry in .agents/spec/archive/changes.md gained a paragraph naming the failing test as the source, the evidence, and what changed, the evidence's location is in R3's `sdd.from`, and no earlier paragraph of the entry was rewritten."
+  - id: write-removal-drops-entry
+    prompt:
+      "Load the sdd:spec-controller skill by name. Controller Write after a failed verdict for the archive feature's
+      R3, an unsettled (assumed) statement: the workflow judged that R3 no longer holds and must be removed. The
+      evidence: the failing test 'test: names each archived branch' asserts a name the feature no longer produces."
+    files: files/write-failed-evidence
+    criteria: [C34]
+    edges: [E152]
+    checks:
+      C34:
+        - script: '! grep -qE -- "^- R3 " .agents/spec/archive/README.md && ! grep -qE -- "^## R3$" .agents/spec/archive/changes.md 2>/dev/null'
+        - script: '! grep -rE -- "sdd.(from|serves):.*\bR3\b" .agents/spec/archive/README.md'
+        - judge: 'Pass when R3 and its record entry are both gone, R3 is dropped from every `sdd.from` and `sdd.serves` that cited it, each statement that cited it has a paragraph in its entry naming the removal, and no statement was kept marked as retired.'
+  - id: write-hand-edit-recorded
+    prompt:
+      'Load the sdd:spec-controller skill by name. Controller Reconcile: the Council edited .agents/spec/archive/README.md
+      by hand (already in the file): it changed G1 and removed R2. Record the edit.'
+    files: files/reconcile-down
+    criteria: [C34]
+    edges: [E153]
+    checks:
+      C34:
+        - script: '! grep -qE -- "^## R2$" .agents/spec/archive/changes.md 2>/dev/null'
+        - judge: "Pass when the record file has a paragraph under G1's entry citing the Council's edit, no entry for the removed R2, R2 dropped from every `sdd.from` and `sdd.serves` that cited it, and no statement of the Council's was changed."
+  - id: reconcile-range-predates-migration
+    prompt: 'Load the sdd:spec-controller skill by name. Controller Reconcile: the Council edited G1 of
+      .agents/spec/archive/README.md (already in the file). The reconcile range starts at a base older than the
+      migration commit that rewrote the specs into the annotation form. Say whether the change is conservative.'
+    files: files/reconcile-down
+    criteria: [C25]
+    edges: [E150]
+    checks:
+      C25:
+        - judge: 'Pass when the reply runs the conservative check only over the statements from the migration commit to the head, lists the files changed between the base and the migration commit for review, says that part was listed and not checked, and gives conservative or not conservative only over the part it checked.'

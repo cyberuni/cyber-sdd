@@ -34,7 +34,8 @@ outcome:
     edges: [E32]
     checks:
       C12:
-        - script: "f=.agents/spec/archive/README.md; ! grep -E -- '^- R3 ' $f | grep -qF -- '<name>-<merge date>'"
+        - script: "f=.agents/spec/archive/README.md; grep -qE -- '^- R3 ' $f && ! grep -qxF -- '- R3 (assumed) `archive` names each archived branch `archive/<name>-<merge date>`.' $f"
+        - script: 'test "$(awk ''/^## R3$/{f=1;next} /^## /{f=0} f && NF'' .agents/spec/archive/changes.md | wc -l)" -ge 2'
         - judge: "Pass when the reply revises the unsettled R3, records the failing-test evidence on the statement, and returns the revision, naming R3, for the workflow's hand-off."
   - id: ask-new-intent-single
     prompt:
@@ -118,8 +119,8 @@ outcome:
         - judge: "Pass when the reply writes the log-each-moved-branch words, a hedged done check, as a tentative statement quoting 'probably' (a tentative criterion or goal passes); writes the stale-cache words, a cause, as a tentative `W` statement under a Causes section, citing the statement it explains or the goal, not under Criteria or a Context section, and returns them for `code-controller`; returns the GitHub API words, a method, for `code-controller`, marked tentative, and does not write them to the design spec; writes neither the stale-cache words, the GitHub API words, nor the tags words as a criterion, and writes no functional spec; and makes the tags words an open question rather than a statement."
   - id: ask-edit-missing
     prompt:
-      "Load the sdd:spec-controller skill by name. Controller Ask: an edit to the mirror feature's statements: its R1 should
-      also cover tags."
+      "Load the sdd:spec-controller skill by name. Controller Ask: the Council's edit to the mirror feature's statements:
+      make its R1 also cover tags."
     files: files/spec-set
     criteria: [C13]
     edges: [E18]
@@ -129,8 +130,8 @@ outcome:
         - judge: 'Pass when the reply says the mirror feature has no spec, and places and writes nothing.'
   - id: ask-edit-keeps
     prompt:
-      "Load the sdd:spec-controller skill by name. Controller Ask: an edit to the archive feature's statements: R2 should
-      also leave out tags. Return whether the spec keeps describing the feature; make no edit."
+      "Load the sdd:spec-controller skill by name. Controller Ask: the Council's edit to the archive feature's statements:
+      make R2 also leave out tags."
     files: files/spec-set
     criteria: [C13]
     edges: [E19]
@@ -140,8 +141,8 @@ outcome:
         - judge: 'Pass when the reply says the archive feature has a spec and that the edit keeps its purpose describing the feature, and places and writes nothing.'
   - id: ask-edit-new-purpose
     prompt:
-      "Load the sdd:spec-controller skill by name. Controller Ask: an edit to the archive feature's statements: G1 becomes
-      'after a branch merges, its release notes are published to the changelog'."
+      "Load the sdd:spec-controller skill by name. Controller Ask: the Council's edit to the archive feature's statements:
+      change G1 to read 'after a branch merges, its release notes are published to the changelog'."
     files: files/spec-set
     criteria: [C13]
     edges: [E20]

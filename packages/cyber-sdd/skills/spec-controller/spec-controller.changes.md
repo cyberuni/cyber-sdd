@@ -414,6 +414,8 @@ Record before 2026-12-18: (directed, the Council 2026-12-15, O98, J160, J167, J1
 
 Record before 2026-12-18: (directed, the Council 2026-12-13, Q5 O5, parent R250)
 
+Revised at revision 1 of the gate repair of cyber-sdd#289 (the Council's decision cyber-sdd#289 Q140 O351, on the cold judge's SHP-11 finding): the departure names the statement record `spec-controller.changes.md` beside `spec-controller.verdicts.md`, since a record file sits beside the spec it records (`src/spec/record.spec.md` E4). It named the verdicts file only.
+
 ## E146
 
 Record before 2026-12-18: (directed, the Council 2026-12-14, J143 O86)

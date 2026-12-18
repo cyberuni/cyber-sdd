@@ -764,10 +764,11 @@ The parts of the authoring modes and of the controller that need no judgment are
 
 ## Accepted departures
 
-- E144 (directed) SHP-11: `spec-controller.verdicts.md` stays beside this
-  functional spec, not under `references/`, because a verdict record sits beside the spec it records
-  (`src/verdicts/record.spec.md` A1), where the scripts find it.
-  <!-- ail id: E144; sdd.from: Q5 O5, parent R250 -->
+- E144 (directed) SHP-11: `spec-controller.verdicts.md` and `spec-controller.changes.md` stay beside
+  this functional spec, not under `references/`, because a verdict record and a statement record each sit beside
+  the spec they record (`src/verdicts/record.spec.md` A1, `src/spec/record.spec.md` E4), where the scripts find
+  them.
+  <!-- ail id: E144; sdd.from: Q5 O5, cyber-sdd#289 Q140 O351, parent R250 -->
 - E146 (directed) the Grade rule of `sdd.builder.agent.test`, "each criterion has a
   case that would fail without the skill": Done-when C1, C2, C5, C7, and C8 have no outcome case, only rubric lines in
   `evals/evals.yaml`. It stands until the cases are added

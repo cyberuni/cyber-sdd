@@ -648,7 +648,7 @@ outcome:
                 id=${a#ail id: }; id=${id%%;*}
                 open=$(awk -v h="## $id" '$0==h{f=1;next} f&&/^## /{exit} f&&NF{p=1;print;next} f&&p{exit}' "$2")
                 f=${a#*sdd.from: }; f=${f%% --*}; f=${f%"${f##*[! ]}"}; ok=
-                IFS=,; for i in $f; do t=${i##* }; t=${t##*#}; case "$open" in *"$t"*) ok=1;; esac; done; unset IFS
+                IFS=,; for i in $f; do t=${i##* }; t=${t##*[#]}; case "$open" in *"$t"*) ok=1;; esac; done; unset IFS
                 test -n "$ok" || { echo "$id: its entry's opening names none of its sources"; exit 1; }
               done || exit 1
             done

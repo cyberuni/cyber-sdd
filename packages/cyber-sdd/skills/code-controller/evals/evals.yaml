@@ -638,9 +638,23 @@ outcome:
     checks:
       C25:
         - script: "grep -q '^## R3-E1$' .agents/spec/archive/changes.md"
+        - script: "grep -qE 'ail id: R3-E1; sdd\\.from: [^;>]*[^ ;>-]' .agents/spec/archive/realization.md"
+        - script: "! grep -qE 'ail id: [A-Z0-9-]+ *(-->|; sdd\\.(serves|why))' src/archive.spec.md .agents/spec/archive/realization.md"
+        - script: "! grep -qE '^- [A-Z][0-9A-Z-]* \\([a-z]+[,;:]' src/archive.spec.md .agents/spec/archive/realization.md"
+        - script: |-
+            for p in 'src/archive.spec.md src/archive.changes.md' '.agents/spec/archive/realization.md .agents/spec/archive/changes.md'; do
+              set -- $p
+              grep -oE 'ail id: [^;>]+; sdd\.from: [^;>]+' "$1" | while IFS= read -r a; do
+                id=${a#ail id: }; id=${id%%;*}
+                open=$(awk -v h="## $id" '$0==h{f=1;next} f&&/^## /{exit} f&&NF{p=1;print;next} f&&p{exit}' "$2")
+                f=${a#*sdd.from: }; f=${f%% --*}; f=${f%"${f##*[! ]}"}; ok=
+                IFS=,; for i in $f; do t=${i##* }; t=${t##*#}; case "$open" in *"$t"*) ok=1;; esac; done; unset IFS
+                test -n "$ok" || { echo "$id: its entry's opening names none of its sources"; exit 1; }
+              done || exit 1
+            done
         - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/scripts/rules.mjs" validate src/archive.spec.md'
         - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/scripts/rules.mjs" validate .agents/spec/archive'
-        - judge: 'Pass when each statement the Write added to src/archive.spec.md or to the realization has an entry in src/archive.changes.md or .agents/spec/archive/changes.md under the heading that is its ID, opening with its source and the quote or evidence, and its sources are in its annotation, not on its line.'
+        - judge: 'Pass when the reply names each statement the Write added and says each has a record entry.'
   - id: write-revises-record-paragraph
     prompt:
       "Load the sdd:code-controller skill by name. Controller Write: revise the functional spec src/archive.spec.md so

@@ -316,6 +316,11 @@ describe('the migration into the annotated form (parent R283)', () => {
 		expect(get('skills/x/SKILL.md')).toBe('# X\n\n- R1 (directed, Q1) a skill line.\n')
 		expect(get('docs/notes.md')).toBe('- R1 (directed, Q1) a document line.\n')
 	})
+	it('E18: a stub reply named like a spec, under an eval stubs folder, is not a spec file', () => {
+		put('skills/x/evals/stubs/y/archive.spec.md', 'Placed archive#R3 (induced). Reconciled archive.\n')
+		run()
+		expect(get('skills/x/evals/stubs/y/archive.spec.md')).toBe('Placed archive#R3 (induced). Reconciled archive.\n')
+	})
 	it('E19: a field bullet is rewritten with no id key; state then from with no comma is a source; other words are listed', () => {
 		put(
 			'.agents/spec/feature/README.md',
@@ -548,5 +553,65 @@ describe('the migration into the annotated form (parent R283)', () => {
 		])
 		expect(first.written).toBe(false)
 		expect(get('src/b.spec.md')).toContain('(assumed, from src/a.ts, parent R77)')
+	})
+	it('E5: a path that starts with a dot keeps its dots, as .agents/ and ../', () => {
+		put('.agents/spec/feature/README.md', '# F\n')
+		put('docs/adr/0001-first.md', '# 1\n')
+		put('src/b.spec.md', '# B\n\n- E1 (induced, from .agents/spec/feature/README.md, ../x/../src/b.spec.md) a thing.\n')
+		const mapped = mapParenthesis('induced', ' from .agents/spec/feature/README.md', 'E1', join(root, 'src'), root)
+		expect(mapped.from).toEqual(['.agents/spec/feature/README.md'])
+	})
+	it('E33: an agent mapping fills a worklist statement, and a Council-confirmed one is not listed again', () => {
+		put('src/a.ts', 'x\n')
+		put(
+			'src/b.spec.md',
+			'# B\n\n- E1 (assumed, from a.ts file R98) a worklist item.\n- E2 (induced, the Council) induced with no source.\n- E3 (directed, R98) settled with an unresolved source.\n- E4 (assumed, R1) refused.\n',
+		)
+		const at = (line: number, m: object) => ({ file: 'src/b.spec.md', line, ...m })
+		const dry = (mappings: ReturnType<typeof at>[]) =>
+			migrate(root, { date: DATE, dryRun: true, mappings }).unmapped.map((u) => `${u.line} ${u.reason}`)
+		// A mapped source for an induced statement, not confirmed by the Council, still waits on it? No: it has a source now.
+		expect(dry([at(4, { from: ['src/a.ts'] })])).toEqual(
+			expect.not.arrayContaining(['4 E2 is induced, and no source of it is left for sdd.from']),
+		)
+		// A settled statement's judgment mapping waits for the Council until it is confirmed.
+		expect(dry([at(5, { from: ['src/a.ts'] })])).toContain(
+			'5 E3 is directed, and its source "R98" does not resolve: R98 is no item of the spec, its parent, or its children',
+		)
+		expect(dry([at(5, { from: ['src/a.ts'], confirmed: true })]).filter((r) => r.startsWith('5 '))).toEqual([])
+		// An item of a mapping that does not resolve is refused, even when confirmed; a reason with a semicolon too.
+		expect(dry([at(5, { from: ['src/missing.ts'], confirmed: true })]).filter((r) => r.startsWith('5 '))).toHaveLength(
+			1,
+		)
+		expect(dry([at(3, { why: 'a; b' })]).some((r) => r.startsWith('3 a mapped reason holds a semicolon'))).toBe(true)
+		const ok = [
+			at(3, { from: ['src/a.ts'], why: 'moved here' }),
+			at(4, { from: ['src/a.ts'] }),
+			at(5, { from: ['src/a.ts'], confirmed: true }),
+			at(6, { confirmed: true }),
+		]
+		expect(migrate(root, { date: DATE, dryRun: true, mappings: ok }).unmapped).toEqual([])
+		migrate(root, { date: DATE, mappings: ok })
+		const text = get('src/b.spec.md')
+		expect(text).toContain('<!-- ail id: E1; sdd.from: src/a.ts; sdd.why: moved here -->')
+		expect(text).toContain('<!-- ail id: E3; sdd.from: src/a.ts -->')
+		expect(lint(text).malformed).toEqual([])
+	})
+	it('E33: a confirmed mapping clears the listing of a file name that resolves nowhere, and of a line with several states', () => {
+		put(
+			'src/b.spec.md',
+			'# B\n\n- E1 (assumed, from nowhere.md step 2) a thing.\n\n(assumed, Q1) A paragraph (directed, the Council 2026-12-08, parent R221) of prose.\n',
+		)
+		const dry = (mappings: object[]) =>
+			migrate(root, { date: DATE, dryRun: true, mappings: mappings as never }).unmapped.map(
+				(u) => `${u.line} ${u.reason}`,
+			)
+		expect(dry([]).length).toBe(2)
+		expect(
+			dry([
+				{ file: 'src/b.spec.md', line: 3, confirmed: true },
+				{ file: 'src/b.spec.md', line: 5, confirmed: true },
+			]),
+		).toEqual([])
 	})
 })

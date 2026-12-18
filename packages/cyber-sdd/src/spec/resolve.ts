@@ -29,6 +29,7 @@ export function specFilesUnder(root: string): string[] {
 		if (!existsSync(dir)) return
 		for (const e of readdirSync(dir, { withFileTypes: true })) {
 			if (SKIPPED.has(e.name)) continue
+			if (e.isDirectory() && e.name === 'stubs' && /(^|[\\/])evals([\\/]|$)/.test(dir)) continue
 			const p = join(dir, e.name)
 			const spec = inSpec || (e.name === 'spec' && basename(dir) === '.agents')
 			if (e.isDirectory()) walk(p, spec)

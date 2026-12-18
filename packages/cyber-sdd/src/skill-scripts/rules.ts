@@ -2,7 +2,7 @@
 // This is the one shared source (R201): the table of subcommands. Each skill's own entry, src/skill-scripts/rules/<skill>.ts,
 // serves only the subcommands its skill text calls (R202); any other is the usual usage error.
 // Full usage: rules.mjs validate <spec path> [--kind child|standalone] [--ready] [--review-since <rev>] [--split <commit>] [--tests <path>]... (src/spec/validate.spec.md)
-//   | lint <file> | statement "<line>" ["<annotation>"] (statement.spec.md) | migrate [--dry-run] [<root>] (migrate.spec.md) | next-id <file> <prefix> [--also <file>]... (ids.spec.md) | repair --a <state> [--a-date <d>] --b <state> [--b-date <d>] [--evidence a|b|both|none] (repair.spec.md)
+//   | lint <file> | statement "<line>" ["<annotation>"] (statement.spec.md) | migrate [--dry-run] [--mappings <file.jsonl>] [<root>] (migrate.spec.md) | next-id <file> <prefix> [--also <file>]... (ids.spec.md) | repair --a <state> [--a-date <d>] --b <state> [--b-date <d>] [--evidence a|b|both|none] (repair.spec.md)
 //   | conservative <before spec> <after spec> | conservative <spec> --before <rev> (conservative.spec.md)
 //   | deprecate <spec path> [--replaced-by <feature>] (deprecate.spec.md) | facts <spec path> (facts.spec.md)
 //   | record functional|design|thin --file <path> --criterion <id> ... (record.spec.md) | roll-up [--thin] <verdict>... | gate [--script pass|fail] [--row <standing>:<run>]... <verdict>... | hash --input <path>...
@@ -28,7 +28,7 @@ import { deprecate } from '../spec/deprecate.js'
 import { facts } from '../spec/facts.js'
 import { nextId } from '../spec/ids.js'
 import { specFile } from '../spec/markdown.js'
-import { migrate } from '../spec/migrate.js'
+import { type Mapping, migrate } from '../spec/migrate.js'
 import { readiness } from '../spec/ready.js'
 import { type Evidence, parseSide, repair } from '../spec/repair.js'
 import { isAnnotationLine, isFieldLine, isStatementLine, lint, parseStatement } from '../spec/statement.js'
@@ -54,6 +54,18 @@ import { lookup, readDeclarations } from '../workflows/lookup.js'
 import { Failed, one, parse, UsageError } from './cli.js'
 
 /** A failure of a rule's own code (a missing file, a bad name) is the caller's usage error. */
+/** The mappings of a worklist, one JSON object a line (`migrate.spec.md` E33). */
+function readMappings(path: string): Mapping[] {
+	try {
+		return readFileSync(path, 'utf8')
+			.split('\n')
+			.filter((l) => l.trim() !== '')
+			.map((l) => JSON.parse(l) as Mapping)
+	} catch (e) {
+		throw new UsageError(`--mappings ${path} cannot be read as one JSON object a line: ${(e as Error).message}`)
+	}
+}
+
 function guard<T>(run: () => T): T {
 	try {
 		return run()
@@ -339,7 +351,13 @@ export const commands = {
 	},
 	migrate: (args: Args): unknown => {
 		const { flags, rest } = parse(args, ['dry-run'])
-		const result = guard(() => migrate(rest[0] ?? '.', { dryRun: flags.has('dry-run') }))
+		const from = flags.get('mappings')?.[0]
+		const result = guard(() =>
+			migrate(rest[0] ?? '.', {
+				dryRun: flags.has('dry-run'),
+				...(from === undefined ? {} : { mappings: readMappings(from) }),
+			}),
+		)
 		if (result.unmapped.length > 0) throw new Failed(result)
 		return result
 	},

@@ -54,6 +54,23 @@ export interface Options {
 	date?: string
 	/** For a test of E23: write files through this, which may throw partway. */
 	write?: (path: string, text: string) => void
+	/** What an agent mapped from the worklist, and the Council confirmed or not (E33). */
+	mappings?: Mapping[]
+}
+
+/**
+ * One statement's judgment mapping (E33), found by its file and its line. Its items are put through the criterion
+ * validator like any other (E32). A `confirmed` mapping is one the Council confirmed, so a settled statement it
+ * covers, or an induced one it gives a source, is not listed again; an empty one confirms that the old
+ * parenthesis stays in the record only.
+ */
+export interface Mapping {
+	file: string
+	line: number
+	from?: string[]
+	serves?: string[]
+	why?: string
+	confirmed?: boolean
 }
 
 /** The spec files under a root (UC1 Inputs): every `*.spec.md`, and every Markdown file under a `.agents/spec/` folder. */
@@ -62,6 +79,8 @@ export function specFiles(root: string): string[] {
 	const walk = (dir: string, inSpec: boolean) => {
 		for (const e of readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
 			if (SKIPPED.has(e.name)) continue
+			// A stub's reply file named `<x>.spec.md` is a reply, not a spec (E18).
+			if (e.isDirectory() && e.name === 'stubs' && /(^|[\\/])evals([\\/]|$)/.test(dir)) continue
 			const p = join(dir, e.name)
 			const spec = inSpec || (e.name === 'spec' && basename(dir) === '.agents')
 			if (e.isDirectory()) walk(p, spec)
@@ -222,7 +241,7 @@ function mapSource(source: string, here: string, root: string): Item {
 	// A session of the Council, as an eval fixture names it, is the Council (E7).
 	const council = /\bthe Council\b|\bCouncil\b|\bsession\b/.test(text)
 	text = text.replace(/\b(?:the )?Council(?:['’]s)?/g, ' ')
-	const tokens = (text.match(/`[^`]*`|\S+/g) ?? []).map((t) => t.replace(/^[,.;:(]+|[,.;:)]+$/g, '')).filter(Boolean)
+	const tokens = (text.match(/`[^`]*`|\S+/g) ?? []).map((t) => t.replace(/^[,;:(]+|[,.;:)]+$/g, '')).filter(Boolean)
 	const kinds = tokens.map((t) => {
 		if (ID_TOKEN.test(t)) return 'id'
 		if (/^[0-9a-f]{7,40}$/.test(t) && /[a-f]/.test(t)) return 'commit'
@@ -951,10 +970,46 @@ export function migrate(rootPath: string, opts: Options = {}): Migration {
 		for (const r of w.removals) if (r.id) removed.set(w.file, (removed.get(w.file) ?? new Set()).add(r.id))
 	result.removed = works.reduce((n, w) => n + w.removals.length, 0)
 	const resolver = makeResolver(root, removed)
+	const byPlace = new Map((opts.mappings ?? []).map((m) => [`${m.file}:${m.line}`, m]))
 	for (const w of works) {
 		const rel = relative(root, w.file)
 		const fixture = /(^|[\\/])evals[\\/]/.test(rel)
 		for (const s of w.statements) {
+			const mapping = byPlace.get(`${rel}:${s.at + 1}`)
+			const given = new Set<string>()
+			if (mapping) {
+				for (const [list, items] of [
+					[s.mapped.from, mapping.from],
+					[s.mapped.serves, mapping.serves],
+				] as const)
+					for (const item of items ?? []) {
+						given.add(item)
+						if (!list.includes(item)) list.push(item)
+					}
+				if (mapping.why !== undefined) {
+					if (mapping.why.includes(';'))
+						result.unmapped.push({
+							file: rel,
+							line: s.at + 1,
+							reason: `a mapped reason holds a semicolon, which parent R289 refuses: ${mapping.why}`,
+						})
+					else s.mapped.why = mapping.why
+				}
+			}
+			const confirmed = mapping?.confirmed === true
+			// What the file's reading listed for this statement goes once a mapping gives it a source, or the Council confirmed
+			// the mapping: an induced statement with no source, a file name with no path that resolves, a line that
+			// holds several states. A value that parent R289 refuses stays listed.
+			if (confirmed || s.mapped.from.length > 0)
+				result.unmapped = result.unmapped.filter(
+					(u) =>
+						!(
+							u.file === rel &&
+							u.line === s.at + 1 &&
+							(/no source of it is left/.test(u.reason) ||
+								(confirmed && !/semicolon|cannot be read|no record file/.test(u.reason)))
+						),
+				)
 			for (const list of [s.mapped.from, s.mapped.serves]) {
 				for (const item of [...list]) {
 					const gone = citesRemoved(item, w.file, removed)
@@ -971,7 +1026,7 @@ export function migrate(rootPath: string, opts: Options = {}): Migration {
 					list.splice(list.indexOf(item), 1)
 					const id = s.id ?? s.field ?? s.snippet
 					result.worklist.push({ file: rel, line: s.at + 1, id, state: s.state, item, reason: why })
-					if (SETTLED.has(s.state))
+					if (SETTLED.has(s.state) && (!confirmed || given.has(item)))
 						result.unmapped.push({
 							file: rel,
 							line: s.at + 1,
@@ -980,7 +1035,7 @@ export function migrate(rootPath: string, opts: Options = {}): Migration {
 				}
 			}
 			// An induced statement left with no source once the unresolved are out of it is listed (E2, `statement.spec.md` E6).
-			if (s.state === 'induced' && s.mapped.from.length === 0 && s.mapped.problems.length === 0) {
+			if (s.state === 'induced' && s.mapped.from.length === 0 && s.mapped.problems.length === 0 && !confirmed) {
 				const at = s.at + 1
 				if (!result.unmapped.some((u) => u.file === rel && u.line === at && /no source of it is left/.test(u.reason)))
 					result.unmapped.push({

@@ -84,14 +84,15 @@ const FIXTURE = /(^|\/)(evals|__fixtures__)\//
 
 /**
  * The migration commit (E3): the first commit that holds the opt-in (parent R284), `<!-- ail 1.0 -->` before the first
- * heading or `metadata.ail: "1.0"` in the front matter, of a spec file the migration rewrites, eval and test fixtures
- * excluded; undefined when the spec set has none.
+ * heading or `metadata.ail: "1.0"` in the front matter, of a spec file the migration rewrites (`*.spec.md`, and the
+ * Markdown files of `.agents/spec/`) in the spec set under `cwd`, eval and test fixtures excluded; undefined when the
+ * spec set has none.
  */
 export function migrationCommit(cwd: string): string | undefined {
-	const top = git(cwd, 'rev-parse', '--show-toplevel')?.trim()
-	if (!top) return undefined
+	if (!git(cwd, 'rev-parse', '--show-toplevel')?.trim()) return undefined
+	// The pathspecs and the paths below are relative to `cwd`, so only the spec set under it is read.
 	const log = git(
-		top,
+		cwd,
 		'log',
 		'--reverse',
 		'--format=%H',
@@ -100,16 +101,15 @@ export function migrationCommit(cwd: string): string | undefined {
 		'--',
 		':(glob)**/*.spec.md',
 		':(glob)**/.agents/spec/**/*.md',
-		':(glob)**/.agents/specs/**/*.md',
 		':(exclude,glob)**/evals/**',
 		':(exclude,glob)**/__fixtures__/**',
 	)
 	for (const commit of (log ?? '').split('\n').filter(Boolean)) {
-		const files = git(top, 'show', '--format=', '--name-only', commit) ?? ''
+		const files = git(cwd, 'show', '--format=', '--name-only', '--relative', commit) ?? ''
 		for (const f of files.split('\n').filter(Boolean)) {
-			if (FIXTURE.test(f) || isRecordPath(top, f, existsAtRevision(top, commit))) continue
-			if (!(f.endsWith('.spec.md') || /(^|\/)\.agents\/specs?\//.test(f))) continue
-			const text = git(top, 'show', `${commit}:${f}`)
+			if (FIXTURE.test(f) || isRecordPath(cwd, f, existsAtRevision(cwd, commit))) continue
+			if (!(f.endsWith('.spec.md') || /(^|\/)\.agents\/spec\//.test(f))) continue
+			const text = git(cwd, 'show', `${commit}:./${f}`)
 			if (text !== undefined && optedIn(read(text))) return commit
 		}
 	}

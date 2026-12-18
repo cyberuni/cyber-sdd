@@ -399,6 +399,7 @@ None.
 			'- N1 (directed) Not a backup tool.\n  <!-- ail id: N1 -->',
 			'- N1 (directed, Q1) Not a backup tool.',
 		)
+		put('package.json', '{}\n')
 		put(path, old)
 		const base = commit('before the migration')
 		const p = spec((s) => s, path)

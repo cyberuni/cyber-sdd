@@ -141,6 +141,20 @@ describe('the migration commit (parent R283)', () => {
 		const migration = commit('the key')
 		expect(migrationCommit(root)).toBe(migration)
 	})
+	it('E3: only the spec set under the folder passed is read, and a spec of .agents/specs is not one the migration rewrites', () => {
+		const opted = '<!-- ail 1.0 -->\n\n# A\n'
+		put('.agents/specs/x/README.md', opted)
+		commit('a folder the migration does not rewrite')
+		expect(migrationCommit(root)).toBeUndefined()
+		put('one/a.spec.md', opted)
+		const first = commit('the first set')
+		put('two/b.spec.md', opted)
+		const second = commit('the second set')
+		expect(migrationCommit(root)).toBe(first)
+		expect(migrationCommit(join(root, 'one'))).toBe(first)
+		expect(migrationCommit(join(root, 'two'))).toBe(second)
+		expect(predatesMigration(join(root, 'two'), first)).toEqual({ commit: second, predates: true })
+	})
 	it('E3: the key is found in the other forms front matter holds it', () => {
 		put('a.spec.md', "---\nmetadata: {ail: '1.0'}\n---\n# A\n\n- E1 (assumed) a.\n  <!-- ail id: E1 -->\n")
 		const migration = commit('flow map')

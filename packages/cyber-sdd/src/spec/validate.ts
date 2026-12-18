@@ -601,7 +601,7 @@ function v9(s: Spec, ready: boolean | undefined): Check {
 function v10(s: Spec, since: string | undefined): Check {
 	if (!since) return other('V10', 'na', 'applies to a review run without the user; pass --review-since <rev>')
 	// E9: a revision older than the migration commit is diffed from that commit, as changes.spec.md E3 does.
-	const m = predatesMigration(s.dir, since)
+	const m = predatesMigration(packageRootOf(s.file), since)
 	const diff = git(s.dir, 'diff', '-U0', m?.predates ? m.commit : since, '--', s.file)
 	if (diff === undefined) return other('V10', 'manual', `git could not diff the spec against ${since}`)
 	const f = diff

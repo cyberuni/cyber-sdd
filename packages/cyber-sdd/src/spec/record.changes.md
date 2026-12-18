@@ -25,3 +25,9 @@ Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q123 O311, cyber
 Record before 2026-12-18: (directed, the Council 2026-12-17, cyber-sdd#289 Q93 O238, cyber-sdd#289 P26, parent R283)
 
 Revised by agent, from Council's words 2026-12-18 on cyber-sdd#289 Q133, option O334: "revise R284 to opt such files in with `metadata.ail` front matter", and parent R301. The migration commit was found by the comment line alone; a file with front matter carries the key instead, so the commit is the first to hold either. `cyber-sdd#289 Q133 O334` and `parent R301` added to `sdd.from`.
+
+## E4
+
+Placed by the agent, a decision told to the Council: cyber-sdd#289 F87. The cold judge found that the leftovers sweep and the changes classifier skipped any `changes.md` by name once they used `isRecordFile`, which hid a project document such as `docs/changes.md`. A record file counts only beside the spec it records, and the rule is in `record.ts` (`isRecordPath`), so it stays the one owner of record-file location (cyber-sdd#289 P26).
+
+Revised at the re-judge of cyber-sdd#289 F87: a `realization.md` beside `changes.md` also makes it a record file, as E1 says; the state is `assumed`, since the Council has been told and has not directed it.

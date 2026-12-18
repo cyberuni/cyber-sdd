@@ -4,7 +4,7 @@
 import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { posix } from 'node:path'
-import { isRecordFile } from '../spec/record.js'
+import { isRecordPath } from '../spec/record.js'
 
 export const KINDS = ['spec', 'code', 'test', 'document', 'realization', 'verdict'] as const
 export type Kind = (typeof KINDS)[number]
@@ -51,11 +51,11 @@ function projectFiles(root: string): string[] {
 	return [...new Set(out.split('\0').filter(Boolean))]
 }
 
-const skipped = (file: string): boolean =>
+const skipped = (root: string, file: string): boolean =>
 	file.startsWith('.changeset/') ||
 	/(^|\/)CHANGELOG\.md$/.test(file) ||
 	/(^|\/)node_modules\//.test(file) ||
-	isRecordFile(posix.basename(file))
+	isRecordPath(root, file)
 
 const stem = (p: string): string => p.replace(/\.(?:[cm]?[jt]sx?|md|json|ya?ml)$/, '')
 
@@ -95,7 +95,7 @@ export function findLeftovers(
 			stillExists.push({ kind, file })
 			continue
 		}
-		if (skipped(file)) continue
+		if (skipped(root, file)) continue
 		let text: string
 		try {
 			if (statSync(`${root}/${file}`).size > MAX_BYTES) continue

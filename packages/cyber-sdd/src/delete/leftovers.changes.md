@@ -24,6 +24,8 @@ Record before 2026-12-18: (assumed)
 
 Revision 1 of the gate repair of cyber-sdd#289 (the cold judge's finding on `isRecordFile`; parent P26: `record.ts` owns record-file location): a record file is now decided by `record.ts`'s name rule, `changes.md` or `<name>.changes.md`, wherever it sits, so a `docs/changes.md` is a record file too. The text stated the place rule that this file's own copy of `isRecordFile` carried.
 
+Revised by the agent, a decision told to the Council: cyber-sdd#289 F87. A file is a record file only beside the spec it records (`record.spec.md` E4, `isRecordPath`), so `docs/changes.md` is read and reported again.
+
 ## E3
 
 Record before 2026-12-18: (induced, from implement-workflow.spec.md E17, parent R189)

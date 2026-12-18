@@ -8,7 +8,7 @@ import { readRealizations } from '../realization/read.js'
 import { reverseIndex } from '../realization/select.js'
 import { entries } from '../spec/conservative.js'
 import { git } from '../spec/markdown.js'
-import { isRecordFile, predatesMigration } from '../spec/record.js'
+import { isRecordPath, predatesMigration } from '../spec/record.js'
 
 type FileKind = 'design-spec' | 'functional-spec' | 'realization' | 'verdict' | 'record' | 'test' | 'code'
 type End = 'spec' | 'code' | 'record'
@@ -110,10 +110,10 @@ function lastSpecCommit(root: string, folder: string): string | undefined {
 	return out?.trim() || undefined
 }
 
-function classify(feature: string, file: Raw): { kind: FileKind; end: End } | undefined {
+function classify(root: string, feature: string, file: Raw): { kind: FileKind; end: End } | undefined {
 	const folder = `.agents/spec/${feature}/`
 	const base = posix.basename(file.path)
-	if (isRecordFile(base)) return { kind: 'record', end: 'record' }
+	if (isRecordPath(root, file.path)) return { kind: 'record', end: 'record' }
 	if (file.path.startsWith(folder)) {
 		if (base === 'realization.md') return { kind: 'realization', end: 'code' }
 		if (base === 'verdicts.md' || base.endsWith('.verdicts.md')) return { kind: 'verdict', end: 'record' }
@@ -136,19 +136,19 @@ export function changes(root: string, feature: string, since?: string): Changes 
 	const specBase = since ?? 'HEAD'
 	const codeBase = since ?? lastSpecCommit(root, folder) ?? 'HEAD'
 	const isDesignSpec = (p: string) =>
-		p.startsWith(folder) && classify(feature, { path: p, status: 'modified' })?.end === 'spec'
+		p.startsWith(folder) && classify(root, feature, { path: p, status: 'modified' })?.end === 'spec'
 	const codeSide = changedSince(root, codeBase).filter((f) => !isDesignSpec(f.path))
 	const specSide = changedSince(root, specBase).filter((f) => isDesignSpec(f.path))
 	const realizations = readRealizations(root, [feature])
 	const outside = reverseIndex(
 		realizations,
-		codeSide.filter((f) => classify(feature, f) && !f.path.startsWith(folder)).map((f) => f.path),
+		codeSide.filter((f) => classify(root, feature, f) && !f.path.startsWith(folder)).map((f) => f.path),
 		[],
 	)
 	const unmatched = new Set(outside.unmatched)
 	const files: ChangedFile[] = []
 	for (const f of [...specSide, ...codeSide]) {
-		const c = classify(feature, f)
+		const c = classify(root, feature, f)
 		if (!c || unmatched.has(f.path)) continue
 		files.push({ path: f.path, status: f.status, ...c, ...(f.untracked ? { untracked: true as const } : {}) })
 	}
@@ -166,7 +166,7 @@ export function changes(root: string, feature: string, since?: string): Changes 
 		const review = between
 			.split('\0')
 			.filter(Boolean)
-			.filter((p) => classify(feature, { path: p, status: 'modified' }) !== undefined)
+			.filter((p) => classify(root, feature, { path: p, status: 'modified' }) !== undefined)
 			.sort()
 		migrated.push({
 			base,

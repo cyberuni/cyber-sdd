@@ -66,7 +66,7 @@ flowchart TD
   saved commit with the working tree.
   <!-- ail id: E1; sdd.from: skills/sdd/references/update.md, sdd.spec.md E46 -->
 - E2 (assumed) a file under `.agents/spec/<feature>/` is the design spec when it is Markdown other than `realization.md`,
-  the verdict records, and the record files (`changes.md`), and its end is the spec; `realization.md` is a realization, and a verdict record a verdict; a record file (`changes.md`, `<name>.changes.md`) is a record. None of them marks the spec end. Another file is a functional spec when it is a `*.spec.md`, a test or code by its
+  the verdict records, and the record files (`changes.md`), and its end is the spec; `realization.md` is a realization, and a verdict record a verdict; a record file (`changes.md` beside a design spec, `<name>.changes.md` beside its `<name>.spec.md`, `record.spec.md` E4) is a record. None of them marks the spec end. Another file is a functional spec when it is a `*.spec.md`, a test or code by its
   name and place as `leftovers` reads them, and its end is the code, since the implementation set holds them;
   other files, such as documents, are not listed. The commit that last changed the design spec leaves out the
   realization, the verdict records, and the record files; `code-controller` writes the realization after it, and its record entries with it.

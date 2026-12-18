@@ -21,8 +21,8 @@ The functional spec of the piece the spec tools share for the record of a spec (
 
 - **Trigger:** a tool has a spec file and needs its record file, or has a file name and needs to know whether it is a record file.
 - **Entry node:** `F` in the record flowchart.
-- **Entry points:** `recordFileOf(file)`, `isRecordFile(name)`, and `recordSource(recordFile)` in `src/spec/record.ts` (primary).
-- **Inputs:** a spec file path, or a file name.
+- **Entry points:** `recordFileOf(file)`, `isRecordFile(name)`, `isRecordPath(root, path)`, and `recordSource(recordFile)` in `src/spec/record.ts` (primary).
+- **Inputs:** a spec file path, a file name, or a root and a path under it.
 - **Success:** the path of its record file, or that it has none.
 - **serves:** parent#R292
 - **Extensions:** none, a file that is not a spec file has no record file.
@@ -57,6 +57,7 @@ flowchart TD
   F -->|E1: README.md or realization.md| cm[changes.md beside it]
   F -->|E1: name.spec.md| nc[name.changes.md beside it]
   F -->|E1: any other file| none[No record file]
+  F -->|E4: a changes.md outside .agents/spec/ or with no README.md or realization.md beside it, or a name.changes.md with no name.spec.md beside it| nr[Not a record file, the project's own document]
   H([A heading of a record file])
   H -->|E2: UC and a number| uc[A use case entry]
   H -->|E2: Section and a title| sc[A section entry]
@@ -72,3 +73,5 @@ flowchart TD
   <!-- ail id: E2; sdd.from: cyber-sdd#289 Q123 O311, cyber-sdd#289 P26, parent R292 -->
 - E3 (directed) the migration commit is found by git, not by reading the old form: it is the first commit in the history of the spec set that holds the opt-in (parent R284), the line `<!-- ail 1.0 -->` before the first heading or `metadata.ail: "1.0"` in the front matter, in a spec file, with eval and test fixtures excluded and prose that merely mentions the string not counting; a revision predates the migration when that commit is not its ancestor or itself, and a spec set with no such commit has not been migrated, so no revision predates it.
   <!-- ail id: E3; sdd.from: cyber-sdd#289 Q93 O238, cyber-sdd#289 P26, parent R283, cyber-sdd#289 Q133 O334, parent R301 -->
+- E4 (assumed) a file is a record file only where it sits beside the spec it records: `changes.md` in a folder under `.agents/spec/` that holds a `README.md` or `realization.md` of a design spec, and `<name>.changes.md` beside a `<name>.spec.md`. A project document such as `docs/changes.md`, with no spec beside it, is not a record file, so the tools that skip record files still read it.
+  <!-- ail id: E4; sdd.from: cyber-sdd#289 F87, cyber-sdd#289 P26, parent R292 -->

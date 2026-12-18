@@ -2,11 +2,12 @@ import { execFileSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, onTestFinished } from 'vitest'
 import {
 	entryHeadings,
 	entryKind,
 	isRecordFile,
+	isRecordPath,
 	migrationCommit,
 	predatesMigration,
 	recordFileOf,
@@ -24,6 +25,31 @@ describe('the record of a spec (parent R292)', () => {
 		expect(isRecordFile('ids.changes.md')).toBe(true)
 		expect(isRecordFile('ids.spec.md')).toBe(false)
 		expect(recordSource('/a/ids.changes.md')).toBe('ids.spec.md')
+	})
+	it('E4: a record file sits beside the spec it records, and a project document named changes.md is none', () => {
+		const root = mkdtempSync(join(tmpdir(), 'record-path-'))
+		onTestFinished(() => rmSync(root, { recursive: true, force: true }))
+		const put = (p: string) => {
+			mkdirSync(dirname(join(root, p)), { recursive: true })
+			writeFileSync(join(root, p), '# x\n')
+		}
+		for (const p of [
+			'.agents/spec/f/README.md',
+			'.agents/spec/f/changes.md',
+			'.agents/spec/stray/changes.md',
+			'src/a.spec.md',
+			'src/a.changes.md',
+			'src/b.changes.md',
+			'docs/README.md',
+			'docs/changes.md',
+		])
+			put(p)
+		expect(isRecordPath(root, '.agents/spec/f/changes.md')).toBe(true)
+		expect(isRecordPath(root, 'src/a.changes.md')).toBe(true)
+		expect(isRecordPath(root, 'docs/changes.md')).toBe(false)
+		expect(isRecordPath(root, '.agents/spec/stray/changes.md')).toBe(false)
+		expect(isRecordPath(root, 'src/b.changes.md')).toBe(false)
+		expect(isRecordPath(root, 'src/a.ts')).toBe(false)
 	})
 	it('E2: a heading names a statement, a use case, or a section', () => {
 		expect(entryKind('R1')).toEqual({ kind: 'statement', id: 'R1' })

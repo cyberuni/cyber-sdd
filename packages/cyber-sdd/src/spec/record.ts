@@ -1,6 +1,7 @@
 // The record of a spec (record.spec.md, parent R292): where its record file is, how its entries are headed, and which
 // commit is the migration commit. The validation, the changes classifier, the leftovers sweep, the call-shape check,
 // the conservative check, and the migration use it, so none of them spells these out again.
+import { existsSync } from 'node:fs'
 import { basename, dirname, join } from 'node:path'
 import { git, read } from './markdown.js'
 import { OPT_IN, OPT_IN_VALUE, optedIn } from './statement.js'
@@ -9,6 +10,23 @@ const escapeRe = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
 /** A record file by its name (E1): `changes.md`, or `<name>.changes.md`. */
 export const isRecordFile = (name: string): boolean => name === 'changes.md' || name.endsWith('.changes.md')
+
+/**
+ * Whether a file is a record file by where it sits (E4, cyber-sdd#289 F87), not by its name alone: `changes.md` in a
+ * folder under `.agents/spec/` that holds a `README.md` or `realization.md` of a design spec, and `<name>.changes.md` beside a `<name>.spec.md`.
+ * A project document named `changes.md`, with no spec beside it, is not one. `path` is relative to `root`.
+ */
+export function isRecordPath(root: string, path: string): boolean {
+	const name = basename(path)
+	if (!isRecordFile(name)) return false
+	const dir = dirname(path)
+	if (name === 'changes.md')
+		return (
+			/(^|\/)\.agents\/spec(\/|$)/.test(dir.split('\\').join('/')) &&
+			(existsSync(join(root, dir, 'README.md')) || existsSync(join(root, dir, 'realization.md')))
+		)
+	return existsSync(join(root, dir, `${name.slice(0, -'.changes.md'.length)}.spec.md`))
+}
 
 /** The record file of a spec file (E1): `changes.md` beside a README.md or realization.md, `<name>.changes.md` beside `<name>.spec.md`. */
 export function recordFileOf(file: string): string | undefined {

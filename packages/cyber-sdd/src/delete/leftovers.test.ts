@@ -3,7 +3,6 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { isRecordFile } from '../spec/record.js'
 import { findLeftovers, kindOf } from './leftovers.js'
 
 const script = resolve(import.meta.dirname, '../../skills/implement-workflow/scripts/rules.mjs')
@@ -60,17 +59,16 @@ describe('what still refers to a deleted feature', () => {
 			'document',
 			'code',
 		])
-		expect(
-			['.agents/spec/f/changes.md', '.agents/spec/changes.md', 'src/a.changes.md', 'docs/changes.md', 'src/a.ts'].map(
-				(f) => isRecordFile(f.split('/').pop() as string),
-			),
-		).toEqual([true, true, true, true, false])
 		const root = project({
 			'.agents/spec/other/changes.md': '## R1\n\nRecord before 2026-12-18: (directed, from archive R3)\n',
+			'.agents/spec/other/README.md': '# Other\n',
 			'src/other.changes.md': '## E1\n\narchive\n',
-			'docs/changes.md': 'archive\n',
+			'src/other.spec.md': '# Other\n',
 		})
 		expect(hits(root)).toEqual([])
+		// a project document named changes.md, with no spec beside it, is read
+		const doc = project({ 'docs/changes.md': 'archive\n' })
+		expect(hits(doc).length).toBe(1)
 	})
 	it('E3: a kind not asked for is not read, and nothing of it is printed, not even a path', () => {
 		const root = project({

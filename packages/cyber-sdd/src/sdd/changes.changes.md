@@ -18,6 +18,8 @@ Record before 2026-12-18: (induced, from update.md step 4 of the sdd skill, sdd.
 
 Record before 2026-12-18: (assumed)
 
+Revised by the agent, cyber-sdd#289 F87: a record file is decided by `record.spec.md` E4, beside the spec it records, not by its name alone.
+
 ## E3
 
 Record before 2026-12-18: (induced, from update.md step 4 of the sdd skill, sdd.spec.md E47)

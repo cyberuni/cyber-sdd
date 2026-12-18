@@ -64,9 +64,19 @@ describe('whether an item of sdd.from or sdd.serves resolves (parent R295)', () 
 		expect(why('parent R77', 'src/a.spec.md')).toBe('R77 is no item of parent')
 		expect(why('nowhere R1', 'src/a.spec.md')).toBe('nowhere names no spec or file')
 	})
+	it('E3: a file name or a path qualifier matches whole path parts, not the end of another name', () => {
+		put('src/ab.spec.md', holding('E7'))
+		put('src/a.spec.md', '---\nimplements:\n  - ../.agents/spec/README.md\n---\n\n# A\n')
+		expect(why('b.spec.md E7', 'src/a.spec.md')).toBe('b.spec.md names no spec or file')
+		expect(why('ab.spec.md E7', 'src/a.spec.md')).toBeUndefined()
+	})
 	it('E4: a path resolves when the file exists under the package root', () => {
 		expect(why('src/a.ts')).toBeUndefined()
 		expect(why('src/missing.ts')).toBe('src/missing.ts is no file under the package root')
+	})
+	it('E4: a folder is no file, so a path that names one has the reason', () => {
+		expect(why('src/')).toBe('src/ is no file under the package root')
+		expect(why('.agents/spec')).toBe('.agents/spec is no file under the package root')
 	})
 	it('E5: any other item, and an empty one, has a reason', () => {
 		expect(why('not a thing')).toBe(

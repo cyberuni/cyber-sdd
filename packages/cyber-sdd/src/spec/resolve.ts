@@ -10,6 +10,7 @@ export const SKIPPED = new Set(['node_modules', 'dist', '.git', '.turbo'])
 /** The form of a decision or a finding ID (R295, cyber-sdd#289 O3): a prefix, a number, and one optional lowercase letter, checked by form only. */
 export const DECISION = '[QOPDFJ]\\d+[a-z]?'
 const STATEMENT_ID = new RegExp(`^${ID}$`)
+const isFile = (p: string): boolean => existsSync(p) && statSync(p).isFile()
 const FILE_NAME = /\.(?:md|ts|mts|mjs|js|json|ya?ml|feature|diff|sh|txt)$/
 
 /** The package root of a file: the nearest folder above it that holds a `package.json`, else the folder it is in. */
@@ -79,7 +80,7 @@ export function makeResolver(root: string, removed: ReadonlyMap<string, Readonly
 		const dir = dirname(f)
 		const isDesign = /(^|\/)\.agents\/spec\//.test(f.split('\\').join('/'))
 		if (isDesign) {
-			// The spec root of the folder, and every folder under it: the spec, its parent, and its children (R295).
+			// The spec root of the folder, and each folder directly under it: the spec, its parent, and its children (R295).
 			for (let d = dir; dirname(d) !== d; d = dirname(d)) {
 				if (basename(d) === 'spec' && basename(dirname(d)) === '.agents') {
 					out.push(join(d, 'README.md'), join(d, 'realization.md'))
@@ -106,10 +107,11 @@ export function makeResolver(root: string, removed: ReadonlyMap<string, Readonly
 		}
 		const direct = [resolve(dirname(file), q), resolve(root, q)].filter((p) => existsSync(p) && statSync(p).isFile())
 		if (direct.length > 0) return direct
-		const byName = specs().filter(
-			(p) => basename(p) === basename(q) || basename(p) === `${q}.spec.md` || relative(root, p).endsWith(q),
-		)
-		return byName
+		// A name or a path matches whole path parts: `b.spec.md` is `src/b.spec.md`, and is not `src/ab.spec.md` (E3).
+		return specs().filter((p) => {
+			const rel = relative(root, p).split('\\').join('/')
+			return basename(p) === basename(q) || basename(p) === `${q}.spec.md` || rel === q || rel.endsWith(`/${q}`)
+		})
 	}
 	const idResolves = (id: string, files: string[]): boolean => {
 		if (/^[A-Z]{1,3}\*$/.test(id)) return files.some((f) => [...ids(f)].some((x) => x.startsWith(id.slice(0, -1))))
@@ -139,7 +141,7 @@ export function makeResolver(root: string, removed: ReadonlyMap<string, Readonly
 				return parts.every((p) => idResolves(p, files)) ? undefined : `${q[2]} is no item of ${q[1]}`
 			}
 			if (!/\s/.test(it) && (it.includes('/') || FILE_NAME.test(it)))
-				return existsSync(resolve(root, it)) ? undefined : `${it} is no file under the package root`
+				return isFile(resolve(root, it)) ? undefined : `${it} is no file under the package root`
 			return `${it} is neither an ID, a path, a decision, a commit, a reference, a URL, nor a Council date`
 		},
 	}

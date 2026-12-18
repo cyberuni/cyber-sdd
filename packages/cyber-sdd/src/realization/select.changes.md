@@ -54,6 +54,8 @@ Record before 2026-12-18: (induced, from code-controller.spec.md E77)
 
 Record before 2026-12-18: (induced, from `select.ts`)
 
+Revised at revision 2 of cyber-sdd#289 (the cold judge's finding at the gate after revision 1, builder.code): the example named the source in the old form, `from src/verdicts/verdicts.ts gate`, which the parser no longer reads; it now shows the item of `sdd.from` the parser does read, `sdd.from: src/verdicts/verdicts.ts`. What the statement says is unchanged.
+
 ## E10
 
 Record before 2026-12-18: (induced, from `select.ts`)

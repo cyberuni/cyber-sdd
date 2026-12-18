@@ -95,7 +95,7 @@ const normalize = (p: string): string => posix.normalize(p.replace(/\\/g, '/')).
 /**
  * The paths an edge stands on, relative to the root (E77): for a called script, the script's path; for a called
  * piece, the folder of the file its cite links to. The file of an integration test and each file a source names
- * (`from <path> <symbol>`) are added.
+ * (an item of `sdd.from` that opens with a path, as `src/verdicts/verdicts.ts`) are added.
  */
 export function footprint(feature: string, edge: Edge): string[] {
 	const paths: string[] = []

@@ -113,7 +113,7 @@ flowchart TD
 - E8 (induced) a changed file touches an edge whose callee is a piece when the file sits
   under the folder of the file the edge's cite links to.
   <!-- ail id: E8; sdd.from: code-controller.spec.md E77 -->
-- E9 (induced) a changed file touches an edge whose source names it, as in `from src/verdicts/verdicts.ts gate`.
+- E9 (induced) a changed file touches an edge whose source names it, as in `sdd.from: src/verdicts/verdicts.ts`.
   <!-- ail id: E9; sdd.from: src/realization/select.ts -->
 - E10 (induced) a piece named with `--piece` touches the edges that call it.
   <!-- ail id: E10; sdd.from: src/realization/select.ts -->

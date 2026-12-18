@@ -71,6 +71,14 @@ describe('whether a spec change is conservative', () => {
 		expect(conservative(odd, odd)).toMatchObject({ decision: 'conservative', settled: 1 })
 		expect(conservative(odd, spec('- K1 (approved; revised again) one')).decision).toBe('undecided')
 	})
+	it('E5: a change to the state word of a line that does not parse is other words', () => {
+		const bare = (state: string) => `- R1 (${state}) one\n`
+		const annotated = (state: string) => `- R1 (${state}) one\n  <!-- ail id: R1 -->\n`
+		expect(conservative(bare('approved'), bare('directed')).decision).toBe('undecided')
+		expect(conservative(bare('approved'), annotated('directed')).decision).toBe('undecided')
+		expect(conservative(annotated('approved'), bare('directed')).decision).toBe('undecided')
+		expect(conservative(bare('approved'), annotated('approved')).decision).toBe('conservative')
+	})
 	it('E6: a gone settled statement decides not conservative even with a question pending', () => {
 		const after = spec('- R1 (approved) one, reworded', '- R3 (assumed) three')
 		expect(conservative(base, after)).toMatchObject({

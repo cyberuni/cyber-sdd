@@ -24,6 +24,8 @@ interface Entry {
 	text: string
 	/** The annotation line under it, which is not part of its words (E5). `conservative` leaves it out; `statementChanges` of `src/sdd/changes.ts` compares it. */
 	annotation: string | undefined
+	/** Whether the line parses as a statement; on one that does not, the state word is part of its words, as the spec says. */
+	parsed: boolean
 	line: number
 }
 
@@ -52,7 +54,8 @@ export function entries(text: string): { byId: Map<string, Entry>; twice: string
 		const span = statementSpan(doc, i)
 		const parsed = parseStatement(span.text, span.annotation)
 		// A line that does not parse keeps its parenthesis in its words, unless it is only the state, as the new form writes
-		// it: then its words are what follows, as they are when the line parses, so an annotation-only change is no other words (E5).
+		// it: then its words are what follows, as they are when the line parses, so an annotation-only change is no other
+		// words (E5); the state word is compared apart for a line that does not parse, so a change to it is other words.
 		const unparsed = afterId(span.text)
 		const bare = new RegExp(`^\\((?:${WEIGHT_ORDER.join('|')})\\)\\s*`).exec(unparsed)
 		let body = parsed.ok ? parsed.text : bare ? unparsed.slice(bare[0].length) : unparsed
@@ -67,7 +70,7 @@ export function entries(text: string): { byId: Map<string, Entry>; twice: string
 		if (id === undefined) return // a field bullet, which isStatementLine never gives
 		const state = parsed.ok ? parsed.state : stateWordOf(line)
 		if (byId.has(id)) twice.push(id)
-		byId.set(id, { id, state, text: squash(body), annotation: span.annotation, line: i + 1 })
+		byId.set(id, { id, state, text: squash(body), annotation: span.annotation, parsed: parsed.ok, line: i + 1 })
 	})
 	return { byId, twice: [...new Set(twice)] }
 }
@@ -90,7 +93,7 @@ export function conservative(before: string, after: string): Conservative {
 			notC.push({ edge: 'E2', id: old.id, reason: `${old.state} ${old.id} is gone` })
 		} else if (now.state === undefined || !isSettled(now.state)) {
 			notC.push({ edge: 'E3', id: old.id, reason: `${old.state} ${old.id} is ${now.state ?? 'no state'} now` })
-		} else if (now.text !== old.text) {
+		} else if (now.text !== old.text || ((!old.parsed || !now.parsed) && now.state !== old.state)) {
 			asked.push({
 				edge: 'E5',
 				id: old.id,

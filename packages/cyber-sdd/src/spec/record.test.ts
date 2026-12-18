@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
-import { afterEach, beforeEach, describe, expect, it, onTestFinished } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import {
 	entryHeadings,
 	entryKind,
@@ -26,30 +26,46 @@ describe('the record of a spec (parent R292)', () => {
 		expect(isRecordFile('ids.spec.md')).toBe(false)
 		expect(recordSource('/a/ids.changes.md')).toBe('ids.spec.md')
 	})
-	it('E4: a record file sits beside the spec it records, and a project document named changes.md is none', () => {
-		const root = mkdtempSync(join(tmpdir(), 'record-path-'))
-		onTestFinished(() => rmSync(root, { recursive: true, force: true }))
+	describe('E4', () => {
+		let root: string
 		const put = (p: string) => {
 			mkdirSync(dirname(join(root, p)), { recursive: true })
 			writeFileSync(join(root, p), '# x\n')
 		}
-		for (const p of [
-			'.agents/spec/f/README.md',
-			'.agents/spec/f/changes.md',
-			'.agents/spec/stray/changes.md',
-			'src/a.spec.md',
-			'src/a.changes.md',
-			'src/b.changes.md',
-			'docs/README.md',
-			'docs/changes.md',
-		])
-			put(p)
-		expect(isRecordPath(root, '.agents/spec/f/changes.md')).toBe(true)
-		expect(isRecordPath(root, 'src/a.changes.md')).toBe(true)
-		expect(isRecordPath(root, 'docs/changes.md')).toBe(false)
-		expect(isRecordPath(root, '.agents/spec/stray/changes.md')).toBe(false)
-		expect(isRecordPath(root, 'src/b.changes.md')).toBe(false)
-		expect(isRecordPath(root, 'src/a.ts')).toBe(false)
+		beforeEach(() => {
+			root = mkdtempSync(join(tmpdir(), 'record-path-'))
+		})
+		afterEach(() => rmSync(root, { recursive: true, force: true }))
+		it('E4: a record file sits beside the spec it records, and a project document named changes.md is none', () => {
+			for (const p of [
+				'.agents/spec/f/README.md',
+				'.agents/spec/f/changes.md',
+				'.agents/spec/stray/changes.md',
+				'.agents/specs/g/realization.md',
+				'.agents/specs/g/changes.md',
+				'src/a.spec.md',
+				'src/a.changes.md',
+				'src/b.changes.md',
+				'docs/README.md',
+				'docs/changes.md',
+			])
+				put(p)
+			expect(isRecordPath(root, '.agents/spec/f/changes.md')).toBe(true)
+			expect(isRecordPath(root, '.agents/specs/g/changes.md')).toBe(true)
+			expect(isRecordPath(root, 'src/a.changes.md')).toBe(true)
+			expect(isRecordPath(root, 'docs/changes.md')).toBe(false)
+			expect(isRecordPath(root, '.agents/spec/stray/changes.md')).toBe(false)
+			expect(isRecordPath(root, 'src/b.changes.md')).toBe(false)
+			expect(isRecordPath(root, 'src/a.ts')).toBe(false)
+		})
+		it('E4: a path from history is judged against the files of its own revision', () => {
+			const there = new Set(['.agents/spec/f/README.md', 'src/a.spec.md'])
+			const has = (p: string) => there.has(p)
+			expect(isRecordPath(root, '.agents/spec/f/changes.md', has)).toBe(true)
+			expect(isRecordPath(root, 'src/a.changes.md', has)).toBe(true)
+			expect(isRecordPath(root, 'src/b.changes.md', has)).toBe(false)
+			expect(isRecordPath(root, 'src/a.changes.md', () => false)).toBe(false)
+		})
 	})
 	it('E2: a heading names a statement, a use case, or a section', () => {
 		expect(entryKind('R1')).toEqual({ kind: 'statement', id: 'R1' })

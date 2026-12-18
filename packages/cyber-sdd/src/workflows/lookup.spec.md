@@ -57,28 +57,28 @@ flowchart TD
   ls -->|E9: the result| js[sets and run, as JSON; no file written]
 ```
 
-- E1 (assumed): a workflow declares the sets it reads and owns in its `SKILL.md` front matter as
+- E1 (assumed) a workflow declares the sets it reads and owns in its `SKILL.md` front matter as
   `metadata.reads` and `metadata.owns`; the workflow is named by its skill folder.
   <!-- ail id: E1; sdd.from: parent R221, parent R222 -->
-- E2 (assumed): each value is one string of set names separated by spaces, such as
+- E2 (assumed) each value is one string of set names separated by spaces, such as
   `"code agent"`.
   <!-- ail id: E2 -->
-- E3 (assumed): a value that is not a string is an error naming the skill and the key, so a malformed declaration is
+- E3 (assumed) a value that is not a string is an error naming the skill and the key, so a malformed declaration is
   never read as no declaration.
   <!-- ail id: E3 -->
-- E4 (assumed): a `SKILL.md` with no front matter, or whose `metadata` has neither key, declares no workflow, as a
+- E4 (assumed) a `SKILL.md` with no front matter, or whose `metadata` has neither key, declares no workflow, as a
   controller or the entry point does not.
   <!-- ail id: E4 -->
-- E5 (assumed): every folder of the skills folder that holds a `SKILL.md` is read, in folder name order, so the result is
+- E5 (assumed) every folder of the skills folder that holds a `SKILL.md` is read, in folder name order, so the result is
   the same on every run.
   <!-- ail id: E5 -->
-- E6 (assumed): for each set asked, the result lists the workflows that own it, then those that
+- E6 (assumed) for each set asked, the result lists the workflows that own it, then those that
   only read it, each once with its role; `run` lists every workflow named, once, in that order.
   <!-- ail id: E6; sdd.from: parent R221, parent R225 -->
-- E7 (assumed): a set that no workflow declares gets an empty list; what the entry point does with it
+- E7 (assumed) a set that no workflow declares gets an empty list; what the entry point does with it
   is its own decision.
   <!-- ail id: E7; sdd.from: parent R225, parent R257 -->
-- E8 (assumed): a call with no set is a usage error, exit 2.
+- E8 (assumed) a call with no set is a usage error, exit 2.
   <!-- ail id: E8 -->
-- E9 (assumed): the result is printed as JSON, and no file is written.
+- E9 (assumed) the result is printed as JSON, and no file is written.
   <!-- ail id: E9 -->

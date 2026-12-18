@@ -159,3 +159,5 @@ flowchart TD
   <!-- ail id: E25; sdd.from: cyber-sdd#289 Q126 O317, parent K2 -->
 - E26 (induced) the opt-in of a file is written in the form E20 reads: `metadata.ail: "1.0"` goes into the front matter of a file that has front matter, into its `metadata` map when it holds one, with the rest of the front matter kept, and a `<!-- ail 1.0 -->` comment before the first heading is removed; a file without front matter gets `<!-- ail 1.0 -->` before its first heading; a file already opted in is unchanged; front matter that is not valid YAML, or whose `metadata` is not a map, is refused. `lint` says of front matter that is not valid YAML that it opts in nothing.
   <!-- ail id: E26; sdd.from: src/spec/statement.ts, parent R284, parent R301 -->
+- E27 (induced) a colon after the state, `- <ID> (<state>): <text>`, is the separator of the old form and is refused, on a statement and on a field bullet, with the reason that the text follows the state with no colon (parent R199); a colon with nothing after it, which opens the list under a field bullet such as `- Extensions (assumed):`, is not one.
+  <!-- ail id: E27; sdd.from: src/spec/statement.ts, parent R199 -->

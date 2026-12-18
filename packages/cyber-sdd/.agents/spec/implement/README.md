@@ -22,18 +22,18 @@ own part: the Oracle's and the Architect's check (UC8), and the fix of a failure
 
 ## Goals
 
-- G9 (approved): The Oracle keeps a change true to what the product is for, and the change is charged only with
+- G9 (approved) The Oracle keeps a change true to what the product is for, and the change is charged only with
   what it caused (R13).
   <!-- ail id: G9; sdd.serves: A2 -->
-- G10 (approved): The Architect keeps a change sound in the architecture, and the change is charged only with
+- G10 (approved) The Architect keeps a change sound in the architecture, and the change is charged only with
   what it caused (R13).
   <!-- ail id: G10; sdd.serves: A3 -->
 
 ## Actors
 
-- A2 (assumed): the Oracle, the agent role that speaks for what the product is for.
+- A2 (assumed) the Oracle, the agent role that speaks for what the product is for.
   <!-- ail id: A2 -->
-- A3 (assumed): the Architect, the agent role that speaks for the architecture.
+- A3 (assumed) the Architect, the agent role that speaks for the architecture.
   <!-- ail id: A3 -->
 
 A1 and A4 moved to the parent with the plugin's use cases (Q226 O346). Their IDs name the same actors there.
@@ -43,21 +43,21 @@ A1 and A4 moved to the parent with the plugin's use cases (Q226 O346). Their IDs
 ### UC8 (assumed) — The Oracle and the Architect check a change (A2, A3)
 <!-- ail id: UC8 -->
 
-- Trigger (assumed): a change reaches the design spec or the functional spec.
+- Trigger (assumed) a change reaches the design spec or the functional spec.
   <!-- ail sdd.serves: G9, G10 -->
-- Entry points (assumed): none of its own; the Oracle runs inside the
+- Entry points (assumed) none of its own; the Oracle runs inside the
   `implement-workflow` workflow (R230) across every feature the change touched, and the Architect at each rung it touches (R105).
   <!-- ail sdd.from: Q219 O321, parent R227, parent R230 -->
-- Inputs (assumed): the change's statements and implementation; what the product is for; the architecture; the
+- Inputs (assumed) the change's statements and implementation; what the product is for; the architecture; the
   change's base (R13).
   <!-- ail -->
-- Success (assumed): every feature the change touched is checked against what the product is for (A2), and
+- Success (assumed) every feature the change touched is checked against what the product is for (A2), and
   each rung against the architecture (A3), and is charged only with the failures it caused (R13).
   <!-- ail sdd.serves: G9, G10 -->
 - Extensions:
-  - UC8.1 (assumed): the change conflicts with what the product is for. The conflict goes to the Council.
+  - UC8.1 (assumed) the change conflicts with what the product is for. The conflict goes to the Council.
     <!-- ail id: UC8.1; sdd.serves: G9 -->
-  - UC8.2 (assumed): a failure against the purpose or the architecture was already there before the change. It
+  - UC8.2 (assumed) a failure against the purpose or the architecture was already there before the change. It
     is reported apart and does not block the gate, as in UC1.8.
     <!-- ail id: UC8.2; sdd.serves: G10 -->
 
@@ -68,14 +68,14 @@ here.
 ### UC11 (assumed) — Fix a failure found after the hand-off (A1)
 <!-- ail id: UC11 -->
 
-- Trigger (directed): a failure is found after the workflow
+- Trigger (directed) a failure is found after the workflow
   handed off, such as a failing CI check.
   <!-- ail sdd.from: Council 2026-11-29, Q185 O229 -->
-- Entry points (directed): skill: `/sdd:sdd <prompt>` (primary), a request to fix the failing check.
+- Entry points (directed) skill: `/sdd:sdd <prompt>` (primary), a request to fix the failing check.
   <!-- ail sdd.from: Q177 O211, Q219 O321, parent R227 -->
-- Inputs (assumed): the failing check, and the feature it belongs to.
+- Inputs (assumed) the failing check, and the feature it belongs to.
   <!-- ail -->
-- Success (directed): the failure is triaged and fixed
+- Success (directed) the failure is triaged and fixed
   through SDD, not outside it: the fix is induced into statements and sent up through the spec, so the change is
   complete again.
   <!-- ail sdd.from: Council 2026-11-29, Q185 O229 -->
@@ -95,14 +95,14 @@ and R71 to R78 moved there with the plugin's use cases (Q226 O346); their IDs ar
 
 ### UC8
 
-- R100 (induced): when a change touches
+- R100 (induced) when a change touches
   features, the Oracle reviews every feature it touched, across sets (R105), against what the product is for, and a
   conflict with a settled statement goes to the Council. The Oracle writes no verdict (R116).
   <!-- ail id: R100; sdd.from: UC8, G9, P27 -->
-- R101 (induced): when a change reaches
+- R101 (induced) when a change reaches
   a rung (R105), the Architect checks the structure within that rung's set against the architecture.
   <!-- ail id: R101; sdd.from: UC8, G10, P27 -->
-- R102 (induced): a failure against the purpose or the architecture that was already there
+- R102 (induced) a failure against the purpose or the architecture that was already there
   before the change is reported apart and does not block the gate.
   <!-- ail id: R102; sdd.from: UC8.2, G9, G10, R13 -->
 ## Open questions

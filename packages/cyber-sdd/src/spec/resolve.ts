@@ -4,7 +4,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { basename, dirname, join, relative, resolve } from 'node:path'
 import { definedIds, ID, read } from './markdown.js'
-import { isRecordFile } from './record.js'
+import { isRecordPath } from './record.js'
 
 export const SKIPPED = new Set(['node_modules', 'dist', '.git', '.turbo'])
 /** The ID prefixes that name a decision or a finding (R295): checked by form only. */
@@ -25,7 +25,7 @@ export const isBareId = (item: string): boolean => STATEMENT_ID.test(item) && !n
 
 /**
  * The spec files under a root, in name order (migrate UC1 Inputs): every `*.spec.md`, and every Markdown file of a
- * `.agents/spec/` folder, record files and eval stubs left out. A root that is no folder holds none.
+ * `.agents/spec/` folder, record files (a record file by where it sits, record.spec.md E4) and eval stubs left out. A root that is no folder holds none.
  */
 export function specFiles(root: string): string[] {
 	const out: string[] = []
@@ -37,7 +37,7 @@ export function specFiles(root: string): string[] {
 			const p = join(dir, e.name)
 			const spec = inSpec || (e.name === 'spec' && basename(dir) === '.agents')
 			if (e.isDirectory()) walk(p, spec)
-			else if (isRecordFile(e.name)) continue
+			else if (isRecordPath(root, relative(root, p))) continue
 			else if (e.name.endsWith('.spec.md') || (inSpec && e.name.endsWith('.md'))) out.push(p)
 		}
 	}
@@ -88,7 +88,7 @@ export function makeResolver(root: string, removed: ReadonlyMap<string, Readonly
 			}
 		} else {
 			// A functional spec: its own IDs, and the design spec it implements.
-			const front = /^---\n([\s\S]*?)\n---/.exec(readFileSync(f, 'utf8'))?.[1] ?? ''
+			const front = read(readFileSync(f, 'utf8')).front ?? ''
 			for (const m of front.matchAll(/^\s+-\s+(\S+\.md)\s*$/gm)) out.push(resolve(dir, m[1] as string))
 		}
 		return [...new Set(out)].filter((p) => existsSync(p))

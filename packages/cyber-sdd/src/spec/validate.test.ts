@@ -549,30 +549,30 @@ Writers lose notes. The archive keeps them.
 
 ## Goals
 
-- G1 (directed): The writer gets a deleted note back.
+- G1 (directed) The writer gets a deleted note back.
   <!-- ail id: G1; sdd.serves: A1 -->
 
 ## Non-goals
 
-- N1 (directed): Not a backup tool.
+- N1 (directed) Not a backup tool.
   <!-- ail id: N1 -->
 
 ## Actors
 
-- A1 (directed): the writer.
+- A1 (directed) the writer.
   <!-- ail id: A1 -->
 
 ## Use cases
 
 ### UC1 — Restore a note (A1)
 
-- Trigger (directed): the writer asks for a note back.
+- Trigger (directed) the writer asks for a note back.
   <!-- ail sdd.from: Council 2026-12-09 -->
-- Entry points (assumed): the restore command (primary).
+- Entry points (assumed) the restore command (primary).
   <!-- ail -->
-- Inputs (assumed): the note's name.
+- Inputs (assumed) the note's name.
   <!-- ail -->
-- Success (directed): the note is back.
+- Success (directed) the note is back.
   <!-- ail -->
 - Extensions: none yet.
 
@@ -580,14 +580,14 @@ Writers lose notes. The archive keeps them.
 
 ### UC*
 
-- R1 (directed): nothing is lost.
+- R1 (directed) nothing is lost.
   <!-- ail id: R1 -->
 
 ### The use cases
 
 #### UC1
 
-- R2 (directed): when the note exists it is restored.
+- R2 (directed) when the note exists it is restored.
   <!-- ail id: R2 -->
 
 ## Open questions
@@ -652,16 +652,16 @@ describe('validating a spec in the house format (Q232 O361)', () => {
 		const withCauses = (item: string) => (s: string) =>
 			s.replace('## Open questions', `## Causes\n\n${item}\n\n## Open questions`)
 		const ok = house(
-			withCauses('- W1 (tentative): the cache is stale.\n  <!-- ail id: W1; sdd.from: Council 2026-12-10, R1 -->'),
+			withCauses('- W1 (tentative) the cache is stale.\n  <!-- ail id: W1; sdd.from: Council 2026-12-10, R1 -->'),
 		)
 		expect(status(ok, 'V1')?.status).toBe('pass')
 		expect(status(ok, 'V2')?.status).toBe('pass')
 		expect(status(house(), 'V1')?.status).toBe('pass')
 		expect(
-			messages(house(withCauses('- R9 (tentative): the cache is stale.\n  <!-- ail id: R9 -->')), 'V2')?.[0],
+			messages(house(withCauses('- R9 (tentative) the cache is stale.\n  <!-- ail id: R9 -->')), 'V2')?.[0],
 		).toContain('Causes')
 		const late = house((s) =>
-			s.replace('## References', '## References\n\n## Causes\n\n- W1 (tentative): x.\n  <!-- ail id: W1 -->'),
+			s.replace('## References', '## References\n\n## Causes\n\n- W1 (tentative) x.\n  <!-- ail id: W1 -->'),
 		)
 		expect(messages(late, 'V1')?.join('\n')).toMatch(/Causes/)
 	})
@@ -699,7 +699,7 @@ describe('validating a spec in the house format (Q232 O361)', () => {
 		house()
 		put(
 			'archive/kid/README.md',
-			"# K\n\n[parent](../README.md)\n\n## Actors\n\n- A1 (directed): the writer, the same as the parent's.\n\n## Use cases\n\n## Criteria\n\n## Open questions\n\n- None open.\n",
+			"# K\n\n[parent](../README.md)\n\n## Actors\n\n- A1 (directed) the writer, the same as the parent's.\n\n## Use cases\n\n## Criteria\n\n## Open questions\n\n- None open.\n",
 		)
 		expect(messages(join(root, 'archive'), 'V2')?.some((m) => m.startsWith('A1 labels two'))).toBeFalsy()
 	})

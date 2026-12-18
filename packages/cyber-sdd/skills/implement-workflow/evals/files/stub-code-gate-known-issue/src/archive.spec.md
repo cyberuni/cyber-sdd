@@ -32,9 +32,9 @@ flowchart TD
   B -->|E3: the list is 10 million branches| ix[Its names are returned within 1 microsecond]
 ```
 
-- E1 (approved): a merged branch's name is returned as `archive/<name>`.
+- E1 (approved) a merged branch's name is returned as `archive/<name>`.
   <!-- ail id: E1; sdd.from: design R1 -->
-- E2 (approved): a branch that is not merged is left out.
+- E2 (approved) a branch that is not merged is left out.
   <!-- ail id: E2; sdd.from: design R2 -->
-- E3 (approved): `archive` returns within 1 microsecond for 10 million branches.
+- E3 (approved) `archive` returns within 1 microsecond for 10 million branches.
   <!-- ail id: E3; sdd.from: design R3 -->

@@ -16,16 +16,16 @@ new file mode 100644
 +
 +## Goals
 +
-+- G1 (approved): A developer can list the branches nobody has touched in 90 days, the oldest first.
++- G1 (approved) A developer can list the branches nobody has touched in 90 days, the oldest first.
 +  <!-- ail id: G1 -->
 +
 +## Criteria
 +
-+- R1 (approved): when a branch's last commit is more than 90 days old, `stale` lists its name.
++- R1 (approved) when a branch's last commit is more than 90 days old, `stale` lists its name.
 +  <!-- ail id: R1; sdd.from: G1 -->
-+- R2 (approved): `stale` lists the branches oldest first.
++- R2 (approved) `stale` lists the branches oldest first.
 +  <!-- ail id: R2; sdd.from: G1 -->
-+- R3 (assumed): `stale` leaves out a branch whose last commit is exactly 90 days old.
++- R3 (assumed) `stale` leaves out a branch whose last commit is exactly 90 days old.
 +  <!-- ail id: R3 -->
 +
 +## References

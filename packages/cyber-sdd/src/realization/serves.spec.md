@@ -53,27 +53,27 @@ flowchart TD
   Q -->|E6: no name| use[A usage error]
 ```
 
-- E1 (induced): a piece serves the design criteria whose edges call it,
+- E1 (induced) a piece serves the design criteria whose edges call it,
   as `select.mjs --touches --piece` finds them.
   <!-- ail id: E1; sdd.from: select.spec.md E10, code-controller.spec.md E77 -->
-- E2 (assumed): a piece named by its spec file serves the design criteria whose edges cite that file; no spec
+- E2 (assumed) a piece named by its spec file serves the design criteria whose edges cite that file; no spec
   statement names a piece by its file, and the edge's cite is how the realization joins an edge to a piece's spec.
   <!-- ail id: E2 -->
-- E3 (assumed): a test serves the criteria whose edges carry it: named by its ID as the realization writes it
+- E3 (assumed) a test serves the criteria whose edges carry it: named by its ID as the realization writes it
   (`src/a.test.ts#E1`, `src/a.test.ts#<title>`), by its file for a vitest or integration test (every test of the file),
   or as `<skill>:<case>` for an eval case, since a bare case ID is the same in two skills.
   <!-- ail id: E3 -->
-- E4 (induced): a criterion several edges reach is listed once, with each edge and how it
+- E4 (induced) a criterion several edges reach is listed once, with each edge and how it
   matched.
   <!-- ail id: E4; sdd.from: select.spec.md E4 -->
-- E5 (induced): a realization line the grammar does not accept stops the lookup with the file
+- E5 (induced) a realization line the grammar does not accept stops the lookup with the file
   and line; the lookup never skips it.
   <!-- ail id: E5; sdd.from: select.spec.md E13 -->
-- E6 (assumed): asking with no name is a usage error (exit 2).
+- E6 (assumed) asking with no name is a usage error (exit 2).
   <!-- ail id: E6 -->
-- E7 (induced): a name no edge stands on is listed with no criteria and the command exits 0, so
+- E7 (induced) a name no edge stands on is listed with no criteria and the command exits 0, so
   the caller sees what the realization does not cover and can ask the Architect whether an edge is missing.
   <!-- ail id: E7; sdd.from: select.spec.md E11 -->
-- E8 (assumed): an edge of the spec root's realization, keyed `parent`, cites a file resolved from
+- E8 (assumed) an edge of the spec root's realization, keyed `parent`, cites a file resolved from
   `.agents/spec/`.
   <!-- ail id: E8; sdd.from: Q226 O346 -->

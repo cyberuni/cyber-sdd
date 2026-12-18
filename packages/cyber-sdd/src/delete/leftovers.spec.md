@@ -59,35 +59,35 @@ flowchart TD
   r -->|E6: some| bad[The list, exit 1]
 ```
 
-- E1 (induced): a reference to a deleted feature is a reference
+- E1 (induced) a reference to a deleted feature is a reference
   to its spec, its implementation, or its tests, found in the project's specs, code, tests, realizations, and verdict
   records, and the search looks for the feature's name and its removed files.
   <!-- ail id: E1; sdd.from: implement-workflow.spec.md E74, parent R36 -->
-- E2 (assumed): a file's kind is decided by its name and place: `realization.md`; `verdicts.md` or `*.verdicts.md`; a record file, as [record](../spec/record.spec.md) E4 names it, `changes.md` beside a design spec's `README.md` or `<name>.changes.md` beside a `<name>.spec.md`, which is history (parent R292), is not read and not reported, as a changelog is (E7); a project document such as `docs/changes.md` is not one and is read;
+- E2 (assumed) a file's kind is decided by its name and place: `realization.md`; `verdicts.md` or `*.verdicts.md`; a record file, as [record](../spec/record.spec.md) E4 names it, `changes.md` beside a design spec's `README.md` or `<name>.changes.md` beside a `<name>.spec.md`, which is history (parent R292), is not read and not reported, as a changelog is (E7); a project document such as `docs/changes.md` is not one and is read;
   a test under an `evals/`, `test/`, `tests/`, or `__tests__/` folder, named `*.test.*` or `*.spec.*` as code, or a
-  `.feature`; a spec as `*.spec.md` or Markdown under `.agents/spec/`; another Markdown file a document; the rest code.
+  `.feature`; a spec as `*.spec.md` or Markdown under `.agents/spec/` or `.agents/specs/`; another Markdown file a document; the rest code.
   <!-- ail id: E2 -->
-- E3 (induced): `implement` never opens a realization, so `--in` restricts the
+- E3 (induced) `implement` never opens a realization, so `--in` restricts the
   search to the kinds asked for, and a kind not asked for is not read and nothing of it is printed, not even a path.
   Without `--in`, every kind is searched. A kind that is not one of the six is a usage error.
   <!-- ail id: E3; sdd.from: implement-workflow.spec.md E17, parent R189 -->
-- E4 (assumed): a line refers to the feature when it holds a citation `<feature>#R<n>`, the folder
+- E4 (assumed) a line refers to the feature when it holds a citation `<feature>#R<n>`, the folder
   `.agents/spec/<feature>/`, the path of a removed file (written whole, or as a relative link or import that reaches it, with or without its
   extension), or the feature's name as a whole word (not part of a longer
   name joined by `-` or `_`); each line is reported once, as the most specific of those four. The bare name is the
   noisiest, so it is reported as such for the controller to judge.
   <!-- ail id: E4 -->
-- E5 (induced): the feature's spec folder and the files the removal
+- E5 (induced) the feature's spec folder and the files the removal
   named are gone after the removal, so one that is still there is reported as `stillExists`.
   <!-- ail id: E5; sdd.from: parent R35 -->
-- E6 (induced): with nothing remaining the rule says `clean` and exits 0, and the loop goes
+- E6 (induced) with nothing remaining the rule says `clean` and exits 0, and the loop goes
   on; with any reference or path remaining it prints them all and exits 1, so the references go to their controllers and
   the search is repeated.
   <!-- ail id: E6; sdd.from: implement-workflow.spec.md E74, implement-workflow.spec.md E75 -->
-- E7 (assumed): a changeset, a `CHANGELOG.md`, a path under `node_modules`, a file with a NUL byte or over 1 MB, and a
+- E7 (assumed) a changeset, a `CHANGELOG.md`, a path under `node_modules`, a file with a NUL byte or over 1 MB, and a
   file removed from the working tree while still in the index are not read: a changelog keeps the history of the
   feature by design.
   <!-- ail id: E7 -->
-- E8 (assumed): the files searched are the ones git lists under the root, tracked or untracked and not ignored, so a new
+- E8 (assumed) the files searched are the ones git lists under the root, tracked or untracked and not ignored, so a new
   file the removal has not committed is searched as any other.
   <!-- ail id: E8 -->

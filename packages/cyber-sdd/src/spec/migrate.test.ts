@@ -32,8 +32,11 @@ const visible = (text: string) =>
 		.filter((l) => !/^\s*<!-- ail/.test(l))
 		.join('\n')
 		.replace(/^\n/, '')
-/** An old-form spec with only the state left in each parenthesis. */
-const reduced = (text: string) => text.replace(/^(\s*- \S+(?: \S+)? \()(\w+)[,;][^)]*\)/gm, '$1$2)')
+/** An old-form spec with only the state left in each parenthesis, and no colon after it (statement.spec.md E27). */
+const reduced = (text: string) =>
+	text
+		.replace(/^(\s*- \S+(?: \S+)? \()(\w+)[,;][^)]*\)/gm, '$1$2)')
+		.replace(/^(\s*- \S+(?: \S+)? \(\w+\)):(?=\s*\S)/gm, '$1')
 /** The old-form fixture as the migration leaves it for a reader: the retired item gone, the use case heading with its state. */
 const unchanged = (text: string) =>
 	reduced(text).replace('- R3 (retired) Retired.\n', '').replace('### UC1 — ', '### UC1 (assumed) — ')
@@ -130,7 +133,7 @@ describe('the migration into the annotated form (parent R283)', () => {
 		run()
 		const text = get('.agents/spec/feature/README.md')
 		expect(text).toContain(
-			'- R1 (directed): every note is kept.\n  <!-- ail id: R1; sdd.from: Q18 O47, UC*, G8; sdd.serves: K1, R55 -->',
+			'- R1 (directed) every note is kept.\n  <!-- ail id: R1; sdd.from: Q18 O47, UC*, G8; sdd.serves: K1, R55 -->',
 		)
 	})
 	it('E5: a cited ID, a qualified reference, a path, and a link are kept as written; words after a path are not', () => {
@@ -195,8 +198,8 @@ describe('the migration into the annotated form (parent R283)', () => {
 	it("E9: serves, a goal's actor, and a use case's goals go to sdd.serves; an explicit from stays in sdd.from", () => {
 		run()
 		const text = get('.agents/spec/feature/README.md')
-		expect(text).toContain('- G1 (directed): the writer keeps notes.\n  <!-- ail id: G1; sdd.serves: A1 -->')
-		expect(text).toContain('- Trigger (approved): the writer asks.\n  <!-- ail sdd.serves: G1 -->')
+		expect(text).toContain('- G1 (directed) the writer keeps notes.\n  <!-- ail id: G1; sdd.serves: A1 -->')
+		expect(text).toContain('- Trigger (approved) the writer asks.\n  <!-- ail sdd.serves: G1 -->')
 		expect(text).toContain('  - UC1.1 (assumed) The note is empty.\n    <!-- ail id: UC1.1; sdd.serves: G1 -->')
 		expect(map('directed', 'from G8, A4').from).toEqual(['G8', 'A4'])
 		expect(map('directed', 'G8, R245 to R253').from).toEqual(['G8', 'R245 to R253'])
@@ -267,6 +270,22 @@ describe('the migration into the annotated form (parent R283)', () => {
 		})
 		expect(map('directed', 'Q1 text: "quoted words"').from).toEqual(['Q1'])
 		expect(map('directed', 'Q1 text: "quoted words"').why).toBeUndefined()
+	})
+	it('E11: a colon opens a reason only before a space, so a name such as check:trace stays a name', () => {
+		put('src/b.ts', 'export const b = 1\n')
+		expect(map('induced', 'from src/b.ts check:trace and src/a.ts run')).toMatchObject({
+			from: ['src/b.ts', 'src/a.ts'],
+		})
+		expect(map('induced', 'from src/b.ts check:trace and src/a.ts run').why).toBeUndefined()
+		expect(map('induced', 'from src/a.ts: a reason').why).toBe('a reason')
+	})
+	it('E38: a rewritten line has no colon after its state, and a colon alone opening a list stays', () => {
+		run()
+		const text = get('.agents/spec/feature/README.md')
+		expect(text).not.toMatch(/^\s*- \S+ \(\w+\): /m)
+		expect(text).toContain('- A1 (directed) the writer.')
+		expect(text).toContain('- Extensions:\n')
+		expect(lint(text).malformed).toEqual([])
 	})
 	it('E13: a value that would hold a semicolon is listed', () => {
 		expect(map('assumed', 'R8: a "reason; with" quote').problems[0]).toContain('semicolon')
@@ -357,7 +376,7 @@ describe('the migration into the annotated form (parent R283)', () => {
 			README.replace('- Inputs (assumed): a note.', '- Inputs (induced from G1): a note.'),
 		)
 		run()
-		expect(get('.agents/spec/feature/README.md')).toContain('- Inputs (induced): a note.\n  <!-- ail sdd.from: G1 -->')
+		expect(get('.agents/spec/feature/README.md')).toContain('- Inputs (induced) a note.\n  <!-- ail sdd.from: G1 -->')
 		rmSync(join(root, '.agents/spec/feature/changes.md'))
 		put(
 			'.agents/spec/feature/README.md',
@@ -365,7 +384,7 @@ describe('the migration into the annotated form (parent R283)', () => {
 		)
 		run()
 		expect(get('.agents/spec/feature/README.md')).toContain(
-			'- Inputs (assumed): a note.\n  <!-- ail -->\n- **serves:** parent#R6',
+			'- Inputs (assumed) a note.\n  <!-- ail -->\n- **serves:** parent#R6',
 		)
 	})
 	it('E20: an eval fixture spec migrates; a fixture that is not a spec file with an old-form line is listed', () => {

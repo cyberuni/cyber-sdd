@@ -76,6 +76,28 @@ describe('whether a spec change is conservative', () => {
 		expect(conservative(base, twice)).toMatchObject({ decision: 'undecided', reasons: [{ edge: 'E8', id: 'R3' }] })
 		expect(conservative(`${base}- R9 (approved) nine\n`, twice).decision).toBe('not-conservative')
 	})
+	it('E9: a settled use-case heading that is gone or weakened is not conservative, and reworded is undecided', () => {
+		const uc = (state: string, title = 'Decide it') => `### UC1 (${state}) — ${title} (A1)\n<!-- ail id: UC1 -->\n`
+		const before = `${uc('approved')}\n${base}`
+		expect(conservative(before, before)).toMatchObject({ decision: 'conservative', settled: 3 })
+		expect(conservative(before, base)).toMatchObject({
+			decision: 'not-conservative',
+			reasons: [{ edge: 'E2', id: 'UC1' }],
+		})
+		expect(conservative(before, `${uc('assumed')}\n${base}`)).toMatchObject({
+			decision: 'not-conservative',
+			reasons: [{ edge: 'E3', id: 'UC1' }],
+		})
+		expect(conservative(before, `${uc('approved', 'Decide something else')}\n${base}`)).toMatchObject({
+			decision: 'undecided',
+			reasons: [{ edge: 'E5', id: 'UC1' }],
+		})
+		// an unsettled heading counts for nothing (E4)
+		expect(conservative(`${uc('assumed')}\n${base}`, base).decision).toBe('conservative')
+		expect(conservative(`${uc('assumed')}\n${base}`, `${uc('tentative', 'Other')}\n${base}`).decision).toBe(
+			'conservative',
+		)
+	})
 	it('statements inside code fences and front matter are not statements', () => {
 		const fenced = spec('```', '- R1 (approved) shown', '```')
 		expect(conservative(fenced, spec('')).decision).toBe('conservative')

@@ -31,9 +31,9 @@ flowchart TD
   B -->|E3: it is named main| keep[It is never archived]
 ```
 
-- E1 (approved): a merged branch's name is returned as `archive/<name>`.
+- E1 (approved) a merged branch's name is returned as `archive/<name>`.
   <!-- ail id: E1; sdd.from: design R1 -->
-- E2 (assumed): an unmerged branch is left out.
+- E2 (assumed) an unmerged branch is left out.
   <!-- ail id: E2 -->
-- E3 (approved): a branch named `main` is never archived.
+- E3 (approved) a branch named `main` is never archived.
   <!-- ail id: E3; sdd.from: design R1 -->

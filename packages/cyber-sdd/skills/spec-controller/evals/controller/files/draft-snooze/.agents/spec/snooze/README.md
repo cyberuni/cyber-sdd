@@ -12,5 +12,5 @@ silences one for an hour and brings it back.
 
 ## Goals
 
-- G1 (approved): A user snoozes a notification, and it returns an hour later.
+- G1 (approved) A user snoozes a notification, and it returns an hour later.
   <!-- ail id: G1 -->

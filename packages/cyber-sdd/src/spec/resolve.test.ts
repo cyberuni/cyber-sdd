@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
@@ -93,11 +93,35 @@ describe('whether an item of sdd.from or sdd.serves resolves (parent R295)', () 
 		])
 		expect(specFiles(join(root, 'nowhere'))).toEqual([])
 	})
+	it('E7: a record file counts only beside its spec, by where it sits and not by its name', () => {
+		put('.agents/spec/stray/changes.md', '# Notes\n')
+		put('.agents/spec/feat/changes.md', '# Changes\n')
+		const found = specFiles(root).map((p) => p.slice(root.length + 1))
+		expect(found).toContain('.agents/spec/stray/changes.md')
+		expect(found).not.toContain('.agents/spec/feat/changes.md')
+	})
+	it('E2: the design spec a functional spec implements is read from CRLF front matter too', () => {
+		put('src/crlf.spec.md', '---\r\nimplements:\r\n  - ../.agents/spec/README.md\r\n---\r\n\r\n# A\r\n')
+		expect(why('R2', 'src/crlf.spec.md')).toBeUndefined()
+	})
 	it('E8: the package root is the nearest folder with a package.json, and a bare ID is no decision', () => {
 		put('pkg/package.json', '{}\n')
 		put('pkg/src/x.md')
 		expect(packageRootOf(join(root, 'pkg/src/x.md'))).toBe(join(root, 'pkg'))
 		expect(packageRootOf(join(root, 'src/a.ts'))).toBe(root)
+		// no package.json above the file: the file's own folder
+		const bare = mkdtempSync(join(tmpdir(), 'resolve-bare-'))
+		// the case holds only where no folder above the temporary one has a package.json
+		const above = (dir: string): boolean =>
+			existsSync(join(dir, 'package.json')) || (dirname(dir) !== dir && above(dirname(dir)))
+		try {
+			if (above(bare)) return
+			mkdirSync(join(bare, 'a'), { recursive: true })
+			writeFileSync(join(bare, 'a/x.md'), '')
+			expect(packageRootOf(join(bare, 'a/x.md'))).toBe(join(bare, 'a'))
+		} finally {
+			rmSync(bare, { recursive: true, force: true })
+		}
 		expect(isBareId('R12')).toBe(true)
 		expect(isBareId('E3-E1')).toBe(true)
 		expect(isBareId('Q12')).toBe(false)

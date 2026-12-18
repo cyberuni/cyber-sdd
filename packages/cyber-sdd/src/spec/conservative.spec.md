@@ -80,6 +80,8 @@ flowchart TD
 - E8 (assumed) an ID that labels two statements in either version leaves it unknown which one is meant, so the answer is
   `undecided`, naming it, unless E2 or E3 already settles the answer.
   <!-- ail id: E8 -->
+- E9 (induced) a use-case heading that carries a state, `### UC<n> (<state>) — <title> (<actor IDs>)`, is a statement of the spec like any other (parent R199, K1): a settled one that is gone, no longer settled, or retitled decides the answer by E2, E3, and E5, and one that is unsettled counts for nothing (E4).
+  <!-- ail id: E9; sdd.from: src/spec/conservative.ts, cyber-sdd#289 Q117 O303, parent R199 -->
 
 The text of a statement that does not parse as a statement line of parent R199 is the whole line after its ID, so any edit
 to such a line counts as other words (E5); its state is the first word in its parenthesis.

@@ -3,12 +3,12 @@ diff --git a/.agents/spec/archive/README.md b/.agents/spec/archive/README.md
 +++ b/.agents/spec/archive/README.md
 @@ -18,3 +18,8 @@ Developers keep merged branches around, and the branch list grows until no one c
  
- - N1 (directed): Deleting branches.
+ - N1 (directed) Deleting branches.
    <!-- ail id: N1 -->
 +
 +## Criteria
 +
-+- R3 (directed): a branch with an open pull request is skipped by `archive`.
++- R3 (directed) a branch with an open pull request is skipped by `archive`.
 +  <!-- ail id: R3; sdd.from: G1 -->
 diff --git a/.agents/spec/archive/changes.md b/.agents/spec/archive/changes.md
 --- a/.agents/spec/archive/changes.md

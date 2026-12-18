@@ -105,6 +105,15 @@ describe('what changed in a feature', () => {
 			)[0],
 		).toMatchObject({ reworded: true })
 	})
+	it('E3: a use-case heading is a statement: removing or weakening it is listed', () => {
+		const uc = (state: string) => `### UC1 (${state}) — Decide it (A1)\n<!-- ail id: UC1 -->\n`
+		expect(statementChanges('f', uc('approved'), '')).toEqual([
+			{ file: 'f', id: 'UC1', change: 'removed', from: 'approved' },
+		])
+		expect(statementChanges('f', uc('approved'), uc('assumed'))).toEqual([
+			{ file: 'f', id: 'UC1', change: 'changed', from: 'approved', to: 'assumed', reworded: false },
+		])
+	})
 	it('E3: an annotation-only change is listed as changed with the same words; a record file is no spec', () => {
 		const { root, put } = repo()
 		put(
@@ -166,6 +175,55 @@ describe('what changed in a feature', () => {
 		put('.agents/spec/stale/changes.md', '# Changes\n\n## R1\n\nRecord.\n')
 		put('src/stale/stale.changes.md', '# Changes\n')
 		expect(changes(root, 'stale')).toMatchObject({ ends: { spec: false, code: false }, both: false })
+	})
+	it('E2: a record file sits beside its spec: a record beside a functional spec is a record, and a stray one is no file of the feature', () => {
+		const { root, put } = repo()
+		put('src/stale/stale.spec.md', '# x\n')
+		put('src/stale/stale.changes.md', '# Changes\n')
+		put('src/stale/stray.changes.md', '# Changes\n')
+		const r = changes(root, 'stale')
+		expect(r.files.map((f) => [f.path, f.kind, f.end])).toEqual([
+			['src/stale/stale.changes.md', 'record', 'record'],
+			['src/stale/stale.spec.md', 'functional-spec', 'code'],
+		])
+	})
+	it('E2: the record of a deleted spec is judged against the revision it was deleted from, not the working tree', () => {
+		const { root, put, git } = repo()
+		put('src/stale/stale.spec.md', '# x\n')
+		put('src/stale/stale.changes.md', '# Changes\n')
+		put('.agents/spec/stale/changes.md', '# Changes\n')
+		git('add', '-A')
+		git('commit', '-qm', 'feat: records')
+		rmSync(join(root, 'src/stale/stale.spec.md'))
+		rmSync(join(root, 'src/stale/stale.changes.md'))
+		rmSync(join(root, '.agents/spec/stale/README.md'))
+		rmSync(join(root, '.agents/spec/stale/changes.md'))
+		// a file the realization names stays with the feature; a record beside no spec would be a document
+		const r = changes(root, 'stale', 'HEAD')
+		const of = (path: string) => r.files.find((f) => f.path === path)
+		expect(of('src/stale/stale.changes.md')).toMatchObject({ kind: 'record', end: 'record', status: 'deleted' })
+		expect(of('.agents/spec/stale/changes.md')).toMatchObject({ kind: 'record', end: 'record', status: 'deleted' })
+		expect(of('src/stale/stale.spec.md')).toMatchObject({ kind: 'functional-spec', status: 'deleted' })
+		expect(r.ends.spec).toBe(true)
+	})
+	it('E3: the files changed before the migration commit are classified against the revisions they were diffed between', () => {
+		const { root, put, git } = repo()
+		put('src/stale/old.spec.md', '# x\n')
+		put('src/stale/old.changes.md', '# Changes\n')
+		git('add', '-A')
+		git('commit', '-qm', 'feat: old spec')
+		const base = git('rev-parse', 'HEAD').trim()
+		rmSync(join(root, 'src/stale/old.spec.md'))
+		rmSync(join(root, 'src/stale/old.changes.md'))
+		put('.agents/spec/stale/README.md', `<!-- ail 1.0 -->\n\n${spec('lists them.')}`)
+		git('add', '-A')
+		git('commit', '-qm', 'the migration')
+		const r = changes(root, 'stale', base)
+		expect(r.predatesMigration?.[0]?.review).toEqual([
+			'.agents/spec/stale/README.md',
+			'src/stale/old.changes.md',
+			'src/stale/old.spec.md',
+		])
 	})
 	it('E5: a changed file no edge stands on is unmatched and decides neither end; the criteria touched are listed', () => {
 		const { root, put } = repo()

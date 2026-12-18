@@ -20,9 +20,13 @@ Record before 2026-12-18: (assumed)
 
 Revised by the agent, cyber-sdd#289 F87: a record file is decided by `record.spec.md` E4, beside the spec it records, not by its name alone.
 
+Revised at revision 3 of cyber-sdd#289 (the cold judge's findings at the second gate): a file the working tree no longer has, such as one of a deleted feature, is classified against the files of the revision it comes from, so the `<name>.changes.md` of a deleted `<name>.spec.md` stays a record and is not read as a document. `changes` passes `git cat-file -e <rev>:<path>` as the test of existence to `isRecordPath`.
+
 ## E3
 
 Record before 2026-12-18: (induced, from update.md step 4 of the sdd skill, sdd.spec.md E47)
+
+Revised at revision 3 of cyber-sdd#289 (the cold judge's finding on `conservative.ts`): `statementChanges` reads the statements through `entries` of `conservative.ts`, which now reads a use-case heading with a state as a statement (`conservative.spec.md` E9), so a removed or weakened heading is listed as removed or changed.
 
 ## E4
 

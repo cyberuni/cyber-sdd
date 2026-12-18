@@ -458,7 +458,7 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 ## parent#R254
 
 - R254-E1 (induced) verify -> script `src/realization`: [trace UC1](../../src/realization/trace.spec.md#uc1--check-that-each-criterion-in-force-is-graphed-or-listed-untraced-a1-a2-a3). Tests: vitest tests `src/realization/trace.test.ts#E1`, `src/realization/trace.test.ts#E2`, `src/realization/trace.test.ts#E3`, `src/realization/trace.test.ts#E4`, `src/realization/trace.test.ts#E5`, `src/realization/trace.test.ts#E6`, `src/realization/trace.test.ts#E7`, `src/realization/trace.test.ts#E8`, `src/realization/trace.test.ts#E9`, `src/realization/trace.test.ts#E10`, `src/realization/trace.test.ts#E11`.
-  <!-- ail id: R254-E1; sdd.from: package.json; sdd.why: trace and src/realization/trace.ts checkTraces -->
+  <!-- ail id: R254-E1; sdd.from: package.json, src/realization/trace.ts -->
 - R254-E2 (induced) implement -> code: [code UC2](../../skills/code-controller/code-controller.spec.md#uc2--write-the-code-that-meets-design-criteria-a1). Tests: code-controller cases `write-trace-lists-unlisted`.
   <!-- ail id: R254-E2; sdd.from: skills/code-controller/SKILL.md -->
 

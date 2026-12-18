@@ -70,6 +70,8 @@ Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q125 O315, paren
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q73 O202, cyber-sdd#289 Q89 O222, parent R288)
 
+Revised at revision 3 of cyber-sdd#289 (the Oracle's reconcile finding on `check:trace`, and parent F60): a colon opens a reason only when a space or the end of the text follows it, so `package.json check:trace and src/realization/trace.ts checkTraces` keeps `check:trace` as a name, and the path after it stays a source; `topColon` in `src/spec/migrate.ts` reads it so, and the words of E11 are not changed.
+
 ## E13
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 P25, parent R289)
@@ -170,6 +172,12 @@ Placed by the agent when the review of the first migration found that Q120 O304:
 
 Placed by the agent when the review of the first migration found that Q121 O307: an extension with no state takes its Extensions bullet (cyber-sdd#289 F83, the Council's brief of 2026-12-18).
 
+Revised at revision 3 of cyber-sdd#289 (the Oracle's reconcile finding on sources in visible text, parent R280): the words held two sources, `, cyber-sdd#289 Q121 O307` after `E31` and `(parent K5)` after `is induced`. Both are in `sdd.from` already, so the words no longer carry them, and `(E31)` stays as the reference to the statement that gives the state.
+
 ## E37
 
 Placed by the agent when the review of the first migration found that F83: `ail` reads an item annotation as the last line of the item (cyber-sdd#289 F83, the Council's brief of 2026-12-18).
+
+## E38
+
+Placed by the agent, induced from `src/spec/migrate.ts`, the `head` of a rewritten line, at revision 3 of cyber-sdd#289: the first migration kept the colon after the state, and the Oracle's reconcile found 782 statement lines in that old separator. `parseStatement` now refuses it (`statement.spec.md` E27), so the migration writes the line in the form R199 gives, or its output would fail the validation it is followed by.

@@ -303,6 +303,13 @@ export function parseStatement(line: string, annotation?: string): Parsed {
 	const state = inside
 	const text = rest.slice(close + 1).trim()
 	if (text === '') return bad('no-text', `${label} has no text after its state`)
+	// The form is `- <ID> (<state>) <text>` (R199, E27): a colon after the state is the old separator. A colon alone, which
+	// opens the list under a field bullet such as `- Extensions (assumed):`, is no text and no separator.
+	if (text.startsWith(':') && text.slice(1).trim() !== '')
+		return bad(
+			'bad-separator',
+			`${label}: the text follows the state with no colon, \`- <ID> (<state>) <text>\` (R199)`,
+		)
 	if (annotation === undefined) return bad('no-annotation', `${label} has no ail annotation line under it`)
 	const a = readAnnotation(annotation)
 	if (!a.ok) return bad(a.reason, `${label}: ${a.message}`)

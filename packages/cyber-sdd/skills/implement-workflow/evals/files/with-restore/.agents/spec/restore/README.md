@@ -11,12 +11,12 @@ A moved branch must be findable again.
 
 ## Goals
 
-- G1 (approved): A restored branch returns under its original name.
+- G1 (approved) A restored branch returns under its original name.
   <!-- ail id: G1 -->
 
 ## Criteria
 
-- R1 (approved): `restore` takes a name under `archive/` and returns the original name.
+- R1 (approved) `restore` takes a name under `archive/` and returns the original name.
   <!-- ail id: R1; sdd.from: G1, archive R1 -->
 
 ## References

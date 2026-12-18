@@ -172,7 +172,9 @@ flowchart TD
   <!-- ail id: E34; sdd.from: cyber-sdd#289 Q110 O276, parent R287 -->
 - E35 (induced) a use case heading that comes out induced takes as its `sdd.from` the sources of its induced field bullets, each once, derived the way its state is (E31); when none of those bullets names a source the heading is listed for the Council (E2), and nothing is written.
   <!-- ail id: E35; sdd.from: cyber-sdd#289 Q120 O304, parent K5 -->
-- E36 (induced) an extension written `- UC<n>.<m>: <text>`, with no state of its own, is rewritten `- UC<n>.<m> (<state>) <text>` with the state of its Extensions bullet (E31, cyber-sdd#289 Q121 O307), its annotation gives it the `sdd.from` of that bullet when that state is induced (parent K5), and its record entry says the state and the sources were taken from the bullet.
+- E36 (induced) an extension written `- UC<n>.<m>: <text>`, with no state of its own, is rewritten `- UC<n>.<m> (<state>) <text>` with the state of its Extensions bullet (E31), its annotation gives it the `sdd.from` of that bullet when that state is induced, and its record entry says the state and the sources were taken from the bullet.
   <!-- ail id: E36; sdd.from: cyber-sdd#289 Q121 O307, parent K5, parent R199 -->
 - E37 (induced) the annotation of a list item that holds a nested item or a table is written as the last line of the item, after them, indented to the item's text, where `ail` reads it (`statement.spec.md` E12); any other statement has it right under its text.
   <!-- ail id: E37; sdd.from: `statement.spec.md` E12, cyber-sdd#289 F83 -->
+- E38 (induced) a rewritten line has no colon after its state: the old separator `- <ID> (<state>): <text>` becomes `- <ID> (<state>) <text>` (`statement.spec.md` E27), and a colon with nothing after it, which opens the list under a field bullet, stays.
+  <!-- ail id: E38; sdd.from: src/spec/migrate.ts, parent R199 -->

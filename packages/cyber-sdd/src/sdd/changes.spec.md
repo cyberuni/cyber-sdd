@@ -66,13 +66,13 @@ flowchart TD
   saved commit with the working tree.
   <!-- ail id: E1; sdd.from: skills/sdd/references/update.md, sdd.spec.md E46 -->
 - E2 (assumed) a file under `.agents/spec/<feature>/` is the design spec when it is Markdown other than `realization.md`,
-  the verdict records, and the record files (`changes.md`), and its end is the spec; `realization.md` is a realization, and a verdict record a verdict; a record file (`changes.md` beside a design spec, `<name>.changes.md` beside its `<name>.spec.md`, `record.spec.md` E4) is a record. None of them marks the spec end. Another file is a functional spec when it is a `*.spec.md`, a test or code by its
+  the verdict records, and the record files (`changes.md`), and its end is the spec; `realization.md` is a realization, and a verdict record a verdict; a record file (`changes.md` beside a design spec, `<name>.changes.md` beside its `<name>.spec.md`, `record.spec.md` E4) is a record. A file the working tree no longer has is judged against the files of the revision it comes from (`record.spec.md` E4). None of them marks the spec end. Another file is a functional spec when it is a `*.spec.md`, a test or code by its
   name and place as `leftovers` reads them, and its end is the code, since the implementation set holds them;
   other files, such as documents, are not listed. The commit that last changed the design spec leaves out the
   realization, the verdict records, and the record files; `code-controller` writes the realization after it, and its record entries with it.
   <!-- ail id: E2 -->
 - E3 (induced) the statements of each changed spec file, design or
-  functional, are compared with the file at the base revision by ID: a new ID is added, a missing one removed, and one
+  functional, a use-case heading that carries a state among them (`conservative.spec.md` E9), are compared with the file at the base revision by ID: a new ID is added, a missing one removed, and one
   whose state or words differ changed, saying whether the words differ (spaces and line breaks aside) and its state before
   and after. A change only to the annotation under a statement, its `sdd.from`, `sdd.serves`, or `sdd.why`, is not a change
   of its words, and is listed as changed with its words the same (parent R280); it is not an edit of the statement's words, as `conservative.spec.md` E1 and E5 read it. The Council's edits are the statements of the design spec whose words or state changed. When the base revision predates the migration (`migrate.spec.md` E26), the statements are compared from the migration commit instead, and the files changed between the base and the migration commit, read from git whatever their form, are listed for review with the statement that the base predates the migration (cyber-sdd#289 Q93 O238); no old-form file is read (parent R283).

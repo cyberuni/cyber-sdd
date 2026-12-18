@@ -107,3 +107,7 @@ Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q126 O317, paren
 ## E26
 
 Placed by the agent, induced from `src/spec/statement.ts`, `withOptIn`, when it built cyber-sdd#289 Q133 O334 (revise R284 to opt such files in with `metadata.ail` front matter) and parent R301: `migrate.spec.md` E14 and `deprecate.spec.md` E6 both write the opt-in, and the cold judge found its writer held by no criterion of the piece that holds the reader. A cold judge also found the fenced comment and the invalid front matter cases, now part of the criterion.
+
+## E27
+
+Placed by the agent, induced from `src/spec/statement.ts`, `parseStatement`, at revision 3 of cyber-sdd#289: the Oracle's reconcile found 782 statement lines that kept the old separator, `- <ID> (<state>): <text>`, which `parseStatement` accepted and read as text that began with a colon, though the form is `- <ID> (<state>) <text>` (parent R199). `parseStatement` now refuses it with the `bad-separator` reason, and the lines were rewritten by dropping the colon and nothing else: 782 statement lines and 70 field bullets, in the design specs and the functional specs, with no wording changed. The 4 lines that read `- Extensions (<state>):` and open a list stay as they were.

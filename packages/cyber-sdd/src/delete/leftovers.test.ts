@@ -66,6 +66,13 @@ describe('what still refers to a deleted feature', () => {
 			'src/other.spec.md': '# Other\n',
 		})
 		expect(hits(root)).toEqual([])
+		// the spec folder is `.agents/spec/` or `.agents/specs/`, for the kind and for the record beside it
+		expect(['.agents/specs/f/README.md', '.agents/spec/f/README.md'].map(kindOf)).toEqual(['spec', 'spec'])
+		const plural = project({
+			'.agents/specs/other/changes.md': '## R1\n\nRecord before 2026-12-18: (directed, from archive R3)\n',
+			'.agents/specs/other/README.md': '# Other\n',
+		})
+		expect(hits(plural)).toEqual([])
 		// a project document named changes.md, with no spec beside it, is read
 		const doc = project({ 'docs/changes.md': 'archive\n' })
 		expect(hits(doc).length).toBe(1)

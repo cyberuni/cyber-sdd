@@ -22,6 +22,8 @@ Record before 2026-12-18: (induced, from `spec-controller` skill V2, `references
 
 Record before 2026-12-18: (assumed)
 
+Revised at revision 3 of cyber-sdd#289 (the Oracle's reconcile finding on sources in visible text, parent R280): the source was in the words of the statement as `(E3, cyber-sdd#289 Q125 O315)`. The decision `cyber-sdd#289 Q125 O315` moved to `sdd.from`, and the words read `(E3)`, a reference to the statement that keeps an ID from being reused, which is not a source.
+
 ## E6
 
 Record before 2026-12-18: (assumed)

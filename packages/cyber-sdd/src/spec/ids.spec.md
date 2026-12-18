@@ -52,8 +52,8 @@ flowchart TD
   <!-- ail id: E3; sdd.from: skills/spec-controller/SKILL.md V3; sdd.why: an ID `git log -p` shows removed -->
 - E4 (induced) the IDs of each `--also` file, and of its history, count too.
   <!-- ail id: E4; sdd.from: skills/spec-controller/SKILL.md V2, skills/spec-controller/references/split.md; sdd.why: IDs are shared across the parent and its children -->
-- E5 (assumed) the next number is above the highest, never the lowest gap, since a gap may be the ID of a removed statement (E3, cyber-sdd#289 Q125 O315).
-  <!-- ail id: E5 -->
+- E5 (assumed) the next number is above the highest, never the lowest gap, since a gap may be the ID of a removed statement (E3).
+  <!-- ail id: E5; sdd.from: cyber-sdd#289 Q125 O315 -->
 - E6 (assumed) a prefix that is an ID, such as `UC1` or `A1`, gives the next extension of it, `UC1.2` or `A1.2`.
   <!-- ail id: E6 -->
 - E7 (assumed) an ID defines an item only where a list item, a table row, a heading, or an edge label starts with it; one

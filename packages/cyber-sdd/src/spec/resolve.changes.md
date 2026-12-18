@@ -32,6 +32,8 @@ Source: the cold judge's finding on `src/spec/resolve.ts` at the gate of cyber-s
 
 Source: the cold judge's finding on `src/spec/resolve.ts` at the gate of cyber-sdd#289 (F82): the piece had no functional spec. Induced from the `removed` argument of `makeResolver`; the Council's decision on retired statements is cyber-sdd#289 Q125 O315.
 
+Revised at revision 3 of cyber-sdd#289 (the Oracle's reconcile finding on sources in visible text, parent R280): the words held the source as `(cyber-sdd#289 Q125 O315)`. It is in `sdd.from` already, so the words no longer carry it.
+
 ## E7
 
 Source: the cold judge's finding on `src/spec/resolve.ts` at the gate of cyber-sdd#289 (F82): the piece had no functional spec. Induced from `specFiles`, which `migrate.ts` held a second copy of until this change.

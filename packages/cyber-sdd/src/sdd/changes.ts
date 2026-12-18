@@ -8,7 +8,7 @@ import { readRealizations } from '../realization/read.js'
 import { reverseIndex } from '../realization/select.js'
 import { entries } from '../spec/conservative.js'
 import { git } from '../spec/markdown.js'
-import { isRecordPath, predatesMigration } from '../spec/record.js'
+import { existsAtRevision, isRecordPath, predatesMigration } from '../spec/record.js'
 
 type FileKind = 'design-spec' | 'functional-spec' | 'realization' | 'verdict' | 'record' | 'test' | 'code'
 type End = 'spec' | 'code' | 'record'
@@ -110,10 +110,20 @@ function lastSpecCommit(root: string, folder: string): string | undefined {
 	return out?.trim() || undefined
 }
 
-function classify(root: string, feature: string, file: Raw): { kind: FileKind; end: End } | undefined {
+/**
+ * A file's kind and end. Whether it is a record file is judged against the files it comes from (record.spec.md E4): a
+ * path of the working tree against the working tree, and, through `has`, a path of history against the revision it
+ * comes from, so the record of a deleted feature is still a record.
+ */
+function classify(
+	root: string,
+	feature: string,
+	file: Raw,
+	has?: (path: string) => boolean,
+): { kind: FileKind; end: End } | undefined {
 	const folder = `.agents/spec/${feature}/`
 	const base = posix.basename(file.path)
-	if (isRecordPath(root, file.path)) return { kind: 'record', end: 'record' }
+	if (isRecordPath(root, file.path, has)) return { kind: 'record', end: 'record' }
 	if (file.path.startsWith(folder)) {
 		if (base === 'realization.md') return { kind: 'realization', end: 'code' }
 		if (base === 'verdicts.md' || base.endsWith('.verdicts.md')) return { kind: 'verdict', end: 'record' }
@@ -135,20 +145,25 @@ export function changes(root: string, feature: string, since?: string): Changes 
 	const folder = `.agents/spec/${feature}/`
 	const specBase = since ?? 'HEAD'
 	const codeBase = since ?? lastSpecCommit(root, folder) ?? 'HEAD'
-	const isDesignSpec = (p: string) =>
-		p.startsWith(folder) && classify(root, feature, { path: p, status: 'modified' })?.end === 'spec'
-	const codeSide = changedSince(root, codeBase).filter((f) => !isDesignSpec(f.path))
-	const specSide = changedSince(root, specBase).filter((f) => isDesignSpec(f.path))
+	// A deleted file is classified against the revision it was deleted from, the rest against the working tree.
+	const classifyFrom = (f: Raw, base: string) =>
+		classify(root, feature, f, f.status === 'deleted' ? existsAtRevision(root, base) : undefined)
+	const isDesignSpec = (f: Raw, base: string) => f.path.startsWith(folder) && classifyFrom(f, base)?.end === 'spec'
+	const codeSide = changedSince(root, codeBase).filter((f) => !isDesignSpec(f, codeBase))
+	const specSide = changedSince(root, specBase).filter((f) => isDesignSpec(f, specBase))
 	const realizations = readRealizations(root, [feature])
 	const outside = reverseIndex(
 		realizations,
-		codeSide.filter((f) => classify(root, feature, f) && !f.path.startsWith(folder)).map((f) => f.path),
+		codeSide.filter((f) => classifyFrom(f, codeBase) && !f.path.startsWith(folder)).map((f) => f.path),
 		[],
 	)
 	const unmatched = new Set(outside.unmatched)
 	const files: ChangedFile[] = []
-	for (const f of [...specSide, ...codeSide]) {
-		const c = classify(root, feature, f)
+	for (const [f, from] of [
+		...specSide.map((f) => [f, specBase] as const),
+		...codeSide.map((f) => [f, codeBase] as const),
+	]) {
+		const c = classifyFrom(f, from)
 		if (!c || unmatched.has(f.path)) continue
 		files.push({ path: f.path, status: f.status, ...c, ...(f.untracked ? { untracked: true as const } : {}) })
 	}
@@ -166,7 +181,11 @@ export function changes(root: string, feature: string, since?: string): Changes 
 		const review = between
 			.split('\0')
 			.filter(Boolean)
-			.filter((p) => classify(root, feature, { path: p, status: 'modified' }) !== undefined)
+			// each path is judged against the files of the revision it comes from: the migration commit's when it holds it, else the base's
+			.filter((p) => {
+				const rev = existsAtRevision(root, m.commit)(p) ? m.commit : base
+				return classify(root, feature, { path: p, status: 'modified' }, existsAtRevision(root, rev)) !== undefined
+			})
 			.sort()
 		migrated.push({
 			base,

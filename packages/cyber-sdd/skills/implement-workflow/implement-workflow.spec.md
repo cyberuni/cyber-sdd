@@ -121,16 +121,16 @@ flowchart TD
   Rq -->|E129: any of these| back[Returned to the entry point, which asks the Council, and the answer comes back on the next call; implement resolves none itself]
 ```
 
-- E130 (assumed): `implement-workflow` is loaded by name by the entry point, never by the
+- E130 (assumed) `implement-workflow` is loaded by name by the entry point, never by the
   Council, with an intent and the references to the criteria it touches. It writes neither set, writes no statement,
   and never writes its inputs: what it changes in the spec set, `spec` places (parent R228, R229).
   <!-- ail id: E130; sdd.from: parent R216, parent R221, parent R222, parent R223 -->
-- E129 (assumed):
+- E129 (assumed)
   a conflict with a settled statement, a question only the Council can answer, and a purpose or goal induced from code
   go back to the entry point, which puts them to the Council; `implement-workflow` resolves none of them itself and asks the
   Council nothing directly.
   <!-- ail id: E129; sdd.from: parent R216, parent R227 -->
-- E138 (assumed): a controller's reply is what the call returns to the workflow, never the workflow's
+- E138 (assumed) a controller's reply is what the call returns to the workflow, never the workflow's
   reply to its caller: the workflow reads it and goes on with the next step until the hand-off.
   <!-- ail id: E138; sdd.from: E130, F166 -->
 
@@ -152,37 +152,37 @@ flowchart TD
   Im -->|E128: two revisions left the same failure| st[Revising stops, and the Council gets the failure with the failing lines]
 ```
 
-- E118 (directed):
+- E118 (directed)
   a request to implement criteria, a design criterion the Council names included, runs this workflow: `code-controller` Write for them, Reconcile of the changed code, then its gate over the touched design criteria,
   with the verdicts carried up as the loop's step 5 does. The workflow hands the statements Reconcile induced to
   `spec-controller` for placement and writes none itself.
   <!-- ail id: E118; sdd.from: Q177 O211, parent R216, parent R70, Q219 O321, parent R227 -->
-- E119 (directed): a feature that starts from existing code runs `code-controller` Reconcile only; the purpose and goals it
+- E119 (directed) a feature that starts from existing code runs `code-controller` Reconcile only; the purpose and goals it
   induces go to the Council for approval before the spec's readiness check, through the entry point (E129).
   <!-- ail id: E119; sdd.from: Q177 O211, Council 2026-11-29, Q219 O321, parent R227, Q230 O354, parent R238 -->
-- E120 (directed): a failure found after handoff, such as a failing CI check, is fixed through SDD: `code-controller` Write of the
+- E120 (directed) a failure found after handoff, such as a failing CI check, is fixed through SDD: `code-controller` Write of the
   fix, Reconcile induces its statements and returns them for `spec-controller`, then the gate runs.
   <!-- ail id: E120; sdd.from: Q177 O211, Council 2026-11-29 -->
-- E139 (directed): when a failing check traces to code that contradicts a settled
+- E139 (directed) when a failing check traces to code that contradicts a settled
   statement, the workflow looks for evidence of which side is wrong: the Council's words, linked issues or pull
   requests, the feature's purpose and goals, tests changed along with the code, and other statements. The code is
   wrong by default. A commit, whatever its message, is not by itself evidence against a settled statement. The report
   names the evidence checked and gives its verdict with confidence. Only evidence that shows the settled statement
   wrong sends the failure to the caller for the Council.
   <!-- ail id: E139; sdd.from: Q257 O414 -->
-- E137 (directed): a request to derive tests from a spec reaches this workflow, whose
+- E137 (directed) a request to derive tests from a spec reaches this workflow, whose
   sets `{code, agent}` each carry their own tests (parent R241); it sends
   `code-controller` a Write that asks for the tests of the referenced criteria, which `code-controller` writes as its Derive tests part says
   (`code-controller.spec.md` E116 to E118), and then runs the gate. A criterion `code-controller` returns as unable to become a test goes to
   `spec-controller`'s Write. The workflow writes no test itself.
   <!-- ail id: E137; sdd.from: Q222 O335 -->
-- E126 (induced): a gate that fails in this route is handled as any failed gate is: by its evidence, to `spec-controller`, the Council, or `code-controller`, and revised again while
+- E126 (induced) a gate that fails in this route is handled as any failed gate is: by its evidence, to `spec-controller`, the Council, or `code-controller`, and revised again while
   fewer than two revisions have left it.
   <!-- ail id: E126; sdd.from: E26 to E29, F79 -->
-- E127 (induced): the Council's `known-issue` mark of a criterion that fails in this route, with its reason, goes to the controller that owns the verdict record, which writes it; the criterion passes the
+- E127 (induced) the Council's `known-issue` mark of a criterion that fails in this route, with its reason, goes to the controller that owns the verdict record, which writes it; the criterion passes the
   gate, and no agent marks one itself.
   <!-- ail id: E127; sdd.from: E96, parent R183, F79 -->
-- E128 (induced): after two revisions leave the same failure in this route, revising stops, and the
+- E128 (induced) after two revisions leave the same failure in this route, revising stops, and the
   Council gets the failure with the failing lines.
   <!-- ail id: E128; sdd.from: E30, F79 -->
 
@@ -196,12 +196,12 @@ One row per call the workflow makes to a controller.
 | E4 | Write | the intent and references to the criteria above, or for a design criterion its verdict as `code-controller` returned it (E111) | what it wrote |
 | E5 | Reconcile | a change that landed | what it kept, changed, and added |
 
-- E3 (directed): an Ask sends an intent and returns what it implies for the set.
+- E3 (directed) an Ask sends an intent and returns what it implies for the set.
   <!-- ail id: E3; sdd.from: Q62 O45, R83, parent R70 -->
-- E4 (directed): a Write sends the intent and references to the criteria above, and returns
+- E4 (directed) a Write sends the intent and references to the criteria above, and returns
   what was written. A Write may also carry a design criterion's verdict as `code-controller` returned it, which `spec-controller` records (E111).
   <!-- ail id: E4; sdd.from: Q62 O45, R83 -->
-- E5 (directed): a Reconcile sends a change that landed, and returns what was kept, changed, and
+- E5 (directed) a Reconcile sends a change that landed, and returns what was kept, changed, and
   added.
   <!-- ail id: E5; sdd.from: Q62 O45, R83 -->
 
@@ -211,16 +211,16 @@ with its shape and a colon, `Ask:`, `Write:`, or `Reconcile:`. A return may carr
 statement text, as E15 routes it.
   <!-- ail sdd.from: Q62 O45, R83 -->
 
-- E115 (directed): the controller each call goes to is the skill the
+- E115 (directed) the controller each call goes to is the skill the
   setting `sdd.controllers` names, `sdd:spec-controller` and `sdd:code-controller` by default, loaded by that name with the Skill
   tool; a subagent that does a controller's work loads it by the same name, and no call is made to a controller
   the setting does not name.
   <!-- ail id: E115; sdd.from: O181, R213, parent R70 -->
-- E150 (directed): the workflow calls each controller on a subagent
+- E150 (directed) the workflow calls each controller on a subagent
   where the harness can spawn one, briefed with the call's intent and references, and in this session otherwise; either
   way the controller's reply returns as data and never ends the workflow's run.
   <!-- ail id: E150; sdd.from: Q258 O419, parent R243 -->
-- E157 (directed): a controller call's brief is the call's text alone, as a block
+- E157 (directed) a controller call's brief is the call's text alone, as a block
   whose contents (without the fence) the subagent passes verbatim as the controller's args, mode word and colon
   first, so the controller can tell the call's shape.
   <!-- ail id: E157; sdd.from: J174 -->
@@ -239,13 +239,13 @@ flowchart TD
   H -->|E10: a conservative change of the code| cd[No settled statement changes, and only the implementation gate runs]
 ```
 
-- E8 (approved): a command of one half that is not conservative (parent K11) hands off to the other.
+- E8 (approved) a command of one half that is not conservative (parent K11) hands off to the other.
   <!-- ail id: E8 -->
-- E9 (approved): a conservative spec change is not handed off: the
+- E9 (approved) a conservative spec change is not handed off: the
   design criteria's verdicts are asked of `code-controller` again, which answers from the existing verdicts, and the
   implementation does not change.
   <!-- ail id: E9; sdd.from: parent R20 -->
-- E10 (approved): a conservative code change is not handed off: no
+- E10 (approved) a conservative code change is not handed off: no
   settled statement changes, and only the implementation gate runs.
   <!-- ail id: E10; sdd.from: parent R26 -->
 
@@ -260,14 +260,14 @@ flowchart TD
   Rt -->|E15: statements code induced| rec[To spec, as the intent of a Reconcile]
 ```
 
-- E12 (directed): the references to criteria
+- E12 (directed) the references to criteria
   `spec-controller` returns go down to `code-controller` in a Write, and a change that adds or changes criteria is followed through by
   the workflow already running it, down to the test runner; no other workflow is notified.
   <!-- ail id: E12; sdd.from: P26, Q77, P31, R86 -->
-- E14 (directed): the verdicts `code-controller` returns, one per
+- E14 (directed) the verdicts `code-controller` returns, one per
   design criterion, go up as returned, as the Design criteria's verdicts section below says (E109 to E112).
   <!-- ail id: E14; sdd.from: P26, Q77, Q137 O136, R86, R109, parent R192 -->
-- E15 (induced): the statements `code-controller` induces travel back in its Reconcile return, and the workflow
+- E15 (induced) the statements `code-controller` induces travel back in its Reconcile return, and the workflow
   sends them to `spec-controller` as the intent of a Reconcile.
   <!-- ail id: E15; sdd.from: .agents/spec/implement/README.md -->
 
@@ -285,19 +285,19 @@ flowchart TD
   Mp -->|E19: a design criterion with no collaboration graph in the realization| un[Untraced: code returns it unevaluated, and the hand-off lists it as untraced]
 ```
 
-- E17 (directed): a change to a design criterion goes
+- E17 (directed) a change to a design criterion goes
   to `code-controller` as its key, such as `feature-a#R1`, and `code-controller` reads the realization to find the pieces and tests
   it reaches; the workflow never opens `realization.md` (parent R189).
   <!-- ail id: E17; sdd.from: Q137 O136, parent R192, parent R195 -->
-- E18 (directed): a change to a functional criterion reaches the
+- E18 (directed) a change to a functional criterion reaches the
   design criteria whose intent it serves, by the `serves:` citations in the functional specs, through the mapping view
   generated from them by script.
   <!-- ail id: E18; sdd.from: Q138, parent R191 -->
-- E19 (directed): a design criterion with no
+- E19 (directed) a design criterion with no
   collaboration graph in the realization is untraced: `code-controller` returns it `unevaluated`, and the hand-off lists it as
   untraced.
   <!-- ail id: E19; sdd.from: Q137 O136, parent R112, parent R190 -->
-- E113 (directed): when a change began in the code, the workflow
+- E113 (directed) when a change began in the code, the workflow
   asks `code-controller` which design criteria it touches, by the reverse index of the realizations, and then asks for their
   verdicts; the workflow reads no realization itself.
   <!-- ail id: E113; sdd.from: Q137 O136, parent R192 -->
@@ -314,11 +314,11 @@ flowchart TD
   Fo -->|E21: it lives outside the current repository, or the Council put it out of the session's scope| issue[Recorded as an issue in the project tracker, with the intent and references to its criteria, and listed in the hand-off]
 ```
 
-- E20 (directed): every feature whose spec the induced statements touch is reconciled, not only the one
+- E20 (directed) every feature whose spec the induced statements touch is reconciled, not only the one
   the change started from, each as its own change, when it lives in the current repository and the Council has not
   put it out of the session's scope.
   <!-- ail id: E20; sdd.from: Q75, Q77, F27, Q104 -->
-- E21 (directed): the
+- E21 (directed) the
   workflow cannot carry a feature that lives outside the current repository, or that the Council put out of the
   session's scope; it is recorded as an issue in the project tracker, carrying the intent and references to its
   criteria, standing in for cyber-truss's routed job until cynapse can carry it.
@@ -342,19 +342,19 @@ flowchart TD
   Ob -->|E25: the change caused it| own[Charged to the change]
 ```
 
-- E22 (directed): a finding is routed back as reconcile work, except a thin collaboration (E109).
+- E22 (directed) a finding is routed back as reconcile work, except a thin collaboration (E109).
   <!-- ail id: E22; sdd.from: P27 -->
-- E23 (directed): a finding that involves a settled statement goes to the Council.
+- E23 (directed) a finding that involves a settled statement goes to the Council.
   <!-- ail id: E23; sdd.from: P27, parent R53 -->
-- E24 (induced): a
+- E24 (induced) a
   failure against the purpose that was already there before the change, a judge's fault on it included, is reported
   apart and does not block the gate.
   <!-- ail id: E24; sdd.from: parent R13, Q52, J239, .agents/spec/implement/README.md R102 -->
-- E25 (approved): the change is charged only with the failures it caused.
+- E25 (approved) the change is charged only with the failures it caused.
   <!-- ail id: E25; sdd.from: parent R13, parent R105 -->
-- E152 (induced): the Oracle is always a cold reader that did not write the work it reviews: a fresh subagent, never the session that wrote it.
+- E152 (induced) the Oracle is always a cold reader that did not write the work it reviews: a fresh subagent, never the session that wrote it.
   <!-- ail id: E152; sdd.from: parent R248, parent R105, parent R230, P4; sdd.why: "Oracle is always cold" -->
-- E151 (assumed): a finding on what the change itself added or changed is within the change and goes back as reconcile work, even when an older feature shows the same gap, which is reported apart (E24) and goes to the caller for the Council when it involves a settled statement (Q52, J240); a fix the repository's own `sdd.oracle` rules ask for is not widening under the Scope check.
+- E151 (assumed) a finding on what the change itself added or changed is within the change and goes back as reconcile work, even when an older feature shows the same gap, which is reported apart (E24) and goes to the caller for the Council when it involves a settled statement (Q52, J240); a fix the repository's own `sdd.oracle` rules ask for is not widening under the Scope check.
   <!-- ail id: E151; sdd.from: F211, E22, E25 -->
 
 ### Gate verdicts
@@ -372,15 +372,15 @@ flowchart TD
   Jp -->|E153: holds| pass
 ```
 
-- E91 (directed): a criterion that holds, is known-failing, is a
+- E91 (directed) a criterion that holds, is known-failing, is a
   known issue the Council accepted, or is declined by the Council passes the gate.
   <!-- ail id: E91; sdd.from: Q98, parent K9, parent R173, Q19 O50, parent R177 -->
-- E92 (directed): a `flaky` criterion, whose check gives different
+- E92 (directed) a `flaky` criterion, whose check gives different
   results on an unchanged state, does not pass the gate.
   <!-- ail id: E92; sdd.from: Q92, parent R172 -->
-- E93 (induced): a criterion of any other verdict does not pass the gate.
+- E93 (induced) a criterion of any other verdict does not pass the gate.
   <!-- ail id: E93; sdd.from: parent K9 -->
-- E153 (induced): the gate also reads the judge's verdict on each changed piece, which `code-controller` decides and records (`code-controller.spec.md` E123 to E129): a piece the judge finds fault with is `strained` and the gate does not pass, as for a criterion. The workflow grades no piece itself.
+- E153 (induced) the gate also reads the judge's verdict on each changed piece, which `code-controller` decides and records (`code-controller.spec.md` E123 to E129): a piece the judge finds fault with is `strained` and the gate does not pass, as for a criterion. The workflow grades no piece itself.
   <!-- ail id: E153; sdd.from: parent R65, parent R112, parent R246, parent R253 -->
 
 (directed) A design criterion's verdict at its gate is the verdict `code-controller` returns for it (E14): the worst verdict over its realization, in this order
@@ -410,16 +410,16 @@ flowchart TD
   Ru -->|E112: whether it passes the gate| sc[Decided by scripts/rules.mjs gate, never worked out from the text]
 ```
 
-- E109 (directed): when the Oracle, once per collaboration (parent R189), finds a
+- E109 (directed) when the Oracle, once per collaboration (parent R189), finds a
   collaboration thin, unable to carry out its design criterion, the workflow sends the finding to `spec-controller` as a Write,
   and `spec-controller` records it as the coverage mark, a row in the design spec's `verdicts.md` (`spec-controller.spec.md` E79), cached
   by the hashes of its inputs (parent R191, R196). The workflow writes no mark and the Oracle writes no verdict.
   <!-- ail id: E109; sdd.from: Q155 O171, Q160 O178, parent R208, parent R212, parent R116, Q118 O99 -->
-- E110 (directed): the mark clears
+- E110 (directed) the mark clears
   when the collaboration is revised and the Oracle no longer finds it thin: the workflow sends that to `spec-controller` as a
   Write, which removes the mark's row (`spec-controller.spec.md` E79).
   <!-- ail id: E110; sdd.from: Q155 O171, Q160 O178, parent R208, parent R212 -->
-- E114 (directed): when the
+- E114 (directed) when the
   workflow asks `code-controller` for design criteria's verdicts, it reads the mark rows of the design spec's
   `verdicts.md`, drops each row that `scripts/rules.mjs stale --file <verdicts.md> --marks` reports as stale (the
   hashes of the design spec and the realization its row records, so the workflow never opens the realization),
@@ -427,11 +427,11 @@ flowchart TD
   `code-controller` returns a thin criterion `unevaluated` (`code-controller.spec.md` E69). The workflow never opens
   `realization.md`, and sends nothing to `code-controller` but the Ask.
   <!-- ail id: E114; sdd.from: Q160 O178, parent R212, parent R189, parent R192, J139, `src/verdicts/read.spec.md` E1 to E3 -->
-- E111 (directed): the workflow sends each design
+- E111 (directed) the workflow sends each design
   criterion's verdict, as `code-controller` returned it, to `spec-controller` as a Write, and `spec-controller` records it in the design spec's
   `verdicts.md` (`spec-controller.spec.md` E77), naming the edge and test verdicts it rests on.
   <!-- ail id: E111; sdd.from: Q119 O102, parent R192, parent R183 -->
-- E112 (directed): whether a verdict passes the gate is decided
+- E112 (directed) whether a verdict passes the gate is decided
   by `scripts/rules.mjs gate`; the workflow never works it out itself.
   <!-- ail id: E112; sdd.from: P36, parent R184, parent R192 -->
 
@@ -444,13 +444,13 @@ flowchart TD
   Ki -->|E97: the Council has not marked it| gf[No agent marks it, and it is a failed gate]
 ```
 
-- E96 (directed): only the Council marks a failing criterion
+- E96 (directed) only the Council marks a failing criterion
   `known-issue`, with its reason, to keep a change focused on one part of a feature; the workflow is where the mark is
   taken, and it sends the mark and the reason to the controller that owns the verdict record (`code-controller` for a
   functional row, `spec-controller` for a design row), which writes it (parent R183); the workflow writes no record itself, and
   the criterion then passes the gate.
   <!-- ail id: E96; sdd.from: Q98, parent R173 -->
-- E97 (directed): without the Council's mark, no agent marks a criterion
+- E97 (directed) without the Council's mark, no agent marks a criterion
   `known-issue`, and its failure is handled as a failed gate (E26 to E30).
   <!-- ail id: E97; sdd.from: Q98, parent R173 -->
 
@@ -474,26 +474,26 @@ flowchart TD
   count --> Rj
 ```
 
-- E26 (induced):
+- E26 (induced)
   when the evidence shows an unsettled statement was wrong, the failure goes to the spec controller with that
   evidence.
   <!-- ail id: E26; sdd.from: R127, parent R54, `spec-controller.spec.md` E32, E33 -->
-- E27 (induced): a fix that needs a settled statement changed goes to the
+- E27 (induced) a fix that needs a settled statement changed goes to the
   Council.
   <!-- ail id: E27; sdd.from: parent R54, parent UC1.4 -->
-- E28 (induced): otherwise the failure goes to the implementation controller.
+- E28 (induced) otherwise the failure goes to the implementation controller.
   <!-- ail id: E28; sdd.from: R127 -->
-- E29 (induced): the workflow counts the revisions of each
+- E29 (induced) the workflow counts the revisions of each
   failure, by criterion ID and failing check, and revises again while fewer than two have left it. Each revision is
   committed with the criterion ID, the failing check, and its number in the message, so a later session counts the
   revisions already made from the history.
   <!-- ail id: E29; sdd.from: R127, Q130 O120 -->
-- E30 (induced): after two revisions that leave the same test failure, it stops
+- E30 (induced) after two revisions that leave the same test failure, it stops
   revising and sends the Council the failure with the failing lines.
   <!-- ail id: E30; sdd.from: R127, parent R78 -->
-- E154 (induced): a judge finding is revised by `code-controller`'s remediation rules (`code-controller.spec.md` E128) and counted as a failure is, with the piece's spec file as the criterion and the finding's check ID as the check, by `rules.mjs revisions --kind judge`: after three failed rounds on the same finding it stops revising and sends the Council the finding with the failing lines.
+- E154 (induced) a judge finding is revised by `code-controller`'s remediation rules (`code-controller.spec.md` E128) and counted as a failure is, with the piece's spec file as the criterion and the finding's check ID as the check, by `rules.mjs revisions --kind judge`: after three failed rounds on the same finding it stops revising and sends the Council the finding with the failing lines.
   <!-- ail id: E154; sdd.from: parent R258, parent R251, Q12 O25, J32, R258 -->
-- E156 (directed): a request that carries on a failing gate or a judge finding is
+- E156 (directed) a request that carries on a failing gate or a judge finding is
   not a new change: the workflow follows the failed-gate steps and runs `rules.mjs revisions` for that failure before
   any Write, so the revisions already in the history count (E29, E154).
   <!-- ail id: E156; sdd.from: O98, J163, J171, parent R54, parent R78, parent R258, parent R275 -->
@@ -512,16 +512,16 @@ to it.
 | E94 | any run whose gate read a known issue | each known issue, with the Council's reason, as passing the gate |
 | E95 | any run whose gate read a flaky criterion | each flaky criterion, as not passing the gate |
 
-- E33 (induced): the result of an update by code edit gives the statements that
+- E33 (induced) the result of an update by code edit gives the statements that
   changed.
   <!-- ail id: E33; sdd.from: parent R23 -->
-- E34 (induced): the hand-off lists
+- E34 (induced) the hand-off lists
   every statement revised during the run, with what led to it, such as a failed verdict, a Reconcile, or a finding.
   <!-- ail id: E34; sdd.from: R127, parent R54, Q52, J238 -->
-- E94 (induced): the hand-off lists each known issue with the
+- E94 (induced) the hand-off lists each known issue with the
   Council's reason, as passing the gate.
   <!-- ail id: E94; sdd.from: parent R173, parent G6 -->
-- E95 (induced): the hand-off names each flaky criterion as not
+- E95 (induced) the hand-off names each flaky criterion as not
   passing the gate, never as holding.
   <!-- ail id: E95; sdd.from: parent R172, parent G6 -->
 
@@ -539,16 +539,16 @@ flowchart TD
   Ui -->|E56: it conflicts with none| placed[spec places it as induced]
 ```
 
-- E54 (induced): a conflict with a settled statement goes to the Council, which
+- E54 (induced) a conflict with a settled statement goes to the Council, which
   keeps the edit and approves the new statement, or keeps the settled statement and the edit is undone.
   <!-- ail id: E54; sdd.from: parent R24 -->
-- E158 (directed): the workflow sends no Write that changes a settled statement until
+- E158 (directed) the workflow sends no Write that changes a settled statement until
   the Council's answer names that change.
   <!-- ail id: E158; sdd.from: J179 -->
-- E55 (induced): the newer induction replaces unsettled statements it
+- E55 (induced) the newer induction replaces unsettled statements it
   conflicts with, and the agent records that it did.
   <!-- ail id: E55; sdd.from: parent R27, parent K5 -->
-- E56 (induced): a new induced statement is reconciled into the spec as
+- E56 (induced) a new induced statement is reconciled into the spec as
   induced.
   <!-- ail id: E56; sdd.from: parent R22 -->
 
@@ -567,10 +567,10 @@ flowchart TD
   Dv -->|E65: it changed| fail[A failure of the deprecation, handled as a failed gate]
 ```
 
-- E64 (induced): after the mark, the implementation controller runs the
+- E64 (induced) after the mark, the implementation controller runs the
   feature's functional criteria, and each verdict is reported beside the verdict it had before.
   <!-- ail id: E64; sdd.from: parent R30 -->
-- E65 (induced): a verdict that changed is a failure of the deprecation, handled as a failed gate is
+- E65 (induced) a verdict that changed is a failure of the deprecation, handled as a failed gate is
   (E26 to E30).
   <!-- ail id: E65; sdd.from: .agents/spec/implement/README.md -->
 
@@ -582,7 +582,7 @@ flowchart TD
   Dl -->|E68: code's Write of the deletion| wr[code removes its implementation and tests, with its realization and its verdict record]
 ```
 
-- E68 (induced): `code-controller`'s Write removes the implementation and the tests, with
+- E68 (induced) `code-controller`'s Write removes the implementation and the tests, with
   the feature's `realization.md` and its verdict records, in a complete change (parent K9).
   <!-- ail id: E68; sdd.from: parent R35, parent R221, parent R222; sdd.why: the entry point has `spec-controller` remove the spec, `sdd.spec.md` E66 to E70 -->
 
@@ -597,31 +597,31 @@ flowchart TD
   Dr -->|E75: none remains| gate[The gate runs over the criteria of the other features the change touched]
 ```
 
-- E71 (induced): the entry
+- E71 (induced) the entry
   point's `spec-controller` Write of the deletion revises the unsettled statements of other features that depended on the
   feature, before this workflow runs (`sdd.spec.md` E151); this workflow revises none, and its hand-off lists each
   statement the entry point revised, as the call gives them.
   <!-- ail id: E71; sdd.from: parent R38, Q261 O425 -->
-- E72 (induced): the changed code of another feature is reconciled as an
+- E72 (induced) the changed code of another feature is reconciled as an
   implementation edit (E48).
   <!-- ail id: E72; sdd.from: parent R38 -->
-- E73 (induced): a part another feature uses goes to `code-controller`'s Write as
+- E73 (induced) a part another feature uses goes to `code-controller`'s Write as
   shared, and is kept.
   <!-- ail id: E73; sdd.from: parent R40 -->
-- E74 (induced): each remaining reference goes to the controller whose set
+- E74 (induced) each remaining reference goes to the controller whose set
   holds it, until none remains. The references are found by `scripts/rules.mjs leftovers`, specified in
   `src/delete/leftovers.spec.md` (parent R194).
   <!-- ail id: E74; sdd.from: parent R36 -->
-- E75 (induced): with none left, the loop goes on.
+- E75 (induced) with none left, the loop goes on.
   <!-- ail id: E75; sdd.from: .agents/spec/implement/README.md -->
 
 ## Accepted departures
 
-- E155 (directed): SHP-11: `implement-workflow.verdicts.md` stays beside this
+- E155 (directed) SHP-11: `implement-workflow.verdicts.md` stays beside this
   functional spec, not under `references/`, because a verdict record sits beside the spec it records
   (`src/verdicts/record.spec.md` A1), where the scripts find it.
   <!-- ail id: E155; sdd.from: Q5 O5, parent R250 -->
-- E159 (directed): SHP-25: the bundled default copies of a shared reference
+- E159 (directed) SHP-25: the bundled default copies of a shared reference
   (`sdd.controllers`, `sdd.oracle`) stay identical across the skills that ship them, checked by
   `src/references/copies.test.ts`, until plugin-level reference owners replace the copies.
   <!-- ail id: E159; sdd.from: O111, parent R250 -->

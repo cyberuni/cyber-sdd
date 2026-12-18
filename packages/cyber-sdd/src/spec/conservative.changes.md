@@ -41,3 +41,7 @@ Record before 2026-12-18: (assumed)
 ## E8
 
 Record before 2026-12-18: (assumed)
+
+## E9
+
+Placed by the agent, induced from `src/spec/conservative.ts`, `entries`, at revision 3 of cyber-sdd#289: the cold judge found that `entries` read only statement lines, so removing or weakening a settled use-case heading was reported as conservative, though a use-case heading is a statement (cyber-sdd#289 Q117 O303, parent R199). `entries` reads the heading with `isHeadingStatement`; `changes` takes its statement changes from the same function, so it lists the heading too.

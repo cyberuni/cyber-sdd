@@ -16,12 +16,12 @@ deleted file mode 100644
 -
 -## Goals
 -
--- G1 (approved): `tidy` lists the local branches that are safe to remove.
+-- G1 (approved) `tidy` lists the local branches that are safe to remove.
 -  <!-- ail id: G1 -->
 -
 -## Criteria
 -
--- R1 (approved): `tidy` returns the names of merged branches.
+-- R1 (approved) `tidy` returns the names of merged branches.
 -  <!-- ail id: R1; sdd.from: G1 -->
 diff --git a/.agents/spec/tidy/changes.md b/.agents/spec/tidy/changes.md
 deleted file mode 100644

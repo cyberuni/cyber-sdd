@@ -63,7 +63,7 @@ flowchart TD
   <!-- ail id: E4; sdd.from: src/spec/resolve.ts, parent R295 -->
 - E5 (induced) an item that is none of these, or is empty, has the reason that it is neither an ID, a path, a decision, a commit, a reference, a URL, nor a Council date, or that it is empty.
   <!-- ail id: E5; sdd.from: src/spec/resolve.ts, parent R295 -->
-- E6 (induced) an ID the migration is about to remove from a file (cyber-sdd#289 Q125 O315) no longer resolves there, though the file still holds it.
+- E6 (induced) an ID the migration is about to remove from a file no longer resolves there, though the file still holds it.
   <!-- ail id: E6; sdd.from: src/spec/resolve.ts, cyber-sdd#289 Q125 O315 -->
 - E7 (induced) the spec files of a folder are every `*.spec.md` and every Markdown file under a `.agents/spec/` folder, in name order, with record files, the eval stubs under an `evals/` folder, and `node_modules`, `dist`, `.git`, and `.turbo` left out; a folder that does not exist holds none.
   <!-- ail id: E7; sdd.from: src/spec/resolve.ts, parent R283 -->

@@ -22,7 +22,7 @@ a change between them (parent R221).
 
 ## Goals
 
-- G12 (directed): the interpreter's evals can focus on `/sdd:sdd` and rely on
+- G12 (directed) the interpreter's evals can focus on `/sdd:sdd` and rely on
   stubs, so the tests are separated into manageable sizes and their tokens are better managed.
   <!-- ail id: G12; sdd.from: Q226 O346 -->
 
@@ -31,14 +31,14 @@ a change between them (parent R221).
 ### UC12 (assumed) — Interpret a request (A1)
 <!-- ail id: UC12 -->
 
-- Trigger (assumed): the Council runs `/sdd:sdd` with prose, or after editing a set by hand.
+- Trigger (assumed) the Council runs `/sdd:sdd` with prose, or after editing a set by hand.
   <!-- ail sdd.from: parent R227 -->
-- Entry points (assumed): skill: `/sdd:sdd <prompt>` (primary).
+- Entry points (assumed) skill: `/sdd:sdd <prompt>` (primary).
   <!-- ail sdd.from: parent R221 -->
-- Inputs (assumed): the Council's words; the files it edited; the controllers'
+- Inputs (assumed) the Council's words; the files it edited; the controllers'
   returns; the workflows' declarations.
   <!-- ail sdd.from: `skills/sdd/sdd.spec.md` UC14 -->
-- Success (directed): the changes in the Council's prose or edits are identified and
+- Success (directed) the changes in the Council's prose or edits are identified and
   extracted, each is sent to the controller of the set it changes, and the workflows the lookup lists are triggered.
   <!-- ail sdd.from: Q226 O346 -->
 - Extensions:
@@ -57,13 +57,13 @@ a change between them (parent R221).
 ### UC13 (assumed) — Test the interpreter apart from the workflows (A1)
 <!-- ail id: UC13 -->
 
-- Trigger (directed): an eval of `/sdd:sdd`.
+- Trigger (directed) an eval of `/sdd:sdd`.
   <!-- ail sdd.from: Q226 O346 -->
-- Entry points (assumed): the eval runner, with a case's setup.
+- Entry points (assumed) the eval runner, with a case's setup.
   <!-- ail -->
-- Inputs (assumed): the case's prompt, its files, and canned replies for the stub controllers and stub workflows.
+- Inputs (assumed) the case's prompt, its files, and canned replies for the stub controllers and stub workflows.
   <!-- ail -->
-- Success (directed): the case checks what the interpreter sent to which controller
+- Success (directed) the case checks what the interpreter sent to which controller
   and which workflow it triggered, with stubs standing in for both, so its tokens stay within a manageable size.
   <!-- ail sdd.from: Q226 O346 -->
 - Extensions:
@@ -78,15 +78,15 @@ IDs are shared with the parent, [SDD](../README.md), whose criteria every use ca
 
 ### UC12
 
-- R233 (directed): the changes the interpreter sends are the ones it identified and
+- R233 (directed) the changes the interpreter sends are the ones it identified and
   extracted from the Council's prose or edits, each sent to the controller of the set it changes.
   <!-- ail id: R233; sdd.from: Q226 O346 -->
-- R234 (directed): the workflows a
+- R234 (directed) the workflows a
   request triggers are the ones the lookup lists for the sets it touched (parent R221), and none is triggered before
   each set the change touched passed its check (parent R232): the spec set its readiness (parent K14), the
   implementation set its gate.
   <!-- ail id: R234; sdd.from: Q226 O346, Q230 O354 -->
-- R237 (directed): when a request
+- R237 (directed) when a request
   changes no set, such as a request to implement criteria already in the spec or to fix a failing check, the
   interpreter runs `spec-controller`'s readiness check only when the spec has no standing readiness record for its current
   statements, and otherwise goes straight to the lookup. Starting a feature from its code is not such a request: the
@@ -96,10 +96,10 @@ IDs are shared with the parent, [SDD](../README.md), whose criteria every use ca
 
 ### UC13
 
-- R235 (assumed): a case of the interpreter runs on stub controllers and stub workflows unless it
+- R235 (assumed) a case of the interpreter runs on stub controllers and stub workflows unless it
   is marked as end-to-end, and at most one end-to-end case is kept for each of the parent's use cases.
   <!-- ail id: R235; sdd.from: Q226 O346, G12 -->
-- R236 (assumed): the skill a workflow runs as is read from the `sdd.workflows` setting, `sdd:<workflow>`
+- R236 (assumed) the skill a workflow runs as is read from the `sdd.workflows` setting, `sdd:<workflow>`
   by default, so a test redirects it to a stub the way `sdd.controllers` redirects a controller.
   <!-- ail id: R236; sdd.from: Q226 O346 -->
 

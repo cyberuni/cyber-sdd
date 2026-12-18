@@ -96,6 +96,16 @@ describe('statement lines and their annotations (R199)', () => {
 		expect(reason('- R1 (induced from R2) text', '<!-- ail id: R1 -->')).toBe('bad-separator')
 		expect(reason('- R1 (tentative: "likely") text', '<!-- ail id: R1 -->')).toBe('bad-separator')
 	})
+	it('E27: a colon after the state is refused, on a statement and on a field bullet; a colon alone is not', () => {
+		expect(reason('- R1 (approved): the text', '<!-- ail id: R1 -->')).toBe('bad-separator')
+		expect(reason('- Trigger (assumed): the text', '<!-- ail -->')).toBe('bad-separator')
+		expect(parseStatement('- Extensions (assumed):', '<!-- ail -->')).toMatchObject({ ok: true })
+		expect(parseStatement('- R1 (approved) a text: with a colon later', '<!-- ail id: R1 -->')).toMatchObject({
+			ok: true,
+		})
+		const r = lint(file('- R1 (approved):', '  the text on the next line', '  <!-- ail id: R1 -->'))
+		expect(r.malformed.map((m) => [m.id, m.reason])).toEqual([['R1', 'bad-separator']])
+	})
 	it('E9: lint reports each malformed statement with its line, ID, reason, and the line', () => {
 		const r = lint(
 			file(

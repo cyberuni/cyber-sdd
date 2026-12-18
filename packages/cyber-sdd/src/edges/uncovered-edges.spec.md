@@ -82,58 +82,58 @@ flowchart TD
   S -->|E14: --json| js[The reports as JSON]
 ```
 
-- E1 (induced): the edges a spec declares are the IDs
+- E1 (induced) the edges a spec declares are the IDs
   in the labels of the Mermaid blocks of its `## Decision graph` section, in the forms `-->|E3: x|`, `-- E3: x -->`, and
   `-.->|E4|`.
   <!-- ail id: E1; sdd.from: src/edges/parse-graph.ts -->
-- E2 (induced): a table row or a bullet that opens with an edge ID, in that section outside the
+- E2 (induced) a table row or a bullet that opens with an edge ID, in that section outside the
   Mermaid blocks, declares it too, since a spec may state its graph as a decision table or a state list.
   <!-- ail id: E2; sdd.from: src/edges/parse-graph.ts -->
-- E3 (induced): an ID that the flowchart and the legend both name is declared once, and the IDs
+- E3 (induced) an ID that the flowchart and the legend both name is declared once, and the IDs
   are in numeric order.
   <!-- ail id: E3; sdd.from: src/edges/parse-graph.ts -->
-- E4 (induced): a spec with no `## Decision graph` section declares nothing, and a line after
+- E4 (induced) a spec with no `## Decision graph` section declares nothing, and a line after
   the next `## ` heading is not read.
   <!-- ail id: E4; sdd.from: src/edges/parse-graph.ts -->
-- E5 (assumed): a line that starts with `## ` inside a code fence does not end the section, so a Mermaid block or an
+- E5 (assumed) a line that starts with `## ` inside a code fence does not end the section, so a Mermaid block or an
   example cannot cut the graph short.
   <!-- ail id: E5 -->
-- E6 (induced): an eval case covers the edges its `edges` field names, in any
+- E6 (induced) an eval case covers the edges its `edges` field names, in any
   list of cases of the evals file (`trigger`, `outcome`, or another).
   <!-- ail id: E6; sdd.from: src/edges/coverage.ts, parent R167, Q169 O191; sdd.why: an eval case is not the only coverage of a functional spec's edge, see E15 -->
-- E7 (induced): a vitest test whose title starts with an edge ID and a colon (`E4: ...`) covers that edge of a piece spec,
+- E7 (induced) a vitest test whose title starts with an edge ID and a colon (`E4: ...`) covers that edge of a piece spec,
   so a piece spec's tests are its coverage source, and it covers no edge of a functional spec: the piece-spec test does
   not count a title that starts with a spec's name.
   <!-- ail id: E7; sdd.from: src/edges/coverage.ts, src/edges/piece-spec.test.ts, parent R194, Q169 O191 -->
-- E8 (assumed): a declared edge no case or test names is uncovered.
+- E8 (assumed) a declared edge no case or test names is uncovered.
   <!-- ail id: E8 -->
-- E9 (assumed): an edge a case or test names that the graph does not declare is
+- E9 (assumed) an edge a case or test names that the graph does not declare is
   unknown, so a renumbered or deleted edge cannot leave a case pointing at nothing.
   <!-- ail id: E9 -->
-- E10 (induced): a spec is clean when it has no uncovered and no unknown edge, and a spec with no
+- E10 (induced) a spec is clean when it has no uncovered and no unknown edge, and a spec with no
   edges and no cases is clean.
   <!-- ail id: E10; sdd.from: src/edges/coverage.ts -->
-- E11 (induced): with skill folders given, the script checks them; with none, it checks each
+- E11 (induced) with skill folders given, the script checks them; with none, it checks each
   `skills/*/` folder of the current directory that holds a `*.spec.md`, and it reads the `evals.yaml` files at any depth
   under the folder's `evals/` folder.
   <!-- ail id: E11; sdd.from: src/edges/uncovered-edges.ts -->
-- E12 (induced): the script prints each spec's edge count,
+- E12 (induced) the script prints each spec's edge count,
   each uncovered and unknown edge, and `ok` for a clean spec, and exits 1 when any spec is not clean, so `verify` fails.
   <!-- ail id: E12; sdd.from: src/edges/uncovered-edges.ts -->
-- E13 (assumed): when no spec declares an edge and no case names one, the script prints that no spec declares edges
+- E13 (assumed) when no spec declares an edge and no case names one, the script prints that no spec declares edges
   and how many it checked, and exits 0, so a repository that has not yet written a decision graph does not fail.
   <!-- ail id: E13 -->
-- E14 (assumed): `--json` prints the reports (the spec, its declared, uncovered, and unknown edges) as one JSON array
+- E14 (assumed) `--json` prints the reports (the spec, its declared, uncovered, and unknown edges) as one JSON array
   in place of the lines, with the same exit code.
   <!-- ail id: E14 -->
-- E15 (directed): a vitest test covers an edge of a
+- E15 (directed) a vitest test covers an edge of a
   functional spec when the test decides exactly what the edge says. Its title starts with the spec's name (the spec
   file's base name, so `spec-controller.spec.md` is `spec-controller`), a space, an edge ID, and a colon (`spec-controller E57: ...`), and it covers
   that edge of that spec. An edge such a title names that the spec does not declare is unknown, by E9.
   <!-- ail id: E15; sdd.from: Q169 O191, O79, parent R214 -->
-- E16 (assumed): a title that starts with a name no checked spec has is ignored, since it is taken to be some other
+- E16 (assumed) a title that starts with a name no checked spec has is ignored, since it is taken to be some other
   statement, not a coverage claim.
   <!-- ail id: E16 -->
-- E17 (directed): the script reads every `*.test.ts` file under `src/` of the
+- E17 (directed) the script reads every `*.test.ts` file under `src/` of the
   current directory, at any depth, as a source of those titles, alongside the eval cases.
   <!-- ail id: E17; sdd.from: Q169 O191 -->

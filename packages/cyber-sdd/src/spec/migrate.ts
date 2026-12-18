@@ -4,7 +4,7 @@
 import { existsSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { basename, dirname, join, relative, resolve } from 'node:path'
 import { ID, read } from './markdown.js'
-import { entryHeadings, isRecordFile, recordFileOf, recordSource, sectionHeading } from './record.js'
+import { entryHeadings, isRecordPath, recordFileOf, recordSource, sectionHeading } from './record.js'
 import { isBareId, makeResolver, SKIPPED, specFiles } from './resolve.js'
 import {
 	closeOf,
@@ -97,7 +97,10 @@ function splitTop(s: string, sep: string): string[] {
 	return out.filter((p) => p !== '')
 }
 
-/** The index of the first colon outside quotes, backticks, brackets, and parentheses, or -1. */
+/**
+ * The index of the first colon outside quotes, backticks, brackets, and parentheses, or -1. A reason colon is one a
+ * space or the end follows (cyber-sdd#289 F60), so `check:trace` is a name and not a reason.
+ */
 function topColon(s: string): number {
 	let depth = 0
 	let quoted = false
@@ -108,7 +111,8 @@ function topColon(s: string): number {
 		else if (c === '`' && !quoted) code = !code
 		else if (!quoted && !code && (c === '(' || c === '[')) depth++
 		else if (!quoted && !code && (c === ')' || c === ']')) depth--
-		else if (c === ':' && depth === 0 && !quoted && !code) return i
+		else if (c === ':' && depth === 0 && !quoted && !code && (i + 1 === s.length || /\s/.test(s[i + 1] as string)))
+			return i
 	}
 	return -1
 }
@@ -668,7 +672,8 @@ function readFile(file: string, root: string, unmapped: Unmapped[]): FileWork {
 				paren,
 				inline,
 				snippet: '',
-				head: `${m[0] as string} (${state})${afterText}`.split('\n'),
+				// The old separator, a colon after the state, is dropped: the form is `- <ID> (<state>) <text>` (statement.spec.md E27).
+				head: `${m[0] as string} (${state})${afterText.replace(/^:(?=\s*\S)/, '')}`.split('\n'),
 				indent: `${indent}${' '.repeat((m[2] as string).length)}`,
 				mapped,
 				extra: [],
@@ -906,7 +911,7 @@ function fixtures(root: string, specs: Set<string>): Unmapped[] {
 			if (SKIPPED.has(e.name)) continue
 			const p = join(dir, e.name)
 			if (e.isDirectory()) walk(p, inEvals || e.name === 'evals')
-			else if (inEvals && !specs.has(p) && !isRecordFile(e.name)) {
+			else if (inEvals && !specs.has(p) && !isRecordPath(root, relative(root, p))) {
 				let text: string
 				try {
 					text = readFileSync(p, 'utf8')

@@ -56,33 +56,33 @@ flowchart TD
   S -->|E11: no folder given| def[Reads skills, .agents/spec, and src, leaving out fixtures, records, and CHANGELOG.md]
 ```
 
-- E1 (assumed): a line holding the workflow's name, backticked or not, or with the plugin
+- E1 (assumed) a line holding the workflow's name, backticked or not, or with the plugin
   prefix `sdd:`, in the possessive and followed by `Write`, `Ask`, or `Reconcile`, is flagged.
   <!-- ail id: E1 -->
-- E2 (assumed): a
+- E2 (assumed) a
   backticked call text that starts `Write:`, `Ask:`, or `Reconcile:` and is sent to or on `implement` is flagged.
   <!-- ail id: E2; sdd.from: parent R223 -->
-- E3 (assumed): a verb of calling (send, call, ask, in any tense) followed by `implement` and a call
+- E3 (assumed) a verb of calling (send, call, ask, in any tense) followed by `implement` and a call
   shape, with at most an article or `its` between them, is flagged.
   <!-- ail id: E3; sdd.from: parent R223 -->
-- E4 (assumed): a call shape followed by `to` or `on` and the workflow's name is flagged.
+- E4 (assumed) a call shape followed by `to` or `on` and the workflow's name is flagged.
   <!-- ail id: E4; sdd.from: parent R223 -->
-- E5 (assumed): the shapes are capitalized names; the same words in lowercase are prose, so "a write of `implement`'s
+- E5 (assumed) the shapes are capitalized names; the same words in lowercase are prose, so "a write of `implement`'s
   inputs" is not flagged.
   <!-- ail id: E5 -->
-- E6 (assumed): a call shape addressed to a controller, such as "`spec`'s Write" or "Reconcile on `code`", is not
+- E6 (assumed) a call shape addressed to a controller, such as "`spec`'s Write" or "Reconcile on `code`", is not
   flagged.
   <!-- ail id: E6 -->
-- E7 (assumed): a statement whose state is retired, and a line that
+- E7 (assumed) a statement whose state is retired, and a line that
   holds `was:`, record history, in which `implement` was the controller; they are not flagged.
   <!-- ail id: E7 -->
-- E8 (assumed): the statement that settles this check, R223 of the parent README, names the shape it flags as its
+- E8 (assumed) the statement that settles this check, R223 of the parent README, names the shape it flags as its
   example; it is exempt by its ID. No other statement is exempt.
   <!-- ail id: E8 -->
-- E9 (assumed): with no finding, one line says so and the exit is 0; the package's own skills and specs pass.
+- E9 (assumed) with no finding, one line says so and the exit is 0; the package's own skills and specs pass.
   <!-- ail id: E9 -->
-- E10 (assumed): each finding is printed as `file:line: text`, or as JSON with `--json`, and the exit is 1.
+- E10 (assumed) each finding is printed as `file:line: text`, or as JSON with `--json`, and the exit is 1.
   <!-- ail id: E10 -->
-- E11 (assumed): with no folder given, the script reads `skills/`, `.agents/spec/`, and `src/` under the working folder,
+- E11 (assumed) with no folder given, the script reads `skills/`, `.agents/spec/`, and `src/` under the working folder,
   and leaves out `node_modules`, `dist`, `files/`, `accepted/`, and `CHANGELOG.md`.
   <!-- ail id: E11 -->

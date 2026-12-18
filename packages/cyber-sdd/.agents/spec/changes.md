@@ -1840,6 +1840,8 @@ Record before 2026-12-18: (induced, from src/verdicts/read.ts stale; read.spec.m
 
 Record before 2026-12-18: (induced, from package.json check:trace and src/realization/trace.ts checkTraces)
 
+Revised at revision 3 of cyber-sdd#289 (the Oracle's reconcile finding O2): the migration read the colon in `check:trace` as a reason separator, so the annotation held `sdd.why: trace and src/realization/trace.ts checkTraces` and `src/realization/trace.ts` was missing from `sdd.from`. The sources are `package.json` and `src/realization/trace.ts` (cyber-sdd#289 Q99 O252), the symbols are `check:trace` in `package.json` and `checkTraces` in `src/realization/trace.ts`, and the reason is gone.
+
 ## R254-E2
 
 Record before 2026-12-18: (induced, from skills/code-controller/SKILL.md Write step 5)

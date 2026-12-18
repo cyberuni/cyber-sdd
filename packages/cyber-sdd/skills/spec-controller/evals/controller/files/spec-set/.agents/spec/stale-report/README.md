@@ -12,10 +12,10 @@ metadata:
 
 ## Goals
 
-- G1 (approved): A team lead sees which branches went quiet.
+- G1 (approved) A team lead sees which branches went quiet.
   <!-- ail id: G1 -->
 
 ## Criteria
 
-- R1 (approved): the report lists each branch with no push in the last 30 days.
+- R1 (approved) the report lists each branch with no push in the last 30 days.
   <!-- ail id: R1; sdd.from: G1 -->

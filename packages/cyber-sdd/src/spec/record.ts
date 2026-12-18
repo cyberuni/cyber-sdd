@@ -13,20 +13,33 @@ export const isRecordFile = (name: string): boolean => name === 'changes.md' || 
 
 /**
  * Whether a file is a record file by where it sits (E4, cyber-sdd#289 F87), not by its name alone: `changes.md` in a
- * folder under `.agents/spec/` that holds a `README.md` or `realization.md` of a design spec, and `<name>.changes.md` beside a `<name>.spec.md`.
- * A project document named `changes.md`, with no spec beside it, is not one. `path` is relative to `root`.
+ * folder under `.agents/spec/` (or `.agents/specs/`) that holds a `README.md` or `realization.md` of a design spec, and
+ * `<name>.changes.md` beside a `<name>.spec.md`. A project document named `changes.md`, with no spec beside it, is not
+ * one. `path` is relative to `root`; `has` says whether a root-relative path exists, the working tree by default, so a
+ * path from history is judged against the files of its own revision.
  */
-export function isRecordPath(root: string, path: string): boolean {
+export function isRecordPath(
+	root: string,
+	path: string,
+	has: (path: string) => boolean = (p) => existsSync(join(root, p)),
+): boolean {
 	const name = basename(path)
 	if (!isRecordFile(name)) return false
 	const dir = dirname(path)
+	const at = (file: string): string => (dir === '.' ? file : `${dir.split('\\').join('/')}/${file}`)
 	if (name === 'changes.md')
 		return (
-			/(^|\/)\.agents\/spec(\/|$)/.test(dir.split('\\').join('/')) &&
-			(existsSync(join(root, dir, 'README.md')) || existsSync(join(root, dir, 'realization.md')))
+			/(^|\/)\.agents\/specs?(\/|$)/.test(dir.split('\\').join('/')) &&
+			(has(at('README.md')) || has(at('realization.md')))
 		)
-	return existsSync(join(root, dir, `${name.slice(0, -'.changes.md'.length)}.spec.md`))
+	return has(at(`${name.slice(0, -'.changes.md'.length)}.spec.md`))
 }
+
+/** Whether a path, relative to `cwd`, exists in the files of a revision, as `git cat-file -e` says. */
+export const existsAtRevision =
+	(cwd: string, rev: string) =>
+	(path: string): boolean =>
+		git(cwd, 'cat-file', '-e', `${rev}:./${path}`) !== undefined
 
 /** The record file of a spec file (E1): `changes.md` beside a README.md or realization.md, `<name>.changes.md` beside `<name>.spec.md`. */
 export function recordFileOf(file: string): string | undefined {
@@ -84,14 +97,15 @@ export function migrationCommit(cwd: string): string | undefined {
 		'--',
 		':(glob)**/*.spec.md',
 		':(glob)**/.agents/spec/**/*.md',
+		':(glob)**/.agents/specs/**/*.md',
 		':(exclude,glob)**/evals/**',
 		':(exclude,glob)**/__fixtures__/**',
 	)
 	for (const commit of (log ?? '').split('\n').filter(Boolean)) {
 		const files = git(top, 'show', '--format=', '--name-only', commit) ?? ''
 		for (const f of files.split('\n').filter(Boolean)) {
-			if (/\/evals\//.test(f) || isRecordFile(basename(f))) continue
-			if (!(f.endsWith('.spec.md') || /(^|\/)\.agents\/spec\//.test(f))) continue
+			if (/\/evals\//.test(f) || isRecordPath(top, f, existsAtRevision(top, commit))) continue
+			if (!(f.endsWith('.spec.md') || /(^|\/)\.agents\/specs?\//.test(f))) continue
 			const text = git(top, 'show', `${commit}:${f}`)
 			if (text !== undefined && optedIn(read(text))) return commit
 		}

@@ -7,10 +7,10 @@
 
 ## Goals
 
-- G1 (approved): A team lead sees, once a week, which branches were pushed to, merged, or went quiet.
+- G1 (approved) A team lead sees, once a week, which branches were pushed to, merged, or went quiet.
   <!-- ail id: G1 -->
 
 ## Criteria
 
-- R1 (approved): the digest lists each branch with its last push date and whether it merged.
+- R1 (approved) the digest lists each branch with its last push date and whether it merged.
   <!-- ail id: R1; sdd.from: G1 -->

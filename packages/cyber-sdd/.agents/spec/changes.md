@@ -490,6 +490,8 @@ Reworded by the agent after the Council's decision of 2026-12-18 on cyber-sdd#28
 
 Citation updated by the agent: the list of statements that carry the annotation and the record gained R302, the statement split from R301 (the Oracle's finding O1 on cyber-sdd#289). No other word changed; still directed.
 
+Sources moved out of the line by the agent, from the Council's decision cyber-sdd#289 Q135 O338 (R280: the visible text carries no sources). The text after "with an annotation that has no `id` key" read "(the Council, cyber-sdd#289 Q74 O203, cyber-sdd#289 Q86 O216, cyber-sdd#289 Q123 O311; N10)"; that parenthetical is removed. `cyber-sdd#289 Q74 O203`, `N10`, and `cyber-sdd#289 Q135 O338` are added to `sdd.from`; Q86 O216 and Q123 O311 were already there. The rule is unchanged; still directed.
+
 ## R200
 
 Record before 2026-12-18: (directed, agent choice accepted, Q135 D15; serves R191; from UC*, G8, A4)
@@ -517,6 +519,8 @@ Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q66 O183, revise
 ## R283
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q67 O185, revised by the Council 2026-12-18, cyber-sdd#289 Q115 O290, revised by the agent, cyber-sdd#289 round 11 J317, round 13 J343, revised by the Council 2026-12-18, cyber-sdd#289 Q125 O315, revised by the agent, cyber-sdd#289 round 14 J354 J355 J359, round 15 J362 J363, from cyber-sdd#289 Q120 O304, cyber-sdd#289 Q121 O307, cyber-sdd#289 Q126 O317, round 16 J372 J373; serves R199; from UC*, G8, A4)
+
+Sources moved out of the line by the agent, from the Council's decision cyber-sdd#289 Q135 O338 (R280: the visible text carries no sources). The sentence "While any line is listed, the migration writes nothing until the Council answers" ended with "(cyber-sdd#289 Q116 O292)"; that parenthetical is removed. `cyber-sdd#289 Q116 O292` and `cyber-sdd#289 Q135 O338` are added to `sdd.from`. The rule is unchanged; still directed.
 
 ## R299
 
@@ -569,6 +573,8 @@ Citation updated by the agent: the exemption of the opt-in line and the `metadat
 ## R292
 
 Record before 2026-12-18: (directed, the Council 2026-12-17, cyber-sdd#289 Q89 O222, revised by the agent, cyber-sdd#289 round 5 J249, revised by the Council 2026-12-18, cyber-sdd#289 Q125 O315, revised by the agent, cyber-sdd#289 round 14 J355, revised by the agent, cyber-sdd#289 round 16 J371; serves R199, R3; from UC*, G8, A4)
+
+Sources moved out of the line by the agent, from the Council's decision cyber-sdd#289 Q135 O338 (R280: the visible text carries no sources). The sentence "A statement removed loses its entry in the same change" read "(cyber-sdd#289 Q94 O239, cyber-sdd#289 Q125 O315)" before ": git keeps both."; that parenthetical is removed. `cyber-sdd#289 Q94 O239` and `cyber-sdd#289 Q135 O338` are added to `sdd.from`; Q125 O315 was already there. The rule is unchanged; still directed.
 
 ## R293
 

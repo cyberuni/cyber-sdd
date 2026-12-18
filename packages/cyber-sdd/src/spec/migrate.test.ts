@@ -1,10 +1,10 @@
 import { execFileSync, spawnSync } from 'node:child_process'
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { hashInput } from '../verdicts/hash.js'
-import { conservative } from './conservative.js'
+import { entries } from './conservative.js'
 import { mapParenthesis, migrate } from './migrate.js'
 import { migrationCommit, predatesMigration } from './record.js'
 import { lint } from './statement.js'
@@ -218,6 +218,14 @@ describe('the migration into the annotated form (parent R283)', () => {
 		})
 		expect(mapParenthesis('approved', 'G1', undefined, root, root)).toMatchObject({ from: [], serves: ['G1'] })
 	})
+	it('E9: a bare G or A ID of a line with no ID stays in sdd.from, as it does on any statement that is no field bullet', () => {
+		expect(mapParenthesis('approved', 'G1', undefined, root, root, false)).toMatchObject({ from: ['G1'], serves: [] })
+		put('.agents/spec/feature/README.md', `${README}\n(approved, G1) A line with no ID.\n`)
+		run()
+		expect(get('.agents/spec/feature/README.md')).toContain(
+			'(approved) A line with no ID.\n  <!-- ail sdd.from: G1 -->',
+		)
+	})
 	it('E10: a list item marked retired, with or without an ID, is deleted, with a lead-in or heading it leaves empty', () => {
 		put(
 			'src/b.spec.md',
@@ -264,6 +272,37 @@ describe('the migration into the annotated form (parent R283)', () => {
 		put('src/c.spec.md', '# C\n\n## Criteria\n\n- E1 (retired, Q1) Old.\n\n## Open questions\n\n- None.\n')
 		run()
 		expect(visible(get('src/c.spec.md'))).toBe('# C\n\n## Criteria\n\n## Open questions\n\n- None.\n')
+	})
+	it('E10: a deletion closes only its own gap, so double blank lines elsewhere and inside a fence stay', () => {
+		put(
+			'src/e.spec.md',
+			[
+				'# E',
+				'',
+				'Prose with',
+				'',
+				'',
+				'two blank lines.',
+				'',
+				'## Criteria',
+				'',
+				'```text',
+				'## Fake',
+				'',
+				'',
+				'a',
+				'```',
+				'',
+				'- E1 (retired, Q1) Old.',
+				'',
+				'- E2 (directed) Kept.',
+				'',
+			].join('\n'),
+		)
+		run()
+		expect(visible(get('src/e.spec.md'))).toBe(
+			'# E\n\nProse with\n\n\ntwo blank lines.\n\n## Criteria\n\n```text\n## Fake\n\n\na\n```\n\n- E2 (directed) Kept.\n',
+		)
 	})
 	it('E10: of the sections a deletion empties, those the form requires stay whatever their case, and the others go', () => {
 		put(
@@ -438,14 +477,22 @@ describe('the migration into the annotated form (parent R283)', () => {
 		run()
 		expect(get('skills/x/evals/files/case/.agents/spec/a/README.md')).toContain('<!-- ail id: R1; sdd.from: Q1 -->')
 	})
-	it('E21: the migration keeps every statement the same, so the conservative check over it would agree', () => {
-		const before = get('.agents/spec/feature/README.md')
-		const hash = hashInput(root, '.agents/spec/feature/README.md#R1')
+	it('E21: the migration keeps each statement its ID and state, and every verdict row on a migrated statement or file goes stale', () => {
+		const file = '.agents/spec/feature/README.md'
+		const before = get(file)
+		const states = (text: string) => [...entries(text).byId.values()].map((e) => `${e.id} ${e.state}`).sort()
+		const [statement, whole] = [hashInput(root, `${file}#R1`), hashInput(root, file)]
 		run()
-		const after = get('.agents/spec/feature/README.md')
-		expect(conservative(after, after).decision).toBe('conservative')
+		const after = get(file)
+		// the retired R3 is gone, and the use case heading carries its state now; every other ID keeps its state
+		expect(states(after)).toEqual([...states(before).filter((x) => !x.startsWith('R3 ')), 'UC1 assumed'].sort())
 		expect(visible(after)).toBe(unchanged(before))
-		expect(hashInput(root, '.agents/spec/feature/README.md#R1')).not.toBe(hash)
+		expect(hashInput(root, `${file}#R1`)).not.toBe(statement)
+		expect(hashInput(root, file)).not.toBe(whole)
+		// a second run changes nothing more, so a row written after the migration stays fresh
+		const settled = hashInput(root, `${file}#R1`)
+		run()
+		expect(hashInput(root, `${file}#R1`)).toBe(settled)
 	})
 	it('E22: removing a retired statement drops its ID from every sdd.from and sdd.serves citing it, and each citing entry gets a paragraph', () => {
 		put(
@@ -461,6 +508,15 @@ describe('the migration into the annotated form (parent R283)', () => {
 		expect(record).not.toContain('## E1')
 		expect(record).toContain('## E2\n\nRecord before')
 		expect(record.match(/Removed E1, which this statement cited/g)).toHaveLength(3)
+	})
+	it('E22: a qualifier names a file by whole path parts, so a retired ID of ab.spec.md is not one cited as b.spec.md', () => {
+		put('src/ab.spec.md', '# AB\n\n- E1 (retired, the Council, was: x) Old.\n')
+		put('src/b.spec.md', '# B\n\n- E1 (directed, Q1) Live.\n')
+		put('src/c.spec.md', '# C\n\n- E3 (directed, `b.spec.md` E1, `ab.spec.md` E1, Q2) Cites both.\n')
+		run()
+		expect(get('src/c.spec.md')).toContain('sdd.from: `b.spec.md` E1, Q2')
+		expect(get('src/c.changes.md')).toContain('Removed E1, which this statement cited as ``ab.spec.md` E1`')
+		expect(get('src/c.changes.md')).not.toContain('cited as ``b.spec.md` E1`')
 	})
 	it('E23: an unreadable file is listed; a write that fails partway restores every file and removes new records', () => {
 		const before = get('.agents/spec/feature/README.md')
@@ -503,6 +559,39 @@ describe('the migration into the annotated form (parent R283)', () => {
 		mkdirSync(join(root, 'src/dir.spec.md'))
 		put('src/dir.spec.md/x', '')
 		expect(run(true).unmapped).toEqual([])
+	})
+	it('E23: a restore that fails is reported with the file it could not restore, and the other files are restored', () => {
+		const before = get('.agents/spec/feature/README.md')
+		put('src/b.spec.md', '# B\n\n- E1 (assumed) a thing.\n')
+		const readme = join(root, '.agents/spec/feature/README.md')
+		let n = 0
+		expect(() =>
+			migrate(root, {
+				date: DATE,
+				write: (p, t) => {
+					writeFileSync(p, t)
+					if (++n === 2) {
+						// the first file written can no longer be written back, and the write fails
+						rmSync(readme)
+						mkdirSync(readme)
+						throw new Error('disk full')
+					}
+				},
+			}),
+		).toThrow(/disk full.*could not be restored: \.agents\/spec\/feature\/README\.md/)
+		expect(get('src/b.spec.md')).toBe('# B\n\n- E1 (assumed) a thing.\n')
+		rmSync(readme, { recursive: true })
+		writeFileSync(readme, before)
+	})
+	it('E23: a file that cannot be read is listed with its reason, and nothing is written', () => {
+		const before = get('.agents/spec/feature/README.md')
+		symlinkSync(join(root, 'missing.md'), join(root, 'src/dead.spec.md'))
+		const r = migrate(root, { date: DATE })
+		expect(r.unmapped).toEqual([{ file: 'src/dead.spec.md', reason: expect.stringMatching(/^cannot be read: ENOENT/) }])
+		expect(r.written).toBe(false)
+		expect(get('.agents/spec/feature/README.md')).toBe(before)
+		expect(existsSync(join(root, '.agents/spec/feature/changes.md'))).toBe(false)
+		expect(migrate(root, { date: DATE, dryRun: true }).unmapped).toHaveLength(1)
 	})
 	it('E24: the whole old parenthesis goes to the record entry, one heading per ID, and a UC heading for field bullets', () => {
 		put('src/b.spec.md', '# B\n\n- E1 (assumed, from R1: why) a thing.\n')
@@ -661,8 +750,17 @@ describe('the migration into the annotated form (parent R283)', () => {
 	})
 	it('E35: an induced heading whose induced bullets name no source is listed, and nothing is written', () => {
 		put('src/b.spec.md', '# B\n\n### UC1 — Keep (A1)\n\n- Trigger (induced, the Council): x\n')
-		const r = run(true)
-		expect(r.unmapped.map((u) => u.reason).join('\n')).toMatch(/UC1 comes out induced|no source of it is left/)
+		const heading = 'UC1 comes out induced, and none of its induced field bullets names a source for its sdd.from'
+		// the bullet is listed too, so the Council confirms it, and the heading's listing is what is left
+		expect(run(true).unmapped.map((u) => `${u.line} ${u.reason}`)).toEqual([
+			'5 Trigger is induced, and no source of it is left for sdd.from',
+			`3 ${heading}`,
+		])
+		const confirmed = [{ file: 'src/b.spec.md', line: 5, confirmed: true }]
+		const r = migrate(root, { date: DATE, mappings: confirmed })
+		expect(r.unmapped.map((u) => `${u.line} ${u.reason}`)).toEqual([`3 ${heading}`])
+		expect(r.written).toBe(false)
+		expect(get('src/b.spec.md')).toContain('### UC1 — Keep (A1)')
 	})
 	it('E32: an item that does not resolve stays out of the annotation and is on the worklist, and listed too when the statement is settled', () => {
 		put('src/b.spec.md', '# B\n\n- E1 (assumed, R99, src/a.ts) a thing.\n- E2 (directed, R98, Q1) another.\n')
@@ -785,6 +883,20 @@ describe('the migration into the annotated form (parent R283)', () => {
 				{ file: 'src/b.spec.md', line: 5, confirmed: true },
 			]),
 		).toEqual([])
+	})
+	it('E33: a confirmed mapping clears only the two listings E33 names, so no record entry gets the heading undefined', () => {
+		put(
+			'src/b.spec.md',
+			'# B\n\n- Trigger (approved) a field bullet under no use case.\n- E1 (assumed)\n(approved) A line above no heading.\n',
+		)
+		const mappings = [3, 4].map((line) => ({ file: 'src/b.spec.md', line, confirmed: true }))
+		const r = migrate(root, { date: DATE, mappings })
+		expect(r.unmapped.map((u) => `${u.line} ${u.reason}`)).toEqual([
+			'3 the field bullet Trigger is under no use case heading',
+			'4 E1 has no text after its parenthesis',
+		])
+		expect(r.written).toBe(false)
+		expect(existsSync(join(root, 'src/b.changes.md'))).toBe(false)
 	})
 	it('E33: a mapping may give an induced statement with no source the state assumed, and the record says so', () => {
 		put('src/b.spec.md', '# B\n\n- E1 (induced, from the changeset) a thing.\n')

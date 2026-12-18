@@ -31,9 +31,11 @@ interface Unmapped {
 	reason: string
 	/**
 	 * What a mapping does to the listing: `refused` is a value parent R289 refuses, which stays listed even when the
-	 * Council confirmed the mapping; `no-source` is an induced statement left with none, which any source clears.
+	 * Council confirmed the mapping; `no-source` is an induced statement left with none, which any source clears;
+	 * `file-name` is a file name that resolves to none or several files, and `states` a line that holds a settled state
+	 * besides the one it opens with, which only a confirmed mapping clears (E33). Any other listing stays until its line is fixed.
 	 */
-	kind?: 'refused' | 'no-source'
+	kind?: 'refused' | 'no-source' | 'file-name' | 'states'
 }
 
 export interface Migration {
@@ -282,7 +284,8 @@ function mapSource(source: string, here: string, root: string): Item {
 		while (j < tokens.length && (kinds[j] === 'word' || kinds[j] === 'path' || kinds[j] === 'issue')) j++
 		if (j < tokens.length && kinds[j] === 'id') {
 			const end = ids(j)
-			// Only the token next to the IDs qualifies them; the words before it are history, in the record (E28).
+			// A path or an issue next to the IDs qualifies them alone; a run of words qualifies them as a whole, except
+			// `parent`, which stands alone before them, so a phrase written before it is history, in the record (E28).
 			const near = tokens[j - 1] as string
 			const qualifier = kinds[j - 1] === 'word' && near !== 'parent' ? tokens.slice(i, j).join(' ') : near
 			const run = tokens.slice(j, end)
@@ -309,8 +312,7 @@ function mapSource(source: string, here: string, root: string): Item {
 				if (!p.includes('/') && !existsSync(resolve(here, p)) && !existsSync(resolve(root, p))) {
 					// A file name the source qualifies by a skill: its path when exactly one file of that name is in the skill's folder.
 					const found = [...new Set(skills.flatMap((skill) => filesNamed(join(root, 'skills', skill), p)))]
-					if (found.length !== 1)
-						return { values: [], problem: `a file name with no path that resolves: ${squash(source)}` }
+					if (found.length !== 1) return { values: [], problem: `${NO_PATH}: ${squash(source)}` }
 					values.push(relPath(root, found[0] as string))
 				} else values.push(rootPath(p, here, root))
 			}
@@ -329,12 +331,15 @@ interface Mapped {
 	refused: string[]
 }
 
+/** The start of the problem of a file name that resolves to none or several files (E5, E33). */
+const NO_PATH = 'a file name with no path that resolves'
 const DECISION_FORM = new RegExp(`^${DECISION}$`)
 const DECISION_TOKEN = new RegExp(`\\b${DECISION}\\b`)
 
 /**
  * Maps the inside of an old parenthesis after its state (E4 to E11). `id` is the statement's ID, or undefined on a field
- * bullet or a line with no ID, which E9 reads as a use case's.
+ * bullet or a line with no ID. `field` says it is a use case's field bullet, whose bare `G` and `A` IDs E9 reads as
+ * `sdd.serves`; it is true when `id` is undefined, and false for a line with no ID, whose bare IDs stay in `sdd.from`.
  */
 export function mapParenthesis(
 	state: string,
@@ -342,13 +347,14 @@ export function mapParenthesis(
 	id: string | undefined,
 	here: string,
 	root: string,
+	field: boolean = id === undefined,
 ): Mapped {
 	const out: Mapped = { from: [], serves: [], problems: [], refused: [] }
 	const rest = after.trim()
 	if (rest === '') return out
 	const servesBare = (v: string): boolean =>
 		(id !== undefined && /^G\d+$/.test(id) && /^A\d+(\.\d+)?$/.test(v)) ||
-		((id === undefined || /^UC\d+\.\d+/.test(id)) && /^[GA]\d+(\.\d+)?$/.test(v))
+		((field || (id !== undefined && /^UC\d+\.\d+/.test(id))) && /^[GA]\d+(\.\d+)?$/.test(v))
 	const bareGoals: string[] = []
 	const groups = splitTop(rest, ';')
 	for (const raw of groups) {
@@ -386,7 +392,7 @@ export function mapParenthesis(
 		let covering: string | undefined
 		sources.forEach((source, n) => {
 			let k = kind
-			// `replaces X` and `revises X` are history, in the record entry only (E10).
+			// `replaces X` and `revises X` are history, in the record entry only (E6).
 			if (/^(?:replaces|revises)\s/.test(source)) {
 				covering = undefined
 				return
@@ -546,6 +552,12 @@ function itemEnd(lines: string[], skip: boolean[], i: number): number {
 	return end
 }
 
+/** What a mapping does to the listing of a problem of an old parenthesis (E33). */
+function problemKind(mapped: Mapped, problem: string): Unmapped['kind'] {
+	if (mapped.refused.includes(problem)) return 'refused'
+	return problem.startsWith(NO_PATH) ? 'file-name' : undefined
+}
+
 /** Reads one spec file: each statement still in the old form, and each line it cannot map. */
 function readFile(file: string, root: string, unmapped: Unmapped[]): FileWork {
 	const text = readFileSync(file, 'utf8')
@@ -658,10 +670,10 @@ function readFile(file: string, root: string, unmapped: Unmapped[]): FileWork {
 				for (const v of m2.serves) if (!mapped.serves.includes(v)) mapped.serves.push(v)
 				inline.push(`(${f.inside.replace(/\s*\n\s*/g, ' ')})`)
 				if (isSettled(split.state) && !isSettled(state))
-					list(`${label}: the text holds a ${split.state} state and the statement is ${state}`)
+					list(`${label}: the text holds a ${split.state} state and the statement is ${state}`, 'states')
 			}
 			afterText = found.length > 0 ? without(afterText, found).replace(/\s+$/, '') : afterText
-			for (const p of mapped.problems) list(`${label}: ${p}`, mapped.refused.includes(p) ? 'refused' : undefined)
+			for (const p of mapped.problems) list(`${label}: ${p}`, problemKind(mapped, p))
 			if (state === 'induced' && mapped.from.length === 0 && mapped.problems.length === 0)
 				list(`${label} is induced, and no source of it is left for sdd.from`, 'no-source')
 			if (id === undefined && useCase === undefined) list(`the field bullet ${label} is under no use case heading`)
@@ -744,18 +756,18 @@ function readFile(file: string, root: string, unmapped: Unmapped[]): FileWork {
 				(p.split as { state: string }).state !== low &&
 				!isSettled(low)
 			)
-				list(`a line with no ID holds a ${(p.split as { state: string }).state} state and opens with ${low}`)
+				list(`a line with no ID holds a ${(p.split as { state: string }).state} state and opens with ${low}`, 'states')
 		const mapped: Mapped = { from: [], serves: [], problems: [], refused: [] }
 		for (const p of parts) {
 			const sp = p.split as { state: string; after: string }
-			const m2 = mapParenthesis(sp.state, sp.after, undefined, dirname(file), root)
+			const m2 = mapParenthesis(sp.state, sp.after, undefined, dirname(file), root, false)
 			mapped.problems.push(...m2.problems)
 			mapped.refused.push(...m2.refused)
 			for (const v of m2.from) if (!mapped.from.includes(v)) mapped.from.push(v)
 			for (const v of m2.serves) if (!mapped.serves.includes(v)) mapped.serves.push(v)
 			if (m2.why !== undefined && mapped.why === undefined) mapped.why = m2.why
 		}
-		for (const p of mapped.problems) list(`a line with no ID: ${p}`, mapped.refused.includes(p) ? 'refused' : undefined)
+		for (const p of mapped.problems) list(`a line with no ID: ${p}`, problemKind(mapped, p))
 		if (heading === undefined)
 			list('a line with a state and no ID stands above the first heading, so it has no section for its record entry')
 		if (low === 'induced' && mapped.from.length === 0 && mapped.problems.length === 0)
@@ -830,7 +842,7 @@ function rewrite(work: FileWork): string {
 			why: s.mapped.why,
 		})
 		// A list item that holds a nested item or a table takes its annotation as its last line, after them, which is where
-		// `ail` reads it from (E4); any other statement takes it right under its text.
+		// `ail` reads it from (E37); any other statement takes it right under its text.
 		const item = /^\s*([-*+]|\d+\.)\s/.test(lines[s.at] as string)
 		const tail = item ? itemEnd(lines, skip, s.at) : s.end
 		if (tail > s.end) {
@@ -861,56 +873,72 @@ function rewrite(work: FileWork): string {
 
 /**
  * Closes up after the deletions (E10): a lead-in line that ended in a colon and now has nothing under it, then a heading
- * the deletions left with nothing under it that the spec's form does not require, each with the blank line that stood after it.
+ * the deletions left with nothing under it that the spec's form does not require, each with the blank line that stood
+ * after it. Only the blank lines the deletions leave double are closed, and nothing inside a fence is read as a heading.
  */
 function tidy(lines: string[]): void {
-	const headingOf = (l: string | undefined) => /^(#{1,6})\s+(.*?)\s*#*\s*$/.exec(l ?? '')
+	const headings = () => new Map(read(lines.join('\n')).headings.map((h) => [h.line - 1, h]))
+	const blank = (l: string | undefined): boolean => l !== undefined && l.trim() === ''
+	// A gap the deletion left: the blank line before `at` and the one at it close up to one.
+	const closeGap = (at: number): void => {
+		if (at > 0 && blank(lines[at - 1]) && blank(lines[at])) lines.splice(at, 1)
+	}
 	const touched = new Set<string>()
 	const sites: number[] = []
-	lines.forEach((l, i) => {
-		if (l !== REMOVED) return
-		sites.push(i - sites.length)
+	const above = headings()
+	const kept: string[] = []
+	for (let i = 0; i < lines.length; ) {
+		if (lines[i] !== REMOVED) {
+			kept.push(lines[i] as string)
+			i++
+			continue
+		}
 		for (let k = i - 1; k >= 0; k--) {
-			const h = headingOf(lines[k])
+			const h = above.get(k)
 			if (h) {
-				touched.add(h[2] as string)
+				touched.add(h.text)
 				break
 			}
 		}
-	})
-	for (let i = lines.length - 1; i >= 0; i--) if (lines[i] === REMOVED) lines.splice(i, 1)
-	// A lead-in: the nearest non-blank line above a deletion ends in a colon, and nothing is listed or nested after it (E10).
+		let end = i
+		while (lines[end] === REMOVED) end++
+		sites.push(kept.length)
+		// A blank line before the deletions and one after them close up to one.
+		i = blank(kept[kept.length - 1]) && blank(lines[end]) ? end + 1 : end
+	}
+	lines.splice(0, lines.length, ...kept)
+	// A lead-in: the nearest non-blank line above a deletion ends in a colon and nothing is listed or nested after it (E10).
+	const headingAt = headings()
 	for (const site of [...new Set(sites)].reverse()) {
 		let k = site - 1
-		while (k >= 0 && lines[k]?.trim() === '') k--
+		while (k >= 0 && blank(lines[k])) k--
 		let n = site
-		while (n < lines.length && lines[n]?.trim() === '') n++
+		while (n < lines.length && blank(lines[n])) n++
 		const next = lines[n]
 		const followed = next !== undefined && /^\s+\S|^\s*([-*+]|\d+\.)\s/.test(next)
-		if (k >= 0 && /:\s*$/.test(lines[k] as string) && !headingOf(lines[k]) && !followed) lines.splice(k, 1)
+		if (k >= 0 && /:\s*$/.test(lines[k] as string) && !headingAt.has(k) && !followed) {
+			lines.splice(k, 1)
+			closeGap(k)
+		}
 	}
-	const compress = () => {
-		for (let i = lines.length - 1; i > 0; i--)
-			if (lines[i]?.trim() === '' && lines[i - 1]?.trim() === '') lines.splice(i, 1)
-	}
-	compress()
 	// A heading with nothing under it, up to the next heading of its level or above, goes unless the spec requires it.
 	for (let again = true; again; ) {
 		again = false
+		const hs = headings()
 		for (let i = 0; i < lines.length; i++) {
-			const h = headingOf(lines[i])
-			if (!h || (h[1] as string).length < 2) continue
+			const h = hs.get(i)
+			if (!h || h.level < 2) continue
 			let j = i + 1
-			while (j < lines.length && lines[j]?.trim() === '') j++
-			const nxt = j < lines.length ? headingOf(lines[j]) : null
-			const empty = j >= lines.length || (nxt !== null && (nxt[1] as string).length <= (h[1] as string).length)
-			if (!empty || !touched.has(h[2] as string) || isRequiredSection(h[2] as string)) continue
+			while (j < lines.length && blank(lines[j])) j++
+			const nxt = hs.get(j)
+			const empty = j >= lines.length || (nxt !== undefined && nxt.level <= h.level)
+			if (!empty || !touched.has(h.text) || isRequiredSection(h.text)) continue
 			lines.splice(i, j - i)
 			// The heading above it, which may now be empty in its turn, is touched too.
 			for (let k = i - 1; k >= 0; k--) {
-				const up = headingOf(lines[k])
-				if (up && (up[1] as string).length < (h[1] as string).length) {
-					touched.add(up[2] as string)
+				const up = hs.get(k)
+				if (up && up.level < h.level) {
+					touched.add(up.text)
 					break
 				}
 			}
@@ -918,7 +946,6 @@ function tidy(lines: string[]): void {
 			break
 		}
 	}
-	compress()
 }
 
 /**
@@ -966,7 +993,9 @@ function citesRemoved(item: string, citing: string, removed: Map<string, Set<str
 		const hit =
 			qual === 'parent'
 				? /(^|\/)\.agents\/spec\/(README|realization)\.md$/.test(posix) && file !== citing
-				: posix.endsWith(qual) || basename(file) === basename(qual) || basename(file) === `${qual}.spec.md`
+				: posix === qual ||
+					posix.endsWith(`/${qual}`) ||
+					(!qual.includes('/') && (basename(file) === qual || basename(file) === `${qual}.spec.md`))
 		if (hit) return q[2]
 	}
 	return undefined
@@ -1046,13 +1075,18 @@ export function migrate(rootPath: string, opts: Options = {}): Migration {
 				}
 			}
 			const confirmed = mapping?.confirmed === true
-			// What the file's reading listed for this statement goes once a mapping gives it a source, or the Council confirmed
-			// the mapping: an induced statement with no source, a file name with no path that resolves, a line that
-			// holds several states. A value that parent R289 refuses stays listed.
+			// What the file's reading listed for this statement goes once a mapping gives it a source: an induced
+			// statement with no source. A mapping the Council confirmed also clears the two listings E33 names, a file name
+			// with no path that resolves and a line that holds several states. Any other listing stays, a value that
+			// parent R289 refuses among them, since a confirmation is no fix for them.
 			if (confirmed || s.mapped.from.length > 0)
 				result.unmapped = result.unmapped.filter(
 					(u) =>
-						!(u.file === rel && u.line === s.at + 1 && (u.kind === 'no-source' || (confirmed && u.kind !== 'refused'))),
+						!(
+							u.file === rel &&
+							u.line === s.at + 1 &&
+							(u.kind === 'no-source' || (confirmed && (u.kind === 'file-name' || u.kind === 'states')))
+						),
 				)
 			for (const list of [s.mapped.from, s.mapped.serves]) {
 				for (const item of [...list]) {
@@ -1188,11 +1222,22 @@ export function migrate(rootPath: string, opts: Options = {}): Migration {
 			write(rf, `${head.trimEnd()}\n\n${r.add.join('\n')}`)
 		}
 	} catch (e) {
+		// The restore writes through the file system, not through `write`, which may be what failed; a file it cannot restore is reported.
+		const stuck: string[] = []
 		for (const d of done.reverse()) {
-			if (d.before === undefined) rmSync(d.path, { force: true })
-			else write(d.path, d.before)
+			try {
+				if (d.before === undefined) rmSync(d.path, { force: true })
+				else writeFileSync(d.path, d.before)
+			} catch (r) {
+				stuck.push(`${relative(root, d.path)}: ${(r as Error).message}`)
+			}
 		}
-		throw new Error(`the migration failed partway, and every file is restored: ${(e as Error).message}`)
+		const failed = (e as Error).message
+		throw new Error(
+			stuck.length === 0
+				? `the migration failed partway, and every file is restored: ${failed}`
+				: `the migration failed partway (${failed}), and these files could not be restored: ${stuck.join('; ')}`,
+		)
 	}
 	result.written = true
 	return result

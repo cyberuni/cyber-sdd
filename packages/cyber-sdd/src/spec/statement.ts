@@ -107,11 +107,18 @@ export const isStateLine = (line: string): boolean =>
 /** Whether a line opens a use-case field bullet: a field label followed by a parenthesis (E21). */
 export const isFieldLine = (line: string): boolean => fieldStart.test(line)
 
+/** What follows the marker and the ID of a statement line, a bullet or heading marker, whatever its parenthesis holds. */
+export const afterId = (line: string): string => line.replace(/^\s*(?:[-*+]|#{1,6})\s+\S+\s*/, '')
+
+/** The word that opens the parenthesis of a statement line, read even when the line does not parse. */
+export const stateWordOf = (line: string): string | undefined =>
+	/^\s*(?:[-*+]|#{1,6})\s+\S+\s+\(([a-z]+)/.exec(line)?.[1]
+
 /** Whether a line opens a statement of any form: an ID line, a field bullet, a state line, or a use-case heading (E12). */
 export const isStatementStart = (line: string): boolean =>
 	isStatementLine(line) || isFieldLine(line) || isStateLine(line) || isHeadingStatement(line)
 
-const indentOf = (line: string): number => (/^\s*/.exec(line) as RegExpExecArray)[0].length
+export const indentOf = (line: string): number => (/^\s*/.exec(line) as RegExpExecArray)[0].length
 
 export interface Span {
 	/** The statement's lines joined by a space (E12). */

@@ -4,12 +4,15 @@ import { existsSync, readFileSync } from 'node:fs'
 import { basename, dirname } from 'node:path'
 import { read, specFile } from './markdown.js'
 import {
+	afterId,
+	indentOf,
 	isAnnotationLine,
 	isHeadingStatement,
 	isSettled,
 	isStatementLine,
 	parseStatement,
 	statementSpan,
+	stateWordOf,
 } from './statement.js'
 
 interface Entry {
@@ -44,19 +47,20 @@ export function entries(text: string): { byId: Map<string, Entry>; twice: string
 	doc.lines.forEach((line, i) => {
 		const heading = isHeadingStatement(line)
 		if (doc.skip[i] || !(heading || isStatementLine(line))) return
-		const indent = (/^\s*/.exec(line) as RegExpExecArray)[0].length
+		const indent = indentOf(line)
 		const span = statementSpan(doc, i)
 		const parsed = parseStatement(span.text, span.annotation)
-		let body = parsed.ok ? parsed.text : span.text.replace(/^\s*(?:[-*+]|#{1,6})\s+\S+\s*/, '')
+		let body = parsed.ok ? parsed.text : afterId(span.text)
 		// The lines nested under it are part of its words; an annotation line is not (E5, parent R280).
 		for (let j = span.end; !heading && j < doc.lines.length; j++) {
 			const next = doc.lines[j] as string
 			if (doc.skip[j] || next.trim() === '' || isStatementLine(next)) break
-			if ((/^\s*/.exec(next) as RegExpExecArray)[0].length <= indent) break
+			if (indentOf(next) <= indent) break
 			if (!isAnnotationLine(next)) body += ` ${next}`
 		}
-		const id = parsed.ok ? (parsed.id as string) : parsed.id
-		const state = parsed.ok ? parsed.state : /^\s*(?:[-*+]|#{1,6})\s+\S+\s+\(([a-z]+)/.exec(line)?.[1]
+		const id = parsed.id
+		if (id === undefined) return // a field bullet, which isStatementLine never gives
+		const state = parsed.ok ? parsed.state : stateWordOf(line)
 		if (byId.has(id)) twice.push(id)
 		byId.set(id, { id, state, text: squash(body), annotation: span.annotation, line: i + 1 })
 	})

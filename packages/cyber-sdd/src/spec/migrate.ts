@@ -1012,6 +1012,22 @@ function citesRemoved(item: string, citing: string, removed: Map<string, Set<str
 	return undefined
 }
 
+/**
+ * A bare `R<n>` that a functional spec cites and does not define is its parent's (E28, cyber-sdd#289 Q143 O357): it is
+ * `parent R<n>` when the parent defines it, or when the run removes it there, so E22 drops it. Any other item is as it was.
+ */
+function parentsId(
+	item: string,
+	citing: string,
+	own: ReadonlySet<string | undefined>,
+	resolves: (item: string) => boolean,
+	removed: Map<string, Set<string>>,
+): string {
+	if (!citing.endsWith('.spec.md') || !/^R\d+$/.test(item) || own.has(item)) return item
+	const lifted = `parent ${item}`
+	return resolves(lifted) || citesRemoved(lifted, citing, removed) !== undefined ? lifted : item
+}
+
 /** Runs the migration over a root (UC1, UC2): lists what it cannot map, and writes nothing while anything is listed. */
 export function migrate(rootPath: string, opts: Options = {}): Migration {
 	const root = resolve(rootPath)
@@ -1046,6 +1062,7 @@ export function migrate(rootPath: string, opts: Options = {}): Migration {
 	for (const w of works) {
 		const rel = relative(root, w.file)
 		const fixture = /(^|[\\/])evals[\\/]/.test(rel)
+		const own = new Set([...w.statements.map((s) => s.id), ...w.removals.map((r) => r.id)])
 		for (const s of w.statements) {
 			const mapping = byPlace.get(`${rel}:${s.at + 1}`)
 			const given = new Set<string>()
@@ -1100,7 +1117,16 @@ export function migrate(rootPath: string, opts: Options = {}): Migration {
 						),
 				)
 			for (const list of [s.mapped.from, s.mapped.serves]) {
-				for (const item of [...list]) {
+				for (const bare of [...list]) {
+					// A bare R ID of a functional spec that the spec does not define is its parent's (E28).
+					const item = parentsId(bare, w.file, own, (q) => resolver.why(q, w.file) === undefined, removed)
+					if (item !== bare) {
+						if (list.includes(item)) {
+							list.splice(list.indexOf(bare), 1)
+							continue
+						}
+						list[list.indexOf(bare)] = item
+					}
 					const gone = citesRemoved(item, w.file, removed)
 					if (gone !== undefined) {
 						list.splice(list.indexOf(item), 1)

@@ -683,6 +683,41 @@ describe('the migration into the annotated form (parent R283)', () => {
 		expect(map('directed', '`x.spec.md` E59, E60').from).toEqual(['`x.spec.md` E59', '`x.spec.md` E60'])
 		expect(map('directed', 'cyber-sdd#289 Q65 O189, Q7').from).toEqual(['cyber-sdd#289 Q65 O189', 'Q7'])
 	})
+	it('E28: a bare R ID a functional spec cites and does not define is the parent R ID, when the parent defines it', () => {
+		put('.agents/spec/README.md', '# Parent\n\n## Criteria\n\n- R5 (directed, Q1): the parent holds it.\n')
+		put(
+			'src/b.spec.md',
+			'---\nimplements:\n  - ../.agents/spec/README.md\n---\n\n# B\n\n- R7 (directed, Q4) its own R.\n- E1 (directed, from R5, Q2) cites the parent.\n- E2 (induced, from R5, parent R5) cites it twice.\n- E3 (directed, from R7, Q3; serves R5) cites its own R.\n',
+		)
+		expect(run(true).unmapped).toEqual([])
+		run()
+		const text = get('src/b.spec.md')
+		expect(text).toContain('- E1 (directed) cites the parent.\n  <!-- ail id: E1; sdd.from: parent R5, Q2 -->')
+		expect(text).toContain('- E2 (induced) cites it twice.\n  <!-- ail id: E2; sdd.from: parent R5 -->')
+		expect(text).toContain(
+			'- E3 (directed) cites its own R.\n  <!-- ail id: E3; sdd.from: R7, Q3; sdd.serves: parent R5 -->',
+		)
+		expect(get('.agents/spec/README.md')).toContain('<!-- ail id: R5; sdd.from: Q1 -->')
+	})
+	it('E28: a bare R ID of a statement removed from the parent stays dropped, and one the parent does not define is not made a parent ID', () => {
+		put(
+			'.agents/spec/README.md',
+			'# Parent\n\n## Criteria\n\n- R5 (directed, Q1): the parent holds it.\n- R6 (retired, the Council, was: x) Old.\n',
+		)
+		put(
+			'src/b.spec.md',
+			'---\nimplements:\n  - ../.agents/spec/README.md\n---\n\n# B\n\n- E1 (directed, from R6, Q2) cites a removed one.\n- E2 (assumed, from R9, Q3) cites one no spec holds.\n',
+		)
+		const dry = run(true)
+		expect(dry.unmapped).toEqual([])
+		expect(dry.worklist.filter((w) => w.file === 'src/b.spec.md').map((w) => `${w.id} ${w.item}`)).toEqual(['E2 R9'])
+		run()
+		const text = get('src/b.spec.md')
+		expect(text).toContain('- E1 (directed) cites a removed one.\n  <!-- ail id: E1; sdd.from: Q2 -->')
+		expect(text).toContain('- E2 (assumed) cites one no spec holds.\n  <!-- ail id: E2; sdd.from: Q3 -->')
+		expect(text).not.toContain('parent R9')
+		expect(get('src/b.changes.md')).toContain('Removed R6, which this statement cited as `parent R6`')
+	})
 	it('E29: a line with no ID that holds a state opens with the lowest state, and its record entry is its section', () => {
 		put(
 			'src/b.spec.md',

@@ -142,6 +142,8 @@ Record before 2026-12-18: (assumed, from parent R283)
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q109 O273, cyber-sdd#289 Q116 O292, J277, parent R287, R294)
 
+Revised by agent, from the Council's decision cyber-sdd#289 Q143 O357: "Restore, bare R → parent R". The first migration kept a bare `R<n>` of a functional spec bare, and when the spec did not define it, the item did not resolve and an agent mapped it to the design spec's path, or to nothing. A bare `R<n>` that a functional spec does not define is now the parent's, written `parent R<n>` when the parent defines it, and dropped by E22 when the run removes it there; one the parent does not define is left out, as E32 says.
+
 ## E29
 
 Record before 2026-12-18: (directed, the Council 2026-12-18, cyber-sdd#289 Q123 O311, parent R199, R292)

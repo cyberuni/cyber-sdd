@@ -87,7 +87,7 @@ const stateStart = new RegExp(`^(\\s*)(?:[-*+]\\s+)?(?=\\((?:${STATES.join('|')}
 
 /**
  * An extension written as `- UC<n>.<m>: <text>`, with a colon where its state belongs. It has no state of its own,
- * which R199 requires of every ID line, so it is a statement that fails validation (E6, E31 of migrate).
+ * which R199 requires of every ID line, so it is refused (E7).
  */
 const extensionStart = /^(\s*)[-*+]\s+(UC\d+\.\d+)(?=:\s)(.*)$/
 
@@ -202,9 +202,12 @@ export function readAnnotation(line: string): AnnotationRead {
 	const out: Annotation = { from: [], serves: [] }
 	const keys: string[] = []
 	if (body === '') return { ok: true, annotation: out, keys }
-	for (const part of body.split(';')) {
+	for (const [n, part] of body.split(';').entries()) {
 		const kv = /^\s*([A-Za-z][A-Za-z0-9-]*(?:\.[A-Za-z][A-Za-z0-9-]*)*):(?:\s+(.*?))?\s*$/.exec(part)
 		if (!kv) {
+			// A part with no key that follows another is the rest of a value that held a semicolon; one that opens the
+			// annotation, or stands alone, is no `<key>: <value>` at all.
+			if (n === 0) return { ok: false, reason: 'bad-annotation', message: `not a <key>: <value> part: ${part.trim()}` }
 			return {
 				ok: false,
 				reason: 'semicolon',
@@ -277,8 +280,8 @@ export function closeOf(rest: string, open = 1): number {
 }
 
 /**
- * Parses one statement, or one use-case field bullet (E21), with the annotation line under it. A line that is neither
- * throws; ask `isStatementLine` or `isFieldLine` first.
+ * Parses one statement, a use-case field bullet (E21), a line with a state and no ID (E23), or a use-case heading
+ * (E24), with the annotation line under it. A line that is none of these throws; ask `isStatementStart` first.
  */
 export function parseStatement(line: string, annotation?: string): Parsed {
 	const s = start.exec(line) ?? extensionStart.exec(line) ?? headingStart.exec(line)
@@ -313,7 +316,8 @@ export function parseStatement(line: string, annotation?: string): Parsed {
 	}
 	const state = inside
 	const text = rest.slice(close + 1).trim()
-	if (text === '') return bad('no-text', `${label} has no text after its state`)
+	// A colon alone is no text, except on a field bullet, where it opens the list under it (`- Extensions (assumed):`).
+	if (text === '' || (text === ':' && !f)) return bad('no-text', `${label} has no text after its state`)
 	// The form is `- <ID> (<state>) <text>` (R199, E27): a colon after the state is the old separator. A colon alone, which
 	// opens the list under a field bullet such as `- Extensions (assumed):`, is no text and no separator.
 	if (text.startsWith(':') && text.slice(1).trim() !== '')
@@ -328,7 +332,12 @@ export function parseStatement(line: string, annotation?: string): Parsed {
 	if (id !== undefined && (a.keys[0] !== 'id' || a.annotation.id !== id))
 		return bad('bad-id', `${id}: the annotation's first key is id, and it is ${id}`)
 	if (id === undefined && a.keys.includes('id'))
-		return bad('bad-id', `${label} is a field bullet, and its annotation has no id`)
+		return bad(
+			'bad-id',
+			f
+				? `${label} is a field bullet, and its annotation has no id`
+				: 'a line with a state and no ID has no id in its annotation',
+		)
 	const { from, serves, why } = a.annotation
 	if (state === 'induced' && from.length === 0)
 		return bad('induced-no-source', `${label} is induced and names no source in sdd.from`)

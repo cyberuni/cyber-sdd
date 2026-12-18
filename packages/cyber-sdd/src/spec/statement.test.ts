@@ -220,6 +220,9 @@ describe('statement lines and their annotations (R199)', () => {
 		const r = lint(file('- R1 (assumed) text', '  <!-- ail id: R1; sdd.why: because a; then b -->'))
 		expect(r.malformed.map((m) => m.reason)).toEqual(['semicolon'])
 		expect(() => writeAnnotation({ id: 'R1', why: 'a; b' })).toThrow()
+		// a part with no key that opens the annotation is no value that held a semicolon
+		expect(reason('- R1 (assumed) text', '<!-- ail oops -->')).toBe('bad-annotation')
+		expect(reason('- R1 (assumed) text', '<!-- ail oops; id: R1 -->')).toBe('bad-annotation')
 	})
 	it('E19: a key that is not id, sdd.from, sdd.serves, or sdd.why is refused', () => {
 		for (const key of ['sdd.state', 'sdd.history', 'from', 'depends'])
@@ -298,6 +301,17 @@ describe('statement lines and their annotations (R199)', () => {
 		expect(lint(text)).toEqual({ statements: 1, malformed: [] })
 		expect(ok('(assumed) A prose line.', '<!-- ail -->')).toMatchObject({ bare: true, state: 'assumed' })
 		expect(reason('(assumed) A prose line.', '<!-- ail id: R1 -->')).toBe('bad-id')
+		expect(() => ok('(assumed) A prose line.', '<!-- ail id: R1 -->')).toThrow(
+			'a line with a state and no ID has no id',
+		)
+		// the list-item form reads as the bare one does, and needs its annotation
+		expect(ok('- (approved) An item.', '<!-- ail sdd.from: Q1 -->')).toMatchObject({
+			bare: true,
+			state: 'approved',
+			from: ['Q1'],
+		})
+		expect(lint(file('- (approved) An item.', '  <!-- ail sdd.from: Q1 -->'))).toEqual({ statements: 1, malformed: [] })
+		expect(lint(file('- (approved) An item.')).malformed[0]?.reason).toBe('no-annotation')
 		expect(lint(file('(assumed) A prose line.')).malformed[0]?.reason).toBe('no-annotation')
 		const wrapped = read(file('(approved) A paragraph', 'on two lines.', '  <!-- ail -->'))
 		expect(
@@ -312,6 +326,15 @@ describe('statement lines and their annotations (R199)', () => {
 		expect(ok(heading, '<!-- ail id: UC1; sdd.serves: G1 -->')).toMatchObject({ id: 'UC1', state: 'approved' })
 		expect(lint(file(heading, '<!-- ail id: UC1 -->'))).toEqual({ statements: 1, malformed: [] })
 		expect(lint(file(heading)).malformed[0]?.reason).toBe('no-annotation')
+		// a heading with no title after its state is refused
+		expect(reason('### UC1 (approved) Keep a note', '<!-- ail id: UC1 -->')).toBe('no-text')
+		expect(() => ok('### UC1 (approved) Keep a note', '<!-- ail id: UC1 -->')).toThrow('has no title after its state')
+		expect(reason('### UC1 (approved)', '<!-- ail id: UC1 -->')).toBe('no-text')
+	})
+	it('E7: a colon alone is no text after the state, except under a field bullet that opens its list', () => {
+		expect(reason('- R1 (assumed) :', '<!-- ail id: R1 -->')).toBe('no-text')
+		expect(reason('(assumed) :', '<!-- ail -->')).toBe('no-text')
+		expect(ok('- Extensions (assumed):', '<!-- ail -->')).toMatchObject({ field: 'Extensions', text: ':' })
 	})
 	it('E25: the weight order is approved, directed, tentative, induced, assumed, and a set takes its lightest', () => {
 		expect(WEIGHT_ORDER).toEqual(['approved', 'directed', 'tentative', 'induced', 'assumed'])

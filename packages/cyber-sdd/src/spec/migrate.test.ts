@@ -335,6 +335,31 @@ describe('the migration into the annotated form (parent R283)', () => {
 		run()
 		expect(visible(get('src/d.spec.md'))).toBe('# D\n\n## Non-goals\n\n## use CASES\n\n## References\n\n- None.\n')
 	})
+	it('E10: a heading a deletion empties goes by its position, so an empty heading elsewhere with the same text stays', () => {
+		put(
+			'src/e.spec.md',
+			[
+				'# E',
+				'',
+				'## First',
+				'',
+				'### Notes',
+				'',
+				'- (retired, G1) Gone.',
+				'',
+				'## Second',
+				'',
+				'### Notes',
+				'',
+				'## Third',
+				'',
+				'- None.',
+				'',
+			].join('\n'),
+		)
+		run()
+		expect(visible(get('src/e.spec.md'))).toBe('# E\n\n## Second\n\n### Notes\n\n## Third\n\n- None.\n')
+	})
 	it('E11: a reason after a colon of an assumed or induced statement moves to sdd.why; on another state it does not', () => {
 		run()
 		expect(get('.agents/spec/feature/README.md')).toContain(
@@ -887,13 +912,14 @@ describe('the migration into the annotated form (parent R283)', () => {
 	it('E33: a confirmed mapping clears only the two listings E33 names, so no record entry gets the heading undefined', () => {
 		put(
 			'src/b.spec.md',
-			'# B\n\n- Trigger (approved) a field bullet under no use case.\n- E1 (assumed)\n(approved) A line above no heading.\n',
+			'(approved) A line above no heading.\n\n# B\n\n- Trigger (approved) a field bullet under no use case.\n- E1 (assumed)\n',
 		)
-		const mappings = [3, 4].map((line) => ({ file: 'src/b.spec.md', line, confirmed: true }))
+		const mappings = [1, 5, 6].map((line) => ({ file: 'src/b.spec.md', line, confirmed: true }))
 		const r = migrate(root, { date: DATE, mappings })
 		expect(r.unmapped.map((u) => `${u.line} ${u.reason}`)).toEqual([
-			'3 the field bullet Trigger is under no use case heading',
-			'4 E1 has no text after its parenthesis',
+			'1 a line with a state and no ID stands above the first heading, so it has no section for its record entry',
+			'5 the field bullet Trigger is under no use case heading',
+			'6 E1 has no text after its parenthesis',
 		])
 		expect(r.written).toBe(false)
 		expect(existsSync(join(root, 'src/b.changes.md'))).toBe(false)

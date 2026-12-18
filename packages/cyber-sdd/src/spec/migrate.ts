@@ -180,7 +180,7 @@ interface Item {
 	councilDate?: boolean
 }
 
-/** The path of a file as an item keeps it: relative to the package root (E5, cyber-sdd#289 Q110 O276). */
+/** The path of a file as an item keeps it: relative to the package root (E34, cyber-sdd#289 Q110 O276). */
 function rootPath(p: string, here: string, root: string): string {
 	if (existsSync(resolve(root, p))) return relPath(root, resolve(root, p))
 	if (existsSync(resolve(here, p))) return relPath(root, resolve(here, p))
@@ -655,7 +655,7 @@ function readFile(file: string, root: string, unmapped: Unmapped[]): FileWork {
 				afterText = rest.slice(close + 1)
 			}
 			const mapped = mapParenthesis(state, after, id, dirname(file), root)
-			// An extension with no state takes the sources of its Extensions bullet along with its state (E31, K5).
+			// An extension with no state takes the sources of its Extensions bullet along with its state (E36).
 			if (paren === '') for (const v of extFrom) if (!mapped.from.includes(v)) mapped.from.push(v)
 			// A state written inside the text folds into the statement (E30).
 			const found = inlineStates(afterText)
@@ -805,7 +805,7 @@ function readFile(file: string, root: string, unmapped: Unmapped[]): FileWork {
 	return work
 }
 
-/** The sources of an induced use case heading: those of its induced field bullets, once each, as the state comes from them (E31, K5). */
+/** The sources of an induced use case heading: those of its induced field bullets, once each, as the state comes from them (E35). */
 function headingSources(work: FileWork, uc: string): string[] {
 	const out: string[] = []
 	for (const s of work.statements)
@@ -879,24 +879,33 @@ function rewrite(work: FileWork): string {
 function tidy(lines: string[]): void {
 	const headings = () => new Map(read(lines.join('\n')).headings.map((h) => [h.line - 1, h]))
 	const blank = (l: string | undefined): boolean => l !== undefined && l.trim() === ''
+	// The headings a deletion touched, by position and not by text, so another heading with the same text, empty already, stays.
+	// `touched` runs alongside `lines`: whatever leaves one leaves the other.
+	let touched: boolean[] = []
+	const cut = (at: number, count = 1): void => {
+		lines.splice(at, count)
+		touched.splice(at, count)
+	}
 	// A gap the deletion left: the blank line before `at` and the one at it close up to one.
 	const closeGap = (at: number): void => {
-		if (at > 0 && blank(lines[at - 1]) && blank(lines[at])) lines.splice(at, 1)
+		if (at > 0 && blank(lines[at - 1]) && blank(lines[at])) cut(at)
 	}
-	const touched = new Set<string>()
 	const sites: number[] = []
 	const above = headings()
 	const kept: string[] = []
+	const at = new Map<number, number>() // a line's place before the deletions, to its place after them
+	const touchedAbove: number[] = []
 	for (let i = 0; i < lines.length; ) {
 		if (lines[i] !== REMOVED) {
 			kept.push(lines[i] as string)
+			at.set(i, kept.length - 1)
 			i++
 			continue
 		}
 		for (let k = i - 1; k >= 0; k--) {
 			const h = above.get(k)
 			if (h) {
-				touched.add(h.text)
+				touchedAbove.push(k)
 				break
 			}
 		}
@@ -907,6 +916,8 @@ function tidy(lines: string[]): void {
 		i = blank(kept[kept.length - 1]) && blank(lines[end]) ? end + 1 : end
 	}
 	lines.splice(0, lines.length, ...kept)
+	touched = kept.map(() => false)
+	for (const k of touchedAbove) touched[at.get(k) as number] = true
 	// A lead-in: the nearest non-blank line above a deletion ends in a colon and nothing is listed or nested after it (E10).
 	const headingAt = headings()
 	for (const site of [...new Set(sites)].reverse()) {
@@ -917,7 +928,7 @@ function tidy(lines: string[]): void {
 		const next = lines[n]
 		const followed = next !== undefined && /^\s+\S|^\s*([-*+]|\d+\.)\s/.test(next)
 		if (k >= 0 && /:\s*$/.test(lines[k] as string) && !headingAt.has(k) && !followed) {
-			lines.splice(k, 1)
+			cut(k)
 			closeGap(k)
 		}
 	}
@@ -932,13 +943,13 @@ function tidy(lines: string[]): void {
 			while (j < lines.length && blank(lines[j])) j++
 			const nxt = hs.get(j)
 			const empty = j >= lines.length || (nxt !== undefined && nxt.level <= h.level)
-			if (!empty || !touched.has(h.text) || isRequiredSection(h.text)) continue
-			lines.splice(i, j - i)
+			if (!empty || !touched[i] || isRequiredSection(h.text)) continue
+			cut(i, j - i)
 			// The heading above it, which may now be empty in its turn, is touched too.
 			for (let k = i - 1; k >= 0; k--) {
 				const up = hs.get(k)
 				if (up && up.level < h.level) {
-					touched.add(up.text)
+					touched[k] = true
 					break
 				}
 			}
@@ -1124,7 +1135,7 @@ export function migrate(rootPath: string, opts: Options = {}): Migration {
 					})
 			}
 		}
-		// A use case heading that comes out induced takes the sources of its induced field bullets; with none it is listed (E31, K5).
+		// A use case heading that comes out induced takes the sources of its induced field bullets; with none it is listed (E35).
 		for (const h of w.headings)
 			if (lowestWeight(h.states) === 'induced' && headingSources(w, h.uc).length === 0)
 				result.unmapped.push({

@@ -79,6 +79,9 @@ export function entryHeadings(text: string): string[] {
 		.map((h) => h.text.trim())
 }
 
+/** A path under an eval or a fixture folder, at any depth, as the pathspec of `migrationCommit` leaves them out (E3). */
+const FIXTURE = /(^|\/)(evals|__fixtures__)\//
+
 /**
  * The migration commit (E3): the first commit that holds the opt-in (parent R284), `<!-- ail 1.0 -->` before the first
  * heading or `metadata.ail: "1.0"` in the front matter, of a spec file the migration rewrites, eval and test fixtures
@@ -104,7 +107,7 @@ export function migrationCommit(cwd: string): string | undefined {
 	for (const commit of (log ?? '').split('\n').filter(Boolean)) {
 		const files = git(top, 'show', '--format=', '--name-only', commit) ?? ''
 		for (const f of files.split('\n').filter(Boolean)) {
-			if (/\/evals\//.test(f) || isRecordPath(top, f, existsAtRevision(top, commit))) continue
+			if (FIXTURE.test(f) || isRecordPath(top, f, existsAtRevision(top, commit))) continue
 			if (!(f.endsWith('.spec.md') || /(^|\/)\.agents\/specs?\//.test(f))) continue
 			const text = git(top, 'show', `${commit}:${f}`)
 			if (text !== undefined && optedIn(read(text))) return commit

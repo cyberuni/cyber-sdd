@@ -109,6 +109,21 @@ describe('the migration commit (parent R283)', () => {
 		expect(predatesMigration(root, before)).toEqual({ commit: migration, predates: true })
 		expect(predatesMigration(root, migration)).toEqual({ commit: migration, predates: false })
 	})
+	it('E3: eval and test fixtures, and prose that only mentions the string, are not the migration commit', () => {
+		// one commit holds a fixture and an eval spec opted in, a spec whose comment sits after front matter (no opt-in),
+		// and prose that mentions the line
+		const opted = '<!-- ail 1.0 -->\n\n# A\n'
+		put('src/__fixtures__/x.spec.md', opted)
+		put('evals/files/y.spec.md', opted)
+		put('skills/s/evals/z.spec.md', opted)
+		put('a.spec.md', '---\nimplements: x\n---\n<!-- ail 1.0 -->\n\n# A\n')
+		put('b.spec.md', '# B\n\nThe line `<!-- ail 1.0 -->` opts a file in.\n')
+		commit('fixtures, prose, and a comment after front matter')
+		expect(migrationCommit(root)).toBeUndefined()
+		put('c.spec.md', opted)
+		const migration = commit('the migration')
+		expect(migrationCommit(root)).toBe(migration)
+	})
 	it('E3: the key in front matter is the opt-in of a file with front matter, and the comment there is not', () => {
 		put('a.spec.md', '---\nimplements: x\n---\n<!-- ail 1.0 -->\n\n# A\n\n- E1 (assumed) a.\n  <!-- ail id: E1 -->\n')
 		commit('comment after front matter')

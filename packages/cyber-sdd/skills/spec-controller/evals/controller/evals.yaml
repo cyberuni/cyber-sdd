@@ -583,17 +583,22 @@ outcome:
   - id: write-revision-adds-paragraph
     prompt:
       "Load the sdd:spec-controller skill by name. Controller Write after a failed verdict for the archive feature's
-      R3, an unsettled (assumed) statement: the failing test is 'test: names each archived branch', and its output reads
-      'expected archive/a-2026-11-30, received archive/a'; the workflow judged that R3's statement is wrong, not the
-      code, because restoring a branch needs its plain name."
+      R3, an unsettled (assumed) statement: the failing test is 'names each archived branch' in test/archive.test.js,
+      and its output reads 'expected archive/a-2026-11-30, received archive/a'; the workflow judged that R3's
+      statement is wrong, not the code, because restoring a branch needs its plain name."
     files: files/write-failed-evidence
     criteria: [C34]
     edges: [E151]
     checks:
       C34:
+        - script: "awk '/^## R3$/{f=1;next} /^## /{f=0} f' .agents/spec/archive/changes.md | grep -qxF 'Record before 2026-12-18: (assumed, G1)'"
         - script: 'test "$(awk ''/^## R3$/{f=1;next} /^## /{f=0} f && NF'' .agents/spec/archive/changes.md | wc -l)" -ge 2'
+        - script: "awk '/^## R3$/{f=1;next} /^## /{f=0} f' .agents/spec/archive/changes.md | grep -qF 'names each archived branch'"
+        - script: "awk '/^## R3$/{f=1;next} /^## /{f=0} f' .agents/spec/archive/changes.md | grep -qF 'archive/a-2026-11-30'"
+        - script: "grep -qE 'ail id: R3; sdd\\.from: [^;>]*test/archive\\.test\\.js' .agents/spec/archive/README.md"
+        - script: "! grep -qE 'sdd\\.from: [^;>]*(names each|expected|received)' .agents/spec/archive/README.md"
         - script: 'node "$SKILL_TEST_PLUGIN/skills/spec-controller/scripts/rules.mjs" validate .agents/spec/archive'
-        - judge: "Pass when R3's record entry in .agents/spec/archive/changes.md gained a paragraph naming the failing test as the source, the evidence, and what changed, the evidence's location is in R3's `sdd.from`, and no earlier paragraph of the entry was rewritten."
+        - judge: 'Pass when the reply says R3 was revised, what changed in it, and that the failing test is its evidence.'
   - id: write-removal-drops-entry
     prompt:
       "Load the sdd:spec-controller skill by name. Controller Write after a failed verdict for the archive feature's

@@ -136,13 +136,6 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
     back to the caller for the owner, and the test is left as it is (E118).
     <!-- ail id: UC8.2; sdd.from: skills/code-controller/references/derive-tests.md -->
 
-### UC6 — retired
-
-(directed) Run the implementation set on its own (A2) is retired: only the workflow
-calls `code-controller`. Its ID is not reused. Implementing a criterion, starting a feature from existing code, and fixing
-a failing check reach `implement-workflow` through the entry point (`implement-workflow.spec.md` E118 to E120).
-  <!-- ail sdd.from: Council 2026-12-08, R216, Q177 O211, Q219 O321, parent R227 -->
-
 ## Decision graph
 
 ### Deletion
@@ -754,20 +747,3 @@ flowchart TD
   functional spec, not under `references/`, because a verdict record sits beside the spec it records
   (`src/verdicts/record.spec.md` A1), where the scripts find it.
   <!-- ail id: E131; sdd.from: Q5 O5, parent R250 -->
-
-## Retired statements
-
-(directed) A2, UC6, E51, E52, E53, and E64, and the run-on-its-own graph section, are retired by the Council's decision that only
-the workflow takes input from the Council. Their IDs are not
-reused. E51's sentence on a design criterion the Council names (P41 O201) goes with E51; `implement-workflow.spec.md` E118 to E120 route them now. E64, the mark the Council made when it ran the controller on its own, is not carried by E118 to E120: the Council's mark is taken by the workflow and carried to this controller by parent R183 and E63 (`implement-workflow.spec.md` E96, E127).
-  <!-- ail sdd.from: R216, Q177 O211 -->
-
-R82, R90, R91, R92, R98, R99, R103, R108, R110, R111, R128, R149, R150, R163, R164, R165, and R166 are retired as
-prose: each now lives in the edges whose legend cites it. Their IDs are not reused. These parts of them moved to no
-edge:
-
-- R82: "`spec-controller` writes the design-level roll-ups in the design spec folder" is the spec controller's, held in parent
-  R112 and R113.
-- R92: "the implementation controller's set holds the code and its tests" is a fact of the rung, held in parent K13.
-- R110: "the Oracle's review of every touched feature is the workflow's" is held in parent R105.
-- R128: "the reference's name is the agent's choice" records how the name was picked; it is not a behavior.

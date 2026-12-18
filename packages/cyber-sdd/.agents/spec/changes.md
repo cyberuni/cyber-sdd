@@ -492,9 +492,13 @@ Citation updated by the agent: the list of statements that carry the annotation 
 
 Sources moved out of the line by the agent, from the Council's decision cyber-sdd#289 Q135 O338 (R280: the visible text carries no sources). The text after "with an annotation that has no `id` key" read "(the Council, cyber-sdd#289 Q74 O203, cyber-sdd#289 Q86 O216, cyber-sdd#289 Q123 O311; N10)"; that parenthetical is removed. `cyber-sdd#289 Q74 O203`, `N10`, and `cyber-sdd#289 Q135 O338` are added to `sdd.from`; Q86 O216 and Q123 O311 were already there. The rule is unchanged; still directed.
 
+Evidence link moved out of the line by the agent, from the Council's decision cyber-sdd#289 Q135 O338 (R280: the visible text carries no sources). The statement ended with "[Evidence](../../../../.research/deterministic-extraction/evidence.md), F5."; that text is removed. `../../.research/deterministic-extraction/evidence.md` and `F5` are added to `sdd.from`. The rule is unchanged; still directed.
+
 ## R200
 
 Record before 2026-12-18: (directed, agent choice accepted, Q135 D15; serves R191; from UC*, G8, A4)
+
+Evidence link moved out of the line by the agent, from the Council's decision cyber-sdd#289 Q135 O338 (R280: the visible text carries no sources). The statement ended with "[Evidence](../../../../.research/deterministic-extraction/evidence.md), F8."; that text is removed. `../../.research/deterministic-extraction/evidence.md`, `F8`, and `cyber-sdd#289 Q135 O338` are added to `sdd.from`. The rule is unchanged; still directed.
 
 ## R279
 
@@ -652,29 +656,43 @@ Record before 2026-12-18: (directed, the Council 2026-12-01, P36: "yes, and the 
 
 Record before 2026-12-18: (directed, agent choice accepted, Q135 D11; serves R58; from UC*, G6, K9)
 
+Evidence link moved out of the line by the agent, from the Council's decision cyber-sdd#289 Q135 O338 (R280: the visible text carries no sources). The statement ended with "[Evidence](../../../../.research/deterministic-extraction/evidence.md), F2."; that text is removed. `../../.research/deterministic-extraction/evidence.md`, `F2`, and `cyber-sdd#289 Q135 O338` are added to `sdd.from`. The rule is unchanged; still directed.
+
 ## R197
 
 Record before 2026-12-18: (directed, agent choice accepted, Q135 D12; serves R13; from UC1.8, G6)
+
+Evidence link moved out of the line by the agent, from the Council's decision cyber-sdd#289 Q135 O338 (R280: the visible text carries no sources). The statement ended with "[Evidence](../../../../.research/deterministic-extraction/evidence.md), F3."; that text is removed. `../../.research/deterministic-extraction/evidence.md`, `F3`, and `cyber-sdd#289 Q135 O338` are added to `sdd.from`. The rule is unchanged; still directed.
 
 ## R198
 
 Record before 2026-12-18: (directed, agent choice accepted, Q135 D13; serves R196; from UC*, G6, K9)
 
+Evidence link moved out of the line by the agent, from the Council's decision cyber-sdd#289 Q135 O338 (R280: the visible text carries no sources). The statement ended with "[Evidence](../../../../.research/deterministic-extraction/evidence.md), F4."; that text is removed. `../../.research/deterministic-extraction/evidence.md`, `F4`, and `cyber-sdd#289 Q135 O338` are added to `sdd.from`. The rule is unchanged; still directed.
+
 ## R201
 
 Record before 2026-12-18: (directed, agent choice accepted, Q135 D16; serves R184; from UC*, G6, K9)
+
+Evidence link moved out of the line by the agent, from the Council's decision cyber-sdd#289 Q135 O338 (R280: the visible text carries no sources). The statement ended with "[Evidence](../../../../.research/deterministic-extraction/evidence.md), F10."; that text is removed. `../../.research/deterministic-extraction/evidence.md`, `F10`, and `cyber-sdd#289 Q135 O338` are added to `sdd.from`. The rule is unchanged; still directed.
 
 ## R202
 
 Record before 2026-12-18: (directed, agent choice accepted, Q135 D17; serves R184, R201; from UC*, G6, K9)
 
+Evidence link moved out of the line by the agent, from the Council's decision cyber-sdd#289 Q135 O338 (R280: the visible text carries no sources). The statement ended with "[Evidence](../../../../.research/deterministic-extraction/evidence.md), F11."; that text is removed. `../../.research/deterministic-extraction/evidence.md`, `F11`, and `cyber-sdd#289 Q135 O338` are added to `sdd.from`. The rule is unchanged; still directed.
+
 ## R203
 
 Record before 2026-12-18: (directed, the Council 2026-12-03, Q154 O168; serves R13, R172, R176; from UC1.8, G6)
 
+Evidence link moved out of the line by the agent, from the Council's decision cyber-sdd#289 Q135 O338 (R280: the visible text carries no sources). The statement ended with "[Evidence](../../../../.research/deterministic-extraction/evidence.md), F9."; that text is removed. `../../.research/deterministic-extraction/evidence.md`, `F9`, and `cyber-sdd#289 Q135 O338` are added to `sdd.from`. The rule is unchanged; still directed.
+
 ## R210
 
 Record before 2026-12-18: (directed, the Council 2026-12-03, Q157 O175; serves R13, R176, R203)
+
+Evidence link moved out of the line by the agent, from the Council's decision cyber-sdd#289 Q135 O338 (R280: the visible text carries no sources). The statement ended with "[Evidence](../../../../.research/deterministic-extraction/evidence.md), F9."; that text is removed. `../../.research/deterministic-extraction/evidence.md`, `F9`, and `cyber-sdd#289 Q135 O338` are added to `sdd.from`. The rule is unchanged; still directed.
 
 ## R215
 
@@ -734,9 +752,13 @@ Record before 2026-12-18: (directed, the Council 2026-12-03, Q151 O162; serves R
 
 Record before 2026-12-18: (directed, the Council 2026-12-03, Q134 O133; serves R184, R190; from UC*, G6, K9)
 
+Evidence link moved out of the line by the agent, from the Council's decision cyber-sdd#289 Q135 O338 (R280: the visible text carries no sources). The statement ended with "Evidence: [`.research/deterministic-extraction/conclusion.md`](../../../../.research/deterministic-extraction/conclusion.md)."; that text is removed. `../../.research/deterministic-extraction/conclusion.md` and `cyber-sdd#289 Q135 O338` are added to `sdd.from`. The rule is unchanged; still directed.
+
 ## R195
 
 Record before 2026-12-18: (directed, agent choice accepted, Q135 D10; serves R192; from UC*, G6, K9)
+
+Evidence link moved out of the line by the agent, from the Council's decision cyber-sdd#289 Q135 O338 (R280: the visible text carries no sources). The statement ended with "[Evidence](../../../../.research/deterministic-extraction/evidence.md), F1."; that text is removed. `../../.research/deterministic-extraction/evidence.md`, `F1`, and `cyber-sdd#289 Q135 O338` are added to `sdd.from`. The rule is unchanged; still directed.
 
 ## R208
 
@@ -1181,6 +1203,8 @@ Record before 2026-12-18: (approved, from UC1, UC2, UC3, G11)
 ## Section: SDD
 
 Record before 2026-12-18: (approved, the Council 2026-12-14, Q29) on the line "Each human in the loop gets their outcome…"
+
+History moved out of the spec body by the agent, from the Council's decision cyber-sdd#289 Q137 O342 (P29). The `## What` section opened with this paragraph, now removed from `README.md`: "The purpose above and this section moved from [implement](implement/README.md) (the Council 2026-12-09, Q226 O346), and were widened to every human in the loop (the Council 2026-12-14, Q29)." The purpose line and the rule are unchanged; still approved.
 
 ## Section: Use cases
 

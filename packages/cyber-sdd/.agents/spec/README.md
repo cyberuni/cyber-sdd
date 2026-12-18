@@ -23,9 +23,6 @@ How each skill is named is recorded in the skills' functional spec, `skills/skil
 
 ## What
 
-The purpose above and this section moved from [implement](implement/README.md) (the Council 2026-12-09, Q226 O346),
-and were widened to every human in the loop (the Council 2026-12-14, Q29).
-
 The Council directs a project through agents and has no time to read everything they produce. Without this
 capability, nothing records what a change the Council asked for was meant to do. The Council reads the
 implementation to learn whether a change did what it meant. An agent can quietly undo an earlier decision while
@@ -38,8 +35,6 @@ little input: the repository maintainer (A5) a customization (G14), the person w
 status (G15), and the plugin developer (A7) a workflow tested alone (G16).
 
 ## Key terms
-
-Moved from [implement](implement/README.md) unchanged, with their states and IDs, because every child uses them.
 
 - K1 (directed) Statement: one line of a spec with an ID and a state, such as a goal, a non-goal, a key term, a use
   case, an extension, or a criterion.
@@ -668,11 +663,10 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   its provenance in the same form, with an annotation that has no `id` key. Such a line's state follows its field name, as in a field bullet, or opens it when it has none, as `(approved) <text>` for an outcome line or a prose paragraph, whose annotation follows its last line. A use case is a statement (K1): its heading carries its state the same way, `### UC<n> (<state>) — <title> (<actor IDs>)`, with its annotation on the line under the heading, and its record entry is `## UC<n>` (R292); the use-case heading check (V4) reads this form. The line carries its ID,
   its state, and its text; what the annotation and the record carry is R280's and R292's (R279 to R289, R291 to R295, R299, R301, and R302). A line that breaks the form, an annotation key R280 does not allow, and a missing opt-in (R284) each fail the spec's validation. The form is the statement piece's
   ([`src/spec/statement.spec.md`](../../src/spec/statement.spec.md)).
-  [Evidence](../../../../.research/deterministic-extraction/evidence.md), F5.
-  <!-- ail id: R199; sdd.from: Q135 D14, cyber-sdd#289 Q64 O178, cyber-sdd#289 Q65 O189, cyber-sdd#289 Q86 O216, cyber-sdd#289 Q89 O222, cyber-sdd#289 J337, cyber-sdd#289 Q117 O303, cyber-sdd#289 J347, cyber-sdd#289 Q123 O311, cyber-sdd#289 J355, J366, cyber-sdd#289 Q133 O334, cyber-sdd#289 Q74 O203, N10, cyber-sdd#289 Q135 O338, UC*, G8, A4; sdd.serves: K1, R55 -->
+  <!-- ail id: R199; sdd.from: ../../.research/deterministic-extraction/evidence.md, F5, Q135 D14, cyber-sdd#289 Q64 O178, cyber-sdd#289 Q65 O189, cyber-sdd#289 Q86 O216, cyber-sdd#289 Q89 O222, cyber-sdd#289 J337, cyber-sdd#289 Q117 O303, cyber-sdd#289 J347, cyber-sdd#289 Q123 O311, cyber-sdd#289 J355, J366, cyber-sdd#289 Q133 O334, cyber-sdd#289 Q74 O203, N10, cyber-sdd#289 Q135 O338, UC*, G8, A4; sdd.serves: K1, R55 -->
 - R200 (directed) A reference to a statement is a Markdown link or an ID
-  citation, never a word match. [Evidence](../../../../.research/deterministic-extraction/evidence.md), F8.
-  <!-- ail id: R200; sdd.from: Q135 D15, UC*, G8, A4; sdd.serves: R191 -->
+  citation, never a word match.
+  <!-- ail id: R200; sdd.from: ../../.research/deterministic-extraction/evidence.md, F8, cyber-sdd#289 Q135 O338, Q135 D15, UC*, G8, A4; sdd.serves: R191 -->
 - R279 (directed) A statement's state is always visible right after its ID, as `(approved)`, `(directed)`, `(tentative)`,
   `(assumed)`, or `(induced)`, and it is in no annotation key (R280 holds the annotation's keys). The
   state is a closed set at a fixed place, read by a fixed rule (K2).
@@ -807,35 +801,31 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   <!-- ail id: R184; sdd.from: P36, Q134 O133; sdd.serves: R167, R70, R194 -->
 - R196 (directed) Each verdict row records what its inputs were when it
   was written, so that once any of them has changed the row is read as stale, never as passing, except as R215 says,
-  and is recomputed; how the inputs are recorded is [`src/verdicts/hash.spec.md`](../../src/verdicts/hash.spec.md)'s. [Evidence](../../../../.research/deterministic-extraction/evidence.md), F2.
-  <!-- ail id: R196; sdd.from: Q135 D11, UC*, G6, K9; sdd.serves: R58 -->
+  and is recomputed; how the inputs are recorded is [`src/verdicts/hash.spec.md`](../../src/verdicts/hash.spec.md)'s.
+  <!-- ail id: R196; sdd.from: ../../.research/deterministic-extraction/evidence.md, F2, cyber-sdd#289 Q135 O338, Q135 D11, UC*, G6, K9; sdd.serves: R58 -->
 - R197 (directed) "Base" has three names, one for each of three
   commits: the change base is the last commit the work shares with trunk; the spec revision is the commit at which the spec
   last changed; the checkpoint commit is the commit a saved checkpoint records. A statement says which it means.
-  [Evidence](../../../../.research/deterministic-extraction/evidence.md), F3.
-  <!-- ail id: R197; sdd.from: Q135 D12, UC1.8, G6; sdd.serves: R13 -->
+  <!-- ail id: R197; sdd.from: ../../.research/deterministic-extraction/evidence.md, F3, cyber-sdd#289 Q135 O338, Q135 D12, UC1.8, G6; sdd.serves: R13 -->
 - R198 (directed) A commit that revises a spec records in itself
   which spec and which statements it revised, in a form a script reads without judgment; the form is the one the
-  evidence names. [Evidence](../../../../.research/deterministic-extraction/evidence.md), F4.
-  <!-- ail id: R198; sdd.from: Q135 D13, UC*, G6, K9; sdd.serves: R196 -->
+  evidence names.
+  <!-- ail id: R198; sdd.from: ../../.research/deterministic-extraction/evidence.md, F4, cyber-sdd#289 Q135 O338, Q135 D13, UC*, G6, K9; sdd.serves: R196 -->
 - R201 (directed) A verdict rule or command
   gives the same result for the same input whichever skill calls it.
-  [Evidence](../../../../.research/deterministic-extraction/evidence.md), F10.
-  <!-- ail id: R201; sdd.from: Q135 D16, UC*, G6, K9; sdd.serves: R184 -->
+  <!-- ail id: R201; sdd.from: ../../.research/deterministic-extraction/evidence.md, F10, cyber-sdd#289 Q135 O338, Q135 D16, UC*, G6, K9; sdd.serves: R184 -->
 - R202 (directed) Each
   controller, `spec-controller` included, runs the verdict rules and commands it calls, the ones that record verdicts among them, itself,
   without calling another skill or controller; how they ship with it is
-  [`skills/skills.spec.md`](../../skills/skills.spec.md) R11. [Evidence](../../../../.research/deterministic-extraction/evidence.md), F11.
-  <!-- ail id: R202; sdd.from: Q135 D17, UC*, G6, K9; sdd.serves: R184, R201 -->
+  [`skills/skills.spec.md`](../../skills/skills.spec.md) R11.
+  <!-- ail id: R202; sdd.from: ../../.research/deterministic-extraction/evidence.md, F11, cyber-sdd#289 Q135 O338, Q135 D17, UC*, G6, K9; sdd.serves: R184, R201 -->
 - R203 (directed) A `flaky` base verdict is not already
   failing. The reruns R172 sets decide, run on the change's state at the gate: a criterion that fails on every rerun is
   charged to the change, and one whose reruns both pass and fail stays `flaky`, which does not pass the gate (R172).
-  [Evidence](../../../../.research/deterministic-extraction/evidence.md), F9.
-  <!-- ail id: R203; sdd.from: Q154 O168, UC1.8, G6; sdd.serves: R13, R172, R176 -->
+  <!-- ail id: R203; sdd.from: ../../.research/deterministic-extraction/evidence.md, F9, cyber-sdd#289 Q135 O338, Q154 O168, UC1.8, G6; sdd.serves: R13, R172, R176 -->
 - R210 (directed) A `known-issue` or `declined` base
   verdict counts as already failing, since the Council already accepted that failure. `flaky` is the exception (R203).
-  [Evidence](../../../../.research/deterministic-extraction/evidence.md), F9.
-  <!-- ail id: R210; sdd.from: Q157 O175; sdd.serves: R13, R176, R203 -->
+  <!-- ail id: R210; sdd.from: ../../.research/deterministic-extraction/evidence.md, F9, cyber-sdd#289 Q135 O338, Q157 O175; sdd.serves: R13, R176, R203 -->
 - R215 (directed) A `declined` or `known-issue` row stands, that is, is
   not made stale, until its criterion's own statement changes; a `known-issue` row also ends when its check passes
   again (R182). A change to the criterion's code, to its check (a test or an eval), or to
@@ -929,14 +919,12 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   split out is [`skills/code-controller/code-controller.spec.md`](../../skills/code-controller/code-controller.spec.md)'s (Split). `cyber-agentkit` keeps the craft of writing the script; the
   finding of its `skill` check SHP-3 (a step that applies fixed rules to data is a script, not prose, quoted in
   [evidence.md](../../../../.research/deterministic-extraction/evidence.md) E07) returns through `code-controller`'s
-  [Reconcile](../../skills/code-controller/code-controller.spec.md#reconcile) as a split change. Evidence:
-  [`.research/deterministic-extraction/conclusion.md`](../../../../.research/deterministic-extraction/conclusion.md).
-  <!-- ail id: R194; sdd.from: Q134 O133, UC*, G6, K9; sdd.serves: R184, R190 -->
+  [Reconcile](../../skills/code-controller/code-controller.spec.md#reconcile) as a split change.
+  <!-- ail id: R194; sdd.from: ../../.research/deterministic-extraction/conclusion.md, cyber-sdd#289 Q135 O338, Q134 O133, UC*, G6, K9; sdd.serves: R184, R190 -->
 - R195 (directed) The key that joins a design criterion to its
   realization, its citations, and its verdicts is the citation ID: stable, unique to one criterion of one spec, and
   never free text. Its form is [`src/realization/select.spec.md`](../../src/realization/select.spec.md)'s (E1).
-  [Evidence](../../../../.research/deterministic-extraction/evidence.md), F1.
-  <!-- ail id: R195; sdd.from: Q135 D10, UC*, G6, K9; sdd.serves: R192 -->
+  <!-- ail id: R195; sdd.from: ../../.research/deterministic-extraction/evidence.md, F1, cyber-sdd#289 Q135 O338, Q135 D10, UC*, G6, K9; sdd.serves: R192 -->
 - R208 (directed)
   The Oracle's once-per-collaboration judgment (R189), which stands until one of its inputs changes (R191, R196), is the coverage mark.
   When it finds a collaboration thin, unable to carry out its design criterion, `code-controller` returns that criterion as

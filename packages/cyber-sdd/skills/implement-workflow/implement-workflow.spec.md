@@ -625,30 +625,3 @@ flowchart TD
   (`sdd.controllers`, `sdd.oracle`) stay identical across the skills that ship them, checked by
   `src/references/copies.test.ts`, until plugin-level reference owners replace the copies.
   <!-- ail id: E159; sdd.from: O111, parent R250 -->
-
-## Retired statements
-
-The Council's requests moved to the entry point, `sdd` (the Council 2026-12-09, parent R221, R227), with the edges
-that serve them, unchanged in ID: E6, E7, E11, E16, E31, E32, E35 to E53, E57 to E63, E66, E67, E69, E70, E76 to
-E90, E98, E99, E116, E117, and E121 to E125 are in `sdd.spec.md`. E11 and E16 left this workflow's part behind as
-E129. Their IDs are not reused here. E1 and E2, the verb flowchart, are retired: the entry point reads every request
-as prose and routes by no verb but `save` and `resume` (parent R227). Their IDs are not reused.
-
-The skills `spec-controller` and `code-controller` no longer run on their own for the Council (parent R216): their run-on-its-own edges
-(`spec-controller.spec.md` E67, E68, E76, `code-controller.spec.md` E51 to E53, E64) are retired there, and their uses are E116 to E120
-here (the Council 2026-12-08, Q177 O211).
-
-Edges E13 and E100 to E108 are retired. E13 recorded mapping rows the workflow no longer keeps: `realization.md`
-replaces `mapping.md` and the workflow never opens it (parent R189, R190). E100 to E108, the roll-up table, moved to
-`code-controller` as `code-controller.spec.md` E68 to E76 (parent R192, which replaced R186), with E100 as E68, E108 as E69, and E101
-to E107 as E70 to E76. Their IDs are not reused here.
-
-R63, R66, R83 to R86, R93, R94, R104, R106, R107, R109, R119, R121, R125 to R127, R129 to R132, R134 to R139, R142 to
-R147, and R151 to R162 are retired as prose: each now lives in the edges whose legend cites it, or in the paragraph
-that keeps its state. Their IDs are not reused. R120 was already retired by the Council's decision O72, and stays
-retired. These parts of them moved to no edge:
-
-- R83: "shaped like cyber-truss's" names where the three calls come from; the calls table keeps their shape.
-- R86: "because it alone knows how the sets connect" is the reason the workflow routes; E12 and E14 keep the routes.
-- R109: "R79" pointed at the spec controller's retired statement; E14 now points at E109 to E112; the roll-up that moved here from `spec-controller.spec.md` E62 to E66 moved on to `code-controller.spec.md` E68 to E76.
-- R127: "R124" pointed at the spec controller's retired statement; E26 now points at `spec-controller.spec.md` E32 and E33.

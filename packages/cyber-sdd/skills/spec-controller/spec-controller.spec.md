@@ -199,15 +199,6 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
     written, and the spec is not presented as ready (E84).
     <!-- ail id: UC13.1; sdd.from: Q230 O354 -->
 
-### UC11 — retired
-
-(directed) Run the spec set on its own (A2) is retired: only a caller that loads it by name
-calls `spec-controller`. Its extensions UC11.1 and UC11.2 retire with it. Their IDs are not reused. Writing, revising,
-backfilling, reviewing, splitting, and previewing a design spec are requests the Council makes to the entry point,
-which calls `spec-controller` by name (`sdd.spec.md` E116, E117, Q177 O211); deriving tests from a spec is an intent `implement-workflow`
-carries, through `code-controller` (`implement-workflow.spec.md` E137).
-  <!-- ail sdd.from: Council 2026-12-08, R216, Q177 O211, Q219 O321, parent R227, Q222 O335, parent R222 -->
-
 ## Decision graph
 
 ### Placement
@@ -786,27 +777,3 @@ The parts of the authoring modes and of the controller that need no judgment are
   (`sdd.controllers`, `sdd.oracle`) stay identical across the skills that ship them, checked by
   `src/references/copies.test.ts`, until plugin-level reference owners replace the copies.
   <!-- ail id: E148; sdd.from: O111, parent R250 -->
-
-## Retired statements
-
-(directed) A and edges retired by the Council's decision that only the workflow takes input from the Council: A2, UC11 with UC11.1 and UC11.2, E67, E68, and E76, and the run-on-its-own graph section.
-Their IDs are not reused. The authoring uses `/spec` served standalone now go through the workflow, which calls
-`spec-controller` by name.
-  <!-- ail sdd.from: Council 2026-12-08, R216, Q177 O211 -->
-
-Edges E62 to E66 and E70 to E72, the roll-up table, are retired: the roll-up is `code-controller`'s (parent R192, which
-replaced R186), and those edges now live in `code-controller.spec.md` as E68 to E76. Their IDs are not reused here.
-
-(directed) E142, the writer's own check returned as self-judged for the Council to ratify, is retired: a judge always runs on a subagent, and E145 holds what happens when none can be
-started. Its ID is not reused.
-  <!-- ail sdd.from: Q27 O77, parent R278 -->
-
-R64, R79, R80, R87, R88, R89, R95, R96, R97, R122, R123, R124, R133, R140, R141, and R148 are retired as prose: each
-now lives in the edges whose legend cites it. Their IDs are not reused. These parts of them moved to no edge:
-
-- R79: "Each controller reports whether its criteria hold from the verdicts that come back from below" restates parent
-  R65 for every controller; the spec controller's part is the record (E77).
-- R87: "(the parent's R1)" is the table it points at, held in parent R1; the placement table keeps the rows.
-- R97: "The Oracle's review of every touched feature is the workflow's" is held in parent R105.
-- R141: "a reader of the code reaches the mark through the functional spec's `implements:`" explains how the workflow
-  design's R31 is met; it is not a behavior of the controller.

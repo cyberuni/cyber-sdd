@@ -434,10 +434,6 @@ Record before 2026-12-18: (directed, the Council 2026-12-08, Q184 O227) on the l
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q230 O354, Q227 O353) on the line "**Trigger:** a Write or Reconcile changed the spec…"
 
-## Section: UC11 — retired
-
-Record before 2026-12-18: (directed, the Council 2026-12-08, R216) (directed, the Council 2026-12-08, Q177 O211; revised by an agent from the Council's decision Q219 O321, 2026-12-09, parent R227, and from the Council's decision Q222 O335, 2026-12-09, parent R222; was: Writing, revising, backfilling, reviewing, splitting, and previewing a design spec, and deriving tests from one, are `implement-workflow` routes (`implement-workflow.spec.md` E116 and E117, Q177 O211).) on the line "Run the spec set on its own (A2)…"
-
 ## Section: Placement
 
 Record before 2026-12-18: (assumed; cold review 2026-12-05, from parent R2) on the line "A part that is a question is placed…"
@@ -465,9 +461,3 @@ Record before 2026-12-18: (directed; Q78, 2026-11-30; from R141) on the line "On
 ## Section: Reconcile
 
 Record before 2026-12-18: (assumed; cold review 2026-12-05, from parent R61) on the line "Until the Council answers that question, the reply…"
-
-## Section: Retired statements
-
-Record before 2026-12-18: (directed, the Council 2026-12-08, R216) (directed, the Council 2026-12-08, Q177 O211) on the line "A and edges retired by the Council's decision…"
-
-Record before 2026-12-18: (directed, the Council 2026-12-14, Q27 O77, parent R278) on the line "E142, the writer's own check returned as self-judged…"

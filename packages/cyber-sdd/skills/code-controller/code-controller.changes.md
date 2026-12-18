@@ -460,10 +460,6 @@ Record before 2026-12-18: (directed, the Council 2026-12-09, Q222 O335: deriving
 
 Record before 2026-12-18: (induced, from `references/derive-tests.md`, moved from the `spec-controller` skill, Q222 O335) on the line "**Success:** each referenced criterion has a native, deterministic…"
 
-## Section: UC6 — retired
-
-Record before 2026-12-18: (directed, the Council 2026-12-08, R216) (directed, the Council 2026-12-08, Q177 O211; revised by an agent from the Council's decision Q219 O321, 2026-12-09, parent R227; was: Implementing a criterion, starting a feature from existing code, and fixing a failing check are `implement-workflow` routes) on the line "Run the implementation set on its own (A2)…"
-
 ## Section: Split
 
 Record before 2026-12-18: (directed, the Council 2026-12-03, Q134 O133, parent R194; moved here from parent R194 by an agent from the Council's decision 2026-12-13, Q11 O22, to fix the cold spec judge's finding J22, so the design spec states the outcome and this spec the split) on the line "A rule that needs no judgment is split…"
@@ -483,7 +479,3 @@ Record before 2026-12-18: (assumed; cold review 2026-12-05, from `src/realizatio
 ## Section: Derive tests
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q222 O335) on the line "Moved from the `spec-controller` skill's Derive tests mode.…"
-
-## Section: Retired statements
-
-Record before 2026-12-18: (directed, the Council 2026-12-08, R216, Q177 O211) on the line "A2, UC6, E51, E52, E53, and E64, and…"

@@ -40,6 +40,8 @@
 				"skills/spec-controller/evals/setup/reconcile-conservative.mjs": "src/skill-scripts/spec-evals/reconcile-conservative.ts",
 				"skills/spec-controller/evals/setup/reconcile-gone.mjs": "src/skill-scripts/spec-evals/reconcile-gone.ts",
 				"skills/spec-controller/evals/setup/reconcile-unsure.mjs": "src/skill-scripts/spec-evals/reconcile-unsure.ts",
+				"skills/spec-controller/evals/setup/hand-edit-recorded.mjs": "src/skill-scripts/spec-evals/hand-edit-recorded.ts",
+				"skills/spec-controller/evals/setup/range-predates-migration.mjs": "src/skill-scripts/spec-evals/range-predates-migration.ts",
 				"skills/implement-workflow/evals/setup/calls.mjs": "src/skill-scripts/implement-evals/calls.ts",
 				"skills/implement-workflow/evals/setup/call-log.mjs": "src/skill-scripts/implement-evals/call-log.ts",
 				"skills/sdd/evals/setup/calls.mjs": "src/skill-scripts/implement-evals/calls.ts",

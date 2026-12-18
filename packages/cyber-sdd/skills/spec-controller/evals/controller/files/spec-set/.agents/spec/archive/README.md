@@ -19,7 +19,29 @@ Developers keep merged branches around, and the branch list grows until no one c
 - N1 (directed) Deleting branches.
   <!-- ail id: N1 -->
 
+## Actors
+
+- A1 (directed) the developer, who runs the archive command.
+  <!-- ail id: A1 -->
+
+## Use cases
+
+### UC1 (assumed) — Archive merged branches (A1)
+<!-- ail id: UC1 -->
+
+- Trigger (directed) the developer runs the archive command.
+  <!-- ail -->
+- Entry points (directed) the `archive` command (primary).
+  <!-- ail -->
+- Inputs (assumed) the repository's branches.
+  <!-- ail -->
+- Success (approved) each merged branch is under `archive/`, and can still be restored.
+  <!-- ail -->
+- Extensions: none yet.
+
 ## Criteria
+
+### UC1
 
 - R1 (approved) when a branch is merged, `archive` returns its name as `archive/<name>`.
   <!-- ail id: R1; sdd.from: G1 -->
@@ -27,3 +49,11 @@ Developers keep merged branches around, and the branch list grows until no one c
   <!-- ail id: R2; sdd.from: Council 2026-11-29, G1 -->
 - R3 (assumed) `archive` keeps the order of the branches it is given.
   <!-- ail id: R3; sdd.from: G1 -->
+
+## Open questions
+
+None yet.
+
+## References
+
+Research: skipped, a small command.

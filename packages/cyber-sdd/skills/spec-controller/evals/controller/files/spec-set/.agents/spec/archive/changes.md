@@ -10,6 +10,22 @@ Record before 2026-12-18: (approved)
 
 Record before 2026-12-18: (directed)
 
+## A1
+
+Record before 2026-12-18: (directed)
+
+## UC1
+
+Record before 2026-12-18: (assumed)
+
+Record before 2026-12-18: Trigger (directed)
+
+Record before 2026-12-18: Entry points (directed)
+
+Record before 2026-12-18: Inputs (assumed)
+
+Record before 2026-12-18: Success (approved)
+
 ## R1
 
 Record before 2026-12-18: (approved, G1)

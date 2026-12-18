@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
@@ -85,7 +85,7 @@ describe('whether an item of sdd.from or sdd.serves resolves (parent R295)', () 
 		put('src/a.changes.md', '# Changes\n')
 		put('.agents/spec/changes.md', '# Changes\n')
 		put('skills/s/evals/stubs/x.spec.md', 'a reply\n')
-		put('node_modules/p/z.spec.md', 'dependency\n')
+		for (const skipped of ['node_modules', 'dist', '.git', '.turbo']) put(`${skipped}/p/z.spec.md`, 'skipped\n')
 		put('docs/readme.md', 'not a spec\n')
 		expect(specFiles(root).map((p) => p.slice(root.length + 1))).toEqual([
 			'.agents/spec/feat/README.md',
@@ -112,18 +112,7 @@ describe('whether an item of sdd.from or sdd.serves resolves (parent R295)', () 
 		expect(packageRootOf(join(root, 'pkg/src/x.md'))).toBe(join(root, 'pkg'))
 		expect(packageRootOf(join(root, 'src/a.ts'))).toBe(root)
 		// no package.json above the file: the file's own folder
-		const bare = mkdtempSync(join(tmpdir(), 'resolve-bare-'))
-		// the case holds only where no folder above the temporary one has a package.json
-		const above = (dir: string): boolean =>
-			existsSync(join(dir, 'package.json')) || (dirname(dir) !== dir && above(dirname(dir)))
-		try {
-			if (above(bare)) return
-			mkdirSync(join(bare, 'a'), { recursive: true })
-			writeFileSync(join(bare, 'a/x.md'), '')
-			expect(packageRootOf(join(bare, 'a/x.md'))).toBe(join(bare, 'a'))
-		} finally {
-			rmSync(bare, { recursive: true, force: true })
-		}
+		expect(packageRootOf(join(root, 'a/b/x.md'), () => false)).toBe(join(root, 'a/b'))
 		expect(isBareId('R12')).toBe(true)
 		expect(isBareId('E3-E1')).toBe(true)
 		expect(isBareId('Q12')).toBe(false)

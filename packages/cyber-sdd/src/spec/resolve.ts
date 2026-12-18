@@ -13,9 +13,12 @@ const STATEMENT_ID = new RegExp(`^${ID}$`)
 const FILE_NAME = /\.(?:md|ts|mts|mjs|js|json|ya?ml|feature|diff|sh|txt)$/
 
 /** The package root of a file: the nearest folder above it that holds a `package.json`, else the folder it is in. */
-export function packageRootOf(file: string): string {
+export function packageRootOf(
+	file: string,
+	holdsPackage: (dir: string) => boolean = (dir) => existsSync(join(dir, 'package.json')),
+): string {
 	for (let dir = dirname(resolve(file)); ; dir = dirname(dir)) {
-		if (existsSync(join(dir, 'package.json'))) return dir
+		if (holdsPackage(dir)) return dir
 		if (dirname(dir) === dir) return dirname(resolve(file))
 	}
 }

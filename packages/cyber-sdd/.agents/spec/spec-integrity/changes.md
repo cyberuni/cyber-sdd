@@ -266,6 +266,10 @@ An agent placed this (induced), as a subagent, as a failure path of UC20.
 
 Council 2026-12-19, cyber-sdd#289 F226, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a path of UC20, from G18 and G21: removing or adding a reference can change what the bare IDs after it name (UC24.2), as R43 in `session#R42, R43` becomes local when `session#R42` is removed; the update keeps each of them naming what it named before. G18 and G21 already settle the outcome, so no Council question was raised.
 
+## UC20.11
+
+Council 2026-12-19, cyber-sdd#289 F227, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a path of UC20, from G18 and G21: an added bare reference placed after a qualified item would take its qualifier (UC24.2); it names the item the agent named, read on its own.
+
 ## UC21
 
 An agent placed this (induced), as a subagent, from the approved goals G20, G18 and the Council's words cyber-sdd#289 Q150: "What we need is building cli that manage the graph(s) and changes to the graph. We should have a validation/check command to make sure the graph is in valid state." Grounded in the code Ask of src/spec/resolve.ts, validate.ts, ids.ts, statement.ts, and deprecate.ts.
@@ -547,6 +551,8 @@ Council 2026-12-19, cyber-sdd#289 F226, on the Council's instruction of 2026-12-
 An agent placed this (induced), as a subagent, from UC20.1, to check G18, G19.
 
 An agent revised this (induced), as a subagent, on cyber-sdd#289 F168: the refusal is R384's, which it now links.
+
+Council 2026-12-19, cyber-sdd#289 F227, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this (induced), to check G21: R470 kept the other items of a list naming what they named, but nothing said where an added reference goes or that it resolves there to what the agent named. The added reference is read on its own (R437) and never takes a qualifier from an item before it (R338), as the writer had to do by hand when it reordered `(R282, R317)` to `(R317, parent#R282)`; the annotation and record entry agree with an add, as R471 says for a removal. How the command places or qualifies the item is left to the build. Settled by G21 and R437; no Council question was raised.
 
 ## R312
 

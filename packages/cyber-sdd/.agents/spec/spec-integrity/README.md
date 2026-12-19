@@ -144,6 +144,8 @@ This capability reads a project's spec set as a whole and holds its statements a
     <!-- ail id: UC20.9; sdd.from: G18, G19, cyber-sdd#289 Q311 O555 -->
   - UC20.10 (induced) the change removes or adds an item of a reference list, and a bare ID after it took its qualifier from it, or would take one from it (UC24.2), as R43 in `session#R42, R43` when `session#R42` is removed. Each such item is rewritten to keep naming the statement it named before, and the record entry names that rewrite too.
     <!-- ail id: UC20.10; sdd.from: G18, G21, cyber-sdd#289 F226 -->
+  - UC20.11 (induced) the change adds a reference that, in its place in the list, would take a qualifier from an item before it (UC24.2), as a local `R386` appended to `parent#R195, parent#R286`. The reference added names the item the agent named, read on its own (UC24.11), never the one the qualifier would make it name.
+    <!-- ail id: UC20.11; sdd.from: G18, G21, cyber-sdd#289 F227 -->
 
 ### UC21 (induced) — Remove a statement and repair its citers (A8)
 <!-- ail id: UC21; sdd.from: G20, G18; sdd.serves: G20, G18 -->
@@ -527,8 +529,8 @@ This capability reads a project's spec set as a whole and holds its statements a
 
 - R310 (induced) when an agent updates a statement's text or state through the command, the statement's annotation and record entry agree with the change, and every reference it carries that resolved before still resolves, to the statement it resolved to before.
   <!-- ail id: R310; sdd.from: UC20, cyber-sdd#289 Q281 O488; sdd.serves: G18, G19 -->
-- R311 (induced) when an agent adds a reference to a statement, the reference is added if it resolves and is not the statement's own ID; otherwise the command refuses it as R384 says, names it, and changes no file.
-  <!-- ail id: R311; sdd.from: UC20.1, cyber-sdd#289 F168; sdd.serves: G18, G19 -->
+- R311 (induced) when an agent adds a reference to a statement, the reference is added if it resolves, read as written on its own (a bare ID local, R437), and is not the statement's own ID; in its place in the list it resolves to that same item, never taking a qualifier from an item before it (R338); and the statement's annotation and record entry agree with the change; otherwise the command refuses it as R384 says, names it, and changes no file.
+  <!-- ail id: R311; sdd.from: UC20.1, UC20.11, cyber-sdd#289 F168, cyber-sdd#289 F227; sdd.serves: G18, G19, G21 -->
 - R312 (induced) when an agent removes a reference the statement does not carry, the command says so and changes nothing.
   <!-- ail id: R312; sdd.from: UC20.2; sdd.serves: G18 -->
 - R471 (induced) when an agent removes a reference a statement carries through the command, the statement no longer carries it, its annotation and record entry agree with the change, and every other item of that reference list resolves as R470 says.

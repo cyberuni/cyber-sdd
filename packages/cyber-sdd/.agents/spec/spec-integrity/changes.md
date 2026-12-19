@@ -2024,6 +2024,10 @@ Council 2026-12-19, cyber-sdd#289 F219, on the Council's instruction of 2026-12-
 
 Council 2026-12-19, cyber-sdd#289 F214, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, as a path of UC25, from G18, G20, and G21: a reference a move rewrites to name an item of the root design spec cannot use the path form of UC24.1, since the root has no folder under `.agents/spec/`; it is written `parent#<ID>` when `parent` names the root from the citing file, and otherwise relative to the citing file. The agent chose `parent#` first, where it names the root, so the command gives one result for one input (R342).
 
+Council 2026-12-19, cyber-sdd#289 Q345 O628, the Council's words: "o628: ok". An agent revised this: a rewritten reference to an item of the root design spec is always written relative to the citing file, never `parent#<ID>`, so it does not change meaning when the citing statement moves again. O627 was not chosen.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q345 O628.
+
 ## UC26.11
 
 Council 2026-12-19, cyber-sdd#289 F220, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, as a failure path of UC26, from G18, G22, and G21: creating a functional spec whose `implements:` declares a key that UC24.14 or UC24.15 refuses, or an entry with no key, is refused, naming it, and no file changes.
@@ -2031,6 +2035,10 @@ Council 2026-12-19, cyber-sdd#289 F220, on the Council's instruction of 2026-12-
 ## UC30.13
 
 Council 2026-12-19, cyber-sdd#289 F214, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, as a path of UC30, from G18, G20, and G21, as UC25.11 for a move of a statement: `parent#R282` in a design spec moved from directly under the root to under `spec-integrity` is rewritten as `../../README.md#R282`.
+
+Council 2026-12-19, cyber-sdd#289 Q345 O628, the Council's words: "o628: ok". An agent revised this, as UC25.11: a rewritten reference to an item of the root design spec is always written relative to the citing file, never `parent#<ID>`. O627 was not chosen.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q345 O628.
 
 ## UC32
 
@@ -2103,6 +2111,10 @@ Council 2026-12-19, cyber-sdd#289 Q349 O635, the Council's words: "q349: ok." R4
 ## R457
 
 Council 2026-12-19, cyber-sdd#289 F214, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, from UC25.11 and UC30.13, to check G18, G20, and G21: the root design spec has no folder under `.agents/spec/` for the path form of R337 to name, so a rewrite that names an item of the root writes `parent#<ID>` when `parent` names the root from the citing file (R386, R414), and otherwise a reference relative to the citing file (R435). The agent chose `parent#` first, where it names the root, so the command gives one result for one input (R342).
+
+Council 2026-12-19, cyber-sdd#289 Q345 O628, the Council's words: "o628: ok". An agent revised this: the reference is always written relative to the citing file, never `parent#<ID>`, which withdraws the choice of `parent#` first; the command still gives one result for one input (R342). A bare citation in `spec-integrity` of a statement moved to the root becomes `../README.md#<new ID>`. O627 was not chosen.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q345 O628.
 
 ## R458
 

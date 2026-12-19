@@ -38,6 +38,10 @@ An agent added Q320 under Open questions, as a subagent, from cyber-sdd#289 Q320
 
 Council 2026-12-19, cyber-sdd#289 Q332, the Council's own option O603: "q332: what I mean is scope. That the system needs to know if a particuler ID has been used. We can review the reference ID to see how to make them unique, e.g. local `UC1`, and relative `../some-spec/readme.md#UC1`". Read as: a bare ID is local, naming an item of the citing spec file; an item of another spec is named by a reference relative to the citing file, `<relative path>#<ID>`, as an import names another module; and the project is the scope the registry covers, knowing every ID used and retired in every spec of the project. O597 and O598 were not chosen. ID uniqueness across the tree (cyber-sdd#289 Q315 O565, V2, R303) is not changed by this decision. Q332 is answered and removed from Open questions.
 
+Council 2026-12-19, cyber-sdd#289 Q334 O604: "yes". Read as: a statement ID is unique within its spec file, not across the project's tree of design specs, and each spec file may number its IDs from 1; the registry still knows every ID used and retired in every spec file of the project (R444), so a command tells whether an ID has been used in the file it names; existing IDs need no change. This reverses cyber-sdd#289 Q315 O565 (unique across the project's whole tree of design specs). Council 2026-12-19, cyber-sdd#289 Q335, the Council's own option O608: "how about taking python, java, or rust approach? The implements declares an alias which the reference can use as the key. then those reference becomes `<key>#<id>`". Read as: a bare ID is local (cyber-sdd#289 Q332 O603); a functional spec's `implements:` declares a key for each file it implements, and `<key>#<ID>` names that file's item; `parent#` stays a built-in key; relative references (cyber-sdd#289 Q331) still work; moving an implemented file rewrites only its path in the `implements:` record, and `<key>#<ID>` references stay as they are. O606 and O607 were not chosen. Council 2026-12-19, cyber-sdd#289 Q336 O610: "q336: o610. The `implements` is a record, which requires key anyway." Read as: every `implements:` entry declares its key; `implements:` is a record from key to path, not a list. O609 was not chosen. Council 2026-12-19, cyber-sdd#289 Q337 O611: "q337: o611." Read as: a number after `#` always means an issue or pull request (R401); a declared key that is a feature folder name of the project is refused, unless it points to that same spec, so `x#R5` never means two things. O612 was not chosen. An agent placed these, as a subagent, in the statements whose entries below name each decision; the What section needed no change. An agent removed UC23.5 and R336, as a subagent: a bare ID now names an item of the citing file only, so no bare ID matches more than one file, and an ambiguous last folder name is refused as R340 says.
+
+An agent relabeled the kept-open item Q320 as Q338, as a subagent: V3 flagged the label Q320, which 4e024195 removed from this spec and dfe01ceb added back, as a removed ID that labels an item again. Q338 carries the same item, cyber-sdd#289 Q320 O575 (C9 kept open; the split is the built commands' first use, cyber-sdd#289 Q314 O563), and keeps its kept-open form, so V9 does not count it. An agent added Q339 under Open questions, as a subagent, from cyber-sdd#289 Q335 O608: whether a functional spec may declare the key `parent`; UC24.15 and R448 assume O613, and O614 is written. It is assumed.
+
 ## G17
 
 Council 2026-12-19, an agent placed this (induced) on "the graph needs to be complete".
@@ -87,6 +91,10 @@ An agent placed this (induced) on cyber-sdd#289 Q152 O378: the three resolver fi
 cyber-sdd#289 Q154 O381 and O383 (the Council chose both recommendations). Replaced the old text, which stated the defects: a bare ID after a qualified one names the same spec as the qualified one; a bare ID matching more than one file is refused and asks for a qualifier.
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q153 O379: "ok", on the README as shown.
+
+Council 2026-12-19, cyber-sdd#289 Q335, the Council's own option O608: "how about taking python, java, or rust approach? The implements declares an alias which the reference can use as the key. then those reference becomes `<key>#<id>`". Read as: a bare ID is local (cyber-sdd#289 Q332 O603); a functional spec's `implements:` declares a key for each file it implements, and `<key>#<ID>` names that file's item; `parent#` stays a built-in key; relative references (cyber-sdd#289 Q331) still work; moving an implemented file rewrites only its path in the `implements:` record, and `<key>#<ID>` references stay as they are. O606 and O607 were not chosen. Council 2026-12-19, cyber-sdd#289 Q336 O610: "q336: o610. The `implements` is a record, which requires key anyway." Read as: every `implements:` entry declares its key; `implements:` is a record from key to path, not a list. O609 was not chosen. An agent revised this, as a subagent: the refusal of a bare ID that matches both the citing file and an `implements:` file is gone, since a bare ID never names an `implements:` file's item (cyber-sdd#289 Q332 O603); a functional spec names an item of a file it implements by the key its `implements:` declares, as `ctl#E60`. It stays approved.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q335 O608.
 
 ## N11
 
@@ -366,10 +374,6 @@ Council 2026-12-19, cyber-sdd#289 Q267 O458: no adopt command; the check reports
 
 Approved by the Council 2026-12-19: it chose cyber-sdd#289 Q267 O458, which this statement places.
 
-## UC23.5
-
-An agent placed this (induced), as a subagent, as a failure path of UC23.
-
 ## UC23.6
 
 An agent placed this (induced), as a subagent, as a failure path of UC23.
@@ -389,6 +393,8 @@ An agent added UC24.7 (induced), as a subagent, on cyber-sdd#289 F152: an item w
 Council 2026-12-19, cyber-sdd#289 Q316 O567: a reference names a nested design spec as `<path>#<ID>`, the path under `.agents/spec/` (as `spec-integrity/registry#R394`); the last folder name alone suffices when no other design spec of the project shares it, and is otherwise refused with the candidates named, as R340 says; `parent` means the nearest design spec above the citing file. O568 was not chosen. An agent revised its Trigger (induced), as a subagent: an agent writes a reference by a design spec's path or folder name, no longer by a feature's name.
 
 An agent revised its Trigger (induced), as a subagent, on cyber-sdd#289 Q331: an agent may also write a reference relative to the citing file (UC24.10).
+
+An agent revised its Trigger (induced), as a subagent, on cyber-sdd#289 Q335 O608: an agent may also write a reference in a functional spec by a key its `implements:` declares (UC24.12). An agent added UC24.12 to UC24.15, as a subagent, from cyber-sdd#289 Q335 O608, Q336 O610, and Q337 O611.
 
 ## UC24.1
 
@@ -416,6 +422,10 @@ An agent revised this (induced), as a subagent, on cyber-sdd#289 F140: only a sp
 
 An agent placed this (induced), as a subagent, as a failure path of UC24.
 
+Council 2026-12-19, cyber-sdd#289 Q335, the Council's own option O608: "how about taking python, java, or rust approach? The implements declares an alias which the reference can use as the key. then those reference becomes `<key>#<id>`". Read as: a bare ID is local (cyber-sdd#289 Q332 O603); a functional spec's `implements:` declares a key for each file it implements, and `<key>#<ID>` names that file's item; `parent#` stays a built-in key; relative references (cyber-sdd#289 Q331) still work; moving an implemented file rewrites only its path in the `implements:` record, and `<key>#<ID>` references stay as they are. O606 and O607 were not chosen. An agent revised this, as a subagent: a bare ID in a functional spec that is also an ID of an `implements:` file names the citing file's item and is no longer refused with a request for a qualifier; an `implements:` file's item is named `<key>#<ID>`. Its state is now approved.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q335 O608.
+
 ## UC24.4
 
 An agent placed this (induced), as a subagent, as a failure path of UC24.
@@ -439,6 +449,8 @@ An agent revised this (induced), as a subagent, on cyber-sdd#289 F110: "the next
 An agent revised this (induced), as a subagent, on cyber-sdd#289 F129 and Q279 (c): it says it covers a design spec (R365 covers a functional spec), replaces "made in one change" with the outcome that one command run writes all three or none, and drops "(so a removed ID is not reused)". That reason is kept here: counting the highest ID ever had means a removed ID is not reused.
 
 Council 2026-12-19, cyber-sdd#289 Q315 O565: statement IDs are unique across the project's whole tree of design specs, extending the rule for the root spec and its children. O566 was not chosen. An agent revised this (induced), as a subagent: the next ID is one past the highest its prefix ever had in the project's tree of design specs (R385), no longer in the parent spec and its children.
+
+Council 2026-12-19, cyber-sdd#289 Q334 O604: "yes". Read as: a statement ID is unique within its spec file, not across the project's tree of design specs, and each spec file may number its IDs from 1; the registry still knows every ID used and retired in every spec file of the project (R444), so a command tells whether an ID has been used in the file it names; existing IDs need no change. This reverses cyber-sdd#289 Q315 O565 (unique across the project's whole tree of design specs). An agent revised this (induced), as a subagent: the next ID is one past the highest its prefix ever had in that spec file, as the registry tells it (R444), so each spec file numbers its own IDs from 1, no longer in the project's tree of design specs.
 
 ## R304
 
@@ -658,10 +670,6 @@ Council 2026-12-19, cyber-sdd#289 Q267 O458: no adopt command; the check reports
 
 Approved by the Council 2026-12-19: it chose cyber-sdd#289 Q267 O458, which this statement places.
 
-## R336
-
-An agent placed this (induced), as a subagent, from UC23.5, to check G19, G21.
-
 ## R337
 
 An agent placed this (induced), as a subagent, from UC24.1, to check G21.
@@ -687,6 +695,10 @@ An agent revised this (induced), as a subagent, on cyber-sdd#289 F140: only a sp
 ## R339
 
 An agent placed this (induced), as a subagent, from UC24.3, to check G21.
+
+Council 2026-12-19, cyber-sdd#289 Q335, the Council's own option O608: "how about taking python, java, or rust approach? The implements declares an alias which the reference can use as the key. then those reference becomes `<key>#<id>`". Read as: a bare ID is local (cyber-sdd#289 Q332 O603); a functional spec's `implements:` declares a key for each file it implements, and `<key>#<ID>` names that file's item; `parent#` stays a built-in key; relative references (cyber-sdd#289 Q331) still work; moving an implemented file rewrites only its path in the `implements:` record, and `<key>#<ID>` references stay as they are. O606 and O607 were not chosen. An agent revised this, as a subagent, as UC24.3: a bare ID that is also an ID of an `implements:` file resolves to the citing file's item and is not refused; an `implements:` file's item is named `<key>#<ID>` (R445). Its state is now approved.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q335 O608.
 
 ## R340
 
@@ -802,6 +814,8 @@ Council 2026-12-19, cyber-sdd#289 Q315 O565: statement IDs are unique across the
 
 An agent revised its Success (induced), as a subagent, on cyber-sdd#289 F172 and cyber-sdd#289 Q313 O562: each reference the moved statement carries resolves from the destination to what it resolved to before, rewritten when it would not (UC25.7).
 
+An agent revised its Trigger (induced), as a subagent, on cyber-sdd#289 Q334 O604: the project's tree of design specs is cited by R413, which defines it, since R385 no longer speaks of the tree.
+
 ## UC25.1
 
 An agent placed this (induced), as a subagent, as a failure path of UC25, on cyber-sdd#289 F105.
@@ -813,6 +827,8 @@ Council 2026-12-19, cyber-sdd#289 Q278 O484. An agent revised this (induced), as
 An agent placed this (induced), as a subagent, as a failure path of UC25, on cyber-sdd#289 F105.
 
 Council 2026-12-19, cyber-sdd#289 Q315 O565: statement IDs are unique across the project's whole tree of design specs, extending the rule for the root spec and its children. O566 was not chosen. An agent revised this (induced), as a subagent: the move is refused when the destination is not a design spec of the source's project tree (R385), no longer when it is not in the same family.
+
+Council 2026-12-19, cyber-sdd#289 Q334 O604: "yes". Read as: a statement ID is unique within its spec file, not across the project's tree of design specs, and each spec file may number its IDs from 1; the registry still knows every ID used and retired in every spec file of the project (R444), so a command tells whether an ID has been used in the file it names; existing IDs need no change. This reverses cyber-sdd#289 Q315 O565 (unique across the project's whole tree of design specs). An agent revised this (induced), as a subagent: the destination is cited as a design spec of the project's tree by R413; and since an ID is unique only within its spec file, the move is also refused when the destination held the ID before, so a retired ID is not reused there (V3).
 
 ## UC25.3
 
@@ -882,11 +898,15 @@ Council 2026-12-19, cyber-sdd#289 Q315 O565: statement IDs are unique across the
 
 An agent revised this (induced), as a subagent, on cyber-sdd#289 F172, cyber-sdd#289 Q313 O562, and cyber-sdd#289 Q331: each item the moved statement carries that would no longer resolve from the destination to what it resolved to before, a relative reference or a `parent#` item, is rewritten to name the same item, a relative reference by its relative path from the destination (R436), with a paragraph in the moved statement's record entry. It cites UC25.7.
 
+An agent revised this (induced), as a subagent, on cyber-sdd#289 Q334 O604: the project's tree of design specs is cited by R413, which defines it, since R385 no longer speaks of the tree.
+
 ## R359
 
 An agent placed this (induced), as a subagent, from UC25.2, to check G18, on cyber-sdd#289 F105.
 
 Council 2026-12-19, cyber-sdd#289 Q315 O565: statement IDs are unique across the project's whole tree of design specs, extending the rule for the root spec and its children. O566 was not chosen. An agent revised this (induced), as a subagent, as UC25.2.
+
+Council 2026-12-19, cyber-sdd#289 Q334 O604: "yes". Read as: a statement ID is unique within its spec file, not across the project's tree of design specs, and each spec file may number its IDs from 1; the registry still knows every ID used and retired in every spec file of the project (R444), so a command tells whether an ID has been used in the file it names; existing IDs need no change. This reverses cyber-sdd#289 Q315 O565 (unique across the project's whole tree of design specs). An agent revised this (induced), as a subagent, as UC25.2: the tree is cited by R413, and the move is also refused when the destination held the ID before (V3).
 
 ## N16
 
@@ -992,6 +1012,8 @@ An agent added UC26.5 (induced), as a subagent, on cyber-sdd#289 F165: creating 
 
 Council 2026-12-19, cyber-sdd#289 Q313 O562: "split is a must. That's why we talk about scope." and "yes, the split needs to be taken cared by the cli, so that reference can be updated. Essentially we are bulding an editor. just like vscode, if you move a file, the import statements in other files need to be updated." Read as: design specs may nest to any depth under the project, a design spec may have children of its own, and the commands, the check, and the spec's validation handle the nested tree; the command line is an editor, and every structural change (a statement moved, a spec file or folder created, moved, or renamed) rewrites every reference that names what moved, as an editor updates imports. cyber-sdd#289 Q301 O532's split stands. O559 (do not split), O560 (sibling folders), and O561 (change the tools before the build) were not chosen. An agent revised its Inputs (induced), as a subagent: the parent spec a child belongs to can be any design spec of the project's tree (R413).
 
+Council 2026-12-19, cyber-sdd#289 Q336 O610: "q336: o610. The `implements` is a record, which requires key anyway." Read as: every `implements:` entry declares its key; `implements:` is a record from key to path, not a list. O609 was not chosen. An agent revised its Inputs and Success (induced), as a subagent: a functional spec is created with the files it implements, each with its key, and its `implements:` declares a key and a path for each (UC24.13).
+
 ## UC26.1
 
 An agent placed this (induced), as a subagent, as a failure path of UC26, on cyber-sdd#289 Q278 O484: the file or folder exists.
@@ -1084,11 +1106,15 @@ R360 was removed, merged into R320 (cyber-sdd#289 Q285 O496); its citation here 
 
 Council 2026-12-19, cyber-sdd#289 Q315 O565: statement IDs are unique across the project's whole tree of design specs, extending the rule for the root spec and its children. O566 was not chosen. An agent revised this (induced), as a subagent: another design spec of its project's tree (R385), no longer of its family.
 
+An agent revised this (induced), as a subagent, on cyber-sdd#289 Q334 O604: the project's tree of design specs is cited by R413, which defines it, since R385 no longer speaks of the tree.
+
 ## R377
 
 An agent placed this (induced), as a subagent, from UC26, to check G18, G22, on cyber-sdd#289 Q278 O484.
 
 Council 2026-12-19, cyber-sdd#289 Q281 O488 (cyber-sdd#289 F138): "the check reports the graph valid" now reads "the change creates no invalid reference" (R384). Council 2026-12-19, cyber-sdd#289 Q282 O490 (cyber-sdd#289 F145): it covers functional spec files too. An agent revised this (induced), as a subagent.
+
+Council 2026-12-19, cyber-sdd#289 Q336 O610: "q336: o610. The `implements` is a record, which requires key anyway." Read as: every `implements:` entry declares its key; `implements:` is a record from key to path, not a list. O609 was not chosen. An agent revised this (induced), as a subagent: a created functional spec's `implements:` declares a key and a path for each file it implements (R446), no longer only names the design specs it implements.
 
 ## R378
 
@@ -1182,6 +1208,10 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q297 O523.
 
 Council 2026-12-19, cyber-sdd#289 Q315 O565: statement IDs are unique across the project's whole tree of design specs, extending the rule for the root spec and its children. O566 was not chosen. An agent revised this, as a subagent: a statement ID names one item within the project's tree of design specs, the root design spec and every design spec nested below it at any depth (R413), no longer within its family, the parent spec and its children. It stays approved.
 
+Council 2026-12-19, cyber-sdd#289 Q334 O604: "yes". Read as: a statement ID is unique within its spec file, not across the project's tree of design specs, and each spec file may number its IDs from 1; the registry still knows every ID used and retired in every spec file of the project (R444), so a command tells whether an ID has been used in the file it names; existing IDs need no change. This reverses cyber-sdd#289 Q315 O565 (unique across the project's whole tree of design specs). An agent revised this, as a subagent: a statement ID is unique within its spec file, design or functional, and not across the project's tree of design specs, and each file numbers its own; the tree itself stays R413's. It stays approved.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q334 O604.
+
 ## R386
 
 An agent placed this (induced), as a subagent, from UC24.5, to check G21, on cyber-sdd#289 F139.
@@ -1195,6 +1225,8 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q316 O567.
 An agent placed this (induced), as a subagent, from UC23.11, to check G22 and G19, on cyber-sdd#289 F143: which tests the check scans, and that a test name's ID resolves against the functional spec whose tests list the file.
 
 An agent dropped the citation (parent R194), as a subagent, on the judge's X1: R194 is about which rules need no judgment, not the functional spec's list of its tests, and no spec states that list's form, so no citation replaces it.
+
+Council 2026-12-19, cyber-sdd#289 Q335, the Council's own option O608: "how about taking python, java, or rust approach? The implements declares an alias which the reference can use as the key. then those reference becomes `<key>#<id>`". Read as: a bare ID is local (cyber-sdd#289 Q332 O603); a functional spec's `implements:` declares a key for each file it implements, and `<key>#<ID>` names that file's item; `parent#` stays a built-in key; relative references (cyber-sdd#289 Q331) still work; moving an implemented file rewrites only its path in the `implements:` record, and `<key>#<ID>` references stay as they are. O606 and O607 were not chosen. An agent revised this (induced), as a subagent: an ID in a test name resolves as an item written in the functional spec that lists the file: a bare ID to that spec's own item (R437, R339), and `<key>#<ID>` to the item of the file its `implements:` declares under that key (R445), no longer as a bare ID that may also name an `implements:` file's item.
 
 ## R388
 
@@ -1236,6 +1268,8 @@ Council 2026-12-19, cyber-sdd#289 Q315 O565: statement IDs are unique across the
 
 An agent revised this (induced), as a subagent, on cyber-sdd#289 F200: it also covers a functional spec, where an ID a statement of that file holds now, as an `E` ID, is refused as one held in the design-spec tree is, and the next ID offered is R365's.
 
+Council 2026-12-19, cyber-sdd#289 Q334 O604: "yes". Read as: a statement ID is unique within its spec file, not across the project's tree of design specs, and each spec file may number its IDs from 1; the registry still knows every ID used and retired in every spec file of the project (R444), so a command tells whether an ID has been used in the file it names; existing IDs need no change. This reverses cyber-sdd#289 Q315 O565 (unique across the project's whole tree of design specs). An agent revised this (induced), as a subagent: the ID is refused when a statement of the spec file the agent names holds it, design or functional, no longer when any statement of the project's tree of design specs holds it.
+
 ## UC18.7
 
 An agent placed this (assumed), as a subagent, as a failure path of UC18, on cyber-sdd#289 F164: nothing decides whether an unused ID that is not the next may be taken; refusing it keeps R303's next-ID rule.
@@ -1259,6 +1293,10 @@ Council 2026-12-19, cyber-sdd#289 Q297 O523, on cyber-sdd#289 F153, F154, and F1
 Approved by the Council 2026-12-19, cyber-sdd#289 Q297 O523.
 
 Council 2026-12-19, cyber-sdd#289 Q315 O565: statement IDs are unique across the project's whole tree of design specs, extending the rule for the root spec and its children. O566 was not chosen. An agent revised this, as a subagent: an ID labels two items of the project's tree of design specs (R385, V2), no longer of one family, the parent spec and its children. It stays approved.
+
+Council 2026-12-19, cyber-sdd#289 Q334 O604: "yes". Read as: a statement ID is unique within its spec file, not across the project's tree of design specs, and each spec file may number its IDs from 1; the registry still knows every ID used and retired in every spec file of the project (R444), so a command tells whether an ID has been used in the file it names; existing IDs need no change. This reverses cyber-sdd#289 Q315 O565 (unique across the project's whole tree of design specs). An agent revised this, as a subagent: an ID labels two items of one spec file, no longer of the project's tree of design specs, and the same ID in two spec files is not a duplicate. It stays approved.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q334 O604.
 
 ## UC23.15
 
@@ -1392,6 +1430,10 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q297 O523.
 
 Council 2026-12-19, cyber-sdd#289 Q315 O565: statement IDs are unique across the project's whole tree of design specs, extending the rule for the root spec and its children. O566 was not chosen. An agent revised this, as a subagent: an ID labels two items of the project's tree of design specs (R385, V2, R303), no longer of one family, the parent spec and its children. It stays approved.
 
+Council 2026-12-19, cyber-sdd#289 Q334 O604: "yes". Read as: a statement ID is unique within its spec file, not across the project's tree of design specs, and each spec file may number its IDs from 1; the registry still knows every ID used and retired in every spec file of the project (R444), so a command tells whether an ID has been used in the file it names; existing IDs need no change. This reverses cyber-sdd#289 Q315 O565 (unique across the project's whole tree of design specs). An agent revised this, as a subagent, as UC23.14: an ID labels two items of one spec file, and the same ID in two spec files of the project is not reported. It stays approved.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q334 O604.
+
 ## R400
 
 An agent placed this (assumed), as a subagent, from UC23.15, to check G23 and G19, on cyber-sdd#289 F156.
@@ -1415,6 +1457,8 @@ An agent placed this (induced), as a subagent, from UC18.6, to check G18, on cyb
 Council 2026-12-19, cyber-sdd#289 Q315 O565: statement IDs are unique across the project's whole tree of design specs, extending the rule for the root spec and its children. O566 was not chosen. An agent revised this (induced), as a subagent: the ID is held by a statement of the project's tree of design specs (R385), no longer of the family.
 
 An agent revised this (induced), as a subagent, on cyber-sdd#289 F200: it also covers a functional spec, where an ID a statement of that file holds now, as an `E` ID, is refused as one held in the design-spec tree is, and the next ID offered is R365's.
+
+Council 2026-12-19, cyber-sdd#289 Q334 O604: "yes". Read as: a statement ID is unique within its spec file, not across the project's tree of design specs, and each spec file may number its IDs from 1; the registry still knows every ID used and retired in every spec file of the project (R444), so a command tells whether an ID has been used in the file it names; existing IDs need no change. This reverses cyber-sdd#289 Q315 O565 (unique across the project's whole tree of design specs). An agent revised this (induced), as a subagent, as UC18.6: the ID is held by a statement of the spec file the agent names, no longer of the project's tree of design specs.
 
 ## R404
 
@@ -1614,6 +1658,10 @@ Council 2026-12-19, cyber-sdd#289 Q332, the Council's own option O603: "q332: wh
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q332 O603.
 
+Council 2026-12-19, cyber-sdd#289 Q335, the Council's own option O608: "how about taking python, java, or rust approach? The implements declares an alias which the reference can use as the key. then those reference becomes `<key>#<id>`". Read as: a bare ID is local (cyber-sdd#289 Q332 O603); a functional spec's `implements:` declares a key for each file it implements, and `<key>#<ID>` names that file's item; `parent#` stays a built-in key; relative references (cyber-sdd#289 Q331) still work; moving an implemented file rewrites only its path in the `implements:` record, and `<key>#<ID>` references stay as they are. O606 and O607 were not chosen. An agent revised this, as a subagent: a bare ID in a functional spec no longer names an item of a file its `implements:` lists; such an item is named by the key its `implements:` declares (UC24.12). It stays approved.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q335 O608.
+
 ## UC25.7
 
 An agent placed this (induced), as a subagent, as a path of UC25, on cyber-sdd#289 F172, cyber-sdd#289 Q313 O562, and cyber-sdd#289 Q331: the command line is an editor, and a moved statement's own references that would no longer resolve from the destination, a relative reference or a `parent#` item, are rewritten, as R415 words it for a moved spec.
@@ -1641,6 +1689,8 @@ An agent placed this (induced), as a subagent, as a path of UC30, from R415 (a m
 ## UC30.10
 
 An agent placed this (induced), as a subagent, as a path of UC30, on cyber-sdd#289 F175 and cyber-sdd#289 Q313 O562: the command line is an editor, so a moved functional spec's own `implements:` and `tests:` paths, and each `implements:` path naming a moved spec file, are rewritten.
+
+Council 2026-12-19, cyber-sdd#289 Q335, the Council's own option O608: "how about taking python, java, or rust approach? The implements declares an alias which the reference can use as the key. then those reference becomes `<key>#<id>`". Read as: a bare ID is local (cyber-sdd#289 Q332 O603); a functional spec's `implements:` declares a key for each file it implements, and `<key>#<ID>` names that file's item; `parent#` stays a built-in key; relative references (cyber-sdd#289 Q331) still work; moving an implemented file rewrites only its path in the `implements:` record, and `<key>#<ID>` references stay as they are. O606 and O607 were not chosen. An agent revised this (induced), as a subagent: each `implements:` key, and each `<key>#<ID>` reference, stays as it is when a path in the record is rewritten.
 
 ## UC30.11
 
@@ -1674,6 +1724,10 @@ Council 2026-12-19, cyber-sdd#289 Q332, the Council's own option O603: "q332: wh
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q332 O603.
 
+Council 2026-12-19, cyber-sdd#289 Q335, the Council's own option O608: "how about taking python, java, or rust approach? The implements declares an alias which the reference can use as the key. then those reference becomes `<key>#<id>`". Read as: a bare ID is local (cyber-sdd#289 Q332 O603); a functional spec's `implements:` declares a key for each file it implements, and `<key>#<ID>` names that file's item; `parent#` stays a built-in key; relative references (cyber-sdd#289 Q331) still work; moving an implemented file rewrites only its path in the `implements:` record, and `<key>#<ID>` references stay as they are. O606 and O607 were not chosen. An agent revised this, as a subagent, as UC24.11: a bare ID in a functional spec never resolves to an item of a file its `implements:` declares, and such an item is named by the key its `implements:` declares (R445). It stays approved.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q335 O608.
+
 ## R438
 
 An agent placed this (induced), as a subagent, from UC26.8, UC27.7, and UC30.9, to check G18 and G22: R377, R381, and R415 already have the commands write a child's row and its link to its parent's terms; the Council's direction on cyber-sdd#289 Q317, kept when it retracted O580 (see the Section entry), is that the commands keep them current, so a parent gains its table of children with its first child and loses it with its last, and a moved spec's parent link moves with it.
@@ -1685,6 +1739,8 @@ An agent placed this (induced), as a subagent, from UC26.9, to check G18 and G21
 ## R440
 
 An agent placed this (induced), as a subagent, from UC30.10, to check G18 and G22, on cyber-sdd#289 F175 and cyber-sdd#289 Q313 O562: the command line is an editor, and every structural change rewrites every reference that names what moved.
+
+Council 2026-12-19, cyber-sdd#289 Q335, the Council's own option O608: "how about taking python, java, or rust approach? The implements declares an alias which the reference can use as the key. then those reference becomes `<key>#<id>`". Read as: a bare ID is local (cyber-sdd#289 Q332 O603); a functional spec's `implements:` declares a key for each file it implements, and `<key>#<ID>` names that file's item; `parent#` stays a built-in key; relative references (cyber-sdd#289 Q331) still work; moving an implemented file rewrites only its path in the `implements:` record, and `<key>#<ID>` references stay as they are. O606 and O607 were not chosen. An agent revised this (induced), as a subagent: when a path in an `implements:` record is rewritten, its key and each `<key>#<ID>` reference that uses it stay as they are (R445).
 
 ## R441
 
@@ -1705,3 +1761,47 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q333 O599.
 Council 2026-12-19, cyber-sdd#289 Q332, the Council's own option O603: "q332: what I mean is scope. That the system needs to know if a particuler ID has been used. We can review the reference ID to see how to make them unique, e.g. local `UC1`, and relative `../some-spec/readme.md#UC1`". Read as: a bare ID is local, naming an item of the citing spec file; an item of another spec is named by a reference relative to the citing file, `<relative path>#<ID>`, as an import names another module; and the project is the scope the registry covers, knowing every ID used and retired in every spec of the project. O597 and O598 were not chosen. ID uniqueness across the tree (cyber-sdd#289 Q315 O565, V2, R303) is not changed by this decision. An agent placed this, as a subagent, from UC29 and UC18, to check G23 and G18: the registry covers the project, holds every ID in use and retired in each of its spec files, and a command tells from it whether an ID has been used.
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q332 O603.
+
+## UC24.12
+
+Council 2026-12-19, cyber-sdd#289 Q335, the Council's own option O608: "how about taking python, java, or rust approach? The implements declares an alias which the reference can use as the key. then those reference becomes `<key>#<id>`". Read as: a bare ID is local (cyber-sdd#289 Q332 O603); a functional spec's `implements:` declares a key for each file it implements, and `<key>#<ID>` names that file's item; `parent#` stays a built-in key; relative references (cyber-sdd#289 Q331) still work; moving an implemented file rewrites only its path in the `implements:` record, and `<key>#<ID>` references stay as they are. O606 and O607 were not chosen. An agent placed this, as a subagent, as a path of UC24, from G21 and G18, with the Council's example taken from `src/spec/statement.spec.md`'s front matter written as a record.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q335 O608.
+
+## UC24.13
+
+Council 2026-12-19, cyber-sdd#289 Q336 O610: "q336: o610. The `implements` is a record, which requires key anyway." Read as: every `implements:` entry declares its key; `implements:` is a record from key to path, not a list. O609 was not chosen. An agent placed this, as a subagent, as a path of UC24, from G21 and G18.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q336 O610.
+
+## UC24.14
+
+Council 2026-12-19, cyber-sdd#289 Q337 O611: "q337: o611." Read as: a number after `#` always means an issue or pull request (R401); a declared key that is a feature folder name of the project is refused, unless it points to that same spec, so `x#R5` never means two things. O612 was not chosen. An agent placed this, as a subagent, as a path of UC24, from G21 and G18.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q337 O611.
+
+## UC24.15
+
+An agent placed this (assumed), as a subagent, as a path of UC24, from cyber-sdd#289 Q335 O608 ("`parent#` stays as a built-in key") and UC24.14: a declared key `parent` that names another spec would give `parent#` two meanings in that file, so it is refused as a feature folder name is (cyber-sdd#289 Q337 O611), unless it names the root design spec. Q339 asks the Council to confirm it, O613, or to choose O614. It is assumed.
+
+## R445
+
+Council 2026-12-19, cyber-sdd#289 Q335, the Council's own option O608: "how about taking python, java, or rust approach? The implements declares an alias which the reference can use as the key. then those reference becomes `<key>#<id>`". Read as: a bare ID is local (cyber-sdd#289 Q332 O603); a functional spec's `implements:` declares a key for each file it implements, and `<key>#<ID>` names that file's item; `parent#` stays a built-in key; relative references (cyber-sdd#289 Q331) still work; moving an implemented file rewrites only its path in the `implements:` record, and `<key>#<ID>` references stay as they are. O606 and O607 were not chosen. An agent placed this, as a subagent, from UC24.12, to check G21.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q335 O608.
+
+## R446
+
+Council 2026-12-19, cyber-sdd#289 Q336 O610: "q336: o610. The `implements` is a record, which requires key anyway." Read as: every `implements:` entry declares its key; `implements:` is a record from key to path, not a list. O609 was not chosen. An agent placed this, as a subagent, from UC24.13, to check G21 and G19: the check reports an `implements:` written the old way, as a list, as it reports any other malformed front matter, and the commands write only the record.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q336 O610.
+
+## R447
+
+Council 2026-12-19, cyber-sdd#289 Q337 O611: "q337: o611." Read as: a number after `#` always means an issue or pull request (R401); a declared key that is a feature folder name of the project is refused, unless it points to that same spec, so `x#R5` never means two things. O612 was not chosen. An agent placed this, as a subagent, from UC24.14, to check G21 and G19.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q337 O611.
+
+## R448
+
+An agent placed this (assumed), as a subagent, from UC24.15 and R447, to check G21, on cyber-sdd#289 Q335 O608: "`parent#` stays as a built-in key". Q339 asks the Council to confirm it, O613, or to choose O614. It is assumed.

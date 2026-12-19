@@ -121,7 +121,7 @@ This capability reads a project's spec set as a whole and holds its statements a
   <!-- ail sdd.from: G18, G19, cyber-sdd#289 Q265 O454, cyber-sdd#289 Q274 O473 -->
 - Inputs (induced) the statement's ID, or for a line that carries references but no ID, its address (R402); and the new text, the new state, or the reference to add or remove.
   <!-- ail sdd.from: G18, G19, cyber-sdd#289 F159 -->
-- Success (induced) the statement carries the change, its annotation and record entry agree with it, and every reference it carries that resolved before still resolves.
+- Success (induced) the statement carries the change, its annotation and record entry agree with it, and every reference it carries that resolved before still resolves, to the statement it resolved to before.
   <!-- ail sdd.from: G18, G19, cyber-sdd#289 Q281 O488 -->
 - Extensions:
   - UC20.1 (induced) the change adds a reference that does not resolve, or one that names the statement itself. The command refuses, names the reference, and changes no file.
@@ -142,6 +142,8 @@ This capability reads a project's spec set as a whole and holds its statements a
     <!-- ail id: UC20.8; sdd.from: G18, G19, cyber-sdd#289 F165 -->
   - UC20.9 (approved) the change adds a reference to a statement marked to be removed (UC21.12). The command refuses, names the cited statement and its mark, and changes no file.
     <!-- ail id: UC20.9; sdd.from: G18, G19, cyber-sdd#289 Q311 O555 -->
+  - UC20.10 (induced) the change removes or adds an item of a reference list, and a bare ID after it took its qualifier from it, or would take one from it (UC24.2), as R43 in `session#R42, R43` when `session#R42` is removed. Each such item is rewritten to keep naming the statement it named before, and the record entry names that rewrite too.
+    <!-- ail id: UC20.10; sdd.from: G18, G21, cyber-sdd#289 F226 -->
 
 ### UC21 (induced) — Remove a statement and repair its citers (A8)
 <!-- ail id: UC21; sdd.from: G20, G18; sdd.serves: G20, G18 -->
@@ -523,12 +525,14 @@ This capability reads a project's spec set as a whole and holds its statements a
 
 ### UC20
 
-- R310 (induced) when an agent updates a statement's text or state through the command, the statement's annotation and record entry agree with the change, and every reference it carries that resolved before still resolves.
+- R310 (induced) when an agent updates a statement's text or state through the command, the statement's annotation and record entry agree with the change, and every reference it carries that resolved before still resolves, to the statement it resolved to before.
   <!-- ail id: R310; sdd.from: UC20, cyber-sdd#289 Q281 O488; sdd.serves: G18, G19 -->
 - R311 (induced) when an agent adds a reference to a statement, the reference is added if it resolves and is not the statement's own ID; otherwise the command refuses it as R384 says, names it, and changes no file.
   <!-- ail id: R311; sdd.from: UC20.1, cyber-sdd#289 F168; sdd.serves: G18, G19 -->
 - R312 (induced) when an agent removes a reference the statement does not carry, the command says so and changes nothing.
   <!-- ail id: R312; sdd.from: UC20.2; sdd.serves: G18 -->
+- R471 (induced) when an agent removes a reference a statement carries through the command, the statement no longer carries it, its annotation and record entry agree with the change, and every other item of that reference list resolves as R470 says.
+  <!-- ail id: R471; sdd.from: UC20, UC20.10, cyber-sdd#289 F226; sdd.serves: G18, G21 -->
 - R313 (induced) when an update would break the statement form, the command refuses, says what is wrong, and changes no file.
   <!-- ail id: R313; sdd.from: UC20.3; sdd.serves: G18 -->
 - R314 (induced) when an update keeps a statement's ID, every statement that cites it is unchanged and still resolves.
@@ -697,8 +701,8 @@ This capability reads a project's spec set as a whole and holds its statements a
   <!-- ail id: R455; sdd.from: UC25, UC25.7, R357, cyber-sdd#289 F122, cyber-sdd#289 F172, cyber-sdd#289 Q340 O615, cyber-sdd#289 F222; sdd.serves: G18, G20 -->
 - R457 (approved) when a command rewrites a reference to name an item of the project's root design spec (R451, R452, R454, R463), which has no folder under `.agents/spec/` for the path form of R337 to name, the reference is written relative to the citing file (R435), never `parent#<ID>`: `parent#R282` carried by a statement moved from `spec-integrity` into its child `spec-integrity/registry` becomes `../../README.md#R282`, and a bare citation in `spec-integrity` of a statement moved to the root becomes `../README.md#<new ID>`.
   <!-- ail id: R457; sdd.from: UC25.11, UC30.13, cyber-sdd#289 F214, cyber-sdd#289 Q345 O628; sdd.serves: G18, G20, G21 -->
-- R470 (induced) when a command rewrites an item of a reference list (R315, R451, R452, R454, R456, R457, R458), every other item of that list resolves after the rewrite to the statement it resolved to before: an item the rewrite would newly qualify, or whose carried-forward qualifier (R338) it changes, is rewritten to keep naming that statement, and the citing statement's record paragraph names that rewrite too (parent#R282); a write that cannot keep such an item is refused, and no file changes (R320).
-  <!-- ail id: R470; sdd.from: UC25.12, UC21, R338, cyber-sdd#289 F224; sdd.serves: G18, G20, G21 -->
+- R470 (induced) when a command adds, rewrites, or drops an item of a reference list, as a removal with a successor does (R315, R367), a move of a statement (R436, R451 to R458), or an update that adds or removes a reference (R311, R471), every other item of that list resolves after the change to the statement it resolved to before: an item the change would newly qualify, or whose carried-forward qualifier (R338) it changes or removes, is rewritten to keep naming that statement, and the citing statement's record paragraph names that rewrite too (parent#R282); a write that cannot keep such an item is refused, and no file changes (R320).
+  <!-- ail id: R470; sdd.from: UC25.12, UC20.10, UC21, R338, R367, R453, cyber-sdd#289 F224, cyber-sdd#289 F225, cyber-sdd#289 F226; sdd.serves: G18, G20, G21 -->
 - R359 (approved) when the destination of a move of a design spec's statement is not a design spec of the source's project tree (R413), the command refuses and changes no file.
   <!-- ail id: R359; sdd.from: UC25.2, cyber-sdd#289 F105, cyber-sdd#289 Q315 O565, cyber-sdd#289 Q340 O615, cyber-sdd#289 F221; sdd.serves: G18 -->
 - R458 (induced) when an agent moves a statement of a functional spec to another functional spec of the project, its line, its annotation, its record entry, and for an `E` ID the decision-graph edge label that defines it are in the destination and gone from the source; it takes the next ID of its prefix in the destination (R365), and its old ID is retired in the source; each reference to it, a `sdd.from` or `sdd.serves` item, a row of the source's verdict record, or a test name, is rewritten to name it by its new ID: a bare item in the source, since a bare ID is local (R437), as a reference relative to the citing file (R435), a relative reference as R436 says, and a `<key>#<ID>` item as R456 says; its rows of the source's verdict record are in the destination's under its new ID and gone from the source's; each item it carries that would no longer resolve from the destination to what it resolved to before, as a bare ID of the source or a `<key>#<ID>` item whose key the destination does not declare for the same file, is rewritten as a reference relative to the destination (R435); the record paragraphs are written as R455 says; and the change is all-or-nothing as R320 says.

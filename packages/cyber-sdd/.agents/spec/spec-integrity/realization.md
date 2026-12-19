@@ -171,3 +171,4 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 - spec-integrity#R468
 - spec-integrity#R469
 - spec-integrity#R470
+- spec-integrity#R471

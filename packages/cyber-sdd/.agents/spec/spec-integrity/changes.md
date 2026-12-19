@@ -244,6 +244,8 @@ An agent revised its Success (induced), as a subagent, on cyber-sdd#289 Q281 O48
 
 An agent revised its Inputs (induced), as a subagent, on cyber-sdd#289 F159: a line that carries references but no ID is named by its address (R402). An agent added UC20.8, as a subagent, on cyber-sdd#289 F165: an update writes more than one file, the registry among them, so R320's all-or-nothing rule covers it.
 
+Council 2026-12-19, cyber-sdd#289 F226, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised its Success (induced): a reference that resolved before still resolves to the statement it resolved to before, not merely to some statement, since removing or adding an item of a list can re-qualify the bare IDs after it (UC24.2). An agent added UC20.10 (induced); see its entry.
+
 ## UC20.1
 
 An agent placed this (induced), as a subagent, as a failure path of UC20.
@@ -259,6 +261,10 @@ An agent placed this (induced), as a subagent, as a failure path of UC20.
 ## UC20.4
 
 An agent placed this (induced), as a subagent, as a failure path of UC20.
+
+## UC20.10
+
+Council 2026-12-19, cyber-sdd#289 F226, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a path of UC20, from G18 and G21: removing or adding a reference can change what the bare IDs after it name (UC24.2), as R43 in `session#R42, R43` becomes local when `session#R42` is removed; the update keeps each of them naming what it named before. G18 and G21 already settle the outcome, so no Council question was raised.
 
 ## UC21
 
@@ -533,6 +539,8 @@ An agent placed this (induced), as a subagent, from UC19.2, to check G17.
 An agent placed this (induced), as a subagent, from UC20, to check G18, G19.
 
 An agent revised this (induced), as a subagent, on cyber-sdd#289 Q281 O488 (cyber-sdd#289 F138): every reference the statement carries that resolved before still resolves, so an invalid reference it already carried does not block the update (R384).
+
+Council 2026-12-19, cyber-sdd#289 F226, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this (induced), as UC20's Success: each reference still resolves to the statement it resolved to before.
 
 ## R311
 
@@ -2179,3 +2187,9 @@ Council 2026-12-19, cyber-sdd#289 F220, on the Council's instruction of 2026-12-
 ## R470
 
 Council 2026-12-19, cyber-sdd#289 F224, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), from UC25.12, UC21 (R315's removal with a successor), and R338, to check G18, G20, and G21: a rewrite of one item of a reference list leaves every other item resolving to the statement it resolved to before, worded at the outcome level as R463 is for file moves. It states its own refusal under R320 instead of amending approved R384.
+
+Council 2026-12-19, cyber-sdd#289 F225 and F226, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this (induced) from a list of the rewrites it covers into the rule they share: any command that adds, rewrites, or drops an item of a reference list keeps every other item naming what it named, with the removal with a successor (R315, and R367's dropped duplicate), the move of a statement (R436, R451 to R458, a relative citer under R453 among them), and an update that adds or removes a reference (R311, R471) as cases. Settled by G18, G20, and G21, as F224 was; no Council question was raised.
+
+## R471
+
+Council 2026-12-19, cyber-sdd#289 F226, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), from UC20 and UC20.10, to check G18 and G21: no criterion covered removing a reference a statement carries (R312 covers only one it does not carry); the other items of the list resolve as R470 says.

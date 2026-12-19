@@ -38,6 +38,8 @@ Council 2026-12-19, cyber-sdd#289 Q320 O575, on cyber-sdd#289 F179: C9 holds the
 
 An agent added Q323 under Open questions, as a subagent: whether an unsettled connection keeps a design spec from being recorded ready, which R421 assumes. An agent added Q324 under Open questions, as a subagent, on cyber-sdd#289 F180: statements gone from the files that cite only each other are never retired under R405, and retiring them would change R405.
 
+Council 2026-12-19, cyber-sdd#289 Q323 O581 and cyber-sdd#289 Q324 O583: an agent removed Q323 and Q324 from Open questions, as a subagent, since both are answered (see R421, R405, and UC29.4). An agent added Q326 under Open questions, as a subagent: narrowing R405 to the statements the files hold leaves open whether the previous registry value a statement keeps under R395 counts as citing a statement removed by hand.
+
 ## G17
 
 Council 2026-12-19, an agent placed this (induced) on "the graph needs to be complete".
@@ -49,6 +51,10 @@ Council 2026-12-19, cyber-sdd#289 Q273 O471: the graph stores no history, but th
 An agent revised this (induced), as a subagent, on cyber-sdd#289 F136: the graph is complete for the reference kinds G22 covers in each of its increments, not for every kind at once.
 
 Council 2026-12-19, cyber-sdd#289 Q322, the Council's own direction: "All your questions is becuase of you are not using the Truss model. When adding this work, it should cause q318 issue to be fixed as the 2 features are connected." Read as: the graph is a Truss connection graph (K27); each reference is a connection between two nodes, statements or spec files, declared once and traversed from either end; a change to a statement unsettles each connection on it; the check reports each unsettled connection with both its ends for the agent or a judge to evaluate, never the command (cyber-sdd#289 Q280); one that holds is settled through a command, and one that is strained is discharged by amending either end, the repair direction being the agent's choice, and then settled; and the settled state does not depend on which end changed first (confluence). An agent revised this (induced), as a subagent: the graph is a connection graph (K27); every statement and every spec file is a node; every reference of the kinds G22 covers, and each spec's link to its parent's terms and each row of its table of children (cyber-sdd#289 Q319 O579), is a connection, declared once and traversed from either end, where it said an edge; and the current state it holds includes which connections are unsettled.
+
+Council 2026-12-19, cyber-sdd#289 Q325 O585: "ok". The statements that set up the Truss frame (G17, R419, R420, R422 to R425, R430, and UC31) place the Council's cyber-sdd#289 Q322 direction, so they are approved. O586 was not chosen. An agent set its state from induced to approved, as a subagent; its text is unchanged.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q325 O585.
 
 ## G18
 
@@ -1332,6 +1338,10 @@ Council 2026-12-19, cyber-sdd#289 Q305 O544, the Council's own option: "we can i
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q305 O544.
 
+Council 2026-12-19, cyber-sdd#289 Q324 O583: "ok". Read as: a connection exists only while its reference is in the files; a statement removed by hand takes its own references, its connections, with it, so only a statement still in the files can keep a removed statement in the registry; two statements removed by hand that cite only each other are retired in one update. O584 (R405 stands; the agent restores both statements, drops the reference between them, and removes each through the command) was not chosen. Q324 is answered and removed from Open questions. An agent narrowed this, as a subagent: "a statement in the files or in the registry" now reads "a statement the files hold", the removed statement's own references left the files with it so it keeps no other statement in the registry, and "once nothing does" now reads "once no statement the files hold cites it". It stays approved. Whether the previous registry value a statement the files hold keeps under R395 counts as citing is held as Q326.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q324 O583.
+
 ## R394
 
 Council 2026-12-19, cyber-sdd#289 Q294 O536 and cyber-sdd#289 Q298 O527: a command first writes the files' state into the registry when they and the registry differ and the files hold no invalid reference, retiring each ID the registry held that the files no longer hold (which also answers cyber-sdd#289 F157), then goes on. An agent placed this, as a subagent, from UC29, to check G23 and G18.
@@ -1425,6 +1435,10 @@ An agent placed this (assumed), as a subagent, from UC29.4, to check G23 and G18
 Council 2026-12-19, cyber-sdd#289 Q305 O544, the Council's own option: "we can introduce a `to-be-remove` state, which is a intermediate state that the skill side should clean up anything that reference to it so the reference can be removed. The cli check should report warning or error when the project has reference in this state." On the second case of Q305 (a statement whose references are all valid citing one the registry leaves out): "I think the second part doesn't exist. Why or how can you reference something not yet exist? You should go create that entry first". O542 and O543 were not chosen. Council 2026-12-19, cyber-sdd#289 Q306 O545: the mark is an annotation marker, `sdd.removing`, not a sixth state; the statement keeps its state. O546 (a sixth state on the line) was not chosen. An agent revised this, as a subagent, from (assumed) to (approved): the registry keeps a statement gone from the files while anything in the files or the registry still cites it, marked to be removed, and does not retire its ID as R394 retires the others; the next command that brings the registry up to date after nothing cites it retires the ID. The clause on a statement that cites one the registry leaves out is gone, as the second case needs no rule (see UC29).
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q305 O544.
+
+Council 2026-12-19, cyber-sdd#289 Q324 O583: "ok". Read as: a connection exists only while its reference is in the files; a statement removed by hand takes its own references, its connections, with it, so only a statement still in the files can keep a removed statement in the registry; two statements removed by hand that cite only each other are retired in one update. O584 (R405 stands; the agent restores both statements, drops the reference between them, and removes each through the command) was not chosen. Q324 is answered and removed from Open questions. An agent narrowed this, as a subagent: "a statement in the files or in the registry still cites it" now reads "a statement the files hold still cites it"; a statement gone from the files cites nothing, since its references left the files with it, so it keeps no other statement in the registry; and "once nothing cites it" now reads "once no statement the files hold cites it". It stays approved. Whether the previous registry value a statement the files hold keeps under R395 counts as citing is held as Q326.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q324 O583.
 
 ## UC21.12
 
@@ -1626,6 +1640,8 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q317 O580.
 
 An agent placed this (induced), as a subagent, as a path of UC29, on cyber-sdd#289 F180: within one registry update, the citers of a statement gone from the files are judged after that update's retirements, repeated until nothing changes, so A citing B, both removed by hand, both retire in one command.
 
+Council 2026-12-19, cyber-sdd#289 Q324 O583: "ok". Read as: a connection exists only while its reference is in the files; a statement removed by hand takes its own references, its connections, with it, so only a statement still in the files can keep a removed statement in the registry; two statements removed by hand that cite only each other are retired in one update. O584 (R405 stands; the agent restores both statements, drops the reference between them, and removes each through the command) was not chosen. Q324 is answered and removed from Open questions. An agent revised this (induced), as a subagent, to agree with UC29.4: statements removed by hand that cite each other, in a chain or a cycle, count as no one's citers, so both are retired in the same update; the repeated judging after each retirement is gone, since only the files, which the update does not change, hold citers.
+
 ## UC30.7
 
 Council 2026-12-19, cyber-sdd#289 Q317, on cyber-sdd#289 F176: "doesn't matter, it's all relations and connections." The Council's own option, O580: there are no spec kinds for the commands; a spec's link to its parent and its table of children are its connections, and the commands keep them current. O569 and O570 were not chosen. An agent placed this, as a subagent, as a path of UC30: a move that leaves a parent with no child, or gives one its first, keeps each table of children current.
@@ -1639,6 +1655,10 @@ An agent placed this (induced), as a subagent, as a path of UC30, on cyber-sdd#2
 ## UC31
 
 Council 2026-12-19, cyber-sdd#289 Q322, the Council's own direction: "All your questions is becuase of you are not using the Truss model. When adding this work, it should cause q318 issue to be fixed as the 2 features are connected." Read as: the graph is a Truss connection graph (K27); each reference is a connection between two nodes, statements or spec files, declared once and traversed from either end; a change to a statement unsettles each connection on it; the check reports each unsettled connection with both its ends for the agent or a judge to evaluate, never the command (cyber-sdd#289 Q280); one that holds is settled through a command, and one that is strained is discharged by amending either end, the repair direction being the agent's choice, and then settled; and the settled state does not depend on which end changed first (confluence). An agent placed this use case (induced), as a subagent, for A8: settle the connections a change unsettled, with its Trigger, Entry points, Inputs, and Success.
+
+Council 2026-12-19, cyber-sdd#289 Q325 O585: "ok". The statements that set up the Truss frame (G17, R419, R420, R422 to R425, R430, and UC31) place the Council's cyber-sdd#289 Q322 direction, so they are approved. O586 was not chosen. An agent set the state of the heading, the Trigger, the Inputs, and the Success from induced to approved, as a subagent; their text is unchanged. The Entry points, the delivery and not the frame, and the extensions UC31.1 to UC31.4 stay induced.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q325 O585, for its heading, Trigger, Inputs, and Success.
 
 ## UC31.1
 
@@ -1660,29 +1680,57 @@ An agent placed this (induced), as a subagent, as a failure path of UC31, as for
 
 Council 2026-12-19, cyber-sdd#289 Q322, the Council's own direction: "All your questions is becuase of you are not using the Truss model. When adding this work, it should cause q318 issue to be fixed as the 2 features are connected." Read as: the graph is a Truss connection graph (K27); each reference is a connection between two nodes, statements or spec files, declared once and traversed from either end; a change to a statement unsettles each connection on it; the check reports each unsettled connection with both its ends for the agent or a judge to evaluate, never the command (cyber-sdd#289 Q280); one that holds is settled through a command, and one that is strained is discharged by amending either end, the repair direction being the agent's choice, and then settled; and the settled state does not depend on which end changed first (confluence). An agent placed this (induced), as a subagent, from UC31 and the use cases of each command that changes a statement, to check G17, G23, and G18: each change unsettles each connection on the changed statement, a registry update that finds a statement changed by hand unsettles its connections the same way, and the registry holds the unsettled connections, current state only (G23).
 
+Council 2026-12-19, cyber-sdd#289 Q325 O585: "ok". The statements that set up the Truss frame (G17, R419, R420, R422 to R425, R430, and UC31) place the Council's cyber-sdd#289 Q322 direction, so they are approved. O586 was not chosen. An agent set its state from induced to approved, as a subagent; its text is unchanged.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q325 O585.
+
 ## R420
 
 Council 2026-12-19, cyber-sdd#289 Q322, the Council's own direction: "All your questions is becuase of you are not using the Truss model. When adding this work, it should cause q318 issue to be fixed as the 2 features are connected." Read as: the graph is a Truss connection graph (K27); each reference is a connection between two nodes, statements or spec files, declared once and traversed from either end; a change to a statement unsettles each connection on it; the check reports each unsettled connection with both its ends for the agent or a judge to evaluate, never the command (cyber-sdd#289 Q280); one that holds is settled through a command, and one that is strained is discharged by amending either end, the repair direction being the agent's choice, and then settled; and the settled state does not depend on which end changed first (confluence). An agent placed this (induced), as a subagent, from UC23.17, to check G19, G23, and G17.
+
+Council 2026-12-19, cyber-sdd#289 Q325 O585: "ok". The statements that set up the Truss frame (G17, R419, R420, R422 to R425, R430, and UC31) place the Council's cyber-sdd#289 Q322 direction, so they are approved. O586 was not chosen. An agent set its state from induced to approved, as a subagent; its text is unchanged.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q325 O585.
 
 ## R421
 
 An agent placed this (assumed), as a subagent, from UC23.17, to check G19: no Council decision says whether an unsettled connection blocks readiness; it follows the rule for a statement marked to be removed (R411, cyber-sdd#289 Q308 O549). Q323 asks the Council to confirm it.
 
+Council 2026-12-19, cyber-sdd#289 Q323 O581: "ok". An unsettled connection keeps a design spec from being recorded ready, and the readiness check names each one, so a change no one has evaluated never reads as ready. O582 (the check reports unsettled connections and readiness does not read them) was not chosen. An agent set its state from assumed to approved, as a subagent; its text is unchanged. Q323 is answered and removed from Open questions.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q323 O581.
+
 ## R422
 
 Council 2026-12-19, cyber-sdd#289 Q322, the Council's own direction: "All your questions is becuase of you are not using the Truss model. When adding this work, it should cause q318 issue to be fixed as the 2 features are connected." Read as: the graph is a Truss connection graph (K27); each reference is a connection between two nodes, statements or spec files, declared once and traversed from either end; a change to a statement unsettles each connection on it; the check reports each unsettled connection with both its ends for the agent or a judge to evaluate, never the command (cyber-sdd#289 Q280); one that holds is settled through a command, and one that is strained is discharged by amending either end, the repair direction being the agent's choice, and then settled; and the settled state does not depend on which end changed first (confluence). An agent placed this (induced), as a subagent, from UC31, to check G17 and G23: the agent settles a connection through an explicit command, and the command judges nothing (cyber-sdd#289 Q280).
+
+Council 2026-12-19, cyber-sdd#289 Q325 O585: "ok". The statements that set up the Truss frame (G17, R419, R420, R422 to R425, R430, and UC31) place the Council's cyber-sdd#289 Q322 direction, so they are approved. O586 was not chosen. An agent set its state from induced to approved, as a subagent; its text is unchanged.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q325 O585.
 
 ## R423
 
 Council 2026-12-19, cyber-sdd#289 Q322, the Council's own direction: "All your questions is becuase of you are not using the Truss model. When adding this work, it should cause q318 issue to be fixed as the 2 features are connected." Read as: the graph is a Truss connection graph (K27); each reference is a connection between two nodes, statements or spec files, declared once and traversed from either end; a change to a statement unsettles each connection on it; the check reports each unsettled connection with both its ends for the agent or a judge to evaluate, never the command (cyber-sdd#289 Q280); one that holds is settled through a command, and one that is strained is discharged by amending either end, the repair direction being the agent's choice, and then settled; and the settled state does not depend on which end changed first (confluence). An agent placed this (induced), as a subagent, from UC31 and UC31.2, to check G17 and G18: discharge amends either end, the repair direction (K27) being the agent's choice.
 
+Council 2026-12-19, cyber-sdd#289 Q325 O585: "ok". The statements that set up the Truss frame (G17, R419, R420, R422 to R425, R430, and UC31) place the Council's cyber-sdd#289 Q322 direction, so they are approved. O586 was not chosen. An agent set its state from induced to approved, as a subagent; its text is unchanged.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q325 O585.
+
 ## R424
 
 Council 2026-12-19, cyber-sdd#289 Q322, the Council's own direction: "All your questions is becuase of you are not using the Truss model. When adding this work, it should cause q318 issue to be fixed as the 2 features are connected." Read as: the graph is a Truss connection graph (K27); each reference is a connection between two nodes, statements or spec files, declared once and traversed from either end; a change to a statement unsettles each connection on it; the check reports each unsettled connection with both its ends for the agent or a judge to evaluate, never the command (cyber-sdd#289 Q280); one that holds is settled through a command, and one that is strained is discharged by amending either end, the repair direction being the agent's choice, and then settled; and the settled state does not depend on which end changed first (confluence). An agent placed this (induced), as a subagent, from UC31, to check G17 and G23: confluence (K27).
 
+Council 2026-12-19, cyber-sdd#289 Q325 O585: "ok". The statements that set up the Truss frame (G17, R419, R420, R422 to R425, R430, and UC31) place the Council's cyber-sdd#289 Q322 direction, so they are approved. O586 was not chosen. An agent set its state from induced to approved, as a subagent; its text is unchanged.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q325 O585.
+
 ## R425
 
 An agent placed this (induced), as a subagent, from UC31.1, to check G18, on cyber-sdd#289 Q322.
+
+Council 2026-12-19, cyber-sdd#289 Q325 O585: "ok". The statements that set up the Truss frame (G17, R419, R420, R422 to R425, R430, and UC31) place the Council's cyber-sdd#289 Q322 direction, so they are approved. O586 was not chosen. An agent set its state from induced to approved, as a subagent; its text is unchanged.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q325 O585.
 
 ## R426
 
@@ -1691,6 +1739,8 @@ An agent placed this (induced), as a subagent, from UC26.7, to check G18 and G21
 ## R427
 
 An agent placed this (induced), as a subagent, from UC29.5, to check G23 and G18, on cyber-sdd#289 F180: it reads R405's "still cites it" after the retirements of the same update, repeated to a fixed point, so the result does not depend on the order the statements are taken in; it does not change R405. A cycle of statements gone from the files, each citing the other, still keeps both under R405; Q324 asks the Council about it.
+
+Council 2026-12-19, cyber-sdd#289 Q324 O583: "ok". Read as: a connection exists only while its reference is in the files; a statement removed by hand takes its own references, its connections, with it, so only a statement still in the files can keep a removed statement in the registry; two statements removed by hand that cite only each other are retired in one update. O584 (R405 stands; the agent restores both statements, drops the reference between them, and removes each through the command) was not chosen. Q324 is answered and removed from Open questions. An agent revised this (induced), as a subagent, to agree with R405: only a statement the files hold counts as a citer of a statement gone from the files, so A and B removed by hand, in a chain or citing each other, are both retired in the same update; the repeat to a fixed point is gone, since the citers are only in the files, which the update does not change. The cycle that R405 kept is no longer kept.
 
 ## R428
 
@@ -1705,3 +1755,7 @@ An agent placed this (induced), as a subagent, from UC30.8, to check G18 and G22
 ## R430
 
 Council 2026-12-19, cyber-sdd#289 Q322, the Council's own direction: "All your questions is becuase of you are not using the Truss model. When adding this work, it should cause q318 issue to be fixed as the 2 features are connected." Read as: the graph is a Truss connection graph (K27); each reference is a connection between two nodes, statements or spec files, declared once and traversed from either end; a change to a statement unsettles each connection on it; the check reports each unsettled connection with both its ends for the agent or a judge to evaluate, never the command (cyber-sdd#289 Q280); one that holds is settled through a command, and one that is strained is discharged by amending either end, the repair direction being the agent's choice, and then settled; and the settled state does not depend on which end changed first (confluence). An agent placed this (induced), as a subagent, from UC31.3, to check G17 and G23.
+
+Council 2026-12-19, cyber-sdd#289 Q325 O585: "ok". The statements that set up the Truss frame (G17, R419, R420, R422 to R425, R430, and UC31) place the Council's cyber-sdd#289 Q322 direction, so they are approved. O586 was not chosen. An agent set its state from induced to approved, as a subagent; its text is unchanged.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q325 O585.

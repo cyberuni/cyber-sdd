@@ -15,8 +15,8 @@ This capability holds the references of the spec set as a complete graph of its 
 
 ## Goals
 
-- G17 (induced) The graph of the spec set is a connection graph (K27), complete for the reference kinds G22 covers in each of its increments: every statement and every spec file is a node, and every reference of those kinds, and each spec's link to its parent's terms and each row of its table of children (R413), is a connection between two nodes, declared once and traversed from either end. The graph holds the current state only, which of its connections are unsettled included, with no history and no lifecycle edge (N13).
-  <!-- ail id: G17; sdd.from: Council 2026-12-19, cyber-sdd#289 Q149 O370, cyber-sdd#289 Q155, cyber-sdd#289 Q273 O471, G22, cyber-sdd#289 F136, cyber-sdd#289 Q322, K27; sdd.serves: A1, A8 -->
+- G17 (approved) The graph of the spec set is a connection graph (K27), complete for the reference kinds G22 covers in each of its increments: every statement and every spec file is a node, and every reference of those kinds, and each spec's link to its parent's terms and each row of its table of children (R413), is a connection between two nodes, declared once and traversed from either end. The graph holds the current state only, which of its connections are unsettled included, with no history and no lifecycle edge (N13).
+  <!-- ail id: G17; sdd.from: Council 2026-12-19, cyber-sdd#289 Q149 O370, cyber-sdd#289 Q155, cyber-sdd#289 Q273 O471, G22, cyber-sdd#289 F136, cyber-sdd#289 Q322, K27, cyber-sdd#289 Q325 O585; sdd.serves: A1, A8 -->
 - G18 (approved) Every change to a spec, the creation, reading, update, and deletion of a statement or a reference, and the creation and removal of a spec file, design or functional, goes through a command line that keeps the graph valid, so no write leaves a spec in an invalid state.
   <!-- ail id: G18; sdd.from: cyber-sdd#289 Q153 O379, Council 2026-12-18, Council 2026-12-19, cyber-sdd#289 Q150, cyber-sdd#289 Q282 O490; sdd.serves: A1, A8 -->
 - G19 (approved) A check command says whether the graph is valid: no reference dangles, no statement cites itself, none cites a removed statement, and no reference list holds the same item twice; and it checks the functional specs (`*.spec.md`) as it does the design specs.
@@ -386,10 +386,10 @@ This capability holds the references of the spec set as a complete graph of its 
     <!-- ail id: UC29.2; sdd.from: G23, G18, cyber-sdd#289 F156, cyber-sdd#289 Q304 O540, cyber-sdd#289 Q303 O539 -->
   - UC29.3 (induced) the registry or a file was changed by another writer between the command's read and its write. The command writes nothing and names the file that changed (R364).
     <!-- ail id: UC29.3; sdd.from: G23, G18, cyber-sdd#289 F124 -->
-  - UC29.4 (approved) a statement the files no longer hold, as after a hand removal, is still cited by a statement in the files or in the registry. The registry keeps it, marked to be removed, and does not retire its ID while anything cites it; once nothing does, the next command retires it as UC29's Success says. So the registry never holds an invalid reference, and the check reports the marked statement with its citers (UC23.16).
-    <!-- ail id: UC29.4; sdd.from: G23, G18, cyber-sdd#289 Q303 O539, cyber-sdd#289 Q305 O544, cyber-sdd#289 Q306 O545 -->
-  - UC29.5 (induced) statements gone from the files cite each other in a chain, as A cites B and both were removed by hand. The command judges each such statement's citers after the retirements of the same update, and repeats until nothing changes: A, which nothing cites, is retired, and then B, which only A cited, is retired in the same update, so the result does not depend on the order the statements are taken in (R427).
-    <!-- ail id: UC29.5; sdd.from: G23, G18, cyber-sdd#289 F180, UC29.4 -->
+  - UC29.4 (approved) a statement the files no longer hold, as after a hand removal, is still cited by a statement the files hold. The registry keeps it, marked to be removed, and does not retire its ID while a statement the files hold cites it; its own references left the files with it, so it keeps no other statement in the registry. Once no statement the files hold cites it, the next command retires it as UC29's Success says. So the registry never holds an invalid reference, and the check reports the marked statement with its citers (UC23.16).
+    <!-- ail id: UC29.4; sdd.from: G23, G18, cyber-sdd#289 Q303 O539, cyber-sdd#289 Q305 O544, cyber-sdd#289 Q306 O545, cyber-sdd#289 Q324 O583 -->
+  - UC29.5 (induced) statements gone from the files cite each other, as A cites B, or A and B cite each other, and both were removed by hand. Neither counts as a citer of the other, since each one's references left the files with it (UC29.4), so both are retired in the same update, and the result does not depend on the order the statements are taken in (R427).
+    <!-- ail id: UC29.5; sdd.from: G23, G18, cyber-sdd#289 F180, UC29.4, cyber-sdd#289 Q324 O583 -->
 
 ### UC30 (induced) — Move or rename a spec file or folder (A8)
 <!-- ail id: UC30; sdd.from: G18, G20, G22, cyber-sdd#289 Q313 O562; sdd.serves: G18, G20, G22 -->
@@ -420,17 +420,17 @@ This capability holds the references of the spec set as a complete graph of its 
   - UC30.8 (induced) the spec moved is a functional spec, or a spec file that a functional spec's `implements:` names, as a design spec's `README.md` in a moved folder. A moved functional spec's own `implements:` and `tests:` paths are rewritten to name the same files from its new path, and each `implements:` path that named the moved file names its new path.
     <!-- ail id: UC30.8; sdd.from: G18, G20, G22, cyber-sdd#289 F175, cyber-sdd#289 Q313 O562 -->
 
-### UC31 (induced) — Settle the connections a change unsettled (A8)
-<!-- ail id: UC31; sdd.from: G17, G18, G23, cyber-sdd#289 Q322, K27; sdd.serves: G17, G18, G23 -->
+### UC31 (approved) — Settle the connections a change unsettled (A8)
+<!-- ail id: UC31; sdd.from: G17, G18, G23, cyber-sdd#289 Q322, K27, cyber-sdd#289 Q325 O585; sdd.serves: G17, G18, G23 -->
 
-- Trigger (induced) a change to a statement, its creation, update, renumbering, move, mark to be removed, or removal, or a reference rewritten, unsettled each connection on it, and the agent evaluates each one, or has a judge evaluate it, whether its relation holds.
-  <!-- ail sdd.from: G17, G18, G23, cyber-sdd#289 Q322, K27 -->
+- Trigger (approved) a change to a statement, its creation, update, renumbering, move, mark to be removed, or removal, or a reference rewritten, unsettled each connection on it, and the agent evaluates each one, or has a judge evaluate it, whether its relation holds.
+  <!-- ail sdd.from: G17, G18, G23, cyber-sdd#289 Q322, K27, cyber-sdd#289 Q325 O585 -->
 - Entry points (induced) the package's `sdd` command line and the `spec-controller` skill's script, which give the same result for the same input (R342) (primary).
   <!-- ail sdd.from: G17, G18, G23, cyber-sdd#289 Q265 O454 -->
-- Inputs (induced) the unsettled connection, named by its two ends, and for one that is strained, the amendment to the end the agent chooses to repair.
-  <!-- ail sdd.from: G17, G18, G23, cyber-sdd#289 Q322 -->
-- Success (induced) each connection the agent found holding is settled through the command; each one found strained is discharged by amending one of its ends through the commands, the end being the agent's choice (the repair direction), and is then settled; the command evaluates no connection (N16); and the state the graph settles into is the same whichever end of a connection changed first.
-  <!-- ail sdd.from: G17, G18, G23, cyber-sdd#289 Q322, cyber-sdd#289 Q280, K27 -->
+- Inputs (approved) the unsettled connection, named by its two ends, and for one that is strained, the amendment to the end the agent chooses to repair.
+  <!-- ail sdd.from: G17, G18, G23, cyber-sdd#289 Q322, cyber-sdd#289 Q325 O585 -->
+- Success (approved) each connection the agent found holding is settled through the command; each one found strained is discharged by amending one of its ends through the commands, the end being the agent's choice (the repair direction), and is then settled; the command evaluates no connection (N16); and the state the graph settles into is the same whichever end of a connection changed first.
+  <!-- ail sdd.from: G17, G18, G23, cyber-sdd#289 Q322, cyber-sdd#289 Q280, K27, cyber-sdd#289 Q325 O585 -->
 - Extensions:
   - UC31.1 (induced) the connection the agent names is not unsettled, or its two ends are connected by no reference. The command says so and changes nothing.
     <!-- ail id: UC31.1; sdd.from: G17, G18, G23, cyber-sdd#289 Q322 -->
@@ -607,10 +607,10 @@ This capability holds the references of the spec set as a complete graph of its 
   <!-- ail id: R410; sdd.from: UC23.16, cyber-sdd#289 Q305 O544, cyber-sdd#289 Q306 O545, cyber-sdd#289 Q308 O549; sdd.serves: G19, G23 -->
 - R411 (approved) while a design spec holds a statement marked to be removed, in its file (R406) or in the registry (R405), its readiness (parent K14) is not recorded: the readiness check reports the spec not ready and names each such statement.
   <!-- ail id: R411; sdd.from: UC23.16, cyber-sdd#289 Q308 O549; sdd.serves: G19 -->
-- R420 (induced) when a connection is unsettled (R419), the check reports it with both its ends, each with its kind, file, and line, for the agent or a judge to evaluate; the check does not evaluate it, the unsettled connection by itself does not make the check's outcome not valid, and the repository's verify script passes on it.
-  <!-- ail id: R420; sdd.from: UC23.17, cyber-sdd#289 Q322, cyber-sdd#289 Q280; sdd.serves: G19, G23, G17 -->
-- R421 (assumed) while a design spec holds an end of an unsettled connection (R419), its readiness (parent K14) is not recorded: the readiness check reports the spec not ready and names each such connection with both its ends.
-  <!-- ail id: R421; sdd.from: UC23.17; sdd.serves: G19 -->
+- R420 (approved) when a connection is unsettled (R419), the check reports it with both its ends, each with its kind, file, and line, for the agent or a judge to evaluate; the check does not evaluate it, the unsettled connection by itself does not make the check's outcome not valid, and the repository's verify script passes on it.
+  <!-- ail id: R420; sdd.from: UC23.17, cyber-sdd#289 Q322, cyber-sdd#289 Q280, cyber-sdd#289 Q325 O585; sdd.serves: G19, G23, G17 -->
+- R421 (approved) while a design spec holds an end of an unsettled connection (R419), its readiness (parent K14) is not recorded: the readiness check reports the spec not ready and names each such connection with both its ends.
+  <!-- ail id: R421; sdd.from: UC23.17, cyber-sdd#289 Q323 O581; sdd.serves: G19 -->
 
 ### UC24
 
@@ -678,10 +678,10 @@ This capability holds the references of the spec set as a complete graph of its 
   <!-- ail id: R396; sdd.from: UC29, cyber-sdd#289 Q295 O520, cyber-sdd#289 Q303 O539; sdd.serves: G23, G20 -->
 - R397 (approved) when the registry cannot be read, as when it is corrupt, a command that changes the spec set refuses, names the registry, and changes no file.
   <!-- ail id: R397; sdd.from: UC29.2, cyber-sdd#289 F156, cyber-sdd#289 Q304 O540; sdd.serves: G23, G18 -->
-- R405 (approved) when a command brings the registry up to date and a statement the registry holds is gone from the files while a statement in the files or in the registry still cites it, the registry keeps it, marked to be removed, and does not retire its ID as R394 retires the others; once nothing cites it, the next command that brings the registry up to date retires its ID; so the registry never holds an invalid reference.
-  <!-- ail id: R405; sdd.from: UC29.4, cyber-sdd#289 Q303 O539, cyber-sdd#289 Q305 O544, cyber-sdd#289 Q306 O545; sdd.serves: G23, G18 -->
-- R427 (induced) when a command brings the registry up to date (R394, R405), it judges whether anything still cites a statement gone from the files after the retirements of that same update, and repeats until nothing changes: when A cites B and both were removed by hand, A, which nothing cites, is retired, and then B, which only A cited, is retired in the same update; so the registry the update leaves does not depend on the order in which the statements are taken.
-  <!-- ail id: R427; sdd.from: UC29.5, cyber-sdd#289 F180; sdd.serves: G23, G18 -->
+- R405 (approved) when a command brings the registry up to date and a statement the registry holds is gone from the files while a statement the files hold still cites it, the registry keeps it, marked to be removed, and does not retire its ID as R394 retires the others; a statement gone from the files cites nothing, since its references left the files with it, so it keeps no other statement in the registry; once no statement the files hold cites it, the next command that brings the registry up to date retires its ID; so the registry never holds an invalid reference.
+  <!-- ail id: R405; sdd.from: UC29.4, cyber-sdd#289 Q303 O539, cyber-sdd#289 Q305 O544, cyber-sdd#289 Q306 O545, cyber-sdd#289 Q324 O583; sdd.serves: G23, G18 -->
+- R427 (induced) when a command brings the registry up to date (R394, R405), only a statement the files hold counts as a citer of a statement gone from the files: when A cites B, or A and B cite each other, and both were removed by hand, both are retired in that same update; so the registry the update leaves does not depend on the order in which the statements are taken.
+  <!-- ail id: R427; sdd.from: UC29.5, cyber-sdd#289 F180, cyber-sdd#289 Q324 O583; sdd.serves: G23, G18 -->
 
 ### UC30
 
@@ -696,21 +696,20 @@ This capability holds the references of the spec set as a complete graph of its 
 
 ### UC31
 
-- R419 (induced) when a command creates, updates, renumbers, moves, marks to be removed, or removes a statement, or rewrites a reference, each connection on that statement, each reference that cites it and each it carries, is unsettled, and so is each connection whose reference the command rewrote; when a command brings the registry up to date (R394) and a statement's value there changes, as after a hand edit, each connection on it is unsettled the same way; the registry holds each unsettled connection, by its two ends, until the agent settles it or the reference that makes it is gone; and the command evaluates none of them (N16).
-  <!-- ail id: R419; sdd.from: UC31, UC18, UC20, UC21, UC22, UC25, UC29, UC30, cyber-sdd#289 Q322, cyber-sdd#289 Q280, K27; sdd.serves: G17, G23, G18 -->
-- R422 (induced) when the agent directs the command to settle an unsettled connection, the command settles it, so the registry no longer holds it unsettled and the check no longer reports it, and changes no spec file; the command does not judge whether the connection's relation holds (N16, R343).
-  <!-- ail id: R422; sdd.from: UC31, cyber-sdd#289 Q322, cyber-sdd#289 Q280; sdd.serves: G17, G23 -->
-- R423 (induced) a strained connection is discharged by amending one of its ends through the commands, either end, as the agent chooses; the amendment unsettles each connection on the amended statement, the discharged one among them (R419), and the agent then settles each as R422 says.
-  <!-- ail id: R423; sdd.from: UC31, UC31.2, cyber-sdd#289 Q322, K27; sdd.serves: G17, G18 -->
-- R424 (induced) a change to either end of a connection unsettles it the same way, and settling holds no record of which end changed, so the state the registry holds once every unsettled connection is settled does not depend on which end changed first.
-  <!-- ail id: R424; sdd.from: UC31, cyber-sdd#289 Q322, K27; sdd.serves: G17, G23 -->
-- R425 (induced) when the agent directs the command to settle a connection that is not unsettled, or names two ends that no reference connects, the command says so and changes nothing.
-  <!-- ail id: R425; sdd.from: UC31.1, cyber-sdd#289 Q322; sdd.serves: G18 -->
-- R430 (induced) when the reference that makes an unsettled connection is removed before the connection is settled, as when the agent repairs a citer of a statement marked to be removed (R406), the connection is gone: the registry no longer holds it and the check does not report it.
-  <!-- ail id: R430; sdd.from: UC31.3, cyber-sdd#289 Q322, UC21.12; sdd.serves: G17, G23 -->
+- R419 (approved) when a command creates, updates, renumbers, moves, marks to be removed, or removes a statement, or rewrites a reference, each connection on that statement, each reference that cites it and each it carries, is unsettled, and so is each connection whose reference the command rewrote; when a command brings the registry up to date (R394) and a statement's value there changes, as after a hand edit, each connection on it is unsettled the same way; the registry holds each unsettled connection, by its two ends, until the agent settles it or the reference that makes it is gone; and the command evaluates none of them (N16).
+  <!-- ail id: R419; sdd.from: UC31, UC18, UC20, UC21, UC22, UC25, UC29, UC30, cyber-sdd#289 Q322, cyber-sdd#289 Q280, K27, cyber-sdd#289 Q325 O585; sdd.serves: G17, G23, G18 -->
+- R422 (approved) when the agent directs the command to settle an unsettled connection, the command settles it, so the registry no longer holds it unsettled and the check no longer reports it, and changes no spec file; the command does not judge whether the connection's relation holds (N16, R343).
+  <!-- ail id: R422; sdd.from: UC31, cyber-sdd#289 Q322, cyber-sdd#289 Q280, cyber-sdd#289 Q325 O585; sdd.serves: G17, G23 -->
+- R423 (approved) a strained connection is discharged by amending one of its ends through the commands, either end, as the agent chooses; the amendment unsettles each connection on the amended statement, the discharged one among them (R419), and the agent then settles each as R422 says.
+  <!-- ail id: R423; sdd.from: UC31, UC31.2, cyber-sdd#289 Q322, K27, cyber-sdd#289 Q325 O585; sdd.serves: G17, G18 -->
+- R424 (approved) a change to either end of a connection unsettles it the same way, and settling holds no record of which end changed, so the state the registry holds once every unsettled connection is settled does not depend on which end changed first.
+  <!-- ail id: R424; sdd.from: UC31, cyber-sdd#289 Q322, K27, cyber-sdd#289 Q325 O585; sdd.serves: G17, G23 -->
+- R425 (approved) when the agent directs the command to settle a connection that is not unsettled, or names two ends that no reference connects, the command says so and changes nothing.
+  <!-- ail id: R425; sdd.from: UC31.1, cyber-sdd#289 Q322, cyber-sdd#289 Q325 O585; sdd.serves: G18 -->
+- R430 (approved) when the reference that makes an unsettled connection is removed before the connection is settled, as when the agent repairs a citer of a statement marked to be removed (R406), the connection is gone: the registry no longer holds it and the check does not report it.
+  <!-- ail id: R430; sdd.from: UC31.3, cyber-sdd#289 Q322, UC21.12, cyber-sdd#289 Q325 O585; sdd.serves: G17, G23 -->
 
 ## Open questions
 
 - Q320: (kept open by the Council's choice, cyber-sdd#289 Q320 O575) C9 of the criteria: this spec holds several specs' worth of use cases and criteria. Its split into a reference-resolution child and an interim-registry child (cyber-sdd#289 Q301 O532) is made with the built commands as their first real use (cyber-sdd#289 Q314 O563), so the spec stays whole until then.
-- Q323: Does an unsettled connection keep a design spec from being recorded ready (R421), as a statement marked to be removed does (R411)? O581 (recommended): yes, the readiness check reports the spec not ready and names each unsettled connection, so a change no one has evaluated never reads as ready. O582: no, the check reports the unsettled connections and readiness does not read them. It is assumed.
-- Q324: Two statements gone from the files that cite only each other, as when A cites B and B cites A and both were removed by hand, keep each other in the registry under R405, since a statement in the registry still cites each, so neither is ever retired, and the agent cannot repair a citer the files no longer hold. Retiring them would change R405 (approved), which keeps a statement while a statement in the registry cites it. O583 (recommended): a statement gone from the files counts as a citer only while a statement the files hold reaches it through citations, directly or through other kept statements, so such a cycle is retired in one update (R427). O584: R405 stands as it is; the agent restores both statements to the files, drops the reference between them through the update command, and removes each through the command.
+- Q326: A statement the files hold that keeps its previous registry value because it holds an invalid reference (R395) can cite, in that kept value, a statement removed by hand that its text in the files no longer cites. Under R405, as cyber-sdd#289 Q324 O583 narrowed it, a statement the files hold keeps a removed statement in the registry; but under "a connection exists only while its reference is in the files", the kept value's reference is no connection, the removed statement's ID is retired, and the registry would hold a reference to a retired ID, against R395 and UC29's Success (both approved). O587 (recommended): a statement the files hold cites what the registry keeps for it as well as what its text cites, so the removed statement stays marked until that citer is repaired, and R405 is read that way. O588: only a reference in the files counts; the removed statement's ID is retired, and the citer's kept value drops its reference to it, which changes R395's "keeps its previous registry value".

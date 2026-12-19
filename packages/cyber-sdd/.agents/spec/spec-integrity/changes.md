@@ -78,6 +78,8 @@ Council 2026-12-19, cyber-sdd#289 Q350 O637 (cyber-sdd#289 F228), the Council's 
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q350 O637.
 
+Council 2026-12-19, cyber-sdd#289 F229, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent corrected the Q350 O637 wording, which read strictly dropped the duplicates Q286 O498 already covered (a decision or issue item, a file, or a dossier item written twice): the same item is a statement in any form (Q350 O637) or any other item written alike (Q286 O498). This adds nothing either decision did not settle, so no Council question was raised. Still approved by the Council 2026-12-19, cyber-sdd#289 Q286 O498 and Q350 O637.
+
 ## G20
 
 An agent placed this (induced) on the Council's decisions cyber-sdd#289 Q145 and cyber-sdd#289 Q151 O374: cite the removed ID's successor, drop only when there is none.
@@ -257,6 +259,8 @@ An agent placed this (induced), as a subagent, as a failure path of UC20.
 ## UC20.2
 
 An agent placed this (induced), as a subagent, as a failure path of UC20.
+
+Council 2026-12-19, cyber-sdd#289 F231, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this (induced): after Q350 O637 an add matches by the item named (R348), so a removal does too; a reference the statement carries in another form counts as carried.
 
 ## UC20.3
 
@@ -558,9 +562,13 @@ An agent revised this (induced), as a subagent, on cyber-sdd#289 F168: the refus
 
 Council 2026-12-19, cyber-sdd#289 F227, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this (induced), to check G21: R470 kept the other items of a list naming what they named, but nothing said where an added reference goes or that it resolves there to what the agent named. The added reference is read on its own (R437) and never takes a qualifier from an item before it (R338), as the writer had to do by hand when it reordered `(R282, R317)` to `(R317, parent#R282)`; the annotation and record entry agree with an add, as R471 says for a removal. How the command places or qualifies the item is left to the build. Settled by G21 and R437; no Council question was raised.
 
+Council 2026-12-19, cyber-sdd#289 F231, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this (induced), on round 13's note: "is not the statement's own ID" compared text, while UC20.1 and R304 say "names the statement itself"; it now says it does not name the statement itself in any form (R374). The outcome is unchanged, since R384 already refused a self-citation in another form.
+
 ## R312
 
 An agent placed this (induced), as a subagent, from UC20.2, to check G18.
+
+Council 2026-12-19, cyber-sdd#289 F231, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this (induced), as UC20.2.
 
 ## R313
 
@@ -1094,6 +1102,8 @@ Council 2026-12-19, cyber-sdd#289 F205, on the Council's instruction of 2026-12-
 
 Council 2026-12-19, cyber-sdd#289 Q350 O637 (cyber-sdd#289 F228), the Council's words: "o637. they are the same." An agent revised this (induced): a list holds the successor when it holds any form that names it; the rewrite keeps the item the list already held, so the write changes as little as it can.
 
+Council 2026-12-19, cyber-sdd#289 F230, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this (induced): the item the list already held is rewritten as R470 says when it is a bare ID that took its qualifier from the dropped item, as `session#R42, R43` becoming `session#R43`; R367 and R470 otherwise disagree.
+
 ## UC22.7
 
 An agent placed this (induced), as a subagent, as a failure path of UC22, on cyber-sdd#289 F120: it mirrors UC21.6 and UC25.4.
@@ -1121,6 +1131,8 @@ Council 2026-12-19, cyber-sdd#289 Q286 O498: G19 now names a duplicate item as i
 Council 2026-12-19, cyber-sdd#289 F205, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent rewrote, as a subagent, the reference `R282, R282` to `parent#R282, parent#R282`: a bare ID names an item of the citing file only (R437, cyber-sdd#289 Q332 O603), and an item of the parent is cited `parent#<ID>` (R386), where the space form `parent R295` is no way to write a reference (cyber-sdd#289 Q341 O617). The reference names the same item as before; text and state are otherwise unchanged. The example still holds one item twice.
 
 Council 2026-12-19, cyber-sdd#289 Q350 O637 (cyber-sdd#289 F228), the Council's words: "o637. they are the same." An agent revised this (induced): two items that name the same statement in different forms are the same item, as `parent#R282, ../README.md#R282` in a child of the root.
+
+Council 2026-12-19, cyber-sdd#289 F229, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this (induced) as G19, with the example `cyber-sdd#289 F108, cyber-sdd#289 F108`.
 
 ## UC23.11
 
@@ -1204,6 +1216,8 @@ Council 2026-12-19, cyber-sdd#289 F205, on the Council's instruction of 2026-12-
 
 Council 2026-12-19, cyber-sdd#289 Q350 O637 (cyber-sdd#289 F228), the Council's words: "o637. they are the same." An agent revised this (induced): the same item as R374 says; the list keeps the successor in the form it already held, so the write changes as little as it can.
 
+Council 2026-12-19, cyber-sdd#289 F230, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this (induced), as UC21.9: the kept form is rewritten as R470 says when dropping the other item would change what it names.
+
 ## R369
 
 An agent placed this (induced), as a subagent, from UC21, to check G18, G20, G22, on cyber-sdd#289 Q278 O484.
@@ -1231,6 +1245,8 @@ Council 2026-12-19, cyber-sdd#289 Q286 O498: G19 now names a duplicate item as i
 Council 2026-12-19, cyber-sdd#289 Q350 O637 (cyber-sdd#289 F228), the Council's words: "o637. they are the same." An agent revised this: two items are the same when they resolve to the same statement, whatever form each is written in; this criterion is the one place that defines it, and R348 and R367 link to it. O638 was not chosen.
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q350 O637.
+
+Council 2026-12-19, cyber-sdd#289 F229, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent corrected this as G19: any other item written alike is the same item too (Q286 O498). Still approved by the Council 2026-12-19, cyber-sdd#289 Q350 O637.
 
 ## R375
 
@@ -2217,3 +2233,5 @@ Council 2026-12-19, cyber-sdd#289 F225 and F226, on the Council's instruction of
 ## R471
 
 Council 2026-12-19, cyber-sdd#289 F226, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), from UC20 and UC20.10, to check G18 and G21: no criterion covered removing a reference a statement carries (R312 covers only one it does not carry); the other items of the list resolve as R470 says.
+
+Council 2026-12-19, cyber-sdd#289 F231, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this (induced): the agent may name the reference in any form that names the item the list holds (R374), and the held item is removed.

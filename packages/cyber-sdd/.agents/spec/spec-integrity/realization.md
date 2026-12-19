@@ -13,8 +13,10 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 
 - The package's `sdd` command line and the `spec-controller` skill's script both call the same module, which the check reuses, so the two entry points give the same result for the same input (R342).
 - The script sits beside `rules.mjs`.
-- The same resolver serves the commands and the check, so an item the check accepts is one a command accepts (R341).
-- Every edit is computed in memory and the whole result is checked before any file is written, so a failure found before writing begins leaves every file as it was (R320, R325, R360).
+- One shared resolver serves the commands, the check, and the spec's validation (`validate`, V2), so an item one accepts is one each of the others accepts (R341; cyber-sdd#289 Q291). Fan-out for the build: the resolution that `src/spec/resolve.spec.md` specifies, and parent R295 states, moves onto this shared resolver; the build changes that functional spec, and parent R295 is left to a directed change.
+- Every edit is computed in memory and the whole result is checked before any file is written, so a failure found before writing begins leaves every file as it was (R320). The registry is written in the same step (R391).
+- The registry is one JSON file for each project, the folder holding `.agents/spec/` (cyber-sdd#289 Q289 O504, Q290); it sits in that `.agents/spec/` folder. It holds the current statements, the references between them, and the retired IDs, and no other history (G23). It is an interim mechanism until the AIL syntax tree of N18 makes references first-class; then it is removed.
+- The check reads the files, resolves them through the shared resolver, and compares the result with the registry to report each difference with the registry's prior value (R388) and, for an invalid reference, what it resolved to before (R363). `sync` writes the files' state into the registry only when it is valid (R389); the first `sync` of a project seeds the retired IDs from the IDs the git history shows removed, as `rules.mjs next-id` reads them now (R393).
 - The statements are modeled as the datums of [DNA](https://github.com/cyberuni/dna) (cyber-sdd#289 Q149 O370).
 
 ## Untraced
@@ -41,7 +43,6 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 - spec-integrity#R322
 - spec-integrity#R323
 - spec-integrity#R324
-- spec-integrity#R325
 - spec-integrity#R326
 - spec-integrity#R327
 - spec-integrity#R328
@@ -60,24 +61,17 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 - spec-integrity#R341
 - spec-integrity#R342
 - spec-integrity#R343
-- spec-integrity#R344
 - spec-integrity#R345
-- spec-integrity#R346
-- spec-integrity#R347
 - spec-integrity#R348
 - spec-integrity#R349
 - spec-integrity#R350
 - spec-integrity#R351
-- spec-integrity#R352
 - spec-integrity#R353
 - spec-integrity#R354
 - spec-integrity#R355
 - spec-integrity#R356
 - spec-integrity#R357
-- spec-integrity#R358
 - spec-integrity#R359
-- spec-integrity#R360
-- spec-integrity#R361
 - spec-integrity#R362
 - spec-integrity#R363
 - spec-integrity#R364
@@ -87,8 +81,6 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 - spec-integrity#R368
 - spec-integrity#R369
 - spec-integrity#R370
-- spec-integrity#R371
-- spec-integrity#R372
 - spec-integrity#R373
 - spec-integrity#R374
 - spec-integrity#R375
@@ -98,5 +90,14 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 - spec-integrity#R379
 - spec-integrity#R380
 - spec-integrity#R381
-- spec-integrity#R382
 - spec-integrity#R383
+- spec-integrity#R384
+- spec-integrity#R385
+- spec-integrity#R386
+- spec-integrity#R387
+- spec-integrity#R388
+- spec-integrity#R389
+- spec-integrity#R390
+- spec-integrity#R391
+- spec-integrity#R392
+- spec-integrity#R393

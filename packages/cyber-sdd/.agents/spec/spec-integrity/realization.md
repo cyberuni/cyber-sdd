@@ -148,3 +148,6 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 - spec-integrity#R428
 - spec-integrity#R429
 - spec-integrity#R430
+- spec-integrity#R431
+- spec-integrity#R432
+- spec-integrity#R433

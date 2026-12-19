@@ -54,6 +54,8 @@ Record before 2026-12-18: (approved, revised by the Council, P30, 2026-11-30, an
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q230 O354, Q231 O357, O362, Q233; revised by the Council 2026-12-13, Q214 O11)
 
+An agent revised this, as a subagent, on cyber-sdd#289 F182. The change that placed spec-integrity R411 (cyber-sdd#289 Q308 O549: a spec holding a statement marked `sdd.removing` is not recorded ready) and spec-integrity R421 (cyber-sdd#289 Q323 O581: nor one holding an end of an unsettled connection) unsettled their connection to this term, which named four conditions of readiness. Judge round 6 evaluated it strained (cyber-sdd#289 F182). It is discharged on this end under cyber-sdd#289 Q322, the Council's own direction: "All your questions is becuase of you are not using the Truss model. When adding this work, it should cause q318 issue to be fixed as the 2 features are connected." (as cyber-sdd#289 Q318 O571 discharged R282's connection to spec-integrity G20). The connection was not declared: R411 and R421 named K14 in their text, but no `sdd.from` or `sdd.serves` item linked them; it is declared now by K14 in the `sdd.from` of R411 and R421, a missing connection found outside the run. The term now says that, whichever sections the change touched, a spec is also not ready while a statement of it is marked to be removed or is an end of an unsettled connection. It stays (directed): the Council directs it.
+
 ## K15
 
 Record before 2026-12-18: (approved, the Council 2026-12-13, plan P8: "Lift the producer and judge definitions out of the draft `criteria-governance.md` into the root design spec")
@@ -571,6 +573,8 @@ Record before 2026-12-18: (directed, the Council 2026-12-18, cyber-sdd#289 Q113 
 Revised by an agent 2026-12-19 (induced; it was directed, the session sets it back), on cyber-sdd#289 Q146 O364 and cyber-sdd#289 Q150: the check command of spec-integrity runs the resolution on the design specs and the functional specs alike. Serves G19.
 
 Set back to directed by the session 2026-12-19, cyber-sdd#289 Q153 O379: the Council approved the amendment ("ok").
+
+An agent revised this, as a subagent, on cyber-sdd#289 F181. The change to spec-integrity R385 and UC24.9 by cyber-sdd#289 Q319 O579, which resolve a bare ID through the chain of connections between each design spec and its parent, to any ancestor up to the root and any descendant at any depth, unsettled its connection to this statement, which resolved a bare ID only to the spec, its parent, or its children, while spec-integrity R341 requires the spec's validation to resolve as the commands do. Judge round 6 evaluated it strained (cyber-sdd#289 F181). It is discharged on this end under cyber-sdd#289 Q322, the Council's own direction: "All your questions is becuase of you are not using the Truss model. When adding this work, it should cause q318 issue to be fixed as the 2 features are connected." (as cyber-sdd#289 Q318 O571 discharged R282's connection to spec-integrity G20). The connection was not declared: spec-integrity says it carries out this statement, but no `sdd.from` or `sdd.serves` item linked spec-integrity R385 and this statement; it is declared now by `R295` in R385's `sdd.serves`, a missing connection found outside the run. A bare ID now resolves to an item of the spec, or of a design spec it reaches through that chain. It stays (directed): the Council directs it.
 
 ## R288
 

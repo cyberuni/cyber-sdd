@@ -5,7 +5,7 @@
 (approved) The Council and every agent change the spec set only through a complete graph of its statements and references, so no change leaves a reference broken.
   <!-- ail sdd.from: cyber-sdd#289 Q153 O379, Council 2026-12-18, Council 2026-12-19, cyber-sdd#289 Q149 O370, cyber-sdd#289 Q150, cyber-sdd#289 Q152 O378 -->
 
-Terms K1 to K11 and K13 are in the parent, [SDD](../README.md), and hold here. A cited statement not defined here, such as R282 or R295, is the parent's. This spec carries out R282 and R295 for the agents that write specs. It is the first feature to cover every change to a spec.
+Terms parent#K1 to parent#K11 and parent#K13 are in the parent, [SDD](../README.md), and hold here. A bare ID names an item of this file; an item of the parent is cited `parent#<ID>`, as parent#R282. This spec carries out parent#R282 and parent#R295 for the agents that write specs. It is the first feature to cover every change to a spec.
 
 ## What
 
@@ -23,8 +23,8 @@ This capability reads a project's spec set as a whole and holds its statements a
   <!-- ail id: G19; sdd.from: cyber-sdd#289 Q153 O379, Council 2026-12-19, cyber-sdd#289 Q146 O364, cyber-sdd#289 Q150, cyber-sdd#289 Q286 O498; sdd.serves: A1, A8 -->
 - G20 (induced) No reference is left citing a removed statement: each is repaired to cite the statement's successor, renumbered or replaced, or, when there is none, its citer is repaired before the removal completes.
   <!-- ail id: G20; sdd.from: cyber-sdd#289 Q145, cyber-sdd#289 Q151 O374, Council 2026-12-19, cyber-sdd#289 Q155, cyber-sdd#289 Q273 O471, cyber-sdd#289 Q307 O547, cyber-sdd#289 F188; sdd.serves: A1, A8 -->
-- G21 (approved) A reference names what the author means: a feature's design spec can be named by the feature's name, a bare ID that follows a qualified ID in the same reference list names an item of the same spec as that qualified ID (in `session/README.md R42, R43`, R43 is session's R43), any other bare ID names an item of the citing file only, and a functional spec names an item of a file it implements by the key its `implements:` declares for that file, as `ctl#E60`, never by a bare ID.
-  <!-- ail id: G21; sdd.from: cyber-sdd#289 Q153 O379, cyber-sdd#289 Q152 O378, cyber-sdd#289 Q154 O381, cyber-sdd#289 Q154 O383, cyber-sdd#289 Q332 O603, cyber-sdd#289 Q335 O608, cyber-sdd#289 Q336 O610; sdd.serves: A1, A8 -->
+- G21 (approved) A reference names what the author means: a feature's design spec can be named by the feature's name, a bare ID that follows a qualified ID in the same reference list names an item of the same spec as that qualified ID (in `session#R42, R43`, R43 is session's R43), any other bare ID names an item of the citing file only, and a functional spec names an item of a file it implements by the key its `implements:` declares for that file, as `ctl#E60`, never by a bare ID.
+  <!-- ail id: G21; sdd.from: cyber-sdd#289 Q153 O379, cyber-sdd#289 Q152 O378, cyber-sdd#289 Q154 O381, cyber-sdd#289 Q154 O383, cyber-sdd#289 Q332 O603, cyber-sdd#289 Q335 O608, cyber-sdd#289 Q336 O610, cyber-sdd#289 Q341 O617; sdd.serves: A1, A8 -->
 - G22 (approved) Every reference in the spec set is covered by the graph and none is invalid. The first increment covers the `sdd.from` and `sdd.serves` reference edges and the references outside the spec files that cite a statement's ID, which are the test names that cite criterion IDs, the `verdicts.md` rows, and the realization keys (`<feature>#R<n>` headings and Untraced lines); the other reference kinds (edge-legend cites, qualified IDs in prose, file links, decisions) follow.
   <!-- ail id: G22; sdd.from: cyber-sdd#289 Q153 O379, Council 2026-12-19, cyber-sdd#289 Q155, cyber-sdd#289 Q278 O484; sdd.serves: A1, A8 -->
 - G23 (approved) A registry for each project holds the graph's current state, its statements, its references, and the IDs retired from it, and no other history, until an AIL syntax tree replaces it (N18). The check judges the files as they are, and reports each place where they and the registry disagree.
@@ -36,14 +36,14 @@ This capability reads a project's spec set as a whole and holds its statements a
   <!-- ail id: N11; sdd.from: cyber-sdd#289 Q269 O462, cyber-sdd#289 Q271 O466, Council 2026-12-19 -->
 - N12 (approved) Moving the graph out of cyber-sdd now, to [cyber-agentkit](https://github.com/cyber-uni/cyber-agentkit), its long-term home. It is built here for now to get it working.
   <!-- ail id: N12; sdd.from: cyber-sdd#289 Q153 O379, Council 2026-12-19, cyber-sdd#289 Q149 O370, cyber-sdd#289 Q153, cyber-sdd#289 Q274 O473, cyber-sdd#289 Q279; sdd.serves: A1, A8 -->
-- N13 (approved) Keeping a history of removed or renumbered statements in the graph, or any lifecycle edge between them. The graph checks the current state only; the record entries of `changes.md` are outside the graph and keep naming a removed ID and what replaced it (R282, R317).
+- N13 (approved) Keeping a history of removed or renumbered statements in the graph, or any lifecycle edge between them. The graph checks the current state only; the record entries of `changes.md` are outside the graph and keep naming a removed ID and what replaced it (R317, parent#R282).
   <!-- ail id: N13; sdd.from: cyber-sdd#289 Q153 O379, Council 2026-12-19, cyber-sdd#289 Q155, cyber-sdd#289 Q273 O471; sdd.serves: A1, A8 -->
 - N14 (approved) An adopt command that takes in a hand edit that bypassed the command. The check reports the edit and the agent repairs it with the update, remove, or renumber command.
   <!-- ail id: N14; sdd.from: cyber-sdd#289 Q267 O458; sdd.serves: A1, A8 -->
 - N15 (approved) Detecting an ID reused for a different statement. The check of V3 against git stays the guard against reusing an ID.
   <!-- ail id: N15; sdd.from: cyber-sdd#289 Q268 O460, cyber-sdd#289 Q279; sdd.serves: A1, A8 -->
 - N16 (approved) Judging whether a citer still fits after the text of a cited statement changes, or any other judgment of a statement's content. The agent makes that judgment and then makes the right command call (N11, R343).
-  <!-- ail id: N16; sdd.from: cyber-sdd#289 Q280, ../../.research/spec-integrity/conclusion.md, N11, R343; sdd.serves: A1, A8 -->
+  <!-- ail id: N16; sdd.from: cyber-sdd#289 Q280, ../../../../../.research/spec-integrity/conclusion.md, N11, R343; sdd.serves: A1, A8 -->
 - N17 (approved) Covering G22's later increments in this spec's criteria. The reference kinds outside the first increment are the edge-legend cites, the qualified IDs in prose, the bare IDs in prose (such as the `(R342)` in a use case's Entry points), the file links other than those the commands keep current, and the decision IDs; no criterion here requires the commands or the check to cover them. The file links the commands keep current are a spec's link to its parent's terms, the rows of a table of children (R413, R438), and a functional spec's `implements:` and `tests:` paths (R440).
   <!-- ail id: N17; sdd.from: cyber-sdd#289 Q283 O492, cyber-sdd#289 F147, G22, cyber-sdd#289 Q317, cyber-sdd#289 F175; sdd.serves: A1, A8 -->
 - N18 (approved) An AIL syntax tree in which references are first-class nodes. It is a later feature, built with SDD, and it removes the registry of G23.
@@ -78,16 +78,16 @@ This capability reads a project's spec set as a whole and holds its statements a
     <!-- ail id: UC18.1; sdd.from: G18, G17 -->
   - UC18.2 (induced) the line the agent gives breaks the statement form (no state, no source, or an annotation key the form does not allow). The command refuses, says what is wrong, and changes no file.
     <!-- ail id: UC18.2; sdd.from: G18, G17 -->
-  - UC18.3 (induced) the agent asks for an ID that was used before and removed. The command refuses it, as V3 requires, and offers the next ID of its prefix (R303): it never offers or accepts an ID V3 would flag. V3 is the home of the rule.
-    <!-- ail id: UC18.3; sdd.from: G18, G17, cyber-sdd#289 F130, cyber-sdd#289 Q290, cyber-sdd#289 F146, cyber-sdd#289 F157 -->
+  - UC18.3 (induced) the agent asks for an ID that was used before and removed in the spec file it names. The command refuses it, as V3 requires, and offers the next ID of its prefix (R303): it never offers or accepts an ID V3 would flag. V3 is the home of the rule.
+    <!-- ail id: UC18.3; sdd.from: G18, G17, cyber-sdd#289 F130, cyber-sdd#289 Q290, cyber-sdd#289 F146, cyber-sdd#289 F157, cyber-sdd#289 Q334 O604, cyber-sdd#289 F207 -->
   - UC18.4 (induced) the spec file or the section the agent names does not exist. The command refuses, names what is missing, and changes no file.
     <!-- ail id: UC18.4; sdd.from: G18, G17, cyber-sdd#289 F108 -->
   - UC18.5 (induced) a file the change writes, the spec file or another, was changed by another writer between the command's read and its write. The command writes no file and names the file that changed.
     <!-- ail id: UC18.5; sdd.from: G18, G17, cyber-sdd#289 F124 -->
   - UC18.6 (induced) the agent asks for an ID that a statement of the spec file it names holds now, design or functional (R385), as an `E` ID a functional spec already holds. The command refuses it, names the statement that holds it, offers the next ID of its prefix (R303, R365), and changes no file.
     <!-- ail id: UC18.6; sdd.from: G18, G17, cyber-sdd#289 F164, cyber-sdd#289 Q315 O565, cyber-sdd#289 F200, cyber-sdd#289 Q334 O604 -->
-  - UC18.7 (approved) the agent asks for an ID that no statement holds and none held, but that is not the next ID of its prefix. The command refuses it, offers the next ID (R303), and changes no file.
-    <!-- ail id: UC18.7; sdd.from: G18, G17, cyber-sdd#289 F164, cyber-sdd#289 Q304 O540 -->
+  - UC18.7 (approved) the agent asks for an ID that no statement of the spec file it names holds or held, but that is not the next ID of its prefix. The command refuses it, offers the next ID (R303), and changes no file.
+    <!-- ail id: UC18.7; sdd.from: G18, G17, cyber-sdd#289 F164, cyber-sdd#289 Q304 O540, cyber-sdd#289 Q334 O604, cyber-sdd#289 F207 -->
   - UC18.8 (induced) the change cannot be completed for one file it writes, the registry among them, or would leave an invalid reference. A failure found before writing begins leaves every file as it was, and the command names the file. A failure during the writes is not undone: the command reports which files it wrote, and the check reports any invalid reference left.
     <!-- ail id: UC18.8; sdd.from: G18, G17, cyber-sdd#289 F165 -->
   - UC18.9 (approved) a reference the statement carries names a statement marked to be removed (UC21.12). The command refuses, names the cited statement and its mark, and changes no file.
@@ -152,7 +152,7 @@ This capability reads a project's spec set as a whole and holds its statements a
   <!-- ail sdd.from: G20, G18, cyber-sdd#289 Q265 O454, cyber-sdd#289 Q274 O473 -->
 - Inputs (induced) the statement's ID, and its successor's ID (the one it was replaced by) or the word none.
   <!-- ail sdd.from: G20, G18 -->
-- Success (induced) the statement, its annotation, and its record entry are gone and its ID is retired; when a successor is named, each `sdd.from` and `sdd.serves` item that cited it now cites the successor, each citing statement's record entry names the removed ID and what replaced it (R282), and each test name, `verdicts.md` row, and realization key outside the spec files that cites it cites the successor too (R369); when none is named, the removal is made only once nothing cites it (UC21.12), and its own `verdicts.md` row and realization key go with it (R369); and the change is made in every file it touches, or in none when it is refused before any file is written (R320).
+- Success (induced) the statement, its annotation, and its record entry are gone and its ID is retired; when a successor is named, each `sdd.from` and `sdd.serves` item that cited it now cites the successor, each citing statement's record entry names the removed ID and what replaced it (parent#R282), and each test name, `verdicts.md` row, and realization key outside the spec files that cites it cites the successor too (R369); when none is named, the removal is made only once nothing cites it (UC21.12), and its own `verdicts.md` row and realization key go with it (R369); and the change is made in every file it touches, or in none when it is refused before any file is written (R320).
   <!-- ail sdd.from: G20, G18, cyber-sdd#289 Q266 O455, cyber-sdd#289 Q274 O473, cyber-sdd#289 Q278 O484, cyber-sdd#289 Q307 O547 -->
 - Extensions:
   - UC21.1 (induced) the successor named does not resolve, or is the statement being removed, or is itself removed. The command refuses and changes no file.
@@ -167,9 +167,9 @@ This capability reads a project's spec set as a whole and holds its statements a
     <!-- ail id: UC21.5; sdd.from: G20, G18 -->
   - UC21.6 (induced) the statement holds others: a use case with its extensions, or a heading over criteria. The command refuses, names what it holds, and changes no file.
     <!-- ail id: UC21.6; sdd.from: G20, G18, cyber-sdd#289 F108 -->
-  - UC21.8 (approved) a citation is a range of IDs and the removed ID lies inside it without being an end, such as R3 in `R1 to R5`. The range is left as it is: it resolves by its two ends (parent R295).
+  - UC21.8 (approved) a citation is a range of IDs and the removed ID lies inside it without being an end, such as R3 in `R1 to R5`. The range is left as it is: it resolves by its two ends (parent#R295).
     <!-- ail id: UC21.8; sdd.from: G20, G18, cyber-sdd#289 Q275 O475, cyber-sdd#289 Q279, cyber-sdd#289 Q284 O494 -->
-  - UC21.9 (induced) the removal names a successor and a citing list already holds it, as `G20, R282` when G20 is removed with R282 as its successor. The rewrite leaves one item in that list, `R282`.
+  - UC21.9 (induced) the removal names a successor and a citing list already holds it, as `G20, parent#R282` when G20 is removed with parent#R282 as its successor. The rewrite leaves one item in that list, `parent#R282`.
     <!-- ail id: UC21.9; sdd.from: G20, G18, cyber-sdd#289 F123 -->
   - UC21.10 (induced) a file the change writes was changed by another writer between the command's read and its write. The command writes no file and names the file that changed.
     <!-- ail id: UC21.10; sdd.from: G20, G18, cyber-sdd#289 F124 -->
@@ -185,17 +185,17 @@ This capability reads a project's spec set as a whole and holds its statements a
 ### UC22 (induced) — Renumber a statement (A8)
 <!-- ail id: UC22; sdd.from: G20, G18; sdd.serves: G20, G18 -->
 
-- Trigger (induced) an agent moves a statement to a new ID, as the tidy of steer does (N5).
+- Trigger (induced) an agent moves a statement to a new ID, as the tidy of steer does (parent#N5).
   <!-- ail sdd.from: G20, G18 -->
 - Entry points (induced) the package's `sdd` command line and the `spec-controller` skill's script, which give the same result for the same input (R342) (primary).
   <!-- ail sdd.from: G20, G18, cyber-sdd#289 Q265 O454, cyber-sdd#289 Q274 O473 -->
 - Inputs (induced) the statement's ID and the new ID.
   <!-- ail sdd.from: G20, G18 -->
-- Success (induced) the statement carries the new ID in its line, annotation, and record entry, and every citation of the old ID, in every spec, cites the new one, except a range that holds the old ID without it being an end, which is left as it is (UC22.8); each citing statement's record entry names the old ID and what replaced it (R282); and each test name, `verdicts.md` row, and realization key outside the spec files that cites the old ID cites the new one (R370).
+- Success (induced) the statement carries the new ID in its line, annotation, and record entry, and every citation of the old ID, in every spec, cites the new one, except a range that holds the old ID without it being an end, which is left as it is (UC22.8); each citing statement's record entry names the old ID and what replaced it (parent#R282); and each test name, `verdicts.md` row, and realization key outside the spec files that cites the old ID cites the new one (R370).
   <!-- ail sdd.from: G20, G18, cyber-sdd#289 Q276 O479, cyber-sdd#289 F122, cyber-sdd#289 Q278 O484 -->
 - Extensions:
-  - UC22.1 (induced) the new ID is in use, or was used before and removed (V3). The command refuses and changes no file.
-    <!-- ail id: UC22.1; sdd.from: G20, G18 -->
+  - UC22.1 (induced) the new ID is in use in the statement's spec file, or was used there before and removed (V3). The command refuses and changes no file.
+    <!-- ail id: UC22.1; sdd.from: G20, G18, cyber-sdd#289 Q334 O604, cyber-sdd#289 F207 -->
   - UC22.2 (approved) the ID is an end of a cited range. The command refuses and names the range, as UC21.3 does; the caller then directs the rewrite through update.
     <!-- ail id: UC22.2; sdd.from: G20, G18, cyber-sdd#289 Q270 O464, cyber-sdd#289 Q279 -->
   - UC22.3 (approved) the change cannot be completed for one citing file, or would leave an invalid reference. A failure found before writing begins leaves every file as it was, and the command names the file. A failure during the writes is not undone: the command reports which files it wrote, and the check reports any invalid reference left.
@@ -241,7 +241,7 @@ This capability reads a project's spec set as a whole and holds its statements a
     <!-- ail id: UC23.8; sdd.from: G19, G22, G23, cyber-sdd#289 F108 -->
   - UC23.9 (induced) a spec file's statement form or annotation is broken, so the check cannot read the file as statements. It reports the file and the line, and does not report the set valid.
     <!-- ail id: UC23.9; sdd.from: G19, G22, G23, cyber-sdd#289 F125 -->
-  - UC23.10 (induced) one list holds the same item twice, as `R282, R282`. It is reported as an invalid reference with its file and line.
+  - UC23.10 (induced) one list holds the same item twice, as `parent#R282, parent#R282`. It is reported as an invalid reference with its file and line.
     <!-- ail id: UC23.10; sdd.from: G19, G22, G23, cyber-sdd#289 F123 -->
   - UC23.11 (induced) a realization key, a `verdicts.md` row, or a test name cites an ID that names no statement. It is reported with its file and line.
     <!-- ail id: UC23.11; sdd.from: G19, G22, G23, cyber-sdd#289 Q278 O484 -->
@@ -249,8 +249,8 @@ This capability reads a project's spec set as a whole and holds its statements a
     <!-- ail id: UC23.12; sdd.from: G19, G22, G23, cyber-sdd#289 Q293 O514, cyber-sdd#289 Q294 O536, cyber-sdd#289 Q299 O528, cyber-sdd#289 Q303 O539 -->
   - UC23.13 (induced) the project has no registry yet. The check judges the files as they are, says that no registry exists, and reports no difference.
     <!-- ail id: UC23.13; sdd.from: G19, G22, G23, cyber-sdd#289 Q290 -->
-  - UC23.14 (approved) an ID labels two items of one spec file (R385, V2). The check reports each item with its file and line, and its outcome is not valid. The same ID in two spec files of the project is not a duplicate. A line that lists IDs moved elsewhere, as V9 treats one (`Q65, Q66 moved to the parent`), labels no item.
-    <!-- ail id: UC23.14; sdd.from: G19, G22, G23, cyber-sdd#289 Q297 O523, cyber-sdd#289 F153, cyber-sdd#289 F154, cyber-sdd#289 F155, cyber-sdd#289 Q315 O565, cyber-sdd#289 Q334 O604 -->
+  - UC23.14 (approved) an ID labels two items of one spec file (R385, R444). The check reports each item with its file and line, and its outcome is not valid. The same ID in two spec files of the project is not a duplicate. A line that lists IDs moved elsewhere, as V9 treats one (`Q65, Q66 moved to the parent`), labels no item.
+    <!-- ail id: UC23.14; sdd.from: G19, G22, G23, cyber-sdd#289 Q297 O523, cyber-sdd#289 F153, cyber-sdd#289 F154, cyber-sdd#289 F155, cyber-sdd#289 Q315 O565, cyber-sdd#289 Q334 O604, cyber-sdd#289 F206 -->
   - UC23.15 (approved) the registry cannot be read, as when it is corrupt. The check names the registry and its outcome is not valid; it still reports each invalid reference the files hold.
     <!-- ail id: UC23.15; sdd.from: G19, G22, G23, cyber-sdd#289 F156, cyber-sdd#289 Q304 O540 -->
   - UC23.16 (approved) a statement is marked to be removed: in its spec file, by a removal that named no successor (UC21.12), or in the registry, after a hand removal (UC29.4). The check reports it as a warning with each citer that remains, or as ready for the second removal when none remains; the warning by itself leaves the check's outcome valid, so verify passes on it, and a design spec that holds such a statement is not recorded ready.
@@ -268,10 +268,10 @@ This capability reads a project's spec set as a whole and holds its statements a
 - Success (induced) the item resolves to the statement its author means, or is refused as ambiguous with a request for a qualifier.
   <!-- ail sdd.from: G21, G18 -->
 - Extensions:
-  - UC24.1 (approved) the item is written `<path>#<ID>`, as `session#R42` or `spec-integrity/registry#R394`, the form realization keys use (parent R195, R254), where the part after the `#` is a statement ID (a prefix and a number) and the path is the design spec's folder under `.agents/spec/`, at any depth (`spec-integrity/registry` for `spec-integrity/registry/README.md`); the last folder name alone, as `registry#R394`, names the same design spec when no other design spec of the project has a folder of that name. It resolves to that ID in that design spec, and the `#` tells it from a bare ID and from a path.
+  - UC24.1 (approved) the item is written `<path>#<ID>`, as `session#R42` or `spec-integrity/registry#R394`, the form realization keys use (parent#R195, parent#R254), where the part after the `#` is a statement ID (a prefix and a number) and the path is the design spec's folder under `.agents/spec/`, at any depth (`spec-integrity/registry` for `spec-integrity/registry/README.md`); the last folder name alone, as `registry#R394`, names the same design spec when no other design spec of the project has a folder of that name. It resolves to that ID in that design spec, and the `#` tells it from a bare ID and from a path.
     <!-- ail id: UC24.1; sdd.from: G21, G18, cyber-sdd#289 Q277 O480, cyber-sdd#289 F139, cyber-sdd#289 F152, cyber-sdd#289 Q316 O567 -->
-  - UC24.2 (induced) a bare ID follows an ID qualified by a spec or a feature in the same list, as in `session/README.md R42, R43`. It names an item of the same spec as the qualified one. A decision or issue qualifier, as in `cyber-sdd#289 Q280`, does not carry forward to a bare ID after it.
-    <!-- ail id: UC24.2; sdd.from: G21, G18, cyber-sdd#289 F140, cyber-sdd#289 Q154 O381 -->
+  - UC24.2 (induced) a bare ID follows a qualified ID in the same list, as `R43` in `session#R42, R43`. It names an item of the same spec file as the qualified one. The qualifiers that carry forward are a relative path, as in `../session/README.md#R42, R43` (UC24.10); a design spec's folder path or last folder name, as in `session#R42, R43` (UC24.1); `parent#`, as in `parent#R42, R43` (UC24.5, UC24.8); and in a functional spec a key its `implements:` declares, as in `ctl#E60, E61` (UC24.12). A decision or issue qualifier, as in `cyber-sdd#289 Q280`, does not carry forward to a bare ID after it.
+    <!-- ail id: UC24.2; sdd.from: G21, G18, cyber-sdd#289 F140, cyber-sdd#289 Q154 O381, cyber-sdd#289 Q341 O617, cyber-sdd#289 F211 -->
   - UC24.3 (approved) a bare ID in a functional spec is also an ID of a file its `implements:` declares. It names the citing file's item, and is not refused as ambiguous; a bare ID never names an item of an `implements:` file, which is named `<key>#<ID>` (UC24.12), and one that names no item of the citing file does not resolve.
     <!-- ail id: UC24.3; sdd.from: G21, G18, cyber-sdd#289 Q335 O608 -->
   - UC24.4 (approved) the part after the `#` is a statement ID, and the path before the `#` names no design spec of the project, or is a last folder name that more than one design spec of the project has. It is refused and the candidates are named.
@@ -280,10 +280,10 @@ This capability reads a project's spec set as a whole and holds its statements a
     <!-- ail id: UC24.5; sdd.from: G21, G18, cyber-sdd#289 F139, cyber-sdd#289 Q316 O567 -->
   - UC24.6 (approved) the item names something outside the citing file's project. It is written qualified by where it lives, as `cyber-sdd#289 Q280`; an item with no such qualifier resolves only within the project.
     <!-- ail id: UC24.6; sdd.from: G21, G18, cyber-sdd#289 Q289 O504 -->
-  - UC24.7 (induced) the part after the `#` is a number, as in `cyber-sdd#289`. The item is an issue or pull request reference, `<repository>#<number>`, checked by its form (parent R295), and it is not refused as a feature that matches no folder. A feature folder with the same name as the repository changes nothing: the form decides.
+  - UC24.7 (induced) the part after the `#` is a number, as in `cyber-sdd#289`. The item is an issue or pull request reference, `<repository>#<number>`, checked by its form (parent#R295), and it is not refused as a feature that matches no folder. A feature folder with the same name as the repository changes nothing: the form decides.
     <!-- ail id: UC24.7; sdd.from: G21, G18, cyber-sdd#289 F152 -->
   - UC24.8 (induced) the item is written `parent#<ID>` in a file that belongs to no design spec below the root: a file of the root design spec's folder, as the root realization's key `## parent#R6`, or a file outside `.agents/spec/`, as a functional spec's `**serves:** parent#R36`. `parent` names the project's root design spec.
-    <!-- ail id: UC24.8; sdd.from: G21, G18, cyber-sdd#289 F139, R195, R286 -->
+    <!-- ail id: UC24.8; sdd.from: G21, G18, cyber-sdd#289 F139, parent#R195, parent#R286 -->
   - UC24.10 (approved) the item is written relative to the citing file, beginning `./` or `../`, as `./child/README.md#R5` or `../README.md#R195`: a path to a spec file followed by `#` and a statement ID, or a path to a file. It resolves from the citing file's folder, as an import statement's relative path does: to that ID in the spec file the path names, or to the file. A path that names no file, or an ID that names no statement of that file, does not resolve.
     <!-- ail id: UC24.10; sdd.from: G21, G18, cyber-sdd#289 Q331, cyber-sdd#289 Q313 O562 -->
   - UC24.11 (approved) the item is a bare statement ID that no qualified ID before it in the list qualifies (UC24.2). It is local: it names an item of the citing spec file only, and in a functional spec never one of a file its `implements:` declares (UC24.3). An item of another spec is named by a reference relative to the citing file, `<relative path>#<ID>` (UC24.10), as an import names another module, by the design spec's path (UC24.1), by `parent#` (UC24.5, UC24.8), or in a functional spec by a key its `implements:` declares (UC24.12). A bare ID that names no item of the citing file does not resolve.
@@ -294,8 +294,8 @@ This capability reads a project's spec set as a whole and holds its statements a
     <!-- ail id: UC24.13; sdd.from: G21, G18, cyber-sdd#289 Q336 O610 -->
   - UC24.14 (approved) a key a functional spec's `implements:` declares is the last folder name of a design spec of the project, as `session`, and its path names another spec. The key is refused, so `session#R5` never names two things in that file; a key whose path names that same design spec is accepted. A number after the `#` still makes the item an issue or pull request reference (UC24.7).
     <!-- ail id: UC24.14; sdd.from: G21, G18, cyber-sdd#289 Q337 O611 -->
-  - UC24.15 (assumed) a key a functional spec's `implements:` declares is `parent`. It is refused unless its path names the root design spec, the spec `parent#` names in that file (UC24.8), so `parent#` keeps one meaning.
-    <!-- ail id: UC24.15; sdd.from: G21, G18, cyber-sdd#289 Q335 O608, UC24.14 -->
+  - UC24.15 (approved) a key a functional spec's `implements:` declares is `parent`. It is refused unless its path names the root design spec, the spec `parent#` names in that file (UC24.8), so `parent#` keeps one meaning.
+    <!-- ail id: UC24.15; sdd.from: G21, G18, cyber-sdd#289 Q335 O608, UC24.14, cyber-sdd#289 Q339 O613 -->
 
 ### UC25 (induced) — Move a statement to another spec (A8)
 <!-- ail id: UC25; sdd.from: G18, G20, cyber-sdd#289 F105; sdd.serves: G18, G20 -->
@@ -306,13 +306,13 @@ This capability reads a project's spec set as a whole and holds its statements a
   <!-- ail sdd.from: G18, G20, cyber-sdd#289 F105, cyber-sdd#289 Q265 O454, cyber-sdd#289 Q274 O473 -->
 - Inputs (induced) the statement's ID and the spec it moves to.
   <!-- ail sdd.from: G18, G20, cyber-sdd#289 F105 -->
-- Success (induced) the statement, its annotation, and its record entry are in the destination spec and gone from the source; its ID is unchanged; every qualified reference that named the source spec for it now names the destination; each bare citation of it that would no longer resolve, as one in the source when the destination is the source's sibling, now names the destination by its path, `<destination path>#<ID>` (UC24.1); every other reference to it still resolves; each reference the moved statement carries resolves from the destination to what it resolved to before, rewritten when it would not (UC25.7); each citing statement whose reference was rewritten has a record paragraph naming the old reference and the new one (R282); each `verdicts.md` row and realization key for it is with the destination and gone from the source (R376); and the change is made in every file it touches, or in none when it is refused before any file is written.
-  <!-- ail sdd.from: G18, G20, cyber-sdd#289 F105, cyber-sdd#289 F122, cyber-sdd#289 Q278 O484, cyber-sdd#289 F162, cyber-sdd#289 Q316 O567, cyber-sdd#289 F172 -->
+- Success (approved) the statement, its annotation, and its record entry are in the destination spec and gone from the source; it takes the next ID of its prefix in the destination (R303), and its old ID is retired in the source; every reference to it, a `sdd.from` or `sdd.serves` item, a realization key, a `verdicts.md` row, or a test name, is rewritten to name it by its new ID in the destination, as an editor updates every use of a moved name: each bare citation of it in the source, since a bare ID is local (UC24.11), now names the destination by its path, `<destination path>#<new ID>` (UC24.1), and each qualified reference that named the source spec for it now names the destination; each reference the moved statement carries resolves from the destination to what it resolved to before, rewritten when it would not (UC25.7); each citing statement whose reference was rewritten has a record paragraph naming the old reference and the new one (parent#R282); each `verdicts.md` row and realization key for it is with the destination and gone from the source (R376); and the change is made in every file it touches, or in none when it is refused before any file is written.
+  <!-- ail sdd.from: G18, G20, cyber-sdd#289 F105, cyber-sdd#289 F122, cyber-sdd#289 Q278 O484, cyber-sdd#289 F162, cyber-sdd#289 Q316 O567, cyber-sdd#289 F172, cyber-sdd#289 Q340 O615, cyber-sdd#289 F210 -->
 - Extensions:
   - UC25.1 (induced) the statement or the destination spec does not exist. The command says which and changes no file; a destination that does not exist can be created first through the command (UC26).
     <!-- ail id: UC25.1; sdd.from: G18, G20, cyber-sdd#289 F105, cyber-sdd#289 Q278 O484 -->
-  - UC25.2 (induced) the destination is not a design spec of the source's project tree (R413), or holds that ID now or held it before (R385, V3). The command refuses and changes no file.
-    <!-- ail id: UC25.2; sdd.from: G18, G20, cyber-sdd#289 F105, cyber-sdd#289 Q315 O565, cyber-sdd#289 Q334 O604 -->
+  - UC25.2 (approved) the destination is not a design spec of the source's project tree (R413). The command refuses and changes no file.
+    <!-- ail id: UC25.2; sdd.from: G18, G20, cyber-sdd#289 F105, cyber-sdd#289 Q315 O565, cyber-sdd#289 Q340 O615 -->
   - UC25.3 (induced) the move cannot be completed for one file, or would leave an invalid reference. A failure found before writing begins leaves every file as it was, and the command names the file. A failure during the writes is not undone: the command reports which files it wrote, and the check reports any invalid reference left.
     <!-- ail id: UC25.3; sdd.from: G18, G20, cyber-sdd#289 F105, cyber-sdd#289 F109 -->
   - UC25.4 (induced) the statement holds others: a use case with its extensions, or a heading over criteria. The command refuses, names what it holds, and changes no file.
@@ -348,6 +348,8 @@ This capability reads a project's spec set as a whole and holds its statements a
     <!-- ail id: UC26.8; sdd.from: G18, G22, cyber-sdd#289 Q317, cyber-sdd#289 Q313 O562 -->
   - UC26.9 (induced) the new design spec's folder name is the last folder name of another design spec of the project, so a reference that names that other design spec by its last folder name alone (UC24.1) would become ambiguous. The command rewrites each such reference to name that design spec by its full path, and each citing statement whose reference was rewritten gets a record paragraph naming the old reference and the new one.
     <!-- ail id: UC26.9; sdd.from: G18, G22, cyber-sdd#289 F174, cyber-sdd#289 Q313 O562 -->
+  - UC26.10 (approved) the new design spec's folder name equals a key that a functional spec's `implements:` declares for another file, so that functional spec's `<key>#<ID>` would name two things (UC24.14). The command refuses, names the key and the functional spec that declares it, and changes no file; which of the two to rename is the agent's call.
+    <!-- ail id: UC26.10; sdd.from: G18, G22, G21, UC24.14, cyber-sdd#289 Q342 O619 -->
 
 ### UC27 (induced) — Remove a spec file (A8)
 <!-- ail id: UC27; sdd.from: G18, G22, cyber-sdd#289 Q278 O484; sdd.serves: G18, G22 -->
@@ -406,8 +408,8 @@ This capability reads a project's spec set as a whole and holds its statements a
   <!-- ail sdd.from: G18, G20, G22, cyber-sdd#289 Q265 O454 -->
 - Inputs (induced) the spec file or the design spec's folder, and its new path.
   <!-- ail sdd.from: G18, G20, G22, cyber-sdd#289 Q313 O562 -->
-- Success (approved) the functional spec, or the design spec's folder with the records beside its `README.md` and every design spec nested in it, is at the new path and gone from the old, and every statement in it keeps its ID; each reference that names it by its path or folder name, as a `<path>#<ID>` item, a path item of a `sdd.from` list, a realization key, a `verdicts.md` row, or a test name, names the new path; a design spec that moves under another parent leaves the old parent's table of children, gets a row in the new parent's, and links to the new parent's terms; every other reference resolves after the move to the statement it resolved to before, and one that would not, as a bare ID or a `parent#` item in the moved spec, is rewritten to name that statement by its path (UC24.1); each citing statement whose reference was rewritten has a record paragraph naming the old reference and the new one (R282); and the change is made in every file it touches, or in none when it is refused before any file is written (R320).
-  <!-- ail sdd.from: G18, G20, G22, cyber-sdd#289 Q313 O562 -->
+- Success (approved) the functional spec, or the design spec's folder with the records beside its `README.md` and every design spec nested in it, is at the new path and gone from the old, and every statement in it keeps its ID; each reference that names it by its path or folder name, as a `<path>#<ID>` item, a path item of a `sdd.from` list, a realization key, a `verdicts.md` row, or a test name, names the new path; a design spec that moves under another parent leaves the old parent's table of children, gets a row in the new parent's, and links to the new parent's terms; every other reference resolves after the move to the statement it resolved to before, and one that would not, as a `parent#` item in a design spec moved under another parent, is rewritten to name that statement by its path (UC24.1), or as a relative reference by its relative path (UC30.11); each citing statement whose reference was rewritten has a record paragraph naming the old reference and the new one (parent#R282); and the change is made in every file it touches, or in none when it is refused before any file is written (R320).
+  <!-- ail sdd.from: G18, G20, G22, cyber-sdd#289 Q313 O562, cyber-sdd#289 F210 -->
 - Extensions:
   - UC30.1 (induced) the spec file or folder the agent names does not exist. The command says so and changes no file.
     <!-- ail id: UC30.1; sdd.from: G18, G20, G22, cyber-sdd#289 Q313 O562 -->
@@ -427,23 +429,25 @@ This capability reads a project's spec set as a whole and holds its statements a
     <!-- ail id: UC30.10; sdd.from: G18, G20, G22, cyber-sdd#289 F175, cyber-sdd#289 Q313 O562, cyber-sdd#289 Q335 O608 -->
   - UC30.11 (approved) a relative reference (UC24.10) would no longer resolve after the move to the item it resolved to before: one the moved spec carries, or one elsewhere that names a moved file. It is rewritten as a relative reference from the citing file's folder to the same item, as an editor updates a relative import (R436).
     <!-- ail id: UC30.11; sdd.from: G18, G20, G22, cyber-sdd#289 Q331, cyber-sdd#289 Q313 O562 -->
+  - UC30.12 (approved) the design spec's new last folder name equals a key that a functional spec's `implements:` declares for a file other than the moved design spec's `README.md`, so that functional spec's `<key>#<ID>` would name two things (UC24.14). The command refuses, names the key and the functional spec that declares it, and changes no file; which of the two to rename is the agent's call.
+    <!-- ail id: UC30.12; sdd.from: G18, G20, G22, G21, UC24.14, cyber-sdd#289 Q342 O619 -->
 
 ## Criteria
 
 ### UC18
 
-- R303 (induced) when an agent creates a statement through the command in a design spec, the statement exists in its spec with the next ID of its prefix, one past the highest that prefix ever had in that spec file, as the registry tells it (R444), so each spec file numbers its own IDs from 1 (R385), and its line, its annotation, and its record entry are all written by that one command run or none of them is.
-  <!-- ail id: R303; sdd.from: UC18, cyber-sdd#289 Q279, cyber-sdd#289 F129, cyber-sdd#289 Q315 O565, cyber-sdd#289 Q334 O604; sdd.serves: G18, G17 -->
+- R303 (induced) when an agent creates a statement through the command in a design spec, the statement exists in its spec with the next ID of its prefix, one past the highest number that prefix has in that spec file, counting the IDs the spec files hold, those the registry holds, and those the registry holds as retired from that file (R444), so each spec file numbers its own IDs from 1 (R385), and its line, its annotation, and its record entry are all written by that one command run or none of them is.
+  <!-- ail id: R303; sdd.from: UC18, cyber-sdd#289 Q279, cyber-sdd#289 F129, cyber-sdd#289 Q315 O565, cyber-sdd#289 Q334 O604, cyber-sdd#289 F208; sdd.serves: G18, G17 -->
 - R304 (induced) when the statement an agent creates carries a reference that is a path to no file or an item of no recognized kind, names the statement itself, or cites an ID that names no statement, the command refuses it as R384 says, names each such reference, and changes no file.
   <!-- ail id: R304; sdd.from: UC18.1, cyber-sdd#289 F168; sdd.serves: G18, G19 -->
 - R305 (induced) when the line an agent gives breaks the statement form, the command refuses, says what is wrong, and changes no file.
   <!-- ail id: R305; sdd.from: UC18.2; sdd.serves: G18 -->
-- R306 (induced) when an agent asks to create a statement under an ID that was used before and removed, the command refuses it and offers the next ID of its prefix (R303); the command never offers or accepts an ID that V3 would flag.
-  <!-- ail id: R306; sdd.from: UC18.3, cyber-sdd#289 F130, cyber-sdd#289 Q290, cyber-sdd#289 F146, cyber-sdd#289 F157; sdd.serves: G18, G20 -->
+- R306 (induced) when an agent asks to create a statement under an ID that was used before and removed in the spec file it names, the command refuses it and offers the next ID of its prefix (R303); the command never offers or accepts an ID that V3 would flag.
+  <!-- ail id: R306; sdd.from: UC18.3, cyber-sdd#289 F130, cyber-sdd#289 Q290, cyber-sdd#289 F146, cyber-sdd#289 F157, cyber-sdd#289 Q334 O604, cyber-sdd#289 F207; sdd.serves: G18, G20 -->
 - R403 (induced) when an agent asks to create a statement under an ID that a statement of the spec file it names holds now, design or functional (R385), as an `E` ID a functional spec already holds, the command refuses it, names the statement that holds it, offers the next ID of its prefix (R303, R365), and changes no file.
   <!-- ail id: R403; sdd.from: UC18.6, cyber-sdd#289 F164, cyber-sdd#289 Q315 O565, cyber-sdd#289 F200, cyber-sdd#289 Q334 O604; sdd.serves: G18 -->
-- R404 (approved) when an agent asks to create a statement under an ID that no statement holds or held but that is not the next ID of its prefix, the command refuses it, offers the next ID (R303), and changes no file.
-  <!-- ail id: R404; sdd.from: UC18.7, cyber-sdd#289 F164, cyber-sdd#289 Q304 O540; sdd.serves: G18 -->
+- R404 (approved) when an agent asks to create a statement under an ID that no statement of the spec file it names holds or held, but that is not the next ID of its prefix, the command refuses it, offers the next ID (R303), and changes no file.
+  <!-- ail id: R404; sdd.from: UC18.7, cyber-sdd#289 F164, cyber-sdd#289 Q304 O540, cyber-sdd#289 Q334 O604, cyber-sdd#289 F207; sdd.serves: G18 -->
 
 - R342 (approved) when an agent runs the command through the package's `sdd` command line or through the `spec-controller` skill's script, the same input gives the same result and the same change to the spec set.
   <!-- ail id: R342; sdd.from: UC18, UC23, cyber-sdd#289 Q265 O454; sdd.serves: G18, G19 -->
@@ -454,7 +458,7 @@ This capability reads a project's spec set as a whole and holds its statements a
   <!-- ail id: R442; sdd.from: UC26, UC27, UC30, G18, R345, cyber-sdd#289 F186; sdd.serves: G18 -->
 - R364 (induced) when a file a command is about to write, a spec file, the registry, or any other file the change rewrites, was changed by another writer after the command read it, the command writes no file and names the file that changed.
   <!-- ail id: R364; sdd.from: UC18.5, UC20.7, UC21.10, UC22.9, UC25.5, UC26.4, UC27.3, UC29.3, UC30.5, cyber-sdd#289 F124; sdd.serves: G18 -->
-- R365 (induced) when an agent creates a statement through the command in a functional spec (`*.spec.md`), the statement gets the next number of its prefix, as `E`, one past the highest that prefix ever had in that file, and its line, its annotation, its record entry, and for an `E` ID the decision-graph edge label that defines it (`src/spec/ids.spec.md` E7) are all written by that one command run or none of them is.
+- R365 (induced) when an agent creates a statement through the command in a functional spec (`*.spec.md`), the statement gets the next number of its prefix, as `E`, one past the highest that prefix ever had in that file, and its line, its annotation, its record entry, and for an `E` ID the decision-graph edge label that defines it (`../../../src/spec/ids.spec.md#E7`) are all written by that one command run or none of them is.
   <!-- ail id: R365; sdd.from: UC18, cyber-sdd#289 F129, cyber-sdd#289 F161; sdd.serves: G18, G17 -->
 - R384 (approved) when a command's write would create an invalid reference, or leave one among the references it touches (those it adds, rewrites, or drops, and those that cite a statement it removes, renumbers, or moves), the command refuses it; an invalid reference already present elsewhere in the spec set does not block the write, and the check goes on reporting it.
   <!-- ail id: R384; sdd.from: UC18, UC20, UC21, UC22, UC25, UC26, cyber-sdd#289 Q281 O488, cyber-sdd#289 F138; sdd.serves: G18, G19 -->
@@ -496,12 +500,12 @@ This capability reads a project's spec set as a whole and holds its statements a
 
 ### UC21
 
-- R315 (induced) when an agent removes a statement and names its successor, each `sdd.from` and `sdd.serves` item that cited the removed ID cites the successor instead, as R282 says.
-  <!-- ail id: R315; sdd.from: UC21, cyber-sdd#289 F137; sdd.serves: G20, R282 -->
+- R315 (induced) when an agent removes a statement and names its successor, each `sdd.from` and `sdd.serves` item that cited the removed ID cites the successor instead, as parent#R282 says.
+  <!-- ail id: R315; sdd.from: UC21, cyber-sdd#289 F137; sdd.serves: G20, parent#R282 -->
 - R316 (induced) when an agent removes a statement and names no successor, and nothing cites it (R409), whether it is marked to be removed or not, the command removes it as R317 says and retires its ID, and no item citing it remains; the command drops no citing item itself (R406).
-  <!-- ail id: R316; sdd.from: UC21, cyber-sdd#289 F137, cyber-sdd#289 Q307 O547; sdd.serves: G20, R282 -->
-- R317 (induced) when a statement is removed, its line, its annotation, its record entry, and for an `E` ID of a functional spec the decision-graph edge label that defines it (`src/spec/ids.spec.md` E7) are gone, and each citing statement's record entry gets the paragraph R282 requires.
-  <!-- ail id: R317; sdd.from: UC21, cyber-sdd#289 F137, cyber-sdd#289 F161; sdd.serves: G20, G18, R282 -->
+  <!-- ail id: R316; sdd.from: UC21, cyber-sdd#289 F137, cyber-sdd#289 Q307 O547; sdd.serves: G20, parent#R282 -->
+- R317 (induced) when a statement is removed, its line, its annotation, its record entry, and for an `E` ID of a functional spec the decision-graph edge label that defines it (`../../../src/spec/ids.spec.md#E7`) are gone, and each citing statement's record entry gets the paragraph parent#R282 requires.
+  <!-- ail id: R317; sdd.from: UC21, cyber-sdd#289 F137, cyber-sdd#289 F161; sdd.serves: G20, G18, parent#R282 -->
 - R318 (induced) after a removal, the check of the graph reports no reference to the removed ID, in any design or functional spec, realization key, verdict row, or test name; a range that spans the ID without ending on it does not cite it (R351).
   <!-- ail id: R318; sdd.from: UC21.2; sdd.serves: G20, G19, G22 -->
 - R319 (induced) when the successor named does not resolve, is the removed statement, or is itself removed, the command refuses and changes no file.
@@ -516,7 +520,7 @@ This capability reads a project's spec set as a whole and holds its statements a
   <!-- ail id: R349; sdd.from: UC21.6, UC22.7, UC25.4, cyber-sdd#289 F108, cyber-sdd#289 F120, cyber-sdd#289 F105, cyber-sdd#289 Q285 O496, cyber-sdd#289 F150; sdd.serves: G18, G20 -->
 - R351 (approved) when a removed or renumbered ID lies inside a cited range without being an end, the range is left as it is, and the check reports it valid and not a citation of that ID.
   <!-- ail id: R351; sdd.from: UC21.8, UC22.8, cyber-sdd#289 Q275 O475, cyber-sdd#289 Q276 O479, cyber-sdd#289 Q285 O496; sdd.serves: G20, G19 -->
-- R367 (induced) when an agent removes a statement and names its successor, and a list that cited the removed ID already holds the successor, the list holds the successor once after the rewrite, as `G20, R282` becomes `R282` when G20 is removed with R282 as its successor.
+- R367 (induced) when an agent removes a statement and names its successor, and a list that cited the removed ID already holds the successor, the list holds the successor once after the rewrite, as `G20, parent#R282` becomes `parent#R282` when G20 is removed with parent#R282 as its successor.
   <!-- ail id: R367; sdd.from: UC21.9, cyber-sdd#289 F123; sdd.serves: G20, G18 -->
 - R369 (induced) when an agent removes a statement, each test name, `verdicts.md` row, and realization key (a `<path>#R<n>` heading and an Untraced line) that cites its ID cites the successor instead, and a row and a key are removed when no successor is named, in the same all-or-nothing change as the spec files (R320).
   <!-- ail id: R369; sdd.from: UC21, cyber-sdd#289 Q278 O484; sdd.serves: G18, G20, G22 -->
@@ -531,10 +535,10 @@ This capability reads a project's spec set as a whole and holds its statements a
 
 ### UC22
 
-- R323 (induced) when an agent renumbers a statement, it carries the new ID in its line, annotation, and record entry, and for an `E` ID of a functional spec in the decision-graph edge label that defines it (`src/spec/ids.spec.md` E7); each `sdd.from` and `sdd.serves` item that cited the old ID, in every design and functional spec, cites the new ID, except a range that holds the old ID without it being an end (R351); each realization key, `verdicts.md` row, and test name that cited it cites the new ID as R370 says; and each citing statement's record entry gets the paragraph R282 requires for a statement replaced by another.
-  <!-- ail id: R323; sdd.from: UC22, cyber-sdd#289 Q276 O479, cyber-sdd#289 F122, cyber-sdd#289 F142, cyber-sdd#289 F161; sdd.serves: G20, G18, R282 -->
-- R324 (induced) when the new ID is in use, or was used before and removed, the command refuses and changes no file.
-  <!-- ail id: R324; sdd.from: UC22.1; sdd.serves: G18, G20 -->
+- R323 (induced) when an agent renumbers a statement, it carries the new ID in its line, annotation, and record entry, and for an `E` ID of a functional spec in the decision-graph edge label that defines it (`../../../src/spec/ids.spec.md#E7`); each `sdd.from` and `sdd.serves` item that cited the old ID, in every design and functional spec, cites the new ID, except a range that holds the old ID without it being an end (R351); each realization key, `verdicts.md` row, and test name that cited it cites the new ID as R370 says; and each citing statement's record entry gets the paragraph parent#R282 requires for a statement replaced by another.
+  <!-- ail id: R323; sdd.from: UC22, cyber-sdd#289 Q276 O479, cyber-sdd#289 F122, cyber-sdd#289 F142, cyber-sdd#289 F161; sdd.serves: G20, G18, parent#R282 -->
+- R324 (induced) when the new ID of a renumbering is in use in the statement's spec file, or was used there before and removed, the command refuses and changes no file.
+  <!-- ail id: R324; sdd.from: UC22.1, cyber-sdd#289 Q334 O604, cyber-sdd#289 F207; sdd.serves: G18, G20 -->
 - R326 (induced) after a renumbering, the check of the graph reports no reference to the old ID, in any design or functional spec, realization key, verdict row, or test name; a range that holds the old ID without ending on it does not cite it, and the check reports it valid (R351).
   <!-- ail id: R326; sdd.from: UC22, cyber-sdd#289 Q276 O479, cyber-sdd#289 Q278 O484; sdd.serves: G19, G20 -->
 - R353 (induced) when the new ID of a renumbering has another prefix than the old one, or names a place in another spec, the command refuses and changes no file.
@@ -569,7 +573,7 @@ This capability reads a project's spec set as a whole and holds its statements a
 - R356 (induced) when the check runs on a part of the spec set, a reference in the part that cites a statement outside it is resolved against the whole spec set, as when no part is named.
   <!-- ail id: R356; sdd.from: UC23.8, cyber-sdd#289 F108; sdd.serves: G19 -->
 - R362 (approved) the repository's verify script runs the check, so a hand edit that leaves an invalid reference fails verify.
-  <!-- ail id: R362; sdd.from: UC23.4, ../../.research/spec-integrity/conclusion.md, ../../.research/spec-integrity/evidence.md E07, cyber-sdd#289 Q279; sdd.serves: G19, G18 -->
+  <!-- ail id: R362; sdd.from: UC23.4, ../../../../../.research/spec-integrity/conclusion.md, ../../../../../.research/spec-integrity/evidence.md E07, cyber-sdd#289 Q279; sdd.serves: G19, G18 -->
 - R363 (approved) each invalid reference the check reports names its file and line and, when the registry knows it, what the reference resolved to before; the check proposes no repair (N16).
   <!-- ail id: R363; sdd.from: UC23, cyber-sdd#289 Q292 O512, cyber-sdd#289 Q280, cyber-sdd#289 F144, cyber-sdd#289 F167, cyber-sdd#289 F187; sdd.serves: G19 -->
 - R373 (induced) when a spec file's statement form or annotation is broken so the check cannot read the file as statements, the check reports the file and the line and does not report the set valid.
@@ -586,36 +590,36 @@ This capability reads a project's spec set as a whole and holds its statements a
   <!-- ail id: R392; sdd.from: UC23.13, cyber-sdd#289 Q290; sdd.serves: G23, G19 -->
 - R398 (approved) when the files and the registry differ and every reference the check covers is valid, the check's outcome is valid, it lists each difference, and the repository's verify script passes.
   <!-- ail id: R398; sdd.from: UC23.12, cyber-sdd#289 Q299 O528, cyber-sdd#289 F158; sdd.serves: G23, G19 -->
-- R399 (approved) when an ID labels two items of one spec file (R385, V2, R303), the check reports each item with its file and line, and its outcome is not valid; the same ID in two spec files of the project is not reported; a line that lists IDs moved elsewhere, as V9 treats one, labels no item.
-  <!-- ail id: R399; sdd.from: UC23.14, cyber-sdd#289 Q297 O523, cyber-sdd#289 F153, cyber-sdd#289 F154, cyber-sdd#289 F155, cyber-sdd#289 Q315 O565, cyber-sdd#289 Q334 O604; sdd.serves: G19, G21 -->
+- R399 (approved) when an ID labels two items of one spec file (R385, R303, R444), the check reports each item with its file and line, and its outcome is not valid; the same ID in two spec files of the project is not reported; a line that lists IDs moved elsewhere, as V9 treats one, labels no item.
+  <!-- ail id: R399; sdd.from: UC23.14, cyber-sdd#289 Q297 O523, cyber-sdd#289 F153, cyber-sdd#289 F154, cyber-sdd#289 F155, cyber-sdd#289 Q315 O565, cyber-sdd#289 Q334 O604, cyber-sdd#289 F206; sdd.serves: G19, G21 -->
 - R400 (approved) when the registry cannot be read, as when it is corrupt, the check names the registry, still reports each invalid reference the files hold, and its outcome is not valid.
   <!-- ail id: R400; sdd.from: UC23.15, cyber-sdd#289 F156, cyber-sdd#289 Q304 O540; sdd.serves: G23, G19 -->
 - R410 (approved) when a statement is marked to be removed, in its spec file (R406) or in the registry (R405), the check reports it as a warning with each citer that remains, with the citer's kind, file, and line, or as ready for the second removal when none remains; the warning by itself does not make the check's outcome not valid, and the repository's verify script passes on it.
   <!-- ail id: R410; sdd.from: UC23.16, cyber-sdd#289 Q305 O544, cyber-sdd#289 Q306 O545, cyber-sdd#289 Q308 O549; sdd.serves: G19, G23 -->
-- R411 (approved) while a design spec holds a statement marked to be removed, in its file (R406) or in the registry (R405), its readiness (parent K14) is not recorded: the readiness check reports the spec not ready and names each such statement.
-  <!-- ail id: R411; sdd.from: UC23.16, cyber-sdd#289 Q308 O549, K14; sdd.serves: G19 -->
+- R411 (approved) while a design spec holds a statement marked to be removed, in its file (R406) or in the registry (R405), its readiness (parent#K14) is not recorded: the readiness check reports the spec not ready and names each such statement.
+  <!-- ail id: R411; sdd.from: UC23.16, cyber-sdd#289 Q308 O549, parent#K14; sdd.serves: G19 -->
 
 ### UC24
 
-- R337 (approved) a reference item written `<path>#<ID>`, as `session#R42` or `spec-integrity/registry#R394`, where the part after the `#` is a statement ID (a prefix and a number) and the path is the design spec's folder under `.agents/spec/`, at any depth (`spec-integrity/registry` for `spec-integrity/registry/README.md`), resolves to that ID in that design spec; the last folder name alone, as `registry#R394`, names the same design spec when no other design spec of the project has a folder of that name; the form is the one realization keys use (parent R195, R254), and the `#` tells it from a bare ID and from a path.
+- R337 (approved) a reference item written `<path>#<ID>`, as `session#R42` or `spec-integrity/registry#R394`, where the part after the `#` is a statement ID (a prefix and a number) and the path is the design spec's folder under `.agents/spec/`, at any depth (`spec-integrity/registry` for `spec-integrity/registry/README.md`), resolves to that ID in that design spec; the last folder name alone, as `registry#R394`, names the same design spec when no other design spec of the project has a folder of that name; the form is the one realization keys use (parent#R195, parent#R254), and the `#` tells it from a bare ID and from a path.
   <!-- ail id: R337; sdd.from: UC24.1, cyber-sdd#289 Q277 O480, cyber-sdd#289 F139, cyber-sdd#289 F152, cyber-sdd#289 Q316 O567; sdd.serves: G21 -->
-- R338 (induced) a bare ID that follows, in the same reference list, an ID qualified by a spec (as `session/README.md R42`) or by a feature (as `session#R42`) names an item of the same spec as that qualified ID; a decision or issue qualifier, as in `cyber-sdd#289 Q280`, does not carry forward to a bare ID after it.
-  <!-- ail id: R338; sdd.from: UC24.2, cyber-sdd#289 F140, cyber-sdd#289 Q154 O381; sdd.serves: G21 -->
+- R338 (induced) a bare ID that follows, in the same reference list, an ID qualified by one of these qualifiers names an item of the same spec file as that qualified ID, as `R43` in `session#R42, R43`: a relative path (R435), as in `../session/README.md#R42`; a design spec's folder path or last folder name (R337), as in `session#R42`; `parent#` (R386, R414), as in `parent#R42`; or in a functional spec a key its `implements:` declares (R445), as in `ctl#E60`. No other qualifier carries forward: a decision or issue qualifier, as in `cyber-sdd#289 Q280`, does not carry forward to a bare ID after it.
+  <!-- ail id: R338; sdd.from: UC24.2, cyber-sdd#289 F140, cyber-sdd#289 Q154 O381, cyber-sdd#289 Q341 O617, cyber-sdd#289 F211; sdd.serves: G21 -->
 - R339 (approved) a bare ID in a functional spec that is also an ID of a file its `implements:` declares resolves to the citing file's item and is not refused as ambiguous; a bare ID never resolves to an item of an `implements:` file, which is named `<key>#<ID>` (R445).
   <!-- ail id: R339; sdd.from: UC24.3, cyber-sdd#289 Q335 O608; sdd.serves: G21 -->
 - R340 (approved) when the part after the `#` of a reference item is a statement ID, a path before the `#` that names no design spec of the project, or a last folder name that more than one design spec of the project has, is refused, and the candidates are named; `parent` is not refused (R386, R414).
   <!-- ail id: R340; sdd.from: UC24.4, cyber-sdd#289 Q277 O480, cyber-sdd#289 F139, cyber-sdd#289 F152, cyber-sdd#289 Q316 O567, cyber-sdd#289 F187; sdd.serves: G21 -->
-- R341 (induced) the commands, the check, and the spec's validation (V2 and parent R295) resolve a reference the same way: an item one of them accepts is one each of the others accepts, and one it refuses is one each of the others refuses.
+- R341 (induced) the commands, the check, and the spec's validation (V2 and parent#R295) resolve a reference the same way: an item one of them accepts is one each of the others accepts, and one it refuses is one each of the others refuses.
   <!-- ail id: R341; sdd.from: UC24, cyber-sdd#289 F141, cyber-sdd#289 Q291; sdd.serves: G21, G18, G19 -->
-- R385 (approved) references resolve within one project, the folder that holds the `.agents/spec/` folder (a package in this repository): a statement ID is unique within its spec file, design or functional, and not across the project's tree of design specs, so two spec files may each hold the same ID and each file numbers its own (V2, R303, R365); a `Q` or `O` label is checked by its form only, as parent R295 checks it; an item of another project is written qualified by where it lives (as `cyber-sdd#289 Q280`), and the commands and the check resolve an item with no such qualifier only within the citing file's project. The check of a duplicate ID is R399's.
-  <!-- ail id: R385; sdd.from: UC24, UC24.6, cyber-sdd#289 Q289 O504, Council 2026-12-19, cyber-sdd#289 Q297 O523, cyber-sdd#289 F153, cyber-sdd#289 F154, cyber-sdd#289 F155, cyber-sdd#289 Q315 O565, cyber-sdd#289 Q334 O604; sdd.serves: G21, G19 -->
+- R385 (approved) references resolve within one project, the folder that holds the `.agents/spec/` folder (a package in this repository): a statement ID is unique within its spec file, design or functional, and not across the project's tree of design specs, so two spec files may each hold the same ID and each file numbers its own (R303, R365, R444); a `Q` or `O` label is checked by its form only, as parent#R295 checks it; an item of another project is written qualified by where it lives (as `cyber-sdd#289 Q280`), and the commands and the check resolve an item with no such qualifier only within the citing file's project. The check of a duplicate ID is R399's.
+  <!-- ail id: R385; sdd.from: UC24, UC24.6, cyber-sdd#289 Q289 O504, Council 2026-12-19, cyber-sdd#289 Q297 O523, cyber-sdd#289 F153, cyber-sdd#289 F154, cyber-sdd#289 F155, cyber-sdd#289 Q315 O565, cyber-sdd#289 Q334 O604, cyber-sdd#289 F206; sdd.serves: G21, G19 -->
 - R386 (approved) a reference item written `parent#<ID>` in a file of a design spec below the root resolves to that ID in the nearest design spec above the citing file's own design spec, the one whose folder holds that spec's folder: in a file of `spec-integrity/registry/`, `parent#R394` names R394 of `spec-integrity`.
   <!-- ail id: R386; sdd.from: UC24.5, cyber-sdd#289 F139, cyber-sdd#289 Q316 O567; sdd.serves: G21 -->
 - R413 (approved) a project's design specs form one tree: the root design spec in `.agents/spec/` and every design spec nested below it, at any depth, each in a folder inside the folder of the design spec it is a child of; a design spec at any depth may have children of its own; and the commands, the check, and the spec's validation apply to a design spec at any depth what they apply to a child of the root, and to a design spec that has children what they apply to a parent.
   <!-- ail id: R413; sdd.from: UC23, UC24, UC26, cyber-sdd#289 Q313 O562; sdd.serves: G18, G19, G21 -->
 - R414 (induced) a reference item written `parent#<ID>` in a file that belongs to no design spec below the root, a file of the root design spec's folder or a file outside `.agents/spec/`, resolves to that ID in the project's root design spec: a realization key `## parent#R6` in the root's realization and a functional spec's `**serves:** parent#R36` both name an item of the root.
-  <!-- ail id: R414; sdd.from: UC24.8, cyber-sdd#289 F139, R195, R286; sdd.serves: G21 -->
-- R401 (induced) a reference item written `<name>#<number>`, where the part after the `#` is a number, as `cyber-sdd#289`, is an issue or pull request reference checked by its form (parent R295), not a feature reference, even when a feature folder has the same name as the repository; it is never refused as a feature that matches no folder.
+  <!-- ail id: R414; sdd.from: UC24.8, cyber-sdd#289 F139, parent#R195, parent#R286; sdd.serves: G21 -->
+- R401 (induced) a reference item written `<name>#<number>`, where the part after the `#` is a number, as `cyber-sdd#289`, is an issue or pull request reference checked by its form (parent#R295), not a feature reference, even when a feature folder has the same name as the repository; it is never refused as a feature that matches no folder.
   <!-- ail id: R401; sdd.from: UC24.7, cyber-sdd#289 F152; sdd.serves: G21 -->
 - R435 (approved) a reference item written relative to the citing file, beginning `./` or `../`, as `./child/README.md#R5` or `../README.md#R195`, resolves from the citing file's folder, as an import statement's relative path does: a path followed by `#` and a statement ID to that ID in the spec file the path names, and a path alone to the file it names; when the path names no file, or the ID names no statement of that file, the item does not resolve.
   <!-- ail id: R435; sdd.from: UC24.10, cyber-sdd#289 Q331, cyber-sdd#289 Q313 O562; sdd.serves: G21, G19 -->
@@ -627,17 +631,17 @@ This capability reads a project's spec set as a whole and holds its statements a
   <!-- ail id: R446; sdd.from: UC24.13, cyber-sdd#289 Q336 O610; sdd.serves: G21, G19 -->
 - R447 (approved) a key a functional spec's `implements:` declares that is the last folder name of a design spec of the project, while its path names another spec, is refused: the check reports it with its file and line and its outcome is not valid, and the commands do not write it, so `<name>#<ID>` names one spec in that file; a key whose path names that same design spec is accepted; and an item whose part after the `#` is a number is an issue or pull request reference whatever keys the spec declares (R401).
   <!-- ail id: R447; sdd.from: UC24.14, cyber-sdd#289 Q337 O611; sdd.serves: G21, G19 -->
-- R448 (assumed) a key `parent` that a functional spec's `implements:` declares is refused as R447 refuses a key, unless its path names the root design spec, the spec `parent#` names in that file (R414).
-  <!-- ail id: R448; sdd.from: UC24.15, cyber-sdd#289 Q335 O608, R447; sdd.serves: G21 -->
+- R448 (approved) a key `parent` that a functional spec's `implements:` declares is refused as R447 refuses a key, unless its path names the root design spec, the spec `parent#` names in that file (R414).
+  <!-- ail id: R448; sdd.from: UC24.15, cyber-sdd#289 Q335 O608, R447, cyber-sdd#289 Q339 O613; sdd.serves: G21 -->
 
 ### UC25
 
-- R357 (induced) when an agent moves a statement to another design spec of its project's tree (R413), the statement, its annotation, and its record entry are in the destination and gone from the source, and its ID is unchanged; each `sdd.from` and `sdd.serves` item that qualified it by the source spec now qualifies it by the destination; each bare item that cites it and would no longer resolve, as one in the source when the destination is the source's sibling, now names the destination by its path, `<destination path>#<ID>` (R337); every other such item that cites it still resolves; each item the moved statement carries that would no longer resolve from the destination to what it resolved to before, as a relative reference (R435) or a `parent#` item (R386), is rewritten to name the same item, a relative reference by its relative path from the destination (R436) and any other by its path (R337), and the moved statement's record entry gets a paragraph naming the old item and the new one; its realization key and `verdicts.md` row move and its test names still cite it, as R376 says; and each citing statement whose item was rewritten gets a record paragraph naming the old item and the new one (R282).
-  <!-- ail id: R357; sdd.from: UC25, cyber-sdd#289 F105, cyber-sdd#289 F122, cyber-sdd#289 F142, cyber-sdd#289 F162, cyber-sdd#289 Q315 O565, cyber-sdd#289 Q316 O567, UC25.7, cyber-sdd#289 F172; sdd.serves: G18, G20 -->
-- R359 (induced) when the destination is not a design spec of the source's project tree (R413), or holds the ID now or held it before (R385, V3), the command refuses and changes no file.
-  <!-- ail id: R359; sdd.from: UC25.2, cyber-sdd#289 F105, cyber-sdd#289 Q315 O565, cyber-sdd#289 Q334 O604; sdd.serves: G18 -->
-- R376 (induced) when an agent moves a statement to another design spec of its project's tree (R413), each `verdicts.md` row and realization key for it is in the destination spec's records and gone from the source's, and each test name that cites its ID still cites it, in the same all-or-nothing change as the spec files (R320).
-  <!-- ail id: R376; sdd.from: UC25, cyber-sdd#289 Q278 O484, cyber-sdd#289 Q315 O565; sdd.serves: G18, G20, G22 -->
+- R357 (approved) when an agent moves a statement to another design spec of its project's tree (R413), the statement, its annotation, and its record entry are in the destination and gone from the source; it takes the next ID of its prefix in the destination (R303), and its old ID is retired in the source; each `sdd.from` and `sdd.serves` item that cites it, in any spec file, is rewritten to name it by its new ID in the destination: each bare item in the source, since a bare ID is local (R437), now names the destination by its path, `<destination path>#<new ID>` (R337), each item that qualified it by the source spec now qualifies it by the destination, and a relative reference to it is rewritten as R436 says; each item the moved statement carries that would no longer resolve from the destination to what it resolved to before, as a relative reference (R435) or a `parent#` item (R386), is rewritten to name the same item, a relative reference by its relative path from the destination (R436) and any other by its path (R337), and the moved statement's record entry gets a paragraph naming the old item and the new one; its realization key and `verdicts.md` row move and its test names cite its new ID, as R376 says; and each citing statement whose item was rewritten gets a record paragraph naming the old item and the new one (parent#R282).
+  <!-- ail id: R357; sdd.from: UC25, cyber-sdd#289 F105, cyber-sdd#289 F122, cyber-sdd#289 F142, cyber-sdd#289 F162, cyber-sdd#289 Q315 O565, cyber-sdd#289 Q316 O567, UC25.7, cyber-sdd#289 F172, cyber-sdd#289 Q340 O615, cyber-sdd#289 F210; sdd.serves: G18, G20 -->
+- R359 (approved) when the destination of a move is not a design spec of the source's project tree (R413), the command refuses and changes no file.
+  <!-- ail id: R359; sdd.from: UC25.2, cyber-sdd#289 F105, cyber-sdd#289 Q315 O565, cyber-sdd#289 Q340 O615; sdd.serves: G18 -->
+- R376 (induced) when an agent moves a statement to another design spec of its project's tree (R413), each `verdicts.md` row and realization key for it is in the destination spec's records under its new ID (R357) and gone from the source's, and each test name that cited its old ID cites its new ID in the destination, in the same all-or-nothing change as the spec files (R320).
+  <!-- ail id: R376; sdd.from: UC25, cyber-sdd#289 Q278 O484, cyber-sdd#289 Q315 O565, cyber-sdd#289 Q340 O615; sdd.serves: G18, G20, G22 -->
 
 ### UC26
 
@@ -651,10 +655,12 @@ This capability reads a project's spec set as a whole and holds its statements a
   <!-- ail id: R380; sdd.from: UC26.3, UC30.4, cyber-sdd#289 Q278 O484; sdd.serves: G18 -->
 - R438 (induced) when a command gives a design spec its first child, by creating the child (R377) or by moving a design spec under it (R415), the design spec gains a table of children holding that child's row; when a command takes its last child away, by removing the child (R381) or by moving it under another parent (R415), the design spec loses its table of children; and after each such command, each design spec's link to its parent's terms, and its row in a table of children, name the design spec whose folder holds its folder.
   <!-- ail id: R438; sdd.from: UC26.8, UC27.7, UC30.9, R377, R381, R415, cyber-sdd#289 Q317, cyber-sdd#289 Q313 O562; sdd.serves: G18, G22 -->
-- R439 (induced) when an agent creates a design spec through the command whose folder name is the last folder name of another design spec of the project, each reference that named that other design spec by its last folder name alone (R337) is rewritten to name it by its full path, each citing statement whose reference was rewritten gets a record paragraph naming the old reference and the new one (R282), and the change is all-or-nothing as R320 says.
+- R439 (induced) when an agent creates a design spec through the command whose folder name is the last folder name of another design spec of the project, each reference that named that other design spec by its last folder name alone (R337) is rewritten to name it by its full path, each citing statement whose reference was rewritten gets a record paragraph naming the old reference and the new one (parent#R282), and the change is all-or-nothing as R320 says.
   <!-- ail id: R439; sdd.from: UC26.9, cyber-sdd#289 F174, cyber-sdd#289 Q313 O562; sdd.serves: G18, G21 -->
 - R443 (approved) a design spec that has both a parent and children carries the parts a child's `README.md` carries, its title with its outcome, its link to its parent's terms, and its Use cases, Criteria, and Open questions, and the parts only a parent carries, its table of children and its References; the commands that create and move spec files (R377, R415) and the spec's validation hold it to both.
   <!-- ail id: R443; sdd.from: UC26, UC30, R413, R438, cyber-sdd#289 Q317, cyber-sdd#289 Q333 O599; sdd.serves: G18, G19 -->
+- R449 (approved) when an agent creates, moves, or renames a design spec's folder through the command and its last folder name would equal a key that a functional spec's `implements:` declares for another file, the command refuses, names the key and the functional spec that declares it, and changes no file, so a key never comes to name two things as R447 forbids; it renames neither the folder nor the key, which is the agent's call.
+  <!-- ail id: R449; sdd.from: UC26.10, UC30.12, cyber-sdd#289 Q342 O619; sdd.serves: G21, G18 -->
 
 ### UC27
 
@@ -686,13 +692,13 @@ This capability reads a project's spec set as a whole and holds its statements a
 
 ### UC30
 
-- R415 (approved) when an agent moves or renames a spec file or a design spec's folder through the command, it is at the new path, with the records beside it and every design spec nested in it, and gone from the old; every statement in it keeps its ID; each reference that names it by its path or folder name, a `<path>#<ID>` item, a path item of a `sdd.from` list, a realization key, a `verdicts.md` row, or a test name, names the new path; a design spec moved under another parent leaves the old parent's table of children, gets a row in the new parent's, and links to the new parent's terms; every other reference resolves to the statement it resolved to before, and one that would not, as a bare ID or a `parent#` item in the moved spec, is rewritten to name that statement by its path (R337); each citing statement whose reference was rewritten gets a record paragraph naming the old reference and the new one (R282); and the change is all-or-nothing as R320 says.
-  <!-- ail id: R415; sdd.from: UC30, cyber-sdd#289 Q313 O562; sdd.serves: G18, G20, G22 -->
+- R415 (approved) when an agent moves or renames a spec file or a design spec's folder through the command, it is at the new path, with the records beside it and every design spec nested in it, and gone from the old; every statement in it keeps its ID; each reference that names it by its path or folder name, a `<path>#<ID>` item, a path item of a `sdd.from` list, a realization key, a `verdicts.md` row, or a test name, names the new path; a design spec moved under another parent leaves the old parent's table of children, gets a row in the new parent's, and links to the new parent's terms; every other reference resolves to the statement it resolved to before, and one that would not, as a `parent#` item in a design spec moved under another parent, is rewritten to name that statement by its path (R337), or as a relative reference by its relative path (R436); each citing statement whose reference was rewritten gets a record paragraph naming the old reference and the new one (parent#R282); and the change is all-or-nothing as R320 says.
+  <!-- ail id: R415; sdd.from: UC30, cyber-sdd#289 Q313 O562, cyber-sdd#289 F210; sdd.serves: G18, G20, G22 -->
 - R416 (approved) when the new path of a spec file or folder an agent moves or renames already exists, the command refuses, names it, and changes no file.
   <!-- ail id: R416; sdd.from: UC30.2, cyber-sdd#289 Q313 O562; sdd.serves: G18 -->
 - R417 (induced) when the new path cannot hold what moves, for a design spec a folder that is neither the project's `.agents/spec/` nor a design spec's folder in it, or a folder inside the one being moved, for a functional spec a name that does not end in `.spec.md`, or when what the agent names is the project's root design spec, the command refuses, says which, and changes no file.
   <!-- ail id: R417; sdd.from: UC30.3, cyber-sdd#289 Q313 O562, R385; sdd.serves: G18 -->
-- R436 (approved) when a command moves a statement (R357) or moves or renames a spec file or a design spec's folder (R415), each relative reference (R435) the move would leave not resolving to the item it resolved to before, one the moved statement or the moved file carries, or one elsewhere that names the moved statement's source spec for it or names a moved file, is rewritten as a relative reference from the citing file's folder to that same item; each citing statement whose reference was rewritten gets a record paragraph naming the old reference and the new one (R282); and the change is all-or-nothing as R320 says.
+- R436 (approved) when a command moves a statement (R357) or moves or renames a spec file or a design spec's folder (R415), each relative reference (R435) the move would leave not resolving to the item it resolved to before, one the moved statement or the moved file carries, or one elsewhere that names the moved statement's source spec for it or names a moved file, is rewritten as a relative reference from the citing file's folder to that same item; each citing statement whose reference was rewritten gets a record paragraph naming the old reference and the new one (parent#R282); and the change is all-or-nothing as R320 says.
   <!-- ail id: R436; sdd.from: UC30.11, UC25.7, cyber-sdd#289 Q331, cyber-sdd#289 Q313 O562; sdd.serves: G18, G20, G21 -->
 - R440 (induced) when an agent moves or renames a functional spec through the command, its own `implements:` and `tests:` paths are rewritten to name the same files from its new path; and when a command moves or renames a spec file that a functional spec's `implements:` names, a design spec's `README.md` with its folder or a functional spec, each such `implements:` path names the new path, while its key and each `<key>#<ID>` reference that uses it stay as they are (R445); in the same all-or-nothing change as R320 says.
   <!-- ail id: R440; sdd.from: UC30.10, cyber-sdd#289 F175, cyber-sdd#289 Q313 O562, cyber-sdd#289 Q335 O608; sdd.serves: G18, G22 -->
@@ -700,4 +706,3 @@ This capability reads a project's spec set as a whole and holds its statements a
 ## Open questions
 
 - Q338: (kept open by the Council's choice, carrying cyber-sdd#289 Q320 O575) C9 of the criteria: this spec holds several specs' worth of use cases and criteria. Its split into a reference-resolution child and an interim-registry child (cyber-sdd#289 Q301 O532) is made with the built commands as their first real use (cyber-sdd#289 Q314 O563), so the spec stays whole until then.
-- Q339: whether a functional spec's `implements:` may declare the key `parent`, which every spec has built in (cyber-sdd#289 Q335 O608). O613 (recommended): refuse it unless its path names the root design spec, the spec `parent#` already names there, as cyber-sdd#289 Q337 O611 does for a feature folder name. O614: refuse `parent` as a declared key always. UC24.15 and R448 assume O613. It is assumed.

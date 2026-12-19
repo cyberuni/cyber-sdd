@@ -16,7 +16,9 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 - One shared resolver serves the commands, the check, and the spec's validation (`validate`, V2), so an item one accepts is one each of the others accepts (R341; cyber-sdd#289 Q291). Fan-out for the build: the resolution that `src/spec/resolve.spec.md` specifies, and parent R295 states, moves onto this shared resolver; the build changes that functional spec, and parent R295 is left to a directed change.
 - Every edit is computed in memory and the whole result is checked before any file is written, so a failure found before writing begins leaves every file as it was (R320). The registry is written in the same step (R391).
 - The registry is one JSON file for each project, the folder holding `.agents/spec/` (cyber-sdd#289 Q289 O504, Q290); it sits in that `.agents/spec/` folder. It holds the current statements, the references between them, and the retired IDs, and no other history (G23). It is an interim mechanism until the AIL syntax tree of N18 makes references first-class; then it is removed.
-- The check reads the files, resolves them through the shared resolver, and compares the result with the registry to report each difference with the registry's prior value (R388) and, for an invalid reference, what it resolved to before (R363). `sync` writes the files' state into the registry only when it is valid (R389); the first `sync` of a project seeds the retired IDs from the IDs the git history shows removed, as `rules.mjs next-id` reads them now (R393).
+- The check reads the files, resolves them through the shared resolver, and compares the result with the registry to report each difference with the registry's prior value (R388) and, for an invalid reference, what it resolved to before (R363); it writes nothing to the registry (R398).
+- There is no sync command (cyber-sdd#289 Q294 O536). Each command that changes the spec set first loads the files and the registry through the same resolver; when they differ and the files are valid, it writes the files' state into the registry and retires the IDs the files no longer hold (R394), and when they hold an invalid reference it refuses (R395). The first such command in a project creates the registry and seeds the retired IDs from the IDs the git history shows removed, as `rules.mjs next-id` reads them now (R396).
+- The command learns the IDs used before, which it never offers or accepts (R306), from the IDs the registry holds as retired, so it reads no git history on each run.
 - The statements are modeled as the datums of [DNA](https://github.com/cyberuni/dna) (cyber-sdd#289 Q149 O370).
 
 ## Untraced
@@ -96,8 +98,16 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 - spec-integrity#R386
 - spec-integrity#R387
 - spec-integrity#R388
-- spec-integrity#R389
-- spec-integrity#R390
 - spec-integrity#R391
 - spec-integrity#R392
-- spec-integrity#R393
+- spec-integrity#R394
+- spec-integrity#R395
+- spec-integrity#R396
+- spec-integrity#R397
+- spec-integrity#R398
+- spec-integrity#R399
+- spec-integrity#R400
+- spec-integrity#R401
+- spec-integrity#R402
+- spec-integrity#R403
+- spec-integrity#R404

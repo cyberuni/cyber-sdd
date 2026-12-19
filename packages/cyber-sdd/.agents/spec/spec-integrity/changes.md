@@ -20,6 +20,8 @@ Council 2026-12-19, cyber-sdd#289 Q281 O488, on cyber-sdd#289 F138: the What sec
 
 Council 2026-12-19, cyber-sdd#289 Q294 O536: there is no sync command; each command that changes the spec set first records the files' state in the registry. An agent revised the What section, as a subagent: the registry sentence now says that each such command first records the files' state in the registry and writes it only from a state that holds no invalid reference (UC29).
 
+Council 2026-12-19, cyber-sdd#289 Q303 O539, chosen over the options of Q303: a command refuses only when its write would create an invalid reference it did not find, and R384 stands as written; the registry takes the files' state for each statement whose references are all valid, and a statement that still holds an invalid reference keeps its previous registry value, or is absent when it is new, until it is repaired, so the registry never holds an invalid reference; repairs can go one reference at a time, an unrelated write is not blocked by a break elsewhere, and N14, R335, UC23.4, and R384 stand. O537 (a command refuses only when its result would still hold an invalid reference, R384 dropping its last clause) and O538 (every command refuses while the files hold an invalid reference, and the agent repairs a hand edit by hand) were not chosen. An agent revised the What section, as a subagent: the registry sentence's "first records the files' state in it, and writes it only from a state that holds no invalid reference" now reads that each such command first records in it the files' state of each statement whose references are all valid, so it never holds an invalid reference and a break elsewhere blocks no command.
+
 ## G17
 
 Council 2026-12-19, an agent placed this (induced) on "the graph needs to be complete".
@@ -1072,6 +1074,10 @@ Council 2026-12-19, cyber-sdd#289 Q294 O536: there is no sync command; each comm
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q294 O536 and cyber-sdd#289 Q299 O528.
 
+Council 2026-12-19, cyber-sdd#289 Q303 O539, chosen over the options of Q303: a command refuses only when its write would create an invalid reference it did not find, and R384 stands as written; the registry takes the files' state for each statement whose references are all valid, and a statement that still holds an invalid reference keeps its previous registry value, or is absent when it is new, until it is repaired, so the registry never holds an invalid reference; repairs can go one reference at a time, an unrelated write is not blocked by a break elsewhere, and N14, R335, UC23.4, and R384 stand. O537 (a command refuses only when its result would still hold an invalid reference, R384 dropping its last clause) and O538 (every command refuses while the files hold an invalid reference, and the agent repairs a hand edit by hand) were not chosen. An agent revised this, as a subagent: "records the files' state in the registry once they hold no invalid reference (UC29)" now reads that the next command records in the registry the files' state of each statement whose references are all valid (UC29).
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q303 O539.
+
 ## UC23.13
 
 An agent placed this (induced), as a subagent, as a failure path of UC23, from cyber-sdd#289 Q290: a project has no registry until it is first created, so the check has no prior value to compare.
@@ -1124,6 +1130,8 @@ An agent placed this (induced), as a subagent, from UC18, UC20, UC21, UC22, UC25
 
 Council 2026-12-19, cyber-sdd#289 Q294 O536 and cyber-sdd#289 Q298 O527: the registry is never written from a state with an invalid reference. An agent revised this (induced), as a subagent: the registry is written only from a result that holds no invalid reference (R395), in the same all-or-nothing change as the files (R320).
 
+Council 2026-12-19, cyber-sdd#289 Q303 O539, chosen over the options of Q303: a command refuses only when its write would create an invalid reference it did not find, and R384 stands as written; the registry takes the files' state for each statement whose references are all valid, and a statement that still holds an invalid reference keeps its previous registry value, or is absent when it is new, until it is repaired, so the registry never holds an invalid reference; repairs can go one reference at a time, an unrelated write is not blocked by a break elsewhere, and N14, R335, UC23.4, and R384 stand. O537 (a command refuses only when its result would still hold an invalid reference, R384 dropping its last clause) and O538 (every command refuses while the files hold an invalid reference, and the agent repairs a hand edit by hand) were not chosen. An agent revised this (induced), as a subagent: "it is written only from a result that holds no invalid reference (R395)" now reads that the registry holds the result for each statement whose references are all valid, a statement that still holds an invalid reference keeps its previous registry value or is absent when new (R395), and the registry never holds an invalid reference. It stays induced: it is derived from UC18 to UC27 and the decisions, as before.
+
 ## R392
 
 An agent placed this (induced), as a subagent, from UC23.13, to check G23 and G19, from cyber-sdd#289 Q290.
@@ -1148,6 +1156,10 @@ An agent placed this (induced), as a subagent, as a failure path of UC18, on cyb
 
 An agent placed this (assumed), as a subagent, as a failure path of UC18, on cyber-sdd#289 F164: nothing decides whether an unused ID that is not the next may be taken; refusing it keeps R303's next-ID rule.
 
+Council 2026-12-19, cyber-sdd#289 Q304 O540: the Council confirmed the assumed statement as written. An agent set its state from assumed to approved, as a subagent, and cited the decision in its `sdd.from`.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q304 O540.
+
 ## UC18.8
 
 An agent placed this (induced), as a subagent, as a failure path of UC18, on cyber-sdd#289 F165. R320 is the shared criterion.
@@ -1165,6 +1177,10 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q297 O523.
 ## UC23.15
 
 An agent placed this (assumed), as a subagent, as a failure path of UC23, on cyber-sdd#289 F156: nothing decides what the check does with a registry it cannot read; reporting it and the outcome not valid keeps a broken registry from passing verify.
+
+Council 2026-12-19, cyber-sdd#289 Q304 O540: the Council confirmed the assumed statement as written. An agent set its state from assumed to approved, as a subagent, and cited the decision in its `sdd.from`.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q304 O540.
 
 ## UC24.7
 
@@ -1186,25 +1202,47 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q294 O536, cyber-sdd#289 Q295 
 
 The refusal while the files hold an invalid reference conflicts with approved R384, N14, R335, and UC23.4; the conflict is held as Q303.
 
+Council 2026-12-19, cyber-sdd#289 Q303 O539, chosen over the options of Q303: a command refuses only when its write would create an invalid reference it did not find, and R384 stands as written; the registry takes the files' state for each statement whose references are all valid, and a statement that still holds an invalid reference keeps its previous registry value, or is absent when it is new, until it is repaired, so the registry never holds an invalid reference; repairs can go one reference at a time, an unrelated write is not blocked by a break elsewhere, and N14, R335, UC23.4, and R384 stand. O537 (a command refuses only when its result would still hold an invalid reference, R384 dropping its last clause) and O538 (every command refuses while the files hold an invalid reference, and the agent repairs a hand edit by hand) were not chosen. Q303 is answered and removed from Open questions. An agent revised the Success, as a subagent: the registry holds the files' state for each statement whose references are all valid, a statement that still holds an invalid reference keeps its previous registry value or is absent when new until it is repaired (UC29.1), a registry created from the files leaves out each statement that holds an invalid reference, and the registry never holds an invalid reference; "when they agree" now reads "when the registry already holds that state". The refusal while the files hold an invalid reference is gone, so the conflict with R384, N14, R335, and UC23.4 no longer stands.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q303 O539, for its Success.
+
+Council 2026-12-19, cyber-sdd#289 Q304 O540, for UC29.2. An agent added UC29.4 (assumed), as a subagent; see its entry.
+
 ## UC29.1
 
 Council 2026-12-19, cyber-sdd#289 Q294 O536, cyber-sdd#289 Q295 O520, and cyber-sdd#289 Q298 O527: the command refuses while the files hold an invalid reference, and the registry is never written from such a state. An agent placed this, as a subagent, as a failure path of UC29; it carries the rule of the removed UC28.1.
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q294 O536 and cyber-sdd#289 Q298 O527.
 
+Council 2026-12-19, cyber-sdd#289 Q303 O539, chosen over the options of Q303: a command refuses only when its write would create an invalid reference it did not find, and R384 stands as written; the registry takes the files' state for each statement whose references are all valid, and a statement that still holds an invalid reference keeps its previous registry value, or is absent when it is new, until it is repaired, so the registry never holds an invalid reference; repairs can go one reference at a time, an unrelated write is not blocked by a break elsewhere, and N14, R335, UC23.4, and R384 stand. O537 (a command refuses only when its result would still hold an invalid reference, R384 dropping its last clause) and O538 (every command refuses while the files hold an invalid reference, and the agent repairs a hand edit by hand) were not chosen. An agent revised this, as a subagent: the command no longer refuses while the files hold an invalid reference; it refuses only as R384 says, and the statement that holds the invalid reference keeps its previous registry value, or is absent when new, until it is repaired, so repairs go one reference at a time and a break elsewhere blocks no unrelated write.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q303 O539.
+
 ## UC29.2
 
 An agent placed this (assumed), as a subagent, as a failure path of UC29, on cyber-sdd#289 F156: nothing decides what a command does with a registry it cannot read; refusing keeps the command from writing over it, and removing it lets the next command create it again from the files (R396).
 
+Council 2026-12-19, cyber-sdd#289 Q304 O540: the Council confirmed the assumed statement. cyber-sdd#289 Q303 O539: the registry is recreated from the valid statements. An agent set its state from assumed to approved, as a subagent, and revised "creates it again from the files" to read that it creates it again from the files leaving out each statement that holds an invalid reference (R396).
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q304 O540 and cyber-sdd#289 Q303 O539.
+
 ## UC29.3
 
 An agent placed this (induced), as a subagent, as a failure path of UC29, on cyber-sdd#289 F124: another writer changed the registry or a file between the command's read and its write. R364 is the shared criterion. It carries the rule of the removed UC28.4.
+
+## UC29.4
+
+An agent placed this (assumed), as a subagent, as a failure path of UC29, from cyber-sdd#289 Q303 O539: the decision has the registry take the files' state statement by statement and never hold an invalid reference, but does not say what happens when a statement kept at its previous value cites a statement the files no longer hold, or a statement whose references are all valid cites one the registry leaves out; keeping the removed statement until nothing in the registry cites it, and keeping the citer at its previous value until what it cites enters, keeps the registry free of invalid references. Held for the Council's confirmation as Q305.
 
 ## R394
 
 Council 2026-12-19, cyber-sdd#289 Q294 O536 and cyber-sdd#289 Q298 O527: a command first writes the files' state into the registry when they and the registry differ and the files hold no invalid reference, retiring each ID the registry held that the files no longer hold (which also answers cyber-sdd#289 F157), then goes on. An agent placed this, as a subagent, from UC29, to check G23 and G18.
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q294 O536 and cyber-sdd#289 Q298 O527.
+
+Council 2026-12-19, cyber-sdd#289 Q303 O539, chosen over the options of Q303: a command refuses only when its write would create an invalid reference it did not find, and R384 stands as written; the registry takes the files' state for each statement whose references are all valid, and a statement that still holds an invalid reference keeps its previous registry value, or is absent when it is new, until it is repaired, so the registry never holds an invalid reference; repairs can go one reference at a time, an unrelated write is not blocked by a break elsewhere, and N14, R335, UC23.4, and R384 stand. O537 (a command refuses only when its result would still hold an invalid reference, R384 dropping its last clause) and O538 (every command refuses while the files hold an invalid reference, and the agent repairs a hand edit by hand) were not chosen. An agent revised this, as a subagent: the clause "and the files hold no invalid reference" is gone; the command writes into the registry each statement of the files whose references are all valid, with its references, and a statement that still holds an invalid reference is kept as R395 says.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q303 O539.
 
 ## R395
 
@@ -1214,15 +1252,27 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q294 O536 and cyber-sdd#289 Q2
 
 It conflicts with approved R384, N14, R335, and UC23.4; the conflict is held as Q303.
 
+Council 2026-12-19, cyber-sdd#289 Q303 O539, chosen over the options of Q303: a command refuses only when its write would create an invalid reference it did not find, and R384 stands as written; the registry takes the files' state for each statement whose references are all valid, and a statement that still holds an invalid reference keeps its previous registry value, or is absent when it is new, until it is repaired, so the registry never holds an invalid reference; repairs can go one reference at a time, an unrelated write is not blocked by a break elsewhere, and N14, R335, UC23.4, and R384 stand. O537 (a command refuses only when its result would still hold an invalid reference, R384 dropping its last clause) and O538 (every command refuses while the files hold an invalid reference, and the agent repairs a hand edit by hand) were not chosen. An agent revised this, as a subagent: the command no longer refuses while the files hold an invalid reference; the statement that holds one keeps its previous registry value, or is absent when new, until it is repaired, so the registry never holds an invalid reference, and the command refuses only as R384 says. The conflict with R384, N14, R335, and UC23.4 that Q303 held no longer stands.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q303 O539.
+
 ## R396
 
 Council 2026-12-19, cyber-sdd#289 Q295 O520: a command run when the project has no registry creates it first from the files, when they hold no invalid reference, seeding the retired IDs from the history (V3), then goes on. An agent placed this, as a subagent, from UC29, to check G23 and G20; it carries the rule of the removed R393.
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q295 O520.
 
+Council 2026-12-19, cyber-sdd#289 Q303 O539, chosen over the options of Q303: a command refuses only when its write would create an invalid reference it did not find, and R384 stands as written; the registry takes the files' state for each statement whose references are all valid, and a statement that still holds an invalid reference keeps its previous registry value, or is absent when it is new, until it is repaired, so the registry never holds an invalid reference; repairs can go one reference at a time, an unrelated write is not blocked by a break elsewhere, and N14, R335, UC23.4, and R384 stand. O537 (a command refuses only when its result would still hold an invalid reference, R384 dropping its last clause) and O538 (every command refuses while the files hold an invalid reference, and the agent repairs a hand edit by hand) were not chosen. An agent revised this, as a subagent: the clause "and the files hold no invalid reference" is gone; the registry is created from the files, leaving out each statement that holds an invalid reference and taking in the rest.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q303 O539.
+
 ## R397
 
 An agent placed this (assumed), as a subagent, from UC29.2, to check G23 and G18, on cyber-sdd#289 F156.
+
+Council 2026-12-19, cyber-sdd#289 Q304 O540: the Council confirmed the assumed statement as written. An agent set its state from assumed to approved, as a subagent, and cited the decision in its `sdd.from`.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q304 O540.
 
 ## R398
 
@@ -1240,6 +1290,10 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q297 O523.
 
 An agent placed this (assumed), as a subagent, from UC23.15, to check G23 and G19, on cyber-sdd#289 F156.
 
+Council 2026-12-19, cyber-sdd#289 Q304 O540: the Council confirmed the assumed statement as written. An agent set its state from assumed to approved, as a subagent, and cited the decision in its `sdd.from`.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q304 O540.
+
 ## R401
 
 An agent placed this (induced), as a subagent, from UC24.7, to check G21, on cyber-sdd#289 F152, from parent R295.
@@ -1255,3 +1309,11 @@ An agent placed this (induced), as a subagent, from UC18.6, to check G18, on cyb
 ## R404
 
 An agent placed this (assumed), as a subagent, from UC18.7, to check G18, on cyber-sdd#289 F164.
+
+Council 2026-12-19, cyber-sdd#289 Q304 O540: the Council confirmed the assumed statement as written. An agent set its state from assumed to approved, as a subagent, and cited the decision in its `sdd.from`.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q304 O540.
+
+## R405
+
+An agent placed this (assumed), as a subagent, from UC29.4, to check G23 and G18, from cyber-sdd#289 Q303 O539: the registry never holds an invalid reference. Held for the Council's confirmation as Q305.

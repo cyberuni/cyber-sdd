@@ -11,7 +11,7 @@ Terms K1 to K11 and K13 are in the parent, [SDD](../README.md), and hold here. A
 
 The Council's specs cite each other: a statement names its sources and the statements it serves, and a reference can name a statement that was since removed, renumbered, or replaced. Today an agent edits these references by hand, and nothing stops a write from leaving one pointing at nothing, at itself, or at a removed statement. The check that finds it runs after the write, and on the design specs only, so a broken reference reaches the Council as a failure to chase.
 
-This capability holds the references of the spec set as a complete graph of its statements and the references between them, and a command line through which every creation, reading, update, and deletion of a statement or reference goes, and every creation and removal of a spec file. A write that would leave the graph invalid is refused, and a command checks that the graph is valid. A reference to a removed statement is repaired to cite its successor, which the command knows when it makes the removal. The command is called with direction, as in `delete id X`: it carries out what it is told and keeps the graph valid, and the caller decides what changes and who may change it. References resolve within one project (R385). Until an AIL syntax tree with first-class references replaces it (N18), a registry for each project holds the graph's current state and the IDs retired from it (G23), and no history of statements (N13); each command that changes the spec set first records the files' state in it, and writes it only from a state that holds no invalid reference (UC29). It is built here as an `sdd` feature for now (N12).
+This capability holds the references of the spec set as a complete graph of its statements and the references between them, and a command line through which every creation, reading, update, and deletion of a statement or reference goes, and every creation and removal of a spec file. A write that would leave the graph invalid is refused, and a command checks that the graph is valid. A reference to a removed statement is repaired to cite its successor, which the command knows when it makes the removal. The command is called with direction, as in `delete id X`: it carries out what it is told and keeps the graph valid, and the caller decides what changes and who may change it. References resolve within one project (R385). Until an AIL syntax tree with first-class references replaces it (N18), a registry for each project holds the graph's current state and the IDs retired from it (G23), and no history of statements (N13); each command that changes the spec set first records in it the files' state of each statement whose references are all valid, so it never holds an invalid reference and a break elsewhere blocks no command (UC29). It is built here as an `sdd` feature for now (N12).
 
 ## Goals
 
@@ -86,8 +86,8 @@ This capability holds the references of the spec set as a complete graph of its 
     <!-- ail id: UC18.5; sdd.from: G18, G17, cyber-sdd#289 F124 -->
   - UC18.6 (induced) the agent asks for an ID that a statement of the family holds now. The command refuses it, names the statement that holds it, offers the next ID of its prefix (R303), and changes no file.
     <!-- ail id: UC18.6; sdd.from: G18, G17, cyber-sdd#289 F164 -->
-  - UC18.7 (assumed) the agent asks for an ID that no statement holds and none held, but that is not the next ID of its prefix. The command refuses it, offers the next ID (R303), and changes no file.
-    <!-- ail id: UC18.7; sdd.from: G18, G17, cyber-sdd#289 F164 -->
+  - UC18.7 (approved) the agent asks for an ID that no statement holds and none held, but that is not the next ID of its prefix. The command refuses it, offers the next ID (R303), and changes no file.
+    <!-- ail id: UC18.7; sdd.from: G18, G17, cyber-sdd#289 F164, cyber-sdd#289 Q304 O540 -->
   - UC18.8 (induced) the change cannot be completed for one file it writes, the registry among them, or would leave an invalid reference. A failure found before writing begins leaves every file as it was, and the command names the file. A failure during the writes is not undone: the command reports which files it wrote, and the check reports any invalid reference left.
     <!-- ail id: UC18.8; sdd.from: G18, G17, cyber-sdd#289 F165 -->
 
@@ -239,14 +239,14 @@ This capability holds the references of the spec set as a complete graph of its 
     <!-- ail id: UC23.10; sdd.from: G19, G22, G23, cyber-sdd#289 F123 -->
   - UC23.11 (induced) a realization key, a `verdicts.md` row, or a test name cites an ID that names no statement. It is reported with its file and line.
     <!-- ail id: UC23.11; sdd.from: G19, G22, G23, cyber-sdd#289 Q278 O484 -->
-  - UC23.12 (approved) the files and the registry disagree, as after a hand edit. The check reports each difference with the value the registry held, and proposes no fix: the agent decides it, and the next command that changes the spec set records the files' state in the registry once they hold no invalid reference (UC29). When every reference is valid, the check's outcome is valid all the same (R398).
-    <!-- ail id: UC23.12; sdd.from: G19, G22, G23, cyber-sdd#289 Q293 O514, cyber-sdd#289 Q294 O536, cyber-sdd#289 Q299 O528 -->
+  - UC23.12 (approved) the files and the registry disagree, as after a hand edit. The check reports each difference with the value the registry held, and proposes no fix: the agent decides it, and the next command that changes the spec set records in the registry the files' state of each statement whose references are all valid (UC29). When every reference is valid, the check's outcome is valid all the same (R398).
+    <!-- ail id: UC23.12; sdd.from: G19, G22, G23, cyber-sdd#289 Q293 O514, cyber-sdd#289 Q294 O536, cyber-sdd#289 Q299 O528, cyber-sdd#289 Q303 O539 -->
   - UC23.13 (induced) the project has no registry yet. The check judges the files as they are, says that no registry exists, and reports no difference.
     <!-- ail id: UC23.13; sdd.from: G19, G22, G23, cyber-sdd#289 Q290 -->
   - UC23.14 (approved) an ID labels two items of one family, the parent spec and its children (V2). The check reports each item with its file and line, and its outcome is not valid. A line that lists IDs moved elsewhere, as V9 treats one (`Q65, Q66 moved to the parent`), labels no item.
     <!-- ail id: UC23.14; sdd.from: G19, G22, G23, cyber-sdd#289 Q297 O523, cyber-sdd#289 F153, cyber-sdd#289 F154, cyber-sdd#289 F155 -->
-  - UC23.15 (assumed) the registry cannot be read, as when it is corrupt. The check names the registry and its outcome is not valid; it still reports each invalid reference the files hold.
-    <!-- ail id: UC23.15; sdd.from: G19, G22, G23, cyber-sdd#289 F156 -->
+  - UC23.15 (approved) the registry cannot be read, as when it is corrupt. The check names the registry and its outcome is not valid; it still reports each invalid reference the files hold.
+    <!-- ail id: UC23.15; sdd.from: G19, G22, G23, cyber-sdd#289 F156, cyber-sdd#289 Q304 O540 -->
 
 ### UC24 (induced) — Name a reference the way the author means it (A8)
 <!-- ail id: UC24; sdd.from: G21, G18; sdd.serves: G21, G18 -->
@@ -351,15 +351,17 @@ This capability holds the references of the spec set as a complete graph of its 
   <!-- ail sdd.from: G23, G18, cyber-sdd#289 Q294 O536 -->
 - Inputs (induced) the project's spec set as its files hold it when the command runs, and the project's registry, when it has one.
   <!-- ail sdd.from: G23, G18, cyber-sdd#289 Q294 O536 -->
-- Success (approved) before the command carries out its change, the registry holds the files' state: when the files and the registry differ and the files hold no invalid reference, the command writes the files' statements and references into the registry and retires each ID the registry held that the files no longer hold; when the project has no registry, it creates one from the files, with every ID the spec set's history shows removed among its retired IDs (V3); when they agree, it writes nothing to the registry. Then it carries out the change.
-  <!-- ail sdd.from: G23, G18, cyber-sdd#289 Q294 O536, cyber-sdd#289 Q295 O520, cyber-sdd#289 Q298 O527 -->
+- Success (approved) before the command carries out its change, the registry holds the files' state for each statement whose references are all valid: when the files and the registry differ, the command writes each such statement and its references into the registry and retires each ID the registry held that the files no longer hold; a statement that still holds an invalid reference keeps its previous registry value, or is absent when it is new, until it is repaired (UC29.1), so the registry never holds an invalid reference; when the project has no registry, it creates one from the files, leaving out each statement that holds an invalid reference, with every ID the spec set's history shows removed among its retired IDs (V3); when the registry already holds that state, it writes nothing to the registry. Then it carries out the change.
+  <!-- ail sdd.from: G23, G18, cyber-sdd#289 Q294 O536, cyber-sdd#289 Q295 O520, cyber-sdd#289 Q298 O527, cyber-sdd#289 Q303 O539 -->
 - Extensions:
-  - UC29.1 (approved) the files hold an invalid reference, as after a hand edit, while they and the registry differ or no registry exists. The command refuses, names each invalid reference, and changes no file and not the registry: the registry is never written from a state that holds an invalid reference.
-    <!-- ail id: UC29.1; sdd.from: G23, G18, cyber-sdd#289 Q294 O536, cyber-sdd#289 Q295 O520, cyber-sdd#289 Q298 O527, cyber-sdd#289 F156 -->
-  - UC29.2 (assumed) the registry cannot be read, as when it is corrupt. The command refuses, names the registry, and changes no file; once the agent removes the registry, the next command creates it again from the files.
-    <!-- ail id: UC29.2; sdd.from: G23, G18, cyber-sdd#289 F156 -->
+  - UC29.1 (approved) a statement in the files holds an invalid reference, as after a hand edit. The command is not refused for it: it refuses only when its own write would create an invalid reference it did not find, or leave one among the references it touches (R384). The statement keeps its previous registry value, or is absent from the registry when it is new, until it is repaired, so the agent can repair it one reference at a time and a break elsewhere blocks no unrelated write.
+    <!-- ail id: UC29.1; sdd.from: G23, G18, cyber-sdd#289 Q294 O536, cyber-sdd#289 Q295 O520, cyber-sdd#289 Q298 O527, cyber-sdd#289 F156, cyber-sdd#289 Q303 O539 -->
+  - UC29.2 (approved) the registry cannot be read, as when it is corrupt. The command refuses, names the registry, and changes no file; once the agent removes the registry, the next command creates it again from the files, leaving out each statement that holds an invalid reference (R396).
+    <!-- ail id: UC29.2; sdd.from: G23, G18, cyber-sdd#289 F156, cyber-sdd#289 Q304 O540, cyber-sdd#289 Q303 O539 -->
   - UC29.3 (induced) the registry or a file was changed by another writer between the command's read and its write. The command writes nothing and names the file that changed (R364).
     <!-- ail id: UC29.3; sdd.from: G23, G18, cyber-sdd#289 F124 -->
+  - UC29.4 (assumed) a statement the registry keeps at its previous value cites a statement the files no longer hold, or a statement whose references are all valid cites one the registry leaves out. The statement the files no longer hold stays in the registry, its ID not retired, until no statement the registry holds cites it; the statement that cites one left out keeps its previous registry value, or stays absent when it is new, until the statement it cites enters the registry; so the registry never holds an invalid reference.
+    <!-- ail id: UC29.4; sdd.from: G23, G18, cyber-sdd#289 Q303 O539 -->
 
 ## Criteria
 
@@ -375,8 +377,8 @@ This capability holds the references of the spec set as a complete graph of its 
   <!-- ail id: R306; sdd.from: UC18.3, cyber-sdd#289 F130, cyber-sdd#289 Q290, cyber-sdd#289 F146, cyber-sdd#289 F157; sdd.serves: G18, G20 -->
 - R403 (induced) when an agent asks to create a statement under an ID that a statement of the family holds now, the command refuses it, names the statement that holds it, offers the next ID of its prefix (R303), and changes no file.
   <!-- ail id: R403; sdd.from: UC18.6, cyber-sdd#289 F164; sdd.serves: G18 -->
-- R404 (assumed) when an agent asks to create a statement under an ID that no statement holds or held but that is not the next ID of its prefix, the command refuses it, offers the next ID (R303), and changes no file.
-  <!-- ail id: R404; sdd.from: UC18.7, cyber-sdd#289 F164; sdd.serves: G18 -->
+- R404 (approved) when an agent asks to create a statement under an ID that no statement holds or held but that is not the next ID of its prefix, the command refuses it, offers the next ID (R303), and changes no file.
+  <!-- ail id: R404; sdd.from: UC18.7, cyber-sdd#289 F164, cyber-sdd#289 Q304 O540; sdd.serves: G18 -->
 
 - R342 (approved) when an agent runs the command through the package's `sdd` command line or through the `spec-controller` skill's script, the same input gives the same result and the same change to the spec set.
   <!-- ail id: R342; sdd.from: UC18, UC23, cyber-sdd#289 Q265 O454; sdd.serves: G18, G19 -->
@@ -389,8 +391,8 @@ This capability holds the references of the spec set as a complete graph of its 
   <!-- ail id: R365; sdd.from: UC18, cyber-sdd#289 F129, cyber-sdd#289 F161; sdd.serves: G18, G17 -->
 - R384 (approved) when a command's write would create an invalid reference, or leave one among the references it touches (those it adds, rewrites, or drops, and those that cite a statement it removes, renumbers, or moves), the command refuses it; an invalid reference already present elsewhere in the spec set does not block the write, and the check goes on reporting it.
   <!-- ail id: R384; sdd.from: UC18, UC20, UC21, UC22, UC25, UC26, cyber-sdd#289 Q281 O488, cyber-sdd#289 F138; sdd.serves: G18, G19 -->
-- R391 (induced) when a command changes a statement or a reference, or creates or removes a spec file, the registry holds the result afterwards, with each ID the change removed or renumbered away among its retired IDs; it is written only from a result that holds no invalid reference (R395), and in the same all-or-nothing change as the files (R320).
-  <!-- ail id: R391; sdd.from: UC18, UC20, UC21, UC22, UC25, UC26, UC27, cyber-sdd#289 Q290, cyber-sdd#289 Q294 O536, cyber-sdd#289 Q298 O527; sdd.serves: G23, G18 -->
+- R391 (induced) when a command changes a statement or a reference, or creates or removes a spec file, the registry holds the result afterwards for each statement whose references are all valid, with each ID the change removed or renumbered away among its retired IDs; a statement that still holds an invalid reference keeps its previous registry value, or is absent when it is new (R395), so the registry never holds an invalid reference; and the registry is written in the same all-or-nothing change as the files (R320).
+  <!-- ail id: R391; sdd.from: UC18, UC20, UC21, UC22, UC25, UC26, UC27, cyber-sdd#289 Q290, cyber-sdd#289 Q294 O536, cyber-sdd#289 Q298 O527, cyber-sdd#289 Q303 O539; sdd.serves: G23, G18 -->
 
 ### UC19
 
@@ -515,8 +517,8 @@ This capability holds the references of the spec set as a complete graph of its 
   <!-- ail id: R398; sdd.from: UC23.12, cyber-sdd#289 Q299 O528, cyber-sdd#289 F158; sdd.serves: G23, G19 -->
 - R399 (approved) when an ID labels two items of one family, the parent spec and its children (V2, R303), the check reports each item with its file and line, and its outcome is not valid; a line that lists IDs moved elsewhere, as V9 treats one, labels no item.
   <!-- ail id: R399; sdd.from: UC23.14, cyber-sdd#289 Q297 O523, cyber-sdd#289 F153, cyber-sdd#289 F154, cyber-sdd#289 F155; sdd.serves: G19, G21 -->
-- R400 (assumed) when the registry cannot be read, as when it is corrupt, the check names the registry, still reports each invalid reference the files hold, and its outcome is not valid.
-  <!-- ail id: R400; sdd.from: UC23.15, cyber-sdd#289 F156; sdd.serves: G23, G19 -->
+- R400 (approved) when the registry cannot be read, as when it is corrupt, the check names the registry, still reports each invalid reference the files hold, and its outcome is not valid.
+  <!-- ail id: R400; sdd.from: UC23.15, cyber-sdd#289 F156, cyber-sdd#289 Q304 O540; sdd.serves: G23, G19 -->
 
 ### UC24
 
@@ -566,15 +568,17 @@ This capability holds the references of the spec set as a complete graph of its 
 
 ### UC29
 
-- R394 (approved) when a command that changes the spec set runs, the files and the registry differ, and the files hold no invalid reference, the command first writes the files' statements and references into the registry and retires each ID the registry held that the files no longer hold, then carries out its change.
-  <!-- ail id: R394; sdd.from: UC29, cyber-sdd#289 Q294 O536, cyber-sdd#289 Q298 O527, cyber-sdd#289 F157; sdd.serves: G23, G18 -->
-- R395 (approved) when a command that changes the spec set runs, the files and the registry differ or no registry exists, and the files hold an invalid reference, the command refuses, names each invalid reference, and changes no file and not the registry; the registry is never written from a state that holds an invalid reference.
-  <!-- ail id: R395; sdd.from: UC29.1, cyber-sdd#289 Q294 O536, cyber-sdd#289 Q295 O520, cyber-sdd#289 Q298 O527, cyber-sdd#289 F156; sdd.serves: G23, G18, G19 -->
-- R396 (approved) when a command that changes the spec set runs in a project with no registry, and the files hold no invalid reference, the command first creates the registry from the files, with every ID the spec set's history shows removed among its retired IDs (V3), then carries out its change.
-  <!-- ail id: R396; sdd.from: UC29, cyber-sdd#289 Q295 O520; sdd.serves: G23, G20 -->
-- R397 (assumed) when the registry cannot be read, as when it is corrupt, a command that changes the spec set refuses, names the registry, and changes no file.
-  <!-- ail id: R397; sdd.from: UC29.2, cyber-sdd#289 F156; sdd.serves: G23, G18 -->
+- R394 (approved) when a command that changes the spec set runs and the files and the registry differ, the command first writes into the registry each statement of the files whose references are all valid, with its references, and retires each ID the registry held that the files no longer hold, then carries out its change; a statement that still holds an invalid reference is kept as R395 says.
+  <!-- ail id: R394; sdd.from: UC29, cyber-sdd#289 Q294 O536, cyber-sdd#289 Q298 O527, cyber-sdd#289 F157, cyber-sdd#289 Q303 O539; sdd.serves: G23, G18 -->
+- R395 (approved) when a command that changes the spec set runs and a statement in the files holds an invalid reference, as after a hand edit, that statement keeps its previous registry value, or is absent from the registry when it is new, until it is repaired, so the registry never holds an invalid reference; the command is not refused for it, and refuses only as R384 says.
+  <!-- ail id: R395; sdd.from: UC29.1, cyber-sdd#289 Q294 O536, cyber-sdd#289 Q295 O520, cyber-sdd#289 Q298 O527, cyber-sdd#289 F156, cyber-sdd#289 Q303 O539; sdd.serves: G23, G18, G19 -->
+- R396 (approved) when a command that changes the spec set runs in a project with no registry, the command first creates the registry from the files, leaving out each statement that holds an invalid reference and taking in the rest, with every ID the spec set's history shows removed among its retired IDs (V3), then carries out its change.
+  <!-- ail id: R396; sdd.from: UC29, cyber-sdd#289 Q295 O520, cyber-sdd#289 Q303 O539; sdd.serves: G23, G20 -->
+- R397 (approved) when the registry cannot be read, as when it is corrupt, a command that changes the spec set refuses, names the registry, and changes no file.
+  <!-- ail id: R397; sdd.from: UC29.2, cyber-sdd#289 F156, cyber-sdd#289 Q304 O540; sdd.serves: G23, G18 -->
+- R405 (assumed) when a command brings the registry up to date or creates it, and a statement the registry keeps at its previous value (R395) cites a statement the files no longer hold, that statement stays in the registry and its ID is not retired until no statement the registry holds cites it; and when a statement whose references are all valid cites a statement the registry leaves out, the citing statement keeps its previous registry value, or stays absent when it is new, until the statement it cites enters the registry; so the registry never holds an invalid reference.
+  <!-- ail id: R405; sdd.from: UC29.4, cyber-sdd#289 Q303 O539; sdd.serves: G23, G18 -->
 
 ## Open questions
 
-- Q303: Q294 O536 and Q298 O527 have each command that changes the spec set refuse while the files hold an invalid reference (R395, UC29.1). That conflicts with approved R384 ("an invalid reference already present elsewhere in the spec set does not block the write"), and it leaves no command to repair a hand edit with, where approved N14, R335, and UC23.4 send the agent to the update, remove, or renumber command. O537 (recommended): a command refuses only when its result would still hold an invalid reference; a command whose result holds none, such as an update or a removal that repairs what a hand edit broke, goes on and writes the files and the registry; R384 drops its last clause, R395 and UC29.1 say "its result" for "the files", and N14, R335, and UC23.4 stand. O538: every command refuses while the files hold an invalid reference, as R395 says now; the agent repairs a hand edit in the files, by hand, and the next command records the repaired state; R384 drops its last clause, and N14, R335, and UC23.4 say the repair is made in the files.
+- Q305: cyber-sdd#289 Q303 O539 has the registry take the files' state statement by statement and never hold an invalid reference, and two cases need a rule it does not give: a statement the files no longer hold that a statement kept at its previous registry value still cites, and a statement whose references are all valid that cites a statement the registry leaves out (UC29.4, R405). O542 (recommended): the removed statement stays in the registry, its ID not retired, until no statement the registry holds cites it; the citing statement keeps its previous registry value, or stays absent, until the statement it cites enters; so the registry never holds an invalid reference. O543: the registry retires the removed ID and takes the citing statement's files' state at once, so it can hold a reference to an absent or retired statement until the repair, and "never holds an invalid reference" no longer holds for these cases. It is assumed.

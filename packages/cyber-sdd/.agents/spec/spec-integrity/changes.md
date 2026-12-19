@@ -148,6 +148,10 @@ Council 2026-12-19, cyber-sdd#289 Q278 O484: delete, renumber, and move also rew
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q155, Q278 O484.
 
+Council 2026-12-19, cyber-sdd#289 Q347 O632, the Council's words: "q347: Need to see G22 and R375." and then "o632.": an agent revised this, as a subagent: "the `verdicts.md` rows" now reads "the verdict record rows (a design spec's `verdicts.md` and a functional spec's `<name>.verdicts.md`)", as R375 and UC24.16 already count both. O631 was not chosen.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q347 O632.
+
 ## G23
 
 cyber-sdd#289 Q155 O385: the Council answered yes to rebuilding the graph from the files on each run (answering the spec's question on whether the graph is stored or rebuilt). An agent placed this (induced).
@@ -918,6 +922,8 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q302 O534.
 
 Council 2026-12-19, cyber-sdd#289 Q321 O578, on cyber-sdd#289 F178: "that's refers to migrating from the old format to the new format. leave it as is right now." and "q321: ok". This stays as it is, "the migration" being the one-time migration from the old spec format to the new. O577 was not chosen. The rule that the writers create, remove, move, and rename spec files only through the commands is R442 (cyber-sdd#289 F186), and the inline reason cyber-sdd#289 F187 names in this statement is left in place, since the Council said to leave it as it is.
 
+Council 2026-12-19, cyber-sdd#289 Q344, on cyber-sdd#289 F218, the Council's words: "q344: reference to the actual file and ID. create one as needed." An agent revised this, as a subagent: "the migration" now names what it meant, the one-time migration from the old spec format to the new (cyber-sdd#289 Q321 O578), and cites it by its file and ID, `../../../src/spec/migrate.spec.md#E1` (the migration rewrites every statement line of every spec file under the root in one pass), which is also added to its sources. The rule is unchanged, so it stays approved (Approved by the Council 2026-12-19, cyber-sdd#289 Q302 O534). O625 and O626 were superseded by the Council's own answer.
+
 ## R348
 
 An agent placed this (induced), as a subagent, from UC20.6, to check G18, on cyber-sdd#289 F108.
@@ -1011,6 +1017,8 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q279.
 An agent added cyber-sdd#289 Q279 to its sources, as a subagent, on cyber-sdd#289 F148: the decision that set it approved. Its text and state are unchanged.
 
 Council 2026-12-19, cyber-sdd#289 F204, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent rewrote, as a subagent, each research path item from `../../.research/spec-integrity/` to `../../../../../.research/spec-integrity/`, which resolves from the citing file's folder (`packages/cyber-sdd/.agents/spec/spec-integrity/`) to the repository root's `.research/spec-integrity/` (R435, cyber-sdd#289 Q331). It names the same file as before; text and state unchanged. Today's `validate` resolves a path item from the package root and reports it as no file; that is expected until the resolver changes.
+
+Council 2026-12-19, cyber-sdd#289 Q343 O622, on cyber-sdd#289 F215, the Council's words: "q343: yes." An agent rewrote, as a subagent, the source item `../../../../../.research/spec-integrity/evidence.md E07`, which was not one reference item, as `../../../../../.research/spec-integrity/evidence.md#E07`, a reference relative to the citing file that names the evidence item E07 (R435, UC24.10). Its text and state are unchanged. O621 and O623 were not chosen.
 
 ## R363
 
@@ -1211,6 +1219,10 @@ An agent revised this (induced), as a subagent, on cyber-sdd#289 Q334 O604: the 
 Council 2026-12-19, cyber-sdd#289 Q340 O615, the Council's words: "ok with your recommendations": a move gives the statement the destination's next ID and rewrites every citer to it. O616 was not chosen. An agent revised this (induced), as a subagent, to agree with R357: the `verdicts.md` row and realization key move under the new ID, and each test name that cited the old ID cites the new one, in place of "each test name that cites its ID still cites it".
 
 Council 2026-12-19, cyber-sdd#289 F222, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." R357 was split; its clause on the realization key, the `verdicts.md` row, and the test names of a moved statement, which said "as R376 says", is now this criterion's alone. Text and state unchanged.
+
+Council 2026-12-19, cyber-sdd#289 Q346 O629, the Council's words: "o629: kinda approve. The thing is with what we are building, the agent should call the cli anyway. Keeping that prose there can be confusing to the user and the agent." An agent revised this, as a subagent: it states the command's outcome when an agent moves a statement through the command, the command moving each `verdicts.md` row and realization key into the destination's records and rewriting each test name, not steps the agent carries out by hand. The records clause is not restored in R357. O630 was not chosen.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q346 O629.
 
 ## R377
 
@@ -1786,6 +1798,10 @@ Council 2026-12-19, cyber-sdd#289 Q331 (the words are in the Section entry): "We
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q331.
 
+Council 2026-12-19, cyber-sdd#289 Q343 O622, on cyber-sdd#289 F215, the Council's words: "q343: yes." An ID in a file of a research dossier, as the evidence item `E07` of `evidence.md`, is an item a reference relative to the citing file may name, so R362's source is written `../../../../../.research/spec-integrity/evidence.md#E07`. An agent revised this, as a subagent: a relative path to a dossier's file followed by `#` and the ID of an item of that file resolves to that item, and an ID that names no item of that file does not resolve. O621 and O623 were not chosen.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q343 O622.
+
 ## UC24.11
 
 An agent placed this (assumed), as a subagent, as a path of UC24, on cyber-sdd#289 Q319, the Council's words: "that's not true. The parent and child is a connection.", and on cyber-sdd#289 Q331: a spec at any depth can cite the root and each spec between, with no root path form, and with the project read as a whole a bare ID resolves to the one item of the tree that holds it, IDs being unique there (cyber-sdd#289 Q315 O565). Whether a sibling's item resolves too is open as Q332, with O597 written. It is assumed.
@@ -1847,6 +1863,10 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q331.
 Council 2026-12-19, cyber-sdd#289 Q331 (the words are in the Section entry): "We do support relative references, just like import statement do." An agent placed this, as a subagent, from UC24.10, to check G21 and G19.
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q331.
+
+Council 2026-12-19, cyber-sdd#289 Q343 O622, on cyber-sdd#289 F215, the Council's words: "q343: yes." An agent revised this, as a subagent, as UC24.10: a relative path to a file of a research dossier followed by `#` and the ID of an item of that file, as `../../../../../.research/spec-integrity/evidence.md#E07`, resolves to that item, and an ID that names no item of that file does not resolve. O621 and O623 were not chosen.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q343 O622.
 
 ## R436
 
@@ -2016,6 +2036,10 @@ Council 2026-12-19, cyber-sdd#289 F214, on the Council's instruction of 2026-12-
 
 Council 2026-12-19, cyber-sdd#289 F220, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, from G18 and G21: changing a functional spec's `implements:` record, adding, removing, or re-keying an entry, is a change to a spec that G18 claims and no use case covered. Re-keying rewrites each `<key>#<ID>` reference that used the old key; the agent also counts the test names of the test files the spec lists, which resolve against it (R387), so a re-key leaves none of them invalid.
 
+Council 2026-12-19, cyber-sdd#289 Q348 O633, the Council's words: "q348: ok." A re-key keeps rewriting the test names of the test files the spec lists, so the Success is set approved; its text is unchanged, and cyber-sdd#289 Q348 O633 is added to its sources. O634 was not chosen.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q348 O633, for its Success.
+
 ## UC32.1
 
 Council 2026-12-19, cyber-sdd#289 F220, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, as a failure path of UC32, from G18 and G21: a key UC24.14 or UC24.15 refuses, or an entry with no key, is refused with the key named and no file changed.
@@ -2023,6 +2047,10 @@ Council 2026-12-19, cyber-sdd#289 F220, on the Council's instruction of 2026-12-
 ## UC32.2
 
 Council 2026-12-19, cyber-sdd#289 F220, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, as a failure path of UC32, from G18 and G21: removing an entry is refused while a `<key>#<ID>` reference uses it, naming each such reference.
+
+Council 2026-12-19, cyber-sdd#289 Q348 O633, the Council's words: "q348: ok." A removal keeps counting the test names of the test files the spec lists, so this is set approved; its text is unchanged. O634 was not chosen.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q348 O633.
 
 ## UC32.3
 
@@ -2056,6 +2084,8 @@ Council 2026-12-19, cyber-sdd#289 F222, on the Council's instruction of 2026-12-
 
 Council 2026-12-19, cyber-sdd#289 F222, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this, as a subagent, as a part split from R357 with no change of meaning: the relative citers, rewritten as R436 says, from UC25, cyber-sdd#289 Q331 and Q340 O615. It keeps R357's state, approved (Approved by the Council 2026-12-19, cyber-sdd#289 Q340 O615).
 
+Council 2026-12-19, cyber-sdd#289 Q349 O635, the Council's words: "q349: ok." R453 (the relative citers) and R456 (the key citers) stay separate criteria. O636 was not chosen. Text and state unchanged.
+
 ## R454
 
 Council 2026-12-19, cyber-sdd#289 F222, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this, as a subagent, as a part split from R357 with no change of meaning: the references the moved statement carries that would no longer resolve from the destination, from UC25.7, cyber-sdd#289 F172, Q313 O562, Q331, and Q340 O615. It keeps R357's state, approved (Approved by the Council 2026-12-19, cyber-sdd#289 Q340 O615). On cyber-sdd#289 F214, on the same instruction, an agent added that an item of the root design spec is written as R457 says, since the path form of R337 cannot name the root: this fills a case the path form could not name, and changes no case it could.
@@ -2067,6 +2097,8 @@ Council 2026-12-19, cyber-sdd#289 F222, on the Council's instruction of 2026-12-
 ## R456
 
 Council 2026-12-19, cyber-sdd#289 F219, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, from UC25.10, to check G18, G20, and G21: a `<key>#<ID>` citer of a moved statement is rewritten as a reference relative to the citing functional spec, and the command adds no `implements:` entry on its own. It is the key half of the "relative and key citers" part cyber-sdd#289 F222 named; the relative half, R453, is approved and this half is new, so the two are kept apart.
+
+Council 2026-12-19, cyber-sdd#289 Q349 O635, the Council's words: "q349: ok." R456 (the key citers) and R453 (the relative citers) stay separate criteria. O636 was not chosen. Text and state unchanged.
 
 ## R457
 
@@ -2104,9 +2136,17 @@ Council 2026-12-19, cyber-sdd#289 F222, on the Council's instruction of 2026-12-
 
 Council 2026-12-19, cyber-sdd#289 F220, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, from UC32, to check G18 and G21.
 
+Council 2026-12-19, cyber-sdd#289 Q348 O633, the Council's words: "q348: ok." A re-key keeps rewriting the test names of the test files the spec lists, so this is set approved; its text is unchanged. O634 was not chosen.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q348 O633.
+
 ## R466
 
 Council 2026-12-19, cyber-sdd#289 F220, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, from UC32.2, to check G18 and G21.
+
+Council 2026-12-19, cyber-sdd#289 Q348 O633, the Council's words: "q348: ok." A removal keeps counting the test names of the test files the spec lists, so this is set approved; its text is unchanged. O634 was not chosen.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q348 O633.
 
 ## R467
 

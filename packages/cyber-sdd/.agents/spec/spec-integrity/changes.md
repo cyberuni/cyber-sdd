@@ -36,6 +36,8 @@ An agent revised the What section, as a subagent, on cyber-sdd#289 F188 (C7, one
 
 An agent added Q320 under Open questions, as a subagent, from cyber-sdd#289 Q320 O575, on cyber-sdd#289 F179: C9 holds this spec several specs' worth, and its split stays deferred to the built commands' first use (cyber-sdd#289 Q314 O563); it is kept open by the Council's choice, so it does not count against readiness. O576 was not chosen. An agent added Q332 under Open questions, as a subagent: which item a bare design-spec ID resolves to when the citing spec does not hold it, now that the project is read as a whole (cyber-sdd#289 Q331, cyber-sdd#289 Q319); R437 and UC24.11 assume O597, and parent R295 is amended to match.
 
+Council 2026-12-19, cyber-sdd#289 Q332, the Council's own option O603: "q332: what I mean is scope. That the system needs to know if a particuler ID has been used. We can review the reference ID to see how to make them unique, e.g. local `UC1`, and relative `../some-spec/readme.md#UC1`". Read as: a bare ID is local, naming an item of the citing spec file; an item of another spec is named by a reference relative to the citing file, `<relative path>#<ID>`, as an import names another module; and the project is the scope the registry covers, knowing every ID used and retired in every spec of the project. O597 and O598 were not chosen. ID uniqueness across the tree (cyber-sdd#289 Q315 O565, V2, R303) is not changed by this decision. Q332 is answered and removed from Open questions.
+
 ## G17
 
 Council 2026-12-19, an agent placed this (induced) on "the graph needs to be complete".
@@ -1608,6 +1610,10 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q331.
 
 An agent placed this (assumed), as a subagent, as a path of UC24, on cyber-sdd#289 Q319, the Council's words: "that's not true. The parent and child is a connection.", and on cyber-sdd#289 Q331: a spec at any depth can cite the root and each spec between, with no root path form, and with the project read as a whole a bare ID resolves to the one item of the tree that holds it, IDs being unique there (cyber-sdd#289 Q315 O565). Whether a sibling's item resolves too is open as Q332, with O597 written. It is assumed.
 
+Council 2026-12-19, cyber-sdd#289 Q332, the Council's own option O603: "q332: what I mean is scope. That the system needs to know if a particuler ID has been used. We can review the reference ID to see how to make them unique, e.g. local `UC1`, and relative `../some-spec/readme.md#UC1`". Read as: a bare ID is local, naming an item of the citing spec file; an item of another spec is named by a reference relative to the citing file, `<relative path>#<ID>`, as an import names another module; and the project is the scope the registry covers, knowing every ID used and retired in every spec of the project. O597 and O598 were not chosen. ID uniqueness across the tree (cyber-sdd#289 Q315 O565, V2, R303) is not changed by this decision. An agent revised this, as a subagent: a bare ID no longer resolves to an item anywhere in the tree; it names an item of the citing spec file, and in a functional spec also of a file its `implements:` lists, kept from UC24.3 and G21 (approved), which refuse a bare ID that matches both; another spec's item is named by a relative reference, the design spec's path, or `parent#`. Its state is now approved.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q332 O603.
+
 ## UC25.7
 
 An agent placed this (induced), as a subagent, as a path of UC25, on cyber-sdd#289 F172, cyber-sdd#289 Q313 O562, and cyber-sdd#289 Q331: the command line is an editor, and a moved statement's own references that would no longer resolve from the destination, a relative reference or a `parent#` item, are rewritten, as R415 words it for a moved spec.
@@ -1664,6 +1670,10 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q331.
 
 An agent placed this (assumed), as a subagent, from UC24.11, to check G21, on cyber-sdd#289 Q319 and cyber-sdd#289 Q331: with the project read as a whole, a bare design-spec ID the citing spec does not hold resolves to the one item of the tree that holds it, IDs being unique there (cyber-sdd#289 Q315 O565). Q332 asks the Council to confirm it, O597, or to choose O598 (only along the chain of parents and descendants). It is assumed.
 
+Council 2026-12-19, cyber-sdd#289 Q332, the Council's own option O603: "q332: what I mean is scope. That the system needs to know if a particuler ID has been used. We can review the reference ID to see how to make them unique, e.g. local `UC1`, and relative `../some-spec/readme.md#UC1`". Read as: a bare ID is local, naming an item of the citing spec file; an item of another spec is named by a reference relative to the citing file, `<relative path>#<ID>`, as an import names another module; and the project is the scope the registry covers, knowing every ID used and retired in every spec of the project. O597 and O598 were not chosen. ID uniqueness across the tree (cyber-sdd#289 Q315 O565, V2, R303) is not changed by this decision. An agent revised this, as a subagent, as UC24.11 is revised: a bare ID resolves only in the citing spec file, and in a functional spec also in its `implements:` files (R339, G21); another spec's item is named by a relative reference, the design spec's path, or `parent#`. Its state is now approved.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q332 O603.
+
 ## R438
 
 An agent placed this (induced), as a subagent, from UC26.8, UC27.7, and UC30.9, to check G18 and G22: R377, R381, and R415 already have the commands write a child's row and its link to its parent's terms; the Council's direction on cyber-sdd#289 Q317, kept when it retracted O580 (see the Section entry), is that the commands keep them current, so a parent gains its table of children with its first child and loses it with its last, and a moved spec's parent link moves with it.
@@ -1689,3 +1699,9 @@ An agent placed this (induced), as a subagent, on cyber-sdd#289 F186, from G18 (
 Council 2026-12-19, cyber-sdd#289 Q333 O599: "q333: o599. it is better for spec-controller." The question arose from cyber-sdd#289 Q317, which the Council retracted: "I think still it is ok to differentiate them, but their difference are minimal." An agent placed this, as a subagent, from R413 and R438, to check G18 and G19: a spec that is both a parent and a child carries a child's parts and the parts only a parent carries. O600 (References move to a file of their own, so every spec has the same shape) and O601 (only the root carries References, and any spec with children adds the table of children) were not chosen.
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q333 O599.
+
+## R444
+
+Council 2026-12-19, cyber-sdd#289 Q332, the Council's own option O603: "q332: what I mean is scope. That the system needs to know if a particuler ID has been used. We can review the reference ID to see how to make them unique, e.g. local `UC1`, and relative `../some-spec/readme.md#UC1`". Read as: a bare ID is local, naming an item of the citing spec file; an item of another spec is named by a reference relative to the citing file, `<relative path>#<ID>`, as an import names another module; and the project is the scope the registry covers, knowing every ID used and retired in every spec of the project. O597 and O598 were not chosen. ID uniqueness across the tree (cyber-sdd#289 Q315 O565, V2, R303) is not changed by this decision. An agent placed this, as a subagent, from UC29 and UC18, to check G23 and G18: the registry covers the project, holds every ID in use and retired in each of its spec files, and a command tells from it whether an ID has been used.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q332 O603.

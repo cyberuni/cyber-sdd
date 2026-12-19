@@ -288,8 +288,8 @@ This capability reads a project's spec set as a whole and holds its statements a
     <!-- ail id: UC24.8; sdd.from: G21, G18, cyber-sdd#289 F139, R195, R286 -->
   - UC24.10 (approved) the item is written relative to the citing file, beginning `./` or `../`, as `./child/README.md#R5` or `../README.md#R195`: a path to a spec file followed by `#` and a statement ID, or a path to a file. It resolves from the citing file's folder, as an import statement's relative path does: to that ID in the spec file the path names, or to the file. A path that names no file, or an ID that names no statement of that file, does not resolve.
     <!-- ail id: UC24.10; sdd.from: G21, G18, cyber-sdd#289 Q331, cyber-sdd#289 Q313 O562 -->
-  - UC24.11 (assumed) the item is a bare statement ID in a file of a design spec, no qualified ID before it in the list qualifies it (UC24.2), and the citing design spec does not hold it. It resolves to the one item of the project's tree of design specs that holds that ID (R385), whichever design spec of the tree holds it: the root, a design spec between the citing one and the root, a descendant, or any other.
-    <!-- ail id: UC24.11; sdd.from: G21, G18, cyber-sdd#289 Q319, cyber-sdd#289 Q331, cyber-sdd#289 Q315 O565 -->
+  - UC24.11 (approved) the item is a bare statement ID that no qualified ID before it in the list qualifies (UC24.2). It is local: it names an item of the citing spec file, and in a functional spec also of a file its `implements:` lists (UC24.3). An item of another spec is named by a reference relative to the citing file, `<relative path>#<ID>` (UC24.10), as an import names another module, or by the design spec's path (UC24.1) or `parent#` (UC24.5, UC24.8). A bare ID that names no item of the citing file does not resolve.
+    <!-- ail id: UC24.11; sdd.from: G21, G18, cyber-sdd#289 Q319, cyber-sdd#289 Q331, cyber-sdd#289 Q332 O603 -->
 
 ### UC25 (induced) — Move a statement to another spec (A8)
 <!-- ail id: UC25; sdd.from: G18, G20, cyber-sdd#289 F105; sdd.serves: G18, G20 -->
@@ -615,8 +615,8 @@ This capability reads a project's spec set as a whole and holds its statements a
   <!-- ail id: R401; sdd.from: UC24.7, cyber-sdd#289 F152; sdd.serves: G21 -->
 - R435 (approved) a reference item written relative to the citing file, beginning `./` or `../`, as `./child/README.md#R5` or `../README.md#R195`, resolves from the citing file's folder, as an import statement's relative path does: a path followed by `#` and a statement ID to that ID in the spec file the path names, and a path alone to the file it names; when the path names no file, or the ID names no statement of that file, the item does not resolve.
   <!-- ail id: R435; sdd.from: UC24.10, cyber-sdd#289 Q331, cyber-sdd#289 Q313 O562; sdd.serves: G21, G19 -->
-- R437 (assumed) a bare statement ID in a file of a design spec, which no qualified ID before it in the same list qualifies (R338) and which the citing design spec does not hold, resolves to the one item of the project's tree of design specs that holds it (R385), whichever design spec of the tree holds it: the root, a design spec between the citing one and the root, a descendant, or any other.
-  <!-- ail id: R437; sdd.from: UC24.11, cyber-sdd#289 Q319, cyber-sdd#289 Q331, cyber-sdd#289 Q315 O565; sdd.serves: G21 -->
+- R437 (approved) a bare statement ID, which no qualified ID before it in the same list qualifies (R338), resolves only to an item of the citing spec file, and in a functional spec also of a file its `implements:` lists (R339); an item of another spec is named by a reference relative to the citing file, `<relative path>#<ID>` (R435), by the design spec's path (R337), or by `parent#` (R386, R414); a bare ID that names no item of the citing file does not resolve.
+  <!-- ail id: R437; sdd.from: UC24.11, cyber-sdd#289 Q319, cyber-sdd#289 Q331, cyber-sdd#289 Q332 O603; sdd.serves: G21 -->
 
 ### UC25
 
@@ -669,6 +669,8 @@ This capability reads a project's spec set as a whole and holds its statements a
   <!-- ail id: R434; sdd.from: UC29, UC23, cyber-sdd#289 Q331; sdd.serves: G23, G17, G18 -->
 - R441 (induced) when a command brings the registry up to date (R394, R405), only a statement the files hold counts as a citer of a statement gone from the files, by its text in the files or by the previous registry value it keeps (R395, R405), neither of which the update changes: when A cites B, or A and B cite each other, and both were removed by hand, both are retired in that same update, and the registry the update leaves does not depend on the order in which the statements are taken.
   <!-- ail id: R441; sdd.from: UC29.6, cyber-sdd#289 F180, cyber-sdd#289 Q324 O583, cyber-sdd#289 Q326 O587; sdd.serves: G23, G18 -->
+- R444 (approved) the project is the scope the registry covers: it holds every ID in use and every ID retired in every spec file of the project, design and functional, so a command that is asked for an ID tells from it whether that ID has been used in the spec file it names (R303, R306, R365, R403).
+  <!-- ail id: R444; sdd.from: UC29, UC18, G23, cyber-sdd#289 Q332 O603; sdd.serves: G23, G18 -->
 
 ### UC30
 
@@ -686,4 +688,3 @@ This capability reads a project's spec set as a whole and holds its statements a
 ## Open questions
 
 - Q320: (kept open by the Council's choice, cyber-sdd#289 Q320 O575) C9 of the criteria: this spec holds several specs' worth of use cases and criteria. Its split into a reference-resolution child and an interim-registry child (cyber-sdd#289 Q301 O532) is made with the built commands as their first real use (cyber-sdd#289 Q314 O563), so the spec stays whole until then.
-- Q332: Now that the commands and the check read the project as a whole (cyber-sdd#289 Q331) and a spec at any depth can cite the root and each spec between (cyber-sdd#289 Q319), which item does a bare design-spec ID that the citing spec does not hold resolve to? R437 and UC24.11 write O597, and parent R295 is amended (directed) to match it. O597 (recommended): the one item that holds the ID anywhere in the project's tree of design specs, IDs being unique there (cyber-sdd#289 Q315 O565), a sibling's item included. O598: only an item along the chain of parents from the citing spec up to the root, or of one of its descendants; a sibling's item is written `<path>#<ID>`, and R437, UC24.11, and parent R295 change to match. It is assumed.

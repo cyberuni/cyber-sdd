@@ -12,6 +12,8 @@ Council 2026-12-19, cyber-sdd#289 Q269 O462 and cyber-sdd#289 Q271 O466. The Cou
 
 Council 2026-12-19, cyber-sdd#289 Q274 O473: the spec keeps outcomes only and the mechanisms move to realization.md as design notes. An agent revised this (induced): dropped the long-term-home sentence and the DNA-datum modeling from the What section (N12 holds the home), and the note on how the graph is rebuilt now links G23 and N13. Council 2026-12-19, cyber-sdd#289 Q273 O471: the graph stores no history, but the record entries of changes.md are outside the graph and keep naming a removed ID and what replaced it (R282, R317). An agent also replaced the fragment on line 8 with a plain sentence: this spec carries out R282 and R295 for the writers (cyber-sdd#289 F113).
 
+Council 2026-12-19, cyber-sdd#289 Q278 O484: the commands also create and remove spec files, and rewrite the references outside the spec files. An agent revised this (induced), as a subagent: the What section now says a spec file's creation and removal also go through the command.
+
 ## G17
 
 Council 2026-12-19, an agent placed this (induced) on "the graph needs to be complete".
@@ -19,6 +21,8 @@ Council 2026-12-19, an agent placed this (induced) on "the graph needs to be com
 Council 2026-12-19, cyber-sdd#289 Q155: "We don't need to keep history like that. We only concern about the current integraty of the graphs". Removed the lifecycle edges; the graph checks the current state only.
 
 Council 2026-12-19, cyber-sdd#289 Q273 O471: the graph stores no history, but the record entries of changes.md are outside the graph and keep naming a removed ID and what replaced it (R282, R317). An agent revised this (induced): the graph holds the current state, and the sentence now links N13, the one home of "no history" (cyber-sdd#289 F113).
+
+An agent revised this (induced), as a subagent, on cyber-sdd#289 F136: the graph is complete for the reference kinds G22 covers in each of its increments, not for every kind at once.
 
 ## G18
 
@@ -68,6 +72,10 @@ Council 2026-12-19, cyber-sdd#289 Q274 O473: the spec keeps outcomes only and th
 
 Approved by the Council 2026-12-19: it chose cyber-sdd#289 Q153 O379, Q274 O473, which this statement places.
 
+Council 2026-12-19, cyber-sdd#289 Q279 (c): the reasons move out of approved statements into their record entries; the meaning stays. An agent revised this (induced), as a subagent, from (approved): removed the clause "because what it guards is references between instructions". That reason is kept here: the graph guards references between instructions, which is why cyber-agentkit is its long-term home. The session restores its state.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q153 O379, Q279.
+
 ## A1
 
 Record before 2026-12-18: (directed), the same A1 as the parent's.
@@ -81,6 +89,10 @@ Council 2026-12-19, an agent placed this (induced) on "agents ... changes" in cy
 Council 2026-12-19, an agent placed this (induced) on the Council's words, cyber-sdd#289 Q155 (answering the spec's question on which graphs it covers): "We really need to cover all references in the spec, not just reference graph. But we can start from there. The bottom line is there should be not invalid links".
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q153 O379: "ok", on the README as shown.
+
+Council 2026-12-19, cyber-sdd#289 Q278 O484: delete, renumber, and move also rewrite the references outside the spec files that cite a statement's ID, and the command creates and removes spec files. An agent revised this (induced), as a subagent, from (approved): the first increment now also covers the test names that cite criterion IDs, the `verdicts.md` rows, and the realization keys; realization edges left the list of later kinds. The command's creation and removal of spec files is UC26 and UC27. The session restores its state.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q155, Q278 O484.
 
 ## G23
 
@@ -108,6 +120,8 @@ Council 2026-12-19, cyber-sdd#289 Q274 O473: the spec keeps outcomes only and th
 
 An agent revised this (induced), as a subagent, on cyber-sdd#289 F110: the Success states the ID by outcome (the next ID of its prefix, as R303 says).
 
+An agent revised this (induced), as a subagent, on cyber-sdd#289 F129: the Success cites R365 for the next ID in a functional spec as well.
+
 ## UC18.1
 
 An agent placed this (induced), as a subagent, as a failure path of UC18.
@@ -123,6 +137,8 @@ An agent placed this (induced), as a subagent, as a failure path of UC18.
 An agent placed this (induced), as a subagent, as a failure path of UC18.
 
 An agent revised this (induced), as a subagent, on cyber-sdd#289 F117: it offers the next ID of its prefix, and R306 now says so.
+
+An agent revised this (induced), as a subagent, on cyber-sdd#289 F130: the command reads the git history at run time for the IDs ever used and stores none (N13); V3 is the home of the rule, so G23's "from the files" is not contradicted.
 
 ## UC19
 
@@ -174,6 +190,8 @@ Council 2026-12-19, cyber-sdd#289 Q266 O455: a write that touches several files 
 
 Council 2026-12-19, cyber-sdd#289 Q274 O473: the spec keeps outcomes only and the mechanisms move to realization.md as design notes. An agent revised this (induced): the entry points are the package's command line and the skill's script, which give the same result (R342); the mechanisms (one shared module the check reuses, placed beside `rules.mjs`) moved to realization.md; and the Success no longer names how the change is made all-or-nothing (computed in memory and checked first), which moved to realization.md. An agent revised its Entry points and Success (induced).
 
+Council 2026-12-19, cyber-sdd#289 Q278 O484: a removal also rewrites the test names, `verdicts.md` rows, and realization keys that cite the ID. An agent revised this (induced), as a subagent: the Success says so (R369) and cites R282 for the record paragraph (cyber-sdd#289 F122).
+
 ## UC21.1
 
 An agent placed this (induced), as a subagent, as a failure path of UC21.
@@ -189,6 +207,10 @@ An agent placed this (induced), as a subagent, as a failure path of UC21.
 Council 2026-12-19, cyber-sdd#289 Q270 O464: a removal or renumbering that hits an ID at the end of a cited range, such as `R1-R5`, is refused and names the range, because the successor of an end is not the next ID; the caller then directs the rewrite through update. An agent revised this (induced); it was resting on the recommendation, and now rests on the decision.
 
 Approved by the Council 2026-12-19: it chose cyber-sdd#289 Q270 O464, which this statement places.
+
+Council 2026-12-19, cyber-sdd#289 Q279 (c): the reasons move out of approved statements into their record entries; the meaning stays. An agent revised this (induced), as a subagent, from (approved): removed "because the successor of an end is not the next ID". That reason is kept here: the successor of an end is not the next ID, so the command cannot guess the new range. The session restores its state.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q270 O464, Q279.
 
 ## UC21.4
 
@@ -212,6 +234,8 @@ Council 2026-12-19, cyber-sdd#289 Q265 O454: the command line is offered both wa
 
 Council 2026-12-19, cyber-sdd#289 Q274 O473: the spec keeps outcomes only and the mechanisms move to realization.md as design notes. An agent revised this (induced): the entry points are the package's command line and the skill's script, which give the same result (R342); the mechanisms (one shared module the check reuses, placed beside `rules.mjs`) moved to realization.md. An agent revised its Entry points (induced).
 
+Council 2026-12-19, cyber-sdd#289 Q276 O479: a renumbering of an ID inside a cited range leaves the range, as a removal does (cyber-sdd#289 Q275 O475). An agent revised this (induced), as a subagent: the Success states the exception, the record paragraph of R282 (cyber-sdd#289 F122), and the outside references (cyber-sdd#289 Q278 O484).
+
 ## UC22.1
 
 An agent placed this (induced), as a subagent, as a failure path of UC22.
@@ -223,6 +247,10 @@ An agent placed this (induced), as a subagent, as a failure path of UC22.
 Council 2026-12-19, cyber-sdd#289 Q270 O464: a removal or renumbering that hits an ID at the end of a cited range, such as `R1-R5`, is refused and names the range, because the successor of an end is not the next ID; the caller then directs the rewrite through update. An agent revised this (induced); it was resting on the recommendation, and now rests on the decision.
 
 Approved by the Council 2026-12-19: it chose cyber-sdd#289 Q270 O464, which this statement places.
+
+Council 2026-12-19, cyber-sdd#289 Q279 (c): the reasons move out of approved statements into their record entries; the meaning stays. An agent revised this (induced), as a subagent, from (approved): removed "because the successor of an end is not the next ID", kept in the record entry of UC21.3. The session restores its state.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q270 O464, Q279.
 
 ## UC22.3
 
@@ -243,6 +271,8 @@ Council 2026-12-19, cyber-sdd#289 Q265 O454: the command line is offered both wa
 Council 2026-12-19, cyber-sdd#289 Q274 O473: the spec keeps outcomes only and the mechanisms move to realization.md as design notes. An agent revised this (induced): the entry points are the package's command line and the skill's script, which give the same result (R342); the mechanisms (one shared module the check reuses, placed beside `rules.mjs`) moved to realization.md. An agent revised its Entry points (induced).
 
 An agent revised its Inputs (induced), as a subagent, on cyber-sdd#289 F108: a part is the spec files or folders the caller names.
+
+An agent revised this (induced), as a subagent: the Success says the check also covers the references outside the spec files of G22 (cyber-sdd#289 Q278 O484).
 
 ## UC23.1
 
@@ -292,6 +322,8 @@ An agent placed this (induced), as a subagent, as a failure path of UC24.
 
 An agent revised this (induced), as a subagent, on cyber-sdd#289 F118: it defines a feature's name (its folder under `.agents/spec/`) and how the item is told apart (a bare word followed by an ID, matching a folder).
 
+Council 2026-12-19, cyber-sdd#289 Q277 O480: a feature-qualified ID is written `<feature>#<ID>`, as `session#R42`, the form realization keys already use (parent R286). An agent revised this (induced), as a subagent: it replaces the form `session R42`, and states the outcome (it resolves to that feature's design spec; the `#` tells it from a bare ID and from a path). G21 is unchanged.
+
 ## UC24.2
 
 An agent placed this (induced), as a subagent, as a failure path of UC24.
@@ -306,11 +338,15 @@ An agent placed this (induced), as a subagent, as a failure path of UC24.
 
 An agent revised this (induced), as a subagent, on cyber-sdd#289 F118: a name matches a feature folder or does not.
 
+Council 2026-12-19, cyber-sdd#289 Q277 O480. An agent revised this (induced), as a subagent: the feature is the part before the `#`.
+
 ## R303
 
 An agent placed this (induced), as a subagent, from UC18, to check G18, G17.
 
 An agent revised this (induced), as a subagent, on cyber-sdd#289 F110: "the next free ID of the spec's family" now says the intended reading, the next number of the ID's prefix after the highest it ever had in the parent spec and its children, with a removed ID not reused (V2, V3), as `rules.mjs next-id` allocates (src/spec/ids.ts).
+
+An agent revised this (induced), as a subagent, on cyber-sdd#289 F129 and Q279 (c): it says it covers a design spec (R365 covers a functional spec), replaces "made in one change" with the outcome that one command run writes all three or none, and drops "(so a removed ID is not reused)". That reason is kept here: counting the highest ID ever had means a removed ID is not reused.
 
 ## R304
 
@@ -327,6 +363,8 @@ An agent placed this (induced), as a subagent, from UC18.2, to check G18.
 An agent placed this (induced), as a subagent, from UC18.3, to check G18, G20.
 
 An agent revised this (induced), as a subagent, on cyber-sdd#289 F117: the refusal also offers the next ID of its prefix, as UC18.3 says.
+
+An agent revised this (induced), as a subagent, on cyber-sdd#289 F130: the command learns the IDs ever used from git history when it runs and stores none (N13, V3).
 
 ## R307
 
@@ -366,11 +404,15 @@ An agent placed this (induced), as a subagent, from UC21, to check G20.
 
 An agent revised this (induced), as a subagent, on cyber-sdd#289 F113: it serves R282, the home of the successor rule.
 
+An agent revised this (induced), as a subagent, on cyber-sdd#289 F137: it keeps the command's own outcome and links R282 for the rule itself.
+
 ## R316
 
 An agent placed this (induced), as a subagent, from UC21, to check G20.
 
 An agent revised this (induced), as a subagent, on cyber-sdd#289 F106 and F113: a removal that would leave a citing statement with no source is refused (R350), and it serves R282.
+
+An agent revised this (induced), as a subagent, on cyber-sdd#289 F137: it keeps the command's own outcome and links R282 for the rule itself.
 
 ## R317
 
@@ -378,11 +420,15 @@ An agent placed this (induced), as a subagent, from UC21, to check G20, G18.
 
 An agent revised this (induced), as a subagent, on cyber-sdd#289 F113: it serves R282. The Council's cyber-sdd#289 Q273 O471 keeps this paragraph in the record entries, outside the graph.
 
+An agent revised this (induced), as a subagent, on cyber-sdd#289 F137: it keeps the command's own outcome and links R282 for the rule itself. R317 no longer restates the paragraph R282 requires.
+
 ## R318
 
 An agent placed this (induced), as a subagent, from UC21.2, to check G20, G19, G22.
 
 An agent revised this (induced), as a subagent, on cyber-sdd#289 Q275 O475: it says that a range spanning the removed ID without ending on it does not cite it (R351).
+
+An agent revised this (induced), as a subagent: the check also reports no reference in a realization key, verdict row, or test name (cyber-sdd#289 Q278 O484).
 
 ## R319
 
@@ -414,6 +460,8 @@ An agent placed this (induced), as a subagent, from UC21.5, to check G18.
 
 An agent placed this (induced), as a subagent, from UC22, to check G20, G18.
 
+Council 2026-12-19, cyber-sdd#289 Q276 O479. An agent revised this (induced), as a subagent: the exception for a range that holds the old ID without it being an end, and, on cyber-sdd#289 F122, the record paragraph R282 requires.
+
 ## R324
 
 An agent placed this (induced), as a subagent, from UC22.1, to check G18, G20.
@@ -433,6 +481,8 @@ Approved by the Council 2026-12-19: it chose cyber-sdd#289 Q266 O455, which this
 An agent placed this (induced), as a subagent, from UC22, to check G19, G20.
 
 An agent revised this (induced), as a subagent, on cyber-sdd#289 F119: it uses R318's scope, any design or functional spec, and says a range does not cite the old ID.
+
+Council 2026-12-19, cyber-sdd#289 Q276 O479 and Q278 O484. An agent revised this (induced), as a subagent: it now says the range is reported valid (R372) and covers realization keys, verdict rows, and test names.
 
 ## R327
 
@@ -470,6 +520,8 @@ An agent placed this (induced), as a subagent, from UC23, to check G19, G22.
 
 An agent placed this (induced), as a subagent, from UC23.6, to check G22.
 
+Council 2026-12-19, cyber-sdd#289 Q278 O484. An agent revised this (induced), as a subagent: the list of covered kinds adds the realization keys, `verdicts.md` rows, and test names that cite a statement's ID.
+
 ## R334
 
 An agent placed this (induced), as a subagent, from UC23, to check G23.
@@ -492,6 +544,8 @@ An agent placed this (induced), as a subagent, from UC24.1, to check G21.
 
 An agent revised this (induced), as a subagent, on cyber-sdd#289 F118: it defines a feature's name and how the item is told apart.
 
+Council 2026-12-19, cyber-sdd#289 Q277 O480. An agent revised this (induced), as a subagent: the form is `<feature>#<ID>` and cites parent R286.
+
 ## R338
 
 An agent placed this (induced), as a subagent, from UC24.2, to check G21.
@@ -505,6 +559,8 @@ An agent placed this (induced), as a subagent, from UC24.3, to check G21.
 An agent placed this (induced), as a subagent, from UC24.4, to check G21.
 
 An agent revised this (induced), as a subagent, on cyber-sdd#289 F118: a feature folder in place of a spec.
+
+Council 2026-12-19, cyber-sdd#289 Q277 O480. An agent revised this (induced), as a subagent: the feature is the part before the `#`.
 
 ## R341
 
@@ -521,6 +577,10 @@ Approved by the Council 2026-12-19: it chose cyber-sdd#289 Q267 O458, the option
 Council 2026-12-19, cyber-sdd#289 Q268 O460, an agent placed this (induced): with no history, a removed ID is an absent one, and the check of V3 against git stays the guard against reusing an ID.
 
 Approved by the Council 2026-12-19: it chose cyber-sdd#289 Q268 O460, the option this statement places.
+
+Council 2026-12-19, cyber-sdd#289 Q279 (c): the reasons move out of approved statements into their record entries; the meaning stays. An agent revised this (induced), as a subagent, from (approved): removed the sentence "The graph sees the current state only". That reason is kept here: the graph sees the current state only (N13), so it cannot detect an ID reused for another statement. The session restores its state.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q268 O460, Q279.
 
 ## R342
 
@@ -566,6 +626,10 @@ An agent placed this (induced), as a subagent, as a failure path of UC21, on cyb
 
 Approved by the Council 2026-12-19: it chose cyber-sdd#289 Q275 O475, which this statement places.
 
+Council 2026-12-19, cyber-sdd#289 Q279 (c): the reasons move out of approved statements into their record entries; the meaning stays. An agent revised this (induced), as a subagent, from (approved): removed "so it stays valid and now covers the IDs that remain". That reason is kept here: the range stays valid and now covers the IDs that remain. The session restores its state.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q275 O475, Q279.
+
 ## UC22.4
 
 An agent placed this (induced), as a subagent, as a failure path of UC22, on cyber-sdd#289 F108: the old ID does not exist.
@@ -590,9 +654,13 @@ An agent placed this (induced), as a subagent, as a failure path of UC23, on cyb
 
 An agent placed this (induced), as a subagent, from the goals G18 and G20, on cyber-sdd#289 F105 (the cold spec judge): moving a statement between specs, as a split into a child does, was neither a use case nor a non-goal, and G18 claims every change to a spec.
 
+An agent revised this (induced), as a subagent: the Success adds the record paragraph for a rewritten reference (cyber-sdd#289 F122) and the verdict rows and realization keys that follow the statement (cyber-sdd#289 Q278 O484).
+
 ## UC25.1
 
 An agent placed this (induced), as a subagent, as a failure path of UC25, on cyber-sdd#289 F105.
+
+Council 2026-12-19, cyber-sdd#289 Q278 O484. An agent revised this (induced), as a subagent: a destination that does not exist can be created first through the command (UC26).
 
 ## UC25.2
 
@@ -660,9 +728,13 @@ An agent placed this (induced), as a subagent, from UC23.8, to check G19, on cyb
 
 An agent placed this (induced), as a subagent, from UC25, to check G18, G20, on cyber-sdd#289 F105.
 
+An agent revised this (induced), as a subagent, on cyber-sdd#289 F122: a record paragraph naming the old reference and the new one.
+
 ## R358
 
 An agent placed this (induced), as a subagent, from UC25.1, to check G18, on cyber-sdd#289 F105.
+
+An agent revised this (induced), as a subagent, on cyber-sdd#289 Q278 O484: a missing destination can be created first through the command (R377).
 
 ## R359
 
@@ -680,10 +752,190 @@ An agent placed this (induced), as a subagent, from UC25.4, to check G18, on cyb
 
 An agent placed this (induced, assumed), as a subagent, from the dossier `.research/spec-integrity/conclusion.md` risk 1, on cyber-sdd#289 Q272 O469: flagging suspect citers is not handled, since the graph holds no history (N13).
 
+Council 2026-12-19, cyber-sdd#289 Q279 (a) did not accept N16 as drafted (suspect links out of scope). Q280 asked what the spec should say about them, and the Council answered: "I don't understadnd. That's judgement. CLI does not judge. agent makes the judgement and makes the right cli call". An agent revised this (induced), as a subagent, from (assumed): the non-goal is now that the command does not judge whether a citer still fits after a cited statement's text changes, or any other judgment of content; the agent judges and makes the right command call. It links N11 and R343 and does not restate them. The earlier second sentence (the graph holds no history, so it cannot tell that a statement changed) is dropped.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q280.
+
 ## R362
 
 An agent placed this (induced), as a subagent, from UC23.4 and the dossier `.research/spec-integrity/conclusion.md` risk 2, to check G19, G18, on cyber-sdd#289 Q272 O469.
 
+Council 2026-12-19, cyber-sdd#289 Q279 (b): accepted; the Council sets it approved. An agent left its text as it is.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q279.
+
 ## R363
 
 An agent placed this (induced), as a subagent, from UC23 and the dossier `.research/spec-integrity/conclusion.md` risk 3, to check G19, on cyber-sdd#289 Q272 O469.
+
+## UC18.5
+
+An agent placed this (induced), as a subagent, as a failure path of UC18, on cyber-sdd#289 F124: another writer changed a file between the command's read and its write; the command writes nothing and names the file. R364 is the shared criterion.
+
+## UC20.7
+
+An agent placed this (induced), as a subagent, as a failure path of UC20, on cyber-sdd#289 F124: another writer changed a file between the command's read and its write; the command writes nothing and names the file. R364 is the shared criterion.
+
+## UC21.10
+
+An agent placed this (induced), as a subagent, as a failure path of UC21, on cyber-sdd#289 F124: another writer changed a file between the command's read and its write; the command writes nothing and names the file. R364 is the shared criterion.
+
+## UC22.9
+
+An agent placed this (induced), as a subagent, as a failure path of UC22, on cyber-sdd#289 F124: another writer changed a file between the command's read and its write; the command writes nothing and names the file. R364 is the shared criterion.
+
+## UC25.5
+
+An agent placed this (induced), as a subagent, as a failure path of UC25, on cyber-sdd#289 F124: another writer changed a file between the command's read and its write; the command writes nothing and names the file. R364 is the shared criterion.
+
+## UC26.4
+
+An agent placed this (induced), as a subagent, as a failure path of UC26, on cyber-sdd#289 F124: another writer changed a file between the command's read and its write; the command writes nothing and names the file. R364 is the shared criterion.
+
+## UC27.3
+
+An agent placed this (induced), as a subagent, as a failure path of UC27, on cyber-sdd#289 F124: another writer changed a file between the command's read and its write; the command writes nothing and names the file. R364 is the shared criterion.
+
+## UC19.3
+
+An agent placed this (induced), as a subagent, as a failure path of UC19, on cyber-sdd#289 F126: a cited item that does not resolve is shown as unresolved with its cause, and the read does not fail.
+
+## UC21.9
+
+An agent placed this (induced), as a subagent, as a failure path of UC21, on cyber-sdd#289 F123: a citer that already cites the successor would otherwise hold a duplicate item.
+
+## UC21.11
+
+An agent placed this (assumed), as a subagent, as a failure path of UC21, on cyber-sdd#289 Q278 O484: the Council said delete also rewrites test names; it did not say what happens to a test name when there is no successor. The command refuses, as UC21.7 does for a sole source. The Council to confirm.
+
+## UC22.7
+
+An agent placed this (induced), as a subagent, as a failure path of UC22, on cyber-sdd#289 F120: it mirrors UC21.6 and UC25.4.
+
+## UC22.8
+
+An agent placed this (induced), as a subagent, as a failure path of UC22, on cyber-sdd#289 Q276 O479: renumbering R3 to R60 when a citation reads `R1-R5` leaves the range.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q276 O479.
+
+## UC23.9
+
+An agent placed this (induced), as a subagent, as a failure path of UC23, on cyber-sdd#289 F125.
+
+## UC23.10
+
+An agent placed this (induced), as a subagent, as a failure path of UC23, on cyber-sdd#289 F123: the check reports a duplicate item in one list as an invalid reference. G19 is unchanged; it names dangling, self, and removed citations, and this adds a fourth kind of invalid reference.
+
+## UC23.11
+
+An agent placed this (induced), as a subagent, as a failure path of UC23, on cyber-sdd#289 Q278 O484: the check covers the references outside the spec files that the commands rewrite.
+
+## UC26
+
+An agent placed this (induced), as a subagent, from G18, G22 and the Council's decision cyber-sdd#289 Q278 O484: "Both in scope now", so no spec file is made by hand. The table row and the link to the parent's terms follow the split's added lines (V11).
+
+## UC26.1
+
+An agent placed this (induced), as a subagent, as a failure path of UC26, on cyber-sdd#289 Q278 O484: the file or folder exists.
+
+## UC26.2
+
+An agent placed this (induced), as a subagent, as a failure path of UC26, on cyber-sdd#289 Q278 O484: the parent does not exist.
+
+## UC26.3
+
+An agent placed this (induced), as a subagent, as a failure path of UC26, on cyber-sdd#289 Q278 O484: the name is a delivery or a layer, which V13 forbids.
+
+## UC27
+
+An agent placed this (induced), as a subagent, from G18, G22 and the Council's decision cyber-sdd#289 Q278 O484: "Both in scope now". The records beside the README (changes, realization, verdicts) go with it; the Council to confirm that reading.
+
+## UC27.1
+
+An agent placed this (induced), as a subagent, as a failure path of UC27, on cyber-sdd#289 Q278 O484.
+
+## UC27.2
+
+An agent placed this (induced), as a subagent, as a failure path of UC27, on cyber-sdd#289 Q278 O484: the Council said removal is refused while any statement in the file is cited. An agent read "cited" as cited from another file, since the file's own citations go with it; the Council to confirm.
+
+## R364
+
+An agent placed this (induced), as a subagent, from UC18.5, UC20.7, UC21.10, UC22.9, UC25.5, UC26.4, UC27.3, to check G18, on cyber-sdd#289 F124.
+
+## R365
+
+An agent placed this (induced), as a subagent, from UC18, to check G18, G17, on cyber-sdd#289 F129: the next-ID rule for a functional spec, as `E`.
+
+## R366
+
+An agent placed this (induced), as a subagent, from UC19.3, to check G17, G22, on cyber-sdd#289 F126.
+
+## R367
+
+An agent placed this (induced), as a subagent, from UC21.9, to check G20, G18, on cyber-sdd#289 F123.
+
+## R368
+
+An agent placed this (induced), as a subagent, from UC21.11, to check G18, G20, on cyber-sdd#289 Q278 O484.
+
+## R369
+
+An agent placed this (induced), as a subagent, from UC21, to check G18, G20, G22, on cyber-sdd#289 Q278 O484.
+
+## R370
+
+An agent placed this (induced), as a subagent, from UC22, to check G18, G20, G22, on cyber-sdd#289 Q278 O484.
+
+## R371
+
+An agent placed this (induced), as a subagent, from UC22.7, to check G18, G20, on cyber-sdd#289 F120.
+
+## R372
+
+An agent placed this (induced), as a subagent, from UC22.8, to check G20, G19, on cyber-sdd#289 Q276 O479.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q276 O479.
+
+## R373
+
+An agent placed this (induced), as a subagent, from UC23.9, to check G19, on cyber-sdd#289 F125.
+
+## R374
+
+An agent placed this (induced), as a subagent, from UC23.10, to check G19, on cyber-sdd#289 F123.
+
+## R375
+
+An agent placed this (induced), as a subagent, from UC23.11, to check G19, G22, on cyber-sdd#289 Q278 O484.
+
+## R376
+
+An agent placed this (induced), as a subagent, from UC25, to check G18, G20, G22, on cyber-sdd#289 Q278 O484.
+
+## R377
+
+An agent placed this (induced), as a subagent, from UC26, to check G18, G22, on cyber-sdd#289 Q278 O484.
+
+## R378
+
+An agent placed this (induced), as a subagent, from UC26.1, to check G18, on cyber-sdd#289 Q278 O484.
+
+## R379
+
+An agent placed this (induced), as a subagent, from UC26.2, to check G18, on cyber-sdd#289 Q278 O484.
+
+## R380
+
+An agent placed this (induced), as a subagent, from UC26.3, to check G18, on cyber-sdd#289 Q278 O484.
+
+## R381
+
+An agent placed this (induced), as a subagent, from UC27, to check G18, G22, on cyber-sdd#289 Q278 O484.
+
+## R382
+
+An agent placed this (induced), as a subagent, from UC27.1, to check G18, on cyber-sdd#289 Q278 O484.
+
+## R383
+
+An agent placed this (induced), as a subagent, from UC27.2, to check G18, G22, on cyber-sdd#289 Q278 O484.

@@ -14,7 +14,7 @@
 | [session](session/README.md) | `/sdd:sdd save`, `/sdd:sdd resume` | the Council's work on a feature survives a stop and continues later |
 | [spec](spec/README.md) | `spec-controller` | the statements, called by name by the `sdd` entry point and the `implement-workflow` workflow |
 | [code](code/README.md) | `code-controller` | the implementation, called by name by the `sdd` entry point and the `implement-workflow` workflow |
-| [spec-integrity](spec-integrity/README.md) | `spec-integrity` command line | the spec set's reference graph: every change to a statement or reference goes through it, and a check says it is valid |
+| [spec-integrity](spec-integrity/README.md) | the package's `sdd` command line and the `spec-controller` skill's script (spec-integrity R342) | the spec set's reference graph: every change to a statement or reference goes through it, and a check says it is valid |
 | [steer](steer/README.md) | `/steer` | the Council's: which features the product has (N2) |
 | [hone](hone/README.md) | `/hone` | the Architect's: the architecture |
 | [init](init/README.md) | `/init-sdd` | sets a repository up for SDD, at a different time from the loops |

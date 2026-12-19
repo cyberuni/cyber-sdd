@@ -1452,7 +1452,7 @@ These moved from [implement](implement/README.md) with the use cases (the Counci
 Child specs:
 
 - [sdd](sdd/README.md), [implement](implement/README.md), [session](session/README.md), [spec](spec/README.md), [code](code/README.md),
-  [steer](steer/README.md), [hone](hone/README.md), [init](init/README.md), [config](config/README.md)
+  [steer](steer/README.md), [hone](hone/README.md), [init](init/README.md), [config](config/README.md), [spec-integrity](spec-integrity/README.md)
 
 Functional specs:
 
@@ -1490,3 +1490,6 @@ Research behind this spec's own goals:
 - G16: [ADR-0039](../../../../docs/adr/0039-sdd-v2-workflows-are-narrow.md) covers the workflows a developer tests.
   Research: skipped, testing a workflow apart from its controllers is the Council's decision (O38, Q259 O420), made
   without a survey.
+- The `spec-integrity` feature (goals 17 to 23): [spec-integrity](../../../../.research/spec-integrity/conclusion.md), the
+  traceability tools Doorstop, StrictDoc, Sphinx-needs, and OpenFastTrace, and LSP rename, on
+  [cyber-sdd#289](https://github.com/cyberuni/cyber-sdd/issues/289) Q272 O469.

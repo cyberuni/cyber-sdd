@@ -9,6 +9,14 @@ holds it (parent R189, R193).
 Nothing of this feature is built yet, so every design criterion is listed as untraced (parent R254) until the build
 gives it a collaboration graph.
 
+Design notes, on how the spec's outcomes are carried out, as prose, not statements (cyber-sdd#289 Q274 O473):
+
+- The package's `sdd` command line and the `spec-controller` skill's script both call the same module, which the check reuses, so the two entry points give the same result for the same input (R342).
+- The script sits beside `rules.mjs`.
+- The same resolver serves the commands and the check, so an item the check accepts is one a command accepts (R341).
+- Every edit is computed in memory and the whole result is checked before any file is written, so a failure found before writing begins leaves every file as it was (R320, R325, R360).
+- The statements are modeled as the datums of [DNA](https://github.com/cyberuni/dna) (cyber-sdd#289 Q149 O370).
+
 ## Untraced
 
 - spec-integrity#R303
@@ -53,3 +61,22 @@ gives it a collaboration graph.
 - spec-integrity#R342
 - spec-integrity#R343
 - spec-integrity#R344
+- spec-integrity#R345
+- spec-integrity#R346
+- spec-integrity#R347
+- spec-integrity#R348
+- spec-integrity#R349
+- spec-integrity#R350
+- spec-integrity#R351
+- spec-integrity#R352
+- spec-integrity#R353
+- spec-integrity#R354
+- spec-integrity#R355
+- spec-integrity#R356
+- spec-integrity#R357
+- spec-integrity#R358
+- spec-integrity#R359
+- spec-integrity#R360
+- spec-integrity#R361
+- spec-integrity#R362
+- spec-integrity#R363

@@ -28,6 +28,14 @@ Council 2026-12-19, cyber-sdd#289 Q313 O562: "split is a must. That's why we tal
 
 Council 2026-12-19, cyber-sdd#289 Q314 O563: the nesting rules go in the spec now; the split of this spec itself, into a reference-resolution child and an interim-registry child (cyber-sdd#289 Q301 O532), is made with the built commands as their first real use (UC26 to create each child, UC25 to move each statement), and the README stays whole until then. O564 was not chosen. No statement places it: it is a step of the build, recorded as a design note in realization.md, since a criterion that names this spec's own split would be a task (V8).
 
+Council 2026-12-19, cyber-sdd#289 Q331, the Council's own direction: "You are applying the Truss model wrong. Let's revert what you have changed about Truss. Let's focus on the registry and the project. Look at the project as a whole and update the registry as you resolve the references. We do support relative references, just like import statement do." Read as: the commands and the check read the project as a whole, and resolving the references and updating the registry happen in one pass over the project, the registry recording what was resolved (R434); a reference may be written relative to the citing file and resolves from the citing file's folder, as an import does, and a move or rename rewrites each relative reference that would no longer resolve, as an editor updates imports (R435, R436, cyber-sdd#289 Q313 O562). It withdraws cyber-sdd#289 Q322 (the Truss frame), cyber-sdd#289 Q323 O581, and cyber-sdd#289 Q325 O585; the commits that placed them were reverted (4e024195), and no statement here places them.
+
+Council 2026-12-19, cyber-sdd#289 Q317: "q317: retract. nested specs exists. The parent contains references. Can make them the same by moving the references to a different file? I think still it is ok to differentiate them, but their difference are minimal." This retracts cyber-sdd#289 Q317 O580 (no spec kinds): design specs are still told apart as parent and child, the difference between them is small, and R413 stays as it was. The commands still keep each spec's link to its parent's terms and its table of children current (R438). Council 2026-12-19, cyber-sdd#289 Q333 O599: "q333: o599. it is better for spec-controller." A spec that is both a parent and a child carries a child's parts and the parts only a parent carries (R443). O600 (References move to a file of their own, so every spec has the same shape) and O601 (only the root carries References, and any spec with children adds the table of children) were not chosen.
+
+An agent revised the What section, as a subagent, on cyber-sdd#289 F188 (C7, one home) and cyber-sdd#289 Q331: it keeps the problem and the outcome, and links the goals, use cases, and criteria that hold each rule instead of restating them. Each rule it dropped has its home: every change through the command line, and the refusal of a write that would leave an invalid reference, in G18 and R384; the check in G19; the successor repair and the mark to be removed in G20, R315, UC21.12, R406, and R407; the command called with direction in N11 and R343; resolution within one project in R385; nesting in R413; the editor's rewrites in UC25, UC26, UC30, R415, R436, and R439; the registry, its retired IDs, and no history in G23, N13, N18, UC29, R394, R395, and R405. The outcome now also names reading the project as a whole, relative references, and the registry recording what was resolved (cyber-sdd#289 Q331). No rule changed.
+
+An agent added Q320 under Open questions, as a subagent, from cyber-sdd#289 Q320 O575, on cyber-sdd#289 F179: C9 holds this spec several specs' worth, and its split stays deferred to the built commands' first use (cyber-sdd#289 Q314 O563); it is kept open by the Council's choice, so it does not count against readiness. O576 was not chosen. An agent added Q332 under Open questions, as a subagent: which item a bare design-spec ID resolves to when the citing spec does not hold it, now that the project is read as a whole (cyber-sdd#289 Q331, cyber-sdd#289 Q319); R437 and UC24.11 assume O597, and parent R295 is amended to match.
+
 ## G17
 
 Council 2026-12-19, an agent placed this (induced) on "the graph needs to be complete".
@@ -67,6 +75,8 @@ Council 2026-12-19, cyber-sdd#289 Q155: "We don't need to keep history like that
 Council 2026-12-19, cyber-sdd#289 Q273 O471: the graph stores no history, but the record entries of changes.md are outside the graph and keep naming a removed ID and what replaced it (R282, R317). An agent revised this (induced): it no longer says "no history is stored" but that the graph keeps none (N13), and it cites R282 as the home of the successor rule (cyber-sdd#289 F113).
 
 Council 2026-12-19, cyber-sdd#289 Q307 O547: when citers remain, a removal with no successor marks the statement `sdd.removing` and names every citer; the agent repairs each citer; a second removal removes the statement and retires its ID, and refuses while any citer remains; the command never completes a removal on its own (cyber-sdd#289 Q271 O466); a removal with a successor still repoints every citer in one write (R315). It replaces the refusals of UC21.7, UC21.11, and R368 (cyber-sdd#289 Q287 O500). O548 was not chosen. An agent revised this (induced), as a subagent: the clause "and is dropped only when there is none" is gone; when there is no successor and anything still cites the statement, the command marks it to be removed and the agent repairs each citer before a second removal completes it (UC21.12). It cites the decision in its `sdd.from`.
+
+An agent revised this (induced), as a subagent, on cyber-sdd#289 F188 (C7, one home): it is cut to its goal. The rules it restated have their homes: the successor rewrite at a removal or a renumbering in parent R282, R315, and R323; no history in N13; the mark to be removed and the second removal in UC21.12, R406, and R407.
 
 ## G21
 
@@ -362,6 +372,8 @@ An agent placed this (induced), as a subagent, as a failure path of UC23.
 
 An agent placed this (induced), as a subagent, as a failure path of UC23.
 
+An agent moved the inline reason out of this, as a subagent, on cyber-sdd#289 F187 (V8: rationale appears only as links), as cyber-sdd#289 Q279 (c) does for settled statements. The reason, now kept here: the check says which kinds it covered so that a pass is not read as covering more. Every rule is kept; the state is unchanged.
+
 ## UC24
 
 An agent placed this (induced), as a subagent, from the approved goals G21, G18 and the Council's words cyber-sdd#289 Q150: "What we need is building cli that manage the graph(s) and changes to the graph. We should have a validation/check command to make sure the graph is in valid state." Grounded in the code Ask of src/spec/resolve.ts, validate.ts, ids.ts, statement.ts, and deprecate.ts.
@@ -373,6 +385,8 @@ An agent revised its Entry points (induced), as a subagent, on cyber-sdd#289 F14
 An agent added UC24.7 (induced), as a subagent, on cyber-sdd#289 F152: an item whose part after the `#` is a number is an issue or pull request reference, told apart by its form.
 
 Council 2026-12-19, cyber-sdd#289 Q316 O567: a reference names a nested design spec as `<path>#<ID>`, the path under `.agents/spec/` (as `spec-integrity/registry#R394`); the last folder name alone suffices when no other design spec of the project shares it, and is otherwise refused with the candidates named, as R340 says; `parent` means the nearest design spec above the citing file. O568 was not chosen. An agent revised its Trigger (induced), as a subagent: an agent writes a reference by a design spec's path or folder name, no longer by a feature's name.
+
+An agent revised its Trigger (induced), as a subagent, on cyber-sdd#289 Q331: an agent may also write a reference relative to the citing file (UC24.10).
 
 ## UC24.1
 
@@ -626,6 +640,8 @@ An agent placed this (induced), as a subagent, from UC23.6, to check G22.
 
 Council 2026-12-19, cyber-sdd#289 Q278 O484. An agent revised this (induced), as a subagent: the list of covered kinds adds the realization keys, `verdicts.md` rows, and test names that cite a statement's ID.
 
+An agent moved the inline reason out of this, as a subagent, on cyber-sdd#289 F187 (V8: rationale appears only as links), as cyber-sdd#289 Q279 (c) does for settled statements. The reason, now kept here: the check says which kinds it covered so that a pass is not read as covering more. Every rule is kept; the state is unchanged.
+
 ## R334
 
 An agent placed this (induced), as a subagent, from UC23, to check G23.
@@ -685,6 +701,8 @@ An agent revised this (induced), as a subagent, on cyber-sdd#289 F152: the refus
 Council 2026-12-19, cyber-sdd#289 Q316 O567: a reference names a nested design spec as `<path>#<ID>`, the path under `.agents/spec/` (as `spec-integrity/registry#R394`); the last folder name alone suffices when no other design spec of the project shares it, and is otherwise refused with the candidates named, as R340 says; `parent` means the nearest design spec above the citing file. O568 was not chosen. An agent revised this, as a subagent, from (induced) to (approved), as UC24.4: a path that names no design spec, or a last folder name more than one design spec has, is refused with the candidates named; `parent` names a design spec (R386, R414).
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q316 O567.
+
+An agent moved the inline reason out of this, as a subagent, on cyber-sdd#289 F187 (V8: rationale appears only as links), as cyber-sdd#289 Q279 (c) does for settled statements. The reason, now kept here: `parent` is not refused because it names a design spec, the nearest one above (R386), or the root (R414). Every rule is kept; the state is unchanged.
 
 ## R341
 
@@ -780,6 +798,8 @@ An agent revised its Success (induced), as a subagent, on cyber-sdd#289 F162: a 
 
 Council 2026-12-19, cyber-sdd#289 Q315 O565: statement IDs are unique across the project's whole tree of design specs, extending the rule for the root spec and its children. O566 was not chosen. Council 2026-12-19, cyber-sdd#289 Q316 O567: a reference names a nested design spec as `<path>#<ID>`, the path under `.agents/spec/` (as `spec-integrity/registry#R394`); the last folder name alone suffices when no other design spec of the project shares it, and is otherwise refused with the candidates named, as R340 says; `parent` means the nearest design spec above the citing file. O568 was not chosen. An agent revised its Trigger and Success (induced), as a subagent: the statement moves to another design spec of the project's tree (R385), no longer of the same family; and a bare citation that would no longer resolve now names the destination by its path, `<destination path>#<ID>` (UC24.1), no longer `<destination feature>#<ID>`.
 
+An agent revised its Success (induced), as a subagent, on cyber-sdd#289 F172 and cyber-sdd#289 Q313 O562: each reference the moved statement carries resolves from the destination to what it resolved to before, rewritten when it would not (UC25.7).
+
 ## UC25.1
 
 An agent placed this (induced), as a subagent, as a failure path of UC25, on cyber-sdd#289 F105.
@@ -807,6 +827,8 @@ An agent placed this (induced), as a subagent, from UC18, UC20, UC21, UC22, UC25
 Council 2026-12-19, cyber-sdd#289 Q302 O534, on cyber-sdd#289 F170: the migration converts files once, and its output must then pass the check. An agent revised this, as a subagent: the migration is out of the writers bound to the command, and its output passes the check.
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q302 O534.
+
+Council 2026-12-19, cyber-sdd#289 Q321 O578, on cyber-sdd#289 F178: "that's refers to migrating from the old format to the new format. leave it as is right now." and "q321: ok". This stays as it is, "the migration" being the one-time migration from the old spec format to the new. O577 was not chosen. The rule that the writers create, remove, move, and rename spec files only through the commands is R442 (cyber-sdd#289 F186), and the inline reason cyber-sdd#289 F187 names in this statement is left in place, since the Council said to leave it as it is.
 
 ## R348
 
@@ -856,6 +878,8 @@ An agent revised this (induced), as a subagent, on cyber-sdd#289 F162: a bare it
 
 Council 2026-12-19, cyber-sdd#289 Q315 O565: statement IDs are unique across the project's whole tree of design specs, extending the rule for the root spec and its children. O566 was not chosen. Council 2026-12-19, cyber-sdd#289 Q316 O567: a reference names a nested design spec as `<path>#<ID>`, the path under `.agents/spec/` (as `spec-integrity/registry#R394`); the last folder name alone suffices when no other design spec of the project shares it, and is otherwise refused with the candidates named, as R340 says; `parent` means the nearest design spec above the citing file. O568 was not chosen. An agent revised this (induced), as a subagent, as UC25: another design spec of its project's tree (R385), and `<destination path>#<ID>` (R337).
 
+An agent revised this (induced), as a subagent, on cyber-sdd#289 F172, cyber-sdd#289 Q313 O562, and cyber-sdd#289 Q331: each item the moved statement carries that would no longer resolve from the destination to what it resolved to before, a relative reference or a `parent#` item, is rewritten to name the same item, a relative reference by its relative path from the destination (R436), with a paragraph in the moved statement's record entry. It cites UC25.7.
+
 ## R359
 
 An agent placed this (induced), as a subagent, from UC25.2, to check G18, on cyber-sdd#289 F105.
@@ -889,6 +913,8 @@ Council 2026-12-19, cyber-sdd#289 Q292 O512, on cyber-sdd#289 F144: the check re
 Approved by the Council 2026-12-19, cyber-sdd#289 Q292 O512.
 
 An agent dropped from its `sdd.from`, as a subagent, on cyber-sdd#289 F167, the research sources `../../.research/spec-integrity/conclusion.md` and `../../.research/spec-integrity/evidence.md E05`: they argued for naming the repairing command, which cyber-sdd#289 Q292 O512 reversed. The reversal is recorded in the research's changes.md. Its text and state are unchanged.
+
+An agent moved the inline reason out of this, as a subagent, on cyber-sdd#289 F187 (V8: rationale appears only as links), as cyber-sdd#289 Q279 (c) does for settled statements. The reason, now kept here: the check proposes no repair because the repair is the agent's judgment (N16). Every rule is kept; the state is unchanged.
 
 ## UC18.5
 
@@ -1096,6 +1122,8 @@ Council 2026-12-19, cyber-sdd#289 Q283 O492, on cyber-sdd#289 F147: G22's later 
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q283 O492.
 
+Council 2026-12-19, cyber-sdd#289 Q317, and cyber-sdd#289 F175: the commands keep a spec's link to its parent's terms and its table of children current (R438; the Council kept this when it retracted O580, see the Section entry), and rewrite a functional spec's `implements:` and `tests:` paths on a move (R440), so those file links are not outside what a criterion here requires. An agent revised this, as a subagent: the file links outside the first increment are now those other than the ones the commands keep current, which it names. It stays approved: the carve-out names only file links the commands already write under R377, R381, and R415, and the Council's direction on Q317 to keep them current.
+
 ## N18
 
 Council 2026-12-19, cyber-sdd#289 Q291. The Council's words: "The registry is a interim solution before AST is ready. I need to get this working so thas I can use SDD to build at proper AST for AIL. Then we can get rid of the registry". Read: an AIL syntax tree with references as first-class nodes is a later feature, built with SDD, that removes the registry. An agent placed this, as a subagent, as a non-goal.
@@ -1204,6 +1232,8 @@ An agent placed this (induced), as a subagent, as a failure path of UC18, on cyb
 
 Council 2026-12-19, cyber-sdd#289 Q315 O565: statement IDs are unique across the project's whole tree of design specs, extending the rule for the root spec and its children. O566 was not chosen. An agent revised this (induced), as a subagent: the ID is held by a statement of the project's tree of design specs (R385), no longer of the family.
 
+An agent revised this (induced), as a subagent, on cyber-sdd#289 F200: it also covers a functional spec, where an ID a statement of that file holds now, as an `E` ID, is refused as one held in the design-spec tree is, and the next ID offered is R365's.
+
 ## UC18.7
 
 An agent placed this (assumed), as a subagent, as a failure path of UC18, on cyber-sdd#289 F164: nothing decides whether an unused ID that is not the next may be taken; refusing it keeps R303's next-ID rule.
@@ -1266,6 +1296,8 @@ Council 2026-12-19, cyber-sdd#289 Q305 O544, the Council's own option: "we can i
 
 Council 2026-12-19, cyber-sdd#289 Q312 O557: approved R394 and UC29's Success name R405's exception: a statement removed by hand while still cited stays in the registry, marked, and its ID is not yet retired. O558 was not chosen. An agent revised its Success, as a subagent: the ID retirement names R405's exception, a statement that something still cites stays in the registry marked to be removed and its ID is not yet retired (UC29.4). It stays approved. Council 2026-12-19, cyber-sdd#289 Q313 O562: "split is a must. That's why we talk about scope." and "yes, the split needs to be taken cared by the cli, so that reference can be updated. Essentially we are bulding an editor. just like vscode, if you move a file, the import statements in other files need to be updated." Read as: design specs may nest to any depth under the project, a design spec may have children of its own, and the commands, the check, and the spec's validation handle the nested tree; the command line is an editor, and every structural change (a statement moved, a spec file or folder created, moved, or renamed) rewrites every reference that names what moved, as an editor updates imports. cyber-sdd#289 Q301 O532's split stands. O559 (do not split), O560 (sibling folders), and O561 (change the tools before the build) were not chosen. An agent revised its Trigger (induced), as a subagent: the commands that change the spec set include the move of a spec file or folder (UC30).
 
+Council 2026-12-19, cyber-sdd#289 Q331 (the words are in the Section entry): the project is read as a whole and the registry is updated as the references are resolved. An agent revised its Inputs (induced), as a subagent: the spec set as a whole, with each reference as the command resolves it (R434).
+
 ## UC29.1
 
 Council 2026-12-19, cyber-sdd#289 Q294 O536, cyber-sdd#289 Q295 O520, and cyber-sdd#289 Q298 O527: the command refuses while the files hold an invalid reference, and the registry is never written from such a state. An agent placed this, as a subagent, as a failure path of UC29; it carries the rule of the removed UC28.1.
@@ -1275,6 +1307,8 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q294 O536 and cyber-sdd#289 Q2
 Council 2026-12-19, cyber-sdd#289 Q303 O539, chosen over the options of Q303: a command refuses only when its write would create an invalid reference it did not find, and R384 stands as written; the registry takes the files' state for each statement whose references are all valid, and a statement that still holds an invalid reference keeps its previous registry value, or is absent when it is new, until it is repaired, so the registry never holds an invalid reference; repairs can go one reference at a time, an unrelated write is not blocked by a break elsewhere, and N14, R335, UC23.4, and R384 stand. O537 (a command refuses only when its result would still hold an invalid reference, R384 dropping its last clause) and O538 (every command refuses while the files hold an invalid reference, and the agent repairs a hand edit by hand) were not chosen. An agent revised this, as a subagent: the command no longer refuses while the files hold an invalid reference; it refuses only as R384 says, and the statement that holds the invalid reference keeps its previous registry value, or is absent when new, until it is repaired, so repairs go one reference at a time and a break elsewhere blocks no unrelated write.
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q303 O539.
+
+An agent moved the inline reason out of this, as a subagent, on cyber-sdd#289 F187 (V8: rationale appears only as links), as cyber-sdd#289 Q279 (c) does for settled statements. The reason, now kept here: the statement keeps its previous registry value so the agent can repair it one reference at a time, and a break elsewhere blocks no unrelated write. The rule that the command is not refused for it stays in the text. Every rule is kept; the state is unchanged.
 
 ## UC29.2
 
@@ -1295,6 +1329,10 @@ An agent placed this (assumed), as a subagent, as a failure path of UC29, from c
 Council 2026-12-19, cyber-sdd#289 Q305 O544, the Council's own option: "we can introduce a `to-be-remove` state, which is a intermediate state that the skill side should clean up anything that reference to it so the reference can be removed. The cli check should report warning or error when the project has reference in this state." On the second case of Q305 (a statement whose references are all valid citing one the registry leaves out): "I think the second part doesn't exist. Why or how can you reference something not yet exist? You should go create that entry first". O542 and O543 were not chosen. Council 2026-12-19, cyber-sdd#289 Q306 O545: the mark is an annotation marker, `sdd.removing`, not a sixth state; the statement keeps its state. O546 (a sixth state on the line) was not chosen. An agent revised this, as a subagent, from (assumed) to (approved): it now covers only the first case, a statement the files no longer hold, as after a hand removal, that a statement in the files or the registry still cites; the registry keeps it marked to be removed and does not retire its ID while anything cites it, and the check reports it (UC23.16). The second case is gone: it needs no rule (see UC29). Q305 is answered and removed from Open questions.
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q305 O544.
+
+Council 2026-12-19, cyber-sdd#289 Q324 O583: "q324: ok." Read as: a statement removed by hand takes its own references out of the files with it, so only a statement the files hold can keep a removed statement in the registry, and two statements removed by hand that cite only each other are both retired in one update. O584 (the statements stay; the agent restores both, drops the reference between them, and removes each through the command) was not chosen. Council 2026-12-19, cyber-sdd#289 Q326 O587: "ok". Read as: a statement the files hold that keeps its previous registry value (R395) cites what that value cites as well as what its text cites, so a statement removed by hand that the kept value cites stays marked to be removed until the citer is repaired. O588 (only a reference in the files counts) was not chosen. An agent amended this, as a subagent: "a statement in the files or in the registry" now reads "a statement the files hold", which cites by its text in the files or by the previous registry value it keeps; the removed statement cites nothing itself and keeps no other statement in the registry; "once nothing does" now reads "once no statement the files hold cites it either way". No reason clause is written into it (cyber-sdd#289 F187). It stays approved.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q324 O583 and cyber-sdd#289 Q326 O587.
 
 ## R394
 
@@ -1374,6 +1412,8 @@ An agent placed this (induced), as a subagent, from UC18.6, to check G18, on cyb
 
 Council 2026-12-19, cyber-sdd#289 Q315 O565: statement IDs are unique across the project's whole tree of design specs, extending the rule for the root spec and its children. O566 was not chosen. An agent revised this (induced), as a subagent: the ID is held by a statement of the project's tree of design specs (R385), no longer of the family.
 
+An agent revised this (induced), as a subagent, on cyber-sdd#289 F200: it also covers a functional spec, where an ID a statement of that file holds now, as an `E` ID, is refused as one held in the design-spec tree is, and the next ID offered is R365's.
+
 ## R404
 
 An agent placed this (assumed), as a subagent, from UC18.7, to check G18, on cyber-sdd#289 F164.
@@ -1389,6 +1429,10 @@ An agent placed this (assumed), as a subagent, from UC29.4, to check G23 and G18
 Council 2026-12-19, cyber-sdd#289 Q305 O544, the Council's own option: "we can introduce a `to-be-remove` state, which is a intermediate state that the skill side should clean up anything that reference to it so the reference can be removed. The cli check should report warning or error when the project has reference in this state." On the second case of Q305 (a statement whose references are all valid citing one the registry leaves out): "I think the second part doesn't exist. Why or how can you reference something not yet exist? You should go create that entry first". O542 and O543 were not chosen. Council 2026-12-19, cyber-sdd#289 Q306 O545: the mark is an annotation marker, `sdd.removing`, not a sixth state; the statement keeps its state. O546 (a sixth state on the line) was not chosen. An agent revised this, as a subagent, from (assumed) to (approved): the registry keeps a statement gone from the files while anything in the files or the registry still cites it, marked to be removed, and does not retire its ID as R394 retires the others; the next command that brings the registry up to date after nothing cites it retires the ID. The clause on a statement that cites one the registry leaves out is gone, as the second case needs no rule (see UC29).
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q305 O544.
+
+Council 2026-12-19, cyber-sdd#289 Q324 O583: "q324: ok." Read as: a statement removed by hand takes its own references out of the files with it, so only a statement the files hold can keep a removed statement in the registry, and two statements removed by hand that cite only each other are both retired in one update. O584 (the statements stay; the agent restores both, drops the reference between them, and removes each through the command) was not chosen. Council 2026-12-19, cyber-sdd#289 Q326 O587: "ok". Read as: a statement the files hold that keeps its previous registry value (R395) cites what that value cites as well as what its text cites, so a statement removed by hand that the kept value cites stays marked to be removed until the citer is repaired. O588 (only a reference in the files counts) was not chosen. An agent amended this, as a subagent: "a statement in the files or in the registry still cites it" now reads "a statement the files hold still cites it"; a statement the files hold cites what its text cites and, while it keeps its previous registry value (R395), what that value cites; a statement gone from the files cites nothing and keeps no other statement in the registry; "once nothing cites it" now reads "once no statement the files hold cites it, by its text or by its kept value". No reason clause is written into it (cyber-sdd#289 F187). It stays approved.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q324 O583 and cyber-sdd#289 Q326 O587.
 
 ## UC21.12
 
@@ -1455,6 +1499,8 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q305 O544, cyber-sdd#289 Q306 
 Council 2026-12-19, cyber-sdd#289 Q308 O549: the check reports each statement marked `sdd.removing` as a warning, with its citers, or as ready for the second removal when none remain; the check's outcome stays valid and verify passes; the spec cannot be recorded ready while any remain. O550 was not chosen. An agent placed this, as a subagent, from UC23.16, to check G19.
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q308 O549.
+
+An agent added K14 to `sdd.from`, as a subagent, annotation only: this criterion names parent K14 in its text, and parent K14 now names this condition (cyber-sdd#289 Q308 O549). Text and state unchanged.
 
 ## UC24.8
 
@@ -1551,3 +1597,95 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q313 O562.
 ## R417
 
 An agent placed this (induced), as a subagent, from UC30.3, to check G18; see UC30.3.
+
+## UC24.10
+
+Council 2026-12-19, cyber-sdd#289 Q331 (the words are in the Section entry): "We do support relative references, just like import statement do." An agent placed this, as a subagent, as a path of UC24: an item beginning `./` or `../` resolves from the citing file's folder, as an import statement's relative path does.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q331.
+
+## UC24.11
+
+An agent placed this (assumed), as a subagent, as a path of UC24, on cyber-sdd#289 Q319, the Council's words: "that's not true. The parent and child is a connection.", and on cyber-sdd#289 Q331: a spec at any depth can cite the root and each spec between, with no root path form, and with the project read as a whole a bare ID resolves to the one item of the tree that holds it, IDs being unique there (cyber-sdd#289 Q315 O565). Whether a sibling's item resolves too is open as Q332, with O597 written. It is assumed.
+
+## UC25.7
+
+An agent placed this (induced), as a subagent, as a path of UC25, on cyber-sdd#289 F172, cyber-sdd#289 Q313 O562, and cyber-sdd#289 Q331: the command line is an editor, and a moved statement's own references that would no longer resolve from the destination, a relative reference or a `parent#` item, are rewritten, as R415 words it for a moved spec.
+
+## UC26.8
+
+An agent placed this (induced), as a subagent, as a path of UC26, from R377 (a new child gets its row in the parent's table of children) and the Council's direction on cyber-sdd#289 Q317, kept when it retracted O580 (see the Section entry): a parent that gains its first child gains a table of children.
+
+## UC26.9
+
+An agent placed this (induced), as a subagent, as a path of UC26, on cyber-sdd#289 F174 and cyber-sdd#289 Q313 O562: the command line is an editor, and a new folder whose name another design spec has would make each reference by that short name ambiguous, so the command rewrites each to its full path.
+
+## UC27.7
+
+An agent placed this (induced), as a subagent, as a path of UC27, from R381 (a removed child leaves its parent's table of children) and the Council's direction on cyber-sdd#289 Q317, kept when it retracted O580: a parent that loses its last child loses its table of children.
+
+## UC29.6
+
+An agent placed this (induced), as a subagent, as a path of UC29, on cyber-sdd#289 F180, from UC29.4 as cyber-sdd#289 Q324 O583 and cyber-sdd#289 Q326 O587 decide it: statements removed by hand that cite each other, in a chain or a cycle, count as no one's citers, so both are retired in the same update; the citers that count are statements the files hold, by their text or the previous registry value they keep, which the update does not change, so one pass gives the same result in any order.
+
+## UC30.9
+
+An agent placed this (induced), as a subagent, as a path of UC30, from R415 (a moved spec leaves the old parent's table and gets a row in the new one's) and the Council's direction on cyber-sdd#289 Q317, kept when it retracted O580: a move that leaves a parent with no child, or gives one its first, keeps each table of children current.
+
+## UC30.10
+
+An agent placed this (induced), as a subagent, as a path of UC30, on cyber-sdd#289 F175 and cyber-sdd#289 Q313 O562: the command line is an editor, so a moved functional spec's own `implements:` and `tests:` paths, and each `implements:` path naming a moved spec file, are rewritten.
+
+## UC30.11
+
+Council 2026-12-19, cyber-sdd#289 Q331 (the words are in the Section entry): "We do support relative references, just like import statement do." with cyber-sdd#289 Q313 O562: "if you move a file, the import statements in other files need to be updated." An agent placed this, as a subagent, as a path of UC30: a relative reference a move would break is rewritten as a relative reference to the same item.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q331.
+
+## R434
+
+Council 2026-12-19, cyber-sdd#289 Q331 (the words are in the Section entry): "Look at the project as a whole and update the registry as you resolve the references." An agent placed this, as a subagent, from UC29 and UC23, to check G23, G17, and G18: one pass over the project resolves its references and brings the registry up to date, and the registry records what that pass resolved; the check reads the project as a whole too and writes nothing to the registry.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q331.
+
+## R435
+
+Council 2026-12-19, cyber-sdd#289 Q331 (the words are in the Section entry): "We do support relative references, just like import statement do." An agent placed this, as a subagent, from UC24.10, to check G21 and G19.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q331.
+
+## R436
+
+Council 2026-12-19, cyber-sdd#289 Q331 (the words are in the Section entry) with cyber-sdd#289 Q313 O562: a move or rename rewrites each relative reference that would no longer resolve, as an editor updates imports. An agent placed this, as a subagent, from UC30.11 and UC25.7, to check G18, G20, and G21.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q331.
+
+## R437
+
+An agent placed this (assumed), as a subagent, from UC24.11, to check G21, on cyber-sdd#289 Q319 and cyber-sdd#289 Q331: with the project read as a whole, a bare design-spec ID the citing spec does not hold resolves to the one item of the tree that holds it, IDs being unique there (cyber-sdd#289 Q315 O565). Q332 asks the Council to confirm it, O597, or to choose O598 (only along the chain of parents and descendants). It is assumed.
+
+## R438
+
+An agent placed this (induced), as a subagent, from UC26.8, UC27.7, and UC30.9, to check G18 and G22: R377, R381, and R415 already have the commands write a child's row and its link to its parent's terms; the Council's direction on cyber-sdd#289 Q317, kept when it retracted O580 (see the Section entry), is that the commands keep them current, so a parent gains its table of children with its first child and loses it with its last, and a moved spec's parent link moves with it.
+
+## R439
+
+An agent placed this (induced), as a subagent, from UC26.9, to check G18 and G21, on cyber-sdd#289 F174 and cyber-sdd#289 Q313 O562: the command line is an editor, and every structural change rewrites every reference it would leave ambiguous.
+
+## R440
+
+An agent placed this (induced), as a subagent, from UC30.10, to check G18 and G22, on cyber-sdd#289 F175 and cyber-sdd#289 Q313 O562: the command line is an editor, and every structural change rewrites every reference that names what moved.
+
+## R441
+
+An agent placed this (induced), as a subagent, from UC29.6, to check G23 and G18, on cyber-sdd#289 F180, from R405 as cyber-sdd#289 Q324 O583 and cyber-sdd#289 Q326 O587 decide it: the citers that count are only statements the files hold, by their text or their kept value, and the update changes neither, so one pass gives a registry that does not depend on the order the statements are taken in.
+
+## R442
+
+An agent placed this (induced), as a subagent, on cyber-sdd#289 F186, from G18 (approved, cyber-sdd#289 Q282 O490), which names the creation and removal of a spec file among the changes that go through the command line, and from UC26, UC27, and UC30: the writers create, remove, move, and rename spec files only through the commands, as R345 requires for statements and references. R345 itself stays as it is (cyber-sdd#289 Q321 O578).
+
+## R443
+
+Council 2026-12-19, cyber-sdd#289 Q333 O599: "q333: o599. it is better for spec-controller." The question arose from cyber-sdd#289 Q317, which the Council retracted: "I think still it is ok to differentiate them, but their difference are minimal." An agent placed this, as a subagent, from R413 and R438, to check G18 and G19: a spec that is both a parent and a child carries a child's parts and the parts only a parent carries. O600 (References move to a file of their own, so every spec has the same shape) and O601 (only the root carries References, and any spec with children adds the table of children) were not chosen.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q333 O599.

@@ -54,6 +54,8 @@ Record before 2026-12-18: (approved, revised by the Council, P30, 2026-11-30, an
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q230 O354, Q231 O357, O362, Q233; revised by the Council 2026-12-13, Q214 O11)
 
+An agent revised this, as a subagent, on cyber-sdd#289 Q308 O549: spec-integrity R411 keeps a design spec that holds a statement marked to be removed from being recorded ready, whichever sections the change touched; this term named four conditions of readiness and now names that one too. R411 cites this term in its `sdd.from`. It stays (directed): the Council directs it.
+
 ## K15
 
 Record before 2026-12-18: (approved, the Council 2026-12-13, plan P8: "Lift the producer and judge definitions out of the draft `criteria-governance.md` into the root design spec")
@@ -524,6 +526,8 @@ Revised by an agent 2026-12-19 (induced; it was directed, the session sets it ba
 
 Set back to directed by the session 2026-12-19, cyber-sdd#289 Q153 O379: the Council approved the amendment ("ok").
 
+Council 2026-12-19, cyber-sdd#289 Q318 O571, on cyber-sdd#289 F171, the Council's words: "When adding this work, it should cause q318 issue to be fixed as the 2 features are connected." This takes spec-integrity's mark-then-repair rule (cyber-sdd#289 Q307 O547). A removal with a successor makes each citer cite the successor; with none, while anything still cites the statement, the statement is marked to be removed and the agent repairs each citer before a second removal (spec-integrity UC21.12, R406, R407); a marked statement is held, not retired (spec-integrity R405, R406). O572 was not chosen. An agent revised this, as a subagent: "and drops the item only when there is no successor" is gone, replaced by the mark-then-repair rule; "No statement is kept as retired" now says a marked statement is still held until the second removal; the record paragraph also names the agent's repair. It stays (directed): the Council directs it.
+
 ## R283
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q67 O185, revised by the Council 2026-12-18, cyber-sdd#289 Q115 O290, revised by the agent, cyber-sdd#289 round 11 J317, round 13 J343, revised by the Council 2026-12-18, cyber-sdd#289 Q125 O315, revised by the agent, cyber-sdd#289 round 14 J354 J355 J359, round 15 J362 J363, from cyber-sdd#289 Q120 O304, cyber-sdd#289 Q121 O307, cyber-sdd#289 Q126 O317, round 16 J372 J373; serves R199; from UC*, G8, A4)
@@ -569,6 +573,8 @@ Record before 2026-12-18: (directed, the Council 2026-12-18, cyber-sdd#289 Q113 
 Revised by an agent 2026-12-19 (induced; it was directed, the session sets it back), on cyber-sdd#289 Q146 O364 and cyber-sdd#289 Q150: the check command of spec-integrity runs the resolution on the design specs and the functional specs alike. Serves G19.
 
 Set back to directed by the session 2026-12-19, cyber-sdd#289 Q153 O379: the Council approved the amendment ("ok").
+
+Council 2026-12-19, cyber-sdd#289 Q331: "Look at the project as a whole and update the registry as you resolve the references. We do support relative references, just like import statement do." and cyber-sdd#289 Q319: "that's not true. The parent and child is a connection." An agent revised this, as a subagent, so the spec's validation resolves as spec-integrity's commands and check do (spec-integrity R341): in a design spec, a bare ID also resolves to the one item of the project's tree of design specs that holds it (spec-integrity R437, assumed, held as spec-integrity's open question Q332 with O597 written; O598 would limit it to the chain of parents and descendants, and this statement would change to match); and a path written relative to the citing file, beginning `./` or `../`, resolves from the citing file's folder, to the file or, with `#` and an ID, to that item of the spec file it names (spec-integrity R435). It stays (directed): the Council directs it.
 
 ## R288
 

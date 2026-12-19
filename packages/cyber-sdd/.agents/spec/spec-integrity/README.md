@@ -19,8 +19,8 @@ This capability reads a project's spec set as a whole and holds its statements a
   <!-- ail id: G17; sdd.from: Council 2026-12-19, cyber-sdd#289 Q149 O370, cyber-sdd#289 Q155, cyber-sdd#289 Q273 O471, G22, cyber-sdd#289 F136; sdd.serves: A1, A8 -->
 - G18 (approved) Every change to a spec, the creation, reading, update, and deletion of a statement or a reference, and the creation and removal of a spec file, design or functional, goes through a command line that keeps the graph valid, so no write leaves a spec in an invalid state.
   <!-- ail id: G18; sdd.from: cyber-sdd#289 Q153 O379, Council 2026-12-18, Council 2026-12-19, cyber-sdd#289 Q150, cyber-sdd#289 Q282 O490; sdd.serves: A1, A8 -->
-- G19 (approved) A check command says whether the graph is valid: no reference dangles, no statement cites itself, none cites a removed statement, and no reference list holds the same item twice; and it checks the functional specs (`*.spec.md`) as it does the design specs.
-  <!-- ail id: G19; sdd.from: cyber-sdd#289 Q153 O379, Council 2026-12-19, cyber-sdd#289 Q146 O364, cyber-sdd#289 Q150, cyber-sdd#289 Q286 O498; sdd.serves: A1, A8 -->
+- G19 (approved) A check command says whether the graph is valid: no reference dangles, no statement cites itself, none cites a removed statement, and no reference list holds the same item twice, two items that name the same statement in whatever form they are written; and it checks the functional specs (`*.spec.md`) as it does the design specs.
+  <!-- ail id: G19; sdd.from: cyber-sdd#289 Q153 O379, Council 2026-12-19, cyber-sdd#289 Q146 O364, cyber-sdd#289 Q150, cyber-sdd#289 Q286 O498, cyber-sdd#289 Q350 O637; sdd.serves: A1, A8 -->
 - G20 (induced) No reference is left citing a removed statement: each is repaired to cite the statement's successor, renumbered or replaced, or, when there is none, its citer is repaired before the removal completes.
   <!-- ail id: G20; sdd.from: cyber-sdd#289 Q145, cyber-sdd#289 Q151 O374, Council 2026-12-19, cyber-sdd#289 Q155, cyber-sdd#289 Q273 O471, cyber-sdd#289 Q307 O547, cyber-sdd#289 F188; sdd.serves: A1, A8 -->
 - G21 (approved) A reference names what the author means: a feature's design spec can be named by the feature's name, a bare ID that follows a qualified ID in the same reference list names an item of the same spec as that qualified ID (in `session#R42, R43`, R43 is session's R43), any other bare ID names an item of the citing file only, and a functional spec names an item of a file it implements by the key its `implements:` declares for that file, as `ctl#E60`, never by a bare ID.
@@ -134,8 +134,8 @@ This capability reads a project's spec set as a whole and holds its statements a
     <!-- ail id: UC20.4; sdd.from: G18, G19 -->
   - UC20.5 (induced) the statement the agent names does not exist. The command says so and changes no file.
     <!-- ail id: UC20.5; sdd.from: G18, G19, cyber-sdd#289 F108 -->
-  - UC20.6 (induced) the change adds a reference the statement already carries. The command says so and changes nothing.
-    <!-- ail id: UC20.6; sdd.from: G18, G19, cyber-sdd#289 F108 -->
+  - UC20.6 (induced) the change adds a reference the statement already carries, in the same form or another that names the same statement (UC23.10), as `../README.md#R282` added to a child's statement that carries `parent#R282`. The command says so and changes nothing.
+    <!-- ail id: UC20.6; sdd.from: G18, G19, cyber-sdd#289 F108, cyber-sdd#289 Q350 O637 -->
   - UC20.7 (induced) a file the change writes was changed by another writer between the command's read and its write. The command writes no file and names the file that changed.
     <!-- ail id: UC20.7; sdd.from: G18, G19, cyber-sdd#289 F124 -->
   - UC20.8 (induced) the change cannot be completed for one file it writes, the registry among them, or would leave an invalid reference. A failure found before writing begins leaves every file as it was, and the command names the file. A failure during the writes is not undone: the command reports which files it wrote, and the check reports any invalid reference left.
@@ -173,8 +173,8 @@ This capability reads a project's spec set as a whole and holds its statements a
     <!-- ail id: UC21.6; sdd.from: G20, G18, cyber-sdd#289 F108 -->
   - UC21.8 (approved) a citation is a range of IDs and the removed ID lies inside it without being an end, such as R3 in `R1 to R5`. The range is left as it is: it resolves by its two ends (parent#R295).
     <!-- ail id: UC21.8; sdd.from: G20, G18, cyber-sdd#289 Q275 O475, cyber-sdd#289 Q279, cyber-sdd#289 Q284 O494 -->
-  - UC21.9 (induced) the removal names a successor and a citing list already holds it, as `G20, parent#R282` when G20 is removed with parent#R282 as its successor. The rewrite leaves one item in that list, `parent#R282`.
-    <!-- ail id: UC21.9; sdd.from: G20, G18, cyber-sdd#289 F123 -->
+  - UC21.9 (induced) the removal names a successor and a citing list already holds it, in the same form or another that names the same statement (UC23.10), as `G20, parent#R282` when G20 is removed with parent#R282 as its successor. The rewrite leaves one item in that list, the one it already held: `parent#R282`, and in a child of the root, `../README.md#R282` from `G20, ../README.md#R282`.
+    <!-- ail id: UC21.9; sdd.from: G20, G18, cyber-sdd#289 F123, cyber-sdd#289 Q350 O637 -->
   - UC21.10 (induced) a file the change writes was changed by another writer between the command's read and its write. The command writes no file and names the file that changed.
     <!-- ail id: UC21.10; sdd.from: G20, G18, cyber-sdd#289 F124 -->
   - UC21.12 (approved) the removal names no successor and something still cites the statement. The command does not remove it: it marks the statement to be removed with the annotation marker `sdd.removing`, which is not a state, so the statement keeps its state; it names every citer and changes no citer. The agent repairs each citer, and a second removal completes it once nothing cites it; the command never completes a removal on its own.
@@ -245,8 +245,8 @@ This capability reads a project's spec set as a whole and holds its statements a
     <!-- ail id: UC23.8; sdd.from: G19, G22, G23, cyber-sdd#289 F108 -->
   - UC23.9 (induced) a spec file's statement form or annotation is broken, so the check cannot read the file as statements. It reports the file and the line, and does not report the set valid.
     <!-- ail id: UC23.9; sdd.from: G19, G22, G23, cyber-sdd#289 F125 -->
-  - UC23.10 (induced) one list holds the same item twice, as `parent#R282, parent#R282`. It is reported as an invalid reference with its file and line.
-    <!-- ail id: UC23.10; sdd.from: G19, G22, G23, cyber-sdd#289 F123 -->
+  - UC23.10 (induced) one list holds the same item twice: two items that name the same statement, whether written alike, as `parent#R282, parent#R282`, or in different forms, as `parent#R282, ../README.md#R282` in a child of the root. It is reported as an invalid reference with its file and line.
+    <!-- ail id: UC23.10; sdd.from: G19, G22, G23, cyber-sdd#289 F123, cyber-sdd#289 Q350 O637 -->
   - UC23.11 (induced) a realization key, a `verdicts.md` row, or a test name cites an ID that names no statement. It is reported with its file and line.
     <!-- ail id: UC23.11; sdd.from: G19, G22, G23, cyber-sdd#289 Q278 O484 -->
   - UC23.12 (approved) the files and the registry disagree, as after a hand edit. The check reports each difference with the value the registry held, and proposes no fix: the agent decides it, and the next command that changes the spec set records in the registry the files' state of each statement whose references are all valid (UC29). When every reference is valid, the check's outcome is valid all the same (R398).
@@ -539,8 +539,8 @@ This capability reads a project's spec set as a whole and holds its statements a
   <!-- ail id: R313; sdd.from: UC20.3; sdd.serves: G18 -->
 - R314 (induced) when an update keeps a statement's ID, every statement that cites it is unchanged and still resolves.
   <!-- ail id: R314; sdd.from: UC20.4; sdd.serves: G18, G17 -->
-- R348 (induced) when an agent adds a reference the statement already carries, the command says so and changes nothing.
-  <!-- ail id: R348; sdd.from: UC20.6, cyber-sdd#289 F108; sdd.serves: G18 -->
+- R348 (induced) when an agent adds a reference the statement already carries, the same item as R374 says, the command says so and changes nothing.
+  <!-- ail id: R348; sdd.from: UC20.6, cyber-sdd#289 F108, cyber-sdd#289 Q350 O637; sdd.serves: G18 -->
 - R402 (induced) a line that carries references but no ID, a use case's field bullet or a spec's outcome sentence, is addressed by the use case's ID and the field's label, or by the spec file for its outcome sentence; the commands update it and rewrite its references as they do a statement's, the read lists it among a statement's citers by that address (R307), and its record paragraph goes to the use case's record entry, or for an outcome sentence to the record entry of its section.
   <!-- ail id: R402; sdd.from: UC19, UC20, UC21, UC22, UC25, cyber-sdd#289 F159; sdd.serves: G18, G17 -->
 
@@ -569,8 +569,8 @@ This capability reads a project's spec set as a whole and holds its statements a
   <!-- ail id: R349; sdd.from: UC21.6, UC22.7, UC25.4, cyber-sdd#289 F108, cyber-sdd#289 F120, cyber-sdd#289 F105, cyber-sdd#289 Q285 O496, cyber-sdd#289 F150; sdd.serves: G18, G20 -->
 - R351 (approved) when a removed or renumbered ID lies inside a cited range without being an end, the range is left as it is, and the check reports it valid and not a citation of that ID.
   <!-- ail id: R351; sdd.from: UC21.8, UC22.8, cyber-sdd#289 Q275 O475, cyber-sdd#289 Q276 O479, cyber-sdd#289 Q285 O496; sdd.serves: G20, G19 -->
-- R367 (induced) when an agent removes a statement and names its successor, and a list that cited the removed ID already holds the successor, the list holds the successor once after the rewrite, as `G20, parent#R282` becomes `parent#R282` when G20 is removed with parent#R282 as its successor.
-  <!-- ail id: R367; sdd.from: UC21.9, cyber-sdd#289 F123; sdd.serves: G20, G18 -->
+- R367 (induced) when an agent removes a statement and names its successor, and a list that cited the removed ID already holds the successor, the same item as R374 says, the list holds the successor once after the rewrite, in the form it already held, as `G20, parent#R282` becomes `parent#R282` when G20 is removed with parent#R282 as its successor, and `G20, ../README.md#R282` in a child of the root becomes `../README.md#R282`.
+  <!-- ail id: R367; sdd.from: UC21.9, cyber-sdd#289 F123, cyber-sdd#289 Q350 O637; sdd.serves: G20, G18 -->
 - R369 (induced) when an agent removes a statement, each test name, `verdicts.md` row, and realization key (a `<path>#R<n>` heading and an Untraced line) that cites its ID cites the successor instead, and a row and a key are removed when no successor is named, in the same all-or-nothing change as the spec files (R320).
   <!-- ail id: R369; sdd.from: UC21, cyber-sdd#289 Q278 O484; sdd.serves: G18, G20, G22 -->
 - R406 (approved) when an agent removes a statement and names no successor while something still cites it, the command does not remove it: it marks the statement to be removed with an annotation marker, leaves its state as it was, names every citer with its kind, file, and line, and changes no citer; it never completes the removal on its own, and a removal that R321 refuses is refused as R321 says.
@@ -627,8 +627,8 @@ This capability reads a project's spec set as a whole and holds its statements a
   <!-- ail id: R363; sdd.from: UC23, cyber-sdd#289 Q292 O512, cyber-sdd#289 Q280, cyber-sdd#289 F144, cyber-sdd#289 F167, cyber-sdd#289 F187; sdd.serves: G19 -->
 - R373 (induced) when a spec file's statement form or annotation is broken so the check cannot read the file as statements, the check reports the file and the line and does not report the set valid.
   <!-- ail id: R373; sdd.from: UC23.9, cyber-sdd#289 F125; sdd.serves: G19 -->
-- R374 (induced) when one reference list holds the same item twice, the check reports it as an invalid reference with its file and line.
-  <!-- ail id: R374; sdd.from: UC23.10, cyber-sdd#289 F123, cyber-sdd#289 Q286 O498; sdd.serves: G19 -->
+- R374 (approved) when one reference list holds the same item twice, two items that resolve to the same statement whatever form each is written in, as `parent#R282, ../README.md#R282` in a child of the root, the check reports it as an invalid reference with its file and line.
+  <!-- ail id: R374; sdd.from: UC23.10, cyber-sdd#289 F123, cyber-sdd#289 Q286 O498, cyber-sdd#289 Q350 O637; sdd.serves: G19 -->
 - R375 (induced) when a realization key, a row of a verdict record (a design spec's `verdicts.md` or a functional spec's `<name>.verdicts.md`, resolved as R450 says), or a test name cites an ID that names no statement, the check reports it with its file and line.
   <!-- ail id: R375; sdd.from: UC23.11, cyber-sdd#289 Q278 O484, cyber-sdd#289 F217; sdd.serves: G19, G22 -->
 - R387 (induced) the test names the check scans are those of the test files each functional spec of the project lists as its tests, and an ID in a test name resolves against the functional spec that lists the file, as an item written in that spec resolves: a bare ID to that spec's own item (R437, R339), and `<key>#<ID>` to the item of the file its `implements:` declares under that key (R445); a test file that no functional spec lists is not scanned, and the check's list of covered kinds says so (R333).

@@ -74,6 +74,10 @@ Council 2026-12-19, cyber-sdd#289 Q286 O498: a reference list that holds the sam
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q286 O498.
 
+Council 2026-12-19, cyber-sdd#289 Q350 O637 (cyber-sdd#289 F228), the Council's words: "o637. they are the same." The Council revised this: "the same item" in a reference list is two items that name the same statement, in whatever form they are written, since relative, `parent#`, path, and key forms let one statement be written several ways. It tightens what the check rejects. O638 (identical written text only) was not chosen.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q350 O637.
+
 ## G20
 
 An agent placed this (induced) on the Council's decisions cyber-sdd#289 Q145 and cyber-sdd#289 Q151 O374: cite the removed ID's successor, drop only when there is none.
@@ -838,6 +842,8 @@ An agent placed this (induced), as a subagent, as a failure path of UC20, on cyb
 
 An agent placed this (induced), as a subagent, as a failure path of UC20, on cyber-sdd#289 F108: the reference to add is already carried.
 
+Council 2026-12-19, cyber-sdd#289 Q350 O637 (cyber-sdd#289 F228), the Council's words: "o637. they are the same." An agent revised this (induced): a reference the statement already carries in another form that names the same statement counts as carried.
+
 ## UC21.6
 
 An agent placed this (induced), as a subagent, as a failure path of UC21, on cyber-sdd#289 F108: the statement holds others.
@@ -941,6 +947,8 @@ Council 2026-12-19, cyber-sdd#289 Q344, on cyber-sdd#289 F218, the Council's wor
 ## R348
 
 An agent placed this (induced), as a subagent, from UC20.6, to check G18, on cyber-sdd#289 F108.
+
+Council 2026-12-19, cyber-sdd#289 Q350 O637 (cyber-sdd#289 F228), the Council's words: "o637. they are the same." An agent revised this (induced): the same item as R374 says.
 
 ## R349
 
@@ -1084,6 +1092,8 @@ An agent placed this (induced), as a subagent, as a failure path of UC21, on cyb
 
 Council 2026-12-19, cyber-sdd#289 F205, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent rewrote, as a subagent, the reference `G20, R282` to `G20, parent#R282`; `R282` to `parent#R282`: a bare ID names an item of the citing file only (R437, cyber-sdd#289 Q332 O603), and an item of the parent is cited `parent#<ID>` (R386), where the space form `parent R295` is no way to write a reference (cyber-sdd#289 Q341 O617). The reference names the same item as before; text and state are otherwise unchanged. The example keeps its meaning: G20 is removed with the parent's R282 as its successor.
 
+Council 2026-12-19, cyber-sdd#289 Q350 O637 (cyber-sdd#289 F228), the Council's words: "o637. they are the same." An agent revised this (induced): a list holds the successor when it holds any form that names it; the rewrite keeps the item the list already held, so the write changes as little as it can.
+
 ## UC22.7
 
 An agent placed this (induced), as a subagent, as a failure path of UC22, on cyber-sdd#289 F120: it mirrors UC21.6 and UC25.4.
@@ -1109,6 +1119,8 @@ An agent placed this (induced), as a subagent, as a failure path of UC23, on cyb
 Council 2026-12-19, cyber-sdd#289 Q286 O498: G19 now names a duplicate item as invalid, so this extension carries out G19 rather than adding to it. An agent left its text as it is.
 
 Council 2026-12-19, cyber-sdd#289 F205, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent rewrote, as a subagent, the reference `R282, R282` to `parent#R282, parent#R282`: a bare ID names an item of the citing file only (R437, cyber-sdd#289 Q332 O603), and an item of the parent is cited `parent#<ID>` (R386), where the space form `parent R295` is no way to write a reference (cyber-sdd#289 Q341 O617). The reference names the same item as before; text and state are otherwise unchanged. The example still holds one item twice.
+
+Council 2026-12-19, cyber-sdd#289 Q350 O637 (cyber-sdd#289 F228), the Council's words: "o637. they are the same." An agent revised this (induced): two items that name the same statement in different forms are the same item, as `parent#R282, ../README.md#R282` in a child of the root.
 
 ## UC23.11
 
@@ -1190,6 +1202,8 @@ An agent placed this (induced), as a subagent, from UC21.9, to check G20, G18, o
 
 Council 2026-12-19, cyber-sdd#289 F205, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent rewrote, as a subagent, the reference `G20, R282` to `G20, parent#R282`; `R282` to `parent#R282`: a bare ID names an item of the citing file only (R437, cyber-sdd#289 Q332 O603), and an item of the parent is cited `parent#<ID>` (R386), where the space form `parent R295` is no way to write a reference (cyber-sdd#289 Q341 O617). The reference names the same item as before; text and state are otherwise unchanged. The example keeps its meaning.
 
+Council 2026-12-19, cyber-sdd#289 Q350 O637 (cyber-sdd#289 F228), the Council's words: "o637. they are the same." An agent revised this (induced): the same item as R374 says; the list keeps the successor in the form it already held, so the write changes as little as it can.
+
 ## R369
 
 An agent placed this (induced), as a subagent, from UC21, to check G18, G20, G22, on cyber-sdd#289 Q278 O484.
@@ -1213,6 +1227,10 @@ An agent placed this (induced), as a subagent, from UC23.9, to check G19, on cyb
 An agent placed this (induced), as a subagent, from UC23.10, to check G19, on cyber-sdd#289 F123.
 
 Council 2026-12-19, cyber-sdd#289 Q286 O498: G19 now names a duplicate item as invalid. An agent added the decision to its sources; its text is unchanged.
+
+Council 2026-12-19, cyber-sdd#289 Q350 O637 (cyber-sdd#289 F228), the Council's words: "o637. they are the same." An agent revised this: two items are the same when they resolve to the same statement, whatever form each is written in; this criterion is the one place that defines it, and R348 and R367 link to it. O638 was not chosen.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q350 O637.
 
 ## R375
 

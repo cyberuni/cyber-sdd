@@ -26,13 +26,10 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
   - `src/realization/parse.ts`: the realization key's heading pattern (`HEADING`, line 53) allows no `/`; it takes the `<path>#R<n>` key of a nested design spec (R337, R369).
   - `src/realization/read.ts`: `specDir` and `featureKeys` list only the folders directly under `.agents/spec/`; they walk the tree to any depth and key each design spec by its path.
   - `src/realization/trace.ts`: `checkTrace` (line 76) and its keys follow the same paths.
-  - `src/spec/validate.ts`: it knows the kinds `child` and `standalone` only, and V2's family is the root and its direct children; it takes a design spec that is both a child and a parent, V2's ID check runs over the project's whole tree (R385, R399), and V5's rule that rejects a `UC*` cite in a child is applied to a design spec that has children as it is to a parent (R413). There are no kinds of design spec (cyber-sdd#289 Q317 O580): a design spec's link to its parent's terms and its table of children are its connections, and each rule follows from the connections a design spec has (R413). Fan-out for the build, a skill change and not this spec's: `spec-controller`'s V1 and V5 in `SKILL.md`, and `references/split.md`, today read a spec as standalone, parent, or child; they change so that each check of a spec's shape follows from its connections, the parent-link rules for every spec with a parent and the children rules for every spec with a table of children.
-  - The shared resolver: a `<path>#<ID>` item resolves by its path or its last folder name (R337, R340), `parent` names the nearest design spec above the citing file's own (R386), or the root for a file of the root's folder or outside `.agents/spec/` (R414), and an ID is unique across the tree (R385). A bare ID resolves through the chain of parent links, up to the root and down to every descendant, and not to a sibling's item (R385, cyber-sdd#289 Q319 O579); before the build switches the resolver to that rule, each bare ID that names a sibling's item today is rewritten to `<path>#<ID>`, through the command once it exists.
+  - `src/spec/validate.ts`: it knows the kinds `child` and `standalone` only, and V2's family is the root and its direct children; it takes a design spec that is both a child and a parent, V2's ID check runs over the project's whole tree (R385, R399), and V5's rule that rejects a `UC*` cite in a child is applied to a design spec that has children as it is to a parent (R413). Which sections V1 asks of a design spec that is both a child and a parent is the skill's (`spec-controller` V1 and `references/split.md`), and the build settles it with them.
+  - The shared resolver: a `<path>#<ID>` item resolves by its path or its last folder name (R337, R340), `parent` names the nearest design spec above the citing file's own (R386), or the root for a file of the root's folder or outside `.agents/spec/` (R414), and an ID is unique across the tree (R385).
 - A move or rename of a spec file or folder (UC30) is computed in memory as every other edit is: the command lists each reference that names the old path, and each reference whose resolution the move would change, such as a bare ID or a `parent#` item in the moved spec, rewrites them all, and checks the result before writing (R415, R320).
 - The first real use of the built commands is this spec's own split, as cyber-sdd#289 Q301 O532 settled and cyber-sdd#289 Q314 O563 orders: create a reference-resolution child and an interim-registry child through the command (UC26), move each statement into its child through the command (UC25), and check the result valid (UC23). Until then this README stays whole.
-- Fan-out for the build, a skill change and not this spec's (cyber-sdd#289 F177): a split made through the commands rewrites references (R357, R415) and adds record paragraphs naming each rewrite (R282), so `spec-controller`'s V11 and step 5 of `references/split.md`, which allow a split commit only to move lines, change to accept the reference rewrites and record paragraphs the commands make in a split.
-- The graph is a Truss connection graph (K27, cyber-sdd#289 Q322): the registry holds, beside the statements and references, each unsettled connection by its two ends, current state only (G23, R419). Each command that changes a statement computes the connections on it, those it carries and those that cite it, and adds them to the unsettled set in the same write as the files (R320); the registry update before a command (R394) does the same for each statement it finds changed by hand. A settle command (UC31) removes one connection from the set and writes no spec file (R422). The check lists the set with both ends of each connection (R420) and does not fail on it. Fan-out for the build: the readiness check (`src/spec/ready.spec.md`) reports a design spec that holds an end of an unsettled connection not ready (R421, cyber-sdd#289 Q323 O581).
-- The registry update retires in one pass (R427): only a statement the files hold counts as a citer (R405, cyber-sdd#289 Q324 O583), and the update does not change the files, so one pass over the statements gone from the files gives the same result in any order.
 
 ## Untraced
 
@@ -136,18 +133,3 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 - spec-integrity#R416
 - spec-integrity#R417
 - spec-integrity#R418
-- spec-integrity#R419
-- spec-integrity#R420
-- spec-integrity#R421
-- spec-integrity#R422
-- spec-integrity#R423
-- spec-integrity#R424
-- spec-integrity#R425
-- spec-integrity#R426
-- spec-integrity#R427
-- spec-integrity#R428
-- spec-integrity#R429
-- spec-integrity#R430
-- spec-integrity#R431
-- spec-integrity#R432
-- spec-integrity#R433

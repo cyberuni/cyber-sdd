@@ -520,6 +520,10 @@ Record before 2026-12-18: (directed, the Council, cyber-sdd#289 P25, revised by 
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q66 O183, revised by the Council 2026-12-18, cyber-sdd#289 Q104 O263, cyber-sdd#289 Q110 O276, revised by the agent, cyber-sdd#289 round 9 J289, revised by the Council 2026-12-18, cyber-sdd#289 Q114 O288, revised by the agent, cyber-sdd#289 round 10 J301, revised by the Council 2026-12-18, cyber-sdd#289 Q116 O292, revised by the agent, cyber-sdd#289 round 12 J341, confirmed by the Council 2026-12-18, cyber-sdd#289 Q124 O313, revised by the Council 2026-12-18, cyber-sdd#289 Q125 O315, revised by the agent, cyber-sdd#289 round 14 J353 J358, round 15 J361 J365; serves R199, R60; from UC*, G8, A4)
 
+Revised by an agent 2026-12-19 (induced; it was directed, the session sets it back), on cyber-sdd#289 Q145 and cyber-sdd#289 Q151 O374: a removal makes each citing item cite the removed ID's successor, and drops it only when there is none. Serves G20.
+
+Set back to directed by the session 2026-12-19, cyber-sdd#289 Q153 O379: the Council approved the amendment ("ok").
+
 ## R283
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q67 O185, revised by the Council 2026-12-18, cyber-sdd#289 Q115 O290, revised by the agent, cyber-sdd#289 round 11 J317, round 13 J343, revised by the Council 2026-12-18, cyber-sdd#289 Q125 O315, revised by the agent, cyber-sdd#289 round 14 J354 J355 J359, round 15 J362 J363, from cyber-sdd#289 Q120 O304, cyber-sdd#289 Q121 O307, cyber-sdd#289 Q126 O317, round 16 J372 J373; serves R199; from UC*, G8, A4)
@@ -561,6 +565,10 @@ Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q71 P24, cyber-s
 ## R295
 
 Record before 2026-12-18: (directed, the Council 2026-12-18, cyber-sdd#289 Q113 O285, revised by the agent, cyber-sdd#289 round 9 J280, revised by the agent, cyber-sdd#289 round 10 J298, revised by the agent, cyber-sdd#289 round 11 J313, revised by the agent, cyber-sdd#289 round 12 J332 J339, confirmed by the Council 2026-12-18, cyber-sdd#289 Q124 O313, revised by the agent, cyber-sdd#289 round 16 J376; serves R287, R3; from UC*, G8, A4)
+
+Revised by an agent 2026-12-19 (induced; it was directed, the session sets it back), on cyber-sdd#289 Q146 O364 and cyber-sdd#289 Q150: the check command of spec-integrity runs the resolution on the design specs and the functional specs alike. Serves G19.
+
+Set back to directed by the session 2026-12-19, cyber-sdd#289 Q153 O379: the Council approved the amendment ("ok").
 
 ## R288
 

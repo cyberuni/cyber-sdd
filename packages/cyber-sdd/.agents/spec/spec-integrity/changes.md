@@ -1,6 +1,6 @@
 # Changes
 
-The record of the statements of `README.md` and `realization.md` (parent#R292).
+The record of the statements of `README.md` and `realization.md` (#R292).
 
 ## Section: Spec integrity
 
@@ -44,6 +44,8 @@ An agent relabeled the kept-open item Q320 as Q338, as a subagent: V3 flagged th
 
 Council 2026-12-19, cyber-sdd#289 F205, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent reworded, as a subagent, the sentence "A cited statement not defined here, such as R282 or R295, is the parent's" to the current rule: a bare ID names an item of this file, and an item of the parent is cited `parent#<ID>` (R437, R386, cyber-sdd#289 Q332 O603). The terms K1 to K11 and K13 and R282 and R295 in that paragraph are now written parent#K1 to parent#K11, parent#K13, parent#R282, and parent#R295.
 
+Council 2026-12-19, cyber-sdd#289 Q353 O643, with cyber-sdd#289 Q355, Q357, Q360, and Q361. The Council's words: on Q355, "folder path from the project spec folder (`.agents/spec/a/b/` -> `a/b#UC1`)."; on Q360, "they are still valid. What I mean is when adding reference, we write it consistently." and "relative path are valid. short names need to be resolvable, parent is invalid."; on Q361, "parent can be a key name." Read as: a command writes a reference in one form only, `<folder path>#<ID>` for an item of another design spec, `<key>#<ID>` in a functional spec, `#<ID>` for the root design spec, and a bare ID for the citing file's own; on read, a relative path stays valid, a short name is valid while it names one design spec, and the built-in `parent#<ID>` is invalid; `parent` can still be a key a functional spec declares. Q360 corrects Q357's "mark is invalid, the agent should fix the reference": a valid read form is not reported. Council 2026-12-19, cyber-sdd#289 Q358, the Council's words: "good question. Maybe o655?" Read as O655: the root design spec is written `#<ID>`, with nothing before the `#`. Tentative: the words lean ("Maybe"), so the next judge round tests it. An agent revised, as a subagent, the paragraph under the title: the terms and statements of the parent, the project's root design spec, are cited `#K1..#K11`, `#K13`, `#R282`, and `#R295`, and an item of the parent is cited `#<ID>`, no longer `parent#<ID>`; the range is written with `..` (cyber-sdd#289 Q359). It also revised the What section: the command line writes each reference it adds or rewrites in one form (R472), and a format command drops each duplicate a reference list holds (UC33, cyber-sdd#289 Q354 O645).
+
 ## G17
 
 Council 2026-12-19, an agent placed this (induced) on "the graph needs to be complete".
@@ -79,6 +81,10 @@ Council 2026-12-19, cyber-sdd#289 Q350 O637 (cyber-sdd#289 F228), the Council's 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q350 O637.
 
 Council 2026-12-19, cyber-sdd#289 F229, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent corrected the Q350 O637 wording, which read strictly dropped the duplicates Q286 O498 already covered (a decision or issue item, a file, or a dossier item written twice): the same item is a statement in any form (Q350 O637) or any other item written alike (Q286 O498). This adds nothing either decision did not settle, so no Council question was raised. Still approved by the Council 2026-12-19, cyber-sdd#289 Q286 O498 and Q350 O637.
+
+Council 2026-12-19, cyber-sdd#289 Q354 O645, the Council's words: "failure. `check` is using the parser, which is about validating the syntax. The linter/formatter should update the list to remove the duplicate. This includes range form `A1-A5, A3` -> `A1-A5`, `A1-A5, A6` -> `A1-A6`." Read as: a duplicate in a reference list fails the check as a failure of its own kind, an ID a range of the list already covers among them; a format command drops each duplicate and merges an adjacent ID into its range (UC33), written `..` (cyber-sdd#289 Q359). An agent revised this, as a subagent: an ID beside a range of the list that already covers it is the same item twice.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q354 O645.
 
 ## G20
 
@@ -180,6 +186,8 @@ Approved by the Council 2026-12-19: it chose cyber-sdd#289 Q155, Q273 O471, whic
 
 Council 2026-12-19, cyber-sdd#289 F205, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent rewrote, as a subagent, the reference `R282` to `parent#R282`: a bare ID names an item of the citing file only (R437, cyber-sdd#289 Q332 O603), and an item of the parent is cited `parent#<ID>` (R386), where the space form `parent R295` is no way to write a reference (cyber-sdd#289 Q341 O617). The reference names the same item as before; text and state are otherwise unchanged. The list `(R282, R317)` is written `(R317, parent#R282)`, so the `parent#` qualifier does not carry forward to R317 (R338).
 
+Council 2026-12-19, cyber-sdd#289 Q353 O643 and Q358 O655, on the Council's words on Q360, "relative path are valid. short names need to be resolvable, parent is invalid." An agent rewrote, as a subagent, the reference `parent#R282` in `(R317, parent#R282)` to `#R282`: the built-in `parent#<ID>` is invalid (R386), and an item of the root design spec is written `#<ID>` (R414). The reference names the same item as before; text and state are otherwise unchanged.
+
 ## UC18
 
 An agent placed this (induced), as a subagent, from the approved goals G18, G17 and the Council's words cyber-sdd#289 Q150: "What we need is building cli that manage the graph(s) and changes to the graph. We should have a validation/check command to make sure the graph is in valid state." Grounded in the code Ask of src/spec/resolve.ts, validate.ts, ids.ts, statement.ts, and deprecate.ts.
@@ -278,6 +286,8 @@ Council 2026-12-19, cyber-sdd#289 F226, on the Council's instruction of 2026-12-
 
 Council 2026-12-19, cyber-sdd#289 F227, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a path of UC20, from G18 and G21: an added bare reference placed after a qualified item would take its qualifier (UC24.2); it names the item the agent named, read on its own.
 
+Council 2026-12-19, cyber-sdd#289 Q353 O643 and Q358 O655, on the Council's words on Q360, "relative path are valid. short names need to be resolvable, parent is invalid." An agent rewrote, as a subagent, `parent#R195, parent#R286` in its example to `#R195, #R286`; the `#` carries forward as R338 says, so the example keeps its point: the built-in `parent#<ID>` is invalid (R386), and an item of the root design spec is written `#<ID>` (R414). The reference names the same item as before; text and state are otherwise unchanged.
+
 ## UC21
 
 An agent placed this (induced), as a subagent, from the approved goals G20, G18 and the Council's words cyber-sdd#289 Q150: "What we need is building cli that manage the graph(s) and changes to the graph. We should have a validation/check command to make sure the graph is in valid state." Grounded in the code Ask of src/spec/resolve.ts, validate.ts, ids.ts, statement.ts, and deprecate.ts.
@@ -293,6 +303,8 @@ Council 2026-12-19, cyber-sdd#289 Q278 O484: a removal also rewrites the test na
 Council 2026-12-19, cyber-sdd#289 Q307 O547: when citers remain, a removal with no successor marks the statement `sdd.removing` and names every citer; the agent repairs each citer; a second removal removes the statement and retires its ID, and refuses while any citer remains; the command never completes a removal on its own (cyber-sdd#289 Q271 O466); a removal with a successor still repoints every citer in one write (R315). It replaces the refusals of UC21.7, UC21.11, and R368 (cyber-sdd#289 Q287 O500). O548 was not chosen. An agent revised its Success (induced), as a subagent: its ID is retired on removal; the successor rewrite applies when a successor is named; when none is named, the removal is made only once nothing cites it (UC21.12), and its own `verdicts.md` row and realization key go with it (R369); the clause "or is dropped when there is none" is gone. An agent removed UC21.7 and UC21.11 under this decision and added UC21.12, UC21.13, and UC21.14; see their entries.
 
 Council 2026-12-19, cyber-sdd#289 F205, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent rewrote, as a subagent, the reference `R282` to `parent#R282`: a bare ID names an item of the citing file only (R437, cyber-sdd#289 Q332 O603), and an item of the parent is cited `parent#<ID>` (R386), where the space form `parent R295` is no way to write a reference (cyber-sdd#289 Q341 O617). The reference names the same item as before; text and state are otherwise unchanged. In the Success field.
+
+Council 2026-12-19, cyber-sdd#289 Q352 O641: on a removal with a successor, the successor keeps its own `verdicts.md` row and realization key, the removed statement's are dropped, a test name lists the successor once, and the record paragraph names what was dropped. An agent revised the Success (induced), as a subagent: the removed statement's own `verdicts.md` row and realization key are dropped while the successor keeps its own, and a test name names the successor once (R369). On cyber-sdd#289 Q353 O643 and Q358 O655, on the Council's words on Q360, "relative path are valid. short names need to be resolvable, parent is invalid." An agent rewrote, as a subagent, the reference `parent#R282` in the Success: the built-in `parent#<ID>` is invalid (R386), and an item of the root design spec is written `#<ID>` (R414). The reference names the same item as before; text and state are otherwise unchanged.
 
 ## UC21.1
 
@@ -339,6 +351,8 @@ Council 2026-12-19, cyber-sdd#289 Q274 O473: the spec keeps outcomes only and th
 Council 2026-12-19, cyber-sdd#289 Q276 O479: a renumbering of an ID inside a cited range leaves the range, as a removal does (cyber-sdd#289 Q275 O475). An agent revised this (induced), as a subagent: the Success states the exception, the record paragraph of R282 (cyber-sdd#289 F122), and the outside references (cyber-sdd#289 Q278 O484).
 
 Council 2026-12-19, cyber-sdd#289 F205, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent rewrote, as a subagent, the reference `N5` to `parent#N5`; `R282` to `parent#R282`: a bare ID names an item of the citing file only (R437, cyber-sdd#289 Q332 O603), and an item of the parent is cited `parent#<ID>` (R386), where the space form `parent R295` is no way to write a reference (cyber-sdd#289 Q341 O617). The reference names the same item as before; text and state are otherwise unchanged. N5 in the Trigger field, R282 in the Success field.
+
+Council 2026-12-19, cyber-sdd#289 Q353 O643 and Q358 O655, on the Council's words on Q360, "relative path are valid. short names need to be resolvable, parent is invalid." An agent rewrote, as a subagent, the reference `parent#N5` in the Trigger and `parent#R282` in the Success: the built-in `parent#<ID>` is invalid (R386), and an item of the root design spec is written `#<ID>` (R414). The reference names the same item as before; text and state are otherwise unchanged.
 
 ## UC22.1
 
@@ -440,6 +454,8 @@ Council 2026-12-19, cyber-sdd#289 Q341 O617 and cyber-sdd#289 F211: the extensio
 
 Council 2026-12-19, cyber-sdd#289 F217, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised its Inputs (induced), as a subagent: a reference item may also be written in a row of a verdict record (UC24.16). An agent added UC24.16 (induced); see its entry.
 
+Council 2026-12-19, cyber-sdd#289 Q353 O643, with cyber-sdd#289 Q355, Q357, Q360, and Q361. The Council's words: on Q355, "folder path from the project spec folder (`.agents/spec/a/b/` -> `a/b#UC1`)."; on Q360, "they are still valid. What I mean is when adding reference, we write it consistently." and "relative path are valid. short names need to be resolvable, parent is invalid."; on Q361, "parent can be a key name." Read as: a command writes a reference in one form only, `<folder path>#<ID>` for an item of another design spec, `<key>#<ID>` in a functional spec, `#<ID>` for the root design spec, and a bare ID for the citing file's own; on read, a relative path stays valid, a short name is valid while it names one design spec, and the built-in `parent#<ID>` is invalid; `parent` can still be a key a functional spec declares. Q360 corrects Q357's "mark is invalid, the agent should fix the reference": a valid read form is not reported. Council 2026-12-19, cyber-sdd#289 Q358, the Council's words: "good question. Maybe o655?" Read as O655: the root design spec is written `#<ID>`, with nothing before the `#`. Tentative: the words lean ("Maybe"), so the next judge round tests it. An agent revised the Trigger and the Success (induced), as a subagent: an agent may write `#<ID>` for the root design spec, a command writes a reference as UC24.17 says, and a reference a command writes is in that one form.
+
 ## UC24.1
 
 An agent placed this (induced), as a subagent, as a failure path of UC24.
@@ -458,6 +474,10 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q316 O567.
 
 Council 2026-12-19, cyber-sdd#289 F205, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent rewrote, as a subagent, the reference `parent R195, R254` to `parent#R195, parent#R254`: a bare ID names an item of the citing file only (R437, cyber-sdd#289 Q332 O603), and an item of the parent is cited `parent#<ID>` (R386), where the space form `parent R295` is no way to write a reference (cyber-sdd#289 Q341 O617). The reference names the same item as before; text and state are otherwise unchanged.
 
+Council 2026-12-19, the Council's words: "We should make one more rename, changing `<spec>/README.md` to `<spec>/spec.md`." An agent changed, as a subagent, the design spec's file name in the text from `README.md` to `spec.md` (`spec-integrity/registry/spec.md`); the meaning is unchanged. The files on disk keep their names until the built command moves them.
+
+Council 2026-12-19, cyber-sdd#289 Q353 O643 and Q358 O655, on the Council's words on Q360, "relative path are valid. short names need to be resolvable, parent is invalid." An agent rewrote, as a subagent, the references `parent#R195, parent#R254` to `#R195, #R254`: the built-in `parent#<ID>` is invalid (R386), and an item of the root design spec is written `#<ID>` (R414). The reference names the same item as before; text and state are otherwise unchanged.
+
 ## UC24.2
 
 An agent placed this (induced), as a subagent, as a failure path of UC24.
@@ -465,6 +485,8 @@ An agent placed this (induced), as a subagent, as a failure path of UC24.
 An agent revised this (induced), as a subagent, on cyber-sdd#289 F140: only a spec or feature qualifier carries forward to a following bare ID; a decision or issue qualifier, as in `cyber-sdd#289 Q280`, does not. This keeps cyber-sdd#289 Q154 O381, which spoke of a spec qualifier.
 
 Council 2026-12-19, cyber-sdd#289 Q341 O617, the Council's words: "ok with your recommendations": G21's example becomes `session#R42, R43`, and the space form `session/README.md R42` is no way to write a reference. O618 was not chosen. Council 2026-12-19, cyber-sdd#289 F211: the extension did not say which qualifiers carry forward. An agent revised this (induced), as a subagent: its example is `session#R42, R43`, and it names the qualifiers that carry forward to a following bare ID, a relative path (UC24.10), a design spec's folder path or last folder name (UC24.1), `parent#` (UC24.5, UC24.8), and a key a functional spec's `implements:` declares (UC24.12), each the qualifier of a form this spec defines; a decision or issue qualifier still does not carry forward.
+
+Council 2026-12-19, cyber-sdd#289 Q353 O643, with cyber-sdd#289 Q355, Q357, Q360, and Q361. The Council's words: on Q355, "folder path from the project spec folder (`.agents/spec/a/b/` -> `a/b#UC1`)."; on Q360, "they are still valid. What I mean is when adding reference, we write it consistently." and "relative path are valid. short names need to be resolvable, parent is invalid."; on Q361, "parent can be a key name." Read as: a command writes a reference in one form only, `<folder path>#<ID>` for an item of another design spec, `<key>#<ID>` in a functional spec, `#<ID>` for the root design spec, and a bare ID for the citing file's own; on read, a relative path stays valid, a short name is valid while it names one design spec, and the built-in `parent#<ID>` is invalid; `parent` can still be a key a functional spec declares. Q360 corrects Q357's "mark is invalid, the agent should fix the reference": a valid read form is not reported. Council 2026-12-19, cyber-sdd#289 Q358, the Council's words: "good question. Maybe o655?" Read as O655: the root design spec is written `#<ID>`, with nothing before the `#`. Tentative: the words lean ("Maybe"), so the next judge round tests it. An agent revised this (induced), as a subagent: the qualifier `parent#` (UC24.5, UC24.8) is replaced by the root design spec's `#` with nothing before it (UC24.8), as in `#R42, R43`. The relative example names `../session/spec.md#R42` (the Council 2026-12-19 rename to `spec.md`).
 
 ## UC24.3
 
@@ -489,6 +511,10 @@ Council 2026-12-19, cyber-sdd#289 Q316 O567: a reference names a nested design s
 Approved by the Council 2026-12-19, cyber-sdd#289 Q316 O567.
 
 Council 2026-12-19, cyber-sdd#289 F213, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: the refusal covers only an item in the design spec path form of UC24.1, and the items that are not in that form are named beside `parent`: an item beginning `./` or `../` (UC24.10, cyber-sdd#289 Q331) and, in a functional spec, a key its `implements:` declares (UC24.12, cyber-sdd#289 Q335 O608). Read as written before, a relative path or a declared key names no design spec and would be refused, against approved UC24.10 and UC24.12. It stays approved: the revision makes it agree with approved statements the Council's decisions settled, and changes no case they did not.
+
+Council 2026-12-19, cyber-sdd#289 Q353 O643, with cyber-sdd#289 Q355, Q357, Q360, and Q361. The Council's words: on Q355, "folder path from the project spec folder (`.agents/spec/a/b/` -> `a/b#UC1`)."; on Q360, "they are still valid. What I mean is when adding reference, we write it consistently." and "relative path are valid. short names need to be resolvable, parent is invalid."; on Q361, "parent can be a key name." Read as: a command writes a reference in one form only, `<folder path>#<ID>` for an item of another design spec, `<key>#<ID>` in a functional spec, `#<ID>` for the root design spec, and a bare ID for the citing file's own; on read, a relative path stays valid, a short name is valid while it names one design spec, and the built-in `parent#<ID>` is invalid; `parent` can still be a key a functional spec declares. Q360 corrects Q357's "mark is invalid, the agent should fix the reference": a valid read form is not reported. This supersedes cyber-sdd#289 Q316 O567's and cyber-sdd#289 Q335 O608's built-in `parent#`. An agent revised this, as a subagent, as R340.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q353 O643, Q360, Q361.
 
 ## R303
 
@@ -564,6 +590,8 @@ Council 2026-12-19, cyber-sdd#289 F227, on the Council's instruction of 2026-12-
 
 Council 2026-12-19, cyber-sdd#289 F231, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this (induced), on round 13's note: "is not the statement's own ID" compared text, while UC20.1 and R304 say "names the statement itself"; it now says it does not name the statement itself in any form (R374). The outcome is unchanged, since R384 already refused a self-citation in another form.
 
+Council 2026-12-19, cyber-sdd#289 Q353 O643, with cyber-sdd#289 Q355, Q357, Q360, and Q361. The Council's words: on Q355, "folder path from the project spec folder (`.agents/spec/a/b/` -> `a/b#UC1`)."; on Q360, "they are still valid. What I mean is when adding reference, we write it consistently." and "relative path are valid. short names need to be resolvable, parent is invalid."; on Q361, "parent can be a key name." Read as: a command writes a reference in one form only, `<folder path>#<ID>` for an item of another design spec, `<key>#<ID>` in a functional spec, `#<ID>` for the root design spec, and a bare ID for the citing file's own; on read, a relative path stays valid, a short name is valid while it names one design spec, and the built-in `parent#<ID>` is invalid; `parent` can still be a key a functional spec declares. Q360 corrects Q357's "mark is invalid, the agent should fix the reference": a valid read form is not reported. An agent revised this (induced), as a subagent: the reference added is written in the form R472 gives, naming the item the agent named.
+
 ## R312
 
 An agent placed this (induced), as a subagent, from UC20.2, to check G18.
@@ -588,6 +616,8 @@ An agent revised this (induced), as a subagent, on cyber-sdd#289 F137: it keeps 
 
 Council 2026-12-19, cyber-sdd#289 F205, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent rewrote, as a subagent, the reference `R282` to `parent#R282`: a bare ID names an item of the citing file only (R437, cyber-sdd#289 Q332 O603), and an item of the parent is cited `parent#<ID>` (R386), where the space form `parent R295` is no way to write a reference (cyber-sdd#289 Q341 O617). The reference names the same item as before; text and state are otherwise unchanged. In its text and its `sdd.serves`.
 
+Council 2026-12-19, cyber-sdd#289 Q353 O643 and Q358 O655, on the Council's words on Q360, "relative path are valid. short names need to be resolvable, parent is invalid." An agent rewrote, as a subagent, the reference `parent#R282` in its text and `sdd.serves`: the built-in `parent#<ID>` is invalid (R386), and an item of the root design spec is written `#<ID>` (R414). The reference names the same item as before; text and state are otherwise unchanged.
+
 ## R316
 
 An agent placed this (induced), as a subagent, from UC21, to check G20.
@@ -600,6 +630,8 @@ Council 2026-12-19, cyber-sdd#289 Q307 O547: when citers remain, a removal with 
 
 Council 2026-12-19, cyber-sdd#289 F205, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent rewrote, as a subagent, the reference `R282` to `parent#R282`: a bare ID names an item of the citing file only (R437, cyber-sdd#289 Q332 O603), and an item of the parent is cited `parent#<ID>` (R386), where the space form `parent R295` is no way to write a reference (cyber-sdd#289 Q341 O617). The reference names the same item as before; text and state are otherwise unchanged. In its `sdd.serves`.
 
+Council 2026-12-19, cyber-sdd#289 Q353 O643 and Q358 O655, on the Council's words on Q360, "relative path are valid. short names need to be resolvable, parent is invalid." An agent rewrote, as a subagent, the reference `parent#R282` in its `sdd.serves`: the built-in `parent#<ID>` is invalid (R386), and an item of the root design spec is written `#<ID>` (R414). The reference names the same item as before; text and state are otherwise unchanged.
+
 ## R317
 
 An agent placed this (induced), as a subagent, from UC21, to check G20, G18.
@@ -611,6 +643,8 @@ An agent revised this (induced), as a subagent, on cyber-sdd#289 F137: it keeps 
 An agent revised this (induced), as a subagent, on cyber-sdd#289 F161: a removed `E` ID of a functional spec also loses the decision-graph edge label that defines it (`src/spec/ids.spec.md` E7). The finding named R315; R317 is the criterion that says what a removal takes away, so the change went here. N17 still keeps the edge-legend cites out.
 
 Council 2026-12-19, cyber-sdd#289 F205, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent rewrote, as a subagent, the reference ``src/spec/ids.spec.md` E7` to ``../../../src/spec/ids.spec.md#E7``; `R282` to `parent#R282`: a bare ID names an item of the citing file only (R437, cyber-sdd#289 Q332 O603), and an item of the parent is cited `parent#<ID>` (R386), where the space form `parent R295` is no way to write a reference (cyber-sdd#289 Q341 O617). The reference names the same item as before; text and state are otherwise unchanged. In its text and its `sdd.serves`; the path and ID are written as one item relative to the citing file (R435).
+
+Council 2026-12-19, cyber-sdd#289 Q353 O643 and Q358 O655, on the Council's words on Q360, "relative path are valid. short names need to be resolvable, parent is invalid." An agent rewrote, as a subagent, the reference `parent#R282` in its text and `sdd.serves`: the built-in `parent#<ID>` is invalid (R386), and an item of the root design spec is written `#<ID>` (R414). The reference names the same item as before; text and state are otherwise unchanged.
 
 ## R318
 
@@ -642,6 +676,8 @@ Council 2026-12-19, cyber-sdd#289 Q313 O562: "split is a must. That's why we tal
 
 Council 2026-12-19, cyber-sdd#289 F220, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this (induced), as a subagent: a change to a functional spec's `implements:` record (UC32.7) is among the commands that write more than one file.
 
+Council 2026-12-19, cyber-sdd#289 Q354 O645, the Council's words: "failure. `check` is using the parser, which is about validating the syntax. The linter/formatter should update the list to remove the duplicate. This includes range form `A1-A5, A3` -> `A1-A5`, `A1-A5, A6` -> `A1-A6`." Read as: a duplicate in a reference list fails the check as a failure of its own kind, an ID a range of the list already covers among them; a format command drops each duplicate and merges an adjacent ID into its range (UC33), written `..` (cyber-sdd#289 Q359). An agent revised this (induced), as a subagent: a format of reference lists (UC33.7) is among the commands it covers.
+
 ## R321
 
 An agent placed this (induced), as a subagent, from UC21.3, to check G20.
@@ -664,6 +700,8 @@ Council 2026-12-19, cyber-sdd#289 Q313 O562: "split is a must. That's why we tal
 
 Council 2026-12-19, cyber-sdd#289 F220, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this (induced), as a subagent: a functional spec, or a key of its `implements:` record, to change (UC32.3) is among the items that may not exist.
 
+Council 2026-12-19, cyber-sdd#289 Q354 O645, the Council's words: "failure. `check` is using the parser, which is about validating the syntax. The linter/formatter should update the list to remove the duplicate. This includes range form `A1-A5, A3` -> `A1-A5`, `A1-A5, A6` -> `A1-A6`." Read as: a duplicate in a reference list fails the check as a failure of its own kind, an ID a range of the list already covers among them; a format command drops each duplicate and merges an adjacent ID into its range (UC33), written `..` (cyber-sdd#289 Q359). An agent revised this (induced), as a subagent: a spec file or folder to format (UC33.2) is among the items it names.
+
 ## R323
 
 An agent placed this (induced), as a subagent, from UC22, to check G20, G18.
@@ -677,6 +715,8 @@ R372 was removed, merged into R351 (cyber-sdd#289 Q285 O496); its citation here 
 An agent revised this (induced), as a subagent, on cyber-sdd#289 F161: a renumbered `E` ID of a functional spec is also rewritten in the decision-graph edge label that defines it (`src/spec/ids.spec.md` E7).
 
 Council 2026-12-19, cyber-sdd#289 F205, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent rewrote, as a subagent, the reference ``src/spec/ids.spec.md` E7` to ``../../../src/spec/ids.spec.md#E7``; `R282` to `parent#R282`: a bare ID names an item of the citing file only (R437, cyber-sdd#289 Q332 O603), and an item of the parent is cited `parent#<ID>` (R386), where the space form `parent R295` is no way to write a reference (cyber-sdd#289 Q341 O617). The reference names the same item as before; text and state are otherwise unchanged. In its text and its `sdd.serves`; the path and ID are written as one item relative to the citing file (R435).
+
+Council 2026-12-19, cyber-sdd#289 Q353 O643 and Q358 O655, on the Council's words on Q360, "relative path are valid. short names need to be resolvable, parent is invalid." An agent rewrote, as a subagent, the reference `parent#R282` in its text and `sdd.serves`: the built-in `parent#<ID>` is invalid (R386), and an item of the root design spec is written `#<ID>` (R414). The reference names the same item as before; text and state are otherwise unchanged.
 
 ## R324
 
@@ -766,6 +806,12 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q316 O567.
 
 Council 2026-12-19, cyber-sdd#289 F205, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent rewrote, as a subagent, the reference `parent R195, R254` to `parent#R195, parent#R254`: a bare ID names an item of the citing file only (R437, cyber-sdd#289 Q332 O603), and an item of the parent is cited `parent#<ID>` (R386), where the space form `parent R295` is no way to write a reference (cyber-sdd#289 Q341 O617). The reference names the same item as before; text and state are otherwise unchanged.
 
+Council 2026-12-19, the Council's words: "We should make one more rename, changing `<spec>/README.md` to `<spec>/spec.md`." An agent changed, as a subagent, the design spec's file name in the text from `README.md` to `spec.md` (`spec-integrity/registry/spec.md`); the meaning is unchanged. The files on disk keep their names until the built command moves them.
+
+Council 2026-12-19, cyber-sdd#289 Q353 O643 and Q358 O655, on the Council's words on Q360, "relative path are valid. short names need to be resolvable, parent is invalid." An agent rewrote, as a subagent, the references `parent#R195, parent#R254` to `#R195, #R254`: the built-in `parent#<ID>` is invalid (R386), and an item of the root design spec is written `#<ID>` (R414). The reference names the same item as before; text and state are otherwise unchanged.
+
+Still approved by the Council 2026-12-19, cyber-sdd#289 Q316 O567.
+
 ## R338
 
 An agent placed this (induced), as a subagent, from UC24.2, to check G21.
@@ -773,6 +819,8 @@ An agent placed this (induced), as a subagent, from UC24.2, to check G21.
 An agent revised this (induced), as a subagent, on cyber-sdd#289 F140: only a spec or feature qualifier carries forward to a following bare ID; a decision or issue qualifier does not. This keeps cyber-sdd#289 Q154 O381.
 
 Council 2026-12-19, cyber-sdd#289 Q341 O617, the Council's words: "ok with your recommendations": the space form `session/README.md R42` is no way to write a reference. O618 was not chosen. Council 2026-12-19, cyber-sdd#289 F211: the criterion did not say which qualifiers carry forward to a following bare ID. An agent revised this (induced), as a subagent: it names them, a relative path (R435), a design spec's folder path or last folder name (R337), `parent#` (R386, R414), and a key a functional spec's `implements:` declares (R445), with an example of each, says no other qualifier carries forward, and drops the space-form example.
+
+Council 2026-12-19, cyber-sdd#289 Q353 O643, with cyber-sdd#289 Q355, Q357, Q360, and Q361. The Council's words: on Q355, "folder path from the project spec folder (`.agents/spec/a/b/` -> `a/b#UC1`)."; on Q360, "they are still valid. What I mean is when adding reference, we write it consistently." and "relative path are valid. short names need to be resolvable, parent is invalid."; on Q361, "parent can be a key name." Read as: a command writes a reference in one form only, `<folder path>#<ID>` for an item of another design spec, `<key>#<ID>` in a functional spec, `#<ID>` for the root design spec, and a bare ID for the citing file's own; on read, a relative path stays valid, a short name is valid while it names one design spec, and the built-in `parent#<ID>` is invalid; `parent` can still be a key a functional spec declares. Q360 corrects Q357's "mark is invalid, the agent should fix the reference": a valid read form is not reported. Council 2026-12-19, cyber-sdd#289 Q358, the Council's words: "good question. Maybe o655?" Read as O655: the root design spec is written `#<ID>`, with nothing before the `#`. Tentative: the words lean ("Maybe"), so the next judge round tests it. An agent revised this (induced), as a subagent: the qualifier `parent#` (R386, R414) is replaced by the root design spec's `#` with nothing before it (R414), as in `#R42`; a key `parent` a functional spec declares carries forward as any key does. The relative example names `../session/spec.md#R42` (the Council 2026-12-19 rename to `spec.md`).
 
 ## R339
 
@@ -802,6 +850,10 @@ An agent moved the inline reason out of this, as a subagent, on cyber-sdd#289 F1
 
 Council 2026-12-19, cyber-sdd#289 F213, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent, as UC24.4: the refusal covers only an item in the design spec path form of R337, and an item beginning `./` or `../` (R435, cyber-sdd#289 Q331) and, in a functional spec, a key its `implements:` declares (R445, cyber-sdd#289 Q335 O608) are named beside `parent` as items not in that form. Read as written before, it refused both, against approved R435 and R445. It stays approved: the revision makes it agree with approved statements the Council's decisions settled, and changes no case they did not.
 
+Council 2026-12-19, cyber-sdd#289 Q353 O643, with cyber-sdd#289 Q355, Q357, Q360, and Q361. The Council's words: on Q355, "folder path from the project spec folder (`.agents/spec/a/b/` -> `a/b#UC1`)."; on Q360, "they are still valid. What I mean is when adding reference, we write it consistently." and "relative path are valid. short names need to be resolvable, parent is invalid."; on Q361, "parent can be a key name." Read as: a command writes a reference in one form only, `<folder path>#<ID>` for an item of another design spec, `<key>#<ID>` in a functional spec, `#<ID>` for the root design spec, and a bare ID for the citing file's own; on read, a relative path stays valid, a short name is valid while it names one design spec, and the built-in `parent#<ID>` is invalid; `parent` can still be a key a functional spec declares. Q360 corrects Q357's "mark is invalid, the agent should fix the reference": a valid read form is not reported. This supersedes cyber-sdd#289 Q316 O567's and cyber-sdd#289 Q335 O608's built-in `parent#`. An agent revised this, as a subagent: an item whose part before the `#` is `parent` is no longer exempt from the path form; it is refused as any path that names no design spec, unless it is a key a functional spec declares (R386); an item with nothing before the `#` (R414) is not in the path form.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q353 O643, Q360, Q361.
+
 ## R341
 
 An agent placed this (induced), as a subagent, from UC24, to check G21, G18, G19.
@@ -809,6 +861,8 @@ An agent placed this (induced), as a subagent, from UC24, to check G21, G18, G19
 An agent revised this (induced), as a subagent, on cyber-sdd#289 F141 and the Council's reading of cyber-sdd#289 Q291 (for now, the commands, the check, and the spec's validation resolve through one shared resolver): the spec's validation resolves a reference exactly as the commands and the check do. The shared resolver is a mechanism, in realization.md; parent R295 and `src/spec/resolve.spec.md` are not changed here.
 
 Council 2026-12-19, cyber-sdd#289 F205, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent rewrote, as a subagent, the reference `parent R295` to `parent#R295`: a bare ID names an item of the citing file only (R437, cyber-sdd#289 Q332 O603), and an item of the parent is cited `parent#<ID>` (R386), where the space form `parent R295` is no way to write a reference (cyber-sdd#289 Q341 O617). The reference names the same item as before; text and state are otherwise unchanged.
+
+Council 2026-12-19, cyber-sdd#289 Q353 O643 and Q358 O655, on the Council's words on Q360, "relative path are valid. short names need to be resolvable, parent is invalid." An agent rewrote, as a subagent, the reference `parent#R295`: the built-in `parent#<ID>` is invalid (R386), and an item of the root design spec is written `#<ID>` (R414). The reference names the same item as before; text and state are otherwise unchanged.
 
 ## N14
 
@@ -852,6 +906,10 @@ An agent placed this (induced), as a subagent, as a failure path of UC20, on cyb
 
 Council 2026-12-19, cyber-sdd#289 Q350 O637 (cyber-sdd#289 F228), the Council's words: "o637. they are the same." An agent revised this (induced): a reference the statement already carries in another form that names the same statement counts as carried.
 
+Council 2026-12-19, the Council's words: "We should make one more rename, changing `<spec>/README.md` to `<spec>/spec.md`." An agent changed, as a subagent, the design spec's file name in the text from `README.md` to `spec.md` (`../spec.md#R282`); the meaning is unchanged. The files on disk keep their names until the built command moves them.
+
+Council 2026-12-19, cyber-sdd#289 Q353 O643 and Q358 O655, on the Council's words on Q360, "relative path are valid. short names need to be resolvable, parent is invalid." An agent rewrote, as a subagent, the reference `parent#R282` in its example to `#R282`: the built-in `parent#<ID>` is invalid (R386), and an item of the root design spec is written `#<ID>` (R414). The reference names the same item as before; text and state are otherwise unchanged.
+
 ## UC21.6
 
 An agent placed this (induced), as a subagent, as a failure path of UC21, on cyber-sdd#289 F108: the statement holds others.
@@ -871,6 +929,12 @@ Council 2026-12-19, cyber-sdd#289 Q284 O494: a range is written `R1 to R5`, not 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q275 O475, Q279, Q284 O494.
 
 Council 2026-12-19, cyber-sdd#289 F205, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent rewrote, as a subagent, the reference `parent R295` to `parent#R295`: a bare ID names an item of the citing file only (R437, cyber-sdd#289 Q332 O603), and an item of the parent is cited `parent#<ID>` (R386), where the space form `parent R295` is no way to write a reference (cyber-sdd#289 Q341 O617). The reference names the same item as before; text and state are otherwise unchanged.
+
+Council 2026-12-19, cyber-sdd#289 Q359, the Council's words: "use `..`. It's localization netural." A range is written `R1..R5`; this supersedes cyber-sdd#289 Q284 O494's `R1 to R5`. An agent revised its example to `R1..R5`, as a subagent; the meaning is unchanged.
+
+Council 2026-12-19, cyber-sdd#289 Q353 O643 and Q358 O655, on the Council's words on Q360, "relative path are valid. short names need to be resolvable, parent is invalid." An agent rewrote, as a subagent, the reference `parent#R295`: the built-in `parent#<ID>` is invalid (R386), and an item of the root design spec is written `#<ID>` (R414). The reference names the same item as before; text and state are otherwise unchanged.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q275 O475, Q279, Q359.
 
 ## UC22.4
 
@@ -911,6 +975,10 @@ Council 2026-12-19, cyber-sdd#289 Q340 O615, the Council's words: "ok with your 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q340 O615.
 
 Council 2026-12-19, cyber-sdd#289 F221, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised its Trigger (induced), as a subagent: a statement also moves from one functional spec to another (UC25.8). Council 2026-12-19, cyber-sdd#289 F214, on the same instruction: the root design spec has no folder under `.agents/spec/` for the path form of UC24.1 to name, so a bare citation of a statement moved to the root cannot be written `<destination path>#<new ID>`. An agent revised its Success, as a subagent: the bare citation names the root as UC25.11 says. The Success stays approved: the revision fills a case its path form could not name, and changes no case it could. An agent added UC25.8 to UC25.11 (induced) on cyber-sdd#289 F214, F219, and F221; see their entries.
+
+Council 2026-12-19, cyber-sdd#289 Q353 O643, with cyber-sdd#289 Q355, Q357, Q360, and Q361. The Council's words: on Q355, "folder path from the project spec folder (`.agents/spec/a/b/` -> `a/b#UC1`)."; on Q360, "they are still valid. What I mean is when adding reference, we write it consistently." and "relative path are valid. short names need to be resolvable, parent is invalid."; on Q361, "parent can be a key name." Read as: a command writes a reference in one form only, `<folder path>#<ID>` for an item of another design spec, `<key>#<ID>` in a functional spec, `#<ID>` for the root design spec, and a bare ID for the citing file's own; on read, a relative path stays valid, a short name is valid while it names one design spec, and the built-in `parent#<ID>` is invalid; `parent` can still be a key a functional spec declares. Q360 corrects Q357's "mark is invalid, the agent should fix the reference": a valid read form is not reported. An agent revised the Success, as a subagent: each rewritten citer names the moved statement in the form UC24.17 gives, by the destination's folder path or, in the destination, by the bare new ID.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q340 O615, Q353 O643.
 
 ## UC25.1
 
@@ -973,6 +1041,10 @@ Approved by the Council 2026-12-19: it chose cyber-sdd#289 Q275 O475, which this
 Council 2026-12-19, cyber-sdd#289 Q285 O496, on cyber-sdd#289 F150: an agent merged R372 (a renumbered ID inside a cited range, UC22.8) into this one, as a subagent, and removed it; it now covers a removed or a renumbered ID. Both parts were approved.
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q275 O475, Q276 O479, Q285 O496.
+
+Council 2026-12-19, cyber-sdd#289 Q354 O645, the Council's words: "failure. `check` is using the parser, which is about validating the syntax. The linter/formatter should update the list to remove the duplicate. This includes range form `A1-A5, A3` -> `A1-A5`, `A1-A5, A6` -> `A1-A6`." Read as: a duplicate in a reference list fails the check as a failure of its own kind, an ID a range of the list already covers among them; a format command drops each duplicate and merges an adjacent ID into its range (UC33), written `..` (cyber-sdd#289 Q359). This supersedes this criterion's reading that a range does not cite an ID inside it, for duplicates. An agent revised this, as a subagent: the range still covers each ID inside it, so the same ID written beside it in the list is a duplicate (R374); a removed or renumbered ID inside it still leaves it valid.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q354 O645.
 
 ## R353
 
@@ -1104,6 +1176,10 @@ Council 2026-12-19, cyber-sdd#289 Q350 O637 (cyber-sdd#289 F228), the Council's 
 
 Council 2026-12-19, cyber-sdd#289 F230, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this (induced): the item the list already held is rewritten as R470 says when it is a bare ID that took its qualifier from the dropped item, as `session#R42, R43` becoming `session#R43`; R367 and R470 otherwise disagree.
 
+Council 2026-12-19, cyber-sdd#289 Q352 O641: on a removal with a successor, the successor keeps its own `verdicts.md` row and realization key, the removed statement's are dropped, a test name lists the successor once, and the record paragraph names what was dropped. An agent revised this (induced), as a subagent: the citing statement's record paragraph names the item dropped. On cyber-sdd#289 Q353 O643 and Q358 O655, on the Council's words on Q360, "relative path are valid. short names need to be resolvable, parent is invalid." An agent rewrote, as a subagent, the examples `G20, parent#R282` and `parent#R282` to `G20, #R282` and `#R282`: the built-in `parent#<ID>` is invalid (R386), and an item of the root design spec is written `#<ID>` (R414). The reference names the same item as before; text and state are otherwise unchanged.
+
+Council 2026-12-19, the Council's words: "We should make one more rename, changing `<spec>/README.md` to `<spec>/spec.md`." An agent changed, as a subagent, the design spec's file name in the text from `README.md` to `spec.md` (`../spec.md#R282`); the meaning is unchanged. The files on disk keep their names until the built command moves them.
+
 ## UC22.7
 
 An agent placed this (induced), as a subagent, as a failure path of UC22, on cyber-sdd#289 F120: it mirrors UC21.6 and UC25.4.
@@ -1117,6 +1193,10 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q276 O479.
 Council 2026-12-19, cyber-sdd#289 Q284 O494: a range is written `R1 to R5`, not `R1-R5`. An agent revised its example, as a subagent; the meaning is unchanged.
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q276 O479, Q284 O494.
+
+Council 2026-12-19, cyber-sdd#289 Q359, the Council's words: "use `..`. It's localization netural." A range is written `R1..R5`; this supersedes cyber-sdd#289 Q284 O494's `R1 to R5`. An agent revised its example to `R1..R5`, as a subagent; the meaning is unchanged.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q276 O479, Q359.
 
 ## UC23.9
 
@@ -1133,6 +1213,8 @@ Council 2026-12-19, cyber-sdd#289 F205, on the Council's instruction of 2026-12-
 Council 2026-12-19, cyber-sdd#289 Q350 O637 (cyber-sdd#289 F228), the Council's words: "o637. they are the same." An agent revised this (induced): two items that name the same statement in different forms are the same item, as `parent#R282, ../README.md#R282` in a child of the root.
 
 Council 2026-12-19, cyber-sdd#289 F229, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this (induced) as G19, with the example `cyber-sdd#289 F108, cyber-sdd#289 F108`.
+
+Council 2026-12-19, cyber-sdd#289 Q354 O645, the Council's words: "failure. `check` is using the parser, which is about validating the syntax. The linter/formatter should update the list to remove the duplicate. This includes range form `A1-A5, A3` -> `A1-A5`, `A1-A5, A6` -> `A1-A6`." Read as: a duplicate in a reference list fails the check as a failure of its own kind, an ID a range of the list already covers among them; a format command drops each duplicate and merges an adjacent ID into its range (UC33), written `..` (cyber-sdd#289 Q359). An agent revised this (induced), as a subagent: an ID beside a range that already covers it is a duplicate, as R3 in `R1..R5, R3`, and a duplicate is reported as a failure of its own kind, told apart from an invalid reference, which the format command removes (UC33). On cyber-sdd#289 Q353 O643 and Q358 O655, on the Council's words on Q360, "relative path are valid. short names need to be resolvable, parent is invalid." An agent rewrote, as a subagent, the examples `parent#R282, parent#R282` and `parent#R282, ../README.md#R282` to `#R282, #R282` and `#R282, ../spec.md#R282`: the built-in `parent#<ID>` is invalid (R386), and an item of the root design spec is written `#<ID>` (R414). The reference names the same item as before; text and state are otherwise unchanged. The file name follows the Council's rename of 2026-12-19 to `spec.md`.
 
 ## UC23.11
 
@@ -1151,6 +1233,8 @@ Council 2026-12-19, cyber-sdd#289 Q313 O562: "split is a must. That's why we tal
 Council 2026-12-19, cyber-sdd#289 Q336 O610: "q336: o610. The `implements` is a record, which requires key anyway." Read as: every `implements:` entry declares its key; `implements:` is a record from key to path, not a list. O609 was not chosen. An agent revised its Inputs and Success (induced), as a subagent: a functional spec is created with the files it implements, each with its key, and its `implements:` declares a key and a path for each (UC24.13).
 
 Council 2026-12-19, cyber-sdd#289 F220, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent added UC26.11 (induced), as a subagent; see its entry.
+
+Council 2026-12-19, the Council's words: "We should make one more rename, changing `<spec>/README.md` to `<spec>/spec.md`." An agent changed, as a subagent, the design spec's file name in the text from `README.md` to `spec.md` (a design spec folder's `spec.md`, in the Trigger); the meaning is unchanged. The files on disk keep their names until the built command moves them.
 
 ## UC26.1
 
@@ -1196,6 +1280,8 @@ Council 2026-12-19, cyber-sdd#289 Q313 O562: "split is a must. That's why we tal
 
 Council 2026-12-19, cyber-sdd#289 F220, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent added UC32.6 to its `sdd.from`, as a subagent: the change of an `implements:` record is a command it covers. Text and state unchanged.
 
+Council 2026-12-19, cyber-sdd#289 Q354 O645, the Council's words: "failure. `check` is using the parser, which is about validating the syntax. The linter/formatter should update the list to remove the duplicate. This includes range form `A1-A5, A3` -> `A1-A5`, `A1-A5, A6` -> `A1-A6`." Read as: a duplicate in a reference list fails the check as a failure of its own kind, an ID a range of the list already covers among them; a format command drops each duplicate and merges an adjacent ID into its range (UC33), written `..` (cyber-sdd#289 Q359). An agent added UC33.6 to its `sdd.from`, as a subagent: the format command is a command it covers. Text and state unchanged.
+
 ## R365
 
 An agent placed this (induced), as a subagent, from UC18, to check G18, G17, on cyber-sdd#289 F129: the next-ID rule for a functional spec, as `E`.
@@ -1218,11 +1304,19 @@ Council 2026-12-19, cyber-sdd#289 Q350 O637 (cyber-sdd#289 F228), the Council's 
 
 Council 2026-12-19, cyber-sdd#289 F230, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this (induced), as UC21.9: the kept form is rewritten as R470 says when dropping the other item would change what it names.
 
+Council 2026-12-19, cyber-sdd#289 Q352 O641: on a removal with a successor, the successor keeps its own `verdicts.md` row and realization key, the removed statement's are dropped, a test name lists the successor once, and the record paragraph names what was dropped. An agent revised this (induced), as a subagent: the citing statement's record paragraph names the item dropped. On cyber-sdd#289 Q353 O643 and Q358 O655, on the Council's words on Q360, "relative path are valid. short names need to be resolvable, parent is invalid." An agent rewrote, as a subagent, the examples `G20, parent#R282` and `parent#R282` to `G20, #R282` and `#R282`: the built-in `parent#<ID>` is invalid (R386), and an item of the root design spec is written `#<ID>` (R414). The reference names the same item as before; text and state are otherwise unchanged.
+
+Council 2026-12-19, the Council's words: "We should make one more rename, changing `<spec>/README.md` to `<spec>/spec.md`." An agent changed, as a subagent, the design spec's file name in the text from `README.md` to `spec.md` (`../spec.md#R282`); the meaning is unchanged. The files on disk keep their names until the built command moves them.
+
 ## R369
 
 An agent placed this (induced), as a subagent, from UC21, to check G18, G20, G22, on cyber-sdd#289 Q278 O484.
 
 Council 2026-12-19, cyber-sdd#289 Q316 O567: a reference names a nested design spec as `<path>#<ID>`, the path under `.agents/spec/` (as `spec-integrity/registry#R394`); the last folder name alone suffices when no other design spec of the project shares it, and is otherwise refused with the candidates named, as R340 says; `parent` means the nearest design spec above the citing file. O568 was not chosen. An agent revised this (induced), as a subagent: the realization key is written `<path>#R<n>`, as UC24.1 now names a design spec, no longer `<feature>#R<n>`.
+
+Council 2026-12-19, cyber-sdd#289 Q352 O641: on a removal with a successor, the successor keeps its own `verdicts.md` row and realization key, the removed statement's are dropped, a test name lists the successor once, and the record paragraph names what was dropped. An agent revised this, as a subagent: the removed statement's own `verdicts.md` row and realization key are removed whether a successor is named or not, the successor keeping its own; a test name cites the successor once; and the successor's record entry gets a paragraph naming each row, key, and test-name item dropped. Which record entry carries that paragraph was not settled; an agent chose the successor's, since the removed statement's entry goes with it.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q352 O641.
 
 ## R370
 
@@ -1247,6 +1341,10 @@ Council 2026-12-19, cyber-sdd#289 Q350 O637 (cyber-sdd#289 F228), the Council's 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q350 O637.
 
 Council 2026-12-19, cyber-sdd#289 F229, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent corrected this as G19: any other item written alike is the same item too (Q286 O498). Still approved by the Council 2026-12-19, cyber-sdd#289 Q350 O637.
+
+Council 2026-12-19, cyber-sdd#289 Q354 O645, the Council's words: "failure. `check` is using the parser, which is about validating the syntax. The linter/formatter should update the list to remove the duplicate. This includes range form `A1-A5, A3` -> `A1-A5`, `A1-A5, A6` -> `A1-A6`." Read as: a duplicate in a reference list fails the check as a failure of its own kind, an ID a range of the list already covers among them; a format command drops each duplicate and merges an adjacent ID into its range (UC33), written `..` (cyber-sdd#289 Q359). An agent revised this, as a subagent: the check reports a duplicate as a failure of its own kind, told apart from an invalid reference, and an ID beside a range that already covers it is a duplicate, as R3 in `R1..R5, R3`. On cyber-sdd#289 Q353 O643 and Q358 O655, on the Council's words on Q360, "relative path are valid. short names need to be resolvable, parent is invalid." An agent rewrote, as a subagent, the example `parent#R282, ../README.md#R282` to `#R282, ../spec.md#R282`: the built-in `parent#<ID>` is invalid (R386), and an item of the root design spec is written `#<ID>` (R414). The reference names the same item as before; text and state are otherwise unchanged. The file name in the example follows the Council's rename of 2026-12-19 to `spec.md`.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q350 O637, Q354 O645.
 
 ## R375
 
@@ -1279,6 +1377,8 @@ An agent placed this (induced), as a subagent, from UC26, to check G18, G22, on 
 Council 2026-12-19, cyber-sdd#289 Q281 O488 (cyber-sdd#289 F138): "the check reports the graph valid" now reads "the change creates no invalid reference" (R384). Council 2026-12-19, cyber-sdd#289 Q282 O490 (cyber-sdd#289 F145): it covers functional spec files too. An agent revised this (induced), as a subagent.
 
 Council 2026-12-19, cyber-sdd#289 Q336 O610: "q336: o610. The `implements` is a record, which requires key anyway." Read as: every `implements:` entry declares its key; `implements:` is a record from key to path, not a list. O609 was not chosen. An agent revised this (induced), as a subagent: a created functional spec's `implements:` declares a key and a path for each file it implements (R446), no longer only names the design specs it implements.
+
+Council 2026-12-19, the Council's words: "We should make one more rename, changing `<spec>/README.md` to `<spec>/spec.md`." An agent changed, as a subagent, the design spec's file name in the text from `README.md` to `spec.md` (a design spec's `spec.md`); the meaning is unchanged. The files on disk keep their names until the built command moves them.
 
 ## R378
 
@@ -1348,6 +1448,10 @@ Council 2026-12-19, cyber-sdd#289 Q316 O567: a reference names a nested design s
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q316 O567.
 
+Council 2026-12-19, cyber-sdd#289 Q353 O643, with cyber-sdd#289 Q355, Q357, Q360, and Q361. The Council's words: on Q355, "folder path from the project spec folder (`.agents/spec/a/b/` -> `a/b#UC1`)."; on Q360, "they are still valid. What I mean is when adding reference, we write it consistently." and "relative path are valid. short names need to be resolvable, parent is invalid."; on Q361, "parent can be a key name." Read as: a command writes a reference in one form only, `<folder path>#<ID>` for an item of another design spec, `<key>#<ID>` in a functional spec, `#<ID>` for the root design spec, and a bare ID for the citing file's own; on read, a relative path stays valid, a short name is valid while it names one design spec, and the built-in `parent#<ID>` is invalid; `parent` can still be a key a functional spec declares. Q360 corrects Q357's "mark is invalid, the agent should fix the reference": a valid read form is not reported. This supersedes cyber-sdd#289 Q316 O567's `parent` and cyber-sdd#289 Q335 O608's built-in `parent#` key. An agent revised this, as a subagent, as R386.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q353 O643, Q360, Q361.
+
 ## UC24.6
 
 Council 2026-12-19, cyber-sdd#289 Q289 O504. The Council's words: "When working, the command should know about the whole scope to get the correct relative reference. I'm thinking the it should be either scoped by the subject of the spec (skill, plugin, projectm, repository, etc.), so that is can properly detect duplicate references. We may simplify it by reducing the number of scope we manage (e.g. either project or repo). We may use some reference registry (json file should be sufficient) to track the references. When a hand edit occurs, it almost always lead to broken reference. And how to fix is a judgement call. Another way is relying on the AST of AIL, making reference first class.". Read: references resolve within one scope, the project, the folder holding `.agents/spec/` (a package in this repository); a reference outside the project is written qualified, as `cyber-sdd#289`. An agent placed this, as a subagent, as a failure path of UC24.
@@ -1378,6 +1482,8 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q334 O604.
 
 Council 2026-12-19, cyber-sdd#289 F206: V2 of `spec-controller` still says an ID labels one item across the parent and its children, so it is no support for an ID unique within its spec file. An agent replaced, as a subagent, the cite of V2 with R444 (cyber-sdd#289 Q334 O604); the change of V2 itself is fan-out for the build (realization.md). Text otherwise and state unchanged. Council 2026-12-19, cyber-sdd#289 F205, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent rewrote, as a subagent, the reference `parent R295` to `parent#R295`: a bare ID names an item of the citing file only (R437, cyber-sdd#289 Q332 O603), and an item of the parent is cited `parent#<ID>` (R386), where the space form `parent R295` is no way to write a reference (cyber-sdd#289 Q341 O617). The reference names the same item as before; text and state are otherwise unchanged.
 
+Council 2026-12-19, cyber-sdd#289 Q353 O643 and Q358 O655, on the Council's words on Q360, "relative path are valid. short names need to be resolvable, parent is invalid." An agent rewrote, as a subagent, the reference `parent#R295`: the built-in `parent#<ID>` is invalid (R386), and an item of the root design spec is written `#<ID>` (R414). The reference names the same item as before; text and state are otherwise unchanged.
+
 ## R386
 
 An agent placed this (induced), as a subagent, from UC24.5, to check G21, on cyber-sdd#289 F139.
@@ -1385,6 +1491,10 @@ An agent placed this (induced), as a subagent, from UC24.5, to check G21, on cyb
 Council 2026-12-19, cyber-sdd#289 Q316 O567: a reference names a nested design spec as `<path>#<ID>`, the path under `.agents/spec/` (as `spec-integrity/registry#R394`); the last folder name alone suffices when no other design spec of the project shares it, and is otherwise refused with the candidates named, as R340 says; `parent` means the nearest design spec above the citing file. O568 was not chosen. An agent revised this, as a subagent, from (induced) to (approved), as UC24.5: in a file of a design spec below the root, `parent#<ID>` resolves in the nearest design spec above the citing file's own design spec. Its examples and their sources (R195, R286) moved to R414.
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q316 O567.
+
+Council 2026-12-19, cyber-sdd#289 Q353 O643, with cyber-sdd#289 Q355, Q357, Q360, and Q361. The Council's words: on Q355, "folder path from the project spec folder (`.agents/spec/a/b/` -> `a/b#UC1`)."; on Q360, "they are still valid. What I mean is when adding reference, we write it consistently." and "relative path are valid. short names need to be resolvable, parent is invalid."; on Q361, "parent can be a key name." Read as: a command writes a reference in one form only, `<folder path>#<ID>` for an item of another design spec, `<key>#<ID>` in a functional spec, `#<ID>` for the root design spec, and a bare ID for the citing file's own; on read, a relative path stays valid, a short name is valid while it names one design spec, and the built-in `parent#<ID>` is invalid; `parent` can still be a key a functional spec declares. Q360 corrects Q357's "mark is invalid, the agent should fix the reference": a valid read form is not reported. This supersedes cyber-sdd#289 Q316 O567's `parent` (the nearest design spec above the citing file) and cyber-sdd#289 Q335 O608's built-in `parent#` key. An agent revised this, as a subagent: `parent#<ID>` has no built-in meaning; it is a key item where a functional spec declares the key `parent` (R445, R448), and otherwise a path item, refused as R340 says when no design spec has a folder named `parent`, which the check reports and the agent rewrites; a command writes it only through such a declared key.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q353 O643, Q360, Q361.
 
 ## R387
 
@@ -1411,6 +1521,8 @@ Council 2026-12-19, cyber-sdd#289 Q303 O539, chosen over the options of Q303: a 
 Council 2026-12-19, cyber-sdd#289 Q313 O562: "split is a must. That's why we talk about scope." and "yes, the split needs to be taken cared by the cli, so that reference can be updated. Essentially we are bulding an editor. just like vscode, if you move a file, the import statements in other files need to be updated." Read as: design specs may nest to any depth under the project, a design spec may have children of its own, and the commands, the check, and the spec's validation handle the nested tree; the command line is an editor, and every structural change (a statement moved, a spec file or folder created, moved, or renamed) rewrites every reference that names what moved, as an editor updates imports. cyber-sdd#289 Q301 O532's split stands. O559 (do not split), O560 (sibling folders), and O561 (change the tools before the build) were not chosen. An agent revised this (induced), as a subagent: the registry also holds the result of a move of a spec file or folder (UC30).
 
 Council 2026-12-19, cyber-sdd#289 F220, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent added UC32 to its `sdd.from`, as a subagent: the change of an `implements:` record changes references, which its text covers. Text and state unchanged.
+
+Council 2026-12-19, cyber-sdd#289 Q354 O645, the Council's words: "failure. `check` is using the parser, which is about validating the syntax. The linter/formatter should update the list to remove the duplicate. This includes range form `A1-A5, A3` -> `A1-A5`, `A1-A5, A6` -> `A1-A6`." Read as: a duplicate in a reference list fails the check as a failure of its own kind, an ID a range of the list already covers among them; a format command drops each duplicate and merges an adjacent ID into its range (UC33), written `..` (cyber-sdd#289 Q359). An agent added UC33 to its `sdd.from`, as a subagent: a format changes a reference, so the registry holds its result. Text and state unchanged.
 
 ## R392
 
@@ -1484,6 +1596,8 @@ An agent placed this (induced), as a subagent, as a failure path of UC24, on cyb
 
 Council 2026-12-19, cyber-sdd#289 F205, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent rewrote, as a subagent, the reference `parent R295` to `parent#R295`: a bare ID names an item of the citing file only (R437, cyber-sdd#289 Q332 O603), and an item of the parent is cited `parent#<ID>` (R386), where the space form `parent R295` is no way to write a reference (cyber-sdd#289 Q341 O617). The reference names the same item as before; text and state are otherwise unchanged.
 
+Council 2026-12-19, cyber-sdd#289 Q353 O643 and Q358 O655, on the Council's words on Q360, "relative path are valid. short names need to be resolvable, parent is invalid." An agent rewrote, as a subagent, the reference `parent#R295`: the built-in `parent#<ID>` is invalid (R386), and an item of the root design spec is written `#<ID>` (R414). The reference names the same item as before; text and state are otherwise unchanged.
+
 ## UC26.5
 
 An agent placed this (induced), as a subagent, as a failure path of UC26, on cyber-sdd#289 F165. R320 is the shared criterion.
@@ -1513,6 +1627,8 @@ Council 2026-12-19, cyber-sdd#289 Q312 O557: approved R394 and UC29's Success na
 Council 2026-12-19, cyber-sdd#289 Q331 (the words are in the Section entry): the project is read as a whole and the registry is updated as the references are resolved. An agent revised its Inputs (induced), as a subagent: the spec set as a whole, with each reference as the command resolves it (R434).
 
 Council 2026-12-19, cyber-sdd#289 F220, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised its Trigger (induced), as a subagent: the commands that change the spec set include the change of an `implements:` record (UC32).
+
+Council 2026-12-19, cyber-sdd#289 Q354 O645, the Council's words: "failure. `check` is using the parser, which is about validating the syntax. The linter/formatter should update the list to remove the duplicate. This includes range form `A1-A5, A3` -> `A1-A5`, `A1-A5, A6` -> `A1-A6`." Read as: a duplicate in a reference list fails the check as a failure of its own kind, an ID a range of the list already covers among them; a format command drops each duplicate and merges an adjacent ID into its range (UC33), written `..` (cyber-sdd#289 Q359). An agent added UC33 to the Trigger's list (induced), as a subagent; the ranges in the list are written with `..` (cyber-sdd#289 Q359).
 
 ## UC29.1
 
@@ -1626,6 +1742,8 @@ An agent placed this (induced), as a subagent, from UC24.7, to check G21, on cyb
 
 Council 2026-12-19, cyber-sdd#289 F205, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent rewrote, as a subagent, the reference `parent R295` to `parent#R295`: a bare ID names an item of the citing file only (R437, cyber-sdd#289 Q332 O603), and an item of the parent is cited `parent#<ID>` (R386), where the space form `parent R295` is no way to write a reference (cyber-sdd#289 Q341 O617). The reference names the same item as before; text and state are otherwise unchanged.
 
+Council 2026-12-19, cyber-sdd#289 Q353 O643 and Q358 O655, on the Council's words on Q360, "relative path are valid. short names need to be resolvable, parent is invalid." An agent rewrote, as a subagent, the reference `parent#R295`: the built-in `parent#<ID>` is invalid (R386), and an item of the root design spec is written `#<ID>` (R414). The reference names the same item as before; text and state are otherwise unchanged.
+
 ## R402
 
 An agent placed this (induced), as a subagent, from UC19, UC20, UC21, UC22, and UC25, to check G18 and G17, on cyber-sdd#289 F159: how the commands address a line that carries references but no ID, and where its record paragraph goes, as the controller's record entries put a use case's field bullets in one `## UC<n>` entry and a line with no ID in its section's entry.
@@ -1732,6 +1850,8 @@ An agent added K14 to `sdd.from`, as a subagent, annotation only: this criterion
 
 Council 2026-12-19, cyber-sdd#289 F205, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent rewrote, as a subagent, the reference `parent K14` to `parent#K14`; `K14` to `parent#K14`: a bare ID names an item of the citing file only (R437, cyber-sdd#289 Q332 O603), and an item of the parent is cited `parent#<ID>` (R386), where the space form `parent R295` is no way to write a reference (cyber-sdd#289 Q341 O617). The reference names the same item as before; text and state are otherwise unchanged. In its text and its `sdd.from`.
 
+Council 2026-12-19, cyber-sdd#289 Q353 O643 and Q358 O655, on the Council's words on Q360, "relative path are valid. short names need to be resolvable, parent is invalid." An agent rewrote, as a subagent, the reference `parent#K14` in its text and `sdd.from`: the built-in `parent#<ID>` is invalid (R386), and an item of the root design spec is written `#<ID>` (R414). The reference names the same item as before; text and state are otherwise unchanged.
+
 ## UC24.8
 
 Council 2026-12-19, cyber-sdd#289 Q316 O567: a reference names a nested design spec as `<path>#<ID>`, the path under `.agents/spec/` (as `spec-integrity/registry#R394`); the last folder name alone suffices when no other design spec of the project shares it, and is otherwise refused with the candidates named, as R340 says; `parent` means the nearest design spec above the citing file. O568 was not chosen.
@@ -1740,13 +1860,19 @@ An agent placed this (induced), as a subagent, as a path of UC24, from R386's ea
 
 Council 2026-12-19, cyber-sdd#289 F205, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent rewrote, as a subagent, the reference `R195` to `parent#R195`; `R286` to `parent#R286`: a bare ID names an item of the citing file only (R437, cyber-sdd#289 Q332 O603), and an item of the parent is cited `parent#<ID>` (R386), where the space form `parent R295` is no way to write a reference (cyber-sdd#289 Q341 O617). The reference names the same item as before; text and state are otherwise unchanged. In its `sdd.from`.
 
+Council 2026-12-19, cyber-sdd#289 Q353 O643, with cyber-sdd#289 Q355, Q357, Q360, and Q361. The Council's words: on Q355, "folder path from the project spec folder (`.agents/spec/a/b/` -> `a/b#UC1`)."; on Q360, "they are still valid. What I mean is when adding reference, we write it consistently." and "relative path are valid. short names need to be resolvable, parent is invalid."; on Q361, "parent can be a key name." Read as: a command writes a reference in one form only, `<folder path>#<ID>` for an item of another design spec, `<key>#<ID>` in a functional spec, `#<ID>` for the root design spec, and a bare ID for the citing file's own; on read, a relative path stays valid, a short name is valid while it names one design spec, and the built-in `parent#<ID>` is invalid; `parent` can still be a key a functional spec declares. Q360 corrects Q357's "mark is invalid, the agent should fix the reference": a valid read form is not reported. Council 2026-12-19, cyber-sdd#289 Q358, the Council's words: "good question. Maybe o655?" Read as O655: the root design spec is written `#<ID>`, with nothing before the `#`. Tentative: the words lean ("Maybe"), so the next judge round tests it. This supersedes cyber-sdd#289 Q335 O608's built-in `parent#` for the root. An agent revised this, as a subagent, from (induced) to (tentative), as R414.
+
 ## UC27.5
 
 Council 2026-12-19, cyber-sdd#289 Q313 O562: "split is a must. That's why we talk about scope." and "yes, the split needs to be taken cared by the cli, so that reference can be updated. Essentially we are bulding an editor. just like vscode, if you move a file, the import statements in other files need to be updated." Read as: design specs may nest to any depth under the project, a design spec may have children of its own, and the commands, the check, and the spec's validation handle the nested tree; the command line is an editor, and every structural change (a statement moved, a spec file or folder created, moved, or renamed) rewrites every reference that names what moved, as an editor updates imports. cyber-sdd#289 Q301 O532's split stands. O559 (do not split), O560 (sibling folders), and O561 (change the tools before the build) were not chosen. An agent placed this (induced), as a subagent, as a failure path of UC27, mirroring UC21.6 and R349, which refuse to remove a statement that holds others: once design specs nest (R413), removing a design spec's `README.md` whose folder holds nested design specs would leave them with no parent.
 
+Council 2026-12-19, the Council's words: "We should make one more rename, changing `<spec>/README.md` to `<spec>/spec.md`." An agent changed, as a subagent, the design spec's file name in the text from `README.md` to `spec.md` (a design spec's `spec.md`); the meaning is unchanged. The files on disk keep their names until the built command moves them.
+
 ## R418
 
 An agent placed this (induced), as a subagent, from UC27.5, to check G18 and G22, on cyber-sdd#289 Q313 O562 and the pattern of R349.
+
+Council 2026-12-19, the Council's words: "We should make one more rename, changing `<spec>/README.md` to `<spec>/spec.md`." An agent changed, as a subagent, the design spec's file name in the text from `README.md` to `spec.md` (a design spec's `spec.md`); the meaning is unchanged. The files on disk keep their names until the built command moves them.
 
 ## UC18.9
 
@@ -1781,6 +1907,10 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q313 O562, for its Trigger and
 Council 2026-12-19, cyber-sdd#289 F210: the Success field's example "as a bare ID or a `parent#` item in the moved spec" is outdated, since a bare ID is local and a move of a spec file leaves it resolving (UC24.11). An agent replaced it, as a subagent, with "as a `parent#` item in a design spec moved under another parent", and named the relative reference's rewrite (UC30.11). Council 2026-12-19, cyber-sdd#289 F205, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent rewrote, as a subagent, the reference `R282` to `parent#R282`: a bare ID names an item of the citing file only (R437, cyber-sdd#289 Q332 O603), and an item of the parent is cited `parent#<ID>` (R386), where the space form `parent R295` is no way to write a reference (cyber-sdd#289 Q341 O617). The reference names the same item as before; text and state are otherwise unchanged. The field stays approved: the change is an example and a reference form.
 
 Council 2026-12-19, cyber-sdd#289 F214, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." The root design spec has no folder under `.agents/spec/` for the path form of UC24.1 to name. An agent revised its Success, as a subagent: a reference that must name an item of the root is rewritten as UC30.13 says. It stays approved: the revision fills a case its path form could not name, and changes no case it could. An agent added UC30.13 (induced); see its entry.
+
+Council 2026-12-19, cyber-sdd#289 Q353 O643, with cyber-sdd#289 Q355, Q357, Q360, and Q361. The Council's words: on Q355, "folder path from the project spec folder (`.agents/spec/a/b/` -> `a/b#UC1`)."; on Q360, "they are still valid. What I mean is when adding reference, we write it consistently." and "relative path are valid. short names need to be resolvable, parent is invalid."; on Q361, "parent can be a key name." Read as: a command writes a reference in one form only, `<folder path>#<ID>` for an item of another design spec, `<key>#<ID>` in a functional spec, `#<ID>` for the root design spec, and a bare ID for the citing file's own; on read, a relative path stays valid, a short name is valid while it names one design spec, and the built-in `parent#<ID>` is invalid; `parent` can still be a key a functional spec declares. Q360 corrects Q357's "mark is invalid, the agent should fix the reference": a valid read form is not reported. An agent revised the Success, as a subagent: a reference the move would leave not resolving is rewritten in the form UC24.17 gives; the example is a last folder name the new name makes shared, since a `parent#` item is invalid (UC24.5). Council 2026-12-19, the Council's words: "We should make one more rename, changing `<spec>/README.md` to `<spec>/spec.md`." An agent changed, as a subagent, the design spec's file name in the text from `README.md` to `spec.md` (the records beside its `spec.md`); the meaning is unchanged. The files on disk keep their names until the built command moves them.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q313 O562, Q353 O643.
 
 ## UC30.1
 
@@ -1820,6 +1950,8 @@ An agent placed this (induced), as a subagent, from UC24.8, to check G21, from R
 
 Council 2026-12-19, cyber-sdd#289 F205, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent rewrote, as a subagent, the reference `R195` to `parent#R195`; `R286` to `parent#R286`: a bare ID names an item of the citing file only (R437, cyber-sdd#289 Q332 O603), and an item of the parent is cited `parent#<ID>` (R386), where the space form `parent R295` is no way to write a reference (cyber-sdd#289 Q341 O617). The reference names the same item as before; text and state are otherwise unchanged. In its `sdd.from`.
 
+Council 2026-12-19, cyber-sdd#289 Q353 O643, with cyber-sdd#289 Q355, Q357, Q360, and Q361. The Council's words: on Q355, "folder path from the project spec folder (`.agents/spec/a/b/` -> `a/b#UC1`)."; on Q360, "they are still valid. What I mean is when adding reference, we write it consistently." and "relative path are valid. short names need to be resolvable, parent is invalid."; on Q361, "parent can be a key name." Read as: a command writes a reference in one form only, `<folder path>#<ID>` for an item of another design spec, `<key>#<ID>` in a functional spec, `#<ID>` for the root design spec, and a bare ID for the citing file's own; on read, a relative path stays valid, a short name is valid while it names one design spec, and the built-in `parent#<ID>` is invalid; `parent` can still be a key a functional spec declares. Q360 corrects Q357's "mark is invalid, the agent should fix the reference": a valid read form is not reported. Council 2026-12-19, cyber-sdd#289 Q358, the Council's words: "good question. Maybe o655?" Read as O655: the root design spec is written `#<ID>`, with nothing before the `#`. Tentative: the words lean ("Maybe"), so the next judge round tests it. This supersedes cyber-sdd#289 Q335 O608's built-in `parent#` for the root. An agent revised this, as a subagent, from (induced) to (tentative): the root design spec is named `#<ID>` from any file of the project, as `#R282`, the root realization's key `## #R6`, and `#R36` in a functional spec, and a command writes an item of the root that way in a design spec's file or a realization key (R472). It keeps its ID: it judges the same thing, how the root design spec is named.
+
 ## R415
 
 Council 2026-12-19, cyber-sdd#289 Q313 O562: "split is a must. That's why we talk about scope." and "yes, the split needs to be taken cared by the cli, so that reference can be updated. Essentially we are bulding an editor. just like vscode, if you move a file, the import statements in other files need to be updated." Read as: design specs may nest to any depth under the project, a design spec may have children of its own, and the commands, the check, and the spec's validation handle the nested tree; the command line is an editor, and every structural change (a statement moved, a spec file or folder created, moved, or renamed) rewrites every reference that names what moved, as an editor updates imports. cyber-sdd#289 Q301 O532's split stands. O559 (do not split), O560 (sibling folders), and O561 (change the tools before the build) were not chosen. An agent placed this, as a subagent, from UC30, to check G18, G20, and G22.
@@ -1850,6 +1982,8 @@ Council 2026-12-19, cyber-sdd#289 Q343 O622, on cyber-sdd#289 F215, the Council'
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q343 O622.
 
+Council 2026-12-19, the Council's words: "We should make one more rename, changing `<spec>/README.md` to `<spec>/spec.md`." An agent changed, as a subagent, the design spec's file name in the text from `README.md` to `spec.md` (`./child/spec.md#R5` and `../spec.md#R195`); the meaning is unchanged. The files on disk keep their names until the built command moves them.
+
 ## UC24.11
 
 An agent placed this (assumed), as a subagent, as a path of UC24, on cyber-sdd#289 Q319, the Council's words: "that's not true. The parent and child is a connection.", and on cyber-sdd#289 Q331: a spec at any depth can cite the root and each spec between, with no root path form, and with the project read as a whole a bare ID resolves to the one item of the tree that holds it, IDs being unique there (cyber-sdd#289 Q315 O565). Whether a sibling's item resolves too is open as Q332, with O597 written. It is assumed.
@@ -1862,11 +1996,17 @@ Council 2026-12-19, cyber-sdd#289 Q335, the Council's own option O608: "how abou
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q335 O608.
 
+Council 2026-12-19, cyber-sdd#289 Q353 O643, with cyber-sdd#289 Q355, Q357, Q360, and Q361. The Council's words: on Q355, "folder path from the project spec folder (`.agents/spec/a/b/` -> `a/b#UC1`)."; on Q360, "they are still valid. What I mean is when adding reference, we write it consistently." and "relative path are valid. short names need to be resolvable, parent is invalid."; on Q361, "parent can be a key name." Read as: a command writes a reference in one form only, `<folder path>#<ID>` for an item of another design spec, `<key>#<ID>` in a functional spec, `#<ID>` for the root design spec, and a bare ID for the citing file's own; on read, a relative path stays valid, a short name is valid while it names one design spec, and the built-in `parent#<ID>` is invalid; `parent` can still be a key a functional spec declares. Q360 corrects Q357's "mark is invalid, the agent should fix the reference": a valid read form is not reported. Council 2026-12-19, cyber-sdd#289 Q358, the Council's words: "good question. Maybe o655?" Read as O655: the root design spec is written `#<ID>`, with nothing before the `#`. Tentative: the words lean ("Maybe"), so the next judge round tests it. An agent revised this, as a subagent, as R437.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q332 O603, Q353 O643.
+
 ## UC25.7
 
 An agent placed this (induced), as a subagent, as a path of UC25, on cyber-sdd#289 F172, cyber-sdd#289 Q313 O562, and cyber-sdd#289 Q331: the command line is an editor, and a moved statement's own references that would no longer resolve from the destination, a relative reference or a `parent#` item, are rewritten, as R415 words it for a moved spec.
 
 Council 2026-12-19, cyber-sdd#289 F214, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this (induced), as a subagent: an item of the root design spec, which the path form of UC24.1 cannot name, is rewritten as UC25.11 says, as `parent#R282` carried from `spec-integrity` into a child.
+
+Council 2026-12-19, cyber-sdd#289 Q353 O643, with cyber-sdd#289 Q355, Q357, Q360, and Q361. The Council's words: on Q355, "folder path from the project spec folder (`.agents/spec/a/b/` -> `a/b#UC1`)."; on Q360, "they are still valid. What I mean is when adding reference, we write it consistently." and "relative path are valid. short names need to be resolvable, parent is invalid."; on Q361, "parent can be a key name." Read as: a command writes a reference in one form only, `<folder path>#<ID>` for an item of another design spec, `<key>#<ID>` in a functional spec, `#<ID>` for the root design spec, and a bare ID for the citing file's own; on read, a relative path stays valid, a short name is valid while it names one design spec, and the built-in `parent#<ID>` is invalid; `parent` can still be a key a functional spec declares. Q360 corrects Q357's "mark is invalid, the agent should fix the reference": a valid read form is not reported. An agent revised this (induced), as a subagent, as R454: the `parent#` example is gone, and a rewritten item is written in the form UC24.17 gives.
 
 ## UC26.8
 
@@ -1894,11 +2034,17 @@ An agent placed this (induced), as a subagent, as a path of UC30, on cyber-sdd#2
 
 Council 2026-12-19, cyber-sdd#289 Q335, the Council's own option O608: "how about taking python, java, or rust approach? The implements declares an alias which the reference can use as the key. then those reference becomes `<key>#<id>`". Read as: a bare ID is local (cyber-sdd#289 Q332 O603); a functional spec's `implements:` declares a key for each file it implements, and `<key>#<ID>` names that file's item; `parent#` stays a built-in key; relative references (cyber-sdd#289 Q331) still work; moving an implemented file rewrites only its path in the `implements:` record, and `<key>#<ID>` references stay as they are. O606 and O607 were not chosen. An agent revised this (induced), as a subagent: each `implements:` key, and each `<key>#<ID>` reference, stays as it is when a path in the record is rewritten.
 
+Council 2026-12-19, the Council's words: "We should make one more rename, changing `<spec>/README.md` to `<spec>/spec.md`." An agent changed, as a subagent, the design spec's file name in the text from `README.md` to `spec.md` (a design spec's `spec.md` in a moved folder); the meaning is unchanged. The files on disk keep their names until the built command moves them.
+
 ## UC30.11
 
 Council 2026-12-19, cyber-sdd#289 Q331 (the words are in the Section entry): "We do support relative references, just like import statement do." with cyber-sdd#289 Q313 O562: "if you move a file, the import statements in other files need to be updated." An agent placed this, as a subagent, as a path of UC30: a relative reference a move would break is rewritten as a relative reference to the same item.
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q331.
+
+Council 2026-12-19, cyber-sdd#289 Q353 O643, with cyber-sdd#289 Q355, Q357, Q360, and Q361. The Council's words: on Q355, "folder path from the project spec folder (`.agents/spec/a/b/` -> `a/b#UC1`)."; on Q360, "they are still valid. What I mean is when adding reference, we write it consistently." and "relative path are valid. short names need to be resolvable, parent is invalid."; on Q361, "parent can be a key name." Read as: a command writes a reference in one form only, `<folder path>#<ID>` for an item of another design spec, `<key>#<ID>` in a functional spec, `#<ID>` for the root design spec, and a bare ID for the citing file's own; on read, a relative path stays valid, a short name is valid while it names one design spec, and the built-in `parent#<ID>` is invalid; `parent` can still be a key a functional spec declares. Q360 corrects Q357's "mark is invalid, the agent should fix the reference": a valid read form is not reported. This supersedes the relative write form of cyber-sdd#289 Q331 for writes. An agent revised this, as a subagent, as R436.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q331, Q313 O562, Q353 O643.
 
 ## R434
 
@@ -1916,6 +2062,8 @@ Council 2026-12-19, cyber-sdd#289 Q343 O622, on cyber-sdd#289 F215, the Council'
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q343 O622.
 
+Council 2026-12-19, the Council's words: "We should make one more rename, changing `<spec>/README.md` to `<spec>/spec.md`." An agent changed, as a subagent, the design spec's file name in the text from `README.md` to `spec.md` (`./child/spec.md#R5` and `../spec.md#R195`); the meaning is unchanged. The files on disk keep their names until the built command moves them.
+
 ## R436
 
 Council 2026-12-19, cyber-sdd#289 Q331 (the words are in the Section entry) with cyber-sdd#289 Q313 O562: a move or rename rewrites each relative reference that would no longer resolve, as an editor updates imports. An agent placed this, as a subagent, from UC30.11 and UC25.7, to check G18, G20, and G21.
@@ -1923,6 +2071,10 @@ Council 2026-12-19, cyber-sdd#289 Q331 (the words are in the Section entry) with
 Approved by the Council 2026-12-19, cyber-sdd#289 Q331.
 
 Council 2026-12-19, cyber-sdd#289 F205, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent rewrote, as a subagent, the reference `R282` to `parent#R282`: a bare ID names an item of the citing file only (R437, cyber-sdd#289 Q332 O603), and an item of the parent is cited `parent#<ID>` (R386), where the space form `parent R295` is no way to write a reference (cyber-sdd#289 Q341 O617). The reference names the same item as before; text and state are otherwise unchanged.
+
+Council 2026-12-19, cyber-sdd#289 Q353 O643, with cyber-sdd#289 Q355, Q357, Q360, and Q361. The Council's words: on Q355, "folder path from the project spec folder (`.agents/spec/a/b/` -> `a/b#UC1`)."; on Q360, "they are still valid. What I mean is when adding reference, we write it consistently." and "relative path are valid. short names need to be resolvable, parent is invalid."; on Q361, "parent can be a key name." Read as: a command writes a reference in one form only, `<folder path>#<ID>` for an item of another design spec, `<key>#<ID>` in a functional spec, `#<ID>` for the root design spec, and a bare ID for the citing file's own; on read, a relative path stays valid, a short name is valid while it names one design spec, and the built-in `parent#<ID>` is invalid; `parent` can still be a key a functional spec declares. Q360 corrects Q357's "mark is invalid, the agent should fix the reference": a valid read form is not reported. This supersedes the relative write form of cyber-sdd#289 Q331 for writes: a relative reference stays valid when read, but a rewrite is written in the one form R472 gives, a path relative to the citing file only for an item of a file that is not a spec or of a functional spec named from a design spec.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q331, Q353 O643, Q360.
 
 ## R437
 
@@ -1936,6 +2088,10 @@ Council 2026-12-19, cyber-sdd#289 Q335, the Council's own option O608: "how abou
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q335 O608.
 
+Council 2026-12-19, cyber-sdd#289 Q353 O643, with cyber-sdd#289 Q355, Q357, Q360, and Q361. The Council's words: on Q355, "folder path from the project spec folder (`.agents/spec/a/b/` -> `a/b#UC1`)."; on Q360, "they are still valid. What I mean is when adding reference, we write it consistently." and "relative path are valid. short names need to be resolvable, parent is invalid."; on Q361, "parent can be a key name." Read as: a command writes a reference in one form only, `<folder path>#<ID>` for an item of another design spec, `<key>#<ID>` in a functional spec, `#<ID>` for the root design spec, and a bare ID for the citing file's own; on read, a relative path stays valid, a short name is valid while it names one design spec, and the built-in `parent#<ID>` is invalid; `parent` can still be a key a functional spec declares. Q360 corrects Q357's "mark is invalid, the agent should fix the reference": a valid read form is not reported. Council 2026-12-19, cyber-sdd#289 Q358, the Council's words: "good question. Maybe o655?" Read as O655: the root design spec is written `#<ID>`, with nothing before the `#`. Tentative: the words lean ("Maybe"), so the next judge round tests it. An agent revised this, as a subagent: the ways to name an item of another spec are the design spec's folder path, `#<ID>` for the root design spec, a key in a functional spec, and a relative reference, no longer `parent#`; a command writes it in the form R472 gives.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q332 O603, Q353 O643.
+
 ## R438
 
 An agent placed this (induced), as a subagent, from UC26.8, UC27.7, and UC30.9, to check G18 and G22: R377, R381, and R415 already have the commands write a child's row and its link to its parent's terms; the Council's direction on cyber-sdd#289 Q317, kept when it retracted O580 (see the Section entry), is that the commands keep them current, so a parent gains its table of children with its first child and loses it with its last, and a moved spec's parent link moves with it.
@@ -1948,11 +2104,15 @@ An agent placed this (induced), as a subagent, from UC26.9, to check G18 and G21
 
 Council 2026-12-19, cyber-sdd#289 F205, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent rewrote, as a subagent, the reference `R282` to `parent#R282`: a bare ID names an item of the citing file only (R437, cyber-sdd#289 Q332 O603), and an item of the parent is cited `parent#<ID>` (R386), where the space form `parent R295` is no way to write a reference (cyber-sdd#289 Q341 O617). The reference names the same item as before; text and state are otherwise unchanged.
 
+Council 2026-12-19, cyber-sdd#289 Q353 O643 and Q358 O655, on the Council's words on Q360, "relative path are valid. short names need to be resolvable, parent is invalid." An agent rewrote, as a subagent, the reference `parent#R282`: the built-in `parent#<ID>` is invalid (R386), and an item of the root design spec is written `#<ID>` (R414). The reference names the same item as before; text and state are otherwise unchanged.
+
 ## R440
 
 An agent placed this (induced), as a subagent, from UC30.10, to check G18 and G22, on cyber-sdd#289 F175 and cyber-sdd#289 Q313 O562: the command line is an editor, and every structural change rewrites every reference that names what moved.
 
 Council 2026-12-19, cyber-sdd#289 Q335, the Council's own option O608: "how about taking python, java, or rust approach? The implements declares an alias which the reference can use as the key. then those reference becomes `<key>#<id>`". Read as: a bare ID is local (cyber-sdd#289 Q332 O603); a functional spec's `implements:` declares a key for each file it implements, and `<key>#<ID>` names that file's item; `parent#` stays a built-in key; relative references (cyber-sdd#289 Q331) still work; moving an implemented file rewrites only its path in the `implements:` record, and `<key>#<ID>` references stay as they are. O606 and O607 were not chosen. An agent revised this (induced), as a subagent: when a path in an `implements:` record is rewritten, its key and each `<key>#<ID>` reference that uses it stay as they are (R445).
+
+Council 2026-12-19, the Council's words: "We should make one more rename, changing `<spec>/README.md` to `<spec>/spec.md`." An agent changed, as a subagent, the design spec's file name in the text from `README.md` to `spec.md` (a design spec's `spec.md` with its folder); the meaning is unchanged. The files on disk keep their names until the built command moves them.
 
 ## R441
 
@@ -1968,6 +2128,8 @@ Council 2026-12-19, cyber-sdd#289 Q333 O599: "q333: o599. it is better for spec-
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q333 O599.
 
+Council 2026-12-19, the Council's words: "We should make one more rename, changing `<spec>/README.md` to `<spec>/spec.md`." An agent changed, as a subagent, the design spec's file name in the text from `README.md` to `spec.md` (a child's `spec.md`); the meaning is unchanged. The files on disk keep their names until the built command moves them.
+
 ## R444
 
 Council 2026-12-19, cyber-sdd#289 Q332, the Council's own option O603: "q332: what I mean is scope. That the system needs to know if a particuler ID has been used. We can review the reference ID to see how to make them unique, e.g. local `UC1`, and relative `../some-spec/readme.md#UC1`". Read as: a bare ID is local, naming an item of the citing spec file; an item of another spec is named by a reference relative to the citing file, `<relative path>#<ID>`, as an import names another module; and the project is the scope the registry covers, knowing every ID used and retired in every spec of the project. O597 and O598 were not chosen. ID uniqueness across the tree (cyber-sdd#289 Q315 O565, V2, R303) is not changed by this decision. An agent placed this, as a subagent, from UC29 and UC18, to check G23 and G18: the registry covers the project, holds every ID in use and retired in each of its spec files, and a command tells from it whether an ID has been used.
@@ -1979,6 +2141,10 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q332 O603.
 Council 2026-12-19, cyber-sdd#289 Q335, the Council's own option O608: "how about taking python, java, or rust approach? The implements declares an alias which the reference can use as the key. then those reference becomes `<key>#<id>`". Read as: a bare ID is local (cyber-sdd#289 Q332 O603); a functional spec's `implements:` declares a key for each file it implements, and `<key>#<ID>` names that file's item; `parent#` stays a built-in key; relative references (cyber-sdd#289 Q331) still work; moving an implemented file rewrites only its path in the `implements:` record, and `<key>#<ID>` references stay as they are. O606 and O607 were not chosen. An agent placed this, as a subagent, as a path of UC24, from G21 and G18, with the Council's example taken from `src/spec/statement.spec.md`'s front matter written as a record.
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q335 O608.
+
+Council 2026-12-19, cyber-sdd#289 Q353 O643, with cyber-sdd#289 Q355, Q357, Q360, and Q361. The Council's words: on Q355, "folder path from the project spec folder (`.agents/spec/a/b/` -> `a/b#UC1`)."; on Q360, "they are still valid. What I mean is when adding reference, we write it consistently." and "relative path are valid. short names need to be resolvable, parent is invalid."; on Q361, "parent can be a key name." Read as: a command writes a reference in one form only, `<folder path>#<ID>` for an item of another design spec, `<key>#<ID>` in a functional spec, `#<ID>` for the root design spec, and a bare ID for the citing file's own; on read, a relative path stays valid, a short name is valid while it names one design spec, and the built-in `parent#<ID>` is invalid; `parent` can still be a key a functional spec declares. Q360 corrects Q357's "mark is invalid, the agent should fix the reference": a valid read form is not reported. An agent revised this, as a subagent, as R445: `parent` is a key only when the record declares it, and `#<ID>` and a relative reference still resolve. The example's path names `spec.md` (the Council 2026-12-19 rename).
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q335 O608, Q361.
 
 ## UC24.13
 
@@ -2000,11 +2166,19 @@ Council 2026-12-19, cyber-sdd#289 Q339 O613, the Council's words: "ok with your 
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q339 O613.
 
+Council 2026-12-19, cyber-sdd#289 Q361, the Council's words: "parent can be a key name." An agent revised this, as a subagent, as R448: `parent` is an ordinary key, still refused unless its path names the root design spec (cyber-sdd#289 Q339 O613).
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q339 O613, Q361.
+
 ## R445
 
 Council 2026-12-19, cyber-sdd#289 Q335, the Council's own option O608: "how about taking python, java, or rust approach? The implements declares an alias which the reference can use as the key. then those reference becomes `<key>#<id>`". Read as: a bare ID is local (cyber-sdd#289 Q332 O603); a functional spec's `implements:` declares a key for each file it implements, and `<key>#<ID>` names that file's item; `parent#` stays a built-in key; relative references (cyber-sdd#289 Q331) still work; moving an implemented file rewrites only its path in the `implements:` record, and `<key>#<ID>` references stay as they are. O606 and O607 were not chosen. An agent placed this, as a subagent, from UC24.12, to check G21.
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q335 O608.
+
+Council 2026-12-19, cyber-sdd#289 Q353 O643, with cyber-sdd#289 Q355, Q357, Q360, and Q361. The Council's words: on Q355, "folder path from the project spec folder (`.agents/spec/a/b/` -> `a/b#UC1`)."; on Q360, "they are still valid. What I mean is when adding reference, we write it consistently." and "relative path are valid. short names need to be resolvable, parent is invalid."; on Q361, "parent can be a key name." Read as: a command writes a reference in one form only, `<folder path>#<ID>` for an item of another design spec, `<key>#<ID>` in a functional spec, `#<ID>` for the root design spec, and a bare ID for the citing file's own; on read, a relative path stays valid, a short name is valid while it names one design spec, and the built-in `parent#<ID>` is invalid; `parent` can still be a key a functional spec declares. Q360 corrects Q357's "mark is invalid, the agent should fix the reference": a valid read form is not reported. This supersedes cyber-sdd#289 Q335 O608's built-in `parent#` key. An agent revised this, as a subagent: `#<ID>` (R414) and a relative reference resolve in a functional spec as elsewhere, and `parent#<ID>` only through a key `parent` the record declares (R386, R448). The example's path names `../../.agents/spec/spec.md` (the Council 2026-12-19 rename to `spec.md`).
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q335 O608, Q361.
 
 ## R446
 
@@ -2030,6 +2204,10 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q339 O613.
 
 Council 2026-12-19, cyber-sdd#289 F220, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: it says what the refusal is, as R447 now does: the check reports the key with its file and line and its outcome is not valid, and a command asked to write it refuses, names the key, and changes no file. It cites UC26.11 and UC32.1. It stays approved: the revision spells out the refusal "the commands do not write it" already made, as every refusal of this spec does, naming what is refused and changing no file.
 
+Council 2026-12-19, cyber-sdd#289 Q361, the Council's words: "parent can be a key name." An agent revised this, as a subagent: a key `parent` is an ordinary key, and the reason "the spec `parent#` names in that file (R414)" is gone with the built-in `parent#`. The limit of cyber-sdd#289 Q339 O613 stays: the key is refused unless its path names the root design spec.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q339 O613, Q361.
+
 ## UC26.10
 
 Council 2026-12-19, cyber-sdd#289 Q342 O619, the Council's words: "ok with your recommendations". Read as: creating, moving, or renaming a design spec folder whose last folder name equals an existing `implements:` key that points to another file is refused, naming the key and its file; which to rename is the agent's call. O620 was not chosen. An agent placed this, as a subagent, as a path of UC26, from G18, G22, and G21, with UC24.14: the key would otherwise name two things in that functional spec.
@@ -2042,6 +2220,8 @@ Council 2026-12-19, cyber-sdd#289 Q342 O619, the Council's words: "ok with your 
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q342 O619.
 
+Council 2026-12-19, the Council's words: "We should make one more rename, changing `<spec>/README.md` to `<spec>/spec.md`." An agent changed, as a subagent, the design spec's file name in the text from `README.md` to `spec.md` (the moved design spec's `spec.md`); the meaning is unchanged. The files on disk keep their names until the built command moves them.
+
 ## R449
 
 Council 2026-12-19, cyber-sdd#289 Q342 O619, the Council's words: "ok with your recommendations". Read as: creating, moving, or renaming a design spec folder whose last folder name equals an existing `implements:` key that points to another file is refused, naming the key and its file; which to rename is the agent's call. O620 was not chosen. An agent placed this, as a subagent, from UC26.10 and UC30.12, to check G21 and G18: the command refuses so R447 keeps holding, and renames neither the folder nor the key.
@@ -2052,13 +2232,19 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q342 O619.
 
 Council 2026-12-19, cyber-sdd#289 F217, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, as a path of UC24, from G21 and G22: nothing said what a bare ID in a verdict record's row names now that a bare ID is local to the citing file (UC24.11, cyber-sdd#289 Q332 O603); it names an item of the spec file the record is recorded beside, the root's `verdicts.md` and a functional spec's `<name>.verdicts.md` alike.
 
+Council 2026-12-19, the Council's words: "We should make one more rename, changing `<spec>/README.md` to `<spec>/spec.md`." An agent changed, as a subagent, the design spec's file name in the text from `README.md` to `spec.md` (the `spec.md` in the same folder); the meaning is unchanged. The files on disk keep their names until the built command moves them.
+
 ## R450
 
 Council 2026-12-19, cyber-sdd#289 F217, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, from UC24.16, to check G21 and G22: a bare ID in a verdict record's row resolves against the spec file the record is recorded beside, as a bare ID written there resolves (R437). R375 and G22 were checked against it: R375 now names both kinds of verdict record and cites this; G22's "`verdicts.md` rows" is left as it is.
 
+Council 2026-12-19, the Council's words: "We should make one more rename, changing `<spec>/README.md` to `<spec>/spec.md`." An agent changed, as a subagent, the design spec's file name in the text from `README.md` to `spec.md` (the `spec.md` in the same folder); the meaning is unchanged. The files on disk keep their names until the built command moves them.
+
 ## UC25.8
 
 Council 2026-12-19, cyber-sdd#289 F221, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, as a path of UC25, from G18 and G20: a statement of a functional spec moves to another functional spec as a design spec's does, with the destination's next ID (R365, the numbering of a functional spec) and every citer rewritten; a functional spec has no path form, so a bare or `<key>#<ID>` citer is rewritten relative to the citing file.
+
+Council 2026-12-19, cyber-sdd#289 Q353 O643, with cyber-sdd#289 Q355, Q357, Q360, and Q361. The Council's words: on Q355, "folder path from the project spec folder (`.agents/spec/a/b/` -> `a/b#UC1`)."; on Q360, "they are still valid. What I mean is when adding reference, we write it consistently." and "relative path are valid. short names need to be resolvable, parent is invalid."; on Q361, "parent can be a key name." Read as: a command writes a reference in one form only, `<folder path>#<ID>` for an item of another design spec, `<key>#<ID>` in a functional spec, `#<ID>` for the root design spec, and a bare ID for the citing file's own; on read, a relative path stays valid, a short name is valid while it names one design spec, and the built-in `parent#<ID>` is invalid; `parent` can still be a key a functional spec declares. Q360 corrects Q357's "mark is invalid, the agent should fix the reference": a valid read form is not reported. Council 2026-12-19, cyber-sdd#289 Q356 O650: a command that needs a key the citing functional spec lacks adds the `implements:` entry and says so. This reverses UC25.10's "the command adds no entry to the citer's `implements:` record on its own". An agent revised this (induced), as a subagent, as R458.
 
 ## UC25.9
 
@@ -2068,6 +2254,10 @@ Council 2026-12-19, cyber-sdd#289 F221, on the Council's instruction of 2026-12-
 
 Council 2026-12-19, cyber-sdd#289 F219, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, as a path of UC25, from G18, G20, and G21: a `<key>#<ID>` citer of a moved statement is rewritten as a reference relative to the citing file, and the command never adds an `implements:` entry on its own.
 
+Council 2026-12-19, cyber-sdd#289 Q356 O650: a command that needs a key the citing functional spec lacks adds the `implements:` entry and says so. This reverses UC25.10's "the command adds no entry to the citer's `implements:` record on its own". An agent revised this, as a subagent: the key citer is rewritten `<key>#<new ID>` through the key declared for the destination, and the command adds that entry when the citer declares none, saying which (R473).
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q356 O650.
+
 ## UC25.11
 
 Council 2026-12-19, cyber-sdd#289 F214, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, as a path of UC25, from G18, G20, and G21: a reference a move rewrites to name an item of the root design spec cannot use the path form of UC24.1, since the root has no folder under `.agents/spec/`; it is written `parent#<ID>` when `parent` names the root from the citing file, and otherwise relative to the citing file. The agent chose `parent#` first, where it names the root, so the command gives one result for one input (R342).
@@ -2076,9 +2266,15 @@ Council 2026-12-19, cyber-sdd#289 Q345 O628, the Council's words: "o628: ok". An
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q345 O628.
 
+Council 2026-12-19, cyber-sdd#289 Q353 O643, with cyber-sdd#289 Q355, Q357, Q360, and Q361. The Council's words: on Q355, "folder path from the project spec folder (`.agents/spec/a/b/` -> `a/b#UC1`)."; on Q360, "they are still valid. What I mean is when adding reference, we write it consistently." and "relative path are valid. short names need to be resolvable, parent is invalid."; on Q361, "parent can be a key name." Read as: a command writes a reference in one form only, `<folder path>#<ID>` for an item of another design spec, `<key>#<ID>` in a functional spec, `#<ID>` for the root design spec, and a bare ID for the citing file's own; on read, a relative path stays valid, a short name is valid while it names one design spec, and the built-in `parent#<ID>` is invalid; `parent` can still be a key a functional spec declares. Q360 corrects Q357's "mark is invalid, the agent should fix the reference": a valid read form is not reported. Council 2026-12-19, cyber-sdd#289 Q358, the Council's words: "good question. Maybe o655?" Read as O655: the root design spec is written `#<ID>`, with nothing before the `#`. Tentative: the words lean ("Maybe"), so the next judge round tests it. This supersedes cyber-sdd#289 Q345 O628. An agent revised this, as a subagent, as R457.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q353 O643.
+
 ## UC25.12
 
 Council 2026-12-19, cyber-sdd#289 F224, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a path of UC25, from G18, G20, and G21: UC24.2 carries a qualified ID's qualifier forward to the bare IDs after it in the same list, so a move that rewrites one item would silently change what the following bare IDs name; the move keeps each of them naming what it named before. G18, G20, and G21 already settle the outcome, so no Council question was raised.
+
+Council 2026-12-19, cyber-sdd#289 Q353 O643, with cyber-sdd#289 Q355, Q357, Q360, and Q361. The Council's words: on Q355, "folder path from the project spec folder (`.agents/spec/a/b/` -> `a/b#UC1`)."; on Q360, "they are still valid. What I mean is when adding reference, we write it consistently." and "relative path are valid. short names need to be resolvable, parent is invalid."; on Q361, "parent can be a key name." Read as: a command writes a reference in one form only, `<folder path>#<ID>` for an item of another design spec, `<key>#<ID>` in a functional spec, `#<ID>` for the root design spec, and a bare ID for the citing file's own; on read, a relative path stays valid, a short name is valid while it names one design spec, and the built-in `parent#<ID>` is invalid; `parent` can still be a key a functional spec declares. Q360 corrects Q357's "mark is invalid, the agent should fix the reference": a valid read form is not reported. Council 2026-12-19, cyber-sdd#289 Q358, the Council's words: "good question. Maybe o655?" Read as O655: the root design spec is written `#<ID>`, with nothing before the `#`. Tentative: the words lean ("Maybe"), so the next judge round tests it. An agent revised the example (induced), as a subagent: R400 moved to the root becomes `#R<new>`, written as UC24.8 says, no longer `../README.md#R<new>`.
 
 ## UC26.11
 
@@ -2092,6 +2288,10 @@ Council 2026-12-19, cyber-sdd#289 Q345 O628, the Council's words: "o628: ok". An
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q345 O628.
 
+Council 2026-12-19, cyber-sdd#289 Q353 O643, with cyber-sdd#289 Q355, Q357, Q360, and Q361. The Council's words: on Q355, "folder path from the project spec folder (`.agents/spec/a/b/` -> `a/b#UC1`)."; on Q360, "they are still valid. What I mean is when adding reference, we write it consistently." and "relative path are valid. short names need to be resolvable, parent is invalid."; on Q361, "parent can be a key name." Read as: a command writes a reference in one form only, `<folder path>#<ID>` for an item of another design spec, `<key>#<ID>` in a functional spec, `#<ID>` for the root design spec, and a bare ID for the citing file's own; on read, a relative path stays valid, a short name is valid while it names one design spec, and the built-in `parent#<ID>` is invalid; `parent` can still be a key a functional spec declares. Q360 corrects Q357's "mark is invalid, the agent should fix the reference": a valid read form is not reported. Council 2026-12-19, cyber-sdd#289 Q358, the Council's words: "good question. Maybe o655?" Read as O655: the root design spec is written `#<ID>`, with nothing before the `#`. Tentative: the words lean ("Maybe"), so the next judge round tests it. This supersedes cyber-sdd#289 Q345 O628. An agent revised this, as a subagent, as R457.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q353 O643.
+
 ## UC32
 
 Council 2026-12-19, cyber-sdd#289 F220, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, from G18 and G21: changing a functional spec's `implements:` record, adding, removing, or re-keying an entry, is a change to a spec that G18 claims and no use case covered. Re-keying rewrites each `<key>#<ID>` reference that used the old key; the agent also counts the test names of the test files the spec lists, which resolve against it (R387), so a re-key leaves none of them invalid.
@@ -2099,6 +2299,8 @@ Council 2026-12-19, cyber-sdd#289 F220, on the Council's instruction of 2026-12-
 Council 2026-12-19, cyber-sdd#289 Q348 O633, the Council's words: "q348: ok." A re-key keeps rewriting the test names of the test files the spec lists, so the Success is set approved; its text is unchanged, and cyber-sdd#289 Q348 O633 is added to its sources. O634 was not chosen.
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q348 O633, for its Success.
+
+Council 2026-12-19, cyber-sdd#289 Q353 O643 and Q358 O655, on the Council's words on Q360, "relative path are valid. short names need to be resolvable, parent is invalid." An agent rewrote, as a subagent, the reference `parent#R282` in the Success: the built-in `parent#<ID>` is invalid (R386), and an item of the root design spec is written `#<ID>` (R414). The reference names the same item as before; text and state are otherwise unchanged.
 
 ## UC32.1
 
@@ -2136,9 +2338,17 @@ Council 2026-12-19, cyber-sdd#289 F220, on the Council's instruction of 2026-12-
 
 Council 2026-12-19, cyber-sdd#289 F222, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this, as a subagent, as a part split from R357 with no change of meaning: the bare `sdd.from` and `sdd.serves` citers in the source spec file, rewritten to `<destination path>#<new ID>` since a bare ID is local (R437), from UC25, cyber-sdd#289 F162, Q316 O567, Q340 O615, and F210. It keeps R357's state, approved (Approved by the Council 2026-12-19, cyber-sdd#289 Q340 O615). On cyber-sdd#289 F214, on the same instruction, an agent added that an item of the root design spec is written as R457 says, since the path form of R337 cannot name the root: this fills a case the path form could not name, and changes no case it could.
 
+Council 2026-12-19, cyber-sdd#289 Q353 O643, with cyber-sdd#289 Q355, Q357, Q360, and Q361. The Council's words: on Q355, "folder path from the project spec folder (`.agents/spec/a/b/` -> `a/b#UC1`)."; on Q360, "they are still valid. What I mean is when adding reference, we write it consistently." and "relative path are valid. short names need to be resolvable, parent is invalid."; on Q361, "parent can be a key name." Read as: a command writes a reference in one form only, `<folder path>#<ID>` for an item of another design spec, `<key>#<ID>` in a functional spec, `#<ID>` for the root design spec, and a bare ID for the citing file's own; on read, a relative path stays valid, a short name is valid while it names one design spec, and the built-in `parent#<ID>` is invalid; `parent` can still be a key a functional spec declares. Q360 corrects Q357's "mark is invalid, the agent should fix the reference": a valid read form is not reported. An agent revised this, as a subagent: the destination is named by its full folder path (R337, R472).
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q340 O615, Q353 O643.
+
 ## R452
 
 Council 2026-12-19, cyber-sdd#289 F222, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this, as a subagent, as a part split from R357 with no change of meaning: the citers, in any spec file, that qualified it by the source spec, rewritten to qualify it by the destination, from UC25, cyber-sdd#289 F142, Q316 O567, and Q340 O615. It keeps R357's state, approved (Approved by the Council 2026-12-19, cyber-sdd#289 Q340 O615). On cyber-sdd#289 F214, on the same instruction, an agent added that an item of the root design spec is written as R457 says, since the path form of R337 cannot name the root: this fills a case the path form could not name, and changes no case it could.
+
+Council 2026-12-19, cyber-sdd#289 Q353 O643, with cyber-sdd#289 Q355, Q357, Q360, and Q361. The Council's words: on Q355, "folder path from the project spec folder (`.agents/spec/a/b/` -> `a/b#UC1`)."; on Q360, "they are still valid. What I mean is when adding reference, we write it consistently." and "relative path are valid. short names need to be resolvable, parent is invalid."; on Q361, "parent can be a key name." Read as: a command writes a reference in one form only, `<folder path>#<ID>` for an item of another design spec, `<key>#<ID>` in a functional spec, `#<ID>` for the root design spec, and a bare ID for the citing file's own; on read, a relative path stays valid, a short name is valid while it names one design spec, and the built-in `parent#<ID>` is invalid; `parent` can still be a key a functional spec declares. Q360 corrects Q357's "mark is invalid, the agent should fix the reference": a valid read form is not reported. An agent revised this, as a subagent: the rewritten citer is written in the form R472 gives, by the destination's folder path, by the bare new ID in a file of the destination, or as R457 says for the root.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q340 O615, Q353 O643.
 
 ## R453
 
@@ -2150,15 +2360,23 @@ Council 2026-12-19, cyber-sdd#289 Q349 O635, the Council's words: "q349: ok." R4
 
 Council 2026-12-19, cyber-sdd#289 F222, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this, as a subagent, as a part split from R357 with no change of meaning: the references the moved statement carries that would no longer resolve from the destination, from UC25.7, cyber-sdd#289 F172, Q313 O562, Q331, and Q340 O615. It keeps R357's state, approved (Approved by the Council 2026-12-19, cyber-sdd#289 Q340 O615). On cyber-sdd#289 F214, on the same instruction, an agent added that an item of the root design spec is written as R457 says, since the path form of R337 cannot name the root: this fills a case the path form could not name, and changes no case it could.
 
+Council 2026-12-19, cyber-sdd#289 Q353 O643, with cyber-sdd#289 Q355, Q357, Q360, and Q361. The Council's words: on Q355, "folder path from the project spec folder (`.agents/spec/a/b/` -> `a/b#UC1`)."; on Q360, "they are still valid. What I mean is when adding reference, we write it consistently." and "relative path are valid. short names need to be resolvable, parent is invalid."; on Q361, "parent can be a key name." Read as: a command writes a reference in one form only, `<folder path>#<ID>` for an item of another design spec, `<key>#<ID>` in a functional spec, `#<ID>` for the root design spec, and a bare ID for the citing file's own; on read, a relative path stays valid, a short name is valid while it names one design spec, and the built-in `parent#<ID>` is invalid; `parent` can still be a key a functional spec declares. Q360 corrects Q357's "mark is invalid, the agent should fix the reference": a valid read form is not reported. This supersedes the relative and path write forms of cyber-sdd#289 Q331 and cyber-sdd#289 Q316 O567 for writes. An agent revised this, as a subagent: an item the moved statement carries that no longer resolves, as a bare ID of the source or a relative reference, is rewritten in the form R472 gives; the `parent#` example is gone, since `parent#` is invalid (R386).
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q340 O615, Q353 O643.
+
 ## R455
 
 Council 2026-12-19, cyber-sdd#289 F222, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this, as a subagent, as a part split from R357 with no change of meaning: the record paragraph of each citing statement whose item was rewritten (parent#R282), and of the moved statement for each item of its own that was rewritten, from UC25, UC25.7, cyber-sdd#289 F122, F172, and Q340 O615. It keeps R357's state, approved (Approved by the Council 2026-12-19, cyber-sdd#289 Q340 O615).
+
+Council 2026-12-19, cyber-sdd#289 Q353 O643 and Q358 O655, on the Council's words on Q360, "relative path are valid. short names need to be resolvable, parent is invalid." An agent rewrote, as a subagent, the reference `parent#R282`: the built-in `parent#<ID>` is invalid (R386), and an item of the root design spec is written `#<ID>` (R414). The reference names the same item as before; text and state are otherwise unchanged.
 
 ## R456
 
 Council 2026-12-19, cyber-sdd#289 F219, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, from UC25.10, to check G18, G20, and G21: a `<key>#<ID>` citer of a moved statement is rewritten as a reference relative to the citing functional spec, and the command adds no `implements:` entry on its own. It is the key half of the "relative and key citers" part cyber-sdd#289 F222 named; the relative half, R453, is approved and this half is new, so the two are kept apart.
 
 Council 2026-12-19, cyber-sdd#289 Q349 O635, the Council's words: "q349: ok." R456 (the key citers) and R453 (the relative citers) stay separate criteria. O636 was not chosen. Text and state unchanged.
+
+Council 2026-12-19, cyber-sdd#289 Q356 O650: a command that needs a key the citing functional spec lacks adds the `implements:` entry and says so. This reverses UC25.10's "the command adds no entry to the citer's `implements:` record on its own". An agent revised this (induced), as a subagent: the key citer is rewritten `<key>#<new ID>` through the key declared for the destination, the entry added as R473 says, no longer as a relative reference.
 
 ## R457
 
@@ -2168,9 +2386,15 @@ Council 2026-12-19, cyber-sdd#289 Q345 O628, the Council's words: "o628: ok". An
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q345 O628.
 
+Council 2026-12-19, cyber-sdd#289 Q353 O643, with cyber-sdd#289 Q355, Q357, Q360, and Q361. The Council's words: on Q355, "folder path from the project spec folder (`.agents/spec/a/b/` -> `a/b#UC1`)."; on Q360, "they are still valid. What I mean is when adding reference, we write it consistently." and "relative path are valid. short names need to be resolvable, parent is invalid."; on Q361, "parent can be a key name." Read as: a command writes a reference in one form only, `<folder path>#<ID>` for an item of another design spec, `<key>#<ID>` in a functional spec, `#<ID>` for the root design spec, and a bare ID for the citing file's own; on read, a relative path stays valid, a short name is valid while it names one design spec, and the built-in `parent#<ID>` is invalid; `parent` can still be a key a functional spec declares. Q360 corrects Q357's "mark is invalid, the agent should fix the reference": a valid read form is not reported. Council 2026-12-19, cyber-sdd#289 Q358, the Council's words: "good question. Maybe o655?" Read as O655: the root design spec is written `#<ID>`, with nothing before the `#`. Tentative: the words lean ("Maybe"), so the next judge round tests it. This supersedes cyber-sdd#289 Q345 O628 (an item of the root written relative to the citing file). An agent revised this, as a subagent: a rewrite that names an item of the root is written in the form R472 gives, `#<ID>` in a design spec's file (R414); `../spec.md#R282` carried into `spec-integrity/registry` becomes `#R282`.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q353 O643.
+
 ## R458
 
 Council 2026-12-19, cyber-sdd#289 F221, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, from UC25.8, to check G18 and G20: a functional spec's statement moves to another functional spec with the destination's next ID (R365) and every citer rewritten, as relative references since a functional spec has no path form.
+
+Council 2026-12-19, cyber-sdd#289 Q353 O643, with cyber-sdd#289 Q355, Q357, Q360, and Q361. The Council's words: on Q355, "folder path from the project spec folder (`.agents/spec/a/b/` -> `a/b#UC1`)."; on Q360, "they are still valid. What I mean is when adding reference, we write it consistently." and "relative path are valid. short names need to be resolvable, parent is invalid."; on Q361, "parent can be a key name." Read as: a command writes a reference in one form only, `<folder path>#<ID>` for an item of another design spec, `<key>#<ID>` in a functional spec, `#<ID>` for the root design spec, and a bare ID for the citing file's own; on read, a relative path stays valid, a short name is valid while it names one design spec, and the built-in `parent#<ID>` is invalid; `parent` can still be a key a functional spec declares. Q360 corrects Q357's "mark is invalid, the agent should fix the reference": a valid read form is not reported. Council 2026-12-19, cyber-sdd#289 Q356 O650: a command that needs a key the citing functional spec lacks adds the `implements:` entry and says so. This reverses UC25.10's "the command adds no entry to the citer's `implements:` record on its own". An agent revised this (induced), as a subagent: citers and carried items are written in the form R472 gives, through a key of the destination or of the citer, added as R473 says, no longer as relative references.
 
 ## R459
 
@@ -2192,9 +2416,15 @@ Council 2026-12-19, cyber-sdd#289 F222, on the Council's instruction of 2026-12-
 
 Council 2026-12-19, cyber-sdd#289 F222, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this, as a subagent, as a part split from R415 with no change of meaning: every other reference the move would leave not resolving, as a `parent#` item in a design spec moved under another parent, rewritten by its path, or as a relative reference by its relative path (R436), from UC30 and cyber-sdd#289 Q313 O562. It keeps R415's state, approved (Approved by the Council 2026-12-19, cyber-sdd#289 Q313 O562). It also carries the example cyber-sdd#289 F210 set. On cyber-sdd#289 F214, on the same instruction, an agent added that an item of the root design spec is written as R457 says, since the path form of R337 cannot name the root: this fills a case the path form could not name, and changes no case it could.
 
+Council 2026-12-19, cyber-sdd#289 Q353 O643, with cyber-sdd#289 Q355, Q357, Q360, and Q361. The Council's words: on Q355, "folder path from the project spec folder (`.agents/spec/a/b/` -> `a/b#UC1`)."; on Q360, "they are still valid. What I mean is when adding reference, we write it consistently." and "relative path are valid. short names need to be resolvable, parent is invalid."; on Q361, "parent can be a key name." Read as: a command writes a reference in one form only, `<folder path>#<ID>` for an item of another design spec, `<key>#<ID>` in a functional spec, `#<ID>` for the root design spec, and a bare ID for the citing file's own; on read, a relative path stays valid, a short name is valid while it names one design spec, and the built-in `parent#<ID>` is invalid; `parent` can still be a key a functional spec declares. Q360 corrects Q357's "mark is invalid, the agent should fix the reference": a valid read form is not reported. An agent revised this, as a subagent: a reference the move would leave not resolving is rewritten in the form R472 gives; the example is a last folder name the new name makes shared, since a `parent#` item is invalid (R386).
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q313 O562, Q353 O643.
+
 ## R464
 
 Council 2026-12-19, cyber-sdd#289 F222, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this, as a subagent, as a part split from R415 with no change of meaning: the record paragraph of each citing statement whose reference was rewritten (parent#R282), from UC30 and cyber-sdd#289 Q313 O562. It keeps R415's state, approved (Approved by the Council 2026-12-19, cyber-sdd#289 Q313 O562).
+
+Council 2026-12-19, cyber-sdd#289 Q353 O643 and Q358 O655, on the Council's words on Q360, "relative path are valid. short names need to be resolvable, parent is invalid." An agent rewrote, as a subagent, the reference `parent#R282`: the built-in `parent#<ID>` is invalid (R386), and an item of the root design spec is written `#<ID>` (R414). The reference names the same item as before; text and state are otherwise unchanged.
 
 ## R465
 
@@ -2203,6 +2433,8 @@ Council 2026-12-19, cyber-sdd#289 F220, on the Council's instruction of 2026-12-
 Council 2026-12-19, cyber-sdd#289 Q348 O633, the Council's words: "q348: ok." A re-key keeps rewriting the test names of the test files the spec lists, so this is set approved; its text is unchanged. O634 was not chosen.
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q348 O633.
+
+Council 2026-12-19, cyber-sdd#289 Q353 O643 and Q358 O655, on the Council's words on Q360, "relative path are valid. short names need to be resolvable, parent is invalid." An agent rewrote, as a subagent, the reference `parent#R282`: the built-in `parent#<ID>` is invalid (R386), and an item of the root design spec is written `#<ID>` (R414). The reference names the same item as before; text and state are otherwise unchanged.
 
 ## R466
 
@@ -2230,8 +2462,90 @@ Council 2026-12-19, cyber-sdd#289 F224, on the Council's instruction of 2026-12-
 
 Council 2026-12-19, cyber-sdd#289 F225 and F226, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this (induced) from a list of the rewrites it covers into the rule they share: any command that adds, rewrites, or drops an item of a reference list keeps every other item naming what it named, with the removal with a successor (R315, and R367's dropped duplicate), the move of a statement (R436, R451 to R458, a relative citer under R453 among them), and an update that adds or removes a reference (R311, R471) as cases. Settled by G18, G20, and G21, as F224 was; no Council question was raised.
 
+Council 2026-12-19, cyber-sdd#289 Q359, the Council's words: "use `..`. It's localization netural." A range is written `R1..R5`; this supersedes cyber-sdd#289 Q284 O494's `R1 to R5`. An agent revised the range `R451 to R458` in its text to `R451..R458`, as a subagent; the meaning is unchanged.
+
 ## R471
 
 Council 2026-12-19, cyber-sdd#289 F226, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), from UC20 and UC20.10, to check G18 and G21: no criterion covered removing a reference a statement carries (R312 covers only one it does not carry); the other items of the list resolve as R470 says.
 
 Council 2026-12-19, cyber-sdd#289 F231, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this (induced): the agent may name the reference in any form that names the item the list holds (R374), and the held item is removed.
+
+## UC24.17
+
+Council 2026-12-19, cyber-sdd#289 Q353 O643, with cyber-sdd#289 Q355, Q357, Q360, and Q361. The Council's words: on Q355, "folder path from the project spec folder (`.agents/spec/a/b/` -> `a/b#UC1`)."; on Q360, "they are still valid. What I mean is when adding reference, we write it consistently." and "relative path are valid. short names need to be resolvable, parent is invalid."; on Q361, "parent can be a key name." Read as: a command writes a reference in one form only, `<folder path>#<ID>` for an item of another design spec, `<key>#<ID>` in a functional spec, `#<ID>` for the root design spec, and a bare ID for the citing file's own; on read, a relative path stays valid, a short name is valid while it names one design spec, and the built-in `parent#<ID>` is invalid; `parent` can still be a key a functional spec declares. Q360 corrects Q357's "mark is invalid, the agent should fix the reference": a valid read form is not reported. This supersedes, for writes, the relative and short write forms of cyber-sdd#289 Q331 and cyber-sdd#289 Q316 O567, and cyber-sdd#289 Q345 O628. An agent placed this, as a subagent, from those decisions, to check G21 and G18.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q353 O643, Q355, Q360.
+
+## R472
+
+Council 2026-12-19, cyber-sdd#289 Q353 O643, with cyber-sdd#289 Q355, Q357, Q360, and Q361. The Council's words: on Q355, "folder path from the project spec folder (`.agents/spec/a/b/` -> `a/b#UC1`)."; on Q360, "they are still valid. What I mean is when adding reference, we write it consistently." and "relative path are valid. short names need to be resolvable, parent is invalid."; on Q361, "parent can be a key name." Read as: a command writes a reference in one form only, `<folder path>#<ID>` for an item of another design spec, `<key>#<ID>` in a functional spec, `#<ID>` for the root design spec, and a bare ID for the citing file's own; on read, a relative path stays valid, a short name is valid while it names one design spec, and the built-in `parent#<ID>` is invalid; `parent` can still be a key a functional spec declares. Q360 corrects Q357's "mark is invalid, the agent should fix the reference": a valid read form is not reported. This supersedes, for writes, the relative and short write forms of cyber-sdd#289 Q331 and cyber-sdd#289 Q316 O567, and cyber-sdd#289 Q345 O628. An agent placed this, as a subagent, from UC24.17, to check G21 and G18. Two cases the decisions did not settle were chosen by the agent with the fewest changes: in a functional spec, an item of the root design spec is written through a key, as every other spec file's item is there, and `#<ID>` is the root's form in a design spec's file; and an item of a functional spec named from a design spec's file is written as a relative path, the only form that names it.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q353 O643, Q355, Q360.
+
+## R473
+
+Council 2026-12-19, cyber-sdd#289 Q356 O650: a command that needs a key the citing functional spec lacks adds the `implements:` entry and says so. This reverses UC25.10's "the command adds no entry to the citer's `implements:` record on its own". An agent placed this, as a subagent, from UC24.17 and UC25.10, to check G21 and G18. The key's name is left to a lower rung: the design spec asks only that the record does not already declare it and that R447 and R448 accept it.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q356 O650.
+
+## UC33
+
+Council 2026-12-19, cyber-sdd#289 Q354 O645, the Council's words: "failure. `check` is using the parser, which is about validating the syntax. The linter/formatter should update the list to remove the duplicate. This includes range form `A1-A5, A3` -> `A1-A5`, `A1-A5, A6` -> `A1-A6`." Read as: a duplicate in a reference list fails the check as a failure of its own kind, an ID a range of the list already covers among them; a format command drops each duplicate and merges an adjacent ID into its range (UC33), written `..` (cyber-sdd#289 Q359). An agent placed this use case, as a subagent; the Trigger and the Success place the Council's words, and the Entry points and Inputs are induced from the other commands.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q354 O645, for the Trigger and the Success.
+
+## UC33.1
+
+Council 2026-12-19, cyber-sdd#289 Q354 O645. An agent placed this (induced), as a subagent, as a failure path of UC33: nothing to format.
+
+## UC33.2
+
+Council 2026-12-19, cyber-sdd#289 Q354 O645. An agent placed this (induced), as a subagent, as a failure path of UC33: a part that names no spec file or folder, as UC23.7.
+
+## UC33.3
+
+Council 2026-12-19, cyber-sdd#289 Q354 O645. An agent placed this (induced), as a subagent, as a failure path of UC33: an item that does not resolve.
+
+## UC33.4
+
+Council 2026-12-19, cyber-sdd#289 Q354 O645. An agent placed this (induced), as a subagent, as a failure path of UC33: a drop or merge that would change what a bare ID after it names, as R470.
+
+## UC33.5
+
+Council 2026-12-19, cyber-sdd#289 Q354 O645. An agent placed this (induced), as a subagent, as a failure path of UC33: a file that cannot be read as statements, as UC23.9.
+
+## UC33.6
+
+Council 2026-12-19, cyber-sdd#289 Q354 O645. An agent placed this (induced), as a subagent, as a failure path of UC33: another writer, as R364.
+
+## UC33.7
+
+Council 2026-12-19, cyber-sdd#289 Q354 O645. An agent placed this (induced), as a subagent, as a failure path of UC33: a failure partway, as R320.
+
+## R474
+
+Council 2026-12-19, cyber-sdd#289 Q354 O645, the Council's words: "failure. `check` is using the parser, which is about validating the syntax. The linter/formatter should update the list to remove the duplicate. This includes range form `A1-A5, A3` -> `A1-A5`, `A1-A5, A6` -> `A1-A6`." Read as: a duplicate in a reference list fails the check as a failure of its own kind, an ID a range of the list already covers among them; a format command drops each duplicate and merges an adjacent ID into its range (UC33), written `..` (cyber-sdd#289 Q359). An agent placed this, as a subagent, from UC33, to check G19 and G18: the format drops each duplicate, the same item as R374 says, and an ID a range covers; its example is written `..` (cyber-sdd#289 Q359).
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q354 O645.
+
+## R475
+
+Council 2026-12-19, cyber-sdd#289 Q354 O645, the Council's words: "failure. `check` is using the parser, which is about validating the syntax. The linter/formatter should update the list to remove the duplicate. This includes range form `A1-A5, A3` -> `A1-A5`, `A1-A5, A6` -> `A1-A6`." Read as: a duplicate in a reference list fails the check as a failure of its own kind, an ID a range of the list already covers among them; a format command drops each duplicate and merges an adjacent ID into its range (UC33), written `..` (cyber-sdd#289 Q359). An agent placed this, as a subagent, from UC33, to check G19 and G18: an adjacent ID is merged into its range, at either end. Overlapping ranges are not covered: the Council's words name an ID beside a range, not two ranges.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q354 O645.
+
+## R476
+
+Council 2026-12-19, cyber-sdd#289 Q354 O645, the Council's words: "failure. `check` is using the parser, which is about validating the syntax. The linter/formatter should update the list to remove the duplicate. This includes range form `A1-A5, A3` -> `A1-A5`, `A1-A5, A6` -> `A1-A6`." Read as: a duplicate in a reference list fails the check as a failure of its own kind, an ID a range of the list already covers among them; a format command drops each duplicate and merges an adjacent ID into its range (UC33), written `..` (cyber-sdd#289 Q359). An agent placed this (induced), as a subagent, from UC33 and UC33.4, to check G18 and G21: what the format keeps names what it named before (R470), with a record paragraph and the all-or-nothing change of R320.
+
+## R477
+
+Council 2026-12-19, cyber-sdd#289 Q354 O645, the Council's words: "failure. `check` is using the parser, which is about validating the syntax. The linter/formatter should update the list to remove the duplicate. This includes range form `A1-A5, A3` -> `A1-A5`, `A1-A5, A6` -> `A1-A6`." Read as: a duplicate in a reference list fails the check as a failure of its own kind, an ID a range of the list already covers among them; a format command drops each duplicate and merges an adjacent ID into its range (UC33), written `..` (cyber-sdd#289 Q359). An agent placed this (induced), as a subagent, from UC33.1, to check G18.
+
+## R478
+
+Council 2026-12-19, cyber-sdd#289 Q354 O645, the Council's words: "failure. `check` is using the parser, which is about validating the syntax. The linter/formatter should update the list to remove the duplicate. This includes range form `A1-A5, A3` -> `A1-A5`, `A1-A5, A6` -> `A1-A6`." Read as: a duplicate in a reference list fails the check as a failure of its own kind, an ID a range of the list already covers among them; a format command drops each duplicate and merges an adjacent ID into its range (UC33), written `..` (cyber-sdd#289 Q359). An agent placed this (induced), as a subagent, from UC33.3, to check G18 and G19: the format judges no reference, and drops an unresolved item only as a duplicate written alike.
+
+## R479
+
+Council 2026-12-19, cyber-sdd#289 Q354 O645, the Council's words: "failure. `check` is using the parser, which is about validating the syntax. The linter/formatter should update the list to remove the duplicate. This includes range form `A1-A5, A3` -> `A1-A5`, `A1-A5, A6` -> `A1-A6`." Read as: a duplicate in a reference list fails the check as a failure of its own kind, an ID a range of the list already covers among them; a format command drops each duplicate and merges an adjacent ID into its range (UC33), written `..` (cyber-sdd#289 Q359). An agent placed this (induced), as a subagent, from UC33.5, to check G18.

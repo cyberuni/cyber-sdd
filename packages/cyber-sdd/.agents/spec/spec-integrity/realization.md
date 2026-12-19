@@ -17,7 +17,8 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 - Every edit is computed in memory and the whole result is checked before any file is written, so a failure found before writing begins leaves every file as it was (R320). The registry is written in the same step (R391).
 - The registry is one JSON file for each project, the folder holding `.agents/spec/` (cyber-sdd#289 Q289 O504, Q290); it sits in that `.agents/spec/` folder. It holds the current statements, the references between them, and the retired IDs, and no other history (G23). It is an interim mechanism until the AIL syntax tree of N18 makes references first-class; then it is removed.
 - The check reads the files, resolves them through the shared resolver, and compares the result with the registry to report each difference with the registry's prior value (R388) and, for an invalid reference, what it resolved to before (R363); it writes nothing to the registry (R398).
-- There is no sync command (cyber-sdd#289 Q294 O536). Each command that changes the spec set first loads the files and the registry through the same resolver; when they differ, it writes into the registry each statement whose references are all valid and retires the IDs the files no longer hold (R394); a statement that still holds an invalid reference keeps its previous registry value, or stays absent when new, until it is repaired (R395, R405), so the registry never holds an invalid reference and a break elsewhere blocks no command, which refuses only as R384 says (cyber-sdd#289 Q303 O539). The first such command in a project creates the registry from the statements whose references are all valid and seeds the retired IDs from the IDs the git history shows removed, as `rules.mjs next-id` reads them now (R396).
+- There is no sync command (cyber-sdd#289 Q294 O536). Each command that changes the spec set first loads the files and the registry through the same resolver; when they differ, it writes into the registry each statement whose references are all valid and retires the IDs the files no longer hold (R394); a statement that still holds an invalid reference keeps its previous registry value, or stays absent when new, until it is repaired (R395), and a statement gone from the files that anything still cites stays in it, marked to be removed, its ID not retired, until nothing cites it (R405, cyber-sdd#289 Q305 O544), so the registry never holds an invalid reference and a break elsewhere blocks no command, which refuses only as R384 says (cyber-sdd#289 Q303 O539). The first such command in a project creates the registry from the statements whose references are all valid and seeds the retired IDs from the IDs the git history shows removed, as `rules.mjs next-id` reads them now (R396).
+- The mark of a statement to be removed is the annotation key `sdd.removing` on the statement's line, not a state (cyber-sdd#289 Q306 O545); the registry carries the same mark for each statement it holds marked (R405, R406). Fan-out for the build: the statement form (`src/spec/statement.spec.md` E19) takes `sdd.removing` as an allowed key, the check reports each marked statement as a warning (R410), and the readiness check (`src/spec/ready.spec.md`) reports a design spec that holds one not ready (R411).
 - The command learns the IDs used before, which it never offers or accepts (R306), from the IDs the registry holds as retired, so it reads no git history on each run.
 - The statements are modeled as the datums of [DNA](https://github.com/cyberuni/dna) (cyber-sdd#289 Q149 O370).
 
@@ -66,7 +67,6 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 - spec-integrity#R345
 - spec-integrity#R348
 - spec-integrity#R349
-- spec-integrity#R350
 - spec-integrity#R351
 - spec-integrity#R353
 - spec-integrity#R354
@@ -80,7 +80,6 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 - spec-integrity#R365
 - spec-integrity#R366
 - spec-integrity#R367
-- spec-integrity#R368
 - spec-integrity#R369
 - spec-integrity#R370
 - spec-integrity#R373
@@ -112,3 +111,9 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 - spec-integrity#R403
 - spec-integrity#R404
 - spec-integrity#R405
+- spec-integrity#R406
+- spec-integrity#R407
+- spec-integrity#R408
+- spec-integrity#R409
+- spec-integrity#R410
+- spec-integrity#R411

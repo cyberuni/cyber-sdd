@@ -11,7 +11,7 @@ Terms K1 to K11 and K13 are in the parent, [SDD](../README.md), and hold here. A
 
 The Council's specs cite each other: a statement names its sources and the statements it serves, and a reference can name a statement that was since removed, renumbered, or replaced. Today an agent edits these references by hand, and nothing stops a write from leaving one pointing at nothing, at itself, or at a removed statement. The check that finds it runs after the write, and on the design specs only, so a broken reference reaches the Council as a failure to chase.
 
-This capability holds the references of the spec set as a complete graph of its statements and the references between them, and a command line through which every creation, reading, update, and deletion of a statement or reference goes, and every creation and removal of a spec file. A write that would leave the graph invalid is refused, and a command checks that the graph is valid. A reference to a removed statement is repaired to cite its successor, which the command knows when it makes the removal. The command is called with direction, as in `delete id X`: it carries out what it is told and keeps the graph valid, and the caller decides what changes and who may change it. References resolve within one project (R385). Until an AIL syntax tree with first-class references replaces it (N18), a registry for each project holds the graph's current state and the IDs retired from it (G23), and no history of statements (N13); each command that changes the spec set first records in it the files' state of each statement whose references are all valid, so it never holds an invalid reference and a break elsewhere blocks no command (UC29). It is built here as an `sdd` feature for now (N12).
+This capability holds the references of the spec set as a complete graph of its statements and the references between them, and a command line through which every creation, reading, update, and deletion of a statement or reference goes, and every creation and removal of a spec file. A write that would leave the graph invalid is refused, and a command checks that the graph is valid. A reference to a removed statement is repaired to cite its successor, which the command knows when it makes the removal. A removal that names no successor while anything still cites the statement marks it to be removed instead; the agent repairs each citer, and a second removal completes it (UC21.12). The command is called with direction, as in `delete id X`: it carries out what it is told and keeps the graph valid, and the caller decides what changes and who may change it. References resolve within one project (R385). Until an AIL syntax tree with first-class references replaces it (N18), a registry for each project holds the graph's current state and the IDs retired from it (G23), and no history of statements (N13); each command that changes the spec set first records in it the files' state of each statement whose references are all valid, so it never holds an invalid reference and a break elsewhere blocks no command (UC29); a statement removed by hand while still cited stays in it, marked to be removed, until nothing cites it (UC29.4). It is built here as an `sdd` feature for now (N12).
 
 ## Goals
 
@@ -21,8 +21,8 @@ This capability holds the references of the spec set as a complete graph of its 
   <!-- ail id: G18; sdd.from: cyber-sdd#289 Q153 O379, Council 2026-12-18, Council 2026-12-19, cyber-sdd#289 Q150, cyber-sdd#289 Q282 O490; sdd.serves: A1, A8 -->
 - G19 (approved) A check command says whether the graph is valid: no reference dangles, no statement cites itself, none cites a removed statement, and no reference list holds the same item twice; and it checks the functional specs (`*.spec.md`) as it does the design specs.
   <!-- ail id: G19; sdd.from: cyber-sdd#289 Q153 O379, Council 2026-12-19, cyber-sdd#289 Q146 O364, cyber-sdd#289 Q150, cyber-sdd#289 Q286 O498; sdd.serves: A1, A8 -->
-- G20 (induced) A reference to a removed statement is repaired: it cites the removed statement's successor, renumbered or replaced, and is dropped only when there is none. The command knows the successor when it makes the removal or renumbering and rewrites the citations then (R282), and the graph keeps no history of it (N13).
-  <!-- ail id: G20; sdd.from: cyber-sdd#289 Q145, cyber-sdd#289 Q151 O374, Council 2026-12-19, cyber-sdd#289 Q155, cyber-sdd#289 Q273 O471; sdd.serves: A1, A8 -->
+- G20 (induced) A reference to a removed statement is repaired: it cites the removed statement's successor, renumbered or replaced. The command knows the successor when it makes the removal or renumbering and rewrites the citations then (R282), and the graph keeps no history of it (N13). When there is no successor and anything still cites the statement, the command marks it to be removed, and the agent repairs each citer before a second removal completes it (UC21.12).
+  <!-- ail id: G20; sdd.from: cyber-sdd#289 Q145, cyber-sdd#289 Q151 O374, Council 2026-12-19, cyber-sdd#289 Q155, cyber-sdd#289 Q273 O471, cyber-sdd#289 Q307 O547; sdd.serves: A1, A8 -->
 - G21 (approved) A reference names what the author means: a feature's design spec can be named by the feature's name, a bare ID that follows a qualified ID in the same reference list names an item of the same spec as that qualified ID (in `session/README.md R42, R43`, R43 is session's R43), and a bare ID that matches more than one file (the citing file and any of its `implements:` files) is refused with a request for a qualifier, never picked silently.
   <!-- ail id: G21; sdd.from: cyber-sdd#289 Q153 O379, cyber-sdd#289 Q152 O378, cyber-sdd#289 Q154 O381, cyber-sdd#289 Q154 O383; sdd.serves: A1, A8 -->
 - G22 (approved) Every reference in the spec set is covered by the graph and none is invalid. The first increment covers the `sdd.from` and `sdd.serves` reference edges and the references outside the spec files that cite a statement's ID, which are the test names that cite criterion IDs, the `verdicts.md` rows, and the realization keys (`<feature>#R<n>` headings and Untraced lines); the other reference kinds (edge-legend cites, qualified IDs in prose, file links, decisions) follow.
@@ -148,8 +148,8 @@ This capability holds the references of the spec set as a complete graph of its 
   <!-- ail sdd.from: G20, G18, cyber-sdd#289 Q265 O454, cyber-sdd#289 Q274 O473 -->
 - Inputs (induced) the statement's ID, and its successor's ID (the one it was replaced by) or the word none.
   <!-- ail sdd.from: G20, G18 -->
-- Success (induced) the statement, its annotation, and its record entry are gone; each `sdd.from` and `sdd.serves` item that cited it now cites the successor, or is dropped when there is none; each citing statement's record entry names the removed ID and what replaced it (R282); each test name, `verdicts.md` row, and realization key outside the spec files that cites it cites the successor too, the row and the key being removed when there is none (R369); and the change is made in every file it touches, or in none when it is refused before any file is written (R320).
-  <!-- ail sdd.from: G20, G18, cyber-sdd#289 Q266 O455, cyber-sdd#289 Q274 O473, cyber-sdd#289 Q278 O484 -->
+- Success (induced) the statement, its annotation, and its record entry are gone and its ID is retired; when a successor is named, each `sdd.from` and `sdd.serves` item that cited it now cites the successor, each citing statement's record entry names the removed ID and what replaced it (R282), and each test name, `verdicts.md` row, and realization key outside the spec files that cites it cites the successor too (R369); when none is named, the removal is made only once nothing cites it (UC21.12), and its own `verdicts.md` row and realization key go with it (R369); and the change is made in every file it touches, or in none when it is refused before any file is written (R320).
+  <!-- ail sdd.from: G20, G18, cyber-sdd#289 Q266 O455, cyber-sdd#289 Q274 O473, cyber-sdd#289 Q278 O484, cyber-sdd#289 Q307 O547 -->
 - Extensions:
   - UC21.1 (induced) the successor named does not resolve, or is the statement being removed, or is itself removed. The command refuses and changes no file.
     <!-- ail id: UC21.1; sdd.from: G20, G18 -->
@@ -163,16 +163,18 @@ This capability holds the references of the spec set as a complete graph of its 
     <!-- ail id: UC21.5; sdd.from: G20, G18 -->
   - UC21.6 (induced) the statement holds others: a use case with its extensions, or a heading over criteria. The command refuses, names what it holds, and changes no file.
     <!-- ail id: UC21.6; sdd.from: G20, G18, cyber-sdd#289 F108 -->
-  - UC21.7 (induced) the removal names no successor and a citing statement has the removed ID as its only `sdd.from` source, so dropping it would leave that statement with no source and break the form (UC18.2). The command refuses, names each such citing statement, and changes no file; the caller then directs a successor, or edits the citing statement first.
-    <!-- ail id: UC21.7; sdd.from: G20, G18, cyber-sdd#289 F106 -->
   - UC21.8 (approved) a citation is a range of IDs and the removed ID lies inside it without being an end, such as R3 in `R1 to R5`. The range is left as it is: it resolves by its two ends (parent R295).
     <!-- ail id: UC21.8; sdd.from: G20, G18, cyber-sdd#289 Q275 O475, cyber-sdd#289 Q279, cyber-sdd#289 Q284 O494 -->
   - UC21.9 (induced) the removal names a successor and a citing list already holds it, as `G20, R282` when G20 is removed with R282 as its successor. The rewrite leaves one item in that list, `R282`.
     <!-- ail id: UC21.9; sdd.from: G20, G18, cyber-sdd#289 F123 -->
   - UC21.10 (induced) a file the change writes was changed by another writer between the command's read and its write. The command writes no file and names the file that changed.
     <!-- ail id: UC21.10; sdd.from: G20, G18, cyber-sdd#289 F124 -->
-  - UC21.11 (approved) the removal names no successor and a test name cites the removed ID. The command refuses, names each such test name, and changes no file; the caller then directs a successor, or renames the test first.
-    <!-- ail id: UC21.11; sdd.from: G20, G18, cyber-sdd#289 Q278 O484, cyber-sdd#289 Q287 O500 -->
+  - UC21.12 (approved) the removal names no successor and something still cites the statement. The command does not remove it: it marks the statement to be removed with the annotation marker `sdd.removing`, which is not a state, so the statement keeps its state; it names every citer and changes no citer. The agent repairs each citer, and a second removal completes it once nothing cites it; the command never completes a removal on its own.
+    <!-- ail id: UC21.12; sdd.from: G20, G18, cyber-sdd#289 Q305 O544, cyber-sdd#289 Q306 O545, cyber-sdd#289 Q307 O547, cyber-sdd#289 Q271 O466 -->
+  - UC21.13 (approved) the agent removes, naming no successor, a statement marked to be removed while a citer of it remains. The command refuses, names each remaining citer, and changes no file; the statement stays marked.
+    <!-- ail id: UC21.13; sdd.from: G20, G18, cyber-sdd#289 Q307 O547 -->
+  - UC21.14 (assumed) the agent decides to keep a statement marked to be removed. The command removes the mark when the agent directs it, and the statement keeps its ID, its state, and its citers.
+    <!-- ail id: UC21.14; sdd.from: G20, G18, cyber-sdd#289 Q307 O547 -->
 
 ### UC22 (induced) — Renumber a statement (A8)
 <!-- ail id: UC22; sdd.from: G20, G18; sdd.serves: G20, G18 -->
@@ -247,6 +249,8 @@ This capability holds the references of the spec set as a complete graph of its 
     <!-- ail id: UC23.14; sdd.from: G19, G22, G23, cyber-sdd#289 Q297 O523, cyber-sdd#289 F153, cyber-sdd#289 F154, cyber-sdd#289 F155 -->
   - UC23.15 (approved) the registry cannot be read, as when it is corrupt. The check names the registry and its outcome is not valid; it still reports each invalid reference the files hold.
     <!-- ail id: UC23.15; sdd.from: G19, G22, G23, cyber-sdd#289 F156, cyber-sdd#289 Q304 O540 -->
+  - UC23.16 (approved) a statement is marked to be removed: in its spec file, by a removal that named no successor (UC21.12), or in the registry, after a hand removal (UC29.4). The check reports it as a warning with each citer that remains, or as ready for the second removal when none remains; the warning by itself leaves the check's outcome valid, so verify passes on it, and a design spec that holds such a statement is not recorded ready.
+    <!-- ail id: UC23.16; sdd.from: G19, G22, G23, cyber-sdd#289 Q305 O544, cyber-sdd#289 Q308 O549 -->
 
 ### UC24 (induced) — Name a reference the way the author means it (A8)
 <!-- ail id: UC24; sdd.from: G21, G18; sdd.serves: G21, G18 -->
@@ -360,8 +364,8 @@ This capability holds the references of the spec set as a complete graph of its 
     <!-- ail id: UC29.2; sdd.from: G23, G18, cyber-sdd#289 F156, cyber-sdd#289 Q304 O540, cyber-sdd#289 Q303 O539 -->
   - UC29.3 (induced) the registry or a file was changed by another writer between the command's read and its write. The command writes nothing and names the file that changed (R364).
     <!-- ail id: UC29.3; sdd.from: G23, G18, cyber-sdd#289 F124 -->
-  - UC29.4 (assumed) a statement the registry keeps at its previous value cites a statement the files no longer hold, or a statement whose references are all valid cites one the registry leaves out. The statement the files no longer hold stays in the registry, its ID not retired, until no statement the registry holds cites it; the statement that cites one left out keeps its previous registry value, or stays absent when it is new, until the statement it cites enters the registry; so the registry never holds an invalid reference.
-    <!-- ail id: UC29.4; sdd.from: G23, G18, cyber-sdd#289 Q303 O539 -->
+  - UC29.4 (approved) a statement the files no longer hold, as after a hand removal, is still cited by a statement in the files or in the registry. The registry keeps it, marked to be removed, and does not retire its ID while anything cites it; once nothing does, the next command retires it as UC29's Success says. So the registry never holds an invalid reference, and the check reports the marked statement with its citers (UC23.16).
+    <!-- ail id: UC29.4; sdd.from: G23, G18, cyber-sdd#289 Q303 O539, cyber-sdd#289 Q305 O544, cyber-sdd#289 Q306 O545 -->
 
 ## Criteria
 
@@ -429,8 +433,8 @@ This capability holds the references of the spec set as a complete graph of its 
 
 - R315 (induced) when an agent removes a statement and names its successor, each `sdd.from` and `sdd.serves` item that cited the removed ID cites the successor instead, as R282 says.
   <!-- ail id: R315; sdd.from: UC21, cyber-sdd#289 F137; sdd.serves: G20, R282 -->
-- R316 (induced) when an agent removes a statement and names no successor, and no citing statement is left with no `sdd.from` source (R350), each `sdd.from` and `sdd.serves` item that cited the removed ID is dropped, as R282 says, and no item citing it remains.
-  <!-- ail id: R316; sdd.from: UC21, cyber-sdd#289 F137; sdd.serves: G20, R282 -->
+- R316 (induced) when an agent removes a statement and names no successor, and nothing cites it (R409), whether it is marked to be removed or not, the command removes it as R317 says and retires its ID, and no item citing it remains; the command drops no citing item itself (R406).
+  <!-- ail id: R316; sdd.from: UC21, cyber-sdd#289 F137, cyber-sdd#289 Q307 O547; sdd.serves: G20, R282 -->
 - R317 (induced) when a statement is removed, its line, its annotation, its record entry, and for an `E` ID of a functional spec the decision-graph edge label that defines it (`src/spec/ids.spec.md` E7) are gone, and each citing statement's record entry gets the paragraph R282 requires.
   <!-- ail id: R317; sdd.from: UC21, cyber-sdd#289 F137, cyber-sdd#289 F161; sdd.serves: G20, G18, R282 -->
 - R318 (induced) after a removal, the check of the graph reports no reference to the removed ID, in any design or functional spec, realization key, verdict row, or test name; a range that spans the ID without ending on it does not cite it (R351).
@@ -445,16 +449,20 @@ This capability holds the references of the spec set as a complete graph of its 
   <!-- ail id: R322; sdd.from: UC18.4, UC20.5, UC21.5, UC22.4, UC25.1, UC27.1, cyber-sdd#289 F108, cyber-sdd#289 F105, cyber-sdd#289 Q278 O484, cyber-sdd#289 Q285 O496, cyber-sdd#289 F150; sdd.serves: G18 -->
 - R349 (induced) when the statement an agent asks to remove, renumber, or move holds others, a use case with its extensions or a heading over criteria, the command refuses, names what it holds, and changes no file.
   <!-- ail id: R349; sdd.from: UC21.6, UC22.7, UC25.4, cyber-sdd#289 F108, cyber-sdd#289 F120, cyber-sdd#289 F105, cyber-sdd#289 Q285 O496, cyber-sdd#289 F150; sdd.serves: G18, G20 -->
-- R350 (induced) when an agent removes a statement and names no successor, and a citing statement has the removed ID as its only `sdd.from` source, the command refuses, names each such citing statement, and changes no file.
-  <!-- ail id: R350; sdd.from: UC21.7, cyber-sdd#289 F106; sdd.serves: G18, G20 -->
 - R351 (approved) when a removed or renumbered ID lies inside a cited range without being an end, the range is left as it is, and the check reports it valid and not a citation of that ID.
   <!-- ail id: R351; sdd.from: UC21.8, UC22.8, cyber-sdd#289 Q275 O475, cyber-sdd#289 Q276 O479, cyber-sdd#289 Q285 O496; sdd.serves: G20, G19 -->
 - R367 (induced) when an agent removes a statement and names its successor, and a list that cited the removed ID already holds the successor, the list holds the successor once after the rewrite, as `G20, R282` becomes `R282` when G20 is removed with R282 as its successor.
   <!-- ail id: R367; sdd.from: UC21.9, cyber-sdd#289 F123; sdd.serves: G20, G18 -->
-- R368 (approved) when an agent removes a statement and names no successor, and a test name cites the removed ID, the command refuses, names each such test name, and changes no file.
-  <!-- ail id: R368; sdd.from: UC21.11, cyber-sdd#289 Q278 O484, cyber-sdd#289 Q287 O500; sdd.serves: G18, G20 -->
 - R369 (induced) when an agent removes a statement, each test name, `verdicts.md` row, and realization key (a `<feature>#R<n>` heading and an Untraced line) that cites its ID cites the successor instead, and a row and a key are removed when no successor is named, in the same all-or-nothing change as the spec files (R320).
   <!-- ail id: R369; sdd.from: UC21, cyber-sdd#289 Q278 O484; sdd.serves: G18, G20, G22 -->
+- R406 (approved) when an agent removes a statement and names no successor while something still cites it, the command does not remove it: it marks the statement to be removed with an annotation marker, leaves its state as it was, names every citer with its kind, file, and line, and changes no citer; it never completes the removal on its own, and a removal that R321 refuses is refused as R321 says.
+  <!-- ail id: R406; sdd.from: UC21.12, cyber-sdd#289 Q305 O544, cyber-sdd#289 Q306 O545, cyber-sdd#289 Q307 O547, cyber-sdd#289 Q271 O466; sdd.serves: G20, G18 -->
+- R407 (approved) when an agent removes, naming no successor, a statement marked to be removed while a citer of it remains, the command refuses, names each remaining citer, and changes no file.
+  <!-- ail id: R407; sdd.from: UC21.13, cyber-sdd#289 Q307 O547; sdd.serves: G18, G20 -->
+- R408 (assumed) when an agent directs the command to keep a statement marked to be removed, the command removes the mark, and the statement keeps its ID, its state, and its citers.
+  <!-- ail id: R408; sdd.from: UC21.14, cyber-sdd#289 Q307 O547; sdd.serves: G18 -->
+- R409 (assumed) a statement's own `verdicts.md` row and realization key do not count as its citers for R406, R407, and R316: they never hold back its removal, and when it is removed with no successor they are removed with it (R369).
+  <!-- ail id: R409; sdd.from: UC21, UC21.12, cyber-sdd#289 Q307 O547; sdd.serves: G18, G22 -->
 
 ### UC22
 
@@ -519,6 +527,10 @@ This capability holds the references of the spec set as a complete graph of its 
   <!-- ail id: R399; sdd.from: UC23.14, cyber-sdd#289 Q297 O523, cyber-sdd#289 F153, cyber-sdd#289 F154, cyber-sdd#289 F155; sdd.serves: G19, G21 -->
 - R400 (approved) when the registry cannot be read, as when it is corrupt, the check names the registry, still reports each invalid reference the files hold, and its outcome is not valid.
   <!-- ail id: R400; sdd.from: UC23.15, cyber-sdd#289 F156, cyber-sdd#289 Q304 O540; sdd.serves: G23, G19 -->
+- R410 (approved) when a statement is marked to be removed, in its spec file (R406) or in the registry (R405), the check reports it as a warning with each citer that remains, with the citer's kind, file, and line, or as ready for the second removal when none remains; the warning by itself does not make the check's outcome not valid, and the repository's verify script passes on it.
+  <!-- ail id: R410; sdd.from: UC23.16, cyber-sdd#289 Q305 O544, cyber-sdd#289 Q306 O545, cyber-sdd#289 Q308 O549; sdd.serves: G19, G23 -->
+- R411 (approved) while a design spec holds a statement marked to be removed, in its file (R406) or in the registry (R405), its readiness (parent K14) is not recorded: the readiness check reports the spec not ready and names each such statement.
+  <!-- ail id: R411; sdd.from: UC23.16, cyber-sdd#289 Q308 O549; sdd.serves: G19 -->
 
 ### UC24
 
@@ -576,9 +588,10 @@ This capability holds the references of the spec set as a complete graph of its 
   <!-- ail id: R396; sdd.from: UC29, cyber-sdd#289 Q295 O520, cyber-sdd#289 Q303 O539; sdd.serves: G23, G20 -->
 - R397 (approved) when the registry cannot be read, as when it is corrupt, a command that changes the spec set refuses, names the registry, and changes no file.
   <!-- ail id: R397; sdd.from: UC29.2, cyber-sdd#289 F156, cyber-sdd#289 Q304 O540; sdd.serves: G23, G18 -->
-- R405 (assumed) when a command brings the registry up to date or creates it, and a statement the registry keeps at its previous value (R395) cites a statement the files no longer hold, that statement stays in the registry and its ID is not retired until no statement the registry holds cites it; and when a statement whose references are all valid cites a statement the registry leaves out, the citing statement keeps its previous registry value, or stays absent when it is new, until the statement it cites enters the registry; so the registry never holds an invalid reference.
-  <!-- ail id: R405; sdd.from: UC29.4, cyber-sdd#289 Q303 O539; sdd.serves: G23, G18 -->
+- R405 (approved) when a command brings the registry up to date and a statement the registry holds is gone from the files while a statement in the files or in the registry still cites it, the registry keeps it, marked to be removed, and does not retire its ID as R394 retires the others; once nothing cites it, the next command that brings the registry up to date retires its ID; so the registry never holds an invalid reference.
+  <!-- ail id: R405; sdd.from: UC29.4, cyber-sdd#289 Q303 O539, cyber-sdd#289 Q305 O544, cyber-sdd#289 Q306 O545; sdd.serves: G23, G18 -->
 
 ## Open questions
 
-- Q305: cyber-sdd#289 Q303 O539 has the registry take the files' state statement by statement and never hold an invalid reference, and two cases need a rule it does not give: a statement the files no longer hold that a statement kept at its previous registry value still cites, and a statement whose references are all valid that cites a statement the registry leaves out (UC29.4, R405). O542 (recommended): the removed statement stays in the registry, its ID not retired, until no statement the registry holds cites it; the citing statement keeps its previous registry value, or stays absent, until the statement it cites enters; so the registry never holds an invalid reference. O543: the registry retires the removed ID and takes the citing statement's files' state at once, so it can hold a reference to an absent or retired statement until the repair, and "never holds an invalid reference" no longer holds for these cases. It is assumed.
+- Q309: cyber-sdd#289 Q307 O547 holds back a removal with no successor while anything cites the statement, and a statement's own `verdicts.md` row and realization key cite its ID (UC21.12, R409). O551 (recommended): they do not count as its citers; they never hold back its removal and go with it (R369). O552: they count as citers, so the agent removes them before the second removal. It is assumed.
+- Q310: cyber-sdd#289 Q307 O547 gives a removal with no successor a first step that marks the statement, and does not say whether the mark can be withdrawn when the agent decides to keep the statement (UC21.14, R408). O553 (recommended): the command removes the mark when the agent directs it, and the statement keeps its ID, its state, and its citers. O554: the mark cannot be withdrawn; the statement stays marked until it is removed. It is assumed.

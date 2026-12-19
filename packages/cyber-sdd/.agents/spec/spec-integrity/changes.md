@@ -22,6 +22,8 @@ Council 2026-12-19, cyber-sdd#289 Q294 O536: there is no sync command; each comm
 
 Council 2026-12-19, cyber-sdd#289 Q303 O539, chosen over the options of Q303: a command refuses only when its write would create an invalid reference it did not find, and R384 stands as written; the registry takes the files' state for each statement whose references are all valid, and a statement that still holds an invalid reference keeps its previous registry value, or is absent when it is new, until it is repaired, so the registry never holds an invalid reference; repairs can go one reference at a time, an unrelated write is not blocked by a break elsewhere, and N14, R335, UC23.4, and R384 stand. O537 (a command refuses only when its result would still hold an invalid reference, R384 dropping its last clause) and O538 (every command refuses while the files hold an invalid reference, and the agent repairs a hand edit by hand) were not chosen. An agent revised the What section, as a subagent: the registry sentence's "first records the files' state in it, and writes it only from a state that holds no invalid reference" now reads that each such command first records in it the files' state of each statement whose references are all valid, so it never holds an invalid reference and a break elsewhere blocks no command.
 
+Council 2026-12-19, cyber-sdd#289 Q305 O544, the Council's own option: "we can introduce a `to-be-remove` state, which is a intermediate state that the skill side should clean up anything that reference to it so the reference can be removed. The cli check should report warning or error when the project has reference in this state." On the second case of Q305 (a statement whose references are all valid citing one the registry leaves out): "I think the second part doesn't exist. Why or how can you reference something not yet exist? You should go create that entry first". O542 and O543 were not chosen. Council 2026-12-19, cyber-sdd#289 Q307 O547: when citers remain, a removal with no successor marks the statement `sdd.removing` and names every citer; the agent repairs each citer; a second removal removes the statement and retires its ID, and refuses while any citer remains; the command never completes a removal on its own (cyber-sdd#289 Q271 O466); a removal with a successor still repoints every citer in one write (R315). It replaces the refusals of UC21.7, UC21.11, and R368 (cyber-sdd#289 Q287 O500). O548 was not chosen. An agent revised the What section, as a subagent: a removal that names no successor while anything still cites the statement marks it to be removed, and the agent repairs each citer before a second removal completes it (UC21.12); and a statement removed by hand while still cited stays in the registry, marked to be removed, until nothing cites it (UC29.4).
+
 ## G17
 
 Council 2026-12-19, an agent placed this (induced) on "the graph needs to be complete".
@@ -59,6 +61,8 @@ An agent placed this (induced) on the Council's decisions cyber-sdd#289 Q145 and
 Council 2026-12-19, cyber-sdd#289 Q155: "We don't need to keep history like that." Added that the command knows the successor when it makes the removal or renumbering and rewrites the citations then, so no history is stored.
 
 Council 2026-12-19, cyber-sdd#289 Q273 O471: the graph stores no history, but the record entries of changes.md are outside the graph and keep naming a removed ID and what replaced it (R282, R317). An agent revised this (induced): it no longer says "no history is stored" but that the graph keeps none (N13), and it cites R282 as the home of the successor rule (cyber-sdd#289 F113).
+
+Council 2026-12-19, cyber-sdd#289 Q307 O547: when citers remain, a removal with no successor marks the statement `sdd.removing` and names every citer; the agent repairs each citer; a second removal removes the statement and retires its ID, and refuses while any citer remains; the command never completes a removal on its own (cyber-sdd#289 Q271 O466); a removal with a successor still repoints every citer in one write (R315). It replaces the refusals of UC21.7, UC21.11, and R368 (cyber-sdd#289 Q287 O500). O548 was not chosen. An agent revised this (induced), as a subagent: the clause "and is dropped only when there is none" is gone; when there is no successor and anything still cites the statement, the command marks it to be removed and the agent repairs each citer before a second removal completes it (UC21.12). It cites the decision in its `sdd.from`.
 
 ## G21
 
@@ -228,6 +232,8 @@ Council 2026-12-19, cyber-sdd#289 Q274 O473: the spec keeps outcomes only and th
 
 Council 2026-12-19, cyber-sdd#289 Q278 O484: a removal also rewrites the test names, `verdicts.md` rows, and realization keys that cite the ID. An agent revised this (induced), as a subagent: the Success says so (R369) and cites R282 for the record paragraph (cyber-sdd#289 F122).
 
+Council 2026-12-19, cyber-sdd#289 Q307 O547: when citers remain, a removal with no successor marks the statement `sdd.removing` and names every citer; the agent repairs each citer; a second removal removes the statement and retires its ID, and refuses while any citer remains; the command never completes a removal on its own (cyber-sdd#289 Q271 O466); a removal with a successor still repoints every citer in one write (R315). It replaces the refusals of UC21.7, UC21.11, and R368 (cyber-sdd#289 Q287 O500). O548 was not chosen. An agent revised its Success (induced), as a subagent: its ID is retired on removal; the successor rewrite applies when a successor is named; when none is named, the removal is made only once nothing cites it (UC21.12), and its own `verdicts.md` row and realization key go with it (R369); the clause "or is dropped when there is none" is gone. An agent removed UC21.7 and UC21.11 under this decision and added UC21.12, UC21.13, and UC21.14; see their entries.
+
 ## UC21.1
 
 An agent placed this (induced), as a subagent, as a failure path of UC21.
@@ -313,6 +319,8 @@ An agent revised this (induced), as a subagent: the Success says the check also 
 An agent revised its Success (induced), as a subagent, on cyber-sdd#289 Q290: the check judges the files as they are when it runs, whatever the registry holds; "not a stored copy" no longer holds now that a registry is stored (G23).
 
 An agent added UC23.14, as a subagent, on cyber-sdd#289 Q297 O523 (duplicate IDs, moved out of R385), and UC23.15 (assumed) on cyber-sdd#289 F156 (a registry that cannot be read).
+
+Council 2026-12-19, cyber-sdd#289 Q308 O549: the check reports each statement marked `sdd.removing` as a warning, with its citers, or as ready for the second removal when none remain; the check's outcome stays valid and verify passes; the spec cannot be recorded ready while any remain. O550 was not chosen. An agent added UC23.16, as a subagent; see its entry.
 
 ## UC23.1
 
@@ -477,6 +485,8 @@ An agent placed this (induced), as a subagent, from UC21, to check G20.
 An agent revised this (induced), as a subagent, on cyber-sdd#289 F106 and F113: a removal that would leave a citing statement with no source is refused (R350), and it serves R282.
 
 An agent revised this (induced), as a subagent, on cyber-sdd#289 F137: it keeps the command's own outcome and links R282 for the rule itself.
+
+Council 2026-12-19, cyber-sdd#289 Q307 O547: when citers remain, a removal with no successor marks the statement `sdd.removing` and names every citer; the agent repairs each citer; a second removal removes the statement and retires its ID, and refuses while any citer remains; the command never completes a removal on its own (cyber-sdd#289 Q271 O466); a removal with a successor still repoints every citer in one write (R315). It replaces the refusals of UC21.7, UC21.11, and R368 (cyber-sdd#289 Q287 O500). O548 was not chosen. An agent revised this (induced), as a subagent: a removal with no successor no longer drops the citing items; the command removes the statement only when nothing cites it (R409), marked or not, and retires its ID, and it drops no citing item itself (R406). R350, which this cited for the sole-source refusal, is removed under the same decision.
 
 ## R317
 
@@ -698,10 +708,6 @@ An agent placed this (induced), as a subagent, as a failure path of UC20, on cyb
 
 An agent placed this (induced), as a subagent, as a failure path of UC21, on cyber-sdd#289 F108: the statement holds others.
 
-## UC21.7
-
-An agent placed this (induced), as a subagent, as a failure path of UC21, on cyber-sdd#289 F106: a removal with no successor can leave a citing statement with no `sdd.from` source, which UC18.2 says breaks the form.
-
 ## UC21.8
 
 An agent placed this (induced), as a subagent, as a failure path of UC21, on cyber-sdd#289 Q275 O475: removing an ID inside a cited range leaves the range, which resolves by its two ends (parent R295) and now covers the IDs that remain.
@@ -779,10 +785,6 @@ An agent placed this (induced), as a subagent, from UC20.6, to check G18, on cyb
 An agent placed this (induced), as a subagent, from UC21.6, to check G18, G20, on cyber-sdd#289 F108.
 
 Council 2026-12-19, cyber-sdd#289 Q285 O496, on cyber-sdd#289 F150: an agent merged R361 (a move, UC25.4) and R371 (a renumbering, UC22.7) into this one, as a subagent, and removed them. Every part was induced, so it stays (induced).
-
-## R350
-
-An agent placed this (induced), as a subagent, from UC21.7, to check G18, G20, on cyber-sdd#289 F106.
 
 ## R351
 
@@ -888,12 +890,6 @@ An agent placed this (induced), as a subagent, as a failure path of UC19, on cyb
 
 An agent placed this (induced), as a subagent, as a failure path of UC21, on cyber-sdd#289 F123: a citer that already cites the successor would otherwise hold a duplicate item.
 
-## UC21.11
-
-An agent placed this (assumed), as a subagent, as a failure path of UC21, on cyber-sdd#289 Q278 O484: the Council said delete also rewrites test names; it did not say what happens to a test name when there is no successor. The command refuses, as UC21.7 does for a sole source. The Council to confirm.
-
-Approved by the Council 2026-12-19, cyber-sdd#289 Q287 O500: it chose the option this statement places, a removal with no successor while a test name cites the ID is refused, naming the tests.
-
 ## UC22.7
 
 An agent placed this (induced), as a subagent, as a failure path of UC22, on cyber-sdd#289 F120: it mirrors UC21.6 and UC25.4.
@@ -983,12 +979,6 @@ An agent placed this (induced), as a subagent, from UC19.3, to check G17, G22, o
 ## R367
 
 An agent placed this (induced), as a subagent, from UC21.9, to check G20, G18, on cyber-sdd#289 F123.
-
-## R368
-
-An agent placed this (induced), as a subagent, from UC21.11, to check G18, G20, on cyber-sdd#289 Q278 O484.
-
-Approved by the Council 2026-12-19, cyber-sdd#289 Q287 O500: it chose the option this statement places, as UC21.11 records.
 
 ## R369
 
@@ -1208,6 +1198,8 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q303 O539, for its Success.
 
 Council 2026-12-19, cyber-sdd#289 Q304 O540, for UC29.2. An agent added UC29.4 (assumed), as a subagent; see its entry.
 
+Council 2026-12-19, cyber-sdd#289 Q305 O544, the Council's own option: "we can introduce a `to-be-remove` state, which is a intermediate state that the skill side should clean up anything that reference to it so the reference can be removed. The cli check should report warning or error when the project has reference in this state." On the second case of Q305 (a statement whose references are all valid citing one the registry leaves out): "I think the second part doesn't exist. Why or how can you reference something not yet exist? You should go create that entry first". O542 and O543 were not chosen. An agent revised UC29.4 to the rule for its first case and set it to approved, as a subagent; see its entry. The second case needs no rule: through the command a reference to a statement that does not exist is refused (R384), so the agent creates that statement first; from a hand edit it is an invalid reference the check reports as any other, and the citing statement stays out of the registry, since the registry never holds an invalid reference (UC29 Success, R395).
+
 ## UC29.1
 
 Council 2026-12-19, cyber-sdd#289 Q294 O536, cyber-sdd#289 Q295 O520, and cyber-sdd#289 Q298 O527: the command refuses while the files hold an invalid reference, and the registry is never written from such a state. An agent placed this, as a subagent, as a failure path of UC29; it carries the rule of the removed UC28.1.
@@ -1233,6 +1225,10 @@ An agent placed this (induced), as a subagent, as a failure path of UC29, on cyb
 ## UC29.4
 
 An agent placed this (assumed), as a subagent, as a failure path of UC29, from cyber-sdd#289 Q303 O539: the decision has the registry take the files' state statement by statement and never hold an invalid reference, but does not say what happens when a statement kept at its previous value cites a statement the files no longer hold, or a statement whose references are all valid cites one the registry leaves out; keeping the removed statement until nothing in the registry cites it, and keeping the citer at its previous value until what it cites enters, keeps the registry free of invalid references. Held for the Council's confirmation as Q305.
+
+Council 2026-12-19, cyber-sdd#289 Q305 O544, the Council's own option: "we can introduce a `to-be-remove` state, which is a intermediate state that the skill side should clean up anything that reference to it so the reference can be removed. The cli check should report warning or error when the project has reference in this state." On the second case of Q305 (a statement whose references are all valid citing one the registry leaves out): "I think the second part doesn't exist. Why or how can you reference something not yet exist? You should go create that entry first". O542 and O543 were not chosen. Council 2026-12-19, cyber-sdd#289 Q306 O545: the mark is an annotation marker, `sdd.removing`, not a sixth state; the statement keeps its state. O546 (a sixth state on the line) was not chosen. An agent revised this, as a subagent, from (assumed) to (approved): it now covers only the first case, a statement the files no longer hold, as after a hand removal, that a statement in the files or the registry still cites; the registry keeps it marked to be removed and does not retire its ID while anything cites it, and the check reports it (UC23.16). The second case is gone: it needs no rule (see UC29). Q305 is answered and removed from Open questions.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q305 O544.
 
 ## R394
 
@@ -1317,3 +1313,61 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q304 O540.
 ## R405
 
 An agent placed this (assumed), as a subagent, from UC29.4, to check G23 and G18, from cyber-sdd#289 Q303 O539: the registry never holds an invalid reference. Held for the Council's confirmation as Q305.
+
+Council 2026-12-19, cyber-sdd#289 Q305 O544, the Council's own option: "we can introduce a `to-be-remove` state, which is a intermediate state that the skill side should clean up anything that reference to it so the reference can be removed. The cli check should report warning or error when the project has reference in this state." On the second case of Q305 (a statement whose references are all valid citing one the registry leaves out): "I think the second part doesn't exist. Why or how can you reference something not yet exist? You should go create that entry first". O542 and O543 were not chosen. Council 2026-12-19, cyber-sdd#289 Q306 O545: the mark is an annotation marker, `sdd.removing`, not a sixth state; the statement keeps its state. O546 (a sixth state on the line) was not chosen. An agent revised this, as a subagent, from (assumed) to (approved): the registry keeps a statement gone from the files while anything in the files or the registry still cites it, marked to be removed, and does not retire its ID as R394 retires the others; the next command that brings the registry up to date after nothing cites it retires the ID. The clause on a statement that cites one the registry leaves out is gone, as the second case needs no rule (see UC29).
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q305 O544.
+
+## UC21.12
+
+Council 2026-12-19, cyber-sdd#289 Q305 O544, the Council's own option: "we can introduce a `to-be-remove` state, which is a intermediate state that the skill side should clean up anything that reference to it so the reference can be removed. The cli check should report warning or error when the project has reference in this state." On the second case of Q305 (a statement whose references are all valid citing one the registry leaves out): "I think the second part doesn't exist. Why or how can you reference something not yet exist? You should go create that entry first". O542 and O543 were not chosen. Council 2026-12-19, cyber-sdd#289 Q306 O545: the mark is an annotation marker, `sdd.removing`, not a sixth state; the statement keeps its state. O546 (a sixth state on the line) was not chosen. Council 2026-12-19, cyber-sdd#289 Q307 O547: when citers remain, a removal with no successor marks the statement `sdd.removing` and names every citer; the agent repairs each citer; a second removal removes the statement and retires its ID, and refuses while any citer remains; the command never completes a removal on its own (cyber-sdd#289 Q271 O466); a removal with a successor still repoints every citer in one write (R315). It replaces the refusals of UC21.7, UC21.11, and R368 (cyber-sdd#289 Q287 O500). O548 was not chosen. An agent placed this, as a subagent, as a path of UC21 that does not reach its goal at once: a removal with no successor while something cites the statement marks it to be removed with `sdd.removing` and names every citer, and a second removal completes it once the agent has repaired each citer. It replaces UC21.7 and UC21.11.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q305 O544, cyber-sdd#289 Q306 O545, and cyber-sdd#289 Q307 O547.
+
+## UC21.13
+
+Council 2026-12-19, cyber-sdd#289 Q307 O547: when citers remain, a removal with no successor marks the statement `sdd.removing` and names every citer; the agent repairs each citer; a second removal removes the statement and retires its ID, and refuses while any citer remains; the command never completes a removal on its own (cyber-sdd#289 Q271 O466); a removal with a successor still repoints every citer in one write (R315). It replaces the refusals of UC21.7, UC21.11, and R368 (cyber-sdd#289 Q287 O500). O548 was not chosen. An agent placed this, as a subagent, as a failure path of UC21: the second removal is refused while a citer remains.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q307 O547.
+
+## UC21.14
+
+An agent placed this (assumed), as a subagent, as a path of UC21, from cyber-sdd#289 Q307 O547: the decision adds a first step that marks a statement to be removed, and does not say whether the mark can be withdrawn; with no way to withdraw it, a statement the agent decides to keep would stay marked, and its spec could not be recorded ready (R411). Held for the Council's confirmation as Q310.
+
+## UC23.16
+
+Council 2026-12-19, cyber-sdd#289 Q305 O544, the Council's own option: "we can introduce a `to-be-remove` state, which is a intermediate state that the skill side should clean up anything that reference to it so the reference can be removed. The cli check should report warning or error when the project has reference in this state." On the second case of Q305 (a statement whose references are all valid citing one the registry leaves out): "I think the second part doesn't exist. Why or how can you reference something not yet exist? You should go create that entry first". O542 and O543 were not chosen. Council 2026-12-19, cyber-sdd#289 Q308 O549: the check reports each statement marked `sdd.removing` as a warning, with its citers, or as ready for the second removal when none remain; the check's outcome stays valid and verify passes; the spec cannot be recorded ready while any remain. O550 was not chosen. An agent placed this, as a subagent, as a path of UC23: a statement marked to be removed, in its spec file or in the registry after a hand removal, is reported as a warning with its citers, or as ready for the second removal when none remain, the outcome stays valid and verify passes, and a design spec that holds one is not recorded ready.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q305 O544 and cyber-sdd#289 Q308 O549.
+
+## R406
+
+Council 2026-12-19, cyber-sdd#289 Q305 O544, the Council's own option: "we can introduce a `to-be-remove` state, which is a intermediate state that the skill side should clean up anything that reference to it so the reference can be removed. The cli check should report warning or error when the project has reference in this state." On the second case of Q305 (a statement whose references are all valid citing one the registry leaves out): "I think the second part doesn't exist. Why or how can you reference something not yet exist? You should go create that entry first". O542 and O543 were not chosen. Council 2026-12-19, cyber-sdd#289 Q306 O545: the mark is an annotation marker, `sdd.removing`, not a sixth state; the statement keeps its state. O546 (a sixth state on the line) was not chosen. Council 2026-12-19, cyber-sdd#289 Q307 O547: when citers remain, a removal with no successor marks the statement `sdd.removing` and names every citer; the agent repairs each citer; a second removal removes the statement and retires its ID, and refuses while any citer remains; the command never completes a removal on its own (cyber-sdd#289 Q271 O466); a removal with a successor still repoints every citer in one write (R315). It replaces the refusals of UC21.7, UC21.11, and R368 (cyber-sdd#289 Q287 O500). O548 was not chosen. An agent placed this, as a subagent, from UC21.12, to check G20 and G18. It names the mark by what it is, an annotation marker and not a state, and leaves the marker's name, `sdd.removing`, to UC21.12 and realization.md (V7). Its last clause keeps approved R321: cyber-sdd#289 Q307 O547 names the refusals it replaces (UC21.7, UC21.11, R368), and R321 is not among them, so a removal whose ID ends a cited range is still refused as R321 says.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q305 O544, cyber-sdd#289 Q306 O545, and cyber-sdd#289 Q307 O547.
+
+## R407
+
+Council 2026-12-19, cyber-sdd#289 Q307 O547: when citers remain, a removal with no successor marks the statement `sdd.removing` and names every citer; the agent repairs each citer; a second removal removes the statement and retires its ID, and refuses while any citer remains; the command never completes a removal on its own (cyber-sdd#289 Q271 O466); a removal with a successor still repoints every citer in one write (R315). It replaces the refusals of UC21.7, UC21.11, and R368 (cyber-sdd#289 Q287 O500). O548 was not chosen. An agent placed this, as a subagent, from UC21.13, to check G18 and G20.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q307 O547.
+
+## R408
+
+An agent placed this (assumed), as a subagent, from UC21.14, to check G18, from cyber-sdd#289 Q307 O547: the decision does not say whether a mark can be withdrawn. Held for the Council's confirmation as Q310.
+
+## R409
+
+An agent placed this (assumed), as a subagent, from UC21 and UC21.12, to check G18 and G22, from cyber-sdd#289 Q307 O547: the read lists a statement's `verdicts.md` row and realization key among its citers (R307), and the decision holds back a removal with no successor while any citer remains; read literally, a statement's own records would hold back its own removal. The statement's own records go with it, as R369 already removes them when no successor is named. Held for the Council's confirmation as Q309.
+
+## R410
+
+Council 2026-12-19, cyber-sdd#289 Q305 O544, the Council's own option: "we can introduce a `to-be-remove` state, which is a intermediate state that the skill side should clean up anything that reference to it so the reference can be removed. The cli check should report warning or error when the project has reference in this state." On the second case of Q305 (a statement whose references are all valid citing one the registry leaves out): "I think the second part doesn't exist. Why or how can you reference something not yet exist? You should go create that entry first". O542 and O543 were not chosen. Council 2026-12-19, cyber-sdd#289 Q306 O545: the mark is an annotation marker, `sdd.removing`, not a sixth state; the statement keeps its state. O546 (a sixth state on the line) was not chosen. Council 2026-12-19, cyber-sdd#289 Q308 O549: the check reports each statement marked `sdd.removing` as a warning, with its citers, or as ready for the second removal when none remain; the check's outcome stays valid and verify passes; the spec cannot be recorded ready while any remain. O550 was not chosen. An agent placed this, as a subagent, from UC23.16, to check G19 and G23.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q305 O544, cyber-sdd#289 Q306 O545, and cyber-sdd#289 Q308 O549.
+
+## R411
+
+Council 2026-12-19, cyber-sdd#289 Q308 O549: the check reports each statement marked `sdd.removing` as a warning, with its citers, or as ready for the second removal when none remain; the check's outcome stays valid and verify passes; the spec cannot be recorded ready while any remain. O550 was not chosen. An agent placed this, as a subagent, from UC23.16, to check G19.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q308 O549.

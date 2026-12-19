@@ -24,6 +24,10 @@ Council 2026-12-19, cyber-sdd#289 Q303 O539, chosen over the options of Q303: a 
 
 Council 2026-12-19, cyber-sdd#289 Q305 O544, the Council's own option: "we can introduce a `to-be-remove` state, which is a intermediate state that the skill side should clean up anything that reference to it so the reference can be removed. The cli check should report warning or error when the project has reference in this state." On the second case of Q305 (a statement whose references are all valid citing one the registry leaves out): "I think the second part doesn't exist. Why or how can you reference something not yet exist? You should go create that entry first". O542 and O543 were not chosen. Council 2026-12-19, cyber-sdd#289 Q307 O547: when citers remain, a removal with no successor marks the statement `sdd.removing` and names every citer; the agent repairs each citer; a second removal removes the statement and retires its ID, and refuses while any citer remains; the command never completes a removal on its own (cyber-sdd#289 Q271 O466); a removal with a successor still repoints every citer in one write (R315). It replaces the refusals of UC21.7, UC21.11, and R368 (cyber-sdd#289 Q287 O500). O548 was not chosen. An agent revised the What section, as a subagent: a removal that names no successor while anything still cites the statement marks it to be removed, and the agent repairs each citer before a second removal completes it (UC21.12); and a statement removed by hand while still cited stays in the registry, marked to be removed, until nothing cites it (UC29.4).
 
+Council 2026-12-19, cyber-sdd#289 Q313 O562: "split is a must. That's why we talk about scope." and "yes, the split needs to be taken cared by the cli, so that reference can be updated. Essentially we are bulding an editor. just like vscode, if you move a file, the import statements in other files need to be updated." Read as: design specs may nest to any depth under the project, a design spec may have children of its own, and the commands, the check, and the spec's validation handle the nested tree; the command line is an editor, and every structural change (a statement moved, a spec file or folder created, moved, or renamed) rewrites every reference that names what moved, as an editor updates imports. cyber-sdd#289 Q301 O532's split stands. O559 (do not split), O560 (sibling folders), and O561 (change the tools before the build) were not chosen. An agent revised the What section, as a subagent: it says design specs nest to any depth under the project (R413) and the command line works as an editor, each structural change rewriting every reference that names what moved (UC25, UC26, UC30).
+
+Council 2026-12-19, cyber-sdd#289 Q314 O563: the nesting rules go in the spec now; the split of this spec itself, into a reference-resolution child and an interim-registry child (cyber-sdd#289 Q301 O532), is made with the built commands as their first real use (UC26 to create each child, UC25 to move each statement), and the README stays whole until then. O564 was not chosen. No statement places it: it is a step of the build, recorded as a design note in realization.md, since a criterion that names this spec's own split would be a task (V8).
+
 ## G17
 
 Council 2026-12-19, an agent placed this (induced) on "the graph needs to be complete".
@@ -368,6 +372,8 @@ An agent revised its Entry points (induced), as a subagent, on cyber-sdd#289 F14
 
 An agent added UC24.7 (induced), as a subagent, on cyber-sdd#289 F152: an item whose part after the `#` is a number is an issue or pull request reference, told apart by its form.
 
+Council 2026-12-19, cyber-sdd#289 Q316 O567: a reference names a nested design spec as `<path>#<ID>`, the path under `.agents/spec/` (as `spec-integrity/registry#R394`); the last folder name alone suffices when no other design spec of the project shares it, and is otherwise refused with the candidates named, as R340 says; `parent` means the nearest design spec above the citing file. O568 was not chosen. An agent revised its Trigger (induced), as a subagent: an agent writes a reference by a design spec's path or folder name, no longer by a feature's name.
+
 ## UC24.1
 
 An agent placed this (induced), as a subagent, as a failure path of UC24.
@@ -379,6 +385,10 @@ Council 2026-12-19, cyber-sdd#289 Q277 O480: a feature-qualified ID is written `
 An agent revised this (induced), as a subagent, on cyber-sdd#289 F139: it cited parent R286, which is about `sdd.serves` and does not define realization keys; it now cites parent R195 (the citation ID keys a criterion's realization) and R254 (the realization's sections and untraced list).
 
 An agent revised this (induced), as a subagent, on cyber-sdd#289 F152: the item is a feature reference only when the part after the `#` is a statement ID; a number there makes it an issue or pull request reference (UC24.7).
+
+Council 2026-12-19, cyber-sdd#289 Q316 O567: a reference names a nested design spec as `<path>#<ID>`, the path under `.agents/spec/` (as `spec-integrity/registry#R394`); the last folder name alone suffices when no other design spec of the project shares it, and is otherwise refused with the candidates named, as R340 says; `parent` means the nearest design spec above the citing file. O568 was not chosen. An agent revised this, as a subagent, from (induced) to (approved): the item is written `<path>#<ID>`, the path being the design spec's folder under `.agents/spec/` at any depth, and the last folder name alone names the same design spec when no other design spec of the project has a folder of that name; it no longer says `<feature>#<ID>` with the feature a folder directly under `.agents/spec/`.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q316 O567.
 
 ## UC24.2
 
@@ -400,6 +410,10 @@ Council 2026-12-19, cyber-sdd#289 Q277 O480. An agent revised this (induced), as
 
 An agent revised this (induced), as a subagent, on cyber-sdd#289 F152: the refusal applies only when the part after the `#` is a statement ID, so `cyber-sdd#289` is not refused as a feature with no folder.
 
+Council 2026-12-19, cyber-sdd#289 Q316 O567: a reference names a nested design spec as `<path>#<ID>`, the path under `.agents/spec/` (as `spec-integrity/registry#R394`); the last folder name alone suffices when no other design spec of the project shares it, and is otherwise refused with the candidates named, as R340 says; `parent` means the nearest design spec above the citing file. O568 was not chosen. An agent revised this, as a subagent, from (induced) to (approved): the path before the `#` names no design spec of the project, or is a last folder name that more than one design spec of the project has, in place of a feature that matches no feature folder or more than one.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q316 O567.
+
 ## R303
 
 An agent placed this (induced), as a subagent, from UC18, to check G18, G17.
@@ -407,6 +421,8 @@ An agent placed this (induced), as a subagent, from UC18, to check G18, G17.
 An agent revised this (induced), as a subagent, on cyber-sdd#289 F110: "the next free ID of the spec's family" now says the intended reading, the next number of the ID's prefix after the highest it ever had in the parent spec and its children, with a removed ID not reused (V2, V3), as `rules.mjs next-id` allocates (src/spec/ids.ts).
 
 An agent revised this (induced), as a subagent, on cyber-sdd#289 F129 and Q279 (c): it says it covers a design spec (R365 covers a functional spec), replaces "made in one change" with the outcome that one command run writes all three or none, and drops "(so a removed ID is not reused)". That reason is kept here: counting the highest ID ever had means a removed ID is not reused.
+
+Council 2026-12-19, cyber-sdd#289 Q315 O565: statement IDs are unique across the project's whole tree of design specs, extending the rule for the root spec and its children. O566 was not chosen. An agent revised this (induced), as a subagent: the next ID is one past the highest its prefix ever had in the project's tree of design specs (R385), no longer in the parent spec and its children.
 
 ## R304
 
@@ -524,6 +540,8 @@ Council 2026-12-19, cyber-sdd#289 Q285 O496, on cyber-sdd#289 F150: each repeate
 
 Council 2026-12-19, cyber-sdd#289 Q296 O521: the merged R320 stays induced. An agent revised this (induced), as a subagent, on cyber-sdd#289 F165: the all-or-nothing rule now covers every command that writes more than one file, a creation, an update, and a spec file's creation or removal as well as a removal, a renumbering, and a move, with the registry among the files; the registry holds at most the files' state recorded before the change (R394). It now cites UC18.8, UC20.8, UC26.5, and UC27.4.
 
+Council 2026-12-19, cyber-sdd#289 Q313 O562: "split is a must. That's why we talk about scope." and "yes, the split needs to be taken cared by the cli, so that reference can be updated. Essentially we are bulding an editor. just like vscode, if you move a file, the import statements in other files need to be updated." Read as: design specs may nest to any depth under the project, a design spec may have children of its own, and the commands, the check, and the spec's validation handle the nested tree; the command line is an editor, and every structural change (a statement moved, a spec file or folder created, moved, or renamed) rewrites every reference that names what moved, as an editor updates imports. cyber-sdd#289 Q301 O532's split stands. O559 (do not split), O560 (sibling folders), and O561 (change the tools before the build) were not chosen. An agent revised this (induced), as a subagent: the commands it covers include the move of a spec file or folder (UC30.6).
+
 ## R321
 
 An agent placed this (induced), as a subagent, from UC21.3, to check G20.
@@ -541,6 +559,8 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q270 O464, Q285 O496.
 An agent placed this (induced), as a subagent, from UC21.5, to check G18.
 
 Council 2026-12-19, cyber-sdd#289 Q285 O496, on cyber-sdd#289 F150: an agent merged R346 (UC18.4), R347 (UC20.5), R352 (UC22.4), R358 (UC25.1), and R382 (UC27.1) into this one, as a subagent, and removed them: a command that names an item that does not exist says which and changes no file. R358's note that a missing destination can be created first through the command (R377) is kept. Every part was induced, so it stays (induced).
+
+Council 2026-12-19, cyber-sdd#289 Q313 O562: "split is a must. That's why we talk about scope." and "yes, the split needs to be taken cared by the cli, so that reference can be updated. Essentially we are bulding an editor. just like vscode, if you move a file, the import statements in other files need to be updated." Read as: design specs may nest to any depth under the project, a design spec may have children of its own, and the commands, the check, and the spec's validation handle the nested tree; the command line is an editor, and every structural change (a statement moved, a spec file or folder created, moved, or renamed) rewrites every reference that names what moved, as an editor updates imports. cyber-sdd#289 Q301 O532's split stands. O559 (do not split), O560 (sibling folders), and O561 (change the tools before the build) were not chosen. An agent revised this (induced), as a subagent: the items that may not exist include a spec file or folder to move (UC30.1).
 
 ## R323
 
@@ -636,6 +656,10 @@ An agent revised this (induced), as a subagent, on cyber-sdd#289 F139: it cited 
 
 An agent revised this (induced), as a subagent, on cyber-sdd#289 F152: the item is a feature reference only when the part after the `#` is a statement ID (R401 holds the issue form).
 
+Council 2026-12-19, cyber-sdd#289 Q316 O567: a reference names a nested design spec as `<path>#<ID>`, the path under `.agents/spec/` (as `spec-integrity/registry#R394`); the last folder name alone suffices when no other design spec of the project shares it, and is otherwise refused with the candidates named, as R340 says; `parent` means the nearest design spec above the citing file. O568 was not chosen. An agent revised this, as a subagent, from (induced) to (approved), as UC24.1: `<path>#<ID>` at any depth, and the last folder name alone when no other design spec of the project has it.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q316 O567.
+
 ## R338
 
 An agent placed this (induced), as a subagent, from UC24.2, to check G21.
@@ -657,6 +681,10 @@ Council 2026-12-19, cyber-sdd#289 Q277 O480. An agent revised this (induced), as
 An agent revised this (induced), as a subagent, on cyber-sdd#289 F139: `parent` is not refused as a feature that matches no folder; it names the parent design spec (R386).
 
 An agent revised this (induced), as a subagent, on cyber-sdd#289 F152: the refusal applies only when the part after the `#` is a statement ID.
+
+Council 2026-12-19, cyber-sdd#289 Q316 O567: a reference names a nested design spec as `<path>#<ID>`, the path under `.agents/spec/` (as `spec-integrity/registry#R394`); the last folder name alone suffices when no other design spec of the project shares it, and is otherwise refused with the candidates named, as R340 says; `parent` means the nearest design spec above the citing file. O568 was not chosen. An agent revised this, as a subagent, from (induced) to (approved), as UC24.4: a path that names no design spec, or a last folder name more than one design spec has, is refused with the candidates named; `parent` names a design spec (R386, R414).
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q316 O567.
 
 ## R341
 
@@ -750,6 +778,8 @@ An agent revised this (induced), as a subagent: the Success adds the record para
 
 An agent revised its Success (induced), as a subagent, on cyber-sdd#289 F162: a bare citation that would no longer resolve after the move, as one in the source when the destination is its sibling, is rewritten to `<destination feature>#<ID>`.
 
+Council 2026-12-19, cyber-sdd#289 Q315 O565: statement IDs are unique across the project's whole tree of design specs, extending the rule for the root spec and its children. O566 was not chosen. Council 2026-12-19, cyber-sdd#289 Q316 O567: a reference names a nested design spec as `<path>#<ID>`, the path under `.agents/spec/` (as `spec-integrity/registry#R394`); the last folder name alone suffices when no other design spec of the project shares it, and is otherwise refused with the candidates named, as R340 says; `parent` means the nearest design spec above the citing file. O568 was not chosen. An agent revised its Trigger and Success (induced), as a subagent: the statement moves to another design spec of the project's tree (R385), no longer of the same family; and a bare citation that would no longer resolve now names the destination by its path, `<destination path>#<ID>` (UC24.1), no longer `<destination feature>#<ID>`.
+
 ## UC25.1
 
 An agent placed this (induced), as a subagent, as a failure path of UC25, on cyber-sdd#289 F105.
@@ -759,6 +789,8 @@ Council 2026-12-19, cyber-sdd#289 Q278 O484. An agent revised this (induced), as
 ## UC25.2
 
 An agent placed this (induced), as a subagent, as a failure path of UC25, on cyber-sdd#289 F105.
+
+Council 2026-12-19, cyber-sdd#289 Q315 O565: statement IDs are unique across the project's whole tree of design specs, extending the rule for the root spec and its children. O566 was not chosen. An agent revised this (induced), as a subagent: the move is refused when the destination is not a design spec of the source's project tree (R385), no longer when it is not in the same family.
 
 ## UC25.3
 
@@ -822,9 +854,13 @@ An agent revised this (induced), as a subagent, on cyber-sdd#289 F142: it names 
 
 An agent revised this (induced), as a subagent, on cyber-sdd#289 F162: a bare item that would no longer resolve after the move, as one in the source when the destination is its sibling, is rewritten to `<destination feature>#<ID>`.
 
+Council 2026-12-19, cyber-sdd#289 Q315 O565: statement IDs are unique across the project's whole tree of design specs, extending the rule for the root spec and its children. O566 was not chosen. Council 2026-12-19, cyber-sdd#289 Q316 O567: a reference names a nested design spec as `<path>#<ID>`, the path under `.agents/spec/` (as `spec-integrity/registry#R394`); the last folder name alone suffices when no other design spec of the project shares it, and is otherwise refused with the candidates named, as R340 says; `parent` means the nearest design spec above the citing file. O568 was not chosen. An agent revised this (induced), as a subagent, as UC25: another design spec of its project's tree (R385), and `<destination path>#<ID>` (R337).
+
 ## R359
 
 An agent placed this (induced), as a subagent, from UC25.2, to check G18, on cyber-sdd#289 F105.
+
+Council 2026-12-19, cyber-sdd#289 Q315 O565: statement IDs are unique across the project's whole tree of design specs, extending the rule for the root spec and its children. O566 was not chosen. An agent revised this (induced), as a subagent, as UC25.2.
 
 ## N16
 
@@ -926,6 +962,8 @@ Council 2026-12-19, cyber-sdd#289 Q282 O490, on cyber-sdd#289 F145: the command 
 
 An agent added UC26.5 (induced), as a subagent, on cyber-sdd#289 F165: creating a spec file writes more than one file, the parent's table and the registry among them, so R320's all-or-nothing rule covers it.
 
+Council 2026-12-19, cyber-sdd#289 Q313 O562: "split is a must. That's why we talk about scope." and "yes, the split needs to be taken cared by the cli, so that reference can be updated. Essentially we are bulding an editor. just like vscode, if you move a file, the import statements in other files need to be updated." Read as: design specs may nest to any depth under the project, a design spec may have children of its own, and the commands, the check, and the spec's validation handle the nested tree; the command line is an editor, and every structural change (a statement moved, a spec file or folder created, moved, or renamed) rewrites every reference that names what moved, as an editor updates imports. cyber-sdd#289 Q301 O532's split stands. O559 (do not split), O560 (sibling folders), and O561 (change the tools before the build) were not chosen. An agent revised its Inputs (induced), as a subagent: the parent spec a child belongs to can be any design spec of the project's tree (R413).
+
 ## UC26.1
 
 An agent placed this (induced), as a subagent, as a failure path of UC26, on cyber-sdd#289 Q278 O484: the file or folder exists.
@@ -966,6 +1004,8 @@ An agent revised this (induced), as a subagent, on cyber-sdd#289 Q290: the files
 
 UC28.4 was removed with UC28 (cyber-sdd#289 Q294 O536); UC29.3, which carries the same rule for the registry step every command takes first, replaces it in this statement's `sdd.from`.
 
+Council 2026-12-19, cyber-sdd#289 Q313 O562: "split is a must. That's why we talk about scope." and "yes, the split needs to be taken cared by the cli, so that reference can be updated. Essentially we are bulding an editor. just like vscode, if you move a file, the import statements in other files need to be updated." Read as: design specs may nest to any depth under the project, a design spec may have children of its own, and the commands, the check, and the spec's validation handle the nested tree; the command line is an editor, and every structural change (a statement moved, a spec file or folder created, moved, or renamed) rewrites every reference that names what moved, as an editor updates imports. cyber-sdd#289 Q301 O532's split stands. O559 (do not split), O560 (sibling folders), and O561 (change the tools before the build) were not chosen. An agent added UC30.5 to its sources, as a subagent: a move of a spec file or folder is refused the same way when another writer changed a file it writes.
+
 ## R365
 
 An agent placed this (induced), as a subagent, from UC18, to check G18, G17, on cyber-sdd#289 F129: the next-ID rule for a functional spec, as `E`.
@@ -984,11 +1024,15 @@ An agent placed this (induced), as a subagent, from UC21.9, to check G20, G18, o
 
 An agent placed this (induced), as a subagent, from UC21, to check G18, G20, G22, on cyber-sdd#289 Q278 O484.
 
+Council 2026-12-19, cyber-sdd#289 Q316 O567: a reference names a nested design spec as `<path>#<ID>`, the path under `.agents/spec/` (as `spec-integrity/registry#R394`); the last folder name alone suffices when no other design spec of the project shares it, and is otherwise refused with the candidates named, as R340 says; `parent` means the nearest design spec above the citing file. O568 was not chosen. An agent revised this (induced), as a subagent: the realization key is written `<path>#R<n>`, as UC24.1 now names a design spec, no longer `<feature>#R<n>`.
+
 ## R370
 
 An agent placed this (induced), as a subagent, from UC22, to check G18, G20, G22, on cyber-sdd#289 Q278 O484.
 
 R325 was removed, merged into R320 (cyber-sdd#289 Q285 O496); its citation here now cites R320.
+
+Council 2026-12-19, cyber-sdd#289 Q316 O567: a reference names a nested design spec as `<path>#<ID>`, the path under `.agents/spec/` (as `spec-integrity/registry#R394`); the last folder name alone suffices when no other design spec of the project shares it, and is otherwise refused with the candidates named, as R340 says; `parent` means the nearest design spec above the citing file. O568 was not chosen. An agent revised this (induced), as a subagent, as R369.
 
 ## R373
 
@@ -1010,6 +1054,8 @@ An agent placed this (induced), as a subagent, from UC25, to check G18, G20, G22
 
 R360 was removed, merged into R320 (cyber-sdd#289 Q285 O496); its citation here now cites R320.
 
+Council 2026-12-19, cyber-sdd#289 Q315 O565: statement IDs are unique across the project's whole tree of design specs, extending the rule for the root spec and its children. O566 was not chosen. An agent revised this (induced), as a subagent: another design spec of its project's tree (R385), no longer of its family.
+
 ## R377
 
 An agent placed this (induced), as a subagent, from UC26, to check G18, G22, on cyber-sdd#289 Q278 O484.
@@ -1027,6 +1073,8 @@ An agent placed this (induced), as a subagent, from UC26.2, to check G18, on cyb
 ## R380
 
 An agent placed this (induced), as a subagent, from UC26.3, to check G18, on cyber-sdd#289 Q278 O484.
+
+Council 2026-12-19, cyber-sdd#289 Q313 O562: "split is a must. That's why we talk about scope." and "yes, the split needs to be taken cared by the cli, so that reference can be updated. Essentially we are bulding an editor. just like vscode, if you move a file, the import statements in other files need to be updated." Read as: design specs may nest to any depth under the project, a design spec may have children of its own, and the commands, the check, and the spec's validation handle the nested tree; the command line is an editor, and every structural change (a statement moved, a spec file or folder created, moved, or renamed) rewrites every reference that names what moved, as an editor updates imports. cyber-sdd#289 Q301 O532's split stands. O559 (do not split), O560 (sibling folders), and O561 (change the tools before the build) were not chosen. An agent revised this (induced), as a subagent: the refusal also covers moving or renaming a design spec to a folder name that is that of a delivery or a layer (UC30.4).
 
 ## R381
 
@@ -1076,6 +1124,10 @@ An agent placed this (induced), as a subagent, as a failure path of UC23, from c
 
 An agent placed this (induced), as a subagent, as a failure path of UC24, on cyber-sdd#289 F139: `parent#R6` is how the parent's realization keys its sections and how a functional spec's `**serves:**` bullet names a parent criterion (parent R286), so the resolver must resolve `parent` and not refuse it as a feature with no folder.
 
+Council 2026-12-19, cyber-sdd#289 Q316 O567: a reference names a nested design spec as `<path>#<ID>`, the path under `.agents/spec/` (as `spec-integrity/registry#R394`); the last folder name alone suffices when no other design spec of the project shares it, and is otherwise refused with the candidates named, as R340 says; `parent` means the nearest design spec above the citing file. O568 was not chosen. An agent revised this, as a subagent, from (induced) to (approved): in a file of a design spec below the root, `parent` names the nearest design spec above the citing file's own design spec, the one whose folder holds that spec's folder, no longer the parent design spec of the citing file's project. Its examples, the root realization's `## parent#R6` and a functional spec's `**serves:** parent#R36`, moved to UC24.8, which keeps them naming the root.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q316 O567.
+
 ## UC24.6
 
 Council 2026-12-19, cyber-sdd#289 Q289 O504. The Council's words: "When working, the command should know about the whole scope to get the correct relative reference. I'm thinking the it should be either scoped by the subject of the spec (skill, plugin, projectm, repository, etc.), so that is can properly detect duplicate references. We may simplify it by reducing the number of scope we manage (e.g. either project or repo). We may use some reference registry (json file should be sufficient) to track the references. When a hand edit occurs, it almost always lead to broken reference. And how to fix is a judgement call. Another way is relying on the AST of AIL, making reference first class.". Read: references resolve within one scope, the project, the folder holding `.agents/spec/` (a package in this repository); a reference outside the project is written qualified, as `cyber-sdd#289`. An agent placed this, as a subagent, as a failure path of UC24.
@@ -1098,9 +1150,15 @@ Council 2026-12-19, cyber-sdd#289 Q297 O523, on cyber-sdd#289 F153, F154, and F1
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q297 O523.
 
+Council 2026-12-19, cyber-sdd#289 Q315 O565: statement IDs are unique across the project's whole tree of design specs, extending the rule for the root spec and its children. O566 was not chosen. An agent revised this, as a subagent: a statement ID names one item within the project's tree of design specs, the root design spec and every design spec nested below it at any depth (R413), no longer within its family, the parent spec and its children. It stays approved.
+
 ## R386
 
 An agent placed this (induced), as a subagent, from UC24.5, to check G21, on cyber-sdd#289 F139.
+
+Council 2026-12-19, cyber-sdd#289 Q316 O567: a reference names a nested design spec as `<path>#<ID>`, the path under `.agents/spec/` (as `spec-integrity/registry#R394`); the last folder name alone suffices when no other design spec of the project shares it, and is otherwise refused with the candidates named, as R340 says; `parent` means the nearest design spec above the citing file. O568 was not chosen. An agent revised this, as a subagent, from (induced) to (approved), as UC24.5: in a file of a design spec below the root, `parent#<ID>` resolves in the nearest design spec above the citing file's own design spec. Its examples and their sources (R195, R286) moved to R414.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q316 O567.
 
 ## R387
 
@@ -1122,6 +1180,8 @@ Council 2026-12-19, cyber-sdd#289 Q294 O536 and cyber-sdd#289 Q298 O527: the reg
 
 Council 2026-12-19, cyber-sdd#289 Q303 O539, chosen over the options of Q303: a command refuses only when its write would create an invalid reference it did not find, and R384 stands as written; the registry takes the files' state for each statement whose references are all valid, and a statement that still holds an invalid reference keeps its previous registry value, or is absent when it is new, until it is repaired, so the registry never holds an invalid reference; repairs can go one reference at a time, an unrelated write is not blocked by a break elsewhere, and N14, R335, UC23.4, and R384 stand. O537 (a command refuses only when its result would still hold an invalid reference, R384 dropping its last clause) and O538 (every command refuses while the files hold an invalid reference, and the agent repairs a hand edit by hand) were not chosen. An agent revised this (induced), as a subagent: "it is written only from a result that holds no invalid reference (R395)" now reads that the registry holds the result for each statement whose references are all valid, a statement that still holds an invalid reference keeps its previous registry value or is absent when new (R395), and the registry never holds an invalid reference. It stays induced: it is derived from UC18 to UC27 and the decisions, as before.
 
+Council 2026-12-19, cyber-sdd#289 Q313 O562: "split is a must. That's why we talk about scope." and "yes, the split needs to be taken cared by the cli, so that reference can be updated. Essentially we are bulding an editor. just like vscode, if you move a file, the import statements in other files need to be updated." Read as: design specs may nest to any depth under the project, a design spec may have children of its own, and the commands, the check, and the spec's validation handle the nested tree; the command line is an editor, and every structural change (a statement moved, a spec file or folder created, moved, or renamed) rewrites every reference that names what moved, as an editor updates imports. cyber-sdd#289 Q301 O532's split stands. O559 (do not split), O560 (sibling folders), and O561 (change the tools before the build) were not chosen. An agent revised this (induced), as a subagent: the registry also holds the result of a move of a spec file or folder (UC30).
+
 ## R392
 
 An agent placed this (induced), as a subagent, from UC23.13, to check G23 and G19, from cyber-sdd#289 Q290.
@@ -1141,6 +1201,8 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q300 O530.
 ## UC18.6
 
 An agent placed this (induced), as a subagent, as a failure path of UC18, on cyber-sdd#289 F164: an ID a statement holds now is refused, its holder named, and the next ID offered.
+
+Council 2026-12-19, cyber-sdd#289 Q315 O565: statement IDs are unique across the project's whole tree of design specs, extending the rule for the root spec and its children. O566 was not chosen. An agent revised this (induced), as a subagent: the ID is held by a statement of the project's tree of design specs (R385), no longer of the family.
 
 ## UC18.7
 
@@ -1163,6 +1225,8 @@ An agent placed this (induced), as a subagent, as a failure path of UC20, on cyb
 Council 2026-12-19, cyber-sdd#289 Q297 O523, on cyber-sdd#289 F153, F154, and F155: duplicate detection moves out of R385 into its own UC23 extension and criterion; a pointer line that lists IDs moved to the parent, as V9 treats one, is exempt; a duplicate makes the check's outcome not valid. An agent placed this, as a subagent.
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q297 O523.
+
+Council 2026-12-19, cyber-sdd#289 Q315 O565: statement IDs are unique across the project's whole tree of design specs, extending the rule for the root spec and its children. O566 was not chosen. An agent revised this, as a subagent: an ID labels two items of the project's tree of design specs (R385, V2), no longer of one family, the parent spec and its children. It stays approved.
 
 ## UC23.15
 
@@ -1199,6 +1263,8 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q303 O539, for its Success.
 Council 2026-12-19, cyber-sdd#289 Q304 O540, for UC29.2. An agent added UC29.4 (assumed), as a subagent; see its entry.
 
 Council 2026-12-19, cyber-sdd#289 Q305 O544, the Council's own option: "we can introduce a `to-be-remove` state, which is a intermediate state that the skill side should clean up anything that reference to it so the reference can be removed. The cli check should report warning or error when the project has reference in this state." On the second case of Q305 (a statement whose references are all valid citing one the registry leaves out): "I think the second part doesn't exist. Why or how can you reference something not yet exist? You should go create that entry first". O542 and O543 were not chosen. An agent revised UC29.4 to the rule for its first case and set it to approved, as a subagent; see its entry. The second case needs no rule: through the command a reference to a statement that does not exist is refused (R384), so the agent creates that statement first; from a hand edit it is an invalid reference the check reports as any other, and the citing statement stays out of the registry, since the registry never holds an invalid reference (UC29 Success, R395).
+
+Council 2026-12-19, cyber-sdd#289 Q312 O557: approved R394 and UC29's Success name R405's exception: a statement removed by hand while still cited stays in the registry, marked, and its ID is not yet retired. O558 was not chosen. An agent revised its Success, as a subagent: the ID retirement names R405's exception, a statement that something still cites stays in the registry marked to be removed and its ID is not yet retired (UC29.4). It stays approved. Council 2026-12-19, cyber-sdd#289 Q313 O562: "split is a must. That's why we talk about scope." and "yes, the split needs to be taken cared by the cli, so that reference can be updated. Essentially we are bulding an editor. just like vscode, if you move a file, the import statements in other files need to be updated." Read as: design specs may nest to any depth under the project, a design spec may have children of its own, and the commands, the check, and the spec's validation handle the nested tree; the command line is an editor, and every structural change (a statement moved, a spec file or folder created, moved, or renamed) rewrites every reference that names what moved, as an editor updates imports. cyber-sdd#289 Q301 O532's split stands. O559 (do not split), O560 (sibling folders), and O561 (change the tools before the build) were not chosen. An agent revised its Trigger (induced), as a subagent: the commands that change the spec set include the move of a spec file or folder (UC30).
 
 ## UC29.1
 
@@ -1239,6 +1305,8 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q294 O536 and cyber-sdd#289 Q2
 Council 2026-12-19, cyber-sdd#289 Q303 O539, chosen over the options of Q303: a command refuses only when its write would create an invalid reference it did not find, and R384 stands as written; the registry takes the files' state for each statement whose references are all valid, and a statement that still holds an invalid reference keeps its previous registry value, or is absent when it is new, until it is repaired, so the registry never holds an invalid reference; repairs can go one reference at a time, an unrelated write is not blocked by a break elsewhere, and N14, R335, UC23.4, and R384 stand. O537 (a command refuses only when its result would still hold an invalid reference, R384 dropping its last clause) and O538 (every command refuses while the files hold an invalid reference, and the agent repairs a hand edit by hand) were not chosen. An agent revised this, as a subagent: the clause "and the files hold no invalid reference" is gone; the command writes into the registry each statement of the files whose references are all valid, with its references, and a statement that still holds an invalid reference is kept as R395 says.
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q303 O539.
+
+Council 2026-12-19, cyber-sdd#289 Q312 O557: approved R394 and UC29's Success name R405's exception: a statement removed by hand while still cited stays in the registry, marked, and its ID is not yet retired. O558 was not chosen. An agent revised this, as a subagent: the ID retirement names R405's exception, a statement that something still cites stays in the registry marked to be removed and its ID is not yet retired. It stays approved.
 
 ## R395
 
@@ -1282,6 +1350,8 @@ Council 2026-12-19, cyber-sdd#289 Q297 O523, on cyber-sdd#289 F153, F154, and F1
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q297 O523.
 
+Council 2026-12-19, cyber-sdd#289 Q315 O565: statement IDs are unique across the project's whole tree of design specs, extending the rule for the root spec and its children. O566 was not chosen. An agent revised this, as a subagent: an ID labels two items of the project's tree of design specs (R385, V2, R303), no longer of one family, the parent spec and its children. It stays approved.
+
 ## R400
 
 An agent placed this (assumed), as a subagent, from UC23.15, to check G23 and G19, on cyber-sdd#289 F156.
@@ -1301,6 +1371,8 @@ An agent placed this (induced), as a subagent, from UC19, UC20, UC21, UC22, and 
 ## R403
 
 An agent placed this (induced), as a subagent, from UC18.6, to check G18, on cyber-sdd#289 F164.
+
+Council 2026-12-19, cyber-sdd#289 Q315 O565: statement IDs are unique across the project's whole tree of design specs, extending the rule for the root spec and its children. O566 was not chosen. An agent revised this (induced), as a subagent: the ID is held by a statement of the project's tree of design specs (R385), no longer of the family.
 
 ## R404
 
@@ -1334,6 +1406,10 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q307 O547.
 
 An agent placed this (assumed), as a subagent, as a path of UC21, from cyber-sdd#289 Q307 O547: the decision adds a first step that marks a statement to be removed, and does not say whether the mark can be withdrawn; with no way to withdraw it, a statement the agent decides to keep would stay marked, and its spec could not be recorded ready (R411). Held for the Council's confirmation as Q310.
 
+Council 2026-12-19, cyber-sdd#289 Q310 O553: a mark can be withdrawn when the agent directs it, and the statement keeps its ID, its state, and its citers. O554 was not chosen. Q310 is answered and removed from Open questions.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q310 O553.
+
 ## UC23.16
 
 Council 2026-12-19, cyber-sdd#289 Q305 O544, the Council's own option: "we can introduce a `to-be-remove` state, which is a intermediate state that the skill side should clean up anything that reference to it so the reference can be removed. The cli check should report warning or error when the project has reference in this state." On the second case of Q305 (a statement whose references are all valid citing one the registry leaves out): "I think the second part doesn't exist. Why or how can you reference something not yet exist? You should go create that entry first". O542 and O543 were not chosen. Council 2026-12-19, cyber-sdd#289 Q308 O549: the check reports each statement marked `sdd.removing` as a warning, with its citers, or as ready for the second removal when none remain; the check's outcome stays valid and verify passes; the spec cannot be recorded ready while any remain. O550 was not chosen. An agent placed this, as a subagent, as a path of UC23: a statement marked to be removed, in its spec file or in the registry after a hand removal, is reported as a warning with its citers, or as ready for the second removal when none remain, the outcome stays valid and verify passes, and a design spec that holds one is not recorded ready.
@@ -1356,9 +1432,17 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q307 O547.
 
 An agent placed this (assumed), as a subagent, from UC21.14, to check G18, from cyber-sdd#289 Q307 O547: the decision does not say whether a mark can be withdrawn. Held for the Council's confirmation as Q310.
 
+Council 2026-12-19, cyber-sdd#289 Q310 O553: a mark can be withdrawn when the agent directs it, and the statement keeps its ID, its state, and its citers. O554 was not chosen. Q310 is answered and removed from Open questions.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q310 O553.
+
 ## R409
 
 An agent placed this (assumed), as a subagent, from UC21 and UC21.12, to check G18 and G22, from cyber-sdd#289 Q307 O547: the read lists a statement's `verdicts.md` row and realization key among its citers (R307), and the decision holds back a removal with no successor while any citer remains; read literally, a statement's own records would hold back its own removal. The statement's own records go with it, as R369 already removes them when no successor is named. Held for the Council's confirmation as Q309.
+
+Council 2026-12-19, cyber-sdd#289 Q309 O551: a statement's own `verdicts.md` row and realization key are not its citers; they never hold back its removal and go with it (R369). O552 was not chosen. Q309 is answered and removed from Open questions.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q309 O551.
 
 ## R410
 
@@ -1371,3 +1455,99 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q305 O544, cyber-sdd#289 Q306 
 Council 2026-12-19, cyber-sdd#289 Q308 O549: the check reports each statement marked `sdd.removing` as a warning, with its citers, or as ready for the second removal when none remain; the check's outcome stays valid and verify passes; the spec cannot be recorded ready while any remain. O550 was not chosen. An agent placed this, as a subagent, from UC23.16, to check G19.
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q308 O549.
+
+## UC24.8
+
+Council 2026-12-19, cyber-sdd#289 Q316 O567: a reference names a nested design spec as `<path>#<ID>`, the path under `.agents/spec/` (as `spec-integrity/registry#R394`); the last folder name alone suffices when no other design spec of the project shares it, and is otherwise refused with the candidates named, as R340 says; `parent` means the nearest design spec above the citing file. O568 was not chosen.
+
+An agent placed this (induced), as a subagent, as a path of UC24, from R386's earlier text and the files that use the form now, the root realization's `## parent#R6` keys and the functional specs' `**serves:** parent#R36` lines (cyber-sdd#289 F139, R195, R286). cyber-sdd#289 Q316 O567 makes `parent` the nearest design spec above the citing file; a file of the root design spec's folder, or a file outside `.agents/spec/`, belongs to no design spec below the root, so `parent` keeps naming the root for it, as it does today.
+
+## UC27.5
+
+Council 2026-12-19, cyber-sdd#289 Q313 O562: "split is a must. That's why we talk about scope." and "yes, the split needs to be taken cared by the cli, so that reference can be updated. Essentially we are bulding an editor. just like vscode, if you move a file, the import statements in other files need to be updated." Read as: design specs may nest to any depth under the project, a design spec may have children of its own, and the commands, the check, and the spec's validation handle the nested tree; the command line is an editor, and every structural change (a statement moved, a spec file or folder created, moved, or renamed) rewrites every reference that names what moved, as an editor updates imports. cyber-sdd#289 Q301 O532's split stands. O559 (do not split), O560 (sibling folders), and O561 (change the tools before the build) were not chosen. An agent placed this (induced), as a subagent, as a failure path of UC27, mirroring UC21.6 and R349, which refuse to remove a statement that holds others: once design specs nest (R413), removing a design spec's `README.md` whose folder holds nested design specs would leave them with no parent.
+
+## R418
+
+An agent placed this (induced), as a subagent, from UC27.5, to check G18 and G22, on cyber-sdd#289 Q313 O562 and the pattern of R349.
+
+## UC18.9
+
+Council 2026-12-19, cyber-sdd#289 Q311 O555: a command refuses a new reference to a statement marked `sdd.removing`, naming the mark. O556 was not chosen. An agent placed this, as a subagent, as a failure path of UC18.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q311 O555.
+
+## UC20.9
+
+Council 2026-12-19, cyber-sdd#289 Q311 O555: a command refuses a new reference to a statement marked `sdd.removing`, naming the mark. O556 was not chosen. An agent placed this, as a subagent, as a failure path of UC20.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q311 O555.
+
+## UC21.15
+
+Council 2026-12-19, cyber-sdd#289 Q311 O555: a command refuses a new reference to a statement marked `sdd.removing`, naming the mark. O556 was not chosen. An agent placed this, as a subagent, as a failure path of UC21: a removal's successor becomes the target of every citer the removal rewrites, so naming a marked successor adds new references to it.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q311 O555.
+
+## R412
+
+Council 2026-12-19, cyber-sdd#289 Q311 O555: a command refuses a new reference to a statement marked `sdd.removing`, naming the mark. O556 was not chosen. An agent placed this, as a subagent, from UC18.9, UC20.9, and UC21.15, to check G18 and G20. It names the mark by what it is and leaves the marker's name, `sdd.removing`, to UC21.12 (V7). Its last clause keeps approved R410: a reference that already cites a marked statement is the check's warning, not a refusal.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q311 O555.
+
+## UC30
+
+Council 2026-12-19, cyber-sdd#289 Q313 O562: "split is a must. That's why we talk about scope." and "yes, the split needs to be taken cared by the cli, so that reference can be updated. Essentially we are bulding an editor. just like vscode, if you move a file, the import statements in other files need to be updated." Read as: design specs may nest to any depth under the project, a design spec may have children of its own, and the commands, the check, and the spec's validation handle the nested tree; the command line is an editor, and every structural change (a statement moved, a spec file or folder created, moved, or renamed) rewrites every reference that names what moved, as an editor updates imports. cyber-sdd#289 Q301 O532's split stands. O559 (do not split), O560 (sibling folders), and O561 (change the tools before the build) were not chosen. An agent placed this use case, as a subagent: no use case covered moving or renaming a spec file or folder (UC25 moves a statement, UC26 creates a spec file, UC27 removes one). Its Trigger and Success place the Council's words; its Entry points and Inputs are induced, the Entry points as every other command's (R342). The Success states the rule once: each reference that names the moved spec by its path or folder name names the new path, and every other reference resolves to the statement it resolved to before, so a bare ID or a `parent#` item in the moved spec whose meaning would change is rewritten to name its statement by path.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q313 O562, for its Trigger and Success.
+
+## UC30.1
+
+An agent placed this (induced), as a subagent, as a failure path of UC30, as UC27.1 is of UC27.
+
+## UC30.2
+
+Council 2026-12-19, cyber-sdd#289 Q313 O562: "split is a must. That's why we talk about scope." and "yes, the split needs to be taken cared by the cli, so that reference can be updated. Essentially we are bulding an editor. just like vscode, if you move a file, the import statements in other files need to be updated." Read as: design specs may nest to any depth under the project, a design spec may have children of its own, and the commands, the check, and the spec's validation handle the nested tree; the command line is an editor, and every structural change (a statement moved, a spec file or folder created, moved, or renamed) rewrites every reference that names what moved, as an editor updates imports. cyber-sdd#289 Q301 O532's split stands. O559 (do not split), O560 (sibling folders), and O561 (change the tools before the build) were not chosen. The Council's direction for the use case names this refusal: the move is refused when the destination exists. An agent placed it, as a subagent, as a failure path of UC30.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q313 O562.
+
+## UC30.3
+
+An agent placed this (induced), as a subagent, as a failure path of UC30, from R385 and R413: a design spec belongs in the project's tree, inside `.agents/spec/` or a design spec's folder; a folder cannot move inside itself; a functional spec is a `*.spec.md` file; and the root design spec, which every other is nested in, has no place to move to.
+
+## UC30.4
+
+An agent placed this (induced), as a subagent, as a failure path of UC30, as UC26.3 is of UC26 (V13).
+
+## UC30.5
+
+An agent placed this (induced), as a subagent, as a failure path of UC30, on cyber-sdd#289 F124, as for every command that writes.
+
+## UC30.6
+
+An agent placed this (induced), as a subagent, as a failure path of UC30, on cyber-sdd#289 F165, as for every command that writes more than one file.
+
+## R413
+
+Council 2026-12-19, cyber-sdd#289 Q313 O562: "split is a must. That's why we talk about scope." and "yes, the split needs to be taken cared by the cli, so that reference can be updated. Essentially we are bulding an editor. just like vscode, if you move a file, the import statements in other files need to be updated." Read as: design specs may nest to any depth under the project, a design spec may have children of its own, and the commands, the check, and the spec's validation handle the nested tree; the command line is an editor, and every structural change (a statement moved, a spec file or folder created, moved, or renamed) rewrites every reference that names what moved, as an editor updates imports. cyber-sdd#289 Q301 O532's split stands. O559 (do not split), O560 (sibling folders), and O561 (change the tools before the build) were not chosen. An agent placed this, as a subagent, from UC23, UC24, and UC26, to check G18, G19, and G21: the project's design specs form one tree at any depth, and the commands, the check, and the validation apply to a design spec at any depth what they apply to a child of the root, and to one that has children what they apply to a parent.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q313 O562.
+
+## R414
+
+An agent placed this (induced), as a subagent, from UC24.8, to check G21, from R386's earlier text and the files that use the form now (cyber-sdd#289 F139, R195, R286); see UC24.8.
+
+## R415
+
+Council 2026-12-19, cyber-sdd#289 Q313 O562: "split is a must. That's why we talk about scope." and "yes, the split needs to be taken cared by the cli, so that reference can be updated. Essentially we are bulding an editor. just like vscode, if you move a file, the import statements in other files need to be updated." Read as: design specs may nest to any depth under the project, a design spec may have children of its own, and the commands, the check, and the spec's validation handle the nested tree; the command line is an editor, and every structural change (a statement moved, a spec file or folder created, moved, or renamed) rewrites every reference that names what moved, as an editor updates imports. cyber-sdd#289 Q301 O532's split stands. O559 (do not split), O560 (sibling folders), and O561 (change the tools before the build) were not chosen. An agent placed this, as a subagent, from UC30, to check G18, G20, and G22.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q313 O562.
+
+## R416
+
+Council 2026-12-19, cyber-sdd#289 Q313 O562: "split is a must. That's why we talk about scope." and "yes, the split needs to be taken cared by the cli, so that reference can be updated. Essentially we are bulding an editor. just like vscode, if you move a file, the import statements in other files need to be updated." Read as: design specs may nest to any depth under the project, a design spec may have children of its own, and the commands, the check, and the spec's validation handle the nested tree; the command line is an editor, and every structural change (a statement moved, a spec file or folder created, moved, or renamed) rewrites every reference that names what moved, as an editor updates imports. cyber-sdd#289 Q301 O532's split stands. O559 (do not split), O560 (sibling folders), and O561 (change the tools before the build) were not chosen. An agent placed this, as a subagent, from UC30.2, to check G18.
+
+Approved by the Council 2026-12-19, cyber-sdd#289 Q313 O562.
+
+## R417
+
+An agent placed this (induced), as a subagent, from UC30.3, to check G18; see UC30.3.

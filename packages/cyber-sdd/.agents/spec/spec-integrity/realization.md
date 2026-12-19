@@ -21,6 +21,15 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 - The mark of a statement to be removed is the annotation key `sdd.removing` on the statement's line, not a state (cyber-sdd#289 Q306 O545); the registry carries the same mark for each statement it holds marked (R405, R406). Fan-out for the build: the statement form (`src/spec/statement.spec.md` E19) takes `sdd.removing` as an allowed key, the check reports each marked statement as a warning (R410), and the readiness check (`src/spec/ready.spec.md`) reports a design spec that holds one not ready (R411).
 - The command learns the IDs used before, which it never offers or accepts (R306), from the IDs the registry holds as retired, so it reads no git history on each run.
 - The statements are modeled as the datums of [DNA](https://github.com/cyberuni/dna) (cyber-sdd#289 Q149 O370).
+- A new reference to a statement marked to be removed is refused in the commands' write step, not in the shared resolver (R412, cyber-sdd#289 Q311 O555): the resolver, and so the check and the spec's validation, still accept a reference that already cites a marked statement, which the check reports as a warning (R341, R410).
+- Design specs nest to any depth (R413; cyber-sdd#289 Q313 O562, Q315 O565, Q316 O567). Today's tools support one level below the root, and the build changes each place that assumes it:
+  - `src/realization/parse.ts`: the realization key's heading pattern (`HEADING`, line 53) allows no `/`; it takes the `<path>#R<n>` key of a nested design spec (R337, R369).
+  - `src/realization/read.ts`: `specDir` and `featureKeys` list only the folders directly under `.agents/spec/`; they walk the tree to any depth and key each design spec by its path.
+  - `src/realization/trace.ts`: `checkTrace` (line 76) and its keys follow the same paths.
+  - `src/spec/validate.ts`: it knows the kinds `child` and `standalone` only, and V2's family is the root and its direct children; it takes a design spec that is both a child and a parent, V2's ID check runs over the project's whole tree (R385, R399), and V5's rule that rejects a `UC*` cite in a child is applied to a design spec that has children as it is to a parent (R413). Which sections V1 asks of a design spec that is both a child and a parent is the skill's (`spec-controller` V1 and `references/split.md`), and the build settles it with them.
+  - The shared resolver: a `<path>#<ID>` item resolves by its path or its last folder name (R337, R340), `parent` names the nearest design spec above the citing file's own (R386), or the root for a file of the root's folder or outside `.agents/spec/` (R414), and an ID is unique across the tree (R385).
+- A move or rename of a spec file or folder (UC30) is computed in memory as every other edit is: the command lists each reference that names the old path, and each reference whose resolution the move would change, such as a bare ID or a `parent#` item in the moved spec, rewrites them all, and checks the result before writing (R415, R320).
+- The first real use of the built commands is this spec's own split, as cyber-sdd#289 Q301 O532 settled and cyber-sdd#289 Q314 O563 orders: create a reference-resolution child and an interim-registry child through the command (UC26), move each statement into its child through the command (UC25), and check the result valid (UC23). Until then this README stays whole.
 
 ## Untraced
 
@@ -117,3 +126,10 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 - spec-integrity#R409
 - spec-integrity#R410
 - spec-integrity#R411
+- spec-integrity#R412
+- spec-integrity#R413
+- spec-integrity#R414
+- spec-integrity#R415
+- spec-integrity#R416
+- spec-integrity#R417
+- spec-integrity#R418

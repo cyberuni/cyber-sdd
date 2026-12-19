@@ -70,6 +70,8 @@ Record before 2026-12-18: Success (directed, the Council in the session of 2026-
 
 Record before 2026-12-18: (induced, from ../realization.md; Q226 O346; R258 added by an agent from the Council's decision 2026-12-13, Q12 O25, which split it from R78 to fix J32) on the line "The workflow carries part of the plugin's use…"
 
+Council 2026-12-19, cyber-sdd#289 F234, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised the line, as a subagent of a spec-integrity Write: the criteria are cited `/#R<n>` in the parent's realization, no longer `parent#R<n>` (cyber-sdd#289 Q373 O679, spec-integrity R472).
+
 ## R100-E1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)

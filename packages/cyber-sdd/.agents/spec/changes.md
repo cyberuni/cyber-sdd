@@ -582,6 +582,8 @@ Council 2026-12-19, cyber-sdd#289 Q335, the Council's own option O608: "how abou
 
 Council 2026-12-19, cyber-sdd#289 Q353 O643, Q358, and Q360. The Council's words: on Q360, "relative path are valid. short names need to be resolvable, parent is invalid."; on Q358, "good question. Maybe o655?" Read as: the built-in `parent#<ID>` is invalid, and the root design spec is written `#<ID>`, with nothing before the `#` (O655, tentative). This supersedes cyber-sdd#289 Q335 O608's built-in `parent#` key. An agent revised this, as a subagent of a spec-integrity Write: the qualifier `parent#` (spec-integrity R386, R414) is replaced by a `#` with nothing before it for the project's root design spec (spec-integrity R414). Its other rules are unchanged. It stays directed; the part that rests on Q358's lean is the root's `#`, tentative in spec-integrity R414.
 
+Council 2026-12-19, cyber-sdd#289 Q373 O679, the Council's words: "O679 `/#R282` (Recommended)"; cyber-sdd#289 Q372 O682, the Council's words: "Let's work on that syntax to eliminate any ambiguity." and "O682 grouped, import-style (Recommended)"; and cyber-sdd#289 Q363 O680, the Council's words: "relative path works, but it is probably better if we can use import syntax to key them. Because each feature would have a key field components or code that implements it. So it's worthwhile to keep such record at the top so that we can be more concise." Read as: the root design spec is written `/#<ID>`, settling and superseding the tentative cyber-sdd#289 Q358 O655 (`#<ID>`); a qualifier followed by a braced group qualifies each member and nothing outside the braces; and a design spec names an item of a functional spec by a key its `implementedBy:` record declares. An agent revised this, as a subagent of a spec-integrity Write, on cyber-sdd#289 F233: the root's qualifier is `/#` (spec-integrity R414), a key may be one a design spec's `implementedBy:` declares (spec-integrity R487), and a qualifier over a braced group resolves member by member (spec-integrity R481). Its other rules are unchanged. It stays directed.
+
 ## R288
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q73 O202, revised by the Council 2026-12-17, cyber-sdd#289 Q89 O222, revised by the Council 2026-12-18, cyber-sdd#289 Q125 O315, revised by the agent, cyber-sdd#289 round 15 J364; serves R280; from UC*, G8, A4)
@@ -1355,6 +1357,8 @@ Record before 2026-12-18: Extensions (approved, the Council 2026-12-13, O38; G16
 ## Section: The plugin's use cases
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q226 O346) (assumed, Q226 O346) on the line "Moved from [implement](implement/README.md) with their states, IDs, and…"
+
+Council 2026-12-19, cyber-sdd#289 F234, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." The judge found the root realization's key form stated as `parent#R<n>`, a form spec-integrity no longer accepts (spec-integrity R386). An agent revised the line, as a subagent of a spec-integrity Write: the realization is keyed `/#R<n>` (cyber-sdd#289 Q373 O679, spec-integrity R472). The keys in realization.md are rewritten by the build, as spec-integrity's realization notes say.
 
 ## R6-E1
 

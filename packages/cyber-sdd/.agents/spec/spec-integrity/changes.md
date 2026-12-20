@@ -163,6 +163,8 @@ Agent-settled finding, cyber-sdd#304 F55, from the build of unit 7: each `### UC
 
 Agent asked the Council, cyber-sdd#304 Q26 (Q343 under Open questions), from unit 7j F3 (cyber-sdd#304 F76): the remove-spec command has no refusal for the project's root design spec, and the spec said nothing. Options O46, O47, and O48 are under Open questions; none is chosen, and no refusal is written.
 
+Agent asked the Council, cyber-sdd#304 Q28 (Q345 under Open questions), from cyber-sdd#304 F86 (cold judge on commit 063dfa19): R543 refuses moving or renaming a design spec's folder that holds any file that is not a Markdown file, though `.feature`, `.json`, or image files are common there, and it is not said whether the files of nested design specs count. Options O52, O53, and O54 are under Open questions; R543's text stays as it is until the Council answers.
+
 ## G17
 
 Council 2026-12-19, an agent placed this (induced) on "the graph needs to be complete".
@@ -460,6 +462,8 @@ Judge round 31 finding cyber-sdd#304 F47, settled by the agent. An agent revised
 Agent-settled (induced), cyber-sdd#304 F73 (unit 7i F1): the no-effect outcome is a refusal or a success as R535 says; the Council did not settle which. Updated through the command: text; added sdd.from R535; added sdd.from cyber-sdd#304 F73.
 
 Agent-settled (induced), cyber-sdd#304 F73: a use case extension does not take its source from the criterion that derives from it; the text still names R535. Updated through the command: removed sdd.from R535.
+
+Agent-settled (induced), cyber-sdd#304 F81: the outcome is stated in the extension's own text. Updated through the command: text; added sdd.from cyber-sdd#304 F81.
 
 ## UC20.3
 
@@ -786,6 +790,8 @@ On cyber-sdd#289 F250, cyber-sdd#289 F251, on the Council's instruction of 2026-
 Judge round 28 finding cyber-sdd#304 F38, settled by the agent. An agent revised this, as a subagent, as R348's revision says: a hyphen range the agent gives to remove is read as its `..` form first (R490) and compared by the IDs it covers. R486 agrees: removing `R2-R3` from `R1..R5` reads as `R2..R3` and is refused.
 
 Agent-settled (induced), cyber-sdd#304 F73 (unit 7i F1): the no-effect outcome is a refusal or a success as R535 says; the Council did not settle which. Updated through the command: text; added sdd.from R535; added sdd.from cyber-sdd#304 F73.
+
+Agent-settled (induced), cyber-sdd#304 F81: the outcome is stated in the criterion's own text. Updated through the command: text; added sdd.from cyber-sdd#304 F81.
 
 ## R313
 
@@ -1123,6 +1129,8 @@ Agent-settled (induced), cyber-sdd#304 F73 (unit 7i F1): the no-effect outcome i
 
 Agent-settled (induced), cyber-sdd#304 F73: a use case extension does not take its source from the criterion that derives from it; the text still names R535. Updated through the command: removed sdd.from R535.
 
+Agent-settled (induced), cyber-sdd#304 F81: the outcome is stated in the extension's own text. Updated through the command: text; added sdd.from cyber-sdd#304 F81.
+
 ## UC21.6
 
 An agent placed this (induced), as a subagent, as a failure path of UC21, on cyber-sdd#289 F108: the statement holds others.
@@ -1173,6 +1181,8 @@ Agent-settled (induced), cyber-sdd#304 F73 (unit 7i F1): the no-effect outcome i
 
 Agent-settled (induced), cyber-sdd#304 F73: a use case extension does not take its source from the criterion that derives from it; the text still names R535. Updated through the command: removed sdd.from R535.
 
+Agent-settled (induced), cyber-sdd#304 F81: the outcome is stated in the extension's own text. Updated through the command: text; added sdd.from cyber-sdd#304 F81.
+
 ## UC23.7
 
 An agent placed this (induced), as a subagent, as a failure path of UC23, on cyber-sdd#289 F108: a part the caller names names nothing.
@@ -1218,6 +1228,8 @@ Council 2026-12-20, cyber-sdd#289 Q454 O871, which settles judge finding cyber-s
 Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
 
 Agent-settled (induced), cyber-sdd#304 F75 (unit 7 command names): the built names of the entry points; `sdd` stays the eventual name (cyber-sdd#305). Updated through the command: text; added sdd.from cyber-sdd#304 F75.
+
+Agent-settled (induced), cyber-sdd#304 F79: the section is an input of the move, so R540 reads it from the Inputs. Updated through the command: text; added sdd.from R540; added sdd.from cyber-sdd#304 F79.
 
 ## UC25.1
 
@@ -1271,6 +1283,8 @@ Judge round 28 finding cyber-sdd#304 F38, settled by the agent. An agent revised
 
 Agent-settled (induced), cyber-sdd#304 F73 (unit 7i F1): the no-effect outcome is a refusal or a success as R535 says; the Council did not settle which. Updated through the command: text; added sdd.from R535; added sdd.from cyber-sdd#304 F73.
 
+Agent-settled (induced), cyber-sdd#304 F81: the outcome is stated in the criterion's own text. Updated through the command: text; added sdd.from cyber-sdd#304 F81.
+
 ## R349
 
 An agent placed this (induced), as a subagent, from UC21.6, to check G18, G20, on cyber-sdd#289 F108.
@@ -1304,6 +1318,8 @@ An agent placed this (induced), as a subagent, from UC22.5, to check G18, G20, o
 An agent placed this (induced), as a subagent, from UC22.6, to check G18, on cyber-sdd#289 F108.
 
 Agent-settled (induced), cyber-sdd#304 F73 (unit 7i F1): the no-effect outcome is a refusal or a success as R535 says; the Council did not settle which. Updated through the command: text; added sdd.from R535; added sdd.from cyber-sdd#304 F73.
+
+Agent-settled (induced), cyber-sdd#304 F81: the outcome is stated in the criterion's own text. Updated through the command: text; added sdd.from cyber-sdd#304 F81.
 
 ## R355
 
@@ -1525,6 +1541,8 @@ Agent-settled (induced), cyber-sdd#304 F75 (unit 7 command names): the built nam
 
 Agent-settled (induced), cyber-sdd#304 F65 (unit 7e F2): the input with neither a name nor a parent. Updated through the command: text; added sdd.from cyber-sdd#304 F65.
 
+Agent-settled (induced), cyber-sdd#304 F79: the no-name, no-parent case is for a design spec. Updated through the command: text; added sdd.from cyber-sdd#304 F79.
+
 ## UC26.1
 
 An agent placed this (induced), as a subagent, as a failure path of UC26, on cyber-sdd#289 Q278 O484: the file or folder exists.
@@ -1638,6 +1656,8 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q352 O641.
 Council 2026-12-19, cyber-sdd#289 Q402 O747, the Council's words: "q402 q403: ok.": a realization declares `implements: spec: ./spec.md`, and its bare IDs name that spec's items. An agent revised this, as a subagent: a realization key is named by what it is, a criterion heading and an Untraced line, since its form no longer holds a path (R505). It stays approved.
 
 On judge finding cyber-sdd#304 F10 (round 23, on 3370d302), settled by the agent. An agent revised this, as a subagent: a removal with a successor also rewrites each item in the annotation of an edge line of any realization that cited the removed ID, outside the removed criterion's own section (R483), naming the successor once, and the successor's record entry names each annotation item dropped. It stays approved.
+
+Agent-settled (induced), cyber-sdd#304 F88: cyber-sdd#304 F88 (cold judge on commit 063dfa19): the statement's own verdicts rows are those R536 says, which may be several; the text is otherwise as the Council approved it, and it is now induced because an agent changed it, so the Council may restore it. Updated through the command: state approved to induced; text; added sdd.from R536; added sdd.from cyber-sdd#304 F88.
 
 ## R370
 
@@ -1844,6 +1864,8 @@ Council 2026-12-19, cyber-sdd#289 Q335, the Council's own option O608: "how abou
 Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". An agent revised this, as a subagent: a test name's `<key>#<ID>` resolves through either record of its functional spec.
 
 Agent-settled (induced), cyber-sdd#304 F60 (unit 7c F3): which IDs of a test name the check reads. Updated through the command: text; added sdd.from cyber-sdd#304 F60.
+
+Agent-settled (induced), cyber-sdd#304 F82: a whole token is defined with an example, the `<key>#<ID>` alternative is said to be one token read through its key, and a range in a test name is said to be neither cited nor reported. Updated through the command: text; added sdd.from cyber-sdd#304 F82.
 
 ## R388
 
@@ -2093,6 +2115,8 @@ Agent-settled (induced), cyber-sdd#304 F56 (unit 7b F1): the command-line form o
 
 Agent-settled (induced), cyber-sdd#304 F57 (unit 7b F2): an outcome sentence’s record paragraph goes under the nearest heading above the sentence; "its section" did not say which heading. Updated through the command: text; added sdd.from cyber-sdd#304 F57.
 
+Agent-settled (induced), cyber-sdd#304 F87: the address is stated as a property (it names the use case and the field), its form and shell quoting are left to `src/spec/statement-update.spec.md`, and the record placement of an outcome sentence is the record entry of the section it belongs to. Updated through the command: text; added sdd.from statement-update; added sdd.from cyber-sdd#304 F87; imports entry statement-update.
+
 ## R403
 
 An agent placed this (induced), as a subagent, from UC18.6, to check G18, on cyber-sdd#289 F164.
@@ -2213,6 +2237,8 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q309 O551.
 
 On judge finding cyber-sdd#304 F10 (round 23, on 3370d302), settled by the agent. An agent revised this, as a subagent: the statement's own realization section (R483) is named, so the items in the annotations of its edge lines do not count as its citers, as its own `verdicts.md` row and realization key do not. It stays approved.
 
+Agent-settled (induced), cyber-sdd#304 F88: the statement's own verdicts rows are those R536 says, which may be several; the text is otherwise as the Council approved it, and it is now induced because an agent changed it, so the Council may restore it. Updated through the command: state approved to induced; text; added sdd.from R536; added sdd.from cyber-sdd#304 F88.
+
 ## R410
 
 Council 2026-12-19, cyber-sdd#289 Q305 O544, the Council's own option: "we can introduce a `to-be-remove` state, which is a intermediate state that the skill side should clean up anything that reference to it so the reference can be removed. The cli check should report warning or error when the project has reference in this state." On the second case of Q305 (a statement whose references are all valid citing one the registry leaves out): "I think the second part doesn't exist. Why or how can you reference something not yet exist? You should go create that entry first". O542 and O543 were not chosen. Council 2026-12-19, cyber-sdd#289 Q306 O545: the mark is an annotation marker, `sdd.removing`, not a sixth state; the statement keeps its state. O546 (a sixth state on the line) was not chosen. Council 2026-12-19, cyber-sdd#289 Q308 O549: the check reports each statement marked `sdd.removing` as a warning, with its citers, or as ready for the second removal when none remain; the check's outcome stays valid and verify passes; the spec cannot be recorded ready while any remain. O550 was not chosen. An agent placed this, as a subagent, from UC23.16, to check G19 and G23.
@@ -2323,6 +2349,8 @@ Judge round 20, on the Council's instruction of 2026-12-19, "go fix all the spec
 
 On judge finding cyber-sdd#289 F305 (round 21, on 2507fbf3), settled by the agent, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: "under" is read as the direct parent, the design spec whose folder directly holds the moved spec's folder.
 
+Agent-settled (induced), cyber-sdd#304 F78: scoped as R417 is. Updated through the command: text; added sdd.from cyber-sdd#304 F78; added sdd.from UC30.14.
+
 ## UC30.4
 
 An agent placed this (induced), as a subagent, as a failure path of UC30, as UC26.3 is of UC26 (V13).
@@ -2364,6 +2392,8 @@ An agent placed this (induced), as a subagent, from UC30.3, to check G18; see UC
 Judge round 20, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent, as UC30.3 is, on the third part of judge finding cyber-sdd#289 F297: a design spec that would move under a design spec its `implements:` declares is refused, as R509 refuses that entry.
 
 On judge finding cyber-sdd#289 F305 (round 21, on 2507fbf3), settled by the agent, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: "under" is read as the direct parent, the design spec whose folder directly holds the moved spec's folder.
+
+Agent-settled (induced), cyber-sdd#304 F78: R417 refused naming the root design spec with no qualifier, which conflicted with R539; it is scoped to the root's folder, which does not move, and the in-place rename of its file is R539's. Updated through the command: text; added sdd.from cyber-sdd#304 F78; added sdd.from R539.
 
 ## UC24.10
 
@@ -2562,6 +2592,8 @@ An agent placed this (induced), as a subagent, from UC26.8, UC27.7, and UC30.9, 
 Council 2026-12-19, cyber-sdd#289 F222, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." R415 was split; the move of a design spec under another parent, which this cites for gaining and losing a table of children, is now R462. An agent replaced, as a subagent, each cite of R415 here with R462. Text otherwise and state unchanged.
 
 Agent-settled (induced), cyber-sdd#304 F66 (unit 7e F6): the columns of the table of children, as the parent spec of the project has them. Updated through the command: text; added sdd.from cyber-sdd#304 F66.
+
+Agent-settled (induced), cyber-sdd#304 F84: the column labels are no longer pinned; the criterion states what a child's row must let a reader find and names the parent's table of children as the home of its form. Updated through the command: text; added sdd.from project-spec; added sdd.from cyber-sdd#304 F84.
 
 ## R440
 
@@ -3706,6 +3738,8 @@ Council 2026-12-19, cyber-sdd#289 Q399 O738: a second entry naming a file either
 
 Agent-settled (induced), cyber-sdd#304 F68 (unit 7f F2): `sources:` counts too, as R504 now says. Revised from approved, which the Council may restore. Updated through the command: state approved to induced; text; added sdd.from cyber-sdd#304 F68.
 
+Agent-settled (induced), cyber-sdd#304 F77 (cold judge on commit 063dfa19): the Council's approved text wins. UC24.13 and R507, both approved, count only `implements:` and `imports:` for a second entry for one file; the widening to `sources:` (cyber-sdd#304 F68) is reverted, and the text and the state (approved) are those of commit 063dfa19^. The code is being brought to match this text. Updated through the command: state induced to approved; text; added sdd.from cyber-sdd#304 F77; removed sdd.from cyber-sdd#304 F68.
+
 ## R498
 
 Council 2026-12-19, cyber-sdd#289 Q401 O745: a command writes a reference to another file's item as `<key>#<ID>`, several of one file as `<key>#{R3, R4}`, adding an `imports:` entry when the citing file has no key for that file, and a bare ID for its own file. An agent placed this (induced), as a subagent, from UC24.17 and R473, to check G21 and G18: the Council left how a command names a new key open. It is an agent choice, the fewest-changes fit, put to the Council as cyber-sdd#289 Q411 (O766 derived from the file or folder name, made unique with a number, chosen; O767 the caller names the key, and a command that needs one it was not given refuses; O768 derived from the file's whole path).
@@ -3773,6 +3807,8 @@ Council 2026-12-20, cyber-sdd#289 Q412 O769, the Council's words: "ok with q411 
 Council 2026-12-19, cyber-sdd#289 Q399 O738: a second entry naming a file either record already declares is refused by the commands and reported by the check. Read as O738, on judge finding cyber-sdd#289 F266. An agent placed this (approved), as a subagent, from UC24.13 and UC32.9, to check G21, G19, and G18.
 
 Agent-settled (induced), cyber-sdd#304 F68 (unit 7f F2): the check and the commands count `sources:` too; the text named two records. Revised from approved, which the Council may restore. Updated through the command: state approved to induced; text; added sdd.from cyber-sdd#304 F68.
+
+Agent-settled (induced), cyber-sdd#304 F77 (cold judge on commit 063dfa19): the Council's approved text wins. UC24.13 and R507, both approved, count only `implements:` and `imports:` for a second entry for one file; the widening to `sources:` (cyber-sdd#304 F68) is reverted, and the text and the state (approved) are those of commit 063dfa19^. The code is being brought to match this text. Updated through the command: state induced to approved; text; added sdd.from cyber-sdd#304 F77; removed sdd.from cyber-sdd#304 F68.
 
 ## R505
 
@@ -5972,37 +6008,57 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 Agent-settled finding (induced), cyber-sdd#304 F73 with unit 7b F6 (cyber-sdd#304 F59), unit 7d F1 (cyber-sdd#304 F63) and unit 7i F1: the extensions that say "says so and changes nothing" did not say whether the call fails or succeeds. One rule, drawn from what the Council settled (nothing): a request for a specific change that has no effect is refused, and a request to bring the set to a state succeeds when it holds it. No Council decision was reversed; the Council may revise it.
 
+Agent-settled (induced), cyber-sdd#304 F80: 'has no effect' is defined in outcome terms (the files the command would write equal the files as they are); the cases R535 missed are named (the same text or state, the mark of an unmarked statement, an entry moved to its own record, a move to the same path); a mixed call refuses as a whole; a removal whose successor a citing list already holds (UC21.9, R367) is not a no-effect call. Updated through the command: text; added sdd.from UC20.17; added sdd.from UC21.9; added sdd.from UC21.14; added sdd.from UC21.18; added sdd.from UC25.19; added sdd.from UC30.16; added sdd.from UC32.4; added sdd.from UC32.8; added sdd.from UC32.13; added sdd.from R367; added sdd.from R497; added sdd.from R541; added sdd.from cyber-sdd#304 F80.
+
 ## R536
 
 Agent-settled (induced), cyber-sdd#304 F61 (unit 7c F5): what a statement’s own verdicts row is; the text said "its own row" only.
+
+Agent-settled (induced), cyber-sdd#304 F79: R536 cited only a bare use case; UC21.17 is the path of a statement with several rows, for a removal and as UC22 and UC25 say for a renumbering and a move. Updated through the command: added sdd.from UC21.17; added sdd.from cyber-sdd#304 F79.
 
 ## R537
 
 Agent-settled (induced), cyber-sdd#304 F65 (unit 7e F2): how the root design spec is created; the Inputs named a name and, for a child, a parent.
 
+Agent-settled (induced), cyber-sdd#304 F85 and F79: the remaining cases of the call, built as a child of the root for a name with no parent, a refusal for a parent with no name, and the refusal of a second root (R413), are stated; the extensions UC26.12, UC26.13, and UC26.14 are cited. Updated through the command: text; added sdd.from UC26.12; added sdd.from UC26.13; added sdd.from UC26.14; added sdd.from R413; added sdd.from cyber-sdd#304 F79; added sdd.from cyber-sdd#304 F85.
+
 ## R538
 
 Agent-settled (induced), cyber-sdd#304 F67 (unit 7f F1): from where an entry’s path is read; R493 reads the paths of the other arguments from the working directory.
+
+Agent-settled (induced), cyber-sdd#304 F79: UC32.12 and UC26.15 are the paths R538 needs, for an entry added to a record and for the entries of a functional spec the command creates. Updated through the command: added sdd.from UC32.12; added sdd.from UC26.15; added sdd.from cyber-sdd#304 F79.
 
 ## R539
 
 Agent-settled (induced), cyber-sdd#304 F69 (unit 7g F1): a rename of the design spec’s file in place; R417 refused the root only for a folder move.
 
+Agent-settled (induced), cyber-sdd#304 F78: the named file is not already `spec.md`, and the in-place rename holds for the root as well; the Council decided (2026-12-19 and 2026-12-20) that the design-spec files stay `README.md` on disk until the move command renames them to `spec.md`. A file already `spec.md` given that path is a change with no effect. Updated through the command: text; added sdd.from cyber-sdd#304 F78; added sdd.from UC30.14; added sdd.from R535.
+
 ## R540
 
 Agent-settled (induced), cyber-sdd#304 F71 (unit 7h F1): which section of the destination a moved statement goes under.
+
+Agent-settled (induced), cyber-sdd#304 F79: UC25.17 and UC25.18 are the paths R540 settles, a section not named and a destination with none of the three. Updated through the command: added sdd.from UC25.17; added sdd.from UC25.18; added sdd.from cyber-sdd#304 F79.
 
 ## R541
 
 Agent-settled (induced), cyber-sdd#304 F72 (unit 7h F2): a move to the statement’s own spec is a request with no effect (R535).
 
+Agent-settled (induced), cyber-sdd#304 F80 and F79: R541 no longer restates R535's refusal; it cites R535 and says only what is its own, the spec file named. UC25.19 is its extension. Updated through the command: text; added sdd.from UC25.19; added sdd.from cyber-sdd#304 F79; added sdd.from cyber-sdd#304 F80.
+
 ## R542
 
 Agent-settled (induced), cyber-sdd#304 F74 (unit 7k F2): how an answer of the host and the limits of the fetch decide broken or unverified.
 
+Agent-settled (induced), cyber-sdd#304 F83: a timeout is retried once and then unverified, and any request still failing after its retry is unverified, which settles the two readings of the earlier text; other statuses are given (3xx followed and judged by the end status, other 4xx unverified); a 429 is the rate limit R521 names, so it is retried and, failing again, unverified with that cause. The pinned numbers (10 seconds, one retry, four files at once) are removed from this spec: it states the bounded wait, the bounded retries, and the bounded concurrency, and the values are left to `src/spec/spec-urls.spec.md`, which holds them. Updated through the command: text; added sdd.from spec-urls; added sdd.from cyber-sdd#304 F83; imports entry spec-urls.
+
+Agent-settled (induced), cyber-sdd#304 F83: wording of the clause for a request that may pass made plain; no change of meaning. Updated through the command: text.
+
 ## R543
 
 Agent-settled (induced), cyber-sdd#304 F70 (unit 7g F2): a folder with a non-Markdown file is not moved.
+
+Agent-settled (induced), cyber-sdd#304 F79: UC30.15 is the path R543 refuses on. The Council is asked what a move does with the files that are not Markdown (cyber-sdd#304 Q28, Q345 under Open questions); the text stays as it is until it answers. Updated through the command: added sdd.from UC30.15; added sdd.from cyber-sdd#304 F79; added sdd.from cyber-sdd#304 F86.
 
 ## R535.1
 
@@ -6067,3 +6123,63 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 ## R543.1
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-move.ts`, built in units 7b–7k.
+
+## UC30.14
+
+Agent-settled (induced), cyber-sdd#304 F78 and F79 (cold judge on commit 063dfa19): the in-place rename of a design spec's file to `spec.md` is its own path from the trigger, so R539 cites it; it holds for the root design spec as well, whose folder UC30.3 keeps from moving. The Council decided on 2026-12-19 and 2026-12-20 that the design-spec files stay `README.md` on disk until the move command renames them to `spec.md`.
+
+## UC30.15
+
+Agent-settled (induced), cyber-sdd#304 F79 (cold judge on commit 063dfa19): R543's refusal had only the bare use case UC30 to cite; this extension is its path from the trigger.
+
+## UC30.16
+
+Agent-settled (induced), cyber-sdd#304 F80: a move or a rename to the same path is a change with no effect, which R535 now names.
+
+## UC20.17
+
+Agent-settled (induced), cyber-sdd#304 F80: an update to the same text or state is a change with no effect, which R535 now names.
+
+## UC21.17
+
+Agent-settled (induced), cyber-sdd#304 F79: R536's several rows are a path from the trigger of the removal (and of the renumbering UC22 and the move UC25, whose Success names the same rows); this extension is its home.
+
+## UC21.18
+
+Agent-settled (induced), cyber-sdd#304 F80: removing the mark from an unmarked statement is a change with no effect, which R535 now names.
+
+## UC25.17
+
+Agent-settled (induced), cyber-sdd#304 F79: the destination section R540 settles is an alternate path from the trigger; this extension is its home.
+
+## UC25.18
+
+Agent-settled (induced), cyber-sdd#304 F79: the refusal R540 states had only the bare use case UC25 to cite.
+
+## UC25.19
+
+Agent-settled (induced), cyber-sdd#304 F79 and F80: R541's refusal had only the bare use case UC25 to cite, and a move to the spec file the statement is in is a change with no effect that R535 names.
+
+## UC26.12
+
+Agent-settled (induced), cyber-sdd#304 F79 and F85: R537's root case, and the second root it refuses, are paths from the trigger; this extension is their home.
+
+## UC26.13
+
+Agent-settled (induced), cyber-sdd#304 F85: a parent with no name was not covered; a child needs a name, so the command refuses.
+
+## UC26.14
+
+Agent-settled (induced), cyber-sdd#304 F85: a name with no parent was built as a child of the root and is now stated.
+
+## UC26.15
+
+Agent-settled (induced), cyber-sdd#304 F79: R538's reading of an entry's path also holds for the entries of a functional spec the command creates; this extension is that path from the trigger.
+
+## UC32.12
+
+Agent-settled (induced), cyber-sdd#304 F79: R538's reading of a relative path is an alternate path from the trigger; this extension is its home.
+
+## UC32.13
+
+Agent-settled (induced), cyber-sdd#304 F80: moving an entry to the record it is already in (UC32.8, R497) is a change with no effect, which R535 now names.

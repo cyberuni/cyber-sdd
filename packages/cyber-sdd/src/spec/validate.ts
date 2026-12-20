@@ -495,7 +495,7 @@ function v4(s: Spec): Check {
 					})
 			} else
 				for (const l of subs) {
-					if (!new RegExp(`^\\s+[-*+]\\s+${u.id}\\.\\d+\\b`).test(l) && /^ {1,3}[-*+]\s/.test(l))
+					if (!new RegExp(`^\\s+[-*+]\\s+(?:\\*\\*)?${u.id}\\.\\d+\\b`).test(l) && /^ {1,3}[-*+]\s/.test(l))
 						f.push({
 							line: u.heading + body.indexOf(l) + 1,
 							message: `${u.id}: extension does not start with ${u.id}.m`,

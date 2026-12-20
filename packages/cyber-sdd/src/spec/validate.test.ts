@@ -322,6 +322,16 @@ None.
 				.replace(', E2', '')
 		expect(status(spec(noGraph), 'V4')?.status).toBe('pass')
 	})
+	it('E4: an extension written in the bold form passes V4, and a bold one of another use case fails', () => {
+		const bold = (s: string) => s.replace('  - UC1.1 (assumed)', '  - **UC1.1** (assumed)')
+		expect(status(spec(bold), 'V4')?.status).toBe('pass')
+		expect(
+			messages(
+				spec((s) => bold(s).replace('**UC1.1**', '**UC2.1**')),
+				'V4',
+			)?.[0],
+		).toContain('does not start with UC1.m')
+	})
 	it('E5: a criterion cites a use case and edges that exist, and each outcome is reached by a cited edge', () => {
 		expect(status(spec(), 'V5')?.status).toBe('pass')
 		expect(

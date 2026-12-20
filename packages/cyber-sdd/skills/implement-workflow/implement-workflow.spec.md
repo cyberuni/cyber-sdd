@@ -138,7 +138,7 @@ flowchart TD
   <!-- ail id: E129; sdd.from: project-spec#{R216, R227} -->
 - E138 (assumed) a controller's reply is what the call returns to the workflow, never the workflow's
   reply to its caller: the workflow reads it and goes on with the next step until the hand-off.
-  <!-- ail id: E138; sdd.from: E130, F166 -->
+  <!-- ail id: E138; sdd.from: E130; sdd.decided-by: cyber-sdd#289 F166 -->
 
 ### The code route
 
@@ -184,13 +184,13 @@ flowchart TD
   <!-- ail id: E137; sdd.decided-by: Council 2026-12-09 {Q222, O335} -->
 - E126 (induced) a gate that fails in this route is handled as any failed gate is: by its evidence, to `spec-controller`, the Council, or `code-controller`, and revised again while
   fewer than two revisions have left it.
-  <!-- ail id: E126; sdd.from: F79, E26..E29 -->
+  <!-- ail id: E126; sdd.from: E26..E29; sdd.decided-by: Council 2026-12-08 F79 -->
 - E127 (induced) the Council's `known-issue` mark of a criterion that fails in this route, with its reason, goes to the controller that owns the verdict record, which writes it; the criterion passes the
   gate, and no agent marks one itself.
-  <!-- ail id: E127; sdd.from: E96, F79, project-spec#R183 -->
+  <!-- ail id: E127; sdd.from: E96, project-spec#R183; sdd.decided-by: Council 2026-12-08 F79 -->
 - E128 (induced) after two revisions leave the same failure in this route, revising stops, and the
   Council gets the failure with the failing lines.
-  <!-- ail id: E128; sdd.from: E30, F79 -->
+  <!-- ail id: E128; sdd.from: E30; sdd.decided-by: Council 2026-12-08 F79 -->
 
 ### Calls
 
@@ -203,19 +203,19 @@ One row per call the workflow makes to a controller.
 | E5 | Reconcile | a change that landed | what it kept, changed, and added |
 
 - E3 (directed) an Ask sends an intent and returns what it implies for the set.
-  <!-- ail id: E3; sdd.from: Q62 O45, project-spec#R70 -->
+  <!-- ail id: E3; sdd.from: project-spec#R70 -->
 - E4 (directed) a Write sends the intent and references to the criteria above, and returns
   what was written. A Write may also carry a design criterion's verdict as `code-controller` returned it, which `spec-controller` records (E111).
-  <!-- ail id: E4; sdd.from: Q62 O45, project-spec#R70 -->
+  <!-- ail id: E4; sdd.from: project-spec#R70 -->
 - E5 (directed) a Reconcile sends a change that landed, and returns what was kept, changed, and
   added.
-  <!-- ail id: E5; sdd.from: Q62 O45, project-spec#R70 -->
+  <!-- ail id: E5; sdd.from: project-spec#R70 -->
 
 (induced) A call carries intent and references to criteria, never the criteria's text; within one session, a call is loading
 the controller's skill, or briefing a subagent, with that shape; the call's text starts
 with its shape and a colon, `Ask:`, `Write:`, or `Reconcile:`. A return may carry
 statement text, as E15 routes it.
-  <!-- ail sdd.from: Q62 O45, project-spec#R70 -->
+  <!-- ail sdd.from: project-spec#R70 -->
 
 - E115 (directed) the controller each call goes to is the skill the
   setting `sdd.controllers` names, `sdd:spec-controller` and `sdd:code-controller` by default, loaded by that name with the Skill
@@ -269,16 +269,16 @@ flowchart TD
 - E12 (directed) the references to criteria
   `spec-controller` returns go down to `code-controller` in a Write, and a change that adds or changes criteria is followed through by
   the workflow already running it, down to the test runner; no other workflow is notified.
-  <!-- ail id: E12; sdd.from: P26, Q77, P31, project-spec#R65 -->
+  <!-- ail id: E12; sdd.from: project-spec#R65; sdd.decided-by: Council 2026-11-30 {P26, Q77} -->
 - E14 (directed) the verdicts `code-controller` returns, one per
   design criterion, go up as returned, as the Design criteria's verdicts section below says (E109 to E112).
-  <!-- ail id: E14; sdd.from: P26, Q77, project-spec#R192; sdd.decided-by: Council 2026-12-03 {Q137, O136} -->
+  <!-- ail id: E14; sdd.from: project-spec#R192; sdd.decided-by: Council 2026-12-03 {Q137, O136}, Council 2026-11-30 {P26, Q77} -->
 - E15 (induced) the statements `code-controller` induces travel back in its Reconcile return, and the workflow
   sends them to `spec-controller` as the intent of a Reconcile.
   <!-- ail id: E15; sdd.from: implement -->
 
 (directed) The workflow decides no criterion's verdict; the test runner does.
-  <!-- ail sdd.from: P26, Q77, project-spec#R65 -->
+  <!-- ail sdd.from: project-spec#R65; sdd.decided-by: Council 2026-11-30 {P26, Q77} -->
 
 ### Routing a change to the criteria it reaches
 
@@ -309,7 +309,7 @@ flowchart TD
   <!-- ail id: E113; sdd.from: project-spec#R192; sdd.decided-by: Council 2026-12-03 {Q137, O136} -->
 
 (directed) The workflow decides no split itself.
-  <!-- ail sdd.from: P28; sdd.decided-by: Council 2026-11-30 P33 -->
+  <!-- ail sdd.decided-by: Council 2026-11-30 {P33, P28} -->
 
 ### Fan-out
 
@@ -323,12 +323,12 @@ flowchart TD
 - E20 (directed) every feature whose spec the induced statements touch is reconciled, not only the one
   the change started from, each as its own change, when it lives in the current repository and the Council has not
   put it out of the session's scope.
-  <!-- ail id: E20; sdd.from: Q75, Q77; sdd.decided-by: Council 2026-12-01 {F27, Q104} -->
+  <!-- ail id: E20; sdd.decided-by: Council 2026-12-01 {F27, Q104}, Council 2026-11-30 {Q75, Q77} -->
 - E21 (directed) the
   workflow cannot carry a feature that lives outside the current repository, or that the Council put out of the
   session's scope; it is recorded as an issue in the project tracker, carrying the intent and references to its
   criteria, standing in for cyber-truss's routed job until cynapse can carry it.
-  <!-- ail id: E21; sdd.from: Q75; sdd.decided-by: Council 2026-12-01 {Q77, Q104} -->
+  <!-- ail id: E21; sdd.decided-by: Council 2026-12-01 {Q77, Q104}, Council 2026-11-30 Q75 -->
 
 ### The Oracle's review
 
@@ -361,7 +361,7 @@ flowchart TD
 - E152 (induced) the Oracle is always a cold reader that did not write the work it reviews: a fresh subagent, never the session that wrote it.
   <!-- ail id: E152; sdd.from: project-spec#{R248, R105, R230}; sdd.decided-by: Council 2026-12-13 P4; sdd.why: "Oracle is always cold" -->
 - E151 (assumed) a finding on what the change itself added or changed is within the change and goes back as reconcile work, even when an older feature shows the same gap, which is reported apart (E24) and goes to the caller for the Council when it involves a settled statement (Q52, J240); a fix the repository's own `sdd.oracle` rules ask for is not widening under the Scope check.
-  <!-- ail id: E151; sdd.from: F211, E22, E25 -->
+  <!-- ail id: E151; sdd.from: E22, E25; sdd.decided-by: cyber-sdd#289 F211 -->
 
 ### Gate verdicts
 
@@ -420,7 +420,7 @@ flowchart TD
   collaboration thin, unable to carry out its design criterion, the workflow sends the finding to `spec-controller` as a Write,
   and `spec-controller` records it as the coverage mark, a row in the design spec's `verdicts.md` (`spec-controller.spec.md` E79), cached
   by the hashes of its inputs (parent R191, R196). The workflow writes no mark and the Oracle writes no verdict.
-  <!-- ail id: E109; sdd.from: Q118 O99, project-spec#{R208, R212, R116}; sdd.decided-by: Council 2026-12-03 {Q155, O171}, Council 2026-12-04 {Q160, O178} -->
+  <!-- ail id: E109; sdd.from: project-spec#{R208, R212, R116}; sdd.decided-by: Council 2026-12-03 {Q155, O171}, Council 2026-12-04 {Q160, O178}, Council 2026-12-01 {Q118, O99} -->
 - E110 (directed) the mark clears
   when the collaboration is revised and the Oracle no longer finds it thin: the workflow sends that to `spec-controller` as a
   Write, which removes the mark's row (`spec-controller.spec.md` E79).

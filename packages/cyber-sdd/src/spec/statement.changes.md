@@ -80,6 +80,8 @@ Record before 2026-12-18: (induced, from F127, cyber-sdd#289 Q64 O178, `ail` 2.2
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q64 O178; added sdd.decided-by cyber-sdd#289 Q64; added sdd.decided-by cyber-sdd#289 O178.
 
+Spec-integrity unit 8 (CQ1, the Council's rule O55 d): removed F127 from sdd.from. No source names it, the statement's record entry gives no date, and no other record dates it. The record entry is kept. Updated through the command: removed sdd.from F127.
+
 ## E13
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q67 O185, parent R283)

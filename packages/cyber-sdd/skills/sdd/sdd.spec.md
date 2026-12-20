@@ -25,7 +25,7 @@ It is the one skill through which the Council reaches the workflows and controll
 the answers. It writes no statement, no verdict record, no mark, and no code or test itself, and judges no criterion:
 `spec-controller` and `code-controller` hold the sets, and a workflow, such as `implement-workflow`, carries a change
 between them.
-  <!-- ail sdd.from: F45, project-spec#{R221, R227, R216}; sdd.decided-by: Council 2026-12-08, Council 2026-12-09, cyber-sdd#294 -->
+  <!-- ail sdd.from: project-spec#{R221, R227, R216}; sdd.decided-by: Council 2026-12-08, Council 2026-12-09, cyber-sdd#294, cyber-sdd#294 F45 -->
 
 Its criteria are this skill's eval cases (parent R167), each naming the edges below it covers (parent R169). Each
 edge's legend bullet keeps the state and provenance of the statement it came from. The use cases and edges this skill
@@ -148,7 +148,7 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
 - **Extensions:**
   - UC8.1 (assumed) The request needs a feature, spec folder, or source and names none: the Council
     is asked which, `spec-controller` is not called, and nothing changes (E121).
-    <!-- ail id: UC8.1; sdd.from: F80, references -->
+    <!-- ail id: UC8.1; sdd.from: references -->
   - UC8.2 (directed) `spec-controller` returns a section's open questions: the Council is asked each
     one, and the answers go back to `spec-controller` in the next call (E122, E123).
     <!-- ail id: UC8.2; sdd.from: project-spec#R227; sdd.decided-by: Council 2026-12-08 {Q184, O227}, Council 2026-12-09 {Q219, O321} -->
@@ -167,10 +167,10 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
 - **Extensions:**
   - UC14.1 (assumed) The request needs criteria, a feature,
     or a failing check and names none: the Council is asked which, nothing is called, and nothing changes (E124).
-    <!-- ail id: UC14.1; sdd.from: F80, code -->
+    <!-- ail id: UC14.1; sdd.from: code -->
   - UC14.2 (assumed) The feature named has neither a spec
     folder nor an implementation: the Council is told, nothing is called, and nothing changes (E125).
-    <!-- ail id: UC14.2; sdd.from: F80, code -->
+    <!-- ail id: UC14.2; sdd.from: code -->
   - UC14.3 (directed) A set the change
     touched fails its check, the spec set its readiness (parent K14) after `spec-controller`'s Write, or the implementation set
     its gate after a direct edit of the code (`code-controller`'s Reconcile, then its gate): its findings go to the Council, and
@@ -243,10 +243,10 @@ flowchart TD
 - E124 (assumed) a request
   to implement criteria, start a feature from its code, or fix a failing check that names no criteria, feature, or
   failing check goes to the Council as a question, and nothing is called.
-  <!-- ail id: E124; sdd.from: F80, code -->
+  <!-- ail id: E124; sdd.from: code -->
 - E125 (assumed) a feature that has neither a spec folder nor an implementation is told to the Council, and
   nothing is called.
-  <!-- ail id: E125; sdd.from: F80, code -->
+  <!-- ail id: E125; sdd.from: code -->
 
 ### The check before the workflows
 
@@ -334,9 +334,9 @@ flowchart TD
   its words, splits them into parts, reads how firm each part is, notes where the words are, and sends the parts to
   `spec-controller` through Ask and Write; `spec-controller` places them, and only this session's calls place a statement as approved,
   directed, or tentative.
-  <!-- ail id: E6; sdd.from: Q61, project-spec#{R1, R3} -->
+  <!-- ail id: E6; sdd.from: project-spec#{R1, R3} -->
 - E7 (approved) a subagent's calls place only induced or assumed statements.
-  <!-- ail id: E7; sdd.from: Q61 -->
+  <!-- ail id: E7 -->
 
 ### Questions for the Council
 
@@ -598,7 +598,7 @@ flowchart TD
   <!-- ail id: E138; sdd.from: project-spec#{R231, R238}; sdd.decided-by: Council 2026-12-09 {Q220, O330, Q230, O354} -->
 - E121 (assumed) a request of spec work that needs a feature, spec folder,
   or source and names none goes to the Council as a question, and `spec-controller` is not called.
-  <!-- ail id: E121; sdd.from: F80, references -->
+  <!-- ail id: E121; sdd.from: references -->
 - E122 (directed) `spec-controller` asks the Council nothing: it returns each
   section's open questions to its caller, and the entry point puts each to the Council and writes no statement itself.
   <!-- ail id: E122; sdd.from: project-spec#{R216, R227}; sdd.decided-by: Council 2026-12-08 {Q184, O227}, Council 2026-12-09 {Q219, O321} -->

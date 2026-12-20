@@ -29,7 +29,7 @@ capability it serves.
 - R2 (approved) the skills of `init` and `config` take the `<verb>-<plugin>` form, `init-sdd` and `config-sdd`,
   because a bare `/init` or `/config` collides with a harness built-in where skills carry no plugin prefix. No other
   skill takes it.
-  <!-- ail id: R2; sdd.from: Q48 -->
+  <!-- ail id: R2 -->
 - R3 (directed) a skill not yet built is a placeholder named as R1 and R2 say, so the name is fixed before its design
   spec is settled.
   <!-- ail id: R3 -->
@@ -37,7 +37,7 @@ capability it serves.
   the set it holds, and a workflow skill with a verb for its act. The controllers are `spec-controller` and `code-controller`, so the skill
   once named `implement-workflow` is `code-controller`, its folder is `code/`, and its design spec folder is `code/`, so R1 still holds. The
   workflow verb that routes to it is `code-controller`, as in `/develop code`.
-  <!-- ail id: R5; sdd.from: Q182 O223, project-spec#R227; sdd.decided-by: Council 2026-12-08, Council 2026-12-08 {Q181, O219} -->
+  <!-- ail id: R5; sdd.from: project-spec#R227; sdd.decided-by: Council 2026-12-08, Council 2026-12-08 {Q181, O219, Q182, O223} -->
 - R7 (induced) the
   plugin's entry point, the interpreter, is the skill named after the plugin, `sdd` (`/sdd:sdd`), and its design spec
   folder is `sdd/`, so R1 holds for it as for every other skill. It is not a router: it reads the Council's request as
@@ -80,4 +80,4 @@ R4 is retired: the shared `reconcile` skill it named was dissolved into the cont
 - R11 (directed) the verdict rules and commands the skills call share one source, the package's `src/`, not one
   per skill. Each skill that calls them ships its own `scripts/` folder, built from that source, so a script that
   records verdicts is the controller's own, `spec-controller`'s included.
-  <!-- ail id: R11; sdd.from: Q135 D16, D17, project-spec#{R201, R202}; sdd.decided-by: Council 2026-12-13 {Q10, O18, J19} -->
+  <!-- ail id: R11; sdd.from: project-spec#{R201, R202}; sdd.decided-by: Council 2026-12-13 {Q10, O18, J19} -->

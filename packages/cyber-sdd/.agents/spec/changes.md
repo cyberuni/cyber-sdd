@@ -496,9 +496,13 @@ Record before 2026-12-18: (induced, from R277)
 
 Record before 2026-12-18: (no parenthesis of its own, its state and its sources taken from its Extensions bullet, cyber-sdd#289 Q121 O307)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `O38` is named from the dated record: rule b: own record entry: "approved, the Council 2026-12-13, O38"; the #304 sighting (Q15 O38) is a different, later label. Updated through the command: removed sdd.from O38; added sdd.decided-by Council 2026-12-13 O38.
+
 ## UC17.2
 
 Record before 2026-12-18: (no parenthesis of its own, its state and its sources taken from its Extensions bullet, cyber-sdd#289 Q121 O307)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `O38` is named from the dated record: rule b: own record entry: "approved, the Council 2026-12-13, O38"; the #304 sighting (Q15 O38) is a different, later label. Updated through the command: removed sdd.from O38; added sdd.decided-by Council 2026-12-13 O38.
 
 ## R1
 
@@ -611,6 +615,8 @@ Evidence link moved out of the line by the agent, from the Council's decision cy
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q135 O338; added sdd.decided-by cyber-sdd#289 Q135; added sdd.decided-by cyber-sdd#289 O338.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from evidence#F8; removed sdd.from ../../.research/deterministic-extraction/evidence.md F8.
+
+Spec-integrity unit 8 (CQ1, Council rule O55 d): removed the item Q135 D15 from sdd.from. It names no source, its record entry names no date, and no other record dates it; the statement keeps cyber-sdd#289 Q135 O338. Updated through the command: removed sdd.from Q135 D15.
 
 ## R279
 
@@ -798,6 +804,8 @@ Record before 2026-12-18: (directed, P26, confirmed by the Council, Q77, 2026-11
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q77`, `O157`, `O8`, `P2` is named from the dated record: Council 2026-11-30 (record entry of this statement), Council 2026-12-03 (dated records that quote it), Council 2026-12-13 (record entry of this statement). Updated through the command: removed sdd.from Q77; removed sdd.from O157; removed sdd.from O8; removed sdd.from P2; added sdd.decided-by Council 2026-11-30 Q77; added sdd.decided-by Council 2026-12-03 O157; added sdd.decided-by Council 2026-12-13 O8; added sdd.decided-by Council 2026-12-13 P2.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `P26`, `P28`, `O72`, `O158` is named from the dated record: rule b: Q77 confirmed P26 on 2026-11-30 (R65 record); conflicting dates 11-30/12-01 resolved to the earliest record that quotes it. The only #289 sighting of P26 is a different, later decision (#289 created 2026-12-16), rule c: R65/R112 record: "the Council's decisions P28 and O72, 2026-11-30", rule c: R65/R112 record: "O157 and O158, 2026-12-03"; the 2026-12-16 sighting is F34 O158, another label. Updated through the command: removed sdd.from P26; removed sdd.from P28; removed sdd.from O72; removed sdd.from O158; added sdd.decided-by Council 2026-11-30 P26; added sdd.decided-by Council 2026-11-30 P28; added sdd.decided-by Council 2026-11-30 O72; added sdd.decided-by Council 2026-12-03 O158.
+
 ## R68
 
 Record before 2026-12-18: (directed, from UC*, G6, K9)
@@ -814,11 +822,15 @@ Record before 2026-12-18: (directed, F18; revised by the Council, P28 and O72, 2
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `F18`, `O157`, `O8`, `Q19 O50`, `J123`, `P2` is named from the dated record: Council 2026-11-30 (dated records that quote it), Council 2026-12-03 (dated records that quote it), Council 2026-12-13 (record entry of this statement), Council 2026-12-14 (record entry of this statement), Council 2026-12-13 (dated records that quote it). Updated through the command: removed sdd.from F18; removed sdd.from O157; removed sdd.from O8; removed sdd.from Q19 O50; removed sdd.from J123; removed sdd.from P2; added sdd.decided-by Council 2026-11-30 F18; added sdd.decided-by Council 2026-12-03 O157; added sdd.decided-by Council 2026-12-13 O8; added sdd.decided-by Council 2026-12-14 Q19; added sdd.decided-by Council 2026-12-14 O50; added sdd.decided-by Council 2026-12-14 J123; added sdd.decided-by Council 2026-12-13 P2.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `P28`, `O72`, `O158` is named from the dated record: rule c: R65/R112 record: "the Council's decisions P28 and O72, 2026-11-30", rule c: R65/R112 record: "O157 and O158, 2026-12-03"; the 2026-12-16 sighting is F34 O158, another label. Updated through the command: removed sdd.from P28; removed sdd.from O72; removed sdd.from O158; added sdd.decided-by Council 2026-11-30 P28; added sdd.decided-by Council 2026-11-30 O72; added sdd.decided-by Council 2026-12-03 O158.
+
 ## R172
 
 Record before 2026-12-18: (directed, the Council 2026-12-01, Q92: "add a specific `flaky` state for it so that we can identify them. If we run them specifically n times and it keep passing, we can mark it out of the `flaky` state"; and Q105, Q106; from UC1.8, G6, R203) Folded from its text: (directed, Q112). Folded from its text: (directed, Q113).
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q92`, `Q106` is named from the dated record: Council 2026-12-01 (record entry of this statement), Council 2026-12-01 (dated records that quote it). Updated through the command: removed sdd.from Q92; removed sdd.from Q106; added sdd.decided-by Council 2026-12-01 Q92; added sdd.decided-by Council 2026-12-01 Q106.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q105`, `Q112`, `Q113` is named from the dated record: rule b: R172 record entry: "Council 2026-12-01 ... Q105, Q106" and folded Q112, Q113; the #289 sightings (Q105 O265, Q113 O285, 2026-12-18) are other labels. Updated through the command: removed sdd.from Q105; removed sdd.from Q112; removed sdd.from Q113; added sdd.decided-by Council 2026-12-01 Q105; added sdd.decided-by Council 2026-12-01 Q112; added sdd.decided-by Council 2026-12-01 Q113.
 
 ## R173
 
@@ -894,6 +906,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Update
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from evidence#F3; removed sdd.from ../../.research/deterministic-extraction/evidence.md F3.
 
+Spec-integrity unit 8 (CQ1, the Council's rule O55 d): removed Q135 D12 from sdd.from. No source names it, the statement's record entry gives no date, and no other record dates it. The record entry is kept. Updated through the command: removed sdd.from Q135 D12.
+
 ## R198
 
 Record before 2026-12-18: (directed, agent choice accepted, Q135 D13; serves R196; from UC*, G6, K9)
@@ -903,6 +917,8 @@ Evidence link moved out of the line by the agent, from the Council's decision cy
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q135 O338; added sdd.decided-by cyber-sdd#289 Q135; added sdd.decided-by cyber-sdd#289 O338.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from evidence#F4; removed sdd.from ../../.research/deterministic-extraction/evidence.md F4.
+
+Spec-integrity unit 8 (CQ1, the Council's rule O55 d): removed Q135 D13 from sdd.from. No source names it, the statement's record entry gives no date, and no other record dates it. The record entry is kept. Updated through the command: removed sdd.from Q135 D13.
 
 ## R201
 
@@ -914,6 +930,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Update
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from evidence#F10; removed sdd.from ../../.research/deterministic-extraction/evidence.md F10.
 
+Spec-integrity unit 8 (CQ1, the Council's rule O55 d): removed Q135 D16 from sdd.from. No source names it, the statement's record entry gives no date, and no other record dates it. The record entry is kept. Updated through the command: removed sdd.from Q135 D16.
+
 ## R202
 
 Record before 2026-12-18: (directed, agent choice accepted, Q135 D17; serves R184, R201; from UC*, G6, K9)
@@ -923,6 +941,8 @@ Evidence link moved out of the line by the agent, from the Council's decision cy
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q135 O338; added sdd.decided-by cyber-sdd#289 Q135; added sdd.decided-by cyber-sdd#289 O338.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from evidence#F11; removed sdd.from ../../.research/deterministic-extraction/evidence.md F11.
+
+Spec-integrity unit 8 (CQ1, the Council's rule O55 d): removed Q135 D17 from sdd.from. No source names it, the statement's record entry gives no date, and no other record dates it. The record entry is kept. Updated through the command: removed sdd.from Q135 D17.
 
 ## R203
 
@@ -961,6 +981,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 Record before 2026-12-18: (directed, P28 and P33; revised by the Council, O157 and O158, 2026-12-03; serves R112)
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `P33`, `O157`, `O158` is named from the dated record: Council 2026-11-30 (dated records that quote it), Council 2026-12-03 (record entry of this statement). Updated through the command: removed sdd.from P33; removed sdd.from O157; removed sdd.from O158; added sdd.decided-by Council 2026-11-30 P33; added sdd.decided-by Council 2026-12-03 O157; added sdd.decided-by Council 2026-12-03 O158.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `P28` is named from the dated record: rule c: R65/R112 record: "the Council's decisions P28 and O72, 2026-11-30". Updated through the command: removed sdd.from P28; added sdd.decided-by Council 2026-11-30 P28.
 
 ## R167
 
@@ -1084,6 +1106,8 @@ Record before 2026-12-18: (approved, Q74; revised by the Council, P27 and P33, 2
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `P27`, `P33` is named from the dated record: Council 2026-11-30 (record entry of this statement). Updated through the command: removed sdd.from P27; removed sdd.from P33; added sdd.decided-by Council 2026-11-30 P27; added sdd.decided-by Council 2026-11-30 P33.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q74` is named from the dated record: rule c: R105 record: "revised by the Council, P27 and P33, 2026-11-30"; the #289 sightings are Q74 O203 (2026-12-17), another label. Updated through the command: removed sdd.from Q74; added sdd.decided-by Council 2026-11-30 Q74.
+
 ## R116
 
 Record before 2026-12-18: (directed, P27; serves R105)
@@ -1095,6 +1119,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 Record before 2026-12-18: (directed, P29; revised by the Council 2026-12-08, Q186 O231; serves R105)
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q186 O231` is named from the dated record: Council 2026-12-08 (record entry of this statement). Updated through the command: removed sdd.from Q186 O231; added sdd.decided-by Council 2026-12-08 Q186; added sdd.decided-by Council 2026-12-08 O231.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `P29` is named from the dated record: rule d: R117 record: "revised by the Council 2026-12-08". Updated through the command: removed sdd.from P29; added sdd.decided-by Council 2026-12-08 P29.
 
 ## R230
 
@@ -1325,6 +1351,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 Record before 2026-12-18: (directed, P26, confirmed by the Council, Q77, 2026-11-30; plan P2, O8, 2026-12-13; from UC*, G2, G3)
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q77`, `O8`, `P2` is named from the dated record: Council 2026-11-30 (record entry of this statement), Council 2026-12-13 (record entry of this statement). Updated through the command: removed sdd.from Q77; removed sdd.from O8; removed sdd.from P2; added sdd.decided-by Council 2026-11-30 Q77; added sdd.decided-by Council 2026-12-13 O8; added sdd.decided-by Council 2026-12-13 P2.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `P26` is named from the dated record: rule b: Q77 confirmed P26 on 2026-11-30 (R65 record); conflicting dates 11-30/12-01 resolved to the earliest record that quotes it. The only #289 sighting of P26 is a different, later decision (#289 created 2026-12-16). Updated through the command: removed sdd.from P26; added sdd.decided-by Council 2026-11-30 P26.
 
 ## R259
 
@@ -1799,6 +1827,16 @@ Record before 2026-12-18: Inputs (approved, the Council 2026-12-13, O38; from R2
 Record before 2026-12-18: Success (approved, the Council 2026-12-13, O38; G16, from R213, R223, R244)
 
 Record before 2026-12-18: Extensions (approved, the Council 2026-12-13, O38; G16)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `O38` is named from the dated record: rule b: own record entry: "approved, the Council 2026-12-13, O38"; the #304 sighting (Q15 O38) is a different, later label. Updated through the command: removed sdd.from O38; added sdd.decided-by Council 2026-12-13 O38.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `O38` is named from the dated record: rule b: own record entry: "approved, the Council 2026-12-13, O38"; the #304 sighting (Q15 O38) is a different, later label. Updated through the command: removed sdd.from O38; added sdd.decided-by Council 2026-12-13 O38.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `O38` is named from the dated record: rule b: own record entry: "approved, the Council 2026-12-13, O38"; the #304 sighting (Q15 O38) is a different, later label. Updated through the command: removed sdd.from O38; added sdd.decided-by Council 2026-12-13 O38.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `O38` is named from the dated record: rule b: own record entry: "approved, the Council 2026-12-13, O38"; the #304 sighting (Q15 O38) is a different, later label. Updated through the command: removed sdd.from O38; added sdd.decided-by Council 2026-12-13 O38.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `O38` is named from the dated record: rule b: own record entry: "approved, the Council 2026-12-13, O38"; the #304 sighting (Q15 O38) is a different, later label. Updated through the command: removed sdd.from O38; added sdd.decided-by Council 2026-12-13 O38.
 
 ## Section: The plugin's use cases
 

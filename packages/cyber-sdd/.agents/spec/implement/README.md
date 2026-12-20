@@ -76,7 +76,7 @@ here.
 
 - Trigger (directed) a failure is found after the workflow
   handed off, such as a failing CI check.
-  <!-- ail sdd.from: Q185 O229; sdd.decided-by: Council 2026-11-29 -->
+  <!-- ail sdd.decided-by: Council 2026-11-29, Council 2026-11-29 {Q185, O229} -->
 - Entry points (directed) skill: `/sdd:sdd <prompt>` (primary), a request to fix the failing check.
   <!-- ail sdd.from: project-spec#R227; sdd.decided-by: Council 2026-12-08 {Q177, O211}, Council 2026-12-09 {Q219, O321} -->
 - Inputs (assumed) the failing check, and the feature it belongs to.
@@ -84,7 +84,7 @@ here.
 - Success (directed) the failure is triaged and fixed
   through SDD, not outside it: the fix is induced into statements and sent up through the spec, so the change is
   complete again.
-  <!-- ail sdd.from: Q185 O229; sdd.decided-by: Council 2026-11-29 -->
+  <!-- ail sdd.decided-by: Council 2026-11-29, Council 2026-11-29 {Q185, O229} -->
 - Extensions: none yet.
 
 ## What it serves

@@ -392,10 +392,10 @@ flowchart TD
   <!-- ail id: E25; sdd.from: project-spec#R246; sdd.decided-by: Council 2026-11-30 {F21, P27}, Council 2026-12-13 P2; sdd.why: the fresh review is the judge's, E125 -->
 - E26 (approved) what the change got wrong
   against the architecture is reconciled.
-  <!-- ail id: E26; sdd.from: Q74, project-spec#R105; sdd.decided-by: Council 2026-11-30 {P27, P33} -->
+  <!-- ail id: E26; sdd.from: project-spec#R105; sdd.decided-by: Council 2026-11-30 {P27, P33, Q74} -->
 - E27 (approved) a wider improvement it sees is
   proposed apart from the change, which is charged only with what it caused.
-  <!-- ail id: E27; sdd.from: Q74, project-spec#{R105, R13}; sdd.decided-by: Council 2026-11-30 {P27, P33} -->
+  <!-- ail id: E27; sdd.from: project-spec#{R105, R13}; sdd.decided-by: Council 2026-11-30 {P27, P33, Q74} -->
 
 ### Verdicts
 
@@ -441,28 +441,28 @@ E54, E57, E58, E62, and E115 are decided before the other edges from `V`.
 
 - E28 (induced) a criterion with no test or eval
   is unevaluated.
-  <!-- ail id: E28; sdd.from: F20, project-spec#R65 -->
+  <!-- ail id: E28; sdd.from: project-spec#R65; sdd.decided-by: Council 2026-11-30 F20 -->
 - E29 (directed) the runner runs the project's tests and evals over
   each functional criterion, and a criterion holds when its test or eval passes; no subagent judges one.
-  <!-- ail id: E29; sdd.from: P26, Q77, project-spec#{R65, R68} -->
+  <!-- ail id: E29; sdd.from: project-spec#{R65, R68}; sdd.decided-by: Council 2026-11-30 {P26, Q77} -->
 - E30 (approved) a `holds` that rests on unsettled
   statements names them in its row.
-  <!-- ail id: E30; sdd.from: Q59, F17, O55 -->
+  <!-- ail id: E30 -->
 - E31 (approved) a `holds` on settled statements alone names
   none.
-  <!-- ail id: E31; sdd.from: Q59, F17, O55 -->
+  <!-- ail id: E31 -->
 - E32 (directed) a failing deterministic test is its own
   evidence.
-  <!-- ail id: E32; sdd.from: P26, Q77, project-spec#R68 -->
+  <!-- ail id: E32; sdd.from: project-spec#R68; sdd.decided-by: Council 2026-11-30 {P26, Q77} -->
 - E33 (directed) a flaky test's failure counts only when a
   rerun reproduces it.
-  <!-- ail id: E33; sdd.from: P26, Q77, project-spec#R68 -->
+  <!-- ail id: E33; sdd.from: project-spec#R68; sdd.decided-by: Council 2026-11-30 {P26, Q77} -->
 - E34 (directed) a failing eval counts only with a
   reproducing run attached.
-  <!-- ail id: E34; sdd.from: P26, Q77, project-spec#R68 -->
+  <!-- ail id: E34; sdd.from: project-spec#R68; sdd.decided-by: Council 2026-11-30 {P26, Q77} -->
 - E35 (directed) a reproduced failure is counted and goes on to the
   base check.
-  <!-- ail id: E35; sdd.from: P26, Q77, project-spec#{R65, R68} -->
+  <!-- ail id: E35; sdd.from: project-spec#{R65, R68}; sdd.decided-by: Council 2026-11-30 {P26, Q77} -->
 - E36 (directed) a failure a rerun does not reproduce is a
   check giving different results on an unchanged state, so the criterion is `flaky`.
   <!-- ail id: E36; sdd.from: project-spec#R172; sdd.decided-by: Council 2026-12-01 Q92 -->
@@ -473,7 +473,7 @@ E54, E57, E58, E62, and E115 are decided before the other edges from `V`.
   <!-- ail id: E38; sdd.from: project-spec#{R13, K9}; sdd.decided-by: Council 2026-12-01 F16 -->
 - E39 (approved) an eval reuses the verdict
   recorded at the base, a row that still stands there; a failing one makes the criterion known-failing.
-  <!-- ail id: E39; sdd.from: Q59, F17, O55, project-spec#{R13, R196}; sdd.decided-by: Council 2026-12-01 F16 -->
+  <!-- ail id: E39; sdd.from: project-spec#{R13, R196}; sdd.decided-by: Council 2026-12-01 F16 -->
 - E40 (approved) a base row that holds makes the criterion strained.
   <!-- ail id: E40; sdd.from: project-spec#{R13, R196}; sdd.decided-by: Council 2026-12-01 F16 -->
 - E41 (directed) an eval whose base row reads as
@@ -528,7 +528,7 @@ every input still hashes as recorded, whatever commits came since; otherwise the
 a row that records no hashes, as a row written by commit only did. A `declined` or `known-issue` row is the exception: it stands until its criterion's own statement changes,
 whatever happens to its code, its check, or its other inputs, so the row records the criterion's statement as an input
 of its own, `<spec file>#<ID>`, and `stale` reads that input alone (E115). E39 to E41 read it at the base.
-  <!-- ail sdd.from: Q59, F17, O55, Q94, project-spec#{R229, R178, R215}; sdd.decided-by: Council 2026-12-08 {Q168, O190} -->
+  <!-- ail sdd.from: project-spec#{R229, R178, R215}; sdd.decided-by: Council 2026-12-08 {Q168, O190}, Council 2026-12-01 Q94 -->
 
 ```mermaid
 flowchart TD
@@ -538,10 +538,10 @@ flowchart TD
 ```
 
 - E44 (directed) a deterministic check is decided by the runner.
-  <!-- ail id: E44; sdd.from: P26, Q77, project-spec#{R65, R68} -->
+  <!-- ail id: E44; sdd.from: project-spec#{R65, R68}; sdd.decided-by: Council 2026-11-30 {P26, Q77} -->
 - E45 (directed) a verdict a model decides uses a judge model
   that did not write the work, and records the judge model, so a judge that wrote the work can be found.
-  <!-- ail id: E45; sdd.from: P26, Q77 -->
+  <!-- ail id: E45; sdd.decided-by: Council 2026-11-30 {P26, Q77} -->
 
 ### Design criteria's verdicts
 
@@ -650,7 +650,7 @@ It takes each edge and test verdict exactly as the functional verdicts above dec
   <!-- ail id: E49; sdd.from: project-spec#{K9, R69, R177, R210}; sdd.decided-by: Council 2026-12-14 {Q19, O50} -->
 - E50 (directed) the gate passes only when the project's verify or test
   script passes.
-  <!-- ail id: E50; sdd.from: P26, Q77, project-spec#{R65, R68} -->
+  <!-- ail id: E50; sdd.from: project-spec#{R65, R68}; sdd.decided-by: Council 2026-11-30 {P26, Q77} -->
 - E59 (directed) a `flaky` criterion does not pass.
   <!-- ail id: E59; sdd.from: project-spec#R172; sdd.decided-by: Council 2026-12-01 Q92 -->
 - E60 (directed) a `known-issue` criterion passes the gate.
@@ -720,7 +720,7 @@ flowchart TD
   2026-12-13, Q7 O12), written by
   `rules.mjs record functional --criterion <spec file> --verdict holds|strained --judge <model>`, with the finding in
   `--reason` for `strained`.
-  <!-- ail id: E129; sdd.from: Q213, project-spec#R253; sdd.why: a row keyed by the piece's spec -->
+  <!-- ail id: E129; sdd.from: project-spec#R253; sdd.why: a row keyed by the piece's spec -->
 - E134 (directed) the judge, at the gate and in Reconcile's review
   (E125), always runs on a subagent, never in the session that built the piece. When no subagent can be started,
   `code-controller` grades nothing itself and records no judge row; at the gate the piece is `unevaluated`, so the gate

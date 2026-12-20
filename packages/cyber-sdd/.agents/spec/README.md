@@ -577,25 +577,25 @@ UC6 and UC7 (save and resume) moved to [session](session/README.md), with their 
 
 - Trigger (approved) a plugin developer changes a workflow or a controller's operations
   (R223) and tests the workflow.
-  <!-- ail sdd.from: O38, R213, R223, R244; sdd.serves: G16 -->
+  <!-- ail sdd.from: R213, R223, R244; sdd.decided-by: Council 2026-12-13 O38; sdd.serves: G16 -->
 - Entry points (approved) the eval run of the workflow's skill (primary); the plugin repository's
   verify.
-  <!-- ail sdd.from: O38, R213, R223 -->
+  <!-- ail sdd.from: R213, R223; sdd.decided-by: Council 2026-12-13 O38 -->
 - Inputs (approved) the workflow's eval cases, with the controllers replaced by stubs, and the
   plugin's skills.
-  <!-- ail sdd.from: O38, R213, R244 -->
+  <!-- ail sdd.from: R213, R244; sdd.decided-by: Council 2026-12-13 O38 -->
 - Success (approved) the workflow's evals test its calls and its handling of the replies
   without testing the controllers again, and the repository's verify passes only when no skill or spec of the plugin
   addresses a controller's operation to a workflow (R223).
-  <!-- ail sdd.from: O38, R213, R223, R244; sdd.serves: G16 -->
+  <!-- ail sdd.from: R213, R223, R244; sdd.decided-by: Council 2026-12-13 O38; sdd.serves: G16 -->
 - Extensions (approved):
   - UC17.1 (approved) an eval case of a workflow replaces the controllers with stubs: it checks only which calls the workflow
     makes and in what order (R213, R244).
-    <!-- ail id: UC17.1; sdd.from: O38 -->
+    <!-- ail id: UC17.1; sdd.decided-by: Council 2026-12-13 O38 -->
   - UC17.2 (approved) a skill or spec of the plugin addresses a controller's operation to a workflow: the repository's verify
     fails (R223).
-    <!-- ail id: UC17.2; sdd.from: O38 -->
-  <!-- ail sdd.from: O38; sdd.serves: G16 -->
+    <!-- ail id: UC17.2; sdd.decided-by: Council 2026-12-13 O38 -->
+  <!-- ail sdd.decided-by: Council 2026-12-13 O38; sdd.serves: G16 -->
 
 ## Criteria
 
@@ -691,7 +691,7 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   <!-- ail id: R199; sdd.from: N10, UC*, G8, A4, evidence#F5; sdd.decided-by: Council 2026-12-03 {Q135, D14}, cyber-sdd#289 {Q64, O178, Q65, O189, Q86, O216, Q89, O222, J337, Q117, O303, J347, Q123, O311, J355, J366, Q133, O334, Q74, O203, Q135, O338}; sdd.serves: K1, R55 -->
 - R200 (directed) A reference to a statement is a Markdown link or an ID
   citation, never a word match.
-  <!-- ail id: R200; sdd.from: Q135 D15, UC*, G8, A4, evidence#F8; sdd.decided-by: cyber-sdd#289 {Q135, O338}; sdd.serves: R191 -->
+  <!-- ail id: R200; sdd.from: UC*, G8, A4, evidence#F8; sdd.decided-by: cyber-sdd#289 {Q135, O338}; sdd.serves: R191 -->
 - R279 (directed) A statement's state is always visible right after its ID, as `(approved)`, `(directed)`, `(tentative)`,
   `(assumed)`, or `(induced)`, and it is in no annotation key (R280 holds the annotation's keys). The
   state is a closed set at a fixed place, read by a fixed rule (K2).
@@ -762,7 +762,7 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   realization alone (R190, R192); a criterion with nothing beneath it is
   unevaluated. A judge's grade of a piece against its builder and architect bar (R246) is not a criterion's verdict: it
   is a further verdict the implementation gate reads (R253).
-  <!-- ail id: R65; sdd.from: P26, P28, O72, O158, UC*, G6, K9; sdd.decided-by: Council 2026-11-30 Q77, Council 2026-12-03 O157, Council 2026-12-13 {O8, P2} -->
+  <!-- ail id: R65; sdd.from: UC*, G6, K9; sdd.decided-by: Council 2026-11-30 {Q77, P26, P28, O72}, Council 2026-12-03 {O157, O158}, Council 2026-12-13 {O8, P2} -->
 - R68 (directed) A failing criterion that an eval checks counts as failing only with a reproducing run attached. A
   failing deterministic test is its own evidence, unless the test is flaky (its verdict changes on an unchanged
   state); then it counts only when a rerun reproduces it.
@@ -778,13 +778,13 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   per-design-criterion acceptance check. A design outcome that needs a black-box test is written by `code-controller` as an
   integration test on an edge of the realization (R190). A design criterion with no collaboration graph in the
   realization is unevaluated and is listed as untraced.
-  <!-- ail id: R112; sdd.from: P28, O72, O158, UC*, G6, K9; sdd.decided-by: Council 2026-11-30 F18, Council 2026-12-03 O157, Council 2026-12-13 {O8, P2}, Council 2026-12-14 {Q19, O50, J123}; sdd.serves: K9 -->
+  <!-- ail id: R112; sdd.from: UC*, G6, K9; sdd.decided-by: Council 2026-11-30 {F18, P28, O72}, Council 2026-12-03 {O157, O158}, Council 2026-12-13 {O8, P2}, Council 2026-12-14 {Q19, O50, J123}; sdd.serves: K9 -->
 - R172 (directed) A criterion whose check gives different results on an unchanged state is `flaky`. A `flaky` criterion does not
   pass a gate. It leaves `flaky` only when its check, run on its own the configured number of times in a row, passes
   every time; any failure keeps it `flaky`. That number is the `flakyReruns` setting (R175), which has a fixed default; its value is the config piece's functional spec's. The reruns
   happen at the gate, for each criterion whose standing row reads `flaky`, and `flakyReruns` is a
   whole number of at least 1.
-  <!-- ail id: R172; sdd.from: Q105, UC1.8, G6, R203, Q112, Q113; sdd.decided-by: Council 2026-12-01 {Q92, Q106} -->
+  <!-- ail id: R172; sdd.from: UC1.8, G6, R203; sdd.decided-by: Council 2026-12-01 {Q92, Q106, Q105, Q112, Q113} -->
 - R173 (directed) Only the Council marks a failing criterion `known-issue`, with its reason, to keep a change focused on one
   part of a feature. A `known-issue` passes the gate. Resuming work on the feature lists each of its known issues for
   the Council to pick up. It does not replace `declined`: a known issue is to be done later, a declined criterion
@@ -831,19 +831,19 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
 - R197 (directed) "Base" has three names, one for each of three
   commits: the change base is the last commit the work shares with trunk; the spec revision is the commit at which the spec
   last changed; the checkpoint commit is the commit a saved checkpoint records. A statement says which it means.
-  <!-- ail id: R197; sdd.from: Q135 D12, UC1.8, G6, evidence#F3; sdd.decided-by: cyber-sdd#289 {Q135, O338}; sdd.serves: R13 -->
+  <!-- ail id: R197; sdd.from: UC1.8, G6, evidence#F3; sdd.decided-by: cyber-sdd#289 {Q135, O338}; sdd.serves: R13 -->
 - R198 (directed) A commit that revises a spec records in itself
   which spec and which statements it revised, in a form a script reads without judgment; the form is the one the
   evidence names.
-  <!-- ail id: R198; sdd.from: Q135 D13, UC*, G6, K9, evidence#F4; sdd.decided-by: cyber-sdd#289 {Q135, O338}; sdd.serves: R196 -->
+  <!-- ail id: R198; sdd.from: UC*, G6, K9, evidence#F4; sdd.decided-by: cyber-sdd#289 {Q135, O338}; sdd.serves: R196 -->
 - R201 (directed) A verdict rule or command
   gives the same result for the same input whichever skill calls it.
-  <!-- ail id: R201; sdd.from: Q135 D16, UC*, G6, K9, evidence#F10; sdd.decided-by: cyber-sdd#289 {Q135, O338}; sdd.serves: R184 -->
+  <!-- ail id: R201; sdd.from: UC*, G6, K9, evidence#F10; sdd.decided-by: cyber-sdd#289 {Q135, O338}; sdd.serves: R184 -->
 - R202 (directed) Each
   controller, `spec-controller` included, runs the verdict rules and commands it calls, the ones that record verdicts among them, itself,
   without calling another skill or controller; how they ship with it is
   [`skills/skills.spec.md`](../../skills/skills.spec.md) R11.
-  <!-- ail id: R202; sdd.from: Q135 D17, UC*, G6, K9, evidence#F11; sdd.decided-by: cyber-sdd#289 {Q135, O338}; sdd.serves: R184, R201 -->
+  <!-- ail id: R202; sdd.from: UC*, G6, K9, evidence#F11; sdd.decided-by: cyber-sdd#289 {Q135, O338}; sdd.serves: R184, R201 -->
 - R203 (directed) A `flaky` base verdict is not already
   failing. The reruns R172 sets decide, run on the change's state at the gate: a criterion that fails on every rerun is
   charged to the change, and one whose reruns both pass and fail stays `flaky`, which does not pass the gate (R172).
@@ -870,7 +870,7 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   component), so no piece's functional spec owns a design criterion. The link is the feature's realization (R190),
   the feature-level functional spec, held by `code-controller`, not a `mapping.md` kept by the workflow. The mapping
   view is generated from the citations in the pieces' functional specs (R191). The roll-up reads the realization, not the functional criteria's citations alone.
-  <!-- ail id: R113; sdd.from: P28; sdd.decided-by: Council 2026-11-30 P33, Council 2026-12-03 {O157, O158}; sdd.serves: R112 -->
+  <!-- ail id: R113; sdd.decided-by: Council 2026-11-30 {P33, P28}, Council 2026-12-03 {O157, O158}; sdd.serves: R112 -->
 - R167 (directed) The functional spec is not shaped like the design spec. Its criteria are its tests: for an agent skill,
   its eval cases; for code, the tests the project's own test runner runs for that code, whatever the language. A functional criterion's verdict is its test's verdict, and the realization's edges reach those tests through
   the pieces' specs (R190).
@@ -992,13 +992,13 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   wrong is reconciled: the Oracle's findings by the workflow (R116), the Architect's by its controller. They keep to the change's scope: it is charged only with what it caused (R13), and a wider improvement they
   see is proposed apart from the change. The Oracle never writes a verdict (R116). At the implementation rung the Architect also plans how the
   code is split: see R189, R190, and the implementation controller's functional spec.
-  <!-- ail id: R105; sdd.from: Q74, R230, UC*, G6, G13; sdd.decided-by: Council 2026-11-30 {P27, P33} -->
+  <!-- ail id: R105; sdd.from: R230, UC*, G6, G13; sdd.decided-by: Council 2026-11-30 {P27, P33, Q74} -->
 - R116 (directed) The Oracle never writes a verdict. Its findings go back through the workflow as
   reconcile work, or to the Council when a settled statement is involved (R53).
   <!-- ail id: R116; sdd.decided-by: Council 2026-11-30 P27; sdd.serves: R105 -->
 - R117 (directed) The Oracle's instructions are the reference `sdd.oracle`, which the
   workflow loads and a repository or user may add to.
-  <!-- ail id: R117; sdd.from: P29; sdd.decided-by: Council 2026-12-08 {Q186, O231}; sdd.serves: R105 -->
+  <!-- ail id: R117; sdd.decided-by: Council 2026-12-08 {Q186, O231, P29}; sdd.serves: R105 -->
 - R230 (directed) A workflow runs only the actors a criterion places at it: `implement-workflow` runs
   the Oracle that R105 places at the workflow, and a workflow at which no criterion places an Oracle runs none.
   <!-- ail id: R230; sdd.from: UC*, G6; sdd.decided-by: Council 2026-12-09 Q218 -->
@@ -1196,7 +1196,7 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   statement of the rung or of another rung, with the change it made or the conflict it returns for the Council (R53);
   that is reconcile work, not the gate (K9), except that the fresh review of the implementation set is R246's judge.
   Whether the rung's use cases and criteria still serve its intent is the Oracle's lens (R105), not the controller's.
-  <!-- ail id: R255; sdd.from: P26, UC*, G2, G3; sdd.decided-by: Council 2026-11-30 Q77, Council 2026-12-13 {O8, P2} -->
+  <!-- ail id: R255; sdd.from: UC*, G2, G3; sdd.decided-by: Council 2026-11-30 {Q77, P26}, Council 2026-12-13 {O8, P2} -->
 - R259 (induced)
   a layer of a reference that cannot be read is passed over, the next layer that loads answers, and the plugin's
   bundled default answers last; when the load itself cannot run, the skill that needs the reference reads its bundled

@@ -86,6 +86,10 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Update
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R227; removed sdd.from parent R227.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q185 O229` is named from the dated record: rule d: record: "the Council in the session of 2026-11-29; moved, Q185 O229". Updated through the command: removed sdd.from Q185 O229; added sdd.decided-by Council 2026-11-29 Q185; added sdd.decided-by Council 2026-11-29 O229.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q185 O229` is named from the dated record: rule d: record: "the Council in the session of 2026-11-29; moved, Q185 O229". Updated through the command: removed sdd.from Q185 O229; added sdd.decided-by Council 2026-11-29 Q185; added sdd.decided-by Council 2026-11-29 O229.
+
 ## Section: What it serves
 
 Record before 2026-12-18: (induced, from ../realization.md; Q226 O346; R258 added by an agent from the Council's decision 2026-12-13, Q12 O25, which split it from R78 to fix J32) on the line "The workflow carries part of the plugin's use…"

@@ -82,6 +82,8 @@ Record before 2026-12-18: (assumed, from `references/spec.md` step 1; F80)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from references; removed sdd.from skills/sdd/references/spec.md; imports entry references.
 
+Spec-integrity unit 8 (CQ1, the Council's rule O55 d): removed F80 from sdd.from. No source names it, the statement's record entry gives no date, and no other record dates it. The record entry is kept. Updated through the command: removed sdd.from F80.
+
 ## UC8.2
 
 Record before 2026-12-18: (directed, the Council 2026-12-08, Q184 O227; revised by an agent from the Council's decision Q219 O321, 2026-12-09, parent R227; was: `spec-controller` returns a section's open questions: the Council is asked each one, and the answers go back to `spec-controller` in the workflow's next call)
@@ -96,11 +98,15 @@ Record before 2026-12-18: (assumed, from `references/code.md` step 1 of Before t
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from code; removed sdd.from skills/implement-workflow/references/code.md; imports entry code.
 
+Spec-integrity unit 8 (CQ1, the Council's rule O55 d): removed F80 from sdd.from. No source names it, the statement's record entry gives no date, and no other record dates it. The record entry is kept. Updated through the command: removed sdd.from F80.
+
 ## UC14.2
 
 Record before 2026-12-18: (assumed, from `references/code.md` step 2 of Before the loop; F80)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from code; removed sdd.from skills/implement-workflow/references/code.md.
+
+Spec-integrity unit 8 (CQ1, the Council's rule O55 d): removed F80 from sdd.from. No source names it, the statement's record entry gives no date, and no other record dates it. The record entry is kept. Updated through the command: removed sdd.from F80.
 
 ## UC14.3
 
@@ -184,11 +190,15 @@ Record before 2026-12-18: (assumed, from `references/code.md` step 1 of Before t
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from code; removed sdd.from skills/implement-workflow/references/code.md.
 
+Spec-integrity unit 8 (CQ1, the Council's rule O55 d): removed F80 from sdd.from. No source names it, the statement's record entry gives no date, and no other record dates it. The record entry is kept. Updated through the command: removed sdd.from F80.
+
 ## E125
 
 Record before 2026-12-18: (assumed, from `references/code.md` step 2 of Before the loop, and `update.md` step 2; F80; moved from `implement-workflow.spec.md`)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from code; removed sdd.from skills/implement-workflow/references/code.md.
+
+Spec-integrity unit 8 (CQ1, the Council's rule O55 d): removed F80 from sdd.from. No source names it, the statement's record entry gives no date, and no other record dates it. The record entry is kept. Updated through the command: removed sdd.from F80.
 
 ## E142
 
@@ -278,9 +288,13 @@ Record before 2026-12-18: (directed, and approved, Q61, from R84 and R94, parent
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R1; added sdd.from project-spec#R3; removed sdd.from parent R1; removed sdd.from parent R3.
 
+Spec-integrity unit 8 (CQ1, the Council's rule O55 d): removed Q61 from sdd.from. No source names it, the statement's record entry gives no date, and no other record dates it. The record entry is kept. Updated through the command: removed sdd.from Q61.
+
 ## E7
 
 Record before 2026-12-18: (approved, Q61, from R94)
+
+Spec-integrity unit 8 (CQ1, the Council's rule O55 d): removed Q61 from sdd.from. No source names it, the statement's record entry gives no date, and no other record dates it. The record entry is kept. Updated through the command: removed sdd.from Q61.
 
 ## E11
 
@@ -554,6 +568,8 @@ Record before 2026-12-18: (assumed, from `references/spec.md` step 1; F80)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from references; removed sdd.from skills/sdd/references/spec.md.
 
+Spec-integrity unit 8 (CQ1, the Council's rule O55 d): removed F80 from sdd.from. No source names it, the statement's record entry gives no date, and no other record dates it. The record entry is kept. Updated through the command: removed sdd.from F80.
+
 ## E122
 
 Record before 2026-12-18: (directed, the Council 2026-12-08, Q184 O227, parent R216; revised by an agent from the Council's decision Q219 O321, 2026-12-09, parent R227; was: `spec-controller` asks the Council nothing: it returns each section's open questions to its caller, and the workflow puts each to the Council and writes no statement itself)
@@ -719,6 +735,8 @@ State changed from induced to assumed by the migration, as the Council decided (
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from Council 2026-12-08; removed sdd.from Council 2026-12-09; removed sdd.from cyber-sdd#294; added sdd.decided-by Council 2026-12-08; added sdd.decided-by Council 2026-12-09; added sdd.decided-by cyber-sdd#294.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R221; added sdd.from project-spec#R227; added sdd.from project-spec#R216; removed sdd.from parent R221; removed sdd.from parent R227; removed sdd.from parent R216.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `F45` is named from the dated record: rule a: record: "the Council's decision F45, cyber-sdd#294, 2026-12-17"; #304 F45 is a later, other finding (b). Updated through the command: removed sdd.from F45; added sdd.decided-by cyber-sdd#294 F45.
 
 ## The check before the workflows
 

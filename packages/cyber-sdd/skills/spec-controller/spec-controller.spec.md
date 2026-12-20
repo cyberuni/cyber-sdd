@@ -579,13 +579,13 @@ flowchart TD
 - E54 (directed) a fresh subagent that did not write the rung, given the Architect's
   instructions, reviews its consistency and its structure against the architecture, as part of reconciling it, not as
   the gate (K9).
-  <!-- ail id: E54; sdd.from: P26, Q77, project-spec#{R65, R105}; sdd.decided-by: Council 2026-11-30 {F27, F21, P27} -->
+  <!-- ail id: E54; sdd.from: project-spec#{R65, R105}; sdd.decided-by: Council 2026-11-30 {F27, F21, P27, P26, Q77} -->
 - E55 (directed) what the change got wrong is reconciled within the change, by the spec
   controller as the only writer of the design spec's statements.
   <!-- ail id: E55; sdd.from: project-spec#R105 -->
 - E56 (approved) a wider improvement the review sees
   is proposed apart from the change, which is charged only with what it caused.
-  <!-- ail id: E56; sdd.from: Q74, project-spec#{R105, R13}; sdd.decided-by: Council 2026-11-30 {P27, P33} -->
+  <!-- ail id: E56; sdd.from: project-spec#{R105, R13}; sdd.decided-by: Council 2026-11-30 {P27, P33, Q74} -->
 
 ```mermaid
 flowchart TD
@@ -597,7 +597,7 @@ flowchart TD
 - E57 (directed) the return to the
   workflow lists a reference to each criterion the reconcile added or changed, for the workflow to send down to the
   implementation controller; the spec controller sends nothing down itself.
-  <!-- ail id: E57; sdd.from: P26; sdd.decided-by: Council 2026-11-30 {Q77, P32} -->
+  <!-- ail id: E57; sdd.decided-by: Council 2026-11-30 {Q77, P32, P26} -->
 - E58 (directed) a criterion the reconcile left unchanged is not referenced.
   <!-- ail id: E58 -->
 
@@ -618,7 +618,7 @@ flowchart TD
   <!-- ail id: E59; sdd.from: project-spec#K11; sdd.decided-by: Council 2026-11-30 {F22, F21, Q153} -->
 - E60 (induced) otherwise it is not conservative: a settled criterion is
   removed, or is no longer the same statement. A criterion added, removed, or reworded while unsettled does not make it so.
-  <!-- ail id: E60; sdd.from: Q153, project-spec#K11 -->
+  <!-- ail id: E60; sdd.from: project-spec#K11; sdd.decided-by: Council 2026-12-03 Q153 -->
 - E61 (approved) when it cannot be told whether an edited settled criterion is the same statement,
   the edit is returned as a conflict for the Council.
   <!-- ail id: E61; sdd.from: project-spec#R61 -->
@@ -746,7 +746,7 @@ flowchart TD
   spec judge's pass is recorded: `spec-controller` records the readiness row with the judge's model after the judge's
   findings leave nothing that counts, and a spec with no recorded judge pass is not called ready. A finding counts
   until a later round no longer returns it or it is written under Open questions.
-  <!-- ail id: E141; sdd.from: Q46 O132, J228, project-spec#{K14, R238}; sdd.decided-by: Council 2026-12-13 {Q214, O11} -->
+  <!-- ail id: E141; sdd.from: project-spec#{K14, R238}; sdd.decided-by: Council 2026-12-13 {Q214, O11}, Council 2026-12-15 {Q46, O132, J228} -->
 - E143 (approved) the spec
   judge runs on a different model from the writer's by default, and records its model; when the harness has none other,
   it runs on the same model and records that.
@@ -755,7 +755,7 @@ flowchart TD
   run on a subagent, never in the session that wrote the spec. When no subagent can be started, the writer does not
   grade the spec itself, no judged pass and no readiness row is recorded, and the return tells the Council the spec
   was not judged. The call still goes on: a section it drafts is returned marked not judged.
-  <!-- ail id: E145; sdd.from: Q47 O135, project-spec#R278; sdd.decided-by: Council 2026-12-14 {Q27, O77} -->
+  <!-- ail id: E145; sdd.from: project-spec#R278; sdd.decided-by: Council 2026-12-14 {Q27, O77}, Council 2026-12-15 {Q47, O135} -->
 - E147 (directed) the spec judge's brief points it at the
   section of the judge reference addressed to the judge, which says the reference's numbered steps are the controller's
   and carries all the judge needs: the judge starts no subagent, edits no file, does not report a departure the spec

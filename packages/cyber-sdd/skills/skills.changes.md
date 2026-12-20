@@ -10,6 +10,8 @@ Record before 2026-12-18: (directed)
 
 Record before 2026-12-18: (approved, Q48)
 
+Spec-integrity unit 8 (CQ1, the Council's rule O55 d): removed Q48 from sdd.from. No source names it, the statement's record entry gives no date, and no other record dates it. The record entry is kept. Updated through the command: removed sdd.from Q48.
+
 ## R3
 
 Record before 2026-12-18: (directed)
@@ -23,6 +25,8 @@ Removed R219, which this statement cited as `parent R219`: its ID is no longer i
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q181 O219` is named from the dated record: Council 2026-12-08 (dated records that quote it). Updated through the command: removed sdd.from Council 2026-12-08; removed sdd.from Q181 O219; added sdd.decided-by Council 2026-12-08; added sdd.decided-by Council 2026-12-08 Q181; added sdd.decided-by Council 2026-12-08 O219.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R227; removed sdd.from parent R227; imports entry project-spec.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q182 O223` is named from the dated record: rule c: record: "the Council 2026-12-08, ... Q181 O219, Q182 O223". Updated through the command: removed sdd.from Q182 O223; added sdd.decided-by Council 2026-12-08 Q182; added sdd.decided-by Council 2026-12-08 O223.
 
 ## R7
 
@@ -61,6 +65,8 @@ Record before 2026-12-18: (directed, parent R201, R202, the Council's acceptance
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q10 O18`, `J19` is named from the dated record: Council 2026-12-13 (record entry of this statement). Updated through the command: removed sdd.from Q10 O18; removed sdd.from J19; added sdd.decided-by Council 2026-12-13 Q10; added sdd.decided-by Council 2026-12-13 O18; added sdd.decided-by Council 2026-12-13 J19.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R201; added sdd.from project-spec#R202; removed sdd.from parent R201; removed sdd.from parent R202; removed sdd.from R202.
+
+Spec-integrity unit 8 (CQ1, the Council's rule O55 d): removed Q135 D16, D17 from sdd.from. No source names it, the statement's record entry gives no date, and no other record dates it. The record entry is kept. Updated through the command: removed sdd.from Q135 D16; removed sdd.from D17.
 
 ## Section: Skills
 

@@ -128,7 +128,7 @@ flowchart TD
   nested list item, or the next statement; its line number stays the first line's, and its annotation is the last line of
   its list item, indented to the item's text, after any nested list item or table it holds, which is where `ail` reads a
   list item's annotation; one amid the item's content is not read, and the statement is refused for having none. `lint`, the spec facts, and the conservative-change check read it so.
-  <!-- ail id: E12; sdd.from: F127; sdd.decided-by: cyber-sdd#289 {Q64, O178}; sdd.why: the house specs wrap a long statement onto the next lines -->
+  <!-- ail id: E12; sdd.decided-by: cyber-sdd#289 {Q64, O178}; sdd.why: the house specs wrap a long statement onto the next lines -->
 - E13 (directed) a line in the old form, a comma and sources after the state, such as
   `(induced, from X)`, is refused, and the reason says `rules.mjs migrate` rewrites it; no tool reads both forms.
   <!-- ail id: E13; sdd.from: project-spec#R283; sdd.decided-by: cyber-sdd#289 {Q67, O185} -->

@@ -14,6 +14,8 @@ Source: spec-integrity R310, R343, R320 (in the states the design spec holds the
 
 The reference lists were formatted through the command (src/spec/statement-update.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R310 was gathered into ../../.agents/spec/spec-integrity/README.md#{R310, R343, R320}; sdd.from ../../.agents/spec/spec-integrity/README.md#R343 was gathered into ../../.agents/spec/spec-integrity/README.md#{R310, R343, R320}; sdd.from ../../.agents/spec/spec-integrity/README.md#R320 was gathered into ../../.agents/spec/spec-integrity/README.md#{R310, R343, R320}.
 
+Unit 9g (2026-12-20): every command that writes a statement writes the bold form, - **<ID>** (<state>) <text>, with no id in its annotation (parent R199, R280; spec-integrity R546). Updated through the command: text.
+
 ## E2
 
 Source: spec-integrity R313 (in the states the design spec holds them), unit 7b of its build. Induced from `src/spec/statement-update.ts`, with its test `E2`.
@@ -27,6 +29,8 @@ Source: spec-integrity R314 (in the states the design spec holds them), unit 7b 
 Source: spec-integrity R311, R482, R470 (in the states the design spec holds them), unit 7b of its build. Induced from `src/spec/statement-update.ts`, with its test `E4`.
 
 The reference lists were formatted through the command (src/spec/statement-update.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R311 was gathered into ../../.agents/spec/spec-integrity/README.md#{R311, R482, R470}; sdd.from ../../.agents/spec/spec-integrity/README.md#R482 was gathered into ../../.agents/spec/spec-integrity/README.md#{R311, R482, R470}; sdd.from ../../.agents/spec/spec-integrity/README.md#R470 was gathered into ../../.agents/spec/spec-integrity/README.md#{R311, R482, R470}.
+
+Unit 9g (2026-12-20): every command that writes a statement writes the bold form, - **<ID>** (<state>) <text>, with no id in its annotation (parent R199, R280; spec-integrity R546). Updated through the command: text.
 
 ## E5
 

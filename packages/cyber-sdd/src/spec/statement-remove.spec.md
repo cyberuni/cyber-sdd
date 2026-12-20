@@ -58,7 +58,7 @@ flowchart TD
 
 - E1 (induced) the statement, its annotation, and its record entry are gone and its ID is retired, each `sdd.from` and `sdd.serves` item that cited it cites the successor instead, each citing statement's record entry names the removed ID and what replaced it, and the check of the graph reports no reference to the removed ID, in the registry's same all-or-nothing write (UC21, R315, R317, R318, R320).
   <!-- ail id: E1; sdd.from: ../../.agents/spec/spec-integrity/README.md#{R315, R317, R318} -->
-- E2 (induced) a citing statement in another spec, in the parent, or in a functional spec is rewritten as one in the same spec is, the successor written through the key the citing file declares for its file, an entry added to its `imports:` when it declares none (UC21.2, R318, R473).
+- E2 (induced) a citing statement in another spec, in the parent, or in a functional spec is rewritten as one in the same spec is, with no `id` key in the annotation it writes, the successor written through the key the citing file declares for its file, an entry added to its `imports:` when it declares none (UC21.2, R318, R473).
   <!-- ail id: E2; sdd.from: ../../.agents/spec/spec-integrity/README.md#{R318, R473} -->
 - E3 (induced) with no successor named and nothing citing the statement, it is removed as E1 says and its ID is retired; the command drops no citing item itself (UC21, R316, R406).
   <!-- ail id: E3; sdd.from: ../../.agents/spec/spec-integrity/README.md#R316 -->

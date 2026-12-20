@@ -197,7 +197,6 @@ export function removeStatement(root: string, input: RemoveInput, options: Write
 		let annotation: string
 		try {
 			annotation = writeAnnotation({
-				id,
 				from: parsed.from,
 				decidedBy: parsed.decidedBy,
 				serves: parsed.serves,
@@ -570,7 +569,6 @@ export function removeStatement(root: string, input: RemoveInput, options: Write
 			let annotation: string
 			try {
 				annotation = writeAnnotation({
-					...(p.id !== undefined ? { id: p.id } : {}),
 					from: out.from,
 					decidedBy: p.decidedBy,
 					serves: out.serves,

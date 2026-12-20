@@ -51,7 +51,6 @@ export function rewriteLists<C extends CiteChange>(
 	let annotation: string
 	try {
 		annotation = writeAnnotation({
-			...(p.id !== undefined ? { id: p.id } : {}),
 			from: out.from,
 			decidedBy: out['decided-by'],
 			serves: out.serves,

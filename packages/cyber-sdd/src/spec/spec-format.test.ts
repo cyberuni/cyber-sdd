@@ -43,10 +43,17 @@ const base = (citers: string[], skip: string[] = [], records = IMP) => {
 	)
 }
 /** The text of a list of a statement, as written. */
-const list = (id: string, name = 'from', file = DESIGN): string | undefined =>
-	new RegExp(`<!-- ail id: ${id.replace('.', '\\.')};[^>]*?sdd\\.${name}: (.*?)(?:; sdd\\.|\\s*-->)`).exec(
-		get(file),
-	)?.[1]
+const list = (id: string, name = 'from', file = DESIGN): string | undefined => {
+	// the annotation under the statement line, which holds an `id` key until the command writes it (the bold ID replaces it)
+	const lines = get(file).split('\n')
+	const at = lines.findIndex((l) =>
+		new RegExp(`^\\s*- (?:\\*\\*${id.replace('.', '\\.')}\\*\\*|${id.replace('.', '\\.')}) \\(`).test(l),
+	)
+	const annotation = at < 0 ? undefined : lines[at + 1]
+	return annotation === undefined
+		? undefined
+		: new RegExp(`<!-- ail[^>]*?sdd\\.${name}: (.*?)(?:; sdd\\.|\\s*-->)`).exec(annotation)?.[1]
+}
 const run = (input: FormatInput = {}) => formatLists(root, { cwd: root, ...input }, { history: noHistory })
 type Refusal = Extract<FormatResult, { done: false }>
 type Done = Extract<FormatResult, { done: true }>

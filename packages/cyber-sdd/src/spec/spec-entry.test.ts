@@ -255,9 +255,9 @@ describe('give an entry a new key (UC32, R465, R387, R518)', () => {
 		expect(r).toMatchObject({ key: 'core', record: 'imports', reference: './lib.spec.md' })
 		expect(front(A)).toContain('imports:\n  core: ./lib.spec.md\nsources:')
 		const text = get(A)
-		expect(text).toContain('<!-- ail id: E1; sdd.from: core#E1 -->')
+		expect(text).toContain('<!-- ail sdd.from: core#E1 -->')
 		expect(text).toContain('sdd.from: core#{E1, E2}, project-spec#R1; sdd.decided-by: cyber-sdd#289 Q1 -->')
-		expect(text).toContain('<!-- ail id: E3; sdd.from: core -->')
+		expect(text).toContain('<!-- ail sdd.from: core -->')
 		expect(get('src/a.test.ts')).toBe(TESTS.replace('E1: lib#E1', 'E1: core#E1').replace('E3: lib#{', 'E3: core#{'))
 		expect(r.rewritten.map((x) => `${x.file}:${x.line} ${x.from}>${x.to}`)).toEqual([
 			`${A}:18 lib#E1>core#E1`,
@@ -298,7 +298,8 @@ describe('give an entry a new key (UC32, R465, R387, R518)', () => {
 		expect(get('src/a.test.ts')).toContain('mylib#E1')
 		expect(get(A)).toContain('project-spec#R1')
 		expect(done({ action: 'rekey', key: 'core', newKey: 'lib' }).key).toBe('lib')
-		expect(get(A)).toBe(A_TEXT)
+		// an annotation the command writes has no `id`, which the bold label replaces
+		expect(get(A)).toBe(A_TEXT.replaceAll(/(<!-- ail) id: E\d+; (sdd\.from: [^;>]*(?:lib|core))/g, '$1 $2'))
 		expect(get('src/a.test.ts')).toBe(TESTS)
 		expect(refused({ action: 'rekey', key: 'lib', newKey: 'lib' }).reason).toBe('unchanged')
 	})

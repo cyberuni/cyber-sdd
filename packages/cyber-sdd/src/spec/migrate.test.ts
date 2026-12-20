@@ -37,9 +37,10 @@ const reduced = (text: string) =>
 	text
 		.replace(/^(\s*- \S+(?: \S+)? \()(\w+)[,;][^)]*\)/gm, '$1$2)')
 		.replace(/^(\s*- \S+(?: \S+)? \(\w+\)):(?=\s*\S)/gm, '$1')
+		.replace(/^(\s*- )([A-Z]{1,3}\d+(?:\.\d+)*)( \()/gm, '$1**$2**$3')
 /** The old-form fixture as the migration leaves it for a reader: the retired item gone, the use case heading with its state. */
 const unchanged = (text: string) =>
-	reduced(text).replace('- R3 (retired) Retired.\n', '').replace('### UC1 — ', '### UC1 (assumed) — ')
+	reduced(text).replace('- **R3** (retired) Retired.\n', '').replace('### UC1 — ', '### **UC1** (assumed) — ')
 const map = (state: string, after: string, id: string | undefined = 'R1') =>
 	mapParenthesis(state, after, id, root, root)
 
@@ -135,7 +136,7 @@ describe('the migration into the annotated form (parent R283)', () => {
 		run()
 		const text = get('.agents/spec/feature/README.md')
 		expect(text).toContain(
-			'- R1 (directed) every note is kept.\n  <!-- ail id: R1; sdd.from: Q18 O47, UC*, G8; sdd.serves: K1, R55 -->',
+			'- **R1** (directed) every note is kept.\n  <!-- ail sdd.from: Q18 O47, UC*, G8; sdd.serves: K1, R55 -->',
 		)
 	})
 	it('E5: a cited ID, a qualified reference, a path, and a link are kept as written; words after a path are not', () => {
@@ -197,14 +198,14 @@ describe('the migration into the annotated form (parent R283)', () => {
 	it('E8: a statement with no source gets no sdd.from, and still an annotation with its id', () => {
 		put('src/b.spec.md', '# B\n\n- E1 (assumed) a thing.\n')
 		run()
-		expect(get('src/b.spec.md')).toContain('- E1 (assumed) a thing.\n  <!-- ail id: E1 -->')
+		expect(get('src/b.spec.md')).toContain('- **E1** (assumed) a thing.\n  <!-- ail -->')
 	})
 	it("E9: serves, a goal's actor, and a use case's goals go to sdd.serves; an explicit from stays in sdd.from", () => {
 		run()
 		const text = get('.agents/spec/feature/README.md')
-		expect(text).toContain('- G1 (directed) the writer keeps notes.\n  <!-- ail id: G1; sdd.serves: A1 -->')
+		expect(text).toContain('- **G1** (directed) the writer keeps notes.\n  <!-- ail sdd.serves: A1 -->')
 		expect(text).toContain('- Trigger (approved) the writer asks.\n  <!-- ail sdd.serves: G1 -->')
-		expect(text).toContain('  - UC1.1 (assumed) The note is empty.\n    <!-- ail id: UC1.1; sdd.serves: G1 -->')
+		expect(text).toContain('  - **UC1.1** (assumed) The note is empty.\n    <!-- ail sdd.serves: G1 -->')
 		expect(map('directed', 'from G8, A4').from).toEqual(['G8', 'A4'])
 		expect(map('directed', 'G8, R245 to R253').from).toEqual(['G8', 'R245 to R253'])
 	})
@@ -261,7 +262,7 @@ describe('the migration into the annotated form (parent R283)', () => {
 		run()
 		const text = get('src/b.spec.md')
 		expect(visible(text)).toBe(
-			'# B\n\n## What\n\nKept prose.\n\n## Criteria\n\n- E2 (directed) New.\n\n## Open questions\n\n- None.\n',
+			'# B\n\n## What\n\nKept prose.\n\n## Criteria\n\n- **E2** (directed) New.\n\n## Open questions\n\n- None.\n',
 		)
 		expect(text).not.toMatch(/retired|Retired|Moved out|nested/)
 		expect(lint(text).malformed).toEqual([])
@@ -298,7 +299,7 @@ describe('the migration into the annotated form (parent R283)', () => {
 		)
 		run()
 		expect(visible(get('src/e.spec.md'))).toBe(
-			'# E\n\nProse with\n\n\ntwo blank lines.\n\n## Criteria\n\n```text\n## Fake\n\n\na\n```\n\n- E2 (directed) Kept.\n',
+			'# E\n\nProse with\n\n\ntwo blank lines.\n\n## Criteria\n\n```text\n## Fake\n\n\na\n```\n\n- **E2** (directed) Kept.\n',
 		)
 	})
 	it('E10: of the sections a deletion empties, those the form requires stay whatever their case, and the others go', () => {
@@ -360,7 +361,7 @@ describe('the migration into the annotated form (parent R283)', () => {
 	it('E11: a reason after a colon of an assumed or induced statement moves to sdd.why; on another state it does not', () => {
 		run()
 		expect(get('.agents/spec/feature/README.md')).toContain(
-			'- R2 (induced) the second\n  line of R2.\n  <!-- ail id: R2; sdd.from: src/a.ts; sdd.why: the code keeps it -->',
+			'- **R2** (induced) the second\n  line of R2.\n  <!-- ail sdd.from: src/a.ts; sdd.why: the code keeps it -->',
 		)
 		expect(map('assumed', 'from R1: a reason; serves R2')).toMatchObject({
 			from: ['R1'],
@@ -382,7 +383,7 @@ describe('the migration into the annotated form (parent R283)', () => {
 		run()
 		const text = get('.agents/spec/feature/README.md')
 		expect(text).not.toMatch(/^\s*- \S+ \(\w+\): /m)
-		expect(text).toContain('- A1 (directed) the writer.')
+		expect(text).toContain('- **A1** (directed) the writer.')
 		expect(text).toContain('- Extensions:\n')
 		expect(lint(text).malformed).toEqual([])
 	})
@@ -403,10 +404,10 @@ describe('the migration into the annotated form (parent R283)', () => {
 		put('src/none.spec.md', '# None\n\nNo statement.\n')
 		run()
 		expect(get('src/b.spec.md')).toBe(
-			'---\nimplements: []\nmetadata:\n  ail: "1.0"\n---\n\n# B\n\n- E1 (assumed) a thing.\n  <!-- ail id: E1 -->\n',
+			'---\nimplements: []\nmetadata:\n  ail: "1.0"\n---\n\n# B\n\n- **E1** (assumed) a thing.\n  <!-- ail -->\n',
 		)
 		expect(get('src/m.spec.md')).toBe(
-			'---\nimplements: []\nmetadata:\n  k: v\n  ail: "1.0"\n---\n\n# M\n\n- E1 (assumed) a thing.\n  <!-- ail id: E1 -->\n',
+			'---\nimplements: []\nmetadata:\n  k: v\n  ail: "1.0"\n---\n\n# M\n\n- **E1** (assumed) a thing.\n  <!-- ail -->\n',
 		)
 		expect(get('.agents/spec/feature/README.md').startsWith('<!-- ail 1.0 -->\n\n# Feature')).toBe(true)
 		expect(get('src/none.spec.md')).toBe('# None\n\nNo statement.\n')
@@ -429,7 +430,7 @@ describe('the migration into the annotated form (parent R283)', () => {
 		)
 		run()
 		expect(get('.agents/spec/feature/realization.md')).toContain(
-			'- R1.1 (induced) a -> b: [b](b.md).\n  <!-- ail id: R1.1; sdd.from: src/a.ts -->',
+			'- **R1.1** (induced) a -> b: [b](b.md).\n  <!-- ail sdd.from: src/a.ts -->',
 		)
 	})
 	it('E16: a line already in the new form is left as it is, so a second run changes nothing', () => {
@@ -445,7 +446,7 @@ describe('the migration into the annotated form (parent R283)', () => {
 		run()
 		const after = get('.agents/spec/feature/README.md')
 		expect(visible(after)).toBe(unchanged(before))
-		expect(after).toContain('- R2 (induced) the second\n  line of R2.')
+		expect(after).toContain('- **R2** (induced) the second\n  line of R2.')
 	})
 	it('E18: a file that is not a spec file is neither read nor written', () => {
 		put('skills/x/SKILL.md', '# X\n\n- R1 (directed, Q1) a skill line.\n')
@@ -497,7 +498,7 @@ describe('the migration into the annotated form (parent R283)', () => {
 		])
 		rmSync(join(root, 'skills/x/evals/stubs/spec.diff'))
 		run()
-		expect(get('skills/x/evals/files/case/.agents/spec/a/README.md')).toContain('<!-- ail id: R1; sdd.from: Q1 -->')
+		expect(get('skills/x/evals/files/case/.agents/spec/a/README.md')).toContain('<!-- ail sdd.from: Q1 -->')
 	})
 	it('E21: the migration keeps each statement its ID and state, and every verdict row on a migrated statement or file goes stale', () => {
 		const file = '.agents/spec/feature/README.md'
@@ -524,8 +525,8 @@ describe('the migration into the annotated form (parent R283)', () => {
 		expect(run(true).unmapped).toEqual([])
 		run()
 		const text = get('src/b.spec.md')
-		expect(text).toContain('- E2 (directed) New.\n  <!-- ail id: E2; sdd.from: Q1; sdd.serves: E3 -->')
-		expect(text).toContain('- E3 (directed) Cites it by its file.\n  <!-- ail id: E3; sdd.from: Q2 -->')
+		expect(text).toContain('- **E2** (directed) New.\n  <!-- ail sdd.from: Q1; sdd.serves: E3 -->')
+		expect(text).toContain('- **E3** (directed) Cites it by its file.\n  <!-- ail sdd.from: Q2 -->')
 		const record = get('src/b.changes.md')
 		expect(record).not.toContain('## E1')
 		expect(record).toContain('## E2\n\nRecord before')
@@ -715,12 +716,12 @@ describe('the migration into the annotated form (parent R283)', () => {
 		expect(run(true).unmapped).toEqual([])
 		run()
 		const text = get('src/b.spec.md')
-		expect(text).toContain('- E1 (directed) cites the parent.\n  <!-- ail id: E1; sdd.from: parent R5, Q2 -->')
-		expect(text).toContain('- E2 (induced) cites it twice.\n  <!-- ail id: E2; sdd.from: parent R5 -->')
+		expect(text).toContain('- **E1** (directed) cites the parent.\n  <!-- ail sdd.from: parent R5, Q2 -->')
+		expect(text).toContain('- **E2** (induced) cites it twice.\n  <!-- ail sdd.from: parent R5 -->')
 		expect(text).toContain(
-			'- E3 (directed) cites its own R.\n  <!-- ail id: E3; sdd.from: R7, Q3; sdd.serves: parent R5 -->',
+			'- **E3** (directed) cites its own R.\n  <!-- ail sdd.from: R7, Q3; sdd.serves: parent R5 -->',
 		)
-		expect(get('.agents/spec/README.md')).toContain('<!-- ail id: R5; sdd.from: Q1 -->')
+		expect(get('.agents/spec/README.md')).toContain('<!-- ail sdd.from: Q1 -->')
 	})
 	it('E28: a bare R ID of a statement removed from the parent stays dropped, and one the parent does not define is not made a parent ID', () => {
 		put(
@@ -736,8 +737,8 @@ describe('the migration into the annotated form (parent R283)', () => {
 		expect(dry.worklist.filter((w) => w.file === 'src/b.spec.md').map((w) => `${w.id} ${w.item}`)).toEqual(['E2 R9'])
 		run()
 		const text = get('src/b.spec.md')
-		expect(text).toContain('- E1 (directed) cites a removed one.\n  <!-- ail id: E1; sdd.from: Q2 -->')
-		expect(text).toContain('- E2 (assumed) cites one no spec holds.\n  <!-- ail id: E2; sdd.from: Q3 -->')
+		expect(text).toContain('- **E1** (directed) cites a removed one.\n  <!-- ail sdd.from: Q2 -->')
+		expect(text).toContain('- **E2** (assumed) cites one no spec holds.\n  <!-- ail sdd.from: Q3 -->')
 		expect(text).not.toContain('parent R9')
 		expect(get('src/b.changes.md')).toContain('Removed R6, which this statement cited as `parent R6`')
 	})
@@ -769,9 +770,7 @@ describe('the migration into the annotated form (parent R283)', () => {
 		expect(reasons()).toEqual(['src/b.spec.md:3 E1: the text holds a approved state and the statement is assumed'])
 		put('src/b.spec.md', '# B\n\n- E1 (directed, Q1) a thing (induced, from src/a.ts) more.\n')
 		run()
-		expect(get('src/b.spec.md')).toContain(
-			'- E1 (directed) a thing more.\n  <!-- ail id: E1; sdd.from: Q1, src/a.ts -->',
-		)
+		expect(get('src/b.spec.md')).toContain('- **E1** (directed) a thing more.\n  <!-- ail sdd.from: Q1, src/a.ts -->')
 		expect(get('src/b.changes.md')).toContain(
 			'Record before 2026-12-18: (directed, Q1) Folded from its text: (induced, from src/a.ts).',
 		)
@@ -786,15 +785,15 @@ describe('the migration into the annotated form (parent R283)', () => {
 		expect(reasons()).toEqual([])
 		run()
 		const text = get('src/b.spec.md')
-		expect(text).toContain('### UC1 (tentative) — Keep (A1)\n<!-- ail id: UC1 -->')
+		expect(text).toContain('### **UC1** (tentative) — Keep (A1)\n<!-- ail -->')
 		// The annotation of an item that holds a nested item is its last line, after it, where ail reads it.
 		expect(text).toContain(
-			'- Extensions (directed):\n  - UC1.1 (directed) The note is empty.\n    <!-- ail id: UC1.1 -->\n  - UC1.2 (assumed) Another.\n    <!-- ail id: UC1.2 -->\n  <!-- ail -->\n',
+			'- Extensions (directed):\n  - **UC1.1** (directed) The note is empty.\n    <!-- ail -->\n  - **UC1.2** (assumed) Another.\n    <!-- ail -->\n  <!-- ail -->\n',
 		)
 		expect(text).toContain('### UC2 — Plain (A1)\n')
 		// An induced heading names the sources of its induced bullets once each, and an extension takes its bullet's.
-		expect(text).toContain('### UC3 (induced) — Found (A1)\n<!-- ail id: UC3; sdd.from: src/a.ts, src/c.ts -->')
-		expect(text).toContain('  - UC3.1 (induced) A case.\n    <!-- ail id: UC3.1; sdd.from: src/c.ts -->')
+		expect(text).toContain('### **UC3** (induced) — Found (A1)\n<!-- ail sdd.from: src/a.ts, src/c.ts -->')
+		expect(text).toContain('  - **UC3.1** (induced) A case.\n    <!-- ail sdd.from: src/c.ts -->')
 		expect(lint(text).malformed).toEqual([])
 		expect(get('src/b.changes.md')).toContain('## UC1\n\nRecord before 2026-12-18: Trigger (approved)')
 		expect(get('src/b.changes.md')).toContain('cyber-sdd#289 Q121 O307')
@@ -808,16 +807,14 @@ describe('the migration into the annotated form (parent R283)', () => {
 		)
 		run()
 		expect(get('src/b.spec.md')).toContain(
-			'### UC1 (induced) — Found (A1)\n<!-- ail id: UC1; sdd.from: src/a.ts, src/c.ts -->',
+			'### **UC1** (induced) — Found (A1)\n<!-- ail sdd.from: src/a.ts, src/c.ts -->',
 		)
 	})
 	it('E36: an extension written with a colon takes the state and the sources of its Extensions bullet', () => {
 		put('src/c.ts', 'x\n')
 		put('src/b.spec.md', '# B\n\n### UC1 — Found (A1)\n\n- Extensions (induced, from src/c.ts):\n  - UC1.1: A case.\n')
 		run()
-		expect(get('src/b.spec.md')).toContain(
-			'  - UC1.1 (induced) A case.\n    <!-- ail id: UC1.1; sdd.from: src/c.ts -->',
-		)
+		expect(get('src/b.spec.md')).toContain('  - **UC1.1** (induced) A case.\n    <!-- ail sdd.from: src/c.ts -->')
 		expect(get('src/b.changes.md')).toContain('Q121 O307')
 	})
 	it('E37: the annotation of an item that holds a nested item is its last line, and a table too', () => {
@@ -826,9 +823,7 @@ describe('the migration into the annotated form (parent R283)', () => {
 			'# B\n\n- E1 (assumed) a thing:\n\n  | a | b |\n  | - | - |\n  | 1 | 2 |\n- E2 (assumed) next\n',
 		)
 		run()
-		expect(get('src/b.spec.md')).toContain(
-			'  | 1 | 2 |\n  <!-- ail id: E1 -->\n- E2 (assumed) next\n  <!-- ail id: E2 -->',
-		)
+		expect(get('src/b.spec.md')).toContain('  | 1 | 2 |\n  <!-- ail -->\n- **E2** (assumed) next\n  <!-- ail -->')
 		expect(lint(get('src/b.spec.md')).malformed).toEqual([])
 	})
 	it('E35: an induced heading whose induced bullets name no source is listed, and nothing is written', () => {
@@ -857,7 +852,7 @@ describe('the migration into the annotated form (parent R283)', () => {
 		])
 		put('src/b.spec.md', '# B\n\n- E1 (assumed, R99, src/a.ts) a thing.\n')
 		run()
-		expect(get('src/b.spec.md')).toContain('<!-- ail id: E1; sdd.from: src/a.ts -->')
+		expect(get('src/b.spec.md')).toContain('<!-- ail sdd.from: src/a.ts -->')
 	})
 	it('E34: a path is relative to the package root, a link read from its file folder, and an ADR from the repo root docs/adr', () => {
 		put('src/c.ts', 'x\n')
@@ -946,8 +941,8 @@ describe('the migration into the annotated form (parent R283)', () => {
 		expect(migrate(root, { date: DATE, dryRun: true, mappings: ok }).unmapped).toEqual([])
 		migrate(root, { date: DATE, mappings: ok })
 		const text = get('src/b.spec.md')
-		expect(text).toContain('<!-- ail id: E1; sdd.from: src/a.ts; sdd.why: moved here -->')
-		expect(text).toContain('<!-- ail id: E3; sdd.from: src/a.ts -->')
+		expect(text).toContain('<!-- ail sdd.from: src/a.ts; sdd.why: moved here -->')
+		expect(text).toContain('<!-- ail sdd.from: src/a.ts -->')
 		expect(lint(text).malformed).toEqual([])
 	})
 	it('E33: a confirmed mapping clears the listing of a file name that resolves nowhere, and of a line with several states', () => {
@@ -987,7 +982,7 @@ describe('the migration into the annotated form (parent R283)', () => {
 		const mappings = [{ file: 'src/b.spec.md', line: 3, state: 'assumed', confirmed: true }]
 		expect(migrate(root, { date: DATE, dryRun: true, mappings }).unmapped).toEqual([])
 		migrate(root, { date: DATE, mappings })
-		expect(get('src/b.spec.md')).toContain('- E1 (assumed) a thing.')
+		expect(get('src/b.spec.md')).toContain('- **E1** (assumed) a thing.')
 		expect(get('src/b.changes.md')).toContain('State changed from induced to assumed')
 		expect(lint(get('src/b.spec.md')).malformed).toEqual([])
 	})
@@ -1008,8 +1003,10 @@ describe('the migration into the annotated form (parent R283)', () => {
 		put('src/a.ts', 'x\n')
 		run()
 		const text = get('src/b.spec.md')
-		expect(text).toContain('- E1 (assumed) first line\n  second line. Third part\n  keeps going.\n  <!-- ail id: E1;')
-		expect(text).toContain('- E2 (assumed) tail\n  <!-- ail id: E2;')
+		expect(text).toContain(
+			'- **E1** (assumed) first line\n  second line. Third part\n  keeps going.\n  <!-- ail sdd.from: src/a.ts -->',
+		)
+		expect(text).toContain('- **E2** (assumed) tail\n  <!-- ail sdd.from: src/a.ts -->')
 		expect(lint(text).malformed).toEqual([])
 	})
 })

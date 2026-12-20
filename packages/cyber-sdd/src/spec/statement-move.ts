@@ -38,6 +38,7 @@ import {
 	isStatementStart,
 	parseAt,
 	parseStatement,
+	withLabel,
 	writeAnnotation,
 } from './statement.js'
 import type { Edit, WriteOptions } from './write.js'
@@ -118,8 +119,7 @@ const LISTS = ['from', 'serves', 'decided-by'] as const
 const edgeOf = (id: string): RegExp => new RegExp(`-->\\s*\\|\\s*${esc(id)}\\s*[:|]`)
 
 /** The line with the leading ID of a statement, heading, or table row written as another. */
-const idLine = (line: string, from: string, to: string): string =>
-	line.replace(new RegExp(`^(\\s*(?:[-*+]|#{1,6})\\s+)${esc(from)}(?=[\\s:(—-]|$)`), `$1${to}`)
+const idLine = withLabel
 
 /** The lines of a text, ending in one blank element so that they join to a text that ends in a newline. */
 const linesOfText = (text: string): string[] => {
@@ -392,11 +392,9 @@ function move(root: string, input: MoveStatementInput, options: WriteOptions): S
 				at: a.annotation,
 				changes,
 			}
-		const newOwn = how.id ?? p.id
 		let annotation: string
 		try {
 			annotation = writeAnnotation({
-				...(newOwn !== undefined ? { id: newOwn } : {}),
 				from: out.from,
 				decidedBy: out['decided-by'],
 				serves: out.serves,

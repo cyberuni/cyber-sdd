@@ -95,6 +95,7 @@ flowchart TD
   S -->|E30: sdd.removing| rm30[Read as one marker value, the state kept]
   S -->|E6: induced with no sdd.from and no sdd.decided-by| rej
   S -->|E31: a bold ID or a bare one| ok
+  S -->|E32: an annotation a command writes| ok
 ```
 
 - E1 (induced) a statement is a list item `- **<ID>** (<state>) <text>`, its ID in bold, or, until the specs are migrated, `- <ID> (<state>) <text>`, followed by an indented annotation line (E14), and reads as its ID, its state (the word in the parenthesis), its text, and the values of the annotation's keys (E16, E17); the two forms read the same statement (E31).
@@ -171,3 +172,5 @@ flowchart TD
   <!-- ail id: E30; sdd.from: ../../.agents/spec/spec-integrity/README.md#{R405, R406, R411}, ../../.agents/spec/spec-integrity/realization.md -->
 - E31 (directed) the ID of a statement line, a field bullet aside, is read the same in the bold form and in the form before: `- **E65** (induced) text` and `- E65 (induced) text` read as the same statement, and so do `### **UC18** (approved) — title (A1)` and `### UC18 (approved) — title (A1)`; a bold ID is `**<ID>**` followed by a space, so `- **E65**: text` and `- **E65:** text` are no statement line, and the label declares its item as `labels.spec.md` says (parent R199, spec-integrity R546, R532).
   <!-- ail id: E31; sdd.from: project-spec#R199, spec-integrity#{R532, R546}; sdd.decided-by: Council 2026-12-20 {CQ4, O68} -->
+- **E32** (directed) every annotation a command writes, a statement's, a citer's, or an edge's, holds no `id` key, since the bold ID declares the item (parent R280): a line the command does not write, a bare ID line whose annotation is rewritten for a reference, stays as it was and reads as E15 says, and a line the command writes opens with its ID in bold (E31); an annotation read with an `id` and written again comes back with the other keys as they were (parent R199, spec-integrity R546).
+  <!-- ail sdd.from: project-spec#R280, spec-integrity#R546 -->

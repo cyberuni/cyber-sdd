@@ -200,7 +200,6 @@ export function createStatement(root: string, input: CreateInput, options: Write
 	let annotation: string
 	try {
 		annotation = writeAnnotation({
-			id,
 			from: prepared.lists.from,
 			decidedBy: prepared.lists.decidedBy,
 			serves: prepared.lists.serves,
@@ -210,7 +209,7 @@ export function createStatement(root: string, input: CreateInput, options: Write
 		return refuse('form', `${e instanceof Error ? e.message : String(e)}, so nothing was written`)
 	}
 	if (/[\r\n]/.test(input.text)) return refuse('form', 'the statement text is one line, so nothing was written')
-	const line = `- ${id} (${input.state}) ${input.text.trim()}`
+	const line = `- **${id}** (${input.state}) ${input.text.trim()}`
 	const parsed = parseStatement(line, annotation)
 	if (!parsed.ok) return refuse('form', `${parsed.message}, so nothing was written`)
 
@@ -251,7 +250,7 @@ export function createStatement(root: string, input: CreateInput, options: Write
 		created: true,
 		id,
 		file: shown(abs),
-		line: text.split('\n').findIndex((l) => l.trimStart().startsWith(`- ${id} (`)) + 1,
+		line: text.split('\n').findIndex((l) => l.trimStart().startsWith(`- **${id}** (`)) + 1,
 		record: shown(recordFile),
 		entries: [...given.added, ...prepared.added],
 		kept: prepared.kept,

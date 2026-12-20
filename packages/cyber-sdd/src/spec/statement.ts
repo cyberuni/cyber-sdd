@@ -30,7 +30,7 @@ export const isSettled = (s: string): boolean => s === 'approved' || s === 'dire
 /** The labels of a use case's field bullets (E21), which carry a state and an annotation with no `id`. */
 export const FIELDS = ['Trigger', 'Entry node', 'Entry points', 'Inputs', 'Success', 'Extensions'] as const
 
-/** The keys an annotation may hold (parent R280, E19), in the order they are written. */
+/** The keys an annotation may hold (parent R280, E19), in the order they are written; `id` is only read, until the specs are migrated (E15). */
 const KEYS = ['id', 'sdd.from', 'sdd.decided-by', 'sdd.serves', 'sdd.why', 'sdd.removing'] as const
 
 /** The line that opts a file without front matter into `ail`, before its first heading (parent R284, E20). */
@@ -106,6 +106,19 @@ const stateStart = new RegExp(`^(\\s*)(?:[-*+]\\s+)?(?=\\((?:${STATES.join('|')}
  * which R199 requires of every ID line, so it is refused (E7).
  */
 const extensionStart = /^(?<indent>\s*)[-*+]\s+(?<bare>UC\d+\.\d+)(?=:\s)(?<rest>.*)$/
+
+/** The escaped form of a string inside a regular expression. */
+const escaped = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+
+/**
+ * The line with its leading ID, bold or bare, written as `to` in bold (E31): the form every command writes. The line is
+ * returned as it was when it opens with another ID.
+ */
+export const withLabel = (line: string, from: string, to: string): string =>
+	line.replace(
+		new RegExp(`^(\\s*(?:[-*+]|#{1,6})\\s+)(?:\\*\\*${escaped(from)}\\*\\*|${escaped(from)})(?=[\\s:(—-]|$)`),
+		`$1**${to}**`,
+	)
 
 /** Whether a line opens a statement: a list item that starts with an ID. */
 export const isStatementLine = (line: string): boolean => start.test(line) || extensionStart.test(line)
@@ -271,10 +284,10 @@ export function readAnnotation(line: string): AnnotationRead {
 }
 
 /**
- * Writes an annotation line, keys in the order of KEYS (parent R199): `<!-- ail -->` when it holds nothing. A value
+ * Writes an annotation line, keys in the order of KEYS without `id`, which the bold label replaces (parent R199, R280; E15): `<!-- ail -->` when it holds nothing. A value
  * with a semicolon, an empty item, or an item with a comma outside braces in a list is refused, since `ail` would not read it back.
  */
-export function writeAnnotation(a: Partial<Annotation>): string {
+export function writeAnnotation(a: Partial<Omit<Annotation, 'id'>>): string {
 	const parts: string[] = []
 	const one = (key: string, v: string | undefined) => {
 		if (v === undefined) return
@@ -294,13 +307,26 @@ export function writeAnnotation(a: Partial<Annotation>): string {
 				throw new Error(`${key} cannot hold the item: ${item}`)
 		parts.push(`${key}: ${v.map((s) => s.trim()).join(', ')}`)
 	}
-	one('id', a.id)
 	list('sdd.from', a.from)
 	list('sdd.decided-by', a.decidedBy)
 	list('sdd.serves', a.serves)
 	one('sdd.why', a.why)
 	one('sdd.removing', a.removing)
 	return parts.length === 0 ? '<!-- ail -->' : `<!-- ail ${parts.join('; ')} -->`
+}
+
+/** An annotation line with its `id` key left out, which the bold label replaces (E15); one with none, or that does not read, comes back as it was. */
+export function dropId(annotation: string): string {
+	const a = readAnnotation(annotation)
+	if (!a.ok || !a.keys.includes('id')) return annotation
+	const { from, decidedBy, serves, why, removing } = a.annotation
+	return writeAnnotation({
+		from,
+		decidedBy,
+		serves,
+		...(why !== undefined ? { why } : {}),
+		...(removing !== undefined ? { removing } : {}),
+	})
 }
 
 /**

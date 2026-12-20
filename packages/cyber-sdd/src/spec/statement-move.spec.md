@@ -54,7 +54,7 @@ flowchart TD
   U -->|E19: the skill script and the command line| o19[The same result as the function]
 ```
 
-- E1 (induced) a statement moved to another design spec of the project's tree is in it under the next ID of its prefix there, with its annotation and its record entry, and gone from the source, whose old ID is retired, and the check reports no invalid reference (UC25, R303, R357, R391).
+- E1 (induced) a statement moved to another design spec of the project's tree is in it under the next ID of its prefix there, its line written with the ID in bold, its annotation with no `id` key, and its record entry, and gone from the source, whose old ID is retired, and the check reports no invalid reference (UC25, R303, R357, R391).
   <!-- ail id: E1; sdd.from: spec-integrity#{R303, R357, R391} -->
 - E2 (induced) an item that cites the statement bare in the source, or qualified by the source in another spec file, names its new ID in the destination through the key the citing file declares for it, an `imports:` entry added when it declares none, and the citing statement's record entry names the old reference and the new one (UC25, R451, R452, R455, R473).
   <!-- ail id: E2; sdd.from: spec-integrity#{R451, R452, R455, R473} -->
@@ -66,7 +66,7 @@ flowchart TD
   <!-- ail id: E5; sdd.from: spec-integrity#{UC25.7, R454, R455, R473} -->
 - E6 (induced) each test name of a test file a functional spec lists that cites the statement cites the new ID as that spec writes it, and its `verdicts.md` row is in the destination's verdict record under the new ID and gone from the source's (UC25, R376, R387).
   <!-- ail id: E6; sdd.from: spec-integrity#{R376, R387} -->
-- E7 (induced) its realization key moves to the destination's realization, its edge lines renamed `R<new>.<m>` with their annotations written from there and their record entries, the annotation items of any realization that cite it name the new ID, its Untraced line moves too, and a realization or verdict record the destination lacks is made (UC25, R376, R483).
+- E7 (induced) its realization key moves to the destination's realization, its edge lines renamed `R<new>.<m>`, the head with its ID in bold, with their annotations written from there and their record entries, the annotation items of any realization that cite it name the new ID, its Untraced line moves too, and a realization or verdict record the destination lacks is made (UC25, R376, R483).
   <!-- ail id: E7; sdd.from: spec-integrity#{R376, R483} -->
 - E8 (induced) a functional spec's statement moves to another functional spec of the project as the design spec's does, under the next `E` number, with its decision-graph edge label, its test names, its verdicts row, and a `<key>#<ID>` citation rewritten through the key of each citer, or bare in the destination's own file (UC25.8, UC25.10, R365, R458).
   <!-- ail id: E8; sdd.from: spec-integrity#{UC25.8, UC25.10, R365, R458} -->

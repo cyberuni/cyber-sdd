@@ -5,6 +5,7 @@ import { join, resolve } from 'node:path'
 import { afterAll, describe, expect, it } from 'vitest'
 import { read } from './markdown.js'
 import {
+	dropId,
 	isStateLine,
 	isStatementLine,
 	lint,
@@ -257,7 +258,7 @@ describe('statement lines and their annotations (R199)', () => {
 		expect(reason('- R1 (assumed) text', '<!-- ail id: R1; sdd.why: because a; then b -->')).toBe('semicolon')
 		const r = lint(file('- R1 (assumed) text', '  <!-- ail id: R1; sdd.why: because a; then b -->'))
 		expect(r.malformed.map((m) => m.reason)).toEqual(['semicolon'])
-		expect(() => writeAnnotation({ id: 'R1', why: 'a; b' })).toThrow()
+		expect(() => writeAnnotation({ why: 'a; b' })).toThrow()
 		// a part with no key that opens the annotation is no value that held a semicolon
 		expect(reason('- R1 (assumed) text', '<!-- ail oops -->')).toBe('bad-annotation')
 		expect(reason('- R1 (assumed) text', '<!-- ail oops; id: R1 -->')).toBe('bad-annotation')
@@ -405,8 +406,8 @@ describe('a braced item holds commas (spec-integrity R481)', () => {
 		expect(splitItems('a, {b, c}, d')).toEqual(['a', '{b, c}', 'd'])
 	})
 	it('E28: writes a braced item as one item, and refuses a comma outside braces or an unbalanced brace', () => {
-		const line = writeAnnotation({ id: 'R1', from: ['spec#{R195, R286}', 'Q1'] })
-		expect(line).toBe('<!-- ail id: R1; sdd.from: spec#{R195, R286}, Q1 -->')
+		const line = writeAnnotation({ from: ['spec#{R195, R286}', 'Q1'] })
+		expect(line).toBe('<!-- ail sdd.from: spec#{R195, R286}, Q1 -->')
 		expect(readAnnotation(line)).toMatchObject({ ok: true, annotation: { from: ['spec#{R195, R286}', 'Q1'] } })
 		expect(() => writeAnnotation({ from: ['a, b'] })).toThrow()
 		expect(() => writeAnnotation({ from: ['spec#{R1, R2'] })).toThrow()
@@ -416,16 +417,16 @@ describe('a braced item holds commas (spec-integrity R481)', () => {
 describe('sdd.decided-by and sdd.removing (spec-integrity R501, R502, R405, R406)', () => {
 	it('E29: sdd.decided-by reads as a list with a braced item whole, and writes after sdd.from', () => {
 		const line =
-			'<!-- ail id: R1; sdd.from: R2; sdd.decided-by: cyber-sdd#289 {Q97, O245}, Council 2026-12-08, research#D8; sdd.serves: G1 -->'
+			'<!-- ail sdd.from: R2; sdd.decided-by: cyber-sdd#289 {Q97, O245}, Council 2026-12-08, research#D8; sdd.serves: G1 -->'
 		const p = ok('- R1 (approved) text', line)
 		expect(p).toMatchObject({
 			from: ['R2'],
 			decidedBy: ['cyber-sdd#289 {Q97, O245}', 'Council 2026-12-08', 'research#D8'],
 			serves: ['G1'],
 		})
-		expect(writeAnnotation({ id: 'R1', serves: ['G1'], decidedBy: p.decidedBy, from: ['R2'] })).toBe(line)
+		expect(writeAnnotation({ serves: ['G1'], decidedBy: p.decidedBy, from: ['R2'] })).toBe(line)
 		expect(ok('- R1 (approved) text', '<!-- ail id: R1 -->')).toMatchObject({ decidedBy: [] })
-		expect(writeAnnotation({ id: 'R1' })).toBe('<!-- ail id: R1 -->')
+		expect(writeAnnotation({})).toBe('<!-- ail -->')
 	})
 	it('E29: an empty value, a semicolon, an empty item, a comma outside braces, or an unbalanced brace is refused', () => {
 		expect(reason('- R1 (approved) text', '<!-- ail id: R1; sdd.decided-by: -->')).toBe('empty-value')
@@ -440,10 +441,10 @@ describe('sdd.decided-by and sdd.removing (spec-integrity R501, R502, R405, R406
 		expect(writeAnnotation({ decidedBy: ['a#1 {Q1, Q2}'] })).toBe('<!-- ail sdd.decided-by: a#1 {Q1, Q2} -->')
 	})
 	it('E30: sdd.removing reads as one value, keeps the state, and writes last', () => {
-		const line = '<!-- ail id: R1; sdd.from: R2; sdd.why: w; sdd.removing: marked -->'
+		const line = '<!-- ail sdd.from: R2; sdd.why: w; sdd.removing: marked -->'
 		const p = ok('- R1 (approved) text', line)
 		expect(p).toMatchObject({ state: 'approved', removing: 'marked', why: 'w' })
-		expect(writeAnnotation({ removing: 'marked', why: 'w', from: ['R2'], id: 'R1' })).toBe(line)
+		expect(writeAnnotation({ removing: 'marked', why: 'w', from: ['R2'] })).toBe(line)
 		expect(ok('- R1 (approved) text', '<!-- ail id: R1 -->')).not.toHaveProperty('removing')
 	})
 	it('E30: sdd.removing is allowed on a field bullet and a line with a state and no ID, and an empty value is refused', () => {
@@ -472,10 +473,22 @@ describe('the bold and the bare ID (R199, R546)', () => {
 	})
 })
 
+describe('the annotation a command writes (R199, R280)', () => {
+	it('E32: an annotation comes back with no id key and its other keys as they were, and one with no id as it was', () => {
+		expect(dropId('<!-- ail id: R1; sdd.from: Q1 O2, R3; sdd.serves: G1; sdd.why: a, b; sdd.removing: m -->')).toBe(
+			'<!-- ail sdd.from: Q1 O2, R3; sdd.serves: G1; sdd.why: a, b; sdd.removing: m -->',
+		)
+		expect(dropId('<!-- ail id: R1 -->')).toBe('<!-- ail -->')
+		expect(dropId('<!-- ail sdd.from:  Q1,R3 -->')).toBe('<!-- ail sdd.from:  Q1,R3 -->')
+		expect(dropId('<!-- not an annotation -->')).toBe('<!-- not an annotation -->')
+		expect(writeAnnotation({ from: ['Q1'], why: 'w' })).toBe('<!-- ail sdd.from: Q1; sdd.why: w -->')
+	})
+})
+
 describe('writing an annotation (R199, R281)', () => {
 	it('E16: writes the keys in order, lists joined by a comma and a space, and reads back as written', () => {
-		const line = writeAnnotation({ id: 'R1', from: ['Q1 O2', 'parent R3'], serves: ['G1'], why: 'a, b' })
-		expect(line).toBe('<!-- ail id: R1; sdd.from: Q1 O2, parent R3; sdd.serves: G1; sdd.why: a, b -->')
+		const line = writeAnnotation({ from: ['Q1 O2', 'parent R3'], serves: ['G1'], why: 'a, b' })
+		expect(line).toBe('<!-- ail sdd.from: Q1 O2, parent R3; sdd.serves: G1; sdd.why: a, b -->')
 		expect(readAnnotation(line)).toMatchObject({ ok: true, annotation: { from: ['Q1 O2', 'parent R3'], why: 'a, b' } })
 		expect(writeAnnotation({})).toBe('<!-- ail -->')
 	})

@@ -17,6 +17,7 @@ import { readProject } from './reading.js'
 import { type Ctx, expandRange, member } from './reference.js'
 import { addGivenEntries, type Prepared, prepareReferences } from './refwrite.js'
 import {
+	dropId,
 	indentOf,
 	isFieldLine,
 	isStateLine,
@@ -24,6 +25,7 @@ import {
 	parseAt,
 	parseStatement,
 	statementSpan,
+	withLabel,
 	writeAnnotation,
 } from './statement.js'
 import type { Edit, WriteOptions } from './write.js'
@@ -435,8 +437,11 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 	const newState = input.state ?? parsed.state
 	const newText = input.text === undefined ? parsed.text : input.text.trim()
 	let replacement: string[] = lines.slice(i, textEnd)
-	if (newState !== parsed.state || newText !== parsed.text) {
-		const first = doc.lines[i] as string
+	const lineChanged = newState !== parsed.state || newText !== parsed.text
+	if (lineChanged) {
+		// The line is written with its ID in bold (E1).
+		const first =
+			parsed.id !== undefined ? withLabel(doc.lines[i] as string, parsed.id, parsed.id) : (doc.lines[i] as string)
 		const lead =
 			parsed.id !== undefined
 				? (/^(\s*(?:[-*+]|#{1,6})\s+\S+)/.exec(first)?.[1] as string)
@@ -455,11 +460,11 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 	}
 	const annotationNow = (doc.lines[annotationAt] as string).trim()
 	const listsChanged = LISTS.some((l) => out[l].join('\0') !== lists[l].join('\0'))
-	let annotation = annotationNow
+	// The line is written with its ID in bold and its annotation with no `id`, whenever the text or the state changes (E1).
+	let annotation = lineChanged ? dropId(annotationNow) : annotationNow
 	if (listsChanged) {
 		try {
 			annotation = writeAnnotation({
-				...(parsed.id !== undefined ? { id: parsed.id } : {}),
 				from: out.from,
 				decidedBy: out['decided-by'],
 				serves: out.serves,

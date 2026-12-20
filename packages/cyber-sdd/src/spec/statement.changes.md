@@ -233,3 +233,7 @@ Source: spec-integrity R405, R406, R411 (approved by the Council), unit 3 of its
 ## E31
 
 Unit 9f (2026-12-20): the reader reads the bold form and the old form, the annotation id optional (parent R199, R280, R281; spec-integrity R532, R546).
+
+## E32
+
+Unit 9g (2026-12-20): every command that writes a statement writes the bold form, with no id in its annotation (parent R199, R280; spec-integrity R546).

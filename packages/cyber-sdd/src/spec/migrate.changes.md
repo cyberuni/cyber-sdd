@@ -70,6 +70,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Update
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R279; added sdd.from project-spec#R280; removed sdd.from parent R279; removed sdd.from parent R280.
 
+Unit 9g (2026-12-20): every command that writes a statement writes the bold form, - **<ID>** (<state>) <text>, with no id in its annotation (parent R199, R280; spec-integrity R546). Updated through the command: text.
+
 ## E5
 
 Record before 2026-12-18: (directed, the Council, revised by the Council 2026-12-18, cyber-sdd#289 Q102 O258, cyber-sdd#289 Q103 O261, cyber-sdd#289 F54, cyber-sdd#289 Q71 P24, cyber-sdd#289 Q72 O197, revised by the Council 2026-12-17, cyber-sdd#289 Q96 O243, revised by the Council 2026-12-17, cyber-sdd#289 Q99 O252, revised by the agent, cyber-sdd#289 round 8 J272, parent R287)
@@ -101,6 +103,8 @@ Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q64 O178, parent
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q64 O178; added sdd.decided-by cyber-sdd#289 Q64; added sdd.decided-by cyber-sdd#289 O178.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R280; removed sdd.from parent R280.
+
+Unit 9g (2026-12-20): every command that writes a statement writes the bold form, - **<ID>** (<state>) <text>, with no id in its annotation (parent R199, R280; spec-integrity R546). Updated through the command: text.
 
 ## E9
 
@@ -278,6 +282,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Update
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R283; added sdd.from project-spec#K2; removed sdd.from parent R283; removed sdd.from parent K2.
 
+Unit 9g (2026-12-20): every command that writes a statement writes the bold form, - **<ID>** (<state>) <text>, with no id in its annotation (parent R199, R280; spec-integrity R546). Updated through the command: text.
+
 ## E32
 
 Record before 2026-12-18: (directed, the Council 2026-12-18, cyber-sdd#289 Q113 O285, cyber-sdd#289 Q116 O292, parent R295)
@@ -320,6 +326,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Update
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#K5; added sdd.from project-spec#R199; removed sdd.from parent K5; removed sdd.from parent R199.
 
+Unit 9g (2026-12-20): every command that writes a statement writes the bold form, - **<ID>** (<state>) <text>, with no id in its annotation (parent R199, R280; spec-integrity R546). Updated through the command: text.
+
 ## E37
 
 Placed by the agent when the review of the first migration found that F83: `ail` reads an item annotation as the last line of the item (cyber-sdd#289 F83, the Council's brief of 2026-12-18).
@@ -333,6 +341,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 Placed by the agent, induced from `src/spec/migrate.ts`, the `head` of a rewritten line, at revision 3 of cyber-sdd#289: the first migration kept the colon after the state, and the Oracle's reconcile found 782 statement lines in that old separator. `parseStatement` now refuses it (`statement.spec.md` E27), so the migration writes the line in the form R199 gives, or its output would fail the validation it is followed by.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from migrate; added sdd.from project-spec#R199; removed sdd.from src/spec/migrate.ts; removed sdd.from parent R199; imports entry migrate.
+
+Unit 9g (2026-12-20): every command that writes a statement writes the bold form, - **<ID>** (<state>) <text>, with no id in its annotation (parent R199, R280; spec-integrity R546). Updated through the command: text.
 
 ## E39
 

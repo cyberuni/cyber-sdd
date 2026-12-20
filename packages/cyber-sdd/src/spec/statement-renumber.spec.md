@@ -54,7 +54,7 @@ flowchart TD
   U -->|E19: a line address, <path>:<line>| o19[The statement at that line renumbered, or the line said]
 ```
 
-- E1 (induced) the statement carries the new ID in its line, annotation, and record entry, each `sdd.from` and `sdd.serves` item that cited the old ID cites the new one, each citing statement's record entry names the old ID and what replaced it, the old ID is retired, and the check of the graph reports no reference to it, in the registry's same all-or-nothing write (UC22, R323, R326, R391).
+- E1 (induced) the statement carries the new ID in its line, written with the ID in bold, and in its record entry, its annotation holding no `id` key (statement.spec.md E15), each `sdd.from` and `sdd.serves` item that cited the old ID cites the new one, each citing statement's record entry names the old ID and what replaced it, the old ID is retired, and the check of the graph reports no reference to it, in the registry's same all-or-nothing write (UC22, R323, R326, R391).
   <!-- ail id: E1; sdd.from: ../../.agents/spec/spec-integrity/README.md#{R323, R326, R391} -->
 - E2 (induced) a citing statement in another spec, in the parent, or in a functional spec cites the new ID through the key it already uses for the statement's file; the item keeps its place and its group (UC22, R323, R482).
   <!-- ail id: E2; sdd.from: ../../.agents/spec/spec-integrity/README.md#{R323, R482} -->
@@ -74,7 +74,7 @@ flowchart TD
   <!-- ail id: E9; sdd.from: ../../.agents/spec/spec-integrity/README.md#R354 -->
 - E10 (induced) a use case with its extensions, or a statement that holds others, is refused and names what it holds; an extension alone is renumbered (UC22.7, R349).
   <!-- ail id: E10; sdd.from: ../../.agents/spec/spec-integrity/README.md#R349 -->
-- E11 (induced) the statement's realization key and the edge lines under it carry the new ID (`R<old>.<m>` becomes `R<new>.<m>`), each item in the annotation of an edge line of any realization that cited the old ID cites the new one, its Untraced line and its `verdicts.md` row carry the new ID, and the record entries of the renamed edge lines follow (UC22, R370, R483, R484).
+- E11 (induced) the statement's realization key and the edge lines under it carry the new ID, the edge line's head with its ID in bold and its annotation with no `id` key, (`R<old>.<m>` becomes `R<new>.<m>`), each item in the annotation of an edge line of any realization that cited the old ID cites the new one, its Untraced line and its `verdicts.md` row carry the new ID, and the record entries of the renamed edge lines follow (UC22, R370, R483, R484).
   <!-- ail id: E11; sdd.from: ../../.agents/spec/spec-integrity/README.md#{R370, R483, R484} -->
 - E12 (induced) each test name of a test file a functional spec lists that cites the old ID cites the new ID, and the verdicts row of a functional spec follows (UC22, R370, R387).
   <!-- ail id: E12; sdd.from: ../../.agents/spec/spec-integrity/README.md#{R370, R387} -->

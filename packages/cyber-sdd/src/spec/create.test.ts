@@ -72,7 +72,7 @@ describe('create a statement through the spec reference graph (spec-integrity UC
 			registry: 'created',
 		})
 		expect(get(DESIGN)).toContain(
-			'- R2 (directed) text.\n  <!-- ail id: R2 -->\n- R3 (induced) new text.\n  <!-- ail id: R3; sdd.from: R1; sdd.serves: R2; sdd.why: because -->\n\n## Decision graph',
+			'- R2 (directed) text.\n  <!-- ail id: R2 -->\n- **R3** (induced) new text.\n  <!-- ail sdd.from: R1; sdd.serves: R2; sdd.why: because -->\n\n## Decision graph',
 		)
 		expect(get('.agents/spec/changes.md')).toMatch(/## R3\n\nCouncil said so\.\n$/)
 		const loaded = loadRegistry(root)
@@ -98,7 +98,7 @@ describe('create a statement through the spec reference graph (spec-integrity UC
 		const r = make({ prefix: 'UC1', from: ['R1'] })
 		expect(r).toMatchObject({ created: true, id: 'UC1.3' })
 		expect(get(DESIGN)).toContain(
-			'    <!-- ail id: UC1.2; sdd.from: R1 -->\n  - UC1.3 (induced) new text.\n    <!-- ail id: UC1.3; sdd.from: R1 -->\n- R1',
+			'    <!-- ail id: UC1.2; sdd.from: R1 -->\n  - **UC1.3** (induced) new text.\n    <!-- ail sdd.from: R1 -->\n- R1',
 		)
 	})
 	it('E3: an E ID of a functional spec is written with its edge label, and refused with none', () => {
@@ -157,15 +157,15 @@ describe('create a statement through the spec reference graph (spec-integrity UC
 		const r = make({ section: 'UC27', prefix: 'R', from: ['R1'] })
 		expect(r).toMatchObject({ created: true, id: 'R4' })
 		const text = get(DESIGN)
-		expect(text.indexOf('- R4 (induced) new text.')).toBeGreaterThan(text.indexOf('- R2 (directed)'))
-		expect(text.indexOf('- R4 (induced) new text.')).toBeLessThan(text.indexOf('### UC28'))
-		expect(text.indexOf('- R4 (induced) new text.')).toBeGreaterThan(text.indexOf('## Criteria'))
+		expect(text.indexOf('- **R4** (induced) new text.')).toBeGreaterThan(text.indexOf('- R2 (directed)'))
+		expect(text.indexOf('- **R4** (induced) new text.')).toBeLessThan(text.indexOf('### UC28'))
+		expect(text.indexOf('- **R4** (induced) new text.')).toBeGreaterThan(text.indexOf('## Criteria'))
 		// The extension of the use case goes under the use case's heading, after the last extension.
 		const e = make({ section: 'UC27', prefix: 'UC27', from: ['R1'] })
 		expect(e).toMatchObject({ created: true, id: 'UC27.3' })
 		const after = get(DESIGN)
-		expect(after.indexOf('- UC27.3 (induced)')).toBeGreaterThan(after.indexOf('- UC27.2 (induced)'))
-		expect(after.indexOf('- UC27.3 (induced)')).toBeLessThan(after.indexOf('## Criteria'))
+		expect(after.indexOf('- **UC27.3** (induced)')).toBeGreaterThan(after.indexOf('- UC27.2 (induced)'))
+		expect(after.indexOf('- **UC27.3** (induced)')).toBeLessThan(after.indexOf('## Criteria'))
 		// A section only one heading carries is taken as before.
 		expect(make({ section: 'UC28', prefix: 'R', from: ['R1'] })).toMatchObject({ created: true, id: 'R5' })
 		expect(checkProject(root).failures).toEqual([])
@@ -188,15 +188,15 @@ describe('create a statement through the spec reference graph (spec-integrity UC
 		const r = make({ section: 'UC27', prefix: 'R', from: ['R1'] })
 		expect(r).toMatchObject({ created: true, id: 'R4' })
 		const text = get(DESIGN)
-		expect(text.indexOf('- R4 (induced) new text.')).toBeGreaterThan(text.indexOf('- R2 (directed)'))
-		expect(text.indexOf('- R4 (induced) new text.')).toBeLessThan(text.indexOf('### UC28'))
-		expect(text.indexOf('- R4 (induced) new text.')).toBeGreaterThan(text.indexOf('## Criteria'))
+		expect(text.indexOf('- **R4** (induced) new text.')).toBeGreaterThan(text.indexOf('- R2 (directed)'))
+		expect(text.indexOf('- **R4** (induced) new text.')).toBeLessThan(text.indexOf('### UC28'))
+		expect(text.indexOf('- **R4** (induced) new text.')).toBeGreaterThan(text.indexOf('## Criteria'))
 		// The extension of the use case goes under the use case's heading, after the last extension.
 		const e = make({ section: 'UC27', prefix: 'UC27', from: ['R1'] })
 		expect(e).toMatchObject({ created: true, id: 'UC27.3' })
 		const after = get(DESIGN)
-		expect(after.indexOf('- UC27.3 (induced)')).toBeGreaterThan(after.indexOf('- **UC27.2** (induced)'))
-		expect(after.indexOf('- UC27.3 (induced)')).toBeLessThan(after.indexOf('## Criteria'))
+		expect(after.indexOf('- **UC27.3** (induced)')).toBeGreaterThan(after.indexOf('- **UC27.2** (induced)'))
+		expect(after.indexOf('- **UC27.3** (induced)')).toBeLessThan(after.indexOf('## Criteria'))
 		// A section only one heading carries is taken as before.
 		expect(make({ section: 'UC28', prefix: 'R', from: ['R1'] })).toMatchObject({ created: true, id: 'R5' })
 		expect(checkProject(root).failures).toEqual([])
@@ -327,7 +327,7 @@ describe('create a statement through the spec reference graph (spec-integrity UC
 		)
 		expect(ok.status).toBe(0)
 		expect(JSON.parse(ok.stdout)).toMatchObject({ created: true, id: 'R3', files: expect.arrayContaining([DESIGN]) })
-		expect(get(DESIGN)).toContain('- R3 (induced) via the script.\n  <!-- ail id: R3; sdd.from: R1, R2 -->')
+		expect(get(DESIGN)).toContain('- **R3** (induced) via the script.\n  <!-- ail sdd.from: R1, R2 -->')
 		const before = get(DESIGN)
 		const bad = run('--section', 'Requirements', '--id', 'R9', '--state', 'induced', '--text', 'x.', '--from', 'R1')
 		expect(bad.status).toBe(1)

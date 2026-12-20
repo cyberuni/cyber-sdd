@@ -609,7 +609,12 @@ function readFile(file: string, root: string, unmapped: Unmapped[]): FileWork {
 				mark(span.end)
 				continue // already in the new form (E16)
 			}
-			const m = new RegExp(`^(\\s*)([-*+]\\s+)(${ID}|${FIELDS.join('|')})(?=\\s|:\\s|$)`).exec(line) as RegExpExecArray
+			const m = new RegExp(`^(\\s*)([-*+]\\s+)(${ID}|${FIELDS.join('|')})(?=\\s|:\\s|$)`).exec(line)
+			if (!m) {
+				// a line in the bold form with no annotation under it is no old form: the check of the spec names it (statement.spec.md E14)
+				mark(span.end)
+				continue
+			}
 			const indent = m[1] as string
 			const label = m[3] as string
 			const id = isId ? label : undefined
@@ -701,8 +706,10 @@ function readFile(file: string, root: string, unmapped: Unmapped[]): FileWork {
 				paren,
 				inline,
 				snippet: '',
-				// The old separator, a colon after the state, is dropped: the form is `- <ID> (<state>) <text>` (statement.spec.md E27).
-				head: `${m[0] as string} (${state})${afterText.replace(/^:(?=\s*\S)/, '')}`.split('\n'),
+				// The old separator, a colon after the state, is dropped: the form is `- **<ID>** (<state>) <text>` (statement.spec.md E27).
+				head: `${indent}${m[2] as string}${id !== undefined ? `**${label}**` : label} (${state})${afterText.replace(/^:(?=\s*\S)/, '')}`.split(
+					'\n',
+				),
 				indent: `${indent}${' '.repeat((m[2] as string).length)}`,
 				mapped,
 				extra: [],
@@ -839,7 +846,6 @@ function rewrite(work: FileWork): string {
 	const edits: Edit[] = []
 	for (const s of work.statements) {
 		const annotation = writeAnnotation({
-			id: s.id,
 			from: s.mapped.from,
 			serves: s.mapped.serves,
 			why: s.mapped.why,
@@ -857,14 +863,14 @@ function rewrite(work: FileWork): string {
 	for (const h of work.headings) {
 		const low = lowestWeight(h.states)
 		if (low === undefined) continue
-		const m = /^(#{3}\s+UC\d+)(\s+—\s.*)$/.exec(lines[h.at] as string)
+		const m = /^(#{3}\s+)(UC\d+)(\s+—\s.*)$/.exec(lines[h.at] as string)
 		if (m)
 			edits.push({
 				at: h.at,
 				end: h.at + 1,
 				lines: [
-					`${m[1]} (${low})${m[2]}`,
-					writeAnnotation({ id: h.uc, from: low === 'induced' ? headingSources(work, h.uc) : [] }),
+					`${m[1]}**${m[2]}** (${low})${m[3]}`,
+					writeAnnotation({ from: low === 'induced' ? headingSources(work, h.uc) : [] }),
 				],
 			})
 	}

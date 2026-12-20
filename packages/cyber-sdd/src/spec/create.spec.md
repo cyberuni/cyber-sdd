@@ -55,7 +55,7 @@ flowchart TD
   C -->|E21: a section named by a use case ID that two headings carry| o21[The criteria group for a criterion, the use case for an extension]
 ```
 
-- E1 (induced) the command writes the statement in the section the agent names with the next ID of its prefix, one past the highest number the prefix has in the file, its history, and the registry, its line and its annotation after the last statement of that prefix, its record entry under the heading that is its ID, and the registry, in one run (R303, R320).
+- E1 (induced) the command writes the statement in the section the agent names with the next ID of its prefix, one past the highest number the prefix has in the file, its history, and the registry, its line, written as `- **<ID>** (<state>) <text>`, and its annotation, which has no `id` key, after the last statement of that prefix, its record entry under the heading that is its ID, and the registry, in one run (R303, R320).
   <!-- ail id: E1; sdd.from: ../../.agents/spec/spec-integrity/README.md#{R303, R320, R391} -->
 - E2 (induced) a prefix that is itself an ID, as `UC1`, gives the next extension of it at its level, `UC1.3` after `UC1.2`, written after the last extension the section holds, with its indentation (R303, R365).
   <!-- ail id: E2; sdd.from: ../../.agents/spec/spec-integrity/README.md#{R303, R365} -->

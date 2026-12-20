@@ -64,14 +64,14 @@ flowchart TD
   U -->|E29: a state changed, the text not| o29[Updated, its wrapped lines kept]
 ```
 
-- E1 (induced) a new text, a new state, or both, is written on the statement's line, as told and whatever the state is (the command judges neither the state nor who may change it), the annotation is kept, and a paragraph that names the source the agent gave and what changed is added to the statement's record entry, the entry made when there is none, in the same run as the registry (UC20, R310, R343, R320).
+- E1 (induced) a new text, a new state, or both, is written on the statement's line, which is then written with its ID in bold, as told and whatever the state is (the command judges neither the state nor who may change it), the annotation is kept, without its `id` key, which the bold ID replaces (statement.spec.md E15), and a paragraph that names the source the agent gave and what changed is added to the statement's record entry, the entry made when there is none, in the same run as the registry (UC20, R310, R343, R320).
   <!-- ail id: E1; sdd.from: ../../.agents/spec/spec-integrity/README.md#{R310, R343, R320} -->
 - E2 (induced) a change that leaves the line a statement that breaks the form, a state that is none, no text, or an induced statement left with no source, is refused, what is wrong is said, and no file is changed (UC20.3, R313).
   <!-- ail id: E2; sdd.from: ../../.agents/spec/spec-integrity/README.md#R313 -->
 - E3 (induced) a statement keeps its ID through any update, so a statement that cites it is not touched and still resolves (UC20.4, R314).
   <!-- ail id: E3; sdd.from: ../../.agents/spec/spec-integrity/README.md#R314 -->
-- E4 (induced) a reference to add is written in the form R472 gives and goes into its list as R482 says: after the list's items when it is a bare ID, into the first braced group of its key, one alone under the key becoming a group of two, a new item at the end otherwise; the statement's annotation and record entry agree with the change, and no other item of the list is changed (UC20, R311, R482, R470).
-  <!-- ail id: E4; sdd.from: ../../.agents/spec/spec-integrity/README.md#{R311, R482, R470} -->
+- **E4** (induced) a reference to add is written in the form R472 gives and goes into its list as R482 says: after the list's items when it is a bare ID, into the first braced group of its key, one alone under the key becoming a group of two, a new item at the end otherwise; the statement's annotation, written with no `id` key (statement.spec.md E32), and record entry agree with the change, its line is left as it was, and no other item of the list is changed (UC20, R311, R482, R470).
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R311, R482, R470} -->
 - E5 (induced) a reference to a file by a path beginning `./` or `../` is written through the key the citing file declares for that file, or through an entry added to its `imports:`, and the command says which entry it added; when the key derived for that entry equals a key another entry holds or would derive, the command refuses under the reason `key-collision`, names them, and writes nothing; a path is never written in a reference list (UC20, R311, R472, R473, R498).
   <!-- ail id: E5; sdd.from: ../../.agents/spec/spec-integrity/README.md#{R311, R472, R473, R498} -->
 - E6 (induced) a reference to add that does not resolve, or that names the statement itself in any form, is refused as the write step refuses it (R384), the reference is named, and no file is changed (UC20.1, R311).

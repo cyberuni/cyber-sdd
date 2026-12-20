@@ -2872,6 +2872,8 @@ Build 9 unit 9f (2026-12-20): the edge gained `statement.test.ts#E31`, the crite
 
 Updated through the command: added sdd.decided-by Council 2026-12-20 CQ4; added sdd.decided-by Council 2026-12-20 O68.
 
+Build 9 unit 9g (2026-12-20): the edge gained `statement.test.ts#E32`, the criterion that an annotation a command writes holds no `id` key. Edge line written by hand.
+
 ## R280.2
 
 Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R280 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the functional specs cite as serving R280.

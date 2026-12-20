@@ -47157,6 +47157,24 @@
 							"resolved": []
 						}
 					]
+				},
+				"E32": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "project-spec#R280",
+							"resolved": [
+								".agents/spec/README.md#R280"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#R546",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R546"
+							]
+						}
+					]
 				}
 			},
 			"retired": [

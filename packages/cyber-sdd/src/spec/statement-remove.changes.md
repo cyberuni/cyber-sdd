@@ -20,6 +20,8 @@ Source: spec-integrity R318, R473 (in the states the design spec holds them), un
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/statement-remove.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R318 was gathered into ../../.agents/spec/spec-integrity/README.md#{R318, R473}; sdd.from ../../.agents/spec/spec-integrity/README.md#R473 was gathered into ../../.agents/spec/spec-integrity/README.md#{R318, R473}.
 
+Unit 9g (2026-12-20): every command that writes a statement writes the bold form, - **<ID>** (<state>) <text>, with no id in its annotation (parent R199, R280; spec-integrity R546). Updated through the command: text.
+
 ## E3
 
 Source: spec-integrity R316 (in the states the design spec holds them), unit 7c of its build. Induced from `src/spec/statement-remove.ts`, with its test `E3`.

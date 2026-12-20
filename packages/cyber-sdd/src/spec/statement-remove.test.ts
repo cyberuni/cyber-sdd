@@ -26,7 +26,20 @@ const RECORD = '.agents/spec/changes.md'
 const noHistory = () => []
 const registry = (): Registry => JSON.parse(get(REGISTRY_FILE)) as Registry
 const retired = (file = DESIGN) => registry().files[file]?.retired ?? []
-const ann = (id: string, file = DESIGN) => new RegExp(`<!-- ail id: ${id}[^>]*-->`).exec(get(file))?.[0]
+/** The design spec written in the bold form: each ID in bold and no `id` key in any annotation (statement.spec.md E15, E31). */
+const boldForm = (text: string) =>
+	text
+		.replace(/^(\s*- )([A-Z]{1,3}\d+(?:\.\d+)*) \(/gm, '$1**$2** (')
+		.replace(/(<!-- ail) id: [A-Z0-9.]+; /g, '$1 ')
+		.replace(/(<!-- ail) id: [A-Z0-9.]+ -->/g, '$1 -->')
+/** The annotation under the line of a statement, whose ID is bold or bare, or undefined. */
+const ann = (id: string, file = DESIGN) => {
+	const lines = get(file).split('\n')
+	const at = lines.findIndex((l) =>
+		new RegExp(`^\\s*- (?:\\*\\*${id.replace('.', '\\.')}\\*\\*|${id.replace('.', '\\.')}) \\(`).test(l),
+	)
+	return at < 0 ? undefined : /<!--.*-->/.exec(lines[at + 1] ?? '')?.[0]
+}
 /** The design spec of most tests: R4 cites R1, R2 and R3; R5 cites R4; R6 stands alone. */
 const base = () =>
 	put(
@@ -77,7 +90,7 @@ describe('remove a statement and repair its citers (spec-integrity UC21)', () =>
 		const design = get(DESIGN)
 		expect(design).not.toContain('- R4 (')
 		expect(design).not.toContain('ail id: R4;')
-		expect(ann('R5')).toBe('<!-- ail id: R5; sdd.from: R6 -->')
+		expect(ann('R5')).toBe('<!-- ail sdd.from: R6 -->')
 		// the removed entry is gone, the citer's entry says what replaced the ID, and the others stay
 		const record = get(RECORD)
 		expect(record).not.toContain('## R4\n')
@@ -86,6 +99,14 @@ describe('remove a statement and repair its citers (spec-integrity UC21)', () =>
 			/## R5\n\nCouncil said so\. R4 was removed through the command and replaced by \.agents\/spec\/README\.md#R6: sdd\.from R4 became R6\.\n/,
 		)
 		expect(retired()).toEqual(['R4'])
+		expect(checkProject(root).failures).toEqual([])
+	})
+	it('E1: a statement in the bold form is removed, and a citer in the bold form cites the successor with no id key', () => {
+		put(DESIGN, boldForm(get(DESIGN)))
+		done({ successor: 'R6' })
+		expect(get(DESIGN)).not.toContain('R4**')
+		expect(get(DESIGN)).toContain('- **R5** (induced) text of R5.')
+		expect(ann('R5')).toBe('<!-- ail sdd.from: R6 -->')
 		expect(checkProject(root).failures).toEqual([])
 	})
 	it('E2: a citer in a functional spec cites the successor through its key, and one in another spec gets its entry when it declares none', () => {
@@ -98,9 +119,9 @@ describe('remove a statement and repair its citers (spec-integrity UC21)', () =>
 			{ file: DESIGN, record: 'imports', key: 'b', reference: '../../src/b.spec.md' },
 			{ file: FN, record: 'imports', key: 'b', reference: './b.spec.md' },
 		])
-		expect(ann('E1', FN)).toBe('<!-- ail id: E1; sdd.from: b#E1; sdd.serves: b#E1 -->')
+		expect(ann('E1', FN)).toBe('<!-- ail sdd.from: b#E1; sdd.serves: b#E1 -->')
 		expect(get(FN)).toContain('imports:\n  spec: ../.agents/spec/README.md\n  b: ./b.spec.md\n')
-		expect(ann('R5')).toBe('<!-- ail id: R5; sdd.from: b#E1 -->')
+		expect(ann('R5')).toBe('<!-- ail sdd.from: b#E1 -->')
 		expect(checkProject(root).failures).toEqual([])
 	})
 	it('E3: with no successor and nothing citing it, the statement is removed and its ID retired, and no citing item is dropped', () => {
@@ -123,7 +144,7 @@ describe('remove a statement and repair its citers (spec-integrity UC21)', () =>
 			{ kind: 'statement', citer: 'E1', file: FN, line: 12, list: 'sdd.from' },
 		])
 		expect(get(FN)).toBe(before.fn)
-		expect(ann('R4')).toBe('<!-- ail id: R4; sdd.from: R1, R2; sdd.serves: R3; sdd.removing: no longer needed -->')
+		expect(ann('R4')).toBe('<!-- ail sdd.from: R1, R2; sdd.serves: R3; sdd.removing: no longer needed -->')
 		expect(get(DESIGN)).toContain('- R4 (induced) text of R4.')
 		expect(get(RECORD)).toContain('Marked to be removed through the command (sdd.removing: no longer needed)')
 		expect(retired()).toEqual([])
@@ -152,7 +173,7 @@ describe('remove a statement and repair its citers (spec-integrity UC21)', () =>
 	it('E6: the agent keeps a marked statement: the mark goes, and its ID, state, and citers stay', () => {
 		expect(run({ successor: 'none', reason: 'gone' })).toMatchObject({ action: 'marked' })
 		expect(run({ keep: true })).toMatchObject({ done: true, action: 'kept', id: 'R4' })
-		expect(ann('R4')).toBe('<!-- ail id: R4; sdd.from: R1, R2; sdd.serves: R3 -->')
+		expect(ann('R4')).toBe('<!-- ail sdd.from: R1, R2; sdd.serves: R3 -->')
 		expect(get(DESIGN)).toContain('- R4 (induced) text of R4.')
 		expect(ann('R5')).toBe('<!-- ail id: R5; sdd.from: R4 -->')
 		expect(get(RECORD)).toContain('Kept through the command')
@@ -271,12 +292,12 @@ describe('remove a statement and repair its citers (spec-integrity UC21)', () =>
 		// R1 removed with R2 as its successor
 		const r = done({ successor: 'R2' }, 'R1')
 		expect(r.dropped).toEqual([])
-		expect(ann('R3')).toBe('<!-- ail id: R3; sdd.from: R2 -->')
-		expect(ann('R4')).toBe('<!-- ail id: R4; sdd.from: R2 -->')
-		expect(ann('E1', FN)).toBe('<!-- ail id: E1; sdd.from: spec#R2 -->')
-		expect(ann('E2', FN)).toBe('<!-- ail id: E2; sdd.from: spec#R2 -->')
-		expect(ann('E3', FN)).toBe('<!-- ail id: E3; sdd.from: spec#R2; sdd.serves: spec#R2 -->')
-		expect(ann('E4', FN)).toBe('<!-- ail id: E4; sdd.from: ../.agents/spec/README.md#R2 -->')
+		expect(ann('R3')).toBe('<!-- ail sdd.from: R2 -->')
+		expect(ann('R4')).toBe('<!-- ail sdd.from: R2 -->')
+		expect(ann('E1', FN)).toBe('<!-- ail sdd.from: spec#R2 -->')
+		expect(ann('E2', FN)).toBe('<!-- ail sdd.from: spec#R2 -->')
+		expect(ann('E3', FN)).toBe('<!-- ail sdd.from: spec#R2; sdd.serves: spec#R2 -->')
+		expect(ann('E4', FN)).toBe('<!-- ail sdd.from: ../.agents/spec/README.md#R2 -->')
 		expect(get(RECORD)).toContain(
 			'## R3\n\nR1 was removed through the command and replaced by .agents/spec/README.md#R2: sdd.from R1 dropped, the list already held R2.',
 		)
@@ -300,12 +321,12 @@ describe('remove a statement and repair its citers (spec-integrity UC21)', () =>
 			from: 'spec#R4',
 			to: 'spec#R6',
 		})
-		expect(ann('E1', FN)).toBe('<!-- ail id: E1; sdd.from: spec#{R1, R6}, b#E1 -->')
+		expect(ann('E1', FN)).toBe('<!-- ail sdd.from: spec#{R1, R6}, b#E1 -->')
 		// R6 replaced by b's E2: it leaves its group and joins the group of its own key
 		put(FN, get(FN).replace('spec#{R1, R6}, b#E1', 'spec#{R1, R6}, b#E1'))
 		const r = done({ successor: 'src/b.spec.md#E2' }, 'R6')
 		expect(r.rewritten).toContainEqual({ file: FN, line: 13, list: 'sdd.from', from: 'spec#R6', to: 'b#E2' })
-		expect(ann('E1', FN)).toBe('<!-- ail id: E1; sdd.from: spec#R1, b#{E1, E2} -->')
+		expect(ann('E1', FN)).toBe('<!-- ail sdd.from: spec#R1, b#{E1, E2} -->')
 		expect(checkProject(root).failures).toEqual([])
 	})
 	it('E14: a realization key goes with the statement, its edge lines are not citers, edge lines elsewhere cite the successor once, and the verdicts row goes', () => {
@@ -331,8 +352,8 @@ describe('remove a statement and repair its citers (spec-integrity UC21)', () =>
 		expect(real).not.toContain('R4.1')
 		expect(real).toContain('## R5')
 		// the list that held the successor keeps it once, and the one that did not has it in R4's place
-		expect(real).toContain('<!-- ail id: R5.1; sdd.from: R5, R6 -->')
-		expect(real).toContain('<!-- ail id: R5.2; sdd.from: R6, ../../src/a.spec.md -->')
+		expect(real).toContain('<!-- ail sdd.from: R5, R6 -->')
+		expect(real).toContain('<!-- ail sdd.from: R6, ../../src/a.spec.md -->')
 		expect(get('.agents/spec/verdicts.md')).toBe(
 			'# Verdicts\n\n| Criterion | Verdict |\n| --- | --- |\n| R6 | holds |\n\n## Coverage marks\n\n| Criterion | Mark |\n| --- | --- |\n',
 		)

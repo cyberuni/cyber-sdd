@@ -14,6 +14,8 @@ Source: spec-integrity R303, R320, R391 (approved by the Council), unit 7a of it
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/create.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R303 was gathered into ../../.agents/spec/spec-integrity/README.md#{R303, R320, R391}; sdd.from ../../.agents/spec/spec-integrity/README.md#R320 was gathered into ../../.agents/spec/spec-integrity/README.md#{R303, R320, R391}; sdd.from ../../.agents/spec/spec-integrity/README.md#R391 was gathered into ../../.agents/spec/spec-integrity/README.md#{R303, R320, R391}.
 
+Unit 9g (2026-12-20): every command that writes a statement writes the bold form, - **<ID>** (<state>) <text>, with no id in its annotation (parent R199, R280; spec-integrity R546). Updated through the command: text.
+
 ## E2
 
 Source: spec-integrity R303, R365 (approved by the Council), unit 7a of its build. Induced from `src/spec/create.ts`, with its test `E2`.

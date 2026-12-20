@@ -30,7 +30,7 @@ import { definedIds, isAnnotationComment, section, specFile } from './markdown.j
 import { withParagraph } from './paragraph.js'
 import { readProject } from './reading.js'
 import { renamedEntry } from './record-entries.js'
-import { isStatementStart, parseAt, parseStatement, statementSpan, writeAnnotation } from './statement.js'
+import { isStatementStart, parseAt, parseStatement, statementSpan, withLabel, writeAnnotation } from './statement.js'
 import type { Edit, WriteOptions } from './write.js'
 
 export interface RenumberInput {
@@ -243,15 +243,13 @@ export function renumberStatement(root: string, input: RenumberInput, options: W
 	const lead = input.record !== undefined ? `${input.record.trim()} ` : ''
 	const renamed: string[] = []
 	const rewritten: Extract<Renumbered, { done: true }>['rewritten'] = []
-	const idLine = (line: string, from: string, to: string): string =>
-		line.replace(new RegExp(`^(\\s*(?:[-*+]|#{1,6})\\s+)${esc(from)}(?=[\\s:(—-]|$)`), `$1${to}`)
+	const idLine = withLabel
 
 	// The statement's line, annotation, and record entry (R323).
 	{
 		let annotation: string
 		try {
 			annotation = writeAnnotation({
-				id: newId,
 				from: parsed.from,
 				decidedBy: parsed.decidedBy,
 				serves: parsed.serves,
@@ -374,7 +372,6 @@ export function renumberStatement(root: string, input: RenumberInput, options: W
 		let annotation: string
 		try {
 			annotation = writeAnnotation({
-				...(own !== undefined ? { id: own } : {}),
 				from: out.from,
 				decidedBy: p.decidedBy,
 				serves: out.serves,

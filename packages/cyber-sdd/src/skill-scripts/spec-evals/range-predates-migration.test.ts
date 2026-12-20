@@ -24,7 +24,7 @@ it('range-predates-migration puts an old-form removal of R2 before the migration
 	expect(gitIn(dir, 'show', 'HEAD~1:.agents/spec/archive/README.md')).not.toContain('R2')
 	const spec = readFileSync(join(dir, '.agents/spec/archive/README.md'), 'utf8')
 	expect(spec.startsWith('<!-- ail 1.0 -->')).toBe(true)
-	expect(spec).toContain('- G1 (approved) After a branch merges and its pull request closes, the archive command')
+	expect(spec).toContain('- **G1** (approved) After a branch merges and its pull request closes, the archive command')
 	expect(gitIn(dir, 'diff', '--name-only', 'HEAD~1..HEAD')).toBe('.agents/spec/archive/README.md')
 	expect(gitIn(dir, 'status', '--porcelain')).toBe('')
 })

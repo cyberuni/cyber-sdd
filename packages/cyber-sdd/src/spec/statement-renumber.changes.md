@@ -14,6 +14,8 @@ Source: spec-integrity R323, R326, R391 (in the states the design spec holds the
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/statement-renumber.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R323 was gathered into ../../.agents/spec/spec-integrity/README.md#{R323, R326, R391}; sdd.from ../../.agents/spec/spec-integrity/README.md#R326 was gathered into ../../.agents/spec/spec-integrity/README.md#{R323, R326, R391}; sdd.from ../../.agents/spec/spec-integrity/README.md#R391 was gathered into ../../.agents/spec/spec-integrity/README.md#{R323, R326, R391}.
 
+Unit 9g (2026-12-20): every command that writes a statement writes the bold form, - **<ID>** (<state>) <text>, with no id in its annotation (parent R199, R280; spec-integrity R546). Updated through the command: text.
+
 ## E2
 
 Source: spec-integrity R323, R482 (in the states the design spec holds them), unit 7d of its build. Induced from `src/spec/statement-renumber.ts`, with its test `E2`.
@@ -61,6 +63,8 @@ Source: spec-integrity R349 (in the states the design spec holds them), unit 7d 
 Source: spec-integrity R370, R483, R484 (in the states the design spec holds them), unit 7d of its build. Induced from `src/spec/statement-renumber.ts`, with its test `E11`.
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/statement-renumber.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R370 was gathered into ../../.agents/spec/spec-integrity/README.md#{R370, R483, R484}; sdd.from ../../.agents/spec/spec-integrity/README.md#R483 was gathered into ../../.agents/spec/spec-integrity/README.md#{R370, R483, R484}; sdd.from ../../.agents/spec/spec-integrity/README.md#R484 was gathered into ../../.agents/spec/spec-integrity/README.md#{R370, R483, R484}.
+
+Unit 9g (2026-12-20): every command that writes a statement writes the bold form, - **<ID>** (<state>) <text>, with no id in its annotation (parent R199, R280; spec-integrity R546). Updated through the command: text.
 
 ## E12
 

@@ -12,6 +12,10 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 Source: spec-integrity R303, R357, R391 (in the states the design spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E1`.
 
+Unit 9g (2026-12-20): every command that writes a statement writes the bold form, - **<ID>** (<state>) <text>, with no id in its annotation (parent R199, R280; spec-integrity R546). Updated through the command: text.
+
+Unit 9g (2026-12-20): every command that writes a statement writes the bold form, - **<ID>** (<state>) <text>, with no id in its annotation (parent R199, R280; spec-integrity R546). Updated through the command: text.
+
 ## E2
 
 Source: spec-integrity R451, R452, R455, R473 (in the states the design spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E2`.
@@ -35,6 +39,8 @@ Source: spec-integrity R376, R387 (in the states the design spec holds them), un
 ## E7
 
 Source: spec-integrity R376, R483 (in the states the design spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E7`.
+
+Unit 9g (2026-12-20): every command that writes a statement writes the bold form, - **<ID>** (<state>) <text>, with no id in its annotation (parent R199, R280; spec-integrity R546). Updated through the command: text.
 
 ## E8
 

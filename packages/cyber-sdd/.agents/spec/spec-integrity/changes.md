@@ -172,6 +172,8 @@ On judge finding cyber-sdd#304 F11 (round 23, on 3370d302), settled by the agent
 
 On judge finding cyber-sdd#304 F15 (round 24, on debac0cf), a level finding, settled by the agent. An agent revised this (induced), as a subagent: G17 named only a wildcard as a reference with no edge, yet URL items, items through a URL-keyed entry, commit IDs, and `sdd.decided-by` sources and labels also name no statement and are held by their form (UC24.24, UC24.28, UC24.31, UC24.36). It now states the rule: a reference that names a statement is an edge, and one that names none is held by its form. The wildcard clause and the R530 cite are dropped, R530 keeping the case. It stays induced.
 
+Judge round 25 (cyber-sdd#304 F17), agent-settled: G17 gave a status only to a reference that names a statement and to four kinds held by form, leaving record entries, a key alone, and items of a file that is not a spec (`research#D8`, `evidence#E07`) with none. An agent revised this: every reference that names no statement is held by what it names, a file, an item of a file that is not a spec, or its form alone, as UC24 says; the goal points at UC24 instead of listing its cases (Level).
+
 ## G18
 
 Council 2026-12-18 and 2026-12-19, an agent placed this (induced) on "every changes need to go through the graph" and "crud needs to go thrugh the code to make sure the spec does not get to an invalid state".

@@ -4147,442 +4147,1722 @@ Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`
 
 Judge finding cyber-sdd#304 F24 (the round on 951cbcb0), settled by the agent. An agent revised this, as a subagent: the clause that a missing opt-in is a spec file's validation failure, reported once, holds only for a spec file that holds a statement, the scope of the project-spec#R284 failure; any other file, a spec file with no statement among them, is reported not opted in. It stays approved.
 
+## R303.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/create.ts`, built in commit 4f703480.
+
+## R303.2
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-move.ts`, built in commit 26c1cafc.
+
+## R304.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/create.ts`, built in commit 4f703480.
+
+## R305.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/create.ts`, built in commit 4f703480.
+
+## R306.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/create.ts`, built in commit 4f703480.
+
+## R307.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/show.ts`, built in commit 4f703480.
+
+## R308.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/show.ts`, built in commit 4f703480.
+
+## R309.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/show.ts`, built in commit 4f703480.
+
+## R310.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-update.ts`, built in commit 360afeed.
+
+## R311.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-update.ts`, built in commit 360afeed.
+
+## R312.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-update.ts`, built in commit 360afeed.
+
+## R313.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-update.ts`, built in commit 360afeed.
+
+## R314.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-update.ts`, built in commit 360afeed.
+
+## R315.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-remove.ts`, built in commit c52ad665.
+
+## R316.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-remove.ts`, built in commit c52ad665.
+
+## R317.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-remove.ts`, built in commit c52ad665.
+
+## R318.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-remove.ts`, built in commit c52ad665.
+
+## R319.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-remove.ts`, built in commit c52ad665.
+
+## R320.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/create.ts`, built in commit 4f703480.
+
+## R320.2
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-update.ts`, built in commit 360afeed.
+
+## R320.3
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-remove.ts`, built in commit c52ad665.
+
+## R320.4
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-renumber.ts`, built in commit f3abc714.
+
+## R320.5
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-move.ts`, built in commit 26c1cafc.
+
+## R320.6
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-create.ts`, built in commit 648083b3.
+
+## R320.7
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-entry.ts`, built in commit e6683e3c.
+
+## R320.8
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-move.ts`, built in commit 9cfb049f.
+
+## R320.9
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-remove.ts`, built in commit f22131ad.
+
+## R320.10
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-format.ts`, built in commit ae00aaed.
+
+## R320.11
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/write.ts`, built in commit 77d25bf1.
+
+## R320.12
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/update.ts`, built in commit 77d25bf1.
+
+## R320.13
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/reading.ts`, built in commit 77d25bf1.
+
+## R320.14
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/files.ts`, built in commit 77d25bf1.
+
+## R321.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-remove.ts`, built in commit c52ad665.
+
+## R321.2
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-renumber.ts`, built in commit f3abc714.
+
+## R322.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/create.ts`, built in commit 4f703480.
+
+## R322.2
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-update.ts`, built in commit 360afeed.
+
+## R322.3
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-remove.ts`, built in commit c52ad665.
+
+## R322.4
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-renumber.ts`, built in commit f3abc714.
+
+## R322.5
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-move.ts`, built in commit 26c1cafc.
+
+## R322.6
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-entry.ts`, built in commit e6683e3c.
+
+## R322.7
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-move.ts`, built in commit 9cfb049f.
+
+## R322.8
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-format.ts`, built in commit ae00aaed.
+
+## R323.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-renumber.ts`, built in commit f3abc714.
+
+## R324.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-renumber.ts`, built in commit f3abc714.
+
+## R326.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-renumber.ts`, built in commit f3abc714.
+
 ## R327.1
+
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/project.ts`, built in commit e569f7cc.
 
+## R327.2
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/root.ts`, built in commit 4f703480.
+
 ## R328.1
+
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/project.ts`, built in commit e569f7cc.
 
 ## R328.2
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/validate.ts`, built in commit e569f7cc.
 
 ## R328.3
+
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/integrity.ts`, built in commit e569f7cc.
 
 ## R329.1
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/validate.ts`, built in commit e569f7cc.
 
 ## R329.2
+
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/integrity.ts`, built in commit e569f7cc.
 
 ## R329.3
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/resolve.ts`, built in commit f62370c7.
 
 ## R330.1
+
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/validate.ts`, built in commit e569f7cc.
 
 ## R330.2
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/integrity.ts`, built in commit e569f7cc.
 
 ## R330.3
+
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/registry.ts`, built in commit eea919c0.
 
 ## R331.1
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/project.ts`, built in commit e569f7cc.
 
 ## R331.2
+
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/integrity.ts`, built in commit e569f7cc.
 
 ## R331.3
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/registry.ts`, built in commit eea919c0.
 
 ## R331.4
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/resolve.ts`, built in commit f62370c7.
 
+## R331.5
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/reading.ts`, built in commit 77d25bf1.
+
 ## R341.1
+
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/project.ts`, built in commit e569f7cc.
 
 ## R341.2
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/validate.ts`, built in commit e569f7cc.
 
 ## R341.3
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/resolve.ts`, built in commit f62370c7.
 
+## R343.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-update.ts`, built in commit 360afeed.
+
+## R348.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-update.ts`, built in commit 360afeed.
+
+## R349.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-remove.ts`, built in commit c52ad665.
+
+## R349.2
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-renumber.ts`, built in commit f3abc714.
+
+## R349.3
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-move.ts`, built in commit 26c1cafc.
+
+## R351.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-remove.ts`, built in commit c52ad665.
+
+## R351.2
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-renumber.ts`, built in commit f3abc714.
+
+## R353.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-renumber.ts`, built in commit f3abc714.
+
+## R354.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-renumber.ts`, built in commit f3abc714.
+
 ## R355.1
+
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/project.ts`, built in commit e569f7cc.
 
 ## R356.1
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/project.ts`, built in commit e569f7cc.
 
+## R357.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-move.ts`, built in commit 26c1cafc.
+
+## R359.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-move.ts`, built in commit 26c1cafc.
+
 ## R363.1
+
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/integrity.ts`, built in commit e569f7cc.
 
 ## R363.2
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/registry.ts`, built in commit eea919c0.
 
+## R364.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/create.ts`, built in commit 4f703480.
+
+## R364.2
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-update.ts`, built in commit 360afeed.
+
+## R364.3
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-remove.ts`, built in commit c52ad665.
+
+## R364.4
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-renumber.ts`, built in commit f3abc714.
+
+## R364.5
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-move.ts`, built in commit 26c1cafc.
+
+## R364.6
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-create.ts`, built in commit 648083b3.
+
+## R364.7
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-entry.ts`, built in commit e6683e3c.
+
+## R364.8
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-move.ts`, built in commit 9cfb049f.
+
+## R364.9
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-remove.ts`, built in commit f22131ad.
+
+## R364.10
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-format.ts`, built in commit ae00aaed.
+
+## R364.11
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/write.ts`, built in commit 77d25bf1.
+
+## R365.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/create.ts`, built in commit 4f703480.
+
+## R365.2
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-move.ts`, built in commit 26c1cafc.
+
+## R366.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/show.ts`, built in commit 4f703480.
+
+## R367.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-remove.ts`, built in commit c52ad665.
+
+## R369.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-remove.ts`, built in commit c52ad665.
+
+## R370.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-renumber.ts`, built in commit f3abc714.
+
 ## R373.1
+
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/project.ts`, built in commit e569f7cc.
 
 ## R373.2
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/integrity.ts`, built in commit e569f7cc.
 
 ## R374.1
+
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/validate.ts`, built in commit e569f7cc.
 
 ## R374.2
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/integrity.ts`, built in commit e569f7cc.
 
+## R374.3
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-format.ts`, built in commit ae00aaed.
+
+## R376.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-move.ts`, built in commit 26c1cafc.
+
+## R377.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-create.ts`, built in commit 648083b3.
+
+## R378.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-create.ts`, built in commit 648083b3.
+
+## R379.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-create.ts`, built in commit 648083b3.
+
+## R380.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-create.ts`, built in commit 648083b3.
+
+## R380.2
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-move.ts`, built in commit 9cfb049f.
+
+## R381.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-remove.ts`, built in commit f22131ad.
+
+## R383.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-remove.ts`, built in commit f22131ad.
+
+## R384.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/create.ts`, built in commit 4f703480.
+
+## R384.2
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-update.ts`, built in commit 360afeed.
+
+## R384.3
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-remove.ts`, built in commit c52ad665.
+
+## R384.4
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-renumber.ts`, built in commit f3abc714.
+
+## R384.5
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-move.ts`, built in commit 26c1cafc.
+
+## R384.6
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-create.ts`, built in commit 648083b3.
+
+## R384.7
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-move.ts`, built in commit 9cfb049f.
+
+## R384.8
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-format.ts`, built in commit ae00aaed.
+
+## R384.9
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/write.ts`, built in commit 77d25bf1.
+
 ## R385.1
+
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/project.ts`, built in commit e569f7cc.
 
 ## R385.2
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/integrity.ts`, built in commit e569f7cc.
 
+## R385.3
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/create.ts`, built in commit 4f703480.
+
+## R385.4
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/root.ts`, built in commit 4f703480.
+
+## R385.5
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/write.ts`, built in commit 77d25bf1.
+
 ## R388.1
+
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/project.ts`, built in commit e569f7cc.
 
 ## R388.2
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/registry.ts`, built in commit eea919c0.
 
+## R391.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/create.ts`, built in commit 4f703480.
+
+## R391.2
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-renumber.ts`, built in commit f3abc714.
+
+## R391.3
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-move.ts`, built in commit 26c1cafc.
+
+## R391.4
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-create.ts`, built in commit 648083b3.
+
+## R391.5
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-entry.ts`, built in commit e6683e3c.
+
+## R391.6
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-move.ts`, built in commit 9cfb049f.
+
+## R391.7
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-format.ts`, built in commit ae00aaed.
+
+## R391.8
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/write.ts`, built in commit 77d25bf1.
+
 ## R392.1
+
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/project.ts`, built in commit e569f7cc.
 
 ## R394.1
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/project.ts`, built in commit e569f7cc.
+
+Retargeted by the Architect (cyber-sdd#289 F96), as a subagent: the edge now goes into `src/spec/update.ts`, built in commit 77d25bf1, and its tests are `src/spec/update.test.ts#E1`, since `updatedRegistry` moved from `project.ts` into `update.ts` with the write step.
 
 ## R394.2
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/registry.ts`, built in commit eea919c0.
+
+## R394.3
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/write.ts`, built in commit 77d25bf1.
+
+## R394.4
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/update.ts`, built in commit 77d25bf1.
 
 ## R395.1
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/project.ts`, built in commit e569f7cc.
 
+Retargeted by the Architect (cyber-sdd#289 F96), as a subagent: the edge now goes into `src/spec/update.ts`, built in commit 77d25bf1, and its tests are `src/spec/update.test.ts#E1`, since `updatedRegistry` moved from `project.ts` into `update.ts` with the write step.
+
 ## R395.2
+
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/registry.ts`, built in commit eea919c0.
 
 ## R396.1
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/project.ts`, built in commit e569f7cc.
+
+Retargeted by the Architect (cyber-sdd#289 F96), as a subagent: the edge now goes into `src/spec/update.ts`, built in commit 77d25bf1, and its tests are `src/spec/update.test.ts#E1`, since `updatedRegistry` moved from `project.ts` into `update.ts` with the write step.
 
 ## R396.2
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/registry.ts`, built in commit eea919c0.
 
+## R396.3
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-create.ts`, built in commit 648083b3.
+
+## R396.4
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-entry.ts`, built in commit e6683e3c.
+
+## R396.5
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/write.ts`, built in commit 77d25bf1.
+
+## R396.6
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/update.ts`, built in commit 77d25bf1.
+
+## R397.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/create.ts`, built in commit 4f703480.
+
+## R397.2
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-update.ts`, built in commit 360afeed.
+
+## R397.3
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-remove.ts`, built in commit c52ad665.
+
+## R397.4
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-renumber.ts`, built in commit f3abc714.
+
+## R397.5
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-create.ts`, built in commit 648083b3.
+
+## R397.6
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-entry.ts`, built in commit e6683e3c.
+
+## R397.7
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-move.ts`, built in commit 9cfb049f.
+
+## R397.8
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-remove.ts`, built in commit f22131ad.
+
+## R397.9
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/write.ts`, built in commit 77d25bf1.
+
+## R397.10
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/update.ts`, built in commit 77d25bf1.
+
 ## R398.1
+
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/project.ts`, built in commit e569f7cc.
 
 ## R398.2
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/registry.ts`, built in commit eea919c0.
 
 ## R399.1
+
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/project.ts`, built in commit e569f7cc.
 
 ## R399.2
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/validate.ts`, built in commit e569f7cc.
 
 ## R399.3
+
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/integrity.ts`, built in commit e569f7cc.
 
 ## R399.4
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/labels.ts`, built in commit f62370c7.
 
 ## R400.1
+
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/project.ts`, built in commit e569f7cc.
 
 ## R400.2
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/registry.ts`, built in commit eea919c0.
 
+## R402.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/show.ts`, built in commit 4f703480.
+
+## R402.2
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-update.ts`, built in commit 360afeed.
+
+## R402.3
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-renumber.ts`, built in commit f3abc714.
+
+## R402.4
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-format.ts`, built in commit ae00aaed.
+
+## R403.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/create.ts`, built in commit 4f703480.
+
+## R404.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/create.ts`, built in commit 4f703480.
+
 ## R405.1
+
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/project.ts`, built in commit e569f7cc.
 
 ## R405.2
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/registry.ts`, built in commit eea919c0.
 
 ## R405.3
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/resolve.ts`, built in commit f62370c7.
 
+## R405.4
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/write.ts`, built in commit 77d25bf1.
+
+## R406.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-remove.ts`, built in commit c52ad665.
+
+## R406.2
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-remove.ts`, built in commit f22131ad.
+
+## R407.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-remove.ts`, built in commit c52ad665.
+
+## R408.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-remove.ts`, built in commit c52ad665.
+
+## R408.2
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-remove.ts`, built in commit f22131ad.
+
+## R409.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-remove.ts`, built in commit c52ad665.
+
 ## R410.1
+
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/project.ts`, built in commit e569f7cc.
 
 ## R411.1
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/ready.ts`, built in commit 585723bd.
 
 ## R411.2
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement.ts`, built in commit 585723bd.
 
+## R412.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/create.ts`, built in commit 4f703480.
+
+## R412.2
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-update.ts`, built in commit 360afeed.
+
+## R412.3
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-remove.ts`, built in commit c52ad665.
+
+## R412.4
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/write.ts`, built in commit 77d25bf1.
+
 ## R413.1
+
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/project.ts`, built in commit e569f7cc.
 
 ## R413.2
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/validate.ts`, built in commit e569f7cc.
 
+## R413.3
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-create.ts`, built in commit 648083b3.
+
+## R413.4
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-move.ts`, built in commit 9cfb049f.
+
+## R415.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-move.ts`, built in commit 9cfb049f.
+
+## R416.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-move.ts`, built in commit 9cfb049f.
+
+## R417.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-move.ts`, built in commit 9cfb049f.
+
+## R418.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-remove.ts`, built in commit f22131ad.
+
+## R434.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/project.ts`, built in commit e569f7cc.
+
+## R434.2
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/write.ts`, built in commit 77d25bf1.
+
+## R434.3
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/update.ts`, built in commit 77d25bf1.
+
+## R434.4
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/reading.ts`, built in commit 77d25bf1.
+
+## R434.5
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/files.ts`, built in commit 77d25bf1.
+
 ## R435.1
+
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/validate.ts`, built in commit e569f7cc.
 
 ## R435.2
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/resolve.ts`, built in commit f62370c7.
+
+## R436.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-move.ts`, built in commit 26c1cafc.
+
+## R436.2
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-move.ts`, built in commit 9cfb049f.
+
+## R438.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-create.ts`, built in commit 648083b3.
+
+## R438.2
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-move.ts`, built in commit 9cfb049f.
+
+## R438.3
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-remove.ts`, built in commit f22131ad.
+
+## R440.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-move.ts`, built in commit 9cfb049f.
 
 ## R441.1
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/project.ts`, built in commit e569f7cc.
+
+Retargeted by the Architect (cyber-sdd#289 F96), as a subagent: the edge now goes into `src/spec/update.ts`, built in commit 77d25bf1, and its tests are `src/spec/update.test.ts#E1`, since `updatedRegistry` moved from `project.ts` into `update.ts` with the write step.
 
 ## R441.2
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/registry.ts`, built in commit eea919c0.
+
+## R443.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-create.ts`, built in commit 648083b3.
+
+## R443.2
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-move.ts`, built in commit 9cfb049f.
 
 ## R444.1
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/project.ts`, built in commit e569f7cc.
+
+Retargeted by the Architect (cyber-sdd#289 F96), as a subagent: the edge now goes into `src/spec/update.ts`, built in commit 77d25bf1, and its tests are `src/spec/update.test.ts#E1`, since `updatedRegistry` moved from `project.ts` into `update.ts` with the write step.
 
 ## R444.2
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/registry.ts`, built in commit eea919c0.
 
+## R444.3
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/create.ts`, built in commit 4f703480.
+
 ## R445.1
+
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/validate.ts`, built in commit e569f7cc.
 
 ## R445.2
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/resolve.ts`, built in commit f62370c7.
 
 ## R445.3
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/reference.ts`, built in commit f62370c7.
 
+## R445.4
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-move.ts`, built in commit 9cfb049f.
+
 ## R446.1
+
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/validate.ts`, built in commit e569f7cc.
 
 ## R446.2
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/integrity.ts`, built in commit e569f7cc.
 
 ## R446.3
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/entries.ts`, built in commit f62370c7.
 
+## R446.4
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-update.ts`, built in commit 360afeed.
+
+## R446.5
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-create.ts`, built in commit 648083b3.
+
+## R446.6
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-entry.ts`, built in commit e6683e3c.
+
+## R446.7
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/refwrite.ts`, built in commit 4f703480.
+
+## R451.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-move.ts`, built in commit 26c1cafc.
+
+## R452.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-move.ts`, built in commit 26c1cafc.
+
+## R453.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-move.ts`, built in commit 26c1cafc.
+
+## R454.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-move.ts`, built in commit 26c1cafc.
+
+## R455.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-move.ts`, built in commit 26c1cafc.
+
+## R456.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-move.ts`, built in commit 26c1cafc.
+
+## R458.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-move.ts`, built in commit 26c1cafc.
+
+## R459.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-move.ts`, built in commit 26c1cafc.
+
+## R460.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-move.ts`, built in commit 9cfb049f.
+
+## R461.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-move.ts`, built in commit 9cfb049f.
+
+## R462.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-move.ts`, built in commit 9cfb049f.
+
+## R463.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-move.ts`, built in commit 9cfb049f.
+
+## R464.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-move.ts`, built in commit 9cfb049f.
+
+## R465.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-entry.ts`, built in commit e6683e3c.
+
+## R466.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-entry.ts`, built in commit e6683e3c.
+
+## R467.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-create.ts`, built in commit 648083b3.
+
+## R467.2
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-entry.ts`, built in commit e6683e3c.
+
+## R468.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-entry.ts`, built in commit e6683e3c.
+
+## R469.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-entry.ts`, built in commit e6683e3c.
+
+## R470.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-update.ts`, built in commit 360afeed.
+
+## R470.2
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-move.ts`, built in commit 26c1cafc.
+
+## R470.3
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-format.ts`, built in commit ae00aaed.
+
+## R471.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-update.ts`, built in commit 360afeed.
+
+## R472.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/create.ts`, built in commit 4f703480.
+
+## R472.2
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-update.ts`, built in commit 360afeed.
+
+## R472.3
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-remove.ts`, built in commit c52ad665.
+
+## R472.4
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-move.ts`, built in commit 9cfb049f.
+
+## R472.5
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/refwrite.ts`, built in commit 4f703480.
+
+## R473.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/create.ts`, built in commit 4f703480.
+
+## R473.2
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-update.ts`, built in commit 360afeed.
+
+## R473.3
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-remove.ts`, built in commit c52ad665.
+
+## R473.4
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-move.ts`, built in commit 26c1cafc.
+
+## R473.5
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-move.ts`, built in commit 9cfb049f.
+
+## R473.6
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/refwrite.ts`, built in commit 4f703480.
+
+## R474.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-format.ts`, built in commit ae00aaed.
+
+## R475.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-format.ts`, built in commit ae00aaed.
+
+## R476.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-format.ts`, built in commit ae00aaed.
+
+## R477.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-format.ts`, built in commit ae00aaed.
+
+## R478.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-format.ts`, built in commit ae00aaed.
+
+## R479.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-format.ts`, built in commit ae00aaed.
+
 ## R481.1
+
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement.ts`, built in commit 585723bd.
 
 ## R481.2
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/resolve.ts`, built in commit f62370c7.
 
 ## R481.3
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/reference.ts`, built in commit f62370c7.
 
+## R481.4
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/create.ts`, built in commit 4f703480.
+
+## R481.5
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-format.ts`, built in commit ae00aaed.
+
+## R481.6
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/refwrite.ts`, built in commit 4f703480.
+
+## R482.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/create.ts`, built in commit 4f703480.
+
+## R482.2
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-update.ts`, built in commit 360afeed.
+
+## R482.3
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-remove.ts`, built in commit c52ad665.
+
+## R482.4
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-renumber.ts`, built in commit f3abc714.
+
+## R482.5
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-move.ts`, built in commit 26c1cafc.
+
+## R482.6
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-format.ts`, built in commit ae00aaed.
+
+## R482.7
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/refwrite.ts`, built in commit 4f703480.
+
+## R483.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-remove.ts`, built in commit c52ad665.
+
+## R483.2
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-renumber.ts`, built in commit f3abc714.
+
+## R483.3
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-move.ts`, built in commit 26c1cafc.
+
+## R485.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-move.ts`, built in commit 26c1cafc.
+
+## R486.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-update.ts`, built in commit 360afeed.
+
 ## R490.1
+
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/integrity.ts`, built in commit e569f7cc.
 
 ## R490.2
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/resolve.ts`, built in commit f62370c7.
 
 ## R490.3
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/reference.ts`, built in commit f62370c7.
 
+## R490.4
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-update.ts`, built in commit 360afeed.
+
+## R490.5
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-renumber.ts`, built in commit f3abc714.
+
+## R490.6
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-format.ts`, built in commit ae00aaed.
+
+## R491.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-update.ts`, built in commit 360afeed.
+
+## R491.2
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-format.ts`, built in commit ae00aaed.
+
+## R492.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-update.ts`, built in commit 360afeed.
+
+## R493.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/show.ts`, built in commit 4f703480.
+
+## R493.2
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-update.ts`, built in commit 360afeed.
+
+## R493.3
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-remove.ts`, built in commit c52ad665.
+
+## R493.4
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-renumber.ts`, built in commit f3abc714.
+
+## R493.5
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-move.ts`, built in commit 26c1cafc.
+
+## R494.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/create.ts`, built in commit 4f703480.
+
+## R494.2
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-remove.ts`, built in commit f22131ad.
+
+## R495.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-remove.ts`, built in commit f22131ad.
+
+## R496.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-update.ts`, built in commit 360afeed.
+
+## R496.2
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-entry.ts`, built in commit e6683e3c.
+
+## R496.3
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-remove.ts`, built in commit f22131ad.
+
+## R496.4
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/project.ts`, built in commit e569f7cc.
+
+## R496.5
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/ready.ts`, built in commit bfc98005.
+
+## R496.6
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/write.ts`, built in commit 77d25bf1.
+
+## R497.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-entry.ts`, built in commit e6683e3c.
+
+## R498.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/create.ts`, built in commit 4f703480.
+
+## R498.2
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-update.ts`, built in commit 360afeed.
+
+## R498.3
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-create.ts`, built in commit 648083b3.
+
+## R498.4
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-entry.ts`, built in commit e6683e3c.
+
+## R498.5
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/refwrite.ts`, built in commit 4f703480.
+
 ## R499.1
+
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/resolve.ts`, built in commit f62370c7.
 
 ## R499.2
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/reference.ts`, built in commit f62370c7.
 
 ## R500.1
+
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/resolve.ts`, built in commit f62370c7.
 
 ## R500.2
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/reference.ts`, built in commit f62370c7.
 
+## R500.3
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-entry.ts`, built in commit e6683e3c.
+
 ## R501.1
+
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/validate.ts`, built in commit e569f7cc.
 
 ## R501.2
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement.ts`, built in commit 585723bd.
 
 ## R501.3
+
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/resolve.ts`, built in commit f62370c7.
 
 ## R501.4
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/reference.ts`, built in commit f62370c7.
 
+## R501.5
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/create.ts`, built in commit 4f703480.
+
+## R501.6
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/refwrite.ts`, built in commit 4f703480.
+
 ## R502.1
+
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/integrity.ts`, built in commit e569f7cc.
 
 ## R502.2
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement.ts`, built in commit 585723bd.
 
 ## R502.3
+
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/resolve.ts`, built in commit f62370c7.
 
 ## R503.1
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/validate.ts`, built in commit e569f7cc.
 
 ## R503.2
+
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/integrity.ts`, built in commit e569f7cc.
 
 ## R503.3
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/entries.ts`, built in commit f62370c7.
 
+## R503.4
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-update.ts`, built in commit 360afeed.
+
+## R503.5
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-create.ts`, built in commit 648083b3.
+
+## R503.6
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-entry.ts`, built in commit e6683e3c.
+
+## R503.7
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/refwrite.ts`, built in commit 4f703480.
+
 ## R504.1
+
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/validate.ts`, built in commit e569f7cc.
 
 ## R504.2
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/integrity.ts`, built in commit e569f7cc.
 
 ## R504.3
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/entries.ts`, built in commit f62370c7.
 
+## R504.4
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-create.ts`, built in commit 648083b3.
+
+## R504.5
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-entry.ts`, built in commit e6683e3c.
+
+## R505.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-remove.ts`, built in commit c52ad665.
+
+## R505.2
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-renumber.ts`, built in commit f3abc714.
+
+## R505.3
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-move.ts`, built in commit 26c1cafc.
+
+## R506.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/create.ts`, built in commit 4f703480.
+
+## R506.2
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-move.ts`, built in commit 26c1cafc.
+
 ## R507.1
+
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/validate.ts`, built in commit e569f7cc.
 
 ## R507.2
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/integrity.ts`, built in commit e569f7cc.
 
 ## R507.3
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/resolve.ts`, built in commit f62370c7.
 
+## R507.4
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-create.ts`, built in commit 648083b3.
+
+## R507.5
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-entry.ts`, built in commit e6683e3c.
+
 ## R508.1
+
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/validate.ts`, built in commit e569f7cc.
 
 ## R509.1
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/validate.ts`, built in commit e569f7cc.
 
 ## R509.2
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/integrity.ts`, built in commit e569f7cc.
 
+## R509.3
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-create.ts`, built in commit 648083b3.
+
+## R509.4
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-entry.ts`, built in commit e6683e3c.
+
+## R509.5
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-move.ts`, built in commit 9cfb049f.
+
 ## R510.1
+
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/resolve.ts`, built in commit f62370c7.
 
 ## R510.2
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/reference.ts`, built in commit f62370c7.
+
+## R512.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/create.ts`, built in commit 4f703480.
+
+## R512.2
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-update.ts`, built in commit 360afeed.
+
+## R513.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-entry.ts`, built in commit e6683e3c.
 
 ## R514.1
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/resolve.ts`, built in commit f62370c7.
+
+## R514.2
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/create.ts`, built in commit 4f703480.
+
+## R514.3
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-entry.ts`, built in commit e6683e3c.
+
+## R514.4
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/refwrite.ts`, built in commit 4f703480.
+
+## R515.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-entry.ts`, built in commit e6683e3c.
 
 ## R517.1
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/resolve.ts`, built in commit f62370c7.
 
+## R517.2
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-entry.ts`, built in commit e6683e3c.
+
 ## R518.1
+
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/integrity.ts`, built in commit e569f7cc.
 
 ## R518.2
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement.ts`, built in commit 585723bd.
 
+## R518.3
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/create.ts`, built in commit 4f703480.
+
+## R518.4
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-update.ts`, built in commit 360afeed.
+
+## R518.5
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-entry.ts`, built in commit e6683e3c.
+
+## R518.6
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-format.ts`, built in commit ae00aaed.
+
+## R518.7
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/refwrite.ts`, built in commit 4f703480.
+
+## R520.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-urls.ts`, built in commit 49df6370.
+
+## R521.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-urls.ts`, built in commit 49df6370.
+
+## R522.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-urls.ts`, built in commit 49df6370.
+
+## R523.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-urls.ts`, built in commit 49df6370.
+
+## R524.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-urls.ts`, built in commit 49df6370.
+
+## R525.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-urls.ts`, built in commit 49df6370.
+
+## R526.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-urls.ts`, built in commit 49df6370.
+
+## R527.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-urls.ts`, built in commit 49df6370.
+
 ## R528.1
+
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/resolve.ts`, built in commit f62370c7.
 
 ## R528.2
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/reference.ts`, built in commit f62370c7.
+
+## R529.1
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/create.ts`, built in commit 4f703480.
+
+## R529.2
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/refwrite.ts`, built in commit 4f703480.
 
 ## R530.1
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/reference.ts`, built in commit f62370c7.
 
+## R530.2
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/show.ts`, built in commit 4f703480.
+
 ## R531.1
+
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/resolve.ts`, built in commit f62370c7.
 
 ## R531.2
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/reference.ts`, built in commit f62370c7.
 
 ## R532.1
+
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/resolve.ts`, built in commit f62370c7.
 
 ## R532.2
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/labels.ts`, built in commit f62370c7.
 
+## R532.3
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-create.ts`, built in commit 648083b3.
+
+## R532.4
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-remove.ts`, built in commit f22131ad.
+
 ## R533.1
+
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/resolve.ts`, built in commit f62370c7.
 
 ## R533.2
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/labels.ts`, built in commit f62370c7.
 
+## R533.3
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-urls.ts`, built in commit 49df6370.
+
 ## R534.1
+
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/resolve.ts`, built in commit f62370c7.
 
 ## R534.2
 
+
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/labels.ts`, built in commit f62370c7.
+
+## R534.3
+
+Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-urls.ts`, built in commit 49df6370.

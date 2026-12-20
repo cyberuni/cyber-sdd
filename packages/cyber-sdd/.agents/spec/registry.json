@@ -29764,6 +29764,726 @@
 		},
 		".agents/spec/spec-integrity/realization.md": {
 			"statements": {
+				"R303.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R303",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R303"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/create.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R303.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R303",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R303"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-move.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R304.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R304",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R304"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/create.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R305.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R305",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R305"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/create.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R306.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R306",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R306"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/create.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R307.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R307",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R307"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/show.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R308.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R308",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R308"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/show.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R309.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R309",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R309"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/show.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R310.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R310",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R310"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-update.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R311.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R311",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R311"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-update.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R312.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R312",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R312"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-update.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R313.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R313",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R313"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-update.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R314.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R314",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R314"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-update.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R315.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R315",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R315"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-remove.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R316.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R316",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R316"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-remove.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R317.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R317",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R317"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-remove.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R318.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R318",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R318"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-remove.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R319.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R319",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R319"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-remove.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R320.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R320",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R320"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/create.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R320.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R320",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R320"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-update.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R320.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R320",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R320"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-remove.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R320.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R320",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R320"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-renumber.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R320.5": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R320",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R320"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-move.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R320.6": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R320",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R320"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-create.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R320.7": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R320",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R320"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-entry.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R320.8": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R320",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R320"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-move.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R320.9": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R320",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R320"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-remove.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R320.10": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R320",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R320"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-format.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R320.11": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R320",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R320"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/write.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R320.12": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R320",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R320"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/update.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R320.13": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R320",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R320"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/reading.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R320.14": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R320",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R320"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/files.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R321.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R321",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R321"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-remove.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R321.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R321",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R321"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-renumber.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R322.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R322",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R322"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/create.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R322.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R322",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R322"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-update.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R322.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R322",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R322"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-remove.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R322.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R322",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R322"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-renumber.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R322.5": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R322",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R322"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-move.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R322.6": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R322",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R322"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-entry.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R322.7": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R322",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R322"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-move.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R322.8": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R322",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R322"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-format.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R323.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R323",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R323"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-renumber.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R324.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R324",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R324"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-renumber.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R326.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R326",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R326"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-renumber.ts",
+							"resolved": []
+						}
+					]
+				},
 				"R327.1": {
 					"references": [
 						{
@@ -29776,6 +30496,22 @@
 						{
 							"list": "sdd.from",
 							"item": "../../../src/spec/project.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R327.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R327",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R327"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/root.ts",
 							"resolved": []
 						}
 					]
@@ -29988,6 +30724,22 @@
 						}
 					]
 				},
+				"R331.5": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R331",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R331"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/reading.ts",
+							"resolved": []
+						}
+					]
+				},
 				"R341.1": {
 					"references": [
 						{
@@ -30036,6 +30788,150 @@
 						}
 					]
 				},
+				"R343.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R343",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R343"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-update.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R348.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R348",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R348"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-update.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R349.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R349",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R349"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-remove.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R349.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R349",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R349"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-renumber.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R349.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R349",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R349"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-move.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R351.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R351",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R351"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-remove.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R351.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R351",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R351"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-renumber.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R353.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R353",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R353"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-renumber.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R354.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R354",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R354"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-renumber.ts",
+							"resolved": []
+						}
+					]
+				},
 				"R355.1": {
 					"references": [
 						{
@@ -30068,6 +30964,38 @@
 						}
 					]
 				},
+				"R357.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R357",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R357"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-move.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R359.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R359",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R359"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-move.ts",
+							"resolved": []
+						}
+					]
+				},
 				"R363.1": {
 					"references": [
 						{
@@ -30096,6 +31024,278 @@
 						{
 							"list": "sdd.from",
 							"item": "../../../src/spec/registry.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R364.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R364",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R364"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/create.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R364.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R364",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R364"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-update.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R364.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R364",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R364"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-remove.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R364.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R364",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R364"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-renumber.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R364.5": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R364",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R364"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-move.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R364.6": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R364",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R364"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-create.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R364.7": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R364",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R364"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-entry.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R364.8": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R364",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R364"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-move.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R364.9": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R364",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R364"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-remove.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R364.10": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R364",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R364"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-format.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R364.11": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R364",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R364"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/write.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R365.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R365",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R365"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/create.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R365.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R365",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R365"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-move.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R366.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R366",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R366"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/show.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R367.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R367",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R367"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-remove.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R369.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R369",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R369"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-remove.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R370.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R370",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R370"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-renumber.ts",
 							"resolved": []
 						}
 					]
@@ -30164,6 +31364,294 @@
 						}
 					]
 				},
+				"R374.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R374",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R374"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-format.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R376.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R376",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R376"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-move.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R377.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R377",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R377"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-create.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R378.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R378",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R378"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-create.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R379.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R379",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R379"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-create.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R380.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R380",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R380"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-create.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R380.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R380",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R380"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-move.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R381.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R381",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R381"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-remove.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R383.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R383",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R383"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-remove.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R384.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R384",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R384"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/create.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R384.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R384",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R384"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-update.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R384.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R384",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R384"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-remove.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R384.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R384",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R384"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-renumber.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R384.5": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R384",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R384"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-move.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R384.6": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R384",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R384"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-create.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R384.7": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R384",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R384"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-move.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R384.8": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R384",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R384"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-format.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R384.9": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R384",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R384"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/write.ts",
+							"resolved": []
+						}
+					]
+				},
 				"R385.1": {
 					"references": [
 						{
@@ -30192,6 +31680,54 @@
 						{
 							"list": "sdd.from",
 							"item": "../../../src/spec/integrity.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R385.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R385",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R385"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/create.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R385.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R385",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R385"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/root.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R385.5": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R385",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R385"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/write.ts",
 							"resolved": []
 						}
 					]
@@ -30228,6 +31764,134 @@
 						}
 					]
 				},
+				"R391.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R391",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R391"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/create.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R391.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R391",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R391"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-renumber.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R391.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R391",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R391"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-move.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R391.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R391",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R391"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-create.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R391.5": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R391",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R391"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-entry.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R391.6": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R391",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R391"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-move.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R391.7": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R391",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R391"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-format.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R391.8": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R391",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R391"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/write.ts",
+							"resolved": []
+						}
+					]
+				},
 				"R392.1": {
 					"references": [
 						{
@@ -30255,7 +31919,7 @@
 						},
 						{
 							"list": "sdd.from",
-							"item": "../../../src/spec/project.ts",
+							"item": "../../../src/spec/update.ts",
 							"resolved": []
 						}
 					]
@@ -30276,6 +31940,38 @@
 						}
 					]
 				},
+				"R394.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R394",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R394"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/write.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R394.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R394",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R394"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/update.ts",
+							"resolved": []
+						}
+					]
+				},
 				"R395.1": {
 					"references": [
 						{
@@ -30287,7 +31983,7 @@
 						},
 						{
 							"list": "sdd.from",
-							"item": "../../../src/spec/project.ts",
+							"item": "../../../src/spec/update.ts",
 							"resolved": []
 						}
 					]
@@ -30319,7 +32015,7 @@
 						},
 						{
 							"list": "sdd.from",
-							"item": "../../../src/spec/project.ts",
+							"item": "../../../src/spec/update.ts",
 							"resolved": []
 						}
 					]
@@ -30336,6 +32032,230 @@
 						{
 							"list": "sdd.from",
 							"item": "../../../src/spec/registry.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R396.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R396",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R396"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-create.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R396.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R396",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R396"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-entry.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R396.5": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R396",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R396"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/write.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R396.6": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R396",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R396"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/update.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R397.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R397",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R397"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/create.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R397.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R397",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R397"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-update.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R397.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R397",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R397"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-remove.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R397.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R397",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R397"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-renumber.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R397.5": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R397",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R397"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-create.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R397.6": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R397",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R397"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-entry.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R397.7": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R397",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R397"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-move.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R397.8": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R397",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R397"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-remove.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R397.9": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R397",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R397"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/write.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R397.10": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R397",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R397"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/update.ts",
 							"resolved": []
 						}
 					]
@@ -30468,6 +32388,102 @@
 						}
 					]
 				},
+				"R402.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R402",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R402"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/show.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R402.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R402",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R402"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-update.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R402.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R402",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R402"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-renumber.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R402.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R402",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R402"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-format.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R403.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R403",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R403"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/create.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R404.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R404",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R404"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/create.ts",
+							"resolved": []
+						}
+					]
+				},
 				"R405.1": {
 					"references": [
 						{
@@ -30512,6 +32528,118 @@
 						{
 							"list": "sdd.from",
 							"item": "../../../src/spec/resolve.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R405.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R405",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R405"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/write.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R406.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R406",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R406"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-remove.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R406.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R406",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R406"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-remove.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R407.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R407",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R407"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-remove.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R408.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R408",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R408"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-remove.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R408.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R408",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R408"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-remove.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R409.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R409",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R409"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-remove.ts",
 							"resolved": []
 						}
 					]
@@ -30564,6 +32692,70 @@
 						}
 					]
 				},
+				"R412.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R412",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R412"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/create.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R412.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R412",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R412"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-update.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R412.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R412",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R412"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-remove.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R412.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R412",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R412"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/write.ts",
+							"resolved": []
+						}
+					]
+				},
 				"R413.1": {
 					"references": [
 						{
@@ -30592,6 +32784,182 @@
 						{
 							"list": "sdd.from",
 							"item": "../../../src/spec/validate.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R413.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R413",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R413"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-create.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R413.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R413",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R413"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-move.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R415.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R415",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R415"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-move.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R416.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R416",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R416"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-move.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R417.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R417",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R417"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-move.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R418.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R418",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R418"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-remove.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R434.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R434",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R434"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/project.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R434.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R434",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R434"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/write.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R434.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R434",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R434"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/update.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R434.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R434",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R434"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/reading.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R434.5": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R434",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R434"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/files.ts",
 							"resolved": []
 						}
 					]
@@ -30628,6 +32996,102 @@
 						}
 					]
 				},
+				"R436.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R436",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R436"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-move.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R436.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R436",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R436"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-move.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R438.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R438",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R438"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-create.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R438.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R438",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R438"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-move.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R438.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R438",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R438"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-remove.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R440.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R440",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R440"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-move.ts",
+							"resolved": []
+						}
+					]
+				},
 				"R441.1": {
 					"references": [
 						{
@@ -30639,7 +33103,7 @@
 						},
 						{
 							"list": "sdd.from",
-							"item": "../../../src/spec/project.ts",
+							"item": "../../../src/spec/update.ts",
 							"resolved": []
 						}
 					]
@@ -30660,6 +33124,38 @@
 						}
 					]
 				},
+				"R443.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R443",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R443"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-create.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R443.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R443",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R443"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-move.ts",
+							"resolved": []
+						}
+					]
+				},
 				"R444.1": {
 					"references": [
 						{
@@ -30671,7 +33167,7 @@
 						},
 						{
 							"list": "sdd.from",
-							"item": "../../../src/spec/project.ts",
+							"item": "../../../src/spec/update.ts",
 							"resolved": []
 						}
 					]
@@ -30688,6 +33184,22 @@
 						{
 							"list": "sdd.from",
 							"item": "../../../src/spec/registry.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R444.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R444",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R444"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/create.ts",
 							"resolved": []
 						}
 					]
@@ -30740,6 +33252,22 @@
 						}
 					]
 				},
+				"R445.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R445",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R445"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-move.ts",
+							"resolved": []
+						}
+					]
+				},
 				"R446.1": {
 					"references": [
 						{
@@ -30784,6 +33312,710 @@
 						{
 							"list": "sdd.from",
 							"item": "../../../src/spec/entries.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R446.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R446",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R446"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-update.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R446.5": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R446",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R446"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-create.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R446.6": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R446",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R446"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-entry.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R446.7": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R446",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R446"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/refwrite.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R451.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R451",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R451"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-move.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R452.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R452",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R452"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-move.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R453.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R453",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R453"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-move.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R454.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R454",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R454"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-move.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R455.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R455",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R455"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-move.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R456.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R456",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R456"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-move.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R458.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R458",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R458"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-move.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R459.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R459",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R459"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-move.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R460.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R460",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R460"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-move.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R461.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R461",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R461"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-move.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R462.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R462",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R462"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-move.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R463.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R463",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R463"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-move.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R464.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R464",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R464"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-move.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R465.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R465",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R465"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-entry.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R466.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R466",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R466"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-entry.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R467.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R467",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R467"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-create.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R467.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R467",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R467"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-entry.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R468.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R468",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R468"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-entry.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R469.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R469",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R469"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-entry.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R470.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R470",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R470"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-update.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R470.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R470",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R470"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-move.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R470.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R470",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R470"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-format.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R471.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R471",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R471"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-update.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R472.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R472",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R472"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/create.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R472.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R472",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R472"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-update.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R472.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R472",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R472"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-remove.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R472.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R472",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R472"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-move.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R472.5": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R472",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R472"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/refwrite.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R473.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R473",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R473"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/create.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R473.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R473",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R473"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-update.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R473.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R473",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R473"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-remove.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R473.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R473",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R473"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-move.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R473.5": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R473",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R473"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-move.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R473.6": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R473",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R473"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/refwrite.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R474.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R474",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R474"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-format.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R475.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R475",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R475"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-format.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R476.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R476",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R476"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-format.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R477.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R477",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R477"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-format.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R478.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R478",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R478"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-format.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R479.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R479",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R479"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-format.ts",
 							"resolved": []
 						}
 					]
@@ -30836,6 +34068,246 @@
 						}
 					]
 				},
+				"R481.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R481",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R481"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/create.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R481.5": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R481",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R481"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-format.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R481.6": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R481",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R481"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/refwrite.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R482.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R482",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R482"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/create.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R482.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R482",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R482"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-update.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R482.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R482",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R482"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-remove.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R482.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R482",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R482"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-renumber.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R482.5": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R482",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R482"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-move.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R482.6": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R482",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R482"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-format.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R482.7": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R482",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R482"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/refwrite.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R483.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R483",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R483"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-remove.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R483.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R483",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R483"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-renumber.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R483.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R483",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R483"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-move.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R485.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R485",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R485"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-move.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R486.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R486",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R486"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-update.ts",
+							"resolved": []
+						}
+					]
+				},
 				"R490.1": {
 					"references": [
 						{
@@ -30880,6 +34352,422 @@
 						{
 							"list": "sdd.from",
 							"item": "../../../src/spec/reference.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R490.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R490",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R490"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-update.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R490.5": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R490",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R490"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-renumber.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R490.6": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R490",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R490"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-format.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R491.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R491",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R491"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-update.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R491.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R491",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R491"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-format.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R492.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R492",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R492"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-update.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R493.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R493",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R493"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/show.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R493.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R493",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R493"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-update.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R493.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R493",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R493"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-remove.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R493.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R493",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R493"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-renumber.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R493.5": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R493",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R493"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-move.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R494.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R494",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R494"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/create.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R494.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R494",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R494"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-remove.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R495.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R495",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R495"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-remove.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R496.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R496",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R496"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-update.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R496.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R496",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R496"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-entry.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R496.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R496",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R496"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-remove.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R496.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R496",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R496"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/project.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R496.5": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R496",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R496"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/ready.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R496.6": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R496",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R496"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/write.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R497.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R497",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R497"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-entry.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R498.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R498",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R498"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/create.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R498.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R498",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R498"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-update.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R498.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R498",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R498"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-create.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R498.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R498",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R498"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-entry.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R498.5": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R498",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R498"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/refwrite.ts",
 							"resolved": []
 						}
 					]
@@ -30948,6 +34836,22 @@
 						}
 					]
 				},
+				"R500.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R500",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R500"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-entry.ts",
+							"resolved": []
+						}
+					]
+				},
 				"R501.1": {
 					"references": [
 						{
@@ -31008,6 +34912,38 @@
 						{
 							"list": "sdd.from",
 							"item": "../../../src/spec/reference.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R501.5": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R501",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R501"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/create.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R501.6": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R501",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R501"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/refwrite.ts",
 							"resolved": []
 						}
 					]
@@ -31108,6 +35044,70 @@
 						}
 					]
 				},
+				"R503.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R503",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R503"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-update.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R503.5": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R503",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R503"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-create.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R503.6": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R503",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R503"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-entry.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R503.7": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R503",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R503"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/refwrite.ts",
+							"resolved": []
+						}
+					]
+				},
 				"R504.1": {
 					"references": [
 						{
@@ -31152,6 +35152,118 @@
 						{
 							"list": "sdd.from",
 							"item": "../../../src/spec/entries.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R504.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R504",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R504"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-create.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R504.5": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R504",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R504"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-entry.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R505.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R505",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R505"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-remove.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R505.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R505",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R505"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-renumber.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R505.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R505",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R505"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-move.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R506.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R506",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R506"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/create.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R506.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R506",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R506"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-move.ts",
 							"resolved": []
 						}
 					]
@@ -31204,6 +35316,38 @@
 						}
 					]
 				},
+				"R507.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R507",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R507"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-create.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R507.5": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R507",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R507"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-entry.ts",
+							"resolved": []
+						}
+					]
+				},
 				"R508.1": {
 					"references": [
 						{
@@ -31252,6 +35396,54 @@
 						}
 					]
 				},
+				"R509.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R509",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R509"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-create.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R509.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R509",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R509"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-entry.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R509.5": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R509",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R509"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-move.ts",
+							"resolved": []
+						}
+					]
+				},
 				"R510.1": {
 					"references": [
 						{
@@ -31284,6 +35476,54 @@
 						}
 					]
 				},
+				"R512.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R512",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R512"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/create.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R512.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R512",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R512"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-update.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R513.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R513",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R513"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-entry.ts",
+							"resolved": []
+						}
+					]
+				},
 				"R514.1": {
 					"references": [
 						{
@@ -31300,6 +35540,70 @@
 						}
 					]
 				},
+				"R514.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R514",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R514"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/create.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R514.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R514",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R514"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-entry.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R514.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R514",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R514"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/refwrite.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R515.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R515",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R515"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-entry.ts",
+							"resolved": []
+						}
+					]
+				},
 				"R517.1": {
 					"references": [
 						{
@@ -31312,6 +35616,22 @@
 						{
 							"list": "sdd.from",
 							"item": "../../../src/spec/resolve.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R517.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R517",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R517"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-entry.ts",
 							"resolved": []
 						}
 					]
@@ -31348,6 +35668,214 @@
 						}
 					]
 				},
+				"R518.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R518",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R518"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/create.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R518.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R518",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R518"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-update.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R518.5": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R518",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R518"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-entry.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R518.6": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R518",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R518"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-format.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R518.7": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R518",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R518"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/refwrite.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R520.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R520",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R520"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-urls.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R521.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R521",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R521"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-urls.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R522.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R522",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R522"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-urls.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R523.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R523",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R523"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-urls.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R524.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R524",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R524"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-urls.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R525.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R525",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R525"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-urls.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R526.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R526",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R526"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-urls.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R527.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R527",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R527"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-urls.ts",
+							"resolved": []
+						}
+					]
+				},
 				"R528.1": {
 					"references": [
 						{
@@ -31380,6 +35908,38 @@
 						}
 					]
 				},
+				"R529.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R529",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R529"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/create.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R529.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R529",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R529"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/refwrite.ts",
+							"resolved": []
+						}
+					]
+				},
 				"R530.1": {
 					"references": [
 						{
@@ -31392,6 +35952,22 @@
 						{
 							"list": "sdd.from",
 							"item": "../../../src/spec/reference.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R530.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R530",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R530"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/show.ts",
 							"resolved": []
 						}
 					]
@@ -31460,6 +36036,38 @@
 						}
 					]
 				},
+				"R532.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R532",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R532"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-create.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R532.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R532",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R532"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-remove.ts",
+							"resolved": []
+						}
+					]
+				},
 				"R533.1": {
 					"references": [
 						{
@@ -31492,6 +36100,22 @@
 						}
 					]
 				},
+				"R533.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R533",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R533"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-urls.ts",
+							"resolved": []
+						}
+					]
+				},
 				"R534.1": {
 					"references": [
 						{
@@ -31520,6 +36144,22 @@
 						{
 							"list": "sdd.from",
 							"item": "../../../src/spec/labels.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R534.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R534",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R534"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-urls.ts",
 							"resolved": []
 						}
 					]

@@ -209,6 +209,8 @@ flowchart TD
   when it reaches further than its evidence, it is narrowed. The return says which way each change went, or that it
   stayed, and why. The judge reports a change at the wrong level as a departure from `sdd.architect` (E123).
   <!-- ail id: E141; sdd.from: Council 2026-12-20 -->
+- E142 (directed) when `code-controller` removes a statement that other statements cite, it follows parent R282 and drops no citing item. With a successor, each `sdd.from` and `sdd.serves` item that cited the removed ID cites the successor. With none, it marks the statement to be removed (spec-integrity R405, R406, R407, UC21.12) and repairs each citer before a second removal completes it. This holds for a statement the Council removed by hand (E139) as well. Each citing statement's record entry gets a paragraph naming the removed ID and what replaced it, or the repair.
+  <!-- ail id: E142; sdd.from: Council 2026-12-20, parent R282 -->
 - E10 (directed) code that is not an agent skill is changed so each of the
   piece's criteria, its tests or eval cases (parent R167), is met.
   <!-- ail id: E10; sdd.from: P33 -->
@@ -296,6 +298,7 @@ flowchart TD
   W -->|E136: a later stateful field bullet added to a use case that has the entry| pp[A placement paragraph under the existing `## UC<n>` entry]
   W -->|E137: a revision| rv[A paragraph in the record entry, under the heading that is its ID, or `## UC<n>` for a field bullet]
   W -->|E138: a statement removed, or a use case's stateful field bullet| rm[Its record entry removed in the same change; a `## UC<n>` entry removed with the use case or its last stateful field bullet, and a paragraph naming the removed field added when the bullet is not the last]
+  W -->|E142: a statement removed that other statements cite| cit[With a successor, each citing `sdd.from` and `sdd.serves` item cites the successor; with none, the statement is marked to be removed and no citing item is dropped; each citing statement's entry gets a paragraph naming the removal]
   W -->|E139: a hand edit of the Council to a statement it holds| ce[An entry opened for an added statement, a paragraph added for a changed one, an entry removed for a removed one; for a removed field bullet that is not the last, a paragraph naming the field added]
   W -->|E140: a functional spec written or revised, or an edge written| vl[rules.mjs validate runs, and the work stops on a failure]
 ```

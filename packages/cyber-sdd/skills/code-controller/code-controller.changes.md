@@ -158,6 +158,10 @@ Record before 2026-12-18: (directed, the Council 2026-12-17, cyber-sdd#289 Q89 O
 
 Council 2026-12-20, the Council's words: "I feel like the controllers are missing a 'generalize' instruction from Architect. When we make a change, we should step back and think should that be applied more generally, or more specifically. i.e. is the change make at the right level of abstraction. More often than not, agent tends to make specific changes and missing the bigger picture." An agent wrote this, as a subagent: the Architect's instructions (`sdd.architect`) gain a step that makes each change at its level of abstraction, moving it up to the general rule it is a case of or narrowing it to its evidence, and saying which way it went and why; their Grade half reports a change at the wrong level as a departure. It stays (directed): the Council directs it.
 
+## E142
+
+Council 2026-12-20, the standing instruction to fix a stale statement found along the way, and parent R282, which says a removal drops no citing item: with a successor each citer cites it, with none the statement is marked to be removed and each citer is repaired. An agent wrote this, as a subagent: the counterpart of `spec-controller.spec.md` E156, since E138 covers only the record entry. It stays (directed): the Council directs it.
+
 ## E16
 
 Record before 2026-12-18: (directed, from R90; the spec gate renamed the spec's readiness check by an agent from the Council's decision Q230 O354, 2026-12-09, parent R238)

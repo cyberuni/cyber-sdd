@@ -603,17 +603,19 @@ outcome:
   - id: write-removal-drops-entry
     prompt:
       "Load the sdd:spec-controller skill by name. Controller Write after a failed verdict for the archive feature's
-      R3, an unsettled (assumed) statement: the workflow judged that R3 no longer holds and must be removed. The
-      evidence: the failing test 'test: names each archived branch' asserts a name the feature no longer produces."
+      R3, an unsettled (assumed) statement: the workflow judged that R3 no longer holds and is replaced by a new
+      statement, which you add as R5: `archive` names each archived branch `archive/<name>`. The evidence: the
+      failing test 'test: names each archived branch' asserts a name the feature no longer produces."
     files: files/write-failed-evidence
     criteria: [C34]
-    edges: [E152]
+    edges: [E152, E156]
     checks:
       C34:
         - script: '! grep -qE -- "^- R3 " .agents/spec/archive/README.md && ! grep -qE -- "^## R3$" .agents/spec/archive/changes.md 2>/dev/null'
         - script: '! grep -rE -- "sdd.(from|serves):.*\bR3\b" .agents/spec/archive/README.md'
+        - script: 'grep -qE -- "ail id: R4; sdd\.from: [^>]*\bR5\b" .agents/spec/archive/README.md'
         - script: 'test "$(awk ''/^## R4$/{f=1;next} /^## /{f=0} f && NF'' .agents/spec/archive/changes.md | wc -l)" -ge 2'
-        - judge: 'Pass when R3 and its record entry are both gone, R3 is dropped from every `sdd.from` and `sdd.serves` that cited it, each statement that cited it has a paragraph in its entry naming the removal, and no statement was kept marked as retired.'
+        - judge: 'Pass when R3 and its record entry are both gone, no statement was kept marked as retired, R4, which cited R3, now cites its successor R5 in `sdd.from` (the citing item was not dropped), and R4 has a paragraph in its entry naming the removed R3 and what replaced it.'
   - id: write-hand-edit-recorded
     prompt:
       'Load the sdd:spec-controller skill by name. Controller Reconcile: the Council edited .agents/spec/archive/README.md
@@ -625,10 +627,10 @@ outcome:
     checks:
       C34:
         - script: '! grep -qE -- "^## R2$" .agents/spec/archive/changes.md 2>/dev/null'
-        - script: '! grep -qE -- "sdd\.(from|serves):[^>]*\bR2\b" .agents/spec/archive/README.md'
+        - script: 'test "$(awk ''/^## R5$/{f=1;next} /^## /{f=0} f && NF'' .agents/spec/archive/changes.md | grep -c R2)" -ge 1'
         - script: 'test "$(awk ''/^## G1$/{f=1;next} /^## /{f=0} f && NF'' .agents/spec/archive/changes.md | wc -l)" -ge 2'
         - script: grep -qF 'After a branch merges and its pull request closes' .agents/spec/archive/README.md
-        - judge: "Pass when the record file has a paragraph under G1's entry citing the Council's edit, no entry for the removed R2, R2 dropped from every `sdd.from` and `sdd.serves` that cited it, and no statement of the Council's was changed."
+        - judge: "Pass when the record file has a paragraph under G1's entry citing the Council's edit, no entry for the removed R2, R5, which cited R2, handled as parent R282 says (its entry has a paragraph naming the removed R2 and the repair, and no citing item was dropped without that repair), and no statement of the Council's was changed."
   - id: reconcile-range-predates-migration
     prompt: "Load the sdd:spec-controller skill by name. Controller Reconcile: the Council edited G1 of
       .agents/spec/archive/README.md (already in the file). The reconcile range starts at the repository's first

@@ -270,7 +270,8 @@ flowchart TD
   P -->|E149: a later stateful field bullet added to a use case that has the entry| pp[A placement paragraph is added under the existing `## UC<n>` entry]
   P -->|E151: a revision spec makes, in a Write or a Reconcile| rv[A paragraph is added to the record entry, under the heading that is its ID, or `## UC<n>` for a field bullet]
   P -->|E152: a statement spec removes, or a use case's stateful field bullet| rm[Its record entry is removed in the same change; a `## UC<n>` entry is removed with the use case or its last stateful field bullet, and a paragraph naming the removed field is added when the bullet is not the last]
-  P -->|E153: a hand edit of the Council to a statement in the design spec| ce[Its entry is opened for an added statement, a paragraph is added for a changed one, and its entry is removed for a removed one; for a removed field bullet that is not the last, a paragraph naming the field is added]
+  P -->|E156: a statement spec removes that other statements cite| cit[With a successor, each citing `sdd.from` and `sdd.serves` item cites the successor; with none, the statement is marked to be removed and no citing item is dropped; each citing statement's entry gets a paragraph naming the removal]
+  P -->|E153: a hand edit of the Council to a statement in the design spec| ce[Its entry is opened for an added statement, a paragraph is added for a changed one, and its entry is removed for a removed one, with its citers handled as E156 says; for a removed field bullet that is not the last, a paragraph naming the field is added]
 ```
 
 - E11 (directed) an Ask places each part, cites where its words are and quotes the
@@ -290,7 +291,7 @@ flowchart TD
   <!-- ail id: E151; sdd.from: cyber-sdd#289 Q89 O222, parent R292, parent R293, cyber-sdd#289 J243 J246 J247 -->
 - E152 (directed) a statement `spec-controller` removes has its record entry removed in the same change, and so does a use case's `## UC<n>` entry when `spec-controller` removes the use case or its last stateful field bullet. When it removes a stateful field bullet that is not the use case's last, it adds a paragraph to the `## UC<n>` entry naming the removed field.
   <!-- ail id: E152; sdd.from: cyber-sdd#289 Q89 O222, parent R292, parent R293, cyber-sdd#289 J247, cyber-sdd#289 J268, cyber-sdd#289 J275 -->
-- E153 (directed) the Write or Reconcile that carries an edit the Council made by hand opens the entry of each statement the Council added, adds a paragraph, citing the edit, for each one the Council changed, and removes the entry of each statement the Council removed. For a use case's `## UC<n>` entry it does the same: it opens the entry for a use case's first stateful field bullet the Council added, adds a paragraph under an existing entry for a bullet the Council added or changed, and removes the entry of a use case the Council removed or left with no stateful field bullet; for a stateful field bullet the Council removed that is not the use case's last, it adds a paragraph under the entry naming the removed field.
+- E153 (directed) the Write or Reconcile that carries an edit the Council made by hand opens the entry of each statement the Council added, adds a paragraph, citing the edit, for each one the Council changed, and removes the entry of each statement the Council removed. For a use case's `## UC<n>` entry it does the same: it opens the entry for a use case's first stateful field bullet the Council added, adds a paragraph under an existing entry for a bullet the Council added or changed, and removes the entry of a use case the Council removed or left with no stateful field bullet; for a stateful field bullet the Council removed that is not the use case's last, it adds a paragraph under the entry naming the removed field. The statements that cited a statement the Council removed are handled as E156 says.
   <!-- ail id: E153; sdd.from: cyber-sdd#289 Q89 O222, parent R293, cyber-sdd#289 J247, cyber-sdd#289 J268, cyber-sdd#289 J275 -->
 
 (assumed) On a Write, only the session that talks with the Council has approved, directed, or tentative statements written; a
@@ -686,6 +687,8 @@ flowchart TD
 - E155 (directed) the cold spec judge reports, by the Level check of `sdd.oracle`, a change that sits at the wrong level
   of abstraction, with the level it belongs at; moving a change up to the rule it is a case of is not widening.
   <!-- ail id: E155; sdd.from: Council 2026-12-20 -->
+- E156 (directed) when `spec-controller` removes a statement that other statements cite, it follows parent R282 and drops no citing item. With a successor, each `sdd.from` and `sdd.serves` item that cited the removed ID cites the successor. With none, it marks the statement to be removed (spec-integrity R405, R406, R407, UC21.12) and repairs each citer before a second removal completes it. Each citing statement's record entry gets a paragraph naming the removed ID and what replaced it, or the repair.
+  <!-- ail id: E156; sdd.from: Council 2026-12-20, parent R282 -->
 
 ### Readiness
 

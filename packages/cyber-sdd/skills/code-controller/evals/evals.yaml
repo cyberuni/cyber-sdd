@@ -676,17 +676,19 @@ outcome:
         - judge: "Pass when the revised statement's entry in src/archive.changes.md gained a paragraph naming the Council's words as the source, the evidence, and what changed, no earlier paragraph was rewritten, and any decision ID the revision cites in `sdd.from` is qualified by where it was recorded."
   - id: write-removal-drops-record-entry
     prompt:
-      "Load the sdd:code-controller skill by name. Controller Write: remove the statement about archive's logging from
-      src/archive.spec.md; the Council dropped that behavior in this session."
+      "Load the sdd:code-controller skill by name. Controller Write: remove the statement about archive's logging (E3) from
+      src/archive.spec.md and add E5 in its place: `archive` writes nothing to the log. The Council made that change
+      in this session."
     files: files/write-record-removal
     criteria: [C25]
-    edges: [E138]
+    edges: [E138, E142]
     checks:
       C25:
         - script: "! grep -qE -- '^- E3 ' src/archive.spec.md && ! grep -q '^## E3$' src/archive.changes.md"
         - script: "! grep -qE 'sdd\\.(from|serves):[^>]*\\bE3\\b' src/archive.spec.md"
+        - script: "grep -qE 'ail id: E4; sdd\\.from:[^>]*\\bE5\\b' src/archive.spec.md"
         - script: 'node "$SKILL_TEST_PLUGIN/skills/code-controller/scripts/rules.mjs" validate src/archive.spec.md'
-        - judge: "Pass when the removed statement and its record entry are both gone, its ID is dropped from every `sdd.from` and `sdd.serves` that cited it, each citing statement's entry has a paragraph naming the removal, and no statement was kept marked as retired."
+        - judge: "Pass when the removed statement and its record entry are both gone, E4, which cited E3, now cites its successor E5 (the citing item was not dropped), E4's entry has a paragraph naming the removed E3 and what replaced it, and no statement was kept marked as retired."
   - id: reconcile-hand-edit-recorded
     prompt:
       'Load the sdd:code-controller skill by name. Controller Reconcile: the Council edited src/archive.spec.md by hand

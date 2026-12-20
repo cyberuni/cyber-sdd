@@ -28,7 +28,7 @@ describe('what still refers to a deleted feature', () => {
 		const root = project({
 			'.agents/spec/log/README.md': 'a\nuses archive#R1\n',
 			'.agents/spec/log/realization.md':
-				'---\nimplements:\n  spec: ./README.md\n---\n## R1\n\n- R1-E1 (induced) Council -> archive: x\n',
+				'---\nimplements:\n  spec: ./README.md\n---\n## R1\n\n- R1.1 (induced) Council -> archive: x\n',
 			'.agents/spec/log/verdicts.md': '| archive#R1 | holds |\n',
 			'src/log.ts': "import './old/zip.js'\n",
 			'src/log.test.ts': 'archive is gone\n',

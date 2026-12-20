@@ -121,12 +121,12 @@ flowchart TD
   cover.
   <!-- ail id: E11; sdd.from: src/realization/select.ts -->
 - E12 (directed) an edge line is
-  `- R<n>-E<m> (<state>) <caller> -> <callee>: [<cite>](<link>).`, ending in `Tests: <owner> cases|tests
+  `- R<n>.<m> (<state>) <caller> -> <callee>: [<cite>](<link>).`, ending in `Tests: <owner> cases|tests
   `<id>`, ...`, in `The script has no piece spec yet.`, or in nothing; or, for a piece outside this repository, in `:`
   and a note. An edge may instead end its callee in `integration test `<file>` `<title>`.`, which carries that test
   and cites no piece; the test is listed as an `integration` test with the ID `<file>#<title>`. The annotation of `statement.spec.md` E14
   follows the line: its `id` is the edge's ID and its `sdd.from` holds the edge's sources.
-  <!-- ail id: E12; sdd.from: Q135 D14, parent R199, cyber-sdd#289 Q69 O192, parent R285 -->
+  <!-- ail id: E12; sdd.from: Q135 D14, parent R199, cyber-sdd#289 Q69 O192, cyber-sdd#304 Q11 O30, parent R285 -->
 - E13 (directed) a line in a section that is not an edge line or the annotation under one is an error naming the file and
   line, and so is an edge line with no annotation or with one that `statement.spec.md` refuses; the script never skips it.
   <!-- ail id: E13; sdd.from: parent R199, parent R184, parent R285 -->

@@ -52,8 +52,8 @@ describe('statement lines and their annotations (R199)', () => {
 			serves: [],
 		})
 		expect(ok('  - UC1.1 (assumed) an extension', '<!-- ail id: UC1.1 -->')).toMatchObject({ id: 'UC1.1' })
-		expect(ok('- R102-E7 (induced) code -> script', '<!-- ail id: R102-E7; sdd.from: a.ts -->')).toMatchObject({
-			id: 'R102-E7',
+		expect(ok('- R102.7 (induced) code -> script', '<!-- ail id: R102.7; sdd.from: a.ts -->')).toMatchObject({
+			id: 'R102.7',
 		})
 	})
 	it('E2: a word that is not a state is refused', () => {

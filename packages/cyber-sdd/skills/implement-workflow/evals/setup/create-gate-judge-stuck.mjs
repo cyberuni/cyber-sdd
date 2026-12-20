@@ -65,8 +65,8 @@ The collaboration graph of each design criterion of [stale](README.md).
 
 ## R1
 
-- R1-E1 (induced) Council -> stale: integration test \`test/stale.test.js\` \`R1: lists the oldest first\`.
-  <!-- ail id: R1-E1; sdd.from: src/stale.js stale -->
+- R1.1 (induced) Council -> stale: integration test \`test/stale.test.js\` \`R1: lists the oldest first\`.
+  <!-- ail id: R1.1; sdd.from: src/stale.js stale -->
 `;
 const test = `import assert from 'node:assert/strict'
 import { test } from 'node:test'

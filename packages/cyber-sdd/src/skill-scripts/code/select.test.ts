@@ -14,15 +14,15 @@ implements:
 
 ## R1
 
-- R1-E1 (induced) Council -> demo: [demo UC1](../../../skills/demo/demo.spec.md#uc1). Tests: demo cases \`a\`, \`b\`.
-  <!-- ail id: R1-E1; sdd.from: mapping.md R1 -->
-- R1-E2 (induced) demo -> script \`src/rules\`: [demo UC2](../../../skills/demo/demo.spec.md#uc2). The script has no piece spec yet.
-  <!-- ail id: R1-E2; sdd.from: src/rules/rules.ts gate -->
+- R1.1 (induced) Council -> demo: [demo UC1](../../../skills/demo/demo.spec.md#uc1). Tests: demo cases \`a\`, \`b\`.
+  <!-- ail id: R1.1; sdd.from: mapping.md R1 -->
+- R1.2 (induced) demo -> script \`src/rules\`: [demo UC2](../../../skills/demo/demo.spec.md#uc2). The script has no piece spec yet.
+  <!-- ail id: R1.2; sdd.from: src/rules/rules.ts gate -->
 ${extra}
 ## R2
 
-- R2-E1 (induced) Council -> demo: [demo UC1](../../../skills/demo/demo.spec.md#uc1). Tests: demo cases \`c\`.
-  <!-- ail id: R2-E1; sdd.from: src/demo.ts -->
+- R2.1 (induced) Council -> demo: [demo UC1](../../../skills/demo/demo.spec.md#uc1). Tests: demo cases \`c\`.
+  <!-- ail id: R2.1; sdd.from: src/demo.ts -->
 `
 
 function project(text = realization()): string {
@@ -45,7 +45,7 @@ describe('select.mjs', () => {
 			expect(r.code).toBe(0)
 			const json = JSON.parse(r.out)
 			expect(json.criteria.map((c: { ref: string }) => c.ref)).toEqual(['demo#R1', 'demo#R2'])
-			expect(json.criteria[0].edges.map((e: { id: string }) => e.id)).toEqual(['R1-E1', 'R1-E2'])
+			expect(json.criteria[0].edges.map((e: { id: string }) => e.id)).toEqual(['R1.1', 'R1.2'])
 			expect(json.involved).toEqual([
 				{ owner: 'demo', kind: 'cases', id: 'a' },
 				{ owner: 'demo', kind: 'cases', id: 'b' },
@@ -60,7 +60,7 @@ describe('select.mjs', () => {
 	})
 	it('E3: --verbose adds the readable form on stderr and leaves stdout as JSON', () => {
 		const r = run(project(), 'demo#R1', '--verbose')
-		expect(r.err).toContain('R1-E1 Council -> demo (demo UC1): demo cases: a, b')
+		expect(r.err).toContain('R1.1 Council -> demo (demo UC1): demo cases: a, b')
 		expect(() => JSON.parse(r.out)).not.toThrow()
 	})
 	it('E2: a malformed reference is a usage error (exit 2) that prints nothing on stdout', () => {
@@ -78,7 +78,7 @@ describe('select.mjs', () => {
 		const r = run(project(), '--touches', '--edges', 'src/rules/rules.ts', 'docs/x.md')
 		expect(r.code).toBe(0)
 		expect(JSON.parse(r.out)).toEqual({
-			touches: [{ ref: 'demo#R1', edges: [{ id: 'R1-E2', via: ['src/rules/rules.ts'] }] }],
+			touches: [{ ref: 'demo#R1', edges: [{ id: 'R1.2', via: ['src/rules/rules.ts'] }] }],
 			unmatched: ['docs/x.md'],
 		})
 	})
@@ -90,9 +90,7 @@ describe('select.mjs', () => {
 		expect(run(project(), '--touches').code).toBe(2)
 	})
 	it('E13: a malformed edge line fails loudly (exit 1), naming the file and line, in both modes', () => {
-		const root = project(
-			realization('- R1-E3 (induced) not an edge\n  <!-- ail id: R1-E3; sdd.from: src/demo.ts -->\n'),
-		)
+		const root = project(realization('- R1.3 (induced) not an edge\n  <!-- ail id: R1.3; sdd.from: src/demo.ts -->\n'))
 		for (const args of [['demo#R1'], ['--touches', 'src/rules/rules.ts']]) {
 			const r = run(root, ...args)
 			expect(r.code).toBe(1)
@@ -102,9 +100,9 @@ describe('select.mjs', () => {
 	})
 	it('E13: an edge line with no annotation, an annotation the form refuses, and an orphan annotation fail loudly (exit 1)', () => {
 		for (const [line, message] of [
-			['- R1-E3 (induced) demo -> demo: [x](a.md).\n', 'R1-E3 has no ail annotation line under it'],
-			['- R1-E3 (induced) demo -> demo: [x](a.md).\n  <!-- ail id: R1-E3; sdd.nope: a -->\n', 'R1-E3'],
-			['  <!-- ail id: R1-E3; sdd.from: src/demo.ts -->\n', 'not an edge line'],
+			['- R1.3 (induced) demo -> demo: [x](a.md).\n', 'R1.3 has no ail annotation line under it'],
+			['- R1.3 (induced) demo -> demo: [x](a.md).\n  <!-- ail id: R1.3; sdd.nope: a -->\n', 'R1.3'],
+			['  <!-- ail id: R1.3; sdd.from: src/demo.ts -->\n', 'not an edge line'],
 		] as const) {
 			const r = run(project(realization(line)), 'demo#R1')
 			expect(r.code, line).toBe(1)

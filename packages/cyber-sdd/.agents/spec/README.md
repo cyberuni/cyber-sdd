@@ -697,9 +697,9 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   <!-- ail id: R301; sdd.from: R284, cyber-sdd#289 F84, cyber-sdd#289 F85, UC*, G8, A4; sdd.serves: R284; sdd.why: a leftover comment matches cyber-agentkit's instruction check, which reads the comment only in a file with no front matter, so sdd never passes a file the AIL tools might skip -->
 - R302 (assumed) A `metadata.ail` opts a spec file in only when its value is the YAML string "1.0" (R284): an unquoted `ail: 1.0` is a number, and any other value does not opt it in, and the file's missing opt-in fails the validation of the spec, as R199 says.
   <!-- ail id: R302; sdd.from: R284, cyber-sdd#289 F86; sdd.serves: R284; sdd.why: the value rule is the agent's strictness, so that sdd never passes a file the AIL tools might skip -->
-- R285 (directed) A realization's edge lines (`R<n>-E<m>`) take the same form as statements: the line carries the ID, the state,
+- R285 (directed) A realization's edge lines (`R<n>.<m>`) take the same form as statements: the line carries the ID, the state,
   and the edge, and an annotation under it carries the sources.
-  <!-- ail id: R285; sdd.from: cyber-sdd#289 Q69 O192, UC*, G8, A4; sdd.serves: R199, R195 -->
+  <!-- ail id: R285; sdd.from: cyber-sdd#289 Q69 O192, cyber-sdd#304 Q11 O30, UC*, G8, A4; sdd.serves: R199, R195 -->
 - R286 (directed) Links that point up at what a statement exists for go to `sdd.serves`: a criterion's `serves R...`; the bare `A` ID a goal cites; and the bare `G` and `A` IDs a use case's field bullets and extension statements cite
   (`Trigger (approved, G1)`, `UC1.2` citing `G7`). An explicit `from X` is always `sdd.from`, which holds origins only, where the statement came from. The bold
   `- **serves:** parent#R6` bullets of functional specs are not statements and stay as they are.

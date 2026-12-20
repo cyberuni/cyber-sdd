@@ -17,8 +17,8 @@ implements:
 
 ## R1
 
-- R1-E1 (induced) Council -> script \`src/stale\`: [stale UC1](../../../src/stale/stale.spec.md#uc1). Tests: vitest tests \`src/stale/stale.test.ts#E1\`.
-  <!-- ail id: R1-E1; sdd.from: src/stale/stale.ts stale -->
+- R1.1 (induced) Council -> script \`src/stale\`: [stale UC1](../../../src/stale/stale.spec.md#uc1). Tests: vitest tests \`src/stale/stale.test.ts#E1\`.
+  <!-- ail id: R1.1; sdd.from: src/stale/stale.ts stale -->
 `
 
 function repo() {

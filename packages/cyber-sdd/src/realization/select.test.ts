@@ -22,19 +22,19 @@ const text = `${FRONT}# Realization: demo
 
 ## R1
 
-- R1-E1 (induced) Council -> demo: [demo UC1](../../../skills/demo/demo.spec.md#uc1). Tests: demo cases \`a\`, \`b\`.
-  <!-- ail id: R1-E1; sdd.from: mapping.md R1 -->
-- R1-E2 (induced) demo -> other: [other UC1](../../../skills/other/other.spec.md#uc1). Tests: other cases \`c\`, \`b\`.
-  <!-- ail id: R1-E2; sdd.from: mapping.md R1 -->
-- R1-E3 (induced) other -> script \`src/rules\`: [other UC2](../../../skills/other/other.spec.md#uc2). The script has no piece spec yet.
-  <!-- ail id: R1-E3; sdd.from: src/rules/rules.ts gate -->
+- R1.1 (induced) Council -> demo: [demo UC1](../../../skills/demo/demo.spec.md#uc1). Tests: demo cases \`a\`, \`b\`.
+  <!-- ail id: R1.1; sdd.from: mapping.md R1 -->
+- R1.2 (induced) demo -> other: [other UC1](../../../skills/other/other.spec.md#uc1). Tests: other cases \`c\`, \`b\`.
+  <!-- ail id: R1.2; sdd.from: mapping.md R1 -->
+- R1.3 (induced) other -> script \`src/rules\`: [other UC2](../../../skills/other/other.spec.md#uc2). The script has no piece spec yet.
+  <!-- ail id: R1.3; sdd.from: src/rules/rules.ts gate -->
 
 ## R2
 
-- R2-E1 (induced) Council -> demo: [demo UC1](../../../skills/demo/demo.spec.md#uc1). Tests: demo cases \`a\`, \`d\`.
-  <!-- ail id: R2-E1; sdd.from: mapping.md R2 -->
-- R2-E2 (induced) demo -> script \`src/sel\`: [sel UC1](../../../src/sel/sel.spec.md). Tests: vitest tests \`src/sel/sel.test.ts#E1\`.
-  <!-- ail id: R2-E2; sdd.from: src/demo.ts -->
+- R2.1 (induced) Council -> demo: [demo UC1](../../../skills/demo/demo.spec.md#uc1). Tests: demo cases \`a\`, \`d\`.
+  <!-- ail id: R2.1; sdd.from: mapping.md R2 -->
+- R2.2 (induced) demo -> script \`src/sel\`: [sel UC1](../../../src/sel/sel.spec.md). Tests: vitest tests \`src/sel/sel.test.ts#E1\`.
+  <!-- ail id: R2.2; sdd.from: src/demo.ts -->
 `
 const realizations: Realizations = new Map([['demo', parseRealization(text, 'demo')]])
 
@@ -58,19 +58,19 @@ describe('select (E66)', () => {
 	it("E3: lists a criterion's edges in the order written, with the tests each carries", () => {
 		const [s] = selectDesign(realizations, parseRefs(['demo#R1']))
 		expect(s?.traced).toBe(true)
-		expect(s?.edges.map((e) => e.id)).toEqual(['R1-E1', 'R1-E2', 'R1-E3'])
+		expect(s?.edges.map((e) => e.id)).toEqual(['R1.1', 'R1.2', 'R1.3'])
 		expect(s?.tests.map((t) => `${t.owner}:${t.id}`)).toEqual(['demo:a', 'demo:b', 'other:c', 'other:b'])
 	})
 	it('E4: a test two edges carry is listed once with both edges, and the same ID of another owner is a different test', () => {
 		const [s] = selectDesign(realizations, parseRefs(['demo#R2']))
-		expect(s?.tests.find((t) => t.id === 'a')?.edges).toEqual(['R2-E1'])
+		expect(s?.tests.find((t) => t.id === 'a')?.edges).toEqual(['R2.1'])
 		const both = selectDesign(
 			new Map([
 				['demo', parseRealization(text.replace('`c`, `b`', '`c`, `a`').replace('other cases', 'demo cases'), 'demo')],
 			]),
 			parseRefs(['demo#R1']),
 		)
-		expect(both[0]?.tests.find((t) => t.id === 'a')?.edges).toEqual(['R1-E1', 'R1-E2'])
+		expect(both[0]?.tests.find((t) => t.id === 'a')?.edges).toEqual(['R1.1', 'R1.2'])
 	})
 	it('E5: a criterion with no section, or a feature with no realization, is untraced with no edges and no tests', () => {
 		const out = selectDesign(realizations, parseRefs(['demo#R9', 'ghost#R1']))
@@ -93,8 +93,8 @@ describe('select (E66)', () => {
 	it('E3: describes the selection in a readable form', () => {
 		const out = describeSelection(selectDesign(realizations, parseRefs(['demo#R1', 'demo#R9'])))
 		expect(out).toContain('demo#R1: 3 edge(s), 4 test(s)')
-		expect(out).toContain('R1-E1 Council -> demo (demo UC1): demo cases: a, b')
-		expect(out).toContain('R1-E3 other -> src/rules (other UC2): no piece spec yet')
+		expect(out).toContain('R1.1 Council -> demo (demo UC1): demo cases: a, b')
+		expect(out).toContain('R1.3 other -> src/rules (other UC2): no piece spec yet')
 		expect(out).toContain('demo#R9: untraced')
 	})
 })
@@ -103,20 +103,20 @@ describe('reverse index (E77)', () => {
 	const touch = (changed: string[], pieces: string[] = []) => reverseIndex(realizations, changed, pieces)
 	it("E7: a file that is a called script's path, or sits under it, touches the edge", () => {
 		expect(touch(['src/rules/rules.ts']).touches).toEqual([
-			{ ref: 'demo#R1', edges: [{ id: 'R1-E3', via: ['src/rules/rules.ts'] }] },
+			{ ref: 'demo#R1', edges: [{ id: 'R1.3', via: ['src/rules/rules.ts'] }] },
 		])
-		expect(touch(['src/rules']).touches[0]?.edges[0]?.id).toBe('R1-E3')
+		expect(touch(['src/rules']).touches[0]?.edges[0]?.id).toBe('R1.3')
 		expect(touch(['src/rulesets/x.ts']).touches).toEqual([])
 	})
 	it("E8: a file under the folder a called piece's cite links into touches the edge, in every criterion that has one", () => {
 		const t = touch(['skills/demo/SKILL.md']).touches
 		expect(t.map((x) => [x.ref, x.edges.map((e) => e.id)])).toEqual([
-			['demo#R1', ['R1-E1']],
-			['demo#R2', ['R2-E1']],
+			['demo#R1', ['R1.1']],
+			['demo#R2', ['R2.1']],
 		])
 	})
 	it('E8: an edge that calls a script stands on the script, not on the folder its cite links into', () => {
-		expect(touch(['skills/other/SKILL.md']).touches.map((x) => x.edges.map((e) => e.id))).toEqual([['R1-E2']])
+		expect(touch(['skills/other/SKILL.md']).touches.map((x) => x.edges.map((e) => e.id))).toEqual([['R1.2']])
 	})
 	it("E9: a file an edge's source names touches it", () => {
 		expect(footprint('demo', parseRealization(text, 'demo')[0]?.edges[2] as never)).toEqual([
@@ -128,7 +128,7 @@ describe('reverse index (E77)', () => {
 	it('E9: a path of sdd.from in backticks, with or without a symbol, touches the edge as a bare one does', () => {
 		const ticked = parseRealization(
 			FRONT +
-				'## R1\n\n- R1-E1 (induced) Council -> demo: integration test `test/a.test.js` `a works`.\n  <!-- ail id: R1-E1; sdd.from: `src/rules/rules.ts` gate, `src/other/x.ts` -->\n',
+				'## R1\n\n- R1.1 (induced) Council -> demo: integration test `test/a.test.js` `a works`.\n  <!-- ail id: R1.1; sdd.from: `src/rules/rules.ts` gate, `src/other/x.ts` -->\n',
 			'demo',
 		)
 		expect(footprint('demo', ticked[0]?.edges[0] as never)).toEqual([
@@ -140,19 +140,19 @@ describe('reverse index (E77)', () => {
 	it('E7: the file of an integration test an edge carries touches it', () => {
 		const withTest = parseRealization(
 			FRONT +
-				'## R1\n\n- R1-E1 (induced) Council -> demo: integration test `test/a.test.js` `a works`.\n  <!-- ail id: R1-E1; sdd.from: src/demo.ts -->\n',
+				'## R1\n\n- R1.1 (induced) Council -> demo: integration test `test/a.test.js` `a works`.\n  <!-- ail id: R1.1; sdd.from: src/demo.ts -->\n',
 			'demo',
 		)
 		const r = reverseIndex(new Map([['demo', withTest]]), ['test/a.test.js'], [])
-		expect(r.touches).toEqual([{ ref: 'demo#R1', edges: [{ id: 'R1-E1', via: ['test/a.test.js'] }] }])
+		expect(r.touches).toEqual([{ ref: 'demo#R1', edges: [{ id: 'R1.1', via: ['test/a.test.js'] }] }])
 		expect(describeSelection(selectDesign(new Map([['demo', withTest]]), parseRefs(['demo#R1'])))).toContain(
 			'integration test',
 		)
 	})
 	it('E10: a piece named touches the edges that call it, a script by its path', () => {
-		expect(touch([], ['other']).touches.map((x) => x.edges.map((e) => e.id))).toEqual([['R1-E2']])
+		expect(touch([], ['other']).touches.map((x) => x.edges.map((e) => e.id))).toEqual([['R1.2']])
 		expect(touch([], ['src/sel']).touches).toEqual([
-			{ ref: 'demo#R2', edges: [{ id: 'R2-E2', via: ['piece src/sel'] }] },
+			{ ref: 'demo#R2', edges: [{ id: 'R2.2', via: ['piece src/sel'] }] },
 		])
 	})
 	it('E11: a changed file no edge stands on is listed as unmatched', () => {
@@ -171,7 +171,7 @@ describe('the spec root (Q226 O346)', () => {
 		writeFileSync(
 			join(root, '.agents/spec/realization.md'),
 			FRONT +
-				'# Realization: parent\n\n## R6\n\n- R6-E1 (induced) Council -> sdd: [sdd UC1](../../skills/sdd/sdd.spec.md#uc1). Tests: sdd cases `a`.\n  <!-- ail id: R6-E1; sdd.from: Q1 -->\n',
+				'# Realization: parent\n\n## R6\n\n- R6.1 (induced) Council -> sdd: [sdd UC1](../../skills/sdd/sdd.spec.md#uc1). Tests: sdd cases `a`.\n  <!-- ail id: R6.1; sdd.from: Q1 -->\n',
 		)
 		writeFileSync(join(root, '.agents/spec/demo/realization.md'), text)
 		const all = readRealizations(root)

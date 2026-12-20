@@ -74,66 +74,66 @@ Council 2026-12-19, cyber-sdd#289 F234, on the Council's instruction of 2026-12-
 
 Council 2026-12-19, cyber-sdd#289 Q402 O747, the Council's words: "q402 q403: ok.": a realization declares `implements: spec: ./spec.md`, and its bare IDs name that spec's items. An agent revised the line, as a subagent of a spec-integrity Write: the criteria are keyed `R<n>` in the parent's realization (spec-integrity R505, the agent choice cyber-sdd#289 Q413 O771), no longer `/#R<n>`, which no longer resolves (cyber-sdd#289 Q396 O744).
 
-## R100-E1
+## R100.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
 
-## R100-E2
+## R100.2
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
 
-## R101-E1
+## R101.1
 
 Record before 2026-12-18: (induced, from mapping.md R101)
 
-## R101-E2
+## R101.2
 
 Record before 2026-12-18: (induced, from mapping.md R101)
 
-## R101-E3
+## R101.3
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
 
-## R102-E1
+## R102.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
 
-## R102-E2
+## R102.2
 
 Record before 2026-12-18: (induced, from mapping.md R102)
 
-## R102-E3
+## R102.3
 
 Record before 2026-12-18: (induced, from src/verdicts/verdicts.ts gate)
 
-## R102-E4
+## R102.4
 
 Record before 2026-12-18: (induced, from src/realization/select.ts reverseIndex)
 
-## R102-E5
+## R102.5
 
 Record before 2026-12-18: (induced, from src/verdicts/hash.ts hashInputs)
 
-## R102-E6
+## R102.6
 
 Record before 2026-12-18: (induced, from src/verdicts/hash.ts staleness)
 
-## R102-E7
+## R102.7
 
 Record before 2026-12-18: (induced, from src/verdicts/record.ts writeRow)
 
-## R102-E8
+## R102.8
 
 Record before 2026-12-18: (induced, from src/verdicts/check.ts checkVerdict)
 
-## R102-E9
+## R102.9
 
 Record before 2026-12-18: (induced, from src/verdicts/read.ts markStaleness)
 
-## R102-E10
+## R102.10
 
 Record before 2026-12-18: (induced, from src/verdicts/verdicts.ts decideGate)
 
-## R102-E11
+## R102.11
 
 Record before 2026-12-18: (induced, from src/realization/serves.ts serves)

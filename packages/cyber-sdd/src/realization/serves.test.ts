@@ -16,17 +16,17 @@ implements:
 
 ## R1
 
-- R1-E1 (induced) Council -> demo: [demo UC1](../../../skills/demo/demo.spec.md#uc1). Tests: demo cases \`a\`.
-  <!-- ail id: R1-E1; sdd.from: src/demo.ts -->
-- R1-E2 (induced) demo -> script \`src/sel\`: [sel UC1](../../../src/sel/sel.spec.md#uc1). Tests: vitest tests \`src/sel/sel.test.ts#E1\`, \`src/sel/sel.test.ts#E2\`.
-  <!-- ail id: R1-E2; sdd.from: src/demo.ts -->
+- R1.1 (induced) Council -> demo: [demo UC1](../../../skills/demo/demo.spec.md#uc1). Tests: demo cases \`a\`.
+  <!-- ail id: R1.1; sdd.from: src/demo.ts -->
+- R1.2 (induced) demo -> script \`src/sel\`: [sel UC1](../../../src/sel/sel.spec.md#uc1). Tests: vitest tests \`src/sel/sel.test.ts#E1\`, \`src/sel/sel.test.ts#E2\`.
+  <!-- ail id: R1.2; sdd.from: src/demo.ts -->
 
 ## R2
 
-- R2-E1 (induced) demo -> script \`src/sel\`: [sel UC2](../../../src/sel/sel.spec.md#uc2). Tests: vitest tests \`src/sel/sel.test.ts#E2\`.
-  <!-- ail id: R2-E1; sdd.from: src/demo.ts -->
-- R2-E2 (induced) demo -> script \`src/sel\`: integration test \`test/flow.test.ts\` \`flow works\`.
-  <!-- ail id: R2-E2; sdd.from: src/demo.ts -->
+- R2.1 (induced) demo -> script \`src/sel\`: [sel UC2](../../../src/sel/sel.spec.md#uc2). Tests: vitest tests \`src/sel/sel.test.ts#E2\`.
+  <!-- ail id: R2.1; sdd.from: src/demo.ts -->
+- R2.2 (induced) demo -> script \`src/sel\`: integration test \`test/flow.test.ts\` \`flow works\`.
+  <!-- ail id: R2.2; sdd.from: src/demo.ts -->
 `
 const realizations = new Map([['demo', parseRealization(text, 'demo')]])
 const refs = (q: string) =>
@@ -34,23 +34,23 @@ const refs = (q: string) =>
 
 describe('the design criteria a piece or a test serves', () => {
 	it('E1: a piece serves the criteria whose edges call it', () => {
-		expect(refs('demo')).toEqual(['demo#R1:R1-E1/callee'])
-		expect(refs('src/sel')).toEqual(['demo#R1:R1-E2/callee', 'demo#R2:R2-E1/callee+R2-E2/callee'])
+		expect(refs('demo')).toEqual(['demo#R1:R1.1/callee'])
+		expect(refs('src/sel')).toEqual(['demo#R1:R1.2/callee', 'demo#R2:R2.1/callee+R2.2/callee'])
 	})
 	it('E2: a piece named by its spec file serves the criteria whose edges cite it', () => {
-		expect(refs('src/sel/sel.spec.md')).toEqual(['demo#R1:R1-E2/cite', 'demo#R2:R2-E1/cite'])
-		expect(refs('skills/demo/demo.spec.md')).toEqual(['demo#R1:R1-E1/cite'])
+		expect(refs('src/sel/sel.spec.md')).toEqual(['demo#R1:R1.2/cite', 'demo#R2:R2.1/cite'])
+		expect(refs('skills/demo/demo.spec.md')).toEqual(['demo#R1:R1.1/cite'])
 	})
 	it('E3: a test serves the criteria whose edges carry it, by ID, by file, or as skill:case', () => {
-		expect(refs('src/sel/sel.test.ts#E2')).toEqual(['demo#R1:R1-E2/test', 'demo#R2:R2-E1/test'])
-		expect(refs('src/sel/sel.test.ts')).toEqual(['demo#R1:R1-E2/test file', 'demo#R2:R2-E1/test file'])
-		expect(refs('demo:a')).toEqual(['demo#R1:R1-E1/test'])
+		expect(refs('src/sel/sel.test.ts#E2')).toEqual(['demo#R1:R1.2/test', 'demo#R2:R2.1/test'])
+		expect(refs('src/sel/sel.test.ts')).toEqual(['demo#R1:R1.2/test file', 'demo#R2:R2.1/test file'])
+		expect(refs('demo:a')).toEqual(['demo#R1:R1.1/test'])
 		expect(refs('a')).toEqual([])
-		expect(refs('test/flow.test.ts#flow works')).toEqual(['demo#R2:R2-E2/test'])
+		expect(refs('test/flow.test.ts#flow works')).toEqual(['demo#R2:R2.2/test'])
 	})
 	it('E4: a criterion several edges reach is listed once, with each edge', () => {
 		expect(refs('src/sel')?.filter((r) => r.startsWith('demo#R2'))).toHaveLength(1)
-		expect(describeServes(serves(realizations, ['src/sel']))).toContain('R2-E1 by callee, R2-E2 by callee')
+		expect(describeServes(serves(realizations, ['src/sel']))).toContain('R2.1 by callee, R2.2 by callee')
 	})
 	describe('the command', () => {
 		const project = (body: string) => {
@@ -63,7 +63,7 @@ describe('the design criteria a piece or a test serves', () => {
 			spawnSync(process.execPath, [script, '--root', root, '--serves', ...args], { encoding: 'utf8' })
 		it('E5: a malformed line fails with the file and line, and prints nothing', () => {
 			const r = run(
-				project(`${text}\n- R2-E3 (induced) nope\n  <!-- ail id: R2-E3; sdd.from: src/demo.ts -->\n`),
+				project(`${text}\n- R2.3 (induced) nope\n  <!-- ail id: R2.3; sdd.from: src/demo.ts -->\n`),
 				'src/sel',
 			)
 			expect(r.status).toBe(1)
@@ -85,7 +85,7 @@ describe('the design criteria a piece or a test serves', () => {
 describe('the spec root (Q226 O346)', () => {
 	it('E8: an edge of the parent realization cites a file resolved from .agents/spec/', () => {
 		const parent =
-			'---\nimplements:\n  spec: ./README.md\n---\n# Realization: parent\n\n## R6\n\n- R6-E1 (induced) Council -> sdd: [sdd UC1](../../skills/sdd/sdd.spec.md#uc1). Tests: sdd cases `a`.\n  <!-- ail id: R6-E1; sdd.from: src/demo.ts -->\n'
+			'---\nimplements:\n  spec: ./README.md\n---\n# Realization: parent\n\n## R6\n\n- R6.1 (induced) Council -> sdd: [sdd UC1](../../skills/sdd/sdd.spec.md#uc1). Tests: sdd cases `a`.\n  <!-- ail id: R6.1; sdd.from: src/demo.ts -->\n'
 		const map = new Map([['parent', parseRealization(parent, 'parent')]])
 		expect(serves(map, ['skills/sdd/sdd.spec.md'])[0]?.serves.map((s) => s.ref)).toEqual(['parent#R6'])
 	})

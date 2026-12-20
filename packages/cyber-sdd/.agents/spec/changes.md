@@ -552,11 +552,13 @@ Split by the agent, from the Oracle's finding O1 on cyber-sdd#289: R301 held two
 
 ## R302
 
-Placed by the agent, split from R301 (the Oracle's finding O1 on cyber-sdd#289). The rule that only the YAML string "1.0" opts a file in, and that an unquoted `ail: 1.0` (a number) or any other value does not, is the agent's own strictness, told to the Council as cyber-sdd#289 F86; no Council words settle it, and F84 does not entail it. It is assumed, with nothing behind it but R284 and the wish that sdd never pass a file the AIL tools might skip; the Council may overrule it. The realization's R301 edges (R301-E1 to R301-E3, statement E20, migrate E14, deprecate E6) also carry R302; the code-controller splits the edges.
+Placed by the agent, split from R301 (the Oracle's finding O1 on cyber-sdd#289). The rule that only the YAML string "1.0" opts a file in, and that an unquoted `ail: 1.0` (a number) or any other value does not, is the agent's own strictness, told to the Council as cyber-sdd#289 F86; no Council words settle it, and F84 does not entail it. It is assumed, with nothing behind it but R284 and the wish that sdd never pass a file the AIL tools might skip; the Council may overrule it. The realization's R301 edges (R301.1 to R301.3, statement E20, migrate E14, deprecate E6) also carry R302; the code-controller splits the edges.
 
 ## R285
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q69 O192; serves R199, R195; from UC*, G8, A4)
+
+Revised by the Council 2026-12-20, cyber-sdd#304 Q11 O30: a realization's edge ID changes from `R<n>-E<m>` to the dotted list-identifier form `R<n>.<m>`, because an edge is a sub-item of its criterion and the dotted form already says that (`UC3.2`); the hyphen leaves ID syntax. The edge IDs of every realization, record, and eval fixture were renamed with it, with no backward compatibility.
 
 ## R286
 
@@ -1376,563 +1378,563 @@ Council 2026-12-19, cyber-sdd#289 F234, on the Council's instruction of 2026-12-
 
 Council 2026-12-19, cyber-sdd#289 Q402 O747, the Council's words: "q402 q403: ok.": a realization declares `implements: spec: ./spec.md`, and its bare IDs name that spec's items. An agent revised the line, as a subagent of a spec-integrity Write: the realization is keyed by the bare criterion ID, `R<n>` (spec-integrity R505, the agent choice cyber-sdd#289 Q413 O771), since a realization's bare IDs name the design spec its `implements:` declares; `/#R<n>` no longer resolves (cyber-sdd#289 Q396 O744). The keys in realization.md still read `parent#R<n>` until the trace check takes the bare form.
 
-## R6-E1
+## R6.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
 
-## R6-E2
+## R6.2
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
 
-## R6-E3
+## R6.3
 
 Record before 2026-12-18: (induced, from src/spec/validate.ts validate)
 
-## R6-E4
+## R6.4
 
 Record before 2026-12-18: (induced, from src/spec/statement.ts parseStatement)
 
-## R6-E5
+## R6.5
 
 Record before 2026-12-18: (induced, from src/spec/statement.ts lint)
 
-## R6-E6
+## R6.6
 
 Record before 2026-12-18: (induced, from src/spec/ids.ts nextId)
 
-## R6-E7
+## R6.7
 
 Record before 2026-12-18: (induced, from src/spec/facts.ts facts)
 
-## R7-E1
+## R7.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
 
-## R7-E2
+## R7.2
 
 Record before 2026-12-18: (induced, from mapping.md R7)
 
-## R7-E3
+## R7.3
 
 Record before 2026-12-18: (induced, from src/verdicts/verdicts.ts gate)
 
-## R7-E4
+## R7.4
 
 Record before 2026-12-18: (induced, from src/realization/select.ts selectDesign)
 
-## R7-E5
+## R7.5
 
 Record before 2026-12-18: (induced, from src/verdicts/check.ts checkVerdict)
 
-## R7-E6
+## R7.6
 
 Record before 2026-12-18: (induced, from src/verdicts/verdicts.ts decideGate)
 
-## R7-E7
+## R7.7
 
 Record before 2026-12-18: (induced, from src/realization/check.ts checkRealization)
 
-## R7-E8
+## R7.8
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
 
-## R8-E1
+## R8.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
 
-## R8-E2
+## R8.2
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
 
-## R9-E1
+## R9.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
 
-## R10-E1
+## R10.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
 
-## R10-E2
+## R10.2
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
 
-## R11-E1
+## R11.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
 
-## R11-E2
+## R11.2
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
 
-## R12-E1
+## R12.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
 
-## R12-E2
+## R12.2
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
 
-## R14-E1
+## R14.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
 
-## R14-E2
+## R14.2
 
 Record before 2026-12-18: (induced, from src/sdd/changes.ts changes)
 
-## R15-E1
+## R15.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
 
-## R15-E2
+## R15.2
 
 Record before 2026-12-18: (induced, from mapping.md R15)
 
-## R15-E3
+## R15.3
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
 
-## R16-E1
+## R16.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
 
-## R17-E1
+## R17.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
 
-## R18-E1
+## R18.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
 
-## R19-E1
+## R19.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
 
-## R19-E2
+## R19.2
 
 Record before 2026-12-18: (induced, from mapping.md R19)
 
-## R19-E3
+## R19.3
 
 Record before 2026-12-18: (induced, from src/spec/repair.ts repair)
 
-## R19-E4
+## R19.4
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
 
-## R20-E1
+## R20.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
 
-## R20-E2
+## R20.2
 
 Record before 2026-12-18: (induced, from mapping.md R20)
 
-## R20-E3
+## R20.3
 
 Record before 2026-12-18: (induced, from src/spec/conservative.ts conservative)
 
-## R21-E1
+## R21.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
 
-## R21-E2
+## R21.2
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
 
-## R22-E1
+## R22.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
 
-## R22-E2
+## R22.2
 
 Record before 2026-12-18: (induced, from mapping.md R22)
 
-## R22-E3
+## R22.3
 
 Record before 2026-12-18: (induced, from src/sdd/changes.ts changes)
 
-## R23-E1
+## R23.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
 
-## R23-E2
+## R23.2
 
 Record before 2026-12-18: (induced, from mapping.md R23)
 
-## R24-E1
+## R24.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
 
-## R25-E1
+## R25.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
 
-## R25-E2
+## R25.2
 
 Record before 2026-12-18: (induced, from mapping.md R25)
 
-## R25-E3
+## R25.3
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
 
-## R26-E1
+## R26.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
 
-## R26-E2
+## R26.2
 
 Record before 2026-12-18: (induced, from mapping.md R26)
 
-## R27-E1
+## R27.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
 
-## R27-E2
+## R27.2
 
 Record before 2026-12-18: (induced, from mapping.md R27)
 
-## R28-E1
+## R28.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
 
-## R28-E2
+## R28.2
 
 Record before 2026-12-18: (induced, from src/sdd/changes.ts changes)
 
-## R29-E1
+## R29.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
 
-## R29-E2
+## R29.2
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
 
-## R29-E3
+## R29.3
 
 Record before 2026-12-18: (induced, from src/spec/deprecate.ts deprecate)
 
-## R30-E1
+## R30.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
 
-## R30-E3
+## R30.3
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7 and skills/implement-workflow/references/deprecate.md; revised by the split, parent R227)
 
-## R30-E2
+## R30.2
 
 Record before 2026-12-18: (induced, from src/verdicts/compare.ts compareFiles)
 
-## R31-E1
+## R31.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
 
-## R31-E2
+## R31.2
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
 
-## R32-E1
+## R32.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
 
-## R32-E2
+## R32.2
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
 
-## R33-E1
+## R33.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
 
-## R33-E2
+## R33.2
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
 
-## R34-E1
+## R34.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
 
-## R34-E2
+## R34.2
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
 
-## R34-E3
+## R34.3
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
 
-## R35-E1
+## R35.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
 
-## R35-E2
+## R35.2
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
 
-## R35-E3
+## R35.3
 
 Record before 2026-12-18: (induced, from mapping.md R35)
 
-## R35-E4
+## R35.4
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
 
-## R36-E1
+## R36.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
 
-## R36-E7
+## R36.7
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7 and skills/implement-workflow/references/delete.md; revised by the split, parent R227)
 
-## R36-E2
+## R36.2
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
 
-## R36-E3
+## R36.3
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
 
-## R36-E4
+## R36.4
 
 Record before 2026-12-18: (induced, from mapping.md R36)
 
-## R36-E5
+## R36.5
 
 Record before 2026-12-18: (induced, from src/delete/leftovers.ts findLeftovers)
 
-## R36-E6
+## R36.6
 
 Record before 2026-12-18: (induced, from src/delete/leftovers.ts findLeftovers)
 
-## R37-E1
+## R37.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
 
-## R37-E2
+## R37.2
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
 
-## R37-E3
+## R37.3
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
 
-## R38-E1
+## R38.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
 
-## R38-E2
+## R38.2
 
 Record before 2026-12-18: (induced, from mapping.md R38)
 
-## R38-E3
+## R38.3
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
 
-## R38-E4
+## R38.4
 
 Record before 2026-12-18: (induced, from mapping.md R38)
 
-## R38-E5
+## R38.5
 
 Record before 2026-12-18: (induced, from mapping.md R38)
 
-## R39-E1
+## R39.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
 
-## R40-E1
+## R40.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
 
-## R40-E2
+## R40.2
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
 
-## R40-E3
+## R40.3
 
 Record before 2026-12-18: (induced, from mapping.md R40)
 
-## R54-E1
+## R54.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
 
-## R54-E2
+## R54.2
 
 Record before 2026-12-18: (induced, from mapping.md R54)
 
-## R54-E3
+## R54.3
 
 Record before 2026-12-18: (induced, from src/implement/revisions.ts revisions)
 
-## R59-E1
+## R59.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
 
-## R59-E2
+## R59.2
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
 
-## R71-E1
+## R71.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
 
-## R71-E2
+## R71.2
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
 
-## R72-E1
+## R72.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
 
-## R72-E2
+## R72.2
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
 
-## R73-E1
+## R73.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
 
-## R74-E1
+## R74.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
 
-## R74-E2
+## R74.2
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
 
-## R75-E1
+## R75.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
 
-## R76-E1
+## R76.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
 
-## R77-E1
+## R77.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
 
-## R77-E2
+## R77.2
 
 Record before 2026-12-18: (induced, from mapping.md R77)
 
-## R77-E3
+## R77.3
 
 Record before 2026-12-18: (induced, from mapping.md R77)
 
-## R77-E4
+## R77.4
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
 
-## R78-E1
+## R78.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
 
-## R78-E2
+## R78.2
 
 Record before 2026-12-18: (induced, from src/implement/revisions.ts revisions)
 
-## R258-E1
+## R258.1
 
-Record before 2026-12-18: (induced, from src/implement/revisions.ts revisions, kind judge; moved from R78-E3, whose ID is not reused, by an agent from the Council's decision 2026-12-13, Q12 O25, to fix J32)
+Record before 2026-12-18: (induced, from src/implement/revisions.ts revisions, kind judge; moved from R78.3, whose ID is not reused, by an agent from the Council's decision 2026-12-13, Q12 O25, to fix J32)
 
-## R258-E2
+## R258.2
 
 Record before 2026-12-18: (induced, from skills/implement-workflow/references/gate.md steps 3 and 4)
 
-## R65-E1
+## R65.1
 
 Record before 2026-12-18: (induced, from skills/code-controller/SKILL.md Gate steps 10 and 11; parent R246, R253)
 
-## R112-E1
+## R112.1
 
 Record before 2026-12-18: (induced, from skills/code-controller/SKILL.md Gate steps 10 and 11; parent R246, R253)
 
-## R112-E2
+## R112.2
 
 Record before 2026-12-18: (induced, from skills/implement-workflow/SKILL.md step 3; parent R246)
 
-## R245-E1
+## R245.1
 
 Record before 2026-12-18: (induced, from skills/code-controller/references sdd.builder.*.default.md and sdd.architect.default.md Build and Grade halves)
 
 The migration kept `skills/code-controller/references/sdd.architect.default.md` as its `sdd.from`, the one file the old words name that is a single file (the `sdd.builder.*.default.md` glob names several), so that an induced statement keeps a source (cyber-sdd#289 Q131 O329).
 
-## R245-E2
+## R245.2
 
 Record before 2026-12-18: (induced, from skills/implement-workflow/references/sdd.oracle.default.md Build and Grade halves)
 
-## R246-E1
+## R246.1
 
 Record before 2026-12-18: (induced, from skills/code-controller/SKILL.md Gate step 10 and references/judge.md)
 
-## R246-E2
+## R246.2
 
 Record before 2026-12-18: (induced, from skills/code-controller/SKILL.md Reconcile step 5; folds the fresh architecture review into the judge)
 
-## R248-E1
+## R248.1
 
 Record before 2026-12-18: (induced, from skills/implement-workflow/SKILL.md step 6)
 
-## R249-E1
+## R249.1
 
 Record before 2026-12-18: (induced, from skills/code-controller/references/judge.md steps 1 and 2; Q215 recommended)
 
-## R250-E1
+## R250.1
 
 Record before 2026-12-18: (induced, from skills/code-controller/references/judge.md Run the judge step 3)
 
-## R251-E1
+## R251.1
 
 Record before 2026-12-18: (induced, from skills/code-controller/references/judge.md Remediate a finding)
 
-## R251-E2
+## R251.2
 
 Record before 2026-12-18: (induced, from skills/implement-workflow/references/gate.md steps 3 and 4; parent R258, was parent R78 until the split for J32)
 
-## R251-E3
+## R251.3
 
 Record before 2026-12-18: (induced, from src/implement/revisions.ts revisions, kind judge)
 
-## R247-E1
+## R247.1
 
 Record before 2026-12-18: (induced, from skills/spec-controller/SKILL.md step 7 and references/judge.md; spec-controller.spec.md E139 to E143)
 
-## R247-E2
+## R247.2
 
 Record before 2026-12-18: (induced, from src/spec/ready.ts readiness; ready.spec.md E9)
 
-## R247-E3
+## R247.3
 
 Record before 2026-12-18: (induced, from src/verdicts/record.ts record ready; record.spec.md E26, E30)
 
-## R238-E1
+## R238.1
 
 Record before 2026-12-18: (induced, from skills/spec-controller/SKILL.md step 7; spec-controller.spec.md E141)
 
-## R238-E2
+## R238.2
 
 Record before 2026-12-18: (induced, from src/verdicts/record.ts record ready; record.spec.md E26, E29)
 
-## R238-E3
+## R238.3
 
 Record before 2026-12-18: (induced, from src/verdicts/read.ts stale; read.spec.md E16, E17)
 
-## R254-E1
+## R254.1
 
 Record before 2026-12-18: (induced, from package.json check:trace and src/realization/trace.ts checkTraces)
 
 Revised at revision 3 of cyber-sdd#289 (the Oracle's reconcile finding O2): the migration read the colon in `check:trace` as a reason separator, so the annotation held `sdd.why: trace and src/realization/trace.ts checkTraces` and `src/realization/trace.ts` was missing from `sdd.from`. The sources are `package.json` and `src/realization/trace.ts` (cyber-sdd#289 Q99 O252), the symbols are `check:trace` in `package.json` and `checkTraces` in `src/realization/trace.ts`, and the reason is gone.
 
-## R254-E2
+## R254.2
 
 Record before 2026-12-18: (induced, from skills/code-controller/SKILL.md Write step 5)
 
-## R278-E1
+## R278.1
 
 Record before 2026-12-18: (induced, from skills/spec-controller/references/judge.md step 4; spec-controller.spec.md E145)
 
-## R278-E2
+## R278.2
 
 Record before 2026-12-18: (induced, from skills/code-controller/references/judge.md step 4; code-controller.spec.md E134)
 
@@ -1940,254 +1942,254 @@ Record before 2026-12-18: (induced, from skills/code-controller/references/judge
 
 Record before 2026-12-18: (assumed, Q226 O346) on the line "These sections moved from [implement's realization](implement/realization.md) with the…"
 
-## R292-E1
+## R292.1
 
 Placed by the agent, induced from `src/spec/record.ts`, `recordFileOf` and `isRecordFile`, when it gave R292, R295 and R299 their graphs (cyber-sdd#289 F77, the Council's brief of 2026-12-18). R300 stays untraced: it is tentative, and no piece holds the recheck of tests on an edit.
 
-## R292-E2
+## R292.2
 
 Placed by the agent, induced from `src/spec/record.ts`, `entryKind` and `entryHeadings`, when it gave R292, R295 and R299 their graphs (cyber-sdd#289 F77, the Council's brief of 2026-12-18). R300 stays untraced: it is tentative, and no piece holds the recheck of tests on an edit.
 
-## R292-E3
+## R292.3
 
 Placed by the agent, induced from `src/spec/validate.ts`, the record check, when it gave R292, R295 and R299 their graphs (cyber-sdd#289 F77, the Council's brief of 2026-12-18). R300 stays untraced: it is tentative, and no piece holds the recheck of tests on an edit.
 
-## R295-E1
+## R295.1
 
 Placed by the agent, induced from `src/spec/resolve.ts`, `makeResolver`, when it gave R292, R295 and R299 their graphs (cyber-sdd#289 F77, the Council's brief of 2026-12-18). R300 stays untraced: it is tentative, and no piece holds the recheck of tests on an edit.
 
-## R299-E1
+## R299.1
 
 Placed by the agent, induced from `src/spec/statement.ts`, the `old-form` reason of `parseStatement`, when it gave R292, R295 and R299 their graphs (cyber-sdd#289 F77, the Council's brief of 2026-12-18). R300 stays untraced: it is tentative, and no piece holds the recheck of tests on an edit.
 
-## R284-E1
+## R284.1
 
 Placed by the agent, induced from `src/spec/statement.ts`, `optedIn` and `lint`, when it gave R284 its graph for the Council's decision cyber-sdd#289 Q133 O334 (revise R284 to opt such files in with `metadata.ail` front matter): statement UC2 (lint) reads the key or the comment as R284 says. R199 and R291 stay untraced: R199 is the umbrella of the statement form, and R291 is the judges' exemption, which no piece here holds.
 
-## R284-E2
+## R284.2
 
 Placed by the agent, induced from `src/spec/migrate.ts`, `rewrite` through `withOptIn`, when it gave R284 its graph for the Council's decision cyber-sdd#289 Q133 O334 (revise R284 to opt such files in with `metadata.ail` front matter): migrate UC2 writes the opt-in in the form R284 says. R199 and R291 stay untraced: R199 is the umbrella of the statement form, and R291 is the judges' exemption, which no piece here holds.
 
-## R284-E3
+## R284.3
 
 Placed by the agent, induced from `src/spec/record.ts`, `migrationCommit`, when it gave R284 its graph for the Council's decision cyber-sdd#289 Q133 O334 (revise R284 to opt such files in with `metadata.ail` front matter): record UC3 finds the commit that holds either form. R199 and R291 stay untraced: R199 is the umbrella of the statement form, and R291 is the judges' exemption, which no piece here holds.
 
-## R301-E1
+## R301.1
 
 Placed by the agent, induced from `src/spec/statement.ts`, `optedIn`, when it gave R301 its graph for the Council's decision cyber-sdd#289 Q133 O334 (revise R284 to opt such files in with `metadata.ail` front matter): statement UC2 (lint) fails a file with front matter that holds only the comment, or a `metadata.ail` that is not the string "1.0". R199 and R291 stay untraced: R199 is the umbrella of the statement form, and R291 is the judges' exemption, which no piece here holds.
 
-## R301-E2
+## R301.2
 
 Placed by the agent, induced from `src/spec/migrate.ts`, `withOptIn`, when it gave R301 its graph for the Council's decision cyber-sdd#289 Q133 O334 (revise R284 to opt such files in with `metadata.ail` front matter): migrate UC2 moves a leftover comment of a file with front matter into the key. R199 and R291 stay untraced: R199 is the umbrella of the statement form, and R291 is the judges' exemption, which no piece here holds.
 
-## R301-E3
+## R301.3
 
 Placed by the agent, induced from `src/spec/deprecate.ts`, `deprecate`, when it gave R301 its graph for the Council's decision cyber-sdd#289 Q133 O334 (revise R284 to opt such files in with `metadata.ail` front matter): deprecate UC1 adds the key and drops the comment when it creates front matter on a comment-only file. R199 and R291 stay untraced: R199 is the umbrella of the statement form, and R291 is the judges' exemption, which no piece here holds.
 
-## R302-E1
+## R302.1
 
-Placed by the agent, induced from `src/spec/statement.ts`, `optedIn`, when it gave R302 its own graph, split from R301 (the Oracle's finding O1 on cyber-sdd#289): statement UC2 (lint) fails a file with front matter whose `metadata.ail` is an unquoted number or any value other than the string "1.0". The same test, E20, also checks R301's comment rule, so R301-E1 stays.
+Placed by the agent, induced from `src/spec/statement.ts`, `optedIn`, when it gave R302 its own graph, split from R301 (the Oracle's finding O1 on cyber-sdd#289): statement UC2 (lint) fails a file with front matter whose `metadata.ail` is an unquoted number or any value other than the string "1.0". The same test, E20, also checks R301's comment rule, so R301.1 stays.
 
-## R302-E2
+## R302.2
 
 Placed by the agent, induced from `src/spec/statement.ts`, `withOptIn`, when it gave R302 its own graph, split from R301 (the Oracle's finding O1 on cyber-sdd#289): statement UC2 writes the key as the quoted string "1.0" and turns an unquoted `ail: 1.0` into it, which test E26 checks.
 
-## R302-E3
+## R302.3
 
 Placed by the agent, induced from `src/spec/migrate.ts`, `withOptIn`, when it gave R302 its own graph, split from R301 (the Oracle's finding O1 on cyber-sdd#289): migrate UC2 writes `metadata.ail: "1.0"` as a string, which test E14 checks beside R301's comment removal.
 
-## R302-E4
+## R302.4
 
 Placed by the agent, induced from `src/spec/deprecate.ts`, `deprecate`, when it gave R302 its own graph, split from R301 (the Oracle's finding O1 on cyber-sdd#289): deprecate UC1 writes `metadata.ail: "1.0"` as a string when it creates front matter, which test E6 checks beside R301's comment removal.
 
-## R295-E2
+## R295.2
 
 Placed by the agent, induced from `src/spec/resolve.ts`, `makeResolver`, when it gave `resolve.spec.md` its criteria at the repair after the failed gate of cyber-sdd#289 (F82: the piece had no functional spec): resolve UC1 decides whether an item of `sdd.from` or `sdd.serves` resolves, which R295 requires.
 
-## R295-E3
+## R295.3
 
 Placed by the agent, induced from `src/spec/resolve.ts`, `specFiles`, `packageRootOf`, and `isBareId`, when it gave `resolve.spec.md` its criteria at the repair after the failed gate of cyber-sdd#289 (F82): resolve UC2 finds the spec files the resolver looks an ID up in and the package root a path is relative to.
 
-## R199-E1
+## R199.1
 
 Placed by the agent, induced from `src/spec/statement.ts`, when it gave R199 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): statement UC1 holds the criteria its tests name, which the functional specs cite as serving R199.
 
-## R199-E2
+## R199.2
 
 Placed by the agent, induced from `src/spec/statement.ts`, when it gave R199 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): statement UC2 holds the criteria its tests name, which the functional specs cite as serving R199.
 
-## R199-E3
+## R199.3
 
 Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R199 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the functional specs cite as serving R199.
 
-## R199-E4
+## R199.4
 
 Placed by the agent, induced from `src/spec/validate.ts`, when it gave R199 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): validate UC1 holds the criteria its tests name, which the functional specs cite as serving R199.
 
-## R199-E5
+## R199.5
 
 Placed by the agent, induced from `src/spec/facts.ts`, when it gave R199 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): facts UC1 holds the criteria its tests name, which the functional specs cite as serving R199.
 
-## R199-E6
+## R199.6
 
 Placed by the agent, induced from `src/spec/ids.ts`, when it gave R199 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): ids UC1 holds the criteria its tests name, which the functional specs cite as serving R199.
 
-## R199-E7
+## R199.7
 
 Placed by the agent, induced from `src/realization/parse.ts`, when it gave R199 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): select UC3 holds the criteria its tests name, which the functional specs cite as serving R199.
 
-## R199-E8
+## R199.8
 
 Placed by the agent, induced from `src/realization/check.ts`, when it gave R199 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): check UC1 holds the criteria its tests name, which the functional specs cite as serving R199.
 
-## R279-E1
+## R279.1
 
 Placed by the agent, induced from `src/spec/statement.ts`, when it gave R279 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): statement UC1 holds the criteria its tests name, which the functional specs cite as serving R279.
 
-## R279-E2
+## R279.2
 
 Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R279 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the functional specs cite as serving R279.
 
-## R279-E3
+## R279.3
 
 Placed by the agent, induced from `src/spec/facts.ts`, when it gave R279 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): facts UC1 holds the criteria its tests name, which the functional specs cite as serving R279.
 
-## R279-E4
+## R279.4
 
 Placed by the agent, induced from `src/spec/conservative.ts`, when it gave R279 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): conservative UC1 holds the criteria its tests name, which the functional specs cite as serving R279.
 
-## R279-E5
+## R279.5
 
 Placed by the agent, induced from `skills/spec-controller/spec-controller.spec.md E12`, when it gave R279 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): spec UC1 holds the criteria its tests name, which the functional specs cite as serving R279.
 
-## R280-E1
+## R280.1
 
 Placed by the agent, induced from `src/spec/statement.ts`, when it gave R280 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): statement UC1 holds the criteria its tests name, which the functional specs cite as serving R280.
 
-## R280-E2
+## R280.2
 
 Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R280 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the functional specs cite as serving R280.
 
-## R280-E3
+## R280.3
 
 Placed by the agent, induced from `src/spec/ids.ts`, when it gave R280 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): ids UC1 holds the criteria its tests name, which the functional specs cite as serving R280.
 
-## R280-E4
+## R280.4
 
 Placed by the agent, induced from `src/spec/validate.ts`, when it gave R280 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): validate UC1 holds the criteria its tests name, which the functional specs cite as serving R280.
 
-## R280-E5
+## R280.5
 
 Placed by the agent, induced from `src/verdicts/hash.ts`, when it gave R280 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): hash UC1 holds the criteria its tests name, which the functional specs cite as serving R280.
 
-## R280-E6
+## R280.6
 
 Placed by the agent, induced from `skills/spec-controller/spec-controller.spec.md E12`, when it gave R280 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): spec UC1 holds the criteria its tests name, which the functional specs cite as serving R280.
 
-## R281-E1
+## R281.1
 
 Placed by the agent, induced from `src/spec/statement.ts`, when it gave R281 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): statement UC1 holds the criteria its tests name, which the functional specs cite as serving R281.
 
-## R282-E1
+## R282.1
 
 Placed by the agent, induced from `src/spec/statement.ts`, when it gave R282 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): statement UC1 holds the criteria its tests name, which the functional specs cite as serving R282.
 
-## R282-E2
+## R282.2
 
 Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R282 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the functional specs cite as serving R282.
 
-## R283-E1
+## R283.1
 
 Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R283 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC1 holds the criteria its tests name, which the functional specs cite as serving R283.
 
-## R283-E2
+## R283.2
 
 Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R283 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the functional specs cite as serving R283.
 
-## R283-E3
+## R283.3
 
 Placed by the agent, induced from `src/spec/record.ts`, when it gave R283 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): record UC3 holds the criteria its tests name, which the functional specs cite as serving R283.
 
-## R283-E4
+## R283.4
 
 Placed by the agent, induced from `src/spec/statement.ts`, when it gave R283 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): statement UC1 holds the criteria its tests name, which the functional specs cite as serving R283.
 
-## R283-E5
+## R283.5
 
 Placed by the agent, induced from `src/spec/validate.ts`, when it gave R283 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): validate UC1 holds the criteria its tests name, which the functional specs cite as serving R283.
 
-## R283-E6
+## R283.6
 
 Placed by the agent, induced from `skills/spec-controller/spec-controller.spec.md E150`, when it gave R283 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): spec UC9 holds the criteria its tests name, which the functional specs cite as serving R283.
 
-## R285-E1
+## R285.1
 
 Placed by the agent, induced from `src/realization/check.ts`, when it gave R285 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): check UC1 holds the criteria its tests name, which the functional specs cite as serving R285.
 
-## R285-E2
+## R285.2
 
 Placed by the agent, induced from `src/realization/parse.ts`, when it gave R285 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): select UC3 holds the criteria its tests name, which the functional specs cite as serving R285.
 
-## R285-E3
+## R285.3
 
 Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R285 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the functional specs cite as serving R285.
 
-## R286-E1
+## R286.1
 
 Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R286 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the functional specs cite as serving R286.
 
-## R286-E2
+## R286.2
 
 Placed by the agent, induced from `src/spec/facts.ts`, when it gave R286 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): facts UC1 holds the criteria its tests name, which the functional specs cite as serving R286.
 
-## R287-E1
+## R287.1
 
 Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R287 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the functional specs cite as serving R287.
 
-## R287-E2
+## R287.2
 
 Placed by the agent, induced from `skills/spec-controller/spec-controller.spec.md E12`, when it gave R287 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): spec UC1 holds the criteria its tests name, which the functional specs cite as serving R287.
 
-## R288-E1
+## R288.1
 
 Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R288 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the functional specs cite as serving R288.
 
-## R289-E1
+## R289.1
 
 Placed by the agent, induced from `src/spec/statement.ts`, when it gave R289 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): statement UC1 holds the criteria its tests name, which the functional specs cite as serving R289.
 
-## R289-E2
+## R289.2
 
 Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R289 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the functional specs cite as serving R289.
 
-## R293-E1
+## R293.1
 
 Placed by the agent, induced from `skills/spec-controller/spec-controller.spec.md E149`, when it gave R293 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): spec UC1 holds the criteria its tests name, which the functional specs cite as serving R293.
 
-## R293-E2
+## R293.2
 
 Placed by the agent, induced from `skills/spec-controller/spec-controller.spec.md E151`, when it gave R293 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): spec UC6 holds the criteria its tests name, which the functional specs cite as serving R293.
 
-## R293-E3
+## R293.3
 
 Placed by the agent, induced from `skills/spec-controller/spec-controller.spec.md E153`, when it gave R293 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): spec UC9 holds the criteria its tests name, which the functional specs cite as serving R293.
 
-## R293-E4
+## R293.4
 
 Placed by the agent, induced from `skills/code-controller/code-controller.spec.md E136`, when it gave R293 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): code UC2 holds the criteria its tests name, which the functional specs cite as serving R293.
 
-## R293-E5
+## R293.5
 
 Placed by the agent, induced from `skills/code-controller/code-controller.spec.md E139`, when it gave R293 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): code UC4 holds the criteria its tests name, which the functional specs cite as serving R293.
 
-## R294-E1
+## R294.1
 
 Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R294 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the functional specs cite as serving R294.
 
-## R294-E2
+## R294.2
 
 Placed by the agent, induced from `skills/spec-controller/spec-controller.spec.md E12`, when it gave R294 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): spec UC1 holds the criteria its tests name, which the functional specs cite as serving R294.
 
-## R294-E3
+## R294.3
 
 Placed by the agent, induced from `skills/code-controller/code-controller.spec.md E137`, when it gave R294 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): code UC2 holds the criteria its tests name, which the functional specs cite as serving R294.

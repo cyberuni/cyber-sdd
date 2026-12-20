@@ -49,7 +49,7 @@ export class RealizationError extends Error {
 
 const PARTY = String.raw`(?:[A-Za-z][A-Za-z0-9-]*|script \x60[^\x60]+\x60|\x60[^\x60]+\x60)`
 // The line of an edge up to its text, and its text: the caller and callee, then a cite or an integration test.
-const HEAD = /^- (R(\d+)-E\d+) \(/
+const HEAD = /^- (R(\d+)\.\d+) \(/
 const TEXT = new RegExp(`^(${PARTY}) -> (${PARTY}): (.+)$`)
 const CITE =
 	/^\[([^\]]+)\]\(([^)\s]+)\)(?:: (.+)|\.(?: (Tests: ([a-z][a-z0-9-]*) (cases|tests) (\x60[^\x60]+\x60(?:, \x60[^\x60]+\x60)*)\.|The script has no piece spec yet\.))?)$/
@@ -133,7 +133,7 @@ export function parseRealization(text: string, feature: string, file = 'realizat
 			throw new RealizationError(
 				file,
 				n,
-				`not an edge line "- R<n>-E<m> (<state>) <caller> -> <callee>: [<cite>](<link>). [Tests: <owner> cases|tests \`id\`, ...]" or "... <callee>: integration test \`<file>\` \`<title>\`.", with its annotation under it: ${line}`,
+				`not an edge line "- R<n>.<m> (<state>) <caller> -> <callee>: [<cite>](<link>). [Tests: <owner> cases|tests \`id\`, ...]" or "... <callee>: integration test \`<file>\` \`<title>\`.", with its annotation under it: ${line}`,
 			)
 		}
 		annotated.add(i + 1)

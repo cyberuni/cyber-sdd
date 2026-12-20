@@ -42,7 +42,7 @@ const spec = `<!-- ail 1.0 -->
 `
 
 const section = (n: number) =>
-	`## R${n}\n\n- R${n}-E1 (induced) Council -> piece: [piece UC1](../../../src/piece/piece.spec.md#uc1--do-it).\n  <!-- ail id: R${n}-E1; sdd.from: src/demo.ts -->\n\n`
+	`## R${n}\n\n- R${n}.1 (induced) Council -> piece: [piece UC1](../../../src/piece/piece.spec.md#uc1--do-it).\n  <!-- ail id: R${n}.1; sdd.from: src/demo.ts -->\n\n`
 
 const realization = (graphed: number[], untraced: string) =>
 	`---\nimplements:\n  spec: ./README.md\n---\n# Realization: demo\n\nProse before the first section.\n\n${graphed.map(section).join('')}## Untraced\n\n${untraced}`

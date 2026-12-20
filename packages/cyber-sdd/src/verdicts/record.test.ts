@@ -99,7 +99,7 @@ const design = (over = {}) => ({
 	kind: 'design' as const,
 	criterion: 'R1',
 	verdict: 'holds',
-	judged: 'edge R1-E1',
+	judged: 'edge R1.1',
 	inputs: ['.agents/spec/archive/README.md#R1'],
 	root,
 	...over,
@@ -136,7 +136,7 @@ describe('verdict record rows', () => {
 	it('E3: a design row has the columns in order', () => {
 		writeRow(design())
 		expect(read(DS)).toContain('| Criterion | Verdict | Judged | Date | Commit | Reason | Inputs |')
-		expect(rows(DS).verdicts[0]).toMatchObject({ Criterion: 'R1', Verdict: 'holds', Judged: 'edge R1-E1' })
+		expect(rows(DS).verdicts[0]).toMatchObject({ Criterion: 'R1', Verdict: 'holds', Judged: 'edge R1.1' })
 	})
 	it('E4: a thin mark is a row of the Coverage marks section below the verdict table, the mark always thin', () => {
 		writeRow(thin())

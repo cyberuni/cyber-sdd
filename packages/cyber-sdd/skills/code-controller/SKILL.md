@@ -49,7 +49,7 @@ the feature.
    are induced from how the code is split: a newer induction overrides one, and an edge the Council approves or
    directs is settled (parent R209). A design outcome that needs a black-box test becomes an integration test on an
    edge of the realization, written by the Builder (code-controller.spec.md E14). Each edge is one line: its head
-   `- R<n>-E<m> (<state>) <caller> -> <callee>: [<cite>](<link>).` and its annotation, then one of four endings:
+   `- R<n>.<m> (<state>) <caller> -> <callee>: [<cite>](<link>).` and its annotation, then one of four endings:
    - ``Tests: <owner> cases `<id>`.`` for eval cases, one or more IDs separated by `, `;
    - ``Tests: <owner> tests `<id>`.`` for tests, the same way;
    - `The script has no piece spec yet.`;

@@ -82,13 +82,13 @@ describe('parts of a Markdown file (R196, R212)', () => {
 
 ## R1
 
-- R1-E1 (induced) a -> b: [x](y.md).
-  <!-- ail id: R1-E1; sdd.from: src/demo.ts -->
+- R1.1 (induced) a -> b: [x](y.md).
+  <!-- ail id: R1.1; sdd.from: src/demo.ts -->
 
 ## R2
 
-- R2-E1 (induced) a -> b: [x](y.md).
-  <!-- ail id: R2-E1; sdd.from: src/demo.ts -->
+- R2.1 (induced) a -> b: [x](y.md).
+  <!-- ail id: R2.1; sdd.from: src/demo.ts -->
 
 ## Untraced
 
@@ -123,7 +123,7 @@ None.
 	it('E9: a section hashes by the lines under its heading, so an edit to another section leaves it alone', () => {
 		put('realization.md', realization)
 		const [r1, r2] = ['R1', 'R2'].map((id) => hashInput(root, `realization.md#${id}`))
-		put('realization.md', realization.replace('R2-E1 (induced)', 'R2-E1 (directed)'))
+		put('realization.md', realization.replace('R2.1 (induced)', 'R2.1 (directed)'))
 		expect(hashInput(root, 'realization.md#R1')).toBe(r1)
 		expect(hashInput(root, 'realization.md#R2')).not.toBe(r2)
 	})

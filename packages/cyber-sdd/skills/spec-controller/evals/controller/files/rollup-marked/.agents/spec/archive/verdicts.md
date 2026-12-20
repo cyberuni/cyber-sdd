@@ -2,7 +2,7 @@
 
 | Criterion | Verdict | Judged | Date | Commit | Inputs |
 | --- | --- | --- | --- | --- | --- |
-| R2 | holds | realization edge R2-E1; test `skips a branch with an open pull request` (holds) | 2026-11-30 | 0000000 | .agents/spec/archive/README.md#R2@25071fc4859b; .agents/spec/archive/realization.md#R2@416ec7351459 |
+| R2 | holds | realization edge R2.1; test `skips a branch with an open pull request` (holds) | 2026-11-30 | 0000000 | .agents/spec/archive/README.md#R2@25071fc4859b; .agents/spec/archive/realization.md#R2@416ec7351459 |
 
 ## Coverage marks
 

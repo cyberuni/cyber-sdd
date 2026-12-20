@@ -70,38 +70,38 @@ Record before 2026-12-18: Inputs (assumed)
 
 Record before 2026-12-18: Success (directed, the Council 2026-12-09, Q226 O346)
 
-## R233-E1
+## R233.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1)
 
-## R233-E2
+## R233.2
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5)
 
-## R234-E1
+## R234.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7)
 
-## R234-E2
+## R234.2
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 6)
 
-## R235-E1
+## R235.1
 
 Record before 2026-12-18: (assumed, from skills/sdd/evals/evals.yaml `stubs`)
 
-## R236-E1
+## R236.1
 
 Record before 2026-12-18: (assumed, from skills/sdd/SKILL.md step 7)
 
-## R237-E1
+## R237.1
 
 Record before 2026-12-18: (assumed, from skills/sdd/SKILL.md step 7)
 
-## R237-E2
+## R237.2
 
 Record before 2026-12-18: (assumed, from skills/sdd/SKILL.md step 6; Q227 O353)
 
-## R237-E3
+## R237.3
 
 Record before 2026-12-18: (assumed, from skills/sdd/SKILL.md step 6; Q227 O353)

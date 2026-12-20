@@ -68,6 +68,8 @@ Record before 2026-12-18: (induced, from `select.ts`)
 
 Record before 2026-12-18: (directed, the Council 2026-12-03, Q135 D14, from parent R199; revised for cyber-sdd#289 Q69 O192, parent R285)
 
+Revised by the Council 2026-12-20, cyber-sdd#304 Q11 O30: the edge ID is `R<n>.<m>`, no longer `R<n>-E<m>`; the old form is no longer accepted.
+
 ## E13
 
 Record before 2026-12-18: (directed, from parent R199, R184, R285)

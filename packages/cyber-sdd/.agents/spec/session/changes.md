@@ -118,82 +118,82 @@ Record before 2026-12-18: Success (induced from UC6)
 
 Record before 2026-12-18: (directed) on the line "`repobuddy:checkpoint`: what UC6 and UC7 save and resume…"
 
-## R41-E1
+## R41.1
 
 Record before 2026-12-18: (induced, from mapping.md R41)
 
-## R41-E2
+## R41.2
 
 Record before 2026-12-18: (induced, from parent R188)
 
-## R41-E3
+## R41.3
 
 Record before 2026-12-18: (induced, from src/sdd/save-facts.ts saveFacts)
 
-## R42-E1
+## R42.1
 
 Record before 2026-12-18: (induced, from mapping.md R42)
 
-## R43-E1
+## R43.1
 
 Record before 2026-12-18: (induced, from mapping.md R43)
 
-## R43-E2
+## R43.2
 
 Record before 2026-12-18: (induced, from src/sdd/save-facts.ts saveFacts)
 
-## R44-E1
+## R44.1
 
 Record before 2026-12-18: (induced, from mapping.md R44)
 
-## R45-E1
+## R45.1
 
 Record before 2026-12-18: (induced, from mapping.md R45)
 
-## R45-E2
+## R45.2
 
 Record before 2026-12-18: (induced, from parent R188)
 
-## R46-E1
+## R46.1
 
 Record before 2026-12-18: (induced, from mapping.md R46)
 
-## R47-E1
+## R47.1
 
 Record before 2026-12-18: (induced, from mapping.md R47)
 
-## R47-E2
+## R47.2
 
 Record before 2026-12-18: (induced, from parent R188)
 
-## R47-E3
+## R47.3
 
 Record before 2026-12-18: (induced, from src/verdicts/read.ts knownIssues)
 
-## R48-E1
+## R48.1
 
 Record before 2026-12-18: (induced, from mapping.md R48)
 
-## R49-E1
+## R49.1
 
 Record before 2026-12-18: (induced, from mapping.md R49)
 
-## R50-E1
+## R50.1
 
 Record before 2026-12-18: (induced, from mapping.md R50)
 
-## R51-E1
+## R51.1
 
 Record before 2026-12-18: (induced, from mapping.md R51)
 
-## R51-E2
+## R51.2
 
 Record before 2026-12-18: (induced, from parent R188)
 
-## R51-E3
+## R51.3
 
 Record before 2026-12-18: (induced, from src/sdd/save-facts.ts saveFacts)
 
-## R52-E1
+## R52.1
 
 Record before 2026-12-18: (induced, from mapping.md R52)

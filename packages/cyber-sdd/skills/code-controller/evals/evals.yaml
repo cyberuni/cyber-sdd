@@ -638,7 +638,7 @@ outcome:
     checks:
       C25:
         - script: |-
-            new=$(grep -oE 'ail id: [^ ;>]+' .agents/spec/archive/realization.md | sed 's/^ail id: //' | grep -vxE 'R1-E1|R2-E1|R4-E1')
+            new=$(grep -oE 'ail id: [^ ;>]+' .agents/spec/archive/realization.md | sed 's/^ail id: //' | grep -vxE 'R1\.1|R2\.1|R4\.1')
             test -n "$new" || { echo "realization.md gained no edge"; exit 1; }
             for id in $new; do
               grep -qxF "## $id" .agents/spec/archive/changes.md || { echo "$id has no record entry"; exit 1; }

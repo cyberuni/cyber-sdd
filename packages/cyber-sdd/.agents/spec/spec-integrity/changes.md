@@ -5876,6 +5876,8 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-move.ts`, built in commit 9cfb049f.
 
+The Architect of 2026-12-20, from the Council's answer cyber-sdd#304 Q28 O52 (R415 now carries a folder's files that are not Markdown): `spec-move.test.ts#E19`, which held R543.1 and asserted a refusal, is named here too, since it is the test that asserts the files move with the folder. Edge line written by hand.
+
 ## R416.1
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-move.ts`, built in commit 9cfb049f.
@@ -6057,6 +6059,8 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 ## R461.1
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-move.ts`, built in commit 9cfb049f.
+
+The Architect of 2026-12-20, from the Council's answer cyber-sdd#304 Q28 O52 (R461 now rewrites each path that names a file the folder holds): `spec-move.test.ts#E19` is named here too; the Builder may split the paths of a design spec's non-Markdown file into a criterion of its own and cite it here. Edge line written by hand.
 
 ## R462.1
 
@@ -6365,6 +6369,12 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 ## R498.5
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/refwrite.ts`, built in commit 4f703480.
+
+## R498.6
+
+Induced by the Architect of 2026-12-20, from the Council's answer Council 2026-12-20 CQ4 O65 (a key collision makes the command refuse and name the entries, never add a number): the edge into `src/spec/spec-move.ts`, which derives a key through `deriveKey` when a move adds an `imports:` entry. No test is named yet: the Builder adds the test that asserts the refusal when it revises `spec-move.spec.md`. Edge line written by hand.
+
+The Architect of 2026-12-20: the decision this edge carries out is recorded in its annotation. Updated through the command: added sdd.decided-by Council 2026-12-20 CQ4; added sdd.decided-by Council 2026-12-20 O65.
 
 ## R499.1
 
@@ -6983,3 +6993,15 @@ Judge round 36 F5, F6, and F9: the table-row clause reads that the first cell of
 Judge round 35 F9: R546 holds the declaring positions and forms split out of R532; the edge that reads the labels is R532.2's, repeated for it.
 
 Judge round 36 F10: R546.1 keeps the declaring-position tests (`labels.test.ts#E2` to `#E5`: heading, table row, list item, paragraph, follower, fenced code), and the opt-in test E1 stays with R532.2, so the two edges no longer repeat each other. E2 also names the label's form and cannot be split, so it stays with the position it tests. The edge cites the code file by its path, as its sibling edges do, not through the key `labels` (the command writes the key form, so the path was set by hand). Updated through the command: text.
+
+## R546.2
+
+Induced by the Architect of 2026-12-20, from R546 (a bare label declares nothing, so the group heading `### UC18` under `## Criteria` declares no second item): the edge from the duplicate check (`integrity.ts`) into `labels.ts`, whose declared labels it counts. The test is `integrity.test.ts#E5`, which the Builder revises. Edge line written by hand.
+
+The Architect of 2026-12-20: the decision this edge carries out is recorded in its annotation. Updated through the command: added sdd.decided-by Council 2026-12-20 CQ4; added sdd.decided-by Council 2026-12-20 O68.
+
+## R546.3
+
+Induced by the Architect of 2026-12-20, from R546 and root R199 (a use case heading is `### **UC<n>** (state) — title (actors)`, and the bare criteria group heading `### UC<n>` is a citation that V5 reads): the edge into `validate.ts`, whose V4 reads the bold heading and V5 the bare group heading. The test is `validate.test.ts#E4`, which the Builder revises, and the Builder adds the V5 test here. Edge line written by hand.
+
+The Architect of 2026-12-20: the decision this edge carries out is recorded in its annotation. Updated through the command: added sdd.decided-by Council 2026-12-20 CQ4; added sdd.decided-by Council 2026-12-20 O68.

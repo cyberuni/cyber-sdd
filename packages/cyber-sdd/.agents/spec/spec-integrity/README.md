@@ -467,11 +467,8 @@ This capability reads a project's spec set as a whole and holds its statements a
     <!-- ail sdd.from: G18, G22; sdd.decided-by: cyber-sdd#289 {Q386, O708, Q363, O680, Q388, O715, F274, F309}, Council 2026-12-19 -->
   - **UC27.11** (induced) a spec file is marked to be removed (UC27.9). The check reads the mark from the file's `metadata.sdd.removing` and reports the file as a warning with each entry and citer that remains, or as ready for the second removal when none remains, as UC23.16 reports a marked statement, and the warning by itself leaves the check's outcome valid; a command refuses to add a reference to a statement of it, or an entry that names it, as UC18.9 and UC20.9 refuse for a marked statement; and the command removes the mark when the agent directs it, as UC21.14 does for a statement, the file keeping its statements, entries, and citers; and a design spec marked to be removed is not recorded ready, as a design spec that holds a marked statement is not (UC23.16).
     <!-- ail sdd.from: G18, G22, UC23.16, UC21.14, UC18.9; sdd.decided-by: cyber-sdd#289 {Q386, O708, F270}, cyber-sdd#304 {Q24, O44} -->
-  - **UC27.12** (approved) the spec file the agent asks to remove is the project's root design spec. The command refuses, names it, and changes no file (R545).
+  - **UC27.12** (approved) the spec file the agent asks to remove is the project's root design spec. The command refuses, names it, and changes no file (R547).
     <!-- ail sdd.from: G18, G22; sdd.decided-by: cyber-sdd#304 {Q26, O46} -->
-
-- **R545** (approved) when the spec file an agent asks to remove through the command is the project's root design spec, the command refuses, names it, and changes no file, as R417 refuses to move its folder; it refuses before it checks R418 or R494, so whatever those hold, it is the same refusal.
-  <!-- ail sdd.from: UC27.12, R417; sdd.decided-by: cyber-sdd#304 {Q26, O46}; sdd.serves: G18, G22 -->
 
 ### **UC29** (induced) — Bring the registry up to date before a command (A8)
 <!-- ail sdd.from: G23, G18; sdd.decided-by: cyber-sdd#289 {Q294, O536, Q295, O520, Q298, O527}; sdd.serves: G23, G18 -->
@@ -962,6 +959,8 @@ This capability reads a project's spec set as a whole and holds its statements a
   <!-- ail sdd.from: UC27.10; sdd.decided-by: cyber-sdd#289 {Q386, O708, Q363, O680, Q388, O715, F274, F309}, Council 2026-12-19; sdd.serves: G18, G22 -->
 - **R496** (induced) while a spec file is marked to be removed (R494), the check reads the mark from its `metadata.sdd.removing`, the only front-matter key it reads besides `metadata.ail`, and reports it as a warning with each entry and citer that remains, or as ready for the second removal when none remains, as R410 reports a marked statement, and the warning by itself does not make the check's outcome not valid; a command asked to add a reference to a statement of it, or an entry that names it, refuses, names the file and its mark, and changes no file, as R412 refuses for a marked statement; and when the agent directs the command to keep the file, the command removes the mark, as R408 does, and the file keeps its statements, entries, and citers; and a design spec marked to be removed is not recorded ready: the readiness check reports it not ready and names its mark, as R411 says for a design spec that holds a marked statement.
   <!-- ail sdd.from: UC27.11, R410, R412, R408, R411; sdd.decided-by: cyber-sdd#289 {Q386, O708, F270}, cyber-sdd#304 {Q24, O44}; sdd.serves: G18, G19, G22 -->
+- **R547** (approved) when the spec file an agent asks to remove through the command is the project's root design spec, the command refuses, names it, and changes no file, as R417 refuses to move its folder; it refuses before it checks R418 or R494, so whatever those hold, it is the same refusal.
+  <!-- ail sdd.from: UC27.12, R417; sdd.decided-by: cyber-sdd#304 {Q26, O46}; sdd.serves: G18, G22 -->
 
 ### UC29
 

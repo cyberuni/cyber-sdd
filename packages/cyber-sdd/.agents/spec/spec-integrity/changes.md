@@ -6986,15 +6986,7 @@ Judge round 35 F14: the comparison with the move command (R417) is dropped; R545
 
 Judge round 36 F8: R417 dropped from sdd.from; the text cites R545, and R545 holds the comparison with the move. Updated through the command: removed sdd.from R417.
 
-## R545
-
-Council 2026-12-20, cyber-sdd#304 Q26 O46: the command that removes a spec file always refuses the project's root design spec and names it, as R417 does for a move. Closes Q343.
-
-Judge round 35 F14: the text says the refusal comes before the checks of R418 and R494; "as it does for a move (R417)" is kept here only, and UC27.12 no longer repeats it. Updated through the command: text.
-
-Council 2026-12-20, cyber-sdd#304 Q26 (Q343), asked by an agent from unit 7j F3 (cyber-sdd#304 F76): the remove-spec command had no refusal for the project's root design spec, and the spec said nothing. The Council chose O46, and the refusal is written here and in UC27.12.
-
-Judge round 36 F8: the refusal is worded as R417's for a move of the root's folder, and as coming before the checks of R418 and R494, which it does not run. Updated through the command: text.
+Unit 9m (spec-integrity unit 9m): the text cites R547, which replaced R545 under `### UC27` (cyber-sdd#304 Q30 withdrawn). Updated through the command: text.
 
 ## R546
 
@@ -7025,3 +7017,10 @@ Induced by the Architect of 2026-12-20, from R546 and root R199 (a use case head
 The Architect of 2026-12-20: the decision this edge carries out is recorded in its annotation. Updated through the command: added sdd.decided-by Council 2026-12-20 CQ4; added sdd.decided-by Council 2026-12-20 O68.
 
 Build 9 unit 9f (2026-12-20): the edge gained `validate.test.ts#E24`, the criterion that V4 reads a use case heading with its bold ID and that a bare group heading under Criteria cites. Edge line written by hand.
+
+## R547.1
+Build 9 unit 9m (2026-12-20): edge into `spec-remove.ts`, R547 (which replaced R545 under `### UC27`), refusal of the root design spec built in unit 9a; test `spec-remove.test.ts#E22`. Edge line written hand.
+
+## R547
+
+Council 2026-12-20, cyber-sdd#304 Q30 (withdrawn): R545 stood in the Use cases section by mistake, under UC27 beside its extension UC27.12, where no trace reads it. This statement replaces it in the Criteria section under `### UC27`, with the same text, sources, and decisions (cyber-sdd#304 Q26 O46); R545 is removed with this one as its successor, so each statement that cited R545 cites this one.

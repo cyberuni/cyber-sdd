@@ -99,5 +99,5 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#{UC27.4, R320, R397} -->
 - **E21** (induced) `rules.mjs remove-spec` of the `spec-controller` skill gives the result of `removeSpec` for the same input, printing it and exiting 0 for a removal, a mark, or a keep, printing the refusal and exiting 1, and a wrong usage exits 2 (R342).
   <!-- ail sdd.from: spec-integrity#R342 -->
-- **E22** (induced) the root design spec, the one `.agents/spec/README.md` or `spec.md`, asked to be removed is refused before the nested design specs (R418) and the entries that name it (R494) are looked at, whatever they hold, the refusal names it, and no file changes (UC27.12, R545).
-  <!-- ail sdd.from: spec-integrity#{UC27.12, R545} -->
+- **E22** (induced) the root design spec, the one `.agents/spec/README.md` or `spec.md`, asked to be removed is refused before the nested design specs (R418) and the entries that name it (R494) are looked at, whatever they hold, the refusal names it, and no file changes (UC27.12, R547).
+  <!-- ail sdd.from: spec-integrity#{UC27.12, R547} -->

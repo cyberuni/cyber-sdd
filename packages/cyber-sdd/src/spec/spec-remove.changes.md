@@ -95,3 +95,7 @@ Source: spec-integrity R342 (in the states the design spec holds them), unit 7j 
 ## E22
 
 Source: spec-integrity UC27.12, R545 (cyber-sdd#304 Q26 O46), build 9 unit 9a. Induced from src/spec/spec-remove.ts.
+
+Council 2026-12-20, cyber-sdd#304 Q30 (withdrawn): R545 is removed and R547 replaces it under `### UC27` in Criteria; each statement that cited R545 cites R547. R545 was removed through the command and replaced by .agents/spec/spec-integrity/README.md#R547: sdd.from spec-integrity#R545 became spec-integrity#R547.
+
+Unit 9m (spec-integrity unit 9m): the text cites R547, which replaced R545 under `### UC27`. Updated through the command: text.

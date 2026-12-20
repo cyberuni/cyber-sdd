@@ -454,7 +454,7 @@ describe('the skill script (R342)', () => {
 	})
 })
 
-describe('the root design spec (UC27.12, R545)', () => {
+describe('the root design spec (UC27.12, R547)', () => {
 	it('E22: the root design spec is refused, named, and nothing changes, before the nested design specs (R418) and the entries that name it (R494) are looked at', () => {
 		// The fixture's root holds nested design specs (R418 would refuse) and alpha, beta, and gamma name it as `project-spec` (R494 would mark).
 		const r = refused(ROOT)

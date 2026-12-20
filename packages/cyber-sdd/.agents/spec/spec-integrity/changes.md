@@ -2982,6 +2982,8 @@ Council 2026-12-19, cyber-sdd#289 Q372 O682, the Council's words: "Let's work on
 
 On cyber-sdd#289 F250, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: the item removed is the one naming the same statement or the same range as written.
 
+Judge round 32 (cyber-sdd#304 F49), agent-settled, following cyber-sdd#304 Q12 O32: a hyphen range the agent gives is read as its `..` form first (R490) before it is matched as the same range, as R312 and R348 already read it for adding. An agent revised this.
+
 ## UC24.17
 
 Council 2026-12-19, cyber-sdd#289 Q353 O643, with cyber-sdd#289 Q355, Q357, Q360, and Q361. The Council's words: on Q355, "folder path from the project spec folder (`.agents/spec/a/b/` -> `a/b#UC1`)."; on Q360, "they are still valid. What I mean is when adding reference, we write it consistently." and "relative path are valid. short names need to be resolvable, parent is invalid."; on Q361, "parent can be a key name." Read as: a command writes a reference in one form only, `<folder path>#<ID>` for an item of another design spec, `<key>#<ID>` in a functional spec, `#<ID>` for the root design spec, and a bare ID for the citing file's own; on read, a relative path stays valid, a short name is valid while it names one design spec, and the built-in `parent#<ID>` is invalid; `parent` can still be a key a functional spec declares. Q360 corrects Q357's "mark is invalid, the agent should fix the reference": a valid read form is not reported. This supersedes, for writes, the relative and short write forms of cyber-sdd#289 Q331 and cyber-sdd#289 Q316 O567, and cyber-sdd#289 Q345 O628. An agent placed this, as a subagent, from those decisions, to check G21 and G18.
@@ -3164,6 +3166,8 @@ Council 2026-12-19, cyber-sdd#289 F240, on the Council's instruction of 2026-12-
 
 On cyber-sdd#289 F250, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: a range that a range of the list covers in whole or in part, and that the list does not hold as written, as `R2..R3` from `R1..R5`, is refused as an ID is.
 
+Judge round 32 (cyber-sdd#304 F49), agent-settled, following cyber-sdd#304 Q12 O32 and F47: a hyphen range the agent gives is read as its `..` form first, so removing `R1-R5` from a list holding `R1..R5` removes that range, and `R2-R3` is refused as `R2..R3` is. An agent revised this.
+
 ## UC24.18
 
 Council 2026-12-19, cyber-sdd#289 Q372 O682, the Council's words: "Let's work on that syntax to eliminate any ambiguity." and "O682 grouped, import-style (Recommended)". An agent placed this (approved), as a subagent, as an extension of UC24 that places the decision: a qualifier over a braced group qualifies each member, a qualifier covers the one ID or the group after it and nothing beyond, a bare ID is local wherever it sits, and a decision or issue item qualifies nothing. It replaces UC24.2. On cyber-sdd#289 F241, a range of another file is written in a group, as `session#{R1..R5}`, and `session#R1..R5` and `/#K1../#K11` are no form (an agent's choice), superseding cyber-sdd#289 Q370 O672.
@@ -3253,6 +3257,8 @@ Council 2026-12-19, cyber-sdd#289 F240, on the Council's instruction of 2026-12-
 Council 2026-12-19, cyber-sdd#289 F240, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, from UC20.12.
 
 On cyber-sdd#289 F250, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: a range the list covers in whole or in part and does not hold as written, as `R2..R3` from `R1..R5`, is refused as an ID is.
+
+Judge round 32 (cyber-sdd#304 F49), agent-settled, following cyber-sdd#304 Q12 O32: a hyphen range the agent gives is read as its `..` form first (R490), so `R2-R3` is refused as `R2..R3` is, and `R1-R5` is that range and is not refused. An agent revised this.
 
 ## UC20.13
 

@@ -1924,6 +1924,8 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q324 O583 and cyber-sdd#289 Q3
 
 Council 2026-12-20, cyber-sdd#304 Q20, the Council's words: "q20: ok". The question: "`sdd.removing` holds a short reason, such as `sdd.removing: replaced by R540`, rather than a fixed word." An agent revised this, as a subagent, to agree with R405.
 
+Judge finding cyber-sdd#304 F12 (the round on 208c3583), settled by the agent. An agent revised this, as a subagent, to drop the reason clause: a hand removal has no mark to hold a reason, and the registry carries the mark as before. It stays approved.
+
 ## R394
 
 Council 2026-12-19, cyber-sdd#289 Q294 O536 and cyber-sdd#289 Q298 O527: a command first writes the files' state into the registry when they and the registry differ and the files hold no invalid reference, retiring each ID the registry held that the files no longer hold (which also answers cyber-sdd#289 F157), then goes on. An agent placed this, as a subagent, from UC29, to check G23 and G18.
@@ -2035,6 +2037,8 @@ Council 2026-12-19, cyber-sdd#289 Q324 O583: "q324: ok." Read as: a statement re
 Approved by the Council 2026-12-19, cyber-sdd#289 Q324 O583 and cyber-sdd#289 Q326 O587.
 
 Council 2026-12-20, cyber-sdd#304 Q20, the Council's words: "q20: ok". The question: "`sdd.removing` holds a short reason, such as `sdd.removing: replaced by R540`, rather than a fixed word." An agent revised this, as a subagent: the registry keeps the reason its mark held, as the marker `sdd.removing` of R406 carries it. It stays approved.
+
+Judge finding cyber-sdd#304 F12 (the round on 208c3583), settled by the agent. An agent revised this, as a subagent, to drop the reason clause: it was an inference with no Council words, and the registry carries the mark as before. It stays approved.
 
 ## UC21.12
 
@@ -2276,6 +2280,8 @@ Council 2026-12-20, cyber-sdd#304 Q5 O18, the Council's words: "q5: o18 is fine,
 
 Judge round 27 finding cyber-sdd#304 F28, settled by the agent. An agent revised this, as a subagent, so a path to a file that is not a spec, not only a file of a research dossier, names a list identifier: the dossier stays the example. A file that does not opt in resolves to no item (UC24.38, R534).
 
+Judge finding cyber-sdd#304 F13 (the round on 208c3583), settled by the agent. An agent revised this, as a subagent, so the scope is a file that is not a spec or a file that does not opt in, as R534 covers any file that does not opt in. It stays approved.
+
 ## UC24.11
 
 An agent placed this (assumed), as a subagent, as a path of UC24, on cyber-sdd#289 Q319, the Council's words: "that's not true. The parent and child is a connection.", and on cyber-sdd#289 Q331: a spec at any depth can cite the root and each spec between, with no root path form, and with the project read as a whole a bare ID resolves to the one item of the tree that holds it, IDs being unique there (cyber-sdd#289 Q315 O565). Whether a sibling's item resolves too is open as Q332, with O597 written. It is assumed.
@@ -2507,6 +2513,8 @@ Council 2026-12-20, cyber-sdd#289 Q454 O871, which settles judge finding cyber-s
 On judge finding cyber-sdd#304 F2 (round 22, on b3d0ca39), settled by the agent, on the Council's cyber-sdd#289 Q432 O816 and Q433 O821. An agent revised this, as a subagent: the rule that the part before the `#` is a key the file's `implements:` or `imports:` declares holds for an item outside a `sdd.decided-by` list, and in a `sdd.decided-by` list the key is one the file's `sources:` declares (UC24.24), so an item such as `research#D8` resolves, as R472 already told the two cases apart. It stays approved.
 
 Council 2026-12-20, cyber-sdd#304 Q5 O18, the Council's words: "q5: o18 is fine, except the file can be (should be?) opted in with the metadata in the frontmatter." An agent revised this, as a subagent: the item of a file that is not a spec named by a list identifier is no longer "the item of that ID", which the spec left undefined; it cites the list identifier (UC24.38), which a file that opts in declares. The rest of the statement is unchanged. It stays approved.
+
+Judge finding cyber-sdd#304 F13 (the round on 208c3583), settled by the agent. An agent revised this, as a subagent, so the scope is a file that is not a spec or a file that does not opt in, as R534 covers any file that does not opt in. It stays approved.
 
 ## UC24.13
 
@@ -3326,6 +3334,8 @@ Council 2026-12-20, cyber-sdd#304 Q15 O38, the Council's words: "Q15: o38." An a
 
 Council 2026-12-20, cyber-sdd#304 Q16 P1, the Council's words: "q16: yes". An agent revised this, as a subagent, to agree with R490: a range covers IDs of one file that opts in, a spec file or not, and works over list identifiers as over statement IDs.
 
+Judge finding cyber-sdd#304 F14, F15 (the round on 208c3583), settled by the agent. An agent revised this, as a subagent, to drop the repeated clause and cite R490 for a range over list identifiers, which holds F15's rules. It stays approved.
+
 ## UC27.9
 
 Council 2026-12-19, cyber-sdd#289 Q386 O708, the Council's words: "O708 yes. But we probably need the same `to-be-removed` approach so that the agent can make the necessary adjustments." An agent placed this (approved), as a subagent, as a path of UC27 that places the decision, on judge finding cyber-sdd#289 F254: the first removal of a file an entry names marks it and names each entry and citer.
@@ -3333,6 +3343,8 @@ Council 2026-12-19, cyber-sdd#289 Q386 O708, the Council's words: "O708 yes. But
 On judge finding cyber-sdd#289 F274, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: the records removed with the spec file (its changes, realization, and verdict files, whose `implements:` names it) do not count as another file naming it, so removing a design spec is not marked for its own realization alone. The change keeps the outcome the Council approved for every other file.
 
 On judge finding cyber-sdd#289 F309 (round 21, on 2507fbf3), settled by the agent, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: a `sources:` entry that names the file is handled as an `implements:` or `imports:` entry is; and, at the level of the spec's model, what holds the removal back is any item that cites through such an entry's key, `<key>#<ID>`, `<key>#{...}`, the key alone, or a `sdd.decided-by` item (UC32.2), not only a `<key>#<ID>` reference.
+
+Judge finding cyber-sdd#304 F16 (the round on 208c3583), settled by the agent. An agent revised this, as a subagent, so the removal mark of a spec file holds a short reason the agent gives, as a statement's mark does (R406). It stays approved.
 
 ## UC27.10
 
@@ -3368,6 +3380,10 @@ Council 2026-12-20, cyber-sdd#304 Q15 O38, the Council's words: "Q15: o38." An a
 
 Council 2026-12-20, cyber-sdd#304 Q16 P1, the Council's words: "q16: yes". An agent revised this, as a subagent: a range covers IDs of one file that opts in, a spec file or not, so a range over list identifiers, as `evidence#{E1..E5}`, resolves by the same rules as one over statement IDs; the clause that a range over the list identifiers of a file that is not a spec does not resolve is gone, with R481 and UC24.21. It stays approved.
 
+Judge finding cyber-sdd#304 F14, F15 (the round on 208c3583), settled by the agent. An agent revised this, as a subagent, (F14) to state once that a range over list identifiers covers the labels of a file that opts in, each label read as R533 says; (F15) to say that digits compare as written (`E1..E5` covers nothing of `E01..E05`), that the level counts dots in a dotted label (`D2.1..D2.3`), and, by the agent's choice since R490 was silent for statement IDs too, that a range covers the declared labels of that prefix and level between its ends, an undeclared number between them is covered by nothing and is no failure, and an undeclared end does not resolve. It stays approved.
+
+Judge finding cyber-sdd#304 F17, settled by the agent on cyber-sdd#304 Q16 P1 ("every AIL file declares its items through the one label reader, and ranges work in any AIL file"). An agent revised this, as a subagent, so the gap rule is stated once for every range, statement IDs included: a range covers the declared IDs of that prefix and level between its ends, an undeclared number between them is covered by nothing and is no failure, and an undeclared end does not resolve. It supersedes the list-identifier-only wording of cyber-sdd#304 F15. UC21.8, R318, and R331 already agree; no other statement changed. It stays approved.
+
 ## R491
 
 On cyber-sdd#289 F251, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, from UC24.18, UC23.10, UC33, and UC20.2, to check G19 and G21: `/session#{R42, R42}` is a duplicate, and formatting `/session#{R1..R5}, /session#R3` ends at `/session#{R1..R5}`, a group of one range keeping its braces since a qualified range is written only in braces (R481).
@@ -3391,6 +3407,8 @@ Council 2026-12-19, cyber-sdd#289 Q386 O708, the Council's words: "O708 yes. But
 On judge finding cyber-sdd#289 F274, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: the records removed with the file do not count as another file naming it.
 
 On judge finding cyber-sdd#289 F309 (round 21, on 2507fbf3), settled by the agent, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: a `sources:` entry that names the file is handled as an `implements:` or `imports:` entry is; and, at the level of the spec's model, what holds the removal back is any item that cites through such an entry's key (R466), not only a `<key>#<ID>` reference.
+
+Judge finding cyber-sdd#304 F16 (the round on 208c3583), settled by the agent. An agent revised this, as a subagent, so the removal mark of a spec file holds a short reason the agent gives, as a statement's mark does (R406). It stays approved.
 
 ## R495
 
@@ -3775,6 +3793,8 @@ Council 2026-12-20, cyber-sdd#304 F51, the Council's words: "F51: non-spec file 
 
 Council 2026-12-20, cyber-sdd#304 Q16 P1, the Council's words: "q16: yes". An agent revised this, as a subagent, to agree with R532 and R534: a file that is not a spec opts in as every file does, through `metadata.ail` in its front matter or, with no front matter, the comment line `<!-- ail 1.0 -->` before its first heading (spec#R284); the earlier exclusion of the comment line (cyber-sdd#304 Q13 O34) is reversed.
 
+Judge finding cyber-sdd#304 F13 (the round on 208c3583), settled by the agent. An agent revised this, as a subagent, so the scope is a file that is not a spec or a file that does not opt in, as R534 covers any file that does not opt in. It stays approved.
+
 ## UC34
 
 Council 2026-12-20, cyber-sdd#289 Q427 O819, superseding the agent choice O806, the Council's words: "o819. o818.", after "should `check` do check the URL? I originally say no because it may not be reachable. But maybe it is ok to check and fallback or record it si not proven/validated?" Read as O819. An agent placed this use case, as a subagent, from G19 and G21: the Trigger and the Success carry the Council's option and are approved; the Entry points and the Inputs, as UC23's, are induced.
@@ -3976,3 +3996,5 @@ Judge round 27 finding cyber-sdd#304 F30, F31, and F33, settled by the agent. An
 Council 2026-12-20, cyber-sdd#304 Q13 O34, the Council's words: "q13: o34." The Council's choice: a comment-line opt-in does not opt a file that is not a spec in. An agent revised this, as a subagent, so the criterion says a comment-line opt-in does not opt the file in and a file without front matter is not opted in (R532).
 
 Council 2026-12-20, cyber-sdd#304 Q16 P1, the Council's words: "q16: yes". An agent revised this, as a subagent, with R532: the rule covers a list identifier of any file that does not opt in, by either way of opting in (`metadata.ail` or the comment line, spec#R284), and no longer exempts a comment-line opt-in; it reverses cyber-sdd#304 Q13 O34 as R532 says. It stays approved.
+
+Judge finding cyber-sdd#304 F13 (the round on 208c3583), settled by the agent. An agent revised this, as a subagent, to say that for a spec file the missing opt-in is the validation failure of spec#R284, which the check reports once. It stays approved.

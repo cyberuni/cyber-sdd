@@ -28,7 +28,7 @@ Source: spec-integrity R385, R399 (approved by the Council), unit 4 of its build
 
 ## E6
 
-Source: spec-integrity R446, R503, R504, R507 (approved by the Council), unit 4 of its build. Induced from `src/spec/integrity.ts`, with its test `E6`.
+Source: spec-integrity R446, R503, R504, R507 (approved by the Council), unit 4 of its build. Revised: a file is declared once across `implements:` and `imports:` only, `sources:` not counted (spec-integrity R504/UC24.13/R507, approved; cyber-sdd#304 F77). Induced from `src/spec/integrity.ts`, with its test `E6`.
 
 ## E7
 

@@ -16,7 +16,7 @@ Source: spec-integrity R446 (approved by the Council), the criteria this piece c
 
 ## E3
 
-Source: spec-integrity R446 (approved by the Council), the criteria this piece carries. Induced from `src/spec/entries.ts`, with its test `E3`.
+Source: spec-integrity R446 (approved by the Council), the criteria this piece carries. Induced from `src/spec/entries.ts`, with its test `E3`. Revised: a file is declared once across `implements:` and `imports:` only (spec-integrity R504/UC24.13/R507, approved; cyber-sdd#304 F77).
 
 ## E4
 

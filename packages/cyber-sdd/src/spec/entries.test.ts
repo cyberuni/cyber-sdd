@@ -23,6 +23,8 @@ describe('the keyed records of a front matter (R446)', () => {
 		expect(twice.problems).toContainEqual({ kind: 'key-twice', key: 'a', records: ['implements', 'imports'] })
 		const file = readEntries('imports:\n  a: ./x.md\n  b: x.md\n')
 		expect(file.problems).toEqual([{ kind: 'file-twice', reference: 'x.md', keys: ['a', 'b'] }])
+		// R504, UC24.13: a `sources:` entry beside an `implements:` or `imports:` entry for one file is no problem.
+		expect(readEntries('imports:\n  a: ./x.md\nsources:\n  b: x.md\n').problems).toEqual([])
 	})
 	it('E4: an entry that is no string is a problem, and is no key', () => {
 		const e = readEntries('imports:\n  a: 5\n')

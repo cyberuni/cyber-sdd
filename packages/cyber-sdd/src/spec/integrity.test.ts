@@ -130,6 +130,11 @@ describe('the findings of the spec reference graph for one file (spec-integrity 
 		expect(m.find((x) => x.includes('declared under'))).toContain('R504')
 		expect(r.failures.map((f) => f.line)).toEqual([3, 5, 7])
 	})
+	it('E6: a sources: entry for a file imports: declares is no failure (R504, UC24.13)', () => {
+		put('src/c.md', 'x\n')
+		const r = run(FN, fn('imports:\n  c: ./c.md\nsources:\n  c-notes: ./c.md\n', stmt('E1')))
+		expect(r.failures).toEqual([])
+	})
 	it('E7: an entry whose path names no file, and a child that implements its parent, are records failures', () => {
 		const r = run(FN, fn('imports:\n  gone: ./missing.md\n  site: https://example.com/x\n', stmt('E1')))
 		expect(r.failures).toHaveLength(1)

@@ -42,7 +42,7 @@ flowchart TD
   <!-- ail id: E1; sdd.from: src/spec/entries.ts, ../../.agents/spec/spec-integrity/README.md#R446 -->
 - E2 (induced) a key is 1 to 64 lowercase letters, digits, and hyphens, not beginning or ending in `-`, with no `--`; any other key is a problem and is no key.
   <!-- ail id: E2; sdd.from: src/spec/entries.ts, ../../.agents/spec/spec-integrity/README.md#R446 -->
-- E3 (induced) a key declared in two records of one file, and a file declared under two keys, are each a problem the reader returns; the reader reports nothing itself.
+- E3 (induced) a key declared in two records of one file, and a file declared under two keys of `implements:` and `imports:` (`sources:` is not counted), are each a problem the reader returns; the reader reports nothing itself.
   <!-- ail id: E3; sdd.from: src/spec/entries.ts, ../../.agents/spec/spec-integrity/README.md#R446 -->
 - E4 (induced) an entry whose value is no string, or is empty, is a problem and declares no key.
   <!-- ail id: E4; sdd.from: src/spec/entries.ts, ../../.agents/spec/spec-integrity/README.md#R446 -->

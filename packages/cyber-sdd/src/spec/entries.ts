@@ -56,7 +56,8 @@ export function readEntries(front: string | undefined): Entries {
 	}
 	for (const [key, records] of seen) if (records.length > 1) problems.push({ kind: 'key-twice', key, records })
 	const byFile = new Map<string, string[]>()
-	for (const record of RECORDS)
+	// R504, UC24.13: a file is declared once across `implements:` and `imports:`; `sources:` is not counted.
+	for (const record of ['implements', 'imports'] as const)
 		for (const [key, ref] of maps[record]) byFile.set(normalize(ref), [...(byFile.get(normalize(ref)) ?? []), key])
 	for (const [reference, keys] of byFile) if (keys.length > 1) problems.push({ kind: 'file-twice', reference, keys })
 	return { ...maps, problems }

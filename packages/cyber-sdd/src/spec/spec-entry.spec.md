@@ -71,7 +71,7 @@ flowchart TD
   <!-- ail id: E6; sdd.from: spec-integrity#UC32.5, spec-integrity#R469, spec-integrity#R500, spec-integrity#R517 -->
 - E7 (induced) an `implements:` entry names a spec file and is refused for any other file, while an `imports:` or `sources:` entry may name any file (UC32.5, R446, R507).
   <!-- ail id: E7; sdd.from: spec-integrity#UC32.5, spec-integrity#R446, spec-integrity#R507 -->
-- E8 (induced) an entry whose file either record already declares, under any key, in any form of reference, is refused, the entry that declares it named, and no file is changed (UC32.9, R504).
+- E8 (induced) an entry added to `implements:` or `imports:` whose file either of those records already declares, under any key, in any form of reference, is refused, the entry that declares it named, and no file is changed; an entry for a file only `sources:` declares, or a `sources:` entry for a file the others declare, is added (UC32.9, R504).
   <!-- ail id: E8; sdd.from: spec-integrity#UC32.9, spec-integrity#R504 -->
 - E9 (induced) a child design spec's entry for its parent is added to its `imports:`, and added to or moved to its `implements:` is refused, the entry named, and no file is changed (UC24.29, R509).
   <!-- ail id: E9; sdd.from: spec-integrity#UC24.29, spec-integrity#R509 -->

@@ -36,7 +36,7 @@ Source: spec-integrity UC32.5, R446, R507 (in the states the design spec holds t
 
 ## E8
 
-Source: spec-integrity UC32.9, R504 (in the states the design spec holds them), unit 7f of its build. Induced from `src/spec/spec-entry.ts`, with its test `E8`.
+Source: spec-integrity UC32.9, R504 (in the states the design spec holds them), unit 7f of its build. Revised: a file is declared once across `implements:` and `imports:` only, `sources:` not counted (spec-integrity R504/UC24.13/R507, approved; cyber-sdd#304 F77). Induced from `src/spec/spec-entry.ts`, with its test `E8`.
 
 ## E9
 

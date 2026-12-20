@@ -158,13 +158,20 @@ describe('add an entry (spec-integrity UC32, R465, R467, R498)', () => {
 		})
 		valid()
 	})
-	it('E8: a file either record already declares, under any key, is refused, the entry that declares it named, and no file is changed (UC32.9, R504)', () => {
+	it('E8: a file `implements:` or `imports:` already declares, under any key, is refused, the entry that declares it named, and no file is changed (UC32.9, R504)', () => {
 		const r = refused({ action: 'add', into: 'imports', reference: './lib.spec.md', key: 'again' })
 		expect(r).toMatchObject({ reason: 'duplicate-file', item: 'lib: ./lib.spec.md' })
 		expect(refused({ action: 'add', into: 'implements', reference: 'lib.spec.md', key: 'again' }).reason).toBe(
 			'duplicate-file',
 		)
-		expect(refused({ action: 'add', into: 'sources', reference: REPO, key: 'again' }).reason).toBe('duplicate-file')
+		// R504, UC24.13: `sources:` is no record a file is declared once across, in either direction.
+		expect(done({ action: 'add', into: 'sources', reference: './lib.spec.md', key: 'lib-source' })).toMatchObject({
+			record: 'sources',
+		})
+		expect(done({ action: 'add', into: 'imports', reference: REPO, key: 'repo-import' })).toMatchObject({
+			record: 'imports',
+		})
+		valid()
 	})
 	it('E9: a child design spec’s entry for its parent is added to imports: and never to implements:, added or moved (UC32.8, R509)', () => {
 		put('.agents/spec/feat/spec.md', spec(''))

@@ -21,6 +21,8 @@ import { rewriteCite } from './rewrite-cites.js'
 import type { Edit, WriteOptions } from './write.js'
 
 const RECORDS = ['implements', 'imports', 'sources'] as const
+/** The records a file is declared once across (R504, UC24.13): `sources:` is not one of them. */
+const FILE_RECORDS = ['implements', 'imports'] as const
 
 export type EntryChange =
 	/** Adds an entry to a record: its reference, a path read from the spec file's folder or a URL, and its key, or none for the command to derive (R498). */
@@ -185,16 +187,17 @@ export function changeEntry(root: string, input: EntryInput, options: WriteOptio
 				return refuse('not-spec', `${ref} is no spec file, which an implements: entry names, so nothing was written`, {
 					item: ref,
 				})
-			// UC32.9: the file is declared already, under any key.
-			for (const r of RECORDS)
-				for (const [k, other] of entries[r]) {
-					if (!isUrl(other) && targetOf(other) === target)
-						return refuse(
-							'duplicate-file',
-							`${ref} is declared in ${rel} already (${r}: ${k}: ${other}), and a file is declared once (R504), so nothing was written`,
-							{ item: `${k}: ${other}` },
-						)
-				}
+			// UC32.9: the file is declared already in `implements:` or `imports:`, under any key.
+			for (const r of FILE_RECORDS)
+				if (into !== 'sources')
+					for (const [k, other] of entries[r]) {
+						if (!isUrl(other) && targetOf(other) === target)
+							return refuse(
+								'duplicate-file',
+								`${ref} is declared in ${rel} already (${r}: ${k}: ${other}), and a file is declared once (R504), so nothing was written`,
+								{ item: `${k}: ${other}` },
+							)
+					}
 			// R509: a design spec's entry for its parent is not added to its `implements:`.
 			if (into === 'implements' && namesParent(abs, ref, reading.fs.isFile))
 				return refuse(
@@ -203,14 +206,15 @@ export function changeEntry(root: string, input: EntryInput, options: WriteOptio
 					{ item: ref },
 				)
 		} else
-			for (const r of RECORDS)
-				for (const [k, other] of entries[r])
-					if (other === ref)
-						return refuse(
-							'duplicate-file',
-							`${ref} is declared in ${rel} already (${r}: ${k}: ${other}), and a file is declared once (R504), so nothing was written`,
-							{ item: `${k}: ${other}` },
-						)
+			for (const r of FILE_RECORDS)
+				if (into !== 'sources')
+					for (const [k, other] of entries[r])
+						if (other === ref)
+							return refuse(
+								'duplicate-file',
+								`${ref} is declared in ${rel} already (${r}: ${k}: ${other}), and a file is declared once (R504), so nothing was written`,
+								{ item: `${k}: ${other}` },
+							)
 		derived = input.key === undefined
 		key = input.key ?? deriveKey(isUrl(ref) ? { url: ref } : { file: targetOf(ref), root: base }, taken)
 		const next = addEntry(before, into, key, ref)

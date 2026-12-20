@@ -195,19 +195,19 @@ flowchart TD
 ### Calls
 
 - **E3** (directed) an Ask sends an intent and returns what it implies for the set, and whether the set already holds it.
-  <!-- ail sdd.from: project-spec#R70 -->
+  <!-- ail sdd.from: project-spec#R70; sdd.decided-by: Council {Q62, O45} -->
 - **E4** (directed) a Write sends the intent and references to the criteria above, and returns
   what was written. A Write may also carry a design criterion's verdict as `code-controller` returned it, which `spec-controller` records (E111).
-  <!-- ail sdd.from: project-spec#R70 -->
+  <!-- ail sdd.from: project-spec#R70; sdd.decided-by: Council {Q62, O45} -->
 - **E5** (directed) a Reconcile sends a change that landed, and returns what was kept, changed, and
   added.
-  <!-- ail sdd.from: project-spec#R70 -->
+  <!-- ail sdd.from: project-spec#R70; sdd.decided-by: Council {Q62, O45} -->
 
 (induced) A call carries intent and references to criteria, never the criteria's text; within one session, a call is loading
 the controller's skill, or briefing a subagent, with that shape; the call's text starts
 with its shape and a colon, `Ask:`, `Write:`, or `Reconcile:`. A return may carry
 statement text, as E15 routes it.
-  <!-- ail sdd.from: project-spec#R70 -->
+  <!-- ail sdd.from: project-spec#R70; sdd.decided-by: Council {Q62, O45} -->
 
 - **E115** (directed) the controller each call goes to is the skill the
   setting `sdd.controllers` names, `sdd:spec-controller` and `sdd:code-controller` by default, loaded by that name with the Skill
@@ -261,7 +261,7 @@ flowchart TD
 - **E12** (directed) the references to criteria
   `spec-controller` returns go down to `code-controller` in a Write, and a change that adds or changes criteria is followed through by
   the workflow already running it, down to the test runner; no other workflow is notified.
-  <!-- ail sdd.from: project-spec#R65; sdd.decided-by: Council 2026-11-30 {P26, Q77} -->
+  <!-- ail sdd.from: project-spec#R65; sdd.decided-by: Council 2026-11-30 {P26, Q77}, Council P31 -->
 - **E14** (directed) the verdicts `code-controller` returns, one per
   design criterion, go up as returned, as the Design criteria's verdicts section below says (E109 to E112).
   <!-- ail sdd.from: project-spec#R192; sdd.decided-by: Council 2026-12-03 {Q137, O136}, Council 2026-11-30 {P26, Q77} -->

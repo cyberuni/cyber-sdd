@@ -12,6 +12,8 @@ Record before 2026-12-18: (approved, Q48)
 
 Spec-integrity unit 8 (CQ1, the Council's rule O55 d): removed Q48 from sdd.from. No source names it, the statement's record entry gives no date, and no other record dates it. The record entry is kept. Updated through the command: removed sdd.from Q48.
 
+Restored a decision item the CQ1 pass removed for want of a date; the Council allows an undated Council source (2026-12-20). Updated through the command: added sdd.decided-by Council Q48.
+
 ## R3
 
 Record before 2026-12-18: (directed)
@@ -67,6 +69,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R201; added sdd.from project-spec#R202; removed sdd.from parent R201; removed sdd.from parent R202; removed sdd.from R202.
 
 Spec-integrity unit 8 (CQ1, the Council's rule O55 d): removed Q135 D16, D17 from sdd.from. No source names it, the statement's record entry gives no date, and no other record dates it. The record entry is kept. Updated through the command: removed sdd.from Q135 D16; removed sdd.from D17.
+
+Restored a decision item the CQ1 pass removed for want of a date; the Council allows an undated Council source (2026-12-20). Updated through the command: added sdd.decided-by cyber-sdd#289 Q135; added sdd.decided-by cyber-sdd#289 D16; added sdd.decided-by cyber-sdd#289 D17; sources entry cyber-sdd.
 
 ## Section: Skills
 

@@ -630,6 +630,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 Spec-integrity unit 8 (CQ1, Council rule O55 d): removed the item Q135 D15 from sdd.from. It names no source, its record entry names no date, and no other record dates it; the statement keeps cyber-sdd#289 Q135 O338. Updated through the command: removed sdd.from Q135 D15.
 
+Restored a decision item the CQ1 pass removed for want of a date; the Council allows an undated Council source (2026-12-20). Updated through the command: added sdd.decided-by cyber-sdd#289 D15.
+
 ## R279
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q65 O189, revised by the Council 2026-12-18, cyber-sdd#289 Q118 O301, revised by the Council 2026-12-18, cyber-sdd#289 Q125 O315, revised by the agent, cyber-sdd#289 round 16 J375; serves R199, K2; from UC*, G8, A4)
@@ -934,6 +936,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 Spec-integrity unit 8 (CQ1, the Council's rule O55 d): removed Q135 D12 from sdd.from. No source names it, the statement's record entry gives no date, and no other record dates it. The record entry is kept. Updated through the command: removed sdd.from Q135 D12.
 
+Restored a decision item the CQ1 pass removed for want of a date; the Council allows an undated Council source (2026-12-20). Updated through the command: added sdd.decided-by cyber-sdd#289 D12.
+
 ## R198
 
 Record before 2026-12-18: (directed, agent choice accepted, Q135 D13; serves R196; from UC*, G6, K9)
@@ -945,6 +949,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Update
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from evidence#F4; removed sdd.from ../../.research/deterministic-extraction/evidence.md F4.
 
 Spec-integrity unit 8 (CQ1, the Council's rule O55 d): removed Q135 D13 from sdd.from. No source names it, the statement's record entry gives no date, and no other record dates it. The record entry is kept. Updated through the command: removed sdd.from Q135 D13.
+
+Restored a decision item the CQ1 pass removed for want of a date; the Council allows an undated Council source (2026-12-20). Updated through the command: added sdd.decided-by cyber-sdd#289 D13.
 
 ## R201
 
@@ -958,6 +964,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 Spec-integrity unit 8 (CQ1, the Council's rule O55 d): removed Q135 D16 from sdd.from. No source names it, the statement's record entry gives no date, and no other record dates it. The record entry is kept. Updated through the command: removed sdd.from Q135 D16.
 
+Restored a decision item the CQ1 pass removed for want of a date; the Council allows an undated Council source (2026-12-20). Updated through the command: added sdd.decided-by cyber-sdd#289 D16.
+
 ## R202
 
 Record before 2026-12-18: (directed, agent choice accepted, Q135 D17; serves R184, R201; from UC*, G6, K9)
@@ -969,6 +977,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Update
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from evidence#F11; removed sdd.from ../../.research/deterministic-extraction/evidence.md F11.
 
 Spec-integrity unit 8 (CQ1, the Council's rule O55 d): removed Q135 D17 from sdd.from. No source names it, the statement's record entry gives no date, and no other record dates it. The record entry is kept. Updated through the command: removed sdd.from Q135 D17.
+
+Restored a decision item the CQ1 pass removed for want of a date; the Council allows an undated Council source (2026-12-20). Updated through the command: added sdd.decided-by cyber-sdd#289 D17.
 
 ## R203
 

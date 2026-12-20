@@ -686,7 +686,7 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   <!-- ail sdd.from: N10, UC*, G8, A4, evidence#F5; sdd.decided-by: Council 2026-12-03 {Q135, D14}, cyber-sdd#289 {Q64, O178, Q65, O189, Q86, O216, Q89, O222, J337, Q117, O303, J347, Q123, O311, J355, J366, Q133, O334, Q74, O203, Q135, O338}, Council 2026-12-20 {CQ4, O68}, cyber-sdd#304 Q27; sdd.serves: K1, R55 -->
 - **R200** (directed) A reference to a statement is a Markdown link or an ID
   citation, never a word match.
-  <!-- ail sdd.from: UC*, G8, A4, evidence#F8; sdd.decided-by: cyber-sdd#289 {Q135, O338}; sdd.serves: R191 -->
+  <!-- ail sdd.from: UC*, G8, A4, evidence#F8; sdd.decided-by: cyber-sdd#289 {Q135, O338, D15}; sdd.serves: R191 -->
 - **R279** (directed) A statement's state is always visible right after its ID, as `(approved)`, `(directed)`, `(tentative)`,
   `(assumed)`, or `(induced)`, and it is in no annotation key (R280 holds the annotation's keys). The
   state is a closed set at a fixed place, read by a fixed rule (K2).
@@ -820,19 +820,19 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
 - **R197** (directed) "Base" has three names, one for each of three
   commits: the change base is the last commit the work shares with trunk; the spec revision is the commit at which the spec
   last changed; the checkpoint commit is the commit a saved checkpoint records. A statement says which it means.
-  <!-- ail sdd.from: UC1.8, G6, evidence#F3; sdd.decided-by: cyber-sdd#289 {Q135, O338}; sdd.serves: R13 -->
+  <!-- ail sdd.from: UC1.8, G6, evidence#F3; sdd.decided-by: cyber-sdd#289 {Q135, O338, D12}; sdd.serves: R13 -->
 - **R198** (directed) A commit that revises a spec records in itself
   which spec and which statements it revised, in a form a script reads without judgment; the form is the one the
   evidence names.
-  <!-- ail sdd.from: UC*, G6, K9, evidence#F4; sdd.decided-by: cyber-sdd#289 {Q135, O338}; sdd.serves: R196 -->
+  <!-- ail sdd.from: UC*, G6, K9, evidence#F4; sdd.decided-by: cyber-sdd#289 {Q135, O338, D13}; sdd.serves: R196 -->
 - **R201** (directed) A verdict rule or command
   gives the same result for the same input whichever skill calls it.
-  <!-- ail sdd.from: UC*, G6, K9, evidence#F10; sdd.decided-by: cyber-sdd#289 {Q135, O338}; sdd.serves: R184 -->
+  <!-- ail sdd.from: UC*, G6, K9, evidence#F10; sdd.decided-by: cyber-sdd#289 {Q135, O338, D16}; sdd.serves: R184 -->
 - **R202** (directed) Each
   controller, `spec-controller` included, runs the verdict rules and commands it calls, the ones that record verdicts among them, itself,
   without calling another skill or controller; how they ship with it is
   [`skills/skills.spec.md`](../../skills/skills.spec.md) R11.
-  <!-- ail sdd.from: UC*, G6, K9, evidence#F11; sdd.decided-by: cyber-sdd#289 {Q135, O338}; sdd.serves: R184, R201 -->
+  <!-- ail sdd.from: UC*, G6, K9, evidence#F11; sdd.decided-by: cyber-sdd#289 {Q135, O338, D17}; sdd.serves: R184, R201 -->
 - **R203** (directed) A `flaky` base verdict is not already
   failing. The reruns R172 sets decide, run on the change's state at the gate: a criterion that fails on every rerun is
   charged to the change, and one whose reruns both pass and fail stays `flaky`, which does not pass the gate (R172).

@@ -10,6 +10,8 @@ implements:
   hone: ../.agents/spec/hone/README.md
   init: ../.agents/spec/init/README.md
   config: ../.agents/spec/config/README.md
+sources:
+  cyber-sdd: https://github.com/cyberuni/cyber-sdd
 metadata:
   ail: "1.0"
 ---
@@ -29,7 +31,7 @@ capability it serves.
 - **R2** (approved) the skills of `init` and `config` take the `<verb>-<plugin>` form, `init-sdd` and `config-sdd`,
   because a bare `/init` or `/config` collides with a harness built-in where skills carry no plugin prefix. No other
   skill takes it.
-  <!-- ail -->
+  <!-- ail sdd.decided-by: Council Q48 -->
 - **R3** (directed) a skill not yet built is a placeholder named as R1 and R2 say, so the name is fixed before its design
   spec is settled.
   <!-- ail -->
@@ -80,4 +82,4 @@ R4 is retired: the shared `reconcile` skill it named was dissolved into the cont
 - **R11** (directed) the verdict rules and commands the skills call share one source, the package's `src/`, not one
   per skill. Each skill that calls them ships its own `scripts/` folder, built from that source, so a script that
   records verdicts is the controller's own, `spec-controller`'s included.
-  <!-- ail sdd.from: project-spec#{R201, R202}; sdd.decided-by: Council 2026-12-13 {Q10, O18, J19} -->
+  <!-- ail sdd.from: project-spec#{R201, R202}; sdd.decided-by: Council 2026-12-13 {Q10, O18, J19}, cyber-sdd#289 {Q135, D16, D17} -->

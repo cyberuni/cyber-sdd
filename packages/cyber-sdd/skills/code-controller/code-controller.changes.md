@@ -396,11 +396,15 @@ Record before 2026-12-18: (approved, Q59, revised by the Council, F17 and O55)
 
 Spec-integrity unit 8 (CQ1, the Council's rule O55 d): removed Q59, F17, O55 from sdd.from. No source names it, the statement's record entry gives no date, and no other record dates it. The record entry is kept. Updated through the command: removed sdd.from Q59; removed sdd.from F17; removed sdd.from O55.
 
+Restored a decision item the CQ1 pass removed for want of a date; the Council allows an undated Council source (2026-12-20). Updated through the command: added sdd.decided-by Council Q59; added sdd.decided-by Council F17; added sdd.decided-by Council O55.
+
 ## E31
 
 Record before 2026-12-18: (approved, Q59, revised by the Council, F17 and O55)
 
 Spec-integrity unit 8 (CQ1, the Council's rule O55 d): removed Q59, F17, O55 from sdd.from. No source names it, the statement's record entry gives no date, and no other record dates it. The record entry is kept. Updated through the command: removed sdd.from Q59; removed sdd.from F17; removed sdd.from O55.
+
+Restored a decision item the CQ1 pass removed for want of a date; the Council allows an undated Council source (2026-12-20). Updated through the command: added sdd.decided-by Council Q59; added sdd.decided-by Council F17; added sdd.decided-by Council O55.
 
 ## E32
 
@@ -477,6 +481,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R13; added sdd.from project-spec#R196; removed sdd.from R13; removed sdd.from R196.
 
 Spec-integrity unit 8 (CQ1, the Council's rule O55 d): removed Q59, F17, O55 from sdd.from. No source names it, the statement's record entry gives no date, and no other record dates it. The record entry is kept. Updated through the command: removed sdd.from Q59; removed sdd.from F17; removed sdd.from O55.
+
+Restored a decision item the CQ1 pass removed for want of a date; the Council allows an undated Council source (2026-12-20). Updated through the command: added sdd.decided-by Council Q59; added sdd.decided-by Council F17; added sdd.decided-by Council O55.
 
 ## E40
 
@@ -901,6 +907,8 @@ Record before 2026-12-18: (directed, the Council 2026-12-09, parent R224, R239) 
 ## Section: Verdicts
 
 Record before 2026-12-18: (approved, Q59, revised by the Council, F17 and O55, from R229; and directed, the Council 2026-12-01, Q94, from parent R178) (directed, the Council 2026-12-08, Q168 O190, from parent R215) on the line "The record: one row per criterion beside the…"
+
+Restored a decision item the CQ1 pass removed for want of a date; the Council allows an undated Council source (2026-12-20). Updated through the command: added sdd.decided-by Council Q59; added sdd.decided-by Council F17; added sdd.decided-by Council O55.
 
 ## Section: Design criteria's verdicts
 

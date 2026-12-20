@@ -300,11 +300,15 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 Spec-integrity unit 8 (CQ1, the Council's rule O55 d): removed Q61 from sdd.from. No source names it, the statement's record entry gives no date, and no other record dates it. The record entry is kept. Updated through the command: removed sdd.from Q61.
 
+Restored a decision item the CQ1 pass removed for want of a date; the Council allows an undated Council source (2026-12-20). Updated through the command: added sdd.decided-by Council Q61.
+
 ## E7
 
 Record before 2026-12-18: (approved, Q61, from R94)
 
 Spec-integrity unit 8 (CQ1, the Council's rule O55 d): removed Q61 from sdd.from. No source names it, the statement's record entry gives no date, and no other record dates it. The record entry is kept. Updated through the command: removed sdd.from Q61.
+
+Restored a decision item the CQ1 pass removed for want of a date; the Council allows an undated Council source (2026-12-20). Updated through the command: added sdd.decided-by Council Q61.
 
 ## E11
 

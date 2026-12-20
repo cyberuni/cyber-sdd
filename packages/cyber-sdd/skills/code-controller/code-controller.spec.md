@@ -436,10 +436,10 @@ E54, E57, E58, E62, and E115 are decided before the other edges from `V`.
   <!-- ail sdd.from: project-spec#{R65, R68}; sdd.decided-by: Council 2026-11-30 {P26, Q77} -->
 - **E30** (approved) a `holds` that rests on unsettled
   statements names them in its row.
-  <!-- ail -->
+  <!-- ail sdd.decided-by: Council {Q59, F17, O55} -->
 - **E31** (approved) a `holds` on settled statements alone names
   none.
-  <!-- ail -->
+  <!-- ail sdd.decided-by: Council {Q59, F17, O55} -->
 - **E32** (directed) a failing deterministic test is its own
   evidence.
   <!-- ail sdd.from: project-spec#R68; sdd.decided-by: Council 2026-11-30 {P26, Q77} -->
@@ -462,7 +462,7 @@ E54, E57, E58, E62, and E115 are decided before the other edges from `V`.
   <!-- ail sdd.from: project-spec#{R13, K9}; sdd.decided-by: Council 2026-12-01 F16 -->
 - **E39** (approved) an eval reuses the verdict
   recorded at the base, a row that still stands there; a failing one makes the criterion known-failing.
-  <!-- ail sdd.from: project-spec#{R13, R196}; sdd.decided-by: Council 2026-12-01 F16 -->
+  <!-- ail sdd.from: project-spec#{R13, R196}; sdd.decided-by: Council 2026-12-01 F16, Council {Q59, F17, O55} -->
 - **E40** (approved) a base row that holds makes the criterion strained.
   <!-- ail sdd.from: project-spec#{R13, R196}; sdd.decided-by: Council 2026-12-01 F16 -->
 - **E41** (directed) an eval whose base row reads as
@@ -517,7 +517,7 @@ every input still hashes as recorded, whatever commits came since; otherwise the
 a row that records no hashes, as a row written by commit only did. A `declined` or `known-issue` row is the exception: it stands until its criterion's own statement changes,
 whatever happens to its code, its check, or its other inputs, so the row records the criterion's statement as an input
 of its own, `<spec file>#<ID>`, and `stale` reads that input alone (E115). E39 to E41 read it at the base.
-  <!-- ail sdd.from: project-spec#{R229, R178, R215}; sdd.decided-by: Council 2026-12-08 {Q168, O190}, Council 2026-12-01 Q94 -->
+  <!-- ail sdd.from: project-spec#{R229, R178, R215}; sdd.decided-by: Council 2026-12-08 {Q168, O190}, Council 2026-12-01 Q94, Council {Q59, F17, O55} -->
 
 ```mermaid
 flowchart TD

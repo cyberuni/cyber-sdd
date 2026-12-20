@@ -140,6 +140,8 @@ Spec-integrity unit 8 (CQ1, the Council's rule O55 d): removed Q62 O45 from sdd.
 
 Spec-integrity unit 8 (the Council's decision O60): the content of the table row that also declared this label (its returns column, "what it implies for its set, and whether the set already holds it") is merged into this statement, and the row is taken out of the table; the duplicate is followed up in cyberuni/cyber-sdd#307. Updated through the command: text.
 
+Restored a decision item the CQ1 pass removed for want of a date; the Council allows an undated Council source (2026-12-20). Updated through the command: added sdd.decided-by Council Q62; added sdd.decided-by Council O45.
+
 ## E4
 
 Record before 2026-12-18: (directed, Q62 O45, from R83, R119)
@@ -150,6 +152,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 Spec-integrity unit 8 (CQ1, the Council's rule O55 d): removed Q62 O45 from sdd.from. No source names it, the statement's record entry gives no date, and no other record dates it. The record entry is kept. Updated through the command: removed sdd.from Q62 O45.
 
+Restored a decision item the CQ1 pass removed for want of a date; the Council allows an undated Council source (2026-12-20). Updated through the command: added sdd.decided-by Council Q62; added sdd.decided-by Council O45.
+
 ## E5
 
 Record before 2026-12-18: (directed, Q62 O45, from R83)
@@ -159,6 +163,8 @@ R83 removed (succ-map): retired as prose by a8bc43e8; skills/feature/feature.spe
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R70; removed sdd.from parent R70.
 
 Spec-integrity unit 8 (CQ1, the Council's rule O55 d): removed Q62 O45 from sdd.from. No source names it, the statement's record entry gives no date, and no other record dates it. The record entry is kept. Updated through the command: removed sdd.from Q62 O45.
+
+Restored a decision item the CQ1 pass removed for want of a date; the Council allows an undated Council source (2026-12-20). Updated through the command: added sdd.decided-by Council Q62; added sdd.decided-by Council O45.
 
 ## E115
 
@@ -209,6 +215,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 Spec-integrity unit 8 (CQ1, the Council's rule O55 d): removed P31 from sdd.from. No source names it, the statement's record entry gives no date, and no other record dates it. The record entry is kept. Updated through the command: removed sdd.from P31.
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `P26`, `Q77` is named from the dated record: rule b: Q77 confirmed P26 on 2026-11-30 (R65 record); conflicting dates 11-30/12-01 resolved to the earliest record that quotes it. The only #289 sighting of P26 is a different, later decision (#289 created 2026-12-16), rule c: Q77 confirmed P26 on 2026-11-30 (R65 record); conflicting dates 11-30/12-01 resolved to the earliest record that quotes it. The only #289 sighting of P26 is a different, later decision (#289 created 2026-12-16). Updated through the command: removed sdd.from P26; removed sdd.from Q77; added sdd.decided-by Council 2026-11-30 P26; added sdd.decided-by Council 2026-11-30 Q77.
+
+Restored a decision item the CQ1 pass removed for want of a date; the Council allows an undated Council source (2026-12-20). Updated through the command: added sdd.decided-by Council P31.
 
 ## E14
 
@@ -607,6 +615,8 @@ Record before 2026-12-18: (directed, the Council 2026-12-08, Q177 O211; parent R
 ## Section: Calls
 
 Record before 2026-12-18: (directed; Q62 O45; from R83) (induced; from R83) (induced; from R93) on the line "A call carries intent and references to criteria,…"
+
+Restored a decision item the CQ1 pass removed for want of a date; the Council allows an undated Council source (2026-12-20). Updated through the command: added sdd.decided-by Council Q62; added sdd.decided-by Council O45.
 
 ## Section: The two halves
 

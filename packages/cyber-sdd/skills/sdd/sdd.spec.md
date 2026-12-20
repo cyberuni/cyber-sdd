@@ -327,9 +327,9 @@ flowchart TD
   its words, splits them into parts, reads how firm each part is, notes where the words are, and sends the parts to
   `spec-controller` through Ask and Write; `spec-controller` places them, and only this session's calls place a statement as approved,
   directed, or tentative.
-  <!-- ail sdd.from: project-spec#{R1, R3} -->
+  <!-- ail sdd.from: project-spec#{R1, R3}; sdd.decided-by: Council Q61 -->
 - **E7** (approved) a subagent's calls place only induced or assumed statements.
-  <!-- ail -->
+  <!-- ail sdd.decided-by: Council Q61 -->
 
 ### Questions for the Council
 

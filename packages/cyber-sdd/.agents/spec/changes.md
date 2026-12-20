@@ -592,6 +592,8 @@ Council 2026-12-20, cyber-sdd#289 Q417 O780, the Council's words: "ok with q411 
 
 Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "`implements` and `sources` are just references used for specific purposes. The syntax should support all format (unless it doesn't make sense for a specific case)." and "q432: o816."; and cyber-sdd#289 Q429 O811, the Council's words: "About R517 and Q433: for any relative path outside the project but within the repo, use URL is the right choice. But be aware that the URL may not be valid until the change is merged to the default branch." An agent revised this for consistency, as a subagent of a spec-integrity Write: an item through a key whose entry is a URL, in any of the file's records, is checked by its form alone (spec-integrity R514), and a path read from the citing file's folder or the skill root that leaves the project resolves to nothing (spec-integrity R517).
 
+Council 2026-12-20, cyber-sdd#289 Q444 O846, the Council's words: "q444: ok with o846. Just a different idea. What if we reference the key by prefixing with `$` or something?", and cyber-sdd#289 Q451 O864, the Council's words: "q451 o864." An agent revised this for consistency, as a subagent of a spec-integrity Write: a key alone, one the citing file's `implements:` or `imports:` declares, resolves to the whole file its entry names (spec-integrity R528).
+
 ## R288
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q73 O202, revised by the Council 2026-12-17, cyber-sdd#289 Q89 O222, revised by the Council 2026-12-18, cyber-sdd#289 Q125 O315, revised by the agent, cyber-sdd#289 round 15 J364; serves R280; from UC*, G8, A4)

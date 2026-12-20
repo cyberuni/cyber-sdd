@@ -10,6 +10,7 @@ imports:
   implement-workflow: ../implement-workflow/implement-workflow.spec.md
   select: ../../src/realization/select.spec.md
   0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates: https://github.com/cyberuni/cyber-sdd/blob/main/docs/adr/0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates.md
+  implement: ../../.agents/spec/implement/README.md
 metadata:
   ail: "1.0"
 ---
@@ -44,7 +45,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Inputs:** the feature to delete.
 - **Success:** the feature's own code and tests, each part another feature also uses, and each place in other
   features' code, tests, or documents that refers to it are returned, and nothing changed.
-- **serves:** parent#R36, parent#R40
+- **serves:** project-spec#R36, project-spec#R40
 - **Extensions:** none, an Ask only reports, so every path reaches the goal.
 
 ### UC2 — Write the code that meets design criteria (A1)
@@ -65,7 +66,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Inputs:** the feature to delete.
 - **Success:** the feature's own code and tests are gone, the parts other features use remain, and the changes to
   other features are returned for reconcile.
-- **serves:** parent#R35, parent#R36, parent#R38, parent#R40
+- **serves:** project-spec#R35, project-spec#R36, project-spec#R38, project-spec#R40
 - **Extensions:** none, every part the deletion reaches is removed, kept, or updated and returned (E4 to E7).
 
 ### UC4 — Reconcile changed code into statements (A1)
@@ -76,7 +77,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Inputs:** the code that changed.
 - **Success:** the induced statements are returned with their sources, the code's interfaces are consistent, and the
   change is returned as conservative or not.
-- **serves:** parent#R22, parent#R23, parent#R25, parent#R26, parent#R38, parent#R77, implement#R101
+- **serves:** project-spec#R22, project-spec#R23, project-spec#R25, project-spec#R26, project-spec#R38, project-spec#R77, implement#R101
 - **Extensions:**
   - **UC4.1** (induced) An induced statement conflicts with a settled statement: it goes to the Council, and the change is not
     conservative.
@@ -91,7 +92,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Entry points:** the `code-controller` skill's gate call (primary), made by `implement-workflow`.
 - **Inputs:** the functional criteria referenced from above.
 - **Success:** each criterion has a verdict, recorded beside its functional spec, and the gate passes.
-- **serves:** parent#R7, implement#R102
+- **serves:** project-spec#R7, implement#R102
 - **Extensions:**
   - **UC5.1** (induced) A criterion has no test or eval: it is unevaluated, and the gate does not pass.
     <!-- ail sdd.from: code-controller -->
@@ -118,7 +119,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Inputs:** the references to design criteria, with the Oracle's thin mark when the workflow holds one, or the change.
 - **Success:** each referenced design criterion has one verdict, with the edge and test verdicts that decide it as
   evidence, read from the realization by `code-controller` itself; for the Ask, the design criteria the change touches.
-- **serves:** parent#R7, implement#R102
+- **serves:** project-spec#R7, implement#R102
 - **Extensions:**
   - **UC7.1** (induced) A design criterion has no collaboration graph in the realization, or the Ask carries the Oracle's thin mark
     for it (`thin: R1`): it is `unevaluated`, and the gate does not pass (E68, E69).
@@ -135,7 +136,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
   named with its ID, or, for a criterion of a skill-instruction use case, an eval case; no `.feature` file was added
   for an agent to run.
   <!-- ail sdd.from: derive-tests; sdd.decided-by: Council 2026-12-09 {Q222, O335} -->
-- **serves:** parent#R6, parent#R14
+- **serves:** project-spec#R6, project-spec#R14
 - **Extensions:**
   - **UC8.1** (induced) A criterion cannot become such a test: it goes back to the
     caller for `spec-controller`'s Write, and no test is guessed (E117).

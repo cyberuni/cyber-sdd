@@ -9,6 +9,7 @@ sources:
   cyber-sdd: https://github.com/cyberuni/cyber-sdd
 imports:
   hash: ./hash.ts
+  implement: ../../.agents/spec/implement/README.md
 metadata:
   ail: "1.0"
 ---

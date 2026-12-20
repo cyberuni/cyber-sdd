@@ -38,7 +38,7 @@ runs once, over the whole spec set, and afterwards the tools read only the new f
 - **Inputs:** the root that holds the spec files: every `*.spec.md` and every `.agents/spec/` file, `realization.md` files
   included.
 - **Success:** each line the migration cannot map, each fixture file it cannot rewrite (E20), and each file it cannot read (E23), with its file, its line where it has one, and the reason, the worklist of sources it left out for an agent (E32), and nothing written.
-- **serves:** parent#R283
+- **serves:** project-spec#R283
 - **Extensions:**
   - **UC1.1** (assumed) The root is missing, or holds no spec file: nothing is listed and nothing is written (E27).
     <!-- ail sdd.from: project-spec#R283 -->
@@ -50,7 +50,7 @@ runs once, over the whole spec set, and afterwards the tools read only the new f
 - **Entry points:** `rules.mjs migrate [<root>]` (primary), and `rules.mjs migrate --bold [--labels] [<root>]` for the pass to the bold form (E40, E42, E43).
 - **Inputs:** the same root.
 - **Success:** every statement line of every file in the new form, each file that holds a statement opted in (E14, parent R284), its record file written (E24), a count of what was written, and `spec-controller`'s tools reading only the new form afterwards.
-- **serves:** parent#R283
+- **serves:** project-spec#R283
 - **Extensions:**
   - **UC2.1** (assumed) A line the migration cannot map, a fixture, or an unreadable file remains: nothing is written, and they are listed as the dry run lists them (E2).
     <!-- ail sdd.from: project-spec#R283 -->

@@ -43,7 +43,7 @@ Council 2026-12-09, parent R221, R227). It is A1 of `sdd.spec.md`. Its ID is not
 - **Inputs:** the intent, and the references to the design criteria `spec-controller` returned as added or changed.
 - **Success:** `code-controller` wrote the code and tests the criteria need, the gate ran, each design criterion's verdict went to
   `spec-controller`'s Write, the Oracle reviewed every touched feature, and the hand-off went back to the entry point.
-- **serves:** parent#R6, parent#R7, parent#R14, parent#R15, parent#R16, parent#R19, parent#R20, parent#R54, parent#R78, parent#R258, implement#R100, implement#R101, implement#R102
+- **serves:** project-spec#R6, project-spec#R7, project-spec#R14, project-spec#R15, project-spec#R16, project-spec#R19, project-spec#R20, project-spec#R54, project-spec#R78, project-spec#R258, implement#R100, implement#R101, implement#R102
 - **Extensions:**
   - **UC10.1** (induced) A gate fails twice on the same test failure, or three rounds on the same judge finding: it goes back with the failing lines (E30, E154).
     <!-- ail sdd.from: implement-workflow -->
@@ -59,7 +59,7 @@ Council 2026-12-09, parent R221, R227). It is A1 of `sdd.spec.md`. Its ID is not
 - (assumed) **Success:** `code-controller` induced the statements of the change, `spec-controller` placed each as induced, a conflict with a settled
   statement went back for the Council, and the gate ran.
   <!-- ail sdd.from: project-spec#R228 -->
-- **serves:** parent#R22, parent#R23, parent#R24, parent#R26, parent#R27
+- **serves:** project-spec#R22, project-spec#R23, project-spec#R24, project-spec#R26, project-spec#R27
 - **Extensions:**
   - **UC11.1** (induced) The code change is conservative: no settled statement changes, and only the implementation gate runs (E10).
     <!-- ail sdd.from: implement-workflow -->
@@ -71,7 +71,7 @@ Council 2026-12-09, parent R221, R227). It is A1 of `sdd.spec.md`. Its ID is not
 - **Entry points:** `sdd:implement-workflow`, loaded by name (primary).
 - **Inputs:** the deprecated feature and its verdict records.
 - **Success:** `code-controller` got no Write, and each functional criterion's verdict is the one it had before the mark.
-- **serves:** parent#R30, parent#R73
+- **serves:** project-spec#R30, project-spec#R73
 - **Extensions:**
   - **UC12.1** (induced) A verdict changed after the mark: it is a failed gate (E65).
     <!-- ail sdd.from: implement-workflow -->
@@ -84,7 +84,7 @@ Council 2026-12-09, parent R221, R227). It is A1 of `sdd.spec.md`. Its ID is not
 - **Inputs:** the deleted feature, and the parts `code-controller`'s Ask returned as shared.
 - **Success:** the feature's implementation and tests are gone, the parts another feature uses are kept, and nothing in
   the project refers to the deleted feature.
-- **serves:** parent#R35, parent#R36, parent#R38, parent#R40
+- **serves:** project-spec#R35, project-spec#R36, project-spec#R38, project-spec#R40
 - **Extensions:**
   - **UC13.1** (induced) Another feature's unsettled statement or code depends on it: it is revised or
     reconciled without asking the Council (E72); its unsettled statements were revised before the call (E71).

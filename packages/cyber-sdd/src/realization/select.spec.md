@@ -10,6 +10,7 @@ sources:
   cyber-sdd: https://github.com/cyberuni/cyber-sdd
 imports:
   select: ./select.ts
+  implement: ../../.agents/spec/implement/README.md
 metadata:
   ail: "1.0"
 ---
@@ -41,7 +42,7 @@ cannot parse is an error, never a silent gap in a selection.
 - **Inputs:** the references, and the root holding `.agents/spec/`.
 - **Success:** one entry per referenced criterion, in the order given, holding its edges and the tests they carry, and
   the tests of all criteria without repeats, as JSON on stdout.
-- **serves:** parent#R7, implement#R102
+- **serves:** project-spec#R7, implement#R102
 - **Extensions:**
   - **UC1.1** (induced) A criterion has no section, or its feature has no realization: it is listed untraced, with no edges (E5).
     <!-- ail sdd.from: select -->

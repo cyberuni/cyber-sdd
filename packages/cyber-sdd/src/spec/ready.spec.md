@@ -39,7 +39,7 @@ and the record carries the judge's pass. Recording a passing check, with the jud
 - **Inputs:** the design spec folder or its README.md, and the titles of the `##` sections the change touched.
 - **Success:** ready or not ready, with each reason by its check and line, the open questions kept open by the
   Council, and the ones that only ask to confirm an assumed statement, neither of which counts.
-- **serves:** parent#R238
+- **serves:** project-spec#R238
 - **Extensions:**
   - **UC1.1** (assumed) A section named is not in the spec: nothing is decided, and the error names it (E7).
     <!-- ail -->

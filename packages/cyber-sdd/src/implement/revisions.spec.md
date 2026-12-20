@@ -35,7 +35,7 @@ workflow.
   commit scope they carry.
 - **Success:** the count of revisions of that failure in the history of the checked-out commit, each with its hash,
   subject, and number, and whether the limit is reached: two for a test failure, three for a judge finding (E5).
-- **serves:** parent#R54, parent#R78, parent#R258
+- **serves:** project-spec#R54, project-spec#R78, project-spec#R258
 - **Extensions:**
   - **UC1.1** (induced) The history has no revision of that failure: the count is 0 and the workflow revises.
     <!-- ail sdd.from: revisions -->

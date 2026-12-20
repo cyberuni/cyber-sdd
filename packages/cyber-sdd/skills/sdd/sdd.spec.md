@@ -47,7 +47,7 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
 - **Inputs:** the Council's intent, and the project's specs and implementation.
 - **Success:** the feature's spec and implementation agree in a complete change, and the Council has the purpose, the
   goals, what the result does, and each unsettled statement it rests on.
-- **serves:** parent#R6, parent#R7, parent#R8, parent#R9, parent#R10, parent#R11, parent#R12, parent#R59
+- **serves:** project-spec#R6, project-spec#R7, project-spec#R8, project-spec#R9, project-spec#R10, project-spec#R11, project-spec#R12, project-spec#R59
 - **Extensions:**
   - **UC1.1** (induced) The intent overlaps a feature, conflicts with a settled statement, or states no single purpose: the
     Council is asked, and no statement is written; a conflict with a settled statement is held as an open question of
@@ -67,7 +67,7 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
 - **Success:** the edit is held in a complete change in which the spec and the implementation agree, and the Council
   has the statements that changed, with their states, and the result. An update of a feature with a spec folder lists
   the feature's known issues for the Council to pick up (E98, E99).
-- **serves:** parent#R14, parent#R15, parent#R16, parent#R17, parent#R18, parent#R21, parent#R22, parent#R23, parent#R24, parent#R25, parent#R28, parent#R71, parent#R75, parent#R76, parent#R77
+- **serves:** project-spec#R14, project-spec#R15, project-spec#R16, project-spec#R17, project-spec#R18, project-spec#R21, project-spec#R22, project-spec#R23, project-spec#R24, project-spec#R25, project-spec#R28, project-spec#R71, project-spec#R75, project-spec#R76, project-spec#R77
 - **Extensions:**
   - **UC2.1** (induced) The feature has no spec and no implementation: the Council is told, and nothing changes (E43).
     <!-- ail sdd.from: sdd -->
@@ -85,7 +85,7 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
 - **Inputs:** the feature, and the replacement named, if any.
 - **Success:** the feature's spec is marked deprecated and names its replacement, its code is unchanged, and every
   criterion keeps its verdict.
-- **serves:** parent#R29, parent#R31, parent#R32, parent#R33, parent#R34, parent#R72, parent#R73
+- **serves:** project-spec#R29, project-spec#R31, project-spec#R32, project-spec#R33, project-spec#R34, project-spec#R72, project-spec#R73
 - **Extensions:**
   - **UC3.1** (induced) The feature has no spec, is already deprecated, or its replacement has none: the Council is told or asked,
     and nothing is written (E57, E58, E59).
@@ -99,7 +99,7 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
 - **Inputs:** the feature, and the project's specs and implementation.
 - **Success:** the feature's spec, implementation, and tests are gone in a complete change, and nothing in the project
   refers to them.
-- **serves:** parent#R35, parent#R37, parent#R39, parent#R74
+- **serves:** project-spec#R35, project-spec#R37, project-spec#R39, project-spec#R74
 - **Extensions:**
   - **UC4.1** (induced) The feature does not exist: the Council is told, and nothing changes (E66).
     <!-- ail sdd.from: sdd -->
@@ -163,7 +163,7 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
   was asked only what an agent may not decide, and each workflow the lookup listed ran by name, with no path picked by
   a verb or a keyword in the request.
   <!-- ail sdd.from: project-spec#{R221, R227} -->
-- **serves:** parent#R6, parent#R14, parent#R22, sdd#R233, sdd#R234, sdd#R236, sdd#R237
+- **serves:** project-spec#R6, project-spec#R14, project-spec#R22, sdd#R233, sdd#R234, sdd#R236, sdd#R237
 - **Extensions:**
   - **UC14.1** (assumed) The request needs criteria, a feature,
     or a failing check and names none: the Council is asked which, nothing is called, and nothing changes (E124).

@@ -32,7 +32,7 @@ criteria in its vitest tests. It is a pure decision: it edits no file, and says 
 - **Inputs:** the state and the date of each statement, and which of them the call carries evidence against.
 - **Success:** the statement to change, or that none changes and where the conflict goes, with the edge of
   `spec-controller.spec.md` that says so.
-- **serves:** parent#R19
+- **serves:** project-spec#R19
 - **Extensions:**
   - **UC1.1** (induced) Two statements of one state have no date, or the same date: the answer is `undecided`, not a guess (E9).
     <!-- ail sdd.from: repair -->

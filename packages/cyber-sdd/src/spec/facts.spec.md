@@ -33,7 +33,7 @@ judgment, so the skill reads one JSON summary and does not parse the spec itself
 - **Entry points:** `rules.mjs facts <spec path>` (primary).
 - **Inputs:** a spec file, or a spec folder, whose README.md is read.
 - **Success:** the title, the sections, the IDs per prefix, the statements with their states, the unsettled ones, and the links.
-- **serves:** parent#R6
+- **serves:** project-spec#R6
 - **Extensions:** none, a spec that holds none of these reports them empty.
 
 ## Decision graph

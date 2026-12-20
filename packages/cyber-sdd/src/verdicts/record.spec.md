@@ -10,6 +10,7 @@ imports:
   controller: ../../skills/spec-controller/references/controller.md
   hash: ./hash.spec.md
   code-controller-skill: ../../skills/code-controller/SKILL.md
+  implement: ../../.agents/spec/implement/README.md
 metadata:
   ail: "1.0"
 ---
@@ -78,7 +79,7 @@ reads the same whichever skill, eval setup, or session wrote it.
   passed it (parent R247, R249, R278).
 - **Success:** the spec's row in the `## Readiness` section, carrying the hash of the spec's statements and the judge
   that passed it, or nothing written when the spec is not ready.
-- **serves:** parent#R238
+- **serves:** project-spec#R238
 - **Extensions:**
   - **UC4.1** (directed) The spec is not ready: no row is written, and the reasons are
     printed (E27).

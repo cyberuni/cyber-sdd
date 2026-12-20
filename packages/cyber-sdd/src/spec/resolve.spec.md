@@ -29,7 +29,7 @@ The functional spec of the piece that decides whether an item of an annotation r
 - **Entry points:** `makeResolver(root, removed).why(item, file)` and `.resolveItem(item, citingFile, ctx)` in `src/spec/resolve.ts` (primary).
 - **Inputs:** the item as written, the spec file it is in, and the package root.
 - **Success:** nothing when the item resolves, or the reason it does not, which the validation names in its finding.
-- **serves:** parent#R295
+- **serves:** project-spec#R295
 - **Extensions:** none, every item resolves or has a reason.
 
 ### UC2 — Find the spec files and the package root (A1)
@@ -39,7 +39,7 @@ The functional spec of the piece that decides whether an item of an annotation r
 - **Entry points:** `specFiles(root)`, `packageRootOf(file)`, and `isBareId(item)` in `src/spec/resolve.ts`.
 - **Inputs:** a folder, a file, or an item.
 - **Success:** the spec files of the folder, the nearest folder above the file that holds a `package.json`, or whether the item is a statement ID and no decision or finding.
-- **serves:** parent#R295
+- **serves:** project-spec#R295
 - **Extensions:** none, a folder that does not exist holds no spec file.
 
 ## Decision graph

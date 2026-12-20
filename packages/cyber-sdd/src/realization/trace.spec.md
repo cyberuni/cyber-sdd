@@ -48,7 +48,7 @@ edges stays with that check (`check.spec.md`).
 - **Success:** exit 0 and `ok`, with each spec's criteria in force, its graphed ones, and its untraced ones, when each
   criterion in force is in exactly one of the two, nothing else is named, and every section holds an edge; otherwise
   exit 1 and every problem, each with its kind, the criterion, and the file and line.
-- **serves:** parent#R254
+- **serves:** project-spec#R254
 - **Extensions:**
   - **UC1.1** (induced) The design spec does not exist, or the realization holds a line its form does
     not accept: one problem naming the file and the first malformed line, and nothing else in that spec is checked

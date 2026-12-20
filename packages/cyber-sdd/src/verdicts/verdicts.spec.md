@@ -7,6 +7,7 @@ tests:
   - ../skill-scripts/rules.test.ts
 imports:
   verdicts: ./verdicts.ts
+  implement: ../../.agents/spec/implement/README.md
 metadata:
   ail: "1.0"
 ---
@@ -34,7 +35,7 @@ So they are their own piece, with their code in `src/verdicts/verdicts.ts` and t
 - **Inputs:** the verdicts of the functional criteria mapped to the design criterion, and whether the Oracle marked its
   coverage thin.
 - **Success:** the design criterion's verdict, and whether it is untraced or thin.
-- **serves:** parent#R7, implement#R102
+- **serves:** project-spec#R7, implement#R102
 - **Extensions:** none.
 
 ### UC2 — Decide whether a set of verdicts passes the gate (A1, A2)
@@ -44,7 +45,7 @@ So they are their own piece, with their code in `src/verdicts/verdicts.ts` and t
 - **Entry points:** `rules.mjs gate <verdict>...` (primary).
 - **Inputs:** the verdicts.
 - **Success:** whether the gate passes, and the verdicts that block it.
-- **serves:** parent#R7, implement#R102
+- **serves:** project-spec#R7, implement#R102
 - **Extensions:** none.
 
 ### UC3 — Decide whether a failure was already there (A1)
@@ -88,7 +89,7 @@ So they are their own piece, with their code in `src/verdicts/verdicts.ts` and t
   check gave now, and whether the project's verify or test script passed.
 - **Success:** whether the gate passes, the verdicts that block it, each standing row's verdict now, and that the script
   failed when it did.
-- **serves:** parent#R7, implement#R102
+- **serves:** project-spec#R7, implement#R102
 - **Extensions:** none.
 
 ## Decision graph

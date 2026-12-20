@@ -39,7 +39,7 @@ form, `- <ID> (<state>, <source>…) <text>`, is not read: `src/spec/migrate.spe
 - **Inputs:** one list-item line that starts with an ID, or a use-case field bullet (E21), passed together with the annotation line under it.
 - **Success:** the ID (none for a field bullet), the state, the text, the sources, the upward links, and the reason, or the reason the line is
   malformed.
-- **serves:** parent#R6
+- **serves:** project-spec#R6
 - **Extensions:** none, every line is read or refused with its reason.
 
 ### UC2 — Lint a spec file (A1)
@@ -50,7 +50,7 @@ form, `- <ID> (<state>, <source>…) <text>`, is not read: `src/spec/migrate.spe
 - **Inputs:** the path of a spec file.
 - **Success:** every statement line of the file that is malformed, with its line number and the reason, and a failing
   exit code when there is one.
-- **serves:** parent#R6
+- **serves:** project-spec#R6
 - **Extensions:** none, a file with no malformed statement reports none.
 
 ## Decision graph

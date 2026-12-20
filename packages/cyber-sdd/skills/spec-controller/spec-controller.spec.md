@@ -9,6 +9,7 @@ imports:
   migrate: ../../src/spec/migrate.spec.md
   sdd: ../sdd/sdd.spec.md
   code-controller: ../code-controller/code-controller.spec.md
+  implement: ../../.agents/spec/implement/README.md
 metadata:
   ail: "1.0"
 ---
@@ -42,7 +43,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Success:** each part is placed by what it is, with the state its firmness decides, citing where the words are
   and quoting the words that decided its state; a Write writes each placed part of the design spec, and an Ask writes
   nothing.
-- **serves:** parent#R6, parent#R11, parent#R59
+- **serves:** project-spec#R6, project-spec#R11, project-spec#R59
 - **Extensions:**
   - **UC1.1** (induced) A part has no lean: it becomes an open question, not a statement (E10).
     <!-- ail sdd.from: spec-controller -->
@@ -56,7 +57,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Success:** each overlapping feature, or that none overlaps, whether the intent states a single purpose, and each
   settled statement the intent conflicts with, or that it conflicts with none, are returned, and nothing is placed or
   written.
-- **serves:** parent#R8, parent#R10
+- **serves:** project-spec#R8, project-spec#R10
 - **Extensions:** none, an Ask only reports, so every path reaches the goal.
 
 ### UC3 — Check an edit against the feature it names (A1)
@@ -67,7 +68,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Inputs:** the edit and the feature it names.
 - **Success:** whether the feature has a spec, and whether the edit changes the purpose so far that it no longer
   describes the feature, are returned, and nothing is placed or written.
-- **serves:** parent#R21, parent#R71
+- **serves:** project-spec#R21, project-spec#R71
 - **Extensions:** none, an Ask only reports, so every path reaches the goal.
 
 ### UC4 — Report what deprecating or deleting a feature would reach (A1)
@@ -79,7 +80,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Success:** whether the feature has a spec, whether it is already deprecated and its recorded replacement, whether
   a named replacement has a spec, and each statement of another feature that refers to it with that statement's
   state are returned, and nothing is placed or written.
-- **serves:** parent#R32, parent#R33, parent#R34, parent#R37, parent#R72, parent#R74
+- **serves:** project-spec#R32, project-spec#R33, project-spec#R34, project-spec#R37, project-spec#R72, project-spec#R74
 - **Extensions:** none, an Ask only reports, so every path reaches the goal.
 
 ### UC5 — Revise the spec after a missed need (A1)
@@ -90,7 +91,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Inputs:** the need and the feature.
 - **Success:** the feature's intent or criteria are revised to cover the need, and references to each criterion added
   or changed are returned.
-- **serves:** parent#R12
+- **serves:** project-spec#R12
 - **Extensions:**
   - **UC5.1** (induced) The revision would change a settled statement: it is not made, and is returned as a conflict (E31).
     <!-- ail sdd.from: spec-controller -->
@@ -103,7 +104,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Inputs:** the failed criterion, and any evidence that its statement, not the code, was wrong.
 - **Success:** with evidence, the unsettled statement is revised, the evidence is written in its record entry and its location in the `sdd.from` of the statement (E151; revised by the Council 2026-12-17, cyber-sdd#289 Q89 O222), and the revision is
   returned for the hand-off.
-- **serves:** parent#R54
+- **serves:** project-spec#R54
 - **Extensions:**
   - **UC6.1** (induced) The Write carries no such evidence: nothing is revised, and the reply says so (E33).
     <!-- ail sdd.from: spec-controller -->
@@ -116,7 +117,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Inputs:** the feature, and the replacement named, if any.
 - **Success:** the feature's design spec is marked deprecated in its front matter, naming the replacement when one was
   named, and no functional spec or criterion changes.
-- **serves:** parent#R29, parent#R31, parent#R34
+- **serves:** project-spec#R29, project-spec#R31, project-spec#R34
 - **Extensions:**
   - **UC7.1** (induced) The feature is already marked with the same replacement, or none is named: nothing changes, and the reply
     says so (E37).
@@ -130,7 +131,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Inputs:** the feature to delete.
 - **Success:** the feature's spec folder is gone, and each unsettled statement of another feature that referred to it
   is revised and the revision recorded.
-- **serves:** parent#R35, parent#R36, parent#R37, parent#R38
+- **serves:** project-spec#R35, project-spec#R36, project-spec#R37, project-spec#R38
 - **Extensions:**
   - **UC8.1** (induced) A settled statement of another feature refers to it: it is not changed, and is returned as a conflict
     (E40).
@@ -146,7 +147,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Success:** the spec set is consistent with the change, each conflict an agent may repair is repaired, the rung's
   structure is reviewed, and references to each criterion added or changed are returned, with whether the change is
   conservative.
-- **serves:** parent#R15, parent#R19, parent#R20, parent#R27, parent#R38, parent#R77, implement#R101
+- **serves:** project-spec#R15, project-spec#R19, project-spec#R20, project-spec#R27, project-spec#R38, project-spec#R77, implement#R101
 - **Extensions:**
   - **UC9.1** (induced) A changed statement conflicts with a settled statement and the resolution would need a settled statement
     changed: it goes to the Council, naming only the smallest set of statements that conflict (E46, E48).
@@ -187,7 +188,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Success:** each section is drafted in order, and each section's open questions are returned to the workflow, which
   asks the Council; `spec-controller` asks the Council nothing, and the answers it receives are recorded as the Council's
   statements before the next section is drafted.
-- **serves:** parent#R6, parent#R10
+- **serves:** project-spec#R6, project-spec#R10
 - **Extensions:** none, every draft ends in a return to the workflow.
 
 ### UC13 — Check and record a design spec's readiness (A1, A3)
@@ -200,7 +201,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 - **Inputs:** the design spec folder, and the `##` sections the change touched.
 - **Success:** the spec's readiness, decided by script: ready, with a readiness row in the design spec's `verdicts.md`
   carrying the hash of the spec's statements, or not ready, with each reason, and nothing recorded (parent K14, R238).
-- **serves:** parent#R238, sdd#R237
+- **serves:** project-spec#R238, sdd#R237
 - **Extensions:**
   - **UC13.1** (directed) The spec is not ready: each reason is returned, no row is
     written, and the spec is not presented as ready (E84).

@@ -8,6 +8,8 @@ tests:
 imports:
   read: ./read.ts
   sdd: ../../skills/sdd/sdd.spec.md
+  implement: ../../.agents/spec/implement/README.md
+  session: ../../.agents/spec/session/README.md
 metadata:
   ail: "1.0"
 ---

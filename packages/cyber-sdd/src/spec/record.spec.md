@@ -28,7 +28,7 @@ The functional spec of the piece the spec tools share for the record of a spec (
 - **Entry points:** `recordFileOf(file)`, `isRecordFile(name)`, `isRecordPath(root, path)`, and `recordSource(recordFile)` in `src/spec/record.ts` (primary).
 - **Inputs:** a spec file path, a file name, or a root and a path under it.
 - **Success:** the path of its record file, or that it has none.
-- **serves:** parent#R292
+- **serves:** project-spec#R292
 - **Extensions:** none, a file that is not a spec file has no record file.
 
 ### UC2 — Read what an entry heading names (A1)
@@ -38,7 +38,7 @@ The functional spec of the piece the spec tools share for the record of a spec (
 - **Entry points:** `entryKind(heading)`, `entryHeadings(text)`, and `sectionHeading(title)` in `src/spec/record.ts` (primary).
 - **Inputs:** a heading text, or the text of a record file, or the title of a heading of the spec.
 - **Success:** whether the heading names a statement, a use case, or a section, and the heading of the section entry for a title.
-- **serves:** parent#R292
+- **serves:** project-spec#R292
 - **Extensions:** none, every heading is one of the three.
 
 ### UC3 — Find the migration commit (A1)
@@ -48,7 +48,7 @@ The functional spec of the piece the spec tools share for the record of a spec (
 - **Entry points:** `migrationCommit(cwd)` and `predatesMigration(cwd, rev)` in `src/spec/record.ts` (primary).
 - **Inputs:** a folder in the repository, and a revision.
 - **Success:** the migration commit, and whether the revision predates it.
-- **serves:** parent#R283
+- **serves:** project-spec#R283
 - **Extensions:**
   - **UC3.1** (assumed) The spec set has no commit with the opt-in, the line or the key: it has not been migrated, nothing is returned, and no revision predates it (E3).
     <!-- ail sdd.from: project-spec#R283 -->

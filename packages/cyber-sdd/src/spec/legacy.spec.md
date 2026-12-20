@@ -28,7 +28,7 @@ The functional spec of the piece that reads the forms of `sdd.from` and `sdd.ser
 - **Entry points:** `makeLegacy(host)` in `src/spec/legacy.ts`, and its `why`, `range`, `idFiles`, and `names` (primary).
 - **Inputs:** the item as written, the spec file it is in, and the host: the package root, the file reader, the IDs a file defines, and the spec files.
 - **Success:** nothing when the item resolves, or the reason it does not; the covered IDs of a range; the files a bare ID is read through; or the statements an old form names.
-- **serves:** parent#R295
+- **serves:** project-spec#R295
 - **Extensions:** none, every item resolves or has a reason.
 
 ## Decision graph

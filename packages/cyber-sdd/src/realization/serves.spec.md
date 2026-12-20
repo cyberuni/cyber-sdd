@@ -7,6 +7,7 @@ tests:
 imports:
   serves: ./serves.ts
   select: ./select.spec.md
+  implement: ../../.agents/spec/implement/README.md
 metadata:
   ail: "1.0"
 ---

@@ -143,3 +143,7 @@ Created through the command (induced), from spec-integrity#R312.
 ## E28
 
 Found when an update of a wrapped paragraph left its continuation lines behind (commit 0cb3af2d).
+
+## E29
+
+Source: spec-integrity R313 (the Architect of 2026-12-20, finding D3), build 9 unit 9e. Reproduced: a state-only update joined the wrapped lines of the text into one line; the reference-only update kept them already.

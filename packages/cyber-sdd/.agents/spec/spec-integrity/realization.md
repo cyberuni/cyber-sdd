@@ -125,7 +125,7 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 
 ## R313
 
-- R313.1 (induced) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E2`, `src/spec/statement-update.test.ts#E13`.
+- R313.1 (induced) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E2`, `src/spec/statement-update.test.ts#E13`, `src/spec/statement-update.test.ts#E29`.
   <!-- ail id: R313.1; sdd.from: R313, ../../../src/spec/statement-update.ts -->
 
 ## R314

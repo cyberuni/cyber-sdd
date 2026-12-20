@@ -485,6 +485,35 @@ describe('update a statement through the spec reference graph (spec-integrity UC
 			'- R2 (induced)\n  wrapped text.\n  <!-- ail id: R2; sdd.from: R1; sdd.serves: R1 -->',
 		)
 	})
+	it('E29: a state changed with the text unchanged, or a reference alone, keeps every wrapped line of a paragraph, a list item, and a field bullet, and changes only the state on the first line', () => {
+		const wrapped = `---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n(induced) First line\nsecond line\nthird line.\n  <!-- ail sdd.from: R1 -->\n\n## Requirements\n\n${stmt('R1')}- R2 (induced) wraps\n  over lines.\n  <!-- ail id: R2; sdd.from: R1 -->\n- (induced) **Trigger:** a field\n  wrapped below.\n  <!-- ail sdd.from: R1 -->\n- R3 (induced)\n  state alone,\n  then two lines.\n  <!-- ail id: R3; sdd.from: R1 -->\n`
+		put(DESIGN, wrapped)
+		const line = (needle: string) =>
+			get(DESIGN)
+				.split('\n')
+				.findIndex((l) => l.includes(needle)) + 1
+		const trigger = `${at(DESIGN)}:${line('**Trigger:**')}`
+		// A reference alone.
+		expect(run({ addServes: ['R1'] }, `${at(DESIGN)}:8`)).toMatchObject({ updated: true })
+		expect(run({ addServes: ['R1'] }, 'R2')).toMatchObject({ updated: true })
+		expect(run({ addServes: ['R1'] }, trigger)).toMatchObject({ updated: true })
+		// A state alone, and a state with the text given as it is.
+		expect(run({ state: 'directed' }, `${at(DESIGN)}:8`)).toMatchObject({ updated: true })
+		expect(run({ state: 'directed', text: 'wraps over lines.' }, 'R2')).toMatchObject({ updated: true })
+		expect(run({ state: 'directed' }, trigger)).toMatchObject({ updated: true })
+		expect(run({ state: 'directed' }, 'R3')).toMatchObject({ updated: true })
+		// The text as it is and the state as it is change nothing.
+		expect(run({ state: 'directed', text: 'wraps over lines.' }, 'R2')).toMatchObject({ updated: false })
+		const out = get(DESIGN)
+		expect(out).toContain(
+			'\n(directed) First line\nsecond line\nthird line.\n  <!-- ail sdd.from: R1; sdd.serves: R1 -->\n',
+		)
+		expect(out).toContain('- R2 (directed) wraps\n  over lines.\n  <!-- ail id: R2; sdd.from: R1; sdd.serves: R1 -->')
+		expect(out).toContain(
+			'- (directed) **Trigger:** a field\n  wrapped below.\n  <!-- ail sdd.from: R1; sdd.serves: R1 -->',
+		)
+		expect(out).toContain('- R3 (directed)\n  state alone,\n  then two lines.\n  <!-- ail id: R3; sdd.from: R1 -->')
+	})
 	it('E28: a new text replaces every wrapped line of a paragraph, a list item, and a field bullet, up to the annotation', () => {
 		put(
 			DESIGN,

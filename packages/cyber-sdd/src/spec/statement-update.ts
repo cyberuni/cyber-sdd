@@ -441,7 +441,12 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 					? (/^(\s*[-*+]\s+.+?)(?= \()/.exec(first)?.[1] as string)
 					: (/^(\s*(?:[-*+]\s+)?)(?=\()/.exec(first)?.[1] as string)
 		const sep = parsed.id !== undefined || parsed.field !== undefined ? ' ' : ''
-		replacement = [`${lead}${sep}(${newState}) ${newText}`]
+		// The text as it is keeps its wrapped lines, and the state on the first line is the one thing that changes (E29).
+		const head = `${lead}${sep}(${parsed.state})`
+		replacement =
+			newText === parsed.text && first.startsWith(head)
+				? [`${lead}${sep}(${newState})${first.slice(head.length)}`, ...replacement.slice(1)]
+				: [`${lead}${sep}(${newState}) ${newText}`]
 		if (newState !== parsed.state) changes.push(`state ${parsed.state} to ${newState}`)
 		if (newText !== parsed.text) changes.push('text')
 	}

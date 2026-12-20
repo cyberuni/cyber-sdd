@@ -5136,6 +5136,8 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-update.ts`, built in commit 360afeed.
 
+Build 9 unit 9e (2026-12-20): the edge gained the test `statement-update.test.ts#E29`, the criterion of a state changed with the text unchanged keeping the wrapped lines (finding D3). Edge line written by hand.
+
 ## R314.1
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-update.ts`, built in commit 360afeed.

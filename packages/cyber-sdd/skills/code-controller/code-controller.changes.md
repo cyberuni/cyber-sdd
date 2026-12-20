@@ -166,6 +166,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R240; removed sdd.from parent R240.
 
+Restored the revising decision lost in the 815dba59 migration (cyber-sdd#289 Q144). Updated through the command: added sdd.decided-by Council 2026-12-14 O96; added sdd.decided-by Council 2026-12-14 J156.
+
 ## E13
 
 Record before 2026-12-18: (directed, the Council 2026-11-30, from R128; revised by an agent from the Council's decision Q239 O378, 2026-12-09, parent R240; was: the reference `sdd.skill-method`)

@@ -217,7 +217,7 @@ flowchart TD
   that method is the `skill` skill of `cyber-agentkit`. When that skill is installed but makes no change, the Builder
   stops and returns that to the caller, and edits nothing by hand; only when it is not installed is the skill written
   by the Agent Skills specification.
-  <!-- ail sdd.from: project-spec#R240; sdd.decided-by: Council 2026-11-30, Council 2026-12-09 {Q239, O378} -->
+  <!-- ail sdd.from: project-spec#R240; sdd.decided-by: Council 2026-11-30, Council 2026-12-09 {Q239, O378}, Council 2026-12-14 {O96, J156} -->
 - **E13** (directed) a repository or a user that replaced the reference through
   `config-sdd` gets the method it names.
   <!-- ail sdd.from: project-spec#R240; sdd.decided-by: Council 2026-11-30, Council 2026-12-09 {Q239, O378} -->

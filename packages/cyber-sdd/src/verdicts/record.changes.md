@@ -176,6 +176,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#K14; added sdd.from project-spec#R238; added sdd.from project-spec#R247; added sdd.from project-spec#R249; removed sdd.from parent K14; removed sdd.from parent R238; removed sdd.from parent R247; removed sdd.from parent R249.
 
+Restored the revising decision lost in the 815dba59 migration (cyber-sdd#289 Q144). Updated through the command: added sdd.decided-by Council 2026-12-14 Q27; added sdd.decided-by Council 2026-12-14 O77.
+
 ## E27
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q230 O354)

@@ -32333,6 +32333,11 @@
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-09 {Q239, O378}",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-14 {O96, J156}",
+							"resolved": []
 						}
 					]
 				},
@@ -34098,13 +34103,6 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "E33",
-							"resolved": [
-								"skills/implement-workflow/implement-workflow.spec.md#E33"
-							]
-						},
-						{
-							"list": "sdd.from",
 							"item": "project-spec#R54",
 							"resolved": [
 								".agents/spec/README.md#R54"
@@ -34112,9 +34110,10 @@
 						},
 						{
 							"list": "sdd.from",
-							"item": "spec-controller#E32",
+							"item": "spec-controller#{E32, E33}",
 							"resolved": [
-								"skills/spec-controller/spec-controller.spec.md#E32"
+								"skills/spec-controller/spec-controller.spec.md#E32",
+								"skills/spec-controller/spec-controller.spec.md#E33"
 							]
 						}
 					]
@@ -34729,7 +34728,7 @@
 					"references": [
 						{
 							"list": "sdd.decided-by",
-							"item": "Council 2026-12-09 {Q222, O335}",
+							"item": "Council 2026-12-09 {Q222, O335, Q240, O384}",
 							"resolved": []
 						}
 					]
@@ -35278,7 +35277,7 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "Council 2026-12-09 {Q224, O338}",
+							"item": "Council 2026-12-09 {Q224, O338, Q230, O354}",
 							"resolved": []
 						}
 					]
@@ -35307,7 +35306,7 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "Council 2026-12-09 {Q224, O338}",
+							"item": "Council 2026-12-09 {Q224, O338, Q230, O354}",
 							"resolved": []
 						}
 					]
@@ -37183,7 +37182,7 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "Council 2026-12-09 {Q231, O357}",
+							"item": "Council 2026-12-09 {Q231, O357, Q244, O389}",
 							"resolved": []
 						}
 					]
@@ -49329,6 +49328,11 @@
 						{
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-13 {Q214, O11}",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-14 {Q27, O77}",
 							"resolved": []
 						}
 					]

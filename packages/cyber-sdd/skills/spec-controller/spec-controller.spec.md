@@ -517,7 +517,7 @@ flowchart TD
 
 - **E48** (approved) a conflict between an unsettled statement and a settled one is repaired by an agent, by revising or removing the unsettled statement (E45, E55); only a resolution that would need a settled statement changed goes to the Council,
   naming only the smallest set of statements that conflict, and it is also written as a question under the Open questions of the spec the change is for (or, while that spec does not exist yet, of the spec that holds the settled statement), naming each statement in the conflict and not writing the conflicting statement itself, and the question is removed when the Council answers.
-  <!-- ail sdd.from: project-spec#{R53, R67}; sdd.decided-by: Council 2026-12-09 {Q231, O357} -->
+  <!-- ail sdd.from: project-spec#{R53, R67}; sdd.decided-by: Council 2026-12-09 {Q231, O357, Q244, O389} -->
 - **E49** (approved) an agent repairs a conflict by changing the lowest-ranked statement, assumed first.
   <!-- ail -->
 - **E50** (approved) with no assumed statement in it, the induced one is changed.

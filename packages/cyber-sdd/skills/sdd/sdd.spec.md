@@ -383,7 +383,7 @@ flowchart TD
   <!-- ail sdd.from: project-spec#R10; sdd.decided-by: Council 2026-12-11 F222 -->
 - **E38** (induced) with none of these, the Write follows, and
   once the spec is ready (E142) the workflows the lookup lists run (E135), to a complete change.
-  <!-- ail sdd.from: project-spec#{R6, R221, R232}; sdd.decided-by: Council 2026-12-09 {Q224, O338}; sdd.why: the workflows run, not a loop of the entry point -->
+  <!-- ail sdd.from: project-spec#{R6, R221, R232}; sdd.decided-by: Council 2026-12-09 {Q224, O338, Q230, O354}; sdd.why: the workflows run, not a loop of the entry point -->
 
 ```mermaid
 flowchart TD
@@ -400,7 +400,7 @@ flowchart TD
 - **E40** (induced) once
   the repaired spec is ready (E142), `implement-workflow` runs with only the references to the criteria the spec
   controller returns.
-  <!-- ail sdd.from: project-spec#{R221, R222, R232}; sdd.decided-by: Council 2026-12-09 {Q224, O338}; sdd.why: `implement-workflow` now carries the criteria to `code-controller` -->
+  <!-- ail sdd.from: project-spec#{R221, R222, R232}; sdd.decided-by: Council 2026-12-09 {Q224, O338, Q230, O354}; sdd.why: `implement-workflow` now carries the criteria to `code-controller` -->
 - **E41** (induced) with no changed criterion, no workflow runs for the miss.
   <!-- ail sdd.from: project-spec#R221 -->
 - **E42** (induced) otherwise the Council's words, and each statement it

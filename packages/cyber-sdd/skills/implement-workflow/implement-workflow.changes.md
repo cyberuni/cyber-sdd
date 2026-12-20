@@ -104,6 +104,8 @@ Record before 2026-12-18: (directed, the Council 2026-12-09, Q222 O335: derive t
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q222 O335` is named from the dated record: Council 2026-12-09 (record entry of this statement). Updated through the command: removed sdd.from Q222 O335; added sdd.decided-by Council 2026-12-09 Q222; added sdd.decided-by Council 2026-12-09 O335.
 
+Restored the revising decision lost in the 815dba59 migration (cyber-sdd#289 Q144). Updated through the command: added sdd.decided-by Council 2026-12-09 Q240; added sdd.decided-by Council 2026-12-09 O384.
+
 ## E126
 
 Record before 2026-12-18: (induced, from E26 to E29 and `references/create.md` When a gate fails; F79)
@@ -413,6 +415,8 @@ Record before 2026-12-18: (induced, from R127, parent R54, and `spec-controller.
 Unit 8 of spec-integrity: R127 was retired as prose by a8bc43e8; E26 already cites parent R54. Updated through the command: removed sdd.from R127.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R54; added sdd.from spec-controller#E32; removed sdd.from parent R54; removed sdd.from `spec-controller.spec.md` E32; imports entry spec-controller.
+
+Repointed the source lost to a bare E33 in the migration: it is spec-controller's E33, not implement-workflow's own (cyber-sdd#289 B3). Updated through the command: added sdd.from spec-controller#E33; removed sdd.from E33.
 
 ## E27
 

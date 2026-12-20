@@ -208,7 +208,7 @@ flowchart TD
   scoped to (`all` for the whole spec), the model of the spec judge that passed it, the date, the commit, and the hash of the spec's statements, which is the hash of
   that `README.md` as `hash.spec.md` E1 gives it, so writing the row into `verdicts.md` never changes it. A spec has one
   row; a later passing check replaces it.
-  <!-- ail sdd.from: project-spec#{K14, R238, R247, R249}; sdd.decided-by: Council 2026-12-09 {Q230, O354}, Council 2026-12-13 {Q214, O11} -->
+  <!-- ail sdd.from: project-spec#{K14, R238, R247, R249}; sdd.decided-by: Council 2026-12-09 {Q230, O354}, Council 2026-12-13 {Q214, O11}, Council 2026-12-14 {Q27, O77} -->
 - **E27** (directed) `record ready` checks readiness itself (`src/spec/ready.spec.md`)
   and writes the row only when the spec is ready; otherwise it writes nothing, prints the reasons, and fails, so no
   record says a spec is ready that is not.

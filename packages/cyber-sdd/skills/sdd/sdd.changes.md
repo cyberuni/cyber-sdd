@@ -366,6 +366,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R6; added sdd.from project-spec#R221; added sdd.from project-spec#R232; removed sdd.from parent R6; removed sdd.from parent R221; removed sdd.from parent R232.
 
+Restored the revising decision lost in the 815dba59 migration (cyber-sdd#289 Q144). Updated through the command: added sdd.decided-by Council 2026-12-09 Q230; added sdd.decided-by Council 2026-12-09 O354.
+
 ## E39
 
 Record before 2026-12-18: (induced, from R126, parent R12)
@@ -379,6 +381,8 @@ Record before 2026-12-18: (induced, from R126; revised by an agent, from parent 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q224 O338` is named from the dated record: Council 2026-12-09 (record entry of this statement). Updated through the command: removed sdd.from Q224 O338; added sdd.decided-by Council 2026-12-09 Q224; added sdd.decided-by Council 2026-12-09 O338.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R221; added sdd.from project-spec#R222; added sdd.from project-spec#R232; removed sdd.from parent R221; removed sdd.from parent R222; removed sdd.from parent R232.
+
+Restored the revising decision lost in the 815dba59 migration (cyber-sdd#289 Q144). Updated through the command: added sdd.decided-by Council 2026-12-09 Q230; added sdd.decided-by Council 2026-12-09 O354.
 
 ## E41
 

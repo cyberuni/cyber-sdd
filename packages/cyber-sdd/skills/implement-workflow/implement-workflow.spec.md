@@ -181,7 +181,7 @@ flowchart TD
   `code-controller` a Write that asks for the tests of the referenced criteria, which `code-controller` writes as its Derive tests part says
   (`code-controller.spec.md` E116 to E118), and then runs the gate. A criterion `code-controller` returns as unable to become a test goes to
   `spec-controller`'s Write. The workflow writes no test itself.
-  <!-- ail sdd.decided-by: Council 2026-12-09 {Q222, O335} -->
+  <!-- ail sdd.decided-by: Council 2026-12-09 {Q222, O335, Q240, O384} -->
 - **E126** (induced) a gate that fails in this route is handled as any failed gate is: by its evidence, to `spec-controller`, the Council, or `code-controller`, and revised again while
   fewer than two revisions have left it.
   <!-- ail sdd.from: E26..E29; sdd.decided-by: Council 2026-12-08 F79 -->
@@ -475,7 +475,7 @@ flowchart TD
 - **E26** (induced)
   when the evidence shows an unsettled statement was wrong, the failure goes to the spec controller with that
   evidence.
-  <!-- ail sdd.from: E33, project-spec#R54, spec-controller#E32 -->
+  <!-- ail sdd.from: project-spec#R54, spec-controller#{E32, E33} -->
 - **E27** (induced) a fix that needs a settled statement changed goes to the
   Council.
   <!-- ail sdd.from: project-spec#{R54, UC1.4} -->

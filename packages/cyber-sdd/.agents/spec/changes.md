@@ -3218,6 +3218,8 @@ Created for cyber-sdd#304 Q37 O91 (the Council: 'functional spec are also specs 
 
 cyber-sdd#304 {Q37, O91}, judge round 38 F1 and F5: the record entry above says no functional use case cites a Council word, and the rule said none holds a state; both are false. skills/sdd/sdd.spec.md UC8 (`- (directed) **Trigger:**`, Council 2026-12-08 {Q177, O211}), two use cases of skills/spec-controller/spec-controller.spec.md, one of skills/code-controller/code-controller.spec.md, and one of skills/implement-workflow/implement-workflow.spec.md hold Council-worded field bullets, and sdd UC8.2 and UC14.3 are directed. The sentence is deleted, and the rule reads: the heaviest state among the field bullets and the Council decisions on them, induced with none, so a migration can apply it. F5: the `sdd.from` key is the one whose entry is the file the spec specifies, the one its actors cite, since a spec with several imports has several keys. Updated through the command: text.
 
+The state rule follows V4, the lowest weight among stateful field bullets, as the Council said "same logic applies" (cyber-sdd#304 Q37 O91); "heaviest" was the conductor's wording, raised by the Writer as Q38 and withdrawn as settled by V4. Updated through the command: text.
+
 ## R306
 
 Created for cyber-sdd#304 Q37 O91. The migration is a later unit of work and is not built or run by this spec's Write; the commands it uses (spec-integrity UC20, update on a use case's address, and the check's refusal of a leftover bullet) are the criteria spec-integrity gains in the same change.

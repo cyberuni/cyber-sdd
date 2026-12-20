@@ -75,7 +75,7 @@ the feature.
    A stack, such as a language or a framework, is no set: read it from the repository. An agent skill is finished
    only when `skill check` reports no failure on it, warnings included. A departure from a check that the Council
    accepted stands in the piece's functional spec as a directed statement naming the check ID and the reason (E127).
-   Write each statement and its record entry as [record-entries](references/record-entries.md) says.
+   Write each statement through the commands, as [record-entries](references/record-entries.md) says.
 5. Validate the realization you wrote: run
    `node <this skill's folder>/scripts/select.mjs --check <feature> --design R1,R2` over the design criteria you were given (`src/realization/check.spec.md`). It reads the file from disk, so a
    new, untracked `realization.md` is checked as any other is; never decide that it exists or is right by `git diff`.

@@ -33,7 +33,7 @@ citing the statements it explains (or the goal, when it explains the feature's n
 as its source, never under the Criteria or a `## Context` section; also return it for `code-controller`, tentative, like a
 method. When evidence shows it wrong, remove it like any tentative statement, and re-judge the statements
 it explains. An agent records each change it makes to an unsettled statement in that statement's record entry, with a pointer to its evidence in the statement's `sdd.from`;
-to remove one, delete its line and its annotation, and its record entry in the same change: no statement is kept as retired
+to remove one, use `remove` ([Writing through the commands](#writing-through-the-commands)): no statement is kept as retired
 (`src/spec/statement.spec.md` E3; parent R282). Its ID is not reused. It keeps the statement's ID while it stays the same statement (it serves the same use case and judges the same thing),
 and also when a revision flips what it asks about the same subject, such as an induced statement revised to agree with
 what it is induced from (`spec-controller.spec.md` E45): revise it under its ID; do not remove it and add a new one. When you
@@ -104,10 +104,9 @@ When the call names a feature to deprecate or delete (`spec-controller.spec.md` 
 Receives the intent and references to the criteria above. Write each placed part as a statement with its ID and state,
 following the Write mode. Each statement cites where the words are in its `sdd.from` (a commit, an issue, or the session
 as `Council <date>`; see [Record entries](#record-entries)), and its record entry quotes the words that decided its state,
-such as "likely" or "must". Write each line in the statement form `- <ID> (<state>) <text>` with its `ail` annotation on the line under it,
-`<!-- ail id: <ID>; sdd.from: <sources>; sdd.serves: <IDs>; sdd.why: <reason> -->` (parent R199, R280; `src/spec/statement.spec.md`), with the
-next free ID from `rules.mjs next-id`, and the record entry of [Record entries](#record-entries) in the same change, and run `node <this skill's folder>/scripts/rules.mjs lint <the spec file>` on what you wrote: it lists each malformed
-statement with its line (`src/spec/statement.spec.md`), and you fix each line this call wrote; report any other malformed line without changing it. Return what you wrote, and return each cause and method the words named for `code-controller`, tentative, a cause even when you also wrote it under Causes. Only the session that talks with the
+such as "likely" or "must". Write each statement through the commands ([Writing through the commands](#writing-through-the-commands)): `create` gives it the next free ID and writes its line in the statement form `- <ID> (<state>) <text>`, its `ail` annotation
+`<!-- ail id: <ID>; sdd.from: <sources>; sdd.serves: <IDs>; sdd.why: <reason> -->` (parent R199, R280; `src/spec/statement.spec.md`), and its record entry of [Record entries](#record-entries) in the same change. Run `node <this skill's folder>/scripts/rules.mjs lint <the spec file>` on what you wrote: it lists each malformed
+statement with its line (`src/spec/statement.spec.md`), and you fix each line this call wrote, through `update`; report any other malformed line without changing it. Return what you wrote, and return each cause and method the words named for `code-controller`, tentative, a cause even when you also wrote it under Causes. Only the session that talks with the
 Council writes approved, directed, or tentative statements; a subagent writes induced or assumed ones and returns the
 rest for the session.
 
@@ -137,7 +136,7 @@ Two Writes carry more than intent. Each names the outcome it came from.
    no functional spec and changes no criterion. When the feature is already marked and the replacement differs, it changes
    `replaced-by` and prints the previous one, which you record as the change. When it is already marked and the call names the same replacement or none, it changes nothing: say that
    the feature is already deprecated and nothing changed. Return the result it printed.
-2. **A deletion** (`spec-controller.spec.md` E38 to E40). Remove the feature's spec folder. Revise each unsettled statement of another feature that
+2. **A deletion** (`spec-controller.spec.md` E38 to E40). Remove the feature's spec folder with `remove-spec`. Revise each unsettled statement of another feature that
    refers to the deleted feature, as Reconcile does, and record each revision. Change no settled statement: return
    each one that refers to the deleted feature as a conflict.
 
@@ -249,8 +248,7 @@ Council gave that contradicts a settled statement, and two settled statements in
 unsettled statement and a settled one is not written this way: revise or remove the unsettled statement, as Reconcile
 step 3 says.
 
-1. Take the next free ID with `node <this skill's folder>/scripts/rules.mjs next-id <README.md> Q`, and add
-   `- Q<n>: <the conflict>` under Open questions of the spec the change is for, or, while that spec does not exist
+1. Add `Q<n>: <the conflict>` with `create` (prefix `Q`) under Open questions of the spec the change is for, or, while that spec does not exist
    yet, of the spec that holds the settled statement. Name each statement in the conflict: by its ID and spec when it
    has one, and a change that has none by where its words are (the session, a commit, or an issue). Do not write the
    conflicting statement itself: it waits for the Council's answer.
@@ -263,13 +261,34 @@ A statement's history, quotes and evidence are not on its line: they go to the r
 
 `sdd.from` holds only origins, and `validate` fails any item that does not resolve (parent R287, R295): an ID of the spec, its parent, or its children; a qualified decision ID; a commit; the path of a file that exists; an issue or pull request reference; a URL; or `Council <date>` for the Council's words in this session, with today's date, as `Council 2026-11-29`. A test's title, its output, a quote, and a phrase such as `session 2026-11-29` or `the Council 2026-11-29` are not origins: they go in the record entry.
 
-1. **Adding.** Add the statement and its entry in the same change. The entry opens with the placement: its source and the quote or evidence that decided its state. A use case's first stateful field bullet opens the `## UC<n>` entry; a later one adds a paragraph (`spec-controller.spec.md` E149).
-2. **Revising.** Add a paragraph to the entry naming the source of the change, the quote or evidence, and what changed. A revision from evidence puts the evidence's location in the statement's `sdd.from`, such as the path of the failing test's file, and the test's title and output in the paragraph (`spec-controller.spec.md` E151).
-3. **Removing.** Remove the statement and its entry in the same change; no statement is kept as retired. Drop no citing item: with a successor, each `sdd.from` and `sdd.serves` item that cited the removed ID cites the successor; with none, while anything still cites it, mark the statement to be removed instead and repair each citer before a second removal completes it (parent R282; spec-integrity R405, R406, R407, UC21.12). Add a paragraph to the entry of each citing statement, naming the removed ID and what replaced it, or the repair (`spec-controller.spec.md` E152, E156; the Council, cyber-sdd#289 Q125 O315). Removing a use case's last stateful field bullet, or the use case, removes its `## UC<n>` entry; removing another bullet adds a paragraph naming the field.
+1. **Adding.** `create` adds the statement and its entry in the same change. The entry opens with the placement: its source and the quote or evidence that decided its state. A use case's first stateful field bullet opens the `## UC<n>` entry; a later one adds a paragraph (`spec-controller.spec.md` E149).
+2. **Revising.** `update --record` adds a paragraph to the entry naming the source of the change, the quote or evidence, and what changed. A revision from evidence puts the evidence's location in the statement's `sdd.from`, such as the path of the failing test's file, and the test's title and output in the paragraph (`spec-controller.spec.md` E151).
+3. **Removing.** `remove` removes the statement and its entry in the same change; no statement is kept as retired. Drop no citing item: with a successor, each `sdd.from` and `sdd.serves` item that cited the removed ID cites the successor; with none, while anything still cites it, mark the statement to be removed instead and repair each citer before a second removal completes it (parent R282; spec-integrity R405, R406, R407, UC21.12). Add a paragraph to the entry of each citing statement, naming the removed ID and what replaced it, or the repair (`spec-controller.spec.md` E152, E156; the Council, cyber-sdd#289 Q125 O315). Removing a use case's last stateful field bullet, or the use case, removes its `## UC<n>` entry; removing another bullet adds a paragraph naming the field.
 4. **The Council's hand edits.** Open an entry for each statement the Council added, add a paragraph citing the edit for each one it changed, and remove the entry of each one it removed; the statements that cited a removed one are handled as item 3 says (`spec-controller.spec.md` E153, E156).
 5. **Decision IDs.** A decision ID in `sdd.from` or the record is qualified by where it was recorded when known, as `cyber-sdd#289 Q65 O189`, never a bare `Q65` (parent R294).
 
 Run `node <this skill's folder>/scripts/rules.mjs validate <design spec folder>` after the change: it runs the record check (`src/spec/validate.spec.md` E32).
+
+## Writing through the commands
+
+Every change to a statement, to a reference, or to a spec file or a design spec's folder goes through `node <this skill's folder>/scripts/rules.mjs <command>`, never by hand, so the graph checks it and none of your writes bypasses it (spec-integrity R345, R442). A command writes the line, its annotation, its record paragraph (`--record <text>`), and the registry together, or refuses and writes nothing. It never judges: you decide what to change.
+
+| To | Command |
+| --- | --- |
+| add a statement, with its references | `create` |
+| read one with what cites it | `read` |
+| change a statement's text, state, or references, or a use case's field | `update` |
+| remove one, naming its successor or `none` | `remove` |
+| change its ID | `renumber` |
+| move it to another spec | `move-statement` |
+| add, remove, re-key, or move an `implements:`, `imports:`, or `sources:` entry | `entry` |
+| create, remove, or move a spec file or a design spec's folder | `create-spec`, `remove-spec`, `move` |
+| write the reference lists in their form | `format <spec file>` (with no file it rewrites the whole project) |
+| check the graph over the whole project, or the URLs | `check-spec`, `verify-urls` |
+
+A command given too few arguments names what it takes. On a refusal, read its reason, then fix the input, or when the fix is the Council's to decide, return it as a question; never edit the file to get around it.
+
+Edit by hand only what no command covers: prose that holds no reference and sits outside a statement, such as a heading or the lead paragraph. A migration converts files once, not through the commands (R345). Run `check-spec` where you check the graph, and `validate` for the structure (V1 to V14).
 
 ## Verdict record
 
@@ -343,3 +362,4 @@ Before reporting done on a controller call, check each of these against the resu
 - **C28.** Each conflict whose resolution would need a settled statement changed, returned by an Ask, a Write, or a Reconcile, was also written
   as a `Q<n>` under the Open questions of the spec the change is for, naming each statement in the conflict, and the
   conflicting statement itself was not written; a Write carrying the Council's answer removed that question.
+- **C35.** Each statement, reference, and spec file a Write or a Reconcile changed was changed through a `rules.mjs` command, none by hand; a refusal's reason was read and its input fixed, or the question returned to the Council, and no file was edited around it; and `check-spec` ran after the writes.

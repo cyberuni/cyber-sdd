@@ -77,7 +77,7 @@ spec was not judged.
 ## Controller
 
 When the workflow (`implement-workflow`) calls it to place the Council's words, reconcile statements, or record
-the verdicts `code-controller` returned, `spec-controller` is the controller of the spec set: the only writer of the design spec's statements (the functional spec's are `code-controller`'s). Load
+the verdicts `code-controller` returned, `spec-controller` is the controller of the spec set: the only writer of the design spec's statements (the functional spec's are `code-controller`'s), and it writes them, their references, and the spec files only through `rules.mjs` commands, which check the graph before they write. Load
 [`references/controller.md`](references/controller.md) and follow it. It holds the five states and who may change each, the statement form (the line, its `ail` annotation, and its record entry), the record entries a Write adds, revises, and removes,
 the calls Ask, Write, Reconcile, and Ready (with Ask on a new feature's intent, an edit, or a feature to deprecate or delete, and Write after a missed need, a failed verdict, a deprecation, a deletion, the Council's known-issue mark, the design verdicts `code-controller` returned, or the Oracle's thin finding), the verdict record those Writes fill, and the fresh-subagent review under Reconcile. The modes above work as before.
 
@@ -109,7 +109,7 @@ records a judge's pass; a row without one is stale.
 
 ## Validate
 
-Check the spec folder before you hand it back, by script: `node <this skill's folder>/scripts/rules.mjs validate <spec folder>`,
+Check the graph over the project with `node <this skill's folder>/scripts/rules.mjs check-spec`, and the spec folder before you hand it back, by script: `node <this skill's folder>/scripts/rules.mjs validate <spec folder>`,
 with `--ready` for a spec you present as ready, `--review-since <rev>` for a review run without the user, `--split <commit>`
 for a split commit, and `--tests <file or folder>` after `code-controller` derived tests. It prints one result per check below, `pass`, `fail`
 with each finding and its line, `manual`, or `na`, and exits 1 when any check fails (`src/spec/validate.spec.md`). A

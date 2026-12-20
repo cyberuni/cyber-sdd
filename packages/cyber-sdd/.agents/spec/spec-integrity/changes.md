@@ -4432,6 +4432,10 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/resolve.ts`, built in commit f62370c7.
 
+## R342.1
+
+Induced by the Architect, from how the unit of spec-integrity that added the criterion split the code: the edge into `src/spec-command.ts`, built in the commit that adds the spec commands to the cyber-sdd-2 command line.
+
 ## R343.1
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-update.ts`, built in commit 360afeed.

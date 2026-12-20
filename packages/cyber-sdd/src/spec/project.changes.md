@@ -89,3 +89,5 @@ Source: spec-integrity R334, R398 (induced), the check's scope, which the code a
 ## E20
 
 Source: spec-integrity R335 (induced), the check's scope, which the code already carried and the functional spec did not name. Induced from `src/spec/project.ts`, with its test `E20`.
+## E21
+Source: spec-integrity R342 (induced), the package's command line serves the commands as `rules.mjs` does. Induced from `src/spec-command.ts`, its test `E21`.

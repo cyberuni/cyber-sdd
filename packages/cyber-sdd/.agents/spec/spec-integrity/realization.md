@@ -54,7 +54,7 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 - The format command may rewrite a path or a URL that names another file or an item of one into the key alone or `<key>#<ID>`, through a key the citing file declares or one it adds (cyber-sdd#289 Q403 O749, Q439 O835, Q443 O844, Q444 O846); no criterion requires it, and every path and URL form stays valid when read (R472).
 - A list identifier (R532, R533, R534; cyber-sdd#304 Q5 O18, Q7 O19, Q8 O22) is one rule the shared resolver reads for every file it resolves an item of. Fan-out for the build, a change of AIL and not this spec's: AIL core takes the leading label of an item of an opted-in file as the entry's ID (https://github.com/cyber-uni/cyber-agentkit/issues/753), the label grammar being a subset of AIL's entry ID (`.research/list-identifiers/conclusion.md`, section 2, item 10), and the repository's research dossier files need `metadata.ail` in their front matter before a spec can cite their items (`.research/spec-integrity/evidence.md`, which R362 cites, has it since cyber-sdd#304 F45).
 - Units 1 to 7 as graphed (the Architect's call, 2026-12-20). A criterion is graphed when the pieces built carry every behavior it states: the check, the shared resolver, and the spec's validation (units 1 to 5, `src/spec/`), the write step (unit 6: `write.ts` with `files.ts`, `reading.ts`, and `update.ts`), and the commands (unit 7, one piece each: `create.ts`, `show.ts`, `statement-update.ts`, `statement-remove.ts`, `statement-renumber.ts`, `statement-move.ts`, `spec-create.ts`, `spec-entry.ts`, `spec-move.ts`, `spec-format.ts`, `spec-remove.ts`, `spec-urls.ts`, with `refwrite.ts` and `root.ts` beneath them). Each edge cites the functional spec criteria `E<n>` of the piece that carries the criterion, taken from the criteria's own `sdd.from` and `sdd.serves`, and the tests named for them; an edge from a command to `write.ts`, `update.ts`, `reading.ts`, or `files.ts` names the command that reaches it first. The criteria that units 1 to 5 graphed gained the edges of the commands' clauses under the same `## R<n>` (R341, R413, R503, R504, R509, R514, R517, R518, and the registry's update R394, R395, R396, R405, R441, R444, whose edge into the update itself is `update.ts`, since `updatedRegistry` moved there in unit 6). A criterion carried in part stays untraced, with no edge, until the rest is built, since a criterion is graphed or listed and never both. The criteria still untraced, and what each waits on:
-  - A part no piece builds: R342 (the package's `sdd` command line has no command of the spec set yet, `src/app.ts`, so only the skill's script gives the result), R362 (the repository's verify script does not run `rules.mjs check-spec`, which still reports the removed references of other specs).
+  - A part no piece builds: R362 (the repository's verify script does not run `rules.mjs check-spec`, which still reports the removed references of other specs).
   - A skill's rule and no code: R345 and R442 (what `spec-controller` and `code-controller` do through the commands is their `SKILL.md`'s text, a skill change and not this spec's).
   - The resolver's narrowing, and the realization's own records, which wait on unit 8: R437 and R339 (a bare ID still resolves through the family of a functional spec, the legacy read), R484 (a realization's bare IDs and `<key>#<ID>` items resolve through its own records once it is migrated), R450 and R480 (a verdict row's bare ID and `Inputs` cell have no resolution built).
   - The check's own scope, which the check carries only in part: R333, R375, and R387. The check reads the realization keys, `verdicts.md` rows, and test names through `citers.ts` only to find the citers of an ID it already knows (a removal's warning, E17), and does not report one that cites an ID naming no statement (R375), or say which reference kinds it covered (R333, R387), so no edge cites them. R332, R334, and R335 are carried (`src/spec/project.spec.md#E18`, `E19`, `E20`).
@@ -306,6 +306,11 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
   <!-- ail id: R341.2; sdd.from: R341, ../../../src/spec/validate.ts -->
 - R341.3 (induced) `validate.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E9`, `src/spec/resolve.test.ts#E21`.
   <!-- ail id: R341.3; sdd.from: R341, ../../../src/spec/resolve.ts -->
+
+## R342
+
+- R342.1 (induced) Council -> `spec-command.ts`: [project UC1](../../../src/spec/project.spec.md#uc1--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E21`.
+  <!-- ail id: R342.1; sdd.from: R342, ../../../src/spec-command.ts -->
 
 ## R343
 
@@ -1452,7 +1457,6 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 
 - R333
 - R339
-- R342
 - R345
 - R362
 - R375

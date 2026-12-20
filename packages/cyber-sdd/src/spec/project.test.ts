@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
@@ -262,5 +262,56 @@ describe('the whole-project check of the spec reference graph (spec-integrity R3
 		)
 		expect(fixed).toMatchObject({ updated: true })
 		expect(checkProject(root)).toMatchObject({ valid: true, failures: [] })
+	})
+	it('E21: each command of the spec set gives the same output and exit code through `cyber-sdd-2 spec <command>` as through rules.mjs (R342)', () => {
+		const pkg = join(import.meta.dirname, '../..')
+		const script = join(pkg, 'skills/spec-controller/scripts/rules.mjs')
+		const cli = join(pkg, 'dist/cli.js')
+		const twin = mkdtempSync(join(tmpdir(), 'project-twin-'))
+		try {
+			const ROOT = '<root>'
+			const same = (...args: string[]) => {
+				rmSync(twin, { recursive: true, force: true })
+				cpSync(root, twin, { recursive: true })
+				const through = (entry: string[], dir: string) => {
+					const r = spawnSync(process.execPath, [...entry, ...args.map((a) => (a === ROOT ? dir : a))], {
+						cwd: dir,
+						encoding: 'utf8',
+					})
+					return { status: r.status, stdout: r.stdout.replaceAll(dir, '<root>'), stderr: r.stderr }
+				}
+				const viaScript = through([script], root)
+				const viaCli = through([cli, 'spec'], twin)
+				expect(viaCli.status).toBe(viaScript.status)
+				expect(viaCli.stdout).toBe(viaScript.stdout)
+				expect(viaCli.stderr).toBe(viaScript.stderr)
+				return viaScript
+			}
+			expect(same('check-spec', ROOT).status).toBe(0)
+			expect(same('update', 'src/a.spec.md#E1', '--text', 'a changed text.').status).toBe(0)
+			expect(
+				same(
+					'create',
+					'.agents/spec/README.md',
+					'--section',
+					'T',
+					'--prefix',
+					'R',
+					'--state',
+					'directed',
+					'--text',
+					'a new one.',
+					'--root',
+					ROOT,
+				).stdout,
+			).toContain('"R3"')
+			expect(same('read', 'src/a.spec.md#E99').status).toBe(1)
+			const usage = same('update')
+			expect(usage.status).toBe(2)
+			expect(usage.stdout).toBe('')
+			expect(same('nope').status).toBe(2)
+		} finally {
+			rmSync(twin, { recursive: true, force: true })
+		}
 	})
 })

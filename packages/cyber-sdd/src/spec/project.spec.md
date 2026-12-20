@@ -93,3 +93,5 @@ flowchart TD
   <!-- ail id: E19; sdd.from: ../../.agents/spec/spec-integrity/README.md#R334, ../../.agents/spec/spec-integrity/README.md#R398 -->
 - E20 (induced) a hand edit that left an invalid reference is reported as any other invalid reference, and a repair through the `update` command makes the project valid again (R335).
   <!-- ail id: E20; sdd.from: ../../.agents/spec/spec-integrity/README.md#R335 -->
+- E21 (induced) the commands of the spec set (`check-spec`, `create`, `read`, `update`, `remove`, `renumber`, `create-spec`, `entry`, `move`, `move-statement`, `format`, `remove-spec`, `verify-urls`) are served by the package's command line as `cyber-sdd-2 spec <command> ...` through the one table `rules.mjs` serves, so the same input gives the same JSON on stdout and the same exit code (0, 1 for a refusal, 2 for a usage error) from either entry point (R342).
+  <!-- ail id: E21; sdd.from: src/spec-command.ts, ../../.agents/spec/spec-integrity/README.md#R342 -->

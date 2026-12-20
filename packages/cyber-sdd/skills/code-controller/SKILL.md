@@ -44,8 +44,8 @@ the feature.
    `cyber-agentkit`, passing this skill's folder as the default; when it cannot be loaded, read its bundled default
    in `references/`, the file named `<reference name>.default.md`, and add the project's own architecture concerns. From the design criteria and those concerns, decide which pieces of the
    implementation change or are added, each with its own functional spec. Write the realization, as the Architect
-   (code-controller.spec.md E15): for each referenced design criterion, a collaboration graph over those pieces; writing a
-   criterion's graph removes its entry from the realization's `## Untraced` list (E132). The edges
+   (code-controller.spec.md E15): for each referenced design criterion, a collaboration graph over those pieces under
+   `## R<n>`; writing a criterion's graph removes its entry from the realization's `## Untraced` list (E132). The edges
    are induced from how the code is split: a newer induction overrides one, and an edge the Council approves or
    directs is settled (parent R209). A design outcome that needs a black-box test becomes an integration test on an
    edge of the realization, written by the Builder (code-controller.spec.md E14). Each edge is one line: its head
@@ -84,7 +84,7 @@ the feature.
    case that has no id. Fix each and run it again before returning. Run
    `node <this skill's folder>/scripts/select.mjs --trace <feature>` beside it and fix each problem it lists the same way, as part of
    this Write: it covers every criterion in force in the feature, including ones the call did not name. A criterion it
-   names as unlisted gets its graph when the call named it, and otherwise a `- <feature>#R<n>` line under `## Untraced`,
+   names as unlisted gets its graph when the call named it, and otherwise a `- R<n>` line under `## Untraced`,
    not a graph (E133). Whether the edges are the right ones stays with you.
 6. Return what changed: each file and symbol, and the criteria each serves, and that the realization was written or
    updated. Take the criteria each changed piece or test serves from

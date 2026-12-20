@@ -1,43 +1,50 @@
-<!-- ail 1.0 -->
+---
+implements:
+  spec: ./README.md
+imports:
+  parent: ../README.md
+metadata:
+  ail: "1.0"
+---
 
 # Realization: implement
 
 The realization of the [implement](README.md) design spec: for each design criterion, a collaboration graph over the pieces
-that carry it out, after the use-case realization of the Rational Unified Process (parent R190; [ADR-0040](../../../../../docs/adr/0040-sdd-v2-design-spec-rationale-moved-out.md) D1, which holds the retired R204). It differs from
+that carry it out, after the use-case realization of the Rational Unified Process (parent#R190; [ADR-0040](../../../../../docs/adr/0040-sdd-v2-design-spec-rationale-moved-out.md) D1, which holds the retired R204). It differs from
 RUP's in grain (a design criterion, not a use case), in being partly checked by script, and in being written by the
 implementation's Architect, and it shows how the parts carry a criterion out, not that the criterion is met. `code-controller`
-holds it (parent R189, R193).
+holds it (parent#{R189, R193}).
 
 The criteria of the plugin's use cases moved to the parent with their realization, now
-[`../realization.md`](../realization.md), keyed `parent#R<n>` (the Council 2026-12-09, Q226 O346). Each section here is
-one design criterion of the workflow's own, joined by its key `implement#R<n>` (parent R195). Each line is one edge, in the
-statement form of parent R199 and R285: the line holds an ID, a state, and the text, with the annotation under it, and the text names the caller and the called piece and cites
+[`../realization.md`](../realization.md), where they are its own spec's criteria (the Council 2026-12-09, Q226 O346). Each section here is
+one design criterion of the workflow's own, headed by its bare ID, `## R<n>`, a criterion of the design spec this file's front matter declares in `implements:` (parent#R195; Council 2026-12-20, cyber-sdd#289 Q413 O771, Q402 O747). Each line is one edge, in the
+statement form of parent#R199 and parent#R285: the line holds an ID, a state, and the text, with the annotation under it, and the text names the caller and the called piece and cites
 the called piece's intent part with a link. The edges are induced, since the Architect reads them off how the code is
-split (parent R209). An edge's tests are the eval cases of the called piece, carried over from the retired `mapping.md`.
+split (parent#R209). An edge's tests are the eval cases of the called piece, carried over from the retired `mapping.md`.
 
 Every design criterion of the implement spec has a collaboration graph below, so the file lists no untraced criterion
-(parent R254).
+(parent#R254).
 
-## implement#R100
+## R100
 
 - R100-E1 (induced) sdd -> implement: [implement UC10](../../../skills/implement-workflow/implement-workflow.spec.md#uc10--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement-workflow cases `create-oracle-finding`.
-  <!-- ail id: R100-E1; sdd.from: skills/sdd/SKILL.md, parent R227 -->
+  <!-- ail id: R100-E1; sdd.from: skills/sdd/SKILL.md, parent#R227 -->
 - R100-E2 (induced) sdd -> implement: [implement UC10](../../../skills/implement-workflow/implement-workflow.spec.md#uc10--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement-workflow cases `update-oracle-settled`.
-  <!-- ail id: R100-E2; sdd.from: skills/sdd/SKILL.md, parent R227 -->
+  <!-- ail id: R100-E2; sdd.from: skills/sdd/SKILL.md, parent#R227 -->
 
-## implement#R101
+## R101
 
 - R101-E1 (induced) implement -> spec: [spec UC9](../../../skills/spec-controller/spec-controller.spec.md#uc9--reconcile-a-change-in-the-spec-set-a1). Tests: spec-controller cases `reconcile-review`.
   <!-- ail id: R101-E1; sdd.from: R101 -->
 - R101-E2 (induced) implement -> code: [code UC4](../../../skills/code-controller/code-controller.spec.md#uc4--reconcile-changed-code-into-statements-a1). Tests: code-controller cases `reconcile-architecture`.
   <!-- ail id: R101-E2; sdd.from: R101 -->
 - R101-E3 (induced) sdd -> implement: [implement UC10](../../../skills/implement-workflow/implement-workflow.spec.md#uc10--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement-workflow cases `update-mapped-design`.
-  <!-- ail id: R101-E3; sdd.from: skills/sdd/SKILL.md, parent R227 -->
+  <!-- ail id: R101-E3; sdd.from: skills/sdd/SKILL.md, parent#R227 -->
 
-## implement#R102
+## R102
 
 - R102-E1 (induced) sdd -> implement: [implement UC10](../../../skills/implement-workflow/implement-workflow.spec.md#uc10--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement-workflow cases `update-oracle-settled`.
-  <!-- ail id: R102-E1; sdd.from: skills/sdd/SKILL.md, parent R227 -->
+  <!-- ail id: R102-E1; sdd.from: skills/sdd/SKILL.md, parent#R227 -->
 - R102-E2 (induced) implement -> code: [code UC5](../../../skills/code-controller/code-controller.spec.md#uc5--decide-the-criterias-verdicts-a1). Tests: code-controller cases `gate-known-failing`, `gate-own-failure`, `gate-no-base-untouched`, `gate-no-base-touched`, `gate-eval-base-reuse`.
   <!-- ail id: R102-E2; sdd.from: R102 -->
 - R102-E3 (induced) code -> script `src/verdicts`: [verdicts UC2](../../../src/verdicts/verdicts.spec.md#uc2--decide-whether-a-set-of-verdicts-passes-the-gate-a1-a2). Tests: vitest tests `src/verdicts/verdicts.test.ts#E5`, `src/verdicts/verdicts.test.ts#E6`.

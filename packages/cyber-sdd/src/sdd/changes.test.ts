@@ -9,9 +9,13 @@ const script = resolve(import.meta.dirname, '../../skills/sdd/scripts/rules.mjs'
 
 const spec = (r1: string, extra = '') =>
 	`# Stale\n\nPurpose. (approved)\n\n## Criteria\n\n- R1 (approved) ${r1}\n  <!-- ail id: R1 -->\n- R2 (induced) second.\n  <!-- ail id: R2; sdd.from: src/demo.ts -->\n${extra}`
-const realization = `# Realization: stale
+const realization = `---
+implements:
+  spec: ./README.md
+---
+# Realization: stale
 
-## stale#R1
+## R1
 
 - R1-E1 (induced) Council -> script \`src/stale\`: [stale UC1](../../../src/stale/stale.spec.md#uc1). Tests: vitest tests \`src/stale/stale.test.ts#E1\`.
   <!-- ail id: R1-E1; sdd.from: src/stale/stale.ts stale -->

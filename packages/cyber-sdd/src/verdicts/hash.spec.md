@@ -89,7 +89,7 @@ flowchart TD
   spec leaves it standing. The hash covers only the visible line and its indented lines, and leaves out the `ail` annotation comment under it.
   <!-- ail id: E8; sdd.from: parent R196, parent R212, parent R280, cyber-sdd#289 Q97 O245, cyber-sdd#289 Q100 O253 -->
 - E9 (induced) an input written `<file>.md#R7` where the file holds no such statement hashes
-  the section whose heading is, or ends in, `R7`, as `## implement#R7` does in a realization, so a design row rests on
+  the section whose heading is, or ends in, `R7`, as `## R7` does in a realization, so a design row rests on
   its own collaboration.
   <!-- ail id: E9; sdd.from: parent R196, parent R212 -->
 - E10 (induced) an input written with a leading `./` or a

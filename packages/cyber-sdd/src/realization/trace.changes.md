@@ -28,13 +28,19 @@ Record before 2026-12-18: (induced, from parent R254)
 
 Revised at revision 2 of cyber-sdd#289 (the cold judge's finding at the gate after revision 1, spec text): the closing fragment "On the spec root that holds both `### UC*` and `### The plugin's use cases`." is now a sentence, "This holds on the spec root, where the criteria sit under both `### UC*` and `### The plugin's use cases`." What the statement says is unchanged.
 
+Revised by an agent for the Council 2026-12-20 (cyber-sdd#289 Q413 O771, Q402 O747): the design spec whose criteria are in force is the file the realization's front matter declares in `implements:`, beside it, or `README.md` when the feature has no realization.
+
 ## E2
 
 Record before 2026-12-18: (directed, the Council 2026-12-14, D7)
 
+Revised by an agent for the Council 2026-12-20 (cyber-sdd#289 Q413 O771, Q402 O747): a section's heading is the bare criterion ID `## R<n>`, in place of `## <feature>#R<n>`, naming a criterion of the design spec the realization's front matter declares in `implements:`; a realization with no such front matter is rejected. The old heading form is not read; the realizations were migrated.
+
 ## E3
 
 Record before 2026-12-18: (directed, from parent R254: "a list of criterion IDs the check reads, not prose")
+
+Revised by an agent for the Council 2026-12-20 (cyber-sdd#289 Q413 O771, Q402 O747): an untraced entry is the bare `- R<n>`, in place of `- <feature>#R<n>`, which is now a line the form rejects.
 
 ## E4
 
@@ -63,6 +69,8 @@ Record before 2026-12-18: (directed, the Council 2026-12-14, D8; modeled on `che
 ## E10
 
 Record before 2026-12-18: (directed, the Council 2026-12-14, D7)
+
+Revised by an agent for the Council 2026-12-20 (cyber-sdd#289 Q413 O771): the section is written `## R<n>`, as E2 now reads it.
 
 ## E11
 

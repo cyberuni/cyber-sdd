@@ -767,7 +767,7 @@ describe('statements, their annotations, and the record file (parent R199, R292)
 		const p = spec()
 		put(
 			'archive/realization.md',
-			'# R\n\n## archive#R1\n\n- R1-E1 (induced) a -> b: [b](b.md).\n  <!-- ail id: R1-E1; sdd.from: a.ts -->\n',
+			'---\nimplements:\n  spec: ./README.md\n---\n# R\n\n## R1\n\n- R1-E1 (induced) a -> b: [b](b.md).\n  <!-- ail id: R1-E1; sdd.from: a.ts -->\n',
 		)
 		expect(messages(p, 'V2')).toEqual(['R1-E1 has no entry in changes.md'])
 		put('empty/README.md', '# E\n\nOne.\n\n## Criteria\n\nNone.\n')

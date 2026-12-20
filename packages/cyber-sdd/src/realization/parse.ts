@@ -1,8 +1,12 @@
 // The strict grammar of `.agents/spec/<feature>/realization.md` (parent spec R190, R195, R199, R285). The file opens
-// with free prose; after it, each `## <feature>#R<n>` section is one design criterion, holding blank lines and edge
-// lines, each with its `ail` annotation under it, only, and `## Untraced` closes it with free prose. Any other line is
-// an error, so a malformed edge fails loudly instead of dropping out of a selection. The statement form of a line is
-// read by `src/spec/statement.ts`, the one reader of it.
+// with front matter whose `implements:` declares the design spec beside it, as `spec: ./README.md`, then free prose;
+// after it, each `## R<n>` section is one design criterion of that spec, holding blank lines and edge lines, each with
+// its `ail` annotation under it, only, and `## Untraced` closes it with free prose (spec-integrity R484, R505). Any
+// other line is an error, so a malformed edge fails loudly instead of dropping out of a selection. The statement form
+// of a line is read by `src/spec/statement.ts`, the one reader of it.
+import { posix } from 'node:path'
+import { parse } from 'yaml'
+import { read } from '../spec/markdown.js'
 import { isAnnotationLine, parseStatement } from '../spec/statement.js'
 
 /**
@@ -50,7 +54,7 @@ const TEXT = new RegExp(`^(${PARTY}) -> (${PARTY}): (.+)$`)
 const CITE =
 	/^\[([^\]]+)\]\(([^)\s]+)\)(?:: (.+)|\.(?: (Tests: ([a-z][a-z0-9-]*) (cases|tests) (\x60[^\x60]+\x60(?:, \x60[^\x60]+\x60)*)\.|The script has no piece spec yet\.))?)$/
 const INTEGRATION = /^integration test `([^`]+)` `([^`]+)`\.$/
-const HEADING = /^## ([a-z][a-z0-9-]*)#(R\d+)$/
+const HEADING = /^## (R\d+)$/
 
 function party(text: string): Party {
 	const script = /^script `([^`]+)`$/.exec(text)
@@ -60,10 +64,35 @@ function party(text: string): Party {
 }
 
 /**
- * Parses a realization. `feature` is the folder the file sits in; a section for any other feature is an error.
- * Throws a RealizationError naming the file and line of the first malformed one.
+ * The file name of the design spec a realization's front matter declares in `implements:`, as `spec: ./README.md`
+ * (spec-integrity R484). It names a file beside the realization, since a realization covers the design spec beside it.
+ * Throws a RealizationError when the front matter is missing, does not read, or declares no such file.
+ */
+export function declaredSpec(text: string, file = 'realization.md'): string {
+	const front = read(text).front
+	const want = 'front matter whose implements: declares the design spec beside it, as "spec: ./README.md"'
+	if (front === undefined) throw new RealizationError(file, 1, `a realization opens with ${want}`)
+	let data: unknown
+	try {
+		data = parse(front)
+	} catch (e) {
+		throw new RealizationError(file, 1, `the front matter does not read as YAML: ${(e as Error).message}`)
+	}
+	const spec = (data as { implements?: { spec?: unknown } } | null)?.implements?.spec
+	if (typeof spec !== 'string') throw new RealizationError(file, 1, `a realization opens with ${want}`)
+	const name = posix.normalize(spec.replace(/\\/g, '/'))
+	if (name.includes('/') || name === '.' || name === '..')
+		throw new RealizationError(file, 1, `implements: spec: ${spec} names no file beside the realization`)
+	return name
+}
+
+/**
+ * Parses a realization. `feature` is the key of the folder the file sits in, and each section's key is
+ * `<feature>#R<n>`, the citation ID a selection names it by. Throws a RealizationError naming the file and line of
+ * the first malformed one.
  */
 export function parseRealization(text: string, feature: string, file = 'realization.md'): Collaboration[] {
+	declaredSpec(text, file)
 	const sections: Collaboration[] = []
 	let current: Collaboration | undefined
 	let free = true // before the first `##`, and inside `## Untraced`
@@ -79,12 +108,11 @@ export function parseRealization(text: string, feature: string, file = 'realizat
 				continue
 			}
 			const h = HEADING.exec(line)
-			if (!h)
-				throw new RealizationError(file, n, `a section heading is "## <feature>#R<n>" or "## Untraced", got: ${line}`)
-			if (h[1] !== feature) throw new RealizationError(file, n, `the section is for ${h[1]}, not ${feature}`)
-			if (sections.some((s) => s.key === `${h[1]}#${h[2]}`))
-				throw new RealizationError(file, n, `${h[1]}#${h[2]} appears twice`)
-			current = { key: `${h[1]}#${h[2]}`, feature, criterion: h[2] as string, edges: [], line: n }
+			if (!h) throw new RealizationError(file, n, `a section heading is "## R<n>" or "## Untraced", got: ${line}`)
+			const criterion = h[1] as string
+			if (sections.some((s) => s.criterion === criterion))
+				throw new RealizationError(file, n, `${criterion} appears twice`)
+			current = { key: `${feature}#${criterion}`, feature, criterion, edges: [], line: n }
 			sections.push(current)
 			free = false
 			continue

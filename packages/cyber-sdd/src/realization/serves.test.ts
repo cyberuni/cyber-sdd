@@ -8,16 +8,20 @@ import { describeServes, serves } from './serves.js'
 
 const script = resolve(import.meta.dirname, '../../skills/code-controller/scripts/select.mjs')
 
-const text = `# Realization: demo
+const text = `---
+implements:
+  spec: ./README.md
+---
+# Realization: demo
 
-## demo#R1
+## R1
 
 - R1-E1 (induced) Council -> demo: [demo UC1](../../../skills/demo/demo.spec.md#uc1). Tests: demo cases \`a\`.
   <!-- ail id: R1-E1; sdd.from: src/demo.ts -->
 - R1-E2 (induced) demo -> script \`src/sel\`: [sel UC1](../../../src/sel/sel.spec.md#uc1). Tests: vitest tests \`src/sel/sel.test.ts#E1\`, \`src/sel/sel.test.ts#E2\`.
   <!-- ail id: R1-E2; sdd.from: src/demo.ts -->
 
-## demo#R2
+## R2
 
 - R2-E1 (induced) demo -> script \`src/sel\`: [sel UC2](../../../src/sel/sel.spec.md#uc2). Tests: vitest tests \`src/sel/sel.test.ts#E2\`.
   <!-- ail id: R2-E1; sdd.from: src/demo.ts -->
@@ -81,7 +85,7 @@ describe('the design criteria a piece or a test serves', () => {
 describe('the spec root (Q226 O346)', () => {
 	it('E8: an edge of the parent realization cites a file resolved from .agents/spec/', () => {
 		const parent =
-			'# Realization: parent\n\n## parent#R6\n\n- R6-E1 (induced) Council -> sdd: [sdd UC1](../../skills/sdd/sdd.spec.md#uc1). Tests: sdd cases `a`.\n  <!-- ail id: R6-E1; sdd.from: src/demo.ts -->\n'
+			'---\nimplements:\n  spec: ./README.md\n---\n# Realization: parent\n\n## R6\n\n- R6-E1 (induced) Council -> sdd: [sdd UC1](../../skills/sdd/sdd.spec.md#uc1). Tests: sdd cases `a`.\n  <!-- ail id: R6-E1; sdd.from: src/demo.ts -->\n'
 		const map = new Map([['parent', parseRealization(parent, 'parent')]])
 		expect(serves(map, ['skills/sdd/sdd.spec.md'])[0]?.serves.map((s) => s.ref)).toEqual(['parent#R6'])
 	})

@@ -7,6 +7,9 @@ import { checkRealization } from './check.js'
 
 const script = resolve(import.meta.dirname, '../../skills/code-controller/scripts/select.mjs')
 
+// The front matter each realization opens with, declaring the design spec beside it.
+const FRONT = '---\nimplements:\n  spec: ./README.md\n---\n'
+
 const edge = (id: string, tail: string) =>
 	`- ${id} (induced) Council -> piece: [piece UC1](../../../src/piece/piece.spec.md#uc1--do-it). ${tail}\n  <!-- ail id: ${id}; sdd.from: src/demo.ts -->\n`
 
@@ -21,7 +24,7 @@ function project(realization: string | undefined, files: Record<string, string> 
 		'skills/demo/evals/a/evals.yaml': 'cases:\n  - id: case-a\n',
 		...files,
 	}
-	if (realization !== undefined) all['.agents/spec/demo/realization.md'] = realization
+	if (realization !== undefined) all['.agents/spec/demo/realization.md'] = `${FRONT}${realization}`
 	for (const [path, text] of Object.entries(all)) {
 		mkdirSync(join(root, dirname(path)), { recursive: true })
 		writeFileSync(join(root, path), text)
@@ -29,14 +32,14 @@ function project(realization: string | undefined, files: Record<string, string> 
 	return root
 }
 
-const good = `# Realization: demo\n\n## demo#R1\n\n${edge('R1-E1', 'Tests: vitest tests `src/piece/piece.test.ts#E1`.')}${edge('R1-E2', 'Tests: demo cases `case-a`.')}\n## demo#R2\n\n${edge('R2-E1', 'The script has no piece spec yet.')}`
+const good = `# Realization: demo\n\n## R1\n\n${edge('R1-E1', 'Tests: vitest tests `src/piece/piece.test.ts#E1`.')}${edge('R1-E2', 'Tests: demo cases `case-a`.')}\n## R2\n\n${edge('R2-E1', 'The script has no piece spec yet.')}`
 
 const kinds = (root: string, ...criteria: string[]) =>
 	checkRealization(root, 'demo', criteria).problems.map((p) => `${p.kind}${p.edge ? `:${p.edge}` : ''}`)
 
 describe('check the realization an code Write produced', () => {
 	it('E1: a criterion with no section, or a section with no edge, is unrealized', () => {
-		const root = project(`${good}\n## demo#R3\n`)
+		const root = project(`${good}\n## R3\n`)
 		expect(kinds(root, 'R1', 'R2')).toEqual([])
 		expect(kinds(root, 'R1', 'R9', 'R3')).toEqual(['no-section', 'no-edges'])
 	})
@@ -53,32 +56,32 @@ describe('check the realization an code Write produced', () => {
 	it('E3: a cite to a missing file or a missing heading is a problem; a URL is not judged', () => {
 		const spec =
 			'- R1-E1 (induced) Council -> piece: [x](../../../src/gone/gone.spec.md).\n  <!-- ail id: R1-E1; sdd.from: src/demo.ts -->\n'
-		expect(kinds(project(`## demo#R1\n\n${spec}`), 'R1')).toEqual(['no-piece-spec:R1-E1'])
+		expect(kinds(project(`## R1\n\n${spec}`), 'R1')).toEqual(['no-piece-spec:R1-E1'])
 		const heading =
 			'- R1-E1 (induced) Council -> piece: [x](../../../src/piece/piece.spec.md#uc9--other).\n  <!-- ail id: R1-E1; sdd.from: src/demo.ts -->\n'
-		expect(kinds(project(`## demo#R1\n\n${heading}`), 'R1')).toEqual(['no-heading:R1-E1'])
+		expect(kinds(project(`## R1\n\n${heading}`), 'R1')).toEqual(['no-heading:R1-E1'])
 		const url =
 			'- R1-E1 (induced) Council -> piece: [x](https://example.com/a#b).\n  <!-- ail id: R1-E1; sdd.from: src/demo.ts -->\n'
-		expect(kinds(project(`## demo#R1\n\n${url}`), 'R1')).toEqual([])
+		expect(kinds(project(`## R1\n\n${url}`), 'R1')).toEqual([])
 	})
 	it('E4: a vitest or integration test needs its file and a test titled with the ID', () => {
-		const tests = (t: string) => `## demo#R1\n\n${edge('R1-E1', t)}`
+		const tests = (t: string) => `## R1\n\n${edge('R1-E1', t)}`
 		expect(kinds(project(tests('Tests: vitest tests `src/piece/piece.test.ts#E1`.')), 'R1')).toEqual([])
 		expect(kinds(project(tests('Tests: vitest tests `src/piece/piece.test.ts#E2`.')), 'R1')).toEqual(['no-test:R1-E1'])
 		expect(
 			kinds(project(tests('Tests: vitest tests `src/piece/piece.test.ts#E1`, `src/x.test.ts#E1`.')), 'R1'),
 		).toEqual(['no-test-file:R1-E1'])
 		const integration =
-			'## demo#R1\n\n- R1-E1 (induced) Council -> piece: integration test `src/piece/piece.test.ts` `E10`.\n  <!-- ail id: R1-E1; sdd.from: src/demo.ts -->\n'
+			'## R1\n\n- R1-E1 (induced) Council -> piece: integration test `src/piece/piece.test.ts` `E10`.\n  <!-- ail id: R1-E1; sdd.from: src/demo.ts -->\n'
 		expect(kinds(project(integration), 'R1')).toEqual([])
 	})
 	it('E5: an eval case needs an id in the owner evals', () => {
-		const cases = (id: string) => `## demo#R1\n\n${edge('R1-E1', `Tests: demo cases \`${id}\`.`)}`
+		const cases = (id: string) => `## R1\n\n${edge('R1-E1', `Tests: demo cases \`${id}\`.`)}`
 		expect(kinds(project(cases('case-a')), 'R1')).toEqual([])
 		expect(kinds(project(cases('case-b')), 'R1')).toEqual(['no-case:R1-E1'])
 	})
 	it('E6: an unknown runner, an owner with no evals, and an outside link are not judged', () => {
-		const other = `## demo#R1\n\n${edge('R1-E1', 'Tests: bats tests `x.bats#a`.')}${edge('R1-E2', 'Tests: nobody cases `c`.')}`
+		const other = `## R1\n\n${edge('R1-E1', 'Tests: bats tests `x.bats#a`.')}${edge('R1-E2', 'Tests: nobody cases `c`.')}`
 		expect(kinds(project(other), 'R1')).toEqual([])
 	})
 	it('E7: a new realization with no git history is read from disk', () => {
@@ -94,7 +97,7 @@ describe('check the realization an code Write produced', () => {
 	it('E8: every problem is listed, and the command exits 1 with them, or 0 when clean', () => {
 		const run = (root: string, design: string) =>
 			spawnSync(process.execPath, [script, '--root', root, '--check', 'demo', '--design', design], { encoding: 'utf8' })
-		const bad = project(`${good}\n## demo#R3\n\n${edge('R3-E1', 'Tests: demo cases `nope`.')}`)
+		const bad = project(`${good}\n## R3\n\n${edge('R3-E1', 'Tests: demo cases `nope`.')}`)
 		const failed = run(bad, 'R1,R3,R8')
 		expect(failed.status).toBe(1)
 		const out = JSON.parse(failed.stdout)
@@ -117,7 +120,8 @@ describe('the spec root (Q226 O346)', () => {
 	it('E10: the key parent checks .agents/spec/realization.md, with its cites resolved from .agents/spec/', () => {
 		const root = project(undefined, {
 			'.agents/spec/realization.md':
-				'# Realization: parent\n\n## parent#R6\n\n- R6-E1 (induced) Council -> piece: [piece UC1](../../src/piece/piece.spec.md#uc1--do-it). Tests: vitest tests `src/piece/piece.test.ts#E1`.\n  <!-- ail id: R6-E1; sdd.from: src/demo.ts -->\n',
+				FRONT +
+				'# Realization: parent\n\n## R6\n\n- R6-E1 (induced) Council -> piece: [piece UC1](../../src/piece/piece.spec.md#uc1--do-it). Tests: vitest tests `src/piece/piece.test.ts#E1`.\n  <!-- ail id: R6-E1; sdd.from: src/demo.ts -->\n',
 		})
 		expect(checkRealization(root, 'parent', ['R6']).problems).toEqual([])
 		expect(checkRealization(root, 'parent', ['R7']).problems.map((p) => p.kind)).toEqual(['no-section'])

@@ -6,7 +6,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { join, posix } from 'node:path'
 import { read, section } from '../spec/markdown.js'
 import { isStatementLine, parseAt } from '../spec/statement.js'
-import { parseRealization, RealizationError } from './parse.js'
+import { declaredSpec, parseRealization, RealizationError } from './parse.js'
 import { featureKeys, specDir } from './read.js'
 
 type ProblemKind = 'no-spec' | 'malformed' | 'unlisted' | 'not-in-force' | 'graphed-and-listed' | 'no-edge'
@@ -45,13 +45,14 @@ function criteria(text: string): Map<string, number> {
 	return inForce
 }
 
-const ENTRY = /^- ([a-z][a-z0-9-]*)#(R\d+)$/
+const ENTRY = /^- (R\d+)$/
 
 /**
- * E3: the entries of `## Untraced`, each `- <feature>#R<n>` on its own line, down to the next level-2 heading. Any
- * other line, an entry for another key, or an entry twice throws a RealizationError.
+ * E3: the entries of `## Untraced`, each `- R<n>` on its own line, naming a criterion of the design spec the
+ * realization's `implements:` declares, down to the next level-2 heading. Any other line, or an entry twice, throws a
+ * RealizationError.
  */
-function parseUntraced(text: string, feature: string, file = 'realization.md'): Entry[] {
+function parseUntraced(text: string, file = 'realization.md'): Entry[] {
 	const entries: Entry[] = []
 	let inside = false
 	for (const [i, line] of text.split(/\r?\n/).entries()) {
@@ -62,12 +63,10 @@ function parseUntraced(text: string, feature: string, file = 'realization.md'): 
 		}
 		if (!inside || line.trim() === '') continue
 		const m = ENTRY.exec(line)
-		if (!m)
-			throw new RealizationError(file, n, `a line under ## Untraced is an entry "- ${feature}#R<n>", got: ${line}`)
-		if (m[1] !== feature) throw new RealizationError(file, n, `the entry is for ${m[1]}, not ${feature}`)
-		const criterion = m[2] as string
+		if (!m) throw new RealizationError(file, n, `a line under ## Untraced is an entry "- R<n>", got: ${line}`)
+		const criterion = m[1] as string
 		if (entries.some((e) => e.criterion === criterion))
-			throw new RealizationError(file, n, `${feature}#${criterion} is listed twice`)
+			throw new RealizationError(file, n, `${criterion} is listed twice`)
 		entries.push({ criterion, line: n })
 	}
 	return entries
@@ -80,22 +79,26 @@ export function checkTrace(root: string, feature: string): TraceResult {
 	let graphed: string[] = []
 	let untraced: string[] = []
 	const done = (): TraceResult => ({ feature, ok: problems.length === 0, inForce, graphed, untraced, problems })
-	const specRel = posix.join(specDir(feature), 'README.md')
 	const rel = posix.join(specDir(feature), 'realization.md')
+	// E5: a spec with no realization graphs and lists nothing, so each criterion in force is unlisted (E4).
+	const text = existsSync(join(root, rel)) ? readFileSync(join(root, rel), 'utf8') : undefined
+	// E2: the design spec is the one the realization's `implements:` declares, beside it; with no realization, README.md.
+	let specRel = posix.join(specDir(feature), 'README.md')
+	let sections: ReturnType<typeof parseRealization> = []
+	let entries: Entry[] = []
+	if (text !== undefined) {
+		try {
+			specRel = posix.join(specDir(feature), declaredSpec(text, rel))
+			sections = parseRealization(text, feature, rel)
+			entries = parseUntraced(text, rel)
+		} catch (e) {
+			if (!(e instanceof RealizationError)) throw e
+			problems.push({ kind: 'malformed', message: e.message })
+			return done()
+		}
+	}
 	if (!existsSync(join(root, specRel))) {
 		problems.push({ kind: 'no-spec', message: `${specRel} does not exist` })
-		return done()
-	}
-	// E5: a spec with no realization graphs and lists nothing, so each criterion in force is unlisted (E4).
-	const text = existsSync(join(root, rel)) ? readFileSync(join(root, rel), 'utf8') : ''
-	let sections: ReturnType<typeof parseRealization>
-	let entries: Entry[]
-	try {
-		sections = parseRealization(text, feature, rel)
-		entries = parseUntraced(text, feature, rel)
-	} catch (e) {
-		if (!(e instanceof RealizationError)) throw e
-		problems.push({ kind: 'malformed', message: e.message })
 		return done()
 	}
 	const held = criteria(readFileSync(join(root, specRel), 'utf8'))
@@ -107,13 +110,13 @@ export function checkTrace(root: string, feature: string): TraceResult {
 			problems.push({
 				kind: 'no-edge',
 				criterion: s.criterion,
-				message: `${rel}:${s.line}: the section ${s.key} holds no edge: a collaboration graph has at least one`,
+				message: `${rel}:${s.line}: the section ${s.criterion} holds no edge: a collaboration graph has at least one`,
 			})
 		if (held.has(s.criterion)) continue
 		problems.push({
 			kind: 'not-in-force',
 			criterion: s.criterion,
-			message: `${rel}:${s.line}: the section ${s.key} names ${s.criterion}, ${notHeld}`,
+			message: `${rel}:${s.line}: the section ${s.criterion}, ${notHeld}`,
 		})
 	}
 	for (const e of entries) {
@@ -127,7 +130,7 @@ export function checkTrace(root: string, feature: string): TraceResult {
 			problems.push({
 				kind: 'graphed-and-listed',
 				criterion: e.criterion,
-				message: `${rel}:${e.line}: ${feature}#${e.criterion} has a collaboration graph and is listed untraced: remove the entry`,
+				message: `${rel}:${e.line}: ${e.criterion} has a collaboration graph and is listed untraced: remove the entry`,
 			})
 		}
 	}

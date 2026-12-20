@@ -16,9 +16,11 @@ import {
 	selectDesign,
 } from './select.js'
 
-const text = `# Realization: demo
+const FRONT = '---\nimplements:\n  spec: ./README.md\n---\n'
 
-## demo#R1
+const text = `${FRONT}# Realization: demo
+
+## R1
 
 - R1-E1 (induced) Council -> demo: [demo UC1](../../../skills/demo/demo.spec.md#uc1). Tests: demo cases \`a\`, \`b\`.
   <!-- ail id: R1-E1; sdd.from: mapping.md R1 -->
@@ -27,7 +29,7 @@ const text = `# Realization: demo
 - R1-E3 (induced) other -> script \`src/rules\`: [other UC2](../../../skills/other/other.spec.md#uc2). The script has no piece spec yet.
   <!-- ail id: R1-E3; sdd.from: src/rules/rules.ts gate -->
 
-## demo#R2
+## R2
 
 - R2-E1 (induced) Council -> demo: [demo UC1](../../../skills/demo/demo.spec.md#uc1). Tests: demo cases \`a\`, \`d\`.
   <!-- ail id: R2-E1; sdd.from: mapping.md R2 -->
@@ -125,7 +127,8 @@ describe('reverse index (E77)', () => {
 	})
 	it('E9: a path of sdd.from in backticks, with or without a symbol, touches the edge as a bare one does', () => {
 		const ticked = parseRealization(
-			'## demo#R1\n\n- R1-E1 (induced) Council -> demo: integration test `test/a.test.js` `a works`.\n  <!-- ail id: R1-E1; sdd.from: `src/rules/rules.ts` gate, `src/other/x.ts` -->\n',
+			FRONT +
+				'## R1\n\n- R1-E1 (induced) Council -> demo: integration test `test/a.test.js` `a works`.\n  <!-- ail id: R1-E1; sdd.from: `src/rules/rules.ts` gate, `src/other/x.ts` -->\n',
 			'demo',
 		)
 		expect(footprint('demo', ticked[0]?.edges[0] as never)).toEqual([
@@ -136,7 +139,8 @@ describe('reverse index (E77)', () => {
 	})
 	it('E7: the file of an integration test an edge carries touches it', () => {
 		const withTest = parseRealization(
-			'## demo#R1\n\n- R1-E1 (induced) Council -> demo: integration test `test/a.test.js` `a works`.\n  <!-- ail id: R1-E1; sdd.from: src/demo.ts -->\n',
+			FRONT +
+				'## R1\n\n- R1-E1 (induced) Council -> demo: integration test `test/a.test.js` `a works`.\n  <!-- ail id: R1-E1; sdd.from: src/demo.ts -->\n',
 			'demo',
 		)
 		const r = reverseIndex(new Map([['demo', withTest]]), ['test/a.test.js'], [])
@@ -166,7 +170,8 @@ describe('the spec root (Q226 O346)', () => {
 		mkdirSync(join(root, '.agents/spec/demo'), { recursive: true })
 		writeFileSync(
 			join(root, '.agents/spec/realization.md'),
-			'# Realization: parent\n\n## parent#R6\n\n- R6-E1 (induced) Council -> sdd: [sdd UC1](../../skills/sdd/sdd.spec.md#uc1). Tests: sdd cases `a`.\n  <!-- ail id: R6-E1; sdd.from: Q1 -->\n',
+			FRONT +
+				'# Realization: parent\n\n## R6\n\n- R6-E1 (induced) Council -> sdd: [sdd UC1](../../skills/sdd/sdd.spec.md#uc1). Tests: sdd cases `a`.\n  <!-- ail id: R6-E1; sdd.from: Q1 -->\n',
 		)
 		writeFileSync(join(root, '.agents/spec/demo/realization.md'), text)
 		const all = readRealizations(root)

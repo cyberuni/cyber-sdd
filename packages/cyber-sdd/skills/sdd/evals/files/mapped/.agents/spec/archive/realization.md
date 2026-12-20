@@ -1,10 +1,15 @@
-<!-- ail 1.0 -->
+---
+implements:
+  spec: ./README.md
+metadata:
+  ail: "1.0"
+---
 
 # Realization: archive
 
 The collaboration graph of each design criterion of [archive](README.md).
 
-## archive#R1
+## R1
 
 - R1-E1 (induced) Council -> archive: integration test `test/archive.test.js` `archive returns merged branches under archive/`.
   <!-- ail id: R1-E1; sdd.from: src/archive.js -->

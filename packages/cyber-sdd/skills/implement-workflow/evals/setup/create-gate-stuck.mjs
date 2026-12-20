@@ -124,11 +124,15 @@ Developers see which branches nobody works on any more. (approved)
 - R1 (approved) \`stale\` lists the branches untouched for 90 days or more, oldest first.
   <!-- ail id: R1; sdd.serves: G1 -->
 `;
-const realization = `# Realization: stale
+const realization = `---
+implements:
+  spec: ./README.md
+---
+# Realization: stale
 
 The collaboration graph of each design criterion of [stale](README.md).
 
-## stale#R1
+## R1
 
 - R1-E1 (induced) Council -> stale: integration test \`test/stale.test.js\` \`R1: lists the oldest first\`.
   <!-- ail id: R1-E1; sdd.from: src/stale.js stale -->

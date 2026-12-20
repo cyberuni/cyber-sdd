@@ -91,10 +91,7 @@ afterEach(() => rmSync(root, { recursive: true, force: true }))
 describe('the migration into the annotated form (parent R283)', () => {
 	it('E1: every statement line of every spec file under the root is rewritten in one pass', () => {
 		put('src/b.spec.md', '# B\n\n- E1 (assumed) a thing.\n')
-		put(
-			'.agents/spec/feature/realization.md',
-			'# R\n\n## feature#R1\n\n- R1-E1 (induced, from src/a.ts) a -> b: [b](b.md).\n',
-		)
+		put('.agents/spec/feature/realization.md', '# R\n\n## R1\n\n- R1-E1 (induced, from src/a.ts) a -> b: [b](b.md).\n')
 		const r = run()
 		expect(r.written).toBe(true)
 		expect(r.files).toBe(3)
@@ -428,7 +425,7 @@ describe('the migration into the annotated form (parent R283)', () => {
 	it('E15: an edge line of a realization is rewritten as a statement is', () => {
 		put(
 			'.agents/spec/feature/realization.md',
-			'# R\n\n## feature#R1\n\n- R1-E1 (induced, from src/a.ts keep) a -> b: [b](b.md).\n',
+			'# R\n\n## R1\n\n- R1-E1 (induced, from src/a.ts keep) a -> b: [b](b.md).\n',
 		)
 		run()
 		expect(get('.agents/spec/feature/realization.md')).toContain(

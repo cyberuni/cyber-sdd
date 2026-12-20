@@ -80,12 +80,12 @@ describe('parts of a Markdown file (R196, R212)', () => {
 `
 	const realization = `# Realization
 
-## demo#R1
+## R1
 
 - R1-E1 (induced) a -> b: [x](y.md).
   <!-- ail id: R1-E1; sdd.from: src/demo.ts -->
 
-## demo#R2
+## R2
 
 - R2-E1 (induced) a -> b: [x](y.md).
   <!-- ail id: R2-E1; sdd.from: src/demo.ts -->

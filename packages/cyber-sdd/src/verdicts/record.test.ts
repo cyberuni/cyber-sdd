@@ -24,7 +24,7 @@ beforeEach(() => {
 		'.agents/spec/archive/README.md',
 		'- R1 (approved) one\n  <!-- ail id: R1 -->\n- R2 (approved) two\n  <!-- ail id: R2 -->\n',
 	)
-	put('.agents/spec/archive/realization.md', '## archive#R1\nedges\n')
+	put('.agents/spec/archive/realization.md', '## R1\nedges\n')
 	git('add', '-A')
 	git('commit', '-q', '-m', 'init')
 })

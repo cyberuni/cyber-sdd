@@ -86,7 +86,7 @@ flowchart TD
   P -->|E12: an edge line and its annotation| ok[Parsed: id, state, caller, callee, cite, then tests, a note, or no piece spec, and sources]
   P -->|E13: a malformed line in a section, or an edge line with no annotation| err[An error naming the file and the line]
   P -->|E14: an edge of another criterion, or an ID twice| err
-  P -->|E15: a heading that is not a section of this feature, or a section twice| err
+  P -->|E15: no front matter declaring the spec, a heading that is not a bare R<n>, or a section twice| err
   P -->|E16: prose before the first section, or under Untraced| skip[Ignored]
 ```
 
@@ -133,9 +133,12 @@ flowchart TD
 - E14 (induced) an edge whose ID names another criterion than its section, or an edge ID that appears twice, is an
   error.
   <!-- ail id: E14; sdd.from: src/realization/select.ts -->
-- E15 (induced) a `##` heading that is neither `<feature>#R<n>` of the feature whose folder holds the file nor
-  `Untraced`, or a section that appears twice, is an error.
-  <!-- ail id: E15; sdd.from: src/realization/select.ts -->
+- E15 (induced) a realization opens with front matter whose `implements:` declares the design spec beside it, as
+  `spec: ./README.md`, and each section's heading is the bare `R<n>` of a criterion of that spec, which a selection names
+  as `<feature>#R<n>`, the feature being the folder that holds the file. A realization with no such front matter, a
+  `##` heading that is neither `R<n>` nor `Untraced`, such as `<feature>#R<n>`, or a section that appears twice, is an
+  error.
+  <!-- ail id: E15; sdd.from: src/realization/select.ts, Council 2026-12-20, cyber-sdd#289 Q413 O771, cyber-sdd#289 Q402 O747 -->
 - E16 (induced) the prose before the first section, and under `## Untraced`, is not parsed.
   <!-- ail id: E16; sdd.from: src/realization/select.ts -->
 - E17 (assumed) the key `parent` names the spec root's own criteria, as `parent#R6`: its realization is

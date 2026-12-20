@@ -24,9 +24,13 @@ Purpose. (approved)
 - R5 (tentative) fifth.
   <!-- ail id: R5 -->
 `
-const realization = `# Realization: stale
+const realization = `---
+implements:
+  spec: ./README.md
+---
+# Realization: stale
 
-## stale#R1
+## R1
 
 - R1-E1 (induced) Council -> script \`src/stale\`: [stale UC1](../../../src/stale/stale.spec.md#uc1). Tests: vitest tests \`src/stale/stale.test.ts#E1\`.
   <!-- ail id: R1-E1; sdd.from: src/stale/stale.ts stale -->

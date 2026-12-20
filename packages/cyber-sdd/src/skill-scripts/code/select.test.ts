@@ -6,16 +6,20 @@ import { describe, expect, it } from 'vitest'
 
 const script = resolve(import.meta.dirname, '../../../skills/code-controller/scripts/select.mjs')
 
-const realization = (extra = '') => `# Realization: demo
+const realization = (extra = '') => `---
+implements:
+  spec: ./README.md
+---
+# Realization: demo
 
-## demo#R1
+## R1
 
 - R1-E1 (induced) Council -> demo: [demo UC1](../../../skills/demo/demo.spec.md#uc1). Tests: demo cases \`a\`, \`b\`.
   <!-- ail id: R1-E1; sdd.from: mapping.md R1 -->
 - R1-E2 (induced) demo -> script \`src/rules\`: [demo UC2](../../../skills/demo/demo.spec.md#uc2). The script has no piece spec yet.
   <!-- ail id: R1-E2; sdd.from: src/rules/rules.ts gate -->
 ${extra}
-## demo#R2
+## R2
 
 - R2-E1 (induced) Council -> demo: [demo UC1](../../../skills/demo/demo.spec.md#uc1). Tests: demo cases \`c\`.
   <!-- ail id: R2-E1; sdd.from: src/demo.ts -->
@@ -93,7 +97,7 @@ describe('select.mjs', () => {
 			const r = run(root, ...args)
 			expect(r.code).toBe(1)
 			expect(r.out).toBe('')
-			expect(r.err).toContain('.agents/spec/demo/realization.md:9: not an edge line')
+			expect(r.err).toContain('.agents/spec/demo/realization.md:13: not an edge line')
 		}
 	})
 	it('E13: an edge line with no annotation, an annotation the form refuses, and an orphan annotation fail loudly (exit 1)', () => {
@@ -105,7 +109,7 @@ describe('select.mjs', () => {
 			const r = run(project(realization(line)), 'demo#R1')
 			expect(r.code, line).toBe(1)
 			expect(r.out).toBe('')
-			expect(r.err).toContain('.agents/spec/demo/realization.md:9:')
+			expect(r.err).toContain('.agents/spec/demo/realization.md:13:')
 			expect(r.err).toContain(message)
 		}
 	})

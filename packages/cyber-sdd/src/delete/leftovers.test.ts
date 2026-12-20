@@ -27,7 +27,8 @@ describe('what still refers to a deleted feature', () => {
 	it('E1: finds the name and the removed files in specs, code, tests, realizations, and verdict records', () => {
 		const root = project({
 			'.agents/spec/log/README.md': 'a\nuses archive#R1\n',
-			'.agents/spec/log/realization.md': '## log#R1\n\n- R1-E1 (induced) Council -> archive: x\n',
+			'.agents/spec/log/realization.md':
+				'---\nimplements:\n  spec: ./README.md\n---\n## R1\n\n- R1-E1 (induced) Council -> archive: x\n',
 			'.agents/spec/log/verdicts.md': '| archive#R1 | holds |\n',
 			'src/log.ts': "import './old/zip.js'\n",
 			'src/log.test.ts': 'archive is gone\n',
@@ -35,7 +36,7 @@ describe('what still refers to a deleted feature', () => {
 		})
 		expect(hits(root)).toEqual([
 			'spec:citation:.agents/spec/log/README.md:2',
-			'realization:name:.agents/spec/log/realization.md:3',
+			'realization:name:.agents/spec/log/realization.md:7',
 			'verdict:citation:.agents/spec/log/verdicts.md:1',
 			'test:name:src/log.test.ts:1',
 		])

@@ -80,6 +80,8 @@ Record before 2026-12-18: (induced, from `select.ts`)
 
 Record before 2026-12-18: (induced, from `select.ts`)
 
+Revised by an agent for the Council 2026-12-20 (cyber-sdd#289 Q413 O771, Q402 O747): a section's heading is the bare `R<n>` of a criterion of the design spec the realization's front matter declares in `implements:`, in place of `<feature>#R<n>`; the front matter is required, and the old heading is an error. A selection still names a criterion as `<feature>#R<n>`.
+
 ## E16
 
 Record before 2026-12-18: (induced, from `select.ts`)

@@ -716,6 +716,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#K9; added sdd.from project-spec#R112; added sdd.from project-spec#R13; added sdd.from project-spec#R173; removed sdd.from K9; removed sdd.from R112; removed sdd.from R13; removed sdd.from parent R173; removed sdd.from parent K9.
 
+Cold judge F3 of the 2026-12-20 migration sample: one label is one decision with one date. F20 is the agent's cold-review finding of 2026-11-30, not a Council decision (E28's record: "revised by an agent, cold review 2026-11-30, F20"; this entry: "revised by an agent with evidence, F20"); 2026-12-01 was the date of the separate agent revision from parent R173. The migration wrote the finding under the Council source of its record date; E28 and E46 now carry it as Council 2026-11-30 F20, the one date the records give it. Updated through the command: added sdd.decided-by Council 2026-11-30 F20; removed sdd.decided-by Council 2026-12-01 F20.
+
 ## E47
 
 Record before 2026-12-18: (induced, from K9)

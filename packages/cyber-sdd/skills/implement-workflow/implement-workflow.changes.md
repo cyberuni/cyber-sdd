@@ -278,6 +278,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q75` is named from the dated record: rule d: record: Q75 "confirmed by the Council, Q77", Q77 dated 2026-11-30; the entry itself names only 2026-12-01 (for Q104). Updated through the command: removed sdd.from Q75; added sdd.decided-by Council 2026-11-30 Q75.
 
+Cold judge F3 of the 2026-12-20 migration sample: one label is one decision with one date. Q77 is dated 2026-11-30 by the records of E20 ("Q75 confirmed by Council, Q77") and of P26's statements, and E20 already carried it as Council 2026-11-30; E21 carried it as Council 2026-12-01, the date of Q104. E21's Q77 now reads Council 2026-11-30, and Q104 stays Council 2026-12-01. Updated through the command: added sdd.decided-by Council 2026-11-30 Q77; removed sdd.decided-by Council 2026-12-01 Q77.
+
 ## E22
 
 Record before 2026-12-18: (directed, P27, from R121)

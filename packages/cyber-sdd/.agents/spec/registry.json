@@ -32810,12 +32810,12 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "Council 2026-12-01 F20",
+							"item": "Council 2026-12-14 {Q19, O50}",
 							"resolved": []
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "Council 2026-12-14 {Q19, O50}",
+							"item": "Council 2026-11-30 F20",
 							"resolved": []
 						}
 					]
@@ -34029,12 +34029,12 @@
 					"references": [
 						{
 							"list": "sdd.decided-by",
-							"item": "Council 2026-12-01 {Q77, Q104}",
+							"item": "Council 2026-12-01 Q104",
 							"resolved": []
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "Council 2026-11-30 Q75",
+							"item": "Council 2026-11-30 {Q75, Q77}",
 							"resolved": []
 						}
 					]
@@ -37315,7 +37315,12 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "Council 2026-11-30 {F22, F21, Q153}",
+							"item": "Council 2026-11-30 {F22, F21}",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-03 Q153",
 							"resolved": []
 						}
 					]

@@ -596,7 +596,7 @@ It takes each edge and test verdict exactly as the functional verdicts above dec
 
 - **E46** (induced) only `holds`, `known-failing`, `known-issue` (E60), and `declined` (E49) pass a gate (parent
   K9).
-  <!-- ail sdd.from: project-spec#{K9, R112, R13, R173}; sdd.decided-by: Council 2026-12-01 F20, Council 2026-12-14 {Q19, O50} -->
+  <!-- ail sdd.from: project-spec#{K9, R112, R13, R173}; sdd.decided-by: Council 2026-12-14 {Q19, O50}, Council 2026-11-30 F20 -->
 - **E47** (induced) a `strained` criterion, an unmet one of a kind per C22 of the criteria governance, does not pass.
   <!-- ail sdd.from: project-spec#K9 -->
 - **E48** (induced) an `unevaluated` criterion does not pass.

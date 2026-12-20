@@ -590,6 +590,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#K11; removed sdd.from K11; removed sdd.from parent K11.
 
+Cold judge F3 of the 2026-12-20 migration sample: one label is one decision with one date. Q153 is dated 2026-12-03 by the parent K11's record ("revised by the Council, Q153 O166, 2026-12-03") and by E60, which this statement's record says it aligned to; 2026-11-30 is the date of the agent's cold review that gave F22 and F21 (findings, not Council decisions), which keep it. E59's Q153 now reads Council 2026-12-03. Updated through the command: added sdd.decided-by Council 2026-12-03 Q153; removed sdd.decided-by Council 2026-11-30 Q153.
+
 ## E60
 
 Record before 2026-12-18: (induced, from R95, aligned to parent K11, Q153)

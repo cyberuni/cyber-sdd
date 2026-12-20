@@ -584,7 +584,7 @@ flowchart TD
   keeps its ID, so that it is the same statement (parent K11, R61). Adding or rewording an unsettled criterion does not
   count against it. The workflow then asks `code-controller` for the design criteria's verdicts again, answered from the
   existing verdicts, without rerunning the implementation.
-  <!-- ail sdd.from: project-spec#K11; sdd.decided-by: Council 2026-11-30 {F22, F21, Q153} -->
+  <!-- ail sdd.from: project-spec#K11; sdd.decided-by: Council 2026-11-30 {F22, F21}, Council 2026-12-03 Q153 -->
 - **E60** (induced) otherwise it is not conservative: a settled criterion is
   removed, or is no longer the same statement. A criterion added, removed, or reworded while unsettled does not make it so.
   <!-- ail sdd.from: project-spec#K11; sdd.decided-by: Council 2026-12-03 Q153 -->

@@ -320,7 +320,7 @@ flowchart TD
   workflow cannot carry a feature that lives outside the current repository, or that the Council put out of the
   session's scope; it is recorded as an issue in the project tracker, carrying the intent and references to its
   criteria, standing in for cyber-truss's routed job until cynapse can carry it.
-  <!-- ail sdd.decided-by: Council 2026-12-01 {Q77, Q104}, Council 2026-11-30 Q75 -->
+  <!-- ail sdd.decided-by: Council 2026-12-01 Q104, Council 2026-11-30 {Q75, Q77} -->
 
 ### The Oracle's review
 

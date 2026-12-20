@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { hashInput } from '../verdicts/hash.js'
 import { entries } from './conservative.js'
 import { mapParenthesis, migrate } from './migrate.js'
+import { migrateBold } from './migrate-bold.js'
 import { migrationCommit, predatesMigration } from './record.js'
 import { lint } from './statement.js'
 
@@ -1008,5 +1009,174 @@ describe('the migration into the annotated form (parent R283)', () => {
 		)
 		expect(text).toContain('- **E2** (assumed) tail\n  <!-- ail sdd.from: src/a.ts -->')
 		expect(lint(text).malformed).toEqual([])
+	})
+})
+
+/** A spec in the annotated form before the bold ID: the bare ID and an `id` key in each annotation. */
+const ANNOTATED = [
+	'---',
+	'metadata:',
+	'  ail: "1.0"',
+	'---',
+	'',
+	'# Feature',
+	'',
+	'## Use cases',
+	'',
+	'### UC1 (approved) — Keep a note (A1)',
+	'<!-- ail id: UC1 -->',
+	'',
+	'- Trigger (approved) the writer asks.',
+	'  <!-- ail -->',
+	'- Extensions:',
+	'  - UC1.1 (assumed) The note is empty.',
+	'    <!-- ail id: UC1.1 -->',
+	'',
+	'## Criteria',
+	'',
+	'### UC1',
+	'',
+	'- R1 (directed) every note is kept, wrapped',
+	'  onto two lines.',
+	'  <!-- ail id: R1; sdd.from: UC1; sdd.why: a, b -->',
+	'- **R2** (directed) already bold.',
+	'  <!-- ail -->',
+	'',
+	'```text',
+	'- R9 (directed) inside a fence',
+	'  <!-- ail id: R9 -->',
+	'```',
+	'',
+].join('\n')
+
+describe('the pass to the bold form (parent R283)', () => {
+	const bold = (dryRun = false, labels = false) => migrateBold(root, { dryRun, labels })
+	beforeEach(() => put('.agents/spec/feature/README.md', ANNOTATED))
+	it('E40: each statement line, use case heading, and edge line is written bold, each annotation loses its id, and nothing else changes', () => {
+		put(
+			'.agents/spec/feature/realization.md',
+			'---\nmetadata:\n  ail: "1.0"\n---\n\n# R\n\n## R1\n\n- R1.1 (induced) a -> b: [b](b.md).\n  <!-- ail id: R1.1; sdd.from: src/a.ts -->\n',
+		)
+		const r = bold()
+		expect(r).toMatchObject({
+			written: true,
+			files: 2,
+			statements: 3,
+			headings: 1,
+			annotations: 4,
+			labels: 0,
+			refused: [],
+		})
+		const text = get('.agents/spec/feature/README.md')
+		expect(text).toContain('### **UC1** (approved) — Keep a note (A1)\n<!-- ail -->\n')
+		expect(text).toContain('  - **UC1.1** (assumed) The note is empty.\n    <!-- ail -->')
+		expect(text).toContain(
+			'- **R1** (directed) every note is kept, wrapped\n  onto two lines.\n  <!-- ail sdd.from: UC1; sdd.why: a, b -->',
+		)
+		expect(text).toContain('- **R2** (directed) already bold.\n  <!-- ail -->')
+		// the group heading, the Trigger bullet, and the fenced block stay
+		expect(text).toContain('## Criteria\n\n### UC1\n\n- **R1**')
+		expect(text).toContain('- Trigger (approved) the writer asks.')
+		expect(text).toContain('```text\n- R9 (directed) inside a fence\n  <!-- ail id: R9 -->\n```')
+		expect(get('.agents/spec/feature/realization.md')).toContain(
+			'- **R1.1** (induced) a -> b: [b](b.md).\n  <!-- ail sdd.from: src/a.ts -->',
+		)
+		expect(lint(text).malformed).toEqual([])
+		// a second run changes nothing
+		expect(bold()).toMatchObject({ written: false, files: 0, statements: 0, headings: 0, annotations: 0, changed: [] })
+		expect(get('.agents/spec/feature/README.md')).toBe(text)
+	})
+	it('E41: the dry run writes nothing and counts what the pass would write, with the files named', () => {
+		put('src/b.spec.md', '---\nmetadata:\n  ail: "1.0"\n---\n\n# B\n\n- E1 (assumed) a thing.\n  <!-- ail id: E1 -->\n')
+		const before = get('.agents/spec/feature/README.md')
+		const r = bold(true)
+		expect(r).toMatchObject({ written: false, files: 2, statements: 3, headings: 1, annotations: 4 })
+		expect(r.changed.sort()).toEqual(['.agents/spec/feature/README.md', 'src/b.spec.md'])
+		expect(get('.agents/spec/feature/README.md')).toBe(before)
+		expect(get('src/b.spec.md')).toContain('- E1 (assumed)')
+		const cli = spawnSync(process.execPath, [script, 'migrate', '--bold', '--dry-run', root], { encoding: 'utf8' })
+		expect(cli.status).toBe(0)
+		expect(JSON.parse(cli.stdout)).toMatchObject({
+			written: false,
+			files: 2,
+			statements: 3,
+			headings: 1,
+			annotations: 4,
+		})
+		expect(get('src/b.spec.md')).toContain('- E1 (assumed)')
+		expect(spawnSync(process.execPath, [script, 'migrate', '--labels', root], { encoding: 'utf8' }).status).toBe(2)
+	})
+	it('E42: --labels writes the bare and backticked labels of an opted-in file outside the specs, and leaves tables, groups, paragraphs, records, and skills', () => {
+		const dossier = [
+			'<!-- ail 1.0 -->',
+			'',
+			'# Evidence',
+			'',
+			'## F5 — a finding',
+			'',
+			'- E1: first',
+			'- `E2` second',
+			'- **E3** already bold',
+			'1. E4. numbered',
+			'',
+			'| ID | Text |',
+			'| --- | --- |',
+			'| E5 | a row |',
+			'',
+			'E6 starts a paragraph, and see E7 in it.',
+			'',
+			'## Criteria',
+			'',
+			'### UC1',
+			'',
+			'```',
+			'- E8 in a fence',
+			'```',
+			'',
+		].join('\n')
+		put('.research/t/evidence.md', dossier)
+		put('.research/t/changes.md', dossier)
+		put('docs/not-opted.md', '# T\n\n- E1: first\n')
+		put('skills/x/SKILL.md', dossier)
+		put('skills/x/evals/e.md', dossier)
+		const r = bold(false, true)
+		expect(r).toMatchObject({ written: true, labels: 4, files: 2 })
+		expect(r.changed.sort()).toEqual(['.agents/spec/feature/README.md', '.research/t/evidence.md'])
+		const text = get('.research/t/evidence.md')
+		expect(text).toContain(
+			'## **F5** — a finding\n\n- **E1**: first\n- **E2** second\n- **E3** already bold\n1. **E4**. numbered',
+		)
+		expect(text).toContain('| E5 | a row |')
+		expect(text).toContain('E6 starts a paragraph, and see E7 in it.')
+		expect(text).toContain('### UC1\n\n```\n- E8 in a fence\n```')
+		for (const f of ['.research/t/changes.md', 'skills/x/SKILL.md', 'skills/x/evals/e.md']) expect(get(f)).toBe(dossier)
+		expect(get('docs/not-opted.md')).toBe('# T\n\n- E1: first\n')
+		expect(bold(false, true)).toMatchObject({ labels: 0, files: 0 })
+	})
+	it('E43: the pass writes through the write step, restores every file when a write fails, and leaves the eval fixtures', () => {
+		put('src/b.spec.md', '---\nmetadata:\n  ail: "1.0"\n---\n\n# B\n\n- E1 (assumed) a thing.\n  <!-- ail id: E1 -->\n')
+		put('skills/x/evals/files/case/.agents/spec/a/README.md', ANNOTATED)
+		const before = { a: get('.agents/spec/feature/README.md'), b: get('src/b.spec.md') }
+		let n = 0
+		expect(() =>
+			migrateBold(root, {
+				write: (path, text) => {
+					if (++n === 2) throw new Error('disk full')
+					writeFileSync(path, text)
+				},
+			}),
+		).toThrow(/restored/)
+		expect({ a: get('.agents/spec/feature/README.md'), b: get('src/b.spec.md') }).toEqual(before)
+		expect(bold()).toMatchObject({ written: true, files: 2 })
+		expect(get('skills/x/evals/files/case/.agents/spec/a/README.md')).toBe(ANNOTATED)
+		// a registry that cannot be read refuses the write, names why, and writes nothing (R397)
+		put('.agents/spec/registry.json', '{not json')
+		const was = get('src/b.spec.md')
+		put('src/c.spec.md', '---\nmetadata:\n  ail: "1.0"\n---\n\n# C\n\n- E1 (assumed) a thing.\n  <!-- ail id: E1 -->\n')
+		const refused = bold()
+		expect(refused.written).toBe(false)
+		expect(refused.refused.length).toBeGreaterThan(0)
+		expect(get('src/b.spec.md')).toBe(was)
+		expect(get('src/c.spec.md')).toContain('- E1 (assumed)')
 	})
 })

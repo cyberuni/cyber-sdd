@@ -10,6 +10,8 @@ imports:
   statement: ./statement.spec.md
   record: ./record.spec.md
   migrate: ./migrate.ts
+  spec-integrity: ../../.agents/spec/spec-integrity/README.md
+  migrate-bold: ./migrate-bold.ts
 metadata:
   ail: "1.0"
 ---
@@ -32,7 +34,7 @@ runs once, over the whole spec set, and afterwards the tools read only the new f
 
 - **Trigger:** the maintainer is about to migrate the spec set.
 - **Entry node:** `D` in the migration flowchart.
-- **Entry points:** `rules.mjs migrate --dry-run [<root>]` (primary).
+- **Entry points:** `rules.mjs migrate --dry-run [<root>]` (primary), and `rules.mjs migrate --bold --dry-run [--labels] [<root>]` for the pass to the bold form (E40, E41).
 - **Inputs:** the root that holds the spec files: every `*.spec.md` and every `.agents/spec/` file, `realization.md` files
   included.
 - **Success:** each line the migration cannot map, each fixture file it cannot rewrite (E20), and each file it cannot read (E23), with its file, its line where it has one, and the reason, the worklist of sources it left out for an agent (E32), and nothing written.
@@ -45,7 +47,7 @@ runs once, over the whole spec set, and afterwards the tools read only the new f
 
 - **Trigger:** the dry run lists no line, no fixture, and no unreadable file.
 - **Entry node:** `M` in the migration flowchart.
-- **Entry points:** `rules.mjs migrate [<root>]` (primary).
+- **Entry points:** `rules.mjs migrate [<root>]` (primary), and `rules.mjs migrate --bold [--labels] [<root>]` for the pass to the bold form (E40, E42, E43).
 - **Inputs:** the same root.
 - **Success:** every statement line of every file in the new form, each file that holds a statement opted in (E14, parent R284), its record file written (E24), a count of what was written, and `spec-controller`'s tools reading only the new form afterwards.
 - **serves:** parent#R283
@@ -98,6 +100,10 @@ flowchart TD
   M -->|E20: an eval fixture spec, or a .diff fixture| fx[Migrated, or listed to fix by hand]
   M -->|E23: an unreadable file, or a write that fails partway| fl[Listed with nothing written, or every file restored]
   M -->|E39: the write| wr[Through the write step, checked whole, with the registry, or refused and nothing written]
+  M -->|E40: the pass to the bold form| bold[Each ID bold, no id key, nothing else changed]
+  D -->|E41: the dry run of the bold pass| counts[The counts, no file written]
+  M -->|E42: the labels of a file outside the specs| lab[A bold label at the start of its item]
+  M -->|E43: a write of the bold pass| wr[Through the write step, or nothing written]
 ```
 
 - E1 (directed) the migration rewrites every statement line of every spec file under the root in one pass, the design specs, the
@@ -186,3 +192,11 @@ flowchart TD
   <!-- ail id: E38; sdd.from: migrate, project-spec#R199 -->
 - E39 (induced) the write goes through the write step (`write.spec.md`, spec-integrity R345), so the files and the project's registry are checked whole and written together: an output that would create an invalid reference, one that a statement's old text already held among them, is listed with its file and line as a line the migration did not write (E2), and a registry that cannot be read refuses it (spec-integrity R397); in either case nothing is written.
   <!-- ail id: E39; sdd.from: ../../.agents/spec/spec-integrity/README.md#{R345, R384, R397}, migrate -->
+- **E40** (directed) the migration has a pass to the bold form, `rules.mjs migrate --bold [--labels] [--dry-run] [<root>]`, over the same files E1 reads: each statement line `- <ID> (<state>) <text>` becomes `- **<ID>** (<state>) <text>`, a use case heading `### UC<n> (<state>) — <title> (<actors>)` becomes `### **UC<n>** (<state>) — …`, an edge line of a realization the same, and each annotation loses its `id` key; the state, the text, its wrapped lines, and every other key stay as they were, a line already in the bold form is not touched, and a second run changes nothing (parent R283, R199, spec-integrity R546).
+  <!-- ail sdd.from: project-spec#{R283, R199}, spec-integrity#R546 -->
+- **E41** (directed) the dry run of the bold pass, `migrate --bold --dry-run`, writes no file and gives the counts of what the pass would write: the files, the statement lines, the use case headings, the annotations that lose their `id`, and the labels `--labels` would bold, with the files named; a run with nothing to write gives zeros and the same counts when run again after the write (E1, E40).
+  <!-- ail sdd.from: project-spec#R283 -->
+- **E42** (directed) with `--labels` the bold pass also writes the bare label, or the label in backticks, that opens a list item or a heading of an opted-in Markdown file outside the spec set and outside `evals/`, as a bold label, followed by what followed it (`- E1: text` becomes `- **E1**: text`); a table row, a group heading `### UC<n>` under `## Criteria`, a label in a paragraph or a fenced block, a record file (`changes.md`, `<name>.changes.md`, `<name>.verdicts.md`), a `SKILL.md`, and a file that does not opt in are not touched (spec-integrity R546, R532).
+  <!-- ail sdd.from: spec-integrity#{R546, R532} -->
+- **E43** (directed) the bold pass writes through the write step as E1 does, the files and the registry together, restoring every file already written when a write fails, and it leaves the eval fixtures under `skills/*/evals/` as they are; the check the write step runs refuses a set that leaves the project invalid, and then names why and writes nothing (parent R283, spec-integrity R320, R345).
+  <!-- ail sdd.from: project-spec#R283, spec-integrity#{R320, R345} -->

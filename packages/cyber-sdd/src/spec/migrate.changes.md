@@ -351,3 +351,21 @@ Source: spec-integrity R345, R384, R397 (approved by the Council), unit 6 of its
 The reference lists were formatted through the command (src/spec/migrate.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R345 was gathered into ../../.agents/spec/spec-integrity/README.md#{R345, R384, R397}; sdd.from ../../.agents/spec/spec-integrity/README.md#R384 was gathered into ../../.agents/spec/spec-integrity/README.md#{R345, R384, R397}; sdd.from ../../.agents/spec/spec-integrity/README.md#R397 was gathered into ../../.agents/spec/spec-integrity/README.md#{R345, R384, R397}.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from migrate; removed sdd.from src/spec/migrate.ts.
+
+## E40
+
+Unit 9h (2026-12-20): the pass to the bold form beside E1, with its dry run (parent R283, R199; spec-integrity R546, R345).
+
+## E41
+
+Unit 9h (2026-12-20): the pass to the bold form beside E1, with its dry run (parent R283, R199; spec-integrity R546, R345).
+
+Unit 9h (2026-12-20): the pass to the bold form beside E1 (parent R283, R199; spec-integrity R546). Updated through the command: text.
+
+## E42
+
+Unit 9h (2026-12-20): the pass to the bold form beside E1, with its dry run (parent R283, R199; spec-integrity R546, R345).
+
+## E43
+
+Unit 9h (2026-12-20): the pass to the bold form beside E1, with its dry run (parent R283, R199; spec-integrity R546, R345).

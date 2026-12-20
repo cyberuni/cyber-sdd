@@ -630,10 +630,10 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 
 ## R283
 
-- R283.1 (induced) spec -> script `src/spec`: [migrate UC1](../../src/spec/migrate.spec.md#uc1--preview-what-the-migration-cannot-map-a1). Tests: vitest tests `src/spec/migrate.test.ts#E2`, `src/spec/migrate.test.ts#E3`, `src/spec/migrate.test.ts#E27`.
-  <!-- ail id: R283.1; sdd.from: migrate -->
-- R283.2 (induced) spec -> script `src/spec`: [migrate UC2](../../src/spec/migrate.spec.md#uc2--rewrite-every-spec-in-one-pass-a1-a2). Tests: vitest tests `src/spec/migrate.test.ts#E1`, `src/spec/migrate.test.ts#E10`, `src/spec/migrate.test.ts#E16`, `src/spec/migrate.test.ts#E18`, `src/spec/migrate.test.ts#E19`, `src/spec/migrate.test.ts#E20`, `src/spec/migrate.test.ts#E21`, `src/spec/migrate.test.ts#E23`, `src/spec/migrate.test.ts#E25`, `src/spec/migrate.test.ts#E30`, `src/spec/migrate.test.ts#E31`, `src/spec/migrate.test.ts#E33`.
-  <!-- ail id: R283.2; sdd.from: migrate -->
+- R283.1 (induced) spec -> script `src/spec`: [migrate UC1](../../src/spec/migrate.spec.md#uc1--preview-what-the-migration-cannot-map-a1). Tests: vitest tests `src/spec/migrate.test.ts#E2`, `src/spec/migrate.test.ts#E3`, `src/spec/migrate.test.ts#E27`, `src/spec/migrate.test.ts#E41`.
+  <!-- ail sdd.from: migrate -->
+- R283.2 (induced) spec -> script `src/spec`: [migrate UC2](../../src/spec/migrate.spec.md#uc2--rewrite-every-spec-in-one-pass-a1-a2). Tests: vitest tests `src/spec/migrate.test.ts#E1`, `src/spec/migrate.test.ts#E10`, `src/spec/migrate.test.ts#E16`, `src/spec/migrate.test.ts#E18`, `src/spec/migrate.test.ts#E19`, `src/spec/migrate.test.ts#E20`, `src/spec/migrate.test.ts#E21`, `src/spec/migrate.test.ts#E23`, `src/spec/migrate.test.ts#E25`, `src/spec/migrate.test.ts#E30`, `src/spec/migrate.test.ts#E31`, `src/spec/migrate.test.ts#E33`, `src/spec/migrate.test.ts#E40`, `src/spec/migrate.test.ts#E42`, `src/spec/migrate.test.ts#E43`.
+  <!-- ail sdd.from: migrate -->
 - R283.3 (induced) spec -> script `src/spec`: [record UC3](../../src/spec/record.spec.md#uc3--find-the-migration-commit-a1). Tests: vitest tests `src/spec/record.test.ts#E3`.
   <!-- ail id: R283.3; sdd.from: record-3 -->
 - R283.4 (induced) spec -> script `src/spec`: [statement UC1](../../src/spec/statement.spec.md#uc1--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E13`.

@@ -2928,11 +2928,23 @@ Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R283 its g
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from migrate; removed sdd.from src/spec/migrate.ts.
 
+Build 9 unit 9h (2026-12-20): the edge gained `migrate.test.ts#E41`, the criterion of the dry run of the pass to the bold form. Edge line written by hand.
+
+Updated through the command: added sdd.decided-by Council 2026-12-20 O68.
+
+Updated through the command: removed sdd.decided-by Council 2026-12-20 O68.
+
 ## R283.2
 
 Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R283 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the functional specs cite as serving R283.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from migrate; removed sdd.from src/spec/migrate.ts.
+
+Build 9 unit 9h (2026-12-20): the edge gained `migrate.test.ts#E40`, `#E42`, and `#E43`, the criteria of the pass to the bold form, its labels, and its write. Edge line written by hand.
+
+Updated through the command: added sdd.decided-by Council 2026-12-20 O68.
+
+Updated through the command: removed sdd.decided-by Council 2026-12-20 O68.
 
 ## R283.3
 

@@ -21,6 +21,7 @@ main(() =>
 			'move-statement',
 			'remove-spec',
 			'format',
+			'verify-urls',
 			'ready',
 			'lint',
 			'statement',

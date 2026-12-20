@@ -1,0 +1,63 @@
+# Changes
+
+The record of the statements of `spec-urls.spec.md` (spec-integrity unit 7k).
+
+## A1
+
+Source: the verifying command of the spec reference graph (spec-integrity UC34), built from the Council's order for a spec reference graph. Placement: the actor, induced from the callers the build adds.
+
+## E1
+
+Source: spec-integrity R520, R533, R534 (in the states the design spec holds them), unit 7k of its build. Induced from `src/spec/spec-urls.ts`, with its test `E1`.
+
+## E2
+
+Source: spec-integrity UC34.1, R521 (in the states the design spec holds them), unit 7k of its build. Induced from `src/spec/spec-urls.ts`, with its test `E2`.
+
+## E3
+
+Source: spec-integrity UC34.2, R522 (in the states the design spec holds them), unit 7k of its build. Induced from `src/spec/spec-urls.ts`, with its test `E3`.
+
+## E4
+
+Source: spec-integrity UC34.3, R522 (in the states the design spec holds them), unit 7k of its build. Induced from `src/spec/spec-urls.ts`, with its test `E4`.
+
+## E5
+
+Source: spec-integrity UC34.4, R523 (in the states the design spec holds them), unit 7k of its build. Induced from `src/spec/spec-urls.ts`, with its test `E5`.
+
+## E6
+
+Source: spec-integrity UC34.5, R523 (in the states the design spec holds them), unit 7k of its build. Induced from `src/spec/spec-urls.ts`, with its test `E6`.
+
+## E7
+
+Source: spec-integrity UC34.6, R524 (in the states the design spec holds them), unit 7k of its build. Induced from `src/spec/spec-urls.ts`, with its test `E7`.
+
+## E8
+
+Source: spec-integrity UC34.6, R524 (in the states the design spec holds them), unit 7k of its build. Induced from `src/spec/spec-urls.ts`, with its test `E8`.
+
+## E9
+
+Source: spec-integrity UC34.7, R525 (in the states the design spec holds them), unit 7k of its build. Induced from `src/spec/spec-urls.ts`, with its test `E9`.
+
+## E10
+
+Source: spec-integrity UC34.8, R526 (in the states the design spec holds them), unit 7k of its build. Induced from `src/spec/spec-urls.ts`, with its test `E10`.
+
+## E11
+
+Source: spec-integrity UC34.9, R527 (in the states the design spec holds them), unit 7k of its build. Induced from `src/spec/spec-urls.ts`, with its test `E11`.
+
+## E12
+
+Source: spec-integrity UC34.7, R520, R533, R534 (in the states the design spec holds them), unit 7k of its build. Induced from `src/spec/spec-urls.ts`, with its test `E12`.
+
+## E13
+
+Source: spec-integrity UC34.1, R521 (in the states the design spec holds them), unit 7k of its build. Induced from `src/spec/spec-urls.ts`, with its test `E13`.
+
+## E14
+
+Source: spec-integrity UC34, R342 (in the states the design spec holds them), unit 7k of its build. Induced from `src/spec/spec-urls.ts`, with its test `E14`.

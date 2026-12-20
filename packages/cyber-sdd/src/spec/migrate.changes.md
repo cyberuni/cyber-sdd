@@ -114,6 +114,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Update
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R286; removed sdd.from parent R286.
 
+cyber-sdd#304 {Q37, O91}, judge round 38 F4: the sentence said the bold `- **serves:**` bullets are not statements and are left alone; a functional spec's use case is a statement now (project-spec R286), so R283's pass leaves the bullets and R306's later pass moves them. Updated through the command: text; added sdd.from project-spec#R306; added sdd.decided-by cyber-sdd#304 Q37; added sdd.decided-by cyber-sdd#304 O91.
+
 ## E10
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q125 O315, parent R282, R283)
@@ -183,6 +185,8 @@ Record before 2026-12-18: (directed, the Council 2026-12-17, cyber-sdd#289 Q67 O
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q67 O185; removed sdd.from cyber-sdd#289 Q74 O203; removed sdd.from cyber-sdd#289 F52; added sdd.decided-by cyber-sdd#289 Q67; added sdd.decided-by cyber-sdd#289 O185; added sdd.decided-by cyber-sdd#289 Q74; added sdd.decided-by cyber-sdd#289 O203; added sdd.decided-by cyber-sdd#289 F52.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R283; added sdd.from project-spec#R199; removed sdd.from parent R283; removed sdd.from parent R199.
+
+cyber-sdd#304 {Q37, O91}, judge round 38 F4 (the same stale reading as E9, found by the grep): the bullets are left by R283's pass and moved by R306's later pass. Updated through the command: text; added sdd.from project-spec#R306; added sdd.decided-by cyber-sdd#304 Q37; added sdd.decided-by cyber-sdd#304 O91.
 
 ## E20
 

@@ -170,6 +170,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 Unit 9f (2026-12-20): the reader reads the bold form and the old form, the annotation id optional (parent R199, R280, R281; spec-integrity R532, R546); the stale id and bare-label wording revised. Updated through the command: text.
 
+cyber-sdd#304 {Q37, O91}, judge round 38 F4 (the same stale reading, found by the grep): R283's pass leaves a bullet with no parenthesized state, and R306's later pass moves a `serves:` bullet and normalizes a Council-worded field bullet (F7). Updated through the command: text; added sdd.from project-spec#R306; added sdd.decided-by cyber-sdd#304 Q37; added sdd.decided-by cyber-sdd#304 O91.
+
 ## E22
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q125 O315, parent R280)

@@ -2478,6 +2478,8 @@ Agent-settled (induced), cyber-sdd#304 F87: the address is stated as a property 
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F159; removed sdd.from cyber-sdd#304 F56; removed sdd.from cyber-sdd#304 F57; removed sdd.from cyber-sdd#304 F87; added sdd.decided-by cyber-sdd#289 F159; added sdd.decided-by cyber-sdd#304 F56; added sdd.decided-by cyber-sdd#304 F57; added sdd.decided-by cyber-sdd#304 F87.
 
+cyber-sdd#304 {Q37, O91}, judge round 38 F6: a use case's own address names no field, so it does not collide with a field bullet's address. Updated through the command: text; added sdd.decided-by cyber-sdd#304 Q37; added sdd.decided-by cyber-sdd#304 O91.
+
 ## R403
 
 An agent placed this (induced), as a subagent, from UC18.6, to check G18, on cyber-sdd#289 F164.
@@ -7039,6 +7041,10 @@ Council 2026-12-20, cyber-sdd#304 Q30 (withdrawn): R545 stood in the Use cases s
 
 Created for cyber-sdd#304 Q37 O91 and Q34 O84: a functional spec's use case is a statement, so its upward links are inside the reference graph. Build: the update command's --add-serves and --remove-serves take a use case's address <path>#UC<n>, today the address of a field bullet (R402).
 
+cyber-sdd#304 {Q37, O91}, judge round 38 F6: the address of a functional use case is `<path>#UC<n>`, because a bare `UC<n>` is ambiguous across functional specs (R493); every statement update applies to a converted use case (`--add-from`, `--remove-from`, `--add-decided-by`, `--remove-decided-by`, `--add-serves`, `--remove-serves`, text, and state); and a heading with no annotation line yet gets one written under it. Updated through the command: text.
+
 ## R549
 
 Created for cyber-sdd#304 Q37 O91 and Q34 O84. Build: the label reader declares a functional use case's heading, the check reads its annotation, and a leftover serves bullet or plain heading is refused once the functional specs are migrated (project-spec#R306); validate's V4 and V5 apply to design specs and are not this criterion's.
+
+cyber-sdd#304 {Q37, O91}, judge round 38 F2: the refusal holds unconditionally; the earlier text said the check does not refuse a plain heading or a `serves:` bullet until the migration runs, and named no signal. The migration is a command shipped in the same release (project-spec#R306), and this repo is migrated in the same build that adds the refusal. The clause that an item of `sdd.serves` that resolves to nothing fails the check only repeated R295 and R333, and is dropped. Updated through the command: text; added sdd.from project-spec#R306.

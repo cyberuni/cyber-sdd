@@ -620,6 +620,8 @@ Judge round 36 F2: the rule for where and in what form a label declares is spec-
 
 cyber-sdd#304 Q37 O91: the form applies to a functional spec's use case as to a design spec's; R286 holds its upward links and R305 its state. Updated through the command: text; added sdd.decided-by cyber-sdd#304 Q37; added sdd.decided-by cyber-sdd#304 O91.
 
+cyber-sdd#304 {Q37, O91}, judge round 38 F7: V4 and V5 apply to design specs only, so the sentence about the use-case heading check says "of a design spec"; a functional spec's use case is held to the same form by spec-integrity R549. Updated through the command: text.
+
 ## R200
 
 Record before 2026-12-18: (directed, agent choice accepted, Q135 D15; serves R191; from UC*, G8, A4)
@@ -3214,6 +3216,10 @@ Created through the command (induced), from code-controller, need-check, sdd-arc
 
 Created for cyber-sdd#304 Q37 O91 (the Council: 'functional spec are also specs and agent instructions. Same logic applies.'). Evidence: functional specs write a use case with no state; their actors (A1) and extensions (UC<n>.m) are induced with sdd.from the key imports: declares for the code (63 induced, 11 assumed, 8 directed of 82 extensions), and 688 of 1150 criteria are induced; no functional use case cites a Council word. The strongest-state-of-criteria rule was not taken: a use case does not own criteria, which cite edges. Agent-settled; the Council may object.
 
+cyber-sdd#304 {Q37, O91}, judge round 38 F1 and F5: the record entry above says no functional use case cites a Council word, and the rule said none holds a state; both are false. skills/sdd/sdd.spec.md UC8 (`- (directed) **Trigger:**`, Council 2026-12-08 {Q177, O211}), two use cases of skills/spec-controller/spec-controller.spec.md, one of skills/code-controller/code-controller.spec.md, and one of skills/implement-workflow/implement-workflow.spec.md hold Council-worded field bullets, and sdd UC8.2 and UC14.3 are directed. The sentence is deleted, and the rule reads: the heaviest state among the field bullets and the Council decisions on them, induced with none, so a migration can apply it. F5: the `sdd.from` key is the one whose entry is the file the spec specifies, the one its actors cite, since a spec with several imports has several keys. Updated through the command: text.
+
 ## R306
 
 Created for cyber-sdd#304 Q37 O91. The migration is a later unit of work and is not built or run by this spec's Write; the commands it uses (spec-integrity UC20, update on a use case's address, and the check's refusal of a leftover bullet) are the criteria spec-integrity gains in the same change.
+
+cyber-sdd#304 {Q37, O91}, judge round 38 F2, F3, and F7. F2: the migration is a command shipped in the same release, a pass of `migrate --bold` a consumer runs, and this repo is migrated in the same build that adds R549's refusal, so R549 needs no signal. F3: six items are keyed to a name that is a functional spec or a SKILL.md while their IDs live in .agents/spec/sdd/README.md (`sdd#R237` in src/verdicts/read.spec.md; `sdd#R233`, `R234`, `R236`, `R237` in skills/sdd/sdd.spec.md; `sdd#R237` in skills/spec-controller/spec-controller.spec.md); the pass re-keys an item whose ID another file holds, adding the entry per spec-integrity R473, and asks only when no file holds it. F7: a Council-worded field bullet is written `- (directed) **Trigger:** …`, a state-first line, while R199 gives a field bullet its state after its field name (`- Trigger (approved) …`); one form is read and checked the same everywhere (spec-integrity R546, statement.spec.md E21, E23), so the pass normalizes it. Updated through the command: text; added sdd.from spec-integrity#R473; added sdd.from spec-integrity#R549.

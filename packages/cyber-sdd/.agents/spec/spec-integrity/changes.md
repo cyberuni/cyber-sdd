@@ -104,6 +104,24 @@ Judge round 17, on the Council's instruction of 2026-12-19, "go fix all the spec
 
 Agent choices, each the fewest-changes fit, put to the Council and not approved: cyber-sdd#289 Q426, whether a child design spec's `implements:` entry naming its parent is enforced (O804 the check reports it and a command refuses to add it or move it there, chosen, UC24.29, R509; O805 the rule is stated and nothing enforces it); Q427, how the check treats an `imports:` entry written as another project's URL and each `<key>#<ID>` through it (O806 the entry and each item checked by form, items not resolved and never rewritten, chosen, UC24.30, UC24.31, R513, R514, as N20 and cyber-sdd#289 Q300 O530 keep other projects' content out; O807 the check fetches the file and resolves the items); Q428, whether a command may add such an entry (O808 the agent adds it through UC32, checked by form, and no command adds one on its own, chosen, UC32.5, R469, R514; O809 no command writes one, it is written by hand only); Q429, whether the refusal of a relative path that leaves the project covers every reference path or only `implements:` and `imports:` entries (O810 the entries only, chosen as the fewest changes, so `sdd.from` paths into the repository's `.research/`, as in N16, R362, and R435's example, stay valid; O811 every path, since the Council's reason, an installed project lacks the files outside it, holds for any path, and those paths become URLs; an agent recommends O811); and Q430, on the Council's note that a realization is in effect the design spec's `implemented-by`, whether the realization keeps its `implements:` entry for the design spec beside it (O812 keep it, as cyber-sdd#289 Q402 O747 set, the realization being an implementer that names what it implements, with no reverse link in the design spec, chosen, nothing changed; O813 drop it, the realization's place beside the design spec being its link; an agent recommends O812, and found only F274's case, the realization counted as another file naming its spec, to adjust, fixed in UC27.9).
 
+Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "`implements` and `sources` are just references used for specific purposes. The syntax should support all format (unless it doesn't make sense for a specific case)." and "q432: o816." On the decided-by items, the Council's words: "f288: all of them are references, shouldn't they follow the name logic already?", and on a URL entry moved into `implements:`: "f286: why move is refused?" Read as O816: `implements:`, `imports:`, and `sources:` are each a record from key to a reference in any form a reference takes, a relative path, a path from the skill root, a path from the home folder, or a URL, a URL checked by its form only; the one refusal of a form is a relative path that leaves the project (Q429 O811); and every item that cites through a key, the `sdd.decided-by` items included, follows one set of rules for adding, removing, duplicates, braced groups, moves, and re-keys. A URL in `implements:` was refused for no reason, so that refusal goes, and with it the refusal of a move of a URL entry into `implements:`. An agent revised, as a subagent, G21, N17, UC18.11, UC23.18, UC24.12, UC24.13, UC24.17, UC24.24, UC24.30, UC24.31, UC25.7, UC25.8, UC30, UC30.10, UC32, UC32.2, UC32.5, UC32.8, R320, R322, R436, R440, R445, R446, R454, R458, R465..R469, R472, R473, R497, R498, R501, R502, R507, R508, R512, R513, and R514, and placed UC24.33 and R518. An agent removed, as a subagent, R516 and UC32.10 (a `sources:` entry must be a URL), with R469 and UC32.5 as their successors, which now hold what an entry of any record is held to; and R511 and UC25.16 (a move copies the source spec's `sources:` entry for a key the destination lacks, refused on a key clash, cyber-sdd#289 Q420 O788), with R454, R458, and R473, and UC25.7 and UC25.8, as their successors, which now move a `sdd.decided-by` item through a key as any item through a key moves, under the agent choice cyber-sdd#289 Q436 below. The file source `<path> D8` of cyber-sdd#289 Q423 O794 is replaced by a reference to the file's item, `<key>#D8` through a `sources:` key or `<path>#D8`, as the Council's words directed an agent to try, under the agent choice cyber-sdd#289 Q433 below. No statement cited the removed ones but each other.
+
+Council 2026-12-20, cyber-sdd#289 Q429 O811, relayed with cyber-sdd#289 Q432 O816 ("q432: o816.") and, on judge finding cyber-sdd#289 F291, which it scopes, the Council's words "f291: ok." Read as O811: the refusal of a relative path that leaves the project covers every path the project's files hold, a `sdd.from`, `sdd.serves`, or `sdd.decided-by` item and every record entry among them, since the Council's reason, an installed project lacks the files outside it, holds for any path; a file outside the project, as the repository's `.research/` dossiers outside `packages/cyber-sdd`, is named by its URL. An agent placed, as a subagent, UC24.32 and R517, and revised G21, UC24.10, UC24.30, UC32.5, R385, R435, R469, R507, and R513; it rewrote this spec's own such paths as URLs: the sources of N16 and R362, and the examples of R435 (now a dossier beside the citing file) and of UC24.24 and R501 (now `research#D8`). A path from `packages/cyber-sdd/.agents/spec/spec-integrity/` to `../../../src/` stays inside the project. The root realization's link to ADR-0040, which leaves the project, is rewritten as its URL too, and root R295 is revised in its own record.
+
+Council 2026-12-20, cyber-sdd#289 Q426 O804, the Council's words: "q426: o804, as the check here is specific to sdd, and sdd knows the different meaning of `implements` and `imports`. We know that child spec (i.e. nested design spec) doesn't implement anything. If the check is generic AIL syntax check, then I agree that it should not." Read as O804: the check reports a child design spec's `implements:` entry for its parent and a command refuses it, since sdd knows the meanings of `implements:` and `imports:`. The agent choice is confirmed: UC24.29 and R509 are set approved, their text unchanged.
+
+Council 2026-12-20, cyber-sdd#289 Q427 O819, superseding the agent choice O806, the Council's words: "o819. o818.", after "should `check` do check the URL? I originally say no because it may not be reachable. But maybe it is ok to check and fallback or record it si not proven/validated?" Read as O819: the check stays offline and checks a URL entry by its form only; a command of its own fetches each URL entry and reports it verified, broken, or unverified, an unverified entry being a note and never a failure, and the registry keeps no result. An agent placed, as a subagent, UC34 with UC34.1 to UC34.5, and R520 to R523, and revised UC24.31, R514, and UC29's Trigger.
+
+Council 2026-12-20, cyber-sdd#289 Q428 O818, superseding the agent choice O808, the Council's words: "o819. o818.", after "q428: investigate the claim why \"no command ever adds one on its own\"." Read as O818, on the Council's question why no command added such an entry: the reason was only the agent choice O808, and nothing in the spec needed it. A command that writes a reference takes a key and a URL from the agent and adds the entry in the same change, and never derives a URL, since another project's files are not in the registry. An agent placed, as a subagent, UC20.16 and R519, and revised UC24.31 and R514; a re-key still rewrites each item through a URL entry (R465, judge finding cyber-sdd#289 F286).
+
+Council 2026-12-20, cyber-sdd#289 Q430 O812, the Council's words: "q430: ok. does `realization.md` covers child spec? In that case need more than `spec: ./spec.md`." Read as O812: a realization keeps `implements: spec: ./spec.md`, since a realization covers only its own design spec, the root's by parent#R190, and a design spec nested below it has a realization of its own. An agent added, as a subagent, that statement to UC24.25 and R484.
+
+Council 2026-12-20, cyber-sdd#289 Q431, the Council's words: "q431: no. we can introduce another command for these external checks, or detect failure during usage and report bug and fix." Read as: the check does not report a URL entry that names a file of the project itself; the verifying command notes it (UC34.2, R522), and a failure met in use is reported and fixed. An agent revised, as a subagent, UC24.31 and R514.
+
+Judge round 18, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent fixed, as a subagent, each in the statements whose entries name it: cyber-sdd#289 F285 (a `sources:` path and a `sdd.decided-by` item through a key or a path are rewritten on a statement move or a spec file move to name the same file, UC25.7, UC25.8, UC30, UC30.10, R436, R440, R454, R458, R472, R473); F286 (a re-key rewrites every item through the entry, a URL entry among them, and the "no command rewrites" of R514 covers only rewrites for what an item resolves to, UC24.31, UC32, R465, R514); F287 (the form of a commit ID, R510); F288 (the `sdd.decided-by` items follow the rules of every reference list, removing an absent item, adding a carried one, and removing one label of a braced group among them, UC24.33, R512, R518); F289 (one rule for the three records, the check reporting what the commands refuse, UC23.18, UC24.13, R446, R507); and F291 (in the scope of cyber-sdd#289 Q429 O811, above). No Council question was raised for these.
+
+Agent choices, each the fewest-changes fit, put to the Council and not approved: cyber-sdd#289 Q433, how a `sdd.decided-by` item cites a decision recorded in a file (O821 as a reference to the file's item, `<key>#D8` through a `sources:` key or `<path>#D8`, resolved as a reference is and checked by form through a URL entry, chosen, UC24.24, R501, R508, R512, UC18.11, since under cyber-sdd#289 Q432 O816 it is a reference used for a purpose and the separate form goes; O822 keep the file source `<path> D8` of cyber-sdd#289 Q423 O794); Q434, whether a path from the home folder, `~/`, is refused as a relative path that leaves the project is (O823 not refused, chosen, UC24.32, R517, since the Council kept home-folder paths in cyber-sdd#289 Q396 O744 and refused only relative paths; O824 refused in every file of the project too, since an installed project lacks the user's home files as well); Q435, what the verifying command looks up (O825 each URL entry's file and the IDs cited through its key, a repository's URL only for being reached, no issue number or label looked up, chosen, UC34.3, R522; O826 also each issue or pull request a `<key>#<number>` item names); Q436, how a move treats a `sdd.decided-by` item through a `sources:` key the destination lacks (O827 as any item through a key moves, rewritten through the destination's key for the same repository or file, an entry added with a derived key as R473 and R498 say, R511 and UC25.16 removed, chosen, as cyber-sdd#289 Q432 O816 has every item through a key follow one rule for moves; O828 keep R511's copy of the source spec's entry under the same key, refused on a key clash); and Q437, whether an `implements:` or `imports:` path must name a spec file of the project while a `sources:` path may name any file (O829 yes, chosen as the fewest changes, UC23.18, UC32.5, R469, R507; O830 any record's path may name any file, an item through it resolving as a path item does).
+
 ## G17
 
 Council 2026-12-19, an agent placed this (induced) on "the graph needs to be complete".
@@ -183,6 +201,8 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q372 O682 and Q363 O680.
 Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". Council 2026-12-19, cyber-sdd#289 Q389 O716: a design spec is named by its folder path rooted with `/`, as the root design spec is named `/#<ID>`. An agent revised this, as a subagent: a design spec is named by its folder path rooted with `/`, as `/session#R42`, and an item of another spec file by a key its `implements:` or `imports:` declares; the design spec's `implementedBy:` record of cyber-sdd#289 Q363 O680 is dropped. It stays approved.
 
 Council 2026-12-19, cyber-sdd#289 Q396 O744, the Council's words: "shouldn't have fallback" and "Should we eliminate the concept of spec root / absolute path? Absolution path works for file system, but has portability problem for plugins/skills. The only other thing we should support is home folder, i.e. `~/<path>`." Council 2026-12-19, cyber-sdd#289 Q405 O753, the Council's words: "we should be compatible with the skill spec when possible. That means we do need to discover and relate to the skill root when the reference takes the form of `a/b`." Council 2026-12-19, cyber-sdd#289 Q401 O745: a command writes a reference to another file's item as `<key>#<ID>`, several of one file as `<key>#{R3, R4}`, adding an `imports:` entry when the citing file has no key for that file, and a bare ID for its own file. Council 2026-12-19, cyber-sdd#289 Q404 O757, the Council's words: "We should work on it now to make sure the syntax is good for all cases"; cyber-sdd#289 Q407, the Council's words: "I would still stick to kebab case as `sdd.decided-by`."; cyber-sdd#289 Q408 O760 and Q409 O762, the Council's words: "q408: ok. q409: ok."; and cyber-sdd#289 Q410 O765, the Council's words: "q410: o765." On judge finding cyber-sdd#289 F262, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: a design spec is no longer named by a folder path rooted with `/` nor the root design spec by `/#<ID>` (superseding cyber-sdd#289 Q373 O679 and Q389 O716); an item of another file is named through a key or read through a path relative to the citing file, from the skill root, or from the home folder; and the decisions a statement rests on go in a field of their own, so the clause "a decision or issue item qualifies nothing" goes. The last clause, which F262 found had lost its scope, now says a bare ID names the citing file's own item and another file's item is named through a key or read through a path. It stays approved.
+
+Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "`implements` and `sources` are just references used for specific purposes. The syntax should support all format (unless it doesn't make sense for a specific case)." and "q432: o816." Council 2026-12-20, cyber-sdd#289 Q429 O811, relayed with cyber-sdd#289 Q432 O816 ("q432: o816.") and, on judge finding cyber-sdd#289 F291, which it scopes, the Council's words "f291: ok." An agent revised this, as a subagent: an item of another file is named through a key of any of the three keyed records, `sources:` among them, each entry a reference in any form, a URL among them; no path leaves the project; and the decisions a statement rests on go in `sdd.decided-by`, never in `sdd.from` or `sdd.serves`. It stays approved.
 
 ## N11
 
@@ -746,6 +766,8 @@ Council 2026-12-19, cyber-sdd#289 Q354 O645, the Council's words: "failure. `che
 
 Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". On cyber-sdd#289 F255, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: the record change it covers is a spec file's `implements:` or `imports:`.
 
+Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "`implements` and `sources` are just references used for specific purposes. The syntax should support all format (unless it doesn't make sense for a specific case)." and "q432: o816." An agent revised this, as a subagent: a change to a `sources:` record is among the commands it covers.
+
 ## R321
 
 An agent placed this (induced), as a subagent, from UC21.3, to check G20.
@@ -771,6 +793,8 @@ Council 2026-12-19, cyber-sdd#289 F220, on the Council's instruction of 2026-12-
 Council 2026-12-19, cyber-sdd#289 Q354 O645, the Council's words: "failure. `check` is using the parser, which is about validating the syntax. The linter/formatter should update the list to remove the duplicate. This includes range form `A1-A5, A3` -> `A1-A5`, `A1-A5, A6` -> `A1-A6`." Read as: a duplicate in a reference list fails the check as a failure of its own kind, an ID a range of the list already covers among them; a format command drops each duplicate and merges an adjacent ID into its range (UC33), written `..` (cyber-sdd#289 Q359). An agent revised this (induced), as a subagent: a spec file or folder to format (UC33.2) is among the items it names.
 
 Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". On cyber-sdd#289 F255, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: the item that may not exist is a spec file, or a key of its `implements:` or `imports:` record (F255).
+
+Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "`implements` and `sources` are just references used for specific purposes. The syntax should support all format (unless it doesn't make sense for a specific case)." and "q432: o816." An agent revised this, as a subagent: a key of a `sources:` record is among the items a command names.
 
 ## R323
 
@@ -1154,6 +1178,8 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q280.
 
 Council 2026-12-19, cyber-sdd#289 F204, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent rewrote, as a subagent, each research path item from `../../.research/spec-integrity/` to `../../../../../.research/spec-integrity/`, which resolves from the citing file's folder (`packages/cyber-sdd/.agents/spec/spec-integrity/`) to the repository root's `.research/spec-integrity/` (R435, cyber-sdd#289 Q331). It names the same file as before; text and state unchanged. Today's `validate` resolves a path item from the package root and reports it as no file; that is expected until the resolver changes.
 
+Council 2026-12-20, cyber-sdd#289 Q429 O811, relayed with cyber-sdd#289 Q432 O816 ("q432: o816.") and, on judge finding cyber-sdd#289 F291, which it scopes, the Council's words "f291: ok." An agent rewrote, as a subagent, the source `../../../../../.research/spec-integrity/conclusion.md`, which leaves the project, as its URL (R513, R517). It stays approved.
+
 ## R362
 
 An agent placed this (induced), as a subagent, from UC23.4 and the dossier `.research/spec-integrity/conclusion.md` risk 2, to check G19, G18, on cyber-sdd#289 Q272 O469.
@@ -1167,6 +1193,8 @@ An agent added cyber-sdd#289 Q279 to its sources, as a subagent, on cyber-sdd#28
 Council 2026-12-19, cyber-sdd#289 F204, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent rewrote, as a subagent, each research path item from `../../.research/spec-integrity/` to `../../../../../.research/spec-integrity/`, which resolves from the citing file's folder (`packages/cyber-sdd/.agents/spec/spec-integrity/`) to the repository root's `.research/spec-integrity/` (R435, cyber-sdd#289 Q331). It names the same file as before; text and state unchanged. Today's `validate` resolves a path item from the package root and reports it as no file; that is expected until the resolver changes.
 
 Council 2026-12-19, cyber-sdd#289 Q343 O622, on cyber-sdd#289 F215, the Council's words: "q343: yes." An agent rewrote, as a subagent, the source item `../../../../../.research/spec-integrity/evidence.md E07`, which was not one reference item, as `../../../../../.research/spec-integrity/evidence.md#E07`, a reference relative to the citing file that names the evidence item E07 (R435, UC24.10). Its text and state are unchanged. O621 and O623 were not chosen.
+
+Council 2026-12-20, cyber-sdd#289 Q429 O811, relayed with cyber-sdd#289 Q432 O816 ("q432: o816.") and, on judge finding cyber-sdd#289 F291, which it scopes, the Council's words "f291: ok." An agent rewrote, as a subagent, its sources in the repository's `.research/`, which leave the project, as their URLs (R513, R517). It stays approved.
 
 ## R363
 
@@ -1506,6 +1534,8 @@ Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import st
 
 Council 2026-12-19, cyber-sdd#289 Q404 O757, the Council's words: "We should work on it now to make sure the syntax is good for all cases"; cyber-sdd#289 Q407, the Council's words: "I would still stick to kebab case as `sdd.decided-by`."; cyber-sdd#289 Q408 O760 and Q409 O762, the Council's words: "q408: ok. q409: ok."; and cyber-sdd#289 Q410 O765, the Council's words: "q410: o765." An agent revised this, as a subagent: the decision IDs of a later increment are those in prose. A statement's decisions move out of `sdd.from` into `sdd.decided-by` (R501, R502), whose shape the check covers now (R508, an agent choice put to the Council as cyber-sdd#289 Q415). It stays approved.
 
+Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "`implements` and `sources` are just references used for specific purposes. The syntax should support all format (unless it doesn't make sense for a specific case)." and "q432: o816." An agent revised this, as a subagent: a spec file's `sources:` paths are among the file links the commands keep current. It stays approved.
+
 ## N18
 
 Council 2026-12-19, cyber-sdd#289 Q291. The Council's words: "The registry is a interim solution before AST is ready. I need to get this working so thas I can use SDD to build at proper AST for AIL. Then we can get rid of the registry". Read: an AIL syntax tree with references as first-class nodes is a later feature, built with SDD, that removes the registry. An agent placed this, as a subagent, as a non-goal.
@@ -1559,6 +1589,8 @@ Council 2026-12-19, cyber-sdd#289 Q353 O643 and Q358 O655, on the Council's word
 Council 2026-12-19, cyber-sdd#289 Q373 O679, the Council's words: "O679 `/#R282` (Recommended)". An agent rewrote, as a subagent, each reference to an item of the root design spec in its text or annotation from `#<ID>` to `/#<ID>`, several items of the root in one list as one braced group (cyber-sdd#289 Q372 O682). The references name the same items as before; text and state are otherwise unchanged.
 
 Council 2026-12-19, cyber-sdd#289 Q396 O744, the Council's words: "shouldn't have fallback" and "Should we eliminate the concept of spec root / absolute path? Absolution path works for file system, but has portability problem for plugins/skills. The only other thing we should support is home folder, i.e. `~/<path>`." Council 2026-12-19, cyber-sdd#289 Q404 O757, the Council's words: "We should work on it now to make sure the syntax is good for all cases"; cyber-sdd#289 Q407, the Council's words: "I would still stick to kebab case as `sdd.decided-by`."; cyber-sdd#289 Q408 O760 and Q409 O762, the Council's words: "q408: ok. q409: ok."; and cyber-sdd#289 Q410 O765, the Council's words: "q410: o765." Read: the project still exists as the scope of the registry and of ID uniqueness, with no path syntax. An agent revised this, as a subagent: no reference names the project, a reference reaches another file through a key or a path, and a decision label is checked by its shape in `sdd.decided-by`, in place of "an item of another project is written qualified by where it lives (as `cyber-sdd#289 Q280`), and the commands and the check resolve an item with no such qualifier only within the citing file's project" and "a `Q` or `O` label is checked by its form only" (superseding cyber-sdd#289 Q297 O523's labels checked by form in `sdd.from`); UC24.6, removed, leaves its `sdd.from`. It stays approved.
+
+Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "`implements` and `sources` are just references used for specific purposes. The syntax should support all format (unless it doesn't make sense for a specific case)." and "q432: o816." Council 2026-12-20, cyber-sdd#289 Q429 O811, relayed with cyber-sdd#289 Q432 O816 ("q432: o816.") and, on judge finding cyber-sdd#289 F291, which it scopes, the Council's words "f291: ok." An agent revised this, as a subagent: a reference may reach another file through a URL, and no path leaves the project (R517). It stays approved.
 
 ## R387
 
@@ -1687,6 +1719,8 @@ Council 2026-12-19, cyber-sdd#289 Q331 (the words are in the Section entry): the
 Council 2026-12-19, cyber-sdd#289 F220, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised its Trigger (induced), as a subagent: the commands that change the spec set include the change of an `implements:` record (UC32).
 
 Council 2026-12-19, cyber-sdd#289 Q354 O645, the Council's words: "failure. `check` is using the parser, which is about validating the syntax. The linter/formatter should update the list to remove the duplicate. This includes range form `A1-A5, A3` -> `A1-A5`, `A1-A5, A6` -> `A1-A6`." Read as: a duplicate in a reference list fails the check as a failure of its own kind, an ID a range of the list already covers among them; a format command drops each duplicate and merges an adjacent ID into its range (UC33), written `..` (cyber-sdd#289 Q359). An agent added UC33 to the Trigger's list (induced), as a subagent; the ranges in the list are written with `..` (cyber-sdd#289 Q359).
+
+Council 2026-12-20, cyber-sdd#289 Q427 O819, superseding the agent choice O806, the Council's words: "o819. o818.", after "should `check` do check the URL? I originally say no because it may not be reachable. But maybe it is ok to check and fallback or record it si not proven/validated?" An agent revised the Trigger, as a subagent: the verifying command (UC34) writes nothing to the registry, as the read and the check do.
 
 ## UC29.1
 
@@ -1960,6 +1994,8 @@ Council 2026-12-19, cyber-sdd#289 Q373 O679, the Council's words: "O679 `/#R282`
 
 Council 2026-12-19, cyber-sdd#289 Q396 O744, the Council's words: "shouldn't have fallback" and "Should we eliminate the concept of spec root / absolute path? Absolution path works for file system, but has portability problem for plugins/skills. The only other thing we should support is home folder, i.e. `~/<path>`." Council 2026-12-19, cyber-sdd#289 Q405 O753, the Council's words: "we should be compatible with the skill spec when possible. That means we do need to discover and relate to the skill root when the reference takes the form of `a/b`." An agent revised this, as a subagent: the Success names the references that name a moved file by its path, the path items and the `implements:` and `imports:` paths, and drops the folder name, which no reference holds now, and so a realization key's folder name; a reference the move breaks is a relative path or a path read from the citing file's folder or the skill root, no longer a shared last folder name or an item of the root design spec (UC30.13, removed); and it cites parent#R282. It stays approved.
 
+Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "`implements` and `sources` are just references used for specific purposes. The syntax should support all format (unless it doesn't make sense for a specific case)." and "q432: o816." On judge finding cyber-sdd#289 F285, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised the Success, as a subagent: a path of a `sources:` record that names a moved file names its new path. It stays approved.
+
 ## UC30.1
 
 An agent placed this (induced), as a subagent, as a failure path of UC30, as UC27.1 is of UC27.
@@ -2028,6 +2064,8 @@ Council 2026-12-19, cyber-sdd#289 Q396 O744, the Council's words: "shouldn't hav
 
 Council 2026-12-20, cyber-sdd#289 Q417 O780, the Council's words: "ok with q411 to q423." Read as O780, on judge finding cyber-sdd#289 F272: a URL and a commit ID stay items of `sdd.from`, recognized by their form before the path rule. An agent revised, as a subagent, the last sentence: an item that is a URL or a commit ID is read as UC24.28 says before the rules of a path or a key.
 
+Council 2026-12-20, cyber-sdd#289 Q429 O811, relayed with cyber-sdd#289 Q432 O816 ("q432: o816.") and, on judge finding cyber-sdd#289 F291, which it scopes, the Council's words "f291: ok." An agent revised this, as a subagent: a path that leaves the project does not resolve (UC24.32). It stays approved.
+
 ## UC24.11
 
 An agent placed this (assumed), as a subagent, as a path of UC24, on cyber-sdd#289 Q319, the Council's words: "that's not true. The parent and child is a connection.", and on cyber-sdd#289 Q331: a spec at any depth can cite the root and each spec between, with no root path form, and with the project read as a whole a bare ID resolves to the one item of the tree that holds it, IDs being unique there (cyber-sdd#289 Q315 O565). Whether a sibling's item resolves too is open as Q332, with O597 written. It is assumed.
@@ -2060,6 +2098,8 @@ Council 2026-12-19, cyber-sdd#289 Q353 O643, with cyber-sdd#289 Q355, Q357, Q360
 
 Council 2026-12-19, cyber-sdd#289 Q396 O744, the Council's words: "shouldn't have fallback" and "Should we eliminate the concept of spec root / absolute path? Absolution path works for file system, but has portability problem for plugins/skills. The only other thing we should support is home folder, i.e. `~/<path>`." Council 2026-12-19, cyber-sdd#289 Q405 O753, the Council's words: "we should be compatible with the skill spec when possible. That means we do need to discover and relate to the skill root when the reference takes the form of `a/b`." An agent revised this, as a subagent: an item of the root design spec is rewritten as any other, through a key (UC24.17), so the pointer to UC25.11, removed, goes; and a path read from the citing file's folder is among the items a move can break.
 
+Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "`implements` and `sources` are just references used for specific purposes. The syntax should support all format (unless it doesn't make sense for a specific case)." and "q432: o816." On judge finding cyber-sdd#289 F285, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: a reference of any of the moved statement's lists, `sdd.decided-by` among them, that would no longer resolve from the destination, an item through a key the destination does not declare among them, is rewritten, an entry added to the destination's `sources:` or `imports:` (R473). It takes the place of UC25.16, removed under the agent choice cyber-sdd#289 Q436 (O827).
+
 ## UC26.8
 
 An agent placed this (induced), as a subagent, as a path of UC26, from R377 (a new child gets its row in the parent's table of children) and the Council's direction on cyber-sdd#289 Q317, kept when it retracted O580 (see the Section entry): a parent that gains its first child gains a table of children.
@@ -2087,6 +2127,8 @@ Council 2026-12-19, the Council's words: "We should make one more rename, changi
 Council 2026-12-19, cyber-sdd#289 Q363, the Council's own option O680: "relative path works, but it is probably better if we can use import syntax to key them. Because each feature would have a key field components or code that implements it. So it's worthwhile to keep such record at the top so that we can be more concise." An agent revised this, as a subagent, from (induced) to (approved), as it places that decision: a design spec's `implementedBy:` path that named a moved functional spec names its new path, and its key and each `<key>#<ID>` reference stay as they are.
 
 Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". An agent revised this, as a subagent: the paths rewritten are a moved spec's own `implements:`, `imports:`, and `tests:` paths and each `implements:` or `imports:` path naming a moved file; the `implementedBy:` paths are dropped. It stays approved.
+
+Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "`implements` and `sources` are just references used for specific purposes. The syntax should support all format (unless it doesn't make sense for a specific case)." and "q432: o816." On judge finding cyber-sdd#289 F285, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: the moved spec's `sources:` paths, and each `sources:` path elsewhere that names a moved file, are rewritten as `implements:` and `imports:` paths are; each `sdd.decided-by` item through a key stays as it is. It stays approved.
 
 ## UC30.11
 
@@ -2118,6 +2160,8 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q343 O622.
 
 Council 2026-12-19, the Council's words: "We should make one more rename, changing `<spec>/README.md` to `<spec>/spec.md`." An agent changed, as a subagent, the design spec's file name in the text from `README.md` to `spec.md` (`./child/spec.md#R5` and `../spec.md#R195`); the meaning is unchanged. The files on disk keep their names until the built command moves them.
 
+Council 2026-12-20, cyber-sdd#289 Q429 O811, relayed with cyber-sdd#289 Q432 O816 ("q432: o816.") and, on judge finding cyber-sdd#289 F291, which it scopes, the Council's words "f291: ok." An agent revised this, as a subagent: its example `../../../../../.research/spec-integrity/evidence.md#E07`, which leaves the project, becomes a dossier beside the citing file, and a path that leaves the project does not resolve (R517). It stays approved.
+
 ## R436
 
 Council 2026-12-19, cyber-sdd#289 Q331 (the words are in the Section entry) with cyber-sdd#289 Q313 O562: a move or rename rewrites each relative reference that would no longer resolve, as an editor updates imports. An agent placed this, as a subagent, from UC30.11 and UC25.7, to check G18, G20, and G21.
@@ -2133,6 +2177,8 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q331, Q353 O643, Q360.
 Council 2026-12-19, cyber-sdd#289 Q363, the Council's own option O680: "relative path works, but it is probably better if we can use import syntax to key them. Because each feature would have a key field components or code that implements it. So it's worthwhile to keep such record at the top so that we can be more concise." An agent revised this, as a subagent: a path relative to the citing file is written only for an item of a file that is not a spec, superseding cyber-sdd#289 Q363 O658. It stays approved.
 
 Council 2026-12-19, cyber-sdd#289 Q396 O744, the Council's words: "shouldn't have fallback" and "Should we eliminate the concept of spec root / absolute path? Absolution path works for file system, but has portability problem for plugins/skills. The only other thing we should support is home folder, i.e. `~/<path>`." An agent revised this, as a subagent: it cites the parent's items through the key `parent` that the file's `implements:` declares, as parent#R282, no longer `/#<ID>`. It keeps its state.
+
+Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "`implements` and `sources` are just references used for specific purposes. The syntax should support all format (unless it doesn't make sense for a specific case)." and "q432: o816." On judge finding cyber-sdd#289 F285, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: it covers a relative reference of any list, `sdd.decided-by` among them. It stays approved.
 
 ## R437
 
@@ -2173,6 +2219,8 @@ Council 2026-12-19, the Council's words: "We should make one more rename, changi
 Council 2026-12-19, cyber-sdd#289 Q363, the Council's own option O680: "relative path works, but it is probably better if we can use import syntax to key them. Because each feature would have a key field components or code that implements it. So it's worthwhile to keep such record at the top so that we can be more concise." An agent revised this, as a subagent, from (induced) to (approved), as it places that decision: a design spec's `implementedBy:` path that named a moved functional spec names its new path, and its key and each `<key>#<ID>` reference stay as they are (R487).
 
 Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". An agent revised this, as a subagent: the paths rewritten are a moved spec's own `implements:`, `imports:`, and `tests:` paths and each `implements:` or `imports:` path naming a moved file (R445, which replaces the removed R487). It stays approved.
+
+Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "`implements` and `sources` are just references used for specific purposes. The syntax should support all format (unless it doesn't make sense for a specific case)." and "q432: o816." On judge finding cyber-sdd#289 F285, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: `sources:` paths are rewritten as `implements:` and `imports:` paths are. It stays approved.
 
 ## R441
 
@@ -2216,6 +2264,8 @@ An agent removed, as a subagent, UC24.1, which this statement cited (see Section
 
 Council 2026-12-20, cyber-sdd#289 Q418 O782, the Council's words: "ok with q411 to q423." Read as O782, on judge finding cyber-sdd#289 F276: a child design spec declares its parent under `imports:`, not `implements:`. An agent revised, as a subagent, the example of this spec: its `imports:` declares `parent: ../spec.md`, as a child declares its parent (UC24.29), and "were its `imports:` to declare" becomes "were its `imports:` also to declare". Council 2026-12-20, cyber-sdd#289 Q419 O786 and Q424 O803, the Council's words: "relative path crossing project boundary is disallowed. User may installed `cyber-sdd` but not `aced`, and they can be installed with npm source, so those relative paths doesn't work." and, on cyber-sdd#289 Q424, "How about for now use URL so that we can point to the specific file?" An agent added, as a subagent, that an item through a key whose `imports:` entry is the URL of another project's spec file is checked as UC24.31 says.
 
+Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "`implements` and `sources` are just references used for specific purposes. The syntax should support all format (unless it doesn't make sense for a specific case)." and "q432: o816." An agent revised this, as a subagent: an item through a key whose entry is a URL, in any record, is checked as UC24.31 says. It stays approved.
+
 ## UC24.13
 
 Council 2026-12-19, cyber-sdd#289 Q336 O610: "q336: o610. The `implements` is a record, which requires key anyway." Read as: every `implements:` entry declares its key; `implements:` is a record from key to path, not a list. O609 was not chosen. An agent placed this, as a subagent, as a path of UC24, from G21 and G18.
@@ -2229,6 +2279,8 @@ Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import st
 Council 2026-12-19, cyber-sdd#289 Q406 O755, the Council's words: "ok to leave out `.`. I was thinking about `sdd.form`, but that's a field name, not a import key." Council 2026-12-19, cyber-sdd#289 Q399 O738: a second entry naming a file either record already declares is refused by the commands and reported by the check. Council 2026-12-19, cyber-sdd#289 Q404 O757, the Council's words: "We should work on it now to make sure the syntax is good for all cases"; cyber-sdd#289 Q407, the Council's words: "I would still stick to kebab case as `sdd.decided-by`."; cyber-sdd#289 Q408 O760 and Q409 O762, the Council's words: "q408: ok. q409: ok."; and cyber-sdd#289 Q410 O765, the Council's words: "q410: o765." An agent revised this, as a subagent: a key follows the Agent Skills `name` rule, lowercase letters, digits, and `-`, one to 64 characters, with no leading, trailing, or doubled `-`, and no `.`; a second entry naming a file either record already declares is reported (judge finding cyber-sdd#289 F266); and the `sources:` record of `sdd.decided-by` is held to the same shape, from key to a repository's URL. It stays approved.
 
 Council 2026-12-20, cyber-sdd#289 Q419 O786 and Q424 O803, the Council's words: "relative path crossing project boundary is disallowed. User may installed `cyber-sdd` but not `aced`, and they can be installed with npm source, so those relative paths doesn't work." and, on cyber-sdd#289 Q424, "How about for now use URL so that we can point to the specific file?" Read as O786 in the URL form of O803. An agent revised, as a subagent, what an entry maps to: an `imports:` entry may also map its key to the URL of a spec file of another project (UC24.30).
+
+Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "`implements` and `sources` are just references used for specific purposes. The syntax should support all format (unless it doesn't make sense for a specific case)." and "q432: o816." On judge finding cyber-sdd#289 F289, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: each record maps a key to a reference in any form, a path or a URL; `sources:` holds the sources of the decisions, a repository or a file; and the check reports every entry a command refuses (UC23.18). It stays approved.
 
 ## UC24.15
 
@@ -2270,6 +2322,8 @@ An agent removed, as a subagent, R337, which this statement cited (see Section: 
 
 Council 2026-12-20, cyber-sdd#289 Q419 O786 and Q424 O803, the Council's words: "relative path crossing project boundary is disallowed. User may installed `cyber-sdd` but not `aced`, and they can be installed with npm source, so those relative paths doesn't work." and, on cyber-sdd#289 Q424, "How about for now use URL so that we can point to the specific file?" An agent revised this, as a subagent: a key whose `imports:` entry is the URL of another project's spec file is the exception R514 covers, its items checked by their form and not resolved.
 
+Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "`implements` and `sources` are just references used for specific purposes. The syntax should support all format (unless it doesn't make sense for a specific case)." and "q432: o816." An agent revised this, as a subagent: an item through a key whose entry is a URL, in any record, is the exception R514 covers. It stays approved.
+
 ## R446
 
 Council 2026-12-19, cyber-sdd#289 Q336 O610: "q336: o610. The `implements` is a record, which requires key anyway." Read as: every `implements:` entry declares its key; `implements:` is a record from key to path, not a list. O609 was not chosen. An agent placed this, as a subagent, from UC24.13, to check G21 and G19: the check reports an `implements:` written the old way, as a list, as it reports any other malformed front matter, and the commands write only the record.
@@ -2283,6 +2337,8 @@ Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import st
 Council 2026-12-19, cyber-sdd#289 Q406 O755, the Council's words: "ok to leave out `.`. I was thinking about `sdd.form`, but that's a field name, not a import key." Council 2026-12-19, cyber-sdd#289 Q404 O757, the Council's words: "We should work on it now to make sure the syntax is good for all cases"; cyber-sdd#289 Q407, the Council's words: "I would still stick to kebab case as `sdd.decided-by`."; cyber-sdd#289 Q408 O760 and Q409 O762, the Council's words: "q408: ok. q409: ok."; and cyber-sdd#289 Q410 O765, the Council's words: "q410: o765." An agent revised this, as a subagent: a key follows the Agent Skills `name` rule, and a key that breaks it is reported; and the `sources:` record of `sdd.decided-by` is held to the same shape. It stays approved.
 
 Council 2026-12-20, cyber-sdd#289 Q419 O786 and Q424 O803, the Council's words: "relative path crossing project boundary is disallowed. User may installed `cyber-sdd` but not `aced`, and they can be installed with npm source, so those relative paths doesn't work." and, on cyber-sdd#289 Q424, "How about for now use URL so that we can point to the specific file?" An agent revised this, as a subagent: an `imports:` entry may map its key to the URL of a spec file of another project (R513).
+
+Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "`implements` and `sources` are just references used for specific purposes. The syntax should support all format (unless it doesn't make sense for a specific case)." and "q432: o816." On judge finding cyber-sdd#289 F289, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: each record maps a key to a reference in any form; `sources:` maps it to a repository or a file; a key is unique across the three records (R503); and the check reports a list and each entry a command refuses, as R507 says. It stays approved.
 
 ## R448
 
@@ -2335,6 +2391,8 @@ Council 2026-12-19, cyber-sdd#289 Q363, the Council's own option O680: "relative
 Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". An agent revised this, as a subagent: a citer's key comes from its `implements:` or `imports:`, an `imports:` entry added when neither declares one.
 
 On judge finding cyber-sdd#289 F267, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: an item of a realization edge's annotation that cites the moved statement is among the references the move rewrites, since a realization can now name a functional spec's item through its own `imports:` (UC24.25).
+
+Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "`implements` and `sources` are just references used for specific purposes. The syntax should support all format (unless it doesn't make sense for a specific case)." and "q432: o816." On judge finding cyber-sdd#289 F285, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: the moved statement's items of every list, `sdd.decided-by` among them, are rewritten when they would no longer resolve, an entry added as R473 says.
 
 ## UC25.9
 
@@ -2390,6 +2448,8 @@ Council 2026-12-19, cyber-sdd#289 Q396 O744, the Council's words: "shouldn't hav
 
 Council 2026-12-20, cyber-sdd#289 Q421 O790, the Council's words: "ok with q411 to q423."; Council 2026-12-20, cyber-sdd#289 Q422 O792, the Council's words: "ok with q411 to q423." Read as O790: edits to `sources:` are covered by extending UC32, the Council approving the change to its approved Trigger; and as O792, on judge findings cyber-sdd#289 F271 and F279: moving an entry between `implements:` and `imports:` is named in the Trigger. An agent revised, as a subagent, the title and the Trigger to name `sources:` and the move, the Inputs to take a URL, and the Success to keep a key unique across all three records (UC24.26) and to re-key a `sources:` key in each `sdd.decided-by` item; UC32.10 is added. UC32.11 is added on judge finding cyber-sdd#289 F275, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break."
 
+Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "`implements` and `sources` are just references used for specific purposes. The syntax should support all format (unless it doesn't make sense for a specific case)." and "q432: o816." On judge finding cyber-sdd#289 F286, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised, as a subagent, the Inputs, which take an entry's reference as a path or a URL, and the Success: a new key replaces the old one in each item that cites through it, in any reference list, `sdd.decided-by` among them, whatever form the entry's reference takes, a URL among them. It stays approved.
+
 ## UC32.1
 
 Council 2026-12-19, cyber-sdd#289 F220, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, as a failure path of UC32, from G18 and G21: a key UC24.14 or UC24.15 refuses, or an entry with no key, is refused with the key named and no file changed.
@@ -2409,6 +2469,8 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q348 O633.
 Council 2026-12-19, cyber-sdd#289 Q363, the Council's own option O680: "relative path works, but it is probably better if we can use import syntax to key them. Because each feature would have a key field components or code that implements it. So it's worthwhile to keep such record at the top so that we can be more concise." An agent revised this, as a subagent: the references that block the removal are in the spec file, and in a test name only for a functional spec. It stays approved.
 
 Council 2026-12-20, cyber-sdd#289 Q421 O790, the Council's words: "ok with q411 to q423." An agent revised this, as a subagent: a `sources:` entry is not removed while a `sdd.decided-by` item of the file uses its key.
+
+Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "`implements` and `sources` are just references used for specific purposes. The syntax should support all format (unless it doesn't make sense for a specific case)." and "q432: o816." An agent revised this, as a subagent, into one rule: an entry of any of the three records is not removed while an item of any reference list cites through its key. It stays approved.
 
 ## UC32.3
 
@@ -2437,6 +2499,8 @@ Council 2026-12-19, cyber-sdd#289 Q363, the Council's own option O680: "relative
 Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". An agent revised this, as a subagent: an entry of either record must name a spec file of the project; that an `imports:` entry names only a spec file is an agent's choice (cyber-sdd#289 Q391).
 
 Council 2026-12-20, cyber-sdd#289 Q419 O786 and Q424 O803, the Council's words: "relative path crossing project boundary is disallowed. User may installed `cyber-sdd` but not `aced`, and they can be installed with npm source, so those relative paths doesn't work." and, on cyber-sdd#289 Q424, "How about for now use URL so that we can point to the specific file?" Read as O786 in the URL form of O803. An agent revised this (induced), as a subagent: a relative path that leaves the project names no spec file of the project and is refused, as is a URL for an `implements:` entry; an `imports:` entry given as the URL of another project's spec file is added, checked by its form. Whether a command may add such an entry is the agent choice cyber-sdd#289 Q428 (O808, chosen).
+
+Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "`implements` and `sources` are just references used for specific purposes. The syntax should support all format (unless it doesn't make sense for a specific case)." and "q432: o816." Council 2026-12-20, cyber-sdd#289 Q429 O811, relayed with cyber-sdd#289 Q432 O816 ("q432: o816.") and, on judge finding cyber-sdd#289 F291, which it scopes, the Council's words "f291: ok." An agent revised this, as a subagent: the entry's reference is held to what its record allows, a path that names no file or leaves the project refused, and an entry written as a URL is added to any record, the refusal of a URL in `implements:` gone. It takes the place of UC32.10, removed.
 
 ## UC32.6
 
@@ -2488,6 +2552,8 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q340 O615, Q353 O643.
 
 Council 2026-12-19, cyber-sdd#289 Q396 O744, the Council's words: "shouldn't have fallback" and "Should we eliminate the concept of spec root / absolute path? Absolution path works for file system, but has portability problem for plugins/skills. The only other thing we should support is home folder, i.e. `~/<path>`." Council 2026-12-19, cyber-sdd#289 Q405 O753, the Council's words: "we should be compatible with the skill spec when possible. That means we do need to discover and relate to the skill root when the reference takes the form of `a/b`." An agent revised this, as a subagent: an item of the root design spec is rewritten as any other, through a key, so the pointer to R457, removed, goes; and a path read from the citing file's folder is among the items a move can break. It stays approved.
 
+Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "`implements` and `sources` are just references used for specific purposes. The syntax should support all format (unless it doesn't make sense for a specific case)." and "q432: o816." On judge finding cyber-sdd#289 F285, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: the moved statement's items of every list, `sdd.decided-by` among them, are rewritten when they would no longer resolve, an item through a key the destination does not declare among them, an entry added as R473 says. It takes the place of R511, removed under the agent choice cyber-sdd#289 Q436 (O827). It stays approved.
+
 ## R455
 
 Council 2026-12-19, cyber-sdd#289 F222, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this, as a subagent, as a part split from R357 with no change of meaning: the record paragraph of each citing statement whose item was rewritten (parent#R282), and of the moved statement for each item of its own that was rewritten, from UC25, UC25.7, cyber-sdd#289 F122, F172, and Q340 O615. It keeps R357's state, approved (Approved by the Council 2026-12-19, cyber-sdd#289 Q340 O615).
@@ -2521,6 +2587,8 @@ Council 2026-12-19, cyber-sdd#289 Q363, the Council's own option O680: "relative
 Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". An agent revised this, as a subagent: a key comes from the citer's or the destination's `implements:` or `imports:`, and a missing one is added to `imports:`.
 
 On judge finding cyber-sdd#289 F267, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: an item of a realization edge's annotation that cites the moved statement is among the references the move rewrites.
+
+Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "`implements` and `sources` are just references used for specific purposes. The syntax should support all format (unless it doesn't make sense for a specific case)." and "q432: o816." On judge finding cyber-sdd#289 F285, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent, as R454: the moved statement's items of every list, an item through a key the destination does not declare for the same file or repository among them, are rewritten, an entry added as R473 says.
 
 ## R459
 
@@ -2580,6 +2648,8 @@ Council 2026-12-19, cyber-sdd#289 Q396 O744, the Council's words: "shouldn't hav
 
 Council 2026-12-20, cyber-sdd#289 Q421 O790, the Council's words: "ok with q411 to q423." An agent revised this, as a subagent: the command also changes a `sources:` entry, a key is unique across all three records (R503), and a new `sources:` key replaces the old one in each `sdd.decided-by` item of the file.
 
+Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "`implements` and `sources` are just references used for specific purposes. The syntax should support all format (unless it doesn't make sense for a specific case)." and "q432: o816." On judge finding cyber-sdd#289 F286, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent, into one rule: a new key replaces the old one in each item that cites through it, in any reference list, `sdd.decided-by` among them, a URL entry among them. It stays approved.
+
 ## R466
 
 Council 2026-12-19, cyber-sdd#289 F220, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, from UC32.2, to check G18 and G21.
@@ -2594,6 +2664,8 @@ Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import st
 
 Council 2026-12-20, cyber-sdd#289 Q421 O790, the Council's words: "ok with q411 to q423." An agent revised this, as a subagent: a `sources:` entry is not removed while a `sdd.decided-by` item of the file uses its key.
 
+Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "`implements` and `sources` are just references used for specific purposes. The syntax should support all format (unless it doesn't make sense for a specific case)." and "q432: o816." An agent revised this, as a subagent, into one rule over the three records and every reference list. It stays approved.
+
 ## R467
 
 Council 2026-12-19, cyber-sdd#289 F220, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, from UC26.11 and UC32.1, to check G18 and G21: R446 says the commands write `implements:` only as a record with a key on every entry; this says what a command does when given an entry with no key.
@@ -2606,6 +2678,8 @@ Council 2026-12-19, cyber-sdd#289 Q406 O755, the Council's words: "ok to leave o
 
 Council 2026-12-20, cyber-sdd#289 Q414 O775, the Council's words: "ok with q411 to q423." An agent revised this, as a subagent: with R448's limit removed, the clause "or that R448 refuses" goes.
 
+Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "`implements` and `sources` are just references used for specific purposes. The syntax should support all format (unless it doesn't make sense for a specific case)." and "q432: o816." An agent revised this, as a subagent: a change to `sources:` is held to it too.
+
 ## R468
 
 Council 2026-12-19, cyber-sdd#289 F220, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, from UC32.4, to check G18 and G21.
@@ -2616,6 +2690,8 @@ Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import st
 
 An agent revised this, as a subagent, from R503 (the agent choice cyber-sdd#289 Q412 O769): the key is refused also when the file's `sources:` declares it.
 
+Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "`implements` and `sources` are just references used for specific purposes. The syntax should support all format (unless it doesn't make sense for a specific case)." and "q432: o816." An agent revised this, as a subagent: an entry added to `sources:` is held to it too.
+
 ## R469
 
 Council 2026-12-19, cyber-sdd#289 F220, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, from UC32.5, to check G18 and G21.
@@ -2625,6 +2701,8 @@ Council 2026-12-19, cyber-sdd#289 Q363, the Council's own option O680: "relative
 Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". An agent revised this, as a subagent: an entry of either record must name a spec file of the project; that an `imports:` entry names only a spec file is an agent's choice (cyber-sdd#289 Q391).
 
 Council 2026-12-20, cyber-sdd#289 Q419 O786 and Q424 O803, the Council's words: "relative path crossing project boundary is disallowed. User may installed `cyber-sdd` but not `aced`, and they can be installed with npm source, so those relative paths doesn't work." and, on cyber-sdd#289 Q424, "How about for now use URL so that we can point to the specific file?" An agent revised this (induced), as a subagent, as UC32.5: a relative path leaving the project and a URL for `implements:` are refused, and an `imports:` entry given as a URL is added, checked by its form (R513).
+
+Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "`implements` and `sources` are just references used for specific purposes. The syntax should support all format (unless it doesn't make sense for a specific case)." and "q432: o816." Council 2026-12-20, cyber-sdd#289 Q429 O811, relayed with cyber-sdd#289 Q432 O816 ("q432: o816.") and, on judge finding cyber-sdd#289 F291, which it scopes, the Council's words "f291: ok." An agent revised this, as a subagent: an entry of any of the three records is refused when its reference is not valid for its record, a path that names no file or leaves the project among them (R517), and an entry written as a URL is added to any record, the refusal of a URL in `implements:` gone. It takes the place of R516, removed, for a `sources:` entry.
 
 ## R470
 
@@ -2660,6 +2738,8 @@ Council 2026-12-19, cyber-sdd#289 Q401 O745: a command writes a reference to ano
 
 An agent removed, as a subagent, UC24.1, UC24.20, UC24.8, which this statement cited (see Section: Spec integrity, cyber-sdd#289 Q396 O744); its text no longer names them.
 
+Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "`implements` and `sources` are just references used for specific purposes. The syntax should support all format (unless it doesn't make sense for a specific case)." and "q432: o816." An agent revised this, as a subagent: a command writes a reference into a `sdd.decided-by` list in the one form too (UC24.33). It stays approved.
+
 ## R472
 
 Council 2026-12-19, cyber-sdd#289 Q353 O643, with cyber-sdd#289 Q355, Q357, Q360, and Q361. The Council's words: on Q355, "folder path from the project spec folder (`.agents/spec/a/b/` -> `a/b#UC1`)."; on Q360, "they are still valid. What I mean is when adding reference, we write it consistently." and "relative path are valid. short names need to be resolvable, parent is invalid."; on Q361, "parent can be a key name." Read as: a command writes a reference in one form only, `<folder path>#<ID>` for an item of another design spec, `<key>#<ID>` in a functional spec, `#<ID>` for the root design spec, and a bare ID for the citing file's own; on read, a relative path stays valid, a short name is valid while it names one design spec, and the built-in `parent#<ID>` is invalid; `parent` can still be a key a functional spec declares. Q360 corrects Q357's "mark is invalid, the agent should fix the reference": a valid read form is not reported. This supersedes, for writes, the relative and short write forms of cyber-sdd#289 Q331 and cyber-sdd#289 Q316 O567, and cyber-sdd#289 Q345 O628. An agent placed this, as a subagent, from UC24.17, to check G21 and G18. Two cases the decisions did not settle were chosen by the agent with the fewest changes: in a functional spec, an item of the root design spec is written through a key, as every other spec file's item is there, and `#<ID>` is the root's form in a design spec's file; and an item of a functional spec named from a design spec's file is written as a relative path, the only form that names it.
@@ -2674,6 +2754,8 @@ Council 2026-12-19, cyber-sdd#289 Q401 O745: a command writes a reference to ano
 
 An agent removed, as a subagent, R337, R414, R489, which this statement cited (see Section: Spec integrity, cyber-sdd#289 Q396 O744); its text no longer names them.
 
+Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "`implements` and `sources` are just references used for specific purposes. The syntax should support all format (unless it doesn't make sense for a specific case)." and "q432: o816." On judge finding cyber-sdd#289 F285, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: a command writes an item of `sdd.decided-by` in the one form too, an issue source or a Council date followed by its labels, grouped (R518). It stays approved.
+
 ## R473
 
 Council 2026-12-19, cyber-sdd#289 Q356 O650: a command that needs a key the citing functional spec lacks adds the `implements:` entry and says so. This reverses UC25.10's "the command adds no entry to the citer's `implements:` record on its own". An agent placed this, as a subagent, from UC24.17 and UC25.10, to check G21 and G18. The key's name is left to a lower rung: the design spec asks only that the record does not already declare it and that R447 and R448 accept it.
@@ -2687,6 +2769,8 @@ Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import st
 Council 2026-12-19, cyber-sdd#289 Q401 O745: a command writes a reference to another file's item as `<key>#<ID>`, several of one file as `<key>#{R3, R4}`, adding an `imports:` entry when the citing file has no key for that file, and a bare ID for its own file. Council 2026-12-19, cyber-sdd#289 Q400 O741, the Council's words: "realization.md is also agent instructions. So add the same `imports` field in the frontmatter." An agent revised this, as a subagent: the entry is added whenever a command writes a cross-file reference and the citing file has no key for that file, an update, a successor, or a move's rewrite, which generalizes the move's case; a realization gets the entry in its own `imports:` (judge finding cyber-sdd#289 F267); and the key follows the key rule, in place of R447, removed. How the command names the key is R498's, an agent choice kept out of this approved statement. It stays approved.
 
 Council 2026-12-20, cyber-sdd#289 Q414 O775, the Council's words: "ok with q411 to q423." An agent revised this, as a subagent: with R448's limit removed, the clause "and that R448 accepts" goes.
+
+Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "`implements` and `sources` are just references used for specific purposes. The syntax should support all format (unless it doesn't make sense for a specific case)." and "q432: o816." On judge finding cyber-sdd#289 F285, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: a `sdd.decided-by` item through a key the citing file lacks takes an entry in its `sources:`, as any item through a key takes one in `imports:`, a move's rewrite of the moved statement's own items among the cases. It takes the place of R511, removed under the agent choice cyber-sdd#289 Q436 (O827). It stays approved.
 
 ## UC33
 
@@ -2838,6 +2922,8 @@ Council 2026-12-19, cyber-sdd#289 Q402 O747, the Council's words: "q402 q403: ok
 
 Council 2026-12-19, cyber-sdd#289 Q396 O744, the Council's words: "shouldn't have fallback" and "Should we eliminate the concept of spec root / absolute path? Absolution path works for file system, but has portability problem for plugins/skills. The only other thing we should support is home folder, i.e. `~/<path>`." An agent revised this, as a subagent: it cites the parent's items through the key `parent` that the file's `implements:` declares, as parent#R282, no longer `/#<ID>`. It keeps its state.
 
+Council 2026-12-20, cyber-sdd#289 Q430 O812, the Council's words: "q430: ok. does `realization.md` covers child spec? In that case need more than `spec: ./spec.md`." An agent revised this, as a subagent: a realization covers only the design spec beside it, and a nested design spec has its own (parent#R190). It stays approved.
+
 ## R485
 
 Council 2026-12-19, cyber-sdd#289 F240, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, from UC25.13.
@@ -2898,6 +2984,8 @@ Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import st
 
 Council 2026-12-20, cyber-sdd#289 Q422 O792, the Council's words: "ok with q411 to q423." The Council names the move in UC32's Trigger, which confirms the agent choice cyber-sdd#289 Q394 O728; the statement is set approved, its text unchanged.
 
+Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "f286: why move is refused?" and "q432: o816." Read as: the refusal of a move of a URL entry into `implements:` had no reason, and goes with the refusal of a URL in `implements:`. An agent revised this, as a subagent: the entry moves with its reference, whatever form, a URL among them, and a child's entry for its parent is not moved to `implements:` (UC24.29). It stays approved.
+
 ## R490
 
 Council 2026-12-19, cyber-sdd#289 Q385 O706: a range covers only the IDs at the level of its ends. On cyber-sdd#289 F249, cyber-sdd#289 F252, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (approved), as a subagent, from UC24.21, to check G21 and G19.
@@ -2943,6 +3031,8 @@ On judge finding cyber-sdd#289 F270, on the Council's instruction of 2026-12-19,
 Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". An agent placed this (induced), as a subagent, from UC32.8, to check G18 and G21; an agent's choice (cyber-sdd#289 Q394).
 
 Council 2026-12-20, cyber-sdd#289 Q422 O792, the Council's words: "ok with q411 to q423." The Council names the move in UC32's Trigger, which confirms the agent choice cyber-sdd#289 Q394 O728; the statement is set approved, its text unchanged.
+
+Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "f286: why move is refused?" and "q432: o816." Read as: the refusal of a move of a URL entry into `implements:` had no reason. An agent revised this, as a subagent: the entry moves with its reference, whatever form, a URL among them, and a child's entry for its parent is not moved to `implements:` (R509). It stays approved.
 ## UC18.10
 
 An agent placed this (induced), as a subagent, on judge finding cyber-sdd#289 F268, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." A command refuses a new reference to a statement of a file marked to be removed (UC27.11); creating a statement in such a file is refused the same way, so nothing new lands in a file on its way out.
@@ -2952,6 +3042,8 @@ An agent placed this (induced), as a subagent, on judge finding cyber-sdd#289 F2
 An agent placed this (induced), as a subagent, on judge finding cyber-sdd#289 F269, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." A command refuses an entry whose path names no spec file (UC32.5, from the agent choice cyber-sdd#289 Q391 O722); the check reports one written by hand, so the rule holds for an entry that bypassed the command.
 
 Council 2026-12-20, cyber-sdd#289 Q419 O786 and Q424 O803, the Council's words: "relative path crossing project boundary is disallowed. User may installed `cyber-sdd` but not `aced`, and they can be installed with npm source, so those relative paths doesn't work." and, on cyber-sdd#289 Q424, "How about for now use URL so that we can point to the specific file?" Read as O786 in the URL form of O803: an `imports:` entry may name a spec file of another project as the URL of that file, and a relative path that leaves the project is refused. An agent revised this, as a subagent: a relative path that leaves the project is named as a path that is no spec file of the project, and an `imports:` entry written as such a URL is not reported for it, being checked as UC24.31 says.
+
+Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "`implements` and `sources` are just references used for specific purposes. The syntax should support all format (unless it doesn't make sense for a specific case)." and "q432: o816." Council 2026-12-20, cyber-sdd#289 Q429 O811, relayed with cyber-sdd#289 Q432 O816 ("q432: o816.") and, on judge finding cyber-sdd#289 F291, which it scopes, the Council's words "f291: ok." On judge finding cyber-sdd#289 F289, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: one rule for the three records, each entry written by hand that a command refuses to add being reported, a path that leaves the project among them (UC24.32); a URL entry is checked as UC24.31 says.
 
 ## UC24.22
 
@@ -2969,9 +3061,13 @@ Council 2026-12-19, cyber-sdd#289 Q404 O757, the Council's words: "We should wor
 
 Council 2026-12-20, cyber-sdd#289 Q423 O794, the Council's words: "ok with q411 to q423." Read as O794, on judge finding cyber-sdd#289 F282: `sdd.decided-by` gains a file source, written `<path> D8`, as a decision of a research dossier's `conclusion.md`. An agent revised this, as a subagent: a source may be a path to a file, read as any reference path, and an item is valid by its source, a declared key or a path that names a file.
 
+Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words, on the `sdd.decided-by` items: "all of them are references, shouldn't they follow the name logic already?" and "q432: o816." An agent revised this, as a subagent, under the agent choice cyber-sdd#289 Q433 (O821), as the Council's words directed it to try: a decision recorded in a file is cited as a reference to the file's item, `research#D8` through a `sources:` key or a path followed by `#`, resolved as a reference is, and checked by form through a URL entry; the file source `<path> D8` of cyber-sdd#289 Q423 O794 goes; a `<key>#<number>` source through a key whose entry is not a URL does not resolve. Its example, which left the project, is now `research#D8` (cyber-sdd#289 Q429 O811). It stays approved, as the Council's words directed the change.
+
 ## UC24.25
 
 Council 2026-12-19, cyber-sdd#289 Q402 O747, the Council's words: "q402 q403: ok.": a realization declares `implements: spec: ./spec.md`, and its bare IDs name that spec's items. Council 2026-12-19, cyber-sdd#289 Q400 O741, the Council's words: "realization.md is also agent instructions. So add the same `imports` field in the frontmatter." Read as O747 and O741: a realization declares the design spec beside it in its `implements:`, its bare IDs name that design spec's items, and it carries its own `imports:`, through which a `<key>#<ID>` in an edge's annotation resolves (judge finding cyber-sdd#289 F267). An agent placed this (approved), as a subagent, as a path of UC24.
+
+Council 2026-12-20, cyber-sdd#289 Q430 O812, the Council's words: "q430: ok. does `realization.md` covers child spec? In that case need more than `spec: ./spec.md`." An agent revised this, as a subagent: a realization covers only the design spec beside it, and a nested design spec has its own (parent#R190). It stays approved.
 
 ## UC24.26
 
@@ -2999,6 +3095,8 @@ Council 2026-12-19, cyber-sdd#289 Q401 O745: a command writes a reference to ano
 
 Council 2026-12-20, cyber-sdd#289 Q411, the Council's words: "ok with q411 to q423." Read as the Council's answer on judge finding cyber-sdd#289 F283: the spec states only the property of a key a command derives, deterministic, derived from the file or folder name, unique within the file, and obeying the key rule, and leaves the exact transform to the build. An agent revised this, as a subagent, and set it approved: the lowercase, `-`, cut, and `-2`, `-3` transform goes to the build.
 
+Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "`implements` and `sources` are just references used for specific purposes. The syntax should support all format (unless it doesn't make sense for a specific case)." and "q432: o816." An agent revised this, as a subagent: a key derived for a `sources:` entry is derived from the repository's name, as R473 now adds such entries. It stays approved.
+
 ## R499
 
 Council 2026-12-19, cyber-sdd#289 Q405 O753, the Council's words: "we should be compatible with the skill spec when possible. That means we do need to discover and relate to the skill root when the reference takes the form of `a/b`." Read as O753, with the Agent Skills specification's "use relative paths from the skill root" (https://agentskills.io/specification, File references). An agent placed this (approved), as a subagent, from UC24.22, to check G21 and G19.
@@ -3015,9 +3113,13 @@ Council 2026-12-19, cyber-sdd#289 Q404 O757, the Council's words: "We should wor
 
 Council 2026-12-20, cyber-sdd#289 Q423 O794, the Council's words: "ok with q411 to q423." Read as O794, on judge finding cyber-sdd#289 F282. An agent revised this, as a subagent: a source may be a path to a file, read as R435, R499, and R500 read a path, and an item is valid by its source, a declared key or a path that names a file.
 
+Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words, on the `sdd.decided-by` items: "all of them are references, shouldn't they follow the name logic already?" and "q432: o816." An agent revised this, as a subagent, under the agent choice cyber-sdd#289 Q433 (O821), as UC24.24: a decision recorded in a file is cited as a reference to the file's item, `research#D8` or a path followed by `#`, in place of `<path> D8`; a `<key>#<number>` source through a key whose entry is not a URL does not resolve. Its example, which left the project, is now `research#D8` (cyber-sdd#289 Q429 O811). It stays approved, as the Council's words directed the change.
+
 ## R502
 
 Council 2026-12-19, cyber-sdd#289 Q404 O757, the Council's words: "We should work on it now to make sure the syntax is good for all cases"; cyber-sdd#289 Q407, the Council's words: "I would still stick to kebab case as `sdd.decided-by`."; cyber-sdd#289 Q408 O760 and Q409 O762, the Council's words: "q408: ok. q409: ok."; and cyber-sdd#289 Q410 O765, the Council's words: "q410: o765." Read as O757: `sdd.from` and `sdd.serves` hold only references that resolve, and decision items move out of them. It supersedes the decision items in `sdd.from` that cyber-sdd#289 Q297 O523 and Q337 allowed by form. An agent placed this (approved), as a subagent, from UC24.24, to check G21 and G19.
+
+Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words, on the `sdd.decided-by` items: "all of them are references, shouldn't they follow the name logic already?" and "q432: o816." An agent revised this, as a subagent: each reference list takes the items of its purpose, a decision item being misplaced in `sdd.from` or `sdd.serves`, and the three lists are held otherwise to the same rules (R518); it no longer sets the decision items apart from references. It stays approved.
 
 ## R503
 
@@ -3045,15 +3147,21 @@ An agent placed this (induced), as a subagent, from UC23.18, on judge finding cy
 
 Council 2026-12-20, cyber-sdd#289 Q419 O786 and Q424 O803, the Council's words: "relative path crossing project boundary is disallowed. User may installed `cyber-sdd` but not `aced`, and they can be installed with npm source, so those relative paths doesn't work." and, on cyber-sdd#289 Q424, "How about for now use URL so that we can point to the specific file?" An agent revised this (induced), as a subagent: a relative path that leaves the project is reported as a path that is no spec file of the project, and an `imports:` entry written as the URL of another project's spec file is checked as R514 says.
 
+Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "`implements` and `sources` are just references used for specific purposes. The syntax should support all format (unless it doesn't make sense for a specific case)." and "q432: o816." Council 2026-12-20, cyber-sdd#289 Q429 O811, relayed with cyber-sdd#289 Q432 O816 ("q432: o816.") and, on judge finding cyber-sdd#289 F291, which it scopes, the Council's words "f291: ok." On judge finding cyber-sdd#289 F289, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent, into the one rule: the check reports each record written as a list and each entry written by hand that a command refuses to add, over the three records, a path that leaves the project among them (R517).
+
 ## R508
 
 Council 2026-12-19, cyber-sdd#289 Q404 O757, the Council's words: "We should work on it now to make sure the syntax is good for all cases"; cyber-sdd#289 Q407, the Council's words: "I would still stick to kebab case as `sdd.decided-by`."; cyber-sdd#289 Q408 O760 and Q409 O762, the Council's words: "q408: ok. q409: ok."; and cyber-sdd#289 Q410 O765, the Council's words: "q410: o765." An agent placed this (induced), as a subagent, from UC24.24 and R501, to check G19 and G21. The Council's words fix the field's syntax now and leave open in which increment the check covers it; as a criterion of this spec, it puts the shape check in the first increment (N17). It is an agent choice, the fewest-changes fit, put to the Council as cyber-sdd#289 Q415 (O776 the first increment checks it, chosen; O777 a later increment, the syntax only fixed now).
 
 Council 2026-12-20, cyber-sdd#289 Q415 O776, the Council's words: "ok with q411 to q423." The agent choice O776, the shape check in the first increment, is confirmed; the statement is set approved. Council 2026-12-20, cyber-sdd#289 Q423 O794, the Council's words: "ok with q411 to q423." An agent revised this, as a subagent: a source path that names no file is reported too.
 
+Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words, on the `sdd.decided-by` items: "all of them are references, shouldn't they follow the name logic already?" and "q432: o816." An agent revised this, as a subagent, under the agent choice cyber-sdd#289 Q433 (O821): an item that is a reference to a file's item and does not resolve is reported, in place of a source path that names no file. It stays approved.
+
 ## UC18.11
 
 Council 2026-12-20, cyber-sdd#289 Q421 O790, the Council's words: "ok with q411 to q423." Read as O790, on judge finding cyber-sdd#289 F278: create and update may add `sdd.decided-by` items, refusing invalid ones. An agent placed this (approved), as a subagent, as a path of UC18.
+
+Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words, on the `sdd.decided-by` items: "all of them are references, shouldn't they follow the name logic already?" and "q432: o816." An agent revised this, as a subagent, under the agent choice cyber-sdd#289 Q433 (O821): a `sdd.decided-by` item that is a reference to a file's item and does not resolve is not valid, in place of a source path that names no file. It stays approved.
 
 ## UC20.15
 
@@ -3067,21 +3175,19 @@ Council 2026-12-20, cyber-sdd#289 Q417 O780, the Council's words: "ok with q411 
 
 Council 2026-12-20, cyber-sdd#289 Q418 O782, the Council's words: "ok with q411 to q423." Read as O782, on judge finding cyber-sdd#289 F276. An agent placed this (induced), as a subagent, as a path of UC24, to enforce the rule UC24.12 states; that the check reports such an entry and a command refuses it is the agent choice cyber-sdd#289 Q426 (O804, chosen).
 
+Council 2026-12-20, cyber-sdd#289 Q426 O804, the Council's words: "q426: o804, as the check here is specific to sdd, and sdd knows the different meaning of `implements` and `imports`. We know that child spec (i.e. nested design spec) doesn't implement anything. If the check is generic AIL syntax check, then I agree that it should not." The agent choice O804 is confirmed; the statement is set approved, its text unchanged.
+
 ## UC24.30
 
 Council 2026-12-20, cyber-sdd#289 Q419 O786 and Q424 O803, the Council's words: "relative path crossing project boundary is disallowed. User may installed `cyber-sdd` but not `aced`, and they can be installed with npm source, so those relative paths doesn't work." and, on cyber-sdd#289 Q424, "How about for now use URL so that we can point to the specific file?" Read as O786 in the URL form of O803: an `imports:` entry may name a spec file of another project as the URL of that specific file, for now, and a relative path that leaves the project is refused. An agent placed this (approved), as a subagent, as a path of UC24. How the entry is checked is UC24.31's, an agent choice. The package-name form is deferred (cyber-sdd#289 Q425).
+
+Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "`implements` and `sources` are just references used for specific purposes. The syntax should support all format (unless it doesn't make sense for a specific case)." and "q432: o816." Council 2026-12-20, cyber-sdd#289 Q429 O811, relayed with cyber-sdd#289 Q432 O816 ("q432: o816.") and, on judge finding cyber-sdd#289 F291, which it scopes, the Council's words "f291: ok." An agent revised this, as a subagent: an entry of any of the three records may name a file outside the project by its URL, as a research dossier outside it; a relative path that leaves the project is refused as UC24.32 says. It stays approved.
 
 ## UC24.31
 
 Council 2026-12-20, cyber-sdd#289 Q419 O786 and Q424 O803, the Council's words: "relative path crossing project boundary is disallowed. User may installed `cyber-sdd` but not `aced`, and they can be installed with npm source, so those relative paths doesn't work." and, on cyber-sdd#289 Q424, "How about for now use URL so that we can point to the specific file?" An agent placed this (induced), as a subagent, as a path of UC24, from UC24.30 and N20 (cyber-sdd#289 Q300 O530): another project's content is no concern of this one, so an item through a URL entry is checked by form and not resolved. It is the agent choices cyber-sdd#289 Q427 (O806, chosen) and Q428 (O808, chosen).
 
-## UC25.16
-
-Council 2026-12-20, cyber-sdd#289 Q420 O788, the Council's words: "ok with q411 to q423." Read as O788, on judge finding cyber-sdd#289 F278: moving a statement into a spec whose `sources:` lacks a decision key its `sdd.decided-by` uses copies the source spec's `sources:` entry, and is refused on a key clash. An agent placed this (approved), as a subagent, as a path of UC25.
-
-## UC32.10
-
-Council 2026-12-20, cyber-sdd#289 Q421 O790, the Council's words: "ok with q411 to q423." An agent placed this (induced), as a subagent, as a path of UC32, from UC24.13: a `sources:` entry maps a key to a repository's URL, so one that maps it to anything else is refused.
+Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "`implements` and `sources` are just references used for specific purposes. The syntax should support all format (unless it doesn't make sense for a specific case)." and "q432: o816." Council 2026-12-20, cyber-sdd#289 Q427 O819, superseding the agent choice O806, the Council's words: "o819. o818.", after "should `check` do check the URL? I originally say no because it may not be reachable. But maybe it is ok to check and fallback or record it si not proven/validated?" Council 2026-12-20, cyber-sdd#289 Q428 O818, superseding the agent choice O808, the Council's words: "o819. o818.", after "q428: investigate the claim why \"no command ever adds one on its own\"." Council 2026-12-20, cyber-sdd#289 Q431, the Council's words: "q431: no. we can introduce another command for these external checks, or detect failure during usage and report bug and fix." On judge finding cyber-sdd#289 F286, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: a URL entry of any record is checked by form and not reported for naming a file of the project itself; a command rewrites an item through it only for a change to the citing file's records or the item's place, never for what it resolves to; it adds such an entry with the key and the URL the agent gives (UC20.16), never deriving a URL; and the verifying command checks it (UC34).
 
 ## UC32.11
 
@@ -3091,30 +3197,96 @@ On judge finding cyber-sdd#289 F275, on the Council's instruction of 2026-12-19,
 
 Council 2026-12-20, cyber-sdd#289 Q418 O782, the Council's words: "ok with q411 to q423." An agent placed this (induced), as a subagent, from UC24.29, on judge finding cyber-sdd#289 F276, to check G21 and G19. It is the agent choice cyber-sdd#289 Q426 (O804, chosen).
 
+Council 2026-12-20, cyber-sdd#289 Q426 O804, the Council's words: "q426: o804, as the check here is specific to sdd, and sdd knows the different meaning of `implements` and `imports`. We know that child spec (i.e. nested design spec) doesn't implement anything. If the check is generic AIL syntax check, then I agree that it should not." The agent choice O804 is confirmed; the statement is set approved, its text unchanged.
+
 ## R510
 
 Council 2026-12-20, cyber-sdd#289 Q417 O780, the Council's words: "ok with q411 to q423." Read as O780, on judge finding cyber-sdd#289 F272. An agent placed this (approved), as a subagent, from UC24.28, to check G21 and G19.
 
-## R511
-
-Council 2026-12-20, cyber-sdd#289 Q420 O788, the Council's words: "ok with q411 to q423." Read as O788, on judge finding cyber-sdd#289 F278. An agent placed this (approved), as a subagent, from UC25.16, to check G18, G20, and G21.
+On judge finding cyber-sdd#289 F287, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: a commit ID is 7 to 40 lowercase hexadecimal digits holding at least one letter, read as a commit only when the item is not a bare ID, as the shared resolver reads it. It stays approved.
 
 ## R512
 
 Council 2026-12-20, cyber-sdd#289 Q421 O790, the Council's words: "ok with q411 to q423." Read as O790, on judge finding cyber-sdd#289 F278. An agent placed this (approved), as a subagent, from UC18.11 and UC20.15, to check G18 and G21.
 
+Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words, on the `sdd.decided-by` items: "all of them are references, shouldn't they follow the name logic already?" and "q432: o816." On judge finding cyber-sdd#289 F288, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: a `sdd.decided-by` item is added and removed as R518 says for every reference list, and an item that is a reference to a file's item that does not resolve is refused. It stays approved.
+
 ## R513
 
 Council 2026-12-20, cyber-sdd#289 Q419 O786 and Q424 O803, the Council's words: "relative path crossing project boundary is disallowed. User may installed `cyber-sdd` but not `aced`, and they can be installed with npm source, so those relative paths doesn't work." and, on cyber-sdd#289 Q424, "How about for now use URL so that we can point to the specific file?" Read as O786 in the URL form of O803. An agent placed this (approved), as a subagent, from UC24.30, to check G21 and G19.
+
+Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "`implements` and `sources` are just references used for specific purposes. The syntax should support all format (unless it doesn't make sense for a specific case)." and "q432: o816." Council 2026-12-20, cyber-sdd#289 Q429 O811, relayed with cyber-sdd#289 Q432 O816 ("q432: o816.") and, on judge finding cyber-sdd#289 F291, which it scopes, the Council's words "f291: ok." An agent revised this, as a subagent: an entry of any of the three records may name a file outside the project by its URL; a relative path that leaves the project is refused as R517 says. It stays approved.
 
 ## R514
 
 Council 2026-12-20, cyber-sdd#289 Q419 O786 and Q424 O803, the Council's words: "relative path crossing project boundary is disallowed. User may installed `cyber-sdd` but not `aced`, and they can be installed with npm source, so those relative paths doesn't work." and, on cyber-sdd#289 Q424, "How about for now use URL so that we can point to the specific file?" An agent placed this (induced), as a subagent, from UC24.31, R513, and N20, to check G21 and G19: the entry and each item through it are checked by their form, a URL with nothing fetched, and the items are not resolved. It is the agent choices cyber-sdd#289 Q427 (O806, chosen) and Q428 (O808, chosen).
 
+Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "`implements` and `sources` are just references used for specific purposes. The syntax should support all format (unless it doesn't make sense for a specific case)." and "q432: o816." Council 2026-12-20, cyber-sdd#289 Q427 O819, superseding the agent choice O806, the Council's words: "o819. o818.", after "should `check` do check the URL? I originally say no because it may not be reachable. But maybe it is ok to check and fallback or record it si not proven/validated?" Council 2026-12-20, cyber-sdd#289 Q428 O818, superseding the agent choice O808, the Council's words: "o819. o818.", after "q428: investigate the claim why \"no command ever adds one on its own\"." Council 2026-12-20, cyber-sdd#289 Q431, the Council's words: "q431: no. we can introduce another command for these external checks, or detect failure during usage and report bug and fix." On judge finding cyber-sdd#289 F286, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: a URL entry of any record is checked by form and not reported for naming a file of the project itself; a command rewrites an item through it only for a change to the citing file's records or the item's place, as a re-key or a move, never for what it resolves to; it adds such an entry with the key and the URL the agent gives (R519); and the verifying command checks it (R520).
+
 ## R515
 
 On judge finding cyber-sdd#289 F275, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, from UC32.11, UC24.25, and R484, to check G18, G19, and G21.
 
-## R516
+## UC20.16
 
-Council 2026-12-20, cyber-sdd#289 Q421 O790, the Council's words: "ok with q411 to q423." An agent placed this (induced), as a subagent, from UC32.10, R446, and R503, to check G18 and G21.
+Council 2026-12-20, cyber-sdd#289 Q428 O818, superseding the agent choice O808, the Council's words: "o819. o818.", after "q428: investigate the claim why \"no command ever adds one on its own\"." Read as O818. An agent placed this (approved), as a subagent, as a path of UC20.
+
+## UC24.32
+
+Council 2026-12-20, cyber-sdd#289 Q429 O811, relayed with cyber-sdd#289 Q432 O816 ("q432: o816.") and, on judge finding cyber-sdd#289 F291, which it scopes, the Council's words "f291: ok." Read as O811, with the Council's reason of cyber-sdd#289 Q419 O786, "User may installed `cyber-sdd` but not `aced`, and they can be installed with npm source, so those relative paths doesn't work." An agent placed this (approved), as a subagent, as a path of UC24. That a path from the home folder is not refused for it is the agent choice cyber-sdd#289 Q434 (O823, chosen).
+
+## UC24.33
+
+Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words, on the `sdd.decided-by` items: "all of them are references, shouldn't they follow the name logic already?" and "q432: o816." On judge finding cyber-sdd#289 F288, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, as a path of UC24: that a `sdd.decided-by` item counts as one item for each label, its source the qualifier, is how the agent maps the decision items onto the rules of a reference list.
+
+## UC34
+
+Council 2026-12-20, cyber-sdd#289 Q427 O819, superseding the agent choice O806, the Council's words: "o819. o818.", after "should `check` do check the URL? I originally say no because it may not be reachable. But maybe it is ok to check and fallback or record it si not proven/validated?" Read as O819. An agent placed this use case, as a subagent, from G19 and G21: the Trigger and the Success carry the Council's option and are approved; the Entry points and the Inputs, as UC23's, are induced.
+
+## UC34.1
+
+Council 2026-12-20, cyber-sdd#289 Q427 O819, superseding the agent choice O806, the Council's words: "o819. o818.", after "should `check` do check the URL? I originally say no because it may not be reachable. But maybe it is ok to check and fallback or record it si not proven/validated?" Read as O819: an unverified entry is a note and never a failure. An agent placed this (approved), as a subagent, as a path of UC34.
+
+## UC34.2
+
+Council 2026-12-20, cyber-sdd#289 Q431, the Council's words: "q431: no. we can introduce another command for these external checks, or detect failure during usage and report bug and fix." An agent placed this (induced), as a subagent, as a path of UC34: the check does not report such an entry (UC24.31), and the verifying command notes it.
+
+## UC34.3
+
+Council 2026-12-20, cyber-sdd#289 Q427 O819, superseding the agent choice O806, the Council's words: "o819. o818.", after "should `check` do check the URL? I originally say no because it may not be reachable. But maybe it is ok to check and fallback or record it si not proven/validated?" An agent placed this (induced), as a subagent, as a path of UC34. It is the agent choice cyber-sdd#289 Q435 (O825, chosen).
+
+## UC34.4
+
+An agent placed this (induced), as a subagent, as a path of UC34.
+
+## UC34.5
+
+An agent placed this (induced), as a subagent, as a path of UC34, as UC23.7 has the check do.
+
+## R517
+
+Council 2026-12-20, cyber-sdd#289 Q429 O811, relayed with cyber-sdd#289 Q432 O816 ("q432: o816.") and, on judge finding cyber-sdd#289 F291, which it scopes, the Council's words "f291: ok." Read as O811. An agent placed this (approved), as a subagent, from UC24.32 and R513, to check G21 and G19. That a path from the home folder is not refused for it is the agent choice cyber-sdd#289 Q434 (O823, chosen).
+
+## R518
+
+Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words, on the `sdd.decided-by` items: "all of them are references, shouldn't they follow the name logic already?" and "q432: o816." On judge finding cyber-sdd#289 F288, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, from UC24.33, R501, and R502, to check G21, G19, and G18.
+
+## R519
+
+Council 2026-12-20, cyber-sdd#289 Q428 O818, superseding the agent choice O808, the Council's words: "o819. o818.", after "q428: investigate the claim why \"no command ever adds one on its own\"." Read as O818. An agent placed this (approved), as a subagent, from UC20.16 and UC18, to check G18 and G21.
+
+## R520
+
+Council 2026-12-20, cyber-sdd#289 Q427 O819, superseding the agent choice O806, the Council's words: "o819. o818.", after "should `check` do check the URL? I originally say no because it may not be reachable. But maybe it is ok to check and fallback or record it si not proven/validated?" Read as O819. An agent placed this (approved), as a subagent, from UC34, to check G19 and G21.
+
+## R521
+
+Council 2026-12-20, cyber-sdd#289 Q427 O819, superseding the agent choice O806, the Council's words: "o819. o818.", after "should `check` do check the URL? I originally say no because it may not be reachable. But maybe it is ok to check and fallback or record it si not proven/validated?" Read as O819. An agent placed this (approved), as a subagent, from UC34.1 and R514, to check G19 and G21.
+
+## R522
+
+Council 2026-12-20, cyber-sdd#289 Q431, the Council's words: "q431: no. we can introduce another command for these external checks, or detect failure during usage and report bug and fix." Council 2026-12-20, cyber-sdd#289 Q427 O819, superseding the agent choice O806, the Council's words: "o819. o818.", after "should `check` do check the URL? I originally say no because it may not be reachable. But maybe it is ok to check and fallback or record it si not proven/validated?" An agent placed this (induced), as a subagent, from UC34.2, UC34.3, R514, and R501, to check G19 and G21. Its second clause is the agent choice cyber-sdd#289 Q435 (O825, chosen).
+
+## R523
+
+An agent placed this (induced), as a subagent, from UC34.4 and UC34.5, to check G19.

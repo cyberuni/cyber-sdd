@@ -590,6 +590,8 @@ Council 2026-12-19, cyber-sdd#289 Q396 O744, the Council's words: "shouldn't hav
 
 Council 2026-12-20, cyber-sdd#289 Q417 O780, the Council's words: "ok with q411 to q423."; and cyber-sdd#289 Q419 O786 and Q424 O803, the Council's words: "relative path crossing project boundary is disallowed. User may installed `cyber-sdd` but not `aced`, and they can be installed with npm source, so those relative paths doesn't work." and "How about for now use URL so that we can point to the specific file?" An agent revised this for consistency, as a subagent of a spec-integrity Write: a commit and a URL are recognized by their form before the rules of a path or a key read them (spec-integrity R510), and an item through a key whose `imports:` entry is the URL of another project's spec file is checked by its form alone (spec-integrity R514).
 
+Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "`implements` and `sources` are just references used for specific purposes. The syntax should support all format (unless it doesn't make sense for a specific case)." and "q432: o816."; and cyber-sdd#289 Q429 O811, relayed with Q432 O816. An agent revised this for consistency, as a subagent of a spec-integrity Write: an item through a key whose entry is a URL, in any of the file's records, is checked by its form alone (spec-integrity R514), and a path read from the citing file's folder or the skill root that leaves the project resolves to nothing (spec-integrity R517).
+
 ## R288
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q73 O202, revised by the Council 2026-12-17, cyber-sdd#289 Q89 O222, revised by the Council 2026-12-18, cyber-sdd#289 Q125 O315, revised by the agent, cyber-sdd#289 round 15 J364; serves R280; from UC*, G8, A4)

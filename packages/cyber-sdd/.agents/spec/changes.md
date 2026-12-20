@@ -3176,6 +3176,8 @@ Created through the command (directed), from UC*, G6, cyber-sdd#304 {Q31, O77}.
 
 Judge round 37 F3, F5, F7, F9, F10: the workflow seat is named by R230's placement; the Architect boundary moved to R105; a controller seat's outcome stays in the controller; one term for the workflow scope, 'what the product is for'; sdd.from drops UC* because the spec's rules (UC*, a use case of the child) do not make it a criterion that serves every use case, and G6 is the goal it serves. Updated through the command: text; removed sdd.from UC*.
 
+The Council (cyber-sdd#304 Q32, O80, 2026-12-20): who applies the need check in a controller seat. A question bound for the Council is read cold by a subagent that did not write it before it is asked; a change gets the controller's own check as it is made, and the cold judge at the gate grades need through the Oracle's existing checks (2, 5 and 8 of sdd.oracle). The workflow seat is unchanged. Updated through the command: text; added sdd.decided-by cyber-sdd#304 Q32; added sdd.decided-by cyber-sdd#304 O80.
+
 ## R304
 
 Created through the command (directed), from UC*, G6, cyber-sdd#304 {Q31, O77}.

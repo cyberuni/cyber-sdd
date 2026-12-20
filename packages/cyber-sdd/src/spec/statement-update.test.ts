@@ -476,4 +476,24 @@ describe('update a statement through the spec reference graph (spec-integrity UC
 			'- R2 (induced)\n  wrapped text.\n  <!-- ail id: R2; sdd.from: R1; sdd.serves: R1 -->',
 		)
 	})
+	it('E28: a new text replaces every wrapped line of a paragraph, a list item, and a field bullet, up to the annotation', () => {
+		put(
+			DESIGN,
+			`---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n(induced) First line\nsecond line\nthird line.\n  <!-- ail sdd.from: R1 -->\n\n## Requirements\n\n${stmt('R1')}- R2 (induced) wraps\n  over lines.\n  <!-- ail id: R2; sdd.from: R1 -->\n- (induced) **Trigger:** a field\n  wrapped below.\n  <!-- ail sdd.from: R1 -->\n`,
+		)
+		const line = (needle: string) =>
+			get(DESIGN)
+				.split('\n')
+				.findIndex((l) => l.includes(needle)) + 1
+		const first = run({ text: 'One line.' }, `${at(DESIGN)}:8`)
+		expect(first, JSON.stringify(first)).toMatchObject({ updated: true })
+		expect(run({ text: 'Two.' }, 'R2')).toMatchObject({ updated: true })
+		expect(run({ text: '**Trigger:** x.' }, `${at(DESIGN)}:${line('**Trigger:**')}`)).toMatchObject({ updated: true })
+		const out = get(DESIGN)
+		expect(out).toContain('\n(induced) One line.\n  <!-- ail sdd.from: R1 -->\n')
+		expect(out).not.toMatch(/second line|third line/)
+		expect(out).toContain('- R2 (induced) Two.\n  <!-- ail id: R2; sdd.from: R1 -->')
+		expect(out).toContain('- (induced) **Trigger:** x.\n  <!-- ail sdd.from: R1 -->')
+		expect(out).not.toMatch(/wrapped below|over lines/)
+	})
 })

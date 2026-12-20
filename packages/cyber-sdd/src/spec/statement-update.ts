@@ -19,6 +19,7 @@ import { addGivenEntries, type Prepared, prepareReferences } from './refwrite.js
 import {
 	indentOf,
 	isFieldLine,
+	isStateLine,
 	isStatementLine,
 	parseAt,
 	parseStatement,
@@ -126,11 +127,18 @@ interface Span {
 
 /** The index of the first line after the statement's own wrapped text (the same breaks `statementSpan` reads). */
 function textEndOf(doc: Doc, i: number, limit: number): number {
-	const indent = indentOf(doc.lines[i] as string)
+	const first = doc.lines[i] as string
+	const indent = indentOf(first)
+	// A paragraph that opens with its state wraps at its own indent (E23), so only a heading, a list item or a table ends it.
+	const paragraph = isStateLine(first) && !/^\s*[-*+]\s/.test(first)
 	let k = i + 1
 	for (; k < limit; k++) {
 		const next = doc.lines[k] as string
 		if (doc.skip[k] || next.trim() === '' || isAnnotationComment(next)) break
+		if (paragraph) {
+			if (/^(#{1,6}\s|\s*([-*+]|\d+\.)\s|\|)/.test(next)) break
+			continue
+		}
 		if (isStatementLine(next) || isFieldLine(next) || /^\s*([-*+]|\d+\.)\s/.test(next)) break
 		if (indentOf(next) <= indent) break
 	}

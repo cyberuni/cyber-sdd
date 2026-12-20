@@ -46382,6 +46382,17 @@
 							]
 						}
 					]
+				},
+				"E28": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#R313",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R313"
+							]
+						}
+					]
 				}
 			},
 			"retired": []

@@ -137,3 +137,7 @@ Unit 8 of spec-integrity: implement-workflow E26 refused with no text after its 
 ## E27
 
 Created through the command (induced), from spec-integrity#R312.
+
+## E28
+
+Found when an update of a wrapped paragraph left its continuation lines behind (commit 0cb3af2d).

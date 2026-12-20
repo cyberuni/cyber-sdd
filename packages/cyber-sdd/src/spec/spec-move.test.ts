@@ -355,12 +355,52 @@ describe('refusals (spec-integrity UC30.1 to UC30.6, R416, R417, R380)', () => {
 			expect(refused('.agents/spec/alpha', `.agents/spec/${name}`)).toMatchObject({ reason: 'layer-name', item: name })
 		expect(refused('.agents/spec/alpha', '.agents/spec/CLI')).toMatchObject({ reason: 'layer-name' })
 	})
-	it('E19: a folder that holds a file that is no Markdown file is refused, the file named, since the move carries spec files and records only', () => {
+	it('E19: a design spec’s folder that holds files that are no Markdown, also in a design spec nested in it, moves with the folder, the bytes unchanged and the files gone from the old path (UC30.15, R415, R320)', () => {
+		const png = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0xff, 0xfe, 0x00, 0xc3, 0x28])
 		put('.agents/spec/alpha/data.json', '{}\n')
-		expect(refused('.agents/spec/alpha', '.agents/spec/beta/alpha')).toMatchObject({
-			reason: 'other-file',
-			item: '.agents/spec/alpha/data.json',
+		put('.agents/spec/alpha/login.feature', 'Feature: login\n')
+		writeFileSync(at('.agents/spec/alpha/diagram.png'), png)
+		writeFileSync(at('.agents/spec/alpha/inner/inner.png'), png)
+		const r = done('.agents/spec/alpha', '.agents/spec/beta/alpha')
+		expect(r.files).toContainEqual({
+			from: '.agents/spec/alpha/data.json',
+			to: '.agents/spec/beta/alpha/data.json',
 		})
+		expect(get('.agents/spec/beta/alpha/data.json')).toBe('{}\n')
+		expect(get('.agents/spec/beta/alpha/login.feature')).toBe('Feature: login\n')
+		expect(readFileSync(at('.agents/spec/beta/alpha/diagram.png'))).toEqual(png)
+		expect(readFileSync(at('.agents/spec/beta/alpha/inner/inner.png'))).toEqual(png)
+		expect(existsSync(at('.agents/spec/alpha'))).toBe(false)
+		valid()
+	})
+	it('E19: nothing is moved when the write fails before it starts, the carried files staying as they were (UC30.15, R320)', () => {
+		put('.agents/spec/alpha/data.json', '{}\n')
+		put(REGISTRY_FILE, '{ not json')
+		const r = refused('.agents/spec/alpha', '.agents/spec/beta/alpha')
+		expect(r.reason).toBe('registry')
+		expect(get('.agents/spec/alpha/data.json')).toBe('{}\n')
+		expect(existsSync(at('.agents/spec/beta/alpha'))).toBe(false)
+	})
+	it('E26: a path an entry of a spec file or of a realization names a carried file that is no Markdown by names its new path, each key staying, and a link to it follows it (UC30.15, R440, R461)', () => {
+		put('.agents/spec/alpha/login.feature', 'Feature: login\n')
+		put(
+			'.agents/spec/alpha/realization.md',
+			REAL_TEXT.replace('imports:\n  lib:', 'imports:\n  login: ./login.feature\n  lib:').replace(
+				'see [Alpha](spec.md)',
+				'see [Alpha](spec.md) and [the suite](login.feature)',
+			),
+		)
+		put('src/a.spec.md', A_TEXT.replace('imports:\n', 'imports:\n  login: ../.agents/spec/alpha/login.feature\n'))
+		done('.agents/spec/alpha', '.agents/spec/beta/alpha')
+		const real = get('.agents/spec/beta/alpha/realization.md')
+		expect(real).toContain('login: ./login.feature')
+		expect(real).toContain('[the suite](login.feature)')
+		expect(front('src/a.spec.md')).toContain('login: ../.agents/spec/beta/alpha/login.feature')
+		expect(get('.agents/spec/beta/alpha/login.feature')).toBe('Feature: login\n')
+		// A rename to a folder of another depth rewrites the realization's own path.
+		done('.agents/spec/beta/alpha', '.agents/spec/beta/alpha-two')
+		expect(front('src/a.spec.md')).toContain('login: ../.agents/spec/beta/alpha-two/login.feature')
+		valid()
 	})
 	it('E20: a file the change writes that another writer changed between the read and the write stops the write, which names it and writes none (UC30.5, R364)', () => {
 		const edited = `${A_TEXT}\nedited\n`

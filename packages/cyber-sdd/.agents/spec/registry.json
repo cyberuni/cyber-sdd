@@ -44903,10 +44903,11 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "spec-integrity#{UC30.6, R320}",
+							"item": "spec-integrity#{R320, UC30.15, R415}",
 							"resolved": [
-								".agents/spec/spec-integrity/README.md#UC30.6",
-								".agents/spec/spec-integrity/README.md#R320"
+								".agents/spec/spec-integrity/README.md#R320",
+								".agents/spec/spec-integrity/README.md#UC30.15",
+								".agents/spec/spec-integrity/README.md#R415"
 							]
 						}
 					]
@@ -44982,6 +44983,19 @@
 							"item": "spec-integrity#R342",
 							"resolved": [
 								".agents/spec/spec-integrity/README.md#R342"
+							]
+						}
+					]
+				},
+				"E26": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#{UC30.15, R440, R461}",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#UC30.15",
+								".agents/spec/spec-integrity/README.md#R440",
+								".agents/spec/spec-integrity/README.md#R461"
 							]
 						}
 					]

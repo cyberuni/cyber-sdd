@@ -84,6 +84,8 @@ Source: spec-integrity UC30.4, R380 (in the states the design spec holds them), 
 
 Source: spec-integrity UC30.6, R320 (in the states the design spec holds them), unit 7g of its build. Induced from `src/spec/spec-move.ts`, with its test `E19`.
 
+Source: spec-integrity UC30.15, R415, R440, R461 (cyber-sdd#304 F79 Q28 O52), build 9 unit 9b. The criterion was a refusal of a folder holding a non-Markdown file (R543, now gone); it is now the carry. Updated through the command: text; added sdd.from spec-integrity#UC30.15; added sdd.from spec-integrity#R415; removed sdd.from spec-integrity#UC30.6.
+
 ## E20
 
 Source: spec-integrity UC30.5, R364 (in the states the design spec holds them), unit 7g of its build. Induced from `src/spec/spec-move.ts`, with its test `E20`.
@@ -107,3 +109,7 @@ Source: spec-integrity R443, R484, R413 (in the states the design spec holds the
 ## E25
 
 Source: spec-integrity R342 (in the states the design spec holds them), unit 7g of its build. Induced from `src/spec/spec-move.ts`, with its test `E25`.
+
+## E26
+
+Source: spec-integrity UC30.15, R440, R461 (cyber-sdd#304 F79 Q28 O52), build 9 unit 9b. Induced from src/spec/spec-move.ts, with its test E26.

@@ -28,6 +28,8 @@ export interface Edit {
 	path: string
 	before: string | undefined
 	after: string | null
+	/** The file is no text: `before` and `after` hold its bytes as a latin1 string, and it is written back as bytes (R415). */
+	binary?: boolean
 }
 
 export interface WriteOptions {
@@ -97,7 +99,7 @@ const failureKey = (f: Problem): string => `${f.file}\0${f.kind}\0${f.message}`
 
 interface Planned {
 	root: string
-	edits: { abs: string; rel: string; before: string | undefined; after: string | null }[]
+	edits: { abs: string; rel: string; before: string | undefined; after: string | null; binary?: boolean }[]
 	registryText: string | undefined
 	registryPath: string
 	/** The registry file's text as it was read, so a change by another writer is found (R364). */
@@ -113,6 +115,7 @@ function planWrite(root: string, edits: readonly Edit[], options: WriteOptions =
 			abs: isAbsolute(e.path) ? resolve(e.path) : resolve(base, e.path),
 			before: e.before,
 			after: e.after,
+			...(e.binary ? { binary: true } : {}),
 		}))
 		.map((e) => ({ ...e, rel: shown(base, e.abs) }))
 		.filter((e) => e.after !== e.before)
@@ -138,7 +141,7 @@ function planWrite(root: string, edits: readonly Edit[], options: WriteOptions =
 			],
 		}
 	// R364: a file another writer changed after the caller read it.
-	const changed = planned.filter((e) => readOrUndefined(e.abs) !== e.before)
+	const changed = planned.filter((e) => readOrUndefined(e.abs, e.binary) !== e.before)
 	if (changed.length > 0) return changedRefusal(changed.map((e) => e.rel))
 	if (planned.length === 0 && !options.refresh)
 		return unchanged(base, loaded.state === 'ok' ? loaded.registry : undefined)
@@ -308,9 +311,9 @@ function unchanged(base: string, registry: Registry | undefined): Planned {
 	}
 }
 
-const readOrUndefined = (path: string): string | undefined => {
+const readOrUndefined = (path: string, binary = false): string | undefined => {
 	try {
-		return readFileSync(path, 'utf8')
+		return readFileSync(path, binary ? 'latin1' : 'utf8')
 	} catch {
 		return undefined
 	}
@@ -333,22 +336,23 @@ export function writeEdits(root: string, edits: readonly Edit[], options: WriteO
 	const write = options.write ?? ((p: string, t: string) => writeFileSync(p, t))
 	// R364: read again just before the writes, since the check took time.
 	options.afterCheck?.()
-	const stale = plan.edits.filter((e) => readOrUndefined(e.abs) !== e.before).map((e) => e.rel)
+	const stale = plan.edits.filter((e) => readOrUndefined(e.abs, e.binary) !== e.before).map((e) => e.rel)
 	if (plan.registryText !== undefined && readOrUndefined(plan.registryPath) !== plan.registryWas)
 		stale.push(REGISTRY_FILE)
 	if (stale.length > 0) return { written: false, ...changedRefusal(stale) }
-	type Target = { path: string; before: string | undefined; rel: string }
+	type Target = { path: string; before: string | undefined; rel: string; binary?: boolean }
 	// `done` holds only the files whose write finished; `current` the one being written, which a restore puts back too
 	// (it may be half-written) but a report never lists as written (UC20.8).
 	const done: Target[] = []
 	let current: Target | undefined
 	try {
 		for (const e of plan.edits) {
-			current = { path: e.abs, before: e.before, rel: e.rel }
+			current = { path: e.abs, before: e.before, rel: e.rel, ...(e.binary ? { binary: true } : {}) }
 			if (e.after === null) rmSync(e.abs, { force: true })
 			else {
 				mkdirSync(dirname(e.abs), { recursive: true })
-				write(e.abs, e.after)
+				if (e.binary) writeFileSync(e.abs, Buffer.from(e.after, 'latin1'))
+				else write(e.abs, e.after)
 			}
 			done.push(current)
 			current = undefined
@@ -373,7 +377,7 @@ export function writeEdits(root: string, edits: readonly Edit[], options: WriteO
 		for (const d of (current ? [...done, current] : done).reverse()) {
 			try {
 				if (d.before === undefined) rmSync(d.path, { force: true })
-				else writeFileSync(d.path, d.before)
+				else writeFileSync(d.path, d.binary ? Buffer.from(d.before, 'latin1') : d.before)
 			} catch (r) {
 				stuck.push(`${d.rel}: ${(r as Error).message}`)
 			}

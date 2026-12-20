@@ -11,7 +11,7 @@ metadata:
 
 # Move or rename a spec file or a design spec's folder through the spec reference graph
 
-The functional spec of the command that moves or renames a spec file or a design spec's folder (spec-integrity UC30, R320, R364, R380, R391, R415, R416, R417, R436, R438, R440, R442, R443, R460, R461, R462, R463, R464, R472, R473, R509), with its code in `src/spec/spec-move.ts` and its criteria in its vitest tests. The agent names a functional spec (`*.spec.md`) or a design spec's folder and its new path; the command moves the file or the folder with the record files and the design specs nested in it, writes each path of a record that names a moved file as its new path, writes each reference that names one by a path through a key, moves the design spec's row from the old parent's table of children to the new parent's and its link to the new parent's terms, and the registry follows. A design spec's `README.md` is renamed to `spec.md` in its own folder the same way. The change is one edit set through the write step, which checks it whole and writes it with the registry, or writes nothing. The command refuses a missing source, a new path that exists, a new path that cannot hold what moves, a folder named for a delivery or a layer, and a move that would make a design spec's `implements:` name its parent.
+The functional spec of the command that moves or renames a spec file or a design spec's folder (spec-integrity UC30, R320, R364, R380, R391, R415, R416, R417, R436, R438, R440, R442, R443, R460, R461, R462, R463, R464, R472, R473, R509), with its code in `src/spec/spec-move.ts` and its criteria in its vitest tests. The agent names a functional spec (`*.spec.md`) or a design spec's folder and its new path; the command moves the file or the folder with the record files, the other files it holds, and the design specs nested in it, writes each path of a record that names a moved file as its new path, writes each reference that names one by a path through a key, moves the design spec's row from the old parent's table of children to the new parent's and its link to the new parent's terms, and the registry follows. A design spec's `README.md` is renamed to `spec.md` in its own folder the same way. The change is one edit set through the write step, which checks it whole and writes it with the registry, or writes nothing. The command refuses a missing source, a new path that exists, a new path that cannot hold what moves, a folder named for a delivery or a layer, and a move that would make a design spec's `implements:` name its parent.
 
 - A1 (induced) an agent that changes specs, `spec-controller` or `code-controller`, through `rules.mjs move` (spec-integrity A8).
   <!-- ail id: A1; sdd.from: spec-integrity#R415, spec-move -->
@@ -51,13 +51,14 @@ flowchart TD
   U -->|E16: a new path that cannot hold it| o16[Refused, which said]
   U -->|E17: a move that makes its parent an implements: entry| o17[Refused, the entry named]
   U -->|E18: a folder named for a delivery or a layer| o18[Refused]
-  U -->|E19: a folder with a file that is no Markdown| o19[Refused, the file named]
+  U -->|E19: a folder with a file that is no Markdown| o19[The file moves with it]
   U -->|E20: a file changed after it was read| o20[Refused, the file named]
   U -->|E21: a failure before or during the writes| o21[Nothing written, or the files written reported]
   U -->|E22: a reference invalid before the move| o22[Not refused, reported at the new path]
   U -->|E23: a README.md renamed to spec.md| o23[Every path, link, and row follows]
   U -->|E24: a design spec named spec.md| o24[Read as one named README.md]
   U -->|E25: the skill script and the command line| o25[The same result as the function]
+  U -->|E26: a path naming a carried file that is no Markdown| o26[Names the new path]
 ```
 
 - E1 (induced) a functional spec moved or renamed is at its new path with its changes and verdicts records and gone from the old, each statement keeping its ID, and the check reports no invalid reference (UC30, R415).
@@ -96,8 +97,8 @@ flowchart TD
   <!-- ail id: E17; sdd.from: spec-integrity#{UC30.3, R417, R509} -->
 - E18 (induced) a design spec's new folder named for a delivery or a layer is refused and no file is changed (UC30.4, R380).
   <!-- ail id: E18; sdd.from: spec-integrity#{UC30.4, R380} -->
-- E19 (induced) a folder that holds a file that is no Markdown file is refused, the file named, since a move carries spec files and records only, and no file is changed (UC30.6, R320).
-  <!-- ail id: E19; sdd.from: spec-integrity#{UC30.6, R320} -->
+- E19 (induced) a design spec's folder that holds a file that is no Markdown file, in the folder or in a design spec nested in it, such as a `.feature`, `.json`, or image file, is moved with the folder, the file's bytes unchanged and the file gone from the old path, as its spec files and records are, in the same all-or-nothing change (UC30.15, R415, R320).
+  <!-- ail id: E19; sdd.from: spec-integrity#{R320, UC30.15, R415} -->
 - E20 (induced) a file the change writes that another writer changed between the command's read and its write stops the write, which names the file and writes none (UC30.5, R364).
   <!-- ail id: E20; sdd.from: spec-integrity#{UC30.5, R364} -->
 - E21 (induced) a failure found before the writes, an unreadable registry or a reference the move would leave invalid, leaves every file as it was and names the cause, and a failure during the writes is not undone and the files written are reported (UC30.6, R320, R397).
@@ -110,3 +111,5 @@ flowchart TD
   <!-- ail id: E24; sdd.from: spec-integrity#{R443, R484, R413} -->
 - E25 (induced) `rules.mjs move` of the `spec-controller` skill gives the result of `moveSpec` for the same input, printing it and exiting 0, or printing the refusal and exiting 1, and a wrong usage exits 2 (R342).
   <!-- ail id: E25; sdd.from: spec-integrity#R342 -->
+- E26 (induced) a path an `implements:`, `imports:`, `sources:`, or `tests:` entry of a spec file or of a realization names a file the move carries that is no Markdown file by, such as a `.feature` file or an image, names its new path, each key staying, and a link to it in a spec file's text follows it (UC30.15, R440, R461).
+  <!-- ail id: E26; sdd.from: spec-integrity#{UC30.15, R440, R461} -->

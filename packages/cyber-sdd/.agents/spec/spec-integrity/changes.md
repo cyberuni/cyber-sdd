@@ -5944,6 +5944,8 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 Judge round 36 F4: the test of the files that are not Markdown (spec-move.test.ts#E19), held by R543.1, moves here with R543's folding into R440. Updated through the command: text.
 
+Build 9 unit 9b (2026-12-20): the edge gained the test `spec-move.test.ts#E26`, the criterion of a path that names a file the move carries that is no Markdown (UC30.15, R440, R461). Edge line written by hand.
+
 ## R441.1
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/project.ts`, built in commit e569f7cc.
@@ -6061,6 +6063,8 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-move.ts`, built in commit 9cfb049f.
 
 The Architect of 2026-12-20, from the Council's answer cyber-sdd#304 Q28 O52 (R461 now rewrites each path that names a file the folder holds): `spec-move.test.ts#E19` is named here too; the Builder may split the paths of a design spec's non-Markdown file into a criterion of its own and cite it here. Edge line written by hand.
+
+Build 9 unit 9b (2026-12-20): the edge gained the test `spec-move.test.ts#E26`, the criterion of a path that names a file the move carries that is no Markdown (UC30.15, R440, R461). Edge line written by hand.
 
 ## R462.1
 

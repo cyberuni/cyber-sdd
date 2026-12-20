@@ -796,7 +796,7 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 
 ## R440
 
-- R440.1 (induced) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1--move-or-rename-a-spec-file-or-a-design-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E2`, `src/spec/spec-move.test.ts#E3`, `src/spec/spec-move.test.ts#E9`, `src/spec/spec-move.test.ts#E10`, `src/spec/spec-move.test.ts#E12`, `src/spec/spec-move.test.ts#E19`, `src/spec/spec-move.test.ts#E23`.
+- R440.1 (induced) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1--move-or-rename-a-spec-file-or-a-design-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E2`, `src/spec/spec-move.test.ts#E3`, `src/spec/spec-move.test.ts#E9`, `src/spec/spec-move.test.ts#E10`, `src/spec/spec-move.test.ts#E12`, `src/spec/spec-move.test.ts#E19`, `src/spec/spec-move.test.ts#E23`, `src/spec/spec-move.test.ts#E26`.
   <!-- ail id: R440.1; sdd.from: R440, ../../../src/spec/spec-move.ts -->
 
 ## R441
@@ -901,7 +901,7 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 
 ## R461
 
-- R461.1 (induced) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1--move-or-rename-a-spec-file-or-a-design-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E10`, `src/spec/spec-move.test.ts#E19`.
+- R461.1 (induced) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1--move-or-rename-a-spec-file-or-a-design-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E10`, `src/spec/spec-move.test.ts#E19`, `src/spec/spec-move.test.ts#E26`.
   <!-- ail id: R461.1; sdd.from: R461, ../../../src/spec/spec-move.ts -->
 
 ## R462

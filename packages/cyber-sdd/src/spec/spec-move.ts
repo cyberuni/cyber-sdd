@@ -5,7 +5,7 @@
 // that names one by a path is written through a key, a design spec leaves the old parent's table of children and joins
 // the new parent's, and the registry follows. The change goes through the write step, which checks the set whole and
 // writes it with the registry, or writes nothing.
-import { existsSync, statSync } from 'node:fs'
+import { existsSync, readFileSync, statSync } from 'node:fs'
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { findChildRow, withChildRow, withFirstCell, withoutChildRow } from './children-table.js'
 import { headingOf } from './citers.js'
@@ -45,7 +45,6 @@ type Reason =
 	| 'outside'
 	| 'parent'
 	| 'layer-name'
-	| 'other-file'
 	| 'form'
 	| CommitReason
 
@@ -189,6 +188,8 @@ export function moveSpec(root: string, input: MoveInput, options: WriteOptions =
 
 	// What moves: file to new path.
 	const M = new Map<string, string>()
+	/** The files that are no Markdown: read and written as bytes. */
+	const binary = new Set<string>()
 	if (kind === 'rename') M.set(srcFile, dst)
 	else if (kind === 'functional') {
 		M.set(srcFile, dst)
@@ -202,24 +203,19 @@ export function moveSpec(root: string, input: MoveInput, options: WriteOptions =
 				M.set(`${from}.${ext}`, `${to}.${ext}`)
 			}
 	} else {
-		const walk = (dir: string): string | undefined => {
+		// R415: every file of the folder moves with it, and a file that is no Markdown, such as a `.feature`, `.json`, or image file, as bytes.
+		const walk = (dir: string): void => {
 			for (const e of fs.list(dir)) {
 				const p = join(dir, e.name)
-				if (e.dir) {
-					const bad = walk(p)
-					if (bad) return bad
-				} else if (e.name.endsWith('.md')) M.set(p, join(dst, relative(srcDir, p)))
-				else return p
+				if (e.dir) walk(p)
+				else {
+					const to = join(dst, relative(srcDir, p))
+					M.set(p, to)
+					if (!e.name.endsWith('.md')) binary.add(p).add(to)
+				}
 			}
-			return undefined
 		}
-		const other = walk(srcDir)
-		if (other !== undefined)
-			return refuse(
-				'other-file',
-				`${shown(other)} is no Markdown file, and a move carries the spec files and records of a folder only, so nothing was written`,
-				{ item: shown(other) },
-			)
+		walk(srcDir)
 	}
 	/** The new path of a file or folder the move takes. */
 	const mapPath = (p: string): string => {
@@ -229,7 +225,8 @@ export function moveSpec(root: string, input: MoveInput, options: WriteOptions =
 		return p
 	}
 	const oldOf = new Map([...M].map(([a, b]) => [b, a]))
-	const before = (p: string): string | undefined => (fs.isFile(p) ? fs.read(p) : undefined)
+	const before = (p: string): string | undefined =>
+		fs.isFile(p) ? (binary.has(p) ? readFileSync(p, 'latin1') : fs.read(p)) : undefined
 
 	// R417: the move would make a design spec its `implements:` declares its parent.
 	const parentOld = kind === 'functional' ? undefined : designFileIn(dirname(srcDir), fs.isFile)
@@ -252,7 +249,7 @@ export function moveSpec(root: string, input: MoveInput, options: WriteOptions =
 	const cur = new Map<string, string | null>()
 	const get = (p: string): string | undefined => (cur.has(p) ? (cur.get(p) ?? undefined) : before(p))
 	for (const [from, to] of M) {
-		cur.set(to, fs.read(from))
+		cur.set(to, before(from) as string)
 		cur.set(from, null)
 	}
 	const table: Extract<SpecMoved, { moved: true }>['table'] = {}
@@ -449,7 +446,13 @@ export function moveSpec(root: string, input: MoveInput, options: WriteOptions =
 	}
 
 	const edits: Edit[] = []
-	for (const [path, text] of cur) edits.push({ path, before: before(path), after: text })
+	for (const [path, text] of cur)
+		edits.push({
+			path,
+			before: before(path),
+			after: text,
+			...(binary.has(path) ? { binary: true } : {}),
+		})
 	const moved = new Map([...M].filter(([a]) => reading.files.includes(a)).map(([a, b]) => [shown(a), shown(b)]))
 	const w = commitEdits(base, edits, { ...options, moved })
 	if (!w.ok)

@@ -1,8 +1,10 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { expect, it } from 'vitest'
+import { afterAll, expect, it } from 'vitest'
 import { migrationCommit } from '../../spec/record.js'
-import { gitIn, runSetup } from '../run-setup.js'
+import { gitIn, removeSetupDirs, runSetup } from '../run-setup.js'
+
+afterAll(removeSetupDirs)
 
 it('range-predates-migration puts an old-form removal of R2 before the migration commit, and the G1 edit after it', () => {
 	const dir = runSetup(

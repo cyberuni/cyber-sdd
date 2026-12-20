@@ -1,10 +1,21 @@
 import { spawnSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
-import { describe, expect, it } from 'vitest'
+import { afterAll, describe, expect, it } from 'vitest'
 import { parseRealization } from './parse.js'
 import { describeServes, serves } from './serves.js'
+
+// Temp dirs made by these tests; removed once the file's tests are done.
+const tempDirs: string[] = []
+const makeTemp = (prefix: string): string => {
+	const dir = mkdtempSync(join(tmpdir(), prefix))
+	tempDirs.push(dir)
+	return dir
+}
+afterAll(() => {
+	for (const dir of tempDirs) rmSync(dir, { recursive: true, force: true })
+})
 
 const script = resolve(import.meta.dirname, '../../skills/code-controller/scripts/select.mjs')
 
@@ -54,7 +65,7 @@ describe('the design criteria a piece or a test serves', () => {
 	})
 	describe('the command', () => {
 		const project = (body: string) => {
-			const root = mkdtempSync(join(tmpdir(), 'serves-'))
+			const root = makeTemp('serves-')
 			mkdirSync(join(root, '.agents/spec/demo'), { recursive: true })
 			writeFileSync(join(root, '.agents/spec/demo/realization.md'), body)
 			return root

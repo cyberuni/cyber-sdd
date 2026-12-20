@@ -1,13 +1,24 @@
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { describe, expect, it } from 'vitest'
+import { afterAll, describe, expect, it } from 'vitest'
 import { UsageError } from '../skill-scripts/cli.js'
 import { commands } from '../skill-scripts/rules.js'
 import { getConfig, isKey, setConfig } from './config.js'
 
+// Temp dirs made by these tests; removed once the file's tests are done.
+const tempDirs: string[] = []
+const makeTemp = (prefix: string): string => {
+	const dir = mkdtempSync(join(tmpdir(), prefix))
+	tempDirs.push(dir)
+	return dir
+}
+afterAll(() => {
+	for (const dir of tempDirs) rmSync(dir, { recursive: true, force: true })
+})
+
 function setup() {
-	const base = mkdtempSync(join(tmpdir(), 'sdd-config-'))
+	const base = makeTemp('sdd-config-')
 	const loc = { repoRoot: join(base, 'repo'), home: join(base, 'home') }
 	const write = (root: string, text: string) => {
 		mkdirSync(join(root, '.agents', 'cyber-sdd'), { recursive: true })

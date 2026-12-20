@@ -1,7 +1,9 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { expect, it } from 'vitest'
-import { gitIn, runSetup } from '../run-setup.js'
+import { afterAll, expect, it } from 'vitest'
+import { gitIn, removeSetupDirs, runSetup } from '../run-setup.js'
+
+afterAll(removeSetupDirs)
 
 it('hand-edit-recorded commits G1 before the edit and the approved R2, then leaves the hand edit uncommitted', () => {
 	const dir = runSetup(

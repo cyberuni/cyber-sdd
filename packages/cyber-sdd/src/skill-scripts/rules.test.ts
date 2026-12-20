@@ -1,8 +1,19 @@
 import { spawnSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
-import { describe, expect, it } from 'vitest'
+import { afterAll, describe, expect, it } from 'vitest'
+
+// Temp dirs made by these tests; removed once the file's tests are done.
+const tempDirs: string[] = []
+const makeTemp = (prefix: string): string => {
+	const dir = mkdtempSync(join(tmpdir(), prefix))
+	tempDirs.push(dir)
+	return dir
+}
+afterAll(() => {
+	for (const dir of tempDirs) rmSync(dir, { recursive: true, force: true })
+})
 
 const folderOf: Record<string, string> = {
 	implement: 'implement-workflow',
@@ -13,7 +24,7 @@ const scriptOf = (skill: string) =>
 	resolve(import.meta.dirname, `../../skills/${folderOf[skill] ?? skill}/scripts/rules.mjs`)
 
 function project(files: Record<string, string>): string {
-	const cwd = mkdtempSync(join(tmpdir(), 'rules-'))
+	const cwd = makeTemp('rules-')
 	for (const [path, text] of Object.entries(files)) {
 		mkdirSync(dirname(join(cwd, path)), { recursive: true })
 		writeFileSync(join(cwd, path), text)
@@ -391,7 +402,7 @@ describe('rules.mjs check, gate, stale --file, known-issues, and compare', () =>
 
 describe('rules.mjs roll-up, gate, already-failing, and flaky as commands (src/verdicts/verdicts.spec.md)', () => {
 	// An empty home, so the user's own config cannot change `flaky`'s answer.
-	const home = mkdtempSync(join(tmpdir(), 'home-'))
+	const home = makeTemp('home-')
 	const call = (cwd: string, ...args: string[]) => {
 		const r = spawnSync(process.execPath, [scriptOf('code'), ...args], {
 			cwd,

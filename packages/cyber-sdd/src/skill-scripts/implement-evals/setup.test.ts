@@ -1,8 +1,10 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { describe, expect, it } from 'vitest'
-import { gitIn, runSetup } from '../run-setup.js'
+import { afterAll, describe, expect, it } from 'vitest'
+import { gitIn, removeSetupDirs, runSetup } from '../run-setup.js'
 import { insertAfterLastCriterion, insertRecordEntry } from './setup.js'
+
+afterAll(removeSetupDirs)
 
 const r3 = '- R3 (directed) new.\n  <!-- ail id: R3 -->'
 

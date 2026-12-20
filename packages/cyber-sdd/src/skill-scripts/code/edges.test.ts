@@ -2,14 +2,16 @@
 // Each test runs the subcommands over the data of the eval case it replaced.
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
-import { describe, expect, it } from 'vitest'
+import { afterAll, describe, expect, it } from 'vitest'
 import { readRealizations } from '../../realization/read.js'
 import { parseRefs, selectDesign } from '../../realization/select.js'
 import { checkVerdict } from '../../verdicts/check.js'
 import { verdictRowStaleness } from '../../verdicts/read.js'
 import { parseRecord } from '../../verdicts/record.js'
 import { decideGate, gate, nextVerdict, rollUp, VERDICTS, type Verdict } from '../../verdicts/verdicts.js'
-import { runSetup } from '../run-setup.js'
+import { removeSetupDirs, runSetup } from '../run-setup.js'
+
+afterAll(removeSetupDirs)
 
 const designFixture = resolve(import.meta.dirname, '../../../skills/code-controller/evals/files/design')
 

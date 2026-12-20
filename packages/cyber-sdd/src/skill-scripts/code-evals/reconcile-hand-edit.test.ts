@@ -1,8 +1,10 @@
 import { spawnSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { expect, it } from 'vitest'
-import { gitIn, runSetup } from '../run-setup.js'
+import { afterAll, expect, it } from 'vitest'
+import { gitIn, removeSetupDirs, runSetup } from '../run-setup.js'
+
+afterAll(removeSetupDirs)
 
 it('reconcile-hand-edit leaves the hand edit uncommitted: E3 removed and E5 added, the record untouched', () => {
 	const dir = runSetup(

@@ -1,10 +1,21 @@
 import { spawnSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
-import { describe, expect, it } from 'vitest'
+import { afterAll, describe, expect, it } from 'vitest'
 import { findCallShapes } from './call-shape.js'
+
+// Temp dirs made by these tests; removed once the file's tests are done.
+const tempDirs: string[] = []
+const makeTemp = (prefix: string): string => {
+	const dir = mkdtempSync(join(tmpdir(), prefix))
+	tempDirs.push(dir)
+	return dir
+}
+afterAll(() => {
+	for (const dir of tempDirs) rmSync(dir, { recursive: true, force: true })
+})
 
 // The repository's check runs from its source, as package.json's script does.
 const script = resolve(import.meta.dirname, 'check-call-shape.ts')
@@ -13,7 +24,7 @@ const pkg = resolve(import.meta.dirname, '../..')
 const flags = (line: string, file = 'skills/x/SKILL.md') => findCallShapes(line, file).length > 0
 
 function project(files: Record<string, string>): string {
-	const cwd = mkdtempSync(join(tmpdir(), 'call-shape-'))
+	const cwd = makeTemp('call-shape-')
 	for (const [path, text] of Object.entries(files)) {
 		mkdirSync(dirname(join(cwd, path)), { recursive: true })
 		writeFileSync(join(cwd, path), text)

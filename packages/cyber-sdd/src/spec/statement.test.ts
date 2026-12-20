@@ -1,8 +1,8 @@
 import { spawnSync } from 'node:child_process'
-import { mkdtempSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
-import { describe, expect, it } from 'vitest'
+import { afterAll, describe, expect, it } from 'vitest'
 import { read } from './markdown.js'
 import {
 	isStateLine,
@@ -18,6 +18,17 @@ import {
 	withOptIn,
 	writeAnnotation,
 } from './statement.js'
+
+// Temp dirs made by these tests; removed once the file's tests are done.
+const tempDirs: string[] = []
+const makeTemp = (prefix: string): string => {
+	const dir = mkdtempSync(join(tmpdir(), prefix))
+	tempDirs.push(dir)
+	return dir
+}
+afterAll(() => {
+	for (const dir of tempDirs) rmSync(dir, { recursive: true, force: true })
+})
 
 const script = resolve(import.meta.dirname, '../../skills/spec-controller/scripts/rules.mjs')
 const cli = (...args: string[]) => {
@@ -36,7 +47,7 @@ const reason = (line: string, annotation?: string) => {
 }
 /** Runs `lint` over a text written to a file. */
 const lintCli = (text: string) => {
-	const path = join(mkdtempSync(join(tmpdir(), 'lint-')), 'spec.md')
+	const path = join(makeTemp('lint-'), 'spec.md')
 	writeFileSync(path, text)
 	return cli('lint', path)
 }

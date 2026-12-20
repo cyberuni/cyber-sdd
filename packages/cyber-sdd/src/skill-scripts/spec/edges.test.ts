@@ -1,21 +1,32 @@
 // Edges of spec-controller.spec.md that a subcommand of scripts/rules.mjs decides exactly (parent R214, uncovered-edges E15). Each
 // test runs the subcommand's function over the data of the eval case it replaced.
 import { execFileSync } from 'node:child_process'
-import { cpSync, existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
-import { expect, it } from 'vitest'
+import { afterAll, expect, it } from 'vitest'
 import { deprecate } from '../../spec/deprecate.js'
 import { parseSide, repair, type Side } from '../../spec/repair.js'
 import { OPT_IN } from '../../spec/statement.js'
 import { Failed } from '../cli.js'
 import { commands } from '../rules.js'
 
+// Temp dirs made by these tests; removed once the file's tests are done.
+const tempDirs: string[] = []
+const makeTemp = (prefix: string): string => {
+	const dir = mkdtempSync(join(tmpdir(), prefix))
+	tempDirs.push(dir)
+	return dir
+}
+afterAll(() => {
+	for (const dir of tempDirs) rmSync(dir, { recursive: true, force: true })
+})
+
 const files = resolve(import.meta.dirname, '../../../skills/spec-controller/evals/controller/files')
 
 /** A copy of one feature's design spec from an eval fixture, so the test edits the copy. */
 const copyOf = (fixture: string, feature: string): string => {
-	const dir = mkdtempSync(join(tmpdir(), 'spec-edges-'))
+	const dir = makeTemp('spec-edges-')
 	const file = join(dir, 'README.md')
 	cpSync(join(files, fixture, '.agents/spec', feature, 'README.md'), file)
 	return file
@@ -93,7 +104,7 @@ it('spec-controller E74: of two induced statements in conflict, the older induct
 
 /** A git repository holding a copy of a readiness fixture, run from inside, as `record ready` runs in a project. */
 const readyProject = (fixture: string): string => {
-	const dir = mkdtempSync(join(tmpdir(), 'spec-ready-'))
+	const dir = makeTemp('spec-ready-')
 	cpSync(join(files, fixture), dir, { recursive: true })
 	execFileSync('git', ['init', '-q'], { cwd: dir })
 	execFileSync('git', ['-c', 'user.email=a@b.c', '-c', 'user.name=a', 'add', '-A'], { cwd: dir })

@@ -5,9 +5,11 @@
 import { spawnSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
-import { expect, it } from 'vitest'
+import { afterAll, expect, it } from 'vitest'
 import { parse } from 'yaml'
-import { gitIn, runSetup } from '../run-setup.js'
+import { gitIn, removeSetupDirs, runSetup } from '../run-setup.js'
+
+afterAll(removeSetupDirs)
 
 const packageRoot = resolve(import.meta.dirname, '../../..')
 const evalsRoot = join(packageRoot, 'skills/implement-workflow/evals')

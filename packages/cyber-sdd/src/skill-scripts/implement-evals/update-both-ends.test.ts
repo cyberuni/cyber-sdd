@@ -1,7 +1,9 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { expect, it } from 'vitest'
-import { gitIn, runSetup } from '../run-setup.js'
+import { afterAll, expect, it } from 'vitest'
+import { gitIn, removeSetupDirs, runSetup } from '../run-setup.js'
+
+afterAll(removeSetupDirs)
 
 it('update-both-ends leaves the R1 edit and the code edit uncommitted on the base', () => {
 	const dir = runSetup('skills/sdd/evals/files/both-ends', 'skills/sdd/evals/setup/update-both-ends.mjs')

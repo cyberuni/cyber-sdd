@@ -1,9 +1,20 @@
 import { spawnSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
-import { describe, expect, it } from 'vitest'
+import { afterAll, describe, expect, it } from 'vitest'
 import { checkTrace, checkTraces, designSpecs } from './trace.js'
+
+// Temp dirs made by these tests; removed once the file's tests are done.
+const tempDirs: string[] = []
+const makeTemp = (prefix: string): string => {
+	const dir = mkdtempSync(join(tmpdir(), prefix))
+	tempDirs.push(dir)
+	return dir
+}
+afterAll(() => {
+	for (const dir of tempDirs) rmSync(dir, { recursive: true, force: true })
+})
 
 const script = resolve(import.meta.dirname, '../../skills/code-controller/scripts/select.mjs')
 
@@ -48,7 +59,7 @@ const realization = (graphed: number[], untraced: string) =>
 	`---\nimplements:\n  spec: ./README.md\n---\n# Realization: demo\n\nProse before the first section.\n\n${graphed.map(section).join('')}## Untraced\n\n${untraced}`
 
 function project(files: Record<string, string>): string {
-	const root = mkdtempSync(join(tmpdir(), 'trace-'))
+	const root = makeTemp('trace-')
 	for (const [path, text] of Object.entries(files)) {
 		mkdirSync(join(root, dirname(path)), { recursive: true })
 		writeFileSync(join(root, path), text)

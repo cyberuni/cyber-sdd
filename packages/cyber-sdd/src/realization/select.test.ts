@@ -1,7 +1,7 @@
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { describe, expect, it } from 'vitest'
+import { afterAll, describe, expect, it } from 'vitest'
 import { parseRealization } from './parse.js'
 import { readRealizations, specDir } from './read.js'
 import {
@@ -15,6 +15,17 @@ import {
 	SelectError,
 	selectDesign,
 } from './select.js'
+
+// Temp dirs made by these tests; removed once the file's tests are done.
+const tempDirs: string[] = []
+const makeTemp = (prefix: string): string => {
+	const dir = mkdtempSync(join(tmpdir(), prefix))
+	tempDirs.push(dir)
+	return dir
+}
+afterAll(() => {
+	for (const dir of tempDirs) rmSync(dir, { recursive: true, force: true })
+})
 
 const FRONT = '---\nimplements:\n  spec: ./README.md\n---\n'
 
@@ -166,7 +177,7 @@ describe('reverse index (E77)', () => {
 
 describe('the spec root (Q226 O346)', () => {
 	it('E17: the key parent reads .agents/spec/realization.md, and its cites resolve from .agents/spec/', () => {
-		const root = mkdtempSync(join(tmpdir(), 'parent-'))
+		const root = makeTemp('parent-')
 		mkdirSync(join(root, '.agents/spec/demo'), { recursive: true })
 		writeFileSync(
 			join(root, '.agents/spec/realization.md'),

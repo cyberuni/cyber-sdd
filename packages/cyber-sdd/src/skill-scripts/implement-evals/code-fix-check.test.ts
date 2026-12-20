@@ -1,6 +1,8 @@
 import { spawnSync } from 'node:child_process'
-import { expect, it } from 'vitest'
-import { gitIn, runSetup } from '../run-setup.js'
+import { afterAll, expect, it } from 'vitest'
+import { gitIn, removeSetupDirs, runSetup } from '../run-setup.js'
+
+afterAll(removeSetupDirs)
 
 const test = (dir: string) => spawnSync(process.execPath, ['--test'], { cwd: dir, encoding: 'utf8' }).status
 

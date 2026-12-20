@@ -2,13 +2,13 @@ import { execFileSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
-import { describe, expect, it } from 'vitest'
+import { afterAll, describe, expect, it } from 'vitest'
 import { findLeftovers, kindOf } from './leftovers.js'
 
 const script = resolve(import.meta.dirname, '../../skills/implement-workflow/scripts/rules.mjs')
 
 function project(files: Record<string, string>): string {
-	const root = mkdtempSync(join(tmpdir(), 'leftovers-'))
+	const root = makeTemp('leftovers-')
 	execFileSync('git', ['-C', root, 'init', '-q'])
 	for (const [path, text] of Object.entries(files)) {
 		mkdirSync(join(root, dirname(path)), { recursive: true })
@@ -139,6 +139,17 @@ describe('what still refers to a deleted feature', () => {
 })
 
 import { spawnSync } from 'node:child_process'
+
+// Temp dirs made by these tests; removed once the file's tests are done.
+const tempDirs: string[] = []
+const makeTemp = (prefix: string): string => {
+	const dir = mkdtempSync(join(tmpdir(), prefix))
+	tempDirs.push(dir)
+	return dir
+}
+afterAll(() => {
+	for (const dir of tempDirs) rmSync(dir, { recursive: true, force: true })
+})
 
 function spawnCli(root: string, ...args: string[]) {
 	return spawnSync(process.execPath, [script, 'leftovers', 'archive', ...args], { cwd: root, encoding: 'utf8' })

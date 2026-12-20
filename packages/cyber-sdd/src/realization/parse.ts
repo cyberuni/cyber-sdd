@@ -1,11 +1,12 @@
 // The strict grammar of `.agents/spec/<feature>/realization.md` (parent spec R190, R195, R199, R285). The file opens
-// with front matter whose `implements:` declares the design spec beside it, as `spec: ./README.md`, then free prose;
+// with front matter whose `implements:` declares the design spec beside it, as `<key>: ./README.md` (any key of the key rule), then free prose;
 // after it, each `## R<n>` section is one design criterion of that spec, holding blank lines and edge lines, each with
 // its `ail` annotation under it, only, and `## Untraced` closes it with free prose (spec-integrity R484, R505). Any
 // other line is an error, so a malformed edge fails loudly instead of dropping out of a selection. The statement form
 // of a line is read by `src/spec/statement.ts`, the one reader of it.
 import { posix } from 'node:path'
 import { parse } from 'yaml'
+import { readEntries } from '../spec/entries.js'
 import { read } from '../spec/markdown.js'
 import { isAnnotationLine, parseStatement } from '../spec/statement.js'
 
@@ -64,26 +65,40 @@ function party(text: string): Party {
 }
 
 /**
- * The file name of the design spec a realization's front matter declares in `implements:`, as `spec: ./README.md`
- * (spec-integrity R484). It names a file beside the realization, since a realization covers the design spec beside it.
- * Throws a RealizationError when the front matter is missing, does not read, or declares no such file.
+ * The file name of the design spec a realization's front matter declares in `implements:`, under any key that follows
+ * the key rule (spec-integrity R484, R446), as `spec-integrity: ./README.md` or `spec: ./README.md`. It names a file
+ * beside the realization, since a realization covers the design spec beside it. Where `implements:` holds several
+ * entries, the first in the order written that names a file beside the realization is the one; an entry that names
+ * another file declares a spec the design spec carries out, not the one beside it. Throws a RealizationError when
+ * the front matter is missing, does not read, or declares no such file.
  */
 export function declaredSpec(text: string, file = 'realization.md'): string {
 	const front = read(text).front
-	const want = 'front matter whose implements: declares the design spec beside it, as "spec: ./README.md"'
+	const want =
+		'front matter whose implements: declares the design spec beside it, as "<key>: ./README.md", the key following the key rule'
 	if (front === undefined) throw new RealizationError(file, 1, `a realization opens with ${want}`)
-	let data: unknown
 	try {
-		data = parse(front)
+		parse(front)
 	} catch (e) {
 		throw new RealizationError(file, 1, `the front matter does not read as YAML: ${(e as Error).message}`)
 	}
-	const spec = (data as { implements?: { spec?: unknown } } | null)?.implements?.spec
-	if (typeof spec !== 'string') throw new RealizationError(file, 1, `a realization opens with ${want}`)
-	const name = posix.normalize(spec.replace(/\\/g, '/'))
-	if (name.includes('/') || name === '.' || name === '..')
-		throw new RealizationError(file, 1, `implements: spec: ${spec} names no file beside the realization`)
-	return name
+	const entries = readEntries(front)
+	let outside: [string, string] | undefined
+	for (const [key, ref] of entries.implements) {
+		const name = posix.normalize(ref.replace(/\\/g, '/'))
+		if (!name.includes('/') && name !== '.' && name !== '..') return name
+		outside ??= [key, ref]
+	}
+	const bad = entries.problems.flatMap((p) => (p.kind === 'bad-key' && p.record === 'implements' ? [p] : []))[0]
+	if (bad)
+		throw new RealizationError(
+			file,
+			1,
+			`implements: key "${bad.key}" breaks the key rule; a realization opens with ${want}`,
+		)
+	if (outside)
+		throw new RealizationError(file, 1, `implements: ${outside[0]}: ${outside[1]} names no file beside the realization`)
+	throw new RealizationError(file, 1, `a realization opens with ${want}`)
 }
 
 /**

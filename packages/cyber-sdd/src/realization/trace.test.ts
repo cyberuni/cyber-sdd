@@ -116,6 +116,12 @@ describe('each criterion in force is graphed or listed untraced (parent R254)', 
 		})
 		expect(checkTrace(declared, 'demo')).toMatchObject({ ok: true, graphed: ['R1', 'R3'] })
 	})
+	it('E2: a realization keyed spec-integrity traces as one keyed spec, and a key that breaks the key rule is malformed', () => {
+		const run = (key: string) => checkTrace(demo(good.replace('  spec: ./README.md', `  ${key}: ./README.md`)), 'demo')
+		expect(run('spec-integrity')).toMatchObject({ ok: true, graphed: ['R1', 'R3'] })
+		expect(run('spec')).toMatchObject({ ok: true, graphed: ['R1', 'R3'] })
+		expect(run('Spec_Key').problems.map((p) => p.kind)).toEqual(['malformed'])
+	})
 	it('E4: a criterion in force that is neither graphed nor listed is a problem', () => {
 		const r = checkTrace(demo(realization([1, 3], '- R4\n')), 'demo')
 		expect(r.problems.map((p) => p.kind)).toEqual(['unlisted'])

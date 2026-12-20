@@ -148,6 +148,18 @@ describe('the realization grammar (R199)', () => {
 		fails(`---\nmetadata:\n  ail: "1.0"\n---\n${body}`, 1, /front matter whose implements:/)
 		fails(`---\nimplements:\n  spec: ../README.md\n---\n${body}`, 1, /names no file beside the realization/)
 	})
+	it('E15: implements: may key the design spec by any key of the key rule, and a bad key is malformed', () => {
+		const body = head.replace(/^---[\s\S]*?---\n/, '')
+		const keyed = (implementsBlock: string) => `---\nimplements:\n${implementsBlock}\n---\n${body}`
+		expect(declaredSpec(keyed('  spec-integrity: ./README.md'))).toBe('README.md')
+		expect(declaredSpec(keyed('  spec: ./README.md'))).toBe('README.md')
+		expect(declaredSpec(keyed('  root: ../spec.md\n  mine: ./README.md'))).toBe('README.md')
+		expect(declaredSpec(keyed('  a: ./one.md\n  b: ./two.md'))).toBe('one.md')
+		fails(keyed('  Bad_Key: ./README.md'), 1, /key "Bad_Key" breaks the key rule/)
+		fails(keyed('  a--b: ./README.md'), 1, /breaks the key rule/)
+		fails(keyed('  root: ../spec.md'), 1, /names no file beside the realization/)
+		expect(parseRealization(keyed('  spec-integrity: ./README.md').concat('## R1\n'), 'demo', 'r.md')).toHaveLength(1)
+	})
 	it('this package: every edge of its realizations reads, so a real file never fails the grammar', () => {
 		for (const feature of ['implement', 'sdd', 'session']) {
 			const file = join(import.meta.dirname, '../../.agents/spec', feature, 'realization.md')

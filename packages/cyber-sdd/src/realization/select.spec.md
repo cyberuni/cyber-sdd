@@ -133,8 +133,9 @@ flowchart TD
 - E14 (induced) an edge whose ID names another criterion than its section, or an edge ID that appears twice, is an
   error.
   <!-- ail id: E14; sdd.from: src/realization/select.ts -->
-- E15 (induced) a realization opens with front matter whose `implements:` declares the design spec beside it, as
-  `spec: ./README.md`, and each section's heading is the bare `R<n>` of a criterion of that spec, which a selection names
+- E15 (induced) a realization opens with front matter whose `implements:` declares the design spec beside it, under any
+  key that follows the key rule, as `spec-integrity: ./README.md` or `spec: ./README.md` (the first entry that names a
+  file beside it, when it holds several), and each section's heading is the bare `R<n>` of a criterion of that spec, which a selection names
   as `<feature>#R<n>`, the feature being the folder that holds the file. A realization with no such front matter, a
   `##` heading that is neither `R<n>` nor `Untraced`, such as `<feature>#R<n>`, or a section that appears twice, is an
   error.

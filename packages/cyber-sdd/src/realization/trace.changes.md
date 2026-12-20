@@ -36,6 +36,8 @@ Record before 2026-12-18: (directed, the Council 2026-12-14, D7)
 
 Revised by an agent for the Council 2026-12-20 (cyber-sdd#289 Q413 O771, Q402 O747): a section's heading is the bare criterion ID `## R<n>`, in place of `## <feature>#R<n>`, naming a criterion of the design spec the realization's front matter declares in `implements:`; a realization with no such front matter is rejected. The old heading form is not read; the realizations were migrated.
 
+Revised by an agent for the spec-integrity build, unit 2 (spec-integrity R484, R446): the key under which the realization's `implements:` declares the design spec beside it is any key that follows the key rule, as `spec-integrity` or `spec`, not `spec` alone; where `implements:` holds several entries the first that names a file beside the realization is the design spec. A key that breaks the key rule is a malformed declaration.
+
 ## E3
 
 Record before 2026-12-18: (directed, from parent R254: "a list of criterion IDs the check reads, not prose")

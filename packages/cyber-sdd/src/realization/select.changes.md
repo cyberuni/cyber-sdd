@@ -84,6 +84,8 @@ Record before 2026-12-18: (induced, from `select.ts`)
 
 Revised by an agent for the Council 2026-12-20 (cyber-sdd#289 Q413 O771, Q402 O747): a section's heading is the bare `R<n>` of a criterion of the design spec the realization's front matter declares in `implements:`, in place of `<feature>#R<n>`; the front matter is required, and the old heading is an error. A selection still names a criterion as `<feature>#R<n>`.
 
+Revised by an agent for the spec-integrity build, unit 2 (spec-integrity R484, R446): the key under which the realization's `implements:` declares the design spec beside it is any key that follows the key rule, as `spec-integrity` or `spec`, not `spec` alone; where `implements:` holds several entries the first that names a file beside the realization is the design spec. A key that breaks the key rule is a malformed declaration.
+
 ## E16
 
 Record before 2026-12-18: (induced, from `select.ts`)

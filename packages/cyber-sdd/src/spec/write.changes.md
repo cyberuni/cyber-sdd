@@ -42,6 +42,8 @@ Source: spec-integrity R391, R394, R405 (approved by the Council), unit 6 of its
 
 Source: spec-integrity R320 (approved by the Council), unit 6 of its build. Induced from `src/spec/write.ts`, with its test `E9`.
 
+Fixed during unit 7b (UC20.8): the file whose write threw was named among the files written; only the files whose write finished are named now, and a restore still puts back the one that failed.
+
 ## E10
 
 Source: spec-integrity R320 (approved by the Council), unit 6 of its build. Induced from `src/spec/write.ts`, with its test `E10`.

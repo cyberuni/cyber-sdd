@@ -89,7 +89,7 @@ const prefixOfId = (id: string): string | undefined =>
 	/^([A-Z]{1,3}\d+)\.\d+$/.exec(id)?.[1] ?? /^([A-Z]{1,3})\d+$/.exec(id)?.[1]
 
 /** The record file of a spec file: `<name>.changes.md` beside `<name>.spec.md`, else `changes.md` beside it (R402, record-entries). */
-const recordFileOf = (file: string): string =>
+export const recordFileOf = (file: string): string =>
 	file.endsWith('.spec.md') ? file.replace(/\.spec\.md$/, '.changes.md') : join(dirname(file), 'changes.md')
 
 /** The reason a file is marked to be removed in its front matter (R494), or none. */

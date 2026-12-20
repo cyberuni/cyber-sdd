@@ -35,7 +35,7 @@ export type Prepared =
 	  }
 	| { ok: false; message: string }
 
-const isUrl = (s: string): boolean => /^[A-Za-z][A-Za-z0-9+.-]*:\/\/\S+$/.test(s)
+export const isUrl = (s: string): boolean => /^[A-Za-z][A-Za-z0-9+.-]*:\/\/\S+$/.test(s)
 
 /** A name the key rule accepts (R446), from any text: lowercase letters and digits, one `-` between runs, at most 64 characters. */
 function keyOf(name: string): string {
@@ -131,10 +131,10 @@ function group(key: string, members: string[]): string {
 	return single ? `${key}#${members[0]}` : `${key}#{${members.join(', ')}}`
 }
 
-const SOURCE = /^(Council \d{4}-\d{2}-\d{2}|[^/.~#\s]+#\d+)(?: (.+))?$/
+export const SOURCE = /^(Council \d{4}-\d{2}-\d{2}|[^/.~#\s]+#\d+)(?: (.+))?$/
 
 /** A decision source's labels, one or a braced group, as the list of its labels. */
-const labelsOf = (text: string): string[] =>
+export const labelsOf = (text: string): string[] =>
 	text.startsWith('{') && text.endsWith('}')
 		? text
 				.slice(1, -1)

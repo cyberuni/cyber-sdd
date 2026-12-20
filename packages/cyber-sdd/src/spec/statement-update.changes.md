@@ -1,0 +1,99 @@
+# Changes
+
+The record of the statements of `statement-update.spec.md` (spec-integrity unit 7b).
+
+## A1
+
+Source: the update command of the spec reference graph (spec-integrity UC20), built from the Council's order for a spec reference graph that every spec reference write goes through. Placement: the actor, induced from the callers the build adds.
+
+## E1
+
+Source: spec-integrity R310, R343, R320 (in the states the design spec holds them), unit 7b of its build. Induced from `src/spec/statement-update.ts`, with its test `E1`.
+
+## E2
+
+Source: spec-integrity R313 (in the states the design spec holds them), unit 7b of its build. Induced from `src/spec/statement-update.ts`, with its test `E2`.
+
+## E3
+
+Source: spec-integrity R314 (in the states the design spec holds them), unit 7b of its build. Induced from `src/spec/statement-update.ts`, with its test `E3`.
+
+## E4
+
+Source: spec-integrity R311, R482, R470 (in the states the design spec holds them), unit 7b of its build. Induced from `src/spec/statement-update.ts`, with its test `E4`.
+
+## E5
+
+Source: spec-integrity R311, R472, R473, R498 (in the states the design spec holds them), unit 7b of its build. Induced from `src/spec/statement-update.ts`, with its test `E5`.
+
+## E6
+
+Source: spec-integrity R311, R384 (in the states the design spec holds them), unit 7b of its build. Induced from `src/spec/statement-update.ts`, with its test `E6`.
+
+## E7
+
+Source: spec-integrity R471, R482, R470, R491 (in the states the design spec holds them), unit 7b of its build. Induced from `src/spec/statement-update.ts`, with its test `E7`.
+
+## E8
+
+Source: spec-integrity R312, R471, R490 (in the states the design spec holds them), unit 7b of its build. Induced from `src/spec/statement-update.ts`, with its test `E8`.
+
+## E9
+
+Source: spec-integrity R312 (in the states the design spec holds them), unit 7b of its build. Induced from `src/spec/statement-update.ts`, with its test `E9`.
+
+## E10
+
+Source: spec-integrity R486 (in the states the design spec holds them), unit 7b of its build. Induced from `src/spec/statement-update.ts`, with its test `E10`.
+
+## E11
+
+Source: spec-integrity R348, R491 (in the states the design spec holds them), unit 7b of its build. Induced from `src/spec/statement-update.ts`, with its test `E11`.
+
+## E12
+
+Source: spec-integrity R492 (in the states the design spec holds them), unit 7b of its build. Induced from `src/spec/statement-update.ts`, with its test `E12`.
+
+## E13
+
+Source: spec-integrity R313 (in the states the design spec holds them), unit 7b of its build. Induced from `src/spec/statement-update.ts`, with its test `E13`.
+
+## E14
+
+Source: spec-integrity R322 (in the states the design spec holds them), unit 7b of its build. Induced from `src/spec/statement-update.ts`, with its test `E14`.
+
+## E15
+
+Source: spec-integrity R493 (in the states the design spec holds them), unit 7b of its build. Induced from `src/spec/statement-update.ts`, with its test `E15`.
+
+## E16
+
+Source: spec-integrity R402 (in the states the design spec holds them), unit 7b of its build. Induced from `src/spec/statement-update.ts`, with its test `E16`.
+
+## E17
+
+Source: spec-integrity R512, R518 (in the states the design spec holds them), unit 7b of its build. Induced from `src/spec/statement-update.ts`, with its test `E17`.
+
+## E18
+
+Source: spec-integrity R512 (in the states the design spec holds them), unit 7b of its build. Induced from `src/spec/statement-update.ts`, with its test `E18`.
+
+## E19
+
+Source: spec-integrity R519, R446, R503 (in the states the design spec holds them), unit 7b of its build. Induced from `src/spec/statement-update.ts`, with its test `E19`.
+
+## E20
+
+Source: spec-integrity R412 (in the states the design spec holds them), unit 7b of its build. Induced from `src/spec/statement-update.ts`, with its test `E20`.
+
+## E21
+
+Source: spec-integrity R364 (in the states the design spec holds them), unit 7b of its build. Induced from `src/spec/statement-update.ts`, with its test `E21`.
+
+## E22
+
+Source: spec-integrity R320, R397 (in the states the design spec holds them), unit 7b of its build. Induced from `src/spec/statement-update.ts`, with its test `E22`.
+
+## E23
+
+Source: spec-integrity R342 (in the states the design spec holds them), unit 7b of its build. Induced from `src/spec/statement-update.ts`, with its test `E23`.

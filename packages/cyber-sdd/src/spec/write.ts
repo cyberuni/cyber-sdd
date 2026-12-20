@@ -255,20 +255,28 @@ export function writeEdits(root: string, edits: readonly Edit[], options: WriteO
 	if (plan.registryText !== undefined && readOrUndefined(plan.registryPath) !== plan.registryWas)
 		stale.push(REGISTRY_FILE)
 	if (stale.length > 0) return { written: false, ...changedRefusal(stale) }
-	const done: { path: string; before: string | undefined; rel: string }[] = []
+	type Target = { path: string; before: string | undefined; rel: string }
+	// `done` holds only the files whose write finished; `current` the one being written, which a restore puts back too
+	// (it may be half-written) but a report never lists as written (UC20.8).
+	const done: Target[] = []
+	let current: Target | undefined
 	try {
 		for (const e of plan.edits) {
-			done.push({ path: e.abs, before: e.before, rel: e.rel })
+			current = { path: e.abs, before: e.before, rel: e.rel }
 			if (e.after === null) rmSync(e.abs, { force: true })
 			else {
 				mkdirSync(dirname(e.abs), { recursive: true })
 				write(e.abs, e.after)
 			}
+			done.push(current)
+			current = undefined
 		}
 		if (plan.registryText !== undefined) {
-			done.push({ path: plan.registryPath, before: plan.registryWas, rel: REGISTRY_FILE })
+			current = { path: plan.registryPath, before: plan.registryWas, rel: REGISTRY_FILE }
 			mkdirSync(dirname(plan.registryPath), { recursive: true })
 			write(plan.registryPath, plan.registryText)
+			done.push(current)
+			current = undefined
 		}
 	} catch (e) {
 		const failed = (e as Error).message
@@ -280,7 +288,7 @@ export function writeEdits(root: string, edits: readonly Edit[], options: WriteO
 			)
 		// The restore goes through the file system, not through `write`, which may be what failed; a file it cannot restore is reported.
 		const stuck: string[] = []
-		for (const d of done.reverse()) {
+		for (const d of (current ? [...done, current] : done).reverse()) {
 			try {
 				if (d.before === undefined) rmSync(d.path, { force: true })
 				else writeFileSync(d.path, d.before)

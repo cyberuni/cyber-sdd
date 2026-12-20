@@ -12,6 +12,7 @@ main(() =>
 			'check-spec',
 			'create',
 			'read',
+			'update',
 			'ready',
 			'lint',
 			'statement',

@@ -2,7 +2,7 @@
 // This is the one shared source (R201): the table of subcommands. Each skill's own entry, src/skill-scripts/rules/<skill>.ts,
 // serves only the subcommands its skill text calls (R202); any other is the usual usage error.
 // Full usage: rules.mjs validate <spec path> [--kind child|standalone] [--ready] [--review-since <rev>] [--split <commit>] [--tests <path>]... (src/spec/validate.spec.md)
-//   | check-spec [--part <spec file or folder>]... [<root>] (src/spec/project.spec.md, root.spec.md) | create <spec file> --section <heading> (--prefix <P> | --id <ID>) --state <s> --text <t> [--from <item>]... [--serves <item>]... [--decided-by <item>]... [--why <r>] [--record <p>] [--edge <line with {id}>] [--root <dir>] (create.spec.md) | read <path>#<ID>|<ID> [--root <dir>] (show.spec.md) | lint <file> | statement "<line>" ["<annotation>"] (statement.spec.md) | migrate [--dry-run] [--mappings <file.jsonl>] [<root>] (migrate.spec.md) | next-id <file> <prefix> [--also <file>]... (ids.spec.md) | repair --a <state> [--a-date <d>] --b <state> [--b-date <d>] [--evidence a|b|both|none] (repair.spec.md)
+//   | check-spec [--part <spec file or folder>]... [<root>] (src/spec/project.spec.md, root.spec.md) | create <spec file> --section <heading> (--prefix <P> | --id <ID>) --state <s> --text <t> [--from <item>]... [--serves <item>]... [--decided-by <item>]... [--why <r>] [--record <p>] [--edge <line with {id}>] [--root <dir>] (create.spec.md) | read <path>#<ID>|<ID> [--root <dir>] (show.spec.md) | update <path>#<ID>|<ID>|<path>#<UC ID> <Field>|<spec file> [--text <t>] [--state <s>] [--add-from <item>]... [--remove-from <item>]... [--add-serves <item>]... [--remove-serves <item>]... [--add-decided-by <item>]... [--remove-decided-by <item>]... [--entry <key>=<url>]... [--record <p>] [--root <dir>] (statement-update.spec.md) | lint <file> | statement "<line>" ["<annotation>"] (statement.spec.md) | migrate [--dry-run] [--mappings <file.jsonl>] [<root>] (migrate.spec.md) | next-id <file> <prefix> [--also <file>]... (ids.spec.md) | repair --a <state> [--a-date <d>] --b <state> [--b-date <d>] [--evidence a|b|both|none] (repair.spec.md)
 //   | conservative <before spec> <after spec> | conservative <spec> --before <rev> (conservative.spec.md)
 //   | deprecate <spec path> [--replaced-by <feature>] (deprecate.spec.md) | facts <spec path> (facts.spec.md)
 //   | record functional|design|thin --file <path> --criterion <id> ... (record.spec.md) | roll-up [--thin] <verdict>... | gate [--script pass|fail] [--row <standing>:<run>]... <verdict>... | hash --input <path>...
@@ -36,6 +36,7 @@ import { type Evidence, parseSide, repair } from '../spec/repair.js'
 import { defaultRoot } from '../spec/root.js'
 import { showStatement } from '../spec/show.js'
 import { isAnnotationLine, isFieldLine, isStatementLine, lint, parseStatement } from '../spec/statement.js'
+import { updateStatement } from '../spec/statement-update.js'
 import { validate } from '../spec/validate.js'
 import { type CheckBase, type CheckKind, type CheckRun, checkVerdict, isCheckBase } from '../verdicts/check.js'
 import { compareFiles } from '../verdicts/compare.js'
@@ -382,6 +383,39 @@ export const commands = {
 		const root = flags.has('root') ? resolve(one(flags, 'root')) : projectRoot(hint)
 		const result = guard(() => showStatement(root, name))
 		if (!result.found) throw new Failed(result)
+		return result
+	},
+	update: (args: Args): unknown => {
+		const { flags, rest } = parse(args)
+		const [name] = rest
+		if (name === undefined || rest.length !== 1)
+			throw new UsageError('update takes one statement, <path>#<ID> or an ID, or the spec file of an outcome sentence')
+		const optional = (flag: string) => (flags.has(flag) ? one(flags, flag) : undefined)
+		const hash = name.lastIndexOf('#')
+		const hint =
+			hash > 0 ? dirname(resolve(name.slice(0, hash))) : /[/.~]/.test(name) ? dirname(resolve(name)) : process.cwd()
+		const root = flags.has('root') ? resolve(one(flags, 'root')) : projectRoot(hint)
+		const entries = (flags.get('entry') ?? []).map((e) => {
+			const eq = e.indexOf('=')
+			if (eq <= 0) throw new UsageError(`--entry is <key>=<url>, got ${e}`)
+			return { key: e.slice(0, eq), url: e.slice(eq + 1) }
+		})
+		const result = guard(() =>
+			updateStatement(root, {
+				statement: name,
+				text: optional('text'),
+				state: optional('state'),
+				addFrom: flags.get('add-from'),
+				removeFrom: flags.get('remove-from'),
+				addServes: flags.get('add-serves'),
+				removeServes: flags.get('remove-serves'),
+				addDecidedBy: flags.get('add-decided-by'),
+				removeDecidedBy: flags.get('remove-decided-by'),
+				entries,
+				record: optional('record'),
+			}),
+		)
+		if (!result.updated) throw new Failed(result)
 		return result
 	},
 	lint: (args: Args): unknown => {

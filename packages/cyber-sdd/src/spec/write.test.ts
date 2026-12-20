@@ -181,7 +181,7 @@ describe('the write step of the spec reference graph (spec-integrity R320, R384,
 			caught = e
 		}
 		expect(caught).toBeInstanceOf(WriteFailure)
-		expect((caught as WriteFailure).written).toEqual([FN, DESIGN])
+		expect((caught as WriteFailure).written).toEqual([FN])
 		expect(get(FN)).toContain('spec#R2')
 		expect(get(DESIGN)).toBe(kept[1])
 		put(FN, kept[0] as string)

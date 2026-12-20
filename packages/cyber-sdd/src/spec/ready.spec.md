@@ -59,6 +59,7 @@ flowchart TD
   R -->|E8: an open question that only asks to confirm an assumed statement| kept
   R -->|E9: the checks left to a reader| judge[Not graded here: the spec judge's pass is in the record]
   R -->|E10: a statement marked to be removed| rm[Not ready, naming each statement]
+  R -->|E11: a spec file marked to be removed| rmx[Not ready, naming its mark]
 ```
 
 - E1 (directed) a spec is ready when `validate --ready` reports no failing check
@@ -91,3 +92,5 @@ flowchart TD
   <!-- ail id: E9; sdd.from: Q214 O11, parent K14, parent R247 -->
 - E10 (induced) a statement marked to be removed, by `sdd.removing` in its annotation (`statement.spec.md` E30), holds the spec not ready whatever sections the change touched, as an open question does (E4): the reason names the statement and the mark, under the check `removing`.
   <!-- ail id: E10; sdd.from: ../../.agents/spec/spec-integrity/README.md#R411 -->
+- E11 (induced) a spec file marked to be removed, by `metadata.sdd.removing` in its front matter (spec-integrity R494), is not ready whatever sections the change touched: the reason names the mark, under the check `removing`, as E10 does for a statement (UC27.11, R496).
+  <!-- ail id: E11; sdd.from: ../../.agents/spec/spec-integrity/README.md#R496 -->

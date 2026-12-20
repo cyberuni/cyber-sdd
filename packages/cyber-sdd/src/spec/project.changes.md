@@ -71,3 +71,7 @@ Unit 6 of spec-integrity (the Architect's review of units 1 to 5, F83): `updated
 ## E16
 
 Source: spec-integrity R327, R342 (approved by the Council), unit 6 of its build. Induced from `src/skill-scripts/rules.ts`, the `check-spec` subcommand, with its test `E16` in `project.test.ts`.
+
+## E17
+
+Source: spec-integrity R496, R410 (induced, UC27.11), unit 7k of its build: the cross-cutting parts of a spec file's removal mark that unit 7j left. Induced from `src/spec/project.ts`, with its test `E17`.

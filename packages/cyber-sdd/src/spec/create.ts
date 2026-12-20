@@ -5,8 +5,8 @@
 // state, and the references as given and refuses only what the graph's rules refuse.
 import { existsSync, readFileSync } from 'node:fs'
 import { basename, dirname, join, resolve } from 'node:path'
-import { parse } from 'yaml'
 import { type CommitReason, commitEdits } from './commit.js'
+import { removalMark } from './entries.js'
 import { historyIds, nextId, prefixOf, registryIds } from './ids.js'
 import { definedIds, read, specFile } from './markdown.js'
 import { insertStatement, sectionRange } from './place.js'
@@ -89,17 +89,6 @@ const refuse = (
 /** The record file of a spec file: `<name>.changes.md` beside `<name>.spec.md`, else `changes.md` beside it (R402, record-entries). */
 export const recordFileOf = (file: string): string =>
 	file.endsWith('.spec.md') ? file.replace(/\.spec\.md$/, '.changes.md') : join(dirname(file), 'changes.md')
-
-/** The reason a file is marked to be removed in its front matter (R494), or none. */
-export function removalMark(front: string | undefined): string | undefined {
-	if (front === undefined) return undefined
-	try {
-		const mark = (parse(front) as { metadata?: { sdd?: { removing?: unknown } } } | null)?.metadata?.sdd?.removing
-		return mark === undefined || mark === null ? undefined : String(mark)
-	} catch {
-		return undefined
-	}
-}
 
 /** A reason the command writes as a mark to be removed, on a statement's annotation or a spec file's front matter: free text, never empty, never holding `;` or `-->`, and one line (R406, R494). */
 export const reasonProblem = (reason: string): string | undefined =>

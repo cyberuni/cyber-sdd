@@ -20,7 +20,8 @@ import {
 	verdictsOf,
 } from './citers.js'
 import { type CommitReason, commitEdits } from './commit.js'
-import { recordFileOf, removalMark } from './create.js'
+import { recordFileOf } from './create.js'
+import { removalMark } from './entries.js'
 import { nextId, prefixOf } from './ids.js'
 import { render } from './list-items.js'
 import { locate } from './locate.js'

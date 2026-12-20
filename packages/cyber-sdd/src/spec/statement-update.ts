@@ -64,6 +64,7 @@ type Reason =
 	| 'partial-range'
 	| 'reference'
 	| 'marked-reference'
+	| 'marked-file'
 	| 'entry'
 	| 'registry'
 	| 'changed'

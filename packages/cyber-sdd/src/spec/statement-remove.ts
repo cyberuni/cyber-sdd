@@ -63,6 +63,7 @@ type Reason =
 	| 'form'
 	| 'reference'
 	| 'marked-reference'
+	| 'marked-file'
 	| 'registry'
 	| 'changed'
 	| 'write'

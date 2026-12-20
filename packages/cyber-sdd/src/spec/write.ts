@@ -3,11 +3,15 @@
 // refused with what stopped it and nothing written. Every writer of a spec file goes through it, whether the `sdd` command
 // line or the `spec-controller` skill's script calls it (R342), so none bypasses the graph's check (R345).
 import { mkdirSync, readFileSync, rmdirSync, rmSync, writeFileSync } from 'node:fs'
-import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
+import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
+import { verdictsOf } from './citers.js'
+import { readEntries, removalMark } from './entries.js'
 import { overlay } from './files.js'
 import { historyIds } from './ids.js'
+import { isDesignName } from './markdown.js'
 import { checkReading } from './project.js'
 import { readProject } from './reading.js'
+import { recordFileOf } from './record.js'
 import {
 	type History,
 	loadRegistry,
@@ -50,13 +54,14 @@ interface Problem {
 	message: string
 }
 
-/** Why the step wrote nothing: the registry cannot be read (R397), a file changed since it was read (R364), a reference the change would create is invalid (R384), or cites a statement marked to be removed (R412). */
+/** Why the step wrote nothing: the registry cannot be read (R397), a file changed since it was read (R364), a reference the change would create is invalid (R384), or cites a statement marked to be removed (R412), or a statement of a spec file marked to be removed, or names one in an entry (R496). */
 type Refusal =
 	| { reason: 'registry'; message: string; problems: Problem[] }
 	| { reason: 'changed'; message: string; problems: Problem[] }
 	| { reason: 'outside'; message: string; problems: Problem[] }
 	| { reason: 'invalid'; message: string; problems: Problem[] }
 	| { reason: 'marked'; message: string; problems: Problem[] }
+	| { reason: 'marked-file'; message: string; problems: Problem[] }
 
 /** What became of the registry (R391, R396). */
 type RegistryState = 'created' | 'updated' | 'unchanged' | 'none'
@@ -171,30 +176,98 @@ function planWrite(root: string, edits: readonly Edit[], options: WriteOptions =
 	// R412: a reference added to a statement marked to be removed.
 	const snapBefore = prior.snapshot()
 	const snapAfter = next.snapshot()
+	// A file the set moves keeps the references it held, under its new path.
+	const newer = (rel: string): string => moved.get(rel) ?? rel
 	const had = new Set<string>()
 	for (const [file, f] of snapBefore)
 		for (const s of f.statements)
-			for (const r of s.references) for (const t of r.resolved) had.add(`${file}\0${s.id}\0${r.list}\0${r.item}\0${t}`)
+			for (const r of s.references)
+				for (const t of r.resolved)
+					had.add(
+						`${newer(file)}\0${s.id}\0${r.list}\0${r.item}\0${newer(t.slice(0, t.lastIndexOf('#')))}${t.slice(t.lastIndexOf('#'))}`,
+					)
 	const marks = new Map<string, string>()
 	for (const [file, f] of snapAfter)
 		for (const s of f.statements) if (s.removing !== undefined) marks.set(`${file}#${s.id}`, s.removing)
+	// R496: a spec file marked to be removed, by its `metadata.sdd.removing`.
+	const fileMarks = new Map<string, string>()
+	for (const f of next.files) {
+		const mark = removalMark(next.doc(f).front)
+		if (mark !== undefined) fileMarks.set(f, mark)
+	}
+	const recordsOf = (abs: string): string[] =>
+		[recordFileOf(abs), verdictsOf(abs), isDesignName(basename(abs)) ? join(dirname(abs), 'realization.md') : undefined]
+			.filter((x): x is string => x !== undefined)
+			.map((x) => resolve(x))
 	const added: Problem[] = []
 	for (const [file, f] of snapAfter)
 		for (const s of f.statements)
 			for (const r of s.references)
 				for (const t of r.resolved)
-					if (marks.has(t) && !had.has(`${file}\0${s.id}\0${r.list}\0${r.item}\0${t}`))
-						added.push({
+					if (!had.has(`${file}\0${s.id}\0${r.list}\0${r.item}\0${t}`)) {
+						if (marks.has(t))
+							added.push({
+								file,
+								line: s.line,
+								kind: 'marked-reference',
+								message: `${s.id} would cite ${t}, which is marked to be removed (sdd.removing: ${marks.get(t)})`,
+							})
+					}
+	const addedFile: Problem[] = []
+	for (const [file, f] of snapAfter)
+		for (const s of f.statements)
+			for (const r of s.references)
+				for (const t of r.resolved) {
+					const target = t.slice(0, t.lastIndexOf('#'))
+					const mark = fileMarks.get(resolve(base, target))
+					if (mark !== undefined && !marks.has(t) && !had.has(`${file}\0${s.id}\0${r.list}\0${r.item}\0${t}`))
+						addedFile.push({
 							file,
 							line: s.line,
-							kind: 'marked-reference',
-							message: `${s.id} would cite ${t}, which is marked to be removed (sdd.removing: ${marks.get(t)})`,
+							kind: 'marked-file-reference',
+							message: `${s.id} would cite ${t}, in ${target}, which is marked to be removed (metadata.sdd.removing: ${mark})`,
 						})
-	if (added.length > 0)
+				}
+	// R496: an entry that names a spec file marked to be removed, outside the records removed with it.
+	const entriesOf = (reading: typeof next): Set<string> => {
+		const out = new Set<string>()
+		for (const f of reading.files) {
+			const held = readEntries(reading.doc(f).front)
+			for (const rec of ['implements', 'imports', 'sources'] as const)
+				for (const [key, reference] of held[rec]) {
+					const target = /^[A-Za-z][A-Za-z0-9+.-]*:\/\//.test(reference)
+						? undefined
+						: reading.ctx.resolver.fileOf(reference, f)
+					if (target !== undefined)
+						out.add(`${newer(shown(base, f))}\0${rec}\0${key}\0${newer(shown(base, resolve(target)))}`)
+				}
+		}
+		return out
+	}
+	const entriesBefore = entriesOf(prior)
+	for (const f of next.files) {
+		const held = readEntries(next.doc(f).front)
+		for (const rec of ['implements', 'imports', 'sources'] as const)
+			for (const [key, reference] of held[rec]) {
+				if (/^[A-Za-z][A-Za-z0-9+.-]*:\/\//.test(reference)) continue
+				const target = next.ctx.resolver.fileOf(reference, f)
+				if (target === undefined) continue
+				const abs = resolve(target)
+				const mark = fileMarks.get(abs)
+				if (mark === undefined || recordsOf(abs).includes(resolve(f))) continue
+				if (entriesBefore.has(`${shown(base, f)}\0${rec}\0${key}\0${shown(base, abs)}`)) continue
+				addedFile.push({
+					file: shown(base, f),
+					kind: 'marked-file-entry',
+					message: `${rec}: ${key}: ${reference} would name ${shown(base, abs)}, which is marked to be removed (metadata.sdd.removing: ${mark})`,
+				})
+			}
+	}
+	if (addedFile.length > 0 || added.length > 0)
 		return {
-			reason: 'marked',
-			message: `the change would add a reference to a statement marked to be removed, so nothing was written: ${added.map((p) => p.message).join('; ')}`,
-			problems: added,
+			reason: addedFile.length > 0 ? 'marked-file' : 'marked',
+			message: `the change would add a reference to ${addedFile.length > 0 ? 'a spec file, or a statement of one,' : 'a statement'} marked to be removed, so nothing was written: ${[...addedFile, ...added].map((p) => p.message).join('; ')}`,
+			problems: [...addedFile, ...added],
 		}
 	// R394, R396, R434: the registry is brought up to date with the files as they are, then with the change.
 	const history: History = options.history ?? ((rel) => historyIds(join(base, rel)))

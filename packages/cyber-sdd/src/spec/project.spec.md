@@ -47,6 +47,7 @@ flowchart TD
   P -->|E14: a citation of a removed statement| o14[Reported with its file and line as a removed reference]
   P -->|E15: a project to bring a registry up to date| o15[The registry as the files hold it, nothing written]
   P -->|E16: the skills' scripts| o16[The check as `rules.mjs check-spec`, valid or the failures]
+  P -->|E17: a spec file marked to be removed| o17[A warning with each entry and citer, or ready for the second removal, and valid]
 ```
 
 - E1 (induced) when no file of the project holds an invalid reference, the check reports it valid and its outcome says so; a warning never makes it not valid.
@@ -81,3 +82,5 @@ flowchart TD
   <!-- ail id: E15; sdd.from: src/spec/update.ts, ../../.agents/spec/spec-integrity/README.md#R394, ../../.agents/spec/spec-integrity/README.md#R396, ../../.agents/spec/spec-integrity/README.md#R434 -->
 - E16 (induced) the `spec-controller` and `code-controller` skills' scripts serve the check as `rules.mjs check-spec [--part <path>]... [<root>]`: it prints the result and exits 0 when the graph is valid, and prints it and exits 1 when it is not (spec-integrity R327, R342).
   <!-- ail id: E16; sdd.from: src/skill-scripts/rules.ts, ../../.agents/spec/spec-integrity/README.md#R327, ../../.agents/spec/spec-integrity/README.md#R342 -->
+- E17 (induced) a spec file marked to be removed (`metadata.sdd.removing` in its front matter, spec-integrity R494) is reported as a warning of kind `file`, as a marked statement is (E13): each entry of another file that names it, each item that cites through that entry's key, each citer of a statement of it, and each test name that cites it, with the citer's kind, file, and line, the records removed with it left out; or as ready for the second removal when none remains; the warning by itself leaves the project valid, and a part that leaves the file out leaves its warning out (UC27.11, R496).
+  <!-- ail id: E17; sdd.from: ../../.agents/spec/spec-integrity/README.md#R496, ../../.agents/spec/spec-integrity/README.md#R410 -->

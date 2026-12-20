@@ -17,6 +17,7 @@ const stmt = (id: string, ann = '') =>
 	`- ${id} (directed) text.\n  <!-- ail id: ${id}${ann === '' ? '' : `; ${ann}`} -->\n`
 const spec = (records: string, ...items: string[]) =>
 	`---\n${records}metadata:\n  ail: "1.0"\n---\n\n# T\n\n${items.join('\n')}`
+const markFile = (text: string) => text.replace('  ail: "1.0"\n', '  ail: "1.0"\n  sdd:\n    removing: "gone soon"\n')
 const IMP = 'imports:\n  spec: ../.agents/spec/README.md\n'
 
 beforeEach(() => {
@@ -201,5 +202,29 @@ describe('the whole-project check of the spec reference graph (spec-integrity R3
 		expect(bad.status).toBe(1)
 		expect(JSON.parse(bad.stdout).failures[0]).toMatchObject({ kind: 'invalid-reference' })
 		expect(run(root, '--part', 'src/nope.spec.md').status).toBe(1)
+	})
+	it('E17: a spec file marked to be removed is a warning with each entry and citer that remains, or ready for the second removal when none does, and the project stays valid (R496)', () => {
+		put('.agents/spec/README.md', markFile(spec('', stmt('R1'), stmt('R2'))))
+		const r = checkProject(root)
+		expect(r.valid).toBe(true)
+		expect(r.warnings).toEqual([
+			expect.objectContaining({
+				kind: 'file',
+				file: '.agents/spec/README.md',
+				citers: [
+					{ kind: 'entry', file: 'src/a.spec.md', line: 3 },
+					{ kind: 'key-item', file: 'src/a.spec.md', line: expect.any(Number) },
+					{ kind: 'sdd.from', file: 'src/a.spec.md', line: expect.any(Number) },
+				],
+			}),
+		])
+		expect(r.warnings[0]?.message).toContain('gone soon')
+		put('src/a.spec.md', spec('', stmt('E1')))
+		const done = checkProject(root)
+		expect(done.valid).toBe(true)
+		expect(done.warnings).toEqual([expect.objectContaining({ kind: 'file', citers: [] })])
+		expect(done.warnings[0]?.message).toContain('ready for the second removal')
+		// a part outside the marked file leaves its warning out
+		expect(checkProject(root, { parts: ['src/a.spec.md'] }).warnings).toEqual([])
 	})
 })

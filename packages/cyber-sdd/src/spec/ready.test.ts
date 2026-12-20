@@ -143,4 +143,16 @@ describe('spec readiness (ready.spec.md)', () => {
 		expect(r).not.toHaveProperty('judge')
 		expect(r).not.toHaveProperty('judged')
 	})
+	it('E11: a spec file marked to be removed is not ready, and the reason names its mark, whatever the sections (spec-integrity R496)', () => {
+		const marked = spec((s) =>
+			s.replace('<!-- ail 1.0 -->\n', '---\nmetadata:\n  ail: "1.0"\n  sdd:\n    removing: "gone soon"\n---\n'),
+		)
+		for (const opts of [{}, { sections: ['Goals'] }]) {
+			const r = readiness(marked, opts)
+			expect(r.ready).toBe(false)
+			expect(r.reasons).toEqual([
+				expect.objectContaining({ check: 'removing', message: expect.stringContaining('gone soon') }),
+			])
+		}
+	})
 })

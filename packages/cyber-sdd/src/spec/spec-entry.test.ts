@@ -20,6 +20,7 @@ const stmt = (id: string, ann = '') =>
 	`- ${id} (directed) text of ${id}.\n  <!-- ail id: ${id}${ann === '' ? '' : `; ${ann}`} -->\n`
 const spec = (records: string, ...items: string[]) =>
 	`---\n${records}metadata:\n  ail: "1.0"\n---\n\n# T\n\n## Requirements\n\n${items.join('')}`
+const markFile = (text: string) => text.replace('  ail: "1.0"\n', '  ail: "1.0"\n  sdd:\n    removing: "gone soon"\n')
 const ROOT = '.agents/spec/spec.md'
 const A = 'src/a.spec.md'
 const B = 'src/b.spec.md'
@@ -407,5 +408,12 @@ describe('the skill script (R342)', () => {
 		expect(exec('rekey', A, 'core').status).toBe(2)
 		expect(exec('nonsense', A, 'x').status).toBe(2)
 		expect(exec().status).toBe(2)
+	})
+	it('E24: an entry that names a spec file marked to be removed is refused with the mark named, and the entries the file holds already do not block another change (UC27.11, R496)', () => {
+		put(ROOT, markFile(spec('', stmt('R1'), stmt('R2'))))
+		const r = refused({ action: 'add', into: 'implements', reference: '../.agents/spec/spec.md' }, B)
+		expect(r).toMatchObject({ reason: 'marked-file' })
+		expect(r.message).toContain('gone soon')
+		done({ action: 'add', into: 'imports', reference: './other.spec.md' })
 	})
 })

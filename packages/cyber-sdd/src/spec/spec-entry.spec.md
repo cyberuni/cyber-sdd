@@ -54,6 +54,7 @@ flowchart TD
   U -->|E21: a failure during the writes| o21[The files written reported, none undone]
   U -->|E22: the registry| o22[The registry written with the files]
   U -->|E23: the skill script and the command line| o23[The same result as the function]
+  U -->|E24: an entry that names a spec file marked to be removed| o24[Refused as the write step refuses it]
 ```
 
 - E1 (induced) an entry added to `implements:`, `imports:`, or `sources:` is written under the key R498 derives when the agent gives none, with its path read from the spec file's folder and written `./` or `../`, and the rest of the file is as it was; the check reports no invalid reference (R465, R467, R498).
@@ -102,3 +103,5 @@ flowchart TD
   <!-- ail id: E22; sdd.from: spec-integrity#R391, spec-integrity#R396 -->
 - E23 (induced) `rules.mjs entry` of the `spec-controller` skill gives the result of `changeEntry` for the same input, printing it and exiting 0, or printing the refusal and exiting 1, and a wrong usage exits 2 (R342).
   <!-- ail id: E23; sdd.from: spec-integrity#R342 -->
+- E24 (induced) an entry to add that names a spec file marked to be removed (`metadata.sdd.removing`) is refused with the reason `marked-file` as the write step refuses it, naming the file and its mark, and no file is changed; the entries the file holds already do not block another change (UC27.11, R496).
+  <!-- ail id: E24; sdd.from: spec-integrity#R496, spec-integrity#UC27.11 -->

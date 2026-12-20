@@ -23,6 +23,7 @@ const DESIGN = '.agents/spec/README.md'
 const FN = 'src/a.spec.md'
 const RECORD = '.agents/spec/changes.md'
 const noHistory = () => []
+const markFile = (text: string) => text.replace('  ail: "1.0"\n', '  ail: "1.0"\n  sdd:\n    removing: "gone soon"\n')
 const maybe = (path: string) => (existsSync(at(path)) ? get(path) : null)
 const snapshot = () => ({
 	design: get(DESIGN),
@@ -425,5 +426,12 @@ describe('update a statement through the spec reference graph (spec-integrity UC
 		expect(get(DESIGN)).toBe(before)
 		expect(exec('R4').status).toBe(1)
 		expect(exec().status).toBe(2)
+	})
+	it('E24: a reference to add to a statement of a spec file marked to be removed is refused with the mark named, and a reference the statement already carries does not block (UC27.11, R496)', () => {
+		put(DESIGN, markFile(get(DESIGN)))
+		const r = refused({ addFrom: ['spec#R2'] }, `${FN}#E1`)
+		expect(r).toMatchObject({ reason: 'marked-file' })
+		expect(r.message).toContain('gone soon')
+		expect(run({ text: 'x.' }, `${FN}#E1`)).toMatchObject({ updated: true })
 	})
 })

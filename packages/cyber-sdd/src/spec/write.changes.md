@@ -59,3 +59,7 @@ Source: spec-integrity R320 (approved by the Council), unit 6 of its build. Indu
 ## E13
 
 Source: spec-integrity R394, R396, R434 (approved by the Council), unit 6 of its build; the Council's order (cyber-sdd#304 Q25 O45) to commit the registry the project's history seeds. Induced from `src/spec/write.ts`, with its test `E13`.
+
+## E14
+
+Source: spec-integrity R496 (induced, UC27.11), unit 7k of its build: the cross-cutting parts of a spec file's removal mark that unit 7j left. Induced from `src/spec/write.ts`, with its test `E14`.

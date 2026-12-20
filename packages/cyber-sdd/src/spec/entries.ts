@@ -61,3 +61,14 @@ export function readEntries(front: string | undefined): Entries {
 	for (const [reference, keys] of byFile) if (keys.length > 1) problems.push({ kind: 'file-twice', reference, keys })
 	return { ...maps, problems }
 }
+
+/** The reason a file is marked to be removed in its front matter (R494), or none. */
+export function removalMark(front: string | undefined): string | undefined {
+	if (front === undefined) return undefined
+	try {
+		const mark = (parse(front) as { metadata?: { sdd?: { removing?: unknown } } } | null)?.metadata?.sdd?.removing
+		return mark === undefined || mark === null ? undefined : String(mark)
+	} catch {
+		return undefined
+	}
+}

@@ -4,7 +4,14 @@
 import { type Edit, WriteFailure, type WriteOptions, type Written, writeEdits } from './write.js'
 
 /** Why a write did not complete, in the words every command's refusal uses. */
-export type CommitReason = 'registry' | 'changed' | 'reference' | 'marked-reference' | 'write' | 'partial-write'
+export type CommitReason =
+	| 'registry'
+	| 'changed'
+	| 'reference'
+	| 'marked-reference'
+	| 'marked-file'
+	| 'write'
+	| 'partial-write'
 
 export type Committed =
 	| { ok: true; files: string[]; registry: Extract<Written, { written: true }>['registry'] }
@@ -22,6 +29,7 @@ const REASONS = {
 	changed: 'changed',
 	invalid: 'reference',
 	marked: 'marked-reference',
+	'marked-file': 'marked-file',
 	outside: 'write',
 } as const
 

@@ -23,6 +23,7 @@ const FN = 'src/a.spec.md'
 /** An edit of a file the project holds now. */
 const edit = (path: string, after: string | null): Edit => ({ path, before: get(path), after })
 const noHistory = () => []
+const markFile = (text: string) => text.replace('  ail: "1.0"\n', '  ail: "1.0"\n  sdd:\n    removing: "gone soon"\n')
 
 beforeEach(() => {
 	root = mkdtempSync(join(tmpdir(), 'write-'))
@@ -228,5 +229,34 @@ describe('the write step of the spec reference graph (spec-integrity R320, R384,
 		const reg = loadRegistry(root)
 		if (reg.state === 'ok') expect(reg.registry.files[DESIGN]?.retired).toEqual(['R7'])
 		expect(refreshRegistry(root, { history: noHistory })).toEqual({ written: true, files: [], registry: 'unchanged' })
+	})
+	it('E14: a set that adds a reference to a statement of a spec file marked to be removed, or an entry that names the file, is refused with the mark named; what the project holds already does not block (R496)', () => {
+		put(DESIGN, markFile(spec('', stmt('R1'), stmt('R2'))))
+		const keep = spec(IMP, stmt('E1', 'sdd.from: spec#R1'), stmt('E3'))
+		expect(writeEdits(root, [edit(FN, keep)], { history: noHistory })).toMatchObject({ written: true })
+		const before = get(FN)
+		const add = spec(IMP, stmt('E1', 'sdd.from: spec#R1'), stmt('E3', 'sdd.from: spec#R2'))
+		const r = writeEdits(root, [edit(FN, add)], { history: noHistory })
+		expect(r).toMatchObject({ written: false, reason: 'marked-file' })
+		if (!r.written) {
+			expect(r.message).toContain('gone soon')
+			expect(r.message).toContain(`${DESIGN}#R2`)
+			expect(r.problems).toEqual([expect.objectContaining({ file: FN, kind: 'marked-file-reference' })])
+		}
+		expect(get(FN)).toBe(before)
+		put('src/b.spec.md', spec('', stmt('E1')))
+		const entry = writeEdits(root, [edit('src/b.spec.md', spec(IMP, stmt('E1')))], { history: noHistory })
+		expect(entry).toMatchObject({ written: false, reason: 'marked-file' })
+		if (!entry.written) {
+			expect(entry.message).toContain('gone soon')
+			expect(entry.problems).toEqual([expect.objectContaining({ file: 'src/b.spec.md', kind: 'marked-file-entry' })])
+		}
+		// the record beside the marked file may name it, as the command's own record paragraph does
+		const record = writeEdits(
+			root,
+			[{ path: '.agents/spec/changes.md', before: undefined, after: spec('implements:\n  spec: ./README.md\n') }],
+			{ history: noHistory },
+		)
+		expect(record).toMatchObject({ written: true })
 	})
 })

@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, 
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { removalMark } from './create.js'
+import { removalMark } from './entries.js'
 import { checkProject } from './project.js'
 import { REGISTRY_FILE } from './registry.js'
 import { removeSpec, type SpecRemoved, type SpecRemoveInput } from './spec-remove.js'

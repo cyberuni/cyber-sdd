@@ -97,3 +97,7 @@ Source: spec-integrity R320, R397 (in the states the design spec holds them), un
 ## E23
 
 Source: spec-integrity R342 (in the states the design spec holds them), unit 7b of its build. Induced from `src/spec/statement-update.ts`, with its test `E23`.
+
+## E24
+
+Source: spec-integrity R496 (induced, UC27.11), unit 7k of its build: the cross-cutting parts of a spec file's removal mark that unit 7j left. Induced from `src/spec/write.ts, through src/spec/statement-update.ts`, with its test `E24`.

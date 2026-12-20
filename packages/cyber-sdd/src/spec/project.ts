@@ -2,11 +2,15 @@
 // package read through one shared resolver, each failure named with its file and line and told apart by its kind, and
 // each statement marked to be removed reported as a warning with its citers, and the files compared with the project's
 // registry (R388, R392, R398, R400). It writes nothing, the registry among it (R434).
-import { resolve, sep } from 'node:path'
+import { basename, dirname, resolve, sep } from 'node:path'
+import { keyCitersOf, keyTestCitesOf, testCitesOf, verdictsOf } from './citers.js'
+import { readEntries, removalMark } from './entries.js'
 import type { Files } from './files.js'
 import type { Cite, Failure, List } from './integrity.js'
 import { namesOfCite } from './integrity.js'
+import { isDesignName } from './markdown.js'
 import { type Reading, readProject } from './reading.js'
+import { recordFileOf } from './record.js'
 import { compareRegistry, corruptFailure, type Difference, type Registry } from './registry.js'
 
 interface ProjectFailure extends Failure {
@@ -15,13 +19,16 @@ interface ProjectFailure extends Failure {
 }
 
 interface Citer {
-	kind: List
+	/** A reference list that cites, or, for a spec file marked to be removed, an entry that names it, an item that cites through its key, or a test name (R496). */
+	kind: List | 'entry' | 'key-item' | 'test-name'
 	file: string
 	line: number
 }
 
-/** A statement marked to be removed (R410): its citers, or none when it is ready for the second removal. */
+/** A statement (R410) or a spec file (R496) marked to be removed: its citers, or none when it is ready for the second removal. */
 interface Warning {
+	/** `file` for a spec file marked to be removed, whose `id` is its path; absent for a statement. */
+	kind?: 'file'
 	file: string
 	/** The line of the statement in its file; none for a statement the registry keeps, gone from the files (R405). */
 	line?: number
@@ -138,6 +145,57 @@ export function checkReading(reading: Reading, options: ProjectOptions = {}): Pr
 				const citers = [...found.values()]
 				warnings.push({ file: rel, id, citers, message: markedMessage(id, citers.length) })
 			}
+	// R496: a spec file marked to be removed is reported as a marked statement is, with each entry and citer that remains.
+	for (const file of all) {
+		if (!scope.has(file)) continue
+		const mark = removalMark(reading.doc(file).front)
+		if (mark === undefined) continue
+		const records = new Set(
+			[
+				recordFileOf(file),
+				verdictsOf(file),
+				isDesignName(basename(file)) ? resolve(dirname(file), 'realization.md') : undefined,
+			]
+				.filter((x): x is string => x !== undefined)
+				.map((x) => resolve(x)),
+		)
+		const found = new Map<string, Citer>()
+		const add = (kind: Citer['kind'], at: string, line: number, item: string) =>
+			found.set(`${at}\0${line}\0${item}`, { kind, file: shown(at), line })
+		for (const f of all) {
+			if (f === file || records.has(f)) continue
+			const held = readEntries(reading.doc(f).front)
+			const lines = reading.text(f).split('\n')
+			for (const rec of ['implements', 'imports', 'sources'] as const)
+				for (const [key, reference] of held[rec]) {
+					if (/^[A-Za-z][A-Za-z0-9+.-]*:\/\//.test(reference) || ctx.resolver.fileOf(reference, f) !== file) continue
+					add('entry', f, lines.findIndex((l) => new RegExp(`^\\s+${key}\\s*:`).test(l)) + 1, `${rec}:${key}`)
+					for (const c of keyCitersOf(reading, f, key))
+						for (const it of c.items) add('key-item', f, c.index + 1, it.item)
+					for (const t of keyTestCitesOf(reading, f, key)) add('test-name', t.file, t.index + 1, t.name)
+				}
+		}
+		for (const { file: from, cite } of cites)
+			if (
+				from !== file &&
+				!records.has(from) &&
+				cite.list !== 'sdd.decided-by' &&
+				cite.resolution.ok &&
+				Array.isArray(cite.resolution.covers) &&
+				cite.resolution.covers.some((c) => resolve(c.file) === file)
+			)
+				add(cite.list, from, cite.line, `${cite.list}:${cite.item}`)
+		for (const id of reading.defined.get(shown(file)) ?? [])
+			for (const t of testCitesOf(reading, file, id)) add('test-name', t.file, t.index + 1, t.name)
+		const citers = [...found.values()]
+		warnings.push({
+			kind: 'file',
+			file: shown(file),
+			id: shown(file),
+			citers,
+			message: markedFileMessage(shown(file), mark, citers.length),
+		})
+	}
 	const differences = registry
 		? compareRegistry(registry, snap).filter((d) => options.parts === undefined || scope.has(resolve(base, d.file)))
 		: []
@@ -164,4 +222,10 @@ function markedMessage(id: string, citers: number): string {
 	return citers === 0
 		? `${id} is marked to be removed and nothing cites it: ready for the second removal`
 		: `${id} is marked to be removed and ${citers} ${citers === 1 ? 'statement still cites' : 'statements still cite'} it`
+}
+
+function markedFileMessage(file: string, mark: string, citers: number): string {
+	return citers === 0
+		? `${file} is marked to be removed (metadata.sdd.removing: ${mark}) and nothing names or cites it: ready for the second removal`
+		: `${file} is marked to be removed (metadata.sdd.removing: ${mark}) and ${citers} ${citers === 1 ? 'entry or citer still holds' : 'entries and citers still hold'} it`
 }

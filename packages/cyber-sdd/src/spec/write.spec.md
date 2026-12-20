@@ -46,6 +46,7 @@ flowchart TD
   W -->|E11: a file created or removed| o11[Part of the one check and write]
   W -->|E12: a set that changes nothing| o12[No file written]
   W -->|E13: the registry to bring up to date alone| o13[Written from the files, the removed IDs the history shows retired]
+  W -->|E14: a reference or an entry to a spec file marked to be removed| o14[Refused, the file and its mark named]
 ```
 
 - E1 (induced) one edit set is written together with the updated registry: each file of the set, and the registry, in one run, and the result names each file written and what became of the registry.
@@ -74,3 +75,5 @@ flowchart TD
   <!-- ail id: E12; sdd.from: src/spec/write.ts, ../../.agents/spec/spec-integrity/README.md#R320 -->
 - E13 (induced) `refreshRegistry(root, options)` writes the project's registry alone, brought up to date with its files or created from them, the IDs the history shows removed retired, and no spec file; it is the write step of a set that changes none.
   <!-- ail id: E13; sdd.from: src/spec/write.ts, ../../.agents/spec/spec-integrity/README.md#R394, ../../.agents/spec/spec-integrity/README.md#R396, ../../.agents/spec/spec-integrity/README.md#R434 -->
+- E14 (induced) a set that would add a reference to a statement of a spec file marked to be removed (`metadata.sdd.removing`, spec-integrity R494), or an `implements:`, `imports:`, or `sources:` entry that names the file, is refused with the reason `marked-file`, naming the file and its mark, and no file is written; a reference or entry the project holds already, and an entry of a record removed with the file, does not block (UC27.11, R496, E6).
+  <!-- ail id: E14; sdd.from: ../../.agents/spec/spec-integrity/README.md#R496 -->

@@ -4,6 +4,7 @@
 // that take judgment (V7, V8, V12) are graded by the spec judge (parent R247), and readiness reads that judge's recorded
 // pass in the readiness row (src/verdicts/read.ts), not here.
 import { readFileSync } from 'node:fs'
+import { removalMark } from './entries.js'
 import { read, section, specFile } from './markdown.js'
 import { isStatementStart, parseAt } from './statement.js'
 import { ASSUMED, KEPT_OPEN, type Options, validate } from './validate.js'
@@ -74,6 +75,14 @@ export function readiness(path: string, opts: { sections?: string[]; kind?: Opti
 				message: `${p.id ?? p.field ?? 'the line'} is marked to be removed (sdd.removing: ${p.removing})`,
 			})
 	})
+	// E11 (spec-integrity R496): a spec file marked to be removed (`metadata.sdd.removing`) is not ready, and the reason names its mark.
+	const fileMark = removalMark(doc.front)
+	if (fileMark !== undefined)
+		reasons.push({
+			check: REMOVING,
+			line: doc.lines.findIndex((l) => /^\s+removing\s*:/.test(l)) + 1 || undefined,
+			message: `the spec file is marked to be removed (metadata.sdd.removing: ${fileMark})`,
+		})
 	return {
 		file,
 		sections: scoped ? (opts.sections as string[]) : 'all',

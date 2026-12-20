@@ -100,8 +100,8 @@ export interface TestCite {
 /** The test names that cite a statement: each functional spec that lists its test files reads an ID in a name against itself, and `<key>#<ID>` against the file its record declares for the key (R387). */
 export function testCitesOf(reading: Reading, abs: string, id: string): TestCite[] {
 	const out: TestCite[] = []
-	const bare = new RegExp(`(?<![\\w.#/-])${esc(id)}(?![\\w-]|\\.\\d)`, 'g')
-	const keyed = new RegExp(`(?<![\\w.#/-])([a-z0-9][a-z0-9-]*)#${esc(id)}(?![\\w-]|\\.\\d)`, 'g')
+	const bare = new RegExp(`(?<![\\w.#/-])${esc(id)}(?![\\w-]|\\.\\d|\\.\\.)`, 'g')
+	const keyed = new RegExp(`(?<![\\w.#/-])([a-z0-9][a-z0-9-]*)#${esc(id)}(?![\\w-]|\\.\\d|\\.\\.)`, 'g')
 	for (const spec of reading.files) {
 		if (!spec.endsWith('.spec.md')) continue
 		const doc = reading.doc(spec)

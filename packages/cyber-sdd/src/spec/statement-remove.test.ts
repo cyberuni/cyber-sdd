@@ -369,7 +369,7 @@ describe('remove a statement and repair its citers (spec-integrity UC21)', () =>
 		expect(get('.agents/spec/verdicts.md')).toContain('| R1 | holds |')
 		expect(checkProject(root).failures).toEqual([])
 	})
-	it('E16: a test name that cites the statement cites the successor, named once, and counts as a citer when there is no successor', () => {
+	it('E16: a test name that cites the statement cites the successor, named once, and counts as a citer when there is no successor; a range in a name is not read', () => {
 		put(
 			FN,
 			`---\ntests:\n  - a.test.ts\n${IMP}metadata:\n  ail: "1.0"\n---\n\n# T\n\n${stmt('E1')}${stmt('E2')}${stmt('E3')}`,
@@ -382,6 +382,7 @@ describe('remove a statement and repair its citers (spec-integrity UC21)', () =>
 				"  it('E1, E2: does both', () => {})",
 				"  it('E3 and E2: other', () => {})",
 				"  it('E10: another', () => {})",
+				"  it('E1..E3: a range is not read', () => {})",
 				'})',
 				'',
 			].join('\n'),
@@ -406,6 +407,7 @@ describe('remove a statement and repair its citers (spec-integrity UC21)', () =>
 				"  it('E2: does both', () => {})",
 				"  it('E3 and E2: other', () => {})",
 				"  it('E10: another', () => {})",
+				"  it('E1..E3: a range is not read', () => {})",
 				'})',
 				'',
 			].join('\n'),

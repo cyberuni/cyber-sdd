@@ -70,6 +70,8 @@ Source: spec-integrity R409, R483, R316 (in the states the design spec holds the
 
 Source: spec-integrity R369, R387, R472 (in the states the design spec holds them), unit 7c of its build. Induced from `src/spec/statement-remove.ts`, with its test `E16`.
 
+Revised after spec-integrity R387 was settled (cyber-sdd#304 F82): a range in a test name is not read; the test-name reader in `citers.ts` read the first end of `E1..E3` as a bare ID, and no longer does.
+
 ## E17
 
 Source: spec-integrity R317 (in the states the design spec holds them), unit 7c of its build. Induced from `src/spec/statement-remove.ts`, with its test `E17`.

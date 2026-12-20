@@ -149,7 +149,7 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 
 ### Deletion
 
-- **E1** (induced) an Ask returns the feature's own code and tests, and changes nothing.
+- **E1** (induced) an Ask returns the feature's own code and tests that no other feature uses, and changes nothing.
   <!-- ail sdd.from: project-spec#{R36, R40} -->
 - **E2** (induced) an Ask returns each part of that code another feature also uses, as shared, and changes nothing.
   <!-- ail sdd.from: code -->

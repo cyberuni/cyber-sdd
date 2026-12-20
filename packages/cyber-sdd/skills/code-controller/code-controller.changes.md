@@ -92,6 +92,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 Spec-integrity unit 8 (the Council's decision O60): the content of the table row that also declared this label (its Call, Ask, and the lead-in "Every Ask row changes nothing") is merged into this statement, and the row is taken out of the table; the duplicate is followed up in cyberuni/cyber-sdd#307. Updated through the command: text.
 
+Cold judge F7 of the 2026-12-20 migration sample: the merged table row said "the feature's code or test that no other feature uses", and E1 had lost the qualifier. Restored, the rest of the text kept; E2 still returns the parts another feature also uses, as shared. Updated through the command: text.
+
 ## E2
 
 Record before 2026-12-18: (induced, from R149)

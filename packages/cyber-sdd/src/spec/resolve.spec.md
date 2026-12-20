@@ -60,7 +60,7 @@ flowchart TD
   I -->|E15: a path that leaves the project| p15[Does not resolve, a legacy package-root path excepted]
   I -->|E16: a URL| u16[Accepted by its form]
   I -->|E17: a range| r17[Covers its ends level, each ID existing]
-  I -->|E18: a file that is no spec| l18[Resolves through a label it declares when opted in]
+  I -->|E18: an item of any AIL file| l18[Resolves through an item it declares, a range too, when opted in]
   I -->|E19: an item of sdd.decided-by| d19[Resolves only through a sources key]
   I -->|E20: an item two forms could read| o20[Read as the first form in one order]
   I -->|E21: a legacy form| g21[Kept, and removed by unit 8]
@@ -100,8 +100,8 @@ flowchart TD
   <!-- ail id: E16; sdd.from: src/spec/resolve.ts, ../../.agents/spec/spec-integrity/README.md#R510 -->
 - E17 (induced) a range, `R1..R5` or `R1-R5`, covers the IDs at its ends level of one file, each ID of it existing; a reversed range, and a range of mixed prefix or level, do not resolve.
   <!-- ail id: E17; sdd.from: src/spec/resolve.ts, ../../.agents/spec/spec-integrity/README.md#R490 -->
-- E18 (induced) `<key>#<ID>` into a file that is no spec resolves when the file opts in through `metadata.ail` and declares the label once; a file not opted in, a label declared twice, and one written only inline do not, and a range in such a file does not.
-  <!-- ail id: E18; sdd.from: src/spec/resolve.ts, ../../.agents/spec/spec-integrity/README.md#R532, ../../.agents/spec/spec-integrity/README.md#R533, ../../.agents/spec/spec-integrity/README.md#R534 -->
+- E18 (induced) `<key>#<ID>` into any file resolves when the file is an AIL file, opted in by the comment line or `metadata.ail`, and declares the item once, a spec file or not, and a range into it resolves when each ID of it does; a file not opted in, a label declared twice, and one written only inline do not (cyber-sdd#304 Q16).
+  <!-- ail id: E18; sdd.from: src/spec/resolve.ts, ../../.agents/spec/spec-integrity/README.md#R532, ../../.agents/spec/spec-integrity/README.md#R533, ../../.agents/spec/spec-integrity/README.md#R534, cyber-sdd#304 Q16 Q19 -->
 - E19 (induced) in `sdd.decided-by`, `<key>#<ID>` resolves only through a key `sources:` declares, a bare key is no form there, and `<key>#<number>` and `Council <date>` resolve by their form through a key whose entry is a URL.
   <!-- ail id: E19; sdd.from: src/spec/resolve.ts, ../../.agents/spec/spec-integrity/README.md#R445, ../../.agents/spec/spec-integrity/README.md#R501 -->
 - E20 (induced) an item that two forms could read is read as the first of them in one order, so a declared key wins over a commit ID and an ID over a path.

@@ -86,6 +86,8 @@ Source: spec-integrity R490 (approved by the Council), unit 1 of its build: the 
 
 Source: spec-integrity R532, R533, R534 (approved by the Council), unit 1 of its build: the resolver reads the keyed reference model, additively. Induced from `src/spec/resolve.ts`, with its test `E18`.
 
+Revised by unit P2 of the spec-integrity build. Source: cyber-sdd#304 Q16 (approved by the Council): "A file is an AIL file if it opts in with the comment line or with `metadata.ail`. Every AIL file declares its items through the one label reader, and ranges work in any AIL file. 'Spec file' then matters only to the commands that write statements, not to resolving." and Q19, which has the reading rebuilt on `parseInstructionFile`. What changed: the comment line opts a file in, a range resolves in any AIL file, and a file that is no AIL file declares no item, a spec file included. Evidence: the tests `E18` of `resolve.test.ts`.
+
 ## E19
 
 Source: spec-integrity R445, R501 (approved by the Council), unit 1 of its build: the resolver reads the keyed reference model, additively. Induced from `src/spec/resolve.ts`, with its test `E19`.

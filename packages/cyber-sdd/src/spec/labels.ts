@@ -1,18 +1,36 @@
-// The list identifiers a file declares for `<key>#<ID>` to name (spec-integrity R532, R533, R534): a file opts in through
-// `metadata.ail: "1.0"` in its front matter, and a label declares an item only where one starts.
-import { parse } from 'yaml'
+// The list identifiers a file declares for `<key>#<ID>` to name (spec-integrity R532, R533, R534): an AIL file is one
+// `parseInstructionFile` reads (the comment line or `metadata.ail` opts it in), and a label declares an item only where one starts.
+import { type InstructionRange, parseInstructionFile } from 'cyber-agentkit'
 import { read } from './markdown.js'
 import { LABEL } from './reference.js'
 
-/** Whether a front matter opts the file in (R534): `metadata.ail` is the string `"1.0"`, and nothing else does. */
-export function optsIn(front: string | undefined): boolean {
-	if (front === undefined) return false
-	try {
-		const data = parse(front) as { metadata?: { ail?: unknown } } | null
-		return data?.metadata?.ail === '1.0'
-	} catch {
-		return false
+/** An item an AIL file declares: how many times, and the extent of the section or entry that carries it when the model reads one (R533). */
+export type Declared = { count: number; range?: InstructionRange }
+
+/**
+ * The items an AIL file declares, or undefined when the file is no AIL file (R534): the file opts in with the comment
+ * line or with `metadata.ail`, which `parseInstructionFile` decides. Its items are the IDs of the model's sections and
+ * entries with their extents, and the leading labels `declaredLabels` reads; an item both name counts once.
+ */
+export function declaredItems(text: string, path: string): Map<string, Declared> | undefined {
+	const model = parseInstructionFile(text, path)
+	if (!model) return undefined
+	const seen = new Map<string, Declared>()
+	const note = (id: string | undefined, range: InstructionRange) => {
+		if (id === undefined) return
+		const at = seen.get(id)
+		seen.set(id, { count: (at?.count ?? 0) + 1, range: at?.range ?? range })
 	}
+	for (const s of model.sections) note(s.id, s.range)
+	for (const e of model.entries ?? []) note(e.id, e.range)
+	// until cyber-agentkit reads a leading label that carries no `ail id` annotation (a heading, a table row, or a list item that starts with `R1`, `UC1`, or `Q215:`)
+	const labelled = new Map<string, number>()
+	for (const l of declaredLabels(text)) labelled.set(l, (labelled.get(l) ?? 0) + 1)
+	for (const [id, n] of labelled) {
+		const at = seen.get(id)
+		seen.set(id, { count: Math.max(at?.count ?? 0, n), range: at?.range })
+	}
+	return seen
 }
 
 const AFTER = /^(?:$|[ .:)|—])/
@@ -38,8 +56,9 @@ function opening(text: string, forms: ('bare' | 'bold' | 'tick')[]): string | un
 /**
  * Every label a file's text declares, in order, a label declared twice listed twice (R533): at a heading's start, in the
  * first cell of a table row, at a list item's start (bare, bold, or in backticks), or as a bold label that opens a
- * paragraph; fenced code declares nothing. Whether the file opts in is `optsIn`'s to say.
+ * paragraph; fenced code declares nothing. Whether the file is an AIL file is `declaredItems`'s to say.
  */
+// until cyber-agentkit reads leading labels
 export function declaredLabels(text: string): string[] {
 	const doc = read(text)
 	const out: string[] = []

@@ -1,13 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { declaredLabels, optsIn } from './labels.js'
+import { declaredItems, declaredLabels } from './labels.js'
 
 describe('the labels a file declares (R532, R533, R534)', () => {
-	it('E1: only front matter metadata.ail "1.0" opts a file in', () => {
-		expect(optsIn('metadata:\n  ail: "1.0"\n')).toBe(true)
-		expect(optsIn('metadata:\n  ail: 1.0\n')).toBe(false)
-		expect(optsIn('metadata:\n  ail: "2.0"\n')).toBe(false)
-		expect(optsIn(undefined)).toBe(false)
-		expect(optsIn('a: [')).toBe(false)
+	it('E1: a file is an AIL file when the comment line or metadata.ail opts it in, and no other does', () => {
+		expect(declaredItems('---\nmetadata:\n  ail: "1.0"\n---\n\n- E1 a\n', 'a.md')).toBeDefined()
+		expect(declaredItems('<!-- ail 1.0 -->\n\n- E1 a\n', 'a.md')).toBeDefined()
+		expect(declaredItems('---\nmetadata:\n  other: x\n---\n\n- E1 a\n', 'a.md')).toBeUndefined()
+		expect(declaredItems('- E1 a\n', 'a.md')).toBeUndefined()
 	})
 	it('E2: a label at a heading start, a table row first cell, or a list item start declares', () => {
 		const text =
@@ -35,5 +34,16 @@ describe('the labels a file declares (R532, R533, R534)', () => {
 	})
 	it('E6: digits are kept as written, and a label declared twice is listed twice', () => {
 		expect(declaredLabels('- E01\n- E1\n- E1\n')).toEqual(['E01', 'E1', 'E1'])
+	})
+	it('E7: the ID of a section or an entry the model reads is declared with its extent, and an item both readers name counts once', () => {
+		const text =
+			'<!-- ail 1.0 -->\n\n# T\n\n- R1 (approved) a.\n  <!-- ail id: R1 -->\n- R2 b, no label\n  <!-- ail id: X9 -->\n- R3: c\n- R3: d\n'
+		const items = declaredItems(text, 'a.md')
+		expect([...(items?.keys() ?? [])]).toEqual(['R1', 'X9', 'R2', 'R3'])
+		expect(items?.get('R1')?.count).toBe(1)
+		expect(items?.get('R1')?.range?.startLine).toBe(5)
+		expect(items?.get('R1')?.range?.endLine).toBe(6)
+		expect(items?.get('X9')?.count).toBe(1)
+		expect(items?.get('R3')?.count).toBe(2)
 	})
 })

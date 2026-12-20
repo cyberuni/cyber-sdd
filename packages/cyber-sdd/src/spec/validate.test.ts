@@ -724,7 +724,7 @@ describe('statements, their annotations, and the record file (parent R199, R292)
 	it('E34: an item through a key the file declares, and a path from the folder of the file, resolve (spec-integrity R341, R435, R445)', () => {
 		spec()
 		put('package.json', '{}\n')
-		put('src/x.spec.md', '# X\n\n- E1 (induced) x.\n  <!-- ail id: E1 -->\n')
+		put('src/x.spec.md', '<!-- ail 1.0 -->\n\n# X\n\n- E1 (induced) x.\n  <!-- ail id: E1 -->\n')
 		const kid = (cites: string) =>
 			spec(
 				(s) =>

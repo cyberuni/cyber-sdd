@@ -11,7 +11,7 @@ const put = (path: string, text = '') => {
 }
 /** A design spec holding the given IDs as statements. */
 const holding = (...ids: string[]) =>
-	`# S\n\n${ids.map((id) => `- ${id} (approved) text.\n  <!-- ail id: ${id} -->`).join('\n')}\n`
+	`<!-- ail 1.0 -->\n\n# S\n\n${ids.map((id) => `- ${id} (approved) text.\n  <!-- ail id: ${id} -->`).join('\n')}\n`
 const DESIGN = '.agents/spec/README.md'
 const why = (item: string, file = DESIGN, removed?: Map<string, Set<string>>) =>
 	makeResolver(root, removed).why(item, join(root, file))
@@ -279,8 +279,17 @@ describe('resolving an item through the keys a file declares (spec-integrity R34
 		expect(no('evidence#E7')).toContain('no item')
 		expect(no('plain#E07')).toContain('not opted in')
 		expect(no('plain#E07')).toContain('plain.md')
-		expect(no('evidence#{E1..E5}')).toContain('spec file only')
+		expect(no('evidence#{E1..E5}')).toContain('no item')
 		ok('../../../dossier/evidence.md#E07')
+		// a comment line opts a file in as `metadata.ail` does, and a range reads in any AIL file (cyber-sdd#304 Q16)
+		put('dossier/commented.md', '<!-- ail 1.0 -->\n\n# C\n\n- E1 a\n- E2 b\n- E3 c\n')
+		doc(
+			'imports:\n  c: ../../../dossier/commented.md\n  evidence: ../../../dossier/evidence.md\n  plain: ../../../dossier/plain.md\n',
+		)
+		ok('c#E1')
+		expect(ok('c#{E1..E3}').covers).toHaveLength(3)
+		expect(no('c#{E1..E4}')).toContain('E4 is no item')
+		expect(no('plain#E07')).toContain('not opted in')
 		expect(no('../../../dossier/plain.md#E07')).toContain('not opted in')
 	})
 	it('E19: in sdd.decided-by, a key reads through sources: only, and a bare key is no form', () => {

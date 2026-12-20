@@ -1,11 +1,11 @@
 // Whether an item of `sdd.from`, `sdd.serves`, or `sdd.decided-by` resolves to what it names (parent R295; spec-integrity
 // R341): the facade over `reference.ts` (which form an item is), `entries.ts` (the keys a file declares), and
-// `labels.ts` (the items of a file that is no spec), with the forms before the keyed ones kept as legacy.
+// `labels.ts` (the items an AIL file declares, read over `parseInstructionFile`), with the forms before the keyed ones kept as legacy.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { type Entries, readEntries } from './entries.js'
-import { declaredLabels, optsIn } from './labels.js'
+import { type Declared, declaredItems } from './labels.js'
 import { definedIds, ID, read } from './markdown.js'
 import { isRecordPath } from './record.js'
 import {
@@ -182,23 +182,14 @@ export function makeResolver(root: string, removed: ReadonlyMap<string, Readonly
 		}
 		return e
 	}
-	const labelsOf = new Map<string, { opted: boolean; labels: string[] }>()
-	const labels = (file: string) => {
+	// The items an AIL file declares: one reader for every file, spec or not, over `parseInstructionFile` (R532, R534).
+	const declaredOf = new Map<string, Map<string, Declared> | undefined>()
+	const declared = (file: string): Map<string, Declared> | undefined => {
 		const key = resolve(file)
-		let l = labelsOf.get(key)
-		if (!l) {
-			const text = readFileSync(key, 'utf8')
-			l = { opted: optsIn(read(text).front), labels: declaredLabels(text) }
-			labelsOf.set(key, l)
-		}
-		return l
+		if (!declaredOf.has(key)) declaredOf.set(key, declaredItems(readFileSync(key, 'utf8'), key))
+		return declaredOf.get(key)
 	}
 	const shown = (file: string): string => relative(root, file).split(sep).join('/') || basename(file)
-	/** A spec file by where it sits, as `specFiles` reads it, or by the comment-line opt-in only a spec file may use (R532). */
-	const isSpec = (file: string): boolean =>
-		/\.spec\.md$/.test(file) ||
-		/(^|\/)\.agents\/spec\/.+\.md$/.test(file.split(sep).join('/')) ||
-		/^\s*<!--\s*ail\s+1\.0\s*-->/.test(readFileSync(file, 'utf8').slice(0, 200))
 	const inside = (p: string): boolean => {
 		const r = relative(root, p)
 		return r === '' || (!r.startsWith('..') && !isAbsolute(r))
@@ -225,10 +216,9 @@ export function makeResolver(root: string, removed: ReadonlyMap<string, Readonly
 		return isFile(abs) ? { file: abs } : { why: `${ref} is no file` }
 	}
 	const holds = (file: string, id: string): string | undefined => {
-		if (isSpec(file)) return ids(file).has(id) ? undefined : `${id} is no item of ${shown(file)}`
-		const l = labels(file)
-		if (!l.opted) return `${shown(file)} is not opted in (metadata.ail "1.0"), so it declares no item`
-		const n = l.labels.filter((x) => x === id).length
+		const items = declared(file)
+		if (!items) return `${shown(file)} is not opted in (the comment line or metadata.ail "1.0"), so it declares no item`
+		const n = items.get(id)?.count ?? 0
 		if (n === 0) return `${id} is no item ${shown(file)} declares`
 		return n === 1 ? undefined : `${id} is declared ${n} times in ${shown(file)}`
 	}
@@ -241,8 +231,6 @@ export function makeResolver(root: string, removed: ReadonlyMap<string, Readonly
 			let wanted: string[]
 			if ('id' in m) wanted = [m.id]
 			else {
-				if (!isSpec(file))
-					return { ok: false, why: `${m.first}..${m.last}: a range names the items of a spec file only` }
 				const r = expandRange(m.first, m.last)
 				if (typeof r === 'string') return { ok: false, why: r }
 				wanted = r
@@ -261,7 +249,7 @@ export function makeResolver(root: string, removed: ReadonlyMap<string, Readonly
 		if ('url' in t) return { ok: true, covers: [] }
 		return inFile(t.file, fragment)
 	}
-	const declared = (e: Entries): DeclaredKeys => ({
+	const declaredKeys = (e: Entries): DeclaredKeys => ({
 		implements: new Set(e.implements.keys()),
 		imports: new Set(e.imports.keys()),
 		sources: new Set(e.sources.keys()),
@@ -326,7 +314,7 @@ export function makeResolver(root: string, removed: ReadonlyMap<string, Readonly
 		const it = item.trim()
 		if (it === '') return { ok: false, why: 'it is empty' }
 		if (it.startsWith('/')) return { ok: false, why: `${it} is an absolute path, which no reference takes` }
-		const c = classify(it, ctx, declared(entriesOf(citing)))
+		const c = classify(it, ctx, declaredKeys(entriesOf(citing)))
 		const r = viaForm(c, it, citing, ctx)
 		if (r?.ok) return r
 		if (ctx === 'decided-by') {

@@ -550,6 +550,10 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `P26`, `Q77` is named from the dated record: rule b: Q77 confirmed P26 on 2026-11-30 (R65 record); conflicting dates 11-30/12-01 resolved to the earliest record that quotes it. The only #289 sighting of P26 is a different, later decision (#289 created 2026-12-16), rule c: Q77 confirmed P26 on 2026-11-30 (R65 record); conflicting dates 11-30/12-01 resolved to the earliest record that quotes it. The only #289 sighting of P26 is a different, later decision (#289 created 2026-12-16). Updated through the command: removed sdd.from P26; removed sdd.from Q77; added sdd.decided-by Council 2026-11-30 P26; added sdd.decided-by Council 2026-11-30 Q77.
 
+Moved out of sdd.decided-by: an agent's finding, not a Council decision (cyber-sdd#304 Q35 O86); the record keeps it. Updated through the command: removed sdd.decided-by Council 2026-11-30 F27.
+
+Moved out of sdd.decided-by: an agent's finding, not a Council decision (cyber-sdd#304 Q35 O86); the record keeps it. Updated through the command: removed sdd.decided-by Council 2026-11-30 F21.
+
 ## E55
 
 Record before 2026-12-18: (directed, from R97, R87, parent R105)
@@ -591,6 +595,10 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#K11; removed sdd.from K11; removed sdd.from parent K11.
 
 Cold judge F3 of the 2026-12-20 migration sample: one label is one decision with one date. Q153 is dated 2026-12-03 by the parent K11's record ("revised by the Council, Q153 O166, 2026-12-03") and by E60, which this statement's record says it aligned to; 2026-11-30 is the date of the agent's cold review that gave F22 and F21 (findings, not Council decisions), which keep it. E59's Q153 now reads Council 2026-12-03. Updated through the command: added sdd.decided-by Council 2026-12-03 Q153; removed sdd.decided-by Council 2026-11-30 Q153.
+
+Moved out of sdd.decided-by: an agent's finding, not a Council decision (cyber-sdd#304 Q35 O86); the record keeps it. Updated through the command: removed sdd.decided-by Council 2026-11-30 F22.
+
+Moved out of sdd.decided-by: an agent's finding, not a Council decision (cyber-sdd#304 Q35 O86); the record keeps it. Updated through the command: removed sdd.decided-by Council 2026-11-30 F21.
 
 ## E60
 

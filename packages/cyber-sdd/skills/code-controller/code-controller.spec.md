@@ -378,7 +378,7 @@ flowchart TD
 - **E25** (induced) a
   fresh subagent given the Architect's instructions checks the changed code's structure against the architecture as
   part of reconciling it; that subagent is the judge of E123, so the changed pieces are read cold once.
-  <!-- ail sdd.from: project-spec#R246; sdd.decided-by: Council 2026-11-30 {F21, P27}, Council 2026-12-13 P2; sdd.why: the fresh review is the judge's, E125 -->
+  <!-- ail sdd.from: project-spec#R246; sdd.decided-by: Council 2026-11-30 P27, Council 2026-12-13 P2; sdd.why: the fresh review is the judge's, E125 -->
 - **E26** (approved) what the change got wrong
   against the architecture is reconciled.
   <!-- ail sdd.from: project-spec#R105; sdd.decided-by: Council 2026-11-30 {P27, P33, Q74} -->
@@ -430,7 +430,7 @@ E54, E57, E58, E62, and E115 are decided before the other edges from `V`.
 
 - **E28** (induced) a criterion with no test or eval
   is unevaluated.
-  <!-- ail sdd.from: project-spec#R65; sdd.decided-by: Council 2026-11-30 F20 -->
+  <!-- ail sdd.from: project-spec#R65 -->
 - **E29** (directed) the runner runs the project's tests and evals over
   each functional criterion, and a criterion holds when its test or eval passes; no subagent judges one.
   <!-- ail sdd.from: project-spec#{R65, R68}; sdd.decided-by: Council 2026-11-30 {P26, Q77} -->
@@ -596,7 +596,7 @@ It takes each edge and test verdict exactly as the functional verdicts above dec
 
 - **E46** (induced) only `holds`, `known-failing`, `known-issue` (E60), and `declined` (E49) pass a gate (parent
   K9).
-  <!-- ail sdd.from: project-spec#{K9, R112, R13, R173}; sdd.decided-by: Council 2026-12-14 {Q19, O50}, Council 2026-11-30 F20 -->
+  <!-- ail sdd.from: project-spec#{K9, R112, R13, R173}; sdd.decided-by: Council 2026-12-14 {Q19, O50} -->
 - **E47** (induced) a `strained` criterion, an unmet one of a kind per C22 of the criteria governance, does not pass.
   <!-- ail sdd.from: project-spec#K9 -->
 - **E48** (induced) an `unevaluated` criterion does not pass.

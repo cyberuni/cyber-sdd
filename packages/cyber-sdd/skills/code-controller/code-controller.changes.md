@@ -348,6 +348,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R246; removed sdd.from parent R246.
 
+Moved out of sdd.decided-by: an agent's finding, not a Council decision (cyber-sdd#304 Q35 O86); the record keeps it. Updated through the command: removed sdd.decided-by Council 2026-11-30 F21.
+
 ## E26
 
 Record before 2026-12-18: (approved, Q74, revised by the Council, P27 and P33, from R110, parent R105)
@@ -379,6 +381,8 @@ R92 removed (succ-map): retired as prose by 5544cfa5; skills/implement/implement
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R65; removed sdd.from R65.
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `F20` is named from the dated record: rule b: E28 record: "cold review 2026-11-30, F20"; #304 F20 (2026-12-20) is a later finding. Updated through the command: removed sdd.from F20; added sdd.decided-by Council 2026-11-30 F20.
+
+Moved out of sdd.decided-by: an agent's finding, not a Council decision (cyber-sdd#304 Q35 O86); the record keeps it. Updated through the command: removed sdd.decided-by Council 2026-11-30 F20.
 
 ## E29
 
@@ -725,6 +729,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#K9; added sdd.from project-spec#R112; added sdd.from project-spec#R13; added sdd.from project-spec#R173; removed sdd.from K9; removed sdd.from R112; removed sdd.from R13; removed sdd.from parent R173; removed sdd.from parent K9.
 
 Cold judge F3 of the 2026-12-20 migration sample: one label is one decision with one date. F20 is the agent's cold-review finding of 2026-11-30, not a Council decision (E28's record: "revised by an agent, cold review 2026-11-30, F20"; this entry: "revised by an agent with evidence, F20"); 2026-12-01 was the date of the separate agent revision from parent R173. The migration wrote the finding under the Council source of its record date; E28 and E46 now carry it as Council 2026-11-30 F20, the one date the records give it. Updated through the command: added sdd.decided-by Council 2026-11-30 F20; removed sdd.decided-by Council 2026-12-01 F20.
+
+Moved out of sdd.decided-by: an agent's finding, not a Council decision (cyber-sdd#304 Q35 O86); the record keeps it. Updated through the command: removed sdd.decided-by Council 2026-11-30 F20.
 
 ## E47
 

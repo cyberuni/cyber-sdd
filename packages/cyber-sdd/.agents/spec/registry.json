@@ -1386,6 +1386,13 @@
 							]
 						},
 						{
+							"list": "sdd.from",
+							"item": "R303",
+							"resolved": [
+								".agents/spec/README.md#R303"
+							]
+						},
+						{
 							"list": "sdd.decided-by",
 							"item": "cyber-sdd#304 {Q31, O77}",
 							"resolved": []
@@ -6996,11 +7003,6 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "UC*",
-							"resolved": []
-						},
-						{
-							"list": "sdd.from",
 							"item": "G6",
 							"resolved": [
 								".agents/spec/README.md#G6"
@@ -7022,11 +7024,6 @@
 				},
 				"R304": {
 					"references": [
-						{
-							"list": "sdd.from",
-							"item": "UC*",
-							"resolved": []
-						},
 						{
 							"list": "sdd.from",
 							"item": "G6",

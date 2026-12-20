@@ -166,6 +166,8 @@ Record before 2026-12-18: (induced, from R105, R117, R248)
 
 Updated through the command: text; added sdd.decided-by cyber-sdd#304 Q31; added sdd.decided-by cyber-sdd#304 O77.
 
+Judge round 37 F8, F9: reworded to the two seats, and R303 added to sdd.from. Updated through the command: text; added sdd.from R303.
+
 ## G11
 
 Record before 2026-12-18: (approved, the Council)
@@ -1134,6 +1136,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 
 Updated through the command: text; added sdd.decided-by cyber-sdd#304 Q31; added sdd.decided-by cyber-sdd#304 O77.
 
+Judge round 37 F5: the Architect boundary (structure and level, not need) lives here, per rung, not narrowed to the implementation set. Updated through the command: text.
+
 ## R116
 
 Record before 2026-12-18: (directed, P27; serves R105)
@@ -1149,6 +1153,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `P29` is named from the dated record: rule d: R117 record: "revised by the Council 2026-12-08". Updated through the command: removed sdd.from P29; added sdd.decided-by Council 2026-12-08 P29.
 
 Updated through the command: text; added sdd.decided-by cyber-sdd#304 Q31; added sdd.decided-by cyber-sdd#304 O77.
+
+Judge round 37 F6: stated once that each controller loads sdd.oracle for the need check, distinct from spec-controller's load for its judge (R247). Updated through the command: text.
 
 ## R230
 
@@ -1385,6 +1391,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `P26` is named from the dated record: rule b: Q77 confirmed P26 on 2026-11-30 (R65 record); conflicting dates 11-30/12-01 resolved to the earliest record that quotes it. The only #289 sighting of P26 is a different, later decision (#289 created 2026-12-16). Updated through the command: removed sdd.from P26; added sdd.decided-by Council 2026-11-30 P26.
 
 Updated through the command: text; added sdd.decided-by cyber-sdd#304 Q31; added sdd.decided-by cyber-sdd#304 O77.
+
+Judge round 37 F2: R303 covers the need check of a raised change or question, not the lens on intent; the sentence now says each. Updated through the command: text.
 
 ## R259
 
@@ -3100,6 +3108,10 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 Created through the command (directed), from UC*, G6, cyber-sdd#304 {Q31, O77}.
 
+Judge round 37 F3, F5, F7, F9, F10: the workflow seat is named by R230's placement; the Architect boundary moved to R105; a controller seat's outcome stays in the controller; one term for the workflow scope, 'what the product is for'; sdd.from drops UC* because the spec's rules (UC*, a use case of the child) do not make it a criterion that serves every use case, and G6 is the goal it serves. Updated through the command: text; removed sdd.from UC*.
+
 ## R304
 
 Created through the command (directed), from UC*, G6, cyber-sdd#304 {Q31, O77}.
+
+Judge round 37 F6, F10: keeps only what is specific to code-controller, the second bar beside sdd.architect; the general load is R117's. sdd.from drops UC*. Updated through the command: text; removed sdd.from UC*.

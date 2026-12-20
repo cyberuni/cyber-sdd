@@ -162,8 +162,8 @@ status (G15), and the plugin developer (A7) a workflow tested alone (G16).
   `declined` (R177), which only the Council sets; a piece's is the impl-judge's pass or fail (R253). Which verdicts
   pass a gate is K9's.
   <!-- ail id: K30; sdd.from: K9, K18, R172, R173, R177, R253, check -->
-- **K31** (induced) Oracle: the cold reviewer, at the workflow, that reviews every feature a change touched against what the product is for, and in a controller, that checks need (R303), by the instructions `sdd.oracle`, and writes no verdict.
-  <!-- ail sdd.from: R105, R117, R248; sdd.decided-by: cyber-sdd#304 {Q31, O77} -->
+- **K31** (induced) Oracle: the cold reviewer that holds two seats, at the workflow (every feature a change touched, against what the product is for) and in a controller (need, R303), by the instructions `sdd.oracle`; it writes no verdict.
+  <!-- ail sdd.from: R105, R117, R248, R303; sdd.decided-by: cyber-sdd#304 {Q31, O77} -->
 
 ## Goals
 
@@ -975,12 +975,12 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
 
 #### Judges and the Oracle
 
-- **R105** (approved) The Oracle sits at the workflow level and reviews every feature the change touched, across the spec set and the implementation set, against what the product is for; it also sits in each controller, where it checks need (R303). The Architect stays per rung, and checks the structure within one set against the architecture. What either finds wrong is reconciled: the Oracle's findings by the workflow (R116), the Architect's by its controller. They keep to the change's scope: it is charged only with what it caused (R13), and a wider improvement they see is proposed apart from the change. The Oracle never writes a verdict (R116). At the implementation rung the Architect also plans how the code is split: see R189, R190, and the implementation controller's functional spec.
+- **R105** (approved) The Oracle sits at the workflow level and reviews every feature the change touched, across the spec set and the implementation set, against what the product is for; it also sits in each controller, where it checks need (R303). The Architect stays per rung, and checks the structure within one set against the architecture; it keeps structure and level, not need, which the Oracle's check decides (R303). What either finds wrong is reconciled: the Oracle's findings by the workflow (R116), the Architect's by its controller. They keep to the change's scope: it is charged only with what it caused (R13), and a wider improvement they see is proposed apart from the change. The Oracle never writes a verdict (R116). At the implementation rung the Architect also plans how the code is split: see R189, R190, and the implementation controller's functional spec.
   <!-- ail sdd.from: R230, UC*, G6, G13; sdd.decided-by: Council 2026-11-30 {P27, P33, Q74}, cyber-sdd#304 {Q31, O77} -->
 - R116 (directed) The Oracle never writes a verdict. Its findings go back through the workflow as
   reconcile work, or to the Council when a settled statement is involved (R53).
   <!-- ail id: R116; sdd.decided-by: Council 2026-11-30 P27; sdd.serves: R105 -->
-- **R117** (directed) The Oracle's instructions are the reference `sdd.oracle`, which the workflow loads, and a controller loads for the need check (R303, R304), and a repository or user may add to.
+- **R117** (directed) The Oracle's instructions are the reference `sdd.oracle`, which the workflow loads, and each controller loads for the need check (R303), and a repository or user may add to. `spec-controller`'s load of it for its cold spec judge (R247) is a separate load.
   <!-- ail sdd.decided-by: Council 2026-12-08 {Q186, O231, P29}, cyber-sdd#304 {Q31, O77}; sdd.serves: R105 -->
 - **R230** (directed) A workflow runs only the actors a criterion places at it: `implement-workflow` runs the Oracle that R105 places at the workflow, and a workflow at which no criterion places an Oracle runs none. This is the workflow seat only; a controller's Oracle seat is R303's.
   <!-- ail sdd.from: UC*, G6; sdd.decided-by: Council 2026-12-09 Q218, cyber-sdd#304 {Q31, O77} -->
@@ -1008,10 +1008,10 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   <!-- ail id: R253; sdd.from: R69, R246, R249, UC14 -->
 - R256 (directed) C4, V7: the root design spec of a plugin names its skills, settings, references and files, because repositories type these names to call, customize or find its work. The departure covers the plugin's skills and their steps, such as `spec-controller`'s Write and `code-controller`'s Architect; its settings, such as `flakyReruns`, `sdd.controllers`, and `sdd.delegation`; its references and their defaults, `sdd.builder.<set>[.<variant>]`, `sdd.oracle`, and `sdd.architect`; and its artifact files, `realization.md` and `verdicts.md`. The spec judge does not fail these names under C4 or V7.
   <!-- ail id: R256; sdd.decided-by: Council 2026-12-13 {Q8, O15}; sdd.serves: R252, R250 -->
-- **R303** (directed) In every seat the Oracle holds, each change it is asked to make or propose, and each question bound for the Council, first passes the Oracle's need check: what does it serve, which use case, goal, or words of the Council? With no answer, the change is not made and the question is not asked. If its only evidence is a defect, or one result of a defect, the defect is fixed instead. A question that is one case of a more general rule is asked about the rule. The Oracle holds two seats, with different scopes: in a controller (`spec-controller`, `code-controller`, and a domain plugin's controllers) it judges need against that controller's artifact set; in a workflow (`implement-workflow` and the others) it judges need against the feature, or the project as a whole. The Architect keeps the structure and level within the implementation set (R105), and does not decide whether a need is real.
-  <!-- ail sdd.from: UC*, G6; sdd.decided-by: cyber-sdd#304 {Q31, O77}; sdd.serves: R105 -->
-- **R304** (directed) `code-controller` loads `sdd.oracle` for the need check (R303), alongside `sdd.architect`, so that its Oracle seat and its Architect seat each read their own bar (R245).
-  <!-- ail sdd.from: UC*, G6; sdd.decided-by: cyber-sdd#304 {Q31, O77}; sdd.serves: R303 -->
+- **R303** (directed) In every seat the Oracle holds, each change it is asked to make or propose, and each question bound for the Council, first passes the Oracle's need check: what does it serve, which use case, goal, or words of the Council? With no answer, the change is not made and the question is not asked. If its only evidence is a defect, or one result of a defect, the defect is fixed instead. A question that is one case of a more general rule is asked about the rule. In a controller seat, a change not made or a question not asked stays in the controller, and the defect is fixed there; it does not go back through the workflow as reconcile work. The Oracle holds two seats, with different scopes: in a controller (`spec-controller`, `code-controller`, and a domain plugin's controllers) it judges need against that controller's artifact set; in a workflow where a criterion places the Oracle (R230) it judges need against what the product is for.
+  <!-- ail sdd.from: G6; sdd.decided-by: cyber-sdd#304 {Q31, O77}; sdd.serves: R105 -->
+- **R304** (directed) `code-controller` reads `sdd.oracle` beside `sdd.architect`, so that its Oracle seat and its Architect seat each read their own bar (R245).
+  <!-- ail sdd.from: G6; sdd.decided-by: cyber-sdd#304 {Q31, O77}; sdd.serves: R303 -->
 
 #### Entry point and workflows
 
@@ -1178,7 +1178,7 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   no work. A stubbed eval case checks only which calls the workflow makes and in what order, never a file effect a
   controller would have had; whether the work comes out right is tested in cases that run the real controllers.
   <!-- ail id: R244; sdd.from: UC17.1, G16; sdd.decided-by: Council 2026-12-11 {Q259, O420}; sdd.serves: R213 -->
-- **R255** (directed) Each controller's Reconcile returns each statement of its rung that contradicts another statement of the rung or of another rung, with the change it made or the conflict it returns for the Council (R53); that is reconcile work, not the gate (K9), except that the fresh review of the implementation set is R246's judge. Whether the rung's use cases and criteria still serve its intent is the Oracle's lens (R105), at the workflow and in the controller's need check (R303), not the controller's own judgment.
+- **R255** (directed) Each controller's Reconcile returns each statement of its rung that contradicts another statement of the rung or of another rung, with the change it made or the conflict it returns for the Council (R53); that is reconcile work, not the gate (K9), except that the fresh review of the implementation set is R246's judge. Whether the rung's use cases and criteria still serve its intent is the Oracle's lens (R105); a change or question the controller would raise passes the Oracle's need check first (R303), not the controller's own judgment.
   <!-- ail sdd.from: UC*, G2, G3; sdd.decided-by: Council 2026-11-30 {Q77, P26}, Council 2026-12-13 {O8, P2}, cyber-sdd#304 {Q31, O77} -->
 - R259 (induced)
   a layer of a reference that cannot be read is passed over, the next layer that loads answers, and the plugin's

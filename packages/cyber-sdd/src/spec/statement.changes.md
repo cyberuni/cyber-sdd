@@ -16,6 +16,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R199; added sdd.from project-spec#R279; added sdd.from project-spec#R280; removed sdd.from parent R199; removed sdd.from parent R279; removed sdd.from parent R280; imports entry project-spec.
 
+Unit 9f (2026-12-20): the reader reads the bold form and the old form, the annotation id optional (parent R199, R280, R281; spec-integrity R532, R546); the stale id and bare-label wording revised. Updated through the command: text; added sdd.from spec-integrity#R546; imports entry spec-integrity.
+
 ## E2
 
 Record before 2026-12-18: (induced, from parent K2, R55, R279)
@@ -70,6 +72,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 Record before 2026-12-18: (assumed)
 
+Unit 9f (2026-12-20): the reader reads the bold form and the old form, the annotation id optional (parent R199, R280, R281; spec-integrity R532, R546); the stale id and bare-label wording revised. Updated through the command: text.
+
 ## E11
 
 Record before 2026-12-18: (assumed)
@@ -98,6 +102,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Update
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R280; removed sdd.from parent R280.
 
+Unit 9f (2026-12-20): the reader reads the bold form and the old form, the annotation id optional (parent R199, R280, R281; spec-integrity R532, R546); the stale id and bare-label wording revised. Updated through the command: text.
+
 ## E15
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q64 O178, cyber-sdd#289 Q74 O203, parent R280)
@@ -105,6 +111,8 @@ Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q64 O178, cyber-
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q64 O178; removed sdd.from cyber-sdd#289 Q74 O203; added sdd.decided-by cyber-sdd#289 Q64; added sdd.decided-by cyber-sdd#289 O178; added sdd.decided-by cyber-sdd#289 Q74; added sdd.decided-by cyber-sdd#289 O203.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R280; removed sdd.from parent R280.
+
+Unit 9f (2026-12-20): the reader reads the bold form and the old form, the annotation id optional (parent R199, R280, R281; spec-integrity R532, R546); the stale id and bare-label wording revised. Updated through the command: text.
 
 ## E16
 
@@ -122,6 +130,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Update
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R281; removed sdd.from parent R281.
 
+Unit 9f (2026-12-20): the reader reads the bold form and the old form, the annotation id optional (parent R199, R280, R281; spec-integrity R532, R546); the stale id and bare-label wording revised. Updated through the command: text.
+
 ## E18
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 P25, cyber-agentkit#737, parent R289)
@@ -137,6 +147,8 @@ Record before 2026-12-18: (assumed, from parent R280)
 Source: spec-integrity R405, R406, R501, R502, unit 3 of its build: the keys `sdd.decided-by` (E29) and `sdd.removing` (E30) are added to those E19 allows; a mistyped key is still refused.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R280; removed sdd.from parent R280.
+
+Unit 9f (2026-12-20): the reader reads the bold form and the old form, the annotation id optional (parent R199, R280, R281; spec-integrity R532, R546); the stale id and bare-label wording revised. Updated through the command: text.
 
 ## E20
 
@@ -155,6 +167,8 @@ Record before 2026-12-18: (directed, the Council 2026-12-17, cyber-sdd#289 Q74 O
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q74 O203; removed sdd.from cyber-sdd#289 Q86 O216; removed sdd.from cyber-sdd#289 J244 J254; removed sdd.from cyber-sdd#289 J263; added sdd.decided-by cyber-sdd#289 Q74; added sdd.decided-by cyber-sdd#289 O203; added sdd.decided-by cyber-sdd#289 Q86; added sdd.decided-by cyber-sdd#289 O216; added sdd.decided-by cyber-sdd#289 J244; added sdd.decided-by cyber-sdd#289 J254; added sdd.decided-by cyber-sdd#289 J263.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R199; added sdd.from project-spec#R280; removed sdd.from parent R199; removed sdd.from parent R280.
+
+Unit 9f (2026-12-20): the reader reads the bold form and the old form, the annotation id optional (parent R199, R280, R281; spec-integrity R532, R546); the stale id and bare-label wording revised. Updated through the command: text.
 
 ## E22
 
@@ -179,6 +193,8 @@ Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q120 O304, paren
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q120 O304; added sdd.decided-by cyber-sdd#289 Q120; added sdd.decided-by cyber-sdd#289 O304.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R199; removed sdd.from parent R199.
+
+Unit 9f (2026-12-20): the reader reads the bold form and the old form, the annotation id optional (parent R199, R280, R281; spec-integrity R532, R546); the stale id and bare-label wording revised. Updated through the command: text.
 
 ## E25
 
@@ -213,3 +229,7 @@ Source: spec-integrity R501, R502, R512, R518 (approved by the Council), unit 3 
 ## E30
 
 Source: spec-integrity R405, R406, R411 (approved by the Council), unit 3 of its build: the statement form takes `sdd.removing`. Induced from `src/spec/statement.ts`, with its tests `E30`. The criteria give the mark's name and say it is not a state, and give no form for its value; the reader keeps one value as written, as for `sdd.why`, and refuses an empty one, so the form fixes no value the Council has not set. The command that sets and clears the mark is a later unit's.
+
+## E31
+
+Unit 9f (2026-12-20): the reader reads the bold form and the old form, the annotation id optional (parent R199, R280, R281; spec-integrity R532, R546).

@@ -2786,6 +2786,10 @@ Placed by the agent, induced from `src/spec/statement.ts`, when it gave R199 its
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from statement; removed sdd.from src/spec/statement.ts.
 
+Build 9 unit 9f (2026-12-20): the edge gained `statement.test.ts#E31`, the criterion that a bold ID and a bare one read the same statement. Edge line written by hand.
+
+Updated through the command: added sdd.decided-by Council 2026-12-20 CQ4; added sdd.decided-by Council 2026-12-20 O68.
+
 ## R199.2
 
 Placed by the agent, induced from `src/spec/statement.ts`, when it gave R199 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): statement UC2 holds the criteria its tests name, which the functional specs cite as serving R199.
@@ -2863,6 +2867,10 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 Placed by the agent, induced from `src/spec/statement.ts`, when it gave R280 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): statement UC1 holds the criteria its tests name, which the functional specs cite as serving R280.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from statement; removed sdd.from src/spec/statement.ts.
+
+Build 9 unit 9f (2026-12-20): the edge gained `statement.test.ts#E31`, the criterion that a statement reads with no `id` in its annotation. Edge line written by hand.
+
+Updated through the command: added sdd.decided-by Council 2026-12-20 CQ4; added sdd.decided-by Council 2026-12-20 O68.
 
 ## R280.2
 

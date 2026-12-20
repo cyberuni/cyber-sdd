@@ -1520,7 +1520,7 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
   <!-- ail id: R546.1; sdd.from: R546, ../../../src/spec/labels.ts -->
 - R546.2 (induced) `integrity.ts` -> `labels.ts`: [labels UC1](../../../src/spec/labels.spec.md#uc1--read-the-labels-of-a-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E5`.
   <!-- ail id: R546.2; sdd.from: R546, ../../../src/spec/labels.ts; sdd.decided-by: Council 2026-12-20 {CQ4, O68} -->
-- R546.3 (induced) Council -> `validate.ts`: [validate UC1](../../../src/spec/validate.spec.md#uc1--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E4`.
+- R546.3 (induced) Council -> `validate.ts`: [validate UC1](../../../src/spec/validate.spec.md#uc1--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E4`, `src/spec/validate.test.ts#E24`.
   <!-- ail id: R546.3; sdd.from: R546, ../../../src/spec/validate.ts; sdd.decided-by: Council 2026-12-20 {CQ4, O68} -->
 
 ## Untraced

@@ -111,6 +111,10 @@ describe('the findings of the spec reference graph for one file (spec-integrity 
 		expect(run('.agents/spec/kid/README.md').failures).toEqual([])
 		const grouped = `${OPT}# T\n\n## Use cases\n\n### UC1 — A (A1)\n\n## Criteria\n\n### UC1\n\n- R1 (directed) x.\n  <!-- ail id: R1 -->\n`
 		expect(run(DESIGN, grouped).failures).toEqual([])
+		const bold = `${OPT}# T\n\n## Use cases\n\n### **UC1** (directed) — A (A1)\n  <!-- ail -->\n\n## Criteria\n\n### UC1\n\n- **R1** (directed) x.\n  <!-- ail -->\n`
+		expect(run(DESIGN, bold).failures).toEqual([])
+		const twiceBold = `${OPT}# T\n\n- **R1** (directed) x.\n  <!-- ail -->\n- R1 (directed) y.\n  <!-- ail id: R1 -->\n`
+		expect(run(DESIGN, twiceBold).failures.map((f) => f.kind)).toEqual(['duplicate-id', 'duplicate-id'])
 		const edges = `${OPT}# T\n\n| Edge | Call |\n| --- | --- |\n| E1 | Ask |\n\n- E1 (directed) x.\n  <!-- ail id: E1 -->\n`
 		expect(run(FN, edges).failures).toEqual([])
 	})

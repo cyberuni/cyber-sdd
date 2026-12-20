@@ -7023,3 +7023,5 @@ The Architect of 2026-12-20: the decision this edge carries out is recorded in i
 Induced by the Architect of 2026-12-20, from R546 and root R199 (a use case heading is `### **UC<n>** (state) — title (actors)`, and the bare criteria group heading `### UC<n>` is a citation that V5 reads): the edge into `validate.ts`, whose V4 reads the bold heading and V5 the bare group heading. The test is `validate.test.ts#E4`, which the Builder revises, and the Builder adds the V5 test here. Edge line written by hand.
 
 The Architect of 2026-12-20: the decision this edge carries out is recorded in its annotation. Updated through the command: added sdd.decided-by Council 2026-12-20 CQ4; added sdd.decided-by Council 2026-12-20 O68.
+
+Build 9 unit 9f (2026-12-20): the edge gained `validate.test.ts#E24`, the criterion that V4 reads a use case heading with its bold ID and that a bare group heading under Criteria cites. Edge line written by hand.

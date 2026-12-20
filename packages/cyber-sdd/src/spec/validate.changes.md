@@ -38,11 +38,15 @@ Record before 2026-12-18: (induced, from `spec-controller` skill V4)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#V4; removed sdd.from skills/spec-controller/SKILL.md V4.
 
+Unit 9f (2026-12-20): the reader accepts the bold form and the form before, the annotation id optional; a group heading under Criteria is a citation (parent R199, R280; spec-integrity R532, R546). Updated through the command: text.
+
 ## E5
 
 Record before 2026-12-18: (induced, from `spec-controller` skill V5)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#V5; removed sdd.from skills/spec-controller/SKILL.md V5.
+
+Unit 9f (2026-12-20): the reader accepts the bold form and the form before, the annotation id optional; a group heading under Criteria is a citation (parent R199, R280; spec-integrity R532, R546). Updated through the command: text.
 
 ## E6
 
@@ -148,11 +152,15 @@ Record before 2026-12-18: (directed, the Council 2026-12-09, Q232 O361; revised 
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q232 O361` is named from the dated record: Council 2026-12-09 (record entry of this statement). Updated through the command: removed sdd.from Q232 O361; removed sdd.from cyber-sdd#289 Q74 O203; added sdd.decided-by Council 2026-12-09 Q232; added sdd.decided-by Council 2026-12-09 O361; added sdd.decided-by cyber-sdd#289 Q74; added sdd.decided-by cyber-sdd#289 O203.
 
+Unit 9f (2026-12-20): the reader accepts the bold form and the form before, the annotation id optional; a group heading under Criteria is a citation (parent R199, R280; spec-integrity R532, R546). Updated through the command: text.
+
 ## E25
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q232 O361)
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q232 O361` is named from the dated record: Council 2026-12-09 (record entry of this statement). Updated through the command: removed sdd.from Q232 O361; added sdd.decided-by Council 2026-12-09 Q232; added sdd.decided-by Council 2026-12-09 O361.
+
+Unit 9f (2026-12-20): the reader accepts the bold form and the form before, the annotation id optional; a group heading under Criteria is a citation (parent R199, R280; spec-integrity R532, R546). Updated through the command: text.
 
 ## E26
 

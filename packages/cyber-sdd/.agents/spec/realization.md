@@ -571,8 +571,8 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 
 ## R199
 
-- R199.1 (induced) spec -> script `src/spec`: [statement UC1](../../src/spec/statement.spec.md#uc1--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E1`, `src/spec/statement.test.ts#E7`, `src/spec/statement.test.ts#E14`, `src/spec/statement.test.ts#E21`, `src/spec/statement.test.ts#E23`, `src/spec/statement.test.ts#E24`.
-  <!-- ail id: R199.1; sdd.from: statement -->
+- R199.1 (induced) spec -> script `src/spec`: [statement UC1](../../src/spec/statement.spec.md#uc1--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E1`, `src/spec/statement.test.ts#E7`, `src/spec/statement.test.ts#E14`, `src/spec/statement.test.ts#E21`, `src/spec/statement.test.ts#E23`, `src/spec/statement.test.ts#E24`, `src/spec/statement.test.ts#E31`.
+  <!-- ail id: R199.1; sdd.from: statement; sdd.decided-by: Council 2026-12-20 {CQ4, O68} -->
 - R199.2 (induced) spec -> script `src/spec`: [statement UC2](../../src/spec/statement.spec.md#uc2--lint-a-spec-file-a1). Tests: vitest tests `src/spec/statement.test.ts#E9`.
   <!-- ail id: R199.2; sdd.from: statement -->
 - R199.3 (induced) spec -> script `src/spec`: [migrate UC2](../../src/spec/migrate.spec.md#uc2--rewrite-every-spec-in-one-pass-a1-a2). Tests: vitest tests `src/spec/migrate.test.ts#E17`, `src/spec/migrate.test.ts#E19`, `src/spec/migrate.test.ts#E21`, `src/spec/migrate.test.ts#E29`, `src/spec/migrate.test.ts#E36`.
@@ -603,8 +603,8 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 
 ## R280
 
-- R280.1 (induced) spec -> script `src/spec`: [statement UC1](../../src/spec/statement.spec.md#uc1--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E1`, `src/spec/statement.test.ts#E14`, `src/spec/statement.test.ts#E15`, `src/spec/statement.test.ts#E19`, `src/spec/statement.test.ts#E21`, `src/spec/statement.test.ts#E22`, `src/spec/statement.test.ts#E23`.
-  <!-- ail id: R280.1; sdd.from: statement -->
+- R280.1 (induced) spec -> script `src/spec`: [statement UC1](../../src/spec/statement.spec.md#uc1--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E1`, `src/spec/statement.test.ts#E14`, `src/spec/statement.test.ts#E15`, `src/spec/statement.test.ts#E19`, `src/spec/statement.test.ts#E21`, `src/spec/statement.test.ts#E22`, `src/spec/statement.test.ts#E23`, `src/spec/statement.test.ts#E31`.
+  <!-- ail id: R280.1; sdd.from: statement; sdd.decided-by: Council 2026-12-20 {CQ4, O68} -->
 - R280.2 (induced) spec -> script `src/spec`: [migrate UC2](../../src/spec/migrate.spec.md#uc2--rewrite-every-spec-in-one-pass-a1-a2). Tests: vitest tests `src/spec/migrate.test.ts#E4`, `src/spec/migrate.test.ts#E8`.
   <!-- ail id: R280.2; sdd.from: migrate -->
 - R280.3 (induced) spec -> script `src/spec`: [ids UC1](../../src/spec/ids.spec.md#uc1--take-the-next-id-for-a-prefix-a1). Tests: vitest tests `src/spec/ids.test.ts#E9`.

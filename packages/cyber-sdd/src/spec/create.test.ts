@@ -170,6 +170,37 @@ describe('create a statement through the spec reference graph (spec-integrity UC
 		expect(make({ section: 'UC28', prefix: 'R', from: ['R1'] })).toMatchObject({ created: true, id: 'R5' })
 		expect(checkProject(root).failures).toEqual([])
 	})
+	it('E21: with bold IDs and no id in the annotations, a section named by a use case ID that two headings carry is the criteria group for a criterion and the use case for its extension (R303, R540)', () => {
+		const design = [
+			'---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n## Use cases\n',
+			'### **UC27** (approved) — Remove a spec file (A1)\n  <!-- ail -->\n',
+			'- **Trigger:** an agent removes a file.\n',
+			'- **Extensions:**\n',
+			'  - **UC27.1** (induced) one.\n    <!-- ail sdd.from: R1 -->\n',
+			'  - **UC27.2** (induced) two.\n    <!-- ail sdd.from: R1 -->\n\n',
+			'## Criteria\n\n### UC27\n\n',
+			stmt('R1'),
+			stmt('R2'),
+			'\n### UC28\n\n',
+			stmt('R3'),
+		].join('')
+		put(DESIGN, design)
+		const r = make({ section: 'UC27', prefix: 'R', from: ['R1'] })
+		expect(r).toMatchObject({ created: true, id: 'R4' })
+		const text = get(DESIGN)
+		expect(text.indexOf('- R4 (induced) new text.')).toBeGreaterThan(text.indexOf('- R2 (directed)'))
+		expect(text.indexOf('- R4 (induced) new text.')).toBeLessThan(text.indexOf('### UC28'))
+		expect(text.indexOf('- R4 (induced) new text.')).toBeGreaterThan(text.indexOf('## Criteria'))
+		// The extension of the use case goes under the use case's heading, after the last extension.
+		const e = make({ section: 'UC27', prefix: 'UC27', from: ['R1'] })
+		expect(e).toMatchObject({ created: true, id: 'UC27.3' })
+		const after = get(DESIGN)
+		expect(after.indexOf('- UC27.3 (induced)')).toBeGreaterThan(after.indexOf('- **UC27.2** (induced)'))
+		expect(after.indexOf('- UC27.3 (induced)')).toBeLessThan(after.indexOf('## Criteria'))
+		// A section only one heading carries is taken as before.
+		expect(make({ section: 'UC28', prefix: 'R', from: ['R1'] })).toMatchObject({ created: true, id: 'R5' })
+		expect(checkProject(root).failures).toEqual([])
+	})
 	it('E10: a spec file or a section that does not exist is refused and named', () => {
 		expect(refused({ section: 'Nowhere' }).message).toContain('has no section Nowhere')
 		expect(refused({}, 'src/nope.spec.md').message).toContain('no spec file at')

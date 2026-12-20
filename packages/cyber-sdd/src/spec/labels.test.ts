@@ -13,6 +13,23 @@ describe('the labels a file declares (R532, R533, R534)', () => {
 			'# T\n\n## E07 — a finding\n\n| ID | Text |\n|---|---|\n| E08 | x |\n\n- E09: x\n- **E10** x\n- **E11:** x\n- `E12` x\n'
 		expect(declaredLabels(text)).toEqual(['E07', 'E08', 'E09', 'E10', 'E11', 'E12'])
 	})
+	it('E2: a bold label declares at a heading of any level, a list item, a paragraph, and a table cell, and a statement needs no id annotation', () => {
+		const text =
+			'<!-- ail 1.0 -->\n\n# T\n\n## **UC1** (approved) — T (A1)\n\n### **UC2** (induced) — U (A1)\n\n- **E1** (induced) a\n- **E2** (induced) b\n  <!-- ail sdd.from: x -->\n\n**E3.** text\n\n| **E4** | x |\n'
+		expect(declaredLabels(text)).toEqual(['UC1', 'UC2', 'E1', 'E2', 'E3', 'E4'])
+		// a spec with no `id` anywhere declares each item once through declaredItems
+		const items = declaredItems(text, 'a.md')
+		expect([...(items?.keys() ?? [])]).toEqual(['UC1', 'UC2', 'E1', 'E2', 'E3', 'E4'])
+		for (const n of items?.values() ?? []) expect(n.count).toBe(1)
+	})
+	it('E2: a bare list item label still declares until the migration, and a group heading under Criteria declares nothing', () => {
+		expect(declaredLabels('- E1 (induced) a\n  <!-- ail id: E1 -->\n')).toEqual(['E1'])
+		const text =
+			'# T\n\n## Use cases\n\n### **UC18** (approved) — T (A1)\n\n## Criteria\n\n### UC18\n\n- R1 a\n\n#### UC19\n\n## Other\n\n### UC20\n'
+		expect(declaredLabels(text)).toEqual(['UC18', 'R1', 'UC20'])
+		const old = '## Use cases\n\n### UC18 (approved) — T (A1)\n\n## Criteria\n\n### UC18\n'
+		expect(declaredLabels(old)).toEqual(['UC18'])
+	})
 	it('E3: a paragraph that starts with a bold label declares, and an inline label does not', () => {
 		expect(declaredLabels('**E07.** text\n\nsee E08 here\n\nE09 bare paragraph\n')).toEqual(['E07'])
 		expect(declaredLabels('first\n**E07** continues the paragraph\n')).toEqual([])

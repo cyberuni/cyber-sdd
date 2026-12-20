@@ -1,6 +1,7 @@
-// The statement of parent R199 (statement.spec.md): the line `- <ID> (<state>) <text>` and the `ail` annotation under
-// it, `<!-- ail id: <ID>; sdd.from: <sources>; sdd.serves: <IDs>; sdd.why: <reason> -->`, their parse, the writing of an
-// annotation, and the lint of a file. It is the one reader of the form; no tool reads the old form (parent R283).
+// The statement of parent R199 (statement.spec.md): the line `- **<ID>** (<state>) <text>` and the `ail` annotation under
+// it, `<!-- ail sdd.from: <sources>; sdd.serves: <IDs>; sdd.why: <reason> -->`, their parse, the writing of an
+// annotation, and the lint of a file. It is the one reader of the form. Until the specs are migrated (parent R283) it also
+// reads the form before, a bare `<ID>` and an `id` as the first key of the annotation (E15, E31).
 import { isMap, parse, parseDocument } from 'yaml'
 import { type Doc, ID, isAnnotationComment, isAnnotationLine, read } from './markdown.js'
 
@@ -89,8 +90,10 @@ export type Parsed =
 	  }
 	| { ok: false; id: string; reason: Reason; message: string }
 
-const start = new RegExp(`^(\\s*)[-*+]\\s+(${ID})(?=\\s|$)(.*)$`)
-const fieldStart = new RegExp(`^(\\s*)[-*+]\\s+(${FIELDS.join('|')})(?= \\()(.*)$`)
+/** The ID of a line, in bold or bare (E31): `**E65**` or `E65`, followed by a space or the end of the line. */
+const LEAD = `(?:\\*\\*(?<bold>${ID})\\*\\*|(?<bare>${ID}))`
+const start = new RegExp(`^(?<indent>\\s*)[-*+]\\s+${LEAD}(?=\\s|$)(?<rest>.*)$`)
+const fieldStart = new RegExp(`^(?<indent>\\s*)[-*+]\\s+(?<field>${FIELDS.join('|')})(?= \\()(?<rest>.*)$`)
 /**
  * A line with a state and no ID that opens with it: `(<state>) <text>`, bare or as a list item (E23). A colon after the
  * state counts as the opening too, so lint reports `(<state>): <text>` as a malformed line and `parseStatement` has a
@@ -102,13 +105,13 @@ const stateStart = new RegExp(`^(\\s*)(?:[-*+]\\s+)?(?=\\((?:${STATES.join('|')}
  * An extension written as `- UC<n>.<m>: <text>`, with a colon where its state belongs. It has no state of its own,
  * which R199 requires of every ID line, so it is refused (E7).
  */
-const extensionStart = /^(\s*)[-*+]\s+(UC\d+\.\d+)(?=:\s)(.*)$/
+const extensionStart = /^(?<indent>\s*)[-*+]\s+(?<bare>UC\d+\.\d+)(?=:\s)(?<rest>.*)$/
 
 /** Whether a line opens a statement: a list item that starts with an ID. */
 export const isStatementLine = (line: string): boolean => start.test(line) || extensionStart.test(line)
 
 /** A use case's heading, `### UC<n> (<state>) — <title> (<actor IDs>)`, which is a statement (K1, R199). */
-const headingStart = /^(#{1,6})\s+(UC\d+)(?= \()(.*)$/
+const headingStart = /^(?<hashes>#{1,6})\s+(?:\*\*(?<bold>UC\d+)\*\*|(?<bare>UC\d+))(?= \()(?<rest>.*)$/
 
 /** Whether a line is a use-case heading that carries a state (E24). */
 export const isHeadingStatement = (line: string): boolean => headingStart.test(line)
@@ -328,9 +331,9 @@ export function parseStatement(line: string, annotation?: string): Parsed {
 	const b = s || f ? undefined : stateStart.exec(line)
 	if (!s && !f && !b) throw new Error(`not a statement line: ${line}`)
 	const heading = headingStart.test(line)
-	const id = s ? (s[2] as string) : undefined
-	const label = (id ?? (f ? (f[2] as string) : 'the line')) as string
-	const rest = b ? ` ${line.slice(line.indexOf('('))}` : (((s ?? f) as RegExpExecArray)[3] as string)
+	const id = s ? ((s.groups?.bold ?? s.groups?.bare) as string) : undefined
+	const label = (id ?? (f ? (f.groups?.field as string) : 'the line')) as string
+	const rest = b ? ` ${line.slice(line.indexOf('('))}` : (((s ?? f) as RegExpExecArray).groups?.rest as string)
 	const bad = (reason: Reason, message: string): Parsed => ({ ok: false, id: label, reason, message })
 	if (!rest.startsWith(' (')) return bad('no-state', `${label} has no (<state>) after its ID`)
 	const close = closeOf(rest)
@@ -368,8 +371,9 @@ export function parseStatement(line: string, annotation?: string): Parsed {
 	const a = readAnnotation(annotation)
 	if (!a.ok) return bad(a.reason, `${label}: ${a.message}`)
 	if (heading && !/^—\s/.test(text)) return bad('no-text', `${label} has no title after its state`)
-	if (id !== undefined && (a.keys[0] !== 'id' || a.annotation.id !== id))
-		return bad('bad-id', `${id}: the annotation's first key is id, and it is ${id}`)
+	// The annotation of the form before carries `id`, first and equal to the line's ID; the bold label needs none (E15).
+	if (id !== undefined && a.keys.includes('id') && (a.keys[0] !== 'id' || a.annotation.id !== id))
+		return bad('bad-id', `${id}: when the annotation has an id, it is the first key, and it is ${id}`)
 	if (id === undefined && a.keys.includes('id'))
 		return bad(
 			'bad-id',

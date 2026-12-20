@@ -18,6 +18,7 @@ import {
 	read,
 	section,
 	specFile,
+	unbold,
 } from './markdown.js'
 import { readProject } from './reading.js'
 import { entryKind, predatesMigration, recordFileOf, sectionHeading } from './record.js'
@@ -175,7 +176,7 @@ function useCases(s: Spec): { heading: number; id: string; title: string; end: n
 		const next = s.doc.headings.find((x) => x.line > h.line && x.level <= 3)
 		return {
 			heading: h.line,
-			id: /^(UC\d+)\b/.exec(h.text)?.[1] ?? '',
+			id: /^(UC\d+)\b/.exec(unbold(h.text))?.[1] ?? '',
 			title: h.text,
 			end: next ? next.line - 1 : s.doc.lines.length,
 		}
@@ -248,11 +249,11 @@ function heldBy(file: string): {
 		const h = headingAt.get(i)
 		if (h) {
 			heading = h.text
-			useCase = /^(UC\d+)\b/.exec(h.text)?.[1] ?? (h.level <= 3 ? undefined : useCase)
+			useCase = /^(UC\d+)\b/.exec(unbold(h.text))?.[1] ?? (h.level <= 3 ? undefined : useCase)
 		}
 		if (doc.skip[i]) return
 		if (isHeadingStatement(line)) {
-			const uc = /^#+\s+(UC\d+)/.exec(line)?.[1]
+			const uc = /^#+\s+\*{0,2}(UC\d+)/.exec(line)?.[1]
 			if (uc) useCases.add(uc)
 		} else if (isStatementLine(line)) {
 			const id = leadingId(line.replace(/^\s*[-*+]\s+/, ''))
@@ -334,7 +335,7 @@ function v2(s: Spec): Check {
 	const uc = s.sec('Use cases')
 	if (uc) {
 		for (const h of s.doc.headings.filter((x) => x.level === 3 && x.line > uc.from && x.line <= uc.to)) {
-			if (!/^UC\d+\b/.test(h.text))
+			if (!/^UC\d+\b/.test(unbold(h.text)))
 				f.push({ line: h.line, message: `Use cases: heading does not start with its ID: ${h.text.slice(0, 50)}` })
 		}
 	}
@@ -378,7 +379,7 @@ function ownIds(s: Spec): Defined[] {
 	for (const u of useCases(s)) {
 		add(u.id, u.heading)
 		for (let i = u.heading; i < u.end; i++) {
-			const m = /^\s+[-*+]\s+(UC\d+\.\d+)\b/.exec(s.doc.lines[i] as string)
+			const m = /^\s+[-*+]\s+\*{0,2}(UC\d+\.\d+)\b/.exec(s.doc.lines[i] as string)
 			if (m && !s.doc.skip[i]) add(m[1], i + 1)
 		}
 	}
@@ -448,9 +449,9 @@ function v4(s: Spec): Check {
 	const dg = s.sec('Decision graph')
 	const g = dg ? graph(s.doc, dg) : undefined
 	for (const u of useCases(s)) {
-		const m = UC_TITLE.exec(u.title)
+		const m = UC_TITLE.exec(unbold(u.title))
 		if (!m)
-			f.push({ line: u.heading, message: `heading is not "### UCn (<state>) — <title> (<actor IDs>)": ${u.title}` })
+			f.push({ line: u.heading, message: `heading is not "### **UCn** (<state>) — <title> (<actor IDs>)": ${u.title}` })
 		else if (!(m[3] as string).split(',').every((a) => /^A\d+(\.\d+)?$/.test(a.trim())))
 			f.push({ line: u.heading, message: `${m[1]}: actor IDs are not A<n> or A<n>.<m>: ${m[3]}` })
 		const body = s.doc.lines.slice(u.heading, u.end)
@@ -525,7 +526,7 @@ function v5(s: Spec): Check {
 		for (const h of under.filter((x) => x.line < line).reverse()) {
 			if (h.level >= level) continue
 			level = h.level
-			const m = /^(UC(?:\d+(?:\.\d+)?|\*))(?![\w.])/.exec(h.text)
+			const m = /^(UC(?:\d+(?:\.\d+)?|\*))(?![\w.])/.exec(unbold(h.text))
 			if (m) return m[1]
 		}
 		return undefined

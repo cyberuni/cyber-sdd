@@ -64,6 +64,16 @@ describe('statement lines and their annotations (R199)', () => {
 			decidedBy: [],
 			serves: [],
 		})
+		// the bold ID, with no `id` in the annotation, reads the same statement
+		expect(ok('- **R12** (induced) the text of it.', '<!-- ail sdd.from: UC1, parent K2 -->')).toEqual({
+			ok: true,
+			id: 'R12',
+			state: 'induced',
+			text: 'the text of it.',
+			from: ['UC1', 'parent K2'],
+			decidedBy: [],
+			serves: [],
+		})
 		expect(ok('  - UC1.1 (assumed) an extension', '<!-- ail id: UC1.1 -->')).toMatchObject({ id: 'UC1.1' })
 		expect(ok('- R102.7 (induced) code -> script', '<!-- ail id: R102.7; sdd.from: a.ts -->')).toMatchObject({
 			id: 'R102.7',
@@ -163,6 +173,11 @@ describe('statement lines and their annotations (R199)', () => {
 			'  <!-- ail -->',
 		].join('\n')
 		expect(lint(text)).toEqual({ statements: 2, malformed: [] })
+		// a bold ID opens a statement line as a bare one does, and a bold label that is no ID does not
+		expect(lint(file('- **R5** (approved) bold', '  <!-- ail -->', '- **Note** (approved) not an ID'))).toEqual({
+			statements: 1,
+			malformed: [],
+		})
 		expect(isStatementLine('- R5 x')).toBe(true)
 		expect(isStatementLine('- Rx x')).toBe(false)
 	})
@@ -213,9 +228,13 @@ describe('statement lines and their annotations (R199)', () => {
 		const doc = read('- R1 (approved) text\n<!-- ail id: R1 -->\n')
 		expect(parseAt(doc, 0)).toMatchObject({ ok: false, reason: 'no-annotation' })
 	})
-	it('E15: the id is the first key and equals the line ID; a line with no ID has no id', () => {
+	it('E15: the id, when there is one, is the first key and equals the line ID; a line with no ID has no id', () => {
 		expect(reason('- R1 (approved) text', '<!-- ail sdd.from: Q1; id: R1 -->')).toBe('bad-id')
-		expect(reason('- R1 (approved) text', '<!-- ail sdd.from: Q1 -->')).toBe('bad-id')
+		// no `id` is valid: the bold label declares the item, and the form before read with none
+		expect(reason('- R1 (approved) text', '<!-- ail sdd.from: Q1 -->')).toBe('ok')
+		expect(reason('- **R1** (approved) text', '<!-- ail -->')).toBe('ok')
+		expect(reason('- **R1** (approved) text', '<!-- ail sdd.from: Q1; id: R1 -->')).toBe('bad-id')
+		expect(reason('- **R1** (approved) text', '<!-- ail id: R2 -->')).toBe('bad-id')
 		expect(reason('- R1 (approved) text', '<!-- ail id: R2 -->')).toBe('bad-id')
 		expect(reason('- Inputs (approved) text', '<!-- ail id: R1 -->')).toBe('bad-id')
 	})
@@ -359,6 +378,12 @@ describe('statement lines and their annotations (R199)', () => {
 		expect(reason('### UC1 (approved) Keep a note', '<!-- ail id: UC1 -->')).toBe('no-text')
 		expect(() => ok('### UC1 (approved) Keep a note', '<!-- ail id: UC1 -->')).toThrow('has no title after its state')
 		expect(reason('### UC1 (approved)', '<!-- ail id: UC1 -->')).toBe('no-text')
+		// the bold ID, with no `id` in the annotation, at any heading level; the group heading with no state is no statement
+		const bold = '### **UC1** (approved) — Keep a note (A1)'
+		expect(ok(bold, '<!-- ail sdd.serves: G1 -->')).toMatchObject({ id: 'UC1', state: 'approved' })
+		expect(ok('## **UC1** (approved) — Keep a note (A1)', '<!-- ail -->')).toMatchObject({ id: 'UC1' })
+		expect(reason('### **UC1** (approved) Keep a note', '<!-- ail -->')).toBe('no-text')
+		expect(lint(file(bold, '<!-- ail -->', '', '### UC1', '', '### **UC2**'))).toEqual({ statements: 1, malformed: [] })
 	})
 	it('E7: a colon alone is no text after the state, except under a field bullet that opens its list', () => {
 		expect(reason('- R1 (assumed) :', '<!-- ail id: R1 -->')).toBe('no-text')
@@ -425,6 +450,25 @@ describe('sdd.decided-by and sdd.removing (spec-integrity R501, R502, R405, R406
 		expect(ok('- Success (approved) text', '<!-- ail sdd.removing: marked -->')).toMatchObject({ removing: 'marked' })
 		expect(ok('(approved) text', '<!-- ail sdd.removing: marked -->')).toMatchObject({ removing: 'marked' })
 		expect(reason('- R1 (approved) text', '<!-- ail id: R1; sdd.removing: -->')).toBe('empty-value')
+	})
+})
+
+describe('the bold and the bare ID (R199, R546)', () => {
+	it('E31: a bold ID and a bare one read the same statement, and a bold label with a follower is no statement line', () => {
+		const bold = parseStatement('- **E65** (induced) text', '<!-- ail sdd.from: a.ts -->')
+		const bare = parseStatement('- E65 (induced) text', '<!-- ail id: E65; sdd.from: a.ts -->')
+		expect(bold).toEqual(bare)
+		expect(parseStatement('### **UC18** (approved) — T (A1)', '<!-- ail -->')).toEqual(
+			parseStatement('### UC18 (approved) — T (A1)', '<!-- ail id: UC18 -->'),
+		)
+		for (const line of ['- **E65**: text', '- **E65:** text', '- **E65 (induced) text', '- **e65** (induced) text'])
+			expect(isStatementLine(line)).toBe(false)
+		expect(isStatementLine('- **E65** (induced) text')).toBe(true)
+		expect(isStatementLine('  - E65 (induced) text')).toBe(true)
+		// a statement wrapped onto lines keeps its bold ID's annotation
+		const doc = read(file('- **E1** (induced) one', '  two', '  <!-- ail sdd.from: a -->'))
+		const p = parseAt(doc, 4)
+		expect(p).toMatchObject({ ok: true, id: 'E1', text: 'one two', from: ['a'] })
 	})
 })
 

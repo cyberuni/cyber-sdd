@@ -55,7 +55,7 @@ flowchart TD
   <!-- ail id: E3; sdd.from: ../../.agents/spec/spec-integrity/README.md#{R374, R490}, integrity -->
 - E4 (induced) a `sdd.decided-by` item counts as one item for each label it carries, its source the qualifier, so `cyber-sdd#289 {Q97, O245}` holds two items and `repo#289 Q1` repeated, or a label written again under the same source, is a duplicate; a legacy decision in `sdd.from` names no statement and is a duplicate only when written alike.
   <!-- ail id: E4; sdd.from: ../../.agents/spec/spec-integrity/README.md#R518, integrity -->
-- E5 (induced) an ID that labels two items of one file, a design or a functional spec, is a finding of kind `duplicate-id` for each item, with its line; the same ID in two files, a heading under Criteria that groups criteria by a use case, and a row of a table headed `Edge` label no duplicate.
+- E5 (induced) an ID that labels two items of one file, a design or a functional spec, is a finding of kind `duplicate-id` for each item, with its line, whether the label is bold or bare; the same ID in two files, a heading under Criteria that groups criteria by a use case, bare or bold, and a row of a table headed `Edge` label no duplicate.
   <!-- ail id: E5; sdd.from: ../../.agents/spec/spec-integrity/README.md#{R385, R399}, integrity -->
 - E6 (induced) a key of `implements:`, `imports:`, or `sources:` that breaks the key rule, a key declared in two of the three, and a file declared under two keys of `implements:` and `imports:` (a `sources:` entry for one of those files is no second entry) are each a finding of kind `record`, with the line of the entry.
   <!-- ail id: E6; sdd.from: ../../.agents/spec/spec-integrity/README.md#{R446, R503, R504, R507}, integrity -->

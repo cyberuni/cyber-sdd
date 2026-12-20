@@ -106,6 +106,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R199; added sdd.from project-spec#R285; removed sdd.from parent R199; removed sdd.from parent R285.
 
+Unit 9f (2026-12-20): the edge head reads the bold ID and the bare one; the annotation id is optional (parent R199, R280; spec-integrity R532). Updated through the command: text.
+
 ## E13
 
 Record before 2026-12-18: (directed, from parent R199, R184, R285)

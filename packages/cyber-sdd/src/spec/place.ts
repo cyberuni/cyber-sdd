@@ -21,7 +21,7 @@ export function sectionRange(lines: string[], headings: Heading[], name: string,
 		.trim()
 		.toLowerCase()
 	const named = headings.flatMap((h, i) => {
-		const text = h.text.toLowerCase()
+		const text = h.text.toLowerCase().replace(/^\*\*([^*]+)\*\*/, '$1')
 		return text === wanted || text.split(/\s+/)[0] === wanted ? [i] : []
 	})
 	if (named.length === 0) return undefined
@@ -52,7 +52,7 @@ export function sectionOfFamily(body: Doc, prefix: string): { from: number; to: 
 	const family = familyOf(prefix)
 	let last = -1
 	body.lines.forEach((l, i) => {
-		const m = /^(\s*)[-*+]\s+([A-Z]{1,3}\d+(?:\.\d+)*)(?=[\s:(]|$)/.exec(l)
+		const m = /^(\s*)[-*+]\s+\*{0,2}([A-Z]{1,3}\d+(?:\.\d+)*)(?=[\s:(*]|$)/.exec(l)
 		if (!body.skip[i] && m && family(m[2] as string)) last = i
 	})
 	if (last < 0) return undefined
@@ -74,7 +74,7 @@ export function insertStatement(
 	let indent = ''
 	let sibling = false
 	for (let i = at.from; i < at.to; i++) {
-		const m = /^(\s*)[-*+]\s+([A-Z]{1,3}\d+(?:\.\d+)*)(?=[\s:(]|$)/.exec(body.lines[i] as string)
+		const m = /^(\s*)[-*+]\s+\*{0,2}([A-Z]{1,3}\d+(?:\.\d+)*)(?=[\s:(*]|$)/.exec(body.lines[i] as string)
 		if (body.skip[i] || !m || !family(m[2] as string)) continue
 		insertAt = statementSpan(body, i).end
 		indent = m[1] as string

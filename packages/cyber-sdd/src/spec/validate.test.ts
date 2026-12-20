@@ -93,10 +93,10 @@ const recordFor = (text: string): string => {
 	const heads: string[] = []
 	let uc: string | undefined
 	for (const line of text.split('\n')) {
-		const h = /^#{3,} (UC\d+)\b/.exec(line)
+		const h = /^#{3,} \*{0,2}(UC\d+)\b/.exec(line)
 		if (h) uc = h[1]
 		else if (/^#{1,3} /.test(line)) uc = undefined
-		const id = /^\s*- ([A-Z]{1,3}\d+(?:\.\d+)*(?:-[A-Z]{1,3}\d+)?) \(/.exec(line)?.[1]
+		const id = /^\s*- \*{0,2}([A-Z]{1,3}\d+(?:\.\d+)*(?:-[A-Z]{1,3}\d+)?)\*{0,2} \(/.exec(line)?.[1]
 		if (id) heads.push(id)
 		else if (uc && /^\s*- (Trigger|Entry node|Entry points|Inputs|Success|Extensions) \(/.test(line)) heads.push(uc)
 	}
@@ -693,6 +693,20 @@ describe('validating a spec in the house format (Q232 O361)', () => {
 		expect(status(headed('### UC1 (directed) — Restore a note (A1.1)'), 'V4')?.status).toBe('pass')
 		expect(status(headed('### UC1 (directed) Restore a note (A1.1)'), 'V4')?.status).toBe('fail')
 		expect(status(headed('### UC1 (directed) — Restore a note'), 'V4')?.status).toBe('fail')
+	})
+	it('E24: a use case heading with its bold ID passes V4 with no id in its annotation, and the bare group heading under Criteria is a citation (E4, E5)', () => {
+		const headed = (heading: string) =>
+			spec((s) => s.replace('### UC1 — Restore a note (A1.1)', `${heading}\n<!-- ail -->`))
+		expect(status(headed('### **UC1** (directed) — Restore a note (A1.1)'), 'V4')?.status).toBe('pass')
+		expect(status(headed('### **UC1** (directed) — Restore a note'), 'V4')?.status).toBe('fail')
+		expect(messages(headed('### **UC1** (directed) — Restore a note (A1.1)'), 'V5')).toEqual([])
+		const grouped = spec((s) =>
+			s
+				.replace('### UC1 — Restore a note (A1.1)', '### **UC1** (directed) — Restore a note (A1.1)\n<!-- ail -->')
+				.replace('## Criteria\n', '## Criteria\n\n### UC1\n'),
+		)
+		expect(messages(grouped, 'V5')).toEqual([])
+		expect(messages(grouped, 'V2')?.filter((m) => m.includes('labels'))).toEqual([])
 	})
 	it('E25: a criterion under a use case heading, or a UC* heading in a parent, cites it', () => {
 		expect(status(house(), 'V5')?.status).toBe('pass')

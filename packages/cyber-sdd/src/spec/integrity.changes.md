@@ -44,6 +44,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/integrity.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R385 was gathered into ../../.agents/spec/spec-integrity/README.md#{R385, R399}; sdd.from ../../.agents/spec/spec-integrity/README.md#R399 was gathered into ../../.agents/spec/spec-integrity/README.md#{R385, R399}.
 
+Unit 9f (2026-12-20): the reader accepts the bold form and the form before, the annotation id optional; a group heading under Criteria is a citation (parent R199, R280; spec-integrity R532, R546). Updated through the command: text.
+
 ## E6
 
 Source: spec-integrity R446, R503, R504, R507 (approved by the Council), unit 4 of its build. Revised: a file is declared once across `implements:` and `imports:` only, `sources:` not counted (spec-integrity R504/UC24.13/R507, approved; cyber-sdd#304 F77). Induced from `src/spec/integrity.ts`, with its test `E6`.

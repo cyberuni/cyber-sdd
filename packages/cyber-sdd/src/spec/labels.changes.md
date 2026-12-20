@@ -26,6 +26,8 @@ Source: spec-integrity R532 (approved by the Council), the criteria this piece c
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from labels; removed sdd.from src/spec/labels.ts.
 
+Unit 9f (2026-12-20): the reader accepts the bold form and the form before, the annotation id optional; a group heading under Criteria is a citation (parent R199, R280; spec-integrity R532, R546). Updated through the command: text.
+
 ## E3
 
 Source: spec-integrity R532 (approved by the Council), the criteria this piece carries. Induced from `src/spec/labels.ts`, with its test `E3`.
@@ -57,6 +59,8 @@ Source: cyber-sdd#304 Q16 and Q19 (approved by the Council): every AIL file decl
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#304 Q16 Q19; added sdd.decided-by cyber-sdd#304 Q16; added sdd.decided-by cyber-sdd#304 Q19.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from labels; removed sdd.from src/spec/labels.ts.
+
+Unit 9f (2026-12-20): the reader accepts the bold form and the form before, the annotation id optional; a group heading under Criteria is a citation (parent R199, R280; spec-integrity R532, R546). Updated through the command: text.
 
 ## E8
 

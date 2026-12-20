@@ -54,9 +54,10 @@ function opening(text: string, forms: ('bare' | 'bold' | 'tick')[]): string | un
 }
 
 /**
- * Every label a file's text declares, in order, a label declared twice listed twice (R533): at a heading's start, in the
- * first cell of a table row, at a list item's start (bare, bold, or in backticks), or as a bold label that opens a
- * paragraph; fenced code declares nothing. Whether the file is an AIL file is `declaredItems`'s to say.
+ * Every label a file's text declares, in order, a label declared twice listed twice (R533, R546): a bold label at a
+ * heading's start of any level, at a list item's start, or opening a paragraph; until the migration a bare label does at a
+ * heading, a list item, or the first cell of a table row, and a backticked one at a list item or a first cell; a group
+ * heading `### UC18` under `## Criteria` cites and declares nothing; fenced code declares nothing. Whether the file is an AIL file is `declaredItems`'s to say.
  */
 // until cyber-agentkit reads leading labels
 export function declaredLabels(text: string): string[] {
@@ -68,6 +69,8 @@ export function declaredLabelsAt(text: string): { label: string; line: number }[
 	const doc = read(text)
 	const out: { label: string; line: number }[] = []
 	let blank = true
+	// The text of the level-2 heading above a line: a group heading `### UC18` under `## Criteria` cites the use case and declares nothing (R546).
+	let section = ''
 	doc.lines.forEach((line, i) => {
 		if (doc.skip[i]) {
 			blank = true
@@ -84,12 +87,17 @@ export function declaredLabelsAt(text: string): { label: string; line: number }[
 		}
 		const h = /^#{1,6}\s+(.*)$/.exec(line)
 		if (h) {
-			push(opening(h[1] as string, ['bare']))
+			const level = /^#+/.exec(line)?.[0].length ?? 0
+			if (level === 2) section = (h[1] as string).trim().toLowerCase()
+			const label = opening(h[1] as string, ['bare', 'bold'])
+			// until the migration, a bare group heading is told from a declaring heading by being nothing but the label
+			const group = level >= 3 && section === 'criteria' && label !== undefined && (h[1] as string).trim() === label
+			if (!group) push(label)
 			blank = true
 			return
 		}
 		if (line.startsWith('|')) {
-			if (!/^\|\s*:?-{3,}/.test(line)) push(opening(line.replace(/^\|\s*/, ''), ['bare']))
+			if (!/^\|\s*:?-{3,}/.test(line)) push(opening(line.replace(/^\|\s*/, ''), ['bare', 'bold', 'tick']))
 			blank = false
 			return
 		}

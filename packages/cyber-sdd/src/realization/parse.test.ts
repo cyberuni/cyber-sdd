@@ -52,6 +52,20 @@ describe('the realization grammar (R199)', () => {
 			tests: { owner: 'vitest', kind: 'tests', ids: ['src/x/x.test.ts#E1'] },
 		})
 	})
+	it('E12: reads a bold edge ID with no id in its annotation, and a bare one', () => {
+		const [c] = parseRealization(
+			sec(
+				'- **R1.1** (induced) Council -> demo: [demo UC1](a.md).\n  <!-- ail sdd.from: src/demo.ts -->',
+				'- R1.2 (induced) Council -> demo: [demo UC1](a.md).\n  <!-- ail id: R1.2; sdd.from: src/demo.ts -->',
+			),
+			'demo',
+		)
+		expect(c?.edges.map((e) => [e.id, e.sources])).toEqual([
+			['R1.1', ['src/demo.ts']],
+			['R1.2', ['src/demo.ts']],
+		])
+		fails(sec('- **R1.1 (induced) Council -> demo: [x](a.md).\n  <!-- ail -->'), 11, /not an edge line/)
+	})
 	it('E12: reads an edge with no tests, an edge with no piece spec, and a note for a piece outside the repository', () => {
 		const [c] = parseRealization(
 			sec(
@@ -119,7 +133,8 @@ describe('the realization grammar (R199)', () => {
 			'  <!-- ail id: R1.1; sdd.from: a; b -->',
 			'  <!-- ail id: R1.1; sdd.nope: a -->',
 			'  <!-- ail id: R1.1; sdd.from: src/demo.ts; sdd.from: src/demo.ts -->',
-			'  <!-- ail sdd.from: src/demo.ts -->',
+			'  <!-- ail sdd.from: src/demo.ts; id: R1.1 -->',
+			'  <!-- ail id: R1.2; sdd.from: src/demo.ts -->',
 		])
 			fails(sec(`- R1.1 (induced) Council -> demo: [x](a.md).\n${annotation}`), 11, /R1.1/)
 	})

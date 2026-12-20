@@ -85,7 +85,7 @@ here.
 
 (induced) The workflow carries part of the plugin's use cases. The criteria whose realization has an edge into or out of
 `implement-workflow` are, in the parent: R7, R15, R19, R20, R22 to R27, R30, R35, R36, R38, R40, R54, R77, R78, and R258
-(`/#R<n>` in [the parent's realization](../realization.md)).
+(`R<n>` in [the parent's realization](../realization.md)).
   <!-- ail sdd.from: .agents/spec/realization.md, Q226 O346, R258, Q12 O25, R78, J32 -->
 
 ## Criteria

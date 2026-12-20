@@ -72,6 +72,8 @@ Record before 2026-12-18: (induced, from ../realization.md; Q226 O346; R258 adde
 
 Council 2026-12-19, cyber-sdd#289 F234, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised the line, as a subagent of a spec-integrity Write: the criteria are cited `/#R<n>` in the parent's realization, no longer `parent#R<n>` (cyber-sdd#289 Q373 O679, spec-integrity R472).
 
+Council 2026-12-19, cyber-sdd#289 Q402 O747, the Council's words: "q402 q403: ok.": a realization declares `implements: spec: ./spec.md`, and its bare IDs name that spec's items. An agent revised the line, as a subagent of a spec-integrity Write: the criteria are keyed `R<n>` in the parent's realization (spec-integrity R505, the agent choice cyber-sdd#289 Q413 O771), no longer `/#R<n>`, which no longer resolves (cyber-sdd#289 Q396 O744).
+
 ## R100-E1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)

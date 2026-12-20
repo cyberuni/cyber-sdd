@@ -2304,6 +2304,8 @@ Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "`implements` 
 
 Council 2026-12-20, cyber-sdd#289 Q436 O827, the Council's words: "Q436: ok." Read as O827: a move rewrites a `sdd.decided-by` item through a key the destination lacks as any item through a key moves, through the destination's key for the same repository or file or through an entry added with a derived key. An agent set this approved, as a subagent, its text unchanged.
 
+On judge finding cyber-sdd#304 F52 (round 33), settled by the agent. An agent revised this, as a subagent: the rule named only "a bare ID" that names an item of the source, while UC24.11 and R437 say a bare item is a bare statement ID or a bare range; it now says "a bare ID or a bare range", so a moved statement carrying `sdd.from: R1..R5` has its range rewritten through the source's key in a braced group, as UC24.17 and R472 say. R485 (a range that cites the moved statement) is a different case and reads right unchanged.
+
 ## UC26.8
 
 An agent placed this (induced), as a subagent, as a path of UC26, from R377 (a new child gets its row in the parent's table of children) and the Council's direction on cyber-sdd#289 Q317, kept when it retracted O580 (see the Section entry): a parent that gains its first child gains a table of children.
@@ -2610,6 +2612,8 @@ Council 2026-12-20, cyber-sdd#289 Q436 O827, the Council's words: "Q436: ok." Re
 
 On judge finding cyber-sdd#304 F20 (round 26), settled by the agent. An agent revised this, as a subagent: a `<key>#<ID>` citer that is the destination's own file is rewritten to the bare new ID with no entry added, since a key for the file itself would be a self-import (UC24.17, R452). It stays approved.
 
+On judge finding cyber-sdd#304 F52 (round 33), settled by the agent. An agent revised this, as a subagent: the rule named only "a bare ID" that names an item of the source, while UC24.11 and R437 say a bare item is a bare statement ID or a bare range; it now says "a bare ID or a bare range", so a moved statement carrying `sdd.from: R1..R5` has its range rewritten through the source's key in a braced group, as UC24.17 and R472 say. R485 (a range that cites the moved statement) is a different case and reads right unchanged.
+
 ## UC25.9
 
 Council 2026-12-19, cyber-sdd#289 F221, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, as a failure path of UC25, from G18 and G20: a move between a design spec and a functional spec is refused, naming both.
@@ -2786,6 +2790,8 @@ Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "`implements` 
 
 Council 2026-12-20, cyber-sdd#289 Q436 O827, the Council's words: "Q436: ok." Read as O827. The agent choice is confirmed; an agent added, as a subagent, cyber-sdd#289 Q436 O827 to its sources. Its text is unchanged and it stays approved.
 
+On judge finding cyber-sdd#304 F52 (round 33), settled by the agent. An agent revised this, as a subagent: the rule named only "a bare ID" that names an item of the source, while UC24.11 and R437 say a bare item is a bare statement ID or a bare range; it now says "a bare ID or a bare range", so a moved statement carrying `sdd.from: R1..R5` has its range rewritten through the source's key in a braced group, as UC24.17 and R472 say. R485 (a range that cites the moved statement) is a different case and reads right unchanged.
+
 ## R455
 
 Council 2026-12-19, cyber-sdd#289 F222, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this, as a subagent, as a part split from R357 with no change of meaning: the record paragraph of each citing statement whose item was rewritten (parent#R282), and of the moved statement for each item of its own that was rewritten, from UC25, UC25.7, cyber-sdd#289 F122, F172, and Q340 O615. It keeps R357's state, approved (Approved by the Council 2026-12-19, cyber-sdd#289 Q340 O615).
@@ -2829,6 +2835,8 @@ Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "`implements` 
 Council 2026-12-20, cyber-sdd#289 Q436 O827, the Council's words: "Q436: ok." Read as O827: a move rewrites a `sdd.decided-by` item through a key the destination lacks as any item through a key moves, through the destination's key for the same repository or file or through an entry added with a derived key. An agent set this approved, as a subagent, its text unchanged.
 
 On judge finding cyber-sdd#304 F20 (round 26), settled by the agent. An agent revised this, as a subagent: a `<key>#<ID>` citer that is the destination's own file is rewritten to the bare new ID with no entry added, since a key for the file itself would be a self-import (UC24.17, R452). It stays approved.
+
+On judge finding cyber-sdd#304 F52 (round 33), settled by the agent. An agent revised this, as a subagent: the rule named only "a bare ID" that names an item of the source, while UC24.11 and R437 say a bare item is a bare statement ID or a bare range; it now says "a bare ID or a bare range", so a moved statement carrying `sdd.from: R1..R5` has its range rewritten through the source's key in a braced group, as UC24.17 and R472 say. R485 (a range that cites the moved statement) is a different case and reads right unchanged.
 
 ## R459
 
@@ -3074,6 +3082,8 @@ On judge finding cyber-sdd#304 F18 (round 26), settled by the agent. An agent re
 
 Council 2026-12-20, cyber-sdd#304 Q12 O32, the Council's words: "I also notice you use `R532-R534` to represent `R532..R534`. I do too and it is common. But we choose `..` to avoid ambiguity. Should we support that as an alternative syntax?" then "q12: o32". An agent revised this, as a subagent, the Success bullet: a resolving hyphen range is rewritten as `..` before the drop and merge, and the record paragraph names each item rewritten; one that does not resolve is left as written.
 
+Council 2026-12-20, cyber-sdd#304 Q15 O38, the Council's words: "Q15: o38." An agent revised this, as a subagent, so a range of either form that does not resolve, as `R5..R3` or `R5-R3`, is left as written and never merged (UC24.21, UC33.3). On judge finding cyber-sdd#304 F53 (round 33), settled by the agent: the Success gathers the items of one file, a spec file or not, under qualifiers written alike, as UC24.17 writes them, so items through a URL entry's key (UC24.31) are gathered by form; evidence UC24.17, R472.
+
 ## UC33.1
 
 Council 2026-12-19, cyber-sdd#289 Q354 O645. An agent placed this (induced), as a subagent, as a failure path of UC33: nothing to format.
@@ -3118,6 +3128,8 @@ On judge finding cyber-sdd#304 F18 (round 26), settled by the agent. An agent re
 
 Council 2026-12-20, cyber-sdd#304 Q12 O32, the Council's words: "I also notice you use `R532-R534` to represent `R532..R534`. I do too and it is common. But we choose `..` to avoid ambiguity. Should we support that as an alternative syntax?" then "q12: o32". An agent revised this, as a subagent, to add the rewrite of a resolving hyphen range as `R1..R5` before the drop and merge; one that does not resolve stays as written (UC33.3).
 
+Council 2026-12-20, cyber-sdd#304 Q15 O38, the Council's words: "Q15: o38." An agent revised this, as a subagent, so a range of either form that does not resolve is left as written, as R490 says.
+
 ## R475
 
 Council 2026-12-19, cyber-sdd#289 Q354 O645, the Council's words: "failure. `check` is using the parser, which is about validating the syntax. The linter/formatter should update the list to remove the duplicate. This includes range form `A1-A5, A3` -> `A1-A5`, `A1-A5, A6` -> `A1-A6`." Read as: a duplicate in a reference list fails the check as a failure of its own kind, an ID a range of the list already covers among them; a format command drops each duplicate and merges an adjacent ID into its range (UC33), written `..` (cyber-sdd#289 Q359). An agent placed this, as a subagent, from UC33, to check G19 and G18: an adjacent ID is merged into its range, at either end. Overlapping ranges are not covered: the Council's words name an ID beside a range, not two ranges.
@@ -3130,6 +3142,8 @@ Council 2026-12-19, cyber-sdd#289 Q385 O706: a range covers only the IDs at the 
 
 Council 2026-12-19, cyber-sdd#289 Q397 O734, the Council's words: "Invalid." On judge finding cyber-sdd#289 F264, An agent revised this, as a subagent: extension IDs merge with a range only when they share its use case, as `UC21.1..UC21.3, UC21.4`, never `UC21.1..UC21.3, UC22.4`, so the format command forms no range whose ends differ (R490). It stays approved.
 
+Council 2026-12-20, cyber-sdd#304 Q15 O38, the Council's words: "Q15: o38." An agent revised this, as a subagent, so a range that does not resolve is never merged with an item next to it, as UC33.3 and R478 say.
+
 ## R476
 
 Council 2026-12-19, cyber-sdd#289 Q354 O645, the Council's words: "failure. `check` is using the parser, which is about validating the syntax. The linter/formatter should update the list to remove the duplicate. This includes range form `A1-A5, A3` -> `A1-A5`, `A1-A5, A6` -> `A1-A6`." Read as: a duplicate in a reference list fails the check as a failure of its own kind, an ID a range of the list already covers among them; a format command drops each duplicate and merges an adjacent ID into its range (UC33), written `..` (cyber-sdd#289 Q359). An agent placed this (induced), as a subagent, from UC33 and UC33.4, to check G18 and G21: what the format keeps names what it named before (R470), with a record paragraph and the all-or-nothing change of R320.
@@ -3141,6 +3155,8 @@ Council 2026-12-19, cyber-sdd#289 Q389 O716: a design spec is named by its folde
 Council 2026-12-19, cyber-sdd#289 Q396 O744, the Council's words: "shouldn't have fallback" and "Should we eliminate the concept of spec root / absolute path? Absolution path works for file system, but has portability problem for plugins/skills. The only other thing we should support is home folder, i.e. `~/<path>`." An agent revised this, as a subagent: the gathering example is written through the key `session`. It stays approved.
 
 Council 2026-12-20, cyber-sdd#304 Q12 O32, the Council's words: "I also notice you use `R532-R534` to represent `R532..R534`. I do too and it is common. But we choose `..` to avoid ambiguity. Should we support that as an alternative syntax?" then "q12: o32". An agent revised this, as a subagent, so the rewrite counts with the drop, merge, and gather until nothing in a list can change, and the record paragraph names each item rewritten.
+
+On judge finding cyber-sdd#304 F53 (round 33), settled by the agent. An agent revised this, as a subagent: the items gathered are those of one file, a spec file or not, under qualifiers written alike, as R472 writes them, so items through a URL entry's key (R514) are gathered by form. Evidence: UC24.17, R472.
 
 ## R477
 
@@ -3290,6 +3306,8 @@ Council 2026-12-19, cyber-sdd#289 Q397 O734, the Council's words: "Invalid." Rea
 
 Council 2026-12-20, cyber-sdd#304 Q12 O32, the Council's words: "I also notice you use `R532-R534` to represent `R532..R534`. I do too and it is common. But we choose `..` to avoid ambiguity. Should we support that as an alternative syntax?" then "q12: o32". An agent revised this, as a subagent, to accept a hyphen range on read: `R1-R5` with both ends list identifiers of one prefix reads as `R1..R5`; a hyphen between different prefixes is no range; the format command rewrites it as `..` (UC33). The rule sits with the definition of a range.
 
+Council 2026-12-20, cyber-sdd#304 Q15 O38, the Council's words: "Q15: o38." An agent revised this, as a subagent, so a range whose first ID is above its last, as `R5..R3` or `R5-R3`, does not resolve: the check reports it, and the format command leaves it as written, the same as the other malformed ranges.
+
 ## UC27.9
 
 Council 2026-12-19, cyber-sdd#289 Q386 O708, the Council's words: "O708 yes. But we probably need the same `to-be-removed` approach so that the agent can make the necessary adjustments." An agent placed this (approved), as a subagent, as a path of UC27 that places the decision, on judge finding cyber-sdd#289 F254: the first removal of a file an entry names marks it and names each entry and citer.
@@ -3327,6 +3345,8 @@ Council 2026-12-19, cyber-sdd#289 Q385 O706: a range covers only the IDs at the 
 Council 2026-12-19, cyber-sdd#289 Q397 O734, the Council's words: "Invalid." Read as O734, on judge finding cyber-sdd#289 F264. An agent revised this, as a subagent: a range whose ends differ in prefix, in level, or at an extension level in their use case does not resolve, the check reports it, and the format command never forms one. It stays approved.
 
 Council 2026-12-20, cyber-sdd#304 Q12 O32, the Council's words: "I also notice you use `R532-R534` to represent `R532..R534`. I do too and it is common. But we choose `..` to avoid ambiguity. Should we support that as an alternative syntax?" then "q12: o32". An agent revised this, as a subagent, to accept a hyphen range on read, as UC24.21 states; the format command's rewrite is R474's.
+
+Council 2026-12-20, cyber-sdd#304 Q15 O38, the Council's words: "Q15: o38." An agent revised this, as a subagent, so a range whose first ID is above its last, as `R5..R3` or `R5-R3`, does not resolve: the check reports it, and the format command leaves it as written, the same as the other malformed ranges. UC33's Success and R474 say it is left as written and R475 that it is never merged, so the four agree.
 
 ## R491
 
@@ -3731,6 +3751,8 @@ Council 2026-12-20, cyber-sdd#304 Q13 O34, the Council's words: "q13: o34." The 
 
 Judge round 31 finding cyber-sdd#304 F48, settled by the agent. An agent revised this, as a subagent, mirroring R533: two labels of one prefix and number, padding aside, as `E01` and `E1`, are a duplicate (`.research/list-identifiers/conclusion.md` §2 item 1, as R533 cites it).
 
+Council 2026-12-20, cyber-sdd#304 F51, the Council's words: "F51: non-spec file I assume you refer to reference files. The ID rule applies to all Agent Instruction files. And 'list-identifier rule' I assume you mean the ID rules we define, not the user global rule (which is not portable)." An agent revised this, as a subagent, at a higher level of abstraction: the extension still concerns an item of a file that is not a spec, and now says its label form, declaring positions, and resolution rules are those of every file that opts in (R532, R533), naming as its difference that such a file opts in by front matter alone. No requirement changed.
+
 ## UC34
 
 Council 2026-12-20, cyber-sdd#289 Q427 O819, superseding the agent choice O806, the Council's words: "o819. o818.", after "should `check` do check the URL? I originally say no because it may not be reachable. But maybe it is ok to check and fallback or record it si not proven/validated?" Read as O819. An agent placed this use case, as a subagent, from G19 and G21: the Trigger and the Success carry the Council's option and are approved; the Entry points and the Inputs, as UC23's, are induced.
@@ -3738,6 +3760,8 @@ Council 2026-12-20, cyber-sdd#289 Q427 O819, superseding the agent choice O806, 
 Council 2026-12-20, cyber-sdd#289 Q438 O831, the Council's words: "q438: yes." Read as O831, on the Council's caution under cyber-sdd#289 Q429 that a URL to a file of the repository may not be valid until the change is merged to the default branch: the verifying command reads a file of the citing file's own repository from the local checkout instead of fetching it, so the entry is checked before the merge and offline; the check stays form-only for every URL entry (cyber-sdd#289 Q427 O819, Q431). An agent revised the Success, as a subagent: an entry is fetched, or read from the local checkout as UC34.6 says. It stays approved.
 
 Council 2026-12-20, cyber-sdd#289 Q440 O836, the Council's words: "ok", to the recommendation O836. Read as UC24.28's entry says. An agent revised, as a subagent, the heading, now "Verify the URLs against their files"; the Trigger, now each URL of the spec set, an entry of a keyed record or an item written inline in a reference list; and the Success, which now verifies each inline URL item as UC34.7 says and tells the caller whether any entry or item is broken.
+
+On judge finding cyber-sdd#304 F51 (round 33), settled by the agent. An agent revised this, as a subagent: the Success said a file "holds each ID cited through the entry's key" without saying what holds means for a file that is not a spec; it now says such a file holds an ID only as UC24.38, R533, and R534 say, as UC34.7 already says for an inline URL.
 
 ## UC34.1
 
@@ -3821,6 +3845,8 @@ Council 2026-12-20, cyber-sdd#289 Q427 O819, superseding the agent choice O806, 
 
 Council 2026-12-20, cyber-sdd#289 Q438 O831, the Council's words: "q438: yes." Read as O831, on the Council's caution under cyber-sdd#289 Q429 that a URL to a file of the repository may not be valid until the change is merged to the default branch: the verifying command reads a file of the citing file's own repository from the local checkout instead of fetching it, so the entry is checked before the merge and offline; the check stays form-only for every URL entry (cyber-sdd#289 Q427 O819, Q431). An agent revised this, as a subagent: an entry is fetched, or read from the local checkout as R524 says. It stays approved.
 
+On judge finding cyber-sdd#304 F51 (round 33), settled by the agent. An agent revised this, as a subagent: a file that is not a spec holds a cited ID only as R533 and R534 say, as R525 already says for an inline URL.
+
 ## R521
 
 Council 2026-12-20, cyber-sdd#289 Q427 O819, superseding the agent choice O806, the Council's words: "o819. o818.", after "should `check` do check the URL? I originally say no because it may not be reachable. But maybe it is ok to check and fallback or record it si not proven/validated?" Read as O819. An agent placed this (approved), as a subagent, from UC34.1 and R514, to check G19 and G21.
@@ -3903,6 +3929,8 @@ Judge round 28 finding cyber-sdd#304 F39, settled by the agent. An agent revised
 
 Council 2026-12-20, cyber-sdd#304 Q13 O34, the Council's words: "q13: o34." The Council's choice: no comment-line opt-in for a file that is not a spec; the value rule is a spec file's (spec#R302), the forms are not. An agent revised this, as a subagent: "as for a spec file" now covers the value only, and the comment-line opt-in is named as a spec file's alone. Judge round 30 finding cyber-sdd#304 F44, settled by the agent, on cyber-sdd#304 Q7 O19 (`.` and `:` optional): the closing `**` or backtick of a bold or backticked label is skipped before the follower is read; a `.` or `:` just inside that closing marker counts as the follower (`- **E07**: text`, `**E07:** text`); a heading's label and a table's first-cell label are bare.
 
+Council 2026-12-20, cyber-sdd#304 F51, the Council's words: "F51: non-spec file I assume you refer to reference files. The ID rule applies to all Agent Instruction files. And 'list-identifier rule' I assume you mean the ID rules we define, not the user global rule (which is not portable)." An agent revised this, as a subagent, at a higher level of abstraction: the list-identifier form and its rules apply to every file that opts in, a spec file, a reference file, a research dossier, or any other agent instruction file, and a spec's statement IDs are that context's vocabulary on this one form; a file that is not a spec differs only in opting in by front matter alone (cyber-sdd#304 Q13 O34), and a spec file's own statement rules (R303, R385) and its registry apply besides. The text needs no personal conversation-label convention; the research cites it as evidence of usage only. No requirement changed.
+
 ## R533
 
 Council 2026-12-20, cyber-sdd#304 Q5 O18, the Council's words: "q5: o18 is fine, except the file can be (should be?) opted in with the metadata in the frontmatter." An agent placed this criterion, as a subagent, from UC24.38: the extent, the uniqueness and duplicate rule, the inline-only and never-reuse rules, and the qualifiers, items 4 to 9 of the research's definition. The definition is `.research/list-identifiers/conclusion.md`, section 2, items 1 to 10.
@@ -3912,6 +3940,8 @@ Council 2026-12-20, cyber-sdd#304 Q10 O26, the Council's words: "Q10: o26. agree
 Judge round 28 findings cyber-sdd#304 F37 and F40, settled by the agent. An agent revised this, as a subagent: (F37) a reference resolves only to a label written the same way, the digits compared as written, so `evidence#E1` does not name an item labeled `E01`, though the two labels in one file are still a duplicate; the source is `.research/list-identifiers/conclusion.md` section 2 item 1, the definition the Council took with cyber-sdd#304 Q5 O18. (F40) a paragraph's extent ends at the line before the next blank line or before a fenced code block opens, whichever comes first, since R532 says a fence never belongs to a paragraph, and a fence directly under a bold-label paragraph satisfies both.
 
 Judge round 29 finding cyber-sdd#304 F42, settled by the agent. An agent revised this, as a subagent, to attach the outcome to every duplicate and not only to the inline-only case: a duplicate anywhere in a file a reference names, cited or not, is reported with each of its places and makes the outcome not valid (R328), and a reference to a duplicated label does not resolve. The source is `.research/list-identifiers/conclusion.md` section 2 item 6, the definition the Council took with cyber-sdd#304 Q5 O18, which says the check reports each place with its file and line.
+
+Council 2026-12-20, cyber-sdd#304 F51, the Council's words: "F51: non-spec file I assume you refer to reference files. The ID rule applies to all Agent Instruction files. And 'list-identifier rule' I assume you mean the ID rules we define, not the user global rule (which is not portable)." An agent revised this, as a subagent, at a higher level of abstraction: the extent, uniqueness, and resolution rules apply to a list identifier of any file that opts in, a spec file included; "a file that is not a spec" stays only where the rule differs (the never-reuse rule, which this spec detects for a spec's IDs through N15). No requirement changed.
 
 ## R534
 

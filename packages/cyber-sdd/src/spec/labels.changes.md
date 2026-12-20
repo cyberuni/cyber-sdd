@@ -35,3 +35,7 @@ Source: spec-integrity R533 (approved by the Council), the criteria this piece c
 ## E7
 
 Source: cyber-sdd#304 Q16 and Q19 (approved by the Council): every AIL file declares its items through the one label reader, rebuilt on cyber-agentkit's `parseInstructionFile`; spec-integrity R533 (the extents). The leading labels `declaredLabels` reads stay beside the model's IDs until cyber-agentkit reads them. Unit P2 of the spec-integrity build, with its test `E7`.
+
+## E8
+
+Source: spec-integrity R399 (approved by the Council), unit 4 of its build: an ID unique per spec file, reported with its line. Induced from `src/spec/labels.ts`, with its test `E8`.

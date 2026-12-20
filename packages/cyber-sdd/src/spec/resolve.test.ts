@@ -344,4 +344,33 @@ describe('resolving an item through the keys a file declares (spec-integrity R34
 		expect(ok('parent R1', 'from', 'src/a.spec.md')).toBeDefined()
 		ok('R1 to R3', 'from', '.agents/spec/README.md')
 	})
+	it('E22: a path to no file and an item of no kind are unrecognized, an item something lacks is not', () => {
+		const r = makeResolver(root)
+		const at = join(root, DESIGN)
+		expect(r.resolveItem('./nope.md', at)).toMatchObject({ ok: false, unrecognized: true })
+		expect(r.resolveItem('what is this', at)).toMatchObject({ ok: false, unrecognized: true })
+		expect(r.resolveItem('R77', at)).toEqual({ ok: false, why: expect.any(String) })
+	})
+	it('E23: with legacy off, a decision in sdd.from or sdd.serves and each legacy form are refused', () => {
+		const strict = makeResolver(root, new Map(), { legacy: false })
+		const at = join(root, DESIGN)
+		for (const item of ['Q280', 'cyber-sdd#289', 'cyber-sdd#289 Q280', 'Council 2026-12-19']) {
+			const r = strict.resolveItem(item, at, 'from')
+			expect(r.ok, item).toBe(false)
+			expect(strict.resolveItem(item, at, 'serves')).toMatchObject({ ok: false })
+			if (!r.ok) expect(r.why).toContain('sdd.decided-by')
+			expect(makeResolver(root).resolveItem(item, at).ok, `${item} by default`).toBe(true)
+		}
+		for (const item of ['R1 to R3', 'parent R1', 'src/a.ts']) expect(strict.resolveItem(item, at).ok, item).toBe(false)
+		expect(strict.resolveItem('R1', at).ok).toBe(true)
+		expect(strict.resolveItem('R1..R3', at).ok).toBe(true)
+	})
+	it('E24: a record entry path names a file or says why it names none', () => {
+		const r = makeResolver(root)
+		const at = join(root, DESIGN)
+		expect(r.entryWhy('./feat/README.md', at)).toBeUndefined()
+		expect(r.entryWhy('https://example.com/x', at)).toBeUndefined()
+		expect(r.entryWhy('./feat/nope.md', at)).toContain('is no file')
+		expect(r.entryWhy('/abs/x.md', at)).toContain('absolute')
+	})
 })

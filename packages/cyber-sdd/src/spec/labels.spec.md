@@ -20,7 +20,7 @@ The functional spec of the piece that reads which list identifiers an AIL file d
 
 - **Trigger:** the resolver has a reference into a file.
 - **Entry node:** `I` in the labels flowchart.
-- **Entry points:** `declaredItems(text, path)` and `declaredLabels(text)` in `src/spec/labels.ts` (primary).
+- **Entry points:** `declaredItems(text, path)`, `declaredLabels(text)`, and `declaredLabelsAt(text)` in `src/spec/labels.ts` (primary).
 - **Inputs:** the text of a file and its path.
 - **Success:** the items the text declares, each with how many times and its extent, or nothing when the file is no AIL file.
 - **serves:** ../../.agents/spec/spec-integrity/README.md#R341
@@ -38,6 +38,7 @@ flowchart TD
   I -->|E4: a follower| fl[Declared only before an allowed follower]
   I -->|E5: fenced code or front matter| nl[Nothing declared]
   I -->|E6: a label twice| du[Listed twice, digits as written]
+  I -->|E8: where each label opens| ln[Each label with its line]
 ```
 
 - E1 (induced) a file is an AIL file when `parseInstructionFile` reads it, which the comment line `<!-- ail 1.0 -->` before its first heading or `metadata.ail` in its front matter decides, and a file that does neither declares no item (cyber-sdd#304 Q16).
@@ -54,3 +55,5 @@ flowchart TD
   <!-- ail id: E6; sdd.from: src/spec/labels.ts, ../../.agents/spec/spec-integrity/README.md#R533 -->
 - E7 (induced) the ID of each section and each entry the model of an AIL file reads is a declared item with its extent, and an item that both the model and the leading labels name is declared once, as many times as either names it (cyber-sdd#304 Q16, Q19).
   <!-- ail id: E7; sdd.from: src/spec/labels.ts, ../../.agents/spec/spec-integrity/README.md#R533, cyber-sdd#304 Q16 Q19 -->
+- E8 (induced) `declaredLabelsAt` lists the labels of `declaredLabels` in the same order, each with the 1-based line it opens on, so a check names where a label sits.
+  <!-- ail id: E8; sdd.from: src/spec/labels.ts, ../../.agents/spec/spec-integrity/README.md#R399 -->

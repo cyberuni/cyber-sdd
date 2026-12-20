@@ -1,11 +1,14 @@
 // The structural checks V1 to V14 of the `spec` skill's Validate (validate.spec.md), run over a spec folder.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { basename, dirname, join, resolve } from 'node:path'
+import { type Failure, fileFindings, makeContext, recordFailures } from './integrity.js'
 import {
 	type Doc,
 	definedIds,
 	git,
 	graph,
+	isPlaceholder,
+	isPointer,
 	items,
 	leadingId,
 	links,
@@ -15,22 +18,14 @@ import {
 	specFile,
 } from './markdown.js'
 import { entryKind, predatesMigration, recordFileOf, sectionHeading } from './record.js'
-import { makeResolver, packageRootOf } from './resolve.js'
-import {
-	FIELDS,
-	isFieldLine,
-	isHeadingStatement,
-	isStateLine,
-	isStatementLine,
-	isStatementStart,
-	lint,
-	parseAt,
-	WEIGHT_ORDER,
-} from './statement.js'
+import { packageRootOf } from './resolve.js'
+import { FIELDS, isFieldLine, isHeadingStatement, isStateLine, isStatementLine, WEIGHT_ORDER } from './statement.js'
 
 type Status = 'pass' | 'fail' | 'manual' | 'na'
 interface Finding {
 	line?: number
+	/** The kind of failure, for a finding of the spec reference graph (spec-integrity R328, R329, R373, R374). */
+	kind?: Failure['kind']
 	message: string
 }
 interface Check {
@@ -111,10 +106,6 @@ const PREFIX: [string, RegExp][] = [
 ]
 const DELIVERY = ['cli', 'lib', 'library', 'skill', 'mcp']
 
-/** An Open questions item that says none is open, such as `None open.` (E21): no question, and no ID to carry. */
-const isPlaceholder = (text: string) => /^none\b/i.test(text.trim())
-/** An item that starts with a list of IDs, such as `Q65, Q66, and Q67 moved to the parent` (E22): it points at items held elsewhere and labels none. */
-const isPointer = (text: string) => /^Q\d+(?:(?:,\s*(?:and\s+)?|\s+and\s+)Q\d+)+\b/.test(text.trim())
 /** An open question the Council chose to keep open (E23): `kept open` in the parenthetical right after its ID, such as `Q65: (kept open by the Council, ...)`. */
 /** The start of V9's note that lists the questions kept open (E23), which `ready.ts` reads back. */
 export const KEPT_OPEN = 'kept open by the Council, not counted: '
@@ -164,16 +155,11 @@ function load(file: string, kind?: Options['kind']): Spec {
 	}
 }
 
-/** The README.md of the parent and of each child folder, for the family of a spec (V2). */
-function family(s: Spec): Spec[] {
-	const root = s.kind === 'child' ? dirname(s.dir) : s.dir
-	const files = [join(root, 'README.md')]
-	for (const e of readdirSync(root, { withFileTypes: true })) {
-		if (e.isDirectory() && existsSync(join(root, e.name, 'README.md'))) files.push(join(root, e.name, 'README.md'))
-	}
-	return files
-		.filter((f) => existsSync(f))
-		.map((f) => (resolve(f) === resolve(s.file) ? s : load(f, f === join(root, 'README.md') ? 'standalone' : 'child')))
+/** The child design specs of a spec: each folder directly under its own that holds a README.md, at any depth of the tree (R413). */
+function children(s: Spec): Spec[] {
+	return readdirSync(s.dir, { withFileTypes: true })
+		.filter((e) => e.isDirectory() && existsSync(join(s.dir, e.name, 'README.md')))
+		.map((e) => load(join(s.dir, e.name, 'README.md'), 'child'))
 }
 
 function useCases(s: Spec): { heading: number; id: string; title: string; end: number }[] {
@@ -326,7 +312,7 @@ function records(file: string): Finding[] {
 	return f
 }
 
-function v2(s: Spec, fam: Spec[]): Check {
+function v2(s: Spec): Check {
 	const f: Finding[] = []
 	for (const [title, pattern] of PREFIX) {
 		const range = s.sec(title)
@@ -352,45 +338,17 @@ function v2(s: Spec, fam: Spec[]): Check {
 		for (const e of graph(s.doc, dg).edges)
 			if (!e.id) f.push({ line: e.line, message: `Decision graph: edge has no ID: ${e.label || e.from}` })
 	}
-	// E30: a statement the form refuses, in the old form or with no annotation, is a finding with the form's reason.
-	for (const m of lint(s.doc.lines.join('\n')).malformed)
-		f.push({ line: m.line, message: `${m.id ? `${m.id}: ` : ''}${m.message}` })
-	// R295: every item of sdd.from and sdd.serves resolves to what it names.
-	const resolver = makeResolver(packageRootOf(s.file))
-	s.doc.lines.forEach((line, i) => {
-		if (s.doc.skip[i] || !isStatementStart(line)) return
-		const p = parseAt(s.doc, i)
-		if (!p.ok) return
-		for (const item of [...p.from, ...p.serves]) {
-			const why = resolver.why(item, s.file)
-			if (why !== undefined)
-				f.push({
-					line: i + 1,
-					message: `${p.id ?? p.field ?? 'the line'}: the item "${item}" does not resolve: ${why}`,
-				})
-		}
-		// R508: each sdd.decided-by item is valid by its shape, through a key the file's sources: declares, or resolves.
-		for (const item of p.decidedBy) {
-			const r = resolver.resolveItem(item, s.file, 'decided-by')
-			if (!r.ok)
-				f.push({
-					line: i + 1,
-					message: `${p.id ?? p.field ?? 'the line'}: the sdd.decided-by item "${item}" is not valid: ${r.why}`,
-				})
-		}
-	})
+	// E30, E33, E35, E36, E37, E38: the statements, their reference lists, the records of the front matter, and the IDs of the file,
+	// read as the whole-project check reads them (integrity.ts).
+	const text = s.doc.lines.join('\n')
+	f.push(...fileFindings(s.file, text, s.doc, makeContext(packageRootOf(s.file))).failures)
 	f.push(...records(s.file))
-	const seen = new Map<string, Defined>()
-	for (const m of fam) {
-		for (const id of ownIds(m)) {
-			const prev = seen.get(id.id)
-			if (prev)
-				f.push({
-					line: id.line,
-					message: `${id.id} labels two items: ${basename(dirname(prev.file))}/${basename(prev.file)}:${prev.line} and ${basename(dirname(id.file))}/${basename(id.file)}:${id.line}`,
-				})
-			else seen.set(id.id, id)
-		}
+	// R399: an edge ID of the graph labels one edge; the IDs of the file are fileFindings's.
+	if (dg) {
+		const edges = graph(s.doc, dg).edges.filter((e) => e.id)
+		for (const e of edges)
+			if (edges.filter((x) => x.id === e.id).length > 1)
+				f.push({ line: e.line, kind: 'duplicate-id', message: `${e.id} labels two edges of the Decision graph` })
 	}
 	return check(
 		'V2',
@@ -537,11 +495,15 @@ function citesOf(text: string): { uc: string[]; edges: string[] } {
 	}
 }
 
-function v5(s: Spec, fam: Spec[]): Check {
+function v5(s: Spec): Check {
+	// A spec with children is a parent, whether or not it is also a child (R413); one without is a child, or standalone.
+	const kids = children(s)
+	const parent = s.kind === 'standalone' || kids.length > 0
+	const fam = parent ? [s, ...kids] : [s]
 	const f: Finding[] = []
 	const crit = s.sec('Criteria')
 	if (!crit) return check('V5', [{ message: 'no Criteria section' }])
-	const known = new Set((s.kind === 'child' ? [s] : fam).flatMap((m) => ownIds(m).map((d) => d.id)))
+	const known = new Set(fam.flatMap((m) => ownIds(m).map((d) => d.id)))
 	const dg = s.sec('Decision graph')
 	const g = dg ? graph(s.doc, dg) : undefined
 	const edgeIds = new Set(g?.edges.flatMap((e) => (e.id ? [e.id] : [])))
@@ -566,8 +528,7 @@ function v5(s: Spec, fam: Spec[]): Check {
 		if (c.uc.length === 0) f.push({ line: it.line, message: `${leadingId(it.text)} cites no use case` })
 		for (const u of c.uc) {
 			if (u === 'UC*') {
-				if (s.kind === 'child')
-					f.push({ line: it.line, message: `${leadingId(it.text)}: UC* is valid only in a parent` })
+				if (!parent) f.push({ line: it.line, message: `${leadingId(it.text)}: UC* is valid only in a parent` })
 				else if (![...known].some((k) => k.startsWith('UC')))
 					f.push({ line: it.line, message: `${leadingId(it.text)}: UC* stands for no use case: the family holds none` })
 			} else if (!known.has(u))
@@ -580,7 +541,7 @@ function v5(s: Spec, fam: Spec[]): Check {
 	}
 	if (g) {
 		const cited = new Set(
-			(s.kind === 'child' ? [s] : fam).flatMap((m) => {
+			fam.flatMap((m) => {
 				const r = m.sec('Criteria')
 				return r ? items(m.doc, r).flatMap((it) => citesOf(it.text).edges) : []
 			}),
@@ -709,19 +670,19 @@ export function validate(path: string, opts: Options = {}): Validation {
 	if (!file) throw new Error(`no spec at ${path}`)
 	// A functional spec runs only the record check of E32 (UC1 Inputs).
 	if (basename(file).endsWith('.spec.md')) {
-		const v2 = check('V2', records(file))
+		const doc = read(readFileSync(file, 'utf8'))
+		const v2 = check('V2', [...records(file), ...recordFailures(file, doc, makeContext(packageRootOf(file)).resolver)])
 		const summary: Record<Status, number> = { pass: 0, fail: 0, manual: 0, na: 0 }
 		summary[v2.status]++
 		return { file, kind: 'standalone', checks: [v2], summary, ok: v2.status === 'pass' }
 	}
 	const s = load(file, opts.kind)
-	const fam = family(s)
 	const checks: Check[] = [
 		v1(s),
-		v2(s, fam),
+		v2(s),
 		v3(s),
 		v4(s),
-		v5(s, fam),
+		v5(s),
 		v6(s),
 		other('V7', 'manual', 'whether a criterion names an implementation or pins an encoding takes judgment'),
 		other('V8', 'manual', 'whether the spec holds design, tasks, a stack choice, or alternatives takes judgment'),

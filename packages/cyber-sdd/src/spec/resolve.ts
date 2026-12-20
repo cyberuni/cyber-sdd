@@ -22,6 +22,8 @@ export const SKIPPED = new Set(['node_modules', 'dist', '.git', '.turbo'])
 /** The form of a decision or a finding ID (R295, cyber-sdd#289 O3): a prefix, a number, and one optional lowercase letter, checked by form only. */
 export const DECISION = '[QOPDFJ]\\d+[a-z]?'
 const STATEMENT_ID = new RegExp(`^${ID}$`)
+/** A decision source or label as R502 words them: `Council 2026-12-19`, `cyber-sdd#289`, `cyber-sdd#289 Q280`, or `Q280`. */
+const DECISION_ITEM = new RegExp(`^(?:[\\w.-]+#\\d+|Council \\d{4}-\\d{2}-\\d{2})(?: .+)?$|^${DECISION}$`)
 const isFile = (p: string): boolean => existsSync(p) && statSync(p).isFile()
 const FILE_NAME = /\.(?:md|ts|mts|mjs|js|json|ya?ml|feature|diff|sh|txt)$/
 
@@ -63,17 +65,34 @@ export function specFiles(root: string): string[] {
 
 /** What an item covers: the IDs of one file each, or the whole file it names (R528). */
 type Covers = { file: string; id: string }[] | 'wholeFile'
-type Resolution = { ok: true; covers: Covers } | { ok: false; why: string }
+/** `unrecognized` marks a failure of R329: a path to no file, or an item of no recognized kind. */
+export type Resolution = { ok: true; covers: Covers } | { ok: false; why: string; unrecognized?: true }
 
 export interface Resolver {
 	/** Why an item of a file does not resolve, or undefined when it does. */
 	why(item: string, file: string): string | undefined
 	/** Resolves an item of a list of the citing file (spec-integrity R531), reading each form the one way. */
 	resolveItem(item: string, citingFile: string, ctx?: Ctx): Resolution
+	/** Why the path or URL of a record entry names no file, or undefined when it names one or is a URL (R507). */
+	entryWhy(ref: string, citingFile: string): string | undefined
+}
+
+export interface ResolverOptions {
+	/**
+	 * Whether the forms before the keyed ones are read (spec-integrity unit 8 removes them): a decision or finding in a
+	 * `sdd.from` or `sdd.serves` list, `parent R295`, `R1 to R3`, bare IDs read through the family, and package-root
+	 * paths. When false, each is refused (R502); true by default.
+	 */
+	legacy?: boolean
 }
 
 /** A resolver over the spec files under a package root; `removed` are IDs that no longer exist (cyber-sdd#289 Q125 O315). */
-export function makeResolver(root: string, removed: ReadonlyMap<string, ReadonlySet<string>> = new Map()): Resolver {
+export function makeResolver(
+	root: string,
+	removed: ReadonlyMap<string, ReadonlySet<string>> = new Map(),
+	options: ResolverOptions = {},
+): Resolver {
+	const legacy = options.legacy ?? true
 	const idsOf = new Map<string, Set<string>>()
 	const ids = (file: string): Set<string> => {
 		const key = resolve(file)
@@ -141,9 +160,10 @@ export function makeResolver(root: string, removed: ReadonlyMap<string, Readonly
 		return files.some((f) => ids(f).has(id))
 	}
 	// legacy: removed by spec-integrity unit 8 (the forms before the keyed ones: `parent R295`, `R1 to R3`, bare IDs read through the family, package-root paths, and the old space-qualified items)
-	const legacyWhy = (item: string, file: string): string | undefined => {
+	const legacyWhy = (item: string, file: string): { why: string; unrecognized?: true } | undefined => {
+		const no = (why: string, unrecognized?: true) => ({ why, ...(unrecognized ? { unrecognized } : {}) })
 		const it = item.trim()
-		if (it === '') return 'it is empty'
+		if (it === '') return no('it is empty')
 		// legacy: removed by spec-integrity unit 8 (decisions, commits, and issue references by their form)
 		if (/^Council \d{4}-\d{2}-\d{2}$/.test(it)) return undefined
 		if (new RegExp(`^(?:[\\w.-]+#\\d+ )?${DECISION}(?: ${DECISION})*$`).test(it)) return undefined
@@ -152,25 +172,25 @@ export function makeResolver(root: string, removed: ReadonlyMap<string, Readonly
 		// legacy: removed by spec-integrity unit 8 (an ID read through the family)
 		const own = family(file)
 		if (STATEMENT_ID.test(it) || /^[A-Z]{1,3}\*$/.test(it))
-			return idResolves(it, own) ? undefined : `${it} is no item of the spec, its parent, or its children`
+			return idResolves(it, own) ? undefined : no(`${it} is no item of the spec, its parent, or its children`)
 		// legacy: removed by spec-integrity unit 8 (`R1 to R3`)
 		const range = /^(\S+) to (\S+)$/.exec(it)
 		if (range && STATEMENT_ID.test(range[1] as string) && STATEMENT_ID.test(range[2] as string))
 			return idResolves(range[1] as string, own) && idResolves(range[2] as string, own)
 				? undefined
-				: `an end of the range ${it} is no item of the spec, its parent, or its children`
+				: no(`an end of the range ${it} is no item of the spec, its parent, or its children`)
 		// legacy: removed by spec-integrity unit 8 (the space-qualified items, `parent R295` among them)
 		const q = /^(`[^`]+`|\S+) ((?:[A-Z]{1,3}\d[\w.-]*|[A-Z]{1,3}\*)(?: to [A-Z]{1,3}\d[\w.-]*)?)$/.exec(it)
 		if (q && !/\s/.test((q[1] as string).replace(/`/g, ''))) {
 			const files = qualified(q[1] as string, file)
-			if (files.length === 0) return `${q[1]} names no spec or file`
+			if (files.length === 0) return no(`${q[1]} names no spec or file`)
 			const parts = (q[2] as string).split(' to ')
-			return parts.every((p) => idResolves(p, files)) ? undefined : `${q[2]} is no item of ${q[1]}`
+			return parts.every((p) => idResolves(p, files)) ? undefined : no(`${q[2]} is no item of ${q[1]}`)
 		}
 		// legacy: removed by spec-integrity unit 8 (a path read from the package root)
 		if (!/\s/.test(it) && (it.includes('/') || FILE_NAME.test(it)))
-			return isFile(resolve(root, it)) ? undefined : `${it} is no file under the package root`
-		return `${it} is neither an ID, a path, a decision, a commit, a reference, a URL, nor a Council date`
+			return isFile(resolve(root, it)) ? undefined : no(`${it} is no file under the package root`, true)
+		return no(`${it} is neither an ID, a path, a decision, a commit, a reference, a URL, nor a Council date`, true)
 	}
 	const entriesOfFile = new Map<string, Entries>()
 	const entriesOf = (file: string): Entries => {
@@ -203,7 +223,7 @@ export function makeResolver(root: string, removed: ReadonlyMap<string, Readonly
 		return undefined
 	}
 	/** The file a reference path names, read from the citing file (R435, R499, R500, R517), or a URL, or why it names none. */
-	const locate = (ref: string, citing: string): { url: true } | { file: string } | { why: string } => {
+	const locate = (ref: string, citing: string): { url: true } | { file: string } | { why: string; missing?: true } => {
 		if (/^[A-Za-z][A-Za-z0-9+.-]*:\/\/\S+$/.test(ref)) return { url: true }
 		if (ref.startsWith('/')) return { why: `${ref} is an absolute path, which no reference takes` }
 		const home = ref.startsWith('~/')
@@ -213,7 +233,7 @@ export function makeResolver(root: string, removed: ReadonlyMap<string, Readonly
 				? resolve(dirname(citing), ref)
 				: resolve(skillRoot(citing) ?? dirname(resolve(citing)), ref)
 		if (!home && !inside(abs)) return { why: `${ref} leaves the project` }
-		return isFile(abs) ? { file: abs } : { why: `${ref} is no file` }
+		return isFile(abs) ? { file: abs } : { why: `${ref} is no file`, missing: true }
 	}
 	const holds = (file: string, id: string): string | undefined => {
 		const items = declared(file)
@@ -249,7 +269,7 @@ export function makeResolver(root: string, removed: ReadonlyMap<string, Readonly
 	}
 	const toTarget = (ref: string, citing: string, fragment: Fragment | undefined): Resolution => {
 		const t = locate(ref, citing)
-		if ('why' in t) return { ok: false, why: t.why }
+		if ('why' in t) return { ok: false, why: t.why, ...(t.missing ? { unrecognized: true as const } : {}) }
 		if ('url' in t) return { ok: true, covers: [] }
 		return inFile(t.file, fragment)
 	}
@@ -332,13 +352,28 @@ export function makeResolver(root: string, removed: ReadonlyMap<string, Readonly
 					: `${it} is no form a sdd.decided-by item takes`,
 			}
 		}
+		if (!legacy) {
+			if (r) return r
+			// R502: a decision source or label is held by `sdd.decided-by`, and no `sdd.from` or `sdd.serves` item takes one.
+			if (DECISION_ITEM.test(it))
+				return { ok: false, why: `${it} is a decision, which sdd.decided-by holds and sdd.${ctx} does not take (R502)` }
+			return {
+				ok: false,
+				why: c.kind === 'id' ? `${it} is no item of the citing file` : `${it} is no form a sdd.${ctx} item takes`,
+				unrecognized: true,
+			}
+		}
 		// legacy: removed by spec-integrity unit 8
 		const old = legacyWhy(it, citing)
 		if (old === undefined) return { ok: true, covers: [] }
 		const oldForm = c.kind === 'id' || c.kind === 'none' || (c.kind === 'path' && c.fragment === undefined)
-		return r && !oldForm ? r : { ok: false, why: old }
+		return r && !oldForm ? r : { ok: false, ...old }
 	}
 	return {
+		entryWhy: (ref, citing) => {
+			const t = locate(ref.trim(), citing)
+			return 'why' in t ? t.why : undefined
+		},
 		why: (item, file) => {
 			const r = resolveItem(item, file, 'from')
 			return r.ok ? undefined : r.why

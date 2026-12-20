@@ -60,8 +60,13 @@ function opening(text: string, forms: ('bare' | 'bold' | 'tick')[]): string | un
  */
 // until cyber-agentkit reads leading labels
 export function declaredLabels(text: string): string[] {
+	return declaredLabelsAt(text).map((l) => l.label)
+}
+
+/** `declaredLabels` with the 1-based line each label opens on, for a check that names where a label sits. */
+export function declaredLabelsAt(text: string): { label: string; line: number }[] {
 	const doc = read(text)
-	const out: string[] = []
+	const out: { label: string; line: number }[] = []
 	let blank = true
 	doc.lines.forEach((line, i) => {
 		if (doc.skip[i]) {
@@ -75,7 +80,7 @@ export function declaredLabels(text: string): string[] {
 		const start = blank
 		blank = false
 		const push = (label: string | undefined) => {
-			if (label !== undefined) out.push(label)
+			if (label !== undefined) out.push({ label, line: i + 1 })
 		}
 		const h = /^#{1,6}\s+(.*)$/.exec(line)
 		if (h) {

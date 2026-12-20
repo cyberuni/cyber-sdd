@@ -64,6 +64,9 @@ flowchart TD
   I -->|E19: an item of sdd.decided-by| d19[Resolves only through a sources key]
   I -->|E20: an item two forms could read| o20[Read as the first form in one order]
   I -->|E21: a legacy form| g21[Kept, and removed by unit 8]
+  I -->|E22: a failure that names no file or no kind| u22[Marked unrecognized]
+  I -->|E23: the legacy forms off| s23[A decision in sdd.from refused, and each legacy form]
+  I -->|E24: the path of a record entry| e24[Its reason when it names no file]
 ```
 
 - E1 (induced) a decision or a finding ID (`Q`, `O`, `P`, `D`, `F`, or `J`, a number, and one optional lowercase letter such as `F4b`, alone, in a run such as `Q1 O2`, or after `<repository>#<number>`), a commit hash of 7 to 40 hexadecimal characters that is not all digits, an issue or pull request reference, a URL, and `Council <date>` resolve by their form, with nothing fetched, so a commit a squash merge leaves unreachable still resolves.
@@ -108,3 +111,9 @@ flowchart TD
   <!-- ail id: E20; sdd.from: src/spec/resolve.ts, ../../.agents/spec/spec-integrity/README.md#R531 -->
 - E21 (induced) the forms before the keyed ones, `parent R295`, `R1 to R3`, bare IDs read through the family, package-root paths, and the old space-qualified items, still resolve, and each is marked in the code for removal by unit 8; a key named `parent` that a file declares reads as any key.
   <!-- ail id: E21; sdd.from: src/spec/resolve.ts, ../../.agents/spec/spec-integrity/README.md#R341 -->
+- E22 (induced) a failure of `resolveItem` carries `unrecognized` when the item is a path to no file or an item of no recognized kind, and not when it names a file or an item that something lacks, so the check tells the two apart (spec-integrity R329).
+  <!-- ail id: E22; sdd.from: src/spec/resolve.ts, ../../.agents/spec/spec-integrity/README.md#R329 -->
+- E23 (induced) a resolver made with `legacy: false` reads none of the forms before the keyed ones, E21's among them, and refuses a decision source or label, `Council 2026-12-19`, `cyber-sdd#289`, `cyber-sdd#289 Q280`, or `Q280`, in `sdd.from` and `sdd.serves`, naming `sdd.decided-by` as the list that holds it; the default is `legacy: true`, until unit 8 of the build removes the legacy forms.
+  <!-- ail id: E23; sdd.from: src/spec/resolve.ts, ../../.agents/spec/spec-integrity/README.md#R502 -->
+- E24 (induced) `entryWhy(ref, citingFile)` says why the path of a record entry names no file, read as a reference path is (E12 to E15), and nothing for a path that names a file or for a URL (spec-integrity R507, R514).
+  <!-- ail id: E24; sdd.from: src/spec/resolve.ts, ../../.agents/spec/spec-integrity/README.md#R507, ../../.agents/spec/spec-integrity/README.md#R514 -->

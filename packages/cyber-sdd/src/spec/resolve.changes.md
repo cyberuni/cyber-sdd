@@ -101,3 +101,17 @@ Source: spec-integrity R531 (approved by the Council), unit 1 of its build: the 
 ## E21
 
 Source: spec-integrity R341 (approved by the Council), unit 1 of its build: the resolver reads the keyed reference model, additively. Induced from `src/spec/resolve.ts`, with its test `E21`.
+
+## E22
+
+Source: spec-integrity R329 (approved by the Council), unit 4 of its build: the whole-project check. Induced from `src/spec/resolve.ts`, with its test `E22`.
+
+
+## E23
+
+Source: spec-integrity R502 (approved by the Council), unit 4 of its build: the whole-project check. Induced from `src/spec/resolve.ts`, with its test `E23`.
+
+
+## E24
+
+Source: spec-integrity R507 (approved by the Council), unit 4 of its build: the whole-project check. Induced from `src/spec/resolve.ts`, with its test `E24`.

@@ -1,0 +1,62 @@
+---
+implements:
+  - ../../.agents/spec/spec-integrity/README.md
+tests:
+  - project.test.ts
+metadata:
+  ail: "1.0"
+---
+
+# Project: the whole-project check of the spec reference graph
+
+The functional spec of the check that reads every spec file of a package through the shared resolver and reports what is wrong with the graph (spec-integrity R327, R328, R355, R356, R410), with its code in `src/spec/project.ts` and its criteria in its vitest tests. It judges each file through `integrity.ts` and writes nothing; the comparison with the registry (R388, R398) is a later unit of the build.
+
+- A1 (induced) The caller of the check: the command line and the repository's verify script, once a later unit wires them.
+  <!-- ail id: A1; sdd.from: src/spec/project.ts, ../../.agents/spec/spec-integrity/README.md#R341 -->
+
+## Use cases
+
+### UC1 — Check the project (A1)
+
+- **Trigger:** a caller wants to know whether the spec files of a package hold an invalid reference.
+- **Entry node:** `P` in the project flowchart.
+- **Entry points:** `checkProject(root, { parts, legacy })` in `src/spec/project.ts` (primary).
+- **Inputs:** the package root, and optionally the spec files or folders to report on.
+- **Success:** whether the graph is valid, an outcome that says so, each failure with its file, line, and kind, and each warning.
+- **serves:** ../../.agents/spec/spec-integrity/README.md#R341
+- **Extensions:** none, every project has a result.
+
+## Decision graph
+
+```mermaid
+flowchart TD
+  P([A package root])
+  P -->|E1: a project whose graph holds no invalid reference| o1[Reported valid]
+  P -->|E2: a project whose graph holds an invalid reference| o2[Each failure with its file, line, and kind, and not valid]
+  P -->|E3: a part that names no spec file or folder| o3[Said so, and not valid]
+  P -->|E4: a part of the project| o4[Only its files reported, a citation of another file resolved against the whole]
+  P -->|E5: a statement marked to be removed| o5[A warning with each citer, and valid]
+  P -->|E6: a fixture tree, a record file, or a file outside the spec set| o6[Not read]
+  P -->|E7: a design spec nested at any depth| o7[Checked as any other]
+  P -->|E8: the same ID in two files| o8[No failure]
+  P -->|E9: a spec file| o9[The same findings the structural check V2 gives]
+```
+
+- E1 (induced) when no file of the project holds an invalid reference, the check reports it valid and its outcome says so; a warning never makes it not valid.
+  <!-- ail id: E1; sdd.from: src/spec/project.ts, ../../.agents/spec/spec-integrity/README.md#R327, ../../.agents/spec/spec-integrity/README.md#R410 -->
+- E2 (induced) when any file holds a failure, the check reports each with its file, its line, and its kind, and its outcome says it is not valid; a statement form it cannot read (R373) is reported with its file and line, and the set is not reported valid.
+  <!-- ail id: E2; sdd.from: src/spec/project.ts, ../../.agents/spec/spec-integrity/README.md#R328, ../../.agents/spec/spec-integrity/README.md#R373 -->
+- E3 (induced) a part the caller names that is no spec file of the project and no folder holding one is a failure of kind `unknown-part`, saying so, and the check does not report the set valid.
+  <!-- ail id: E3; sdd.from: src/spec/project.ts, ../../.agents/spec/spec-integrity/README.md#R355 -->
+- E4 (induced) when the caller names parts, only the failures of their files are reported, and a citation in a part of a statement outside it is resolved against the whole project.
+  <!-- ail id: E4; sdd.from: src/spec/project.ts, ../../.agents/spec/spec-integrity/README.md#R356 -->
+- E5 (induced) a statement marked with `sdd.removing` is reported as a warning with each statement that still cites it, with the citer's list, file, and line, or as ready for the second removal when none does.
+  <!-- ail id: E5; sdd.from: src/spec/project.ts, ../../.agents/spec/spec-integrity/README.md#R410 -->
+- E6 (induced) a spec file under an `evals/` folder's `files/` tree is a fixture project of its own and is not read, and a record file is not a spec file.
+  <!-- ail id: E6; sdd.from: src/spec/project.ts, ../../.agents/spec/spec-integrity/README.md#R385 -->
+- E7 (induced) a design spec at any depth of the tree of `.agents/spec/` is read as every other spec file is.
+  <!-- ail id: E7; sdd.from: src/spec/project.ts, ../../.agents/spec/spec-integrity/README.md#R413 -->
+- E8 (induced) the same ID in two spec files of the project, the root and a child among them, is no failure.
+  <!-- ail id: E8; sdd.from: src/spec/project.ts, ../../.agents/spec/spec-integrity/README.md#R385, ../../.agents/spec/spec-integrity/README.md#R399 -->
+- E9 (induced) the findings the check gives for a design spec are those the structural check `validate.ts` V2 gives for it, since both read the file through `integrity.ts`.
+  <!-- ail id: E9; sdd.from: src/spec/project.ts, ../../.agents/spec/spec-integrity/README.md#R341 -->

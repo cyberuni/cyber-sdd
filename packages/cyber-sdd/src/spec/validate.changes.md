@@ -149,3 +149,18 @@ Source: spec-integrity R341, R435, R445 (approved by the Council), unit 1 of its
 ## E35
 
 Source: spec-integrity R501, R508 (approved by the Council), unit 3 of its build: V2 checks each `sdd.decided-by` item through the shared resolver with the `decided-by` reading. Induced from `src/spec/validate.ts`, with its test `E35`.
+
+## E36
+
+Source: spec-integrity R446, R503, R504, R507, R509 (approved by the Council), unit 4 of its build: the whole-project check. Induced from `src/spec/validate.ts`, with its test `E36`.
+
+
+## E37
+
+Source: spec-integrity R328, R329, R330, R374 (approved by the Council), unit 4 of its build: the whole-project check. Induced from `src/spec/validate.ts`, with its test `E37`.
+
+
+## E38
+
+Source: spec-integrity R413 (approved by the Council), unit 4 of its build: the whole-project check. Induced from `src/spec/validate.ts`, with its test `E38`.
+

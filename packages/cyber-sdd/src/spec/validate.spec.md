@@ -29,7 +29,7 @@ tests. A check that needs judgment is reported `manual`, and one whose condition
 - **Entry node:** `V` in the validate flowchart.
 - **Entry points:** `rules.mjs validate <spec path> [--kind child|standalone] [--ready] [--review-since <rev>] [--split
   <commit>] [--tests <path>]...` (primary).
-- **Inputs:** the spec folder or its README.md, or a functional spec (`<name>.spec.md`), for which only the record check of E32 runs, and the context some checks need: whether it is a child, whether it is
+- **Inputs:** the spec folder or its README.md, or a functional spec (`<name>.spec.md`), for which only the record check of E32 and the records of E36 run, and the context some checks need: whether it is a child, whether it is
   presented as ready, the revision a review started from, a split commit, the project's tests.
 - **Success:** one result per check, `pass`, `fail` with each finding and its line, `manual`, or `na`, and a failing exit
   code when any check fails.
@@ -73,6 +73,9 @@ flowchart TD
   V -->|E33: an item of sdd.from or sdd.serves that does not resolve| rs[Fails V2, naming the item]
   V -->|E34: an item written through a key or a relative path| kp34[Resolves as the resolver reads it]
   V -->|E35: an sdd.decided-by item that is not valid| db35[Fails V2, naming the item and why]
+  V -->|E36: a record of the front matter that breaks a rule| rc36[Fails V2 with its kind and line]
+  V -->|E37: a statement that cites itself or repeats an item| sc37[Fails V2, told apart from an invalid reference]
+  V -->|E38: a design spec at any depth| nd38[Read as a child, and as a parent when it has children]
 ```
 
 - E1 (induced) a spec has one H1 title, followed (for a standalone or parent spec) by a one-sentence
@@ -81,8 +84,8 @@ flowchart TD
   <!-- ail id: E1; sdd.from: skills/spec-controller/SKILL.md V1 -->
 - E2 (induced) each item under Non-goals, Key terms, Actors and goals, Criteria, and Open questions
   starts with an ID of its prefix, so does each use case heading and each edge of the graph, and no ID labels two items
-  across the parent and its children.
-  <!-- ail id: E2; sdd.from: skills/spec-controller/SKILL.md V2 -->
+  of one spec file; the same ID in two files, a parent and its child among them, is no duplicate (spec-integrity R385, R399).
+  <!-- ail id: E2; sdd.from: skills/spec-controller/SKILL.md V2, ../../.agents/spec/spec-integrity/README.md#R399 -->
 - E3 (induced) an ID that a commit in the spec's history removed, without adding it back in the
   same commit, fails when it labels an item now; a spec with no history cannot be checked and reads `manual`.
   <!-- ail id: E3; sdd.from: skills/spec-controller/SKILL.md V3 -->
@@ -183,3 +186,9 @@ flowchart TD
   <!-- ail id: E34; sdd.from: src/spec/validate.ts, ../../.agents/spec/spec-integrity/README.md#R341, ../../.agents/spec/spec-integrity/README.md#R435, ../../.agents/spec/spec-integrity/README.md#R445 -->
 - E35 (induced) V2 resolves every item of every `sdd.decided-by` of the spec with the resolver's `decided-by` reading: an issue or pull request source with its labels, or a Council date, is valid by its shape; a `<key>#<number>` source, or a decision recorded in a file, `research#D8`, resolves only through a key the spec's `sources:` declares, so a bare ID, a bare key, an `imports:`-only key, or a key the spec does not declare fails V2, naming the statement, the item, and why; nothing is fetched.
   <!-- ail id: E35; sdd.from: src/spec/validate.ts, ../../.agents/spec/spec-integrity/README.md#{R501, R508} -->
+- E36 (induced) V2 reports each problem of the file's `implements:`, `imports:`, and `sources:` records as a finding of kind `record` with the line of the entry: a key that breaks the key rule, a key declared in two records, a file declared under two keys, an entry whose path names no file, and a child design spec whose `implements:` names its parent; a record written as a list holds no key and no finding until the migration; and the check of a functional spec runs them too.
+  <!-- ail id: E36; sdd.from: src/spec/validate.ts, ../../.agents/spec/spec-integrity/README.md#R446, ../../.agents/spec/spec-integrity/README.md#R503, ../../.agents/spec/spec-integrity/README.md#R504, ../../.agents/spec/spec-integrity/README.md#R507, ../../.agents/spec/spec-integrity/README.md#R509 -->
+- E37 (induced) V2 reports a statement that cites itself, and an item that repeats another of its list, as findings of kinds `self-citation` and `duplicate`, and an item that resolves to nothing as `invalid-reference` or `unrecognized-reference`, each with the line of the statement; `integrity.spec.md` states the rules.
+  <!-- ail id: E37; sdd.from: src/spec/validate.ts, ../../.agents/spec/spec-integrity/README.md#R328, ../../.agents/spec/spec-integrity/README.md#R329, ../../.agents/spec/spec-integrity/README.md#R330, ../../.agents/spec/spec-integrity/README.md#R374 -->
+- E38 (induced) a design spec at any depth of the tree is read as a child when it links its parent and as a parent when a folder directly under it holds a `README.md`; a parent, a child that is also a parent included, may cite `UC*` and cites the use cases of itself and its children, and a child with no children of its own may not.
+  <!-- ail id: E38; sdd.from: src/spec/validate.ts, ../../.agents/spec/spec-integrity/README.md#R413 -->

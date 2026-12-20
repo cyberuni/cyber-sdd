@@ -223,3 +223,8 @@ export function git(cwd: string, ...args: string[]): string | undefined {
 		return undefined
 	}
 }
+
+/** An Open questions item that says none is open, such as `None open.` (validate E21): no question, and no ID to carry. */
+export const isPlaceholder = (text: string): boolean => /^none\b/i.test(text.trim())
+/** An item that starts with a list of IDs, such as `Q65, Q66, and Q67 moved to the parent` (validate E22): it points at items held elsewhere and labels none. */
+export const isPointer = (text: string): boolean => /^Q\d+(?:(?:,\s*(?:and\s+)?|\s+and\s+)Q\d+)+\b/.test(text.trim())

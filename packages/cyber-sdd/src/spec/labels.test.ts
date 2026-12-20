@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { declaredItems, declaredLabels } from './labels.js'
+import { declaredItems, declaredLabels, declaredLabelsAt } from './labels.js'
 
 describe('the labels a file declares (R532, R533, R534)', () => {
 	it('E1: a file is an AIL file when the comment line or metadata.ail opts it in, and no other does', () => {
@@ -45,5 +45,15 @@ describe('the labels a file declares (R532, R533, R534)', () => {
 		expect(items?.get('R1')?.range?.endLine).toBe(6)
 		expect(items?.get('X9')?.count).toBe(1)
 		expect(items?.get('R3')?.count).toBe(2)
+	})
+	it('E8: each label is listed with the line it opens on, in the order declaredLabels gives', () => {
+		const text = '# T\n\n- R1 a\n- R2 b\n\n| ID |\n| --- |\n| A1 |\n\n- R1 again\n'
+		expect(declaredLabelsAt(text)).toEqual([
+			{ label: 'R1', line: 3 },
+			{ label: 'R2', line: 4 },
+			{ label: 'A1', line: 8 },
+			{ label: 'R1', line: 10 },
+		])
+		expect(declaredLabelsAt(text).map((l) => l.label)).toEqual(declaredLabels(text))
 	})
 })

@@ -209,7 +209,13 @@ None.
 			)?.[0],
 		).toContain('edge has no ID')
 		put('archive/other/README.md', '# O\n\nSee [parent](../README.md).\n\n## Use cases\n\n### UC1 — Dup (A1)\n')
-		expect(messages(join(root, 'archive'), 'V2')?.some((m) => m.startsWith('UC1 labels two'))).toBe(true)
+		// R385, R399: the same ID in a child is no duplicate of the parent's, and one file labelling it twice is.
+		expect(messages(join(root, 'archive'), 'V2')?.some((m) => m.includes('labels two'))).toBeFalsy()
+		put(
+			'archive/other/README.md',
+			'# O\n\nSee [parent](../README.md).\n\n## Use cases\n\n### UC1 — Dup (A1)\n\n### UC1 — Dup (A1)\n',
+		)
+		expect(messages(join(root, 'archive/other'), 'V2')?.some((m) => m.startsWith('UC1 labels two'))).toBe(true)
 	})
 	it('E3: an ID removed in the history that labels an item again fails', () => {
 		const path = spec()
@@ -731,7 +737,7 @@ describe('statements, their annotations, and the record file (parent R199, R292)
 					`---\nimports:\n  spec: ../README.md\nmetadata:\n  ail: "1.0"\n---\n${s.replace('  <!-- ail id: R2 -->', `  <!-- ail id: R2; sdd.from: ${cites} -->`)}`,
 				'archive/kid/README.md',
 			)
-		const ok = kid('spec#R1, ../../src/x.spec.md#E1, spec#{R1, R2}')
+		const ok = kid('spec#R1, ../../src/x.spec.md#E1, spec#{R2}')
 		expect(messages(ok, 'V2')).toEqual([])
 		expect(status(ok, 'V2')?.status).toBe('pass')
 		expect(messages(kid('other#R1'), 'V2')?.[0]).toContain('other is no key')
@@ -877,5 +883,55 @@ describe('statements, their annotations, and the record file (parent R199, R292)
 		expect(r.checks[0]?.findings.map((f) => f.message)).toEqual(['E1 has no entry in a.changes.md'])
 		put('src/a.changes.md', '# Changes\n\n## E1\n\nRecord.\n')
 		expect(run(join(root, 'src/a.spec.md')).ok).toBe(true)
+	})
+	it('E36: a record that breaks a rule is a finding of V2 with its kind and line, and a functional spec is checked too (spec-integrity R446, R503, R504, R507, R509)', () => {
+		spec()
+		put('package.json', '{}\n')
+		const kid = (records: string) =>
+			spec((s) => `---\n${records}metadata:\n  ail: "1.0"\n---\n${s}`, 'archive/kid/README.md')
+		const bad = run(kid('implements:\n  Bad_Key: ../README.md\n'))
+		expect(bad.checks.find((c) => c.id === 'V2')?.findings).toEqual([
+			expect.objectContaining({ kind: 'record', line: 3, message: expect.stringContaining('R446') }),
+		])
+		const parent = run(kid('implements:\n  spec: ../README.md\n'))
+		expect(parent.checks.find((c) => c.id === 'V2')?.findings[0]?.message).toContain('R509')
+		expect(status(kid('imports:\n  spec: ../README.md\n'), 'V2')?.status).toBe('pass')
+		expect(status(kid('implements:\n  - ../README.md\n'), 'V2')?.status).toBe('pass')
+		put('src/f.spec.md', '---\nimports:\n  gone: ./missing.md\nmetadata:\n  ail: "1.0"\n---\n\n# F\n')
+		const fn = run(join(root, 'src/f.spec.md'))
+		expect(fn.ok).toBe(false)
+		expect(fn.checks[0]?.findings[0]).toMatchObject({ kind: 'record', line: 3 })
+	})
+	it('E37: a statement that cites itself or repeats an item fails V2, told apart from an invalid reference', () => {
+		put('package.json', '{}\n')
+		const cite = (list: string) =>
+			messages(
+				spec(
+					(s) => s.replace('  <!-- ail id: R2 -->', `  <!-- ail id: R2; sdd.from: ${list} -->`),
+					'.agents/spec/archive/README.md',
+				),
+				'V2',
+			) ?? []
+		expect(cite('R2')[0]).toContain('R2 cites itself')
+		expect(cite('R1, R1')[0]).toContain('holds a duplicate')
+		expect(cite('R1, R1..R2')).toEqual(expect.arrayContaining([expect.stringContaining('cites itself')]))
+		expect(cite('R7')[0]).toContain('does not resolve')
+		expect(cite('./nope.md')[0]).toContain('does not resolve')
+		expect(cite('R1')).toEqual([])
+	})
+	it('E38: a design spec at any depth is a child by its link and a parent by its children, and may cite UC* only as a parent', () => {
+		spec()
+		const withUc = (s: string) => s.replace('(UC1, E1)', '(UC*, E1)')
+		const nested = (path: string, over: (s: string) => string = (s) => s) => {
+			put(path, over(GOOD).replace('# Archive', '# Archive\n\nSee [parent](../README.md).'))
+			put(join(dirname(path), 'changes.md'), recordFor(over(GOOD)))
+			return join(root, path)
+		}
+		const mid = nested('archive/mid/README.md', withUc)
+		expect(messages(mid, 'V2')).toEqual([])
+		expect(messages(mid, 'V5')?.some((m) => m.includes('UC* is valid only in a parent'))).toBe(true)
+		nested('archive/mid/deep/README.md')
+		expect(messages(mid, 'V5')?.some((m) => m.includes('UC* is valid only in a parent'))).toBeFalsy()
+		expect(status(join(root, 'archive/mid/deep/README.md'), 'V2')?.status).toBe('pass')
 	})
 })

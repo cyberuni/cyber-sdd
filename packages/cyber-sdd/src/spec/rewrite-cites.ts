@@ -18,36 +18,34 @@ export interface CiteChange {
 }
 
 /**
- * Rewrites the items of the statement or line at `index` of `abs`, in `lines` (the file's lines, which may have moved by
- * `delta` since `reading` read them): `edit` is given each atom and changes it, returning whether it did. Nothing is
- * written when no item changes. `where` opens a refusal's message.
+ * Rewrites the lists of the statement or line at `index` of `abs`, in `lines` (the file's lines, which may have moved by
+ * `delta` since `reading` read them): `edit` is given the atoms of each list and returns the atoms to write back with
+ * what it changed, or nothing when it changed none. Nothing is written when no list changes. `where` opens a refusal's
+ * message.
  */
-export function rewriteCite(
+export function rewriteLists<C extends CiteChange>(
 	reading: Reading,
 	abs: string,
 	index: number,
 	lines: string[],
 	delta: number,
 	where: string,
-	edit: (list: Ctx, atom: Atom) => boolean,
-): { ok: true; changes: CiteChange[] } | { ok: false; message: string } {
+	edit: (list: Ctx, atoms: Atom[]) => { atoms: Atom[]; changes: C[] } | undefined,
+): { ok: true; changes: C[] } | { ok: false; message: string } {
 	const at = annotationOf(reading, abs, index)
 	if (!at.ok) return { ok: false, message: `${where} ${at.message}` }
 	const p = at.parsed
 	const declared = declaredOf(readEntries(reading.doc(abs).front))
 	const out = { from: p.from, serves: p.serves, 'decided-by': p.decidedBy }
-	const changes: CiteChange[] = []
+	const changes: C[] = []
 	for (const list of ['from', 'serves', 'decided-by'] as const) {
-		const atoms = out[list].map((raw) => atomOf(list, raw, declared))
-		let touched = false
-		for (const a of atoms) {
-			const was = a.raw.trim()
-			if (!edit(list, a)) continue
-			if (a.kind !== 'opaque') a.touched = true
-			touched = true
-			changes.push({ list: `sdd.${list}`, from: was, to: render(a) })
-		}
-		if (touched) out[list] = atoms.map(render)
+		const done = edit(
+			list,
+			out[list].map((raw) => atomOf(list, raw, declared)),
+		)
+		if (!done || done.changes.length === 0) continue
+		out[list] = done.atoms.map(render)
+		changes.push(...done.changes)
 	}
 	if (changes.length === 0) return { ok: true, changes }
 	let annotation: string
@@ -68,4 +66,29 @@ export function rewriteCite(
 	const own = reading.doc(abs).lines[at.annotation] as string
 	lines[at.annotation + delta] = `${own.match(/^\s*/)?.[0] ?? ''}${annotation}`
 	return { ok: true, changes }
+}
+
+/**
+ * Rewrites the items of the statement or line at `index` of `abs`, in `lines`: `edit` is given each atom and changes it,
+ * returning whether it did. Nothing is written when no item changes. `where` opens a refusal's message.
+ */
+export function rewriteCite(
+	reading: Reading,
+	abs: string,
+	index: number,
+	lines: string[],
+	delta: number,
+	where: string,
+	edit: (list: Ctx, atom: Atom) => boolean,
+): { ok: true; changes: CiteChange[] } | { ok: false; message: string } {
+	return rewriteLists<CiteChange>(reading, abs, index, lines, delta, where, (list, atoms) => {
+		const changes: CiteChange[] = []
+		for (const a of atoms) {
+			const was = a.raw.trim()
+			if (!edit(list, a)) continue
+			if (a.kind !== 'opaque') a.touched = true
+			changes.push({ list: `sdd.${list}`, from: was, to: render(a) })
+		}
+		return { atoms, changes }
+	})
 }

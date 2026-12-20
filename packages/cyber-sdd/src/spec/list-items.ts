@@ -32,6 +32,27 @@ export const render = (a: Atom): string => {
 			: `${a.q}#{${a.members.join(', ')}}`
 }
 
+/** An item written as `q`'s: into the first braced group in the list that names `q`, at its end, else as an item of its own at the list's end (R482); a bare item is always its own. */
+export function placeInGroup(atoms: Atom[], q: string, member: string): void {
+	const group = q === '' ? undefined : atoms.find((b) => b.kind === 'ids' && b.q === q)
+	if (group?.kind === 'ids') {
+		group.members.push(member)
+		group.touched = true
+	} else atoms.push({ kind: 'ids', raw: '', q, members: [member], touched: true })
+}
+
+/** The members of an item that names IDs as they are written: a hyphen range as `R1-R5`, which the atom reads as its `..` form. */
+export function writtenMembers(a: Extract<Atom, { kind: 'ids' }>): string[] {
+	const raw = a.raw.trim()
+	const frag = a.q === '' ? raw : raw.slice(raw.indexOf('#') + 1).trim()
+	const inner = frag.startsWith('{') && frag.endsWith('}') ? frag.slice(1, -1) : frag
+	const out = inner
+		.split(',')
+		.map((m) => m.trim())
+		.filter((m) => m !== '')
+	return out.length === a.members.length ? out : a.members
+}
+
 /** The keys a file declares, by record. */
 export const declaredOf = (e: Entries): DeclaredKeys => ({
 	implements: new Set(e.implements.keys()),

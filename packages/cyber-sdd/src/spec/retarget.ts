@@ -6,7 +6,7 @@
 import { dirname, resolve } from 'node:path'
 import { designOf } from './citers.js'
 import { type Entries, readEntries } from './entries.js'
-import { type Atom, atomOf, declaredOf, isRange, itemOf } from './list-items.js'
+import { type Atom, atomOf, declaredOf, isRange, itemOf, placeInGroup } from './list-items.js'
 import { read } from './markdown.js'
 import type { Reading } from './reading.js'
 import { type Ctx, classify } from './reference.js'
@@ -132,11 +132,7 @@ export function planner(reading: Reading, base: string, texts: ReadonlyMap<strin
 					}
 					a.members.splice(k, 1)
 					k--
-					const group = q === '' ? undefined : atoms.find((b) => b.kind === 'ids' && b.q === q)
-					if (group?.kind === 'ids') {
-						group.members.push(id)
-						group.touched = true
-					} else atoms.push({ kind: 'ids', raw: '', q, members: [id], touched: true })
+					placeInGroup(atoms, q, id)
 				}
 			} else if (a.kind === 'source') {
 				const key = a.source.split('#')[0] as string

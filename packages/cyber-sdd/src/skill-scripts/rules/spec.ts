@@ -19,6 +19,7 @@ main(() =>
 			'entry',
 			'move',
 			'move-statement',
+			'format',
 			'ready',
 			'lint',
 			'statement',

@@ -34,6 +34,8 @@ Record before 2026-12-18: (assumed)
 
 Revised by agent, from Council's words 2026-12-18 on cyber-sdd#289 Q133, option O334: "revise R284 to opt such files in with `metadata.ail` front matter", and parent R301. A design spec with no front matter gets one, and the comment `<!-- ail 1.0 -->` it opted in with would no longer opt it in once front matter stands above it. The new front matter now holds `metadata.ail: "1.0"` and the comment is removed. `cyber-sdd#289 Q133 O334` and `parent R301` added to `sdd.from`; state stays assumed, as the Council's words name the opt-in form, not this criterion.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q133 O334; added sdd.decided-by cyber-sdd#289 Q133; added sdd.decided-by cyber-sdd#289 O334.
+
 ## E7
 
 Record before 2026-12-18: (assumed)
@@ -49,3 +51,5 @@ Record before 2026-12-18: (assumed)
 ## E10
 
 Source: spec-integrity R345, R397 (approved by the Council), unit 6 of its build. Induced from `src/spec/deprecate.ts`, which now writes through `src/spec/write.ts`, with its test `E10`.
+
+The reference lists were formatted through the command (src/spec/deprecate.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R345 was gathered into ../../.agents/spec/spec-integrity/README.md#{R345, R397}; sdd.from ../../.agents/spec/spec-integrity/README.md#R397 was gathered into ../../.agents/spec/spec-integrity/README.md#{R345, R397}.

@@ -46,6 +46,6 @@ Every design criterion of the sdd spec has a collaboration graph below, so the f
 - R237.1 (assumed) sdd -> implement: [sdd UC14](../../../skills/sdd/sdd.spec.md#uc14--read-a-request-and-run-the-workflows-it-needs-a1). Tests: sdd cases `code-in-words`.
   <!-- ail id: R237.1; sdd.from: skills/sdd/SKILL.md -->
 - R237.2 (assumed) sdd -> script `src/verdicts`: [read UC3](../../../src/verdicts/read.spec.md#uc3--decide-whether-a-specs-readiness-record-still-stands-a3). Tests: vitest tests `src/verdicts/read.test.ts#E13`, `src/verdicts/read.test.ts#E14`, `src/verdicts/read.test.ts#E15`.
-  <!-- ail id: R237.2; sdd.from: skills/sdd/SKILL.md, Q227 O353 -->
+  <!-- ail id: R237.2; sdd.from: skills/sdd/SKILL.md; sdd.decided-by: Council 2026-12-09 {Q227, O353} -->
 - R237.3 (assumed) sdd -> spec: [spec UC13](../../../skills/spec-controller/spec-controller.spec.md#uc13--check-and-record-a-design-specs-readiness-a1-a3). Tests: sdd cases `code-in-words`, `code-ready-standing`, `code-not-ready`.
-  <!-- ail id: R237.3; sdd.from: skills/sdd/SKILL.md, Q227 O353 -->
+  <!-- ail id: R237.3; sdd.from: skills/sdd/SKILL.md; sdd.decided-by: Council 2026-12-09 {Q227, O353} -->

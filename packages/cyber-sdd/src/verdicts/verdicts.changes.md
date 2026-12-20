@@ -14,9 +14,13 @@ Record before 2026-12-18: (induced, from `verdicts.ts`)
 
 Record before 2026-12-18: (directed, from parent R174; revised by the Council 2026-12-14, D12 O82)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `D12 O82` is named from the dated record: Council 2026-12-14 (record entry of this statement). Updated through the command: removed sdd.from D12 O82; added sdd.decided-by Council 2026-12-14 D12; added sdd.decided-by Council 2026-12-14 O82.
+
 ## E2
 
 Record before 2026-12-18: (directed, from parent R181; revised by the Council 2026-12-14, D12 O82, from parent R174)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `D12 O82` is named from the dated record: Council 2026-12-14 (record entry of this statement). Updated through the command: removed sdd.from D12 O82; added sdd.decided-by Council 2026-12-14 D12; added sdd.decided-by Council 2026-12-14 O82.
 
 ## E3
 
@@ -32,9 +36,13 @@ Removed R185, which this statement cited as `parent R185`: its ID is no longer i
 
 Record before 2026-12-18: (directed, from parent R112, R172, R173, `code-controller.spec.md` E46, E49, E60; revised by the Council 2026-12-14, Q19 O50, from parent K9, R177, R210)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q19 O50` is named from the dated record: Council 2026-12-14 (record entry of this statement). Updated through the command: removed sdd.from Q19 O50; added sdd.decided-by Council 2026-12-14 Q19; added sdd.decided-by Council 2026-12-14 O50.
+
 ## E6
 
 Record before 2026-12-18: (directed, from parent R112, R172, `code-controller.spec.md` E47, E48, E59; revised by the Council 2026-12-14, Q19 O50, from parent K9)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q19 O50` is named from the dated record: Council 2026-12-14 (record entry of this statement). Updated through the command: removed sdd.from Q19 O50; added sdd.decided-by Council 2026-12-14 Q19; added sdd.decided-by Council 2026-12-14 O50.
 
 ## E7
 
@@ -52,9 +60,13 @@ Record before 2026-12-18: (directed, from parent R176, `code-controller.spec.md`
 
 Record before 2026-12-18: (directed, the Council 2026-12-03, Q154 O168, from parent R203)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q154 O168` is named from the dated record: Council 2026-12-03 (record entry of this statement). Updated through the command: removed sdd.from Q154 O168; added sdd.decided-by Council 2026-12-03 Q154; added sdd.decided-by Council 2026-12-03 O168.
+
 ## E11
 
 Record before 2026-12-18: (directed, the Council 2026-12-03, Q157 O175, from parent R210)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q157 O175` is named from the dated record: Council 2026-12-03 (record entry of this statement). Updated through the command: removed sdd.from Q157 O175; added sdd.decided-by Council 2026-12-03 Q157; added sdd.decided-by Council 2026-12-03 O175.
 
 ## E12
 
@@ -87,6 +99,8 @@ Record before 2026-12-18: (induced, from `code-controller.spec.md` E50)
 ## E19
 
 Record before 2026-12-18: (induced, from `code-controller.spec.md` E57, E58, E62, parent R177, R182; revised by the Council 2026-12-14, Q19 O50, from parent K9)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q19 O50` is named from the dated record: Council 2026-12-14 (record entry of this statement). Updated through the command: removed sdd.from Q19 O50; added sdd.decided-by Council 2026-12-14 Q19; added sdd.decided-by Council 2026-12-14 O50.
 
 ## E20
 

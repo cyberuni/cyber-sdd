@@ -4,6 +4,8 @@ implements:
   - ../../skills/spec-controller/spec-controller.spec.md
 tests:
   - deprecate.test.ts
+sources:
+  cyber-sdd: https://github.com/cyberuni/cyber-sdd
 metadata:
   ail: "1.0"
 ---
@@ -63,7 +65,7 @@ flowchart TD
 - E5 (induced) only the front matter of the file given changes; every other byte stays, but for the opt-in comment E6 moves into the front matter.
   <!-- ail id: E5; sdd.from: skills/spec-controller/spec-controller.spec.md; sdd.why: no functional spec is marked and no criterion changes, `references/controller.md` Write with a deprecation -->
 - E6 (assumed) a design spec with no front matter gets a front matter holding the keys, above its text; when it is opted in by `<!-- ail 1.0 -->` (parent R284), the new front matter also holds `metadata.ail: "1.0"` and the comment is removed, since a comment in a file with front matter does not opt it in (parent R301).
-  <!-- ail id: E6; sdd.from: cyber-sdd#289 Q133 O334, parent R301 -->
+  <!-- ail id: E6; sdd.from: parent R301; sdd.decided-by: cyber-sdd#289 {Q133, O334} -->
 - E7 (assumed) `deprecated: false` is read as not marked, and is set to `true` in its place.
   <!-- ail id: E7 -->
 - E8 (assumed) a feature marked with no `replaced-by` that is now given a replacement counts as a differing replacement
@@ -72,4 +74,4 @@ flowchart TD
 - E9 (assumed) a replacement with whitespace, a colon, or a hash in it, and a path with no file, are refused.
   <!-- ail id: E9 -->
 - E10 (induced) the front matter is written through the write step (`write.spec.md`, spec-integrity R345): a registry that cannot be read refuses the deprecation (spec-integrity R397), naming the registry, and the file is not written; in a project with a spec folder the registry is brought up to date in the same run.
-  <!-- ail id: E10; sdd.from: src/spec/deprecate.ts, ../../.agents/spec/spec-integrity/README.md#R345, ../../.agents/spec/spec-integrity/README.md#R397 -->
+  <!-- ail id: E10; sdd.from: src/spec/deprecate.ts, ../../.agents/spec/spec-integrity/README.md#{R345, R397} -->

@@ -10,6 +10,8 @@ Source: the Architect's structure review of `src/spec/resolve.ts` (F82 of the sp
 
 Source: the Architect's structure review of `src/spec/resolve.ts` (F82 of the spec-integrity build). Moved from `resolve.spec.md` E1 (a decision, a commit, a reference, a URL, and Council and a date by their form): the code moved from `src/spec/resolve.ts` to `src/spec/legacy.ts` with no change of behavior, and this criterion states the unit-level part, tested on `makeLegacy` directly. The resolver's own criterion stays in `resolve.spec.md`, with its test, because the realization cites `resolve.test.ts#E1` to `#E5` and `#E25`.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 O3; added sdd.decided-by cyber-sdd#289 O3.
+
 ## E2
 
 Source: the Architect's structure review of `src/spec/resolve.ts` (F82 of the spec-integrity build). Moved from `resolve.spec.md` E2 (an ID, a wildcard, and `R1 to R3` through the family): the code moved from `src/spec/resolve.ts` to `src/spec/legacy.ts` with no change of behavior, and this criterion states the unit-level part, tested on `makeLegacy` directly. The resolver's own criterion stays in `resolve.spec.md`, with its test, because the realization cites `resolve.test.ts#E1` to `#E5` and `#E25`.

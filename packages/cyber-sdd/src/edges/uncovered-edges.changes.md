@@ -38,9 +38,13 @@ Record before 2026-12-18: (assumed)
 
 Record before 2026-12-18: (induced, from `src/edges/coverage.ts`, parent R167; revised as directed by the Council 2026-12-08, Q169 O191: an eval case is not the only coverage of a functional spec's edge, see E15)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q169 O191` is named from the dated record: Council 2026-12-08 (record entry of this statement). Updated through the command: removed sdd.from Q169 O191; added sdd.decided-by Council 2026-12-08 Q169; added sdd.decided-by Council 2026-12-08 O191.
+
 ## E7
 
 Record before 2026-12-18: (induced, from `coverage.ts` and `piece-spec.test.ts`, parent R194; revised as directed by the Council 2026-12-08, Q169 O191)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q169 O191` is named from the dated record: Council 2026-12-08 (record entry of this statement). Updated through the command: removed sdd.from Q169 O191; added sdd.decided-by Council 2026-12-08 Q169; added sdd.decided-by Council 2026-12-08 O191.
 
 ## E8
 
@@ -78,6 +82,8 @@ Record before 2026-12-18: (assumed)
 
 Record before 2026-12-18: (directed, the Council 2026-12-08, Q169 O191, amends O79; parent R214)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q169 O191`, `O79` is named from the dated record: Council 2026-12-08 (record entry of this statement). Updated through the command: removed sdd.from Q169 O191; removed sdd.from O79; added sdd.decided-by Council 2026-12-08 Q169; added sdd.decided-by Council 2026-12-08 O191; added sdd.decided-by Council 2026-12-08 O79.
+
 ## E16
 
 Record before 2026-12-18: (assumed)
@@ -85,3 +91,5 @@ Record before 2026-12-18: (assumed)
 ## E17
 
 Record before 2026-12-18: (directed, the Council 2026-12-08, Q169 O191)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q169 O191` is named from the dated record: Council 2026-12-08 (record entry of this statement). Updated through the command: removed sdd.from Q169 O191; added sdd.decided-by Council 2026-12-08 Q169; added sdd.decided-by Council 2026-12-08 O191.

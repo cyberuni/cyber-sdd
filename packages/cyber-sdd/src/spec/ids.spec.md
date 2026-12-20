@@ -4,6 +4,8 @@ implements:
   - ../../skills/spec-controller/spec-controller.spec.md
 tests:
   - ids.test.ts
+sources:
+  cyber-sdd: https://github.com/cyberuni/cyber-sdd
 metadata:
   ail: "1.0"
 ---
@@ -54,7 +56,7 @@ flowchart TD
 - E4 (induced) the IDs of each `--also` file, and of its history, count too.
   <!-- ail id: E4; sdd.from: skills/spec-controller/SKILL.md V2, skills/spec-controller/references/split.md; sdd.why: IDs are shared across the parent and its children -->
 - E5 (assumed) the next number is above the highest, never the lowest gap, since a gap may be the ID of a removed statement (E3).
-  <!-- ail id: E5; sdd.from: cyber-sdd#289 Q125 O315 -->
+  <!-- ail id: E5; sdd.decided-by: cyber-sdd#289 {Q125, O315} -->
 - E6 (assumed) a prefix that is an ID, such as `UC1` or `A1`, gives the next extension of it, `UC1.2` or `A1.2`.
   <!-- ail id: E6 -->
 - E7 (assumed) an ID defines an item only where a list item, a table row, a heading, or an edge label starts with it; one
@@ -65,6 +67,6 @@ flowchart TD
   <!-- ail id: E8 -->
 - E9 (induced) an ID in the annotation under a statement, as its `id`, or among its `sdd.from` or `sdd.serves` items, defines no item and is
   not counted: the `id` repeats the ID of the line above it, and the others cite.
-  <!-- ail id: E9; sdd.from: parent R199, parent R280, cyber-sdd#289 Q64 O178 -->
+  <!-- ail id: E9; sdd.from: parent R199, parent R280; sdd.decided-by: cyber-sdd#289 {Q64, O178} -->
 - E10 (induced) an ID the project's registry holds for the file, in use or retired, counts although the file and its history no longer hold it, so each spec file numbers its own IDs and never offers one used before (spec-integrity R303, R444); a project with no registry counts none, and a registry that cannot be read refuses the call, naming it (spec-integrity R397).
-  <!-- ail id: E10; sdd.from: src/spec/ids.ts, ../../.agents/spec/spec-integrity/README.md#R303, ../../.agents/spec/spec-integrity/README.md#R444, ../../.agents/spec/spec-integrity/README.md#R397 -->
+  <!-- ail id: E10; sdd.from: src/spec/ids.ts, ../../.agents/spec/spec-integrity/README.md#{R303, R444, R397} -->

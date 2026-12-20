@@ -4,6 +4,9 @@ implements:
   - ../../skills/spec-controller/spec-controller.spec.md
 tests:
   - statement.test.ts
+sources:
+  cyber-sdd: https://github.com/cyberuni/cyber-sdd
+  cyber-agentkit: https://github.com/cyber-uni/cyber-agentkit
 metadata:
   ail: "1.0"
 ---
@@ -93,15 +96,15 @@ flowchart TD
 - E1 (induced) a statement is a list item `- <ID> (<state>) <text>` followed by an
   indented annotation line (E14), and reads as its ID, its state (the word in the parenthesis), its text, and the values
   of the annotation's keys (E16, E17).
-  <!-- ail id: E1; sdd.from: parent R199, parent R279, parent R280, D14, cyber-sdd#289 Q64 O178 -->
+  <!-- ail id: E1; sdd.from: parent R199, parent R279, parent R280; sdd.decided-by: Council 2026-12-03 D14, cyber-sdd#289 {Q64, O178} -->
 - E2 (induced) the state is one of approved, directed, tentative, induced, or assumed;
   any other word in its place is refused, `retired` included, which is not a sixth state (E3, parent R279).
   <!-- ail id: E2; sdd.from: parent K2, parent R55, parent R279 -->
 - E3 (directed) `retired` is not a state: no statement is kept as retired, and a statement that no longer holds is removed with its record entry, so `(retired)` in the place of a state is refused, and the reason says the statement is removed.
-  <!-- ail id: E3; sdd.from: cyber-sdd#289 Q125 O315, parent R282 -->
+  <!-- ail id: E3; sdd.from: parent R282; sdd.decided-by: cyber-sdd#289 {Q125, O315} -->
 - E5 (induced) a state is written once, after the
   ID; the words of a `sdd.why` are never read as a state.
-  <!-- ail id: E5; sdd.from: parent K2, parent R279, cyber-sdd#289 Q65 O189; sdd.why: the state is written only after the ID, revised by the agent, cyber-sdd#289 round 6 J261 -->
+  <!-- ail id: E5; sdd.from: parent K2, parent R279; sdd.decided-by: cyber-sdd#289 {Q65, O189}; sdd.why: the state is written only after the ID, revised by the agent, cyber-sdd#289 round 6 J261 -->
 - E6 (induced) an induced statement with no source, neither an item of `sdd.from` nor one of `sdd.decided-by` (E29), is refused, a use case heading (E24) that is induced among them (parent K5).
   <!-- ail id: E6; sdd.from: parent K5, ../../.agents/spec/spec-integrity/README.md#R501; sdd.why: an induced statement names its source, R280, and a decision the statement rests on is one -->
 - E7 (induced) a line with no parenthesized state after its ID, a parenthesis never closed, or no text
@@ -109,7 +112,7 @@ flowchart TD
   <!-- ail id: E7; sdd.from: parent R199, parent R279 -->
 - E8 (assumed) anything after the state word in the parenthesis is refused: a comma and sources by E13, with its migration reason, and anything else by this criterion, so `(induced; from X)`, `(induced from X)` and
   `(tentative: "...")` are refused.
-  <!-- ail id: E8; sdd.from: cyber-sdd#289 J262 -->
+  <!-- ail id: E8; sdd.decided-by: cyber-sdd#289 J262 -->
 - E9 (induced) `lint` reports each malformed statement line with its line
   number, its ID, the reason, and the line.
   <!-- ail id: E9; sdd.from: parent R199; sdd.why: a validator checks it -->
@@ -123,44 +126,44 @@ flowchart TD
   nested list item, or the next statement; its line number stays the first line's, and its annotation is the last line of
   its list item, indented to the item's text, after any nested list item or table it holds, which is where `ail` reads a
   list item's annotation; one amid the item's content is not read, and the statement is refused for having none. `lint`, the spec facts, and the conservative-change check read it so.
-  <!-- ail id: E12; sdd.from: F127, cyber-sdd#289 Q64 O178; sdd.why: the house specs wrap a long statement onto the next lines -->
+  <!-- ail id: E12; sdd.from: F127; sdd.decided-by: cyber-sdd#289 {Q64, O178}; sdd.why: the house specs wrap a long statement onto the next lines -->
 - E13 (directed) a line in the old form, a comma and sources after the state, such as
   `(induced, from X)`, is refused, and the reason says `rules.mjs migrate` rewrites it; no tool reads both forms.
-  <!-- ail id: E13; sdd.from: cyber-sdd#289 Q67 O185, parent R283 -->
+  <!-- ail id: E13; sdd.from: parent R283; sdd.decided-by: cyber-sdd#289 {Q67, O185} -->
 - E14 (directed) each statement is followed by an annotation, an indented line on its own that
   starts `<!-- ail ` and ends `-->`; a statement with no source has no `sdd.from` key and still carries one, holding `id` and the `sdd.serves` and `sdd.why` its rules give it
   (a use-case field bullet with nothing to hold: `<!-- ail -->`), and a statement with none under it is refused.
-  <!-- ail id: E14; sdd.from: cyber-sdd#289 Q64 O178, parent R280 -->
+  <!-- ail id: E14; sdd.from: parent R280; sdd.decided-by: cyber-sdd#289 {Q64, O178} -->
 - E15 (directed) on a line that has an ID, `id` is the first key of the annotation and equals that ID;
   an annotation whose `id` comes later, is missing, or names another ID is refused. A line with no ID has no `id` key, and one is refused.
-  <!-- ail id: E15; sdd.from: cyber-sdd#289 Q64 O178, cyber-sdd#289 Q74 O203, parent R280 -->
+  <!-- ail id: E15; sdd.from: parent R280; sdd.decided-by: cyber-sdd#289 {Q64, O178, Q74, O203} -->
 - E16 (directed) `sdd.from` and `sdd.serves` are lists: the values separated by commas, each trimmed, kept in the order
   written. A decision such as `Q230 O354` is one item; a range such as `R245 to R253` and a wildcard such as `UC*`
   are each one item as written.
-  <!-- ail id: E16; sdd.from: cyber-sdd#289 P25, parent R281 -->
+  <!-- ail id: E16; sdd.from: parent R281; sdd.decided-by: cyber-sdd#289 P25 -->
 - E17 (directed) `id` and `sdd.why` hold one value each. `ail` splits a value at its commas, so
   the reader rejoins the pieces of `sdd.why` with a comma and a space: a reason whose commas are each followed by one space reads as written, and one whose commas had other spacing reads with a comma and a space in their place (parent R281).
-  <!-- ail id: E17; sdd.from: cyber-sdd#289 P25, parent R281 -->
+  <!-- ail id: E17; sdd.from: parent R281; sdd.decided-by: cyber-sdd#289 P25 -->
 - E18 (directed) a value never contains a semicolon: `ail` 2.29.0 silently drops an annotation with one in a value, so the
   reader refuses a value that holds one, and `lint` reports it.
-  <!-- ail id: E18; sdd.from: cyber-sdd#289 P25, cyber-agentkit#737, parent R289 -->
+  <!-- ail id: E18; sdd.from: parent R289; sdd.decided-by: cyber-sdd#289 P25, cyber-agentkit#737 -->
 - E19 (assumed) a key of the annotation other than `id`, `sdd.from`, `sdd.decided-by`, `sdd.serves`, `sdd.why`, and `sdd.removing` is refused, so a mistyped key never
   reads as no sources; this includes `sdd.state` and any key for history or quotes, which are in the record (parent R292).
   <!-- ail id: E19; sdd.from: parent R280, ../../.agents/spec/spec-integrity/README.md#{R405, R406, R501, R502} -->
 - E20 (directed) a file that holds a statement is opted in by `metadata.ail: "1.0"` in its front matter when it has front matter, and by `<!-- ail 1.0 -->` before its first heading when it has none (parent R284). In a file with front matter only the key opts it in: a leftover `<!-- ail 1.0 -->` comment, a `metadata.ail` of another value, and an unquoted `ail: 1.0`, which YAML reads as a number, do not (parent R301). A file that holds a statement and is not opted in is
   reported by `lint` once, and that fails the command as E11 does for a malformed line, since without it the annotations are not read as `ail`; the message names the form the file's front matter calls for.
-  <!-- ail id: E20; sdd.from: cyber-sdd#289 Q68 O188, parent R284, cyber-sdd#289 J264, cyber-sdd#289 Q133 O334, parent R301 -->
+  <!-- ail id: E20; sdd.from: parent R284, parent R301; sdd.decided-by: cyber-sdd#289 {Q68, O188, J264, Q133, O334} -->
 - E21 (directed) a use-case field bullet (`- Trigger (approved) ...`, `- Entry node`, `- Entry points`, `- Inputs`, `- Success`, `- Extensions`) is not a statement (parent K1) and has no ID, yet it takes the
   same form, with a state in its parenthesis and an annotation holding the keys of parent R280 except `id`, so `sdd.from`, `sdd.serves`, and `sdd.why` are allowed and the `id` key is not (E15); its history is in the record under the heading of its use case (parent R292). A field bullet with no annotation line under it is refused, as E14 refuses a statement, and a bullet with nothing to hold carries the empty `<!-- ail -->` (parent R280). No check protects its state (cyber-sdd#298). A bullet with no parenthesized state, bold or not (`- **Trigger:**`, `- **serves:**`, `- Extensions:`), is not a field bullet: it carries no state, is not read, and the migration leaves it untouched (parent R286, `migrate.spec.md` E19).
-  <!-- ail id: E21; sdd.from: cyber-sdd#289 Q74 O203, cyber-sdd#289 Q86 O216, cyber-sdd#289 J244 J254, cyber-sdd#289 J263, parent R199, parent R280 -->
+  <!-- ail id: E21; sdd.from: parent R199, parent R280; sdd.decided-by: cyber-sdd#289 {Q74, O203, Q86, O216, J244, J254, J263} -->
 - E22 (directed) `sdd.why` is optional on every state, since no statement is kept as retired (E3).
-  <!-- ail id: E22; sdd.from: cyber-sdd#289 Q125 O315, parent R280 -->
+  <!-- ail id: E22; sdd.from: parent R280; sdd.decided-by: cyber-sdd#289 {Q125, O315} -->
 - E23 (directed) a line with a state and no ID, a field bullet aside (E21), opens with its state: `(<state>) <text>`, bare or as a list item, as an outcome line or a prose paragraph does. It takes the form with an annotation that has no `id` key, and its annotation is the line that follows its last line of text, a paragraph's lines up to a blank line, a heading, or a list item being its text. One with no annotation under it is refused, as E14 refuses a statement.
-  <!-- ail id: E23; sdd.from: cyber-sdd#289 Q123 O311, parent R199, parent R280 -->
+  <!-- ail id: E23; sdd.from: parent R199, parent R280; sdd.decided-by: cyber-sdd#289 {Q123, O311} -->
 - E24 (directed) a use case's heading carries its state, `### UC<n> (<state>) — <title> (<actor IDs>)`, and is a statement: it reads with its ID `UC<n>`, its state, and its annotation, which is the line under the heading, and one with no title after its state is refused.
-  <!-- ail id: E24; sdd.from: cyber-sdd#289 Q120 O304, parent R199 -->
+  <!-- ail id: E24; sdd.from: parent R199; sdd.decided-by: cyber-sdd#289 {Q120, O304} -->
 - E25 (directed) the weight order of the states is approved, directed, tentative, induced, assumed, from the heaviest to the lightest, and a set of states takes its lightest, as a use-case heading takes the lowest weight among its stateful field bullets (cyber-sdd#289 Q120 O304) and a line holding several states opens with the lowest (cyber-sdd#289 Q123 O311).
-  <!-- ail id: E25; sdd.from: cyber-sdd#289 Q126 O317, parent K2 -->
+  <!-- ail id: E25; sdd.from: parent K2; sdd.decided-by: cyber-sdd#289 {Q126, O317} -->
 - E26 (induced) the opt-in of a file is written in the form E20 reads: `metadata.ail: "1.0"` goes into the front matter of a file that has front matter, into its `metadata` map when it holds one, with the rest of the front matter kept, and a `<!-- ail 1.0 -->` comment before the first heading is removed; a file without front matter gets `<!-- ail 1.0 -->` before its first heading; a file already opted in is unchanged; front matter that is not valid YAML, or whose `metadata` is not a map, is refused. `lint` says of front matter that is not valid YAML that it opts in nothing.
   <!-- ail id: E26; sdd.from: src/spec/statement.ts, parent R284, parent R301 -->
 - E27 (induced) a colon after the state, `- <ID> (<state>): <text>`, is the separator of the old form and is refused, on a statement and on a field bullet, with the reason that the text follows the state with no colon (parent R199); a colon with nothing after it, which opens the list under a field bullet such as `- Extensions (assumed):`, is not one.

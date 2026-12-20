@@ -30,9 +30,13 @@ Record before 2026-12-18: (assumed, G10)
 
 Record before 2026-12-18: (induced, from UC8, G9, revised by an agent from the Council's decision P27, 2026-11-30)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `P27` is named from the dated record: Council 2026-11-30 (record entry of this statement). Updated through the command: removed sdd.from P27; added sdd.decided-by Council 2026-11-30 P27.
+
 ## R101
 
 Record before 2026-12-18: (induced, from UC8, G10, revised by an agent from the Council's decision P27, 2026-11-30)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `P27` is named from the dated record: Council 2026-11-30 (record entry of this statement). Updated through the command: removed sdd.from P27; added sdd.decided-by Council 2026-11-30 P27.
 
 ## R102
 
@@ -58,6 +62,8 @@ Record before 2026-12-18: Inputs (assumed)
 
 Record before 2026-12-18: Success (assumed, G9, G10)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q219 O321` is named from the dated record: Council 2026-12-09 (dated records that quote it). Updated through the command: removed sdd.from Q219 O321; added sdd.decided-by Council 2026-12-09 Q219; added sdd.decided-by Council 2026-12-09 O321.
+
 ## UC11
 
 Record before 2026-12-18: Trigger (directed, the Council in the session of 2026-11-29; moved, Q185 O229)
@@ -67,6 +73,12 @@ Record before 2026-12-18: Entry points (directed, the Council 2026-12-08, Q177 O
 Record before 2026-12-18: Inputs (assumed, from the Trigger)
 
 Record before 2026-12-18: Success (directed, the Council in the session of 2026-11-29; moved, Q185 O229)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from Council 2026-11-29; added sdd.decided-by Council 2026-11-29.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q177 O211`, `Q219 O321` is named from the dated record: Council 2026-12-08 (dated records that quote it), Council 2026-12-09 (dated records that quote it). Updated through the command: removed sdd.from Q177 O211; removed sdd.from Q219 O321; added sdd.decided-by Council 2026-12-08 Q177; added sdd.decided-by Council 2026-12-08 O211; added sdd.decided-by Council 2026-12-09 Q219; added sdd.decided-by Council 2026-12-09 O321.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from Council 2026-11-29; added sdd.decided-by Council 2026-11-29.
 
 ## Section: What it serves
 
@@ -143,3 +155,13 @@ Record before 2026-12-18: (induced, from src/realization/serves.ts serves)
 ## What it serves
 
 Unit 8 of spec-integrity: the bare R78 named the root's R78. Updated through the command: added sdd.from parent R78; removed sdd.from R78.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q226 O346`, `Q12 O25`, `J32` is named from the dated record: Council 2026-12-09 (dated records that quote it), Council 2026-12-13 (dated records that quote it). Updated through the command: removed sdd.from Q226 O346; removed sdd.from Q12 O25; removed sdd.from J32; added sdd.decided-by Council 2026-12-09 Q226; added sdd.decided-by Council 2026-12-09 O346; added sdd.decided-by Council 2026-12-13 Q12; added sdd.decided-by Council 2026-12-13 O25; added sdd.decided-by Council 2026-12-13 J32.
+
+## Implement
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q226 O346`, `Q230 O354` is named from the dated record: Council 2026-12-09 (dated records that quote it). Updated through the command: removed sdd.from Q226 O346; removed sdd.from Q230 O354; added sdd.decided-by Council 2026-12-09 Q226; added sdd.decided-by Council 2026-12-09 O346; added sdd.decided-by Council 2026-12-09 Q230; added sdd.decided-by Council 2026-12-09 O354.
+
+## What
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q226 O346`, `Q230 O354` is named from the dated record: Council 2026-12-09 (dated records that quote it). Updated through the command: removed sdd.from Q226 O346; removed sdd.from Q230 O354; added sdd.decided-by Council 2026-12-09 Q226; added sdd.decided-by Council 2026-12-09 O346; added sdd.decided-by Council 2026-12-09 Q230; added sdd.decided-by Council 2026-12-09 O354.

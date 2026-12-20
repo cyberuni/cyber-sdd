@@ -77,10 +77,10 @@ reads the same whichever skill, eval setup, or session wrote it.
 - **Extensions:**
   - UC4.1 (directed) The spec is not ready: no row is written, and the reasons are
     printed (E27).
-    <!-- ail id: UC4.1; sdd.from: Q230 O354 -->
+    <!-- ail id: UC4.1; sdd.decided-by: Council 2026-12-09 {Q230, O354} -->
   - UC4.2 (directed) No
     judge's model is named: no row is written, and the usage error says so (E30).
-    <!-- ail id: UC4.2; sdd.from: Q214 O11, Q27 O77, parent R278 -->
+    <!-- ail id: UC4.2; sdd.from: parent R278; sdd.decided-by: Council 2026-12-13 {Q214, O11}, Council 2026-12-14 {Q27, O77} -->
 
 ## Decision graph
 
@@ -203,11 +203,11 @@ flowchart TD
   scoped to (`all` for the whole spec), the model of the spec judge that passed it, the date, the commit, and the hash of the spec's statements, which is the hash of
   that `README.md` as `hash.spec.md` E1 gives it, so writing the row into `verdicts.md` never changes it. A spec has one
   row; a later passing check replaces it.
-  <!-- ail id: E26; sdd.from: Q230 O354, Q214 O11, parent K14, parent R238, parent R247, parent R249 -->
+  <!-- ail id: E26; sdd.from: parent K14, parent R238, parent R247, parent R249; sdd.decided-by: Council 2026-12-09 {Q230, O354}, Council 2026-12-13 {Q214, O11} -->
 - E27 (directed) `record ready` checks readiness itself (`src/spec/ready.spec.md`)
   and writes the row only when the spec is ready; otherwise it writes nothing, prints the reasons, and fails, so no
   record says a spec is ready that is not.
-  <!-- ail id: E27; sdd.from: Q230 O354 -->
+  <!-- ail id: E27; sdd.decided-by: Council 2026-12-09 {Q230, O354} -->
 - E28 (assumed) `--file` may be a path relative to the repository root or an absolute path inside it; either way the
   row is written to that file, never to the absolute path joined under the root again.
   <!-- ail id: E28 -->
@@ -217,4 +217,4 @@ flowchart TD
   <!-- ail id: E29; sdd.from: parent R238; sdd.why: a row written from the spec folder was not found from the repository root -->
 - E30 (directed) `record ready` names the spec judge that passed the spec by its model, `--judge <model>`; with none, or with
   `self-judged`, which names no judge, it writes nothing and fails as a usage error.
-  <!-- ail id: E30; sdd.from: Q214 O11, parent R247, Q27 O77, parent R278 -->
+  <!-- ail id: E30; sdd.from: parent R247, parent R278; sdd.decided-by: Council 2026-12-13 {Q214, O11}, Council 2026-12-14 {Q27, O77} -->

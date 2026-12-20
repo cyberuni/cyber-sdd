@@ -18,6 +18,8 @@ Record before 2026-12-18: (induced, from `hash.ts`)
 
 Record before 2026-12-18: (directed, the Council 2026-12-03, Q135 D11, from parent R196)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q135 D11` is named from the dated record: Council 2026-12-03 (record entry of this statement). Updated through the command: removed sdd.from Q135 D11; added sdd.decided-by Council 2026-12-03 Q135; added sdd.decided-by Council 2026-12-03 D11.
+
 ## E2
 
 Record before 2026-12-18: (induced, from parent R196)
@@ -46,6 +48,8 @@ Record before 2026-12-18: (induced, from `hash.ts`)
 
 Record before 2026-12-18: (directed, from parent R196, R212, R280, revised by the Council 2026-12-17, cyber-sdd#289 Q97 O245, placed directed by the Council 2026-12-17, cyber-sdd#289 Q100 O253)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q97 O245; removed sdd.from cyber-sdd#289 Q100 O253; added sdd.decided-by cyber-sdd#289 Q97; added sdd.decided-by cyber-sdd#289 O245; added sdd.decided-by cyber-sdd#289 Q100; added sdd.decided-by cyber-sdd#289 O253.
+
 ## E9
 
 Record before 2026-12-18: (induced, from parent R196, R212)
@@ -55,3 +59,5 @@ Revised by an agent for the Council 2026-12-20 (cyber-sdd#289 Q413 O771, Q402 O7
 ## E10
 
 Record before 2026-12-18: (induced, from `hash.ts`; added by an agent 2026-12-14 to fix J126)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `J126` is named from the dated record: Council 2026-12-14 (record entry of this statement). Updated through the command: removed sdd.from J126; added sdd.decided-by Council 2026-12-14 J126.

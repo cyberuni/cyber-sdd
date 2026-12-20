@@ -10,6 +10,8 @@ Record before 2026-12-18: (directed)
 
 Record before 2026-12-18: (approved, revised by the Council, Q131 O170, 2026-12-03, revised by the Council 2026-12-18, cyber-sdd#289 Q118 O301, "It indicates the weight of the statement", revised by the Council 2026-12-18, cyber-sdd#289 Q125 O315, revised by the Council 2026-12-18, cyber-sdd#289 Q126 O317, revised by the agent, cyber-sdd#289 round 16 J368)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q131 O170` is named from the dated record: Council 2026-12-03 (record entry of this statement). Updated through the command: removed sdd.from Q131 O170; removed sdd.from cyber-sdd#289 Q118 O301; removed sdd.from cyber-sdd#289 Q125 O315; removed sdd.from cyber-sdd#289 Q126 O317; removed sdd.from cyber-sdd#289 J368; added sdd.decided-by Council 2026-12-03 Q131; added sdd.decided-by Council 2026-12-03 O170; added sdd.decided-by cyber-sdd#289 Q118; added sdd.decided-by cyber-sdd#289 O301; added sdd.decided-by cyber-sdd#289 Q125; added sdd.decided-by cyber-sdd#289 O315; added sdd.decided-by cyber-sdd#289 Q126; added sdd.decided-by cyber-sdd#289 O317; added sdd.decided-by cyber-sdd#289 J368.
+
 ## K3
 
 Record before 2026-12-18: (directed)
@@ -18,9 +20,13 @@ Record before 2026-12-18: (directed)
 
 Record before 2026-12-18: (approved, revised by the Council, Q131 O170, 2026-12-03)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q131 O170` is named from the dated record: Council 2026-12-03 (record entry of this statement). Updated through the command: removed sdd.from Q131 O170; added sdd.decided-by Council 2026-12-03 Q131; added sdd.decided-by Council 2026-12-03 O170.
+
 ## K5
 
 Record before 2026-12-18: (approved, revised by the Council, cyber-sdd#289 Q95 O241, 2026-12-17, revised by the Council 2026-12-17, cyber-sdd#289 Q99 O252)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q95 O241; removed sdd.from cyber-sdd#289 Q99 O252; added sdd.decided-by cyber-sdd#289 Q95; added sdd.decided-by cyber-sdd#289 O241; added sdd.decided-by cyber-sdd#289 Q99; added sdd.decided-by cyber-sdd#289 O252.
 
 ## K6
 
@@ -30,6 +36,8 @@ Record before 2026-12-18: (directed)
 
 Record before 2026-12-18: (approved, revised by the Council 2026-12-18, cyber-sdd#289 Q118 O301, revised by the Council 2026-12-18, cyber-sdd#289 Q125 O315)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q118 O301; removed sdd.from cyber-sdd#289 Q125 O315; added sdd.decided-by cyber-sdd#289 Q118; added sdd.decided-by cyber-sdd#289 O301; added sdd.decided-by cyber-sdd#289 Q125; added sdd.decided-by cyber-sdd#289 O315.
+
 ## K8
 
 Record before 2026-12-18: (directed)
@@ -37,6 +45,8 @@ Record before 2026-12-18: (directed)
 ## K9
 
 Record before 2026-12-18: (approved, revised by the Council, F18 and P30, 2026-11-30; revised by the Council 2026-12-13, F5; revised by the Council 2026-12-14, Q19 O50)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `F18`, `P30`, `F5`, `Q19 O50` is named from the dated record: Council 2026-11-30 (record entry of this statement), Council 2026-12-13 (record entry of this statement), Council 2026-12-14 (record entry of this statement). Updated through the command: removed sdd.from F18; removed sdd.from P30; removed sdd.from F5; removed sdd.from Q19 O50; added sdd.decided-by Council 2026-11-30 F18; added sdd.decided-by Council 2026-11-30 P30; added sdd.decided-by Council 2026-12-13 F5; added sdd.decided-by Council 2026-12-14 Q19; added sdd.decided-by Council 2026-12-14 O50.
 
 ## K10
 
@@ -46,9 +56,13 @@ Record before 2026-12-18: (approved)
 
 Record before 2026-12-18: (approved, revised by the Council, Q153 O166, 2026-12-03)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q153 O166` is named from the dated record: Council 2026-12-03 (record entry of this statement). Updated through the command: removed sdd.from Q153 O166; added sdd.decided-by Council 2026-12-03 Q153; added sdd.decided-by Council 2026-12-03 O166.
+
 ## K13
 
 Record before 2026-12-18: (approved, revised by the Council, P30, 2026-11-30, and Q137 O136, 2026-12-03)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `P30`, `Q137 O136` is named from the dated record: Council 2026-11-30 (dated records that quote it), Council 2026-12-03 (dated records that quote it). Updated through the command: removed sdd.from P30; removed sdd.from Q137 O136; added sdd.decided-by Council 2026-11-30 P30; added sdd.decided-by Council 2026-12-03 Q137; added sdd.decided-by Council 2026-12-03 O136.
 
 ## K14
 
@@ -56,17 +70,25 @@ Record before 2026-12-18: (directed, the Council 2026-12-09, Q230 O354, Q231 O35
 
 An agent revised this, as a subagent, on cyber-sdd#289 Q308 O549: spec-integrity R411 keeps a design spec that holds a statement marked to be removed from being recorded ready, whichever sections the change touched; this term named four conditions of readiness and now names that one too. R411 cites this term in its `sdd.from`. It stays (directed): the Council directs it.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q230 O354`, `Q231 O357`, `O362`, `Q233`, `Q214 O11` is named from the dated record: Council 2026-12-09 (record entry of this statement), Council 2026-12-13 (record entry of this statement). Updated through the command: removed sdd.from Q230 O354; removed sdd.from Q231 O357; removed sdd.from O362; removed sdd.from Q233; removed sdd.from Q214 O11; removed sdd.from cyber-sdd#289 Q308 O549; added sdd.decided-by Council 2026-12-09 Q230; added sdd.decided-by Council 2026-12-09 O354; added sdd.decided-by Council 2026-12-09 Q231; added sdd.decided-by Council 2026-12-09 O357; added sdd.decided-by Council 2026-12-09 O362; added sdd.decided-by Council 2026-12-09 Q233; added sdd.decided-by Council 2026-12-13 Q214; added sdd.decided-by Council 2026-12-13 O11; added sdd.decided-by cyber-sdd#289 Q308; added sdd.decided-by cyber-sdd#289 O549.
+
 ## K15
 
 Record before 2026-12-18: (approved, the Council 2026-12-13, plan P8: "Lift the producer and judge definitions out of the draft `criteria-governance.md` into the root design spec")
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `P8` is named from the dated record: Council 2026-12-13 (record entry of this statement). Updated through the command: removed sdd.from P8; added sdd.decided-by Council 2026-12-13 P8.
 
 ## K16
 
 Record before 2026-12-18: (approved, the Council 2026-12-13, plan P8, P2, P3: "A cold subagent that did not write the work ... never edits, and it never sees the Write's reasoning"; serves K15)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `P2`, `P3`, `P8` is named from the dated record: Council 2026-12-13 (record entry of this statement). Updated through the command: removed sdd.from P2; removed sdd.from P3; removed sdd.from P8; added sdd.decided-by Council 2026-12-13 P2; added sdd.decided-by Council 2026-12-13 P3; added sdd.decided-by Council 2026-12-13 P8.
+
 ## K17
 
 Record before 2026-12-18: (approved, the Council 2026-12-13, plan P1: "One bar, two readers, per reference")
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `P1` is named from the dated record: Council 2026-12-13 (record entry of this statement). Updated through the command: removed sdd.from P1; added sdd.decided-by Council 2026-12-13 P1.
 
 ## K18
 
@@ -80,9 +102,13 @@ Record before 2026-12-18: (induced, from R221, R222, R240, R242)
 
 Record before 2026-12-18: (directed, the Council 2026-12-08, Q205 O299, Q210 O304; revised by an agent from the Council's decision 2026-12-14, F4; from R226)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q205 O299`, `Q210 O304`, `F4` is named from the dated record: Council 2026-12-08 (record entry of this statement), Council 2026-12-14 (record entry of this statement). Updated through the command: removed sdd.from Q205 O299; removed sdd.from Q210 O304; removed sdd.from F4; added sdd.decided-by Council 2026-12-08 Q205; added sdd.decided-by Council 2026-12-08 O299; added sdd.decided-by Council 2026-12-08 Q210; added sdd.decided-by Council 2026-12-08 O304; added sdd.decided-by Council 2026-12-14 F4.
+
 ## K21
 
 Record before 2026-12-18: (directed, the Council 2026-12-08, Q205 O299, Q210 O304; from R226)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q205 O299`, `Q210 O304` is named from the dated record: Council 2026-12-08 (record entry of this statement). Updated through the command: removed sdd.from Q205 O299; removed sdd.from Q210 O304; added sdd.decided-by Council 2026-12-08 Q205; added sdd.decided-by Council 2026-12-08 O299; added sdd.decided-by Council 2026-12-08 Q210; added sdd.decided-by Council 2026-12-08 O304.
 
 ## K22
 
@@ -164,17 +190,25 @@ Record before 2026-12-18: (directed, A1, A4)
 
 Record before 2026-12-18: (induced, A1, from issue [cyber-sdd#268](https://github.com/cyberuni/cyber-sdd/issues/268), R245 to R253)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#268; added sdd.decided-by cyber-sdd#268.
+
 ## G14
 
 Record before 2026-12-18: (approved, the Council 2026-12-13, Q14 O32; A5, from R220, R224, R239)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q14 O32` is named from the dated record: Council 2026-12-13 (record entry of this statement). Updated through the command: removed sdd.from Q14 O32; added sdd.decided-by Council 2026-12-13 Q14; added sdd.decided-by Council 2026-12-13 O32.
 
 ## G15
 
 Record before 2026-12-18: (approved, the Council 2026-12-13, Q14 O32; A6, from R226, R257)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q14 O32` is named from the dated record: Council 2026-12-13 (record entry of this statement). Updated through the command: removed sdd.from Q14 O32; added sdd.decided-by Council 2026-12-13 Q14; added sdd.decided-by Council 2026-12-13 O32.
+
 ## G16
 
 Record before 2026-12-18: (approved, the Council 2026-12-13, O38; A7, from R213, R223, R244)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `O38` is named from the dated record: Council 2026-12-13 (record entry of this statement). Updated through the command: removed sdd.from O38; added sdd.decided-by Council 2026-12-13 O38.
 
 ## N1
 
@@ -204,13 +238,19 @@ Record before 2026-12-18: (directed)
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q68 O188, cyber-sdd#289 Q63 O176)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q68 O188; removed sdd.from cyber-sdd#289 Q63 O176; added sdd.decided-by cyber-sdd#289 Q68; added sdd.decided-by cyber-sdd#289 O188; added sdd.decided-by cyber-sdd#289 Q63; added sdd.decided-by cyber-sdd#289 O176.
+
 ## N9
 
 Record before 2026-12-18: (directed, the Council 2026-12-18, cyber-sdd#289 Q115 O290, revised by the agent, cyber-sdd#289 round 11 J317, round 13 J350, confirmed by the Council 2026-12-18, cyber-sdd#289 Q124 O313)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `J350` is named from the dated record: cyber-sdd#289 (record entry of this statement). Updated through the command: removed sdd.from cyber-sdd#289 Q115 O290; removed sdd.from cyber-sdd#289 J317; removed sdd.from J350; removed sdd.from cyber-sdd#289 Q124 O313; added sdd.decided-by cyber-sdd#289 Q115; added sdd.decided-by cyber-sdd#289 O290; added sdd.decided-by cyber-sdd#289 J317; added sdd.decided-by cyber-sdd#289 J350; added sdd.decided-by cyber-sdd#289 Q124; added sdd.decided-by cyber-sdd#289 O313.
+
 ## N10
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q86 O216, revised by the agent, cyber-sdd#289 round 11 J328, confirmed by the Council 2026-12-18, cyber-sdd#289 Q124 O313)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q86 O216; removed sdd.from cyber-sdd#289 J328; removed sdd.from cyber-sdd#289 Q124 O313; added sdd.decided-by cyber-sdd#289 Q86; added sdd.decided-by cyber-sdd#289 O216; added sdd.decided-by cyber-sdd#289 J328; added sdd.decided-by cyber-sdd#289 Q124; added sdd.decided-by cyber-sdd#289 O313.
 
 ## A1
 
@@ -224,13 +264,19 @@ Record before 2026-12-18: (assumed)
 
 Record before 2026-12-18: (approved, the Council 2026-12-13, Q14 O32; from R220, R224)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q14 O32` is named from the dated record: Council 2026-12-13 (record entry of this statement). Updated through the command: removed sdd.from Q14 O32; added sdd.decided-by Council 2026-12-13 Q14; added sdd.decided-by Council 2026-12-13 O32.
+
 ## A6
 
 Record before 2026-12-18: (directed, the Council 2026-12-13, Q14 O32: "for UC16, I think A6 "never invokes the plugin" is off. You can say A6 doesn't invoke the main work of the plugin (sdd create etc.), but it does interact with the plugin to get that tracking info."; from R226, R257)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q14 O32` is named from the dated record: Council 2026-12-13 (record entry of this statement). Updated through the command: removed sdd.from Q14 O32; added sdd.decided-by Council 2026-12-13 Q14; added sdd.decided-by Council 2026-12-13 O32.
+
 ## A7
 
 Record before 2026-12-18: (approved, the Council 2026-12-13, O38; from R213, R223, R244)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `O38` is named from the dated record: Council 2026-12-13 (record entry of this statement). Updated through the command: removed sdd.from O38; added sdd.decided-by Council 2026-12-13 O38.
 
 ## UC1.1
 
@@ -248,6 +294,8 @@ Record before 2026-12-18: (approved)
 
 Record before 2026-12-18: (approved, G7; revised by the Council, F26, 2026-11-30)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `F26` is named from the dated record: Council 2026-11-30 (record entry of this statement). Updated through the command: removed sdd.from F26; added sdd.decided-by Council 2026-11-30 F26.
+
 ## UC1.5
 
 Record before 2026-12-18: (directed, G6)
@@ -256,9 +304,13 @@ Record before 2026-12-18: (directed, G6)
 
 Record before 2026-12-18: (directed, revised by the Council 2026-12-14, Q26 O67)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q26 O67` is named from the dated record: Council 2026-12-14 (record entry of this statement). Updated through the command: removed sdd.from Q26 O67; added sdd.decided-by Council 2026-12-14 Q26; added sdd.decided-by Council 2026-12-14 O67.
+
 ## UC1.8
 
 Record before 2026-12-18: (approved, renumbered from UC1.6 by the Council 2026-12-08, Q171 O199)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q171 O199` is named from the dated record: Council 2026-12-08 (record entry of this statement). Updated through the command: removed sdd.from Q171 O199; added sdd.decided-by Council 2026-12-08 Q171; added sdd.decided-by Council 2026-12-08 O199.
 
 ## UC2.1
 
@@ -364,21 +416,31 @@ Record before 2026-12-18: (assumed)
 
 Record before 2026-12-18: (no parenthesis of its own, its state and its sources taken from its Extensions bullet, cyber-sdd#289 Q121 O307)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#268; removed sdd.from cyber-sdd#289 Q111 O279; removed sdd.from cyber-sdd#289 Q119 O298; removed sdd.from cyber-sdd#289 J290; added sdd.decided-by cyber-sdd#268; added sdd.decided-by cyber-sdd#289 Q111; added sdd.decided-by cyber-sdd#289 O279; added sdd.decided-by cyber-sdd#289 Q119; added sdd.decided-by cyber-sdd#289 O298; added sdd.decided-by cyber-sdd#289 J290.
+
 ## UC14.3
 
 Record before 2026-12-18: (no parenthesis of its own, its state and its sources taken from its Extensions bullet, cyber-sdd#289 Q121 O307)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#268; removed sdd.from cyber-sdd#289 Q111 O279; removed sdd.from cyber-sdd#289 Q119 O298; removed sdd.from cyber-sdd#289 J290; added sdd.decided-by cyber-sdd#268; added sdd.decided-by cyber-sdd#289 Q111; added sdd.decided-by cyber-sdd#289 O279; added sdd.decided-by cyber-sdd#289 Q119; added sdd.decided-by cyber-sdd#289 O298; added sdd.decided-by cyber-sdd#289 J290.
 
 ## UC14.4
 
 Record before 2026-12-18: (directed, the Council 2026-12-14, Q27 O77)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q27 O77` is named from the dated record: Council 2026-12-14 (record entry of this statement). Updated through the command: removed sdd.from Q27 O77; added sdd.decided-by Council 2026-12-14 Q27; added sdd.decided-by Council 2026-12-14 O77.
+
 ## UC15.1
 
 Record before 2026-12-18: (no parenthesis of its own, its state and its sources taken from its Extensions bullet, cyber-sdd#289 Q121 O307)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q14 O32` is named from the dated record: Council 2026-12-13 (dated records that quote it). Updated through the command: removed sdd.from Q14 O32; added sdd.decided-by Council 2026-12-13 Q14; added sdd.decided-by Council 2026-12-13 O32.
+
 ## UC15.2
 
 Record before 2026-12-18: (no parenthesis of its own, its state and its sources taken from its Extensions bullet, cyber-sdd#289 Q121 O307)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q14 O32` is named from the dated record: Council 2026-12-13 (dated records that quote it). Updated through the command: removed sdd.from Q14 O32; added sdd.decided-by Council 2026-12-13 Q14; added sdd.decided-by Council 2026-12-13 O32.
 
 ## UC15.5
 
@@ -396,9 +458,13 @@ Record before 2026-12-18: (induced, from [`src/verdicts/config.spec.md`](../../s
 
 Record before 2026-12-18: (no parenthesis of its own, its state and its sources taken from its Extensions bullet, cyber-sdd#289 Q121 O307)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q14 O32` is named from the dated record: Council 2026-12-13 (dated records that quote it). Updated through the command: removed sdd.from Q14 O32; added sdd.decided-by Council 2026-12-13 Q14; added sdd.decided-by Council 2026-12-13 O32.
+
 ## UC16.2
 
 Record before 2026-12-18: (no parenthesis of its own, its state and its sources taken from its Extensions bullet, cyber-sdd#289 Q121 O307)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q14 O32` is named from the dated record: Council 2026-12-13 (dated records that quote it). Updated through the command: removed sdd.from Q14 O32; added sdd.decided-by Council 2026-12-13 Q14; added sdd.decided-by Council 2026-12-13 O32.
 
 ## UC16.3
 
@@ -420,6 +486,8 @@ Record before 2026-12-18: (no parenthesis of its own, its state and its sources 
 
 Record before 2026-12-18: (approved, G11; revised by the Council, Q131 O170, 2026-12-03; the cause row revised by the Council, O409, 2026-12-10)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q131 O170`, `O409` is named from the dated record: Council 2026-12-03 (record entry of this statement), Council 2026-12-10 (record entry of this statement). Updated through the command: removed sdd.from Q131 O170; removed sdd.from O409; added sdd.decided-by Council 2026-12-03 Q131; added sdd.decided-by Council 2026-12-03 O170; added sdd.decided-by Council 2026-12-10 O409.
+
 ## R2
 
 Record before 2026-12-18: (tentative, "I assume", G11)
@@ -427,6 +495,8 @@ Record before 2026-12-18: (tentative, "I assume", G11)
 ## R3
 
 Record before 2026-12-18: (approved, G11; revised by the Council 2026-12-17, cyber-sdd#289 Q89 O222)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q89 O222; added sdd.decided-by cyber-sdd#289 Q89; added sdd.decided-by cyber-sdd#289 O222.
 
 ## R4
 
@@ -448,6 +518,8 @@ Record before 2026-12-18: (induced, from UC*, G8, K2)
 
 Record before 2026-12-18: (directed, from UC*, K2, K7; revised by the Council 2026-12-17, cyber-sdd#289 Q89 O222, placed directed by the Council 2026-12-17, cyber-sdd#289 Q100 O253)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q89 O222; removed sdd.from cyber-sdd#289 Q100 O253; added sdd.decided-by cyber-sdd#289 Q89; added sdd.decided-by cyber-sdd#289 O222; added sdd.decided-by cyber-sdd#289 Q100; added sdd.decided-by cyber-sdd#289 O253.
+
 ## R57
 
 Record before 2026-12-18: (induced, from UC*, K10, G6)
@@ -456,9 +528,13 @@ Record before 2026-12-18: (induced, from UC*, K10, G6)
 
 Record before 2026-12-18: (tentative, "likely too strict", "I'm even thinking"; revised by an agent with evidence: it conflicted with the approved R61; wording revised by the agent to follow cyber-sdd#289 Q125 O315, retired statements removed, and cyber-sdd#289 round 14 J356, round 16 J369; from UC2, G2)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `J369` is named from the dated record: cyber-sdd#289 (record entry of this statement). Updated through the command: removed sdd.from cyber-sdd#289 Q125 O315; removed sdd.from cyber-sdd#289 J356; removed sdd.from J369; added sdd.decided-by cyber-sdd#289 Q125; added sdd.decided-by cyber-sdd#289 O315; added sdd.decided-by cyber-sdd#289 J356; added sdd.decided-by cyber-sdd#289 J369.
+
 ## R300
 
 Record before 2026-12-18: (tentative, split from R60 by the agent, cyber-sdd#289 round 16 J369; from UC2, G2, R60)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 J369; added sdd.decided-by cyber-sdd#289 J369.
 
 ## R61
 
@@ -468,6 +544,8 @@ Record before 2026-12-18: (approved, from UC2, G2, G7)
 
 Record before 2026-12-18: (approved, revised by the Council, Q131 O170, 2026-12-03; from UC*, G8, G11)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q131 O170` is named from the dated record: Council 2026-12-03 (record entry of this statement). Updated through the command: removed sdd.from Q131 O170; added sdd.decided-by Council 2026-12-03 Q131; added sdd.decided-by Council 2026-12-03 O170.
+
 ## R67
 
 Record before 2026-12-18: (approved, from UC*, G7)
@@ -476,13 +554,19 @@ Record before 2026-12-18: (approved, from UC*, G7)
 
 Record before 2026-12-18: (directed, the Council 2026-12-01, Q108; serves R67)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q108` is named from the dated record: Council 2026-12-01 (record entry of this statement). Updated through the command: removed sdd.from Q108; added sdd.decided-by Council 2026-12-01 Q108.
+
 ## R180
 
 Record before 2026-12-18: (directed, the Council 2026-12-01, F36; revised by the Council, Q152 O164, 2026-12-03; revised by the Council 2026-12-14, Q18 O47; from UC2.3, UC3.4, K5, K7)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `F36`, `Q152 O164`, `Q18 O47` is named from the dated record: Council 2026-12-01 (record entry of this statement), Council 2026-12-03 (record entry of this statement), Council 2026-12-14 (record entry of this statement). Updated through the command: removed sdd.from F36; removed sdd.from Q152 O164; removed sdd.from Q18 O47; added sdd.decided-by Council 2026-12-01 F36; added sdd.decided-by Council 2026-12-03 Q152; added sdd.decided-by Council 2026-12-03 O164; added sdd.decided-by Council 2026-12-14 Q18; added sdd.decided-by Council 2026-12-14 O47.
+
 ## R187
 
 Record before 2026-12-18: (directed, the Council 2026-12-01, Q126: "they can be both. The intent is what Council focus on, and the intent can be used as criteria as is if the message is clear"; the Council's follow-up: "We can recite it, and especially if we go through use cases -> decision graph -> criteria"; serves R1; from UC*, G11; the Council 2026-12-13, Q13 O28)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q126`, `Q13 O28` is named from the dated record: Council 2026-12-01 (record entry of this statement), Council 2026-12-13 (record entry of this statement). Updated through the command: removed sdd.from Q126; removed sdd.from Q13 O28; added sdd.decided-by Council 2026-12-01 Q126; added sdd.decided-by Council 2026-12-13 Q13; added sdd.decided-by Council 2026-12-13 O28.
 
 ## R199
 
@@ -496,27 +580,39 @@ Sources moved out of the line by the agent, from the Council's decision cyber-sd
 
 Evidence link moved out of the line by the agent, from the Council's decision cyber-sdd#289 Q135 O338 (R280: the visible text carries no sources). The statement ended with "[Evidence](../../../../.research/deterministic-extraction/evidence.md), F5."; that text is removed. `../../.research/deterministic-extraction/evidence.md` and `F5` are added to `sdd.from`. The rule is unchanged; still directed.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q135 D14`, `J366` is named from the dated record: Council 2026-12-03 (dated records that quote it), cyber-sdd#289 (record entry of this statement). Updated through the command: removed sdd.from Q135 D14; removed sdd.from cyber-sdd#289 Q64 O178; removed sdd.from cyber-sdd#289 Q65 O189; removed sdd.from cyber-sdd#289 Q86 O216; removed sdd.from cyber-sdd#289 Q89 O222; removed sdd.from cyber-sdd#289 J337; removed sdd.from cyber-sdd#289 Q117 O303; removed sdd.from cyber-sdd#289 J347; removed sdd.from cyber-sdd#289 Q123 O311; removed sdd.from cyber-sdd#289 J355; removed sdd.from J366; removed sdd.from cyber-sdd#289 Q133 O334; removed sdd.from cyber-sdd#289 Q74 O203; removed sdd.from cyber-sdd#289 Q135 O338; added sdd.decided-by Council 2026-12-03 Q135; added sdd.decided-by Council 2026-12-03 D14; added sdd.decided-by cyber-sdd#289 Q64; added sdd.decided-by cyber-sdd#289 O178; added sdd.decided-by cyber-sdd#289 Q65; added sdd.decided-by cyber-sdd#289 O189; added sdd.decided-by cyber-sdd#289 Q86; added sdd.decided-by cyber-sdd#289 O216; added sdd.decided-by cyber-sdd#289 Q89; added sdd.decided-by cyber-sdd#289 O222; added sdd.decided-by cyber-sdd#289 J337; added sdd.decided-by cyber-sdd#289 Q117; added sdd.decided-by cyber-sdd#289 O303; added sdd.decided-by cyber-sdd#289 J347; added sdd.decided-by cyber-sdd#289 Q123; added sdd.decided-by cyber-sdd#289 O311; added sdd.decided-by cyber-sdd#289 J355; added sdd.decided-by cyber-sdd#289 J366; added sdd.decided-by cyber-sdd#289 Q133; added sdd.decided-by cyber-sdd#289 O334; added sdd.decided-by cyber-sdd#289 Q74; added sdd.decided-by cyber-sdd#289 O203; added sdd.decided-by cyber-sdd#289 Q135; added sdd.decided-by cyber-sdd#289 O338.
+
 ## R200
 
 Record before 2026-12-18: (directed, agent choice accepted, Q135 D15; serves R191; from UC*, G8, A4)
 
 Evidence link moved out of the line by the agent, from the Council's decision cyber-sdd#289 Q135 O338 (R280: the visible text carries no sources). The statement ended with "[Evidence](../../../../.research/deterministic-extraction/evidence.md), F8."; that text is removed. `../../.research/deterministic-extraction/evidence.md`, `F8`, and `cyber-sdd#289 Q135 O338` are added to `sdd.from`. The rule is unchanged; still directed.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q135 O338; added sdd.decided-by cyber-sdd#289 Q135; added sdd.decided-by cyber-sdd#289 O338.
+
 ## R279
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q65 O189, revised by the Council 2026-12-18, cyber-sdd#289 Q118 O301, revised by the Council 2026-12-18, cyber-sdd#289 Q125 O315, revised by the agent, cyber-sdd#289 round 16 J375; serves R199, K2; from UC*, G8, A4)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q65 O189; removed sdd.from cyber-sdd#289 Q118 O301; removed sdd.from cyber-sdd#289 Q125 O315; removed sdd.from cyber-sdd#289 J375; added sdd.decided-by cyber-sdd#289 Q65; added sdd.decided-by cyber-sdd#289 O189; added sdd.decided-by cyber-sdd#289 Q118; added sdd.decided-by cyber-sdd#289 O301; added sdd.decided-by cyber-sdd#289 Q125; added sdd.decided-by cyber-sdd#289 O315; added sdd.decided-by cyber-sdd#289 J375.
 
 ## R280
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q64 O178, revised by the Council 2026-12-17, cyber-sdd#289 Q89 O222, revised by the agent, cyber-sdd#289 round 13 J350, revised by the Council 2026-12-18, cyber-sdd#289 Q123 O311, revised by the agent, cyber-sdd#289 round 14 J358; serves R199, K1; from UC*, G8, A4)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q64 O178; removed sdd.from cyber-sdd#289 Q89 O222; removed sdd.from cyber-sdd#289 J350; removed sdd.from cyber-sdd#289 Q123 O311; removed sdd.from cyber-sdd#289 J358; added sdd.decided-by cyber-sdd#289 Q64; added sdd.decided-by cyber-sdd#289 O178; added sdd.decided-by cyber-sdd#289 Q89; added sdd.decided-by cyber-sdd#289 O222; added sdd.decided-by cyber-sdd#289 J350; added sdd.decided-by cyber-sdd#289 Q123; added sdd.decided-by cyber-sdd#289 O311; added sdd.decided-by cyber-sdd#289 J358.
+
 ## R281
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 P25; serves R199; from UC*, G8, A4)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 P25; added sdd.decided-by cyber-sdd#289 P25.
+
 ## R289
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 P25, revised by the agent, cyber-sdd#289 round 5 J246, revised by the agent, cyber-sdd#289 round 12 J337, confirmed by the Council 2026-12-18, cyber-sdd#289 Q124 O313; serves R281; from UC*, G8, A4)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 P25; removed sdd.from cyber-sdd#289 J246; removed sdd.from cyber-sdd#289 J337; removed sdd.from cyber-sdd#289 Q124 O313; added sdd.decided-by cyber-sdd#289 P25; added sdd.decided-by cyber-sdd#289 J246; added sdd.decided-by cyber-sdd#289 J337; added sdd.decided-by cyber-sdd#289 Q124; added sdd.decided-by cyber-sdd#289 O313.
 
 ## R282
 
@@ -528,15 +624,21 @@ Set back to directed by the session 2026-12-19, cyber-sdd#289 Q153 O379: the Cou
 
 Council 2026-12-19, cyber-sdd#289 Q318 O571, on cyber-sdd#289 F171, the Council's words: "When adding this work, it should cause q318 issue to be fixed as the 2 features are connected." This takes spec-integrity's mark-then-repair rule (cyber-sdd#289 Q307 O547). A removal with a successor makes each citer cite the successor; with none, while anything still cites the statement, the statement is marked to be removed and the agent repairs each citer before a second removal (spec-integrity UC21.12, R406, R407); a marked statement is held, not retired (spec-integrity R405, R406). O572 was not chosen. An agent revised this, as a subagent: "and drops the item only when there is no successor" is gone, replaced by the mark-then-repair rule; "No statement is kept as retired" now says a marked statement is still held until the second removal; the record paragraph also names the agent's repair. It stays (directed): the Council directs it.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `J361 J365` is named from the dated record: cyber-sdd#289 (record entry of this statement). Updated through the command: removed sdd.from cyber-sdd#289 Q153 O379; removed sdd.from cyber-sdd#289 Q145; removed sdd.from cyber-sdd#289 Q151 O374; removed sdd.from cyber-sdd#289 Q66 O183; removed sdd.from cyber-sdd#289 Q104 O263; removed sdd.from cyber-sdd#289 Q110 O276; removed sdd.from cyber-sdd#289 J289; removed sdd.from cyber-sdd#289 Q114 O288; removed sdd.from cyber-sdd#289 J301; removed sdd.from cyber-sdd#289 Q116 O292; removed sdd.from cyber-sdd#289 J341; removed sdd.from cyber-sdd#289 Q124 O313; removed sdd.from cyber-sdd#289 Q125 O315; removed sdd.from cyber-sdd#289 J353 J358; removed sdd.from J361 J365; removed sdd.from cyber-sdd#289 Q318 O571; added sdd.decided-by cyber-sdd#289 Q153; added sdd.decided-by cyber-sdd#289 O379; added sdd.decided-by cyber-sdd#289 Q145; added sdd.decided-by cyber-sdd#289 Q151; added sdd.decided-by cyber-sdd#289 O374; added sdd.decided-by cyber-sdd#289 Q66; added sdd.decided-by cyber-sdd#289 O183; added sdd.decided-by cyber-sdd#289 Q104; added sdd.decided-by cyber-sdd#289 O263; added sdd.decided-by cyber-sdd#289 Q110; added sdd.decided-by cyber-sdd#289 O276; added sdd.decided-by cyber-sdd#289 J289; added sdd.decided-by cyber-sdd#289 Q114; added sdd.decided-by cyber-sdd#289 O288; added sdd.decided-by cyber-sdd#289 J301; added sdd.decided-by cyber-sdd#289 Q116; added sdd.decided-by cyber-sdd#289 O292; added sdd.decided-by cyber-sdd#289 J341; added sdd.decided-by cyber-sdd#289 Q124; added sdd.decided-by cyber-sdd#289 O313; added sdd.decided-by cyber-sdd#289 Q125; added sdd.decided-by cyber-sdd#289 O315; added sdd.decided-by cyber-sdd#289 J353; added sdd.decided-by cyber-sdd#289 J358; added sdd.decided-by cyber-sdd#289 J361; added sdd.decided-by cyber-sdd#289 J365; added sdd.decided-by cyber-sdd#289 Q318; added sdd.decided-by cyber-sdd#289 O571.
+
 ## R283
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q67 O185, revised by the Council 2026-12-18, cyber-sdd#289 Q115 O290, revised by the agent, cyber-sdd#289 round 11 J317, round 13 J343, revised by the Council 2026-12-18, cyber-sdd#289 Q125 O315, revised by the agent, cyber-sdd#289 round 14 J354 J355 J359, round 15 J362 J363, from cyber-sdd#289 Q120 O304, cyber-sdd#289 Q121 O307, cyber-sdd#289 Q126 O317, round 16 J372 J373; serves R199; from UC*, G8, A4)
 
 Sources moved out of the line by the agent, from the Council's decision cyber-sdd#289 Q135 O338 (R280: the visible text carries no sources). The sentence "While any line is listed, the migration writes nothing until the Council answers" ended with "(cyber-sdd#289 Q116 O292)"; that parenthetical is removed. `cyber-sdd#289 Q116 O292` and `cyber-sdd#289 Q135 O338` are added to `sdd.from`. The rule is unchanged; still directed.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `J343`, `J362 J363`, `J372 J373` is named from the dated record: cyber-sdd#289 (record entry of this statement). Updated through the command: removed sdd.from cyber-sdd#289 Q67 O185; removed sdd.from cyber-sdd#289 Q115 O290; removed sdd.from cyber-sdd#289 J317; removed sdd.from J343; removed sdd.from cyber-sdd#289 Q125 O315; removed sdd.from cyber-sdd#289 J354 J355 J359; removed sdd.from J362 J363; removed sdd.from cyber-sdd#289 Q120 O304; removed sdd.from cyber-sdd#289 Q121 O307; removed sdd.from cyber-sdd#289 Q126 O317; removed sdd.from J372 J373; removed sdd.from cyber-sdd#289 Q116 O292; removed sdd.from cyber-sdd#289 Q135 O338; added sdd.decided-by cyber-sdd#289 Q67; added sdd.decided-by cyber-sdd#289 O185; added sdd.decided-by cyber-sdd#289 Q115; added sdd.decided-by cyber-sdd#289 O290; added sdd.decided-by cyber-sdd#289 J317; added sdd.decided-by cyber-sdd#289 J343; added sdd.decided-by cyber-sdd#289 Q125; added sdd.decided-by cyber-sdd#289 O315; added sdd.decided-by cyber-sdd#289 J354; added sdd.decided-by cyber-sdd#289 J355; added sdd.decided-by cyber-sdd#289 J359; added sdd.decided-by cyber-sdd#289 J362; added sdd.decided-by cyber-sdd#289 J363; added sdd.decided-by cyber-sdd#289 Q120; added sdd.decided-by cyber-sdd#289 O304; added sdd.decided-by cyber-sdd#289 Q121; added sdd.decided-by cyber-sdd#289 O307; added sdd.decided-by cyber-sdd#289 Q126; added sdd.decided-by cyber-sdd#289 O317; added sdd.decided-by cyber-sdd#289 J372; added sdd.decided-by cyber-sdd#289 J373; added sdd.decided-by cyber-sdd#289 Q116; added sdd.decided-by cyber-sdd#289 O292; added sdd.decided-by cyber-sdd#289 Q135; added sdd.decided-by cyber-sdd#289 O338.
+
 ## R299
 
 Record before 2026-12-18: (induced, from `src/spec/statement.ts`, revised by the agent, cyber-sdd#289 round 11 J329, revised by the agent, cyber-sdd#289 round 12 J338; serves R283; from UC*, G8, A4)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 J329; removed sdd.from cyber-sdd#289 J338; added sdd.decided-by cyber-sdd#289 J329; added sdd.decided-by cyber-sdd#289 J338.
 
 ## R284
 
@@ -544,15 +646,21 @@ Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q68 O188, cyber-
 
 Revised by the agent, from the Council's words of 2026-12-18 on cyber-sdd#289 Q133, option O334: "revise R284 to opt such files in with `metadata.ail` front matter". This answers F84: cyber-agentkit 2.29.0's `instruction check` reads the `<!-- ail 1.0 -->` comment only in a file with no front matter, so every spec with front matter (functional specs with `implements:`, `skills/*/*.spec.md`) reported not-opted-in and the AIL tools skipped its annotations. The statement now names both forms, the front matter key `metadata.ail: "1.0"` and the comment before the first heading, and stays directed. `cyber-sdd#289 Q133 O334` is added to `sdd.from`. The agent's refinement that a file with front matter is opted in only by the key is R301.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q68 O188; removed sdd.from cyber-sdd#289 Q63 O176; removed sdd.from cyber-sdd#289 J351; removed sdd.from cyber-sdd#289 Q133 O334; added sdd.decided-by cyber-sdd#289 Q68; added sdd.decided-by cyber-sdd#289 O188; added sdd.decided-by cyber-sdd#289 Q63; added sdd.decided-by cyber-sdd#289 O176; added sdd.decided-by cyber-sdd#289 J351; added sdd.decided-by cyber-sdd#289 Q133; added sdd.decided-by cyber-sdd#289 O334.
+
 ## R301
 
 Placed by the agent, induced from R284 and from cyber-agentkit 2.29.0's `instruction check` behavior reported in cyber-sdd#289 F84, as the agent decision cyber-sdd#289 F85, told to the Council on 2026-12-18: a file with front matter is opted in only by `metadata.ail`, and a leftover comment does not opt it in. F84 is the finding of that behavior, F85 the decision drawn from it. It is induced because the behavior reported in F84 entails it: a file with front matter opted in only by a comment would be skipped by the AIL tools. Reason: this matches `instruction check`, so sdd never passes a file the AIL tools skip. Induced because no Council words settle it; the Council may overrule it.
 
 Split by the agent, from the Oracle's finding O1 on cyber-sdd#289: R301 held two things of different weight. The value rule, that only the YAML string "1.0" opts a file in, is not entailed by F84; it moved to R302, assumed, and `cyber-sdd#289 F86` left R301's `sdd.from`. State unchanged: induced.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F84; removed sdd.from cyber-sdd#289 F85; added sdd.decided-by cyber-sdd#289 F84; added sdd.decided-by cyber-sdd#289 F85.
+
 ## R302
 
 Placed by the agent, split from R301 (the Oracle's finding O1 on cyber-sdd#289). The rule that only the YAML string "1.0" opts a file in, and that an unquoted `ail: 1.0` (a number) or any other value does not, is the agent's own strictness, told to the Council as cyber-sdd#289 F86; no Council words settle it, and F84 does not entail it. It is assumed, with nothing behind it but R284 and the wish that sdd never pass a file the AIL tools might skip; the Council may overrule it. The realization's R301 edges (R301.1 to R301.3, statement E20, migrate E14, deprecate E6) also carry R302; the code-controller splits the edges.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F86; added sdd.decided-by cyber-sdd#289 F86.
 
 ## R285
 
@@ -560,15 +668,21 @@ Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q69 O192; serves
 
 Revised by the Council 2026-12-20, cyber-sdd#304 Q11 O30: a realization's edge ID changes from `R<n>-E<m>` to the dotted list-identifier form `R<n>.<m>`, because an edge is a sub-item of its criterion and the dotted form already says that (`UC3.2`); the hyphen leaves ID syntax. The edge IDs of every realization, record, and eval fixture were renamed with it, with no backward compatibility.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q69 O192; removed sdd.from cyber-sdd#304 Q11 O30; added sdd.decided-by cyber-sdd#289 Q69; added sdd.decided-by cyber-sdd#289 O192; added sdd.decided-by cyber-sdd#304 Q11; added sdd.decided-by cyber-sdd#304 O30.
+
 ## R286
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q70 O195; serves R199; from UC*, G8, A4)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q70 O195; added sdd.decided-by cyber-sdd#289 Q70; added sdd.decided-by cyber-sdd#289 O195.
 
 ## R287
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q71 P24, cyber-sdd#289 Q72 O197, revised by the Council 2026-12-17, cyber-sdd#289 Q89 O222, revised by the Council 2026-12-17, cyber-sdd#289 Q96 O243, revised by the Council 2026-12-17, cyber-sdd#289 Q99 O252, revised by the agent, cyber-sdd#289 round 8 J272, revised by the Council 2026-12-18, cyber-sdd#289 Q102 O258, cyber-sdd#289 Q103 O261, cyber-sdd#289 Q109 O273, cyber-sdd#289 Q110 O276, cyber-sdd#289 Q113 O285, cyber-sdd#289 Q114 O288, revised by the agent, cyber-sdd#289 round 10 J294 J300, revised by the Council 2026-12-18, cyber-sdd#289 Q116 O292, revised by the agent, cyber-sdd#289 round 11 J327, revised by the agent, cyber-sdd#289 round 12 J333 J335, revised by the Council 2026-12-18, cyber-sdd#289 Q125 O315, revised by the agent, cyber-sdd#289 round 15 J364, round 16 J374; serves R280; from UC*, G8, A4)
 
 Judge round 29 note cyber-sdd#304 F42, and the Council 2026-12-20 rule that stale statements found along the way are fixed in-session. An agent revised this, as a subagent: it listed decisions, issues and `Council <date>` as `sdd.from` origins, which contradicts spec-integrity G21 and R502: decisions go in `sdd.decided-by` through `sources:` keys (R501). It now says so, as R295 already does; R3 followed, which named an issue or a session record as an `sdd.from` item. The `sdd.from` items across the repo are not rewritten here; that migration is cyber-sdd#289's backlog. The state is unchanged.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `J374` is named from the dated record: cyber-sdd#289 (record entry of this statement). Updated through the command: removed sdd.from cyber-sdd#289 Q71 P24; removed sdd.from cyber-sdd#289 Q72 O197; removed sdd.from cyber-sdd#289 Q89 O222; removed sdd.from cyber-sdd#289 Q96 O243; removed sdd.from cyber-sdd#289 Q99 O252; removed sdd.from cyber-sdd#289 J272; removed sdd.from cyber-sdd#289 Q102 O258; removed sdd.from cyber-sdd#289 Q103 O261; removed sdd.from cyber-sdd#289 Q109 O273; removed sdd.from cyber-sdd#289 Q110 O276; removed sdd.from cyber-sdd#289 Q113 O285; removed sdd.from cyber-sdd#289 Q114 O288; removed sdd.from cyber-sdd#289 J294 J300; removed sdd.from cyber-sdd#289 Q116 O292; removed sdd.from cyber-sdd#289 J327; removed sdd.from cyber-sdd#289 J333 J335; removed sdd.from cyber-sdd#289 Q125 O315; removed sdd.from cyber-sdd#289 J364; removed sdd.from J374; removed sdd.from cyber-sdd#304 F42; removed sdd.from Council 2026-12-20; added sdd.decided-by cyber-sdd#289 Q71; added sdd.decided-by cyber-sdd#289 P24; added sdd.decided-by cyber-sdd#289 Q72; added sdd.decided-by cyber-sdd#289 O197; added sdd.decided-by cyber-sdd#289 Q89; added sdd.decided-by cyber-sdd#289 O222; added sdd.decided-by cyber-sdd#289 Q96; added sdd.decided-by cyber-sdd#289 O243; added sdd.decided-by cyber-sdd#289 Q99; added sdd.decided-by cyber-sdd#289 O252; added sdd.decided-by cyber-sdd#289 J272; added sdd.decided-by cyber-sdd#289 Q102; added sdd.decided-by cyber-sdd#289 O258; added sdd.decided-by cyber-sdd#289 Q103; added sdd.decided-by cyber-sdd#289 O261; added sdd.decided-by cyber-sdd#289 Q109; added sdd.decided-by cyber-sdd#289 O273; added sdd.decided-by cyber-sdd#289 Q110; added sdd.decided-by cyber-sdd#289 O276; added sdd.decided-by cyber-sdd#289 Q113; added sdd.decided-by cyber-sdd#289 O285; added sdd.decided-by cyber-sdd#289 Q114; added sdd.decided-by cyber-sdd#289 O288; added sdd.decided-by cyber-sdd#289 J294; added sdd.decided-by cyber-sdd#289 J300; added sdd.decided-by cyber-sdd#289 Q116; added sdd.decided-by cyber-sdd#289 O292; added sdd.decided-by cyber-sdd#289 J327; added sdd.decided-by cyber-sdd#289 J333; added sdd.decided-by cyber-sdd#289 J335; added sdd.decided-by cyber-sdd#289 Q125; added sdd.decided-by cyber-sdd#289 O315; added sdd.decided-by cyber-sdd#289 J364; added sdd.decided-by cyber-sdd#289 J374; added sdd.decided-by cyber-sdd#304 F42; added sdd.decided-by Council 2026-12-20.
 
 ## R295
 
@@ -604,9 +718,13 @@ Council 2026-12-20, cyber-sdd#304 Q3 O7, on judge finding cyber-sdd#304 F1 of sp
 
 Judge round 27 finding cyber-sdd#304 F34, settled by the agent. An agent revised this, as a subagent, the closed prefix set `UC`, `G`, `K`, `A`, `N`, `R`, `E`, `W` of the items of `sdd.from` and `sdd.serves` to "a statement ID (a list identifier, spec-integrity R532)", on cyber-sdd#304 Q5 O18, the Council's words "the E or D are not fixed" and "The key is they are not necessarily fixed".
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q153 O379; removed sdd.from cyber-sdd#289 Q146 O364; removed sdd.from cyber-sdd#289 Q150; removed sdd.from cyber-sdd#289 Q113 O285; removed sdd.from cyber-sdd#289 J280; removed sdd.from cyber-sdd#289 J298; removed sdd.from cyber-sdd#289 J313; removed sdd.from cyber-sdd#289 J332 J339; removed sdd.from cyber-sdd#289 Q124 O313; removed sdd.from cyber-sdd#289 J376; removed sdd.from cyber-sdd#289 Q319; removed sdd.from cyber-sdd#289 Q331; removed sdd.from cyber-sdd#289 Q332 O603; removed sdd.from cyber-sdd#289 Q335 O608; removed sdd.from cyber-sdd#289 Q353 O643; removed sdd.from cyber-sdd#289 Q372 O682; removed sdd.from cyber-sdd#289 Q363 O680; removed sdd.from cyber-sdd#289 Q388 O715; removed sdd.from cyber-sdd#289 Q385 O706; removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q396 O744; removed sdd.from cyber-sdd#289 Q405 O753; removed sdd.from cyber-sdd#289 Q404 O757; removed sdd.from cyber-sdd#289 Q397 O734; removed sdd.from cyber-sdd#289 Q417 O780; removed sdd.from cyber-sdd#289 Q419 O786; removed sdd.from cyber-sdd#289 Q424 O803; removed sdd.from cyber-sdd#289 Q432 O816; removed sdd.from cyber-sdd#289 Q429 O811; removed sdd.from cyber-sdd#289 Q444 O846; removed sdd.from cyber-sdd#289 Q452 O866; removed sdd.from cyber-sdd#289 F300; removed sdd.from cyber-sdd#289 F302; removed sdd.from cyber-sdd#304 Q3 O7; removed sdd.from cyber-sdd#304 Q5 O18; removed sdd.from cyber-sdd#304 F34; added sdd.decided-by cyber-sdd#289 Q153; added sdd.decided-by cyber-sdd#289 O379; added sdd.decided-by cyber-sdd#289 Q146; added sdd.decided-by cyber-sdd#289 O364; added sdd.decided-by cyber-sdd#289 Q150; added sdd.decided-by cyber-sdd#289 Q113; added sdd.decided-by cyber-sdd#289 O285; added sdd.decided-by cyber-sdd#289 J280; added sdd.decided-by cyber-sdd#289 J298; added sdd.decided-by cyber-sdd#289 J313; added sdd.decided-by cyber-sdd#289 J332; added sdd.decided-by cyber-sdd#289 J339; added sdd.decided-by cyber-sdd#289 Q124; added sdd.decided-by cyber-sdd#289 O313; added sdd.decided-by cyber-sdd#289 J376; added sdd.decided-by cyber-sdd#289 Q319; added sdd.decided-by cyber-sdd#289 Q331; added sdd.decided-by cyber-sdd#289 Q332; added sdd.decided-by cyber-sdd#289 O603; added sdd.decided-by cyber-sdd#289 Q335; added sdd.decided-by cyber-sdd#289 O608; added sdd.decided-by cyber-sdd#289 Q353; added sdd.decided-by cyber-sdd#289 O643; added sdd.decided-by cyber-sdd#289 Q372; added sdd.decided-by cyber-sdd#289 O682; added sdd.decided-by cyber-sdd#289 Q363; added sdd.decided-by cyber-sdd#289 O680; added sdd.decided-by cyber-sdd#289 Q388; added sdd.decided-by cyber-sdd#289 O715; added sdd.decided-by cyber-sdd#289 Q385; added sdd.decided-by cyber-sdd#289 O706; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q396; added sdd.decided-by cyber-sdd#289 O744; added sdd.decided-by cyber-sdd#289 Q405; added sdd.decided-by cyber-sdd#289 O753; added sdd.decided-by cyber-sdd#289 Q404; added sdd.decided-by cyber-sdd#289 O757; added sdd.decided-by cyber-sdd#289 Q397; added sdd.decided-by cyber-sdd#289 O734; added sdd.decided-by cyber-sdd#289 Q417; added sdd.decided-by cyber-sdd#289 O780; added sdd.decided-by cyber-sdd#289 Q419; added sdd.decided-by cyber-sdd#289 O786; added sdd.decided-by cyber-sdd#289 Q424; added sdd.decided-by cyber-sdd#289 O803; added sdd.decided-by cyber-sdd#289 Q432; added sdd.decided-by cyber-sdd#289 O816; added sdd.decided-by cyber-sdd#289 Q429; added sdd.decided-by cyber-sdd#289 O811; added sdd.decided-by cyber-sdd#289 Q444; added sdd.decided-by cyber-sdd#289 O846; added sdd.decided-by cyber-sdd#289 Q452; added sdd.decided-by cyber-sdd#289 O866; added sdd.decided-by cyber-sdd#289 F300; added sdd.decided-by cyber-sdd#289 F302; added sdd.decided-by cyber-sdd#304 Q3; added sdd.decided-by cyber-sdd#304 O7; added sdd.decided-by cyber-sdd#304 Q5; added sdd.decided-by cyber-sdd#304 O18; added sdd.decided-by cyber-sdd#304 F34.
+
 ## R288
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q73 O202, revised by the Council 2026-12-17, cyber-sdd#289 Q89 O222, revised by the Council 2026-12-18, cyber-sdd#289 Q125 O315, revised by the agent, cyber-sdd#289 round 15 J364; serves R280; from UC*, G8, A4)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q73 O202; removed sdd.from cyber-sdd#289 Q89 O222; removed sdd.from cyber-sdd#289 Q125 O315; removed sdd.from cyber-sdd#289 J364; added sdd.decided-by cyber-sdd#289 Q73; added sdd.decided-by cyber-sdd#289 O202; added sdd.decided-by cyber-sdd#289 Q89; added sdd.decided-by cyber-sdd#289 O222; added sdd.decided-by cyber-sdd#289 Q125; added sdd.decided-by cyber-sdd#289 O315; added sdd.decided-by cyber-sdd#289 J364.
 
 ## R291
 
@@ -616,19 +734,27 @@ Reworded by the agent after the Council's decision of 2026-12-18 on cyber-sdd#28
 
 Citation updated by the agent: the exemption of the opt-in line and the `metadata.ail` key now reads (R284, R301, R302), since R302 was split from R301 (the Oracle's finding O1 on cyber-sdd#289). No other word changed; still directed.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q84 O210; removed sdd.from cyber-sdd#289 Q89 O222; removed sdd.from cyber-sdd#289 J248; removed sdd.from cyber-sdd#289 J265; removed sdd.from cyber-sdd#289 J301; removed sdd.from cyber-sdd#289 J325 J326; removed sdd.from cyber-sdd#289 J333; removed sdd.from cyber-sdd#289 Q124 O313; removed sdd.from cyber-sdd#289 J345; removed sdd.from cyber-sdd#289 Q125 O315; removed sdd.from cyber-sdd#289 J370; removed sdd.from cyber-sdd#289 Q133 O334; added sdd.decided-by cyber-sdd#289 Q84; added sdd.decided-by cyber-sdd#289 O210; added sdd.decided-by cyber-sdd#289 Q89; added sdd.decided-by cyber-sdd#289 O222; added sdd.decided-by cyber-sdd#289 J248; added sdd.decided-by cyber-sdd#289 J265; added sdd.decided-by cyber-sdd#289 J301; added sdd.decided-by cyber-sdd#289 J325; added sdd.decided-by cyber-sdd#289 J326; added sdd.decided-by cyber-sdd#289 J333; added sdd.decided-by cyber-sdd#289 Q124; added sdd.decided-by cyber-sdd#289 O313; added sdd.decided-by cyber-sdd#289 J345; added sdd.decided-by cyber-sdd#289 Q125; added sdd.decided-by cyber-sdd#289 O315; added sdd.decided-by cyber-sdd#289 J370; added sdd.decided-by cyber-sdd#289 Q133; added sdd.decided-by cyber-sdd#289 O334.
+
 ## R292
 
 Record before 2026-12-18: (directed, the Council 2026-12-17, cyber-sdd#289 Q89 O222, revised by the agent, cyber-sdd#289 round 5 J249, revised by the Council 2026-12-18, cyber-sdd#289 Q125 O315, revised by the agent, cyber-sdd#289 round 14 J355, revised by the agent, cyber-sdd#289 round 16 J371; serves R199, R3; from UC*, G8, A4)
 
 Sources moved out of the line by the agent, from the Council's decision cyber-sdd#289 Q135 O338 (R280: the visible text carries no sources). The sentence "A statement removed loses its entry in the same change" read "(cyber-sdd#289 Q94 O239, cyber-sdd#289 Q125 O315)" before ": git keeps both."; that parenthetical is removed. `cyber-sdd#289 Q94 O239` and `cyber-sdd#289 Q135 O338` are added to `sdd.from`; Q125 O315 was already there. The rule is unchanged; still directed.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q89 O222; removed sdd.from cyber-sdd#289 J249; removed sdd.from cyber-sdd#289 Q125 O315; removed sdd.from cyber-sdd#289 J355; removed sdd.from cyber-sdd#289 J371; removed sdd.from cyber-sdd#289 Q94 O239; removed sdd.from cyber-sdd#289 Q135 O338; added sdd.decided-by cyber-sdd#289 Q89; added sdd.decided-by cyber-sdd#289 O222; added sdd.decided-by cyber-sdd#289 J249; added sdd.decided-by cyber-sdd#289 Q125; added sdd.decided-by cyber-sdd#289 O315; added sdd.decided-by cyber-sdd#289 J355; added sdd.decided-by cyber-sdd#289 J371; added sdd.decided-by cyber-sdd#289 Q94; added sdd.decided-by cyber-sdd#289 O239; added sdd.decided-by cyber-sdd#289 Q135; added sdd.decided-by cyber-sdd#289 O338.
+
 ## R293
 
 Record before 2026-12-18: (directed, the Council 2026-12-17, cyber-sdd#289 Q89 O222, revised by the agent, cyber-sdd#289 round 5 J243 J245 J246, revised by the agent, cyber-sdd#289 round 7 J268, revised by the agent, cyber-sdd#289 round 8 J275, revised by the Council 2026-12-18, cyber-sdd#289 Q117 O303; serves R292, R56; from UC*, G8, A4)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q89 O222; removed sdd.from cyber-sdd#289 J243 J245 J246; removed sdd.from cyber-sdd#289 J268; removed sdd.from cyber-sdd#289 J275; removed sdd.from cyber-sdd#289 Q117 O303; added sdd.decided-by cyber-sdd#289 Q89; added sdd.decided-by cyber-sdd#289 O222; added sdd.decided-by cyber-sdd#289 J243; added sdd.decided-by cyber-sdd#289 J245; added sdd.decided-by cyber-sdd#289 J246; added sdd.decided-by cyber-sdd#289 J268; added sdd.decided-by cyber-sdd#289 J275; added sdd.decided-by cyber-sdd#289 Q117; added sdd.decided-by cyber-sdd#289 O303.
+
 ## R294
 
 Record before 2026-12-18: (directed, the Council 2026-12-17, cyber-sdd#289 Q89 O222, revised by the Council 2026-12-18, cyber-sdd#289 Q109 O273, cyber-sdd#289 Q116 O292; serves R199; from UC*, G8, A4)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q89 O222; removed sdd.from cyber-sdd#289 Q109 O273; removed sdd.from cyber-sdd#289 Q116 O292; added sdd.decided-by cyber-sdd#289 Q89; added sdd.decided-by cyber-sdd#289 O222; added sdd.decided-by cyber-sdd#289 Q109; added sdd.decided-by cyber-sdd#289 O273; added sdd.decided-by cyber-sdd#289 Q116; added sdd.decided-by cyber-sdd#289 O292.
 
 ## R13
 
@@ -642,6 +768,8 @@ Record before 2026-12-18: (induced, from UC*, K9)
 
 Record before 2026-12-18: (directed, P26, confirmed by the Council, Q77, 2026-11-30; its design-criterion clause from the Council's decisions P28 and O72, 2026-11-30, and O157 and O158, 2026-12-03; revised by the Council 2026-12-13, plan P2, confirmed by the Council 2026-12-13, O8; from UC*, G6, K9)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q77`, `O157`, `O8`, `P2` is named from the dated record: Council 2026-11-30 (record entry of this statement), Council 2026-12-03 (dated records that quote it), Council 2026-12-13 (record entry of this statement). Updated through the command: removed sdd.from Q77; removed sdd.from O157; removed sdd.from O8; removed sdd.from P2; added sdd.decided-by Council 2026-11-30 Q77; added sdd.decided-by Council 2026-12-03 O157; added sdd.decided-by Council 2026-12-13 O8; added sdd.decided-by Council 2026-12-13 P2.
+
 ## R68
 
 Record before 2026-12-18: (directed, from UC*, G6, K9)
@@ -650,49 +778,73 @@ Record before 2026-12-18: (directed, from UC*, G6, K9)
 
 Record before 2026-12-18: (directed, revised by the Council, F18, 2026-11-30; from UC*, G6, K9)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `F18` is named from the dated record: Council 2026-11-30 (record entry of this statement). Updated through the command: removed sdd.from F18; added sdd.decided-by Council 2026-11-30 F18.
+
 ## R112
 
 Record before 2026-12-18: (directed, F18; revised by the Council, P28 and O72, 2026-11-30, and O157 and O158, 2026-12-03, and by the Council 2026-12-13, plan P2, confirmed by the Council 2026-12-13, O8; revised by an agent from the Council's decision 2026-12-14, Q19 O50, to fix J123; serves K9; from UC*, G6, K9) Folded from its text: (directed, O72).
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `F18`, `O157`, `O8`, `Q19 O50`, `J123`, `P2` is named from the dated record: Council 2026-11-30 (dated records that quote it), Council 2026-12-03 (dated records that quote it), Council 2026-12-13 (record entry of this statement), Council 2026-12-14 (record entry of this statement), Council 2026-12-13 (dated records that quote it). Updated through the command: removed sdd.from F18; removed sdd.from O157; removed sdd.from O8; removed sdd.from Q19 O50; removed sdd.from J123; removed sdd.from P2; added sdd.decided-by Council 2026-11-30 F18; added sdd.decided-by Council 2026-12-03 O157; added sdd.decided-by Council 2026-12-13 O8; added sdd.decided-by Council 2026-12-14 Q19; added sdd.decided-by Council 2026-12-14 O50; added sdd.decided-by Council 2026-12-14 J123; added sdd.decided-by Council 2026-12-13 P2.
 
 ## R172
 
 Record before 2026-12-18: (directed, the Council 2026-12-01, Q92: "add a specific `flaky` state for it so that we can identify them. If we run them specifically n times and it keep passing, we can mark it out of the `flaky` state"; and Q105, Q106; from UC1.8, G6, R203) Folded from its text: (directed, Q112). Folded from its text: (directed, Q113).
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q92`, `Q106` is named from the dated record: Council 2026-12-01 (record entry of this statement), Council 2026-12-01 (dated records that quote it). Updated through the command: removed sdd.from Q92; removed sdd.from Q106; added sdd.decided-by Council 2026-12-01 Q92; added sdd.decided-by Council 2026-12-01 Q106.
+
 ## R173
 
 Record before 2026-12-18: (directed, the Council 2026-12-01, Q98: "even if the gate failed, the Council may override that and push forward ... allow other parts to fail as `known-issue`, so that they can keep the work focused on one thing. When resume working on that feature, agent should show these issues so the Council can pick them up"; and Q107; serves K9, R13)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q98`, `Q107` is named from the dated record: Council 2026-12-01 (record entry of this statement), Council 2026-12-01 (dated records that quote it). Updated through the command: removed sdd.from Q98; removed sdd.from Q107; added sdd.decided-by Council 2026-12-01 Q98; added sdd.decided-by Council 2026-12-01 Q107.
 
 ## R174
 
 Record before 2026-12-18: (directed, the Council 2026-12-01, Q98; revised by the Council 2026-12-14, D12 O82; serves R112, R173)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q98`, `D12 O82` is named from the dated record: Council 2026-12-01 (record entry of this statement), Council 2026-12-14 (record entry of this statement). Updated through the command: removed sdd.from Q98; removed sdd.from D12 O82; added sdd.decided-by Council 2026-12-01 Q98; added sdd.decided-by Council 2026-12-14 D12; added sdd.decided-by Council 2026-12-14 O82.
+
 ## R176
 
 Record before 2026-12-18: (directed, the Council 2026-12-01, Q93 O86; serves R13; from UC1.8, G6)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q93 O86` is named from the dated record: Council 2026-12-01 (record entry of this statement). Updated through the command: removed sdd.from Q93 O86; added sdd.decided-by Council 2026-12-01 Q93; added sdd.decided-by Council 2026-12-01 O86.
 
 ## R177
 
 Record before 2026-12-18: (directed, the Council 2026-12-01, Q95; serves R173)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q95` is named from the dated record: Council 2026-12-01 (record entry of this statement). Updated through the command: removed sdd.from Q95; added sdd.decided-by Council 2026-12-01 Q95.
+
 ## R178
 
 Record before 2026-12-18: (directed, the Council 2026-12-01, Q94; serves R167, R196)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q94` is named from the dated record: Council 2026-12-01 (record entry of this statement). Updated through the command: removed sdd.from Q94; added sdd.decided-by Council 2026-12-01 Q94.
 
 ## R181
 
 Record before 2026-12-18: (directed, the Council 2026-12-01, Q109; serves R174, R173)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q109` is named from the dated record: Council 2026-12-01 (record entry of this statement). Updated through the command: removed sdd.from Q109; added sdd.decided-by Council 2026-12-01 Q109.
+
 ## R182
 
 Record before 2026-12-18: (directed, the Council 2026-12-01, Q110; serves R173)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q110` is named from the dated record: Council 2026-12-01 (record entry of this statement). Updated through the command: removed sdd.from Q110; added sdd.decided-by Council 2026-12-01 Q110.
 
 ## R183
 
 Record before 2026-12-18: (directed, the Council 2026-12-01, Q111: "generally yes, and when the Council invoke the controller skill (spec, implement) directly, no workflow is involved and the controller just write"; revised by the Council 2026-12-08, Q180 O217, R216; serves R173, R229)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q111`, `Q180 O217` is named from the dated record: Council 2026-12-01 (record entry of this statement), Council 2026-12-08 (record entry of this statement). Updated through the command: removed sdd.from Q111; removed sdd.from Q180 O217; added sdd.decided-by Council 2026-12-01 Q111; added sdd.decided-by Council 2026-12-08 Q180; added sdd.decided-by Council 2026-12-08 O217.
+
 ## R184
 
 Record before 2026-12-18: (directed, the Council 2026-12-01, P36: "yes, and the skill should be develop with /cyber-agentkit:skill"; revised by the Council, Q134 O133, 2026-12-03; serves R167, R70, R194)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `P36`, `Q134 O133` is named from the dated record: Council 2026-12-01 (record entry of this statement), Council 2026-12-03 (record entry of this statement). Updated through the command: removed sdd.from P36; removed sdd.from Q134 O133; added sdd.decided-by Council 2026-12-01 P36; added sdd.decided-by Council 2026-12-03 Q134; added sdd.decided-by Council 2026-12-03 O133.
 
 ## R196
 
@@ -700,11 +852,15 @@ Record before 2026-12-18: (directed, agent choice accepted, Q135 D11; serves R58
 
 Evidence link moved out of the line by the agent, from the Council's decision cyber-sdd#289 Q135 O338 (R280: the visible text carries no sources). The statement ended with "[Evidence](../../../../.research/deterministic-extraction/evidence.md), F2."; that text is removed. `../../.research/deterministic-extraction/evidence.md`, `F2`, and `cyber-sdd#289 Q135 O338` are added to `sdd.from`. The rule is unchanged; still directed.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q135 D11` is named from the dated record: Council 2026-12-03 (dated records that quote it). Updated through the command: removed sdd.from cyber-sdd#289 Q135 O338; removed sdd.from Q135 D11; added sdd.decided-by cyber-sdd#289 Q135; added sdd.decided-by cyber-sdd#289 O338; added sdd.decided-by Council 2026-12-03 Q135; added sdd.decided-by Council 2026-12-03 D11.
+
 ## R197
 
 Record before 2026-12-18: (directed, agent choice accepted, Q135 D12; serves R13; from UC1.8, G6)
 
 Evidence link moved out of the line by the agent, from the Council's decision cyber-sdd#289 Q135 O338 (R280: the visible text carries no sources). The statement ended with "[Evidence](../../../../.research/deterministic-extraction/evidence.md), F3."; that text is removed. `../../.research/deterministic-extraction/evidence.md`, `F3`, and `cyber-sdd#289 Q135 O338` are added to `sdd.from`. The rule is unchanged; still directed.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q135 O338; added sdd.decided-by cyber-sdd#289 Q135; added sdd.decided-by cyber-sdd#289 O338.
 
 ## R198
 
@@ -712,11 +868,15 @@ Record before 2026-12-18: (directed, agent choice accepted, Q135 D13; serves R19
 
 Evidence link moved out of the line by the agent, from the Council's decision cyber-sdd#289 Q135 O338 (R280: the visible text carries no sources). The statement ended with "[Evidence](../../../../.research/deterministic-extraction/evidence.md), F4."; that text is removed. `../../.research/deterministic-extraction/evidence.md`, `F4`, and `cyber-sdd#289 Q135 O338` are added to `sdd.from`. The rule is unchanged; still directed.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q135 O338; added sdd.decided-by cyber-sdd#289 Q135; added sdd.decided-by cyber-sdd#289 O338.
+
 ## R201
 
 Record before 2026-12-18: (directed, agent choice accepted, Q135 D16; serves R184; from UC*, G6, K9)
 
 Evidence link moved out of the line by the agent, from the Council's decision cyber-sdd#289 Q135 O338 (R280: the visible text carries no sources). The statement ended with "[Evidence](../../../../.research/deterministic-extraction/evidence.md), F10."; that text is removed. `../../.research/deterministic-extraction/evidence.md`, `F10`, and `cyber-sdd#289 Q135 O338` are added to `sdd.from`. The rule is unchanged; still directed.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q135 O338; added sdd.decided-by cyber-sdd#289 Q135; added sdd.decided-by cyber-sdd#289 O338.
 
 ## R202
 
@@ -724,11 +884,15 @@ Record before 2026-12-18: (directed, agent choice accepted, Q135 D17; serves R18
 
 Evidence link moved out of the line by the agent, from the Council's decision cyber-sdd#289 Q135 O338 (R280: the visible text carries no sources). The statement ended with "[Evidence](../../../../.research/deterministic-extraction/evidence.md), F11."; that text is removed. `../../.research/deterministic-extraction/evidence.md`, `F11`, and `cyber-sdd#289 Q135 O338` are added to `sdd.from`. The rule is unchanged; still directed.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q135 O338; added sdd.decided-by cyber-sdd#289 Q135; added sdd.decided-by cyber-sdd#289 O338.
+
 ## R203
 
 Record before 2026-12-18: (directed, the Council 2026-12-03, Q154 O168; serves R13, R172, R176; from UC1.8, G6)
 
 Evidence link moved out of the line by the agent, from the Council's decision cyber-sdd#289 Q135 O338 (R280: the visible text carries no sources). The statement ended with "[Evidence](../../../../.research/deterministic-extraction/evidence.md), F9."; that text is removed. `../../.research/deterministic-extraction/evidence.md`, `F9`, and `cyber-sdd#289 Q135 O338` are added to `sdd.from`. The rule is unchanged; still directed.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q154 O168` is named from the dated record: Council 2026-12-03 (record entry of this statement). Updated through the command: removed sdd.from cyber-sdd#289 Q135 O338; removed sdd.from Q154 O168; added sdd.decided-by cyber-sdd#289 Q135; added sdd.decided-by cyber-sdd#289 O338; added sdd.decided-by Council 2026-12-03 Q154; added sdd.decided-by Council 2026-12-03 O168.
 
 ## R210
 
@@ -736,41 +900,61 @@ Record before 2026-12-18: (directed, the Council 2026-12-03, Q157 O175; serves R
 
 Evidence link moved out of the line by the agent, from the Council's decision cyber-sdd#289 Q135 O338 (R280: the visible text carries no sources). The statement ended with "[Evidence](../../../../.research/deterministic-extraction/evidence.md), F9."; that text is removed. `../../.research/deterministic-extraction/evidence.md`, `F9`, and `cyber-sdd#289 Q135 O338` are added to `sdd.from`. The rule is unchanged; still directed.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q157 O175` is named from the dated record: Council 2026-12-03 (record entry of this statement). Updated through the command: removed sdd.from cyber-sdd#289 Q135 O338; removed sdd.from Q157 O175; added sdd.decided-by cyber-sdd#289 Q135; added sdd.decided-by cyber-sdd#289 O338; added sdd.decided-by Council 2026-12-03 Q157; added sdd.decided-by Council 2026-12-03 O175.
+
 ## R215
 
 Record before 2026-12-18: (directed, the Council 2026-12-08, Q168 O190; serves R173, R177, R196)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q168 O190` is named from the dated record: Council 2026-12-08 (record entry of this statement). Updated through the command: removed sdd.from Q168 O190; added sdd.decided-by Council 2026-12-08 Q168; added sdd.decided-by Council 2026-12-08 O190.
 
 ## R229
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q217 O317; from UC*, G6, K9)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q217 O317` is named from the dated record: Council 2026-12-09 (record entry of this statement). Updated through the command: removed sdd.from Q217 O317; added sdd.decided-by Council 2026-12-09 Q217; added sdd.decided-by Council 2026-12-09 O317.
+
 ## R113
 
 Record before 2026-12-18: (directed, P28 and P33; revised by the Council, O157 and O158, 2026-12-03; serves R112)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `P33`, `O157`, `O158` is named from the dated record: Council 2026-11-30 (dated records that quote it), Council 2026-12-03 (record entry of this statement). Updated through the command: removed sdd.from P33; removed sdd.from O157; removed sdd.from O158; added sdd.decided-by Council 2026-11-30 P33; added sdd.decided-by Council 2026-12-03 O157; added sdd.decided-by Council 2026-12-03 O158.
 
 ## R167
 
 Record before 2026-12-18: (directed, the Council 2026-11-30, Q86: "The criteria IS evals for skills, and the criteria IS vitest tests for TS/JS code (or jest or bun test or storybook stories), and the criteria IS pytest tests for python code"; revised by the Council, O157 and O158, 2026-12-03; serves R112, R113)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q86`, `O157`, `O158` is named from the dated record: Council 2026-11-30 (record entry of this statement), Council 2026-12-03 (record entry of this statement). Updated through the command: removed sdd.from Q86; removed sdd.from O157; removed sdd.from O158; added sdd.decided-by Council 2026-11-30 Q86; added sdd.decided-by Council 2026-12-03 O157; added sdd.decided-by Council 2026-12-03 O158.
+
 ## R168
 
 Record before 2026-12-18: (directed, the Council 2026-11-30, P34: "the graph is very important to reduce the chance of ambiguous tests that flip-flop"; serves R167) Folded from its text: (induced, from [`src/edges/uncovered-edges.spec.md`](../../src/edges/uncovered-edges.spec.md) E2).
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `P34` is named from the dated record: Council 2026-11-30 (record entry of this statement). Updated through the command: removed sdd.from P34; added sdd.decided-by Council 2026-11-30 P34.
 
 ## R169
 
 Record before 2026-12-18: (directed, the Council 2026-11-30, O81; serves R168)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `O81` is named from the dated record: Council 2026-11-30 (record entry of this statement). Updated through the command: removed sdd.from O81; added sdd.decided-by Council 2026-11-30 O81.
+
 ## R170
 
 Record before 2026-12-18: (directed, the Council 2026-11-30, O82; serves R168, R196)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `O82` is named from the dated record: Council 2026-11-30 (record entry of this statement). Updated through the command: removed sdd.from O82; added sdd.decided-by Council 2026-11-30 O82.
 
 ## R171
 
 Record before 2026-12-18: (directed, the Council 2026-11-30, O84; from UC*, G6)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `O84` is named from the dated record: Council 2026-11-30 (record entry of this statement). Updated through the command: removed sdd.from O84; added sdd.decided-by Council 2026-11-30 O84.
+
 ## R189
 
 Record before 2026-12-18: (directed, the Council 2026-12-03, Q140, confirmed; serves R105, R190; from UC*, G6, K9)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q140` is named from the dated record: Council 2026-12-03 (record entry of this statement). Updated through the command: removed sdd.from Q140; added sdd.decided-by Council 2026-12-03 Q140.
 
 ## R190
 
@@ -778,17 +962,25 @@ Record before 2026-12-18: (directed, the Council 2026-12-03, O157 and O158; revi
 
 Removed R118, which this statement cited as `R118`: its ID is no longer in `sdd.from` or `sdd.serves` (no statement is kept as retired).
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `O157`, `O158` is named from the dated record: Council 2026-12-03 (record entry of this statement). Updated through the command: removed sdd.from O157; removed sdd.from O158; added sdd.decided-by Council 2026-12-03 O157; added sdd.decided-by Council 2026-12-03 O158.
+
 ## R191
 
 Record before 2026-12-18: (directed, the Council 2026-12-03, Q138; serves R190, R113, R168; from UC2, UC3, G6, K9)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q138` is named from the dated record: Council 2026-12-03 (record entry of this statement). Updated through the command: removed sdd.from Q138; added sdd.decided-by Council 2026-12-03 Q138.
 
 ## R192
 
 Record before 2026-12-18: (directed, the Council 2026-12-03, Q137 O136, and its idea of 2026-12-02: "the impl controller only need to run a filtered list of check/test"; replaces R186; serves R112, K13, R184; from UC2, UC3, G6, K9)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q137 O136` is named from the dated record: Council 2026-12-03 (dated records that quote it). Updated through the command: removed sdd.from Q137 O136; added sdd.decided-by Council 2026-12-03 Q137; added sdd.decided-by Council 2026-12-03 O136.
+
 ## R193
 
 Record before 2026-12-18: (directed, the Council 2026-12-03, Q151 O162; serves R190, R189; from UC*, G6, K9)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q151 O162` is named from the dated record: Council 2026-12-03 (record entry of this statement). Updated through the command: removed sdd.from Q151 O162; added sdd.decided-by Council 2026-12-03 Q151; added sdd.decided-by Council 2026-12-03 O162.
 
 ## R194
 
@@ -796,27 +988,39 @@ Record before 2026-12-18: (directed, the Council 2026-12-03, Q134 O133; serves R
 
 Evidence link moved out of the line by the agent, from the Council's decision cyber-sdd#289 Q135 O338 (R280: the visible text carries no sources). The statement ended with "Evidence: [`.research/deterministic-extraction/conclusion.md`](../../../../.research/deterministic-extraction/conclusion.md)."; that text is removed. `../../.research/deterministic-extraction/conclusion.md` and `cyber-sdd#289 Q135 O338` are added to `sdd.from`. The rule is unchanged; still directed.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q134 O133` is named from the dated record: Council 2026-12-03 (record entry of this statement). Updated through the command: removed sdd.from cyber-sdd#289 Q135 O338; removed sdd.from Q134 O133; added sdd.decided-by cyber-sdd#289 Q135; added sdd.decided-by cyber-sdd#289 O338; added sdd.decided-by Council 2026-12-03 Q134; added sdd.decided-by Council 2026-12-03 O133.
+
 ## R195
 
 Record before 2026-12-18: (directed, agent choice accepted, Q135 D10; serves R192; from UC*, G6, K9)
 
 Evidence link moved out of the line by the agent, from the Council's decision cyber-sdd#289 Q135 O338 (R280: the visible text carries no sources). The statement ended with "[Evidence](../../../../.research/deterministic-extraction/evidence.md), F1."; that text is removed. `../../.research/deterministic-extraction/evidence.md`, `F1`, and `cyber-sdd#289 Q135 O338` are added to `sdd.from`. The rule is unchanged; still directed.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q135 D10` is named from the dated record: Council 2026-12-03 (dated records that quote it). Updated through the command: removed sdd.from cyber-sdd#289 Q135 O338; removed sdd.from Q135 D10; added sdd.decided-by cyber-sdd#289 Q135; added sdd.decided-by cyber-sdd#289 O338; added sdd.decided-by Council 2026-12-03 Q135; added sdd.decided-by Council 2026-12-03 D10.
+
 ## R208
 
 Record before 2026-12-18: (directed, the Council 2026-12-03, Q155 O171; revised by the Council, Q160 O178, 2026-12-04; replaces R185; serves R189, R191, R192)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q155 O171`, `Q160 O178` is named from the dated record: Council 2026-12-03 (record entry of this statement), Council 2026-12-04 (record entry of this statement). Updated through the command: removed sdd.from Q155 O171; removed sdd.from Q160 O178; added sdd.decided-by Council 2026-12-03 Q155; added sdd.decided-by Council 2026-12-03 O171; added sdd.decided-by Council 2026-12-04 Q160; added sdd.decided-by Council 2026-12-04 O178.
 
 ## R209
 
 Record before 2026-12-18: (directed, the Council 2026-12-03, Q156 O173; replaces R118; serves K2, R190)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q156 O173` is named from the dated record: Council 2026-12-03 (record entry of this statement). Updated through the command: removed sdd.from Q156 O173; added sdd.decided-by Council 2026-12-03 Q156; added sdd.decided-by Council 2026-12-03 O173.
+
 ## R212
 
 Record before 2026-12-18: (directed, the Council 2026-12-04, Q160 O178; revises R208; serves R189, R191, R192, R196)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q160 O178` is named from the dated record: Council 2026-12-04 (record entry of this statement). Updated through the command: removed sdd.from Q160 O178; added sdd.decided-by Council 2026-12-04 Q160; added sdd.decided-by Council 2026-12-04 O178.
+
 ## R214
 
 Record before 2026-12-18: (directed, the Council 2026-12-08, Q169 O191, amends O79; serves R167, R169)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q169 O191`, `O79` is named from the dated record: Council 2026-12-08 (record entry of this statement). Updated through the command: removed sdd.from Q169 O191; removed sdd.from O79; added sdd.decided-by Council 2026-12-08 Q169; added sdd.decided-by Council 2026-12-08 O191; added sdd.decided-by Council 2026-12-08 O79.
 
 ## R254
 
@@ -824,53 +1028,79 @@ Record before 2026-12-18: (directed, the Council 2026-12-13, F4b: "check:edges o
 
 Oracle O3 of cyber-sdd#289, 2026-12-18: the annotation's `sdd.from` named `Council 2026-12-13` where the first record names the decision F4b ("check:edges ok, fix it"); restored F4b to `sdd.from`. No wording and no state changed.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `F4b`, `D7`, `D8`, `Q32 O79` is named from the dated record: Council 2026-12-13 (dated records that quote it), Council 2026-12-14 (record entry of this statement). Updated through the command: removed sdd.from F4b; removed sdd.from D7; removed sdd.from D8; removed sdd.from Q32 O79; removed sdd.from cyber-sdd#289 Q125 O315; removed sdd.from cyber-sdd#289 J357; added sdd.decided-by Council 2026-12-13 F4b; added sdd.decided-by Council 2026-12-14 D7; added sdd.decided-by Council 2026-12-14 D8; added sdd.decided-by Council 2026-12-14 Q32; added sdd.decided-by Council 2026-12-14 O79; added sdd.decided-by cyber-sdd#289 Q125; added sdd.decided-by cyber-sdd#289 O315; added sdd.decided-by cyber-sdd#289 J357.
+
 ## R105
 
 Record before 2026-12-18: (approved, Q74; revised by the Council, P27 and P33, 2026-11-30; "the workflow" read by R230; from UC*, G6, G13) Folded from its text: (directed, P33).
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `P27`, `P33` is named from the dated record: Council 2026-11-30 (record entry of this statement). Updated through the command: removed sdd.from P27; removed sdd.from P33; added sdd.decided-by Council 2026-11-30 P27; added sdd.decided-by Council 2026-11-30 P33.
 
 ## R116
 
 Record before 2026-12-18: (directed, P27; serves R105)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `P27` is named from the dated record: Council 2026-11-30 (dated records that quote it). Updated through the command: removed sdd.from P27; added sdd.decided-by Council 2026-11-30 P27.
+
 ## R117
 
 Record before 2026-12-18: (directed, P29; revised by the Council 2026-12-08, Q186 O231; serves R105)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q186 O231` is named from the dated record: Council 2026-12-08 (record entry of this statement). Updated through the command: removed sdd.from Q186 O231; added sdd.decided-by Council 2026-12-08 Q186; added sdd.decided-by Council 2026-12-08 O231.
 
 ## R230
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q218; from UC*, G6)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q218` is named from the dated record: Council 2026-12-09 (record entry of this statement). Updated through the command: removed sdd.from Q218; added sdd.decided-by Council 2026-12-09 Q218.
+
 ## R245
 
 Record before 2026-12-18: (approved, the Council 2026-12-13, plan P1: "One bar, two readers, per reference"; serves K17, R239; ADR-0038; from UC14)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `P1` is named from the dated record: Council 2026-12-13 (record entry of this statement). Updated through the command: removed sdd.from P1; added sdd.decided-by Council 2026-12-13 P1.
 
 ## R246
 
 Record before 2026-12-18: (approved, the Council 2026-12-13, plan P2; serves K9, R112, R245; ADR-0038: "each gate judged by a cold subagent ... three lenses"; revises R65, R112; from UC14)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `P2` is named from the dated record: Council 2026-12-13 (record entry of this statement). Updated through the command: removed sdd.from P2; added sdd.decided-by Council 2026-12-13 P2.
+
 ## R247
 
 Record before 2026-12-18: (approved, the Council 2026-12-13, plan P3; the Council 2026-12-13, Q212 O6: "Findings only — the spec judge returns findings, not a verdict; R116 stands unchanged"; Q214 O11: "Gate readiness on it"; revised by the Council 2026-12-14, Q27 O77; serves K16, R245, K14; ADR-0038; from UC14)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q212 O6`, `Q214 O11`, `Q27 O77`, `P3` is named from the dated record: Council 2026-12-13 (record entry of this statement), Council 2026-12-13 (dated records that quote it), Council 2026-12-14 (record entry of this statement). Updated through the command: removed sdd.from Q212 O6; removed sdd.from Q214 O11; removed sdd.from Q27 O77; removed sdd.from P3; added sdd.decided-by Council 2026-12-13 Q212; added sdd.decided-by Council 2026-12-13 O6; added sdd.decided-by Council 2026-12-13 Q214; added sdd.decided-by Council 2026-12-13 O11; added sdd.decided-by Council 2026-12-14 Q27; added sdd.decided-by Council 2026-12-14 O77; added sdd.decided-by Council 2026-12-13 P3.
 
 ## R248
 
 Record before 2026-12-18: (approved, the Council 2026-12-13, plan P4: "Oracle is always cold"; serves R105, R230; from UC14)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `P4` is named from the dated record: Council 2026-12-13 (record entry of this statement). Updated through the command: removed sdd.from P4; added sdd.decided-by Council 2026-12-13 P4.
+
 ## R278
 
 Record before 2026-12-18: (directed, the Council 2026-12-14, Q27 O77; serves K16, R246, R247; from UC14, G13)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q27 O77` is named from the dated record: Council 2026-12-14 (record entry of this statement). Updated through the command: removed sdd.from Q27 O77; added sdd.decided-by Council 2026-12-14 Q27; added sdd.decided-by Council 2026-12-14 O77.
 
 ## R249
 
 Record before 2026-12-18: (approved, the Council 2026-12-13, plan P5; serves R246, R247; ADR-0016; from UC14)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `P5` is named from the dated record: Council 2026-12-13 (record entry of this statement). Updated through the command: removed sdd.from P5; added sdd.decided-by Council 2026-12-13 P5.
+
 ## R250
 
 Record before 2026-12-18: (approved, the Council 2026-12-13, plan P6; serves R246; follows v1: "encode the decision in the spec"; from UC14)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `P6` is named from the dated record: Council 2026-12-13 (record entry of this statement). Updated through the command: removed sdd.from P6; added sdd.decided-by Council 2026-12-13 P6.
+
 ## R251
 
 Record before 2026-12-18: (approved, the Council 2026-12-13, plan P7; serves R246, R54, R258; from UC14)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `P7` is named from the dated record: Council 2026-12-13 (record entry of this statement). Updated through the command: removed sdd.from P7; added sdd.decided-by Council 2026-12-13 P7.
 
 ## R274
 
@@ -880,6 +1110,8 @@ Record before 2026-12-18: (assumed, from R251, R258, `skills/code-controller/ref
 
 Record before 2026-12-18: (assumed, from R250 by analogy, plan P6; from UC14)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `P6` is named from the dated record: Council 2026-12-13 (dated records that quote it). Updated through the command: removed sdd.from P6; added sdd.decided-by Council 2026-12-13 P6.
+
 ## R253
 
 Record before 2026-12-18: (induced, from R69, R246, R249, UC14)
@@ -888,21 +1120,31 @@ Record before 2026-12-18: (induced, from R69, R246, R249, UC14)
 
 Record before 2026-12-18: (directed, the Council 2026-12-13, Q8 O15: "Record one directed departure from C4/V7 under R252: the root design spec of a plugin names its skills, settings, references and files, because repositories type these names to call, customize or find its work"; serves R252, R250)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q8 O15` is named from the dated record: Council 2026-12-13 (record entry of this statement). Updated through the command: removed sdd.from Q8 O15; added sdd.decided-by Council 2026-12-13 Q8; added sdd.decided-by Council 2026-12-13 O15.
+
 ## R70
 
 Record before 2026-12-18: (directed, revised by the Council 2026-12-08, Q176 O209, R216; from UC*, G1, G2, G3)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q176 O209` is named from the dated record: Council 2026-12-08 (record entry of this statement). Updated through the command: removed sdd.from Q176 O209; added sdd.decided-by Council 2026-12-08 Q176; added sdd.decided-by Council 2026-12-08 O209.
 
 ## R216
 
 Record before 2026-12-18: (directed, the Council 2026-12-08, Q176 O209 and P42; revised by the Council 2026-12-08, Q181 O219; revised by the Council 2026-12-09, Q221 O332; revises R70; serves R105)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q176 O209`, `P42`, `Q181 O219`, `Q221 O332` is named from the dated record: Council 2026-12-08 (record entry of this statement), Council 2026-12-09 (record entry of this statement). Updated through the command: removed sdd.from Q176 O209; removed sdd.from P42; removed sdd.from Q181 O219; removed sdd.from Q221 O332; added sdd.decided-by Council 2026-12-08 Q176; added sdd.decided-by Council 2026-12-08 O209; added sdd.decided-by Council 2026-12-08 P42; added sdd.decided-by Council 2026-12-08 Q181; added sdd.decided-by Council 2026-12-08 O219; added sdd.decided-by Council 2026-12-09 Q221; added sdd.decided-by Council 2026-12-09 O332.
+
 ## R221
 
 Record before 2026-12-18: (directed, the Council 2026-12-08, Q190, F95; revises R217; refined by R227, R231; revised by the Council 2026-12-09, Q225 O340; from UC*, G11)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q190`, `F95`, `Q225 O340` is named from the dated record: Council 2026-12-08 (record entry of this statement), Council 2026-12-09 (record entry of this statement). Updated through the command: removed sdd.from Q190; removed sdd.from F95; removed sdd.from Q225 O340; added sdd.decided-by Council 2026-12-08 Q190; added sdd.decided-by Council 2026-12-08 F95; added sdd.decided-by Council 2026-12-09 Q225; added sdd.decided-by Council 2026-12-09 O340.
+
 ## R222
 
 Record before 2026-12-18: (directed, the Council 2026-12-08, Q204 O297, Q206 O300, Q207 O302; amended by R228, R241; revised by the Council 2026-12-14, Q16, Q21 O54; serves R221; from UC2, UC3, UC9, G2, G3)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q204 O297`, `Q206 O300`, `Q207 O302`, `Q16`, `Q21 O54` is named from the dated record: Council 2026-12-08 (record entry of this statement), Council 2026-12-14 (record entry of this statement). Updated through the command: removed sdd.from Q204 O297; removed sdd.from Q206 O300; removed sdd.from Q207 O302; removed sdd.from Q16; removed sdd.from Q21 O54; added sdd.decided-by Council 2026-12-08 Q204; added sdd.decided-by Council 2026-12-08 O297; added sdd.decided-by Council 2026-12-08 Q206; added sdd.decided-by Council 2026-12-08 O300; added sdd.decided-by Council 2026-12-08 Q207; added sdd.decided-by Council 2026-12-08 O302; added sdd.decided-by Council 2026-12-14 Q16; added sdd.decided-by Council 2026-12-14 Q21; added sdd.decided-by Council 2026-12-14 O54.
 
 ## R223
 
@@ -910,81 +1152,121 @@ Record before 2026-12-18: (directed, the Council 2026-12-08, Q204 O297; revises 
 
 Removed R219, which this statement cited as `R219`: its ID is no longer in `sdd.from` or `sdd.serves` (no statement is kept as retired).
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q204 O297` is named from the dated record: Council 2026-12-08 (record entry of this statement). Updated through the command: removed sdd.from Q204 O297; added sdd.decided-by Council 2026-12-08 Q204; added sdd.decided-by Council 2026-12-08 O297.
+
 ## R227
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q219 O321; refines R221; from UC*, G11)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q219 O321` is named from the dated record: Council 2026-12-09 (record entry of this statement). Updated through the command: removed sdd.from Q219 O321; added sdd.decided-by Council 2026-12-09 Q219; added sdd.decided-by Council 2026-12-09 O321.
 
 ## R228
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q215 O313; amends R222; from UC3, G3, G7)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q215 O313` is named from the dated record: Council 2026-12-09 (record entry of this statement). Updated through the command: removed sdd.from Q215 O313; added sdd.decided-by Council 2026-12-09 Q215; added sdd.decided-by Council 2026-12-09 O313.
+
 ## R231
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q220 O330; refines R221; revised by the Council 2026-12-09, Q230 O354; from UC9, UC2.4, G1)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q220 O330`, `Q230 O354` is named from the dated record: Council 2026-12-09 (record entry of this statement). Updated through the command: removed sdd.from Q220 O330; removed sdd.from Q230 O354; added sdd.decided-by Council 2026-12-09 Q220; added sdd.decided-by Council 2026-12-09 O330; added sdd.decided-by Council 2026-12-09 Q230; added sdd.decided-by Council 2026-12-09 O354.
 
 ## R232
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q224 O338; refines R231; serves R221; revised by the Council 2026-12-09, Q230 O354; revised by the Council 2026-12-14, Q23; from UC*, UC3, UC9, G1, G3)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q224 O338`, `Q230 O354`, `Q23` is named from the dated record: Council 2026-12-09 (record entry of this statement), Council 2026-12-14 (record entry of this statement). Updated through the command: removed sdd.from Q224 O338; removed sdd.from Q230 O354; removed sdd.from Q23; added sdd.decided-by Council 2026-12-09 Q224; added sdd.decided-by Council 2026-12-09 O338; added sdd.decided-by Council 2026-12-09 Q230; added sdd.decided-by Council 2026-12-09 O354; added sdd.decided-by Council 2026-12-14 Q23.
+
 ## R238
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q230 O354; refines R231, R232; serves K14, R221; revised by the Council 2026-12-13, Q214 O11; from UC9, UC10, UC2.4, G7)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q230 O354`, `Q214 O11` is named from the dated record: Council 2026-12-09 (record entry of this statement), Council 2026-12-13 (record entry of this statement). Updated through the command: removed sdd.from Q230 O354; removed sdd.from Q214 O11; added sdd.decided-by Council 2026-12-09 Q230; added sdd.decided-by Council 2026-12-09 O354; added sdd.decided-by Council 2026-12-13 Q214; added sdd.decided-by Council 2026-12-13 O11.
 
 ## R265
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q231 O357; split from R238; serves K14; from UC9, UC10, G7)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q231 O357` is named from the dated record: Council 2026-12-09 (record entry of this statement). Updated through the command: removed sdd.from Q231 O357; added sdd.decided-by Council 2026-12-09 Q231; added sdd.decided-by Council 2026-12-09 O357.
+
 ## R266
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q232 O361; split from R238; serves K14; from UC9, UC10, G7)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q232 O361` is named from the dated record: Council 2026-12-09 (record entry of this statement). Updated through the command: removed sdd.from Q232 O361; added sdd.decided-by Council 2026-12-09 Q232; added sdd.decided-by Council 2026-12-09 O361.
 
 ## R267
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, O362, Q233; split from R238; serves K14; from UC9, UC10, G7)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `O362`, `Q233` is named from the dated record: Council 2026-12-09 (record entry of this statement). Updated through the command: removed sdd.from O362; removed sdd.from Q233; added sdd.decided-by Council 2026-12-09 O362; added sdd.decided-by Council 2026-12-09 Q233.
+
 ## R175
 
 Record before 2026-12-18: (directed, the Council 2026-12-01, Q106: "add a config file for deterministic values. Instructions uses references"; the reference order from R213, Q161 O185; from UC15, UC15.1, G14)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q106`, `Q161 O185` is named from the dated record: Council 2026-12-01 (record entry of this statement), Council 2026-12-04 (dated records that quote it). Updated through the command: removed sdd.from Q106; removed sdd.from Q161 O185; added sdd.decided-by Council 2026-12-01 Q106; added sdd.decided-by Council 2026-12-04 Q161; added sdd.decided-by Council 2026-12-04 O185.
 
 ## R188
 
 Record before 2026-12-18: (directed, the Council 2026-12-03, Q132 O125; from session UC6, UC7)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q132 O125` is named from the dated record: Council 2026-12-03 (record entry of this statement). Updated through the command: removed sdd.from Q132 O125; added sdd.decided-by Council 2026-12-03 Q132; added sdd.decided-by Council 2026-12-03 O125.
+
 ## R213
 
 Record before 2026-12-18: (directed, the Council 2026-12-04, O181; Q161 O185, 2026-12-04: a reference setting; Q254 O410, 2026-12-11; serves R70, R128; from UC17, UC17.1, G16)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `O181`, `Q161 O185`, `Q254 O410` is named from the dated record: Council 2026-12-04 (record entry of this statement), Council 2026-12-11 (record entry of this statement). Updated through the command: removed sdd.from O181; removed sdd.from Q161 O185; removed sdd.from Q254 O410; added sdd.decided-by Council 2026-12-04 O181; added sdd.decided-by Council 2026-12-04 Q161; added sdd.decided-by Council 2026-12-04 O185; added sdd.decided-by Council 2026-12-11 Q254; added sdd.decided-by Council 2026-12-11 O410.
 
 ## R220
 
 Record before 2026-12-18: (directed, the Council 2026-12-08, Q197 O260, Q198; revised by the Council 2026-12-14, Q21 O54; serves R105; from UC15, G14)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q197 O260`, `Q198`, `Q21 O54` is named from the dated record: Council 2026-12-08 (record entry of this statement), Council 2026-12-14 (record entry of this statement). Updated through the command: removed sdd.from Q197 O260; removed sdd.from Q198; removed sdd.from Q21 O54; added sdd.decided-by Council 2026-12-08 Q197; added sdd.decided-by Council 2026-12-08 O260; added sdd.decided-by Council 2026-12-08 Q198; added sdd.decided-by Council 2026-12-14 Q21; added sdd.decided-by Council 2026-12-14 O54.
+
 ## R224
 
 Record before 2026-12-18: (directed, the Council 2026-12-08, Q191 O257, Q200 O267; revised by the Council 2026-12-14, Q21 O54; serves R220; from UC15, UC15.2, G14)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q191 O257`, `Q200 O267`, `Q21 O54` is named from the dated record: Council 2026-12-08 (record entry of this statement), Council 2026-12-14 (record entry of this statement). Updated through the command: removed sdd.from Q191 O257; removed sdd.from Q200 O267; removed sdd.from Q21 O54; added sdd.decided-by Council 2026-12-08 Q191; added sdd.decided-by Council 2026-12-08 O257; added sdd.decided-by Council 2026-12-08 Q200; added sdd.decided-by Council 2026-12-08 O267; added sdd.decided-by Council 2026-12-14 Q21; added sdd.decided-by Council 2026-12-14 O54.
 
 ## R239
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q234 O367, Q236 O371, Q237; refines R224; serves R220; from UC15, G14)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q234 O367`, `Q236 O371`, `Q237` is named from the dated record: Council 2026-12-09 (record entry of this statement). Updated through the command: removed sdd.from Q234 O367; removed sdd.from Q236 O371; removed sdd.from Q237; added sdd.decided-by Council 2026-12-09 Q234; added sdd.decided-by Council 2026-12-09 O367; added sdd.decided-by Council 2026-12-09 Q236; added sdd.decided-by Council 2026-12-09 O371; added sdd.decided-by Council 2026-12-09 Q237.
+
 ## R240
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q237, Q239 O378; revised by the Council 2026-12-14, Q21 O54; refines R224, R225, R257; from UC15, G14)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q237`, `Q239 O378`, `Q21 O54` is named from the dated record: Council 2026-12-09 (record entry of this statement), Council 2026-12-14 (record entry of this statement). Updated through the command: removed sdd.from Q237; removed sdd.from Q239 O378; removed sdd.from Q21 O54; added sdd.decided-by Council 2026-12-09 Q237; added sdd.decided-by Council 2026-12-09 Q239; added sdd.decided-by Council 2026-12-09 O378; added sdd.decided-by Council 2026-12-14 Q21; added sdd.decided-by Council 2026-12-14 O54.
 
 ## R241
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q240, Q242 O384; revises R222, R223; from UC15, G14)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q240`, `Q242 O384` is named from the dated record: Council 2026-12-09 (record entry of this statement). Updated through the command: removed sdd.from Q240; removed sdd.from Q242 O384; added sdd.decided-by Council 2026-12-09 Q240; added sdd.decided-by Council 2026-12-09 Q242; added sdd.decided-by Council 2026-12-09 O384.
+
 ## R243
 
 Record before 2026-12-18: (directed, the Council 2026-12-11, Q258 O419; revised by the Council 2026-12-14, Q27 O77; serves R213, R70; from UC15, G14)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q258 O419`, `Q27 O77` is named from the dated record: Council 2026-12-11 (record entry of this statement), Council 2026-12-14 (record entry of this statement). Updated through the command: removed sdd.from Q258 O419; removed sdd.from Q27 O77; added sdd.decided-by Council 2026-12-11 Q258; added sdd.decided-by Council 2026-12-11 O419; added sdd.decided-by Council 2026-12-14 Q27; added sdd.decided-by Council 2026-12-14 O77.
 
 ## R244
 
 Record before 2026-12-18: (directed, the Council 2026-12-11, Q259 O420; serves R213; from UC17.1, G16)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q259 O420` is named from the dated record: Council 2026-12-11 (record entry of this statement). Updated through the command: removed sdd.from Q259 O420; added sdd.decided-by Council 2026-12-11 Q259; added sdd.decided-by Council 2026-12-11 O420.
+
 ## R255
 
 Record before 2026-12-18: (directed, P26, confirmed by the Council, Q77, 2026-11-30; plan P2, O8, 2026-12-13; from UC*, G2, G3)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q77`, `O8`, `P2` is named from the dated record: Council 2026-11-30 (record entry of this statement), Council 2026-12-13 (record entry of this statement). Updated through the command: removed sdd.from Q77; removed sdd.from O8; removed sdd.from P2; added sdd.decided-by Council 2026-11-30 Q77; added sdd.decided-by Council 2026-12-13 O8; added sdd.decided-by Council 2026-12-13 P2.
 
 ## R259
 
@@ -1006,29 +1288,43 @@ Record before 2026-12-18: (induced, from `skills/sdd/SKILL.md`, `skills/sdd/refe
 
 Record before 2026-12-18: (approved, the Council 2026-12-14, Q24 O61; from `skills/code-controller/SKILL.md` Write step 4, which names references only for code, its tests, a skill, and a skill's evals; refines R240; from UC15, G14)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q24 O61` is named from the dated record: Council 2026-12-14 (record entry of this statement). Updated through the command: removed sdd.from Q24 O61; added sdd.decided-by Council 2026-12-14 Q24; added sdd.decided-by Council 2026-12-14 O61.
+
 ## R225
 
 Record before 2026-12-18: (directed, the Council 2026-12-08, Q208, F98; revised by the Council 2026-12-14, Q16; from UC3, UC16.1, G3, G15)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q208`, `F98`, `Q16` is named from the dated record: Council 2026-12-08 (record entry of this statement), Council 2026-12-14 (record entry of this statement). Updated through the command: removed sdd.from Q208; removed sdd.from F98; removed sdd.from Q16; added sdd.decided-by Council 2026-12-08 Q208; added sdd.decided-by Council 2026-12-08 F98; added sdd.decided-by Council 2026-12-14 Q16.
 
 ## R226
 
 Record before 2026-12-18: (directed, the Council 2026-12-08, Q205 O299, Q210 O304; revised by the Council 2026-12-14, Q28 O72; serves R221; from UC16, G15)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q205 O299`, `Q210 O304`, `Q28 O72` is named from the dated record: Council 2026-12-08 (record entry of this statement), Council 2026-12-14 (record entry of this statement). Updated through the command: removed sdd.from Q205 O299; removed sdd.from Q210 O304; removed sdd.from Q28 O72; added sdd.decided-by Council 2026-12-08 Q205; added sdd.decided-by Council 2026-12-08 O299; added sdd.decided-by Council 2026-12-08 Q210; added sdd.decided-by Council 2026-12-08 O304; added sdd.decided-by Council 2026-12-14 Q28; added sdd.decided-by Council 2026-12-14 O72.
+
 ## R277
 
 Record before 2026-12-18: (assumed, kept as the interim rule by the Council 2026-12-14, Q28 O72, until cyber-sdd#279 settles it; the Council 2026-12-14, F2, F3; from UC16, G15)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q28 O72`, `F2`, `F3` is named from the dated record: Council 2026-12-14 (record entry of this statement). Updated through the command: removed sdd.from Q28 O72; removed sdd.from cyber-sdd#279; removed sdd.from F2; removed sdd.from F3; added sdd.decided-by Council 2026-12-14 Q28; added sdd.decided-by Council 2026-12-14 O72; added sdd.decided-by cyber-sdd#279; added sdd.decided-by Council 2026-12-14 F2; added sdd.decided-by Council 2026-12-14 F3.
 
 ## R273
 
 Record before 2026-12-18: (assumed, from R226, R270; revised by the Council 2026-12-14, Q28 O72; from UC16, G15)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q28 O72` is named from the dated record: Council 2026-12-14 (record entry of this statement). Updated through the command: removed sdd.from Q28 O72; added sdd.decided-by Council 2026-12-14 Q28; added sdd.decided-by Council 2026-12-14 O72.
+
 ## R268
 
 Record before 2026-12-18: (directed, the Council 2026-12-08, Q205 O299, Q210 O304; split from R226; revised by the Council 2026-12-14, Q28 O72, F4, F5; serves R225, R257; from UC16.2, G15)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q205 O299`, `Q210 O304`, `Q28 O72`, `F4`, `F5` is named from the dated record: Council 2026-12-08 (record entry of this statement), Council 2026-12-14 (record entry of this statement). Updated through the command: removed sdd.from Q205 O299; removed sdd.from Q210 O304; removed sdd.from Q28 O72; removed sdd.from F4; removed sdd.from F5; added sdd.decided-by Council 2026-12-08 Q205; added sdd.decided-by Council 2026-12-08 O299; added sdd.decided-by Council 2026-12-08 Q210; added sdd.decided-by Council 2026-12-08 O304; added sdd.decided-by Council 2026-12-14 Q28; added sdd.decided-by Council 2026-12-14 O72; added sdd.decided-by Council 2026-12-14 F4; added sdd.decided-by Council 2026-12-14 F5.
+
 ## R269
 
 Record before 2026-12-18: (directed, the Council 2026-12-08, Q205 O299, Q210 O304; split from R226; from UC16, G15)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q205 O299`, `Q210 O304` is named from the dated record: Council 2026-12-08 (record entry of this statement). Updated through the command: removed sdd.from Q205 O299; removed sdd.from Q210 O304; added sdd.decided-by Council 2026-12-08 Q205; added sdd.decided-by Council 2026-12-08 O299; added sdd.decided-by Council 2026-12-08 Q210; added sdd.decided-by Council 2026-12-08 O304.
 
 ## R270
 
@@ -1042,13 +1338,19 @@ Record before 2026-12-18: (assumed, from R226, R216; from UC16, G15)
 
 Record before 2026-12-18: (approved, the Council 2026-12-14, Q25 O64; revised by the Council 2026-12-14, Q28 O72, F4; from R226; from UC16, G15)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q25 O64`, `Q28 O72`, `F4` is named from the dated record: Council 2026-12-14 (record entry of this statement). Updated through the command: removed sdd.from Q25 O64; removed sdd.from Q28 O72; removed sdd.from F4; added sdd.decided-by Council 2026-12-14 Q25; added sdd.decided-by Council 2026-12-14 O64; added sdd.decided-by Council 2026-12-14 Q28; added sdd.decided-by Council 2026-12-14 O72; added sdd.decided-by Council 2026-12-14 F4.
+
 ## R242
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q234 O367, Q238, Q241 O382; from UC16.1, G15)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q234 O367`, `Q238`, `Q241 O382` is named from the dated record: Council 2026-12-09 (record entry of this statement). Updated through the command: removed sdd.from Q234 O367; removed sdd.from Q238; removed sdd.from Q241 O382; added sdd.decided-by Council 2026-12-09 Q234; added sdd.decided-by Council 2026-12-09 O367; added sdd.decided-by Council 2026-12-09 Q238; added sdd.decided-by Council 2026-12-09 Q241; added sdd.decided-by Council 2026-12-09 O382.
+
 ## R257
 
 Record before 2026-12-18: (directed, the Council 2026-12-08, Q208, F98; from UC16.1, G15, R242)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q208`, `F98` is named from the dated record: Council 2026-12-08 (record entry of this statement). Updated through the command: removed sdd.from Q208; removed sdd.from F98; added sdd.decided-by Council 2026-12-08 Q208; added sdd.decided-by Council 2026-12-08 F98.
 
 ## R262
 
@@ -1230,13 +1532,19 @@ Record before 2026-12-18: (induced, from UC1.4, UC1.7, UC2.6, G7)
 
 Record before 2026-12-18: (approved, the Council 2026-12-13, Q67 O13: "Keep two and three — two for test failures (R78), three for judge findings"; from UC1.7, G7)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q67 O13` is named from the dated record: Council 2026-12-13 (record entry of this statement). Updated through the command: removed sdd.from Q67 O13; added sdd.decided-by Council 2026-12-13 Q67; added sdd.decided-by Council 2026-12-13 O13.
+
 ## R275
 
 Record before 2026-12-18: (directed, the Council 2026-12-14, Q26 O67; from UC1.7, G7)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q26 O67` is named from the dated record: Council 2026-12-14 (record entry of this statement). Updated through the command: removed sdd.from Q26 O67; added sdd.decided-by Council 2026-12-14 Q26; added sdd.decided-by Council 2026-12-14 O67.
+
 ## R258
 
 Record before 2026-12-18: (approved, the Council 2026-12-13, Q67 O13: "three for judge findings"; from UC14.2, G13)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q67 O13` is named from the dated record: Council 2026-12-13 (record entry of this statement). Updated through the command: removed sdd.from Q67 O13; added sdd.decided-by Council 2026-12-13 Q67; added sdd.decided-by Council 2026-12-13 O13.
 
 ## R59
 
@@ -1314,6 +1622,12 @@ Record before 2026-12-18: Success (directed, the Council in the session of 2026-
 
 Record before 2026-12-18: Extensions (assumed)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from Council 2026-11-29; added sdd.decided-by Council 2026-11-29.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q177 O211` is named from the dated record: Council 2026-12-08 (dated records that quote it). Updated through the command: removed sdd.from Q177 O211; added sdd.decided-by Council 2026-12-08 Q177; added sdd.decided-by Council 2026-12-08 O211.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from Council 2026-11-29; added sdd.decided-by Council 2026-11-29.
+
 ## UC10
 
 Record before 2026-12-18: Trigger (directed, the Council in the session of 2026-11-29)
@@ -1325,6 +1639,12 @@ Record before 2026-12-18: Inputs (assumed, from the Trigger)
 Record before 2026-12-18: Success (directed, the Council in the session of 2026-11-29)
 
 Record before 2026-12-18: Extensions (assumed)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from Council 2026-11-29; added sdd.decided-by Council 2026-11-29.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q177 O211` is named from the dated record: Council 2026-12-08 (dated records that quote it). Updated through the command: removed sdd.from Q177 O211; added sdd.decided-by Council 2026-12-08 Q177; added sdd.decided-by Council 2026-12-08 O211.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from Council 2026-11-29; added sdd.decided-by Council 2026-11-29.
 
 ## UC14
 
@@ -1340,6 +1660,16 @@ Record before 2026-12-18: Extensions (induced, G13, from G13, issue [cyber-sdd#2
 
 Revised by the agent, removed the item `cyber-sdd#289 J290` from UC14's `sdd.from`, which duplicated J290 inside `cyber-sdd#289 J290 J291`; found by spec-integrity's whole-project check (unit 4, [e569f7cc](https://github.com/cyberuni/cyber-sdd/commit/e569f7cc)).
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#268; removed sdd.from cyber-sdd#289 Q111 O279; removed sdd.from cyber-sdd#289 Q119 O298; removed sdd.from cyber-sdd#289 J290 J291; added sdd.decided-by cyber-sdd#268; added sdd.decided-by cyber-sdd#289 Q111; added sdd.decided-by cyber-sdd#289 O279; added sdd.decided-by cyber-sdd#289 Q119; added sdd.decided-by cyber-sdd#289 O298; added sdd.decided-by cyber-sdd#289 J290; added sdd.decided-by cyber-sdd#289 J291.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#268; added sdd.decided-by cyber-sdd#268.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#268; removed sdd.from cyber-sdd#289 Q111 O279; removed sdd.from cyber-sdd#289 Q119 O298; removed sdd.from cyber-sdd#289 J290; added sdd.decided-by cyber-sdd#268; added sdd.decided-by cyber-sdd#289 Q111; added sdd.decided-by cyber-sdd#289 O279; added sdd.decided-by cyber-sdd#289 Q119; added sdd.decided-by cyber-sdd#289 O298; added sdd.decided-by cyber-sdd#289 J290.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#268; removed sdd.from cyber-sdd#289 Q111 O279; removed sdd.from cyber-sdd#289 Q119 O298; removed sdd.from cyber-sdd#289 J290 J291; added sdd.decided-by cyber-sdd#268; added sdd.decided-by cyber-sdd#289 Q111; added sdd.decided-by cyber-sdd#289 O279; added sdd.decided-by cyber-sdd#289 Q119; added sdd.decided-by cyber-sdd#289 O298; added sdd.decided-by cyber-sdd#289 J290; added sdd.decided-by cyber-sdd#289 J291.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#268; removed sdd.from cyber-sdd#289 Q111 O279; removed sdd.from cyber-sdd#289 Q119 O298; removed sdd.from cyber-sdd#289 J290; added sdd.decided-by cyber-sdd#268; added sdd.decided-by cyber-sdd#289 Q111; added sdd.decided-by cyber-sdd#289 O279; added sdd.decided-by cyber-sdd#289 Q119; added sdd.decided-by cyber-sdd#289 O298; added sdd.decided-by cyber-sdd#289 J290.
+
 ## UC15
 
 Record before 2026-12-18: Trigger (approved, the Council 2026-12-13, Q14 O32; G14, from R224, R239)
@@ -1352,6 +1682,16 @@ Record before 2026-12-18: Success (approved, the Council 2026-12-13, Q14 O32; G1
 
 Record before 2026-12-18: Extensions (approved, the Council 2026-12-13, Q14 O32; G14)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q14 O32` is named from the dated record: Council 2026-12-13 (dated records that quote it). Updated through the command: removed sdd.from Q14 O32; added sdd.decided-by Council 2026-12-13 Q14; added sdd.decided-by Council 2026-12-13 O32.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q14 O32` is named from the dated record: Council 2026-12-13 (dated records that quote it). Updated through the command: removed sdd.from Q14 O32; added sdd.decided-by Council 2026-12-13 Q14; added sdd.decided-by Council 2026-12-13 O32.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q14 O32` is named from the dated record: Council 2026-12-13 (dated records that quote it). Updated through the command: removed sdd.from Q14 O32; added sdd.decided-by Council 2026-12-13 Q14; added sdd.decided-by Council 2026-12-13 O32.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q14 O32` is named from the dated record: Council 2026-12-13 (dated records that quote it). Updated through the command: removed sdd.from Q14 O32; added sdd.decided-by Council 2026-12-13 Q14; added sdd.decided-by Council 2026-12-13 O32.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q14 O32` is named from the dated record: Council 2026-12-13 (dated records that quote it). Updated through the command: removed sdd.from Q14 O32; added sdd.decided-by Council 2026-12-13 Q14; added sdd.decided-by Council 2026-12-13 O32.
+
 ## UC16
 
 Record before 2026-12-18: Trigger (approved, the Council 2026-12-13, Q14 O32; G15, from R226, R257)
@@ -1363,6 +1703,16 @@ Record before 2026-12-18: Inputs (approved, the Council 2026-12-13, Q14 O32; rev
 Record before 2026-12-18: Success (approved, the Council 2026-12-13, Q14 O32; G15, from R226, R257)
 
 Record before 2026-12-18: Extensions (approved, the Council 2026-12-13, Q14 O32; G15)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q14 O32` is named from the dated record: Council 2026-12-13 (dated records that quote it). Updated through the command: removed sdd.from Q14 O32; added sdd.decided-by Council 2026-12-13 Q14; added sdd.decided-by Council 2026-12-13 O32.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q14 O32` is named from the dated record: Council 2026-12-13 (dated records that quote it). Updated through the command: removed sdd.from Q14 O32; added sdd.decided-by Council 2026-12-13 Q14; added sdd.decided-by Council 2026-12-13 O32.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q14 O32`, `Q28 O72` is named from the dated record: Council 2026-12-13 (dated records that quote it), Council 2026-12-14 (dated records that quote it). Updated through the command: removed sdd.from Q14 O32; removed sdd.from Q28 O72; added sdd.decided-by Council 2026-12-13 Q14; added sdd.decided-by Council 2026-12-13 O32; added sdd.decided-by Council 2026-12-14 Q28; added sdd.decided-by Council 2026-12-14 O72.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q14 O32` is named from the dated record: Council 2026-12-13 (dated records that quote it). Updated through the command: removed sdd.from Q14 O32; added sdd.decided-by Council 2026-12-13 Q14; added sdd.decided-by Council 2026-12-13 O32.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q14 O32` is named from the dated record: Council 2026-12-13 (dated records that quote it). Updated through the command: removed sdd.from Q14 O32; added sdd.decided-by Council 2026-12-13 Q14; added sdd.decided-by Council 2026-12-13 O32.
 
 ## UC17
 
@@ -1844,6 +2194,8 @@ Record before 2026-12-18: (induced, from src/implement/revisions.ts revisions)
 
 Record before 2026-12-18: (induced, from src/implement/revisions.ts revisions, kind judge; moved from R78.3, whose ID is not reused, by an agent from the Council's decision 2026-12-13, Q12 O25, to fix J32)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q12 O25`, `J32` is named from the dated record: Council 2026-12-13 (record entry of this statement). Updated through the command: removed sdd.from Q12 O25; removed sdd.from J32; added sdd.decided-by Council 2026-12-13 Q12; added sdd.decided-by Council 2026-12-13 O25; added sdd.decided-by Council 2026-12-13 J32.
+
 ## R258.2
 
 Record before 2026-12-18: (induced, from skills/implement-workflow/references/gate.md steps 3 and 4)
@@ -1885,6 +2237,8 @@ Record before 2026-12-18: (induced, from skills/implement-workflow/SKILL.md step
 ## R249.1
 
 Record before 2026-12-18: (induced, from skills/code-controller/references/judge.md steps 1 and 2; Q215 recommended)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q215` is named from the dated record: Council 2026-12-09 (dated records that quote it). Updated through the command: removed sdd.from Q215; added sdd.decided-by Council 2026-12-09 Q215.
 
 ## R250.1
 
@@ -2199,3 +2553,19 @@ Placed by the agent, induced from `skills/spec-controller/spec-controller.spec.m
 ## R294.3
 
 Placed by the agent, induced from `skills/code-controller/code-controller.spec.md E137`, when it gave R294 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): code UC2 holds the criteria its tests name, which the functional specs cite as serving R294.
+
+## Realization: the plugin's use cases
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q226 O346` is named from the dated record: Council 2026-12-09 (dated records that quote it). Updated through the command: removed sdd.from Q226 O346; added sdd.decided-by Council 2026-12-09 Q226; added sdd.decided-by Council 2026-12-09 O346.
+
+## SDD
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q29` is named from the dated record: Council 2026-12-14 (dated records that quote it). Updated through the command: removed sdd.from Q29; added sdd.decided-by Council 2026-12-14 Q29.
+
+## Use cases
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q226 O346` is named from the dated record: Council 2026-12-09 (dated records that quote it). Updated through the command: removed sdd.from Q226 O346; added sdd.decided-by Council 2026-12-09 Q226; added sdd.decided-by Council 2026-12-09 O346.
+
+## The plugin's use cases
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q226 O346` is named from the dated record: Council 2026-12-09 (dated records that quote it). Updated through the command: removed sdd.from Q226 O346; added sdd.decided-by Council 2026-12-09 Q226; added sdd.decided-by Council 2026-12-09 O346.

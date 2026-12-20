@@ -177,7 +177,8 @@ function locateLine(reading: Reading, name: string, at: { path: string; line: nu
 		const id = /^\s*[-*+]\s+([^\s:]+)/.exec(line)?.[1]
 		if (id !== undefined && isStatementLine(line) && !isFieldLine(line))
 			return { ok: true, at: { abs, index: i, id, address: `${shown}:${at.line}`, heading: id } }
-		if (isStateLine(line) && !/^\s*[-*+]\s/.test(line)) {
+		// A paragraph that opens with its state, or a list item that does (E23): a use case's field bullet written `- (state) **Trigger:** text`.
+		if (isStateLine(line)) {
 			const p = parseAt(doc, i)
 			if (p.ok && p.bare)
 				return { ok: true, at: { abs, index: i, address: `${shown}:${at.line}`, heading: headingAbove(doc, i, abs) } }

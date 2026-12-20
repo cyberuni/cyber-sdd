@@ -37,3 +37,13 @@ Source: spec-integrity R345 (induced), unit 8a of its build: the plan writes not
 ## E8
 
 Source: spec-integrity R345 (induced), unit 8a of its build: the plan through `rules.mjs`. Induced from `src/skill-scripts/rules.ts`, with its test `E8`.
+
+Spec-integrity unit 8c (the apply of E9 gives the command its second mode). Updated through the command: text.
+
+## E9
+
+Spec-integrity unit 8c (the plan's Q-U8-1 and K1).
+
+## E10
+
+Spec-integrity unit 8c (the plan's Q-U8-1: each source named from the dated record, never guessed).

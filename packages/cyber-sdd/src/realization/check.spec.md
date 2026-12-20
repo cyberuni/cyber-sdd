@@ -91,4 +91,4 @@ flowchart TD
   <!-- ail id: E9 -->
 - E10 (assumed) the key `parent` names the spec root's own criteria, so its realization is
   `.agents/spec/realization.md`, and its cites resolve from that folder.
-  <!-- ail id: E10; sdd.from: Q226 O346 -->
+  <!-- ail id: E10; sdd.decided-by: Council 2026-12-09 {Q226, O346} -->

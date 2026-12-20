@@ -4,6 +4,8 @@ implements:
   - ../../skills/spec-controller/spec-controller.spec.md
 tests:
   - facts.test.ts
+sources:
+  cyber-sdd: https://github.com/cyberuni/cyber-sdd
 metadata:
   ail: "1.0"
 ---
@@ -51,7 +53,7 @@ flowchart TD
   <!-- ail id: E1; sdd.from: `ids.spec.md` E7, skills/spec-controller/SKILL.md V2 -->
 - E2 (directed) each statement line that has the form of `statement.spec.md` is listed with its
   ID, its state (the word after the ID), and its line, and the count of each state is given.
-  <!-- ail id: E2; sdd.from: parent K1, parent K2, parent R199, parent R279, cyber-sdd#289 Q65 O189, cyber-sdd#289 Q100 O253 -->
+  <!-- ail id: E2; sdd.from: parent K1, parent K2, parent R199, parent R279; sdd.decided-by: cyber-sdd#289 {Q65, O189, Q100, O253} -->
 - E3 (induced) a statement whose state is tentative, induced, or assumed is unsettled, and is listed so
   with its line.
   <!-- ail id: E3; sdd.from: parent K7 -->
@@ -62,7 +64,7 @@ flowchart TD
   line, text, and target, as external, an anchor, or relative, and a relative one says whether its file exists.
   <!-- ail id: E6; sdd.from: parent R200; sdd.why: a reference is a Markdown link -->
 - E7 (directed) a statement line that is malformed, in the old form or with no annotation (`statement.spec.md` E13, E14), is counted, not listed as a statement; `lint` says which.
-  <!-- ail id: E7; sdd.from: cyber-sdd#289 Q67 O185, cyber-sdd#289 Q100 O253 -->
+  <!-- ail id: E7; sdd.decided-by: cyber-sdd#289 {Q67, O185, Q100, O253} -->
 - E8 (assumed) a spec folder is read through its README.md; a path with no spec is refused.
   <!-- ail id: E8 -->
 - E9 (assumed) the command reads and prints, and changes no file.
@@ -70,4 +72,4 @@ flowchart TD
 - E10 (directed) the annotation under a statement is listed with it: its `sdd.from` items, its `sdd.serves` items, and its `sdd.why`,
   each as the lists and value `statement.spec.md` E16 and E17 read, so the skill reads a statement's upward links and
   origins from this summary and does not parse the annotation.
-  <!-- ail id: E10; sdd.from: cyber-sdd#289 Q70 O195, cyber-sdd#289 P25, parent R286 -->
+  <!-- ail id: E10; sdd.from: parent R286; sdd.decided-by: cyber-sdd#289 {Q70, O195, P25} -->

@@ -57,3 +57,5 @@ Record before 2026-12-18: (assumed)
 ## E10
 
 Record before 2026-12-18: (assumed, Q226 O346)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q226 O346` is named from the dated record: Council 2026-12-09 (dated records that quote it). Updated through the command: removed sdd.from Q226 O346; added sdd.decided-by Council 2026-12-09 Q226; added sdd.decided-by Council 2026-12-09 O346.

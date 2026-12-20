@@ -4,6 +4,8 @@ implements:
   - ../../skills/spec-controller/spec-controller.spec.md
 tests:
   - resolve.test.ts
+sources:
+  cyber-sdd: https://github.com/cyberuni/cyber-sdd
 metadata:
   ail: "1.0"
 ---
@@ -72,7 +74,7 @@ flowchart TD
 ```
 
 - E1 (induced) a decision or a finding ID (`Q`, `O`, `P`, `D`, `F`, or `J`, a number, and one optional lowercase letter such as `F4b`, alone, in a run such as `Q1 O2`, or after `<repository>#<number>`), a commit hash of 7 to 40 hexadecimal characters that is not all digits, an issue or pull request reference, a URL, and `Council <date>` resolve by their form, with nothing fetched, so a commit a squash merge leaves unreachable still resolves.
-  <!-- ail id: E1; sdd.from: src/spec/resolve.ts, parent R295, cyber-sdd#289 O3 -->
+  <!-- ail id: E1; sdd.from: src/spec/resolve.ts, parent R295; sdd.decided-by: cyber-sdd#289 O3 -->
 - E2 (induced) a statement ID resolves when the spec, its parent, or its children define it; a wildcard such as `UC*` when any ID of that prefix is defined there; a range such as `R1 to R3` when both ends resolve; any other is no item of the spec, its parent, or its children, and the reason says so.
   <!-- ail id: E2; sdd.from: src/spec/resolve.ts, parent R295 -->
 - E3 (induced) an ID qualified by `parent`, a path, a file name, or the name of a spec resolves when that spec or file defines it; a qualifier that names no spec or file, and an ID that file does not define, each have a reason.
@@ -82,13 +84,13 @@ flowchart TD
 - E5 (induced) an item that is none of these, or is empty, has the reason that it is neither an ID, a path, a decision, a commit, a reference, a URL, nor a Council date, or that it is empty.
   <!-- ail id: E5; sdd.from: src/spec/resolve.ts, parent R295 -->
 - E6 (induced) an ID the migration is about to remove from a file no longer resolves there, though the file still holds it.
-  <!-- ail id: E6; sdd.from: src/spec/resolve.ts, cyber-sdd#289 Q125 O315 -->
+  <!-- ail id: E6; sdd.from: src/spec/resolve.ts; sdd.decided-by: cyber-sdd#289 {Q125, O315} -->
 - E7 (induced) the spec files of a folder are every `*.spec.md` and every Markdown file under a `.agents/spec/` folder, in name order, with record files, the eval stubs under an `evals/` folder, and `node_modules`, `dist`, `.git`, and `.turbo` left out; a folder that does not exist holds none.
   <!-- ail id: E7; sdd.from: src/spec/resolve.ts, parent R283 -->
 - E8 (induced) the package root of a file is the nearest folder above it that holds a `package.json`, or the file's own folder when none does; an item is a bare statement ID when it is a statement ID and not a decision or a finding (cyber-sdd#289 Q109 O273).
-  <!-- ail id: E8; sdd.from: src/spec/resolve.ts, cyber-sdd#289 Q109 O273 -->
+  <!-- ail id: E8; sdd.from: src/spec/resolve.ts; sdd.decided-by: cyber-sdd#289 {Q109, O273} -->
 - E9 (induced) `<key>#<ID>` resolves when the file the key names, in the citing file's `implements:` or `imports:`, holds the ID; an undeclared key does not resolve, and no folder or package root is tried instead.
-  <!-- ail id: E9; sdd.from: src/spec/resolve.ts, ../../.agents/spec/spec-integrity/README.md#R445, ../../.agents/spec/spec-integrity/README.md#R341 -->
+  <!-- ail id: E9; sdd.from: src/spec/resolve.ts, ../../.agents/spec/spec-integrity/README.md#{R445, R341} -->
 - E10 (induced) `<key>#{<member>, <member>}` resolves member by member, each an ID, a list identifier, or a range; an empty group, a range outside braces, and `spec#K1..spec#K11` do not resolve.
   <!-- ail id: E10; sdd.from: src/spec/resolve.ts, ../../.agents/spec/spec-integrity/README.md#R481 -->
 - E11 (induced) a bare key in a `from` or `serves` item names the whole file its `implements:` or `imports:` entry names, and resolves when it exists; a key of `sources:` alone, and an undeclared one, do not.
@@ -106,9 +108,9 @@ flowchart TD
 - E17 (induced) a range, `R1..R5` or `R1-R5`, covers the IDs the file declares at its ends level between its two ends: a number between them that the file does not declare, never used or removed, is covered by nothing and is no failure, an end the file does not declare does not resolve, digits compare as written (`E1..E5` covers nothing of `E01..E05`), and the level counts dots (`D2.1..D2.3` covers D2.1 to D2.3, not `D2`); a reversed range, and a range of mixed prefix or level, do not resolve.
   <!-- ail id: E17; sdd.from: src/spec/resolve.ts, ../../.agents/spec/spec-integrity/README.md#R490 -->
 - E18 (induced) `<key>#<ID>` into any file resolves when the file is an AIL file, opted in by the comment line or `metadata.ail`, and declares the item once, a spec file or not, and a range into it resolves when each ID of it does; a file not opted in, a label declared twice, and one written only inline do not (cyber-sdd#304 Q16).
-  <!-- ail id: E18; sdd.from: src/spec/resolve.ts, ../../.agents/spec/spec-integrity/README.md#R532, ../../.agents/spec/spec-integrity/README.md#R533, ../../.agents/spec/spec-integrity/README.md#R534, cyber-sdd#304 Q16 Q19 -->
+  <!-- ail id: E18; sdd.from: src/spec/resolve.ts, ../../.agents/spec/spec-integrity/README.md#{R532, R533, R534}; sdd.decided-by: cyber-sdd#304 {Q16, Q19} -->
 - E19 (induced) in `sdd.decided-by`, `<key>#<ID>` resolves only through a key `sources:` declares, a bare key is no form there, and `<key>#<number>` and `Council <date>` resolve by their form through a key whose entry is a URL.
-  <!-- ail id: E19; sdd.from: src/spec/resolve.ts, ../../.agents/spec/spec-integrity/README.md#R445, ../../.agents/spec/spec-integrity/README.md#R501 -->
+  <!-- ail id: E19; sdd.from: src/spec/resolve.ts, ../../.agents/spec/spec-integrity/README.md#{R445, R501} -->
 - E20 (induced) an item that two forms could read is read as the first of them in one order, so a declared key wins over a commit ID and an ID over a path.
   <!-- ail id: E20; sdd.from: src/spec/resolve.ts, ../../.agents/spec/spec-integrity/README.md#R531 -->
 - E21 (induced) the forms before the keyed ones, `parent R295`, `R1 to R3`, bare IDs read through the family, package-root paths, and the old space-qualified items, still resolve, each read through the one hook into `src/spec/legacy.ts` (`legacy.spec.md`), which unit 8 removes; a key named `parent` that a file declares reads as any key.
@@ -118,8 +120,8 @@ flowchart TD
 - E23 (induced) a resolver made with `legacy: false` reads none of the forms before the keyed ones, E21's among them, and refuses a decision source or label, `Council 2026-12-19`, `cyber-sdd#289`, `cyber-sdd#289 Q280`, or `Q280`, in `sdd.from` and `sdd.serves`, naming `sdd.decided-by` as the list that holds it; the default is `legacy: true`, until unit 8 of the build removes the legacy forms.
   <!-- ail id: E23; sdd.from: src/spec/resolve.ts, ../../.agents/spec/spec-integrity/README.md#R502 -->
 - E24 (induced) `entryWhy(ref, citingFile)` says why the path of a record entry names no file, read as a reference path is (E12 to E15), and nothing for a path that names a file or for a URL (spec-integrity R507, R514).
-  <!-- ail id: E24; sdd.from: src/spec/resolve.ts, ../../.agents/spec/spec-integrity/README.md#R507, ../../.agents/spec/spec-integrity/README.md#R514 -->
+  <!-- ail id: E24; sdd.from: src/spec/resolve.ts, ../../.agents/spec/spec-integrity/README.md#{R507, R514} -->
 - E25 (induced) `names(item, citingFile, ctx)` returns the statements an item names by its form alone, whether or not they exist: an ID or a range its citing file's, and through the family while the legacy read lasts, an item through a key or a path the file that key or path names, a range by its two ends and never by what lies between them, and an item that names no statement, a URL, a commit, or a bare key, none.
-  <!-- ail id: E25; sdd.from: src/spec/resolve.ts, ../../.agents/spec/spec-integrity/README.md#R331, ../../.agents/spec/spec-integrity/README.md#R405, ../../.agents/spec/spec-integrity/README.md#R490 -->
+  <!-- ail id: E25; sdd.from: src/spec/resolve.ts, ../../.agents/spec/spec-integrity/README.md#{R331, R405, R490} -->
 - E26 (induced) the resolver reads each file it resolves an item through the file reader it is given (`options.fs`, `files.ts`), the disk by default, so an edit set held in memory is resolved as it would be once written.
-  <!-- ail id: E26; sdd.from: src/spec/resolve.ts, ../../.agents/spec/spec-integrity/README.md#R320, ../../.agents/spec/spec-integrity/README.md#R434 -->
+  <!-- ail id: E26; sdd.from: src/spec/resolve.ts, ../../.agents/spec/spec-integrity/README.md#{R320, R434} -->

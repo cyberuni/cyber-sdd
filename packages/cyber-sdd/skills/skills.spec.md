@@ -37,19 +37,19 @@ capability it serves.
   the set it holds, and a workflow skill with a verb for its act. The controllers are `spec-controller` and `code-controller`, so the skill
   once named `implement-workflow` is `code-controller`, its folder is `code/`, and its design spec folder is `code/`, so R1 still holds. The
   workflow verb that routes to it is `code-controller`, as in `/develop code`.
-  <!-- ail id: R5; sdd.from: Council 2026-12-08, Q181 O219, Q182 O223, parent R227 -->
+  <!-- ail id: R5; sdd.from: Q182 O223, parent R227; sdd.decided-by: Council 2026-12-08, Council 2026-12-08 {Q181, O219} -->
 - R7 (induced) the
   plugin's entry point, the interpreter, is the skill named after the plugin, `sdd` (`/sdd:sdd`), and its design spec
   folder is `sdd/`, so R1 holds for it as for every other skill. It is not a router: it reads the Council's request as
   prose, and `save` and `resume` are the only words it routes by. The spec root's use cases are realized by the
   composition of `sdd`, `spec-controller`, `implement-workflow`, and `code-controller`.
-  <!-- ail id: R7; sdd.from: parent R221, parent R227, Q226 O346 -->
+  <!-- ail id: R7; sdd.from: parent R221, parent R227; sdd.decided-by: Council 2026-12-09 {Q226, O346} -->
 - R8 (directed) the name `implement` had two lives. It named the controller of the
   implementation set until 9ea62b95, when that controller became `code` (R5); both names are now suffixed (`implement-workflow`, `code-controller`). Since R223 it names the workflow from
   `{spec}` to `{code, agent}`, once `feature` and then `develop` (R6), whose design spec folder is `implement/`, so R1
   still holds. The workflow is called by name only, by the entry point (R7); `implement-workflow` is never called with a
   controller's call shape, which a check in `pnpm verify` flags.
-  <!-- ail id: R8; sdd.from: Council 2026-12-08, parent R223, Q240 O384, parent R241 -->
+  <!-- ail id: R8; sdd.from: parent R223, parent R241; sdd.decided-by: Council 2026-12-08, Council 2026-12-09 {Q240, O384} -->
 - R9 (assumed) a workflow skill declares the sets it reads and owns in its front matter, as
   `metadata.reads` and `metadata.owns`, each a string of set names separated by spaces; the entry point finds the
   workflows to run by a lookup over these declarations (`src/workflows/lookup.spec.md`).
@@ -57,7 +57,7 @@ capability it serves.
 - R10 (induced) a workflow or controller skill, which is called by name only, has the description `By name
   only`, so no request matches it, and `user-invocable: false` in its front matter, so it is not in the Council's
   command list.
-  <!-- ail id: R10; sdd.from: parent R216, Q7 O12 -->
+  <!-- ail id: R10; sdd.from: parent R216; sdd.decided-by: Council 2026-12-13 {Q7, O12} -->
 
 | Design spec folder | Skill | State |
 | --- | --- | --- |
@@ -80,4 +80,4 @@ R4 is retired: the shared `reconcile` skill it named was dissolved into the cont
 - R11 (directed) the verdict rules and commands the skills call share one source, the package's `src/`, not one
   per skill. Each skill that calls them ships its own `scripts/` folder, built from that source, so a script that
   records verdicts is the controller's own, `spec-controller`'s included.
-  <!-- ail id: R11; sdd.from: parent R201, parent R202, Q135 D16, D17, R202, Q10 O18, J19 -->
+  <!-- ail id: R11; sdd.from: parent R201, parent R202, Q135 D16, D17, R202; sdd.decided-by: Council 2026-12-13 {Q10, O18, J19} -->

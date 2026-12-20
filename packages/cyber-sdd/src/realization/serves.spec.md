@@ -76,4 +76,4 @@ flowchart TD
   <!-- ail id: E7; sdd.from: select.spec.md E11 -->
 - E8 (assumed) an edge of the spec root's realization, keyed `parent`, cites a file resolved from
   `.agents/spec/`.
-  <!-- ail id: E8; sdd.from: Q226 O346 -->
+  <!-- ail id: E8; sdd.decided-by: Council 2026-12-09 {Q226, O346} -->

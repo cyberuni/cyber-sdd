@@ -14,6 +14,8 @@ Revised by the agent at the same repair, from the cold judge's finding on `resol
 
 Revised at cyber-sdd#289 O3 (the Oracle's finding that a decision ID with a letter suffix, such as `F4b`, failed V2 and the migration dropped it from R254's sources): E1 now accepts one optional lowercase letter after the number, and the form is defined once, in `resolve.ts`, which the migration reads too.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 O3; added sdd.decided-by cyber-sdd#289 O3.
+
 ## E2
 
 Source: the cold judge's finding on `src/spec/resolve.ts` at the gate of cyber-sdd#289 (F82): the piece had no functional spec. Induced from `idResolves` and the range check.
@@ -38,6 +40,8 @@ Source: the cold judge's finding on `src/spec/resolve.ts` at the gate of cyber-s
 
 Revised at revision 3 of cyber-sdd#289 (the Oracle's reconcile finding on sources in visible text, parent R280): the words held the source as `(cyber-sdd#289 Q125 O315)`. It is in `sdd.from` already, so the words no longer carry it.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q125 O315; added sdd.decided-by cyber-sdd#289 Q125; added sdd.decided-by cyber-sdd#289 O315.
+
 ## E7
 
 Source: the cold judge's finding on `src/spec/resolve.ts` at the gate of cyber-sdd#289 (F82): the piece had no functional spec. Induced from `specFiles`, which `migrate.ts` held a second copy of until this change.
@@ -46,9 +50,13 @@ Source: the cold judge's finding on `src/spec/resolve.ts` at the gate of cyber-s
 
 Source: the cold judge's finding on `src/spec/resolve.ts` at the gate of cyber-sdd#289 (F82): the piece had no functional spec. Induced from `packageRootOf` and `isBareId`; the Council's decision on bare IDs is cyber-sdd#289 Q109 O273.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q109 O273; added sdd.decided-by cyber-sdd#289 Q109; added sdd.decided-by cyber-sdd#289 O273.
+
 ## E9
 
 Source: spec-integrity R445, R341 (approved by the Council), unit 1 of its build: the resolver reads the keyed reference model, additively. Induced from `src/spec/resolve.ts`, with its test `E9`.
+
+The reference lists were formatted through the command (src/spec/resolve.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R445 was gathered into ../../.agents/spec/spec-integrity/README.md#{R445, R341}; sdd.from ../../.agents/spec/spec-integrity/README.md#R341 was gathered into ../../.agents/spec/spec-integrity/README.md#{R445, R341}.
 
 ## E10
 
@@ -92,9 +100,15 @@ Source: spec-integrity R532, R533, R534 (approved by the Council), unit 1 of its
 
 Revised by unit P2 of the spec-integrity build. Source: cyber-sdd#304 Q16 (approved by the Council): "A file is an AIL file if it opts in with the comment line or with `metadata.ail`. Every AIL file declares its items through the one label reader, and ranges work in any AIL file. 'Spec file' then matters only to the commands that write statements, not to resolving." and Q19, which has the reading rebuilt on `parseInstructionFile`. What changed: the comment line opts a file in, a range resolves in any AIL file, and a file that is no AIL file declares no item, a spec file included. Evidence: the tests `E18` of `resolve.test.ts`.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#304 Q16 Q19; added sdd.decided-by cyber-sdd#304 Q16; added sdd.decided-by cyber-sdd#304 Q19.
+
+The reference lists were formatted through the command (src/spec/resolve.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R532 was gathered into ../../.agents/spec/spec-integrity/README.md#{R532, R533, R534}; sdd.from ../../.agents/spec/spec-integrity/README.md#R533 was gathered into ../../.agents/spec/spec-integrity/README.md#{R532, R533, R534}; sdd.from ../../.agents/spec/spec-integrity/README.md#R534 was gathered into ../../.agents/spec/spec-integrity/README.md#{R532, R533, R534}.
+
 ## E19
 
 Source: spec-integrity R445, R501 (approved by the Council), unit 1 of its build: the resolver reads the keyed reference model, additively. Induced from `src/spec/resolve.ts`, with its test `E19`.
+
+The reference lists were formatted through the command (src/spec/resolve.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R445 was gathered into ../../.agents/spec/spec-integrity/README.md#{R445, R501}; sdd.from ../../.agents/spec/spec-integrity/README.md#R501 was gathered into ../../.agents/spec/spec-integrity/README.md#{R445, R501}.
 
 ## E20
 
@@ -120,10 +134,16 @@ Source: spec-integrity R502 (approved by the Council), unit 4 of its build: the 
 
 Source: spec-integrity R507 (approved by the Council), unit 4 of its build: the whole-project check. Induced from `src/spec/resolve.ts`, with its test `E24`.
 
+The reference lists were formatted through the command (src/spec/resolve.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R507 was gathered into ../../.agents/spec/spec-integrity/README.md#{R507, R514}; sdd.from ../../.agents/spec/spec-integrity/README.md#R514 was gathered into ../../.agents/spec/spec-integrity/README.md#{R507, R514}.
+
 ## E25
 
 Source: spec-integrity R331, R405, R490 (approved by the Council), unit 5 of its build. Induced from `src/spec/resolve.ts`, with its test `E25`.
 
+The reference lists were formatted through the command (src/spec/resolve.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R331 was gathered into ../../.agents/spec/spec-integrity/README.md#{R331, R405, R490}; sdd.from ../../.agents/spec/spec-integrity/README.md#R405 was gathered into ../../.agents/spec/spec-integrity/README.md#{R331, R405, R490}; sdd.from ../../.agents/spec/spec-integrity/README.md#R490 was gathered into ../../.agents/spec/spec-integrity/README.md#{R331, R405, R490}.
+
 ## E26
 
 Source: spec-integrity R320, R434 (approved by the Council), unit 6 of its build, from the Architect's review of units 1 to 5 (F80). Induced from `src/spec/resolve.ts`, with its test `E26`.
+
+The reference lists were formatted through the command (src/spec/resolve.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R320 was gathered into ../../.agents/spec/spec-integrity/README.md#{R320, R434}; sdd.from ../../.agents/spec/spec-integrity/README.md#R434 was gathered into ../../.agents/spec/spec-integrity/README.md#{R320, R434}.

@@ -3,6 +3,8 @@ implements:
   - ../../.agents/spec/spec-integrity/README.md
 tests:
   - labels.test.ts
+sources:
+  cyber-sdd: https://github.com/cyberuni/cyber-sdd
 metadata:
   ail: "1.0"
 ---
@@ -42,7 +44,7 @@ flowchart TD
 ```
 
 - E1 (induced) a file is an AIL file when `parseInstructionFile` reads it, which the comment line `<!-- ail 1.0 -->` before its first heading or `metadata.ail` in its front matter decides, and a file that does neither declares no item (cyber-sdd#304 Q16).
-  <!-- ail id: E1; sdd.from: src/spec/labels.ts, ../../.agents/spec/spec-integrity/README.md#R532, ../../.agents/spec/spec-integrity/README.md#R534, cyber-sdd#304 Q16 Q19 -->
+  <!-- ail id: E1; sdd.from: src/spec/labels.ts, ../../.agents/spec/spec-integrity/README.md#{R532, R534}; sdd.decided-by: cyber-sdd#304 {Q16, Q19} -->
 - E2 (induced) a label, one to three capital letters and a number with optional dotted numbers, declares an item at the start of a heading, in the first cell of a table row, or at the start of a list item, bare, in bold, or in backticks.
   <!-- ail id: E2; sdd.from: src/spec/labels.ts, ../../.agents/spec/spec-integrity/README.md#R532 -->
 - E3 (induced) a bold label that starts a paragraph declares it, a label inside a paragraph, or one that starts a paragraph bare, does not.
@@ -54,6 +56,6 @@ flowchart TD
 - E6 (induced) labels are listed in order, a label declared twice listed twice, and digits are kept as written, so `E01` and `E1` are two labels.
   <!-- ail id: E6; sdd.from: src/spec/labels.ts, ../../.agents/spec/spec-integrity/README.md#R533 -->
 - E7 (induced) the ID of each section and each entry the model of an AIL file reads is a declared item with its extent, and an item that both the model and the leading labels name is declared once, as many times as either names it (cyber-sdd#304 Q16, Q19).
-  <!-- ail id: E7; sdd.from: src/spec/labels.ts, ../../.agents/spec/spec-integrity/README.md#R533, cyber-sdd#304 Q16 Q19 -->
+  <!-- ail id: E7; sdd.from: src/spec/labels.ts, ../../.agents/spec/spec-integrity/README.md#R533; sdd.decided-by: cyber-sdd#304 {Q16, Q19} -->
 - E8 (induced) `declaredLabelsAt` lists the labels of `declaredLabels` in the same order, each with the 1-based line it opens on, so a check names where a label sits.
   <!-- ail id: E8; sdd.from: src/spec/labels.ts, ../../.agents/spec/spec-integrity/README.md#R399 -->

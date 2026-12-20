@@ -10,6 +10,8 @@ Source: the update command of the spec reference graph (spec-integrity UC20), bu
 
 Source: spec-integrity R310, R343, R320 (in the states the design spec holds them), unit 7b of its build. Induced from `src/spec/statement-update.ts`, with its test `E1`.
 
+The reference lists were formatted through the command (src/spec/statement-update.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R310 was gathered into ../../.agents/spec/spec-integrity/README.md#{R310, R343, R320}; sdd.from ../../.agents/spec/spec-integrity/README.md#R343 was gathered into ../../.agents/spec/spec-integrity/README.md#{R310, R343, R320}; sdd.from ../../.agents/spec/spec-integrity/README.md#R320 was gathered into ../../.agents/spec/spec-integrity/README.md#{R310, R343, R320}.
+
 ## E2
 
 Source: spec-integrity R313 (in the states the design spec holds them), unit 7b of its build. Induced from `src/spec/statement-update.ts`, with its test `E2`.
@@ -22,21 +24,31 @@ Source: spec-integrity R314 (in the states the design spec holds them), unit 7b 
 
 Source: spec-integrity R311, R482, R470 (in the states the design spec holds them), unit 7b of its build. Induced from `src/spec/statement-update.ts`, with its test `E4`.
 
+The reference lists were formatted through the command (src/spec/statement-update.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R311 was gathered into ../../.agents/spec/spec-integrity/README.md#{R311, R482, R470}; sdd.from ../../.agents/spec/spec-integrity/README.md#R482 was gathered into ../../.agents/spec/spec-integrity/README.md#{R311, R482, R470}; sdd.from ../../.agents/spec/spec-integrity/README.md#R470 was gathered into ../../.agents/spec/spec-integrity/README.md#{R311, R482, R470}.
+
 ## E5
 
 Source: spec-integrity R311, R472, R473, R498 (in the states the design spec holds them), unit 7b of its build. Induced from `src/spec/statement-update.ts`, with its test `E5`.
+
+The reference lists were formatted through the command (src/spec/statement-update.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R311 was gathered into ../../.agents/spec/spec-integrity/README.md#{R311, R472, R473, R498}; sdd.from ../../.agents/spec/spec-integrity/README.md#R472 was gathered into ../../.agents/spec/spec-integrity/README.md#{R311, R472, R473, R498}; sdd.from ../../.agents/spec/spec-integrity/README.md#R473 was gathered into ../../.agents/spec/spec-integrity/README.md#{R311, R472, R473, R498}; sdd.from ../../.agents/spec/spec-integrity/README.md#R498 was gathered into ../../.agents/spec/spec-integrity/README.md#{R311, R472, R473, R498}.
 
 ## E6
 
 Source: spec-integrity R311, R384 (in the states the design spec holds them), unit 7b of its build. Induced from `src/spec/statement-update.ts`, with its test `E6`.
 
+The reference lists were formatted through the command (src/spec/statement-update.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R311 was gathered into ../../.agents/spec/spec-integrity/README.md#{R311, R384}; sdd.from ../../.agents/spec/spec-integrity/README.md#R384 was gathered into ../../.agents/spec/spec-integrity/README.md#{R311, R384}.
+
 ## E7
 
 Source: spec-integrity R471, R482, R470, R491 (in the states the design spec holds them), unit 7b of its build. Induced from `src/spec/statement-update.ts`, with its test `E7`.
 
+The reference lists were formatted through the command (src/spec/statement-update.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R471 was gathered into ../../.agents/spec/spec-integrity/README.md#{R471, R482, R470, R491}; sdd.from ../../.agents/spec/spec-integrity/README.md#R482 was gathered into ../../.agents/spec/spec-integrity/README.md#{R471, R482, R470, R491}; sdd.from ../../.agents/spec/spec-integrity/README.md#R470 was gathered into ../../.agents/spec/spec-integrity/README.md#{R471, R482, R470, R491}; sdd.from ../../.agents/spec/spec-integrity/README.md#R491 was gathered into ../../.agents/spec/spec-integrity/README.md#{R471, R482, R470, R491}.
+
 ## E8
 
 Source: spec-integrity R312, R471, R490 (in the states the design spec holds them), unit 7b of its build. Induced from `src/spec/statement-update.ts`, with its test `E8`.
+
+The reference lists were formatted through the command (src/spec/statement-update.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R312 was gathered into ../../.agents/spec/spec-integrity/README.md#{R312, R471, R490}; sdd.from ../../.agents/spec/spec-integrity/README.md#R471 was gathered into ../../.agents/spec/spec-integrity/README.md#{R312, R471, R490}; sdd.from ../../.agents/spec/spec-integrity/README.md#R490 was gathered into ../../.agents/spec/spec-integrity/README.md#{R312, R471, R490}.
 
 ## E9
 
@@ -49,6 +61,8 @@ Source: spec-integrity R486 (in the states the design spec holds them), unit 7b 
 ## E11
 
 Source: spec-integrity R348, R491 (in the states the design spec holds them), unit 7b of its build. Induced from `src/spec/statement-update.ts`, with its test `E11`.
+
+The reference lists were formatted through the command (src/spec/statement-update.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R348 was gathered into ../../.agents/spec/spec-integrity/README.md#{R348, R491}; sdd.from ../../.agents/spec/spec-integrity/README.md#R491 was gathered into ../../.agents/spec/spec-integrity/README.md#{R348, R491}.
 
 ## E12
 
@@ -74,6 +88,8 @@ Source: spec-integrity R402 (in the states the design spec holds them), unit 7b 
 
 Source: spec-integrity R512, R518 (in the states the design spec holds them), unit 7b of its build. Induced from `src/spec/statement-update.ts`, with its test `E17`.
 
+The reference lists were formatted through the command (src/spec/statement-update.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R512 was gathered into ../../.agents/spec/spec-integrity/README.md#{R512, R518}; sdd.from ../../.agents/spec/spec-integrity/README.md#R518 was gathered into ../../.agents/spec/spec-integrity/README.md#{R512, R518}.
+
 ## E18
 
 Source: spec-integrity R512 (in the states the design spec holds them), unit 7b of its build. Induced from `src/spec/statement-update.ts`, with its test `E18`.
@@ -81,6 +97,8 @@ Source: spec-integrity R512 (in the states the design spec holds them), unit 7b 
 ## E19
 
 Source: spec-integrity R519, R446, R503 (in the states the design spec holds them), unit 7b of its build. Induced from `src/spec/statement-update.ts`, with its test `E19`.
+
+The reference lists were formatted through the command (src/spec/statement-update.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R519 was gathered into ../../.agents/spec/spec-integrity/README.md#{R519, R446, R503}; sdd.from ../../.agents/spec/spec-integrity/README.md#R446 was gathered into ../../.agents/spec/spec-integrity/README.md#{R519, R446, R503}; sdd.from ../../.agents/spec/spec-integrity/README.md#R503 was gathered into ../../.agents/spec/spec-integrity/README.md#{R519, R446, R503}.
 
 ## E20
 
@@ -94,6 +112,8 @@ Source: spec-integrity R364 (in the states the design spec holds them), unit 7b 
 
 Source: spec-integrity R320, R397 (in the states the design spec holds them), unit 7b of its build. Induced from `src/spec/statement-update.ts`, with its test `E22`.
 
+The reference lists were formatted through the command (src/spec/statement-update.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R320 was gathered into ../../.agents/spec/spec-integrity/README.md#{R320, R397}; sdd.from ../../.agents/spec/spec-integrity/README.md#R397 was gathered into ../../.agents/spec/spec-integrity/README.md#{R320, R397}.
+
 ## E23
 
 Source: spec-integrity R342 (in the states the design spec holds them), unit 7b of its build. Induced from `src/spec/statement-update.ts`, with its test `E23`.
@@ -105,6 +125,8 @@ Source: spec-integrity R496 (induced, UC27.11), unit 7k of its build: the cross-
 ## E25
 
 Unit 8 of spec-integrity: the migration of unlabeled paragraphs and duplicate IDs needs an address for them.
+
+Spec-integrity unit 8c: the apply of the decisions addresses the field lines written as list items. Updated through the command: text.
 
 ## E26
 

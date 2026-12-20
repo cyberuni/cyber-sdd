@@ -71,27 +71,27 @@ flowchart TD
 
 - E1 (directed) the
   repository's layer is the file `.agents/cyber-sdd/config.json` under the repository root.
-  <!-- ail id: E1; sdd.from: parent R175, Q106 -->
+  <!-- ail id: E1; sdd.from: parent R175; sdd.decided-by: Council 2026-12-01 Q106 -->
 - E2 (directed) the
   user's layer is the file `.agents/cyber-sdd/config.json` under the user's home folder,
   `~/.agents/cyber-sdd/config.json`.
-  <!-- ail id: E2; sdd.from: parent R175, Q106 -->
+  <!-- ail id: E2; sdd.from: parent R175; sdd.decided-by: Council 2026-12-01 Q106 -->
 - E3 (directed) the plugin's defaults answer
   last; `flakyReruns` defaults to 5.
   <!-- ail id: E3; sdd.from: parent R172, parent R175 -->
 - E4 (induced) a layer whose file is
   missing, unreadable (not JSON, or JSON that is not an object), or sets no valid value for the key passes the key to
   the next layer, so a malformed repository file never hides the user's value.
-  <!-- ail id: E4; sdd.from: src/verdicts/config.ts, J133, UC1 -->
+  <!-- ail id: E4; sdd.from: src/verdicts/config.ts, UC1; sdd.decided-by: Council 2026-12-14 J133 -->
 - E5 (induced) a key that is not a known setting
   gets no value and is reported unknown, by `config get` and `config set` alike.
-  <!-- ail id: E5; sdd.from: J133, src/skill-scripts/rules.ts, UC1.1 -->
+  <!-- ail id: E5; sdd.from: src/skill-scripts/rules.ts, UC1.1; sdd.decided-by: Council 2026-12-14 J133 -->
 - E6 (induced) a layer's value answers in its typed form:
   a `flakyReruns` written as the string `"3"` is valid and answers as the number 3, as `config set` writes it.
-  <!-- ail id: E6; sdd.from: src/verdicts/config.ts, J132 -->
+  <!-- ail id: E6; sdd.from: src/verdicts/config.ts; sdd.decided-by: Council 2026-12-14 J132 -->
 - E7 (induced) `config set` writes the value to
   the repository's layer, or the user's with `--user`, making the file when it is missing and keeping its other keys.
-  <!-- ail id: E7; sdd.from: UC2, src/verdicts/config.ts, J134 -->
+  <!-- ail id: E7; sdd.from: UC2, src/verdicts/config.ts; sdd.decided-by: Council 2026-12-14 J134 -->
 - E8 (induced) a value that is not valid for the
   key, such as a `flakyReruns` that is not a whole number of at least 1, writes nothing, and the reason is returned.
-  <!-- ail id: E8; sdd.from: UC2.1, src/verdicts/config.ts, J134 -->
+  <!-- ail id: E8; sdd.from: UC2.1, src/verdicts/config.ts; sdd.decided-by: Council 2026-12-14 J134 -->

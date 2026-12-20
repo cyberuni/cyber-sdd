@@ -181,6 +181,8 @@ On judge finding cyber-sdd#304 F15 (round 24, on debac0cf), a level finding, set
 
 Judge round 25 (cyber-sdd#304 F17), agent-settled: G17 gave a status only to a reference that names a statement and to four kinds held by form, leaving record entries, a key alone, and items of a file that is not a spec (`research#D8`, `evidence#E07`) with none. An agent revised this: every reference that names no statement is held by what it names, a file, an item of a file that is not a spec, or its form alone, as UC24 says; the goal points at UC24 instead of listing its cases (Level).
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q149 O370; removed sdd.from cyber-sdd#289 Q155; removed sdd.from cyber-sdd#289 Q273 O471; removed sdd.from cyber-sdd#289 F136; removed sdd.from cyber-sdd#304 Q3 O7; removed sdd.from cyber-sdd#304 F11; removed sdd.from cyber-sdd#304 F15; removed sdd.from cyber-sdd#304 F17; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q149; added sdd.decided-by cyber-sdd#289 O370; added sdd.decided-by cyber-sdd#289 Q155; added sdd.decided-by cyber-sdd#289 Q273; added sdd.decided-by cyber-sdd#289 O471; added sdd.decided-by cyber-sdd#289 F136; added sdd.decided-by cyber-sdd#304 Q3; added sdd.decided-by cyber-sdd#304 O7; added sdd.decided-by cyber-sdd#304 F11; added sdd.decided-by cyber-sdd#304 F15; added sdd.decided-by cyber-sdd#304 F17.
+
 ## G18
 
 Council 2026-12-18 and 2026-12-19, an agent placed this (induced) on "every changes need to go through the graph" and "crud needs to go thrugh the code to make sure the spec does not get to an invalid state".
@@ -190,6 +192,8 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q153 O379: "ok", on the README
 Council 2026-12-19, cyber-sdd#289 Q282 O490, on cyber-sdd#289 F145: `code-controller` writes only through the command (R345), so the command also creates functional spec files. An agent revised this, as a subagent, from (approved): it names the creation and removal of a spec file, design or functional, beside the statements and references.
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q282 O490.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q153 O379; removed sdd.from Council 2026-12-18; removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q150; removed sdd.from cyber-sdd#289 Q282 O490; added sdd.decided-by cyber-sdd#289 Q153; added sdd.decided-by cyber-sdd#289 O379; added sdd.decided-by Council 2026-12-18; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q150; added sdd.decided-by cyber-sdd#289 Q282; added sdd.decided-by cyber-sdd#289 O490.
 
 ## G19
 
@@ -215,6 +219,8 @@ Council 2026-12-19, cyber-sdd#289 Q371 O674 and cyber-sdd#289 Q365 O663, the Cou
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q371 O674.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q153 O379; removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q146 O364; removed sdd.from cyber-sdd#289 Q150; removed sdd.from cyber-sdd#289 Q286 O498; removed sdd.from cyber-sdd#289 Q350 O637; removed sdd.from cyber-sdd#289 F229; removed sdd.from cyber-sdd#289 Q354 O645; removed sdd.from cyber-sdd#289 Q371 O674; added sdd.decided-by cyber-sdd#289 Q153; added sdd.decided-by cyber-sdd#289 O379; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q146; added sdd.decided-by cyber-sdd#289 O364; added sdd.decided-by cyber-sdd#289 Q150; added sdd.decided-by cyber-sdd#289 Q286; added sdd.decided-by cyber-sdd#289 O498; added sdd.decided-by cyber-sdd#289 Q350; added sdd.decided-by cyber-sdd#289 O637; added sdd.decided-by cyber-sdd#289 F229; added sdd.decided-by cyber-sdd#289 Q354; added sdd.decided-by cyber-sdd#289 O645; added sdd.decided-by cyber-sdd#289 Q371; added sdd.decided-by cyber-sdd#289 O674.
+
 ## G20
 
 An agent placed this (induced) on the Council's decisions cyber-sdd#289 Q145 and cyber-sdd#289 Q151 O374: cite the removed ID's successor, drop only when there is none.
@@ -226,6 +232,8 @@ Council 2026-12-19, cyber-sdd#289 Q273 O471: the graph stores no history, but th
 Council 2026-12-19, cyber-sdd#289 Q307 O547: when citers remain, a removal with no successor marks the statement `sdd.removing` and names every citer; the agent repairs each citer; a second removal removes the statement and retires its ID, and refuses while any citer remains; the command never completes a removal on its own (cyber-sdd#289 Q271 O466); a removal with a successor still repoints every citer in one write (R315). It replaces the refusals of UC21.7, UC21.11, and R368 (cyber-sdd#289 Q287 O500). O548 was not chosen. An agent revised this (induced), as a subagent: the clause "and is dropped only when there is none" is gone; when there is no successor and anything still cites the statement, the command marks it to be removed and the agent repairs each citer before a second removal completes it (UC21.12). It cites the decision in its `sdd.from`.
 
 An agent revised this (induced), as a subagent, on cyber-sdd#289 F188 (C7, one home): it is cut to its goal. The rules it restated have their homes: the successor rewrite at a removal or a renumbering in parent R282, R315, and R323; no history in N13; the mark to be removed and the second removal in UC21.12, R406, and R407.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q145; removed sdd.from cyber-sdd#289 Q151 O374; removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q155; removed sdd.from cyber-sdd#289 Q273 O471; removed sdd.from cyber-sdd#289 Q307 O547; removed sdd.from cyber-sdd#289 F188; added sdd.decided-by cyber-sdd#289 Q145; added sdd.decided-by cyber-sdd#289 Q151; added sdd.decided-by cyber-sdd#289 O374; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q155; added sdd.decided-by cyber-sdd#289 Q273; added sdd.decided-by cyber-sdd#289 O471; added sdd.decided-by cyber-sdd#289 Q307; added sdd.decided-by cyber-sdd#289 O547; added sdd.decided-by cyber-sdd#289 F188.
 
 ## G21
 
@@ -259,6 +267,8 @@ Council 2026-12-20, cyber-sdd#289 Q444 O846, the Council's words: "q444: ok with
 
 Council 2026-12-20, cyber-sdd#304 Q6 O14, the Council's words: "q6: I think o14 is right, but try it out". An agent revised this, as a subagent: an item of another file is named through a key the citing file's `implements:` or `imports:` declares, and a `sources:` key serves `sdd.decided-by` only, as UC24.12, UC24.34, UC24.37, and R445 already say (cyber-sdd#289 Q399, Q406); the key alone is for `sdd.from` and `sdd.serves`. The try-out over the design and functional specs of this repository found no item that O14 leaves without a way through a key (see the round's report). It stays approved.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q153 O379; removed sdd.from cyber-sdd#289 Q152 O378; removed sdd.from cyber-sdd#289 Q154 O381; removed sdd.from cyber-sdd#289 Q154 O383; removed sdd.from cyber-sdd#289 Q332 O603; removed sdd.from cyber-sdd#289 Q335 O608; removed sdd.from cyber-sdd#289 Q336 O610; removed sdd.from cyber-sdd#289 Q341 O617; removed sdd.from cyber-sdd#289 Q372 O682; removed sdd.from cyber-sdd#289 Q363 O680; removed sdd.from cyber-sdd#289 Q388 O715; removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q396 O744; removed sdd.from cyber-sdd#289 Q405 O753; removed sdd.from cyber-sdd#289 Q401 O745; removed sdd.from cyber-sdd#289 Q404 O757; removed sdd.from cyber-sdd#289 F262; removed sdd.from cyber-sdd#289 Q432 O816; removed sdd.from cyber-sdd#289 Q429 O811; removed sdd.from cyber-sdd#289 Q442 O841; removed sdd.from cyber-sdd#289 Q444 O846; removed sdd.from cyber-sdd#289 Q451 O864; removed sdd.from cyber-sdd#304 Q6 O14; added sdd.decided-by cyber-sdd#289 Q153; added sdd.decided-by cyber-sdd#289 O379; added sdd.decided-by cyber-sdd#289 Q152; added sdd.decided-by cyber-sdd#289 O378; added sdd.decided-by cyber-sdd#289 Q154; added sdd.decided-by cyber-sdd#289 O381; added sdd.decided-by cyber-sdd#289 O383; added sdd.decided-by cyber-sdd#289 Q332; added sdd.decided-by cyber-sdd#289 O603; added sdd.decided-by cyber-sdd#289 Q335; added sdd.decided-by cyber-sdd#289 O608; added sdd.decided-by cyber-sdd#289 Q336; added sdd.decided-by cyber-sdd#289 O610; added sdd.decided-by cyber-sdd#289 Q341; added sdd.decided-by cyber-sdd#289 O617; added sdd.decided-by cyber-sdd#289 Q372; added sdd.decided-by cyber-sdd#289 O682; added sdd.decided-by cyber-sdd#289 Q363; added sdd.decided-by cyber-sdd#289 O680; added sdd.decided-by cyber-sdd#289 Q388; added sdd.decided-by cyber-sdd#289 O715; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q396; added sdd.decided-by cyber-sdd#289 O744; added sdd.decided-by cyber-sdd#289 Q405; added sdd.decided-by cyber-sdd#289 O753; added sdd.decided-by cyber-sdd#289 Q401; added sdd.decided-by cyber-sdd#289 O745; added sdd.decided-by cyber-sdd#289 Q404; added sdd.decided-by cyber-sdd#289 O757; added sdd.decided-by cyber-sdd#289 F262; added sdd.decided-by cyber-sdd#289 Q432; added sdd.decided-by cyber-sdd#289 O816; added sdd.decided-by cyber-sdd#289 Q429; added sdd.decided-by cyber-sdd#289 O811; added sdd.decided-by cyber-sdd#289 Q442; added sdd.decided-by cyber-sdd#289 O841; added sdd.decided-by cyber-sdd#289 Q444; added sdd.decided-by cyber-sdd#289 O846; added sdd.decided-by cyber-sdd#289 Q451; added sdd.decided-by cyber-sdd#289 O864; added sdd.decided-by cyber-sdd#304 Q6; added sdd.decided-by cyber-sdd#304 O14.
+
 ## N11
 
 (assumed) No source: the boundary with `spec-controller`.
@@ -266,6 +276,8 @@ Council 2026-12-20, cyber-sdd#304 Q6 O14, the Council's words: "q6: I think o14 
 Council 2026-12-19, cyber-sdd#289 Q269 O462, cyber-sdd#289 Q271 O466: an agent revised this from (assumed) to (induced), adding that the command carries out what it is told and who may change a settled statement stays with `spec-controller` and the Council. The Council's words: "The command is called with direction. e.g. `delete id X`."
 
 Approved by the Council 2026-12-19: it chose cyber-sdd#289 Q269 O462, Q271 O466, the option this statement places.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q269 O462; removed sdd.from cyber-sdd#289 Q271 O466; removed sdd.from Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q269; added sdd.decided-by cyber-sdd#289 O462; added sdd.decided-by cyber-sdd#289 Q271; added sdd.decided-by cyber-sdd#289 O466; added sdd.decided-by Council 2026-12-19.
 
 ## N12
 
@@ -283,6 +295,8 @@ Council 2026-12-19, cyber-sdd#289 Q279 (c): the reasons move out of approved sta
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q153 O379, Q279.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q153 O379; removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q149 O370; removed sdd.from cyber-sdd#289 Q153; removed sdd.from cyber-sdd#289 Q274 O473; removed sdd.from cyber-sdd#289 Q279; added sdd.decided-by cyber-sdd#289 Q153; added sdd.decided-by cyber-sdd#289 O379; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q149; added sdd.decided-by cyber-sdd#289 O370; added sdd.decided-by cyber-sdd#289 Q274; added sdd.decided-by cyber-sdd#289 O473; added sdd.decided-by cyber-sdd#289 Q279.
+
 ## A1
 
 Record before 2026-12-18: (directed), the same A1 as the parent's.
@@ -294,6 +308,8 @@ Council 2026-12-19, an agent placed this (induced) on "agents ... changes" in cy
 Council 2026-12-19, cyber-sdd#289 Q302 O534, on cyber-sdd#289 F170: the migration is taken out of the actors that change specs through the command; it converts files once, and its output must then pass the check (R345). An agent revised this, as a subagent: A8 names `spec-controller` and `code-controller` only.
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q302 O534.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q150; removed sdd.from cyber-sdd#289 Q302 O534; removed sdd.from cyber-sdd#289 F170; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q150; added sdd.decided-by cyber-sdd#289 Q302; added sdd.decided-by cyber-sdd#289 O534; added sdd.decided-by cyber-sdd#289 F170.
 
 ## G22
 
@@ -317,6 +333,8 @@ On judge finding cyber-sdd#304 F10 (round 23, on 3370d302), settled by the agent
 
 On judge finding cyber-sdd#304 F15 (round 24, on debac0cf), settled by the agent. An agent revised this, as a subagent: it called the `sdd.decided-by` items "reference edges", which G17 as restated does not hold them to be; it now names the `sdd.from` and `sdd.serves` items and the `sdd.decided-by` items, held as G17 says. It stays approved.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q153 O379; removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q155; removed sdd.from cyber-sdd#289 Q278 O484; removed sdd.from cyber-sdd#289 Q347 O632; removed sdd.from cyber-sdd#289 Q404 O757; removed sdd.from cyber-sdd#289 Q432 O816; removed sdd.from cyber-sdd#304 F4; removed sdd.from cyber-sdd#304 F10; removed sdd.from cyber-sdd#304 F15; added sdd.decided-by cyber-sdd#289 Q153; added sdd.decided-by cyber-sdd#289 O379; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q155; added sdd.decided-by cyber-sdd#289 Q278; added sdd.decided-by cyber-sdd#289 O484; added sdd.decided-by cyber-sdd#289 Q347; added sdd.decided-by cyber-sdd#289 O632; added sdd.decided-by cyber-sdd#289 Q404; added sdd.decided-by cyber-sdd#289 O757; added sdd.decided-by cyber-sdd#289 Q432; added sdd.decided-by cyber-sdd#289 O816; added sdd.decided-by cyber-sdd#304 F4; added sdd.decided-by cyber-sdd#304 F10; added sdd.decided-by cyber-sdd#304 F15.
+
 ## G23
 
 cyber-sdd#289 Q155 O385: the Council answered yes to rebuilding the graph from the files on each run (answering the spec's question on whether the graph is stored or rebuilt). An agent placed this (induced).
@@ -326,6 +344,8 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q153 O379: "ok", on the README
 Council 2026-12-19, cyber-sdd#289 Q290 and cyber-sdd#289 Q293 O514. The Council's words (Q290): "The registry is a interim solution before AST is ready. I need to get this working so thas I can use SDD to build at proper AST for AIL. Then we can get rid of the registry". Read: a registry for each project holds the current graph, its statements, its references, and its retired IDs, current state only with no other history; for the registry's life this supersedes cyber-sdd#289 Q155 O385 ("rebuilt from the files each run, never stored"). Q293 O514: when the files and the registry disagree, as after a hand edit, the check reports each difference. An agent revised this, as a subagent, from (approved): the graph is held in a registry until the syntax tree of N18 replaces it; the check still judges the files and reports where they and the registry disagree. The registry's format and place are in realization.md (cyber-sdd#289 Q274 O473).
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q290, Q293 O514.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q153 O379; removed sdd.from cyber-sdd#289 Q155 O385; removed sdd.from cyber-sdd#289 Q290; removed sdd.from cyber-sdd#289 Q293 O514; removed sdd.from Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q153; added sdd.decided-by cyber-sdd#289 O379; added sdd.decided-by cyber-sdd#289 Q155; added sdd.decided-by cyber-sdd#289 O385; added sdd.decided-by cyber-sdd#289 Q290; added sdd.decided-by cyber-sdd#289 Q293; added sdd.decided-by cyber-sdd#289 O514; added sdd.decided-by Council 2026-12-19.
 
 ## N13
 
@@ -348,6 +368,8 @@ Council 2026-12-19, cyber-sdd#289 Q396 O744, the Council's words: "shouldn't hav
 Council 2026-12-20, cyber-sdd#289 Q454 O871, which settles judge finding cyber-sdd#289 F303, the Council's words: "do we really need that special treatment? What if the spec are 2 or 3 levels deep?", then "ok". An agent re-keyed this, as a subagent: the root design spec's `imports:` entry takes the key R498 derives from the name of its folder, `.agents/spec/`, so each item through the old key `parent` became the same item through `spec`, as `parent#R282` became `spec#R282`.
 
 Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q153 O379; removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q155; removed sdd.from cyber-sdd#289 Q273 O471; added sdd.decided-by cyber-sdd#289 Q153; added sdd.decided-by cyber-sdd#289 O379; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q155; added sdd.decided-by cyber-sdd#289 Q273; added sdd.decided-by cyber-sdd#289 O471.
 
 ## UC18
 
@@ -372,6 +394,12 @@ On judge finding cyber-sdd#304 F25 (round 26), settled by the agent. An agent re
 Judge round 29 finding cyber-sdd#304 F41, settled by the agent. An agent revised this, as a subagent: the Success reads "the next ID (R303, R365)", and the rule for a prefix that is itself an ID is R303's. It stays induced.
 
 Agent-settled (induced), cyber-sdd#304 F75 (unit 7 command names): the built names of the entry points; `sdd` stays the eventual name (cyber-sdd#305). Updated through the command: text; added sdd.from cyber-sdd#304 F75.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q265 O454; removed sdd.from cyber-sdd#289 Q274 O473; removed sdd.from cyber-sdd#304 F75; added sdd.decided-by cyber-sdd#289 Q265; added sdd.decided-by cyber-sdd#289 O454; added sdd.decided-by cyber-sdd#289 Q274; added sdd.decided-by cyber-sdd#289 O473; added sdd.decided-by cyber-sdd#304 F75.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q421 O790; removed sdd.from cyber-sdd#304 F25; added sdd.decided-by cyber-sdd#289 Q421; added sdd.decided-by cyber-sdd#289 O790; added sdd.decided-by cyber-sdd#304 F25.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q421 O790; removed sdd.from cyber-sdd#304 F41; added sdd.decided-by cyber-sdd#289 Q421; added sdd.decided-by cyber-sdd#289 O790; added sdd.decided-by cyber-sdd#304 F41.
 
 ## UC18.1
 
@@ -399,6 +427,8 @@ Council 2026-12-19, cyber-sdd#289 F207, on the Council's instruction of 2026-12-
 
 Judge round 29 finding cyber-sdd#304 F41, settled by the agent. An agent revised this, as a subagent: "the next ID of its prefix" now reads "the next ID" and cites R303 for it (R365 as well in R403 and UC18.6), so the rule that a prefix that is itself an ID gives its next extension is stated once, in R303. The state is unchanged.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F130; removed sdd.from cyber-sdd#289 Q290; removed sdd.from cyber-sdd#289 F146; removed sdd.from cyber-sdd#289 F157; removed sdd.from cyber-sdd#289 Q334 O604; removed sdd.from cyber-sdd#289 F207; removed sdd.from cyber-sdd#304 F41; added sdd.decided-by cyber-sdd#289 F130; added sdd.decided-by cyber-sdd#289 Q290; added sdd.decided-by cyber-sdd#289 F146; added sdd.decided-by cyber-sdd#289 F157; added sdd.decided-by cyber-sdd#289 Q334; added sdd.decided-by cyber-sdd#289 O604; added sdd.decided-by cyber-sdd#289 F207; added sdd.decided-by cyber-sdd#304 F41.
+
 ## UC19
 
 An agent placed this (induced), as a subagent, from the approved goals G17, G22 and the Council's words cyber-sdd#289 Q150: "What we need is building cli that manage the graph(s) and changes to the graph. We should have a validation/check command to make sure the graph is in valid state." Grounded in the code Ask of src/spec/resolve.ts, validate.ts, ids.ts, statement.ts, and deprecate.ts.
@@ -414,6 +444,12 @@ Council 2026-12-19, cyber-sdd#289 Q398 O737: a path given on the command line is
 On judge findings cyber-sdd#304 F10 and F11 (round 23, on 3370d302), settled by the agent. An agent revised this, as a subagent: Success lists the items in the annotation of a realization's edge lines among the citers a read shows (R307), and shows a wildcard among the items it cites as a placeholder (R530). It stays induced.
 
 Agent-settled (induced), cyber-sdd#304 F75 (unit 7 command names): the built names of the entry points; `sdd` stays the eventual name (cyber-sdd#305). Updated through the command: text; added sdd.from cyber-sdd#304 F75.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q265 O454; removed sdd.from cyber-sdd#289 Q274 O473; removed sdd.from cyber-sdd#304 F75; added sdd.decided-by cyber-sdd#289 Q265; added sdd.decided-by cyber-sdd#289 O454; added sdd.decided-by cyber-sdd#289 Q274; added sdd.decided-by cyber-sdd#289 O473; added sdd.decided-by cyber-sdd#304 F75.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q398 O737; added sdd.decided-by cyber-sdd#289 Q398; added sdd.decided-by cyber-sdd#289 O737.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F166; removed sdd.from cyber-sdd#289 F159; removed sdd.from cyber-sdd#304 F10; removed sdd.from cyber-sdd#304 F11; added sdd.decided-by cyber-sdd#289 F166; added sdd.decided-by cyber-sdd#289 F159; added sdd.decided-by cyber-sdd#304 F10; added sdd.decided-by cyber-sdd#304 F11.
 
 ## UC19.1
 
@@ -445,6 +481,14 @@ Council 2026-12-20, cyber-sdd#289 Q421 O790, the Council's words: "ok with q411 
 
 Agent-settled (induced), cyber-sdd#304 F75 (unit 7 command names): the built names of the entry points; `sdd` stays the eventual name (cyber-sdd#305). Updated through the command: text; added sdd.from cyber-sdd#304 F75.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q421 O790; added sdd.decided-by cyber-sdd#289 Q421; added sdd.decided-by cyber-sdd#289 O790.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q265 O454; removed sdd.from cyber-sdd#289 Q274 O473; removed sdd.from cyber-sdd#304 F75; added sdd.decided-by cyber-sdd#289 Q265; added sdd.decided-by cyber-sdd#289 O454; added sdd.decided-by cyber-sdd#289 Q274; added sdd.decided-by cyber-sdd#289 O473; added sdd.decided-by cyber-sdd#304 F75.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F159; removed sdd.from cyber-sdd#289 F256; removed sdd.from cyber-sdd#289 Q421 O790; added sdd.decided-by cyber-sdd#289 F159; added sdd.decided-by cyber-sdd#289 F256; added sdd.decided-by cyber-sdd#289 Q421; added sdd.decided-by cyber-sdd#289 O790.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q281 O488; added sdd.decided-by cyber-sdd#289 Q281; added sdd.decided-by cyber-sdd#289 O488.
+
 ## UC20.1
 
 An agent placed this (induced), as a subagent, as a failure path of UC20.
@@ -464,6 +508,8 @@ Agent-settled (induced), cyber-sdd#304 F73 (unit 7i F1): the no-effect outcome i
 Agent-settled (induced), cyber-sdd#304 F73: a use case extension does not take its source from the criterion that derives from it; the text still names R535. Updated through the command: removed sdd.from R535.
 
 Agent-settled (induced), cyber-sdd#304 F81: the outcome is stated in the extension's own text. Updated through the command: text; added sdd.from cyber-sdd#304 F81.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F231; removed sdd.from cyber-sdd#289 F250; removed sdd.from cyber-sdd#289 F251; removed sdd.from cyber-sdd#304 F47; removed sdd.from cyber-sdd#304 F73; removed sdd.from cyber-sdd#304 F81; added sdd.decided-by cyber-sdd#289 F231; added sdd.decided-by cyber-sdd#289 F250; added sdd.decided-by cyber-sdd#289 F251; added sdd.decided-by cyber-sdd#304 F47; added sdd.decided-by cyber-sdd#304 F73; added sdd.decided-by cyber-sdd#304 F81.
 
 ## UC20.3
 
@@ -507,6 +553,12 @@ Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`
 
 Agent-settled (induced), cyber-sdd#304 F75 (unit 7 command names): the built names of the entry points; `sdd` stays the eventual name (cyber-sdd#305). Updated through the command: text; added sdd.from cyber-sdd#304 F75.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q265 O454; removed sdd.from cyber-sdd#289 Q274 O473; removed sdd.from cyber-sdd#304 F75; added sdd.decided-by cyber-sdd#289 Q265; added sdd.decided-by cyber-sdd#289 O454; added sdd.decided-by cyber-sdd#289 Q274; added sdd.decided-by cyber-sdd#289 O473; added sdd.decided-by cyber-sdd#304 F75.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F256; added sdd.decided-by cyber-sdd#289 F256.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q266 O455; removed sdd.from cyber-sdd#289 Q274 O473; removed sdd.from cyber-sdd#289 Q278 O484; removed sdd.from cyber-sdd#289 Q307 O547; removed sdd.from cyber-sdd#289 Q352 O641; removed sdd.from cyber-sdd#304 F10; removed sdd.from cyber-sdd#304 F14; added sdd.decided-by cyber-sdd#289 Q266; added sdd.decided-by cyber-sdd#289 O455; added sdd.decided-by cyber-sdd#289 Q274; added sdd.decided-by cyber-sdd#289 O473; added sdd.decided-by cyber-sdd#289 Q278; added sdd.decided-by cyber-sdd#289 O484; added sdd.decided-by cyber-sdd#289 Q307; added sdd.decided-by cyber-sdd#289 O547; added sdd.decided-by cyber-sdd#289 Q352; added sdd.decided-by cyber-sdd#289 O641; added sdd.decided-by cyber-sdd#304 F10; added sdd.decided-by cyber-sdd#304 F14.
+
 ## UC21.1
 
 An agent placed this (induced), as a subagent, as a failure path of UC21.
@@ -527,6 +579,8 @@ Council 2026-12-19, cyber-sdd#289 Q279 (c): the reasons move out of approved sta
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q270 O464, Q279.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q270 O464; removed sdd.from cyber-sdd#289 Q279; added sdd.decided-by cyber-sdd#289 Q270; added sdd.decided-by cyber-sdd#289 O464; added sdd.decided-by cyber-sdd#289 Q279.
+
 ## UC21.4
 
 An agent placed this (induced), as a subagent, as a failure path of UC21.
@@ -536,6 +590,8 @@ Council 2026-12-19, cyber-sdd#289 Q266 O455: a write that touches several files 
 Council 2026-12-19, cyber-sdd#289 Q274 O473: the spec keeps outcomes only and the mechanisms move to realization.md as design notes. An agent revised this (induced). An agent also revised this (induced), as a subagent, on cyber-sdd#289 F109: a failure found before writing begins leaves every file as it was; a failure during the writes is not undone, and the command reports which files it wrote while the check reports any invalid reference left. That is what cyber-sdd#289 Q266 O455 said: a crash during the writes themselves is not covered, and the check reports it.
 
 Approved by the Council 2026-12-19: it chose cyber-sdd#289 Q266 O455, which this statement places.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q266 O455; removed sdd.from cyber-sdd#289 F109; added sdd.decided-by cyber-sdd#289 Q266; added sdd.decided-by cyber-sdd#289 O455; added sdd.decided-by cyber-sdd#289 F109.
 
 ## UC21.5
 
@@ -567,11 +623,19 @@ Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`
 
 Agent-settled (induced), cyber-sdd#304 F75 (unit 7 command names): the built names of the entry points; `sdd` stays the eventual name (cyber-sdd#305). Updated through the command: text; added sdd.from cyber-sdd#304 F75.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q265 O454; removed sdd.from cyber-sdd#289 Q274 O473; removed sdd.from cyber-sdd#304 F75; added sdd.decided-by cyber-sdd#289 Q265; added sdd.decided-by cyber-sdd#289 O454; added sdd.decided-by cyber-sdd#289 Q274; added sdd.decided-by cyber-sdd#289 O473; added sdd.decided-by cyber-sdd#304 F75.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F256; added sdd.decided-by cyber-sdd#289 F256.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q276 O479; removed sdd.from cyber-sdd#289 F122; removed sdd.from cyber-sdd#289 Q278 O484; removed sdd.from cyber-sdd#289 F253; added sdd.decided-by cyber-sdd#289 Q276; added sdd.decided-by cyber-sdd#289 O479; added sdd.decided-by cyber-sdd#289 F122; added sdd.decided-by cyber-sdd#289 Q278; added sdd.decided-by cyber-sdd#289 O484; added sdd.decided-by cyber-sdd#289 F253.
+
 ## UC22.1
 
 An agent placed this (induced), as a subagent, as a failure path of UC22.
 
 Council 2026-12-19, cyber-sdd#289 F207, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent, to the scope cyber-sdd#289 Q334 O604 set, an ID unique within its spec file (R385): "in use, or was used before and removed" now reads "in use in the statement's spec file, or was used there before and removed". It cites the decision and the finding in its `sdd.from`; the state is unchanged.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q334 O604; removed sdd.from cyber-sdd#289 F207; added sdd.decided-by cyber-sdd#289 Q334; added sdd.decided-by cyber-sdd#289 O604; added sdd.decided-by cyber-sdd#289 F207.
 
 ## UC22.2
 
@@ -585,6 +649,8 @@ Council 2026-12-19, cyber-sdd#289 Q279 (c): the reasons move out of approved sta
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q270 O464, Q279.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q270 O464; removed sdd.from cyber-sdd#289 Q279; added sdd.decided-by cyber-sdd#289 Q270; added sdd.decided-by cyber-sdd#289 O464; added sdd.decided-by cyber-sdd#289 Q279.
+
 ## UC22.3
 
 An agent placed this (induced), as a subagent, as a failure path of UC22.
@@ -594,6 +660,8 @@ Council 2026-12-19, cyber-sdd#289 Q266 O455: a write that touches several files 
 Council 2026-12-19, cyber-sdd#289 Q274 O473: the spec keeps outcomes only and the mechanisms move to realization.md as design notes. An agent revised this (induced). An agent also revised this (induced), as a subagent, on cyber-sdd#289 F109: a failure found before writing begins leaves every file as it was; a failure during the writes is not undone, and the command reports which files it wrote while the check reports any invalid reference left (cyber-sdd#289 Q266 O455).
 
 Approved by the Council 2026-12-19: it chose cyber-sdd#289 Q266 O455, which this statement places.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q266 O455; removed sdd.from cyber-sdd#289 F109; added sdd.decided-by cyber-sdd#289 Q266; added sdd.decided-by cyber-sdd#289 O455; added sdd.decided-by cyber-sdd#289 F109.
 
 ## UC23
 
@@ -615,6 +683,10 @@ Council 2026-12-19, cyber-sdd#289 Q308 O549: the check reports each statement ma
 
 Agent-settled (induced), cyber-sdd#304 F75 (unit 7 command names): the built names of the entry points; `sdd` stays the eventual name (cyber-sdd#305). Updated through the command: text; added sdd.from cyber-sdd#304 F75.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q265 O454; removed sdd.from cyber-sdd#289 Q274 O473; removed sdd.from cyber-sdd#304 F75; added sdd.decided-by cyber-sdd#289 Q265; added sdd.decided-by cyber-sdd#289 O454; added sdd.decided-by cyber-sdd#289 Q274; added sdd.decided-by cyber-sdd#289 O473; added sdd.decided-by cyber-sdd#304 F75.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q290; added sdd.decided-by cyber-sdd#289 Q290.
+
 ## UC23.1
 
 An agent placed this (induced), as a subagent, as a failure path of UC23.
@@ -635,6 +707,8 @@ An agent revised this (induced), as a subagent, on cyber-sdd#289 F111: the cited
 
 Approved by the Council 2026-12-19: it chose cyber-sdd#289 Q268 O460, which this statement places.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q268 O460; added sdd.decided-by cyber-sdd#289 Q268; added sdd.decided-by cyber-sdd#289 O460.
+
 ## UC23.4
 
 An agent placed this (induced), as a subagent, as a failure path of UC23.
@@ -643,11 +717,15 @@ Council 2026-12-19, cyber-sdd#289 Q267 O458: no adopt command; the check reports
 
 Approved by the Council 2026-12-19: it chose cyber-sdd#289 Q267 O458, which this statement places.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q267 O458; added sdd.decided-by cyber-sdd#289 Q267; added sdd.decided-by cyber-sdd#289 O458.
+
 ## UC23.6
 
 An agent placed this (induced), as a subagent, as a failure path of UC23.
 
 An agent moved the inline reason out of this, as a subagent, on cyber-sdd#289 F187 (V8: rationale appears only as links), as cyber-sdd#289 Q279 (c) does for settled statements. The reason, now kept here: the check says which kinds it covered so that a pass is not read as covering more. Every rule is kept; the state is unchanged.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F187; added sdd.decided-by cyber-sdd#289 F187.
 
 ## UC24
 
@@ -679,6 +757,14 @@ Council 2026-12-19, cyber-sdd#289 Q396 O744, the Council's words: "shouldn't hav
 
 Council 2026-12-20, cyber-sdd#289 Q417 O780, the Council's words: "ok with q411 to q423."; Council 2026-12-20, cyber-sdd#289 Q419 O786 and Q424 O803, the Council's words: "relative path crossing project boundary is disallowed. User may installed `cyber-sdd` but not `aced`, and they can be installed with npm source, so those relative paths doesn't work." and, on cyber-sdd#289 Q424, "How about for now use URL so that we can point to the specific file?" An agent revised, as a subagent, the Trigger, to name a URL or a commit ID (UC24.28) and an entry of a keyed record (UC24.13, UC24.30), and the Inputs, to take an entry of an `implements:`, `imports:`, or `sources:` record.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q331; removed sdd.from cyber-sdd#289 Q335 O608; removed sdd.from cyber-sdd#289 Q353 O643; removed sdd.from cyber-sdd#289 Q372 O682; removed sdd.from cyber-sdd#289 Q363 O680; removed sdd.from cyber-sdd#289 Q388 O715; removed sdd.from cyber-sdd#289 Q385 O706; removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q396 O744; removed sdd.from cyber-sdd#289 Q405 O753; removed sdd.from cyber-sdd#289 Q404 O757; removed sdd.from cyber-sdd#289 Q417 O780; removed sdd.from cyber-sdd#289 Q419 O786; removed sdd.from cyber-sdd#289 Q424 O803; added sdd.decided-by cyber-sdd#289 Q331; added sdd.decided-by cyber-sdd#289 Q335; added sdd.decided-by cyber-sdd#289 O608; added sdd.decided-by cyber-sdd#289 Q353; added sdd.decided-by cyber-sdd#289 O643; added sdd.decided-by cyber-sdd#289 Q372; added sdd.decided-by cyber-sdd#289 O682; added sdd.decided-by cyber-sdd#289 Q363; added sdd.decided-by cyber-sdd#289 O680; added sdd.decided-by cyber-sdd#289 Q388; added sdd.decided-by cyber-sdd#289 O715; added sdd.decided-by cyber-sdd#289 Q385; added sdd.decided-by cyber-sdd#289 O706; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q396; added sdd.decided-by cyber-sdd#289 O744; added sdd.decided-by cyber-sdd#289 Q405; added sdd.decided-by cyber-sdd#289 O753; added sdd.decided-by cyber-sdd#289 Q404; added sdd.decided-by cyber-sdd#289 O757; added sdd.decided-by cyber-sdd#289 Q417; added sdd.decided-by cyber-sdd#289 O780; added sdd.decided-by cyber-sdd#289 Q419; added sdd.decided-by cyber-sdd#289 O786; added sdd.decided-by cyber-sdd#289 Q424; added sdd.decided-by cyber-sdd#289 O803.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F141; added sdd.decided-by cyber-sdd#289 F141.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F217; removed sdd.from cyber-sdd#289 Q402 O747; removed sdd.from cyber-sdd#289 Q404 O757; removed sdd.from cyber-sdd#289 Q419 O786; added sdd.decided-by cyber-sdd#289 F217; added sdd.decided-by cyber-sdd#289 Q402; added sdd.decided-by cyber-sdd#289 O747; added sdd.decided-by cyber-sdd#289 Q404; added sdd.decided-by cyber-sdd#289 O757; added sdd.decided-by cyber-sdd#289 Q419; added sdd.decided-by cyber-sdd#289 O786.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q353 O643; removed sdd.from cyber-sdd#289 Q396 O744; added sdd.decided-by cyber-sdd#289 Q353; added sdd.decided-by cyber-sdd#289 O643; added sdd.decided-by cyber-sdd#289 Q396; added sdd.decided-by cyber-sdd#289 O744.
+
 ## UC24.3
 
 An agent placed this (induced), as a subagent, as a failure path of UC24.
@@ -688,6 +774,8 @@ Council 2026-12-19, cyber-sdd#289 Q335, the Council's own option O608: "how abou
 Approved by the Council 2026-12-19, cyber-sdd#289 Q335 O608.
 
 Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". An agent revised this, as a subagent: a bare ID is the citing file's also when a file its `imports:` declares holds the same ID. It stays approved.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q335 O608; removed sdd.from cyber-sdd#289 Q388 O715; added sdd.decided-by cyber-sdd#289 Q335; added sdd.decided-by cyber-sdd#289 O608; added sdd.decided-by cyber-sdd#289 Q388; added sdd.decided-by cyber-sdd#289 O715.
 
 ## R303
 
@@ -709,6 +797,8 @@ Council 2026-12-20, cyber-sdd#304 Q5 O18: a spec's statement IDs are list identi
 
 Judge round 29 finding cyber-sdd#304 F41, settled by the agent. An agent revised this, as a subagent: R532's open label form makes an extension such as `UC24.39` a label whose prefix is an ID, so "the next ID of its prefix" refused it as short of the next top-level `UC`. A prefix that is itself an ID, as `UC24` or `A1`, now gives the next extension at its level (R490), one past the highest extension number it has had in the file (R444); the rule is `src/spec/ids.spec.md` E6, moved up here and not given a separate rule. It stays induced.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q279; removed sdd.from cyber-sdd#289 F129; removed sdd.from cyber-sdd#289 Q315 O565; removed sdd.from cyber-sdd#289 Q334 O604; removed sdd.from cyber-sdd#289 F208; removed sdd.from cyber-sdd#289 F216; removed sdd.from cyber-sdd#304 Q5 O18; removed sdd.from cyber-sdd#304 F41; added sdd.decided-by cyber-sdd#289 Q279; added sdd.decided-by cyber-sdd#289 F129; added sdd.decided-by cyber-sdd#289 Q315; added sdd.decided-by cyber-sdd#289 O565; added sdd.decided-by cyber-sdd#289 Q334; added sdd.decided-by cyber-sdd#289 O604; added sdd.decided-by cyber-sdd#289 F208; added sdd.decided-by cyber-sdd#289 F216; added sdd.decided-by cyber-sdd#304 Q5; added sdd.decided-by cyber-sdd#304 O18; added sdd.decided-by cyber-sdd#304 F41.
+
 ## R304
 
 An agent placed this (induced), as a subagent, from UC18.1, to check G18, G19.
@@ -716,6 +806,8 @@ An agent placed this (induced), as a subagent, from UC18.1, to check G18, G19.
 An agent revised this (induced), as a subagent, on cyber-sdd#289 F111: dropped "no longer exists", which cannot be told from absent without history; the three failures are now a path to no file or item of no recognized kind, the statement itself, and an ID that names no statement.
 
 An agent revised this (induced), as a subagent, on cyber-sdd#289 F168: the refusal is R384's, which it now links; the kinds of invalid reference, the naming of each, and the unchanged files stay.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F168; added sdd.decided-by cyber-sdd#289 F168.
 
 ## R305
 
@@ -737,6 +829,8 @@ Council 2026-12-19, cyber-sdd#289 F207, on the Council's instruction of 2026-12-
 
 Judge round 29 finding cyber-sdd#304 F41, settled by the agent. An agent revised this, as a subagent: "the next ID of its prefix" now reads "the next ID" and cites R303 for it (R365 as well in R403 and UC18.6), so the rule that a prefix that is itself an ID gives its next extension is stated once, in R303. The state is unchanged.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F130; removed sdd.from cyber-sdd#289 Q290; removed sdd.from cyber-sdd#289 F146; removed sdd.from cyber-sdd#289 F157; removed sdd.from cyber-sdd#289 Q334 O604; removed sdd.from cyber-sdd#289 F207; removed sdd.from cyber-sdd#304 F41; added sdd.decided-by cyber-sdd#289 F130; added sdd.decided-by cyber-sdd#289 Q290; added sdd.decided-by cyber-sdd#289 F146; added sdd.decided-by cyber-sdd#289 F157; added sdd.decided-by cyber-sdd#289 Q334; added sdd.decided-by cyber-sdd#289 O604; added sdd.decided-by cyber-sdd#289 F207; added sdd.decided-by cyber-sdd#304 F41.
+
 ## R307
 
 An agent placed this (induced), as a subagent, from UC19, to check G17, G22.
@@ -744,6 +838,8 @@ An agent placed this (induced), as a subagent, from UC19, to check G17, G22.
 An agent revised this (induced), as a subagent, on cyber-sdd#289 F166 and cyber-sdd#289 F159: the read lists every citer the graph covers, statements, use case field bullets, outcome sentences, test names, `verdicts.md` rows, and realization keys, each with its kind, file, and line.
 
 On judge finding cyber-sdd#304 F10 (round 23, on 3370d302), settled by the agent. An agent revised this, as a subagent: citers a read shows include an item in the annotation of a realization's edge lines; and, by cyber-sdd#304 F11 (Q3 O7), a wildcard among the items it cites is shown as a placeholder (R530). It stays induced.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F166; removed sdd.from cyber-sdd#289 F159; removed sdd.from cyber-sdd#304 F10; removed sdd.from cyber-sdd#304 F11; added sdd.decided-by cyber-sdd#289 F166; added sdd.decided-by cyber-sdd#289 F159; added sdd.decided-by cyber-sdd#304 F10; added sdd.decided-by cyber-sdd#304 F11.
 
 ## R308
 
@@ -763,6 +859,8 @@ Council 2026-12-19, cyber-sdd#289 F226, on the Council's instruction of 2026-12-
 
 Agent-settled (induced), cyber-sdd#304 F58 (unit 7b F4): what the update’s record paragraph holds. The exact sentence stays in the functional spec, an encoding (C4). Updated through the command: text; added sdd.from cyber-sdd#304 F58.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q281 O488; removed sdd.from cyber-sdd#304 F58; added sdd.decided-by cyber-sdd#289 Q281; added sdd.decided-by cyber-sdd#289 O488; added sdd.decided-by cyber-sdd#304 F58.
+
 ## R311
 
 An agent placed this (induced), as a subagent, from UC20.1, to check G18, G19.
@@ -779,6 +877,8 @@ Council 2026-12-19, cyber-sdd#289 Q372 O682, the Council's words: "Let's work on
 
 On cyber-sdd#289 F250, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: an add is also stopped by R348 and R492.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F168; removed sdd.from cyber-sdd#289 F227; removed sdd.from cyber-sdd#289 Q353 O643; removed sdd.from cyber-sdd#289 Q360; removed sdd.from cyber-sdd#289 Q372 O682; removed sdd.from cyber-sdd#289 F236; removed sdd.from cyber-sdd#289 F250; added sdd.decided-by cyber-sdd#289 F168; added sdd.decided-by cyber-sdd#289 F227; added sdd.decided-by cyber-sdd#289 Q353; added sdd.decided-by cyber-sdd#289 O643; added sdd.decided-by cyber-sdd#289 Q360; added sdd.decided-by cyber-sdd#289 Q372; added sdd.decided-by cyber-sdd#289 O682; added sdd.decided-by cyber-sdd#289 F236; added sdd.decided-by cyber-sdd#289 F250.
+
 ## R312
 
 An agent placed this (induced), as a subagent, from UC20.2, to check G18.
@@ -792,6 +892,8 @@ Judge round 28 finding cyber-sdd#304 F38, settled by the agent. An agent revised
 Agent-settled (induced), cyber-sdd#304 F73 (unit 7i F1): the no-effect outcome is a refusal or a success as R535 says; the Council did not settle which. Updated through the command: text; added sdd.from R535; added sdd.from cyber-sdd#304 F73.
 
 Agent-settled (induced), cyber-sdd#304 F81: the outcome is stated in the criterion's own text. Updated through the command: text; added sdd.from cyber-sdd#304 F81.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F231; removed sdd.from cyber-sdd#289 F250; removed sdd.from cyber-sdd#289 F251; removed sdd.from cyber-sdd#304 F38; removed sdd.from cyber-sdd#304 F73; removed sdd.from cyber-sdd#304 F81; added sdd.decided-by cyber-sdd#289 F231; added sdd.decided-by cyber-sdd#289 F250; added sdd.decided-by cyber-sdd#289 F251; added sdd.decided-by cyber-sdd#304 F38; added sdd.decided-by cyber-sdd#304 F73; added sdd.decided-by cyber-sdd#304 F81.
 
 ## R313
 
@@ -823,6 +925,8 @@ On judge finding cyber-sdd#304 F10 (round 23, on 3370d302), settled by the agent
 
 Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F137; removed sdd.from cyber-sdd#304 F10; added sdd.decided-by cyber-sdd#289 F137; added sdd.decided-by cyber-sdd#304 F10.
+
 ## R316
 
 An agent placed this (induced), as a subagent, from UC21, to check G20.
@@ -849,6 +953,8 @@ On judge finding cyber-sdd#304 F14 (round 24, on debac0cf), settled by the agent
 
 Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F137; removed sdd.from cyber-sdd#289 Q307 O547; removed sdd.from cyber-sdd#304 F10; removed sdd.from cyber-sdd#304 F14; added sdd.decided-by cyber-sdd#289 F137; added sdd.decided-by cyber-sdd#289 Q307; added sdd.decided-by cyber-sdd#289 O547; added sdd.decided-by cyber-sdd#304 F10; added sdd.decided-by cyber-sdd#304 F14.
+
 ## R317
 
 An agent placed this (induced), as a subagent, from UC21, to check G20, G18.
@@ -871,6 +977,8 @@ Council 2026-12-20, cyber-sdd#289 Q454 O871, which settles judge finding cyber-s
 
 Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F137; removed sdd.from cyber-sdd#289 F161; added sdd.decided-by cyber-sdd#289 F137; added sdd.decided-by cyber-sdd#289 F161.
+
 ## R318
 
 An agent placed this (induced), as a subagent, from UC21.2, to check G20, G19, G22.
@@ -880,6 +988,8 @@ An agent revised this (induced), as a subagent, on cyber-sdd#289 Q275 O475: it s
 An agent revised this (induced), as a subagent: the check also reports no reference in a realization key, verdict row, or test name (cyber-sdd#289 Q278 O484).
 
 On judge finding cyber-sdd#304 F10 (round 23, on 3370d302), settled by the agent. An agent revised this, as a subagent: after a removal the check also reports no remaining an item in the annotation of a realization's edge line that cites the removed ID. It stays induced.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#304 F10; added sdd.decided-by cyber-sdd#304 F10.
 
 ## R319
 
@@ -909,6 +1019,8 @@ Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import st
 
 Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "`implements` and `sources` are just references used for specific purposes. The syntax should support all format (unless it doesn't make sense for a specific case)." and "q432: o816." An agent revised this, as a subagent: a change to a `sources:` record is among the commands it covers.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q266 O455; removed sdd.from cyber-sdd#289 F109; removed sdd.from cyber-sdd#289 F105; removed sdd.from cyber-sdd#289 Q281 O488; removed sdd.from cyber-sdd#289 Q285 O496; removed sdd.from cyber-sdd#289 F150; removed sdd.from cyber-sdd#289 Q296 O521; removed sdd.from cyber-sdd#289 F165; removed sdd.from cyber-sdd#289 F220; removed sdd.from cyber-sdd#289 Q388 O715; removed sdd.from cyber-sdd#289 F255; removed sdd.from cyber-sdd#289 Q432 O816; added sdd.decided-by cyber-sdd#289 Q266; added sdd.decided-by cyber-sdd#289 O455; added sdd.decided-by cyber-sdd#289 F109; added sdd.decided-by cyber-sdd#289 F105; added sdd.decided-by cyber-sdd#289 Q281; added sdd.decided-by cyber-sdd#289 O488; added sdd.decided-by cyber-sdd#289 Q285; added sdd.decided-by cyber-sdd#289 O496; added sdd.decided-by cyber-sdd#289 F150; added sdd.decided-by cyber-sdd#289 Q296; added sdd.decided-by cyber-sdd#289 O521; added sdd.decided-by cyber-sdd#289 F165; added sdd.decided-by cyber-sdd#289 F220; added sdd.decided-by cyber-sdd#289 Q388; added sdd.decided-by cyber-sdd#289 O715; added sdd.decided-by cyber-sdd#289 F255; added sdd.decided-by cyber-sdd#289 Q432; added sdd.decided-by cyber-sdd#289 O816.
+
 ## R321
 
 An agent placed this (induced), as a subagent, from UC21.3, to check G20.
@@ -920,6 +1032,8 @@ Approved by the Council 2026-12-19: it chose cyber-sdd#289 Q270 O464, which this
 Council 2026-12-19, cyber-sdd#289 Q285 O496, on cyber-sdd#289 F150: an agent merged R344 (the renumbered ID is an end of a cited range, UC22.2) into this one, as a subagent, and removed it; it now covers a removal and a renumbering. Both parts were approved.
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q270 O464, Q285 O496.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q270 O464; removed sdd.from cyber-sdd#289 Q285 O496; added sdd.decided-by cyber-sdd#289 Q270; added sdd.decided-by cyber-sdd#289 O464; added sdd.decided-by cyber-sdd#289 Q285; added sdd.decided-by cyber-sdd#289 O496.
 
 ## R322
 
@@ -936,6 +1050,8 @@ Council 2026-12-19, cyber-sdd#289 Q354 O645, the Council's words: "failure. `che
 Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". On cyber-sdd#289 F255, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: the item that may not exist is a spec file, or a key of its `implements:` or `imports:` record (F255).
 
 Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "`implements` and `sources` are just references used for specific purposes. The syntax should support all format (unless it doesn't make sense for a specific case)." and "q432: o816." An agent revised this, as a subagent: a key of a `sources:` record is among the items a command names.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F108; removed sdd.from cyber-sdd#289 F105; removed sdd.from cyber-sdd#289 Q278 O484; removed sdd.from cyber-sdd#289 Q285 O496; removed sdd.from cyber-sdd#289 F150; removed sdd.from cyber-sdd#289 F220; removed sdd.from cyber-sdd#289 Q388 O715; removed sdd.from cyber-sdd#289 F255; removed sdd.from cyber-sdd#289 Q432 O816; added sdd.decided-by cyber-sdd#289 F108; added sdd.decided-by cyber-sdd#289 F105; added sdd.decided-by cyber-sdd#289 Q278; added sdd.decided-by cyber-sdd#289 O484; added sdd.decided-by cyber-sdd#289 Q285; added sdd.decided-by cyber-sdd#289 O496; added sdd.decided-by cyber-sdd#289 F150; added sdd.decided-by cyber-sdd#289 F220; added sdd.decided-by cyber-sdd#289 Q388; added sdd.decided-by cyber-sdd#289 O715; added sdd.decided-by cyber-sdd#289 F255; added sdd.decided-by cyber-sdd#289 Q432; added sdd.decided-by cyber-sdd#289 O816.
 
 ## R323
 
@@ -963,11 +1079,15 @@ Council 2026-12-20, cyber-sdd#289 Q454 O871, which settles judge finding cyber-s
 
 Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q276 O479; removed sdd.from cyber-sdd#289 F122; removed sdd.from cyber-sdd#289 F142; removed sdd.from cyber-sdd#289 F161; removed sdd.from cyber-sdd#289 F253; added sdd.decided-by cyber-sdd#289 Q276; added sdd.decided-by cyber-sdd#289 O479; added sdd.decided-by cyber-sdd#289 F122; added sdd.decided-by cyber-sdd#289 F142; added sdd.decided-by cyber-sdd#289 F161; added sdd.decided-by cyber-sdd#289 F253.
+
 ## R324
 
 An agent placed this (induced), as a subagent, from UC22.1, to check G18, G20.
 
 Council 2026-12-19, cyber-sdd#289 F207, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent, to the scope cyber-sdd#289 Q334 O604 set, an ID unique within its spec file (R385): "in use, or was used before and removed" now reads "in use in the statement's spec file, or was used there before and removed", and "the new ID" reads "the new ID of a renumbering" so the criterion stands on its own. It cites the decision and the finding in its `sdd.from`; the state is unchanged.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q334 O604; removed sdd.from cyber-sdd#289 F207; added sdd.decided-by cyber-sdd#289 Q334; added sdd.decided-by cyber-sdd#289 O604; added sdd.decided-by cyber-sdd#289 F207.
 
 ## R326
 
@@ -980,6 +1100,8 @@ Council 2026-12-19, cyber-sdd#289 Q276 O479 and Q278 O484. An agent revised this
 R372 was removed, merged into R351 (cyber-sdd#289 Q285 O496); its citation here now cites R351.
 
 On judge finding cyber-sdd#304 F10 (round 23, on 3370d302), settled by the agent.  Found in the same sweep as F10, and fixed now: An agent revised this, as a subagent: after a renumbering the check also reports no remaining an item in the annotation of a realization's edge line that cites the old ID, as R323 and R370 rewrite them. It stays induced.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q276 O479; removed sdd.from cyber-sdd#289 Q278 O484; removed sdd.from cyber-sdd#304 F10; added sdd.decided-by cyber-sdd#289 Q276; added sdd.decided-by cyber-sdd#289 O479; added sdd.decided-by cyber-sdd#289 Q278; added sdd.decided-by cyber-sdd#289 O484; added sdd.decided-by cyber-sdd#304 F10.
 
 ## R327
 
@@ -1009,6 +1131,8 @@ An agent revised this (induced), as a subagent, on cyber-sdd#289 F111: it is the
 
 Approved by the Council 2026-12-19: it chose cyber-sdd#289 Q268 O460, which this statement places.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q268 O460; added sdd.decided-by cyber-sdd#289 Q268; added sdd.decided-by cyber-sdd#289 O460.
+
 ## R332
 
 An agent placed this (induced), as a subagent, from UC23, to check G19, G22.
@@ -1025,11 +1149,15 @@ On judge finding cyber-sdd#304 F4 (round 22, on b3d0ca39), settled by the agent.
 
 On judge finding cyber-sdd#304 F10 (round 23, on 3370d302), settled by the agent. An agent revised this, as a subagent: the check's covered kinds name an item in the annotation of a realization's edge lines, which G22's first increment covers. It stays induced.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q278 O484; removed sdd.from cyber-sdd#289 F187; removed sdd.from cyber-sdd#304 F4; removed sdd.from cyber-sdd#304 F10; added sdd.decided-by cyber-sdd#289 Q278; added sdd.decided-by cyber-sdd#289 O484; added sdd.decided-by cyber-sdd#289 F187; added sdd.decided-by cyber-sdd#304 F4; added sdd.decided-by cyber-sdd#304 F10.
+
 ## R334
 
 An agent placed this (induced), as a subagent, from UC23, to check G23.
 
 An agent revised this (induced), as a subagent, on cyber-sdd#289 Q290: it no longer says that no stored copy of the graph is read, since a registry is now stored (G23); the check still judges the files as they are, whatever the registry holds.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q290; added sdd.decided-by cyber-sdd#289 Q290.
 
 ## R335
 
@@ -1038,6 +1166,8 @@ An agent placed this (induced), as a subagent, from UC23.4, to check G18, G19.
 Council 2026-12-19, cyber-sdd#289 Q267 O458: no adopt command; the check reports a hand edit that bypassed the command, and the agent repairs it with the update, remove, or renumber command. An agent revised this (induced).
 
 Approved by the Council 2026-12-19: it chose cyber-sdd#289 Q267 O458, which this statement places.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q267 O458; added sdd.decided-by cyber-sdd#289 Q267; added sdd.decided-by cyber-sdd#289 O458.
 
 ## R339
 
@@ -1048,6 +1178,8 @@ Council 2026-12-19, cyber-sdd#289 Q335, the Council's own option O608: "how abou
 Approved by the Council 2026-12-19, cyber-sdd#289 Q335 O608.
 
 Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". An agent revised this, as a subagent: a bare ID is the citing file's also when a file its `imports:` declares holds the same ID. It stays approved.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q335 O608; removed sdd.from cyber-sdd#289 Q388 O715; added sdd.decided-by cyber-sdd#289 Q335; added sdd.decided-by cyber-sdd#289 O608; added sdd.decided-by cyber-sdd#289 Q388; added sdd.decided-by cyber-sdd#289 O715.
 
 ## R341
 
@@ -1067,11 +1199,15 @@ Council 2026-12-20, cyber-sdd#289 Q454 O871, which settles judge finding cyber-s
 
 Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F141; removed sdd.from cyber-sdd#289 Q291; added sdd.decided-by cyber-sdd#289 F141; added sdd.decided-by cyber-sdd#289 Q291.
+
 ## N14
 
 Council 2026-12-19, cyber-sdd#289 Q267 O458, an agent placed this (induced): no adopt command; the check reports a hand edit that bypassed the command.
 
 Approved by the Council 2026-12-19: it chose cyber-sdd#289 Q267 O458, the option this statement places.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q267 O458; added sdd.decided-by cyber-sdd#289 Q267; added sdd.decided-by cyber-sdd#289 O458.
 
 ## N15
 
@@ -1083,11 +1219,15 @@ Council 2026-12-19, cyber-sdd#289 Q279 (c): the reasons move out of approved sta
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q268 O460, Q279.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q268 O460; removed sdd.from cyber-sdd#289 Q279; added sdd.decided-by cyber-sdd#289 Q268; added sdd.decided-by cyber-sdd#289 O460; added sdd.decided-by cyber-sdd#289 Q279.
+
 ## R342
 
 Council 2026-12-19, cyber-sdd#289 Q265 O454, an agent placed this (induced), from UC18 and UC23, to check G18, G19: the command is offered both ways and each gives the same result.
 
 Approved by the Council 2026-12-19: it chose cyber-sdd#289 Q265 O454, the option this statement places.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q265 O454; added sdd.decided-by cyber-sdd#289 Q265; added sdd.decided-by cyber-sdd#289 O454.
 
 ## R343
 
@@ -1095,13 +1235,19 @@ Council 2026-12-19, cyber-sdd#289 Q269 O462 and cyber-sdd#289 Q271 O466. The Cou
 
 Approved by the Council 2026-12-19: it chose cyber-sdd#289 Q271 O466, the option this statement places.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q269 O462; removed sdd.from cyber-sdd#289 Q271 O466; removed sdd.from Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q269; added sdd.decided-by cyber-sdd#289 O462; added sdd.decided-by cyber-sdd#289 Q271; added sdd.decided-by cyber-sdd#289 O466; added sdd.decided-by Council 2026-12-19.
+
 ## UC18.4
 
 An agent placed this (induced), as a subagent, as a failure path of UC18, on cyber-sdd#289 F108: the spec file or section named does not exist.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F108; added sdd.decided-by cyber-sdd#289 F108.
+
 ## UC20.5
 
 An agent placed this (induced), as a subagent, as a failure path of UC20, on cyber-sdd#289 F108: the statement named does not exist.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F108; added sdd.decided-by cyber-sdd#289 F108.
 
 ## UC20.6
 
@@ -1131,9 +1277,13 @@ Agent-settled (induced), cyber-sdd#304 F73: a use case extension does not take i
 
 Agent-settled (induced), cyber-sdd#304 F81: the outcome is stated in the extension's own text. Updated through the command: text; added sdd.from cyber-sdd#304 F81.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F108; removed sdd.from cyber-sdd#289 Q350 O637; removed sdd.from cyber-sdd#289 F250; removed sdd.from cyber-sdd#304 F47; removed sdd.from cyber-sdd#304 F73; removed sdd.from cyber-sdd#304 F81; added sdd.decided-by cyber-sdd#289 F108; added sdd.decided-by cyber-sdd#289 Q350; added sdd.decided-by cyber-sdd#289 O637; added sdd.decided-by cyber-sdd#289 F250; added sdd.decided-by cyber-sdd#304 F47; added sdd.decided-by cyber-sdd#304 F73; added sdd.decided-by cyber-sdd#304 F81.
+
 ## UC21.6
 
 An agent placed this (induced), as a subagent, as a failure path of UC21, on cyber-sdd#289 F108: the statement holds others.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F108; added sdd.decided-by cyber-sdd#289 F108.
 
 ## UC21.8
 
@@ -1165,13 +1315,19 @@ Council 2026-12-20, cyber-sdd#289 Q454 O871, which settles judge finding cyber-s
 
 Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q275 O475; removed sdd.from cyber-sdd#289 Q279; removed sdd.from cyber-sdd#289 Q284 O494; removed sdd.from cyber-sdd#289 Q359; added sdd.decided-by cyber-sdd#289 Q275; added sdd.decided-by cyber-sdd#289 O475; added sdd.decided-by cyber-sdd#289 Q279; added sdd.decided-by cyber-sdd#289 Q284; added sdd.decided-by cyber-sdd#289 O494; added sdd.decided-by cyber-sdd#289 Q359.
+
 ## UC22.4
 
 An agent placed this (induced), as a subagent, as a failure path of UC22, on cyber-sdd#289 F108: the old ID does not exist.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F108; added sdd.decided-by cyber-sdd#289 F108.
+
 ## UC22.5
 
 An agent placed this (induced), as a subagent, as a failure path of UC22, on cyber-sdd#289 F108: the new ID has another prefix, or names another spec.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F108; added sdd.decided-by cyber-sdd#289 F108.
 
 ## UC22.6
 
@@ -1183,13 +1339,19 @@ Agent-settled (induced), cyber-sdd#304 F73: a use case extension does not take i
 
 Agent-settled (induced), cyber-sdd#304 F81: the outcome is stated in the extension's own text. Updated through the command: text; added sdd.from cyber-sdd#304 F81.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F108; removed sdd.from cyber-sdd#304 F73; removed sdd.from cyber-sdd#304 F81; added sdd.decided-by cyber-sdd#289 F108; added sdd.decided-by cyber-sdd#304 F73; added sdd.decided-by cyber-sdd#304 F81.
+
 ## UC23.7
 
 An agent placed this (induced), as a subagent, as a failure path of UC23, on cyber-sdd#289 F108: a part the caller names names nothing.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F108; added sdd.decided-by cyber-sdd#289 F108.
+
 ## UC23.8
 
 An agent placed this (induced), as a subagent, as a failure path of UC23, on cyber-sdd#289 F108: a reference leaving the named part resolves against the whole set.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F108; added sdd.decided-by cyber-sdd#289 F108.
 
 ## UC25
 
@@ -1231,11 +1393,23 @@ Agent-settled (induced), cyber-sdd#304 F75 (unit 7 command names): the built nam
 
 Agent-settled (induced), cyber-sdd#304 F79: the section is an input of the move, so R540 reads it from the Inputs. Updated through the command: text; added sdd.from R540; added sdd.from cyber-sdd#304 F79.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F105; added sdd.decided-by cyber-sdd#289 F105.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F105; removed sdd.from cyber-sdd#289 Q315 O565; removed sdd.from cyber-sdd#289 F221; added sdd.decided-by cyber-sdd#289 F105; added sdd.decided-by cyber-sdd#289 Q315; added sdd.decided-by cyber-sdd#289 O565; added sdd.decided-by cyber-sdd#289 F221.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F105; removed sdd.from cyber-sdd#289 Q265 O454; removed sdd.from cyber-sdd#289 Q274 O473; removed sdd.from cyber-sdd#304 F75; added sdd.decided-by cyber-sdd#289 F105; added sdd.decided-by cyber-sdd#289 Q265; added sdd.decided-by cyber-sdd#289 O454; added sdd.decided-by cyber-sdd#289 Q274; added sdd.decided-by cyber-sdd#289 O473; added sdd.decided-by cyber-sdd#304 F75.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F105; removed sdd.from cyber-sdd#289 F256; removed sdd.from cyber-sdd#304 F79; added sdd.decided-by cyber-sdd#289 F105; added sdd.decided-by cyber-sdd#289 F256; added sdd.decided-by cyber-sdd#304 F79.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F105; removed sdd.from cyber-sdd#289 F122; removed sdd.from cyber-sdd#289 Q278 O484; removed sdd.from cyber-sdd#289 F162; removed sdd.from cyber-sdd#289 F172; removed sdd.from cyber-sdd#289 Q340 O615; removed sdd.from cyber-sdd#289 F210; removed sdd.from cyber-sdd#289 F214; removed sdd.from cyber-sdd#289 Q353 O643; removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q401 O745; removed sdd.from cyber-sdd#289 Q396 O744; added sdd.decided-by cyber-sdd#289 F105; added sdd.decided-by cyber-sdd#289 F122; added sdd.decided-by cyber-sdd#289 Q278; added sdd.decided-by cyber-sdd#289 O484; added sdd.decided-by cyber-sdd#289 F162; added sdd.decided-by cyber-sdd#289 F172; added sdd.decided-by cyber-sdd#289 Q340; added sdd.decided-by cyber-sdd#289 O615; added sdd.decided-by cyber-sdd#289 F210; added sdd.decided-by cyber-sdd#289 F214; added sdd.decided-by cyber-sdd#289 Q353; added sdd.decided-by cyber-sdd#289 O643; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q401; added sdd.decided-by cyber-sdd#289 O745; added sdd.decided-by cyber-sdd#289 Q396; added sdd.decided-by cyber-sdd#289 O744.
+
 ## UC25.1
 
 An agent placed this (induced), as a subagent, as a failure path of UC25, on cyber-sdd#289 F105.
 
 Council 2026-12-19, cyber-sdd#289 Q278 O484. An agent revised this (induced), as a subagent: a destination that does not exist can be created first through the command (UC26).
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F105; removed sdd.from cyber-sdd#289 Q278 O484; added sdd.decided-by cyber-sdd#289 F105; added sdd.decided-by cyber-sdd#289 Q278; added sdd.decided-by cyber-sdd#289 O484.
 
 ## UC25.2
 
@@ -1251,13 +1425,19 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q340 O615.
 
 Council 2026-12-19, cyber-sdd#289 F221, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: the refusal is for a design spec's statement, since a functional spec's statement now moves to another functional spec (UC25.8), and a move between a design spec and a functional spec is refused as UC25.9 says. It stays approved: for a design spec's statement it refuses the same moves as before.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F105; removed sdd.from cyber-sdd#289 Q315 O565; removed sdd.from cyber-sdd#289 Q340 O615; removed sdd.from cyber-sdd#289 F221; added sdd.decided-by cyber-sdd#289 F105; added sdd.decided-by cyber-sdd#289 Q315; added sdd.decided-by cyber-sdd#289 O565; added sdd.decided-by cyber-sdd#289 Q340; added sdd.decided-by cyber-sdd#289 O615; added sdd.decided-by cyber-sdd#289 F221.
+
 ## UC25.3
 
 An agent placed this (induced), as a subagent, as a failure path of UC25, on cyber-sdd#289 F105, and F109.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F105; removed sdd.from cyber-sdd#289 F109; added sdd.decided-by cyber-sdd#289 F105; added sdd.decided-by cyber-sdd#289 F109.
+
 ## UC25.4
 
 An agent placed this (induced), as a subagent, as a failure path of UC25, on cyber-sdd#289 F105.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F105; added sdd.decided-by cyber-sdd#289 F105.
 
 ## R345
 
@@ -1270,6 +1450,8 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q302 O534.
 Council 2026-12-19, cyber-sdd#289 Q321 O578, on cyber-sdd#289 F178: "that's refers to migrating from the old format to the new format. leave it as is right now." and "q321: ok". This stays as it is, "the migration" being the one-time migration from the old spec format to the new. O577 was not chosen. The rule that the writers create, remove, move, and rename spec files only through the commands is R442 (cyber-sdd#289 F186), and the inline reason cyber-sdd#289 F187 names in this statement is left in place, since the Council said to leave it as it is.
 
 Council 2026-12-19, cyber-sdd#289 Q344, on cyber-sdd#289 F218, the Council's words: "q344: reference to the actual file and ID. create one as needed." An agent revised this, as a subagent: "the migration" now names what it meant, the one-time migration from the old spec format to the new (cyber-sdd#289 Q321 O578), and cites it by its file and ID, `../../../src/spec/migrate.spec.md#E1` (the migration rewrites every statement line of every spec file under the root in one pass), which is also added to its sources. The rule is unchanged, so it stays approved (Approved by the Council 2026-12-19, cyber-sdd#289 Q302 O534). O625 and O626 were superseded by the Council's own answer.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F104; removed sdd.from cyber-sdd#289 Q302 O534; removed sdd.from cyber-sdd#289 F170; removed sdd.from cyber-sdd#289 Q344; added sdd.decided-by cyber-sdd#289 F104; added sdd.decided-by cyber-sdd#289 Q302; added sdd.decided-by cyber-sdd#289 O534; added sdd.decided-by cyber-sdd#289 F170; added sdd.decided-by cyber-sdd#289 Q344.
 
 ## R348
 
@@ -1285,11 +1467,15 @@ Agent-settled (induced), cyber-sdd#304 F73 (unit 7i F1): the no-effect outcome i
 
 Agent-settled (induced), cyber-sdd#304 F81: the outcome is stated in the criterion's own text. Updated through the command: text; added sdd.from cyber-sdd#304 F81.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F108; removed sdd.from cyber-sdd#289 Q350 O637; removed sdd.from cyber-sdd#289 F250; removed sdd.from cyber-sdd#289 F251; removed sdd.from cyber-sdd#304 F38; removed sdd.from cyber-sdd#304 F73; removed sdd.from cyber-sdd#304 F81; added sdd.decided-by cyber-sdd#289 F108; added sdd.decided-by cyber-sdd#289 Q350; added sdd.decided-by cyber-sdd#289 O637; added sdd.decided-by cyber-sdd#289 F250; added sdd.decided-by cyber-sdd#289 F251; added sdd.decided-by cyber-sdd#304 F38; added sdd.decided-by cyber-sdd#304 F73; added sdd.decided-by cyber-sdd#304 F81.
+
 ## R349
 
 An agent placed this (induced), as a subagent, from UC21.6, to check G18, G20, on cyber-sdd#289 F108.
 
 Council 2026-12-19, cyber-sdd#289 Q285 O496, on cyber-sdd#289 F150: an agent merged R361 (a move, UC25.4) and R371 (a renumbering, UC22.7) into this one, as a subagent, and removed them. Every part was induced, so it stays (induced).
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F108; removed sdd.from cyber-sdd#289 F120; removed sdd.from cyber-sdd#289 F105; removed sdd.from cyber-sdd#289 Q285 O496; removed sdd.from cyber-sdd#289 F150; added sdd.decided-by cyber-sdd#289 F108; added sdd.decided-by cyber-sdd#289 F120; added sdd.decided-by cyber-sdd#289 F105; added sdd.decided-by cyber-sdd#289 Q285; added sdd.decided-by cyber-sdd#289 O496; added sdd.decided-by cyber-sdd#289 F150.
 
 ## R351
 
@@ -1309,9 +1495,13 @@ Council 2026-12-19, cyber-sdd#289 Q371 O674 and cyber-sdd#289 Q365 O663, the Cou
 
 Council 2026-12-20, cyber-sdd#304 Q22 O39, the Council's words: "q22: yes", to keeping the range gap rule. An agent revised this, as a subagent, settling judge finding cyber-sdd#304 F19 (R351 against R490): "still covers each ID inside it" became "spans it without covering or citing it", so the same ID written elsewhere in the list is no duplicate of the range. It stays approved.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q275 O475; removed sdd.from cyber-sdd#289 Q276 O479; removed sdd.from cyber-sdd#289 Q285 O496; removed sdd.from cyber-sdd#289 Q354 O645; removed sdd.from cyber-sdd#289 Q371 O674; removed sdd.from cyber-sdd#304 Q22 O39; added sdd.decided-by cyber-sdd#289 Q275; added sdd.decided-by cyber-sdd#289 O475; added sdd.decided-by cyber-sdd#289 Q276; added sdd.decided-by cyber-sdd#289 O479; added sdd.decided-by cyber-sdd#289 Q285; added sdd.decided-by cyber-sdd#289 O496; added sdd.decided-by cyber-sdd#289 Q354; added sdd.decided-by cyber-sdd#289 O645; added sdd.decided-by cyber-sdd#289 Q371; added sdd.decided-by cyber-sdd#289 O674; added sdd.decided-by cyber-sdd#304 Q22; added sdd.decided-by cyber-sdd#304 O39.
+
 ## R353
 
 An agent placed this (induced), as a subagent, from UC22.5, to check G18, G20, on cyber-sdd#289 F108.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F108; added sdd.decided-by cyber-sdd#289 F108.
 
 ## R354
 
@@ -1321,13 +1511,19 @@ Agent-settled (induced), cyber-sdd#304 F73 (unit 7i F1): the no-effect outcome i
 
 Agent-settled (induced), cyber-sdd#304 F81: the outcome is stated in the criterion's own text. Updated through the command: text; added sdd.from cyber-sdd#304 F81.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F108; removed sdd.from cyber-sdd#304 F73; removed sdd.from cyber-sdd#304 F81; added sdd.decided-by cyber-sdd#289 F108; added sdd.decided-by cyber-sdd#304 F73; added sdd.decided-by cyber-sdd#304 F81.
+
 ## R355
 
 An agent placed this (induced), as a subagent, from UC23.7, to check G19, on cyber-sdd#289 F108.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F108; added sdd.decided-by cyber-sdd#289 F108.
+
 ## R356
 
 An agent placed this (induced), as a subagent, from UC23.8, to check G19, on cyber-sdd#289 F108.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F108; added sdd.decided-by cyber-sdd#289 F108.
 
 ## R357
 
@@ -1351,6 +1547,8 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q340 O615.
 
 Council 2026-12-19, cyber-sdd#289 F222, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent split this, as a subagent, into one criterion for each behavior, with no change of meaning: this ID keeps the first, the statement in the destination with the destination's next ID and its old ID retired; R451 holds the bare citers in the source, R452 the citers that qualified it by the source spec, R453 the relative citers, R454 the moved statement's own references, and R455 the record paragraphs; the clause on its realization key, `verdicts.md` row, and test names, which said "as R376 says", is left to R376, which states it whole. Its `sdd.from` keeps the sources of this behavior, and each part cites the sources of its own. Each part stays approved, as this text was (cyber-sdd#289 Q340 O615). The root design spec's case (cyber-sdd#289 F214) and a `<key>#<ID>` citer (cyber-sdd#289 F219) are new: R457 and R456 hold them, induced.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F105; removed sdd.from cyber-sdd#289 Q315 O565; removed sdd.from cyber-sdd#289 Q340 O615; removed sdd.from cyber-sdd#289 F222; added sdd.decided-by cyber-sdd#289 F105; added sdd.decided-by cyber-sdd#289 Q315; added sdd.decided-by cyber-sdd#289 O565; added sdd.decided-by cyber-sdd#289 Q340; added sdd.decided-by cyber-sdd#289 O615; added sdd.decided-by cyber-sdd#289 F222.
+
 ## R359
 
 An agent placed this (induced), as a subagent, from UC25.2, to check G18, on cyber-sdd#289 F105.
@@ -1365,6 +1563,8 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q340 O615.
 
 Council 2026-12-19, cyber-sdd#289 F221, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: the refusal is for a move of a design spec's statement, since a functional spec's statement now moves to another functional spec (R458), and R459 refuses a move between a design spec and a functional spec. It stays approved: for a design spec's statement it refuses the same moves as before.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F105; removed sdd.from cyber-sdd#289 Q315 O565; removed sdd.from cyber-sdd#289 Q340 O615; removed sdd.from cyber-sdd#289 F221; added sdd.decided-by cyber-sdd#289 F105; added sdd.decided-by cyber-sdd#289 Q315; added sdd.decided-by cyber-sdd#289 O565; added sdd.decided-by cyber-sdd#289 Q340; added sdd.decided-by cyber-sdd#289 O615; added sdd.decided-by cyber-sdd#289 F221.
+
 ## N16
 
 An agent placed this (induced, assumed), as a subagent, from the dossier `.research/spec-integrity/conclusion.md` risk 1, on cyber-sdd#289 Q272 O469: flagging suspect citers is not handled, since the graph holds no history (N13).
@@ -1376,6 +1576,8 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q280.
 Council 2026-12-19, cyber-sdd#289 F204, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent rewrote, as a subagent, each research path item from `../../.research/spec-integrity/` to `../../../../../.research/spec-integrity/`, which resolves from the citing file's folder (`packages/cyber-sdd/.agents/spec/spec-integrity/`) to the repository root's `.research/spec-integrity/` (R435, cyber-sdd#289 Q331). It names the same file as before; text and state unchanged. Today's `validate` resolves a path item from the package root and reports it as no file; that is expected until the resolver changes.
 
 Council 2026-12-20, cyber-sdd#289 Q429 O811, the Council's words: "About R517 and Q433: for any relative path outside the project but within the repo, use URL is the right choice. But be aware that the URL may not be valid until the change is merged to the default branch." It scopes judge finding cyber-sdd#289 F291. An agent rewrote, as a subagent, the source `../../../../../.research/spec-integrity/conclusion.md`, which leaves the project, as its URL (R513, R517). It stays approved.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q280; removed sdd.from cyber-sdd#289 Q429 O811; added sdd.decided-by cyber-sdd#289 Q280; added sdd.decided-by cyber-sdd#289 Q429; added sdd.decided-by cyber-sdd#289 O811.
 
 ## R362
 
@@ -1393,6 +1595,8 @@ Council 2026-12-19, cyber-sdd#289 Q343 O622, on cyber-sdd#289 F215, the Council'
 
 Council 2026-12-20, cyber-sdd#289 Q429 O811, the Council's words: "About R517 and Q433: for any relative path outside the project but within the repo, use URL is the right choice. But be aware that the URL may not be valid until the change is merged to the default branch." It scopes judge finding cyber-sdd#289 F291. An agent rewrote, as a subagent, its sources in the repository's `.research/`, which leave the project, as their URLs (R513, R517). It stays approved.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q279; removed sdd.from cyber-sdd#289 Q429 O811; added sdd.decided-by cyber-sdd#289 Q279; added sdd.decided-by cyber-sdd#289 Q429; added sdd.decided-by cyber-sdd#289 O811.
+
 ## R363
 
 An agent placed this (induced), as a subagent, from UC23 and the dossier `.research/spec-integrity/conclusion.md` risk 3, to check G19, on cyber-sdd#289 Q272 O469.
@@ -1405,39 +1609,57 @@ An agent dropped from its `sdd.from`, as a subagent, on cyber-sdd#289 F167, the 
 
 An agent moved the inline reason out of this, as a subagent, on cyber-sdd#289 F187 (V8: rationale appears only as links), as cyber-sdd#289 Q279 (c) does for settled statements. The reason, now kept here: the check proposes no repair because the repair is the agent's judgment (N16). Every rule is kept; the state is unchanged.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q292 O512; removed sdd.from cyber-sdd#289 Q280; removed sdd.from cyber-sdd#289 F144; removed sdd.from cyber-sdd#289 F167; removed sdd.from cyber-sdd#289 F187; added sdd.decided-by cyber-sdd#289 Q292; added sdd.decided-by cyber-sdd#289 O512; added sdd.decided-by cyber-sdd#289 Q280; added sdd.decided-by cyber-sdd#289 F144; added sdd.decided-by cyber-sdd#289 F167; added sdd.decided-by cyber-sdd#289 F187.
+
 ## UC18.5
 
 An agent placed this (induced), as a subagent, as a failure path of UC18, on cyber-sdd#289 F124: another writer changed a file between the command's read and its write; the command writes nothing and names the file. R364 is the shared criterion.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F124; added sdd.decided-by cyber-sdd#289 F124.
 
 ## UC20.7
 
 An agent placed this (induced), as a subagent, as a failure path of UC20, on cyber-sdd#289 F124: another writer changed a file between the command's read and its write; the command writes nothing and names the file. R364 is the shared criterion.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F124; added sdd.decided-by cyber-sdd#289 F124.
+
 ## UC21.10
 
 An agent placed this (induced), as a subagent, as a failure path of UC21, on cyber-sdd#289 F124: another writer changed a file between the command's read and its write; the command writes nothing and names the file. R364 is the shared criterion.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F124; added sdd.decided-by cyber-sdd#289 F124.
 
 ## UC22.9
 
 An agent placed this (induced), as a subagent, as a failure path of UC22, on cyber-sdd#289 F124: another writer changed a file between the command's read and its write; the command writes nothing and names the file. R364 is the shared criterion.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F124; added sdd.decided-by cyber-sdd#289 F124.
+
 ## UC25.5
 
 An agent placed this (induced), as a subagent, as a failure path of UC25, on cyber-sdd#289 F124: another writer changed a file between the command's read and its write; the command writes nothing and names the file. R364 is the shared criterion.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F124; added sdd.decided-by cyber-sdd#289 F124.
 
 ## UC26.4
 
 An agent placed this (induced), as a subagent, as a failure path of UC26, on cyber-sdd#289 F124: another writer changed a file between the command's read and its write; the command writes nothing and names the file. R364 is the shared criterion.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F124; added sdd.decided-by cyber-sdd#289 F124.
+
 ## UC27.3
 
 An agent placed this (induced), as a subagent, as a failure path of UC27, on cyber-sdd#289 F124: another writer changed a file between the command's read and its write; the command writes nothing and names the file. R364 is the shared criterion.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F124; added sdd.decided-by cyber-sdd#289 F124.
 
 ## UC19.3
 
 An agent placed this (induced), as a subagent, as a failure path of UC19, on cyber-sdd#289 F126: a cited item that does not resolve is shown as unresolved with its cause, and the read does not fail.
 
 On judge finding cyber-sdd#304 F11 (round 23, on 3370d302), settled by the agent. An agent revised this, as a subagent: a wildcard where V5 allows it is shown as a placeholder, not as unresolved, as UC24.36 and R530 hold that it has no edge and no resolution to show. It stays induced.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F126; removed sdd.from cyber-sdd#304 F11; added sdd.decided-by cyber-sdd#289 F126; added sdd.decided-by cyber-sdd#304 F11.
 
 ## UC21.9
 
@@ -1463,9 +1685,13 @@ Council 2026-12-20, cyber-sdd#289 Q454 O871, which settles judge finding cyber-s
 
 Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F123; removed sdd.from cyber-sdd#289 Q350 O637; removed sdd.from cyber-sdd#289 F230; removed sdd.from cyber-sdd#289 Q352 O641; removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q372 O682; removed sdd.from cyber-sdd#289 Q396 O744; added sdd.decided-by cyber-sdd#289 F123; added sdd.decided-by cyber-sdd#289 Q350; added sdd.decided-by cyber-sdd#289 O637; added sdd.decided-by cyber-sdd#289 F230; added sdd.decided-by cyber-sdd#289 Q352; added sdd.decided-by cyber-sdd#289 O641; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q372; added sdd.decided-by cyber-sdd#289 O682; added sdd.decided-by cyber-sdd#289 Q396; added sdd.decided-by cyber-sdd#289 O744.
+
 ## UC22.7
 
 An agent placed this (induced), as a subagent, as a failure path of UC22, on cyber-sdd#289 F120: it mirrors UC21.6 and UC25.4.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F120; added sdd.decided-by cyber-sdd#289 F120.
 
 ## UC22.8
 
@@ -1481,9 +1707,13 @@ Council 2026-12-19, cyber-sdd#289 Q359, the Council's words: "use `..`. It's loc
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q276 O479, Q359.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q276 O479; removed sdd.from cyber-sdd#289 Q284 O494; removed sdd.from cyber-sdd#289 Q359; added sdd.decided-by cyber-sdd#289 Q276; added sdd.decided-by cyber-sdd#289 O479; added sdd.decided-by cyber-sdd#289 Q284; added sdd.decided-by cyber-sdd#289 O494; added sdd.decided-by cyber-sdd#289 Q359.
+
 ## UC23.9
 
 An agent placed this (induced), as a subagent, as a failure path of UC23, on cyber-sdd#289 F125.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F125; added sdd.decided-by cyber-sdd#289 F125.
 
 ## UC23.10
 
@@ -1513,9 +1743,13 @@ Judge finding cyber-sdd#304 F44, settled by the agent. An agent revised this, as
 
 Judge finding cyber-sdd#304 F50, settled by the agent. An agent revised this, as a subagent: the sentence about a duplicate now says what R374 says, that an ID inside a range the file does not declare duplicates nothing, in place of a rule that contradicted the non-ID duplicates.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F123; removed sdd.from cyber-sdd#289 Q350 O637; removed sdd.from cyber-sdd#289 F229; removed sdd.from cyber-sdd#289 Q354 O645; removed sdd.from cyber-sdd#289 Q359; removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q371 O674; removed sdd.from cyber-sdd#289 Q366 O664; removed sdd.from cyber-sdd#289 Q396 O744; removed sdd.from cyber-sdd#289 Q404 O757; removed sdd.from cyber-sdd#304 Q14 O36; added sdd.decided-by cyber-sdd#289 F123; added sdd.decided-by cyber-sdd#289 Q350; added sdd.decided-by cyber-sdd#289 O637; added sdd.decided-by cyber-sdd#289 F229; added sdd.decided-by cyber-sdd#289 Q354; added sdd.decided-by cyber-sdd#289 O645; added sdd.decided-by cyber-sdd#289 Q359; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q371; added sdd.decided-by cyber-sdd#289 O674; added sdd.decided-by cyber-sdd#289 Q366; added sdd.decided-by cyber-sdd#289 O664; added sdd.decided-by cyber-sdd#289 Q396; added sdd.decided-by cyber-sdd#289 O744; added sdd.decided-by cyber-sdd#289 Q404; added sdd.decided-by cyber-sdd#289 O757; added sdd.decided-by cyber-sdd#304 Q14; added sdd.decided-by cyber-sdd#304 O36.
+
 ## UC23.11
 
 An agent placed this (induced), as a subagent, as a failure path of UC23, on cyber-sdd#289 Q278 O484: the check covers the references outside the spec files that the commands rewrite.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q278 O484; added sdd.decided-by cyber-sdd#289 Q278; added sdd.decided-by cyber-sdd#289 O484.
 
 ## UC26
 
@@ -1543,17 +1777,33 @@ Agent-settled (induced), cyber-sdd#304 F65 (unit 7e F2): the input with neither 
 
 Agent-settled (induced), cyber-sdd#304 F79: the no-name, no-parent case is for a design spec. Updated through the command: text; added sdd.from cyber-sdd#304 F79.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q278 O484; removed sdd.from cyber-sdd#289 Q282 O490; added sdd.decided-by cyber-sdd#289 Q278; added sdd.decided-by cyber-sdd#289 O484; added sdd.decided-by cyber-sdd#289 Q282; added sdd.decided-by cyber-sdd#289 O490.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q278 O484; removed sdd.from cyber-sdd#289 Q282 O490; removed sdd.from cyber-sdd#289 F145; removed sdd.from Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q278; added sdd.decided-by cyber-sdd#289 O484; added sdd.decided-by cyber-sdd#289 Q282; added sdd.decided-by cyber-sdd#289 O490; added sdd.decided-by cyber-sdd#289 F145; added sdd.decided-by Council 2026-12-19.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q278 O484; removed sdd.from cyber-sdd#289 Q265 O454; removed sdd.from cyber-sdd#304 F75; added sdd.decided-by cyber-sdd#289 Q278; added sdd.decided-by cyber-sdd#289 O484; added sdd.decided-by cyber-sdd#289 Q265; added sdd.decided-by cyber-sdd#289 O454; added sdd.decided-by cyber-sdd#304 F75.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q278 O484; removed sdd.from cyber-sdd#289 Q282 O490; removed sdd.from cyber-sdd#289 Q313 O562; removed sdd.from cyber-sdd#289 Q336 O610; removed sdd.from cyber-sdd#304 Q4 O9; removed sdd.from cyber-sdd#304 F65; removed sdd.from cyber-sdd#304 F79; added sdd.decided-by cyber-sdd#289 Q278; added sdd.decided-by cyber-sdd#289 O484; added sdd.decided-by cyber-sdd#289 Q282; added sdd.decided-by cyber-sdd#289 O490; added sdd.decided-by cyber-sdd#289 Q313; added sdd.decided-by cyber-sdd#289 O562; added sdd.decided-by cyber-sdd#289 Q336; added sdd.decided-by cyber-sdd#289 O610; added sdd.decided-by cyber-sdd#304 Q4; added sdd.decided-by cyber-sdd#304 O9; added sdd.decided-by cyber-sdd#304 F65; added sdd.decided-by cyber-sdd#304 F79.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q278 O484; removed sdd.from cyber-sdd#289 Q281 O488; removed sdd.from cyber-sdd#289 Q282 O490; removed sdd.from cyber-sdd#289 Q336 O610; removed sdd.from cyber-sdd#289 Q449 O857; added sdd.decided-by cyber-sdd#289 Q278; added sdd.decided-by cyber-sdd#289 O484; added sdd.decided-by cyber-sdd#289 Q281; added sdd.decided-by cyber-sdd#289 O488; added sdd.decided-by cyber-sdd#289 Q282; added sdd.decided-by cyber-sdd#289 O490; added sdd.decided-by cyber-sdd#289 Q336; added sdd.decided-by cyber-sdd#289 O610; added sdd.decided-by cyber-sdd#289 Q449; added sdd.decided-by cyber-sdd#289 O857.
+
 ## UC26.1
 
 An agent placed this (induced), as a subagent, as a failure path of UC26, on cyber-sdd#289 Q278 O484: the file or folder exists.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q278 O484; added sdd.decided-by cyber-sdd#289 Q278; added sdd.decided-by cyber-sdd#289 O484.
 
 ## UC26.2
 
 An agent placed this (induced), as a subagent, as a failure path of UC26, on cyber-sdd#289 Q278 O484: the parent does not exist.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q278 O484; added sdd.decided-by cyber-sdd#289 Q278; added sdd.decided-by cyber-sdd#289 O484.
+
 ## UC26.3
 
 An agent placed this (induced), as a subagent, as a failure path of UC26, on cyber-sdd#289 Q278 O484: the name is a delivery or a layer, which V13 forbids.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q278 O484; added sdd.decided-by cyber-sdd#289 Q278; added sdd.decided-by cyber-sdd#289 O484.
 
 ## UC27
 
@@ -1569,9 +1819,21 @@ On judge finding cyber-sdd#289 F309 (round 21, on 2507fbf3), settled by the agen
 
 Agent-settled (induced), cyber-sdd#304 F75 (unit 7 command names): the built names of the entry points; `sdd` stays the eventual name (cyber-sdd#305). Updated through the command: text; added sdd.from cyber-sdd#304 F75.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q278 O484; added sdd.decided-by cyber-sdd#289 Q278; added sdd.decided-by cyber-sdd#289 O484.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q278 O484; added sdd.decided-by cyber-sdd#289 Q278; added sdd.decided-by cyber-sdd#289 O484.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q278 O484; removed sdd.from cyber-sdd#289 Q265 O454; removed sdd.from cyber-sdd#304 F75; added sdd.decided-by cyber-sdd#289 Q278; added sdd.decided-by cyber-sdd#289 O484; added sdd.decided-by cyber-sdd#289 Q265; added sdd.decided-by cyber-sdd#289 O454; added sdd.decided-by cyber-sdd#304 F75.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q278 O484; added sdd.decided-by cyber-sdd#289 Q278; added sdd.decided-by cyber-sdd#289 O484.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q278 O484; removed sdd.from cyber-sdd#289 Q288 O502; removed sdd.from cyber-sdd#289 Q386 O708; removed sdd.from cyber-sdd#289 F309; added sdd.decided-by cyber-sdd#289 Q278; added sdd.decided-by cyber-sdd#289 O484; added sdd.decided-by cyber-sdd#289 Q288; added sdd.decided-by cyber-sdd#289 O502; added sdd.decided-by cyber-sdd#289 Q386; added sdd.decided-by cyber-sdd#289 O708; added sdd.decided-by cyber-sdd#289 F309.
+
 ## UC27.1
 
 An agent placed this (induced), as a subagent, as a failure path of UC27, on cyber-sdd#289 Q278 O484.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q278 O484; added sdd.decided-by cyber-sdd#289 Q278; added sdd.decided-by cyber-sdd#289 O484.
 
 ## UC27.2
 
@@ -1589,6 +1851,8 @@ On judge finding cyber-sdd#289 F309 (round 21, on 2507fbf3), settled by the agen
 
 On judge finding cyber-sdd#304 F10 (round 23, on 3370d302), settled by the agent. An agent revised this, as a subagent: an item in the annotation of a realization's edge line, outside the records removed with the file, is among the citations that block a file's removal. It stays approved.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q278 O484; removed sdd.from cyber-sdd#289 Q288 O502; removed sdd.from cyber-sdd#289 Q386 O708; removed sdd.from cyber-sdd#289 F274; removed sdd.from cyber-sdd#289 F309; removed sdd.from cyber-sdd#304 F10; added sdd.decided-by cyber-sdd#289 Q278; added sdd.decided-by cyber-sdd#289 O484; added sdd.decided-by cyber-sdd#289 Q288; added sdd.decided-by cyber-sdd#289 O502; added sdd.decided-by cyber-sdd#289 Q386; added sdd.decided-by cyber-sdd#289 O708; added sdd.decided-by cyber-sdd#289 F274; added sdd.decided-by cyber-sdd#289 F309; added sdd.decided-by cyber-sdd#304 F10.
+
 ## R364
 
 An agent placed this (induced), as a subagent, from UC18.5, UC20.7, UC21.10, UC22.9, UC25.5, UC26.4, UC27.3, to check G18, on cyber-sdd#289 F124.
@@ -1603,6 +1867,8 @@ Council 2026-12-19, cyber-sdd#289 F220, on the Council's instruction of 2026-12-
 
 Council 2026-12-19, cyber-sdd#289 Q354 O645, the Council's words: "failure. `check` is using the parser, which is about validating the syntax. The linter/formatter should update the list to remove the duplicate. This includes range form `A1-A5, A3` -> `A1-A5`, `A1-A5, A6` -> `A1-A6`." Read as: a duplicate in a reference list fails the check as a failure of its own kind, an ID a range of the list already covers among them; a format command drops each duplicate and merges an adjacent ID into its range (UC33), written `..` (cyber-sdd#289 Q359). An agent added UC33.6 to its `sdd.from`, as a subagent: the format command is a command it covers. Text and state unchanged.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F124; removed sdd.from cyber-sdd#289 F220; added sdd.decided-by cyber-sdd#289 F124; added sdd.decided-by cyber-sdd#289 F220.
+
 ## R365
 
 An agent placed this (induced), as a subagent, from UC18, to check G18, G17, on cyber-sdd#289 F129: the next-ID rule for a functional spec, as `E`.
@@ -1613,11 +1879,15 @@ Council 2026-12-19, cyber-sdd#289 F205, on the Council's instruction of 2026-12-
 
 Judge round 29 finding cyber-sdd#304 F41, settled by the agent. An agent revised this, as a subagent: the same rule for a functional spec: a prefix that is itself an ID gives the next extension of it, as `src/spec/ids.spec.md` E6 says. It stays induced.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F129; removed sdd.from cyber-sdd#289 F161; removed sdd.from cyber-sdd#304 F41; added sdd.decided-by cyber-sdd#289 F129; added sdd.decided-by cyber-sdd#289 F161; added sdd.decided-by cyber-sdd#304 F41.
+
 ## R366
 
 An agent placed this (induced), as a subagent, from UC19.3, to check G17, G22, on cyber-sdd#289 F126.
 
 On judge finding cyber-sdd#304 F11 (round 23, on 3370d302), settled by the agent. An agent revised this, as a subagent: a wildcard where V5 allows it is shown as a placeholder, not as unresolved (R530). It stays induced.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F126; removed sdd.from cyber-sdd#304 F11; added sdd.decided-by cyber-sdd#289 F126; added sdd.decided-by cyber-sdd#304 F11.
 
 ## R367
 
@@ -1643,6 +1913,8 @@ Council 2026-12-20, cyber-sdd#289 Q454 O871, which settles judge finding cyber-s
 
 Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F123; removed sdd.from cyber-sdd#289 Q350 O637; removed sdd.from cyber-sdd#289 F230; removed sdd.from cyber-sdd#289 Q352 O641; removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q372 O682; removed sdd.from cyber-sdd#289 Q396 O744; added sdd.decided-by cyber-sdd#289 F123; added sdd.decided-by cyber-sdd#289 Q350; added sdd.decided-by cyber-sdd#289 O637; added sdd.decided-by cyber-sdd#289 F230; added sdd.decided-by cyber-sdd#289 Q352; added sdd.decided-by cyber-sdd#289 O641; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q372; added sdd.decided-by cyber-sdd#289 O682; added sdd.decided-by cyber-sdd#289 Q396; added sdd.decided-by cyber-sdd#289 O744.
+
 ## R369
 
 An agent placed this (induced), as a subagent, from UC21, to check G18, G20, G22, on cyber-sdd#289 Q278 O484.
@@ -1659,6 +1931,8 @@ On judge finding cyber-sdd#304 F10 (round 23, on 3370d302), settled by the agent
 
 Agent-settled (induced), cyber-sdd#304 F88: cyber-sdd#304 F88 (cold judge on commit 063dfa19): the statement's own verdicts rows are those R536 says, which may be several; the text is otherwise as the Council approved it, and it is now induced because an agent changed it, so the Council may restore it. Updated through the command: state approved to induced; text; added sdd.from R536; added sdd.from cyber-sdd#304 F88.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q278 O484; removed sdd.from cyber-sdd#289 Q352 O641; removed sdd.from cyber-sdd#304 F10; removed sdd.from cyber-sdd#304 F88; added sdd.decided-by cyber-sdd#289 Q278; added sdd.decided-by cyber-sdd#289 O484; added sdd.decided-by cyber-sdd#289 Q352; added sdd.decided-by cyber-sdd#289 O641; added sdd.decided-by cyber-sdd#304 F10; added sdd.decided-by cyber-sdd#304 F88.
+
 ## R370
 
 An agent placed this (induced), as a subagent, from UC22, to check G18, G20, G22, on cyber-sdd#289 Q278 O484.
@@ -1671,9 +1945,13 @@ On cyber-sdd#289 F253, on the Council's instruction of 2026-12-19, "go fix all t
 
 Council 2026-12-19, cyber-sdd#289 Q402 O747, the Council's words: "q402 q403: ok.": a realization declares `implements: spec: ./spec.md`, and its bare IDs name that spec's items. An agent revised this, as a subagent: a realization key is named by what it is, a criterion heading and an Untraced line, since its form no longer holds a path (R505).
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q278 O484; removed sdd.from cyber-sdd#289 F253; added sdd.decided-by cyber-sdd#289 Q278; added sdd.decided-by cyber-sdd#289 O484; added sdd.decided-by cyber-sdd#289 F253.
+
 ## R373
 
 An agent placed this (induced), as a subagent, from UC23.9, to check G19, on cyber-sdd#289 F125.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F125; added sdd.decided-by cyber-sdd#289 F125.
 
 ## R374
 
@@ -1703,11 +1981,15 @@ Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`
 
 Council 2026-12-20, cyber-sdd#304 Q22 O39, the Council's words: "q22: yes", to keeping the range gap rule. An agent revised this, as a subagent, settling judge finding cyber-sdd#304 F19: an ID inside a range that the file does not declare, a removed one among them, is covered by nothing, so nothing duplicates there; two ranges overlapping only at such an ID have nothing in common. It stays approved.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F123; removed sdd.from cyber-sdd#289 Q286 O498; removed sdd.from cyber-sdd#289 Q350 O637; removed sdd.from cyber-sdd#289 F229; removed sdd.from cyber-sdd#289 Q354 O645; removed sdd.from cyber-sdd#289 Q359; removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q371 O674; removed sdd.from cyber-sdd#289 Q366 O664; removed sdd.from cyber-sdd#289 Q396 O744; removed sdd.from cyber-sdd#289 Q404 O757; removed sdd.from cyber-sdd#304 Q14 O36; removed sdd.from cyber-sdd#304 Q22 O39; added sdd.decided-by cyber-sdd#289 F123; added sdd.decided-by cyber-sdd#289 Q286; added sdd.decided-by cyber-sdd#289 O498; added sdd.decided-by cyber-sdd#289 Q350; added sdd.decided-by cyber-sdd#289 O637; added sdd.decided-by cyber-sdd#289 F229; added sdd.decided-by cyber-sdd#289 Q354; added sdd.decided-by cyber-sdd#289 O645; added sdd.decided-by cyber-sdd#289 Q359; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q371; added sdd.decided-by cyber-sdd#289 O674; added sdd.decided-by cyber-sdd#289 Q366; added sdd.decided-by cyber-sdd#289 O664; added sdd.decided-by cyber-sdd#289 Q396; added sdd.decided-by cyber-sdd#289 O744; added sdd.decided-by cyber-sdd#289 Q404; added sdd.decided-by cyber-sdd#289 O757; added sdd.decided-by cyber-sdd#304 Q14; added sdd.decided-by cyber-sdd#304 O36; added sdd.decided-by cyber-sdd#304 Q22; added sdd.decided-by cyber-sdd#304 O39.
+
 ## R375
 
 An agent placed this (induced), as a subagent, from UC23.11, to check G19, G22, on cyber-sdd#289 Q278 O484.
 
 Council 2026-12-19, cyber-sdd#289 F217, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this (induced), as a subagent, to agree with R450: "a `verdicts.md` row" reads "a row of a verdict record (a design spec's `verdicts.md` or a functional spec's `<name>.verdicts.md`, resolved as R450 says)".
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q278 O484; removed sdd.from cyber-sdd#289 F217; added sdd.decided-by cyber-sdd#289 Q278; added sdd.decided-by cyber-sdd#289 O484; added sdd.decided-by cyber-sdd#289 F217.
 
 ## R376
 
@@ -1727,6 +2009,8 @@ Council 2026-12-19, cyber-sdd#289 Q346 O629, the Council's words: "o629: kinda a
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q346 O629.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q278 O484; removed sdd.from cyber-sdd#289 Q315 O565; removed sdd.from cyber-sdd#289 Q340 O615; removed sdd.from cyber-sdd#289 Q346 O629; added sdd.decided-by cyber-sdd#289 Q278; added sdd.decided-by cyber-sdd#289 O484; added sdd.decided-by cyber-sdd#289 Q315; added sdd.decided-by cyber-sdd#289 O565; added sdd.decided-by cyber-sdd#289 Q340; added sdd.decided-by cyber-sdd#289 O615; added sdd.decided-by cyber-sdd#289 Q346; added sdd.decided-by cyber-sdd#289 O629.
+
 ## R377
 
 An agent placed this (induced), as a subagent, from UC26, to check G18, G22, on cyber-sdd#289 Q278 O484.
@@ -1739,19 +2023,27 @@ Council 2026-12-19, the Council's words: "We should make one more rename, changi
 
 Council 2026-12-20, cyber-sdd#289 Q449 O857, on judge finding cyber-sdd#289 F297, the Council's words: "ok", to the recommendation O857. An agent revised this, as a subagent: the command adds no entry for a child's parent, which is added as R473 says when something first cites it (R509).
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q278 O484; removed sdd.from cyber-sdd#289 Q281 O488; removed sdd.from cyber-sdd#289 F138; removed sdd.from cyber-sdd#289 Q282 O490; removed sdd.from cyber-sdd#289 F145; removed sdd.from cyber-sdd#289 Q336 O610; removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q449 O857; added sdd.decided-by cyber-sdd#289 Q278; added sdd.decided-by cyber-sdd#289 O484; added sdd.decided-by cyber-sdd#289 Q281; added sdd.decided-by cyber-sdd#289 O488; added sdd.decided-by cyber-sdd#289 F138; added sdd.decided-by cyber-sdd#289 Q282; added sdd.decided-by cyber-sdd#289 O490; added sdd.decided-by cyber-sdd#289 F145; added sdd.decided-by cyber-sdd#289 Q336; added sdd.decided-by cyber-sdd#289 O610; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q449; added sdd.decided-by cyber-sdd#289 O857.
+
 ## R378
 
 An agent placed this (induced), as a subagent, from UC26.1, to check G18, on cyber-sdd#289 Q278 O484.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q278 O484; added sdd.decided-by cyber-sdd#289 Q278; added sdd.decided-by cyber-sdd#289 O484.
+
 ## R379
 
 An agent placed this (induced), as a subagent, from UC26.2, to check G18, on cyber-sdd#289 Q278 O484.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q278 O484; added sdd.decided-by cyber-sdd#289 Q278; added sdd.decided-by cyber-sdd#289 O484.
 
 ## R380
 
 An agent placed this (induced), as a subagent, from UC26.3, to check G18, on cyber-sdd#289 Q278 O484.
 
 Council 2026-12-19, cyber-sdd#289 Q313 O562: "split is a must. That's why we talk about scope." and "yes, the split needs to be taken cared by the cli, so that reference can be updated. Essentially we are bulding an editor. just like vscode, if you move a file, the import statements in other files need to be updated." Read as: design specs may nest to any depth under the project, a design spec may have children of its own, and the commands, the check, and the spec's validation handle the nested tree; the command line is an editor, and every structural change (a statement moved, a spec file or folder created, moved, or renamed) rewrites every reference that names what moved, as an editor updates imports. cyber-sdd#289 Q301 O532's split stands. O559 (do not split), O560 (sibling folders), and O561 (change the tools before the build) were not chosen. An agent revised this (induced), as a subagent: the refusal also covers moving or renaming a design spec to a folder name that is that of a delivery or a layer (UC30.4).
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q278 O484; added sdd.decided-by cyber-sdd#289 Q278; added sdd.decided-by cyber-sdd#289 O484.
 
 ## R381
 
@@ -1762,6 +2054,8 @@ Council 2026-12-19, cyber-sdd#289 Q288 O502: removing a spec file also removes i
 Council 2026-12-19, cyber-sdd#289 Q386 O708, the Council's words: "O708 yes. But we probably need the same `to-be-removed` approach so that the agent can make the necessary adjustments." An agent revised this, as a subagent: no `implements:` or `imports:` entry names the removed file afterwards (R495).
 
 On judge finding cyber-sdd#289 F309 (round 21, on 2507fbf3), settled by the agent, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: a `sources:` entry that names the file is handled as an `implements:` or `imports:` entry is (R494, R495).
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q278 O484; removed sdd.from cyber-sdd#289 Q288 O502; removed sdd.from cyber-sdd#289 Q386 O708; removed sdd.from cyber-sdd#289 F309; added sdd.decided-by cyber-sdd#289 Q278; added sdd.decided-by cyber-sdd#289 O484; added sdd.decided-by cyber-sdd#289 Q288; added sdd.decided-by cyber-sdd#289 O502; added sdd.decided-by cyber-sdd#289 Q386; added sdd.decided-by cyber-sdd#289 O708; added sdd.decided-by cyber-sdd#289 F309.
 
 ## R383
 
@@ -1779,6 +2073,8 @@ On judge finding cyber-sdd#289 F309 (round 21, on 2507fbf3), settled by the agen
 
 On judge finding cyber-sdd#304 F10 (round 23, on 3370d302), settled by the agent. An agent revised this, as a subagent: an item in the annotation of a realization's edge line, outside the records removed with the file, is among the citations that block a file's removal. It stays approved.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q278 O484; removed sdd.from cyber-sdd#289 Q288 O502; removed sdd.from cyber-sdd#289 F151; removed sdd.from cyber-sdd#289 Q386 O708; removed sdd.from cyber-sdd#289 F274; removed sdd.from cyber-sdd#289 F309; removed sdd.from cyber-sdd#304 F10; added sdd.decided-by cyber-sdd#289 Q278; added sdd.decided-by cyber-sdd#289 O484; added sdd.decided-by cyber-sdd#289 Q288; added sdd.decided-by cyber-sdd#289 O502; added sdd.decided-by cyber-sdd#289 F151; added sdd.decided-by cyber-sdd#289 Q386; added sdd.decided-by cyber-sdd#289 O708; added sdd.decided-by cyber-sdd#289 F274; added sdd.decided-by cyber-sdd#289 F309; added sdd.decided-by cyber-sdd#304 F10.
+
 ## N17
 
 Council 2026-12-19, cyber-sdd#289 Q283 O492, on cyber-sdd#289 F147: G22's later increments are outside this spec's criteria. An agent placed this, as a subagent, listing every remaining reference kind: edge-legend cites, qualified IDs in prose, bare IDs in prose, file links, and decision IDs.
@@ -1795,11 +2091,15 @@ Council 2026-12-19, cyber-sdd#289 Q404 O757, the Council's words: "We should wor
 
 Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "`implements` and `sources` are just references used for specific purposes. The syntax should support all format (unless it doesn't make sense for a specific case)." and "q432: o816." An agent revised this, as a subagent: a spec file's `sources:` paths are among the file links the commands keep current. It stays approved.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q283 O492; removed sdd.from cyber-sdd#289 F147; removed sdd.from cyber-sdd#289 Q317; removed sdd.from cyber-sdd#289 F175; removed sdd.from cyber-sdd#289 Q388 O715; removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q404 O757; removed sdd.from cyber-sdd#289 Q432 O816; added sdd.decided-by cyber-sdd#289 Q283; added sdd.decided-by cyber-sdd#289 O492; added sdd.decided-by cyber-sdd#289 F147; added sdd.decided-by cyber-sdd#289 Q317; added sdd.decided-by cyber-sdd#289 F175; added sdd.decided-by cyber-sdd#289 Q388; added sdd.decided-by cyber-sdd#289 O715; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q404; added sdd.decided-by cyber-sdd#289 O757; added sdd.decided-by cyber-sdd#289 Q432; added sdd.decided-by cyber-sdd#289 O816.
+
 ## N18
 
 Council 2026-12-19, cyber-sdd#289 Q291. The Council's words: "The registry is a interim solution before AST is ready. I need to get this working so thas I can use SDD to build at proper AST for AIL. Then we can get rid of the registry". Read: an AIL syntax tree with references as first-class nodes is a later feature, built with SDD, that removes the registry. An agent placed this, as a subagent, as a non-goal.
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q291.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q291; removed sdd.from Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q291; added sdd.decided-by Council 2026-12-19.
 
 ## UC23.12
 
@@ -1815,15 +2115,21 @@ Council 2026-12-19, cyber-sdd#289 Q303 O539, chosen over the options of Q303: a 
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q303 O539.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q293 O514; removed sdd.from cyber-sdd#289 Q294 O536; removed sdd.from cyber-sdd#289 Q299 O528; removed sdd.from cyber-sdd#289 Q303 O539; added sdd.decided-by cyber-sdd#289 Q293; added sdd.decided-by cyber-sdd#289 O514; added sdd.decided-by cyber-sdd#289 Q294; added sdd.decided-by cyber-sdd#289 O536; added sdd.decided-by cyber-sdd#289 Q299; added sdd.decided-by cyber-sdd#289 O528; added sdd.decided-by cyber-sdd#289 Q303; added sdd.decided-by cyber-sdd#289 O539.
+
 ## UC23.13
 
 An agent placed this (induced), as a subagent, as a failure path of UC23, from cyber-sdd#289 Q290: a project has no registry until it is first created, so the check has no prior value to compare.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q290; added sdd.decided-by cyber-sdd#289 Q290.
 
 ## R384
 
 Council 2026-12-19, cyber-sdd#289 Q281 O488, on cyber-sdd#289 F138: a write is refused only for an invalid reference it creates or leaves among the references it touches; an invalid reference already present elsewhere does not block it. An agent placed this, as a subagent, from UC18, UC20, UC21, UC22, UC25, and UC26, to check G18 and G19, as the one home of that rule; R320 and R377 cite it.
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q281 O488.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q281 O488; removed sdd.from cyber-sdd#289 F138; added sdd.decided-by cyber-sdd#289 Q281; added sdd.decided-by cyber-sdd#289 O488; added sdd.decided-by cyber-sdd#289 F138.
 
 ## R385
 
@@ -1853,6 +2159,8 @@ Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "`implements` 
 
 Council 2026-12-20, cyber-sdd#304 Q5 O18: a spec's statement IDs are list identifiers in the one form (R532). An agent revised this, as a subagent: it cites that form and defines no second one. The rest is unchanged. It stays approved.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q289 O504; removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q297 O523; removed sdd.from cyber-sdd#289 F153; removed sdd.from cyber-sdd#289 F154; removed sdd.from cyber-sdd#289 F155; removed sdd.from cyber-sdd#289 Q315 O565; removed sdd.from cyber-sdd#289 Q334 O604; removed sdd.from cyber-sdd#289 F206; removed sdd.from cyber-sdd#289 Q396 O744; removed sdd.from cyber-sdd#289 Q404 O757; removed sdd.from cyber-sdd#289 Q432 O816; removed sdd.from cyber-sdd#289 Q429 O811; removed sdd.from cyber-sdd#304 Q5 O18; added sdd.decided-by cyber-sdd#289 Q289; added sdd.decided-by cyber-sdd#289 O504; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q297; added sdd.decided-by cyber-sdd#289 O523; added sdd.decided-by cyber-sdd#289 F153; added sdd.decided-by cyber-sdd#289 F154; added sdd.decided-by cyber-sdd#289 F155; added sdd.decided-by cyber-sdd#289 Q315; added sdd.decided-by cyber-sdd#289 O565; added sdd.decided-by cyber-sdd#289 Q334; added sdd.decided-by cyber-sdd#289 O604; added sdd.decided-by cyber-sdd#289 F206; added sdd.decided-by cyber-sdd#289 Q396; added sdd.decided-by cyber-sdd#289 O744; added sdd.decided-by cyber-sdd#289 Q404; added sdd.decided-by cyber-sdd#289 O757; added sdd.decided-by cyber-sdd#289 Q432; added sdd.decided-by cyber-sdd#289 O816; added sdd.decided-by cyber-sdd#289 Q429; added sdd.decided-by cyber-sdd#289 O811; added sdd.decided-by cyber-sdd#304 Q5; added sdd.decided-by cyber-sdd#304 O18.
+
 ## R387
 
 An agent placed this (induced), as a subagent, from UC23.11, to check G22 and G19, on cyber-sdd#289 F143: which tests the check scans, and that a test name's ID resolves against the functional spec whose tests list the file.
@@ -1867,11 +2175,15 @@ Agent-settled (induced), cyber-sdd#304 F60 (unit 7c F3): which IDs of a test nam
 
 Agent-settled (induced), cyber-sdd#304 F82: a whole token is defined with an example, the `<key>#<ID>` alternative is said to be one token read through its key, and a range in a test name is said to be neither cited nor reported. Updated through the command: text; added sdd.from cyber-sdd#304 F82.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F143; removed sdd.from cyber-sdd#289 Q335 O608; removed sdd.from cyber-sdd#289 Q388 O715; removed sdd.from cyber-sdd#304 F60; removed sdd.from cyber-sdd#304 F82; added sdd.decided-by cyber-sdd#289 F143; added sdd.decided-by cyber-sdd#289 Q335; added sdd.decided-by cyber-sdd#289 O608; added sdd.decided-by cyber-sdd#289 Q388; added sdd.decided-by cyber-sdd#289 O715; added sdd.decided-by cyber-sdd#304 F60; added sdd.decided-by cyber-sdd#304 F82.
+
 ## R388
 
 An agent placed this, as a subagent, from UC23.12, to check G23 and G19, on cyber-sdd#289 Q293 O514.
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q293 O514.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q293 O514; added sdd.decided-by cyber-sdd#289 Q293; added sdd.decided-by cyber-sdd#289 O514.
 
 ## R391
 
@@ -1887,9 +2199,13 @@ Council 2026-12-19, cyber-sdd#289 F220, on the Council's instruction of 2026-12-
 
 Council 2026-12-19, cyber-sdd#289 Q354 O645, the Council's words: "failure. `check` is using the parser, which is about validating the syntax. The linter/formatter should update the list to remove the duplicate. This includes range form `A1-A5, A3` -> `A1-A5`, `A1-A5, A6` -> `A1-A6`." Read as: a duplicate in a reference list fails the check as a failure of its own kind, an ID a range of the list already covers among them; a format command drops each duplicate and merges an adjacent ID into its range (UC33), written `..` (cyber-sdd#289 Q359). An agent added UC33 to its `sdd.from`, as a subagent: a format changes a reference, so the registry holds its result. Text and state unchanged.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F220; removed sdd.from cyber-sdd#289 Q290; removed sdd.from cyber-sdd#289 Q294 O536; removed sdd.from cyber-sdd#289 Q298 O527; removed sdd.from cyber-sdd#289 Q303 O539; added sdd.decided-by cyber-sdd#289 F220; added sdd.decided-by cyber-sdd#289 Q290; added sdd.decided-by cyber-sdd#289 Q294; added sdd.decided-by cyber-sdd#289 O536; added sdd.decided-by cyber-sdd#289 Q298; added sdd.decided-by cyber-sdd#289 O527; added sdd.decided-by cyber-sdd#289 Q303; added sdd.decided-by cyber-sdd#289 O539.
+
 ## R392
 
 An agent placed this (induced), as a subagent, from UC23.13, to check G23 and G19, from cyber-sdd#289 Q290.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q290; added sdd.decided-by cyber-sdd#289 Q290.
 
 ## N19
 
@@ -1897,11 +2213,15 @@ Council 2026-12-19, cyber-sdd#289 Q300 O530, on cyber-sdd#289 F160: content that
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q300 O530.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q300 O530; removed sdd.from cyber-sdd#289 F160; added sdd.decided-by cyber-sdd#289 Q300; added sdd.decided-by cyber-sdd#289 O530; added sdd.decided-by cyber-sdd#289 F160.
+
 ## N20
 
 Council 2026-12-19, cyber-sdd#289 Q300 O530, on cyber-sdd#289 F163: citers in other projects are neither repaired nor checked. An agent placed this, as a subagent, as a non-goal.
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q300 O530.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q300 O530; removed sdd.from cyber-sdd#289 F163; added sdd.decided-by cyber-sdd#289 Q300; added sdd.decided-by cyber-sdd#289 O530; added sdd.decided-by cyber-sdd#289 F163.
 
 ## UC18.6
 
@@ -1915,6 +2235,8 @@ Council 2026-12-19, cyber-sdd#289 Q334 O604: "yes". Read as: a statement ID is u
 
 Judge round 29 finding cyber-sdd#304 F41, settled by the agent. An agent revised this, as a subagent: "the next ID of its prefix" now reads "the next ID" and cites R303 for it (R365 as well in R403 and UC18.6), so the rule that a prefix that is itself an ID gives its next extension is stated once, in R303. The state is unchanged.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F164; removed sdd.from cyber-sdd#289 Q315 O565; removed sdd.from cyber-sdd#289 F200; removed sdd.from cyber-sdd#289 Q334 O604; removed sdd.from cyber-sdd#304 F41; added sdd.decided-by cyber-sdd#289 F164; added sdd.decided-by cyber-sdd#289 Q315; added sdd.decided-by cyber-sdd#289 O565; added sdd.decided-by cyber-sdd#289 F200; added sdd.decided-by cyber-sdd#289 Q334; added sdd.decided-by cyber-sdd#289 O604; added sdd.decided-by cyber-sdd#304 F41.
+
 ## UC18.7
 
 An agent placed this (assumed), as a subagent, as a failure path of UC18, on cyber-sdd#289 F164: nothing decides whether an unused ID that is not the next may be taken; refusing it keeps R303's next-ID rule.
@@ -1927,13 +2249,19 @@ Council 2026-12-19, cyber-sdd#289 F207, on the Council's instruction of 2026-12-
 
 Judge round 29 finding cyber-sdd#304 F41, settled by the agent. An agent revised this, as a subagent: "the next ID of its prefix" now reads "the next ID" and cites R303 for it (R365 as well in R403 and UC18.6), so the rule that a prefix that is itself an ID gives its next extension is stated once, in R303. The state is unchanged.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F164; removed sdd.from cyber-sdd#289 Q304 O540; removed sdd.from cyber-sdd#289 Q334 O604; removed sdd.from cyber-sdd#289 F207; removed sdd.from cyber-sdd#304 F41; added sdd.decided-by cyber-sdd#289 F164; added sdd.decided-by cyber-sdd#289 Q304; added sdd.decided-by cyber-sdd#289 O540; added sdd.decided-by cyber-sdd#289 Q334; added sdd.decided-by cyber-sdd#289 O604; added sdd.decided-by cyber-sdd#289 F207; added sdd.decided-by cyber-sdd#304 F41.
+
 ## UC18.8
 
 An agent placed this (induced), as a subagent, as a failure path of UC18, on cyber-sdd#289 F165. R320 is the shared criterion.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F165; added sdd.decided-by cyber-sdd#289 F165.
+
 ## UC20.8
 
 An agent placed this (induced), as a subagent, as a failure path of UC20, on cyber-sdd#289 F165. R320 is the shared criterion.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F165; added sdd.decided-by cyber-sdd#289 F165.
 
 ## UC23.14
 
@@ -1949,6 +2277,8 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q334 O604.
 
 Council 2026-12-19, cyber-sdd#289 F206: V2 of `spec-controller` still says an ID labels one item across the parent and its children, so it is no support for an ID unique within its spec file. An agent replaced, as a subagent, the cite of V2 with R444 (cyber-sdd#289 Q334 O604); the change of V2 itself is fan-out for the build (realization.md). Text otherwise and state unchanged.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q297 O523; removed sdd.from cyber-sdd#289 F153; removed sdd.from cyber-sdd#289 F154; removed sdd.from cyber-sdd#289 F155; removed sdd.from cyber-sdd#289 Q315 O565; removed sdd.from cyber-sdd#289 Q334 O604; removed sdd.from cyber-sdd#289 F206; added sdd.decided-by cyber-sdd#289 Q297; added sdd.decided-by cyber-sdd#289 O523; added sdd.decided-by cyber-sdd#289 F153; added sdd.decided-by cyber-sdd#289 F154; added sdd.decided-by cyber-sdd#289 F155; added sdd.decided-by cyber-sdd#289 Q315; added sdd.decided-by cyber-sdd#289 O565; added sdd.decided-by cyber-sdd#289 Q334; added sdd.decided-by cyber-sdd#289 O604; added sdd.decided-by cyber-sdd#289 F206.
+
 ## UC23.15
 
 An agent placed this (assumed), as a subagent, as a failure path of UC23, on cyber-sdd#289 F156: nothing decides what the check does with a registry it cannot read; reporting it and the outcome not valid keeps a broken registry from passing verify.
@@ -1957,13 +2287,19 @@ Council 2026-12-19, cyber-sdd#289 Q304 O540: the Council confirmed the assumed s
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q304 O540.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F156; removed sdd.from cyber-sdd#289 Q304 O540; added sdd.decided-by cyber-sdd#289 F156; added sdd.decided-by cyber-sdd#289 Q304; added sdd.decided-by cyber-sdd#289 O540.
+
 ## UC26.5
 
 An agent placed this (induced), as a subagent, as a failure path of UC26, on cyber-sdd#289 F165. R320 is the shared criterion.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F165; added sdd.decided-by cyber-sdd#289 F165.
+
 ## UC27.4
 
 An agent placed this (induced), as a subagent, as a failure path of UC27, on cyber-sdd#289 F165. R320 is the shared criterion.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F165; added sdd.decided-by cyber-sdd#289 F165.
 
 ## UC29
 
@@ -1993,6 +2329,16 @@ Council 2026-12-20, cyber-sdd#289 Q427 O819, superseding the agent choice O806, 
 
 On judge finding cyber-sdd#304 F26 (round 26), settled by the agent. An agent revised this, as a subagent: the Trigger's claim that the read, the check, and the verifying command write nothing to the registry cites R434 instead of R366, which is about a read's unresolved item; R434 now says it. It stays induced.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q294 O536; removed sdd.from cyber-sdd#289 Q295 O520; removed sdd.from cyber-sdd#289 Q298 O527; added sdd.decided-by cyber-sdd#289 Q294; added sdd.decided-by cyber-sdd#289 O536; added sdd.decided-by cyber-sdd#289 Q295; added sdd.decided-by cyber-sdd#289 O520; added sdd.decided-by cyber-sdd#289 Q298; added sdd.decided-by cyber-sdd#289 O527.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q294 O536; removed sdd.from cyber-sdd#289 Q299 O528; removed sdd.from cyber-sdd#289 Q313 O562; removed sdd.from cyber-sdd#289 F220; removed sdd.from cyber-sdd#289 Q354 O645; removed sdd.from cyber-sdd#289 Q359; removed sdd.from cyber-sdd#289 Q427 O819; removed sdd.from cyber-sdd#304 F26; added sdd.decided-by cyber-sdd#289 Q294; added sdd.decided-by cyber-sdd#289 O536; added sdd.decided-by cyber-sdd#289 Q299; added sdd.decided-by cyber-sdd#289 O528; added sdd.decided-by cyber-sdd#289 Q313; added sdd.decided-by cyber-sdd#289 O562; added sdd.decided-by cyber-sdd#289 F220; added sdd.decided-by cyber-sdd#289 Q354; added sdd.decided-by cyber-sdd#289 O645; added sdd.decided-by cyber-sdd#289 Q359; added sdd.decided-by cyber-sdd#289 Q427; added sdd.decided-by cyber-sdd#289 O819; added sdd.decided-by cyber-sdd#304 F26.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q294 O536; added sdd.decided-by cyber-sdd#289 Q294; added sdd.decided-by cyber-sdd#289 O536.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q294 O536; removed sdd.from cyber-sdd#289 Q331; added sdd.decided-by cyber-sdd#289 Q294; added sdd.decided-by cyber-sdd#289 O536; added sdd.decided-by cyber-sdd#289 Q331.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q294 O536; removed sdd.from cyber-sdd#289 Q295 O520; removed sdd.from cyber-sdd#289 Q298 O527; removed sdd.from cyber-sdd#289 Q303 O539; removed sdd.from cyber-sdd#289 Q312 O557; added sdd.decided-by cyber-sdd#289 Q294; added sdd.decided-by cyber-sdd#289 O536; added sdd.decided-by cyber-sdd#289 Q295; added sdd.decided-by cyber-sdd#289 O520; added sdd.decided-by cyber-sdd#289 Q298; added sdd.decided-by cyber-sdd#289 O527; added sdd.decided-by cyber-sdd#289 Q303; added sdd.decided-by cyber-sdd#289 O539; added sdd.decided-by cyber-sdd#289 Q312; added sdd.decided-by cyber-sdd#289 O557.
+
 ## UC29.1
 
 Council 2026-12-19, cyber-sdd#289 Q294 O536, cyber-sdd#289 Q295 O520, and cyber-sdd#289 Q298 O527: the command refuses while the files hold an invalid reference, and the registry is never written from such a state. An agent placed this, as a subagent, as a failure path of UC29; it carries the rule of the removed UC28.1.
@@ -2005,6 +2351,8 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q303 O539.
 
 An agent moved the inline reason out of this, as a subagent, on cyber-sdd#289 F187 (V8: rationale appears only as links), as cyber-sdd#289 Q279 (c) does for settled statements. The reason, now kept here: the statement keeps its previous registry value so the agent can repair it one reference at a time, and a break elsewhere blocks no unrelated write. The rule that the command is not refused for it stays in the text. Every rule is kept; the state is unchanged.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q294 O536; removed sdd.from cyber-sdd#289 Q295 O520; removed sdd.from cyber-sdd#289 Q298 O527; removed sdd.from cyber-sdd#289 F156; removed sdd.from cyber-sdd#289 Q303 O539; removed sdd.from cyber-sdd#289 F187; added sdd.decided-by cyber-sdd#289 Q294; added sdd.decided-by cyber-sdd#289 O536; added sdd.decided-by cyber-sdd#289 Q295; added sdd.decided-by cyber-sdd#289 O520; added sdd.decided-by cyber-sdd#289 Q298; added sdd.decided-by cyber-sdd#289 O527; added sdd.decided-by cyber-sdd#289 F156; added sdd.decided-by cyber-sdd#289 Q303; added sdd.decided-by cyber-sdd#289 O539; added sdd.decided-by cyber-sdd#289 F187.
+
 ## UC29.2
 
 An agent placed this (assumed), as a subagent, as a failure path of UC29, on cyber-sdd#289 F156: nothing decides what a command does with a registry it cannot read; refusing keeps the command from writing over it, and removing it lets the next command create it again from the files (R396).
@@ -2013,9 +2361,13 @@ Council 2026-12-19, cyber-sdd#289 Q304 O540: the Council confirmed the assumed s
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q304 O540 and cyber-sdd#289 Q303 O539.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F156; removed sdd.from cyber-sdd#289 Q304 O540; removed sdd.from cyber-sdd#289 Q303 O539; added sdd.decided-by cyber-sdd#289 F156; added sdd.decided-by cyber-sdd#289 Q304; added sdd.decided-by cyber-sdd#289 O540; added sdd.decided-by cyber-sdd#289 Q303; added sdd.decided-by cyber-sdd#289 O539.
+
 ## UC29.3
 
 An agent placed this (induced), as a subagent, as a failure path of UC29, on cyber-sdd#289 F124: another writer changed the registry or a file between the command's read and its write. R364 is the shared criterion. It carries the rule of the removed UC28.4.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F124; added sdd.decided-by cyber-sdd#289 F124.
 
 ## UC29.4
 
@@ -2037,6 +2389,8 @@ Council 2026-12-20, cyber-sdd#304 Q23 O41, the Council's words: "q23: ok". The `
 
 Judge finding cyber-sdd#304 F41, settled by the agent. An agent revised this, as a subagent: `cyber-sdd#304 Q23 O41` is in its `sdd.from`, where it was missing.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q303 O539; removed sdd.from cyber-sdd#289 Q305 O544; removed sdd.from cyber-sdd#289 Q306 O545; removed sdd.from cyber-sdd#289 Q324 O583; removed sdd.from cyber-sdd#289 Q326 O587; removed sdd.from cyber-sdd#289 F187; removed sdd.from cyber-sdd#304 Q20; removed sdd.from cyber-sdd#304 Q23 O41; added sdd.decided-by cyber-sdd#289 Q303; added sdd.decided-by cyber-sdd#289 O539; added sdd.decided-by cyber-sdd#289 Q305; added sdd.decided-by cyber-sdd#289 O544; added sdd.decided-by cyber-sdd#289 Q306; added sdd.decided-by cyber-sdd#289 O545; added sdd.decided-by cyber-sdd#289 Q324; added sdd.decided-by cyber-sdd#289 O583; added sdd.decided-by cyber-sdd#289 Q326; added sdd.decided-by cyber-sdd#289 O587; added sdd.decided-by cyber-sdd#289 F187; added sdd.decided-by cyber-sdd#304 Q20; added sdd.decided-by cyber-sdd#304 Q23; added sdd.decided-by cyber-sdd#304 O41.
+
 ## R394
 
 Council 2026-12-19, cyber-sdd#289 Q294 O536 and cyber-sdd#289 Q298 O527: a command first writes the files' state into the registry when they and the registry differ and the files hold no invalid reference, retiring each ID the registry held that the files no longer hold (which also answers cyber-sdd#289 F157), then goes on. An agent placed this, as a subagent, from UC29, to check G23 and G18.
@@ -2048,6 +2402,8 @@ Council 2026-12-19, cyber-sdd#289 Q303 O539, chosen over the options of Q303: a 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q303 O539.
 
 Council 2026-12-19, cyber-sdd#289 Q312 O557: approved R394 and UC29's Success name R405's exception: a statement removed by hand while still cited stays in the registry, marked, and its ID is not yet retired. O558 was not chosen. An agent revised this, as a subagent: the ID retirement names R405's exception, a statement that something still cites stays in the registry marked to be removed and its ID is not yet retired. It stays approved.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q294 O536; removed sdd.from cyber-sdd#289 Q298 O527; removed sdd.from cyber-sdd#289 F157; removed sdd.from cyber-sdd#289 Q303 O539; removed sdd.from cyber-sdd#289 Q312 O557; added sdd.decided-by cyber-sdd#289 Q294; added sdd.decided-by cyber-sdd#289 O536; added sdd.decided-by cyber-sdd#289 Q298; added sdd.decided-by cyber-sdd#289 O527; added sdd.decided-by cyber-sdd#289 F157; added sdd.decided-by cyber-sdd#289 Q303; added sdd.decided-by cyber-sdd#289 O539; added sdd.decided-by cyber-sdd#289 Q312; added sdd.decided-by cyber-sdd#289 O557.
 
 ## R395
 
@@ -2061,6 +2417,8 @@ Council 2026-12-19, cyber-sdd#289 Q303 O539, chosen over the options of Q303: a 
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q303 O539.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q294 O536; removed sdd.from cyber-sdd#289 Q295 O520; removed sdd.from cyber-sdd#289 Q298 O527; removed sdd.from cyber-sdd#289 F156; removed sdd.from cyber-sdd#289 Q303 O539; added sdd.decided-by cyber-sdd#289 Q294; added sdd.decided-by cyber-sdd#289 O536; added sdd.decided-by cyber-sdd#289 Q295; added sdd.decided-by cyber-sdd#289 O520; added sdd.decided-by cyber-sdd#289 Q298; added sdd.decided-by cyber-sdd#289 O527; added sdd.decided-by cyber-sdd#289 F156; added sdd.decided-by cyber-sdd#289 Q303; added sdd.decided-by cyber-sdd#289 O539.
+
 ## R396
 
 Council 2026-12-19, cyber-sdd#289 Q295 O520: a command run when the project has no registry creates it first from the files, when they hold no invalid reference, seeding the retired IDs from the history (V3), then goes on. An agent placed this, as a subagent, from UC29, to check G23 and G20; it carries the rule of the removed R393.
@@ -2071,6 +2429,8 @@ Council 2026-12-19, cyber-sdd#289 Q303 O539, chosen over the options of Q303: a 
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q303 O539.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q295 O520; removed sdd.from cyber-sdd#289 Q303 O539; added sdd.decided-by cyber-sdd#289 Q295; added sdd.decided-by cyber-sdd#289 O520; added sdd.decided-by cyber-sdd#289 Q303; added sdd.decided-by cyber-sdd#289 O539.
+
 ## R397
 
 An agent placed this (assumed), as a subagent, from UC29.2, to check G23 and G18, on cyber-sdd#289 F156.
@@ -2079,11 +2439,15 @@ Council 2026-12-19, cyber-sdd#289 Q304 O540: the Council confirmed the assumed s
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q304 O540.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F156; removed sdd.from cyber-sdd#289 Q304 O540; added sdd.decided-by cyber-sdd#289 F156; added sdd.decided-by cyber-sdd#289 Q304; added sdd.decided-by cyber-sdd#289 O540.
+
 ## R398
 
 Council 2026-12-19, cyber-sdd#289 Q299 O528, on cyber-sdd#289 F158: when the files and the registry differ and every reference is valid, the check's outcome is valid, it lists the differences, and verify passes. An agent placed this, as a subagent, from UC23.12, to check G23 and G19.
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q299 O528.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q299 O528; removed sdd.from cyber-sdd#289 F158; added sdd.decided-by cyber-sdd#289 Q299; added sdd.decided-by cyber-sdd#289 O528; added sdd.decided-by cyber-sdd#289 F158.
 
 ## R399
 
@@ -2099,6 +2463,8 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q334 O604.
 
 Council 2026-12-19, cyber-sdd#289 F206: V2 of `spec-controller` still says an ID labels one item across the parent and its children, so it is no support for an ID unique within its spec file. An agent replaced, as a subagent, the cite of V2 with R444 (cyber-sdd#289 Q334 O604); the change of V2 itself is fan-out for the build (realization.md). Text otherwise and state unchanged.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q297 O523; removed sdd.from cyber-sdd#289 F153; removed sdd.from cyber-sdd#289 F154; removed sdd.from cyber-sdd#289 F155; removed sdd.from cyber-sdd#289 Q315 O565; removed sdd.from cyber-sdd#289 Q334 O604; removed sdd.from cyber-sdd#289 F206; added sdd.decided-by cyber-sdd#289 Q297; added sdd.decided-by cyber-sdd#289 O523; added sdd.decided-by cyber-sdd#289 F153; added sdd.decided-by cyber-sdd#289 F154; added sdd.decided-by cyber-sdd#289 F155; added sdd.decided-by cyber-sdd#289 Q315; added sdd.decided-by cyber-sdd#289 O565; added sdd.decided-by cyber-sdd#289 Q334; added sdd.decided-by cyber-sdd#289 O604; added sdd.decided-by cyber-sdd#289 F206.
+
 ## R400
 
 An agent placed this (assumed), as a subagent, from UC23.15, to check G23 and G19, on cyber-sdd#289 F156.
@@ -2106,6 +2472,8 @@ An agent placed this (assumed), as a subagent, from UC23.15, to check G23 and G1
 Council 2026-12-19, cyber-sdd#289 Q304 O540: the Council confirmed the assumed statement as written. An agent set its state from assumed to approved, as a subagent, and cited the decision in its `sdd.from`.
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q304 O540.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F156; removed sdd.from cyber-sdd#289 Q304 O540; added sdd.decided-by cyber-sdd#289 F156; added sdd.decided-by cyber-sdd#289 Q304; added sdd.decided-by cyber-sdd#289 O540.
 
 ## R402
 
@@ -2116,6 +2484,8 @@ Agent-settled (induced), cyber-sdd#304 F56 (unit 7b F1): the command-line form o
 Agent-settled (induced), cyber-sdd#304 F57 (unit 7b F2): an outcome sentence’s record paragraph goes under the nearest heading above the sentence; "its section" did not say which heading. Updated through the command: text; added sdd.from cyber-sdd#304 F57.
 
 Agent-settled (induced), cyber-sdd#304 F87: the address is stated as a property (it names the use case and the field), its form and shell quoting are left to `src/spec/statement-update.spec.md`, and the record placement of an outcome sentence is the record entry of the section it belongs to. Updated through the command: text; added sdd.from statement-update; added sdd.from cyber-sdd#304 F87; imports entry statement-update.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F159; removed sdd.from cyber-sdd#304 F56; removed sdd.from cyber-sdd#304 F57; removed sdd.from cyber-sdd#304 F87; added sdd.decided-by cyber-sdd#289 F159; added sdd.decided-by cyber-sdd#304 F56; added sdd.decided-by cyber-sdd#304 F57; added sdd.decided-by cyber-sdd#304 F87.
 
 ## R403
 
@@ -2129,6 +2499,8 @@ Council 2026-12-19, cyber-sdd#289 Q334 O604: "yes". Read as: a statement ID is u
 
 Judge round 29 finding cyber-sdd#304 F41, settled by the agent. An agent revised this, as a subagent: "the next ID of its prefix" now reads "the next ID" and cites R303 for it (R365 as well in R403 and UC18.6), so the rule that a prefix that is itself an ID gives its next extension is stated once, in R303. The state is unchanged.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F164; removed sdd.from cyber-sdd#289 Q315 O565; removed sdd.from cyber-sdd#289 F200; removed sdd.from cyber-sdd#289 Q334 O604; removed sdd.from cyber-sdd#304 F41; added sdd.decided-by cyber-sdd#289 F164; added sdd.decided-by cyber-sdd#289 Q315; added sdd.decided-by cyber-sdd#289 O565; added sdd.decided-by cyber-sdd#289 F200; added sdd.decided-by cyber-sdd#289 Q334; added sdd.decided-by cyber-sdd#289 O604; added sdd.decided-by cyber-sdd#304 F41.
+
 ## R404
 
 An agent placed this (assumed), as a subagent, from UC18.7, to check G18, on cyber-sdd#289 F164.
@@ -2140,6 +2512,8 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q304 O540.
 Council 2026-12-19, cyber-sdd#289 F207, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent, to the scope cyber-sdd#289 Q334 O604 set, an ID unique within its spec file (R385): "no statement holds or held" now reads "no statement of the spec file it names holds or held". It cites the decision and the finding in its `sdd.from`; the state is unchanged.
 
 Judge round 29 finding cyber-sdd#304 F41, settled by the agent. An agent revised this, as a subagent: "the next ID of its prefix" now reads "the next ID" and cites R303 for it (R365 as well in R403 and UC18.6), so the rule that a prefix that is itself an ID gives its next extension is stated once, in R303. The state is unchanged.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F164; removed sdd.from cyber-sdd#289 Q304 O540; removed sdd.from cyber-sdd#289 Q334 O604; removed sdd.from cyber-sdd#289 F207; removed sdd.from cyber-sdd#304 F41; added sdd.decided-by cyber-sdd#289 F164; added sdd.decided-by cyber-sdd#289 Q304; added sdd.decided-by cyber-sdd#289 O540; added sdd.decided-by cyber-sdd#289 Q334; added sdd.decided-by cyber-sdd#289 O604; added sdd.decided-by cyber-sdd#289 F207; added sdd.decided-by cyber-sdd#304 F41.
 
 ## R405
 
@@ -2159,6 +2533,8 @@ Judge finding cyber-sdd#304 F12 (the round on 208c3583), settled by the agent. A
 
 Council 2026-12-20, cyber-sdd#304 Q23 O41, the Council's words: "q23: ok". The `sdd.removing` reason is free text, the command refuses an empty one, no check reads it as a reference (an ID inside it is no citer and a renumber does not rewrite it), and it holds no `;` and no `-->`; the example names no successor, `sdd.removing: no longer needed`. An agent revised this, as a subagent: after a hand removal the registry records the mark with no reason, since no command gave one, settling judge finding cyber-sdd#304 F23. It stays approved.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q303 O539; removed sdd.from cyber-sdd#289 Q305 O544; removed sdd.from cyber-sdd#289 Q306 O545; removed sdd.from cyber-sdd#289 Q324 O583; removed sdd.from cyber-sdd#289 Q326 O587; removed sdd.from cyber-sdd#289 F187; removed sdd.from cyber-sdd#304 Q20; removed sdd.from cyber-sdd#304 Q23 O41; added sdd.decided-by cyber-sdd#289 Q303; added sdd.decided-by cyber-sdd#289 O539; added sdd.decided-by cyber-sdd#289 Q305; added sdd.decided-by cyber-sdd#289 O544; added sdd.decided-by cyber-sdd#289 Q306; added sdd.decided-by cyber-sdd#289 O545; added sdd.decided-by cyber-sdd#289 Q324; added sdd.decided-by cyber-sdd#289 O583; added sdd.decided-by cyber-sdd#289 Q326; added sdd.decided-by cyber-sdd#289 O587; added sdd.decided-by cyber-sdd#289 F187; added sdd.decided-by cyber-sdd#304 Q20; added sdd.decided-by cyber-sdd#304 Q23; added sdd.decided-by cyber-sdd#304 O41.
+
 ## UC21.12
 
 Council 2026-12-19, cyber-sdd#289 Q305 O544, the Council's own option: "we can introduce a `to-be-remove` state, which is a intermediate state that the skill side should clean up anything that reference to it so the reference can be removed. The cli check should report warning or error when the project has reference in this state." On the second case of Q305 (a statement whose references are all valid citing one the registry leaves out): "I think the second part doesn't exist. Why or how can you reference something not yet exist? You should go create that entry first". O542 and O543 were not chosen. Council 2026-12-19, cyber-sdd#289 Q306 O545: the mark is an annotation marker, `sdd.removing`, not a sixth state; the statement keeps its state. O546 (a sixth state on the line) was not chosen. Council 2026-12-19, cyber-sdd#289 Q307 O547: when citers remain, a removal with no successor marks the statement `sdd.removing` and names every citer; the agent repairs each citer; a second removal removes the statement and retires its ID, and refuses while any citer remains; the command never completes a removal on its own (cyber-sdd#289 Q271 O466); a removal with a successor still repoints every citer in one write (R315). It replaces the refusals of UC21.7, UC21.11, and R368 (cyber-sdd#289 Q287 O500). O548 was not chosen. An agent placed this, as a subagent, as a path of UC21 that does not reach its goal at once: a removal with no successor while something cites the statement marks it to be removed with `sdd.removing` and names every citer, and a second removal completes it once the agent has repaired each citer. It replaces UC21.7 and UC21.11.
@@ -2177,6 +2553,8 @@ Judge finding cyber-sdd#304 F41, settled by the agent. An agent revised this, as
 
 Judge finding cyber-sdd#304 F54, settled by the agent on cyber-sdd#304 Q23 O41 ("may not contain"). An agent revised this, as a subagent: the command refuses a reason that holds `;` or `-->`, as it refuses an empty one.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q305 O544; removed sdd.from cyber-sdd#289 Q306 O545; removed sdd.from cyber-sdd#289 Q307 O547; removed sdd.from cyber-sdd#289 Q271 O466; removed sdd.from cyber-sdd#304 F14; removed sdd.from cyber-sdd#304 F19; removed sdd.from cyber-sdd#304 Q20; removed sdd.from cyber-sdd#304 Q23 O41; added sdd.decided-by cyber-sdd#289 Q305; added sdd.decided-by cyber-sdd#289 O544; added sdd.decided-by cyber-sdd#289 Q306; added sdd.decided-by cyber-sdd#289 O545; added sdd.decided-by cyber-sdd#289 Q307; added sdd.decided-by cyber-sdd#289 O547; added sdd.decided-by cyber-sdd#289 Q271; added sdd.decided-by cyber-sdd#289 O466; added sdd.decided-by cyber-sdd#304 F14; added sdd.decided-by cyber-sdd#304 F19; added sdd.decided-by cyber-sdd#304 Q20; added sdd.decided-by cyber-sdd#304 Q23; added sdd.decided-by cyber-sdd#304 O41.
+
 ## UC21.13
 
 Council 2026-12-19, cyber-sdd#289 Q307 O547: when citers remain, a removal with no successor marks the statement `sdd.removing` and names every citer; the agent repairs each citer; a second removal removes the statement and retires its ID, and refuses while any citer remains; the command never completes a removal on its own (cyber-sdd#289 Q271 O466); a removal with a successor still repoints every citer in one write (R315). It replaces the refusals of UC21.7, UC21.11, and R368 (cyber-sdd#289 Q287 O500). O548 was not chosen. An agent placed this, as a subagent, as a failure path of UC21: the second removal is refused while a citer remains.
@@ -2184,6 +2562,8 @@ Council 2026-12-19, cyber-sdd#289 Q307 O547: when citers remain, a removal with 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q307 O547.
 
 Judge finding cyber-sdd#304 F40, settled by the agent. An agent revised this, as a subagent: a stray inline source token, `cyber-sdd#304 Q23 O41`, written into the prose by a misplaced annotation edit, is deleted; the statement is otherwise as it was.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q307 O547; added sdd.decided-by cyber-sdd#289 Q307; added sdd.decided-by cyber-sdd#289 O547.
 
 ## UC21.14
 
@@ -2193,11 +2573,15 @@ Council 2026-12-19, cyber-sdd#289 Q310 O553: a mark can be withdrawn when the ag
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q310 O553.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q307 O547; removed sdd.from cyber-sdd#289 Q310 O553; added sdd.decided-by cyber-sdd#289 Q307; added sdd.decided-by cyber-sdd#289 O547; added sdd.decided-by cyber-sdd#289 Q310; added sdd.decided-by cyber-sdd#289 O553.
+
 ## UC23.16
 
 Council 2026-12-19, cyber-sdd#289 Q305 O544, the Council's own option: "we can introduce a `to-be-remove` state, which is a intermediate state that the skill side should clean up anything that reference to it so the reference can be removed. The cli check should report warning or error when the project has reference in this state." On the second case of Q305 (a statement whose references are all valid citing one the registry leaves out): "I think the second part doesn't exist. Why or how can you reference something not yet exist? You should go create that entry first". O542 and O543 were not chosen. Council 2026-12-19, cyber-sdd#289 Q308 O549: the check reports each statement marked `sdd.removing` as a warning, with its citers, or as ready for the second removal when none remain; the check's outcome stays valid and verify passes; the spec cannot be recorded ready while any remain. O550 was not chosen. An agent placed this, as a subagent, as a path of UC23: a statement marked to be removed, in its spec file or in the registry after a hand removal, is reported as a warning with its citers, or as ready for the second removal when none remain, the outcome stays valid and verify passes, and a design spec that holds one is not recorded ready.
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q305 O544 and cyber-sdd#289 Q308 O549.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q305 O544; removed sdd.from cyber-sdd#289 Q308 O549; added sdd.decided-by cyber-sdd#289 Q305; added sdd.decided-by cyber-sdd#289 O544; added sdd.decided-by cyber-sdd#289 Q308; added sdd.decided-by cyber-sdd#289 O549.
 
 ## R406
 
@@ -2213,11 +2597,15 @@ Council 2026-12-20, cyber-sdd#304 Q23 O41, the Council's words: "q23: ok". The `
 
 Judge finding cyber-sdd#304 F54, settled by the agent on cyber-sdd#304 Q23 O41 ("may not contain"). An agent revised this, as a subagent: the command refuses a reason that holds `;` or `-->`, as it refuses an empty one.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q305 O544; removed sdd.from cyber-sdd#289 Q306 O545; removed sdd.from cyber-sdd#289 Q307 O547; removed sdd.from cyber-sdd#289 Q271 O466; removed sdd.from cyber-sdd#304 F10; removed sdd.from cyber-sdd#304 Q20; removed sdd.from cyber-sdd#304 Q23 O41; added sdd.decided-by cyber-sdd#289 Q305; added sdd.decided-by cyber-sdd#289 O544; added sdd.decided-by cyber-sdd#289 Q306; added sdd.decided-by cyber-sdd#289 O545; added sdd.decided-by cyber-sdd#289 Q307; added sdd.decided-by cyber-sdd#289 O547; added sdd.decided-by cyber-sdd#289 Q271; added sdd.decided-by cyber-sdd#289 O466; added sdd.decided-by cyber-sdd#304 F10; added sdd.decided-by cyber-sdd#304 Q20; added sdd.decided-by cyber-sdd#304 Q23; added sdd.decided-by cyber-sdd#304 O41.
+
 ## R407
 
 Council 2026-12-19, cyber-sdd#289 Q307 O547: when citers remain, a removal with no successor marks the statement `sdd.removing` and names every citer; the agent repairs each citer; a second removal removes the statement and retires its ID, and refuses while any citer remains; the command never completes a removal on its own (cyber-sdd#289 Q271 O466); a removal with a successor still repoints every citer in one write (R315). It replaces the refusals of UC21.7, UC21.11, and R368 (cyber-sdd#289 Q287 O500). O548 was not chosen. An agent placed this, as a subagent, from UC21.13, to check G18 and G20.
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q307 O547.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q307 O547; added sdd.decided-by cyber-sdd#289 Q307; added sdd.decided-by cyber-sdd#289 O547.
 
 ## R408
 
@@ -2226,6 +2614,8 @@ An agent placed this (assumed), as a subagent, from UC21.14, to check G18, from 
 Council 2026-12-19, cyber-sdd#289 Q310 O553: a mark can be withdrawn when the agent directs it, and the statement keeps its ID, its state, and its citers. O554 was not chosen. Q310 is answered and removed from Open questions.
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q310 O553.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q307 O547; removed sdd.from cyber-sdd#289 Q310 O553; added sdd.decided-by cyber-sdd#289 Q307; added sdd.decided-by cyber-sdd#289 O547; added sdd.decided-by cyber-sdd#289 Q310; added sdd.decided-by cyber-sdd#289 O553.
 
 ## R409
 
@@ -2239,11 +2629,15 @@ On judge finding cyber-sdd#304 F10 (round 23, on 3370d302), settled by the agent
 
 Agent-settled (induced), cyber-sdd#304 F88: the statement's own verdicts rows are those R536 says, which may be several; the text is otherwise as the Council approved it, and it is now induced because an agent changed it, so the Council may restore it. Updated through the command: state approved to induced; text; added sdd.from R536; added sdd.from cyber-sdd#304 F88.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q307 O547; removed sdd.from cyber-sdd#289 Q309 O551; removed sdd.from cyber-sdd#304 F10; removed sdd.from cyber-sdd#304 F88; added sdd.decided-by cyber-sdd#289 Q307; added sdd.decided-by cyber-sdd#289 O547; added sdd.decided-by cyber-sdd#289 Q309; added sdd.decided-by cyber-sdd#289 O551; added sdd.decided-by cyber-sdd#304 F10; added sdd.decided-by cyber-sdd#304 F88.
+
 ## R410
 
 Council 2026-12-19, cyber-sdd#289 Q305 O544, the Council's own option: "we can introduce a `to-be-remove` state, which is a intermediate state that the skill side should clean up anything that reference to it so the reference can be removed. The cli check should report warning or error when the project has reference in this state." On the second case of Q305 (a statement whose references are all valid citing one the registry leaves out): "I think the second part doesn't exist. Why or how can you reference something not yet exist? You should go create that entry first". O542 and O543 were not chosen. Council 2026-12-19, cyber-sdd#289 Q306 O545: the mark is an annotation marker, `sdd.removing`, not a sixth state; the statement keeps its state. O546 (a sixth state on the line) was not chosen. Council 2026-12-19, cyber-sdd#289 Q308 O549: the check reports each statement marked `sdd.removing` as a warning, with its citers, or as ready for the second removal when none remain; the check's outcome stays valid and verify passes; the spec cannot be recorded ready while any remain. O550 was not chosen. An agent placed this, as a subagent, from UC23.16, to check G19 and G23.
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q305 O544, cyber-sdd#289 Q306 O545, and cyber-sdd#289 Q308 O549.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q305 O544; removed sdd.from cyber-sdd#289 Q306 O545; removed sdd.from cyber-sdd#289 Q308 O549; added sdd.decided-by cyber-sdd#289 Q305; added sdd.decided-by cyber-sdd#289 O544; added sdd.decided-by cyber-sdd#289 Q306; added sdd.decided-by cyber-sdd#289 O545; added sdd.decided-by cyber-sdd#289 Q308; added sdd.decided-by cyber-sdd#289 O549.
 
 ## R411
 
@@ -2265,11 +2659,15 @@ Council 2026-12-20, cyber-sdd#289 Q454 O871, which settles judge finding cyber-s
 
 Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q308 O549; added sdd.decided-by cyber-sdd#289 Q308; added sdd.decided-by cyber-sdd#289 O549.
+
 ## UC27.5
 
 Council 2026-12-19, cyber-sdd#289 Q313 O562: "split is a must. That's why we talk about scope." and "yes, the split needs to be taken cared by the cli, so that reference can be updated. Essentially we are bulding an editor. just like vscode, if you move a file, the import statements in other files need to be updated." Read as: design specs may nest to any depth under the project, a design spec may have children of its own, and the commands, the check, and the spec's validation handle the nested tree; the command line is an editor, and every structural change (a statement moved, a spec file or folder created, moved, or renamed) rewrites every reference that names what moved, as an editor updates imports. cyber-sdd#289 Q301 O532's split stands. O559 (do not split), O560 (sibling folders), and O561 (change the tools before the build) were not chosen. An agent placed this (induced), as a subagent, as a failure path of UC27, mirroring UC21.6 and R349, which refuse to remove a statement that holds others: once design specs nest (R413), removing a design spec's `README.md` whose folder holds nested design specs would leave them with no parent.
 
 Council 2026-12-19, the Council's words: "We should make one more rename, changing `<spec>/README.md` to `<spec>/spec.md`." An agent changed, as a subagent, the design spec's file name in the text from `README.md` to `spec.md` (a design spec's `spec.md`); the meaning is unchanged. The files on disk keep their names until the built command moves them.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q313 O562; removed sdd.from Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q313; added sdd.decided-by cyber-sdd#289 O562; added sdd.decided-by Council 2026-12-19.
 
 ## R418
 
@@ -2277,11 +2675,15 @@ An agent placed this (induced), as a subagent, from UC27.5, to check G18 and G22
 
 Council 2026-12-19, the Council's words: "We should make one more rename, changing `<spec>/README.md` to `<spec>/spec.md`." An agent changed, as a subagent, the design spec's file name in the text from `README.md` to `spec.md` (a design spec's `spec.md`); the meaning is unchanged. The files on disk keep their names until the built command moves them.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q313 O562; removed sdd.from Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q313; added sdd.decided-by cyber-sdd#289 O562; added sdd.decided-by Council 2026-12-19.
+
 ## UC18.9
 
 Council 2026-12-19, cyber-sdd#289 Q311 O555: a command refuses a new reference to a statement marked `sdd.removing`, naming the mark. O556 was not chosen. An agent placed this, as a subagent, as a failure path of UC18.
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q311 O555.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q311 O555; added sdd.decided-by cyber-sdd#289 Q311; added sdd.decided-by cyber-sdd#289 O555.
 
 ## UC20.9
 
@@ -2289,17 +2691,23 @@ Council 2026-12-19, cyber-sdd#289 Q311 O555: a command refuses a new reference t
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q311 O555.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q311 O555; added sdd.decided-by cyber-sdd#289 Q311; added sdd.decided-by cyber-sdd#289 O555.
+
 ## UC21.15
 
 Council 2026-12-19, cyber-sdd#289 Q311 O555: a command refuses a new reference to a statement marked `sdd.removing`, naming the mark. O556 was not chosen. An agent placed this, as a subagent, as a failure path of UC21: a removal's successor becomes the target of every citer the removal rewrites, so naming a marked successor adds new references to it.
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q311 O555.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q311 O555; added sdd.decided-by cyber-sdd#289 Q311; added sdd.decided-by cyber-sdd#289 O555.
+
 ## R412
 
 Council 2026-12-19, cyber-sdd#289 Q311 O555: a command refuses a new reference to a statement marked `sdd.removing`, naming the mark. O556 was not chosen. An agent placed this, as a subagent, from UC18.9, UC20.9, and UC21.15, to check G18 and G20. It names the mark by what it is and leaves the marker's name, `sdd.removing`, to UC21.12 (V7). Its last clause keeps approved R410: a reference that already cites a marked statement is the check's warning, not a refusal.
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q311 O555.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q311 O555; added sdd.decided-by cyber-sdd#289 Q311; added sdd.decided-by cyber-sdd#289 O555.
 
 ## UC30
 
@@ -2331,15 +2739,29 @@ Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`
 
 Agent-settled (induced), cyber-sdd#304 F75 (unit 7 command names): the built names of the entry points; `sdd` stays the eventual name (cyber-sdd#305). Updated through the command: text; added sdd.from cyber-sdd#304 F75.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q313 O562; added sdd.decided-by cyber-sdd#289 Q313; added sdd.decided-by cyber-sdd#289 O562.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q313 O562; added sdd.decided-by cyber-sdd#289 Q313; added sdd.decided-by cyber-sdd#289 O562.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q265 O454; removed sdd.from cyber-sdd#304 F75; added sdd.decided-by cyber-sdd#289 Q265; added sdd.decided-by cyber-sdd#289 O454; added sdd.decided-by cyber-sdd#304 F75.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q313 O562; added sdd.decided-by cyber-sdd#289 Q313; added sdd.decided-by cyber-sdd#289 O562.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q313 O562; removed sdd.from cyber-sdd#289 F210; removed sdd.from cyber-sdd#289 F214; removed sdd.from cyber-sdd#289 Q353 O643; removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q396 O744; removed sdd.from cyber-sdd#289 Q405 O753; removed sdd.from cyber-sdd#289 Q432 O816; removed sdd.from cyber-sdd#289 F285; removed sdd.from cyber-sdd#289 Q449 O857; removed sdd.from cyber-sdd#289 F304; added sdd.decided-by cyber-sdd#289 Q313; added sdd.decided-by cyber-sdd#289 O562; added sdd.decided-by cyber-sdd#289 F210; added sdd.decided-by cyber-sdd#289 F214; added sdd.decided-by cyber-sdd#289 Q353; added sdd.decided-by cyber-sdd#289 O643; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q396; added sdd.decided-by cyber-sdd#289 O744; added sdd.decided-by cyber-sdd#289 Q405; added sdd.decided-by cyber-sdd#289 O753; added sdd.decided-by cyber-sdd#289 Q432; added sdd.decided-by cyber-sdd#289 O816; added sdd.decided-by cyber-sdd#289 F285; added sdd.decided-by cyber-sdd#289 Q449; added sdd.decided-by cyber-sdd#289 O857; added sdd.decided-by cyber-sdd#289 F304.
+
 ## UC30.1
 
 An agent placed this (induced), as a subagent, as a failure path of UC30, as UC27.1 is of UC27.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q313 O562; added sdd.decided-by cyber-sdd#289 Q313; added sdd.decided-by cyber-sdd#289 O562.
 
 ## UC30.2
 
 Council 2026-12-19, cyber-sdd#289 Q313 O562: "split is a must. That's why we talk about scope." and "yes, the split needs to be taken cared by the cli, so that reference can be updated. Essentially we are bulding an editor. just like vscode, if you move a file, the import statements in other files need to be updated." Read as: design specs may nest to any depth under the project, a design spec may have children of its own, and the commands, the check, and the spec's validation handle the nested tree; the command line is an editor, and every structural change (a statement moved, a spec file or folder created, moved, or renamed) rewrites every reference that names what moved, as an editor updates imports. cyber-sdd#289 Q301 O532's split stands. O559 (do not split), O560 (sibling folders), and O561 (change the tools before the build) were not chosen. The Council's direction for the use case names this refusal: the move is refused when the destination exists. An agent placed it, as a subagent, as a failure path of UC30.
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q313 O562.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q313 O562; added sdd.decided-by cyber-sdd#289 Q313; added sdd.decided-by cyber-sdd#289 O562.
 
 ## UC30.3
 
@@ -2351,6 +2773,8 @@ On judge finding cyber-sdd#289 F305 (round 21, on 2507fbf3), settled by the agen
 
 Agent-settled (induced), cyber-sdd#304 F78: scoped as R417 is. Updated through the command: text; added sdd.from cyber-sdd#304 F78; added sdd.from UC30.14.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q313 O562; removed sdd.from cyber-sdd#289 Q449 O857; removed sdd.from cyber-sdd#289 F305; removed sdd.from cyber-sdd#304 F78; added sdd.decided-by cyber-sdd#289 Q313; added sdd.decided-by cyber-sdd#289 O562; added sdd.decided-by cyber-sdd#289 Q449; added sdd.decided-by cyber-sdd#289 O857; added sdd.decided-by cyber-sdd#289 F305; added sdd.decided-by cyber-sdd#304 F78.
+
 ## UC30.4
 
 An agent placed this (induced), as a subagent, as a failure path of UC30, as UC26.3 is of UC26 (V13).
@@ -2359,15 +2783,21 @@ An agent placed this (induced), as a subagent, as a failure path of UC30, as UC2
 
 An agent placed this (induced), as a subagent, as a failure path of UC30, on cyber-sdd#289 F124, as for every command that writes.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F124; added sdd.decided-by cyber-sdd#289 F124.
+
 ## UC30.6
 
 An agent placed this (induced), as a subagent, as a failure path of UC30, on cyber-sdd#289 F165, as for every command that writes more than one file.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F165; added sdd.decided-by cyber-sdd#289 F165.
 
 ## R413
 
 Council 2026-12-19, cyber-sdd#289 Q313 O562: "split is a must. That's why we talk about scope." and "yes, the split needs to be taken cared by the cli, so that reference can be updated. Essentially we are bulding an editor. just like vscode, if you move a file, the import statements in other files need to be updated." Read as: design specs may nest to any depth under the project, a design spec may have children of its own, and the commands, the check, and the spec's validation handle the nested tree; the command line is an editor, and every structural change (a statement moved, a spec file or folder created, moved, or renamed) rewrites every reference that names what moved, as an editor updates imports. cyber-sdd#289 Q301 O532's split stands. O559 (do not split), O560 (sibling folders), and O561 (change the tools before the build) were not chosen. An agent placed this, as a subagent, from UC23, UC24, and UC26, to check G18, G19, and G21: the project's design specs form one tree at any depth, and the commands, the check, and the validation apply to a design spec at any depth what they apply to a child of the root, and to one that has children what they apply to a parent.
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q313 O562.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q313 O562; added sdd.decided-by cyber-sdd#289 Q313; added sdd.decided-by cyber-sdd#289 O562.
 
 ## R415
 
@@ -2379,11 +2809,15 @@ Council 2026-12-19, cyber-sdd#289 F210: the example "as a bare ID or a `parent#`
 
 Council 2026-12-19, cyber-sdd#289 F222, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent split this, as a subagent, into one criterion for each behavior, with no change of meaning: this ID keeps the first, the spec file or folder at its new path with its records and nested specs, its IDs kept, and the change all-or-nothing; R460 holds the spec files' references that name it by its path, R461 the realization keys, `verdicts.md` rows, and test names that do, R462 the tables of children and the link to the parent's terms, R463 the other references the move would leave not resolving, and R464 the record paragraphs. Each part stays approved, as this text was (cyber-sdd#289 Q313 O562). The root design spec's case (cyber-sdd#289 F214) is new: R457 holds it, induced.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q313 O562; removed sdd.from cyber-sdd#289 F222; added sdd.decided-by cyber-sdd#289 Q313; added sdd.decided-by cyber-sdd#289 O562; added sdd.decided-by cyber-sdd#289 F222.
+
 ## R416
 
 Council 2026-12-19, cyber-sdd#289 Q313 O562: "split is a must. That's why we talk about scope." and "yes, the split needs to be taken cared by the cli, so that reference can be updated. Essentially we are bulding an editor. just like vscode, if you move a file, the import statements in other files need to be updated." Read as: design specs may nest to any depth under the project, a design spec may have children of its own, and the commands, the check, and the spec's validation handle the nested tree; the command line is an editor, and every structural change (a statement moved, a spec file or folder created, moved, or renamed) rewrites every reference that names what moved, as an editor updates imports. cyber-sdd#289 Q301 O532's split stands. O559 (do not split), O560 (sibling folders), and O561 (change the tools before the build) were not chosen. An agent placed this, as a subagent, from UC30.2, to check G18.
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q313 O562.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q313 O562; added sdd.decided-by cyber-sdd#289 Q313; added sdd.decided-by cyber-sdd#289 O562.
 
 ## R417
 
@@ -2394,6 +2828,8 @@ Judge round 20, on the Council's instruction of 2026-12-19, "go fix all the spec
 On judge finding cyber-sdd#289 F305 (round 21, on 2507fbf3), settled by the agent, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: "under" is read as the direct parent, the design spec whose folder directly holds the moved spec's folder.
 
 Agent-settled (induced), cyber-sdd#304 F78: R417 refused naming the root design spec with no qualifier, which conflicted with R539; it is scoped to the root's folder, which does not move, and the in-place rename of its file is R539's. Updated through the command: text; added sdd.from cyber-sdd#304 F78; added sdd.from R539.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q313 O562; removed sdd.from cyber-sdd#289 Q449 O857; removed sdd.from cyber-sdd#289 F305; removed sdd.from cyber-sdd#304 F78; added sdd.decided-by cyber-sdd#289 Q313; added sdd.decided-by cyber-sdd#289 O562; added sdd.decided-by cyber-sdd#289 Q449; added sdd.decided-by cyber-sdd#289 O857; added sdd.decided-by cyber-sdd#289 F305; added sdd.decided-by cyber-sdd#304 F78.
 
 ## UC24.10
 
@@ -2425,6 +2861,8 @@ Judge round 27 finding cyber-sdd#304 F28, settled by the agent. An agent revised
 
 Judge finding cyber-sdd#304 F13 (the round on 208c3583), settled by the agent. An agent revised this, as a subagent, so the scope is a file that is not a spec or a file that does not opt in, as R534 covers any file that does not opt in. It stays approved.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q331; removed sdd.from cyber-sdd#289 Q313 O562; removed sdd.from cyber-sdd#289 Q343 O622; removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q396 O744; removed sdd.from cyber-sdd#289 Q405 O753; removed sdd.from cyber-sdd#289 Q417 O780; removed sdd.from cyber-sdd#289 F272; removed sdd.from cyber-sdd#289 Q429 O811; removed sdd.from cyber-sdd#289 Q444 O846; removed sdd.from cyber-sdd#289 F300; removed sdd.from cyber-sdd#289 F301; removed sdd.from cyber-sdd#289 F302; removed sdd.from cyber-sdd#289 Q452 O866; removed sdd.from cyber-sdd#304 F6; removed sdd.from cyber-sdd#304 F28; added sdd.decided-by cyber-sdd#289 Q331; added sdd.decided-by cyber-sdd#289 Q313; added sdd.decided-by cyber-sdd#289 O562; added sdd.decided-by cyber-sdd#289 Q343; added sdd.decided-by cyber-sdd#289 O622; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q396; added sdd.decided-by cyber-sdd#289 O744; added sdd.decided-by cyber-sdd#289 Q405; added sdd.decided-by cyber-sdd#289 O753; added sdd.decided-by cyber-sdd#289 Q417; added sdd.decided-by cyber-sdd#289 O780; added sdd.decided-by cyber-sdd#289 F272; added sdd.decided-by cyber-sdd#289 Q429; added sdd.decided-by cyber-sdd#289 O811; added sdd.decided-by cyber-sdd#289 Q444; added sdd.decided-by cyber-sdd#289 O846; added sdd.decided-by cyber-sdd#289 F300; added sdd.decided-by cyber-sdd#289 F301; added sdd.decided-by cyber-sdd#289 F302; added sdd.decided-by cyber-sdd#289 Q452; added sdd.decided-by cyber-sdd#289 O866; added sdd.decided-by cyber-sdd#304 F6; added sdd.decided-by cyber-sdd#304 F28.
+
 ## UC24.11
 
 An agent placed this (assumed), as a subagent, as a path of UC24, on cyber-sdd#289 Q319, the Council's words: "that's not true. The parent and child is a connection.", and on cyber-sdd#289 Q331: a spec at any depth can cite the root and each spec between, with no root path form, and with the project read as a whole a bare ID resolves to the one item of the tree that holds it, IDs being unique there (cyber-sdd#289 Q315 O565). Whether a sibling's item resolves too is open as Q332, with O597 written. It is assumed.
@@ -2447,6 +2885,8 @@ Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import st
 
 Council 2026-12-19, cyber-sdd#289 Q396 O744, the Council's words: "shouldn't have fallback" and "Should we eliminate the concept of spec root / absolute path? Absolution path works for file system, but has portability problem for plugins/skills. The only other thing we should support is home folder, i.e. `~/<path>`." Council 2026-12-19, cyber-sdd#289 Q405 O753, the Council's words: "we should be compatible with the skill spec when possible. That means we do need to discover and relate to the skill root when the reference takes the form of `a/b`." An agent revised this, as a subagent: another spec's item is named by a key or read through a path; the rooted folder path (UC24.1) and `/#<ID>` (UC24.8), both removed, are gone from its list. It stays approved.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q319; removed sdd.from cyber-sdd#289 Q331; removed sdd.from cyber-sdd#289 Q332 O603; removed sdd.from cyber-sdd#289 Q335 O608; removed sdd.from cyber-sdd#289 Q353 O643; removed sdd.from cyber-sdd#289 Q372 O682; removed sdd.from cyber-sdd#289 Q363 O680; removed sdd.from cyber-sdd#289 Q388 O715; removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q396 O744; removed sdd.from cyber-sdd#289 Q405 O753; added sdd.decided-by cyber-sdd#289 Q319; added sdd.decided-by cyber-sdd#289 Q331; added sdd.decided-by cyber-sdd#289 Q332; added sdd.decided-by cyber-sdd#289 O603; added sdd.decided-by cyber-sdd#289 Q335; added sdd.decided-by cyber-sdd#289 O608; added sdd.decided-by cyber-sdd#289 Q353; added sdd.decided-by cyber-sdd#289 O643; added sdd.decided-by cyber-sdd#289 Q372; added sdd.decided-by cyber-sdd#289 O682; added sdd.decided-by cyber-sdd#289 Q363; added sdd.decided-by cyber-sdd#289 O680; added sdd.decided-by cyber-sdd#289 Q388; added sdd.decided-by cyber-sdd#289 O715; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q396; added sdd.decided-by cyber-sdd#289 O744; added sdd.decided-by cyber-sdd#289 Q405; added sdd.decided-by cyber-sdd#289 O753.
+
 ## UC25.7
 
 An agent placed this (induced), as a subagent, as a path of UC25, on cyber-sdd#289 F172, cyber-sdd#289 Q313 O562, and cyber-sdd#289 Q331: the command line is an editor, and a moved statement's own references that would no longer resolve from the destination, a relative reference or a `parent#` item, are rewritten, as R415 words it for a moved spec.
@@ -2463,13 +2903,19 @@ Council 2026-12-20, cyber-sdd#289 Q436 O827, the Council's words: "Q436: ok." Re
 
 On judge finding cyber-sdd#304 F52 (round 33), settled by the agent. An agent revised this, as a subagent: the rule named only "a bare ID" that names an item of the source, while UC24.11 and R437 say a bare item is a bare statement ID or a bare range; it now says "a bare ID or a bare range", so a moved statement carrying `sdd.from: R1..R5` has its range rewritten through the source's key in a braced group, as UC24.17 and R472 say. R485 (a range that cites the moved statement) is a different case and reads right unchanged.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F172; removed sdd.from cyber-sdd#289 Q313 O562; removed sdd.from cyber-sdd#289 Q331; removed sdd.from cyber-sdd#289 F214; removed sdd.from cyber-sdd#289 Q353 O643; removed sdd.from cyber-sdd#289 Q396 O744; removed sdd.from cyber-sdd#289 Q405 O753; removed sdd.from cyber-sdd#289 Q432 O816; removed sdd.from cyber-sdd#289 Q420 O788; removed sdd.from cyber-sdd#289 F285; removed sdd.from cyber-sdd#289 Q436 O827; removed sdd.from cyber-sdd#304 F52; added sdd.decided-by cyber-sdd#289 F172; added sdd.decided-by cyber-sdd#289 Q313; added sdd.decided-by cyber-sdd#289 O562; added sdd.decided-by cyber-sdd#289 Q331; added sdd.decided-by cyber-sdd#289 F214; added sdd.decided-by cyber-sdd#289 Q353; added sdd.decided-by cyber-sdd#289 O643; added sdd.decided-by cyber-sdd#289 Q396; added sdd.decided-by cyber-sdd#289 O744; added sdd.decided-by cyber-sdd#289 Q405; added sdd.decided-by cyber-sdd#289 O753; added sdd.decided-by cyber-sdd#289 Q432; added sdd.decided-by cyber-sdd#289 O816; added sdd.decided-by cyber-sdd#289 Q420; added sdd.decided-by cyber-sdd#289 O788; added sdd.decided-by cyber-sdd#289 F285; added sdd.decided-by cyber-sdd#289 Q436; added sdd.decided-by cyber-sdd#289 O827; added sdd.decided-by cyber-sdd#304 F52.
+
 ## UC26.8
 
 An agent placed this (induced), as a subagent, as a path of UC26, from R377 (a new child gets its row in the parent's table of children) and the Council's direction on cyber-sdd#289 Q317, kept when it retracted O580 (see the Section entry): a parent that gains its first child gains a table of children.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q317; removed sdd.from cyber-sdd#289 Q313 O562; added sdd.decided-by cyber-sdd#289 Q317; added sdd.decided-by cyber-sdd#289 Q313; added sdd.decided-by cyber-sdd#289 O562.
+
 ## UC27.7
 
 An agent placed this (induced), as a subagent, as a path of UC27, from R381 (a removed child leaves its parent's table of children) and the Council's direction on cyber-sdd#289 Q317, kept when it retracted O580: a parent that loses its last child loses its table of children.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q317; removed sdd.from cyber-sdd#289 Q313 O562; added sdd.decided-by cyber-sdd#289 Q317; added sdd.decided-by cyber-sdd#289 Q313; added sdd.decided-by cyber-sdd#289 O562.
 
 ## UC29.6
 
@@ -2477,9 +2923,13 @@ An agent placed this (induced), as a subagent, as a path of UC29, on cyber-sdd#2
 
 Judge finding cyber-sdd#304 F40, settled by the agent. An agent revised this, as a subagent: a stray inline source token, `cyber-sdd#304 Q23 O41`, written into the prose by a misplaced annotation edit, is deleted; the statement is otherwise as it was.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F180; removed sdd.from cyber-sdd#289 Q324 O583; removed sdd.from cyber-sdd#289 Q326 O587; added sdd.decided-by cyber-sdd#289 F180; added sdd.decided-by cyber-sdd#289 Q324; added sdd.decided-by cyber-sdd#289 O583; added sdd.decided-by cyber-sdd#289 Q326; added sdd.decided-by cyber-sdd#289 O587.
+
 ## UC30.9
 
 An agent placed this (induced), as a subagent, as a path of UC30, from R415 (a moved spec leaves the old parent's table and gets a row in the new one's) and the Council's direction on cyber-sdd#289 Q317, kept when it retracted O580: a move that leaves a parent with no child, or gives one its first, keeps each table of children current.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q317; removed sdd.from cyber-sdd#289 Q313 O562; added sdd.decided-by cyber-sdd#289 Q317; added sdd.decided-by cyber-sdd#289 Q313; added sdd.decided-by cyber-sdd#289 O562.
 
 ## UC30.10
 
@@ -2494,6 +2944,8 @@ Council 2026-12-19, cyber-sdd#289 Q363, the Council's own option O680: "relative
 Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". An agent revised this, as a subagent: the paths rewritten are a moved spec's own `implements:`, `imports:`, and `tests:` paths and each `implements:` or `imports:` path naming a moved file; the `implementedBy:` paths are dropped. It stays approved.
 
 Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "`implements` and `sources` are just references used for specific purposes. The syntax should support all format (unless it doesn't make sense for a specific case)." and "q432: o816." On judge finding cyber-sdd#289 F285, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: the moved spec's `sources:` paths, and each `sources:` path elsewhere that names a moved file, are rewritten as `implements:` and `imports:` paths are; each `sdd.decided-by` item through a key stays as it is. It stays approved.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F175; removed sdd.from cyber-sdd#289 Q313 O562; removed sdd.from cyber-sdd#289 Q335 O608; removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q363 O680; removed sdd.from cyber-sdd#289 Q388 O715; removed sdd.from cyber-sdd#289 Q432 O816; removed sdd.from cyber-sdd#289 F285; added sdd.decided-by cyber-sdd#289 F175; added sdd.decided-by cyber-sdd#289 Q313; added sdd.decided-by cyber-sdd#289 O562; added sdd.decided-by cyber-sdd#289 Q335; added sdd.decided-by cyber-sdd#289 O608; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q363; added sdd.decided-by cyber-sdd#289 O680; added sdd.decided-by cyber-sdd#289 Q388; added sdd.decided-by cyber-sdd#289 O715; added sdd.decided-by cyber-sdd#289 Q432; added sdd.decided-by cyber-sdd#289 O816; added sdd.decided-by cyber-sdd#289 F285.
 
 ## UC30.11
 
@@ -2511,6 +2963,8 @@ Council 2026-12-20, cyber-sdd#289 Q439 O835, the Council's words: "ok", to the r
 
 Council 2026-12-20, cyber-sdd#289 Q443 O844, the Council's words: "ok", to the recommendation O844 over the agent choice O843. Council 2026-12-20, cyber-sdd#289 Q444 O846, the Council's words: "q444: ok with o846. Just a different idea. What if we reference the key by prefixing with `$` or something?", and cyber-sdd#289 Q451 O864, on that idea, the Council's words: "q451 o864." An agent revised this, as a subagent: the rewrite names the same item or file through a key, an entry added as R473 says, and the path form for a whole file or an undeclared file that is not a spec is gone.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q331; removed sdd.from cyber-sdd#289 Q313 O562; removed sdd.from cyber-sdd#289 Q353 O643; removed sdd.from cyber-sdd#289 Q360; removed sdd.from cyber-sdd#289 Q363 O680; removed sdd.from cyber-sdd#289 Q439 O835; removed sdd.from cyber-sdd#289 Q443 O844; removed sdd.from cyber-sdd#289 Q444 O846; added sdd.decided-by cyber-sdd#289 Q331; added sdd.decided-by cyber-sdd#289 Q313; added sdd.decided-by cyber-sdd#289 O562; added sdd.decided-by cyber-sdd#289 Q353; added sdd.decided-by cyber-sdd#289 O643; added sdd.decided-by cyber-sdd#289 Q360; added sdd.decided-by cyber-sdd#289 Q363; added sdd.decided-by cyber-sdd#289 O680; added sdd.decided-by cyber-sdd#289 Q439; added sdd.decided-by cyber-sdd#289 O835; added sdd.decided-by cyber-sdd#289 Q443; added sdd.decided-by cyber-sdd#289 O844; added sdd.decided-by cyber-sdd#289 Q444; added sdd.decided-by cyber-sdd#289 O846.
+
 ## R434
 
 Council 2026-12-19, cyber-sdd#289 Q331 (the words are in the Section entry): "Look at the project as a whole and update the registry as you resolve the references." An agent placed this, as a subagent, from UC29 and UC23, to check G23, G17, and G18: one pass over the project resolves its references and brings the registry up to date, and the registry records what that pass resolved; the check reads the project as a whole too and writes nothing to the registry.
@@ -2518,6 +2972,8 @@ Council 2026-12-19, cyber-sdd#289 Q331 (the words are in the Section entry): "Lo
 Approved by the Council 2026-12-19, cyber-sdd#289 Q331.
 
 On judge finding cyber-sdd#304 F27 (round 26), settled by the agent. An agent revised this, as a subagent: the criterion states the outcome only: it drops "in one pass", an internal step, which stays in realization.md, drops "even when the caller names a part" as its own wording and links R356 for it, and says the read and the verifying command, as the check, write nothing to the registry (UC29 Trigger, F26). It stays approved.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q331; removed sdd.from cyber-sdd#304 F27; added sdd.decided-by cyber-sdd#289 Q331; added sdd.decided-by cyber-sdd#304 F27.
 
 ## R435
 
@@ -2536,6 +2992,8 @@ Council 2026-12-20, cyber-sdd#289 Q429 O811, the Council's words: "About R517 an
 Council 2026-12-20, cyber-sdd#304 Q5 O18, the Council's words: "q5: o18 is fine, except the file can be (should be?) opted in with the metadata in the frontmatter." An agent revised this, as a subagent: the item of a file that is not a spec named by a list identifier is no longer "the item of that ID", which the spec left undefined; it cites the list identifier (R532), which a file that opts in declares. The rest of the statement is unchanged. It stays approved.
 
 Judge round 27 finding cyber-sdd#304 F28, settled by the agent. An agent revised this, as a subagent, so a path to a file that is not a spec, not only a file of a research dossier, names a list identifier: the dossier stays the example. A file that does not opt in resolves to no item (UC24.38, R534).
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q331; removed sdd.from cyber-sdd#289 Q313 O562; removed sdd.from cyber-sdd#289 Q343 O622; removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q429 O811; removed sdd.from cyber-sdd#304 F28; added sdd.decided-by cyber-sdd#289 Q331; added sdd.decided-by cyber-sdd#289 Q313; added sdd.decided-by cyber-sdd#289 O562; added sdd.decided-by cyber-sdd#289 Q343; added sdd.decided-by cyber-sdd#289 O622; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q429; added sdd.decided-by cyber-sdd#289 O811; added sdd.decided-by cyber-sdd#304 F28.
 
 ## R436
 
@@ -2563,6 +3021,8 @@ Council 2026-12-20, cyber-sdd#289 Q454 O871, which settles judge finding cyber-s
 
 Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q331; removed sdd.from cyber-sdd#289 Q313 O562; removed sdd.from cyber-sdd#289 Q353 O643; removed sdd.from cyber-sdd#289 Q360; removed sdd.from cyber-sdd#289 Q363 O680; removed sdd.from cyber-sdd#289 Q432 O816; removed sdd.from cyber-sdd#289 F285; removed sdd.from cyber-sdd#289 Q439 O835; removed sdd.from cyber-sdd#289 Q443 O844; removed sdd.from cyber-sdd#289 Q444 O846; added sdd.decided-by cyber-sdd#289 Q331; added sdd.decided-by cyber-sdd#289 Q313; added sdd.decided-by cyber-sdd#289 O562; added sdd.decided-by cyber-sdd#289 Q353; added sdd.decided-by cyber-sdd#289 O643; added sdd.decided-by cyber-sdd#289 Q360; added sdd.decided-by cyber-sdd#289 Q363; added sdd.decided-by cyber-sdd#289 O680; added sdd.decided-by cyber-sdd#289 Q432; added sdd.decided-by cyber-sdd#289 O816; added sdd.decided-by cyber-sdd#289 F285; added sdd.decided-by cyber-sdd#289 Q439; added sdd.decided-by cyber-sdd#289 O835; added sdd.decided-by cyber-sdd#289 Q443; added sdd.decided-by cyber-sdd#289 O844; added sdd.decided-by cyber-sdd#289 Q444; added sdd.decided-by cyber-sdd#289 O846.
+
 ## R437
 
 An agent placed this (assumed), as a subagent, from UC24.11, to check G21, on cyber-sdd#289 Q319 and cyber-sdd#289 Q331: with the project read as a whole, a bare design-spec ID the citing spec does not hold resolves to the one item of the tree that holds it, IDs being unique there (cyber-sdd#289 Q315 O565). Q332 asks the Council to confirm it, O597, or to choose O598 (only along the chain of parents and descendants). It is assumed.
@@ -2585,6 +3045,8 @@ Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import st
 
 Council 2026-12-19, cyber-sdd#289 Q396 O744, the Council's words: "shouldn't have fallback" and "Should we eliminate the concept of spec root / absolute path? Absolution path works for file system, but has portability problem for plugins/skills. The only other thing we should support is home folder, i.e. `~/<path>`." Council 2026-12-19, cyber-sdd#289 Q405 O753, the Council's words: "we should be compatible with the skill spec when possible. That means we do need to discover and relate to the skill root when the reference takes the form of `a/b`." An agent revised this, as a subagent: as UC24.11, another spec's item is named by a key or read through a path; R337 and R414, removed, leave its list. It stays approved.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q319; removed sdd.from cyber-sdd#289 Q331; removed sdd.from cyber-sdd#289 Q332 O603; removed sdd.from cyber-sdd#289 Q335 O608; removed sdd.from cyber-sdd#289 Q353 O643; removed sdd.from cyber-sdd#289 Q372 O682; removed sdd.from cyber-sdd#289 Q363 O680; removed sdd.from cyber-sdd#289 Q388 O715; removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q396 O744; removed sdd.from cyber-sdd#289 Q405 O753; added sdd.decided-by cyber-sdd#289 Q319; added sdd.decided-by cyber-sdd#289 Q331; added sdd.decided-by cyber-sdd#289 Q332; added sdd.decided-by cyber-sdd#289 O603; added sdd.decided-by cyber-sdd#289 Q335; added sdd.decided-by cyber-sdd#289 O608; added sdd.decided-by cyber-sdd#289 Q353; added sdd.decided-by cyber-sdd#289 O643; added sdd.decided-by cyber-sdd#289 Q372; added sdd.decided-by cyber-sdd#289 O682; added sdd.decided-by cyber-sdd#289 Q363; added sdd.decided-by cyber-sdd#289 O680; added sdd.decided-by cyber-sdd#289 Q388; added sdd.decided-by cyber-sdd#289 O715; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q396; added sdd.decided-by cyber-sdd#289 O744; added sdd.decided-by cyber-sdd#289 Q405; added sdd.decided-by cyber-sdd#289 O753.
+
 ## R438
 
 An agent placed this (induced), as a subagent, from UC26.8, UC27.7, and UC30.9, to check G18 and G22: R377, R381, and R415 already have the commands write a child's row and its link to its parent's terms; the Council's direction on cyber-sdd#289 Q317, kept when it retracted O580 (see the Section entry), is that the commands keep them current, so a parent gains its table of children with its first child and loses it with its last, and a moved spec's parent link moves with it.
@@ -2594,6 +3056,8 @@ Council 2026-12-19, cyber-sdd#289 F222, on the Council's instruction of 2026-12-
 Agent-settled (induced), cyber-sdd#304 F66 (unit 7e F6): the columns of the table of children, as the parent spec of the project has them. Updated through the command: text; added sdd.from cyber-sdd#304 F66.
 
 Agent-settled (induced), cyber-sdd#304 F84: the column labels are no longer pinned; the criterion states what a child's row must let a reader find and names the parent's table of children as the home of its form. Updated through the command: text; added sdd.from project-spec; added sdd.from cyber-sdd#304 F84.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q317; removed sdd.from cyber-sdd#289 Q313 O562; removed sdd.from cyber-sdd#289 F222; removed sdd.from cyber-sdd#304 F66; removed sdd.from cyber-sdd#304 F84; added sdd.decided-by cyber-sdd#289 Q317; added sdd.decided-by cyber-sdd#289 Q313; added sdd.decided-by cyber-sdd#289 O562; added sdd.decided-by cyber-sdd#289 F222; added sdd.decided-by cyber-sdd#304 F66; added sdd.decided-by cyber-sdd#304 F84.
 
 ## R440
 
@@ -2609,13 +3073,19 @@ Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import st
 
 Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "`implements` and `sources` are just references used for specific purposes. The syntax should support all format (unless it doesn't make sense for a specific case)." and "q432: o816." On judge finding cyber-sdd#289 F285, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: `sources:` paths are rewritten as `implements:` and `imports:` paths are. It stays approved.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F175; removed sdd.from cyber-sdd#289 Q313 O562; removed sdd.from cyber-sdd#289 Q335 O608; removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q363 O680; removed sdd.from cyber-sdd#289 Q388 O715; removed sdd.from cyber-sdd#289 Q432 O816; removed sdd.from cyber-sdd#289 F285; added sdd.decided-by cyber-sdd#289 F175; added sdd.decided-by cyber-sdd#289 Q313; added sdd.decided-by cyber-sdd#289 O562; added sdd.decided-by cyber-sdd#289 Q335; added sdd.decided-by cyber-sdd#289 O608; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q363; added sdd.decided-by cyber-sdd#289 O680; added sdd.decided-by cyber-sdd#289 Q388; added sdd.decided-by cyber-sdd#289 O715; added sdd.decided-by cyber-sdd#289 Q432; added sdd.decided-by cyber-sdd#289 O816; added sdd.decided-by cyber-sdd#289 F285.
+
 ## R441
 
 An agent placed this (induced), as a subagent, from UC29.6, to check G23 and G18, on cyber-sdd#289 F180, from R405 as cyber-sdd#289 Q324 O583 and cyber-sdd#289 Q326 O587 decide it: the citers that count are only statements the files hold, by their text or their kept value, and the update changes neither, so one pass gives a registry that does not depend on the order the statements are taken in.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F180; removed sdd.from cyber-sdd#289 Q324 O583; removed sdd.from cyber-sdd#289 Q326 O587; added sdd.decided-by cyber-sdd#289 F180; added sdd.decided-by cyber-sdd#289 Q324; added sdd.decided-by cyber-sdd#289 O583; added sdd.decided-by cyber-sdd#289 Q326; added sdd.decided-by cyber-sdd#289 O587.
+
 ## R442
 
 An agent placed this (induced), as a subagent, on cyber-sdd#289 F186, from G18 (approved, cyber-sdd#289 Q282 O490), which names the creation and removal of a spec file among the changes that go through the command line, and from UC26, UC27, and UC30: the writers create, remove, move, and rename spec files only through the commands, as R345 requires for statements and references. R345 itself stays as it is (cyber-sdd#289 Q321 O578).
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F186; added sdd.decided-by cyber-sdd#289 F186.
 
 ## R443
 
@@ -2625,11 +3095,15 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q333 O599.
 
 Council 2026-12-19, the Council's words: "We should make one more rename, changing `<spec>/README.md` to `<spec>/spec.md`." An agent changed, as a subagent, the design spec's file name in the text from `README.md` to `spec.md` (a child's `spec.md`); the meaning is unchanged. The files on disk keep their names until the built command moves them.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q317; removed sdd.from cyber-sdd#289 Q333 O599; removed sdd.from Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q317; added sdd.decided-by cyber-sdd#289 Q333; added sdd.decided-by cyber-sdd#289 O599; added sdd.decided-by Council 2026-12-19.
+
 ## R444
 
 Council 2026-12-19, cyber-sdd#289 Q332, the Council's own option O603: "q332: what I mean is scope. That the system needs to know if a particuler ID has been used. We can review the reference ID to see how to make them unique, e.g. local `UC1`, and relative `../some-spec/readme.md#UC1`". Read as: a bare ID is local, naming an item of the citing spec file; an item of another spec is named by a reference relative to the citing file, `<relative path>#<ID>`, as an import names another module; and the project is the scope the registry covers, knowing every ID used and retired in every spec of the project. O597 and O598 were not chosen. ID uniqueness across the tree (cyber-sdd#289 Q315 O565, V2, R303) is not changed by this decision. An agent placed this, as a subagent, from UC29 and UC18, to check G23 and G18: the registry covers the project, holds every ID in use and retired in each of its spec files, and a command tells from it whether an ID has been used.
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q332 O603.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q332 O603; added sdd.decided-by cyber-sdd#289 Q332; added sdd.decided-by cyber-sdd#289 O603.
 
 ## UC24.12
 
@@ -2671,6 +3145,8 @@ Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`
 
 Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the example imports the root design spec under its key `project-spec`, not a key derived from its folder name.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q335 O608; removed sdd.from cyber-sdd#289 Q361; removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q372 O682; removed sdd.from cyber-sdd#289 Q363 O680; removed sdd.from cyber-sdd#289 Q388 O715; removed sdd.from cyber-sdd#289 Q396 O744; removed sdd.from cyber-sdd#289 Q402 O747; removed sdd.from cyber-sdd#289 Q418 O782; removed sdd.from cyber-sdd#289 Q419 O786; removed sdd.from cyber-sdd#289 Q424 O803; removed sdd.from cyber-sdd#289 Q432 O816; removed sdd.from cyber-sdd#289 Q437 O833; removed sdd.from cyber-sdd#289 Q442 O841; removed sdd.from cyber-sdd#289 Q444 O846; removed sdd.from cyber-sdd#289 Q449 O857; removed sdd.from cyber-sdd#289 Q454 O871; removed sdd.from cyber-sdd#289 Q433 O821; removed sdd.from cyber-sdd#304 F2; added sdd.decided-by cyber-sdd#289 Q335; added sdd.decided-by cyber-sdd#289 O608; added sdd.decided-by cyber-sdd#289 Q361; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q372; added sdd.decided-by cyber-sdd#289 O682; added sdd.decided-by cyber-sdd#289 Q363; added sdd.decided-by cyber-sdd#289 O680; added sdd.decided-by cyber-sdd#289 Q388; added sdd.decided-by cyber-sdd#289 O715; added sdd.decided-by cyber-sdd#289 Q396; added sdd.decided-by cyber-sdd#289 O744; added sdd.decided-by cyber-sdd#289 Q402; added sdd.decided-by cyber-sdd#289 O747; added sdd.decided-by cyber-sdd#289 Q418; added sdd.decided-by cyber-sdd#289 O782; added sdd.decided-by cyber-sdd#289 Q419; added sdd.decided-by cyber-sdd#289 O786; added sdd.decided-by cyber-sdd#289 Q424; added sdd.decided-by cyber-sdd#289 O803; added sdd.decided-by cyber-sdd#289 Q432; added sdd.decided-by cyber-sdd#289 O816; added sdd.decided-by cyber-sdd#289 Q437; added sdd.decided-by cyber-sdd#289 O833; added sdd.decided-by cyber-sdd#289 Q442; added sdd.decided-by cyber-sdd#289 O841; added sdd.decided-by cyber-sdd#289 Q444; added sdd.decided-by cyber-sdd#289 O846; added sdd.decided-by cyber-sdd#289 Q449; added sdd.decided-by cyber-sdd#289 O857; added sdd.decided-by cyber-sdd#289 Q454; added sdd.decided-by cyber-sdd#289 O871; added sdd.decided-by cyber-sdd#289 Q433; added sdd.decided-by cyber-sdd#289 O821; added sdd.decided-by cyber-sdd#304 F2.
+
 ## UC24.13
 
 Council 2026-12-19, cyber-sdd#289 Q336 O610: "q336: o610. The `implements` is a record, which requires key anyway." Read as: every `implements:` entry declares its key; `implements:` is a record from key to path, not a list. O609 was not chosen. An agent placed this, as a subagent, as a path of UC24, from G21 and G18.
@@ -2694,6 +3170,8 @@ Council 2026-12-20, cyber-sdd#289 Q442 O841, the Council's words: "ok", to the r
 On judge finding cyber-sdd#304 F5 (round 22, on b3d0ca39), settled by the agent. An agent revised this, as a subagent: the inline rationale "since only a spec holds statements to carry out" moves out of the statement into this record, as the spec holds rationale only as links. The reason stands: only a spec holds statements for an `implements:` entry's file to carry out. It stays approved.
 
 On a minor judge finding of round 24 (on debac0cf), settled by the agent, with cyber-sdd#304 Q4 O9. An agent revised this, as a subagent: it said the check reports every entry a command refuses, but a keyless entry is derived by a command, not refused (R498); it now says the check reports an entry written by hand that a command refuses to add, or that has no key, as R507 and UC23.18 say. It stays approved.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q336 O610; removed sdd.from cyber-sdd#289 Q356 O650; removed sdd.from cyber-sdd#289 F244; removed sdd.from cyber-sdd#289 Q388 O715; removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q406 O755; removed sdd.from cyber-sdd#289 Q399 O738; removed sdd.from cyber-sdd#289 F266; removed sdd.from cyber-sdd#289 Q404 O757; removed sdd.from cyber-sdd#289 Q419 O786; removed sdd.from cyber-sdd#289 Q424 O803; removed sdd.from cyber-sdd#289 Q432 O816; removed sdd.from cyber-sdd#289 F289; removed sdd.from cyber-sdd#289 Q437 O833; removed sdd.from cyber-sdd#289 Q442 O841; removed sdd.from cyber-sdd#304 F5; removed sdd.from cyber-sdd#304 Q4 O9; added sdd.decided-by cyber-sdd#289 Q336; added sdd.decided-by cyber-sdd#289 O610; added sdd.decided-by cyber-sdd#289 Q356; added sdd.decided-by cyber-sdd#289 O650; added sdd.decided-by cyber-sdd#289 F244; added sdd.decided-by cyber-sdd#289 Q388; added sdd.decided-by cyber-sdd#289 O715; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q406; added sdd.decided-by cyber-sdd#289 O755; added sdd.decided-by cyber-sdd#289 Q399; added sdd.decided-by cyber-sdd#289 O738; added sdd.decided-by cyber-sdd#289 F266; added sdd.decided-by cyber-sdd#289 Q404; added sdd.decided-by cyber-sdd#289 O757; added sdd.decided-by cyber-sdd#289 Q419; added sdd.decided-by cyber-sdd#289 O786; added sdd.decided-by cyber-sdd#289 Q424; added sdd.decided-by cyber-sdd#289 O803; added sdd.decided-by cyber-sdd#289 Q432; added sdd.decided-by cyber-sdd#289 O816; added sdd.decided-by cyber-sdd#289 F289; added sdd.decided-by cyber-sdd#289 Q437; added sdd.decided-by cyber-sdd#289 O833; added sdd.decided-by cyber-sdd#289 Q442; added sdd.decided-by cyber-sdd#289 O841; added sdd.decided-by cyber-sdd#304 F5; added sdd.decided-by cyber-sdd#304 Q4; added sdd.decided-by cyber-sdd#304 O9.
 
 ## R445
 
@@ -2725,6 +3203,8 @@ On judge finding cyber-sdd#304 F2 (round 22, on b3d0ca39), settled by the agent,
 
 Council 2026-12-20, cyber-sdd#304 Q5 O18, the Council's words: "q5: o18 is fine, except the file can be (should be?) opted in with the metadata in the frontmatter." An agent revised this, as a subagent: the item of a file that is not a spec named by a list identifier is no longer "the item of that ID", which the spec left undefined; it cites the list identifier (R532), which a file that opts in declares. The rest of the statement is unchanged. It stays approved.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q335 O608; removed sdd.from cyber-sdd#289 Q361; removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q363 O680; removed sdd.from cyber-sdd#289 Q388 O715; removed sdd.from cyber-sdd#289 Q396 O744; removed sdd.from cyber-sdd#289 Q402 O747; removed sdd.from cyber-sdd#289 Q419 O786; removed sdd.from cyber-sdd#289 Q424 O803; removed sdd.from cyber-sdd#289 Q432 O816; removed sdd.from cyber-sdd#289 Q437 O833; removed sdd.from cyber-sdd#289 Q454 O871; removed sdd.from cyber-sdd#289 Q433 O821; removed sdd.from cyber-sdd#304 F2; added sdd.decided-by cyber-sdd#289 Q335; added sdd.decided-by cyber-sdd#289 O608; added sdd.decided-by cyber-sdd#289 Q361; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q363; added sdd.decided-by cyber-sdd#289 O680; added sdd.decided-by cyber-sdd#289 Q388; added sdd.decided-by cyber-sdd#289 O715; added sdd.decided-by cyber-sdd#289 Q396; added sdd.decided-by cyber-sdd#289 O744; added sdd.decided-by cyber-sdd#289 Q402; added sdd.decided-by cyber-sdd#289 O747; added sdd.decided-by cyber-sdd#289 Q419; added sdd.decided-by cyber-sdd#289 O786; added sdd.decided-by cyber-sdd#289 Q424; added sdd.decided-by cyber-sdd#289 O803; added sdd.decided-by cyber-sdd#289 Q432; added sdd.decided-by cyber-sdd#289 O816; added sdd.decided-by cyber-sdd#289 Q437; added sdd.decided-by cyber-sdd#289 O833; added sdd.decided-by cyber-sdd#289 Q454; added sdd.decided-by cyber-sdd#289 O871; added sdd.decided-by cyber-sdd#289 Q433; added sdd.decided-by cyber-sdd#289 O821; added sdd.decided-by cyber-sdd#304 F2.
+
 ## R446
 
 Council 2026-12-19, cyber-sdd#289 Q336 O610: "q336: o610. The `implements` is a record, which requires key anyway." Read as: every `implements:` entry declares its key; `implements:` is a record from key to path, not a list. O609 was not chosen. An agent placed this, as a subagent, from UC24.13, to check G21 and G19: the check reports an `implements:` written the old way, as a list, as it reports any other malformed front matter, and the commands write only the record.
@@ -2747,6 +3227,8 @@ Council 2026-12-20, cyber-sdd#289 Q442 O841, the Council's words: "ok", to the r
 
 On judge finding cyber-sdd#304 F5 (round 22, on b3d0ca39), settled by the agent. An agent revised this, as a subagent: the inline rationale "since only a spec holds statements to carry out" moves out of the statement into this record, as the spec holds rationale only as links. The reason stands: only a spec holds statements for an `implements:` entry's file to carry out. It stays approved.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q336 O610; removed sdd.from cyber-sdd#289 Q356 O650; removed sdd.from cyber-sdd#289 F244; removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q388 O715; removed sdd.from cyber-sdd#289 Q406 O755; removed sdd.from cyber-sdd#289 Q404 O757; removed sdd.from cyber-sdd#289 Q419 O786; removed sdd.from cyber-sdd#289 Q424 O803; removed sdd.from cyber-sdd#289 Q432 O816; removed sdd.from cyber-sdd#289 F289; removed sdd.from cyber-sdd#289 Q437 O833; removed sdd.from cyber-sdd#289 Q442 O841; removed sdd.from cyber-sdd#304 F5; added sdd.decided-by cyber-sdd#289 Q336; added sdd.decided-by cyber-sdd#289 O610; added sdd.decided-by cyber-sdd#289 Q356; added sdd.decided-by cyber-sdd#289 O650; added sdd.decided-by cyber-sdd#289 F244; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q388; added sdd.decided-by cyber-sdd#289 O715; added sdd.decided-by cyber-sdd#289 Q406; added sdd.decided-by cyber-sdd#289 O755; added sdd.decided-by cyber-sdd#289 Q404; added sdd.decided-by cyber-sdd#289 O757; added sdd.decided-by cyber-sdd#289 Q419; added sdd.decided-by cyber-sdd#289 O786; added sdd.decided-by cyber-sdd#289 Q424; added sdd.decided-by cyber-sdd#289 O803; added sdd.decided-by cyber-sdd#289 Q432; added sdd.decided-by cyber-sdd#289 O816; added sdd.decided-by cyber-sdd#289 F289; added sdd.decided-by cyber-sdd#289 Q437; added sdd.decided-by cyber-sdd#289 O833; added sdd.decided-by cyber-sdd#289 Q442; added sdd.decided-by cyber-sdd#289 O841; added sdd.decided-by cyber-sdd#304 F5.
+
 ## UC24.16
 
 Council 2026-12-19, cyber-sdd#289 F217, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, as a path of UC24, from G21 and G22: nothing said what a bare ID in a verdict record's row names now that a bare ID is local to the citing file (UC24.11, cyber-sdd#289 Q332 O603); it names an item of the spec file the record is recorded beside, the root's `verdicts.md` and a functional spec's `<name>.verdicts.md` alike.
@@ -2757,6 +3239,8 @@ Council 2026-12-19, cyber-sdd#289 F242, on the Council's instruction of 2026-12-
 
 Council 2026-12-19, cyber-sdd#289 Q402 O747, the Council's words: "q402 q403: ok.": a realization declares `implements: spec: ./spec.md`, and its bare IDs name that spec's items. An agent revised this, as a subagent: a bare ID in a realization, which it covered through "the design spec beside it", is now UC24.25's, read through the realization's `implements:`.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F217; removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 F242; removed sdd.from cyber-sdd#289 Q402 O747; added sdd.decided-by cyber-sdd#289 F217; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 F242; added sdd.decided-by cyber-sdd#289 Q402; added sdd.decided-by cyber-sdd#289 O747.
+
 ## R450
 
 Council 2026-12-19, cyber-sdd#289 F217, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, from UC24.16, to check G21 and G22: a bare ID in a verdict record's row resolves against the spec file the record is recorded beside, as a bare ID written there resolves (R437). R375 and G22 were checked against it: R375 now names both kinds of verdict record and cites this; G22's "`verdicts.md` rows" is left as it is.
@@ -2764,6 +3248,8 @@ Council 2026-12-19, cyber-sdd#289 F217, on the Council's instruction of 2026-12-
 Council 2026-12-19, the Council's words: "We should make one more rename, changing `<spec>/README.md` to `<spec>/spec.md`." An agent changed, as a subagent, the design spec's file name in the text from `README.md` to `spec.md` (the `spec.md` in the same folder); the meaning is unchanged. The files on disk keep their names until the built command moves them.
 
 Council 2026-12-19, cyber-sdd#289 F243, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent added, as a subagent, that the row's `Inputs` cell holds no reference (R480).
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F217; removed sdd.from Council 2026-12-19; added sdd.decided-by cyber-sdd#289 F217; added sdd.decided-by Council 2026-12-19.
 
 ## UC25.8
 
@@ -2785,9 +3271,13 @@ On judge finding cyber-sdd#304 F20 (round 26), settled by the agent. An agent re
 
 On judge finding cyber-sdd#304 F52 (round 33), settled by the agent. An agent revised this, as a subagent: the rule named only "a bare ID" that names an item of the source, while UC24.11 and R437 say a bare item is a bare statement ID or a bare range; it now says "a bare ID or a bare range", so a moved statement carrying `sdd.from: R1..R5` has its range rewritten through the source's key in a braced group, as UC24.17 and R472 say. R485 (a range that cites the moved statement) is a different case and reads right unchanged.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F221; removed sdd.from cyber-sdd#289 Q353 O643; removed sdd.from cyber-sdd#289 Q356 O650; removed sdd.from cyber-sdd#289 Q363 O680; removed sdd.from cyber-sdd#289 Q388 O715; removed sdd.from cyber-sdd#289 F267; removed sdd.from cyber-sdd#289 Q432 O816; removed sdd.from cyber-sdd#289 F285; removed sdd.from cyber-sdd#289 Q436 O827; removed sdd.from cyber-sdd#304 F20; removed sdd.from cyber-sdd#304 F52; added sdd.decided-by cyber-sdd#289 F221; added sdd.decided-by cyber-sdd#289 Q353; added sdd.decided-by cyber-sdd#289 O643; added sdd.decided-by cyber-sdd#289 Q356; added sdd.decided-by cyber-sdd#289 O650; added sdd.decided-by cyber-sdd#289 Q363; added sdd.decided-by cyber-sdd#289 O680; added sdd.decided-by cyber-sdd#289 Q388; added sdd.decided-by cyber-sdd#289 O715; added sdd.decided-by cyber-sdd#289 F267; added sdd.decided-by cyber-sdd#289 Q432; added sdd.decided-by cyber-sdd#289 O816; added sdd.decided-by cyber-sdd#289 F285; added sdd.decided-by cyber-sdd#289 Q436; added sdd.decided-by cyber-sdd#289 O827; added sdd.decided-by cyber-sdd#304 F20; added sdd.decided-by cyber-sdd#304 F52.
+
 ## UC25.9
 
 Council 2026-12-19, cyber-sdd#289 F221, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, as a failure path of UC25, from G18 and G20: a move between a design spec and a functional spec is refused, naming both.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F221; added sdd.decided-by cyber-sdd#289 F221.
 
 ## UC25.10
 
@@ -2803,6 +3293,8 @@ Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import st
 
 On judge finding cyber-sdd#304 F20 (round 26), settled by the agent. An agent revised this, as a subagent: a `<key>#<ID>` citer that is the destination's own file is rewritten to the bare new ID with no entry added, since a key for the file itself would be a self-import (UC24.17, R452). It stays approved.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F219; removed sdd.from cyber-sdd#289 Q356 O650; removed sdd.from cyber-sdd#289 Q363 O680; removed sdd.from cyber-sdd#289 Q388 O715; removed sdd.from cyber-sdd#304 F20; added sdd.decided-by cyber-sdd#289 F219; added sdd.decided-by cyber-sdd#289 Q356; added sdd.decided-by cyber-sdd#289 O650; added sdd.decided-by cyber-sdd#289 Q363; added sdd.decided-by cyber-sdd#289 O680; added sdd.decided-by cyber-sdd#289 Q388; added sdd.decided-by cyber-sdd#289 O715; added sdd.decided-by cyber-sdd#304 F20.
+
 ## UC25.12
 
 Council 2026-12-19, cyber-sdd#289 F224, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a path of UC25, from G18, G20, and G21: UC24.2 carries a qualified ID's qualifier forward to the bare IDs after it in the same list, so a move that rewrites one item would silently change what the following bare IDs name; the move keeps each of them naming what it named before. G18, G20, and G21 already settle the outcome, so no Council question was raised.
@@ -2815,6 +3307,8 @@ Council 2026-12-19, cyber-sdd#289 Q389 O716: a design spec is named by its folde
 
 Council 2026-12-19, cyber-sdd#289 Q401 O745: a command writes a reference to another file's item as `<key>#<ID>`, several of one file as `<key>#{R3, R4}`, adding an `imports:` entry when the citing file has no key for that file, and a bare ID for its own file. An agent revised this, as a subagent: the example is written through keys, `session#{R42, R43}` becoming `session#R43, steer#R7`, no longer with rooted folder paths (superseding cyber-sdd#289 Q389 O716).
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F224; removed sdd.from cyber-sdd#289 Q353 O643; removed sdd.from cyber-sdd#289 Q372 O682; removed sdd.from cyber-sdd#289 Q401 O745; added sdd.decided-by cyber-sdd#289 F224; added sdd.decided-by cyber-sdd#289 Q353; added sdd.decided-by cyber-sdd#289 O643; added sdd.decided-by cyber-sdd#289 Q372; added sdd.decided-by cyber-sdd#289 O682; added sdd.decided-by cyber-sdd#289 Q401; added sdd.decided-by cyber-sdd#289 O745.
+
 ## UC26.11
 
 Council 2026-12-19, cyber-sdd#289 F220, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, as a failure path of UC26, from G18, G22, and G21: creating a functional spec whose `implements:` declares a key that UC24.14 or UC24.15 refuses, or an entry with no key, is refused, naming it, and no file changes.
@@ -2824,6 +3318,8 @@ Council 2026-12-19, cyber-sdd#289 Q406 O755, the Council's words: "ok to leave o
 Council 2026-12-20, cyber-sdd#289 Q414 O775, the Council's words: "ok with q411 to q423." An agent revised this, as a subagent: with UC24.15's limit removed, the clause "or that UC24.15 refuses" goes.
 
 Council 2026-12-20, cyber-sdd#304 Q4 O9, the Council's words: "ok", to this option. An agent revised this, as a subagent: an entry with no key is no longer refused: it is given a key (R498). The extension keeps the refusals of a key that breaks the key rule and of a second entry for one file. It stays induced.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F220; removed sdd.from cyber-sdd#289 Q406 O755; removed sdd.from cyber-sdd#289 Q399 O738; removed sdd.from cyber-sdd#289 Q414 O775; removed sdd.from cyber-sdd#304 Q4 O9; added sdd.decided-by cyber-sdd#289 F220; added sdd.decided-by cyber-sdd#289 Q406; added sdd.decided-by cyber-sdd#289 O755; added sdd.decided-by cyber-sdd#289 Q399; added sdd.decided-by cyber-sdd#289 O738; added sdd.decided-by cyber-sdd#289 Q414; added sdd.decided-by cyber-sdd#289 O775; added sdd.decided-by cyber-sdd#304 Q4; added sdd.decided-by cyber-sdd#304 O9.
 
 ## UC32
 
@@ -2853,6 +3349,16 @@ Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`
 
 Agent-settled (induced), cyber-sdd#304 F75 (unit 7 command names): the built names of the entry points; `sdd` stays the eventual name (cyber-sdd#305). Updated through the command: text; added sdd.from cyber-sdd#304 F75.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F220; removed sdd.from cyber-sdd#289 Q388 O715; removed sdd.from cyber-sdd#289 Q421 O790; added sdd.decided-by cyber-sdd#289 F220; added sdd.decided-by cyber-sdd#289 Q388; added sdd.decided-by cyber-sdd#289 O715; added sdd.decided-by cyber-sdd#289 Q421; added sdd.decided-by cyber-sdd#289 O790.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F220; removed sdd.from cyber-sdd#289 Q363 O680; removed sdd.from cyber-sdd#289 Q388 O715; removed sdd.from cyber-sdd#289 Q421 O790; removed sdd.from cyber-sdd#289 Q422 O792; removed sdd.from cyber-sdd#289 F271; removed sdd.from cyber-sdd#289 F279; added sdd.decided-by cyber-sdd#289 F220; added sdd.decided-by cyber-sdd#289 Q363; added sdd.decided-by cyber-sdd#289 O680; added sdd.decided-by cyber-sdd#289 Q388; added sdd.decided-by cyber-sdd#289 O715; added sdd.decided-by cyber-sdd#289 Q421; added sdd.decided-by cyber-sdd#289 O790; added sdd.decided-by cyber-sdd#289 Q422; added sdd.decided-by cyber-sdd#289 O792; added sdd.decided-by cyber-sdd#289 F271; added sdd.decided-by cyber-sdd#289 F279.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F220; removed sdd.from cyber-sdd#289 Q265 O454; removed sdd.from cyber-sdd#304 F75; added sdd.decided-by cyber-sdd#289 F220; added sdd.decided-by cyber-sdd#289 Q265; added sdd.decided-by cyber-sdd#289 O454; added sdd.decided-by cyber-sdd#304 F75.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F220; removed sdd.from cyber-sdd#289 Q388 O715; removed sdd.from cyber-sdd#289 Q421 O790; removed sdd.from cyber-sdd#289 Q419 O786; removed sdd.from cyber-sdd#304 Q4 O9; added sdd.decided-by cyber-sdd#289 F220; added sdd.decided-by cyber-sdd#289 Q388; added sdd.decided-by cyber-sdd#289 O715; added sdd.decided-by cyber-sdd#289 Q421; added sdd.decided-by cyber-sdd#289 O790; added sdd.decided-by cyber-sdd#289 Q419; added sdd.decided-by cyber-sdd#289 O786; added sdd.decided-by cyber-sdd#304 Q4; added sdd.decided-by cyber-sdd#304 O9.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F220; removed sdd.from cyber-sdd#289 Q348 O633; removed sdd.from cyber-sdd#289 Q363 O680; removed sdd.from cyber-sdd#289 Q388 O715; removed sdd.from cyber-sdd#289 Q421 O790; removed sdd.from cyber-sdd#289 Q432 O816; removed sdd.from cyber-sdd#289 F286; added sdd.decided-by cyber-sdd#289 F220; added sdd.decided-by cyber-sdd#289 Q348; added sdd.decided-by cyber-sdd#289 O633; added sdd.decided-by cyber-sdd#289 Q363; added sdd.decided-by cyber-sdd#289 O680; added sdd.decided-by cyber-sdd#289 Q388; added sdd.decided-by cyber-sdd#289 O715; added sdd.decided-by cyber-sdd#289 Q421; added sdd.decided-by cyber-sdd#289 O790; added sdd.decided-by cyber-sdd#289 Q432; added sdd.decided-by cyber-sdd#289 O816; added sdd.decided-by cyber-sdd#289 F286.
+
 ## UC32.1
 
 Council 2026-12-19, cyber-sdd#289 F220, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, as a failure path of UC32, from G18 and G21: a key UC24.14 or UC24.15 refuses, or an entry with no key, is refused with the key named and no file changed.
@@ -2862,6 +3368,8 @@ Council 2026-12-19, cyber-sdd#289 Q406 O755, the Council's words: "ok to leave o
 Council 2026-12-20, cyber-sdd#289 Q414 O775, the Council's words: "ok with q411 to q423." An agent revised this, as a subagent: with UC24.15's limit removed, the clause "or that UC24.15 refuses" goes.
 
 Council 2026-12-20, cyber-sdd#304 Q4 O9, the Council's words: "ok", to this option. An agent revised this, as a subagent: an entry with no key is no longer refused: it is given a key (R498). The extension keeps the refusal of a key that breaks the key rule. It stays induced.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F220; removed sdd.from cyber-sdd#289 Q406 O755; removed sdd.from cyber-sdd#289 Q414 O775; removed sdd.from cyber-sdd#304 Q4 O9; added sdd.decided-by cyber-sdd#289 F220; added sdd.decided-by cyber-sdd#289 Q406; added sdd.decided-by cyber-sdd#289 O755; added sdd.decided-by cyber-sdd#289 Q414; added sdd.decided-by cyber-sdd#289 O775; added sdd.decided-by cyber-sdd#304 Q4; added sdd.decided-by cyber-sdd#304 O9.
 
 ## UC32.2
 
@@ -2877,6 +3385,8 @@ Council 2026-12-20, cyber-sdd#289 Q421 O790, the Council's words: "ok with q411 
 
 Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "`implements` and `sources` are just references used for specific purposes. The syntax should support all format (unless it doesn't make sense for a specific case)." and "q432: o816." An agent revised this, as a subagent, into one rule: an entry of any of the three records is not removed while an item of any reference list cites through its key. It stays approved.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F220; removed sdd.from cyber-sdd#289 Q348 O633; removed sdd.from cyber-sdd#289 Q363 O680; removed sdd.from cyber-sdd#289 Q421 O790; removed sdd.from cyber-sdd#289 Q432 O816; added sdd.decided-by cyber-sdd#289 F220; added sdd.decided-by cyber-sdd#289 Q348; added sdd.decided-by cyber-sdd#289 O633; added sdd.decided-by cyber-sdd#289 Q363; added sdd.decided-by cyber-sdd#289 O680; added sdd.decided-by cyber-sdd#289 Q421; added sdd.decided-by cyber-sdd#289 O790; added sdd.decided-by cyber-sdd#289 Q432; added sdd.decided-by cyber-sdd#289 O816.
+
 ## UC32.3
 
 Council 2026-12-19, cyber-sdd#289 F220, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, as a failure path of UC32, from G18 and G21: the functional spec or the key the agent names does not exist, as UC20.5 for a statement.
@@ -2887,6 +3397,8 @@ Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import st
 
 Council 2026-12-20, cyber-sdd#289 Q421 O790, the Council's words: "ok with q411 to q423." An agent revised this (induced), as a subagent: with three records, the key to remove or re-key is looked up in any of them, and the key to move in `implements:` or `imports:`.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F220; removed sdd.from cyber-sdd#289 Q388 O715; removed sdd.from cyber-sdd#289 Q421 O790; added sdd.decided-by cyber-sdd#289 F220; added sdd.decided-by cyber-sdd#289 Q388; added sdd.decided-by cyber-sdd#289 O715; added sdd.decided-by cyber-sdd#289 Q421; added sdd.decided-by cyber-sdd#289 O790.
+
 ## UC32.4
 
 Council 2026-12-19, cyber-sdd#289 F220, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, as a failure path of UC32, from G18 and G21: a key the record already declares would name two files.
@@ -2894,6 +3406,8 @@ Council 2026-12-19, cyber-sdd#289 F220, on the Council's instruction of 2026-12-
 Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". An agent revised this, as a subagent: a key either record already declares is refused.
 
 An agent revised this, as a subagent, from UC24.26 (the agent choice cyber-sdd#289 Q412 O769): the key is refused also when the file's `sources:` declares it.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F220; removed sdd.from cyber-sdd#289 Q388 O715; added sdd.decided-by cyber-sdd#289 F220; added sdd.decided-by cyber-sdd#289 Q388; added sdd.decided-by cyber-sdd#289 O715.
 
 ## UC32.5
 
@@ -2911,13 +3425,19 @@ Council 2026-12-20, cyber-sdd#289 Q437 O833, superseding the agent choice O829, 
 
 On judge finding cyber-sdd#304 F24 (round 26), settled by the agent. An agent revised this, as a subagent: it adds R469's absolute-path case: an absolute path is no form a reference takes (UC24.23, R500). It stays approved.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F220; removed sdd.from cyber-sdd#289 Q363 O680; removed sdd.from cyber-sdd#289 Q388 O715; removed sdd.from cyber-sdd#289 Q419 O786; removed sdd.from cyber-sdd#289 Q424 O803; removed sdd.from cyber-sdd#289 Q432 O816; removed sdd.from cyber-sdd#289 Q429 O811; removed sdd.from cyber-sdd#289 Q437 O833; removed sdd.from cyber-sdd#304 F24; added sdd.decided-by cyber-sdd#289 F220; added sdd.decided-by cyber-sdd#289 Q363; added sdd.decided-by cyber-sdd#289 O680; added sdd.decided-by cyber-sdd#289 Q388; added sdd.decided-by cyber-sdd#289 O715; added sdd.decided-by cyber-sdd#289 Q419; added sdd.decided-by cyber-sdd#289 O786; added sdd.decided-by cyber-sdd#289 Q424; added sdd.decided-by cyber-sdd#289 O803; added sdd.decided-by cyber-sdd#289 Q432; added sdd.decided-by cyber-sdd#289 O816; added sdd.decided-by cyber-sdd#289 Q429; added sdd.decided-by cyber-sdd#289 O811; added sdd.decided-by cyber-sdd#289 Q437; added sdd.decided-by cyber-sdd#289 O833; added sdd.decided-by cyber-sdd#304 F24.
+
 ## UC32.6
 
 Council 2026-12-19, cyber-sdd#289 F220, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, as a failure path of UC32, from G18 and G21: another writer changed a file between the read and the write, as UC30.5.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F220; removed sdd.from cyber-sdd#289 F124; added sdd.decided-by cyber-sdd#289 F220; added sdd.decided-by cyber-sdd#289 F124.
+
 ## UC32.7
 
 Council 2026-12-19, cyber-sdd#289 F220, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, as a failure path of UC32, from G18 and G21: the change cannot be completed for one file, as UC30.6.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F220; removed sdd.from cyber-sdd#289 F165; added sdd.decided-by cyber-sdd#289 F220; added sdd.decided-by cyber-sdd#289 F165.
 
 ## R451
 
@@ -2933,6 +3453,8 @@ Council 2026-12-19, cyber-sdd#289 Q401 O745: a command writes a reference to ano
 
 An agent removed, as a subagent, R337, which this statement cited (see Section: Spec integrity, cyber-sdd#289 Q396 O744); its text no longer names it.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F162; removed sdd.from cyber-sdd#289 Q340 O615; removed sdd.from cyber-sdd#289 F210; removed sdd.from cyber-sdd#289 F214; removed sdd.from cyber-sdd#289 F222; removed sdd.from cyber-sdd#289 Q353 O643; removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q401 O745; added sdd.decided-by cyber-sdd#289 F162; added sdd.decided-by cyber-sdd#289 Q340; added sdd.decided-by cyber-sdd#289 O615; added sdd.decided-by cyber-sdd#289 F210; added sdd.decided-by cyber-sdd#289 F214; added sdd.decided-by cyber-sdd#289 F222; added sdd.decided-by cyber-sdd#289 Q353; added sdd.decided-by cyber-sdd#289 O643; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q401; added sdd.decided-by cyber-sdd#289 O745.
+
 ## R452
 
 Council 2026-12-19, cyber-sdd#289 F222, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this, as a subagent, as a part split from R357 with no change of meaning: the citers, in any spec file, that qualified it by the source spec, rewritten to qualify it by the destination, from UC25, cyber-sdd#289 F142, Q316 O567, and Q340 O615. It keeps R357's state, approved (Approved by the Council 2026-12-19, cyber-sdd#289 Q340 O615). On cyber-sdd#289 F214, on the same instruction, an agent added that an item of the root design spec is written as R457 says, since the path form of R337 cannot name the root: this fills a case the path form could not name, and changes no case it could.
@@ -2945,11 +3467,15 @@ Council 2026-12-19, cyber-sdd#289 Q389 O716: a design spec is named by its folde
 
 Council 2026-12-19, cyber-sdd#289 Q401 O745: a command writes a reference to another file's item as `<key>#<ID>`, several of one file as `<key>#{R3, R4}`, adding an `imports:` entry when the citing file has no key for that file, and a bare ID for its own file. An agent revised this, as a subagent: a qualified citer is rewritten through the key it declares for the destination, in place of the rooted folder path and R457, removed. It stays approved.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F142; removed sdd.from cyber-sdd#289 Q340 O615; removed sdd.from cyber-sdd#289 F214; removed sdd.from cyber-sdd#289 F222; removed sdd.from cyber-sdd#289 Q353 O643; removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q401 O745; added sdd.decided-by cyber-sdd#289 F142; added sdd.decided-by cyber-sdd#289 Q340; added sdd.decided-by cyber-sdd#289 O615; added sdd.decided-by cyber-sdd#289 F214; added sdd.decided-by cyber-sdd#289 F222; added sdd.decided-by cyber-sdd#289 Q353; added sdd.decided-by cyber-sdd#289 O643; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q401; added sdd.decided-by cyber-sdd#289 O745.
+
 ## R453
 
 Council 2026-12-19, cyber-sdd#289 F222, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this, as a subagent, as a part split from R357 with no change of meaning: the relative citers, rewritten as R436 says, from UC25, cyber-sdd#289 Q331 and Q340 O615. It keeps R357's state, approved (Approved by the Council 2026-12-19, cyber-sdd#289 Q340 O615).
 
 Council 2026-12-19, cyber-sdd#289 Q349 O635, the Council's words: "q349: ok." R453 (the relative citers) and R456 (the key citers) stay separate criteria. O636 was not chosen. Text and state unchanged.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q331; removed sdd.from cyber-sdd#289 Q340 O615; removed sdd.from cyber-sdd#289 F222; added sdd.decided-by cyber-sdd#289 Q331; added sdd.decided-by cyber-sdd#289 Q340; added sdd.decided-by cyber-sdd#289 O615; added sdd.decided-by cyber-sdd#289 F222.
 
 ## R454
 
@@ -2967,6 +3493,8 @@ Council 2026-12-20, cyber-sdd#289 Q436 O827, the Council's words: "Q436: ok." Re
 
 On judge finding cyber-sdd#304 F52 (round 33), settled by the agent. An agent revised this, as a subagent: the rule named only "a bare ID" that names an item of the source, while UC24.11 and R437 say a bare item is a bare statement ID or a bare range; it now says "a bare ID or a bare range", so a moved statement carrying `sdd.from: R1..R5` has its range rewritten through the source's key in a braced group, as UC24.17 and R472 say. R485 (a range that cites the moved statement) is a different case and reads right unchanged.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F172; removed sdd.from cyber-sdd#289 Q313 O562; removed sdd.from cyber-sdd#289 Q331; removed sdd.from cyber-sdd#289 Q340 O615; removed sdd.from cyber-sdd#289 F214; removed sdd.from cyber-sdd#289 F222; removed sdd.from cyber-sdd#289 Q353 O643; removed sdd.from cyber-sdd#289 Q396 O744; removed sdd.from cyber-sdd#289 Q405 O753; removed sdd.from cyber-sdd#289 Q432 O816; removed sdd.from cyber-sdd#289 Q420 O788; removed sdd.from cyber-sdd#289 F285; removed sdd.from cyber-sdd#289 Q436 O827; removed sdd.from cyber-sdd#304 F52; added sdd.decided-by cyber-sdd#289 F172; added sdd.decided-by cyber-sdd#289 Q313; added sdd.decided-by cyber-sdd#289 O562; added sdd.decided-by cyber-sdd#289 Q331; added sdd.decided-by cyber-sdd#289 Q340; added sdd.decided-by cyber-sdd#289 O615; added sdd.decided-by cyber-sdd#289 F214; added sdd.decided-by cyber-sdd#289 F222; added sdd.decided-by cyber-sdd#289 Q353; added sdd.decided-by cyber-sdd#289 O643; added sdd.decided-by cyber-sdd#289 Q396; added sdd.decided-by cyber-sdd#289 O744; added sdd.decided-by cyber-sdd#289 Q405; added sdd.decided-by cyber-sdd#289 O753; added sdd.decided-by cyber-sdd#289 Q432; added sdd.decided-by cyber-sdd#289 O816; added sdd.decided-by cyber-sdd#289 Q420; added sdd.decided-by cyber-sdd#289 O788; added sdd.decided-by cyber-sdd#289 F285; added sdd.decided-by cyber-sdd#289 Q436; added sdd.decided-by cyber-sdd#289 O827; added sdd.decided-by cyber-sdd#304 F52.
+
 ## R455
 
 Council 2026-12-19, cyber-sdd#289 F222, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this, as a subagent, as a part split from R357 with no change of meaning: the record paragraph of each citing statement whose item was rewritten (parent#R282), and of the moved statement for each item of its own that was rewritten, from UC25, UC25.7, cyber-sdd#289 F122, F172, and Q340 O615. It keeps R357's state, approved (Approved by the Council 2026-12-19, cyber-sdd#289 Q340 O615).
@@ -2981,6 +3509,8 @@ Council 2026-12-20, cyber-sdd#289 Q454 O871, which settles judge finding cyber-s
 
 Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F122; removed sdd.from cyber-sdd#289 F172; removed sdd.from cyber-sdd#289 Q340 O615; removed sdd.from cyber-sdd#289 F222; added sdd.decided-by cyber-sdd#289 F122; added sdd.decided-by cyber-sdd#289 F172; added sdd.decided-by cyber-sdd#289 Q340; added sdd.decided-by cyber-sdd#289 O615; added sdd.decided-by cyber-sdd#289 F222.
+
 ## R456
 
 Council 2026-12-19, cyber-sdd#289 F219, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, from UC25.10, to check G18, G20, and G21: a `<key>#<ID>` citer of a moved statement is rewritten as a reference relative to the citing functional spec, and the command adds no `implements:` entry on its own. It is the key half of the "relative and key citers" part cyber-sdd#289 F222 named; the relative half, R453, is approved and this half is new, so the two are kept apart.
@@ -2994,6 +3524,8 @@ Council 2026-12-19, cyber-sdd#289 Q363, the Council's own option O680: "relative
 Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". An agent revised this, as a subagent: the key comes from the citing file's `implements:` or `imports:` (R445, which replaces the removed R487), and a missing one is added to `imports:`. It stays approved.
 
 On judge finding cyber-sdd#304 F20 (round 26), settled by the agent. An agent revised this, as a subagent: a `<key>#<ID>` citer that is the destination's own file is rewritten to the bare new ID with no entry added, since a key for the file itself would be a self-import (UC24.17, R452). R456 says R452 owns the overlap, a `sdd.from` or `sdd.serves` item of a design spec's move. It stays approved.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F219; removed sdd.from cyber-sdd#289 Q356 O650; removed sdd.from cyber-sdd#289 Q363 O680; removed sdd.from cyber-sdd#289 Q388 O715; removed sdd.from cyber-sdd#304 F20; added sdd.decided-by cyber-sdd#289 F219; added sdd.decided-by cyber-sdd#289 Q356; added sdd.decided-by cyber-sdd#289 O650; added sdd.decided-by cyber-sdd#289 Q363; added sdd.decided-by cyber-sdd#289 O680; added sdd.decided-by cyber-sdd#289 Q388; added sdd.decided-by cyber-sdd#289 O715; added sdd.decided-by cyber-sdd#304 F20.
 
 ## R458
 
@@ -3015,9 +3547,13 @@ On judge finding cyber-sdd#304 F20 (round 26), settled by the agent. An agent re
 
 On judge finding cyber-sdd#304 F52 (round 33), settled by the agent. An agent revised this, as a subagent: the rule named only "a bare ID" that names an item of the source, while UC24.11 and R437 say a bare item is a bare statement ID or a bare range; it now says "a bare ID or a bare range", so a moved statement carrying `sdd.from: R1..R5` has its range rewritten through the source's key in a braced group, as UC24.17 and R472 say. R485 (a range that cites the moved statement) is a different case and reads right unchanged.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F221; removed sdd.from cyber-sdd#289 Q353 O643; removed sdd.from cyber-sdd#289 Q356 O650; removed sdd.from cyber-sdd#289 Q388 O715; removed sdd.from cyber-sdd#289 F267; removed sdd.from cyber-sdd#289 Q432 O816; removed sdd.from cyber-sdd#289 F285; removed sdd.from cyber-sdd#289 Q436 O827; removed sdd.from cyber-sdd#304 F20; removed sdd.from cyber-sdd#304 F52; added sdd.decided-by cyber-sdd#289 F221; added sdd.decided-by cyber-sdd#289 Q353; added sdd.decided-by cyber-sdd#289 O643; added sdd.decided-by cyber-sdd#289 Q356; added sdd.decided-by cyber-sdd#289 O650; added sdd.decided-by cyber-sdd#289 Q388; added sdd.decided-by cyber-sdd#289 O715; added sdd.decided-by cyber-sdd#289 F267; added sdd.decided-by cyber-sdd#289 Q432; added sdd.decided-by cyber-sdd#289 O816; added sdd.decided-by cyber-sdd#289 F285; added sdd.decided-by cyber-sdd#289 Q436; added sdd.decided-by cyber-sdd#289 O827; added sdd.decided-by cyber-sdd#304 F20; added sdd.decided-by cyber-sdd#304 F52.
+
 ## R459
 
 Council 2026-12-19, cyber-sdd#289 F221, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, from UC25.9, to check G18: a move between a design spec and a functional spec is refused, naming both.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F221; added sdd.decided-by cyber-sdd#289 F221.
 
 ## R460
 
@@ -3027,6 +3563,8 @@ Council 2026-12-19, cyber-sdd#289 Q396 O744, the Council's words: "shouldn't hav
 
 On judge finding cyber-sdd#289 F304 (round 21, on 2507fbf3), settled by the agent, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: a path item of a reference list or a test name that names a moved file is rewritten through a key in the form R472 gives (R436), not to the new path; only the paths of the records name the new path (R440, R461).
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q313 O562; removed sdd.from cyber-sdd#289 F222; removed sdd.from cyber-sdd#289 F304; added sdd.decided-by cyber-sdd#289 Q313; added sdd.decided-by cyber-sdd#289 O562; added sdd.decided-by cyber-sdd#289 F222; added sdd.decided-by cyber-sdd#289 F304.
+
 ## R461
 
 Council 2026-12-19, cyber-sdd#289 F222, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this, as a subagent, as a part split from R415 with no change of meaning: the realization keys, `verdicts.md` rows, and test names that name it by its path or folder name, from UC30 and cyber-sdd#289 Q313 O562. It keeps R415's state, approved (Approved by the Council 2026-12-19, cyber-sdd#289 Q313 O562).
@@ -3035,6 +3573,8 @@ Council 2026-12-19, cyber-sdd#289 Q396 O744, the Council's words: "shouldn't hav
 
 On judge finding cyber-sdd#289 F304 (round 21, on 2507fbf3), settled by the agent, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: only the paths of a realization's records name the new path; a realization key and a verdict record row name a criterion by its bare ID (R505, R450) and stay as they are, and a test name's path item is rewritten as R460 says.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q313 O562; removed sdd.from cyber-sdd#289 F222; removed sdd.from cyber-sdd#289 Q396 O744; removed sdd.from cyber-sdd#289 Q400 O741; removed sdd.from cyber-sdd#289 F304; added sdd.decided-by cyber-sdd#289 Q313; added sdd.decided-by cyber-sdd#289 O562; added sdd.decided-by cyber-sdd#289 F222; added sdd.decided-by cyber-sdd#289 Q396; added sdd.decided-by cyber-sdd#289 O744; added sdd.decided-by cyber-sdd#289 Q400; added sdd.decided-by cyber-sdd#289 O741; added sdd.decided-by cyber-sdd#289 F304.
+
 ## R462
 
 Council 2026-12-19, cyber-sdd#289 F222, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this, as a subagent, as a part split from R415 with no change of meaning: the old and new parents' tables of children and the link to the new parent's terms, from UC30 and cyber-sdd#289 Q313 O562. It keeps R415's state, approved (Approved by the Council 2026-12-19, cyber-sdd#289 Q313 O562).
@@ -3042,6 +3582,8 @@ Council 2026-12-19, cyber-sdd#289 F222, on the Council's instruction of 2026-12-
 Council 2026-12-20, cyber-sdd#289 Q449 O857, on judge finding cyber-sdd#289 F297, the Council's words: "ok", to the recommendation O857. An agent revised this, as a subagent: the move neither adds nor re-points an entry for the parent; an entry the moved spec's `imports:` holds, `parent` among them, keeps naming the same file, its path rewritten as R440 says, and the agent re-keys it through R465 when its name then misleads.
 
 On judge finding cyber-sdd#289 F307 (round 21, on 2507fbf3), settled by the agent, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." Council 2026-12-20, cyber-sdd#289 Q454 O871, which settles judge finding cyber-sdd#289 F303, the Council's words: "do we really need that special treatment? What if the spec are 2 or 3 levels deep?", then "ok". An agent revised this, as a subagent: the clause that the agent re-keys the parent's entry when its name misleads is dropped, as a step at the wrong level for a criterion, and moot: the entry's key is derived from the name of the file it names (R498), so it does not mislead after the move; the entry keeps its key, and "`parent` among them" is dropped.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q313 O562; removed sdd.from cyber-sdd#289 F222; removed sdd.from cyber-sdd#289 Q449 O857; removed sdd.from cyber-sdd#289 F307; removed sdd.from cyber-sdd#289 Q454 O871; added sdd.decided-by cyber-sdd#289 Q313; added sdd.decided-by cyber-sdd#289 O562; added sdd.decided-by cyber-sdd#289 F222; added sdd.decided-by cyber-sdd#289 Q449; added sdd.decided-by cyber-sdd#289 O857; added sdd.decided-by cyber-sdd#289 F307; added sdd.decided-by cyber-sdd#289 Q454; added sdd.decided-by cyber-sdd#289 O871.
 
 ## R463
 
@@ -3052,6 +3594,8 @@ Council 2026-12-19, cyber-sdd#289 Q353 O643, with cyber-sdd#289 Q355, Q357, Q360
 Approved by the Council 2026-12-19, cyber-sdd#289 Q313 O562, Q353 O643.
 
 Council 2026-12-19, cyber-sdd#289 Q396 O744, the Council's words: "shouldn't have fallback" and "Should we eliminate the concept of spec root / absolute path? Absolution path works for file system, but has portability problem for plugins/skills. The only other thing we should support is home folder, i.e. `~/<path>`." Council 2026-12-19, cyber-sdd#289 Q405 O753, the Council's words: "we should be compatible with the skill spec when possible. That means we do need to discover and relate to the skill root when the reference takes the form of `a/b`." An agent revised this, as a subagent: a reference the move breaks is a relative path or a path read from the citing file's folder or the skill root, no longer a last folder name made shared, and an item of the root design spec is rewritten as any other, so R337 and R457, removed, leave its text. It stays approved.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q313 O562; removed sdd.from cyber-sdd#289 F210; removed sdd.from cyber-sdd#289 F214; removed sdd.from cyber-sdd#289 F222; removed sdd.from cyber-sdd#289 Q353 O643; removed sdd.from cyber-sdd#289 Q396 O744; removed sdd.from cyber-sdd#289 Q405 O753; added sdd.decided-by cyber-sdd#289 Q313; added sdd.decided-by cyber-sdd#289 O562; added sdd.decided-by cyber-sdd#289 F210; added sdd.decided-by cyber-sdd#289 F214; added sdd.decided-by cyber-sdd#289 F222; added sdd.decided-by cyber-sdd#289 Q353; added sdd.decided-by cyber-sdd#289 O643; added sdd.decided-by cyber-sdd#289 Q396; added sdd.decided-by cyber-sdd#289 O744; added sdd.decided-by cyber-sdd#289 Q405; added sdd.decided-by cyber-sdd#289 O753.
 
 ## R464
 
@@ -3066,6 +3610,8 @@ Council 2026-12-19, cyber-sdd#289 Q396 O744, the Council's words: "shouldn't hav
 Council 2026-12-20, cyber-sdd#289 Q454 O871, which settles judge finding cyber-sdd#289 F303, the Council's words: "do we really need that special treatment? What if the spec are 2 or 3 levels deep?", then "ok". An agent re-keyed this, as a subagent: the root design spec's `imports:` entry takes the key R498 derives from the name of its folder, `.agents/spec/`, so each item through the old key `parent` became the same item through `spec`, as `parent#R282` became `spec#R282`.
 
 Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q313 O562; removed sdd.from cyber-sdd#289 F222; added sdd.decided-by cyber-sdd#289 Q313; added sdd.decided-by cyber-sdd#289 O562; added sdd.decided-by cyber-sdd#289 F222.
 
 ## R465
 
@@ -3091,6 +3637,8 @@ Council 2026-12-20, cyber-sdd#289 Q454 O871, which settles judge finding cyber-s
 
 Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F220; removed sdd.from cyber-sdd#289 Q348 O633; removed sdd.from cyber-sdd#289 Q363 O680; removed sdd.from cyber-sdd#289 Q388 O715; removed sdd.from cyber-sdd#289 Q421 O790; removed sdd.from cyber-sdd#289 Q432 O816; removed sdd.from cyber-sdd#289 F286; added sdd.decided-by cyber-sdd#289 F220; added sdd.decided-by cyber-sdd#289 Q348; added sdd.decided-by cyber-sdd#289 O633; added sdd.decided-by cyber-sdd#289 Q363; added sdd.decided-by cyber-sdd#289 O680; added sdd.decided-by cyber-sdd#289 Q388; added sdd.decided-by cyber-sdd#289 O715; added sdd.decided-by cyber-sdd#289 Q421; added sdd.decided-by cyber-sdd#289 O790; added sdd.decided-by cyber-sdd#289 Q432; added sdd.decided-by cyber-sdd#289 O816; added sdd.decided-by cyber-sdd#289 F286.
+
 ## R466
 
 Council 2026-12-19, cyber-sdd#289 F220, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, from UC32.2, to check G18 and G21.
@@ -3106,6 +3654,8 @@ Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import st
 Council 2026-12-20, cyber-sdd#289 Q421 O790, the Council's words: "ok with q411 to q423." An agent revised this, as a subagent: a `sources:` entry is not removed while a `sdd.decided-by` item of the file uses its key.
 
 Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "`implements` and `sources` are just references used for specific purposes. The syntax should support all format (unless it doesn't make sense for a specific case)." and "q432: o816." An agent revised this, as a subagent, into one rule over the three records and every reference list. It stays approved.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F220; removed sdd.from cyber-sdd#289 Q348 O633; removed sdd.from cyber-sdd#289 Q363 O680; removed sdd.from cyber-sdd#289 Q388 O715; removed sdd.from cyber-sdd#289 Q421 O790; removed sdd.from cyber-sdd#289 Q432 O816; added sdd.decided-by cyber-sdd#289 F220; added sdd.decided-by cyber-sdd#289 Q348; added sdd.decided-by cyber-sdd#289 O633; added sdd.decided-by cyber-sdd#289 Q363; added sdd.decided-by cyber-sdd#289 O680; added sdd.decided-by cyber-sdd#289 Q388; added sdd.decided-by cyber-sdd#289 O715; added sdd.decided-by cyber-sdd#289 Q421; added sdd.decided-by cyber-sdd#289 O790; added sdd.decided-by cyber-sdd#289 Q432; added sdd.decided-by cyber-sdd#289 O816.
 
 ## R467
 
@@ -3123,6 +3673,8 @@ Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "`implements` 
 
 Council 2026-12-20, cyber-sdd#304 Q4 O9, the Council's words: "ok", to this option. An agent revised this, as a subagent: a command given an entry with no key derives one as R498 says, in place of refusing the entry; a key the agent gives that breaks the key rule (R446) is still refused, and a second entry for one file as R504 says. It stays induced.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F220; removed sdd.from cyber-sdd#289 Q388 O715; removed sdd.from cyber-sdd#289 Q406 O755; removed sdd.from cyber-sdd#289 Q399 O738; removed sdd.from cyber-sdd#289 Q414 O775; removed sdd.from cyber-sdd#289 Q432 O816; removed sdd.from cyber-sdd#304 Q4 O9; added sdd.decided-by cyber-sdd#289 F220; added sdd.decided-by cyber-sdd#289 Q388; added sdd.decided-by cyber-sdd#289 O715; added sdd.decided-by cyber-sdd#289 Q406; added sdd.decided-by cyber-sdd#289 O755; added sdd.decided-by cyber-sdd#289 Q399; added sdd.decided-by cyber-sdd#289 O738; added sdd.decided-by cyber-sdd#289 Q414; added sdd.decided-by cyber-sdd#289 O775; added sdd.decided-by cyber-sdd#289 Q432; added sdd.decided-by cyber-sdd#289 O816; added sdd.decided-by cyber-sdd#304 Q4; added sdd.decided-by cyber-sdd#304 O9.
+
 ## R468
 
 Council 2026-12-19, cyber-sdd#289 F220, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, from UC32.4, to check G18 and G21.
@@ -3134,6 +3686,8 @@ Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import st
 An agent revised this, as a subagent, from R503 (the agent choice cyber-sdd#289 Q412 O769): the key is refused also when the file's `sources:` declares it.
 
 Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "`implements` and `sources` are just references used for specific purposes. The syntax should support all format (unless it doesn't make sense for a specific case)." and "q432: o816." An agent revised this, as a subagent: an entry added to `sources:` is held to it too.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F220; removed sdd.from cyber-sdd#289 Q388 O715; removed sdd.from cyber-sdd#289 Q432 O816; added sdd.decided-by cyber-sdd#289 F220; added sdd.decided-by cyber-sdd#289 Q388; added sdd.decided-by cyber-sdd#289 O715; added sdd.decided-by cyber-sdd#289 Q432; added sdd.decided-by cyber-sdd#289 O816.
 
 ## R469
 
@@ -3151,6 +3705,8 @@ Council 2026-12-20, cyber-sdd#289 Q437 O833, superseding the agent choice O829, 
 
 On judge finding cyber-sdd#304 F5 (round 22, on b3d0ca39), settled by the agent. An agent revised this, as a subagent: the inline rationale "since only a spec holds statements to carry out" moves out of the statement into this record, as the spec holds rationale only as links. The reason stands: only a spec holds statements for an `implements:` entry's file to carry out. It stays approved.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F220; removed sdd.from cyber-sdd#289 Q388 O715; removed sdd.from cyber-sdd#289 Q419 O786; removed sdd.from cyber-sdd#289 Q424 O803; removed sdd.from cyber-sdd#289 Q432 O816; removed sdd.from cyber-sdd#289 Q429 O811; removed sdd.from cyber-sdd#289 Q437 O833; removed sdd.from cyber-sdd#304 F5; added sdd.decided-by cyber-sdd#289 F220; added sdd.decided-by cyber-sdd#289 Q388; added sdd.decided-by cyber-sdd#289 O715; added sdd.decided-by cyber-sdd#289 Q419; added sdd.decided-by cyber-sdd#289 O786; added sdd.decided-by cyber-sdd#289 Q424; added sdd.decided-by cyber-sdd#289 O803; added sdd.decided-by cyber-sdd#289 Q432; added sdd.decided-by cyber-sdd#289 O816; added sdd.decided-by cyber-sdd#289 Q429; added sdd.decided-by cyber-sdd#289 O811; added sdd.decided-by cyber-sdd#289 Q437; added sdd.decided-by cyber-sdd#289 O833; added sdd.decided-by cyber-sdd#304 F5.
+
 ## R470
 
 Council 2026-12-19, cyber-sdd#289 F224, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), from UC25.12, UC21 (R315's removal with a successor), and R338, to check G18, G20, and G21: a rewrite of one item of a reference list leaves every other item resolving to the statement it resolved to before, worded at the outcome level as R463 is for file moves. It states its own refusal under R320 instead of amending approved R384.
@@ -3160,6 +3716,8 @@ Council 2026-12-19, cyber-sdd#289 F225 and F226, on the Council's instruction of
 Council 2026-12-19, cyber-sdd#289 Q359, the Council's words: "use `..`. It's localization netural." A range is written `R1..R5`; this supersedes cyber-sdd#289 Q284 O494's `R1 to R5`. An agent revised the range `R451 to R458` in its text to `R451..R458`, as a subagent; the meaning is unchanged.
 
 Council 2026-12-19, cyber-sdd#289 Q372 O682, the Council's words: "Let's work on that syntax to eliminate any ambiguity." and "O682 grouped, import-style (Recommended)". An agent revised this, as a subagent: with no carry-forward, a change to one item of a list rewrites no other to keep it naming what it named, since an item's place and its neighbors never change what it names (R481), and a braced group keeps the members the change does not touch (R482); the refusal of a write that could not keep such an item no longer arises. R338 and UC20.10, which it cited, are removed.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F224; removed sdd.from cyber-sdd#289 F225; removed sdd.from cyber-sdd#289 F226; removed sdd.from cyber-sdd#289 Q372 O682; added sdd.decided-by cyber-sdd#289 F224; added sdd.decided-by cyber-sdd#289 F225; added sdd.decided-by cyber-sdd#289 F226; added sdd.decided-by cyber-sdd#289 Q372; added sdd.decided-by cyber-sdd#289 O682.
 
 ## R471
 
@@ -3172,6 +3730,8 @@ Council 2026-12-19, cyber-sdd#289 Q372 O682, the Council's words: "Let's work on
 On cyber-sdd#289 F250, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: the item removed is the one naming the same statement or the same range as written.
 
 Judge round 32 (cyber-sdd#304 F49), agent-settled, following cyber-sdd#304 Q12 O32: a hyphen range the agent gives is read as its `..` form first (R490) before it is matched as the same range, as R312 and R348 already read it for adding. An agent revised this.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F226; removed sdd.from cyber-sdd#289 F231; removed sdd.from cyber-sdd#289 Q372 O682; removed sdd.from cyber-sdd#289 F250; removed sdd.from cyber-sdd#304 F49; added sdd.decided-by cyber-sdd#289 F226; added sdd.decided-by cyber-sdd#289 F231; added sdd.decided-by cyber-sdd#289 Q372; added sdd.decided-by cyber-sdd#289 O682; added sdd.decided-by cyber-sdd#289 F250; added sdd.decided-by cyber-sdd#304 F49.
 
 ## UC24.17
 
@@ -3197,6 +3757,8 @@ On judge finding cyber-sdd#289 F308 (round 21, on 2507fbf3), settled by the agen
 
 Judge round 31 finding cyber-sdd#304 F47, settled by the agent. An agent revised this, as a subagent: R312, R348, and R472 read a hyphen range the agent gives as its `..` form first, compare it by the IDs it covers, and write it as `..` (cyber-sdd#304 Q12 O32, F38), and this use case said "the same range as written" without the hyphen reading; it now carries it in the writing clause.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q353 O643; removed sdd.from cyber-sdd#289 Q356 O650; removed sdd.from cyber-sdd#289 Q357; removed sdd.from cyber-sdd#289 Q372 O682; removed sdd.from cyber-sdd#289 Q363 O680; removed sdd.from cyber-sdd#289 F235; removed sdd.from cyber-sdd#289 F245; removed sdd.from cyber-sdd#289 Q388 O715; removed sdd.from cyber-sdd#289 F253; removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q401 O745; removed sdd.from cyber-sdd#289 Q403 O749; removed sdd.from cyber-sdd#289 Q402 O747; removed sdd.from cyber-sdd#289 Q432 O816; removed sdd.from cyber-sdd#289 Q439 O835; removed sdd.from cyber-sdd#289 Q443 O844; removed sdd.from cyber-sdd#289 Q444 O846; removed sdd.from cyber-sdd#289 Q448 O854; removed sdd.from cyber-sdd#289 F308; removed sdd.from cyber-sdd#304 F47; added sdd.decided-by cyber-sdd#289 Q353; added sdd.decided-by cyber-sdd#289 O643; added sdd.decided-by cyber-sdd#289 Q356; added sdd.decided-by cyber-sdd#289 O650; added sdd.decided-by cyber-sdd#289 Q357; added sdd.decided-by cyber-sdd#289 Q372; added sdd.decided-by cyber-sdd#289 O682; added sdd.decided-by cyber-sdd#289 Q363; added sdd.decided-by cyber-sdd#289 O680; added sdd.decided-by cyber-sdd#289 F235; added sdd.decided-by cyber-sdd#289 F245; added sdd.decided-by cyber-sdd#289 Q388; added sdd.decided-by cyber-sdd#289 O715; added sdd.decided-by cyber-sdd#289 F253; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q401; added sdd.decided-by cyber-sdd#289 O745; added sdd.decided-by cyber-sdd#289 Q403; added sdd.decided-by cyber-sdd#289 O749; added sdd.decided-by cyber-sdd#289 Q402; added sdd.decided-by cyber-sdd#289 O747; added sdd.decided-by cyber-sdd#289 Q432; added sdd.decided-by cyber-sdd#289 O816; added sdd.decided-by cyber-sdd#289 Q439; added sdd.decided-by cyber-sdd#289 O835; added sdd.decided-by cyber-sdd#289 Q443; added sdd.decided-by cyber-sdd#289 O844; added sdd.decided-by cyber-sdd#289 Q444; added sdd.decided-by cyber-sdd#289 O846; added sdd.decided-by cyber-sdd#289 Q448; added sdd.decided-by cyber-sdd#289 O854; added sdd.decided-by cyber-sdd#289 F308; added sdd.decided-by cyber-sdd#304 F47.
+
 ## R472
 
 Council 2026-12-19, cyber-sdd#289 Q353 O643, with cyber-sdd#289 Q355, Q357, Q360, and Q361. The Council's words: on Q355, "folder path from the project spec folder (`.agents/spec/a/b/` -> `a/b#UC1`)."; on Q360, "they are still valid. What I mean is when adding reference, we write it consistently." and "relative path are valid. short names need to be resolvable, parent is invalid."; on Q361, "parent can be a key name." Read as: a command writes a reference in one form only, `<folder path>#<ID>` for an item of another design spec, `<key>#<ID>` in a functional spec, `#<ID>` for the root design spec, and a bare ID for the citing file's own; on read, a relative path stays valid, a short name is valid while it names one design spec, and the built-in `parent#<ID>` is invalid; `parent` can still be a key a functional spec declares. Q360 corrects Q357's "mark is invalid, the agent should fix the reference": a valid read form is not reported. This supersedes, for writes, the relative and short write forms of cyber-sdd#289 Q331 and cyber-sdd#289 Q316 O567, and cyber-sdd#289 Q345 O628. An agent placed this, as a subagent, from UC24.17, to check G21 and G18. Two cases the decisions did not settle were chosen by the agent with the fewest changes: in a functional spec, an item of the root design spec is written through a key, as every other spec file's item is there, and `#<ID>` is the root's form in a design spec's file; and an item of a functional spec named from a design spec's file is written as a relative path, the only form that names it.
@@ -3220,6 +3782,8 @@ Council 2026-12-20, cyber-sdd#289 Q443 O844, the Council's words: "ok", to the r
 On judge finding cyber-sdd#289 F308 (round 21, on 2507fbf3), settled by the agent, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: a command writes a commit ID item as given.
 
 Judge round 28 finding cyber-sdd#304 F38, settled by the agent. An agent revised this, as a subagent: a hyphen range the agent gives to add or rewrite is written as its `..` form (R490), the one form a command writes, as UC24.21 and R490 say.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q353 O643; removed sdd.from cyber-sdd#289 Q357; removed sdd.from cyber-sdd#289 Q372 O682; removed sdd.from cyber-sdd#289 Q363 O680; removed sdd.from cyber-sdd#289 F235; removed sdd.from cyber-sdd#289 F245; removed sdd.from cyber-sdd#289 Q388 O715; removed sdd.from cyber-sdd#289 F253; removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q401 O745; removed sdd.from cyber-sdd#289 Q403 O749; removed sdd.from cyber-sdd#289 Q402 O747; removed sdd.from cyber-sdd#289 Q432 O816; removed sdd.from cyber-sdd#289 F285; removed sdd.from cyber-sdd#289 Q439 O835; removed sdd.from cyber-sdd#289 F292; removed sdd.from cyber-sdd#289 Q443 O844; removed sdd.from cyber-sdd#289 Q444 O846; removed sdd.from cyber-sdd#289 Q448 O854; removed sdd.from cyber-sdd#289 F308; removed sdd.from cyber-sdd#304 F38; added sdd.decided-by cyber-sdd#289 Q353; added sdd.decided-by cyber-sdd#289 O643; added sdd.decided-by cyber-sdd#289 Q357; added sdd.decided-by cyber-sdd#289 Q372; added sdd.decided-by cyber-sdd#289 O682; added sdd.decided-by cyber-sdd#289 Q363; added sdd.decided-by cyber-sdd#289 O680; added sdd.decided-by cyber-sdd#289 F235; added sdd.decided-by cyber-sdd#289 F245; added sdd.decided-by cyber-sdd#289 Q388; added sdd.decided-by cyber-sdd#289 O715; added sdd.decided-by cyber-sdd#289 F253; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q401; added sdd.decided-by cyber-sdd#289 O745; added sdd.decided-by cyber-sdd#289 Q403; added sdd.decided-by cyber-sdd#289 O749; added sdd.decided-by cyber-sdd#289 Q402; added sdd.decided-by cyber-sdd#289 O747; added sdd.decided-by cyber-sdd#289 Q432; added sdd.decided-by cyber-sdd#289 O816; added sdd.decided-by cyber-sdd#289 F285; added sdd.decided-by cyber-sdd#289 Q439; added sdd.decided-by cyber-sdd#289 O835; added sdd.decided-by cyber-sdd#289 F292; added sdd.decided-by cyber-sdd#289 Q443; added sdd.decided-by cyber-sdd#289 O844; added sdd.decided-by cyber-sdd#289 Q444; added sdd.decided-by cyber-sdd#289 O846; added sdd.decided-by cyber-sdd#289 Q448; added sdd.decided-by cyber-sdd#289 O854; added sdd.decided-by cyber-sdd#289 F308; added sdd.decided-by cyber-sdd#304 F38.
 
 ## R473
 
@@ -3247,6 +3811,8 @@ On judge finding cyber-sdd#304 F3 (round 22, on b3d0ca39), settled by the agent.
 
 On judge finding cyber-sdd#304 F14 round 24 note (a minor finding, on debac0cf), settled by the agent, with cyber-sdd#304 Q4 O9. An agent revised this, as a subagent: it said the entry goes under a key that follows the key rule (R446) and did not cite R498; it now says the key is the one R498 derives, so one rule names the key, and R498 joins its `sdd.from`. It stays approved.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q356 O650; removed sdd.from cyber-sdd#289 Q363 O680; removed sdd.from cyber-sdd#289 Q388 O715; removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q401 O745; removed sdd.from cyber-sdd#289 Q400 O741; removed sdd.from cyber-sdd#289 F267; removed sdd.from cyber-sdd#289 Q414 O775; removed sdd.from cyber-sdd#289 Q432 O816; removed sdd.from cyber-sdd#289 Q420 O788; removed sdd.from cyber-sdd#289 F285; removed sdd.from cyber-sdd#289 Q436 O827; removed sdd.from cyber-sdd#289 Q443 O844; removed sdd.from cyber-sdd#289 Q444 O846; removed sdd.from cyber-sdd#289 Q448 O854; removed sdd.from cyber-sdd#289 F306; removed sdd.from cyber-sdd#304 F3; removed sdd.from cyber-sdd#304 Q4 O9; added sdd.decided-by cyber-sdd#289 Q356; added sdd.decided-by cyber-sdd#289 O650; added sdd.decided-by cyber-sdd#289 Q363; added sdd.decided-by cyber-sdd#289 O680; added sdd.decided-by cyber-sdd#289 Q388; added sdd.decided-by cyber-sdd#289 O715; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q401; added sdd.decided-by cyber-sdd#289 O745; added sdd.decided-by cyber-sdd#289 Q400; added sdd.decided-by cyber-sdd#289 O741; added sdd.decided-by cyber-sdd#289 F267; added sdd.decided-by cyber-sdd#289 Q414; added sdd.decided-by cyber-sdd#289 O775; added sdd.decided-by cyber-sdd#289 Q432; added sdd.decided-by cyber-sdd#289 O816; added sdd.decided-by cyber-sdd#289 Q420; added sdd.decided-by cyber-sdd#289 O788; added sdd.decided-by cyber-sdd#289 F285; added sdd.decided-by cyber-sdd#289 Q436; added sdd.decided-by cyber-sdd#289 O827; added sdd.decided-by cyber-sdd#289 Q443; added sdd.decided-by cyber-sdd#289 O844; added sdd.decided-by cyber-sdd#289 Q444; added sdd.decided-by cyber-sdd#289 O846; added sdd.decided-by cyber-sdd#289 Q448; added sdd.decided-by cyber-sdd#289 O854; added sdd.decided-by cyber-sdd#289 F306; added sdd.decided-by cyber-sdd#304 F3; added sdd.decided-by cyber-sdd#304 Q4; added sdd.decided-by cyber-sdd#304 O9.
+
 ## UC33
 
 Council 2026-12-19, cyber-sdd#289 Q354 O645, the Council's words: "failure. `check` is using the parser, which is about validating the syntax. The linter/formatter should update the list to remove the duplicate. This includes range form `A1-A5, A3` -> `A1-A5`, `A1-A5, A6` -> `A1-A6`." Read as: a duplicate in a reference list fails the check as a failure of its own kind, an ID a range of the list already covers among them; a format command drops each duplicate and merges an adjacent ID into its range (UC33), written `..` (cyber-sdd#289 Q359). An agent placed this use case, as a subagent; the Trigger and the Success place the Council's words, and the Entry points and Inputs are induced from the other commands.
@@ -3269,6 +3835,16 @@ Judge finding cyber-sdd#304 F18 (the round on 951cbcb0), settled by the agent. A
 
 Agent-settled (induced), cyber-sdd#304 F75 (unit 7 command names): the built names of the entry points; `sdd` stays the eventual name (cyber-sdd#305). Updated through the command: text; added sdd.from cyber-sdd#304 F75.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q354 O645; added sdd.decided-by cyber-sdd#289 Q354; added sdd.decided-by cyber-sdd#289 O645.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q354 O645; removed sdd.from cyber-sdd#289 Q371 O674; removed sdd.from cyber-sdd#289 Q372 O682; added sdd.decided-by cyber-sdd#289 Q354; added sdd.decided-by cyber-sdd#289 O645; added sdd.decided-by cyber-sdd#289 Q371; added sdd.decided-by cyber-sdd#289 O674; added sdd.decided-by cyber-sdd#289 Q372; added sdd.decided-by cyber-sdd#289 O682.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q354 O645; removed sdd.from cyber-sdd#289 Q265 O454; removed sdd.from cyber-sdd#304 F75; added sdd.decided-by cyber-sdd#289 Q354; added sdd.decided-by cyber-sdd#289 O645; added sdd.decided-by cyber-sdd#289 Q265; added sdd.decided-by cyber-sdd#289 O454; added sdd.decided-by cyber-sdd#304 F75.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q354 O645; added sdd.decided-by cyber-sdd#289 Q354; added sdd.decided-by cyber-sdd#289 O645.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q354 O645; removed sdd.from cyber-sdd#289 Q359; removed sdd.from cyber-sdd#289 Q350 O637; removed sdd.from cyber-sdd#289 Q371 O674; removed sdd.from cyber-sdd#289 Q365 O663; removed sdd.from cyber-sdd#289 Q372 O682; removed sdd.from cyber-sdd#289 F238; removed sdd.from cyber-sdd#289 Q385 O706; removed sdd.from cyber-sdd#289 F249; removed sdd.from cyber-sdd#289 F251; removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q397 O734; removed sdd.from cyber-sdd#289 F264; removed sdd.from cyber-sdd#289 Q396 O744; removed sdd.from cyber-sdd#304 F18; removed sdd.from cyber-sdd#304 Q12 O32; removed sdd.from cyber-sdd#304 Q15 O38; removed sdd.from cyber-sdd#304 F53; added sdd.decided-by cyber-sdd#289 Q354; added sdd.decided-by cyber-sdd#289 O645; added sdd.decided-by cyber-sdd#289 Q359; added sdd.decided-by cyber-sdd#289 Q350; added sdd.decided-by cyber-sdd#289 O637; added sdd.decided-by cyber-sdd#289 Q371; added sdd.decided-by cyber-sdd#289 O674; added sdd.decided-by cyber-sdd#289 Q365; added sdd.decided-by cyber-sdd#289 O663; added sdd.decided-by cyber-sdd#289 Q372; added sdd.decided-by cyber-sdd#289 O682; added sdd.decided-by cyber-sdd#289 F238; added sdd.decided-by cyber-sdd#289 Q385; added sdd.decided-by cyber-sdd#289 O706; added sdd.decided-by cyber-sdd#289 F249; added sdd.decided-by cyber-sdd#289 F251; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q397; added sdd.decided-by cyber-sdd#289 O734; added sdd.decided-by cyber-sdd#289 F264; added sdd.decided-by cyber-sdd#289 Q396; added sdd.decided-by cyber-sdd#289 O744; added sdd.decided-by cyber-sdd#304 F18; added sdd.decided-by cyber-sdd#304 Q12; added sdd.decided-by cyber-sdd#304 O32; added sdd.decided-by cyber-sdd#304 Q15; added sdd.decided-by cyber-sdd#304 O38; added sdd.decided-by cyber-sdd#304 F53.
+
 ## UC33.1
 
 Council 2026-12-19, cyber-sdd#289 Q354 O645. An agent placed this (induced), as a subagent, as a failure path of UC33: nothing to format.
@@ -3279,6 +3855,8 @@ Council 2026-12-20, cyber-sdd#304 Q12 O32, the Council's words: "I also notice y
 
 Agent-settled (induced), cyber-sdd#304 F73 (unit 7i F1): format with nothing to format is a success (R535); the Council did not settle it. Updated through the command: text; added sdd.from cyber-sdd#304 F73.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#304 Q12 O32; removed sdd.from cyber-sdd#304 F73; added sdd.decided-by cyber-sdd#304 Q12; added sdd.decided-by cyber-sdd#304 O32; added sdd.decided-by cyber-sdd#304 F73.
+
 ## UC33.2
 
 Council 2026-12-19, cyber-sdd#289 Q354 O645. An agent placed this (induced), as a subagent, as a failure path of UC33: a part that names no spec file or folder, as UC23.7.
@@ -3288,6 +3866,8 @@ Council 2026-12-19, cyber-sdd#289 Q354 O645. An agent placed this (induced), as 
 Council 2026-12-19, cyber-sdd#289 Q354 O645. An agent placed this (induced), as a subagent, as a failure path of UC33: an item that does not resolve.
 
 Council 2026-12-19, cyber-sdd#289 F238, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: an item that does not resolve is also dropped when a range of the list covers it, as R3 in `R1..R5, R3` after R3 was removed by hand, and it is never merged into a range (an agent's choice between R474 and R478).
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F238; added sdd.decided-by cyber-sdd#289 F238.
 
 ## UC33.5
 
@@ -3319,6 +3899,8 @@ Council 2026-12-20, cyber-sdd#304 Q15 O38, the Council's words: "Q15: o38." An a
 
 Judge finding cyber-sdd#304 F18 (the round on 951cbcb0), settled by the agent. An agent revised this, as a subagent: a range covers IDs of one file that opts in (R532), as R476 says, not of its own spec file only. It stays approved.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q354 O645; removed sdd.from cyber-sdd#289 Q359; removed sdd.from cyber-sdd#289 Q371 O674; removed sdd.from cyber-sdd#289 Q365 O663; removed sdd.from cyber-sdd#289 F238; removed sdd.from cyber-sdd#289 F249; removed sdd.from cyber-sdd#289 Q385 O706; removed sdd.from cyber-sdd#304 F18; removed sdd.from cyber-sdd#304 Q12 O32; removed sdd.from cyber-sdd#304 Q15 O38; added sdd.decided-by cyber-sdd#289 Q354; added sdd.decided-by cyber-sdd#289 O645; added sdd.decided-by cyber-sdd#289 Q359; added sdd.decided-by cyber-sdd#289 Q371; added sdd.decided-by cyber-sdd#289 O674; added sdd.decided-by cyber-sdd#289 Q365; added sdd.decided-by cyber-sdd#289 O663; added sdd.decided-by cyber-sdd#289 F238; added sdd.decided-by cyber-sdd#289 F249; added sdd.decided-by cyber-sdd#289 Q385; added sdd.decided-by cyber-sdd#289 O706; added sdd.decided-by cyber-sdd#304 F18; added sdd.decided-by cyber-sdd#304 Q12; added sdd.decided-by cyber-sdd#304 O32; added sdd.decided-by cyber-sdd#304 Q15; added sdd.decided-by cyber-sdd#304 O38.
+
 ## R475
 
 Council 2026-12-19, cyber-sdd#289 Q354 O645, the Council's words: "failure. `check` is using the parser, which is about validating the syntax. The linter/formatter should update the list to remove the duplicate. This includes range form `A1-A5, A3` -> `A1-A5`, `A1-A5, A6` -> `A1-A6`." Read as: a duplicate in a reference list fails the check as a failure of its own kind, an ID a range of the list already covers among them; a format command drops each duplicate and merges an adjacent ID into its range (UC33), written `..` (cyber-sdd#289 Q359). An agent placed this, as a subagent, from UC33, to check G19 and G18: an adjacent ID is merged into its range, at either end. Overlapping ranges are not covered: the Council's words name an ID beside a range, not two ranges.
@@ -3335,6 +3917,8 @@ Council 2026-12-20, cyber-sdd#304 Q15 O38, the Council's words: "Q15: o38." An a
 
 Judge finding cyber-sdd#304 F18 (the round on 951cbcb0), settled by the agent. An agent revised this, as a subagent: a range covers IDs of one file that opts in (R532), as R476 says, not of its own spec file only. It stays approved.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q354 O645; removed sdd.from cyber-sdd#289 Q359; removed sdd.from cyber-sdd#289 Q371 O674; removed sdd.from cyber-sdd#289 Q365 O663; removed sdd.from cyber-sdd#289 Q366 O664; removed sdd.from cyber-sdd#289 F238; removed sdd.from cyber-sdd#289 Q385 O706; removed sdd.from cyber-sdd#289 F252; removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q397 O734; removed sdd.from cyber-sdd#289 F264; removed sdd.from cyber-sdd#304 Q15 O38; removed sdd.from cyber-sdd#304 F18; added sdd.decided-by cyber-sdd#289 Q354; added sdd.decided-by cyber-sdd#289 O645; added sdd.decided-by cyber-sdd#289 Q359; added sdd.decided-by cyber-sdd#289 Q371; added sdd.decided-by cyber-sdd#289 O674; added sdd.decided-by cyber-sdd#289 Q365; added sdd.decided-by cyber-sdd#289 O663; added sdd.decided-by cyber-sdd#289 Q366; added sdd.decided-by cyber-sdd#289 O664; added sdd.decided-by cyber-sdd#289 F238; added sdd.decided-by cyber-sdd#289 Q385; added sdd.decided-by cyber-sdd#289 O706; added sdd.decided-by cyber-sdd#289 F252; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q397; added sdd.decided-by cyber-sdd#289 O734; added sdd.decided-by cyber-sdd#289 F264; added sdd.decided-by cyber-sdd#304 Q15; added sdd.decided-by cyber-sdd#304 O38; added sdd.decided-by cyber-sdd#304 F18.
+
 ## R476
 
 Council 2026-12-19, cyber-sdd#289 Q354 O645, the Council's words: "failure. `check` is using the parser, which is about validating the syntax. The linter/formatter should update the list to remove the duplicate. This includes range form `A1-A5, A3` -> `A1-A5`, `A1-A5, A6` -> `A1-A6`." Read as: a duplicate in a reference list fails the check as a failure of its own kind, an ID a range of the list already covers among them; a format command drops each duplicate and merges an adjacent ID into its range (UC33), written `..` (cyber-sdd#289 Q359). An agent placed this (induced), as a subagent, from UC33 and UC33.4, to check G18 and G21: what the format keeps names what it named before (R470), with a record paragraph and the all-or-nothing change of R320.
@@ -3349,6 +3933,8 @@ Council 2026-12-20, cyber-sdd#304 Q12 O32, the Council's words: "I also notice y
 
 On judge finding cyber-sdd#304 F53 (round 33), settled by the agent. An agent revised this, as a subagent: the items gathered are those of one file, a spec file or not, under qualifiers written alike, as R472 writes them, so items through a URL entry's key (R514) are gathered by form. Evidence: UC24.17, R472.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q354 O645; removed sdd.from cyber-sdd#289 Q372 O682; removed sdd.from cyber-sdd#289 F238; removed sdd.from cyber-sdd#289 F251; removed sdd.from cyber-sdd#289 Q396 O744; removed sdd.from cyber-sdd#304 Q12 O32; removed sdd.from cyber-sdd#304 F53; added sdd.decided-by cyber-sdd#289 Q354; added sdd.decided-by cyber-sdd#289 O645; added sdd.decided-by cyber-sdd#289 Q372; added sdd.decided-by cyber-sdd#289 O682; added sdd.decided-by cyber-sdd#289 F238; added sdd.decided-by cyber-sdd#289 F251; added sdd.decided-by cyber-sdd#289 Q396; added sdd.decided-by cyber-sdd#289 O744; added sdd.decided-by cyber-sdd#304 Q12; added sdd.decided-by cyber-sdd#304 O32; added sdd.decided-by cyber-sdd#304 F53.
+
 ## R477
 
 Council 2026-12-19, cyber-sdd#289 Q354 O645, the Council's words: "failure. `check` is using the parser, which is about validating the syntax. The linter/formatter should update the list to remove the duplicate. This includes range form `A1-A5, A3` -> `A1-A5`, `A1-A5, A6` -> `A1-A6`." Read as: a duplicate in a reference list fails the check as a failure of its own kind, an ID a range of the list already covers among them; a format command drops each duplicate and merges an adjacent ID into its range (UC33), written `..` (cyber-sdd#289 Q359). An agent placed this (induced), as a subagent, from UC33.1, to check G18.
@@ -3361,11 +3947,15 @@ Judge finding cyber-sdd#304 F18 (the round on 951cbcb0), settled by the agent. A
 
 Agent-settled (induced), cyber-sdd#304 F73 (unit 7i F1): format with nothing to format is a success (R535); the Council did not settle it. Updated through the command: text; added sdd.from cyber-sdd#304 F73; added sdd.from R535.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#304 F35; removed sdd.from cyber-sdd#304 F18; removed sdd.from cyber-sdd#304 F73; added sdd.decided-by cyber-sdd#304 F35; added sdd.decided-by cyber-sdd#304 F18; added sdd.decided-by cyber-sdd#304 F73.
+
 ## R478
 
 Council 2026-12-19, cyber-sdd#289 Q354 O645, the Council's words: "failure. `check` is using the parser, which is about validating the syntax. The linter/formatter should update the list to remove the duplicate. This includes range form `A1-A5, A3` -> `A1-A5`, `A1-A5, A6` -> `A1-A6`." Read as: a duplicate in a reference list fails the check as a failure of its own kind, an ID a range of the list already covers among them; a format command drops each duplicate and merges an adjacent ID into its range (UC33), written `..` (cyber-sdd#289 Q359). An agent placed this (induced), as a subagent, from UC33.3, to check G18 and G19: the format judges no reference, and drops an unresolved item only as a duplicate written alike.
 
 Council 2026-12-19, cyber-sdd#289 F238, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: an item that does not resolve is also dropped when a range of the list covers it (R474), and is never merged into a range (R475); of the two readings F238 named for `R1..R5, R3` with R3 removed by hand, R474's drop is chosen (an agent's choice).
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F238; added sdd.decided-by cyber-sdd#289 F238.
 
 ## R479
 
@@ -3378,6 +3968,8 @@ Council 2026-12-19, cyber-sdd#289 F240, on the Council's instruction of 2026-12-
 On cyber-sdd#289 F250, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: a range that a range of the list covers in whole or in part, and that the list does not hold as written, as `R2..R3` from `R1..R5`, is refused as an ID is.
 
 Judge round 32 (cyber-sdd#304 F49), agent-settled, following cyber-sdd#304 Q12 O32 and F47: a hyphen range the agent gives is read as its `..` form first, so removing `R1-R5` from a list holding `R1..R5` removes that range, and `R2-R3` is refused as `R2..R3` is. An agent revised this.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F240; removed sdd.from cyber-sdd#289 Q270 O464; removed sdd.from cyber-sdd#289 F250; removed sdd.from cyber-sdd#304 F49; added sdd.decided-by cyber-sdd#289 F240; added sdd.decided-by cyber-sdd#289 Q270; added sdd.decided-by cyber-sdd#289 O464; added sdd.decided-by cyber-sdd#289 F250; added sdd.decided-by cyber-sdd#304 F49.
 
 ## UC24.18
 
@@ -3399,9 +3991,13 @@ Council 2026-12-20, cyber-sdd#304 F2, the Council's words: "Inside the brace sho
 
 Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q372 O682; removed sdd.from cyber-sdd#289 F237; removed sdd.from cyber-sdd#289 F241; removed sdd.from cyber-sdd#289 Q387; removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q396 O744; removed sdd.from cyber-sdd#289 Q404 O757; removed sdd.from cyber-sdd#304 F29; removed sdd.from cyber-sdd#304 Q16 P1; removed sdd.from cyber-sdd#304 F2; added sdd.decided-by cyber-sdd#289 Q372; added sdd.decided-by cyber-sdd#289 O682; added sdd.decided-by cyber-sdd#289 F237; added sdd.decided-by cyber-sdd#289 F241; added sdd.decided-by cyber-sdd#289 Q387; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q396; added sdd.decided-by cyber-sdd#289 O744; added sdd.decided-by cyber-sdd#289 Q404; added sdd.decided-by cyber-sdd#289 O757; added sdd.decided-by cyber-sdd#304 F29; added sdd.decided-by cyber-sdd#304 Q16; added sdd.decided-by cyber-sdd#304 P1; added sdd.decided-by cyber-sdd#304 F2.
+
 ## UC25.13
 
 Council 2026-12-19, cyber-sdd#289 F240, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, as a path of UC25: a moved statement that ends a cited range, or lies inside one, would leave the range citing what is no longer there, so the command refuses and names the range, as cyber-sdd#289 Q270 O464 has a removal and a renumbering refuse for a range's end (UC21.3, UC22.2).
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F240; removed sdd.from cyber-sdd#289 Q270 O464; added sdd.decided-by cyber-sdd#289 F240; added sdd.decided-by cyber-sdd#289 Q270; added sdd.decided-by cyber-sdd#289 O464.
 
 ## R480
 
@@ -3412,6 +4008,8 @@ Council 2026-12-19, cyber-sdd#289 Q396 O744, the Council's words: "shouldn't hav
 Council 2026-12-20, cyber-sdd#289 Q454 O871, which settles judge finding cyber-sdd#289 F303, the Council's words: "do we really need that special treatment? What if the spec are 2 or 3 levels deep?", then "ok". An agent re-keyed this, as a subagent: the root design spec's `imports:` entry takes the key R498 derives from the name of its folder, `.agents/spec/`, so each item through the old key `parent` became the same item through `spec`, as `parent#R282` became `spec#R282`.
 
 Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F243; added sdd.decided-by cyber-sdd#289 F243.
 
 ## R481
 
@@ -3433,6 +4031,8 @@ Council 2026-12-20, cyber-sdd#304 F2, the Council's words: "Inside the brace sho
 
 Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q372 O682; removed sdd.from cyber-sdd#289 F237; removed sdd.from cyber-sdd#289 F241; removed sdd.from cyber-sdd#289 Q387; removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q396 O744; removed sdd.from cyber-sdd#289 Q404 O757; removed sdd.from cyber-sdd#304 F29; removed sdd.from cyber-sdd#304 Q16 P1; removed sdd.from cyber-sdd#304 F2; added sdd.decided-by cyber-sdd#289 Q372; added sdd.decided-by cyber-sdd#289 O682; added sdd.decided-by cyber-sdd#289 F237; added sdd.decided-by cyber-sdd#289 F241; added sdd.decided-by cyber-sdd#289 Q387; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q396; added sdd.decided-by cyber-sdd#289 O744; added sdd.decided-by cyber-sdd#289 Q404; added sdd.decided-by cyber-sdd#289 O757; added sdd.decided-by cyber-sdd#304 F29; added sdd.decided-by cyber-sdd#304 Q16; added sdd.decided-by cyber-sdd#304 P1; added sdd.decided-by cyber-sdd#304 F2.
+
 ## R482
 
 Council 2026-12-19, cyber-sdd#289 F236, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, from UC24.17 and cyber-sdd#289 Q372 O682: an added item joins the braced group of its file under its qualifier, or goes at the end of the list; an item a command rewrites keeps its place while it names an item of its group's file, and otherwise leaves the group; and where an item sits changes nothing it names (an agent's choice of where an added item goes).
@@ -3440,6 +4040,8 @@ Council 2026-12-19, cyber-sdd#289 F236, on the Council's instruction of 2026-12-
 Council 2026-12-19, cyber-sdd#289 Q389 O716: a design spec is named by its folder path rooted with `/`, as the root design spec is named `/#<ID>`. On cyber-sdd#289 F261, cyber-sdd#289 F251, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: an added item goes into the first such group in list order (F261), a group left with one range keeps its braces (F251), and its example names `/session`.
 
 Council 2026-12-19, cyber-sdd#289 Q401 O745: a command writes a reference to another file's item as `<key>#<ID>`, several of one file as `<key>#{R3, R4}`, adding an `imports:` entry when the citing file has no key for that file, and a bare ID for its own file. An agent revised this, as a subagent: the group an item joins is the one under the key R472 gives, as `session#R42` becoming `session#{R42, R43}`, no longer a rooted folder path.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q372 O682; removed sdd.from cyber-sdd#289 F236; removed sdd.from cyber-sdd#289 F261; removed sdd.from cyber-sdd#289 F251; removed sdd.from cyber-sdd#289 Q401 O745; added sdd.decided-by cyber-sdd#289 Q372; added sdd.decided-by cyber-sdd#289 O682; added sdd.decided-by cyber-sdd#289 F236; added sdd.decided-by cyber-sdd#289 F261; added sdd.decided-by cyber-sdd#289 F251; added sdd.decided-by cyber-sdd#289 Q401; added sdd.decided-by cyber-sdd#289 O745.
 
 ## R483
 
@@ -3459,6 +4061,8 @@ Council 2026-12-20, cyber-sdd#304 Q11 O30, the Council's words: "q11: o30. and d
 
 Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F242; removed sdd.from cyber-sdd#289 F253; removed sdd.from cyber-sdd#289 Q400 O741; removed sdd.from cyber-sdd#289 F267; removed sdd.from cyber-sdd#304 F10; removed sdd.from cyber-sdd#304 Q11 O30; added sdd.decided-by cyber-sdd#289 F242; added sdd.decided-by cyber-sdd#289 F253; added sdd.decided-by cyber-sdd#289 Q400; added sdd.decided-by cyber-sdd#289 O741; added sdd.decided-by cyber-sdd#289 F267; added sdd.decided-by cyber-sdd#304 F10; added sdd.decided-by cyber-sdd#304 Q11; added sdd.decided-by cyber-sdd#304 O30.
+
 ## R484
 
 Council 2026-12-19, cyber-sdd#289 F242, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, from UC24.16, as R450 places it for a verdict row: a bare ID in a realization edge's annotation resolves against the design spec beside the realization.
@@ -3477,9 +4081,15 @@ Council 2026-12-20, cyber-sdd#304 Q4 O9, the Council's words: "ok", to this opti
 
 Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F242; removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q402 O747; removed sdd.from cyber-sdd#289 Q400 O741; removed sdd.from cyber-sdd#289 F267; removed sdd.from cyber-sdd#289 Q430 O812; removed sdd.from cyber-sdd#304 Q1 O3; removed sdd.from cyber-sdd#304 Q4 O9; removed sdd.from cyber-sdd#304 F8; added sdd.decided-by cyber-sdd#289 F242; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q402; added sdd.decided-by cyber-sdd#289 O747; added sdd.decided-by cyber-sdd#289 Q400; added sdd.decided-by cyber-sdd#289 O741; added sdd.decided-by cyber-sdd#289 F267; added sdd.decided-by cyber-sdd#289 Q430; added sdd.decided-by cyber-sdd#289 O812; added sdd.decided-by cyber-sdd#304 Q1; added sdd.decided-by cyber-sdd#304 O3; added sdd.decided-by cyber-sdd#304 Q4; added sdd.decided-by cyber-sdd#304 O9; added sdd.decided-by cyber-sdd#304 F8.
+
+The reference lists were formatted through the command (.agents/spec/spec-integrity/README.md): sdd.from project-spec#R285 was gathered into project-spec#{R285, R190}; sdd.from project-spec#R190 was gathered into project-spec#{R285, R190}.
+
 ## R485
 
 Council 2026-12-19, cyber-sdd#289 F240, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, from UC25.13.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F240; removed sdd.from cyber-sdd#289 Q270 O464; added sdd.decided-by cyber-sdd#289 F240; added sdd.decided-by cyber-sdd#289 Q270; added sdd.decided-by cyber-sdd#289 O464.
 
 ## R486
 
@@ -3489,27 +4099,39 @@ On cyber-sdd#289 F250, on the Council's instruction of 2026-12-19, "go fix all t
 
 Judge round 32 (cyber-sdd#304 F49), agent-settled, following cyber-sdd#304 Q12 O32: a hyphen range the agent gives is read as its `..` form first (R490), so `R2-R3` is refused as `R2..R3` is, and `R1-R5` is that range and is not refused. An agent revised this.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F240; removed sdd.from cyber-sdd#289 Q270 O464; removed sdd.from cyber-sdd#289 F250; removed sdd.from cyber-sdd#304 F49; added sdd.decided-by cyber-sdd#289 F240; added sdd.decided-by cyber-sdd#289 Q270; added sdd.decided-by cyber-sdd#289 O464; added sdd.decided-by cyber-sdd#289 F250; added sdd.decided-by cyber-sdd#304 F49.
+
 ## UC20.13
 
 On cyber-sdd#289 F250, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, as a path of UC20: an added reference that covers a statement in common with an item, without naming the same statement or the same range as written, would make a duplicate (UC23.10), so the command refuses and names the item, the smaller change than rewriting the list (an agent's choice for an added ID a range covers, cyber-sdd#289 Q393).
 
 Judge round 31 finding cyber-sdd#304 F47, settled by the agent. An agent revised this, as a subagent: R312, R348, and R472 read a hyphen range the agent gives as its `..` form first, compare it by the IDs it covers, and write it as `..` (cyber-sdd#304 Q12 O32, F38), and this use case said "the same range as written" without the hyphen reading; it now carries it, and points to UC20.6 so `R1-R5` against `R1..R5` reads as already carried, not refused.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F250; removed sdd.from cyber-sdd#304 F47; added sdd.decided-by cyber-sdd#289 F250; added sdd.decided-by cyber-sdd#304 F47.
+
 ## UC20.14
 
 On cyber-sdd#289 F256, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, as a path of UC20: an ambiguous or keyed name on the command line.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F256; added sdd.decided-by cyber-sdd#289 F256.
 
 ## UC21.16
 
 On cyber-sdd#289 F256, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, as a path of UC21: an ambiguous or keyed name on the command line, for the statement or its successor.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F256; added sdd.decided-by cyber-sdd#289 F256.
+
 ## UC22.10
 
 On cyber-sdd#289 F256, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, as a path of UC22: an ambiguous or keyed name on the command line.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F256; added sdd.decided-by cyber-sdd#289 F256.
+
 ## UC25.14
 
 On cyber-sdd#289 F256, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, as a path of UC25: an ambiguous or keyed name on the command line, or a destination named in no form R493 gives.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F256; added sdd.decided-by cyber-sdd#289 F256.
 
 ## UC24.21
 
@@ -3529,6 +4151,8 @@ Council 2026-12-20, cyber-sdd#304 Q22 O39, the Council's words: "q22: yes", to k
 
 Judge finding cyber-sdd#304 F46, settled by the agent. An agent revised this, as a subagent: "never used or removed" reads "never used, or removed", so the two cannot be read as one condition.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q385 O706; removed sdd.from cyber-sdd#289 F252; removed sdd.from cyber-sdd#289 F249; removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q397 O734; removed sdd.from cyber-sdd#289 F264; removed sdd.from cyber-sdd#304 Q12 O32; removed sdd.from cyber-sdd#304 Q15 O38; removed sdd.from cyber-sdd#304 Q16 P1; removed sdd.from cyber-sdd#304 Q22 O39; added sdd.decided-by cyber-sdd#289 Q385; added sdd.decided-by cyber-sdd#289 O706; added sdd.decided-by cyber-sdd#289 F252; added sdd.decided-by cyber-sdd#289 F249; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q397; added sdd.decided-by cyber-sdd#289 O734; added sdd.decided-by cyber-sdd#289 F264; added sdd.decided-by cyber-sdd#304 Q12; added sdd.decided-by cyber-sdd#304 O32; added sdd.decided-by cyber-sdd#304 Q15; added sdd.decided-by cyber-sdd#304 O38; added sdd.decided-by cyber-sdd#304 Q16; added sdd.decided-by cyber-sdd#304 P1; added sdd.decided-by cyber-sdd#304 Q22; added sdd.decided-by cyber-sdd#304 O39.
+
 ## UC27.9
 
 Council 2026-12-19, cyber-sdd#289 Q386 O708, the Council's words: "O708 yes. But we probably need the same `to-be-removed` approach so that the agent can make the necessary adjustments." An agent placed this (approved), as a subagent, as a path of UC27 that places the decision, on judge finding cyber-sdd#289 F254: the first removal of a file an entry names marks it and names each entry and citer.
@@ -3547,6 +4171,8 @@ Council 2026-12-20, cyber-sdd#304 Q24 O44, the Council's words: "q24: o44." A sp
 
 Judge findings F100 and F101, on cyber-sdd#304 Q24 O44, settled by the agent. An agent revised this, as a subagent: a spec file with no front matter is given front matter carrying `metadata.ail: "1.0"` and the mark in place of its comment-line opt-in (R532); the reason is one line, written as a quoted YAML string, a line break is refused, and the statement mark's rules hold so one reason reads the same on a statement and a file. It stays approved.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q386 O708; removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q307 O547; removed sdd.from cyber-sdd#289 F254; removed sdd.from cyber-sdd#289 F274; removed sdd.from cyber-sdd#289 F309; removed sdd.from cyber-sdd#304 F16; removed sdd.from cyber-sdd#304 Q23 O41; removed sdd.from cyber-sdd#304 Q24 O44; added sdd.decided-by cyber-sdd#289 Q386; added sdd.decided-by cyber-sdd#289 O708; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q307; added sdd.decided-by cyber-sdd#289 O547; added sdd.decided-by cyber-sdd#289 F254; added sdd.decided-by cyber-sdd#289 F274; added sdd.decided-by cyber-sdd#289 F309; added sdd.decided-by cyber-sdd#304 F16; added sdd.decided-by cyber-sdd#304 Q23; added sdd.decided-by cyber-sdd#304 O41; added sdd.decided-by cyber-sdd#304 Q24; added sdd.decided-by cyber-sdd#304 O44.
+
 ## UC27.10
 
 Council 2026-12-19, cyber-sdd#289 Q386 O708, the Council's words: "O708 yes. But we probably need the same `to-be-removed` approach so that the agent can make the necessary adjustments." Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". An agent placed this (approved), as a subagent, as a path of UC27 that places the decision: the second removal completes and drops each entry no `<key>#<ID>` uses, and is refused while one does. It succeeds UC27.8, removed.
@@ -3556,6 +4182,8 @@ On judge finding cyber-sdd#289 F274, on the Council's instruction of 2026-12-19,
 On judge finding cyber-sdd#289 F309 (round 21, on 2507fbf3), settled by the agent, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: a `sources:` entry that names the file is handled as an `implements:` or `imports:` entry is; and, at the level of the spec's model, what holds the removal back is any item that cites through such an entry's key, `<key>#<ID>`, `<key>#{...}`, the key alone, or a `sdd.decided-by` item (UC32.2), not only a `<key>#<ID>` reference.
 
 Judge finding cyber-sdd#304 F40, settled by the agent. An agent revised this, as a subagent: a stray inline source token, `cyber-sdd#304 Q23 O41`, written into the prose by a misplaced annotation edit, is deleted; the statement is otherwise as it was.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q386 O708; removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q363 O680; removed sdd.from cyber-sdd#289 Q388 O715; removed sdd.from cyber-sdd#289 F274; removed sdd.from cyber-sdd#289 F309; added sdd.decided-by cyber-sdd#289 Q386; added sdd.decided-by cyber-sdd#289 O708; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q363; added sdd.decided-by cyber-sdd#289 O680; added sdd.decided-by cyber-sdd#289 Q388; added sdd.decided-by cyber-sdd#289 O715; added sdd.decided-by cyber-sdd#289 F274; added sdd.decided-by cyber-sdd#289 F309.
 
 ## UC27.11
 
@@ -3567,6 +4195,8 @@ Council 2026-12-20, cyber-sdd#304 Q24 O44, the Council's words: "q24: o44." A sp
 
 Judge findings F103, on cyber-sdd#304 Q24 O44, settled by the agent. An agent revised this, as a subagent: the check reads `metadata.sdd.removing` as the only front-matter key besides `metadata.ail`. It stays induced.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q386 O708; removed sdd.from cyber-sdd#289 F270; removed sdd.from cyber-sdd#304 Q24 O44; added sdd.decided-by cyber-sdd#289 Q386; added sdd.decided-by cyber-sdd#289 O708; added sdd.decided-by cyber-sdd#289 F270; added sdd.decided-by cyber-sdd#304 Q24; added sdd.decided-by cyber-sdd#304 O44.
+
 ## UC32.8
 
 Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". An agent placed this (induced), as a subagent, as a path of UC32: with a key unique across both records, an entry in use could not otherwise pass from `imports:` to `implements:`, an agent's choice (cyber-sdd#289 Q394).
@@ -3574,6 +4204,8 @@ Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import st
 Council 2026-12-20, cyber-sdd#289 Q422 O792, the Council's words: "ok with q411 to q423." The Council names the move in UC32's Trigger, which confirms the agent choice cyber-sdd#289 Q394 O728; the statement is set approved, its text unchanged.
 
 Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "f286: why move is refused?" and "q432: o816." Read as: the refusal of a move of a URL entry into `implements:` had no reason, and goes with the refusal of a URL in `implements:`. An agent revised this, as a subagent: the entry moves with its reference, whatever form, a URL among them, and a child's entry for its parent is not moved to `implements:` (UC24.29). It stays approved.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q388 O715; removed sdd.from cyber-sdd#289 Q394 O728; removed sdd.from cyber-sdd#289 Q422 O792; removed sdd.from cyber-sdd#289 Q432 O816; added sdd.decided-by cyber-sdd#289 Q388; added sdd.decided-by cyber-sdd#289 O715; added sdd.decided-by cyber-sdd#289 Q394; added sdd.decided-by cyber-sdd#289 O728; added sdd.decided-by cyber-sdd#289 Q422; added sdd.decided-by cyber-sdd#289 O792; added sdd.decided-by cyber-sdd#289 Q432; added sdd.decided-by cyber-sdd#289 O816.
 
 ## R490
 
@@ -3595,21 +4227,29 @@ Council 2026-12-20, cyber-sdd#304 Q22 O39, the Council's words: "q22: yes", to k
 
 Judge finding cyber-sdd#304 F46, settled by the agent. An agent revised this, as a subagent: "never used or removed" reads "never used, or removed", so the two cannot be read as one condition.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q385 O706; removed sdd.from cyber-sdd#289 F252; removed sdd.from cyber-sdd#289 F249; removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q397 O734; removed sdd.from cyber-sdd#289 F264; removed sdd.from cyber-sdd#304 Q12 O32; removed sdd.from cyber-sdd#304 Q15 O38; removed sdd.from cyber-sdd#304 Q16 P1; removed sdd.from cyber-sdd#304 Q22 O39; added sdd.decided-by cyber-sdd#289 Q385; added sdd.decided-by cyber-sdd#289 O706; added sdd.decided-by cyber-sdd#289 F252; added sdd.decided-by cyber-sdd#289 F249; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q397; added sdd.decided-by cyber-sdd#289 O734; added sdd.decided-by cyber-sdd#289 F264; added sdd.decided-by cyber-sdd#304 Q12; added sdd.decided-by cyber-sdd#304 O32; added sdd.decided-by cyber-sdd#304 Q15; added sdd.decided-by cyber-sdd#304 O38; added sdd.decided-by cyber-sdd#304 Q16; added sdd.decided-by cyber-sdd#304 P1; added sdd.decided-by cyber-sdd#304 Q22; added sdd.decided-by cyber-sdd#304 O39.
+
 ## R491
 
 On cyber-sdd#289 F251, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, from UC24.18, UC23.10, UC33, and UC20.2, to check G19 and G21: `/session#{R42, R42}` is a duplicate, and formatting `/session#{R1..R5}, /session#R3` ends at `/session#{R1..R5}`, a group of one range keeping its braces since a qualified range is written only in braces (R481).
 
 Council 2026-12-19, cyber-sdd#289 Q396 O744, the Council's words: "shouldn't have fallback" and "Should we eliminate the concept of spec root / absolute path? Absolution path works for file system, but has portability problem for plugins/skills. The only other thing we should support is home folder, i.e. `~/<path>`." An agent revised this, as a subagent: the examples are written through the key `session`, no longer `/session`.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F251; removed sdd.from cyber-sdd#289 Q396 O744; added sdd.decided-by cyber-sdd#289 F251; added sdd.decided-by cyber-sdd#289 Q396; added sdd.decided-by cyber-sdd#289 O744.
+
 ## R492
 
 On cyber-sdd#289 F250, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, from UC20.13, to check G18 and G19 (an agent's choice for an added ID a range covers, cyber-sdd#289 Q393).
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F250; added sdd.decided-by cyber-sdd#289 F250.
 
 ## R493
 
 On cyber-sdd#289 F256, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, from UC20.14, UC21.16, UC22.10, and UC25.14, to check G18 and G21: on the command line no citing file declares a key, and an ambiguous bare ID is refused as R308 refuses it for a read.
 
 Council 2026-12-19, cyber-sdd#289 Q398 O737: a path given on the command line is a shell path, relative to the working directory; the shell expands `~/`, so the command accepts the absolute paths the shell hands it although files never store them; a bare key means nothing on the command line. Read as O737, on judge finding cyber-sdd#289 F265. An agent revised this, as a subagent: a statement is named on the command line by a shell path to its spec file with `#` and its ID, or by a bare ID, and a destination by its shell path, in place of `/session#R42`, `/#R282`, `/session`, and `/`, which no longer resolve; the command accepts the absolute path the shell hands it; a bare key means nothing there. The read command is named too, as UC19's Inputs now say. Its state rises from induced to approved, as it now places the Council's decision.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F256; removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q398 O737; removed sdd.from cyber-sdd#289 F265; added sdd.decided-by cyber-sdd#289 F256; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q398; added sdd.decided-by cyber-sdd#289 O737; added sdd.decided-by cyber-sdd#289 F265.
 
 ## R494
 
@@ -3627,6 +4267,8 @@ Council 2026-12-20, cyber-sdd#304 Q24 O44, the Council's words: "q24: o44." A sp
 
 Judge findings F100, F101 and F102, on cyber-sdd#304 Q24 O44, settled by the agent. An agent revised this, as a subagent: the same two additions as UC27.9, and a sentence that `metadata.sdd.removing` is this spec's named form of the key, as `metadata.ail` is project-spec#R291's (R291 is the parent's and was not edited). It stays approved.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q386 O708; removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q307 O547; removed sdd.from cyber-sdd#289 F254; removed sdd.from cyber-sdd#289 F274; removed sdd.from cyber-sdd#289 F309; removed sdd.from cyber-sdd#304 Q23 O41; removed sdd.from cyber-sdd#304 Q24 O44; added sdd.decided-by cyber-sdd#289 Q386; added sdd.decided-by cyber-sdd#289 O708; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q307; added sdd.decided-by cyber-sdd#289 O547; added sdd.decided-by cyber-sdd#289 F254; added sdd.decided-by cyber-sdd#289 F274; added sdd.decided-by cyber-sdd#289 F309; added sdd.decided-by cyber-sdd#304 Q23; added sdd.decided-by cyber-sdd#304 O41; added sdd.decided-by cyber-sdd#304 Q24; added sdd.decided-by cyber-sdd#304 O44.
+
 ## R495
 
 Council 2026-12-19, cyber-sdd#289 Q386 O708, the Council's words: "O708 yes. But we probably need the same `to-be-removed` approach so that the agent can make the necessary adjustments." Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". An agent placed this (approved), as a subagent, from UC27.10, to check G18 and G22. It succeeds R488, removed.
@@ -3634,6 +4276,8 @@ Council 2026-12-19, cyber-sdd#289 Q386 O708, the Council's words: "O708 yes. But
 On judge finding cyber-sdd#289 F274, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: a `<key>#<ID>` reference in the records removed with the file does not hold the removal back.
 
 On judge finding cyber-sdd#289 F309 (round 21, on 2507fbf3), settled by the agent, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: a `sources:` entry that names the file is handled as an `implements:` or `imports:` entry is; and, at the level of the spec's model, what holds the removal back is any item that cites through such an entry's key (R466), not only a `<key>#<ID>` reference.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q386 O708; removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q363 O680; removed sdd.from cyber-sdd#289 Q388 O715; removed sdd.from cyber-sdd#289 F274; removed sdd.from cyber-sdd#289 F309; added sdd.decided-by cyber-sdd#289 Q386; added sdd.decided-by cyber-sdd#289 O708; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q363; added sdd.decided-by cyber-sdd#289 O680; added sdd.decided-by cyber-sdd#289 Q388; added sdd.decided-by cyber-sdd#289 O715; added sdd.decided-by cyber-sdd#289 F274; added sdd.decided-by cyber-sdd#289 F309.
 
 ## R496
 
@@ -3645,6 +4289,8 @@ Council 2026-12-20, cyber-sdd#304 Q24 O44, the Council's words: "q24: o44." A sp
 
 Judge findings F103, on cyber-sdd#304 Q24 O44, settled by the agent. An agent revised this, as a subagent: the check reads `metadata.sdd.removing` as the only front-matter key besides `metadata.ail`. It stays induced.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q386 O708; removed sdd.from cyber-sdd#289 F270; removed sdd.from cyber-sdd#304 Q24 O44; added sdd.decided-by cyber-sdd#289 Q386; added sdd.decided-by cyber-sdd#289 O708; added sdd.decided-by cyber-sdd#289 F270; added sdd.decided-by cyber-sdd#304 Q24; added sdd.decided-by cyber-sdd#304 O44.
+
 ## R497
 
 Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". An agent placed this (induced), as a subagent, from UC32.8, to check G18 and G21; an agent's choice (cyber-sdd#289 Q394).
@@ -3652,9 +4298,14 @@ Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import st
 Council 2026-12-20, cyber-sdd#289 Q422 O792, the Council's words: "ok with q411 to q423." The Council names the move in UC32's Trigger, which confirms the agent choice cyber-sdd#289 Q394 O728; the statement is set approved, its text unchanged.
 
 Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "f286: why move is refused?" and "q432: o816." Read as: the refusal of a move of a URL entry into `implements:` had no reason. An agent revised this, as a subagent: the entry moves with its reference, whatever form, a URL among them, and a child's entry for its parent is not moved to `implements:` (R509). It stays approved.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q388 O715; removed sdd.from cyber-sdd#289 Q394 O728; removed sdd.from cyber-sdd#289 Q422 O792; removed sdd.from cyber-sdd#289 Q432 O816; added sdd.decided-by cyber-sdd#289 Q388; added sdd.decided-by cyber-sdd#289 O715; added sdd.decided-by cyber-sdd#289 Q394; added sdd.decided-by cyber-sdd#289 O728; added sdd.decided-by cyber-sdd#289 Q422; added sdd.decided-by cyber-sdd#289 O792; added sdd.decided-by cyber-sdd#289 Q432; added sdd.decided-by cyber-sdd#289 O816.
+
 ## UC18.10
 
 An agent placed this (induced), as a subagent, on judge finding cyber-sdd#289 F268, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." A command refuses a new reference to a statement of a file marked to be removed (UC27.11); creating a statement in such a file is refused the same way, so nothing new lands in a file on its way out.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F268; added sdd.decided-by cyber-sdd#289 F268.
 
 ## UC23.18
 
@@ -3670,6 +4321,8 @@ Council 2026-12-20, cyber-sdd#304 Q4 O9, the Council's words: "ok", to this opti
 
 On judge finding cyber-sdd#304 F24 (round 26), settled by the agent. An agent revised this, as a subagent: it adds R469's absolute-path case: an absolute path is no form a reference takes (UC24.23, R500). It stays approved.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q391; removed sdd.from cyber-sdd#289 F269; removed sdd.from cyber-sdd#289 Q419 O786; removed sdd.from cyber-sdd#289 Q424 O803; removed sdd.from cyber-sdd#289 Q432 O816; removed sdd.from cyber-sdd#289 Q429 O811; removed sdd.from cyber-sdd#289 F289; removed sdd.from cyber-sdd#289 Q437 O833; removed sdd.from cyber-sdd#304 Q4 O9; removed sdd.from cyber-sdd#304 F24; added sdd.decided-by cyber-sdd#289 Q391; added sdd.decided-by cyber-sdd#289 F269; added sdd.decided-by cyber-sdd#289 Q419; added sdd.decided-by cyber-sdd#289 O786; added sdd.decided-by cyber-sdd#289 Q424; added sdd.decided-by cyber-sdd#289 O803; added sdd.decided-by cyber-sdd#289 Q432; added sdd.decided-by cyber-sdd#289 O816; added sdd.decided-by cyber-sdd#289 Q429; added sdd.decided-by cyber-sdd#289 O811; added sdd.decided-by cyber-sdd#289 F289; added sdd.decided-by cyber-sdd#289 Q437; added sdd.decided-by cyber-sdd#289 O833; added sdd.decided-by cyber-sdd#304 Q4; added sdd.decided-by cyber-sdd#304 O9; added sdd.decided-by cyber-sdd#304 F24.
+
 ## UC24.22
 
 Council 2026-12-19, cyber-sdd#289 Q405 O753, the Council's words: "we should be compatible with the skill spec when possible. That means we do need to discover and relate to the skill root when the reference takes the form of `a/b`." Read as O753: a path with a `/` or a `.` and no leading `./`, `../`, or `~/` resolves from the skill root inside a skill, the nearest folder holding a `SKILL.md` found by walking up from the citing file, as the Agent Skills specification says ("use relative paths from the skill root", https://agentskills.io/specification, File references), and from the citing file's folder outside a skill. Council 2026-12-19, cyber-sdd#289 Q396 O744, the Council's words: "shouldn't have fallback" and "Should we eliminate the concept of spec root / absolute path? Absolution path works for file system, but has portability problem for plugins/skills. The only other thing we should support is home folder, i.e. `~/<path>`." An agent placed this (approved), as a subagent, as a path of UC24.
@@ -3680,9 +4333,13 @@ On judge finding cyber-sdd#289 F300 (round 21, on 2507fbf3), settled by the agen
 
 On judge finding cyber-sdd#304 F6 (round 22, on b3d0ca39), a level finding, settled by the agent. An agent revised this, as a subagent: the forms read before a path are those of the read order UC24.37 now holds, cited in place of UC24.10. It stays approved.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q405 O753; removed sdd.from cyber-sdd#289 Q396 O744; removed sdd.from cyber-sdd#289 Q417 O780; removed sdd.from cyber-sdd#289 F272; removed sdd.from cyber-sdd#289 F273; removed sdd.from cyber-sdd#289 F281; removed sdd.from cyber-sdd#289 F300; removed sdd.from cyber-sdd#304 F6; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q405; added sdd.decided-by cyber-sdd#289 O753; added sdd.decided-by cyber-sdd#289 Q396; added sdd.decided-by cyber-sdd#289 O744; added sdd.decided-by cyber-sdd#289 Q417; added sdd.decided-by cyber-sdd#289 O780; added sdd.decided-by cyber-sdd#289 F272; added sdd.decided-by cyber-sdd#289 F273; added sdd.decided-by cyber-sdd#289 F281; added sdd.decided-by cyber-sdd#289 F300; added sdd.decided-by cyber-sdd#304 F6.
+
 ## UC24.23
 
 Council 2026-12-19, cyber-sdd#289 Q396 O744, the Council's words: "shouldn't have fallback" and "Should we eliminate the concept of spec root / absolute path? Absolution path works for file system, but has portability problem for plugins/skills. The only other thing we should support is home folder, i.e. `~/<path>`." Council 2026-12-19, cyber-sdd#289 Q398 O737: a path given on the command line is a shell path, relative to the working directory; the shell expands `~/`, so the command accepts the absolute paths the shell hands it although files never store them; a bare key means nothing on the command line. Read as O744: no reference names a root or an absolute path, and a path may begin `~/`, read from the home folder. An agent placed this (approved), as a subagent, as a path of UC24; the absolute paths the shell hands the command line are R493's.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q396 O744; removed sdd.from cyber-sdd#289 Q398 O737; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q396; added sdd.decided-by cyber-sdd#289 O744; added sdd.decided-by cyber-sdd#289 Q398; added sdd.decided-by cyber-sdd#289 O737.
 
 ## UC24.24
 
@@ -3700,6 +4357,8 @@ Council 2026-12-20, cyber-sdd#304 Q5 O18, the Council's words: "q5: o18 is fine,
 
 Council 2026-12-20, cyber-sdd#304 Q5 O18, the Council's words: "the E or D are not fixed" and "The key is they are not necessarily fixed". An agent revised this, as a subagent, so a decision label is any list identifier (R532), `Q`, `O`, `J`, `P`, `F`, and `D` being examples, checked by its shape alone.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q404 O757; removed sdd.from cyber-sdd#289 Q407; removed sdd.from cyber-sdd#289 Q408 O760; removed sdd.from cyber-sdd#289 Q409 O762; removed sdd.from cyber-sdd#289 Q410 O765; removed sdd.from cyber-sdd#289 Q423 O794; removed sdd.from cyber-sdd#289 F282; removed sdd.from cyber-sdd#289 Q432 O816; removed sdd.from cyber-sdd#289 Q433 O821; removed sdd.from cyber-sdd#289 Q450 O861; removed sdd.from cyber-sdd#304 Q5 O18; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q404; added sdd.decided-by cyber-sdd#289 O757; added sdd.decided-by cyber-sdd#289 Q407; added sdd.decided-by cyber-sdd#289 Q408; added sdd.decided-by cyber-sdd#289 O760; added sdd.decided-by cyber-sdd#289 Q409; added sdd.decided-by cyber-sdd#289 O762; added sdd.decided-by cyber-sdd#289 Q410; added sdd.decided-by cyber-sdd#289 O765; added sdd.decided-by cyber-sdd#289 Q423; added sdd.decided-by cyber-sdd#289 O794; added sdd.decided-by cyber-sdd#289 F282; added sdd.decided-by cyber-sdd#289 Q432; added sdd.decided-by cyber-sdd#289 O816; added sdd.decided-by cyber-sdd#289 Q433; added sdd.decided-by cyber-sdd#289 O821; added sdd.decided-by cyber-sdd#289 Q450; added sdd.decided-by cyber-sdd#289 O861; added sdd.decided-by cyber-sdd#304 Q5; added sdd.decided-by cyber-sdd#304 O18.
+
 ## UC24.25
 
 Council 2026-12-19, cyber-sdd#289 Q402 O747, the Council's words: "q402 q403: ok.": a realization declares `implements: spec: ./spec.md`, and its bare IDs name that spec's items. Council 2026-12-19, cyber-sdd#289 Q400 O741, the Council's words: "realization.md is also agent instructions. So add the same `imports` field in the frontmatter." Read as O747 and O741: a realization declares the design spec beside it in its `implements:`, its bare IDs name that design spec's items, and it carries its own `imports:`, through which a `<key>#<ID>` in an edge's annotation resolves (judge finding cyber-sdd#289 F267). An agent placed this (approved), as a subagent, as a path of UC24.
@@ -3716,11 +4375,17 @@ Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`
 
 Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root's realization declares its design spec under `project-spec`.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q402 O747; removed sdd.from cyber-sdd#289 Q400 O741; removed sdd.from cyber-sdd#289 F267; removed sdd.from cyber-sdd#289 Q430 O812; removed sdd.from cyber-sdd#304 Q1 O3; removed sdd.from cyber-sdd#304 Q4 O9; removed sdd.from cyber-sdd#304 F8; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q402; added sdd.decided-by cyber-sdd#289 O747; added sdd.decided-by cyber-sdd#289 Q400; added sdd.decided-by cyber-sdd#289 O741; added sdd.decided-by cyber-sdd#289 F267; added sdd.decided-by cyber-sdd#289 Q430; added sdd.decided-by cyber-sdd#289 O812; added sdd.decided-by cyber-sdd#304 Q1; added sdd.decided-by cyber-sdd#304 O3; added sdd.decided-by cyber-sdd#304 Q4; added sdd.decided-by cyber-sdd#304 O9; added sdd.decided-by cyber-sdd#304 F8.
+
+The reference lists were formatted through the command (.agents/spec/spec-integrity/README.md): sdd.from project-spec#R285 was gathered into project-spec#{R285, R190}; sdd.from project-spec#R190 was gathered into project-spec#{R285, R190}.
+
 ## UC24.26
 
 An agent placed this (induced), as a subagent, as a path of UC24, from UC24.13 and UC24.24, extending cyber-sdd#289 Q399 O738 and Q406 O755 to the `sources:` record, as a cold reader suggested, so that the text before a `#` names one kind of thing in a file. It is an agent choice, the fewest-changes fit, put to the Council as cyber-sdd#289 Q412 (O769 unique across all three records, chosen; O770 the `sources:` keys apart from the other two).
 
 Council 2026-12-20, cyber-sdd#289 Q412 O769, the Council's words: "ok with q411 to q423." The agent choice O769, a key unique across `implements:`, `imports:`, and `sources:`, is confirmed; the statement is set approved, its text unchanged.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q399 O738; removed sdd.from cyber-sdd#289 Q406 O755; removed sdd.from cyber-sdd#289 Q412 O769; added sdd.decided-by cyber-sdd#289 Q399; added sdd.decided-by cyber-sdd#289 O738; added sdd.decided-by cyber-sdd#289 Q406; added sdd.decided-by cyber-sdd#289 O755; added sdd.decided-by cyber-sdd#289 Q412; added sdd.decided-by cyber-sdd#289 O769.
 
 ## UC24.27
 
@@ -3728,9 +4393,13 @@ An agent placed this (induced), as a subagent, as a path of UC24, from UC24.17 a
 
 Council 2026-12-20, cyber-sdd#289 Q413 O771, the Council's words: "ok with q411 to q423." The agent choice O771, the bare `R<n>` as a realization key, is confirmed; the statement is set approved, its text unchanged.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q402 O747; removed sdd.from cyber-sdd#289 Q413 O771; added sdd.decided-by cyber-sdd#289 Q402; added sdd.decided-by cyber-sdd#289 O747; added sdd.decided-by cyber-sdd#289 Q413; added sdd.decided-by cyber-sdd#289 O771.
+
 ## UC25.15
 
 An agent placed this (induced), as a subagent, on judge finding cyber-sdd#289 F268, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." A move whose destination is marked to be removed would land a statement, and the references rewritten to it, in a file on its way out; it is refused as a new reference to a marked file is (UC27.11).
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F268; added sdd.decided-by cyber-sdd#289 F268.
 
 ## UC32.9
 
@@ -3739,6 +4408,8 @@ Council 2026-12-19, cyber-sdd#289 Q399 O738: a second entry naming a file either
 Agent-settled (induced), cyber-sdd#304 F68 (unit 7f F2): `sources:` counts too, as R504 now says. Revised from approved, which the Council may restore. Updated through the command: state approved to induced; text; added sdd.from cyber-sdd#304 F68.
 
 Agent-settled (induced), cyber-sdd#304 F77 (cold judge on commit 063dfa19): the Council's approved text wins. UC24.13 and R507, both approved, count only `implements:` and `imports:` for a second entry for one file; the widening to `sources:` (cyber-sdd#304 F68) is reverted, and the text and the state (approved) are those of commit 063dfa19^. The code is being brought to match this text. Updated through the command: state induced to approved; text; added sdd.from cyber-sdd#304 F77; removed sdd.from cyber-sdd#304 F68.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q399 O738; removed sdd.from cyber-sdd#289 F266; removed sdd.from cyber-sdd#304 F77; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q399; added sdd.decided-by cyber-sdd#289 O738; added sdd.decided-by cyber-sdd#289 F266; added sdd.decided-by cyber-sdd#304 F77.
 
 ## R498
 
@@ -3760,6 +4431,8 @@ Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`
 
 Judge finding cyber-sdd#304 F42, settled by the agent. An agent revised this, as a subagent: the intro line that cites the root through `project-spec` says it is the key a command gives the root design spec in every file, since a key the agent gives stays valid (R498, UC24.12).
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q401 O745; removed sdd.from cyber-sdd#289 Q411; removed sdd.from cyber-sdd#289 F283; removed sdd.from cyber-sdd#289 Q432 O816; removed sdd.from cyber-sdd#289 Q439 O835; removed sdd.from cyber-sdd#289 Q448 O854; removed sdd.from cyber-sdd#289 Q454 O871; removed sdd.from cyber-sdd#304 Q4 O9; removed sdd.from cyber-sdd#304 Q21; added sdd.decided-by cyber-sdd#289 Q401; added sdd.decided-by cyber-sdd#289 O745; added sdd.decided-by cyber-sdd#289 Q411; added sdd.decided-by cyber-sdd#289 F283; added sdd.decided-by cyber-sdd#289 Q432; added sdd.decided-by cyber-sdd#289 O816; added sdd.decided-by cyber-sdd#289 Q439; added sdd.decided-by cyber-sdd#289 O835; added sdd.decided-by cyber-sdd#289 Q448; added sdd.decided-by cyber-sdd#289 O854; added sdd.decided-by cyber-sdd#289 Q454; added sdd.decided-by cyber-sdd#289 O871; added sdd.decided-by cyber-sdd#304 Q4; added sdd.decided-by cyber-sdd#304 O9; added sdd.decided-by cyber-sdd#304 Q21.
+
 ## R499
 
 Council 2026-12-19, cyber-sdd#289 Q405 O753, the Council's words: "we should be compatible with the skill spec when possible. That means we do need to discover and relate to the skill root when the reference takes the form of `a/b`." Read as O753, with the Agent Skills specification's "use relative paths from the skill root" (https://agentskills.io/specification, File references). An agent placed this (approved), as a subagent, from UC24.22, to check G21 and G19.
@@ -3770,9 +4443,13 @@ On judge findings cyber-sdd#289 F300, cyber-sdd#289 F302 (round 21, on 2507fbf3)
 
 On judge finding cyber-sdd#304 F12 (round 23, on 3370d302), settled by the agent. An agent revised this, as a subagent: the forms read before a path (URL, commit ID, statement ID, range, wildcard) are no longer restated: R499 cites R531, the one read order. The `/` or `.` test of a path is unchanged. It stays approved.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q405 O753; removed sdd.from cyber-sdd#289 Q417 O780; removed sdd.from cyber-sdd#289 F272; removed sdd.from cyber-sdd#289 F273; removed sdd.from cyber-sdd#289 F281; removed sdd.from cyber-sdd#289 F300; removed sdd.from cyber-sdd#304 F12; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q405; added sdd.decided-by cyber-sdd#289 O753; added sdd.decided-by cyber-sdd#289 Q417; added sdd.decided-by cyber-sdd#289 O780; added sdd.decided-by cyber-sdd#289 F272; added sdd.decided-by cyber-sdd#289 F273; added sdd.decided-by cyber-sdd#289 F281; added sdd.decided-by cyber-sdd#289 F300; added sdd.decided-by cyber-sdd#304 F12.
+
 ## R500
 
 Council 2026-12-19, cyber-sdd#289 Q396 O744, the Council's words: "shouldn't have fallback" and "Should we eliminate the concept of spec root / absolute path? Absolution path works for file system, but has portability problem for plugins/skills. The only other thing we should support is home folder, i.e. `~/<path>`." Council 2026-12-19, cyber-sdd#289 Q398 O737: a path given on the command line is a shell path, relative to the working directory; the shell expands `~/`, so the command accepts the absolute paths the shell hands it although files never store them; a bare key means nothing on the command line. An agent placed this (approved), as a subagent, from UC24.23, to check G21 and G19. It takes the place of the `/#<ID>` form of R414 and the rooted folder path of R337, both removed.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q396 O744; removed sdd.from cyber-sdd#289 Q398 O737; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q396; added sdd.decided-by cyber-sdd#289 O744; added sdd.decided-by cyber-sdd#289 Q398; added sdd.decided-by cyber-sdd#289 O737.
 
 ## R501
 
@@ -3790,17 +4467,23 @@ Council 2026-12-20, cyber-sdd#304 Q5 O18, the Council's words: "q5: o18 is fine,
 
 Council 2026-12-20, cyber-sdd#304 Q5 O18, the Council's words: "the E or D are not fixed" and "The key is they are not necessarily fixed". An agent revised this, as a subagent, so a decision label is any list identifier (R532), `Q`, `O`, `J`, `P`, `F`, and `D` being examples, checked by its shape alone.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q404 O757; removed sdd.from cyber-sdd#289 Q407; removed sdd.from cyber-sdd#289 Q408 O760; removed sdd.from cyber-sdd#289 Q409 O762; removed sdd.from cyber-sdd#289 Q410 O765; removed sdd.from cyber-sdd#289 Q423 O794; removed sdd.from cyber-sdd#289 F282; removed sdd.from cyber-sdd#289 Q432 O816; removed sdd.from cyber-sdd#289 Q433 O821; removed sdd.from cyber-sdd#289 Q450 O861; removed sdd.from cyber-sdd#304 Q5 O18; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q404; added sdd.decided-by cyber-sdd#289 O757; added sdd.decided-by cyber-sdd#289 Q407; added sdd.decided-by cyber-sdd#289 Q408; added sdd.decided-by cyber-sdd#289 O760; added sdd.decided-by cyber-sdd#289 Q409; added sdd.decided-by cyber-sdd#289 O762; added sdd.decided-by cyber-sdd#289 Q410; added sdd.decided-by cyber-sdd#289 O765; added sdd.decided-by cyber-sdd#289 Q423; added sdd.decided-by cyber-sdd#289 O794; added sdd.decided-by cyber-sdd#289 F282; added sdd.decided-by cyber-sdd#289 Q432; added sdd.decided-by cyber-sdd#289 O816; added sdd.decided-by cyber-sdd#289 Q433; added sdd.decided-by cyber-sdd#289 O821; added sdd.decided-by cyber-sdd#289 Q450; added sdd.decided-by cyber-sdd#289 O861; added sdd.decided-by cyber-sdd#304 Q5; added sdd.decided-by cyber-sdd#304 O18.
+
 ## R502
 
 Council 2026-12-19, cyber-sdd#289 Q404 O757, the Council's words: "We should work on it now to make sure the syntax is good for all cases"; cyber-sdd#289 Q407, the Council's words: "I would still stick to kebab case as `sdd.decided-by`."; cyber-sdd#289 Q408 O760 and Q409 O762, the Council's words: "q408: ok. q409: ok."; and cyber-sdd#289 Q410 O765, the Council's words: "q410: o765." Read as O757: `sdd.from` and `sdd.serves` hold only references that resolve, and decision items move out of them. It supersedes the decision items in `sdd.from` that cyber-sdd#289 Q297 O523 and Q337 allowed by form. An agent placed this (approved), as a subagent, from UC24.24, to check G21 and G19.
 
 Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words, on the `sdd.decided-by` items: "all of them are references, shouldn't they follow the name logic already?" and "q432: o816." An agent revised this, as a subagent: each reference list takes the items of its purpose, a decision item being misplaced in `sdd.from` or `sdd.serves`, and the three lists are held otherwise to the same rules (R518); it no longer sets the decision items apart from references. It stays approved.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q404 O757; removed sdd.from cyber-sdd#289 Q432 O816; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q404; added sdd.decided-by cyber-sdd#289 O757; added sdd.decided-by cyber-sdd#289 Q432; added sdd.decided-by cyber-sdd#289 O816.
+
 ## R503
 
 An agent placed this (induced), as a subagent, from UC24.26, to check G21 and G19. It is the agent choice cyber-sdd#289 Q412 (O769, chosen; O770 the `sources:` keys apart).
 
 Council 2026-12-20, cyber-sdd#289 Q412 O769, the Council's words: "ok with q411 to q423." The agent choice O769 is confirmed; the statement is set approved, its text unchanged.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q399 O738; removed sdd.from cyber-sdd#289 Q406 O755; removed sdd.from cyber-sdd#289 Q412 O769; added sdd.decided-by cyber-sdd#289 Q399; added sdd.decided-by cyber-sdd#289 O738; added sdd.decided-by cyber-sdd#289 Q406; added sdd.decided-by cyber-sdd#289 O755; added sdd.decided-by cyber-sdd#289 Q412; added sdd.decided-by cyber-sdd#289 O769.
 
 ## R504
 
@@ -3810,15 +4493,21 @@ Agent-settled (induced), cyber-sdd#304 F68 (unit 7f F2): the check and the comma
 
 Agent-settled (induced), cyber-sdd#304 F77 (cold judge on commit 063dfa19): the Council's approved text wins. UC24.13 and R507, both approved, count only `implements:` and `imports:` for a second entry for one file; the widening to `sources:` (cyber-sdd#304 F68) is reverted, and the text and the state (approved) are those of commit 063dfa19^. The code is being brought to match this text. Updated through the command: state induced to approved; text; added sdd.from cyber-sdd#304 F77; removed sdd.from cyber-sdd#304 F68.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q399 O738; removed sdd.from cyber-sdd#289 F266; removed sdd.from cyber-sdd#304 F77; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q399; added sdd.decided-by cyber-sdd#289 O738; added sdd.decided-by cyber-sdd#289 F266; added sdd.decided-by cyber-sdd#304 F77.
+
 ## R505
 
 An agent placed this (induced), as a subagent, from UC24.27 and R484 (cyber-sdd#289 Q402 O747), to check G21 and G22. It is the agent choice cyber-sdd#289 Q413 (O771 the bare `R<n>`, chosen; O772 `spec#R<n>`; O773 keep `<feature>#R<n>`).
 
 Council 2026-12-20, cyber-sdd#289 Q413 O771, the Council's words: "ok with q411 to q423." The agent choice O771 is confirmed; the statement is set approved, its text unchanged.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q402 O747; removed sdd.from cyber-sdd#289 Q413 O771; added sdd.decided-by cyber-sdd#289 Q402; added sdd.decided-by cyber-sdd#289 O747; added sdd.decided-by cyber-sdd#289 Q413; added sdd.decided-by cyber-sdd#289 O771.
+
 ## R506
 
 An agent placed this (induced), as a subagent, from UC18.10 and UC25.15, on judge finding cyber-sdd#289 F268, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." to check G18 and G20.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F268; added sdd.decided-by cyber-sdd#289 F268.
 
 ## R507
 
@@ -3832,6 +4521,8 @@ Council 2026-12-20, cyber-sdd#289 Q437 O833, superseding the agent choice O829, 
 
 Council 2026-12-20, cyber-sdd#304 Q4 O9, the Council's words: "ok", to this option. An agent revised this, as a subagent: as UC23.18: an entry with no key written by hand stays reported, and is no longer listed among what a command refuses (R467, R498). It stays approved.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q391; removed sdd.from cyber-sdd#289 F269; removed sdd.from cyber-sdd#289 Q419 O786; removed sdd.from cyber-sdd#289 Q424 O803; removed sdd.from cyber-sdd#289 Q432 O816; removed sdd.from cyber-sdd#289 Q429 O811; removed sdd.from cyber-sdd#289 F289; removed sdd.from cyber-sdd#289 Q437 O833; removed sdd.from cyber-sdd#304 Q4 O9; added sdd.decided-by cyber-sdd#289 Q391; added sdd.decided-by cyber-sdd#289 F269; added sdd.decided-by cyber-sdd#289 Q419; added sdd.decided-by cyber-sdd#289 O786; added sdd.decided-by cyber-sdd#289 Q424; added sdd.decided-by cyber-sdd#289 O803; added sdd.decided-by cyber-sdd#289 Q432; added sdd.decided-by cyber-sdd#289 O816; added sdd.decided-by cyber-sdd#289 Q429; added sdd.decided-by cyber-sdd#289 O811; added sdd.decided-by cyber-sdd#289 F289; added sdd.decided-by cyber-sdd#289 Q437; added sdd.decided-by cyber-sdd#289 O833; added sdd.decided-by cyber-sdd#304 Q4; added sdd.decided-by cyber-sdd#304 O9.
+
 ## R508
 
 Council 2026-12-19, cyber-sdd#289 Q404 O757, the Council's words: "We should work on it now to make sure the syntax is good for all cases"; cyber-sdd#289 Q407, the Council's words: "I would still stick to kebab case as `sdd.decided-by`."; cyber-sdd#289 Q408 O760 and Q409 O762, the Council's words: "q408: ok. q409: ok."; and cyber-sdd#289 Q410 O765, the Council's words: "q410: o765." An agent placed this (induced), as a subagent, from UC24.24 and R501, to check G19 and G21. The Council's words fix the field's syntax now and leave open in which increment the check covers it; as a criterion of this spec, it puts the shape check in the first increment (N17). It is an agent choice, the fewest-changes fit, put to the Council as cyber-sdd#289 Q415 (O776 the first increment checks it, chosen; O777 a later increment, the syntax only fixed now).
@@ -3842,6 +4533,8 @@ Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words, on the `sdd.de
 
 Council 2026-12-20, cyber-sdd#289 Q433 O821, confirmed by the Council's words on cyber-sdd#289 Q429: "About R517 and Q433: for any relative path outside the project but within the repo, use URL is the right choice. But be aware that the URL may not be valid until the change is merged to the default branch." Read as O821: a decision recorded in a file is cited as a reference to the file's item. The agent choice is confirmed; an agent added, as a subagent, cyber-sdd#289 Q433 O821 to its sources. Its text is unchanged and it stays approved.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q404 O757; removed sdd.from cyber-sdd#289 Q415 O776; removed sdd.from cyber-sdd#289 Q423 O794; removed sdd.from cyber-sdd#289 Q432 O816; removed sdd.from cyber-sdd#289 Q433 O821; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q404; added sdd.decided-by cyber-sdd#289 O757; added sdd.decided-by cyber-sdd#289 Q415; added sdd.decided-by cyber-sdd#289 O776; added sdd.decided-by cyber-sdd#289 Q423; added sdd.decided-by cyber-sdd#289 O794; added sdd.decided-by cyber-sdd#289 Q432; added sdd.decided-by cyber-sdd#289 O816; added sdd.decided-by cyber-sdd#289 Q433; added sdd.decided-by cyber-sdd#289 O821.
+
 ## UC18.11
 
 Council 2026-12-20, cyber-sdd#289 Q421 O790, the Council's words: "ok with q411 to q423." Read as O790, on judge finding cyber-sdd#289 F278: create and update may add `sdd.decided-by` items, refusing invalid ones. An agent placed this (approved), as a subagent, as a path of UC18.
@@ -3850,9 +4543,13 @@ Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words, on the `sdd.de
 
 Council 2026-12-20, cyber-sdd#289 Q433 O821, confirmed by the Council's words on cyber-sdd#289 Q429: "About R517 and Q433: for any relative path outside the project but within the repo, use URL is the right choice. But be aware that the URL may not be valid until the change is merged to the default branch." Read as O821: a decision recorded in a file is cited as a reference to the file's item. The agent choice is confirmed; an agent added, as a subagent, cyber-sdd#289 Q433 O821 to its sources. Its text is unchanged and it stays approved.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q421 O790; removed sdd.from cyber-sdd#289 F278; removed sdd.from cyber-sdd#289 Q432 O816; removed sdd.from cyber-sdd#289 Q433 O821; added sdd.decided-by cyber-sdd#289 Q421; added sdd.decided-by cyber-sdd#289 O790; added sdd.decided-by cyber-sdd#289 F278; added sdd.decided-by cyber-sdd#289 Q432; added sdd.decided-by cyber-sdd#289 O816; added sdd.decided-by cyber-sdd#289 Q433; added sdd.decided-by cyber-sdd#289 O821.
+
 ## UC20.15
 
 Council 2026-12-20, cyber-sdd#289 Q421 O790, the Council's words: "ok with q411 to q423." Read as O790, on judge finding cyber-sdd#289 F278. An agent placed this (approved), as a subagent, as a path of UC20.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q421 O790; removed sdd.from cyber-sdd#289 F278; added sdd.decided-by cyber-sdd#289 Q421; added sdd.decided-by cyber-sdd#289 O790; added sdd.decided-by cyber-sdd#289 F278.
 
 ## UC24.28
 
@@ -3865,6 +4562,8 @@ Council 2026-12-20, cyber-sdd#289 Q450 O861, the Council's words: "I don't think
 Council 2026-12-20, cyber-sdd#289 Q452 O866, the Council's words: "ok", to the recommendation. An agent revised this, as a subagent: only a key the citing file's `implements:` or `imports:` declares outranks the commit form, and the order is UC24.10's.
 
 On judge finding cyber-sdd#304 F6 (round 22, on b3d0ca39), a level finding, settled by the agent. An agent revised this, as a subagent: it cites UC24.37 for the read order, in place of UC24.10. On judge finding cyber-sdd#304 F7, settled by the agent: it names a commit ID by R510's form, 7 to 40 lowercase hexadecimal digits holding at least one letter, in place of "the hexadecimal name git gives a commit", which took an abbreviation of digits only as valid where R510 and R528 refuse it; as the record of cyber-sdd#289 F287 has it, the author of such an abbreviation writes a longer one that holds a letter. It stays approved.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q416; removed sdd.from cyber-sdd#289 Q417 O780; removed sdd.from cyber-sdd#289 F272; removed sdd.from cyber-sdd#289 Q440 O836; removed sdd.from cyber-sdd#289 Q450 O861; removed sdd.from cyber-sdd#289 Q452 O866; removed sdd.from cyber-sdd#289 F287; removed sdd.from cyber-sdd#304 F6; removed sdd.from cyber-sdd#304 F7; added sdd.decided-by cyber-sdd#289 Q416; added sdd.decided-by cyber-sdd#289 Q417; added sdd.decided-by cyber-sdd#289 O780; added sdd.decided-by cyber-sdd#289 F272; added sdd.decided-by cyber-sdd#289 Q440; added sdd.decided-by cyber-sdd#289 O836; added sdd.decided-by cyber-sdd#289 Q450; added sdd.decided-by cyber-sdd#289 O861; added sdd.decided-by cyber-sdd#289 Q452; added sdd.decided-by cyber-sdd#289 O866; added sdd.decided-by cyber-sdd#289 F287; added sdd.decided-by cyber-sdd#304 F6; added sdd.decided-by cyber-sdd#304 F7.
 
 ## UC24.29
 
@@ -3882,11 +4581,15 @@ In judge round 22, on b3d0ca39, a minor level note, settled by the agent. An age
 
 On judge finding cyber-sdd#304 F23 (round 26), settled by the agent. An agent revised this, as a subagent: it opens as R509 does, "a child design spec needs no entry for its parent's spec file until something first cites it", and states the `implements:` entry as the refused case; the opening no longer says a child's `implements:` declares its parent. It stays approved.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q418 O782; removed sdd.from cyber-sdd#289 F276; removed sdd.from cyber-sdd#289 Q426 O804; removed sdd.from cyber-sdd#289 Q441 O840; removed sdd.from cyber-sdd#289 Q449 O857; removed sdd.from cyber-sdd#289 Q454 O871; removed sdd.from cyber-sdd#289 F305; removed sdd.from cyber-sdd#304 F23; added sdd.decided-by cyber-sdd#289 Q418; added sdd.decided-by cyber-sdd#289 O782; added sdd.decided-by cyber-sdd#289 F276; added sdd.decided-by cyber-sdd#289 Q426; added sdd.decided-by cyber-sdd#289 O804; added sdd.decided-by cyber-sdd#289 Q441; added sdd.decided-by cyber-sdd#289 O840; added sdd.decided-by cyber-sdd#289 Q449; added sdd.decided-by cyber-sdd#289 O857; added sdd.decided-by cyber-sdd#289 Q454; added sdd.decided-by cyber-sdd#289 O871; added sdd.decided-by cyber-sdd#289 F305; added sdd.decided-by cyber-sdd#304 F23.
+
 ## UC24.30
 
 Council 2026-12-20, cyber-sdd#289 Q419 O786 and Q424 O803, the Council's words: "relative path crossing project boundary is disallowed. User may installed `cyber-sdd` but not `aced`, and they can be installed with npm source, so those relative paths doesn't work." and, on cyber-sdd#289 Q424, "How about for now use URL so that we can point to the specific file?" Read as O786 in the URL form of O803: an `imports:` entry may name a spec file of another project as the URL of that specific file, for now, and a relative path that leaves the project is refused. An agent placed this (approved), as a subagent, as a path of UC24. How the entry is checked is UC24.31's, an agent choice. The package-name form is deferred (cyber-sdd#289 Q425).
 
 Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "`implements` and `sources` are just references used for specific purposes. The syntax should support all format (unless it doesn't make sense for a specific case)." and "q432: o816." Council 2026-12-20, cyber-sdd#289 Q429 O811, the Council's words: "About R517 and Q433: for any relative path outside the project but within the repo, use URL is the right choice. But be aware that the URL may not be valid until the change is merged to the default branch." It scopes judge finding cyber-sdd#289 F291. An agent revised this, as a subagent: an entry of any of the three records may name a file outside the project by its URL, as a research dossier outside it; a relative path that leaves the project is refused as UC24.32 says. It stays approved.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q419 O786; removed sdd.from cyber-sdd#289 Q424 O803; removed sdd.from cyber-sdd#289 Q432 O816; removed sdd.from cyber-sdd#289 Q429 O811; added sdd.decided-by cyber-sdd#289 Q419; added sdd.decided-by cyber-sdd#289 O786; added sdd.decided-by cyber-sdd#289 Q424; added sdd.decided-by cyber-sdd#289 O803; added sdd.decided-by cyber-sdd#289 Q432; added sdd.decided-by cyber-sdd#289 O816; added sdd.decided-by cyber-sdd#289 Q429; added sdd.decided-by cyber-sdd#289 O811.
 
 ## UC24.31
 
@@ -3898,11 +4601,15 @@ Judge round 19, on the Council's instruction of 2026-12-19, "go fix all the spec
 
 Council 2026-12-20, cyber-sdd#289 Q448 O854, on judge finding cyber-sdd#289 F296, the Council's words: "ok", to the recommendation O854. Council 2026-12-20, cyber-sdd#289 Q444 O846, the Council's words: "q444: ok with o846. Just a different idea. What if we reference the key by prefixing with `$` or something?", and cyber-sdd#289 Q451 O864, on that idea, the Council's words: "q451 o864." An agent revised this, as a subagent: an entry is added only with a URL the command is given or already holds, the URL of a URL item the agent gives among them, under a key R498 derives from the file's name, on a creation or an update as on a move; a key derived from a URL is no URL derived; and the key alone (UC24.34) is among the items checked through a URL entry by form.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q300 O530; removed sdd.from cyber-sdd#289 Q419 O786; removed sdd.from cyber-sdd#289 Q424 O803; removed sdd.from cyber-sdd#289 Q432 O816; removed sdd.from cyber-sdd#289 Q427 O819; removed sdd.from cyber-sdd#289 Q428 O818; removed sdd.from cyber-sdd#289 Q431; removed sdd.from cyber-sdd#289 F286; removed sdd.from cyber-sdd#289 F293; removed sdd.from cyber-sdd#289 Q448 O854; added sdd.decided-by cyber-sdd#289 Q300; added sdd.decided-by cyber-sdd#289 O530; added sdd.decided-by cyber-sdd#289 Q419; added sdd.decided-by cyber-sdd#289 O786; added sdd.decided-by cyber-sdd#289 Q424; added sdd.decided-by cyber-sdd#289 O803; added sdd.decided-by cyber-sdd#289 Q432; added sdd.decided-by cyber-sdd#289 O816; added sdd.decided-by cyber-sdd#289 Q427; added sdd.decided-by cyber-sdd#289 O819; added sdd.decided-by cyber-sdd#289 Q428; added sdd.decided-by cyber-sdd#289 O818; added sdd.decided-by cyber-sdd#289 Q431; added sdd.decided-by cyber-sdd#289 F286; added sdd.decided-by cyber-sdd#289 F293; added sdd.decided-by cyber-sdd#289 Q448; added sdd.decided-by cyber-sdd#289 O854.
+
 ## UC32.11
 
 On judge finding cyber-sdd#289 F275, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, as a path of UC32, from UC24.25: a realization carries its own `implements:` and `imports:` (cyber-sdd#289 Q402 O747, Q400 O741), which UC32 did not cover; the entry for the design spec beside it is kept, since the realization's bare IDs resolve through it.
 
 On judge finding cyber-sdd#304 F13 (round 23, on 3370d302), settled by the agent. An agent revised this, as a subagent: the reason "since the realization's bare IDs resolve through it" moves out of the statement into this record, as the spec holds rationale only as links, and R515 already states the refusal without it. The reason stands: the realization's bare IDs resolve through that `implements:` entry (R484). It stays induced.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F275; removed sdd.from cyber-sdd#304 F13; added sdd.decided-by cyber-sdd#289 F275; added sdd.decided-by cyber-sdd#304 F13.
 
 ## R509
 
@@ -3918,6 +4625,8 @@ Council 2026-12-20, cyber-sdd#289 Q454 O871, which settles judge finding cyber-s
 
 In judge round 22, on b3d0ca39, a minor level note, settled by the agent. An agent revised this, as a subagent: the derivation it restated, "from the name of the parent's folder", left from the retired key `parent`, is replaced by a citation of R498, the derivation's home, so the statement no longer repeats it. It stays approved.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q418 O782; removed sdd.from cyber-sdd#289 F276; removed sdd.from cyber-sdd#289 Q426 O804; removed sdd.from cyber-sdd#289 Q441 O840; removed sdd.from cyber-sdd#289 Q449 O857; removed sdd.from cyber-sdd#289 Q454 O871; removed sdd.from cyber-sdd#289 F305; added sdd.decided-by cyber-sdd#289 Q418; added sdd.decided-by cyber-sdd#289 O782; added sdd.decided-by cyber-sdd#289 F276; added sdd.decided-by cyber-sdd#289 Q426; added sdd.decided-by cyber-sdd#289 O804; added sdd.decided-by cyber-sdd#289 Q441; added sdd.decided-by cyber-sdd#289 O840; added sdd.decided-by cyber-sdd#289 Q449; added sdd.decided-by cyber-sdd#289 O857; added sdd.decided-by cyber-sdd#289 Q454; added sdd.decided-by cyber-sdd#289 O871; added sdd.decided-by cyber-sdd#289 F305.
+
 ## R510
 
 Council 2026-12-20, cyber-sdd#289 Q417 O780, the Council's words: "ok with q411 to q423." Read as O780, on judge finding cyber-sdd#289 F272. An agent placed this (approved), as a subagent, from UC24.28, to check G21 and G19.
@@ -3932,6 +4641,8 @@ Council 2026-12-20, cyber-sdd#289 Q452 O866, the Council's words: "ok", to the r
 
 On judge finding cyber-sdd#304 F12 (round 23, on 3370d302), settled by the agent. An agent revised this, as a subagent: the order in which a URL or a commit ID is read against a path or a key is no longer restated: R510 cites R531. It stays approved.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q416; removed sdd.from cyber-sdd#289 Q417 O780; removed sdd.from cyber-sdd#289 F272; removed sdd.from cyber-sdd#289 F287; removed sdd.from cyber-sdd#289 Q440 O836; removed sdd.from cyber-sdd#289 Q450 O861; removed sdd.from cyber-sdd#289 Q452 O866; removed sdd.from cyber-sdd#304 F12; added sdd.decided-by cyber-sdd#289 Q416; added sdd.decided-by cyber-sdd#289 Q417; added sdd.decided-by cyber-sdd#289 O780; added sdd.decided-by cyber-sdd#289 F272; added sdd.decided-by cyber-sdd#289 F287; added sdd.decided-by cyber-sdd#289 Q440; added sdd.decided-by cyber-sdd#289 O836; added sdd.decided-by cyber-sdd#289 Q450; added sdd.decided-by cyber-sdd#289 O861; added sdd.decided-by cyber-sdd#289 Q452; added sdd.decided-by cyber-sdd#289 O866; added sdd.decided-by cyber-sdd#304 F12.
+
 ## R512
 
 Council 2026-12-20, cyber-sdd#289 Q421 O790, the Council's words: "ok with q411 to q423." Read as O790, on judge finding cyber-sdd#289 F278. An agent placed this (approved), as a subagent, from UC18.11 and UC20.15, to check G18 and G21.
@@ -3940,11 +4651,15 @@ Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words, on the `sdd.de
 
 Council 2026-12-20, cyber-sdd#289 Q433 O821, confirmed by the Council's words on cyber-sdd#289 Q429: "About R517 and Q433: for any relative path outside the project but within the repo, use URL is the right choice. But be aware that the URL may not be valid until the change is merged to the default branch." Read as O821: a decision recorded in a file is cited as a reference to the file's item. The agent choice is confirmed; an agent added, as a subagent, cyber-sdd#289 Q433 O821 to its sources. Its text is unchanged and it stays approved.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q421 O790; removed sdd.from cyber-sdd#289 F278; removed sdd.from cyber-sdd#289 Q432 O816; removed sdd.from cyber-sdd#289 F288; removed sdd.from cyber-sdd#289 Q433 O821; added sdd.decided-by cyber-sdd#289 Q421; added sdd.decided-by cyber-sdd#289 O790; added sdd.decided-by cyber-sdd#289 F278; added sdd.decided-by cyber-sdd#289 Q432; added sdd.decided-by cyber-sdd#289 O816; added sdd.decided-by cyber-sdd#289 F288; added sdd.decided-by cyber-sdd#289 Q433; added sdd.decided-by cyber-sdd#289 O821.
+
 ## R513
 
 Council 2026-12-20, cyber-sdd#289 Q419 O786 and Q424 O803, the Council's words: "relative path crossing project boundary is disallowed. User may installed `cyber-sdd` but not `aced`, and they can be installed with npm source, so those relative paths doesn't work." and, on cyber-sdd#289 Q424, "How about for now use URL so that we can point to the specific file?" Read as O786 in the URL form of O803. An agent placed this (approved), as a subagent, from UC24.30, to check G21 and G19.
 
 Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "`implements` and `sources` are just references used for specific purposes. The syntax should support all format (unless it doesn't make sense for a specific case)." and "q432: o816." Council 2026-12-20, cyber-sdd#289 Q429 O811, the Council's words: "About R517 and Q433: for any relative path outside the project but within the repo, use URL is the right choice. But be aware that the URL may not be valid until the change is merged to the default branch." It scopes judge finding cyber-sdd#289 F291. An agent revised this, as a subagent: an entry of any of the three records may name a file outside the project by its URL; a relative path that leaves the project is refused as R517 says. It stays approved.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q419 O786; removed sdd.from cyber-sdd#289 Q424 O803; removed sdd.from cyber-sdd#289 Q432 O816; removed sdd.from cyber-sdd#289 Q429 O811; added sdd.decided-by cyber-sdd#289 Q419; added sdd.decided-by cyber-sdd#289 O786; added sdd.decided-by cyber-sdd#289 Q424; added sdd.decided-by cyber-sdd#289 O803; added sdd.decided-by cyber-sdd#289 Q432; added sdd.decided-by cyber-sdd#289 O816; added sdd.decided-by cyber-sdd#289 Q429; added sdd.decided-by cyber-sdd#289 O811.
 
 ## R514
 
@@ -3956,15 +4671,21 @@ Judge round 19, on the Council's instruction of 2026-12-19, "go fix all the spec
 
 Council 2026-12-20, cyber-sdd#289 Q448 O854, on judge finding cyber-sdd#289 F296, the Council's words: "ok", to the recommendation O854. Council 2026-12-20, cyber-sdd#289 Q444 O846, the Council's words: "q444: ok with o846. Just a different idea. What if we reference the key by prefixing with `$` or something?", and cyber-sdd#289 Q451 O864, on that idea, the Council's words: "q451 o864." An agent revised this, as a subagent, as UC24.31 is: an entry is added only with a URL the command is given or already holds, the URL of a URL item the agent gives among them, on a creation or an update as on a move, under a key R498 derives from the file's name, which resolves its conflict with R473; and the key alone (R528) is among the items checked through a URL entry by form.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q300 O530; removed sdd.from cyber-sdd#289 Q419 O786; removed sdd.from cyber-sdd#289 Q424 O803; removed sdd.from cyber-sdd#289 Q432 O816; removed sdd.from cyber-sdd#289 Q427 O819; removed sdd.from cyber-sdd#289 Q428 O818; removed sdd.from cyber-sdd#289 Q431; removed sdd.from cyber-sdd#289 F286; removed sdd.from cyber-sdd#289 F293; removed sdd.from cyber-sdd#289 Q448 O854; added sdd.decided-by cyber-sdd#289 Q300; added sdd.decided-by cyber-sdd#289 O530; added sdd.decided-by cyber-sdd#289 Q419; added sdd.decided-by cyber-sdd#289 O786; added sdd.decided-by cyber-sdd#289 Q424; added sdd.decided-by cyber-sdd#289 O803; added sdd.decided-by cyber-sdd#289 Q432; added sdd.decided-by cyber-sdd#289 O816; added sdd.decided-by cyber-sdd#289 Q427; added sdd.decided-by cyber-sdd#289 O819; added sdd.decided-by cyber-sdd#289 Q428; added sdd.decided-by cyber-sdd#289 O818; added sdd.decided-by cyber-sdd#289 Q431; added sdd.decided-by cyber-sdd#289 F286; added sdd.decided-by cyber-sdd#289 F293; added sdd.decided-by cyber-sdd#289 Q448; added sdd.decided-by cyber-sdd#289 O854.
+
 ## R515
 
 On judge finding cyber-sdd#289 F275, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, from UC32.11, UC24.25, and R484, to check G18, G19, and G21.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F275; added sdd.decided-by cyber-sdd#289 F275.
 
 ## UC20.16
 
 Council 2026-12-20, cyber-sdd#289 Q428 O818, superseding the agent choice O808, the Council's words: "o819. o818.", after "q428: investigate the claim why \"no command ever adds one on its own\"." Read as O818. An agent placed this (approved), as a subagent, as a path of UC20.
 
 On judge finding cyber-sdd#304 F5 (round 22, on b3d0ca39), settled by the agent. An agent revised this, as a subagent: the inline rationale "since the registry holds no other project's files" moves out of the statement into this record, as the spec holds rationale only as links. The reason stands: the registry holds no other project's files, so a command has nothing to derive another project's URL from (cyber-sdd#289 Q428 O818). It stays approved.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q428 O818; removed sdd.from cyber-sdd#304 F5; added sdd.decided-by cyber-sdd#289 Q428; added sdd.decided-by cyber-sdd#289 O818; added sdd.decided-by cyber-sdd#304 F5.
 
 ## UC24.32
 
@@ -3973,6 +4694,8 @@ Council 2026-12-20, cyber-sdd#289 Q429 O811, the Council's words: "About R517 an
 Council 2026-12-20, cyber-sdd#289 Q434 O823, the Council's words: "q434 o823. `~/` cannot be represented as URL." Read as O823: a path from the home folder is not refused as one that leaves the project, since it has no URL to take its place. The agent choice is confirmed; an agent added, as a subagent, cyber-sdd#289 Q434 O823 to its sources. Its text is unchanged and it stays approved.
 
 On judge finding cyber-sdd#304 F5 (round 22, on b3d0ca39), settled by the agent. An agent revised this, as a subagent: the inline rationale "since a project installed on its own, as from npm, lacks the files outside it" moves out of the statement into this record, as the spec holds rationale only as links. The reason stands: a project installed on its own, as from npm, lacks the files outside it (cyber-sdd#289 Q419 O786). It stays approved.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q419 O786; removed sdd.from cyber-sdd#289 Q429 O811; removed sdd.from cyber-sdd#289 F291; removed sdd.from cyber-sdd#289 Q434 O823; removed sdd.from cyber-sdd#304 F5; added sdd.decided-by cyber-sdd#289 Q419; added sdd.decided-by cyber-sdd#289 O786; added sdd.decided-by cyber-sdd#289 Q429; added sdd.decided-by cyber-sdd#289 O811; added sdd.decided-by cyber-sdd#289 F291; added sdd.decided-by cyber-sdd#289 Q434; added sdd.decided-by cyber-sdd#289 O823; added sdd.decided-by cyber-sdd#304 F5.
 
 ## UC24.33
 
@@ -3984,6 +4707,8 @@ Agent-settled (induced), cyber-sdd#304 F73: the no-effect update is a refusal (R
 
 Agent-settled (induced), cyber-sdd#304 F73: the no-effect update is a refusal (R535). Updated through the command: text.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q432 O816; removed sdd.from cyber-sdd#289 F288; removed sdd.from cyber-sdd#304 Q14 O36; removed sdd.from cyber-sdd#304 F73; added sdd.decided-by cyber-sdd#289 Q432; added sdd.decided-by cyber-sdd#289 O816; added sdd.decided-by cyber-sdd#289 F288; added sdd.decided-by cyber-sdd#304 Q14; added sdd.decided-by cyber-sdd#304 O36; added sdd.decided-by cyber-sdd#304 F73.
+
 ## UC24.34
 
 Council 2026-12-20, cyber-sdd#289 Q444 O846, the Council's words: "q444: ok with o846. Just a different idea. What if we reference the key by prefixing with `$` or something?", and cyber-sdd#289 Q451 O864, on that idea, the Council's words: "q451 o864." An agent placed this (induced), as a subagent, from O846 and O864: a key alone names the whole file its entry names, cites through the key, and is told apart from a bare ID by the key rule, with no sigil; it is induced for its one clause on a bare item in a commit ID's form, read as a declared key (the agent choice cyber-sdd#289 Q452 O866).
@@ -3994,11 +4719,15 @@ On judge finding cyber-sdd#304 F6 (round 22, on b3d0ca39), a level finding, sett
 
 On judge finding cyber-sdd#304 F16 (round 24, on debac0cf), a one-home finding, settled by the agent. An agent revised this, as a subagent: its closing sentence repeated the read order of UC24.37 and R531; it now cites the order and says a key-rule item read as none of its forms does not resolve. The case that a key only `sources:` declares does not make it one lives in UC24.37's key-alone step and the realization. It stays approved.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q444 O846; removed sdd.from cyber-sdd#289 Q451 O864; removed sdd.from cyber-sdd#289 Q452 O866; removed sdd.from cyber-sdd#289 F301; removed sdd.from cyber-sdd#304 F6; removed sdd.from cyber-sdd#304 F16; added sdd.decided-by cyber-sdd#289 Q444; added sdd.decided-by cyber-sdd#289 O846; added sdd.decided-by cyber-sdd#289 Q451; added sdd.decided-by cyber-sdd#289 O864; added sdd.decided-by cyber-sdd#289 Q452; added sdd.decided-by cyber-sdd#289 O866; added sdd.decided-by cyber-sdd#289 F301; added sdd.decided-by cyber-sdd#304 F6; added sdd.decided-by cyber-sdd#304 F16.
+
 ## UC24.35
 
 Council 2026-12-20, cyber-sdd#289 Q448 O854, on judge finding cyber-sdd#289 F296, the Council's words: "ok", to the recommendation O854. Council 2026-12-20, cyber-sdd#289 Q450 O861, the Council's words: "I don't think we need anything special for `sdd.from` or `sdd.serves`. It should support URL by default?", read as O861, which settles judge finding cyber-sdd#289 F298. An agent placed this (induced), as a subagent, on a case the two leave open: a URL item that no form through a key carries without deriving a URL, as one with a heading anchor or an issue's URL given as a `sdd.decided-by` source, is written as given (the agent choice cyber-sdd#289 Q453 O868).
 
 Council 2026-12-20, cyber-sdd#289 Q453 O868, the Council's words: "ok", to the recommendation. An agent revised this, as a subagent: the case it placed as the agent's choice is now the Council's, so it is approved. Its text is unchanged.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q448 O854; removed sdd.from cyber-sdd#289 Q450 O861; removed sdd.from cyber-sdd#289 Q453 O868; added sdd.decided-by cyber-sdd#289 Q448; added sdd.decided-by cyber-sdd#289 O854; added sdd.decided-by cyber-sdd#289 Q450; added sdd.decided-by cyber-sdd#289 O861; added sdd.decided-by cyber-sdd#289 Q453; added sdd.decided-by cyber-sdd#289 O868.
 
 ## UC24.36
 
@@ -4007,6 +4736,8 @@ On judge finding cyber-sdd#289 F302 (round 21, on 2507fbf3), settled by the agen
 Council 2026-12-20, cyber-sdd#304 Q3 O7, on judge finding cyber-sdd#304 F1, the Council's words: "q3 o7." Read as O7: a wildcard such as `UC*` is a placeholder for the child spec a criterion is applied to, valid by its form where V5 allows it, in a parent whose family holds a use case; the graph holds no edge for it, and no rule counts its members; it is neither expanded to a list nor counted as a braced group's members. An agent revised this, as a subagent, in place, since it stays the statement of how a wildcard is read: it no longer resolves as V5 expands it, and its IDs no longer count as members of a braced group; the case `UC*, UC3` shows a list that holds no duplicate. An agent set this approved, as a subagent.
 
 Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F302; removed sdd.from cyber-sdd#304 Q3 O7; added sdd.decided-by cyber-sdd#289 F302; added sdd.decided-by cyber-sdd#304 Q3; added sdd.decided-by cyber-sdd#304 O7.
 
 ## UC24.37
 
@@ -4017,6 +4748,8 @@ On judge finding cyber-sdd#304 F12 (round 23, on 3370d302), settled by the agent
 On judge finding cyber-sdd#304 F16 (round 24, on debac0cf), settled by the agent. An agent revised this, as a subagent: the key-alone step now says a key `implements:` or `imports:` declares is read as that key even when it has a commit ID's form, and a key that only `sources:` declares does not count, so the case has one home. It stays induced.
 
 Council 2026-12-20, cyber-sdd#304 Q12 O32, the Council's words: "I also notice you use `R532-R534` to represent `R532..R534`. I do too and it is common. But we choose `..` to avoid ambiguity. Should we support that as an alternative syntax?" then "q12: o32". An agent revised this, as a subagent, the read order's statement-ID-or-range step to include a hyphen range, `R1-R5`, beside the `.` of `UC24.24`.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q452 O866; removed sdd.from cyber-sdd#289 Q432 O816; removed sdd.from cyber-sdd#289 Q433 O821; removed sdd.from cyber-sdd#304 F2; removed sdd.from cyber-sdd#304 F6; removed sdd.from cyber-sdd#304 Q3 O7; removed sdd.from cyber-sdd#304 F12; removed sdd.from cyber-sdd#304 F16; removed sdd.from cyber-sdd#304 Q12 O32; added sdd.decided-by cyber-sdd#289 Q452; added sdd.decided-by cyber-sdd#289 O866; added sdd.decided-by cyber-sdd#289 Q432; added sdd.decided-by cyber-sdd#289 O816; added sdd.decided-by cyber-sdd#289 Q433; added sdd.decided-by cyber-sdd#289 O821; added sdd.decided-by cyber-sdd#304 F2; added sdd.decided-by cyber-sdd#304 F6; added sdd.decided-by cyber-sdd#304 Q3; added sdd.decided-by cyber-sdd#304 O7; added sdd.decided-by cyber-sdd#304 F12; added sdd.decided-by cyber-sdd#304 F16; added sdd.decided-by cyber-sdd#304 Q12; added sdd.decided-by cyber-sdd#304 O32.
 
 ## UC24.38
 
@@ -4042,6 +4775,10 @@ Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`
 
 Judge finding cyber-sdd#304 F43, settled by the agent. An agent revised this, as a subagent: it keeps its form, its resolution, and its links to R532, R533, and R534, and no longer restates their rules; the resolved item is limited to a file that opts in, and a file that does not opt in does not resolve (R534).
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#304 Q5 O18; removed sdd.from cyber-sdd#304 Q7 O19; removed sdd.from cyber-sdd#304 Q8 O22; removed sdd.from Council 2026-12-20; removed sdd.from cyber-sdd#304 F31; removed sdd.from cyber-sdd#304 F32; removed sdd.from cyber-sdd#304 F33; removed sdd.from cyber-sdd#304 F37; removed sdd.from cyber-sdd#304 F40; removed sdd.from cyber-sdd#304 F42; removed sdd.from cyber-sdd#304 Q13 O34; removed sdd.from cyber-sdd#304 F44; removed sdd.from cyber-sdd#304 F48; removed sdd.from cyber-sdd#304 F51; removed sdd.from cyber-sdd#304 Q16 P1; added sdd.decided-by cyber-sdd#304 Q5; added sdd.decided-by cyber-sdd#304 O18; added sdd.decided-by cyber-sdd#304 Q7; added sdd.decided-by cyber-sdd#304 O19; added sdd.decided-by cyber-sdd#304 Q8; added sdd.decided-by cyber-sdd#304 O22; added sdd.decided-by Council 2026-12-20; added sdd.decided-by cyber-sdd#304 F31; added sdd.decided-by cyber-sdd#304 F32; added sdd.decided-by cyber-sdd#304 F33; added sdd.decided-by cyber-sdd#304 F37; added sdd.decided-by cyber-sdd#304 F40; added sdd.decided-by cyber-sdd#304 F42; added sdd.decided-by cyber-sdd#304 Q13; added sdd.decided-by cyber-sdd#304 O34; added sdd.decided-by cyber-sdd#304 F44; added sdd.decided-by cyber-sdd#304 F48; added sdd.decided-by cyber-sdd#304 F51; added sdd.decided-by cyber-sdd#304 Q16; added sdd.decided-by cyber-sdd#304 P1.
+
+The reference lists were formatted through the command (.agents/spec/spec-integrity/README.md): sdd.from project-spec#R302 was gathered into project-spec#{R302, R284}; sdd.from project-spec#R284 was gathered into project-spec#{R302, R284}.
+
 ## UC34
 
 Council 2026-12-20, cyber-sdd#289 Q427 O819, superseding the agent choice O806, the Council's words: "o819. o818.", after "should `check` do check the URL? I originally say no because it may not be reachable. But maybe it is ok to check and fallback or record it si not proven/validated?" Read as O819. An agent placed this use case, as a subagent, from G19 and G21: the Trigger and the Success carry the Council's option and are approved; the Entry points and the Inputs, as UC23's, are induced.
@@ -4054,15 +4791,29 @@ On judge finding cyber-sdd#304 F51 (round 33), settled by the agent. An agent re
 
 Agent-settled (induced), cyber-sdd#304 F75 (unit 7 command names): the built names of the entry points; `sdd` stays the eventual name (cyber-sdd#305). Updated through the command: text; added sdd.from cyber-sdd#304 F75.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q427 O819; removed sdd.from cyber-sdd#289 Q440 O836; added sdd.decided-by cyber-sdd#289 Q427; added sdd.decided-by cyber-sdd#289 O819; added sdd.decided-by cyber-sdd#289 Q440; added sdd.decided-by cyber-sdd#289 O836.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q427 O819; removed sdd.from cyber-sdd#289 Q440 O836; added sdd.decided-by cyber-sdd#289 Q427; added sdd.decided-by cyber-sdd#289 O819; added sdd.decided-by cyber-sdd#289 Q440; added sdd.decided-by cyber-sdd#289 O836.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q427 O819; removed sdd.from cyber-sdd#304 F75; added sdd.decided-by cyber-sdd#289 Q427; added sdd.decided-by cyber-sdd#289 O819; added sdd.decided-by cyber-sdd#304 F75.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q427 O819; added sdd.decided-by cyber-sdd#289 Q427; added sdd.decided-by cyber-sdd#289 O819.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q427 O819; removed sdd.from cyber-sdd#289 Q438 O831; removed sdd.from cyber-sdd#289 Q440 O836; removed sdd.from cyber-sdd#304 F51; added sdd.decided-by cyber-sdd#289 Q427; added sdd.decided-by cyber-sdd#289 O819; added sdd.decided-by cyber-sdd#289 Q438; added sdd.decided-by cyber-sdd#289 O831; added sdd.decided-by cyber-sdd#289 Q440; added sdd.decided-by cyber-sdd#289 O836; added sdd.decided-by cyber-sdd#304 F51.
+
 ## UC34.1
 
 Council 2026-12-20, cyber-sdd#289 Q427 O819, superseding the agent choice O806, the Council's words: "o819. o818.", after "should `check` do check the URL? I originally say no because it may not be reachable. But maybe it is ok to check and fallback or record it si not proven/validated?" Read as O819: an unverified entry is a note and never a failure. An agent placed this (approved), as a subagent, as a path of UC34.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q427 O819; added sdd.decided-by cyber-sdd#289 Q427; added sdd.decided-by cyber-sdd#289 O819.
 
 ## UC34.2
 
 Council 2026-12-20, cyber-sdd#289 Q431, the Council's words: "q431: no. we can introduce another command for these external checks, or detect failure during usage and report bug and fix." An agent placed this (induced), as a subagent, as a path of UC34: the check does not report such an entry (UC24.31), and the verifying command notes it.
 
 Judge round 20, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent, on judge finding cyber-sdd#289 F299: the note on a URL that names a file of the project itself covers an item written inline (UC34.7) as well as an entry, and says a path in a record entry can name it.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q431; removed sdd.from cyber-sdd#289 F299; added sdd.decided-by cyber-sdd#289 Q431; added sdd.decided-by cyber-sdd#289 F299.
 
 ## UC34.3
 
@@ -4072,11 +4823,15 @@ Council 2026-12-20, cyber-sdd#289 Q435 O825, the Council's words: "q435: o825 fo
 
 Council 2026-12-20, cyber-sdd#289 Q450 O861, the Council's words: "I don't think we need anything special for `sdd.from` or `sdd.serves`. It should support URL by default?", read as O861, which settles judge finding cyber-sdd#289 F298. An agent added, as a subagent: an issue's or pull request's URL written as a `sdd.decided-by` source is reported on whether it is reached, its labels not looked up.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q427 O819; removed sdd.from cyber-sdd#289 Q435 O825; removed sdd.from cyber-sdd#289 Q450 O861; added sdd.decided-by cyber-sdd#289 Q427; added sdd.decided-by cyber-sdd#289 O819; added sdd.decided-by cyber-sdd#289 Q435; added sdd.decided-by cyber-sdd#289 O825; added sdd.decided-by cyber-sdd#289 Q450; added sdd.decided-by cyber-sdd#289 O861.
+
 ## UC34.4
 
 An agent placed this (induced), as a subagent, as a path of UC34.
 
 Council 2026-12-20, cyber-sdd#289 Q440 O836, the Council's words: "ok", to the recommendation O836. An agent revised this, as a subagent: the case is now no entry and no reference list item that is a URL.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q440 O836; added sdd.decided-by cyber-sdd#289 Q440; added sdd.decided-by cyber-sdd#289 O836.
 
 ## UC34.5
 
@@ -4090,17 +4845,23 @@ Council 2026-12-20, cyber-sdd#289 Q440 O836, the Council's words: "ok", to the r
 
 Council 2026-12-20, cyber-sdd#289 Q447 O851, the Council's words: "ok", to the recommendation O851. UC34.6 was already approved; it now cites the answer.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q429 O811; removed sdd.from cyber-sdd#289 Q438 O831; removed sdd.from cyber-sdd#289 Q427 O819; removed sdd.from cyber-sdd#289 Q440 O836; removed sdd.from cyber-sdd#289 F294; removed sdd.from cyber-sdd#289 Q447 O851; added sdd.decided-by cyber-sdd#289 Q429; added sdd.decided-by cyber-sdd#289 O811; added sdd.decided-by cyber-sdd#289 Q438; added sdd.decided-by cyber-sdd#289 O831; added sdd.decided-by cyber-sdd#289 Q427; added sdd.decided-by cyber-sdd#289 O819; added sdd.decided-by cyber-sdd#289 Q440; added sdd.decided-by cyber-sdd#289 O836; added sdd.decided-by cyber-sdd#289 F294; added sdd.decided-by cyber-sdd#289 Q447; added sdd.decided-by cyber-sdd#289 O851.
+
 ## UC34.7
 
 Council 2026-12-20, cyber-sdd#289 Q440 O836, the Council's words: "ok", to the recommendation O836. An agent placed this (approved), as a subagent, from O836: a URL item written inline in a reference list is verified as an entry is, read locally as UC34.6 says, and a fragment that is an ID is checked as a cited ID.
 
 Judge round 27 finding cyber-sdd#304 F28, settled by the agent. An agent revised this, as a subagent, to point at UC24.38: an item whose file is not a spec and does not opt in holds no such ID, so the item is reported broken, not verified.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q440 O836; removed sdd.from cyber-sdd#304 F28; added sdd.decided-by cyber-sdd#289 Q440; added sdd.decided-by cyber-sdd#289 O836; added sdd.decided-by cyber-sdd#304 F28.
+
 ## UC34.8
 
 Council 2026-12-20, cyber-sdd#289 Q440 O836, the Council's words: "ok", to the recommendation O836. An agent placed this (induced), as a subagent, on a case O836 leaves open: a fragment that is not an ID, as a heading anchor, is not checked, and the item is reported on whether its file is reached, with a note (the agent choice cyber-sdd#289 Q445 O847).
 
 Council 2026-12-20, cyber-sdd#289 Q445 O847, the Council's words: "ok", to the recommendation O847. An agent set this approved, as a subagent.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q440 O836; removed sdd.from cyber-sdd#289 Q445 O847; added sdd.decided-by cyber-sdd#289 Q440; added sdd.decided-by cyber-sdd#289 O836; added sdd.decided-by cyber-sdd#289 Q445; added sdd.decided-by cyber-sdd#289 O847.
 
 ## UC34.9
 
@@ -4110,6 +4871,8 @@ Council 2026-12-20, cyber-sdd#289 Q446 O849, the Council's words: "ok", to the r
 
 On judge finding cyber-sdd#304 F5 (round 22, on b3d0ca39), settled by the agent. An agent revised this, as a subagent: the inline rationale "since only a spec holds statements to carry out" moves out of the statement into this record, as the spec holds rationale only as links. The reason stands: only a spec holds statements for an `implements:` entry's file to carry out. It stays approved.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F295; removed sdd.from cyber-sdd#289 Q446 O849; removed sdd.from cyber-sdd#304 F5; added sdd.decided-by cyber-sdd#289 F295; added sdd.decided-by cyber-sdd#289 Q446; added sdd.decided-by cyber-sdd#289 O849; added sdd.decided-by cyber-sdd#304 F5.
+
 ## R517
 
 Council 2026-12-20, cyber-sdd#289 Q429 O811, the Council's words: "About R517 and Q433: for any relative path outside the project but within the repo, use URL is the right choice. But be aware that the URL may not be valid until the change is merged to the default branch." It scopes judge finding cyber-sdd#289 F291. Read as O811. An agent placed this (approved), as a subagent, from UC24.32 and R513, to check G21 and G19. That a path from the home folder is not refused for it is the agent choice cyber-sdd#289 Q434 (O823, chosen).
@@ -4117,6 +4880,8 @@ Council 2026-12-20, cyber-sdd#289 Q429 O811, the Council's words: "About R517 an
 Council 2026-12-20, cyber-sdd#289 Q434 O823, the Council's words: "q434 o823. `~/` cannot be represented as URL." Read as O823: a path from the home folder is not refused as one that leaves the project, since it has no URL to take its place. The agent choice is confirmed; an agent added, as a subagent, cyber-sdd#289 Q434 O823 to its sources. Its text is unchanged and it stays approved.
 
 On judge finding cyber-sdd#304 F5 (round 22, on b3d0ca39), settled by the agent. An agent revised this, as a subagent: the inline rationale "since a project installed on its own lacks the files outside it" moves out of the statement into this record, as the spec holds rationale only as links. The reason stands: a project installed on its own, as from npm, lacks the files outside it (cyber-sdd#289 Q419 O786). It stays approved.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q419 O786; removed sdd.from cyber-sdd#289 Q429 O811; removed sdd.from cyber-sdd#289 F291; removed sdd.from cyber-sdd#289 Q434 O823; removed sdd.from cyber-sdd#304 F5; added sdd.decided-by cyber-sdd#289 Q419; added sdd.decided-by cyber-sdd#289 O786; added sdd.decided-by cyber-sdd#289 Q429; added sdd.decided-by cyber-sdd#289 O811; added sdd.decided-by cyber-sdd#289 F291; added sdd.decided-by cyber-sdd#289 Q434; added sdd.decided-by cyber-sdd#289 O823; added sdd.decided-by cyber-sdd#304 F5.
 
 ## R518
 
@@ -4128,11 +4893,15 @@ Agent-settled (induced), cyber-sdd#304 F73: the no-effect update is a refusal (R
 
 Agent-settled (induced), cyber-sdd#304 F73: the no-effect update is a refusal (R535). Updated through the command: text.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q432 O816; removed sdd.from cyber-sdd#289 F288; removed sdd.from cyber-sdd#304 Q14 O36; removed sdd.from cyber-sdd#304 F73; added sdd.decided-by cyber-sdd#289 Q432; added sdd.decided-by cyber-sdd#289 O816; added sdd.decided-by cyber-sdd#289 F288; added sdd.decided-by cyber-sdd#304 Q14; added sdd.decided-by cyber-sdd#304 O36; added sdd.decided-by cyber-sdd#304 F73.
+
 ## R519
 
 Council 2026-12-20, cyber-sdd#289 Q428 O818, superseding the agent choice O808, the Council's words: "o819. o818.", after "q428: investigate the claim why \"no command ever adds one on its own\"." Read as O818. An agent placed this (approved), as a subagent, from UC20.16 and UC18, to check G18 and G21.
 
 On judge finding cyber-sdd#304 F5 (round 22, on b3d0ca39), settled by the agent. An agent revised this, as a subagent: the inline rationale "since the registry holds no other project's files" moves out of the statement into this record, as the spec holds rationale only as links. The reason stands: the registry holds no other project's files, so a command has nothing to derive another project's URL from (cyber-sdd#289 Q428 O818). It stays approved.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q428 O818; removed sdd.from cyber-sdd#304 F5; added sdd.decided-by cyber-sdd#289 Q428; added sdd.decided-by cyber-sdd#289 O818; added sdd.decided-by cyber-sdd#304 F5.
 
 ## R520
 
@@ -4142,9 +4911,13 @@ Council 2026-12-20, cyber-sdd#289 Q438 O831, the Council's words: "q438: yes." R
 
 On judge finding cyber-sdd#304 F51 (round 33), settled by the agent. An agent revised this, as a subagent: a file that is not a spec holds a cited ID only as R533 and R534 say, as R525 already says for an inline URL.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q427 O819; removed sdd.from cyber-sdd#289 Q438 O831; removed sdd.from cyber-sdd#304 F51; added sdd.decided-by cyber-sdd#289 Q427; added sdd.decided-by cyber-sdd#289 O819; added sdd.decided-by cyber-sdd#289 Q438; added sdd.decided-by cyber-sdd#289 O831; added sdd.decided-by cyber-sdd#304 F51.
+
 ## R521
 
 Council 2026-12-20, cyber-sdd#289 Q427 O819, superseding the agent choice O806, the Council's words: "o819. o818.", after "should `check` do check the URL? I originally say no because it may not be reachable. But maybe it is ok to check and fallback or record it si not proven/validated?" Read as O819. An agent placed this (approved), as a subagent, from UC34.1 and R514, to check G19 and G21.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q427 O819; added sdd.decided-by cyber-sdd#289 Q427; added sdd.decided-by cyber-sdd#289 O819.
 
 ## R522
 
@@ -4154,11 +4927,15 @@ Council 2026-12-20, cyber-sdd#289 Q435 O825, the Council's words: "q435: o825 fo
 
 Judge round 20, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." Council 2026-12-20, cyber-sdd#289 Q450 O861, the Council's words: "I don't think we need anything special for `sdd.from` or `sdd.serves`. It should support URL by default?", read as O861, which settles judge finding cyber-sdd#289 F298. An agent revised this, as a subagent: on judge finding cyber-sdd#289 F299, the note on a URL that names a file of the project itself covers an item written inline (R525) as well as an entry; and an issue's or pull request's URL written as a `sdd.decided-by` source is reported on whether it is reached, its labels not looked up.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q431; removed sdd.from cyber-sdd#289 Q427 O819; removed sdd.from cyber-sdd#289 Q435 O825; removed sdd.from cyber-sdd#289 F299; removed sdd.from cyber-sdd#289 Q450 O861; added sdd.decided-by cyber-sdd#289 Q431; added sdd.decided-by cyber-sdd#289 Q427; added sdd.decided-by cyber-sdd#289 O819; added sdd.decided-by cyber-sdd#289 Q435; added sdd.decided-by cyber-sdd#289 O825; added sdd.decided-by cyber-sdd#289 F299; added sdd.decided-by cyber-sdd#289 Q450; added sdd.decided-by cyber-sdd#289 O861.
+
 ## R523
 
 An agent placed this (induced), as a subagent, from UC34.4 and UC34.5, to check G19.
 
 Council 2026-12-20, cyber-sdd#289 Q440 O836, the Council's words: "ok", to the recommendation O836. An agent revised this, as a subagent, as UC34.4 is: no entry and no reference list item that is a URL.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q440 O836; added sdd.decided-by cyber-sdd#289 Q440; added sdd.decided-by cyber-sdd#289 O836.
 
 ## R524
 
@@ -4168,11 +4945,15 @@ Council 2026-12-20, cyber-sdd#289 Q440 O836, the Council's words: "ok", to the r
 
 Council 2026-12-20, cyber-sdd#289 Q447 O851, the Council's words: "ok", to the recommendation O851. R524 was already approved; it now cites the answer.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q429 O811; removed sdd.from cyber-sdd#289 Q438 O831; removed sdd.from cyber-sdd#289 Q427 O819; removed sdd.from cyber-sdd#289 Q440 O836; removed sdd.from cyber-sdd#289 F294; removed sdd.from cyber-sdd#289 Q447 O851; added sdd.decided-by cyber-sdd#289 Q429; added sdd.decided-by cyber-sdd#289 O811; added sdd.decided-by cyber-sdd#289 Q438; added sdd.decided-by cyber-sdd#289 O831; added sdd.decided-by cyber-sdd#289 Q427; added sdd.decided-by cyber-sdd#289 O819; added sdd.decided-by cyber-sdd#289 Q440; added sdd.decided-by cyber-sdd#289 O836; added sdd.decided-by cyber-sdd#289 F294; added sdd.decided-by cyber-sdd#289 Q447; added sdd.decided-by cyber-sdd#289 O851.
+
 ## R525
 
 Council 2026-12-20, cyber-sdd#289 Q440 O836, the Council's words: "ok", to the recommendation O836. An agent placed this (approved), as a subagent, from O836, with UC34.7.
 
 Judge round 27 finding cyber-sdd#304 F28, settled by the agent. An agent revised this, as a subagent, to point at R533 and R534: an item whose file is not a spec and does not opt in holds no such ID, so the item is reported broken, not verified.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q440 O836; removed sdd.from cyber-sdd#304 F28; added sdd.decided-by cyber-sdd#289 Q440; added sdd.decided-by cyber-sdd#289 O836; added sdd.decided-by cyber-sdd#304 F28.
 
 ## R526
 
@@ -4180,11 +4961,15 @@ Council 2026-12-20, cyber-sdd#289 Q440 O836, the Council's words: "ok", to the r
 
 Council 2026-12-20, cyber-sdd#289 Q445 O847, the Council's words: "ok", to the recommendation O847. An agent set this approved, as a subagent.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q440 O836; removed sdd.from cyber-sdd#289 Q445 O847; added sdd.decided-by cyber-sdd#289 Q440; added sdd.decided-by cyber-sdd#289 O836; added sdd.decided-by cyber-sdd#289 Q445; added sdd.decided-by cyber-sdd#289 O847.
+
 ## R527
 
 Judge round 19, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, with UC34.9, on judge finding cyber-sdd#289 F295 (the agent choice cyber-sdd#289 Q446 O849).
 
 Council 2026-12-20, cyber-sdd#289 Q446 O849, the Council's words: "ok", to the recommendation O849. An agent set this approved, as a subagent.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F295; removed sdd.from cyber-sdd#289 Q446 O849; added sdd.decided-by cyber-sdd#289 F295; added sdd.decided-by cyber-sdd#289 Q446; added sdd.decided-by cyber-sdd#289 O849.
 
 ## R528
 
@@ -4194,11 +4979,15 @@ Council 2026-12-20, cyber-sdd#289 Q452 O866, the Council's words: "ok", to the r
 
 On judge finding cyber-sdd#304 F12 (round 23, on 3370d302), settled by the agent. An agent revised this, as a subagent: the order in which a bare item that has a commit ID's form is read is no longer restated: R528 cites R531. It stays approved.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q444 O846; removed sdd.from cyber-sdd#289 Q451 O864; removed sdd.from cyber-sdd#289 Q452 O866; removed sdd.from cyber-sdd#289 F301; removed sdd.from cyber-sdd#304 F12; added sdd.decided-by cyber-sdd#289 Q444; added sdd.decided-by cyber-sdd#289 O846; added sdd.decided-by cyber-sdd#289 Q451; added sdd.decided-by cyber-sdd#289 O864; added sdd.decided-by cyber-sdd#289 Q452; added sdd.decided-by cyber-sdd#289 O866; added sdd.decided-by cyber-sdd#289 F301; added sdd.decided-by cyber-sdd#304 F12.
+
 ## R529
 
 Council 2026-12-20, cyber-sdd#289 Q448 O854, on judge finding cyber-sdd#289 F296, the Council's words: "ok", to the recommendation O854. Council 2026-12-20, cyber-sdd#289 Q450 O861, the Council's words: "I don't think we need anything special for `sdd.from` or `sdd.serves`. It should support URL by default?", read as O861, which settles judge finding cyber-sdd#289 F298. An agent placed this (induced), as a subagent, with UC24.35 (the agent choice cyber-sdd#289 Q453 O868).
 
 Council 2026-12-20, cyber-sdd#289 Q453 O868, the Council's words: "ok", to the recommendation. An agent revised this, as a subagent: the case it placed as the agent's choice is now the Council's, so it is approved; and, at the level of a criterion, it states the rule, a URL item no form through a key carries without deriving a URL, and leaves its cases, a heading anchor and an issue's URL as a `sdd.decided-by` source, to UC24.35.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q448 O854; removed sdd.from cyber-sdd#289 Q450 O861; removed sdd.from cyber-sdd#289 Q453 O868; added sdd.decided-by cyber-sdd#289 Q448; added sdd.decided-by cyber-sdd#289 O854; added sdd.decided-by cyber-sdd#289 Q450; added sdd.decided-by cyber-sdd#289 O861; added sdd.decided-by cyber-sdd#289 Q453; added sdd.decided-by cyber-sdd#289 O868.
 
 ## R530
 
@@ -4210,11 +4999,15 @@ On judge finding cyber-sdd#304 F12 (round 23, on 3370d302), settled by the agent
 
 Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F302; removed sdd.from cyber-sdd#304 Q3 O7; removed sdd.from cyber-sdd#304 F12; added sdd.decided-by cyber-sdd#289 F302; added sdd.decided-by cyber-sdd#304 Q3; added sdd.decided-by cyber-sdd#304 O7; added sdd.decided-by cyber-sdd#304 F12.
+
 ## R531
 
 On judge finding cyber-sdd#304 F12 (round 23, on 3370d302), settled by the agent. An agent added this (induced), as a subagent, from UC24.37: no criterion cited the one read order, so R499, R510, R528, and R530 each restated their slice of it, and the order's steps disagreed with UC24.22, UC24.23, UC24.34, R445, R499, R500, and R528. R531 states the one order: in a `sdd.decided-by` list a decision source first; in every list a URL, then a statement ID, range, or wildcard, then in `sdd.from` and `sdd.serves` a key alone, then in `sdd.from` a commit ID, then a path (a `/` or a `.` in the part before the `#`, or a leading `~/`), then a key; R499, R510, R528, and R530 cite it. The path test matches R499 and R500, and the key test R445.
 
 Council 2026-12-20, cyber-sdd#304 Q12 O32, the Council's words: "I also notice you use `R532-R534` to represent `R532..R534`. I do too and it is common. But we choose `..` to avoid ambiguity. Should we support that as an alternative syntax?" then "q12: o32". An agent revised this, as a subagent, the read order's statement-ID-or-range step to include a hyphen range, `R1-R5`, beside the `.` of `UC24.24`.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#304 F12; removed sdd.from cyber-sdd#304 Q12 O32; added sdd.decided-by cyber-sdd#304 F12; added sdd.decided-by cyber-sdd#304 Q12; added sdd.decided-by cyber-sdd#304 O32.
 
 ## R532
 
@@ -4232,6 +5025,10 @@ Council 2026-12-20, cyber-sdd#304 Q16 P1, the Council's words: "q16: yes". The p
 
 Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#304 Q5 O18; removed sdd.from cyber-sdd#304 Q7 O19; removed sdd.from cyber-sdd#304 Q8 O22; removed sdd.from Council 2026-12-20; removed sdd.from cyber-sdd#304 F31; removed sdd.from cyber-sdd#304 F32; removed sdd.from cyber-sdd#304 Q11 O30; removed sdd.from cyber-sdd#304 Q12 O32; removed sdd.from cyber-sdd#304 F39; removed sdd.from cyber-sdd#304 Q13 O34; removed sdd.from cyber-sdd#304 F44; removed sdd.from cyber-sdd#304 F51; removed sdd.from cyber-sdd#304 Q16 P1; added sdd.decided-by cyber-sdd#304 Q5; added sdd.decided-by cyber-sdd#304 O18; added sdd.decided-by cyber-sdd#304 Q7; added sdd.decided-by cyber-sdd#304 O19; added sdd.decided-by cyber-sdd#304 Q8; added sdd.decided-by cyber-sdd#304 O22; added sdd.decided-by Council 2026-12-20; added sdd.decided-by cyber-sdd#304 F31; added sdd.decided-by cyber-sdd#304 F32; added sdd.decided-by cyber-sdd#304 Q11; added sdd.decided-by cyber-sdd#304 O30; added sdd.decided-by cyber-sdd#304 Q12; added sdd.decided-by cyber-sdd#304 O32; added sdd.decided-by cyber-sdd#304 F39; added sdd.decided-by cyber-sdd#304 Q13; added sdd.decided-by cyber-sdd#304 O34; added sdd.decided-by cyber-sdd#304 F44; added sdd.decided-by cyber-sdd#304 F51; added sdd.decided-by cyber-sdd#304 Q16; added sdd.decided-by cyber-sdd#304 P1.
+
+The reference lists were formatted through the command (.agents/spec/spec-integrity/README.md): sdd.from project-spec#R302 was gathered into project-spec#{R302, R284}; sdd.from project-spec#R284 was gathered into project-spec#{R302, R284}.
+
 ## R533
 
 Council 2026-12-20, cyber-sdd#304 Q5 O18, the Council's words: "q5: o18 is fine, except the file can be (should be?) opted in with the metadata in the frontmatter." An agent placed this criterion, as a subagent, from UC24.38: the extent, the uniqueness and duplicate rule, the inline-only and never-reuse rules, and the qualifiers, items 4 to 9 of the research's definition. The definition is `.research/list-identifiers/conclusion.md`, section 2, items 1 to 10.
@@ -4243,6 +5040,8 @@ Judge round 28 findings cyber-sdd#304 F37 and F40, settled by the agent. An agen
 Judge round 29 finding cyber-sdd#304 F42, settled by the agent. An agent revised this, as a subagent, to attach the outcome to every duplicate and not only to the inline-only case: a duplicate anywhere in a file a reference names, cited or not, is reported with each of its places and makes the outcome not valid (R328), and a reference to a duplicated label does not resolve. The source is `.research/list-identifiers/conclusion.md` section 2 item 6, the definition the Council took with cyber-sdd#304 Q5 O18, which says the check reports each place with its file and line.
 
 Council 2026-12-20, cyber-sdd#304 F51, the Council's words: "F51: non-spec file I assume you refer to reference files. The ID rule applies to all Agent Instruction files. And 'list-identifier rule' I assume you mean the ID rules we define, not the user global rule (which is not portable)." An agent revised this, as a subagent, at a higher level of abstraction: the extent, uniqueness, and resolution rules apply to a list identifier of any file that opts in, a spec file included; "a file that is not a spec" stays only where the rule differs (the never-reuse rule, which this spec detects for a spec's IDs through N15). No requirement changed.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#304 Q5 O18; removed sdd.from Council 2026-12-20; removed sdd.from cyber-sdd#304 Q10 O26; removed sdd.from cyber-sdd#304 F32; removed sdd.from cyber-sdd#304 F33; removed sdd.from cyber-sdd#304 F37; removed sdd.from cyber-sdd#304 F40; removed sdd.from cyber-sdd#304 F42; removed sdd.from cyber-sdd#304 F51; added sdd.decided-by cyber-sdd#304 Q5; added sdd.decided-by cyber-sdd#304 O18; added sdd.decided-by Council 2026-12-20; added sdd.decided-by cyber-sdd#304 Q10; added sdd.decided-by cyber-sdd#304 O26; added sdd.decided-by cyber-sdd#304 F32; added sdd.decided-by cyber-sdd#304 F33; added sdd.decided-by cyber-sdd#304 F37; added sdd.decided-by cyber-sdd#304 F40; added sdd.decided-by cyber-sdd#304 F42; added sdd.decided-by cyber-sdd#304 F51.
 
 ## R534
 
@@ -4259,6 +5058,10 @@ Judge finding cyber-sdd#304 F13 (the round on 208c3583), settled by the agent. A
 Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
 
 Judge finding cyber-sdd#304 F24 (the round on 951cbcb0), settled by the agent. An agent revised this, as a subagent: the clause that a missing opt-in is a spec file's validation failure, reported once, holds only for a spec file that holds a statement, the scope of the project-spec#R284 failure; any other file, a spec file with no statement among them, is reported not opted in. It stays approved.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#304 Q5 O18; removed sdd.from Council 2026-12-20; removed sdd.from cyber-sdd#304 F30; removed sdd.from cyber-sdd#304 F31; removed sdd.from cyber-sdd#304 F33; removed sdd.from cyber-sdd#304 Q13 O34; removed sdd.from cyber-sdd#304 Q16 P1; removed sdd.from cyber-sdd#304 F24; added sdd.decided-by cyber-sdd#304 Q5; added sdd.decided-by cyber-sdd#304 O18; added sdd.decided-by Council 2026-12-20; added sdd.decided-by cyber-sdd#304 F30; added sdd.decided-by cyber-sdd#304 F31; added sdd.decided-by cyber-sdd#304 F33; added sdd.decided-by cyber-sdd#304 Q13; added sdd.decided-by cyber-sdd#304 O34; added sdd.decided-by cyber-sdd#304 Q16; added sdd.decided-by cyber-sdd#304 P1; added sdd.decided-by cyber-sdd#304 F24.
+
+The reference lists were formatted through the command (.agents/spec/spec-integrity/README.md): sdd.from project-spec#R302 was gathered into project-spec#{R302, R284}; sdd.from project-spec#R284 was gathered into project-spec#{R302, R284}.
 
 ## R303.1
 
@@ -6010,11 +6813,15 @@ Agent-settled finding (induced), cyber-sdd#304 F73 with unit 7b F6 (cyber-sdd#30
 
 Agent-settled (induced), cyber-sdd#304 F80: 'has no effect' is defined in outcome terms (the files the command would write equal the files as they are); the cases R535 missed are named (the same text or state, the mark of an unmarked statement, an entry moved to its own record, a move to the same path); a mixed call refuses as a whole; a removal whose successor a citing list already holds (UC21.9, R367) is not a no-effect call. Updated through the command: text; added sdd.from UC20.17; added sdd.from UC21.9; added sdd.from UC21.14; added sdd.from UC21.18; added sdd.from UC25.19; added sdd.from UC30.16; added sdd.from UC32.4; added sdd.from UC32.8; added sdd.from UC32.13; added sdd.from R367; added sdd.from R497; added sdd.from R541; added sdd.from cyber-sdd#304 F80.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#304 F59; removed sdd.from cyber-sdd#304 F63; removed sdd.from cyber-sdd#304 F73; removed sdd.from cyber-sdd#304 F80; added sdd.decided-by cyber-sdd#304 F59; added sdd.decided-by cyber-sdd#304 F63; added sdd.decided-by cyber-sdd#304 F73; added sdd.decided-by cyber-sdd#304 F80.
+
 ## R536
 
 Agent-settled (induced), cyber-sdd#304 F61 (unit 7c F5): what a statement’s own verdicts row is; the text said "its own row" only.
 
 Agent-settled (induced), cyber-sdd#304 F79: R536 cited only a bare use case; UC21.17 is the path of a statement with several rows, for a removal and as UC22 and UC25 say for a renumbering and a move. Updated through the command: added sdd.from UC21.17; added sdd.from cyber-sdd#304 F79.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#304 F61; removed sdd.from cyber-sdd#304 F79; added sdd.decided-by cyber-sdd#304 F61; added sdd.decided-by cyber-sdd#304 F79.
 
 ## R537
 
@@ -6022,11 +6829,15 @@ Agent-settled (induced), cyber-sdd#304 F65 (unit 7e F2): how the root design spe
 
 Agent-settled (induced), cyber-sdd#304 F85 and F79: the remaining cases of the call, built as a child of the root for a name with no parent, a refusal for a parent with no name, and the refusal of a second root (R413), are stated; the extensions UC26.12, UC26.13, and UC26.14 are cited. Updated through the command: text; added sdd.from UC26.12; added sdd.from UC26.13; added sdd.from UC26.14; added sdd.from R413; added sdd.from cyber-sdd#304 F79; added sdd.from cyber-sdd#304 F85.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#304 F65; removed sdd.from cyber-sdd#304 F79; removed sdd.from cyber-sdd#304 F85; added sdd.decided-by cyber-sdd#304 F65; added sdd.decided-by cyber-sdd#304 F79; added sdd.decided-by cyber-sdd#304 F85.
+
 ## R538
 
 Agent-settled (induced), cyber-sdd#304 F67 (unit 7f F1): from where an entry’s path is read; R493 reads the paths of the other arguments from the working directory.
 
 Agent-settled (induced), cyber-sdd#304 F79: UC32.12 and UC26.15 are the paths R538 needs, for an entry added to a record and for the entries of a functional spec the command creates. Updated through the command: added sdd.from UC32.12; added sdd.from UC26.15; added sdd.from cyber-sdd#304 F79.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#304 F67; removed sdd.from cyber-sdd#304 F79; added sdd.decided-by cyber-sdd#304 F67; added sdd.decided-by cyber-sdd#304 F79.
 
 ## R539
 
@@ -6034,17 +6845,23 @@ Agent-settled (induced), cyber-sdd#304 F69 (unit 7g F1): a rename of the design 
 
 Agent-settled (induced), cyber-sdd#304 F78: the named file is not already `spec.md`, and the in-place rename holds for the root as well; the Council decided (2026-12-19 and 2026-12-20) that the design-spec files stay `README.md` on disk until the move command renames them to `spec.md`. A file already `spec.md` given that path is a change with no effect. Updated through the command: text; added sdd.from cyber-sdd#304 F78; added sdd.from UC30.14; added sdd.from R535.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#304 F69; removed sdd.from cyber-sdd#304 F78; added sdd.decided-by cyber-sdd#304 F69; added sdd.decided-by cyber-sdd#304 F78.
+
 ## R540
 
 Agent-settled (induced), cyber-sdd#304 F71 (unit 7h F1): which section of the destination a moved statement goes under.
 
 Agent-settled (induced), cyber-sdd#304 F79: UC25.17 and UC25.18 are the paths R540 settles, a section not named and a destination with none of the three. Updated through the command: added sdd.from UC25.17; added sdd.from UC25.18; added sdd.from cyber-sdd#304 F79.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#304 F71; removed sdd.from cyber-sdd#304 F79; added sdd.decided-by cyber-sdd#304 F71; added sdd.decided-by cyber-sdd#304 F79.
+
 ## R541
 
 Agent-settled (induced), cyber-sdd#304 F72 (unit 7h F2): a move to the statement’s own spec is a request with no effect (R535).
 
 Agent-settled (induced), cyber-sdd#304 F80 and F79: R541 no longer restates R535's refusal; it cites R535 and says only what is its own, the spec file named. UC25.19 is its extension. Updated through the command: text; added sdd.from UC25.19; added sdd.from cyber-sdd#304 F79; added sdd.from cyber-sdd#304 F80.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#304 F72; removed sdd.from cyber-sdd#304 F79; removed sdd.from cyber-sdd#304 F80; added sdd.decided-by cyber-sdd#304 F72; added sdd.decided-by cyber-sdd#304 F79; added sdd.decided-by cyber-sdd#304 F80.
 
 ## R542
 
@@ -6054,11 +6871,15 @@ Agent-settled (induced), cyber-sdd#304 F83: a timeout is retried once and then u
 
 Agent-settled (induced), cyber-sdd#304 F83: wording of the clause for a request that may pass made plain; no change of meaning. Updated through the command: text.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#304 F74; removed sdd.from cyber-sdd#304 F83; added sdd.decided-by cyber-sdd#304 F74; added sdd.decided-by cyber-sdd#304 F83.
+
 ## R543
 
 Agent-settled (induced), cyber-sdd#304 F70 (unit 7g F2): a folder with a non-Markdown file is not moved.
 
 Agent-settled (induced), cyber-sdd#304 F79: UC30.15 is the path R543 refuses on. The Council is asked what a move does with the files that are not Markdown (cyber-sdd#304 Q28, Q345 under Open questions); the text stays as it is until it answers. Updated through the command: added sdd.from UC30.15; added sdd.from cyber-sdd#304 F79; added sdd.from cyber-sdd#304 F86.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#304 F70; removed sdd.from cyber-sdd#304 F79; removed sdd.from cyber-sdd#304 F86; added sdd.decided-by cyber-sdd#304 F70; added sdd.decided-by cyber-sdd#304 F79; added sdd.decided-by cyber-sdd#304 F86.
 
 ## R535.1
 
@@ -6128,58 +6949,92 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 Agent-settled (induced), cyber-sdd#304 F78 and F79 (cold judge on commit 063dfa19): the in-place rename of a design spec's file to `spec.md` is its own path from the trigger, so R539 cites it; it holds for the root design spec as well, whose folder UC30.3 keeps from moving. The Council decided on 2026-12-19 and 2026-12-20 that the design-spec files stay `README.md` on disk until the move command renames them to `spec.md`.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#304 F78; added sdd.decided-by cyber-sdd#304 F78.
+
 ## UC30.15
 
 Agent-settled (induced), cyber-sdd#304 F79 (cold judge on commit 063dfa19): R543's refusal had only the bare use case UC30 to cite; this extension is its path from the trigger.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#304 F79; added sdd.decided-by cyber-sdd#304 F79.
 
 ## UC30.16
 
 Agent-settled (induced), cyber-sdd#304 F80: a move or a rename to the same path is a change with no effect, which R535 now names.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#304 F80; added sdd.decided-by cyber-sdd#304 F80.
+
 ## UC20.17
 
 Agent-settled (induced), cyber-sdd#304 F80: an update to the same text or state is a change with no effect, which R535 now names.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#304 F80; added sdd.decided-by cyber-sdd#304 F80.
 
 ## UC21.17
 
 Agent-settled (induced), cyber-sdd#304 F79: R536's several rows are a path from the trigger of the removal (and of the renumbering UC22 and the move UC25, whose Success names the same rows); this extension is its home.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#304 F79; added sdd.decided-by cyber-sdd#304 F79.
+
 ## UC21.18
 
 Agent-settled (induced), cyber-sdd#304 F80: removing the mark from an unmarked statement is a change with no effect, which R535 now names.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#304 F80; added sdd.decided-by cyber-sdd#304 F80.
 
 ## UC25.17
 
 Agent-settled (induced), cyber-sdd#304 F79: the destination section R540 settles is an alternate path from the trigger; this extension is its home.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#304 F79; added sdd.decided-by cyber-sdd#304 F79.
+
 ## UC25.18
 
 Agent-settled (induced), cyber-sdd#304 F79: the refusal R540 states had only the bare use case UC25 to cite.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#304 F79; added sdd.decided-by cyber-sdd#304 F79.
 
 ## UC25.19
 
 Agent-settled (induced), cyber-sdd#304 F79 and F80: R541's refusal had only the bare use case UC25 to cite, and a move to the spec file the statement is in is a change with no effect that R535 names.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#304 F79; removed sdd.from cyber-sdd#304 F80; added sdd.decided-by cyber-sdd#304 F79; added sdd.decided-by cyber-sdd#304 F80.
+
 ## UC26.12
 
 Agent-settled (induced), cyber-sdd#304 F79 and F85: R537's root case, and the second root it refuses, are paths from the trigger; this extension is their home.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#304 F79; removed sdd.from cyber-sdd#304 F85; added sdd.decided-by cyber-sdd#304 F79; added sdd.decided-by cyber-sdd#304 F85.
 
 ## UC26.13
 
 Agent-settled (induced), cyber-sdd#304 F85: a parent with no name was not covered; a child needs a name, so the command refuses.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#304 F85; added sdd.decided-by cyber-sdd#304 F85.
+
 ## UC26.14
 
 Agent-settled (induced), cyber-sdd#304 F85: a name with no parent was built as a child of the root and is now stated.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#304 F85; added sdd.decided-by cyber-sdd#304 F85.
 
 ## UC26.15
 
 Agent-settled (induced), cyber-sdd#304 F79: R538's reading of an entry's path also holds for the entries of a functional spec the command creates; this extension is that path from the trigger.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#304 F79; added sdd.decided-by cyber-sdd#304 F79.
+
 ## UC32.12
 
 Agent-settled (induced), cyber-sdd#304 F79: R538's reading of a relative path is an alternate path from the trigger; this extension is its home.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#304 F79; added sdd.decided-by cyber-sdd#304 F79.
+
 ## UC32.13
 
 Agent-settled (induced), cyber-sdd#304 F80: moving an entry to the record it is already in (UC32.8, R497) is a change with no effect, which R535 now names.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#304 F80; added sdd.decided-by cyber-sdd#304 F80.
+
+## Spec integrity
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q153 O379; removed sdd.from Council 2026-12-18; removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q149 O370; removed sdd.from cyber-sdd#289 Q150; removed sdd.from cyber-sdd#289 Q152 O378; added sdd.decided-by cyber-sdd#289 Q153; added sdd.decided-by cyber-sdd#289 O379; added sdd.decided-by Council 2026-12-18; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q149; added sdd.decided-by cyber-sdd#289 O370; added sdd.decided-by cyber-sdd#289 Q150; added sdd.decided-by cyber-sdd#289 Q152; added sdd.decided-by cyber-sdd#289 O378.

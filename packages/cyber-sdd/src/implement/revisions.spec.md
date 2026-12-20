@@ -70,6 +70,6 @@ flowchart TD
   failure is a finding of the judge that grades a changed piece: the criterion is the piece's spec file, the check is
   the finding's check ID, and `stop` is true when three or more revisions are counted. With no `--kind`, or `--kind
   test`, the limit stays two (E3). The output names the `kind` and the `limit`; any other kind is a usage error.
-  <!-- ail id: E5; sdd.from: parent R251, parent R258, Q12 O25, J32, R258 -->
+  <!-- ail id: E5; sdd.from: parent R251, parent R258, R258; sdd.decided-by: Council 2026-12-13 {Q12, O25, J32} -->
 - E4 (assumed) the rule reads git and prints; it writes no file and no commit.
   <!-- ail id: E4 -->

@@ -18,9 +18,13 @@ Record before 2026-12-18: (induced, from `record.ts`)
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q230 O354)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q230 O354` is named from the dated record: Council 2026-12-09 (record entry of this statement). Updated through the command: removed sdd.from Q230 O354; added sdd.decided-by Council 2026-12-09 Q230; added sdd.decided-by Council 2026-12-09 O354.
+
 ## UC4.2
 
 Record before 2026-12-18: (directed, the Council 2026-12-13, Q214 O11; revised by the Council 2026-12-14, Q27 O77, parent R278)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q214 O11`, `Q27 O77` is named from the dated record: Council 2026-12-13 (record entry of this statement), Council 2026-12-14 (record entry of this statement). Updated through the command: removed sdd.from Q214 O11; removed sdd.from Q27 O77; added sdd.decided-by Council 2026-12-13 Q214; added sdd.decided-by Council 2026-12-13 O11; added sdd.decided-by Council 2026-12-14 Q27; added sdd.decided-by Council 2026-12-14 O77.
 
 ## E1
 
@@ -128,9 +132,13 @@ Record before 2026-12-18: (assumed)
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q230 O354; the columns assumed; revised by the Council 2026-12-13, Q214 O11, parent K14, R238, R247, R249; was: the columns were `Spec | Sections | Date | Commit | Inputs`, with no judge; revised by the Council 2026-12-14, Q27 O77, parent R278)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q230 O354`, `Q214 O11` is named from the dated record: Council 2026-12-09 (record entry of this statement), Council 2026-12-13 (record entry of this statement). Updated through the command: removed sdd.from Q230 O354; removed sdd.from Q214 O11; added sdd.decided-by Council 2026-12-09 Q230; added sdd.decided-by Council 2026-12-09 O354; added sdd.decided-by Council 2026-12-13 Q214; added sdd.decided-by Council 2026-12-13 O11.
+
 ## E27
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q230 O354)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q230 O354` is named from the dated record: Council 2026-12-09 (record entry of this statement). Updated through the command: removed sdd.from Q230 O354; added sdd.decided-by Council 2026-12-09 Q230; added sdd.decided-by Council 2026-12-09 O354.
 
 ## E28
 
@@ -143,3 +151,5 @@ Record before 2026-12-18: (assumed, from parent R238; a bug found 2026-12-13: a 
 ## E30
 
 Record before 2026-12-18: (directed, the Council 2026-12-13, Q214 O11, parent R247; revised by the Council 2026-12-14, Q27 O77, parent R278)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q214 O11`, `Q27 O77` is named from the dated record: Council 2026-12-13 (record entry of this statement), Council 2026-12-14 (record entry of this statement). Updated through the command: removed sdd.from Q214 O11; removed sdd.from Q27 O77; added sdd.decided-by Council 2026-12-13 Q214; added sdd.decided-by Council 2026-12-13 O11; added sdd.decided-by Council 2026-12-14 Q27; added sdd.decided-by Council 2026-12-14 O77.

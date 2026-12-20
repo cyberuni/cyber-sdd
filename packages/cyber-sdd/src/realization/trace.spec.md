@@ -3,6 +3,8 @@ implements:
   - ../../.agents/spec/README.md
 tests:
   - trace.test.ts
+sources:
+  cyber-sdd: https://github.com/cyberuni/cyber-sdd
 metadata:
   ail: "1.0"
 ---
@@ -27,7 +29,7 @@ edges stays with that check (`check.spec.md`).
 - A3 (directed) `code-controller`'s Write, which runs it over the
   feature it wrote a realization for, before it returns, and fixes each problem it lists (`code-controller.spec.md`
   E133), so the rule holds in any repository that uses SDD.
-  <!-- ail id: A3; sdd.from: Q32 O79, parent R254 -->
+  <!-- ail id: A3; sdd.from: parent R254; sdd.decided-by: Council 2026-12-14 {Q32, O79} -->
 
 ## Use cases
 
@@ -79,21 +81,21 @@ flowchart TD
   has no realization, whose ID is `R<n>`, that sit under its level-2 heading
   `## Criteria`, down to the next level-2 heading, at any depth of its subsections, and every one is in force, since no statement is kept as retired (cyber-sdd#289 Q125 O315).
   This holds on the spec root, where the criteria sit under both `### UC*` and `### The plugin's use cases`. A statement whose state cannot be read is in force.
-  <!-- ail id: E1; sdd.from: parent R254, Council 2026-12-20, cyber-sdd#289 Q413 O771, cyber-sdd#289 Q402 O747 -->
+  <!-- ail id: E1; sdd.from: parent R254; sdd.decided-by: Council 2026-12-20, cyber-sdd#289 {Q413, O771, Q402, O747} -->
 - E2 (directed) a criterion is graphed when the realization has a section
   `## R<n>`, as `select.spec.md` E12 to E15 read it, holding at least one edge; a section with no edge is no
   graph, as `check.spec.md` E1 says, and is a problem of its own (E10). The bare `R<n>` names a criterion of the design
   spec the realization's front matter declares in `implements:`, under any key that follows the key rule, as
   `spec-integrity: ./README.md` or `spec: ./README.md`, a file beside it (the first entry that names one, when it holds
   several); a realization with no such front matter is a file the form rejects (E5).
-  <!-- ail id: E2; sdd.from: D7, Council 2026-12-20, cyber-sdd#289 Q413 O771, cyber-sdd#289 Q402 O747 -->
+  <!-- ail id: E2; sdd.decided-by: Council 2026-12-14 D7, Council 2026-12-20, cyber-sdd#289 {Q413, O771, Q402, O747} -->
 - E3 (directed) the list of untraced criteria is
   the section `## Untraced` of the realization, down to the next level-2 heading or the end of the file. It holds blank
   lines and entry lines only, each entry `- R<n>` naming one criterion of the design spec the front matter declares (E2),
   with nothing after it. Any other line in it, such as an entry written `- <feature>#R<n>`, or an entry that appears
   twice is a line the form rejects (E5). A realization with no `## Untraced` section lists no criterion. Prose about the list goes in
   the file's opening prose, before the first section. `select.mjs` reads no line of it (`select.spec.md` E16).
-  <!-- ail id: E3; sdd.from: parent R254, Council 2026-12-20, cyber-sdd#289 Q413 O771, cyber-sdd#289 Q402 O747 -->
+  <!-- ail id: E3; sdd.from: parent R254; sdd.decided-by: Council 2026-12-20, cyber-sdd#289 {Q413, O771, Q402, O747} -->
 - E4 (directed) a criterion in force that is neither graphed nor listed is a problem naming the
   criterion.
   <!-- ail id: E4; sdd.from: parent R254 -->
@@ -101,7 +103,7 @@ flowchart TD
   `select.spec.md`'s grammar or E3 rejects, is one problem naming the file and the first malformed line, and nothing
   else in that spec is checked against files that cannot be read. A realization that does not exist is read as an
   empty one: it graphs and lists nothing, so each criterion in force is unlisted (E4).
-  <!-- ail id: E5; sdd.from: D8 -->
+  <!-- ail id: E5; sdd.decided-by: Council 2026-12-14 D8 -->
 - E6 (directed) a section or an entry that names a criterion that is not in force, one the spec
   does not hold, is a problem naming the line.
   <!-- ail id: E6; sdd.from: parent R254 -->
@@ -115,13 +117,13 @@ flowchart TD
 - E9 (directed) a key that is not a feature key,
   lowercase letters, digits, and hyphens such as `parent`, or more than one key, is a usage error (exit 2) that prints
   nothing.
-  <!-- ail id: E9; sdd.from: D8, `check.spec.md` E9 -->
+  <!-- ail id: E9; sdd.from: `check.spec.md` E9; sdd.decided-by: Council 2026-12-14 D8 -->
 - E10 (directed) a section `## R<n>` that holds no edge is a problem naming its
   line, since a collaboration graph has at least one edge, whether or not the criterion is also listed; E4 and E6 judge
   the criterion it names as they would without the section.
-  <!-- ail id: E10; sdd.from: D7, Council 2026-12-20, cyber-sdd#289 Q413 O771, cyber-sdd#289 Q402 O747 -->
+  <!-- ail id: E10; sdd.decided-by: Council 2026-12-14 D7, Council 2026-12-20, cyber-sdd#289 {Q413, O771, Q402, O747} -->
 - E11 (directed) with no key, the check runs over every design spec under `.agents/spec/`:
   `parent` when the spec root holds a `README.md` or a `realization.md`, then each folder under it that holds either,
   each against its own realization. It lists each spec's result, as `{ ok, traces }`, and fails when any spec has a
   problem; a spec with no criteria and no realization passes, as nothing is in force and nothing is named.
-  <!-- ail id: E11; sdd.from: D8 -->
+  <!-- ail id: E11; sdd.decided-by: Council 2026-12-14 D8 -->

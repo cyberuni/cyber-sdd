@@ -25,7 +25,7 @@ criteria in its vitest tests (parent R194). A row the Council gave, `declined` o
   <!-- ail id: A2; sdd.from: src/verdicts/read.ts -->
 - A3 (assumed) `sdd`, the interpreter, which reads whether a spec's readiness record stands before
   the lookup.
-  <!-- ail id: A3; sdd.from: Q227 O353 -->
+  <!-- ail id: A3; sdd.decided-by: Council 2026-12-09 {Q227, O353} -->
 
 ## Use cases
 
@@ -123,31 +123,31 @@ flowchart TD
   is `declined` or `known-issue` is decided by its criterion's own statement alone: the `Inputs` entry
   `<spec file>#<ID>` for that criterion. No other input is read, so a change to its code, its check, or any other input
   does not stale it.
-  <!-- ail id: E9; sdd.from: Q168 O190, parent R215, code-controller.spec.md E57, code-controller.spec.md E58, code-controller.spec.md E115 -->
+  <!-- ail id: E9; sdd.from: parent R215, code-controller.spec.md E57, code-controller.spec.md E58, code-controller.spec.md E115; sdd.decided-by: Council 2026-12-08 {Q168, O190} -->
 - E10 (directed) while that statement hashes as recorded, the row
   stands: `stale` is false, and the output says the row stands.
-  <!-- ail id: E10; sdd.from: Q168 O190, parent R215 -->
+  <!-- ail id: E10; sdd.from: parent R215; sdd.decided-by: Council 2026-12-08 {Q168, O190} -->
 - E11 (directed) when that statement hashes differently, the row
   no longer stands: `stale` is true, `changed` names the statement entry, and the output says its statement changed, so
   the caller asks the Council again.
-  <!-- ail id: E11; sdd.from: Q168 O190, parent R215 -->
+  <!-- ail id: E11; sdd.from: parent R215; sdd.decided-by: Council 2026-12-08 {Q168, O190} -->
 - E12 (assumed) a row with no part entry for its criterion is decided conservatively: a change to a whole Markdown
   file it hashed, taken to be its spec file, counts as a statement change (E11); a row that hashes neither a part nor a
   Markdown file, or records no hashes, does not stand, and `unknown` is true.
   <!-- ail id: E12 -->
 - E13 (directed) a readiness row stands while the spec's statements hash as
   recorded, whatever commits came since, and the reply says the spec is ready.
-  <!-- ail id: E13; sdd.from: Q227 O353 -->
+  <!-- ail id: E13; sdd.decided-by: Council 2026-12-09 {Q227, O353} -->
 - E14 (assumed) a spec with no record, or with no readiness row in it, has no standing record: it reads
   as stale, not as an error, and the reply says to check readiness.
-  <!-- ail id: E14; sdd.from: Q227 O353 -->
+  <!-- ail id: E14; sdd.decided-by: Council 2026-12-09 {Q227, O353} -->
 - E15 (directed) a readiness row is stale when the spec's statements hash
   differently, and the reply says to check readiness.
-  <!-- ail id: E15; sdd.from: Q227 O353 -->
+  <!-- ail id: E15; sdd.decided-by: Council 2026-12-09 {Q227, O353} -->
 - E16 (directed) a readiness row that records no spec judge's pass does not stand: `stale` is true, `judged` is false,
   and the reply says to have the spec judged. A `Judge` cell that is empty or reads `self-judged` records no judge's
   pass, since a judge always runs on a subagent.
-  <!-- ail id: E16; sdd.from: Q214 O11, parent K14, parent R238, parent R247, Q27 O77, parent R278 -->
+  <!-- ail id: E16; sdd.from: parent K14, parent R238, parent R247, parent R278; sdd.decided-by: Council 2026-12-13 {Q214, O11}, Council 2026-12-14 {Q27, O77} -->
 - E17 (assumed) the spec named by `--spec` and the row's paths are read from the record's folder, so the
   row is found, and its hashes compared, from whatever folder the command runs in.
   <!-- ail id: E17; sdd.from: E13 -->

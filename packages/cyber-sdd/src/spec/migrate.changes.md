@@ -6,6 +6,8 @@ The record of the statements of `migrate.spec.md` (parent R292).
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q67 O185)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q67 O185; added sdd.decided-by cyber-sdd#289 Q67; added sdd.decided-by cyber-sdd#289 O185.
+
 ## A2
 
 Record before 2026-12-18: (induced, from parent R283)
@@ -30,41 +32,61 @@ Record before 2026-12-18: (assumed, from parent R283)
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q67 O185, parent R283)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q67 O185; added sdd.decided-by cyber-sdd#289 Q67; added sdd.decided-by cyber-sdd#289 O185.
+
 ## E2
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q67 O185, revised by the Council 2026-12-18, cyber-sdd#289 Q102 O258, cyber-sdd#289 Q116 O292, parent R283)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q67 O185; removed sdd.from cyber-sdd#289 Q102 O258; removed sdd.from cyber-sdd#289 Q116 O292; added sdd.decided-by cyber-sdd#289 Q67; added sdd.decided-by cyber-sdd#289 O185; added sdd.decided-by cyber-sdd#289 Q102; added sdd.decided-by cyber-sdd#289 O258; added sdd.decided-by cyber-sdd#289 Q116; added sdd.decided-by cyber-sdd#289 O292.
 
 ## E3
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q67 O185, parent R283)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q67 O185; added sdd.decided-by cyber-sdd#289 Q67; added sdd.decided-by cyber-sdd#289 O185.
+
 ## E4
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q65 O189, cyber-sdd#289 Q64 O178, parent R279, R280, revised by the agent, cyber-sdd#289 round 5 J251)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q65 O189; removed sdd.from cyber-sdd#289 Q64 O178; removed sdd.from cyber-sdd#289 J251; added sdd.decided-by cyber-sdd#289 Q65; added sdd.decided-by cyber-sdd#289 O189; added sdd.decided-by cyber-sdd#289 Q64; added sdd.decided-by cyber-sdd#289 O178; added sdd.decided-by cyber-sdd#289 J251.
 
 ## E5
 
 Record before 2026-12-18: (directed, the Council, revised by the Council 2026-12-18, cyber-sdd#289 Q102 O258, cyber-sdd#289 Q103 O261, cyber-sdd#289 F54, cyber-sdd#289 Q71 P24, cyber-sdd#289 Q72 O197, revised by the Council 2026-12-17, cyber-sdd#289 Q96 O243, revised by the Council 2026-12-17, cyber-sdd#289 Q99 O252, revised by the agent, cyber-sdd#289 round 8 J272, parent R287)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q102 O258; removed sdd.from cyber-sdd#289 Q103 O261; removed sdd.from cyber-sdd#289 F54; removed sdd.from cyber-sdd#289 Q71 P24; removed sdd.from cyber-sdd#289 Q72 O197; removed sdd.from cyber-sdd#289 Q96 O243; removed sdd.from cyber-sdd#289 Q99 O252; removed sdd.from cyber-sdd#289 J272; added sdd.decided-by cyber-sdd#289 Q102; added sdd.decided-by cyber-sdd#289 O258; added sdd.decided-by cyber-sdd#289 Q103; added sdd.decided-by cyber-sdd#289 O261; added sdd.decided-by cyber-sdd#289 F54; added sdd.decided-by cyber-sdd#289 Q71; added sdd.decided-by cyber-sdd#289 P24; added sdd.decided-by cyber-sdd#289 Q72; added sdd.decided-by cyber-sdd#289 O197; added sdd.decided-by cyber-sdd#289 Q96; added sdd.decided-by cyber-sdd#289 O243; added sdd.decided-by cyber-sdd#289 Q99; added sdd.decided-by cyber-sdd#289 O252; added sdd.decided-by cyber-sdd#289 J272.
+
 ## E6
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q71 P24, cyber-sdd#289 Q89 O222, parent R287)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q71 P24; removed sdd.from cyber-sdd#289 Q89 O222; added sdd.decided-by cyber-sdd#289 Q71; added sdd.decided-by cyber-sdd#289 P24; added sdd.decided-by cyber-sdd#289 Q89; added sdd.decided-by cyber-sdd#289 O222.
 
 ## E7
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q71 P24, revised by the Council 2026-12-18, cyber-sdd#289 Q102 O258, cyber-sdd#289 F51, cyber-sdd#289 F55, parent R287)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q71 P24; removed sdd.from cyber-sdd#289 Q102 O258; removed sdd.from cyber-sdd#289 F51; removed sdd.from cyber-sdd#289 F55; added sdd.decided-by cyber-sdd#289 Q71; added sdd.decided-by cyber-sdd#289 P24; added sdd.decided-by cyber-sdd#289 Q102; added sdd.decided-by cyber-sdd#289 O258; added sdd.decided-by cyber-sdd#289 F51; added sdd.decided-by cyber-sdd#289 F55.
+
 ## E8
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q64 O178, parent R280)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q64 O178; added sdd.decided-by cyber-sdd#289 Q64; added sdd.decided-by cyber-sdd#289 O178.
 
 ## E9
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q70 O195, revised by the Council 2026-12-18, cyber-sdd#289 Q105 O265, parent R286)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q70 O195; removed sdd.from cyber-sdd#289 Q105 O265; added sdd.decided-by cyber-sdd#289 Q70; added sdd.decided-by cyber-sdd#289 O195; added sdd.decided-by cyber-sdd#289 Q105; added sdd.decided-by cyber-sdd#289 O265.
+
 ## E10
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q125 O315, parent R282, R283)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q125 O315; added sdd.decided-by cyber-sdd#289 Q125; added sdd.decided-by cyber-sdd#289 O315.
 
 ## E11
 
@@ -72,9 +94,13 @@ Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q73 O202, cyber-
 
 Revised at revision 3 of cyber-sdd#289 (the Oracle's reconcile finding on `check:trace`, and parent F60): a colon opens a reason only when a space or the end of the text follows it, so `package.json check:trace and src/realization/trace.ts checkTraces` keeps `check:trace` as a name, and the path after it stays a source; `topColon` in `src/spec/migrate.ts` reads it so, and the words of E11 are not changed.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q73 O202; removed sdd.from cyber-sdd#289 Q89 O222; added sdd.decided-by cyber-sdd#289 Q73; added sdd.decided-by cyber-sdd#289 O202; added sdd.decided-by cyber-sdd#289 Q89; added sdd.decided-by cyber-sdd#289 O222.
+
 ## E13
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 P25, parent R289)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 P25; added sdd.decided-by cyber-sdd#289 P25.
 
 ## E14
 
@@ -82,9 +108,13 @@ Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q68 O188, parent
 
 Revised by agent, from Council's words 2026-12-18 on cyber-sdd#289 Q133, option O334: "revise R284 to opt such files in with `metadata.ail` front matter", and parent R301. The statement put the comment before the first heading in every file, which `instruction check` of cyber-agentkit does not read in a file with front matter. Now a file with front matter takes `metadata.ail: "1.0"` and loses the comment, and the comment stays the form of a file without front matter. `cyber-sdd#289 Q133 O334` and `parent R301` added to `sdd.from`.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q68 O188; removed sdd.from cyber-sdd#289 Q133 O334; added sdd.decided-by cyber-sdd#289 Q68; added sdd.decided-by cyber-sdd#289 O188; added sdd.decided-by cyber-sdd#289 Q133; added sdd.decided-by cyber-sdd#289 O334.
+
 ## E15
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q69 O192, parent R285)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q69 O192; added sdd.decided-by cyber-sdd#289 Q69; added sdd.decided-by cyber-sdd#289 O192.
 
 ## E16
 
@@ -102,17 +132,25 @@ Record before 2026-12-18: (assumed, from parent R283)
 
 Record before 2026-12-18: (directed, the Council 2026-12-17, cyber-sdd#289 Q67 O185, cyber-sdd#289 Q74 O203, revised by the Council 2026-12-18, cyber-sdd#289 F52, parent R283, R199)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q67 O185; removed sdd.from cyber-sdd#289 Q74 O203; removed sdd.from cyber-sdd#289 F52; added sdd.decided-by cyber-sdd#289 Q67; added sdd.decided-by cyber-sdd#289 O185; added sdd.decided-by cyber-sdd#289 Q74; added sdd.decided-by cyber-sdd#289 O203; added sdd.decided-by cyber-sdd#289 F52.
+
 ## E20
 
 Record before 2026-12-18: (directed, the Council 2026-12-17, cyber-sdd#289 Q67 O185, parent R283)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q67 O185; added sdd.decided-by cyber-sdd#289 Q67; added sdd.decided-by cyber-sdd#289 O185.
 
 ## E21
 
 Record before 2026-12-18: (directed, the Council 2026-12-17, cyber-sdd#289 Q67 O185, parent R283, R199)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q67 O185; added sdd.decided-by cyber-sdd#289 Q67; added sdd.decided-by cyber-sdd#289 O185.
+
 ## E22
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q125 O315, parent R282)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q125 O315; added sdd.decided-by cyber-sdd#289 Q125; added sdd.decided-by cyber-sdd#289 O315.
 
 ## E23
 
@@ -122,9 +160,13 @@ Record before 2026-12-18: (assumed, from parent R283)
 
 Record before 2026-12-18: (directed, the Council 2026-12-17, cyber-sdd#289 Q89 O222, parent R292, R287, R288, revised by the agent, cyber-sdd#289 round 5 J249)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q89 O222; removed sdd.from cyber-sdd#289 J249; added sdd.decided-by cyber-sdd#289 Q89; added sdd.decided-by cyber-sdd#289 O222; added sdd.decided-by cyber-sdd#289 J249.
+
 ## E25
 
 Record before 2026-12-18: (directed, the Council 2026-12-17, cyber-sdd#289 Q89 O222, parent R292, R283, `statement.spec.md` E13)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q89 O222; added sdd.decided-by cyber-sdd#289 Q89; added sdd.decided-by cyber-sdd#289 O222.
 
 ## E26
 
@@ -133,6 +175,8 @@ Record before 2026-12-18: (directed, the Council 2026-12-17, cyber-sdd#289 Q93 O
 Revised by agent, from Council's words 2026-12-18 on cyber-sdd#289 Q133, option O334: "revise R284 to opt such files in with `metadata.ail` front matter", and parent R301. The migration commit was the first to hold the comment before the first heading; it is now the first to hold either form, the comment or `metadata.ail: "1.0"` in the front matter, in a file E1 rewrites. `cyber-sdd#289 Q133 O334` and `parent R301` added to `sdd.from`.
 
 Revised by agent, from the gate judge's architect finding on cyber-sdd#289: the statement restated `record.spec.md` E3, which holds the rule for finding the migration commit. It now names that statement and keeps the rule only there; the meaning is unchanged. `` `record.spec.md` E3 `` added to `sdd.from`.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q93 O238; removed sdd.from cyber-sdd#289 J250; removed sdd.from cyber-sdd#289 Q133 O334; added sdd.decided-by cyber-sdd#289 Q93; added sdd.decided-by cyber-sdd#289 O238; added sdd.decided-by cyber-sdd#289 J250; added sdd.decided-by cyber-sdd#289 Q133; added sdd.decided-by cyber-sdd#289 O334.
 
 ## E27
 
@@ -144,33 +188,49 @@ Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q109 O273, cyber
 
 Revised by agent, from the Council's decision cyber-sdd#289 Q143 O357: "Restore, bare R → parent R". The first migration kept a bare `R<n>` of a functional spec bare, and when the spec did not define it, the item did not resolve and an agent mapped it to the design spec's path, or to nothing. A bare `R<n>` that a functional spec does not define is now the parent's, written `parent R<n>` when the parent defines it, and dropped by E22 when the run removes it there; one the parent does not define is left out, as E32 says.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `J277` is named from the dated record: cyber-sdd#289 (record entry of this statement). Updated through the command: removed sdd.from cyber-sdd#289 Q109 O273; removed sdd.from cyber-sdd#289 Q116 O292; removed sdd.from J277; removed sdd.from cyber-sdd#289 Q143 O357; added sdd.decided-by cyber-sdd#289 Q109; added sdd.decided-by cyber-sdd#289 O273; added sdd.decided-by cyber-sdd#289 Q116; added sdd.decided-by cyber-sdd#289 O292; added sdd.decided-by cyber-sdd#289 J277; added sdd.decided-by cyber-sdd#289 Q143; added sdd.decided-by cyber-sdd#289 O357.
+
 ## E29
 
 Record before 2026-12-18: (directed, the Council 2026-12-18, cyber-sdd#289 Q123 O311, parent R199, R292)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q123 O311; added sdd.decided-by cyber-sdd#289 Q123; added sdd.decided-by cyber-sdd#289 O311.
 
 ## E30
 
 Record before 2026-12-18: (directed, the Council 2026-12-18, cyber-sdd#289 Q123 O311, parent R283)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q123 O311; added sdd.decided-by cyber-sdd#289 Q123; added sdd.decided-by cyber-sdd#289 O311.
+
 ## E31
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q120 O304, cyber-sdd#289 Q121 O307, cyber-sdd#289 Q126 O317, parent R283) Folded from its text: (approved, directed, tentative, induced, assumed, parent K2).
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q120 O304; removed sdd.from cyber-sdd#289 Q121 O307; removed sdd.from cyber-sdd#289 Q126 O317; added sdd.decided-by cyber-sdd#289 Q120; added sdd.decided-by cyber-sdd#289 O304; added sdd.decided-by cyber-sdd#289 Q121; added sdd.decided-by cyber-sdd#289 O307; added sdd.decided-by cyber-sdd#289 Q126; added sdd.decided-by cyber-sdd#289 O317.
 
 ## E32
 
 Record before 2026-12-18: (directed, the Council 2026-12-18, cyber-sdd#289 Q113 O285, cyber-sdd#289 Q116 O292, parent R295)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q113 O285; removed sdd.from cyber-sdd#289 Q116 O292; added sdd.decided-by cyber-sdd#289 Q113; added sdd.decided-by cyber-sdd#289 O285; added sdd.decided-by cyber-sdd#289 Q116; added sdd.decided-by cyber-sdd#289 O292.
+
 ## E33
 
 Record before 2026-12-18: (directed, the Council 2026-12-18, cyber-sdd#289 Q113 O285, cyber-sdd#289 Q114 O288, cyber-sdd#289 Q116 O292, parent R283, R287)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q113 O285; removed sdd.from cyber-sdd#289 Q114 O288; removed sdd.from cyber-sdd#289 Q116 O292; added sdd.decided-by cyber-sdd#289 Q113; added sdd.decided-by cyber-sdd#289 O285; added sdd.decided-by cyber-sdd#289 Q114; added sdd.decided-by cyber-sdd#289 O288; added sdd.decided-by cyber-sdd#289 Q116; added sdd.decided-by cyber-sdd#289 O292.
 
 ## E34
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q110 O276, parent R287)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q110 O276; added sdd.decided-by cyber-sdd#289 Q110; added sdd.decided-by cyber-sdd#289 O276.
+
 ## E35
 
 Placed by the agent when the review of the first migration found that Q120 O304: the heading takes its state from its field bullets, and its sources from them too (cyber-sdd#289 F83, the Council's brief of 2026-12-18).
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q120 O304; added sdd.decided-by cyber-sdd#289 Q120; added sdd.decided-by cyber-sdd#289 O304.
 
 ## E36
 
@@ -178,9 +238,13 @@ Placed by the agent when the review of the first migration found that Q121 O307:
 
 Revised at revision 3 of cyber-sdd#289 (the Oracle's reconcile finding on sources in visible text, parent R280): the words held two sources, `, cyber-sdd#289 Q121 O307` after `E31` and `(parent K5)` after `is induced`. Both are in `sdd.from` already, so the words no longer carry them, and `(E31)` stays as the reference to the statement that gives the state.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q121 O307; added sdd.decided-by cyber-sdd#289 Q121; added sdd.decided-by cyber-sdd#289 O307.
+
 ## E37
 
 Placed by the agent when the review of the first migration found that F83: `ail` reads an item annotation as the last line of the item (cyber-sdd#289 F83, the Council's brief of 2026-12-18).
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F83; added sdd.decided-by cyber-sdd#289 F83.
 
 ## E38
 
@@ -189,3 +253,5 @@ Placed by the agent, induced from `src/spec/migrate.ts`, the `head` of a rewritt
 ## E39
 
 Source: spec-integrity R345, R384, R397 (approved by the Council), unit 6 of its build. Induced from `src/spec/migrate.ts`, which now writes through `src/spec/write.ts`, with its test `E39`. The test `E22` changed its fixture: its second statement served itself, which the migration carried through and the write step now refuses.
+
+The reference lists were formatted through the command (src/spec/migrate.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R345 was gathered into ../../.agents/spec/spec-integrity/README.md#{R345, R384, R397}; sdd.from ../../.agents/spec/spec-integrity/README.md#R384 was gathered into ../../.agents/spec/spec-integrity/README.md#{R345, R384, R397}; sdd.from ../../.agents/spec/spec-integrity/README.md#R397 was gathered into ../../.agents/spec/spec-integrity/README.md#{R345, R384, R397}.

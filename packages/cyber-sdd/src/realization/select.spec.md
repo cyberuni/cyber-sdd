@@ -6,6 +6,8 @@ tests:
   - parse.test.ts
   - select.test.ts
   - ../skill-scripts/code/select.test.ts
+sources:
+  cyber-sdd: https://github.com/cyberuni/cyber-sdd
 metadata:
   ail: "1.0"
 ---
@@ -93,7 +95,7 @@ flowchart TD
 - E1 (directed) a reference is `implement#R1,R2`, as the Ask writes it
   (`implement#R1, R2?` reaches the script as `implement#R1,` and `R2?`), and a bare `R2` belongs to the feature before it.
   The key joining a criterion to its realization is the citation ID, never free text.
-  <!-- ail id: E1; sdd.from: Q135 D10, parent R195 -->
+  <!-- ail id: E1; sdd.from: parent R195; sdd.decided-by: Council 2026-12-03 {Q135, D10} -->
 - E2 (induced) a token that is not a reference, such as free text or a bare ID with no feature before it, is a usage
   error, and the script prints nothing.
   <!-- ail id: E2; sdd.from: src/realization/select.ts -->
@@ -126,7 +128,7 @@ flowchart TD
   and a note. An edge may instead end its callee in `integration test `<file>` `<title>`.`, which carries that test
   and cites no piece; the test is listed as an `integration` test with the ID `<file>#<title>`. The annotation of `statement.spec.md` E14
   follows the line: its `id` is the edge's ID and its `sdd.from` holds the edge's sources.
-  <!-- ail id: E12; sdd.from: Q135 D14, parent R199, cyber-sdd#289 Q69 O192, cyber-sdd#304 Q11 O30, parent R285 -->
+  <!-- ail id: E12; sdd.from: parent R199, parent R285; sdd.decided-by: Council 2026-12-03 {Q135, D14}, cyber-sdd#289 {Q69, O192}, cyber-sdd#304 {Q11, O30} -->
 - E13 (directed) a line in a section that is not an edge line or the annotation under one is an error naming the file and
   line, and so is an edge line with no annotation or with one that `statement.spec.md` refuses; the script never skips it.
   <!-- ail id: E13; sdd.from: parent R199, parent R184, parent R285 -->
@@ -139,13 +141,13 @@ flowchart TD
   as `<feature>#R<n>`, the feature being the folder that holds the file. A realization with no such front matter, a
   `##` heading that is neither `R<n>` nor `Untraced`, such as `<feature>#R<n>`, or a section that appears twice, is an
   error.
-  <!-- ail id: E15; sdd.from: src/realization/select.ts, Council 2026-12-20, cyber-sdd#289 Q413 O771, cyber-sdd#289 Q402 O747 -->
+  <!-- ail id: E15; sdd.from: src/realization/select.ts; sdd.decided-by: Council 2026-12-20, cyber-sdd#289 {Q413, O771, Q402, O747} -->
 - E16 (induced) the prose before the first section, and under `## Untraced`, is not parsed.
   <!-- ail id: E16; sdd.from: src/realization/select.ts -->
 - E17 (assumed) the key `parent` names the spec root's own criteria, as `parent#R6`: its realization is
   `.agents/spec/realization.md`, read with every feature's, and an edge's cite in it stands on a path resolved from
   `.agents/spec/`.
-  <!-- ail id: E17; sdd.from: Q226 O346 -->
+  <!-- ail id: E17; sdd.decided-by: Council 2026-12-09 {Q226, O346} -->
 - E18 (directed) `--touches` prints only the criterion refs and the
   unmatched files; the edges and what matched each (`via`) are printed only with `--edges`.
-  <!-- ail id: E18; sdd.from: F152, code-controller.spec.md E77 -->
+  <!-- ail id: E18; sdd.from: code-controller.spec.md E77; sdd.decided-by: Council 2026-12-09 F152 -->

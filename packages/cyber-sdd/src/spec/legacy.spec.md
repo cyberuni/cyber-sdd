@@ -4,6 +4,8 @@ implements:
   - ../../skills/spec-controller/spec-controller.spec.md
 tests:
   - legacy.test.ts
+sources:
+  cyber-sdd: https://github.com/cyberuni/cyber-sdd
 metadata:
   ail: "1.0"
 ---
@@ -40,7 +42,7 @@ flowchart TD
 ```
 
 - E1 (induced) a decision or a finding ID, a commit hash that is not all digits, an issue or pull request reference, a URL, and `Council <date>` resolve by their form, with nothing fetched; an empty item has the reason that it is empty.
-  <!-- ail id: E1; sdd.from: src/spec/legacy.ts, parent R295, cyber-sdd#289 O3 -->
+  <!-- ail id: E1; sdd.from: src/spec/legacy.ts, parent R295; sdd.decided-by: cyber-sdd#289 O3 -->
 - E2 (induced) a statement ID resolves when the spec, its parent, or its children define it, a wildcard such as `UC*` when any ID of that prefix is defined there, and `R1 to R3` when both ends resolve; a functional spec's family holds the design specs it implements, read from CRLF front matter too; any other has the reason that it is no item of the spec, its parent, or its children.
   <!-- ail id: E2; sdd.from: src/spec/legacy.ts, parent R295 -->
 - E3 (induced) an ID qualified by `parent`, a path, a file name, or the name of a spec resolves when that spec or file defines it, the qualifier matching whole path parts; a qualifier that names no spec or file, and an ID that file does not define, each have a reason.

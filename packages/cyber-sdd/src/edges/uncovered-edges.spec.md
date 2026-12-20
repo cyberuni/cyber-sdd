@@ -100,11 +100,11 @@ flowchart TD
   <!-- ail id: E5 -->
 - E6 (induced) an eval case covers the edges its `edges` field names, in any
   list of cases of the evals file (`trigger`, `outcome`, or another).
-  <!-- ail id: E6; sdd.from: src/edges/coverage.ts, parent R167, Q169 O191; sdd.why: an eval case is not the only coverage of a functional spec's edge, see E15 -->
+  <!-- ail id: E6; sdd.from: src/edges/coverage.ts, parent R167; sdd.decided-by: Council 2026-12-08 {Q169, O191}; sdd.why: an eval case is not the only coverage of a functional spec's edge, see E15 -->
 - E7 (induced) a vitest test whose title starts with an edge ID and a colon (`E4: ...`) covers that edge of a piece spec,
   so a piece spec's tests are its coverage source, and it covers no edge of a functional spec: the piece-spec test does
   not count a title that starts with a spec's name.
-  <!-- ail id: E7; sdd.from: src/edges/coverage.ts, src/edges/piece-spec.test.ts, parent R194, Q169 O191 -->
+  <!-- ail id: E7; sdd.from: src/edges/coverage.ts, src/edges/piece-spec.test.ts, parent R194; sdd.decided-by: Council 2026-12-08 {Q169, O191} -->
 - E8 (assumed) a declared edge no case or test names is uncovered.
   <!-- ail id: E8 -->
 - E9 (assumed) an edge a case or test names that the graph does not declare is
@@ -130,10 +130,10 @@ flowchart TD
   functional spec when the test decides exactly what the edge says. Its title starts with the spec's name (the spec
   file's base name, so `spec-controller.spec.md` is `spec-controller`), a space, an edge ID, and a colon (`spec-controller E57: ...`), and it covers
   that edge of that spec. An edge such a title names that the spec does not declare is unknown, by E9.
-  <!-- ail id: E15; sdd.from: Q169 O191, O79, parent R214 -->
+  <!-- ail id: E15; sdd.from: parent R214; sdd.decided-by: Council 2026-12-08 {Q169, O191, O79} -->
 - E16 (assumed) a title that starts with a name no checked spec has is ignored, since it is taken to be some other
   statement, not a coverage claim.
   <!-- ail id: E16 -->
 - E17 (directed) the script reads every `*.test.ts` file under `src/` of the
   current directory, at any depth, as a source of those titles, alongside the eval cases.
-  <!-- ail id: E17; sdd.from: Q169 O191 -->
+  <!-- ail id: E17; sdd.decided-by: Council 2026-12-08 {Q169, O191} -->

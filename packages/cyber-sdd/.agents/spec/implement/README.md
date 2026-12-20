@@ -4,7 +4,7 @@
 
 (assumed) A spec that is ready (parent K14) is carried into the code and tests that realize it, with the least input from the
 Council.
-  <!-- ail sdd.from: parent R222, parent R231, parent R232, Q226 O346, Q230 O354 -->
+  <!-- ail sdd.from: parent R222, parent R231, parent R232; sdd.decided-by: Council 2026-12-09 {Q226, O346, Q230, O354} -->
 
 Terms K1 to K14 are in the parent, [SDD](../README.md), and hold here, with its goals, non-goals, and actors A1 and A4.
 
@@ -14,7 +14,7 @@ Terms K1 to K14 are in the parent, [SDD](../README.md), and hold here, with its 
 by name once the spec set it reads is ready (parent K14, R231, R232), and it routes the change between the
 controllers `spec-controller` and `code-controller`: down from the spec's criteria to the code and tests, and up from code that changed to
 the statements `spec-controller` places as induced (parent R228). It runs the Oracle (parent R230). It never writes its inputs.
-  <!-- ail sdd.from: Q226 O346, Q230 O354 -->
+  <!-- ail sdd.decided-by: Council 2026-12-09 {Q226, O346, Q230, O354} -->
 
 The plugin's use cases, which this spec held until the Council moved them to the parent (the Council 2026-12-09,
 Q226 O346), are realized by the composition of `sdd`, `spec-controller`, `implement-workflow`, and `code-controller`. This spec keeps the workflow's
@@ -47,7 +47,7 @@ A1 and A4 moved to the parent with the plugin's use cases (Q226 O346). Their IDs
   <!-- ail sdd.serves: G9, G10 -->
 - Entry points (assumed) none of its own; the Oracle runs inside the
   `implement-workflow` workflow (R230) across every feature the change touched, and the Architect at each rung it touches (R105).
-  <!-- ail sdd.from: Q219 O321, parent R227, parent R230 -->
+  <!-- ail sdd.from: parent R227, parent R230; sdd.decided-by: Council 2026-12-09 {Q219, O321} -->
 - Inputs (assumed) the change's statements and implementation; what the product is for; the architecture; the
   change's base (R13).
   <!-- ail -->
@@ -70,15 +70,15 @@ here.
 
 - Trigger (directed) a failure is found after the workflow
   handed off, such as a failing CI check.
-  <!-- ail sdd.from: Council 2026-11-29, Q185 O229 -->
+  <!-- ail sdd.from: Q185 O229; sdd.decided-by: Council 2026-11-29 -->
 - Entry points (directed) skill: `/sdd:sdd <prompt>` (primary), a request to fix the failing check.
-  <!-- ail sdd.from: Q177 O211, Q219 O321, parent R227 -->
+  <!-- ail sdd.from: parent R227; sdd.decided-by: Council 2026-12-08 {Q177, O211}, Council 2026-12-09 {Q219, O321} -->
 - Inputs (assumed) the failing check, and the feature it belongs to.
   <!-- ail -->
 - Success (directed) the failure is triaged and fixed
   through SDD, not outside it: the fix is induced into statements and sent up through the spec, so the change is
   complete again.
-  <!-- ail sdd.from: Council 2026-11-29, Q185 O229 -->
+  <!-- ail sdd.from: Q185 O229; sdd.decided-by: Council 2026-11-29 -->
 - Extensions: none yet.
 
 ## What it serves
@@ -86,7 +86,7 @@ here.
 (induced) The workflow carries part of the plugin's use cases. The criteria whose realization has an edge into or out of
 `implement-workflow` are, in the parent: R7, R15, R19, R20, R22 to R27, R30, R35, R36, R38, R40, R54, R77, R78, and R258
 (`R<n>` in [the parent's realization](../realization.md)).
-  <!-- ail sdd.from: .agents/spec/realization.md, Q226 O346, R258, Q12 O25, J32, parent R78 -->
+  <!-- ail sdd.from: .agents/spec/realization.md, R258, parent R78; sdd.decided-by: Council 2026-12-09 {Q226, O346}, Council 2026-12-13 {Q12, O25, J32} -->
 
 ## Criteria
 
@@ -98,10 +98,10 @@ and R71 to R78 moved there with the plugin's use cases (Q226 O346); their IDs ar
 - R100 (induced) when a change touches
   features, the Oracle reviews every feature it touched, across sets (R105), against what the product is for, and a
   conflict with a settled statement goes to the Council. The Oracle writes no verdict (R116).
-  <!-- ail id: R100; sdd.from: UC8, G9, P27 -->
+  <!-- ail id: R100; sdd.from: UC8, G9; sdd.decided-by: Council 2026-11-30 P27 -->
 - R101 (induced) when a change reaches
   a rung (R105), the Architect checks the structure within that rung's set against the architecture.
-  <!-- ail id: R101; sdd.from: UC8, G10, P27 -->
+  <!-- ail id: R101; sdd.from: UC8, G10; sdd.decided-by: Council 2026-11-30 P27 -->
 - R102 (induced) a failure against the purpose or the architecture that was already there
   before the change is reported apart and does not block the gate.
   <!-- ail id: R102; sdd.from: UC8.2, G9, G10, parent R13 -->

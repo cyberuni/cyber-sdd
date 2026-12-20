@@ -3,6 +3,8 @@ implements:
   - ../../.agents/spec/README.md
   - ../../.agents/spec/sdd/README.md
   - ../../.agents/spec/session/README.md
+sources:
+  cyber-sdd: https://github.com/cyberuni/cyber-sdd
 metadata:
   ail: "1.0"
 ---
@@ -17,7 +19,7 @@ It is the one skill through which the Council reaches the workflows and controll
 the answers. It writes no statement, no verdict record, no mark, and no code or test itself, and judges no criterion:
 `spec-controller` and `code-controller` hold the sets, and a workflow, such as `implement-workflow`, carries a change
 between them.
-  <!-- ail sdd.from: Council 2026-12-08, parent R221, Council 2026-12-09, parent R227, parent R216, F45, cyber-sdd#294 -->
+  <!-- ail sdd.from: parent R221, parent R227, parent R216, F45; sdd.decided-by: Council 2026-12-08, Council 2026-12-09, cyber-sdd#294 -->
 
 Its criteria are this skill's eval cases (parent R167), each naming the edges below it covers (parent R169). Each
 edge's legend bullet keeps the state and provenance of the statement it came from. The use cases and edges this skill
@@ -44,7 +46,7 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
   - UC1.1 (induced) The intent overlaps a feature, conflicts with a settled statement, or states no single purpose: the
     Council is asked, and no statement is written; a conflict with a settled statement is held as an open question of
     the spec until the Council answers (E35, E36, E37).
-    <!-- ail id: UC1.1; sdd.from: skills/sdd/SKILL.md, Q231 O357 -->
+    <!-- ail id: UC1.1; sdd.from: skills/sdd/SKILL.md; sdd.decided-by: Council 2026-12-09 {Q231, O357} -->
   - UC1.2 (induced) The result misses the Council's need: the repair goes to the spec first when every criterion passed (E39),
     and runs as an update otherwise (E42).
     <!-- ail id: UC1.2; sdd.from: skills/sdd/SKILL.md -->
@@ -131,7 +133,7 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
 ### UC8 — Author or review a design spec (A1)
 
 - (directed) **Trigger:** the Council asks to write, revise, backfill, review, split, or preview a design spec.
-  <!-- ail sdd.from: Q177 O211 -->
+  <!-- ail sdd.decided-by: Council 2026-12-08 {Q177, O211} -->
 - **Entry node:** `Q` in the request flowchart, then `Sp` in the spec-work flowchart.
 - **Entry points:** `/sdd:sdd <prompt>` (primary).
 - **Inputs:** the feature, spec folder, or source document, and what the Council asks of the spec.
@@ -143,7 +145,7 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
     <!-- ail id: UC8.1; sdd.from: skills/sdd/references/spec.md, F80 -->
   - UC8.2 (directed) `spec-controller` returns a section's open questions: the Council is asked each
     one, and the answers go back to `spec-controller` in the next call (E122, E123).
-    <!-- ail id: UC8.2; sdd.from: Q184 O227, Q219 O321, parent R227 -->
+    <!-- ail id: UC8.2; sdd.from: parent R227; sdd.decided-by: Council 2026-12-08 {Q184, O227}, Council 2026-12-09 {Q219, O321} -->
 
 ### UC14 — Read a request and run the workflows it needs (A1)
 
@@ -167,14 +169,14 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
     touched fails its check, the spec set its readiness (parent K14) after `spec-controller`'s Write, or the implementation set
     its gate after a direct edit of the code (`code-controller`'s Reconcile, then its gate): its findings go to the Council, and
     no workflow runs (E142 to E144).
-    <!-- ail id: UC14.3; sdd.from: Q224 O338, parent R232, Q230 O354, parent R238 -->
+    <!-- ail id: UC14.3; sdd.from: parent R232, parent R238; sdd.decided-by: Council 2026-12-09 {Q224, O338, Q230, O354} -->
   - UC14.4 (directed) Something unknown needs building to find out
     before the spec is ready: a spike outside any workflow, whose findings go to `spec-controller`'s Write (E145).
-    <!-- ail id: UC14.4; sdd.from: Q224 O338, parent R232 -->
+    <!-- ail id: UC14.4; sdd.from: parent R232; sdd.decided-by: Council 2026-12-09 {Q224, O338} -->
   - UC14.5 (directed) The request changes no set, such as one to implement
     criteria already in the spec or to fix a failing check: the spec's readiness is checked only when it has no
     standing readiness record for its current statements, and otherwise the lookup runs at once (E147 to E149).
-    <!-- ail id: UC14.5; sdd.from: Q227 O353, .agents/spec/sdd/README.md R237 -->
+    <!-- ail id: UC14.5; sdd.from: .agents/spec/sdd/README.md R237; sdd.decided-by: Council 2026-12-09 {Q227, O353} -->
 
 UC7, a verb the workflow did not have, is retired: the entry point reads every request as prose and has no verbs to
 lack (the Council 2026-12-09, parent R227). Its ID is not reused.
@@ -192,12 +194,12 @@ flowchart TD
 ```
 
 - E131 (directed) `save` stops work on a feature as the session spec says.
-  <!-- ail id: E131; sdd.from: Council 2026-12-09, parent R227 -->
+  <!-- ail id: E131; sdd.from: parent R227; sdd.decided-by: Council 2026-12-09 -->
 - E132 (directed) `resume` continues saved work as the session spec says.
-  <!-- ail id: E132; sdd.from: Council 2026-12-09, parent R227 -->
+  <!-- ail id: E132; sdd.from: parent R227; sdd.decided-by: Council 2026-12-09 -->
 - E133 (directed) every other request is read as prose. The entry point never
   picks a path by a verb or a keyword in it: create, update, deprecate, and delete are kinds of intent, not commands.
-  <!-- ail id: E133; sdd.from: Council 2026-12-09, parent R227 -->
+  <!-- ail id: E133; sdd.from: parent R227; sdd.decided-by: Council 2026-12-09 -->
 
 ### The request
 
@@ -217,11 +219,11 @@ flowchart TD
   the request and finds the sets it touches by asking each set's controller, `spec-controller` and `code-controller`, with an Ask that
   carries the intent. Spec-only work, which is writing or reviewing a design spec or answering its questions, asks
   `spec-controller` alone and calls `code-controller` not at all.
-  <!-- ail id: E134; sdd.from: Council 2026-12-09, parent R227, Q264 O451 -->
+  <!-- ail id: E134; sdd.from: parent R227; sdd.decided-by: Council 2026-12-09, Council 2026-12-11 {Q264, O451} -->
 - E135 (directed) the workflows to run are found by a lookup over their
   declarations, not by a judgment: `scripts/rules.mjs workflows <set>...` lists the workflows that own or read each
   set (`src/workflows/lookup.spec.md`).
-  <!-- ail id: E135; sdd.from: Council 2026-12-08, parent R221 -->
+  <!-- ail id: E135; sdd.from: parent R221; sdd.decided-by: Council 2026-12-08 -->
 - E136 (assumed) each workflow the lookup lists is loaded by name, `sdd:<workflow>`,
   with the intent and the references to the criteria the controllers returned. It runs in this session, so its
   questions reach the Council through the entry point. A set no workflow declares is raised to the Council as an
@@ -231,7 +233,7 @@ flowchart TD
   `sdd:<workflow>` by default, as `sdd.controllers` names the controllers; an eval of the entry point replaces the
   workflow's skill with a built-in stub of the eval runner, so the case checks what the entry point sent, apart from
   what the workflow did ([sdd](../../.agents/spec/sdd/README.md) R236).
-  <!-- ail id: E146; sdd.from: Q226 O346 -->
+  <!-- ail id: E146; sdd.decided-by: Council 2026-12-09 {Q226, O346} -->
 - E124 (assumed) a request
   to implement criteria, start a feature from its code, or fix a failing check that names no criteria, feature, or
   failing check goes to the Council as a question, and nothing is called.
@@ -244,7 +246,7 @@ flowchart TD
 
 (directed) Every workflow lookup runs only after each set the change touched has passed its check: the spec set its readiness
 (parent K14), the implementation set its gate.
-  <!-- ail sdd.from: Q224 O338, parent R232, Q230 O354, parent R238 -->
+  <!-- ail sdd.from: parent R232, parent R238; sdd.decided-by: Council 2026-12-09 {Q224, O338, Q230, O354} -->
 
 ```mermaid
 flowchart TD
@@ -264,29 +266,29 @@ flowchart TD
 - E142 (directed) the lookup runs only once
   each set the change touched passes its check: after `spec-controller`'s Write for a new feature, an update, a repair after a
   missed need, a deprecation, a deletion, or spec work, the spec's readiness, as `spec-controller`'s return gives it.
-  <!-- ail id: E142; sdd.from: Q224 O338, parent R232, Q230 O354, parent R238 -->
+  <!-- ail id: E142; sdd.from: parent R232, parent R238; sdd.decided-by: Council 2026-12-09 {Q224, O338, Q230, O354} -->
 - E143 (directed) a set that fails its
   check stays as it is: its findings go to the Council, and no workflow runs. E138 is this edge for spec work.
-  <!-- ail id: E143; sdd.from: Q224 O338, parent R231, parent R232, Q230 O354, parent R238 -->
+  <!-- ail id: E143; sdd.from: parent R231, parent R232, parent R238; sdd.decided-by: Council 2026-12-09 {Q224, O338, Q230, O354} -->
 - E144 (directed) a direct edit of the code goes to `code-controller`'s
   Reconcile and then to `code-controller`'s gate over the criteria the edit touches, before `implement-workflow` carries it up.
-  <!-- ail id: E144; sdd.from: Q224 O338, parent R232 -->
+  <!-- ail id: E144; sdd.from: parent R232; sdd.decided-by: Council 2026-12-09 {Q224, O338} -->
 - E145 (directed) code built before the spec is ready, to test something out, is a spike: throwaway code outside any
   workflow, none of it kept as the implementation. Its findings go to `spec-controller`'s Write, and the spec is ready before any
   workflow runs ("passes its gate" revised by an agent from the Council's decision Q230 O354, 2026-12-09, parent R238).
-  <!-- ail id: E145; sdd.from: Q224 O338, parent R232 -->
+  <!-- ail id: E145; sdd.from: parent R232; sdd.decided-by: Council 2026-12-09 {Q224, O338} -->
 - E147 (directed) when a request changed no set, such as one to
   implement criteria already in the spec or to fix a failing check, and the spec's readiness record stands for its
   current statements (`rules.mjs stale --file <record> --ready --spec <spec>`, `src/verdicts/read.spec.md` UC3), the
   lookup runs at once, and `spec-controller` is not asked for readiness. A request to start a feature from its code is not such a
   request: the statements `code-controller` induces change the spec set, so E142 holds.
-  <!-- ail id: E147; sdd.from: Q227 O353, .agents/spec/sdd/README.md R237 -->
+  <!-- ail id: E147; sdd.from: .agents/spec/sdd/README.md R237; sdd.decided-by: Council 2026-12-09 {Q227, O353} -->
 - E148 (directed) when the spec has no standing readiness record, the
   entry point sends `spec-controller` a Ready call, and the lookup runs once `spec-controller` returns the spec ready.
-  <!-- ail id: E148; sdd.from: Q227 O353, .agents/spec/sdd/README.md R237 -->
+  <!-- ail id: E148; sdd.from: .agents/spec/sdd/README.md R237; sdd.decided-by: Council 2026-12-09 {Q227, O353} -->
 - E149 (assumed) when `spec-controller` returns the spec not ready, its reasons go to the
   Council, and no workflow runs.
-  <!-- ail id: E149; sdd.from: Q227 O353, parent R231 -->
+  <!-- ail id: E149; sdd.from: parent R231; sdd.decided-by: Council 2026-12-09 {Q227, O353} -->
 
 ### Calls
 
@@ -306,12 +308,12 @@ flowchart TD
 - E140 (assumed) a Write sends the Council's words, split into parts, to `spec-controller`, which places them and returns what it wrote.
   <!-- ail id: E140; sdd.from: `implement-workflow.spec.md` E4 -->
 - E141 (assumed) a direct edit the Council made to a set goes to that set's controller as a Reconcile, which checks it within the set and returns what it kept, changed, and added, after the Ask every request sends. For a direct edit of the code, a Gate then sends `code-controller` the criteria the edit touches, and it returns each criterion's verdict and whether the gate passes (E144).
-  <!-- ail id: E141; sdd.from: parent R221, F220 -->
+  <!-- ail id: E141; sdd.from: parent R221; sdd.decided-by: Council 2026-12-11 F220 -->
 - E115 (directed) the controller each call goes to is the skill the
   setting `sdd.controllers` names, `sdd:spec-controller` and `sdd:code-controller` by default, loaded by that name with the Skill tool; a
   subagent that does a controller's work loads it by the same name, and no call is made to a controller the setting
   does not name.
-  <!-- ail id: E115; sdd.from: O181, parent R213, parent R70, `implement-workflow.spec.md` E115 -->
+  <!-- ail id: E115; sdd.from: parent R213, parent R70, `implement-workflow.spec.md` E115; sdd.decided-by: Council 2026-12-04 O181 -->
 
 ### The Council's words
 
@@ -345,7 +347,7 @@ flowchart TD
   <!-- ail id: E11; sdd.from: parent R53, parent R67 -->
 - E16 (directed) a purpose or goal induced from code
   goes to the Council for approval before the spec's readiness check (parent K14).
-  <!-- ail id: E16; sdd.from: parent R25, Q230 O354, parent R238 -->
+  <!-- ail id: E16; sdd.from: parent R25, parent R238; sdd.decided-by: Council 2026-12-09 {Q230, O354} -->
 
 ### Hand-off
 
@@ -382,14 +384,14 @@ flowchart TD
 - E36 (directed) an intent that conflicts with a settled statement of another
   feature goes to the Council, and no statement is written; `spec-controller` holds the conflict as an open question of the spec
   until the Council answers (`spec-controller.spec.md` E48).
-  <!-- ail id: E36; sdd.from: parent R9, Q231 O357, parent R238 -->
+  <!-- ail id: E36; sdd.from: parent R9, parent R238; sdd.decided-by: Council 2026-12-09 {Q231, O357} -->
 - E37 (induced) `spec-controller`'s return on the Ask says the
   intent states no single purpose, and the entry point puts it to the Council, to narrow it or split it into several
   features.
-  <!-- ail id: E37; sdd.from: parent R10, F222 -->
+  <!-- ail id: E37; sdd.from: parent R10; sdd.decided-by: Council 2026-12-11 F222 -->
 - E38 (induced) with none of these, the Write follows, and
   once the spec is ready (E142) the workflows the lookup lists run (E135), to a complete change.
-  <!-- ail id: E38; sdd.from: parent R6, parent R221, Q224 O338, parent R232; sdd.why: the workflows run, not a loop of the entry point -->
+  <!-- ail id: E38; sdd.from: parent R6, parent R221, parent R232; sdd.decided-by: Council 2026-12-09 {Q224, O338}; sdd.why: the workflows run, not a loop of the entry point -->
 
 ```mermaid
 flowchart TD
@@ -406,7 +408,7 @@ flowchart TD
 - E40 (induced) once
   the repaired spec is ready (E142), `implement-workflow` runs with only the references to the criteria the spec
   controller returns.
-  <!-- ail id: E40; sdd.from: parent R221, parent R222, Q224 O338, parent R232; sdd.why: `implement-workflow` now carries the criteria to `code-controller` -->
+  <!-- ail id: E40; sdd.from: parent R221, parent R222, parent R232; sdd.decided-by: Council 2026-12-09 {Q224, O338}; sdd.why: `implement-workflow` now carries the criteria to `code-controller` -->
 - E41 (induced) with no changed criterion, no workflow runs for the miss.
   <!-- ail id: E41; sdd.from: parent R221 -->
 - E42 (induced) otherwise the Council's words, and each statement it
@@ -430,7 +432,7 @@ flowchart TD
   its code, and its purpose and goals go to the Council (E16).
   <!-- ail id: E44; sdd.from: parent R77 -->
 - E45 (approved) a feature with a spec goes on to find which end changed.
-  <!-- ail id: E45; sdd.from: F16 -->
+  <!-- ail id: E45; sdd.decided-by: Council 2026-12-01 F16 -->
 
 ```mermaid
 flowchart TD
@@ -445,10 +447,10 @@ flowchart TD
   no statement was edited, the Council is told, and the spec controller is sent nothing.
   <!-- ail id: E46; sdd.from: parent R76 -->
 - E47 (approved) an edit of statements runs down from the spec.
-  <!-- ail id: E47; sdd.from: F16, parent R14 -->
+  <!-- ail id: E47; sdd.from: parent R14; sdd.decided-by: Council 2026-12-01 F16 -->
 - E48 (approved) an edit of the code runs up through the induced
   statements (E15).
-  <!-- ail id: E48; sdd.from: F16, parent R22 -->
+  <!-- ail id: E48; sdd.from: parent R22; sdd.decided-by: Council 2026-12-01 F16 -->
 - E49 (directed) when both ends changed, both run, and the result is one
   reconciled state in which each statement the Council edited is approved.
   <!-- ail id: E49; sdd.from: parent R28 -->
@@ -535,7 +537,7 @@ flowchart TD
 - E67 (induced) a settled statement of another feature that depends on
   it goes to the Council, naming the smallest set of statements that conflict; `spec-controller` holds the conflict as an open
   question of the spec (`spec-controller.spec.md` E48), and nothing is deleted until the Council answers.
-  <!-- ail id: E67; sdd.from: parent R37, parent G7, Q231 O357, parent R238 -->
+  <!-- ail id: E67; sdd.from: parent R37, parent G7, parent R238; sdd.decided-by: Council 2026-12-09 {Q231, O357} -->
 - E69 (induced) a feature not deprecated first draws a warning in the
   reply, and the deletion goes on without waiting.
   <!-- ail id: E69; sdd.from: parent R39 -->
@@ -544,7 +546,7 @@ flowchart TD
 - E151 (directed) after `spec-controller`'s Write of the deletion, which
   revises the unsettled statements of other features that depended on the feature, the entry point waits for `spec-controller` to
   report each feature it revised ready before it runs the workflows, as it does after a Write that creates a feature.
-  <!-- ail id: E151; sdd.from: Q261 O425, F193, sdd E142, .agents/spec/sdd/README.md R237 -->
+  <!-- ail id: E151; sdd.from: sdd E142, .agents/spec/sdd/README.md R237; sdd.decided-by: Council 2026-12-11 {Q261, O425, F193} -->
 
 ### Known issues
 
@@ -558,7 +560,7 @@ flowchart TD
 - E98 (directed) when work on a feature resumes, by `/sdd:sdd resume` or
   by an update of a feature that has a spec folder, each of its known issues is listed, with its reason, for
   the Council to pick up.
-  <!-- ail id: E98; sdd.from: Q98, parent R173, Q219 O321, parent R227 -->
+  <!-- ail id: E98; sdd.from: parent R173, parent R227; sdd.decided-by: Council 2026-12-01 Q98, Council 2026-12-09 {Q219, O321} -->
 - E99 (induced) a feature with no known issue has none listed.
   <!-- ail id: E99; sdd.from: parent R173 -->
 
@@ -579,24 +581,24 @@ flowchart TD
   revise, backfill, review, split, or preview a design spec goes to the entry point, which calls `spec-controller` by name with
   the request, writes no statement itself, and gives the Council what `spec-controller` returned. Deriving tests from a spec is
   an intent `implement-workflow` carries (`implement-workflow.spec.md` E137).
-  <!-- ail id: E116; sdd.from: Q177 O211, parent R216, parent R70, Q219 O321, parent R227, Q222 O335, parent R222, Q240 O384, parent R241 -->
+  <!-- ail id: E116; sdd.from: parent R216, parent R70, parent R227, parent R222, parent R241; sdd.decided-by: Council 2026-12-08 {Q177, O211}, Council 2026-12-09 {Q219, O321, Q222, O335, Q240, O384} -->
 - E117 (directed) spec work is checked within the spec set first, by the spec's readiness (parent
   K14). Only once the spec of a new feature is ready are the workflows that read the spec found by lookup (E135) and
   run with the references to its criteria (E136), so `implement-workflow` picks the spec up.
-  <!-- ail id: E117; sdd.from: Q220 O330, parent R231, Q230 O354 -->
+  <!-- ail id: E117; sdd.from: parent R231; sdd.decided-by: Council 2026-12-09 {Q220, O330, Q230, O354} -->
 - E138 (directed) when the spec is not
   ready in spec work, the change stays in the spec set: the readiness findings go to the Council, and no workflow
   runs.
-  <!-- ail id: E138; sdd.from: Q220 O330, parent R231, Q230 O354, parent R238 -->
+  <!-- ail id: E138; sdd.from: parent R231, parent R238; sdd.decided-by: Council 2026-12-09 {Q220, O330, Q230, O354} -->
 - E121 (assumed) a request of spec work that needs a feature, spec folder,
   or source and names none goes to the Council as a question, and `spec-controller` is not called.
   <!-- ail id: E121; sdd.from: skills/sdd/references/spec.md, F80 -->
 - E122 (directed) `spec-controller` asks the Council nothing: it returns each
   section's open questions to its caller, and the entry point puts each to the Council and writes no statement itself.
-  <!-- ail id: E122; sdd.from: Q184 O227, parent R216, Q219 O321, parent R227 -->
+  <!-- ail id: E122; sdd.from: parent R216, parent R227; sdd.decided-by: Council 2026-12-08 {Q184, O227}, Council 2026-12-09 {Q219, O321} -->
 - E123 (directed) the Council's answers go back to `spec-controller` in the entry point's next
   call, in the Council's words, and `spec-controller` records them (`spec-controller.spec.md` E81).
-  <!-- ail id: E123; sdd.from: Q184 O227, Q219 O321, parent R227 -->
+  <!-- ail id: E123; sdd.from: parent R227; sdd.decided-by: Council 2026-12-08 {Q184, O227}, Council 2026-12-09 {Q219, O321} -->
 
 ### Save
 
@@ -627,7 +629,7 @@ flowchart TD
   <!-- ail id: E76; sdd.from: .agents/spec/session/README.md R42, .agents/spec/session/README.md R43 -->
 - E77 (directed) when the work holds nothing uncommitted, no commit is
   offered, and the checkpoint records that nothing is uncommitted.
-  <!-- ail id: E77; sdd.from: Q101 -->
+  <!-- ail id: E77; sdd.decided-by: Council 2026-12-01 Q101 -->
 - E78 (induced) an update of the tracker item is offered, as a separate offer.
   <!-- ail id: E78; sdd.from: .agents/spec/session/README.md R42 -->
 - E79 (induced) with no tracker item, no tracker update is offered.
@@ -676,7 +678,7 @@ flowchart TD
 - E88 (induced) the work continues from the checkpoint's
   next step, and the session changes no code or test itself: a next step that would change one goes through the
   readiness check (E147, E148), then the workflow the lookup finds.
-  <!-- ail id: E88; sdd.from: F34 O158, .agents/spec/session/README.md R47 -->
+  <!-- ail id: E88; sdd.from: .agents/spec/session/README.md R47; sdd.decided-by: Council 2026-12-16 {F34, O158} -->
 - E89 (induced) the implementation controller induces statements from
   the changed code, which are reconciled with the spec as an edit of the implementation before the work continues, and
   each verdict whose record no longer matches (parent R58) runs again.
@@ -690,13 +692,13 @@ flowchart TD
 - E154 (directed) SHP-11: `sdd.verdicts.md` and `sdd.changes.md` stay beside this functional
   spec, not under `references/`, because a verdict record and a statement record each sit beside the spec they record
   (`src/verdicts/record.spec.md` A1, `src/spec/record.spec.md` E4), where the scripts find them.
-  <!-- ail id: E154; sdd.from: cyber-sdd#289 Q140 O351 -->
+  <!-- ail id: E154; sdd.decided-by: cyber-sdd#289 {Q140, O351} -->
 - E152 (directed) SHP-22: the shared sections of `SKILL.md` link the references
   each workflow reads, though each is used by only some of the parts, so an edit to one makes every case stale. It
   stands until the references move into the parts that use them
   ([cyber-sdd#282](https://github.com/cyberuni/cyber-sdd/issues/282)).
-  <!-- ail id: E152; sdd.from: J141 O84 -->
+  <!-- ail id: E152; sdd.decided-by: Council 2026-12-14 {J141, O84} -->
 - E153 (directed) SHP-25: the bundled default copy of `sdd.controllers` stays identical
   to the copy `implement-workflow` ships, checked by `src/references/copies.test.ts`, until plugin-level reference
   owners replace the copies.
-  <!-- ail id: E153; sdd.from: O111 -->
+  <!-- ail id: E153; sdd.decided-by: Council 2026-12-15 O111 -->

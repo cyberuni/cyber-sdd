@@ -6,9 +6,13 @@ The record of the statements of `README.md` and `realization.md` (parent R292).
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q226 O346)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q226 O346` is named from the dated record: Council 2026-12-09 (record entry of this statement). Updated through the command: removed sdd.from Q226 O346; added sdd.decided-by Council 2026-12-09 Q226; added sdd.decided-by Council 2026-12-09 O346.
+
 ## UC12.1
 
 Record before 2026-12-18: (assumed, from parent R232; revised by an agent from the Council's decision Q230 O354, 2026-12-09; was: A set the change touched fails its gate: its findings go to the Council, and no workflow is triggered.)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q230 O354` is named from the dated record: Council 2026-12-09 (record entry of this statement). Updated through the command: removed sdd.from Q230 O354; added sdd.decided-by Council 2026-12-09 Q230; added sdd.decided-by Council 2026-12-09 O354.
 
 ## UC12.2
 
@@ -18,29 +22,43 @@ Record before 2026-12-18: (assumed, from parent G7)
 
 Record before 2026-12-18: (assumed, Q226 O346; revised by an agent from the Council's decision Q227 O353, 2026-12-09; was: The request changes no set, such as a request to implement criteria already in the spec, start a feature from its code, or fix a failing check: there is no changed set to gate, and the lookup runs over the sets the controllers name.)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q226 O346`, `Q227 O353` is named from the dated record: Council 2026-12-09 (dated records that quote it), Council 2026-12-09 (record entry of this statement). Updated through the command: removed sdd.from Q226 O346; removed sdd.from Q227 O353; added sdd.decided-by Council 2026-12-09 Q226; added sdd.decided-by Council 2026-12-09 O346; added sdd.decided-by Council 2026-12-09 Q227; added sdd.decided-by Council 2026-12-09 O353.
+
 ## UC13.1
 
 Record before 2026-12-18: (assumed, Q226 O346)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q226 O346` is named from the dated record: Council 2026-12-09 (dated records that quote it). Updated through the command: removed sdd.from Q226 O346; added sdd.decided-by Council 2026-12-09 Q226; added sdd.decided-by Council 2026-12-09 O346.
 
 ## R233
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q226 O346)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q226 O346` is named from the dated record: Council 2026-12-09 (record entry of this statement). Updated through the command: removed sdd.from Q226 O346; added sdd.decided-by Council 2026-12-09 Q226; added sdd.decided-by Council 2026-12-09 O346.
+
 ## R234
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q226 O346; revised by an agent from the Council's decision Q230 O354, 2026-12-09; was: the workflows a request triggers are the ones the lookup lists for the sets it touched (parent R221), and none is triggered before each set the change touched passed its gate (parent R232).)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q226 O346`, `Q230 O354` is named from the dated record: Council 2026-12-09 (record entry of this statement). Updated through the command: removed sdd.from Q226 O346; removed sdd.from Q230 O354; added sdd.decided-by Council 2026-12-09 Q226; added sdd.decided-by Council 2026-12-09 O346; added sdd.decided-by Council 2026-12-09 Q230; added sdd.decided-by Council 2026-12-09 O354.
 
 ## R237
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q227 O353; was: a request that changes no set triggers the workflows the lookup lists for the sets the controllers name, with no gate before them, since no set changed.)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q227 O353` is named from the dated record: Council 2026-12-09 (record entry of this statement). Updated through the command: removed sdd.from Q227 O353; added sdd.decided-by Council 2026-12-09 Q227; added sdd.decided-by Council 2026-12-09 O353.
+
 ## R235
 
 Record before 2026-12-18: (assumed, from Q226 O346, G12)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q226 O346` is named from the dated record: Council 2026-12-09 (dated records that quote it). Updated through the command: removed sdd.from Q226 O346; added sdd.decided-by Council 2026-12-09 Q226; added sdd.decided-by Council 2026-12-09 O346.
+
 ## R236
 
 Record before 2026-12-18: (assumed, Q226 O346)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q226 O346` is named from the dated record: Council 2026-12-09 (dated records that quote it). Updated through the command: removed sdd.from Q226 O346; added sdd.decided-by Council 2026-12-09 Q226; added sdd.decided-by Council 2026-12-09 O346.
 
 ## Section: SDD: the interpreter
 
@@ -60,6 +78,8 @@ Record before 2026-12-18: Inputs (assumed, from `skills/sdd/sdd.spec.md` UC14)
 
 Record before 2026-12-18: Success (directed, the Council 2026-12-09, Q226 O346)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q226 O346` is named from the dated record: Council 2026-12-09 (dated records that quote it). Updated through the command: removed sdd.from Q226 O346; added sdd.decided-by Council 2026-12-09 Q226; added sdd.decided-by Council 2026-12-09 O346.
+
 ## UC13
 
 Record before 2026-12-18: Trigger (directed, the Council 2026-12-09, Q226 O346)
@@ -69,6 +89,10 @@ Record before 2026-12-18: Entry points (assumed)
 Record before 2026-12-18: Inputs (assumed)
 
 Record before 2026-12-18: Success (directed, the Council 2026-12-09, Q226 O346)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q226 O346` is named from the dated record: Council 2026-12-09 (dated records that quote it). Updated through the command: removed sdd.from Q226 O346; added sdd.decided-by Council 2026-12-09 Q226; added sdd.decided-by Council 2026-12-09 O346.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q226 O346` is named from the dated record: Council 2026-12-09 (dated records that quote it). Updated through the command: removed sdd.from Q226 O346; added sdd.decided-by Council 2026-12-09 Q226; added sdd.decided-by Council 2026-12-09 O346.
 
 ## R233.1
 
@@ -102,6 +126,18 @@ Record before 2026-12-18: (assumed, from skills/sdd/SKILL.md step 7)
 
 Record before 2026-12-18: (assumed, from skills/sdd/SKILL.md step 6; Q227 O353)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q227 O353` is named from the dated record: Council 2026-12-09 (dated records that quote it). Updated through the command: removed sdd.from Q227 O353; added sdd.decided-by Council 2026-12-09 Q227; added sdd.decided-by Council 2026-12-09 O353.
+
 ## R237.3
 
 Record before 2026-12-18: (assumed, from skills/sdd/SKILL.md step 6; Q227 O353)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q227 O353` is named from the dated record: Council 2026-12-09 (dated records that quote it). Updated through the command: removed sdd.from Q227 O353; added sdd.decided-by Council 2026-12-09 Q227; added sdd.decided-by Council 2026-12-09 O353.
+
+## SDD: the interpreter
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q226 O346` is named from the dated record: Council 2026-12-09 (dated records that quote it). Updated through the command: removed sdd.from Q226 O346; added sdd.decided-by Council 2026-12-09 Q226; added sdd.decided-by Council 2026-12-09 O346.
+
+## What
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q226 O346` is named from the dated record: Council 2026-12-09 (dated records that quote it). Updated through the command: removed sdd.from Q226 O346; added sdd.decided-by Council 2026-12-09 Q226; added sdd.decided-by Council 2026-12-09 O346.

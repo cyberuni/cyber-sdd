@@ -437,7 +437,7 @@ describe('update a statement through the spec reference graph (spec-integrity UC
 	it('E25: a line address names the state-opening line at that line, a statement wrapped past its state still updates, and a line that is none is refused', () => {
 		put(
 			DESIGN,
-			`---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n(induced) First.\n  <!-- ail sdd.from: R1 -->\n\n(induced) Second.\n  <!-- ail sdd.from: R1 -->\n\n## Requirements\n\n${stmt('R1')}- R2 (induced)\n  wrapped text.\n  <!-- ail id: R2; sdd.from: R1 -->\n`,
+			`---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n(induced) First.\n  <!-- ail sdd.from: R1 -->\n\n(induced) Second.\n  <!-- ail sdd.from: R1 -->\n\n## Requirements\n\n${stmt('R1')}- R2 (induced)\n  wrapped text.\n  <!-- ail id: R2; sdd.from: R1 -->\n- (induced) **Trigger:** a bullet with a state and no ID.\n  <!-- ail sdd.from: R1 -->\n`,
 		)
 		expect(refused({ text: 'x.' }, at(DESIGN)).reason).toBe('ambiguous')
 		const r = run({ removeFrom: ['R1'], addFrom: ['R2'] }, `${at(DESIGN)}:11`)
@@ -451,6 +451,13 @@ describe('update a statement through the spec reference graph (spec-integrity UC
 		expect(w).toMatchObject({ updated: true })
 		expect(run({ addServes: ['R1'] }, `${at(DESIGN)}:18`)).toMatchObject({ updated: true })
 		expect(get(DESIGN)).toContain('- R2 (induced) changed text.')
+		// A list item that opens with its state and holds no ID is such a line too.
+		expect(run({ addDecidedBy: ['Council 2026-12-09'], removeFrom: ['R1'] }, `${at(DESIGN)}:20`)).toMatchObject({
+			updated: true,
+		})
+		expect(get(DESIGN)).toContain(
+			'- (induced) **Trigger:** a bullet with a state and no ID.\n  <!-- ail sdd.decided-by: Council 2026-12-09 -->',
+		)
 	})
 	it('E26: a statement whose text starts on the line after its state keeps its form when only its references change', () => {
 		put(DESIGN, spec('', stmt('R1'), '- R2 (induced)\n  wrapped text.\n  <!-- ail id: R2; sdd.from: R1 -->\n'))

@@ -30,9 +30,13 @@ Record before 2026-12-18: (induced, from `SKILL.md`)
 
 Record before 2026-12-18: (induced, from retired code-controller.spec.md E52; the spec gate renamed the spec's readiness check by an agent from the Council's decision Q230 O354, 2026-12-09, parent R238)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q230 O354` is named from the dated record: Council 2026-12-09 (record entry of this statement). Updated through the command: removed sdd.from Q230 O354; added sdd.decided-by Council 2026-12-09 Q230; added sdd.decided-by Council 2026-12-09 O354.
+
 ## UC9.4
 
 Record before 2026-12-18: (induced, from `references/create.md` When a gate fails, the Council 2026-12-08, F79)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `F79` is named from the dated record: Council 2026-12-08 (record entry of this statement). Updated through the command: removed sdd.from F79; added sdd.decided-by Council 2026-12-08 F79.
 
 ## E130
 
@@ -50,21 +54,31 @@ Record before 2026-12-18: (assumed, from E130, F166)
 
 Record before 2026-12-18: (directed, the Council 2026-12-08, Q177 O211, from parent R216, R70; replaces retired `code-controller.spec.md` E51; revised by an agent from the Council's decision Q219 O321, 2026-12-09, parent R227; was: a request to implement criteria, a design criterion the Council names included, runs the workflow's `code-controller` verb: `code-controller` Write for them, Reconcile of the changed code, then its gate over the touched design criteria, with the verdicts carried up as the loop's step 5 does; the workflow hands the statements Reconcile induced to `spec-controller` for placement and writes none itself)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q177 O211`, `Q219 O321` is named from the dated record: Council 2026-12-08 (record entry of this statement), Council 2026-12-09 (record entry of this statement). Updated through the command: removed sdd.from Q177 O211; removed sdd.from Q219 O321; added sdd.decided-by Council 2026-12-08 Q177; added sdd.decided-by Council 2026-12-08 O211; added sdd.decided-by Council 2026-12-09 Q219; added sdd.decided-by Council 2026-12-09 O321.
+
 ## E119
 
 Record before 2026-12-18: (directed, the Council 2026-12-08, Q177 O211, from retired `code-controller.spec.md` E52, directed by the Council 2026-11-29; revised by an agent from the Council's decision Q219 O321, 2026-12-09, parent R227; the spec gate renamed the spec's readiness check by an agent from the Council's decision Q230 O354, 2026-12-09, parent R238; was: a feature that starts from existing code runs `code-controller` Reconcile only; the purpose and goals it induces go to the Council for approval before the spec gate (E16))
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q177 O211`, `Q219 O321`, `Q230 O354` is named from the dated record: Council 2026-12-08 (dated records that quote it), Council 2026-12-09 (record entry of this statement). Updated through the command: removed sdd.from Q177 O211; removed sdd.from Council 2026-11-29; removed sdd.from Q219 O321; removed sdd.from Q230 O354; added sdd.decided-by Council 2026-12-08 Q177; added sdd.decided-by Council 2026-12-08 O211; added sdd.decided-by Council 2026-11-29; added sdd.decided-by Council 2026-12-09 Q219; added sdd.decided-by Council 2026-12-09 O321; added sdd.decided-by Council 2026-12-09 Q230; added sdd.decided-by Council 2026-12-09 O354.
 
 ## E120
 
 Record before 2026-12-18: (directed, the Council 2026-12-08, Q177 O211, from retired `code-controller.spec.md` E53, directed by the Council 2026-11-29)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q177 O211` is named from the dated record: Council 2026-12-08 (dated records that quote it). Updated through the command: removed sdd.from Q177 O211; removed sdd.from Council 2026-11-29; added sdd.decided-by Council 2026-12-08 Q177; added sdd.decided-by Council 2026-12-08 O211; added sdd.decided-by Council 2026-11-29.
+
 ## E139
 
 Record before 2026-12-18: (directed, the Council 2026-12-11, Q257 O414)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q257 O414` is named from the dated record: Council 2026-12-11 (record entry of this statement). Updated through the command: removed sdd.from Q257 O414; added sdd.decided-by Council 2026-12-11 Q257; added sdd.decided-by Council 2026-12-11 O414.
+
 ## E137
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q222 O335: derive tests belongs to `implement-workflow`, which owns `{test}`, carried out by the controller `code-controller`; was, assumed: a request to derive tests from a spec reaches this workflow, which owns the test set; it sends `spec` a Write that asks for the tests, which `spec` writes as its Derive tests mode says, and then runs the gate; revised by an agent from the Council's decision Q240 O384, 2026-12-09, parent R241; was: a request to derive tests from a spec reaches this workflow, which owns the test set; it sends `spec` a Write that asks for the tests, which `spec` writes as its Derive tests mode says, and then runs the gate)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q222 O335` is named from the dated record: Council 2026-12-09 (record entry of this statement). Updated through the command: removed sdd.from Q222 O335; added sdd.decided-by Council 2026-12-09 Q222; added sdd.decided-by Council 2026-12-09 O335.
 
 ## E126
 
@@ -100,13 +114,19 @@ R83 removed (succ-map): retired as prose by a8bc43e8; skills/feature/feature.spe
 
 Record before 2026-12-18: (directed, the Council, O181, from R213, parent R70, R128)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `O181` is named from the dated record: Council 2026-12-04 (dated records that quote it). Updated through the command: removed sdd.from O181; added sdd.decided-by Council 2026-12-04 O181.
+
 ## E150
 
 Record before 2026-12-18: (directed, the Council 2026-12-11, Q258 O419, parent R243)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q258 O419` is named from the dated record: Council 2026-12-11 (record entry of this statement). Updated through the command: removed sdd.from Q258 O419; added sdd.decided-by Council 2026-12-11 Q258; added sdd.decided-by Council 2026-12-11 O419.
+
 ## E157
 
 Record before 2026-12-18: (directed, the Council 2026-12-15, J174)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `J174` is named from the dated record: Council 2026-12-15 (record entry of this statement). Updated through the command: removed sdd.from J174; added sdd.decided-by Council 2026-12-15 J174.
 
 ## E8
 
@@ -134,6 +154,8 @@ R86 removed (succ-map): retired as prose by a8bc43e8; skills/feature/feature.spe
 
 R109 removed (succ-map): retired as prose by a8bc43e8; skills/feature/feature.spec.md:57 at a8bc43e8^ serves R113; dropped, the statement already cites its sources Updated through the command: removed sdd.from R109.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q137 O136` is named from the dated record: Council 2026-12-03 (record entry of this statement). Updated through the command: removed sdd.from Q137 O136; added sdd.decided-by Council 2026-12-03 Q137; added sdd.decided-by Council 2026-12-03 O136.
+
 ## E15
 
 Record before 2026-12-18: (induced, from R93)
@@ -142,37 +164,55 @@ Record before 2026-12-18: (induced, from R93)
 
 Record before 2026-12-18: (directed, the Council 2026-12-03, Q137 O136, from R119, parent R192, R195)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q137 O136` is named from the dated record: Council 2026-12-03 (record entry of this statement). Updated through the command: removed sdd.from Q137 O136; added sdd.decided-by Council 2026-12-03 Q137; added sdd.decided-by Council 2026-12-03 O136.
+
 ## E18
 
 Record before 2026-12-18: (directed, the Council 2026-12-03, Q138, from R119, parent R191)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q138` is named from the dated record: Council 2026-12-03 (record entry of this statement). Updated through the command: removed sdd.from Q138; added sdd.decided-by Council 2026-12-03 Q138.
 
 ## E19
 
 Record before 2026-12-18: (directed, the Council 2026-12-03, Q137 O136, from R119, parent R112, R190)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q137 O136` is named from the dated record: Council 2026-12-03 (record entry of this statement). Updated through the command: removed sdd.from Q137 O136; added sdd.decided-by Council 2026-12-03 Q137; added sdd.decided-by Council 2026-12-03 O136.
+
 ## E113
 
 Record before 2026-12-18: (directed, the Council 2026-12-03, Q137 O136, from parent R192)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q137 O136` is named from the dated record: Council 2026-12-03 (record entry of this statement). Updated through the command: removed sdd.from Q137 O136; added sdd.decided-by Council 2026-12-03 Q137; added sdd.decided-by Council 2026-12-03 O136.
 
 ## E20
 
 Record before 2026-12-18: (directed, Q75, confirmed by the Council, Q77, revised by an agent with evidence, F27, sharpened by the Council 2026-12-01, Q104, from R107)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `F27`, `Q104` is named from the dated record: Council 2026-12-01 (record entry of this statement). Updated through the command: removed sdd.from F27; removed sdd.from Q104; added sdd.decided-by Council 2026-12-01 F27; added sdd.decided-by Council 2026-12-01 Q104.
+
 ## E21
 
 Record before 2026-12-18: (directed, Q75, confirmed by the Council, Q77, sharpened by the Council 2026-12-01, Q104, from R107)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q77`, `Q104` is named from the dated record: Council 2026-12-01 (record entry of this statement). Updated through the command: removed sdd.from Q77; removed sdd.from Q104; added sdd.decided-by Council 2026-12-01 Q77; added sdd.decided-by Council 2026-12-01 Q104.
 
 ## E22
 
 Record before 2026-12-18: (directed, P27, from R121)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `P27` is named from the dated record: Council 2026-11-30 (dated records that quote it). Updated through the command: removed sdd.from P27; added sdd.decided-by Council 2026-11-30 P27.
+
 ## E23
 
 Record before 2026-12-18: (directed, P27, from R121, parent R53)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `P27` is named from the dated record: Council 2026-11-30 (dated records that quote it). Updated through the command: removed sdd.from P27; added sdd.decided-by Council 2026-11-30 P27.
+
 ## E24
 
 Record before 2026-12-18: (induced, from the implement design spec's R102, parent R13; revised by an agent, the Council 2026-12-16, Q52, J239)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q52`, `J239` is named from the dated record: Council 2026-12-16 (record entry of this statement). Updated through the command: removed sdd.from Q52; removed sdd.from J239; added sdd.decided-by Council 2026-12-16 Q52; added sdd.decided-by Council 2026-12-16 J239.
 
 ## E25
 
@@ -182,6 +222,8 @@ Record before 2026-12-18: (approved, from parent R13, R105)
 
 Record before 2026-12-18: (induced, from parent R248, R105, R230; plan P4: "Oracle is always cold")
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `P4` is named from the dated record: Council 2026-12-13 (dated records that quote it). Updated through the command: removed sdd.from P4; added sdd.decided-by Council 2026-12-13 P4.
+
 ## E151
 
 Record before 2026-12-18: (assumed, F211, from E22 and E25)
@@ -190,9 +232,13 @@ Record before 2026-12-18: (assumed, F211, from E22 and E25)
 
 Record before 2026-12-18: (directed, the Council 2026-12-01, Q98, from parent K9, R173; revised by the Council 2026-12-14, Q19 O50, from parent K9, R177)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q98`, `Q19 O50` is named from the dated record: Council 2026-12-01 (record entry of this statement), Council 2026-12-14 (record entry of this statement). Updated through the command: removed sdd.from Q98; removed sdd.from Q19 O50; added sdd.decided-by Council 2026-12-01 Q98; added sdd.decided-by Council 2026-12-14 Q19; added sdd.decided-by Council 2026-12-14 O50.
+
 ## E92
 
 Record before 2026-12-18: (directed, the Council 2026-12-01, Q92, from parent R172)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q92` is named from the dated record: Council 2026-12-01 (record entry of this statement). Updated through the command: removed sdd.from Q92; added sdd.decided-by Council 2026-12-01 Q92.
 
 ## E93
 
@@ -208,29 +254,43 @@ Record before 2026-12-18: (directed, the Council 2026-12-03, Q155 O171, and 2026
 
 Removed R185, which this statement cited as `parent R185`: its ID is no longer in `sdd.from` or `sdd.serves` (no statement is kept as retired).
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q155 O171`, `Q160 O178` is named from the dated record: Council 2026-12-03 (dated records that quote it), Council 2026-12-04 (dated records that quote it). Updated through the command: removed sdd.from Q155 O171; removed sdd.from Q160 O178; added sdd.decided-by Council 2026-12-03 Q155; added sdd.decided-by Council 2026-12-03 O171; added sdd.decided-by Council 2026-12-04 Q160; added sdd.decided-by Council 2026-12-04 O178.
+
 ## E110
 
 Record before 2026-12-18: (directed, the Council 2026-12-03, Q155 O171, and 2026-12-04, Q160 O178, from parent R208, R212)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q155 O171`, `Q160 O178` is named from the dated record: Council 2026-12-03 (dated records that quote it), Council 2026-12-04 (dated records that quote it). Updated through the command: removed sdd.from Q155 O171; removed sdd.from Q160 O178; added sdd.decided-by Council 2026-12-03 Q155; added sdd.decided-by Council 2026-12-03 O171; added sdd.decided-by Council 2026-12-04 Q160; added sdd.decided-by Council 2026-12-04 O178.
 
 ## E114
 
 Record before 2026-12-18: (directed, the Council 2026-12-04, Q160 O178, from parent R212, R189, R192; the command revised by an agent 2026-12-14 to fix J139, as `src/verdicts/read.spec.md` E1 to E3 decide each mark row the way `stale --recorded` does and read its cell from the record, so no agent copies it; was: `scripts/rules.mjs stale --recorded`)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q160 O178`, `J139` is named from the dated record: Council 2026-12-04 (record entry of this statement), Council 2026-12-14 (record entry of this statement). Updated through the command: removed sdd.from Q160 O178; removed sdd.from J139; added sdd.decided-by Council 2026-12-04 Q160; added sdd.decided-by Council 2026-12-04 O178; added sdd.decided-by Council 2026-12-14 J139.
+
 ## E111
 
 Record before 2026-12-18: (directed, the Council 2026-12-01, Q119 O102, from parent R192, R183)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q119 O102` is named from the dated record: Council 2026-12-01 (record entry of this statement). Updated through the command: removed sdd.from Q119 O102; added sdd.decided-by Council 2026-12-01 Q119; added sdd.decided-by Council 2026-12-01 O102.
 
 ## E112
 
 Record before 2026-12-18: (directed, the Council 2026-12-01, P36, from parent R184, R192)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `P36` is named from the dated record: Council 2026-12-01 (record entry of this statement). Updated through the command: removed sdd.from P36; added sdd.decided-by Council 2026-12-01 P36.
+
 ## E96
 
 Record before 2026-12-18: (directed, the Council 2026-12-01, Q98, from parent R173)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q98` is named from the dated record: Council 2026-12-01 (record entry of this statement). Updated through the command: removed sdd.from Q98; added sdd.decided-by Council 2026-12-01 Q98.
+
 ## E97
 
 Record before 2026-12-18: (directed, the Council 2026-12-01, Q98, from parent R173)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q98` is named from the dated record: Council 2026-12-01 (record entry of this statement). Updated through the command: removed sdd.from Q98; added sdd.decided-by Council 2026-12-01 Q98.
 
 ## E26
 
@@ -254,6 +314,8 @@ Record before 2026-12-18: (induced, from R127, revised by the Council 2026-12-02
 
 R127 removed (succ-map): retired as prose by a8bc43e8; skills/feature/feature.spec.md:78 at a8bc43e8^ serves R54, R78, UC1.4, UC1.7; replaced by parent R78, parent UC1.7 (its sources) Updated through the command: added sdd.from parent R78; added sdd.from parent UC1.7; removed sdd.from R127.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q130 O120` is named from the dated record: Council 2026-12-02 (record entry of this statement). Updated through the command: removed sdd.from Q130 O120; added sdd.decided-by Council 2026-12-02 Q130; added sdd.decided-by Council 2026-12-02 O120.
+
 ## E30
 
 Record before 2026-12-18: (induced, from R127, parent R78)
@@ -264,9 +326,13 @@ R127 removed (succ-map): retired as prose by a8bc43e8; skills/feature/feature.sp
 
 Record before 2026-12-18: (induced, from parent R258, R251; revised by an agent from the Council's decision 2026-12-13, Q12 O25, to fix J32, which split R78's judge cap into R258; was: parent R78; Q67 O13: "two for test failures, three for judge findings")
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q12 O25`, `J32` is named from the dated record: Council 2026-12-13 (record entry of this statement). Updated through the command: removed sdd.from Q12 O25; removed sdd.from J32; added sdd.decided-by Council 2026-12-13 Q12; added sdd.decided-by Council 2026-12-13 O25; added sdd.decided-by Council 2026-12-13 J32.
+
 ## E156
 
 Record before 2026-12-18: (directed, the Council 2026-12-15, O98, J163, J171, parent R54, R78, R258, R275)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `O98`, `J163`, `J171` is named from the dated record: Council 2026-12-15 (record entry of this statement). Updated through the command: removed sdd.from O98; removed sdd.from J163; removed sdd.from J171; added sdd.decided-by Council 2026-12-15 O98; added sdd.decided-by Council 2026-12-15 J163; added sdd.decided-by Council 2026-12-15 J171.
 
 ## E33
 
@@ -277,6 +343,8 @@ Record before 2026-12-18: (induced, from parent R23)
 Record before 2026-12-18: (induced, from R127, parent R54; revised by an agent, the Council 2026-12-16, Q52, J238)
 
 R127 removed (succ-map): retired as prose by a8bc43e8; skills/feature/feature.spec.md:78 at a8bc43e8^ serves R54, R78, UC1.4, UC1.7; dropped, the statement already cites its sources Updated through the command: removed sdd.from R127.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q52`, `J238` is named from the dated record: Council 2026-12-16 (record entry of this statement). Updated through the command: removed sdd.from Q52; removed sdd.from J238; added sdd.decided-by Council 2026-12-16 Q52; added sdd.decided-by Council 2026-12-16 J238.
 
 ## E94
 
@@ -293,6 +361,8 @@ Record before 2026-12-18: (induced, from parent R24)
 ## E158
 
 Record before 2026-12-18: (directed, the Council 2026-12-15, J179)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `J179` is named from the dated record: Council 2026-12-15 (record entry of this statement). Updated through the command: removed sdd.from J179; added sdd.decided-by Council 2026-12-15 J179.
 
 ## E55
 
@@ -318,6 +388,8 @@ Record before 2026-12-18: (induced, from R142, parent R35; revised by an agent f
 
 Record before 2026-12-18: (induced, from R146, parent R38; revised by an agent from the Council's decision Q261 O425, 2026-12-11; was: an unsettled statement of another feature is revised by the spec controller, and the revision recorded)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q261 O425` is named from the dated record: Council 2026-12-11 (record entry of this statement). Updated through the command: removed sdd.from Q261 O425; added sdd.decided-by Council 2026-12-11 Q261; added sdd.decided-by Council 2026-12-11 O425.
+
 ## E72
 
 Record before 2026-12-18: (induced, from R146, parent R38)
@@ -340,9 +412,13 @@ Record before 2026-12-18: (directed, the Council 2026-12-13, Q5 O5, parent R250)
 
 Revised at revision 1 of the gate repair of cyber-sdd#289 (the Council's decision cyber-sdd#289 Q140 O351, on the cold judge's SHP-11 finding): the departure names the statement record `implement-workflow.changes.md` beside `implement-workflow.verdicts.md`, since a record file sits beside the spec it records (`src/spec/record.spec.md` E4). It named the verdicts file only.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q5 O5` is named from the dated record: Council 2026-12-13 (record entry of this statement). Updated through the command: removed sdd.from Q5 O5; removed sdd.from cyber-sdd#289 Q140 O351; added sdd.decided-by Council 2026-12-13 Q5; added sdd.decided-by Council 2026-12-13 O5; added sdd.decided-by cyber-sdd#289 Q140; added sdd.decided-by cyber-sdd#289 O351.
+
 ## E159
 
 Record before 2026-12-18: (directed, the Council 2026-12-15, O111, parent R250)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `O111` is named from the dated record: Council 2026-12-15 (record entry of this statement). Updated through the command: removed sdd.from O111; added sdd.decided-by Council 2026-12-15 O111.
 
 ## Section: Implement: the workflow from the spec to the code
 
@@ -411,3 +487,33 @@ Unit 8 of spec-integrity: R86 was retired as prose by a8bc43e8; its successor is
 ## The Oracle's review
 
 Unit 8 of spec-integrity: R86 was retired as prose by a8bc43e8; its successor is parent R65. Updated through the command: added sdd.from parent R65; removed sdd.from R86.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `P27` is named from the dated record: Council 2026-11-30 (dated records that quote it). Updated through the command: removed sdd.from P27; added sdd.decided-by Council 2026-11-30 P27.
+
+## Implement: the workflow from the spec to the code
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q240 O384` is named from the dated record: Council 2026-12-09 (dated records that quote it). Updated through the command: removed sdd.from Council 2026-12-08; removed sdd.from Q240 O384; added sdd.decided-by Council 2026-12-08; added sdd.decided-by Council 2026-12-09 Q240; added sdd.decided-by Council 2026-12-09 O384.
+
+## The code route
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q177 O211` is named from the dated record: Council 2026-12-08 (dated records that quote it). Updated through the command: removed sdd.from Q177 O211; added sdd.decided-by Council 2026-12-08 Q177; added sdd.decided-by Council 2026-12-08 O211.
+
+## Routing a change to the criteria it reaches
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `P33` is named from the dated record: Council 2026-11-30 (dated records that quote it). Updated through the command: removed sdd.from P33; added sdd.decided-by Council 2026-11-30 P33.
+
+## Gate verdicts
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q98`, `D12 O82` is named from the dated record: Council 2026-12-01 (dated records that quote it), Council 2026-12-14 (dated records that quote it). Updated through the command: removed sdd.from Q98; removed sdd.from D12 O82; added sdd.decided-by Council 2026-12-01 Q98; added sdd.decided-by Council 2026-12-14 D12; added sdd.decided-by Council 2026-12-14 O82.
+
+## Design criteria's verdicts
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q137 O136` is named from the dated record: Council 2026-12-03 (dated records that quote it). Updated through the command: removed sdd.from Q137 O136; added sdd.decided-by Council 2026-12-03 Q137; added sdd.decided-by Council 2026-12-03 O136.
+
+## Induced statements
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from Council 2026-12-09; added sdd.decided-by Council 2026-12-09.
+
+## UC9 — Implement criteria, start from code, fix a failing check, or derive tests (A2)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q177 O211`, `Q240 O384` is named from the dated record: Council 2026-12-08 (dated records that quote it), Council 2026-12-09 (dated records that quote it). Updated through the command: removed sdd.from Q177 O211; removed sdd.from Q240 O384; added sdd.decided-by Council 2026-12-08 Q177; added sdd.decided-by Council 2026-12-08 O211; added sdd.decided-by Council 2026-12-09 Q240; added sdd.decided-by Council 2026-12-09 O384.

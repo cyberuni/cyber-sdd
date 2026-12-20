@@ -4,6 +4,8 @@ implements:
   - ../../skills/spec-controller/spec-controller.spec.md
 tests:
   - migrate.test.ts
+sources:
+  cyber-sdd: https://github.com/cyberuni/cyber-sdd
 metadata:
   ail: "1.0"
 ---
@@ -16,7 +18,7 @@ rewrites each statement line of every spec, from the old form `- <ID> (<state>[,
 runs once, over the whole spec set, and afterwards the tools read only the new form. It is a hybrid (cyber-sdd#289 Q113 O285): the script maps the clear-cut sources, which map the same way every run, and moves the old parenthesis of each statement, whole, to its record entry (parent R292), so nothing is dropped; an agent maps the sources the script leaves out, from the words of the old parenthesis only, with nothing invented, and what needs the Council is listed for the Council, not guessed (E33). So it is its own piece, with its code in `src/spec/migrate.ts` and its criteria in its vitest tests (parent R194).
 
 - A1 (directed) The maintainer, who runs the migration once over the spec set and reads its dry run.
-  <!-- ail id: A1; sdd.from: cyber-sdd#289 Q67 O185 -->
+  <!-- ail id: A1; sdd.decided-by: cyber-sdd#289 {Q67, O185} -->
 - A2 (induced) `spec-controller`, whose tools read only the new form once the migration has run.
   <!-- ail id: A2; sdd.from: parent R283 -->
 
@@ -96,41 +98,41 @@ flowchart TD
 
 - E1 (directed) the migration rewrites every statement line of every spec file under the root in one pass, the design specs, the
   functional specs, and the `realization.md` files; there is no mode that rewrites some of them.
-  <!-- ail id: E1; sdd.from: cyber-sdd#289 Q67 O185, parent R283 -->
+  <!-- ail id: E1; sdd.from: parent R283; sdd.decided-by: cyber-sdd#289 {Q67, O185} -->
 - E2 (directed) a line the migration cannot map (E13, E19, E25, E29, E30), a file name E5 cannot resolve or that resolves to several files, a source of a settled statement that does not resolve (E32), an induced statement left with an empty `sdd.from` once E6 keeps its sources out of it (`statement.spec.md` E6), a fixture E20 names, and a file E23 cannot read, is listed with its file, its line, and its reason, and while any is listed the
   migration writes no file, so a spec set is never left half in each form.
-  <!-- ail id: E2; sdd.from: cyber-sdd#289 Q67 O185, cyber-sdd#289 Q102 O258, cyber-sdd#289 Q116 O292, parent R283 -->
+  <!-- ail id: E2; sdd.from: parent R283; sdd.decided-by: cyber-sdd#289 {Q67, O185, Q102, O258, Q116, O292} -->
 - E3 (directed) `--dry-run` lists each line, fixture, and unreadable file E2 holds, and writes nothing, whether or not any is listed.
-  <!-- ail id: E3; sdd.from: cyber-sdd#289 Q67 O185, parent R283 -->
+  <!-- ail id: E3; sdd.from: parent R283; sdd.decided-by: cyber-sdd#289 {Q67, O185} -->
 - E4 (directed) the parenthesis of a rewritten line holds only its state, and the sources that E5 to E11 keep in `sdd.from` become the items of the
   `sdd.from` of the annotation under it, in the order written.
-  <!-- ail id: E4; sdd.from: cyber-sdd#289 Q65 O189, cyber-sdd#289 Q64 O178, parent R279, parent R280, cyber-sdd#289 J251 -->
+  <!-- ail id: E4; sdd.from: parent R279, parent R280; sdd.decided-by: cyber-sdd#289 {Q65, O189, Q64, O178, J251} -->
 - E5 (directed) a source that cites an ID is kept as that ID: a decision (`Q`, `O`, `P`, `D`, `F`), a statement ID, a `UC`, `G`,
   `K`, or `A` ID, or a file path, a commit hash, or a Markdown link becoming its bare path. A qualified reference, such as `parent R3`, `` `x.spec.md` E59 ``, or `cyber-sdd#289 Q65 O189`, is one item as written, never stripped of its qualifier (parent R294). A commit hash, an issue or pull request reference, a range, a wildcard, a parent or child ID, and decisions joined by "and" (each is its own item) are clear-cut, and a finding `J` is a decision-like item (cyber-sdd#289 Q116 O292, J277). A source in the implementation keeps only its file path as an item: the words after the path (a symbol, a step, a section) stay in the record entry (E24), except a statement ID after a path (`` `x.spec.md` E59 ``), which is a qualified reference and stays one item as written; two paths joined by "and" are two items. A file name with no path, such as `` `update.md` step 4 of the `sdd` skill ``, is its path when the source names a skill and that skill's folder holds exactly one file of that name; one the source qualifies by no skill, or whose skill's folder holds none or more than one (`` `spec-controller` `controller.md` Verdict record ``), is not guessed and is listed for the Council (E2) (cyber-sdd#289 Q103 O261). An `ADR-NNNN` name becomes the path of its record under `docs/adr/`, from the spec's folder, and a Markdown link to an external page that is not an issue or pull request becomes its bare URL (cyber-sdd#289 Q102 O258, F54). A decision that revised or confirmed the
   statement is kept like any other, so `revised by the Council 2026-12-14, Q18 O47` keeps `Q18 O47`. A decision such as `Q18 O47` is one item. A Markdown link to an issue or pull request becomes its reference as written (`cyber-sdd#289`).
-  <!-- ail id: E5; sdd.from: cyber-sdd#289 Q102 O258, cyber-sdd#289 Q103 O261, cyber-sdd#289 F54, cyber-sdd#289 Q71 P24, cyber-sdd#289 Q72 O197, cyber-sdd#289 Q96 O243, cyber-sdd#289 Q99 O252, cyber-sdd#289 J272, parent R287 -->
+  <!-- ail id: E5; sdd.from: parent R287; sdd.decided-by: cyber-sdd#289 {Q102, O258, Q103, O261, F54, Q71, P24, Q72, O197, Q96, O243, Q99, O252, J272} -->
 - E6 (directed) a quote, a date, the words "the Council" and "agent choice accepted", an `amended by` list, a `was:` trail, and a `replaces X` or `revises X` (history, parent R287) are not in
   `sdd.from`: they are in the record entry (E24), where nothing is lost.
-  <!-- ail id: E6; sdd.from: cyber-sdd#289 Q71 P24, cyber-sdd#289 Q89 O222, parent R287 -->
+  <!-- ail id: E6; sdd.from: parent R287; sdd.decided-by: cyber-sdd#289 {Q71, P24, Q89, O222} -->
 - E7 (directed) a source with no ID, no path, and no link that names the Council, or a session of it, with a date, such as `the Council in the session of 2026-11-29` or `session 2026-11-29`, becomes the item `Council <date>`; any other such source, one with no date or a free phrase such as `cold review 2026-11-30`, adds no item, and its words are in the record entry (E24) only. `Council <date>` is an item only when no decision follows before the next Council or agent phrase or the `;`: `the Council 2026-12-14, Q18 O47` is `Q18 O47` alone (cyber-sdd#289 Q102 O258, F58). The words that only join or introduce a source, such as `revised by` and `the agent`, add no item.
-  <!-- ail id: E7; sdd.from: cyber-sdd#289 Q71 P24, cyber-sdd#289 Q102 O258, cyber-sdd#289 F51, cyber-sdd#289 F55, parent R287 -->
+  <!-- ail id: E7; sdd.from: parent R287; sdd.decided-by: cyber-sdd#289 {Q71, P24, Q102, O258, F51, F55} -->
 - E8 (directed) a statement with no source gets no `sdd.from` key; its annotation holds `id` and the `sdd.serves` and `sdd.why` that E9, E10, and E11 give it, so every statement carries one.
-  <!-- ail id: E8; sdd.from: cyber-sdd#289 Q64 O178, parent R280 -->
+  <!-- ail id: E8; sdd.from: parent R280; sdd.decided-by: cyber-sdd#289 {Q64, O178} -->
 - E9 (directed) a `serves <IDs>` source, the bare `A` ID a goal cites, and the bare `G` and `A` IDs a use case's field bullets and extension statements cite (`Trigger (approved, G1)`, `UC1.2` citing `G7`) become the items of `sdd.serves`, not
   of `sdd.from`; an explicit `from X` is always `sdd.from`. The bold `- **serves:** parent#R6` bullets of functional specs are not statements and are left as they are. A range such as `R245 to R253` and a wildcard such as `UC*` are each one item as written. A bare `G`, `K`, `UC`, or statement ID that a statement cites with no `from` is an item of `sdd.from`, since only these cases go to `sdd.serves` (parent R286, R287). On an induced line whose only cited IDs are goals, those goals are its `sdd.from`, so it keeps a source (cyber-sdd#289 Q105 O265).
-  <!-- ail id: E9; sdd.from: cyber-sdd#289 Q70 O195, cyber-sdd#289 Q105 O265, parent R286 -->
+  <!-- ail id: E9; sdd.from: parent R286; sdd.decided-by: cyber-sdd#289 {Q70, O195, Q105, O265} -->
 - E10 (directed) the migration deletes every list item marked retired, with or without an ID, with what is nested under it, so no statement is kept as retired and `retired` is not a state (`statement.spec.md` E3). It also deletes a lead-in line that ended in a colon and now has no list under it, and a subsection heading it leaves with nothing under it; a section heading that the spec's form requires stays (parent R283). Its reason and its history are in git, and no record entry is written for it.
-  <!-- ail id: E10; sdd.from: cyber-sdd#289 Q125 O315, parent R282, parent R283 -->
+  <!-- ail id: E10; sdd.from: parent R282, parent R283; sdd.decided-by: cyber-sdd#289 {Q125, O315} -->
 - E11 (directed) a reason after a colon inside the parenthesis of an assumed or induced statement, a `was:` trail aside, becomes the `sdd.why` of the statement, and stays out of
   `sdd.from`; on any other state the text after a colon is in the record entry only (E24). The reason runs from the colon to the next semicolon outside double quotes, or to the closing parenthesis, and what follows a semicolon is read as sources again (E5 to E9).
-  <!-- ail id: E11; sdd.from: cyber-sdd#289 Q73 O202, cyber-sdd#289 Q89 O222, parent R288 -->
+  <!-- ail id: E11; sdd.from: parent R288; sdd.decided-by: cyber-sdd#289 {Q73, O202, Q89, O222} -->
 - E13 (directed) a value that would hold a semicolon is a line the migration cannot map, and is listed (E2), since `ail` 2.29.0 drops such an
   annotation silently (cyber-agentkit#737).
-  <!-- ail id: E13; sdd.from: cyber-sdd#289 P25, parent R289 -->
+  <!-- ail id: E13; sdd.from: parent R289; sdd.decided-by: cyber-sdd#289 P25 -->
 - E14 (directed) a file with a statement is opted in as parent R284 says. A file with front matter gets `metadata.ail: "1.0"` in it, written into the `metadata` map when it holds one and with the rest of the front matter kept, and a `<!-- ail 1.0 -->` comment it holds before its first heading is removed (parent R301); a file without front matter gets `<!-- ail 1.0 -->` before its first heading.
-  <!-- ail id: E14; sdd.from: cyber-sdd#289 Q68 O188, parent R284, cyber-sdd#289 Q133 O334, parent R301 -->
+  <!-- ail id: E14; sdd.from: parent R284, parent R301; sdd.decided-by: cyber-sdd#289 {Q68, O188, Q133, O334} -->
 - E15 (directed) an edge line of a `realization.md` is rewritten as any statement is.
-  <!-- ail id: E15; sdd.from: cyber-sdd#289 Q69 O192, parent R285 -->
+  <!-- ail id: E15; sdd.from: parent R285; sdd.decided-by: cyber-sdd#289 {Q69, O192} -->
 - E16 (assumed) a line already followed by an annotation is left as it is, so a second run changes nothing.
   <!-- ail id: E16; sdd.from: parent R283 -->
 - E17 (assumed) the ID, the state, and the text of a line are not changed; only the parenthesis and the annotation are.
@@ -138,46 +140,46 @@ flowchart TD
 - E18 (assumed) a file that is not a spec file, such as code, a test, a `SKILL.md`, or a reference, is neither read nor written, but for the fixtures of E20 and the record files of E24. A stub reply file under an eval `stubs` folder, even one named `<x>.spec.md`, is a reply, not a spec.
   <!-- ail id: E18; sdd.from: parent R283 -->
 - E19 (directed) a use-case field bullet is rewritten without an `id` key (`statement.spec.md` E21): its parenthesis keeps the state, and its sources and links move as for any statement; one whose parenthesis holds the state followed by `from` and no comma, such as `(induced from G2)`, reads as `(induced, from G2)`, so `G2` is its `sdd.from` (cyber-sdd#289 F52), and one whose state is followed by any other words and no comma is a line the migration cannot map and is listed (E2). A bullet with no parenthesized state, bold or not (`- **Trigger:**`, `- **serves:**`, `- Extensions:`), is not a field bullet (`statement.spec.md` E21) and is left untouched.
-  <!-- ail id: E19; sdd.from: cyber-sdd#289 Q67 O185, cyber-sdd#289 Q74 O203, cyber-sdd#289 F52, parent R283, parent R199 -->
+  <!-- ail id: E19; sdd.from: parent R283, parent R199; sdd.decided-by: cyber-sdd#289 {Q67, O185, Q74, O203, F52} -->
 - E20 (directed) the eval fixture specs under `skills/*/evals/**` migrate like any spec, and a fixture that is not a spec file, such as a `.diff`, is not rewritten: when it holds a statement line in the old form, the dry run lists it, to be fixed by hand, and while it is listed nothing is written (E2).
-  <!-- ail id: E20; sdd.from: cyber-sdd#289 Q67 O185, parent R283 -->
+  <!-- ail id: E20; sdd.from: parent R283; sdd.decided-by: cyber-sdd#289 {Q67, O185} -->
 - E21 (directed) the migration's own criteria stand in for the conservative check across its commit: each statement's ID, state, and text are unchanged and only provenance moved (E17); the commit is the migration commit of E26; `conservative` is not run over that commit, and every verdict row whose input is a migrated statement (`src/verdicts/hash.spec.md` E8) or a migrated file goes stale once.
-  <!-- ail id: E21; sdd.from: cyber-sdd#289 Q67 O185, parent R283, parent R199 -->
+  <!-- ail id: E21; sdd.from: parent R283, parent R199; sdd.decided-by: cyber-sdd#289 {Q67, O185} -->
 - E22 (directed) removing an ID with its retired item (E10) drops that ID from every `sdd.from` and `sdd.serves` that cites it, bare in its own file or qualified by the file that held it (`parent R186`), and adds a paragraph to the record entry of each citing statement that names the removed ID.
-  <!-- ail id: E22; sdd.from: cyber-sdd#289 Q125 O315, parent R282 -->
+  <!-- ail id: E22; sdd.from: parent R282; sdd.decided-by: cyber-sdd#289 {Q125, O315} -->
 - E23 (assumed) the run never leaves a spec set half in each form: a file that cannot be read is listed with its reason (E2) and nothing is written; a write that fails partway restores every file already written, and every record file
   already created is removed, to its state before the run, and the failure is reported.
   <!-- ail id: E23; sdd.from: parent R283 -->
 - E24 (directed) the migration moves the whole old parenthesis of every statement into its record entry, which it creates: the record file is `changes.md` beside a `README.md` or a `realization.md` (one file for both), and `<name>.changes.md` beside `<name>.spec.md`, with one `##` heading per statement ID; the field bullets of a use case are under the heading `## UC<n>` of the use case, whose entry holds one `Record before <date>: …` line per field bullet, each naming its field (Trigger, Inputs, …). An entry opens with
   `Record before <date>: <the old parenthesis, whole>`, the date being the day of the run. A line with no ID that holds a state has its entry under `## Section: <title of the nearest heading above it>` (E29), and the use case a heading carries a state for has its `## UC<n>` entry (E31). The record holds no criteria, and a file with no statement gets none.
-  <!-- ail id: E24; sdd.from: cyber-sdd#289 Q89 O222, parent R292, parent R287, parent R288, cyber-sdd#289 J249 -->
+  <!-- ail id: E24; sdd.from: parent R292, parent R287, parent R288; sdd.decided-by: cyber-sdd#289 {Q89, O222, J249} -->
 - E25 (directed) when a record file already exists, or a statement already has an entry, the run creates an entry only for a statement that is still in the old form and has none, and never overwrites or edits an entry that exists; a statement already in the new form is left as it is (E16), so a second run changes no statement and no record file, and a statement still in the old form with an entry already is listed (E2) for the Council.
-  <!-- ail id: E25; sdd.from: cyber-sdd#289 Q89 O222, parent R292, parent R283, `statement.spec.md` E13 -->
+  <!-- ail id: E25; sdd.from: parent R292, parent R283, `statement.spec.md` E13; sdd.decided-by: cyber-sdd#289 {Q89, O222} -->
 - E26 (directed) the commit of the migration is the one `record.spec.md` E3 finds by git, not by reading the old form: the first commit that holds the opt-in (as E14 places it) in a file of the spec set that E1 rewrites; a revision predates the migration, and a spec set with no such commit has not been migrated, as that statement says.
-  <!-- ail id: E26; sdd.from: cyber-sdd#289 Q93 O238, parent R283, cyber-sdd#289 J250, cyber-sdd#289 Q133 O334, parent R301, `record.spec.md` E3 -->
+  <!-- ail id: E26; sdd.from: parent R283, parent R301, `record.spec.md` E3; sdd.decided-by: cyber-sdd#289 {Q93, O238, J250, Q133, O334} -->
 - E27 (assumed) a root that is missing, or that holds no spec file, lists nothing and writes nothing, in the dry run and in the write, so a run over it ends with an empty list and no file changed.
   <!-- ail id: E27; sdd.from: parent R283 -->
 - E28 (directed) a qualifier before IDs is never stripped: it stays on each bare ID it covers, which are the IDs that follow it up to the next item that is not a bare ID, or the `;`, so `parent R3, R4, Q5 O6, R7` is `parent R3`, `parent R4`, `Q5 O6`, `R7`, and `parent R239 R241` is `parent R239` and `parent R241`; a decision after a qualifier stays one item with it (`cyber-sdd#289 Q65 O189`). A bare ID the old line wrote with no qualifier stays bare, but for a bare `R<n>` in a functional spec that the spec does not define itself: it is the parent's, and becomes `parent R<n>` when the parent defines it, or when the run removes it there, so E22 drops it. One the parent does not define is not written `parent R<n>`: it is left out as E32 says.
-  <!-- ail id: E28; sdd.from: cyber-sdd#289 Q109 O273, cyber-sdd#289 Q116 O292, J277, parent R287, parent R294, cyber-sdd#289 Q143 O357 -->
+  <!-- ail id: E28; sdd.from: parent R287, parent R294; sdd.decided-by: cyber-sdd#289 {Q109, O273, Q116, O292, J277, Q143, O357} -->
 - E29 (directed) a line with no ID that holds a state, a list item or a paragraph with a parenthesis that opens with a state, takes the form `(<state>) <text>` with an annotation after its last line and no `id` key (`statement.spec.md` E23): each such parenthesis leaves the text, the line opens with the lowest of the states (parent K2), the sources of all of them are its `sdd.from`, and the record entry is under `## Section: <title of the nearest heading above the line>`, one `Record before <date>: …` line per migrated line, each naming the line's first words. When a state the line drops is settled and the one it opens with is not, the line is listed for the Council (E2); a line above the first heading has no section, and is listed.
-  <!-- ail id: E29; sdd.from: cyber-sdd#289 Q123 O311, parent R199, parent R292 -->
+  <!-- ail id: E29; sdd.from: parent R199, parent R292; sdd.decided-by: cyber-sdd#289 {Q123, O311} -->
 - E30 (directed) a state written inside the text of a statement folds into that statement: its parenthesis leaves the text and goes whole to the statement's record entry, and its sources to the statement's `sdd.from`; when the inline state is settled and the statement's own is not, the line is listed for the Council (E2). A parenthesis in backticks is not read.
-  <!-- ail id: E30; sdd.from: cyber-sdd#289 Q123 O311, parent R283 -->
+  <!-- ail id: E30; sdd.from: parent R283; sdd.decided-by: cyber-sdd#289 {Q123, O311} -->
 - E31 (directed) a use case's heading `### UC<n> — <title> (<actor IDs>)` is migrated to `### UC<n> (<state>) — <title> (<actor IDs>)` with `<!-- ail id: UC<n> -->` on the line under it, its state being the lowest weight among its stateful field bullets, and a use case with no stateful field bullet is left as it is. An extension, `UC<n>.<m>`, that has no state of its own takes the state of its use case's Extensions bullet.
-  <!-- ail id: E31; sdd.from: cyber-sdd#289 Q120 O304, cyber-sdd#289 Q121 O307, cyber-sdd#289 Q126 O317, parent R283, parent K2 -->
+  <!-- ail id: E31; sdd.from: parent R283, parent K2; sdd.decided-by: cyber-sdd#289 {Q120, O304, Q121, O307, Q126, O317} -->
 - E32 (directed) every item the migration would write to `sdd.from` or `sdd.serves` is checked by the criterion of the validator (parent R295: it resolves to what it names); an item that does not resolve is left out of the annotation, kept in the record entry, and put on the worklist with its file, its line, the statement, and why it does not resolve, and when its statement is settled (parent K7) it is also listed for the Council (E2). An eval fixture is not checked.
-  <!-- ail id: E32; sdd.from: cyber-sdd#289 Q113 O285, cyber-sdd#289 Q116 O292, parent R295 -->
+  <!-- ail id: E32; sdd.from: parent R295; sdd.decided-by: cyber-sdd#289 {Q113, O285, Q116, O292} -->
 - E33 (directed) the script maps only the clear-cut sources, and a clear-cut source maps the same way every run; the rest are the worklist, which an agent maps by judgment using only words of the statement's old parenthesis, inventing nothing. The write waits on the Council for a judgment mapping of a settled statement's source, a source that resolves to several items, an induced statement left with no source, and a value that parent R289 refuses. After the agent maps the worklist, one cold judge, a subagent that did not map it, samples the judgment mappings against parent R287 and R295: of each kind of mapping (a path or file name, an ID re-pointed, a free phrase mapped to an ID, a reason moved to `sdd.why`, a source left out) all of them when ten or fewer, else ten and a tenth of the rest, rounded up. A mapping the Council confirmed is left out of the sample, and when none is left there is no round. A finding of the judge holds the commit until it is fixed; when no subagent can be started there is no commit. The agent's mappings enter the run through `--mappings <file>`, one JSON object a line with the statement's file and line, its `from`, `serves`, and `why`, and `confirmed` for one the Council confirmed (an empty confirmed one keeps the old parenthesis in the record only); each item of a mapping goes through the criterion validator like any other (E32), and one that does not resolve, or a `why` that holds a semicolon, is listed even when confirmed. A mapping may also give `state`, a state the Council gave the statement in place of its own (an induced statement with no source becomes assumed): the head takes it, the old parenthesis stays whole in the record, and a paragraph there says the state changed. A confirmed mapping also clears the listing of its statement's file name that resolves to none or several files, and of its line that holds a settled state besides the one it opens with.
-  <!-- ail id: E33; sdd.from: cyber-sdd#289 Q113 O285, cyber-sdd#289 Q114 O288, cyber-sdd#289 Q116 O292, parent R283, parent R287 -->
+  <!-- ail id: E33; sdd.from: parent R283, parent R287; sdd.decided-by: cyber-sdd#289 {Q113, O285, Q114, O288, Q116, O292} -->
 - E34 (directed) every path an item holds is relative to the package root: a path the old line wrote relative to its file's folder, and a Markdown link, read from its file's folder, are converted, and an ADR at `docs/adr/` at the repo root is written relative to the package root, with its `../`.
-  <!-- ail id: E34; sdd.from: cyber-sdd#289 Q110 O276, parent R287 -->
+  <!-- ail id: E34; sdd.from: parent R287; sdd.decided-by: cyber-sdd#289 {Q110, O276} -->
 - E35 (induced) a use case heading that comes out induced takes as its `sdd.from` the sources of its induced field bullets, each once, derived the way its state is (E31); when none of those bullets names a source the heading is listed for the Council (E2), and nothing is written.
-  <!-- ail id: E35; sdd.from: cyber-sdd#289 Q120 O304, parent K5 -->
+  <!-- ail id: E35; sdd.from: parent K5; sdd.decided-by: cyber-sdd#289 {Q120, O304} -->
 - E36 (induced) an extension written `- UC<n>.<m>: <text>`, with no state of its own, is rewritten `- UC<n>.<m> (<state>) <text>` with the state of its Extensions bullet (E31), its annotation gives it the `sdd.from` of that bullet when that state is induced, and its record entry says the state and the sources were taken from the bullet.
-  <!-- ail id: E36; sdd.from: cyber-sdd#289 Q121 O307, parent K5, parent R199 -->
+  <!-- ail id: E36; sdd.from: parent K5, parent R199; sdd.decided-by: cyber-sdd#289 {Q121, O307} -->
 - E37 (induced) the annotation of a list item that holds a nested item or a table is written as the last line of the item, after them, indented to the item's text, where `ail` reads it (`statement.spec.md` E12); any other statement has it right under its text.
-  <!-- ail id: E37; sdd.from: `statement.spec.md` E12, cyber-sdd#289 F83 -->
+  <!-- ail id: E37; sdd.from: `statement.spec.md` E12; sdd.decided-by: cyber-sdd#289 F83 -->
 - E38 (induced) a rewritten line has no colon after its state: the old separator `- <ID> (<state>): <text>` becomes `- <ID> (<state>) <text>` (`statement.spec.md` E27), and a colon with nothing after it, which opens the list under a field bullet, stays.
   <!-- ail id: E38; sdd.from: src/spec/migrate.ts, parent R199 -->
 - E39 (induced) the write goes through the write step (`write.spec.md`, spec-integrity R345), so the files and the project's registry are checked whole and written together: an output that would create an invalid reference, one that a statement's old text already held among them, is listed with its file and line as a line the migration did not write (E2), and a registry that cannot be read refuses it (spec-integrity R397); in either case nothing is written.
-  <!-- ail id: E39; sdd.from: src/spec/migrate.ts, ../../.agents/spec/spec-integrity/README.md#R345, ../../.agents/spec/spec-integrity/README.md#R384, ../../.agents/spec/spec-integrity/README.md#R397 -->
+  <!-- ail id: E39; sdd.from: src/spec/migrate.ts, ../../.agents/spec/spec-integrity/README.md#{R345, R384, R397} -->

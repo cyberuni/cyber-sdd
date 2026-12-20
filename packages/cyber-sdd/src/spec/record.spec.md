@@ -4,6 +4,8 @@ implements:
   - ../../skills/spec-controller/spec-controller.spec.md
 tests:
   - record.test.ts
+sources:
+  cyber-sdd: https://github.com/cyberuni/cyber-sdd
 metadata:
   ail: "1.0"
 ---
@@ -68,10 +70,10 @@ flowchart TD
 ```
 
 - E1 (directed) the record file of a `README.md` or a `realization.md` is `changes.md` beside it, one file for both, and of a `<name>.spec.md` it is `<name>.changes.md` beside it; any other file has none. A record file is named `changes.md` or `<name>.changes.md`, and is not a spec file.
-  <!-- ail id: E1; sdd.from: cyber-sdd#289 Q89 O222, cyber-sdd#289 P26, parent R292 -->
+  <!-- ail id: E1; sdd.from: parent R292; sdd.decided-by: cyber-sdd#289 {Q89, O222, P26} -->
 - E2 (directed) a `##` heading of a record file names a statement by its ID, a use case by `UC<n>`, or a section by `Section: <title>`, the title being that of the nearest heading above a line with a state and no ID; `Section: <title>` is the heading of that line's entry, and no statement ID or `UC<n>` can be the same text.
-  <!-- ail id: E2; sdd.from: cyber-sdd#289 Q123 O311, cyber-sdd#289 P26, parent R292 -->
+  <!-- ail id: E2; sdd.from: parent R292; sdd.decided-by: cyber-sdd#289 {Q123, O311, P26} -->
 - E3 (directed) the migration commit is found by git, not by reading the old form: it is the first commit in the history of the spec set that holds the opt-in (parent R284), the line `<!-- ail 1.0 -->` before the first heading or `metadata.ail: "1.0"` in the front matter, in a spec file, with eval and test fixtures excluded and prose that merely mentions the string not counting; a revision predates the migration when that commit is not its ancestor or itself, and a spec set with no such commit has not been migrated, so no revision predates it.
-  <!-- ail id: E3; sdd.from: cyber-sdd#289 Q93 O238, cyber-sdd#289 P26, parent R283, cyber-sdd#289 Q133 O334, parent R301 -->
+  <!-- ail id: E3; sdd.from: parent R283, parent R301; sdd.decided-by: cyber-sdd#289 {Q93, O238, P26, Q133, O334} -->
 - E4 (assumed) a file is a record file only where it sits beside the spec it records: `changes.md` in a folder under `.agents/spec/` or `.agents/specs/` that holds a `README.md` or `realization.md` of a design spec, and `<name>.changes.md` beside a `<name>.spec.md`. A project document such as `docs/changes.md`, with no spec beside it, is not a record file, so the tools that skip record files still read it. A file of an older revision is judged against the files of that revision, not against the working tree, so the record of a deleted spec is still a record.
-  <!-- ail id: E4; sdd.from: cyber-sdd#289 F87, cyber-sdd#289 P26, parent R292 -->
+  <!-- ail id: E4; sdd.from: parent R292; sdd.decided-by: cyber-sdd#289 {F87, P26} -->

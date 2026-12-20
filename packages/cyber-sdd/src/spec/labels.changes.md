@@ -12,6 +12,10 @@ Source: spec-integrity R532, R534 (approved by the Council), the criteria this p
 
 Revised: opting in is no longer `metadata.ail` alone. Source: cyber-sdd#304 Q16 (approved by the Council): "A file is an AIL file if it opts in with the comment line or with `metadata.ail`." Unit P2 of the spec-integrity build reads it through `parseInstructionFile` (cyber-sdd#304 Q19), so the model decides.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#304 Q16 Q19; added sdd.decided-by cyber-sdd#304 Q16; added sdd.decided-by cyber-sdd#304 Q19.
+
+The reference lists were formatted through the command (src/spec/labels.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R532 was gathered into ../../.agents/spec/spec-integrity/README.md#{R532, R534}; sdd.from ../../.agents/spec/spec-integrity/README.md#R534 was gathered into ../../.agents/spec/spec-integrity/README.md#{R532, R534}.
+
 ## E2
 
 Source: spec-integrity R532 (approved by the Council), the criteria this piece carries. Induced from `src/spec/labels.ts`, with its test `E2`.
@@ -35,6 +39,8 @@ Source: spec-integrity R533 (approved by the Council), the criteria this piece c
 ## E7
 
 Source: cyber-sdd#304 Q16 and Q19 (approved by the Council): every AIL file declares its items through the one label reader, rebuilt on cyber-agentkit's `parseInstructionFile`; spec-integrity R533 (the extents). The leading labels `declaredLabels` reads stay beside the model's IDs until cyber-agentkit reads them. Unit P2 of the spec-integrity build, with its test `E7`.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#304 Q16 Q19; added sdd.decided-by cyber-sdd#304 Q16; added sdd.decided-by cyber-sdd#304 Q19.
 
 ## E8
 

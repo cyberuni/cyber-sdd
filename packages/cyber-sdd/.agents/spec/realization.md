@@ -20,7 +20,7 @@ Q402 O747). The criteria are realized by the composition of `sdd`, `spec-control
 Each line is one edge, in the statement form of R199 and R285: the line holds an ID, a state, and the text, and the annotation sits under it; the text names the caller and
 the called piece and cites the called piece's intent part with a link. The edges are induced, since the Architect
 reads them off how the code is split (R209).
-  <!-- ail sdd.from: Q226 O346 -->
+  <!-- ail sdd.decided-by: Council 2026-12-09 {Q226, O346} -->
 
 Not every criterion has a graph yet. `## Untraced`, the last section, lists each criterion that has none, one
 `- R<n>` per line, as [R254](README.md) says; the form of this file and of the list is
@@ -389,7 +389,7 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 ## R258
 
 - R258.1 (induced) implement -> script `src/implement`: [revisions UC1](../../src/implement/revisions.spec.md#uc1--count-the-revisions-of-a-failure-a1). Tests: vitest tests `src/implement/revisions.test.ts#E5`.
-  <!-- ail id: R258.1; sdd.from: src/implement/revisions.ts, Q12 O25, J32 -->
+  <!-- ail id: R258.1; sdd.from: src/implement/revisions.ts; sdd.decided-by: Council 2026-12-13 {Q12, O25, J32} -->
 - R258.2 (induced) sdd -> implement: [implement UC10](../../skills/implement-workflow/implement-workflow.spec.md#uc10--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement-workflow cases `create-gate-judge-stuck`.
   <!-- ail id: R258.2; sdd.from: skills/implement-workflow/references/gate.md -->
 
@@ -427,7 +427,7 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 ## R249
 
 - R249.1 (induced) implement -> code: [code UC5](../../skills/code-controller/code-controller.spec.md#uc5--decide-the-criterias-verdicts-a1). Tests: code-controller cases `gate-judge-finding`.
-  <!-- ail id: R249.1; sdd.from: skills/code-controller/references/judge.md, Q215 -->
+  <!-- ail id: R249.1; sdd.from: skills/code-controller/references/judge.md; sdd.decided-by: Council 2026-12-09 Q215 -->
 
 ## R250
 

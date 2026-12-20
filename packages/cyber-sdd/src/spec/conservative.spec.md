@@ -4,6 +4,8 @@ implements:
   - ../../skills/spec-controller/spec-controller.spec.md
 tests:
   - conservative.test.ts
+sources:
+  cyber-sdd: https://github.com/cyberuni/cyber-sdd
 metadata:
   ail: "1.0"
 ---
@@ -56,7 +58,7 @@ flowchart TD
 
 - E1 (directed) when every statement settled before the change is still in the spec
   under its ID, is still settled (its state is the word after the ID), and has the same text, the change is conservative.
-  <!-- ail id: E1; sdd.from: `spec-controller.spec.md` E59, parent K11, parent R279, cyber-sdd#289 Q65 O189, cyber-sdd#289 Q100 O253 -->
+  <!-- ail id: E1; sdd.from: `spec-controller.spec.md` E59, parent K11, parent R279; sdd.decided-by: cyber-sdd#289 {Q65, O189, Q100, O253} -->
 - E2 (induced) when a statement settled before the change is gone
   (parent R60, cyber-sdd#289 Q125 O315: no statement is kept as retired), the change is not conservative, and the answer names it.
   <!-- ail id: E2; sdd.from: `spec-controller.spec.md` E60, parent K11, parent R60 -->
@@ -71,7 +73,7 @@ flowchart TD
   words, whether it is the same statement is a judgment this rule does not make, so the answer is `undecided` and asks
   it, naming each such statement. Words that differ only in spaces or line breaks are the same words, and so is a
   change in the annotation under the statement (its `sdd.from`, `sdd.serves`, or `sdd.why`, parent R280), which is not part of its words.
-  <!-- ail id: E5; sdd.from: `spec-controller.spec.md` E61, parent R61, cyber-sdd#289 Q64 O178, cyber-sdd#289 Q100 O253 -->
+  <!-- ail id: E5; sdd.from: `spec-controller.spec.md` E61, parent R61; sdd.decided-by: cyber-sdd#289 {Q64, O178, Q100, O253} -->
 - E6 (assumed) a settled statement that is gone or no longer settled decides the answer as not conservative whatever
   the answer to a question under E5 or E8, since no answer to it can make the change conservative.
   <!-- ail id: E6 -->
@@ -81,7 +83,7 @@ flowchart TD
   `undecided`, naming it, unless E2 or E3 already settles the answer.
   <!-- ail id: E8 -->
 - E9 (induced) a use-case heading that carries a state, `### UC<n> (<state>) — <title> (<actor IDs>)`, is a statement of the spec like any other (parent R199, K1): a settled one that is gone, no longer settled, or retitled decides the answer by E2, E3, and E5, and one that is unsettled counts for nothing (E4).
-  <!-- ail id: E9; sdd.from: src/spec/conservative.ts, cyber-sdd#289 Q117 O303, parent R199 -->
+  <!-- ail id: E9; sdd.from: src/spec/conservative.ts, parent R199; sdd.decided-by: cyber-sdd#289 {Q117, O303} -->
 
 The text of a statement that does not parse as a statement line of parent R199 is the whole line after its ID, so any edit
 to such a line counts as other words (E5); its state is the first word in its parenthesis.

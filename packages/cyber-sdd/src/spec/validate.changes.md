@@ -46,6 +46,8 @@ Record before 2026-12-18: (induced, from `spec-controller` skill V9)
 
 Record before 2026-12-18: (induced, from `spec-controller` skill V10, revised by the agent, cyber-sdd#289 round 6 J256)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 J256; added sdd.decided-by cyber-sdd#289 J256.
+
 ## E10
 
 Record before 2026-12-18: (induced, from `spec-controller` skill V11)
@@ -90,37 +92,55 @@ Record before 2026-12-18: (assumed)
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q232 O361)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q232 O361` is named from the dated record: Council 2026-12-09 (record entry of this statement). Updated through the command: removed sdd.from Q232 O361; added sdd.decided-by Council 2026-12-09 Q232; added sdd.decided-by Council 2026-12-09 O361.
+
 ## E21
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q232 O361)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q232 O361` is named from the dated record: Council 2026-12-09 (record entry of this statement). Updated through the command: removed sdd.from Q232 O361; added sdd.decided-by Council 2026-12-09 Q232; added sdd.decided-by Council 2026-12-09 O361.
 
 ## E22
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q232 O361)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q232 O361` is named from the dated record: Council 2026-12-09 (record entry of this statement). Updated through the command: removed sdd.from Q232 O361; added sdd.decided-by Council 2026-12-09 Q232; added sdd.decided-by Council 2026-12-09 O361.
+
 ## E23
 
 Record before 2026-12-18: (assumed, from the Council's decision O362, 2026-12-09)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `O362` is named from the dated record: Council 2026-12-09 (record entry of this statement). Updated through the command: removed sdd.from O362; added sdd.decided-by Council 2026-12-09 O362.
 
 ## E24
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q232 O361; revised for cyber-sdd#289 Q74 O203)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q232 O361` is named from the dated record: Council 2026-12-09 (record entry of this statement). Updated through the command: removed sdd.from Q232 O361; removed sdd.from cyber-sdd#289 Q74 O203; added sdd.decided-by Council 2026-12-09 Q232; added sdd.decided-by Council 2026-12-09 O361; added sdd.decided-by cyber-sdd#289 Q74; added sdd.decided-by cyber-sdd#289 O203.
+
 ## E25
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q232 O361)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q232 O361` is named from the dated record: Council 2026-12-09 (record entry of this statement). Updated through the command: removed sdd.from Q232 O361; added sdd.decided-by Council 2026-12-09 Q232; added sdd.decided-by Council 2026-12-09 O361.
 
 ## E26
 
 Record before 2026-12-18: (assumed, Q232 O361)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q232 O361` is named from the dated record: Council 2026-12-09 (dated records that quote it). Updated through the command: removed sdd.from Q232 O361; added sdd.decided-by Council 2026-12-09 Q232; added sdd.decided-by Council 2026-12-09 O361.
+
 ## E27
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q233, "assumed is not blocking")
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q233` is named from the dated record: Council 2026-12-09 (record entry of this statement). Updated through the command: removed sdd.from Q233; added sdd.decided-by Council 2026-12-09 Q233.
+
 ## E28
 
 Record before 2026-12-18: (directed, the Council 2026-12-10, O409)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `O409` is named from the dated record: Council 2026-12-10 (record entry of this statement). Updated through the command: removed sdd.from O409; added sdd.decided-by Council 2026-12-10 O409.
 
 ## E29
 
@@ -130,21 +150,31 @@ Record before 2026-12-18: (induced, from parent R199, R280, `ids.spec.md` E9)
 
 Record before 2026-12-18: (assumed, from cyber-sdd#289 Q67 O185, parent R283)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q67 O185; added sdd.decided-by cyber-sdd#289 Q67; added sdd.decided-by cyber-sdd#289 O185.
+
 ## E31
 
 Record before 2026-12-18: (directed, the Council 2026-12-17, cyber-sdd#289 Q89 O222, parent R292)
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q89 O222; added sdd.decided-by cyber-sdd#289 Q89; added sdd.decided-by cyber-sdd#289 O222.
 
 ## E32
 
 Record before 2026-12-18: (directed, the Council 2026-12-17, cyber-sdd#289 Q89 O222, parent R292, revised by the agent, cyber-sdd#289 round 7 J268)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q89 O222; removed sdd.from cyber-sdd#289 J268; added sdd.decided-by cyber-sdd#289 Q89; added sdd.decided-by cyber-sdd#289 O222; added sdd.decided-by cyber-sdd#289 J268.
+
 ## E33
 
 Record before 2026-12-18: (directed, the Council 2026-12-18, cyber-sdd#289 Q113 O285, parent R295)
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q113 O285; added sdd.decided-by cyber-sdd#289 Q113; added sdd.decided-by cyber-sdd#289 O285.
+
 ## E34
 
 Source: spec-integrity R341, R435, R445 (approved by the Council), unit 1 of its build: the resolver reads the keyed reference model, additively. Induced from `src/spec/validate.ts`, with its test `E34`.
+
+The reference lists were formatted through the command (src/spec/validate.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R341 was gathered into ../../.agents/spec/spec-integrity/README.md#{R341, R435, R445}; sdd.from ../../.agents/spec/spec-integrity/README.md#R435 was gathered into ../../.agents/spec/spec-integrity/README.md#{R341, R435, R445}; sdd.from ../../.agents/spec/spec-integrity/README.md#R445 was gathered into ../../.agents/spec/spec-integrity/README.md#{R341, R435, R445}.
 
 ## E35
 
@@ -154,11 +184,13 @@ Source: spec-integrity R501, R508 (approved by the Council), unit 3 of its build
 
 Source: spec-integrity R446, R503, R504, R507, R509 (approved by the Council), unit 4 of its build: the whole-project check. Induced from `src/spec/validate.ts`, with its test `E36`.
 
+The reference lists were formatted through the command (src/spec/validate.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R446 was gathered into ../../.agents/spec/spec-integrity/README.md#{R446, R503, R504, R507, R509}; sdd.from ../../.agents/spec/spec-integrity/README.md#R503 was gathered into ../../.agents/spec/spec-integrity/README.md#{R446, R503, R504, R507, R509}; sdd.from ../../.agents/spec/spec-integrity/README.md#R504 was gathered into ../../.agents/spec/spec-integrity/README.md#{R446, R503, R504, R507, R509}; sdd.from ../../.agents/spec/spec-integrity/README.md#R507 was gathered into ../../.agents/spec/spec-integrity/README.md#{R446, R503, R504, R507, R509}; sdd.from ../../.agents/spec/spec-integrity/README.md#R509 was gathered into ../../.agents/spec/spec-integrity/README.md#{R446, R503, R504, R507, R509}.
 
 ## E37
 
 Source: spec-integrity R328, R329, R330, R374 (approved by the Council), unit 4 of its build: the whole-project check. Induced from `src/spec/validate.ts`, with its test `E37`.
 
+The reference lists were formatted through the command (src/spec/validate.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R328 was gathered into ../../.agents/spec/spec-integrity/README.md#{R328, R329, R330, R374}; sdd.from ../../.agents/spec/spec-integrity/README.md#R329 was gathered into ../../.agents/spec/spec-integrity/README.md#{R328, R329, R330, R374}; sdd.from ../../.agents/spec/spec-integrity/README.md#R330 was gathered into ../../.agents/spec/spec-integrity/README.md#{R328, R329, R330, R374}; sdd.from ../../.agents/spec/spec-integrity/README.md#R374 was gathered into ../../.agents/spec/spec-integrity/README.md#{R328, R329, R330, R374}.
 
 ## E38
 
@@ -167,3 +199,5 @@ Source: spec-integrity R413 (approved by the Council), unit 4 of its build: the 
 ## E39
 
 Source: spec-integrity R331, R400, R341 (approved by the Council), unit 6 of its build. Induced from `src/spec/validate.ts`, with its test `E39`.
+
+The reference lists were formatted through the command (src/spec/validate.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R331 was gathered into ../../.agents/spec/spec-integrity/README.md#{R331, R400, R341}; sdd.from ../../.agents/spec/spec-integrity/README.md#R400 was gathered into ../../.agents/spec/spec-integrity/README.md#{R331, R400, R341}; sdd.from ../../.agents/spec/spec-integrity/README.md#R341 was gathered into ../../.agents/spec/spec-integrity/README.md#{R331, R400, R341}.

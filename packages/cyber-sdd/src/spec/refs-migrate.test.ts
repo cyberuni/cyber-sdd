@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { checkProject } from './project.js'
-import { type PlannedItem, planRefsMigration } from './refs-migrate.js'
+import { applyRefsMigration, type PlannedItem, planRefsMigration } from './refs-migrate.js'
 
 let root: string
 const put = (path: string, text: string) => {
@@ -62,7 +62,7 @@ describe('the dry-run plan of the migration to the keyed forms (spec-integrity u
 				{ list: 'sdd.decided-by', item: 'cyber-sdd#289 Q1' },
 				{ list: 'sdd.decided-by', item: 'cyber-sdd#289 O2' },
 			],
-			entries: [{ key: 'cyber-sdd', url: 'https://github.com/cyber-uni/cyber-sdd' }],
+			entries: [{ key: 'cyber-sdd', url: 'https://github.com/cyberuni/cyber-sdd' }],
 		})
 		const council = items.get('Council 2026-12-09') as PlannedItem
 		expect(council.add).toEqual([{ list: 'sdd.decided-by', item: 'Council 2026-12-09' }])
@@ -175,5 +175,79 @@ describe('the dry-run plan of the migration to the keyed forms (spec-integrity u
 		const refused = run('--root', root)
 		expect(refused.status).toBe(2)
 		expect(snapshot(root)).toEqual(before)
+	})
+
+	describe('the apply of the decisions (spec-integrity unit 8c)', () => {
+		const a = 'src/a.spec.md'
+		const text = (path: string) => readFileSync(join(root, path), 'utf8')
+		beforeEach(() => {
+			put(
+				a,
+				spec(
+					OLD,
+					'### UC1 (directed) \u2014 T\n<!-- ail id: UC1 -->\n\n- Trigger (directed) a trigger.\n  <!-- ail sdd.from: Q4 O5 -->\n',
+					'(directed) the outcome.\n  <!-- ail sdd.from: cyber-sdd#304 Q1, Q4 O5 -->\n',
+					stmt('E1', 'sdd.from: cyber-sdd#289 Q1 O2, Council 2026-12-09, Q9 O8, parent R1'),
+					stmt('E2', 'sdd.from: Q7 O3, cyber-sdd#289 Q3'),
+				),
+			)
+		})
+		const named = [
+			{ file: a, statement: 'E1', item: 'Q9 O8', source: 'Council 2026-12-02', evidence: 'the Council 2026-12-02' },
+			{ file: a, statement: 'Trigger', item: 'Q4 O5', source: 'cyber-sdd#289' },
+			{ file: a, statement: 'the line', item: 'Q4 O5', source: 'cyber-sdd#289' },
+		]
+		it('E9: the decisions of sdd.from move to sdd.decided-by through the commands, with the sources entry and a record paragraph, and read back to the same decision', () => {
+			const result = applyRefsMigration(root, { kind: 'decision', attribution: named })
+			expect(result).toMatchObject({ ok: true, statements: 4, items: 7 })
+			expect(result.files.map((f) => f.file)).toEqual([a])
+			expect(result.files[0]).toMatchObject({ entries: ['cyber-sdd'], refused: [], unverified: [] })
+			const out = text(a)
+			expect(out).toContain('sources:\n  cyber-sdd: https://github.com/cyberuni/cyber-sdd\n')
+			expect(out).toContain('sdd.from: parent R1; sdd.decided-by: ')
+			expect(out).toMatch(
+				/Trigger \(directed\) a trigger\.\n {2}<!-- ail sdd\.decided-by: cyber-sdd#289 \{Q4, O5\} -->/,
+			)
+			const edits = text('src/a.changes.md')
+			expect(edits).toContain('Updated through the command: removed sdd.from cyber-sdd#289 Q1 O2')
+			expect(edits).toContain('is named from the dated record: the Council 2026-12-02')
+			const left = planRefsMigration(root).files.flatMap((f) => f.items.filter((i) => i.kind === 'decision'))
+			expect(left.map((i) => i.item)).toEqual(['Q7 O3'])
+			// A rerun finds nothing to move, and the registry check reads the file whole.
+			expect(applyRefsMigration(root, { kind: 'decision', attribution: named }).files).toEqual([])
+			expect(checkProject(root, { legacy: true }).failures).toEqual([])
+			expect(checkProject(root, { legacy: false }).failures.map((f) => f.message.match(/"([^"]+)"/)?.[1])).toEqual([
+				'parent R1',
+				'Q7 O3',
+			])
+		})
+		it('E10: a decision with no source and no attribution is left as written and listed, and the files run in sorted order', () => {
+			put('src/0.spec.md', spec(OLD, stmt('E1', 'sdd.from: cyber-sdd#289 Q1 O2')))
+			const result = applyRefsMigration(root, { kind: 'decision' })
+			expect(result.files.map((f) => f.file)).toEqual(['src/0.spec.md', a])
+			expect(result.left.map((i) => i.item)).toEqual(['Q4 O5', 'Q4 O5', 'Q9 O8', 'Q7 O3'])
+			expect(text(a)).toContain('sdd.from: Q4 O5')
+			expect(text(a)).not.toContain('Q9 O8; ')
+			expect(text('src/0.spec.md')).toContain('sdd.decided-by: cyber-sdd#289 {Q1, O2}')
+		})
+		it('E9: rules.mjs refs-migrate --apply --kind decision applies the decisions, and refuses an apply with no kind', () => {
+			const script = join(import.meta.dirname, '../../skills/spec-controller/scripts/rules.mjs')
+			const run = (...args: string[]) => spawnSync('node', [script, 'refs-migrate', ...args], { encoding: 'utf8' })
+			put('named.json', JSON.stringify(named))
+			expect(run('--apply', '--root', root).status).toBe(2)
+			expect(run('--apply', '--dry-run', '--kind', 'decision', '--root', root).status).toBe(2)
+			const done = run(
+				'--apply',
+				'--kind',
+				'decision',
+				'--attribution',
+				join(root, 'named.json'),
+				'--summary',
+				'--root',
+				root,
+			)
+			expect(done.status).toBe(0)
+			expect(JSON.parse(done.stdout)).toMatchObject({ ok: true, items: 7, left: 1 })
+		})
 	})
 })

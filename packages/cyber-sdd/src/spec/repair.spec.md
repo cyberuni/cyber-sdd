@@ -54,7 +54,7 @@ flowchart TD
 ```
 
 - E1 (induced) when one statement is settled and the other is not, the unsettled one changes, by revision or removal, and the settled one stands.
-  <!-- ail id: E1; sdd.from: `spec-controller.spec.md` E48, parent K7, parent R67, Q244 O389 -->
+  <!-- ail id: E1; sdd.from: `spec-controller.spec.md` E48, parent K7, parent R67; sdd.decided-by: Council 2026-12-09 {Q244, O389} -->
 - E2 (induced) of two unsettled statements of different states, the lowest-ranked
   changes, and an assumed one ranks lowest.
   <!-- ail id: E2; sdd.from: `spec-controller.spec.md` E49, parent K2 -->

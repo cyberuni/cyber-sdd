@@ -91,3 +91,7 @@ Source: spec-integrity UC27.4, R320, R397 (in the states the design spec holds t
 ## E21
 
 Source: spec-integrity R342 (in the states the design spec holds them), unit 7j of its build. Induced from `src/spec/spec-remove.ts`, with its test `E21`.
+
+## E22
+
+Source: spec-integrity UC27.12, R545 (cyber-sdd#304 Q26 O46), build 9 unit 9a. Induced from src/spec/spec-remove.ts.

@@ -54,6 +54,7 @@ flowchart TD
   U -->|E19: A file changed after it was read| o19[Refused, the file named]
   U -->|E20: A failure before or during the writes| o20[Nothing written, or the files written reported]
   U -->|E21: The skill script and the command line| o21[The same result as the function]
+  U -->|E22: The root design spec| o22[Refused, nothing changed]
 ```
 
 - E1 (induced) a functional spec nothing cites is gone with its changes and verdicts records and every statement ID of it is retired in the registry, which is written with the files, and the check reports no invalid reference (R381, R391).
@@ -98,3 +99,5 @@ flowchart TD
   <!-- ail id: E20; sdd.from: spec-integrity#{UC27.4, R320, R397} -->
 - E21 (induced) `rules.mjs remove-spec` of the `spec-controller` skill gives the result of `removeSpec` for the same input, printing it and exiting 0 for a removal, a mark, or a keep, printing the refusal and exiting 1, and a wrong usage exits 2 (R342).
   <!-- ail id: E21; sdd.from: spec-integrity#R342 -->
+- E22 (induced) the root design spec, the one `.agents/spec/README.md` or `spec.md`, asked to be removed is refused before the nested design specs (R418) and the entries that name it (R494) are looked at, whatever they hold, the refusal names it, and no file changes (UC27.12, R545).
+  <!-- ail id: E22; sdd.from: spec-integrity#{UC27.12, R545} -->

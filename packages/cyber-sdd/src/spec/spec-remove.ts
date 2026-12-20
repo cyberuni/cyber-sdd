@@ -1,5 +1,5 @@
 // The command that removes a spec file (spec-integrity UC27, R320, R322, R364, R381, R383, R391, R406, R418, R438, R494,
-// R495, R496): the file is gone with the records beside it (its changes, realization, and verdict files) and, for a child
+// R495, R496, R545): the file is gone with the records beside it (its changes, realization, and verdict files) and, for a child
 // design spec, its row in the parent's table of children, once no reference cites a statement of it. A file that another
 // file's `implements:`, `imports:`, or `sources:` names is not removed at first: the command marks it to be removed in its
 // front matter and names each entry and citer, and a second removal completes it, dropping each entry that names it. The
@@ -30,7 +30,7 @@ export interface SpecRemoveInput {
 	record?: string
 }
 
-type Reason = 'usage' | 'missing' | 'nested' | 'cited' | 'not-marked' | 'form' | CommitReason
+type Reason = 'usage' | 'missing' | 'root' | 'nested' | 'cited' | 'not-marked' | 'form' | CommitReason
 
 /** What holds a removal back, or what a mark names: an entry that names the file, an item that cites through its key, a citer of a statement of it. */
 interface Citer {
@@ -118,6 +118,11 @@ export function removeSpec(root: string, input: SpecRemoveInput, options: WriteO
 			{ item: input.file },
 		)
 	const rel = shown(abs)
+	// UC27.12, R545: the project's root design spec is never removed; this comes before R418 and R494 look at it.
+	if (isDesignName(basename(abs)) && dirname(abs) === join(base, '.agents', 'spec'))
+		return refuse('root', `${rel} is the project's root design spec, which no removal takes, so nothing was written`, {
+			item: rel,
+		})
 	const before = reading.text(abs)
 	const mark = removalMark(reading.doc(abs).front)
 	const record = recordFileOf(abs)

@@ -45259,6 +45259,18 @@
 							]
 						}
 					]
+				},
+				"E22": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#{UC27.12, R545}",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#UC27.12",
+								".agents/spec/spec-integrity/README.md#R545"
+							]
+						}
+					]
 				}
 			},
 			"retired": []

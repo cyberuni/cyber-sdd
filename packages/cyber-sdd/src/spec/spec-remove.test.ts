@@ -453,3 +453,18 @@ describe('the skill script (R342)', () => {
 		expect(exec(NAMED, LIB).status).toBe(2)
 	})
 })
+
+describe('the root design spec (UC27.12, R545)', () => {
+	it('E22: the root design spec is refused, named, and nothing changes, before the nested design specs (R418) and the entries that name it (R494) are looked at', () => {
+		// The fixture's root holds nested design specs (R418 would refuse) and alpha, beta, and gamma name it as `project-spec` (R494 would mark).
+		const r = refused(ROOT)
+		expect(r).toMatchObject({ done: false, reason: 'root', item: ROOT })
+		expect(r.message).toContain(ROOT)
+		expect(refused('.agents/spec').reason).toBe('root')
+		expect(refused(ROOT, { reason: 'gone' }).reason).toBe('root')
+		expect(refused(ROOT, { keep: true }).reason).toBe('root')
+		// A child design spec is not the root.
+		done(BETA)
+		expect(has(BETA)).toBe(false)
+	})
+})

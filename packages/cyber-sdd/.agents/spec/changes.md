@@ -600,6 +600,8 @@ Council 2026-12-20, cyber-sdd#289 Q452 O866, the Council's words: "ok", to the r
 
 Council 2026-12-20, cyber-sdd#304 Q3 O7, on judge finding cyber-sdd#304 F1 of spec-integrity's round 22, the Council's words: "q3 o7." An agent revised this for consistency, as a subagent of a spec-integrity Write: a wildcard such as `UC*` is a placeholder for the child spec a criterion is applied to, valid by its form where V5 allows it, in a parent whose family holds a use case, expanded to no list of IDs and holding no edge in the graph (spec-integrity R530); its IDs no longer count as members of a braced group. It stays directed.
 
+Judge round 27 finding cyber-sdd#304 F34, settled by the agent. An agent revised this, as a subagent, the closed prefix set `UC`, `G`, `K`, `A`, `N`, `R`, `E`, `W` of the items of `sdd.from` and `sdd.serves` to "a statement ID (a list identifier, spec-integrity R532)", on cyber-sdd#304 Q5 O18, the Council's words "the E or D are not fixed" and "The key is they are not necessarily fixed".
+
 ## R288
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q73 O202, revised by the Council 2026-12-17, cyber-sdd#289 Q89 O222, revised by the Council 2026-12-18, cyber-sdd#289 Q125 O315, revised by the agent, cyber-sdd#289 round 15 J364; serves R280; from UC*, G8, A4)

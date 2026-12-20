@@ -197,13 +197,13 @@ One row per call the workflow makes to a controller.
 | E5 | Reconcile | a change that landed | what it kept, changed, and added |
 
 - E3 (directed) an Ask sends an intent and returns what it implies for the set.
-  <!-- ail id: E3; sdd.from: Q62 O45, R83, parent R70 -->
+  <!-- ail id: E3; sdd.from: Q62 O45, parent R70 -->
 - E4 (directed) a Write sends the intent and references to the criteria above, and returns
   what was written. A Write may also carry a design criterion's verdict as `code-controller` returned it, which `spec-controller` records (E111).
-  <!-- ail id: E4; sdd.from: Q62 O45, R83 -->
+  <!-- ail id: E4; sdd.from: Q62 O45, parent R70 -->
 - E5 (directed) a Reconcile sends a change that landed, and returns what was kept, changed, and
   added.
-  <!-- ail id: E5; sdd.from: Q62 O45, R83 -->
+  <!-- ail id: E5; sdd.from: Q62 O45, parent R70 -->
 
 (induced) A call carries intent and references to criteria, never the criteria's text; within one session, a call is loading
 the controller's skill, or briefing a subagent, with that shape; the call's text starts
@@ -263,10 +263,10 @@ flowchart TD
 - E12 (directed) the references to criteria
   `spec-controller` returns go down to `code-controller` in a Write, and a change that adds or changes criteria is followed through by
   the workflow already running it, down to the test runner; no other workflow is notified.
-  <!-- ail id: E12; sdd.from: P26, Q77, P31, R86 -->
+  <!-- ail id: E12; sdd.from: P26, Q77, P31, parent R65 -->
 - E14 (directed) the verdicts `code-controller` returns, one per
   design criterion, go up as returned, as the Design criteria's verdicts section below says (E109 to E112).
-  <!-- ail id: E14; sdd.from: P26, Q77, Q137 O136, R86, R109, parent R192 -->
+  <!-- ail id: E14; sdd.from: P26, Q77, Q137 O136, parent R192 -->
 - E15 (induced) the statements `code-controller` induces travel back in its Reconcile return, and the workflow
   sends them to `spec-controller` as the intent of a Reconcile.
   <!-- ail id: E15; sdd.from: .agents/spec/implement/README.md -->
@@ -482,15 +482,15 @@ flowchart TD
   Council.
   <!-- ail id: E27; sdd.from: parent R54, parent UC1.4 -->
 - E28 (induced) otherwise the failure goes to the implementation controller.
-  <!-- ail id: E28; sdd.from: R127 -->
+  <!-- ail id: E28; sdd.from: parent R54 -->
 - E29 (induced) the workflow counts the revisions of each
   failure, by criterion ID and failing check, and revises again while fewer than two have left it. Each revision is
   committed with the criterion ID, the failing check, and its number in the message, so a later session counts the
   revisions already made from the history.
-  <!-- ail id: E29; sdd.from: R127, Q130 O120 -->
+  <!-- ail id: E29; sdd.from: Q130 O120, parent R78, parent UC1.7 -->
 - E30 (induced) after two revisions that leave the same test failure, it stops
   revising and sends the Council the failure with the failing lines.
-  <!-- ail id: E30; sdd.from: R127, parent R78 -->
+  <!-- ail id: E30; sdd.from: parent R78 -->
 - E154 (induced) a judge finding is revised by `code-controller`'s remediation rules (`code-controller.spec.md` E128) and counted as a failure is, with the piece's spec file as the criterion and the finding's check ID as the check, by `rules.mjs revisions --kind judge`: after three failed rounds on the same finding it stops revising and sends the Council the finding with the failing lines.
   <!-- ail id: E154; sdd.from: parent R258, parent R251, Q12 O25, J32, R258 -->
 - E156 (directed) a request that carries on a failing gate or a judge finding is
@@ -517,7 +517,7 @@ to it.
   <!-- ail id: E33; sdd.from: parent R23 -->
 - E34 (induced) the hand-off lists
   every statement revised during the run, with what led to it, such as a failed verdict, a Reconcile, or a finding.
-  <!-- ail id: E34; sdd.from: R127, parent R54, Q52, J238 -->
+  <!-- ail id: E34; sdd.from: parent R54, Q52, J238 -->
 - E94 (induced) the hand-off lists each known issue with the
   Council's reason, as passing the gate.
   <!-- ail id: E94; sdd.from: parent R173, parent G6 -->

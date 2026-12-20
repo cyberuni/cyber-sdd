@@ -82,13 +82,19 @@ Record before 2026-12-18: (induced, from E30; F79)
 
 Record before 2026-12-18: (directed, Q62 O45, from R83, parent R70)
 
+R83 removed: retired as prose by a8bc43e8 (succ-map R83, skills/feature/feature.spec.md:20 at a8bc43e8^, serves R70); E3 already cites parent R70, so nothing is added Updated through the command: removed sdd.from R83.
+
 ## E4
 
 Record before 2026-12-18: (directed, Q62 O45, from R83, R119)
 
+R83 removed (succ-map): retired as prose by a8bc43e8; skills/feature/feature.spec.md:20 at a8bc43e8^ serves R70; replaced by parent R70 (its sources) Updated through the command: added sdd.from parent R70; removed sdd.from R83.
+
 ## E5
 
 Record before 2026-12-18: (directed, Q62 O45, from R83)
+
+R83 removed (succ-map): retired as prose by a8bc43e8; skills/feature/feature.spec.md:20 at a8bc43e8^ serves R70; replaced by parent R70 (its sources) Updated through the command: added sdd.from parent R70; removed sdd.from R83.
 
 ## E115
 
@@ -118,9 +124,15 @@ Record before 2026-12-18: (approved, from R66, and parent R26)
 
 Record before 2026-12-18: (directed, P26, confirmed by the Council, Q77, and reworded, P31, from R86, R106)
 
+R86 removed (succ-map): retired as prose by a8bc43e8; skills/feature/feature.spec.md:37 at a8bc43e8^ serves R65; replaced by parent R65 (its sources) Updated through the command: added sdd.from parent R65; removed sdd.from R86.
+
 ## E14
 
 Record before 2026-12-18: (directed, P26, confirmed by the Council, Q77, revised by the Council 2026-12-03, Q137 O136, which moved the roll-up from the workflow to `code-controller`, from R86, R109, parent R192)
+
+R86 removed (succ-map): retired as prose by a8bc43e8; skills/feature/feature.spec.md:37 at a8bc43e8^ serves R65; dropped, the statement already cites its sources Updated through the command: removed sdd.from R86.
+
+R109 removed (succ-map): retired as prose by a8bc43e8; skills/feature/feature.spec.md:57 at a8bc43e8^ serves R113; dropped, the statement already cites its sources Updated through the command: removed sdd.from R109.
 
 ## E15
 
@@ -232,13 +244,19 @@ Record before 2026-12-18: (induced, from parent R54, UC1.4)
 
 Record before 2026-12-18: (induced, from R127)
 
+R127 removed (succ-map): retired as prose by a8bc43e8; skills/feature/feature.spec.md:78 at a8bc43e8^ serves R54, R78, UC1.4, UC1.7; replaced by parent R54 (its sources) Updated through the command: added sdd.from parent R54; removed sdd.from R127.
+
 ## E29
 
 Record before 2026-12-18: (induced, from R127, revised by the Council 2026-12-02, Q130 O120)
 
+R127 removed (succ-map): retired as prose by a8bc43e8; skills/feature/feature.spec.md:78 at a8bc43e8^ serves R54, R78, UC1.4, UC1.7; replaced by parent R78, parent UC1.7 (its sources) Updated through the command: added sdd.from parent R78; added sdd.from parent UC1.7; removed sdd.from R127.
+
 ## E30
 
 Record before 2026-12-18: (induced, from R127, parent R78)
+
+R127 removed (succ-map): retired as prose by a8bc43e8; skills/feature/feature.spec.md:78 at a8bc43e8^ serves R54, R78, UC1.4, UC1.7; dropped, the statement already cites its sources Updated through the command: removed sdd.from R127.
 
 ## E154
 
@@ -255,6 +273,8 @@ Record before 2026-12-18: (induced, from parent R23)
 ## E34
 
 Record before 2026-12-18: (induced, from R127, parent R54; revised by an agent, the Council 2026-12-16, Q52, J238)
+
+R127 removed (succ-map): retired as prose by a8bc43e8; skills/feature/feature.spec.md:78 at a8bc43e8^ serves R54, R78, UC1.4, UC1.7; dropped, the statement already cites its sources Updated through the command: removed sdd.from R127.
 
 ## E94
 

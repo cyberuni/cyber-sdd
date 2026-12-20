@@ -38,6 +38,8 @@ Record before 2026-12-18: (induced, from UC8, G10, revised by an agent from the 
 
 Record before 2026-12-18: (induced, from UC8.2, G9, G10, R13)
 
+R13 is the parent's R13 (.agents/spec/README.md, ail id R13, UC1.8: a failure already there is reported apart); written bare it resolved only in legacy mode, so it is now keyed as parent R13 Updated through the command: added sdd.from parent R13; removed sdd.from R13.
+
 ## Section: Implement
 
 Record before 2026-12-18: (assumed, from parent R222, R231, R232; Q226 O346; revised by an agent from the Council's decision Q230 O354, 2026-12-09; was: A spec that passes its gate is carried ...) on the line "A spec that is ready (parent K14) is…"

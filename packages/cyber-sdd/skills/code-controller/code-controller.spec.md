@@ -224,7 +224,7 @@ flowchart TD
   <!-- ail id: E12; sdd.from: Council 2026-11-30, Q239 O378, parent R240 -->
 - E13 (directed) a repository or a user that replaced the reference through
   `config-sdd` gets the method it names.
-  <!-- ail id: E13; sdd.from: Council 2026-11-30, R128, Q239 O378, parent R240 -->
+  <!-- ail id: E13; sdd.from: Council 2026-11-30, Q239 O378, parent R240 -->
 - E119 (directed) the Builder takes each piece's reference by the
   piece's set, `code` or `agent`, and its variant, `skill` or `test`, as `sdd.builder.<set>[.<variant>]`; a stack, such
   as a language or a framework, is no set, and the Builder reads it from the repository. The reference for a kind a
@@ -381,10 +381,10 @@ flowchart TD
 - E25 (induced) a
   fresh subagent given the Architect's instructions checks the changed code's structure against the architecture as
   part of reconciling it; that subagent is the judge of E123, so the changed pieces are read cold once.
-  <!-- ail id: E25; sdd.from: F21, P27, R110, parent R246, P2; sdd.why: the fresh review is the judge's, E125 -->
+  <!-- ail id: E25; sdd.from: F21, P27, parent R246, P2; sdd.why: the fresh review is the judge's, E125 -->
 - E26 (approved) what the change got wrong
   against the architecture is reconciled.
-  <!-- ail id: E26; sdd.from: Q74, P27, P33, R110, parent R105 -->
+  <!-- ail id: E26; sdd.from: Q74, P27, P33, parent R105 -->
 - E27 (approved) a wider improvement it sees is
   proposed apart from the change, which is charged only with what it caused.
   <!-- ail id: E27; sdd.from: Q74, P27, P33, parent R105, parent R13 -->
@@ -433,10 +433,10 @@ E54, E57, E58, E62, and E115 are decided before the other edges from `V`.
 
 - E28 (induced) a criterion with no test or eval
   is unevaluated.
-  <!-- ail id: E28; sdd.from: R65, R92, F20 -->
+  <!-- ail id: E28; sdd.from: R65, F20 -->
 - E29 (directed) the runner runs the project's tests and evals over
   each functional criterion, and a criterion holds when its test or eval passes; no subagent judges one.
-  <!-- ail id: E29; sdd.from: P26, Q77, R92 -->
+  <!-- ail id: E29; sdd.from: P26, Q77, parent R65, parent R68 -->
 - E30 (approved) a `holds` that rests on unsettled
   statements names them in its row.
   <!-- ail id: E30; sdd.from: Q59, F17, O55 -->
@@ -445,19 +445,19 @@ E54, E57, E58, E62, and E115 are decided before the other edges from `V`.
   <!-- ail id: E31; sdd.from: Q59, F17, O55 -->
 - E32 (directed) a failing deterministic test is its own
   evidence.
-  <!-- ail id: E32; sdd.from: P26, Q77, R92, parent R68 -->
+  <!-- ail id: E32; sdd.from: P26, Q77, parent R68 -->
 - E33 (directed) a flaky test's failure counts only when a
   rerun reproduces it.
-  <!-- ail id: E33; sdd.from: P26, Q77, R92, parent R68 -->
+  <!-- ail id: E33; sdd.from: P26, Q77, parent R68 -->
 - E34 (directed) a failing eval counts only with a
   reproducing run attached.
-  <!-- ail id: E34; sdd.from: P26, Q77, R92, parent R68 -->
+  <!-- ail id: E34; sdd.from: P26, Q77, parent R68 -->
 - E35 (directed) a reproduced failure is counted and goes on to the
   base check.
-  <!-- ail id: E35; sdd.from: P26, Q77, R92 -->
+  <!-- ail id: E35; sdd.from: P26, Q77, parent R65, parent R68 -->
 - E36 (directed) a failure a rerun does not reproduce is a
   check giving different results on an unchanged state, so the criterion is `flaky`.
-  <!-- ail id: E36; sdd.from: Q92, R92, parent R172 -->
+  <!-- ail id: E36; sdd.from: Q92, parent R172 -->
 - E37 (approved) a test that also fails when run at the base was already there, and is marked
   known-failing with its reason, apart from the change's own failures.
   <!-- ail id: E37; sdd.from: F16, R13 -->
@@ -530,7 +530,7 @@ flowchart TD
 ```
 
 - E44 (directed) a deterministic check is decided by the runner.
-  <!-- ail id: E44; sdd.from: P26, Q77, R92 -->
+  <!-- ail id: E44; sdd.from: P26, Q77, parent R65, parent R68 -->
 - E45 (directed) a verdict a model decides uses a judge model
   that did not write the work, and records the judge model, so a judge that wrote the work can be found.
   <!-- ail id: E45; sdd.from: P26, Q77 -->
@@ -642,7 +642,7 @@ It takes each edge and test verdict exactly as the functional verdicts above dec
   <!-- ail id: E49; sdd.from: Q19 O50, parent K9, parent R69, parent R177, parent R210 -->
 - E50 (directed) the gate passes only when the project's verify or test
   script passes.
-  <!-- ail id: E50; sdd.from: P26, Q77, R92 -->
+  <!-- ail id: E50; sdd.from: P26, Q77, parent R65, parent R68 -->
 - E59 (directed) a `flaky` criterion does not pass.
   <!-- ail id: E59; sdd.from: Q92, parent R172 -->
 - E60 (directed) a `known-issue` criterion passes the gate.

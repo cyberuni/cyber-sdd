@@ -118,7 +118,7 @@
 						},
 						{
 							"list": "sdd.from",
-							"item": "R13",
+							"item": "parent R13",
 							"resolved": []
 						}
 					]
@@ -38090,6 +38090,25 @@
 						}
 					]
 				},
+				"E13": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "Council 2026-11-30",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "Q239 O378",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "parent R240",
+							"resolved": []
+						}
+					]
+				},
 				"E14": {
 					"references": [
 						{
@@ -38220,6 +38239,54 @@
 				"E24": {
 					"references": []
 				},
+				"E25": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "F21",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "P27",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "parent R246",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "P2",
+							"resolved": []
+						}
+					]
+				},
+				"E26": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "Q74",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "P27",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "P33",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "parent R105",
+							"resolved": []
+						}
+					]
+				},
 				"E27": {
 					"references": [
 						{
@@ -38245,6 +38312,44 @@
 						{
 							"list": "sdd.from",
 							"item": "parent R13",
+							"resolved": []
+						}
+					]
+				},
+				"E28": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R65",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "F20",
+							"resolved": []
+						}
+					]
+				},
+				"E29": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "P26",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "Q77",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "parent R65",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "parent R68",
 							"resolved": []
 						}
 					]
@@ -38283,6 +38388,101 @@
 						{
 							"list": "sdd.from",
 							"item": "O55",
+							"resolved": []
+						}
+					]
+				},
+				"E32": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "P26",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "Q77",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "parent R68",
+							"resolved": []
+						}
+					]
+				},
+				"E33": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "P26",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "Q77",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "parent R68",
+							"resolved": []
+						}
+					]
+				},
+				"E34": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "P26",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "Q77",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "parent R68",
+							"resolved": []
+						}
+					]
+				},
+				"E35": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "P26",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "Q77",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "parent R65",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "parent R68",
+							"resolved": []
+						}
+					]
+				},
+				"E36": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "Q92",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "parent R172",
 							"resolved": []
 						}
 					]
@@ -38420,6 +38620,30 @@
 						}
 					]
 				},
+				"E44": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "P26",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "Q77",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "parent R65",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "parent R68",
+							"resolved": []
+						}
+					]
+				},
 				"E45": {
 					"references": [
 						{
@@ -38516,6 +38740,30 @@
 						{
 							"list": "sdd.from",
 							"item": "parent R210",
+							"resolved": []
+						}
+					]
+				},
+				"E50": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "P26",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "Q77",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "parent R65",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "parent R68",
 							"resolved": []
 						}
 					]
@@ -39629,6 +39877,48 @@
 						}
 					]
 				},
+				"E3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "Q62 O45",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "parent R70",
+							"resolved": []
+						}
+					]
+				},
+				"E4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "Q62 O45",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "parent R70",
+							"resolved": []
+						}
+					]
+				},
+				"E5": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "Q62 O45",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "parent R70",
+							"resolved": []
+						}
+					]
+				},
 				"E8": {
 					"references": []
 				},
@@ -39646,6 +39936,54 @@
 						{
 							"list": "sdd.from",
 							"item": "parent R26",
+							"resolved": []
+						}
+					]
+				},
+				"E12": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "P26",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "Q77",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "P31",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "parent R65",
+							"resolved": []
+						}
+					]
+				},
+				"E14": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "P26",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "Q77",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "Q137 O136",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "parent R192",
 							"resolved": []
 						}
 					]
@@ -39829,11 +40167,67 @@
 						}
 					]
 				},
+				"E28": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "parent R54",
+							"resolved": []
+						}
+					]
+				},
+				"E29": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "Q130 O120",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "parent R78",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "parent UC1.7",
+							"resolved": []
+						}
+					]
+				},
+				"E30": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "parent R78",
+							"resolved": []
+						}
+					]
+				},
 				"E33": {
 					"references": [
 						{
 							"list": "sdd.from",
 							"item": "parent R23",
+							"resolved": []
+						}
+					]
+				},
+				"E34": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "parent R54",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "Q52",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "J238",
 							"resolved": []
 						}
 					]
@@ -42443,6 +42837,173 @@
 						}
 					]
 				},
+				"E1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "parent R1",
+							"resolved": []
+						}
+					]
+				},
+				"E2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "parent R1",
+							"resolved": []
+						}
+					]
+				},
+				"E3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "parent R1",
+							"resolved": []
+						}
+					]
+				},
+				"E4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "parent R1",
+							"resolved": []
+						}
+					]
+				},
+				"E5": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "parent R1",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "parent K4",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "O409",
+							"resolved": []
+						}
+					]
+				},
+				"E6": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "parent R1",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "parent K4",
+							"resolved": []
+						}
+					]
+				},
+				"E7": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "parent R1",
+							"resolved": []
+						}
+					]
+				},
+				"E8": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "parent R62",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "parent K4",
+							"resolved": []
+						}
+					]
+				},
+				"E9": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "parent R62",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "parent K10",
+							"resolved": []
+						}
+					]
+				},
+				"E10": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "parent R62",
+							"resolved": []
+						}
+					]
+				},
+				"E11": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "parent R1",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "parent R3",
+							"resolved": []
+						}
+					]
+				},
+				"E12": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "parent R3",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "parent R279",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "parent R280",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "parent R287",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#289 Q89 O222",
+							"resolved": []
+						}
+					]
+				},
+				"E13": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "O74",
+							"resolved": []
+						}
+					]
+				},
 				"E14": {
 					"references": [
 						{
@@ -42673,6 +43234,63 @@
 						}
 					]
 				},
+				"E34": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "Q78",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#289 Q133 O334",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "parent R301",
+							"resolved": []
+						}
+					]
+				},
+				"E35": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "Q78",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#289 Q133 O334",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "parent R301",
+							"resolved": []
+						}
+					]
+				},
+				"E36": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "Q78",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "parent R29",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "parent R31",
+							"resolved": []
+						}
+					]
+				},
 				"E37": {
 					"references": [
 						{
@@ -42857,6 +43475,54 @@
 						{
 							"list": "sdd.from",
 							"item": "Q152 O164",
+							"resolved": []
+						}
+					]
+				},
+				"E54": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "P26",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "Q77",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "F27",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "F21",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "P27",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "parent R65",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "parent R105",
+							"resolved": []
+						}
+					]
+				},
+				"E55": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "parent R105",
 							"resolved": []
 						}
 					]

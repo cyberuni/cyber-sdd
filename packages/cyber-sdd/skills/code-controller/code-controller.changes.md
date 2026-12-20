@@ -106,6 +106,8 @@ Record before 2026-12-18: (directed, the Council 2026-11-30: "We default to use 
 
 Record before 2026-12-18: (directed, the Council 2026-11-30, from R128; revised by an agent from the Council's decision Q239 O378, 2026-12-09, parent R240; was: the reference `sdd.skill-method`)
 
+R128 removed (succ-map): retired as prose by 5544cfa5; skills/implement/implement.spec.md:59 at 5544cfa5^; dropped, the statement already cites its sources Updated through the command: removed sdd.from R128.
+
 ## E119
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, from parent R239, R240, R241)
@@ -202,9 +204,13 @@ Record before 2026-12-18: (directed, from R108)
 
 Record before 2026-12-18: (induced, revised by an agent, cold review 2026-11-30, F21, and from the Council's decision P27, from R110; revised by an agent 2026-12-13 from parent R246, plan P2: the fresh review is the judge's, E125)
 
+R110 removed (succ-map): retired as prose by 5544cfa5; skills/implement/implement.spec.md:52 at 5544cfa5^ serves R105; dropped, the statement already cites its sources Updated through the command: removed sdd.from R110.
+
 ## E26
 
 Record before 2026-12-18: (approved, Q74, revised by the Council, P27 and P33, from R110, parent R105)
+
+R110 removed (succ-map): retired as prose by 5544cfa5; skills/implement/implement.spec.md:52 at 5544cfa5^ serves R105; dropped, the statement already cites its sources Updated through the command: removed sdd.from R110.
 
 ## E27
 
@@ -214,9 +220,13 @@ Record before 2026-12-18: (approved, Q74, revised by the Council, P27 and P33, f
 
 Record before 2026-12-18: (induced, from R65, R92, revised by an agent, cold review 2026-11-30, F20)
 
+R92 removed (succ-map): retired as prose by 5544cfa5; skills/implement/implement.spec.md:25 at 5544cfa5^ serves R65, R68; dropped, the statement already cites its sources Updated through the command: removed sdd.from R92.
+
 ## E29
 
 Record before 2026-12-18: (directed, P26, confirmed by the Council, Q77, from R92)
+
+R92 removed (succ-map): retired as prose by 5544cfa5; skills/implement/implement.spec.md:25 at 5544cfa5^ serves R65, R68; replaced by parent R65, parent R68 (its sources) Updated through the command: added sdd.from parent R65; added sdd.from parent R68; removed sdd.from R92.
 
 ## E30
 
@@ -230,21 +240,31 @@ Record before 2026-12-18: (approved, Q59, revised by the Council, F17 and O55)
 
 Record before 2026-12-18: (directed, P26, confirmed by the Council, Q77, from R92, parent R68)
 
+R92 removed (succ-map): retired as prose by 5544cfa5; skills/implement/implement.spec.md:25 at 5544cfa5^ serves R65, R68; dropped, the statement already cites its sources Updated through the command: removed sdd.from R92.
+
 ## E33
 
 Record before 2026-12-18: (directed, P26, confirmed by the Council, Q77, from R92, parent R68)
+
+R92 removed (succ-map): retired as prose by 5544cfa5; skills/implement/implement.spec.md:25 at 5544cfa5^ serves R65, R68; dropped, the statement already cites its sources Updated through the command: removed sdd.from R92.
 
 ## E34
 
 Record before 2026-12-18: (directed, P26, confirmed by the Council, Q77, from R92, parent R68)
 
+R92 removed (succ-map): retired as prose by 5544cfa5; skills/implement/implement.spec.md:25 at 5544cfa5^ serves R65, R68; dropped, the statement already cites its sources Updated through the command: removed sdd.from R92.
+
 ## E35
 
 Record before 2026-12-18: (directed, P26, confirmed by the Council, Q77, from R92)
 
+R92 removed (succ-map): retired as prose by 5544cfa5; skills/implement/implement.spec.md:25 at 5544cfa5^ serves R65, R68; replaced by parent R65, parent R68 (its sources) Updated through the command: added sdd.from parent R65; added sdd.from parent R68; removed sdd.from R92.
+
 ## E36
 
 Record before 2026-12-18: (directed, the Council 2026-12-01, Q92, from R92, parent R172)
+
+R92 removed (succ-map): retired as prose by 5544cfa5; skills/implement/implement.spec.md:25 at 5544cfa5^ serves R65, R68; dropped, the statement already cites its sources Updated through the command: removed sdd.from R92.
 
 ## E37
 
@@ -313,6 +333,8 @@ Record before 2026-12-18: (induced, split by an agent 2026-12-01 out of E42 and 
 ## E44
 
 Record before 2026-12-18: (directed, P26, confirmed by the Council, Q77, from R92, R99)
+
+R92 removed (succ-map): retired as prose by 5544cfa5; skills/implement/implement.spec.md:25 at 5544cfa5^ serves R65, R68; replaced by parent R65, parent R68 (its sources) Updated through the command: added sdd.from parent R65; added sdd.from parent R68; removed sdd.from R92.
 
 ## E45
 
@@ -391,6 +413,8 @@ Record before 2026-12-18: (directed, the Council 2026-12-14, Q19 O50, from paren
 ## E50
 
 Record before 2026-12-18: (directed, P26, confirmed by the Council, Q77, from R92)
+
+R92 removed (succ-map): retired as prose by 5544cfa5; skills/implement/implement.spec.md:25 at 5544cfa5^ serves R65, R68; replaced by parent R65, parent R68 (its sources) Updated through the command: added sdd.from parent R65; added sdd.from parent R68; removed sdd.from R92.
 
 ## E59
 

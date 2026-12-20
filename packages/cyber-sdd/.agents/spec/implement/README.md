@@ -104,7 +104,7 @@ and R71 to R78 moved there with the plugin's use cases (Q226 O346); their IDs ar
   <!-- ail id: R101; sdd.from: UC8, G10, P27 -->
 - R102 (induced) a failure against the purpose or the architecture that was already there
   before the change is reported apart and does not block the gate.
-  <!-- ail id: R102; sdd.from: UC8.2, G9, G10, R13 -->
+  <!-- ail id: R102; sdd.from: UC8.2, G9, G10, parent R13 -->
 ## Open questions
 
 - Q70: Is the Oracle's check at the workflow and the Architect's at each rung (UC8, R100 to R102) the right shape? It is assumed.

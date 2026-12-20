@@ -58,53 +58,79 @@ Record before 2026-12-18: (directed, the Council 2026-12-09, Q230 O354)
 
 Record before 2026-12-18: (directed, from R87, parent R1)
 
+R87 removed (succ-map): retired as prose by 25e4a742; skills/spec/spec.spec.md:18 at 25e4a742^ serves R1, R3, K2; dropped, the statement already cites its sources Updated through the command: removed sdd.from R87.
+
 ## E2
 
 Record before 2026-12-18: (directed, from R87, parent R1)
+
+R87 removed (succ-map): retired as prose by 25e4a742; skills/spec/spec.spec.md:18 at 25e4a742^ serves R1, R3, K2; dropped, the statement already cites its sources Updated through the command: removed sdd.from R87.
 
 ## E3
 
 Record before 2026-12-18: (directed, from R87, parent R1)
 
+R87 removed (succ-map): retired as prose by 25e4a742; skills/spec/spec.spec.md:18 at 25e4a742^ serves R1, R3, K2; dropped, the statement already cites its sources Updated through the command: removed sdd.from R87.
+
 ## E4
 
 Record before 2026-12-18: (directed, from R87, parent R1)
+
+R87 removed (succ-map): retired as prose by 25e4a742; skills/spec/spec.spec.md:18 at 25e4a742^ serves R1, R3, K2; dropped, the statement already cites its sources Updated through the command: removed sdd.from R87.
 
 ## E5
 
 Record before 2026-12-18: (directed, from R87, parent R1, K4; the Council 2026-12-10, O409)
 
+R87 removed (succ-map): retired as prose by 25e4a742; skills/spec/spec.spec.md:18 at 25e4a742^ serves R1, R3, K2; dropped, the statement already cites its sources Updated through the command: removed sdd.from R87.
+
 ## E6
 
 Record before 2026-12-18: (directed, from R87, parent R1, K4)
+
+R87 removed (succ-map): retired as prose by 25e4a742; skills/spec/spec.spec.md:18 at 25e4a742^ serves R1, R3, K2; dropped, the statement already cites its sources Updated through the command: removed sdd.from R87.
 
 ## E7
 
 Record before 2026-12-18: (directed, from R87, parent R1)
 
+R87 removed (succ-map): retired as prose by 25e4a742; skills/spec/spec.spec.md:18 at 25e4a742^ serves R1, R3, K2; dropped, the statement already cites its sources Updated through the command: removed sdd.from R87.
+
 ## E8
 
 Record before 2026-12-18: (directed, from R87, parent R62, K4)
+
+R87 removed (succ-map): retired as prose by 25e4a742; skills/spec/spec.spec.md:18 at 25e4a742^ serves R1, R3, K2; dropped, the statement already cites its sources Updated through the command: removed sdd.from R87.
 
 ## E9
 
 Record before 2026-12-18: (directed, from R87, parent R62, K10)
 
+R87 removed (succ-map): retired as prose by 25e4a742; skills/spec/spec.spec.md:18 at 25e4a742^ serves R1, R3, K2; dropped, the statement already cites its sources Updated through the command: removed sdd.from R87.
+
 ## E10
 
 Record before 2026-12-18: (directed, from R87, parent R62)
+
+R87 removed (succ-map): retired as prose by 25e4a742; skills/spec/spec.spec.md:18 at 25e4a742^ serves R1, R3, K2; dropped, the statement already cites its sources Updated through the command: removed sdd.from R87.
 
 ## E11
 
 Record before 2026-12-18: (directed, from R87, and the workflow's R83)
 
+R87 removed (succ-map): retired as prose by 25e4a742; skills/spec/spec.spec.md:18 at 25e4a742^ serves R1, R3, K2; replaced by parent R1, parent R3 (its sources) Updated through the command: added sdd.from parent R1; added sdd.from parent R3; removed sdd.from R87.
+
 ## E12
 
 Record before 2026-12-18: (directed, from R87, parent R3, R279, R280, R287, revised by the Council 2026-12-17, cyber-sdd#289 Q89 O222)
 
+R87 removed (succ-map): retired as prose by 25e4a742; skills/spec/spec.spec.md:18 at 25e4a742^ serves R1, R3, K2; dropped, the statement already cites its sources Updated through the command: removed sdd.from R87.
+
 ## E13
 
 Record before 2026-12-18: (directed, O74, 2026-11-30, from R87)
+
+R87 removed (succ-map): retired as prose by 25e4a742; skills/spec/spec.spec.md:18 at 25e4a742^ serves R1, R3, K2; dropped, the statement already cites its sources Updated through the command: removed sdd.from R87.
 
 ## E149
 
@@ -234,15 +260,21 @@ Record before 2026-12-18: (directed, Q78, 2026-11-30, from R141)
 
 Revised by agent, from Council's words 2026-12-18 on cyber-sdd#289 Q133, option O334: "revise R284 to opt such files in with `metadata.ail` front matter", and parent R301. The deprecation now also moves the opt-in of a comment-only design spec into `metadata.ail: "1.0"` in the front matter it creates, and drops the comment, as `deprecate.spec.md` E6 says. `cyber-sdd#289 Q133 O334` and `parent R301` added to `sdd.from`; state stays directed.
 
+R141 removed (succ-map): retired as prose by 25e4a742; skills/spec/spec.spec.md:69 at 25e4a742^ serves R29, R31; dropped, the statement already cites its sources Updated through the command: removed sdd.from R141.
+
 ## E35
 
 Record before 2026-12-18: (directed, Q78, 2026-11-30, from R141)
 
 Revised by agent, from Council's words 2026-12-18 on cyber-sdd#289 Q133, option O334: "revise R284 to opt such files in with `metadata.ail` front matter", and parent R301. The same opt-in move as E34 for a deprecation with no replacement. `cyber-sdd#289 Q133 O334` and `parent R301` added to `sdd.from`; state stays directed.
 
+R141 removed (succ-map): retired as prose by 25e4a742; skills/spec/spec.spec.md:69 at 25e4a742^ serves R29, R31; dropped, the statement already cites its sources Updated through the command: removed sdd.from R141.
+
 ## E36
 
 Record before 2026-12-18: (directed, Q78, 2026-11-30, from R141)
+
+R141 removed (succ-map): retired as prose by 25e4a742; skills/spec/spec.spec.md:69 at 25e4a742^ serves R29, R31; replaced by parent R29, parent R31 (its sources) Updated through the command: added sdd.from parent R29; added sdd.from parent R31; removed sdd.from R141.
 
 ## E37
 
@@ -320,9 +352,15 @@ Record before 2026-12-18: (directed, the Council 2026-12-01, F36, parent R180, K
 
 Record before 2026-12-18: (directed, P26, confirmed by the Council, Q77, revised by an agent, cold review 2026-11-30, F27, F21, and from the Council's decision P27, from R97)
 
+R97 removed (succ-map): retired as prose by 25e4a742; skills/spec/spec.spec.md:46 at 25e4a742^ serves R65, R105; replaced by parent R65, parent R105 (its sources) Updated through the command: added sdd.from parent R65; added sdd.from parent R105; removed sdd.from R97.
+
 ## E55
 
 Record before 2026-12-18: (directed, from R97, R87, parent R105)
+
+R97 removed (succ-map): retired as prose by 25e4a742; skills/spec/spec.spec.md:46 at 25e4a742^ serves R65, R105; dropped, the statement already cites its sources Updated through the command: removed sdd.from R97.
+
+R87 removed (succ-map): retired as prose by 25e4a742; skills/spec/spec.spec.md:18 at 25e4a742^ serves R1, R3, K2; dropped, the statement already cites its sources Updated through the command: removed sdd.from R87.
 
 ## E56
 

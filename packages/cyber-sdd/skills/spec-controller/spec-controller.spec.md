@@ -217,24 +217,24 @@ names it.
 | E7 | words that could be intent or a statement of the middle | intent |
 
 - E1 (directed) a goal is placed as the purpose or a goal.
-  <!-- ail id: E1; sdd.from: R87, parent R1 -->
+  <!-- ail id: E1; sdd.from: parent R1 -->
 - E2 (directed) a done check is placed as a criterion.
-  <!-- ail id: E2; sdd.from: R87, parent R1 -->
+  <!-- ail id: E2; sdd.from: parent R1 -->
 - E3 (directed) the proof of a done check is placed as how that criterion is verified.
-  <!-- ail id: E3; sdd.from: R87, parent R1 -->
+  <!-- ail id: E3; sdd.from: parent R1 -->
 - E4 (directed) a constraint is placed as a non-goal or a criterion.
-  <!-- ail id: E4; sdd.from: R87, parent R1 -->
+  <!-- ail id: E4; sdd.from: parent R1 -->
 - E5 (directed) what the Council knows or thinks is the cause is not a
   criterion. It is written as a tentative statement with a `W` ID under the spec's Causes section, citing the
   statements it explains, with the Council's session as its source, and also returned for `code-controller`; it is not written
   under Criteria or a Context section.
-  <!-- ail id: E5; sdd.from: R87, parent R1, parent K4, O409 -->
+  <!-- ail id: E5; sdd.from: parent R1, parent K4, O409 -->
 - E6 (directed) a method is placed as the implementation, and tentative; it is returned for
   `code-controller` to carry, and not written to the design spec.
-  <!-- ail id: E6; sdd.from: R87, parent R1, parent K4 -->
+  <!-- ail id: E6; sdd.from: parent R1, parent K4 -->
 - E7 (directed) words that could be either intent or a statement of the middle are placed as
   intent.
-  <!-- ail id: E7; sdd.from: R87, parent R1 -->
+  <!-- ail id: E7; sdd.from: parent R1 -->
 
 (assumed) A part that is a question is placed as nothing: it is answered, or a proposal is made, and the answer is waited for
 before anything is placed from it.
@@ -254,11 +254,11 @@ flowchart TD
 ```
 
 - E8 (directed) firm words give a directed statement.
-  <!-- ail id: E8; sdd.from: R87, parent R62, parent K4 -->
+  <!-- ail id: E8; sdd.from: parent R62, parent K4 -->
 - E9 (directed) hedged words give a tentative statement.
-  <!-- ail id: E9; sdd.from: R87, parent R62, parent K10 -->
+  <!-- ail id: E9; sdd.from: parent R62, parent K10 -->
 - E10 (directed) words with no lean give an open question, not a statement.
-  <!-- ail id: E10; sdd.from: R87, parent R62 -->
+  <!-- ail id: E10; sdd.from: parent R62 -->
 
 ```mermaid
 flowchart TD
@@ -276,15 +276,15 @@ flowchart TD
 
 - E11 (directed) an Ask places each part, cites where its words are and quotes the
   words that decided its state, and writes nothing.
-  <!-- ail id: E11; sdd.from: R87 -->
+  <!-- ail id: E11; sdd.from: parent R1, parent R3 -->
 - E12 (directed) a Write writes each placed part of the design spec as a statement with exactly
   one state (parent R55), written only after its ID, and an annotation under it whose `sdd.from` cites where the words
   are, by what parent R287 allows it to hold, a new decision ID being qualified by where it was recorded when known (parent R294). The Council's quoted words that decided its state are not in the statement:
   they are in its record entry (E149).
-  <!-- ail id: E12; sdd.from: R87, parent R3, parent R279, parent R280, parent R287, cyber-sdd#289 Q89 O222 -->
+  <!-- ail id: E12; sdd.from: parent R3, parent R279, parent R280, parent R287, cyber-sdd#289 Q89 O222 -->
 - E13 (directed) `spec-controller` is the only writer of the design spec's statements, and writes no
   functional spec: the implementation controller writes those.
-  <!-- ail id: E13; sdd.from: O74, R87 -->
+  <!-- ail id: E13; sdd.from: O74 -->
 - E149 (directed) a statement `spec-controller` writes (E13) is added only together with its record entry, `changes.md` beside the design spec's `README.md`, under the heading that is its ID: the entry opens with its placement (its source and the quote or evidence). A statement placed from the Council's words has an entry that quotes the words that decided its state. Only a use case's first stateful field bullet it adds opens that use case's `## UC<n>` entry; a bullet it adds to a use case that already has the entry adds a placement paragraph under it. The entries of the statements `code-controller` writes are its own (`code-controller.spec.md` E136).
   <!-- ail id: E149; sdd.from: cyber-sdd#289 Q89 O222, parent R292, parent R293, parent R3, parent R56, cyber-sdd#289 J243 J247, cyber-sdd#289 J268 -->
 - E151 (directed) every revision `spec-controller` makes to a statement it writes, in a Write and in a Reconcile, adds a paragraph to the record entry of the statement, under the heading that is its ID, naming the source of the change, the quote or evidence, and what changed. A revision of an unsettled statement from evidence has a paragraph that holds the evidence, its location being in the statement's `sdd.from`. A new decision ID that the revision cites in `sdd.from`, in a Write and in a Reconcile, is qualified by where it was recorded when known (parent R294). A revision of a use case's stateful field bullet adds a paragraph under that use case's `## UC<n>` entry.
@@ -451,12 +451,12 @@ flowchart TD
 
 - E34 (directed) the design spec's front matter gets `deprecated: true` and
   `replaced-by: <feature>`; a design spec opted in by the `<!-- ail 1.0 -->` comment, which has no front matter to hold it, also gets `metadata.ail: "1.0"` in it and loses the comment (parent R284, R301; `src/spec/deprecate.spec.md` E6).
-  <!-- ail id: E34; sdd.from: Q78, R141, cyber-sdd#289 Q133 O334, parent R301 -->
+  <!-- ail id: E34; sdd.from: Q78, cyber-sdd#289 Q133 O334, parent R301 -->
 - E35 (directed) with no replacement named, it gets `deprecated: true` alone, and the same opt-in key as E34 when it was opted in by the comment.
-  <!-- ail id: E35; sdd.from: Q78, R141, cyber-sdd#289 Q133 O334, parent R301 -->
+  <!-- ail id: E35; sdd.from: Q78, cyber-sdd#289 Q133 O334, parent R301 -->
 - E36 (directed) a feature already marked whose named replacement differs gets
   `replaced-by` changed, and the change recorded.
-  <!-- ail id: E36; sdd.from: Q78, R141 -->
+  <!-- ail id: E36; sdd.from: Q78, parent R29, parent R31 -->
 - E37 (directed) a Write with a deprecation for
   a feature already marked, naming the same replacement or none, changes nothing, and the reply says so. `rules.mjs
   deprecate` makes the front matter edit of E34 to E37 (the piece spec is `src/spec/deprecate.spec.md`).
@@ -573,10 +573,10 @@ flowchart TD
 - E54 (directed) a fresh subagent that did not write the rung, given the Architect's
   instructions, reviews its consistency and its structure against the architecture, as part of reconciling it, not as
   the gate (K9).
-  <!-- ail id: E54; sdd.from: P26, Q77, F27, F21, P27, R97 -->
+  <!-- ail id: E54; sdd.from: P26, Q77, F27, F21, P27, parent R65, parent R105 -->
 - E55 (directed) what the change got wrong is reconciled within the change, by the spec
   controller as the only writer of the design spec's statements.
-  <!-- ail id: E55; sdd.from: R97, R87, parent R105 -->
+  <!-- ail id: E55; sdd.from: parent R105 -->
 - E56 (approved) a wider improvement the review sees
   is proposed apart from the change, which is charged only with what it caused.
   <!-- ail id: E56; sdd.from: Q74, P27, P33, parent R105, parent R13 -->

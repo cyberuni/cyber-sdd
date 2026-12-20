@@ -32,6 +32,7 @@
 		"check:scripts": "universal-plugin plugin build --check",
 		"check:edges": "tsx src/edges/uncovered-edges.ts",
 		"check:call-shape": "tsx src/call-shape/check-call-shape.ts",
+		"check:spec-integrity": "node skills/code-controller/scripts/rules.mjs check-spec --no-legacy && for d in .agents/spec .agents/spec/sdd .agents/spec/implement .agents/spec/session .agents/spec/spec-integrity; do node skills/code-controller/scripts/rules.mjs validate $d >/dev/null || exit 1; done",
 		"check:trace": "node skills/code-controller/scripts/select.mjs --trace --verbose",
 		"dev": "tsx src/cli.ts",
 		"test": "vitest run src",

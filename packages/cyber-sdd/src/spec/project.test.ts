@@ -2,7 +2,8 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { checkProject } from './project.js'
+import { checkProject, updatedRegistry } from './project.js'
+import { REGISTRY_FILE, type Registry, serializeRegistry } from './registry.js'
 import { validate } from './validate.js'
 
 let root: string
@@ -109,5 +110,82 @@ describe('the whole-project check of the spec reference graph (spec-integrity R3
 		const v2 = validate(join(root, '.agents/spec')).checks.find((c) => c.id === 'V2')
 		expect(messages.length).toBeGreaterThan(0)
 		for (const m of messages) expect(v2?.findings.map((f) => f.message)).toContain(m)
+	})
+	it('E10: a project with no registry is judged by its files and said to have none', () => {
+		const r = checkProject(root)
+		expect(r).toMatchObject({ valid: true, differences: [], registry: { state: 'none' } })
+		expect(r.outcome).toContain('no registry exists')
+	})
+	it('E11: each difference is listed with its file, line, and held value, and the project stays valid', () => {
+		const made = updatedRegistry(root, { history: () => [] }) as Registry
+		put(REGISTRY_FILE, serializeRegistry(made))
+		expect(checkProject(root)).toMatchObject({ valid: true, differences: [], registry: { state: 'ok' } })
+		put('src/a.spec.md', spec(IMP, stmt('E1', 'sdd.from: spec#R2'), stmt('E2')))
+		const r = checkProject(root)
+		expect(r.valid).toBe(true)
+		expect(r.outcome).toContain('2 differences')
+		expect(r.differences.map((d) => [d.file, d.id, d.kind])).toEqual([
+			['src/a.spec.md', 'E1', 'changed'],
+			['src/a.spec.md', 'E2', 'new'],
+		])
+		expect(r.differences[0]).toMatchObject({ line: expect.any(Number), held: { references: [{ item: 'spec#R1' }] } })
+		expect(checkProject(root, { parts: ['.agents'] }).differences).toEqual([])
+	})
+	it('E12: a registry that cannot be read is named, each invalid reference is still reported, and the project is not valid', () => {
+		put(REGISTRY_FILE, '{ corrupt')
+		expect(checkProject(root)).toMatchObject({ valid: false, registry: { state: 'corrupt' } })
+		put('src/a.spec.md', spec(IMP, stmt('E1', 'sdd.from: spec#R9')))
+		const r = checkProject(root)
+		expect(r.failures.map((f) => f.kind).sort()).toEqual(['invalid-reference', 'registry'])
+		expect(r.failures.find((f) => f.kind === 'registry')?.message).toContain(REGISTRY_FILE)
+		expect(updatedRegistry(root)).toContain(REGISTRY_FILE)
+	})
+	it('E13: a statement the registry keeps marked, gone from the files, is a warning with its citers', () => {
+		put(REGISTRY_FILE, serializeRegistry(updatedRegistry(root, { history: () => [] }) as Registry))
+		put('.agents/spec/README.md', spec('', stmt('R2')))
+		put('src/a.spec.md', spec(IMP, stmt('E1', 'sdd.from: spec#R1')))
+		// The next command's update keeps R1, which E1 still cites, marked.
+		put(REGISTRY_FILE, serializeRegistry(updatedRegistry(root, { history: () => [] }) as Registry))
+		const r = checkProject(root)
+		expect(r.valid).toBe(false)
+		expect(r.warnings).toEqual([
+			expect.objectContaining({
+				file: '.agents/spec/README.md',
+				id: 'R1',
+				citers: [{ kind: 'sdd.from', file: 'src/a.spec.md', line: expect.any(Number) }],
+			}),
+		])
+		expect(r.differences).toEqual([])
+		put('src/a.spec.md', spec(IMP, stmt('E1')))
+		const ready = checkProject(root).warnings
+		expect(ready).toEqual([expect.objectContaining({ id: 'R1', citers: [] })])
+		expect(ready[0]?.message).toContain('second removal')
+	})
+	it('E14: a citation of a statement the registry knows as removed is reported with its file and line', () => {
+		put(REGISTRY_FILE, serializeRegistry(updatedRegistry(root, { history: () => [] }) as Registry))
+		put('.agents/spec/README.md', spec('', stmt('R1')))
+		put(REGISTRY_FILE, serializeRegistry(updatedRegistry(root, { history: () => [] }) as Registry))
+		put('src/a.spec.md', spec(IMP, stmt('E1', 'sdd.from: spec#R2'), stmt('E2', 'sdd.from: spec#R7')))
+		const r = checkProject(root)
+		expect(r.valid).toBe(false)
+		expect(r.failures.map((f) => [f.file, f.kind])).toEqual([
+			['src/a.spec.md', 'removed-reference'],
+			['src/a.spec.md', 'invalid-reference'],
+		])
+		expect(r.failures[0]?.line).toBeGreaterThan(0)
+		expect(checkProject(root, { parts: ['src/a.spec.md'] }).failures[0]?.kind).toBe('removed-reference')
+	})
+	it('E15: updatedRegistry gives the registry the files hold, created with the history retired, and writes nothing', () => {
+		const made = updatedRegistry(root, {
+			history: (f) => (f === '.agents/spec/README.md' ? ['R1', 'R2', 'R8'] : []),
+		}) as Registry
+		expect(made.files['.agents/spec/README.md']).toEqual({
+			statements: { R1: { references: [] }, R2: { references: [] } },
+			retired: ['R8'],
+		})
+		expect(made.files['src/a.spec.md']?.statements.E1?.references).toEqual([
+			{ list: 'sdd.from', item: 'spec#R1', resolved: ['.agents/spec/README.md#R1'] },
+		])
+		expect(checkProject(root).registry.state).toBe('none')
 	})
 })

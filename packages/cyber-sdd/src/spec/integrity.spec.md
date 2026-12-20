@@ -41,6 +41,8 @@ flowchart TD
   I -->|E8: a record written as a list| o8[Holds no key and no failure, until the migration]
   I -->|E9: a statement the form refuses| o9[Reported as unreadable with its line]
   I -->|E10: a decision in sdd.from or sdd.serves| o10[Refused when the legacy forms are off, with sdd.decided-by named]
+  I -->|E11: a citation of a removed statement| o11[Reported as a removed reference, not as one that names nothing]
+  I -->|E12: an invalid reference the registry held| o12[Reported with the value the registry held]
 ```
 
 - E1 (induced) an item of `sdd.from`, `sdd.serves`, or `sdd.decided-by` that does not resolve is a finding of kind `invalid-reference`, and a path to no file or an item of no recognized kind one of kind `unrecognized-reference`, each with the line of its statement and the reason the resolver gives.
@@ -63,3 +65,7 @@ flowchart TD
   <!-- ail id: E9; sdd.from: src/spec/integrity.ts, ../../.agents/spec/spec-integrity/README.md#R373, ../../.agents/spec/spec-integrity/README.md#R505 -->
 - E10 (induced) a context made with the legacy forms off reports a decision source or label in `sdd.from` or `sdd.serves` as a finding that names `sdd.decided-by`; the default context accepts it, until unit 8 of the build.
   <!-- ail id: E10; sdd.from: src/spec/integrity.ts, ../../.agents/spec/spec-integrity/README.md#R502 -->
+- E11 (induced) when the registry knows a statement as removed, retired or kept though gone from the files, an item that names it, alone or as the end of a range, is a finding of kind `removed-reference` with the line of its statement, and one that names no statement the registry knows removed stays `invalid-reference`; a range that only spans a removed statement between its ends names it not (R490), and a project with no registry reports each as `invalid-reference`.
+  <!-- ail id: E11; sdd.from: src/spec/integrity.ts, ../../.agents/spec/spec-integrity/README.md#R331 -->
+- E12 (induced) an invalid reference of a statement the registry held names what the registry held for that item, in its message and in `before`, and names nothing when the registry did not hold the statement.
+  <!-- ail id: E12; sdd.from: src/spec/integrity.ts, ../../.agents/spec/spec-integrity/README.md#R363 -->

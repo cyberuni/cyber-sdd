@@ -73,6 +73,11 @@ export interface Resolver {
 	why(item: string, file: string): string | undefined
 	/** Resolves an item of a list of the citing file (spec-integrity R531), reading each form the one way. */
 	resolveItem(item: string, citingFile: string, ctx?: Ctx): Resolution
+	/**
+	 * The statements an item names by its form alone, whether or not they exist (R331, R405): a range names its two ends
+	 * and never what lies between them (R490), and an item that names no statement names none.
+	 */
+	names(item: string, citingFile: string, ctx?: Ctx): { file: string; id: string }[]
 	/** Why the path or URL of a record entry names no file, or undefined when it names one or is a URL (R507). */
 	entryWhy(ref: string, citingFile: string): string | undefined
 }
@@ -369,7 +374,56 @@ export function makeResolver(
 		const oldForm = c.kind === 'id' || c.kind === 'none' || (c.kind === 'path' && c.fragment === undefined)
 		return r && !oldForm ? r : { ok: false, ...old }
 	}
+	const fragmentIds = (fragment: Fragment | undefined): string[] =>
+		fragment === undefined || 'bad' in fragment
+			? []
+			: fragment.members.flatMap((m) => ('bad' in m ? [] : 'id' in m ? [m.id] : [m.first, m.last]))
+	const names = (item: string, citing: string, ctx: Ctx = 'from'): { file: string; id: string }[] => {
+		const it = item.trim()
+		if (it === '' || it.startsWith('/')) return []
+		const at = (files: string[], idList: string[]) =>
+			files.flatMap((f) => idList.map((id) => ({ file: resolve(f), id })))
+		const c = classify(it, ctx, declaredKeys(entriesOf(citing)))
+		const through = (ref: string | undefined, fragment: Fragment | undefined) => {
+			if (ref === undefined) return []
+			const t = locate(ref, citing)
+			return 'file' in t ? at([t.file], fragmentIds(fragment)) : []
+		}
+		switch (c.kind) {
+			case 'id': {
+				// legacy: removed by spec-integrity unit 8 (a decision or finding such as `Q280` is read by its form)
+				if (legacy && new RegExp(`^${DECISION}$`).test(it)) return []
+				const m = member(it)
+				const idList = 'id' in m ? [m.id] : 'first' in m ? [m.first, m.last] : []
+				// legacy: removed by spec-integrity unit 8 (a bare ID read through the family)
+				return at(legacy ? family(citing) : [citing], idList)
+			}
+			case 'keyed': {
+				const e = entriesOf(citing)
+				return through(
+					ctx === 'decided-by' ? e.sources.get(c.key) : (e.implements.get(c.key) ?? e.imports.get(c.key)),
+					c.fragment,
+				)
+			}
+			case 'path':
+				return through(c.path, c.fragment)
+			case 'none': {
+				if (!legacy || ctx === 'decided-by') return []
+				// legacy: removed by spec-integrity unit 8 (`R1 to R3`, and `parent R295`)
+				const range = /^(\S+) to (\S+)$/.exec(it)
+				if (range && STATEMENT_ID.test(range[1] as string) && STATEMENT_ID.test(range[2] as string))
+					return at(family(citing), [range[1] as string, range[2] as string])
+				const q = /^(`[^`]+`|\S+) ([A-Z]{1,3}\d[\w.-]*)(?: to ([A-Z]{1,3}\d[\w.-]*))?$/.exec(it)
+				if (q && !/\s/.test((q[1] as string).replace(/`/g, '')))
+					return at(qualified(q[1] as string, citing), [q[2] as string, ...(q[3] ? [q[3]] : [])])
+				return []
+			}
+			default:
+				return []
+		}
+	}
 	return {
+		names,
 		entryWhy: (ref, citing) => {
 			const t = locate(ref.trim(), citing)
 			return 'why' in t ? t.why : undefined

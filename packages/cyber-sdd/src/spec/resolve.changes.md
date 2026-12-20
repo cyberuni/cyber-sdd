@@ -115,3 +115,7 @@ Source: spec-integrity R502 (approved by the Council), unit 4 of its build: the 
 ## E24
 
 Source: spec-integrity R507 (approved by the Council), unit 4 of its build: the whole-project check. Induced from `src/spec/resolve.ts`, with its test `E24`.
+
+## E25
+
+Source: spec-integrity R331, R405, R490 (approved by the Council), unit 5 of its build. Induced from `src/spec/resolve.ts`, with its test `E25`.

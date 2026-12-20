@@ -41,3 +41,27 @@ Source: spec-integrity R385, R399 (approved by the Council), unit 4 of its build
 ## E9
 
 Source: spec-integrity R341 (approved by the Council), unit 4 of its build. Induced from `src/spec/project.ts`, with its test `E9`.
+
+## E10
+
+Source: spec-integrity R392 (approved by the Council), unit 5 of its build. Induced from `src/spec/project.ts`, with its test `E10`.
+
+## E11
+
+Source: spec-integrity R388, R398 (approved by the Council), unit 5 of its build. Induced from `src/spec/project.ts`, with its test `E11`.
+
+## E12
+
+Source: spec-integrity R400 (approved by the Council), unit 5 of its build. Induced from `src/spec/project.ts`, with its test `E12`.
+
+## E13
+
+Source: spec-integrity R410, R405 (approved by the Council), unit 5 of its build. Induced from `src/spec/project.ts`, with its test `E13`.
+
+## E14
+
+Source: spec-integrity R331 (approved by the Council), unit 5 of its build. Induced from `src/spec/project.ts`, with its test `E14`.
+
+## E15
+
+Source: spec-integrity R394, R396, R434 (approved by the Council), unit 5 of its build. Induced from `src/spec/project.ts`, with its test `E15`.

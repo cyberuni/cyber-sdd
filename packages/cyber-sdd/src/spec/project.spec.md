@@ -9,7 +9,7 @@ metadata:
 
 # Project: the whole-project check of the spec reference graph
 
-The functional spec of the check that reads every spec file of a package through the shared resolver and reports what is wrong with the graph (spec-integrity R327, R328, R355, R356, R410), with its code in `src/spec/project.ts` and its criteria in its vitest tests. It judges each file through `integrity.ts` and writes nothing; the comparison with the registry (R388, R398) is a later unit of the build.
+The functional spec of the check that reads every spec file of a package through the shared resolver and reports what is wrong with the graph (spec-integrity R327, R328, R355, R356, R410), with its code in `src/spec/project.ts` and its criteria in its vitest tests. It judges each file through `integrity.ts`, compares the files with the project's registry (R388, R392, R398, R400, `registry.ts`), and writes nothing.
 
 - A1 (induced) The caller of the check: the command line and the repository's verify script, once a later unit wires them.
   <!-- ail id: A1; sdd.from: src/spec/project.ts, ../../.agents/spec/spec-integrity/README.md#R341 -->
@@ -40,6 +40,12 @@ flowchart TD
   P -->|E7: a design spec nested at any depth| o7[Checked as any other]
   P -->|E8: the same ID in two files| o8[No failure]
   P -->|E9: a spec file| o9[The same findings the structural check V2 gives]
+  P -->|E10: a project with no registry| o10[Judged by its files, said to have no registry, no difference]
+  P -->|E11: a registry that differs from the files| o11[Each difference listed, and valid]
+  P -->|E12: a registry that cannot be read| o12[Named, each invalid reference still reported, and not valid]
+  P -->|E13: a statement the registry keeps marked| o13[A warning with each citer, and valid]
+  P -->|E14: a citation of a removed statement| o14[Reported with its file and line as a removed reference]
+  P -->|E15: a project to bring a registry up to date| o15[The registry as the files hold it, nothing written]
 ```
 
 - E1 (induced) when no file of the project holds an invalid reference, the check reports it valid and its outcome says so; a warning never makes it not valid.
@@ -60,3 +66,15 @@ flowchart TD
   <!-- ail id: E8; sdd.from: src/spec/project.ts, ../../.agents/spec/spec-integrity/README.md#R385, ../../.agents/spec/spec-integrity/README.md#R399 -->
 - E9 (induced) the findings the check gives for a design spec are those the structural check `validate.ts` V2 gives for it, since both read the file through `integrity.ts`.
   <!-- ail id: E9; sdd.from: src/spec/project.ts, ../../.agents/spec/spec-integrity/README.md#R341 -->
+- E10 (induced) a project with no registry file is judged by its files, its outcome says no registry exists, and the check reports no difference.
+  <!-- ail id: E10; sdd.from: src/spec/project.ts, ../../.agents/spec/spec-integrity/README.md#R392 -->
+- E11 (induced) when the files and the registry differ, the check lists each difference with its file, its line, and the value the registry held, proposes no fix, and reports the project valid when every reference it covers is valid.
+  <!-- ail id: E11; sdd.from: src/spec/project.ts, ../../.agents/spec/spec-integrity/README.md#R388, ../../.agents/spec/spec-integrity/README.md#R398 -->
+- E12 (induced) a registry that cannot be read, as when it is corrupt, is a failure of kind `registry` that names it, each invalid reference the files hold is still reported, and the project is not valid.
+  <!-- ail id: E12; sdd.from: src/spec/project.ts, ../../.agents/spec/spec-integrity/README.md#R400 -->
+- E13 (induced) a statement the registry keeps marked to be removed, gone from the files, is reported as a warning with each statement of the files that still cites it, whose citation names it by its text or by the value the registry kept, or as ready for the second removal when none does, and it does not make the project not valid.
+  <!-- ail id: E13; sdd.from: src/spec/project.ts, ../../.agents/spec/spec-integrity/README.md#R410, ../../.agents/spec/spec-integrity/README.md#R405 -->
+- E14 (induced) a citation of a statement the registry knows as removed is reported with its file and line as a removed reference, in the whole project and in a part of it, and the project is not valid.
+  <!-- ail id: E14; sdd.from: src/spec/project.ts, ../../.agents/spec/spec-integrity/README.md#R331 -->
+- E15 (induced) `updatedRegistry(root)` reads every spec file through the one resolver and returns the registry the files give, brought up to date from the project's registry or created from them with the removed IDs the history shows retired, or says why the registry cannot be read; it writes no file.
+  <!-- ail id: E15; sdd.from: src/spec/project.ts, ../../.agents/spec/spec-integrity/README.md#R394, ../../.agents/spec/spec-integrity/README.md#R396, ../../.agents/spec/spec-integrity/README.md#R434 -->

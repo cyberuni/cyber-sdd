@@ -13,6 +13,7 @@ import { isStatementStart, lint, parseAt } from './statement.js'
 /** The kinds of failure the check tells apart (R328, R329, R374, R373): none is another's. */
 type Kind =
 	| 'invalid-reference'
+	| 'removed-reference'
 	| 'unrecognized-reference'
 	| 'self-citation'
 	| 'duplicate'
@@ -20,11 +21,14 @@ type Kind =
 	| 'record'
 	| 'unreadable'
 	| 'unknown-part'
+	| 'registry'
 
 export interface Failure {
 	line?: number
 	kind: Kind
 	message: string
+	/** What the registry held for the reference, when it knows it (R363). */
+	before?: string[]
 }
 
 export type List = 'sdd.from' | 'sdd.serves' | 'sdd.decided-by'
@@ -41,22 +45,39 @@ export interface Cite {
 	resolution: Resolution
 }
 
+export interface Statement {
+	id: string
+	line: number
+	removing?: string
+}
+
 export interface Marked {
 	id: string
 	line: number
 	removing: string
 }
 
+/** What the registry tells the check about a file's citations (R331, R363); the registry's own reading is `registry.ts`'s. */
+export interface RegistryView {
+	/** Whether the statement is retired, or gone from the files and kept marked, in the registry (R331). */
+	removed: (file: string, id: string) => boolean
+	/** The statements the registry held an item of a statement's list resolving to (R363), when it held the statement. */
+	held: (file: string, id: string, list: List, item: string) => string[] | undefined
+}
+
 export interface Context {
 	resolver: Resolver
+	/** The registry, when the project has one that can be read. */
+	registry?: RegistryView
 	/** Whether a file is a spec file of the project, so that an item it declares is a statement (R374). */
 	isSpec: (file: string) => boolean
 }
 
 /** A context over the spec files under a package root; `legacy: false` refuses the forms before the keyed ones (R502). */
-export function makeContext(root: string, legacy = true): Context {
+export function makeContext(root: string, legacy = true, registry?: RegistryView): Context {
 	let spec: Set<string> | undefined
 	return {
+		...(registry ? { registry } : {}),
 		resolver: makeResolver(root, new Map(), { legacy }),
 		isSpec: (file) => (spec ??= new Set(specFiles(root).map((f) => resolve(f)))).has(resolve(file)),
 	}
@@ -64,14 +85,19 @@ export function makeContext(root: string, legacy = true): Context {
 
 const CTX = { 'sdd.from': 'from', 'sdd.serves': 'serves', 'sdd.decided-by': 'decided-by' } as const
 
+/** The statements a cite names by its form, whether or not they exist (R331, R405). */
+export const namesOfCite = (ctx: Context, file: string, cite: Cite): { file: string; id: string }[] =>
+	ctx.resolver.names(cite.item, file, CTX[cite.list])
+
 /** The cites of every statement of a file, and the statements it marks to be removed (R410), read outside code fences and front matter. */
 function readCites(
 	file: string,
 	doc: Doc,
 	resolver: Resolver,
-): { cites: Cite[]; marked: Marked[]; unreadable: Failure[] } {
+): { cites: Cite[]; marked: Marked[]; statements: Statement[]; unreadable: Failure[] } {
 	const cites: Cite[] = []
 	const marked: Marked[] = []
+	const statements: Statement[] = []
 	// A realization's `## Untraced` list holds bare criterion IDs, which are keys and no statements (R505).
 	const untraced = basename(file) === 'realization.md' ? section(doc, 'Untraced') : undefined
 	const unreadable: Failure[] = lint(doc.lines.join('\n'))
@@ -86,6 +112,8 @@ function readCites(
 		const p = parseAt(doc, i)
 		if (!p.ok) return
 		const statement = p.id ?? p.field ?? 'the line'
+		if (p.id !== undefined)
+			statements.push({ id: p.id, line: i + 1, ...(p.removing !== undefined ? { removing: p.removing } : {}) })
 		if (p.id !== undefined && p.removing !== undefined) marked.push({ id: p.id, line: i + 1, removing: p.removing })
 		for (const list of ['sdd.from', 'sdd.serves', 'sdd.decided-by'] as const) {
 			const items = list === 'sdd.from' ? p.from : list === 'sdd.serves' ? p.serves : p.decidedBy
@@ -100,7 +128,7 @@ function readCites(
 				})
 		}
 	})
-	return { cites, marked, unreadable }
+	return { cites, marked, statements, unreadable }
 }
 
 /** The labels of an item of a reference list, as a duplicate is judged (R374, R518): the source and each label for a decision, the reference and each member for any other item. */
@@ -149,10 +177,24 @@ function referenceFailures(file: string, cites: readonly Cite[], ctx: Context): 
 					: `the item "${c.item}" does not resolve`
 			const r = c.resolution
 			if (!r.ok) {
+				// An item that names a removed statement is told apart from one that names none (R331), and the registry's prior value is named (R363).
+				const gone = ctx.registry
+					? ctx.resolver
+							.names(c.item, file, CTX[c.list])
+							.filter((x) => ctx.registry?.removed(x.file, x.id))
+							.map((x) => x.id)
+					: []
+				const before = c.id !== undefined && ctx.registry ? ctx.registry.held(me, c.id, c.list, c.item) : undefined
+				const remembered =
+					before !== undefined && before.length > 0 ? `; the registry held it as ${before.join(', ')}` : ''
 				out.push({
 					line: c.line,
-					kind: r.unrecognized ? 'unrecognized-reference' : 'invalid-reference',
-					message: `${c.statement}: ${noun}: ${r.why}`,
+					kind: gone.length > 0 ? 'removed-reference' : r.unrecognized ? 'unrecognized-reference' : 'invalid-reference',
+					message:
+						gone.length > 0
+							? `${c.statement}: the item "${c.item}" cites ${gone.join(', ')}, which ${gone.length === 1 ? 'was' : 'were'} removed: ${r.why}${remembered}`
+							: `${c.statement}: ${noun}: ${r.why}${remembered}`,
+					...(before !== undefined ? { before } : {}),
 				})
 				continue
 			}
@@ -275,8 +317,8 @@ export function fileFindings(
 	text: string,
 	doc: Doc,
 	ctx: Context,
-): { failures: Failure[]; cites: Cite[]; marked: Marked[] } {
-	const { cites, marked, unreadable } = readCites(file, doc, ctx.resolver)
+): { failures: Failure[]; cites: Cite[]; marked: Marked[]; statements: Statement[] } {
+	const { cites, marked, statements, unreadable } = readCites(file, doc, ctx.resolver)
 	return {
 		failures: [
 			...unreadable,
@@ -286,5 +328,6 @@ export function fileFindings(
 		],
 		cites,
 		marked,
+		statements,
 	}
 }

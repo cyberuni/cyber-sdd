@@ -10,7 +10,7 @@ function idsOf(text: string): string[] {
 }
 
 /** Every ID the file's git history ever defined, in a line added or removed; none when the file has no history. */
-function historyIds(file: string): string[] {
+export function historyIds(file: string): string[] {
 	const abs = resolve(file)
 	const log = git(dirname(abs), 'log', '-p', '--follow', '--format=', '--', basename(abs))
 	if (!log) return []

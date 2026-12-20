@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { fileFindings, makeContext } from './integrity.js'
+import { fileFindings, makeContext, type RegistryView } from './integrity.js'
 import { read } from './markdown.js'
 
 let root: string
@@ -165,5 +165,47 @@ describe('the findings of the spec reference graph for one file (spec-integrity 
 		expect(run(FN, text).failures).toEqual([])
 		const r = run(FN, text, false)
 		expect(r.failures.filter((f) => f.message.includes('sdd.decided-by')).length).toBe(3)
+	})
+	it('E11: an item that names a statement the registry knows as removed is a removed reference', () => {
+		const removed = new Set([`${join(root, DESIGN)}\0R9`])
+		const view: RegistryView = { removed: (f, id) => removed.has(`${f}\0${id}`), held: () => undefined }
+		const text = fn(
+			IMP,
+			stmt('E1', 'sdd.from: spec#R9'),
+			stmt('E2', 'sdd.from: spec#R8'),
+			stmt('E3', 'sdd.from: spec#{R1..R9}'),
+			stmt('E4', 'sdd.from: spec#{R1..R3}'),
+		)
+		put(FN, text)
+		const t = readFileSync(join(root, FN), 'utf8')
+		const found = fileFindings(join(root, FN), t, read(t), makeContext(root, true, view)).failures
+		expect(found.map((f) => [f.kind, f.line])).toEqual([
+			['removed-reference', lineOf(FN, '- E1 ')],
+			['invalid-reference', lineOf(FN, '- E2 ')],
+			['removed-reference', lineOf(FN, '- E3 ')],
+		])
+		expect(found[0]?.message).toContain('R9')
+		expect(found[0]?.message).toContain('removed')
+		// A range that only spans a removed statement cites it not (R490).
+		put(DESIGN, `${front('')}${body(stmt('R1'), stmt('R3'), stmt('R5'))}`)
+		const spans = run(FN, fn(IMP, stmt('E1', 'sdd.from: spec#{R1..R5}'))).failures
+		expect(spans).toEqual([])
+		// With no registry each reads as a reference that names nothing.
+		expect(run(FN, text).failures.map((f) => f.kind)).not.toContain('removed-reference')
+	})
+	it('E12: an invalid reference of a statement the registry held names what it held', () => {
+		const view: RegistryView = {
+			removed: () => false,
+			held: (_f, id, list, item) =>
+				id === 'E1' && list === 'sdd.from' && item === 'spec#R9' ? ['.agents/spec/README.md#R2'] : undefined,
+		}
+		put(FN, fn(IMP, stmt('E1', 'sdd.from: spec#R9'), stmt('E2', 'sdd.from: spec#R9')))
+		const t = readFileSync(join(root, FN), 'utf8')
+		const found = fileFindings(join(root, FN), t, read(t), makeContext(root, true, view)).failures
+		expect(found).toHaveLength(2)
+		expect(found[0]?.before).toEqual(['.agents/spec/README.md#R2'])
+		expect(found[0]?.message).toContain('the registry held it as .agents/spec/README.md#R2')
+		expect(found[1]?.before).toBeUndefined()
+		expect(found[1]?.message).not.toContain('registry')
 	})
 })

@@ -373,4 +373,24 @@ describe('resolving an item through the keys a file declares (spec-integrity R34
 		expect(r.entryWhy('./feat/nope.md', at)).toContain('is no file')
 		expect(r.entryWhy('/abs/x.md', at)).toContain('absolute')
 	})
+	it('E25: names gives the statements an item names by its form, whether they exist, a range by its two ends', () => {
+		put(
+			'src/a.spec.md',
+			'---\nimports:\n  spec: ../.agents/spec/README.md\n---\n\n- E1 (approved) t.\n  <!-- ail id: E1 -->\n',
+		)
+		const r = makeResolver(root)
+		const at = join(root, 'src/a.spec.md')
+		const design = join(root, DESIGN)
+		expect(r.names('spec#R99', at)).toEqual([{ file: design, id: 'R99' }])
+		expect(r.names('spec#{R1, R5..R9}', at)).toEqual(['R1', 'R5', 'R9'].map((id) => ({ file: design, id })))
+		expect(r.names('R77', design)).toContainEqual({ file: design, id: 'R77' })
+		expect(makeResolver(root, new Map(), { legacy: false }).names('R77', design)).toEqual([{ file: design, id: 'R77' }])
+		const now = makeResolver(root, new Map(), { legacy: false })
+		expect(now.names('R5..R9', design).map((x) => x.id)).toEqual(['R5', 'R9'])
+		expect(r.names('R1 to R3', design).map((x) => x.id)).toContain('R3')
+		expect(r.names('../.agents/spec/README.md#R42', at)).toEqual([{ file: design, id: 'R42' }])
+		for (const item of ['spec', 'https://example.com/x#R1', 'Q280', 'abcdef1', 'spec#nope', ''])
+			expect(r.names(item, at), item).toEqual([])
+		expect(makeResolver(root, new Map(), { legacy: false }).names('R1 to R3', design)).toEqual([])
+	})
 })

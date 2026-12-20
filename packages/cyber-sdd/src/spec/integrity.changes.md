@@ -45,3 +45,11 @@ Source: spec-integrity R373, R505 (approved by the Council), unit 4 of its build
 ## E10
 
 Source: spec-integrity R502 (approved by the Council), unit 4 of its build. Induced from `src/spec/integrity.ts`, with its test `E10`.
+
+## E11
+
+Source: spec-integrity R331 (approved by the Council), unit 5 of its build. Induced from `src/spec/integrity.ts`, with its test `E11`.
+
+## E12
+
+Source: spec-integrity R363 (approved by the Council), unit 5 of its build. Induced from `src/spec/integrity.ts`, with its test `E12`.

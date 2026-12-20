@@ -67,6 +67,7 @@ flowchart TD
   I -->|E22: a failure that names no file or no kind| u22[Marked unrecognized]
   I -->|E23: the legacy forms off| s23[A decision in sdd.from refused, and each legacy form]
   I -->|E24: the path of a record entry| e24[Its reason when it names no file]
+  I -->|E25: the statements an item names| n25[Named by its form, whether they exist or not, a range by its two ends]
 ```
 
 - E1 (induced) a decision or a finding ID (`Q`, `O`, `P`, `D`, `F`, or `J`, a number, and one optional lowercase letter such as `F4b`, alone, in a run such as `Q1 O2`, or after `<repository>#<number>`), a commit hash of 7 to 40 hexadecimal characters that is not all digits, an issue or pull request reference, a URL, and `Council <date>` resolve by their form, with nothing fetched, so a commit a squash merge leaves unreachable still resolves.
@@ -117,3 +118,5 @@ flowchart TD
   <!-- ail id: E23; sdd.from: src/spec/resolve.ts, ../../.agents/spec/spec-integrity/README.md#R502 -->
 - E24 (induced) `entryWhy(ref, citingFile)` says why the path of a record entry names no file, read as a reference path is (E12 to E15), and nothing for a path that names a file or for a URL (spec-integrity R507, R514).
   <!-- ail id: E24; sdd.from: src/spec/resolve.ts, ../../.agents/spec/spec-integrity/README.md#R507, ../../.agents/spec/spec-integrity/README.md#R514 -->
+- E25 (induced) `names(item, citingFile, ctx)` returns the statements an item names by its form alone, whether or not they exist: an ID or a range its citing file's, and through the family while the legacy read lasts, an item through a key or a path the file that key or path names, a range by its two ends and never by what lies between them, and an item that names no statement, a URL, a commit, or a bare key, none.
+  <!-- ail id: E25; sdd.from: src/spec/resolve.ts, ../../.agents/spec/spec-integrity/README.md#R331, ../../.agents/spec/spec-integrity/README.md#R405, ../../.agents/spec/spec-integrity/README.md#R490 -->

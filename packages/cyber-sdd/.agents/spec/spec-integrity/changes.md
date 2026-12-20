@@ -340,6 +340,8 @@ Council 2026-12-19, cyber-sdd#289 Q396 O744, the Council's words: "shouldn't hav
 
 Council 2026-12-20, cyber-sdd#289 Q454 O871, which settles judge finding cyber-sdd#289 F303, the Council's words: "do we really need that special treatment? What if the spec are 2 or 3 levels deep?", then "ok". An agent re-keyed this, as a subagent: the root design spec's `imports:` entry takes the key R498 derives from the name of its folder, `.agents/spec/`, so each item through the old key `parent` became the same item through `spec`, as `parent#R282` became `spec#R282`.
 
+Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
+
 ## UC18
 
 An agent placed this (induced), as a subagent, from the approved goals G18, G17 and the Council's words cyber-sdd#289 Q150: "What we need is building cli that manage the graph(s) and changes to the graph. We should have a validation/check command to make sure the graph is in valid state." Grounded in the code Ask of src/spec/resolve.ts, validate.ts, ids.ts, statement.ts, and deprecate.ts.
@@ -482,6 +484,8 @@ On judge finding cyber-sdd#304 F10 (round 23, on 3370d302), settled by the agent
 
 On judge finding cyber-sdd#304 F14 (round 24, on debac0cf), settled by the agent. An agent revised the Success bullet, as a subagent: it lacked the own-section exclusion R369, R406, and R409 carry. Items in the annotation of edge lines within the removed statement's own realization section (R483) are not citers and are removed with it; only those outside it are rewritten to the successor. It stays induced.
 
+Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
+
 ## UC21.1
 
 An agent placed this (induced), as a subagent, as a failure path of UC21.
@@ -537,6 +541,8 @@ On cyber-sdd#289 F256, cyber-sdd#289 F253, on the Council's instruction of 2026-
 Council 2026-12-19, cyber-sdd#289 Q396 O744, the Council's words: "shouldn't have fallback" and "Should we eliminate the concept of spec root / absolute path? Absolution path works for file system, but has portability problem for plugins/skills. The only other thing we should support is home folder, i.e. `~/<path>`." An agent revised this, as a subagent: the Trigger and the Success cite parent#N5 and parent#R282, no longer `/#N5` and `/#R282`. They keep their states.
 
 Council 2026-12-20, cyber-sdd#289 Q454 O871, which settles judge finding cyber-sdd#289 F303, the Council's words: "do we really need that special treatment? What if the spec are 2 or 3 levels deep?", then "ok". An agent re-keyed this, as a subagent: the root design spec's `imports:` entry takes the key R498 derives from the name of its folder, `.agents/spec/`, so each item through the old key `parent` became the same item through `spec`, as `parent#R282` became `spec#R282`.
+
+Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
 
 ## UC22.1
 
@@ -784,6 +790,8 @@ Council 2026-12-20, cyber-sdd#289 Q454 O871, which settles judge finding cyber-s
 
 On judge finding cyber-sdd#304 F10 (round 23, on 3370d302), settled by the agent. An agent revised this, as a subagent: a removal with a successor also rewrites an item in the annotation of a realization's edge line that cited the removed ID, as R369 says, so no realization keeps citing a removed ID (G20). It stays induced.
 
+Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
+
 ## R316
 
 An agent placed this (induced), as a subagent, from UC21, to check G20.
@@ -808,6 +816,8 @@ On judge finding cyber-sdd#304 F10 (round 23, on 3370d302), settled by the agent
 
 On judge finding cyber-sdd#304 F14 (round 24, on debac0cf), settled by the agent. An agent revised this, as a subagent: the clause on edge-line annotation items now says "outside its own section (R483)", as R406 and R369 do. It stays induced.
 
+Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
+
 ## R317
 
 An agent placed this (induced), as a subagent, from UC21, to check G20, G18.
@@ -827,6 +837,8 @@ Council 2026-12-19, cyber-sdd#289 Q373 O679, the Council's words: "O679 `/#R282`
 Council 2026-12-19, cyber-sdd#289 Q396 O744, the Council's words: "shouldn't have fallback" and "Should we eliminate the concept of spec root / absolute path? Absolution path works for file system, but has portability problem for plugins/skills. The only other thing we should support is home folder, i.e. `~/<path>`." An agent revised this, as a subagent: it cites parent#R282, through the key the file's `implements:` declares, in its text and its `sdd.serves`, no longer `/#R282`.
 
 Council 2026-12-20, cyber-sdd#289 Q454 O871, which settles judge finding cyber-sdd#289 F303, the Council's words: "do we really need that special treatment? What if the spec are 2 or 3 levels deep?", then "ok". An agent re-keyed this, as a subagent: the root design spec's `imports:` entry takes the key R498 derives from the name of its folder, `.agents/spec/`, so each item through the old key `parent` became the same item through `spec`, as `parent#R282` became `spec#R282`.
+
+Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
 
 ## R318
 
@@ -917,6 +929,8 @@ On cyber-sdd#289 F253, on the Council's instruction of 2026-12-19, "go fix all t
 Council 2026-12-19, cyber-sdd#289 Q396 O744, the Council's words: "shouldn't have fallback" and "Should we eliminate the concept of spec root / absolute path? Absolution path works for file system, but has portability problem for plugins/skills. The only other thing we should support is home folder, i.e. `~/<path>`." An agent revised this, as a subagent: it cites parent#R282, through the key the file's `implements:` declares, in its text and its `sdd.serves`, no longer `/#R282`.
 
 Council 2026-12-20, cyber-sdd#289 Q454 O871, which settles judge finding cyber-sdd#289 F303, the Council's words: "do we really need that special treatment? What if the spec are 2 or 3 levels deep?", then "ok". An agent re-keyed this, as a subagent: the root design spec's `imports:` entry takes the key R498 derives from the name of its folder, `.agents/spec/`, so each item through the old key `parent` became the same item through `spec`, as `parent#R282` became `spec#R282`.
+
+Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
 
 ## R324
 
@@ -1020,6 +1034,8 @@ Council 2026-12-19, cyber-sdd#289 Q396 O744, the Council's words: "shouldn't hav
 
 Council 2026-12-20, cyber-sdd#289 Q454 O871, which settles judge finding cyber-sdd#289 F303, the Council's words: "do we really need that special treatment? What if the spec are 2 or 3 levels deep?", then "ok". An agent re-keyed this, as a subagent: the root design spec's `imports:` entry takes the key R498 derives from the name of its folder, `.agents/spec/`, so each item through the old key `parent` became the same item through `spec`, as `parent#R282` became `spec#R282`.
 
+Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
+
 ## N14
 
 Council 2026-12-19, cyber-sdd#289 Q267 O458, an agent placed this (induced): no adopt command; the check reports a hand edit that bypassed the command.
@@ -1076,6 +1092,8 @@ Council 2026-12-20, cyber-sdd#289 Q454 O871, which settles judge finding cyber-s
 
 Judge round 31 finding cyber-sdd#304 F47, settled by the agent. An agent revised this, as a subagent: R312, R348, and R472 read a hyphen range the agent gives as its `..` form first, compare it by the IDs it covers, and write it as `..` (cyber-sdd#304 Q12 O32, F38), and this use case said "the same range as written" without the hyphen reading; it now carries it.
 
+Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
+
 ## UC21.6
 
 An agent placed this (induced), as a subagent, as a failure path of UC21, on cyber-sdd#289 F108: the statement holds others.
@@ -1107,6 +1125,8 @@ Council 2026-12-19, cyber-sdd#289 Q373 O679, the Council's words: "O679 `/#R282`
 Council 2026-12-19, cyber-sdd#289 Q396 O744, the Council's words: "shouldn't have fallback" and "Should we eliminate the concept of spec root / absolute path? Absolution path works for file system, but has portability problem for plugins/skills. The only other thing we should support is home folder, i.e. `~/<path>`." An agent revised this, as a subagent: it cites parent#R295, no longer `/#R295`. It stays approved.
 
 Council 2026-12-20, cyber-sdd#289 Q454 O871, which settles judge finding cyber-sdd#289 F303, the Council's words: "do we really need that special treatment? What if the spec are 2 or 3 levels deep?", then "ok". An agent re-keyed this, as a subagent: the root design spec's `imports:` entry takes the key R498 derives from the name of its folder, `.agents/spec/`, so each item through the old key `parent` became the same item through `spec`, as `parent#R282` became `spec#R282`.
+
+Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
 
 ## UC22.4
 
@@ -1161,6 +1181,8 @@ Council 2026-12-19, cyber-sdd#289 Q401 O745: a command writes a reference to ano
 An agent removed, as a subagent, UC24.1, which this statement cited (see Section: Spec integrity, cyber-sdd#289 Q396 O744); its text no longer names it.
 
 Council 2026-12-20, cyber-sdd#289 Q454 O871, which settles judge finding cyber-sdd#289 F303, the Council's words: "do we really need that special treatment? What if the spec are 2 or 3 levels deep?", then "ok". An agent re-keyed this, as a subagent: the root design spec's `imports:` entry takes the key R498 derives from the name of its folder, `.agents/spec/`, so each item through the old key `parent` became the same item through `spec`, as `parent#R282` became `spec#R282`.
+
+Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
 
 ## UC25.1
 
@@ -1233,6 +1255,8 @@ Council 2026-12-19, cyber-sdd#289 Q354 O645, the Council's words: "failure. `che
 Approved by the Council 2026-12-19, cyber-sdd#289 Q354 O645.
 
 Council 2026-12-19, cyber-sdd#289 Q371 O674 and cyber-sdd#289 Q365 O663, the Council's words: "O674 overlap = duplicate (Recommended)" and "O663 merge now (Recommended)". An agent revised this, as a subagent: the same ID anywhere else in the list, or a range that overlaps the range, is a duplicate. It stays approved.
+
+Council 2026-12-20, cyber-sdd#304 Q22 O39, the Council's words: "q22: yes", to keeping the range gap rule. An agent revised this, as a subagent, settling judge finding cyber-sdd#304 F19 (R351 against R490): "still covers each ID inside it" became "spans it without covering or citing it", so the same ID written elsewhere in the list is no duplicate of the range. It stays approved.
 
 ## R353
 
@@ -1382,6 +1406,8 @@ Council 2026-12-19, cyber-sdd#289 Q396 O744, the Council's words: "shouldn't hav
 
 Council 2026-12-20, cyber-sdd#289 Q454 O871, which settles judge finding cyber-sdd#289 F303, the Council's words: "do we really need that special treatment? What if the spec are 2 or 3 levels deep?", then "ok". An agent re-keyed this, as a subagent: the root design spec's `imports:` entry takes the key R498 derives from the name of its folder, `.agents/spec/`, so each item through the old key `parent` became the same item through `spec`, as `parent#R282` became `spec#R282`.
 
+Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
+
 ## UC22.7
 
 An agent placed this (induced), as a subagent, as a failure path of UC22, on cyber-sdd#289 F120: it mirrors UC21.6 and UC25.4.
@@ -1425,6 +1451,12 @@ Council 2026-12-19, cyber-sdd#289 Q396 O744, the Council's words: "shouldn't hav
 Council 2026-12-20, cyber-sdd#289 Q454 O871, which settles judge finding cyber-sdd#289 F303, the Council's words: "do we really need that special treatment? What if the spec are 2 or 3 levels deep?", then "ok". An agent re-keyed this, as a subagent: the root design spec's `imports:` entry takes the key R498 derives from the name of its folder, `.agents/spec/`, so each item through the old key `parent` became the same item through `spec`, as `parent#R282` became `spec#R282`, and the example's key `parent` naming `../spec.md` became `spec`.
 
 Council 2026-12-20, cyber-sdd#304 Q14 O36, the Council's word "ok", after the examples `R5, R5`, `spec#R282, ../README.md#R282`, `research#D8, research#D8`, and `research#{D8, D9}, research#D8` as duplicates, and `evidence#E07, ../../.research/spec-integrity/evidence.md#E07` and an issue-URL `sources:` key plus an inline URL with the same label as no duplicate. An agent revised this, as a subagent: two items that name no statement are a duplicate only when written alike, the same key or path and the same label as written, bare or as a braced group's member; a statement stays a duplicate in any form. It follows cyber-sdd#289 Q286 O498 and Q350 O637. Why: a URL-entry key is checked by form only (UC24.31, N20), and since commands write every reference through a key (R472), a second form arises only from a hand edit.
+
+Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
+
+Judge finding cyber-sdd#304 F44, settled by the agent. An agent revised this, as a subagent: a duplicate is an ID the file declares; an ID it does not declare covers nothing and duplicates nothing (R374, R490).
+
+Judge finding cyber-sdd#304 F50, settled by the agent. An agent revised this, as a subagent: the sentence about a duplicate now says what R374 says, that an ID inside a range the file does not declare duplicates nothing, in place of a rule that contradicted the non-ID duplicates.
 
 ## UC23.11
 
@@ -1546,6 +1578,8 @@ Council 2026-12-19, cyber-sdd#289 Q396 O744, the Council's words: "shouldn't hav
 
 Council 2026-12-20, cyber-sdd#289 Q454 O871, which settles judge finding cyber-sdd#289 F303, the Council's words: "do we really need that special treatment? What if the spec are 2 or 3 levels deep?", then "ok". An agent re-keyed this, as a subagent: the root design spec's `imports:` entry takes the key R498 derives from the name of its folder, `.agents/spec/`, so each item through the old key `parent` became the same item through `spec`, as `parent#R282` became `spec#R282`.
 
+Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
+
 ## R369
 
 An agent placed this (induced), as a subagent, from UC21, to check G18, G20, G22, on cyber-sdd#289 Q278 O484.
@@ -1599,6 +1633,10 @@ Council 2026-12-19, cyber-sdd#289 Q396 O744, the Council's words: "shouldn't hav
 Council 2026-12-20, cyber-sdd#289 Q454 O871, which settles judge finding cyber-sdd#289 F303, the Council's words: "do we really need that special treatment? What if the spec are 2 or 3 levels deep?", then "ok". An agent re-keyed this, as a subagent: the root design spec's `imports:` entry takes the key R498 derives from the name of its folder, `.agents/spec/`, so each item through the old key `parent` became the same item through `spec`, as `parent#R282` became `spec#R282`, and the example's key `parent` naming `../spec.md` became `spec`.
 
 Council 2026-12-20, cyber-sdd#304 Q14 O36, the Council's word "ok", after the examples `R5, R5`, `spec#R282, ../README.md#R282`, `research#D8, research#D8`, and `research#{D8, D9}, research#D8` as duplicates, and `evidence#E07, ../../.research/spec-integrity/evidence.md#E07` and an issue-URL `sources:` key plus an inline URL with the same label as no duplicate. An agent revised this, as a subagent: two items that name no statement are a duplicate only when written alike, the same key or path and the same label as written, bare or as a braced group's member; a statement stays a duplicate in any form. It follows cyber-sdd#289 Q286 O498 and Q350 O637. Why: a URL-entry key is checked by form only (UC24.31, N20), and since commands write every reference through a key (R472), a second form arises only from a hand edit.
+
+Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
+
+Council 2026-12-20, cyber-sdd#304 Q22 O39, the Council's words: "q22: yes", to keeping the range gap rule. An agent revised this, as a subagent, settling judge finding cyber-sdd#304 F19: an ID inside a range that the file does not declare, a removed one among them, is covered by nothing, so nothing duplicates there; two ranges overlapping only at such an ID have nothing in common. It stays approved.
 
 ## R375
 
@@ -1926,6 +1964,10 @@ Council 2026-12-20, cyber-sdd#304 Q20, the Council's words: "q20: ok". The quest
 
 Judge finding cyber-sdd#304 F12 (the round on 208c3583), settled by the agent. An agent revised this, as a subagent, to drop the reason clause: a hand removal has no mark to hold a reason, and the registry carries the mark as before. It stays approved.
 
+Council 2026-12-20, cyber-sdd#304 Q23 O41, the Council's words: "q23: ok". The `sdd.removing` reason is free text, the command refuses an empty one, no check reads it as a reference (an ID inside it is no citer and a renumber does not rewrite it), and it holds no `;` and no `-->`; the example names no successor, `sdd.removing: no longer needed`. An agent revised this, as a subagent: after a hand removal the registry records the mark with no reason, settling judge finding cyber-sdd#304 F23. It stays approved.
+
+Judge finding cyber-sdd#304 F41, settled by the agent. An agent revised this, as a subagent: `cyber-sdd#304 Q23 O41` is in its `sdd.from`, where it was missing.
+
 ## R394
 
 Council 2026-12-19, cyber-sdd#289 Q294 O536 and cyber-sdd#289 Q298 O527: a command first writes the files' state into the registry when they and the registry differ and the files hold no invalid reference, retiring each ID the registry held that the files no longer hold (which also answers cyber-sdd#289 F157), then goes on. An agent placed this, as a subagent, from UC29, to check G23 and G18.
@@ -2040,6 +2082,8 @@ Council 2026-12-20, cyber-sdd#304 Q20, the Council's words: "q20: ok". The quest
 
 Judge finding cyber-sdd#304 F12 (the round on 208c3583), settled by the agent. An agent revised this, as a subagent, to drop the reason clause: it was an inference with no Council words, and the registry carries the mark as before. It stays approved.
 
+Council 2026-12-20, cyber-sdd#304 Q23 O41, the Council's words: "q23: ok". The `sdd.removing` reason is free text, the command refuses an empty one, no check reads it as a reference (an ID inside it is no citer and a renumber does not rewrite it), and it holds no `;` and no `-->`; the example names no successor, `sdd.removing: no longer needed`. An agent revised this, as a subagent: after a hand removal the registry records the mark with no reason, since no command gave one, settling judge finding cyber-sdd#304 F23. It stays approved.
+
 ## UC21.12
 
 Council 2026-12-19, cyber-sdd#289 Q305 O544, the Council's own option: "we can introduce a `to-be-remove` state, which is a intermediate state that the skill side should clean up anything that reference to it so the reference can be removed. The cli check should report warning or error when the project has reference in this state." On the second case of Q305 (a statement whose references are all valid citing one the registry leaves out): "I think the second part doesn't exist. Why or how can you reference something not yet exist? You should go create that entry first". O542 and O543 were not chosen. Council 2026-12-19, cyber-sdd#289 Q306 O545: the mark is an annotation marker, `sdd.removing`, not a sixth state; the statement keeps its state. O546 (a sixth state on the line) was not chosen. Council 2026-12-19, cyber-sdd#289 Q307 O547: when citers remain, a removal with no successor marks the statement `sdd.removing` and names every citer; the agent repairs each citer; a second removal removes the statement and retires its ID, and refuses while any citer remains; the command never completes a removal on its own (cyber-sdd#289 Q271 O466); a removal with a successor still repoints every citer in one write (R315). It replaces the refusals of UC21.7, UC21.11, and R368 (cyber-sdd#289 Q287 O500). O548 was not chosen. An agent placed this, as a subagent, as a path of UC21 that does not reach its goal at once: a removal with no successor while something cites the statement marks it to be removed with `sdd.removing` and names every citer, and a second removal completes it once the agent has repaired each citer. It replaces UC21.7 and UC21.11.
@@ -2052,11 +2096,19 @@ On judge finding cyber-sdd#304 F19 (round 26), settled by the agent. An agent re
 
 Council 2026-12-20, cyber-sdd#304 Q20, the Council's words: "q20: ok". The question: "`sdd.removing` holds a short reason, such as `sdd.removing: replaced by R540`, rather than a fixed word." An agent revised this, as a subagent: the mark is the annotation marker `sdd.removing`, and its value is a short reason the agent gives. It stays approved.
 
+Council 2026-12-20, cyber-sdd#304 Q23 O41, the Council's words: "q23: ok". The `sdd.removing` reason is free text, the command refuses an empty one, no check reads it as a reference (an ID inside it is no citer and a renumber does not rewrite it), and it holds no `;` and no `-->`; the example names no successor, `sdd.removing: no longer needed`. An agent revised this, as a subagent, settling judge finding cyber-sdd#304 F21. It stays approved.
+
+Judge finding cyber-sdd#304 F41, settled by the agent. An agent revised this, as a subagent: `cyber-sdd#304 Q23 O41` is in its `sdd.from`, where it was missing.
+
+Judge finding cyber-sdd#304 F54, settled by the agent on cyber-sdd#304 Q23 O41 ("may not contain"). An agent revised this, as a subagent: the command refuses a reason that holds `;` or `-->`, as it refuses an empty one.
+
 ## UC21.13
 
 Council 2026-12-19, cyber-sdd#289 Q307 O547: when citers remain, a removal with no successor marks the statement `sdd.removing` and names every citer; the agent repairs each citer; a second removal removes the statement and retires its ID, and refuses while any citer remains; the command never completes a removal on its own (cyber-sdd#289 Q271 O466); a removal with a successor still repoints every citer in one write (R315). It replaces the refusals of UC21.7, UC21.11, and R368 (cyber-sdd#289 Q287 O500). O548 was not chosen. An agent placed this, as a subagent, as a failure path of UC21: the second removal is refused while a citer remains.
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q307 O547.
+
+Judge finding cyber-sdd#304 F40, settled by the agent. An agent revised this, as a subagent: a stray inline source token, `cyber-sdd#304 Q23 O41`, written into the prose by a misplaced annotation edit, is deleted; the statement is otherwise as it was.
 
 ## UC21.14
 
@@ -2081,6 +2133,10 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q305 O544, cyber-sdd#289 Q306 
 On judge finding cyber-sdd#304 F10 (round 23, on 3370d302), settled by the agent. An agent revised this, as a subagent: the citers that make the command mark the statement instead of removing it include an item in the annotation of a realization's edge lines outside its own realization section (R409). It stays approved.
 
 Council 2026-12-20, cyber-sdd#304 Q20, the Council's words: "q20: ok". The question: "`sdd.removing` holds a short reason, such as `sdd.removing: replaced by R540`, rather than a fixed word." An agent revised this, as a subagent, to agree with UC21.12: the marker is `sdd.removing`, whose value is a short reason. It stays approved.
+
+Council 2026-12-20, cyber-sdd#304 Q23 O41, the Council's words: "q23: ok". The `sdd.removing` reason is free text, the command refuses an empty one, no check reads it as a reference (an ID inside it is no citer and a renumber does not rewrite it), and it holds no `;` and no `-->`; the example names no successor, `sdd.removing: no longer needed`. An agent revised this, as a subagent, settling judge finding cyber-sdd#304 F21. It stays approved.
+
+Judge finding cyber-sdd#304 F54, settled by the agent on cyber-sdd#304 Q23 O41 ("may not contain"). An agent revised this, as a subagent: the command refuses a reason that holds `;` or `-->`, as it refuses an empty one.
 
 ## R407
 
@@ -2129,6 +2185,8 @@ Council 2026-12-19, cyber-sdd#289 Q373 O679, the Council's words: "O679 `/#R282`
 Council 2026-12-19, cyber-sdd#289 Q396 O744, the Council's words: "shouldn't have fallback" and "Should we eliminate the concept of spec root / absolute path? Absolution path works for file system, but has portability problem for plugins/skills. The only other thing we should support is home folder, i.e. `~/<path>`." An agent revised this, as a subagent: it cites the parent's items through the key `parent` that the file's `implements:` declares, as parent#R282, no longer `/#<ID>`. It keeps its state.
 
 Council 2026-12-20, cyber-sdd#289 Q454 O871, which settles judge finding cyber-sdd#289 F303, the Council's words: "do we really need that special treatment? What if the spec are 2 or 3 levels deep?", then "ok". An agent re-keyed this, as a subagent: the root design spec's `imports:` entry takes the key R498 derives from the name of its folder, `.agents/spec/`, so each item through the old key `parent` became the same item through `spec`, as `parent#R282` became `spec#R282`.
+
+Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
 
 ## UC27.5
 
@@ -2191,6 +2249,8 @@ Council 2026-12-20, cyber-sdd#289 Q449 O857, on judge finding cyber-sdd#289 F297
 On judge finding cyber-sdd#289 F304 (round 21, on 2507fbf3), settled by the agent, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised the Success, as a subagent: only the paths of the records name the new path; a path item of a reference list, a test name, or a realization that names a moved file is rewritten through a key in the form UC24.17 gives, as every command write is (UC30.11).
 
 Council 2026-12-20, cyber-sdd#289 Q454 O871, which settles judge finding cyber-sdd#289 F303, the Council's words: "do we really need that special treatment? What if the spec are 2 or 3 levels deep?", then "ok". An agent re-keyed this, as a subagent: the root design spec's `imports:` entry takes the key R498 derives from the name of its folder, `.agents/spec/`, so each item through the old key `parent` became the same item through `spec`, as `parent#R282` became `spec#R282`.
+
+Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
 
 ## UC30.1
 
@@ -2332,6 +2392,8 @@ An agent placed this (induced), as a subagent, as a path of UC27, from R381 (a r
 
 An agent placed this (induced), as a subagent, as a path of UC29, on cyber-sdd#289 F180, from UC29.4 as cyber-sdd#289 Q324 O583 and cyber-sdd#289 Q326 O587 decide it: statements removed by hand that cite each other, in a chain or a cycle, count as no one's citers, so both are retired in the same update; the citers that count are statements the files hold, by their text or the previous registry value they keep, which the update does not change, so one pass gives the same result in any order.
 
+Judge finding cyber-sdd#304 F40, settled by the agent. An agent revised this, as a subagent: a stray inline source token, `cyber-sdd#304 Q23 O41`, written into the prose by a misplaced annotation edit, is deleted; the statement is otherwise as it was.
+
 ## UC30.9
 
 An agent placed this (induced), as a subagent, as a path of UC30, from R415 (a moved spec leaves the old parent's table and gets a row in the new one's) and the Council's direction on cyber-sdd#289 Q317, kept when it retracted O580: a move that leaves a parent with no child, or gives one its first, keeps each table of children current.
@@ -2415,6 +2477,8 @@ Council 2026-12-20, cyber-sdd#289 Q439 O835, the Council's words: "ok", to the r
 Council 2026-12-20, cyber-sdd#289 Q443 O844, the Council's words: "ok", to the recommendation O844 over the agent choice O843. Council 2026-12-20, cyber-sdd#289 Q444 O846, the Council's words: "q444: ok with o846. Just a different idea. What if we reference the key by prefixing with `$` or something?", and cyber-sdd#289 Q451 O864, on that idea, the Council's words: "q451 o864." An agent revised this, as a subagent, as UC30.11 is: the rewrite names the same item or file through a key, an entry added as R473 says, and "a path relative to the citing file's folder only for a whole file or an item of a file inside the project that is not a spec and that no record of the citing file declares" is gone.
 
 Council 2026-12-20, cyber-sdd#289 Q454 O871, which settles judge finding cyber-sdd#289 F303, the Council's words: "do we really need that special treatment? What if the spec are 2 or 3 levels deep?", then "ok". An agent re-keyed this, as a subagent: the root design spec's `imports:` entry takes the key R498 derives from the name of its folder, `.agents/spec/`, so each item through the old key `parent` became the same item through `spec`, as `parent#R282` became `spec#R282`.
+
+Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
 
 ## R437
 
@@ -2515,6 +2579,10 @@ On judge finding cyber-sdd#304 F2 (round 22, on b3d0ca39), settled by the agent,
 Council 2026-12-20, cyber-sdd#304 Q5 O18, the Council's words: "q5: o18 is fine, except the file can be (should be?) opted in with the metadata in the frontmatter." An agent revised this, as a subagent: the item of a file that is not a spec named by a list identifier is no longer "the item of that ID", which the spec left undefined; it cites the list identifier (UC24.38), which a file that opts in declares. The rest of the statement is unchanged. It stays approved.
 
 Judge finding cyber-sdd#304 F13 (the round on 208c3583), settled by the agent. An agent revised this, as a subagent, so the scope is a file that is not a spec or a file that does not opt in, as R534 covers any file that does not opt in. It stays approved.
+
+Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
+
+Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the example imports the root design spec under its key `project-spec`, not a key derived from its folder name.
 
 ## UC24.13
 
@@ -2694,6 +2762,8 @@ Council 2026-12-20, cyber-sdd#289 Q454 O871, which settles judge finding cyber-s
 
 Council 2026-12-20, cyber-sdd#304 Q4 O9, the Council's words: "ok", to this option. An agent revised this, as a subagent: Inputs: the key of an entry to add is given or left for the command to derive (R498). It stays induced.
 
+Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
+
 ## UC32.1
 
 Council 2026-12-19, cyber-sdd#289 F220, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, as a failure path of UC32, from G18 and G21: a key UC24.14 or UC24.15 refuses, or an entry with no key, is refused with the key named and no file changed.
@@ -2820,6 +2890,8 @@ Council 2026-12-19, cyber-sdd#289 Q396 O744, the Council's words: "shouldn't hav
 
 Council 2026-12-20, cyber-sdd#289 Q454 O871, which settles judge finding cyber-sdd#289 F303, the Council's words: "do we really need that special treatment? What if the spec are 2 or 3 levels deep?", then "ok". An agent re-keyed this, as a subagent: the root design spec's `imports:` entry takes the key R498 derives from the name of its folder, `.agents/spec/`, so each item through the old key `parent` became the same item through `spec`, as `parent#R282` became `spec#R282`.
 
+Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
+
 ## R456
 
 Council 2026-12-19, cyber-sdd#289 F219, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, from UC25.10, to check G18, G20, and G21: a `<key>#<ID>` citer of a moved statement is rewritten as a reference relative to the citing functional spec, and the command adds no `implements:` entry on its own. It is the key half of the "relative and key citers" part cyber-sdd#289 F222 named; the relative half, R453, is approved and this half is new, so the two are kept apart.
@@ -2904,6 +2976,8 @@ Council 2026-12-19, cyber-sdd#289 Q396 O744, the Council's words: "shouldn't hav
 
 Council 2026-12-20, cyber-sdd#289 Q454 O871, which settles judge finding cyber-sdd#289 F303, the Council's words: "do we really need that special treatment? What if the spec are 2 or 3 levels deep?", then "ok". An agent re-keyed this, as a subagent: the root design spec's `imports:` entry takes the key R498 derives from the name of its folder, `.agents/spec/`, so each item through the old key `parent` became the same item through `spec`, as `parent#R282` became `spec#R282`.
 
+Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
+
 ## R465
 
 Council 2026-12-19, cyber-sdd#289 F220, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, from UC32, to check G18 and G21.
@@ -2925,6 +2999,8 @@ Council 2026-12-20, cyber-sdd#289 Q421 O790, the Council's words: "ok with q411 
 Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "`implements` and `sources` are just references used for specific purposes. The syntax should support all format (unless it doesn't make sense for a specific case)." and "q432: o816." On judge finding cyber-sdd#289 F286, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent, into one rule: a new key replaces the old one in each item that cites through it, in any reference list, `sdd.decided-by` among them, a URL entry among them. It stays approved.
 
 Council 2026-12-20, cyber-sdd#289 Q454 O871, which settles judge finding cyber-sdd#289 F303, the Council's words: "do we really need that special treatment? What if the spec are 2 or 3 levels deep?", then "ok". An agent re-keyed this, as a subagent: the root design spec's `imports:` entry takes the key R498 derives from the name of its folder, `.agents/spec/`, so each item through the old key `parent` became the same item through `spec`, as `parent#R282` became `spec#R282`.
+
+Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
 
 ## R466
 
@@ -3100,6 +3176,8 @@ Council 2026-12-20, cyber-sdd#304 Q12 O32, the Council's words: "I also notice y
 
 Council 2026-12-20, cyber-sdd#304 Q15 O38, the Council's words: "Q15: o38." An agent revised this, as a subagent, so a range of either form that does not resolve, as `R5..R3` or `R5-R3`, is left as written and never merged (UC24.21, UC33.3). On judge finding cyber-sdd#304 F53 (round 33), settled by the agent: the Success gathers the items of one file, a spec file or not, under qualifiers written alike, as UC24.17 writes them, so items through a URL entry's key (UC24.31) are gathered by form; evidence UC24.17, R472.
 
+Judge finding cyber-sdd#304 F18 (the round on 951cbcb0), settled by the agent. An agent revised this, as a subagent: a range covers IDs of one file that opts in (R532), as R476 says, not of its own spec file only. Its state is unchanged.
+
 ## UC33.1
 
 Council 2026-12-19, cyber-sdd#289 Q354 O645. An agent placed this (induced), as a subagent, as a failure path of UC33: nothing to format.
@@ -3146,6 +3224,8 @@ Council 2026-12-20, cyber-sdd#304 Q12 O32, the Council's words: "I also notice y
 
 Council 2026-12-20, cyber-sdd#304 Q15 O38, the Council's words: "Q15: o38." An agent revised this, as a subagent, so a range of either form that does not resolve is left as written, as R490 says.
 
+Judge finding cyber-sdd#304 F18 (the round on 951cbcb0), settled by the agent. An agent revised this, as a subagent: a range covers IDs of one file that opts in (R532), as R476 says, not of its own spec file only. It stays approved.
+
 ## R475
 
 Council 2026-12-19, cyber-sdd#289 Q354 O645, the Council's words: "failure. `check` is using the parser, which is about validating the syntax. The linter/formatter should update the list to remove the duplicate. This includes range form `A1-A5, A3` -> `A1-A5`, `A1-A5, A6` -> `A1-A6`." Read as: a duplicate in a reference list fails the check as a failure of its own kind, an ID a range of the list already covers among them; a format command drops each duplicate and merges an adjacent ID into its range (UC33), written `..` (cyber-sdd#289 Q359). An agent placed this, as a subagent, from UC33, to check G19 and G18: an adjacent ID is merged into its range, at either end. Overlapping ranges are not covered: the Council's words name an ID beside a range, not two ranges.
@@ -3159,6 +3239,8 @@ Council 2026-12-19, cyber-sdd#289 Q385 O706: a range covers only the IDs at the 
 Council 2026-12-19, cyber-sdd#289 Q397 O734, the Council's words: "Invalid." On judge finding cyber-sdd#289 F264, An agent revised this, as a subagent: extension IDs merge with a range only when they share its use case, as `UC21.1..UC21.3, UC21.4`, never `UC21.1..UC21.3, UC22.4`, so the format command forms no range whose ends differ (R490). It stays approved.
 
 Council 2026-12-20, cyber-sdd#304 Q15 O38, the Council's words: "Q15: o38." An agent revised this, as a subagent, so a range that does not resolve is never merged with an item next to it, as UC33.3 and R478 say.
+
+Judge finding cyber-sdd#304 F18 (the round on 951cbcb0), settled by the agent. An agent revised this, as a subagent: a range covers IDs of one file that opts in (R532), as R476 says, not of its own spec file only. It stays approved.
 
 ## R476
 
@@ -3181,6 +3263,8 @@ Council 2026-12-19, cyber-sdd#289 Q354 O645, the Council's words: "failure. `che
 Council 2026-12-19, cyber-sdd#289 Q372 O682, the Council's words: "Let's work on that syntax to eliminate any ambiguity." and "O682 grouped, import-style (Recommended)". An agent revised this, as a subagent: nothing to format also means no range next to a range's end and no items to gather into one braced group.
 
 Judge round 28 finding cyber-sdd#304 F35, settled by the agent. An agent revised this, as a subagent, from UC33.1, which already lists a range written with a hyphen among the cases the format command finds nothing to change: R477's list of such cases now names it (R474), so a list holding only `R1-R5`-style items is not reported as having nothing to format. Source: cyber-sdd#304 Q12 O32. The change went to the criterion's own list of cases, the more general rule being R474, which already rewrites the hyphen range.
+
+Judge finding cyber-sdd#304 F18 (the round on 951cbcb0), settled by the agent. An agent revised this, as a subagent: a range covers IDs of one file that opts in (R532), as R476 says, not of its own spec file only. It stays induced.
 
 ## R478
 
@@ -3218,6 +3302,8 @@ Council 2026-12-20, cyber-sdd#304 Q16 P1, the Council's words: "q16: yes". An ag
 
 Council 2026-12-20, cyber-sdd#304 F2, the Council's words: "Inside the brace should be `Id | IdCollection` which `IdCollection` supports list (`E60, E61`, `E60,E61`) and range (`E60..E65`)." An agent revised this, as a subagent, to agree with R481: a comma between members is read with or without a following space, and a command writes the comma and a space.
 
+Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
+
 ## UC25.13
 
 Council 2026-12-19, cyber-sdd#289 F240, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, as a path of UC25: a moved statement that ends a cited range, or lies inside one, would leave the range citing what is no longer there, so the command refuses and names the range, as cyber-sdd#289 Q270 O464 has a removal and a renumbering refuse for a range's end (UC21.3, UC22.2).
@@ -3229,6 +3315,8 @@ Council 2026-12-19, cyber-sdd#289 F243, on the Council's instruction of 2026-12-
 Council 2026-12-19, cyber-sdd#289 Q396 O744, the Council's words: "shouldn't have fallback" and "Should we eliminate the concept of spec root / absolute path? Absolution path works for file system, but has portability problem for plugins/skills. The only other thing we should support is home folder, i.e. `~/<path>`." An agent revised this, as a subagent: it cites parent#R196, no longer `/#R196`.
 
 Council 2026-12-20, cyber-sdd#289 Q454 O871, which settles judge finding cyber-sdd#289 F303, the Council's words: "do we really need that special treatment? What if the spec are 2 or 3 levels deep?", then "ok". An agent re-keyed this, as a subagent: the root design spec's `imports:` entry takes the key R498 derives from the name of its folder, `.agents/spec/`, so each item through the old key `parent` became the same item through `spec`, as `parent#R282` became `spec#R282`.
+
+Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
 
 ## R481
 
@@ -3247,6 +3335,8 @@ Judge round 27 finding cyber-sdd#304 F29, settled by the agent. An agent revised
 Council 2026-12-20, cyber-sdd#304 Q16 P1, the Council's words: "q16: yes". An agent revised this, as a subagent: a range over the list identifiers of a file that opts in is written in a group and resolves (R490); the earlier ban on one over a file that is not a spec is gone.
 
 Council 2026-12-20, cyber-sdd#304 F2, the Council's words: "Inside the brace should be `Id | IdCollection` which `IdCollection` supports list (`E60, E61`, `E60,E61`) and range (`E60..E65`)." An agent revised this, as a subagent: the comma between members of a group is read with or without a space after it, as `{E60, E61}` or `{E60,E61}`, and a command writes the comma followed by a space, the written form R482 and UC24.18 already show. A member stays an ID or a range, and a group is the list.
+
+Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
 
 ## R482
 
@@ -3272,6 +3362,8 @@ On judge finding cyber-sdd#304 F10 (round 23, on 3370d302), settled by the agent
 
 Council 2026-12-20, cyber-sdd#304 Q11 O30, the Council's words: "q11: o30. and don't wait for migration, update them now. Check for reference, but likely none." An agent revised this, as a subagent, to the dotted edge ID: each edge line is `R<n>.<m>` and a renumbering or a move rewrites `R<old>.<m>` to `R<new>.<m>`, matching the rename of 0e4d565a; the hyphen is no part of an ID. No reference to the old form remains in this folder; the quoted Council words of the Q5 O18 entry keep `R5-E2`.
 
+Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
+
 ## R484
 
 Council 2026-12-19, cyber-sdd#289 F242, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, from UC24.16, as R450 places it for a verdict row: a bare ID in a realization edge's annotation resolves against the design spec beside the realization.
@@ -3287,6 +3379,8 @@ Council 2026-12-20, cyber-sdd#289 Q454 O871, which settles judge finding cyber-s
 Council 2026-12-20, cyber-sdd#304 Q1 O3 and Q2 O4, the Council's words: "o3 o4 are fine." Read as O3: no key name is fixed for a realization's `implements:` entry either; its key is derived as every other key is (R498), from the name of the design spec's folder, so spec-integrity's realization declares `spec-integrity: ./spec.md` and is free to import the root design spec under the root's derived key, `spec`, the clash the old example `spec: ./spec.md` made with that key. Read as O4, the root design spec's key stays `spec`. An agent revised this, as a subagent: the example is the key R498 derives, shown for spec-integrity's realization. Two derived keys that come out the same stay with R498's uniqueness and determinism, and no tiebreak is stated. It stays approved.
 
 Council 2026-12-20, cyber-sdd#304 Q4 O9, the Council's words: "ok", to this option. On judge finding cyber-sdd#304 F8 (round 23, on 3370d302), settled by the agent.. An agent revised this, as a subagent: the realization's `implements:` key is the one R498 gives when the entry is written, no longer "derived" as if it always held; a move or rename keeps it (R440, R461), a re-key changes it (R465), and any key that follows the key rule is valid when read (R446). The statement cites R498 and no longer restates how the key is derived. It stays approved.
+
+Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
 
 ## R485
 
@@ -3336,6 +3430,10 @@ Council 2026-12-20, cyber-sdd#304 Q16 P1, the Council's words: "q16: yes". An ag
 
 Judge finding cyber-sdd#304 F14, F15 (the round on 208c3583), settled by the agent. An agent revised this, as a subagent, to drop the repeated clause and cite R490 for a range over list identifiers, which holds F15's rules. It stays approved.
 
+Council 2026-12-20, cyber-sdd#304 Q22 O39, the Council's words: "q22: yes", to keeping the range gap rule. An agent revised this, as a subagent: UC24.21 states what R490 states, citing the Council's answer (judge finding cyber-sdd#304 F20).
+
+Judge finding cyber-sdd#304 F46, settled by the agent. An agent revised this, as a subagent: "never used or removed" reads "never used, or removed", so the two cannot be read as one condition.
+
 ## UC27.9
 
 Council 2026-12-19, cyber-sdd#289 Q386 O708, the Council's words: "O708 yes. But we probably need the same `to-be-removed` approach so that the agent can make the necessary adjustments." An agent placed this (approved), as a subagent, as a path of UC27 that places the decision, on judge finding cyber-sdd#289 F254: the first removal of a file an entry names marks it and names each entry and citer.
@@ -3346,6 +3444,10 @@ On judge finding cyber-sdd#289 F309 (round 21, on 2507fbf3), settled by the agen
 
 Judge finding cyber-sdd#304 F16 (the round on 208c3583), settled by the agent. An agent revised this, as a subagent, so the removal mark of a spec file holds a short reason the agent gives, as a statement's mark does (R406). It stays approved.
 
+Council 2026-12-20, cyber-sdd#304 Q23 O41, the Council's words: "q23: ok". The `sdd.removing` reason is free text, the command refuses an empty one, no check reads it as a reference (an ID inside it is no citer and a renumber does not rewrite it), and it holds no `;` and no `-->`; the example names no successor, `sdd.removing: no longer needed`. An agent revised this, as a subagent: a spec file's removal mark takes its reason as a statement's does (UC21.12), settling judge finding cyber-sdd#304 F22. It stays approved.
+
+Judge finding cyber-sdd#304 F41, settled by the agent. An agent revised this, as a subagent: `cyber-sdd#304 F16` and `cyber-sdd#304 Q23 O41` are in its `sdd.from`, where the Q23 source was missing.
+
 ## UC27.10
 
 Council 2026-12-19, cyber-sdd#289 Q386 O708, the Council's words: "O708 yes. But we probably need the same `to-be-removed` approach so that the agent can make the necessary adjustments." Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". An agent placed this (approved), as a subagent, as a path of UC27 that places the decision: the second removal completes and drops each entry no `<key>#<ID>` uses, and is refused while one does. It succeeds UC27.8, removed.
@@ -3353,6 +3455,8 @@ Council 2026-12-19, cyber-sdd#289 Q386 O708, the Council's words: "O708 yes. But
 On judge finding cyber-sdd#289 F274, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: a `<key>#<ID>` reference in the records removed with the file does not hold the removal back.
 
 On judge finding cyber-sdd#289 F309 (round 21, on 2507fbf3), settled by the agent, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: a `sources:` entry that names the file is handled as an `implements:` or `imports:` entry is; and, at the level of the spec's model, what holds the removal back is any item that cites through such an entry's key, `<key>#<ID>`, `<key>#{...}`, the key alone, or a `sdd.decided-by` item (UC32.2), not only a `<key>#<ID>` reference.
+
+Judge finding cyber-sdd#304 F40, settled by the agent. An agent revised this, as a subagent: a stray inline source token, `cyber-sdd#304 Q23 O41`, written into the prose by a misplaced annotation edit, is deleted; the statement is otherwise as it was.
 
 ## UC27.11
 
@@ -3384,6 +3488,10 @@ Judge finding cyber-sdd#304 F14, F15 (the round on 208c3583), settled by the age
 
 Judge finding cyber-sdd#304 F17, settled by the agent on cyber-sdd#304 Q16 P1 ("every AIL file declares its items through the one label reader, and ranges work in any AIL file"). An agent revised this, as a subagent, so the gap rule is stated once for every range, statement IDs included: a range covers the declared IDs of that prefix and level between its ends, an undeclared number between them is covered by nothing and is no failure, and an undeclared end does not resolve. It supersedes the list-identifier-only wording of cyber-sdd#304 F15. UC21.8, R318, and R331 already agree; no other statement changed. It stays approved.
 
+Council 2026-12-20, cyber-sdd#304 Q22 O39, the Council's words: "q22: yes", to keeping the range gap rule. The rule, an undeclared number between declared ends covered by nothing and no failure, an undeclared end failing, digits compared as written, is now Council-approved, which settles judge finding cyber-sdd#304 F20. An agent revised this, as a subagent: the source is cited. It stays approved.
+
+Judge finding cyber-sdd#304 F46, settled by the agent. An agent revised this, as a subagent: "never used or removed" reads "never used, or removed", so the two cannot be read as one condition.
+
 ## R491
 
 On cyber-sdd#289 F251, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, from UC24.18, UC23.10, UC33, and UC20.2, to check G19 and G21: `/session#{R42, R42}` is a duplicate, and formatting `/session#{R1..R5}, /session#R3` ends at `/session#{R1..R5}`, a group of one range keeping its braces since a qualified range is written only in braces (R481).
@@ -3409,6 +3517,8 @@ On judge finding cyber-sdd#289 F274, on the Council's instruction of 2026-12-19,
 On judge finding cyber-sdd#289 F309 (round 21, on 2507fbf3), settled by the agent, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: a `sources:` entry that names the file is handled as an `implements:` or `imports:` entry is; and, at the level of the spec's model, what holds the removal back is any item that cites through such an entry's key (R466), not only a `<key>#<ID>` reference.
 
 Judge finding cyber-sdd#304 F16 (the round on 208c3583), settled by the agent. An agent revised this, as a subagent, so the removal mark of a spec file holds a short reason the agent gives, as a statement's mark does (R406). It stays approved.
+
+Council 2026-12-20, cyber-sdd#304 Q23 O41, the Council's words: "q23: ok". The `sdd.removing` reason is free text, the command refuses an empty one, no check reads it as a reference (an ID inside it is no citer and a renumber does not rewrite it), and it holds no `;` and no `-->`; the example names no successor, `sdd.removing: no longer needed`. An agent revised this, as a subagent: a spec file's removal mark takes its reason as R406 says, settling judge finding cyber-sdd#304 F22. It stays approved.
 
 ## R495
 
@@ -3491,6 +3601,10 @@ Council 2026-12-20, cyber-sdd#304 Q1 O3 and Q2 O4, the Council's words: "o3 o4 a
 
 Council 2026-12-20, cyber-sdd#304 Q4 O9, the Council's words: "ok", to this option. On judge finding cyber-sdd#304 F8 (round 23, on 3370d302), settled by the agent.. An agent revised this, as a subagent: as R484 is: the key is the one R498 gives when the entry is written; a move or rename keeps it (UC30.10), a re-key changes it (UC32), and any key that follows the key rule is valid when read (UC24.13). It stays approved.
 
+Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
+
+Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root's realization declares its design spec under `project-spec`.
+
 ## UC24.26
 
 An agent placed this (induced), as a subagent, as a path of UC24, from UC24.13 and UC24.24, extending cyber-sdd#289 Q399 O738 and Q406 O755 to the `sources:` record, as a cold reader suggested, so that the text before a `#` names one kind of thing in a file. It is an agent choice, the fewest-changes fit, put to the Council as cyber-sdd#289 Q412 (O769 unique across all three records, chosen; O770 the `sources:` keys apart from the other two).
@@ -3526,6 +3640,10 @@ Council 2026-12-20, cyber-sdd#289 Q448 O854, on judge finding cyber-sdd#289 F296
 Council 2026-12-20, cyber-sdd#289 Q454 O871, which settles judge finding cyber-sdd#289 F303, the Council's words: "do we really need that special treatment? What if the spec are 2 or 3 levels deep?", then "ok". An agent revised this, as a subagent: a design spec's key is derived from the name of its folder, so a child at any depth gets its parent's key with no special name and no extra rule for a grandparent.
 
 Council 2026-12-20, cyber-sdd#304 Q4 O9, the Council's words: "ok", to this option. An agent revised this, as a subagent: R498 covers the key a command gives an entry in any of the three records, `implements:` included, whenever the agent gives none, and no longer only an `imports:` or `sources:` entry a reference adds. A key the agent gives is written as given when it follows the key rule (R446) and is unique (R503); a key stays through a move or rename (R440, R461), and only a re-key changes it (R465). This changes no rule about what an entry may name: `implements:` still names a spec file or a URL (R469, R514). It stays approved.
+
+Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." It reverses cyber-sdd#304 Q2 O4 (the root key stays `spec`) and answers cyber-sdd#304 F1: the root design spec's key is `project-spec` in every citing file, the import key and the name in an Ask, a verdict row, and the gate once the built-in `parent` key retires, and it is not derived from the root's folder name, `.agents/spec/`; every other design spec's key is derived from its folder name as before. An agent revised this, as a subagent. It stays approved.
+
+Judge finding cyber-sdd#304 F42, settled by the agent. An agent revised this, as a subagent: the intro line that cites the root through `project-spec` says it is the key a command gives the root design spec in every file, since a key the agent gives stays valid (R498, UC24.12).
 
 ## R499
 
@@ -3765,6 +3883,8 @@ On judge finding cyber-sdd#289 F302 (round 21, on 2507fbf3), settled by the agen
 
 Council 2026-12-20, cyber-sdd#304 Q3 O7, on judge finding cyber-sdd#304 F1, the Council's words: "q3 o7." Read as O7: a wildcard such as `UC*` is a placeholder for the child spec a criterion is applied to, valid by its form where V5 allows it, in a parent whose family holds a use case; the graph holds no edge for it, and no rule counts its members; it is neither expanded to a list nor counted as a braced group's members. An agent revised this, as a subagent, in place, since it stays the statement of how a wildcard is read: it no longer resolves as V5 expands it, and its IDs no longer count as members of a braced group; the case `UC*, UC3` shows a list that holds no duplicate. An agent set this approved, as a subagent.
 
+Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
+
 ## UC24.37
 
 On judge findings cyber-sdd#304 F6 (round 22, on b3d0ca39), a level finding, and cyber-sdd#304 F2, settled by the agent. An agent placed this (induced), as a subagent: the general read order moves here from UC24.10, the extension for relative paths, to UC24's own level, where it holds for every item. Two steps change: a `sdd.decided-by` item is read first by the forms UC24.24 gives, an issue or pull request source or a Council date with its labels, and any other item there through a key the file's `sources:` declares (the Council's cyber-sdd#289 Q432 O816 and Q433 O821); and a wildcard is read by its form, as cyber-sdd#304 Q3 O7 has it. The order's other steps are UC24.10's as the Council's cyber-sdd#289 Q452 O866 left them. UC24.10, UC24.22, UC24.28, and UC24.34 cite it.
@@ -3794,6 +3914,10 @@ Council 2026-12-20, cyber-sdd#304 F51, the Council's words: "F51: non-spec file 
 Council 2026-12-20, cyber-sdd#304 Q16 P1, the Council's words: "q16: yes". An agent revised this, as a subagent, to agree with R532 and R534: a file that is not a spec opts in as every file does, through `metadata.ail` in its front matter or, with no front matter, the comment line `<!-- ail 1.0 -->` before its first heading (spec#R284); the earlier exclusion of the comment line (cyber-sdd#304 Q13 O34) is reversed.
 
 Judge finding cyber-sdd#304 F13 (the round on 208c3583), settled by the agent. An agent revised this, as a subagent, so the scope is a file that is not a spec or a file that does not opt in, as R534 covers any file that does not opt in. It stays approved.
+
+Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
+
+Judge finding cyber-sdd#304 F43, settled by the agent. An agent revised this, as a subagent: it keeps its form, its resolution, and its links to R532, R533, and R534, and no longer restates their rules; the resolved item is limited to a file that opts in, and a file that does not opt in does not resolve (R534).
 
 ## UC34
 
@@ -3955,6 +4079,8 @@ Council 2026-12-20, cyber-sdd#304 Q3 O7, on judge finding cyber-sdd#304 F1, the 
 
 On judge finding cyber-sdd#304 F12 (round 23, on 3370d302), settled by the agent. An agent revised this, as a subagent: R530 says a wildcard is read by its form before a key or a path, as R531 orders it. It stays approved.
 
+Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
+
 ## R531
 
 On judge finding cyber-sdd#304 F12 (round 23, on 3370d302), settled by the agent. An agent added this (induced), as a subagent, from UC24.37: no criterion cited the one read order, so R499, R510, R528, and R530 each restated their slice of it, and the order's steps disagreed with UC24.22, UC24.23, UC24.34, R445, R499, R500, and R528. R531 states the one order: in a `sdd.decided-by` list a decision source first; in every list a URL, then a statement ID, range, or wildcard, then in `sdd.from` and `sdd.serves` a key alone, then in `sdd.from` a commit ID, then a path (a `/` or a `.` in the part before the `#`, or a leading `~/`), then a key; R499, R510, R528, and R530 cite it. The path test matches R499 and R500, and the key test R445.
@@ -3974,6 +4100,8 @@ Council 2026-12-20, cyber-sdd#304 Q13 O34, the Council's words: "q13: o34." The 
 Council 2026-12-20, cyber-sdd#304 F51, the Council's words: "F51: non-spec file I assume you refer to reference files. The ID rule applies to all Agent Instruction files. And 'list-identifier rule' I assume you mean the ID rules we define, not the user global rule (which is not portable)." An agent revised this, as a subagent, at a higher level of abstraction: the list-identifier form and its rules apply to every file that opts in, a spec file, a reference file, a research dossier, or any other agent instruction file, and a spec's statement IDs are that context's vocabulary on this one form; a file that is not a spec differs only in opting in by front matter alone (cyber-sdd#304 Q13 O34), and a spec file's own statement rules (R303, R385) and its registry apply besides. The text needs no personal conversation-label convention; the research cites it as evidence of usage only. No requirement changed.
 
 Council 2026-12-20, cyber-sdd#304 Q16 P1, the Council's words: "q16: yes". The proposal as put: a file is an AIL file if it opts in with the comment line or with `metadata.ail`; every AIL file declares its items through the one label reader, and ranges work in any AIL file; "spec file" matters only to the commands that write statements, not to resolving. The Council's context: files that start with `<!-- ail 1.0 -->` are instruction files, not necessarily spec files, and the classification, if it serves resolving references and IDs, is wider than spec files. This reverses cyber-sdd#304 Q13 O34 (no comment-line opt-in for a file that is not a spec) and supersedes cyber-sdd#304 F4, a builder's reading that the comment line marks a spec file. An agent revised this, as a subagent: a file opts in through `metadata.ail` (a file with front matter) or the comment line (a file without front matter), the same for every file, and "spec file" matters only to the commands that write statements, never to resolving. The approved state stays: the Council's words approve the revision.
+
+Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
 
 ## R533
 
@@ -3998,3 +4126,7 @@ Council 2026-12-20, cyber-sdd#304 Q13 O34, the Council's words: "q13: o34." The 
 Council 2026-12-20, cyber-sdd#304 Q16 P1, the Council's words: "q16: yes". An agent revised this, as a subagent, with R532: the rule covers a list identifier of any file that does not opt in, by either way of opting in (`metadata.ail` or the comment line, spec#R284), and no longer exempts a comment-line opt-in; it reverses cyber-sdd#304 Q13 O34 as R532 says. It stays approved.
 
 Judge finding cyber-sdd#304 F13 (the round on 208c3583), settled by the agent. An agent revised this, as a subagent, to say that for a spec file the missing opt-in is the validation failure of spec#R284, which the check reports once. It stays approved.
+
+Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the root design spec's key is `project-spec`, so each `spec#…` item and example key `spec` here reads `project-spec`. The statement is the same and keeps its state.
+
+Judge finding cyber-sdd#304 F24 (the round on 951cbcb0), settled by the agent. An agent revised this, as a subagent: the clause that a missing opt-in is a spec file's validation failure, reported once, holds only for a spec file that holds a statement, the scope of the project-spec#R284 failure; any other file, a spec file with no statement among them, is reported not opted in. It stays approved.

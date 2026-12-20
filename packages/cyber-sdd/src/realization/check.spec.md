@@ -22,10 +22,10 @@ edge names exists need no judgment, so it is its own piece, with its code in `sr
 in its vitest tests (parent R194). It reads the files and edits nothing. Whether the edges are the right ones, and
 whether the tests carry the criterion, stay with the Architect and the Oracle.
 
-- A1 (induced) `code-controller`, which runs the check at the end of its Write, before it returns.
-  <!-- ail id: A1; sdd.from: check -->
-- A2 (induced) The Council, which runs it by hand over a realization.
-  <!-- ail id: A2; sdd.from: check -->
+- **A1** (induced) `code-controller`, which runs the check at the end of its Write, before it returns.
+  <!-- ail sdd.from: check -->
+- **A2** (induced) The Council, which runs it by hand over a realization.
+  <!-- ail sdd.from: check -->
 
 ## Use cases
 
@@ -40,11 +40,11 @@ whether the tests carry the criterion, stay with the Architect and the Oracle.
   line.
 - **serves:** parent#R7
 - **Extensions:**
-  - UC1.1 (induced) The file does not exist, or holds a line the grammar does not accept: one problem, naming the file and the
+  - **UC1.1** (induced) The file does not exist, or holds a line the grammar does not accept: one problem, naming the file and the
     first malformed line, and nothing else is checked (E2).
-    <!-- ail id: UC1.1; sdd.from: check -->
-  - UC1.2 (induced) A criterion is not a design-criterion ID such as `R7`: a usage error, and nothing is printed (E9).
-    <!-- ail id: UC1.2; sdd.from: check -->
+    <!-- ail sdd.from: check -->
+  - **UC1.2** (induced) A criterion is not a design-criterion ID such as `R7`: a usage error, and nothing is printed (E9).
+    <!-- ail sdd.from: check -->
 
 ## Decision graph
 
@@ -65,35 +65,35 @@ flowchart TD
   all -->|E8: every problem is listed, and any fails the command| out[Exit 1 with the problems, or exit 0]
 ```
 
-- E1 (induced) every design criterion the Write was given has a section
+- **E1** (induced) every design criterion the Write was given has a section
   in the realization with at least one edge; one with no section, or a section with no edge, is left unrealized and is a
   problem.
-  <!-- ail id: E1; sdd.from: code-controller#E15, project-spec#{R190, R189} -->
-- E2 (induced) a realization that does not exist, or that holds a line the
+  <!-- ail sdd.from: code-controller#E15, project-spec#{R190, R189} -->
+- **E2** (induced) a realization that does not exist, or that holds a line the
   grammar does not accept, is one problem naming the file and the first malformed line, and nothing else is checked
   against a file that cannot be read.
-  <!-- ail id: E2; sdd.from: select#{E13..E15}, project-spec#{R199, R285} -->
-- E3 (induced) an edge's cite of a repository file reaches an existing file and,
+  <!-- ail sdd.from: select#{E13..E15}, project-spec#{R199, R285} -->
+- **E3** (induced) an edge's cite of a repository file reaches an existing file and,
   for a Markdown file with an anchor, a heading with that anchor; a cite to a URL or to a `plugin:skill` is not judged.
-  <!-- ail id: E3; sdd.from: project-spec#R194, citations-test -->
-- E4 (induced) a `vitest tests` or integration test an edge names, as
+  <!-- ail sdd.from: project-spec#R194, citations-test -->
+- **E4** (induced) a `vitest tests` or integration test an edge names, as
   `<file>#<title>`, exists: the file is there and holds an `it(` or `test(` whose title starts with the title and is
   ended by `:` or its closing quote.
-  <!-- ail id: E4; sdd.from: project-spec#R194, citations-test -->
-- E5 (assumed) an eval case an edge names, `<skill> cases` `<id>`, exists when `skills/<skill>/evals/` holds a
+  <!-- ail sdd.from: project-spec#R194, citations-test -->
+- **E5** (assumed) an eval case an edge names, `<skill> cases` `<id>`, exists when `skills/<skill>/evals/` holds a
   `- id: <id>` line in an `evals.yaml`; no spec statement says how an eval case is found.
-  <!-- ail id: E5 -->
-- E6 (assumed) a test of an owner this check does not know, and an owner with no `skills/<owner>/evals/` folder, is
+  <!-- ail -->
+- **E6** (assumed) a test of an owner this check does not know, and an owner with no `skills/<owner>/evals/` folder, is
   not judged: the check never reports a problem it cannot establish.
-  <!-- ail id: E6 -->
-- E7 (induced) the file is read from disk, so a new, untracked
+  <!-- ail -->
+- **E7** (induced) the file is read from disk, so a new, untracked
   `realization.md` is checked as any other is; `git diff` reports nothing for it, so the check never asks git.
-  <!-- ail id: E7; sdd.from: code-controller-2 -->
-- E8 (assumed) the check lists every problem it finds, not the first, and exits non-zero when it finds any, so the
+  <!-- ail sdd.from: code-controller-2 -->
+- **E8** (assumed) the check lists every problem it finds, not the first, and exits non-zero when it finds any, so the
   Write fixes them in one pass; a clean check exits 0.
-  <!-- ail id: E8 -->
-- E9 (assumed) a criterion that is not an ID such as `R7` is a usage error (exit 2), not a missing criterion.
-  <!-- ail id: E9 -->
-- E10 (assumed) the key `parent` names the spec root's own criteria, so its realization is
+  <!-- ail -->
+- **E9** (assumed) a criterion that is not an ID such as `R7` is a usage error (exit 2), not a missing criterion.
+  <!-- ail -->
+- **E10** (assumed) the key `parent` names the spec root's own criteria, so its realization is
   `.agents/spec/realization.md`, and its cites resolve from that folder.
-  <!-- ail id: E10; sdd.decided-by: Council 2026-12-09 {Q226, O346} -->
+  <!-- ail sdd.decided-by: Council 2026-12-09 {Q226, O346} -->

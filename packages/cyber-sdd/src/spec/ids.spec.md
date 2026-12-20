@@ -20,8 +20,8 @@ The functional spec of the rule `spec-controller` runs as `scripts/rules.mjs nex
 ID, and an ID is never reused: a removed item's ID stays taken (`spec-controller` skill, Write; V3), since no statement is kept as retired (cyber-sdd#289 Q125 O315). Finding the next free ID needs
 no judgment, so it is its own piece, with its code in `src/spec/ids.ts` and its criteria in its vitest tests.
 
-- A1 (induced) `spec-controller`, which adds an item to a spec and must not take an ID that was ever used.
-  <!-- ail id: A1; sdd.from: ids -->
+- **A1** (induced) `spec-controller`, which adds an item to a spec and must not take an ID that was ever used.
+  <!-- ail sdd.from: ids -->
 
 ## Use cases
 
@@ -51,26 +51,26 @@ flowchart TD
   N -->|E10: an ID the project's registry holds, in use or retired| reg[The highest number plus one]
 ```
 
-- E1 (induced) the next ID of a prefix is the highest number of
+- **E1** (induced) the next ID of a prefix is the highest number of
   that prefix among the IDs the file defines, plus one.
-  <!-- ail id: E1; sdd.from: spec-controller-2#V2; sdd.why: an ID is never reused, V2 -->
-- E3 (induced) an ID that a commit in the file's history
+  <!-- ail sdd.from: spec-controller-2#V2; sdd.why: an ID is never reused, V2 -->
+- **E3** (induced) an ID that a commit in the file's history
   removed counts although the file no longer holds it.
-  <!-- ail id: E3; sdd.from: spec-controller-2#V3; sdd.why: an ID `git log -p` shows removed -->
-- E4 (induced) the IDs of each `--also` file, and of its history, count too.
-  <!-- ail id: E4; sdd.from: split, spec-controller-2#V2; sdd.why: IDs are shared across the parent and its children -->
-- E5 (assumed) the next number is above the highest, never the lowest gap, since a gap may be the ID of a removed statement (E3).
-  <!-- ail id: E5; sdd.decided-by: cyber-sdd#289 {Q125, O315} -->
-- E6 (assumed) a prefix that is an ID, such as `UC1` or `A1`, gives the next extension of it, `UC1.2` or `A1.2`.
-  <!-- ail id: E6 -->
-- E7 (assumed) an ID defines an item only where a list item, a table row, a heading, or an edge label starts with it; one
+  <!-- ail sdd.from: spec-controller-2#V3; sdd.why: an ID `git log -p` shows removed -->
+- **E4** (induced) the IDs of each `--also` file, and of its history, count too.
+  <!-- ail sdd.from: split, spec-controller-2#V2; sdd.why: IDs are shared across the parent and its children -->
+- **E5** (assumed) the next number is above the highest, never the lowest gap, since a gap may be the ID of a removed statement (E3).
+  <!-- ail sdd.decided-by: cyber-sdd#289 {Q125, O315} -->
+- **E6** (assumed) a prefix that is an ID, such as `UC1` or `A1`, gives the next extension of it, `UC1.2` or `A1.2`.
+  <!-- ail -->
+- **E7** (assumed) an ID defines an item only where a list item, a table row, a heading, or an edge label starts with it; one
   cited in prose, or in another spec's text, does not.
-  <!-- ail id: E7 -->
-- E8 (assumed) a prefix that is neither capital letters nor an ID of them, or a file that does not exist, is refused, so
+  <!-- ail -->
+- **E8** (assumed) a prefix that is neither capital letters nor an ID of them, or a file that does not exist, is refused, so
   a typo never answers 1.
-  <!-- ail id: E8 -->
-- E9 (induced) an ID in the annotation under a statement, as its `id`, or among its `sdd.from` or `sdd.serves` items, defines no item and is
+  <!-- ail -->
+- **E9** (induced) an ID in the annotation under a statement, as its `id`, or among its `sdd.from` or `sdd.serves` items, defines no item and is
   not counted: the `id` repeats the ID of the line above it, and the others cite.
-  <!-- ail id: E9; sdd.from: project-spec#{R199, R280}; sdd.decided-by: cyber-sdd#289 {Q64, O178} -->
-- E10 (induced) an ID the project's registry holds for the file, in use or retired, counts although the file and its history no longer hold it, so each spec file numbers its own IDs and never offers one used before (spec-integrity R303, R444); a project with no registry counts none, and a registry that cannot be read refuses the call, naming it (spec-integrity R397).
-  <!-- ail id: E10; sdd.from: ../../.agents/spec/spec-integrity/README.md#{R303, R444, R397}, ids -->
+  <!-- ail sdd.from: project-spec#{R199, R280}; sdd.decided-by: cyber-sdd#289 {Q64, O178} -->
+- **E10** (induced) an ID the project's registry holds for the file, in use or retired, counts although the file and its history no longer hold it, so each spec file numbers its own IDs and never offers one used before (spec-integrity R303, R444); a project with no registry counts none, and a registry that cannot be read refuses the call, naming it (spec-integrity R397).
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R303, R444, R397}, ids -->

@@ -16,8 +16,8 @@ metadata:
 
 The functional spec of the piece that reads the forms of `sdd.from` and `sdd.serves` that came before the keyed ones (parent R295, spec-integrity R341), with its code in `src/spec/legacy.ts` and its criteria in its vitest tests. They are `parent R295`, `R1 to R3`, bare IDs and range ends read through the family of the citing file, package-root paths, decisions and commits read by their form, and the old space-qualified items. The resolver (`resolve.spec.md`) calls the piece through one hook, `makeLegacy`, so spec-integrity unit 8 removes the legacy read by deleting this file, its test, and that call. It reads files through the host the resolver gives it, edits nothing, and fetches nothing.
 
-- A1 (induced) The resolver of `resolve.ts`, which asks the piece whether an item of an old form resolves, which statements it names, and which files a bare ID is read through.
-  <!-- ail id: A1; sdd.from: legacy, project-spec#R295 -->
+- **A1** (induced) The resolver of `resolve.ts`, which asks the piece whether an item of an old form resolves, which statements it names, and which files a bare ID is read through.
+  <!-- ail sdd.from: legacy, project-spec#R295 -->
 
 ## Use cases
 
@@ -43,13 +43,13 @@ flowchart TD
   I -->|E5: a bare range, a bare ID, or the statements an item names| rn[Read through the family]
 ```
 
-- E1 (induced) a decision or a finding ID, a commit hash that is not all digits, an issue or pull request reference, a URL, and `Council <date>` resolve by their form, with nothing fetched; an empty item has the reason that it is empty.
-  <!-- ail id: E1; sdd.from: legacy, project-spec#R295; sdd.decided-by: cyber-sdd#289 O3 -->
-- E2 (induced) a statement ID resolves when the spec, its parent, or its children define it, a wildcard such as `UC*` when any ID of that prefix is defined there, and `R1 to R3` when both ends resolve; a functional spec's family holds the design specs it implements, read from CRLF front matter too; any other has the reason that it is no item of the spec, its parent, or its children.
-  <!-- ail id: E2; sdd.from: legacy, project-spec#R295 -->
-- E3 (induced) an ID qualified by `parent`, a path, a file name, or the name of a spec resolves when that spec or file defines it, the qualifier matching whole path parts; a qualifier that names no spec or file, and an ID that file does not define, each have a reason.
-  <!-- ail id: E3; sdd.from: legacy, project-spec#R295 -->
-- E4 (induced) a path resolves when the file exists relative to the package root, a path that starts with `../` included, and has the reason that it is no file there, marked unrecognized, when it does not; an item that is none of the forms has the reason that it is neither an ID, a path, a decision, a commit, a reference, a URL, nor a Council date, marked unrecognized.
-  <!-- ail id: E4; sdd.from: legacy, project-spec#R295 -->
-- E5 (induced) `range` covers the IDs a bare range declares through the family, and fails with the end that is declared nowhere; `idFiles` is the family of the citing file, and none for a decision or a finding; `names` gives the two ends of `R1 to R3` and the ID or the two ends of a qualified item in the files its qualifier names, and nothing for an item of no old form or of `sdd.decided-by`.
-  <!-- ail id: E5; sdd.from: ../../.agents/spec/spec-integrity/README.md#R490, legacy, project-spec#R295 -->
+- **E1** (induced) a decision or a finding ID, a commit hash that is not all digits, an issue or pull request reference, a URL, and `Council <date>` resolve by their form, with nothing fetched; an empty item has the reason that it is empty.
+  <!-- ail sdd.from: legacy, project-spec#R295; sdd.decided-by: cyber-sdd#289 O3 -->
+- **E2** (induced) a statement ID resolves when the spec, its parent, or its children define it, a wildcard such as `UC*` when any ID of that prefix is defined there, and `R1 to R3` when both ends resolve; a functional spec's family holds the design specs it implements, read from CRLF front matter too; any other has the reason that it is no item of the spec, its parent, or its children.
+  <!-- ail sdd.from: legacy, project-spec#R295 -->
+- **E3** (induced) an ID qualified by `parent`, a path, a file name, or the name of a spec resolves when that spec or file defines it, the qualifier matching whole path parts; a qualifier that names no spec or file, and an ID that file does not define, each have a reason.
+  <!-- ail sdd.from: legacy, project-spec#R295 -->
+- **E4** (induced) a path resolves when the file exists relative to the package root, a path that starts with `../` included, and has the reason that it is no file there, marked unrecognized, when it does not; an item that is none of the forms has the reason that it is neither an ID, a path, a decision, a commit, a reference, a URL, nor a Council date, marked unrecognized.
+  <!-- ail sdd.from: legacy, project-spec#R295 -->
+- **E5** (induced) `range` covers the IDs a bare range declares through the family, and fails with the end that is declared nowhere; `idFiles` is the family of the citing file, and none for a decision or a finding; `names` gives the two ends of `R1 to R3` and the ID or the two ends of a qualified item in the files its qualifier names, and nothing for an item of no old form or of `sdd.decided-by`.
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R490, legacy, project-spec#R295 -->

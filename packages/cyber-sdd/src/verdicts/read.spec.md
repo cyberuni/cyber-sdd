@@ -21,14 +21,14 @@ answer. They need no judgment, so they are their own piece, with their code in `
 criteria in its vitest tests (parent R194). A row the Council gave, `declined` or `known-issue`, is read differently
 (parent R215): it stands until its criterion's own statement changes, so the rule reads that one input and no other.
 
-- A1 (induced) `implement-workflow`, which sends the Oracle's thin marks that still stand with the Ask for verdicts, and lists a feature's
+- **A1** (induced) `implement-workflow`, which sends the Oracle's thin marks that still stand with the Ask for verdicts, and lists a feature's
   known issues when work on it resumes.
-  <!-- ail id: A1; sdd.from: read -->
-- A2 (induced) `code-controller`, which checks a standing row before trusting it.
-  <!-- ail id: A2; sdd.from: read -->
-- A3 (assumed) `sdd`, the interpreter, which reads whether a spec's readiness record stands before
+  <!-- ail sdd.from: read -->
+- **A2** (induced) `code-controller`, which checks a standing row before trusting it.
+  <!-- ail sdd.from: read -->
+- **A3** (assumed) `sdd`, the interpreter, which reads whether a spec's readiness record stands before
   the lookup.
-  <!-- ail id: A3; sdd.decided-by: Council 2026-12-09 {Q227, O353} -->
+  <!-- ail sdd.decided-by: Council 2026-12-09 {Q227, O353} -->
 
 ## Use cases
 
@@ -45,8 +45,8 @@ criteria in its vitest tests (parent R194). A row the Council gave, `declined` o
   stands, or that its statement changed so the caller asks the Council again.
 - **serves:** implement#R102
 - **Extensions:**
-  - UC1.1 (induced) The record has no row for the criterion, or no such file: nothing is decided, and the error names it (E4).
-    <!-- ail id: UC1.1; sdd.from: read -->
+  - **UC1.1** (induced) The record has no row for the criterion, or no such file: nothing is decided, and the error names it (E4).
+    <!-- ail sdd.from: read -->
 
 ### UC2 — List a feature's known issues (A1)
 
@@ -98,59 +98,59 @@ flowchart TD
   Y -->|E17: any folder the command runs in| yp[Paths read from the record's folder]
 ```
 
-- E1 (induced) a verdict row, except E9's, stands only while every input it
+- **E1** (induced) a verdict row, except E9's, stands only while every input it
   records still hashes as recorded; the rule reads the row's `Inputs` cell from the record and decides as `stale
   --recorded` does, so no agent copies the cell.
-  <!-- ail id: E1; sdd.from: project-spec#R196, code-controller -->
-- E2 (induced) a coverage mark row is decided the same way, since it records the
+  <!-- ail sdd.from: project-spec#R196, code-controller -->
+- **E2** (induced) a coverage mark row is decided the same way, since it records the
   hashes of the design spec and the realization it rests on.
-  <!-- ail id: E2; sdd.from: implement-workflow#E114, project-spec#R212 -->
-- E3 (induced) the marks that are not stale are the ones the workflow sends with the Ask, as
+  <!-- ail sdd.from: implement-workflow#E114, project-spec#R212 -->
+- **E3** (induced) the marks that are not stale are the ones the workflow sends with the Ask, as
   `thin: R1`; a stale mark, or one that records no hashes, is left out.
-  <!-- ail id: E3; sdd.from: implement-workflow#E114 -->
-- E4 (assumed) a criterion with no row in the record, or a record that does not exist, is an error, so a mistyped
+  <!-- ail sdd.from: implement-workflow#E114 -->
+- **E4** (assumed) a criterion with no row in the record, or a record that does not exist, is an error, so a mistyped
   criterion never reads as a standing row.
-  <!-- ail id: E4 -->
-- E5 (induced) each criterion whose row reads `known-issue` is listed, with the
+  <!-- ail -->
+- **E5** (induced) each criterion whose row reads `known-issue` is listed, with the
   reason the Council gave.
-  <!-- ail id: E5; sdd.from: sdd#E98, project-spec#R173; sdd.why: E98 moved to sdd.spec.md -->
-- E6 (induced) a feature with no known issue lists none.
-  <!-- ail id: E6; sdd.from: sdd#E99 -->
-- E7 (assumed) a folder named is searched, however deep, for `verdicts.md` and `<name>.verdicts.md`, leaving out `.git`
+  <!-- ail sdd.from: sdd#E98, project-spec#R173; sdd.why: E98 moved to sdd.spec.md -->
+- **E6** (induced) a feature with no known issue lists none.
+  <!-- ail sdd.from: sdd#E99 -->
+- **E7** (assumed) a folder named is searched, however deep, for `verdicts.md` and `<name>.verdicts.md`, leaving out `.git`
   and `node_modules`, and each file is listed once however many paths reach it.
-  <!-- ail id: E7 -->
-- E8 (assumed) a known issue is listed whether or not its row is stale: sdd.spec.md E98 lists every known issue, and
+  <!-- ail -->
+- **E8** (assumed) a known issue is listed whether or not its row is stale: sdd.spec.md E98 lists every known issue, and
   one whose statement changed is on its way back to the Council (E11), so staleness plays no part in the list.
-  <!-- ail id: E8 -->
-- E9 (directed) a row whose verdict
+  <!-- ail -->
+- **E9** (directed) a row whose verdict
   is `declined` or `known-issue` is decided by its criterion's own statement alone: the `Inputs` entry
   `<spec file>#<ID>` for that criterion. No other input is read, so a change to its code, its check, or any other input
   does not stale it.
-  <!-- ail id: E9; sdd.from: project-spec#R215, code-controller#{E57, E58, E115}; sdd.decided-by: Council 2026-12-08 {Q168, O190} -->
-- E10 (directed) while that statement hashes as recorded, the row
+  <!-- ail sdd.from: project-spec#R215, code-controller#{E57, E58, E115}; sdd.decided-by: Council 2026-12-08 {Q168, O190} -->
+- **E10** (directed) while that statement hashes as recorded, the row
   stands: `stale` is false, and the output says the row stands.
-  <!-- ail id: E10; sdd.from: project-spec#R215; sdd.decided-by: Council 2026-12-08 {Q168, O190} -->
-- E11 (directed) when that statement hashes differently, the row
+  <!-- ail sdd.from: project-spec#R215; sdd.decided-by: Council 2026-12-08 {Q168, O190} -->
+- **E11** (directed) when that statement hashes differently, the row
   no longer stands: `stale` is true, `changed` names the statement entry, and the output says its statement changed, so
   the caller asks the Council again.
-  <!-- ail id: E11; sdd.from: project-spec#R215; sdd.decided-by: Council 2026-12-08 {Q168, O190} -->
-- E12 (assumed) a row with no part entry for its criterion is decided conservatively: a change to a whole Markdown
+  <!-- ail sdd.from: project-spec#R215; sdd.decided-by: Council 2026-12-08 {Q168, O190} -->
+- **E12** (assumed) a row with no part entry for its criterion is decided conservatively: a change to a whole Markdown
   file it hashed, taken to be its spec file, counts as a statement change (E11); a row that hashes neither a part nor a
   Markdown file, or records no hashes, does not stand, and `unknown` is true.
-  <!-- ail id: E12 -->
-- E13 (directed) a readiness row stands while the spec's statements hash as
+  <!-- ail -->
+- **E13** (directed) a readiness row stands while the spec's statements hash as
   recorded, whatever commits came since, and the reply says the spec is ready.
-  <!-- ail id: E13; sdd.decided-by: Council 2026-12-09 {Q227, O353} -->
-- E14 (assumed) a spec with no record, or with no readiness row in it, has no standing record: it reads
+  <!-- ail sdd.decided-by: Council 2026-12-09 {Q227, O353} -->
+- **E14** (assumed) a spec with no record, or with no readiness row in it, has no standing record: it reads
   as stale, not as an error, and the reply says to check readiness.
-  <!-- ail id: E14; sdd.decided-by: Council 2026-12-09 {Q227, O353} -->
-- E15 (directed) a readiness row is stale when the spec's statements hash
+  <!-- ail sdd.decided-by: Council 2026-12-09 {Q227, O353} -->
+- **E15** (directed) a readiness row is stale when the spec's statements hash
   differently, and the reply says to check readiness.
-  <!-- ail id: E15; sdd.decided-by: Council 2026-12-09 {Q227, O353} -->
-- E16 (directed) a readiness row that records no spec judge's pass does not stand: `stale` is true, `judged` is false,
+  <!-- ail sdd.decided-by: Council 2026-12-09 {Q227, O353} -->
+- **E16** (directed) a readiness row that records no spec judge's pass does not stand: `stale` is true, `judged` is false,
   and the reply says to have the spec judged. A `Judge` cell that is empty or reads `self-judged` records no judge's
   pass, since a judge always runs on a subagent.
-  <!-- ail id: E16; sdd.from: project-spec#{K14, R238, R247, R278}; sdd.decided-by: Council 2026-12-13 {Q214, O11}, Council 2026-12-14 {Q27, O77} -->
-- E17 (assumed) the spec named by `--spec` and the row's paths are read from the record's folder, so the
+  <!-- ail sdd.from: project-spec#{K14, R238, R247, R278}; sdd.decided-by: Council 2026-12-13 {Q214, O11}, Council 2026-12-14 {Q27, O77} -->
+- **E17** (assumed) the spec named by `--spec` and the row's paths are read from the record's folder, so the
   row is found, and its hashes compared, from whatever folder the command runs in.
-  <!-- ail id: E17; sdd.from: E13 -->
+  <!-- ail sdd.from: E13 -->

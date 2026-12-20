@@ -20,10 +20,10 @@ R176, R196). Each verdict row records the hashes of its inputs, and a row is sta
 hashes as recorded, so staleness no longer depends on which commit a row was written at. The rule needs no judgment,
 so it is its own piece, with its code in `src/verdicts/hash.ts` and its criteria in its vitest tests (parent R194).
 
-- A1 (induced) `code-controller`, which records a row's hashes and checks a standing row.
-  <!-- ail id: A1; sdd.from: hash -->
-- A2 (induced) `spec-controller`, which does the same for the design spec's `verdicts.md`.
-  <!-- ail id: A2; sdd.from: hash -->
+- **A1** (induced) `code-controller`, which records a row's hashes and checks a standing row.
+  <!-- ail sdd.from: hash -->
+- **A2** (induced) `spec-controller`, which does the same for the design spec's `verdicts.md`.
+  <!-- ail sdd.from: hash -->
 
 ## Use cases
 
@@ -47,9 +47,9 @@ so it is its own piece, with its code in `src/verdicts/hash.ts` and its criteria
 - **Success:** whether the row is stale, which inputs changed, and whether the row could not be checked.
 - **serves:** implement#R102
 - **Extensions:**
-  - UC2.1 (induced) The row records no hashes, as a row written before R196 records only its commit: it is stale and unknown, and
+  - **UC2.1** (induced) The row records no hashes, as a row written before R196 records only its commit: it is stale and unknown, and
     reads `unevaluated` (E5).
-    <!-- ail id: UC2.1; sdd.from: hash -->
+    <!-- ail sdd.from: hash -->
 
 ## Decision graph
 
@@ -69,34 +69,34 @@ flowchart TD
   S -->|E7: an entry is malformed| err[An error, never a standing row]
 ```
 
-- E1 (directed) a file hashes by its bytes, so the same text
+- **E1** (directed) a file hashes by its bytes, so the same text
   hashes the same wherever it sits and a commit that does not change it leaves the hash alone.
-  <!-- ail id: E1; sdd.from: project-spec#R196; sdd.decided-by: Council 2026-12-03 {Q135, D11} -->
-- E2 (induced) a folder hashes by the name and bytes of every file under it, so adding, removing,
+  <!-- ail sdd.from: project-spec#R196; sdd.decided-by: Council 2026-12-03 {Q135, D11} -->
+- **E2** (induced) a folder hashes by the name and bytes of every file under it, so adding, removing,
   renaming, or editing a file changes it; `.git` and `node_modules` are left out.
-  <!-- ail id: E2; sdd.from: project-spec#R196 -->
-- E3 (induced) a path, statement, or section that does not exist hashes as `missing`, so deleting an input and
+  <!-- ail sdd.from: project-spec#R196 -->
+- **E3** (induced) a path, statement, or section that does not exist hashes as `missing`, so deleting an input and
   creating a missing one both change it.
-  <!-- ail id: E3; sdd.from: hash -->
-- E4 (directed) a row stands while every input hashes as recorded, whatever commits came since.
-  <!-- ail id: E4; sdd.from: project-spec#{R196, R176} -->
-- E5 (induced) a row with no hashes cannot be checked, so it is stale and unknown, and reads
+  <!-- ail sdd.from: hash -->
+- **E4** (directed) a row stands while every input hashes as recorded, whatever commits came since.
+  <!-- ail sdd.from: project-spec#{R196, R176} -->
+- **E5** (induced) a row with no hashes cannot be checked, so it is stale and unknown, and reads
   `unevaluated` until it is run again.
-  <!-- ail id: E5; sdd.from: project-spec#R196, code-controller#E41 -->
-- E6 (directed) a row is stale when an input hashes differently, and the inputs that changed are
+  <!-- ail sdd.from: project-spec#R196, code-controller#E41 -->
+- **E6** (directed) a row is stale when an input hashes differently, and the inputs that changed are
   named.
-  <!-- ail id: E6; sdd.from: project-spec#{R196, R176} -->
-- E7 (induced) a malformed `Inputs` entry is an error, so a garbled cell never reads as a standing row.
-  <!-- ail id: E7; sdd.from: hash -->
-- E8 (directed) an input written `<file>.md#R7` hashes the text of the statement `- R7 ...` and
+  <!-- ail sdd.from: project-spec#{R196, R176} -->
+- **E7** (induced) a malformed `Inputs` entry is an error, so a garbled cell never reads as a standing row.
+  <!-- ail sdd.from: hash -->
+- **E8** (directed) an input written `<file>.md#R7` hashes the text of the statement `- R7 ...` and
   the lines indented under it, so a design row rests on its own criterion, and a change to another statement of the same
   spec leaves it standing. The hash covers only the visible line and its indented lines, and leaves out the `ail` annotation comment under it.
-  <!-- ail id: E8; sdd.from: project-spec#{R196, R212, R280}; sdd.decided-by: cyber-sdd#289 {Q97, O245, Q100, O253} -->
-- E9 (induced) an input written `<file>.md#R7` where the file holds no such statement hashes
+  <!-- ail sdd.from: project-spec#{R196, R212, R280}; sdd.decided-by: cyber-sdd#289 {Q97, O245, Q100, O253} -->
+- **E9** (induced) an input written `<file>.md#R7` where the file holds no such statement hashes
   the section whose heading is, or ends in, `R7`, as `## R7` does in a realization, so a design row rests on
   its own collaboration.
-  <!-- ail id: E9; sdd.from: project-spec#{R196, R212} -->
-- E10 (induced) an input written with a leading `./` or a
+  <!-- ail sdd.from: project-spec#{R196, R212} -->
+- **E10** (induced) an input written with a leading `./` or a
   trailing `/` is the same input as the path without them, hashes the same, and its `Inputs` entry names it without
   them, so one input never reads as two.
-  <!-- ail id: E10; sdd.from: hash; sdd.decided-by: Council 2026-12-14 J126 -->
+  <!-- ail sdd.from: hash; sdd.decided-by: Council 2026-12-14 J126 -->

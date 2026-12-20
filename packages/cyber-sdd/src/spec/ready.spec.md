@@ -21,12 +21,12 @@ and the record carries the judge's pass. Recording a passing check, with the jud
 `src/verdicts/record.spec.md`'s readiness row, and whether that row still stands and records a judge's pass is
 `src/verdicts/read.spec.md`'s.
 
-- A1 (directed) `spec-controller`, which checks readiness after a Write or Reconcile that
+- **A1** (directed) `spec-controller`, which checks readiness after a Write or Reconcile that
   changed the spec set, and records a passing check.
-  <!-- ail id: A1; sdd.decided-by: Council 2026-12-09 {Q230, O354} -->
-- A2 (directed) `sdd`, the interpreter, which runs no workflow lookup until the
+  <!-- ail sdd.decided-by: Council 2026-12-09 {Q230, O354} -->
+- **A2** (directed) `sdd`, the interpreter, which runs no workflow lookup until the
   spec is ready.
-  <!-- ail id: A2; sdd.decided-by: Council 2026-12-09 {Q227, O353} -->
+  <!-- ail sdd.decided-by: Council 2026-12-09 {Q227, O353} -->
 
 ## Use cases
 
@@ -41,8 +41,8 @@ and the record carries the judge's pass. Recording a passing check, with the jud
   Council, and the ones that only ask to confirm an assumed statement, neither of which counts.
 - **serves:** parent#R238
 - **Extensions:**
-  - UC1.1 (assumed) A section named is not in the spec: nothing is decided, and the error names it (E7).
-    <!-- ail id: UC1.1 -->
+  - **UC1.1** (assumed) A section named is not in the spec: nothing is decided, and the error names it (E7).
+    <!-- ail -->
 
 ## Decision graph
 
@@ -62,35 +62,35 @@ flowchart TD
   R -->|E11: a spec file marked to be removed| rmx[Not ready, naming its mark]
 ```
 
-- E1 (directed) a spec is ready when `validate --ready` reports no failing check
+- **E1** (directed) a spec is ready when `validate --ready` reports no failing check
   that counts; the reply says ready, with no reason.
-  <!-- ail id: E1; sdd.decided-by: Council 2026-12-09 {Q230, O354} -->
-- E2 (directed) a failing check that counts makes the spec not ready, and each of its
+  <!-- ail sdd.decided-by: Council 2026-12-09 {Q230, O354} -->
+- **E2** (directed) a failing check that counts makes the spec not ready, and each of its
   findings is a reason, with its check and its line; the command fails.
-  <!-- ail id: E2; sdd.decided-by: Council 2026-12-09 {Q230, O354} -->
-- E3 (assumed) with `--sections`, a finding counts only when its
+  <!-- ail sdd.decided-by: Council 2026-12-09 {Q230, O354} -->
+- **E3** (assumed) with `--sections`, a finding counts only when its
   line is in one of the named `##` sections, or when it names no line, as a missing section or a removed ID does; with
   no `--sections`, every finding counts.
-  <!-- ail id: E3; sdd.decided-by: Council 2026-12-09 {Q230, O354} -->
-- E4 (assumed) every open question counts, whatever sections were touched, since a
+  <!-- ail sdd.decided-by: Council 2026-12-09 {Q230, O354} -->
+- **E4** (assumed) every open question counts, whatever sections were touched, since a
   pending conflict with a settled statement is written there and holds the whole spec back.
-  <!-- ail id: E4; sdd.decided-by: Council 2026-12-09 {Q230, O354, Q231, O357} -->
-- E5 (directed) an open question marked kept open (`validate.spec.md` E23) does not
+  <!-- ail sdd.decided-by: Council 2026-12-09 {Q230, O354, Q231, O357} -->
+- **E5** (directed) an open question marked kept open (`validate.spec.md` E23) does not
   count, and the reply lists it.
-  <!-- ail id: E5; sdd.decided-by: Council 2026-12-09 O362 -->
-- E6 (directed) V7 and V8 take judgment, and V10,
+  <!-- ail sdd.decided-by: Council 2026-12-09 O362 -->
+- **E6** (directed) V7 and V8 take judgment, and V10,
   V11, and V12 need a condition readiness does not give, so none of them is read.
-  <!-- ail id: E6; sdd.decided-by: Council 2026-12-09 {Q230, O354} -->
-- E7 (assumed) a section named that the spec does not have is an error, so a mistyped title never reads as ready.
-  <!-- ail id: E7 -->
-- E8 (directed) an open question that only asks to confirm an assumed statement
+  <!-- ail sdd.decided-by: Council 2026-12-09 {Q230, O354} -->
+- **E7** (assumed) a section named that the spec does not have is an error, so a mistyped title never reads as ready.
+  <!-- ail -->
+- **E8** (directed) an open question that only asks to confirm an assumed statement
   (`validate.spec.md` E27) does not count, and the reply lists it apart from the questions kept open.
-  <!-- ail id: E8; sdd.decided-by: Council 2026-12-09 Q233 -->
-- E9 (directed) this script never grades the checks it leaves to a
+  <!-- ail sdd.decided-by: Council 2026-12-09 Q233 -->
+- **E9** (directed) this script never grades the checks it leaves to a
   reader and carries no judge's pass: its `ready` says only that the script's checks pass. The spec is ready for a
   workflow only when the readiness row also records the spec judge's pass (`src/verdicts/read.spec.md` E16).
-  <!-- ail id: E9; sdd.from: project-spec#{K14, R247}; sdd.decided-by: Council 2026-12-13 {Q214, O11} -->
-- E10 (induced) a statement marked to be removed, by `sdd.removing` in its annotation (`statement.spec.md` E30), holds the spec not ready whatever sections the change touched, as an open question does (E4): the reason names the statement and the mark, under the check `removing`.
-  <!-- ail id: E10; sdd.from: ../../.agents/spec/spec-integrity/README.md#R411 -->
-- E11 (induced) a spec file marked to be removed, by `metadata.sdd.removing` in its front matter (spec-integrity R494), is not ready whatever sections the change touched: the reason names the mark, under the check `removing`, as E10 does for a statement (UC27.11, R496).
-  <!-- ail id: E11; sdd.from: ../../.agents/spec/spec-integrity/README.md#R496 -->
+  <!-- ail sdd.from: project-spec#{K14, R247}; sdd.decided-by: Council 2026-12-13 {Q214, O11} -->
+- **E10** (induced) a statement marked to be removed, by `sdd.removing` in its annotation (`statement.spec.md` E30), holds the spec not ready whatever sections the change touched, as an open question does (E4): the reason names the statement and the mark, under the check `removing`.
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R411 -->
+- **E11** (induced) a spec file marked to be removed, by `metadata.sdd.removing` in its front matter (spec-integrity R494), is not ready whatever sections the change touched: the reason names the mark, under the check `removing`, as E10 does for a statement (UC27.11, R496).
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R496 -->

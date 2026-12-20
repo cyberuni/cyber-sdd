@@ -22,10 +22,10 @@ structure need no judgment, so each is code, with its code in `src/spec/validate
 tests. A check that needs judgment is reported `manual`, and one whose condition the caller did not give is reported
 `na`; neither is passed. The statement form is `statement.spec.md`'s, not this piece's.
 
-- A1 (induced) `spec-controller`, which validates a spec before it hands it back.
-  <!-- ail id: A1; sdd.from: validate -->
-- A2 (induced) A cold reader, which runs the same command later against the folder.
-  <!-- ail id: A2; sdd.from: validate -->
+- **A1** (induced) `spec-controller`, which validates a spec before it hands it back.
+  <!-- ail sdd.from: validate -->
+- **A2** (induced) A cold reader, which runs the same command later against the folder.
+  <!-- ail sdd.from: validate -->
 
 ## Use cases
 
@@ -85,111 +85,111 @@ flowchart TD
   V -->|E39: a project with a registry| rg39[A citation of a removed statement told apart from one of none, a registry that cannot be read reported]
 ```
 
-- E1 (induced) a spec has one H1 title, followed (for a standalone or parent spec) by a one-sentence
+- **E1** (induced) a spec has one H1 title, followed (for a standalone or parent spec) by a one-sentence
   outcome, and then its `##` sections in the order the skill lists, with Decision graph optional and no other section.
   A child has its title, a link to the parent's terms, then Use cases, Decision graph, Criteria, and Open questions.
-  <!-- ail id: E1; sdd.from: spec-controller-2#V1 -->
-- E2 (induced) each item under Non-goals, Key terms, Actors and goals, Criteria, and Open questions
+  <!-- ail sdd.from: spec-controller-2#V1 -->
+- **E2** (induced) each item under Non-goals, Key terms, Actors and goals, Criteria, and Open questions
   starts with an ID of its prefix, so does each use case heading and each edge of the graph, and no ID labels two items
   of one spec file; the same ID in two files, a parent and its child among them, is no duplicate (spec-integrity R385, R399).
-  <!-- ail id: E2; sdd.from: ../../.agents/spec/spec-integrity/README.md#R399, spec-controller-2#V2 -->
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R399, spec-controller-2#V2 -->
 - **E3** (induced) an ID that a commit in the spec's history removed, without adding it back in the same commit, fails when it labels an item now, unless the spec as that commit left it still labels an item with it (the commit dropped a second label of the ID, not the item); a spec with no history cannot be checked and reads `manual`.
   <!-- ail sdd.from: spec-controller-2#V3 -->
-- E4 (induced) a use case is a `### **UCn** (<state>) — <title> (<actor IDs>)` heading, or, until the specs are migrated, the same with a bare `UCn`, with Trigger, Entry points, Inputs, Success, and Extensions in that order; with a Decision graph, an Entry node sits between Trigger and Entry points and names a node of the graph; Extensions are `UCn.m` items or `none, <why>`.
-  <!-- ail id: E4; sdd.from: spec-controller-2#V4 -->
-- E5 (induced) a criterion cites a use case that exists; `UC*` is valid only in a parent and expands to every use case of the parent and its children, and fails when none exists; with a Decision graph, each edge cited exists in it and each outcome node, a node with no edge out, is reached by an edge a criterion cites. A group heading `### UCn` under the Criteria section, bare or bold, is a citation of that use case and no second declaration of it.
-  <!-- ail id: E5; sdd.from: spec-controller-2#V5 -->
-- E6 (induced) a line that matches `\b(TBD|TODO)\b|not (yet )?built`, case-insensitive, fails.
-  <!-- ail id: E6; sdd.from: spec-controller-2#V6 -->
-- E7 (induced) whether a criterion names the implementation or pins an encoding, and whether
+- **E4** (induced) a use case is a `### **UCn** (<state>) — <title> (<actor IDs>)` heading, or, until the specs are migrated, the same with a bare `UCn`, with Trigger, Entry points, Inputs, Success, and Extensions in that order; with a Decision graph, an Entry node sits between Trigger and Entry points and names a node of the graph; Extensions are `UCn.m` items or `none, <why>`.
+  <!-- ail sdd.from: spec-controller-2#V4 -->
+- **E5** (induced) a criterion cites a use case that exists; `UC*` is valid only in a parent and expands to every use case of the parent and its children, and fails when none exists; with a Decision graph, each edge cited exists in it and each outcome node, a node with no edge out, is reached by an edge a criterion cites. A group heading `### UCn` under the Criteria section, bare or bold, is a citation of that use case and no second declaration of it.
+  <!-- ail sdd.from: spec-controller-2#V5 -->
+- **E6** (induced) a line that matches `\b(TBD|TODO)\b|not (yet )?built`, case-insensitive, fails.
+  <!-- ail sdd.from: spec-controller-2#V6 -->
+- **E7** (induced) whether a criterion names the implementation or pins an encoding, and whether
   the spec holds design, tasks, a stack choice, or alternatives, takes judgment, so V7 and V8 read `manual`.
-  <!-- ail id: E7; sdd.from: spec-controller-2#{V7, V8} -->
-- E8 (induced) with `--ready`, an item under Open questions or a node of the graph marked `open`
+  <!-- ail sdd.from: spec-controller-2#{V7, V8} -->
+- **E8** (induced) with `--ready`, an item under Open questions or a node of the graph marked `open`
   fails, except the items E21 to E23 and E27 name.
-  <!-- ail id: E8; sdd.from: spec-controller-2#V9 -->
-- E9 (induced) with `--review-since <rev>`, a line of the diff of the spec since the revision that
+  <!-- ail sdd.from: spec-controller-2#V9 -->
+- **E9** (induced) with `--review-since <rev>`, a line of the diff of the spec since the revision that
   starts with an `N`, `A`, or `UC` ID, added or removed, fails; when the revision predates the migration commit (`migrate.spec.md` E26), the diff is taken from the migration commit, as `src/sdd/changes.spec.md` E3 does.
-  <!-- ail id: E9; sdd.from: spec-controller-2#V10; sdd.decided-by: cyber-sdd#289 J256 -->
-- E10 (induced) with `--split <commit>`, a line of the commit that `git show -U0` adds or removes
+  <!-- ail sdd.from: spec-controller-2#V10; sdd.decided-by: cyber-sdd#289 J256 -->
+- **E10** (induced) with `--split <commit>`, a line of the commit that `git show -U0` adds or removes
   once, and that is not a title, a link to the parent, or a table row, fails.
-  <!-- ail id: E10; sdd.from: spec-controller-2#V11 -->
-- E11 (induced) with `--tests`, a `.feature` file in the spec folder fails, and a criterion named by
+  <!-- ail sdd.from: spec-controller-2#V11 -->
+- **E11** (induced) with `--tests`, a `.feature` file in the spec folder fails, and a criterion named by
   none of the tests reads `manual`, since a skill-instruction use case needs no test.
-  <!-- ail id: E11; sdd.from: spec-controller-2#V12 -->
-- E12 (induced) a child folder named `cli`, `lib`, `library`, `skill`, or `mcp` fails.
-  <!-- ail id: E12; sdd.from: spec-controller-2#V13 -->
-- E13 (induced) with `--ready`, a standalone or parent spec whose References hold neither a link to
+  <!-- ail sdd.from: spec-controller-2#V12 -->
+- **E12** (induced) a child folder named `cli`, `lib`, `library`, `skill`, or `mcp` fails.
+  <!-- ail sdd.from: spec-controller-2#V13 -->
+- **E13** (induced) with `--ready`, a standalone or parent spec whose References hold neither a link to
   a research artifact nor `Research: skipped, <reason>` fails.
-  <!-- ail id: E13; sdd.from: spec-controller-2#V14 -->
-- E14 (assumed) V9, V10, V11, V12, and V14 apply only to the situation their text names; with no flag for it the result
+  <!-- ail sdd.from: spec-controller-2#V14 -->
+- **E14** (assumed) V9, V10, V11, V12, and V14 apply only to the situation their text names; with no flag for it the result
   is `na`, not `pass`.
-  <!-- ail id: E14 -->
-- E15 (assumed) a spec is a child when `--kind child` says so, or when it links `../README.md` of an existing parent;
+  <!-- ail -->
+- **E15** (assumed) a spec is a child when `--kind child` says so, or when it links `../README.md` of an existing parent;
   otherwise it is standalone; `--kind` wins.
-  <!-- ail id: E15 -->
-- E16 (assumed) the command prints the whole result as JSON and exits 1 when any check is `fail`; `manual` and `na` do
+  <!-- ail -->
+- **E16** (assumed) the command prints the whole result as JSON and exits 1 when any check is `fail`; `manual` and `na` do
   not fail it.
-  <!-- ail id: E16 -->
-- E17 (assumed) a link is a research artifact when its text or its target contains `research`, any case.
-  <!-- ail id: E17 -->
-- E18 (assumed) a node of the graph is marked `open` when the word `open` is in its label.
-  <!-- ail id: E18 -->
-- E19 (assumed) an Entry node names a node when a backticked word in it is a node ID, or a node's label is in its text.
-  <!-- ail id: E19 -->
-- E20 (directed) V1 also passes the house order the project's own specs use: What,
+  <!-- ail -->
+- **E17** (assumed) a link is a research artifact when its text or its target contains `research`, any case.
+  <!-- ail -->
+- **E18** (assumed) a node of the graph is marked `open` when the word `open` is in its label.
+  <!-- ail -->
+- **E19** (assumed) an Entry node names a node when a backticked word in it is a node ID, or a node's label is in its text.
+  <!-- ail -->
+- **E20** (directed) V1 also passes the house order the project's own specs use: What,
   Key terms, Goals, Non-goals, Actors, Use cases, What it serves, Decision graph, Criteria, Open questions, and
   References, with What, Use cases, Criteria, Open questions, and References required of a standalone or parent spec
   and Use cases, Criteria, and Open questions of a child; V1 reports the findings of whichever order finds fewer. V2
   reads the house Goals (`G`) and Actors (`A`) items as it reads the skill's.
-  <!-- ail id: E20; sdd.decided-by: Council 2026-12-09 {Q232, O361} -->
-- E21 (directed) an Open questions item whose text starts with `None`, such as
+  <!-- ail sdd.decided-by: Council 2026-12-09 {Q232, O361} -->
+- **E21** (directed) an Open questions item whose text starts with `None`, such as
   `None open.`, is no open question for V9 and needs no ID for V2.
-  <!-- ail id: E21; sdd.decided-by: Council 2026-12-09 {Q232, O361} -->
-- E22 (directed) an Open questions item that starts with a list of question IDs,
+  <!-- ail sdd.decided-by: Council 2026-12-09 {Q232, O361} -->
+- **E22** (directed) an Open questions item that starts with a list of question IDs,
   such as `Q65, Q66, and Q67 moved to the parent`, points at questions held elsewhere: it labels none of them for V2
   and is no open question for V9.
-  <!-- ail id: E22; sdd.decided-by: Council 2026-12-09 {Q232, O361} -->
-- E23 (assumed) an open question the Council chose to keep open carries
+  <!-- ail sdd.decided-by: Council 2026-12-09 {Q232, O361} -->
+- **E23** (assumed) an open question the Council chose to keep open carries
   `kept open` in the parenthetical right after its ID, such as `Q65: (kept open by the Council's choice, ...)`; V9
   does not count it, so a spec can be ready while it stands.
-  <!-- ail id: E23; sdd.decided-by: Council 2026-12-09 O362 -->
-- E24 (directed) V4 also reads a use case's bullets in the house form, `- Trigger (directed) <text>` and its annotation (`statement.spec.md` E21), and accepts `Extensions: none yet.` as it accepts `none, <why>`; and a use case's heading `### **UCn** (<state>) — <title> (<actor IDs>)`, or with a bare `UCn`, (`statement.spec.md` E24) as it accepts the heading without its state.
-  <!-- ail id: E24; sdd.decided-by: Council 2026-12-09 {Q232, O361}, cyber-sdd#289 {Q74, O203} -->
-- E25 (directed) a criterion under a `UCn` heading of the Criteria section, bare or bold, or under a heading beneath one, cites that use case for V5, and in a parent a `UC*` heading cites every use case.
-  <!-- ail id: E25; sdd.decided-by: Council 2026-12-09 {Q232, O361} -->
-- E26 (assumed) the items of a house spec's Actors section repeat the family's actors under the same IDs,
+  <!-- ail sdd.decided-by: Council 2026-12-09 O362 -->
+- **E24** (directed) V4 also reads a use case's bullets in the house form, `- Trigger (directed) <text>` and its annotation (`statement.spec.md` E21), and accepts `Extensions: none yet.` as it accepts `none, <why>`; and a use case's heading `### **UCn** (<state>) — <title> (<actor IDs>)`, or with a bare `UCn`, (`statement.spec.md` E24) as it accepts the heading without its state.
+  <!-- ail sdd.decided-by: Council 2026-12-09 {Q232, O361}, cyber-sdd#289 {Q74, O203} -->
+- **E25** (directed) a criterion under a `UCn` heading of the Criteria section, bare or bold, or under a heading beneath one, cites that use case for V5, and in a parent a `UC*` heading cites every use case.
+  <!-- ail sdd.decided-by: Council 2026-12-09 {Q232, O361} -->
+- **E26** (assumed) the items of a house spec's Actors section repeat the family's actors under the same IDs,
   so V2 does not read an actor ID in two specs of the family as one ID labelling two items.
-  <!-- ail id: E26; sdd.decided-by: Council 2026-12-09 {Q232, O361} -->
+  <!-- ail sdd.decided-by: Council 2026-12-09 {Q232, O361} -->
 
-- E27 (directed) an open question that only asks the Council to confirm an
+- **E27** (directed) an open question that only asks the Council to confirm an
   assumed statement ends with `It is assumed.`; V9 does not count it and lists it in its note, since an assumed
   statement is a state a ready spec may hold (parent K14).
-  <!-- ail id: E27; sdd.decided-by: Council 2026-12-09 Q233 -->
-- E28 (directed) a spec may have a Causes section, between Criteria and Open questions in both
+  <!-- ail sdd.decided-by: Council 2026-12-09 Q233 -->
+- **E28** (directed) a spec may have a Causes section, between Criteria and Open questions in both
   orders, for a parent, a standalone, or a child spec; it is never required. V2 reads each of its items as starting
   with a `W` ID, and counts those IDs with the rest of the family's.
-  <!-- ail id: E28; sdd.decided-by: Council 2026-12-10 O409 -->
-- E29 (induced) the annotation line under a statement is not an item: V2 reads the ID of a statement from its line, counts none from the
+  <!-- ail sdd.decided-by: Council 2026-12-10 O409 -->
+- **E29** (induced) the annotation line under a statement is not an item: V2 reads the ID of a statement from its line, counts none from the
   annotation, and reads an `id` that repeats the line's ID as the same item, not a second label.
-  <!-- ail id: E29; sdd.from: project-spec#{R199, R280}, ids#E9 -->
-- E30 (assumed) a statement line the form of `statement.spec.md` refuses, in the old form or with no annotation, is a finding of V2 with that
+  <!-- ail sdd.from: project-spec#{R199, R280}, ids#E9 -->
+- **E30** (assumed) a statement line the form of `statement.spec.md` refuses, in the old form or with no annotation, is a finding of V2 with that
   reason, so a spec not yet migrated never validates; V2 reads no old form.
-  <!-- ail id: E30; sdd.from: project-spec#R283; sdd.decided-by: cyber-sdd#289 {Q67, O185} -->
-- E31 (directed) a record file, `changes.md` or `<name>.changes.md` beside a spec, is not part of the spec: V1 and V2 count no ID from its `##` headings, which repeat the IDs of the spec, and E32 is the only reading of it.
-  <!-- ail id: E31; sdd.from: project-spec#R292; sdd.decided-by: cyber-sdd#289 {Q89, O222} -->
-- E32 (directed) V2 reads the record file of a spec only to match its `##` headings with the statements of the spec, those of `README.md` and `realization.md` for `changes.md` and those of the functional spec for its `<name>.changes.md`: a statement with no entry, an entry whose heading names no statement of the spec, and a heading that appears twice in one record file each fail V2, naming the ID and the record file. A `## UC<n>` heading is the entry of a use case's field bullets: it is valid when the spec has that use case with a field bullet that carries a state, and a use case with such a bullet and no such entry fails, as does an entry of a use case the spec no longer has or that has no such bullet; a use case with none needs none. The controller that adds, revises, or removes such a bullet or its use case writes or removes the entry (`spec-controller.spec.md` E149, E151, E152, and E153, `code-controller.spec.md` E136 to E139). A field bullet of a use case is matched by the heading of its use case, and a spec with no statement needs no record file. A `## Section: <title>` heading is the entry of a line with a state and no ID (`statement.spec.md` E23): it is valid when the spec has a heading of that title above such a line, and a spec with such a line and no entry for its section fails, as does an entry for a section with no such line (cyber-sdd#289 Q123 O311).
-  <!-- ail id: E32; sdd.from: project-spec#R292; sdd.decided-by: cyber-sdd#289 {Q89, O222, J268} -->
-- E33 (directed) V2 resolves every item of every `sdd.from` and `sdd.serves` of the spec: a `UC`, `G`, `K`, `A`, `N`, `R`, `E`, or `W` ID, to an item of the spec, its parent, or its children; one qualified by a spec or a file, to an item there; a range, when both its ends resolve; a wildcard, when an item has its prefix; a path, relative to the package root, to a file that exists. A decision or finding (`Q`, `O`, `P`, `D`, `F`, `J`), a commit, an issue or pull request reference, a URL, and `Council <date>` are checked by their form, with nothing fetched. An item that does not resolve fails V2, naming the statement and the item.
-  <!-- ail id: E33; sdd.from: project-spec#R295; sdd.decided-by: cyber-sdd#289 {Q113, O285} -->
-- E34 (induced) V2 resolves an item of `sdd.from` or `sdd.serves` the way the resolver does, so a spec that declares `imports:` and cites `spec#R1`, or a file by a path written from its folder, passes.
-  <!-- ail id: E34; sdd.from: ../../.agents/spec/spec-integrity/README.md#{R341, R435, R445}, validate -->
-- E35 (induced) V2 resolves every item of every `sdd.decided-by` of the spec with the resolver's `decided-by` reading: an issue or pull request source with its labels, or a Council date, is valid by its shape; a `<key>#<number>` source, or a decision recorded in a file, `research#D8`, resolves only through a key the spec's `sources:` declares, so a bare ID, a bare key, an `imports:`-only key, or a key the spec does not declare fails V2, naming the statement, the item, and why; nothing is fetched.
-  <!-- ail id: E35; sdd.from: ../../.agents/spec/spec-integrity/README.md#{R501, R508}, validate -->
-- E36 (induced) V2 reports each problem of the file's `implements:`, `imports:`, and `sources:` records as a finding of kind `record` with the line of the entry: a key that breaks the key rule, a key declared in two records, a file declared under two keys, an entry whose path names no file, and a child design spec whose `implements:` names its parent; a record written as a list holds no key and no finding until the migration; and the check of a functional spec runs them too.
-  <!-- ail id: E36; sdd.from: ../../.agents/spec/spec-integrity/README.md#{R446, R503, R504, R507, R509}, validate -->
-- E37 (induced) V2 reports a statement that cites itself, and an item that repeats another of its list, as findings of kinds `self-citation` and `duplicate`, and an item that resolves to nothing as `invalid-reference` or `unrecognized-reference`, each with the line of the statement; `integrity.spec.md` states the rules.
-  <!-- ail id: E37; sdd.from: ../../.agents/spec/spec-integrity/README.md#{R328, R329, R330, R374}, validate -->
-- E38 (induced) a design spec at any depth of the tree is read as a child when it links its parent and as a parent when a folder directly under it holds a `README.md`; a parent, a child that is also a parent included, may cite `UC*` and cites the use cases of itself and its children, and a child with no children of its own may not.
-  <!-- ail id: E38; sdd.from: ../../.agents/spec/spec-integrity/README.md#R413, validate -->
-- E39 (induced) V2 reads the project's registry when it has one, so a citation of a statement the registry knows as removed is a finding of kind `removed-reference` and not an `invalid-reference`, as the whole-project check reports it (spec-integrity R331), and a registry that cannot be read is a finding of kind `registry` naming it (spec-integrity R400).
-  <!-- ail id: E39; sdd.from: ../../.agents/spec/spec-integrity/README.md#{R331, R400, R341}, validate -->
+  <!-- ail sdd.from: project-spec#R283; sdd.decided-by: cyber-sdd#289 {Q67, O185} -->
+- **E31** (directed) a record file, `changes.md` or `<name>.changes.md` beside a spec, is not part of the spec: V1 and V2 count no ID from its `##` headings, which repeat the IDs of the spec, and E32 is the only reading of it.
+  <!-- ail sdd.from: project-spec#R292; sdd.decided-by: cyber-sdd#289 {Q89, O222} -->
+- **E32** (directed) V2 reads the record file of a spec only to match its `##` headings with the statements of the spec, those of `README.md` and `realization.md` for `changes.md` and those of the functional spec for its `<name>.changes.md`: a statement with no entry, an entry whose heading names no statement of the spec, and a heading that appears twice in one record file each fail V2, naming the ID and the record file. A `## UC<n>` heading is the entry of a use case's field bullets: it is valid when the spec has that use case with a field bullet that carries a state, and a use case with such a bullet and no such entry fails, as does an entry of a use case the spec no longer has or that has no such bullet; a use case with none needs none. The controller that adds, revises, or removes such a bullet or its use case writes or removes the entry (`spec-controller.spec.md` E149, E151, E152, and E153, `code-controller.spec.md` E136 to E139). A field bullet of a use case is matched by the heading of its use case, and a spec with no statement needs no record file. A `## Section: <title>` heading is the entry of a line with a state and no ID (`statement.spec.md` E23): it is valid when the spec has a heading of that title above such a line, and a spec with such a line and no entry for its section fails, as does an entry for a section with no such line (cyber-sdd#289 Q123 O311).
+  <!-- ail sdd.from: project-spec#R292; sdd.decided-by: cyber-sdd#289 {Q89, O222, J268} -->
+- **E33** (directed) V2 resolves every item of every `sdd.from` and `sdd.serves` of the spec: a `UC`, `G`, `K`, `A`, `N`, `R`, `E`, or `W` ID, to an item of the spec, its parent, or its children; one qualified by a spec or a file, to an item there; a range, when both its ends resolve; a wildcard, when an item has its prefix; a path, relative to the package root, to a file that exists. A decision or finding (`Q`, `O`, `P`, `D`, `F`, `J`), a commit, an issue or pull request reference, a URL, and `Council <date>` are checked by their form, with nothing fetched. An item that does not resolve fails V2, naming the statement and the item.
+  <!-- ail sdd.from: project-spec#R295; sdd.decided-by: cyber-sdd#289 {Q113, O285} -->
+- **E34** (induced) V2 resolves an item of `sdd.from` or `sdd.serves` the way the resolver does, so a spec that declares `imports:` and cites `spec#R1`, or a file by a path written from its folder, passes.
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R341, R435, R445}, validate -->
+- **E35** (induced) V2 resolves every item of every `sdd.decided-by` of the spec with the resolver's `decided-by` reading: an issue or pull request source with its labels, or a Council date, is valid by its shape; a `<key>#<number>` source, or a decision recorded in a file, `research#D8`, resolves only through a key the spec's `sources:` declares, so a bare ID, a bare key, an `imports:`-only key, or a key the spec does not declare fails V2, naming the statement, the item, and why; nothing is fetched.
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R501, R508}, validate -->
+- **E36** (induced) V2 reports each problem of the file's `implements:`, `imports:`, and `sources:` records as a finding of kind `record` with the line of the entry: a key that breaks the key rule, a key declared in two records, a file declared under two keys, an entry whose path names no file, and a child design spec whose `implements:` names its parent; a record written as a list holds no key and no finding until the migration; and the check of a functional spec runs them too.
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R446, R503, R504, R507, R509}, validate -->
+- **E37** (induced) V2 reports a statement that cites itself, and an item that repeats another of its list, as findings of kinds `self-citation` and `duplicate`, and an item that resolves to nothing as `invalid-reference` or `unrecognized-reference`, each with the line of the statement; `integrity.spec.md` states the rules.
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R328, R329, R330, R374}, validate -->
+- **E38** (induced) a design spec at any depth of the tree is read as a child when it links its parent and as a parent when a folder directly under it holds a `README.md`; a parent, a child that is also a parent included, may cite `UC*` and cites the use cases of itself and its children, and a child with no children of its own may not.
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R413, validate -->
+- **E39** (induced) V2 reads the project's registry when it has one, so a citation of a statement the registry knows as removed is a finding of kind `removed-reference` and not an `invalid-reference`, as the whole-project check reports it (spec-integrity R331), and a registry that cannot be read is a finding of kind `registry` naming it (spec-integrity R400).
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R331, R400, R341}, validate -->

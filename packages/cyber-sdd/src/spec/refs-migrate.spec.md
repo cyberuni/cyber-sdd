@@ -14,8 +14,8 @@ metadata:
 
 The functional spec of the one-shot plan of spec-integrity unit 8 (spec-integrity R341, R345, R472, R502), with its code in `src/spec/refs-migrate.ts` and its criteria in its vitest tests. It reads a package's spec files with the legacy read on and with it off, and for each item that fails with it off it plans the keyed item or items the legacy read of it names: a decision moves to `sdd.decided-by`, and each other form becomes the path of the file it names, with its IDs, which the `update` command writes through the key of the file (R472, R473). The plan writes nothing; the apply (`--apply --kind <kind>`) writes only through the command libraries and the write step, and spec-integrity unit 8f deletes this piece with `legacy.ts`.
 
-- A1 (induced) The caller of the migration, who reads the plan, settles the Council list, and has a later unit apply the rest through the commands.
-  <!-- ail id: A1; sdd.from: ./refs-migrate.ts, spec-integrity#R345 -->
+- **A1** (induced) The caller of the migration, who reads the plan, settles the Council list, and has a later unit apply the rest through the commands.
+  <!-- ail sdd.from: ./refs-migrate.ts, spec-integrity#R345 -->
 
 ## Use cases
 
@@ -48,27 +48,27 @@ flowchart TD
   P -->|E12: an ID a design spec and the realization beside it both name| dr[Planned through the design spec]
 ```
 
-- E1 (induced) a decision in `sdd.from` or `sdd.serves`, as `cyber-sdd#289 Q1 O2` or `Council 2026-12-09 Q3`, is planned to be removed from its list and added to `sdd.decided-by` one item for each of its labels, with the `sources:` entry for its repository when the file declares none and none for `Council <date>`.
-  <!-- ail id: E1; sdd.from: ./refs-migrate.ts, spec-integrity#{R501, R502} -->
-- E2 (induced) `parent R1`, a bare ID of the parent, a range written `R1 to R3`, and an item qualified by a path or a file name are each planned as the path of the one file that declares its IDs, read from the citing file, with the ID, or with the range as `{R1..R3}`; a range or an ID the citing file declares itself is planned as a bare ID or `R1..R3`.
-  <!-- ail id: E2; sdd.from: ./refs-migrate.ts, spec-integrity#{R437, R472, R490} -->
-- E3 (induced) a path read from the package root is planned as the path of the file read from the citing file, and a file outside the package as its URL on the repository's `main` branch, or, when the project is in no repository, is listed for the Council.
-  <!-- ail id: E3; sdd.from: ./refs-migrate.ts, spec-integrity#{R435, R500, R514} -->
-- E4 (induced) an item whose legacy read names no statement, names the IDs in several files (a realization beside a design spec that declares the ID not counted, E12), or whose planned item does not resolve with the legacy read off (as an item of a file that declares none), is listed for the Council with its reason and the files it names, and nothing is planned for it.
-  <!-- ail id: E4; sdd.from: ./refs-migrate.ts, spec-integrity#R502 -->
-- E5 (induced) a decision with no source, as `Q226 O346`, is listed apart for its source to be named from the dated record, and nothing is planned for it (cyber-sdd#289 Q-U8-1).
-  <!-- ail id: E5; sdd.from: ./refs-migrate.ts, spec-integrity#R502 -->
-- E6 (induced) an item that fails with the legacy read on as well, as the citation of a removed ID, is counted as `removed` and planned for no rewrite.
-  <!-- ail id: E6; sdd.from: ./refs-migrate.ts, spec-integrity#R331 -->
-- E7 (induced) the plan names the failures with the legacy read off, the items it covers, the count of each kind and of each action, and the items by file in the order of the files and of the lines; a part the caller names limits it to its files, a part that names no spec file or folder is an error, and no file is written.
-  <!-- ail id: E7; sdd.from: ./refs-migrate.ts, spec-integrity#R345 -->
-- E8 (induced) `rules.mjs refs-migrate --dry-run [--summary] [--root <dir>] [<part>]...` prints the plan as JSON, without its files and its decisions to be sourced for `--summary`, and with neither `--dry-run` nor `--apply` it is a usage error that writes nothing.
-  <!-- ail id: E8; sdd.from: ../skill-scripts/rules.ts, spec-integrity#R345 -->
-- E9 (induced) rules.mjs refs-migrate --apply --kind decision [--attribution <file.json>] [--summary] [--root <dir>] [<part>]... moves the decisions of sdd.from to sdd.decided-by through the commands, and writes no file itself: each sources entry the file needs through changeEntry, then each statement through updateStatement, once for all of its decisions, with the use case field bullets and the statements with no ID named by their line; files run in sorted order and statements in file order, and each file is read back with the legacy read off, where every rewritten decision must name the same source and labels it named before, or the run is not ok; a rerun finds nothing to move, and --apply with no --kind decision, or with --dry-run, is a usage error that writes nothing.
-  <!-- ail id: E9; sdd.from: refs-migrate, rules, spec-integrity#{R345, R472, R502, R512} -->
-- E10 (induced) a decision written with no source, which the apply moves only when the attribution file the caller gives names a source for it, by its file, its statement (or `the line`), and its item, as `cyber-sdd#289` or `Council <date>` with the evidence that settles it; it is then written under that source, one item for each of its labels, and the evidence goes in the record paragraph of its statement; a decision the attribution does not name is left as written and listed in the result as left.
-  <!-- ail id: E10; sdd.from: refs-migrate, spec-integrity#R502 -->
-- E11 (induced) rules.mjs refs-migrate --apply --kind reference rewrites each item the plan rewrites, other than a decision, to its keyed item through updateStatement, once for all of the items of a statement, with the imports entry the command adds; a statement with no ID is found again by its line after each write, since the entries move the lines; each file is read back with the legacy read off, where every rewritten item must name the statements the legacy read named and nothing else may fail but the items the plan left for the Council, or the run is not ok.
-  <!-- ail id: E11; sdd.from: refs-migrate, rules -->
-- E12 (induced) an ID that a design spec declares, and a realization beside it names by its own `## R<n>` heading, is planned through the design spec: a realization's IDs name the design spec beside it (spec-integrity R484), so its heading never makes the item name several files; a realization with no design spec beside it that declares the ID stays a candidate.
-  <!-- ail id: E12; sdd.from: refs-migrate, spec-integrity#R484 -->
+- **E1** (induced) a decision in `sdd.from` or `sdd.serves`, as `cyber-sdd#289 Q1 O2` or `Council 2026-12-09 Q3`, is planned to be removed from its list and added to `sdd.decided-by` one item for each of its labels, with the `sources:` entry for its repository when the file declares none and none for `Council <date>`.
+  <!-- ail sdd.from: ./refs-migrate.ts, spec-integrity#{R501, R502} -->
+- **E2** (induced) `parent R1`, a bare ID of the parent, a range written `R1 to R3`, and an item qualified by a path or a file name are each planned as the path of the one file that declares its IDs, read from the citing file, with the ID, or with the range as `{R1..R3}`; a range or an ID the citing file declares itself is planned as a bare ID or `R1..R3`.
+  <!-- ail sdd.from: ./refs-migrate.ts, spec-integrity#{R437, R472, R490} -->
+- **E3** (induced) a path read from the package root is planned as the path of the file read from the citing file, and a file outside the package as its URL on the repository's `main` branch, or, when the project is in no repository, is listed for the Council.
+  <!-- ail sdd.from: ./refs-migrate.ts, spec-integrity#{R435, R500, R514} -->
+- **E4** (induced) an item whose legacy read names no statement, names the IDs in several files (a realization beside a design spec that declares the ID not counted, E12), or whose planned item does not resolve with the legacy read off (as an item of a file that declares none), is listed for the Council with its reason and the files it names, and nothing is planned for it.
+  <!-- ail sdd.from: ./refs-migrate.ts, spec-integrity#R502 -->
+- **E5** (induced) a decision with no source, as `Q226 O346`, is listed apart for its source to be named from the dated record, and nothing is planned for it (cyber-sdd#289 Q-U8-1).
+  <!-- ail sdd.from: ./refs-migrate.ts, spec-integrity#R502 -->
+- **E6** (induced) an item that fails with the legacy read on as well, as the citation of a removed ID, is counted as `removed` and planned for no rewrite.
+  <!-- ail sdd.from: ./refs-migrate.ts, spec-integrity#R331 -->
+- **E7** (induced) the plan names the failures with the legacy read off, the items it covers, the count of each kind and of each action, and the items by file in the order of the files and of the lines; a part the caller names limits it to its files, a part that names no spec file or folder is an error, and no file is written.
+  <!-- ail sdd.from: ./refs-migrate.ts, spec-integrity#R345 -->
+- **E8** (induced) `rules.mjs refs-migrate --dry-run [--summary] [--root <dir>] [<part>]...` prints the plan as JSON, without its files and its decisions to be sourced for `--summary`, and with neither `--dry-run` nor `--apply` it is a usage error that writes nothing.
+  <!-- ail sdd.from: ../skill-scripts/rules.ts, spec-integrity#R345 -->
+- **E9** (induced) rules.mjs refs-migrate --apply --kind decision [--attribution <file.json>] [--summary] [--root <dir>] [<part>]... moves the decisions of sdd.from to sdd.decided-by through the commands, and writes no file itself: each sources entry the file needs through changeEntry, then each statement through updateStatement, once for all of its decisions, with the use case field bullets and the statements with no ID named by their line; files run in sorted order and statements in file order, and each file is read back with the legacy read off, where every rewritten decision must name the same source and labels it named before, or the run is not ok; a rerun finds nothing to move, and --apply with no --kind decision, or with --dry-run, is a usage error that writes nothing.
+  <!-- ail sdd.from: refs-migrate, rules, spec-integrity#{R345, R472, R502, R512} -->
+- **E10** (induced) a decision written with no source, which the apply moves only when the attribution file the caller gives names a source for it, by its file, its statement (or `the line`), and its item, as `cyber-sdd#289` or `Council <date>` with the evidence that settles it; it is then written under that source, one item for each of its labels, and the evidence goes in the record paragraph of its statement; a decision the attribution does not name is left as written and listed in the result as left.
+  <!-- ail sdd.from: refs-migrate, spec-integrity#R502 -->
+- **E11** (induced) rules.mjs refs-migrate --apply --kind reference rewrites each item the plan rewrites, other than a decision, to its keyed item through updateStatement, once for all of the items of a statement, with the imports entry the command adds; a statement with no ID is found again by its line after each write, since the entries move the lines; each file is read back with the legacy read off, where every rewritten item must name the statements the legacy read named and nothing else may fail but the items the plan left for the Council, or the run is not ok.
+  <!-- ail sdd.from: refs-migrate, rules -->
+- **E12** (induced) an ID that a design spec declares, and a realization beside it names by its own `## R<n>` heading, is planned through the design spec: a realization's IDs name the design spec beside it (spec-integrity R484), so its heading never makes the item name several files; a realization with no design spec beside it that declares the ID stays a candidate.
+  <!-- ail sdd.from: refs-migrate, spec-integrity#R484 -->

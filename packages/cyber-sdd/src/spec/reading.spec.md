@@ -13,8 +13,8 @@ metadata:
 
 The functional spec of the reading of a package's spec files that the whole-project check and the registry update share (spec-integrity R434, R320), with its code in `src/spec/reading.ts` and its criteria in its vitest tests. It reads the files once, through one file reader (`files.ts`) and one resolver, and holds the parsed text, the IDs each file defines, each file's findings, and the snapshot the registry is brought up to date from, so neither the check nor the update parses a file the other has parsed.
 
-- A1 (induced) The whole-project check (`project.ts`), the registry update (`update.ts`), and the write step (`write.ts`).
-  <!-- ail id: A1; sdd.from: ../../.agents/spec/spec-integrity/README.md#R345, reading -->
+- **A1** (induced) The whole-project check (`project.ts`), the registry update (`update.ts`), and the write step (`write.ts`).
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R345, reading -->
 
 ## Use cases
 
@@ -38,9 +38,9 @@ flowchart TD
   R -->|E3: the registry| o3[Read through the same reader]
 ```
 
-- E1 (induced) the spec files are read once, a fixture tree left out, and each file holds one document, one findings, and one snapshot for every caller.
-  <!-- ail id: E1; sdd.from: ../../.agents/spec/spec-integrity/README.md#R434, reading -->
-- E2 (induced) through an overlay the project is read as the edit set would leave it, and the disk is untouched.
-  <!-- ail id: E2; sdd.from: ../../.agents/spec/spec-integrity/README.md#{R320, R434}, reading -->
-- E3 (induced) the registry is read through the same reader as the files, so a registry the overlay holds is the one the findings name a removed ID by.
-  <!-- ail id: E3; sdd.from: ../../.agents/spec/spec-integrity/README.md#{R434, R331}, reading -->
+- **E1** (induced) the spec files are read once, a fixture tree left out, and each file holds one document, one findings, and one snapshot for every caller.
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R434, reading -->
+- **E2** (induced) through an overlay the project is read as the edit set would leave it, and the disk is untouched.
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R320, R434}, reading -->
+- **E3** (induced) the registry is read through the same reader as the files, so a registry the overlay holds is the one the findings name a removed ID by.
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R434, R331}, reading -->

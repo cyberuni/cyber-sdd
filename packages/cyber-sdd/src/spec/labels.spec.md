@@ -15,8 +15,8 @@ metadata:
 
 The functional spec of the piece that reads which list identifiers an AIL file declares (spec-integrity R532, R533, R534; cyber-sdd#304 Q16, Q19), with its code in `src/spec/labels.ts` and its criteria in its vitest tests. A reference `<key>#<ID>` names an item of a file only when the file is an AIL file and declares it, a spec file or not, so the resolver asks this piece.
 
-- A1 (induced) The reference resolver of `spec-controller` (`resolve.ts`), which reads each item of a reference list through this piece.
-  <!-- ail id: A1; sdd.from: ../../.agents/spec/spec-integrity/README.md#R341, labels -->
+- **A1** (induced) The reference resolver of `spec-controller` (`resolve.ts`), which reads each item of a reference list through this piece.
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R341, labels -->
 
 ## Use cases
 
@@ -45,19 +45,19 @@ flowchart TD
   I -->|E8: where each label opens| ln[Each label with its line]
 ```
 
-- E1 (induced) a file is an AIL file when `parseInstructionFile` reads it, which the comment line `<!-- ail 1.0 -->` before its first heading or `metadata.ail` in its front matter decides, and a file that does neither declares no item (cyber-sdd#304 Q16).
-  <!-- ail id: E1; sdd.from: ../../.agents/spec/spec-integrity/README.md#{R532, R534}, labels; sdd.decided-by: cyber-sdd#304 {Q16, Q19} -->
-- E2 (induced) a label, one to three capital letters and a number with optional dotted numbers, declares an item when it is bold, at the start of a heading of any level, a list item, a paragraph (E3), or the first cell of a table row; until the specs are migrated a bare label declares too, at a heading, a list item, or a first cell, and a backticked one at a list item or a first cell (R546); a group heading `### UCn` under `## Criteria` cites the use case and declares nothing.
-  <!-- ail id: E2; sdd.from: ../../.agents/spec/spec-integrity/README.md#R532, labels -->
-- E3 (induced) a bold label that starts a paragraph declares it, a label inside a paragraph, or one that starts a paragraph bare, does not.
-  <!-- ail id: E3; sdd.from: ../../.agents/spec/spec-integrity/README.md#R532, labels -->
-- E4 (induced) a label is declared when an end of line, a space, `.`, `:`, `)`, `|`, or an em dash follows it, after a closing `**` or backtick for a bold or backticked label, and `.` or `:` just inside the closing marker counts; a `,`, a `;`, or a `-` after it declares nothing.
-  <!-- ail id: E4; sdd.from: ../../.agents/spec/spec-integrity/README.md#R532, labels -->
-- E5 (induced) fenced code, and front matter, declare nothing.
-  <!-- ail id: E5; sdd.from: ../../.agents/spec/spec-integrity/README.md#R532, labels -->
-- E6 (induced) labels are listed in order, a label declared twice listed twice, and digits are kept as written, so `E01` and `E1` are two labels.
-  <!-- ail id: E6; sdd.from: ../../.agents/spec/spec-integrity/README.md#R533, labels -->
-- E7 (induced) the ID of each section and each entry the model of an AIL file reads is a declared item with its extent, and an item that both the model and the leading labels name is declared once, as many times as either names it; a statement with no `id` in its annotation is declared once by its bold label alone (cyber-sdd#304 Q16, Q19).
-  <!-- ail id: E7; sdd.from: ../../.agents/spec/spec-integrity/README.md#R533, labels; sdd.decided-by: cyber-sdd#304 {Q16, Q19} -->
-- E8 (induced) `declaredLabelsAt` lists the labels of `declaredLabels` in the same order, each with the 1-based line it opens on, so a check names where a label sits.
-  <!-- ail id: E8; sdd.from: ../../.agents/spec/spec-integrity/README.md#R399, labels -->
+- **E1** (induced) a file is an AIL file when `parseInstructionFile` reads it, which the comment line `<!-- ail 1.0 -->` before its first heading or `metadata.ail` in its front matter decides, and a file that does neither declares no item (cyber-sdd#304 Q16).
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R532, R534}, labels; sdd.decided-by: cyber-sdd#304 {Q16, Q19} -->
+- **E2** (induced) a label, one to three capital letters and a number with optional dotted numbers, declares an item when it is bold, at the start of a heading of any level, a list item, a paragraph (E3), or the first cell of a table row; until the specs are migrated a bare label declares too, at a heading, a list item, or a first cell, and a backticked one at a list item or a first cell (R546); a group heading `### UCn` under `## Criteria` cites the use case and declares nothing.
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R532, labels -->
+- **E3** (induced) a bold label that starts a paragraph declares it, a label inside a paragraph, or one that starts a paragraph bare, does not.
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R532, labels -->
+- **E4** (induced) a label is declared when an end of line, a space, `.`, `:`, `)`, `|`, or an em dash follows it, after a closing `**` or backtick for a bold or backticked label, and `.` or `:` just inside the closing marker counts; a `,`, a `;`, or a `-` after it declares nothing.
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R532, labels -->
+- **E5** (induced) fenced code, and front matter, declare nothing.
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R532, labels -->
+- **E6** (induced) labels are listed in order, a label declared twice listed twice, and digits are kept as written, so `E01` and `E1` are two labels.
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R533, labels -->
+- **E7** (induced) the ID of each section and each entry the model of an AIL file reads is a declared item with its extent, and an item that both the model and the leading labels name is declared once, as many times as either names it; a statement with no `id` in its annotation is declared once by its bold label alone (cyber-sdd#304 Q16, Q19).
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R533, labels; sdd.decided-by: cyber-sdd#304 {Q16, Q19} -->
+- **E8** (induced) `declaredLabelsAt` lists the labels of `declaredLabels` in the same order, each with the 1-based line it opens on, so a check names where a label sits.
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R399, labels -->

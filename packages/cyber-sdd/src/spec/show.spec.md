@@ -13,8 +13,8 @@ metadata:
 
 The functional spec of the command that reads a statement (spec-integrity UC19, R307, R308, R309, R366, R402, R493, R530), with its code in `src/spec/show.ts` and its criteria in its vitest tests. It reads the project through the one reading the check uses (`reading.ts`) and changes no file. The citers it lists are those the graph covers today: statements and use case field bullets that cite it; test names, `verdicts.md` rows, and realization keys wait for the units that put them in the graph.
 
-- A1 (induced) the Council and an agent that changes specs, who read a statement through `rules.mjs read` (spec-integrity A1, A8).
-  <!-- ail id: A1; sdd.from: ../../.agents/spec/spec-integrity/README.md#R307, show -->
+- **A1** (induced) the Council and an agent that changes specs, who read a statement through `rules.mjs read` (spec-integrity A1, A8).
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R307, show -->
 
 ## Use cases
 
@@ -46,25 +46,25 @@ flowchart TD
   S -->|E11: a line address, <path>:<line>| o11[The statement at that line, or the line said]
 ```
 
-- E1 (induced) reading `<path>#<ID>` shows the statement's text and state, each item it cites with the statements it resolves to, and every citer of it with its kind, file, and line (R307, R493).
-  <!-- ail id: E1; sdd.from: ../../.agents/spec/spec-integrity/README.md#{R307, R493} -->
-- E2 (induced) a bare ID that names one statement of the project is read as `<path>#<ID>` of that statement (R493).
-  <!-- ail id: E2; sdd.from: ../../.agents/spec/spec-integrity/README.md#R493 -->
-- E3 (induced) an ID that names no statement is said so, nothing is chosen, and no file is changed (R308).
-  <!-- ail id: E3; sdd.from: ../../.agents/spec/spec-integrity/README.md#R308 -->
-- E4 (induced) a bare ID that names more than one statement of the project is said so, each candidate is named by file and line, and none is read (R308, R493).
-  <!-- ail id: E4; sdd.from: ../../.agents/spec/spec-integrity/README.md#{R308, R493} -->
-- E5 (induced) a statement nothing cites is shown with an empty list of citers, and that is not an error (R309).
-  <!-- ail id: E5; sdd.from: ../../.agents/spec/spec-integrity/README.md#R309 -->
-- E6 (induced) an item the statement cites that does not resolve is shown as unresolved with its cause, and the read does not fail (R366).
-  <!-- ail id: E6; sdd.from: ../../.agents/spec/spec-integrity/README.md#R366 -->
-- E7 (induced) a wildcard item, an ID prefix followed by `*`, is shown as a placeholder and not as unresolved (R530, R366).
-  <!-- ail id: E7; sdd.from: ../../.agents/spec/spec-integrity/README.md#{R530, R366} -->
-- E8 (induced) `<key>#<ID>` is refused on the command line, where no file declares the key, and the shell path form is named (R493).
-  <!-- ail id: E8; sdd.from: ../../.agents/spec/spec-integrity/README.md#R493 -->
-- E9 (induced) a use case's field bullet or an outcome sentence that cites the statement is listed among its citers with the use case's ID and the field's label (R307, R402).
-  <!-- ail id: E9; sdd.from: ../../.agents/spec/spec-integrity/README.md#{R307, R402} -->
-- E10 (induced) `rules.mjs read` of the `spec-controller` skill gives the result of `showStatement` for the same input, printing it and exiting 0, or printing that the ID names none and exiting 1, and changes no file (R342).
-  <!-- ail id: E10; sdd.from: ../../.agents/spec/spec-integrity/README.md#{R342, R307} -->
-- E11 (induced) a line address, `<path>:<line>`, names the statement at that line of a spec file, so a statement whose ID another statement of its file also holds is read, with its own citations, and a line that is no statement line is refused with what is there said; an ID-less paragraph that opens with its state is read with an empty ID and no citers (R402, R493).
-  <!-- ail id: E11; sdd.from: spec-integrity#R402 -->
+- **E1** (induced) reading `<path>#<ID>` shows the statement's text and state, each item it cites with the statements it resolves to, and every citer of it with its kind, file, and line (R307, R493).
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R307, R493} -->
+- **E2** (induced) a bare ID that names one statement of the project is read as `<path>#<ID>` of that statement (R493).
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R493 -->
+- **E3** (induced) an ID that names no statement is said so, nothing is chosen, and no file is changed (R308).
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R308 -->
+- **E4** (induced) a bare ID that names more than one statement of the project is said so, each candidate is named by file and line, and none is read (R308, R493).
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R308, R493} -->
+- **E5** (induced) a statement nothing cites is shown with an empty list of citers, and that is not an error (R309).
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R309 -->
+- **E6** (induced) an item the statement cites that does not resolve is shown as unresolved with its cause, and the read does not fail (R366).
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R366 -->
+- **E7** (induced) a wildcard item, an ID prefix followed by `*`, is shown as a placeholder and not as unresolved (R530, R366).
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R530, R366} -->
+- **E8** (induced) `<key>#<ID>` is refused on the command line, where no file declares the key, and the shell path form is named (R493).
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R493 -->
+- **E9** (induced) a use case's field bullet or an outcome sentence that cites the statement is listed among its citers with the use case's ID and the field's label (R307, R402).
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R307, R402} -->
+- **E10** (induced) `rules.mjs read` of the `spec-controller` skill gives the result of `showStatement` for the same input, printing it and exiting 0, or printing that the ID names none and exiting 1, and changes no file (R342).
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R342, R307} -->
+- **E11** (induced) a line address, `<path>:<line>`, names the statement at that line of a spec file, so a statement whose ID another statement of its file also holds is read, with its own citations, and a line that is no statement line is refused with what is there said; an ID-less paragraph that opens with its state is read with an empty ID and no citers (R402, R493).
+  <!-- ail sdd.from: spec-integrity#R402 -->

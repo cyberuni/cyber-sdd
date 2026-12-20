@@ -3220,8 +3220,12 @@ cyber-sdd#304 {Q37, O91}, judge round 38 F1 and F5: the record entry above says 
 
 The state rule follows V4, the lowest weight among stateful field bullets, as the Council said "same logic applies" (cyber-sdd#304 Q37 O91); "heaviest" was the conductor's wording, raised by the Writer as Q38 and withdrawn as settled by V4. Updated through the command: text.
 
+cyber-sdd#304 judge round 39 F7, F2: `sdd.from` is the key the actors and extensions already hold, else the `imports:` key of the specified code or skill; only field bullets count toward the state, as V4 counts them. Updated through the command: text.
+
 ## R306
 
 Created for cyber-sdd#304 Q37 O91. The migration is a later unit of work and is not built or run by this spec's Write; the commands it uses (spec-integrity UC20, update on a use case's address, and the check's refusal of a leftover bullet) are the criteria spec-integrity gains in the same change.
 
 cyber-sdd#304 {Q37, O91}, judge round 38 F2, F3, and F7. F2: the migration is a command shipped in the same release, a pass of `migrate --bold` a consumer runs, and this repo is migrated in the same build that adds R549's refusal, so R549 needs no signal. F3: six items are keyed to a name that is a functional spec or a SKILL.md while their IDs live in .agents/spec/sdd/README.md (`sdd#R237` in src/verdicts/read.spec.md; `sdd#R233`, `R234`, `R236`, `R237` in skills/sdd/sdd.spec.md; `sdd#R237` in skills/spec-controller/spec-controller.spec.md); the pass re-keys an item whose ID another file holds, adding the entry per spec-integrity R473, and asks only when no file holds it. F7: a Council-worded field bullet is written `- (directed) **Trigger:** …`, a state-first line, while R199 gives a field bullet its state after its field name (`- Trigger (approved) …`); one form is read and checked the same everywhere (spec-integrity R546, statement.spec.md E21, E23), so the pass normalizes it. Updated through the command: text; added sdd.from spec-integrity#R473; added sdd.from spec-integrity#R549.
+
+cyber-sdd#304 judge round 39 F1, F2: the pass normalizes state-first bullets before R305 computes the state, and copies a Council decided-by of a stateful field bullet onto the use case annotation. Updated through the command: text; added sdd.from spec-integrity#R501.

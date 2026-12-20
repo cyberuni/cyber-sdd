@@ -50,6 +50,8 @@ Unit 9f (2026-12-20): the reader accepts the bold form and the form before, the 
 
 The key spec-controller-2 was changed through the command to spec-controller-skill (src/spec/validate.spec.md): sdd.from spec-controller-2#V4 became spec-controller-skill#V4.
 
+cyber-sdd#304 judge round 39 F8: the bare-UCn allowance is for design specs not yet migrated; functional specs are not V4's. Updated through the command: text.
+
 ## E5
 
 Record before 2026-12-18: (induced, from `spec-controller` skill V5)
@@ -181,6 +183,8 @@ Record before 2026-12-18: (directed, the Council 2026-12-09, Q232 O361; revised 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q232 O361` is named from the dated record: Council 2026-12-09 (record entry of this statement). Updated through the command: removed sdd.from Q232 O361; removed sdd.from cyber-sdd#289 Q74 O203; added sdd.decided-by Council 2026-12-09 Q232; added sdd.decided-by Council 2026-12-09 O361; added sdd.decided-by cyber-sdd#289 Q74; added sdd.decided-by cyber-sdd#289 O203.
 
 Unit 9f (2026-12-20): the reader accepts the bold form and the form before, the annotation id optional; a group heading under Criteria is a citation (parent R199, R280; spec-integrity R532, R546). Updated through the command: text.
+
+cyber-sdd#304 judge round 39 F8: design specs only. Updated through the command: text.
 
 ## E25
 

@@ -95,7 +95,7 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R399, spec-controller-skill#V2 -->
 - **E3** (induced) an ID that a commit in the spec's history removed, without adding it back in the same commit, fails when it labels an item now, unless the spec as that commit left it still labels an item with it (the commit dropped a second label of the ID, not the item); a spec with no history cannot be checked and reads `manual`.
   <!-- ail sdd.from: spec-controller-skill#V3 -->
-- **E4** (induced) a use case is a `### **UCn** (<state>) — <title> (<actor IDs>)` heading, or, until the specs are migrated, the same with a bare `UCn`, with Trigger, Entry points, Inputs, Success, and Extensions in that order; with a Decision graph, an Entry node sits between Trigger and Entry points and names a node of the graph; Extensions are `UCn.m` items or `none, <why>`.
+- **E4** (induced) In a design spec, a use case is a `### **UCn** (<state>) — <title> (<actor IDs>)` heading, or, until that design spec is migrated by `migrate --bold`, the same with a bare `UCn`, with Trigger, Entry points, Inputs, Success, and Extensions in that order; with a Decision graph, an Entry node sits between Trigger and Entry points and names a node of the graph; Extensions are `UCn.m` items or `none, <why>`. V4 reads design specs only: a functional spec's use case is checked by spec-integrity R549.
   <!-- ail sdd.from: spec-controller-skill#V4 -->
 - **E5** (induced) a criterion cites a use case that exists; `UC*` is valid only in a parent and expands to every use case of the parent and its children, and fails when none exists; with a Decision graph, each edge cited exists in it and each outcome node, a node with no edge out, is reached by an edge a criterion cites. A group heading `### UCn` under the Criteria section, bare or bold, is a citation of that use case and no second declaration of it.
   <!-- ail sdd.from: spec-controller-skill#V5 -->
@@ -153,7 +153,7 @@ flowchart TD
   `kept open` in the parenthetical right after its ID, such as `Q65: (kept open by the Council's choice, ...)`; V9
   does not count it, so a spec can be ready while it stands.
   <!-- ail sdd.decided-by: Council 2026-12-09 O362 -->
-- **E24** (directed) V4 also reads a use case's bullets in the house form, `- Trigger (directed) <text>` and its annotation (`statement.spec.md` E21), and accepts `Extensions: none yet.` as it accepts `none, <why>`; and a use case's heading `### **UCn** (<state>) — <title> (<actor IDs>)`, or with a bare `UCn`, (`statement.spec.md` E24) as it accepts the heading without its state.
+- **E24** (directed) V4 also reads a design spec's use case bullets in the house form, `- Trigger (directed) <text>` and its annotation (`statement.spec.md` E21), and accepts `Extensions: none yet.` as it accepts `none, <why>`; and the use case's heading `### **UCn** (<state>) — <title> (<actor IDs>)`, or, until that design spec is migrated, with a bare `UCn`, (`statement.spec.md` E24) as it accepts the heading without its state.
   <!-- ail sdd.decided-by: Council 2026-12-09 {Q232, O361}, cyber-sdd#289 {Q74, O203} -->
 - **E25** (directed) a criterion under a `UCn` heading of the Criteria section, bare or bold, or under a heading beneath one, cites that use case for V5, and in a parent a `UC*` heading cites every use case.
   <!-- ail sdd.decided-by: Council 2026-12-09 {Q232, O361} -->

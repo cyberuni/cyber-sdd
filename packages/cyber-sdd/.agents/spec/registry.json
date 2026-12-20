@@ -7103,10 +7103,11 @@
 						},
 						{
 							"list": "sdd.from",
-							"item": "spec-integrity#{R473, R549}",
+							"item": "spec-integrity#{R473, R549, R501}",
 							"resolved": [
 								".agents/spec/spec-integrity/README.md#R473",
-								".agents/spec/spec-integrity/README.md#R549"
+								".agents/spec/spec-integrity/README.md#R549",
+								".agents/spec/spec-integrity/README.md#R501"
 							]
 						},
 						{

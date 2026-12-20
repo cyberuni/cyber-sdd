@@ -158,7 +158,6 @@ Stale content an agent fixed, as a subagent, on the Council's standing rule to f
 
 Agent choices, each the fewest-changes fit, put to the Council and not approved: cyber-sdd#289 Q452, how a bare item is read when it is both a key the citing file declares and in a commit ID's form, 7 to 40 hexadecimal digits holding a letter, as a key `deadbeef` (O866 it is read as the key, a commit ID only when the item is no declared key, chosen, UC24.28, UC24.34, R510, R528; O867 the key rule bars a key in a commit ID's form, so no bare item is both; an agent recommends O866, which leaves the key rule, the Agent Skills name rule, as it is); and Q453, how a command writes a URL item the agent gives that no form through a key carries without deriving a URL, one whose fragment is not an ID, as a heading anchor, or an issue's or pull request's URL given as a `sdd.decided-by` source, whose `<key>#<number>` form needs its repository's URL (O868 it writes the item as given, the one URL it writes inline, chosen, UC24.35, R529; O869 it refuses, names the item, and the agent gives a key and the repository's URL (R519) or cites an ID or the whole file; an agent recommends O868, since a URL is valid wherever a reference is, cyber-sdd#289 Q450 O861, and a command never derives a URL, R514).
 
-
 Agent-settled finding, cyber-sdd#304 F55, from the build of unit 7: each `### UC<n>` under Criteria repeats the label of the use case heading `### UC<n> (induced) — …` under Use cases, so a reader declares each use case twice and `spec-integrity#UC26` fails to resolve, "declared 2 times". The parent spec groups its criteria under headings that begin with no label (`### UC*`, `### The plugin's use cases`), and the `session` and `sdd` design specs repeat their labels as this spec does. A trial heading `### Criteria of UC<n>` removed the duplicates and broke V5, which reads the use case a criterion belongs to from a group heading that begins with `UC<n>` (`src/spec/validate.ts`, `headingCite`): 184 criteria then cited no use case. No heading form satisfies the label reader (`src/spec/labels.ts`, a label opens a heading when a space, `.`, `:`, `)`, `|`, or `—` follows it) and V5 at once without a change to one of the two rules, so the headings stay as they were and the question is cyber-sdd#304 Q27 (Q344 under Open questions).
 
 Agent asked the Council, cyber-sdd#304 Q26 (Q343 under Open questions), from unit 7j F3 (cyber-sdd#304 F76): the remove-spec command has no refusal for the project's root design spec, and the spec said nothing. Options O46, O47, and O48 are under Open questions; none is chosen, and no refusal is written.
@@ -4433,6 +4432,10 @@ Judge finding cyber-sdd#304 F42, settled by the agent. An agent revised this, as
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q401 O745; removed sdd.from cyber-sdd#289 Q411; removed sdd.from cyber-sdd#289 F283; removed sdd.from cyber-sdd#289 Q432 O816; removed sdd.from cyber-sdd#289 Q439 O835; removed sdd.from cyber-sdd#289 Q448 O854; removed sdd.from cyber-sdd#289 Q454 O871; removed sdd.from cyber-sdd#304 Q4 O9; removed sdd.from cyber-sdd#304 Q21; added sdd.decided-by cyber-sdd#289 Q401; added sdd.decided-by cyber-sdd#289 O745; added sdd.decided-by cyber-sdd#289 Q411; added sdd.decided-by cyber-sdd#289 F283; added sdd.decided-by cyber-sdd#289 Q432; added sdd.decided-by cyber-sdd#289 O816; added sdd.decided-by cyber-sdd#289 Q439; added sdd.decided-by cyber-sdd#289 O835; added sdd.decided-by cyber-sdd#289 Q448; added sdd.decided-by cyber-sdd#289 O854; added sdd.decided-by cyber-sdd#289 Q454; added sdd.decided-by cyber-sdd#289 O871; added sdd.decided-by cyber-sdd#304 Q4; added sdd.decided-by cyber-sdd#304 O9; added sdd.decided-by cyber-sdd#304 Q21.
 
+Council 2026-12-20, CQ4 O65: a key collision within one citing file is broken by a suffix for the kind of file (-design, -skill, -spec, -code), so the same file has the same key in every file that cites it, and a file that collides with nothing keeps the bare name. The agent's choice, for the Council to accept or change: two files of one kind that still collide each take the names of the folders above them, nearest first, until the keys differ, in place of a numeric suffix such as -2. The entry rekey command applies the rule to existing keys. Updated through the command: text; added sdd.decided-by Council 2026-12-20 CQ4; added sdd.decided-by Council 2026-12-20 O65.
+
+Revised after the Council's correction, 2026-12-20, CQ4 O65: the kind suffix is a guideline, not a rule, and the key should carry more context than a mechanical -n. The command never picks a suffix on a collision. It refuses and names the entries, and the agent gives each key, which R498 already writes as given when it follows the key rule and is unique. The earlier wording, a fixed suffix table and a folder-name tie-break, is dropped. Updated through the command: text.
+
 ## R499
 
 Council 2026-12-19, cyber-sdd#289 Q405 O753, the Council's words: "we should be compatible with the skill spec when possible. That means we do need to discover and relate to the skill root when the reference takes the form of `a/b`." Read as O753, with the Agent Skills specification's "use relative paths from the skill root" (https://agentskills.io/specification, File references). An agent placed this (approved), as a subagent, from UC24.22, to check G21 and G19.
@@ -5029,6 +5032,10 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Update
 
 The reference lists were formatted through the command (.agents/spec/spec-integrity/README.md): sdd.from project-spec#R302 was gathered into project-spec#{R302, R284}; sdd.from project-spec#R284 was gathered into project-spec#{R302, R284}.
 
+Council 2026-12-20, cyber-sdd#304 Q27, same treatment as the list: a label declares an item only when it is bold at the start of a heading (at any level), a list item, or a paragraph, so a bare or backticked label there no longer declares; a bare heading `### UC18` under `## Criteria` is the citation V5 reads, not a second declaration. A table row's first cell keeps its rule until cyber-sdd#307 decides it. Read by the agent: the Council may object to dropping the bare and backticked list label. Updated through the command: text; added sdd.decided-by cyber-sdd#304 Q27; added sdd.decided-by Council 2026-12-20 CQ2; added sdd.decided-by Council 2026-12-20 O68.
+
+Correction: the source of the bold-label rule is CQ4 O68 (the statement form) and cyber-sdd#304 Q27; CQ2 is not its source. Updated through the command: added sdd.decided-by Council 2026-12-20 CQ4; removed sdd.decided-by Council 2026-12-20 CQ2.
+
 ## R533
 
 Council 2026-12-20, cyber-sdd#304 Q5 O18, the Council's words: "q5: o18 is fine, except the file can be (should be?) opted in with the metadata in the frontmatter." An agent placed this criterion, as a subagent, from UC24.38: the extent, the uniqueness and duplicate rule, the inline-only and never-reuse rules, and the qualifiers, items 4 to 9 of the research's definition. The definition is `.research/list-identifiers/conclusion.md`, section 2, items 1 to 10.
@@ -5245,7 +5252,6 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 ## R327.1
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/project.ts`, built in commit e569f7cc.
 
 ## R327.2
@@ -5254,66 +5260,53 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 ## R328.1
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/project.ts`, built in commit e569f7cc.
 
 ## R328.2
-
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/validate.ts`, built in commit e569f7cc.
 
 ## R328.3
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/integrity.ts`, built in commit e569f7cc.
 
 ## R329.1
-
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/validate.ts`, built in commit e569f7cc.
 
 ## R329.2
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/integrity.ts`, built in commit e569f7cc.
 
 ## R329.3
-
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/resolve.ts`, built in commit f62370c7.
 
 ## R330.1
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/validate.ts`, built in commit e569f7cc.
 
 ## R330.2
-
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/integrity.ts`, built in commit e569f7cc.
 
 ## R330.3
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/registry.ts`, built in commit eea919c0.
 
 ## R331.1
-
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/project.ts`, built in commit e569f7cc.
 
 ## R331.2
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/integrity.ts`, built in commit e569f7cc.
 
 ## R331.3
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/registry.ts`, built in commit eea919c0.
 
 ## R331.4
-
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/resolve.ts`, built in commit f62370c7.
 
@@ -5335,16 +5328,13 @@ Induced by the Architect, from how the unit of spec-integrity that added the cri
 
 ## R341.1
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/project.ts`, built in commit e569f7cc.
 
 ## R341.2
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/validate.ts`, built in commit e569f7cc.
 
 ## R341.3
-
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/resolve.ts`, built in commit f62370c7.
 
@@ -5390,11 +5380,9 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 ## R355.1
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/project.ts`, built in commit e569f7cc.
 
 ## R356.1
-
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/project.ts`, built in commit e569f7cc.
 
@@ -5408,11 +5396,9 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 ## R363.1
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/integrity.ts`, built in commit e569f7cc.
 
 ## R363.2
-
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/registry.ts`, built in commit eea919c0.
 
@@ -5486,21 +5472,17 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 ## R373.1
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/project.ts`, built in commit e569f7cc.
 
 ## R373.2
-
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/integrity.ts`, built in commit e569f7cc.
 
 ## R374.1
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/validate.ts`, built in commit e569f7cc.
 
 ## R374.2
-
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/integrity.ts`, built in commit e569f7cc.
 
@@ -5578,11 +5560,9 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 ## R385.1
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/project.ts`, built in commit e569f7cc.
 
 ## R385.2
-
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/integrity.ts`, built in commit e569f7cc.
 
@@ -5600,11 +5580,9 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 ## R388.1
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/project.ts`, built in commit e569f7cc.
 
 ## R388.2
-
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/registry.ts`, built in commit eea919c0.
 
@@ -5642,18 +5620,15 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 ## R392.1
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/project.ts`, built in commit e569f7cc.
 
 ## R394.1
-
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/project.ts`, built in commit e569f7cc.
 
 Retargeted by the Architect (cyber-sdd#289 F96), as a subagent: the edge now goes into `src/spec/update.ts`, built in commit 77d25bf1, and its tests are `src/spec/update.test.ts#E1`, since `updatedRegistry` moved from `project.ts` into `update.ts` with the write step.
 
 ## R394.2
-
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/registry.ts`, built in commit eea919c0.
 
@@ -5667,25 +5642,21 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 ## R395.1
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/project.ts`, built in commit e569f7cc.
 
 Retargeted by the Architect (cyber-sdd#289 F96), as a subagent: the edge now goes into `src/spec/update.ts`, built in commit 77d25bf1, and its tests are `src/spec/update.test.ts#E1`, since `updatedRegistry` moved from `project.ts` into `update.ts` with the write step.
 
 ## R395.2
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/registry.ts`, built in commit eea919c0.
 
 ## R396.1
-
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/project.ts`, built in commit e569f7cc.
 
 Retargeted by the Architect (cyber-sdd#289 F96), as a subagent: the edge now goes into `src/spec/update.ts`, built in commit 77d25bf1, and its tests are `src/spec/update.test.ts#E1`, since `updatedRegistry` moved from `project.ts` into `update.ts` with the write step.
 
 ## R396.2
-
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/registry.ts`, built in commit eea919c0.
 
@@ -5747,41 +5718,33 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 ## R398.1
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/project.ts`, built in commit e569f7cc.
 
 ## R398.2
-
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/registry.ts`, built in commit eea919c0.
 
 ## R399.1
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/project.ts`, built in commit e569f7cc.
 
 ## R399.2
-
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/validate.ts`, built in commit e569f7cc.
 
 ## R399.3
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/integrity.ts`, built in commit e569f7cc.
 
 ## R399.4
-
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/labels.ts`, built in commit f62370c7.
 
 ## R400.1
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/project.ts`, built in commit e569f7cc.
 
 ## R400.2
-
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/registry.ts`, built in commit eea919c0.
 
@@ -5811,16 +5774,13 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 ## R405.1
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/project.ts`, built in commit e569f7cc.
 
 ## R405.2
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/registry.ts`, built in commit eea919c0.
 
 ## R405.3
-
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/resolve.ts`, built in commit f62370c7.
 
@@ -5854,16 +5814,13 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 ## R410.1
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/project.ts`, built in commit e569f7cc.
 
 ## R411.1
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/ready.ts`, built in commit 585723bd.
 
 ## R411.2
-
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement.ts`, built in commit 585723bd.
 
@@ -5885,11 +5842,9 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 ## R413.1
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/project.ts`, built in commit e569f7cc.
 
 ## R413.2
-
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/validate.ts`, built in commit e569f7cc.
 
@@ -5939,11 +5894,9 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 ## R435.1
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/validate.ts`, built in commit e569f7cc.
 
 ## R435.2
-
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/resolve.ts`, built in commit f62370c7.
 
@@ -5973,13 +5926,11 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 ## R441.1
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/project.ts`, built in commit e569f7cc.
 
 Retargeted by the Architect (cyber-sdd#289 F96), as a subagent: the edge now goes into `src/spec/update.ts`, built in commit 77d25bf1, and its tests are `src/spec/update.test.ts#E1`, since `updatedRegistry` moved from `project.ts` into `update.ts` with the write step.
 
 ## R441.2
-
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/registry.ts`, built in commit eea919c0.
 
@@ -5993,13 +5944,11 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 ## R444.1
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/project.ts`, built in commit e569f7cc.
 
 Retargeted by the Architect (cyber-sdd#289 F96), as a subagent: the edge now goes into `src/spec/update.ts`, built in commit 77d25bf1, and its tests are `src/spec/update.test.ts#E1`, since `updatedRegistry` moved from `project.ts` into `update.ts` with the write step.
 
 ## R444.2
-
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/registry.ts`, built in commit eea919c0.
 
@@ -6009,16 +5958,13 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 ## R445.1
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/validate.ts`, built in commit e569f7cc.
 
 ## R445.2
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/resolve.ts`, built in commit f62370c7.
 
 ## R445.3
-
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/reference.ts`, built in commit f62370c7.
 
@@ -6028,16 +5974,13 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 ## R446.1
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/validate.ts`, built in commit e569f7cc.
 
 ## R446.2
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/integrity.ts`, built in commit e569f7cc.
 
 ## R446.3
-
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/entries.ts`, built in commit f62370c7.
 
@@ -6219,16 +6162,13 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 ## R481.1
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement.ts`, built in commit 585723bd.
 
 ## R481.2
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/resolve.ts`, built in commit f62370c7.
 
 ## R481.3
-
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/reference.ts`, built in commit f62370c7.
 
@@ -6294,16 +6234,13 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 ## R490.1
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/integrity.ts`, built in commit e569f7cc.
 
 ## R490.2
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/resolve.ts`, built in commit f62370c7.
 
 ## R490.3
-
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/reference.ts`, built in commit f62370c7.
 
@@ -6413,21 +6350,17 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 ## R499.1
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/resolve.ts`, built in commit f62370c7.
 
 ## R499.2
-
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/reference.ts`, built in commit f62370c7.
 
 ## R500.1
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/resolve.ts`, built in commit f62370c7.
 
 ## R500.2
-
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/reference.ts`, built in commit f62370c7.
 
@@ -6437,21 +6370,17 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 ## R501.1
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/validate.ts`, built in commit e569f7cc.
 
 ## R501.2
-
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement.ts`, built in commit 585723bd.
 
 ## R501.3
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/resolve.ts`, built in commit f62370c7.
 
 ## R501.4
-
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/reference.ts`, built in commit f62370c7.
 
@@ -6465,31 +6394,25 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 ## R502.1
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/integrity.ts`, built in commit e569f7cc.
 
 ## R502.2
-
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement.ts`, built in commit 585723bd.
 
 ## R502.3
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/resolve.ts`, built in commit f62370c7.
 
 ## R503.1
-
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/validate.ts`, built in commit e569f7cc.
 
 ## R503.2
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/integrity.ts`, built in commit e569f7cc.
 
 ## R503.3
-
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/entries.ts`, built in commit f62370c7.
 
@@ -6511,16 +6434,13 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 ## R504.1
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/validate.ts`, built in commit e569f7cc.
 
 ## R504.2
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/integrity.ts`, built in commit e569f7cc.
 
 ## R504.3
-
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/entries.ts`, built in commit f62370c7.
 
@@ -6554,16 +6474,13 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 ## R507.1
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/validate.ts`, built in commit e569f7cc.
 
 ## R507.2
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/integrity.ts`, built in commit e569f7cc.
 
 ## R507.3
-
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/resolve.ts`, built in commit f62370c7.
 
@@ -6577,16 +6494,13 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 ## R508.1
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/validate.ts`, built in commit e569f7cc.
 
 ## R509.1
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/validate.ts`, built in commit e569f7cc.
 
 ## R509.2
-
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/integrity.ts`, built in commit e569f7cc.
 
@@ -6604,11 +6518,9 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 ## R510.1
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/resolve.ts`, built in commit f62370c7.
 
 ## R510.2
-
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/reference.ts`, built in commit f62370c7.
 
@@ -6625,7 +6537,6 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-entry.ts`, built in commit e6683e3c.
 
 ## R514.1
-
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/resolve.ts`, built in commit f62370c7.
 
@@ -6647,7 +6558,6 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 ## R517.1
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/resolve.ts`, built in commit f62370c7.
 
 ## R517.2
@@ -6656,11 +6566,9 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 ## R518.1
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/integrity.ts`, built in commit e569f7cc.
 
 ## R518.2
-
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement.ts`, built in commit 585723bd.
 
@@ -6726,11 +6634,9 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 ## R528.1
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/resolve.ts`, built in commit f62370c7.
 
 ## R528.2
-
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/reference.ts`, built in commit f62370c7.
 
@@ -6744,7 +6650,6 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 ## R530.1
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/reference.ts`, built in commit f62370c7.
 
 ## R530.2
@@ -6753,21 +6658,17 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 ## R531.1
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/resolve.ts`, built in commit f62370c7.
 
 ## R531.2
-
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/reference.ts`, built in commit f62370c7.
 
 ## R532.1
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/resolve.ts`, built in commit f62370c7.
 
 ## R532.2
-
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/labels.ts`, built in commit f62370c7.
 
@@ -6781,11 +6682,9 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 ## R533.1
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/resolve.ts`, built in commit f62370c7.
 
 ## R533.2
-
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/labels.ts`, built in commit f62370c7.
 
@@ -6795,11 +6694,9 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 ## R534.1
 
-
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/resolve.ts`, built in commit f62370c7.
 
 ## R534.2
-
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/labels.ts`, built in commit f62370c7.
 
@@ -6881,6 +6778,8 @@ Agent-settled (induced), cyber-sdd#304 F79: UC30.15 is the path R543 refuses on.
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#304 F70; removed sdd.from cyber-sdd#304 F79; removed sdd.from cyber-sdd#304 F86; added sdd.decided-by cyber-sdd#304 F70; added sdd.decided-by cyber-sdd#304 F79; added sdd.decided-by cyber-sdd#304 F86.
 
+Council 2026-12-20, cyber-sdd#304 Q28 O52: the files in a design spec's folder that are not Markdown move along with it, each path that names one rewritten as for a spec file (R436), replacing the refusal this statement held. The files of nested design specs are among them and move with the folder as R415 says. Closes Q345. Updated through the command: state induced to approved; text; added sdd.decided-by cyber-sdd#304 Q28; added sdd.decided-by cyber-sdd#304 O52.
+
 ## R535.1
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-update.ts`, built in units 7b–7k.
@@ -6956,6 +6855,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Update
 Agent-settled (induced), cyber-sdd#304 F79 (cold judge on commit 063dfa19): R543's refusal had only the bare use case UC30 to cite; this extension is its path from the trigger.
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#304 F79; added sdd.decided-by cyber-sdd#304 F79.
+
+Council 2026-12-20, cyber-sdd#304 Q28 O52: the files in a design spec's folder that are not Markdown move along with it, each path that names one rewritten as for a spec file (R436), replacing the refusal this statement held. The files of nested design specs are among them and move with the folder as R415 says. Closes Q345. Updated through the command: state induced to approved; text; added sdd.decided-by cyber-sdd#304 Q28; added sdd.decided-by cyber-sdd#304 O52.
 
 ## UC30.16
 
@@ -7038,3 +6939,13 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Update
 ## Spec integrity
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q153 O379; removed sdd.from Council 2026-12-18; removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q149 O370; removed sdd.from cyber-sdd#289 Q150; removed sdd.from cyber-sdd#289 Q152 O378; added sdd.decided-by cyber-sdd#289 Q153; added sdd.decided-by cyber-sdd#289 O379; added sdd.decided-by Council 2026-12-18; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q149; added sdd.decided-by cyber-sdd#289 O370; added sdd.decided-by cyber-sdd#289 Q150; added sdd.decided-by cyber-sdd#289 Q152; added sdd.decided-by cyber-sdd#289 O378.
+
+## UC27.12
+
+Council 2026-12-20, cyber-sdd#304 Q26 O46: removing the project's root design spec is always refused, naming it, as a move of it is (R417). Closes Q343.
+
+Updated through the command: text.
+
+## R545
+
+Council 2026-12-20, cyber-sdd#304 Q26 O46: the command that removes a spec file always refuses the project's root design spec and names it, as R417 does for a move. Closes Q343.

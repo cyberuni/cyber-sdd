@@ -606,6 +606,10 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from evidence#F5; removed sdd.from ../../.research/deterministic-extraction/evidence.md F5; imports entry evidence.
 
+Council 2026-12-20, CQ4 O65 and cyber-sdd#304 Q27: a list statement is written with its ID in bold, `- **<ID>** (<state>) <text>`, and a use case's heading the same, `### **UC<n>** (<state>) — ...`; the bold leading label declares the item (spec-integrity R532), so the annotation drops its `id` key. A line with no ID keeps an annotation of the same keys. Existing statements are rewritten in this form by a migration after the build. Updated through the command: text; added sdd.decided-by Council 2026-12-20 CQ4; added sdd.decided-by Council 2026-12-20 O65; added sdd.decided-by cyber-sdd#304 Q27.
+
+Correction: the Council's choice of the statement form is CQ4 O68, not O65 (O65 is the key tie-break of spec-integrity R498). Updated through the command: added sdd.decided-by Council 2026-12-20 O68; removed sdd.decided-by Council 2026-12-20 O65.
+
 ## R200
 
 Record before 2026-12-18: (directed, agent choice accepted, Q135 D15; serves R191; from UC*, G8, A4)
@@ -630,11 +634,19 @@ Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q64 O178, revise
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q64 O178; removed sdd.from cyber-sdd#289 Q89 O222; removed sdd.from cyber-sdd#289 J350; removed sdd.from cyber-sdd#289 Q123 O311; removed sdd.from cyber-sdd#289 J358; added sdd.decided-by cyber-sdd#289 Q64; added sdd.decided-by cyber-sdd#289 O178; added sdd.decided-by cyber-sdd#289 Q89; added sdd.decided-by cyber-sdd#289 O222; added sdd.decided-by cyber-sdd#289 J350; added sdd.decided-by cyber-sdd#289 Q123; added sdd.decided-by cyber-sdd#289 O311; added sdd.decided-by cyber-sdd#289 J358.
 
+Council 2026-12-20, CQ4 O65 and cyber-sdd#304 Q27: the annotation carries no `id` key, because the bold leading label of the line or heading declares the item (R199, spec-integrity R532). Updated through the command: text; added sdd.decided-by Council 2026-12-20 CQ4; added sdd.decided-by Council 2026-12-20 O65; added sdd.decided-by cyber-sdd#304 Q27.
+
+Correction: the Council's choice of the statement form is CQ4 O68, not O65 (O65 is the key tie-break of spec-integrity R498). Updated through the command: added sdd.decided-by Council 2026-12-20 O68; removed sdd.decided-by Council 2026-12-20 O65.
+
 ## R281
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 P25; serves R199; from UC*, G8, A4)
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 P25; added sdd.decided-by cyber-sdd#289 P25.
+
+Council 2026-12-20, CQ4 O65 and cyber-sdd#304 Q27: the annotation carries no `id` key, because the bold leading label of the line or heading declares the item (R199, spec-integrity R532). Updated through the command: text; added sdd.decided-by Council 2026-12-20 CQ4; added sdd.decided-by Council 2026-12-20 O65.
+
+Correction: the Council's choice of the statement form is CQ4 O68, not O65 (O65 is the key tie-break of spec-integrity R498). Updated through the command: added sdd.decided-by Council 2026-12-20 O68; removed sdd.decided-by Council 2026-12-20 O65.
 
 ## R289
 

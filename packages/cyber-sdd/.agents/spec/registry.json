@@ -3782,6 +3782,16 @@
 							"list": "sdd.decided-by",
 							"item": "cyber-sdd#289 {Q64, O178, Q65, O189, Q86, O216, Q89, O222, J337, Q117, O303, J347, Q123, O311, J355, J366, Q133, O334, Q74, O203, Q135, O338}",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-20 {CQ4, O68}",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "cyber-sdd#304 Q27",
+							"resolved": []
 						}
 					]
 				},
@@ -6238,6 +6248,16 @@
 							"list": "sdd.decided-by",
 							"item": "cyber-sdd#289 {Q64, O178, Q89, O222, J350, Q123, O311, J358}",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-20 {CQ4, O68}",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "cyber-sdd#304 Q27",
+							"resolved": []
 						}
 					]
 				},
@@ -6272,6 +6292,11 @@
 						{
 							"list": "sdd.decided-by",
 							"item": "cyber-sdd#289 P25",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-20 {CQ4, O68}",
 							"resolved": []
 						}
 					]
@@ -17080,6 +17105,11 @@
 							"list": "sdd.decided-by",
 							"item": "cyber-sdd#304 {Q4, O9, Q21}",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-20 {CQ4, O65}",
+							"resolved": []
 						}
 					]
 				},
@@ -18601,12 +18631,17 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "cyber-sdd#304 {Q5, O18, Q7, O19, Q8, O22, F31, F32, Q11, O30, Q12, O32, F39, Q13, O34, F44, F51, Q16, P1}",
+							"item": "cyber-sdd#304 {Q5, O18, Q7, O19, Q8, O22, F31, F32, Q11, O30, Q12, O32, F39, Q13, O34, F44, F51, Q16, P1, Q27}",
 							"resolved": []
 						},
 						{
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-20",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-20 {O68, CQ4}",
 							"resolved": []
 						}
 					]
@@ -19244,7 +19279,44 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "cyber-sdd#304 {F70, F79, F86}",
+							"item": "cyber-sdd#304 {F70, F79, F86, Q28, O52}",
+							"resolved": []
+						}
+					]
+				},
+				"R545": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC27.12",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#UC27.12"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "R417",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R417"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "G18",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#G18"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "G22",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#G22"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "cyber-sdd#304 {Q26, O46}",
 							"resolved": []
 						}
 					]
@@ -23444,6 +23516,36 @@
 						}
 					]
 				},
+				"UC27.12": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "G18",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#G18"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "G22",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#G22"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "R417",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R417"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "cyber-sdd#304 {Q26, O46}",
+							"resolved": []
+						}
+					]
+				},
 				"UC29": {
 					"references": [
 						{
@@ -24031,7 +24133,7 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "cyber-sdd#304 F79",
+							"item": "cyber-sdd#304 {F79, Q28, O52}",
 							"resolved": []
 						}
 					]
@@ -25022,6 +25124,7 @@
 				"R489",
 				"R511",
 				"R516",
+				"R544",
 				"UC20.10",
 				"UC20.11",
 				"UC21.7",

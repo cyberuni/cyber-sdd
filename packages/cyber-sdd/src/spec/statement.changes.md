@@ -26,6 +26,8 @@ Record before 2026-12-18: (induced, from parent K2, R279, cyber-sdd#289 Q65 O189
 
 Record before 2026-12-18: (induced, from parent K5: an induced statement names its source, R280)
 
+Source: spec-integrity R501 (approved by the Council), unit 3 of its build: a decision the statement rests on, an item of `sdd.decided-by` (E29), is a source, so an induced statement resting only on a decision is not refused. The line and its test `E6` changed with it.
+
 ## E7
 
 Record before 2026-12-18: (induced, from parent R199, R279)
@@ -78,6 +80,8 @@ Record before 2026-12-18: (directed, the Council, cyber-sdd#289 P25, cyber-agent
 
 Record before 2026-12-18: (assumed, from parent R280)
 
+Source: spec-integrity R405, R406, R501, R502, unit 3 of its build: the keys `sdd.decided-by` (E29) and `sdd.removing` (E30) are added to those E19 allows; a mistyped key is still refused.
+
 ## E20
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q68 O188, parent R284, revised by the agent, cyber-sdd#289 round 6 J264)
@@ -115,3 +119,11 @@ Placed by the agent, induced from `src/spec/statement.ts`, `parseStatement`, at 
 ## E28
 
 Source: spec-integrity R481 (approved by the Council), unit 1 of its build: the resolver reads the keyed reference model, additively. Induced from `src/spec/statement.ts`, with its test `E28`.
+
+## E29
+
+Source: spec-integrity R501, R502, R512, R518 (approved by the Council), unit 3 of its build: the statement form takes `sdd.decided-by`. Induced from `src/spec/statement.ts`, with its tests `E29`. The key is written after `sdd.from`, as the realization's note says (`realization.md`, the `sdd.decided-by` note). The check of an item is `validate.spec.md` E35.
+
+## E30
+
+Source: spec-integrity R405, R406, R411 (approved by the Council), unit 3 of its build: the statement form takes `sdd.removing`. Induced from `src/spec/statement.ts`, with its tests `E30`. The criteria give the mark's name and say it is not a state, and give no form for its value; the reader keeps one value as written, as for `sdd.why`, and refuses an empty one, so the form fixes no value the Council has not set. The command that sets and clears the mark is a later unit's.

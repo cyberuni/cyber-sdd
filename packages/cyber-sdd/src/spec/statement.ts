@@ -30,7 +30,7 @@ export const isSettled = (s: string): boolean => s === 'approved' || s === 'dire
 export const FIELDS = ['Trigger', 'Entry node', 'Entry points', 'Inputs', 'Success', 'Extensions'] as const
 
 /** The keys an annotation may hold (parent R280, E19), in the order they are written. */
-const KEYS = ['id', 'sdd.from', 'sdd.serves', 'sdd.why'] as const
+const KEYS = ['id', 'sdd.from', 'sdd.decided-by', 'sdd.serves', 'sdd.why', 'sdd.removing'] as const
 
 /** The line that opts a file without front matter into `ail`, before its first heading (parent R284, E20). */
 export const OPT_IN = '<!-- ail 1.0 -->'
@@ -55,12 +55,19 @@ type Reason =
 	| 'key-twice'
 	| 'no-opt-in'
 
-/** The values of an annotation: `id` and `sdd.why` one value each, `sdd.from` and `sdd.serves` lists (E16, E17). */
+/**
+ * The values of an annotation: `id`, `sdd.why`, and `sdd.removing` one value each, `sdd.from`, `sdd.decided-by`, and
+ * `sdd.serves` lists (E16, E17, E29, E30).
+ */
 export interface Annotation {
 	id?: string
 	from: string[]
+	/** The decisions the statement rests on (spec-integrity R501, E29). */
+	decidedBy: string[]
 	serves: string[]
 	why?: string
+	/** The mark of a statement to be removed (spec-integrity R406, E30); its value is kept as written. */
+	removing?: string
 }
 
 export type Parsed =
@@ -75,8 +82,10 @@ export type Parsed =
 			state: string
 			text: string
 			from: string[]
+			decidedBy: string[]
 			serves: string[]
 			why?: string
+			removing?: string
 	  }
 	| { ok: false; id: string; reason: Reason; message: string }
 
@@ -222,7 +231,7 @@ export function readAnnotation(line: string): AnnotationRead {
 	const m = /^<!--\s*ail(?:\s+(.*?))?\s*-->$/.exec(line.trim())
 	if (!m) return { ok: false, reason: 'bad-annotation', message: `not an ail annotation: ${line.trim()}` }
 	const body = (m[1] ?? '').trim()
-	const out: Annotation = { from: [], serves: [] }
+	const out: Annotation = { from: [], decidedBy: [], serves: [] }
 	const keys: string[] = []
 	if (body === '') return { ok: true, annotation: out, keys }
 	for (const [n, part] of body.split(';').entries()) {
@@ -250,7 +259,9 @@ export function readAnnotation(line: string): AnnotationRead {
 		keys.push(key)
 		if (key === 'id') out.id = items.join(', ')
 		else if (key === 'sdd.from') out.from = items
+		else if (key === 'sdd.decided-by') out.decidedBy = items
 		else if (key === 'sdd.serves') out.serves = items
+		else if (key === 'sdd.removing') out.removing = items.join(', ')
 		else out.why = items.join(', ')
 	}
 	return { ok: true, annotation: out, keys }
@@ -282,8 +293,10 @@ export function writeAnnotation(a: Partial<Annotation>): string {
 	}
 	one('id', a.id)
 	list('sdd.from', a.from)
+	list('sdd.decided-by', a.decidedBy)
 	list('sdd.serves', a.serves)
 	one('sdd.why', a.why)
+	one('sdd.removing', a.removing)
 	return parts.length === 0 ? '<!-- ail -->' : `<!-- ail ${parts.join('; ')} -->`
 }
 
@@ -364,17 +377,19 @@ export function parseStatement(line: string, annotation?: string): Parsed {
 				? `${label} is a field bullet, and its annotation has no id`
 				: 'a line with a state and no ID has no id in its annotation',
 		)
-	const { from, serves, why } = a.annotation
-	if (state === 'induced' && from.length === 0)
-		return bad('induced-no-source', `${label} is induced and names no source in sdd.from`)
+	const { from, decidedBy, serves, why, removing } = a.annotation
+	if (state === 'induced' && from.length === 0 && decidedBy.length === 0)
+		return bad('induced-no-source', `${label} is induced and names no source in sdd.from or sdd.decided-by`)
 	return {
 		ok: true,
 		...(id !== undefined ? { id } : f ? { field: label } : { bare: true as const }),
 		state,
 		text,
 		from,
+		decidedBy,
 		serves,
 		...(why !== undefined ? { why } : {}),
+		...(removing !== undefined ? { removing } : {}),
 	}
 }
 

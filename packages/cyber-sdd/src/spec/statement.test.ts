@@ -50,6 +50,7 @@ describe('statement lines and their annotations (R199)', () => {
 			state: 'induced',
 			text: 'the text of it.',
 			from: ['UC1', 'parent K2'],
+			decidedBy: [],
 			serves: [],
 		})
 		expect(ok('  - UC1.1 (assumed) an extension', '<!-- ail id: UC1.1 -->')).toMatchObject({ id: 'UC1.1' })
@@ -76,6 +77,11 @@ describe('statement lines and their annotations (R199)', () => {
 		expect(reason('- R1 (induced) text', '<!-- ail id: R1 -->')).toBe('induced-no-source')
 		expect(reason('- R1 (induced) text', '<!-- ail id: R1; sdd.serves: G1 -->')).toBe('induced-no-source')
 		expect(reason('- R1 (induced) text', '<!-- ail id: R1; sdd.from: R2 -->')).toBe('ok')
+	})
+	it('E6: an induced statement whose only source is a sdd.decided-by item is not refused (spec-integrity R501)', () => {
+		expect(reason('- R1 (induced) text', '<!-- ail id: R1; sdd.decided-by: cyber-sdd#289 Q1 -->')).toBe('ok')
+		expect(reason('- R1 (induced) text', '<!-- ail id: R1; sdd.removing: yes -->')).toBe('induced-no-source')
+		expect(reason('### UC1 (induced) — T (A1)', '<!-- ail id: UC1; sdd.decided-by: Council 2026-12-19 -->')).toBe('ok')
 	})
 	it('E6: a use case heading that is induced names its sources in sdd.from like any induced statement (K5)', () => {
 		expect(reason('### UC1 (induced) — Title (A1)', '<!-- ail id: UC1 -->')).toBe('induced-no-source')
@@ -226,8 +232,8 @@ describe('statement lines and their annotations (R199)', () => {
 		expect(reason('- R1 (assumed) text', '<!-- ail oops -->')).toBe('bad-annotation')
 		expect(reason('- R1 (assumed) text', '<!-- ail oops; id: R1 -->')).toBe('bad-annotation')
 	})
-	it('E19: a key that is not id, sdd.from, sdd.serves, or sdd.why is refused', () => {
-		for (const key of ['sdd.state', 'sdd.history', 'from', 'depends'])
+	it('E19: a key that is not id, sdd.from, sdd.decided-by, sdd.serves, sdd.why, or sdd.removing is refused', () => {
+		for (const key of ['sdd.state', 'sdd.history', 'from', 'depends', 'sdd.decided', 'sdd.remove'])
 			expect(reason('- R1 (approved) text', `<!-- ail id: R1; ${key}: x -->`)).toBe('unknown-key')
 	})
 	it('E20: a file with a statement and no ail opt-in is reported once, and fails', () => {
@@ -287,6 +293,7 @@ describe('statement lines and their annotations (R199)', () => {
 			state: 'approved',
 			text: 'the Council asks',
 			from: [],
+			decidedBy: [],
 			serves: ['G1'],
 		})
 		expect(ok('- Entry points (directed) skill', '<!-- ail sdd.from: R227 -->')).toMatchObject({ from: ['R227'] })
@@ -367,6 +374,46 @@ describe('a braced item holds commas (spec-integrity R481)', () => {
 		expect(readAnnotation(line)).toMatchObject({ ok: true, annotation: { from: ['spec#{R195, R286}', 'Q1'] } })
 		expect(() => writeAnnotation({ from: ['a, b'] })).toThrow()
 		expect(() => writeAnnotation({ from: ['spec#{R1, R2'] })).toThrow()
+	})
+})
+
+describe('sdd.decided-by and sdd.removing (spec-integrity R501, R502, R405, R406)', () => {
+	it('E29: sdd.decided-by reads as a list with a braced item whole, and writes after sdd.from', () => {
+		const line =
+			'<!-- ail id: R1; sdd.from: R2; sdd.decided-by: cyber-sdd#289 {Q97, O245}, Council 2026-12-08, research#D8; sdd.serves: G1 -->'
+		const p = ok('- R1 (approved) text', line)
+		expect(p).toMatchObject({
+			from: ['R2'],
+			decidedBy: ['cyber-sdd#289 {Q97, O245}', 'Council 2026-12-08', 'research#D8'],
+			serves: ['G1'],
+		})
+		expect(writeAnnotation({ id: 'R1', serves: ['G1'], decidedBy: p.decidedBy, from: ['R2'] })).toBe(line)
+		expect(ok('- R1 (approved) text', '<!-- ail id: R1 -->')).toMatchObject({ decidedBy: [] })
+		expect(writeAnnotation({ id: 'R1' })).toBe('<!-- ail id: R1 -->')
+	})
+	it('E29: an empty value, a semicolon, an empty item, a comma outside braces, or an unbalanced brace is refused', () => {
+		expect(reason('- R1 (approved) text', '<!-- ail id: R1; sdd.decided-by: -->')).toBe('empty-value')
+		expect(reason('- R1 (approved) text', '<!-- ail id: R1; sdd.decided-by: a#1; sdd.decided-by: b#2 -->')).toBe(
+			'key-twice',
+		)
+		expect(reason('- R1 (approved) text', '<!-- ail id: R1; sdd.decided-by: a#1; b#2 -->')).toBe('semicolon')
+		expect(() => writeAnnotation({ decidedBy: ['a#1; b#2'] })).toThrow()
+		expect(() => writeAnnotation({ decidedBy: [''] })).toThrow()
+		expect(() => writeAnnotation({ decidedBy: ['a#1 {Q1, Q2'] })).toThrow()
+		expect(() => writeAnnotation({ decidedBy: ['a#1, b#2'] })).toThrow()
+		expect(writeAnnotation({ decidedBy: ['a#1 {Q1, Q2}'] })).toBe('<!-- ail sdd.decided-by: a#1 {Q1, Q2} -->')
+	})
+	it('E30: sdd.removing reads as one value, keeps the state, and writes last', () => {
+		const line = '<!-- ail id: R1; sdd.from: R2; sdd.why: w; sdd.removing: marked -->'
+		const p = ok('- R1 (approved) text', line)
+		expect(p).toMatchObject({ state: 'approved', removing: 'marked', why: 'w' })
+		expect(writeAnnotation({ removing: 'marked', why: 'w', from: ['R2'], id: 'R1' })).toBe(line)
+		expect(ok('- R1 (approved) text', '<!-- ail id: R1 -->')).not.toHaveProperty('removing')
+	})
+	it('E30: sdd.removing is allowed on a field bullet and a line with a state and no ID, and an empty value is refused', () => {
+		expect(ok('- Success (approved) text', '<!-- ail sdd.removing: marked -->')).toMatchObject({ removing: 'marked' })
+		expect(ok('(approved) text', '<!-- ail sdd.removing: marked -->')).toMatchObject({ removing: 'marked' })
+		expect(reason('- R1 (approved) text', '<!-- ail id: R1; sdd.removing: -->')).toBe('empty-value')
 	})
 })
 

@@ -145,3 +145,7 @@ Record before 2026-12-18: (directed, the Council 2026-12-18, cyber-sdd#289 Q113 
 ## E34
 
 Source: spec-integrity R341, R435, R445 (approved by the Council), unit 1 of its build: the resolver reads the keyed reference model, additively. Induced from `src/spec/validate.ts`, with its test `E34`.
+
+## E35
+
+Source: spec-integrity R501, R508 (approved by the Council), unit 3 of its build: V2 checks each `sdd.decided-by` item through the shared resolver with the `decided-by` reading. Induced from `src/spec/validate.ts`, with its test `E35`.

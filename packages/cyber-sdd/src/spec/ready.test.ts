@@ -122,6 +122,21 @@ describe('spec readiness (ready.spec.md)', () => {
 	it('E7: a section the spec does not have is an error', () => {
 		expect(() => readiness(spec(), { sections: ['Nope'] })).toThrow(/no section Nope/)
 	})
+	it('E10: a statement marked sdd.removing makes the spec not ready, naming it, whatever the sections (spec-integrity R411)', () => {
+		const marked = spec((s) => s.replace('  <!-- ail id: R1 -->', '  <!-- ail id: R1; sdd.removing: marked -->'))
+		for (const opts of [{}, { sections: ['Goals'] }]) {
+			const r = readiness(marked, opts)
+			expect(r.ready).toBe(false)
+			expect(r.reasons).toContainEqual(
+				expect.objectContaining({
+					check: 'removing',
+					line: expect.any(Number),
+					message: expect.stringContaining('R1'),
+				}),
+			)
+		}
+		expect(readiness(spec(), {}).ready).toBe(true)
+	})
 	it('E9: the script grades nothing a reader grades, and carries no judge: its result has no judge pass', () => {
 		const r = readiness(spec())
 		expect(r.ready).toBe(true)

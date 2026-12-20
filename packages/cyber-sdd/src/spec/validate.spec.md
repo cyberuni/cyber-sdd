@@ -72,6 +72,7 @@ flowchart TD
   V -->|E32: a statement with no entry, an entry naming no statement, or a heading twice| rk[Each fails V2, naming the ID and the record file]
   V -->|E33: an item of sdd.from or sdd.serves that does not resolve| rs[Fails V2, naming the item]
   V -->|E34: an item written through a key or a relative path| kp34[Resolves as the resolver reads it]
+  V -->|E35: an sdd.decided-by item that is not valid| db35[Fails V2, naming the item and why]
 ```
 
 - E1 (induced) a spec has one H1 title, followed (for a standalone or parent spec) by a one-sentence
@@ -180,3 +181,5 @@ flowchart TD
   <!-- ail id: E33; sdd.from: cyber-sdd#289 Q113 O285, parent R295 -->
 - E34 (induced) V2 resolves an item of `sdd.from` or `sdd.serves` the way the resolver does, so a spec that declares `imports:` and cites `spec#R1`, or a file by a path written from its folder, passes.
   <!-- ail id: E34; sdd.from: src/spec/validate.ts, ../../.agents/spec/spec-integrity/README.md#R341, ../../.agents/spec/spec-integrity/README.md#R435, ../../.agents/spec/spec-integrity/README.md#R445 -->
+- E35 (induced) V2 resolves every item of every `sdd.decided-by` of the spec with the resolver's `decided-by` reading: an issue or pull request source with its labels, or a Council date, is valid by its shape; a `<key>#<number>` source, or a decision recorded in a file, `research#D8`, resolves only through a key the spec's `sources:` declares, so a bare ID, a bare key, an `imports:`-only key, or a key the spec does not declare fails V2, naming the statement, the item, and why; nothing is fetched.
+  <!-- ail id: E35; sdd.from: src/spec/validate.ts, ../../.agents/spec/spec-integrity/README.md#{R501, R508} -->

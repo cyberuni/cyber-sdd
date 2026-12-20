@@ -737,6 +737,32 @@ describe('statements, their annotations, and the record file (parent R199, R292)
 		expect(messages(kid('other#R1'), 'V2')?.[0]).toContain('other is no key')
 		expect(messages(kid('../../src/x.spec.md#E9'), 'V2')?.[0]).toContain('E9 is no item')
 	})
+	it('E35: a sdd.decided-by item resolves only through a sources: key, and one that does not fails V2 with the reason (spec-integrity R508)', () => {
+		spec()
+		put('package.json', '{}\n')
+		put('dossier/evidence.md', '---\nmetadata:\n  ail: "1.0"\n---\n\n- **D8** a decision\n')
+		const kid = (
+			cites: string,
+			records = 'sources:\n  research: ../../dossier/evidence.md\n  repo: https://github.com/o/r\n',
+		) =>
+			spec(
+				(s) =>
+					`---\nimports:\n  spec: ../README.md\n${records}metadata:\n  ail: "1.0"\n---\n${s.replace('  <!-- ail id: R2 -->', `  <!-- ail id: R2; sdd.decided-by: ${cites} -->`)}`,
+				'archive/kid/README.md',
+			)
+		const good = kid('research#D8, repo#12 {Q1, O2}, repo#289 F54, Council 2026-12-19 Q3')
+		expect(messages(good, 'V2')).toEqual([])
+		expect(status(good, 'V2')?.status).toBe('pass')
+		const bare = messages(kid('D8'), 'V2')
+		expect(bare).toHaveLength(1)
+		expect(bare?.[0]).toMatch(/^R2: the sdd\.decided-by item "D8" is not valid: /)
+		const imp = messages(kid('spec#R1'), 'V2')
+		expect(imp?.[0]).toContain('the sdd.decided-by item "spec#R1" is not valid')
+		expect(imp?.[0]).toContain('sources:')
+		expect(messages(kid('research'), 'V2')?.[0]).toContain('"research" is not valid')
+		expect(messages(kid('research#D9'), 'V2')?.[0]).toContain('"research#D9" is not valid')
+		expect(status(kid('research#D8', ''), 'V2')?.status).toBe('fail')
+	})
 	it('E30: a statement the form refuses is a finding of V2 with the form reason', () => {
 		const old = spec((s) =>
 			s.replace(

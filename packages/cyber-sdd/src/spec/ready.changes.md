@@ -49,3 +49,7 @@ Record before 2026-12-18: (directed, the Council 2026-12-09, Q233, "assumed is n
 ## E9
 
 Record before 2026-12-18: (directed, the Council 2026-12-13, Q214 O11, parent K14, R247)
+
+## E10
+
+Source: spec-integrity R411 (approved by the Council), unit 3 of its build: the readiness check reports a design spec that holds a statement marked `sdd.removing` not ready and names each. Induced from `src/spec/ready.ts`, with its test `E10`. The registry's mark, which R411 also names, is a later unit's (the registry, unit 5).

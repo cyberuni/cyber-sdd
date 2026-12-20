@@ -369,6 +369,15 @@ function v2(s: Spec, fam: Spec[]): Check {
 					message: `${p.id ?? p.field ?? 'the line'}: the item "${item}" does not resolve: ${why}`,
 				})
 		}
+		// R508: each sdd.decided-by item is valid by its shape, through a key the file's sources: declares, or resolves.
+		for (const item of p.decidedBy) {
+			const r = resolver.resolveItem(item, s.file, 'decided-by')
+			if (!r.ok)
+				f.push({
+					line: i + 1,
+					message: `${p.id ?? p.field ?? 'the line'}: the sdd.decided-by item "${item}" is not valid: ${r.why}`,
+				})
+		}
 	})
 	f.push(...records(s.file))
 	const seen = new Map<string, Defined>()

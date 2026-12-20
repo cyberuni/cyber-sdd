@@ -56,7 +56,7 @@ flowchart TD
   S -->|E2: a word that is not a state| rej[Refused with its reason]
   S -->|E3: retired in place of a state| rej
   S -->|E5: words in sdd.why that name a state| ok
-  S -->|E6: induced with no sdd.from| rej
+  S -->|E6: induced with no source in sdd.from or sdd.decided-by| rej
   S -->|E7: no state, an unclosed parenthesis, or no text| rej
   S -->|E8: the state followed by a semicolon, a colon, or words| rej
   S -->|E13: the old form, a comma and sources after the state| rej
@@ -67,7 +67,7 @@ flowchart TD
   S -->|E16: sdd.from and sdd.serves| lst[Each read as a list]
   S -->|E17: sdd.why and id| one[Each read as one value]
   S -->|E18: a semicolon inside a value| rej
-  S -->|E19: a key that is not id, sdd.from, sdd.serves, or sdd.why| rej
+  S -->|E19: a key that is not id, sdd.from, sdd.decided-by, sdd.serves, sdd.why, or sdd.removing| rej
   S -->|E22: sdd.why on any state| ok
   S -->|E23: a line that opens with its state and holds no ID| bare[Read with no id key]
   S -->|E24: a use-case heading with its state| hd[Read with its id]
@@ -85,6 +85,9 @@ flowchart TD
   L -->|E20: a file with a statement and no ail opt-in| rep
   L -->|E20: a file with a statement and no ail opt-in| code
   S -->|E28: a braced item| br28[Kept as one item]
+  S -->|E29: sdd.decided-by| db29[Read as a list, written after sdd.from]
+  S -->|E30: sdd.removing| rm30[Read as one marker value, the state kept]
+  S -->|E6: induced with no sdd.from and no sdd.decided-by| rej
 ```
 
 - E1 (induced) a statement is a list item `- <ID> (<state>) <text>` followed by an
@@ -99,8 +102,8 @@ flowchart TD
 - E5 (induced) a state is written once, after the
   ID; the words of a `sdd.why` are never read as a state.
   <!-- ail id: E5; sdd.from: parent K2, parent R279, cyber-sdd#289 Q65 O189; sdd.why: the state is written only after the ID, revised by the agent, cyber-sdd#289 round 6 J261 -->
-- E6 (induced) an induced statement with no `sdd.from` is refused, a use case heading (E24) that is induced among them (parent K5).
-  <!-- ail id: E6; sdd.from: parent K5; sdd.why: an induced statement names its source, R280 -->
+- E6 (induced) an induced statement with no source, neither an item of `sdd.from` nor one of `sdd.decided-by` (E29), is refused, a use case heading (E24) that is induced among them (parent K5).
+  <!-- ail id: E6; sdd.from: parent K5, ../../.agents/spec/spec-integrity/README.md#R501; sdd.why: an induced statement names its source, R280; a decision the statement rests on is one -->
 - E7 (induced) a line with no parenthesized state after its ID, a parenthesis never closed, or no text
   after it is refused; so is an extension written `- UC<n>.<m>: <text>`, with a colon where its state belongs (parent R199).
   <!-- ail id: E7; sdd.from: parent R199, parent R279 -->
@@ -141,9 +144,9 @@ flowchart TD
 - E18 (directed) a value never contains a semicolon: `ail` 2.29.0 silently drops an annotation with one in a value, so the
   reader refuses a value that holds one, and `lint` reports it.
   <!-- ail id: E18; sdd.from: cyber-sdd#289 P25, cyber-agentkit#737, parent R289 -->
-- E19 (assumed) a key of the annotation other than `id`, `sdd.from`, `sdd.serves`, and `sdd.why` is refused, so a mistyped key never
+- E19 (assumed) a key of the annotation other than `id`, `sdd.from`, `sdd.decided-by`, `sdd.serves`, `sdd.why`, and `sdd.removing` is refused, so a mistyped key never
   reads as no sources; this includes `sdd.state` and any key for history or quotes, which are in the record (parent R292).
-  <!-- ail id: E19; sdd.from: parent R280 -->
+  <!-- ail id: E19; sdd.from: parent R280, ../../.agents/spec/spec-integrity/README.md#{R405, R406, R501, R502} -->
 - E20 (directed) a file that holds a statement is opted in by `metadata.ail: "1.0"` in its front matter when it has front matter, and by `<!-- ail 1.0 -->` before its first heading when it has none (parent R284). In a file with front matter only the key opts it in: a leftover `<!-- ail 1.0 -->` comment, a `metadata.ail` of another value, and an unquoted `ail: 1.0`, which YAML reads as a number, do not (parent R301). A file that holds a statement and is not opted in is
   reported by `lint` once, and that fails the command as E11 does for a malformed line, since without it the annotations are not read as `ail`; the message names the form the file's front matter calls for.
   <!-- ail id: E20; sdd.from: cyber-sdd#289 Q68 O188, parent R284, cyber-sdd#289 J264, cyber-sdd#289 Q133 O334, parent R301 -->
@@ -164,3 +167,7 @@ flowchart TD
   <!-- ail id: E27; sdd.from: src/spec/statement.ts, parent R199 -->
 - E28 (induced) a comma inside braces does not separate items of `sdd.from` or `sdd.serves`, so `spec#{R195, R286}` is one item; writing accepts a braced item, and still refuses a comma outside braces and an unbalanced brace.
   <!-- ail id: E28; sdd.from: src/spec/statement.ts, ../../.agents/spec/spec-integrity/README.md#R481 -->
+- E29 (induced) `sdd.decided-by` is a list, read and written as `sdd.from` and `sdd.serves` are (E16, E28): the items separated by commas outside braces, each trimmed, kept in the order written, `cyber-sdd#289 {Q97, O245}` one item; it is written after `sdd.from` and before `sdd.serves`, and an annotation with no decisions has none; an empty value is refused as it is for every key, and writing refuses an item with a semicolon, an empty item, or a comma outside braces or an unbalanced brace. Whether an item is a valid decision is not this piece's: `validate.spec.md` E35 checks it.
+  <!-- ail id: E29; sdd.from: ../../.agents/spec/spec-integrity/README.md#{R501, R502, R512, R518}, ../../.agents/spec/spec-integrity/realization.md -->
+- E30 (induced) `sdd.removing` marks the statement to be removed and is not a state (E3): it holds one value, kept as written and written last, the statement keeps its state, and it is allowed on a statement, a use-case field bullet, and a line with a state and no ID; an empty value is refused. What the value says, and the command that sets and clears the mark, are not this piece's, and the readiness check reads the mark (`ready.spec.md` E10).
+  <!-- ail id: E30; sdd.from: ../../.agents/spec/spec-integrity/README.md#{R405, R406, R411}, ../../.agents/spec/spec-integrity/realization.md -->

@@ -132,7 +132,7 @@ Before reporting done, check each of these against the result. Report any that f
 - **C67.** For a request that changed no set, the run read the spec's readiness record with `rules.mjs stale --ready`
   first: with a standing record it sent `spec-controller` no Ready call and went to the lookup; with none it sent `Ready:`, ran
   the lookup only once `spec-controller` returned the spec ready, and otherwise gave the Council the reasons and ran no workflow.
-- **C2.** Every statement in a spec the run wrote has an ID, except the purpose, and exactly one of the five states (approved, directed, tentative, induced, assumed; none is retired), written as `- <ID> (<state>) <text>` with its sources in an `ail` annotation and its history in a record entry.
+- **C2.** Every statement in a spec the run wrote has an ID, except the purpose, and exactly one of the five states (approved, directed, tentative, induced, assumed; none is retired), written as `- **<ID>** (<state>) <text>` with its sources in an `ail` annotation and its history in a record entry.
 
 Each kind of intent has its own criteria at the end of its file: [create](references/create.md#done-when),
 [update](references/update.md#done-when), [deprecate](references/deprecate.md#done-when),

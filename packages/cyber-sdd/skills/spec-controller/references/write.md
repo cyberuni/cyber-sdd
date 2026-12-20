@@ -15,7 +15,7 @@ Put one capability in one folder: `README.md` holds the spec, its decision graph
 5. **Actors and goals.** A table of ID, actor, and goal (`A1.1`, `A1.2`, ...), one row per goal. Include people affected
    by the outcome who never invoke it; a missed use case usually hides there. Derive use cases from actors, never by
    walking the interface.
-6. **Use cases.** One per actor goal, each its own heading `### UCn — <title> (<actor IDs>)` with these labelled
+6. **Use cases.** One per actor goal, each its own heading `### **UCn** (<state>) — <title> (<actor IDs>)` with these labelled
    bullets, in this order: **Trigger**, **Entry node** (only when the spec has a Decision graph section: the graph node the trigger
    enters at), **Entry points** (grouped by surface, the primary delivery first and named as such), **Inputs**, **Success**, and **Extensions**, every path from the trigger that does not reach the goal, as
    `UCn.m` sub-bullets. A use case with no extensions says `extensions: none, <why>`. The use case states the goal and

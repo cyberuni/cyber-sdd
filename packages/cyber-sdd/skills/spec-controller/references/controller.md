@@ -104,8 +104,8 @@ When the call names a feature to deprecate or delete (`spec-controller.spec.md` 
 Receives the intent and references to the criteria above. Write each placed part as a statement with its ID and state,
 following the Write mode. Each statement cites where the words are in its `sdd.from` (a commit, an issue, or the session
 as `Council <date>`; see [Record entries](#record-entries)), and its record entry quotes the words that decided its state,
-such as "likely" or "must". Write each statement through the commands ([Writing through the commands](#writing-through-the-commands)): `create` gives it the next free ID and writes its line in the statement form `- <ID> (<state>) <text>`, its `ail` annotation
-`<!-- ail id: <ID>; sdd.from: <sources>; sdd.serves: <IDs>; sdd.why: <reason> -->` (parent R199, R280; `src/spec/statement.spec.md`), and its record entry of [Record entries](#record-entries) in the same change. Run `node <this skill's folder>/scripts/rules.mjs lint <the spec file>` on what you wrote: it lists each malformed
+such as "likely" or "must". Write each statement through the commands ([Writing through the commands](#writing-through-the-commands)): `create` gives it the next free ID and writes its line in the statement form `- **<ID>** (<state>) <text>`, its `ail` annotation
+`<!-- ail sdd.from: <sources>; sdd.serves: <IDs>; sdd.why: <reason> -->` (parent R199, R280; `src/spec/statement.spec.md`), and its record entry of [Record entries](#record-entries) in the same change. Run `node <this skill's folder>/scripts/rules.mjs lint <the spec file>` on what you wrote: it lists each malformed
 statement with its line (`src/spec/statement.spec.md`), and you fix each line this call wrote, through `update`; report any other malformed line without changing it. Return what you wrote, and return each cause and method the words named for `code-controller`, tentative, a cause even when you also wrote it under Causes. Only the session that talks with the
 Council writes approved, directed, or tentative statements; a subagent writes induced or assumed ones and returns the
 rest for the session.

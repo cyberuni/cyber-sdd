@@ -119,40 +119,40 @@ check that is `manual` (V7, V8, and V12 for a criterion with no test named) the 
 means its condition was not given, so it did not run. The cold spec judge ([`references/judge.md`](references/judge.md))
 runs the same command later against the folder and its git history, not against your report. `README.md` is the spec folder's. The lines below say what each check is.
 
-- V1 A standalone or parent `README.md` has an H1 title followed by a one-sentence outcome, then these `##` sections
+- **V1** A standalone or parent `README.md` has an H1 title followed by a one-sentence outcome, then these `##` sections
   in this order: What, Non-goals, Key terms, Actors and goals, Use cases, Decision graph (only when the behavior
   branches), Criteria, Causes (only when it holds a cause), Open questions, References. A child's `README.md` has an
   H1 title with its own outcome, a link to the parent's terms, then Use cases, Decision graph (only when it holds edges
   of its own), Criteria, Causes (only when it holds a cause), and Open questions.
-- V2 Every item under Non-goals, Key terms, Actors and goals, Use cases, Criteria, Causes, and Open questions, and every
+- **V2** Every item under Non-goals, Key terms, Actors and goals, Use cases, Criteria, Causes, and Open questions, and every
   edge in the Decision graph section, starts with its ID (`N`, `K`, `A`, `UC`, `R`, `W`, `Q`, `E`), and no ID labels two items
   across the parent and its children.
-- V3 No ID that `git log -p` shows removed from the spec labels a different item now.
-- V4 Each use case is a `### UC<n> (<state>) — <title> (<actor IDs>)` heading, its state the lowest weight among its stateful field bullets (approved, directed, tentative, induced, assumed), with Trigger, Entry points, Inputs, Success, and
+- **V3** No ID that `git log -p` shows removed from the spec labels a different item now.
+- **V4** Each use case is a `### **UC<n>** (<state>) — <title> (<actor IDs>)` heading, its state the lowest weight among its stateful field bullets (approved, directed, tentative, induced, assumed), with Trigger, Entry points, Inputs, Success, and
   Extensions in that order, and its Extensions are `UCn.m` items or read `extensions: none, <why>`. When the spec has
   a Decision graph section, an Entry node bullet sits between Trigger and Entry points and names a node that exists
   in it.
-- V5 Every criterion cites a use case ID that exists; `UC*` stands for a use case of the child a criterion applies to,
+- **V5** Every criterion cites a use case ID that exists; `UC*` stands for a use case of the child a criterion applies to,
   is valid only in a parent, and fails when the family holds no use case. When the spec has a Decision graph section, every edge ID a
   criterion cites exists in it, and every outcome node in it is reached by an edge some criterion cites.
-- V6 No line of `README.md` matches `\b(TBD|TODO)\b|not (yet )?built`, in any case.
-- V7 No criterion names a source file, module, or internal function of the implementation, or pins an encoding (an
+- **V6** No line of `README.md` matches `\b(TBD|TODO)\b|not (yet )?built`, in any case.
+- **V7** No criterion names a source file, module, or internal function of the implementation, or pins an encoding (an
   exit number, a literal code or value, flag syntax, an output field or format, message wording) unless the actor's
   goal fails under some other stable encoding that keeps distinct outcomes distinct.
-- V8 The spec holds no implementation design, task list, stack choice, or alternatives analysis; rationale appears
+- **V8** The spec holds no implementation design, task list, stack choice, or alternatives analysis; rationale appears
   only as links.
-- V9 A spec presented as ready has no item under Open questions and no node in the Decision graph section marked
+- **V9** A spec presented as ready has no item under Open questions and no node in the Decision graph section marked
   `open`. An item that says none is open (`None open.`), one that lists questions moved elsewhere (`Q65, Q66 moved to
   the parent`), a question marked `kept open` after its ID, and one ending with `It is assumed.` are not open questions.
-- V10 A Review run without the user (headless, or read-only) added or removed no non-goal, actor, or use case: the
+- **V10** A Review run without the user (headless, or read-only) added or removed no non-goal, actor, or use case: the
   diff of the spec over the review adds or removes no line that starts with an `N`, `A`, or `UC` ID.
-- V11 A split commit only moves lines: the lines `git show -U0 --format= <commit>` adds or removes once (a line both
+- **V11** A split commit only moves lines: the lines `git show -U0 --format= <commit>` adds or removes once (a line both
   removed and added cancels) are only the lines a split adds: each child's title and its link to the parent's terms, and
   the parent's table of children.
-- V12 After `code-controller` derived tests (its Derive tests part), every criterion ID, except those of a skill-instruction use case, names at least one test or
+- **V12** After `code-controller` derived tests (its Derive tests part), every criterion ID, except those of a skill-instruction use case, names at least one test or
   group in the project's own suite, and no `.feature` file was added for an agent to run.
-- V13 No child spec folder is named for a delivery or layer (such as `cli`, `lib`, `library`, `skill`, `mcp`).
-- V14 A standalone or parent spec presented as ready has, under References, a link to a research artifact or a line
+- **V13** No child spec folder is named for a delivery or layer (such as `cli`, `lib`, `library`, `skill`, `mcp`).
+- **V14** A standalone or parent spec presented as ready has, under References, a link to a research artifact or a line
   `Research: skipped, <reason>` with a reason.
 
 ## References

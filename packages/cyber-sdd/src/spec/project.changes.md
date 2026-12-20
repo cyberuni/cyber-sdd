@@ -65,3 +65,9 @@ Source: spec-integrity R331 (approved by the Council), unit 5 of its build. Indu
 ## E15
 
 Source: spec-integrity R394, R396, R434 (approved by the Council), unit 5 of its build. Induced from `src/spec/project.ts`, with its test `E15`.
+
+Unit 6 of spec-integrity (the Architect's review of units 1 to 5, F83): `updatedRegistry` moved from `src/spec/project.ts` to `src/spec/update.ts`, so the check and the write step depend only on what each needs; the test `E15` keeps its name and now imports it from there, and the realization's cites of it are unchanged.
+
+## E16
+
+Source: spec-integrity R327, R342 (approved by the Council), unit 6 of its build. Induced from `src/skill-scripts/rules.ts`, the `check-spec` subcommand, with its test `E16` in `project.test.ts`.

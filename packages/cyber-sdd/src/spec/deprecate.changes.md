@@ -45,3 +45,7 @@ Record before 2026-12-18: (assumed)
 ## E9
 
 Record before 2026-12-18: (assumed)
+
+## E10
+
+Source: spec-integrity R345, R397 (approved by the Council), unit 6 of its build. Induced from `src/spec/deprecate.ts`, which now writes through `src/spec/write.ts`, with its test `E10`.

@@ -91,6 +91,7 @@ flowchart TD
   M -->|E19: a use-case field bullet| fb[Rewritten with no id key]
   M -->|E20: an eval fixture spec, or a .diff fixture| fx[Migrated, or listed to fix by hand]
   M -->|E23: an unreadable file, or a write that fails partway| fl[Listed with nothing written, or every file restored]
+  M -->|E39: the write| wr[Through the write step, checked whole, with the registry, or refused and nothing written]
 ```
 
 - E1 (directed) the migration rewrites every statement line of every spec file under the root in one pass, the design specs, the
@@ -178,3 +179,5 @@ flowchart TD
   <!-- ail id: E37; sdd.from: `statement.spec.md` E12, cyber-sdd#289 F83 -->
 - E38 (induced) a rewritten line has no colon after its state: the old separator `- <ID> (<state>): <text>` becomes `- <ID> (<state>) <text>` (`statement.spec.md` E27), and a colon with nothing after it, which opens the list under a field bullet, stays.
   <!-- ail id: E38; sdd.from: src/spec/migrate.ts, parent R199 -->
+- E39 (induced) the write goes through the write step (`write.spec.md`, spec-integrity R345), so the files and the project's registry are checked whole and written together: an output that would create an invalid reference, one that a statement's old text already held among them, is listed with its file and line as a line the migration did not write (E2), and a registry that cannot be read refuses it (spec-integrity R397); in either case nothing is written.
+  <!-- ail id: E39; sdd.from: src/spec/migrate.ts, ../../.agents/spec/spec-integrity/README.md#R345, ../../.agents/spec/spec-integrity/README.md#R384, ../../.agents/spec/spec-integrity/README.md#R397 -->

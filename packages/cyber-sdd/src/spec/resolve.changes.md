@@ -119,3 +119,7 @@ Source: spec-integrity R507 (approved by the Council), unit 4 of its build: the 
 ## E25
 
 Source: spec-integrity R331, R405, R490 (approved by the Council), unit 5 of its build. Induced from `src/spec/resolve.ts`, with its test `E25`.
+
+## E26
+
+Source: spec-integrity R320, R434 (approved by the Council), unit 6 of its build, from the Architect's review of units 1 to 5 (F80). Induced from `src/spec/resolve.ts`, with its test `E26`.

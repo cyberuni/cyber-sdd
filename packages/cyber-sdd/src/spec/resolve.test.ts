@@ -1,7 +1,8 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { homedir, tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { overlay } from './files.js'
 import { isBareId, makeResolver, packageRootOf, specFiles } from './resolve.js'
 
 let root: string
@@ -392,5 +393,21 @@ describe('resolving an item through the keys a file declares (spec-integrity R34
 		for (const item of ['spec', 'https://example.com/x#R1', 'Q280', 'abcdef1', 'spec#nope', ''])
 			expect(r.names(item, at), item).toEqual([])
 		expect(makeResolver(root, new Map(), { legacy: false }).names('R1 to R3', design)).toEqual([])
+	})
+	it('E26: the resolver reads each file through the file reader it is given, so an edit set in memory resolves as it would once written', () => {
+		put(
+			'src/a.spec.md',
+			'---\nimports:\n  spec: ../.agents/spec/README.md\n---\n\n- E1 (approved) t.\n  <!-- ail id: E1 -->\n',
+		)
+		const design = join(root, DESIGN)
+		const at = join(root, 'src/a.spec.md')
+		expect(makeResolver(root).why('spec#R99', at)).toBeDefined()
+		const text = readFileSync(design, 'utf8')
+		const fs = overlay(new Map([[design, `${text}\n- R99 (approved) added.\n  <!-- ail id: R99 -->\n`]]))
+		expect(makeResolver(root, new Map(), { fs }).why('spec#R99', at)).toBeUndefined()
+		expect(makeResolver(root).why('spec#R99', at)).toBeDefined()
+		expect(
+			specFiles(root, overlay(new Map([[join(root, 'src/new.spec.md'), 'x']]))).map((f) => f.slice(root.length + 1)),
+		).toContain('src/new.spec.md')
 	})
 })

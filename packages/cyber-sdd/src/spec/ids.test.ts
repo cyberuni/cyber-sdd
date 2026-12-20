@@ -87,4 +87,16 @@ describe('the next free ID', () => {
 		expect(() => nextId(p('README.md'), 'r')).toThrow('prefix')
 		expect(() => nextId(p('missing.md'), 'R')).toThrow()
 	})
+	it('E10: an ID the project registry holds for the file, in use or retired, counts, a corrupt registry refuses, and no registry counts none', () => {
+		put('.agents/spec/README.md', '- R1 (approved) a\n')
+		const reg = {
+			version: 1,
+			files: { '.agents/spec/README.md': { statements: { R1: { references: [] } }, retired: ['R7'] } },
+		}
+		expect(nextId(p('.agents/spec/README.md'), 'R')).toMatchObject({ id: 'R2' })
+		put('.agents/spec/registry.json', JSON.stringify(reg))
+		expect(nextId(p('.agents/spec/README.md'), 'R')).toMatchObject({ id: 'R8', highest: 7, from: 'registry' })
+		put('.agents/spec/registry.json', '{ no')
+		expect(() => nextId(p('.agents/spec/README.md'), 'R')).toThrow(/registry\.json/)
+	})
 })

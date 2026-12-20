@@ -68,6 +68,7 @@ flowchart TD
   I -->|E23: the legacy forms off| s23[A decision in sdd.from refused, and each legacy form]
   I -->|E24: the path of a record entry| e24[Its reason when it names no file]
   I -->|E25: the statements an item names| n25[Named by its form, whether they exist or not, a range by its two ends]
+  I -->|E26: a file reader| f26[Every file read through it, the disk by default]
 ```
 
 - E1 (induced) a decision or a finding ID (`Q`, `O`, `P`, `D`, `F`, or `J`, a number, and one optional lowercase letter such as `F4b`, alone, in a run such as `Q1 O2`, or after `<repository>#<number>`), a commit hash of 7 to 40 hexadecimal characters that is not all digits, an issue or pull request reference, a URL, and `Council <date>` resolve by their form, with nothing fetched, so a commit a squash merge leaves unreachable still resolves.
@@ -120,3 +121,5 @@ flowchart TD
   <!-- ail id: E24; sdd.from: src/spec/resolve.ts, ../../.agents/spec/spec-integrity/README.md#R507, ../../.agents/spec/spec-integrity/README.md#R514 -->
 - E25 (induced) `names(item, citingFile, ctx)` returns the statements an item names by its form alone, whether or not they exist: an ID or a range its citing file's, and through the family while the legacy read lasts, an item through a key or a path the file that key or path names, a range by its two ends and never by what lies between them, and an item that names no statement, a URL, a commit, or a bare key, none.
   <!-- ail id: E25; sdd.from: src/spec/resolve.ts, ../../.agents/spec/spec-integrity/README.md#R331, ../../.agents/spec/spec-integrity/README.md#R405, ../../.agents/spec/spec-integrity/README.md#R490 -->
+- E26 (induced) the resolver reads each file it resolves an item through the file reader it is given (`options.fs`, `files.ts`), the disk by default, so an edit set held in memory is resolved as it would be once written.
+  <!-- ail id: E26; sdd.from: src/spec/resolve.ts, ../../.agents/spec/spec-integrity/README.md#R320, ../../.agents/spec/spec-integrity/README.md#R434 -->

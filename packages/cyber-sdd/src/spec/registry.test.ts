@@ -2,6 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { overlay } from './files.js'
 import type { Cite } from './integrity.js'
 import {
 	compareRegistry,
@@ -243,5 +244,12 @@ describe('the interim registry of the spec reference graph (spec-integrity R391,
 		expect(view.held(at, 'R1', 'sdd.from', 'R9')).toEqual([`${A}#R9`])
 		expect(view.held(at, 'R1', 'sdd.serves', 'R9')).toBeUndefined()
 		expect(view.held(at, 'R4', 'sdd.from', 'R9')).toBeUndefined()
+	})
+	it('E13: the registry is read through the file reader it is given, so the registry an edit set leaves reads as it would once written', () => {
+		const at = join(root, REGISTRY_FILE)
+		const text = serializeRegistry({ version: 1, files: { [A]: { statements: {}, retired: ['R2'] } } })
+		expect(loadRegistry(root).state).toBe('none')
+		expect(loadRegistry(root, overlay(new Map([[at, text]])))).toMatchObject({ state: 'ok' })
+		expect(loadRegistry(root, overlay(new Map([[at, '{ no']])))).toMatchObject({ state: 'corrupt' })
 	})
 })

@@ -1,9 +1,11 @@
+import { spawnSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { checkProject, updatedRegistry } from './project.js'
+import { checkProject } from './project.js'
 import { REGISTRY_FILE, type Registry, serializeRegistry } from './registry.js'
+import { updatedRegistry } from './update.js'
 import { validate } from './validate.js'
 
 let root: string
@@ -187,5 +189,17 @@ describe('the whole-project check of the spec reference graph (spec-integrity R3
 			{ list: 'sdd.from', item: 'spec#R1', resolved: ['.agents/spec/README.md#R1'] },
 		])
 		expect(checkProject(root).registry.state).toBe('none')
+	})
+	it('E16: rules.mjs check-spec prints the check and exits 0 when valid and 1 when not', () => {
+		const script = join(import.meta.dirname, '../../skills/spec-controller/scripts/rules.mjs')
+		const run = (...args: string[]) => spawnSync('node', [script, 'check-spec', ...args], { encoding: 'utf8' })
+		const ok = run(root)
+		expect(ok.status).toBe(0)
+		expect(JSON.parse(ok.stdout)).toMatchObject({ valid: true })
+		put('src/a.spec.md', spec(IMP, stmt('E1', 'sdd.from: spec#R9')))
+		const bad = run(root)
+		expect(bad.status).toBe(1)
+		expect(JSON.parse(bad.stdout).failures[0]).toMatchObject({ kind: 'invalid-reference' })
+		expect(run(root, '--part', 'src/nope.spec.md').status).toBe(1)
 	})
 })

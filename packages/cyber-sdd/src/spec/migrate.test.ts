@@ -519,17 +519,43 @@ describe('the migration into the annotated form (parent R283)', () => {
 	it('E22: removing a retired statement drops its ID from every sdd.from and sdd.serves citing it, and each citing entry gets a paragraph', () => {
 		put(
 			'src/b.spec.md',
-			'# B\n\n- E1 (retired, the Council, was: x) Old.\n- E2 (directed, E1, Q1; serves E1, E2) New.\n- E3 (directed, `b.spec.md` E1, Q2) Cites it by its file.\n',
+			'# B\n\n- E1 (retired, the Council, was: x) Old.\n- E2 (directed, E1, Q1; serves E1, E3) New.\n- E3 (directed, `b.spec.md` E1, Q2) Cites it by its file.\n',
 		)
 		expect(run(true).unmapped).toEqual([])
 		run()
 		const text = get('src/b.spec.md')
-		expect(text).toContain('- E2 (directed) New.\n  <!-- ail id: E2; sdd.from: Q1; sdd.serves: E2 -->')
+		expect(text).toContain('- E2 (directed) New.\n  <!-- ail id: E2; sdd.from: Q1; sdd.serves: E3 -->')
 		expect(text).toContain('- E3 (directed) Cites it by its file.\n  <!-- ail id: E3; sdd.from: Q2 -->')
 		const record = get('src/b.changes.md')
 		expect(record).not.toContain('## E1')
 		expect(record).toContain('## E2\n\nRecord before')
 		expect(record.match(/Removed E1, which this statement cited/g)).toHaveLength(3)
+	})
+	it('E39: the write goes through the write step, so the files and the registry are written together, and an output that would create an invalid reference, or a registry that cannot be read, writes nothing', () => {
+		const file = '.agents/spec/feature/README.md'
+		const before = get(file)
+		put('src/b.spec.md', '# B\n\n- E1 (directed, Q1) One.\n- E2 (directed, Q1; serves E2) Serves itself.\n')
+		const refused = run()
+		expect(refused.written).toBe(false)
+		expect(refused.unmapped).toEqual([
+			expect.objectContaining({
+				file: 'src/b.spec.md',
+				kind: 'refused',
+				reason: expect.stringContaining('E2 cites itself'),
+			}),
+		])
+		expect(get(file)).toBe(before)
+		expect(existsSync(join(root, '.agents/spec/registry.json'))).toBe(false)
+		put('src/b.spec.md', '# B\n\n- E1 (directed, Q1) One.\n')
+		put('.agents/spec/registry.json', '{ no')
+		const stuck = run()
+		expect(stuck.written).toBe(false)
+		expect(stuck.unmapped[0]?.reason).toContain('registry.json')
+		expect(get(file)).toBe(before)
+		rmSync(join(root, '.agents/spec/registry.json'))
+		expect(run().written).toBe(true)
+		expect(get(file)).not.toBe(before)
+		expect(JSON.parse(get('.agents/spec/registry.json')).files[file].statements.R1).toBeDefined()
 	})
 	it('E22: a qualifier names a file by whole path parts, so a retired ID of ab.spec.md is not one cited as b.spec.md', () => {
 		put('src/ab.spec.md', '# AB\n\n- E1 (retired, the Council, was: x) Old.\n')

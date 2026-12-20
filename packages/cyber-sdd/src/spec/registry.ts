@@ -3,8 +3,8 @@
 // holding each statement with the references it resolved to, the statements kept because something still cites them,
 // and the retired IDs of each spec file. It is the stand-in until the AIL syntax tree makes references first-class.
 // This piece reads, serializes, brings up to date, and compares; it writes no file (the write step is unit 6's).
-import { existsSync, readFileSync } from 'node:fs'
 import { join, resolve, sep } from 'node:path'
+import { disk, type Files } from './files.js'
 import type { Cite, Failure, List, RegistryView, Statement } from './integrity.js'
 
 /** Where the registry sits, relative to the project's folder (R385). */
@@ -77,12 +77,12 @@ export function parseRegistry(text: string): Registry | string {
 }
 
 /** The registry of a project as the file holds it, `none` when the project has none, or `corrupt` with why (R392, R400). */
-export function loadRegistry(root: string): Loaded {
+export function loadRegistry(root: string, fs: Files = disk): Loaded {
 	const path = join(resolve(root), REGISTRY_FILE)
-	if (!existsSync(path)) return { state: 'none', path }
+	if (!fs.exists(path)) return { state: 'none', path }
 	let text: string
 	try {
-		text = readFileSync(path, 'utf8')
+		text = fs.read(path)
 	} catch (error) {
 		return { state: 'corrupt', path, why: `it cannot be read: ${(error as Error).message}` }
 	}

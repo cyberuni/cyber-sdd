@@ -185,3 +185,7 @@ Placed by the agent when the review of the first migration found that F83: `ail`
 ## E38
 
 Placed by the agent, induced from `src/spec/migrate.ts`, the `head` of a rewritten line, at revision 3 of cyber-sdd#289: the first migration kept the colon after the state, and the Oracle's reconcile found 782 statement lines in that old separator. `parseStatement` now refuses it (`statement.spec.md` E27), so the migration writes the line in the form R199 gives, or its output would fail the validation it is followed by.
+
+## E39
+
+Source: spec-integrity R345, R384, R397 (approved by the Council), unit 6 of its build. Induced from `src/spec/migrate.ts`, which now writes through `src/spec/write.ts`, with its test `E39`. The test `E22` changed its fixture: its second statement served itself, which the migration carried through and the write step now refuses.

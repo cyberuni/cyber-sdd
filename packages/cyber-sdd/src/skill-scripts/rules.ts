@@ -2,7 +2,7 @@
 // This is the one shared source (R201): the table of subcommands. Each skill's own entry, src/skill-scripts/rules/<skill>.ts,
 // serves only the subcommands its skill text calls (R202); any other is the usual usage error.
 // Full usage: rules.mjs validate <spec path> [--kind child|standalone] [--ready] [--review-since <rev>] [--split <commit>] [--tests <path>]... (src/spec/validate.spec.md)
-//   | lint <file> | statement "<line>" ["<annotation>"] (statement.spec.md) | migrate [--dry-run] [--mappings <file.jsonl>] [<root>] (migrate.spec.md) | next-id <file> <prefix> [--also <file>]... (ids.spec.md) | repair --a <state> [--a-date <d>] --b <state> [--b-date <d>] [--evidence a|b|both|none] (repair.spec.md)
+//   | check-spec [--part <spec file or folder>]... [<root>] (src/spec/project.spec.md) | lint <file> | statement "<line>" ["<annotation>"] (statement.spec.md) | migrate [--dry-run] [--mappings <file.jsonl>] [<root>] (migrate.spec.md) | next-id <file> <prefix> [--also <file>]... (ids.spec.md) | repair --a <state> [--a-date <d>] --b <state> [--b-date <d>] [--evidence a|b|both|none] (repair.spec.md)
 //   | conservative <before spec> <after spec> | conservative <spec> --before <rev> (conservative.spec.md)
 //   | deprecate <spec path> [--replaced-by <feature>] (deprecate.spec.md) | facts <spec path> (facts.spec.md)
 //   | record functional|design|thin --file <path> --criterion <id> ... (record.spec.md) | roll-up [--thin] <verdict>... | gate [--script pass|fail] [--row <standing>:<run>]... <verdict>... | hash --input <path>...
@@ -29,6 +29,7 @@ import { facts } from '../spec/facts.js'
 import { nextId } from '../spec/ids.js'
 import { specFile } from '../spec/markdown.js'
 import { type Mapping, migrate } from '../spec/migrate.js'
+import { checkProject } from '../spec/project.js'
 import { readiness } from '../spec/ready.js'
 import { type Evidence, parseSide, repair } from '../spec/repair.js'
 import { isAnnotationLine, isFieldLine, isStatementLine, lint, parseStatement } from '../spec/statement.js'
@@ -327,6 +328,14 @@ export const commands = {
 			}),
 		)
 		if (!result.ok) throw new Failed(result)
+		return result
+	},
+	'check-spec': (args: Args): unknown => {
+		const { flags, rest } = parse(args)
+		if (rest.length > 1)
+			throw new UsageError('check-spec takes one project folder, and --part for each spec file or folder to report on')
+		const result = guard(() => checkProject(rest[0] ?? '.', { parts: flags.get('part') }))
+		if (!result.valid) throw new Failed(result)
 		return result
 	},
 	lint: (args: Args): unknown => {

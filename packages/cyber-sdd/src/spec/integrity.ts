@@ -2,9 +2,9 @@
 // R503, R504, R507, R509, R518): what its statements cite, what its front matter declares, and the IDs it labels.
 // Reading is `resolve.ts`'s, `entries.ts`'s, and `labels.ts`'s; this piece judges. The whole-project check (`project.ts`)
 // and the structural check `validate.ts` V2 both call it, so the two report the same finding for the same file.
-import { existsSync, statSync } from 'node:fs'
 import { basename, dirname, join, resolve } from 'node:path'
 import { readEntries } from './entries.js'
+import { disk, type Files } from './files.js'
 import { declaredLabelsAt } from './labels.js'
 import { type Doc, section } from './markdown.js'
 import { makeResolver, type Resolution, type Resolver, specFiles } from './resolve.js'
@@ -74,12 +74,12 @@ export interface Context {
 }
 
 /** A context over the spec files under a package root; `legacy: false` refuses the forms before the keyed ones (R502). */
-export function makeContext(root: string, legacy = true, registry?: RegistryView): Context {
+export function makeContext(root: string, legacy = true, registry?: RegistryView, fs: Files = disk): Context {
 	let spec: Set<string> | undefined
 	return {
 		...(registry ? { registry } : {}),
-		resolver: makeResolver(root, new Map(), { legacy }),
-		isSpec: (file) => (spec ??= new Set(specFiles(root).map((f) => resolve(f)))).has(resolve(file)),
+		resolver: makeResolver(root, new Map(), { legacy, fs }),
+		isSpec: (file) => (spec ??= new Set(specFiles(root, fs).map((f) => resolve(f)))).has(resolve(file)),
 	}
 }
 
@@ -262,10 +262,10 @@ const lineOfKey = (doc: Doc, key: string): number => {
 }
 
 /** Whether a path names the spec file of the folder that directly holds the folder of `file` (R509). */
-const namesParent = (file: string, ref: string): boolean => {
+const namesParent = (file: string, ref: string, isFile: (path: string) => boolean): boolean => {
 	if (!['README.md', 'spec.md'].includes(basename(file))) return false
 	const parent = join(dirname(dirname(resolve(file))), basename(file))
-	return existsSync(parent) && statSync(parent).isFile() && resolve(dirname(file), ref) === parent
+	return isFile(parent) && resolve(dirname(file), ref) === parent
 }
 
 /**
@@ -302,7 +302,7 @@ export function recordFailures(file: string, doc: Doc, resolver: Resolver): Fail
 		for (const [key, ref] of e[record]) {
 			const why = resolver.entryWhy(ref, file)
 			if (why !== undefined) fail(key, `${record}: the entry "${key}": ${why} (R507)`)
-			else if (record === 'implements' && namesParent(file, ref))
+			else if (record === 'implements' && namesParent(file, ref, resolver.isFile))
 				fail(
 					key,
 					`implements: the entry "${key}" names the parent of this design spec, which is declared in imports: (R509)`,

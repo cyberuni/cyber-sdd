@@ -20,7 +20,7 @@ The functional spec of the piece that holds the project's registry (spec-integri
 
 - **Trigger:** the check reads the files against the registry, or a command brings the registry up to date before it changes the spec set.
 - **Entry node:** `G` in the registry flowchart.
-- **Entry points:** `loadRegistry(root)`, `parseRegistry(text)`, `serializeRegistry(registry)`, `updateRegistry(previous, snapshot, history)`, `compareRegistry(registry, snapshot)`, `idsHeld(registry, file)`, and `registryView(root, registry, defined)` in `src/spec/registry.ts`; `updatedRegistry(root)` in `src/spec/project.ts` calls them on a project.
+- **Entry points:** `loadRegistry(root)`, `parseRegistry(text)`, `serializeRegistry(registry)`, `updateRegistry(previous, snapshot, history)`, `compareRegistry(registry, snapshot)`, `idsHeld(registry, file)`, and `registryView(root, registry, defined)` in `src/spec/registry.ts`; `updatedRegistry(root)` in `src/spec/update.ts` calls them on a project.
 - **Inputs:** the registry file or its text, and a snapshot of the files: each statement of each spec file with its references, its mark, and whether they are all valid.
 - **Success:** the registry brought up to date, or the differences from it, or why it cannot be read.
 - **serves:** ../../.agents/spec/spec-integrity/README.md#R341
@@ -43,6 +43,7 @@ flowchart TD
   G -->|E10: a file of the registry| o10[Its IDs in use and retired]
   G -->|E11: the files and a registry| o11[Each difference with the value held, no fix]
   G -->|E12: the registry as the check reads the files| o12[Removed or not, and the value held]
+  G -->|E13: a file reader| o13[The registry read through it]
 ```
 
 - E1 (induced) a registry serializes to one JSON file in a stable order, files and statements and IDs in natural order, and reads back as it was; each statement holds its references, each with its list, its item, and the statements it resolved to as `<file>#<ID>`, and each file its retired IDs.
@@ -69,3 +70,5 @@ flowchart TD
   <!-- ail id: E11; sdd.from: src/spec/registry.ts, ../../.agents/spec/spec-integrity/README.md#R388, ../../.agents/spec/spec-integrity/README.md#R398, ../../.agents/spec/spec-integrity/README.md#R363 -->
 - E12 (induced) the registry's view of a file tells the check whether a statement is removed, retired in the registry or kept by it though gone from the files, and what the registry held a statement's item resolved to.
   <!-- ail id: E12; sdd.from: src/spec/registry.ts, ../../.agents/spec/spec-integrity/README.md#R331, ../../.agents/spec/spec-integrity/README.md#R363 -->
+- E13 (induced) the registry is read through the file reader it is given, the disk by default, so the registry an edit set leaves is read as it would be once written.
+  <!-- ail id: E13; sdd.from: src/spec/registry.ts, ../../.agents/spec/spec-integrity/README.md#R320, ../../.agents/spec/spec-integrity/README.md#R397 -->

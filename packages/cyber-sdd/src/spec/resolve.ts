@@ -1,10 +1,10 @@
 // Whether an item of `sdd.from`, `sdd.serves`, or `sdd.decided-by` resolves to what it names (parent R295; spec-integrity
 // R341): the facade over `reference.ts` (which form an item is), `entries.ts` (the keys a file declares), and
 // `labels.ts` (the items an AIL file declares, read over `parseInstructionFile`), with the forms before the keyed ones kept as legacy.
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { type Entries, readEntries } from './entries.js'
+import { disk, type Files } from './files.js'
 import { type Declared, declaredItems } from './labels.js'
 import { definedIds, ID, read } from './markdown.js'
 import { isRecordPath } from './record.js'
@@ -24,13 +24,12 @@ export const DECISION = '[QOPDFJ]\\d+[a-z]?'
 const STATEMENT_ID = new RegExp(`^${ID}$`)
 /** A decision source or label as R502 words them: `Council 2026-12-19`, `cyber-sdd#289`, `cyber-sdd#289 Q280`, or `Q280`. */
 const DECISION_ITEM = new RegExp(`^(?:[\\w.-]+#\\d+|Council \\d{4}-\\d{2}-\\d{2})(?: .+)?$|^${DECISION}$`)
-const isFile = (p: string): boolean => existsSync(p) && statSync(p).isFile()
 const FILE_NAME = /\.(?:md|ts|mts|mjs|js|json|ya?ml|feature|diff|sh|txt)$/
 
 /** The package root of a file: the nearest folder above it that holds a `package.json`, else the folder it is in. */
 export function packageRootOf(
 	file: string,
-	holdsPackage: (dir: string) => boolean = (dir) => existsSync(join(dir, 'package.json')),
+	holdsPackage: (dir: string) => boolean = (dir) => disk.exists(join(dir, 'package.json')),
 ): string {
 	for (let dir = dirname(resolve(file)); ; dir = dirname(dir)) {
 		if (holdsPackage(dir)) return dir
@@ -45,21 +44,21 @@ export const isBareId = (item: string): boolean => STATEMENT_ID.test(item) && !n
  * The spec files under a root, in name order (migrate UC1 Inputs): every `*.spec.md`, and every Markdown file of a
  * `.agents/spec/` folder, record files (a record file by where it sits, record.spec.md E4) and eval stubs left out. A root that is no folder holds none.
  */
-export function specFiles(root: string): string[] {
+export function specFiles(root: string, fs: Files = disk): string[] {
 	const out: string[] = []
 	const walk = (dir: string, inSpec: boolean) => {
-		for (const e of readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+		for (const e of fs.list(dir).sort((a, b) => a.name.localeCompare(b.name))) {
 			if (SKIPPED.has(e.name)) continue
 			// A stub's reply file named `<x>.spec.md` is a reply, not a spec (migrate E18).
-			if (e.isDirectory() && e.name === 'stubs' && /(^|[\\/])evals([\\/]|$)/.test(dir)) continue
+			if (e.dir && e.name === 'stubs' && /(^|[\\/])evals([\\/]|$)/.test(dir)) continue
 			const p = join(dir, e.name)
 			const spec = inSpec || (e.name === 'spec' && basename(dir) === '.agents')
-			if (e.isDirectory()) walk(p, spec)
-			else if (isRecordPath(root, relative(root, p))) continue
+			if (e.dir) walk(p, spec)
+			else if (isRecordPath(root, relative(root, p), (q) => fs.exists(join(root, q)))) continue
 			else if (e.name.endsWith('.spec.md') || (inSpec && e.name.endsWith('.md'))) out.push(p)
 		}
 	}
-	if (existsSync(root) && statSync(root).isDirectory()) walk(root, false)
+	if (fs.isDir(root)) walk(root, false)
 	return out
 }
 
@@ -80,6 +79,8 @@ export interface Resolver {
 	names(item: string, citingFile: string, ctx?: Ctx): { file: string; id: string }[]
 	/** Why the path or URL of a record entry names no file, or undefined when it names one or is a URL (R507). */
 	entryWhy(ref: string, citingFile: string): string | undefined
+	/** Whether a path names a file, read through the files the resolver reads (files.ts). */
+	isFile(path: string): boolean
 }
 
 export interface ResolverOptions {
@@ -89,6 +90,8 @@ export interface ResolverOptions {
 	 * paths. When false, each is refused (R502); true by default.
 	 */
 	legacy?: boolean
+	/** The files the resolver reads (files.ts); the disk by default. */
+	fs?: Files
 }
 
 /** A resolver over the spec files under a package root; `removed` are IDs that no longer exist (cyber-sdd#289 Q125 O315). */
@@ -98,14 +101,16 @@ export function makeResolver(
 	options: ResolverOptions = {},
 ): Resolver {
 	const legacy = options.legacy ?? true
+	const fs = options.fs ?? disk
+	const isFile = (p: string): boolean => fs.isFile(p)
 	const idsOf = new Map<string, Set<string>>()
 	const ids = (file: string): Set<string> => {
 		const key = resolve(file)
 		let set = idsOf.get(key)
 		if (!set) {
 			set = new Set()
-			if (existsSync(key) && statSync(key).isFile()) {
-				const doc = read(readFileSync(key, 'utf8'))
+			if (isFile(key)) {
+				const doc = read(fs.read(key))
 				for (const id of definedIds(doc.lines, doc.skip)) set.add(id)
 			}
 			for (const id of removed.get(key) ?? []) set.delete(id)
@@ -114,7 +119,7 @@ export function makeResolver(
 		return set
 	}
 	let all: string[] | undefined
-	const specs = () => (all ??= specFiles(root))
+	const specs = () => (all ??= specFiles(root, fs))
 	// legacy: removed by spec-integrity unit 8
 	/** The parent of a spec file, and its children (R295). */
 	const family = (file: string): string[] => {
@@ -127,18 +132,17 @@ export function makeResolver(
 			for (let d = dir; dirname(d) !== d; d = dirname(d)) {
 				if (basename(d) === 'spec' && basename(dirname(d)) === '.agents') {
 					out.push(join(d, 'README.md'), join(d, 'realization.md'))
-					for (const e of readdirSync(d, { withFileTypes: true }))
-						if (e.isDirectory() && !SKIPPED.has(e.name))
-							out.push(join(d, e.name, 'README.md'), join(d, e.name, 'realization.md'))
+					for (const e of fs.list(d))
+						if (e.dir && !SKIPPED.has(e.name)) out.push(join(d, e.name, 'README.md'), join(d, e.name, 'realization.md'))
 					break
 				}
 			}
 		} else {
 			// A functional spec: its own IDs, and the design spec it implements.
-			const front = read(readFileSync(f, 'utf8')).front ?? ''
+			const front = read(fs.read(f)).front ?? ''
 			for (const m of front.matchAll(/^\s+-\s+(\S+\.md)\s*$/gm)) out.push(resolve(dir, m[1] as string))
 		}
-		return [...new Set(out)].filter((p) => existsSync(p))
+		return [...new Set(out)].filter((p) => fs.exists(p))
 	}
 	// legacy: removed by spec-integrity unit 8
 	/** The file a qualifier names: `parent`, a path, a file name, or a spec by name (R295). */
@@ -149,7 +153,7 @@ export function makeResolver(
 			const spec = fam.filter((p) => /(^|\/)\.agents\/spec\/(README|realization)\.md$/.test(p.split('\\').join('/')))
 			return spec.length > 0 ? spec : fam.slice(1)
 		}
-		const direct = [resolve(dirname(file), q), resolve(root, q)].filter((p) => existsSync(p) && statSync(p).isFile())
+		const direct = [resolve(dirname(file), q), resolve(root, q)].filter((p) => isFile(p))
 		if (direct.length > 0) return direct
 		// A name or a path matches whole path parts: `b.spec.md` is `src/b.spec.md`, and is not `src/ab.spec.md` (E3).
 		return specs().filter((p) => {
@@ -202,7 +206,7 @@ export function makeResolver(
 		const key = resolve(file)
 		let e = entriesOfFile.get(key)
 		if (!e) {
-			e = readEntries(existsSync(key) && statSync(key).isFile() ? read(readFileSync(key, 'utf8')).front : undefined)
+			e = readEntries(isFile(key) ? read(fs.read(key)).front : undefined)
 			entriesOfFile.set(key, e)
 		}
 		return e
@@ -211,7 +215,7 @@ export function makeResolver(
 	const declaredOf = new Map<string, Map<string, Declared> | undefined>()
 	const declared = (file: string): Map<string, Declared> | undefined => {
 		const key = resolve(file)
-		if (!declaredOf.has(key)) declaredOf.set(key, declaredItems(readFileSync(key, 'utf8'), key))
+		if (!declaredOf.has(key)) declaredOf.set(key, declaredItems(fs.read(key), key))
 		return declaredOf.get(key)
 	}
 	const shown = (file: string): string => relative(root, file).split(sep).join('/') || basename(file)
@@ -222,7 +226,7 @@ export function makeResolver(
 	/** The skill root of a file (R499): the nearest folder holding `SKILL.md` from its folder up to the project folder. */
 	const skillRoot = (file: string): string | undefined => {
 		for (let d = dirname(resolve(file)); inside(d); d = dirname(d)) {
-			if (existsSync(join(d, 'SKILL.md'))) return d
+			if (fs.exists(join(d, 'SKILL.md'))) return d
 			if (dirname(d) === d) break
 		}
 		return undefined
@@ -424,6 +428,7 @@ export function makeResolver(
 	}
 	return {
 		names,
+		isFile,
 		entryWhy: (ref, citing) => {
 			const t = locate(ref.trim(), citing)
 			return 'why' in t ? t.why : undefined

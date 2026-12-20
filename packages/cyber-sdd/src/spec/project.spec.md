@@ -9,7 +9,7 @@ metadata:
 
 # Project: the whole-project check of the spec reference graph
 
-The functional spec of the check that reads every spec file of a package through the shared resolver and reports what is wrong with the graph (spec-integrity R327, R328, R355, R356, R410), with its code in `src/spec/project.ts` and its criteria in its vitest tests. It judges each file through `integrity.ts`, compares the files with the project's registry (R388, R392, R398, R400, `registry.ts`), and writes nothing.
+The functional spec of the check that reads every spec file of a package through the shared resolver and reports what is wrong with the graph (spec-integrity R327, R328, R355, R356, R410), with its code in `src/spec/project.ts` and its criteria in its vitest tests. It reads the files once through `reading.ts` and judges each through `integrity.ts`, compares the files with the project's registry (R388, R392, R398, R400, `registry.ts`), and writes nothing.
 
 - A1 (induced) The caller of the check: the command line and the repository's verify script, once a later unit wires them.
   <!-- ail id: A1; sdd.from: src/spec/project.ts, ../../.agents/spec/spec-integrity/README.md#R341 -->
@@ -46,6 +46,7 @@ flowchart TD
   P -->|E13: a statement the registry keeps marked| o13[A warning with each citer, and valid]
   P -->|E14: a citation of a removed statement| o14[Reported with its file and line as a removed reference]
   P -->|E15: a project to bring a registry up to date| o15[The registry as the files hold it, nothing written]
+  P -->|E16: the skills' scripts| o16[The check as `rules.mjs check-spec`, valid or the failures]
 ```
 
 - E1 (induced) when no file of the project holds an invalid reference, the check reports it valid and its outcome says so; a warning never makes it not valid.
@@ -76,5 +77,7 @@ flowchart TD
   <!-- ail id: E13; sdd.from: src/spec/project.ts, ../../.agents/spec/spec-integrity/README.md#R410, ../../.agents/spec/spec-integrity/README.md#R405 -->
 - E14 (induced) a citation of a statement the registry knows as removed is reported with its file and line as a removed reference, in the whole project and in a part of it, and the project is not valid.
   <!-- ail id: E14; sdd.from: src/spec/project.ts, ../../.agents/spec/spec-integrity/README.md#R331 -->
-- E15 (induced) `updatedRegistry(root)` reads every spec file through the one resolver and returns the registry the files give, brought up to date from the project's registry or created from them with the removed IDs the history shows retired, or says why the registry cannot be read; it writes no file.
-  <!-- ail id: E15; sdd.from: src/spec/project.ts, ../../.agents/spec/spec-integrity/README.md#R394, ../../.agents/spec/spec-integrity/README.md#R396, ../../.agents/spec/spec-integrity/README.md#R434 -->
+- E15 (induced) `updatedRegistry(root)` of `src/spec/update.ts` reads every spec file through the one resolver and returns the registry the files give, brought up to date from the project's registry or created from them with the removed IDs the history shows retired, or says why the registry cannot be read; it writes no file.
+  <!-- ail id: E15; sdd.from: src/spec/update.ts, ../../.agents/spec/spec-integrity/README.md#R394, ../../.agents/spec/spec-integrity/README.md#R396, ../../.agents/spec/spec-integrity/README.md#R434 -->
+- E16 (induced) the `spec-controller` and `code-controller` skills' scripts serve the check as `rules.mjs check-spec [--part <path>]... [<root>]`: it prints the result and exits 0 when the graph is valid, and prints it and exits 1 when it is not (spec-integrity R327, R342).
+  <!-- ail id: E16; sdd.from: src/skill-scripts/rules.ts, ../../.agents/spec/spec-integrity/README.md#R327, ../../.agents/spec/spec-integrity/README.md#R342 -->

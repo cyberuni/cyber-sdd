@@ -9,6 +9,7 @@ main(() =>
 			'hash',
 			'stale',
 			'validate',
+			'check-spec',
 			'ready',
 			'lint',
 			'statement',

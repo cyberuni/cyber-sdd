@@ -53,3 +53,7 @@ Source: spec-integrity R388, R398, R363 (approved by the Council), unit 5 of its
 ## E12
 
 Source: spec-integrity R331, R363 (approved by the Council), unit 5 of its build. Induced from `src/spec/registry.ts`, with its test `E12`.
+
+## E13
+
+Source: spec-integrity R320, R397 (approved by the Council), unit 6 of its build, from the Architect's review of units 1 to 5 (F80). Induced from `src/spec/registry.ts`, with its test `E13`.

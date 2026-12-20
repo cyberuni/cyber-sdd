@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
@@ -75,5 +75,20 @@ describe('deprecating a feature in its design spec', () => {
 		expect(() => deprecate(file, 'a:b')).toThrow('not a feature name')
 		expect(() => deprecate(join(dir, 'none.md'))).toThrow('no such file')
 		expect(get()).toBe(BODY)
+	})
+	it('E10: the front matter is written through the write step, so a registry that cannot be read refuses it and the file is not written', () => {
+		const spec = join(dir, '.agents/spec/README.md')
+		mkdirSync(join(dir, '.agents/spec'), { recursive: true })
+		writeFileSync(join(dir, 'package.json'), '{}\n')
+		writeFileSync(spec, `---\nimplements: x\n---\n${BODY}`)
+		writeFileSync(join(dir, '.agents/spec/registry.json'), '{ no')
+		expect(() => deprecate(spec, 'archive-2')).toThrow(/registry\.json/)
+		expect(readFileSync(spec, 'utf8')).toBe(`---\nimplements: x\n---\n${BODY}`)
+		rmSync(join(dir, '.agents/spec/registry.json'))
+		expect(deprecate(spec, 'archive-2')).toMatchObject({ action: 'marked' })
+		expect(readFileSync(spec, 'utf8')).toContain('deprecated: true')
+		expect(
+			JSON.parse(readFileSync(join(dir, '.agents/spec/registry.json'), 'utf8')).files['.agents/spec/README.md'],
+		).toBeDefined()
 	})
 })

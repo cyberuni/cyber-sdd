@@ -164,3 +164,6 @@ Source: spec-integrity R328, R329, R330, R374 (approved by the Council), unit 4 
 
 Source: spec-integrity R413 (approved by the Council), unit 4 of its build: the whole-project check. Induced from `src/spec/validate.ts`, with its test `E38`.
 
+## E39
+
+Source: spec-integrity R331, R400, R341 (approved by the Council), unit 6 of its build. Induced from `src/spec/validate.ts`, with its test `E39`.

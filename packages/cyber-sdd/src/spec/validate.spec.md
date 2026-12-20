@@ -76,6 +76,7 @@ flowchart TD
   V -->|E36: a record of the front matter that breaks a rule| rc36[Fails V2 with its kind and line]
   V -->|E37: a statement that cites itself or repeats an item| sc37[Fails V2, told apart from an invalid reference]
   V -->|E38: a design spec at any depth| nd38[Read as a child, and as a parent when it has children]
+  V -->|E39: a project with a registry| rg39[A citation of a removed statement told apart from one of none, a registry that cannot be read reported]
 ```
 
 - E1 (induced) a spec has one H1 title, followed (for a standalone or parent spec) by a one-sentence
@@ -192,3 +193,5 @@ flowchart TD
   <!-- ail id: E37; sdd.from: src/spec/validate.ts, ../../.agents/spec/spec-integrity/README.md#R328, ../../.agents/spec/spec-integrity/README.md#R329, ../../.agents/spec/spec-integrity/README.md#R330, ../../.agents/spec/spec-integrity/README.md#R374 -->
 - E38 (induced) a design spec at any depth of the tree is read as a child when it links its parent and as a parent when a folder directly under it holds a `README.md`; a parent, a child that is also a parent included, may cite `UC*` and cites the use cases of itself and its children, and a child with no children of its own may not.
   <!-- ail id: E38; sdd.from: src/spec/validate.ts, ../../.agents/spec/spec-integrity/README.md#R413 -->
+- E39 (induced) V2 reads the project's registry when it has one, so a citation of a statement the registry knows as removed is a finding of kind `removed-reference` and not an `invalid-reference`, as the whole-project check reports it (spec-integrity R331), and a registry that cannot be read is a finding of kind `registry` naming it (spec-integrity R400).
+  <!-- ail id: E39; sdd.from: src/spec/validate.ts, ../../.agents/spec/spec-integrity/README.md#R331, ../../.agents/spec/spec-integrity/README.md#R400, ../../.agents/spec/spec-integrity/README.md#R341 -->

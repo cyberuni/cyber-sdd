@@ -934,4 +934,19 @@ describe('statements, their annotations, and the record file (parent R199, R292)
 		expect(messages(mid, 'V5')?.some((m) => m.includes('UC* is valid only in a parent'))).toBeFalsy()
 		expect(status(join(root, 'archive/mid/deep/README.md'), 'V2')?.status).toBe('pass')
 	})
+	it('E39: with a registry V2 reports a citation of a removed statement as a removed reference, and a registry that cannot be read as a registry failure', () => {
+		put('package.json', '{}\n')
+		const cite = (s: string) => s.replace('  <!-- ail id: R2 -->', '  <!-- ail id: R2; sdd.from: R9 -->')
+		const file = spec(cite)
+		const kinds = () => status(file, 'V2')?.findings.map((f) => f.kind)
+		expect(kinds()).toContain('invalid-reference')
+		put(
+			'.agents/spec/registry.json',
+			JSON.stringify({ version: 1, files: { 'archive/README.md': { statements: {}, retired: ['R9'] } } }),
+		)
+		expect(kinds()).toContain('removed-reference')
+		expect(kinds()).not.toContain('invalid-reference')
+		put('.agents/spec/registry.json', '{ no')
+		expect(kinds()).toContain('registry')
+	})
 })

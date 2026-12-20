@@ -39,3 +39,7 @@ Record before 2026-12-18: (assumed)
 ## E9
 
 Record before 2026-12-18: (induced, from parent R199, R280, cyber-sdd#289 Q64 O178)
+
+## E10
+
+Source: spec-integrity R303, R444, R397 (approved by the Council), unit 6 of its build. Induced from `src/spec/ids.ts`, with its test `E10`.

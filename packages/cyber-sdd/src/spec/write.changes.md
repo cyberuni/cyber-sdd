@@ -1,0 +1,59 @@
+# Changes
+
+The record of the statements of `write.spec.md` (spec-integrity unit 6).
+
+## A1
+
+Source: the write piece of spec-integrity (spec-integrity R345), built from the Council's order for a spec reference graph that every spec reference write goes through. Placement: the actor, induced from the callers the build adds.
+
+## E1
+
+Source: spec-integrity R320, R391, R434 (approved by the Council), unit 6 of its build. Induced from `src/spec/write.ts`, with its test `E1`.
+
+## E2
+
+Source: spec-integrity R384, R320 (approved by the Council), unit 6 of its build. Induced from `src/spec/write.ts`, with its test `E2`.
+
+## E3
+
+Source: spec-integrity R384 (approved by the Council), unit 6 of its build. Induced from `src/spec/write.ts`, with its test `E3`.
+
+## E4
+
+Source: spec-integrity R397, R396 (approved by the Council), unit 6 of its build. Induced from `src/spec/write.ts`, with its test `E4`.
+
+## E5
+
+Source: spec-integrity R364 (approved by the Council), unit 6 of its build. Induced from `src/spec/write.ts`, with its test `E5`.
+
+## E6
+
+Source: spec-integrity R412 (approved by the Council), unit 6 of its build. Induced from `src/spec/write.ts`, with its test `E6`.
+
+## E7
+
+Source: spec-integrity R396, R385 (approved by the Council), unit 6 of its build. Induced from `src/spec/write.ts`, with its test `E7`.
+
+## E8
+
+Source: spec-integrity R391, R394, R405 (approved by the Council), unit 6 of its build. Induced from `src/spec/write.ts`, with its test `E8`.
+
+## E9
+
+Source: spec-integrity R320 (approved by the Council), unit 6 of its build. Induced from `src/spec/write.ts`, with its test `E9`.
+
+## E10
+
+Source: spec-integrity R320 (approved by the Council), unit 6 of its build. Induced from `src/spec/write.ts`, with its test `E10`.
+
+## E11
+
+Source: spec-integrity R320, R434 (approved by the Council), unit 6 of its build. Induced from `src/spec/write.ts`, with its test `E11`.
+
+## E12
+
+Source: spec-integrity R320 (approved by the Council), unit 6 of its build. Induced from `src/spec/write.ts`, with its test `E12`.
+
+## E13
+
+Source: spec-integrity R394, R396, R434 (approved by the Council), unit 6 of its build; the Council's order (cyber-sdd#304 Q25 O45) to commit the registry the project's history seeds. Induced from `src/spec/write.ts`, with its test `E13`.

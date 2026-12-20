@@ -46,6 +46,7 @@ flowchart TD
   D -->|E7: deprecated is false| nm[Read as not marked]
   D -->|E8: marked with no replacement, one named| chg
   D -->|E9: a name that is not a feature name, or no file| rej[Refused]
+  D -->|E10: the write| wr[Through the write step, with the registry, or refused and nothing written]
 ```
 
 - E1 (induced) a design spec not yet marked gets `deprecated: true` and
@@ -70,3 +71,5 @@ flowchart TD
   <!-- ail id: E8 -->
 - E9 (assumed) a replacement with whitespace, a colon, or a hash in it, and a path with no file, are refused.
   <!-- ail id: E9 -->
+- E10 (induced) the front matter is written through the write step (`write.spec.md`, spec-integrity R345): a registry that cannot be read refuses the deprecation (spec-integrity R397), naming the registry, and the file is not written; in a project with a spec folder the registry is brought up to date in the same run.
+  <!-- ail id: E10; sdd.from: src/spec/deprecate.ts, ../../.agents/spec/spec-integrity/README.md#R345, ../../.agents/spec/spec-integrity/README.md#R397 -->

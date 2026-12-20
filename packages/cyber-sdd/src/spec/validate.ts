@@ -17,7 +17,9 @@ import {
 	section,
 	specFile,
 } from './markdown.js'
+import { readProject } from './reading.js'
 import { entryKind, predatesMigration, recordFileOf, sectionHeading } from './record.js'
+import { corruptFailure, loadRegistry } from './registry.js'
 import { packageRootOf } from './resolve.js'
 import { FIELDS, isFieldLine, isHeadingStatement, isStateLine, isStatementLine, WEIGHT_ORDER } from './statement.js'
 
@@ -341,7 +343,12 @@ function v2(s: Spec): Check {
 	// E30, E33, E35, E36, E37, E38: the statements, their reference lists, the records of the front matter, and the IDs of the file,
 	// read as the whole-project check reads them (integrity.ts).
 	const text = s.doc.lines.join('\n')
-	f.push(...fileFindings(s.file, text, s.doc, makeContext(packageRootOf(s.file))).failures)
+	// The registry, when the project has one, tells a citation of a removed statement from one of no statement (R331, R400).
+	const base = packageRootOf(s.file)
+	const registry = loadRegistry(base)
+	if (registry.state === 'corrupt') f.push({ kind: 'registry', message: corruptFailure(registry).message })
+	const ctx = registry.state === 'ok' ? readProject(base, { registry: registry.registry }).ctx : makeContext(base)
+	f.push(...fileFindings(s.file, text, s.doc, ctx).failures)
 	f.push(...records(s.file))
 	// R399: an edge ID of the graph labels one edge; the IDs of the file are fileFindings's.
 	if (dg) {

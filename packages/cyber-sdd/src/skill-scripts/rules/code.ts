@@ -16,6 +16,7 @@ main(() =>
 			'check',
 			'leftovers',
 			'validate',
+			'check-spec',
 		],
 		process.argv.slice(2),
 	),

@@ -1,7 +1,7 @@
 // The one-pass migration of every spec into the statement form of parent R199 (migrate.spec.md): each statement line
 // `- <ID> (<state>[, <source>]...) <text>` becomes `- <ID> (<state>) <text>` with its `ail` annotation under it, and
 // its old parenthesis, whole, goes to its record entry (parent R292). It is the only code that reads the old form.
-import { existsSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { basename, dirname, join, relative, resolve } from 'node:path'
 import { ID, read } from './markdown.js'
 import { entryHeadings, isRecordPath, recordFileOf, recordSource, sectionHeading } from './record.js'
@@ -21,6 +21,7 @@ import {
 	writeAnnotation,
 } from './statement.js'
 import { REQUIRED_SECTIONS } from './validate.js'
+import { type Edit, WriteFailure, writeEdits } from './write.js'
 
 const LIFECYCLE = ['approved', 'directed', 'tentative', 'induced', 'assumed', 'retired']
 
@@ -1244,36 +1245,34 @@ export function migrate(rootPath: string, opts: Options = {}): Migration {
 	result.statements = works.reduce((n, w) => n + w.statements.length, 0)
 	result.records = [...records.values()].filter((r) => r.add.length > 0).length
 	if (opts.dryRun || result.unmapped.length > 0) return result
-	// Write, and on a failure partway restore every file written and remove every record file created (E23).
-	const write = opts.write ?? ((p: string, t: string) => writeFileSync(p, t))
-	const done: { path: string; before: string | undefined }[] = []
+	// Write through the write step (R320, R345): the set is checked whole against the project and its registry, then the
+	// files and the registry are written together, and on a failure partway every file written is restored (E23).
+	const edits: Edit[] = []
+	for (const w of changed) edits.push({ path: w.file, before: w.text, after: rewrite(w) })
+	for (const [rf, r] of records) {
+		if (r.add.length === 0) continue
+		const head = r.existing ?? `# Changes\n\nThe record of the statements of \`${recordSource(rf)}\` (parent R292).\n`
+		edits.push({ path: rf, before: r.existing, after: `${head.trimEnd()}\n\n${r.add.join('\n')}` })
+	}
 	try {
-		for (const w of changed) {
-			done.push({ path: w.file, before: w.text })
-			write(w.file, rewrite(w))
-		}
-		for (const [rf, r] of records) {
-			if (r.add.length === 0) continue
-			const head = r.existing ?? `# Changes\n\nThe record of the statements of \`${recordSource(rf)}\` (parent R292).\n`
-			done.push({ path: rf, before: r.existing })
-			write(rf, `${head.trimEnd()}\n\n${r.add.join('\n')}`)
+		const done = writeEdits(root, edits, { ...(opts.write ? { write: opts.write } : {}), restore: true })
+		if (!done.written) {
+			// A write the check refuses is listed as a line the migration cannot map is, and nothing is written (E2, R384).
+			for (const p of done.problems)
+				result.unmapped.push({
+					file: p.file,
+					...(p.line ? { line: p.line } : {}),
+					reason: `the write step refused it: ${p.message}`,
+					kind: 'refused',
+				})
+			return result
 		}
 	} catch (e) {
-		// The restore writes through the file system, not through `write`, which may be what failed; a file it cannot restore is reported.
-		const stuck: string[] = []
-		for (const d of done.reverse()) {
-			try {
-				if (d.before === undefined) rmSync(d.path, { force: true })
-				else writeFileSync(d.path, d.before)
-			} catch (r) {
-				stuck.push(`${relative(root, d.path)}: ${(r as Error).message}`)
-			}
-		}
-		const failed = (e as Error).message
+		if (!(e instanceof WriteFailure)) throw e
 		throw new Error(
-			stuck.length === 0
-				? `the migration failed partway, and every file is restored: ${failed}`
-				: `the migration failed partway (${failed}), and these files could not be restored: ${stuck.join('; ')}`,
+			e.stuck.length === 0
+				? `the migration failed partway, and every file is restored: ${e.failed}`
+				: `the migration failed partway (${e.failed}), and these files could not be restored: ${e.stuck.join('; ')}`,
 		)
 	}
 	result.written = true

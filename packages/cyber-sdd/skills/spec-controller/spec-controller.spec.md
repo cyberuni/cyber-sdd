@@ -8,6 +8,7 @@ imports:
   spec-controller: ./SKILL.md
   migrate: ../../src/spec/migrate.spec.md
   sdd: ../sdd/sdd.spec.md
+  code-controller: ../code-controller/code-controller.spec.md
 metadata:
   ail: "1.0"
 ---
@@ -615,7 +616,7 @@ flowchart TD
 - E78 (directed) `spec-controller` judges nothing and runs no test: it records each
   verdict as the call carries it, including `unevaluated` for a criterion with no collaboration graph or a collaboration marked thin,
   and never changes, questions, or re-derives it.
-  <!-- ail id: E78; sdd.from: `code-controller.spec.md` E68 to E76, project-spec#{R192, R112}; sdd.decided-by: Council 2026-12-01 {Q119, O102} -->
+  <!-- ail id: E78; sdd.from: project-spec#{R192, R112}, code-controller#{E68..E76}; sdd.decided-by: Council 2026-12-01 {Q119, O102} -->
 - E79 (directed) a Write from the workflow may carry
   the Oracle's finding that a design criterion's collaboration is thin. `spec-controller` records it as a row in the `## Coverage
   marks` section of the design spec folder's `verdicts.md`: the criterion, `thin`, what the Oracle found, the date, and

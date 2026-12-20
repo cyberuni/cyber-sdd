@@ -109,7 +109,7 @@ flowchart TD
   <!-- ail id: E4; sdd.from: select -->
 - E5 (directed) a criterion with no section, or whose feature has no `realization.md`, is
   listed as untraced with no edges and no tests; the roll-up reads it `unevaluated`.
-  <!-- ail id: E5; sdd.from: code-controller.spec.md E68 -->
+  <!-- ail id: E5; sdd.from: code-controller#E68 -->
 - E6 (induced) the tests of all the criteria, without repeats, are listed as the set to run.
   <!-- ail id: E6; sdd.from: select -->
 - E7 (induced) a changed file touches an edge whose callee is a script when the file is that

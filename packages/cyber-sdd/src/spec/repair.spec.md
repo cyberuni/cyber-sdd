@@ -56,23 +56,23 @@ flowchart TD
 ```
 
 - E1 (induced) when one statement is settled and the other is not, the unsettled one changes, by revision or removal, and the settled one stands.
-  <!-- ail id: E1; sdd.from: `spec-controller.spec.md` E48, project-spec#{K7, R67}; sdd.decided-by: Council 2026-12-09 {Q244, O389} -->
+  <!-- ail id: E1; sdd.from: project-spec#{K7, R67}, spec-controller#E48; sdd.decided-by: Council 2026-12-09 {Q244, O389} -->
 - E2 (induced) of two unsettled statements of different states, the lowest-ranked
   changes, and an assumed one ranks lowest.
-  <!-- ail id: E2; sdd.from: `spec-controller.spec.md` E49, project-spec#K2 -->
+  <!-- ail id: E2; sdd.from: project-spec#K2, spec-controller#E49 -->
 - E3 (induced) of an induced and a tentative statement, the induced one changes.
-  <!-- ail id: E3; sdd.from: `spec-controller.spec.md` E50, project-spec#K2 -->
+  <!-- ail id: E3; sdd.from: project-spec#K2, spec-controller#E50 -->
 - E4 (induced) of two induced statements, the older induction changes and the
   newer overrides it.
-  <!-- ail id: E4; sdd.from: `spec-controller.spec.md` E74, project-spec#{R180, K2} -->
+  <!-- ail id: E4; sdd.from: project-spec#{R180, K2}, spec-controller#E74 -->
 - E5 (induced) of two assumed statements, the older changes and the newer wins.
-  <!-- ail id: E5; sdd.from: `spec-controller.spec.md` E53, project-spec#R180 -->
+  <!-- ail id: E5; sdd.from: project-spec#R180, spec-controller#E53 -->
 - E6 (induced) of two tentative statements with no evidence that either is wrong,
   neither changes, and the conflict is written under the spec's Open questions.
-  <!-- ail id: E6; sdd.from: `spec-controller.spec.md` E52, project-spec#R179 -->
+  <!-- ail id: E6; sdd.from: project-spec#R179, spec-controller#E52 -->
 - E7 (induced) of two tentative statements, the one the evidence shows wrong changes,
   and the evidence is recorded.
-  <!-- ail id: E7; sdd.from: `spec-controller.spec.md` E51, project-spec#K7 -->
+  <!-- ail id: E7; sdd.from: project-spec#K7, spec-controller#E51 -->
 - E8 (assumed) of two tentative statements with evidence against both, the older changes, as for any two of one state
   (parent R180), and the evidence is recorded.
   <!-- ail id: E8 -->
@@ -83,4 +83,4 @@ flowchart TD
   <!-- ail id: E10 -->
 - E11 (induced) when both statements are settled, no agent changes either, and the
   conflict goes to the Council.
-  <!-- ail id: E11; sdd.from: `spec-controller.spec.md` E48, project-spec#R67 -->
+  <!-- ail id: E11; sdd.from: project-spec#R67, spec-controller#E48 -->

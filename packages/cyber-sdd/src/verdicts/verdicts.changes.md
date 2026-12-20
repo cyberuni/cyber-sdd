@@ -50,6 +50,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R112; added sdd.from project-spec#R172; added sdd.from project-spec#R173; added sdd.from project-spec#K9; added sdd.from project-spec#R177; added sdd.from project-spec#R210; removed sdd.from parent R112; removed sdd.from parent R172; removed sdd.from parent R173; removed sdd.from parent K9; removed sdd.from parent R177; removed sdd.from parent R210.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from code-controller#E46; added sdd.from code-controller#E49; added sdd.from code-controller#E60; removed sdd.from `code-controller.spec.md` E46; removed sdd.from `code-controller.spec.md` E49; removed sdd.from `code-controller.spec.md` E60.
+
 ## E6
 
 Record before 2026-12-18: (directed, from parent R112, R172, `code-controller.spec.md` E47, E48, E59; revised by the Council 2026-12-14, Q19 O50, from parent K9)
@@ -57,6 +59,8 @@ Record before 2026-12-18: (directed, from parent R112, R172, `code-controller.sp
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q19 O50` is named from the dated record: Council 2026-12-14 (record entry of this statement). Updated through the command: removed sdd.from Q19 O50; added sdd.decided-by Council 2026-12-14 Q19; added sdd.decided-by Council 2026-12-14 O50.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R112; added sdd.from project-spec#R172; added sdd.from project-spec#K9; removed sdd.from parent R112; removed sdd.from parent R172; removed sdd.from parent K9.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from code-controller#E47; added sdd.from code-controller#E48; added sdd.from code-controller#E59; removed sdd.from `code-controller.spec.md` E47; removed sdd.from `code-controller.spec.md` E48; removed sdd.from `code-controller.spec.md` E59.
 
 ## E7
 
@@ -131,6 +135,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 ## E18
 
 Record before 2026-12-18: (induced, from `code-controller.spec.md` E50)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from code-controller#E50; removed sdd.from `code-controller.spec.md` E50.
 
 ## E19
 

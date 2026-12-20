@@ -303,9 +303,9 @@ flowchart TD
   <!-- ail sdd.from: project-spec#R227 -->
 
 - E139 (assumed) an Ask sends the intent and returns what it implies for the controller's set, and whether the set already holds it.
-  <!-- ail id: E139; sdd.from: `implement-workflow.spec.md` E3, project-spec#R227 -->
+  <!-- ail id: E139; sdd.from: project-spec#R227, implement-workflow#E3 -->
 - E140 (assumed) a Write sends the Council's words, split into parts, to `spec-controller`, which places them and returns what it wrote.
-  <!-- ail id: E140; sdd.from: `implement-workflow.spec.md` E4 -->
+  <!-- ail id: E140; sdd.from: implement-workflow#E4 -->
 - E141 (assumed) a direct edit the Council made to a set goes to that set's controller as a Reconcile, which checks it within the set and returns what it kept, changed, and added, after the Ask every request sends. For a direct edit of the code, a Gate then sends `code-controller` the criteria the edit touches, and it returns each criterion's verdict and whether the gate passes (E144).
   <!-- ail id: E141; sdd.from: project-spec#R221; sdd.decided-by: Council 2026-12-11 F220 -->
 - E115 (directed) the controller each call goes to is the skill the

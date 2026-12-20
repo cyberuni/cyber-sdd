@@ -9,6 +9,7 @@ sources:
 imports:
   ids: ./ids.ts
   split: ../../skills/spec-controller/references/split.md
+  spec-controller-2: ../../skills/spec-controller/SKILL.md
 metadata:
   ail: "1.0"
 ---
@@ -52,12 +53,12 @@ flowchart TD
 
 - E1 (induced) the next ID of a prefix is the highest number of
   that prefix among the IDs the file defines, plus one.
-  <!-- ail id: E1; sdd.from: skills/spec-controller/SKILL.md V2; sdd.why: an ID is never reused, V2 -->
+  <!-- ail id: E1; sdd.from: spec-controller-2#V2; sdd.why: an ID is never reused, V2 -->
 - E3 (induced) an ID that a commit in the file's history
   removed counts although the file no longer holds it.
-  <!-- ail id: E3; sdd.from: skills/spec-controller/SKILL.md V3; sdd.why: an ID `git log -p` shows removed -->
+  <!-- ail id: E3; sdd.from: spec-controller-2#V3; sdd.why: an ID `git log -p` shows removed -->
 - E4 (induced) the IDs of each `--also` file, and of its history, count too.
-  <!-- ail id: E4; sdd.from: skills/spec-controller/SKILL.md V2, split; sdd.why: IDs are shared across the parent and its children -->
+  <!-- ail id: E4; sdd.from: split, spec-controller-2#V2; sdd.why: IDs are shared across the parent and its children -->
 - E5 (assumed) the next number is above the highest, never the lowest gap, since a gap may be the ID of a removed statement (E3).
   <!-- ail id: E5; sdd.decided-by: cyber-sdd#289 {Q125, O315} -->
 - E6 (assumed) a prefix that is an ID, such as `UC1` or `A1`, gives the next extension of it, `UC1.2` or `A1.2`.

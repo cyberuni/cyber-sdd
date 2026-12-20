@@ -3,6 +3,7 @@ name: spec-controller
 description: By name only
 user-invocable: false
 metadata:
+  ail: "1.0"
   references: "sdd.oracle research.method"
 ---
 
@@ -22,6 +23,7 @@ preview a design spec. Deriving tests from a spec is not this skill's: `code-con
 a call, the shape controller.md gives.
 
 ## Route
+<!-- ail id: commands -->
 
 | The caller's request | Mode |
 | --- | --- |
@@ -169,6 +171,7 @@ runs the same command later against the folder and its git history, not against 
   D8 onward in its `conclusion.md`.
 
 ## Done when
+<!-- ail id: done-when -->
 
 Before reporting done, check each of these against the result. Report any that fails. Here `C1` to `C10` of the
 criteria reference are written `spec C1` to `spec C10`.

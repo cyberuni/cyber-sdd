@@ -262,9 +262,13 @@ Record before 2026-12-18: (assumed, from `implement-workflow.spec.md` E3, parent
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R227; removed sdd.from parent R227.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from implement-workflow#E3; removed sdd.from `implement-workflow.spec.md` E3.
+
 ## E140
 
 Record before 2026-12-18: (assumed, from `implement-workflow.spec.md` E4, E6; renumbered from E4, 2026-12-09)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from implement-workflow#E4; removed sdd.from `implement-workflow.spec.md` E4.
 
 ## E141
 

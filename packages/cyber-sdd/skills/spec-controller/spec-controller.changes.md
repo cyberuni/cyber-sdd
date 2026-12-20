@@ -626,6 +626,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R192; added sdd.from project-spec#R112; removed sdd.from parent R192; removed sdd.from parent R112.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from code-controller#{E68..E76}; removed sdd.from `code-controller.spec.md` E68 to E76; imports entry code-controller.
+
 ## E79
 
 Record before 2026-12-18: (directed, the Council 2026-12-04, Q160 O178, from parent R212, R208, R196)

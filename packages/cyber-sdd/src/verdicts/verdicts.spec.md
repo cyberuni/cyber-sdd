@@ -139,10 +139,10 @@ flowchart TD
   <!-- ail id: E4 -->
 - E5 (directed) `holds`, `known-failing`, `known-issue`, and `declined` pass the gate, and an empty
   gate passes.
-  <!-- ail id: E5; sdd.from: `code-controller.spec.md` E46, `code-controller.spec.md` E49, `code-controller.spec.md` E60, project-spec#{R112, R172, R173, K9, R177, R210}; sdd.decided-by: Council 2026-12-14 {Q19, O50} -->
+  <!-- ail id: E5; sdd.from: project-spec#{R112, R172, R173, K9, R177, R210}, code-controller#{E46, E49, E60}; sdd.decided-by: Council 2026-12-14 {Q19, O50} -->
 - E6 (directed) `strained`, `flaky`, and `unevaluated` do not pass, so the gate
   fails and names them.
-  <!-- ail id: E6; sdd.from: `code-controller.spec.md` E47, `code-controller.spec.md` E48, `code-controller.spec.md` E59, project-spec#{R112, R172, K9}; sdd.decided-by: Council 2026-12-14 {Q19, O50} -->
+  <!-- ail id: E6; sdd.from: project-spec#{R112, R172, K9}, code-controller#{E47, E48, E59}; sdd.decided-by: Council 2026-12-14 {Q19, O50} -->
 - E7 (directed) a criterion that held at the base fails because of the change.
   <!-- ail id: E7; sdd.from: project-spec#R13, code-controller#E38 -->
 - E8 (directed) a criterion that was `strained` or `known-failing` at the base was already failing.
@@ -172,7 +172,7 @@ flowchart TD
   <!-- ail id: E17; sdd.from: project-spec#R177 -->
 - E18 (induced) the gate passes only when the project's verify or test script passes,
   so a call that says the script failed fails the gate whatever the verdicts are, and says so.
-  <!-- ail id: E18; sdd.from: `code-controller.spec.md` E50 -->
+  <!-- ail id: E18; sdd.from: code-controller#E50 -->
 - E19 (induced) a criterion with a standing row is decided by E14 to E17 first, and the verdict that gives is the
   criterion's verdict at the gate, so a `declined` row and a `known-issue` row each pass it, whatever the run gave.
   <!-- ail id: E19; sdd.from: code-controller#{E57, E58, E62}, project-spec#{R177, R182, K9}; sdd.decided-by: Council 2026-12-14 {Q19, O50} -->

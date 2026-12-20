@@ -18,33 +18,49 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 Record before 2026-12-18: (induced, from `spec-controller` skill V1)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#V1; removed sdd.from skills/spec-controller/SKILL.md V1; imports entry spec-controller-2.
+
 ## E2
 
 Record before 2026-12-18: (induced, from `spec-controller` skill V2)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#V2; removed sdd.from skills/spec-controller/SKILL.md V2.
 
 ## E3
 
 Record before 2026-12-18: (induced, from `spec-controller` skill V3)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#V3; removed sdd.from skills/spec-controller/SKILL.md V3.
+
 ## E4
 
 Record before 2026-12-18: (induced, from `spec-controller` skill V4)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#V4; removed sdd.from skills/spec-controller/SKILL.md V4.
 
 ## E5
 
 Record before 2026-12-18: (induced, from `spec-controller` skill V5)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#V5; removed sdd.from skills/spec-controller/SKILL.md V5.
+
 ## E6
 
 Record before 2026-12-18: (induced, from `spec-controller` skill V6)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#V6; removed sdd.from skills/spec-controller/SKILL.md V6.
 
 ## E7
 
 Record before 2026-12-18: (induced, from `spec-controller` skill V7, V8)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#V7; added sdd.from spec-controller-2#V8; removed sdd.from skills/spec-controller/SKILL.md V7; removed sdd.from skills/spec-controller/SKILL.md V8.
+
 ## E8
 
 Record before 2026-12-18: (induced, from `spec-controller` skill V9)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#V9; removed sdd.from skills/spec-controller/SKILL.md V9.
 
 ## E9
 
@@ -52,21 +68,31 @@ Record before 2026-12-18: (induced, from `spec-controller` skill V10, revised by
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 J256; added sdd.decided-by cyber-sdd#289 J256.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#V10; removed sdd.from skills/spec-controller/SKILL.md V10.
+
 ## E10
 
 Record before 2026-12-18: (induced, from `spec-controller` skill V11)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#V11; removed sdd.from skills/spec-controller/SKILL.md V11.
 
 ## E11
 
 Record before 2026-12-18: (induced, from `spec-controller` skill V12)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#V12; removed sdd.from skills/spec-controller/SKILL.md V12.
+
 ## E12
 
 Record before 2026-12-18: (induced, from `spec-controller` skill V13)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#V13; removed sdd.from skills/spec-controller/SKILL.md V13.
+
 ## E13
 
 Record before 2026-12-18: (induced, from `spec-controller` skill V14)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#V14; removed sdd.from skills/spec-controller/SKILL.md V14.
 
 ## E14
 

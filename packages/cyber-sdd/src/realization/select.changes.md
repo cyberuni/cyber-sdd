@@ -56,6 +56,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 Record before 2026-12-18: (directed, from code-controller.spec.md E68)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from code-controller#E68; removed sdd.from code-controller.spec.md E68.
+
 ## E6
 
 Record before 2026-12-18: (induced, from `select.ts`)

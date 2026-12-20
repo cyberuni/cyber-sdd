@@ -1,7 +1,7 @@
 // R196: each verdict row records the hashes of its inputs, and a row is stale when a recorded hash no longer matches.
 // An input is a file, a folder, or one part of a Markdown file, named relative to the root. A file hashes by its bytes;
 // a folder by the sorted `<relative path>:<file hash>` lines of every file under it (`.git` and `node_modules` left
-// out); a part, `<file>.md#R7`, by the text of the statement `- R7 ...` with its indented lines but not its `ail`
+// out); a part, `<file>.md#R7`, by the text of the statement `- **R7** ...` (or, until the specs are narrowed, the bare `- R7 ...`) with its indented lines but not its `ail`
 // annotation, or of the section whose heading is, or ends in, `R7` (as `## R7` in a realization), so a row rests on its own
 // criterion and its own collaboration, not on the whole spec. A path or part that does not exist hashes as `missing`, so a deleted input makes the row
 // stale, and a created one does too.
@@ -28,12 +28,12 @@ const normalize = (p: string): string => p.replace(/^\.\//, '').replace(/\/+$/, 
 const escapeRegExp = (id: string): string => id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
 /**
- * The lines of a statement (`- R7 ...` and the lines indented under it, its `ail` annotation left out, E8) or of a
+ * The lines of a statement (`- **R7** ...`, or the bare `- R7 ...`, and the lines indented under it, its `ail` annotation left out, E8) or of a
  * section (its heading to the next of its level).
  */
 function part(text: string, id: string): string | undefined {
 	const lines = text.split(/\r?\n/)
-	const statement = new RegExp(`^- ${escapeRegExp(id)}(?=[ (:])`)
+	const statement = new RegExp(`^- (?:\\*\\*${escapeRegExp(id)}\\*\\*|${escapeRegExp(id)})(?=[ (:])`)
 	const at = lines.findIndex((l) => statement.test(l))
 	if (at >= 0) {
 		let end = at + 1

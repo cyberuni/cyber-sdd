@@ -120,6 +120,19 @@ None.
 		put('spec.md', spec.replace('continued here.', 'continued there.'))
 		expect(hashInput(root, 'spec.md#R1')).not.toBe(r1)
 	})
+	it('E8: a bold statement `- **R7** (state) text` hashes as the bare form does, by its own lines', () => {
+		const bold = spec
+			.replace('- R1 (approved)', '- **R1** (approved)')
+			.replace('- R2 (approved)', '- **R2** (approved)')
+			.replace('- R10 (assumed)', '- **R10** (assumed)')
+		put('spec.md', bold)
+		const [r1, r2, r10] = ['R1', 'R2', 'R10'].map((id) => hashInput(root, `spec.md#${id}`))
+		expect([r1, r2, r10]).not.toContain('missing')
+		expect(new Set([r1, r2, r10]).size).toBe(3)
+		put('spec.md', bold.replace('second.', 'second, reworded.'))
+		expect(hashInput(root, 'spec.md#R1')).toBe(r1)
+		expect(hashInput(root, 'spec.md#R2')).not.toBe(r2)
+	})
 	it('E9: a section hashes by the lines under its heading, so an edit to another section leaves it alone', () => {
 		put('realization.md', realization)
 		const [r1, r2] = ['R1', 'R2'].map((id) => hashInput(root, `realization.md#${id}`))

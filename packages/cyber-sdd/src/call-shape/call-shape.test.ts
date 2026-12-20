@@ -78,6 +78,16 @@ describe('a line', () => {
 	})
 })
 
+describe('a bold statement', () => {
+	it('E8: the exempt statement is exempt in its bold form `- **R223** (state)` too, and no other', () => {
+		const r223 =
+			"- **R223** (directed) A check flags `implement` used with a controller's call\n  shape, such as `implement`'s Write.\n  <!-- ail sdd.from: R1 -->\n"
+		expect(findCallShapes(r223, 'packages/cyber-sdd/.agents/spec/README.md')).toEqual([])
+		expect(findCallShapes(r223, 'packages/cyber-sdd/.agents/spec/implement/README.md')).toHaveLength(1)
+		expect(findCallShapes(r223.replace('R223', 'R224'), 'packages/cyber-sdd/.agents/spec/README.md')).toHaveLength(1)
+	})
+})
+
 describe("the script's run", () => {
 	it("E9: with no finding, it says so and exits 0, and the package's own skills and specs pass", () => {
 		const clean = run(project({ 'skills/a/SKILL.md': "Send `code`'s Write.\n" }))

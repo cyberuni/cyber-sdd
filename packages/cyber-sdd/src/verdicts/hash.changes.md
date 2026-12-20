@@ -72,6 +72,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Update
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R196; added sdd.from project-spec#R212; added sdd.from project-spec#R280; removed sdd.from parent R196; removed sdd.from parent R212; removed sdd.from parent R280.
 
+Regression from the bold migration (unit 9i): the reader matched only the bare `- R7` form, so `file.md#R7` hashed as `missing` on a bold statement. It now finds the bold form and, until the narrowing, the bare one. Updated through the command: text.
+
 ## E9
 
 Record before 2026-12-18: (induced, from parent R196, R212)

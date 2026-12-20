@@ -76,8 +76,7 @@ flowchart TD
 - **E7** (assumed) a statement whose state is retired, and a line that
   holds `was:`, record history, in which `implement` was the controller; they are not flagged.
   <!-- ail -->
-- **E8** (assumed) the statement that settles this check, R223 of the parent README, names the shape it flags as its
-  example; it is exempt by its ID. No other statement is exempt.
+- **E8** (assumed) the statement that settles this check, R223 of the parent README, names the shape it flags as its example; it is exempt by its ID, written `- **R223** (state)` or, until the specs are narrowed, `- R223 (state)`. No other statement is exempt.
   <!-- ail -->
 - **E9** (assumed) with no finding, one line says so and the exit is 0; the package's own skills and specs pass.
   <!-- ail -->

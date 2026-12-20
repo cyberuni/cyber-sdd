@@ -139,3 +139,7 @@ Record before 2026-12-18: (induced, from src/verdicts/verdicts.ts decideGate)
 ## R102.11
 
 Record before 2026-12-18: (induced, from src/realization/serves.ts serves)
+
+## What it serves
+
+Unit 8 of spec-integrity: the bare R78 named the root's R78. Updated through the command: added sdd.from parent R78; removed sdd.from R78.

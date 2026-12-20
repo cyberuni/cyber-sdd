@@ -463,7 +463,7 @@ flowchart TD
   <!-- ail id: E37; sdd.from: Q96, parent R34 -->
 
 (directed) On every path, it marks no functional spec, since one can serve several features, and changes no criterion.
-  <!-- ail sdd.from: Q78, R141 -->
+  <!-- ail sdd.from: Q78, parent R29, parent R31 -->
 
 ### Deletion
 

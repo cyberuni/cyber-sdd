@@ -3,6 +3,8 @@ implements:
   - ../../.agents/spec/spec-integrity/README.md
 tests:
   - statement-update.test.ts
+imports:
+  spec-integrity: ../../.agents/spec/spec-integrity/README.md
 metadata:
   ail: "1.0"
 ---
@@ -55,6 +57,8 @@ flowchart TD
   U -->|E22: a failure before or during the writes| o22[Nothing written, or the files written reported]
   U -->|E23: the skill script and the command line| o23[The same result]
   U -->|E24: a reference to a statement of a spec file marked to be removed| o24[Refused, the file and its mark named]
+  U -->|E25: a line address, <path>:<line>| o25[The statement at that line updated, or the line said]
+  U -->|E26: text wrapped past the state| o26[Updated, its lines kept]
 ```
 
 - E1 (induced) a new text, a new state, or both, is written on the statement's line, as told and whatever the state is (the command judges neither the state nor who may change it), the annotation is kept, and a paragraph that names the source the agent gave and what changed is added to the statement's record entry, the entry made when there is none, in the same run as the registry (UC20, R310, R343, R320).
@@ -105,3 +109,7 @@ flowchart TD
   <!-- ail id: E23; sdd.from: ../../.agents/spec/spec-integrity/README.md#R342 -->
 - E24 (induced) a reference to add to a statement of a spec file marked to be removed (`metadata.sdd.removing`) is refused with the reason `marked-file` as the write step refuses it, naming the file and its mark, and no file is changed; a reference the statement carries already does not block the update (UC20.9, UC27.11, R496).
   <!-- ail id: E24; sdd.from: ../../.agents/spec/spec-integrity/README.md#R496 -->
+- E25 (induced) a line address, `<path>:<line>`, names the state-opening line at that line of a spec file, an ID-less line among several of its file included, and is accepted where a command takes an ID-less address; a line that is no statement line is refused, what is there is said, and no file is changed; the file is re-read before the write, so a stale line is stopped as E21 stops it (UC20, R402, R364).
+  <!-- ail id: E25; sdd.from: spec-integrity#{R402, R364} -->
+- E26 (induced) a statement whose text wraps onto the lines after its state, `- <ID> (<state>)` alone on its line (statement.spec.md E12), is a statement as `lint` reads it, and an update that leaves its text and state as they are keeps its lines as they are and is not refused for the first line having no text (UC20.3, R313).
+  <!-- ail id: E26; sdd.from: spec-integrity#R313 -->

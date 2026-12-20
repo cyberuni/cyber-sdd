@@ -3,6 +3,8 @@ implements:
   - ../../.agents/spec/spec-integrity/README.md
 tests:
   - show.test.ts
+imports:
+  spec-integrity: ../../.agents/spec/spec-integrity/README.md
 metadata:
   ail: "1.0"
 ---
@@ -41,6 +43,7 @@ flowchart TD
   S -->|E8: a key and an ID on the command line| o8[Refused]
   S -->|E9: a use case field bullet that cites it| o9[Listed among the citers by its field]
   S -->|E10: the skill script| o10[The same result]
+  S -->|E11: a line address, <path>:<line>| o11[The statement at that line, or the line said]
 ```
 
 - E1 (induced) reading `<path>#<ID>` shows the statement's text and state, each item it cites with the statements it resolves to, and every citer of it with its kind, file, and line (R307, R493).
@@ -63,3 +66,5 @@ flowchart TD
   <!-- ail id: E9; sdd.from: ../../.agents/spec/spec-integrity/README.md#R307, ../../.agents/spec/spec-integrity/README.md#R402 -->
 - E10 (induced) `rules.mjs read` of the `spec-controller` skill gives the result of `showStatement` for the same input, printing it and exiting 0, or printing that the ID names none and exiting 1, and changes no file (R342).
   <!-- ail id: E10; sdd.from: ../../.agents/spec/spec-integrity/README.md#R342, ../../.agents/spec/spec-integrity/README.md#R307 -->
+- E11 (induced) a line address, `<path>:<line>`, names the statement at that line of a spec file, so a statement whose ID another statement of its file also holds is read, with its own citations, and a line that is no statement line is refused with what is there said; an ID-less paragraph that opens with its state is read with an empty ID and no citers (R402, R493).
+  <!-- ail id: E11; sdd.from: spec-integrity#R402 -->

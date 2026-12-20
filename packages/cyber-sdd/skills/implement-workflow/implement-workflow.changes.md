@@ -236,6 +236,8 @@ Record before 2026-12-18: (directed, the Council 2026-12-01, Q98, from parent R1
 
 Record before 2026-12-18: (induced, from R127, parent R54, and `spec-controller.spec.md` E32 and E33, which replaced its R124)
 
+Unit 8 of spec-integrity: R127 was retired as prose by a8bc43e8; E26 already cites parent R54. Updated through the command: removed sdd.from R127.
+
 ## E27
 
 Record before 2026-12-18: (induced, from parent R54, UC1.4)
@@ -397,3 +399,15 @@ Record before 2026-12-18: (directed, the Council 2026-12-09, parent R228) on the
 ## Section: Deprecate
 
 Record before 2026-12-18: (induced; from R134) on the line "`code-controller` gets no Write for the deprecation.…"
+
+## Calls
+
+Unit 8 of spec-integrity: R83 was retired as prose by a8bc43e8; its successor is parent R70. Updated through the command: added sdd.from parent R70; removed sdd.from R83.
+
+## Routing a controller's return
+
+Unit 8 of spec-integrity: R86 was retired as prose by a8bc43e8; its successor is parent R65. Updated through the command: added sdd.from parent R65; removed sdd.from R86.
+
+## The Oracle's review
+
+Unit 8 of spec-integrity: R86 was retired as prose by a8bc43e8; its successor is parent R65. Updated through the command: added sdd.from parent R65; removed sdd.from R86.

@@ -40153,6 +40153,27 @@
 						}
 					]
 				},
+				"E26": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "parent R54",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "`spec-controller.spec.md` E32",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "E33",
+							"resolved": [
+								"skills/implement-workflow/implement-workflow.spec.md#E33"
+							]
+						}
+					]
+				},
 				"E27": {
 					"references": [
 						{
@@ -50728,6 +50749,17 @@
 							]
 						}
 					]
+				},
+				"E11": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#R402",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R402"
+							]
+						}
+					]
 				}
 			},
 			"retired": []
@@ -53778,6 +53810,17 @@
 							]
 						}
 					]
+				},
+				"E19": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#R402",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R402"
+							]
+						}
+					]
 				}
 			},
 			"retired": []
@@ -54186,6 +54229,29 @@
 							"item": "../../.agents/spec/spec-integrity/README.md#R496",
 							"resolved": [
 								".agents/spec/spec-integrity/README.md#R496"
+							]
+						}
+					]
+				},
+				"E25": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#{R402, R364}",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R402",
+								".agents/spec/spec-integrity/README.md#R364"
+							]
+						}
+					]
+				},
+				"E26": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#R313",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R313"
 							]
 						}
 					]

@@ -108,4 +108,23 @@ describe('read a statement and its references (spec-integrity UC19)', () => {
 		expect(JSON.parse(none.stdout)).toMatchObject({ found: false })
 		expect(run().status).toBe(2)
 	})
+	it('E11: a line address names the statement at that line, one that shares its ID included, and a line that is none is refused', () => {
+		put(
+			DESIGN,
+			spec(
+				'',
+				stmt('R1'),
+				stmt('R1', 'sdd.from: R1x'),
+				'(induced) Opens with its state.\n  <!-- ail sdd.from: R1 -->\n',
+			),
+		)
+		const first = showStatement(root, `${at(DESIGN)}:8`, root)
+		const second = showStatement(root, `${at(DESIGN)}:10`, root)
+		expect(first).toMatchObject({ found: true, id: 'R1', line: 8 })
+		expect(second).toMatchObject({ found: true, id: 'R1', line: 10 })
+		expect(showStatement(root, `${at(DESIGN)}:12`, root)).toMatchObject({ found: true, id: '', state: 'induced' })
+		const no = showStatement(root, `${at(DESIGN)}:6`, root)
+		expect(no).toMatchObject({ found: false })
+		expect(!no.found && no.message).toContain('is no statement line, it is `# T`')
+	})
 })

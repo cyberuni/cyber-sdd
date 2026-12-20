@@ -515,3 +515,7 @@ Record before 2026-12-18: (directed; Q78, 2026-11-30; from R141) on the line "On
 ## Section: Reconcile
 
 Record before 2026-12-18: (assumed; cold review 2026-12-05, from parent R61) on the line "Until the Council answers that question, the reply…"
+
+## Deprecation
+
+Unit 8 of spec-integrity: R141 was retired as prose by 25e4a742; its successors are parent R29 and parent R31. Updated through the command: added sdd.from parent R29; added sdd.from parent R31; removed sdd.from R141.

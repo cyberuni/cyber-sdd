@@ -3,9 +3,9 @@
 // project through the one reading the check uses (reading.ts) and changes no file.
 import { existsSync, statSync } from 'node:fs'
 import { join, resolve } from 'node:path'
-import { keyNameMessage, statementsHeld } from './locate.js'
+import { keyNameMessage, lineAddress, locate, statementsHeld } from './locate.js'
 import { designFileIn } from './markdown.js'
-import { readProject } from './reading.js'
+import { type Reading, readProject } from './reading.js'
 import { parseAt } from './statement.js'
 
 interface CiteShown {
@@ -58,6 +58,28 @@ export function showStatement(root: string, name: string, cwd: string = process.
 		message,
 		candidates,
 	})
+	const lineAt = lineAddress(name)
+	if (lineAt) {
+		// A line address (R402) names the statement at that line, whatever else holds its ID.
+		const found = locate(reading, base, name, cwd)
+		if (!found.ok) return none(found.message.replace(/, so nothing was written$/, ''))
+		const line = found.at.index + 1
+		const abs = found.at.abs
+		if (found.at.id === undefined) {
+			const p = parseAt(reading.doc(abs), found.at.index)
+			return {
+				found: true,
+				id: '',
+				file: reading.shown(abs),
+				line,
+				state: p.ok ? p.state : 'unreadable',
+				text: p.ok ? p.text : '',
+				cites: citesAt(reading, abs, line),
+				citers: [],
+			}
+		}
+		return shownAt(reading, abs, line, found.at.id)
+	}
 	if (id === '') return none(`${name} names no ID`)
 	let only: string | undefined
 	if (path !== undefined && path !== '') {
@@ -77,9 +99,11 @@ export function showStatement(root: string, name: string, cwd: string = process.
 			held,
 		)
 	const { file, line } = held[0] as { file: string; line: number }
-	const abs = resolve(base, file)
-	const parsed = parseAt(reading.doc(abs), line - 1)
-	const cites: CiteShown[] = reading
+	return shownAt(reading, resolve(base, file), line, id)
+}
+
+function citesAt(reading: Reading, abs: string, line: number): CiteShown[] {
+	return reading
 		.findings(abs)
 		.cites.filter((c) => c.line === line)
 		.map((c): CiteShown => {
@@ -89,6 +113,13 @@ export function showStatement(root: string, name: string, cwd: string = process.
 			if (!Array.isArray(r.covers)) return { list: c.list, item: c.item, resolved: [], wholeFile: true }
 			return { list: c.list, item: c.item, resolved: r.covers.map((x) => `${reading.shown(x.file)}#${x.id}`) }
 		})
+}
+
+/** The statement `id` at `line` of `abs`, with what it cites and its citers. */
+function shownAt(reading: Reading, abs: string, line: number, id: string): Shown {
+	const file = reading.shown(abs)
+	const parsed = parseAt(reading.doc(abs), line - 1)
+	const cites = citesAt(reading, abs, line)
 	// Every citer the graph covers: each statement and each field bullet or outcome sentence whose item resolves to it (R307, R402).
 	const citers: Citer[] = []
 	const seen = new Set<string>()

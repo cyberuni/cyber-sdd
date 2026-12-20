@@ -77,3 +77,7 @@ Source: spec-integrity R320, R397 (in the states the design spec holds them), un
 ## E18
 
 Source: spec-integrity R342 (in the states the design spec holds them), unit 7d of its build. Induced from `src/spec/statement-renumber.ts`, with its test `E18`.
+
+## E19
+
+Unit 8 of spec-integrity: duplicate IDs in one file can be told apart only by their line.

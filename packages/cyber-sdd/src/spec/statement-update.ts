@@ -442,10 +442,7 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 		}
 	}
 	// R313: the statement as it will be must read back as a statement.
-	const check = parseStatement(
-		replacement.join(' ').replace(/\s+/g, ' ').trimEnd() === '' ? '' : (replacement[0] as string),
-		annotation,
-	)
+	const check = parseStatement(replacement.map((l, k) => (k === 0 ? l.trimEnd() : l.trim())).join(' '), annotation)
 	if (!check.ok) return refuse('form', `${check.message}, so nothing was written`)
 	if (changes.length === 0 && addedEntries.length === 0)
 		return refuse('unchanged', `${at.address} already says that, so nothing was written`)

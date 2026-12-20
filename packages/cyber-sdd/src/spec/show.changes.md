@@ -45,3 +45,7 @@ Source: spec-integrity R307, R402 (approved by the Council), unit 7a of its buil
 ## E10
 
 Source: spec-integrity R342, R307 (approved by the Council), unit 7a of its build. Induced from `src/spec/show.ts`, with its test `E10`.
+
+## E11
+
+Unit 8 of spec-integrity: duplicate IDs in one file can be told apart only by their line.

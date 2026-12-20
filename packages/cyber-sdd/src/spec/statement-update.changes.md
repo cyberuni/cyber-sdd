@@ -101,3 +101,11 @@ Source: spec-integrity R342 (in the states the design spec holds them), unit 7b 
 ## E24
 
 Source: spec-integrity R496 (induced, UC27.11), unit 7k of its build: the cross-cutting parts of a spec file's removal mark that unit 7j left. Induced from `src/spec/write.ts, through src/spec/statement-update.ts`, with its test `E24`.
+
+## E25
+
+Unit 8 of spec-integrity: the migration of unlabeled paragraphs and duplicate IDs needs an address for them.
+
+## E26
+
+Unit 8 of spec-integrity: implement-workflow E26 refused with no text after its state although lint reads it.

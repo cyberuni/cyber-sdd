@@ -369,4 +369,24 @@ describe('renumber a statement and repair its citers (spec-integrity UC22)', () 
 		expect(get(DESIGN)).toBe(before)
 		expect(exec('R5').status).toBe(2)
 	})
+	it('E19: a line address names the statement to renumber when its file holds its ID twice, and a line with no ID is refused', () => {
+		put(
+			DESIGN,
+			spec(
+				'',
+				stmt('R1'),
+				stmt('R2'),
+				stmt('R2', 'sdd.from: R1'),
+				'(induced) Opens with its state.\n  <!-- ail sdd.from: R1 -->\n',
+			),
+		)
+		const idle = refused('R7', `${at(DESIGN)}:16`)
+		expect(idle.message).toContain('no statement with an ID')
+		expect(refused('R7', `${at(DESIGN)}:8`).message).toContain('is no statement line')
+		const r = done('R7', `${at(DESIGN)}:14`)
+		expect(r.done).toBe(true)
+		expect(ann('R7')).toBe('<!-- ail id: R7; sdd.from: R1 -->')
+		expect(get(DESIGN)).toContain('- R7 (directed) text of R2.')
+		expect(get(DESIGN)).toContain('- R2 (directed) text of R2.')
+	})
 })

@@ -3,6 +3,8 @@ implements:
   - ../../.agents/spec/spec-integrity/README.md
 tests:
   - statement-renumber.test.ts
+imports:
+  spec-integrity: ../../.agents/spec/spec-integrity/README.md
 metadata:
   ail: "1.0"
 ---
@@ -49,6 +51,7 @@ flowchart TD
   U -->|E16: a file changed after it was read| o16[Refused, nothing written]
   U -->|E17: a failure before or during the writes| o17[Nothing written, or the files written reported]
   U -->|E18: the skill script and the command line| o18[The same result]
+  U -->|E19: a line address, <path>:<line>| o19[The statement at that line renumbered, or the line said]
 ```
 
 - E1 (induced) the statement carries the new ID in its line, annotation, and record entry, each `sdd.from` and `sdd.serves` item that cited the old ID cites the new one, each citing statement's record entry names the old ID and what replaced it, the old ID is retired, and the check of the graph reports no reference to it, in the registry's same all-or-nothing write (UC22, R323, R326, R391).
@@ -87,3 +90,5 @@ flowchart TD
   <!-- ail id: E17; sdd.from: ../../.agents/spec/spec-integrity/README.md#R320, ../../.agents/spec/spec-integrity/README.md#R397 -->
 - E18 (induced) `rules.mjs renumber` of the `spec-controller` skill gives the result of `renumberStatement` for the same input, printing it and exiting 0, or printing the refusal and exiting 1 (R342).
   <!-- ail id: E18; sdd.from: ../../.agents/spec/spec-integrity/README.md#R342 -->
+- E19 (induced) a line address, `<path>:<line>`, names the statement to renumber when its ID is held by more than one statement of its file, and a line with no ID is refused as an ID-less address is (UC22, R402).
+  <!-- ail id: E19; sdd.from: spec-integrity#R402 -->

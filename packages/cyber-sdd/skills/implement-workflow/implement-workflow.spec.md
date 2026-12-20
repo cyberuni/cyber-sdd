@@ -209,7 +209,7 @@ One row per call the workflow makes to a controller.
 the controller's skill, or briefing a subagent, with that shape; the call's text starts
 with its shape and a colon, `Ask:`, `Write:`, or `Reconcile:`. A return may carry
 statement text, as E15 routes it.
-  <!-- ail sdd.from: Q62 O45, R83 -->
+  <!-- ail sdd.from: Q62 O45, parent R70 -->
 
 - E115 (directed) the controller each call goes to is the skill the
   setting `sdd.controllers` names, `sdd:spec-controller` and `sdd:code-controller` by default, loaded by that name with the Skill
@@ -272,7 +272,7 @@ flowchart TD
   <!-- ail id: E15; sdd.from: .agents/spec/implement/README.md -->
 
 (directed) The workflow decides no criterion's verdict; the test runner does.
-  <!-- ail sdd.from: P26, Q77, R86 -->
+  <!-- ail sdd.from: P26, Q77, parent R65 -->
 
 ### Routing a change to the criteria it reaches
 
@@ -328,7 +328,7 @@ flowchart TD
 
 (directed) After the verdicts are carried up, the Oracle reviews every feature the change touched, across sets. It yields
 findings, not verdicts, and writes no verdict.
-  <!-- ail sdd.from: P27, R86, parent R116 -->
+  <!-- ail sdd.from: P27, parent R116, parent R65 -->
 
 ```mermaid
 flowchart TD
@@ -477,7 +477,7 @@ flowchart TD
 - E26 (induced)
   when the evidence shows an unsettled statement was wrong, the failure goes to the spec controller with that
   evidence.
-  <!-- ail id: E26; sdd.from: R127, parent R54, `spec-controller.spec.md` E32, E33 -->
+  <!-- ail id: E26; sdd.from: parent R54, `spec-controller.spec.md` E32, E33 -->
 - E27 (induced) a fix that needs a settled statement changed goes to the
   Council.
   <!-- ail id: E27; sdd.from: parent R54, parent UC1.4 -->

@@ -434,4 +434,29 @@ describe('update a statement through the spec reference graph (spec-integrity UC
 		expect(r.message).toContain('gone soon')
 		expect(run({ text: 'x.' }, `${FN}#E1`)).toMatchObject({ updated: true })
 	})
+	it('E25: a line address names the state-opening line at that line, a statement wrapped past its state still updates, and a line that is none is refused', () => {
+		put(
+			DESIGN,
+			`---\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\n(induced) First.\n  <!-- ail sdd.from: R1 -->\n\n(induced) Second.\n  <!-- ail sdd.from: R1 -->\n\n## Requirements\n\n${stmt('R1')}- R2 (induced)\n  wrapped text.\n  <!-- ail id: R2; sdd.from: R1 -->\n`,
+		)
+		expect(refused({ text: 'x.' }, at(DESIGN)).reason).toBe('ambiguous')
+		const r = run({ removeFrom: ['R1'], addFrom: ['R2'] }, `${at(DESIGN)}:11`)
+		expect(r, JSON.stringify(r)).toMatchObject({ updated: true, address: `${DESIGN}:11` })
+		expect(get(DESIGN)).toContain('(induced) Second.\n  <!-- ail sdd.from: R2 -->')
+		expect(get(DESIGN)).toContain('(induced) First.\n  <!-- ail sdd.from: R1 -->')
+		const no = refused({ text: 'x.' }, `${at(DESIGN)}:6`)
+		expect(no.message).toContain('is no statement line, it is `# T`')
+		expect(refused({ text: 'x.' }, `${at(DESIGN)}:99`).reason).toBe('missing')
+		const w = run({ text: 'changed text.' }, `${at(DESIGN)}:18`)
+		expect(w).toMatchObject({ updated: true })
+		expect(run({ addServes: ['R1'] }, `${at(DESIGN)}:18`)).toMatchObject({ updated: true })
+		expect(get(DESIGN)).toContain('- R2 (induced) changed text.')
+	})
+	it('E26: a statement whose text starts on the line after its state keeps its form when only its references change', () => {
+		put(DESIGN, spec('', stmt('R1'), '- R2 (induced)\n  wrapped text.\n  <!-- ail id: R2; sdd.from: R1 -->\n'))
+		expect(run({ addServes: ['R1'] }, 'R2')).toMatchObject({ updated: true })
+		expect(get(DESIGN)).toContain(
+			'- R2 (induced)\n  wrapped text.\n  <!-- ail id: R2; sdd.from: R1; sdd.serves: R1 -->',
+		)
+	})
 })

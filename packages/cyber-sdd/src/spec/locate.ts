@@ -3,7 +3,7 @@
 // and `remove` find their statement here, so each names it the same way and refuses what names none the same way.
 import { existsSync } from 'node:fs'
 import { basename, resolve } from 'node:path'
-import { specFile } from './markdown.js'
+import { type Doc, specFile } from './markdown.js'
 import type { Reading } from './reading.js'
 import { indentOf, isFieldLine, isHeadingStatement, isStateLine, isStatementLine, parseAt } from './statement.js'
 
@@ -25,6 +25,13 @@ export function statementsHeld(
 /** Why a name that begins with a key names nothing on the command line, where no file declares it (R493). */
 export const keyNameMessage = (name: string, id: string): string =>
 	`${name}: a key means nothing on the command line, where no file declares it; name the file by its path, as <path>#${id}, or the ID alone`
+
+/** The path and 1-based line of a line address `<path>:<line>` (R402); undefined when `name` is no such address. */
+export function lineAddress(name: string): { path: string; line: number } | undefined {
+	if (name.includes('#')) return undefined
+	const m = /^(.*[/.~].*):(\d+)$/.exec(name)
+	return m ? { path: m[1] as string, line: Number(m[2]) } : undefined
+}
 
 interface Located {
 	abs: string
@@ -51,6 +58,8 @@ export function locate(reading: Reading, base: string, name: string, cwd: string
 		message: string,
 		more: { candidates?: { file: string; line: number }[] } = {},
 	): Locate => ({ ok: false, reason, message, ...more })
+	const lineAt = lineAddress(name)
+	if (lineAt) return locateLine(reading, name, lineAt, cwd)
 	const hash = name.lastIndexOf('#')
 	let path = hash < 0 ? undefined : name.slice(0, hash)
 	let rest = hash < 0 ? name.trim() : name.slice(hash + 1).trim()
@@ -93,15 +102,7 @@ export function locate(reading: Reading, base: string, name: string, cwd: string
 				{ candidates: hits.map((i) => ({ file: shown(only), line: i + 1 })) },
 			)
 		const i = hits[0] as number
-		let heading = basename(only)
-		for (let k = i - 1; k >= 0; k--) {
-			const h = /^#{1,6}\s+(.*)$/.exec(doc.lines[k] as string)
-			if (h && !doc.skip[k]) {
-				heading = (h[1] as string).trim()
-				break
-			}
-		}
-		return { ok: true, at: { abs: only, index: i, address: shown(only), heading } }
+		return { ok: true, at: { abs: only, index: i, address: shown(only), heading: headingAbove(doc, i, only) } }
 	}
 	const held = statementsHeld(reading, base, id, only)
 	if (held.length === 0)
@@ -139,4 +140,48 @@ export function locate(reading: Reading, base: string, name: string, cwd: string
 			}
 	}
 	return none('missing', `${id} holds no ${label} line, so nothing was written`)
+}
+
+/** The heading above line `i`, or the file's name when none is. */
+function headingAbove(doc: Doc, i: number, file: string): string {
+	for (let k = i - 1; k >= 0; k--) {
+		const h = /^#{1,6}\s+(.*)$/.exec(doc.lines[k] as string)
+		if (h && !doc.skip[k]) return (h[1] as string).trim()
+	}
+	return basename(file)
+}
+
+/** The state-opening line at a line of a spec file (R402): a statement with an ID, or a paragraph that opens with its state and has none. */
+function locateLine(reading: Reading, name: string, at: { path: string; line: number }, cwd: string): Locate {
+	const none = (reason: LocateReason, message: string): Locate => ({ ok: false, reason, message })
+	const file = specFile(resolve(cwd, at.path))
+	if (!file || !reading.files.includes(resolve(file)))
+		return none(
+			'missing',
+			`${at.path} is no spec file of the project, so ${name} names no statement, and nothing was written`,
+		)
+	const abs = resolve(file)
+	const doc = reading.doc(abs)
+	const shown = reading.shown(abs)
+	const i = at.line - 1
+	const line = doc.lines[i]
+	if (line === undefined)
+		return none('missing', `${shown} has no line ${at.line} (it has ${doc.lines.length}), so nothing was written`)
+	const there = doc.skip[i]
+		? 'a line of a code fence or the front matter'
+		: line.trim() === ''
+			? 'a blank line'
+			: `\`${line.trim().slice(0, 80)}\``
+	if (!doc.skip[i]) {
+		// The ID comes from the line itself: the snapshot keeps one statement for an ID that a file declares twice.
+		const id = /^\s*[-*+]\s+([^\s:]+)/.exec(line)?.[1]
+		if (id !== undefined && isStatementLine(line) && !isFieldLine(line))
+			return { ok: true, at: { abs, index: i, id, address: `${shown}:${at.line}`, heading: id } }
+		if (isStateLine(line) && !/^\s*[-*+]\s/.test(line)) {
+			const p = parseAt(doc, i)
+			if (p.ok && p.bare)
+				return { ok: true, at: { abs, index: i, address: `${shown}:${at.line}`, heading: headingAbove(doc, i, abs) } }
+		}
+	}
+	return none('usage', `${shown}:${at.line} is no statement line, it is ${there}, so nothing was written`)
 }

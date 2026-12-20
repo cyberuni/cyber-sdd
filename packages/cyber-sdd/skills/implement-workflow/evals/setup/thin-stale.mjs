@@ -93,12 +93,12 @@ function filesUnder(dir, prefix = "") {
 const normalize = (p) => p.replace(/^\.\//, "").replace(/\/+$/, "");
 const escapeRegExp = (id) => id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 /**
-* The lines of a statement (`- R7 ...` and the lines indented under it, its `ail` annotation left out, E8) or of a
+* The lines of a statement (`- **R7** ...`, or the bare `- R7 ...`, and the lines indented under it, its `ail` annotation left out, E8) or of a
 * section (its heading to the next of its level).
 */
 function part(text, id) {
 	const lines = text.split(/\r?\n/);
-	const statement = new RegExp(`^- ${escapeRegExp(id)}(?=[ (:])`);
+	const statement = new RegExp(`^- (?:\\*\\*${escapeRegExp(id)}\\*\\*|${escapeRegExp(id)})(?=[ (:])`);
 	const at = lines.findIndex((l) => statement.test(l));
 	if (at >= 0) {
 		let end = at + 1;

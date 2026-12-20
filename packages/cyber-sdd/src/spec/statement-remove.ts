@@ -10,7 +10,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { basename, dirname, relative, resolve, sep } from 'node:path'
 import {
 	citersOf,
-	designOf,
+	coversOf,
 	esc,
 	headingOf,
 	heldBy,
@@ -28,8 +28,8 @@ import { type Atom, atomOf, declaredOf, itemOf, render } from './list-items.js'
 import { locate } from './locate.js'
 import { isAnnotationComment, read, section } from './markdown.js'
 import { withParagraph } from './paragraph.js'
-import { type Reading, readProject } from './reading.js'
-import { expandRange, member } from './reference.js'
+import { readProject } from './reading.js'
+import { withoutEntry } from './record-entries.js'
 import { prepareReferences } from './refwrite.js'
 import { parseAt, parseStatement, statementSpan, writeAnnotation } from './statement.js'
 import type { Edit, WriteOptions, Written } from './write.js'
@@ -139,48 +139,6 @@ const reasonProblem = (reason: string): string | undefined =>
 			: /[\r\n]/.test(reason)
 				? 'the reason is one line'
 				: undefined
-
-/** The record file's text with the entry of an ID gone: its heading and what is under it, up to the next entry. */
-function withoutEntry(text: string, id: string): string {
-	const lines = text.split('\n')
-	const at = lines.findIndex((l) => l.trim() === `## ${id}`)
-	if (at < 0) return text
-	let end = lines.length
-	for (let k = at + 1; k < lines.length; k++)
-		if (/^#{1,2}\s/.test(lines[k] as string)) {
-			end = k
-			break
-		}
-	const kept = [...lines.slice(0, at), ...lines.slice(end)]
-	return kept.join('\n').replace(/\n{3,}/g, '\n\n')
-}
-
-/** The statements an item covers, a range by the IDs its file declares between its ends (R490), and a bare ID of a realization as the design spec beside it (R484). */
-function coversOf(
-	reading: Reading,
-	file: string,
-	item: string,
-	list: 'from' | 'serves',
-): { file: string; id: string }[] {
-	const design = designOf(file, reading.fs.isFile)
-	if (design) {
-		const a = atomOf(list, item, declaredOf(readEntries(reading.doc(file).front)))
-		if (a.kind === 'ids' && a.q === '') {
-			const known = reading.defined.get(reading.shown(design))
-			return a.members.flatMap((m) => {
-				const mm = member(m)
-				if ('id' in mm) return [{ file: design, id: mm.id }]
-				if (!('first' in mm)) return []
-				const all = expandRange(mm.first, mm.last)
-				return (Array.isArray(all) ? all : [mm.first, mm.last])
-					.filter((x) => known === undefined || known.has(x))
-					.map((id) => ({ file: design, id }))
-			})
-		}
-	}
-	const r = reading.ctx.resolver.resolveItem(item, file, list)
-	return r.ok && Array.isArray(r.covers) ? r.covers.map((x) => ({ file: resolve(x.file), id: x.id })) : []
-}
 
 /** Removes a statement and repairs its citers, or marks it, or keeps it, or refuses and writes nothing (UC21). */
 export function removeStatement(root: string, input: RemoveInput, options: WriteOptions = {}): Removed {

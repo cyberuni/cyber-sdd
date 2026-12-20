@@ -18,6 +18,7 @@ main(() =>
 			'renumber',
 			'entry',
 			'move',
+			'move-statement',
 			'ready',
 			'lint',
 			'statement',

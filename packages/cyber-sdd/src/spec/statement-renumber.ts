@@ -23,12 +23,13 @@ import {
 import { commitEdits } from './commit.js'
 import { recordFileOf } from './create.js'
 import { readEntries } from './entries.js'
-import { historyIds, registryIds } from './ids.js'
+import { historyIds, prefixOf, registryIds } from './ids.js'
 import { type Atom, atomOf, declaredOf, itemOf, render } from './list-items.js'
 import { locate, statementsHeld } from './locate.js'
 import { definedIds, isAnnotationComment, section, specFile } from './markdown.js'
 import { withParagraph } from './paragraph.js'
 import { readProject } from './reading.js'
+import { renamedEntry } from './record-entries.js'
 import { isStatementStart, parseAt, parseStatement, statementSpan, writeAnnotation } from './statement.js'
 import type { Edit, WriteOptions } from './write.js'
 
@@ -105,19 +106,6 @@ const refuse = (
 })
 
 const LISTS = ['from', 'serves'] as const
-
-/** The prefix of an ID: `R` of `R4`, `UC22` of `UC22.1` (R353). */
-const prefixOf = (id: string): string | undefined =>
-	/^([A-Z]{1,3}\d+)\.\d+$/.exec(id)?.[1] ?? /^([A-Z]{1,3})\d+$/.exec(id)?.[1]
-
-/** The record file's text with the entry of an ID under another ID, its body kept. */
-function renamedEntry(text: string, from: string, to: string): string {
-	const lines = text.split('\n')
-	const at = lines.findIndex((l) => l.trim() === `## ${from}`)
-	if (at < 0) return text
-	lines[at] = `## ${to}`
-	return lines.join('\n')
-}
 
 /** Renumbers a statement and repairs its citers, or refuses and writes nothing (UC22). */
 export function renumberStatement(root: string, input: RenumberInput, options: WriteOptions = {}): Renumbered {

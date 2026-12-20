@@ -7,10 +7,11 @@ import { existsSync, readFileSync } from 'node:fs'
 import { basename, dirname, join, resolve } from 'node:path'
 import { parse } from 'yaml'
 import { type CommitReason, commitEdits } from './commit.js'
-import { historyIds, nextId, registryIds } from './ids.js'
+import { historyIds, nextId, prefixOf, registryIds } from './ids.js'
 import { definedIds, read, specFile } from './markdown.js'
+import { insertStatement, sectionRange } from './place.js'
 import { prepareReferences } from './refwrite.js'
-import { parseStatement, statementSpan, writeAnnotation } from './statement.js'
+import { parseStatement, writeAnnotation } from './statement.js'
 import type { Edit, WriteOptions } from './write.js'
 
 export interface CreateInput {
@@ -85,16 +86,12 @@ const refuse = (
 	...more,
 })
 
-/** The prefix an ID's next number is taken from: `UC24` for `UC24.3`, `R` for `R5`. */
-const prefixOfId = (id: string): string | undefined =>
-	/^([A-Z]{1,3}\d+)\.\d+$/.exec(id)?.[1] ?? /^([A-Z]{1,3})\d+$/.exec(id)?.[1]
-
 /** The record file of a spec file: `<name>.changes.md` beside `<name>.spec.md`, else `changes.md` beside it (R402, record-entries). */
 export const recordFileOf = (file: string): string =>
 	file.endsWith('.spec.md') ? file.replace(/\.spec\.md$/, '.changes.md') : join(dirname(file), 'changes.md')
 
 /** The reason a file is marked to be removed in its front matter (R494), or none. */
-function removalMark(front: string | undefined): string | undefined {
+export function removalMark(front: string | undefined): string | undefined {
 	if (front === undefined) return undefined
 	try {
 		const mark = (parse(front) as { metadata?: { sdd?: { removing?: unknown } } } | null)?.metadata?.sdd?.removing
@@ -102,21 +99,6 @@ function removalMark(front: string | undefined): string | undefined {
 	} catch {
 		return undefined
 	}
-}
-
-/** The line index range of a section: after its heading, up to the next heading of any level, so a section's own statements are its own. */
-function sectionRange(lines: string[], headings: { level: number; text: string; line: number }[], name: string) {
-	const wanted = name
-		.replace(/^#+\s*/, '')
-		.trim()
-		.toLowerCase()
-	const at = headings.findIndex((h) => {
-		const text = h.text.toLowerCase()
-		return text === wanted || text.split(/\s+/)[0] === wanted
-	})
-	if (at < 0) return undefined
-	const next = headings[at + 1]
-	return { from: (headings[at] as { line: number }).line, to: next ? next.line - 1 : lines.length }
 }
 
 /** Creates a statement in a spec file, or refuses and writes nothing (UC18). */
@@ -138,7 +120,7 @@ export function createStatement(root: string, input: CreateInput, options: Write
 	if (!range) return refuse('missing-section', `${shown(abs)} has no section ${input.section}, so nothing was written`)
 
 	// The ID: the next of the prefix, counting the file, its history, and the registry (R303, R365), or the one asked for when it is that.
-	const prefix = input.id === undefined ? input.prefix : prefixOfId(input.id)
+	const prefix = input.id === undefined ? input.prefix : prefixOf(input.id)
 	if (prefix === undefined)
 		return refuse(
 			'usage',
@@ -217,33 +199,7 @@ export function createStatement(root: string, input: CreateInput, options: Write
 	// Where it goes: after the last statement of its family in the section, else at the section's end (R303).
 	const body = read(prepared.text)
 	const at = sectionRange(body.lines, body.headings, input.section) as { from: number; to: number }
-	const family = (other: string): boolean => {
-		const parent = /^([A-Z]{1,3}\d+)$/.test(prefix)
-		return parent ? new RegExp(`^${prefix}\\.\\d+$`).test(other) : new RegExp(`^${prefix}\\d+$`).test(other)
-	}
-	let insertAt = -1
-	let indent = ''
-	let sibling = false
-	for (let i = at.from; i < at.to; i++) {
-		const m = /^(\s*)[-*+]\s+([A-Z]{1,3}\d+(?:\.\d+)*)(?=[\s:(]|$)/.exec(body.lines[i] as string)
-		if (body.skip[i] || !m || !family(m[2] as string)) continue
-		insertAt = statementSpan(body, i).end
-		indent = m[1] as string
-		sibling = true
-	}
-	if (insertAt < 0) {
-		insertAt = at.to
-		while (insertAt > at.from && (body.lines[insertAt - 1] as string).trim() === '') insertAt--
-	}
-	const added = [`${indent}${line}`, `${indent}  ${annotation}`]
-	const lines = [...body.lines]
-	const needBlank =
-		!sibling &&
-		insertAt > 0 &&
-		(lines[insertAt - 1] as string).trim() !== '' &&
-		!/^\s*[-*+]\s/.test(lines[insertAt - 1] as string)
-	lines.splice(insertAt, 0, ...(needBlank ? ['', ...added] : added))
-	let text = lines.join('\n')
+	let text = insertStatement(body, at, prefix, (indent) => [`${indent}${line}`, `${indent}  ${annotation}`])
 
 	// The edge label of an `E` ID of a functional spec (R365): before the close of the first decision graph.
 	if (input.edge?.includes('{id}')) {

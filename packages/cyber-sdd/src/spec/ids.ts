@@ -38,6 +38,10 @@ export function registryIds(file: string): string[] {
 	}
 }
 
+/** The prefix an ID's next number is taken from: `UC24` for `UC24.3`, `R` for `R5` (R303, R353). */
+export const prefixOf = (id: string): string | undefined =>
+	/^([A-Z]{1,3}\d+)\.\d+$/.exec(id)?.[1] ?? /^([A-Z]{1,3})\d+$/.exec(id)?.[1]
+
 export interface NextId {
 	id: string
 	prefix: string

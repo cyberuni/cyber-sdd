@@ -37,6 +37,12 @@ export type Prepared =
 
 export const isUrl = (s: string): boolean => /^[A-Za-z][A-Za-z0-9+.-]*:\/\/\S+$/.test(s)
 
+/** The path an entry names `to` as from the folder `dir`, in the form an entry takes (R435, R473): `./x` or `../x`. */
+export function pathFrom(dir: string, to: string): string {
+	const r = relative(dir, to).split(sep).join('/')
+	return r.startsWith('..') ? r : `./${r}`
+}
+
 /** A name the key rule accepts (R446), from any text: lowercase letters and digits, one `-` between runs, at most 64 characters. */
 function keyOf(name: string): string {
 	const k = name

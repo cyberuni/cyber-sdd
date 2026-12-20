@@ -1,0 +1,83 @@
+# Changes
+
+The record of the statements of `statement-move.spec.md` (spec-integrity unit 7h).
+
+## A1
+
+Source: the statement move command of the spec reference graph (spec-integrity UC25), built from the Council's order for a spec reference graph that every spec reference write goes through. Placement: the actor, induced from the callers the build adds.
+
+## E1
+
+Source: spec-integrity R303, R357, R391 (in the states the design spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E1`.
+
+## E2
+
+Source: spec-integrity R451, R452, R455, R473 (in the states the design spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E2`.
+
+## E3
+
+Source: spec-integrity UC25.10, UC25.12, R456, R470, R482 (in the states the design spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E3`.
+
+## E4
+
+Source: spec-integrity R436, R453 (in the states the design spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E4`.
+
+## E5
+
+Source: spec-integrity UC25.7, R454, R455, R473 (in the states the design spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E5`.
+
+## E6
+
+Source: spec-integrity R376, R387 (in the states the design spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E6`.
+
+## E7
+
+Source: spec-integrity R376, R483 (in the states the design spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E7`.
+
+## E8
+
+Source: spec-integrity UC25.8, UC25.10, R365, R458 (in the states the design spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E8`.
+
+## E9
+
+Source: spec-integrity UC25.1, R322 (in the states the design spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E9`.
+
+## E10
+
+Source: spec-integrity UC25.2, UC25.9, R359, R459 (in the states the design spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E10`.
+
+## E11
+
+Source: spec-integrity UC25.4, R349 (in the states the design spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E11`.
+
+## E12
+
+Source: spec-integrity UC25.13, R485 (in the states the design spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E12`.
+
+## E13
+
+Source: spec-integrity UC25.14, R493 (in the states the design spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E13`.
+
+## E14
+
+Source: spec-integrity UC25.15, R506 (in the states the design spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E14`.
+
+## E15
+
+Source: spec-integrity R303, R365 (in the states the design spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E15`.
+
+## E16
+
+Source: spec-integrity UC25.5, R364 (in the states the design spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E16`.
+
+## E17
+
+Source: spec-integrity UC25.3, R320, R384 (in the states the design spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E17`.
+
+## E18
+
+Source: spec-integrity UC25.3, R320, R384 (in the states the design spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E18`.
+
+## E19
+
+Source: spec-integrity R342 (in the states the design spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E19`.

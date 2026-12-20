@@ -9,7 +9,7 @@ import { readEntries } from './entries.js'
 import { type Atom, atomOf, declaredOf, isRange, itemOf } from './list-items.js'
 import { designFileIn, isAnnotationComment, isDesignName, read } from './markdown.js'
 import type { Reading } from './reading.js'
-import { member } from './reference.js'
+import { expandRange, member } from './reference.js'
 import { indentOf, isHeadingStatement, isStatementStart, type Parsed, parseAt, statementSpan } from './statement.js'
 
 const CITE_LIST = { 'sdd.from': 'from', 'sdd.serves': 'serves', 'sdd.decided-by': 'decided-by' } as const
@@ -158,6 +158,33 @@ export function namesOf(reading: Reading, file: string, item: string, list: 'fro
 	}
 	return reading.ctx.resolver.names(item, file, list)
 }
+/** The statements an item covers, a range by the IDs its file declares between its ends (R490), and a bare ID of a realization as the design spec beside it (R484). */
+export function coversOf(
+	reading: Reading,
+	file: string,
+	item: string,
+	list: 'from' | 'serves',
+): { file: string; id: string }[] {
+	const design = designOf(file, reading.fs.isFile)
+	if (design) {
+		const a = atomOf(list, item, declaredOf(readEntries(reading.doc(file).front)))
+		if (a.kind === 'ids' && a.q === '') {
+			const known = reading.defined.get(reading.shown(design))
+			return a.members.flatMap((m) => {
+				const mm = member(m)
+				if ('id' in mm) return [{ file: design, id: mm.id }]
+				if (!('first' in mm)) return []
+				const all = expandRange(mm.first, mm.last)
+				return (Array.isArray(all) ? all : [mm.first, mm.last])
+					.filter((x) => known === undefined || known.has(x))
+					.map((id) => ({ file: design, id }))
+			})
+		}
+	}
+	const r = reading.ctx.resolver.resolveItem(item, file, list)
+	return r.ok && Array.isArray(r.covers) ? r.covers.map((x) => ({ file: resolve(x.file), id: x.id })) : []
+}
+
 /** The statements the one at line `i` holds: a use case with its extensions, or a heading over criteria (R349). */
 export function heldBy(doc: ReturnType<Reading['doc']>, i: number): string[] {
 	const held: string[] = []
@@ -239,6 +266,31 @@ export function rangeEndOf(
 					namesOf(reading, c.abs, itemOf(a.q, m), it.list).some((n) => resolve(n.file) === abs && n.id === id)
 				)
 					return { file: c.abs, line: c.index + 1, range: itemOf(a.q, m) }
+		}
+	}
+	return undefined
+}
+
+/** The first cited range that covers the statement, as an end of it or lying inside it (R485): its file, line, and the range as written. */
+export function rangeCovering(
+	reading: Reading,
+	abs: string,
+	id: string,
+): { file: string; line: number; range: string } | undefined {
+	for (const file of reading.files) {
+		const declared = declaredOf(readEntries(reading.doc(file).front))
+		for (const c of reading.findings(file).cites) {
+			const list = CITE_LIST[c.list]
+			if (list === 'decided-by') continue
+			const a = atomOf(list, c.item, declared)
+			if (a.kind !== 'ids') continue
+			for (const m of a.members) {
+				if (!isRange(m)) continue
+				const item = itemOf(a.q, m)
+				const hit = (n: { file: string; id: string }): boolean => resolve(n.file) === abs && n.id === id
+				if (namesOf(reading, file, item, list).some(hit) || coversOf(reading, file, item, list).some(hit))
+					return { file, line: c.line, range: item }
+			}
 		}
 	}
 	return undefined

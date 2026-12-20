@@ -18,7 +18,7 @@ import { type Doc, designFileIn, isDesignName, read } from './markdown.js'
 import { withParagraph } from './paragraph.js'
 import { readProject } from './reading.js'
 import { classify } from './reference.js'
-import { addEntry, deriveKey, isUrl, retargetPaths } from './refwrite.js'
+import { addEntry, deriveKey, isUrl, pathFrom, retargetPaths } from './refwrite.js'
 import { rewriteCite } from './rewrite-cites.js'
 import { DELIVERY } from './validate.js'
 import type { Edit, WriteOptions } from './write.js'
@@ -91,12 +91,6 @@ const oneLine = (s: string | undefined): s is string => s !== undefined && s.tri
 const inside = (base: string, p: string): boolean => {
 	const r = relative(base, p)
 	return r === '' || (!r.startsWith('..') && !isAbsolute(r))
-}
-
-/** The path a reference to `to` is written as from `dir`, in the form a record or a link takes: `./x` or `../x`. */
-const pathFrom = (dir: string, to: string): string => {
-	const r = posix(relative(dir, to))
-	return r.startsWith('..') ? r : `./${r}`
 }
 
 /** Moves or renames a spec file or a design spec's folder, or refuses and writes nothing (UC30). */

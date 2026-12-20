@@ -360,6 +360,8 @@ Council 2026-12-20, cyber-sdd#289 Q421 O790, the Council's words: "ok with q411 
 
 On judge finding cyber-sdd#304 F25 (round 26), settled by the agent. An agent revised this, as a subagent: the Inputs add "and, when it asks for one, the ID it wants", which UC18.3, UC18.6, and UC18.7 act on. It stays induced.
 
+Judge round 29 finding cyber-sdd#304 F41, settled by the agent. An agent revised this, as a subagent: the Success reads "the next ID (R303, R365)", and the rule for a prefix that is itself an ID is R303's. It stays induced.
+
 ## UC18.1
 
 An agent placed this (induced), as a subagent, as a failure path of UC18.
@@ -383,6 +385,8 @@ An agent revised this (induced), as a subagent, on cyber-sdd#289 Q290 and cyber-
 An agent revised this (induced), as a subagent, on cyber-sdd#289 F157: it now states the outcome, that the command never offers or accepts an ID V3 would flag; how the command learns the retired IDs, from the registry, moved to realization.md as a design note.
 
 Council 2026-12-19, cyber-sdd#289 F207, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent, to the scope cyber-sdd#289 Q334 O604 set, an ID unique within its spec file (R385): "used before and removed" now reads "used before and removed in the spec file it names". It cites the decision and the finding in its `sdd.from`; the state is unchanged.
+
+Judge round 29 finding cyber-sdd#304 F41, settled by the agent. An agent revised this, as a subagent: "the next ID of its prefix" now reads "the next ID" and cites R303 for it (R365 as well in R403 and UC18.6), so the rule that a prefix that is itself an ID gives its next extension is stated once, in R303. The state is unchanged.
 
 ## UC19
 
@@ -670,6 +674,8 @@ Council 2026-12-19, cyber-sdd#289 F216, on the Council's instruction of 2026-12-
 
 Council 2026-12-20, cyber-sdd#304 Q5 O18: a spec's statement IDs are list identifiers in the one form (R532). An agent revised this, as a subagent: it cites that form and defines no second one. The rest is unchanged. It stays induced.
 
+Judge round 29 finding cyber-sdd#304 F41, settled by the agent. An agent revised this, as a subagent: R532's open label form makes an extension such as `UC24.39` a label whose prefix is an ID, so "the next ID of its prefix" refused it as short of the next top-level `UC`. A prefix that is itself an ID, as `UC24` or `A1`, now gives the next extension at its level (R490), one past the highest extension number it has had in the file (R444); the rule is `src/spec/ids.spec.md` E6, moved up here and not given a separate rule. It stays induced.
+
 ## R304
 
 An agent placed this (induced), as a subagent, from UC18.1, to check G18, G19.
@@ -695,6 +701,8 @@ An agent revised this (induced), as a subagent, on cyber-sdd#289 Q290 and cyber-
 An agent revised this (induced), as a subagent, on cyber-sdd#289 F157: it states the outcome, that the command never offers or accepts an ID V3 would flag; "it learns the IDs used before from the IDs the registry holds as retired" moved to realization.md as a design note, and G23 left its `sdd.serves`.
 
 Council 2026-12-19, cyber-sdd#289 F207, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent, to the scope cyber-sdd#289 Q334 O604 set, an ID unique within its spec file (R385): "used before and removed" now reads "used before and removed in the spec file it names". It cites the decision and the finding in its `sdd.from`; the state is unchanged.
+
+Judge round 29 finding cyber-sdd#304 F41, settled by the agent. An agent revised this, as a subagent: "the next ID of its prefix" now reads "the next ID" and cites R303 for it (R365 as well in R403 and UC18.6), so the rule that a prefix that is itself an ID gives its next extension is stated once, in R303. The state is unchanged.
 
 ## R307
 
@@ -1502,6 +1510,8 @@ An agent revised this (induced), as a subagent, on cyber-sdd#289 F161: creating 
 
 Council 2026-12-19, cyber-sdd#289 F205, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent rewrote, as a subagent, the reference ``src/spec/ids.spec.md` E7` to ``../../../src/spec/ids.spec.md#E7``: a bare ID names an item of the citing file only (R437, cyber-sdd#289 Q332 O603), and an item of the parent is cited `parent#<ID>` (R386), where the space form `parent R295` is no way to write a reference (cyber-sdd#289 Q341 O617). The reference names the same item as before; text and state are otherwise unchanged. The path and ID written apart are written as one item relative to the citing file (R435).
 
+Judge round 29 finding cyber-sdd#304 F41, settled by the agent. An agent revised this, as a subagent: the same rule for a functional spec: a prefix that is itself an ID gives the next extension of it, as `src/spec/ids.spec.md` E6 says. It stays induced.
+
 ## R366
 
 An agent placed this (induced), as a subagent, from UC19.3, to check G17, G22, on cyber-sdd#289 F126.
@@ -1788,6 +1798,8 @@ An agent revised this (induced), as a subagent, on cyber-sdd#289 F200: it also c
 
 Council 2026-12-19, cyber-sdd#289 Q334 O604: "yes". Read as: a statement ID is unique within its spec file, not across the project's tree of design specs, and each spec file may number its IDs from 1; the registry still knows every ID used and retired in every spec file of the project (R444), so a command tells whether an ID has been used in the file it names; existing IDs need no change. This reverses cyber-sdd#289 Q315 O565 (unique across the project's whole tree of design specs). An agent revised this (induced), as a subagent: the ID is refused when a statement of the spec file the agent names holds it, design or functional, no longer when any statement of the project's tree of design specs holds it.
 
+Judge round 29 finding cyber-sdd#304 F41, settled by the agent. An agent revised this, as a subagent: "the next ID of its prefix" now reads "the next ID" and cites R303 for it (R365 as well in R403 and UC18.6), so the rule that a prefix that is itself an ID gives its next extension is stated once, in R303. The state is unchanged.
+
 ## UC18.7
 
 An agent placed this (assumed), as a subagent, as a failure path of UC18, on cyber-sdd#289 F164: nothing decides whether an unused ID that is not the next may be taken; refusing it keeps R303's next-ID rule.
@@ -1797,6 +1809,8 @@ Council 2026-12-19, cyber-sdd#289 Q304 O540: the Council confirmed the assumed s
 Approved by the Council 2026-12-19, cyber-sdd#289 Q304 O540.
 
 Council 2026-12-19, cyber-sdd#289 F207, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent, to the scope cyber-sdd#289 Q334 O604 set, an ID unique within its spec file (R385): "no statement holds and none held" now reads "no statement of the spec file it names holds or held". It cites the decision and the finding in its `sdd.from`; the state is unchanged.
+
+Judge round 29 finding cyber-sdd#304 F41, settled by the agent. An agent revised this, as a subagent: "the next ID of its prefix" now reads "the next ID" and cites R303 for it (R365 as well in R403 and UC18.6), so the rule that a prefix that is itself an ID gives its next extension is stated once, in R303. The state is unchanged.
 
 ## UC18.8
 
@@ -1984,6 +1998,8 @@ An agent revised this (induced), as a subagent, on cyber-sdd#289 F200: it also c
 
 Council 2026-12-19, cyber-sdd#289 Q334 O604: "yes". Read as: a statement ID is unique within its spec file, not across the project's tree of design specs, and each spec file may number its IDs from 1; the registry still knows every ID used and retired in every spec file of the project (R444), so a command tells whether an ID has been used in the file it names; existing IDs need no change. This reverses cyber-sdd#289 Q315 O565 (unique across the project's whole tree of design specs). An agent revised this (induced), as a subagent, as UC18.6: the ID is held by a statement of the spec file the agent names, no longer of the project's tree of design specs.
 
+Judge round 29 finding cyber-sdd#304 F41, settled by the agent. An agent revised this, as a subagent: "the next ID of its prefix" now reads "the next ID" and cites R303 for it (R365 as well in R403 and UC18.6), so the rule that a prefix that is itself an ID gives its next extension is stated once, in R303. The state is unchanged.
+
 ## R404
 
 An agent placed this (assumed), as a subagent, from UC18.7, to check G18, on cyber-sdd#289 F164.
@@ -1993,6 +2009,8 @@ Council 2026-12-19, cyber-sdd#289 Q304 O540: the Council confirmed the assumed s
 Approved by the Council 2026-12-19, cyber-sdd#289 Q304 O540.
 
 Council 2026-12-19, cyber-sdd#289 F207, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent, to the scope cyber-sdd#289 Q334 O604 set, an ID unique within its spec file (R385): "no statement holds or held" now reads "no statement of the spec file it names holds or held". It cites the decision and the finding in its `sdd.from`; the state is unchanged.
+
+Judge round 29 finding cyber-sdd#304 F41, settled by the agent. An agent revised this, as a subagent: "the next ID of its prefix" now reads "the next ID" and cites R303 for it (R365 as well in R403 and UC18.6), so the rule that a prefix that is itself an ID gives its next extension is stated once, in R303. The state is unchanged.
 
 ## R405
 
@@ -3687,6 +3705,8 @@ Judge round 27 finding cyber-sdd#304 F31, F32, and F33, settled by the agent. An
 
 Judge round 28 findings cyber-sdd#304 F37 and F40, settled by the agent. An agent revised this, as a subagent, mirroring R533: a reference resolves only to a label written the same way, so `E1` does not name `E01` (F37), and a paragraph declares an item through the line before the next blank line or before a fenced code block opens, whichever comes first (F40).
 
+Judge round 29 finding cyber-sdd#304 F42, settled by the agent. An agent revised this, as a subagent, mirroring R533: an ID declared twice anywhere in a file a reference names, cited or not, is reported with each place and makes the outcome not valid (R328); an uncited duplicate in a cited file fails the check.
+
 ## UC34
 
 Council 2026-12-20, cyber-sdd#289 Q427 O819, superseding the agent choice O806, the Council's words: "o819. o818.", after "should `check` do check the URL? I originally say no because it may not be reachable. But maybe it is ok to check and fallback or record it si not proven/validated?" Read as O819. An agent placed this use case, as a subagent, from G19 and G21: the Trigger and the Success carry the Council's option and are approved; the Entry points and the Inputs, as UC23's, are induced.
@@ -3862,6 +3882,8 @@ Council 2026-12-20, cyber-sdd#304 Q5 O18, the Council's words: "q5: o18 is fine,
 Council 2026-12-20, cyber-sdd#304 Q10 O26, the Council's words: "Q10: o26. agree. The ID can occurs anywhere and in any format, such as html, typescript, python, etc. It is not feasible for the AIL to check those. AIL (the syntax and structure part) is an subset of Markdown." An agent revised this, as a subagent, to say that the rule "a removed label is never given to a new item" stays an authoring rule, and that nothing in this spec detects it in a file that is not a spec, as N15 does for a spec's IDs. The Council's reason: the ID can occur anywhere and in any format, such as HTML, TypeScript, or Python, so AIL cannot check those, AIL, the syntax and structure part, being a subset of Markdown. Judge round 27 finding cyber-sdd#304 F32: a paragraph runs through the line before the next blank line. Finding F33: a duplicate or an inline-only label is reported when a reference names the file, that reference does not resolve, and the outcome is not valid (R328).
 
 Judge round 28 findings cyber-sdd#304 F37 and F40, settled by the agent. An agent revised this, as a subagent: (F37) a reference resolves only to a label written the same way, the digits compared as written, so `evidence#E1` does not name an item labeled `E01`, though the two labels in one file are still a duplicate; the source is `.research/list-identifiers/conclusion.md` section 2 item 1, the definition the Council took with cyber-sdd#304 Q5 O18. (F40) a paragraph's extent ends at the line before the next blank line or before a fenced code block opens, whichever comes first, since R532 says a fence never belongs to a paragraph, and a fence directly under a bold-label paragraph satisfies both.
+
+Judge round 29 finding cyber-sdd#304 F42, settled by the agent. An agent revised this, as a subagent, to attach the outcome to every duplicate and not only to the inline-only case: a duplicate anywhere in a file a reference names, cited or not, is reported with each of its places and makes the outcome not valid (R328), and a reference to a duplicated label does not resolve. The source is `.research/list-identifiers/conclusion.md` section 2 item 6, the definition the Council took with cyber-sdd#304 Q5 O18, which says the check reports each place with its file and line.
 
 ## R534
 

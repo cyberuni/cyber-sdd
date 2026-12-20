@@ -60,6 +60,7 @@ type Reason =
 	| 'range'
 	| 'cited'
 	| 'not-marked'
+	| 'key-collision'
 	| 'form'
 	| 'reference'
 	| 'marked-reference'
@@ -428,6 +429,7 @@ export function removeStatement(root: string, input: RemoveInput, options: Write
 	if (succ) {
 		const s = succ
 		// The successor as each citing file writes it (R472): a bare ID where its file resolves it, else through the key its record declares, an entry added when it declares none (R473).
+		let collided = false
 		const succItem = new Map<string, { q: string; id: string }>()
 		const prepare = (file: string): { q: string; id: string } | string => {
 			const have = succItem.get(file)
@@ -443,7 +445,10 @@ export function removeStatement(root: string, input: RemoveInput, options: Write
 					root: base,
 					lists: { from: [`${rel.startsWith('..') ? rel : `./${rel}`}#${s.id}`], serves: [], decidedBy: [] },
 				})
-				if (!p.ok) return `${sh(file)}: ${p.message}`
+				if (!p.ok) {
+					if (p.collision) collided = true
+					return `${sh(file)}: ${p.message}`
+				}
 				texts.set(file, p.text)
 				for (const a of p.added) entries.push({ file: sh(file), record: a.record, key: a.key, reference: a.reference })
 				const a = atomOf('from', p.lists.from[0] as string, declaredOf(readEntries(read(p.text).front)))
@@ -465,11 +470,13 @@ export function removeStatement(root: string, input: RemoveInput, options: Write
 					{ item: s.address },
 				)
 			const item = prepare(c.abs)
-			if (typeof item === 'string') return refuse('reference', `${item}, so nothing was written`)
+			if (typeof item === 'string')
+				return refuse(collided ? 'key-collision' : 'reference', `${item}, so nothing was written`)
 		}
 		for (const t of tests) {
 			const item = prepare(t.spec)
-			if (typeof item === 'string') return refuse('reference', `${item}, so nothing was written`)
+			if (typeof item === 'string')
+				return refuse(collided ? 'key-collision' : 'reference', `${item}, so nothing was written`)
 		}
 		// Phase two: the lines, read from each file's text with its entries, whose indexes shift by the lines the entries added.
 		for (const c of cites) {

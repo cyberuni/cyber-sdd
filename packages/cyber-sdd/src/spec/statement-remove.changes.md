@@ -111,3 +111,7 @@ Spec-integrity unit 8d: format after the references are rewritten. The reference
 ## E20
 
 Source: spec-integrity R342 (in the states the design spec holds them), unit 7c of its build. Induced from `src/spec/statement-remove.ts`, with its test `E20`.
+
+## E21
+
+Unit 9x: the refusal for a derived key that collides is one reason, key-collision, in every command.

@@ -34,7 +34,11 @@ export type Prepared =
 			/** What the command wrote as given, with why (R529). */
 			kept: string[]
 	  }
-	| { ok: false; message: string }
+	| {
+			ok: false
+			message: string /** The reason is a key collision (R498), not an invalid reference. */
+			collision?: true
+	  }
 
 export const isUrl = (s: string): boolean => /^[A-Za-z][A-Za-z0-9+.-]*:\/\/\S+$/.test(s)
 
@@ -509,7 +513,7 @@ export function prepareReferences(input: { file: string; text: string; root: str
 		}
 	} catch (e) {
 		// R498: two entries would derive one key; none is derived and the agent gives each its key.
-		if (e instanceof KeyCollision) return { ok: false, message: e.message }
+		if (e instanceof KeyCollision) return { ok: false, message: e.message, collision: true }
 		throw e
 	}
 	if (failed) return { ok: false, message: failed }

@@ -52,7 +52,7 @@ flowchart TD
   <!-- ail id: E2; sdd.from: ../../.agents/spec/spec-integrity/README.md#R498 -->
 - E3 (induced) the key of an entry for a URL is derived from the last part of its path without its extension (R498, R514).
   <!-- ail id: E3; sdd.from: ../../.agents/spec/spec-integrity/README.md#{R498, R514} -->
-- E4 (induced) a derived key that equals one of the file's records declares, or one the command has derived for this change, is derived for none of the entries involved: the command refuses, names them, never adds a number, and a derived key always follows the key rule (R498, R503, R446).
+- E4 (induced) a derived key that equals one of the file's records declares, or one the command has derived for this change, is derived for none of the entries involved: the command refuses under the reason `key-collision`, names them, never adds a number, and a derived key always follows the key rule (R498, R503, R446).
   <!-- ail id: E4; sdd.from: ../../.agents/spec/spec-integrity/README.md#{R498, R503, R446} -->
 - E5 (induced) an entry is added to a record of the front matter, the record made before `metadata` when the file has none, and the front matter made when the file has none, and the file's other text is as it was (R473).
   <!-- ail id: E5; sdd.from: ../../.agents/spec/spec-integrity/README.md#R473 -->

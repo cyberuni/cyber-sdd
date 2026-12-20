@@ -206,7 +206,7 @@ describe('create a statement through the spec reference graph (spec-integrity UC
 		put(DESIGN, spec('imports:\n  a: ./other.spec.md\n', stmt('R1')))
 		const before = get(DESIGN)
 		const r = make({ from: ['../../src/a.spec.md#E1'], prefix: 'R' })
-		expect(r).toMatchObject({ created: false, reason: 'reference' })
+		expect(r).toMatchObject({ created: false, reason: 'key-collision' })
 		expect((r as { message: string }).message).toContain('R498')
 		expect((r as { message: string }).message).not.toContain('a-2')
 		expect(get(DESIGN)).toBe(before)

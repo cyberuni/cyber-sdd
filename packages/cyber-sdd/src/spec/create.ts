@@ -47,6 +47,7 @@ type Reason =
 	| 'id-held'
 	| 'id-removed'
 	| 'id-not-next'
+	| 'key-collision'
 	| CommitReason
 
 export type Created =
@@ -194,7 +195,8 @@ export function createStatement(root: string, input: CreateInput, options: Write
 		root: base,
 		lists: { from: input.from ?? [], serves: input.serves ?? [], decidedBy: input.decidedBy ?? [] },
 	})
-	if (!prepared.ok) return refuse('reference', `${prepared.message}, so nothing was written`)
+	if (!prepared.ok)
+		return refuse(prepared.collision ? 'key-collision' : 'reference', `${prepared.message}, so nothing was written`)
 	let annotation: string
 	try {
 		annotation = writeAnnotation({

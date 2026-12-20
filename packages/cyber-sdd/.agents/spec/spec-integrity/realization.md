@@ -1157,6 +1157,8 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
   <!-- ail id: R498.5; sdd.from: R498, ../../../src/spec/refwrite.ts -->
 - R498.6 (induced) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1--move-or-rename-a-spec-file-or-a-design-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E27`.
   <!-- ail id: R498.6; sdd.from: R498, ../../../src/spec/spec-move.ts; sdd.decided-by: Council 2026-12-20 {CQ4, O65} -->
+- R498.7 (induced) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E21`.
+  <!-- ail id: R498.7; sdd.from: R498, ../../../src/spec/statement-remove.ts; sdd.decided-by: Council 2026-12-20 {CQ4, O65} -->
 
 ## R499
 

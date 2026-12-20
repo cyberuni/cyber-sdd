@@ -36,6 +36,8 @@ The reference lists were formatted through the command (src/spec/statement-updat
 
 Source: spec-integrity R498 (Council 2026-12-20, cyber-sdd#304 CQ4 O65), build 9 unit 9c. A derived key that equals one another entry holds or would derive is refused, never given a number by the command. Updated through the command: text.
 
+Unit 9x: the refusal for a derived key that collides is one reason, key-collision, in every command (a reference refusal before). Updated through the command: text.
+
 ## E6
 
 Source: spec-integrity R311, R384 (in the states the design spec holds them), unit 7b of its build. Induced from `src/spec/statement-update.ts`, with its test `E6`.

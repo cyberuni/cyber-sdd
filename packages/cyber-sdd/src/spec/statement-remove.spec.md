@@ -53,6 +53,7 @@ flowchart TD
   U -->|E18: a file changed after it was read| o18[Refused, nothing written]
   U -->|E19: a failure before or during the writes| o19[Nothing written, or the files written reported]
   U -->|E20: the skill script and the command line| o20[The same result]
+  U -->|E21: a successor whose entry key collides| o21[Refused under key-collision, the entries named]
 ```
 
 - E1 (induced) the statement, its annotation, and its record entry are gone and its ID is retired, each `sdd.from` and `sdd.serves` item that cited it cites the successor instead, each citing statement's record entry names the removed ID and what replaced it, and the check of the graph reports no reference to the removed ID, in the registry's same all-or-nothing write (UC21, R315, R317, R318, R320).
@@ -95,3 +96,5 @@ flowchart TD
   <!-- ail id: E19; sdd.from: ../../.agents/spec/spec-integrity/README.md#{R320, R397} -->
 - E20 (induced) `rules.mjs remove` of the `spec-controller` skill gives the result of `removeStatement` for the same input, printing it and exiting 0, or printing the refusal and exiting 1 (R342).
   <!-- ail id: E20; sdd.from: ../../.agents/spec/spec-integrity/README.md#R342 -->
+- E21 (induced) a successor that a citing file would write through a new entry whose derived key equals a key another entry holds or would derive is refused under the reason `key-collision`, the entries named, and no file is changed (UC21, R498).
+  <!-- ail id: E21; sdd.from: spec-integrity#R498 -->

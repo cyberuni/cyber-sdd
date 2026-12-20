@@ -6388,6 +6388,12 @@ The Architect of 2026-12-20: the decision this edge carries out is recorded in i
 
 Build 9 unit 9c (2026-12-20): the edge gained the test `spec-move.test.ts#E27`, the criterion of a key derived for an entry the move adds that equals a key the citing file holds (refused, never numbered). Edge line written by hand.
 
+## R498.7
+
+Build 9 unit 9x (2026-12-20): the edge into `src/spec/statement-remove.ts`, whose successor entry derives a key through `refwrite.ts`; a collision there refuses under `key-collision` like every other command (`statement-remove.test.ts#E21`). Edge line and entry written by hand.
+
+Updated through the command: added sdd.decided-by Council 2026-12-20 CQ4; added sdd.decided-by Council 2026-12-20 O65.
+
 ## R499.1
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/resolve.ts`, built in commit f62370c7.

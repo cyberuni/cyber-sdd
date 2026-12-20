@@ -464,6 +464,14 @@ describe('remove a statement and repair its citers (spec-integrity UC21)', () =>
 		expect(r.done === false && r.written).toHaveLength(1)
 		expect(r.done === false && r.message).toContain('not undone')
 	})
+	it('E21: a successor whose derived entry key equals a key the citing file holds is refused as a key collision, the entries named, nothing written (R498)', () => {
+		put('src/b.spec.md', spec('', stmt('E1')))
+		put(FN, spec(`${IMP}  b: ./other.spec.md\n`, stmt('E1', 'sdd.from: spec#R4'), stmt('E2', 'sdd.from: spec#R1')))
+		const r = refused({ successor: '../src/b.spec.md#E1', cwd: at('.agents') })
+		expect(r.reason).toBe('key-collision')
+		expect(r.message).toContain('R498')
+		expect(r.message).not.toContain('b-2')
+	})
 	it('E20: rules.mjs remove gives the result of removeStatement for the same input', () => {
 		const script = join(import.meta.dirname, '../../skills/spec-controller/scripts/rules.mjs')
 		const exec = (...args: string[]) => spawnSync('node', [script, 'remove', ...args], { cwd: root, encoding: 'utf8' })

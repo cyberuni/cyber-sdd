@@ -132,7 +132,7 @@ describe('update a statement through the spec reference graph (spec-integrity UC
 		put(DESIGN, get(DESIGN).replace('---\n', '---\nimports:\n  a: ./other.spec.md\n'))
 		const before = get(DESIGN)
 		const r = refused({ addFrom: ['../../src/a.spec.md#E1'] })
-		expect(r.reason).toBe('reference')
+		expect(r.reason).toBe('key-collision')
 		expect(r.message).toContain('R498')
 		expect(r.message).not.toContain('a-2')
 		expect(get(DESIGN)).toBe(before)

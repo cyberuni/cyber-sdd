@@ -63,6 +63,7 @@ type Reason =
 	| 'already-carried'
 	| 'overlap'
 	| 'partial-range'
+	| 'key-collision'
 	| 'reference'
 	| 'marked-reference'
 	| 'marked-file'
@@ -207,7 +208,8 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 	for (const list of LISTS)
 		for (const item of adds[list]) {
 			const p = prepare(list, item, text)
-			if (!p.ok) return refuse('reference', `${p.message}, so nothing was written`, { item })
+			if (!p.ok)
+				return refuse(p.collision ? 'key-collision' : 'reference', `${p.message}, so nothing was written`, { item })
 			text = p.text
 			addedEntries.push(...p.added)
 			kept.push(...p.kept)
@@ -231,7 +233,8 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 				continue
 			}
 			const p = prepare(list, item, text)
-			if (!p.ok) return refuse('reference', `${p.message}, so nothing was written`, { item })
+			if (!p.ok)
+				return refuse(p.collision ? 'key-collision' : 'reference', `${p.message}, so nothing was written`, { item })
 			normalizedRemoves[list].push(pick(p, list))
 		}
 

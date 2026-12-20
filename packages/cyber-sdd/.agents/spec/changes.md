@@ -618,6 +618,8 @@ Judge round 35 F12: R199 no longer restates R532 and R280; the declaring label i
 
 Judge round 36 F2: the rule for where and in what form a label declares is spec-integrity R546, not R532 (which holds the label's form and the opt-in). Updated through the command: text.
 
+cyber-sdd#304 Q37 O91: the form applies to a functional spec's use case as to a design spec's; R286 holds its upward links and R305 its state. Updated through the command: text; added sdd.decided-by cyber-sdd#304 Q37; added sdd.decided-by cyber-sdd#304 O91.
+
 ## R200
 
 Record before 2026-12-18: (directed, agent choice accepted, Q135 D15; serves R191; from UC*, G8, A4)
@@ -731,6 +733,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Update
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q70 O195; serves R199; from UC*, G8, A4)
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q70 O195; added sdd.decided-by cyber-sdd#289 Q70; added sdd.decided-by cyber-sdd#289 O195.
+
+cyber-sdd#304 Q37 O91 (the Council: 'functional spec are also specs and agent instructions. Same logic applies.'): the functional spec's use-case `- **serves:** parent#R6` bullets were 'not statements and stay as they are'; now the use case is a statement and its upward links are in its annotation's sdd.serves, so the reference graph covers them, as Q34 O84 requires for this release. Updated through the command: text; added sdd.decided-by cyber-sdd#304 Q37; added sdd.decided-by cyber-sdd#304 O91; added sdd.decided-by cyber-sdd#304 Q34; added sdd.decided-by cyber-sdd#304 O84.
 
 ## R287
 
@@ -3205,3 +3209,11 @@ Created through the command (induced), from controller, sdd-oracle-default.
 ## R304.1
 
 Created through the command (induced), from code-controller, need-check, sdd-architect-default, sdd-oracle-default.
+
+## R305
+
+Created for cyber-sdd#304 Q37 O91 (the Council: 'functional spec are also specs and agent instructions. Same logic applies.'). Evidence: functional specs write a use case with no state; their actors (A1) and extensions (UC<n>.m) are induced with sdd.from the key imports: declares for the code (63 induced, 11 assumed, 8 directed of 82 extensions), and 688 of 1150 criteria are induced; no functional use case cites a Council word. The strongest-state-of-criteria rule was not taken: a use case does not own criteria, which cite edges. Agent-settled; the Council may object.
+
+## R306
+
+Created for cyber-sdd#304 Q37 O91. The migration is a later unit of work and is not built or run by this spec's Write; the commands it uses (spec-integrity UC20, update on a use case's address, and the check's refusal of a leftover bullet) are the criteria spec-integrity gains in the same change.

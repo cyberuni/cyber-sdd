@@ -7034,3 +7034,11 @@ Build 9 unit 9m (2026-12-20): edge into `spec-remove.ts`, R547 (which replaced R
 ## R547
 
 Council 2026-12-20, cyber-sdd#304 Q30 (withdrawn): R545 stood in the Use cases section by mistake, under UC27 beside its extension UC27.12, where no trace reads it. This statement replaces it in the Criteria section under `### UC27`, with the same text, sources, and decisions (cyber-sdd#304 Q26 O46); R545 is removed with this one as its successor, so each statement that cited R545 cites this one.
+
+## R548
+
+Created for cyber-sdd#304 Q37 O91 and Q34 O84: a functional spec's use case is a statement, so its upward links are inside the reference graph. Build: the update command's --add-serves and --remove-serves take a use case's address <path>#UC<n>, today the address of a field bullet (R402).
+
+## R549
+
+Created for cyber-sdd#304 Q37 O91 and Q34 O84. Build: the label reader declares a functional use case's heading, the check reads its annotation, and a leftover serves bullet or plain heading is refused once the functional specs are migrated (project-spec#R306); validate's V4 and V5 apply to design specs and are not this criterion's.

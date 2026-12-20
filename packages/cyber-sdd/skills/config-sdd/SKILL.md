@@ -16,7 +16,7 @@ applies to every skill that reads it, not to one skill.
 
 | Setting | What it changes | Loaded by |
 | --- | --- | --- |
-| `sdd.oracle` | what the workflow reviews every touched feature against for the product's purpose | the workflow (`implement-workflow`) |
+| `sdd.oracle` | what the workflow reviews every touched feature against for the product's purpose, and what a controller checks its changes and questions against for need in its artifact set | the workflow (`implement-workflow`), and each controller (`spec-controller`, `code-controller`) |
 | `sdd.architect` | what each rung a change touches is checked against for the architecture | the workflow skills, writing and gates |
 | `sdd.delegation` | which steps run on a subagent, and on which model | the entry point (`sdd`) and the workflow (`implement-workflow`) |
 | `sdd.explore-method` | when and how explore builds while it writes the spec | the entry point (`sdd`), explore |

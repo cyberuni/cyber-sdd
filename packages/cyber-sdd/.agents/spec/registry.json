@@ -10107,6 +10107,58 @@
 							"resolved": []
 						}
 					]
+				},
+				"R303.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "need-check",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "sdd-oracle-default",
+							"resolved": []
+						}
+					]
+				},
+				"R303.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "controller",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "sdd-oracle-default",
+							"resolved": []
+						}
+					]
+				},
+				"R304.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "code-controller",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "need-check",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "sdd-architect-default",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "sdd-oracle-default",
+							"resolved": []
+						}
+					]
 				}
 			},
 			"retired": [

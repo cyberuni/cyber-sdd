@@ -3,7 +3,7 @@ name: code-controller
 description: By name only
 user-invocable: false
 metadata:
-  references: "sdd.builder.code sdd.builder.code.test sdd.builder.agent.skill sdd.builder.agent.test sdd.architect"
+  references: "sdd.builder.code sdd.builder.code.test sdd.builder.agent.skill sdd.builder.agent.test sdd.architect sdd.oracle"
 ---
 
 # Code
@@ -16,7 +16,7 @@ functional specs for it, and it holds the feature's realization, `.agents/spec/<
 design criterion, a collaboration graph over the pieces that carry it out. Its Architect writes the realization; its
 Builder writes each piece's spec, code, tests, and the edge citations. The caller never reads the realization, so it
 asks about design criteria by reference and this skill reads the realization itself. Every other statement, such as one
-induced from code, goes back to the caller for `spec-controller`.
+induced from code, goes back to the caller for `spec-controller`. It loads `sdd.oracle` beside `sdd.architect` for the need check: follow [`references/need-check.md`](references/need-check.md) for its changes and before it returns any question.
 
 ## Route
 

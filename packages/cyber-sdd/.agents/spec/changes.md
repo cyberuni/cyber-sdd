@@ -3183,3 +3183,15 @@ The Council (cyber-sdd#304 Q32, O80, 2026-12-20): who applies the need check in 
 Created through the command (directed), from UC*, G6, cyber-sdd#304 {Q31, O77}.
 
 Judge round 37 F6, F10: keeps only what is specific to code-controller, the second bar beside sdd.architect; the general load is R117's. sdd.from drops UC*. Updated through the command: text; removed sdd.from UC*.
+
+## R303.1
+
+Created through the command (induced), from need-check, sdd-oracle-default.
+
+## R303.2
+
+Created through the command (induced), from controller, sdd-oracle-default.
+
+## R304.1
+
+Created through the command (induced), from code-controller, need-check, sdd-architect-default, sdd-oracle-default.

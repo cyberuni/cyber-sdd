@@ -215,6 +215,8 @@ Receives a change that landed in the spec set, or statements induced from code.
 5. Return what you kept, changed, and added, with references to each criterion you added or changed. Send nothing down
    yourself: the workflow sends the references to `code-controller`.
 
+Before you return a question for the Council, a subagent that did not write it applies the need check of `sdd.oracle` to it, as the judge does (see [judge](judge.md)): a question that fails is dropped or reworded, and never returned; one that is a case of a general rule is asked about the rule, and when no subagent can be started, the question is returned marked not read cold (parent R303). Your own changes get the same check as you make them.
+
 Order the return: for the Council (conflicts, purposes or goals induced from code, questions with options and a
 recommendation); what was written; whether the change is conservative (parent K11, `spec-controller.spec.md` E59 to E61: it is
 conservative when every settled criterion keeps its ID and is the same statement, and a criterion added or reworded while it is unsettled does not count against it; run

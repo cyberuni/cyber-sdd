@@ -43,6 +43,8 @@ imports:
   migrate: ../../src/spec/migrate.ts
   parse: ../../src/realization/parse.ts
   hash: ../../src/verdicts/hash.ts
+  need-check: ../../skills/code-controller/references/need-check.md
+  controller: ../../skills/spec-controller/references/controller.md
 metadata:
   ail: "1.0"
 ---
@@ -700,6 +702,18 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 - **R294.3** (induced) implement -> code: [code UC2](../../skills/code-controller/code-controller.spec.md#uc2--write-the-code-that-meets-design-criteria-a1). Tests: code-controller cases `write-revises-record-paragraph`.
   <!-- ail sdd.from: code-controller-spec#E137 -->
 
+## R303
+
+- **R303.1** (induced) implement -> code: [code UC2](../../skills/code-controller/code-controller.spec.md#uc2--write-the-code-that-meets-design-criteria-a1).
+  <!-- ail sdd.from: need-check, sdd-oracle-default -->
+- **R303.2** (induced) implement -> spec: [spec UC12](../../skills/spec-controller/spec-controller.spec.md#uc12--draft-a-design-spec-and-return-its-open-questions-a1).
+  <!-- ail sdd.from: controller, sdd-oracle-default -->
+
+## R304
+
+- **R304.1** (induced) implement -> code: [code UC2](../../skills/code-controller/code-controller.spec.md#uc2--write-the-code-that-meets-design-criteria-a1).
+  <!-- ail sdd.from: code-controller, need-check, sdd-architect-default, sdd-oracle-default -->
+
 ## Untraced
 
 - R1
@@ -811,5 +825,3 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 - R277
 - R291
 - R300
-- R303
-- R304

@@ -7,7 +7,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { commitEdits } from './commit.js'
 import { recordFileOf } from './create.js'
-import { isKey, readEntries } from './entries.js'
+import { readEntries } from './entries.js'
 import { overlay } from './files.js'
 import { type Atom, declaredOf, itemOf, render, atomOf as sharedAtomOf } from './list-items.js'
 import { locate } from './locate.js'
@@ -15,7 +15,7 @@ import { type Doc, isAnnotationComment, read } from './markdown.js'
 import { withParagraph } from './paragraph.js'
 import { readProject } from './reading.js'
 import { type Ctx, expandRange, member } from './reference.js'
-import { addEntry, isUrl, type Prepared, prepareReferences } from './refwrite.js'
+import { addGivenEntries, type Prepared, prepareReferences } from './refwrite.js'
 import {
 	indentOf,
 	isFieldLine,
@@ -169,40 +169,19 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 	let text = before
 	const addedEntries: { record: 'implements' | 'imports' | 'sources'; key: string; reference: string }[] = []
 	const kept: string[] = []
-	const usesKey = (items: string[], key: string): boolean =>
-		items.some((i) => i.trim() === key || i.trim().startsWith(`${key}#`))
-	for (const e of input.entries ?? []) {
-		const forDecision = usesKey(adds['decided-by'], e.key)
-		const forOther = usesKey(adds.from, e.key) || usesKey(adds.serves, e.key)
-		if (!forDecision && !forOther)
-			return refuse('usage', `the entry ${e.key} is used by no reference the change adds, so nothing was written`)
-		if (forDecision && forOther)
-			return refuse(
-				'usage',
-				`the key ${e.key} is used by a sdd.decided-by item and by another reference, which take their entries from different records, so nothing was written`,
-			)
-		if (!isKey(e.key))
-			return refuse('entry', `${e.key} breaks the key rule (R446), so nothing was written`, { item: e.key })
-		if (!isUrl(e.url))
-			return refuse('entry', `${e.url} is no URL, and the command never derives one (R514), so nothing was written`, {
-				item: e.url,
-			})
-		const have = readEntries(read(text).front)
-		const held = [have.implements, have.imports, have.sources].map((m) => m.get(e.key)).find((r) => r !== undefined)
-		if (held !== undefined) {
-			if (held === e.url) continue
-			return refuse(
-				'entry',
-				`the key ${e.key} is declared for ${held} already, and a key is unique across the three records (R503), so nothing was written`,
-				{ item: e.key },
-			)
-		}
-		const record = forDecision ? 'sources' : 'imports'
-		const next = addEntry(text, record, e.key, e.url)
-		if (!next.ok) return refuse('entry', `cannot add \`${e.key}: ${e.url}\` to \`${record}:\`: ${next.message}`)
-		text = next.text
-		addedEntries.push({ record, key: e.key, reference: e.url })
-	}
+	const given = addGivenEntries(text, input.entries ?? [], {
+		from: adds.from,
+		serves: adds.serves,
+		decidedBy: adds['decided-by'],
+	})
+	if (!given.ok)
+		return refuse(
+			given.reason,
+			`${given.message}, so nothing was written`,
+			given.item !== undefined ? { item: given.item } : {},
+		)
+	text = given.text
+	addedEntries.push(...given.added)
 	const prepare = (list: (typeof LISTS)[number], item: string, from: string): Prepared =>
 		prepareReferences({
 			file: abs,

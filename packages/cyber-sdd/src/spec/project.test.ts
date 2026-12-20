@@ -1,10 +1,11 @@
 import { spawnSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { checkProject } from './project.js'
 import { REGISTRY_FILE, type Registry, serializeRegistry } from './registry.js'
+import { updateStatement } from './statement-update.js'
 import { updatedRegistry } from './update.js'
 import { validate } from './validate.js'
 
@@ -226,5 +227,40 @@ describe('the whole-project check of the spec reference graph (spec-integrity R3
 		expect(done.warnings[0]?.message).toContain('ready for the second removal')
 		// a part outside the marked file leaves its warning out
 		expect(checkProject(root, { parts: ['src/a.spec.md'] }).warnings).toEqual([])
+	})
+	it('E18: a design spec and a functional spec are checked alike (R332)', () => {
+		put('.agents/spec/README.md', spec('', stmt('R1'), stmt('R2', 'sdd.from: R9')))
+		put('src/a.spec.md', spec(IMP, stmt('E1', 'sdd.from: spec#R8')))
+		const r = checkProject(root)
+		expect(r.valid).toBe(false)
+		expect(r.failures.map((f) => [f.file, f.kind])).toEqual([
+			['.agents/spec/README.md', 'invalid-reference'],
+			['src/a.spec.md', 'invalid-reference'],
+		])
+	})
+	it('E19: the files are judged as they stand after a hand edit, whatever the registry holds, and no registry is written (R334)', () => {
+		const made = updatedRegistry(root, { history: () => [] }) as Registry
+		put(REGISTRY_FILE, serializeRegistry(made))
+		expect(checkProject(root)).toMatchObject({ valid: true, differences: [] })
+		const held = readFileSync(join(root, REGISTRY_FILE), 'utf8')
+		put('src/a.spec.md', spec(IMP, stmt('E1', 'sdd.from: spec#R9')))
+		const bad = checkProject(root)
+		expect(bad.valid).toBe(false)
+		expect(bad.failures).toEqual([expect.objectContaining({ file: 'src/a.spec.md', kind: 'invalid-reference' })])
+		put('src/a.spec.md', spec(IMP, stmt('E1', 'sdd.from: spec#R2')))
+		expect(checkProject(root).valid).toBe(true)
+		expect(readFileSync(join(root, REGISTRY_FILE), 'utf8')).toBe(held)
+	})
+	it('E20: a hand edit that left an invalid reference is reported, and the update command repairs it (R335)', () => {
+		put('src/a.spec.md', spec(IMP, stmt('E1', 'sdd.from: spec#R1, spec#R9')))
+		const bad = checkProject(root)
+		expect(bad.failures).toEqual([expect.objectContaining({ kind: 'invalid-reference', line: expect.any(Number) })])
+		const fixed = updateStatement(
+			root,
+			{ statement: 'src/a.spec.md#E1', cwd: root, removeFrom: ['spec#R9'] },
+			{ history: () => [] },
+		)
+		expect(fixed).toMatchObject({ updated: true })
+		expect(checkProject(root)).toMatchObject({ valid: true, failures: [] })
 	})
 })

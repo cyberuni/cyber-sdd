@@ -4405,6 +4405,18 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/reading.ts`, built in commit 77d25bf1.
 
+## R332.1
+
+Induced by the Architect, from how the unit of spec-integrity that added the criterion split the code: the edge into `src/spec/project.ts`, built in the commit that follows unit 7 (create takes a key and URL; the check's scope criteria).
+
+## R334.1
+
+Induced by the Architect, from how the unit of spec-integrity that added the criterion split the code: the edge into `src/spec/project.ts`, built in the commit that follows unit 7 (create takes a key and URL; the check's scope criteria).
+
+## R335.1
+
+Induced by the Architect, from how the unit of spec-integrity that added the criterion split the code: the edge into `src/spec/project.ts`, built in the commit that follows unit 7 (create takes a key and URL; the check's scope criteria).
+
 ## R341.1
 
 
@@ -5751,6 +5763,14 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 ## R518.7
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/refwrite.ts`, built in commit 4f703480.
+
+## R519.1
+
+Induced by the Architect, from how the unit of spec-integrity that added the criterion split the code: the edge into `src/spec/create.ts`, built in the commit that follows unit 7 (create takes a key and URL; the check's scope criteria).
+
+## R519.2
+
+Induced by the Architect, from how the unit of spec-integrity that added the criterion split the code: the edge into `src/spec/statement-update.ts`, built in the commit that follows unit 7 (create takes a key and URL; the check's scope criteria).
 
 ## R520.1
 

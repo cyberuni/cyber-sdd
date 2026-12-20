@@ -81,3 +81,7 @@ Source: spec-integrity R397, R320 (approved by the Council), unit 7a of its buil
 ## E19
 
 Source: spec-integrity R342 (approved by the Council), unit 7a of its build. Induced from `src/spec/create.ts`, with its test `E19`.
+
+## E20
+
+Source: spec-integrity R519 (approved by the Council), the entry the agent gives for a reference to a file of another project. Induced from `src/spec/create.ts` and `src/spec/refwrite.ts` (`addGivenEntries`, shared with `statement-update.ts`), with its test `E20`.

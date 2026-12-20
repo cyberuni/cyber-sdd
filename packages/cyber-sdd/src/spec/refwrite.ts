@@ -153,6 +153,71 @@ function recordOf(doc: Document, record: RecordName, key: string): YAMLMap | str
 	return map
 }
 
+export interface GivenEntry {
+	key: string
+	url: string
+}
+
+/**
+ * Adds the entries the agent gives for files of other projects (R519, UC18.x, UC20.16): a key used by a `decidedBy` item goes
+ * to `sources:`, one used by another reference to `imports:`. It refuses a key no added reference uses, one used by both kinds,
+ * one that breaks the key rule (R446), a URL that is none (R514), and a key declared for another file (R503).
+ */
+export function addGivenEntries(
+	text: string,
+	entries: GivenEntry[],
+	used: { from: string[]; serves: string[]; decidedBy: string[] },
+):
+	| { ok: true; text: string; added: { record: RecordName; key: string; reference: string }[] }
+	| { ok: false; reason: 'usage' | 'entry'; message: string; item?: string } {
+	const usesKey = (items: string[], key: string): boolean =>
+		items.some((i) => i.trim() === key || i.trim().startsWith(`${key}#`))
+	const added: { record: RecordName; key: string; reference: string }[] = []
+	for (const e of entries) {
+		const forDecision = usesKey(used.decidedBy, e.key)
+		const forOther = usesKey(used.from, e.key) || usesKey(used.serves, e.key)
+		if (!forDecision && !forOther)
+			return { ok: false, reason: 'usage', message: `the entry ${e.key} is used by no reference the change adds` }
+		if (forDecision && forOther)
+			return {
+				ok: false,
+				reason: 'usage',
+				message: `the key ${e.key} is used by a sdd.decided-by item and by another reference, which take their entries from different records`,
+			}
+		if (!isKey(e.key))
+			return { ok: false, reason: 'entry', message: `${e.key} breaks the key rule (R446)`, item: e.key }
+		if (!isUrl(e.url))
+			return {
+				ok: false,
+				reason: 'entry',
+				message: `${e.url} is no URL, and the command never derives one (R514)`,
+				item: e.url,
+			}
+		const have = readEntries(read(text).front)
+		const held = [have.implements, have.imports, have.sources].map((m) => m.get(e.key)).find((r) => r !== undefined)
+		if (held !== undefined) {
+			if (held === e.url) continue
+			return {
+				ok: false,
+				reason: 'entry',
+				message: `the key ${e.key} is declared for ${held} already, and a key is unique across the three records (R503)`,
+				item: e.key,
+			}
+		}
+		const record = forDecision ? 'sources' : 'imports'
+		const next = addEntry(text, record, e.key, e.url)
+		if (!next.ok)
+			return {
+				ok: false,
+				reason: 'entry',
+				message: `cannot add \`${e.key}: ${e.url}\` to \`${record}:\`: ${next.message}`,
+			}
+		text = next.text
+		added.push({ record, key: e.key, reference: e.url })
+	}
+	return { ok: true, text, added }
+}
+
 /** Removes one entry from a record of the front matter, the record too when it holds none after (R465). */
 export function removeEntry(
 	text: string,

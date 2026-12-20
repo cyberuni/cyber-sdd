@@ -195,6 +195,29 @@ describe('create a statement through the spec reference graph (spec-integrity UC
 		expect(r.created && r.kept).toHaveLength(1)
 		expect(get(DESIGN)).toContain('sdd.from: specification, https://x.io/a#section')
 	})
+	it('E20: a key and a URL given for a file of another project add the entry with the statement, and a key given none is refused', () => {
+		const r = make({
+			from: [],
+			decidedBy: ['research#12 Q1'],
+			entries: [{ key: 'research', url: 'https://github.com/acme/research' }],
+		})
+		expect(r).toMatchObject({
+			created: true,
+			entries: [{ record: 'sources', key: 'research', reference: 'https://github.com/acme/research' }],
+		})
+		expect(get(DESIGN)).toContain('sources:\n  research: https://github.com/acme/research\n')
+		expect(get(DESIGN)).toContain('sdd.decided-by: research#12 Q1')
+		const imp = make({ from: ['other#1'], entries: [{ key: 'other', url: 'https://github.com/acme/other' }] })
+		expect(imp).toMatchObject({ created: true, entries: [{ record: 'imports', key: 'other' }] })
+		const none = refused({ from: [], decidedBy: ['nokey#5 Q1'] })
+		expect(none.message).toContain('nokey#5')
+		expect(refused({ entries: [{ key: 'x', url: 'https://x.io/a' }] }).reason).toBe('usage')
+		expect(
+			refused({ from: ['other#2'], entries: [{ key: 'other', url: 'https://github.com/acme/changed' }] }).reason,
+		).toBe('entry')
+		expect(refused({ from: ['r#3'], entries: [{ key: 'r', url: 'not a url' }] }).reason).toBe('entry')
+		expect(checkProject(root).failures).toEqual([])
+	})
 	it('E17: a file another writer changed after it was read stops the write, which names it and writes none', () => {
 		const before = snapshot()
 		const r = createStatement(

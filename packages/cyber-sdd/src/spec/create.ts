@@ -10,7 +10,7 @@ import { removalMark } from './entries.js'
 import { historyIds, nextId, prefixOf, registryIds } from './ids.js'
 import { definedIds, read, specFile } from './markdown.js'
 import { insertStatement, sectionRange } from './place.js'
-import { prepareReferences } from './refwrite.js'
+import { addGivenEntries, prepareReferences } from './refwrite.js'
 import { parseStatement, writeAnnotation } from './statement.js'
 import type { Edit, WriteOptions } from './write.js'
 
@@ -33,6 +33,8 @@ export interface CreateInput {
 	record?: string
 	/** For an `E` ID of a functional spec, the edge of the decision graph that defines it, with `{id}` where the ID goes (R365). */
 	edge?: string
+	/** The key and the URL of a file of another project an added reference goes through, when the file declares no key for it (R519). */
+	entries?: { key: string; url: string }[]
 }
 
 type Reason =
@@ -41,6 +43,7 @@ type Reason =
 	| 'missing-section'
 	| 'marked-file'
 	| 'form'
+	| 'entry'
 	| 'id-held'
 	| 'id-removed'
 	| 'id-not-next'
@@ -70,6 +73,8 @@ export type Created =
 			offer?: string
 			/** The statement that holds an ID asked for (R403). */
 			heldBy?: { file: string; line: number }
+			/** The key or URL of an entry given that was refused (R519). */
+			item?: string
 			/** The files written before a failure in the writes themselves, which is not undone (R320). */
 			written?: string[]
 			problems?: { file: string; line?: number; kind: string; message: string }[]
@@ -170,10 +175,21 @@ export function createStatement(root: string, input: CreateInput, options: Write
 			`a statement ${id} of a functional spec needs its decision-graph edge, --edge with {id} where the ID goes (R365)`,
 		)
 
-	// The references through their keys (R472, R473), then the line and its annotation (R305).
+	// The entries the agent gives (R519), then the references through their keys (R472, R473), then the line and its annotation (R305).
+	const given = addGivenEntries(before, input.entries ?? [], {
+		from: input.from ?? [],
+		serves: input.serves ?? [],
+		decidedBy: input.decidedBy ?? [],
+	})
+	if (!given.ok)
+		return refuse(
+			given.reason,
+			`${given.message}, so nothing was written`,
+			given.item !== undefined ? { item: given.item } : {},
+		)
 	const prepared = prepareReferences({
 		file: abs,
-		text: before,
+		text: given.text,
 		root: base,
 		lists: { from: input.from ?? [], serves: input.serves ?? [], decidedBy: input.decidedBy ?? [] },
 	})
@@ -234,7 +250,7 @@ export function createStatement(root: string, input: CreateInput, options: Write
 		file: shown(abs),
 		line: text.split('\n').findIndex((l) => l.trimStart().startsWith(`- ${id} (`)) + 1,
 		record: shown(recordFile),
-		entries: prepared.added,
+		entries: [...given.added, ...prepared.added],
 		kept: prepared.kept,
 		files: written.files,
 		registry: written.registry,

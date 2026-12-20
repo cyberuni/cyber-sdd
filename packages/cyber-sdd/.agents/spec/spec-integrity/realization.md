@@ -54,10 +54,10 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 - The format command may rewrite a path or a URL that names another file or an item of one into the key alone or `<key>#<ID>`, through a key the citing file declares or one it adds (cyber-sdd#289 Q403 O749, Q439 O835, Q443 O844, Q444 O846); no criterion requires it, and every path and URL form stays valid when read (R472).
 - A list identifier (R532, R533, R534; cyber-sdd#304 Q5 O18, Q7 O19, Q8 O22) is one rule the shared resolver reads for every file it resolves an item of. Fan-out for the build, a change of AIL and not this spec's: AIL core takes the leading label of an item of an opted-in file as the entry's ID (https://github.com/cyber-uni/cyber-agentkit/issues/753), the label grammar being a subset of AIL's entry ID (`.research/list-identifiers/conclusion.md`, section 2, item 10), and the repository's research dossier files need `metadata.ail` in their front matter before a spec can cite their items (`.research/spec-integrity/evidence.md`, which R362 cites, has it since cyber-sdd#304 F45).
 - Units 1 to 7 as graphed (the Architect's call, 2026-12-20). A criterion is graphed when the pieces built carry every behavior it states: the check, the shared resolver, and the spec's validation (units 1 to 5, `src/spec/`), the write step (unit 6: `write.ts` with `files.ts`, `reading.ts`, and `update.ts`), and the commands (unit 7, one piece each: `create.ts`, `show.ts`, `statement-update.ts`, `statement-remove.ts`, `statement-renumber.ts`, `statement-move.ts`, `spec-create.ts`, `spec-entry.ts`, `spec-move.ts`, `spec-format.ts`, `spec-remove.ts`, `spec-urls.ts`, with `refwrite.ts` and `root.ts` beneath them). Each edge cites the functional spec criteria `E<n>` of the piece that carries the criterion, taken from the criteria's own `sdd.from` and `sdd.serves`, and the tests named for them; an edge from a command to `write.ts`, `update.ts`, `reading.ts`, or `files.ts` names the command that reaches it first. The criteria that units 1 to 5 graphed gained the edges of the commands' clauses under the same `## R<n>` (R341, R413, R503, R504, R509, R514, R517, R518, and the registry's update R394, R395, R396, R405, R441, R444, whose edge into the update itself is `update.ts`, since `updatedRegistry` moved there in unit 6). A criterion carried in part stays untraced, with no edge, until the rest is built, since a criterion is graphed or listed and never both. The criteria still untraced, and what each waits on:
-  - A part no piece builds: R342 (the package's `sdd` command line has no command of the spec set yet, `src/app.ts`, so only the skill's script gives the result), R519 (`update` takes the key and the URL of a file of another project, `create` does not), R362 (the repository's verify script does not run `rules.mjs check-spec`, which still reports the removed references of other specs).
+  - A part no piece builds: R342 (the package's `sdd` command line has no command of the spec set yet, `src/app.ts`, so only the skill's script gives the result), R362 (the repository's verify script does not run `rules.mjs check-spec`, which still reports the removed references of other specs).
   - A skill's rule and no code: R345 and R442 (what `spec-controller` and `code-controller` do through the commands is their `SKILL.md`'s text, a skill change and not this spec's).
   - The resolver's narrowing, and the realization's own records, which wait on unit 8: R437 and R339 (a bare ID still resolves through the family of a functional spec, the legacy read), R484 (a realization's bare IDs and `<key>#<ID>` items resolve through its own records once it is migrated), R450 and R480 (a verdict row's bare ID and `Inputs` cell have no resolution built).
-  - The check's own scope, which no functional criterion states yet: R332, R333, R334, R335, R375, and R387 (the check reads the realization keys, `verdicts.md` rows, and test names through `citers.ts`, but no criterion of `src/spec/project.spec.md` names them, so no edge can cite one).
+  - The check's own scope, which the check carries only in part: R333, R375, and R387. The check reads the realization keys, `verdicts.md` rows, and test names through `citers.ts` only to find the citers of an ID it already knows (a removal's warning, E17), and does not report one that cites an ID naming no statement (R375), or say which reference kinds it covered (R333, R387), so no edge cites them. R332, R334, and R335 are carried (`src/spec/project.spec.md#E18`, `E19`, `E20`).
 - Build order (the Architect's split, 2026-12-20; a note, not a statement). Each step is one revertable unit that leaves `pnpm verify` green, and each unit's Write gives its criteria their graphs and removes them from `## Untraced`:
   1. The shared resolver (`src/spec/` `reference.ts`, `records.ts`, `labels.ts`, with `resolve.ts` the facade; `statement.ts` reads a braced group as one item): it reads every form of R531, and keeps today's forms (`parent R295`, `R1 to R3`, package-root paths, the family fallback) as a clearly marked legacy read. It is additive: a path beginning `./` or `../` resolves from the citing file's folder (R435) first and only when that finds no file from the package root, as today. The two `../../../src/...` items of this spec resolve under R435 and are no stale paths.
   2. `declaredSpec` and `trace.ts` take the one `implements:` entry whatever its key (R484, R505); no realization is re-keyed yet.
@@ -278,6 +278,24 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
   <!-- ail id: R331.4; sdd.from: R331, ../../../src/spec/resolve.ts -->
 - R331.5 (induced) Council -> `reading.ts`: [reading UC1](../../../src/spec/reading.spec.md#uc1--read-a-project-once-a1). Tests: vitest tests `src/spec/reading.test.ts#E3`.
   <!-- ail id: R331.5; sdd.from: R331, ../../../src/spec/reading.ts -->
+
+## R332
+
+
+- R332.1 (induced) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E18`.
+  <!-- ail id: R332.1; sdd.from: R332, ../../../src/spec/project.ts -->
+
+## R334
+
+
+- R334.1 (induced) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E19`.
+  <!-- ail id: R334.1; sdd.from: R334, ../../../src/spec/project.ts -->
+
+## R335
+
+
+- R335.1 (induced) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E20`.
+  <!-- ail id: R335.1; sdd.from: R335, ../../../src/spec/project.ts -->
 
 ## R341
 
@@ -1319,6 +1337,14 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 - R518.7 (induced) `create.ts` -> `refwrite.ts`: [refwrite UC1](../../../src/spec/refwrite.spec.md#uc1--prepare-the-references-of-a-statement-a1). Tests: vitest tests `src/spec/refwrite.test.ts#E8`.
   <!-- ail id: R518.7; sdd.from: R518, ../../../src/spec/refwrite.ts -->
 
+## R519
+
+
+- R519.1 (induced) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E20`.
+  <!-- ail id: R519.1; sdd.from: R519, ../../../src/spec/create.ts -->
+- R519.2 (induced) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E19`.
+  <!-- ail id: R519.2; sdd.from: R519, ../../../src/spec/statement-update.ts -->
+
 ## R520
 
 - R520.1 (induced) Council -> `spec-urls.ts`: [spec-urls UC1](../../../src/spec/spec-urls.spec.md#uc1--verify-the-urls-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-urls.test.ts#E1`, `src/spec/spec-urls.test.ts#E12`.
@@ -1424,10 +1450,7 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 
 ## Untraced
 
-- R332
 - R333
-- R334
-- R335
 - R339
 - R342
 - R345
@@ -1439,4 +1462,3 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 - R450
 - R480
 - R484
-- R519

@@ -90,3 +90,5 @@ flowchart TD
   <!-- ail id: E18; sdd.from: ../../.agents/spec/spec-integrity/README.md#R397, ../../.agents/spec/spec-integrity/README.md#R320 -->
 - E19 (induced) `rules.mjs create` of the `spec-controller` skill gives the result of `createStatement` for the same input, printing it and exiting 0, or printing the refusal and exiting 1 (R342).
   <!-- ail id: E19; sdd.from: ../../.agents/spec/spec-integrity/README.md#R342 -->
+- E20 (induced) a key and a URL the agent gives for a file of another project are added to the file's `sources:` for a `sdd.decided-by` item and to its `imports:` otherwise, with the statement in the same change, and the command says which entry it added; it never derives a URL, and a key given that no reference uses, that is declared for another file, or whose URL is none is refused and nothing is written (UC18, R519, R446, R503).
+  <!-- ail id: E20; sdd.from: ../../.agents/spec/spec-integrity/README.md#R519, ../../.agents/spec/spec-integrity/README.md#R446, ../../.agents/spec/spec-integrity/README.md#R503 -->

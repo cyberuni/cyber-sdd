@@ -5,6 +5,8 @@ tests:
   - labels.test.ts
 sources:
   cyber-sdd: https://github.com/cyberuni/cyber-sdd
+imports:
+  labels: ./labels.ts
 metadata:
   ail: "1.0"
 ---
@@ -14,7 +16,7 @@ metadata:
 The functional spec of the piece that reads which list identifiers an AIL file declares (spec-integrity R532, R533, R534; cyber-sdd#304 Q16, Q19), with its code in `src/spec/labels.ts` and its criteria in its vitest tests. A reference `<key>#<ID>` names an item of a file only when the file is an AIL file and declares it, a spec file or not, so the resolver asks this piece.
 
 - A1 (induced) The reference resolver of `spec-controller` (`resolve.ts`), which reads each item of a reference list through this piece.
-  <!-- ail id: A1; sdd.from: src/spec/labels.ts, ../../.agents/spec/spec-integrity/README.md#R341 -->
+  <!-- ail id: A1; sdd.from: ../../.agents/spec/spec-integrity/README.md#R341, labels -->
 
 ## Use cases
 
@@ -44,18 +46,18 @@ flowchart TD
 ```
 
 - E1 (induced) a file is an AIL file when `parseInstructionFile` reads it, which the comment line `<!-- ail 1.0 -->` before its first heading or `metadata.ail` in its front matter decides, and a file that does neither declares no item (cyber-sdd#304 Q16).
-  <!-- ail id: E1; sdd.from: src/spec/labels.ts, ../../.agents/spec/spec-integrity/README.md#{R532, R534}; sdd.decided-by: cyber-sdd#304 {Q16, Q19} -->
+  <!-- ail id: E1; sdd.from: ../../.agents/spec/spec-integrity/README.md#{R532, R534}, labels; sdd.decided-by: cyber-sdd#304 {Q16, Q19} -->
 - E2 (induced) a label, one to three capital letters and a number with optional dotted numbers, declares an item at the start of a heading, in the first cell of a table row, or at the start of a list item, bare, in bold, or in backticks.
-  <!-- ail id: E2; sdd.from: src/spec/labels.ts, ../../.agents/spec/spec-integrity/README.md#R532 -->
+  <!-- ail id: E2; sdd.from: ../../.agents/spec/spec-integrity/README.md#R532, labels -->
 - E3 (induced) a bold label that starts a paragraph declares it, a label inside a paragraph, or one that starts a paragraph bare, does not.
-  <!-- ail id: E3; sdd.from: src/spec/labels.ts, ../../.agents/spec/spec-integrity/README.md#R532 -->
+  <!-- ail id: E3; sdd.from: ../../.agents/spec/spec-integrity/README.md#R532, labels -->
 - E4 (induced) a label is declared when an end of line, a space, `.`, `:`, `)`, `|`, or an em dash follows it, after a closing `**` or backtick for a bold or backticked label, and `.` or `:` just inside the closing marker counts; a `,`, a `;`, or a `-` after it declares nothing.
-  <!-- ail id: E4; sdd.from: src/spec/labels.ts, ../../.agents/spec/spec-integrity/README.md#R532 -->
+  <!-- ail id: E4; sdd.from: ../../.agents/spec/spec-integrity/README.md#R532, labels -->
 - E5 (induced) fenced code, and front matter, declare nothing.
-  <!-- ail id: E5; sdd.from: src/spec/labels.ts, ../../.agents/spec/spec-integrity/README.md#R532 -->
+  <!-- ail id: E5; sdd.from: ../../.agents/spec/spec-integrity/README.md#R532, labels -->
 - E6 (induced) labels are listed in order, a label declared twice listed twice, and digits are kept as written, so `E01` and `E1` are two labels.
-  <!-- ail id: E6; sdd.from: src/spec/labels.ts, ../../.agents/spec/spec-integrity/README.md#R533 -->
+  <!-- ail id: E6; sdd.from: ../../.agents/spec/spec-integrity/README.md#R533, labels -->
 - E7 (induced) the ID of each section and each entry the model of an AIL file reads is a declared item with its extent, and an item that both the model and the leading labels name is declared once, as many times as either names it (cyber-sdd#304 Q16, Q19).
-  <!-- ail id: E7; sdd.from: src/spec/labels.ts, ../../.agents/spec/spec-integrity/README.md#R533; sdd.decided-by: cyber-sdd#304 {Q16, Q19} -->
+  <!-- ail id: E7; sdd.from: ../../.agents/spec/spec-integrity/README.md#R533, labels; sdd.decided-by: cyber-sdd#304 {Q16, Q19} -->
 - E8 (induced) `declaredLabelsAt` lists the labels of `declaredLabels` in the same order, each with the 1-based line it opens on, so a check names where a label sits.
-  <!-- ail id: E8; sdd.from: src/spec/labels.ts, ../../.agents/spec/spec-integrity/README.md#R399 -->
+  <!-- ail id: E8; sdd.from: ../../.agents/spec/spec-integrity/README.md#R399, labels -->

@@ -6,17 +6,25 @@ The record of the statements of `select.spec.md` (parent R292).
 
 Record before 2026-12-18: (induced, from `select.ts`)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from select; removed sdd.from src/realization/select.ts; imports entry select.
+
 ## A2
 
 Record before 2026-12-18: (induced, from `select.ts`)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from select; removed sdd.from src/realization/select.ts.
 
 ## UC1.1
 
 Record before 2026-12-18: (induced, from `select.ts`)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from select; removed sdd.from src/realization/select.ts.
+
 ## UC1.2
 
 Record before 2026-12-18: (induced, from `select.ts`)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from select; removed sdd.from src/realization/select.ts.
 
 ## E1
 
@@ -24,17 +32,25 @@ Record before 2026-12-18: (directed, the Council 2026-12-03, Q135 D10, from pare
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q135 D10` is named from the dated record: Council 2026-12-03 (record entry of this statement). Updated through the command: removed sdd.from Q135 D10; added sdd.decided-by Council 2026-12-03 Q135; added sdd.decided-by Council 2026-12-03 D10.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R195; removed sdd.from parent R195; imports entry project-spec.
+
 ## E2
 
 Record before 2026-12-18: (induced, from `select.ts`)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from select; removed sdd.from src/realization/select.ts.
 
 ## E3
 
 Record before 2026-12-18: (directed, from code-controller.spec.md E66)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from code-controller#E66; removed sdd.from code-controller.spec.md E66; imports entry code-controller.
+
 ## E4
 
 Record before 2026-12-18: (induced, from `select.ts`)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from select; removed sdd.from src/realization/select.ts.
 
 ## E5
 
@@ -44,13 +60,19 @@ Record before 2026-12-18: (directed, from code-controller.spec.md E68)
 
 Record before 2026-12-18: (induced, from `select.ts`)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from select; removed sdd.from src/realization/select.ts.
+
 ## E7
 
 Record before 2026-12-18: (induced, from code-controller.spec.md E77)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from code-controller#E77; removed sdd.from code-controller.spec.md E77.
+
 ## E8
 
 Record before 2026-12-18: (induced, from code-controller.spec.md E77)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from code-controller#E77; removed sdd.from code-controller.spec.md E77.
 
 ## E9
 
@@ -58,13 +80,19 @@ Record before 2026-12-18: (induced, from `select.ts`)
 
 Revised at revision 2 of cyber-sdd#289 (the cold judge's finding at the gate after revision 1, builder.code): the example named the source in the old form, `from src/verdicts/verdicts.ts gate`, which the parser no longer reads; it now shows the item of `sdd.from` the parser does read, `sdd.from: src/verdicts/verdicts.ts`. What the statement says is unchanged.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from select; removed sdd.from src/realization/select.ts.
+
 ## E10
 
 Record before 2026-12-18: (induced, from `select.ts`)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from select; removed sdd.from src/realization/select.ts.
+
 ## E11
 
 Record before 2026-12-18: (induced, from `select.ts`)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from select; removed sdd.from src/realization/select.ts.
 
 ## E12
 
@@ -74,13 +102,19 @@ Revised by the Council 2026-12-20, cyber-sdd#304 Q11 O30: the edge ID is `R<n>.<
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q135 D14` is named from the dated record: Council 2026-12-03 (record entry of this statement). Updated through the command: removed sdd.from Q135 D14; removed sdd.from cyber-sdd#289 Q69 O192; removed sdd.from cyber-sdd#304 Q11 O30; added sdd.decided-by Council 2026-12-03 Q135; added sdd.decided-by Council 2026-12-03 D14; added sdd.decided-by cyber-sdd#289 Q69; added sdd.decided-by cyber-sdd#289 O192; added sdd.decided-by cyber-sdd#304 Q11; added sdd.decided-by cyber-sdd#304 O30.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R199; added sdd.from project-spec#R285; removed sdd.from parent R199; removed sdd.from parent R285.
+
 ## E13
 
 Record before 2026-12-18: (directed, from parent R199, R184, R285)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R199; added sdd.from project-spec#R184; added sdd.from project-spec#R285; removed sdd.from parent R199; removed sdd.from parent R184; removed sdd.from parent R285.
+
 ## E14
 
 Record before 2026-12-18: (induced, from `select.ts`)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from select; removed sdd.from src/realization/select.ts.
 
 ## E15
 
@@ -92,9 +126,13 @@ Revised by an agent for the spec-integrity build, unit 2 (spec-integrity R484, R
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from Council 2026-12-20; removed sdd.from cyber-sdd#289 Q413 O771; removed sdd.from cyber-sdd#289 Q402 O747; added sdd.decided-by Council 2026-12-20; added sdd.decided-by cyber-sdd#289 Q413; added sdd.decided-by cyber-sdd#289 O771; added sdd.decided-by cyber-sdd#289 Q402; added sdd.decided-by cyber-sdd#289 O747.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from select; removed sdd.from src/realization/select.ts.
+
 ## E16
 
 Record before 2026-12-18: (induced, from `select.ts`)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from select; removed sdd.from src/realization/select.ts.
 
 ## E17
 
@@ -107,3 +145,11 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 Record before 2026-12-18: (directed, the Council 2026-12-09, F152, from code-controller.spec.md E77)
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `F152` is named from the dated record: Council 2026-12-09 (record entry of this statement). Updated through the command: removed sdd.from F152; added sdd.decided-by Council 2026-12-09 F152.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from code-controller#E77; removed sdd.from code-controller.spec.md E77.
+
+## E19
+
+Spec-integrity unit 8d: rewriting the path sources of a realization to keys must keep the edge's footprint.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from select; removed sdd.from src/realization/select.ts.

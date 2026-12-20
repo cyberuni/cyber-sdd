@@ -4,6 +4,8 @@ implements:
   - ../../skills/spec-controller/spec-controller.spec.md
 tests:
   - ready.test.ts
+imports:
+  project-spec: ../../.agents/spec/README.md
 metadata:
   ail: "1.0"
 ---
@@ -89,7 +91,7 @@ flowchart TD
 - E9 (directed) this script never grades the checks it leaves to a
   reader and carries no judge's pass: its `ready` says only that the script's checks pass. The spec is ready for a
   workflow only when the readiness row also records the spec judge's pass (`src/verdicts/read.spec.md` E16).
-  <!-- ail id: E9; sdd.from: parent K14, parent R247; sdd.decided-by: Council 2026-12-13 {Q214, O11} -->
+  <!-- ail id: E9; sdd.from: project-spec#{K14, R247}; sdd.decided-by: Council 2026-12-13 {Q214, O11} -->
 - E10 (induced) a statement marked to be removed, by `sdd.removing` in its annotation (`statement.spec.md` E30), holds the spec not ready whatever sections the change touched, as an open question does (E4): the reason names the statement and the mark, under the check `removing`.
   <!-- ail id: E10; sdd.from: ../../.agents/spec/spec-integrity/README.md#R411 -->
 - E11 (induced) a spec file marked to be removed, by `metadata.sdd.removing` in its front matter (spec-integrity R494), is not ready whatever sections the change touched: the reason names the mark, under the check `removing`, as E10 does for a statement (UC27.11, R496).

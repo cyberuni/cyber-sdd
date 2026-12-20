@@ -4,6 +4,9 @@ implements:
   - ../../skills/sdd/sdd.spec.md
 tests:
   - lookup.test.ts
+imports:
+  lookup: ./lookup.ts
+  project-spec: ../../.agents/spec/README.md
 metadata:
   ail: "1.0"
 ---
@@ -20,7 +23,7 @@ touches stays with the entry point and the controllers it asks (parent R227).
 
 - A1 (induced) `sdd`, the entry point, which runs the workflows the lookup lists for the sets an
   intent or a direct edit touches.
-  <!-- ail id: A1; sdd.from: src/workflows/lookup.ts -->
+  <!-- ail id: A1; sdd.from: lookup -->
 
 ## Use cases
 
@@ -59,7 +62,7 @@ flowchart TD
 
 - E1 (assumed) a workflow declares the sets it reads and owns in its `SKILL.md` front matter as
   `metadata.reads` and `metadata.owns`; the workflow is named by its skill folder.
-  <!-- ail id: E1; sdd.from: parent R221, parent R222 -->
+  <!-- ail id: E1; sdd.from: project-spec#{R221, R222} -->
 - E2 (assumed) each value is one string of set names separated by spaces, such as
   `"code agent"`.
   <!-- ail id: E2 -->
@@ -74,10 +77,10 @@ flowchart TD
   <!-- ail id: E5 -->
 - E6 (assumed) for each set asked, the result lists the workflows that own it, then those that
   only read it, each once with its role; `run` lists every workflow named, once, in that order.
-  <!-- ail id: E6; sdd.from: parent R221, parent R225 -->
+  <!-- ail id: E6; sdd.from: project-spec#{R221, R225} -->
 - E7 (assumed) a set that no workflow declares gets an empty list; what the entry point does with it
   is its own decision.
-  <!-- ail id: E7; sdd.from: parent R225, parent R257 -->
+  <!-- ail id: E7; sdd.from: project-spec#{R225, R257} -->
 - E8 (assumed) a call with no set is a usage error, exit 2.
   <!-- ail id: E8 -->
 - E9 (assumed) the result is printed as JSON, and no file is written.

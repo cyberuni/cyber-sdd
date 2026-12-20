@@ -6,29 +6,43 @@ The record of the statements of `uncovered-edges.spec.md` (parent R292).
 
 Record before 2026-12-18: (induced, from `coverage.ts`)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from coverage; removed sdd.from src/edges/coverage.ts; imports entry coverage.
+
 ## A2
 
 Record before 2026-12-18: (induced, from `coverage.ts`)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from coverage; removed sdd.from src/edges/coverage.ts.
 
 ## UC1.1
 
 Record before 2026-12-18: (induced, from `coverage.ts`)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from coverage; removed sdd.from src/edges/coverage.ts.
+
 ## E1
 
 Record before 2026-12-18: (induced, from `src/edges/parse-graph.ts` and the `check:edges` changeset)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from parse-graph; removed sdd.from src/edges/parse-graph.ts; imports entry parse-graph.
 
 ## E2
 
 Record before 2026-12-18: (induced, from `parse-graph.ts`)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from parse-graph; removed sdd.from src/edges/parse-graph.ts.
+
 ## E3
 
 Record before 2026-12-18: (induced, from `parse-graph.ts`)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from parse-graph; removed sdd.from src/edges/parse-graph.ts.
+
 ## E4
 
 Record before 2026-12-18: (induced, from `parse-graph.ts`)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from parse-graph; removed sdd.from src/edges/parse-graph.ts.
 
 ## E5
 
@@ -40,11 +54,15 @@ Record before 2026-12-18: (induced, from `src/edges/coverage.ts`, parent R167; r
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q169 O191` is named from the dated record: Council 2026-12-08 (record entry of this statement). Updated through the command: removed sdd.from Q169 O191; added sdd.decided-by Council 2026-12-08 Q169; added sdd.decided-by Council 2026-12-08 O191.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from coverage; added sdd.from project-spec#R167; removed sdd.from src/edges/coverage.ts; removed sdd.from parent R167; imports entry project-spec.
+
 ## E7
 
 Record before 2026-12-18: (induced, from `coverage.ts` and `piece-spec.test.ts`, parent R194; revised as directed by the Council 2026-12-08, Q169 O191)
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q169 O191` is named from the dated record: Council 2026-12-08 (record entry of this statement). Updated through the command: removed sdd.from Q169 O191; added sdd.decided-by Council 2026-12-08 Q169; added sdd.decided-by Council 2026-12-08 O191.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from coverage; added sdd.from piece-spec-test; added sdd.from project-spec#R194; removed sdd.from src/edges/coverage.ts; removed sdd.from src/edges/piece-spec.test.ts; removed sdd.from parent R194; imports entry piece-spec-test.
 
 ## E8
 
@@ -62,13 +80,19 @@ State changed from induced to assumed by the migration, as the Council decided (
 
 Record before 2026-12-18: (induced, from `coverage.ts`)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from coverage; removed sdd.from src/edges/coverage.ts.
+
 ## E11
 
 Record before 2026-12-18: (induced, from `uncovered-edges.ts`)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from uncovered-edges; removed sdd.from src/edges/uncovered-edges.ts; imports entry uncovered-edges.
+
 ## E12
 
 Record before 2026-12-18: (induced, from `uncovered-edges.ts` and the `check:edges` changeset)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from uncovered-edges; removed sdd.from src/edges/uncovered-edges.ts.
 
 ## E13
 
@@ -83,6 +107,8 @@ Record before 2026-12-18: (assumed)
 Record before 2026-12-18: (directed, the Council 2026-12-08, Q169 O191, amends O79; parent R214)
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q169 O191`, `O79` is named from the dated record: Council 2026-12-08 (record entry of this statement). Updated through the command: removed sdd.from Q169 O191; removed sdd.from O79; added sdd.decided-by Council 2026-12-08 Q169; added sdd.decided-by Council 2026-12-08 O191; added sdd.decided-by Council 2026-12-08 O79.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R214; removed sdd.from parent R214.
 
 ## E16
 

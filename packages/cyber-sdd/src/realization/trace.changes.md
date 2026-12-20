@@ -6,9 +6,13 @@ The record of the statements of `trace.spec.md` (parent R292).
 
 Record before 2026-12-18: (induced, from `trace.ts`)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from trace; removed sdd.from src/realization/trace.ts; imports entry trace.
+
 ## A2
 
 Record before 2026-12-18: (induced, from `trace.ts`)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from trace; removed sdd.from src/realization/trace.ts.
 
 ## A3
 
@@ -16,13 +20,19 @@ Record before 2026-12-18: (directed, the Council 2026-12-14, Q32 O79, from paren
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q32 O79` is named from the dated record: Council 2026-12-14 (record entry of this statement). Updated through the command: removed sdd.from Q32 O79; added sdd.decided-by Council 2026-12-14 Q32; added sdd.decided-by Council 2026-12-14 O79.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R254; removed sdd.from parent R254; imports entry project-spec.
+
 ## UC1.1
 
 Record before 2026-12-18: (induced, from `trace.ts`)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from trace; removed sdd.from src/realization/trace.ts.
+
 ## UC1.2
 
 Record before 2026-12-18: (induced, from `select.ts`)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from select; removed sdd.from src/realization/select.ts; imports entry select.
 
 ## E1
 
@@ -33,6 +43,8 @@ Revised at revision 2 of cyber-sdd#289 (the cold judge's finding at the gate aft
 Revised by an agent for the Council 2026-12-20 (cyber-sdd#289 Q413 O771, Q402 O747): the design spec whose criteria are in force is the file the realization's front matter declares in `implements:`, beside it, or `README.md` when the feature has no realization.
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from Council 2026-12-20; removed sdd.from cyber-sdd#289 Q413 O771; removed sdd.from cyber-sdd#289 Q402 O747; added sdd.decided-by Council 2026-12-20; added sdd.decided-by cyber-sdd#289 Q413; added sdd.decided-by cyber-sdd#289 O771; added sdd.decided-by cyber-sdd#289 Q402; added sdd.decided-by cyber-sdd#289 O747.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R254; removed sdd.from parent R254.
 
 ## E2
 
@@ -52,9 +64,13 @@ Revised by an agent for the Council 2026-12-20 (cyber-sdd#289 Q413 O771, Q402 O7
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from Council 2026-12-20; removed sdd.from cyber-sdd#289 Q413 O771; removed sdd.from cyber-sdd#289 Q402 O747; added sdd.decided-by Council 2026-12-20; added sdd.decided-by cyber-sdd#289 Q413; added sdd.decided-by cyber-sdd#289 O771; added sdd.decided-by cyber-sdd#289 Q402; added sdd.decided-by cyber-sdd#289 O747.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R254; removed sdd.from parent R254.
+
 ## E4
 
 Record before 2026-12-18: (directed, from parent R254)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R254; removed sdd.from parent R254.
 
 ## E5
 
@@ -66,6 +82,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 
 Record before 2026-12-18: (directed, from parent R254)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R254; removed sdd.from parent R254.
+
 ## E7
 
 Record before 2026-12-18: (assumed)
@@ -74,11 +92,15 @@ Record before 2026-12-18: (assumed)
 
 Record before 2026-12-18: (assumed, modeled on `check.spec.md` E8)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from check#E8; removed sdd.from `check.spec.md` E8; imports entry check.
+
 ## E9
 
 Record before 2026-12-18: (directed, the Council 2026-12-14, D8; modeled on `check.spec.md` E9)
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `D8` is named from the dated record: Council 2026-12-14 (record entry of this statement). Updated through the command: removed sdd.from D8; added sdd.decided-by Council 2026-12-14 D8.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from check#E9; removed sdd.from `check.spec.md` E9.
 
 ## E10
 

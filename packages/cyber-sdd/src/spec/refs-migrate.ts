@@ -185,6 +185,11 @@ export function planRefsMigration(root: string, options: PlanOptions = {}): Plan
 		if (kind === 'path') {
 			const target = [resolve(base, item), resolve(dirname(file), item)].find((p) => fs.isFile(p))
 			if (target === undefined) return council(`${item} names no file`)
+			// A `./` or `../` item is read from the citing file by the commands, so a removal cannot name one the legacy read takes from the package root.
+			if (/^\.{1,2}\//.test(item) && target !== resolve(dirname(file), item))
+				return council(
+					`${item} is read from the package root, and no command removes a ./ or ../ item read from the citing file`,
+				)
 			return through(file, list, item, target, undefined)
 		}
 		if (kind === 'wildcard')
@@ -312,8 +317,8 @@ export interface Attribution {
 }
 
 export interface ApplyOptions {
-	/** The kind of item to apply; only the decisions are built. */
-	kind: 'decision'
+	/** What to apply: the decisions of `sdd.from` to `sdd.decided-by` (unit 8c), or every other item the plan rewrites (unit 8d). */
+	kind: 'decision' | 'reference'
 	/** Spec files or folders to apply to, relative to the project; the whole project when none. */
 	parts?: string[]
 	/** The sources named for the decisions written with none; a decision with no entry here is left as it is. */
@@ -322,26 +327,26 @@ export interface ApplyOptions {
 
 interface AppliedFile {
 	file: string
-	/** The statements changed, and the items moved to `sdd.decided-by`. */
+	/** The statements changed, and the items moved or rewritten. */
 	statements: number
 	items: number
 	/** The `sources:` keys added. */
 	entries: string[]
 	/** The statements the command refused, with why; nothing of them was written. */
 	refused: { statement: string; message: string }[]
-	/** The rewritten items that do not resolve to the same decision with the legacy read off. */
+	/** The rewritten items that do not resolve to the same statements with the legacy read off. */
 	unverified: string[]
 }
 
 export interface Applied {
 	dryRun: false
-	kind: 'decision'
+	kind: 'decision' | 'reference'
 	files: AppliedFile[]
 	statements: number
 	items: number
 	/** The decisions with no source that no attribution names: left as written. */
 	left: PlannedItem[]
-	/** Whether every statement was written and every rewritten item reads back to its decision. */
+	/** Whether every statement was written and every rewritten item reads back to what it named. */
 	ok: boolean
 }
 
@@ -363,30 +368,37 @@ function pairsOf(items: readonly string[]): Set<string> {
 	return out
 }
 
+/** What one planned item moves: the list it leaves and the items it adds, each to its list. */
+interface Wanted {
+	i: PlannedItem
+	remove: { list: List; item: string } | undefined
+	add: { list: List; item: string }[]
+	evidence: string | undefined
+}
+
 /**
- * Moves the decisions of `sdd.from` to `sdd.decided-by` for the spec files of a project, through the commands: a
- * `sources:` entry through `changeEntry`, and each statement through `updateStatement`, which the write step checks and
- * writes with the registry and the record. Files run in sorted order and statements in file order, so a rerun matches
- * (R472). A file is checked afterwards: every item it rewrote reads back with the legacy read off to the same decision.
+ * Moves the decisions of `sdd.from` to `sdd.decided-by` (kind `decision`), or rewrites every other item the plan rewrites
+ * to its keyed form (kind `reference`), for the spec files of a project, through the commands: a `sources:` entry through
+ * `changeEntry`, and each statement through `updateStatement`, which the write step checks and writes with the registry
+ * and the record, and which adds the `imports:` entry an item needs (R473). Files run in sorted order and statements in
+ * file order, so a rerun matches (R472). A file is checked afterwards: every item it rewrote reads back with the legacy
+ * read off to the statements the legacy read named.
  */
 export function applyRefsMigration(root: string, options: ApplyOptions): Applied {
 	const base = resolve(root)
+	const reference = options.kind === 'reference'
 	const named = new Map((options.attribution ?? []).map((a) => [`${a.file}\0${a.statement}\0${a.item}`, a]))
 	const keyOf = (file: string, i: PlannedItem): string => `${file}\0${i.statement}\0${i.item}`
 	const plan = planRefsMigration(base, { ...(options.parts ? { parts: options.parts } : {}) })
 	const result: Applied = { dryRun: false, kind: options.kind, files: [], statements: 0, items: 0, left: [], ok: true }
-	/** What each wanted item moves: the list it leaves and the decided-by items it adds. */
-	type Wanted = {
-		i: PlannedItem
-		remove: { list: List; item: string } | undefined
-		add: string[]
-		evidence: string | undefined
-	}
 	const wanted = (file: string, items: PlannedItem[]): Wanted[] =>
 		items.flatMap((i): Wanted[] => {
+			if (reference) {
+				if (i.kind === 'decision' || i.action !== 'rewrite') return []
+				return [{ i, remove: i.remove, add: i.add ?? [], evidence: undefined }]
+			}
 			if (i.kind !== 'decision') return []
-			if (i.action === 'rewrite')
-				return [{ i, remove: i.remove, add: (i.add ?? []).map((a) => a.item), evidence: undefined }]
+			if (i.action === 'rewrite') return [{ i, remove: i.remove, add: i.add ?? [], evidence: undefined }]
 			if (i.action !== 'attribute') return []
 			const a = named.get(keyOf(file, i))
 			if (a === undefined) return []
@@ -395,11 +407,14 @@ export function applyRefsMigration(root: string, options: ApplyOptions): Applied
 				{
 					i,
 					remove: { list: i.list, item: i.item },
-					add: labels.map((l) => `${a.source} ${l}`),
+					add: labels.map((l) => ({ list: 'sdd.decided-by' as const, item: `${a.source} ${l}` })),
 					evidence: a.evidence ?? a.source,
 				},
 			]
 		})
+	const unit = reference
+		? '8d, the references are written as keyed items'
+		: '8c, the decisions of sdd.from move to sdd.decided-by'
 	for (const planned of plan.files) {
 		const file = planned.file
 		const done: AppliedFile = { file, statements: 0, items: 0, entries: [], refused: [], unverified: [] }
@@ -407,13 +422,14 @@ export function applyRefsMigration(root: string, options: ApplyOptions): Applied
 		if (wanted(file, items).length === 0) continue
 		// The `sources:` entries the decisions of this file name, once each (R473, R514).
 		const needs = new Map<string, string>()
-		for (const w of wanted(file, items)) {
-			for (const e of w.i.entries ?? []) needs.set(e.key, e.url)
-			const source = w.add[0]?.split(' ')[0] ?? ''
-			const repo = source.startsWith('Council') ? undefined : source.split('#')[0]
-			if (repo !== undefined && repo !== '' && SOURCE_REPOS[repo] !== undefined)
-				needs.set(repo, SOURCE_REPOS[repo] as string)
-		}
+		if (!reference)
+			for (const w of wanted(file, items)) {
+				for (const e of w.i.entries ?? []) needs.set(e.key, e.url)
+				const source = w.add[0]?.item.split(' ')[0] ?? ''
+				const repo = source.startsWith('Council') ? undefined : source.split('#')[0]
+				if (repo !== undefined && repo !== '' && SOURCE_REPOS[repo] !== undefined)
+					needs.set(repo, SOURCE_REPOS[repo] as string)
+			}
 		for (const [key, url] of needs) {
 			const r = changeEntry(
 				base,
@@ -425,10 +441,9 @@ export function applyRefsMigration(root: string, options: ApplyOptions): Applied
 		}
 		// The lines moved by the entries: read the file's items again.
 		if (done.entries.length > 0) items = planRefsMigration(base, { parts: [file] }).files[0]?.items ?? []
-		const groups = new Map<number, Wanted[]>()
-		for (const w of wanted(file, items)) groups.set(w.i.line, [...(groups.get(w.i.line) ?? []), w])
-		const expected: { line: number; pairs: Set<string>; items: string[] }[] = []
-		for (const [line, group] of [...groups].sort((a, b) => a[0] - b[0])) {
+		const expected: { statement: string; names: string[]; line: number; pairs: Set<string>; items: string[] }[] = []
+		/** Applies one group of the items of a statement; false when the command refused it. */
+		const applyGroup = (line: number, group: Wanted[]): boolean => {
 			const name = (group[0] as Wanted).i.statement
 			const address = addressOf(base, file, line, name)
 			if (address === undefined) {
@@ -436,20 +451,25 @@ export function applyRefsMigration(root: string, options: ApplyOptions): Applied
 					statement: `${file}:${line} ${name}`,
 					message: 'no use case above the field line names its statement',
 				})
-				continue
+				return false
 			}
 			const removes = {
 				'sdd.from': new Set<string>(),
 				'sdd.serves': new Set<string>(),
 				'sdd.decided-by': new Set<string>(),
 			}
-			const adds = new Set<string>()
+			const adds = {
+				'sdd.from': new Set<string>(),
+				'sdd.serves': new Set<string>(),
+				'sdd.decided-by': new Set<string>(),
+			}
 			for (const w of group) {
 				if (w.remove !== undefined) removes[w.remove.list].add(w.remove.item)
-				for (const a of w.add) adds.add(a)
+				for (const a of w.add) adds[a.list].add(a.item)
 			}
+			for (const list of ['sdd.from', 'sdd.serves'] as const) adds[list] = withoutCovered(adds[list])
 			const evidence = group.filter((w) => w.evidence !== undefined)
-			const record = `Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by.${
+			const record = `Spec-integrity unit ${unit}.${
 				evidence.length === 0
 					? ''
 					: ` The source of ${evidence.map((w) => `\`${w.i.item}\``).join(', ')} is named from the dated record: ${[...new Set(evidence.map((w) => w.evidence))].join(', ')}.`
@@ -463,7 +483,9 @@ export function applyRefsMigration(root: string, options: ApplyOptions): Applied
 						cwd: base,
 						removeFrom: [...removes['sdd.from']],
 						removeServes: [...removes['sdd.serves']],
-						addDecidedBy: [...adds],
+						addFrom: [...adds['sdd.from']],
+						addServes: [...adds['sdd.serves']],
+						addDecidedBy: [...adds['sdd.decided-by']],
 						record,
 					},
 					{ legacy: true },
@@ -471,28 +493,87 @@ export function applyRefsMigration(root: string, options: ApplyOptions): Applied
 				if (r.updated) {
 					done.statements++
 					done.items += group.length
-					expected.push({ line, pairs: pairsOf([...adds]), items: group.map((w) => w.i.item) })
-					break
+					expected.push({
+						statement: name,
+						names: group.flatMap((w) => w.i.names),
+						line,
+						pairs: pairsOf([...adds['sdd.decided-by']]),
+						items: group.map((w) => w.i.item),
+					})
+					return true
 				}
 				// An item the statement carries already, or a removal listed twice: the move goes on without it.
-				if (++tries < 12 && r.item !== undefined && r.reason === 'already-carried' && adds.delete(r.item)) continue
+				if (++tries < 12 && r.item !== undefined && r.reason === 'already-carried') {
+					const gone = (['sdd.from', 'sdd.serves', 'sdd.decided-by'] as const).some((l) =>
+						adds[l].delete(r.item as string),
+					)
+					if (gone) continue
+				}
 				done.refused.push({ statement: address, message: r.message })
-				break
+				return false
 			}
 		}
-		// The check of the file: each rewritten decision resolves with the legacy read off, and names what it named.
+		const groups = new Map<number, Wanted[]>()
+		for (const w of wanted(file, items)) groups.set(w.i.line, [...(groups.get(w.i.line) ?? []), w])
+		// A statement with no ID is addressed by its line, which the entries a write adds above it move: it is found again after each write.
+		const byLine: Wanted[][] = []
+		for (const [line, group] of [...groups].sort((a, b) => a[0] - b[0])) {
+			const name = (group[0] as Wanted).i.statement
+			if (reference && !ID_NAME.test(name) && !FIELD.test(name)) byLine.push(group)
+			else applyGroup(line, group)
+		}
+		const skipped = new Set<string>()
+		const signature = (g: Wanted[]): string => g.map((w) => `${w.i.list}:${w.i.item}`).join('\0')
+		for (let n = byLine.length; n > 0; n--) {
+			const again = planRefsMigration(base, { parts: [file] }).files[0]?.items ?? []
+			const left = new Map<number, Wanted[]>()
+			for (const w of wanted(file, again)) {
+				if (ID_NAME.test(w.i.statement) || FIELD.test(w.i.statement)) continue
+				left.set(w.i.line, [...(left.get(w.i.line) ?? []), w])
+			}
+			const next = [...left].sort((a, b) => a[0] - b[0]).find(([, g]) => !skipped.has(signature(g)))
+			if (next === undefined) break
+			if (!applyGroup(next[0], next[1])) skipped.add(signature(next[1]))
+		}
+		// The check of the file: each rewritten item resolves with the legacy read off, and names what it named.
 		if (expected.length > 0) {
 			const off = readProject(base, { legacy: false })
 			const abs = resolve(base, file)
-			const cites = off.findings(abs).cites.filter((c) => c.list === 'sdd.decided-by')
+			const found = off.findings(abs).cites
+			const ctx = { 'sdd.from': 'from', 'sdd.serves': 'serves', 'sdd.decided-by': 'decided-by' } as const
 			for (const e of expected) {
-				const at = cites.filter((c) => c.line === e.line)
-				const got = pairsOf(at.map((c) => c.item))
-				const missing = [...e.pairs].filter((p) => !got.has(p))
-				if (missing.length > 0 || at.some((c) => !c.resolution.ok))
-					done.unverified.push(
-						`${file}:${e.line} ${e.items.join(', ')}${missing.length > 0 ? ` (missing ${missing.join(', ')})` : ''}`,
-					)
+				if (!reference) {
+					const at = found.filter((c) => c.list === 'sdd.decided-by' && c.line === e.line)
+					const got = pairsOf(at.map((c) => c.item))
+					const missing = [...e.pairs].filter((p) => !got.has(p))
+					if (missing.length > 0 || at.some((c) => !c.resolution.ok))
+						done.unverified.push(
+							`${file}:${e.line} ${e.items.join(', ')}${missing.length > 0 ? ` (missing ${missing.join(', ')})` : ''}`,
+						)
+					continue
+				}
+				if (!ID_NAME.test(e.statement) || e.names.length === 0) continue
+				const got = new Set(
+					found
+						.filter((c) => c.statement === e.statement)
+						.flatMap((c) =>
+							off.ctx.resolver.names(c.item, abs, ctx[c.list]).map((n) => `${off.shown(resolve(n.file))}#${n.id}`),
+						),
+				)
+				const missing = e.names.filter((n) => !got.has(n))
+				if (missing.length > 0)
+					done.unverified.push(`${file} ${e.statement} ${e.items.join(', ')} (missing ${missing.join(', ')})`)
+			}
+			// What still fails is what the plan left for the Council, and nothing else.
+			if (reference) {
+				const stays = new Set(
+					planned.items
+						.filter((i) => i.kind === 'decision' || i.action !== 'rewrite')
+						.map((i) => `${i.statement}\0${i.item}`),
+				)
+				for (const c of found)
+					if (!c.resolution.ok && c.list !== 'sdd.decided-by' && !stays.has(`${c.statement}\0${c.item}`))
+						done.unverified.push(`${file}:${c.line} ${c.statement} ${c.item}: ${c.resolution.why}`)
 			}
 		}
 		result.files.push(done)
@@ -500,8 +581,44 @@ export function applyRefsMigration(root: string, options: ApplyOptions): Applied
 		result.items += done.items
 		if (done.refused.length > 0 || done.unverified.length > 0) result.ok = false
 	}
-	result.left = plan.attribution.filter((i) => !named.has(keyOf(i.file, i)))
+	result.left = reference ? [] : plan.attribution.filter((i) => !named.has(keyOf(i.file, i)))
 	return result
+}
+
+/** The items of one list without a member another item of the same file covers with a range: `R222` beside `R221..R223` (R491). */
+function withoutCovered(items: ReadonlySet<string>): Set<string> {
+	const parsed = [...items].map((item) => {
+		const at = item.indexOf('#')
+		const members =
+			at < 0
+				? []
+				: item
+						.slice(at + 1)
+						.replace(/^\{|\}$/g, '')
+						.split(/,\s*/)
+		return { item, ref: at < 0 ? item : item.slice(0, at), members }
+	})
+	const covers = (range: string, id: string): boolean => {
+		const r = /^([A-Z]+)(\d+)\.\.\1(\d+)$/.exec(range)
+		const m = /^([A-Z]+)(\d+)$/.exec(id)
+		return r !== null && m !== null && r[1] === m[1] && Number(r[2]) <= Number(m[2]) && Number(m[2]) <= Number(r[3])
+	}
+	const out = new Set<string>()
+	for (const p of parsed) {
+		if (p.members.length === 0) {
+			out.add(p.item)
+			continue
+		}
+		const others = parsed.filter((o) => o !== p && o.ref === p.ref).flatMap((o) => o.members)
+		const kept = p.members.filter((m) => !others.some((o) => o !== m && o.includes('..') && covers(o, m)))
+		if (kept.length === 0) continue
+		out.add(
+			kept.length === p.members.length
+				? p.item
+				: `${p.ref}#${kept.length === 1 && !(kept[0] as string).includes('..') ? kept[0] : `{${kept.join(', ')}}`}`,
+		)
+	}
+	return out
 }
 
 /** How the commands name the statement at a line: its ID, a field bullet by its use case, a line with no ID by its line (R402, R493). */

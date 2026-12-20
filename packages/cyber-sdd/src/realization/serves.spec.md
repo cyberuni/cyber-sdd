@@ -4,6 +4,10 @@ implements:
   - ../../skills/code-controller/code-controller.spec.md
 tests:
   - serves.test.ts
+imports:
+  serves: ./serves.ts
+  select: ./select.spec.md
+  code-controller: ../../skills/code-controller/code-controller.spec.md
 metadata:
   ail: "1.0"
 ---
@@ -18,9 +22,9 @@ is read off the realization's edges, so it needs no judgment, and is its own pie
 nothing. A change that began in a file, not a named piece or test, is `select.mjs --touches` (`select.spec.md` UC2).
 
 - A1 (induced) `code-controller`, which names the criteria each piece or test it changed serves.
-  <!-- ail id: A1; sdd.from: src/realization/serves.ts -->
+  <!-- ail id: A1; sdd.from: serves -->
 - A2 (induced) The Council, which runs it by hand to see what a piece or a test is for.
-  <!-- ail id: A2; sdd.from: src/realization/serves.ts -->
+  <!-- ail id: A2; sdd.from: serves -->
 
 ## Use cases
 
@@ -35,9 +39,9 @@ nothing. A change that began in a file, not a named piece or test, is `select.mj
 - **serves:** implement#R102
 - **Extensions:**
   - UC1.1 (induced) A realization holds a malformed line: exit non-zero naming the file and line (E5).
-    <!-- ail id: UC1.1; sdd.from: src/realization/serves.ts -->
+    <!-- ail id: UC1.1; sdd.from: serves -->
   - UC1.2 (induced) No name is given: a usage error (E6).
-    <!-- ail id: UC1.2; sdd.from: src/realization/serves.ts -->
+    <!-- ail id: UC1.2; sdd.from: serves -->
 
 ## Decision graph
 
@@ -55,7 +59,7 @@ flowchart TD
 
 - E1 (induced) a piece serves the design criteria whose edges call it,
   as `select.mjs --touches --piece` finds them.
-  <!-- ail id: E1; sdd.from: select.spec.md E10, code-controller.spec.md E77 -->
+  <!-- ail id: E1; sdd.from: select#E10, code-controller#E77 -->
 - E2 (assumed) a piece named by its spec file serves the design criteria whose edges cite that file; no spec
   statement names a piece by its file, and the edge's cite is how the realization joins an edge to a piece's spec.
   <!-- ail id: E2 -->
@@ -65,15 +69,15 @@ flowchart TD
   <!-- ail id: E3 -->
 - E4 (induced) a criterion several edges reach is listed once, with each edge and how it
   matched.
-  <!-- ail id: E4; sdd.from: select.spec.md E4 -->
+  <!-- ail id: E4; sdd.from: select#E4 -->
 - E5 (induced) a realization line the grammar does not accept stops the lookup with the file
   and line; the lookup never skips it.
-  <!-- ail id: E5; sdd.from: select.spec.md E13 -->
+  <!-- ail id: E5; sdd.from: select#E13 -->
 - E6 (assumed) asking with no name is a usage error (exit 2).
   <!-- ail id: E6 -->
 - E7 (induced) a name no edge stands on is listed with no criteria and the command exits 0, so
   the caller sees what the realization does not cover and can ask the Architect whether an edge is missing.
-  <!-- ail id: E7; sdd.from: select.spec.md E11 -->
+  <!-- ail id: E7; sdd.from: select#E11 -->
 - E8 (assumed) an edge of the spec root's realization, keyed `parent`, cites a file resolved from
   `.agents/spec/`.
   <!-- ail id: E8; sdd.decided-by: Council 2026-12-09 {Q226, O346} -->

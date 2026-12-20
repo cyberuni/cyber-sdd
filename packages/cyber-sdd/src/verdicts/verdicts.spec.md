@@ -5,6 +5,10 @@ implements:
 tests:
   - verdicts.test.ts
   - ../skill-scripts/rules.test.ts
+imports:
+  verdicts: ./verdicts.ts
+  project-spec: ../../.agents/spec/README.md
+  code-controller: ../../skills/code-controller/code-controller.spec.md
 metadata:
   ail: "1.0"
 ---
@@ -18,9 +22,9 @@ So they are their own piece, with their code in `src/verdicts/verdicts.ts` and t
 (parent R194).
 
 - A1 (induced) `code-controller`, which rolls up, gates, and decides what a failure is charged to.
-  <!-- ail id: A1; sdd.from: src/verdicts/verdicts.ts -->
+  <!-- ail id: A1; sdd.from: verdicts -->
 - A2 (induced) `implement-workflow`, which runs the gate over the verdicts `code-controller` returns.
-  <!-- ail id: A2; sdd.from: src/verdicts/verdicts.ts -->
+  <!-- ail id: A2; sdd.from: verdicts -->
 
 ## Use cases
 
@@ -126,54 +130,54 @@ flowchart TD
 - E1 (directed) a design criterion reads the worst
   verdict mapped to it, in the order `strained`, `flaky`, `unevaluated`, `known-issue`, `known-failing`, `declined`,
   then `holds`, whatever order they arrive in.
-  <!-- ail id: E1; sdd.from: parent R174; sdd.decided-by: Council 2026-12-14 {D12, O82} -->
+  <!-- ail id: E1; sdd.from: project-spec#R174; sdd.decided-by: Council 2026-12-14 {D12, O82} -->
 - E2 (directed) `known-issue` ranks
   above `known-failing` and `declined`, so a mix of it with either reads `known-issue` and is still listed on resume.
-  <!-- ail id: E2; sdd.from: parent R181, parent R174; sdd.decided-by: Council 2026-12-14 {D12, O82} -->
+  <!-- ail id: E2; sdd.from: project-spec#{R181, R174}; sdd.decided-by: Council 2026-12-14 {D12, O82} -->
 - E3 (directed) a design criterion with no mapping row reads `unevaluated` and untraced.
-  <!-- ail id: E3; sdd.from: parent R112, parent R174 -->
+  <!-- ail id: E3; sdd.from: project-spec#{R112, R174} -->
 - E4 (directed) a row marked thin reads `unevaluated` whatever its verdicts, is traced, and does not
   pass the gate.
   <!-- ail id: E4 -->
 - E5 (directed) `holds`, `known-failing`, `known-issue`, and `declined` pass the gate, and an empty
   gate passes.
-  <!-- ail id: E5; sdd.from: parent R112, parent R172, parent R173, `code-controller.spec.md` E46, `code-controller.spec.md` E49, `code-controller.spec.md` E60, parent K9, parent R177, parent R210; sdd.decided-by: Council 2026-12-14 {Q19, O50} -->
+  <!-- ail id: E5; sdd.from: `code-controller.spec.md` E46, `code-controller.spec.md` E49, `code-controller.spec.md` E60, project-spec#{R112, R172, R173, K9, R177, R210}; sdd.decided-by: Council 2026-12-14 {Q19, O50} -->
 - E6 (directed) `strained`, `flaky`, and `unevaluated` do not pass, so the gate
   fails and names them.
-  <!-- ail id: E6; sdd.from: parent R112, parent R172, `code-controller.spec.md` E47, `code-controller.spec.md` E48, `code-controller.spec.md` E59, parent K9; sdd.decided-by: Council 2026-12-14 {Q19, O50} -->
+  <!-- ail id: E6; sdd.from: `code-controller.spec.md` E47, `code-controller.spec.md` E48, `code-controller.spec.md` E59, project-spec#{R112, R172, K9}; sdd.decided-by: Council 2026-12-14 {Q19, O50} -->
 - E7 (directed) a criterion that held at the base fails because of the change.
-  <!-- ail id: E7; sdd.from: parent R13, `code-controller.spec.md` E38 -->
+  <!-- ail id: E7; sdd.from: project-spec#R13, code-controller#E38 -->
 - E8 (directed) a criterion that was `strained` or `known-failing` at the base was already failing.
-  <!-- ail id: E8; sdd.from: parent R13, `code-controller.spec.md` E37 -->
+  <!-- ail id: E8; sdd.from: project-spec#R13, code-controller#E37 -->
 - E9 (directed) with no base verdict, a failure is already there only when the change touched none
   of the criterion's inputs; a stale `unevaluated` row counts as no base verdict.
-  <!-- ail id: E9; sdd.from: parent R176, `code-controller.spec.md` E41 to E43, `code-controller.spec.md` E61 -->
+  <!-- ail id: E9; sdd.from: project-spec#R176, code-controller#{E41..E43, E61} -->
 - E10 (directed) a `flaky` base is not already failing: the
   reruns decide, and a failure on every rerun is charged to the change.
-  <!-- ail id: E10; sdd.from: parent R203; sdd.decided-by: Council 2026-12-03 {Q154, O168} -->
+  <!-- ail id: E10; sdd.from: project-spec#R203; sdd.decided-by: Council 2026-12-03 {Q154, O168} -->
 - E11 (directed) a `known-issue` or `declined` base is already
   failing, since the Council accepted that failure.
-  <!-- ail id: E11; sdd.from: parent R210; sdd.decided-by: Council 2026-12-03 {Q157, O175} -->
+  <!-- ail id: E11; sdd.from: project-spec#R210; sdd.decided-by: Council 2026-12-03 {Q157, O175} -->
 - E12 (directed) a `flaky` criterion leaves `flaky` only when its check, run on its own the needed
   number of times in a row, passes every time.
-  <!-- ail id: E12; sdd.from: parent R172, `code-controller.spec.md` E55 -->
+  <!-- ail id: E12; sdd.from: project-spec#R172, code-controller#E55 -->
 - E13 (directed) any failure keeps it `flaky`, and so does a short series or none.
-  <!-- ail id: E13; sdd.from: parent R172, `code-controller.spec.md` E56 -->
+  <!-- ail id: E13; sdd.from: project-spec#R172, code-controller#E56 -->
 - E14 (directed) a `declined` row stays `declined`, the run's verdict beside it.
-  <!-- ail id: E14; sdd.from: parent R177, `code-controller.spec.md` E57 -->
+  <!-- ail id: E14; sdd.from: project-spec#R177, code-controller#E57 -->
 - E15 (directed) a `known-issue` whose check now holds becomes `holds` and notes the issue it
   cleared.
-  <!-- ail id: E15; sdd.from: parent R182, `code-controller.spec.md` E62 -->
+  <!-- ail id: E15; sdd.from: project-spec#R182, code-controller#E62 -->
 - E16 (directed) a `known-issue` whose check still fails stays `known-issue`.
-  <!-- ail id: E16; sdd.from: parent R173, `code-controller.spec.md` E58 -->
+  <!-- ail id: E16; sdd.from: project-spec#R173, code-controller#E58 -->
 - E17 (induced) with any other standing verdict, or none, the run decides.
-  <!-- ail id: E17; sdd.from: parent R177 -->
+  <!-- ail id: E17; sdd.from: project-spec#R177 -->
 - E18 (induced) the gate passes only when the project's verify or test script passes,
   so a call that says the script failed fails the gate whatever the verdicts are, and says so.
   <!-- ail id: E18; sdd.from: `code-controller.spec.md` E50 -->
 - E19 (induced) a criterion with a standing row is decided by E14 to E17 first, and the verdict that gives is the
   criterion's verdict at the gate, so a `declined` row and a `known-issue` row each pass it, whatever the run gave.
-  <!-- ail id: E19; sdd.from: `code-controller.spec.md` E57, `code-controller.spec.md` E58, `code-controller.spec.md` E62, parent R177, parent R182, parent K9; sdd.decided-by: Council 2026-12-14 {Q19, O50} -->
+  <!-- ail id: E19; sdd.from: code-controller#{E57, E58, E62}, project-spec#{R177, R182, K9}; sdd.decided-by: Council 2026-12-14 {Q19, O50} -->
 - E20 (assumed) a call with no `--script` and no `--row` answers as E5 and E6 do, with `passes` and `blocking` alone, so
   the callers that pass verdicts only read what they read before.
   <!-- ail id: E20 -->

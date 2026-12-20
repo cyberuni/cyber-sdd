@@ -6,6 +6,8 @@ The record of the statements of `labels.spec.md` (spec-integrity unit 1).
 
 Source: the reference resolver unit of spec-integrity (`.agents/spec/spec-integrity/README.md` R341), built from the Council's order for a spec reference graph. Placement: the actor, induced from the callers of this piece in `resolve.ts`.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from labels; removed sdd.from src/spec/labels.ts; imports entry labels.
+
 ## E1
 
 Source: spec-integrity R532, R534 (approved by the Council), the criteria this piece carries. Induced from `src/spec/labels.ts`, with its test `E1`.
@@ -16,25 +18,37 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Update
 
 The reference lists were formatted through the command (src/spec/labels.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R532 was gathered into ../../.agents/spec/spec-integrity/README.md#{R532, R534}; sdd.from ../../.agents/spec/spec-integrity/README.md#R534 was gathered into ../../.agents/spec/spec-integrity/README.md#{R532, R534}.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from labels; removed sdd.from src/spec/labels.ts.
+
 ## E2
 
 Source: spec-integrity R532 (approved by the Council), the criteria this piece carries. Induced from `src/spec/labels.ts`, with its test `E2`.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from labels; removed sdd.from src/spec/labels.ts.
 
 ## E3
 
 Source: spec-integrity R532 (approved by the Council), the criteria this piece carries. Induced from `src/spec/labels.ts`, with its test `E3`.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from labels; removed sdd.from src/spec/labels.ts.
+
 ## E4
 
 Source: spec-integrity R532 (approved by the Council), the criteria this piece carries. Induced from `src/spec/labels.ts`, with its test `E4`.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from labels; removed sdd.from src/spec/labels.ts.
 
 ## E5
 
 Source: spec-integrity R532 (approved by the Council), the criteria this piece carries. Induced from `src/spec/labels.ts`, with its test `E5`.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from labels; removed sdd.from src/spec/labels.ts.
+
 ## E6
 
 Source: spec-integrity R533 (approved by the Council), the criteria this piece carries. Induced from `src/spec/labels.ts`, with its test `E6`.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from labels; removed sdd.from src/spec/labels.ts.
 
 ## E7
 
@@ -42,6 +56,10 @@ Source: cyber-sdd#304 Q16 and Q19 (approved by the Council): every AIL file decl
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#304 Q16 Q19; added sdd.decided-by cyber-sdd#304 Q16; added sdd.decided-by cyber-sdd#304 Q19.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from labels; removed sdd.from src/spec/labels.ts.
+
 ## E8
 
 Source: spec-integrity R399 (approved by the Council), unit 4 of its build: an ID unique per spec file, reported with its line. Induced from `src/spec/labels.ts`, with its test `E8`.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from labels; removed sdd.from src/spec/labels.ts.

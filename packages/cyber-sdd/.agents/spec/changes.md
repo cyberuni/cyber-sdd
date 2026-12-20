@@ -94,6 +94,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 
 Record before 2026-12-18: (induced, from [`src/verdicts/check.spec.md`](../../src/verdicts/check.spec.md) E9, E10)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from check#E9; added sdd.from check#E10; removed sdd.from `src/verdicts/check.spec.md` E9; removed sdd.from `src/verdicts/check.spec.md` E10; imports entry check.
+
 ## K19
 
 Record before 2026-12-18: (induced, from R221, R222, R240, R242)
@@ -114,9 +116,13 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 
 Record before 2026-12-18: (induced, from [`skills/implement-workflow/implement-workflow.spec.md`](../../skills/implement-workflow/implement-workflow.spec.md#hand-off))
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from implement-workflow; removed sdd.from skills/implement-workflow/implement-workflow.spec.md; imports entry implement-workflow.
+
 ## K23
 
 Record before 2026-12-18: (induced, from R257, UC16, [`skills/sdd/sdd.spec.md`](../../skills/sdd/sdd.spec.md) E136)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd#E136; removed sdd.from `skills/sdd/sdd.spec.md` E136; imports entry sdd.
 
 ## K24
 
@@ -130,6 +136,8 @@ Record before 2026-12-18: (induced, from R226)
 
 Record before 2026-12-18: (induced, from [session](session/README.md))
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from session; removed sdd.from .agents/spec/session/README.md; imports entry session.
+
 ## K27
 
 Record before 2026-12-18: (induced, from [ADR-0037](../../../../docs/adr/0037-sdd-v2-keeps-design-spec-and-functional-spec.md))
@@ -142,9 +150,13 @@ Record before 2026-12-18: (induced, from R222, R268, K24)
 
 Record before 2026-12-18: (induced, from UC1 to UC5, R190)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from UC1..UC5; removed sdd.from UC1 to UC5.
+
 ## K30
 
 Record before 2026-12-18: (induced, from K9, K18, R172, R173, R177, R253, [`src/verdicts/check.spec.md`](../../src/verdicts/check.spec.md))
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from check; removed sdd.from src/verdicts/check.spec.md.
 
 ## K31
 
@@ -191,6 +203,8 @@ Record before 2026-12-18: (directed, A1, A4)
 Record before 2026-12-18: (induced, A1, from issue [cyber-sdd#268](https://github.com/cyberuni/cyber-sdd/issues/268), R245 to R253)
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#268; added sdd.decided-by cyber-sdd#268.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from R245..R253; removed sdd.from R245 to R253.
 
 ## G14
 
@@ -454,6 +468,8 @@ Record before 2026-12-18: (assumed)
 
 Record before 2026-12-18: (induced, from [`src/verdicts/config.spec.md`](../../src/verdicts/config.spec.md) UC1, UC2.1)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from config#UC1; added sdd.from config#UC2.1; removed sdd.from `src/verdicts/config.spec.md` UC1; removed sdd.from `src/verdicts/config.spec.md` UC2.1; imports entry config.
+
 ## UC16.1
 
 Record before 2026-12-18: (no parenthesis of its own, its state and its sources taken from its Extensions bullet, cyber-sdd#289 Q121 O307)
@@ -582,6 +598,8 @@ Evidence link moved out of the line by the agent, from the Council's decision cy
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q135 D14`, `J366` is named from the dated record: Council 2026-12-03 (dated records that quote it), cyber-sdd#289 (record entry of this statement). Updated through the command: removed sdd.from Q135 D14; removed sdd.from cyber-sdd#289 Q64 O178; removed sdd.from cyber-sdd#289 Q65 O189; removed sdd.from cyber-sdd#289 Q86 O216; removed sdd.from cyber-sdd#289 Q89 O222; removed sdd.from cyber-sdd#289 J337; removed sdd.from cyber-sdd#289 Q117 O303; removed sdd.from cyber-sdd#289 J347; removed sdd.from cyber-sdd#289 Q123 O311; removed sdd.from cyber-sdd#289 J355; removed sdd.from J366; removed sdd.from cyber-sdd#289 Q133 O334; removed sdd.from cyber-sdd#289 Q74 O203; removed sdd.from cyber-sdd#289 Q135 O338; added sdd.decided-by Council 2026-12-03 Q135; added sdd.decided-by Council 2026-12-03 D14; added sdd.decided-by cyber-sdd#289 Q64; added sdd.decided-by cyber-sdd#289 O178; added sdd.decided-by cyber-sdd#289 Q65; added sdd.decided-by cyber-sdd#289 O189; added sdd.decided-by cyber-sdd#289 Q86; added sdd.decided-by cyber-sdd#289 O216; added sdd.decided-by cyber-sdd#289 Q89; added sdd.decided-by cyber-sdd#289 O222; added sdd.decided-by cyber-sdd#289 J337; added sdd.decided-by cyber-sdd#289 Q117; added sdd.decided-by cyber-sdd#289 O303; added sdd.decided-by cyber-sdd#289 J347; added sdd.decided-by cyber-sdd#289 Q123; added sdd.decided-by cyber-sdd#289 O311; added sdd.decided-by cyber-sdd#289 J355; added sdd.decided-by cyber-sdd#289 J366; added sdd.decided-by cyber-sdd#289 Q133; added sdd.decided-by cyber-sdd#289 O334; added sdd.decided-by cyber-sdd#289 Q74; added sdd.decided-by cyber-sdd#289 O203; added sdd.decided-by cyber-sdd#289 Q135; added sdd.decided-by cyber-sdd#289 O338.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from evidence#F5; removed sdd.from ../../.research/deterministic-extraction/evidence.md F5; imports entry evidence.
+
 ## R200
 
 Record before 2026-12-18: (directed, agent choice accepted, Q135 D15; serves R191; from UC*, G8, A4)
@@ -589,6 +607,8 @@ Record before 2026-12-18: (directed, agent choice accepted, Q135 D15; serves R19
 Evidence link moved out of the line by the agent, from the Council's decision cyber-sdd#289 Q135 O338 (R280: the visible text carries no sources). The statement ended with "[Evidence](../../../../.research/deterministic-extraction/evidence.md), F8."; that text is removed. `../../.research/deterministic-extraction/evidence.md`, `F8`, and `cyber-sdd#289 Q135 O338` are added to `sdd.from`. The rule is unchanged; still directed.
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q135 O338; added sdd.decided-by cyber-sdd#289 Q135; added sdd.decided-by cyber-sdd#289 O338.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from evidence#F8; removed sdd.from ../../.research/deterministic-extraction/evidence.md F8.
 
 ## R279
 
@@ -626,6 +646,8 @@ Council 2026-12-19, cyber-sdd#289 Q318 O571, on cyber-sdd#289 F171, the Council'
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `J361 J365` is named from the dated record: cyber-sdd#289 (record entry of this statement). Updated through the command: removed sdd.from cyber-sdd#289 Q153 O379; removed sdd.from cyber-sdd#289 Q145; removed sdd.from cyber-sdd#289 Q151 O374; removed sdd.from cyber-sdd#289 Q66 O183; removed sdd.from cyber-sdd#289 Q104 O263; removed sdd.from cyber-sdd#289 Q110 O276; removed sdd.from cyber-sdd#289 J289; removed sdd.from cyber-sdd#289 Q114 O288; removed sdd.from cyber-sdd#289 J301; removed sdd.from cyber-sdd#289 Q116 O292; removed sdd.from cyber-sdd#289 J341; removed sdd.from cyber-sdd#289 Q124 O313; removed sdd.from cyber-sdd#289 Q125 O315; removed sdd.from cyber-sdd#289 J353 J358; removed sdd.from J361 J365; removed sdd.from cyber-sdd#289 Q318 O571; added sdd.decided-by cyber-sdd#289 Q153; added sdd.decided-by cyber-sdd#289 O379; added sdd.decided-by cyber-sdd#289 Q145; added sdd.decided-by cyber-sdd#289 Q151; added sdd.decided-by cyber-sdd#289 O374; added sdd.decided-by cyber-sdd#289 Q66; added sdd.decided-by cyber-sdd#289 O183; added sdd.decided-by cyber-sdd#289 Q104; added sdd.decided-by cyber-sdd#289 O263; added sdd.decided-by cyber-sdd#289 Q110; added sdd.decided-by cyber-sdd#289 O276; added sdd.decided-by cyber-sdd#289 J289; added sdd.decided-by cyber-sdd#289 Q114; added sdd.decided-by cyber-sdd#289 O288; added sdd.decided-by cyber-sdd#289 J301; added sdd.decided-by cyber-sdd#289 Q116; added sdd.decided-by cyber-sdd#289 O292; added sdd.decided-by cyber-sdd#289 J341; added sdd.decided-by cyber-sdd#289 Q124; added sdd.decided-by cyber-sdd#289 O313; added sdd.decided-by cyber-sdd#289 Q125; added sdd.decided-by cyber-sdd#289 O315; added sdd.decided-by cyber-sdd#289 J353; added sdd.decided-by cyber-sdd#289 J358; added sdd.decided-by cyber-sdd#289 J361; added sdd.decided-by cyber-sdd#289 J365; added sdd.decided-by cyber-sdd#289 Q318; added sdd.decided-by cyber-sdd#289 O571.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.serves spec-integrity#G20; removed sdd.serves G20; imports entry spec-integrity.
+
 ## R283
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q67 O185, revised by the Council 2026-12-18, cyber-sdd#289 Q115 O290, revised by the agent, cyber-sdd#289 round 11 J317, round 13 J343, revised by the Council 2026-12-18, cyber-sdd#289 Q125 O315, revised by the agent, cyber-sdd#289 round 14 J354 J355 J359, round 15 J362 J363, from cyber-sdd#289 Q120 O304, cyber-sdd#289 Q121 O307, cyber-sdd#289 Q126 O317, round 16 J372 J373; serves R199; from UC*, G8, A4)
@@ -639,6 +661,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 Record before 2026-12-18: (induced, from `src/spec/statement.ts`, revised by the agent, cyber-sdd#289 round 11 J329, revised by the agent, cyber-sdd#289 round 12 J338; serves R283; from UC*, G8, A4)
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 J329; removed sdd.from cyber-sdd#289 J338; added sdd.decided-by cyber-sdd#289 J329; added sdd.decided-by cyber-sdd#289 J338.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from statement; removed sdd.from src/spec/statement.ts; imports entry statement.
 
 ## R284
 
@@ -719,6 +743,8 @@ Council 2026-12-20, cyber-sdd#304 Q3 O7, on judge finding cyber-sdd#304 F1 of sp
 Judge round 27 finding cyber-sdd#304 F34, settled by the agent. An agent revised this, as a subagent, the closed prefix set `UC`, `G`, `K`, `A`, `N`, `R`, `E`, `W` of the items of `sdd.from` and `sdd.serves` to "a statement ID (a list identifier, spec-integrity R532)", on cyber-sdd#304 Q5 O18, the Council's words "the E or D are not fixed" and "The key is they are not necessarily fixed".
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q153 O379; removed sdd.from cyber-sdd#289 Q146 O364; removed sdd.from cyber-sdd#289 Q150; removed sdd.from cyber-sdd#289 Q113 O285; removed sdd.from cyber-sdd#289 J280; removed sdd.from cyber-sdd#289 J298; removed sdd.from cyber-sdd#289 J313; removed sdd.from cyber-sdd#289 J332 J339; removed sdd.from cyber-sdd#289 Q124 O313; removed sdd.from cyber-sdd#289 J376; removed sdd.from cyber-sdd#289 Q319; removed sdd.from cyber-sdd#289 Q331; removed sdd.from cyber-sdd#289 Q332 O603; removed sdd.from cyber-sdd#289 Q335 O608; removed sdd.from cyber-sdd#289 Q353 O643; removed sdd.from cyber-sdd#289 Q372 O682; removed sdd.from cyber-sdd#289 Q363 O680; removed sdd.from cyber-sdd#289 Q388 O715; removed sdd.from cyber-sdd#289 Q385 O706; removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q396 O744; removed sdd.from cyber-sdd#289 Q405 O753; removed sdd.from cyber-sdd#289 Q404 O757; removed sdd.from cyber-sdd#289 Q397 O734; removed sdd.from cyber-sdd#289 Q417 O780; removed sdd.from cyber-sdd#289 Q419 O786; removed sdd.from cyber-sdd#289 Q424 O803; removed sdd.from cyber-sdd#289 Q432 O816; removed sdd.from cyber-sdd#289 Q429 O811; removed sdd.from cyber-sdd#289 Q444 O846; removed sdd.from cyber-sdd#289 Q452 O866; removed sdd.from cyber-sdd#289 F300; removed sdd.from cyber-sdd#289 F302; removed sdd.from cyber-sdd#304 Q3 O7; removed sdd.from cyber-sdd#304 Q5 O18; removed sdd.from cyber-sdd#304 F34; added sdd.decided-by cyber-sdd#289 Q153; added sdd.decided-by cyber-sdd#289 O379; added sdd.decided-by cyber-sdd#289 Q146; added sdd.decided-by cyber-sdd#289 O364; added sdd.decided-by cyber-sdd#289 Q150; added sdd.decided-by cyber-sdd#289 Q113; added sdd.decided-by cyber-sdd#289 O285; added sdd.decided-by cyber-sdd#289 J280; added sdd.decided-by cyber-sdd#289 J298; added sdd.decided-by cyber-sdd#289 J313; added sdd.decided-by cyber-sdd#289 J332; added sdd.decided-by cyber-sdd#289 J339; added sdd.decided-by cyber-sdd#289 Q124; added sdd.decided-by cyber-sdd#289 O313; added sdd.decided-by cyber-sdd#289 J376; added sdd.decided-by cyber-sdd#289 Q319; added sdd.decided-by cyber-sdd#289 Q331; added sdd.decided-by cyber-sdd#289 Q332; added sdd.decided-by cyber-sdd#289 O603; added sdd.decided-by cyber-sdd#289 Q335; added sdd.decided-by cyber-sdd#289 O608; added sdd.decided-by cyber-sdd#289 Q353; added sdd.decided-by cyber-sdd#289 O643; added sdd.decided-by cyber-sdd#289 Q372; added sdd.decided-by cyber-sdd#289 O682; added sdd.decided-by cyber-sdd#289 Q363; added sdd.decided-by cyber-sdd#289 O680; added sdd.decided-by cyber-sdd#289 Q388; added sdd.decided-by cyber-sdd#289 O715; added sdd.decided-by cyber-sdd#289 Q385; added sdd.decided-by cyber-sdd#289 O706; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q396; added sdd.decided-by cyber-sdd#289 O744; added sdd.decided-by cyber-sdd#289 Q405; added sdd.decided-by cyber-sdd#289 O753; added sdd.decided-by cyber-sdd#289 Q404; added sdd.decided-by cyber-sdd#289 O757; added sdd.decided-by cyber-sdd#289 Q397; added sdd.decided-by cyber-sdd#289 O734; added sdd.decided-by cyber-sdd#289 Q417; added sdd.decided-by cyber-sdd#289 O780; added sdd.decided-by cyber-sdd#289 Q419; added sdd.decided-by cyber-sdd#289 O786; added sdd.decided-by cyber-sdd#289 Q424; added sdd.decided-by cyber-sdd#289 O803; added sdd.decided-by cyber-sdd#289 Q432; added sdd.decided-by cyber-sdd#289 O816; added sdd.decided-by cyber-sdd#289 Q429; added sdd.decided-by cyber-sdd#289 O811; added sdd.decided-by cyber-sdd#289 Q444; added sdd.decided-by cyber-sdd#289 O846; added sdd.decided-by cyber-sdd#289 Q452; added sdd.decided-by cyber-sdd#289 O866; added sdd.decided-by cyber-sdd#289 F300; added sdd.decided-by cyber-sdd#289 F302; added sdd.decided-by cyber-sdd#304 Q3; added sdd.decided-by cyber-sdd#304 O7; added sdd.decided-by cyber-sdd#304 Q5; added sdd.decided-by cyber-sdd#304 O18; added sdd.decided-by cyber-sdd#304 F34.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.serves spec-integrity#G19; removed sdd.serves G19.
 
 ## R288
 
@@ -854,6 +880,8 @@ Evidence link moved out of the line by the agent, from the Council's decision cy
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q135 D11` is named from the dated record: Council 2026-12-03 (dated records that quote it). Updated through the command: removed sdd.from cyber-sdd#289 Q135 O338; removed sdd.from Q135 D11; added sdd.decided-by cyber-sdd#289 Q135; added sdd.decided-by cyber-sdd#289 O338; added sdd.decided-by Council 2026-12-03 Q135; added sdd.decided-by Council 2026-12-03 D11.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from evidence#F2; removed sdd.from ../../.research/deterministic-extraction/evidence.md F2.
+
 ## R197
 
 Record before 2026-12-18: (directed, agent choice accepted, Q135 D12; serves R13; from UC1.8, G6)
@@ -861,6 +889,8 @@ Record before 2026-12-18: (directed, agent choice accepted, Q135 D12; serves R13
 Evidence link moved out of the line by the agent, from the Council's decision cyber-sdd#289 Q135 O338 (R280: the visible text carries no sources). The statement ended with "[Evidence](../../../../.research/deterministic-extraction/evidence.md), F3."; that text is removed. `../../.research/deterministic-extraction/evidence.md`, `F3`, and `cyber-sdd#289 Q135 O338` are added to `sdd.from`. The rule is unchanged; still directed.
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q135 O338; added sdd.decided-by cyber-sdd#289 Q135; added sdd.decided-by cyber-sdd#289 O338.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from evidence#F3; removed sdd.from ../../.research/deterministic-extraction/evidence.md F3.
 
 ## R198
 
@@ -870,6 +900,8 @@ Evidence link moved out of the line by the agent, from the Council's decision cy
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q135 O338; added sdd.decided-by cyber-sdd#289 Q135; added sdd.decided-by cyber-sdd#289 O338.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from evidence#F4; removed sdd.from ../../.research/deterministic-extraction/evidence.md F4.
+
 ## R201
 
 Record before 2026-12-18: (directed, agent choice accepted, Q135 D16; serves R184; from UC*, G6, K9)
@@ -877,6 +909,8 @@ Record before 2026-12-18: (directed, agent choice accepted, Q135 D16; serves R18
 Evidence link moved out of the line by the agent, from the Council's decision cyber-sdd#289 Q135 O338 (R280: the visible text carries no sources). The statement ended with "[Evidence](../../../../.research/deterministic-extraction/evidence.md), F10."; that text is removed. `../../.research/deterministic-extraction/evidence.md`, `F10`, and `cyber-sdd#289 Q135 O338` are added to `sdd.from`. The rule is unchanged; still directed.
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q135 O338; added sdd.decided-by cyber-sdd#289 Q135; added sdd.decided-by cyber-sdd#289 O338.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from evidence#F10; removed sdd.from ../../.research/deterministic-extraction/evidence.md F10.
 
 ## R202
 
@@ -886,6 +920,8 @@ Evidence link moved out of the line by the agent, from the Council's decision cy
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q135 O338; added sdd.decided-by cyber-sdd#289 Q135; added sdd.decided-by cyber-sdd#289 O338.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from evidence#F11; removed sdd.from ../../.research/deterministic-extraction/evidence.md F11.
+
 ## R203
 
 Record before 2026-12-18: (directed, the Council 2026-12-03, Q154 O168; serves R13, R172, R176; from UC1.8, G6)
@@ -894,6 +930,8 @@ Evidence link moved out of the line by the agent, from the Council's decision cy
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q154 O168` is named from the dated record: Council 2026-12-03 (record entry of this statement). Updated through the command: removed sdd.from cyber-sdd#289 Q135 O338; removed sdd.from Q154 O168; added sdd.decided-by cyber-sdd#289 Q135; added sdd.decided-by cyber-sdd#289 O338; added sdd.decided-by Council 2026-12-03 Q154; added sdd.decided-by Council 2026-12-03 O168.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from evidence#F9; removed sdd.from ../../.research/deterministic-extraction/evidence.md F9.
+
 ## R210
 
 Record before 2026-12-18: (directed, the Council 2026-12-03, Q157 O175; serves R13, R176, R203)
@@ -901,6 +939,8 @@ Record before 2026-12-18: (directed, the Council 2026-12-03, Q157 O175; serves R
 Evidence link moved out of the line by the agent, from the Council's decision cyber-sdd#289 Q135 O338 (R280: the visible text carries no sources). The statement ended with "[Evidence](../../../../.research/deterministic-extraction/evidence.md), F9."; that text is removed. `../../.research/deterministic-extraction/evidence.md`, `F9`, and `cyber-sdd#289 Q135 O338` are added to `sdd.from`. The rule is unchanged; still directed.
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q157 O175` is named from the dated record: Council 2026-12-03 (record entry of this statement). Updated through the command: removed sdd.from cyber-sdd#289 Q135 O338; removed sdd.from Q157 O175; added sdd.decided-by cyber-sdd#289 Q135; added sdd.decided-by cyber-sdd#289 O338; added sdd.decided-by Council 2026-12-03 Q157; added sdd.decided-by Council 2026-12-03 O175.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from evidence#F9; removed sdd.from ../../.research/deterministic-extraction/evidence.md F9.
 
 ## R215
 
@@ -931,6 +971,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 Record before 2026-12-18: (directed, the Council 2026-11-30, P34: "the graph is very important to reduce the chance of ambiguous tests that flip-flop"; serves R167) Folded from its text: (induced, from [`src/edges/uncovered-edges.spec.md`](../../src/edges/uncovered-edges.spec.md) E2).
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `P34` is named from the dated record: Council 2026-11-30 (record entry of this statement). Updated through the command: removed sdd.from P34; added sdd.decided-by Council 2026-11-30 P34.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from uncovered-edges#E2; removed sdd.from `src/edges/uncovered-edges.spec.md` E2; imports entry uncovered-edges.
 
 ## R169
 
@@ -997,6 +1039,8 @@ Record before 2026-12-18: (directed, agent choice accepted, Q135 D10; serves R19
 Evidence link moved out of the line by the agent, from the Council's decision cyber-sdd#289 Q135 O338 (R280: the visible text carries no sources). The statement ended with "[Evidence](../../../../.research/deterministic-extraction/evidence.md), F1."; that text is removed. `../../.research/deterministic-extraction/evidence.md`, `F1`, and `cyber-sdd#289 Q135 O338` are added to `sdd.from`. The rule is unchanged; still directed.
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q135 D10` is named from the dated record: Council 2026-12-03 (dated records that quote it). Updated through the command: removed sdd.from cyber-sdd#289 Q135 O338; removed sdd.from Q135 D10; added sdd.decided-by cyber-sdd#289 Q135; added sdd.decided-by cyber-sdd#289 O338; added sdd.decided-by Council 2026-12-03 Q135; added sdd.decided-by Council 2026-12-03 D10.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from evidence#F1; removed sdd.from ../../.research/deterministic-extraction/evidence.md F1.
 
 ## R208
 
@@ -1105,6 +1149,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 ## R274
 
 Record before 2026-12-18: (assumed, from R251, R258, `skills/code-controller/references/judge.md`; from UC14.2, G13)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from judge; removed sdd.from skills/code-controller/references/judge.md; imports entry judge.
 
 ## R252
 
@@ -1272,6 +1318,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 
 Record before 2026-12-18: (induced, from UC15.5, G14, [cyber-agentkit reference resolve R15, E17](https://github.com/cyber-uni/cyber-agentkit/blob/main/packages/cyber-agentkit/.agents/spec/reference/resolve/README.md), its [load steps 3 and 4](https://github.com/cyber-uni/cyber-agentkit/blob/main/packages/cyber-agentkit/skills/reference/references/load.md), `skills/implement-workflow/SKILL.md`, `skills/sdd/SKILL.md`, `skills/code-controller/SKILL.md`)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from implement-workflow-2; added sdd.from sdd-2; added sdd.from code-controller; removed sdd.from skills/implement-workflow/SKILL.md; removed sdd.from skills/sdd/SKILL.md; removed sdd.from skills/code-controller/SKILL.md; imports entry implement-workflow-2; imports entry sdd-2; imports entry code-controller.
+
 ## R260
 
 Record before 2026-12-18: (assumed, from UC15.6, G14)
@@ -1280,15 +1328,21 @@ Record before 2026-12-18: (assumed, from UC15.6, G14)
 
 Record before 2026-12-18: (induced, from UC15.7, G14, R172, R175, [`src/verdicts/config.spec.md`](../../src/verdicts/config.spec.md) UC1, UC2.1)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from config#UC1; added sdd.from config#UC2.1; removed sdd.from `src/verdicts/config.spec.md` UC1; removed sdd.from `src/verdicts/config.spec.md` UC2.1.
+
 ## R263
 
 Record before 2026-12-18: (induced, from `skills/sdd/SKILL.md`, `skills/sdd/references/sdd.delegation.default.md`; serves R243; from UC15, G14)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd-2; added sdd.from sdd-delegation-default; removed sdd.from skills/sdd/SKILL.md; removed sdd.from skills/sdd/references/sdd.delegation.default.md; imports entry sdd-delegation-default.
 
 ## R264
 
 Record before 2026-12-18: (approved, the Council 2026-12-14, Q24 O61; from `skills/code-controller/SKILL.md` Write step 4, which names references only for code, its tests, a skill, and a skill's evals; refines R240; from UC15, G14)
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q24 O61` is named from the dated record: Council 2026-12-14 (record entry of this statement). Updated through the command: removed sdd.from Q24 O61; added sdd.decided-by Council 2026-12-14 Q24; added sdd.decided-by Council 2026-12-14 O61.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from code-controller; removed sdd.from skills/code-controller/SKILL.md.
 
 ## R225
 
@@ -1476,6 +1530,8 @@ Record before 2026-12-18: (induced, from UC4, G4)
 
 Record before 2026-12-18: (induced, from UC4, G8, `skills/sdd/references/deprecate.md`)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from deprecate; removed sdd.from skills/sdd/references/deprecate.md.
+
 ## R32
 
 Record before 2026-12-18: (induced, from UC4.1)
@@ -1600,6 +1656,10 @@ Record before 2026-12-18: Inputs (induced from G4)
 
 Record before 2026-12-18: Success (induced from G4, G8, `skills/sdd/references/deprecate.md`, which sends `code-controller` no Write)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from deprecate; removed sdd.from skills/sdd/references/deprecate.md; imports entry deprecate.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from deprecate; removed sdd.from skills/sdd/references/deprecate.md.
+
 ## UC5
 
 Record before 2026-12-18: Trigger (induced from G5)
@@ -1692,6 +1752,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q14 O32` is named from the dated record: Council 2026-12-13 (dated records that quote it). Updated through the command: removed sdd.from Q14 O32; added sdd.decided-by Council 2026-12-13 Q14; added sdd.decided-by Council 2026-12-13 O32.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from R239..R241; removed sdd.from R239 to R241.
+
 ## UC16
 
 Record before 2026-12-18: Trigger (approved, the Council 2026-12-13, Q14 O32; G15, from R226, R257)
@@ -1738,33 +1800,49 @@ Council 2026-12-19, cyber-sdd#289 Q402 O747, the Council's words: "q402 q403: ok
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md; imports entry sdd.
+
 ## R6.2
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
 
 ## R6.3
 
 Record before 2026-12-18: (induced, from src/spec/validate.ts validate)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from validate; removed sdd.from src/spec/validate.ts; imports entry validate.
+
 ## R6.4
 
 Record before 2026-12-18: (induced, from src/spec/statement.ts parseStatement)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from statement; removed sdd.from src/spec/statement.ts; imports entry statement.
 
 ## R6.5
 
 Record before 2026-12-18: (induced, from src/spec/statement.ts lint)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from statement; removed sdd.from src/spec/statement.ts.
+
 ## R6.6
 
 Record before 2026-12-18: (induced, from src/spec/ids.ts nextId)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from ids; removed sdd.from src/spec/ids.ts; imports entry ids.
 
 ## R6.7
 
 Record before 2026-12-18: (induced, from src/spec/facts.ts facts)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from facts; removed sdd.from src/spec/facts.ts; imports entry facts.
+
 ## R7.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
 
 ## R7.2
 
@@ -1774,73 +1852,109 @@ Record before 2026-12-18: (induced, from mapping.md R7)
 
 Record before 2026-12-18: (induced, from src/verdicts/verdicts.ts gate)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from verdicts; removed sdd.from src/verdicts/verdicts.ts; imports entry verdicts.
+
 ## R7.4
 
 Record before 2026-12-18: (induced, from src/realization/select.ts selectDesign)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from select; removed sdd.from src/realization/select.ts; imports entry select.
 
 ## R7.5
 
 Record before 2026-12-18: (induced, from src/verdicts/check.ts checkVerdict)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from check; removed sdd.from src/verdicts/check.ts; imports entry check.
+
 ## R7.6
 
 Record before 2026-12-18: (induced, from src/verdicts/verdicts.ts decideGate)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from verdicts; removed sdd.from src/verdicts/verdicts.ts.
 
 ## R7.7
 
 Record before 2026-12-18: (induced, from src/realization/check.ts checkRealization)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from check-2; removed sdd.from src/realization/check.ts; imports entry check-2.
+
 ## R7.8
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
 
 ## R8.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
+
 ## R8.2
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
 
 ## R9.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
+
 ## R10.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
 
 ## R10.2
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
+
 ## R11.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
 
 ## R11.2
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
+
 ## R12.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
 
 ## R12.2
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
+
 ## R14.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
 
 ## R14.2
 
 Record before 2026-12-18: (induced, from src/sdd/changes.ts changes)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from changes; removed sdd.from src/sdd/changes.ts; imports entry changes.
+
 ## R15.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
 
 ## R15.2
 
@@ -1850,21 +1964,31 @@ Record before 2026-12-18: (induced, from mapping.md R15)
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
+
 ## R16.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
 
 ## R17.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
+
 ## R18.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
+
 ## R19.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
 
 ## R19.2
 
@@ -1874,13 +1998,19 @@ Record before 2026-12-18: (induced, from mapping.md R19)
 
 Record before 2026-12-18: (induced, from src/spec/repair.ts repair)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from repair; removed sdd.from src/spec/repair.ts; imports entry repair.
+
 ## R19.4
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
+
 ## R20.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
 
 ## R20.2
 
@@ -1890,17 +2020,25 @@ Record before 2026-12-18: (induced, from mapping.md R20)
 
 Record before 2026-12-18: (induced, from src/spec/conservative.ts conservative)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from conservative; removed sdd.from src/spec/conservative.ts; imports entry conservative.
+
 ## R21.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
 
 ## R21.2
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
+
 ## R22.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
 
 ## R22.2
 
@@ -1910,9 +2048,13 @@ Record before 2026-12-18: (induced, from mapping.md R22)
 
 Record before 2026-12-18: (induced, from src/sdd/changes.ts changes)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from changes; removed sdd.from src/sdd/changes.ts.
+
 ## R23.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
 
 ## R23.2
 
@@ -1922,9 +2064,13 @@ Record before 2026-12-18: (induced, from mapping.md R23)
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
+
 ## R25.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
 
 ## R25.2
 
@@ -1934,9 +2080,13 @@ Record before 2026-12-18: (induced, from mapping.md R25)
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
+
 ## R26.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
 
 ## R26.2
 
@@ -1946,6 +2096,8 @@ Record before 2026-12-18: (induced, from mapping.md R26)
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
+
 ## R27.2
 
 Record before 2026-12-18: (induced, from mapping.md R27)
@@ -1954,77 +2106,115 @@ Record before 2026-12-18: (induced, from mapping.md R27)
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
+
 ## R28.2
 
 Record before 2026-12-18: (induced, from src/sdd/changes.ts changes)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from changes; removed sdd.from src/sdd/changes.ts.
 
 ## R29.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
+
 ## R29.2
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
 
 ## R29.3
 
 Record before 2026-12-18: (induced, from src/spec/deprecate.ts deprecate)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from deprecate; removed sdd.from src/spec/deprecate.ts; imports entry deprecate.
+
 ## R30.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
 
 ## R30.3
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7 and skills/implement-workflow/references/deprecate.md; revised by the split, parent R227)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; added sdd.from deprecate-2; removed sdd.from skills/sdd/SKILL.md; removed sdd.from skills/implement-workflow/references/deprecate.md; imports entry deprecate-2.
+
 ## R30.2
 
 Record before 2026-12-18: (induced, from src/verdicts/compare.ts compareFiles)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from compare; removed sdd.from src/verdicts/compare.ts; imports entry compare.
 
 ## R31.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
+
 ## R31.2
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
 
 ## R32.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
+
 ## R32.2
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
 
 ## R33.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
+
 ## R33.2
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
 
 ## R34.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
+
 ## R34.2
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
 
 ## R34.3
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
+
 ## R35.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
+
 ## R35.2
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
 
 ## R35.3
 
@@ -2034,21 +2224,31 @@ Record before 2026-12-18: (induced, from mapping.md R35)
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
+
 ## R36.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
 
 ## R36.7
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7 and skills/implement-workflow/references/delete.md; revised by the split, parent R227)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; added sdd.from delete; removed sdd.from skills/sdd/SKILL.md; removed sdd.from skills/implement-workflow/references/delete.md; imports entry delete.
+
 ## R36.2
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
+
 ## R36.3
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
 
 ## R36.4
 
@@ -2058,25 +2258,37 @@ Record before 2026-12-18: (induced, from mapping.md R36)
 
 Record before 2026-12-18: (induced, from src/delete/leftovers.ts findLeftovers)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from leftovers; removed sdd.from src/delete/leftovers.ts; imports entry leftovers.
+
 ## R36.6
 
 Record before 2026-12-18: (induced, from src/delete/leftovers.ts findLeftovers)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from leftovers; removed sdd.from src/delete/leftovers.ts.
 
 ## R37.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
+
 ## R37.2
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
 
 ## R37.3
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
+
 ## R38.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
 
 ## R38.2
 
@@ -2085,6 +2297,8 @@ Record before 2026-12-18: (induced, from mapping.md R38)
 ## R38.3
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
 
 ## R38.4
 
@@ -2098,13 +2312,19 @@ Record before 2026-12-18: (induced, from mapping.md R38)
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
+
 ## R40.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
+
 ## R40.2
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
 
 ## R40.3
 
@@ -2114,6 +2334,8 @@ Record before 2026-12-18: (induced, from mapping.md R40)
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
+
 ## R54.2
 
 Record before 2026-12-18: (induced, from mapping.md R54)
@@ -2122,53 +2344,79 @@ Record before 2026-12-18: (induced, from mapping.md R54)
 
 Record before 2026-12-18: (induced, from src/implement/revisions.ts revisions)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from revisions; removed sdd.from src/implement/revisions.ts; imports entry revisions.
+
 ## R59.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
 
 ## R59.2
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
+
 ## R71.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
 
 ## R71.2
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
+
 ## R72.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
 
 ## R72.2
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
+
 ## R73.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
 
 ## R74.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
+
 ## R74.2
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md steps 2 and 5; revised by the split, parent R227)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
 
 ## R75.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
+
 ## R76.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
+
 ## R77.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 1; revised by the split, parent R227)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
 
 ## R77.2
 
@@ -2182,13 +2430,19 @@ Record before 2026-12-18: (induced, from mapping.md R77)
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
+
 ## R78.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
+
 ## R78.2
 
 Record before 2026-12-18: (induced, from src/implement/revisions.ts revisions)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from revisions; removed sdd.from src/implement/revisions.ts.
 
 ## R258.1
 
@@ -2196,21 +2450,31 @@ Record before 2026-12-18: (induced, from src/implement/revisions.ts revisions, k
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q12 O25`, `J32` is named from the dated record: Council 2026-12-13 (record entry of this statement). Updated through the command: removed sdd.from Q12 O25; removed sdd.from J32; added sdd.decided-by Council 2026-12-13 Q12; added sdd.decided-by Council 2026-12-13 O25; added sdd.decided-by Council 2026-12-13 J32.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from revisions; removed sdd.from src/implement/revisions.ts.
+
 ## R258.2
 
 Record before 2026-12-18: (induced, from skills/implement-workflow/references/gate.md steps 3 and 4)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from gate; removed sdd.from skills/implement-workflow/references/gate.md; imports entry gate.
 
 ## R65.1
 
 Record before 2026-12-18: (induced, from skills/code-controller/SKILL.md Gate steps 10 and 11; parent R246, R253)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from code-controller; removed sdd.from skills/code-controller/SKILL.md; imports entry code-controller.
+
 ## R112.1
 
 Record before 2026-12-18: (induced, from skills/code-controller/SKILL.md Gate steps 10 and 11; parent R246, R253)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from code-controller; removed sdd.from skills/code-controller/SKILL.md.
+
 ## R112.2
 
 Record before 2026-12-18: (induced, from skills/implement-workflow/SKILL.md step 3; parent R246)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from implement-workflow; removed sdd.from skills/implement-workflow/SKILL.md; imports entry implement-workflow.
 
 ## R245.1
 
@@ -2218,21 +2482,31 @@ Record before 2026-12-18: (induced, from skills/code-controller/references sdd.b
 
 The migration kept `skills/code-controller/references/sdd.architect.default.md` as its `sdd.from`, the one file the old words name that is a single file (the `sdd.builder.*.default.md` glob names several), so that an induced statement keeps a source (cyber-sdd#289 Q131 O329).
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd-architect-default; removed sdd.from skills/code-controller/references/sdd.architect.default.md; imports entry sdd-architect-default.
+
 ## R245.2
 
 Record before 2026-12-18: (induced, from skills/implement-workflow/references/sdd.oracle.default.md Build and Grade halves)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd-oracle-default; removed sdd.from skills/implement-workflow/references/sdd.oracle.default.md; imports entry sdd-oracle-default.
 
 ## R246.1
 
 Record before 2026-12-18: (induced, from skills/code-controller/SKILL.md Gate step 10 and references/judge.md)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from code-controller; added sdd.from judge; removed sdd.from skills/code-controller/SKILL.md; removed sdd.from skills/code-controller/references/judge.md; imports entry judge.
+
 ## R246.2
 
 Record before 2026-12-18: (induced, from skills/code-controller/SKILL.md Reconcile step 5; folds the fresh architecture review into the judge)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from code-controller; removed sdd.from skills/code-controller/SKILL.md.
+
 ## R248.1
 
 Record before 2026-12-18: (induced, from skills/implement-workflow/SKILL.md step 6)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from implement-workflow; removed sdd.from skills/implement-workflow/SKILL.md.
 
 ## R249.1
 
@@ -2240,45 +2514,67 @@ Record before 2026-12-18: (induced, from skills/code-controller/references/judge
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q215` is named from the dated record: Council 2026-12-09 (dated records that quote it). Updated through the command: removed sdd.from Q215; added sdd.decided-by Council 2026-12-09 Q215.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from judge; removed sdd.from skills/code-controller/references/judge.md.
+
 ## R250.1
 
 Record before 2026-12-18: (induced, from skills/code-controller/references/judge.md Run the judge step 3)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from judge; removed sdd.from skills/code-controller/references/judge.md.
 
 ## R251.1
 
 Record before 2026-12-18: (induced, from skills/code-controller/references/judge.md Remediate a finding)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from judge; removed sdd.from skills/code-controller/references/judge.md.
+
 ## R251.2
 
 Record before 2026-12-18: (induced, from skills/implement-workflow/references/gate.md steps 3 and 4; parent R258, was parent R78 until the split for J32)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from gate; removed sdd.from skills/implement-workflow/references/gate.md.
 
 ## R251.3
 
 Record before 2026-12-18: (induced, from src/implement/revisions.ts revisions, kind judge)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from revisions; removed sdd.from src/implement/revisions.ts.
+
 ## R247.1
 
 Record before 2026-12-18: (induced, from skills/spec-controller/SKILL.md step 7 and references/judge.md; spec-controller.spec.md E139 to E143)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller; added sdd.from spec-controller-2#{E139..E143}; added sdd.from judge-2; removed sdd.from skills/spec-controller/SKILL.md; removed sdd.from spec-controller.spec.md E139 to E143; removed sdd.from skills/spec-controller/references/judge.md; imports entry spec-controller; imports entry spec-controller-2; imports entry judge-2.
 
 ## R247.2
 
 Record before 2026-12-18: (induced, from src/spec/ready.ts readiness; ready.spec.md E9)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from ready; added sdd.from ready-2#E9; removed sdd.from src/spec/ready.ts; removed sdd.from ready.spec.md E9; imports entry ready; imports entry ready-2.
+
 ## R247.3
 
 Record before 2026-12-18: (induced, from src/verdicts/record.ts record ready; record.spec.md E26, E30)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from record; added sdd.from record-2#E26; added sdd.from record-2#E30; removed sdd.from src/verdicts/record.ts; removed sdd.from record.spec.md E26; removed sdd.from record.spec.md E30; imports entry record; imports entry record-2.
 
 ## R238.1
 
 Record before 2026-12-18: (induced, from skills/spec-controller/SKILL.md step 7; spec-controller.spec.md E141)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller; added sdd.from spec-controller-2#E141; removed sdd.from skills/spec-controller/SKILL.md; removed sdd.from spec-controller.spec.md E141.
+
 ## R238.2
 
 Record before 2026-12-18: (induced, from src/verdicts/record.ts record ready; record.spec.md E26, E29)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from record; added sdd.from record-2#E26; added sdd.from record-2#E29; removed sdd.from src/verdicts/record.ts; removed sdd.from record.spec.md E26; removed sdd.from record.spec.md E29.
+
 ## R238.3
 
 Record before 2026-12-18: (induced, from src/verdicts/read.ts stale; read.spec.md E16, E17)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from read; added sdd.from read-2#E16; added sdd.from read-2#E17; removed sdd.from src/verdicts/read.ts; removed sdd.from read.spec.md E16; removed sdd.from read.spec.md E17; imports entry read; imports entry read-2.
 
 ## R254.1
 
@@ -2286,17 +2582,25 @@ Record before 2026-12-18: (induced, from package.json check:trace and src/realiz
 
 Revised at revision 3 of cyber-sdd#289 (the Oracle's reconcile finding O2): the migration read the colon in `check:trace` as a reason separator, so the annotation held `sdd.why: trace and src/realization/trace.ts checkTraces` and `src/realization/trace.ts` was missing from `sdd.from`. The sources are `package.json` and `src/realization/trace.ts` (cyber-sdd#289 Q99 O252), the symbols are `check:trace` in `package.json` and `checkTraces` in `src/realization/trace.ts`, and the reason is gone.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from package; added sdd.from trace; removed sdd.from package.json; removed sdd.from src/realization/trace.ts; imports entry package; imports entry trace.
+
 ## R254.2
 
 Record before 2026-12-18: (induced, from skills/code-controller/SKILL.md Write step 5)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from code-controller; removed sdd.from skills/code-controller/SKILL.md.
 
 ## R278.1
 
 Record before 2026-12-18: (induced, from skills/spec-controller/references/judge.md step 4; spec-controller.spec.md E145)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from judge-2; added sdd.from spec-controller-2#E145; removed sdd.from skills/spec-controller/references/judge.md; removed sdd.from spec-controller.spec.md E145.
+
 ## R278.2
 
 Record before 2026-12-18: (induced, from skills/code-controller/references/judge.md step 4; code-controller.spec.md E134)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from judge; added sdd.from code-controller-2#E134; removed sdd.from skills/code-controller/references/judge.md; removed sdd.from code-controller.spec.md E134; imports entry code-controller-2.
 
 ## Section: Realization: the plugin's use cases
 
@@ -2306,253 +2610,379 @@ Record before 2026-12-18: (assumed, Q226 O346) on the line "These sections moved
 
 Placed by the agent, induced from `src/spec/record.ts`, `recordFileOf` and `isRecordFile`, when it gave R292, R295 and R299 their graphs (cyber-sdd#289 F77, the Council's brief of 2026-12-18). R300 stays untraced: it is tentative, and no piece holds the recheck of tests on an edit.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from record-3; removed sdd.from src/spec/record.ts; imports entry record-3.
+
 ## R292.2
 
 Placed by the agent, induced from `src/spec/record.ts`, `entryKind` and `entryHeadings`, when it gave R292, R295 and R299 their graphs (cyber-sdd#289 F77, the Council's brief of 2026-12-18). R300 stays untraced: it is tentative, and no piece holds the recheck of tests on an edit.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from record-3; removed sdd.from src/spec/record.ts.
 
 ## R292.3
 
 Placed by the agent, induced from `src/spec/validate.ts`, the record check, when it gave R292, R295 and R299 their graphs (cyber-sdd#289 F77, the Council's brief of 2026-12-18). R300 stays untraced: it is tentative, and no piece holds the recheck of tests on an edit.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from validate; removed sdd.from src/spec/validate.ts.
+
 ## R295.1
 
 Placed by the agent, induced from `src/spec/resolve.ts`, `makeResolver`, when it gave R292, R295 and R299 their graphs (cyber-sdd#289 F77, the Council's brief of 2026-12-18). R300 stays untraced: it is tentative, and no piece holds the recheck of tests on an edit.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from resolve; removed sdd.from src/spec/resolve.ts; imports entry resolve.
 
 ## R299.1
 
 Placed by the agent, induced from `src/spec/statement.ts`, the `old-form` reason of `parseStatement`, when it gave R292, R295 and R299 their graphs (cyber-sdd#289 F77, the Council's brief of 2026-12-18). R300 stays untraced: it is tentative, and no piece holds the recheck of tests on an edit.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from statement; removed sdd.from src/spec/statement.ts.
+
 ## R284.1
 
 Placed by the agent, induced from `src/spec/statement.ts`, `optedIn` and `lint`, when it gave R284 its graph for the Council's decision cyber-sdd#289 Q133 O334 (revise R284 to opt such files in with `metadata.ail` front matter): statement UC2 (lint) reads the key or the comment as R284 says. R199 and R291 stay untraced: R199 is the umbrella of the statement form, and R291 is the judges' exemption, which no piece here holds.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from statement; removed sdd.from src/spec/statement.ts.
 
 ## R284.2
 
 Placed by the agent, induced from `src/spec/migrate.ts`, `rewrite` through `withOptIn`, when it gave R284 its graph for the Council's decision cyber-sdd#289 Q133 O334 (revise R284 to opt such files in with `metadata.ail` front matter): migrate UC2 writes the opt-in in the form R284 says. R199 and R291 stay untraced: R199 is the umbrella of the statement form, and R291 is the judges' exemption, which no piece here holds.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from migrate; removed sdd.from src/spec/migrate.ts; imports entry migrate.
+
 ## R284.3
 
 Placed by the agent, induced from `src/spec/record.ts`, `migrationCommit`, when it gave R284 its graph for the Council's decision cyber-sdd#289 Q133 O334 (revise R284 to opt such files in with `metadata.ail` front matter): record UC3 finds the commit that holds either form. R199 and R291 stay untraced: R199 is the umbrella of the statement form, and R291 is the judges' exemption, which no piece here holds.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from record-3; removed sdd.from src/spec/record.ts.
 
 ## R301.1
 
 Placed by the agent, induced from `src/spec/statement.ts`, `optedIn`, when it gave R301 its graph for the Council's decision cyber-sdd#289 Q133 O334 (revise R284 to opt such files in with `metadata.ail` front matter): statement UC2 (lint) fails a file with front matter that holds only the comment, or a `metadata.ail` that is not the string "1.0". R199 and R291 stay untraced: R199 is the umbrella of the statement form, and R291 is the judges' exemption, which no piece here holds.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from statement; removed sdd.from src/spec/statement.ts.
+
 ## R301.2
 
 Placed by the agent, induced from `src/spec/migrate.ts`, `withOptIn`, when it gave R301 its graph for the Council's decision cyber-sdd#289 Q133 O334 (revise R284 to opt such files in with `metadata.ail` front matter): migrate UC2 moves a leftover comment of a file with front matter into the key. R199 and R291 stay untraced: R199 is the umbrella of the statement form, and R291 is the judges' exemption, which no piece here holds.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from migrate; removed sdd.from src/spec/migrate.ts.
 
 ## R301.3
 
 Placed by the agent, induced from `src/spec/deprecate.ts`, `deprecate`, when it gave R301 its graph for the Council's decision cyber-sdd#289 Q133 O334 (revise R284 to opt such files in with `metadata.ail` front matter): deprecate UC1 adds the key and drops the comment when it creates front matter on a comment-only file. R199 and R291 stay untraced: R199 is the umbrella of the statement form, and R291 is the judges' exemption, which no piece here holds.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from deprecate; removed sdd.from src/spec/deprecate.ts.
+
 ## R302.1
 
 Placed by the agent, induced from `src/spec/statement.ts`, `optedIn`, when it gave R302 its own graph, split from R301 (the Oracle's finding O1 on cyber-sdd#289): statement UC2 (lint) fails a file with front matter whose `metadata.ail` is an unquoted number or any value other than the string "1.0". The same test, E20, also checks R301's comment rule, so R301.1 stays.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from statement; removed sdd.from src/spec/statement.ts.
 
 ## R302.2
 
 Placed by the agent, induced from `src/spec/statement.ts`, `withOptIn`, when it gave R302 its own graph, split from R301 (the Oracle's finding O1 on cyber-sdd#289): statement UC2 writes the key as the quoted string "1.0" and turns an unquoted `ail: 1.0` into it, which test E26 checks.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from statement; removed sdd.from src/spec/statement.ts.
+
 ## R302.3
 
 Placed by the agent, induced from `src/spec/migrate.ts`, `withOptIn`, when it gave R302 its own graph, split from R301 (the Oracle's finding O1 on cyber-sdd#289): migrate UC2 writes `metadata.ail: "1.0"` as a string, which test E14 checks beside R301's comment removal.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from migrate; removed sdd.from src/spec/migrate.ts.
 
 ## R302.4
 
 Placed by the agent, induced from `src/spec/deprecate.ts`, `deprecate`, when it gave R302 its own graph, split from R301 (the Oracle's finding O1 on cyber-sdd#289): deprecate UC1 writes `metadata.ail: "1.0"` as a string when it creates front matter, which test E6 checks beside R301's comment removal.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from deprecate; removed sdd.from src/spec/deprecate.ts.
+
 ## R295.2
 
 Placed by the agent, induced from `src/spec/resolve.ts`, `makeResolver`, when it gave `resolve.spec.md` its criteria at the repair after the failed gate of cyber-sdd#289 (F82: the piece had no functional spec): resolve UC1 decides whether an item of `sdd.from` or `sdd.serves` resolves, which R295 requires.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from resolve; removed sdd.from src/spec/resolve.ts.
 
 ## R295.3
 
 Placed by the agent, induced from `src/spec/resolve.ts`, `specFiles`, `packageRootOf`, and `isBareId`, when it gave `resolve.spec.md` its criteria at the repair after the failed gate of cyber-sdd#289 (F82): resolve UC2 finds the spec files the resolver looks an ID up in and the package root a path is relative to.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from resolve; removed sdd.from src/spec/resolve.ts.
+
 ## R199.1
 
 Placed by the agent, induced from `src/spec/statement.ts`, when it gave R199 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): statement UC1 holds the criteria its tests name, which the functional specs cite as serving R199.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from statement; removed sdd.from src/spec/statement.ts.
 
 ## R199.2
 
 Placed by the agent, induced from `src/spec/statement.ts`, when it gave R199 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): statement UC2 holds the criteria its tests name, which the functional specs cite as serving R199.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from statement; removed sdd.from src/spec/statement.ts.
+
 ## R199.3
 
 Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R199 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the functional specs cite as serving R199.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from migrate; removed sdd.from src/spec/migrate.ts.
 
 ## R199.4
 
 Placed by the agent, induced from `src/spec/validate.ts`, when it gave R199 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): validate UC1 holds the criteria its tests name, which the functional specs cite as serving R199.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from validate; removed sdd.from src/spec/validate.ts.
+
 ## R199.5
 
 Placed by the agent, induced from `src/spec/facts.ts`, when it gave R199 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): facts UC1 holds the criteria its tests name, which the functional specs cite as serving R199.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from facts; removed sdd.from src/spec/facts.ts.
 
 ## R199.6
 
 Placed by the agent, induced from `src/spec/ids.ts`, when it gave R199 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): ids UC1 holds the criteria its tests name, which the functional specs cite as serving R199.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from ids; removed sdd.from src/spec/ids.ts.
+
 ## R199.7
 
 Placed by the agent, induced from `src/realization/parse.ts`, when it gave R199 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): select UC3 holds the criteria its tests name, which the functional specs cite as serving R199.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from parse; removed sdd.from src/realization/parse.ts; imports entry parse.
 
 ## R199.8
 
 Placed by the agent, induced from `src/realization/check.ts`, when it gave R199 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): check UC1 holds the criteria its tests name, which the functional specs cite as serving R199.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from check-2; removed sdd.from src/realization/check.ts.
+
 ## R279.1
 
 Placed by the agent, induced from `src/spec/statement.ts`, when it gave R279 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): statement UC1 holds the criteria its tests name, which the functional specs cite as serving R279.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from statement; removed sdd.from src/spec/statement.ts.
 
 ## R279.2
 
 Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R279 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the functional specs cite as serving R279.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from migrate; removed sdd.from src/spec/migrate.ts.
+
 ## R279.3
 
 Placed by the agent, induced from `src/spec/facts.ts`, when it gave R279 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): facts UC1 holds the criteria its tests name, which the functional specs cite as serving R279.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from facts; removed sdd.from src/spec/facts.ts.
 
 ## R279.4
 
 Placed by the agent, induced from `src/spec/conservative.ts`, when it gave R279 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): conservative UC1 holds the criteria its tests name, which the functional specs cite as serving R279.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from conservative; removed sdd.from src/spec/conservative.ts.
+
 ## R279.5
 
 Placed by the agent, induced from `skills/spec-controller/spec-controller.spec.md E12`, when it gave R279 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): spec UC1 holds the criteria its tests name, which the functional specs cite as serving R279.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#E12; removed sdd.from skills/spec-controller/spec-controller.spec.md E12.
 
 ## R280.1
 
 Placed by the agent, induced from `src/spec/statement.ts`, when it gave R280 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): statement UC1 holds the criteria its tests name, which the functional specs cite as serving R280.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from statement; removed sdd.from src/spec/statement.ts.
+
 ## R280.2
 
 Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R280 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the functional specs cite as serving R280.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from migrate; removed sdd.from src/spec/migrate.ts.
 
 ## R280.3
 
 Placed by the agent, induced from `src/spec/ids.ts`, when it gave R280 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): ids UC1 holds the criteria its tests name, which the functional specs cite as serving R280.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from ids; removed sdd.from src/spec/ids.ts.
+
 ## R280.4
 
 Placed by the agent, induced from `src/spec/validate.ts`, when it gave R280 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): validate UC1 holds the criteria its tests name, which the functional specs cite as serving R280.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from validate; removed sdd.from src/spec/validate.ts.
 
 ## R280.5
 
 Placed by the agent, induced from `src/verdicts/hash.ts`, when it gave R280 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): hash UC1 holds the criteria its tests name, which the functional specs cite as serving R280.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from hash; removed sdd.from src/verdicts/hash.ts; imports entry hash.
+
 ## R280.6
 
 Placed by the agent, induced from `skills/spec-controller/spec-controller.spec.md E12`, when it gave R280 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): spec UC1 holds the criteria its tests name, which the functional specs cite as serving R280.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#E12; removed sdd.from skills/spec-controller/spec-controller.spec.md E12.
 
 ## R281.1
 
 Placed by the agent, induced from `src/spec/statement.ts`, when it gave R281 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): statement UC1 holds the criteria its tests name, which the functional specs cite as serving R281.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from statement; removed sdd.from src/spec/statement.ts.
+
 ## R282.1
 
 Placed by the agent, induced from `src/spec/statement.ts`, when it gave R282 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): statement UC1 holds the criteria its tests name, which the functional specs cite as serving R282.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from statement; removed sdd.from src/spec/statement.ts.
 
 ## R282.2
 
 Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R282 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the functional specs cite as serving R282.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from migrate; removed sdd.from src/spec/migrate.ts.
+
 ## R283.1
 
 Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R283 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC1 holds the criteria its tests name, which the functional specs cite as serving R283.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from migrate; removed sdd.from src/spec/migrate.ts.
 
 ## R283.2
 
 Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R283 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the functional specs cite as serving R283.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from migrate; removed sdd.from src/spec/migrate.ts.
+
 ## R283.3
 
 Placed by the agent, induced from `src/spec/record.ts`, when it gave R283 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): record UC3 holds the criteria its tests name, which the functional specs cite as serving R283.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from record-3; removed sdd.from src/spec/record.ts.
 
 ## R283.4
 
 Placed by the agent, induced from `src/spec/statement.ts`, when it gave R283 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): statement UC1 holds the criteria its tests name, which the functional specs cite as serving R283.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from statement; removed sdd.from src/spec/statement.ts.
+
 ## R283.5
 
 Placed by the agent, induced from `src/spec/validate.ts`, when it gave R283 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): validate UC1 holds the criteria its tests name, which the functional specs cite as serving R283.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from validate; removed sdd.from src/spec/validate.ts.
 
 ## R283.6
 
 Placed by the agent, induced from `skills/spec-controller/spec-controller.spec.md E150`, when it gave R283 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): spec UC9 holds the criteria its tests name, which the functional specs cite as serving R283.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#E150; removed sdd.from skills/spec-controller/spec-controller.spec.md E150.
+
 ## R285.1
 
 Placed by the agent, induced from `src/realization/check.ts`, when it gave R285 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): check UC1 holds the criteria its tests name, which the functional specs cite as serving R285.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from check-2; removed sdd.from src/realization/check.ts.
 
 ## R285.2
 
 Placed by the agent, induced from `src/realization/parse.ts`, when it gave R285 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): select UC3 holds the criteria its tests name, which the functional specs cite as serving R285.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from parse; removed sdd.from src/realization/parse.ts.
+
 ## R285.3
 
 Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R285 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the functional specs cite as serving R285.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from migrate; removed sdd.from src/spec/migrate.ts.
 
 ## R286.1
 
 Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R286 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the functional specs cite as serving R286.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from migrate; removed sdd.from src/spec/migrate.ts.
+
 ## R286.2
 
 Placed by the agent, induced from `src/spec/facts.ts`, when it gave R286 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): facts UC1 holds the criteria its tests name, which the functional specs cite as serving R286.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from facts; removed sdd.from src/spec/facts.ts.
 
 ## R287.1
 
 Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R287 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the functional specs cite as serving R287.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from migrate; removed sdd.from src/spec/migrate.ts.
+
 ## R287.2
 
 Placed by the agent, induced from `skills/spec-controller/spec-controller.spec.md E12`, when it gave R287 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): spec UC1 holds the criteria its tests name, which the functional specs cite as serving R287.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#E12; removed sdd.from skills/spec-controller/spec-controller.spec.md E12.
 
 ## R288.1
 
 Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R288 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the functional specs cite as serving R288.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from migrate; removed sdd.from src/spec/migrate.ts.
+
 ## R289.1
 
 Placed by the agent, induced from `src/spec/statement.ts`, when it gave R289 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): statement UC1 holds the criteria its tests name, which the functional specs cite as serving R289.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from statement; removed sdd.from src/spec/statement.ts.
 
 ## R289.2
 
 Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R289 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the functional specs cite as serving R289.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from migrate; removed sdd.from src/spec/migrate.ts.
+
 ## R293.1
 
 Placed by the agent, induced from `skills/spec-controller/spec-controller.spec.md E149`, when it gave R293 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): spec UC1 holds the criteria its tests name, which the functional specs cite as serving R293.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#E149; removed sdd.from skills/spec-controller/spec-controller.spec.md E149.
 
 ## R293.2
 
 Placed by the agent, induced from `skills/spec-controller/spec-controller.spec.md E151`, when it gave R293 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): spec UC6 holds the criteria its tests name, which the functional specs cite as serving R293.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#E151; added sdd.from spec-controller-2#E152; removed sdd.from skills/spec-controller/spec-controller.spec.md E151; removed sdd.from skills/spec-controller/spec-controller.spec.md E152.
+
 ## R293.3
 
 Placed by the agent, induced from `skills/spec-controller/spec-controller.spec.md E153`, when it gave R293 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): spec UC9 holds the criteria its tests name, which the functional specs cite as serving R293.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#E153; removed sdd.from skills/spec-controller/spec-controller.spec.md E153.
 
 ## R293.4
 
 Placed by the agent, induced from `skills/code-controller/code-controller.spec.md E136`, when it gave R293 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): code UC2 holds the criteria its tests name, which the functional specs cite as serving R293.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from code-controller-2#E136; added sdd.from code-controller-2#E137; added sdd.from code-controller-2#E138; removed sdd.from skills/code-controller/code-controller.spec.md E136; removed sdd.from skills/code-controller/code-controller.spec.md E137; removed sdd.from skills/code-controller/code-controller.spec.md E138.
+
 ## R293.5
 
 Placed by the agent, induced from `skills/code-controller/code-controller.spec.md E139`, when it gave R293 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): code UC4 holds the criteria its tests name, which the functional specs cite as serving R293.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from code-controller-2#E139; removed sdd.from skills/code-controller/code-controller.spec.md E139.
 
 ## R294.1
 
 Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R294 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the functional specs cite as serving R294.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from migrate; removed sdd.from src/spec/migrate.ts.
+
 ## R294.2
 
 Placed by the agent, induced from `skills/spec-controller/spec-controller.spec.md E12`, when it gave R294 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): spec UC1 holds the criteria its tests name, which the functional specs cite as serving R294.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#E12; removed sdd.from skills/spec-controller/spec-controller.spec.md E12.
+
 ## R294.3
 
 Placed by the agent, induced from `skills/code-controller/code-controller.spec.md E137`, when it gave R294 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): code UC2 holds the criteria its tests name, which the functional specs cite as serving R294.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from code-controller-2#E137; removed sdd.from skills/code-controller/code-controller.spec.md E137.
 
 ## Realization: the plugin's use cases
 

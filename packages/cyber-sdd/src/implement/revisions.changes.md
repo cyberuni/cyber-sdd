@@ -6,13 +6,19 @@ The record of the statements of `revisions.spec.md` (parent R292).
 
 Record before 2026-12-18: (induced, from `revisions.ts`)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from revisions; removed sdd.from src/implement/revisions.ts; imports entry revisions.
+
 ## UC1.1
 
 Record before 2026-12-18: (induced, from `revisions.ts`)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from revisions; removed sdd.from src/implement/revisions.ts.
+
 ## E1
 
 Record before 2026-12-18: (induced, from implement-workflow.spec.md E29, parent R54)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from implement-workflow#E29; added sdd.from project-spec#R54; removed sdd.from implement-workflow.spec.md E29; removed sdd.from parent R54; imports entry implement-workflow; imports entry project-spec.
 
 ## E2
 
@@ -22,11 +28,15 @@ Record before 2026-12-18: (assumed)
 
 Record before 2026-12-18: (induced, from implement-workflow.spec.md E30, parent R78)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from implement-workflow#E30; added sdd.from project-spec#R78; removed sdd.from implement-workflow.spec.md E30; removed sdd.from parent R78.
+
 ## E5
 
 Record before 2026-12-18: (induced, from parent R251, R258; revised by an agent from the Council's decision 2026-12-13, Q12 O25, to fix J32, which split R78's judge cap into R258; was: parent R78; Q67 O13: "two for test failures, three for judge findings")
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q12 O25`, `J32` is named from the dated record: Council 2026-12-13 (record entry of this statement). Updated through the command: removed sdd.from Q12 O25; removed sdd.from J32; added sdd.decided-by Council 2026-12-13 Q12; added sdd.decided-by Council 2026-12-13 O25; added sdd.decided-by Council 2026-12-13 J32.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R251; added sdd.from project-spec#R258; removed sdd.from parent R251; removed sdd.from parent R258; removed sdd.from R258.
 
 ## E4
 

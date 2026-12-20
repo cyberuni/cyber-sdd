@@ -6,6 +6,10 @@ tests:
   - validate.test.ts
 sources:
   cyber-sdd: https://github.com/cyberuni/cyber-sdd
+imports:
+  validate: ./validate.ts
+  project-spec: ../../.agents/spec/README.md
+  ids: ./ids.spec.md
 metadata:
   ail: "1.0"
 ---
@@ -19,9 +23,9 @@ tests. A check that needs judgment is reported `manual`, and one whose condition
 `na`; neither is passed. The statement form is `statement.spec.md`'s, not this piece's.
 
 - A1 (induced) `spec-controller`, which validates a spec before it hands it back.
-  <!-- ail id: A1; sdd.from: src/spec/validate.ts -->
+  <!-- ail id: A1; sdd.from: validate -->
 - A2 (induced) A cold reader, which runs the same command later against the folder.
-  <!-- ail id: A2; sdd.from: src/spec/validate.ts -->
+  <!-- ail id: A2; sdd.from: validate -->
 
 ## Use cases
 
@@ -175,25 +179,25 @@ flowchart TD
   <!-- ail id: E28; sdd.decided-by: Council 2026-12-10 O409 -->
 - E29 (induced) the annotation line under a statement is not an item: V2 reads the ID of a statement from its line, counts none from the
   annotation, and reads an `id` that repeats the line's ID as the same item, not a second label.
-  <!-- ail id: E29; sdd.from: parent R199, parent R280, `ids.spec.md` E9 -->
+  <!-- ail id: E29; sdd.from: project-spec#{R199, R280}, ids#E9 -->
 - E30 (assumed) a statement line the form of `statement.spec.md` refuses, in the old form or with no annotation, is a finding of V2 with that
   reason, so a spec not yet migrated never validates; V2 reads no old form.
-  <!-- ail id: E30; sdd.from: parent R283; sdd.decided-by: cyber-sdd#289 {Q67, O185} -->
+  <!-- ail id: E30; sdd.from: project-spec#R283; sdd.decided-by: cyber-sdd#289 {Q67, O185} -->
 - E31 (directed) a record file, `changes.md` or `<name>.changes.md` beside a spec, is not part of the spec: V1 and V2 count no ID from its `##` headings, which repeat the IDs of the spec, and E32 is the only reading of it.
-  <!-- ail id: E31; sdd.from: parent R292; sdd.decided-by: cyber-sdd#289 {Q89, O222} -->
+  <!-- ail id: E31; sdd.from: project-spec#R292; sdd.decided-by: cyber-sdd#289 {Q89, O222} -->
 - E32 (directed) V2 reads the record file of a spec only to match its `##` headings with the statements of the spec, those of `README.md` and `realization.md` for `changes.md` and those of the functional spec for its `<name>.changes.md`: a statement with no entry, an entry whose heading names no statement of the spec, and a heading that appears twice in one record file each fail V2, naming the ID and the record file. A `## UC<n>` heading is the entry of a use case's field bullets: it is valid when the spec has that use case with a field bullet that carries a state, and a use case with such a bullet and no such entry fails, as does an entry of a use case the spec no longer has or that has no such bullet; a use case with none needs none. The controller that adds, revises, or removes such a bullet or its use case writes or removes the entry (`spec-controller.spec.md` E149, E151, E152, and E153, `code-controller.spec.md` E136 to E139). A field bullet of a use case is matched by the heading of its use case, and a spec with no statement needs no record file. A `## Section: <title>` heading is the entry of a line with a state and no ID (`statement.spec.md` E23): it is valid when the spec has a heading of that title above such a line, and a spec with such a line and no entry for its section fails, as does an entry for a section with no such line (cyber-sdd#289 Q123 O311).
-  <!-- ail id: E32; sdd.from: parent R292; sdd.decided-by: cyber-sdd#289 {Q89, O222, J268} -->
+  <!-- ail id: E32; sdd.from: project-spec#R292; sdd.decided-by: cyber-sdd#289 {Q89, O222, J268} -->
 - E33 (directed) V2 resolves every item of every `sdd.from` and `sdd.serves` of the spec: a `UC`, `G`, `K`, `A`, `N`, `R`, `E`, or `W` ID, to an item of the spec, its parent, or its children; one qualified by a spec or a file, to an item there; a range, when both its ends resolve; a wildcard, when an item has its prefix; a path, relative to the package root, to a file that exists. A decision or finding (`Q`, `O`, `P`, `D`, `F`, `J`), a commit, an issue or pull request reference, a URL, and `Council <date>` are checked by their form, with nothing fetched. An item that does not resolve fails V2, naming the statement and the item.
-  <!-- ail id: E33; sdd.from: parent R295; sdd.decided-by: cyber-sdd#289 {Q113, O285} -->
+  <!-- ail id: E33; sdd.from: project-spec#R295; sdd.decided-by: cyber-sdd#289 {Q113, O285} -->
 - E34 (induced) V2 resolves an item of `sdd.from` or `sdd.serves` the way the resolver does, so a spec that declares `imports:` and cites `spec#R1`, or a file by a path written from its folder, passes.
-  <!-- ail id: E34; sdd.from: src/spec/validate.ts, ../../.agents/spec/spec-integrity/README.md#{R341, R435, R445} -->
+  <!-- ail id: E34; sdd.from: ../../.agents/spec/spec-integrity/README.md#{R341, R435, R445}, validate -->
 - E35 (induced) V2 resolves every item of every `sdd.decided-by` of the spec with the resolver's `decided-by` reading: an issue or pull request source with its labels, or a Council date, is valid by its shape; a `<key>#<number>` source, or a decision recorded in a file, `research#D8`, resolves only through a key the spec's `sources:` declares, so a bare ID, a bare key, an `imports:`-only key, or a key the spec does not declare fails V2, naming the statement, the item, and why; nothing is fetched.
-  <!-- ail id: E35; sdd.from: src/spec/validate.ts, ../../.agents/spec/spec-integrity/README.md#{R501, R508} -->
+  <!-- ail id: E35; sdd.from: ../../.agents/spec/spec-integrity/README.md#{R501, R508}, validate -->
 - E36 (induced) V2 reports each problem of the file's `implements:`, `imports:`, and `sources:` records as a finding of kind `record` with the line of the entry: a key that breaks the key rule, a key declared in two records, a file declared under two keys, an entry whose path names no file, and a child design spec whose `implements:` names its parent; a record written as a list holds no key and no finding until the migration; and the check of a functional spec runs them too.
-  <!-- ail id: E36; sdd.from: src/spec/validate.ts, ../../.agents/spec/spec-integrity/README.md#{R446, R503, R504, R507, R509} -->
+  <!-- ail id: E36; sdd.from: ../../.agents/spec/spec-integrity/README.md#{R446, R503, R504, R507, R509}, validate -->
 - E37 (induced) V2 reports a statement that cites itself, and an item that repeats another of its list, as findings of kinds `self-citation` and `duplicate`, and an item that resolves to nothing as `invalid-reference` or `unrecognized-reference`, each with the line of the statement; `integrity.spec.md` states the rules.
-  <!-- ail id: E37; sdd.from: src/spec/validate.ts, ../../.agents/spec/spec-integrity/README.md#{R328, R329, R330, R374} -->
+  <!-- ail id: E37; sdd.from: ../../.agents/spec/spec-integrity/README.md#{R328, R329, R330, R374}, validate -->
 - E38 (induced) a design spec at any depth of the tree is read as a child when it links its parent and as a parent when a folder directly under it holds a `README.md`; a parent, a child that is also a parent included, may cite `UC*` and cites the use cases of itself and its children, and a child with no children of its own may not.
-  <!-- ail id: E38; sdd.from: src/spec/validate.ts, ../../.agents/spec/spec-integrity/README.md#R413 -->
+  <!-- ail id: E38; sdd.from: ../../.agents/spec/spec-integrity/README.md#R413, validate -->
 - E39 (induced) V2 reads the project's registry when it has one, so a citation of a statement the registry knows as removed is a finding of kind `removed-reference` and not an `invalid-reference`, as the whole-project check reports it (spec-integrity R331), and a registry that cannot be read is a finding of kind `registry` naming it (spec-integrity R400).
-  <!-- ail id: E39; sdd.from: src/spec/validate.ts, ../../.agents/spec/spec-integrity/README.md#{R331, R400, R341} -->
+  <!-- ail id: E39; sdd.from: ../../.agents/spec/spec-integrity/README.md#{R331, R400, R341}, validate -->

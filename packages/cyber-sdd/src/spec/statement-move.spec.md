@@ -3,6 +3,8 @@ implements:
   spec-integrity: ../../.agents/spec/spec-integrity/README.md
 tests:
   - statement-move.test.ts
+imports:
+  statement-move: ./statement-move.ts
 metadata:
   ail: "1.0"
 ---
@@ -12,7 +14,7 @@ metadata:
 The functional spec of the command that moves a statement to another spec (spec-integrity UC25, R303, R320, R322, R349, R357, R359, R364, R365, R369, R376, R384, R391, R402, R412, R436, R442, R451, R452, R453, R454, R455, R456, R458, R459, R470, R472, R473, R482, R483, R485, R493, R506), with its code in `src/spec/statement-move.ts` and its criteria in its vitest tests. The agent names the statement and the spec it moves to. The command writes the statement under the next ID of its prefix in the destination, every citer's rewrite, the rows, keys, lines, and labels that go with it, its record paragraphs, and the registry through the write step (`write.ts`, `commit.ts`), which checks the set whole and writes it or refuses and writes nothing. It finds the citers as the removal and the renumbering do (`citers.ts`), a statement is found by `locate.ts`, and each item is written for its citing file by `retarget.ts`, so a list is read and written back one way (`list-items.ts`). It is not the move of a spec file (`spec-move.ts`).
 
 - A1 (induced) an agent that changes specs, `spec-controller` or `code-controller`, through `rules.mjs move-statement` (spec-integrity A8).
-  <!-- ail id: A1; sdd.from: src/spec/statement-move.ts, spec-integrity#R357 -->
+  <!-- ail id: A1; sdd.from: spec-integrity#R357, statement-move -->
 
 ## Use cases
 

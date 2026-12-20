@@ -3,6 +3,8 @@ implements:
   spec-integrity: ../../.agents/spec/spec-integrity/README.md
 tests:
   - spec-format.test.ts
+imports:
+  spec-format: ./spec-format.ts
 metadata:
   ail: "1.0"
 ---
@@ -12,7 +14,7 @@ metadata:
 The functional spec of the command that formats the `sdd.from`, `sdd.serves`, and `sdd.decided-by` lists of the spec set (spec-integrity UC33, R320, R322, R342, R364, R374, R384, R391, R402, R470, R474, R475, R476, R477, R478, R479, R481, R482, R484, R490, R491, R518), with its code in `src/spec/spec-format.ts` and its criteria in its vitest tests. The agent names the spec files or folders to format, or none for the whole set. The command reads each list as the atoms of `list-items.ts`, drops what repeats or what a range covers, writes a resolving hyphen range with `..`, merges ranges that overlap or lie next to each other, and gathers the items of one qualifier into one braced group, until nothing more changes, and writes each list back through the shared rewrite of `rewrite-cites.ts`, as the entry and move commands do. It reads the result before it writes anything and refuses if a list would name anything it did not, then writes the files, the record paragraphs, and the registry through the write step (`write.ts`, `commit.ts`), which checks the set whole and writes it or refuses and writes nothing. It is not the registry's update (`update.ts`).
 
 - A1 (induced) an agent that changes specs, `spec-controller` or `code-controller`, through `rules.mjs format` (spec-integrity A8).
-  <!-- ail id: A1; sdd.from: src/spec/spec-format.ts, spec-integrity#R474 -->
+  <!-- ail id: A1; sdd.from: spec-integrity#R474, spec-format -->
 
 ## Use cases
 

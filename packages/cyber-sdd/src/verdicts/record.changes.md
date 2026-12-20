@@ -6,13 +6,19 @@ The record of the statements of `record.spec.md` (parent R292).
 
 Record before 2026-12-18: (induced, from `record.ts`)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from record; removed sdd.from src/verdicts/record.ts; imports entry record.
+
 ## A2
 
 Record before 2026-12-18: (induced, from `record.ts`)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from record; removed sdd.from src/verdicts/record.ts.
+
 ## UC1.1
 
 Record before 2026-12-18: (induced, from `record.ts`)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from record; removed sdd.from src/verdicts/record.ts.
 
 ## UC4.1
 
@@ -26,9 +32,13 @@ Record before 2026-12-18: (directed, the Council 2026-12-13, Q214 O11; revised b
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q214 O11`, `Q27 O77` is named from the dated record: Council 2026-12-13 (record entry of this statement), Council 2026-12-14 (record entry of this statement). Updated through the command: removed sdd.from Q214 O11; removed sdd.from Q27 O77; added sdd.decided-by Council 2026-12-13 Q214; added sdd.decided-by Council 2026-12-13 O11; added sdd.decided-by Council 2026-12-14 Q27; added sdd.decided-by Council 2026-12-14 O77.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R278; removed sdd.from parent R278; imports entry project-spec.
+
 ## E1
 
 Record before 2026-12-18: (induced, from `code-controller.spec.md` record paragraph, parent R178, R196, `code-controller` step 8, the fixtures `*.verdicts.md` of the eval cases)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R178; added sdd.from project-spec#R196; added sdd.from code-controller; removed sdd.from parent R178; removed sdd.from parent R196; removed sdd.from skills/code-controller/code-controller.spec.md; imports entry code-controller.
 
 ## E2
 
@@ -38,13 +48,19 @@ Record before 2026-12-18: (assumed)
 
 Record before 2026-12-18: (induced, from `spec-controller` `controller.md` Verdict record, `spec-controller.spec.md` E77, parent R173, R196, the fixtures `.agents/spec/<feature>/verdicts.md`)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from controller; added sdd.from spec-controller#E77; added sdd.from project-spec#R173; added sdd.from project-spec#R196; removed sdd.from skills/spec-controller/references/controller.md; removed sdd.from `spec-controller.spec.md` E77; removed sdd.from parent R173; removed sdd.from parent R196; imports entry controller; imports entry spec-controller.
+
 ## E4
 
 Record before 2026-12-18: (induced, from `spec-controller` `controller.md` Verdict record, `spec-controller.spec.md` E79, parent R212)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from controller; added sdd.from spec-controller#E79; added sdd.from project-spec#R212; removed sdd.from skills/spec-controller/references/controller.md; removed sdd.from `spec-controller.spec.md` E79; removed sdd.from parent R212.
+
 ## E5
 
 Record before 2026-12-18: (induced, from `code-controller.spec.md` record paragraph, parent R196)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R196; added sdd.from code-controller; removed sdd.from parent R196; removed sdd.from skills/code-controller/code-controller.spec.md.
 
 ## E6
 
@@ -56,9 +72,13 @@ State changed from induced to assumed by the migration, as the Council decided (
 
 Record before 2026-12-18: (induced, from `code-controller` step 8, `spec-controller` `controller.md`, parent R195)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from controller; added sdd.from project-spec#R195; removed sdd.from skills/spec-controller/references/controller.md; removed sdd.from parent R195.
+
 ## E8
 
 Record before 2026-12-18: (induced, from `spec-controller` `controller.md`)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from controller; removed sdd.from skills/spec-controller/references/controller.md.
 
 ## E9
 
@@ -68,9 +88,13 @@ Record before 2026-12-18: (assumed)
 
 Record before 2026-12-18: (induced, from `code-controller` step 8, `spec-controller` `controller.md`, parent R196, the fixtures)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from controller; added sdd.from project-spec#R196; removed sdd.from skills/spec-controller/references/controller.md; removed sdd.from parent R196.
+
 ## E11
 
 Record before 2026-12-18: (induced, from parent R196, `hash.spec.md` UC1)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R196; added sdd.from hash#UC1; removed sdd.from parent R196; removed sdd.from `hash.spec.md` UC1; imports entry hash.
 
 ## E12
 
@@ -80,29 +104,43 @@ Record before 2026-12-18: (assumed)
 
 Record before 2026-12-18: (induced, from parent R173, R174, `code-controller` step 8, `controller.md`)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R173; added sdd.from project-spec#R174; added sdd.from controller; removed sdd.from parent R173; removed sdd.from parent R174; removed sdd.from skills/spec-controller/references/controller.md.
+
 ## E14
 
 Record before 2026-12-18: (induced, from parent R178)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R178; removed sdd.from parent R178.
 
 ## E15
 
 Record before 2026-12-18: (induced, from parent R173, `code-controller` steps 7 and 9)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R173; removed sdd.from parent R173.
+
 ## E16
 
 Record before 2026-12-18: (induced, from `spec-controller` `controller.md`, parent R208, R212)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from controller; added sdd.from project-spec#R208; added sdd.from project-spec#R212; removed sdd.from skills/spec-controller/references/controller.md; removed sdd.from parent R208; removed sdd.from parent R212.
 
 ## E17
 
 Record before 2026-12-18: (induced, from `spec-controller` `controller.md`, `spec-controller.spec.md` E79)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from controller; added sdd.from spec-controller#E79; removed sdd.from skills/spec-controller/references/controller.md; removed sdd.from `spec-controller.spec.md` E79.
+
 ## E18
 
 Record before 2026-12-18: (induced, from `spec-controller` `controller.md`)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from controller; removed sdd.from skills/spec-controller/references/controller.md.
+
 ## E19
 
 Record before 2026-12-18: (induced, from `code-controller` step 8)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from code-controller-2; removed sdd.from skills/code-controller/SKILL.md; imports entry code-controller-2.
 
 ## E20
 
@@ -134,6 +172,8 @@ Record before 2026-12-18: (directed, the Council 2026-12-09, Q230 O354; the colu
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q230 O354`, `Q214 O11` is named from the dated record: Council 2026-12-09 (record entry of this statement), Council 2026-12-13 (record entry of this statement). Updated through the command: removed sdd.from Q230 O354; removed sdd.from Q214 O11; added sdd.decided-by Council 2026-12-09 Q230; added sdd.decided-by Council 2026-12-09 O354; added sdd.decided-by Council 2026-12-13 Q214; added sdd.decided-by Council 2026-12-13 O11.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#K14; added sdd.from project-spec#R238; added sdd.from project-spec#R247; added sdd.from project-spec#R249; removed sdd.from parent K14; removed sdd.from parent R238; removed sdd.from parent R247; removed sdd.from parent R249.
+
 ## E27
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q230 O354)
@@ -148,8 +188,12 @@ Record before 2026-12-18: (assumed)
 
 Record before 2026-12-18: (assumed, from parent R238; a bug found 2026-12-13: a row written from the spec folder was not found from the repository root)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R238; removed sdd.from parent R238.
+
 ## E30
 
 Record before 2026-12-18: (directed, the Council 2026-12-13, Q214 O11, parent R247; revised by the Council 2026-12-14, Q27 O77, parent R278)
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q214 O11`, `Q27 O77` is named from the dated record: Council 2026-12-13 (record entry of this statement), Council 2026-12-14 (record entry of this statement). Updated through the command: removed sdd.from Q214 O11; removed sdd.from Q27 O77; added sdd.decided-by Council 2026-12-13 Q214; added sdd.decided-by Council 2026-12-13 O11; added sdd.decided-by Council 2026-12-14 Q27; added sdd.decided-by Council 2026-12-14 O77.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R247; added sdd.from project-spec#R278; removed sdd.from parent R247; removed sdd.from parent R278.

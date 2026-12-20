@@ -4,6 +4,11 @@ implements:
   - ../../skills/sdd/sdd.spec.md
 tests:
   - changes.test.ts
+imports:
+  changes: ./changes.ts
+  update: ../../skills/sdd/references/update.md
+  sdd: ../../skills/sdd/sdd.spec.md
+  project-spec: ../../.agents/spec/README.md
 metadata:
   ail: "1.0"
 ---
@@ -19,7 +24,7 @@ changed code induces (`code-controller`'s Reconcile), whether a changed statemen
 with a change stay with the controllers and the Council.
 
 - A1 (induced) `sdd`, the entry point, which finds which end changed on `update`, and what changed since a save on `resume`.
-  <!-- ail id: A1; sdd.from: src/sdd/changes.ts -->
+  <!-- ail id: A1; sdd.from: changes -->
 
 ## Use cases
 
@@ -35,7 +40,7 @@ with a change stay with the controllers and the Council.
 - **serves:** parent#R14, parent#R22, parent#R28
 - **Extensions:**
   - UC1.1 (induced) Nothing changed: the lists are empty and neither end is marked.
-    <!-- ail id: UC1.1; sdd.from: src/sdd/changes.ts -->
+    <!-- ail id: UC1.1; sdd.from: changes -->
 
 ## Decision graph
 
@@ -64,7 +69,7 @@ flowchart TD
   compared with the commit that last changed the design spec, and the design spec's statements with HEAD, so the
   statements changed since its last commit are found; with a revision, both are compared with it, as `resume` compares the
   saved commit with the working tree.
-  <!-- ail id: E1; sdd.from: skills/sdd/references/update.md, sdd.spec.md E46 -->
+  <!-- ail id: E1; sdd.from: update, sdd#E46 -->
 - E2 (assumed) a file under `.agents/spec/<feature>/` is the design spec when it is Markdown other than `realization.md`,
   the verdict records, and the record files (`changes.md`), and its end is the spec; `realization.md` is a realization, and a verdict record a verdict; a record file (`changes.md` beside a design spec, `<name>.changes.md` beside its `<name>.spec.md`, `record.spec.md` E4) is a record. A file the working tree no longer has is judged against the files of the revision it comes from (`record.spec.md` E4). None of them marks the spec end. Another file is a functional spec when it is a `*.spec.md`, a test or code by its
   name and place as `leftovers` reads them, and its end is the code, since the implementation set holds them;
@@ -76,11 +81,11 @@ flowchart TD
   whose state or words differ changed, saying whether the words differ (spaces and line breaks aside) and its state before
   and after. A change only to the annotation under a statement, its `sdd.from`, `sdd.serves`, or `sdd.why`, is not a change
   of its words, and is listed as changed with its words the same (parent R280); it is not an edit of the statement's words, as `conservative.spec.md` E1 and E5 read it. The Council's edits are the statements of the design spec whose words or state changed. When the base revision predates the migration (`migrate.spec.md` E26), the statements are compared from the migration commit instead, and the files changed between the base and the migration commit, read from git whatever their form, are listed for review with the statement that the base predates the migration (cyber-sdd#289 Q93 O238); no old-form file is read (parent R283).
-  <!-- ail id: E3; sdd.from: skills/sdd/references/update.md, sdd.spec.md E47 -->
+  <!-- ail id: E3; sdd.from: update, sdd#E47 -->
 - E4 (induced) the spec end changed when a statement of the
   design spec was added, removed, or its words or state changed (an annotation-only change, E3, is not one), and the code end when a code, test, functional-spec, or realization file of
   the feature changed; both is true when both did, and a verdict record or a record file changes neither end.
-  <!-- ail id: E4; sdd.from: sdd.spec.md E49, parent R28 -->
+  <!-- ail id: E4; sdd.from: sdd#E49, project-spec#R28 -->
 - E5 (assumed) a changed file counts as the feature's when an edge of its realization stands on it, as `select.mjs
   --reverse` reads the edges (the piece's folder, the cited spec's folder, an integration test, a cited source); the others are listed as
   `unmatched` and decide neither end. A feature with no realization has every changed file outside its spec folder

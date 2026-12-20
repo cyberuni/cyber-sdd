@@ -4,6 +4,9 @@ implements:
   - ../../skills/spec-controller/spec-controller.spec.md
 tests:
   - repair.test.ts
+imports:
+  repair: ./repair.ts
+  project-spec: ../../.agents/spec/README.md
 metadata:
   ail: "1.0"
 ---
@@ -17,7 +20,7 @@ unsettled one changes, and two settled ones go to the Council. The decision need
 criteria in its vitest tests. It is a pure decision: it edits no file, and says nothing of how the change is worded.
 
 - A1 (induced) `spec-controller`, which repairs conflicts in Reconcile.
-  <!-- ail id: A1; sdd.from: src/spec/repair.ts -->
+  <!-- ail id: A1; sdd.from: repair -->
 
 ## Use cases
 
@@ -33,7 +36,7 @@ criteria in its vitest tests. It is a pure decision: it edits no file, and says 
 - **serves:** parent#R19
 - **Extensions:**
   - UC1.1 (induced) Two statements of one state have no date, or the same date: the answer is `undecided`, not a guess (E9).
-    <!-- ail id: UC1.1; sdd.from: src/spec/repair.ts -->
+    <!-- ail id: UC1.1; sdd.from: repair -->
 
 ## Decision graph
 
@@ -54,23 +57,23 @@ flowchart TD
 ```
 
 - E1 (induced) when one statement is settled and the other is not, the unsettled one changes, by revision or removal, and the settled one stands.
-  <!-- ail id: E1; sdd.from: `spec-controller.spec.md` E48, parent K7, parent R67; sdd.decided-by: Council 2026-12-09 {Q244, O389} -->
+  <!-- ail id: E1; sdd.from: `spec-controller.spec.md` E48, project-spec#{K7, R67}; sdd.decided-by: Council 2026-12-09 {Q244, O389} -->
 - E2 (induced) of two unsettled statements of different states, the lowest-ranked
   changes, and an assumed one ranks lowest.
-  <!-- ail id: E2; sdd.from: `spec-controller.spec.md` E49, parent K2 -->
+  <!-- ail id: E2; sdd.from: `spec-controller.spec.md` E49, project-spec#K2 -->
 - E3 (induced) of an induced and a tentative statement, the induced one changes.
-  <!-- ail id: E3; sdd.from: `spec-controller.spec.md` E50, parent K2 -->
+  <!-- ail id: E3; sdd.from: `spec-controller.spec.md` E50, project-spec#K2 -->
 - E4 (induced) of two induced statements, the older induction changes and the
   newer overrides it.
-  <!-- ail id: E4; sdd.from: `spec-controller.spec.md` E74, parent R180, parent K2 -->
+  <!-- ail id: E4; sdd.from: `spec-controller.spec.md` E74, project-spec#{R180, K2} -->
 - E5 (induced) of two assumed statements, the older changes and the newer wins.
-  <!-- ail id: E5; sdd.from: `spec-controller.spec.md` E53, parent R180 -->
+  <!-- ail id: E5; sdd.from: `spec-controller.spec.md` E53, project-spec#R180 -->
 - E6 (induced) of two tentative statements with no evidence that either is wrong,
   neither changes, and the conflict is written under the spec's Open questions.
-  <!-- ail id: E6; sdd.from: `spec-controller.spec.md` E52, parent R179 -->
+  <!-- ail id: E6; sdd.from: `spec-controller.spec.md` E52, project-spec#R179 -->
 - E7 (induced) of two tentative statements, the one the evidence shows wrong changes,
   and the evidence is recorded.
-  <!-- ail id: E7; sdd.from: `spec-controller.spec.md` E51, parent K7 -->
+  <!-- ail id: E7; sdd.from: `spec-controller.spec.md` E51, project-spec#K7 -->
 - E8 (assumed) of two tentative statements with evidence against both, the older changes, as for any two of one state
   (parent R180), and the evidence is recorded.
   <!-- ail id: E8 -->
@@ -81,4 +84,4 @@ flowchart TD
   <!-- ail id: E10 -->
 - E11 (induced) when both statements are settled, no agent changes either, and the
   conflict goes to the Council.
-  <!-- ail id: E11; sdd.from: `spec-controller.spec.md` E48, parent R67 -->
+  <!-- ail id: E11; sdd.from: `spec-controller.spec.md` E48, project-spec#R67 -->

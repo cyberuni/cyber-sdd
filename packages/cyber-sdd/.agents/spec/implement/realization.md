@@ -3,6 +3,14 @@ implements:
   spec: ./README.md
 imports:
   parent: ../README.md
+  sdd: ../../../skills/sdd/SKILL.md
+  verdicts: ../../../src/verdicts/verdicts.ts
+  select: ../../../src/realization/select.ts
+  hash: ../../../src/verdicts/hash.ts
+  record: ../../../src/verdicts/record.ts
+  check: ../../../src/verdicts/check.ts
+  read: ../../../src/verdicts/read.ts
+  serves: ../../../src/realization/serves.ts
 metadata:
   ail: "1.0"
 ---
@@ -28,9 +36,9 @@ Every design criterion of the implement spec has a collaboration graph below, so
 ## R100
 
 - R100.1 (induced) sdd -> implement: [implement UC10](../../../skills/implement-workflow/implement-workflow.spec.md#uc10--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement-workflow cases `create-oracle-finding`.
-  <!-- ail id: R100.1; sdd.from: skills/sdd/SKILL.md, parent#R227 -->
+  <!-- ail id: R100.1; sdd.from: parent#R227, sdd -->
 - R100.2 (induced) sdd -> implement: [implement UC10](../../../skills/implement-workflow/implement-workflow.spec.md#uc10--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement-workflow cases `update-oracle-settled`.
-  <!-- ail id: R100.2; sdd.from: skills/sdd/SKILL.md, parent#R227 -->
+  <!-- ail id: R100.2; sdd.from: parent#R227, sdd -->
 
 ## R101
 
@@ -39,29 +47,29 @@ Every design criterion of the implement spec has a collaboration graph below, so
 - R101.2 (induced) implement -> code: [code UC4](../../../skills/code-controller/code-controller.spec.md#uc4--reconcile-changed-code-into-statements-a1). Tests: code-controller cases `reconcile-architecture`.
   <!-- ail id: R101.2; sdd.from: R101 -->
 - R101.3 (induced) sdd -> implement: [implement UC10](../../../skills/implement-workflow/implement-workflow.spec.md#uc10--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement-workflow cases `update-mapped-design`.
-  <!-- ail id: R101.3; sdd.from: skills/sdd/SKILL.md, parent#R227 -->
+  <!-- ail id: R101.3; sdd.from: parent#R227, sdd -->
 
 ## R102
 
 - R102.1 (induced) sdd -> implement: [implement UC10](../../../skills/implement-workflow/implement-workflow.spec.md#uc10--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement-workflow cases `update-oracle-settled`.
-  <!-- ail id: R102.1; sdd.from: skills/sdd/SKILL.md, parent#R227 -->
+  <!-- ail id: R102.1; sdd.from: parent#R227, sdd -->
 - R102.2 (induced) implement -> code: [code UC5](../../../skills/code-controller/code-controller.spec.md#uc5--decide-the-criterias-verdicts-a1). Tests: code-controller cases `gate-known-failing`, `gate-own-failure`, `gate-no-base-untouched`, `gate-no-base-touched`, `gate-eval-base-reuse`.
   <!-- ail id: R102.2; sdd.from: R102 -->
 - R102.3 (induced) code -> script `src/verdicts`: [verdicts UC2](../../../src/verdicts/verdicts.spec.md#uc2--decide-whether-a-set-of-verdicts-passes-the-gate-a1-a2). Tests: vitest tests `src/verdicts/verdicts.test.ts#E5`, `src/verdicts/verdicts.test.ts#E6`.
-  <!-- ail id: R102.3; sdd.from: src/verdicts/verdicts.ts -->
+  <!-- ail id: R102.3; sdd.from: verdicts -->
 - R102.4 (induced) code -> script `src/realization`: [select UC2](../../../src/realization/select.spec.md#uc2--find-the-design-criteria-a-change-touches-a1). Tests: vitest tests `src/realization/select.test.ts#E7`, `src/realization/select.test.ts#E8`, `src/realization/select.test.ts#E9`, `src/realization/select.test.ts#E10`, `src/realization/select.test.ts#E11`.
-  <!-- ail id: R102.4; sdd.from: src/realization/select.ts -->
+  <!-- ail id: R102.4; sdd.from: select -->
 - R102.5 (induced) code -> script `src/verdicts`: [hash UC1](../../../src/verdicts/hash.spec.md#uc1--record-the-hashes-a-row-rests-on-a1-a2). Tests: vitest tests `src/verdicts/hash.test.ts#E1`, `src/verdicts/hash.test.ts#E2`, `src/verdicts/hash.test.ts#E3`, `src/verdicts/hash.test.ts#E4`.
-  <!-- ail id: R102.5; sdd.from: src/verdicts/hash.ts -->
+  <!-- ail id: R102.5; sdd.from: hash -->
 - R102.6 (induced) code -> script `src/verdicts`: [hash UC2](../../../src/verdicts/hash.spec.md#uc2--decide-whether-a-standing-row-still-stands-a1-a2). Tests: vitest tests `src/verdicts/hash.test.ts#E4`, `src/verdicts/hash.test.ts#E5`, `src/verdicts/hash.test.ts#E6`, `src/verdicts/hash.test.ts#E7`.
-  <!-- ail id: R102.6; sdd.from: src/verdicts/hash.ts -->
+  <!-- ail id: R102.6; sdd.from: hash -->
 - R102.7 (induced) code -> script `src/verdicts`: [record UC1](../../../src/verdicts/record.spec.md#uc1--record-a-functional-verdict-a1). Tests: vitest tests `src/verdicts/record.test.ts#E1`, `src/verdicts/record.test.ts#E7`, `src/verdicts/record.test.ts#E9`, `src/verdicts/record.test.ts#E10`, `src/verdicts/record.test.ts#E11`.
-  <!-- ail id: R102.7; sdd.from: src/verdicts/record.ts -->
+  <!-- ail id: R102.7; sdd.from: record -->
 - R102.8 (induced) code -> script `src/verdicts`: [check UC1](../../../src/verdicts/check.spec.md#uc1--decide-a-criterions-verdict-from-its-checks-results-a1). Tests: vitest tests `src/verdicts/check.test.ts#E1`, `src/verdicts/check.test.ts#E2`, `src/verdicts/check.test.ts#E3`, `src/verdicts/check.test.ts#E4`, `src/verdicts/check.test.ts#E5`, `src/verdicts/check.test.ts#E6`, `src/verdicts/check.test.ts#E7`, `src/verdicts/check.test.ts#E8`, `src/verdicts/check.test.ts#E9`, `src/verdicts/check.test.ts#E10`.
-  <!-- ail id: R102.8; sdd.from: src/verdicts/check.ts -->
+  <!-- ail id: R102.8; sdd.from: check -->
 - R102.9 (induced) code -> script `src/verdicts`: [read UC1](../../../src/verdicts/read.spec.md#uc1--decide-whether-the-rows-of-a-record-still-stand-a1-a2). Tests: vitest tests `src/verdicts/read.test.ts#E1`, `src/verdicts/read.test.ts#E2`, `src/verdicts/read.test.ts#E3`, `src/verdicts/read.test.ts#E4`.
-  <!-- ail id: R102.9; sdd.from: src/verdicts/read.ts -->
+  <!-- ail id: R102.9; sdd.from: read -->
 - R102.10 (induced) code -> script `src/verdicts`: [verdicts UC6](../../../src/verdicts/verdicts.spec.md#uc6--decide-a-whole-gate-in-one-call-a1). Tests: vitest tests `src/verdicts/verdicts.test.ts#E18`, `src/verdicts/verdicts.test.ts#E19`, `src/verdicts/verdicts.test.ts#E20`.
-  <!-- ail id: R102.10; sdd.from: src/verdicts/verdicts.ts -->
+  <!-- ail id: R102.10; sdd.from: verdicts -->
 - R102.11 (induced) code -> script `src/realization`: [serves UC1](../../../src/realization/serves.spec.md#uc1--name-the-design-criteria-a-piece-or-a-test-serves-a1-a2). Tests: vitest tests `src/realization/serves.test.ts#E1`, `src/realization/serves.test.ts#E2`, `src/realization/serves.test.ts#E3`, `src/realization/serves.test.ts#E4`, `src/realization/serves.test.ts#E5`, `src/realization/serves.test.ts#E6`, `src/realization/serves.test.ts#E7`.
-  <!-- ail id: R102.11; sdd.from: src/realization/serves.ts -->
+  <!-- ail id: R102.11; sdd.from: serves -->

@@ -4,6 +4,10 @@ implements:
   - ../../skills/implement-workflow/implement-workflow.spec.md
 tests:
   - revisions.test.ts
+imports:
+  revisions: ./revisions.ts
+  implement-workflow: ../../skills/implement-workflow/implement-workflow.spec.md
+  project-spec: ../../.agents/spec/README.md
 metadata:
   ail: "1.0"
 ---
@@ -19,7 +23,7 @@ reads git and edits nothing. Whether a failure is the same failure, and what rev
 workflow.
 
 - A1 (induced) `implement-workflow`, which counts the revisions of a failure before it revises again or stops.
-  <!-- ail id: A1; sdd.from: src/implement/revisions.ts -->
+  <!-- ail id: A1; sdd.from: revisions -->
 
 ## Use cases
 
@@ -36,7 +40,7 @@ workflow.
 - **serves:** parent#R54, parent#R78, parent#R258
 - **Extensions:**
   - UC1.1 (induced) The history has no revision of that failure: the count is 0 and the workflow revises.
-    <!-- ail id: UC1.1; sdd.from: src/implement/revisions.ts -->
+    <!-- ail id: UC1.1; sdd.from: revisions -->
 
 ## Decision graph
 
@@ -57,7 +61,7 @@ flowchart TD
 - E1 (induced) a revision of a failure is a commit in the
   history whose message holds the criterion ID, the failing check, and its number; the rule counts them all and lists
   each with its hash, subject, and number.
-  <!-- ail id: E1; sdd.from: implement-workflow.spec.md E29, parent R54 -->
+  <!-- ail id: E1; sdd.from: implement-workflow#E29, project-spec#R54 -->
 - E2 (assumed) a commit counts when its subject holds `revise <criterion>` as a whole word, the failing check in double
   quotes, and `(revision <n>)`, as in `fix(stale): revise R1 for "lists the oldest first" (revision 1)`; a commit that
   has the first two and no number counts, with the number `null`. With `--feature`, the commit's Conventional Commit
@@ -65,11 +69,11 @@ flowchart TD
   <!-- ail id: E2 -->
 - E3 (induced) `stop` is true when two or more revisions are
   counted, and false when fewer: revising stops after two revisions leave the same failure.
-  <!-- ail id: E3; sdd.from: implement-workflow.spec.md E30, parent R78 -->
+  <!-- ail id: E3; sdd.from: implement-workflow#E30, project-spec#R78 -->
 - E5 (induced) with `--kind judge`, the
   failure is a finding of the judge that grades a changed piece: the criterion is the piece's spec file, the check is
   the finding's check ID, and `stop` is true when three or more revisions are counted. With no `--kind`, or `--kind
   test`, the limit stays two (E3). The output names the `kind` and the `limit`; any other kind is a usage error.
-  <!-- ail id: E5; sdd.from: parent R251, parent R258, R258; sdd.decided-by: Council 2026-12-13 {Q12, O25, J32} -->
+  <!-- ail id: E5; sdd.from: project-spec#{R251, R258}; sdd.decided-by: Council 2026-12-13 {Q12, O25, J32} -->
 - E4 (assumed) the rule reads git and prints; it writes no file and no commit.
   <!-- ail id: E4 -->

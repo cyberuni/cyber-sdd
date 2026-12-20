@@ -148,6 +148,20 @@ describe('reverse index (E77)', () => {
 			'src/other/x.ts',
 		])
 	})
+	it("E19: a source that is a key of the realization's implements or imports stands on the file the key names", () => {
+		const keyed = parseRealization(
+			'---\nimplements:\n  spec: ./README.md\nimports:\n  legacy: ../../../src/spec/legacy.ts\n  adr: https://github.com/o/r/blob/main/a.md\n---\n## R1\n\n- R1.1 (induced) Council -> demo: integration test `test/a.test.js` `a works`.\n  <!-- ail id: R1.1; sdd.from: legacy#R5, adr, unknown, spec -->\n',
+			'demo',
+		)
+		const section = keyed[0]
+		expect(footprint('demo', section?.edges[0] as never, section?.keys)).toEqual([
+			'test/a.test.js',
+			'src/spec/legacy.ts',
+			'.agents/spec/demo/README.md',
+		])
+		const r = reverseIndex(new Map([['demo', keyed]]), ['src/spec/legacy.ts'], [])
+		expect(r.touches).toEqual([{ ref: 'demo#R1', edges: [{ id: 'R1.1', via: ['src/spec/legacy.ts'] }] }])
+	})
 	it('E7: the file of an integration test an edge carries touches it', () => {
 		const withTest = parseRealization(
 			FRONT +

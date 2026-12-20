@@ -6,6 +6,8 @@ The record of the statements of `spec-urls.spec.md` (spec-integrity unit 7k).
 
 Source: the verifying command of the spec reference graph (spec-integrity UC34), built from the Council's order for a spec reference graph. Placement: the actor, induced from the callers the build adds.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-urls; removed sdd.from src/spec/spec-urls.ts; imports entry spec-urls.
+
 ## E1
 
 Source: spec-integrity R520, R533, R534 (in the states the design spec holds them), unit 7k of its build. Induced from `src/spec/spec-urls.ts`, with its test `E1`.

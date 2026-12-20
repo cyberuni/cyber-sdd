@@ -70,6 +70,8 @@ Record before 2026-12-18: (directed, the Council 2026-12-13, Q214 O11, parent K1
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q214 O11` is named from the dated record: Council 2026-12-13 (record entry of this statement). Updated through the command: removed sdd.from Q214 O11; added sdd.decided-by Council 2026-12-13 Q214; added sdd.decided-by Council 2026-12-13 O11.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#K14; added sdd.from project-spec#R247; removed sdd.from parent K14; removed sdd.from parent R247; imports entry project-spec.
+
 ## E10
 
 Source: spec-integrity R411 (approved by the Council), unit 3 of its build: the readiness check reports a design spec that holds a statement marked `sdd.removing` not ready and names each. Induced from `src/spec/ready.ts`, with its test `E10`. The registry's mark, which R411 also names, is a later unit's (the registry, unit 5).

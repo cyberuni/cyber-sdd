@@ -3,6 +3,8 @@ implements:
   spec-integrity: ../../.agents/spec/spec-integrity/README.md
 tests:
   - spec-remove.test.ts
+imports:
+  spec-remove: ./spec-remove.ts
 metadata:
   ail: "1.0"
 ---
@@ -12,7 +14,7 @@ metadata:
 The functional spec of the command that removes a spec file (spec-integrity UC27, R320, R342, R364, R381, R383, R391, R406, R418, R438, R494, R495, R496), with its code in `src/spec/spec-remove.ts` and its criteria in its vitest tests. The agent names a functional spec or a design spec, or the folder of one. When nothing cites a statement of it and no other file's `implements:`, `imports:`, or `sources:` names it, the command takes the file away with the records beside it (its changes, realization, and verdict files) and, for a child design spec, its row in the parent's table of children, and the registry retires its IDs. When another file's entry names it, the command marks the file to be removed in its front matter, names each entry and citer, and a second removal completes it, dropping each entry that names it. A citer of a statement of it, a design spec with design specs nested below it, a file another writer changed, and a failure in the writes each refuse. The change goes through the write step (`write.ts`, `commit.ts`), which checks the set whole and writes it with the registry, or refuses and writes nothing. It is not the registry's update (`update.ts`), and not the removal of a statement (`statement-remove.ts`).
 
 - A1 (induced) an agent that changes specs, `spec-controller` or `code-controller`, through `rules.mjs remove-spec` (spec-integrity A8).
-  <!-- ail id: A1; sdd.from: src/spec/spec-remove.ts, spec-integrity#R381 -->
+  <!-- ail id: A1; sdd.from: spec-integrity#R381, spec-remove -->
 
 ## Use cases
 

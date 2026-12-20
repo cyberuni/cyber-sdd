@@ -1,4 +1,9 @@
-<!-- ail 1.0 -->
+---
+imports:
+  realization: ../realization.md
+metadata:
+  ail: "1.0"
+---
 
 # Implement
 
@@ -86,7 +91,7 @@ here.
 (induced) The workflow carries part of the plugin's use cases. The criteria whose realization has an edge into or out of
 `implement-workflow` are, in the parent: R7, R15, R19, R20, R22 to R27, R30, R35, R36, R38, R40, R54, R77, R78, and R258
 (`R<n>` in [the parent's realization](../realization.md)).
-  <!-- ail sdd.from: .agents/spec/realization.md, R258, parent R78; sdd.decided-by: Council 2026-12-09 {Q226, O346}, Council 2026-12-13 {Q12, O25, J32} -->
+  <!-- ail sdd.from: R258, parent R78, realization; sdd.decided-by: Council 2026-12-09 {Q226, O346}, Council 2026-12-13 {Q12, O25, J32} -->
 
 ## Criteria
 

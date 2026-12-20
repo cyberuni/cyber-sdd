@@ -1,3 +1,8 @@
+---
+metadata:
+  ail: "1.0"
+---
+
 # Evidence: Deterministic Extraction
 
 The scan ran on 2026-12-02 over the repository at branch `docs/sdd2-intent-induced-spec`. Its source is the session's research round; the eval suites it read are in the repository.

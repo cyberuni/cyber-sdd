@@ -1,4 +1,9 @@
-<!-- ail 1.0 -->
+---
+imports:
+  project-spec: ../README.md
+metadata:
+  ail: "1.0"
+---
 
 # Session
 
@@ -107,11 +112,11 @@ IDs are shared with the parent, [SDD](../README.md), whose criteria every use ca
   <!-- ail id: R47; sdd.from: UC7 -->
 - R48 (induced) after work is resumed, every statement that was settled when it was saved is still
   settled, and the Council is not asked again a question it answered.
-  <!-- ail id: R48; sdd.from: UC7, K7 -->
+  <!-- ail id: R48; sdd.from: UC7, project-spec#K7 -->
 - R49 (induced) when the repository changed since the work was saved, the statements the changes
   affect are reconciled as an implementation edit is ([SDD](../README.md) R22) before the work continues, each gate verdict whose record
   no longer matches runs again, and when the changes already completed the work, the Council is told.
-  <!-- ail id: R49; sdd.from: UC7.1, K9 -->
+  <!-- ail id: R49; sdd.from: UC7.1, project-spec#K9 -->
 - R50 (induced) when work on several features is saved, the Council is asked which to resume.
   <!-- ail id: R50; sdd.from: UC7.2 -->
 - R51 (induced) when the saved work's branch is checked out in another checkout, the Council is told

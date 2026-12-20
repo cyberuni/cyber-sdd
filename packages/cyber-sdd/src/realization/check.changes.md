@@ -6,33 +6,49 @@ The record of the statements of `check.spec.md` (parent R292).
 
 Record before 2026-12-18: (induced, from `check.ts`)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from check; removed sdd.from src/realization/check.ts; imports entry check.
+
 ## A2
 
 Record before 2026-12-18: (induced, from `check.ts`)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from check; removed sdd.from src/realization/check.ts.
 
 ## UC1.1
 
 Record before 2026-12-18: (induced, from `check.ts`)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from check; removed sdd.from src/realization/check.ts.
+
 ## UC1.2
 
 Record before 2026-12-18: (induced, from `check.ts`)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from check; removed sdd.from src/realization/check.ts.
 
 ## E1
 
 Record before 2026-12-18: (induced, from code-controller.spec.md E15, parent R190, R189)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from code-controller#E15; added sdd.from project-spec#R190; added sdd.from project-spec#R189; removed sdd.from code-controller.spec.md E15; removed sdd.from parent R190; removed sdd.from parent R189; imports entry code-controller; imports entry project-spec.
+
 ## E2
 
 Record before 2026-12-18: (induced, from select.spec.md E13 to E15, parent R199, R285)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from select#{E13..E15}; added sdd.from project-spec#R199; added sdd.from project-spec#R285; removed sdd.from select.spec.md E13 to E15; removed sdd.from parent R199; removed sdd.from parent R285; imports entry select.
 
 ## E3
 
 Record before 2026-12-18: (induced, from parent R194, `citations.test.ts`)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R194; added sdd.from citations-test; removed sdd.from parent R194; removed sdd.from src/realization/citations.test.ts; imports entry citations-test.
+
 ## E4
 
 Record before 2026-12-18: (induced, from parent R194, `citations.test.ts`)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R194; added sdd.from citations-test; removed sdd.from parent R194; removed sdd.from src/realization/citations.test.ts.
 
 ## E5
 
@@ -45,6 +61,8 @@ Record before 2026-12-18: (assumed)
 ## E7
 
 Record before 2026-12-18: (induced, from the `code-controller` skill's Write, step 5)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from code-controller-2; removed sdd.from skills/code-controller/SKILL.md; imports entry code-controller-2.
 
 ## E8
 

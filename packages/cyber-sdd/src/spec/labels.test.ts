@@ -32,6 +32,9 @@ describe('the labels a file declares (R532, R533, R534)', () => {
 	it('E5: fenced code and front matter declare nothing', () => {
 		expect(declaredLabels('---\n- E1\n---\n\n```\n- E2\n```\n\n- E3\n')).toEqual(['E3'])
 	})
+	it('E5: a decision-graph edge label in a mermaid fence declares nothing, and the fence belongs to the item that holds it', () => {
+		expect(declaredLabels('- E1 a\n\n  ```mermaid\n  B -->|E46: x| C\n  ```\n- E2 b\n')).toEqual(['E1', 'E2'])
+	})
 	it('E6: digits are kept as written, and a label declared twice is listed twice', () => {
 		expect(declaredLabels('- E01\n- E1\n- E1\n')).toEqual(['E01', 'E1', 'E1'])
 	})

@@ -6,13 +6,19 @@ The record of the statements of `hash.spec.md` (parent R292).
 
 Record before 2026-12-18: (induced, from `hash.ts`)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from hash; removed sdd.from src/verdicts/hash.ts; imports entry hash.
+
 ## A2
 
 Record before 2026-12-18: (induced, from `hash.ts`)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from hash; removed sdd.from src/verdicts/hash.ts.
+
 ## UC2.1
 
 Record before 2026-12-18: (induced, from `hash.ts`)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from hash; removed sdd.from src/verdicts/hash.ts.
 
 ## E1
 
@@ -20,29 +26,43 @@ Record before 2026-12-18: (directed, the Council 2026-12-03, Q135 D11, from pare
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q135 D11` is named from the dated record: Council 2026-12-03 (record entry of this statement). Updated through the command: removed sdd.from Q135 D11; added sdd.decided-by Council 2026-12-03 Q135; added sdd.decided-by Council 2026-12-03 D11.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R196; removed sdd.from parent R196; imports entry project-spec.
+
 ## E2
 
 Record before 2026-12-18: (induced, from parent R196)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R196; removed sdd.from parent R196.
 
 ## E3
 
 Record before 2026-12-18: (induced, from `hash.ts`)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from hash; removed sdd.from src/verdicts/hash.ts.
+
 ## E4
 
 Record before 2026-12-18: (directed, from parent R196, R176)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R196; added sdd.from project-spec#R176; removed sdd.from parent R196; removed sdd.from parent R176.
 
 ## E5
 
 Record before 2026-12-18: (induced, from parent R196, `code-controller.spec.md` E41)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R196; added sdd.from code-controller#E41; removed sdd.from parent R196; removed sdd.from `code-controller.spec.md` E41; imports entry code-controller.
+
 ## E6
 
 Record before 2026-12-18: (directed, from parent R196, R176)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R196; added sdd.from project-spec#R176; removed sdd.from parent R196; removed sdd.from parent R176.
+
 ## E7
 
 Record before 2026-12-18: (induced, from `hash.ts`)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from hash; removed sdd.from src/verdicts/hash.ts.
 
 ## E8
 
@@ -50,14 +70,20 @@ Record before 2026-12-18: (directed, from parent R196, R212, R280, revised by th
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q97 O245; removed sdd.from cyber-sdd#289 Q100 O253; added sdd.decided-by cyber-sdd#289 Q97; added sdd.decided-by cyber-sdd#289 O245; added sdd.decided-by cyber-sdd#289 Q100; added sdd.decided-by cyber-sdd#289 O253.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R196; added sdd.from project-spec#R212; added sdd.from project-spec#R280; removed sdd.from parent R196; removed sdd.from parent R212; removed sdd.from parent R280.
+
 ## E9
 
 Record before 2026-12-18: (induced, from parent R196, R212)
 
 Revised by an agent for the Council 2026-12-20 (cyber-sdd#289 Q413 O771, Q402 O747): a realization's heading is now the bare criterion ID, so the example reads `## R7` in place of `## implement#R7`. What the statement says is unchanged: a heading that is, or ends in, `R7` still names the section.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R196; added sdd.from project-spec#R212; removed sdd.from parent R196; removed sdd.from parent R212.
+
 ## E10
 
 Record before 2026-12-18: (induced, from `hash.ts`; added by an agent 2026-12-14 to fix J126)
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `J126` is named from the dated record: Council 2026-12-14 (record entry of this statement). Updated through the command: removed sdd.from J126; added sdd.decided-by Council 2026-12-14 J126.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from hash; removed sdd.from src/verdicts/hash.ts.

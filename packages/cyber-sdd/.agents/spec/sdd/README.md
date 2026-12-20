@@ -1,4 +1,10 @@
-<!-- ail 1.0 -->
+---
+imports:
+  sdd: ../../../skills/sdd/sdd.spec.md
+  project-spec: ../README.md
+metadata:
+  ail: "1.0"
+---
 
 # SDD: the interpreter
 
@@ -37,7 +43,7 @@ a change between them (parent R221).
   <!-- ail sdd.from: parent R221 -->
 - Inputs (assumed) the Council's words; the files it edited; the controllers'
   returns; the workflows' declarations.
-  <!-- ail sdd.from: `skills/sdd/sdd.spec.md` UC14 -->
+  <!-- ail sdd.from: sdd#UC14 -->
 - Success (directed) the changes in the Council's prose or edits are identified and
   extracted, each is sent to the controller of the set it changes, and the workflows the lookup lists are triggered.
   <!-- ail sdd.decided-by: Council 2026-12-09 {Q226, O346} -->
@@ -48,7 +54,7 @@ a change between them (parent R221).
     <!-- ail id: UC12.1; sdd.from: parent R232; sdd.decided-by: Council 2026-12-09 {Q230, O354} -->
   - UC12.2 (assumed) The words leave a choice only the Council may make, such as which feature a
     change belongs to: the Council is asked, and nothing is sent until it answers.
-    <!-- ail id: UC12.2; sdd.from: parent G7 -->
+    <!-- ail id: UC12.2; sdd.from: project-spec#G7 -->
   - UC12.3 (assumed) The request changes no set, such as a request to implement criteria already in the spec or fix a failing
     check: the spec's readiness is checked only when it has no standing readiness record, and the lookup runs over the
     sets the controllers name.

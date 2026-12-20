@@ -3,6 +3,8 @@ implements:
   spec-integrity: ../../.agents/spec/spec-integrity/README.md
 tests:
   - spec-urls.test.ts
+imports:
+  spec-urls: ./spec-urls.ts
 metadata:
   ail: "1.0"
 ---
@@ -12,7 +14,7 @@ metadata:
 The functional spec of the command that verifies the URL entries and URL items of the spec set (spec-integrity UC34, R342, R520, R521, R522, R523, R524, R525, R526, R527, R533, R534), with its code in `src/spec/spec-urls.ts` and its criteria in its vitest tests. The agent names the spec files or folders to verify, or none for the whole set. The command reads the entries of each `implements:`, `imports:`, and `sources:` record written as a URL and each reference list item written inline as a URL, reads each file a URL names, from the working tree or the local git objects when the URL names the repository the project is checked out in (R524) and fetched otherwise, and reports each entry and item as verified, broken, or unverified. It is separate from the check (`project.ts`), which fetches nothing, and it writes no file, the registry among them. The fetch is a `fetch`-like option, Node's global `fetch` by default, a request taking 10 seconds at most, tried once more when it may pass, four files fetched at a time.
 
 - A1 (induced) an agent or the Council that wants to know whether the URLs of the spec set still name the files they cite, through `rules.mjs verify-urls` (spec-integrity A1).
-  <!-- ail id: A1; sdd.from: src/spec/spec-urls.ts, spec-integrity#R520 -->
+  <!-- ail id: A1; sdd.from: spec-integrity#R520, spec-urls -->
 
 ## Use cases
 

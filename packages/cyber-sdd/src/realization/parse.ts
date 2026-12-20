@@ -36,7 +36,15 @@ export type Edge = {
 	line: number
 }
 
-export type Collaboration = { key: string; feature: string; criterion: string; edges: Edge[]; line: number }
+export type Collaboration = {
+	key: string
+	feature: string
+	criterion: string
+	edges: Edge[]
+	line: number
+	/** The files the realization's `implements:` and `imports:` name by key, as written, relative to the realization: what a keyed source of an edge stands for. */
+	keys: ReadonlyMap<string, string>
+}
 
 export class RealizationError extends Error {
 	constructor(
@@ -108,6 +116,8 @@ export function declaredSpec(text: string, file = 'realization.md'): string {
  */
 export function parseRealization(text: string, feature: string, file = 'realization.md'): Collaboration[] {
 	declaredSpec(text, file)
+	const entries = readEntries(read(text).front)
+	const keys = new Map([...entries.implements, ...entries.imports])
 	const sections: Collaboration[] = []
 	let current: Collaboration | undefined
 	let free = true // before the first `##`, and inside `## Untraced`
@@ -127,7 +137,7 @@ export function parseRealization(text: string, feature: string, file = 'realizat
 			const criterion = h[1] as string
 			if (sections.some((s) => s.criterion === criterion))
 				throw new RealizationError(file, n, `${criterion} appears twice`)
-			current = { key: `${feature}#${criterion}`, feature, criterion, edges: [], line: n }
+			current = { key: `${feature}#${criterion}`, feature, criterion, edges: [], line: n, keys }
 			sections.push(current)
 			free = false
 			continue

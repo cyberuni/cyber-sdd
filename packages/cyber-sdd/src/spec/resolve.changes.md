@@ -6,6 +6,8 @@ The record of the statements of `resolve.spec.md` (parent R295).
 
 Source: the cold judge's finding on `src/spec/resolve.ts` at the gate of cyber-sdd#289 (F82): the piece had no functional spec. Placement: the actor, induced from the callers of `makeResolver` in `validate.ts` and `migrate.ts`.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from resolve; added sdd.from project-spec#R295; removed sdd.from src/spec/resolve.ts; removed sdd.from parent R295; imports entry resolve; imports entry project-spec.
+
 ## E1
 
 Source: the cold judge's finding on `src/spec/resolve.ts` at the gate of cyber-sdd#289 (F82): the piece had no functional spec. Induced from the form checks at the top of `why`.
@@ -16,13 +18,19 @@ Revised at cyber-sdd#289 O3 (the Oracle's finding that a decision ID with a lett
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 O3; added sdd.decided-by cyber-sdd#289 O3.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from resolve; added sdd.from project-spec#R295; removed sdd.from src/spec/resolve.ts; removed sdd.from parent R295.
+
 ## E2
 
 Source: the cold judge's finding on `src/spec/resolve.ts` at the gate of cyber-sdd#289 (F82): the piece had no functional spec. Induced from `idResolves` and the range check.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from resolve; added sdd.from project-spec#R295; removed sdd.from src/spec/resolve.ts; removed sdd.from parent R295.
+
 ## E3
 
 Source: the cold judge's finding on `src/spec/resolve.ts` at the gate of cyber-sdd#289 (F82): the piece had no functional spec. Induced from `qualified`.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from resolve; added sdd.from project-spec#R295; removed sdd.from src/spec/resolve.ts; removed sdd.from parent R295.
 
 ## E4
 
@@ -30,9 +38,13 @@ Source: the cold judge's finding on `src/spec/resolve.ts` at the gate of cyber-s
 
 Revised in revision 3 of the gate of cyber-sdd#289, on the cold judge's finding: the text said "under the package root", but the code, and `migrate.spec.md` E34, resolve a `../` path relative to the root, and `.agents/spec/README.md` cites one in `sdd.from`. The text now says a path resolves relative to the package root when the file exists there, `../` included, as the code does; the rule did not change.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from resolve; added sdd.from project-spec#R295; removed sdd.from src/spec/resolve.ts; removed sdd.from parent R295.
+
 ## E5
 
 Source: the cold judge's finding on `src/spec/resolve.ts` at the gate of cyber-sdd#289 (F82): the piece had no functional spec. Induced from the last line of `why` and its empty check.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from resolve; added sdd.from project-spec#R295; removed sdd.from src/spec/resolve.ts; removed sdd.from parent R295.
 
 ## E6
 
@@ -42,9 +54,13 @@ Revised at revision 3 of cyber-sdd#289 (the Oracle's reconcile finding on source
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q125 O315; added sdd.decided-by cyber-sdd#289 Q125; added sdd.decided-by cyber-sdd#289 O315.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from resolve; removed sdd.from src/spec/resolve.ts.
+
 ## E7
 
 Source: the cold judge's finding on `src/spec/resolve.ts` at the gate of cyber-sdd#289 (F82): the piece had no functional spec. Induced from `specFiles`, which `migrate.ts` held a second copy of until this change.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from resolve; added sdd.from project-spec#R283; removed sdd.from src/spec/resolve.ts; removed sdd.from parent R283.
 
 ## E8
 
@@ -52,31 +68,45 @@ Source: the cold judge's finding on `src/spec/resolve.ts` at the gate of cyber-s
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q109 O273; added sdd.decided-by cyber-sdd#289 Q109; added sdd.decided-by cyber-sdd#289 O273.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from resolve; removed sdd.from src/spec/resolve.ts.
+
 ## E9
 
 Source: spec-integrity R445, R341 (approved by the Council), unit 1 of its build: the resolver reads the keyed reference model, additively. Induced from `src/spec/resolve.ts`, with its test `E9`.
 
 The reference lists were formatted through the command (src/spec/resolve.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R445 was gathered into ../../.agents/spec/spec-integrity/README.md#{R445, R341}; sdd.from ../../.agents/spec/spec-integrity/README.md#R341 was gathered into ../../.agents/spec/spec-integrity/README.md#{R445, R341}.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from resolve; removed sdd.from src/spec/resolve.ts.
+
 ## E10
 
 Source: spec-integrity R481 (approved by the Council), unit 1 of its build: the resolver reads the keyed reference model, additively. Induced from `src/spec/resolve.ts`, with its test `E10`.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from resolve; removed sdd.from src/spec/resolve.ts.
 
 ## E11
 
 Source: spec-integrity R528 (approved by the Council), unit 1 of its build: the resolver reads the keyed reference model, additively. Induced from `src/spec/resolve.ts`, with its test `E11`.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from resolve; removed sdd.from src/spec/resolve.ts.
+
 ## E12
 
 Source: spec-integrity R435 (approved by the Council), unit 1 of its build: the resolver reads the keyed reference model, additively. Induced from `src/spec/resolve.ts`, with its test `E12`.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from resolve; removed sdd.from src/spec/resolve.ts.
 
 ## E13
 
 Source: spec-integrity R499 (approved by the Council), unit 1 of its build: the resolver reads the keyed reference model, additively. Induced from `src/spec/resolve.ts`, with its test `E13`.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from resolve; removed sdd.from src/spec/resolve.ts.
+
 ## E14
 
 Source: spec-integrity R500 (approved by the Council), unit 1 of its build: the resolver reads the keyed reference model, additively. Induced from `src/spec/resolve.ts`, with its test `E14`.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from resolve; removed sdd.from src/spec/resolve.ts.
 
 ## E15
 
@@ -84,15 +114,21 @@ Source: spec-integrity R517 (approved by the Council), unit 1 of its build: the 
 
 Revised at the Architect's structure review (F82 of the spec-integrity build): the legacy read moved out of `resolve.ts` into `src/spec/legacy.ts`, which `resolve.ts` calls through one hook, so unit 8 deletes a file and one call. The package-root read of a path moved with it; E15 now says so. Behavior did not change.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from resolve; removed sdd.from src/spec/resolve.ts.
+
 ## E16
 
 Source: spec-integrity R510 (approved by the Council), unit 1 of its build: the resolver reads the keyed reference model, additively. Induced from `src/spec/resolve.ts`, with its test `E16`.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from resolve; removed sdd.from src/spec/resolve.ts.
 
 ## E17
 
 Source: spec-integrity R490 (approved by the Council), unit 1 of its build: the resolver reads the keyed reference model, additively. Induced from `src/spec/resolve.ts`, with its test `E17`.
 
 Revised unit 1 spec-integrity build. Source: cyber-sdd#304 F17 (R490, revised): a range covers IDs file declares between its ends; gap, never used or removed, covered nothing and no failure; undeclared end does not resolve; digits compared as written; level counts dots. Changed: `E17` no longer requires each ID between ends exist. Evidence: tests `E17` `resolve.test.ts`.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from resolve; removed sdd.from src/spec/resolve.ts.
 
 ## E18
 
@@ -104,15 +140,21 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Update
 
 The reference lists were formatted through the command (src/spec/resolve.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R532 was gathered into ../../.agents/spec/spec-integrity/README.md#{R532, R533, R534}; sdd.from ../../.agents/spec/spec-integrity/README.md#R533 was gathered into ../../.agents/spec/spec-integrity/README.md#{R532, R533, R534}; sdd.from ../../.agents/spec/spec-integrity/README.md#R534 was gathered into ../../.agents/spec/spec-integrity/README.md#{R532, R533, R534}.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from resolve; removed sdd.from src/spec/resolve.ts.
+
 ## E19
 
 Source: spec-integrity R445, R501 (approved by the Council), unit 1 of its build: the resolver reads the keyed reference model, additively. Induced from `src/spec/resolve.ts`, with its test `E19`.
 
 The reference lists were formatted through the command (src/spec/resolve.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R445 was gathered into ../../.agents/spec/spec-integrity/README.md#{R445, R501}; sdd.from ../../.agents/spec/spec-integrity/README.md#R501 was gathered into ../../.agents/spec/spec-integrity/README.md#{R445, R501}.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from resolve; removed sdd.from src/spec/resolve.ts.
+
 ## E20
 
 Source: spec-integrity R531 (approved by the Council), unit 1 of its build: the resolver reads the keyed reference model, additively. Induced from `src/spec/resolve.ts`, with its test `E20`.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from resolve; removed sdd.from src/spec/resolve.ts.
 
 ## E21
 
@@ -120,15 +162,19 @@ Source: spec-integrity R341 (approved by the Council), unit 1 of its build: the 
 
 Revised at the Architect's structure review (F82 of the spec-integrity build): the legacy read moved out of `resolve.ts` into `src/spec/legacy.ts`, which `resolve.ts` calls through one hook, so unit 8 deletes a file and one call. E21 now names that file in place of the markers in the code. The unit-level criteria of the legacy read are in `legacy.spec.md`; E1 to E5 stay here as the resolver's criteria, with their tests, because the realization cites `resolve.test.ts#E1` to `#E5` (`.agents/spec/realization.md` R295.2). Behavior did not change.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from resolve; removed sdd.from src/spec/resolve.ts.
+
 ## E22
 
 Source: spec-integrity R329 (approved by the Council), unit 4 of its build: the whole-project check. Induced from `src/spec/resolve.ts`, with its test `E22`.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from resolve; removed sdd.from src/spec/resolve.ts.
 
 ## E23
 
 Source: spec-integrity R502 (approved by the Council), unit 4 of its build: the whole-project check. Induced from `src/spec/resolve.ts`, with its test `E23`.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from resolve; removed sdd.from src/spec/resolve.ts.
 
 ## E24
 
@@ -136,14 +182,20 @@ Source: spec-integrity R507 (approved by the Council), unit 4 of its build: the 
 
 The reference lists were formatted through the command (src/spec/resolve.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R507 was gathered into ../../.agents/spec/spec-integrity/README.md#{R507, R514}; sdd.from ../../.agents/spec/spec-integrity/README.md#R514 was gathered into ../../.agents/spec/spec-integrity/README.md#{R507, R514}.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from resolve; removed sdd.from src/spec/resolve.ts.
+
 ## E25
 
 Source: spec-integrity R331, R405, R490 (approved by the Council), unit 5 of its build. Induced from `src/spec/resolve.ts`, with its test `E25`.
 
 The reference lists were formatted through the command (src/spec/resolve.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R331 was gathered into ../../.agents/spec/spec-integrity/README.md#{R331, R405, R490}; sdd.from ../../.agents/spec/spec-integrity/README.md#R405 was gathered into ../../.agents/spec/spec-integrity/README.md#{R331, R405, R490}; sdd.from ../../.agents/spec/spec-integrity/README.md#R490 was gathered into ../../.agents/spec/spec-integrity/README.md#{R331, R405, R490}.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from resolve; removed sdd.from src/spec/resolve.ts.
+
 ## E26
 
 Source: spec-integrity R320, R434 (approved by the Council), unit 6 of its build, from the Architect's review of units 1 to 5 (F80). Induced from `src/spec/resolve.ts`, with its test `E26`.
 
 The reference lists were formatted through the command (src/spec/resolve.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R320 was gathered into ../../.agents/spec/spec-integrity/README.md#{R320, R434}; sdd.from ../../.agents/spec/spec-integrity/README.md#R434 was gathered into ../../.agents/spec/spec-integrity/README.md#{R320, R434}.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from resolve; removed sdd.from src/spec/resolve.ts.

@@ -74,9 +74,13 @@ Record before 2026-12-18: (induced, from UC7)
 
 Record before 2026-12-18: (induced, from UC7, K7)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#K7; removed sdd.from K7; imports entry project-spec.
+
 ## R49
 
 Record before 2026-12-18: (induced, from UC7.1, K9)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#K9; removed sdd.from K9.
 
 ## R50
 
@@ -134,6 +138,8 @@ Record before 2026-12-18: (induced, from parent R188)
 
 Record before 2026-12-18: (induced, from src/sdd/save-facts.ts saveFacts)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from save-facts; removed sdd.from src/sdd/save-facts.ts; imports entry save-facts.
+
 ## R42.1
 
 Record before 2026-12-18: (induced, from mapping.md R42)
@@ -145,6 +151,8 @@ Record before 2026-12-18: (induced, from mapping.md R43)
 ## R43.2
 
 Record before 2026-12-18: (induced, from src/sdd/save-facts.ts saveFacts)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from save-facts; removed sdd.from src/sdd/save-facts.ts.
 
 ## R44.1
 
@@ -174,6 +182,8 @@ Record before 2026-12-18: (induced, from parent R188)
 
 Record before 2026-12-18: (induced, from src/verdicts/read.ts knownIssues)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from read; removed sdd.from src/verdicts/read.ts; imports entry read.
+
 ## R48.1
 
 Record before 2026-12-18: (induced, from mapping.md R48)
@@ -197,6 +207,8 @@ Record before 2026-12-18: (induced, from parent R188)
 ## R51.3
 
 Record before 2026-12-18: (induced, from src/sdd/save-facts.ts saveFacts)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from save-facts; removed sdd.from src/sdd/save-facts.ts.
 
 ## R52.1
 

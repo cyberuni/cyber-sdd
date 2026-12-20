@@ -93,14 +93,23 @@ describe('the dry-run plan of the migration to the keyed forms (spec-integrity u
 		put('pkg/package.json', '{}\n')
 		put('pkg/.agents/spec/README.md', spec('', stmt('R1')))
 		put('pkg/src/d.spec.md', spec(OLD, stmt('E1', 'sdd.from: ../docs/adr/0001-x.md')))
+		put(
+			'pkg/e.spec.md',
+			spec('implements:\n  - ./.agents/spec/README.md\n', stmt('E1', 'sdd.from: ../docs/adr/0001-x.md')),
+		)
 		put('.git/HEAD', 'ref: refs/heads/main\n')
 		const outside = planRefsMigration(join(root, 'pkg'), { repoUrl: 'https://example.com/r' })
-		expect(outside.files[0]?.items[0]).toMatchObject({
+		// An item read from the package root cannot be removed by a command, which reads it from the citing file.
+		expect(outside.files.find((f) => f.file === 'src/d.spec.md')?.items[0]).toMatchObject({ action: 'council' })
+		expect(outside.council[0]?.reason).toContain('read from the package root')
+		expect(outside.files.find((f) => f.file === 'e.spec.md')?.items[0]).toMatchObject({
 			action: 'rewrite',
 			add: [{ list: 'sdd.from', item: 'https://example.com/r/blob/main/docs/adr/0001-x.md' }],
 		})
 		rmSync(join(root, '.git'), { recursive: true })
-		expect(planRefsMigration(join(root, 'pkg')).council[0]?.reason).toContain('no repository')
+		expect(planRefsMigration(join(root, 'pkg')).files.find((f) => f.file === 'e.spec.md')?.items[0]?.reason).toContain(
+			'no repository',
+		)
 	})
 	it('E4: an item that names several files, names nothing, or whose planned item does not resolve is listed for the Council and nothing is planned', () => {
 		const items = itemsOf('src/a.spec.md')
@@ -248,6 +257,31 @@ describe('the dry-run plan of the migration to the keyed forms (spec-integrity u
 			)
 			expect(done.status).toBe(0)
 			expect(JSON.parse(done.stdout)).toMatchObject({ ok: true, items: 7, left: 1 })
+		})
+	})
+
+	describe('the apply of the other references (spec-integrity unit 8d)', () => {
+		const a = 'src/a.spec.md'
+		const text = (path: string) => readFileSync(join(root, path), 'utf8')
+		it('E11: the items the plan rewrites become keyed items through updateStatement, each reading back to what the legacy read named, and what the plan left for the Council stays', () => {
+			const result = applyRefsMigration(root, { kind: 'reference' })
+			expect(result.ok).toBe(true)
+			expect(result.files.map((f) => f.file)).toEqual([a])
+			const out = text(a)
+			expect(out).toMatch(/imports:\n(?:\s+\S+: .+\n)*\s+\S+: \.\.\/\.agents\/spec\/README\.md/)
+			expect(out).not.toContain('parent R1')
+			expect(out).not.toContain('R1 to R3')
+			// What stays: the wildcard, and the item no file declares.
+			expect(out).toContain('R*')
+			expect(out).toContain('parent R99')
+			expect(text('src/a.changes.md')).toContain('Updated through the command')
+			expect(applyRefsMigration(root, { kind: 'reference' }).files).toEqual([])
+			expect(checkProject(root, { legacy: true }).failures.map((f) => f.message.match(/"([^"]+)"/)?.[1])).toEqual([
+				'parent R99',
+			])
+			const left = checkProject(root, { legacy: false }).failures.map((f) => f.message.match(/"([^"]+)"/)?.[1])
+			expect(left).not.toContain('parent R1')
+			expect(left).toContain('parent R99')
 		})
 	})
 })

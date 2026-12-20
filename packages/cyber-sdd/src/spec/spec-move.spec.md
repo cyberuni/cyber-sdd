@@ -3,6 +3,8 @@ implements:
   spec-integrity: ../../.agents/spec/spec-integrity/README.md
 tests:
   - spec-move.test.ts
+imports:
+  spec-move: ./spec-move.ts
 metadata:
   ail: "1.0"
 ---
@@ -12,7 +14,7 @@ metadata:
 The functional spec of the command that moves or renames a spec file or a design spec's folder (spec-integrity UC30, R320, R364, R380, R391, R415, R416, R417, R436, R438, R440, R442, R443, R460, R461, R462, R463, R464, R472, R473, R509), with its code in `src/spec/spec-move.ts` and its criteria in its vitest tests. The agent names a functional spec (`*.spec.md`) or a design spec's folder and its new path; the command moves the file or the folder with the record files and the design specs nested in it, writes each path of a record that names a moved file as its new path, writes each reference that names one by a path through a key, moves the design spec's row from the old parent's table of children to the new parent's and its link to the new parent's terms, and the registry follows. A design spec's `README.md` is renamed to `spec.md` in its own folder the same way. The change is one edit set through the write step, which checks it whole and writes it with the registry, or writes nothing. The command refuses a missing source, a new path that exists, a new path that cannot hold what moves, a folder named for a delivery or a layer, and a move that would make a design spec's `implements:` name its parent.
 
 - A1 (induced) an agent that changes specs, `spec-controller` or `code-controller`, through `rules.mjs move` (spec-integrity A8).
-  <!-- ail id: A1; sdd.from: src/spec/spec-move.ts, spec-integrity#R415 -->
+  <!-- ail id: A1; sdd.from: spec-integrity#R415, spec-move -->
 
 ## Use cases
 

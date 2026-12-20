@@ -22,6 +22,8 @@ Source: spec-integrity R435, R500, R514 (induced), unit 8a of its build: a packa
 
 Source: spec-integrity R502 (induced), unit 8a of its build: the Council list, the items the legacy read cannot map to one file (Q-U8-3). Induced from `src/spec/refs-migrate.ts`, with its test `E4`.
 
+Spec-integrity unit 8d: a `../` path read from the package root cannot be removed by update. Updated through the command: text.
+
 ## E5
 
 Source: spec-integrity R502 (induced), unit 8a of its build: decisions with no source wait for it to be named from the dated record (Q-U8-1). Induced from `src/spec/refs-migrate.ts`, with its test `E5`.
@@ -47,3 +49,7 @@ Spec-integrity unit 8c (the plan's Q-U8-1 and K1).
 ## E10
 
 Spec-integrity unit 8c (the plan's Q-U8-1: each source named from the dated record, never guessed).
+
+## E11
+
+Spec-integrity unit 8d.

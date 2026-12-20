@@ -12,21 +12,31 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Update
 
 Record before 2026-12-18: (induced, from parent R283)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R283; removed sdd.from parent R283; imports entry project-spec.
+
 ## UC1.1
 
 Record before 2026-12-18: (assumed, from parent R283)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R283; removed sdd.from parent R283.
 
 ## UC2.1
 
 Record before 2026-12-18: (assumed, from parent R283)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R283; removed sdd.from parent R283.
+
 ## UC2.2
 
 Record before 2026-12-18: (assumed, from parent R283)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R283; removed sdd.from parent R283.
+
 ## UC2.3
 
 Record before 2026-12-18: (assumed, from parent R283)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R283; removed sdd.from parent R283.
 
 ## E1
 
@@ -34,11 +44,15 @@ Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q67 O185, parent
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q67 O185; added sdd.decided-by cyber-sdd#289 Q67; added sdd.decided-by cyber-sdd#289 O185.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R283; removed sdd.from parent R283.
+
 ## E2
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q67 O185, revised by the Council 2026-12-18, cyber-sdd#289 Q102 O258, cyber-sdd#289 Q116 O292, parent R283)
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q67 O185; removed sdd.from cyber-sdd#289 Q102 O258; removed sdd.from cyber-sdd#289 Q116 O292; added sdd.decided-by cyber-sdd#289 Q67; added sdd.decided-by cyber-sdd#289 O185; added sdd.decided-by cyber-sdd#289 Q102; added sdd.decided-by cyber-sdd#289 O258; added sdd.decided-by cyber-sdd#289 Q116; added sdd.decided-by cyber-sdd#289 O292.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R283; removed sdd.from parent R283.
 
 ## E3
 
@@ -46,11 +60,15 @@ Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q67 O185, parent
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q67 O185; added sdd.decided-by cyber-sdd#289 Q67; added sdd.decided-by cyber-sdd#289 O185.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R283; removed sdd.from parent R283.
+
 ## E4
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q65 O189, cyber-sdd#289 Q64 O178, parent R279, R280, revised by the agent, cyber-sdd#289 round 5 J251)
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q65 O189; removed sdd.from cyber-sdd#289 Q64 O178; removed sdd.from cyber-sdd#289 J251; added sdd.decided-by cyber-sdd#289 Q65; added sdd.decided-by cyber-sdd#289 O189; added sdd.decided-by cyber-sdd#289 Q64; added sdd.decided-by cyber-sdd#289 O178; added sdd.decided-by cyber-sdd#289 J251.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R279; added sdd.from project-spec#R280; removed sdd.from parent R279; removed sdd.from parent R280.
 
 ## E5
 
@@ -58,11 +76,15 @@ Record before 2026-12-18: (directed, the Council, revised by the Council 2026-12
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q102 O258; removed sdd.from cyber-sdd#289 Q103 O261; removed sdd.from cyber-sdd#289 F54; removed sdd.from cyber-sdd#289 Q71 P24; removed sdd.from cyber-sdd#289 Q72 O197; removed sdd.from cyber-sdd#289 Q96 O243; removed sdd.from cyber-sdd#289 Q99 O252; removed sdd.from cyber-sdd#289 J272; added sdd.decided-by cyber-sdd#289 Q102; added sdd.decided-by cyber-sdd#289 O258; added sdd.decided-by cyber-sdd#289 Q103; added sdd.decided-by cyber-sdd#289 O261; added sdd.decided-by cyber-sdd#289 F54; added sdd.decided-by cyber-sdd#289 Q71; added sdd.decided-by cyber-sdd#289 P24; added sdd.decided-by cyber-sdd#289 Q72; added sdd.decided-by cyber-sdd#289 O197; added sdd.decided-by cyber-sdd#289 Q96; added sdd.decided-by cyber-sdd#289 O243; added sdd.decided-by cyber-sdd#289 Q99; added sdd.decided-by cyber-sdd#289 O252; added sdd.decided-by cyber-sdd#289 J272.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R287; removed sdd.from parent R287.
+
 ## E6
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q71 P24, cyber-sdd#289 Q89 O222, parent R287)
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q71 P24; removed sdd.from cyber-sdd#289 Q89 O222; added sdd.decided-by cyber-sdd#289 Q71; added sdd.decided-by cyber-sdd#289 P24; added sdd.decided-by cyber-sdd#289 Q89; added sdd.decided-by cyber-sdd#289 O222.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R287; removed sdd.from parent R287.
 
 ## E7
 
@@ -70,11 +92,15 @@ Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q71 P24, revised
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q71 P24; removed sdd.from cyber-sdd#289 Q102 O258; removed sdd.from cyber-sdd#289 F51; removed sdd.from cyber-sdd#289 F55; added sdd.decided-by cyber-sdd#289 Q71; added sdd.decided-by cyber-sdd#289 P24; added sdd.decided-by cyber-sdd#289 Q102; added sdd.decided-by cyber-sdd#289 O258; added sdd.decided-by cyber-sdd#289 F51; added sdd.decided-by cyber-sdd#289 F55.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R287; removed sdd.from parent R287.
+
 ## E8
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q64 O178, parent R280)
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q64 O178; added sdd.decided-by cyber-sdd#289 Q64; added sdd.decided-by cyber-sdd#289 O178.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R280; removed sdd.from parent R280.
 
 ## E9
 
@@ -82,11 +108,15 @@ Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q70 O195, revise
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q70 O195; removed sdd.from cyber-sdd#289 Q105 O265; added sdd.decided-by cyber-sdd#289 Q70; added sdd.decided-by cyber-sdd#289 O195; added sdd.decided-by cyber-sdd#289 Q105; added sdd.decided-by cyber-sdd#289 O265.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R286; removed sdd.from parent R286.
+
 ## E10
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q125 O315, parent R282, R283)
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q125 O315; added sdd.decided-by cyber-sdd#289 Q125; added sdd.decided-by cyber-sdd#289 O315.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R282; added sdd.from project-spec#R283; removed sdd.from parent R282; removed sdd.from parent R283.
 
 ## E11
 
@@ -96,11 +126,15 @@ Revised at revision 3 of cyber-sdd#289 (the Oracle's reconcile finding on `check
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q73 O202; removed sdd.from cyber-sdd#289 Q89 O222; added sdd.decided-by cyber-sdd#289 Q73; added sdd.decided-by cyber-sdd#289 O202; added sdd.decided-by cyber-sdd#289 Q89; added sdd.decided-by cyber-sdd#289 O222.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R288; removed sdd.from parent R288.
+
 ## E13
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 P25, parent R289)
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 P25; added sdd.decided-by cyber-sdd#289 P25.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R289; removed sdd.from parent R289.
 
 ## E14
 
@@ -110,23 +144,33 @@ Revised by agent, from Council's words 2026-12-18 on cyber-sdd#289 Q133, option 
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q68 O188; removed sdd.from cyber-sdd#289 Q133 O334; added sdd.decided-by cyber-sdd#289 Q68; added sdd.decided-by cyber-sdd#289 O188; added sdd.decided-by cyber-sdd#289 Q133; added sdd.decided-by cyber-sdd#289 O334.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R284; added sdd.from project-spec#R301; removed sdd.from parent R284; removed sdd.from parent R301.
+
 ## E15
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q69 O192, parent R285)
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q69 O192; added sdd.decided-by cyber-sdd#289 Q69; added sdd.decided-by cyber-sdd#289 O192.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R285; removed sdd.from parent R285.
+
 ## E16
 
 Record before 2026-12-18: (assumed, from parent R283)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R283; removed sdd.from parent R283.
 
 ## E17
 
 Record before 2026-12-18: (assumed, from parent R199)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R199; removed sdd.from parent R199.
+
 ## E18
 
 Record before 2026-12-18: (assumed, from parent R283)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R283; removed sdd.from parent R283.
 
 ## E19
 
@@ -134,11 +178,15 @@ Record before 2026-12-18: (directed, the Council 2026-12-17, cyber-sdd#289 Q67 O
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q67 O185; removed sdd.from cyber-sdd#289 Q74 O203; removed sdd.from cyber-sdd#289 F52; added sdd.decided-by cyber-sdd#289 Q67; added sdd.decided-by cyber-sdd#289 O185; added sdd.decided-by cyber-sdd#289 Q74; added sdd.decided-by cyber-sdd#289 O203; added sdd.decided-by cyber-sdd#289 F52.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R283; added sdd.from project-spec#R199; removed sdd.from parent R283; removed sdd.from parent R199.
+
 ## E20
 
 Record before 2026-12-18: (directed, the Council 2026-12-17, cyber-sdd#289 Q67 O185, parent R283)
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q67 O185; added sdd.decided-by cyber-sdd#289 Q67; added sdd.decided-by cyber-sdd#289 O185.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R283; removed sdd.from parent R283.
 
 ## E21
 
@@ -146,15 +194,21 @@ Record before 2026-12-18: (directed, the Council 2026-12-17, cyber-sdd#289 Q67 O
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q67 O185; added sdd.decided-by cyber-sdd#289 Q67; added sdd.decided-by cyber-sdd#289 O185.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R283; added sdd.from project-spec#R199; removed sdd.from parent R283; removed sdd.from parent R199.
+
 ## E22
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q125 O315, parent R282)
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q125 O315; added sdd.decided-by cyber-sdd#289 Q125; added sdd.decided-by cyber-sdd#289 O315.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R282; removed sdd.from parent R282.
+
 ## E23
 
 Record before 2026-12-18: (assumed, from parent R283)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R283; removed sdd.from parent R283.
 
 ## E24
 
@@ -162,11 +216,15 @@ Record before 2026-12-18: (directed, the Council 2026-12-17, cyber-sdd#289 Q89 O
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q89 O222; removed sdd.from cyber-sdd#289 J249; added sdd.decided-by cyber-sdd#289 Q89; added sdd.decided-by cyber-sdd#289 O222; added sdd.decided-by cyber-sdd#289 J249.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R292; added sdd.from project-spec#R287; added sdd.from project-spec#R288; removed sdd.from parent R292; removed sdd.from parent R287; removed sdd.from parent R288.
+
 ## E25
 
 Record before 2026-12-18: (directed, the Council 2026-12-17, cyber-sdd#289 Q89 O222, parent R292, R283, `statement.spec.md` E13)
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q89 O222; added sdd.decided-by cyber-sdd#289 Q89; added sdd.decided-by cyber-sdd#289 O222.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R292; added sdd.from project-spec#R283; added sdd.from statement#E13; removed sdd.from parent R292; removed sdd.from parent R283; removed sdd.from `statement.spec.md` E13; imports entry statement.
 
 ## E26
 
@@ -178,9 +236,13 @@ Revised by agent, from the gate judge's architect finding on cyber-sdd#289: the 
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q93 O238; removed sdd.from cyber-sdd#289 J250; removed sdd.from cyber-sdd#289 Q133 O334; added sdd.decided-by cyber-sdd#289 Q93; added sdd.decided-by cyber-sdd#289 O238; added sdd.decided-by cyber-sdd#289 J250; added sdd.decided-by cyber-sdd#289 Q133; added sdd.decided-by cyber-sdd#289 O334.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R283; added sdd.from project-spec#R301; added sdd.from record#E3; removed sdd.from parent R283; removed sdd.from parent R301; removed sdd.from `record.spec.md` E3; imports entry record.
+
 ## E27
 
 Record before 2026-12-18: (assumed, from parent R283)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R283; removed sdd.from parent R283.
 
 ## E28
 
@@ -190,11 +252,15 @@ Revised by agent, from the Council's decision cyber-sdd#289 Q143 O357: "Restore,
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `J277` is named from the dated record: cyber-sdd#289 (record entry of this statement). Updated through the command: removed sdd.from cyber-sdd#289 Q109 O273; removed sdd.from cyber-sdd#289 Q116 O292; removed sdd.from J277; removed sdd.from cyber-sdd#289 Q143 O357; added sdd.decided-by cyber-sdd#289 Q109; added sdd.decided-by cyber-sdd#289 O273; added sdd.decided-by cyber-sdd#289 Q116; added sdd.decided-by cyber-sdd#289 O292; added sdd.decided-by cyber-sdd#289 J277; added sdd.decided-by cyber-sdd#289 Q143; added sdd.decided-by cyber-sdd#289 O357.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R287; added sdd.from project-spec#R294; removed sdd.from parent R287; removed sdd.from parent R294.
+
 ## E29
 
 Record before 2026-12-18: (directed, the Council 2026-12-18, cyber-sdd#289 Q123 O311, parent R199, R292)
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q123 O311; added sdd.decided-by cyber-sdd#289 Q123; added sdd.decided-by cyber-sdd#289 O311.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R199; added sdd.from project-spec#R292; removed sdd.from parent R199; removed sdd.from parent R292.
 
 ## E30
 
@@ -202,11 +268,15 @@ Record before 2026-12-18: (directed, the Council 2026-12-18, cyber-sdd#289 Q123 
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q123 O311; added sdd.decided-by cyber-sdd#289 Q123; added sdd.decided-by cyber-sdd#289 O311.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R283; removed sdd.from parent R283.
+
 ## E31
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q120 O304, cyber-sdd#289 Q121 O307, cyber-sdd#289 Q126 O317, parent R283) Folded from its text: (approved, directed, tentative, induced, assumed, parent K2).
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q120 O304; removed sdd.from cyber-sdd#289 Q121 O307; removed sdd.from cyber-sdd#289 Q126 O317; added sdd.decided-by cyber-sdd#289 Q120; added sdd.decided-by cyber-sdd#289 O304; added sdd.decided-by cyber-sdd#289 Q121; added sdd.decided-by cyber-sdd#289 O307; added sdd.decided-by cyber-sdd#289 Q126; added sdd.decided-by cyber-sdd#289 O317.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R283; added sdd.from project-spec#K2; removed sdd.from parent R283; removed sdd.from parent K2.
 
 ## E32
 
@@ -214,11 +284,15 @@ Record before 2026-12-18: (directed, the Council 2026-12-18, cyber-sdd#289 Q113 
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q113 O285; removed sdd.from cyber-sdd#289 Q116 O292; added sdd.decided-by cyber-sdd#289 Q113; added sdd.decided-by cyber-sdd#289 O285; added sdd.decided-by cyber-sdd#289 Q116; added sdd.decided-by cyber-sdd#289 O292.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R295; removed sdd.from parent R295.
+
 ## E33
 
 Record before 2026-12-18: (directed, the Council 2026-12-18, cyber-sdd#289 Q113 O285, cyber-sdd#289 Q114 O288, cyber-sdd#289 Q116 O292, parent R283, R287)
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q113 O285; removed sdd.from cyber-sdd#289 Q114 O288; removed sdd.from cyber-sdd#289 Q116 O292; added sdd.decided-by cyber-sdd#289 Q113; added sdd.decided-by cyber-sdd#289 O285; added sdd.decided-by cyber-sdd#289 Q114; added sdd.decided-by cyber-sdd#289 O288; added sdd.decided-by cyber-sdd#289 Q116; added sdd.decided-by cyber-sdd#289 O292.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R283; added sdd.from project-spec#R287; removed sdd.from parent R283; removed sdd.from parent R287.
 
 ## E34
 
@@ -226,11 +300,15 @@ Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q110 O276, paren
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q110 O276; added sdd.decided-by cyber-sdd#289 Q110; added sdd.decided-by cyber-sdd#289 O276.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R287; removed sdd.from parent R287.
+
 ## E35
 
 Placed by the agent when the review of the first migration found that Q120 O304: the heading takes its state from its field bullets, and its sources from them too (cyber-sdd#289 F83, the Council's brief of 2026-12-18).
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q120 O304; added sdd.decided-by cyber-sdd#289 Q120; added sdd.decided-by cyber-sdd#289 O304.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#K5; removed sdd.from parent K5.
 
 ## E36
 
@@ -240,18 +318,26 @@ Revised at revision 3 of cyber-sdd#289 (the Oracle's reconcile finding on source
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q121 O307; added sdd.decided-by cyber-sdd#289 Q121; added sdd.decided-by cyber-sdd#289 O307.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#K5; added sdd.from project-spec#R199; removed sdd.from parent K5; removed sdd.from parent R199.
+
 ## E37
 
 Placed by the agent when the review of the first migration found that F83: `ail` reads an item annotation as the last line of the item (cyber-sdd#289 F83, the Council's brief of 2026-12-18).
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F83; added sdd.decided-by cyber-sdd#289 F83.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from statement#E12; removed sdd.from `statement.spec.md` E12.
+
 ## E38
 
 Placed by the agent, induced from `src/spec/migrate.ts`, the `head` of a rewritten line, at revision 3 of cyber-sdd#289: the first migration kept the colon after the state, and the Oracle's reconcile found 782 statement lines in that old separator. `parseStatement` now refuses it (`statement.spec.md` E27), so the migration writes the line in the form R199 gives, or its output would fail the validation it is followed by.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from migrate; added sdd.from project-spec#R199; removed sdd.from src/spec/migrate.ts; removed sdd.from parent R199; imports entry migrate.
 
 ## E39
 
 Source: spec-integrity R345, R384, R397 (approved by the Council), unit 6 of its build. Induced from `src/spec/migrate.ts`, which now writes through `src/spec/write.ts`, with its test `E39`. The test `E22` changed its fixture: its second statement served itself, which the migration carried through and the write step now refuses.
 
 The reference lists were formatted through the command (src/spec/migrate.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R345 was gathered into ../../.agents/spec/spec-integrity/README.md#{R345, R384, R397}; sdd.from ../../.agents/spec/spec-integrity/README.md#R384 was gathered into ../../.agents/spec/spec-integrity/README.md#{R345, R384, R397}; sdd.from ../../.agents/spec/spec-integrity/README.md#R397 was gathered into ../../.agents/spec/spec-integrity/README.md#{R345, R384, R397}.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from migrate; removed sdd.from src/spec/migrate.ts.

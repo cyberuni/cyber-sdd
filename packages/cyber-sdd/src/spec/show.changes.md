@@ -6,9 +6,13 @@ The record of the statements of `show.spec.md` (spec-integrity unit 7a).
 
 Source: the read command of the spec reference graph (spec-integrity UC19), built from the Council's order for a spec reference graph that every spec reference write goes through. Placement: the actor, induced from the callers the build adds.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from show; removed sdd.from src/spec/show.ts; imports entry show.
+
 ## E1
 
 Source: spec-integrity R307, R493 (approved by the Council), unit 7a of its build. Induced from `src/spec/show.ts`, with its test `E1`.
+
+Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/show.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R307 was gathered into ../../.agents/spec/spec-integrity/README.md#{R307, R493}; sdd.from ../../.agents/spec/spec-integrity/README.md#R493 was gathered into ../../.agents/spec/spec-integrity/README.md#{R307, R493}.
 
 ## E2
 
@@ -22,6 +26,8 @@ Source: spec-integrity R308 (approved by the Council), unit 7a of its build. Ind
 
 Source: spec-integrity R308, R493 (approved by the Council), unit 7a of its build. Induced from `src/spec/show.ts`, with its test `E4`.
 
+Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/show.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R308 was gathered into ../../.agents/spec/spec-integrity/README.md#{R308, R493}; sdd.from ../../.agents/spec/spec-integrity/README.md#R493 was gathered into ../../.agents/spec/spec-integrity/README.md#{R308, R493}.
+
 ## E5
 
 Source: spec-integrity R309 (approved by the Council), unit 7a of its build. Induced from `src/spec/show.ts`, with its test `E5`.
@@ -34,6 +40,8 @@ Source: spec-integrity R366 (approved by the Council), unit 7a of its build. Ind
 
 Source: spec-integrity R530, R366 (approved by the Council), unit 7a of its build. Induced from `src/spec/show.ts`, with its test `E7`.
 
+Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/show.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R530 was gathered into ../../.agents/spec/spec-integrity/README.md#{R530, R366}; sdd.from ../../.agents/spec/spec-integrity/README.md#R366 was gathered into ../../.agents/spec/spec-integrity/README.md#{R530, R366}.
+
 ## E8
 
 Source: spec-integrity R493 (approved by the Council), unit 7a of its build. Induced from `src/spec/show.ts`, with its test `E8`.
@@ -42,9 +50,13 @@ Source: spec-integrity R493 (approved by the Council), unit 7a of its build. Ind
 
 Source: spec-integrity R307, R402 (approved by the Council), unit 7a of its build. Induced from `src/spec/show.ts`, with its test `E9`.
 
+Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/show.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R307 was gathered into ../../.agents/spec/spec-integrity/README.md#{R307, R402}; sdd.from ../../.agents/spec/spec-integrity/README.md#R402 was gathered into ../../.agents/spec/spec-integrity/README.md#{R307, R402}.
+
 ## E10
 
 Source: spec-integrity R342, R307 (approved by the Council), unit 7a of its build. Induced from `src/spec/show.ts`, with its test `E10`.
+
+Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/show.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R342 was gathered into ../../.agents/spec/spec-integrity/README.md#{R342, R307}; sdd.from ../../.agents/spec/spec-integrity/README.md#R307 was gathered into ../../.agents/spec/spec-integrity/README.md#{R342, R307}.
 
 ## E11
 

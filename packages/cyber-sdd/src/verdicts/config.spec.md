@@ -4,6 +4,10 @@ implements:
   - ../../.agents/spec/config/README.md
 tests:
   - config.test.ts
+imports:
+  config: ./config.ts
+  rules: ../skill-scripts/rules.ts
+  project-spec: ../../.agents/spec/README.md
 metadata:
   ail: "1.0"
 ---
@@ -19,9 +23,9 @@ list, R1 to R3, until an agent brought them into the edge form 2026-12-14 to fix
 is E3.
 
 - A1 (induced) `config-sdd`, which shows and changes a value setting.
-  <!-- ail id: A1; sdd.from: src/verdicts/config.ts -->
+  <!-- ail id: A1; sdd.from: config -->
 - A2 (induced) `code-controller`, which reads `flakyReruns` for the reruns of a `flaky` criterion.
-  <!-- ail id: A2; sdd.from: src/skill-scripts/rules.ts -->
+  <!-- ail id: A2; sdd.from: rules -->
 
 ## Use cases
 
@@ -35,7 +39,7 @@ is E3.
   next layer, and the plugin's default always answers, so only an unknown key misses the goal:
   - UC1.1 (induced) The key is not a known setting: no value is returned, and the key is reported
     unknown. The same holds for `config set`.
-    <!-- ail id: UC1.1; sdd.from: src/skill-scripts/rules.ts -->
+    <!-- ail id: UC1.1; sdd.from: rules -->
 
 ### UC2 — Change a value setting (A1)
 
@@ -47,7 +51,7 @@ is E3.
 - **Extensions:**
   - UC2.1 (induced) The value is not valid for the key, as a `flakyReruns` that is not a whole
     number of at least 1: nothing is written, and the reason is returned.
-    <!-- ail id: UC2.1; sdd.from: src/verdicts/config.ts -->
+    <!-- ail id: UC2.1; sdd.from: config -->
 
 ## Decision graph
 
@@ -71,27 +75,27 @@ flowchart TD
 
 - E1 (directed) the
   repository's layer is the file `.agents/cyber-sdd/config.json` under the repository root.
-  <!-- ail id: E1; sdd.from: parent R175; sdd.decided-by: Council 2026-12-01 Q106 -->
+  <!-- ail id: E1; sdd.from: project-spec#R175; sdd.decided-by: Council 2026-12-01 Q106 -->
 - E2 (directed) the
   user's layer is the file `.agents/cyber-sdd/config.json` under the user's home folder,
   `~/.agents/cyber-sdd/config.json`.
-  <!-- ail id: E2; sdd.from: parent R175; sdd.decided-by: Council 2026-12-01 Q106 -->
+  <!-- ail id: E2; sdd.from: project-spec#R175; sdd.decided-by: Council 2026-12-01 Q106 -->
 - E3 (directed) the plugin's defaults answer
   last; `flakyReruns` defaults to 5.
-  <!-- ail id: E3; sdd.from: parent R172, parent R175 -->
+  <!-- ail id: E3; sdd.from: project-spec#{R172, R175} -->
 - E4 (induced) a layer whose file is
   missing, unreadable (not JSON, or JSON that is not an object), or sets no valid value for the key passes the key to
   the next layer, so a malformed repository file never hides the user's value.
-  <!-- ail id: E4; sdd.from: src/verdicts/config.ts, UC1; sdd.decided-by: Council 2026-12-14 J133 -->
+  <!-- ail id: E4; sdd.from: UC1, config; sdd.decided-by: Council 2026-12-14 J133 -->
 - E5 (induced) a key that is not a known setting
   gets no value and is reported unknown, by `config get` and `config set` alike.
-  <!-- ail id: E5; sdd.from: src/skill-scripts/rules.ts, UC1.1; sdd.decided-by: Council 2026-12-14 J133 -->
+  <!-- ail id: E5; sdd.from: UC1.1, rules; sdd.decided-by: Council 2026-12-14 J133 -->
 - E6 (induced) a layer's value answers in its typed form:
   a `flakyReruns` written as the string `"3"` is valid and answers as the number 3, as `config set` writes it.
-  <!-- ail id: E6; sdd.from: src/verdicts/config.ts; sdd.decided-by: Council 2026-12-14 J132 -->
+  <!-- ail id: E6; sdd.from: config; sdd.decided-by: Council 2026-12-14 J132 -->
 - E7 (induced) `config set` writes the value to
   the repository's layer, or the user's with `--user`, making the file when it is missing and keeping its other keys.
-  <!-- ail id: E7; sdd.from: UC2, src/verdicts/config.ts; sdd.decided-by: Council 2026-12-14 J134 -->
+  <!-- ail id: E7; sdd.from: UC2, config; sdd.decided-by: Council 2026-12-14 J134 -->
 - E8 (induced) a value that is not valid for the
   key, such as a `flakyReruns` that is not a whole number of at least 1, writes nothing, and the reason is returned.
-  <!-- ail id: E8; sdd.from: UC2.1, src/verdicts/config.ts; sdd.decided-by: Council 2026-12-14 J134 -->
+  <!-- ail id: E8; sdd.from: UC2.1, config; sdd.decided-by: Council 2026-12-14 J134 -->

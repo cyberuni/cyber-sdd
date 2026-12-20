@@ -6,21 +6,31 @@ The record of the statements of `serves.spec.md` (parent R292).
 
 Record before 2026-12-18: (induced, from `serves.ts`)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from serves; removed sdd.from src/realization/serves.ts; imports entry serves.
+
 ## A2
 
 Record before 2026-12-18: (induced, from `serves.ts`)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from serves; removed sdd.from src/realization/serves.ts.
 
 ## UC1.1
 
 Record before 2026-12-18: (induced, from `serves.ts`)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from serves; removed sdd.from src/realization/serves.ts.
+
 ## UC1.2
 
 Record before 2026-12-18: (induced, from `serves.ts`)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from serves; removed sdd.from src/realization/serves.ts.
+
 ## E1
 
 Record before 2026-12-18: (induced, from select.spec.md E10, code-controller.spec.md E77)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from select#E10; added sdd.from code-controller#E77; removed sdd.from select.spec.md E10; removed sdd.from code-controller.spec.md E77; imports entry select; imports entry code-controller.
 
 ## E2
 
@@ -34,9 +44,13 @@ Record before 2026-12-18: (assumed)
 
 Record before 2026-12-18: (induced, from select.spec.md E4)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from select#E4; removed sdd.from select.spec.md E4.
+
 ## E5
 
 Record before 2026-12-18: (induced, from select.spec.md E13)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from select#E13; removed sdd.from select.spec.md E13.
 
 ## E6
 
@@ -45,6 +59,8 @@ Record before 2026-12-18: (assumed)
 ## E7
 
 Record before 2026-12-18: (induced, from select.spec.md E11)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from select#E11; removed sdd.from select.spec.md E11.
 
 ## E8
 

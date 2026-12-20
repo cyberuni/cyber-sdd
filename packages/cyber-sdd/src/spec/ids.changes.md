@@ -6,6 +6,8 @@ The record of the statements of `ids.spec.md` (parent R292).
 
 Record before 2026-12-18: (induced, from `ids.ts`)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from ids; removed sdd.from src/spec/ids.ts; imports entry ids.
+
 ## E1
 
 Record before 2026-12-18: (induced, from `spec-controller` skill Write: an ID is never reused, V2)
@@ -17,6 +19,8 @@ Record before 2026-12-18: (induced, from `spec-controller` skill V3: an ID `git 
 ## E4
 
 Record before 2026-12-18: (induced, from `spec-controller` skill V2, `references/split.md` step 4: IDs are shared across the parent and its children)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from split; removed sdd.from skills/spec-controller/references/split.md; imports entry split.
 
 ## E5
 
@@ -44,8 +48,12 @@ Record before 2026-12-18: (induced, from parent R199, R280, cyber-sdd#289 Q64 O1
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q64 O178; added sdd.decided-by cyber-sdd#289 Q64; added sdd.decided-by cyber-sdd#289 O178.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R199; added sdd.from project-spec#R280; removed sdd.from parent R199; removed sdd.from parent R280; imports entry project-spec.
+
 ## E10
 
 Source: spec-integrity R303, R444, R397 (approved by the Council), unit 6 of its build. Induced from `src/spec/ids.ts`, with its test `E10`.
 
 The reference lists were formatted through the command (src/spec/ids.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R303 was gathered into ../../.agents/spec/spec-integrity/README.md#{R303, R444, R397}; sdd.from ../../.agents/spec/spec-integrity/README.md#R444 was gathered into ../../.agents/spec/spec-integrity/README.md#{R303, R444, R397}; sdd.from ../../.agents/spec/spec-integrity/README.md#R397 was gathered into ../../.agents/spec/spec-integrity/README.md#{R303, R444, R397}.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from ids; removed sdd.from src/spec/ids.ts.

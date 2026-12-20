@@ -3,6 +3,8 @@ implements:
   - ../../.agents/spec/spec-integrity/README.md
 tests:
   - update.test.ts
+imports:
+  update: ./update.ts
 metadata:
   ail: "1.0"
 ---
@@ -12,7 +14,7 @@ metadata:
 The functional spec of the registry update a command that changes the spec set writes first (spec-integrity R394, R396, R405, R434), with its code in `src/spec/update.ts` and its criteria in its vitest tests. It reads the project through one reading (`reading.ts`), brings the registry the project holds up to date with it, or creates it, and writes nothing: the write is the write step's (`write.ts`), in the same all-or-nothing change as the files.
 
 - A1 (induced) The write step (`write.ts`) and any caller that wants the registry the files give.
-  <!-- ail id: A1; sdd.from: src/spec/update.ts, ../../.agents/spec/spec-integrity/README.md#R345 -->
+  <!-- ail id: A1; sdd.from: ../../.agents/spec/spec-integrity/README.md#R345, update -->
 
 ## Use cases
 
@@ -37,8 +39,8 @@ flowchart TD
 ```
 
 - E1 (induced) the update is made from one reading of the files and writes no file, the registry among them.
-  <!-- ail id: E1; sdd.from: src/spec/update.ts, ../../.agents/spec/spec-integrity/README.md#R394, ../../.agents/spec/spec-integrity/README.md#R396, ../../.agents/spec/spec-integrity/README.md#R434 -->
+  <!-- ail id: E1; sdd.from: ../../.agents/spec/spec-integrity/README.md#{R394, R396, R434}, update -->
 - E2 (induced) the update reads the files through the reader it is given, so it can be made for an edit set before the set is written.
-  <!-- ail id: E2; sdd.from: src/spec/update.ts, ../../.agents/spec/spec-integrity/README.md#R320, ../../.agents/spec/spec-integrity/README.md#R434 -->
+  <!-- ail id: E2; sdd.from: ../../.agents/spec/spec-integrity/README.md#{R320, R434}, update -->
 - E3 (induced) a registry that cannot be read is named, and no update is made.
-  <!-- ail id: E3; sdd.from: src/spec/update.ts, ../../.agents/spec/spec-integrity/README.md#R397 -->
+  <!-- ail id: E3; sdd.from: ../../.agents/spec/spec-integrity/README.md#R397, update -->

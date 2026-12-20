@@ -3,6 +3,8 @@ implements:
   spec: ./README.md
 imports:
   parent: ../README.md
+  save-facts: ../../../src/sdd/save-facts.ts
+  read: ../../../src/verdicts/read.ts
 metadata:
   ail: "1.0"
 ---
@@ -32,7 +34,7 @@ Every design criterion of the session spec has a collaboration graph below, so t
 - R41.2 (induced) sdd -> `repobuddy:checkpoint`: [parent#R188](../README.md): `/sdd:sdd save` and `/sdd:sdd resume` go through `repobuddy:checkpoint`. The dependency is outside this repository, so it has no functional spec here.
   <!-- ail id: R41.2; sdd.from: parent#R188 -->
 - R41.3 (induced) sdd -> script `src/sdd`: [save facts UC1](../../../src/sdd/save-facts.spec.md#uc1--read-the-facts-of-a-save-or-a-resume-a1). Tests: vitest tests `src/sdd/save-facts.test.ts#E1`, `src/sdd/save-facts.test.ts#E2`, `src/sdd/save-facts.test.ts#E3`, `src/sdd/save-facts.test.ts#E4`, `src/sdd/save-facts.test.ts#E5`, `src/sdd/save-facts.test.ts#E6`, `src/sdd/save-facts.test.ts#E7`, `src/sdd/save-facts.test.ts#E8`.
-  <!-- ail id: R41.3; sdd.from: src/sdd/save-facts.ts -->
+  <!-- ail id: R41.3; sdd.from: save-facts -->
 
 ## R42
 
@@ -44,7 +46,7 @@ Every design criterion of the session spec has a collaboration graph below, so t
 - R43.1 (induced) Council -> sdd: [sdd UC5](../../../skills/sdd/sdd.spec.md#uc5--save-the-work-on-a-feature-a1). Tests: sdd cases `save-uncommitted`, `save-record`.
   <!-- ail id: R43.1; sdd.from: R43 -->
 - R43.2 (induced) sdd -> script `src/sdd`: [save facts UC1](../../../src/sdd/save-facts.spec.md#uc1--read-the-facts-of-a-save-or-a-resume-a1). Tests: vitest tests `src/sdd/save-facts.test.ts#E1`, `src/sdd/save-facts.test.ts#E2`, `src/sdd/save-facts.test.ts#E3`, `src/sdd/save-facts.test.ts#E4`, `src/sdd/save-facts.test.ts#E5`, `src/sdd/save-facts.test.ts#E6`, `src/sdd/save-facts.test.ts#E7`, `src/sdd/save-facts.test.ts#E8`.
-  <!-- ail id: R43.2; sdd.from: src/sdd/save-facts.ts -->
+  <!-- ail id: R43.2; sdd.from: save-facts -->
 
 ## R44
 
@@ -70,7 +72,7 @@ Every design criterion of the session spec has a collaboration graph below, so t
 - R47.2 (induced) sdd -> `repobuddy:checkpoint`: [parent#R188](../README.md): `/sdd:sdd save` and `/sdd:sdd resume` go through `repobuddy:checkpoint`. The dependency is outside this repository, so it has no functional spec here.
   <!-- ail id: R47.2; sdd.from: parent#R188 -->
 - R47.3 (induced) sdd -> script `src/verdicts`: [read UC2](../../../src/verdicts/read.spec.md#uc2--list-a-features-known-issues-a1). Tests: vitest tests `src/verdicts/read.test.ts#E5`, `src/verdicts/read.test.ts#E6`, `src/verdicts/read.test.ts#E7`, `src/verdicts/read.test.ts#E8`.
-  <!-- ail id: R47.3; sdd.from: src/verdicts/read.ts -->
+  <!-- ail id: R47.3; sdd.from: read -->
 
 ## R48
 
@@ -94,7 +96,7 @@ Every design criterion of the session spec has a collaboration graph below, so t
 - R51.2 (induced) sdd -> `repobuddy:checkpoint`: [parent#R188](../README.md): `/sdd:sdd save` and `/sdd:sdd resume` go through `repobuddy:checkpoint`. The dependency is outside this repository, so it has no functional spec here.
   <!-- ail id: R51.2; sdd.from: parent#R188 -->
 - R51.3 (induced) sdd -> script `src/sdd`: [save facts UC1](../../../src/sdd/save-facts.spec.md#uc1--read-the-facts-of-a-save-or-a-resume-a1). Tests: vitest tests `src/sdd/save-facts.test.ts#E1`, `src/sdd/save-facts.test.ts#E2`, `src/sdd/save-facts.test.ts#E3`, `src/sdd/save-facts.test.ts#E4`, `src/sdd/save-facts.test.ts#E5`, `src/sdd/save-facts.test.ts#E6`, `src/sdd/save-facts.test.ts#E7`, `src/sdd/save-facts.test.ts#E8`.
-  <!-- ail id: R51.3; sdd.from: src/sdd/save-facts.ts -->
+  <!-- ail id: R51.3; sdd.from: save-facts -->
 
 ## R52
 

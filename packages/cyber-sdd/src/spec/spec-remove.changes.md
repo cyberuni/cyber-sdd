@@ -6,6 +6,8 @@ The record of the statements of `spec-remove.spec.md` (spec-integrity unit 7j).
 
 Source: the remove-spec command of the spec reference graph (spec-integrity UC27), built from the Council's order for a spec reference graph that every spec reference write goes through. Placement: the actor, induced from the callers the build adds.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-remove; removed sdd.from src/spec/spec-remove.ts; imports entry spec-remove.
+
 ## E1
 
 Source: spec-integrity R381, R391 (in the states the design spec holds them), unit 7j of its build. Induced from `src/spec/spec-remove.ts`, with its test `E1`.

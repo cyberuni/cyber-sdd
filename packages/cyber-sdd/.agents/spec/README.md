@@ -1,6 +1,22 @@
 ---
 sources:
   cyber-sdd: "https://github.com/cyberuni/cyber-sdd"
+imports:
+  check: ../../src/verdicts/check.spec.md
+  implement-workflow: ../../skills/implement-workflow/implement-workflow.spec.md
+  sdd: ../../skills/sdd/sdd.spec.md
+  session: ./session/README.md
+  deprecate: ../../skills/sdd/references/deprecate.md
+  config: ../../src/verdicts/config.spec.md
+  evidence: https://github.com/cyberuni/cyber-sdd/blob/main/.research/deterministic-extraction/evidence.md
+  spec-integrity: ./spec-integrity/README.md
+  statement: ../../src/spec/statement.ts
+  uncovered-edges: ../../src/edges/uncovered-edges.spec.md
+  judge: ../../skills/code-controller/references/judge.md
+  implement-workflow-2: ../../skills/implement-workflow/SKILL.md
+  sdd-2: ../../skills/sdd/SKILL.md
+  code-controller: ../../skills/code-controller/SKILL.md
+  sdd-delegation-default: ../../skills/sdd/references/sdd.delegation.default.md
 metadata:
   ail: "1.0"
 ---
@@ -111,7 +127,7 @@ status (G15), and the plugin developer (A7) a workflow tested alone (G16).
 - K17 (approved) Bar: the lens references a producer builds forward against and a judge grades backward against: the builder (`sdd.builder.<set>[.<variant>]`, R239), the architect (`sdd.architect`), and the oracle (`sdd.oracle`, R117). The spec's bar is the oracle and the spec criteria; the implementation's bar is the builder and the architect.
   <!-- ail id: K17; sdd.decided-by: Council 2026-12-13 P1 -->
 - K18 (induced) Strained: the verdict of a criterion that fails because of the change: its failure counts (R68) and was not already there at the change's base (R13, R176).
-  <!-- ail id: K18; sdd.from: `src/verdicts/check.spec.md` E9, `src/verdicts/check.spec.md` E10 -->
+  <!-- ail id: K18; sdd.from: check#{E9, E10} -->
 - K19 (induced) Set: the artifacts of one kind that workflows read and own, written in braces, such as `{spec}`, `{code}`, `{agent}`, `{mockups}`, `{PRD}`, or `{docs}`.
   <!-- ail id: K19; sdd.from: R221, R222, R240, R242 -->
 - K20 (directed) Persisted set: a set that keeps work across runs: an issue, which can contain stories; an epic, which can contain a PRD; or a checkpoint. A request from a prompt is not a set.
@@ -119,15 +135,15 @@ status (G15), and the plugin developer (A7) a workflow tested alone (G16).
 - K21 (directed) Transition: a point a reader of a persisted set acts on: the work starts, is blocked, has a gate decided, has a pull request event (R272), or is done.
   <!-- ail id: K21; sdd.from: R226; sdd.decided-by: Council 2026-12-08 {Q205, O299, Q210, O304} -->
 - K22 (induced) Hand-off: what a run returns to the Council through the entry point when it ends: the purpose, the goals, what the result does, and each criterion's verdict.
-  <!-- ail id: K22; sdd.from: skills/implement-workflow/implement-workflow.spec.md -->
+  <!-- ail id: K22; sdd.from: implement-workflow -->
 - K23 (induced) Obligation: a change the plugin raises to a person instead of writing, holding the change's intent and the set it reaches; the Council receives it in the hand-off, and A6 on the persisted set that holds the work.
-  <!-- ail id: K23; sdd.from: R257, UC16, `skills/sdd/sdd.spec.md` E136 -->
+  <!-- ail id: K23; sdd.from: R257, UC16, sdd#E136 -->
 - K24 (induced) PRD: a product requirements document, what the product must do for its users, from which specs and mockups are derived.
   <!-- ail id: K24; sdd.from: R222, R226 -->
 - K25 (induced) Story: one need of one user of the product, which an issue can contain.
   <!-- ail id: K25; sdd.from: R226 -->
 - K26 (induced) Checkpoint: the record of work on a feature that `/sdd:sdd save` writes and `/sdd:sdd resume` continues from.
-  <!-- ail id: K26; sdd.from: .agents/spec/session/README.md -->
+  <!-- ail id: K26; sdd.from: session -->
 - K27 (induced) Truss: [cyber-truss](https://github.com/cyberuni/cyber-truss), the model of sets, workflows, and controllers that SDD instantiates, with its engine and contracts.
   <!-- ail id: K27; sdd.from: ../../docs/adr/0037-sdd-v2-keeps-design-spec-and-functional-spec.md -->
 - K28 (induced) Up: from a set toward the sets it is derived from, as from `{code, agent}` to
@@ -135,13 +151,13 @@ status (G15), and the plugin developer (A7) a workflow tested alone (G16).
   <!-- ail id: K28; sdd.from: R222, R268, K24 -->
 - K29 (induced) Feature: a capability of the product with one design spec and its
   implementation, which the Council creates, changes, deprecates, or deletes.
-  <!-- ail id: K29; sdd.from: UC1 to UC5, R190 -->
+  <!-- ail id: K29; sdd.from: R190, UC1..UC5 -->
 - K30 (induced)
   Verdict: the recorded result of a check. A criterion's verdict is `holds`, `strained` (K18), `flaky` (R172),
   `unevaluated`, or `known-failing`, as `src/verdicts/check.spec.md` defines them, or `known-issue` (R173) or
   `declined` (R177), which only the Council sets; a piece's is the impl-judge's pass or fail (R253). Which verdicts
   pass a gate is K9's.
-  <!-- ail id: K30; sdd.from: K9, K18, R172, R173, R177, R253, src/verdicts/check.spec.md -->
+  <!-- ail id: K30; sdd.from: K9, K18, R172, R173, R177, R253, check -->
 - K31 (induced) Oracle: the cold reviewer at the workflow that reviews every feature a change
   touched against what the product is for, by the instructions `sdd.oracle`, and writes no verdict.
   <!-- ail id: K31; sdd.from: R105, R117, R248 -->
@@ -181,7 +197,7 @@ then by review:
   <!-- ail id: G8; sdd.serves: A1, A4 -->
 - G13 (induced) The Council has work graded by a cold reader against the
   same bar it was built with, so a piece cannot pass while failing its own check.
-  <!-- ail id: G13; sdd.from: R245 to R253; sdd.decided-by: cyber-sdd#268; sdd.serves: A1 -->
+  <!-- ail id: G13; sdd.from: R245..R253; sdd.decided-by: cyber-sdd#268; sdd.serves: A1 -->
 - G14 (approved) A repository maintainer fits the plugin to the repository by its
   settings and references, and every verdict is decided as it would be without the repository's customization.
   <!-- ail id: G14; sdd.from: R220, R224, R239; sdd.decided-by: Council 2026-12-13 {Q14, O32}; sdd.serves: A5 -->
@@ -367,7 +383,7 @@ moved statement, "the parent" and [SDD](README.md) read as this spec, and "this 
     <!-- ail id: UC3.9; sdd.from: UC3.1 -->
 
 ### UC4 (induced) — Deprecate a feature (A1)
-<!-- ail id: UC4; sdd.from: G4, G8, skills/sdd/references/deprecate.md -->
+<!-- ail id: UC4; sdd.from: G4, G8, deprecate -->
 
 - Trigger (induced) the Council asks to deprecate a feature, naming what replaces it, if anything.
   <!-- ail sdd.from: G4 -->
@@ -379,7 +395,7 @@ moved statement, "the parent" and [SDD](README.md) read as this spec, and "this 
 - Success (induced) a
   complete change in which the feature still works, its spec is marked deprecated and names its replacement, and a
   later agent (A4) reading the spec can tell it is going.
-  <!-- ail sdd.from: G4, G8, skills/sdd/references/deprecate.md -->
+  <!-- ail sdd.from: G4, G8, deprecate -->
 - Extensions:
   - UC4.1 (assumed) the named replacement does not exist. The Council is asked whether to create it first (UC1)
     or deprecate without it.
@@ -500,7 +516,7 @@ UC6 and UC7 (save and resume) moved to [session](session/README.md), with their 
 - Success (approved) the plugin builds each kind of artifact by the method
   the maintainer's reference names, calls and delegates to its controllers as the settings say, and decides every
   verdict as it would without the repository's customization.
-  <!-- ail sdd.from: R220, R224, R239 to R241, R243; sdd.decided-by: Council 2026-12-13 {Q14, O32}; sdd.serves: G14 -->
+  <!-- ail sdd.from: R220, R224, R243, R239..R241; sdd.decided-by: Council 2026-12-13 {Q14, O32}; sdd.serves: G14 -->
 - Extensions (approved):
   - UC15.1 (approved) a value is set in more than one layer: the first layer that sets it answers (R175).
     <!-- ail id: UC15.1; sdd.decided-by: Council 2026-12-13 {Q14, O32} -->
@@ -517,7 +533,7 @@ UC6 and UC7 (save and resume) moved to [session](session/README.md), with their 
   - UC15.7 (induced) a
     `flakyReruns` value is outside R172's bound: setting it writes nothing and returns the reason, and a layer whose
     file holds it is passed over, so the next layer that sets a valid value answers (R261).
-    <!-- ail id: UC15.7; sdd.from: `src/verdicts/config.spec.md` UC1, `src/verdicts/config.spec.md` UC2.1 -->
+    <!-- ail id: UC15.7; sdd.from: config#{UC1, UC2.1} -->
   <!-- ail sdd.decided-by: Council 2026-12-13 {Q14, O32}; sdd.serves: G14 -->
 
 ### UC16 (directed) — Follow the work from the tracker (A6)
@@ -668,10 +684,10 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   its provenance in the same form, with an annotation that has no `id` key. Such a line's state follows its field name, as in a field bullet, or opens it when it has none, as `(approved) <text>` for an outcome line or a prose paragraph, whose annotation follows its last line. A use case is a statement (K1): its heading carries its state the same way, `### UC<n> (<state>) — <title> (<actor IDs>)`, with its annotation on the line under the heading, and its record entry is `## UC<n>` (R292); the use-case heading check (V4) reads this form. The line carries its ID,
   its state, and its text; what the annotation and the record carry is R280's and R292's (R279 to R289, R291 to R295, R299, R301, and R302). A line that breaks the form, an annotation key R280 does not allow, and a missing opt-in (R284) each fail the spec's validation. The form is the statement piece's
   ([`src/spec/statement.spec.md`](../../src/spec/statement.spec.md)).
-  <!-- ail id: R199; sdd.from: ../../.research/deterministic-extraction/evidence.md F5, N10, UC*, G8, A4; sdd.decided-by: Council 2026-12-03 {Q135, D14}, cyber-sdd#289 {Q64, O178, Q65, O189, Q86, O216, Q89, O222, J337, Q117, O303, J347, Q123, O311, J355, J366, Q133, O334, Q74, O203, Q135, O338}; sdd.serves: K1, R55 -->
+  <!-- ail id: R199; sdd.from: N10, UC*, G8, A4, evidence#F5; sdd.decided-by: Council 2026-12-03 {Q135, D14}, cyber-sdd#289 {Q64, O178, Q65, O189, Q86, O216, Q89, O222, J337, Q117, O303, J347, Q123, O311, J355, J366, Q133, O334, Q74, O203, Q135, O338}; sdd.serves: K1, R55 -->
 - R200 (directed) A reference to a statement is a Markdown link or an ID
   citation, never a word match.
-  <!-- ail id: R200; sdd.from: ../../.research/deterministic-extraction/evidence.md F8, Q135 D15, UC*, G8, A4; sdd.decided-by: cyber-sdd#289 {Q135, O338}; sdd.serves: R191 -->
+  <!-- ail id: R200; sdd.from: Q135 D15, UC*, G8, A4, evidence#F8; sdd.decided-by: cyber-sdd#289 {Q135, O338}; sdd.serves: R191 -->
 - R279 (directed) A statement's state is always visible right after its ID, as `(approved)`, `(directed)`, `(tentative)`,
   `(assumed)`, or `(induced)`, and it is in no annotation key (R280 holds the annotation's keys). The
   state is a closed set at a fixed place, read by a fixed rule (K2).
@@ -687,13 +703,13 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
 - R289 (directed) A value never contains a semicolon: one fails the spec's validation, and the migration refuses to write one ([cyber-agentkit#737](https://github.com/cyber-uni/cyber-agentkit/issues/737)).
   <!-- ail id: R289; sdd.from: UC*, G8, A4; sdd.decided-by: cyber-sdd#289 {P25, J246, J337, Q124, O313}; sdd.serves: R281 -->
 - R282 (directed) A statement that no longer holds is removed from its spec, with its record entry as R292 says, and its ID is not reused (V3). No statement is kept as retired: a statement marked to be removed (spec-integrity R406, R405) is not retired but still held, with its state, until a second removal completes its removal. A removal with a successor makes each `sdd.from` and `sdd.serves` item that cited its ID cite the removed ID's successor instead, the ID it was renumbered to or the one that replaced it. A removal with no successor while anything still cites the statement marks it to be removed instead, and the agent repairs each citer before a second removal completes it (spec-integrity UC21.12, R406, R407); the removal itself drops no citing item. Each citing statement's record entry gets a paragraph naming the removed ID and what replaced it, or the agent's repair.
-  <!-- ail id: R282; sdd.from: UC*, G8, A4; sdd.decided-by: cyber-sdd#289 {Q153, O379, Q145, Q151, O374, Q66, O183, Q104, O263, Q110, O276, J289, Q114, O288, J301, Q116, O292, J341, Q124, O313, Q125, O315, J353, J358, J361, J365, Q318, O571}; sdd.serves: R199, R60, G20 -->
+  <!-- ail id: R282; sdd.from: UC*, G8, A4; sdd.decided-by: cyber-sdd#289 {Q153, O379, Q145, Q151, O374, Q66, O183, Q104, O263, Q110, O276, J289, Q114, O288, J301, Q116, O292, J341, Q124, O313, Q125, O315, J353, J358, J361, J365, Q318, O571}; sdd.serves: R199, R60, spec-integrity#G20 -->
 - R283 (directed) Every spec under `packages/cyber-sdd` is rewritten into the form in one pass, by a one-time migration
   ([`src/spec/migrate.spec.md`](../../src/spec/migrate.spec.md)), which maps each old line by that file's rules, and removes every list item marked retired, with or without an ID, as R282 says, with any lead-in or subsection heading the removal leaves with nothing under it; a section heading the spec's form requires stays. A use case takes the lowest weight (K2) among its stateful field bullets, and an extension with no state of its own takes its Extensions bullet's state. A state written inside a statement's text folds into that statement: its parenthesis goes to the statement's record entry and its sources to its `sdd.from`, and when that inline state is settled and the statement's is not, the line is listed for the Council. A line with no ID that holds more than one state opens with the lowest of them (K2), and the others fold into its record the same way; when one it drops is settled, the line is listed for the Council. While any line is listed, the migration writes nothing until the Council answers. Afterwards the tools read only the new form, with no
   backward compatibility: a spec still in the old form fails the spec's validation (R299).
   <!-- ail id: R283; sdd.from: UC*, G8, A4; sdd.decided-by: cyber-sdd#289 {Q67, O185, Q115, O290, J317, J343, Q125, O315, J354, J355, J359, J362, J363, Q120, O304, Q121, O307, Q126, O317, J372, J373, Q116, O292, Q135, O338}; sdd.serves: R199 -->
 - R299 (induced) The validation of a spec that still holds a statement in the old form, such as one in a repository the migration did not run over (N9), names each such line and says it is in the old form, the form that wrote a statement's sources after its state inside the parenthesis (`- <ID> (<state>, <sources>) <text>`).
-  <!-- ail id: R299; sdd.from: src/spec/statement.ts, UC*, G8, A4; sdd.decided-by: cyber-sdd#289 {J329, J338}; sdd.serves: R283 -->
+  <!-- ail id: R299; sdd.from: UC*, G8, A4, statement; sdd.decided-by: cyber-sdd#289 {J329, J338}; sdd.serves: R283 -->
 - R284 (directed) Each spec
   file that holds a statement is opted in to the annotation language. A file with front matter is opted in by `metadata.ail: "1.0"` in its front matter. A file without front matter is opted in by `<!-- ail 1.0 -->` before its first heading.
   <!-- ail id: R284; sdd.from: UC*, G8, A4; sdd.decided-by: cyber-sdd#289 {Q68, O188, Q63, O176, J351, Q133, O334}; sdd.serves: R199 -->
@@ -711,7 +727,7 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
 - R287 (directed) `sdd.from` holds only the origins a statement cites, where its words came from: the IDs of statements and other spec items, commits, files, URLs, and findings and issues or pull requests that are not decisions; the decisions it rests on, including those that revised or confirmed it, and `Council <date>`, go in `sdd.decided-by`, an issue or pull request through a `sources:` key, not in `sdd.from` (spec-integrity G21, R501, R502). Quotes, other dates, history, and free phrases are not in the annotation: they are in the statement's record entry (R292), which holds the whole old parenthesis. That a statement replaces or revises another is history, in its record entry, and the ID of the statement it replaces or revises is not an item of its `sdd.from`; how the migration reads each old source is [`src/spec/migrate.spec.md`](../../src/spec/migrate.spec.md)'s.
   <!-- ail id: R287; sdd.from: UC*, G8, A4; sdd.decided-by: cyber-sdd#289 {Q71, P24, Q72, O197, Q89, O222, Q96, O243, Q99, O252, J272, Q102, O258, Q103, O261, Q109, O273, Q110, O276, Q113, O285, Q114, O288, J294, J300, Q116, O292, J327, J333, J335, Q125, O315, J364, J374}, cyber-sdd#304 F42, Council 2026-12-20; sdd.serves: R280 -->
 - R295 (directed) Every item of `sdd.from` and of `sdd.serves` resolves to what it names: a statement ID (a list identifier, spec-integrity R532) written bare to an item of the citing spec, as spec-integrity R437 says; such an ID qualified by a file to an item there: a key followed by `#`, the key one that the citing file's `implements:` or `imports:` record declares, to that item of the file the key names (spec-integrity R445), or, when the key's entry, in any of the file's records, is a URL, to an item checked by its form alone (spec-integrity R514), or a path followed by `#`, read from the citing file's folder when it begins `./` or `../` (spec-integrity R435), from the home folder when it begins `~/` (spec-integrity R500), and otherwise from the skill root inside a skill and from the citing file's folder outside one (spec-integrity R499), a path read from the citing file's folder or the skill root that leaves the project resolving to nothing (spec-integrity R517); any such qualifier followed by `#` and a braced group of IDs and ranges, to each of them in that file, the qualifier qualifying nothing outside the braces (spec-integrity R481); a range when both its ends resolve and agree in prefix, in level, and at an extension level in their use case, covering the IDs at the level of its ends (spec-integrity R490), and a wildcard such as `UC*`, a placeholder for the child spec a criterion is applied to, by its form where V5 allows it, in a parent whose family holds a use case, expanded to no list of IDs and holding no edge in the graph (spec-integrity R530); a key alone that the citing file's `implements:` or `imports:` declares, to the whole file its entry names (spec-integrity R528); and a path with no `#`, read the same way, to the file it names. A URL, and in `sdd.from` a commit that is no key the citing file's `implements:` or `imports:` declares (spec-integrity R528), are recognized by their form before any rule of a path reads them, as an ID or a range is though it holds a `.` (spec-integrity R499), and checked by that form, with nothing fetched (spec-integrity R510), so a commit a squash merge leaves unreachable still resolves. A decision or a finding, an issue or pull request reference, and `Council <date>` are no items of these lists: they go in `sdd.decided-by`, checked by their shape (spec-integrity R501, R502). An item that does not resolve fails the spec's validation on every write, and the check command of [spec integrity](spec-integrity/README.md) (G19) resolves it on the design specs and on the functional specs (`*.spec.md`) alike.
-  <!-- ail id: R295; sdd.from: UC*, G8, A4; sdd.decided-by: cyber-sdd#289 {Q153, O379, Q146, O364, Q150, Q113, O285, J280, J298, J313, J332, J339, Q124, O313, J376, Q319, Q331, Q332, O603, Q335, O608, Q353, O643, Q372, O682, Q363, O680, Q388, O715, Q385, O706, Q396, O744, Q405, O753, Q404, O757, Q397, O734, Q417, O780, Q419, O786, Q424, O803, Q432, O816, Q429, O811, Q444, O846, Q452, O866, F300, F302}, Council 2026-12-19, cyber-sdd#304 {Q3, O7, Q5, O18, F34}; sdd.serves: R287, R3, G19 -->
+  <!-- ail id: R295; sdd.from: UC*, G8, A4; sdd.decided-by: cyber-sdd#289 {Q153, O379, Q146, O364, Q150, Q113, O285, J280, J298, J313, J332, J339, Q124, O313, J376, Q319, Q331, Q332, O603, Q335, O608, Q353, O643, Q372, O682, Q363, O680, Q388, O715, Q385, O706, Q396, O744, Q405, O753, Q404, O757, Q397, O734, Q417, O780, Q419, O786, Q424, O803, Q432, O816, Q429, O811, Q444, O846, Q452, O866, F300, F302}, Council 2026-12-19, cyber-sdd#304 {Q3, O7, Q5, O18, F34}; sdd.serves: R287, R3, spec-integrity#G19 -->
 - R288 (directed) A reason written after a colon inside the parenthesis of an assumed or induced statement in the old form goes to its own key, `sdd.why`, not
   to `sdd.from`, a `was:` trail aside, which is in the record entry only. How the migration finds the reason is [`src/spec/migrate.spec.md`](../../src/spec/migrate.spec.md)'s. On any other state, the text after a colon, and any `was:` trail, is in the record entry only.
   <!-- ail id: R288; sdd.from: UC*, G8, A4; sdd.decided-by: cyber-sdd#289 {Q73, O202, Q89, O222, Q125, O315, J364}; sdd.serves: R280 -->
@@ -807,30 +823,30 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
 - R196 (directed) Each verdict row records what its inputs were when it
   was written, so that once any of them has changed the row is read as stale, never as passing, except as R215 says,
   and is recomputed; how the inputs are recorded is [`src/verdicts/hash.spec.md`](../../src/verdicts/hash.spec.md)'s.
-  <!-- ail id: R196; sdd.from: ../../.research/deterministic-extraction/evidence.md F2, UC*, G6, K9; sdd.decided-by: cyber-sdd#289 {Q135, O338}, Council 2026-12-03 {Q135, D11}; sdd.serves: R58 -->
+  <!-- ail id: R196; sdd.from: UC*, G6, K9, evidence#F2; sdd.decided-by: cyber-sdd#289 {Q135, O338}, Council 2026-12-03 {Q135, D11}; sdd.serves: R58 -->
 - R197 (directed) "Base" has three names, one for each of three
   commits: the change base is the last commit the work shares with trunk; the spec revision is the commit at which the spec
   last changed; the checkpoint commit is the commit a saved checkpoint records. A statement says which it means.
-  <!-- ail id: R197; sdd.from: ../../.research/deterministic-extraction/evidence.md F3, Q135 D12, UC1.8, G6; sdd.decided-by: cyber-sdd#289 {Q135, O338}; sdd.serves: R13 -->
+  <!-- ail id: R197; sdd.from: Q135 D12, UC1.8, G6, evidence#F3; sdd.decided-by: cyber-sdd#289 {Q135, O338}; sdd.serves: R13 -->
 - R198 (directed) A commit that revises a spec records in itself
   which spec and which statements it revised, in a form a script reads without judgment; the form is the one the
   evidence names.
-  <!-- ail id: R198; sdd.from: ../../.research/deterministic-extraction/evidence.md F4, Q135 D13, UC*, G6, K9; sdd.decided-by: cyber-sdd#289 {Q135, O338}; sdd.serves: R196 -->
+  <!-- ail id: R198; sdd.from: Q135 D13, UC*, G6, K9, evidence#F4; sdd.decided-by: cyber-sdd#289 {Q135, O338}; sdd.serves: R196 -->
 - R201 (directed) A verdict rule or command
   gives the same result for the same input whichever skill calls it.
-  <!-- ail id: R201; sdd.from: ../../.research/deterministic-extraction/evidence.md F10, Q135 D16, UC*, G6, K9; sdd.decided-by: cyber-sdd#289 {Q135, O338}; sdd.serves: R184 -->
+  <!-- ail id: R201; sdd.from: Q135 D16, UC*, G6, K9, evidence#F10; sdd.decided-by: cyber-sdd#289 {Q135, O338}; sdd.serves: R184 -->
 - R202 (directed) Each
   controller, `spec-controller` included, runs the verdict rules and commands it calls, the ones that record verdicts among them, itself,
   without calling another skill or controller; how they ship with it is
   [`skills/skills.spec.md`](../../skills/skills.spec.md) R11.
-  <!-- ail id: R202; sdd.from: ../../.research/deterministic-extraction/evidence.md F11, Q135 D17, UC*, G6, K9; sdd.decided-by: cyber-sdd#289 {Q135, O338}; sdd.serves: R184, R201 -->
+  <!-- ail id: R202; sdd.from: Q135 D17, UC*, G6, K9, evidence#F11; sdd.decided-by: cyber-sdd#289 {Q135, O338}; sdd.serves: R184, R201 -->
 - R203 (directed) A `flaky` base verdict is not already
   failing. The reruns R172 sets decide, run on the change's state at the gate: a criterion that fails on every rerun is
   charged to the change, and one whose reruns both pass and fail stays `flaky`, which does not pass the gate (R172).
-  <!-- ail id: R203; sdd.from: ../../.research/deterministic-extraction/evidence.md F9, UC1.8, G6; sdd.decided-by: cyber-sdd#289 {Q135, O338}, Council 2026-12-03 {Q154, O168}; sdd.serves: R13, R172, R176 -->
+  <!-- ail id: R203; sdd.from: UC1.8, G6, evidence#F9; sdd.decided-by: cyber-sdd#289 {Q135, O338}, Council 2026-12-03 {Q154, O168}; sdd.serves: R13, R172, R176 -->
 - R210 (directed) A `known-issue` or `declined` base
   verdict counts as already failing, since the Council already accepted that failure. `flaky` is the exception (R203).
-  <!-- ail id: R210; sdd.from: ../../.research/deterministic-extraction/evidence.md F9; sdd.decided-by: cyber-sdd#289 {Q135, O338}, Council 2026-12-03 {Q157, O175}; sdd.serves: R13, R176, R203 -->
+  <!-- ail id: R210; sdd.from: evidence#F9; sdd.decided-by: cyber-sdd#289 {Q135, O338}, Council 2026-12-03 {Q157, O175}; sdd.serves: R13, R176, R203 -->
 - R215 (directed) A `declined` or `known-issue` row stands, that is, is
   not made stale, until its criterion's own statement changes; a `known-issue` row also ends when its check passes
   again (R182). A change to the criterion's code, to its check (a test or an eval), or to
@@ -863,7 +879,7 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   states and the moves between them. For a decision table the coverage unit is a row, and for a state list a move
   between two states; a test cites that unit as R169 says, and "edge" in R169, R190, and R254 reads as that unit. The design spec
   keeps its own graph.
-  <!-- ail id: R168; sdd.from: `src/edges/uncovered-edges.spec.md` E2; sdd.decided-by: Council 2026-11-30 P34; sdd.serves: R167 -->
+  <!-- ail id: R168; sdd.from: uncovered-edges#E2; sdd.decided-by: Council 2026-11-30 P34; sdd.serves: R167 -->
 - R169 (directed) Each test or eval case names the graph edge it covers,
   and the functional spec the edge belongs to where its place does not already name it, in the one form the edge
   check's functional spec ([`src/edges/uncovered-edges.spec.md`](../../src/edges/uncovered-edges.spec.md)) gives. The
@@ -929,7 +945,7 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
 - R195 (directed) The key that joins a design criterion to its
   realization, its citations, and its verdicts is the citation ID: stable, unique to one criterion of one spec, and
   never free text. Its form is [`src/realization/select.spec.md`](../../src/realization/select.spec.md)'s (E1).
-  <!-- ail id: R195; sdd.from: ../../.research/deterministic-extraction/evidence.md F1, UC*, G6, K9; sdd.decided-by: cyber-sdd#289 {Q135, O338}, Council 2026-12-03 {Q135, D10}; sdd.serves: R192 -->
+  <!-- ail id: R195; sdd.from: UC*, G6, K9, evidence#F1; sdd.decided-by: cyber-sdd#289 {Q135, O338}, Council 2026-12-03 {Q135, D10}; sdd.serves: R192 -->
 - R208 (directed)
   The Oracle's once-per-collaboration judgment (R189), which stands until one of its inputs changes (R191, R196), is the coverage mark.
   When it finds a collaboration thin, unable to carry out its design criterion, `code-controller` returns that criterion as
@@ -999,7 +1015,7 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
 - R251 (approved) When a judge fails a piece, the producer remediates by four rules: it substantiates each finding or marks it `contested` (R274); it names the rule and sweeps for other instances of it; it re-derives the fix from the rule; and it stops on a regression (R274). A finding still failing at R258's cap goes to the Council as R258 says.
   <!-- ail id: R251; sdd.from: UC14; sdd.decided-by: Council 2026-12-13 P7; sdd.serves: R246, R54, R258 -->
 - R274 (assumed) A finding the producer marks `contested` goes to the Council with the producer's evidence, and it still blocks the gate until the Council rules on it. A regression is a check that passed in the prior round and fails after the fix; when the producer stops on one, the finding goes to the Council with the failing lines, as R258 says.
-  <!-- ail id: R274; sdd.from: R251, R258, skills/code-controller/references/judge.md, UC14.2, G13 -->
+  <!-- ail id: R274; sdd.from: R251, R258, UC14.2, G13, judge -->
 - R252 (assumed) R250's acceptance applies to a check the spec judge grades, written in the design spec instead of a functional spec, and the spec judge reads it as part of its bar. It is assumed.
   <!-- ail id: R252; sdd.from: R250, UC14; sdd.decided-by: Council 2026-12-13 P6 -->
 - R253 (induced) The impl-judge's grade of a piece is a verdict (R69), not findings alone: a row that passes or fails the piece, given by a judge (K16) and recorded with its model (R249). It is recorded in the piece's own verdict record and keyed to the piece, not to a criterion ID, since verdict rows of the design spec are keyed to criterion IDs; the key's form is `code-controller`'s functional spec's. The spec judge's output stays findings, not a verdict (R247).
@@ -1181,7 +1197,7 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   a layer of a reference that cannot be read is passed over, the next layer that loads answers, and the plugin's
   bundled default answers last; when the load itself cannot run, the skill that needs the reference reads its bundled
   default. A loaded `sdd.controllers` that names a skill not installed is R260's.
-  <!-- ail id: R259; sdd.from: UC15.5, G14, https://github.com/cyber-uni/cyber-agentkit/blob/main/packages/cyber-agentkit/.agents/spec/reference/resolve/README.md, https://github.com/cyber-uni/cyber-agentkit/blob/main/packages/cyber-agentkit/skills/reference/references/load.md, skills/implement-workflow/SKILL.md, skills/sdd/SKILL.md, skills/code-controller/SKILL.md -->
+  <!-- ail id: R259; sdd.from: UC15.5, G14, https://github.com/cyber-uni/cyber-agentkit/blob/main/packages/cyber-agentkit/.agents/spec/reference/resolve/README.md, https://github.com/cyber-uni/cyber-agentkit/blob/main/packages/cyber-agentkit/skills/reference/references/load.md, implement-workflow-2, sdd-2, code-controller -->
 - R260 (assumed) when `sdd.controllers` names a skill that is not installed, the workflow calls
   none of its controllers, not even those whose names resolve, and records no verdict, and the Council is told which
   name did not resolve.
@@ -1189,16 +1205,16 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
 - R261 (induced) a
   `flakyReruns` value outside R172's bound is never used: setting it writes nothing and returns the reason, and a
   layer whose file holds it is passed over, so the next layer that sets a valid value answers.
-  <!-- ail id: R261; sdd.from: UC15.7, G14, R172, R175, `src/verdicts/config.spec.md` UC1, `src/verdicts/config.spec.md` UC2.1 -->
+  <!-- ail id: R261; sdd.from: UC15.7, G14, R172, R175, config#{UC1, UC2.1} -->
 - R263 (induced) `sdd.delegation` is a reference setting (R175), shared by every skill of the plugin, that says for each kind of
   work whether it runs in the session or on a subagent, and on which model. Its default keeps talking with the Council
   and assigning approved and directed states in the session; calls a controller as R243 says; writes a spec's middle,
   builds, and induces on a subagent on a mid-tier model; and judges an eval on a subagent with no context from the
   session, on the session's model.
-  <!-- ail id: R263; sdd.from: skills/sdd/SKILL.md, skills/sdd/references/sdd.delegation.default.md, UC15, G14; sdd.serves: R243 -->
+  <!-- ail id: R263; sdd.from: UC15, G14, sdd-2, sdd-delegation-default; sdd.serves: R243 -->
 - R264 (approved) No method reference names how `AGENTS.md`, subagents,
   or commands are built, and none stands in for one: the Builder builds them with no method reference.
-  <!-- ail id: R264; sdd.from: skills/code-controller/SKILL.md, R240, UC15, G14; sdd.decided-by: Council 2026-12-14 {Q24, O61} -->
+  <!-- ail id: R264; sdd.from: R240, UC15, G14, code-controller; sdd.decided-by: Council 2026-12-14 {Q24, O61} -->
 
 #### Sets no workflow owns, and persisted sets
 
@@ -1365,7 +1381,7 @@ and read as [Use cases](#use-cases) says. Their realization is [realization.md](
   <!-- ail id: R30; sdd.from: UC4, G4 -->
 - R31 (induced) after a feature is deprecated, a later agent
   reading the feature's spec can tell that the feature is going.
-  <!-- ail id: R31; sdd.from: UC4, G8, skills/sdd/references/deprecate.md -->
+  <!-- ail id: R31; sdd.from: UC4, G8, deprecate -->
 - R32 (induced) when the replacement the Council names for a deprecated feature does not exist, the
   Council is asked whether to create it first or deprecate without it.
   <!-- ail id: R32; sdd.from: UC4.1 -->

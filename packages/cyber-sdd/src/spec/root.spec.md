@@ -3,6 +3,8 @@ implements:
   - ../../.agents/spec/spec-integrity/README.md
 tests:
   - root.test.ts
+imports:
+  root: ./root.ts
 metadata:
   ail: "1.0"
 ---
@@ -12,7 +14,7 @@ metadata:
 The functional spec of the default project of the `rules.mjs` commands that read or change the spec set (spec-integrity R385, R327, R342), with its code in `src/spec/root.ts` and its criteria in its vitest tests. A command run with no folder works on the package that holds the `.agents/spec/` folder, the project of R385, and never on the working directory as such, which from a repository root reached the checkouts under `.claude/worktrees/` (F98).
 
 - A1 (induced) the `rules.mjs` commands of the `spec-controller` skill's script, which work on one project (spec-integrity R342).
-  <!-- ail id: A1; sdd.from: src/spec/root.ts, ../../.agents/spec/spec-integrity/README.md#R385 -->
+  <!-- ail id: A1; sdd.from: ../../.agents/spec/spec-integrity/README.md#R385, root -->
 
 ## Use cases
 
@@ -48,6 +50,6 @@ flowchart TD
 - E4 (induced) when no folder at, above, or below the working directory holds `.agents/spec/`, the default is refused and says that no project is there.
   <!-- ail id: E4; sdd.from: ../../.agents/spec/spec-integrity/README.md#R385 -->
 - E5 (induced) `rules.mjs check-spec` with no folder reads the default project, not the working directory: run from a repository root it checks the package that holds `.agents/spec/` and none of the checkouts under `.claude/worktrees/`, and the same for `create` and `read`.
-  <!-- ail id: E5; sdd.from: ../../.agents/spec/spec-integrity/README.md#R327, ../../.agents/spec/spec-integrity/README.md#R342 -->
+  <!-- ail id: E5; sdd.from: ../../.agents/spec/spec-integrity/README.md#{R327, R342} -->
 - E6 (induced) the folders of other checkouts, `.claude/worktrees/` and any folder that holds a `.git` file, a linked git worktree, are never entered when the default is found and never read as spec files of a project.
-  <!-- ail id: E6; sdd.from: ../../.agents/spec/spec-integrity/README.md#R385, ../../.agents/spec/spec-integrity/README.md#R327 -->
+  <!-- ail id: E6; sdd.from: ../../.agents/spec/spec-integrity/README.md#{R385, R327} -->

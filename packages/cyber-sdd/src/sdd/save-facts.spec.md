@@ -5,6 +5,13 @@ implements:
   - ../../skills/sdd/sdd.spec.md
 tests:
   - save-facts.test.ts
+imports:
+  save-facts: ./save-facts.ts
+  sdd: ../../skills/sdd/sdd.spec.md
+  session: ../../.agents/spec/session/README.md
+  project-spec: ../../.agents/spec/README.md
+  read: ../verdicts/read.spec.md
+  resume: ../../skills/sdd/references/resume.md
 metadata:
   ail: "1.0"
 ---
@@ -21,7 +28,7 @@ Council stay with the session.
 
 - A1 (induced) `sdd`, the entry point, which reads these facts for `save` before it writes the checkpoint, and for `resume` before it
   continues.
-  <!-- ail id: A1; sdd.from: src/sdd/save-facts.ts -->
+  <!-- ail id: A1; sdd.from: save-facts -->
 
 ## Use cases
 
@@ -36,9 +43,9 @@ Council stay with the session.
 - **serves:** session#R41, session#R43, session#R51
 - **Extensions:**
   - UC1.1 (induced) The feature has no spec: its statements and known issues are empty, and `spec-controller` is null.
-    <!-- ail id: UC1.1; sdd.from: src/sdd/save-facts.ts -->
+    <!-- ail id: UC1.1; sdd.from: save-facts -->
   - UC1.2 (induced) HEAD is detached: the branch is null, and nothing is unpushed.
-    <!-- ail id: UC1.2; sdd.from: src/sdd/save-facts.ts -->
+    <!-- ail id: UC1.2; sdd.from: save-facts -->
 
 ## Decision graph
 
@@ -57,11 +64,11 @@ flowchart TD
 
 - E1 (induced) the branch checked out and HEAD's commit are given, so
   the checkpoint names the commit the work stood at; a detached HEAD has no branch.
-  <!-- ail id: E1; sdd.from: sdd.spec.md E83, .agents/spec/session/README.md R41 -->
+  <!-- ail id: E1; sdd.from: sdd#E83, session#R41 -->
 - E2 (induced) the uncommitted changes are the files `git status`
   lists, tracked or untracked and not ignored, each staged, unstaged, or both, or untracked; with none, the count is 0,
   which is the checkpoint's "nothing is uncommitted".
-  <!-- ail id: E2; sdd.from: sdd.spec.md E76, sdd.spec.md E77, sdd.spec.md E81, .agents/spec/session/README.md R43 -->
+  <!-- ail id: E2; sdd.from: sdd#{E76, E77, E81}, session#R43 -->
 - E3 (assumed) the commits of the branch that its upstream branch lacks are listed, so a later session on another
   machine knows what is not pushed; a branch with no upstream, or a detached HEAD, reports `upstream: null` and no
   unpushed commits.
@@ -69,14 +76,14 @@ flowchart TD
 - E4 (induced) the other checkouts that have the named branch checked out
   are listed by path, from the repository's worktrees; the checkout the rule runs in is not one of them, and the
   branch named is the checked-out one unless `--branch` names another, as a resume names the saved work's.
-  <!-- ail id: E4; sdd.from: sdd.spec.md E85, .agents/spec/session/README.md R51 -->
+  <!-- ail id: E4; sdd.from: sdd#E85, session#R51 -->
 - E5 (induced) each statement of the feature's design spec is listed with its state, as settled when approved or directed and as unsettled when
   tentative, induced, or assumed, as `facts` reads them.
-  <!-- ail id: E5; sdd.from: sdd.spec.md E87, parent K7, .agents/spec/session/README.md R41 -->
+  <!-- ail id: E5; sdd.from: sdd#E87, project-spec#K7, session#R41 -->
 - E6 (induced) the known issues are those of `known-issues` over the
   verdict records in the feature's spec folder and in the folder of each functional spec its realization cites (the
   Council's reasons included); a folder that does not exist is left out, and the folders read are listed.
-  <!-- ail id: E6; sdd.from: `read.spec.md` E5 to E8, skills/sdd/references/resume.md -->
+  <!-- ail id: E6; sdd.from: read#{E5..E8}, resume -->
 - E7 (assumed) a feature with no design spec has `spec: null`, no statements, and no known issues; the git facts are
   still given.
   <!-- ail id: E7 -->

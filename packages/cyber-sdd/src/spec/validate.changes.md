@@ -6,9 +6,13 @@ The record of the statements of `validate.spec.md` (parent R292).
 
 Record before 2026-12-18: (induced, from `validate.ts`)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from validate; removed sdd.from src/spec/validate.ts; imports entry validate.
+
 ## A2
 
 Record before 2026-12-18: (induced, from `validate.ts`)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from validate; removed sdd.from src/spec/validate.ts.
 
 ## E1
 
@@ -146,11 +150,15 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 
 Record before 2026-12-18: (induced, from parent R199, R280, `ids.spec.md` E9)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R199; added sdd.from project-spec#R280; added sdd.from ids#E9; removed sdd.from parent R199; removed sdd.from parent R280; removed sdd.from `ids.spec.md` E9; imports entry project-spec; imports entry ids.
+
 ## E30
 
 Record before 2026-12-18: (assumed, from cyber-sdd#289 Q67 O185, parent R283)
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q67 O185; added sdd.decided-by cyber-sdd#289 Q67; added sdd.decided-by cyber-sdd#289 O185.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R283; removed sdd.from parent R283.
 
 ## E31
 
@@ -158,11 +166,15 @@ Record before 2026-12-18: (directed, the Council 2026-12-17, cyber-sdd#289 Q89 O
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q89 O222; added sdd.decided-by cyber-sdd#289 Q89; added sdd.decided-by cyber-sdd#289 O222.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R292; removed sdd.from parent R292.
+
 ## E32
 
 Record before 2026-12-18: (directed, the Council 2026-12-17, cyber-sdd#289 Q89 O222, parent R292, revised by the agent, cyber-sdd#289 round 7 J268)
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q89 O222; removed sdd.from cyber-sdd#289 J268; added sdd.decided-by cyber-sdd#289 Q89; added sdd.decided-by cyber-sdd#289 O222; added sdd.decided-by cyber-sdd#289 J268.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R292; removed sdd.from parent R292.
 
 ## E33
 
@@ -170,15 +182,21 @@ Record before 2026-12-18: (directed, the Council 2026-12-18, cyber-sdd#289 Q113 
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q113 O285; added sdd.decided-by cyber-sdd#289 Q113; added sdd.decided-by cyber-sdd#289 O285.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R295; removed sdd.from parent R295.
+
 ## E34
 
 Source: spec-integrity R341, R435, R445 (approved by the Council), unit 1 of its build: the resolver reads the keyed reference model, additively. Induced from `src/spec/validate.ts`, with its test `E34`.
 
 The reference lists were formatted through the command (src/spec/validate.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R341 was gathered into ../../.agents/spec/spec-integrity/README.md#{R341, R435, R445}; sdd.from ../../.agents/spec/spec-integrity/README.md#R435 was gathered into ../../.agents/spec/spec-integrity/README.md#{R341, R435, R445}; sdd.from ../../.agents/spec/spec-integrity/README.md#R445 was gathered into ../../.agents/spec/spec-integrity/README.md#{R341, R435, R445}.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from validate; removed sdd.from src/spec/validate.ts.
+
 ## E35
 
 Source: spec-integrity R501, R508 (approved by the Council), unit 3 of its build: V2 checks each `sdd.decided-by` item through the shared resolver with the `decided-by` reading. Induced from `src/spec/validate.ts`, with its test `E35`.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from validate; removed sdd.from src/spec/validate.ts.
 
 ## E36
 
@@ -186,18 +204,26 @@ Source: spec-integrity R446, R503, R504, R507, R509 (approved by the Council), u
 
 The reference lists were formatted through the command (src/spec/validate.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R446 was gathered into ../../.agents/spec/spec-integrity/README.md#{R446, R503, R504, R507, R509}; sdd.from ../../.agents/spec/spec-integrity/README.md#R503 was gathered into ../../.agents/spec/spec-integrity/README.md#{R446, R503, R504, R507, R509}; sdd.from ../../.agents/spec/spec-integrity/README.md#R504 was gathered into ../../.agents/spec/spec-integrity/README.md#{R446, R503, R504, R507, R509}; sdd.from ../../.agents/spec/spec-integrity/README.md#R507 was gathered into ../../.agents/spec/spec-integrity/README.md#{R446, R503, R504, R507, R509}; sdd.from ../../.agents/spec/spec-integrity/README.md#R509 was gathered into ../../.agents/spec/spec-integrity/README.md#{R446, R503, R504, R507, R509}.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from validate; removed sdd.from src/spec/validate.ts.
+
 ## E37
 
 Source: spec-integrity R328, R329, R330, R374 (approved by the Council), unit 4 of its build: the whole-project check. Induced from `src/spec/validate.ts`, with its test `E37`.
 
 The reference lists were formatted through the command (src/spec/validate.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R328 was gathered into ../../.agents/spec/spec-integrity/README.md#{R328, R329, R330, R374}; sdd.from ../../.agents/spec/spec-integrity/README.md#R329 was gathered into ../../.agents/spec/spec-integrity/README.md#{R328, R329, R330, R374}; sdd.from ../../.agents/spec/spec-integrity/README.md#R330 was gathered into ../../.agents/spec/spec-integrity/README.md#{R328, R329, R330, R374}; sdd.from ../../.agents/spec/spec-integrity/README.md#R374 was gathered into ../../.agents/spec/spec-integrity/README.md#{R328, R329, R330, R374}.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from validate; removed sdd.from src/spec/validate.ts.
+
 ## E38
 
 Source: spec-integrity R413 (approved by the Council), unit 4 of its build: the whole-project check. Induced from `src/spec/validate.ts`, with its test `E38`.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from validate; removed sdd.from src/spec/validate.ts.
 
 ## E39
 
 Source: spec-integrity R331, R400, R341 (approved by the Council), unit 6 of its build. Induced from `src/spec/validate.ts`, with its test `E39`.
 
 The reference lists were formatted through the command (src/spec/validate.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R331 was gathered into ../../.agents/spec/spec-integrity/README.md#{R331, R400, R341}; sdd.from ../../.agents/spec/spec-integrity/README.md#R400 was gathered into ../../.agents/spec/spec-integrity/README.md#{R331, R400, R341}; sdd.from ../../.agents/spec/spec-integrity/README.md#R341 was gathered into ../../.agents/spec/spec-integrity/README.md#{R331, R400, R341}.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from validate; removed sdd.from src/spec/validate.ts.

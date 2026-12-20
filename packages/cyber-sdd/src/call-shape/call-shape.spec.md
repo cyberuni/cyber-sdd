@@ -4,6 +4,8 @@ implements:
   - ../../skills/skills.spec.md
 tests:
   - call-shape.test.ts
+imports:
+  project-spec: ../../.agents/spec/README.md
 metadata:
   ail: "1.0"
 ---
@@ -22,7 +24,7 @@ with the Oracle.
 
 - A1 (assumed) The repository's `verify`, which fails a change that uses `implement` with a
   controller's call shape in the package's skills and specs.
-  <!-- ail id: A1; sdd.from: parent R223 -->
+  <!-- ail id: A1; sdd.from: project-spec#R223 -->
 
 ## Use cases
 
@@ -58,15 +60,15 @@ flowchart TD
 
 - E1 (assumed) a line holding the workflow's name, backticked or not, or with the plugin
   prefix `sdd:`, in the possessive and followed by `Write`, `Ask`, or `Reconcile`, is flagged.
-  <!-- ail id: E1; sdd.from: parent R223 -->
+  <!-- ail id: E1; sdd.from: project-spec#R223 -->
 - E2 (assumed) a
   backticked call text that starts `Write:`, `Ask:`, or `Reconcile:` and is sent to or on `implement` is flagged.
-  <!-- ail id: E2; sdd.from: parent R223 -->
+  <!-- ail id: E2; sdd.from: project-spec#R223 -->
 - E3 (assumed) a verb of calling (send, call, ask, in any tense) followed by `implement` and a call
   shape, with at most an article or `its` between them, is flagged.
-  <!-- ail id: E3; sdd.from: parent R223 -->
+  <!-- ail id: E3; sdd.from: project-spec#R223 -->
 - E4 (assumed) a call shape followed by `to` or `on` and the workflow's name is flagged.
-  <!-- ail id: E4; sdd.from: parent R223 -->
+  <!-- ail id: E4; sdd.from: project-spec#R223 -->
 - E5 (assumed) the shapes are capitalized names; the same words in lowercase are prose, so "a write of `implement`'s
   inputs" is not flagged.
   <!-- ail id: E5 -->

@@ -6,17 +6,25 @@ The record of the statements of `leftovers.spec.md` (parent R292).
 
 Record before 2026-12-18: (induced, from `leftovers.ts`)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from leftovers; removed sdd.from src/delete/leftovers.ts; imports entry leftovers.
+
 ## A2
 
 Record before 2026-12-18: (induced, from `leftovers.ts`)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from leftovers; removed sdd.from src/delete/leftovers.ts.
 
 ## UC1.1
 
 Record before 2026-12-18: (induced, from `leftovers.ts`)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from leftovers; removed sdd.from src/delete/leftovers.ts.
+
 ## E1
 
 Record before 2026-12-18: (induced, from implement-workflow.spec.md E74, parent R36)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from implement-workflow#E74; added sdd.from project-spec#R36; removed sdd.from implement-workflow.spec.md E74; removed sdd.from parent R36; imports entry implement-workflow; imports entry project-spec.
 
 ## E2
 
@@ -32,6 +40,8 @@ Revised at revision 3 of cyber-sdd#289 (the cold judge's findings at the second 
 
 Record before 2026-12-18: (induced, from implement-workflow.spec.md E17, parent R189)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from implement-workflow#E17; added sdd.from project-spec#R189; removed sdd.from implement-workflow.spec.md E17; removed sdd.from parent R189.
+
 ## E4
 
 Record before 2026-12-18: (assumed)
@@ -40,9 +50,13 @@ Record before 2026-12-18: (assumed)
 
 Record before 2026-12-18: (induced, from parent R35, delete.md C22)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R35; removed sdd.from parent R35.
+
 ## E6
 
 Record before 2026-12-18: (induced, from implement-workflow.spec.md E74, E75)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from implement-workflow#E74; added sdd.from implement-workflow#E75; removed sdd.from implement-workflow.spec.md E74; removed sdd.from implement-workflow.spec.md E75.
 
 ## E7
 

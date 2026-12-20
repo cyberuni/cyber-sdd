@@ -5,6 +5,7 @@ tests:
   - statement-update.test.ts
 imports:
   spec-integrity: ../../.agents/spec/spec-integrity/README.md
+  statement-update: ./statement-update.ts
 metadata:
   ail: "1.0"
 ---
@@ -14,7 +15,7 @@ metadata:
 The functional spec of the command that updates a statement (spec-integrity UC20, R310, R311, R312, R313, R314, R343, R348, R402, R471, R486, R492, R493, R512, R518, R519), with its code in `src/spec/statement-update.ts` and its criteria in its vitest tests. The agent names the statement and gives its new text, its new state, a reference or a decision to add, or one to remove; the command writes the line, the annotation, and a paragraph of the record entry through the write step (`write.ts`), which checks the set whole and writes it with the registry or refuses and writes nothing. It judges nothing the agent decides (N11, R343): it refuses only what the graph's rules refuse. References are written through keys by `refwrite.ts`. It is not the registry's update (`update.ts`).
 
 - A1 (induced) an agent that changes specs, `spec-controller` or `code-controller`, through `rules.mjs update` (spec-integrity A8).
-  <!-- ail id: A1; sdd.from: src/spec/statement-update.ts, ../../.agents/spec/spec-integrity/README.md#R310 -->
+  <!-- ail id: A1; sdd.from: ../../.agents/spec/spec-integrity/README.md#R310, statement-update -->
 
 ## Use cases
 

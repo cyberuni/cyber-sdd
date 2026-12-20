@@ -6,23 +6,33 @@ The record of the statements of `call-shape.spec.md` (parent R292).
 
 Record before 2026-12-18: (assumed, from parent R223)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R223; removed sdd.from parent R223; imports entry project-spec.
+
 ## E1
 
 Record before 2026-12-18: (assumed, from parent R223's example)
 
 Repaired by cyber-sdd#289 Q143 O357: restored the sources the migration dropped: parent R223.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R223; removed sdd.from parent R223.
+
 ## E2
 
 Record before 2026-12-18: (assumed, from parent R223 and the call texts of the workflows, which start with the shape and a colon)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R223; removed sdd.from parent R223.
 
 ## E3
 
 Record before 2026-12-18: (assumed, from parent R223)
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R223; removed sdd.from parent R223.
+
 ## E4
 
 Record before 2026-12-18: (assumed, from parent R223)
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R223; removed sdd.from parent R223.
 
 ## E5
 

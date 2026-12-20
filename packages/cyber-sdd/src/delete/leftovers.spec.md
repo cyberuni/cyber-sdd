@@ -5,6 +5,10 @@ implements:
   - ../../skills/code-controller/code-controller.spec.md
 tests:
   - leftovers.test.ts
+imports:
+  leftovers: ./leftovers.ts
+  implement-workflow: ../../skills/implement-workflow/implement-workflow.spec.md
+  project-spec: ../../.agents/spec/README.md
 metadata:
   ail: "1.0"
 ---
@@ -21,9 +25,9 @@ bare name is a real reference, stay with the controller that holds it.
 
 - A1 (induced) `implement`, which searches the specs, code, tests, and documents after the removal; it never opens a realization
   (E17), so it asks for those kinds only.
-  <!-- ail id: A1; sdd.from: src/delete/leftovers.ts -->
+  <!-- ail id: A1; sdd.from: leftovers -->
 - A2 (induced) `code`, which searches the realizations and verdict records after the removal.
-  <!-- ail id: A2; sdd.from: src/delete/leftovers.ts -->
+  <!-- ail id: A2; sdd.from: leftovers -->
 
 ## Use cases
 
@@ -39,7 +43,7 @@ bare name is a real reference, stay with the controller that holds it.
 - **serves:** parent#R36
 - **Extensions:**
   - UC1.1 (induced) A kind is not one of the six: a usage error (E3).
-    <!-- ail id: UC1.1; sdd.from: src/delete/leftovers.ts -->
+    <!-- ail id: UC1.1; sdd.from: leftovers -->
 
 ## Decision graph
 
@@ -62,7 +66,7 @@ flowchart TD
 - E1 (induced) a reference to a deleted feature is a reference
   to its spec, its implementation, or its tests, found in the project's specs, code, tests, realizations, and verdict
   records, and the search looks for the feature's name and its removed files.
-  <!-- ail id: E1; sdd.from: implement-workflow.spec.md E74, parent R36 -->
+  <!-- ail id: E1; sdd.from: implement-workflow#E74, project-spec#R36 -->
 - E2 (assumed) a file's kind is decided by its name and place: `realization.md`; `verdicts.md` or `*.verdicts.md`; a record file, as [record](../spec/record.spec.md) E4 names it, `changes.md` beside a design spec's `README.md` or `<name>.changes.md` beside a `<name>.spec.md`, which is history (parent R292), is not read and not reported, as a changelog is (E7); a project document such as `docs/changes.md` is not one and is read;
   a test under an `evals/`, `test/`, `tests/`, or `__tests__/` folder, named `*.test.*` or `*.spec.*` as code, or a
   `.feature`; a spec as `*.spec.md` or Markdown under `.agents/spec/` or `.agents/specs/`; another Markdown file a document; the rest code.
@@ -70,7 +74,7 @@ flowchart TD
 - E3 (induced) `implement` never opens a realization, so `--in` restricts the
   search to the kinds asked for, and a kind not asked for is not read and nothing of it is printed, not even a path.
   Without `--in`, every kind is searched. A kind that is not one of the six is a usage error.
-  <!-- ail id: E3; sdd.from: implement-workflow.spec.md E17, parent R189 -->
+  <!-- ail id: E3; sdd.from: implement-workflow#E17, project-spec#R189 -->
 - E4 (assumed) a line refers to the feature when it holds a citation `<feature>#R<n>`, the folder
   `.agents/spec/<feature>/`, the path of a removed file (written whole, or as a relative link or import that reaches it, with or without its
   extension), or the feature's name as a whole word (not part of a longer
@@ -79,11 +83,11 @@ flowchart TD
   <!-- ail id: E4 -->
 - E5 (induced) the feature's spec folder and the files the removal
   named are gone after the removal, so one that is still there is reported as `stillExists`.
-  <!-- ail id: E5; sdd.from: parent R35 -->
+  <!-- ail id: E5; sdd.from: project-spec#R35 -->
 - E6 (induced) with nothing remaining the rule says `clean` and exits 0, and the loop goes
   on; with any reference or path remaining it prints them all and exits 1, so the references go to their controllers and
   the search is repeated.
-  <!-- ail id: E6; sdd.from: implement-workflow.spec.md E74, implement-workflow.spec.md E75 -->
+  <!-- ail id: E6; sdd.from: implement-workflow#{E74, E75} -->
 - E7 (assumed) a changeset, a `CHANGELOG.md`, a path under `node_modules`, a file with a NUL byte or over 1 MB, and a
   file removed from the working tree while still in the index are not read: a changelog keeps the history of the
   feature by design.

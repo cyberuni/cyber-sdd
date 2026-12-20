@@ -1,3 +1,8 @@
+---
+metadata:
+  ail: "1.0"
+---
+
 # Conclusion: Deterministic Extraction
 
 ## Question

@@ -6,6 +6,8 @@ The record of the statements of `statement-update.spec.md` (spec-integrity unit 
 
 Source: the update command of the spec reference graph (spec-integrity UC20), built from the Council's order for a spec reference graph that every spec reference write goes through. Placement: the actor, induced from the callers the build adds.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from statement-update; removed sdd.from src/spec/statement-update.ts; imports entry statement-update.
+
 ## E1
 
 Source: spec-integrity R310, R343, R320 (in the states the design spec holds them), unit 7b of its build. Induced from `src/spec/statement-update.ts`, with its test `E1`.

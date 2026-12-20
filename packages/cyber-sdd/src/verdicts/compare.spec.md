@@ -4,6 +4,10 @@ implements:
   - ../../skills/implement-workflow/implement-workflow.spec.md
 tests:
   - compare.test.ts
+imports:
+  compare: ./compare.ts
+  implement-workflow: ../../skills/implement-workflow/implement-workflow.spec.md
+  project-spec: ../../.agents/spec/README.md
 metadata:
   ail: "1.0"
 ---
@@ -17,7 +21,7 @@ R30). Some steps put a verdict beside the one it had before: a deprecation leave
 nothing and runs no check.
 
 - A1 (induced) `implement-workflow`, which reports each criterion's verdict beside the one before, and treats a changed one as a failure.
-  <!-- ail id: A1; sdd.from: src/verdicts/compare.ts -->
+  <!-- ail id: A1; sdd.from: compare -->
 
 ## Use cases
 
@@ -35,7 +39,7 @@ nothing and runs no check.
 - **Extensions:**
   - UC1.1 (induced) A file does not exist, has no version at the revision, or holds a verdict word the format does not name: an
     error, and nothing is compared (E5).
-    <!-- ail id: UC1.1; sdd.from: src/verdicts/compare.ts -->
+    <!-- ail id: UC1.1; sdd.from: compare -->
 
 ## Decision graph
 
@@ -53,10 +57,10 @@ flowchart TD
 
 - E1 (induced) a criterion whose verdict is the same
   after as before is unchanged, and is reported beside the verdict before.
-  <!-- ail id: E1; sdd.from: implement-workflow.spec.md E64, parent R30 -->
+  <!-- ail id: E1; sdd.from: implement-workflow#E64, project-spec#R30 -->
 - E2 (induced) a criterion whose verdict is another word after than before has changed, which
   is a failure for a change that must leave verdicts as they were.
-  <!-- ail id: E2; sdd.from: implement-workflow.spec.md E65 -->
+  <!-- ail id: E2; sdd.from: implement-workflow#E65 -->
 - E3 (assumed) a changed verdict is `newly-failing` when it passed the gate before (parent K9) and does not now,
   `newly-holding` when it holds now and did not before, and `other` otherwise, so the report can say which way it
   moved; no spec statement names these words.
@@ -70,4 +74,4 @@ flowchart TD
   <!-- ail id: E5 -->
 - E6 (induced) the two records are the same only when no criterion changed, was added, or
   was removed.
-  <!-- ail id: E6; sdd.from: implement-workflow.spec.md E64, implement-workflow.spec.md E65 -->
+  <!-- ail id: E6; sdd.from: implement-workflow#{E64, E65} -->

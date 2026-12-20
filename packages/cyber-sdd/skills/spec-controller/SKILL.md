@@ -130,8 +130,8 @@ runs the same command later against the folder and its git history, not against 
   Extensions in that order, and its Extensions are `UCn.m` items or read `extensions: none, <why>`. When the spec has
   a Decision graph section, an Entry node bullet sits between Trigger and Entry points and names a node that exists
   in it.
-- V5 Every criterion cites a use case ID that exists; `UC*` is valid only in a parent, expands to every use case of
-  the parent and its children, and fails when none exists. When the spec has a Decision graph section, every edge ID a
+- V5 Every criterion cites a use case ID that exists; `UC*` stands for a use case of the child a criterion applies to,
+  is valid only in a parent, and fails when the family holds no use case. When the spec has a Decision graph section, every edge ID a
   criterion cites exists in it, and every outcome node in it is reached by an edge some criterion cites.
 - V6 No line of `README.md` matches `\b(TBD|TODO)\b|not (yet )?built`, in any case.
 - V7 No criterion names a source file, module, or internal function of the implementation, or pins an encoding (an

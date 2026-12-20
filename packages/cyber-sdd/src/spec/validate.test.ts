@@ -347,7 +347,7 @@ None.
 		put('archive/README.md', GOOD.replace('(UC1, E1)', '(UC5, E1)'))
 		expect(status(join(root, 'archive'), 'V5')?.status).toBe('pass')
 		put('empty/README.md', '# E\n\nOne.\n\n## Criteria\n\n- R1 x (UC*).\n')
-		expect(messages(join(root, 'empty'), 'V5')?.[0]).toContain('UC* expands to no use case')
+		expect(messages(join(root, 'empty'), 'V5')?.[0]).toContain('UC* stands for no use case')
 	})
 	it('E6: TBD, TODO, and not yet built fail, any case', () => {
 		expect(status(spec(), 'V6')?.status).toBe('pass')

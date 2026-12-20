@@ -560,7 +560,7 @@ function v5(s: Spec, fam: Spec[]): Check {
 				if (s.kind === 'child')
 					f.push({ line: it.line, message: `${leadingId(it.text)}: UC* is valid only in a parent` })
 				else if (![...known].some((k) => k.startsWith('UC')))
-					f.push({ line: it.line, message: `${leadingId(it.text)}: UC* expands to no use case` })
+					f.push({ line: it.line, message: `${leadingId(it.text)}: UC* stands for no use case: the family holds none` })
 			} else if (!known.has(u))
 				f.push({ line: it.line, message: `${leadingId(it.text)} cites ${u}, which does not exist` })
 		}

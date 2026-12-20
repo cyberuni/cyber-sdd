@@ -30,7 +30,7 @@ Generate one self-contained HTML page from the spec folder and its children. It 
 - each actor and goal, linked to the use cases that serve it;
 - each use case with its entry node and extensions, linked to the criteria that cite it;
 - the decision graph, rendered, with each edge linked to the criteria that cite it and each `open` node marked;
-- each criterion with its ID and its trace (use case and edge), linked both ways, with `UC*` expanded;
+- each criterion with its ID and its trace (use case and edge), linked both ways, with `UC*` shown as written;
 - the open questions, the Validate result, and, after step 3, each finding linked to the item it concerns.
 
 A spec is read as a web of IDs spread over files: a goal, its use case, the criteria that cite it, the edges they

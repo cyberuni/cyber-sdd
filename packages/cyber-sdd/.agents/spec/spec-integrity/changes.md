@@ -60,6 +60,22 @@ An agent revised, as a subagent, the paragraph under the title: the parent's ter
 
 Council 2026-12-19, cyber-sdd#289 F234, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." and cyber-sdd#289 F235, F238, F240, F242, F243, F245, and F247. An agent fixed, as a subagent, each in the statements whose entries name it: the root realization's key form in the parent and in implement (F234, recorded in their own records); the write form of a realization key and an Untraced line (F235, R472, UC24.17); a deterministic formatter (F238, R474..R478); ranges under a move and an update's removal (F240, UC20.12, UC25.13, R485, R486); a realization key as its whole section and the resolution of a bare ID in an edge's annotation (F242, R483, R484, UC24.16); a verdict row's `Inputs` cell as hash inputs, not references (F243, R480, after reading `src/verdicts/hash.spec.md`, whose cell lists `<path>@<hash>` inputs and goes stale when one changes); the test-name and recorded-beside cases of the bare-ID write form (F245, R472, UC24.17); and the bold `**serves:**` bullets of functional specs, which the parent's R286 quotes as `parent#R6`, left as they are with a design note in realization.md (F247). No Council question was raised for these.
 
+Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". Read as O715: every spec file may carry two keyed records, `implements:`, the files it implements, as a functional spec implements a design spec, and `imports:`, the files it names only to cite their items; the keys of both are cited `<key>#<ID>`, an `implements:` entry also being an import, and a key is unique across both records of one file (UC24.12, UC24.13, R445, R446). The design spec's `implementedBy:` record placed for cyber-sdd#289 Q363 O680 is dropped: who implements a design spec is read from the functional specs' `implements:`, which the registry can derive, and a design spec that cites a functional spec's item declares it in its `imports:`, which carries out O680's "import syntax to key them". A command that needs a key the citing file lacks adds an `imports:` entry and says so (R473). This supersedes O680's `implementedBy:` record, and the Council's earlier rename of `implementedBy` to `implemented-by` is moot. It also supersedes the wording of R446 and UC24.13 the Council approved on cyber-sdd#289 F244, "implements or cites by key": citing only now goes to `imports:`. Judge findings cyber-sdd#289 F259 and F260, on `implementedBy:`, dissolve with it; cyber-sdd#289 F255 is settled in R320 and R322, which name a key of the file's `implements:` or `imports:` record. cyber-sdd#289 Q378 is moot under this decision and nothing places it.
+
+Council 2026-12-19, cyber-sdd#289 Q389 O716: a design spec is named by its folder path rooted with `/`, as the root design spec is named `/#<ID>`. Read as O716: `/` means the project's tree of design specs, `.agents/spec/`, throughout, so `/billing#R7` names R7 of `.agents/spec/billing/` and `/billing/invoices#{R1..R4, R9}` items of its child, as `/#R12` names the root's (UC24.1, R337). It changes the write form (R472, UC24.17) and the read form (R337, UC24.1, UC24.4), and supersedes cyber-sdd#289 Q355's unrooted folder path, `a/b#UC1`, now `/a/b#UC1`. An agent chose, with the fewest changes, that the unrooted path and the last folder name alone stay valid on read while they name one design spec (UC24.20, R489, induced), as cyber-sdd#289 Q360's "short names need to be resolvable" kept them; it is put to the Council as cyber-sdd#289 Q390. This spec's own design spec items that illustrate the write form are rewritten rooted; its realization's Untraced lines, `spec-integrity#R<n>`, stay in the unrooted read form until a command rewrites them.
+
+Council 2026-12-19, cyber-sdd#289 Q385 O706: a range covers only the IDs at the level of its ends. Read as O706, on judge finding cyber-sdd#289 F252: `UC20..UC22` covers UC20, UC21, and UC22 and no `UC21.<m>`, `UC21.1..UC21.5` covers UC21.1 to UC21.5, and two items are next to each other only at the same level (UC24.21, R490, R475).
+
+Council 2026-12-19, cyber-sdd#289 Q386 O708, the Council's words: "O708 yes. But we probably need the same `to-be-removed` approach so that the agent can make the necessary adjustments." Read as O708 with the Council's addition, on judge finding cyber-sdd#289 F254: removing a spec file that another file's `implements:` or `imports:` names follows the to-be-removed approach of a statement's removal (cyber-sdd#289 Q305 O544, Q307 O547, `sdd.removing`): the first removal marks the file to be removed and names each entry and citer; the agent adjusts them; a second removal completes it and drops, in the same all-or-nothing change, each entry no `<key>#<ID>` uses, and it is refused while one still does (UC27.9, UC27.10, R494, R495). UC27.8 and R488, which dropped an `implementedBy:` entry, are removed with UC27.10 and R495 as their successors.
+
+Council 2026-12-19, cyber-sdd#289 Q387: the Council confirmed as approved that the old `#<ID>` root form no longer resolves and that a qualified range is written only inside braces. UC24.8, R414, UC24.18, and R481 already held that state; their entries record the confirmation.
+
+An agent removed, as a subagent, UC24.19 and R487, the design spec's `implementedBy:` record (cyber-sdd#289 Q388 O715), with UC24.12 and R445 as their successors, which now resolve a `<key>#<ID>` item through either record of any spec file; and UC27.8 and R488 (cyber-sdd#289 Q386 O708), with UC27.10 and R495 as their successors. Each citing statement's entry names the removal, and root R295 is revised in its own record.
+
+Judge round 15, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent fixed, as a subagent, each in the statements whose entries name it: cyber-sdd#289 F248 (R457's `/#<new ID>`); F249 (R474 and UC33's first clause limited to items that name the same statement or are written alike where no range covers the other, and a range covering only its own spec file's IDs, UC24.21, R490); F250 (an add or a remove matched by the same statement or the same range as written; an added item that covers a statement in common is refused, UC20.13, R492; a range removed that the list does not hold as written is refused, UC20.12, R486); F251 (a braced group's members count as items, R491, a group of one range keeping its braces); F253 (realization edge annotations rewritten on a move and a renumbering, R483, R370, R323); F256 (the write commands take reference forms and refuse an ambiguous bare ID, R493, UC20.14, UC21.16, UC22.10, UC25.14); F258 (UC24.8's "in a design spec's file, a realization key, or an Untraced line"); and F261 (R482's "the first such group in list order"). No Council question was raised for these.
+
+Agent choices, each the fewest-changes fit, put to the Council and not approved: cyber-sdd#289 Q390, whether the unrooted design spec path and the last folder name alone stay valid on read (O719 both stay valid, chosen, UC24.20, R489; O720 only the rooted form resolves, so UC24.14, R447, UC26.9, R439, UC26.10, UC30.12, and R449 could go and every unrooted reference, this realization's keys among them, is rewritten; O721 the unrooted full path stays and the last folder name alone goes); cyber-sdd#289 Q391, whether an `imports:` entry may name a file that is not a spec, as a research dossier's `evidence.md` (O722 spec files only, as `implements:`, chosen, UC32.5, R469; O723 any file whose items are cited); cyber-sdd#289 Q392, whether a spec file that no entry names, but whose statements are cited, is also marked to be removed (O724 no, UC27.2 and R383 refuse it as before, chosen; O725 yes, marked as UC27.9 marks a named file); cyber-sdd#289 Q393, what adding an ID that a range of the list covers does, as R3 to a list that holds `R1..R5` (O726 refused, naming the range, chosen, UC20.13, R492, as an overlapping range is; O727 said to be carried already, changing nothing, R348); cyber-sdd#289 Q394, how an entry moves from `imports:` to `implements:` while its key is in use, since a removal is refused while the key is used and an add is refused for a key already declared (O728 UC32 moves an entry between the records, keeping its key, chosen, UC32.8, R497; O729 no move, the agent rewrites each use, removes the entry, and adds it to the other record); and cyber-sdd#289 Q395, what else a spec file's mark to be removed does (O730 the check warns of it and a command refuses a new reference or entry to it, and the mark can be withdrawn, as for a marked statement, chosen, UC27.11, R496; O731 the check warns of it only).
+
 ## G17
 
 Council 2026-12-19, an agent placed this (induced) on "the graph needs to be complete".
@@ -135,6 +151,8 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q341 O617.
 Council 2026-12-19, cyber-sdd#289 Q372 O682, the Council's words: "Let's work on that syntax to eliminate any ambiguity." and "O682 grouped, import-style (Recommended)". Council 2026-12-19, cyber-sdd#289 Q363, the Council's own option O680: "relative path works, but it is probably better if we can use import syntax to key them. Because each feature would have a key field components or code that implements it. So it's worthwhile to keep such record at the top so that we can be more concise." An agent revised this, as a subagent: a qualifier covers the one ID after it or the braced group after it and nothing beyond, as `session#{R42, R43}`, replacing the carry-forward example `session#R42, R43`; a bare ID outside a group names an item of the citing file wherever it sits; a decision or issue item qualifies nothing (Q372 O682); and a design spec names an item of a functional spec by the key its `implementedBy:` declares, as a functional spec does through its `implements:` (Q363 O680).
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q372 O682 and Q363 O680.
+
+Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". Council 2026-12-19, cyber-sdd#289 Q389 O716: a design spec is named by its folder path rooted with `/`, as the root design spec is named `/#<ID>`. An agent revised this, as a subagent: a design spec is named by its folder path rooted with `/`, as `/session#R42`, and an item of another spec file by a key its `implements:` or `imports:` declares; the design spec's `implementedBy:` record of cyber-sdd#289 Q363 O680 is dropped. It stays approved.
 
 ## N11
 
@@ -286,6 +304,8 @@ Council 2026-12-19, cyber-sdd#289 F226, on the Council's instruction of 2026-12-
 
 Council 2026-12-19, cyber-sdd#289 F236, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised the Success, as a subagent: a reference the update adds goes into its list as R482 says; with no carry-forward (cyber-sdd#289 Q372 O682) where it sits changes nothing it or another item names. UC20.10 and UC20.11, its extensions on a bare ID that took or would take a qualifier from an item before it, are removed with no successor (cyber-sdd#289 Q372 O682).
 
+On cyber-sdd#289 F256, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: the Inputs name the statement as R493 says.
+
 ## UC20.1
 
 An agent placed this (induced), as a subagent, as a failure path of UC20.
@@ -295,6 +315,8 @@ An agent placed this (induced), as a subagent, as a failure path of UC20.
 An agent placed this (induced), as a subagent, as a failure path of UC20.
 
 Council 2026-12-19, cyber-sdd#289 F231, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this (induced): after Q350 O637 an add matches by the item named (R348), so a removal does too; a reference the statement carries in another form counts as carried.
+
+On cyber-sdd#289 F250, cyber-sdd#289 F251, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: a reference the statement carries is one an item of its list names as the same statement, or as the same range as written, a member of a braced group counting as an item (R491); a removal a range covers is refused as UC20.12 says.
 
 ## UC20.3
 
@@ -323,6 +345,8 @@ Council 2026-12-19, cyber-sdd#289 F205, on the Council's instruction of 2026-12-
 Council 2026-12-19, cyber-sdd#289 Q352 O641: on a removal with a successor, the successor keeps its own `verdicts.md` row and realization key, the removed statement's are dropped, a test name lists the successor once, and the record paragraph names what was dropped. An agent revised the Success (induced), as a subagent: the removed statement's own `verdicts.md` row and realization key are dropped while the successor keeps its own, and a test name names the successor once (R369). On cyber-sdd#289 Q353 O643 and Q358 O655, on the Council's words on Q360, "relative path are valid. short names need to be resolvable, parent is invalid." An agent rewrote, as a subagent, the reference `parent#R282` in the Success: the built-in `parent#<ID>` is invalid (R386), and an item of the root design spec is written `#<ID>` (R414). The reference names the same item as before; text and state are otherwise unchanged.
 
 Council 2026-12-19, cyber-sdd#289 Q373 O679, the Council's words: "O679 `/#R282` (Recommended)". An agent rewrote, as a subagent, each reference to an item of the root design spec in its text or annotation from `#<ID>` to `/#<ID>`, several items of the root in one list as one braced group (cyber-sdd#289 Q372 O682). The references name the same items as before; text and state are otherwise unchanged.
+
+On cyber-sdd#289 F256, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: the Inputs name the statement and its successor as R493 says.
 
 ## UC21.1
 
@@ -373,6 +397,8 @@ Council 2026-12-19, cyber-sdd#289 F205, on the Council's instruction of 2026-12-
 Council 2026-12-19, cyber-sdd#289 Q353 O643 and Q358 O655, on the Council's words on Q360, "relative path are valid. short names need to be resolvable, parent is invalid." An agent rewrote, as a subagent, the reference `parent#N5` in the Trigger and `parent#R282` in the Success: the built-in `parent#<ID>` is invalid (R386), and an item of the root design spec is written `#<ID>` (R414). The reference names the same item as before; text and state are otherwise unchanged.
 
 Council 2026-12-19, cyber-sdd#289 Q373 O679, the Council's words: "O679 `/#R282` (Recommended)". An agent rewrote, as a subagent, each reference to an item of the root design spec in its text or annotation from `#<ID>` to `/#<ID>`, several items of the root in one list as one braced group (cyber-sdd#289 Q372 O682). The references name the same items as before; text and state are otherwise unchanged.
+
+On cyber-sdd#289 F256, cyber-sdd#289 F253, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: the Inputs name the statement as R493 says (F256), and the Success also rewrites an item of a realization edge's annotation that cites the old ID (F253).
 
 ## UC22.1
 
@@ -478,6 +504,8 @@ Council 2026-12-19, cyber-sdd#289 Q353 O643, with cyber-sdd#289 Q355, Q357, Q360
 
 Council 2026-12-19, cyber-sdd#289 Q372 O682, the Council's words: "Let's work on that syntax to eliminate any ambiguity." and "O682 grouped, import-style (Recommended)". Council 2026-12-19, cyber-sdd#289 Q373 O679, the Council's words: "O679 `/#R282` (Recommended)". Council 2026-12-19, cyber-sdd#289 Q363, the Council's own option O680: "relative path works, but it is probably better if we can use import syntax to key them. Because each feature would have a key field components or code that implements it. So it's worthwhile to keep such record at the top so that we can be more concise." An agent revised the Trigger, as a subagent: a reference by a key of either key record, `/#<ID>` for the root, and a qualifier over a braced group replace a key in a functional spec only, `#<ID>`, and a list in which a bare ID follows a qualified one. UC24.2 is removed, replaced by UC24.18.
 
+Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". Council 2026-12-19, cyber-sdd#289 Q389 O716: a design spec is named by its folder path rooted with `/`, as the root design spec is named `/#<ID>`. Council 2026-12-19, cyber-sdd#289 Q385 O706: a range covers only the IDs at the level of its ends. An agent revised this, as a subagent: the Trigger names the rooted folder path, the unrooted path and folder name, a key of the citing file's `implements:` or `imports:`, and a range.
+
 ## UC24.1
 
 An agent placed this (induced), as a subagent, as a failure path of UC24.
@@ -502,6 +530,8 @@ Council 2026-12-19, cyber-sdd#289 Q353 O643 and Q358 O655, on the Council's word
 
 Council 2026-12-19, cyber-sdd#289 Q372 O682, the Council's words: "Let's work on that syntax to eliminate any ambiguity." and "O682 grouped, import-style (Recommended)". An agent rewrote, as a subagent, the citation of the root's R195 and R254 as one braced group, `/#{R195, R254}`. An agent also rewrote, as a subagent, its references to an item of the root design spec from `#<ID>` to `/#<ID>` (cyber-sdd#289 Q373 O679).
 
+Council 2026-12-19, cyber-sdd#289 Q389 O716: a design spec is named by its folder path rooted with `/`, as the root design spec is named `/#<ID>`. An agent revised this, as a subagent: the item is written `/<path>#<ID>`, its `/` naming `.agents/spec/` as in `/#<ID>`; the unrooted path and the last folder name alone, which it held before, are now UC24.20 (induced), since that they stay valid on read is an agent's choice (cyber-sdd#289 Q390). This supersedes cyber-sdd#289 Q355's unrooted `a/b#UC1`, now `/a/b#UC1`. It stays approved.
+
 ## UC24.3
 
 An agent placed this (induced), as a subagent, as a failure path of UC24.
@@ -509,6 +539,8 @@ An agent placed this (induced), as a subagent, as a failure path of UC24.
 Council 2026-12-19, cyber-sdd#289 Q335, the Council's own option O608: "how about taking python, java, or rust approach? The implements declares an alias which the reference can use as the key. then those reference becomes `<key>#<id>`". Read as: a bare ID is local (cyber-sdd#289 Q332 O603); a functional spec's `implements:` declares a key for each file it implements, and `<key>#<ID>` names that file's item; `parent#` stays a built-in key; relative references (cyber-sdd#289 Q331) still work; moving an implemented file rewrites only its path in the `implements:` record, and `<key>#<ID>` references stay as they are. O606 and O607 were not chosen. An agent revised this, as a subagent: a bare ID in a functional spec that is also an ID of an `implements:` file names the citing file's item and is no longer refused with a request for a qualifier; an `implements:` file's item is named `<key>#<ID>`. Its state is now approved.
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q335 O608.
+
+Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". An agent revised this, as a subagent: a bare ID is the citing file's also when a file its `imports:` declares holds the same ID. It stays approved.
 
 ## UC24.4
 
@@ -531,6 +563,8 @@ Council 2026-12-19, cyber-sdd#289 Q353 O643, with cyber-sdd#289 Q355, Q357, Q360
 Approved by the Council 2026-12-19, cyber-sdd#289 Q353 O643, Q360, Q361.
 
 Council 2026-12-19, cyber-sdd#289 Q373 O679, the Council's words: "O679 `/#R282` (Recommended)". Council 2026-12-19, cyber-sdd#289 Q363, the Council's own option O680: "relative path works, but it is probably better if we can use import syntax to key them. Because each feature would have a key field components or code that implements it. So it's worthwhile to keep such record at the top so that we can be more concise." An agent revised this, as a subagent: an item whose part before the `#` is `/` (UC24.8) replaces one with nothing before the `#`, and an item whose part before the `#` is a key either key record declares (UC24.12, UC24.19) replaces a key a functional spec's `implements:` declares. It stays approved.
+
+Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". Council 2026-12-19, cyber-sdd#289 Q389 O716: a design spec is named by its folder path rooted with `/`, as the root design spec is named `/#<ID>`. An agent revised this, as a subagent: the path form is the rooted one or the unrooted one (UC24.20); `/` alone is the root (UC24.8); a key is one the citing file's `implements:` or `imports:` declares (UC24.12, which replaces the removed UC24.19). It stays approved.
 
 ## R303
 
@@ -610,11 +644,15 @@ Council 2026-12-19, cyber-sdd#289 Q353 O643, with cyber-sdd#289 Q355, Q357, Q360
 
 Council 2026-12-19, cyber-sdd#289 Q372 O682, the Council's words: "Let's work on that syntax to eliminate any ambiguity." and "O682 grouped, import-style (Recommended)". On cyber-sdd#289 F236, an agent revised this, as a subagent: an added reference goes into the list as R482 says, and where it sits changes nothing it or another item names (R481), replacing "never taking a qualifier from an item before it (R338)". UC20.11, which it cited, and R338 are removed (cyber-sdd#289 Q372 O682).
 
+On cyber-sdd#289 F250, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: an add is also stopped by R348 and R492.
+
 ## R312
 
 An agent placed this (induced), as a subagent, from UC20.2, to check G18.
 
 Council 2026-12-19, cyber-sdd#289 F231, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this (induced), as UC20.2.
+
+On cyber-sdd#289 F250, cyber-sdd#289 F251, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: a carried reference is matched by the same statement or the same range as written, a group's members counting as items (R491), and a removal a range covers goes to R486.
 
 ## R313
 
@@ -702,6 +740,8 @@ Council 2026-12-19, cyber-sdd#289 F220, on the Council's instruction of 2026-12-
 
 Council 2026-12-19, cyber-sdd#289 Q354 O645, the Council's words: "failure. `check` is using the parser, which is about validating the syntax. The linter/formatter should update the list to remove the duplicate. This includes range form `A1-A5, A3` -> `A1-A5`, `A1-A5, A6` -> `A1-A6`." Read as: a duplicate in a reference list fails the check as a failure of its own kind, an ID a range of the list already covers among them; a format command drops each duplicate and merges an adjacent ID into its range (UC33), written `..` (cyber-sdd#289 Q359). An agent revised this (induced), as a subagent: a format of reference lists (UC33.7) is among the commands it covers.
 
+Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". On cyber-sdd#289 F255, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: the record change it covers is a spec file's `implements:` or `imports:`.
+
 ## R321
 
 An agent placed this (induced), as a subagent, from UC21.3, to check G20.
@@ -726,6 +766,8 @@ Council 2026-12-19, cyber-sdd#289 F220, on the Council's instruction of 2026-12-
 
 Council 2026-12-19, cyber-sdd#289 Q354 O645, the Council's words: "failure. `check` is using the parser, which is about validating the syntax. The linter/formatter should update the list to remove the duplicate. This includes range form `A1-A5, A3` -> `A1-A5`, `A1-A5, A6` -> `A1-A6`." Read as: a duplicate in a reference list fails the check as a failure of its own kind, an ID a range of the list already covers among them; a format command drops each duplicate and merges an adjacent ID into its range (UC33), written `..` (cyber-sdd#289 Q359). An agent revised this (induced), as a subagent: a spec file or folder to format (UC33.2) is among the items it names.
 
+Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". On cyber-sdd#289 F255, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: the item that may not exist is a spec file, or a key of its `implements:` or `imports:` record (F255).
+
 ## R323
 
 An agent placed this (induced), as a subagent, from UC22, to check G20, G18.
@@ -743,6 +785,8 @@ Council 2026-12-19, cyber-sdd#289 F205, on the Council's instruction of 2026-12-
 Council 2026-12-19, cyber-sdd#289 Q353 O643 and Q358 O655, on the Council's words on Q360, "relative path are valid. short names need to be resolvable, parent is invalid." An agent rewrote, as a subagent, the reference `parent#R282` in its text and `sdd.serves`: the built-in `parent#<ID>` is invalid (R386), and an item of the root design spec is written `#<ID>` (R414). The reference names the same item as before; text and state are otherwise unchanged.
 
 Council 2026-12-19, cyber-sdd#289 Q373 O679, the Council's words: "O679 `/#R282` (Recommended)". An agent rewrote, as a subagent, each reference to an item of the root design spec in its text or annotation from `#<ID>` to `/#<ID>`, several items of the root in one list as one braced group (cyber-sdd#289 Q372 O682). The references name the same items as before; text and state are otherwise unchanged.
+
+On cyber-sdd#289 F253, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: an item of a realization edge's annotation that cites the old ID is rewritten as R370 says.
 
 ## R324
 
@@ -840,6 +884,8 @@ Still approved by the Council 2026-12-19, cyber-sdd#289 Q316 O567.
 
 Council 2026-12-19, cyber-sdd#289 Q372 O682, the Council's words: "Let's work on that syntax to eliminate any ambiguity." and "O682 grouped, import-style (Recommended)". An agent rewrote, as a subagent, the citation of the root's R195 and R254 as one braced group, `/#{R195, R254}`. An agent also rewrote, as a subagent, its references to an item of the root design spec from `#<ID>` to `/#<ID>` (cyber-sdd#289 Q373 O679). It stays approved.
 
+Council 2026-12-19, cyber-sdd#289 Q389 O716: a design spec is named by its folder path rooted with `/`, as the root design spec is named `/#<ID>`. An agent revised this, as a subagent: the item is written `/<path>#<ID>`; the unrooted path and the last folder name alone, which it held before, resolve as R489 says (induced, an agent's choice, cyber-sdd#289 Q390). This supersedes cyber-sdd#289 Q355's unrooted folder path. It stays approved.
+
 ## R339
 
 An agent placed this (induced), as a subagent, from UC24.3, to check G21.
@@ -847,6 +893,8 @@ An agent placed this (induced), as a subagent, from UC24.3, to check G21.
 Council 2026-12-19, cyber-sdd#289 Q335, the Council's own option O608: "how about taking python, java, or rust approach? The implements declares an alias which the reference can use as the key. then those reference becomes `<key>#<id>`". Read as: a bare ID is local (cyber-sdd#289 Q332 O603); a functional spec's `implements:` declares a key for each file it implements, and `<key>#<ID>` names that file's item; `parent#` stays a built-in key; relative references (cyber-sdd#289 Q331) still work; moving an implemented file rewrites only its path in the `implements:` record, and `<key>#<ID>` references stay as they are. O606 and O607 were not chosen. An agent revised this, as a subagent, as UC24.3: a bare ID that is also an ID of an `implements:` file resolves to the citing file's item and is not refused; an `implements:` file's item is named `<key>#<ID>` (R445). Its state is now approved.
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q335 O608.
+
+Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". An agent revised this, as a subagent: a bare ID is the citing file's also when a file its `imports:` declares holds the same ID. It stays approved.
 
 ## R340
 
@@ -873,6 +921,8 @@ Council 2026-12-19, cyber-sdd#289 Q353 O643, with cyber-sdd#289 Q355, Q357, Q360
 Approved by the Council 2026-12-19, cyber-sdd#289 Q353 O643, Q360, Q361.
 
 Council 2026-12-19, cyber-sdd#289 Q373 O679, the Council's words: "O679 `/#R282` (Recommended)". Council 2026-12-19, cyber-sdd#289 Q363, the Council's own option O680: "relative path works, but it is probably better if we can use import syntax to key them. Because each feature would have a key field components or code that implements it. So it's worthwhile to keep such record at the top so that we can be more concise." An agent revised this, as a subagent: an item whose part before the `#` is `/` (R414) replaces one with nothing before the `#`, and a key either key record declares (R445, R487) replaces a key a functional spec's `implements:` declares. It stays approved.
+
+Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". Council 2026-12-19, cyber-sdd#289 Q389 O716: a design spec is named by its folder path rooted with `/`, as the root design spec is named `/#<ID>`. An agent revised this, as a subagent: the path form is the rooted one or the unrooted one (R489), `/` alone is the root, and a key is one either record declares (R445, which replaces the removed R487). It stays approved.
 
 ## R341
 
@@ -933,6 +983,8 @@ Council 2026-12-19, the Council's words: "We should make one more rename, changi
 Council 2026-12-19, cyber-sdd#289 Q353 O643 and Q358 O655, on the Council's words on Q360, "relative path are valid. short names need to be resolvable, parent is invalid." An agent rewrote, as a subagent, the reference `parent#R282` in its example to `#R282`: the built-in `parent#<ID>` is invalid (R386), and an item of the root design spec is written `#<ID>` (R414). The reference names the same item as before; text and state are otherwise unchanged.
 
 Council 2026-12-19, cyber-sdd#289 Q373 O679, the Council's words: "O679 `/#R282` (Recommended)". An agent rewrote, as a subagent, each reference to an item of the root design spec in its text or annotation from `#<ID>` to `/#<ID>`, several items of the root in one list as one braced group (cyber-sdd#289 Q372 O682). The references name the same items as before; text and state are otherwise unchanged.
+
+On cyber-sdd#289 F250, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: an added reference is already carried only when an item names the same statement or the same range as written; one that covers a statement in common otherwise is refused (UC20.13).
 
 ## UC21.6
 
@@ -1008,6 +1060,8 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q340 O615, Q353 O643.
 
 Council 2026-12-19, cyber-sdd#289 Q373 O679, the Council's words: "O679 `/#R282` (Recommended)". An agent rewrote, as a subagent, each reference to an item of the root design spec in its text or annotation from `#<ID>` to `/#<ID>`, several items of the root in one list as one braced group (cyber-sdd#289 Q372 O682). The references name the same items as before; text and state are otherwise unchanged.
 
+Council 2026-12-19, cyber-sdd#289 Q389 O716: a design spec is named by its folder path rooted with `/`, as the root design spec is named `/#<ID>`. An agent revised this, as a subagent: the Success names the destination by its folder path rooted with `/`. On cyber-sdd#289 F256, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." The Inputs name the statement and the destination as R493 says.
+
 ## UC25.1
 
 An agent placed this (induced), as a subagent, as a failure path of UC25, on cyber-sdd#289 F105.
@@ -1053,6 +1107,8 @@ Council 2026-12-19, cyber-sdd#289 Q344, on cyber-sdd#289 F218, the Council's wor
 An agent placed this (induced), as a subagent, from UC20.6, to check G18, on cyber-sdd#289 F108.
 
 Council 2026-12-19, cyber-sdd#289 Q350 O637 (cyber-sdd#289 F228), the Council's words: "o637. they are the same." An agent revised this (induced): the same item as R374 says.
+
+On cyber-sdd#289 F250, cyber-sdd#289 F251, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: already carried means an item naming the same statement or the same range as written, a group's members counting as items.
 
 ## R349
 
@@ -1212,6 +1268,8 @@ Council 2026-12-19, the Council's words: "We should make one more rename, changi
 
 Council 2026-12-19, cyber-sdd#289 Q372 O682, the Council's words: "Let's work on that syntax to eliminate any ambiguity." and "O682 grouped, import-style (Recommended)". An agent revised this, as a subagent: the example of a list that keeps the successor is `session#{R42, R43}` becoming `session#R43`, a braced group keeping the successor once, in place of a rewrite through R470 of a bare ID that carried its qualifier. An agent also rewrote, as a subagent, its references to an item of the root design spec from `#<ID>` to `/#<ID>` (cyber-sdd#289 Q373 O679).
 
+Council 2026-12-19, cyber-sdd#289 Q389 O716: a design spec is named by its folder path rooted with `/`, as the root design spec is named `/#<ID>`. An agent revised this, as a subagent: its braced-group example names the design spec `/session`.
+
 ## UC22.7
 
 An agent placed this (induced), as a subagent, as a failure path of UC22, on cyber-sdd#289 F120: it mirrors UC21.6 and UC25.4.
@@ -1290,6 +1348,8 @@ Council 2026-12-19, cyber-sdd#289 Q288 O502: removing a spec file also removes i
 
 An agent added UC27.4 (induced), as a subagent, on cyber-sdd#289 F165: removing a spec file writes or removes more than one file, so R320's all-or-nothing rule covers it.
 
+Council 2026-12-19, cyber-sdd#289 Q386 O708, the Council's words: "O708 yes. But we probably need the same `to-be-removed` approach so that the agent can make the necessary adjustments." An agent revised this, as a subagent: the Success also leaves no `implements:` or `imports:` entry naming the removed file (UC27.10).
+
 ## UC27.1
 
 An agent placed this (induced), as a subagent, as a failure path of UC27, on cyber-sdd#289 Q278 O484.
@@ -1301,6 +1361,8 @@ An agent placed this (induced), as a subagent, as a failure path of UC27, on cyb
 Council 2026-12-19, cyber-sdd#289 Q288 O502, on cyber-sdd#289 F151: "cited from another file" means any other spec file, realization key, `verdicts.md` row, or test name citing its IDs, and each blocks the removal. An agent revised this, as a subagent: it names those citers and excludes the records removed with the file, which go with it.
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q288 O502.
+
+Council 2026-12-19, cyber-sdd#289 Q386 O708, the Council's words: "O708 yes. But we probably need the same `to-be-removed` approach so that the agent can make the necessary adjustments." An agent revised this, as a subagent: a file another file's `implements:` or `imports:` names is marked to be removed instead (UC27.9, UC27.10). It stays approved.
 
 ## R364
 
@@ -1344,6 +1406,8 @@ Council 2026-12-19, the Council's words: "We should make one more rename, changi
 
 Council 2026-12-19, cyber-sdd#289 Q372 O682, the Council's words: "Let's work on that syntax to eliminate any ambiguity." and "O682 grouped, import-style (Recommended)". An agent revised this, as a subagent: the example of a list that keeps the successor is `session#{R42, R43}` becoming `session#R43`, a braced group keeping the successor once, in place of a rewrite through R470 of a bare ID that carried its qualifier. An agent also rewrote, as a subagent, its references to an item of the root design spec from `#<ID>` to `/#<ID>` (cyber-sdd#289 Q373 O679).
 
+Council 2026-12-19, cyber-sdd#289 Q389 O716: a design spec is named by its folder path rooted with `/`, as the root design spec is named `/#<ID>`. An agent revised this, as a subagent: its braced-group example names `/session`.
+
 ## R369
 
 An agent placed this (induced), as a subagent, from UC21, to check G18, G20, G22, on cyber-sdd#289 Q278 O484.
@@ -1361,6 +1425,8 @@ An agent placed this (induced), as a subagent, from UC22, to check G18, G20, G22
 R325 was removed, merged into R320 (cyber-sdd#289 Q285 O496); its citation here now cites R320.
 
 Council 2026-12-19, cyber-sdd#289 Q316 O567: a reference names a nested design spec as `<path>#<ID>`, the path under `.agents/spec/` (as `spec-integrity/registry#R394`); the last folder name alone suffices when no other design spec of the project shares it, and is otherwise refused with the candidates named, as R340 says; `parent` means the nearest design spec above the citing file. O568 was not chosen. An agent revised this (induced), as a subagent, as R369.
+
+On cyber-sdd#289 F253, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: an item in an edge's annotation of any realization that cites the old ID cites the new one.
 
 ## R373
 
@@ -1438,6 +1504,8 @@ An agent placed this (induced), as a subagent, from UC27, to check G18, G22, on 
 
 Council 2026-12-19, cyber-sdd#289 Q288 O502: removing a spec file also removes its changes.md, realization.md, and verdicts.md. This confirms the text; an agent added the decision to its sources.
 
+Council 2026-12-19, cyber-sdd#289 Q386 O708, the Council's words: "O708 yes. But we probably need the same `to-be-removed` approach so that the agent can make the necessary adjustments." An agent revised this, as a subagent: no `implements:` or `imports:` entry names the removed file afterwards (R495).
+
 ## R383
 
 An agent placed this (induced), as a subagent, from UC27.2, to check G18, G22, on cyber-sdd#289 Q278 O484.
@@ -1445,6 +1513,8 @@ An agent placed this (induced), as a subagent, from UC27.2, to check G18, G22, o
 Council 2026-12-19, cyber-sdd#289 Q288 O502, on cyber-sdd#289 F151: "cited from another file" means any other spec file, realization key, `verdicts.md` row, or test name citing its IDs, and each blocks the removal; the records removed with the file go with it. An agent revised this, as a subagent.
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q288 O502.
+
+Council 2026-12-19, cyber-sdd#289 Q386 O708, the Council's words: "O708 yes. But we probably need the same `to-be-removed` approach so that the agent can make the necessary adjustments." An agent revised this, as a subagent: a file another file's `implements:` or `imports:` names is marked to be removed instead (R494, R495). It stays approved.
 
 ## N17
 
@@ -1455,6 +1525,8 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q283 O492.
 Council 2026-12-19, cyber-sdd#289 Q317, and cyber-sdd#289 F175: the commands keep a spec's link to its parent's terms and its table of children current (R438; the Council kept this when it retracted O580, see the Section entry), and rewrite a functional spec's `implements:` and `tests:` paths on a move (R440), so those file links are not outside what a criterion here requires. An agent revised this, as a subagent: the file links outside the first increment are now those other than the ones the commands keep current, which it names. It stays approved: the carve-out names only file links the commands already write under R377, R381, and R415, and the Council's direction on Q317 to keep them current.
 
 Council 2026-12-19, cyber-sdd#289 Q363, the Council's own option O680: "relative path works, but it is probably better if we can use import syntax to key them. Because each feature would have a key field components or code that implements it. So it's worthwhile to keep such record at the top so that we can be more concise." An agent added, as a subagent, a design spec's `implementedBy:` paths to the file links the commands keep current (R440). It stays approved.
+
+Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". An agent revised this, as a subagent: the file links the commands keep current are a spec file's `implements:` and `imports:` paths and a functional spec's `tests:` paths; the `implementedBy:` paths are dropped. It stays approved.
 
 ## N18
 
@@ -1491,6 +1563,8 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q316 O567.
 Council 2026-12-19, cyber-sdd#289 Q353 O643, with cyber-sdd#289 Q355, Q357, Q360, and Q361. The Council's words: on Q355, "folder path from the project spec folder (`.agents/spec/a/b/` -> `a/b#UC1`)."; on Q360, "they are still valid. What I mean is when adding reference, we write it consistently." and "relative path are valid. short names need to be resolvable, parent is invalid."; on Q361, "parent can be a key name." Read as: a command writes a reference in one form only, `<folder path>#<ID>` for an item of another design spec, `<key>#<ID>` in a functional spec, `#<ID>` for the root design spec, and a bare ID for the citing file's own; on read, a relative path stays valid, a short name is valid while it names one design spec, and the built-in `parent#<ID>` is invalid; `parent` can still be a key a functional spec declares. Q360 corrects Q357's "mark is invalid, the agent should fix the reference": a valid read form is not reported. This supersedes cyber-sdd#289 Q316 O567's `parent` and cyber-sdd#289 Q335 O608's built-in `parent#` key. An agent revised this, as a subagent, as R386.
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q353 O643, Q360, Q361.
+
+Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". An agent revised this, as a subagent: `parent` is a key when either record declares it. It stays approved.
 
 ## UC24.6
 
@@ -1538,6 +1612,8 @@ Council 2026-12-19, cyber-sdd#289 Q353 O643, with cyber-sdd#289 Q355, Q357, Q360
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q353 O643, Q360, Q361.
 
+Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". An agent revised this, as a subagent: `parent` is a key when either record declares it. It stays approved.
+
 ## R387
 
 An agent placed this (induced), as a subagent, from UC23.11, to check G22 and G19, on cyber-sdd#289 F143: which tests the check scans, and that a test name's ID resolves against the functional spec whose tests list the file.
@@ -1545,6 +1621,8 @@ An agent placed this (induced), as a subagent, from UC23.11, to check G22 and G1
 An agent dropped the citation (parent R194), as a subagent, on the judge's X1: R194 is about which rules need no judgment, not the functional spec's list of its tests, and no spec states that list's form, so no citation replaces it.
 
 Council 2026-12-19, cyber-sdd#289 Q335, the Council's own option O608: "how about taking python, java, or rust approach? The implements declares an alias which the reference can use as the key. then those reference becomes `<key>#<id>`". Read as: a bare ID is local (cyber-sdd#289 Q332 O603); a functional spec's `implements:` declares a key for each file it implements, and `<key>#<ID>` names that file's item; `parent#` stays a built-in key; relative references (cyber-sdd#289 Q331) still work; moving an implemented file rewrites only its path in the `implements:` record, and `<key>#<ID>` references stay as they are. O606 and O607 were not chosen. An agent revised this (induced), as a subagent: an ID in a test name resolves as an item written in the functional spec that lists the file: a bare ID to that spec's own item (R437, R339), and `<key>#<ID>` to the item of the file its `implements:` declares under that key (R445), no longer as a bare ID that may also name an `implements:` file's item.
+
+Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". An agent revised this, as a subagent: a test name's `<key>#<ID>` resolves through either record of its functional spec.
 
 ## R388
 
@@ -1912,6 +1990,8 @@ Council 2026-12-19, cyber-sdd#289 Q353 O643, with cyber-sdd#289 Q355, Q357, Q360
 
 Council 2026-12-19, cyber-sdd#289 Q373 O679, the Council's words: "O679 `/#R282` (Recommended)". An agent revised this, as a subagent, from (tentative) to (approved): the root design spec's item is written `/#<ID>`, or `/#` over a braced group; the `/` names the root of the spec tree as an absolute import does, which no folder can be named and a shell leaves alone; and an item written `#<ID>`, with nothing before the `#`, is no form a reference takes and does not resolve (an agent's choice).
 
+Council 2026-12-19, cyber-sdd#289 Q389 O716: a design spec is named by its folder path rooted with `/`, as the root design spec is named `/#<ID>`. Council 2026-12-19, cyber-sdd#289 Q387: the Council confirmed as approved that the old `#<ID>` root form no longer resolves and that a qualified range is written only inside braces. On cyber-sdd#289 F258, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: the `/` also roots a design spec's folder path (UC24.1), and the form is the one a command writes in a design spec's file, a realization key, or an Untraced line, no longer "outside a functional spec" (F258). It stays approved.
+
 ## UC27.5
 
 Council 2026-12-19, cyber-sdd#289 Q313 O562: "split is a must. That's why we talk about scope." and "yes, the split needs to be taken cared by the cli, so that reference can be updated. Essentially we are bulding an editor. just like vscode, if you move a file, the import statements in other files need to be updated." Read as: design specs may nest to any depth under the project, a design spec may have children of its own, and the commands, the check, and the spec's validation handle the nested tree; the command line is an editor, and every structural change (a statement moved, a spec file or folder created, moved, or renamed) rewrites every reference that names what moved, as an editor updates imports. cyber-sdd#289 Q301 O532's split stands. O559 (do not split), O560 (sibling folders), and O561 (change the tools before the build) were not chosen. An agent placed this (induced), as a subagent, as a failure path of UC27, mirroring UC21.6 and R349, which refuse to remove a statement that holds others: once design specs nest (R413), removing a design spec's `README.md` whose folder holds nested design specs would leave them with no parent.
@@ -2006,6 +2086,8 @@ Council 2026-12-19, cyber-sdd#289 Q353 O643, with cyber-sdd#289 Q355, Q357, Q360
 
 Council 2026-12-19, cyber-sdd#289 Q373 O679, the Council's words: "O679 `/#R282` (Recommended)". An agent revised this, as a subagent, from (tentative) to (approved): the root design spec's item is written `/#<ID>`, or `/#` over a braced group, the `/` naming the root of the spec tree as an absolute import does; an item written `#<ID>`, with nothing before the `#`, is no form a reference takes and does not resolve (an agent's choice); and the examples are rewritten to `/#R282`, `## /#R6`, and `/#R36` (cyber-sdd#289 F233).
 
+Council 2026-12-19, cyber-sdd#289 Q389 O716: a design spec is named by its folder path rooted with `/`, as the root design spec is named `/#<ID>`. Council 2026-12-19, cyber-sdd#289 Q387: the Council confirmed as approved that the old `#<ID>` root form no longer resolves and that a qualified range is written only inside braces. On cyber-sdd#289 F258, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: the `/` also roots a design spec's folder path (R337), and a command writes the `/#` form in an Untraced line as well. It stays approved.
+
 ## R415
 
 Council 2026-12-19, cyber-sdd#289 Q313 O562: "split is a must. That's why we talk about scope." and "yes, the split needs to be taken cared by the cli, so that reference can be updated. Essentially we are bulding an editor. just like vscode, if you move a file, the import statements in other files need to be updated." Read as: design specs may nest to any depth under the project, a design spec may have children of its own, and the commands, the check, and the spec's validation handle the nested tree; the command line is an editor, and every structural change (a statement moved, a spec file or folder created, moved, or renamed) rewrites every reference that names what moved, as an editor updates imports. cyber-sdd#289 Q301 O532's split stands. O559 (do not split), O560 (sibling folders), and O561 (change the tools before the build) were not chosen. An agent placed this, as a subagent, from UC30, to check G18, G20, and G22.
@@ -2056,6 +2138,8 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q332 O603, Q353 O643.
 
 Council 2026-12-19, cyber-sdd#289 Q372 O682, the Council's words: "Let's work on that syntax to eliminate any ambiguity." and "O682 grouped, import-style (Recommended)". Council 2026-12-19, cyber-sdd#289 Q363, the Council's own option O680: "relative path works, but it is probably better if we can use import syntax to key them. Because each feature would have a key field components or code that implements it. So it's worthwhile to keep such record at the top so that we can be more concise." An agent revised this, as a subagent: a bare ID or bare range outside any braced group is local wherever it sits, replacing "a bare statement ID that no qualified ID before it in the list qualifies (UC24.2)", UC24.2 being removed; it never names an item of a file either key record declares (UC24.19); and an item of another spec may be named over one ID or a braced group (UC24.18). An agent also rewrote, as a subagent, its references to an item of the root design spec from `#<ID>` to `/#<ID>` (cyber-sdd#289 Q373 O679). It stays approved.
 
+Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". Council 2026-12-19, cyber-sdd#289 Q389 O716: a design spec is named by its folder path rooted with `/`, as the root design spec is named `/#<ID>`. An agent revised this, as a subagent: another spec is named by its rooted folder path, and a key by either record (UC24.12, which replaces the removed UC24.19). It stays approved.
+
 ## UC25.7
 
 An agent placed this (induced), as a subagent, as a path of UC25, on cyber-sdd#289 F172, cyber-sdd#289 Q313 O562, and cyber-sdd#289 Q331: the command line is an editor, and a moved statement's own references that would no longer resolve from the destination, a relative reference or a `parent#` item, are rewritten, as R415 words it for a moved spec.
@@ -2071,6 +2155,8 @@ An agent placed this (induced), as a subagent, as a path of UC26, from R377 (a n
 ## UC26.9
 
 An agent placed this (induced), as a subagent, as a path of UC26, on cyber-sdd#289 F174 and cyber-sdd#289 Q313 O562: the command line is an editor, and a new folder whose name another design spec has would make each reference by that short name ambiguous, so the command rewrites each to its full path.
+
+Council 2026-12-19, cyber-sdd#289 Q389 O716: a design spec is named by its folder path rooted with `/`, as the root design spec is named `/#<ID>`. An agent revised this, as a subagent: a reference is rewritten to the full folder path rooted with `/`.
 
 ## UC27.7
 
@@ -2093,6 +2179,8 @@ Council 2026-12-19, cyber-sdd#289 Q335, the Council's own option O608: "how abou
 Council 2026-12-19, the Council's words: "We should make one more rename, changing `<spec>/README.md` to `<spec>/spec.md`." An agent changed, as a subagent, the design spec's file name in the text from `README.md` to `spec.md` (a design spec's `spec.md` in a moved folder); the meaning is unchanged. The files on disk keep their names until the built command moves them.
 
 Council 2026-12-19, cyber-sdd#289 Q363, the Council's own option O680: "relative path works, but it is probably better if we can use import syntax to key them. Because each feature would have a key field components or code that implements it. So it's worthwhile to keep such record at the top so that we can be more concise." An agent revised this, as a subagent, from (induced) to (approved), as it places that decision: a design spec's `implementedBy:` path that named a moved functional spec names its new path, and its key and each `<key>#<ID>` reference stay as they are.
+
+Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". An agent revised this, as a subagent: the paths rewritten are a moved spec's own `implements:`, `imports:`, and `tests:` paths and each `implements:` or `imports:` path naming a moved file; the `implementedBy:` paths are dropped. It stays approved.
 
 ## UC30.11
 
@@ -2156,6 +2244,8 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q332 O603, Q353 O643.
 
 Council 2026-12-19, cyber-sdd#289 Q372 O682, the Council's words: "Let's work on that syntax to eliminate any ambiguity." and "O682 grouped, import-style (Recommended)". Council 2026-12-19, cyber-sdd#289 Q363, the Council's own option O680: "relative path works, but it is probably better if we can use import syntax to key them. Because each feature would have a key field components or code that implements it. So it's worthwhile to keep such record at the top so that we can be more concise." An agent revised this, as a subagent: a bare ID or bare range outside any braced group is local wherever it sits, replacing "which no qualified ID before it in the same list qualifies (R338)", R338 being removed; it never resolves to an item of a file either key record declares (R487); and an item of another spec may be named over one ID or a braced group (R481). An agent also rewrote, as a subagent, its references to an item of the root design spec from `#<ID>` to `/#<ID>` (cyber-sdd#289 Q373 O679). It stays approved.
 
+Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". Council 2026-12-19, cyber-sdd#289 Q389 O716: a design spec is named by its folder path rooted with `/`, as the root design spec is named `/#<ID>`. An agent revised this, as a subagent: another spec is named by its rooted folder path, and a key by either record (R445, which replaces the removed R487). It stays approved.
+
 ## R438
 
 An agent placed this (induced), as a subagent, from UC26.8, UC27.7, and UC30.9, to check G18 and G22: R377, R381, and R415 already have the commands write a child's row and its link to its parent's terms; the Council's direction on cyber-sdd#289 Q317, kept when it retracted O580 (see the Section entry), is that the commands keep them current, so a parent gains its table of children with its first child and loses it with its last, and a moved spec's parent link moves with it.
@@ -2172,6 +2262,8 @@ Council 2026-12-19, cyber-sdd#289 Q353 O643 and Q358 O655, on the Council's word
 
 Council 2026-12-19, cyber-sdd#289 Q373 O679, the Council's words: "O679 `/#R282` (Recommended)". An agent rewrote, as a subagent, each reference to an item of the root design spec in its text or annotation from `#<ID>` to `/#<ID>`, several items of the root in one list as one braced group (cyber-sdd#289 Q372 O682). The references name the same items as before; text and state are otherwise unchanged.
 
+Council 2026-12-19, cyber-sdd#289 Q389 O716: a design spec is named by its folder path rooted with `/`, as the root design spec is named `/#<ID>`. An agent revised this, as a subagent: a reference is rewritten to the full folder path rooted with `/`.
+
 ## R440
 
 An agent placed this (induced), as a subagent, from UC30.10, to check G18 and G22, on cyber-sdd#289 F175 and cyber-sdd#289 Q313 O562: the command line is an editor, and every structural change rewrites every reference that names what moved.
@@ -2181,6 +2273,8 @@ Council 2026-12-19, cyber-sdd#289 Q335, the Council's own option O608: "how abou
 Council 2026-12-19, the Council's words: "We should make one more rename, changing `<spec>/README.md` to `<spec>/spec.md`." An agent changed, as a subagent, the design spec's file name in the text from `README.md` to `spec.md` (a design spec's `spec.md` with its folder); the meaning is unchanged. The files on disk keep their names until the built command moves them.
 
 Council 2026-12-19, cyber-sdd#289 Q363, the Council's own option O680: "relative path works, but it is probably better if we can use import syntax to key them. Because each feature would have a key field components or code that implements it. So it's worthwhile to keep such record at the top so that we can be more concise." An agent revised this, as a subagent, from (induced) to (approved), as it places that decision: a design spec's `implementedBy:` path that named a moved functional spec names its new path, and its key and each `<key>#<ID>` reference stay as they are (R487).
+
+Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". An agent revised this, as a subagent: the paths rewritten are a moved spec's own `implements:`, `imports:`, and `tests:` paths and each `implements:` or `imports:` path naming a moved file (R445, which replaces the removed R487). It stays approved.
 
 ## R441
 
@@ -2216,6 +2310,8 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q335 O608, Q361.
 
 Council 2026-12-19, cyber-sdd#289 Q372 O682, the Council's words: "Let's work on that syntax to eliminate any ambiguity." and "O682 grouped, import-style (Recommended)". An agent revised this, as a subagent: a braced group after the key, as `ctl#{E60, E61}`, names items of that file (UC24.18), replacing a bare ID after it that carried its key (UC24.2, removed). An agent also rewrote, as a subagent, its references to an item of the root design spec from `#<ID>` to `/#<ID>` (cyber-sdd#289 Q373 O679). It stays approved.
 
+Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". Council 2026-12-19, cyber-sdd#289 Q389 O716: a design spec is named by its folder path rooted with `/`, as the root design spec is named `/#<ID>`. An agent revised this, as a subagent: a `<key>#<ID>` item resolves in any spec file through a key its `implements:` or `imports:` declares, an `implements:` entry also being an import; its example's `ctl` moves to `imports:`, and a design spec's `imports:` example is added. It succeeds UC24.19, removed, which keyed a design spec's `implementedBy:` (cyber-sdd#289 Q363 O680). It stays approved.
+
 ## UC24.13
 
 Council 2026-12-19, cyber-sdd#289 Q336 O610: "q336: o610. The `implements` is a record, which requires key anyway." Read as: every `implements:` entry declares its key; `implements:` is a record from key to path, not a list. O609 was not chosen. An agent placed this, as a subagent, as a path of UC24, from G21 and G18.
@@ -2224,6 +2320,8 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q336 O610.
 
 Council 2026-12-19, on cyber-sdd#289 F244, the Council's words: "Reword R446 (Recommended)". An agent revised this, as a subagent, to match R446: `implements:` maps each key to a file the spec implements or cites by key (cyber-sdd#289 Q356 O650). It stays approved.
 
+Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". An agent revised this, as a subagent: a spec file carries `implements:` for the files it implements and `imports:` for the files it only cites, a key unique across both. This supersedes the wording "implements or cites by key" placed on cyber-sdd#289 F244. It stays approved.
+
 ## UC24.14
 
 Council 2026-12-19, cyber-sdd#289 Q337 O611: "q337: o611." Read as: a number after `#` always means an issue or pull request (R401); a declared key that is a feature folder name of the project is refused, unless it points to that same spec, so `x#R5` never means two things. O612 was not chosen. An agent placed this, as a subagent, as a path of UC24, from G21 and G18.
@@ -2231,6 +2329,8 @@ Council 2026-12-19, cyber-sdd#289 Q337 O611: "q337: o611." Read as: a number aft
 Approved by the Council 2026-12-19, cyber-sdd#289 Q337 O611.
 
 Council 2026-12-19, cyber-sdd#289 Q363, the Council's own option O680: "relative path works, but it is probably better if we can use import syntax to key them. Because each feature would have a key field components or code that implements it. So it's worthwhile to keep such record at the top so that we can be more concise." An agent revised this, as a subagent: a key a design spec's `implementedBy:` declares is refused as a functional spec's `implements:` key is, so `session#R5` names one thing in a design spec's file too. It stays approved.
+
+Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". An agent revised this, as a subagent: the key may be one either record declares. It stays approved.
 
 ## UC24.15
 
@@ -2246,6 +2346,8 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q339 O613, Q361.
 
 Council 2026-12-19, cyber-sdd#289 Q363, the Council's own option O680: "relative path works, but it is probably better if we can use import syntax to key them. Because each feature would have a key field components or code that implements it. So it's worthwhile to keep such record at the top so that we can be more concise." An agent revised this, as a subagent: a key `parent` a design spec's `implementedBy:` declares is held to the same rule; since that record's paths name functional specs, it is always refused there. It stays approved.
 
+Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". An agent revised this, as a subagent: the key may be one either record declares. It stays approved.
+
 ## R445
 
 Council 2026-12-19, cyber-sdd#289 Q335, the Council's own option O608: "how about taking python, java, or rust approach? The implements declares an alias which the reference can use as the key. then those reference becomes `<key>#<id>`". Read as: a bare ID is local (cyber-sdd#289 Q332 O603); a functional spec's `implements:` declares a key for each file it implements, and `<key>#<ID>` names that file's item; `parent#` stays a built-in key; relative references (cyber-sdd#289 Q331) still work; moving an implemented file rewrites only its path in the `implements:` record, and `<key>#<ID>` references stay as they are. O606 and O607 were not chosen. An agent placed this, as a subagent, from UC24.12, to check G21.
@@ -2258,6 +2360,8 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q335 O608, Q361.
 
 Council 2026-12-19, cyber-sdd#289 Q373 O679, the Council's words: "O679 `/#R282` (Recommended)". An agent rewrote, as a subagent, each reference to an item of the root design spec in its text or annotation from `#<ID>` to `/#<ID>`, several items of the root in one list as one braced group (cyber-sdd#289 Q372 O682). The references name the same items as before; text and state are otherwise unchanged. It stays approved.
 
+Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". Council 2026-12-19, cyber-sdd#289 Q389 O716: a design spec is named by its folder path rooted with `/`, as the root design spec is named `/#<ID>`. An agent revised this, as a subagent: a `<key>#<ID>` item resolves in any spec file through a key its `implements:` or `imports:` declares, an `implements:` entry also being an import; its example's `ctl` moves to `imports:`. It succeeds R487, removed (cyber-sdd#289 Q363 O680). It stays approved.
+
 ## R446
 
 Council 2026-12-19, cyber-sdd#289 Q336 O610: "q336: o610. The `implements` is a record, which requires key anyway." Read as: every `implements:` entry declares its key; `implements:` is a record from key to path, not a list. O609 was not chosen. An agent placed this, as a subagent, from UC24.13, to check G21 and G19: the check reports an `implements:` written the old way, as a list, as it reports any other malformed front matter, and the commands write only the record.
@@ -2265,6 +2369,8 @@ Council 2026-12-19, cyber-sdd#289 Q336 O610: "q336: o610. The `implements` is a 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q336 O610.
 
 Council 2026-12-19, on cyber-sdd#289 F244, the Council's words: "Reword R446 (Recommended)". An agent revised this, as a subagent: `implements:` maps each key to a file the spec implements or cites by key, matching cyber-sdd#289 Q356 O650. Approved by the Council 2026-12-19, on cyber-sdd#289 F244.
+
+Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". An agent revised this, as a subagent: a spec file may carry `implements:` for the files it implements and `imports:` for the files it only cites, a key unique across both. This supersedes the wording "implements or cites by key" the Council approved on cyber-sdd#289 F244. It stays approved.
 
 ## R447
 
@@ -2275,6 +2381,8 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q337 O611.
 Council 2026-12-19, cyber-sdd#289 F220, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: "the commands do not write it" reads "a command asked to write it, in a functional spec it creates (R377) or in a change to an `implements:` record (R465), refuses, names the key, and changes no file". It cites UC26.11 and UC32.1. It stays approved: the revision spells out the refusal "the commands do not write it" already made, as every refusal of this spec does, naming what is refused and changing no file.
 
 Council 2026-12-19, cyber-sdd#289 Q363, the Council's own option O680: "relative path works, but it is probably better if we can use import syntax to key them. Because each feature would have a key field components or code that implements it. So it's worthwhile to keep such record at the top so that we can be more concise." An agent revised this, as a subagent: a key a design spec's `implementedBy:` declares is refused as a functional spec's `implements:` key is, and the commands asked to write one, in a change to a key record or an entry they add (R473), refuse it. It stays approved.
+
+Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". An agent revised this, as a subagent: the key may be one either record of a spec file declares. It stays approved.
 
 ## R448
 
@@ -2292,6 +2400,8 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q339 O613, Q361.
 
 Council 2026-12-19, cyber-sdd#289 Q363, the Council's own option O680: "relative path works, but it is probably better if we can use import syntax to key them. Because each feature would have a key field components or code that implements it. So it's worthwhile to keep such record at the top so that we can be more concise." An agent revised this, as a subagent: a key `parent` a design spec's `implementedBy:` declares is held to the same rule. It stays approved.
 
+Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". An agent revised this, as a subagent: the key may be one either record of a spec file declares. It stays approved.
+
 ## UC26.10
 
 Council 2026-12-19, cyber-sdd#289 Q342 O619, the Council's words: "ok with your recommendations". Read as: creating, moving, or renaming a design spec folder whose last folder name equals an existing `implements:` key that points to another file is refused, naming the key and its file; which to rename is the agent's call. O620 was not chosen. An agent placed this, as a subagent, as a path of UC26, from G18, G22, and G21, with UC24.14: the key would otherwise name two things in that functional spec.
@@ -2299,6 +2409,8 @@ Council 2026-12-19, cyber-sdd#289 Q342 O619, the Council's words: "ok with your 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q342 O619.
 
 Council 2026-12-19, cyber-sdd#289 Q363, the Council's own option O680: "relative path works, but it is probably better if we can use import syntax to key them. Because each feature would have a key field components or code that implements it. So it's worthwhile to keep such record at the top so that we can be more concise." An agent revised this, as a subagent: a key a design spec's `implementedBy:` declares blocks a new design spec's folder name as a functional spec's `implements:` key does. It stays approved.
+
+Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". An agent revised this, as a subagent: the key may be one either record of a spec file declares. It stays approved.
 
 ## UC30.12
 
@@ -2310,6 +2422,8 @@ Council 2026-12-19, the Council's words: "We should make one more rename, changi
 
 Council 2026-12-19, cyber-sdd#289 Q363, the Council's own option O680: "relative path works, but it is probably better if we can use import syntax to key them. Because each feature would have a key field components or code that implements it. So it's worthwhile to keep such record at the top so that we can be more concise." An agent revised this, as a subagent: a key a design spec's `implementedBy:` declares blocks the moved design spec's new folder name as a functional spec's `implements:` key does. It stays approved.
 
+Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". An agent revised this, as a subagent: the key may be one either record of a spec file declares. It stays approved.
+
 ## R449
 
 Council 2026-12-19, cyber-sdd#289 Q342 O619, the Council's words: "ok with your recommendations". Read as: creating, moving, or renaming a design spec folder whose last folder name equals an existing `implements:` key that points to another file is refused, naming the key and its file; which to rename is the agent's call. O620 was not chosen. An agent placed this, as a subagent, from UC26.10 and UC30.12, to check G21 and G18: the command refuses so R447 keeps holding, and renames neither the folder nor the key.
@@ -2317,6 +2431,8 @@ Council 2026-12-19, cyber-sdd#289 Q342 O619, the Council's words: "ok with your 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q342 O619.
 
 Council 2026-12-19, cyber-sdd#289 Q363, the Council's own option O680: "relative path works, but it is probably better if we can use import syntax to key them. Because each feature would have a key field components or code that implements it. So it's worthwhile to keep such record at the top so that we can be more concise." An agent revised this, as a subagent: a key a design spec's `implementedBy:` declares blocks a design spec's folder name as a functional spec's `implements:` key does. It stays approved.
+
+Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". An agent revised this, as a subagent: the key may be one either record of a spec file declares. It stays approved.
 
 ## UC24.16
 
@@ -2342,6 +2458,8 @@ Council 2026-12-19, cyber-sdd#289 Q353 O643, with cyber-sdd#289 Q355, Q357, Q360
 
 Council 2026-12-19, cyber-sdd#289 Q363, the Council's own option O680: "relative path works, but it is probably better if we can use import syntax to key them. Because each feature would have a key field components or code that implements it. So it's worthwhile to keep such record at the top so that we can be more concise." An agent revised this, as a subagent: a `<key>#<ID>` citer is rewritten through the key its key record declares for the destination, a design spec's `implementedBy:` as well as a functional spec's `implements:`.
 
+Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". An agent revised this, as a subagent: a citer's key comes from its `implements:` or `imports:`, an `imports:` entry added when neither declares one.
+
 ## UC25.9
 
 Council 2026-12-19, cyber-sdd#289 F221, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, as a failure path of UC25, from G18 and G20: a move between a design spec and a functional spec is refused, naming both.
@@ -2355,6 +2473,8 @@ Council 2026-12-19, cyber-sdd#289 Q356 O650: a command that needs a key the citi
 Approved by the Council 2026-12-19, cyber-sdd#289 Q356 O650.
 
 Council 2026-12-19, cyber-sdd#289 Q363, the Council's own option O680: "relative path works, but it is probably better if we can use import syntax to key them. Because each feature would have a key field components or code that implements it. So it's worthwhile to keep such record at the top so that we can be more concise." An agent revised this, as a subagent: the citer may be a design spec whose `implementedBy:` declares the key, as well as a functional spec whose `implements:` does. It stays approved.
+
+Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". An agent revised this, as a subagent: the key comes from the citing file's `implements:` or `imports:`, and a missing one is added to `imports:`. It stays approved.
 
 ## UC25.11
 
@@ -2377,6 +2497,8 @@ Council 2026-12-19, cyber-sdd#289 F224, on the Council's instruction of 2026-12-
 Council 2026-12-19, cyber-sdd#289 Q353 O643, with cyber-sdd#289 Q355, Q357, Q360, and Q361. The Council's words: on Q355, "folder path from the project spec folder (`.agents/spec/a/b/` -> `a/b#UC1`)."; on Q360, "they are still valid. What I mean is when adding reference, we write it consistently." and "relative path are valid. short names need to be resolvable, parent is invalid."; on Q361, "parent can be a key name." Read as: a command writes a reference in one form only, `<folder path>#<ID>` for an item of another design spec, `<key>#<ID>` in a functional spec, `#<ID>` for the root design spec, and a bare ID for the citing file's own; on read, a relative path stays valid, a short name is valid while it names one design spec, and the built-in `parent#<ID>` is invalid; `parent` can still be a key a functional spec declares. Q360 corrects Q357's "mark is invalid, the agent should fix the reference": a valid read form is not reported. Council 2026-12-19, cyber-sdd#289 Q358, the Council's words: "good question. Maybe o655?" Read as O655: the root design spec is written `#<ID>`, with nothing before the `#`. Tentative: the words lean ("Maybe"), so the next judge round tests it. An agent revised the example (induced), as a subagent: R400 moved to the root becomes `#R<new>`, written as UC24.8 says, no longer `../README.md#R<new>`.
 
 Council 2026-12-19, cyber-sdd#289 Q372 O682, the Council's words: "Let's work on that syntax to eliminate any ambiguity." and "O682 grouped, import-style (Recommended)". An agent revised this, as a subagent: with no carry-forward, the path is a rewritten item that a braced group holds and that now names another file: it leaves the group, placed as R482 says, as `session#{R42, R43}` becoming `session#R43, steer#R7`; the earlier cases, a bare ID that took its qualifier from the rewritten item (UC24.2, removed), and a refusal when one could not be kept, no longer arise.
+
+Council 2026-12-19, cyber-sdd#289 Q389 O716: a design spec is named by its folder path rooted with `/`, as the root design spec is named `/#<ID>`. An agent revised this, as a subagent: its examples name `/session` and `/steer`.
 
 ## UC26.11
 
@@ -2408,6 +2530,8 @@ Council 2026-12-19, cyber-sdd#289 Q353 O643 and Q358 O655, on the Council's word
 
 Council 2026-12-19, cyber-sdd#289 Q363, the Council's own option O680: "relative path works, but it is probably better if we can use import syntax to key them. Because each feature would have a key field components or code that implements it. So it's worthwhile to keep such record at the top so that we can be more concise." An agent revised this, as a subagent: the use case covers a spec's key record, a design spec's `implementedBy:` as well as a functional spec's `implements:`; its title, its Trigger, from (induced) to (approved) as it places that decision, its Inputs, and its Success name the spec file, and a new key is replaced in the test names only for a functional spec.
 
+Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". An agent revised this, as a subagent: the title, Trigger, Inputs, and Success name a spec file's `implements:` or `imports:`, a key unique across both, and the move of an entry between them (UC32.8); the citation of UC24.19, removed, is dropped, UC24.13 holding the rule. The Trigger and the Success stay approved.
+
 ## UC32.1
 
 Council 2026-12-19, cyber-sdd#289 F220, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, as a failure path of UC32, from G18 and G21: a key UC24.14 or UC24.15 refuses, or an entry with no key, is refused with the key named and no file changed.
@@ -2428,15 +2552,21 @@ Council 2026-12-19, cyber-sdd#289 F220, on the Council's instruction of 2026-12-
 
 Council 2026-12-19, cyber-sdd#289 Q363, the Council's own option O680: "relative path works, but it is probably better if we can use import syntax to key them. Because each feature would have a key field components or code that implements it. So it's worthwhile to keep such record at the top so that we can be more concise." An agent revised this, as a subagent: the spec file named, a design spec or a functional spec, does not exist.
 
+Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". An agent revised this, as a subagent: the key is looked up in either record, and a move is among the changes.
+
 ## UC32.4
 
 Council 2026-12-19, cyber-sdd#289 F220, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, as a failure path of UC32, from G18 and G21: a key the record already declares would name two files.
+
+Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". An agent revised this, as a subagent: a key either record already declares is refused.
 
 ## UC32.5
 
 Council 2026-12-19, cyber-sdd#289 F220, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, as a failure path of UC32, from G18 and G21: an entry whose path names no spec file would leave a reference that resolves to nothing.
 
 Council 2026-12-19, cyber-sdd#289 Q363, the Council's own option O680: "relative path works, but it is probably better if we can use import syntax to key them. Because each feature would have a key field components or code that implements it. So it's worthwhile to keep such record at the top so that we can be more concise." An agent revised this, as a subagent: an `implementedBy:` entry must name a functional spec of the project.
+
+Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". An agent revised this, as a subagent: an entry of either record must name a spec file of the project; that an `imports:` entry names only a spec file is an agent's choice (cyber-sdd#289 Q391).
 
 ## UC32.6
 
@@ -2454,6 +2584,8 @@ Council 2026-12-19, cyber-sdd#289 Q353 O643, with cyber-sdd#289 Q355, Q357, Q360
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q340 O615, Q353 O643.
 
+Council 2026-12-19, cyber-sdd#289 Q389 O716: a design spec is named by its folder path rooted with `/`, as the root design spec is named `/#<ID>`. An agent revised this, as a subagent: the destination is named by its folder path rooted with `/`. It stays approved.
+
 ## R452
 
 Council 2026-12-19, cyber-sdd#289 F222, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this, as a subagent, as a part split from R357 with no change of meaning: the citers, in any spec file, that qualified it by the source spec, rewritten to qualify it by the destination, from UC25, cyber-sdd#289 F142, Q316 O567, and Q340 O615. It keeps R357's state, approved (Approved by the Council 2026-12-19, cyber-sdd#289 Q340 O615). On cyber-sdd#289 F214, on the same instruction, an agent added that an item of the root design spec is written as R457 says, since the path form of R337 cannot name the root: this fills a case the path form could not name, and changes no case it could.
@@ -2461,6 +2593,8 @@ Council 2026-12-19, cyber-sdd#289 F222, on the Council's instruction of 2026-12-
 Council 2026-12-19, cyber-sdd#289 Q353 O643, with cyber-sdd#289 Q355, Q357, Q360, and Q361. The Council's words: on Q355, "folder path from the project spec folder (`.agents/spec/a/b/` -> `a/b#UC1`)."; on Q360, "they are still valid. What I mean is when adding reference, we write it consistently." and "relative path are valid. short names need to be resolvable, parent is invalid."; on Q361, "parent can be a key name." Read as: a command writes a reference in one form only, `<folder path>#<ID>` for an item of another design spec, `<key>#<ID>` in a functional spec, `#<ID>` for the root design spec, and a bare ID for the citing file's own; on read, a relative path stays valid, a short name is valid while it names one design spec, and the built-in `parent#<ID>` is invalid; `parent` can still be a key a functional spec declares. Q360 corrects Q357's "mark is invalid, the agent should fix the reference": a valid read form is not reported. An agent revised this, as a subagent: the rewritten citer is written in the form R472 gives, by the destination's folder path, by the bare new ID in a file of the destination, or as R457 says for the root.
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q340 O615, Q353 O643.
+
+Council 2026-12-19, cyber-sdd#289 Q389 O716: a design spec is named by its folder path rooted with `/`, as the root design spec is named `/#<ID>`. An agent revised this, as a subagent: the destination is named by its folder path rooted with `/`. It stays approved.
 
 ## R453
 
@@ -2494,6 +2628,8 @@ Council 2026-12-19, cyber-sdd#289 Q356 O650: a command that needs a key the citi
 
 Council 2026-12-19, cyber-sdd#289 Q363, the Council's own option O680: "relative path works, but it is probably better if we can use import syntax to key them. Because each feature would have a key field components or code that implements it. So it's worthwhile to keep such record at the top so that we can be more concise." An agent revised this, as a subagent, from (induced) to (approved), as it places that decision: a `<key>#<ID>` citer in a design spec whose `implementedBy:` declares the key for the source is rewritten as one in a functional spec is.
 
+Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". An agent revised this, as a subagent: the key comes from the citing file's `implements:` or `imports:` (R445, which replaces the removed R487), and a missing one is added to `imports:`. It stays approved.
+
 ## R457
 
 Council 2026-12-19, cyber-sdd#289 F214, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, from UC25.11 and UC30.13, to check G18, G20, and G21: the root design spec has no folder under `.agents/spec/` for the path form of R337 to name, so a rewrite that names an item of the root writes `parent#<ID>` when `parent` names the root from the citing file (R386, R414), and otherwise a reference relative to the citing file (R435). The agent chose `parent#` first, where it names the root, so the command gives one result for one input (R342).
@@ -2508,6 +2644,8 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q353 O643.
 
 Council 2026-12-19, cyber-sdd#289 Q373 O679, the Council's words: "O679 `/#R282` (Recommended)". On cyber-sdd#289 F233, an agent re-checked this, as a subagent: it now names the approved form, `/#<ID>` and `/#R282`, rewritten from `#<ID>` and `#R282`. It stays approved.
 
+On cyber-sdd#289 F248, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: a bare citation of a statement moved to the root becomes `/#<new ID>`, the approved form, no longer `#<new ID>`. It stays approved.
+
 ## R458
 
 Council 2026-12-19, cyber-sdd#289 F221, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, from UC25.8, to check G18 and G20: a functional spec's statement moves to another functional spec with the destination's next ID (R365) and every citer rewritten, as relative references since a functional spec has no path form.
@@ -2515,6 +2653,8 @@ Council 2026-12-19, cyber-sdd#289 F221, on the Council's instruction of 2026-12-
 Council 2026-12-19, cyber-sdd#289 Q353 O643, with cyber-sdd#289 Q355, Q357, Q360, and Q361. The Council's words: on Q355, "folder path from the project spec folder (`.agents/spec/a/b/` -> `a/b#UC1`)."; on Q360, "they are still valid. What I mean is when adding reference, we write it consistently." and "relative path are valid. short names need to be resolvable, parent is invalid."; on Q361, "parent can be a key name." Read as: a command writes a reference in one form only, `<folder path>#<ID>` for an item of another design spec, `<key>#<ID>` in a functional spec, `#<ID>` for the root design spec, and a bare ID for the citing file's own; on read, a relative path stays valid, a short name is valid while it names one design spec, and the built-in `parent#<ID>` is invalid; `parent` can still be a key a functional spec declares. Q360 corrects Q357's "mark is invalid, the agent should fix the reference": a valid read form is not reported. Council 2026-12-19, cyber-sdd#289 Q356 O650: a command that needs a key the citing functional spec lacks adds the `implements:` entry and says so. This reverses UC25.10's "the command adds no entry to the citer's `implements:` record on its own". An agent revised this (induced), as a subagent: citers and carried items are written in the form R472 gives, through a key of the destination or of the citer, added as R473 says, no longer as relative references.
 
 Council 2026-12-19, cyber-sdd#289 Q363, the Council's own option O680: "relative path works, but it is probably better if we can use import syntax to key them. Because each feature would have a key field components or code that implements it. So it's worthwhile to keep such record at the top so that we can be more concise." An agent revised this, as a subagent: a `<key>#<ID>` citer is rewritten through the key its key record declares for the destination, a design spec's `implementedBy:` as well as a functional spec's `implements:`.
+
+Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". An agent revised this, as a subagent: a key comes from the citer's or the destination's `implements:` or `imports:`, and a missing one is added to `imports:`.
 
 ## R459
 
@@ -2560,6 +2700,8 @@ Council 2026-12-19, cyber-sdd#289 Q353 O643 and Q358 O655, on the Council's word
 
 Council 2026-12-19, cyber-sdd#289 Q363, the Council's own option O680: "relative path works, but it is probably better if we can use import syntax to key them. Because each feature would have a key field components or code that implements it. So it's worthwhile to keep such record at the top so that we can be more concise." An agent revised this, as a subagent: the change covers a spec's key record, a design spec's `implementedBy:` as well as a functional spec's `implements:`, and a new key is replaced in test names only for a functional spec. It stays approved.
 
+Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". An agent revised this, as a subagent: the records are a spec file's `implements:` and `imports:`, a key unique across both (R446, which carries what the removed R487 held for a record's form). It stays approved.
+
 ## R466
 
 Council 2026-12-19, cyber-sdd#289 F220, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, from UC32.2, to check G18 and G21.
@@ -2570,11 +2712,15 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q348 O633.
 
 Council 2026-12-19, cyber-sdd#289 Q363, the Council's own option O680: "relative path works, but it is probably better if we can use import syntax to key them. Because each feature would have a key field components or code that implements it. So it's worthwhile to keep such record at the top so that we can be more concise." An agent revised this, as a subagent: an entry of either key record is held back by a reference that uses its key, in the spec file, and in a test name only for a functional spec. It stays approved.
 
+Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". An agent revised this, as a subagent: the entry may be one of either record. It stays approved.
+
 ## R467
 
 Council 2026-12-19, cyber-sdd#289 F220, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, from UC26.11 and UC32.1, to check G18 and G21: R446 says the commands write `implements:` only as a record with a key on every entry; this says what a command does when given an entry with no key.
 
 Council 2026-12-19, cyber-sdd#289 Q363, the Council's own option O680: "relative path works, but it is probably better if we can use import syntax to key them. Because each feature would have a key field components or code that implements it. So it's worthwhile to keep such record at the top so that we can be more concise." An agent revised this, as a subagent: the change it covers is to either key record.
+
+Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". An agent revised this, as a subagent: the record changed may be either.
 
 ## R468
 
@@ -2582,11 +2728,15 @@ Council 2026-12-19, cyber-sdd#289 F220, on the Council's instruction of 2026-12-
 
 Council 2026-12-19, cyber-sdd#289 Q363, the Council's own option O680: "relative path works, but it is probably better if we can use import syntax to key them. Because each feature would have a key field components or code that implements it. So it's worthwhile to keep such record at the top so that we can be more concise." An agent revised this, as a subagent: the record it covers is either key record.
 
+Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". An agent revised this, as a subagent: a key either record of the file already declares is refused.
+
 ## R469
 
 Council 2026-12-19, cyber-sdd#289 F220, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, from UC32.5, to check G18 and G21.
 
 Council 2026-12-19, cyber-sdd#289 Q363, the Council's own option O680: "relative path works, but it is probably better if we can use import syntax to key them. Because each feature would have a key field components or code that implements it. So it's worthwhile to keep such record at the top so that we can be more concise." An agent revised this, as a subagent: an `implementedBy:` entry must name a functional spec of the project.
+
+Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". An agent revised this, as a subagent: an entry of either record must name a spec file of the project; that an `imports:` entry names only a spec file is an agent's choice (cyber-sdd#289 Q391).
 
 ## R470
 
@@ -2606,6 +2756,8 @@ Council 2026-12-19, cyber-sdd#289 F231, on the Council's instruction of 2026-12-
 
 Council 2026-12-19, cyber-sdd#289 Q372 O682, the Council's words: "Let's work on that syntax to eliminate any ambiguity." and "O682 grouped, import-style (Recommended)". An agent revised this, as a subagent: the removed item is taken out of its braced group when a group holds it (R481). On cyber-sdd#289 F240, a removal of an ID a range of the list covers is refused as R486 says. UC20.10, which it cited, is removed with no successor.
 
+On cyber-sdd#289 F250, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: the item removed is the one naming the same statement or the same range as written.
+
 ## UC24.17
 
 Council 2026-12-19, cyber-sdd#289 Q353 O643, with cyber-sdd#289 Q355, Q357, Q360, and Q361. The Council's words: on Q355, "folder path from the project spec folder (`.agents/spec/a/b/` -> `a/b#UC1`)."; on Q360, "they are still valid. What I mean is when adding reference, we write it consistently." and "relative path are valid. short names need to be resolvable, parent is invalid."; on Q361, "parent can be a key name." Read as: a command writes a reference in one form only, `<folder path>#<ID>` for an item of another design spec, `<key>#<ID>` in a functional spec, `#<ID>` for the root design spec, and a bare ID for the citing file's own; on read, a relative path stays valid, a short name is valid while it names one design spec, and the built-in `parent#<ID>` is invalid; `parent` can still be a key a functional spec declares. Q360 corrects Q357's "mark is invalid, the agent should fix the reference": a valid read form is not reported. This supersedes, for writes, the relative and short write forms of cyber-sdd#289 Q331 and cyber-sdd#289 Q316 O567, and cyber-sdd#289 Q345 O628. An agent placed this, as a subagent, from those decisions, to check G21 and G18.
@@ -2613,6 +2765,8 @@ Council 2026-12-19, cyber-sdd#289 Q353 O643, with cyber-sdd#289 Q355, Q357, Q360
 Approved by the Council 2026-12-19, cyber-sdd#289 Q353 O643, Q355, Q360.
 
 Council 2026-12-19, cyber-sdd#289 Q372 O682, the Council's words: "Let's work on that syntax to eliminate any ambiguity." and "O682 grouped, import-style (Recommended)". Council 2026-12-19, cyber-sdd#289 Q373 O679, the Council's words: "O679 `/#R282` (Recommended)". Council 2026-12-19, cyber-sdd#289 Q363, the Council's own option O680: "relative path works, but it is probably better if we can use import syntax to key them. Because each feature would have a key field components or code that implements it. So it's worthwhile to keep such record at the top so that we can be more concise." On cyber-sdd#289 F235 and F245, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: the write form covers realization keys and Untraced lines, written with the design spec's full folder path and `/#R<n>` for the root (F235); the citing file of a test name is the functional spec it resolves against, and of a verdict row or a realization edge's annotation the spec file it is recorded beside (F245); an item of a functional spec named from a design spec's file is written `<key>#<ID>` through its `implementedBy:` (Q363 O680), no longer relative to the citing file (cyber-sdd#289 Q363 O658, superseded); the root's items are written `/#<ID>` (Q373 O679); and the items of one file under one qualifier are written as one braced group (Q372 O682). It stays approved.
+
+Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". Council 2026-12-19, cyber-sdd#289 Q389 O716: a design spec is named by its folder path rooted with `/`, as the root design spec is named `/#<ID>`. On cyber-sdd#289 F253, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: a realization key and an item of another design spec are written with the folder path rooted with `/`, as `/spec-integrity/registry#R5` and `/a/b#UC1` (superseding cyber-sdd#289 Q355's `a/b#UC1`); a functional spec's item from a design spec is written through its `implements:` or `imports:`, an `imports:` entry added when neither declares one; a realization edge's annotation is among what a command writes (F253); and a range stays in braces. It stays approved.
 
 ## R472
 
@@ -2622,6 +2776,8 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q353 O643, Q355, Q360.
 
 Council 2026-12-19, cyber-sdd#289 Q372 O682, the Council's words: "Let's work on that syntax to eliminate any ambiguity." and "O682 grouped, import-style (Recommended)". Council 2026-12-19, cyber-sdd#289 Q373 O679, the Council's words: "O679 `/#R282` (Recommended)". Council 2026-12-19, cyber-sdd#289 Q363, the Council's own option O680: "relative path works, but it is probably better if we can use import syntax to key them. Because each feature would have a key field components or code that implements it. So it's worthwhile to keep such record at the top so that we can be more concise." On cyber-sdd#289 F235 and F245, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: the write form covers realization keys and Untraced lines, written with the design spec's full folder path and `/#R<n>` for the root (F235); the citing file of a test name is the functional spec it resolves against, and of a verdict row or a realization edge's annotation the spec file it is recorded beside (F245); an item of a functional spec named from a design spec's file is written `<key>#<ID>` through its `implementedBy:` (Q363 O680), no longer relative to the citing file (cyber-sdd#289 Q363 O658, superseded); the root's items are written `/#<ID>` (Q373 O679); and the items of one file under one qualifier are written as one braced group (Q372 O682). It stays approved.
 
+Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". Council 2026-12-19, cyber-sdd#289 Q389 O716: a design spec is named by its folder path rooted with `/`, as the root design spec is named `/#<ID>`. On cyber-sdd#289 F253, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: a realization key and an item of another design spec are written with the folder path rooted with `/` (superseding cyber-sdd#289 Q355's unrooted folder path); a functional spec's item from a design spec is written through its `implements:` or `imports:` (R445, which replaces the removed R487), an `imports:` entry added when neither declares one; a realization edge's annotation is among what a command writes (F253); and a range stays in braces. It stays approved.
+
 ## R473
 
 Council 2026-12-19, cyber-sdd#289 Q356 O650: a command that needs a key the citing functional spec lacks adds the `implements:` entry and says so. This reverses UC25.10's "the command adds no entry to the citer's `implements:` record on its own". An agent placed this, as a subagent, from UC24.17 and UC25.10, to check G21 and G18. The key's name is left to a lower rung: the design spec asks only that the record does not already declare it and that R447 and R448 accept it.
@@ -2630,6 +2786,8 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q356 O650.
 
 Council 2026-12-19, cyber-sdd#289 Q363, the Council's own option O680: "relative path works, but it is probably better if we can use import syntax to key them. Because each feature would have a key field components or code that implements it. So it's worthwhile to keep such record at the top so that we can be more concise." An agent revised this, as a subagent: the command adds a missing key entry to a design spec's `implementedBy:` as it does to a functional spec's `implements:`. It stays approved.
 
+Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". An agent revised this, as a subagent: a missing key is added to the citing file's `imports:`, never to its `implements:`, in any spec file. It stays approved.
+
 ## UC33
 
 Council 2026-12-19, cyber-sdd#289 Q354 O645, the Council's words: "failure. `check` is using the parser, which is about validating the syntax. The linter/formatter should update the list to remove the duplicate. This includes range form `A1-A5, A3` -> `A1-A5`, `A1-A5, A6` -> `A1-A6`." Read as: a duplicate in a reference list fails the check as a failure of its own kind, an ID a range of the list already covers among them; a format command drops each duplicate and merges an adjacent ID into its range (UC33), written `..` (cyber-sdd#289 Q359). An agent placed this use case, as a subagent; the Trigger and the Success place the Council's words, and the Entry points and Inputs are induced from the other commands.
@@ -2637,6 +2795,8 @@ Council 2026-12-19, cyber-sdd#289 Q354 O645, the Council's words: "failure. `che
 Approved by the Council 2026-12-19, cyber-sdd#289 Q354 O645, for the Trigger and the Success.
 
 Council 2026-12-19, cyber-sdd#289 Q371 O674 and cyber-sdd#289 Q365 O663, the Council's words: "O674 overlap = duplicate (Recommended)" and "O663 merge now (Recommended)". Council 2026-12-19, cyber-sdd#289 Q372 O682, the Council's words: "Let's work on that syntax to eliminate any ambiguity." and "O682 grouped, import-style (Recommended)". On cyber-sdd#289 F238, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised the Trigger and the Success, as a subagent: the format command drops duplicates keeping the first in list order, drops an ID a range covers and a range inside another, merges overlapping ranges (Q371 O674, Q365 O663) and an ID or range next to a range's end, gathers the items of one file into one braced group (Q372 O682), and its result is the same however often it runs (F238). UC33.4, on a bare ID after a dropped or merged item, is removed with no successor (Q372 O682).
+
+Council 2026-12-19, cyber-sdd#289 Q385 O706: a range covers only the IDs at the level of its ends. Council 2026-12-19, cyber-sdd#289 Q389 O716: a design spec is named by its folder path rooted with `/`, as the root design spec is named `/#<ID>`. On cyber-sdd#289 F249, cyber-sdd#289 F251, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: of two items that name the same statement, cover the same IDs, or are written alike, the first is kept, and an ID a range covers is dropped wherever it sits, as `R3, G18, R1..R5` becomes `G18, R1..R5`, so the clauses no longer contradict each other (F249); a range covers its own spec file's IDs at the level of its ends (Q385 O706); a braced group's members count as items (F251); and the example names `/session`. The Success stays approved.
 
 ## UC33.1
 
@@ -2674,6 +2834,8 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q354 O645.
 
 Council 2026-12-19, cyber-sdd#289 Q371 O674 and cyber-sdd#289 Q365 O663, the Council's words: "O674 overlap = duplicate (Recommended)" and "O663 merge now (Recommended)". On cyber-sdd#289 F238, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: of two duplicates the first in list order is kept; an ID a range covers is dropped whether or not it names a statement (an agent's choice, F238); a range inside another is dropped; and overlapping ranges of one spec file are merged (Q371 O674, Q365 O663, withdrawing the agent choice cyber-sdd#289 Q365 O662). It stays approved.
 
+On cyber-sdd#289 F249, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." Council 2026-12-19, cyber-sdd#289 Q385 O706: a range covers only the IDs at the level of its ends. An agent revised this, as a subagent: of two IDs naming the same statement, two ranges covering the same IDs, or two other items written alike, the first is kept, and an ID a range covers is dropped wherever it sits, as `R3, G18, R1..R5` becomes `G18, R1..R5`, so the first clause no longer contradicts the others (F249); a range covers its own spec file's IDs at the level of its ends (R490). It stays approved.
+
 ## R475
 
 Council 2026-12-19, cyber-sdd#289 Q354 O645, the Council's words: "failure. `check` is using the parser, which is about validating the syntax. The linter/formatter should update the list to remove the duplicate. This includes range form `A1-A5, A3` -> `A1-A5`, `A1-A5, A6` -> `A1-A6`." Read as: a duplicate in a reference list fails the check as a failure of its own kind, an ID a range of the list already covers among them; a format command drops each duplicate and merges an adjacent ID into its range (UC33), written `..` (cyber-sdd#289 Q359). An agent placed this, as a subagent, from UC33, to check G19 and G18: an adjacent ID is merged into its range, at either end. Overlapping ranges are not covered: the Council's words name an ID beside a range, not two ranges.
@@ -2682,11 +2844,15 @@ Approved by the Council 2026-12-19, cyber-sdd#289 Q354 O645.
 
 Council 2026-12-19, cyber-sdd#289 Q371 O674 and cyber-sdd#289 Q365 O663, the Council's words: "O674 overlap = duplicate (Recommended)" and "O663 merge now (Recommended)". On cyber-sdd#289 F238, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: a range next to a range merges as an ID does (Q365 O663), an ID merges only when it names a statement, an ID next to two ranges joins the earlier in the list, and the merged range takes the place of the first item merged (F238). It stays approved.
 
+Council 2026-12-19, cyber-sdd#289 Q385 O706: a range covers only the IDs at the level of its ends. An agent revised this, as a subagent: two items are next to each other only at the same level (R490, cyber-sdd#289 F252). It stays approved.
+
 ## R476
 
 Council 2026-12-19, cyber-sdd#289 Q354 O645, the Council's words: "failure. `check` is using the parser, which is about validating the syntax. The linter/formatter should update the list to remove the duplicate. This includes range form `A1-A5, A3` -> `A1-A5`, `A1-A5, A6` -> `A1-A6`." Read as: a duplicate in a reference list fails the check as a failure of its own kind, an ID a range of the list already covers among them; a format command drops each duplicate and merges an adjacent ID into its range (UC33), written `..` (cyber-sdd#289 Q359). An agent placed this (induced), as a subagent, from UC33 and UC33.4, to check G18 and G21: what the format keeps names what it named before (R470), with a record paragraph and the all-or-nothing change of R320.
 
 Council 2026-12-19, cyber-sdd#289 Q372 O682, the Council's words: "Let's work on that syntax to eliminate any ambiguity." and "O682 grouped, import-style (Recommended)". On cyber-sdd#289 F238, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent, from (induced) to (approved), as it places that decision: the format command gathers the items of one spec file under qualifiers written alike into one braced group, a group of one written without braces (Q372 O682), and repeats until nothing changes, so formatting a formatted list changes nothing (F238). UC33.4, which it cited, is removed with no successor.
+
+Council 2026-12-19, cyber-sdd#289 Q389 O716: a design spec is named by its folder path rooted with `/`, as the root design spec is named `/#<ID>`. On cyber-sdd#289 F251, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: a group of one range keeps its braces, a group's members count as items (R491), and its example names `/session`. It stays approved.
 
 ## R477
 
@@ -2708,21 +2874,17 @@ Council 2026-12-19, cyber-sdd#289 Q354 O645, the Council's words: "failure. `che
 
 Council 2026-12-19, cyber-sdd#289 F240, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, as a path of UC20: removing an ID that a range of the list covers would leave the range still covering it, so the command refuses and names the range, as cyber-sdd#289 Q270 O464 has a removal refuse for a range's end (UC21.3).
 
+On cyber-sdd#289 F250, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: a range that a range of the list covers in whole or in part, and that the list does not hold as written, as `R2..R3` from `R1..R5`, is refused as an ID is.
+
 ## UC24.18
 
 Council 2026-12-19, cyber-sdd#289 Q372 O682, the Council's words: "Let's work on that syntax to eliminate any ambiguity." and "O682 grouped, import-style (Recommended)". An agent placed this (approved), as a subagent, as an extension of UC24 that places the decision: a qualifier over a braced group qualifies each member, a qualifier covers the one ID or the group after it and nothing beyond, a bare ID is local wherever it sits, and a decision or issue item qualifies nothing. It replaces UC24.2. On cyber-sdd#289 F241, a range of another file is written in a group, as `session#{R1..R5}`, and `session#R1..R5` and `/#K1../#K11` are no form (an agent's choice), superseding cyber-sdd#289 Q370 O672.
 
-## UC24.19
-
-Council 2026-12-19, cyber-sdd#289 Q363, the Council's own option O680: "relative path works, but it is probably better if we can use import syntax to key them. Because each feature would have a key field components or code that implements it. So it's worthwhile to keep such record at the top so that we can be more concise." An agent placed this (approved), as a subagent, as an extension of UC24 that places the decision: a design spec's `implementedBy:` record at the top of its file keys the functional specs it cites, and `<key>#<ID>` in the design spec names their items. The name `implementedBy:`, and that the record need not agree with the functional spec's `implements:`, are an agent's choices.
+Council 2026-12-19, cyber-sdd#289 Q389 O716: a design spec is named by its folder path rooted with `/`, as the root design spec is named `/#<ID>`. Council 2026-12-19, cyber-sdd#289 Q387: the Council confirmed as approved that the old `#<ID>` root form no longer resolves and that a qualified range is written only inside braces. An agent revised this, as a subagent: its examples name the design spec `/session`, and the qualifiers it accepts are UC24.12's keys from either record and UC24.20's unrooted form, UC24.19 being removed. It stays approved.
 
 ## UC25.13
 
 Council 2026-12-19, cyber-sdd#289 F240, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, as a path of UC25: a moved statement that ends a cited range, or lies inside one, would leave the range citing what is no longer there, so the command refuses and names the range, as cyber-sdd#289 Q270 O464 has a removal and a renumbering refuse for a range's end (UC21.3, UC22.2).
-
-## UC27.8
-
-Council 2026-12-19, cyber-sdd#289 Q363, the Council's own option O680: "relative path works, but it is probably better if we can use import syntax to key them. Because each feature would have a key field components or code that implements it. So it's worthwhile to keep such record at the top so that we can be more concise." An agent placed this (approved), as a subagent, as a path of UC27: removing a functional spec drops the `implementedBy:` entry that names it, once no reference uses its key.
 
 ## R480
 
@@ -2732,13 +2894,19 @@ Council 2026-12-19, cyber-sdd#289 F243, on the Council's instruction of 2026-12-
 
 Council 2026-12-19, cyber-sdd#289 Q372 O682, the Council's words: "Let's work on that syntax to eliminate any ambiguity." and "O682 grouped, import-style (Recommended)". An agent placed this (approved), as a subagent, from UC24.18. It replaces R338. On cyber-sdd#289 F237 and F241, a qualifier covers one ID or a braced group and nothing beyond, and a range of another file is written in a group (an agent's choice for the form of a qualified range), superseding cyber-sdd#289 Q370 O672.
 
+Council 2026-12-19, cyber-sdd#289 Q389 O716: a design spec is named by its folder path rooted with `/`, as the root design spec is named `/#<ID>`. Council 2026-12-19, cyber-sdd#289 Q387: the Council confirmed as approved that the old `#<ID>` root form no longer resolves and that a qualified range is written only inside braces. An agent revised this, as a subagent: its examples name `/session`, and the qualifiers it accepts are R445's keys from either record and R489's unrooted form, R487 being removed. It stays approved.
+
 ## R482
 
 Council 2026-12-19, cyber-sdd#289 F236, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, from UC24.17 and cyber-sdd#289 Q372 O682: an added item joins the braced group of its file under its qualifier, or goes at the end of the list; an item a command rewrites keeps its place while it names an item of its group's file, and otherwise leaves the group; and where an item sits changes nothing it names (an agent's choice of where an added item goes).
 
+Council 2026-12-19, cyber-sdd#289 Q389 O716: a design spec is named by its folder path rooted with `/`, as the root design spec is named `/#<ID>`. On cyber-sdd#289 F261, cyber-sdd#289 F251, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: an added item goes into the first such group in list order (F261), a group left with one range keeps its braces (F251), and its example names `/session`.
+
 ## R483
 
 Council 2026-12-19, cyber-sdd#289 F242, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, from UC21, UC22, and UC25: a realization key is the whole section, heading, edge lines, and their annotations (/#R285), so a removal drops it and a renumbering or a move rewrites each edge ID `R<old>-E<m>` to `R<new>-E<m>`, which agrees with `src/realization/select.spec.md` E12 and E14.
+
+On cyber-sdd#289 F253, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: a moved section's annotation items are rewritten to name the same items from the destination, as R454 does for a statement, and an annotation item elsewhere that cites the moved statement names its new ID.
 
 ## R484
 
@@ -2752,10 +2920,84 @@ Council 2026-12-19, cyber-sdd#289 F240, on the Council's instruction of 2026-12-
 
 Council 2026-12-19, cyber-sdd#289 F240, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, from UC20.12.
 
-## R487
+On cyber-sdd#289 F250, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: a range the list covers in whole or in part and does not hold as written, as `R2..R3` from `R1..R5`, is refused as an ID is.
 
-Council 2026-12-19, cyber-sdd#289 Q363, the Council's own option O680: "relative path works, but it is probably better if we can use import syntax to key them. Because each feature would have a key field components or code that implements it. So it's worthwhile to keep such record at the top so that we can be more concise." An agent placed this (approved), as a subagent, from UC24.19: the `implementedBy:` record, its check, its resolution, and its rewrite on a move.
+## UC20.13
 
-## R488
+On cyber-sdd#289 F250, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, as a path of UC20: an added reference that covers a statement in common with an item, without naming the same statement or the same range as written, would make a duplicate (UC23.10), so the command refuses and names the item, the smaller change than rewriting the list (an agent's choice for an added ID a range covers, cyber-sdd#289 Q393).
 
-Council 2026-12-19, cyber-sdd#289 Q363, the Council's own option O680: "relative path works, but it is probably better if we can use import syntax to key them. Because each feature would have a key field components or code that implements it. So it's worthwhile to keep such record at the top so that we can be more concise." An agent placed this (approved), as a subagent, from UC27.8.
+## UC20.14
+
+On cyber-sdd#289 F256, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, as a path of UC20: an ambiguous or keyed name on the command line.
+
+## UC21.16
+
+On cyber-sdd#289 F256, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, as a path of UC21: an ambiguous or keyed name on the command line, for the statement or its successor.
+
+## UC22.10
+
+On cyber-sdd#289 F256, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, as a path of UC22: an ambiguous or keyed name on the command line.
+
+## UC25.14
+
+On cyber-sdd#289 F256, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, as a path of UC25: an ambiguous or keyed name on the command line, or a destination named in no form R493 gives.
+
+## UC24.20
+
+Council 2026-12-19, cyber-sdd#289 Q389 O716: a design spec is named by its folder path rooted with `/`, as the root design spec is named `/#<ID>`. An agent placed this (induced), as a subagent, as an extension of UC24: the unrooted path and the last folder name alone, which UC24.1 held before, stay valid on read, as cyber-sdd#289 Q360's "short names need to be resolvable" kept them; that the rooted form leaves them valid is an agent's choice (cyber-sdd#289 Q390), so this statement is induced.
+
+## UC24.21
+
+Council 2026-12-19, cyber-sdd#289 Q385 O706: a range covers only the IDs at the level of its ends. On cyber-sdd#289 F249, cyber-sdd#289 F252, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (approved), as a subagent, as an extension of UC24 that places the decision, with F249's rule that a range covers only IDs of its own spec file, which R437 and R481 already imply.
+
+## UC27.9
+
+Council 2026-12-19, cyber-sdd#289 Q386 O708, the Council's words: "O708 yes. But we probably need the same `to-be-removed` approach so that the agent can make the necessary adjustments." An agent placed this (approved), as a subagent, as a path of UC27 that places the decision, on judge finding cyber-sdd#289 F254: the first removal of a file an entry names marks it and names each entry and citer.
+
+## UC27.10
+
+Council 2026-12-19, cyber-sdd#289 Q386 O708, the Council's words: "O708 yes. But we probably need the same `to-be-removed` approach so that the agent can make the necessary adjustments." Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". An agent placed this (approved), as a subagent, as a path of UC27 that places the decision: the second removal completes and drops each entry no `<key>#<ID>` uses, and is refused while one does. It succeeds UC27.8, removed.
+
+## UC27.11
+
+Council 2026-12-19, cyber-sdd#289 Q386 O708, the Council's words: "O708 yes. But we probably need the same `to-be-removed` approach so that the agent can make the necessary adjustments." An agent placed this (induced), as a subagent, as a path of UC27: the check's warning, the refusal of a new reference or entry, and the withdrawn mark follow a marked statement's (UC23.16, UC18.9, UC20.9, UC21.14), an agent's choice (cyber-sdd#289 Q395).
+
+## UC32.8
+
+Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". An agent placed this (induced), as a subagent, as a path of UC32: with a key unique across both records, an entry in use could not otherwise pass from `imports:` to `implements:`, an agent's choice (cyber-sdd#289 Q394).
+
+## R489
+
+Council 2026-12-19, cyber-sdd#289 Q389 O716: a design spec is named by its folder path rooted with `/`, as the root design spec is named `/#<ID>`. An agent placed this (induced), as a subagent, from UC24.20, to check G21; an agent's choice (cyber-sdd#289 Q390).
+
+## R490
+
+Council 2026-12-19, cyber-sdd#289 Q385 O706: a range covers only the IDs at the level of its ends. On cyber-sdd#289 F249, cyber-sdd#289 F252, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (approved), as a subagent, from UC24.21, to check G21 and G19.
+
+## R491
+
+On cyber-sdd#289 F251, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, from UC24.18, UC23.10, UC33, and UC20.2, to check G19 and G21: `/session#{R42, R42}` is a duplicate, and formatting `/session#{R1..R5}, /session#R3` ends at `/session#{R1..R5}`, a group of one range keeping its braces since a qualified range is written only in braces (R481).
+
+## R492
+
+On cyber-sdd#289 F250, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, from UC20.13, to check G18 and G19 (an agent's choice for an added ID a range covers, cyber-sdd#289 Q393).
+
+## R493
+
+On cyber-sdd#289 F256, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent placed this (induced), as a subagent, from UC20.14, UC21.16, UC22.10, and UC25.14, to check G18 and G21: on the command line no citing file declares a key, and an ambiguous bare ID is refused as R308 refuses it for a read.
+
+## R494
+
+Council 2026-12-19, cyber-sdd#289 Q386 O708, the Council's words: "O708 yes. But we probably need the same `to-be-removed` approach so that the agent can make the necessary adjustments." An agent placed this (approved), as a subagent, from UC27.9, to check G18 and G22.
+
+## R495
+
+Council 2026-12-19, cyber-sdd#289 Q386 O708, the Council's words: "O708 yes. But we probably need the same `to-be-removed` approach so that the agent can make the necessary adjustments." Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". An agent placed this (approved), as a subagent, from UC27.10, to check G18 and G22. It succeeds R488, removed.
+
+## R496
+
+Council 2026-12-19, cyber-sdd#289 Q386 O708, the Council's words: "O708 yes. But we probably need the same `to-be-removed` approach so that the agent can make the necessary adjustments." An agent placed this (induced), as a subagent, from UC27.11, to check G18, G19, and G22; an agent's choice (cyber-sdd#289 Q395).
+
+## R497
+
+Council 2026-12-19, cyber-sdd#289 Q388 O715, the Council's words: "for import statements (which the functional spec's `implements` is), you typically don't have a reverse link". An agent placed this (induced), as a subagent, from UC32.8, to check G18 and G21; an agent's choice (cyber-sdd#289 Q394).

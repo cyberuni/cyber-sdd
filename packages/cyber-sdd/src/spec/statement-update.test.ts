@@ -336,7 +336,8 @@ describe('update a statement through the spec reference graph (spec-integrity UC
 		const o = run({ state: 'tentative', addFrom: ['R2'], removeFrom: ['R1'] }, at(DESIGN))
 		expect(o).toMatchObject({ updated: true, address: DESIGN })
 		expect(get(DESIGN)).toContain('(tentative) The outcome sentence.\n  <!-- ail sdd.from: R2 -->')
-		expect(get(RECORD)).toContain('## T\n\nUpdated through the command: state induced to tentative')
+		expect(get(RECORD)).toContain('## Section: T\n\nUpdated through the command: state induced to tentative')
+		expect(checkProject(root).failures).toEqual([])
 		expect(refused({ text: 'x.' }, `${at(DESIGN)}#UC1 Success`).reason).toBe('missing')
 	})
 	it('E17: a sdd.decided-by item is added and removed, a label joining its source group, and the others stay', () => {
@@ -501,6 +502,10 @@ describe('update a statement through the spec reference graph (spec-integrity UC
 		expect(get(DESIGN)).toContain(
 			'- (induced) **Trigger:** a bullet with a state and no ID.\n  <!-- ail sdd.decided-by: Council 2026-12-09 -->',
 		)
+		// The record paragraph of an ID-less line goes to the entry validate E32 reads: its section, not the bare title.
+		expect(get(RECORD)).toContain('## Section: Requirements\n')
+		expect(get(RECORD)).not.toMatch(/^## Requirements$/m)
+		expect(get(RECORD)).not.toContain('## **')
 	})
 	it('E26: a statement whose text starts on the line after its state keeps its form when only its references change', () => {
 		put(DESIGN, spec('', stmt('R1'), '- R2 (induced)\n  wrapped text.\n  <!-- ail id: R2; sdd.from: R1 -->\n'))

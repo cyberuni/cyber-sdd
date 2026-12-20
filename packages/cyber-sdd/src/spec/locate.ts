@@ -5,6 +5,7 @@ import { existsSync } from 'node:fs'
 import { basename, resolve } from 'node:path'
 import { type Doc, specFile } from './markdown.js'
 import type { Reading } from './reading.js'
+import { sectionHeading } from './record.js'
 import { indentOf, isFieldLine, isHeadingStatement, isStateLine, isStatementLine, parseAt } from './statement.js'
 
 /** The statements of the project, or of one file, that hold an ID: each with its file relative to the project and its line. */
@@ -102,7 +103,7 @@ export function locate(reading: Reading, base: string, name: string, cwd: string
 				{ candidates: hits.map((i) => ({ file: shown(only), line: i + 1 })) },
 			)
 		const i = hits[0] as number
-		return { ok: true, at: { abs: only, index: i, address: shown(only), heading: headingAbove(doc, i, only) } }
+		return { ok: true, at: { abs: only, index: i, address: shown(only), heading: entryHeadingAbove(doc, i, only) } }
 	}
 	const held = statementsHeld(reading, base, id, only)
 	if (held.length === 0)
@@ -151,6 +152,18 @@ function headingAbove(doc: Doc, i: number, file: string): string {
 	return basename(file)
 }
 
+/**
+ * The heading of the record entry of a line that opens with its state and holds no ID (validate E32): the use case's `UC<n>`
+ * for a field bullet under a use case's heading, else `Section: <the heading above it>`.
+ */
+function entryHeadingAbove(doc: Doc, i: number, file: string): string {
+	const above = headingAbove(doc, i, file)
+	const uc = /^\s*[-*+]\s/.test(doc.lines[i] as string)
+		? /^\**(UC\d+)\b/.exec(above.replace(/^\*+/, ''))?.[1]
+		: undefined
+	return uc ?? sectionHeading(above)
+}
+
 /** The state-opening line at a line of a spec file (R402): a statement with an ID, or a paragraph that opens with its state and has none. */
 function locateLine(reading: Reading, name: string, at: { path: string; line: number }, cwd: string): Locate {
 	const none = (reason: LocateReason, message: string): Locate => ({ ok: false, reason, message })
@@ -174,14 +187,17 @@ function locateLine(reading: Reading, name: string, at: { path: string; line: nu
 			: `\`${line.trim().slice(0, 80)}\``
 	if (!doc.skip[i]) {
 		// The ID comes from the line itself: the snapshot keeps one statement for an ID that a file declares twice.
-		const id = /^\s*[-*+]\s+([^\s:]+)/.exec(line)?.[1]
+		const id = /^\s*[-*+]\s+\*{0,2}([^\s:*]+)/.exec(line)?.[1]
 		if (id !== undefined && isStatementLine(line) && !isFieldLine(line))
 			return { ok: true, at: { abs, index: i, id, address: `${shown}:${at.line}`, heading: id } }
 		// A paragraph that opens with its state, or a list item that does (E23): a use case's field bullet written `- (state) **Trigger:** text`.
 		if (isStateLine(line)) {
 			const p = parseAt(doc, i)
 			if (p.ok && p.bare)
-				return { ok: true, at: { abs, index: i, address: `${shown}:${at.line}`, heading: headingAbove(doc, i, abs) } }
+				return {
+					ok: true,
+					at: { abs, index: i, address: `${shown}:${at.line}`, heading: entryHeadingAbove(doc, i, abs) },
+				}
 		}
 	}
 	return none('usage', `${shown}:${at.line} is no statement line, it is ${there}, so nothing was written`)

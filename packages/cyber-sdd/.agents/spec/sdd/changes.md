@@ -68,9 +68,15 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q226 O346) on the line "`/sdd:sdd` is the interpreter. It processes the prose…"
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q226 O346` is named from the dated record: Council 2026-12-09 (dated records that quote it). Updated through the command: removed sdd.from Q226 O346; added sdd.decided-by Council 2026-12-09 Q226; added sdd.decided-by Council 2026-12-09 O346.
+
 ## Section: What
 
 Record before 2026-12-18: (assumed, from parent R216, R221, R227; Q226 O346) on the line "The Council states what it wants in its…"
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q226 O346` is named from the dated record: Council 2026-12-09 (dated records that quote it). Updated through the command: removed sdd.from Q226 O346; added sdd.decided-by Council 2026-12-09 Q226; added sdd.decided-by Council 2026-12-09 O346.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R216; added sdd.from project-spec#R221; added sdd.from project-spec#R227; removed sdd.from parent R216; removed sdd.from parent R221; removed sdd.from parent R227.
 
 ## UC12
 
@@ -161,13 +167,3 @@ Record before 2026-12-18: (assumed, from skills/sdd/SKILL.md step 6; Q227 O353)
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q227 O353` is named from the dated record: Council 2026-12-09 (dated records that quote it). Updated through the command: removed sdd.from Q227 O353; added sdd.decided-by Council 2026-12-09 Q227; added sdd.decided-by Council 2026-12-09 O353.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
-
-## SDD: the interpreter
-
-Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q226 O346` is named from the dated record: Council 2026-12-09 (dated records that quote it). Updated through the command: removed sdd.from Q226 O346; added sdd.decided-by Council 2026-12-09 Q226; added sdd.decided-by Council 2026-12-09 O346.
-
-## What
-
-Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q226 O346` is named from the dated record: Council 2026-12-09 (dated records that quote it). Updated through the command: removed sdd.from Q226 O346; added sdd.decided-by Council 2026-12-09 Q226; added sdd.decided-by Council 2026-12-09 O346.
-
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R216; added sdd.from project-spec#R221; added sdd.from project-spec#R227; removed sdd.from parent R216; removed sdd.from parent R221; removed sdd.from parent R227.

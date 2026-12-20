@@ -50,9 +50,15 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 Record before 2026-12-18: (assumed, from parent R222, R231, R232; Q226 O346; revised by an agent from the Council's decision Q230 O354, 2026-12-09; was: A spec that passes its gate is carried ...) on the line "A spec that is ready (parent K14) is…"
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q226 O346`, `Q230 O354` is named from the dated record: Council 2026-12-09 (dated records that quote it). Updated through the command: removed sdd.from Q226 O346; removed sdd.from Q230 O354; added sdd.decided-by Council 2026-12-09 Q226; added sdd.decided-by Council 2026-12-09 O346; added sdd.decided-by Council 2026-12-09 Q230; added sdd.decided-by Council 2026-12-09 O354.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R222; added sdd.from project-spec#R231; added sdd.from project-spec#R232; removed sdd.from parent R222; removed sdd.from parent R231; removed sdd.from parent R232.
+
 ## Section: What
 
 Record before 2026-12-18: (assumed, Q226 O346; "has passed its gate" revised to "is ready" by an agent from the Council's decision Q230 O354, 2026-12-09) on the line "`implement-workflow` is the narrow workflow from `{spec}` to…"
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q226 O346`, `Q230 O354` is named from the dated record: Council 2026-12-09 (dated records that quote it). Updated through the command: removed sdd.from Q226 O346; removed sdd.from Q230 O354; added sdd.decided-by Council 2026-12-09 Q226; added sdd.decided-by Council 2026-12-09 O346; added sdd.decided-by Council 2026-12-09 Q230; added sdd.decided-by Council 2026-12-09 O354.
 
 ## UC8
 
@@ -97,6 +103,14 @@ Record before 2026-12-18: (induced, from ../realization.md; Q226 O346; R258 adde
 Council 2026-12-19, cyber-sdd#289 F234, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised the line, as a subagent of a spec-integrity Write: the criteria are cited `/#R<n>` in the parent's realization, no longer `parent#R<n>` (cyber-sdd#289 Q373 O679, spec-integrity R472).
 
 Council 2026-12-19, cyber-sdd#289 Q402 O747, the Council's words: "q402 q403: ok.": a realization declares `implements: spec: ./spec.md`, and its bare IDs name that spec's items. An agent revised the line, as a subagent of a spec-integrity Write: the criteria are keyed `R<n>` in the parent's realization (spec-integrity R505, the agent choice cyber-sdd#289 Q413 O771), no longer `/#R<n>`, which no longer resolves (cyber-sdd#289 Q396 O744).
+
+Unit 8 of spec-integrity: the bare R78 named the root's R78. Updated through the command: added sdd.from parent R78; removed sdd.from R78.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q226 O346`, `Q12 O25`, `J32` is named from the dated record: Council 2026-12-09 (dated records that quote it), Council 2026-12-13 (dated records that quote it). Updated through the command: removed sdd.from Q226 O346; removed sdd.from Q12 O25; removed sdd.from J32; added sdd.decided-by Council 2026-12-09 Q226; added sdd.decided-by Council 2026-12-09 O346; added sdd.decided-by Council 2026-12-13 Q12; added sdd.decided-by Council 2026-12-13 O25; added sdd.decided-by Council 2026-12-13 J32.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from realization; removed sdd.from .agents/spec/realization.md; imports entry realization.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R258; added sdd.from project-spec#R78; removed sdd.from R258; removed sdd.from parent R78.
 
 ## R100.1
 
@@ -195,23 +209,3 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 Record before 2026-12-18: (induced, from src/realization/serves.ts serves)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from serves; removed sdd.from src/realization/serves.ts; imports entry serves.
-
-## What it serves
-
-Unit 8 of spec-integrity: the bare R78 named the root's R78. Updated through the command: added sdd.from parent R78; removed sdd.from R78.
-
-Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q226 O346`, `Q12 O25`, `J32` is named from the dated record: Council 2026-12-09 (dated records that quote it), Council 2026-12-13 (dated records that quote it). Updated through the command: removed sdd.from Q226 O346; removed sdd.from Q12 O25; removed sdd.from J32; added sdd.decided-by Council 2026-12-09 Q226; added sdd.decided-by Council 2026-12-09 O346; added sdd.decided-by Council 2026-12-13 Q12; added sdd.decided-by Council 2026-12-13 O25; added sdd.decided-by Council 2026-12-13 J32.
-
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from realization; removed sdd.from .agents/spec/realization.md; imports entry realization.
-
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R258; added sdd.from project-spec#R78; removed sdd.from R258; removed sdd.from parent R78.
-
-## Implement
-
-Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q226 O346`, `Q230 O354` is named from the dated record: Council 2026-12-09 (dated records that quote it). Updated through the command: removed sdd.from Q226 O346; removed sdd.from Q230 O354; added sdd.decided-by Council 2026-12-09 Q226; added sdd.decided-by Council 2026-12-09 O346; added sdd.decided-by Council 2026-12-09 Q230; added sdd.decided-by Council 2026-12-09 O354.
-
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R222; added sdd.from project-spec#R231; added sdd.from project-spec#R232; removed sdd.from parent R222; removed sdd.from parent R231; removed sdd.from parent R232.
-
-## What
-
-Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q226 O346`, `Q230 O354` is named from the dated record: Council 2026-12-09 (dated records that quote it). Updated through the command: removed sdd.from Q226 O346; removed sdd.from Q230 O354; added sdd.decided-by Council 2026-12-09 Q226; added sdd.decided-by Council 2026-12-09 O346; added sdd.decided-by Council 2026-12-09 Q230; added sdd.decided-by Council 2026-12-09 O354.

@@ -744,6 +744,8 @@ Council 2026-12-19, cyber-sdd#289 F231, on the Council's instruction of 2026-12-
 
 On cyber-sdd#289 F250, cyber-sdd#289 F251, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: a carried reference is matched by the same statement or the same range as written, a group's members counting as items (R491), and a removal a range covers goes to R486.
 
+Judge round 28 finding cyber-sdd#304 F38, settled by the agent. An agent revised this, as a subagent, as R348's revision says: a hyphen range the agent gives to remove is read as its `..` form first (R490) and compared by the IDs it covers. R486 agrees: removing `R2-R3` from `R1..R5` reads as `R2..R3` and is refused.
+
 ## R313
 
 An agent placed this (induced), as a subagent, from UC20.3, to check G18.
@@ -1195,6 +1197,8 @@ An agent placed this (induced), as a subagent, from UC20.6, to check G18, on cyb
 Council 2026-12-19, cyber-sdd#289 Q350 O637 (cyber-sdd#289 F228), the Council's words: "o637. they are the same." An agent revised this (induced): the same item as R374 says.
 
 On cyber-sdd#289 F250, cyber-sdd#289 F251, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: already carried means an item naming the same statement or the same range as written, a group's members counting as items.
+
+Judge round 28 finding cyber-sdd#304 F38, settled by the agent. An agent revised this, as a subagent: a hyphen range the agent gives is read as its `..` form first (R490), compared by the IDs it covers, and written as `..` (R472), so `R1-R5` added to a list that holds `R1..R5` is already carried and not an overlap refused by R492. R311 and R492 agree: R311 writes the item as R472 gives, and R492's overlap cases read the hyphen range by its covered IDs.
 
 ## R349
 
@@ -2996,6 +3000,8 @@ Council 2026-12-20, cyber-sdd#289 Q443 O844, the Council's words: "ok", to the r
 
 On judge finding cyber-sdd#289 F308 (round 21, on 2507fbf3), settled by the agent, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: a command writes a commit ID item as given.
 
+Judge round 28 finding cyber-sdd#304 F38, settled by the agent. An agent revised this, as a subagent: a hyphen range the agent gives to add or rewrite is written as its `..` form (R490), the one form a command writes, as UC24.21 and R490 say.
+
 ## R473
 
 Council 2026-12-19, cyber-sdd#289 Q356 O650: a command that needs a key the citing functional spec lacks adds the `implements:` entry and says so. This reverses UC25.10's "the command adds no entry to the citer's `implements:` record on its own". An agent placed this, as a subagent, from UC24.17 and UC25.10, to check G21 and G18. The key's name is left to a lower rung: the design spec asks only that the record does not already declare it and that R447 and R448 accept it.
@@ -3111,6 +3117,8 @@ Council 2026-12-20, cyber-sdd#304 Q12 O32, the Council's words: "I also notice y
 Council 2026-12-19, cyber-sdd#289 Q354 O645, the Council's words: "failure. `check` is using the parser, which is about validating the syntax. The linter/formatter should update the list to remove the duplicate. This includes range form `A1-A5, A3` -> `A1-A5`, `A1-A5, A6` -> `A1-A6`." Read as: a duplicate in a reference list fails the check as a failure of its own kind, an ID a range of the list already covers among them; a format command drops each duplicate and merges an adjacent ID into its range (UC33), written `..` (cyber-sdd#289 Q359). An agent placed this (induced), as a subagent, from UC33.1, to check G18.
 
 Council 2026-12-19, cyber-sdd#289 Q372 O682, the Council's words: "Let's work on that syntax to eliminate any ambiguity." and "O682 grouped, import-style (Recommended)". An agent revised this, as a subagent: nothing to format also means no range next to a range's end and no items to gather into one braced group.
+
+Judge round 28 finding cyber-sdd#304 F35, settled by the agent. An agent revised this, as a subagent, from UC33.1, which already lists a range written with a hyphen among the cases the format command finds nothing to change: R477's list of such cases now names it (R474), so a list holding only `R1-R5`-style items is not reported as having nothing to format. Source: cyber-sdd#304 Q12 O32. The change went to the criterion's own list of cases, the more general rule being R474, which already rewrites the hyphen range.
 
 ## R478
 
@@ -3677,6 +3685,8 @@ Council 2026-12-20, cyber-sdd#304 Q5 O18, the Council's words: "q5: o18 is fine,
 
 Judge round 27 finding cyber-sdd#304 F31, F32, and F33, settled by the agent. An agent revised this, as a subagent, with the opt-in value (only `"1.0"`, spec#R302), the extent of a paragraph (through the line before the next blank line), and the outcome: a reference that does not resolve makes the check's outcome not valid (R328).
 
+Judge round 28 findings cyber-sdd#304 F37 and F40, settled by the agent. An agent revised this, as a subagent, mirroring R533: a reference resolves only to a label written the same way, so `E1` does not name `E01` (F37), and a paragraph declares an item through the line before the next blank line or before a fenced code block opens, whichever comes first (F40).
+
 ## UC34
 
 Council 2026-12-20, cyber-sdd#289 Q427 O819, superseding the agent choice O806, the Council's words: "o819. o818.", after "should `check` do check the URL? I originally say no because it may not be reachable. But maybe it is ok to check and fallback or record it si not proven/validated?" Read as O819. An agent placed this use case, as a subagent, from G19 and G21: the Trigger and the Success carry the Council's option and are approved; the Entry points and the Inputs, as UC23's, are induced.
@@ -3843,11 +3853,15 @@ Council 2026-12-20, cyber-sdd#304 Q5 O18, the Council's words: "q5: o18 is fine,
 
 Judge round 27 finding cyber-sdd#304 F31 and F32, settled by the agent. An agent revised this, as a subagent, with the value of the opt-in: only the string `"1.0"` opts a file in, as for a spec file (spec#R302); a fenced code block belongs to its heading or list item, never to a paragraph. On cyber-sdd#304 Q11 O30 and Q12 O32 (the Council's words in the entries of R483 and UC24.21): the hyphen is no part of an identifier, and a hyphen between two labels of one prefix reads as a range (R490). On the Council's words of 2026-12-20, "the E or D are not fixed", decision labels of `sdd.decided-by` are this one form (R501).
 
+Judge round 28 finding cyber-sdd#304 F39, settled by the agent. An agent revised this, as a subagent, so the reading of a hyphen between two labels as a range (R490) applies to statement IDs in `sdd.from` and `sdd.serves`; a hyphen item in a `sdd.decided-by` list is no form R501 takes (one label or a braced group of labels after a decision source, merged into no range by R518), so it is not valid by shape (R508). Evidence: R501, R518, UC24.24.
+
 ## R533
 
 Council 2026-12-20, cyber-sdd#304 Q5 O18, the Council's words: "q5: o18 is fine, except the file can be (should be?) opted in with the metadata in the frontmatter." An agent placed this criterion, as a subagent, from UC24.38: the extent, the uniqueness and duplicate rule, the inline-only and never-reuse rules, and the qualifiers, items 4 to 9 of the research's definition. The definition is `.research/list-identifiers/conclusion.md`, section 2, items 1 to 10.
 
 Council 2026-12-20, cyber-sdd#304 Q10 O26, the Council's words: "Q10: o26. agree. The ID can occurs anywhere and in any format, such as html, typescript, python, etc. It is not feasible for the AIL to check those. AIL (the syntax and structure part) is an subset of Markdown." An agent revised this, as a subagent, to say that the rule "a removed label is never given to a new item" stays an authoring rule, and that nothing in this spec detects it in a file that is not a spec, as N15 does for a spec's IDs. The Council's reason: the ID can occur anywhere and in any format, such as HTML, TypeScript, or Python, so AIL cannot check those, AIL, the syntax and structure part, being a subset of Markdown. Judge round 27 finding cyber-sdd#304 F32: a paragraph runs through the line before the next blank line. Finding F33: a duplicate or an inline-only label is reported when a reference names the file, that reference does not resolve, and the outcome is not valid (R328).
+
+Judge round 28 findings cyber-sdd#304 F37 and F40, settled by the agent. An agent revised this, as a subagent: (F37) a reference resolves only to a label written the same way, the digits compared as written, so `evidence#E1` does not name an item labeled `E01`, though the two labels in one file are still a duplicate; the source is `.research/list-identifiers/conclusion.md` section 2 item 1, the definition the Council took with cyber-sdd#304 Q5 O18. (F40) a paragraph's extent ends at the line before the next blank line or before a fenced code block opens, whichever comes first, since R532 says a fence never belongs to a paragraph, and a fence directly under a bold-label paragraph satisfies both.
 
 ## R534
 

@@ -24,6 +24,8 @@ Source: spec-integrity R502 (induced), unit 8a of its build: the Council list, t
 
 Spec-integrity unit 8d: a `../` path read from the package root cannot be removed by update. Updated through the command: text.
 
+A `./` or `../` item read from the package root is no longer listed: the update command removes an item given exactly as the list writes it (statement-update.spec.md E27). Updated through the command: text.
+
 ## E5
 
 Source: spec-integrity R502 (induced), unit 8a of its build: decisions with no source wait for it to be named from the dated record (Q-U8-1). Induced from `src/spec/refs-migrate.ts`, with its test `E5`.
@@ -53,3 +55,7 @@ Spec-integrity unit 8c (the plan's Q-U8-1: each source named from the dated reco
 ## E11
 
 Spec-integrity unit 8d.
+
+## E12
+
+Created through the command (induced), from refs-migrate, spec-integrity#R484.

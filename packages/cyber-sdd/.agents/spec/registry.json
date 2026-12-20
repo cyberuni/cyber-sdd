@@ -118,8 +118,10 @@
 						},
 						{
 							"list": "sdd.from",
-							"item": "parent R13",
-							"resolved": []
+							"item": "project-spec#R13",
+							"resolved": [
+								".agents/spec/README.md#R13"
+							]
 						}
 					]
 				},
@@ -1257,7 +1259,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "../../docs/adr/0037-sdd-v2-keeps-design-spec-and-functional-spec.md",
+							"item": "0037-sdd-v2-keeps-design-spec-and-functional-spec",
 							"resolved": []
 						}
 					]
@@ -3576,11 +3578,6 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "../../.research/deterministic-extraction/conclusion.md",
-							"resolved": []
-						},
-						{
-							"list": "sdd.from",
 							"item": "UC*",
 							"resolved": []
 						},
@@ -3597,6 +3594,11 @@
 							"resolved": [
 								".agents/spec/README.md#K9"
 							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "conclusion",
+							"resolved": []
 						},
 						{
 							"list": "sdd.serves",
@@ -5075,15 +5077,15 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "../../docs/adr/0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates.md",
-							"resolved": []
-						},
-						{
-							"list": "sdd.from",
 							"item": "UC14",
 							"resolved": [
 								".agents/spec/README.md#UC14"
 							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates",
+							"resolved": []
 						},
 						{
 							"list": "sdd.serves",
@@ -5110,11 +5112,6 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "../../docs/adr/0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates.md",
-							"resolved": []
-						},
-						{
-							"list": "sdd.from",
 							"item": "R112",
 							"resolved": [
 								".agents/spec/README.md#R112"
@@ -5126,6 +5123,11 @@
 							"resolved": [
 								".agents/spec/README.md#UC14"
 							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates",
+							"resolved": []
 						},
 						{
 							"list": "sdd.serves",
@@ -5159,15 +5161,15 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "../../docs/adr/0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates.md",
-							"resolved": []
-						},
-						{
-							"list": "sdd.from",
 							"item": "UC14",
 							"resolved": [
 								".agents/spec/README.md#UC14"
 							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates",
+							"resolved": []
 						},
 						{
 							"list": "sdd.serves",
@@ -5236,15 +5238,15 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "../../docs/adr/0016-impl-judge-verification-independence.md",
-							"resolved": []
-						},
-						{
-							"list": "sdd.from",
 							"item": "UC14",
 							"resolved": [
 								".agents/spec/README.md#UC14"
 							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "0016-impl-judge-verification-independence",
+							"resolved": []
 						},
 						{
 							"list": "sdd.serves",
@@ -10372,8 +10374,10 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "parent R232",
-							"resolved": []
+							"item": "project-spec#R232",
+							"resolved": [
+								".agents/spec/README.md#R232"
+							]
 						},
 						{
 							"list": "sdd.decided-by",
@@ -33218,15 +33222,15 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "../../docs/adr/0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates.md",
-							"resolved": []
-						},
-						{
-							"list": "sdd.from",
 							"item": "project-spec#R245",
 							"resolved": [
 								".agents/spec/README.md#R245"
 							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates",
+							"resolved": []
 						}
 					]
 				},
@@ -33234,16 +33238,16 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "../../docs/adr/0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates.md",
-							"resolved": []
-						},
-						{
-							"list": "sdd.from",
 							"item": "project-spec#{R246, K16}",
 							"resolved": [
 								".agents/spec/README.md#R246",
 								".agents/spec/README.md#K16"
 							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates",
+							"resolved": []
 						}
 					]
 				},
@@ -42532,6 +42536,22 @@
 							"resolved": []
 						}
 					]
+				},
+				"E12": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "refs-migrate",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#R484",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R484"
+							]
+						}
+					]
 				}
 			},
 			"retired": []
@@ -43544,6 +43564,27 @@
 						{
 							"list": "sdd.from",
 							"item": "resolve",
+							"resolved": []
+						}
+					]
+				},
+				"E27": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "resolve",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#R530",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R530"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "cyber-sdd#304 {Q3, O7}",
 							"resolved": []
 						}
 					]
@@ -46591,6 +46632,17 @@
 							"item": "spec-integrity#R313",
 							"resolved": [
 								".agents/spec/spec-integrity/README.md#R313"
+							]
+						}
+					]
+				},
+				"E27": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#R312",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R312"
 							]
 						}
 					]

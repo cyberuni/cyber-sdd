@@ -199,3 +199,7 @@ Source: spec-integrity R320, R434 (approved by the Council), unit 6 of its build
 The reference lists were formatted through the command (src/spec/resolve.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R320 was gathered into ../../.agents/spec/spec-integrity/README.md#{R320, R434}; sdd.from ../../.agents/spec/spec-integrity/README.md#R434 was gathered into ../../.agents/spec/spec-integrity/README.md#{R320, R434}.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from resolve; removed sdd.from src/spec/resolve.ts.
+
+## E27
+
+Created through the command (induced), from resolve, spec-integrity#R530, cyber-sdd#304 {Q3, O7}.

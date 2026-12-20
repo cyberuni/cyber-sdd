@@ -366,6 +366,24 @@ describe('resolving an item through the keys a file declares (spec-integrity R34
 		expect(strict.resolveItem('R1', at).ok).toBe(true)
 		expect(strict.resolveItem('R1..R3', at).ok).toBe(true)
 	})
+	it('E27: with legacy off, a wildcard UC* resolves by its form where the family holds a use case, and covers no statement', () => {
+		const strict = makeResolver(root, new Map(), { legacy: false })
+		const at = join(root, DESIGN)
+		expect(strict.resolveItem('UC*', at)).toEqual({ ok: true, covers: [] })
+		expect(strict.why('UC*', at)).toBeUndefined()
+		expect(strict.names('UC*', at)).toEqual([])
+		expect(strict.resolveItem('K*', at)).toMatchObject({ ok: false })
+		put('.agents/spec/none/README.md', holding('R1'))
+		expect(strict.resolveItem('UC*', join(root, '.agents/spec/none/README.md')).ok).toBe(true)
+		put('lone/.agents/spec/README.md', holding('R1'))
+		put('lone/package.json', '{}\n')
+		expect(
+			makeResolver(join(root, 'lone'), new Map(), { legacy: false }).resolveItem(
+				'UC*',
+				join(root, 'lone/.agents/spec/README.md'),
+			),
+		).toMatchObject({ ok: false })
+	})
 	it('E24: a record entry path names a file or says why it names none', () => {
 		const r = makeResolver(root)
 		const at = join(root, DESIGN)

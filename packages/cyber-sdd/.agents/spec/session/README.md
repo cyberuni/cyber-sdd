@@ -37,7 +37,7 @@ This capability saves the work so a later session continues from its next step w
   another session, harness, or machine.
   <!-- ail -->
 - Entry points (approved) skill: `/sdd:sdd save` (primary).
-  <!-- ail sdd.from: parent R227; sdd.decided-by: Council 2026-12-09 {Q219, O321} -->
+  <!-- ail sdd.from: project-spec#R227; sdd.decided-by: Council 2026-12-09 {Q219, O321} -->
 - Inputs (assumed) the session's work on the feature; its statements and their states; its open questions; the
   feature's item in the project tracker, if any.
   <!-- ail -->
@@ -62,7 +62,7 @@ This capability saves the work so a later session continues from its next step w
   <!-- ail -->
 - Entry points (directed) skill: `/sdd:sdd resume`
   (primary).
-  <!-- ail sdd.from: parent R227; sdd.decided-by: Council 2026-12-09 {Q219, O321} -->
+  <!-- ail sdd.from: project-spec#R227; sdd.decided-by: Council 2026-12-09 {Q219, O321} -->
 - Inputs (assumed) the saved work; the repository as it now stands.
   <!-- ail -->
 - Success (induced) the work continues from its next step, every settled statement stays settled, and the

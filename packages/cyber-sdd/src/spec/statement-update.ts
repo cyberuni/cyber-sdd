@@ -207,8 +207,21 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 		}
 	// A removal names an item on its own, read as an add reads it; it adds no entry (UC20.2).
 	const normalizedRemoves = { from: [] as string[], serves: [] as string[], 'decided-by': [] as string[] }
+	// An item the list carries as written that no other form reads (a `../` path read from the package root, an old `parent R1`)
+	// is removed as written, when the given text equals it exactly (UC20.2): read on its own from the citing file, it would name another file or none.
+	const own = parseAt(read(before), at.index)
+	const writtenItems = (list: (typeof LISTS)[number]): string[] =>
+		!own.ok ? [] : list === 'from' ? own.from : list === 'serves' ? own.serves : own.decidedBy
+	const entriesNow = declaredOf(readEntries(read(text).front))
 	for (const list of LISTS)
 		for (const item of removes[list]) {
+			if (
+				writtenItems(list).some((w) => w.trim() === item.trim()) &&
+				sharedAtomOf(list, item.trim(), entriesNow).kind === 'opaque'
+			) {
+				normalizedRemoves[list].push(item.trim())
+				continue
+			}
 			const p = prepare(list, item, text)
 			if (!p.ok) return refuse('reference', `${p.message}, so nothing was written`, { item })
 			normalizedRemoves[list].push(pick(p, list))

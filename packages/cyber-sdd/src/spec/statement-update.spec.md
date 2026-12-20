@@ -60,6 +60,7 @@ flowchart TD
   U -->|E24: a reference to a statement of a spec file marked to be removed| o24[Refused, the file and its mark named]
   U -->|E25: a line address, <path>:<line>| o25[The statement at that line updated, or the line said]
   U -->|E26: text wrapped past the state| o26[Updated, its lines kept]
+  U -->|E27: a reference given exactly as the list writes it| o27[Removed as written]
 ```
 
 - E1 (induced) a new text, a new state, or both, is written on the statement's line, as told and whatever the state is (the command judges neither the state nor who may change it), the annotation is kept, and a paragraph that names the source the agent gave and what changed is added to the statement's record entry, the entry made when there is none, in the same run as the registry (UC20, R310, R343, R320).
@@ -114,3 +115,5 @@ flowchart TD
   <!-- ail id: E25; sdd.from: spec-integrity#{R402, R364} -->
 - E26 (induced) a statement whose text wraps onto the lines after its state, `- <ID> (<state>)` alone on its line (statement.spec.md E12), is a statement as `lint` reads it, and an update that leaves its text and state as they are keeps its lines as they are and is not refused for the first line having no text (UC20.3, R313).
   <!-- ail id: E26; sdd.from: spec-integrity#R313 -->
+- E27 (induced) a reference to remove, given text that equals an item the list carries as written exactly, is removed as that item when no other form reads it (a path read from the package root that the citing file's folder does not reach, or an old `parent R1`): it is compared as written (UC20.2), never read on its own from the citing file, which would name another file or none; text that is not equal is read on its own as before, and an item of another list is not carried.
+  <!-- ail id: E27; sdd.from: spec-integrity#R312 -->

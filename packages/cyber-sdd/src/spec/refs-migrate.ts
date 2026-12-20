@@ -89,6 +89,19 @@ function kindOf(item: string): RefKind {
 	return 'other'
 }
 
+/**
+ * Of the files that declare an ID, drops a realization whose design spec sits beside it and declares it too: a realization's
+ * IDs name the design spec beside it (R484), so its own `## R<n>` graph heading never competes with the design spec.
+ */
+export function designFirst(files: string[]): string[] {
+	const beside = (f: string, name: string): string => resolve(dirname(f), name)
+	return files.filter(
+		(f) =>
+			!/(^|[\\/])realization\.md$/.test(f) ||
+			!files.some((g) => g === beside(f, 'README.md') || g === beside(f, 'spec.md')),
+	)
+}
+
 /** Plans the rewrite of every item that fails with the legacy read off, and writes nothing. */
 export function planRefsMigration(root: string, options: PlanOptions = {}): Plan {
 	const base = resolve(root)
@@ -185,11 +198,7 @@ export function planRefsMigration(root: string, options: PlanOptions = {}): Plan
 		if (kind === 'path') {
 			const target = [resolve(base, item), resolve(dirname(file), item)].find((p) => fs.isFile(p))
 			if (target === undefined) return council(`${item} names no file`)
-			// A `./` or `../` item is read from the citing file by the commands, so a removal cannot name one the legacy read takes from the package root.
-			if (/^\.{1,2}\//.test(item) && target !== resolve(dirname(file), item))
-				return council(
-					`${item} is read from the package root, and no command removes a ./ or ../ item read from the citing file`,
-				)
+			// A `./` or `../` item the legacy read takes from the package root is removed as written: the command compares an item as written when the given text equals it (UC20.2).
 			return through(file, list, item, target, undefined)
 		}
 		if (kind === 'wildcard')
@@ -199,14 +208,15 @@ export function planRefsMigration(root: string, options: PlanOptions = {}): Plan
 		const named = resolver.names(item, file, ctx)
 		const ids = [...new Set(named.map((n) => n.id))]
 		if (ids.length === 0) return council('the legacy read names no statement')
-		const holders = (id: string): string[] => [
-			...new Set(
-				named
-					.filter((n) => n.id === id)
-					.map((n) => resolve(n.file))
-					.filter((f) => on.defined.get(on.shown(f))?.has(id) ?? fs.isFile(f)),
-			),
-		]
+		const holders = (id: string): string[] =>
+			designFirst([
+				...new Set(
+					named
+						.filter((n) => n.id === id)
+						.map((n) => resolve(n.file))
+						.filter((f) => on.defined.get(on.shown(f))?.has(id) ?? fs.isFile(f)),
+				),
+			])
 		const own = on.defined.get(on.shown(file))
 		const where = ids.map((id) => ({ id, files: holders(id) }))
 		const found = where.flatMap((w) => w.files.map((f) => `${shown(f)}#${w.id}`))

@@ -226,6 +226,16 @@ export function makeResolver(
 	}
 	/** A bare ID or range of the citing file (R437); the family beyond it is read by `legacy.ts`. */
 	const bare = (it: string, citing: string): Resolution | undefined => {
+		// A wildcard is a placeholder for the child a criterion applies to (R530): valid by form where V5 allows it (`UC*`), in a
+		// spec whose family holds a use case, with no edge and no members counted.
+		if (/^[A-Z]{1,3}\*$/.test(it)) {
+			const prefix = it.slice(0, -1)
+			const holdsOne =
+				prefix === 'UC' && old.idFiles(it, citing).some((f) => [...ids(f)].some((x) => x.startsWith(prefix)))
+			return holdsOne
+				? { ok: true, covers: [] }
+				: { ok: false, why: `${it} is no item of the spec, its parent, or its children` }
+		}
 		const m = member(it)
 		if ('bad' in m) return { ok: false, why: m.bad }
 		if ('id' in m) return ids(citing).has(m.id) ? { ok: true, covers: [{ file: citing, id: m.id }] } : undefined

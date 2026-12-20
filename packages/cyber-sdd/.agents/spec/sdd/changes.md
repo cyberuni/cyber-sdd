@@ -14,6 +14,8 @@ Record before 2026-12-18: (assumed, from parent R232; revised by an agent from t
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q230 O354` is named from the dated record: Council 2026-12-09 (record entry of this statement). Updated through the command: removed sdd.from Q230 O354; added sdd.decided-by Council 2026-12-09 Q230; added sdd.decided-by Council 2026-12-09 O354.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R232; removed sdd.from parent R232.
+
 ## UC12.2
 
 Record before 2026-12-18: (assumed, from parent G7)
@@ -83,6 +85,10 @@ Record before 2026-12-18: Success (directed, the Council 2026-12-09, Q226 O346)
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q226 O346` is named from the dated record: Council 2026-12-09 (dated records that quote it). Updated through the command: removed sdd.from Q226 O346; added sdd.decided-by Council 2026-12-09 Q226; added sdd.decided-by Council 2026-12-09 O346.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd#UC14; removed sdd.from `skills/sdd/sdd.spec.md` UC14; imports entry sdd.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R227; removed sdd.from parent R227.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R221; removed sdd.from parent R221.
 
 ## UC13
 
@@ -163,3 +169,5 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 ## What
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q226 O346` is named from the dated record: Council 2026-12-09 (dated records that quote it). Updated through the command: removed sdd.from Q226 O346; added sdd.decided-by Council 2026-12-09 Q226; added sdd.decided-by Council 2026-12-09 O346.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R216; added sdd.from project-spec#R221; added sdd.from project-spec#R227; removed sdd.from parent R216; removed sdd.from parent R221; removed sdd.from parent R227.

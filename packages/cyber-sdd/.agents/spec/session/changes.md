@@ -110,6 +110,8 @@ Record before 2026-12-18: Success (directed)
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q219 O321` is named from the dated record: Council 2026-12-09 (dated records that quote it). Updated through the command: removed sdd.from Q219 O321; added sdd.decided-by Council 2026-12-09 Q219; added sdd.decided-by Council 2026-12-09 O321.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R227; removed sdd.from parent R227.
+
 ## UC7
 
 Record before 2026-12-18: Trigger (directed)
@@ -121,6 +123,8 @@ Record before 2026-12-18: Inputs (assumed)
 Record before 2026-12-18: Success (induced from UC6)
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q219 O321` is named from the dated record: Council 2026-12-09 (dated records that quote it). Updated through the command: removed sdd.from Q219 O321; added sdd.decided-by Council 2026-12-09 Q219; added sdd.decided-by Council 2026-12-09 O321.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R227; removed sdd.from parent R227.
 
 ## Section: References
 

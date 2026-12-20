@@ -133,3 +133,7 @@ Spec-integrity unit 8c: the apply of the decisions addresses the field lines wri
 ## E26
 
 Unit 8 of spec-integrity: implement-workflow E26 refused with no text after its state although lint reads it.
+
+## E27
+
+Created through the command (induced), from spec-integrity#R312.

@@ -17,6 +17,10 @@ imports:
   sdd-2: ../../skills/sdd/SKILL.md
   code-controller: ../../skills/code-controller/SKILL.md
   sdd-delegation-default: ../../skills/sdd/references/sdd.delegation.default.md
+  0037-sdd-v2-keeps-design-spec-and-functional-spec: https://github.com/cyberuni/cyber-sdd/blob/main/docs/adr/0037-sdd-v2-keeps-design-spec-and-functional-spec.md
+  conclusion: https://github.com/cyberuni/cyber-sdd/blob/main/.research/deterministic-extraction/conclusion.md
+  0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates: https://github.com/cyberuni/cyber-sdd/blob/main/docs/adr/0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates.md
+  0016-impl-judge-verification-independence: https://github.com/cyberuni/cyber-sdd/blob/main/docs/adr/0016-impl-judge-verification-independence.md
 metadata:
   ail: "1.0"
 ---
@@ -145,7 +149,7 @@ status (G15), and the plugin developer (A7) a workflow tested alone (G16).
 - K26 (induced) Checkpoint: the record of work on a feature that `/sdd:sdd save` writes and `/sdd:sdd resume` continues from.
   <!-- ail id: K26; sdd.from: session -->
 - K27 (induced) Truss: [cyber-truss](https://github.com/cyberuni/cyber-truss), the model of sets, workflows, and controllers that SDD instantiates, with its engine and contracts.
-  <!-- ail id: K27; sdd.from: ../../docs/adr/0037-sdd-v2-keeps-design-spec-and-functional-spec.md -->
+  <!-- ail id: K27; sdd.from: 0037-sdd-v2-keeps-design-spec-and-functional-spec -->
 - K28 (induced) Up: from a set toward the sets it is derived from, as from `{code, agent}` to
   `{spec}`, and from `{spec}` to `{mockups}` or `{PRD}`. A change moves up when it reaches such a set.
   <!-- ail id: K28; sdd.from: R222, R268, K24 -->
@@ -941,7 +945,7 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   finding of its `skill` check SHP-3 (a step that applies fixed rules to data is a script, not prose, quoted in
   [evidence.md](../../../../.research/deterministic-extraction/evidence.md) E07) returns through `code-controller`'s
   [Reconcile](../../skills/code-controller/code-controller.spec.md#reconcile) as a split change.
-  <!-- ail id: R194; sdd.from: ../../.research/deterministic-extraction/conclusion.md, UC*, G6, K9; sdd.decided-by: cyber-sdd#289 {Q135, O338}, Council 2026-12-03 {Q134, O133}; sdd.serves: R184, R190 -->
+  <!-- ail id: R194; sdd.from: UC*, G6, K9, conclusion; sdd.decided-by: cyber-sdd#289 {Q135, O338}, Council 2026-12-03 {Q134, O133}; sdd.serves: R184, R190 -->
 - R195 (directed) The key that joins a design criterion to its
   realization, its citations, and its verdicts is the citation ID: stable, unique to one criterion of one spec, and
   never free text. Its form is [`src/realization/select.spec.md`](../../src/realization/select.spec.md)'s (E1).
@@ -999,17 +1003,17 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   the Oracle that R105 places at the workflow, and a workflow at which no criterion places an Oracle runs none.
   <!-- ail id: R230; sdd.from: UC*, G6; sdd.decided-by: Council 2026-12-09 Q218 -->
 - R245 (approved) Each lens reference states one bar twice: how the producer (K15) builds forward against it, and how the judge (K16) grades backward against it. The builder references (R239), `sdd.architect`, and `sdd.oracle` each carry both halves. The default of `sdd.builder.agent.skill` shows it: its build half is the `skill` skill's create and update, which end only when its check reports no failure, warnings included; its grade half is that check, run by the judge. A repository's or user's copy of a lens reference, whether it adds to the default (R117) or replaces it, changes both halves together, so the producer and the judge read one bar.
-  <!-- ail id: R245; sdd.from: ../../docs/adr/0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates.md, UC14; sdd.decided-by: Council 2026-12-13 P1; sdd.serves: K17, R239 -->
+  <!-- ail id: R245; sdd.from: UC14, 0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates; sdd.decided-by: Council 2026-12-13 P1; sdd.serves: K17, R239 -->
 - R246 (approved) At the implementation gate, a judge (K16) grades each changed piece against its builder and architect bar (K17). Its finding blocks the gate as K9 says. The fresh review that Reconcile asks for on the implementation set is this judge: a piece has one cold reader, not two.
-  <!-- ail id: R246; sdd.from: ../../docs/adr/0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates.md, R112, UC14; sdd.decided-by: Council 2026-12-13 P2; sdd.serves: K9, R112, R245 -->
+  <!-- ail id: R246; sdd.from: R112, UC14, 0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates; sdd.decided-by: Council 2026-12-13 P2; sdd.serves: K9, R112, R245 -->
 - R247 (approved) A spec's review, and the validate checks that the script leaves to a reader, are graded by a judge (K16), loading the oracle lens (K17) and the spec-quality criteria, C1 to C10 of `spec-controller`'s [criteria reference](../../skills/spec-controller/references/criteria.md) and the validate checks V7, V8, and V12. The judge returns findings, not a verdict (Q212 O6), as the Oracle, whose lens it loads, does (R116). Its pass counts toward the spec's readiness as K14 says. How readiness ends when judge rounds stop converging is settled in [cyber-sdd#280](https://github.com/cyberuni/cyber-sdd/issues/280).
-  <!-- ail id: R247; sdd.from: ../../docs/adr/0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates.md, UC14; sdd.decided-by: Council 2026-12-13 {Q212, O6, Q214, O11, P3}, Council 2026-12-14 {Q27, O77}; sdd.serves: K16, R245, K14 -->
+  <!-- ail id: R247; sdd.from: UC14, 0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates; sdd.decided-by: Council 2026-12-13 {Q212, O6, Q214, O11, P3}, Council 2026-12-14 {Q27, O77}; sdd.serves: K16, R245, K14 -->
 - R248 (approved) The Oracle reviews as a judge (K16) does: it is never the session that wrote the work it reviews. It differs from a judge in what it reads: the whole change at the workflow, against what the product is for (R105), where a judge grades one spec or one piece against that work's bar (R246, R247), so a piece still has one cold reader of its bar. The workflow reconciles the Oracle's findings, and the Oracle writes no verdict (R116), so its findings never block the gate themselves. A thin finding blocks only because `code-controller` then returns its criterion `unevaluated` (R208).
   <!-- ail id: R248; sdd.from: UC14; sdd.decided-by: Council 2026-12-13 P4; sdd.serves: R105, R230 -->
 - R278 (directed) A judge (K16) always runs on a subagent, never in the session that wrote the work. Where no subagent can be started, no judged pass is recorded and the Council is told.
   <!-- ail id: R278; sdd.from: UC14, G13; sdd.decided-by: Council 2026-12-14 {Q27, O77}; sdd.serves: K16, R246, R247 -->
 - R249 (approved) By default a judge runs on a different model from the producer's, as v1's ADR-0016 set. Each judge records its model with what it returns, its findings or its verdict, as R65 requires of an eval's judge.
-  <!-- ail id: R249; sdd.from: ../../docs/adr/0016-impl-judge-verification-independence.md, UC14; sdd.decided-by: Council 2026-12-13 P5; sdd.serves: R246, R247 -->
+  <!-- ail id: R249; sdd.from: UC14, 0016-impl-judge-verification-independence; sdd.decided-by: Council 2026-12-13 P5; sdd.serves: R246, R247 -->
 - R250 (approved) The Council accepts a departure from a check that is not a criterion by a directed statement in the piece's functional spec, naming the check ID and the reason, such as "SHP-3: the v1-source choice stays in prose". The judge reads the functional spec as part of its bar, so it does not fail the accepted departure. The statement stands until the Council changes it. It is not a `known-issue` mark (R173), which belongs to a criterion's row.
   <!-- ail id: R250; sdd.from: UC14; sdd.decided-by: Council 2026-12-13 P6; sdd.serves: R246 -->
 - R251 (approved) When a judge fails a piece, the producer remediates by four rules: it substantiates each finding or marks it `contested` (R274); it names the rule and sweeps for other instances of it; it re-derives the fix from the rule; and it stops on a regression (R274). A finding still failing at R258's cap goes to the Council as R258 says.

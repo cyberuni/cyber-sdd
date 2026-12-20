@@ -722,11 +722,15 @@ Record before 2026-12-18: (induced, from parent R245; ADR-0038)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R245; removed sdd.from parent R245.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from 0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates; removed sdd.from ../../docs/adr/0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates.md; imports entry 0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates.
+
 ## E123
 
 Record before 2026-12-18: (induced, from parent R246, K16; ADR-0038)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R246; added sdd.from project-spec#K16; removed sdd.from parent R246; removed sdd.from parent K16.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from 0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates; removed sdd.from ../../docs/adr/0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates.md.
 
 ## E124
 

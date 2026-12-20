@@ -163,6 +163,16 @@ describe('update a statement through the spec reference graph (spec-integrity UC
 		expect(run({ removeFrom: ['R1-R3'] })).toMatchObject({ updated: true })
 		expect(ann('R4')).toBe('<!-- ail id: R4; sdd.from: R6 -->')
 	})
+	it('E27: an item the list carries as written that no other form reads is removed when the given text equals it exactly', () => {
+		// read from the citing file the path names no file, so reading it on its own would refuse it; written exactly, it is removed
+		put(DESIGN, spec('', stmt('R1'), stmt('R4', 'sdd.from: ../../docs/gone.md, R1', 'induced')))
+		expect(run({ removeFrom: ['../../docs/gone.md'] })).toMatchObject({ updated: true })
+		expect(ann('R4')).toBe('<!-- ail id: R4; sdd.from: R1 -->')
+		// a text that is not the item as written, or another list's, is not carried
+		put(DESIGN, spec('', stmt('R1'), stmt('R4', 'sdd.from: ../../docs/gone.md, R1', 'induced')))
+		expect(refused({ removeFrom: ['../docs/gone.md'] }).reason).toBe('not-carried')
+		expect(refused({ removeServes: ['../../docs/gone.md'] }).reason).toBe('not-carried')
+	})
 	it('E9: removing a reference the statement does not carry says so and changes nothing', () => {
 		const r = refused({ removeFrom: ['R6'] })
 		expect(r).toMatchObject({ reason: 'not-carried', item: 'R6' })

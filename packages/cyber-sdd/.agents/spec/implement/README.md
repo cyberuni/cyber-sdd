@@ -1,6 +1,7 @@
 ---
 imports:
   realization: ../realization.md
+  project-spec: ../README.md
 metadata:
   ail: "1.0"
 ---
@@ -9,7 +10,7 @@ metadata:
 
 (assumed) A spec that is ready (parent K14) is carried into the code and tests that realize it, with the least input from the
 Council.
-  <!-- ail sdd.from: parent R222, parent R231, parent R232; sdd.decided-by: Council 2026-12-09 {Q226, O346, Q230, O354} -->
+  <!-- ail sdd.from: project-spec#{R222, R231, R232}; sdd.decided-by: Council 2026-12-09 {Q226, O346, Q230, O354} -->
 
 Terms K1 to K14 are in the parent, [SDD](../README.md), and hold here, with its goals, non-goals, and actors A1 and A4.
 
@@ -52,7 +53,7 @@ A1 and A4 moved to the parent with the plugin's use cases (Q226 O346). Their IDs
   <!-- ail sdd.serves: G9, G10 -->
 - Entry points (assumed) none of its own; the Oracle runs inside the
   `implement-workflow` workflow (R230) across every feature the change touched, and the Architect at each rung it touches (R105).
-  <!-- ail sdd.from: parent R227, parent R230; sdd.decided-by: Council 2026-12-09 {Q219, O321} -->
+  <!-- ail sdd.from: project-spec#{R227, R230}; sdd.decided-by: Council 2026-12-09 {Q219, O321} -->
 - Inputs (assumed) the change's statements and implementation; what the product is for; the architecture; the
   change's base (R13).
   <!-- ail -->
@@ -77,7 +78,7 @@ here.
   handed off, such as a failing CI check.
   <!-- ail sdd.from: Q185 O229; sdd.decided-by: Council 2026-11-29 -->
 - Entry points (directed) skill: `/sdd:sdd <prompt>` (primary), a request to fix the failing check.
-  <!-- ail sdd.from: parent R227; sdd.decided-by: Council 2026-12-08 {Q177, O211}, Council 2026-12-09 {Q219, O321} -->
+  <!-- ail sdd.from: project-spec#R227; sdd.decided-by: Council 2026-12-08 {Q177, O211}, Council 2026-12-09 {Q219, O321} -->
 - Inputs (assumed) the failing check, and the feature it belongs to.
   <!-- ail -->
 - Success (directed) the failure is triaged and fixed
@@ -91,7 +92,7 @@ here.
 (induced) The workflow carries part of the plugin's use cases. The criteria whose realization has an edge into or out of
 `implement-workflow` are, in the parent: R7, R15, R19, R20, R22 to R27, R30, R35, R36, R38, R40, R54, R77, R78, and R258
 (`R<n>` in [the parent's realization](../realization.md)).
-  <!-- ail sdd.from: R258, parent R78, realization; sdd.decided-by: Council 2026-12-09 {Q226, O346}, Council 2026-12-13 {Q12, O25, J32} -->
+  <!-- ail sdd.from: realization, project-spec#{R258, R78}; sdd.decided-by: Council 2026-12-09 {Q226, O346}, Council 2026-12-13 {Q12, O25, J32} -->
 
 ## Criteria
 
@@ -109,7 +110,7 @@ and R71 to R78 moved there with the plugin's use cases (Q226 O346); their IDs ar
   <!-- ail id: R101; sdd.from: UC8, G10; sdd.decided-by: Council 2026-11-30 P27 -->
 - R102 (induced) a failure against the purpose or the architecture that was already there
   before the change is reported apart and does not block the gate.
-  <!-- ail id: R102; sdd.from: UC8.2, G9, G10, parent R13 -->
+  <!-- ail id: R102; sdd.from: UC8.2, G9, G10, project-spec#R13 -->
 ## Open questions
 
 - Q70: Is the Oracle's check at the workflow and the Architect's at each rung (UC8, R100 to R102) the right shape? It is assumed.

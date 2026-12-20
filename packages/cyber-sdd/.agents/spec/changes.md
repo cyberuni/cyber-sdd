@@ -142,6 +142,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 Record before 2026-12-18: (induced, from [ADR-0037](../../../../docs/adr/0037-sdd-v2-keeps-design-spec-and-functional-spec.md))
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from 0037-sdd-v2-keeps-design-spec-and-functional-spec; removed sdd.from ../../docs/adr/0037-sdd-v2-keeps-design-spec-and-functional-spec.md; imports entry 0037-sdd-v2-keeps-design-spec-and-functional-spec.
+
 ## K28
 
 Record before 2026-12-18: (induced, from R222, R268, K24)
@@ -1032,6 +1034,8 @@ Evidence link moved out of the line by the agent, from the Council's decision cy
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q134 O133` is named from the dated record: Council 2026-12-03 (record entry of this statement). Updated through the command: removed sdd.from cyber-sdd#289 Q135 O338; removed sdd.from Q134 O133; added sdd.decided-by cyber-sdd#289 Q135; added sdd.decided-by cyber-sdd#289 O338; added sdd.decided-by Council 2026-12-03 Q134; added sdd.decided-by Council 2026-12-03 O133.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from conclusion; removed sdd.from ../../.research/deterministic-extraction/conclusion.md; imports entry conclusion.
+
 ## R195
 
 Record before 2026-12-18: (directed, agent choice accepted, Q135 D10; serves R192; from UC*, G6, K9)
@@ -1104,17 +1108,23 @@ Record before 2026-12-18: (approved, the Council 2026-12-13, plan P1: "One bar, 
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `P1` is named from the dated record: Council 2026-12-13 (record entry of this statement). Updated through the command: removed sdd.from P1; added sdd.decided-by Council 2026-12-13 P1.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from 0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates; removed sdd.from ../../docs/adr/0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates.md; imports entry 0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates.
+
 ## R246
 
 Record before 2026-12-18: (approved, the Council 2026-12-13, plan P2; serves K9, R112, R245; ADR-0038: "each gate judged by a cold subagent ... three lenses"; revises R65, R112; from UC14)
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `P2` is named from the dated record: Council 2026-12-13 (record entry of this statement). Updated through the command: removed sdd.from P2; added sdd.decided-by Council 2026-12-13 P2.
 
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from 0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates; removed sdd.from ../../docs/adr/0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates.md.
+
 ## R247
 
 Record before 2026-12-18: (approved, the Council 2026-12-13, plan P3; the Council 2026-12-13, Q212 O6: "Findings only — the spec judge returns findings, not a verdict; R116 stands unchanged"; Q214 O11: "Gate readiness on it"; revised by the Council 2026-12-14, Q27 O77; serves K16, R245, K14; ADR-0038; from UC14)
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q212 O6`, `Q214 O11`, `Q27 O77`, `P3` is named from the dated record: Council 2026-12-13 (record entry of this statement), Council 2026-12-13 (dated records that quote it), Council 2026-12-14 (record entry of this statement). Updated through the command: removed sdd.from Q212 O6; removed sdd.from Q214 O11; removed sdd.from Q27 O77; removed sdd.from P3; added sdd.decided-by Council 2026-12-13 Q212; added sdd.decided-by Council 2026-12-13 O6; added sdd.decided-by Council 2026-12-13 Q214; added sdd.decided-by Council 2026-12-13 O11; added sdd.decided-by Council 2026-12-14 Q27; added sdd.decided-by Council 2026-12-14 O77; added sdd.decided-by Council 2026-12-13 P3.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from 0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates; removed sdd.from ../../docs/adr/0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates.md.
 
 ## R248
 
@@ -1133,6 +1143,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 Record before 2026-12-18: (approved, the Council 2026-12-13, plan P5; serves R246, R247; ADR-0016; from UC14)
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `P5` is named from the dated record: Council 2026-12-13 (record entry of this statement). Updated through the command: removed sdd.from P5; added sdd.decided-by Council 2026-12-13 P5.
+
+Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from 0016-impl-judge-verification-independence; removed sdd.from ../../docs/adr/0016-impl-judge-verification-independence.md; imports entry 0016-impl-judge-verification-independence.
 
 ## R250
 

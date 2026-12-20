@@ -9,6 +9,7 @@ sources:
 imports:
   resolve: ./resolve.ts
   project-spec: ../../.agents/spec/README.md
+  spec-integrity: ../../.agents/spec/spec-integrity/README.md
 metadata:
   ail: "1.0"
 ---
@@ -74,6 +75,7 @@ flowchart TD
   I -->|E24: the path of a record entry| e24[Its reason when it names no file]
   I -->|E25: the statements an item names| n25[Named by its form, whether they exist or not, a range by its two ends]
   I -->|E26: a file reader| f26[Every file read through it, the disk by default]
+  I -->|E27: a wildcard UC*, legacy off| w27[Resolves by its form when the family holds a use case, with no edge]
 ```
 
 - E1 (induced) a decision or a finding ID (`Q`, `O`, `P`, `D`, `F`, or `J`, a number, and one optional lowercase letter such as `F4b`, alone, in a run such as `Q1 O2`, or after `<repository>#<number>`), a commit hash of 7 to 40 hexadecimal characters that is not all digits, an issue or pull request reference, a URL, and `Council <date>` resolve by their form, with nothing fetched, so a commit a squash merge leaves unreachable still resolves.
@@ -128,3 +130,5 @@ flowchart TD
   <!-- ail id: E25; sdd.from: ../../.agents/spec/spec-integrity/README.md#{R331, R405, R490}, resolve -->
 - E26 (induced) the resolver reads each file it resolves an item through the file reader it is given (`options.fs`, `files.ts`), the disk by default, so an edit set held in memory is resolved as it would be once written.
   <!-- ail id: E26; sdd.from: ../../.agents/spec/spec-integrity/README.md#{R320, R434}, resolve -->
+- E27 (induced) a wildcard `UC*`, with `legacy: false`, is a placeholder for the child a criterion applies to (spec-integrity R530): it resolves by its form when the citing spec's family holds a use case, expands to no IDs and covers no statement, so the graph holds no edge for it and its members are not counted; any other wildcard, and `UC*` where the family holds no use case, does not resolve.
+  <!-- ail id: E27; sdd.from: resolve, spec-integrity#R530; sdd.decided-by: cyber-sdd#304 {Q3, O7} -->

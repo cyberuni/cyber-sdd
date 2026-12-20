@@ -24,7 +24,7 @@ functional spec, [`skills/sdd/sdd.spec.md`](../../../skills/sdd/sdd.spec.md).
 The interpreter is the one place that reads those words: every controller and workflow behind it is called by name
 only (parent R216). It writes no statement and no code itself; the controllers hold the sets, and the workflows carry
 a change between them (parent R221).
-  <!-- ail sdd.from: parent R216, parent R221, parent R227; sdd.decided-by: Council 2026-12-09 {Q226, O346} -->
+  <!-- ail sdd.from: project-spec#{R216, R221, R227}; sdd.decided-by: Council 2026-12-09 {Q226, O346} -->
 
 ## Goals
 
@@ -38,9 +38,9 @@ a change between them (parent R221).
 <!-- ail id: UC12 -->
 
 - Trigger (assumed) the Council runs `/sdd:sdd` with prose, or after editing a set by hand.
-  <!-- ail sdd.from: parent R227 -->
+  <!-- ail sdd.from: project-spec#R227 -->
 - Entry points (assumed) skill: `/sdd:sdd <prompt>` (primary).
-  <!-- ail sdd.from: parent R221 -->
+  <!-- ail sdd.from: project-spec#R221 -->
 - Inputs (assumed) the Council's words; the files it edited; the controllers'
   returns; the workflows' declarations.
   <!-- ail sdd.from: sdd#UC14 -->
@@ -51,7 +51,7 @@ a change between them (parent R221).
   - UC12.1 (assumed) A set the change
     touched fails its check, the spec set its readiness (parent K14) or the implementation set its gate: its findings go
     to the Council, and no workflow is triggered.
-    <!-- ail id: UC12.1; sdd.from: parent R232; sdd.decided-by: Council 2026-12-09 {Q230, O354} -->
+    <!-- ail id: UC12.1; sdd.from: project-spec#R232; sdd.decided-by: Council 2026-12-09 {Q230, O354} -->
   - UC12.2 (assumed) The words leave a choice only the Council may make, such as which feature a
     change belongs to: the Council is asked, and nothing is sent until it answers.
     <!-- ail id: UC12.2; sdd.from: project-spec#G7 -->

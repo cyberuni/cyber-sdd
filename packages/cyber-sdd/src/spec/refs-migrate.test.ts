@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { checkProject } from './project.js'
-import { applyRefsMigration, type PlannedItem, planRefsMigration } from './refs-migrate.js'
+import { applyRefsMigration, designFirst, type PlannedItem, planRefsMigration } from './refs-migrate.js'
 
 let root: string
 const put = (path: string, text: string) => {
@@ -99,9 +99,12 @@ describe('the dry-run plan of the migration to the keyed forms (spec-integrity u
 		)
 		put('.git/HEAD', 'ref: refs/heads/main\n')
 		const outside = planRefsMigration(join(root, 'pkg'), { repoUrl: 'https://example.com/r' })
-		// An item read from the package root cannot be removed by a command, which reads it from the citing file.
-		expect(outside.files.find((f) => f.file === 'src/d.spec.md')?.items[0]).toMatchObject({ action: 'council' })
-		expect(outside.council[0]?.reason).toContain('read from the package root')
+		// An item read from the package root is removed as written (UC20.2), and the file outside the package is its URL.
+		expect(outside.files.find((f) => f.file === 'src/d.spec.md')?.items[0]).toMatchObject({
+			action: 'rewrite',
+			remove: { list: 'sdd.from', item: '../docs/adr/0001-x.md' },
+			add: [{ list: 'sdd.from', item: 'https://example.com/r/blob/main/docs/adr/0001-x.md' }],
+		})
 		expect(outside.files.find((f) => f.file === 'e.spec.md')?.items[0]).toMatchObject({
 			action: 'rewrite',
 			add: [{ list: 'sdd.from', item: 'https://example.com/r/blob/main/docs/adr/0001-x.md' }],
@@ -130,6 +133,18 @@ describe('the dry-run plan of the migration to the keyed forms (spec-integrity u
 		const plan = planRefsMigration(root)
 		expect(plan.council.map((c) => c.item)).toEqual(expect.arrayContaining(['R5', 'R*', 'src/e.md V1']))
 		expect(plan.council.every((c) => c.action === 'council' && c.add === undefined)).toBe(true)
+	})
+	it('E12: an ID a design spec declares and a realization beside it names by a `## R<n>` heading is planned through the design spec', () => {
+		put('.agents/spec/realization.md', '# Realization\n\n## R1\n\n- R1.1 (induced) a -> b.\n  <!-- ail id: R1.1 -->\n')
+		put('.agents/spec/child/README.md', spec('', stmt('R1', 'sdd.from: parent R1')))
+		expect(itemsOf('.agents/spec/child/README.md').get('parent R1')).toMatchObject({
+			action: 'rewrite',
+			names: ['.agents/spec/README.md#R1'],
+			add: [{ list: 'sdd.from', item: '../README.md#R1' }],
+		})
+		// a realization beside no design spec that declares the ID is the file it names
+		expect(designFirst(['/p/a/realization.md', '/p/b/README.md'])).toEqual(['/p/a/realization.md', '/p/b/README.md'])
+		expect(designFirst(['/p/a/realization.md', '/p/a/README.md'])).toEqual(['/p/a/README.md'])
 	})
 	it('E5: a decision with no source is listed apart for its source to be named', () => {
 		const plan = planRefsMigration(root)

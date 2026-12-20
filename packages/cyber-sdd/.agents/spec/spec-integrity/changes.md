@@ -5090,6 +5090,8 @@ The reference lists were formatted through the command (.agents/spec/spec-integr
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/create.ts`, built in commit 4f703480.
 
+Build 9 unit 9d (2026-12-20): the edge gained the test `create.test.ts#E21`, the criterion of a section named by a use case ID that two headings carry (the use case's and its criteria group's): the group for a criterion, the use case for its extension (finding D1). Edge line written by hand.
+
 ## R303.2
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-move.ts`, built in commit 26c1cafc.

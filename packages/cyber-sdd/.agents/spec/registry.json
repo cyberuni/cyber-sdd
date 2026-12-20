@@ -39634,6 +39634,18 @@
 							]
 						}
 					]
+				},
+				"E21": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#{R303, R540}",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R303",
+								".agents/spec/spec-integrity/README.md#R540"
+							]
+						}
+					]
 				}
 			},
 			"retired": []
@@ -45705,10 +45717,11 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "spec-integrity#{R303, R365}",
+							"item": "spec-integrity#{R303, R365, R540}",
 							"resolved": [
 								".agents/spec/spec-integrity/README.md#R303",
-								".agents/spec/spec-integrity/README.md#R365"
+								".agents/spec/spec-integrity/README.md#R365",
+								".agents/spec/spec-integrity/README.md#R540"
 							]
 						}
 					]

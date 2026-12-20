@@ -52,6 +52,7 @@ flowchart TD
   C -->|E17: a file changed after it was read| o17[Refused, nothing written]
   C -->|E18: a registry that cannot be read| o18[Refused, the registry named]
   C -->|E19: the skill script and the command line| o19[The same result]
+  C -->|E21: a section named by a use case ID that two headings carry| o21[The criteria group for a criterion, the use case for an extension]
 ```
 
 - E1 (induced) the command writes the statement in the section the agent names with the next ID of its prefix, one past the highest number the prefix has in the file, its history, and the registry, its line and its annotation after the last statement of that prefix, its record entry under the heading that is its ID, and the registry, in one run (R303, R320).
@@ -94,3 +95,5 @@ flowchart TD
   <!-- ail id: E19; sdd.from: ../../.agents/spec/spec-integrity/README.md#R342 -->
 - E20 (induced) a key and a URL the agent gives for a file of another project are added to the file's `sources:` for a `sdd.decided-by` item and to its `imports:` otherwise, with the statement in the same change, and the command says which entry it added; it never derives a URL, and a key given that no reference uses, that is declared for another file, or whose URL is none is refused and nothing is written (UC18, R519, R446, R503).
   <!-- ail id: E20; sdd.from: ../../.agents/spec/spec-integrity/README.md#{R519, R446, R503} -->
+- E21 (induced) a section the agent names by a use case's ID, as `UC27`, that two headings carry, the use case's own heading and the heading of its criteria group under `## Criteria`, is the criteria group for a statement of any prefix but the use case's own ID, so `R` under `UC27` goes under the group, and the use case's heading for a prefix that is its ID, so `UC27` gives the next extension `UC27.13` after `UC27.12` (R303, R540).
+  <!-- ail id: E21; sdd.from: spec-integrity#{R303, R540} -->

@@ -297,7 +297,7 @@ function move(root: string, input: MoveStatementInput, options: WriteOptions): S
 	const sourceHeading = [...doc.headings].reverse().find((h) => h.line - 1 < i)?.text
 	const range =
 		input.section !== undefined
-			? sectionRange(dDoc.lines, dDoc.headings, input.section)
+			? sectionRange(dDoc.lines, dDoc.headings, input.section, prefix)
 			: (sectionOfFamily(dDoc, prefix) ??
 				(sourceHeading === undefined ? undefined : sectionRange(dDoc.lines, dDoc.headings, sourceHeading)))
 	if (range === undefined)

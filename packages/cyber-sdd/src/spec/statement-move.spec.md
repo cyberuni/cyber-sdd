@@ -82,8 +82,8 @@ flowchart TD
   <!-- ail id: E13; sdd.from: spec-integrity#{UC25.14, R493} -->
 - E14 (induced) a destination marked to be removed is refused, its mark named, and no file changes (UC25.15, R506).
   <!-- ail id: E14; sdd.from: spec-integrity#{UC25.15, R506} -->
-- E15 (induced) the statement goes under the section the agent names, else the section that holds the last statement of its prefix in the destination, else the section of the heading it was under, and a destination with none of them is refused with the need to name the section (R303, R365).
-  <!-- ail id: E15; sdd.from: spec-integrity#{R303, R365} -->
+- E15 (induced) the statement goes under the section the agent names, else the section that holds the last statement of its prefix in the destination, else the section of the heading it was under, and a destination with none of them is refused with the need to name the section; a name that two headings carry, a use case's and its criteria group's, is read as create E21 says (R303, R365).
+  <!-- ail id: E15; sdd.from: spec-integrity#{R303, R365, R540} -->
 - E16 (induced) a file another writer changed after the command read it stops the write, which names it and writes none (UC25.5, R364).
   <!-- ail id: E16; sdd.from: spec-integrity#{UC25.5, R364} -->
 - E17 (induced) a failure found before the writes leaves every file as it was, and a failure during them is reported with the files written and not undone (UC25.3, R320, R384).

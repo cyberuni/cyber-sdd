@@ -73,7 +73,7 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 
 ## R303
 
-- R303.1 (induced) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E1`, `src/spec/create.test.ts#E2`.
+- R303.1 (induced) Council -> `create.ts`: [create UC1](../../../src/spec/create.spec.md#uc1--create-a-statement-a1). Tests: vitest tests `src/spec/create.test.ts#E1`, `src/spec/create.test.ts#E2`, `src/spec/create.test.ts#E21`.
   <!-- ail id: R303.1; sdd.from: R303, ../../../src/spec/create.ts -->
 - R303.2 (induced) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E1`, `src/spec/statement-move.test.ts#E15`.
   <!-- ail id: R303.2; sdd.from: R303, ../../../src/spec/statement-move.ts -->

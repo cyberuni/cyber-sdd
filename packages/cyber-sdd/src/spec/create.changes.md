@@ -115,3 +115,7 @@ Source: spec-integrity R342 (approved by the Council), unit 7a of its build. Ind
 Source: spec-integrity R519 (approved by the Council), the entry the agent gives for a reference to a file of another project. Induced from `src/spec/create.ts` and `src/spec/refwrite.ts` (`addGivenEntries`, shared with `statement-update.ts`), with its test `E20`.
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/create.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R519 was gathered into ../../.agents/spec/spec-integrity/README.md#{R519, R446, R503}; sdd.from ../../.agents/spec/spec-integrity/README.md#R446 was gathered into ../../.agents/spec/spec-integrity/README.md#{R519, R446, R503}; sdd.from ../../.agents/spec/spec-integrity/README.md#R503 was gathered into ../../.agents/spec/spec-integrity/README.md#{R519, R446, R503}.
+
+## E21
+
+Source: spec-integrity R303, R540 (the Architect of 2026-12-20, finding D1), build 9 unit 9d. create --section UC27 took the use case heading, the first heading whose first word is the name, for a criterion; the prefix now picks.

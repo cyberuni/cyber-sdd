@@ -9,17 +9,33 @@ interface Heading {
 	line: number
 }
 
-/** The line index range of a section: after its heading, up to the next heading of any level, so a section's own statements are its own. */
-export function sectionRange(lines: string[], headings: Heading[], name: string) {
+/**
+ * The line index range of a section: after its heading, up to the next heading of any level, so a section's own statements are its own.
+ * A name that two headings carry, a use case's (`### UC27 (...)`) and the group of its criteria under `## Criteria` (`### UC27`),
+ * is the group for a prefix that is not the name, `R` under `UC27`, and the use case's heading for the name as prefix, the
+ * extension `UC27.13` (R303, R540).
+ */
+export function sectionRange(lines: string[], headings: Heading[], name: string, prefix?: string) {
 	const wanted = name
 		.replace(/^#+\s*/, '')
 		.trim()
 		.toLowerCase()
-	const at = headings.findIndex((h) => {
+	const named = headings.flatMap((h, i) => {
 		const text = h.text.toLowerCase()
-		return text === wanted || text.split(/\s+/)[0] === wanted
+		return text === wanted || text.split(/\s+/)[0] === wanted ? [i] : []
 	})
-	if (at < 0) return undefined
+	if (named.length === 0) return undefined
+	/** Whether the heading sits under `## Criteria`, as the nearest level-2 heading above it says. */
+	const underCriteria = (i: number): boolean => {
+		for (let k = i - 1; k >= 0; k--)
+			if ((headings[k] as Heading).level === 2) return /^criteria\b/i.test((headings[k] as Heading).text)
+		return false
+	}
+	const extension = prefix !== undefined && prefix.toLowerCase() === wanted
+	const at =
+		named.length > 1 && prefix !== undefined
+			? (named.find((i) => underCriteria(i) !== extension) ?? (named[0] as number))
+			: (named[0] as number)
 	const next = headings[at + 1]
 	return { from: (headings[at] as { line: number }).line, to: next ? next.line - 1 : lines.length }
 }

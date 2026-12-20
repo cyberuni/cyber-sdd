@@ -120,11 +120,12 @@ export function createStatement(root: string, input: CreateInput, options: Write
 			'marked-file',
 			`${shown(abs)} is marked to be removed (metadata.sdd.removing: ${mark}), so nothing was written`,
 		)
-	const range = sectionRange(doc.lines, doc.headings, input.section)
+	const asked = input.id === undefined ? input.prefix : prefixOf(input.id)
+	const range = sectionRange(doc.lines, doc.headings, input.section, asked)
 	if (!range) return refuse('missing-section', `${shown(abs)} has no section ${input.section}, so nothing was written`)
 
 	// The ID: the next of the prefix, counting the file, its history, and the registry (R303, R365), or the one asked for when it is that.
-	const prefix = input.id === undefined ? input.prefix : prefixOf(input.id)
+	const prefix = asked
 	if (prefix === undefined)
 		return refuse(
 			'usage',
@@ -213,7 +214,7 @@ export function createStatement(root: string, input: CreateInput, options: Write
 
 	// Where it goes: after the last statement of its family in the section, else at the section's end (R303).
 	const body = read(prepared.text)
-	const at = sectionRange(body.lines, body.headings, input.section) as { from: number; to: number }
+	const at = sectionRange(body.lines, body.headings, input.section, prefix) as { from: number; to: number }
 	let text = insertStatement(body, at, prefix, (indent) => [`${indent}${line}`, `${indent}  ${annotation}`])
 
 	// The edge label of an `E` ID of a functional spec (R365): before the close of the first decision graph.

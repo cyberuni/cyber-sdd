@@ -68,6 +68,8 @@ Source: spec-integrity UC25.15, R506 (in the states the design spec holds them),
 
 Source: spec-integrity R303, R365 (in the states the design spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E15`.
 
+Source: spec-integrity R303, R540 (the Architect of 2026-12-20, finding D1), build 9 unit 9d. The section named is read through the same rule as create's. Updated through the command: text; added sdd.from spec-integrity#R540.
+
 ## E16
 
 Source: spec-integrity UC25.5, R364 (in the states the design spec holds them), unit 7h of its build. Induced from `src/spec/statement-move.ts`, with its test `E16`.

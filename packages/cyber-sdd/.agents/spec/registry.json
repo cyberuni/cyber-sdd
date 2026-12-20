@@ -13087,6 +13087,11 @@
 							"resolved": []
 						},
 						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#304 F58",
+							"resolved": []
+						},
+						{
 							"list": "sdd.serves",
 							"item": "G18",
 							"resolved": [
@@ -13203,6 +13208,18 @@
 						{
 							"list": "sdd.from",
 							"item": "cyber-sdd#304 F38",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "R535",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R535"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#304 F73",
 							"resolved": []
 						},
 						{
@@ -14369,6 +14386,18 @@
 							"resolved": []
 						},
 						{
+							"list": "sdd.from",
+							"item": "R535",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R535"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#304 F73",
+							"resolved": []
+						},
+						{
 							"list": "sdd.serves",
 							"item": "G18",
 							"resolved": [
@@ -14545,6 +14574,18 @@
 						{
 							"list": "sdd.from",
 							"item": "cyber-sdd#289 F108",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "R535",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R535"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#304 F73",
 							"resolved": []
 						},
 						{
@@ -15724,6 +15765,11 @@
 							"resolved": []
 						},
 						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#304 F60",
+							"resolved": []
+						},
+						{
 							"list": "sdd.serves",
 							"item": "G22",
 							"resolved": [
@@ -16259,6 +16305,16 @@
 						{
 							"list": "sdd.from",
 							"item": "cyber-sdd#289 F159",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#304 F56",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#304 F57",
 							"resolved": []
 						},
 						{
@@ -17242,6 +17298,11 @@
 						{
 							"list": "sdd.from",
 							"item": "cyber-sdd#289 F222",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#304 F66",
 							"resolved": []
 						},
 						{
@@ -19521,6 +19582,18 @@
 							"resolved": []
 						},
 						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#304 F73",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "R535",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R535"
+							]
+						},
+						{
 							"list": "sdd.serves",
 							"item": "G18",
 							"resolved": [
@@ -20912,6 +20985,11 @@
 							"resolved": []
 						},
 						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#304 F68",
+							"resolved": []
+						},
+						{
 							"list": "sdd.serves",
 							"item": "G21",
 							"resolved": [
@@ -21703,6 +21781,18 @@
 						{
 							"list": "sdd.from",
 							"item": "cyber-sdd#304 Q14 O36",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "R535",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R535"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#304 F73",
 							"resolved": []
 						},
 						{
@@ -22746,6 +22836,356 @@
 						}
 					]
 				},
+				"R535": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC20.2",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#UC20.2"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "UC20.6",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#UC20.6"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "UC22.6",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#UC22.6"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "UC33.1",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#UC33.1"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#304 F59",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#304 F63",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#304 F73",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "G18",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#G18"
+							]
+						}
+					]
+				},
+				"R536": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC21",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#UC21"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "R369",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R369"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "R409",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R409"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#304 F61",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "G18",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#G18"
+							]
+						}
+					]
+				},
+				"R537": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC26",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#UC26"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "R377",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R377"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "R378",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R378"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#304 F65",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "G18",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#G18"
+							]
+						}
+					]
+				},
+				"R538": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC32",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#UC32"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "R435",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R435"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "R469",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R469"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#304 F67",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "G18",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#G18"
+							]
+						}
+					]
+				},
+				"R539": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC30",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#UC30"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "R440",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R440"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "R462",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R462"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "R417",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R417"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#304 F69",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "G18",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#G18"
+							]
+						}
+					]
+				},
+				"R540": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC25",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#UC25"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "R357",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R357"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "R458",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R458"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#304 F71",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "G18",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#G18"
+							]
+						}
+					]
+				},
+				"R541": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC25",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#UC25"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "R535",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R535"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#304 F72",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "G18",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#G18"
+							]
+						}
+					]
+				},
+				"R542": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC34",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#UC34"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "R520",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R520"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "R521",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R521"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "UC34.1",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#UC34.1"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#304 F74",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "G18",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#G18"
+							]
+						}
+					]
+				},
+				"R543": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC30",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#UC30"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "R415",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R415"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#304 F70",
+							"resolved": []
+						},
+						{
+							"list": "sdd.serves",
+							"item": "G18",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#G18"
+							]
+						}
+					]
+				},
 				"UC18": {
 					"references": [
 						{
@@ -23301,6 +23741,11 @@
 							"list": "sdd.from",
 							"item": "cyber-sdd#304 F47",
 							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#304 F73",
+							"resolved": []
 						}
 					]
 				},
@@ -23397,6 +23842,11 @@
 						{
 							"list": "sdd.from",
 							"item": "cyber-sdd#304 F47",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#304 F73",
 							"resolved": []
 						}
 					]
@@ -24251,6 +24701,11 @@
 						{
 							"list": "sdd.from",
 							"item": "cyber-sdd#289 F108",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#304 F73",
 							"resolved": []
 						}
 					]
@@ -26511,6 +26966,11 @@
 						{
 							"list": "sdd.from",
 							"item": "cyber-sdd#304 Q14 O36",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#304 F73",
 							"resolved": []
 						}
 					]
@@ -29074,6 +29534,11 @@
 							"list": "sdd.from",
 							"item": "cyber-sdd#289 F266",
 							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#304 F68",
+							"resolved": []
 						}
 					]
 				},
@@ -29168,6 +29633,11 @@
 						{
 							"list": "sdd.from",
 							"item": "cyber-sdd#304 Q12 O32",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "cyber-sdd#304 F73",
 							"resolved": []
 						}
 					]
@@ -36256,6 +36726,262 @@
 						{
 							"list": "sdd.from",
 							"item": "../../../src/spec/spec-urls.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R535.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R535",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R535"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-update.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R535.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R535",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R535"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-renumber.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R535.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R535",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R535"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-entry.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R535.4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R535",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R535"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-move.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R535.5": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R535",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R535"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-format.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R536.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R536",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R536"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-remove.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R536.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R536",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R536"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-renumber.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R536.3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R536",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R536"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-move.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R537.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R537",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R537"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-create.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R538.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R538",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R538"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-entry.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R538.2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R538",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R538"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-create.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R539.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R539",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R539"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-move.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R540.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R540",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R540"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-move.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R541.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R541",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R541"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/statement-move.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R542.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R542",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R542"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-urls.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R543.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R543",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R543"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "../../../src/spec/spec-move.ts",
 							"resolved": []
 						}
 					]

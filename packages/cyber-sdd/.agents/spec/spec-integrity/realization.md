@@ -1453,6 +1453,65 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 - R534.3 (induced) Council -> `spec-urls.ts`: [spec-urls UC1](../../../src/spec/spec-urls.spec.md#uc1--verify-the-urls-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-urls.test.ts#E1`, `src/spec/spec-urls.test.ts#E12`.
   <!-- ail id: R534.3; sdd.from: R534, ../../../src/spec/spec-urls.ts -->
 
+## R535
+
+- R535.1 (induced) Council -> `statement-update.ts`: [statement-update UC1](../../../src/spec/statement-update.spec.md#uc1--update-a-statement-a1). Tests: vitest tests `src/spec/statement-update.test.ts#E9`, `src/spec/statement-update.test.ts#E11`, `src/spec/statement-update.test.ts#E14`.
+  <!-- ail id: R535.1; sdd.from: R535, ../../../src/spec/statement-update.ts -->
+- R535.2 (induced) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E9`.
+  <!-- ail id: R535.2; sdd.from: R535, ../../../src/spec/statement-renumber.ts -->
+- R535.3 (induced) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E5`.
+  <!-- ail id: R535.3; sdd.from: R535, ../../../src/spec/spec-entry.ts -->
+- R535.4 (induced) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E10`.
+  <!-- ail id: R535.4; sdd.from: R535, ../../../src/spec/statement-move.ts -->
+- R535.5 (induced) Council -> `spec-format.ts`: [spec-format UC1](../../../src/spec/spec-format.spec.md#uc1--format-the-reference-lists-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-format.test.ts#E12`.
+  <!-- ail id: R535.5; sdd.from: R535, ../../../src/spec/spec-format.ts -->
+
+## R536
+
+- R536.1 (induced) Council -> `statement-remove.ts`: [statement-remove UC1](../../../src/spec/statement-remove.spec.md#uc1--remove-a-statement-a1). Tests: vitest tests `src/spec/statement-remove.test.ts#E14`.
+  <!-- ail id: R536.1; sdd.from: R536, ../../../src/spec/statement-remove.ts -->
+- R536.2 (induced) Council -> `statement-renumber.ts`: [statement-renumber UC1](../../../src/spec/statement-renumber.spec.md#uc1--renumber-a-statement-a1). Tests: vitest tests `src/spec/statement-renumber.test.ts#E11`.
+  <!-- ail id: R536.2; sdd.from: R536, ../../../src/spec/statement-renumber.ts -->
+- R536.3 (induced) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E6`, `src/spec/statement-move.test.ts#E7`.
+  <!-- ail id: R536.3; sdd.from: R536, ../../../src/spec/statement-move.ts -->
+
+## R537
+
+- R537.1 (induced) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E4`, `src/spec/spec-create.test.ts#E7`.
+  <!-- ail id: R537.1; sdd.from: R537, ../../../src/spec/spec-create.ts -->
+
+## R538
+
+- R538.1 (induced) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E1`, `src/spec/spec-entry.test.ts#E6`.
+  <!-- ail id: R538.1; sdd.from: R538, ../../../src/spec/spec-entry.ts -->
+- R538.2 (induced) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E13`.
+  <!-- ail id: R538.2; sdd.from: R538, ../../../src/spec/spec-create.ts -->
+
+## R539
+
+- R539.1 (induced) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1--move-or-rename-a-spec-file-or-a-design-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E23`.
+  <!-- ail id: R539.1; sdd.from: R539, ../../../src/spec/spec-move.ts -->
+
+## R540
+
+- R540.1 (induced) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E15`.
+  <!-- ail id: R540.1; sdd.from: R540, ../../../src/spec/statement-move.ts -->
+
+## R541
+
+- R541.1 (induced) Council -> `statement-move.ts`: [statement-move UC1](../../../src/spec/statement-move.spec.md#uc1--move-a-statement-to-another-spec-a1). Tests: vitest tests `src/spec/statement-move.test.ts#E10`.
+  <!-- ail id: R541.1; sdd.from: R541, ../../../src/spec/statement-move.ts -->
+
+## R542
+
+- R542.1 (induced) Council -> `spec-urls.ts`: [spec-urls UC1](../../../src/spec/spec-urls.spec.md#uc1--verify-the-urls-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-urls.test.ts#E1`, `src/spec/spec-urls.test.ts#E2`, `src/spec/spec-urls.test.ts#E13`.
+  <!-- ail id: R542.1; sdd.from: R542, ../../../src/spec/spec-urls.ts -->
+
+## R543
+
+- R543.1 (induced) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1--move-or-rename-a-spec-file-or-a-design-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E19`.
+  <!-- ail id: R543.1; sdd.from: R543, ../../../src/spec/spec-move.ts -->
+
 ## Untraced
 
 - R333

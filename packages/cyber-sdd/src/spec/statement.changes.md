@@ -28,6 +28,8 @@ Record before 2026-12-18: (induced, from parent K5: an induced statement names i
 
 Source: spec-integrity R501 (approved by the Council), unit 3 of its build: a decision the statement rests on, an item of `sdd.decided-by` (E29), is a source, so an induced statement resting only on a decision is not refused. The line and its test `E6` changed with it.
 
+Revised by the agent, replaced the `;` inside `sdd.why` that made the annotation unreadable, since `;` separates keys; found by unit 4's whole-project check.
+
 ## E7
 
 Record before 2026-12-18: (induced, from parent R199, R279)

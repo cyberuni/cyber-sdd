@@ -455,7 +455,7 @@ UC6 and UC7 (save and resume) moved to [session](session/README.md), with their 
   <!-- ail -->
 
 ### UC14 (induced) — Have work graded by a cold reader (A1)
-<!-- ail id: UC14; sdd.from: cyber-sdd#268, UC9, UC10, G13, cyber-sdd#289 Q111 O279, cyber-sdd#289 Q119 O298, cyber-sdd#289 J290, cyber-sdd#289 J290 J291 -->
+<!-- ail id: UC14; sdd.from: cyber-sdd#268, UC9, UC10, G13, cyber-sdd#289 Q111 O279, cyber-sdd#289 Q119 O298, cyber-sdd#289 J290 J291 -->
 
 - Trigger (induced) a spec or a piece of the implementation is written and not yet graded.
   <!-- ail sdd.from: cyber-sdd#268; sdd.serves: G13 -->
@@ -1479,14 +1479,14 @@ Research behind G8, which moved from implement: the statement form (R199, R279 t
 
 Research behind this spec's own goals:
 
-- G13: [ADR-0038](../../../../docs/adr/0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates.md),
+- For G13: [ADR-0038](../../../../docs/adr/0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates.md),
   [impl-judge-independence](../../../../.research/impl-judge-independence/conclusion.md), and
   [cyber-sdd#268](https://github.com/cyberuni/cyber-sdd/issues/268).
-- G14: Research: skipped, the customization reuses the layering of `cyber-agentkit`'s `reference` skill and the
+- For G14: Research: skipped, the customization reuses the layering of `cyber-agentkit`'s `reference` skill and the
   plugin's config files (R175), so it adds no idea of its own to survey.
-- G15: Research: skipped, the tracker transitions and obligations are the Council's decisions (Q205 O299, Q208,
+- For G15: Research: skipped, the tracker transitions and obligations are the Council's decisions (Q205 O299, Q208,
   Q210 O304), and no survey of how trackers follow agent work was run.
-- G16: [ADR-0039](../../../../docs/adr/0039-sdd-v2-workflows-are-narrow.md) covers the workflows a developer tests.
+- For G16: [ADR-0039](../../../../docs/adr/0039-sdd-v2-workflows-are-narrow.md) covers the workflows a developer tests.
   Research: skipped, testing a workflow apart from its controllers is the Council's decision (O38, Q259 O420), made
   without a survey.
 - The `spec-integrity` feature (goals 17 to 23): [spec-integrity](../../../../.research/spec-integrity/conclusion.md), the

@@ -1338,6 +1338,8 @@ Record before 2026-12-18: Success (induced, G13, from G13, issue [cyber-sdd#268]
 
 Record before 2026-12-18: Extensions (induced, G13, from G13, issue [cyber-sdd#268](https://github.com/cyberuni/cyber-sdd/issues/268), source set by the Council 2026-12-18, cyber-sdd#289 Q111 O279, cyber-sdd#289 Q119 O298, revised by the agent, cyber-sdd#289 round 9 J290)
 
+Revised by the agent, removed the item `cyber-sdd#289 J290` from UC14's `sdd.from`, which duplicated J290 inside `cyber-sdd#289 J290 J291`; found by spec-integrity's whole-project check (unit 4, [e569f7cc](https://github.com/cyberuni/cyber-sdd/commit/e569f7cc)).
+
 ## UC15
 
 Record before 2026-12-18: Trigger (approved, the Council 2026-12-13, Q14 O32; G14, from R224, R239)

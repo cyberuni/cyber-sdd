@@ -103,7 +103,7 @@ flowchart TD
   ID; the words of a `sdd.why` are never read as a state.
   <!-- ail id: E5; sdd.from: parent K2, parent R279, cyber-sdd#289 Q65 O189; sdd.why: the state is written only after the ID, revised by the agent, cyber-sdd#289 round 6 J261 -->
 - E6 (induced) an induced statement with no source, neither an item of `sdd.from` nor one of `sdd.decided-by` (E29), is refused, a use case heading (E24) that is induced among them (parent K5).
-  <!-- ail id: E6; sdd.from: parent K5, ../../.agents/spec/spec-integrity/README.md#R501; sdd.why: an induced statement names its source, R280; a decision the statement rests on is one -->
+  <!-- ail id: E6; sdd.from: parent K5, ../../.agents/spec/spec-integrity/README.md#R501; sdd.why: an induced statement names its source, R280, and a decision the statement rests on is one -->
 - E7 (induced) a line with no parenthesized state after its ID, a parenthesis never closed, or no text
   after it is refused; so is an extension written `- UC<n>.<m>: <text>`, with a colon where its state belongs (parent R199).
   <!-- ail id: E7; sdd.from: parent R199, parent R279 -->

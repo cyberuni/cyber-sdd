@@ -6,3 +6,23 @@
   <!-- ail -->
 
 > Placeholder, from v1's `init` skill. It runs at a different time from the workflow skills, so it is its own skill.
+
+## What
+
+None yet.
+
+## Use cases
+
+None yet.
+
+## Criteria
+
+None yet.
+
+## Open questions
+
+None yet.
+
+## References
+
+None yet.

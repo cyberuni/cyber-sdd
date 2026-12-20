@@ -6,3 +6,23 @@
   <!-- ail -->
 
 > Placeholder, from v1's formation loop (alias: architect).
+
+## What
+
+None yet.
+
+## Use cases
+
+None yet.
+
+## Criteria
+
+None yet.
+
+## Open questions
+
+None yet.
+
+## References
+
+None yet.

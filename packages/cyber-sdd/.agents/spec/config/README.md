@@ -9,3 +9,23 @@
 > instructions are references, changed through the `reference` skill's `customize`.
 > The Builder's instructions are references too, one per set and variant, `sdd.builder.<set>[.<variant>]` (parent
 > R239); `config-sdd` lists them.
+
+## What
+
+None yet.
+
+## Use cases
+
+None yet.
+
+## Criteria
+
+None yet.
+
+## Open questions
+
+None yet.
+
+## References
+
+None yet.

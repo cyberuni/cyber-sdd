@@ -21,4 +21,22 @@ its evals (parent R239). How checks run and which tests a criterion selects are 
 reference changes (parent R224).
   <!-- ail sdd.from: project-spec#{R224, R239..R241} -->
 
+## What
+
+None yet.
+
 ## Use cases
+
+None yet.
+
+## Criteria
+
+None yet.
+
+## Open questions
+
+None yet.
+
+## References
+
+None yet.

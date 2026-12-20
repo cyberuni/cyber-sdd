@@ -7,3 +7,23 @@
 
 > Placeholder, from v1's campaign loop. Tidy is a step inside it. A decision to drop a feature is carried out by
 > `feature delete`.
+
+## What
+
+None yet.
+
+## Use cases
+
+None yet.
+
+## Criteria
+
+None yet.
+
+## Open questions
+
+None yet.
+
+## References
+
+None yet.

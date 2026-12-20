@@ -596,6 +596,8 @@ Council 2026-12-20, cyber-sdd#289 Q444 O846, the Council's words: "q444: ok with
 
 Council 2026-12-20, cyber-sdd#289 Q452 O866, the Council's words: "ok", to the recommendation; and judge findings cyber-sdd#289 F300 and F302 of spec-integrity's round 21, on 2507fbf3, settled by the agent. An agent revised this for consistency, as a subagent of a spec-integrity Write: a commit is read by its form only in `sdd.from` and only when the citing file's `implements:` or `imports:` declares no such key (spec-integrity R528), an ID or a range is read before a path though it holds a `.` (spec-integrity R499), and a wildcard's IDs count as members of a braced group (spec-integrity R530). The Council's cyber-sdd#289 Q454 O871, which gives a design spec's key from the name of its folder, changed nothing here: this statement names no key `parent`.
 
+Council 2026-12-20, cyber-sdd#304 Q3 O7, on judge finding cyber-sdd#304 F1 of spec-integrity's round 22, the Council's words: "q3 o7." An agent revised this for consistency, as a subagent of a spec-integrity Write: a wildcard such as `UC*` is a placeholder for the child spec a criterion is applied to, valid by its form where V5 allows it, in a parent whose family holds a use case, expanded to no list of IDs and holding no edge in the graph (spec-integrity R530); its IDs no longer count as members of a braced group. It stays directed.
+
 ## R288
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q73 O202, revised by the Council 2026-12-17, cyber-sdd#289 Q89 O222, revised by the Council 2026-12-18, cyber-sdd#289 Q125 O315, revised by the agent, cyber-sdd#289 round 15 J364; serves R280; from UC*, G8, A4)

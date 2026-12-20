@@ -594,6 +594,8 @@ Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "`implements` 
 
 Council 2026-12-20, cyber-sdd#289 Q444 O846, the Council's words: "q444: ok with o846. Just a different idea. What if we reference the key by prefixing with `$` or something?", and cyber-sdd#289 Q451 O864, the Council's words: "q451 o864." An agent revised this for consistency, as a subagent of a spec-integrity Write: a key alone, one the citing file's `implements:` or `imports:` declares, resolves to the whole file its entry names (spec-integrity R528).
 
+Council 2026-12-20, cyber-sdd#289 Q452 O866, the Council's words: "ok", to the recommendation; and judge findings cyber-sdd#289 F300 and F302 of spec-integrity's round 21, on 2507fbf3, settled by the agent. An agent revised this for consistency, as a subagent of a spec-integrity Write: a commit is read by its form only in `sdd.from` and only when the citing file's `implements:` or `imports:` declares no such key (spec-integrity R528), an ID or a range is read before a path though it holds a `.` (spec-integrity R499), and a wildcard's IDs count as members of a braced group (spec-integrity R530). The Council's cyber-sdd#289 Q454 O871, which gives a design spec's key from the name of its folder, changed nothing here: this statement names no key `parent`.
+
 ## R288
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 Q73 O202, revised by the Council 2026-12-17, cyber-sdd#289 Q89 O222, revised by the Council 2026-12-18, cyber-sdd#289 Q125 O315, revised by the agent, cyber-sdd#289 round 15 J364; serves R280; from UC*, G8, A4)

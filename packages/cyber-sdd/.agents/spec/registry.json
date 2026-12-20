@@ -1384,6 +1384,11 @@
 							"resolved": [
 								".agents/spec/README.md#R248"
 							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "cyber-sdd#304 {Q31, O77}",
+							"resolved": []
 						}
 					]
 				},
@@ -2620,6 +2625,11 @@
 							"list": "sdd.decided-by",
 							"item": "Council 2026-11-30 {P27, P33, Q74}",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "cyber-sdd#304 {Q31, O77}",
+							"resolved": []
 						}
 					]
 				},
@@ -2722,6 +2732,11 @@
 						{
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-08 {Q186, O231, P29}",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "cyber-sdd#304 {Q31, O77}",
 							"resolved": []
 						}
 					]
@@ -4611,6 +4626,11 @@
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-09 Q218",
 							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "cyber-sdd#304 {Q31, O77}",
+							"resolved": []
 						}
 					]
 				},
@@ -5392,6 +5412,11 @@
 						{
 							"list": "sdd.decided-by",
 							"item": "Council 2026-12-13 {O8, P2}",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "cyber-sdd#304 {Q31, O77}",
 							"resolved": []
 						}
 					]
@@ -6963,6 +6988,62 @@
 						{
 							"list": "sdd.decided-by",
 							"item": "cyber-sdd#289 F86",
+							"resolved": []
+						}
+					]
+				},
+				"R303": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC*",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "G6",
+							"resolved": [
+								".agents/spec/README.md#G6"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "R105",
+							"resolved": [
+								".agents/spec/README.md#R105"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "cyber-sdd#304 {Q31, O77}",
+							"resolved": []
+						}
+					]
+				},
+				"R304": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "UC*",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "G6",
+							"resolved": [
+								".agents/spec/README.md#G6"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "R303",
+							"resolved": [
+								".agents/spec/README.md#R303"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "cyber-sdd#304 {Q31, O77}",
 							"resolved": []
 						}
 					]

@@ -6293,11 +6293,6 @@
 							"list": "sdd.decided-by",
 							"item": "cyber-sdd#289 P25",
 							"resolved": []
-						},
-						{
-							"list": "sdd.decided-by",
-							"item": "Council 2026-12-20 {CQ4, O68}",
-							"resolved": []
 						}
 					]
 				},
@@ -19242,50 +19237,6 @@
 						}
 					]
 				},
-				"R543": {
-					"references": [
-						{
-							"list": "sdd.from",
-							"item": "UC30",
-							"resolved": [
-								".agents/spec/spec-integrity/README.md#UC30"
-							]
-						},
-						{
-							"list": "sdd.from",
-							"item": "R415",
-							"resolved": [
-								".agents/spec/spec-integrity/README.md#R415"
-							]
-						},
-						{
-							"list": "sdd.from",
-							"item": "UC30.15",
-							"resolved": [
-								".agents/spec/spec-integrity/README.md#UC30.15"
-							]
-						},
-						{
-							"list": "sdd.from",
-							"item": "R440",
-							"resolved": [
-								".agents/spec/spec-integrity/README.md#R440"
-							]
-						},
-						{
-							"list": "sdd.serves",
-							"item": "G18",
-							"resolved": [
-								".agents/spec/spec-integrity/README.md#G18"
-							]
-						},
-						{
-							"list": "sdd.decided-by",
-							"item": "cyber-sdd#304 {F70, F79, F86, Q28, O52}",
-							"resolved": []
-						}
-					]
-				},
 				"R545": {
 					"references": [
 						{
@@ -23577,13 +23528,6 @@
 							]
 						},
 						{
-							"list": "sdd.from",
-							"item": "R417",
-							"resolved": [
-								".agents/spec/spec-integrity/README.md#R417"
-							]
-						},
-						{
 							"list": "sdd.decided-by",
 							"item": "cyber-sdd#304 {Q26, O46}",
 							"resolved": []
@@ -24170,9 +24114,16 @@
 						},
 						{
 							"list": "sdd.from",
-							"item": "R543",
+							"item": "R415",
 							"resolved": [
-								".agents/spec/spec-integrity/README.md#R543"
+								".agents/spec/spec-integrity/README.md#R415"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "R440",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R440"
 							]
 						},
 						{
@@ -25168,6 +25119,7 @@
 				"R489",
 				"R511",
 				"R516",
+				"R543",
 				"R544",
 				"UC20.10",
 				"UC20.11",
@@ -31954,22 +31906,6 @@
 						}
 					]
 				},
-				"R543.1": {
-					"references": [
-						{
-							"list": "sdd.from",
-							"item": "R543",
-							"resolved": [
-								".agents/spec/spec-integrity/realization.md#R543"
-							]
-						},
-						{
-							"list": "sdd.from",
-							"item": "../../../src/spec/spec-move.ts",
-							"resolved": []
-						}
-					]
-				},
 				"R546.1": {
 					"references": [
 						{
@@ -31981,7 +31917,7 @@
 						},
 						{
 							"list": "sdd.from",
-							"item": "labels",
+							"item": "../../../src/spec/labels.ts",
 							"resolved": []
 						}
 					]
@@ -31990,7 +31926,8 @@
 			"retired": [
 				"R448",
 				"R511",
-				"R516"
+				"R516",
+				"R543.1"
 			]
 		},
 		".agents/spec/spec-integrity/verdicts.md": {

@@ -795,7 +795,7 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 
 ## R440
 
-- R440.1 (induced) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1--move-or-rename-a-spec-file-or-a-design-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E2`, `src/spec/spec-move.test.ts#E3`, `src/spec/spec-move.test.ts#E9`, `src/spec/spec-move.test.ts#E10`, `src/spec/spec-move.test.ts#E12`, `src/spec/spec-move.test.ts#E23`.
+- R440.1 (induced) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1--move-or-rename-a-spec-file-or-a-design-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E2`, `src/spec/spec-move.test.ts#E3`, `src/spec/spec-move.test.ts#E9`, `src/spec/spec-move.test.ts#E10`, `src/spec/spec-move.test.ts#E12`, `src/spec/spec-move.test.ts#E19`, `src/spec/spec-move.test.ts#E23`.
   <!-- ail id: R440.1; sdd.from: R440, ../../../src/spec/spec-move.ts -->
 
 ## R441
@@ -1428,7 +1428,7 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 
 - R532.1 (induced) `integrity.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E18`.
   <!-- ail id: R532.1; sdd.from: R532, ../../../src/spec/resolve.ts -->
-- R532.2 (induced) `resolve.ts` -> `labels.ts`: [labels UC1](../../../src/spec/labels.spec.md#uc1--read-the-labels-of-a-file-a1). Tests: vitest tests `src/spec/labels.test.ts#E1`, `src/spec/labels.test.ts#E2`, `src/spec/labels.test.ts#E3`, `src/spec/labels.test.ts#E4`, `src/spec/labels.test.ts#E5`.
+- R532.2 (induced) `resolve.ts` -> `labels.ts`: [labels UC1](../../../src/spec/labels.spec.md#uc1--read-the-labels-of-a-file-a1). Tests: vitest tests `src/spec/labels.test.ts#E1`.
   <!-- ail id: R532.2; sdd.from: R532, ../../../src/spec/labels.ts -->
 - R532.3 (induced) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E14`.
   <!-- ail id: R532.3; sdd.from: R532, ../../../src/spec/spec-create.ts -->
@@ -1509,15 +1509,10 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 - R542.1 (induced) Council -> `spec-urls.ts`: [spec-urls UC1](../../../src/spec/spec-urls.spec.md#uc1--verify-the-urls-of-the-spec-set-a1). Tests: vitest tests `src/spec/spec-urls.test.ts#E1`, `src/spec/spec-urls.test.ts#E2`, `src/spec/spec-urls.test.ts#E13`.
   <!-- ail id: R542.1; sdd.from: R542, ../../../src/spec/spec-urls.ts -->
 
-## R543
-
-- R543.1 (induced) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1--move-or-rename-a-spec-file-or-a-design-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E19`.
-  <!-- ail id: R543.1; sdd.from: R543, ../../../src/spec/spec-move.ts -->
-
 ## R546
 
-- R546.1 (induced) `resolve.ts` -> `labels.ts`: [labels UC1](../../../src/spec/labels.spec.md#uc1--read-the-labels-of-a-file-a1). Tests: vitest tests `src/spec/labels.test.ts#E1`, `src/spec/labels.test.ts#E2`, `src/spec/labels.test.ts#E3`, `src/spec/labels.test.ts#E4`, `src/spec/labels.test.ts#E5`.
-  <!-- ail id: R546.1; sdd.from: R546, labels -->
+- R546.1 (induced) `resolve.ts` -> `labels.ts`: [labels UC1](../../../src/spec/labels.spec.md#uc1--read-the-labels-of-a-file-a1). Tests: vitest tests `src/spec/labels.test.ts#E2`, `src/spec/labels.test.ts#E3`, `src/spec/labels.test.ts#E4`, `src/spec/labels.test.ts#E5`.
+  <!-- ail id: R546.1; sdd.from: R546, ../../../src/spec/labels.ts -->
 
 ## Untraced
 

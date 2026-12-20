@@ -507,6 +507,18 @@ describe('update a statement through the spec reference graph (spec-integrity UC
 		expect(get(RECORD)).not.toMatch(/^## Requirements$/m)
 		expect(get(RECORD)).not.toContain('## **')
 	})
+	it("E30: a new why replaces the statement's sdd.why, alone or beside other changes, and the same why changes nothing", () => {
+		put(DESIGN, spec('', stmt('R1'), stmt('R4', 'sdd.from: R1; sdd.why: the old reason', 'induced')))
+		expect(run({ why: 'the new reason' })).toMatchObject({ updated: true, changes: ['why'] })
+		expect(ann('R4')).toBe('<!-- ail sdd.from: R1; sdd.why: the new reason -->')
+		expect(get(RECORD)).toContain('why')
+		expect(refused({ why: 'the new reason' }).reason).toBe('unchanged')
+		expect(refused({ why: 'a\nb' }).reason).toBe('usage')
+		expect(refused({ why: ' ' }).reason).toBe('usage')
+		expect(run({ why: 'a third', addServes: ['R1'] })).toMatchObject({ updated: true })
+		expect(ann('R4')).toBe('<!-- ail sdd.from: R1; sdd.serves: R1; sdd.why: a third -->')
+		expect(checkProject(root).failures).toEqual([])
+	})
 	it('E26: a statement whose text starts on the line after its state keeps its form when only its references change', () => {
 		put(DESIGN, spec('', stmt('R1'), '- R2 (induced)\n  wrapped text.\n  <!-- ail id: R2; sdd.from: R1 -->\n'))
 		expect(run({ addServes: ['R1'] }, 'R2')).toMatchObject({ updated: true })

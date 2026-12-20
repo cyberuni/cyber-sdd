@@ -62,6 +62,7 @@ flowchart TD
   U -->|E27: a reference given exactly as the list writes it| o27[Removed as written]
   U -->|E28: text wrapped over several lines, replaced| o28[Updated, every line replaced]
   U -->|E29: a state changed, the text not| o29[Updated, its wrapped lines kept]
+  U -->|E30: a new why| o30[The sdd.why replaced, the rest kept]
 ```
 
 - **E1** (induced) a new text, a new state, or both, is written on the statement's line, which is then written with its ID in bold, as told and whatever the state is (the command judges neither the state nor who may change it), the annotation is kept, without its `id` key, which the bold ID replaces (statement.spec.md E15), and a paragraph that names the source the agent gave and what changed is added to the statement's record entry, the entry made when there is none, in the same run as the registry (UC20, R310, R343, R320).
@@ -122,3 +123,5 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#R313 -->
 - **E29** (induced) a new state given for a statement whose text does not change, with or without a text given that equals it, keeps every wrapped line of its text as it is and changes only the state on its first line, and a reference-only update keeps them as E26 says (UC20.3, R313).
   <!-- ail sdd.from: spec-integrity#R313 -->
+- **E30** (induced) a new `sdd.why`, given alone or beside other changes, replaces the statement's `sdd.why` and leaves its other annotation as it is; one line is required, an empty or multi-line why is refused, and a why the statement already carries changes nothing and is said so (UC20, R313).
+  <!-- ail sdd.from: spec-integrity#R313; sdd.why: an annotation's why goes stale and no other command rewrites it -->

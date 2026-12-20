@@ -167,7 +167,7 @@ status (G15), and the plugin developer (A7) a workflow tested alone (G16).
 
 ## Goals
 
-IDs are shared with the children. G11 and G13 to G16 are this spec's own; G1 to G8 moved from implement; G9 and G10
+Each spec file numbers its own IDs. G11 and G13 to G16 are this spec's own; G1 to G8 moved from implement; G9 and G10
 stay in [implement](implement/README.md), and G12 is [sdd](sdd/README.md)'s.
 
 - **G11** (approved) the Council states a change in its own words, without naming which statement or

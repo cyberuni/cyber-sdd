@@ -155,3 +155,7 @@ Found when an update of a wrapped paragraph left its continuation lines behind (
 ## E29
 
 Source: spec-integrity R313 (the Architect of 2026-12-20, finding D3), build 9 unit 9e. Reproduced: a state-only update joined the wrapped lines of the text into one line; the reference-only update kept them already.
+
+## E30
+
+From the Council's session of 2026-12-20: the stale sdd.why of ids.spec.md E4 had no command to correct it, since update took no why.

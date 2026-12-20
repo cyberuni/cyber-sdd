@@ -34,6 +34,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 The key spec-controller-2 was changed through the command to spec-controller-skill (src/spec/ids.spec.md): sdd.from spec-controller-2#V2 became spec-controller-skill#V2.
 
+From the Council's session of 2026-12-20: the why said IDs are shared across a parent and its children, which spec-integrity R385 and R399 contradict, since each spec file numbers its own IDs. --also stays as the caller's way to keep an ID free in another file. Updated through the command: why.
+
 ## E5
 
 Record before 2026-12-18: (assumed)

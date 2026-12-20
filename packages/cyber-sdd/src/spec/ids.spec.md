@@ -58,7 +58,7 @@ flowchart TD
   removed counts although the file no longer holds it.
   <!-- ail sdd.from: spec-controller-skill#V3; sdd.why: an ID `git log -p` shows removed -->
 - **E4** (induced) the IDs of each `--also` file, and of its history, count too.
-  <!-- ail sdd.from: split, spec-controller-skill#V2; sdd.why: IDs are shared across the parent and its children -->
+  <!-- ail sdd.from: split, spec-controller-skill#V2; sdd.why: a caller names the files whose IDs the next one must also clear, as a split does, so a moved statement keeps its ID, since uniqueness is per spec file and this is the caller's choice -->
 - **E5** (assumed) the next number is above the highest, never the lowest gap, since a gap may be the ID of a removed statement (E3).
   <!-- ail sdd.decided-by: cyber-sdd#289 {Q125, O315} -->
 - **E6** (assumed) a prefix that is an ID, such as `UC1` or `A1`, gives the next extension of it, `UC1.2` or `A1.2`.

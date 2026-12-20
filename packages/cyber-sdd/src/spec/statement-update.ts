@@ -50,6 +50,8 @@ export interface UpdateInput {
 	removeDecidedBy?: string[]
 	/** The key and the URL of a file of another project an added reference goes through, when the citing file declares no key for it (R519). */
 	entries?: { key: string; url: string }[]
+	/** The new `sdd.why` of the statement, one line (E30). */
+	why?: string
 	/** The source and the evidence of the change, which opens the paragraph of its record entry (record-entries step 3). */
 	record?: string
 }
@@ -160,11 +162,19 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 		'decided-by': input.removeDecidedBy ?? [],
 	}
 	const listChange = LISTS.some((l) => adds[l].length + removes[l].length > 0)
-	if (input.text === undefined && input.state === undefined && !listChange && (input.entries ?? []).length === 0)
+	if (
+		input.text === undefined &&
+		input.state === undefined &&
+		input.why === undefined &&
+		!listChange &&
+		(input.entries ?? []).length === 0
+	)
 		return refuse(
 			'usage',
-			'nothing to change: give the new text, the new state, or a reference or a decision to add or remove, so nothing was written',
+			'nothing to change: give the new text, the new state, the new why, or a reference or a decision to add or remove, so nothing was written',
 		)
+	if (input.why !== undefined && (input.why.trim() === '' || /[\r\n]/.test(input.why)))
+		return refuse('usage', 'the new why is one line of text, so nothing was written')
 	if (input.text !== undefined && /[\r\n]/.test(input.text))
 		return refuse('form', 'the statement text is one line, so nothing was written')
 
@@ -460,15 +470,18 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 	}
 	const annotationNow = (doc.lines[annotationAt] as string).trim()
 	const listsChanged = LISTS.some((l) => out[l].join('\0') !== lists[l].join('\0'))
+	const newWhy = input.why === undefined ? parsed.why : input.why.trim()
+	const whyChanged = newWhy !== parsed.why
+	if (whyChanged) changes.push('why')
 	// The line is written with its ID in bold and its annotation with no `id`, whenever the text or the state changes (E1).
 	let annotation = lineChanged ? dropId(annotationNow) : annotationNow
-	if (listsChanged) {
+	if (listsChanged || whyChanged) {
 		try {
 			annotation = writeAnnotation({
 				from: out.from,
 				decidedBy: out['decided-by'],
 				serves: out.serves,
-				...(parsed.why !== undefined ? { why: parsed.why } : {}),
+				...(newWhy !== undefined ? { why: newWhy } : {}),
 				...(parsed.removing !== undefined ? { removing: parsed.removing } : {}),
 			})
 		} catch (e) {

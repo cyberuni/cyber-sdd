@@ -11,8 +11,7 @@ The realization of the [spec-integrity](README.md) design spec: for each design 
 pieces that carry it out, after the use-case realization of the Rational Unified Process (../README.md#R190). `code-controller`
 holds it (../README.md#{R189, R193}).
 
-Nothing of this feature is built yet, so every design criterion is listed as untraced (../README.md#R254) until the build
-gives it a collaboration graph.
+Units 1 to 5 of the build order below are built, and each design criterion they carried has its collaboration graph under its `## R<n>`; every other design criterion is listed as untraced (../README.md#R254) until the build gives it a collaboration graph.
 
 Design notes, on how the spec's outcomes are carried out, as prose, not statements (cyber-sdd#289 Q274 O473):
 
@@ -54,6 +53,7 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 - `sdd.decided-by` cites a decision recorded in a file as a reference to the file's item, `research#D8` through a `sources:` key or a path followed by `#` (R501, the agent choice cyber-sdd#289 Q433 O821, in place of the `conclusion.md D8` of Q423 O794), read through the shared resolver as any reference is. The three reference lists share one set of rules, a `sdd.decided-by` item counting as one item for each label, its source the qualifier (R518, cyber-sdd#289 Q432 O816): the duplicate check, the update, the format command, a move, and a re-key read a decision list through the same code as `sdd.from`. A statement moved to a spec whose `sources:` lacks a key its `sdd.decided-by` uses gains an entry there as R473 adds one, as any item through a key does (R454, R458, the agent choice cyber-sdd#289 Q436 O827).
 - The format command may rewrite a path or a URL that names another file or an item of one into the key alone or `<key>#<ID>`, through a key the citing file declares or one it adds (cyber-sdd#289 Q403 O749, Q439 O835, Q443 O844, Q444 O846); no criterion requires it, and every path and URL form stays valid when read (R472).
 - A list identifier (R532, R533, R534; cyber-sdd#304 Q5 O18, Q7 O19, Q8 O22) is one rule the shared resolver reads for every file it resolves an item of. Fan-out for the build, a change of AIL and not this spec's: AIL core takes the leading label of an item of an opted-in file as the entry's ID (https://github.com/cyber-uni/cyber-agentkit/issues/753), the label grammar being a subset of AIL's entry ID (`.research/list-identifiers/conclusion.md`, section 2, item 10), and the repository's research dossier files need `metadata.ail` in their front matter before a spec can cite their items (`.research/spec-integrity/evidence.md`, which R362 cites, has it since cyber-sdd#304 F45).
+- Units 1 to 5 as graphed (the Architect's call, 2026-12-20). A criterion is graphed when the check, the shared resolver, or the spec's validation carries every behavior it states, as the pieces under `src/spec/` do; a command clause of such a criterion (R341's commands, R413's, the refusals of R503, R504, R509, R517, and the updates and rewrites of R514 and R518) is carried by unit 6 or 7, which adds its edges under the same `## R<n>`. The registry's update (R394, R395, R396, R405, R441) is graphed through `updatedRegistry` in `project.ts`, the one place that computes it, and unit 6's write step calls it; the criterion's command text adds an edge there. A criterion whose main statement is a command's or the write step's act stays untraced although a unit built a part of it: R303 (`registry.ts` holds the used IDs, the command that offers the next one is unit 7), R391 and R397 (the registry's write and the refusal on a corrupt one, unit 6), R406 (the removal command's mark, unit 7), R434 (the command resolves the whole project, unit 6), R484 (unit 2 reads the `implements:` key; a realization's bare IDs and `<key>#<ID>` items resolving through its own records wait on the realization's migration, unit 8), R505 and R369 (the command that writes a realization key, unit 7), and R512 (the update command, unit 7).
 - Build order (the Architect's split, 2026-12-20; a note, not a statement). Each step is one revertable unit that leaves `pnpm verify` green, and each unit's Write gives its criteria their graphs and removes them from `## Untraced`:
   1. The shared resolver (`src/spec/` `reference.ts`, `records.ts`, `labels.ts`, with `resolve.ts` the facade; `statement.ts` reads a braced group as one item): it reads every form of R531, and keeps today's forms (`parent R295`, `R1 to R3`, package-root paths, the family fallback) as a clearly marked legacy read. It is additive: a path beginning `./` or `../` resolves from the citing file's folder (R435) first and only when that finds no file from the package root, as today. The two `../../../src/...` items of this spec resolve under R435 and are no stale paths.
   2. `declaredSpec` and `trace.ts` take the one `implements:` entry whatever its key (R484, R505); no realization is re-keyed yet.
@@ -63,6 +63,376 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
   6. The write step, one in-memory edit set checked whole before any file is written, with the registry (R320, R384, R342, R345, R364), and the existing writers (`migrate`, `repair`, `deprecate`, statement record) routed through it.
   7. The commands, one unit each, in this order: create and read (UC18, UC19), update (UC20), remove (UC21), renumber (UC22), create spec file (UC26), records (UC32), move or rename a file (UC30), move a statement (UC25), format (UC33), remove a spec file (UC27), verify URLs (UC34).
   8. The migration of the existing specs through those commands (R472, R497, R498, R501, R509), then the narrowing: the resolver drops the legacy read and the built-in `parent`, `src/spec/ids.ts` and `rules.mjs next-id` count one file, `declaredSpec`'s callers and every realization move to the derived keys, and `read.ts`'s `parent` feature key is replaced. The narrowing waits on the migration, since about 2100 `parent` items in 439 files resolve only through the built-in today.
+
+## R327
+
+- R327.1 (induced) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E1`.
+  <!-- ail id: R327.1; sdd.from: R327, ../../../src/spec/project.ts -->
+
+## R328
+
+- R328.1 (induced) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E2`.
+  <!-- ail id: R328.1; sdd.from: R328, ../../../src/spec/project.ts -->
+- R328.2 (induced) Council -> `validate.ts`: [validate UC1](../../../src/spec/validate.spec.md#uc1--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E37`.
+  <!-- ail id: R328.2; sdd.from: R328, ../../../src/spec/validate.ts -->
+- R328.3 (induced) `project.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E1`.
+  <!-- ail id: R328.3; sdd.from: R328, ../../../src/spec/integrity.ts -->
+
+## R329
+
+- R329.1 (induced) Council -> `validate.ts`: [validate UC1](../../../src/spec/validate.spec.md#uc1--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E37`.
+  <!-- ail id: R329.1; sdd.from: R329, ../../../src/spec/validate.ts -->
+- R329.2 (induced) `validate.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E1`.
+  <!-- ail id: R329.2; sdd.from: R329, ../../../src/spec/integrity.ts -->
+- R329.3 (induced) `integrity.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E22`.
+  <!-- ail id: R329.3; sdd.from: R329, ../../../src/spec/resolve.ts -->
+
+## R330
+
+- R330.1 (induced) Council -> `validate.ts`: [validate UC1](../../../src/spec/validate.spec.md#uc1--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E37`.
+  <!-- ail id: R330.1; sdd.from: R330, ../../../src/spec/validate.ts -->
+- R330.2 (induced) `validate.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E2`.
+  <!-- ail id: R330.2; sdd.from: R330, ../../../src/spec/integrity.ts -->
+- R330.3 (induced) `project.ts` -> `registry.ts`: [registry UC1](../../../src/spec/registry.spec.md#uc1--hold-the-registry-a1). Tests: vitest tests `src/spec/registry.test.ts#E9`.
+  <!-- ail id: R330.3; sdd.from: R330, ../../../src/spec/registry.ts -->
+
+## R331
+
+- R331.1 (induced) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E14`.
+  <!-- ail id: R331.1; sdd.from: R331, ../../../src/spec/project.ts -->
+- R331.2 (induced) `project.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E11`.
+  <!-- ail id: R331.2; sdd.from: R331, ../../../src/spec/integrity.ts -->
+- R331.3 (induced) `project.ts` -> `registry.ts`: [registry UC1](../../../src/spec/registry.spec.md#uc1--hold-the-registry-a1). Tests: vitest tests `src/spec/registry.test.ts#E12`.
+  <!-- ail id: R331.3; sdd.from: R331, ../../../src/spec/registry.ts -->
+- R331.4 (induced) `integrity.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E25`.
+  <!-- ail id: R331.4; sdd.from: R331, ../../../src/spec/resolve.ts -->
+
+## R341
+
+- R341.1 (induced) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E9`.
+  <!-- ail id: R341.1; sdd.from: R341, ../../../src/spec/project.ts -->
+- R341.2 (induced) Council -> `validate.ts`: [validate UC1](../../../src/spec/validate.spec.md#uc1--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E34`.
+  <!-- ail id: R341.2; sdd.from: R341, ../../../src/spec/validate.ts -->
+- R341.3 (induced) `validate.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E9`, `src/spec/resolve.test.ts#E21`.
+  <!-- ail id: R341.3; sdd.from: R341, ../../../src/spec/resolve.ts -->
+
+## R355
+
+- R355.1 (induced) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E3`.
+  <!-- ail id: R355.1; sdd.from: R355, ../../../src/spec/project.ts -->
+
+## R356
+
+- R356.1 (induced) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E4`.
+  <!-- ail id: R356.1; sdd.from: R356, ../../../src/spec/project.ts -->
+
+## R363
+
+- R363.1 (induced) `project.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E12`.
+  <!-- ail id: R363.1; sdd.from: R363, ../../../src/spec/integrity.ts -->
+- R363.2 (induced) `project.ts` -> `registry.ts`: [registry UC1](../../../src/spec/registry.spec.md#uc1--hold-the-registry-a1). Tests: vitest tests `src/spec/registry.test.ts#E11`, `src/spec/registry.test.ts#E12`.
+  <!-- ail id: R363.2; sdd.from: R363, ../../../src/spec/registry.ts -->
+
+## R373
+
+- R373.1 (induced) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E2`.
+  <!-- ail id: R373.1; sdd.from: R373, ../../../src/spec/project.ts -->
+- R373.2 (induced) `project.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E9`.
+  <!-- ail id: R373.2; sdd.from: R373, ../../../src/spec/integrity.ts -->
+
+## R374
+
+- R374.1 (induced) Council -> `validate.ts`: [validate UC1](../../../src/spec/validate.spec.md#uc1--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E37`.
+  <!-- ail id: R374.1; sdd.from: R374, ../../../src/spec/validate.ts -->
+- R374.2 (induced) `validate.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E3`.
+  <!-- ail id: R374.2; sdd.from: R374, ../../../src/spec/integrity.ts -->
+
+## R385
+
+- R385.1 (induced) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E6`, `src/spec/project.test.ts#E8`.
+  <!-- ail id: R385.1; sdd.from: R385, ../../../src/spec/project.ts -->
+- R385.2 (induced) `project.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E5`.
+  <!-- ail id: R385.2; sdd.from: R385, ../../../src/spec/integrity.ts -->
+
+## R388
+
+- R388.1 (induced) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E11`.
+  <!-- ail id: R388.1; sdd.from: R388, ../../../src/spec/project.ts -->
+- R388.2 (induced) `project.ts` -> `registry.ts`: [registry UC1](../../../src/spec/registry.spec.md#uc1--hold-the-registry-a1). Tests: vitest tests `src/spec/registry.test.ts#E11`.
+  <!-- ail id: R388.2; sdd.from: R388, ../../../src/spec/registry.ts -->
+
+## R392
+
+- R392.1 (induced) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E10`.
+  <!-- ail id: R392.1; sdd.from: R392, ../../../src/spec/project.ts -->
+
+## R394
+
+- R394.1 (induced) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E15`.
+  <!-- ail id: R394.1; sdd.from: R394, ../../../src/spec/project.ts -->
+- R394.2 (induced) `project.ts` -> `registry.ts`: [registry UC1](../../../src/spec/registry.spec.md#uc1--hold-the-registry-a1). Tests: vitest tests `src/spec/registry.test.ts#E3`, `src/spec/registry.test.ts#E4`, `src/spec/registry.test.ts#E5`.
+  <!-- ail id: R394.2; sdd.from: R394, ../../../src/spec/registry.ts -->
+
+## R395
+
+- R395.1 (induced) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E15`.
+  <!-- ail id: R395.1; sdd.from: R395, ../../../src/spec/project.ts -->
+- R395.2 (induced) `project.ts` -> `registry.ts`: [registry UC1](../../../src/spec/registry.spec.md#uc1--hold-the-registry-a1). Tests: vitest tests `src/spec/registry.test.ts#E4`.
+  <!-- ail id: R395.2; sdd.from: R395, ../../../src/spec/registry.ts -->
+
+## R396
+
+- R396.1 (induced) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E15`.
+  <!-- ail id: R396.1; sdd.from: R396, ../../../src/spec/project.ts -->
+- R396.2 (induced) `project.ts` -> `registry.ts`: [registry UC1](../../../src/spec/registry.spec.md#uc1--hold-the-registry-a1). Tests: vitest tests `src/spec/registry.test.ts#E3`.
+  <!-- ail id: R396.2; sdd.from: R396, ../../../src/spec/registry.ts -->
+
+## R398
+
+- R398.1 (induced) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E11`.
+  <!-- ail id: R398.1; sdd.from: R398, ../../../src/spec/project.ts -->
+- R398.2 (induced) `project.ts` -> `registry.ts`: [registry UC1](../../../src/spec/registry.spec.md#uc1--hold-the-registry-a1). Tests: vitest tests `src/spec/registry.test.ts#E11`.
+  <!-- ail id: R398.2; sdd.from: R398, ../../../src/spec/registry.ts -->
+
+## R399
+
+- R399.1 (induced) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E8`.
+  <!-- ail id: R399.1; sdd.from: R399, ../../../src/spec/project.ts -->
+- R399.2 (induced) Council -> `validate.ts`: [validate UC1](../../../src/spec/validate.spec.md#uc1--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E2`.
+  <!-- ail id: R399.2; sdd.from: R399, ../../../src/spec/validate.ts -->
+- R399.3 (induced) `project.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E5`.
+  <!-- ail id: R399.3; sdd.from: R399, ../../../src/spec/integrity.ts -->
+- R399.4 (induced) `integrity.ts` -> `labels.ts`: [labels UC1](../../../src/spec/labels.spec.md#uc1--read-the-labels-of-a-file-a1). Tests: vitest tests `src/spec/labels.test.ts#E8`.
+  <!-- ail id: R399.4; sdd.from: R399, ../../../src/spec/labels.ts -->
+
+## R400
+
+- R400.1 (induced) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E12`.
+  <!-- ail id: R400.1; sdd.from: R400, ../../../src/spec/project.ts -->
+- R400.2 (induced) `project.ts` -> `registry.ts`: [registry UC1](../../../src/spec/registry.spec.md#uc1--hold-the-registry-a1). Tests: vitest tests `src/spec/registry.test.ts#E2`.
+  <!-- ail id: R400.2; sdd.from: R400, ../../../src/spec/registry.ts -->
+
+## R405
+
+- R405.1 (induced) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E13`.
+  <!-- ail id: R405.1; sdd.from: R405, ../../../src/spec/project.ts -->
+- R405.2 (induced) `project.ts` -> `registry.ts`: [registry UC1](../../../src/spec/registry.spec.md#uc1--hold-the-registry-a1). Tests: vitest tests `src/spec/registry.test.ts#E6`, `src/spec/registry.test.ts#E7`, `src/spec/registry.test.ts#E8`.
+  <!-- ail id: R405.2; sdd.from: R405, ../../../src/spec/registry.ts -->
+- R405.3 (induced) `project.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E25`.
+  <!-- ail id: R405.3; sdd.from: R405, ../../../src/spec/resolve.ts -->
+
+## R410
+
+- R410.1 (induced) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E1`, `src/spec/project.test.ts#E5`, `src/spec/project.test.ts#E13`.
+  <!-- ail id: R410.1; sdd.from: R410, ../../../src/spec/project.ts -->
+
+## R411
+
+- R411.1 (induced) Council -> `ready.ts`: [ready UC1](../../../src/spec/ready.spec.md#uc1--check-whether-a-design-spec-is-ready-a1-a2). Tests: vitest tests `src/spec/ready.test.ts#E10`.
+  <!-- ail id: R411.1; sdd.from: R411, ../../../src/spec/ready.ts -->
+- R411.2 (induced) Council -> `statement.ts`: [statement UC1](../../../src/spec/statement.spec.md#uc1--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E30`.
+  <!-- ail id: R411.2; sdd.from: R411, ../../../src/spec/statement.ts -->
+
+## R413
+
+- R413.1 (induced) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E7`.
+  <!-- ail id: R413.1; sdd.from: R413, ../../../src/spec/project.ts -->
+- R413.2 (induced) Council -> `validate.ts`: [validate UC1](../../../src/spec/validate.spec.md#uc1--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E38`.
+  <!-- ail id: R413.2; sdd.from: R413, ../../../src/spec/validate.ts -->
+
+## R435
+
+- R435.1 (induced) Council -> `validate.ts`: [validate UC1](../../../src/spec/validate.spec.md#uc1--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E34`.
+  <!-- ail id: R435.1; sdd.from: R435, ../../../src/spec/validate.ts -->
+- R435.2 (induced) `validate.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E12`.
+  <!-- ail id: R435.2; sdd.from: R435, ../../../src/spec/resolve.ts -->
+
+## R441
+
+- R441.1 (induced) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E15`.
+  <!-- ail id: R441.1; sdd.from: R441, ../../../src/spec/project.ts -->
+- R441.2 (induced) `project.ts` -> `registry.ts`: [registry UC1](../../../src/spec/registry.spec.md#uc1--hold-the-registry-a1). Tests: vitest tests `src/spec/registry.test.ts#E8`.
+  <!-- ail id: R441.2; sdd.from: R441, ../../../src/spec/registry.ts -->
+
+## R444
+
+- R444.1 (induced) Council -> `project.ts`: [project UC1](../../../src/spec/project.spec.md#uc1--check-the-project-a1). Tests: vitest tests `src/spec/project.test.ts#E15`.
+  <!-- ail id: R444.1; sdd.from: R444, ../../../src/spec/project.ts -->
+- R444.2 (induced) `project.ts` -> `registry.ts`: [registry UC1](../../../src/spec/registry.spec.md#uc1--hold-the-registry-a1). Tests: vitest tests `src/spec/registry.test.ts#E1`, `src/spec/registry.test.ts#E10`.
+  <!-- ail id: R444.2; sdd.from: R444, ../../../src/spec/registry.ts -->
+
+## R445
+
+- R445.1 (induced) Council -> `validate.ts`: [validate UC1](../../../src/spec/validate.spec.md#uc1--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E34`.
+  <!-- ail id: R445.1; sdd.from: R445, ../../../src/spec/validate.ts -->
+- R445.2 (induced) `validate.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E9`, `src/spec/resolve.test.ts#E19`.
+  <!-- ail id: R445.2; sdd.from: R445, ../../../src/spec/resolve.ts -->
+- R445.3 (induced) `resolve.ts` -> `reference.ts`: [reference UC1](../../../src/spec/reference.spec.md#uc1--read-an-item-a1). Tests: vitest tests `src/spec/reference.test.ts#E7`.
+  <!-- ail id: R445.3; sdd.from: R445, ../../../src/spec/reference.ts -->
+
+## R446
+
+- R446.1 (induced) Council -> `validate.ts`: [validate UC1](../../../src/spec/validate.spec.md#uc1--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E36`.
+  <!-- ail id: R446.1; sdd.from: R446, ../../../src/spec/validate.ts -->
+- R446.2 (induced) `validate.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E6`, `src/spec/integrity.test.ts#E8`.
+  <!-- ail id: R446.2; sdd.from: R446, ../../../src/spec/integrity.ts -->
+- R446.3 (induced) `integrity.ts` -> `entries.ts`: [entries UC1](../../../src/spec/entries.spec.md#uc1--read-the-records-a1). Tests: vitest tests `src/spec/entries.test.ts#E1`, `src/spec/entries.test.ts#E2`, `src/spec/entries.test.ts#E3`, `src/spec/entries.test.ts#E4`, `src/spec/entries.test.ts#E5`.
+  <!-- ail id: R446.3; sdd.from: R446, ../../../src/spec/entries.ts -->
+
+## R481
+
+- R481.1 (induced) Council -> `statement.ts`: [statement UC1](../../../src/spec/statement.spec.md#uc1--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E28`.
+  <!-- ail id: R481.1; sdd.from: R481, ../../../src/spec/statement.ts -->
+- R481.2 (induced) `integrity.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E10`.
+  <!-- ail id: R481.2; sdd.from: R481, ../../../src/spec/resolve.ts -->
+- R481.3 (induced) `resolve.ts` -> `reference.ts`: [reference UC1](../../../src/spec/reference.spec.md#uc1--read-an-item-a1). Tests: vitest tests `src/spec/reference.test.ts#E9`.
+  <!-- ail id: R481.3; sdd.from: R481, ../../../src/spec/reference.ts -->
+
+## R490
+
+- R490.1 (induced) `project.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E3`.
+  <!-- ail id: R490.1; sdd.from: R490, ../../../src/spec/integrity.ts -->
+- R490.2 (induced) `integrity.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E17`, `src/spec/resolve.test.ts#E25`.
+  <!-- ail id: R490.2; sdd.from: R490, ../../../src/spec/resolve.ts -->
+- R490.3 (induced) `resolve.ts` -> `reference.ts`: [reference UC1](../../../src/spec/reference.spec.md#uc1--read-an-item-a1). Tests: vitest tests `src/spec/reference.test.ts#E3`, `src/spec/reference.test.ts#E10`.
+  <!-- ail id: R490.3; sdd.from: R490, ../../../src/spec/reference.ts -->
+
+## R499
+
+- R499.1 (induced) `integrity.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E13`.
+  <!-- ail id: R499.1; sdd.from: R499, ../../../src/spec/resolve.ts -->
+- R499.2 (induced) `resolve.ts` -> `reference.ts`: [reference UC1](../../../src/spec/reference.spec.md#uc1--read-an-item-a1). Tests: vitest tests `src/spec/reference.test.ts#E6`.
+  <!-- ail id: R499.2; sdd.from: R499, ../../../src/spec/reference.ts -->
+
+## R500
+
+- R500.1 (induced) `integrity.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E14`.
+  <!-- ail id: R500.1; sdd.from: R500, ../../../src/spec/resolve.ts -->
+- R500.2 (induced) `resolve.ts` -> `reference.ts`: [reference UC1](../../../src/spec/reference.spec.md#uc1--read-an-item-a1). Tests: vitest tests `src/spec/reference.test.ts#E6`.
+  <!-- ail id: R500.2; sdd.from: R500, ../../../src/spec/reference.ts -->
+
+## R501
+
+- R501.1 (induced) Council -> `validate.ts`: [validate UC1](../../../src/spec/validate.spec.md#uc1--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E35`.
+  <!-- ail id: R501.1; sdd.from: R501, ../../../src/spec/validate.ts -->
+- R501.2 (induced) Council -> `statement.ts`: [statement UC1](../../../src/spec/statement.spec.md#uc1--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E6`, `src/spec/statement.test.ts#E19`, `src/spec/statement.test.ts#E29`.
+  <!-- ail id: R501.2; sdd.from: R501, ../../../src/spec/statement.ts -->
+- R501.3 (induced) `validate.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E19`.
+  <!-- ail id: R501.3; sdd.from: R501, ../../../src/spec/resolve.ts -->
+- R501.4 (induced) `resolve.ts` -> `reference.ts`: [reference UC1](../../../src/spec/reference.spec.md#uc1--read-an-item-a1). Tests: vitest tests `src/spec/reference.test.ts#E1`.
+  <!-- ail id: R501.4; sdd.from: R501, ../../../src/spec/reference.ts -->
+
+## R502
+
+- R502.1 (induced) `project.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E10`.
+  <!-- ail id: R502.1; sdd.from: R502, ../../../src/spec/integrity.ts -->
+- R502.2 (induced) Council -> `statement.ts`: [statement UC1](../../../src/spec/statement.spec.md#uc1--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E29`.
+  <!-- ail id: R502.2; sdd.from: R502, ../../../src/spec/statement.ts -->
+- R502.3 (induced) `integrity.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E23`.
+  <!-- ail id: R502.3; sdd.from: R502, ../../../src/spec/resolve.ts -->
+
+## R503
+
+- R503.1 (induced) Council -> `validate.ts`: [validate UC1](../../../src/spec/validate.spec.md#uc1--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E36`.
+  <!-- ail id: R503.1; sdd.from: R503, ../../../src/spec/validate.ts -->
+- R503.2 (induced) `validate.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E6`.
+  <!-- ail id: R503.2; sdd.from: R503, ../../../src/spec/integrity.ts -->
+- R503.3 (induced) `integrity.ts` -> `entries.ts`: [entries UC1](../../../src/spec/entries.spec.md#uc1--read-the-records-a1). Tests: vitest tests `src/spec/entries.test.ts#E3`.
+  <!-- ail id: R503.3; sdd.from: R503, ../../../src/spec/entries.ts -->
+
+## R504
+
+- R504.1 (induced) Council -> `validate.ts`: [validate UC1](../../../src/spec/validate.spec.md#uc1--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E36`.
+  <!-- ail id: R504.1; sdd.from: R504, ../../../src/spec/validate.ts -->
+- R504.2 (induced) `validate.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E6`.
+  <!-- ail id: R504.2; sdd.from: R504, ../../../src/spec/integrity.ts -->
+- R504.3 (induced) `integrity.ts` -> `entries.ts`: [entries UC1](../../../src/spec/entries.spec.md#uc1--read-the-records-a1). Tests: vitest tests `src/spec/entries.test.ts#E3`.
+  <!-- ail id: R504.3; sdd.from: R504, ../../../src/spec/entries.ts -->
+
+## R507
+
+- R507.1 (induced) Council -> `validate.ts`: [validate UC1](../../../src/spec/validate.spec.md#uc1--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E36`.
+  <!-- ail id: R507.1; sdd.from: R507, ../../../src/spec/validate.ts -->
+- R507.2 (induced) `validate.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E6`, `src/spec/integrity.test.ts#E7`.
+  <!-- ail id: R507.2; sdd.from: R507, ../../../src/spec/integrity.ts -->
+- R507.3 (induced) `integrity.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E24`.
+  <!-- ail id: R507.3; sdd.from: R507, ../../../src/spec/resolve.ts -->
+
+## R508
+
+- R508.1 (induced) Council -> `validate.ts`: [validate UC1](../../../src/spec/validate.spec.md#uc1--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E35`.
+  <!-- ail id: R508.1; sdd.from: R508, ../../../src/spec/validate.ts -->
+
+## R509
+
+- R509.1 (induced) Council -> `validate.ts`: [validate UC1](../../../src/spec/validate.spec.md#uc1--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E36`.
+  <!-- ail id: R509.1; sdd.from: R509, ../../../src/spec/validate.ts -->
+- R509.2 (induced) `validate.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E7`.
+  <!-- ail id: R509.2; sdd.from: R509, ../../../src/spec/integrity.ts -->
+
+## R510
+
+- R510.1 (induced) `integrity.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E16`.
+  <!-- ail id: R510.1; sdd.from: R510, ../../../src/spec/resolve.ts -->
+- R510.2 (induced) `resolve.ts` -> `reference.ts`: [reference UC1](../../../src/spec/reference.spec.md#uc1--read-an-item-a1). Tests: vitest tests `src/spec/reference.test.ts#E2`, `src/spec/reference.test.ts#E5`.
+  <!-- ail id: R510.2; sdd.from: R510, ../../../src/spec/reference.ts -->
+
+## R514
+
+- R514.1 (induced) `integrity.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E24`.
+  <!-- ail id: R514.1; sdd.from: R514, ../../../src/spec/resolve.ts -->
+
+## R517
+
+- R517.1 (induced) `integrity.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E15`.
+  <!-- ail id: R517.1; sdd.from: R517, ../../../src/spec/resolve.ts -->
+
+## R518
+
+- R518.1 (induced) `project.ts` -> `integrity.ts`: [integrity UC1](../../../src/spec/integrity.spec.md#uc1--judge-one-spec-file-a1). Tests: vitest tests `src/spec/integrity.test.ts#E4`.
+  <!-- ail id: R518.1; sdd.from: R518, ../../../src/spec/integrity.ts -->
+- R518.2 (induced) Council -> `statement.ts`: [statement UC1](../../../src/spec/statement.spec.md#uc1--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E29`.
+  <!-- ail id: R518.2; sdd.from: R518, ../../../src/spec/statement.ts -->
+
+## R528
+
+- R528.1 (induced) `integrity.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E11`.
+  <!-- ail id: R528.1; sdd.from: R528, ../../../src/spec/resolve.ts -->
+- R528.2 (induced) `resolve.ts` -> `reference.ts`: [reference UC1](../../../src/spec/reference.spec.md#uc1--read-an-item-a1). Tests: vitest tests `src/spec/reference.test.ts#E4`.
+  <!-- ail id: R528.2; sdd.from: R528, ../../../src/spec/reference.ts -->
+
+## R530
+
+- R530.1 (induced) `resolve.ts` -> `reference.ts`: [reference UC1](../../../src/spec/reference.spec.md#uc1--read-an-item-a1). Tests: vitest tests `src/spec/reference.test.ts#E3`.
+  <!-- ail id: R530.1; sdd.from: R530, ../../../src/spec/reference.ts -->
+
+## R531
+
+- R531.1 (induced) `integrity.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E20`.
+  <!-- ail id: R531.1; sdd.from: R531, ../../../src/spec/resolve.ts -->
+- R531.2 (induced) `resolve.ts` -> `reference.ts`: [reference UC1](../../../src/spec/reference.spec.md#uc1--read-an-item-a1). Tests: vitest tests `src/spec/reference.test.ts#E1`, `src/spec/reference.test.ts#E2`, `src/spec/reference.test.ts#E3`, `src/spec/reference.test.ts#E4`, `src/spec/reference.test.ts#E5`, `src/spec/reference.test.ts#E6`, `src/spec/reference.test.ts#E7`, `src/spec/reference.test.ts#E8`.
+  <!-- ail id: R531.2; sdd.from: R531, ../../../src/spec/reference.ts -->
+
+## R532
+
+- R532.1 (induced) `integrity.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E18`.
+  <!-- ail id: R532.1; sdd.from: R532, ../../../src/spec/resolve.ts -->
+- R532.2 (induced) `resolve.ts` -> `labels.ts`: [labels UC1](../../../src/spec/labels.spec.md#uc1--read-the-labels-of-a-file-a1). Tests: vitest tests `src/spec/labels.test.ts#E1`, `src/spec/labels.test.ts#E2`, `src/spec/labels.test.ts#E3`, `src/spec/labels.test.ts#E4`, `src/spec/labels.test.ts#E5`.
+  <!-- ail id: R532.2; sdd.from: R532, ../../../src/spec/labels.ts -->
+
+## R533
+
+- R533.1 (induced) `integrity.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E18`.
+  <!-- ail id: R533.1; sdd.from: R533, ../../../src/spec/resolve.ts -->
+- R533.2 (induced) `resolve.ts` -> `labels.ts`: [labels UC1](../../../src/spec/labels.spec.md#uc1--read-the-labels-of-a-file-a1). Tests: vitest tests `src/spec/labels.test.ts#E6`, `src/spec/labels.test.ts#E7`.
+  <!-- ail id: R533.2; sdd.from: R533, ../../../src/spec/labels.ts -->
+
+## R534
+
+- R534.1 (induced) `integrity.ts` -> `resolve.ts`: [resolve UC1](../../../src/spec/resolve.spec.md#uc1--decide-whether-an-item-resolves-a1). Tests: vitest tests `src/spec/resolve.test.ts#E18`.
+  <!-- ail id: R534.1; sdd.from: R534, ../../../src/spec/resolve.ts -->
+- R534.2 (induced) `resolve.ts` -> `labels.ts`: [labels UC1](../../../src/spec/labels.spec.md#uc1--read-the-labels-of-a-file-a1). Tests: vitest tests `src/spec/labels.test.ts#E1`.
+  <!-- ail id: R534.2; sdd.from: R534, ../../../src/spec/labels.ts -->
 
 ## Untraced
 
@@ -89,17 +459,11 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 - R323
 - R324
 - R326
-- R327
-- R328
-- R329
-- R330
-- R331
 - R332
 - R333
 - R334
 - R335
 - R339
-- R341
 - R342
 - R343
 - R345
@@ -108,20 +472,15 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 - R351
 - R353
 - R354
-- R355
-- R356
 - R357
 - R359
 - R362
-- R363
 - R364
 - R365
 - R366
 - R367
 - R369
 - R370
-- R373
-- R374
 - R375
 - R376
 - R377
@@ -131,46 +490,28 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 - R381
 - R383
 - R384
-- R385
 - R387
-- R388
 - R391
-- R392
-- R394
-- R395
-- R396
 - R397
-- R398
-- R399
-- R400
 - R402
 - R403
 - R404
-- R405
 - R406
 - R407
 - R408
 - R409
-- R410
-- R411
 - R412
-- R413
 - R415
 - R416
 - R417
 - R418
 - R434
-- R435
 - R436
 - R437
 - R438
 - R440
-- R441
 - R442
 - R443
-- R444
-- R445
-- R446
 - R450
 - R451
 - R452
@@ -201,13 +542,11 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 - R478
 - R479
 - R480
-- R481
 - R482
 - R483
 - R484
 - R485
 - R486
-- R490
 - R491
 - R492
 - R493
@@ -216,24 +555,11 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 - R496
 - R497
 - R498
-- R499
-- R500
-- R501
-- R502
-- R503
-- R504
 - R505
 - R506
-- R507
-- R508
-- R509
-- R510
 - R512
 - R513
-- R514
 - R515
-- R517
-- R518
 - R519
 - R520
 - R521
@@ -243,10 +569,4 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 - R525
 - R526
 - R527
-- R528
 - R529
-- R530
-- R531
-- R532
-- R533
-- R534

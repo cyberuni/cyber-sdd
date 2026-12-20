@@ -62,5 +62,5 @@ flowchart TD
   <!-- ail id: E8; sdd.from: src/spec/reference.ts, ../../.agents/spec/spec-integrity/README.md#R531 -->
 - E9 (induced) a fragment is one ID or a braced group of IDs and ranges, split at each comma; an empty group, an empty member, a range outside braces, and a hyphen between ends of two prefixes name nothing, each with its reason.
   <!-- ail id: E9; sdd.from: src/spec/reference.ts, ../../.agents/spec/spec-integrity/README.md#R481 -->
-- E10 (induced) a range covers the IDs at its ends level only, in the same item: `UC20..UC22` holds no `UC21.1`; a reversed, mixed-prefix, mixed-level, or different-item range covers none, with its reason.
+- E10 (induced) a range covers the IDs at its ends level only, in the same item: `UC20..UC22` holds no `UC21.1`; ends written with a leading zero name IDs of that width, as `E01..E03` names `E01`, `E02`, `E03` (digits compare as written, R490); a reversed, mixed-prefix, mixed-level, or different-item range covers none, with its reason.
   <!-- ail id: E10; sdd.from: src/spec/reference.ts, ../../.agents/spec/spec-integrity/README.md#R490 -->

@@ -73,6 +73,10 @@ describe('a fragment, a group, and a range (R481, R490)', () => {
 		expect(expandRange('UC20', 'UC22')).toEqual(['UC20', 'UC21', 'UC22'])
 		expect(expandRange('UC21.1', 'UC21.3')).toEqual(['UC21.1', 'UC21.2', 'UC21.3'])
 	})
+	it('E10: digits compare as written, so a padded range names padded IDs', () => {
+		expect(expandRange('E01', 'E03')).toEqual(['E01', 'E02', 'E03'])
+		expect(expandRange('D2.1', 'D2.3')).toEqual(['D2.1', 'D2.2', 'D2.3'])
+	})
 	it('E10: a reversed or mixed range covers nothing', () => {
 		for (const [a, b] of [
 			['R5', 'R3'],

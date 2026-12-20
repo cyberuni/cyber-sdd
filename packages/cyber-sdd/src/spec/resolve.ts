@@ -235,7 +235,11 @@ export function makeResolver(root: string, removed: ReadonlyMap<string, Readonly
 				if (typeof r === 'string') return { ok: false, why: r }
 				wanted = r
 			}
-			for (const id of wanted) {
+			const isRange = 'first' in m
+			for (const [i, id] of wanted.entries()) {
+				const end = !isRange || i === 0 || i === wanted.length - 1
+				// A range covers what the file declares between its ends, an end it does not declare is no resolution (R490).
+				if (!end && !(declared(file)?.get(id)?.count ?? 0)) continue
 				const why = holds(file, id)
 				if (why !== undefined) return { ok: false, why }
 				covers.push({ file, id })
@@ -276,9 +280,10 @@ export function makeResolver(root: string, removed: ReadonlyMap<string, Readonly
 		if (typeof r === 'string') return { ok: false, why: r }
 		// legacy: removed by spec-integrity unit 8 (a range end read through the family)
 		const own = family(citing)
-		const missing = r.find((id) => !idResolves(id, own))
+		// A range covers the IDs declared between its ends; an end that is declared nowhere does not resolve (R490).
+		const missing = r.find((id, i) => (i === 0 || i === r.length - 1) && !idResolves(id, own))
 		return missing === undefined
-			? { ok: true, covers: r.map((id) => ({ file: citing, id })) }
+			? { ok: true, covers: r.filter((id) => idResolves(id, own)).map((id) => ({ file: citing, id })) }
 			: { ok: false, why: `${missing}, in the range ${it}, is no item of the spec, its parent, or its children` }
 	}
 	const viaForm = (c: Classified, it: string, citing: string, ctx: Ctx): Resolution | undefined => {

@@ -59,7 +59,7 @@ flowchart TD
   I -->|E14: a path from ~/ or /| p14[Resolves from home, or never]
   I -->|E15: a path that leaves the project| p15[Does not resolve, a legacy package-root path excepted]
   I -->|E16: a URL| u16[Accepted by its form]
-  I -->|E17: a range| r17[Covers its ends level, each ID existing]
+  I -->|E17: a range| r17[Covers its ends level, the IDs the file declares between them]
   I -->|E18: an item of any AIL file| l18[Resolves through an item it declares, a range too, when opted in]
   I -->|E19: an item of sdd.decided-by| d19[Resolves only through a sources key]
   I -->|E20: an item two forms could read| o20[Read as the first form in one order]
@@ -98,7 +98,7 @@ flowchart TD
   <!-- ail id: E15; sdd.from: src/spec/resolve.ts, ../../.agents/spec/spec-integrity/README.md#R517 -->
 - E16 (induced) a URL resolves by its form and is never fetched.
   <!-- ail id: E16; sdd.from: src/spec/resolve.ts, ../../.agents/spec/spec-integrity/README.md#R510 -->
-- E17 (induced) a range, `R1..R5` or `R1-R5`, covers the IDs at its ends level of one file, each ID of it existing; a reversed range, and a range of mixed prefix or level, do not resolve.
+- E17 (induced) a range, `R1..R5` or `R1-R5`, covers the IDs the file declares at its ends level between its two ends: a number between them that the file does not declare, never used or removed, is covered by nothing and is no failure, an end the file does not declare does not resolve, digits compare as written (`E1..E5` covers nothing of `E01..E05`), and the level counts dots (`D2.1..D2.3` covers D2.1 to D2.3, not `D2`); a reversed range, and a range of mixed prefix or level, do not resolve.
   <!-- ail id: E17; sdd.from: src/spec/resolve.ts, ../../.agents/spec/spec-integrity/README.md#R490 -->
 - E18 (induced) `<key>#<ID>` into any file resolves when the file is an AIL file, opted in by the comment line or `metadata.ail`, and declares the item once, a spec file or not, and a range into it resolves when each ID of it does; a file not opted in, a label declared twice, and one written only inline do not (cyber-sdd#304 Q16).
   <!-- ail id: E18; sdd.from: src/spec/resolve.ts, ../../.agents/spec/spec-integrity/README.md#R532, ../../.agents/spec/spec-integrity/README.md#R533, ../../.agents/spec/spec-integrity/README.md#R534, cyber-sdd#304 Q16 Q19 -->

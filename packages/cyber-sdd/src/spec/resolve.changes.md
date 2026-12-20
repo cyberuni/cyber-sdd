@@ -82,6 +82,8 @@ Source: spec-integrity R510 (approved by the Council), unit 1 of its build: the 
 
 Source: spec-integrity R490 (approved by the Council), unit 1 of its build: the resolver reads the keyed reference model, additively. Induced from `src/spec/resolve.ts`, with its test `E17`.
 
+Revised unit 1 spec-integrity build. Source: cyber-sdd#304 F17 (R490, revised): a range covers IDs file declares between its ends; gap, never used or removed, covered nothing and no failure; undeclared end does not resolve; digits compared as written; level counts dots. Changed: `E17` no longer requires each ID between ends exist. Evidence: tests `E17` `resolve.test.ts`.
+
 ## E18
 
 Source: spec-integrity R532, R533, R534 (approved by the Council), unit 1 of its build: the resolver reads the keyed reference model, additively. Induced from `src/spec/resolve.ts`, with its test `E18`.

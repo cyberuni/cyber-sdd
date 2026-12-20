@@ -59,7 +59,7 @@ export function fragmentOf(text: string): Fragment {
 	return { bad: `${s} is no ID, and a range or a list of items is written in braces` }
 }
 
-/** The IDs a range covers at its ends' level (R490), or why it covers none. */
+/** The IDs a range may cover at its ends' level (R490), the candidates a file's declared IDs are then held against, or why it covers none. */
 export function expandRange(first: string, last: string): string[] | string {
 	const a = first.split('.')
 	const b = last.split('.')
@@ -72,7 +72,10 @@ export function expandRange(first: string, last: string): string[] | string {
 	const to = Number(b[b.length - 1]?.replace(/^[A-Z]+/, ''))
 	if (from > to) return `${first}..${last} is reversed`
 	const stem = a.length === 1 ? pa : `${head(a)}.`
-	return Array.from({ length: to - from + 1 }, (_, i) => `${stem}${from + i}`)
+	// Digits compare as written (R490): an end with a leading zero names IDs of its own width, so `E1..E5` never names `E02`.
+	const digits = a[a.length - 1]?.replace(/^[A-Z]+/, '') ?? ''
+	const width = /^0\d/.test(digits) ? digits.length : 0
+	return Array.from({ length: to - from + 1 }, (_, i) => `${stem}${String(from + i).padStart(width, '0')}`)
 }
 
 /**

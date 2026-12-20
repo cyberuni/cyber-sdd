@@ -46,3 +46,5 @@ Source: spec-integrity R481 (approved by the Council), the criteria this piece c
 
 Source: spec-integrity R490 (approved by the Council), the criteria this piece carries. Induced from `src/spec/reference.ts`, with its test `E10`.
 
+Revised unit 1 spec-integrity build. Source: cyber-sdd#304 F17 (R490, revised): digits compare as written. Changed: a range whose ends carry a leading zero names IDs of that width. Evidence: test `E10` `reference.test.ts`.
+

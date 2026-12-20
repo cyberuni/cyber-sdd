@@ -1,0 +1,484 @@
+import { spawnSync } from 'node:child_process'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { checkProject } from './project.js'
+import { REGISTRY_FILE, type Registry } from './registry.js'
+import { type RemoveInput, removeStatement } from './statement-remove.js'
+
+let root: string
+const at = (path: string) => join(root, path)
+const put = (path: string, text: string) => {
+	mkdirSync(dirname(at(path)), { recursive: true })
+	writeFileSync(at(path), text)
+}
+const get = (path: string) => readFileSync(at(path), 'utf8')
+const maybe = (path: string) => (existsSync(at(path)) ? get(path) : null)
+const stmt = (id: string, ann = '', state = 'directed') =>
+	`- ${id} (${state}) text of ${id}.\n  <!-- ail id: ${id}${ann === '' ? '' : `; ${ann}`} -->\n`
+const spec = (records: string, ...items: string[]) =>
+	`---\n${records}metadata:\n  ail: "1.0"\n---\n\n# T\n\n## Requirements\n\n${items.join('')}\n## Notes\n\nplain.\n`
+const IMP = 'imports:\n  spec: ../.agents/spec/README.md\n'
+const DESIGN = '.agents/spec/README.md'
+const FN = 'src/a.spec.md'
+const RECORD = '.agents/spec/changes.md'
+const noHistory = () => []
+const registry = (): Registry => JSON.parse(get(REGISTRY_FILE)) as Registry
+const retired = (file = DESIGN) => registry().files[file]?.retired ?? []
+const ann = (id: string, file = DESIGN) => new RegExp(`<!-- ail id: ${id}[^>]*-->`).exec(get(file))?.[0]
+/** The design spec of most tests: R4 cites R1, R2 and R3; R5 cites R4; R6 stands alone. */
+const base = () =>
+	put(
+		DESIGN,
+		spec(
+			'',
+			stmt('R1'),
+			stmt('R2'),
+			stmt('R3'),
+			stmt('R4', 'sdd.from: R1, R2; sdd.serves: R3', 'induced'),
+			stmt('R5', 'sdd.from: R4', 'induced'),
+			stmt('R6'),
+		),
+	)
+const snapshot = () => ({ design: get(DESIGN), fn: get(FN), registry: maybe(REGISTRY_FILE), record: maybe(RECORD) })
+const run = (input: Partial<RemoveInput>, statement = 'R4') =>
+	removeStatement(root, { statement, cwd: root, ...input }, { history: noHistory })
+type Refusal = Extract<ReturnType<typeof run>, { done: false }>
+type Done = Extract<ReturnType<typeof run>, { done: true }>
+/** Asserts a refusal that changed no file. */
+const refused = (input: Partial<RemoveInput>, statement = 'R4'): Refusal => {
+	const before = snapshot()
+	const r = run(input, statement)
+	expect(snapshot()).toEqual(before)
+	expect(r.done).toBe(false)
+	return r as Refusal
+}
+const done = (input: Partial<RemoveInput>, statement = 'R4'): Done => {
+	const r = run(input, statement)
+	expect(r).toMatchObject({ done: true })
+	return r as Done
+}
+
+beforeEach(() => {
+	root = mkdtempSync(join(tmpdir(), 'statement-remove-'))
+	put('package.json', '{}\n')
+	base()
+	put(FN, spec(IMP, stmt('E1', 'sdd.from: spec#R4'), stmt('E2', 'sdd.from: spec#R1')))
+})
+afterEach(() => rmSync(root, { recursive: true, force: true }))
+
+describe('remove a statement and repair its citers (spec-integrity UC21)', () => {
+	it('E1: the statement, its annotation, and its record entry are gone and its ID is retired, and a citer in the same spec cites the successor', () => {
+		put(RECORD, '# Changes\n\n## R4\n\nSource: the Council.\n\n## R6\n\nSource: elsewhere.\n')
+		const r = done({ successor: 'R6', record: 'Council said so.' })
+		expect(r).toMatchObject({ action: 'removed', id: 'R4', file: DESIGN, registry: 'created' })
+		expect(r.rewritten).toContainEqual({ file: DESIGN, line: 18, list: 'sdd.from', from: 'R4', to: 'R6' })
+		const design = get(DESIGN)
+		expect(design).not.toContain('- R4 (')
+		expect(design).not.toContain('ail id: R4;')
+		expect(ann('R5')).toBe('<!-- ail id: R5; sdd.from: R6 -->')
+		// the removed entry is gone, the citer's entry says what replaced the ID, and the others stay
+		const record = get(RECORD)
+		expect(record).not.toContain('## R4\n')
+		expect(record).toContain('## R6\n\nSource: elsewhere.')
+		expect(record).toMatch(
+			/## R5\n\nCouncil said so\. R4 was removed through the command and replaced by \.agents\/spec\/README\.md#R6: sdd\.from R4 became R6\.\n/,
+		)
+		expect(retired()).toEqual(['R4'])
+		expect(checkProject(root).failures).toEqual([])
+	})
+	it('E2: a citer in a functional spec cites the successor through its key, and one in another spec gets its entry when it declares none', () => {
+		put('src/b.spec.md', spec('', stmt('E1')))
+		put('src/c.spec.md', spec('', stmt('E1', 'sdd.from: ../src/b.spec.md#E1', 'induced')))
+		// the citing file declares no key for the successor's file: an entry is added (R473)
+		put(FN, spec(IMP, stmt('E1', 'sdd.from: spec#R4; sdd.serves: spec#R4'), stmt('E2', 'sdd.from: spec#R1')))
+		const r = done({ successor: '../src/b.spec.md#E1', cwd: at('.agents') })
+		expect(r.entries).toEqual([
+			{ file: DESIGN, record: 'imports', key: 'b', reference: '../../src/b.spec.md' },
+			{ file: FN, record: 'imports', key: 'b', reference: './b.spec.md' },
+		])
+		expect(ann('E1', FN)).toBe('<!-- ail id: E1; sdd.from: b#E1; sdd.serves: b#E1 -->')
+		expect(get(FN)).toContain('imports:\n  spec: ../.agents/spec/README.md\n  b: ./b.spec.md\n')
+		expect(ann('R5')).toBe('<!-- ail id: R5; sdd.from: b#E1 -->')
+		expect(checkProject(root).failures).toEqual([])
+	})
+	it('E3: with no successor and nothing citing it, the statement is removed and its ID retired, and no citing item is dropped', () => {
+		put(DESIGN, spec('', stmt('R1'), stmt('R2', 'sdd.from: R1', 'induced'), stmt('R3')))
+		put(FN, spec(IMP, stmt('E1')))
+		const r = run({ successor: 'none' }, 'R2')
+		expect(r).toMatchObject({ done: true, action: 'removed', id: 'R2' })
+		expect(get(DESIGN)).not.toContain('R2')
+		expect(retired()).toEqual(['R2'])
+		expect(checkProject(root).failures).toEqual([])
+		// a statement nothing cites but the one that removes it: R1 is cited by nothing now
+		expect(run({ successor: 'none' }, 'R1')).toMatchObject({ done: true })
+	})
+	it('E4: with no successor and a citer, the statement is marked with its reason, keeps its state, and every citer is named and left as it was', () => {
+		const before = snapshot()
+		const r = run({ successor: 'none', reason: 'no longer needed' })
+		expect(r).toMatchObject({ done: true, action: 'marked', reason: 'no longer needed' })
+		expect((r as Done).citers).toEqual([
+			{ kind: 'statement', citer: 'R5', file: DESIGN, line: 18, list: 'sdd.from' },
+			{ kind: 'statement', citer: 'E1', file: FN, line: 12, list: 'sdd.from' },
+		])
+		expect(get(FN)).toBe(before.fn)
+		expect(ann('R4')).toBe('<!-- ail id: R4; sdd.from: R1, R2; sdd.serves: R3; sdd.removing: no longer needed -->')
+		expect(get(DESIGN)).toContain('- R4 (induced) text of R4.')
+		expect(get(RECORD)).toContain('Marked to be removed through the command (sdd.removing: no longer needed)')
+		expect(retired()).toEqual([])
+		// a reason is needed, and it is one line of free text that holds no `;` and no `-->`
+		put(DESIGN, before.design)
+		expect(refused({ successor: 'none' }).reason).toBe('usage')
+		for (const reason of ['', '  ', 'a; b', 'x --> y', 'two\nlines'])
+			expect(refused({ successor: 'none', reason }).reason).toBe('usage')
+		expect(checkProject(root).failures).toEqual([])
+	})
+	it('E5: a removal with no successor of a marked statement that is still cited refuses and names each citer, and a second removal completes once nothing cites it', () => {
+		expect(run({ successor: 'none', reason: 'gone' })).toMatchObject({ action: 'marked' })
+		const r = refused({ successor: 'none' })
+		expect(r).toMatchObject({ reason: 'cited' })
+		expect(r.citers?.map((c) => c.citer)).toEqual(['R5', 'E1'])
+		expect(r.message).toContain('stays marked')
+		expect(get(DESIGN)).toContain('sdd.removing: gone')
+		// the agent repairs each citer, then the second removal completes it
+		put(DESIGN, get(DESIGN).replace('sdd.from: R4', 'sdd.from: R6'))
+		put(FN, spec(IMP, stmt('E1', 'sdd.from: spec#R6'), stmt('E2', 'sdd.from: spec#R1')))
+		expect(run({ successor: 'none' })).toMatchObject({ done: true, action: 'removed' })
+		expect(get(DESIGN)).not.toContain('R4 (')
+		expect(retired()).toEqual(['R4'])
+		expect(checkProject(root).failures).toEqual([])
+	})
+	it('E6: the agent keeps a marked statement: the mark goes, and its ID, state, and citers stay', () => {
+		expect(run({ successor: 'none', reason: 'gone' })).toMatchObject({ action: 'marked' })
+		expect(run({ keep: true })).toMatchObject({ done: true, action: 'kept', id: 'R4' })
+		expect(ann('R4')).toBe('<!-- ail id: R4; sdd.from: R1, R2; sdd.serves: R3 -->')
+		expect(get(DESIGN)).toContain('- R4 (induced) text of R4.')
+		expect(ann('R5')).toBe('<!-- ail id: R5; sdd.from: R4 -->')
+		expect(get(RECORD)).toContain('Kept through the command')
+		// a statement that is not marked is not kept
+		expect(refused({ keep: true }).reason).toBe('not-marked')
+		expect(refused({ keep: true, successor: 'R6' }).reason).toBe('usage')
+		expect(checkProject(root).failures).toEqual([])
+	})
+	it('E7: a successor that does not resolve, is the statement itself, is retired, or names nothing on the command line is refused', () => {
+		expect(refused({ successor: 'R99' }).reason).toBe('successor')
+		expect(refused({ successor: 'R4' }).reason).toBe('successor')
+		expect(refused({ successor: `${DESIGN}#R4` }).message).toContain('its own successor')
+		expect(refused({ successor: 'spec#R6' }).reason).toBe('key-name')
+		expect(refused({}).reason).toBe('usage')
+		// a successor that was itself removed
+		expect(run({ successor: 'R6' }, 'R5')).toMatchObject({ done: true })
+		const r = refused({ successor: 'R5' })
+		expect(r.reason).toBe('successor')
+		expect(r.message).toContain('R5 names no statement')
+		// a successor that more than one statement holds
+		put(FN, spec(IMP, stmt('R6'), stmt('E1', 'sdd.from: spec#R4')))
+		const amb = refused({ successor: 'R6' })
+		expect(amb).toMatchObject({ reason: 'ambiguous' })
+		expect(amb.candidates).toHaveLength(2)
+		expect(run({ successor: `${DESIGN}#R6` })).toMatchObject({ done: true })
+	})
+	it('E8: a successor marked to be removed is refused with its mark named, and a successor that cites the statement is refused', () => {
+		put(DESIGN, spec('', stmt('R1'), stmt('R2', 'sdd.removing: gone soon'), stmt('R3', 'sdd.from: R1', 'induced')))
+		const r = refused({ successor: 'R2' }, 'R1')
+		expect(r).toMatchObject({ reason: 'marked-successor' })
+		expect(r.message).toContain('gone soon')
+		expect(r.item).toContain('R2')
+		// R3 would cite itself once R1 is replaced by it
+		const self = refused({ successor: 'R3' }, 'R1')
+		expect(self).toMatchObject({ reason: 'reference' })
+		expect(self.message).toContain('cites R1 itself')
+	})
+	it('E9: a statement that does not exist, a key name, an ambiguous bare ID, and a line with no ID are refused and name what is wrong', () => {
+		expect(refused({ successor: 'R6' }, 'R99')).toMatchObject({ reason: 'missing' })
+		expect(refused({ successor: 'R6' }, 'spec#R4').reason).toBe('key-name')
+		expect(refused({ successor: 'R6' }, '.agents/nothing.md#R4').reason).toBe('missing')
+		put(FN, spec(IMP, stmt('R4'), stmt('E1')))
+		const amb = refused({ successor: 'R6' }, 'R4')
+		expect(amb).toMatchObject({ reason: 'ambiguous' })
+		expect(amb.candidates).toHaveLength(2)
+		expect(refused({ successor: 'R6' }, 'R1 Trigger').reason).toBe('missing')
+		// named by its path, it is removed
+		expect(run({ successor: 'R6' }, `${FN}#R4`)).toMatchObject({ done: true, id: 'R4', file: FN })
+	})
+	it('E10: a use case that holds extensions, or a statement that holds others, is refused and names what it holds', () => {
+		const uc =
+			'### UC1 (induced) — Do it (A1)\n<!-- ail id: UC1; sdd.from: R1 -->\n\n- Extensions:\n  - UC1.1 (induced) one.\n    <!-- ail id: UC1.1; sdd.from: R1 -->\n  - UC1.2 (induced) two.\n    <!-- ail id: UC1.2; sdd.from: R1 -->\n\n### Next\n\n'
+		put(DESIGN, `${spec('', stmt('R1'))}\n## Use cases\n\n${uc}`)
+		const r = refused({ successor: 'none' }, 'UC1')
+		expect(r).toMatchObject({ reason: 'holds', item: 'UC1.1, UC1.2' })
+		expect(r.message).toContain('UC1.1, UC1.2')
+		// an extension alone is removed
+		expect(run({ successor: 'none' }, 'UC1.2')).toMatchObject({ done: true })
+		expect(get(DESIGN)).not.toContain('UC1.2')
+		// a bullet that holds a nested statement
+		put(FN, spec(IMP, stmt('E9')))
+		put(
+			DESIGN,
+			spec('', '- R1 (directed) outer.\n  - R2 (directed) inner.\n    <!-- ail id: R2 -->\n  <!-- ail id: R1 -->\n'),
+		)
+		const nested = refused({ successor: 'none' }, 'R1')
+		expect(nested).toMatchObject({ reason: 'holds', item: 'R2' })
+	})
+	it('E11: a range that ends on the removed ID is refused and named, and one that spans it is left as it is', () => {
+		put(
+			DESIGN,
+			spec(
+				'',
+				stmt('R1'),
+				stmt('R2'),
+				stmt('R3'),
+				stmt('R4'),
+				stmt('R5'),
+				stmt('R6'),
+				stmt('R7', 'sdd.from: R1..R5', 'induced'),
+			),
+		)
+		const end = refused({ successor: 'R6' }, 'R5')
+		expect(end).toMatchObject({ reason: 'range', item: 'R1..R5' })
+		expect(refused({ successor: 'none', reason: 'x' }, 'R1')).toMatchObject({ reason: 'range' })
+		// inside the range without being an end: nothing to rewrite, and no citer
+		expect(run({ successor: 'none' }, 'R3')).toMatchObject({ done: true, action: 'removed' })
+		expect(ann('R7')).toBe('<!-- ail id: R7; sdd.from: R1..R5 -->')
+		expect(checkProject(root).failures).toEqual([])
+		// a braced group names the range as written
+		put(DESIGN, spec('', stmt('R1'), stmt('R2'), stmt('R3'), stmt('R4'), stmt('R5'), stmt('R6')))
+		put(FN, spec(IMP, stmt('E1', 'sdd.from: spec#{R1..R5, R6}', 'induced')))
+		expect(refused({ successor: 'R6' }, 'R5').item).toBe('spec#{R1..R5}')
+	})
+	it('E12: a list that already holds the successor keeps it once, as it held it, and the record paragraph names the item dropped', () => {
+		put(
+			DESIGN,
+			spec(
+				'',
+				stmt('R1'),
+				stmt('R2'),
+				stmt('R3', 'sdd.from: R1, R2', 'induced'),
+				stmt('R4', 'sdd.from: R2, R1', 'induced'),
+			),
+		)
+		put(
+			FN,
+			spec(
+				IMP,
+				stmt('E1', 'sdd.from: spec#{R1, R2}', 'induced'),
+				stmt('E2', 'sdd.from: spec#R2, spec#R1', 'induced'),
+				stmt('E3', 'sdd.from: spec#R1; sdd.serves: spec#R2'),
+				stmt('E4', 'sdd.from: spec#R1, ../.agents/spec/README.md#R2', 'induced'),
+			),
+		)
+		// R1 removed with R2 as its successor
+		const r = done({ successor: 'R2' }, 'R1')
+		expect(r.dropped).toEqual([])
+		expect(ann('R3')).toBe('<!-- ail id: R3; sdd.from: R2 -->')
+		expect(ann('R4')).toBe('<!-- ail id: R4; sdd.from: R2 -->')
+		expect(ann('E1', FN)).toBe('<!-- ail id: E1; sdd.from: spec#R2 -->')
+		expect(ann('E2', FN)).toBe('<!-- ail id: E2; sdd.from: spec#R2 -->')
+		expect(ann('E3', FN)).toBe('<!-- ail id: E3; sdd.from: spec#R2; sdd.serves: spec#R2 -->')
+		expect(ann('E4', FN)).toBe('<!-- ail id: E4; sdd.from: ../.agents/spec/README.md#R2 -->')
+		expect(get(RECORD)).toContain(
+			'## R3\n\nR1 was removed through the command and replaced by .agents/spec/README.md#R2: sdd.from R1 dropped, the list already held R2.',
+		)
+		expect(checkProject(root).failures).toEqual([])
+	})
+	it('E13: an item keeps its place while it names an item of the file its group names, and a successor of another file joins its key group', () => {
+		put('src/b.spec.md', spec('', stmt('E1'), stmt('E2')))
+		put(
+			FN,
+			spec(
+				`${IMP}  b: ./b.spec.md\n`,
+				stmt('E1', 'sdd.from: spec#{R1, R4}, b#E1', 'induced'),
+				stmt('E2', 'sdd.from: R9'),
+			).replace('R9', 'spec#R3'),
+		)
+		// R4 replaced by R6 of the same file: in place
+		expect(done({ successor: 'R6' }).rewritten).toContainEqual({
+			file: FN,
+			line: 13,
+			list: 'sdd.from',
+			from: 'spec#R4',
+			to: 'spec#R6',
+		})
+		expect(ann('E1', FN)).toBe('<!-- ail id: E1; sdd.from: spec#{R1, R6}, b#E1 -->')
+		// R6 replaced by b's E2: it leaves its group and joins the group of its own key
+		put(FN, get(FN).replace('spec#{R1, R6}, b#E1', 'spec#{R1, R6}, b#E1'))
+		const r = done({ successor: 'src/b.spec.md#E2' }, 'R6')
+		expect(r.rewritten).toContainEqual({ file: FN, line: 13, list: 'sdd.from', from: 'spec#R6', to: 'b#E2' })
+		expect(ann('E1', FN)).toBe('<!-- ail id: E1; sdd.from: spec#R1, b#{E1, E2} -->')
+		expect(checkProject(root).failures).toEqual([])
+	})
+	it('E14: a realization key goes with the statement, its edge lines are not citers, edge lines elsewhere cite the successor once, and the verdicts row goes', () => {
+		const realization = (...sections: string[]) =>
+			`---\nimplements:\n  spec: ./README.md\nmetadata:\n  ail: "1.0"\n---\n\n# Realization\n\n${sections.join('\n')}`
+		put(
+			'.agents/spec/realization.md',
+			realization(
+				'## R4\n\n- R4.1 (induced) one.\n  <!-- ail id: R4.1; sdd.from: R4, ../../src/a.spec.md -->\n',
+				'## R5\n\n- R5.1 (induced) two.\n  <!-- ail id: R5.1; sdd.from: R5, R4, R6 -->\n- R5.2 (induced) three.\n  <!-- ail id: R5.2; sdd.from: R4, ../../src/a.spec.md -->\n',
+				'## R6\n\n- R6.1 (induced) six.\n  <!-- ail id: R6.1; sdd.from: R6 -->\n',
+				'## Untraced\n\n- R3\n',
+			),
+		)
+		put(
+			'.agents/spec/verdicts.md',
+			'# Verdicts\n\n| Criterion | Verdict |\n| --- | --- |\n| R4 | holds |\n| R6 | holds |\n\n## Coverage marks\n\n| Criterion | Mark |\n| --- | --- |\n| R4 | thin |\n',
+		)
+		put(RECORD, '# Changes\n\n## R6\n\nSource: kept.\n')
+		const r = done({ successor: 'R6' })
+		const real = get('.agents/spec/realization.md')
+		expect(real).not.toContain('## R4')
+		expect(real).not.toContain('R4.1')
+		expect(real).toContain('## R5')
+		// the list that held the successor keeps it once, and the one that did not has it in R4's place
+		expect(real).toContain('<!-- ail id: R5.1; sdd.from: R5, R6 -->')
+		expect(real).toContain('<!-- ail id: R5.2; sdd.from: R6, ../../src/a.spec.md -->')
+		expect(get('.agents/spec/verdicts.md')).toBe(
+			'# Verdicts\n\n| Criterion | Verdict |\n| --- | --- |\n| R6 | holds |\n\n## Coverage marks\n\n| Criterion | Mark |\n| --- | --- |\n',
+		)
+		expect(r.dropped).toEqual([
+			'the verdicts row of R4 in .agents/spec/verdicts.md',
+			'the verdicts row of R4 in .agents/spec/verdicts.md',
+			'the realization key R4 in .agents/spec/realization.md',
+			'the annotation item R4 of .agents/spec/realization.md:17',
+		])
+		// the successor's record entry names what was dropped (R369), the citing edge line's what replaced it
+		expect(get(RECORD)).toMatch(/## R6\n\nSource: kept\.\n\nRemoving R4 .*dropped the verdicts row of R4/)
+		expect(get(RECORD)).toContain('## R5.2\n\nR4 was removed through the command and replaced by')
+		// its Untraced line goes with a criterion that has no section
+		expect(run({ successor: 'none' }, 'R3')).toMatchObject({ done: true })
+		expect(get('.agents/spec/realization.md')).not.toContain('- R3')
+		expect(checkProject(root).failures).toEqual([])
+	})
+	it('E15: the edge lines of its own realization section do not count as citers, and go with the statement when it has no successor', () => {
+		put(DESIGN, spec('', stmt('R1'), stmt('R2', 'sdd.from: R1', 'induced')))
+		put(FN, spec(IMP, stmt('E1')))
+		put(
+			'.agents/spec/realization.md',
+			'---\nimplements:\n  spec: ./README.md\nmetadata:\n  ail: "1.0"\n---\n\n# R\n\n## R1\n\n- R1.1 (induced) edge.\n  <!-- ail id: R1.1; sdd.from: R1 -->\n\n## R2\n\n- R2.1 (induced) edge.\n  <!-- ail id: R2.1; sdd.from: R2, R1 -->\n',
+		)
+		put('.agents/spec/verdicts.md', '# V\n\n| Criterion | Verdict |\n| --- | --- |\n| R1 | holds |\n')
+		// an edge line of another section that cites it counts: the statement is marked
+		expect(run({ successor: 'none', reason: 'x' }, 'R1')).toMatchObject({ action: 'marked' })
+		expect(run({ keep: true }, 'R1')).toMatchObject({ action: 'kept' })
+		// R2 is cited by its own edge only
+		expect(run({ successor: 'none' }, 'R2')).toMatchObject({ action: 'removed' })
+		const real = get('.agents/spec/realization.md')
+		expect(real).not.toContain('R2.1')
+		expect(real).toContain('R1.1')
+		expect(get('.agents/spec/verdicts.md')).toContain('| R1 | holds |')
+		expect(checkProject(root).failures).toEqual([])
+	})
+	it('E16: a test name that cites the statement cites the successor, named once, and counts as a citer when there is no successor', () => {
+		put(
+			FN,
+			`---\ntests:\n  - a.test.ts\n${IMP}metadata:\n  ail: "1.0"\n---\n\n# T\n\n${stmt('E1')}${stmt('E2')}${stmt('E3')}`,
+		)
+		put(
+			'src/a.test.ts',
+			[
+				"describe('a', () => {",
+				"  it('E1: does it', () => {})",
+				"  it('E1, E2: does both', () => {})",
+				"  it('E3 and E2: other', () => {})",
+				"  it('E10: another', () => {})",
+				'})',
+				'',
+			].join('\n'),
+		)
+		// a functional spec's own ID in a test name is a citer
+		const r = run({ successor: 'none', reason: 'x' }, `${FN}#E1`) as Done
+		expect(r).toMatchObject({ action: 'marked' })
+		expect(r.citers).toEqual([
+			{ kind: 'test-name', citer: 'E1: does it', file: 'src/a.test.ts', line: 2, list: 'test name' },
+			{ kind: 'test-name', citer: 'E1, E2: does both', file: 'src/a.test.ts', line: 3, list: 'test name' },
+		])
+		expect(run({ keep: true }, `${FN}#E1`)).toMatchObject({ action: 'kept' })
+		const ok = done({ successor: 'E2' }, `${FN}#E1`)
+		expect(ok.rewritten).toEqual([
+			{ file: 'src/a.test.ts', line: 2, list: 'test name', from: 'E1', to: 'E2' },
+			{ file: 'src/a.test.ts', line: 3, list: 'test name', from: 'E1', to: '' },
+		])
+		expect(get('src/a.test.ts')).toBe(
+			[
+				"describe('a', () => {",
+				"  it('E2: does it', () => {})",
+				"  it('E2: does both', () => {})",
+				"  it('E3 and E2: other', () => {})",
+				"  it('E10: another', () => {})",
+				'})',
+				'',
+			].join('\n'),
+		)
+		expect(ok.dropped).toContain('the test-name item E1 of src/a.test.ts:3')
+		expect(get('src/a.changes.md')).toContain('Removing E1')
+		expect(checkProject(root).failures).toEqual([])
+	})
+	it('E17: the decision-graph edge label that defines an E ID of a functional spec goes with it', () => {
+		put(
+			FN,
+			`---\n${IMP}metadata:\n  ail: "1.0"\n---\n\n# T\n\n\`\`\`mermaid\nflowchart TD\n  U([Do it])\n  U -->|E1: one| o1[One]\n  U -->|E2: two| o2[Two]\n\`\`\`\n\n${stmt('E1')}${stmt('E2')}`,
+		)
+		done({ successor: 'none' }, `${FN}#E2`)
+		expect(get(FN)).toContain('U -->|E1: one| o1[One]')
+		expect(get(FN)).not.toContain('E2')
+		expect(retired(FN)).toEqual(['E2'])
+	})
+	it('E18: a file another writer changed after it was read stops the write, which names it and writes none', () => {
+		const before = snapshot()
+		const r = removeStatement(
+			root,
+			{ statement: 'R4', cwd: root, successor: 'R6' },
+			{ history: noHistory, afterCheck: () => put(FN, `${get(FN)}\nchanged\n`) },
+		)
+		expect(r).toMatchObject({ done: false, reason: 'changed' })
+		expect(r.done === false && r.message).toContain('src/a.spec.md changed since it was read')
+		expect(get(DESIGN)).toBe(before.design)
+		expect(existsSync(at(RECORD))).toBe(false)
+	})
+	it('E19: a failure found before the writes leaves every file, and one during them is reported with the files written', () => {
+		// before: a registry that cannot be read refuses the command and names it
+		put(REGISTRY_FILE, '{not json')
+		const reg = refused({ successor: 'R6' })
+		expect(reg).toMatchObject({ reason: 'registry' })
+		expect(reg.message).toContain('registry.json')
+		rmSync(at(REGISTRY_FILE))
+		// during: the second write fails; the first is not undone and is named
+		base()
+		rmSync(at(REGISTRY_FILE), { force: true })
+		let n = 0
+		const r = removeStatement(
+			root,
+			{ statement: 'R4', cwd: root, successor: 'R6' },
+			{
+				history: noHistory,
+				write: (p, t) => {
+					if (++n === 2) throw new Error('disk full')
+					writeFileSync(p, t)
+				},
+			},
+		)
+		expect(r).toMatchObject({ done: false, reason: 'partial-write' })
+		expect(r.done === false && r.written).toHaveLength(1)
+		expect(r.done === false && r.message).toContain('not undone')
+	})
+	it('E20: rules.mjs remove gives the result of removeStatement for the same input', () => {
+		const script = join(import.meta.dirname, '../../skills/spec-controller/scripts/rules.mjs')
+		const exec = (...args: string[]) => spawnSync('node', [script, 'remove', ...args], { cwd: root, encoding: 'utf8' })
+		const marked = exec(`${at(DESIGN)}#R4`, '--successor', 'none', '--reason', 'no longer needed')
+		expect(marked.status).toBe(0)
+		expect(JSON.parse(marked.stdout)).toMatchObject({ done: true, action: 'marked' })
+		expect(exec('R4', '--keep').status).toBe(0)
+		const ok = exec(`${at(DESIGN)}#R4`, '--successor', 'R6', '--record', 'By the Council.')
+		expect(ok.status).toBe(0)
+		expect(JSON.parse(ok.stdout)).toMatchObject({ done: true, action: 'removed', id: 'R4' })
+		expect(get(DESIGN)).not.toContain('R4 (')
+		const before = get(DESIGN)
+		const bad = exec('R5', '--successor', 'R99')
+		expect(bad.status).toBe(1)
+		expect(JSON.parse(bad.stdout)).toMatchObject({ done: false, reason: 'successor' })
+		expect(get(DESIGN)).toBe(before)
+		expect(exec('R5').status).toBe(1)
+		expect(exec().status).toBe(2)
+	})
+})

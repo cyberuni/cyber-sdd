@@ -13,6 +13,7 @@ main(() =>
 			'create',
 			'read',
 			'update',
+			'remove',
 			'ready',
 			'lint',
 			'statement',

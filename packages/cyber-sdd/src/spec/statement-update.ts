@@ -4,19 +4,20 @@
 // nothing the agent decides (R343): it carries the change out as told when the graph stays valid. It is not the registry's
 // update (`update.ts`), which brings the registry up to date.
 import { existsSync, readFileSync } from 'node:fs'
-import { basename, resolve } from 'node:path'
+import { resolve } from 'node:path'
 import { recordFileOf } from './create.js'
-import { type Entries, isKey, readEntries } from './entries.js'
+import { isKey, readEntries } from './entries.js'
 import { overlay } from './files.js'
-import { type Doc, isAnnotationComment, read, specFile } from './markdown.js'
-import { type Reading, readProject } from './reading.js'
-import { type Ctx, classify, type DeclaredKeys, expandRange, type Member, member } from './reference.js'
-import { addEntry, isUrl, labelsOf, type Prepared, prepareReferences, SOURCE } from './refwrite.js'
+import { type Atom, declaredOf, itemOf, render, atomOf as sharedAtomOf } from './list-items.js'
+import { locate } from './locate.js'
+import { type Doc, isAnnotationComment, read } from './markdown.js'
+import { withParagraph } from './paragraph.js'
+import { readProject } from './reading.js'
+import { type Ctx, expandRange, member } from './reference.js'
+import { addEntry, isUrl, type Prepared, prepareReferences } from './refwrite.js'
 import {
 	indentOf,
 	isFieldLine,
-	isHeadingStatement,
-	isStateLine,
 	isStatementLine,
 	parseAt,
 	parseStatement,
@@ -121,176 +122,6 @@ interface Span {
 	text: string
 }
 
-type Atom =
-	/** An item of a list that names IDs: bare, or through a qualifier, as `ctl#{E60, E61}`. */
-	| { kind: 'ids'; raw: string; q: string; members: string[]; touched: boolean }
-	/** A `sdd.decided-by` source with its labels. */
-	| { kind: 'source'; raw: string; source: string; labels: string[]; touched: boolean }
-	/** Any other item: a key alone, a URL, a commit, a wildcard, an item that names no statement. */
-	| { kind: 'opaque'; raw: string }
-
-const written = (m: Member): string => ('id' in m ? m.id : 'first' in m ? `${m.first}..${m.last}` : m.bad)
-const isRange = (m: string): boolean => m.includes('..')
-const itemOf = (q: string, m: string): string => (q === '' ? m : isRange(m) ? `${q}#{${m}}` : `${q}#${m}`)
-
-/** The item as it is written back: the members of a qualifier as one braced group, one alone without braces unless it is a range (R481, R482). */
-const render = (a: Atom): string => {
-	if (a.kind === 'opaque') return a.raw
-	if (!a.touched) return a.raw
-	if (a.kind === 'source')
-		return a.labels.length === 0
-			? a.source
-			: `${a.source} ${a.labels.length === 1 ? a.labels[0] : `{${a.labels.join(', ')}}`}`
-	return a.members.length === 1 && !isRange(a.members[0] as string)
-		? itemOf(a.q, a.members[0] as string)
-		: a.q === ''
-			? (a.members[0] as string)
-			: `${a.q}#{${a.members.join(', ')}}`
-}
-
-/** The record file's text with a paragraph added to the entry of an ID, the entry made when there is none (record-entries steps 2, 3). */
-function withParagraph(before: string | undefined, file: string, heading: string, paragraph: string): string {
-	const base = before ?? `# Changes\n\nThe record of the statements of \`${basename(file)}\`.\n`
-	const lines = base.split('\n')
-	const at = lines.findIndex((l) => l.trim() === `## ${heading}`)
-	if (at < 0) return `${base.trimEnd()}\n\n## ${heading}\n\n${paragraph}\n`
-	let end = lines.length
-	for (let k = at + 1; k < lines.length; k++)
-		if (/^#{1,2}\s/.test(lines[k] as string)) {
-			end = k
-			break
-		}
-	let last = end
-	while (last > at + 1 && (lines[last - 1] as string).trim() === '') last--
-	const tail = lines.slice(end)
-	return [...lines.slice(0, last), '', paragraph, ...(tail.length > 0 ? ['', ...tail] : [''])].join('\n')
-}
-
-interface Located {
-	abs: string
-	/** The index of the statement's first line in the file as it was read. */
-	index: number
-	id?: string
-	/** The field label of a use case's field bullet. */
-	field?: string
-	address: string
-	/** The heading of the record entry its paragraph goes under. */
-	heading: string
-}
-
-type Locate = { ok: true; at: Located } | { ok: false; refusal: Updated }
-
-/** The statement the agent names (R493, R402), or the refusal that says why none is named. */
-function locate(reading: Reading, base: string, name: string, cwd: string): Locate {
-	const none = (reason: Reason, message: string, more: Partial<Extract<Updated, { updated: false }>> = {}): Locate => ({
-		ok: false,
-		refusal: refuse(reason, message, more),
-	})
-	const hash = name.lastIndexOf('#')
-	let path = hash < 0 ? undefined : name.slice(0, hash)
-	let rest = hash < 0 ? name.trim() : name.slice(hash + 1).trim()
-	// The outcome sentence of a spec file: the path alone, with no `#` (R402).
-	let outcome = false
-	if (hash < 0 && /[/.~]/.test(name) && existsSync(resolve(cwd, name))) {
-		path = name
-		rest = ''
-		outcome = true
-	}
-	if (rest === '' && !outcome) return none('usage', `${name} names no ID`)
-	let only: string | undefined
-	if (path !== undefined && path !== '') {
-		// A bare key means nothing on the command line (R493).
-		if (!/[/.~]/.test(path) && !existsSync(resolve(cwd, path)))
-			return none(
-				'key-name',
-				`${name}: a key means nothing on the command line, where no file declares it; name the file by its path, as <path>#${rest}, or the ID alone, so nothing was written`,
-			)
-		const abs = resolve(cwd, path)
-		const file = specFile(abs)
-		if (!file) return none('missing', `${path} is no spec file, so ${name} names no statement, and nothing was written`)
-		only = resolve(file)
-	}
-	const field = /^(\S+) (Trigger|Entry node|Entry points|Inputs|Success|Extensions)$/.exec(rest)
-	const id = field ? (field[1] as string) : rest
-	const shown = (f: string): string => reading.shown(f)
-	if (outcome) {
-		if (only === undefined || !reading.files.includes(only))
-			return none('missing', `${name} is no spec file of the project, so nothing was written`)
-		const doc = reading.doc(only)
-		const hits: number[] = []
-		doc.lines.forEach((l, i) => {
-			if (doc.skip[i] || !isStateLine(l) || /^\s*[-*+]\s/.test(l)) return
-			const p = parseAt(doc, i)
-			if (p.ok && p.bare) hits.push(i)
-		})
-		if (hits.length === 0) return none('missing', `${shown(only)} holds no outcome sentence, so nothing was written`)
-		if (hits.length > 1)
-			return none(
-				'ambiguous',
-				`${shown(only)} holds ${hits.length} lines that open with a state and no ID, so nothing was written`,
-				{ candidates: hits.map((i) => ({ file: shown(only), line: i + 1 })) },
-			)
-		const i = hits[0] as number
-		let heading = basename(only)
-		for (let k = i - 1; k >= 0; k--) {
-			const h = /^#{1,6}\s+(.*)$/.exec(doc.lines[k] as string)
-			if (h && !doc.skip[k]) {
-				heading = (h[1] as string).trim()
-				break
-			}
-		}
-		return { ok: true, at: { abs: only, index: i, address: shown(only), heading } }
-	}
-	const held: { file: string; line: number }[] = []
-	for (const [file, f] of reading.snapshot()) {
-		const abs = resolve(base, file)
-		if (only !== undefined && abs !== only) continue
-		for (const s of f.statements) if (s.id === id) held.push({ file, line: s.line })
-	}
-	if (held.length === 0)
-		return none(
-			'missing',
-			`${id} names no statement${only !== undefined ? ` of ${shown(only)}` : ' of the project'}, so nothing was written`,
-		)
-	if (held.length > 1)
-		return none(
-			'ambiguous',
-			`${id} names ${held.length} statements of the project, so name one as <path>#${id}: ${held.map((h) => `${h.file}:${h.line}`).join(', ')}; nothing was written`,
-			{ candidates: held },
-		)
-	const hit = held[0] as { file: string; line: number }
-	const abs = resolve(base, hit.file)
-	if (!field) return { ok: true, at: { abs, index: hit.line - 1, id, address: `${hit.file}#${id}`, heading: id } }
-	// A use case's field bullet: the first bullet of that label under the use case, before the next heading or use case (R402).
-	const doc = reading.doc(abs)
-	const start = hit.line - 1
-	const ucIndent = indentOf(doc.lines[start] as string)
-	const label = field[2] as string
-	for (let k = start + 1; k < doc.lines.length; k++) {
-		const l = doc.lines[k] as string
-		if (doc.skip[k]) continue
-		if (/^#{1,6}\s/.test(l) && !isHeadingStatement(l)) break
-		if (
-			isHeadingStatement(l) ||
-			(isStatementLine(l) && indentOf(l) <= ucIndent && !isHeadingStatement(doc.lines[start] as string))
-		)
-			break
-		if (isFieldLine(l) && new RegExp(`^\\s*[-*+]\\s+${label}(?= \\()`).test(l))
-			return {
-				ok: true,
-				at: { abs, index: k, id: undefined, field: label, address: `${hit.file}#${id} ${label}`, heading: id },
-			}
-	}
-	return none('missing', `${id} holds no ${label} line, so nothing was written`)
-}
-
-/** The keys a file declares, by record. */
-const declaredOf = (e: Entries): DeclaredKeys => ({
-	implements: new Set(e.implements.keys()),
-	imports: new Set(e.imports.keys()),
-	sources: new Set(e.sources.keys()),
-})
-
 /** The index of the first line after the statement's own wrapped text (the same breaks `statementSpan` reads). */
 function textEndOf(doc: Doc, i: number, limit: number): number {
 	const indent = indentOf(doc.lines[i] as string)
@@ -326,7 +157,7 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 
 	const reading = readProject(base, { legacy })
 	const found = locate(reading, base, input.statement, cwd)
-	if (!found.ok) return found.refusal
+	if (!found.ok) return refuse(found.reason, found.message, found.candidates ? { candidates: found.candidates } : {})
 	const at = found.at
 	const abs = at.abs
 	const before = readFileSync(abs, 'utf8')
@@ -445,28 +276,7 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 		for (const x of a.ids) if (b.ids.has(x)) return 'overlap'
 		return 'apart'
 	}
-	const atomOf = (list: (typeof LISTS)[number], raw: string): Atom => {
-		if (list === 'decided-by') {
-			const s = SOURCE.exec(raw.trim())
-			if (
-				s &&
-				((s[1] as string).startsWith('Council ') || declared.sources.has((s[1] as string).split('#')[0] as string))
-			)
-				return { kind: 'source', raw, source: s[1] as string, labels: s[2] ? labelsOf(s[2]) : [], touched: false }
-		}
-		const c = classify(raw, list as Ctx, declared)
-		if (c.kind === 'id' && !/\*$/.test(raw.trim())) {
-			const m = member(raw)
-			if (!('bad' in m)) return { kind: 'ids', raw, q: '', members: [written(m)], touched: false }
-		}
-		if ((c.kind === 'keyed' || (c.kind === 'path' && c.fragment !== undefined)) && !('bad' in (c.fragment as object))) {
-			const f = c.fragment as { members: Member[] }
-			const members = f.members.map(written)
-			if (f.members.every((m) => !('bad' in m)))
-				return { kind: 'ids', raw, q: c.kind === 'keyed' ? c.key : c.path, members, touched: false }
-		}
-		return { kind: 'opaque', raw }
-	}
+	const atomOf = (list: (typeof LISTS)[number], raw: string): Atom => sharedAtomOf(list, raw, declared)
 
 	const itself = at.id === undefined ? undefined : { file: abs, id: at.id }
 	const changes: string[] = []

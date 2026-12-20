@@ -3,6 +3,7 @@
 // project through the one reading the check uses (reading.ts) and changes no file.
 import { existsSync, statSync } from 'node:fs'
 import { join, resolve } from 'node:path'
+import { keyNameMessage, statementsHeld } from './locate.js'
 import { readProject } from './reading.js'
 import { parseAt } from './statement.js'
 
@@ -60,21 +61,13 @@ export function showStatement(root: string, name: string, cwd: string = process.
 	let only: string | undefined
 	if (path !== undefined && path !== '') {
 		// A bare key means nothing on the command line (R493).
-		if (!/[/.~]/.test(path) && !existsSync(resolve(cwd, path)))
-			return none(
-				`${name}: a key means nothing on the command line, where no file declares it; name the file by its path, as <path>#${id}, or the ID alone`,
-			)
+		if (!/[/.~]/.test(path) && !existsSync(resolve(cwd, path))) return none(keyNameMessage(name, id))
 		const abs = resolve(cwd, path)
 		const file = existsSync(abs) && statSync(abs).isDirectory() ? join(abs, 'README.md') : abs
 		if (!existsSync(file)) return none(`${path} is no file, so ${name} names no statement`)
 		only = resolve(file)
 	}
-	const held: { file: string; line: number }[] = []
-	for (const [file, f] of reading.snapshot()) {
-		const abs = resolve(base, file)
-		if (only !== undefined && abs !== only) continue
-		for (const s of f.statements) if (s.id === id) held.push({ file, line: s.line })
-	}
+	const held = statementsHeld(reading, base, id, only)
 	if (held.length === 0)
 		return none(`${id} names no statement${only !== undefined ? ` of ${reading.shown(only)}` : ' of the project'}`)
 	if (held.length > 1 && only === undefined)

@@ -1,5 +1,5 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { homedir, tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { isBareId, makeResolver, packageRootOf, specFiles } from './resolve.js'
@@ -144,5 +144,172 @@ describe('whether an item of sdd.from or sdd.serves resolves (parent R295)', () 
 		expect(isBareId('Q12')).toBe(false)
 		expect(isBareId('F4b')).toBe(false)
 		expect(isBareId('src/a.ts')).toBe(false)
+	})
+})
+
+describe('resolving an item through the keys a file declares (spec-integrity R341, R435, R445, R446, R481, R490, R499, R500, R517, R528)', () => {
+	const CITING = '.agents/spec/feat/README.md'
+	const front = (records: string) => `---\n${records}metadata:\n  ail: "1.0"\n---\n\n# F\n`
+	const doc = (records: string) => put(CITING, front(records))
+	const item = (it: string, ctx: 'from' | 'serves' | 'decided-by' = 'from', file = CITING) =>
+		makeResolver(root).resolveItem(it, join(root, file), ctx)
+	const ok = (it: string, ctx: 'from' | 'serves' | 'decided-by' = 'from', file = CITING) => {
+		const r = item(it, ctx, file)
+		if (!r.ok) throw new Error(`${it}: ${r.why}`)
+		return r
+	}
+	const no = (it: string, ctx: 'from' | 'serves' | 'decided-by' = 'from', file = CITING) => {
+		const r = item(it, ctx, file)
+		expect(r.ok, it).toBe(false)
+		return r.ok ? '' : r.why
+	}
+	beforeEach(() => {
+		put(
+			'.agents/spec/README.md',
+			holding('R1', 'R2', 'R3', 'R4', 'R5', 'UC20', 'UC21', 'UC21.1', 'UC21.2', 'UC22', 'G5'),
+		)
+		put('src/spec/migrate.spec.md', holding('E1'))
+		put(
+			'dossier/evidence.md',
+			'---\nmetadata:\n  ail: "1.0"\n---\n\n- **E07**: a\n- E08 b\n- E08 c\n- inline mention of E09 only\n',
+		)
+		put('dossier/plain.md', '- E07: a\n')
+	})
+
+	it('E9: a key resolves to the ID of the file it names, and an undeclared key does not', () => {
+		doc('imports:\n  spec: ../README.md\n')
+		expect(ok('spec#R2').covers).toEqual([{ file: join(root, '.agents/spec/README.md'), id: 'R2' }])
+		expect(no('spec#R77')).toContain('R77 is no item')
+		expect(no('other#R2')).toContain('other is no key')
+	})
+	it('E9: a key of implements: is an import too, and a key of sources: is not read in from or serves', () => {
+		doc('implements:\n  root: ../README.md\nsources:\n  research: ../../../dossier/evidence.md\n')
+		ok('root#R3')
+		expect(no('research#E07')).toContain('no key of the implements: or imports:')
+		expect(no('research')).toBeDefined()
+	})
+	it('E10: a braced group resolves member by member, and an empty or bad one does not', () => {
+		doc('imports:\n  spec: ../README.md\n')
+		expect(ok('spec#{R1, R2}').covers).toHaveLength(2)
+		expect(ok('spec#{R1..R3, R5}').covers).toHaveLength(4)
+		no('spec#{}')
+		no('spec#{R1, R77}')
+		no('spec#R1..R5')
+		no('spec#K1..spec#K11')
+		no('spec#{R1, }')
+	})
+	it('E11: a bare key names the whole file, from imports: or implements: only', () => {
+		doc('imports:\n  spec: ../README.md\nsources:\n  research: ../../../dossier/evidence.md\n')
+		expect(ok('spec').covers).toBe('wholeFile')
+		expect(ok('spec', 'serves').covers).toBe('wholeFile')
+		no('research')
+		no('spec', 'decided-by')
+		doc('imports:\n  spec: ../gone.md\n')
+		no('spec')
+	})
+	it('E12: a path from `./` or `../` resolves from the citing folder, and the file must hold the ID', () => {
+		doc('')
+		ok('../../../src/spec/migrate.spec.md#E1')
+		ok('../README.md#R1')
+		no('../../../src/spec/migrate.spec.md#E9')
+		no('../nowhere.md#R1')
+		put('.agents/spec/feat/x.md', holding('R6'))
+		ok('./x.md#R6')
+		ok('./x.md')
+		ok('../README.md#{R1, R2}')
+	})
+	it('E13: a path with no `./` resolves from the skill root, and outside a skill from the citing folder', () => {
+		put('skills/s/SKILL.md', '# S\n')
+		put('skills/s/references/x.md', '---\nmetadata:\n  ail: "1.0"\n---\n\n- R3: a\n')
+		put('skills/s/references/y.md', '# y\n')
+		ok('references/x.md#R3', 'from', 'skills/s/references/y.md')
+		ok('references/x.md#R3', 'from', 'skills/s/SKILL.md')
+		no('references/x.md#R4', 'from', 'skills/s/SKILL.md')
+		put('.agents/spec/feat/z/x.md', holding('R8'))
+		doc('')
+		ok('z/x.md#R8')
+	})
+	it('E14: ~/ resolves from the home folder, and a path starting / never resolves', () => {
+		const abs = join(root, 'src/a.ts')
+		expect(no(abs)).toContain('absolute')
+		expect(no('/#R1')).toContain('absolute')
+		doc('')
+		expect(no('~/no-such-dir-for-this-test/n.md#R2')).toContain('no file')
+		expect(homedir()).toBeTruthy()
+	})
+	it('E15: a path that leaves the project does not resolve, and a legacy package-root path still does', () => {
+		const outside = join(dirname(root), `${root.split('/').pop()}-o.md`)
+		writeFileSync(outside, holding('R1'))
+		try {
+			doc('')
+			expect(no(`../../../../${outside.split('/').pop()}#R1`)).toContain('leaves the project')
+			expect(no(`../../../../${outside.split('/').pop()}#R1`, 'from')).toBeDefined()
+			// legacy: a package-root path with no fragment still resolves
+			ok('src/a.ts')
+		} finally {
+			rmSync(outside, { force: true })
+		}
+	})
+	it('E16: a URL is accepted by its form', () => {
+		doc('')
+		ok('https://agentskills.io/specification')
+		ok('https://x.test/a.md#R1', 'decided-by')
+	})
+	it('E17: a range covers the IDs at its ends level of one file, a hyphen reads as `..`, and a bad range does not resolve', () => {
+		doc('imports:\n  spec: ../README.md\n')
+		put(CITING, `${front('imports:\n  spec: ../README.md\n')}\n- R1 (approved) a.\n  <!-- ail id: R1 -->\n`)
+		expect(ok('spec#{UC20..UC22}').covers).toHaveLength(3)
+		expect(ok('spec#{UC21.1..UC21.2}').covers).toHaveLength(2)
+		expect(ok('spec#{R1-R3}').covers).toHaveLength(3)
+		no('spec#{R5..R3}')
+		no('spec#{R5-R3}')
+		no('spec#{R1..G5}')
+		no('spec#{R1-G5}')
+		no('spec#{UC20..UC21.2}')
+		no('spec#{R1..R9}')
+		expect(ok('R1..R1').covers).toHaveLength(1)
+		no('R5..R3')
+		no('R1-G5')
+	})
+	it('E18: a non-spec file declares an item only when it opts in, and a duplicate or inline label does not resolve', () => {
+		doc('imports:\n  evidence: ../../../dossier/evidence.md\n  plain: ../../../dossier/plain.md\n')
+		ok('evidence#E07')
+		expect(no('evidence#E08')).toContain('declared 2 times')
+		expect(no('evidence#E09')).toContain('no item')
+		expect(no('evidence#E7')).toContain('no item')
+		expect(no('plain#E07')).toContain('not opted in')
+		expect(no('plain#E07')).toContain('plain.md')
+		expect(no('evidence#{E1..E5}')).toContain('spec file only')
+		ok('../../../dossier/evidence.md#E07')
+		expect(no('../../../dossier/plain.md#E07')).toContain('not opted in')
+	})
+	it('E19: in sdd.decided-by, a key reads through sources: only, and a bare key is no form', () => {
+		doc(
+			'imports:\n  spec: ../README.md\nsources:\n  research: ../../../dossier/evidence.md\n  repo: https://github.com/o/r\n',
+		)
+		ok('research#E07', 'decided-by')
+		ok('research#{E07}', 'decided-by')
+		expect(no('spec#R1', 'decided-by')).toContain('sources:')
+		no('research', 'decided-by')
+		ok('repo#12', 'decided-by')
+		ok('repo#12 {Q1, O2}', 'decided-by')
+		ok('Council 2026-12-09 {Q227, O353}', 'decided-by')
+		expect(no('nokey#12 F54', 'decided-by')).toContain('sources:')
+		doc('sources:\n  file: ../../../dossier/evidence.md\n')
+		no('file#12', 'decided-by')
+	})
+	it('E20: an item is read in one order: a declared key wins over a commit ID, a statement ID over a path', () => {
+		doc('imports:\n  a7982b5e: ../README.md\n')
+		expect(ok('a7982b5e').covers).toBe('wholeFile')
+		expect(ok('deadbeef1').covers).toEqual([])
+		put(CITING, `${front('')}\n- UC24.24 (approved) a.\n  <!-- ail id: UC24.24 -->\n`)
+		expect(ok('UC24.24').covers).toEqual([{ file: join(root, CITING), id: 'UC24.24' }])
+	})
+	it('E21: a key named parent that a file declares reads as any key, and the legacy parent forms still resolve', () => {
+		doc('imports:\n  parent: ../README.md\n')
+		ok('parent#R1')
+		put('src/a.spec.md', '---\nimplements:\n  - ../.agents/spec/README.md\n---\n\n# A\n')
+		expect(ok('parent R1', 'from', 'src/a.spec.md')).toBeDefined()
+		ok('R1 to R3', 'from', '.agents/spec/README.md')
 	})
 })

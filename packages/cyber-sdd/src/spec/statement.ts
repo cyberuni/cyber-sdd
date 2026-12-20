@@ -191,6 +191,23 @@ function itemTail(doc: Doc, i: number, indent: number, content: number): number 
 	return isAnnotationLine(l) && indentOf(l) === content ? last : undefined
 }
 
+/** The items of a list value: split at each comma outside braces, so `spec#{R195, R286}` is one item (spec-integrity R481). */
+export function splitItems(value: string): string[] {
+	const out: string[] = []
+	let depth = 0
+	let from = 0
+	for (let i = 0; i <= value.length; i++) {
+		const c = value[i]
+		if (c === '{') depth++
+		else if (c === '}' && depth > 0) depth--
+		else if ((c === ',' && depth === 0) || i === value.length) {
+			out.push(value.slice(from, i))
+			from = i + 1
+		}
+	}
+	return out.map((s) => s.trim()).filter((s) => s !== '')
+}
+
 type AnnotationRead =
 	| { ok: true; annotation: Annotation; keys: string[] }
 	| { ok: false; reason: Reason; message: string }
@@ -228,10 +245,7 @@ export function readAnnotation(line: string): AnnotationRead {
 				message: `${key} is not a key of the annotation; the keys are ${KEYS.join(', ')}`,
 			}
 		if (keys.includes(key)) return { ok: false, reason: 'key-twice', message: `${key} appears twice` }
-		const items = (kv[2] ?? '')
-			.split(',')
-			.map((s) => s.trim())
-			.filter((s) => s !== '')
+		const items = splitItems(kv[2] ?? '')
 		if (items.length === 0) return { ok: false, reason: 'empty-value', message: `${key} has no value` }
 		keys.push(key)
 		if (key === 'id') out.id = items.join(', ')
@@ -244,7 +258,7 @@ export function readAnnotation(line: string): AnnotationRead {
 
 /**
  * Writes an annotation line, keys in the order of KEYS (parent R199): `<!-- ail -->` when it holds nothing. A value
- * with a semicolon, an empty item, or an item with a comma in a list is refused, since `ail` would not read it back.
+ * with a semicolon, an empty item, or an item with a comma outside braces in a list is refused, since `ail` would not read it back.
  */
 export function writeAnnotation(a: Partial<Annotation>): string {
 	const parts: string[] = []
@@ -256,7 +270,13 @@ export function writeAnnotation(a: Partial<Annotation>): string {
 	const list = (key: string, v: string[] | undefined) => {
 		if (!v || v.length === 0) return
 		for (const item of v)
-			if (item.trim() === '' || item.includes(',') || item.includes(';') || item.includes('-->'))
+			if (
+				item.trim() === '' ||
+				splitItems(item).length !== 1 ||
+				(item.match(/\{/g)?.length ?? 0) !== (item.match(/\}/g)?.length ?? 0) ||
+				item.includes(';') ||
+				item.includes('-->')
+			)
 				throw new Error(`${key} cannot hold the item: ${item}`)
 		parts.push(`${key}: ${v.map((s) => s.trim()).join(', ')}`)
 	}

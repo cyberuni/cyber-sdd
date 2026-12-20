@@ -721,6 +721,22 @@ describe('statements, their annotations, and the record file (parent R199, R292)
 		expect(status(p, 'V2')?.status).toBe('pass')
 		expect(messages(p, 'V2')).toEqual([])
 	})
+	it('E34: an item through a key the file declares, and a path from the folder of the file, resolve (spec-integrity R341, R435, R445)', () => {
+		spec()
+		put('package.json', '{}\n')
+		put('src/x.spec.md', '# X\n\n- E1 (induced) x.\n  <!-- ail id: E1 -->\n')
+		const kid = (cites: string) =>
+			spec(
+				(s) =>
+					`---\nimports:\n  spec: ../README.md\nmetadata:\n  ail: "1.0"\n---\n${s.replace('  <!-- ail id: R2 -->', `  <!-- ail id: R2; sdd.from: ${cites} -->`)}`,
+				'archive/kid/README.md',
+			)
+		const ok = kid('spec#R1, ../../src/x.spec.md#E1, spec#{R1, R2}')
+		expect(messages(ok, 'V2')).toEqual([])
+		expect(status(ok, 'V2')?.status).toBe('pass')
+		expect(messages(kid('other#R1'), 'V2')?.[0]).toContain('other is no key')
+		expect(messages(kid('../../src/x.spec.md#E9'), 'V2')?.[0]).toContain('E9 is no item')
+	})
 	it('E30: a statement the form refuses is a finding of V2 with the form reason', () => {
 		const old = spec((s) =>
 			s.replace(

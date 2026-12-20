@@ -71,6 +71,7 @@ flowchart TD
   V -->|E31: a record file beside a spec| rc[Not read as a spec, and no ID counted from it]
   V -->|E32: a statement with no entry, an entry naming no statement, or a heading twice| rk[Each fails V2, naming the ID and the record file]
   V -->|E33: an item of sdd.from or sdd.serves that does not resolve| rs[Fails V2, naming the item]
+  V -->|E34: an item written through a key or a relative path| kp34[Resolves as the resolver reads it]
 ```
 
 - E1 (induced) a spec has one H1 title, followed (for a standalone or parent spec) by a one-sentence
@@ -177,3 +178,5 @@ flowchart TD
   <!-- ail id: E32; sdd.from: cyber-sdd#289 Q89 O222, parent R292, cyber-sdd#289 J268 -->
 - E33 (directed) V2 resolves every item of every `sdd.from` and `sdd.serves` of the spec: a `UC`, `G`, `K`, `A`, `N`, `R`, `E`, or `W` ID, to an item of the spec, its parent, or its children; one qualified by a spec or a file, to an item there; a range, when both its ends resolve; a wildcard, when an item has its prefix; a path, relative to the package root, to a file that exists. A decision or finding (`Q`, `O`, `P`, `D`, `F`, `J`), a commit, an issue or pull request reference, a URL, and `Council <date>` are checked by their form, with nothing fetched. An item that does not resolve fails V2, naming the statement and the item.
   <!-- ail id: E33; sdd.from: cyber-sdd#289 Q113 O285, parent R295 -->
+- E34 (induced) V2 resolves an item of `sdd.from` or `sdd.serves` the way the resolver does, so a spec that declares `imports:` and cites `spec#R1`, or a file by a path written from its folder, passes.
+  <!-- ail id: E34; sdd.from: src/spec/validate.ts, ../../.agents/spec/spec-integrity/README.md#R341, ../../.agents/spec/spec-integrity/README.md#R435, ../../.agents/spec/spec-integrity/README.md#R445 -->

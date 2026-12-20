@@ -45,3 +45,55 @@ Source: the cold judge's finding on `src/spec/resolve.ts` at the gate of cyber-s
 ## E8
 
 Source: the cold judge's finding on `src/spec/resolve.ts` at the gate of cyber-sdd#289 (F82): the piece had no functional spec. Induced from `packageRootOf` and `isBareId`; the Council's decision on bare IDs is cyber-sdd#289 Q109 O273.
+
+## E9
+
+Source: spec-integrity R445, R341 (approved by the Council), unit 1 of its build: the resolver reads the keyed reference model, additively. Induced from `src/spec/resolve.ts`, with its test `E9`.
+
+## E10
+
+Source: spec-integrity R481 (approved by the Council), unit 1 of its build: the resolver reads the keyed reference model, additively. Induced from `src/spec/resolve.ts`, with its test `E10`.
+
+## E11
+
+Source: spec-integrity R528 (approved by the Council), unit 1 of its build: the resolver reads the keyed reference model, additively. Induced from `src/spec/resolve.ts`, with its test `E11`.
+
+## E12
+
+Source: spec-integrity R435 (approved by the Council), unit 1 of its build: the resolver reads the keyed reference model, additively. Induced from `src/spec/resolve.ts`, with its test `E12`.
+
+## E13
+
+Source: spec-integrity R499 (approved by the Council), unit 1 of its build: the resolver reads the keyed reference model, additively. Induced from `src/spec/resolve.ts`, with its test `E13`.
+
+## E14
+
+Source: spec-integrity R500 (approved by the Council), unit 1 of its build: the resolver reads the keyed reference model, additively. Induced from `src/spec/resolve.ts`, with its test `E14`.
+
+## E15
+
+Source: spec-integrity R517 (approved by the Council), unit 1 of its build: the resolver reads the keyed reference model, additively. Induced from `src/spec/resolve.ts`, with its test `E15`.
+
+## E16
+
+Source: spec-integrity R510 (approved by the Council), unit 1 of its build: the resolver reads the keyed reference model, additively. Induced from `src/spec/resolve.ts`, with its test `E16`.
+
+## E17
+
+Source: spec-integrity R490 (approved by the Council), unit 1 of its build: the resolver reads the keyed reference model, additively. Induced from `src/spec/resolve.ts`, with its test `E17`.
+
+## E18
+
+Source: spec-integrity R532, R533, R534 (approved by the Council), unit 1 of its build: the resolver reads the keyed reference model, additively. Induced from `src/spec/resolve.ts`, with its test `E18`.
+
+## E19
+
+Source: spec-integrity R445, R501 (approved by the Council), unit 1 of its build: the resolver reads the keyed reference model, additively. Induced from `src/spec/resolve.ts`, with its test `E19`.
+
+## E20
+
+Source: spec-integrity R531 (approved by the Council), unit 1 of its build: the resolver reads the keyed reference model, additively. Induced from `src/spec/resolve.ts`, with its test `E20`.
+
+## E21
+
+Source: spec-integrity R341 (approved by the Council), unit 1 of its build: the resolver reads the keyed reference model, additively. Induced from `src/spec/resolve.ts`, with its test `E21`.

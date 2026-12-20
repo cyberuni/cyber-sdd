@@ -1,10 +1,22 @@
-// Whether an item of `sdd.from` or `sdd.serves` resolves to what it names (parent R295): an ID to an item of the spec, its
-// parent, or its children; a qualified ID to an item of the spec or file it names; a path to a file that exists; and the
-// decisions, commits, references, URLs, and `Council <date>` by their form, with nothing fetched.
+// Whether an item of `sdd.from`, `sdd.serves`, or `sdd.decided-by` resolves to what it names (parent R295; spec-integrity
+// R341): the facade over `reference.ts` (which form an item is), `entries.ts` (the keys a file declares), and
+// `labels.ts` (the items of a file that is no spec), with the forms before the keyed ones kept as legacy.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
-import { basename, dirname, join, relative, resolve } from 'node:path'
+import { homedir } from 'node:os'
+import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
+import { type Entries, readEntries } from './entries.js'
+import { declaredLabels, optsIn } from './labels.js'
 import { definedIds, ID, read } from './markdown.js'
 import { isRecordPath } from './record.js'
+import {
+	type Classified,
+	type Ctx,
+	classify,
+	type DeclaredKeys,
+	expandRange,
+	type Fragment,
+	member,
+} from './reference.js'
 
 export const SKIPPED = new Set(['node_modules', 'dist', '.git', '.turbo'])
 /** The form of a decision or a finding ID (R295, cyber-sdd#289 O3): a prefix, a number, and one optional lowercase letter, checked by form only. */
@@ -49,9 +61,15 @@ export function specFiles(root: string): string[] {
 	return out
 }
 
+/** What an item covers: the IDs of one file each, or the whole file it names (R528). */
+type Covers = { file: string; id: string }[] | 'wholeFile'
+type Resolution = { ok: true; covers: Covers } | { ok: false; why: string }
+
 export interface Resolver {
 	/** Why an item of a file does not resolve, or undefined when it does. */
 	why(item: string, file: string): string | undefined
+	/** Resolves an item of a list of the citing file (spec-integrity R531), reading each form the one way. */
+	resolveItem(item: string, citingFile: string, ctx?: Ctx): Resolution
 }
 
 /** A resolver over the spec files under a package root; `removed` are IDs that no longer exist (cyber-sdd#289 Q125 O315). */
@@ -73,6 +91,7 @@ export function makeResolver(root: string, removed: ReadonlyMap<string, Readonly
 	}
 	let all: string[] | undefined
 	const specs = () => (all ??= specFiles(root))
+	// legacy: removed by spec-integrity unit 8
 	/** The parent of a spec file, and its children (R295). */
 	const family = (file: string): string[] => {
 		const f = resolve(file)
@@ -97,6 +116,7 @@ export function makeResolver(root: string, removed: ReadonlyMap<string, Readonly
 		}
 		return [...new Set(out)].filter((p) => existsSync(p))
 	}
+	// legacy: removed by spec-integrity unit 8
 	/** The file a qualifier names: `parent`, a path, a file name, or a spec by name (R295). */
 	const qualified = (qual: string, file: string): string[] => {
 		const q = qual.replace(/^`|`$/g, '')
@@ -115,36 +135,221 @@ export function makeResolver(root: string, removed: ReadonlyMap<string, Readonly
 			return basename(p) === q || basename(p) === `${q}.spec.md`
 		})
 	}
+	// legacy: removed by spec-integrity unit 8
 	const idResolves = (id: string, files: string[]): boolean => {
 		if (/^[A-Z]{1,3}\*$/.test(id)) return files.some((f) => [...ids(f)].some((x) => x.startsWith(id.slice(0, -1))))
 		return files.some((f) => ids(f).has(id))
 	}
-	return {
-		why(item, file) {
-			const it = item.trim()
-			if (it === '') return 'it is empty'
-			if (/^Council \d{4}-\d{2}-\d{2}$/.test(it)) return undefined
-			if (new RegExp(`^(?:[\\w.-]+#\\d+ )?${DECISION}(?: ${DECISION})*$`).test(it)) return undefined
-			if (/^[0-9a-f]{7,40}$/.test(it) && !/^\d+$/.test(it)) return undefined
-			if (/^[\w.-]+#\d+$/.test(it) || /^https?:\/\/\S+$/.test(it)) return undefined
-			const own = family(file)
-			if (STATEMENT_ID.test(it) || /^[A-Z]{1,3}\*$/.test(it))
-				return idResolves(it, own) ? undefined : `${it} is no item of the spec, its parent, or its children`
-			const range = /^(\S+) to (\S+)$/.exec(it)
-			if (range && STATEMENT_ID.test(range[1] as string) && STATEMENT_ID.test(range[2] as string))
-				return idResolves(range[1] as string, own) && idResolves(range[2] as string, own)
-					? undefined
-					: `an end of the range ${it} is no item of the spec, its parent, or its children`
-			const q = /^(`[^`]+`|\S+) ((?:[A-Z]{1,3}\d[\w.-]*|[A-Z]{1,3}\*)(?: to [A-Z]{1,3}\d[\w.-]*)?)$/.exec(it)
-			if (q && !/\s/.test((q[1] as string).replace(/`/g, ''))) {
-				const files = qualified(q[1] as string, file)
-				if (files.length === 0) return `${q[1]} names no spec or file`
-				const parts = (q[2] as string).split(' to ')
-				return parts.every((p) => idResolves(p, files)) ? undefined : `${q[2]} is no item of ${q[1]}`
+	// legacy: removed by spec-integrity unit 8 (the forms before the keyed ones: `parent R295`, `R1 to R3`, bare IDs read through the family, package-root paths, and the old space-qualified items)
+	const legacyWhy = (item: string, file: string): string | undefined => {
+		const it = item.trim()
+		if (it === '') return 'it is empty'
+		// legacy: removed by spec-integrity unit 8 (decisions, commits, and issue references by their form)
+		if (/^Council \d{4}-\d{2}-\d{2}$/.test(it)) return undefined
+		if (new RegExp(`^(?:[\\w.-]+#\\d+ )?${DECISION}(?: ${DECISION})*$`).test(it)) return undefined
+		if (/^[0-9a-f]{7,40}$/.test(it) && !/^\d+$/.test(it)) return undefined
+		if (/^[\w.-]+#\d+$/.test(it) || /^https?:\/\/\S+$/.test(it)) return undefined
+		// legacy: removed by spec-integrity unit 8 (an ID read through the family)
+		const own = family(file)
+		if (STATEMENT_ID.test(it) || /^[A-Z]{1,3}\*$/.test(it))
+			return idResolves(it, own) ? undefined : `${it} is no item of the spec, its parent, or its children`
+		// legacy: removed by spec-integrity unit 8 (`R1 to R3`)
+		const range = /^(\S+) to (\S+)$/.exec(it)
+		if (range && STATEMENT_ID.test(range[1] as string) && STATEMENT_ID.test(range[2] as string))
+			return idResolves(range[1] as string, own) && idResolves(range[2] as string, own)
+				? undefined
+				: `an end of the range ${it} is no item of the spec, its parent, or its children`
+		// legacy: removed by spec-integrity unit 8 (the space-qualified items, `parent R295` among them)
+		const q = /^(`[^`]+`|\S+) ((?:[A-Z]{1,3}\d[\w.-]*|[A-Z]{1,3}\*)(?: to [A-Z]{1,3}\d[\w.-]*)?)$/.exec(it)
+		if (q && !/\s/.test((q[1] as string).replace(/`/g, ''))) {
+			const files = qualified(q[1] as string, file)
+			if (files.length === 0) return `${q[1]} names no spec or file`
+			const parts = (q[2] as string).split(' to ')
+			return parts.every((p) => idResolves(p, files)) ? undefined : `${q[2]} is no item of ${q[1]}`
+		}
+		// legacy: removed by spec-integrity unit 8 (a path read from the package root)
+		if (!/\s/.test(it) && (it.includes('/') || FILE_NAME.test(it)))
+			return isFile(resolve(root, it)) ? undefined : `${it} is no file under the package root`
+		return `${it} is neither an ID, a path, a decision, a commit, a reference, a URL, nor a Council date`
+	}
+	const entriesOfFile = new Map<string, Entries>()
+	const entriesOf = (file: string): Entries => {
+		const key = resolve(file)
+		let e = entriesOfFile.get(key)
+		if (!e) {
+			e = readEntries(existsSync(key) && statSync(key).isFile() ? read(readFileSync(key, 'utf8')).front : undefined)
+			entriesOfFile.set(key, e)
+		}
+		return e
+	}
+	const labelsOf = new Map<string, { opted: boolean; labels: string[] }>()
+	const labels = (file: string) => {
+		const key = resolve(file)
+		let l = labelsOf.get(key)
+		if (!l) {
+			const text = readFileSync(key, 'utf8')
+			l = { opted: optsIn(read(text).front), labels: declaredLabels(text) }
+			labelsOf.set(key, l)
+		}
+		return l
+	}
+	const shown = (file: string): string => relative(root, file).split(sep).join('/') || basename(file)
+	/** A spec file by where it sits, as `specFiles` reads it, or by the comment-line opt-in only a spec file may use (R532). */
+	const isSpec = (file: string): boolean =>
+		/\.spec\.md$/.test(file) ||
+		/(^|\/)\.agents\/spec\/.+\.md$/.test(file.split(sep).join('/')) ||
+		/^\s*<!--\s*ail\s+1\.0\s*-->/.test(readFileSync(file, 'utf8').slice(0, 200))
+	const inside = (p: string): boolean => {
+		const r = relative(root, p)
+		return r === '' || (!r.startsWith('..') && !isAbsolute(r))
+	}
+	/** The skill root of a file (R499): the nearest folder holding `SKILL.md` from its folder up to the project folder. */
+	const skillRoot = (file: string): string | undefined => {
+		for (let d = dirname(resolve(file)); inside(d); d = dirname(d)) {
+			if (existsSync(join(d, 'SKILL.md'))) return d
+			if (dirname(d) === d) break
+		}
+		return undefined
+	}
+	/** The file a reference path names, read from the citing file (R435, R499, R500, R517), or a URL, or why it names none. */
+	const locate = (ref: string, citing: string): { url: true } | { file: string } | { why: string } => {
+		if (/^[A-Za-z][A-Za-z0-9+.-]*:\/\/\S+$/.test(ref)) return { url: true }
+		if (ref.startsWith('/')) return { why: `${ref} is an absolute path, which no reference takes` }
+		const home = ref.startsWith('~/')
+		const abs = home
+			? join(homedir(), ref.slice(2))
+			: /^\.\.?\//.test(ref)
+				? resolve(dirname(citing), ref)
+				: resolve(skillRoot(citing) ?? dirname(resolve(citing)), ref)
+		if (!home && !inside(abs)) return { why: `${ref} leaves the project` }
+		return isFile(abs) ? { file: abs } : { why: `${ref} is no file` }
+	}
+	const holds = (file: string, id: string): string | undefined => {
+		if (isSpec(file)) return ids(file).has(id) ? undefined : `${id} is no item of ${shown(file)}`
+		const l = labels(file)
+		if (!l.opted) return `${shown(file)} is not opted in (metadata.ail "1.0"), so it declares no item`
+		const n = l.labels.filter((x) => x === id).length
+		if (n === 0) return `${id} is no item ${shown(file)} declares`
+		return n === 1 ? undefined : `${id} is declared ${n} times in ${shown(file)}`
+	}
+	const inFile = (file: string, fragment: Fragment | undefined): Resolution => {
+		if (fragment === undefined) return { ok: true, covers: 'wholeFile' }
+		if ('bad' in fragment) return { ok: false, why: fragment.bad }
+		const covers: { file: string; id: string }[] = []
+		for (const m of fragment.members) {
+			if ('bad' in m) return { ok: false, why: m.bad }
+			let wanted: string[]
+			if ('id' in m) wanted = [m.id]
+			else {
+				if (!isSpec(file))
+					return { ok: false, why: `${m.first}..${m.last}: a range names the items of a spec file only` }
+				const r = expandRange(m.first, m.last)
+				if (typeof r === 'string') return { ok: false, why: r }
+				wanted = r
 			}
-			if (!/\s/.test(it) && (it.includes('/') || FILE_NAME.test(it)))
-				return isFile(resolve(root, it)) ? undefined : `${it} is no file under the package root`
-			return `${it} is neither an ID, a path, a decision, a commit, a reference, a URL, nor a Council date`
+			for (const id of wanted) {
+				const why = holds(file, id)
+				if (why !== undefined) return { ok: false, why }
+				covers.push({ file, id })
+			}
+		}
+		return { ok: true, covers }
+	}
+	const toTarget = (ref: string, citing: string, fragment: Fragment | undefined): Resolution => {
+		const t = locate(ref, citing)
+		if ('why' in t) return { ok: false, why: t.why }
+		if ('url' in t) return { ok: true, covers: [] }
+		return inFile(t.file, fragment)
+	}
+	const declared = (e: Entries): DeclaredKeys => ({
+		implements: new Set(e.implements.keys()),
+		imports: new Set(e.imports.keys()),
+		sources: new Set(e.sources.keys()),
+	})
+	const viaKey = (key: string, citing: string, ctx: Ctx, fragment: Fragment | undefined): Resolution => {
+		const e = entriesOf(citing)
+		const ref = ctx === 'decided-by' ? e.sources.get(key) : (e.implements.get(key) ?? e.imports.get(key))
+		if (ref === undefined)
+			return {
+				ok: false,
+				why:
+					ctx === 'decided-by'
+						? `${key} is no key of the sources: record of the citing file`
+						: `${key} is no key of the implements: or imports: record of the citing file`,
+			}
+		return toTarget(ref, citing, fragment)
+	}
+	/** A bare ID or range of the citing file (R437); the family beyond it is legacy. */
+	const bare = (it: string, citing: string): Resolution | undefined => {
+		const m = member(it)
+		if ('bad' in m) return { ok: false, why: m.bad }
+		if ('id' in m) return ids(citing).has(m.id) ? { ok: true, covers: [{ file: citing, id: m.id }] } : undefined
+		const r = expandRange(m.first, m.last)
+		if (typeof r === 'string') return { ok: false, why: r }
+		// legacy: removed by spec-integrity unit 8 (a range end read through the family)
+		const own = family(citing)
+		const missing = r.find((id) => !idResolves(id, own))
+		return missing === undefined
+			? { ok: true, covers: r.map((id) => ({ file: citing, id })) }
+			: { ok: false, why: `${missing}, in the range ${it}, is no item of the spec, its parent, or its children` }
+	}
+	const viaForm = (c: Classified, it: string, citing: string, ctx: Ctx): Resolution | undefined => {
+		switch (c.kind) {
+			case 'url':
+			case 'commit':
+				return { ok: true, covers: [] }
+			case 'source': {
+				if (c.key === undefined) return { ok: true, covers: [] }
+				const ref = entriesOf(citing).sources.get(c.key) as string
+				return /^[A-Za-z][A-Za-z0-9+.-]*:\/\//.test(ref)
+					? { ok: true, covers: [] }
+					: {
+							ok: false,
+							why: `${c.key} names a file, and an issue or pull request source is written through a key whose entry is a URL`,
+						}
+			}
+			case 'id':
+				return ctx === 'decided-by' ? { ok: false, why: `${it} is no source of a decision` } : bare(it, citing)
+			case 'key':
+				return viaKey(c.key, citing, ctx, undefined)
+			case 'keyed':
+				return viaKey(c.key, citing, ctx, c.fragment)
+			case 'path': {
+				const r = toTarget(c.path, citing, c.fragment)
+				return r
+			}
+			case 'none':
+				return undefined
+		}
+	}
+	const resolveItem = (item: string, citing: string, ctx: Ctx = 'from'): Resolution => {
+		const it = item.trim()
+		if (it === '') return { ok: false, why: 'it is empty' }
+		if (it.startsWith('/')) return { ok: false, why: `${it} is an absolute path, which no reference takes` }
+		const c = classify(it, ctx, declared(entriesOf(citing)))
+		const r = viaForm(c, it, citing, ctx)
+		if (r?.ok) return r
+		if (ctx === 'decided-by') {
+			if (r) return r
+			const k = /^([^/.~#\s]+)#\d+(?: .+)?$/.exec(it)
+			return {
+				ok: false,
+				why: k
+					? `${k[1]} is no key of the sources: record of the citing file`
+					: `${it} is no form a sdd.decided-by item takes`,
+			}
+		}
+		// legacy: removed by spec-integrity unit 8
+		const old = legacyWhy(it, citing)
+		if (old === undefined) return { ok: true, covers: [] }
+		const oldForm = c.kind === 'id' || c.kind === 'none' || (c.kind === 'path' && c.fragment === undefined)
+		return r && !oldForm ? r : { ok: false, why: old }
+	}
+	return {
+		why: (item, file) => {
+			const r = resolveItem(item, file, 'from')
+			return r.ok ? undefined : r.why
 		},
+		resolveItem,
 	}
 }

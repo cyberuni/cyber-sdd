@@ -84,6 +84,7 @@ flowchart TD
   W -->|E26: front matter that is not valid YAML or holds a metadata that is not a map| wr[Refused]
   L -->|E20: a file with a statement and no ail opt-in| rep
   L -->|E20: a file with a statement and no ail opt-in| code
+  S -->|E28: a braced item| br28[Kept as one item]
 ```
 
 - E1 (induced) a statement is a list item `- <ID> (<state>) <text>` followed by an
@@ -161,3 +162,5 @@ flowchart TD
   <!-- ail id: E26; sdd.from: src/spec/statement.ts, parent R284, parent R301 -->
 - E27 (induced) a colon after the state, `- <ID> (<state>): <text>`, is the separator of the old form and is refused, on a statement and on a field bullet, with the reason that the text follows the state with no colon (parent R199); a colon with nothing after it, which opens the list under a field bullet such as `- Extensions (assumed):`, is not one.
   <!-- ail id: E27; sdd.from: src/spec/statement.ts, parent R199 -->
+- E28 (induced) a comma inside braces does not separate items of `sdd.from` or `sdd.serves`, so `spec#{R195, R286}` is one item; writing accepts a braced item, and still refuses a comma outside braces and an unbalanced brace.
+  <!-- ail id: E28; sdd.from: src/spec/statement.ts, ../../.agents/spec/spec-integrity/README.md#R481 -->

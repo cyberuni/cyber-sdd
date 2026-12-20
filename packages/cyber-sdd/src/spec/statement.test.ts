@@ -12,6 +12,7 @@ import {
 	parseAt,
 	parseStatement,
 	readAnnotation,
+	splitItems,
 	statementSpan,
 	WEIGHT_ORDER,
 	withOptIn,
@@ -351,6 +352,21 @@ describe('statement lines and their annotations (R199)', () => {
 		expect(lowestWeight(['directed', 'induced', 'approved'])).toBe('induced')
 		expect(lowestWeight(['assumed', 'tentative'])).toBe('assumed')
 		expect(lowestWeight([])).toBeUndefined()
+	})
+})
+
+describe('a braced item holds commas (spec-integrity R481)', () => {
+	it('E28: a comma inside braces does not split an item, and one outside still does', () => {
+		const r = readAnnotation('<!-- ail id: R1; sdd.from: spec#{R195, R286}, Q1 O2, ctl#{E60, E61} -->')
+		expect(r).toMatchObject({ ok: true, annotation: { from: ['spec#{R195, R286}', 'Q1 O2', 'ctl#{E60, E61}'] } })
+		expect(splitItems('a, {b, c}, d')).toEqual(['a', '{b, c}', 'd'])
+	})
+	it('E28: writes a braced item as one item, and refuses a comma outside braces or an unbalanced brace', () => {
+		const line = writeAnnotation({ id: 'R1', from: ['spec#{R195, R286}', 'Q1'] })
+		expect(line).toBe('<!-- ail id: R1; sdd.from: spec#{R195, R286}, Q1 -->')
+		expect(readAnnotation(line)).toMatchObject({ ok: true, annotation: { from: ['spec#{R195, R286}', 'Q1'] } })
+		expect(() => writeAnnotation({ from: ['a, b'] })).toThrow()
+		expect(() => writeAnnotation({ from: ['spec#{R1, R2'] })).toThrow()
 	})
 })
 

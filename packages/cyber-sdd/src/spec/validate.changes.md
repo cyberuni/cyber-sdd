@@ -141,3 +141,7 @@ Record before 2026-12-18: (directed, the Council 2026-12-17, cyber-sdd#289 Q89 O
 ## E33
 
 Record before 2026-12-18: (directed, the Council 2026-12-18, cyber-sdd#289 Q113 O285, parent R295)
+
+## E34
+
+Source: spec-integrity R341, R435, R445 (approved by the Council), unit 1 of its build: the resolver reads the keyed reference model, additively. Induced from `src/spec/validate.ts`, with its test `E34`.

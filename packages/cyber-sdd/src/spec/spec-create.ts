@@ -10,7 +10,7 @@ import { withChildRow } from './children-table.js'
 import { type CommitReason, commitEdits } from './commit.js'
 import { isKey } from './entries.js'
 import { designFileIn, isDesignName, read } from './markdown.js'
-import { deriveKey } from './refwrite.js'
+import { deriveKey, KeyCollision } from './refwrite.js'
 import { specFiles } from './resolve.js'
 import { isState, writeAnnotation } from './statement.js'
 import { DELIVERY } from './validate.js'
@@ -59,6 +59,7 @@ type Reason =
 	| 'layer-name'
 	| 'outside'
 	| 'key'
+	| 'key-collision'
 	| 'duplicate-file'
 	| 'not-spec'
 	| 'form'
@@ -232,7 +233,7 @@ export function createFunctionalSpec(
 	}
 	const files = new Map<string, string>()
 	const specs = new Set(specFiles(base).map((p) => resolve(p)))
-	const taken = new Set(given.keys())
+	const taken = new Map(given)
 	for (const e of input.implements ?? []) {
 		const abs = resolve(cwd, e.path)
 		const twice = files.get(abs)
@@ -247,8 +248,15 @@ export function createFunctionalSpec(
 				item: e.path,
 			})
 		const derived = e.key === undefined
-		const key = e.key ?? deriveKey({ file: abs, root: base }, taken)
-		taken.add(key)
+		let key: string
+		try {
+			key = e.key ?? deriveKey({ file: abs, root: base }, taken)
+		} catch (err) {
+			// R498: the key derived for the entry equals one another entry holds or would derive; none is derived.
+			if (err instanceof KeyCollision) return refuse('key-collision', `${err.message}, so nothing was written`)
+			throw err
+		}
+		taken.set(key, e.path)
 		const ref = posix(relative(dirname(file), abs))
 		entries.push({ key, reference: ref.startsWith('../') ? ref : `./${ref}`, derived, abs, path: e.path })
 	}

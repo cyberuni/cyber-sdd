@@ -91,9 +91,9 @@ flowchart TD
   <!-- ail id: E13; sdd.from: spec-integrity#{R377, R446} -->
 - E14 (induced) a functional spec given no file to implement has its title and its opt-in alone (R377, R532).
   <!-- ail id: E14; sdd.from: spec-integrity#{R377, R532} -->
-- E15 (induced) two files that derive one key are given distinct keys, the same for the same input (R498, R503).
+- E15 (induced) two files that derive one key are refused, both named, and no key is derived for either, the same for the same input (R498, R503).
   <!-- ail id: E15; sdd.from: spec-integrity#{R498, R503} -->
-- E16 (induced) a key the agent gives is kept, and a key derived for another entry never takes it (R498, R503).
+- E16 (induced) a key the agent gives is kept, and a key derived for another entry that equals it refuses, the entries named, and the command adds no number (R498, R503).
   <!-- ail id: E16; sdd.from: spec-integrity#{R498, R503} -->
 - E17 (induced) a functional spec file, or a folder of its name, that already exists is refused, named, and no file is changed (UC26.1, R378).
   <!-- ail id: E17; sdd.from: spec-integrity#{UC26.1, R378} -->

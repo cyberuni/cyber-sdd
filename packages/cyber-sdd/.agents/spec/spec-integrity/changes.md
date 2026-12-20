@@ -6370,6 +6370,8 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/spec-entry.ts`, built in commit e6683e3c.
 
+Build 9 unit 9c (2026-12-20): the edge gained the test `spec-entry.test.ts#E26`, the criterion of two list entries that derive one key (refused, never numbered). Edge line written by hand.
+
 ## R498.5
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/refwrite.ts`, built in commit 4f703480.
@@ -6379,6 +6381,8 @@ Induced by the Architect, from how unit of spec-integrity split the code: the ed
 Induced by the Architect of 2026-12-20, from the Council's answer Council 2026-12-20 CQ4 O65 (a key collision makes the command refuse and name the entries, never add a number): the edge into `src/spec/spec-move.ts`, which derives a key through `deriveKey` when a move adds an `imports:` entry. No test is named yet: the Builder adds the test that asserts the refusal when it revises `spec-move.spec.md`. Edge line written by hand.
 
 The Architect of 2026-12-20: the decision this edge carries out is recorded in its annotation. Updated through the command: added sdd.decided-by Council 2026-12-20 CQ4; added sdd.decided-by Council 2026-12-20 O65.
+
+Build 9 unit 9c (2026-12-20): the edge gained the test `spec-move.test.ts#E27`, the criterion of a key derived for an entry the move adds that equals a key the citing file holds (refused, never numbered). Edge line written by hand.
 
 ## R499.1
 

@@ -20,6 +20,8 @@ Source: spec-integrity R467, R498, R503 (in the states the design spec holds the
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/spec-entry.spec.md): sdd.from spec-integrity#R467 was gathered into spec-integrity#{R467, R498, R503}; sdd.from spec-integrity#R498 was gathered into spec-integrity#{R467, R498, R503}; sdd.from spec-integrity#R503 was gathered into spec-integrity#{R467, R498, R503}.
 
+Source: spec-integrity R498 (Council 2026-12-20, cyber-sdd#304 CQ4 O65), build 9 unit 9c. A derived key that equals one another entry holds or would derive is refused, never given a number by the command. Updated through the command: text.
+
 ## E3
 
 Source: spec-integrity UC24.31, R513, R514, R498 (in the states the design spec holds them), unit 7f of its build. Induced from `src/spec/spec-entry.ts`, with its test `E3`.
@@ -151,3 +153,7 @@ Spec-integrity unit 8d: format after the references are rewritten. The reference
 ## E25
 
 Source: spec-integrity unit 8e (R446, R498, R504), the records the migration left as lists: 52 functional specs. Induced from `src/spec/spec-entry.ts` (`entry key`), with its test `E25`.
+
+## E26
+
+Source: spec-integrity R498 (Council 2026-12-20, cyber-sdd#304 CQ4 O65), build 9 unit 9c. Induced from src/spec/spec-entry.ts, with its test E26.

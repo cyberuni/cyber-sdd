@@ -30,7 +30,7 @@ import { withParagraph } from './paragraph.js'
 import { insertStatement, sectionOfFamily, sectionRange } from './place.js'
 import { readProject } from './reading.js'
 import { entryBody, withEntry, withoutEntry } from './record-entries.js'
-import { addEntry } from './refwrite.js'
+import { addEntry, KeyCollision } from './refwrite.js'
 import { planner, type Renamed } from './retarget.js'
 import {
 	indentOf,
@@ -67,6 +67,7 @@ type Reason =
 	| 'holds'
 	| 'range'
 	| 'section'
+	| 'key-collision'
 	| 'form'
 	| CommitReason
 
@@ -148,6 +149,16 @@ interface Op {
 
 /** Moves a statement to another spec, or refuses and writes nothing (UC25). */
 export function moveStatement(root: string, input: MoveStatementInput, options: WriteOptions = {}): StatementMoved {
+	try {
+		return move(root, input, options)
+	} catch (e) {
+		// R498: an entry the moved statement's references need would derive a key another entry holds; none is derived.
+		if (e instanceof KeyCollision) return refuse('key-collision', `${e.message}, so nothing was written`)
+		throw e
+	}
+}
+
+function move(root: string, input: MoveStatementInput, options: WriteOptions): StatementMoved {
 	const base = resolve(root)
 	const cwd = resolve(input.cwd ?? process.cwd())
 	const legacy = options.legacy ?? true

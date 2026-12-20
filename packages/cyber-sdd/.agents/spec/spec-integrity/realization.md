@@ -1151,11 +1151,11 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
   <!-- ail id: R498.2; sdd.from: R498, ../../../src/spec/statement-update.ts -->
 - R498.3 (induced) Council -> `spec-create.ts`: [spec-create UC1](../../../src/spec/spec-create.spec.md#uc1--create-a-spec-file-a1). Tests: vitest tests `src/spec/spec-create.test.ts#E12`, `src/spec/spec-create.test.ts#E15`, `src/spec/spec-create.test.ts#E16`.
   <!-- ail id: R498.3; sdd.from: R498, ../../../src/spec/spec-create.ts -->
-- R498.4 (induced) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E1`, `src/spec/spec-entry.test.ts#E2`, `src/spec/spec-entry.test.ts#E3`.
+- R498.4 (induced) Council -> `spec-entry.ts`: [spec-entry UC1](../../../src/spec/spec-entry.spec.md#uc1--change-a-spec-files-keyed-record-a1). Tests: vitest tests `src/spec/spec-entry.test.ts#E1`, `src/spec/spec-entry.test.ts#E2`, `src/spec/spec-entry.test.ts#E3`, `src/spec/spec-entry.test.ts#E26`.
   <!-- ail id: R498.4; sdd.from: R498, ../../../src/spec/spec-entry.ts -->
 - R498.5 (induced) `create.ts` -> `refwrite.ts`: [refwrite UC1](../../../src/spec/refwrite.spec.md#uc1--prepare-the-references-of-a-statement-a1). Tests: vitest tests `src/spec/refwrite.test.ts#E1`, `src/spec/refwrite.test.ts#E2`, `src/spec/refwrite.test.ts#E3`, `src/spec/refwrite.test.ts#E4`.
   <!-- ail id: R498.5; sdd.from: R498, ../../../src/spec/refwrite.ts -->
-- R498.6 (induced) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1--move-or-rename-a-spec-file-or-a-design-specs-folder-a1).
+- R498.6 (induced) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1--move-or-rename-a-spec-file-or-a-design-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E27`.
   <!-- ail id: R498.6; sdd.from: R498, ../../../src/spec/spec-move.ts; sdd.decided-by: Council 2026-12-20 {CQ4, O65} -->
 
 ## R499

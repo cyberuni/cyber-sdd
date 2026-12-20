@@ -94,11 +94,15 @@ Source: spec-integrity R498, R503 (in the states the design spec holds them), un
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/spec-create.spec.md): sdd.from spec-integrity#R498 was gathered into spec-integrity#{R498, R503}; sdd.from spec-integrity#R503 was gathered into spec-integrity#{R498, R503}.
 
+Source: spec-integrity R498 (Council 2026-12-20, cyber-sdd#304 CQ4 O65), build 9 unit 9c. A derived key that equals one another entry holds or would derive is refused, never given a number by the command. Updated through the command: text.
+
 ## E16
 
 Source: spec-integrity R498, R503 (in the states the design spec holds them), unit 7e of its build. Induced from `src/spec/spec-create.ts`, with its test `E16`.
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/spec-create.spec.md): sdd.from spec-integrity#R498 was gathered into spec-integrity#{R498, R503}; sdd.from spec-integrity#R503 was gathered into spec-integrity#{R498, R503}.
+
+Source: spec-integrity R498 (Council 2026-12-20, cyber-sdd#304 CQ4 O65), build 9 unit 9c. A derived key that equals one another entry holds or would derive is refused, never given a number by the command. Updated through the command: text.
 
 ## E17
 

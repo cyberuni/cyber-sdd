@@ -171,6 +171,15 @@ describe('create a statement through the spec reference graph (spec-integrity UC
 		expect(get(DESIGN)).not.toContain('../../src/a.spec.md#E1')
 		expect(checkProject(root).valid).toBe(true)
 	})
+	it('E13: a key derived for an entry that equals one the file holds refuses, the entries named, and writes nothing (R498)', () => {
+		put(DESIGN, spec('imports:\n  a: ./other.spec.md\n', stmt('R1')))
+		const before = get(DESIGN)
+		const r = make({ from: ['../../src/a.spec.md#E1'], prefix: 'R' })
+		expect(r).toMatchObject({ created: false, reason: 'reference' })
+		expect((r as { message: string }).message).toContain('R498')
+		expect((r as { message: string }).message).not.toContain('a-2')
+		expect(get(DESIGN)).toBe(before)
+	})
 	it('E14: the items of one key are written as one braced group', () => {
 		put(FN, spec(IMP, stmt('E1'), stmt('E2'), stmt('E3')))
 		const r = make({ prefix: 'E', from: ['E1', 'E3', 'spec#R1', 'spec#R2'], edge: 'A -->|{id}: z| o9[z]' }, FN)

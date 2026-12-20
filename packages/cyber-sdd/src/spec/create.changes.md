@@ -74,6 +74,8 @@ Source: spec-integrity R472, R473, R498 (approved by the Council), unit 7a of it
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/create.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R472 was gathered into ../../.agents/spec/spec-integrity/README.md#{R472, R473, R498}; sdd.from ../../.agents/spec/spec-integrity/README.md#R473 was gathered into ../../.agents/spec/spec-integrity/README.md#{R472, R473, R498}; sdd.from ../../.agents/spec/spec-integrity/README.md#R498 was gathered into ../../.agents/spec/spec-integrity/README.md#{R472, R473, R498}.
 
+Source: spec-integrity R498 (Council 2026-12-20, cyber-sdd#304 CQ4 O65), build 9 unit 9c. A derived key that equals one another entry holds or would derive is refused, never given a number by the command. Updated through the command: text.
+
 ## E14
 
 Source: spec-integrity R472, R481, R482 (approved by the Council), unit 7a of its build. Induced from `src/spec/create.ts`, with its test `E14`.

@@ -55,14 +55,30 @@ function keyOf(name: string): string {
 	return k === '' ? 'ref' : k
 }
 
+/** The command derived no key, since the key an entry derives equals one another entry holds or would derive (R498): the entries involved. */
+export class KeyCollision extends Error {
+	constructor(
+		/** The key every entry involved would have had. */
+		readonly key: string,
+		/** What each of them is: the entry holding the key, when it is known, and the one deriving it. */
+		readonly entries: string[],
+	) {
+		super(
+			`no key was derived: ${entries.join(' and ')} would all be given the key \`${key}\` (R498); give each of them a key (\`entry add <spec file> <record> <path or URL> --key <key>\`, or \`--entry <key>=<url>\`) and run the command again`,
+		)
+	}
+}
+
 /**
  * The key R498 derives for an entry: from the name of the file or repository it names, or of its folder for a design
  * spec's `README.md` or `spec.md` and a skill's `SKILL.md`; the root design spec is `project-spec` in every file. The same
- * input gives the same key, unique among `taken`, and one that follows the key rule.
+ * input gives the same key and one that follows the key rule. When `taken`, the keys the citing file holds or has derived
+ * for this change, holds it, the command derives none: it throws a `KeyCollision` naming the entries, and never adds a
+ * number. Given as a map, `taken` names what holds each key.
  */
 export function deriveKey(
 	target: { url: string } | { file: string; root: string },
-	taken: ReadonlySet<string>,
+	taken: ReadonlySet<string> | ReadonlyMap<string, string>,
 ): string {
 	let name: string
 	if ('url' in target) {
@@ -80,10 +96,16 @@ export function deriveKey(
 	}
 	const key = name === 'project-spec' ? name : keyOf(name)
 	if (!taken.has(key)) return key
-	for (let n = 2; ; n++) {
-		const next = `${key.slice(0, 60)}-${n}`
-		if (!taken.has(next)) return next
-	}
+	const holder = taken instanceof Map ? taken.get(key) : undefined
+	const mine = 'url' in target ? target.url : relative(target.root, target.file).split(sep).join('/')
+	throw new KeyCollision(key, [...(holder !== undefined ? [`\`${holder}\``] : ['another entry']), `\`${mine}\``])
+}
+
+/** The keys of the three records of a file, each with the reference it names (R498). */
+export function heldKeys(entries: Entries): Map<string, string> {
+	const out = new Map<string, string>()
+	for (const r of ['implements', 'imports', 'sources'] as const) for (const [key, ref] of entries[r]) out.set(key, ref)
+	return out
 }
 
 /** The front matter of a file, or none: its text between the `---` lines, and the index of the line after the closing one. */
@@ -389,7 +411,7 @@ export const labelsOf = (text: string): string[] =>
 export function prepareReferences(input: { file: string; text: string; root: string; lists: Lists }): Prepared {
 	let { text } = input
 	const entries: Entries = readEntries(read(text).front)
-	const taken = new Set([...entries.implements.keys(), ...entries.imports.keys(), ...entries.sources.keys()])
+	const taken = heldKeys(entries)
 	const declared = {
 		implements: new Set(entries.implements.keys()),
 		imports: new Set(entries.imports.keys()),
@@ -407,7 +429,7 @@ export function prepareReferences(input: { file: string; text: string; root: str
 			for (const [key, ref] of entries[r]) if (same(ref)) return key
 		for (const a of added) if (same(a.reference)) return a.key
 		const key = deriveKey('url' in target ? target : { file: target.file, root: input.root }, taken)
-		taken.add(key)
+		taken.set(key, reference)
 		const next = addEntry(text, record, key, reference)
 		if (!next.ok) {
 			failed = `cannot add \`${key}: ${reference}\` to \`${record}:\`: ${next.message}`
@@ -478,10 +500,17 @@ export function prepareReferences(input: { file: string; text: string; root: str
 			...others,
 		]
 	}
-	const lists: Lists = {
-		from: refItems(input.lists.from, 'from'),
-		serves: refItems(input.lists.serves, 'serves'),
-		decidedBy: decisions(input.lists.decidedBy),
+	let lists: Lists
+	try {
+		lists = {
+			from: refItems(input.lists.from, 'from'),
+			serves: refItems(input.lists.serves, 'serves'),
+			decidedBy: decisions(input.lists.decidedBy),
+		}
+	} catch (e) {
+		// R498: two entries would derive one key; none is derived and the agent gives each its key.
+		if (e instanceof KeyCollision) return { ok: false, message: e.message }
+		throw e
 	}
 	if (failed) return { ok: false, message: failed }
 	for (const a of added) if (!isKey(a.key)) return { ok: false, message: `${a.key} breaks the key rule (R446)` }

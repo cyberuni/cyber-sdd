@@ -78,7 +78,7 @@ flowchart TD
   <!-- ail id: E11; sdd.from: ../../.agents/spec/spec-integrity/README.md#{R506, R494} -->
 - E12 (induced) a reference to a statement marked to be removed is refused as the write step refuses it, naming the cited statement and its mark, and no file is changed (R412).
   <!-- ail id: E12; sdd.from: ../../.agents/spec/spec-integrity/README.md#R412 -->
-- E13 (induced) an item that names another file by a path beginning `./` or `../` is written through the key the citing file already declares for that file, or, when it declares none, through an entry added to its `imports:` (`sources:` for a decision) under the key derived from the file's name, and the command says which entry it added; a path is never written in a reference list (R472, R473, R498).
+- E13 (induced) an item that names another file by a path beginning `./` or `../` is written through the key the citing file already declares for that file, or, when it declares none, through an entry added to its `imports:` (`sources:` for a decision) under the key derived from the file's name, and the command says which entry it added; when the key derived equals a key another entry holds or would derive, the command refuses, names them, and writes nothing; a path is never written in a reference list (R472, R473, R498).
   <!-- ail id: E13; sdd.from: ../../.agents/spec/spec-integrity/README.md#{R472, R473, R498} -->
 - E14 (induced) the items of one key are written as one braced group, as `ctl#{E60, E61}`, one alone without braces, a range always in braces with its `..` form (R472, R481, R482).
   <!-- ail id: E14; sdd.from: ../../.agents/spec/spec-integrity/README.md#{R472, R481, R482} -->

@@ -44408,6 +44408,17 @@
 							]
 						}
 					]
+				},
+				"E26": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#R498",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R498"
+							]
+						}
+					]
 				}
 			},
 			"retired": []
@@ -44996,6 +45007,18 @@
 								".agents/spec/spec-integrity/README.md#UC30.15",
 								".agents/spec/spec-integrity/README.md#R440",
 								".agents/spec/spec-integrity/README.md#R461"
+							]
+						}
+					]
+				},
+				"E27": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#{R498, R460}",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R498",
+								".agents/spec/spec-integrity/README.md#R460"
 							]
 						}
 					]

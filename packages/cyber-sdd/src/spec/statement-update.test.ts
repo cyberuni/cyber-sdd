@@ -128,6 +128,15 @@ describe('update a statement through the spec reference graph (spec-integrity UC
 		expect(run({ addServes: ['../../src/a.spec.md#E1'] }, 'R5')).toMatchObject({ updated: true, entries: [] })
 		expect(checkProject(root).failures).toEqual([])
 	})
+	it('E5: a key derived for an entry that equals one the file holds refuses, the entries named, and writes nothing (R498)', () => {
+		put(DESIGN, get(DESIGN).replace('---\n', '---\nimports:\n  a: ./other.spec.md\n'))
+		const before = get(DESIGN)
+		const r = refused({ addFrom: ['../../src/a.spec.md#E1'] })
+		expect(r.reason).toBe('reference')
+		expect(r.message).toContain('R498')
+		expect(r.message).not.toContain('a-2')
+		expect(get(DESIGN)).toBe(before)
+	})
 	it('E6: a reference that does not resolve, or names the statement itself, is refused and named', () => {
 		const dangling = refused({ addFrom: ['R99'] })
 		expect(dangling).toMatchObject({ reason: 'reference' })

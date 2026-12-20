@@ -220,20 +220,36 @@ describe('create a functional spec (spec-integrity UC26, R377, R446, R467, R498)
 		expect(r.entries).toEqual([])
 		expect(get('src/a.spec.md')).toBe('---\nmetadata:\n  ail: "1.0"\n---\n\n# A\n')
 	})
-	it('E15: two files that derive one key are given distinct keys, the same for the same input (R498, R503)', () => {
+	it('E15: two files that derive one key are refused, both named, no key is derived for either, and the same input gives the same refusal (R498, R503)', () => {
 		put('a/x.spec.md', '# A\n')
 		put('b/x.spec.md', '# A\n')
-		const first = created(functional({ implements: [{ path: 'a/x.spec.md' }, { path: 'b/x.spec.md' }] }))
-		expect(first.entries.map((e) => e.key)).toEqual(['x', 'x-2'])
-		rmSync(at('src/a.spec.md'))
-		const again = created(functional({ implements: [{ path: 'a/x.spec.md' }, { path: 'b/x.spec.md' }] }))
-		expect(again.entries).toEqual(first.entries)
+		const r = refused(() => functional({ implements: [{ path: 'a/x.spec.md' }, { path: 'b/x.spec.md' }] }))
+		expect(r.reason).toBe('key-collision')
+		expect(r.message).toContain('`x`')
+		expect(r.message).toContain('b/x.spec.md')
+		expect(r.message).not.toContain('x-2')
+		expect(refused(() => functional({ implements: [{ path: 'a/x.spec.md' }, { path: 'b/x.spec.md' }] })).message).toBe(
+			r.message,
+		)
+		// The agent's next call gives a key to each entry that has none.
+		const again = created(
+			functional({
+				implements: [
+					{ path: 'a/x.spec.md', key: 'x-a' },
+					{ path: 'b/x.spec.md', key: 'x-b' },
+				],
+			}),
+		)
+		expect(again.entries.map((e) => `${e.key}:${e.derived}`)).toEqual(['x-a:false', 'x-b:false'])
 	})
-	it('E16: a key the agent gives is kept, and one a derived key would take is left to it', () => {
+	it('E16: a key the agent gives is kept, and a key derived for another entry that equals it refuses, the entries named, and the command adds no number', () => {
 		put('a/x.spec.md', '# A\n')
 		put('b/x.spec.md', '# A\n')
-		const r = created(functional({ implements: [{ path: 'a/x.spec.md' }, { path: 'b/x.spec.md', key: 'x' }] }))
-		expect(r.entries.map((e) => `${e.key}:${e.derived}`)).toEqual(['x-2:true', 'x:false'])
+		const r = refused(() => functional({ implements: [{ path: 'a/x.spec.md' }, { path: 'b/x.spec.md', key: 'x' }] }))
+		expect(r).toMatchObject({ reason: 'key-collision' })
+		expect(r.message).toContain('b/x.spec.md')
+		const kept = created(functional({ implements: [{ path: 'a/x.spec.md', key: 'first' }, { path: 'b/x.spec.md' }] }))
+		expect(kept.entries.map((e) => `${e.key}:${e.derived}`)).toEqual(['first:false', 'x:true'])
 	})
 })
 

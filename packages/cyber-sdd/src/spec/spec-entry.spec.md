@@ -57,11 +57,12 @@ flowchart TD
   U -->|E22: the registry| o22[The registry written with the files]
   U -->|E23: the skill script and the command line| o23[The same result as the function]
   U -->|E24: an entry that names a spec file marked to be removed| o24[Refused as the write step refuses it]
+  U -->|E26: two list entries that derive one key| o26[Refused, the entries named]
 ```
 
 - E1 (induced) an entry added to `implements:`, `imports:`, or `sources:` is written under the key R498 derives when the agent gives none, with its path read from the spec file's folder and written `./` or `../`, and the rest of the file is as it was; the check reports no invalid reference (R465, R467, R498).
   <!-- ail id: E1; sdd.from: spec-integrity#{R465, R467, R498} -->
-- E2 (induced) a key the agent gives is kept, and a key derived for another entry is distinct from every key the file declares, the same for the same input (R467, R498, R503).
+- E2 (induced) a key the agent gives is kept, and a key derived for another entry that equals a key the file declares refuses, the entries named, the file keeps every key it has, and the command adds no number, the same for the same input (R467, R498, R503).
   <!-- ail id: E2; sdd.from: spec-integrity#{R467, R498, R503} -->
 - E3 (induced) an entry written as a URL is added to any of the three records, checked by its form, with a key derived from the name the URL ends in and never a URL derived from a key (UC24.31, R513, R514, R498).
   <!-- ail id: E3; sdd.from: spec-integrity#{UC24.31, R513, R514, R498} -->
@@ -109,3 +110,5 @@ flowchart TD
   <!-- ail id: E24; sdd.from: spec-integrity#{R496, UC27.11} -->
 - E25 (induced) a spec file's records written as lists, the form before the keyed one, are written as keyed records in place, each entry under the key R498 derives (the root design spec as `project-spec`); a file `imports:` declares already keeps that entry's key in `implements:` and its `imports:` entry is removed, so the file is declared once and no item that cites through the key changes; a file with no record written as a list is refused with `unchanged`, and no file is changed (R446, R498, R504).
   <!-- ail id: E25; sdd.from: spec-integrity#{R446, R498, R504} -->
+- E26 (induced) the lists of a spec file written in the form before the keyed one, when two entries derive one key, or one equals a key the file holds, are refused, the entries named, no key is derived for any of them, no number is added, and no file changes (UC32, R498).
+  <!-- ail id: E26; sdd.from: spec-integrity#R498 -->

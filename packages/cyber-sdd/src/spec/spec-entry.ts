@@ -16,7 +16,17 @@ import { namesParent } from './integrity.js'
 import { isDesignName, read, specFile } from './markdown.js'
 import { withParagraph } from './paragraph.js'
 import { readProject } from './reading.js'
-import { addEntry, deriveKey, isUrl, keyLists, type RecordName, removeEntry, renameEntry } from './refwrite.js'
+import {
+	addEntry,
+	deriveKey,
+	heldKeys,
+	isUrl,
+	KeyCollision,
+	keyLists,
+	type RecordName,
+	removeEntry,
+	renameEntry,
+} from './refwrite.js'
 import { specFiles } from './resolve.js'
 import { rewriteCite } from './rewrite-cites.js'
 import type { Edit, WriteOptions } from './write.js'
@@ -50,6 +60,7 @@ type Reason =
 	| 'missing-entry'
 	| 'key'
 	| 'key-in-use'
+	| 'key-collision'
 	| 'unchanged'
 	| 'absolute'
 	| 'outside'
@@ -107,6 +118,16 @@ const oneLine = (s: string | undefined): s is string => s !== undefined && s.tri
 
 /** Changes a spec file's `implements:`, `imports:`, or `sources:` record, or refuses and writes nothing (UC32). */
 export function changeEntry(root: string, input: EntryInput, options: WriteOptions = {}): EntryChanged {
+	try {
+		return change(root, input, options)
+	} catch (e) {
+		// R498: the keys derived for the entries equal one another entry holds or would derive; none is derived.
+		if (e instanceof KeyCollision) return refuse('key-collision', `${e.message}, so nothing was written`)
+		throw e
+	}
+}
+
+function change(root: string, input: EntryInput, options: WriteOptions): EntryChanged {
 	const base = resolve(root)
 	const cwd = resolve(input.cwd ?? process.cwd())
 	const legacy = options.legacy ?? true
@@ -127,7 +148,7 @@ export function changeEntry(root: string, input: EntryInput, options: WriteOptio
 	const before = reading.fs.read(abs)
 	const entries = readEntries(read(before).front)
 	const recordOfKey = (key: string): RecordName | undefined => RECORDS.find((r) => entries[r].has(key))
-	const taken = new Set(RECORDS.flatMap((r) => [...entries[r].keys()]))
+	const taken = heldKeys(entries)
 	const here = dirname(abs)
 	const lead = input.record !== undefined ? `${input.record.trim()} ` : ''
 	/** UC32.11: the entry of a realization's `implements:` that declares the design spec beside it. */
@@ -355,7 +376,7 @@ export function changeEntry(root: string, input: EntryInput, options: WriteOptio
 		if (listed.length === 0)
 			return refuse('unchanged', `${rel} holds no record written as a list, so nothing was changed`, { item: rel })
 		const keys: Partial<Record<RecordName, { reference: string; key: string }[]>> = {}
-		const names = new Set(taken)
+		const names = new Map(taken)
 		const drop: string[] = []
 		keyed = []
 		for (const r of listed) {
@@ -373,7 +394,7 @@ export function changeEntry(root: string, input: EntryInput, options: WriteOptio
 				const held =
 					r === 'implements' ? [...entries.imports].find(([k, other]) => !drop.includes(k) && same(other)) : undefined
 				const k = held?.[0] ?? deriveKey(isUrl(ref) ? { url: ref } : { file: targetOf(ref), root: base }, names)
-				names.add(k)
+				names.set(k, ref)
 				if (held) drop.push(k)
 				out.push({ reference: ref, key: k })
 				keyed.push({ record: r, key: k, reference: ref, adopted: held !== undefined })

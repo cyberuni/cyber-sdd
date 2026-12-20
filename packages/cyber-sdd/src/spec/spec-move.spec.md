@@ -59,6 +59,7 @@ flowchart TD
   U -->|E24: a design spec named spec.md| o24[Read as one named README.md]
   U -->|E25: the skill script and the command line| o25[The same result as the function]
   U -->|E26: a path naming a carried file that is no Markdown| o26[Names the new path]
+  U -->|E27: a key derived for an added entry that is taken| o27[Refused, the entries named]
 ```
 
 - E1 (induced) a functional spec moved or renamed is at its new path with its changes and verdicts records and gone from the old, each statement keeping its ID, and the check reports no invalid reference (UC30, R415).
@@ -113,3 +114,5 @@ flowchart TD
   <!-- ail id: E25; sdd.from: spec-integrity#R342 -->
 - E26 (induced) a path an `implements:`, `imports:`, `sources:`, or `tests:` entry of a spec file or of a realization names a file the move carries that is no Markdown file by, such as a `.feature` file or an image, names its new path, each key staying, and a link to it in a spec file's text follows it (UC30.15, R440, R461).
   <!-- ail id: E26; sdd.from: spec-integrity#{UC30.15, R440, R461} -->
+- E27 (induced) an entry the move adds so an item can name a file through a key, when the key derived for it equals a key another entry of the citing file holds or would derive, is refused, the entries named, no number added, and no file changed (UC30, R498, R460).
+  <!-- ail id: E27; sdd.from: spec-integrity#{R498, R460} -->

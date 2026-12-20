@@ -34,6 +34,8 @@ Source: spec-integrity R311, R472, R473, R498 (in the states the design spec hol
 
 The reference lists were formatted through the command (src/spec/statement-update.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R311 was gathered into ../../.agents/spec/spec-integrity/README.md#{R311, R472, R473, R498}; sdd.from ../../.agents/spec/spec-integrity/README.md#R472 was gathered into ../../.agents/spec/spec-integrity/README.md#{R311, R472, R473, R498}; sdd.from ../../.agents/spec/spec-integrity/README.md#R473 was gathered into ../../.agents/spec/spec-integrity/README.md#{R311, R472, R473, R498}; sdd.from ../../.agents/spec/spec-integrity/README.md#R498 was gathered into ../../.agents/spec/spec-integrity/README.md#{R311, R472, R473, R498}.
 
+Source: spec-integrity R498 (Council 2026-12-20, cyber-sdd#304 CQ4 O65), build 9 unit 9c. A derived key that equals one another entry holds or would derive is refused, never given a number by the command. Updated through the command: text.
+
 ## E6
 
 Source: spec-integrity R311, R384 (in the states the design spec holds them), unit 7b of its build. Induced from `src/spec/statement-update.ts`, with its test `E6`.

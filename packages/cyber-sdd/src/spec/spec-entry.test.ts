@@ -100,7 +100,15 @@ describe('add an entry (spec-integrity UC32, R465, R467, R498)', () => {
 		const taken = done({ action: 'add', into: 'imports', reference: './data.json', key: 'data' }, 'src/c.spec.md')
 		expect(taken.key).toBe('data')
 		put('src/d.spec.md', spec('imports:\n  data: ./other.spec.md\n'))
-		expect(done({ action: 'add', into: 'imports', reference: './data.json' }, 'src/d.spec.md').key).toBe('data-2')
+		// The key derived for an entry equals the one another entry holds: refused, both named, the file as it was.
+		const clash = refused({ action: 'add', into: 'imports', reference: './data.json' }, 'src/d.spec.md')
+		expect(clash).toMatchObject({ reason: 'key-collision' })
+		expect(clash.message).toContain('./other.spec.md')
+		expect(clash.message).not.toContain('data-2')
+		// The agent's next call gives it a key.
+		expect(
+			done({ action: 'add', into: 'imports', reference: './data.json', key: 'data-file' }, 'src/d.spec.md').key,
+		).toBe('data-file')
 		valid()
 	})
 	it('E3: an entry written as a URL is added to any of the three records, checked by its form and never derived (UC24.31, R514)', () => {
@@ -464,5 +472,13 @@ describe('the skill script (R342)', () => {
 		expect(r).toMatchObject({ reason: 'marked-file' })
 		expect(r.message).toContain('gone soon')
 		done({ action: 'add', into: 'imports', reference: './other.spec.md' })
+	})
+	it('E26: list entries that derive one key, or one a key the file holds, are refused, the entries named, none keyed, and no file changes (UC32, R498)', () => {
+		put('src/x/data.json', '{}\n')
+		put(A, spec('imports:\n  - ./data.json\n  - ./x/data.json\n', stmt('E1')))
+		const r = refused({ action: 'key' })
+		expect(r).toMatchObject({ reason: 'key-collision' })
+		expect(r.message).toContain('`data`')
+		expect(r.message).not.toContain('data-2')
 	})
 })

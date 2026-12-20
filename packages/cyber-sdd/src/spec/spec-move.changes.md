@@ -113,3 +113,7 @@ Source: spec-integrity R342 (in the states the design spec holds them), unit 7g 
 ## E26
 
 Source: spec-integrity UC30.15, R440, R461 (cyber-sdd#304 F79 Q28 O52), build 9 unit 9b. Induced from src/spec/spec-move.ts, with its test E26.
+
+## E27
+
+Source: spec-integrity R498 (Council 2026-12-20, cyber-sdd#304 CQ4 O65), build 9 unit 9c. Induced from src/spec/spec-move.ts, with its test E27.

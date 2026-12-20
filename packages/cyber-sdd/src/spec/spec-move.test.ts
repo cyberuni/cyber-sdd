@@ -192,6 +192,26 @@ describe('move a functional spec (spec-integrity UC30, R415, R440, R460, R463, R
 		expect(get('src/a.changes.md')).toContain('## E2')
 		valid()
 	})
+	it('E27: an entry the move adds whose derived key equals one the citing file holds is refused, the entries named, no number added, and no file changed (UC30, R498, R460)', () => {
+		// c.spec.md cites lib by a path and declares no key for it, but holds `core` for another file.
+		put('src/c.spec.md', spec('imports:\n  core: ../.agents/spec/spec.md\n', stmt('E1', 'sdd.from: ./lib.spec.md#E1')))
+		const r = refused(LIB, 'src/shared/core.spec.md')
+		expect(r).toMatchObject({ reason: 'key-collision' })
+		expect(r.message).toContain('`core`')
+		expect(r.message).toContain('../.agents/spec/spec.md')
+		expect(r.message).not.toContain('core-2')
+		// The agent gives the key first, through an entry, and the move goes on.
+		put(
+			'src/c.spec.md',
+			spec(
+				'imports:\n  core: ../.agents/spec/spec.md\n  library: ./lib.spec.md\n',
+				stmt('E1', 'sdd.from: ./lib.spec.md#E1'),
+			),
+		)
+		done(LIB, 'src/shared/core.spec.md')
+		expect(get('src/c.spec.md')).toContain('sdd.from: library#E1')
+		valid()
+	})
 	it('E5: a relative reference the moved spec carries that would no longer resolve is written through a key, an entry added when none declares the file, and one that still resolves is left', () => {
 		put(
 			'src/other/e.spec.md',

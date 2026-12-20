@@ -18,7 +18,7 @@ import { type Doc, designFileIn, isDesignName, read } from './markdown.js'
 import { withParagraph } from './paragraph.js'
 import { readProject } from './reading.js'
 import { classify } from './reference.js'
-import { addEntry, deriveKey, isUrl, pathFrom, retargetPaths } from './refwrite.js'
+import { addEntry, deriveKey, heldKeys, isUrl, KeyCollision, pathFrom, retargetPaths } from './refwrite.js'
 import { rewriteCite } from './rewrite-cites.js'
 import { DELIVERY } from './validate.js'
 import type { Edit, WriteOptions } from './write.js'
@@ -45,6 +45,7 @@ type Reason =
 	| 'outside'
 	| 'parent'
 	| 'layer-name'
+	| 'key-collision'
 	| 'form'
 	| CommitReason
 
@@ -94,6 +95,16 @@ const inside = (base: string, p: string): boolean => {
 
 /** Moves or renames a spec file or a design spec's folder, or refuses and writes nothing (UC30). */
 export function moveSpec(root: string, input: MoveInput, options: WriteOptions = {}): SpecMoved {
+	try {
+		return move(root, input, options)
+	} catch (e) {
+		// R498: the entry a moved file needs would derive a key another entry holds; none is derived, and nothing is written.
+		if (e instanceof KeyCollision) return refuse('key-collision', `${e.message}, so nothing was written`)
+		throw e
+	}
+}
+
+function move(root: string, input: MoveInput, options: WriteOptions): SpecMoved {
 	const base = resolve(root)
 	const cwd = resolve(input.cwd ?? process.cwd())
 	const legacy = options.legacy ?? true
@@ -371,7 +382,7 @@ export function moveSpec(root: string, input: MoveInput, options: WriteOptions =
 		const entries = readEntries(after.doc(f).front)
 		const declared = declaredOf(entries)
 		const lines = [...after.doc(f).lines]
-		const taken = new Set([...entries.implements.keys(), ...entries.imports.keys(), ...entries.sources.keys()])
+		const taken = heldKeys(entries)
 		const keyOf = new Map<string, string>()
 		const newEntries: { key: string; reference: string }[] = []
 		/** The key the file declares for a target, or the one the command adds (R473). */
@@ -385,8 +396,9 @@ export function moveSpec(root: string, input: MoveInput, options: WriteOptions =
 						return key
 					}
 			const key = deriveKey({ file: target, root: base }, taken)
-			taken.add(key)
-			newEntries.push({ key, reference: pathFrom(dirname(f), target) })
+			const reference = pathFrom(dirname(f), target)
+			taken.set(key, reference)
+			newEntries.push({ key, reference })
 			keyOf.set(target, key)
 			return key
 		}

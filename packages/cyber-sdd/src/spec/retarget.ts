@@ -10,7 +10,7 @@ import { type Atom, atomOf, declaredOf, isRange, itemOf, placeInGroup } from './
 import { read } from './markdown.js'
 import type { Reading } from './reading.js'
 import { type Ctx, classify } from './reference.js'
-import { deriveKey, isUrl, pathFrom } from './refwrite.js'
+import { deriveKey, heldKeys, isUrl, pathFrom } from './refwrite.js'
 
 /** What an item names, as far as its file or repository goes. */
 type Target = { file: string } | { url: string }
@@ -71,14 +71,10 @@ export function planner(reading: Reading, base: string, texts: ReadonlyMap<strin
 		const u = targetOf(file, q)
 		return u !== undefined && same(u, t)
 	}
-	const taken = (file: string): Set<string> => {
-		const e = entriesOf(file)
-		return new Set([
-			...e.implements.keys(),
-			...e.imports.keys(),
-			...e.sources.keys(),
-			...planned.filter((p) => p.file === file).map((p) => p.key),
-		])
+	const taken = (file: string): Map<string, string> => {
+		const held = heldKeys(entriesOf(file))
+		for (const p of planned) if (p.file === file) held.set(p.key, p.reference)
+		return held
 	}
 	/** The key a file declares for a file or URL, or the entry the command adds for it (R473); none for the file's own file. */
 	const nameIn = (file: string, t: Target): string => {

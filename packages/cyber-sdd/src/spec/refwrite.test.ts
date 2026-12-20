@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { addEntry, deriveKey, prepareReferences } from './refwrite.js'
+import { addEntry, deriveKey, KeyCollision, prepareReferences } from './refwrite.js'
 
 const ROOT = '/p'
 const none = new Set<string>()
@@ -28,11 +28,37 @@ describe('the form a command writes a reference in (spec-integrity R472, R473, R
 		expect(deriveKey({ url: 'https://github.com/cyberuni/cyber-sdd.git' }, none)).toBe('cyber-sdd')
 		expect(deriveKey({ url: 'https://example.com/a/b/Notes.md' }, none)).toBe('notes')
 	})
-	it('E4: a key that is taken is made unique and always follows the key rule', () => {
-		expect(deriveKey({ file: '/p/x/hash.ts', root: ROOT }, new Set(['hash']))).toBe('hash-2')
-		expect(deriveKey({ file: '/p/x/hash.ts', root: ROOT }, new Set(['hash', 'hash-2']))).toBe('hash-3')
+	it('E4: a derived key that is taken is derived for none of the entries involved: the command refuses, names them, and never adds a number', () => {
+		const taken = () => deriveKey({ file: '/p/x/hash.ts', root: ROOT }, new Set(['hash']))
+		expect(taken).toThrow(KeyCollision)
+		expect(taken).toThrow(/`hash`/)
+		expect(() => deriveKey({ file: '/p/x/hash.ts', root: ROOT }, new Map([['hash', './other.ts']]))).toThrow(
+			/`\.\/other\.ts` and `x\/hash\.ts`/,
+		)
+		try {
+			deriveKey({ file: '/p/x/hash.ts', root: ROOT }, new Set(['hash', 'hash-2']))
+		} catch (e) {
+			expect((e as KeyCollision).key).toBe('hash')
+			expect((e as KeyCollision).message).not.toMatch(/hash-\d/)
+		}
+		expect(deriveKey({ file: '/p/x/hash.ts', root: ROOT }, new Set(['hash-2']))).toBe('hash')
 		expect(deriveKey({ file: `/p/${'a'.repeat(90)}.md`, root: ROOT }, none)).toHaveLength(64)
 		expect(deriveKey({ file: '/p/---.md', root: ROOT }, none)).toBe('ref')
+		// Through the references of a statement: an entry held under the key, and two entries of one change.
+		const held = prep(doc('imports:\n  hash: ./other.ts\n'), { from: ['../x/hash.ts#E1'] }, '/p/src/a.spec.md')
+		expect(held.ok).toBe(false)
+		expect(held.ok ? '' : held.message).toMatch(/hash.*R498|R498.*hash/s)
+		const two = prep(doc(''), { from: ['../a/x.spec.md#E1', '../b/x.spec.md#E1'] })
+		expect(two.ok).toBe(false)
+		expect(two.ok ? '' : two.message).toContain('`x`')
+		expect(two.ok ? '' : two.message).not.toContain('x-2')
+		// An entry that holds a key keeps it, and the agent's own key for the second entry settles it.
+		const keyed = prep(doc('imports:\n  x: ../a/x.spec.md\n'), { from: ['../a/x.spec.md#E1'] })
+		expect(keyed).toMatchObject({ ok: true, added: [] })
+		const given = prep(doc('imports:\n  x: ../a/x.spec.md\n  x-b: ../b/x.spec.md\n'), {
+			from: ['../a/x.spec.md#E1', '../b/x.spec.md#E1'],
+		})
+		expect(given).toMatchObject({ ok: true, added: [] })
 	})
 	it('E5: an entry is added to a record, the record made before metadata, or the front matter made', () => {
 		expect(addEntry(doc(''), 'imports', 'ctl', '../c.spec.md')).toEqual({

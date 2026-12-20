@@ -154,15 +154,7 @@ Each change was made at the level of its rule: the write form is stated once, in
 
 Judge round 20, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent fixed, as a subagent, each in the statements whose entries name it: cyber-sdd#289 F296, F297, and F298, settled by Q448 O854, Q449 O857, and Q450 O861 above; the third part of F297, which an agent settled: a move that would put a design spec under a spec its `implements:` declares is refused, as R509 refuses that entry to a child (UC30.3, R417, UC24.29, R509); and F299: the verifying command's note on a URL that names a file of the project itself covers an item written inline as well as an entry (UC34.2, R522).
 
-Stale content an agent fixed, as a subagent, on the Council's standing rule to fix what is found rather than defer it: the What section said each reference a command writes is in one form, and now says that a reference to another file goes through a key the citing file declares, the entry added when none does (R472, R473); UC24.12's last sentence kept only a `<key>#<ID>` reference as it is when its file moves, now each item through the key; and the realization's design notes on a child's parent entry, the resolver's reading of a URL, a command given a URL item, and the format command's optional rewrite now agree with the answers above.
-
-Agent choices, each the fewest-changes fit, put to the Council and not approved: cyber-sdd#289 Q452, how a bare item is read when it is both a key the citing file declares and in a commit ID's form, 7 to 40 hexadecimal digits holding a letter, as a key `deadbeef` (O866 it is read as the key, a commit ID only when the item is no declared key, chosen, UC24.28, UC24.34, R510, R528; O867 the key rule bars a key in a commit ID's form, so no bare item is both; an agent recommends O866, which leaves the key rule, the Agent Skills name rule, as it is); and Q453, how a command writes a URL item the agent gives that no form through a key carries without deriving a URL, one whose fragment is not an ID, as a heading anchor, or an issue's or pull request's URL given as a `sdd.decided-by` source, whose `<key>#<number>` form needs its repository's URL (O868 it writes the item as given, the one URL it writes inline, chosen, UC24.35, R529; O869 it refuses, names the item, and the agent gives a key and the repository's URL (R519) or cites an ID or the whole file; an agent recommends O868, since a URL is valid wherever a reference is, cyber-sdd#289 Q450 O861, and a command never derives a URL, R514).
-
-Agent-settled finding, cyber-sdd#304 F55, from the build of unit 7: each `### UC<n>` under Criteria repeats the label of the use case heading `### UC<n> (induced) — …` under Use cases, so a reader declares each use case twice and `spec-integrity#UC26` fails to resolve, "declared 2 times". The parent spec groups its criteria under headings that begin with no label (`### UC*`, `### The plugin's use cases`), and the `session` and `sdd` design specs repeat their labels as this spec does. A trial heading `### Criteria of UC<n>` removed the duplicates and broke V5, which reads the use case a criterion belongs to from a group heading that begins with `UC<n>` (`src/spec/validate.ts`, `headingCite`): 184 criteria then cited no use case. No heading form satisfies the label reader (`src/spec/labels.ts`, a label opens a heading when a space, `.`, `:`, `)`, `|`, or `—` follows it) and V5 at once without a change to one of the two rules, so the headings stay as they were and the question is cyber-sdd#304 Q27 (Q344 under Open questions).
-
-Agent asked the Council, cyber-sdd#304 Q26 (Q343 under Open questions), from unit 7j F3 (cyber-sdd#304 F76): the remove-spec command has no refusal for the project's root design spec, and the spec said nothing. Options O46, O47, and O48 are under Open questions; none is chosen, and no refusal is written.
-
-Agent asked the Council, cyber-sdd#304 Q28 (Q345 under Open questions), from cyber-sdd#304 F86 (cold judge on commit 063dfa19): R543 refuses moving or renaming a design spec's folder that holds any file that is not a Markdown file, though `.feature`, `.json`, or image files are common there, and it is not said whether the files of nested design specs count. Options O52, O53, and O54 are under Open questions; R543's text stays as it is until the Council answers.
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q153 O379; removed sdd.from Council 2026-12-18; removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q149 O370; removed sdd.from cyber-sdd#289 Q150; removed sdd.from cyber-sdd#289 Q152 O378; added sdd.decided-by cyber-sdd#289 Q153; added sdd.decided-by cyber-sdd#289 O379; added sdd.decided-by Council 2026-12-18; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q149; added sdd.decided-by cyber-sdd#289 O370; added sdd.decided-by cyber-sdd#289 Q150; added sdd.decided-by cyber-sdd#289 Q152; added sdd.decided-by cyber-sdd#289 O378.
 
 ## G17
 
@@ -2810,6 +2802,8 @@ Council 2026-12-19, cyber-sdd#289 F222, on the Council's instruction of 2026-12-
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q313 O562; removed sdd.from cyber-sdd#289 F222; added sdd.decided-by cyber-sdd#289 Q313; added sdd.decided-by cyber-sdd#289 O562; added sdd.decided-by cyber-sdd#289 F222.
 
+Judge round 35 F7: the folder's other files, not only its records and nested design specs, move with it; R440 and R543 say how the paths that name them follow. Updated through the command: text.
+
 ## R416
 
 Council 2026-12-19, cyber-sdd#289 Q313 O562: "split is a must. That's why we talk about scope." and "yes, the split needs to be taken cared by the cli, so that reference can be updated. Essentially we are bulding an editor. just like vscode, if you move a file, the import statements in other files need to be updated." Read as: design specs may nest to any depth under the project, a design spec may have children of its own, and the commands, the check, and the spec's validation handle the nested tree; the command line is an editor, and every structural change (a statement moved, a spec file or folder created, moved, or renamed) rewrites every reference that names what moved, as an editor updates imports. cyber-sdd#289 Q301 O532's split stands. O559 (do not split), O560 (sibling folders), and O561 (change the tools before the build) were not chosen. An agent placed this, as a subagent, from UC30.2, to check G18.
@@ -3074,6 +3068,8 @@ Council 2026-12-20, cyber-sdd#289 Q432 O816, the Council's words: "`implements` 
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 F175; removed sdd.from cyber-sdd#289 Q313 O562; removed sdd.from cyber-sdd#289 Q335 O608; removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q363 O680; removed sdd.from cyber-sdd#289 Q388 O715; removed sdd.from cyber-sdd#289 Q432 O816; removed sdd.from cyber-sdd#289 F285; added sdd.decided-by cyber-sdd#289 F175; added sdd.decided-by cyber-sdd#289 Q313; added sdd.decided-by cyber-sdd#289 O562; added sdd.decided-by cyber-sdd#289 Q335; added sdd.decided-by cyber-sdd#289 O608; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q363; added sdd.decided-by cyber-sdd#289 O680; added sdd.decided-by cyber-sdd#289 Q388; added sdd.decided-by cyber-sdd#289 O715; added sdd.decided-by cyber-sdd#289 Q432; added sdd.decided-by cyber-sdd#289 O816; added sdd.decided-by cyber-sdd#289 F285.
 
+Judge round 35 F7: the rule covers any file a moved folder holds, so `imports:`, `sources:`, and `tests:` paths to a `.feature` or an image file follow too, not only the paths to a spec file. R436 stays the rule for `<key>#<ID>` references. Updated through the command: text.
+
 ## R441
 
 An agent placed this (induced), as a subagent, from UC29.6, to check G23 and G18, on cyber-sdd#289 F180, from R405 as cyber-sdd#289 Q324 O583 and cyber-sdd#289 Q326 O587 decide it: the citers that count are only statements the files hold, by their text or their kept value, and the update changes neither, so one pass gives a registry that does not depend on the order the statements are taken in.
@@ -3145,6 +3141,8 @@ Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`
 Council 2026-12-20, cyber-sdd#304 Q21, the Council's words: "q21: `project-spec`." An agent revised this, as a subagent: the example imports the root design spec under its key `project-spec`, not a key derived from its folder name.
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q335 O608; removed sdd.from cyber-sdd#289 Q361; removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q372 O682; removed sdd.from cyber-sdd#289 Q363 O680; removed sdd.from cyber-sdd#289 Q388 O715; removed sdd.from cyber-sdd#289 Q396 O744; removed sdd.from cyber-sdd#289 Q402 O747; removed sdd.from cyber-sdd#289 Q418 O782; removed sdd.from cyber-sdd#289 Q419 O786; removed sdd.from cyber-sdd#289 Q424 O803; removed sdd.from cyber-sdd#289 Q432 O816; removed sdd.from cyber-sdd#289 Q437 O833; removed sdd.from cyber-sdd#289 Q442 O841; removed sdd.from cyber-sdd#289 Q444 O846; removed sdd.from cyber-sdd#289 Q449 O857; removed sdd.from cyber-sdd#289 Q454 O871; removed sdd.from cyber-sdd#289 Q433 O821; removed sdd.from cyber-sdd#304 F2; added sdd.decided-by cyber-sdd#289 Q335; added sdd.decided-by cyber-sdd#289 O608; added sdd.decided-by cyber-sdd#289 Q361; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q372; added sdd.decided-by cyber-sdd#289 O682; added sdd.decided-by cyber-sdd#289 Q363; added sdd.decided-by cyber-sdd#289 O680; added sdd.decided-by cyber-sdd#289 Q388; added sdd.decided-by cyber-sdd#289 O715; added sdd.decided-by cyber-sdd#289 Q396; added sdd.decided-by cyber-sdd#289 O744; added sdd.decided-by cyber-sdd#289 Q402; added sdd.decided-by cyber-sdd#289 O747; added sdd.decided-by cyber-sdd#289 Q418; added sdd.decided-by cyber-sdd#289 O782; added sdd.decided-by cyber-sdd#289 Q419; added sdd.decided-by cyber-sdd#289 O786; added sdd.decided-by cyber-sdd#289 Q424; added sdd.decided-by cyber-sdd#289 O803; added sdd.decided-by cyber-sdd#289 Q432; added sdd.decided-by cyber-sdd#289 O816; added sdd.decided-by cyber-sdd#289 Q437; added sdd.decided-by cyber-sdd#289 O833; added sdd.decided-by cyber-sdd#289 Q442; added sdd.decided-by cyber-sdd#289 O841; added sdd.decided-by cyber-sdd#289 Q444; added sdd.decided-by cyber-sdd#289 O846; added sdd.decided-by cyber-sdd#289 Q449; added sdd.decided-by cyber-sdd#289 O857; added sdd.decided-by cyber-sdd#289 Q454; added sdd.decided-by cyber-sdd#289 O871; added sdd.decided-by cyber-sdd#289 Q433; added sdd.decided-by cyber-sdd#289 O821; added sdd.decided-by cyber-sdd#304 F2.
+
+Judge round 20, 2026-12-19, fixed by an agent as a subagent, on the Council's standing rule to fix what is found rather than defer it: the last sentence of this statement kept only a `<key>#<ID>` reference as it is when its file moves, and now keeps each item through the key; the What section, which said each reference a command writes is in one form, now says that a reference to another file goes through a key the citing file declares, the entry added when none does (R472, R473); and the realization's design notes on a child's parent entry, the resolver's reading of a URL, a command given a URL item, and the format command's optional rewrite agree with it.
 
 ## UC24.13
 
@@ -3573,6 +3571,8 @@ Council 2026-12-19, cyber-sdd#289 Q396 O744, the Council's words: "shouldn't hav
 On judge finding cyber-sdd#289 F304 (round 21, on 2507fbf3), settled by the agent, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: only the paths of a realization's records name the new path; a realization key and a verdict record row name a criterion by its bare ID (R505, R450) and stay as they are, and a test name's path item is rewritten as R460 says.
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q313 O562; removed sdd.from cyber-sdd#289 F222; removed sdd.from cyber-sdd#289 Q396 O744; removed sdd.from cyber-sdd#289 Q400 O741; removed sdd.from cyber-sdd#289 F304; added sdd.decided-by cyber-sdd#289 Q313; added sdd.decided-by cyber-sdd#289 O562; added sdd.decided-by cyber-sdd#289 F222; added sdd.decided-by cyber-sdd#289 Q396; added sdd.decided-by cyber-sdd#289 O744; added sdd.decided-by cyber-sdd#289 Q400; added sdd.decided-by cyber-sdd#289 O741; added sdd.decided-by cyber-sdd#289 F304.
+
+Judge round 35 F7: a realization path to a file the folder holds, as a `.feature` or an image file, follows the move as R440 says. R460 needed no change: it names items by `<path>#<ID>` or a path to a whole spec file, and its last clause already points to R440 and R461 for the paths of the records. Updated through the command: text.
 
 ## R462
 
@@ -4436,6 +4436,8 @@ Council 2026-12-20, CQ4 O65: a key collision within one citing file is broken by
 
 Revised after the Council's correction, 2026-12-20, CQ4 O65: the kind suffix is a guideline, not a rule, and the key should carry more context than a mechanical -n. The command never picks a suffix on a collision. It refuses and names the entries, and the agent gives each key, which R498 already writes as given when it follows the key rule and is unique. The earlier wording, a fixed suffix table and a folder-name tie-break, is dropped. Updated through the command: text.
 
+Judge round 35 F10 and F11: the collision covers a derived key that equals a key another entry of the file already holds, not only two entries deriving the same key; the agent's next call gives each key (R467, R473). The four suffix cases are one rule: the key carries context that tells the files apart, as a suffix for the file's kind would, and never a mechanical number, which the command never adds. The decision source stays `cyber-sdd#304 {Q4, O9, Q21}, Council 2026-12-20 {CQ4, O65}` (F17 confirmed). Updated through the command: text.
+
 ## R499
 
 Council 2026-12-19, cyber-sdd#289 Q405 O753, the Council's words: "we should be compatible with the skill spec when possible. That means we do need to discover and relate to the skill root when the reference takes the form of `a/b`." Read as O753, with the Agent Skills specification's "use relative paths from the skill root" (https://agentskills.io/specification, File references). An agent placed this (approved), as a subagent, from UC24.22, to check G21 and G19.
@@ -5032,9 +5034,15 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Update
 
 The reference lists were formatted through the command (.agents/spec/spec-integrity/README.md): sdd.from project-spec#R302 was gathered into project-spec#{R302, R284}; sdd.from project-spec#R284 was gathered into project-spec#{R302, R284}.
 
-Council 2026-12-20, cyber-sdd#304 Q27, same treatment as the list: a label declares an item only when it is bold at the start of a heading (at any level), a list item, or a paragraph, so a bare or backticked label there no longer declares; a bare heading `### UC18` under `## Criteria` is the citation V5 reads, not a second declaration. A table row's first cell keeps its rule until cyber-sdd#307 decides it. Read by the agent: the Council may object to dropping the bare and backticked list label. Updated through the command: text; added sdd.decided-by cyber-sdd#304 Q27; added sdd.decided-by Council 2026-12-20 CQ2; added sdd.decided-by Council 2026-12-20 O68.
+Council 2026-12-20, cyber-sdd#304 Q27, same treatment as the list: a label declares an item only when it is bold at the start of a heading (at any level), a list item, or a paragraph, so a bare or backticked label there no longer declares; a bare heading `### UC18` under `## Criteria` is the citation V5 reads, not a second declaration. A table row's first cell keeps its rule until cyber-sdd#307 decides it. The dropping of the bare and backticked list label, first read by the agent, was settled by the Council on cyber-sdd#304 Q29 O69 (R546). Updated through the command: text; added sdd.decided-by cyber-sdd#304 Q27; added sdd.decided-by Council 2026-12-20 CQ2; added sdd.decided-by Council 2026-12-20 O68.
 
 Correction: the source of the bold-label rule is CQ4 O68 (the statement form) and cyber-sdd#304 Q27; CQ2 is not its source. Updated through the command: added sdd.decided-by Council 2026-12-20 CQ4; removed sdd.decided-by Council 2026-12-20 CQ2.
+
+Judge round 35 F9: the declaring positions and forms, with the table-row clause, moved to R546, so this statement keeps the label form and the opt-in and cites R546. Judge round 35 F5: the bare `Council 2026-12-20` item of `sdd.decided-by` is removed; `Council 2026-12-20 {O68, CQ4}` names it. Updated through the command: text; added sdd.from R546; removed sdd.decided-by Council 2026-12-20.
+
+Judge round 35 F9: R532 does not list R546 in `sdd.from`, since R546 is drawn from it; its text cites R546. Updated through the command: text; removed sdd.from R546.
+
+Agent-settled finding, cyber-sdd#304 F55, from the build of unit 7, settled by the Council 2026-12-20 on cyber-sdd#304 Q27 (Q344): each `### UC<n>` under Criteria had repeated the label of the use case heading under Use cases, so a reader declared each use case twice and `spec-integrity#UC26` failed to resolve. A trial heading `### Criteria of UC<n>` had removed the duplicates and broken V5, which reads the use case a criterion belongs to from a group heading that begins with `UC<n>`. The outcome: only a bold label declares, so the bare group heading `### UC18` is the citation V5 reads and no second declaration; the rule is R546's.
 
 ## R533
 
@@ -6780,6 +6788,10 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Update
 
 Council 2026-12-20, cyber-sdd#304 Q28 O52: the files in a design spec's folder that are not Markdown move along with it, each path that names one rewritten as for a spec file (R436), replacing the refusal this statement held. The files of nested design specs are among them and move with the folder as R415 says. Closes Q345. Updated through the command: state induced to approved; text; added sdd.decided-by cyber-sdd#304 Q28; added sdd.decided-by cyber-sdd#304 O52.
 
+Judge round 35 F7 and F15: the rule for rewriting paths that name a non-Markdown file is R440, not R436 (which is for `<key>#<ID>` references); the files of nested design specs move with the folder as R415 says and UC30.15 names them, so this statement no longer says it. Updated through the command: text; added sdd.from R440.
+
+Closing, 2026-12-20: cyber-sdd#304 Q28 (Q345) asked, from F86 (cold judge on commit 063dfa19), what a move does with the files of a folder that are not Markdown and whether the files of nested design specs count. The Council chose O52, and the statement above (R543, UC30.15) replaced the refusal, so the text no longer waits on an answer.
+
 ## R535.1
 
 Induced by the Architect, from how unit of spec-integrity split the code: the edge into `src/spec/statement-update.ts`, built in units 7b–7k.
@@ -6936,16 +6948,28 @@ Agent-settled (induced), cyber-sdd#304 F80: moving an entry to the record it is 
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#304 F80; added sdd.decided-by cyber-sdd#304 F80.
 
-## Spec integrity
-
-Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q153 O379; removed sdd.from Council 2026-12-18; removed sdd.from Council 2026-12-19; removed sdd.from cyber-sdd#289 Q149 O370; removed sdd.from cyber-sdd#289 Q150; removed sdd.from cyber-sdd#289 Q152 O378; added sdd.decided-by cyber-sdd#289 Q153; added sdd.decided-by cyber-sdd#289 O379; added sdd.decided-by Council 2026-12-18; added sdd.decided-by Council 2026-12-19; added sdd.decided-by cyber-sdd#289 Q149; added sdd.decided-by cyber-sdd#289 O370; added sdd.decided-by cyber-sdd#289 Q150; added sdd.decided-by cyber-sdd#289 Q152; added sdd.decided-by cyber-sdd#289 O378.
-
 ## UC27.12
 
 Council 2026-12-20, cyber-sdd#304 Q26 O46: removing the project's root design spec is always refused, naming it, as a move of it is (R417). Closes Q343.
 
 Updated through the command: text.
 
+Judge round 35 F14: the comparison with the move command (R417) is dropped; R545 holds it. Updated through the command: text.
+
 ## R545
 
 Council 2026-12-20, cyber-sdd#304 Q26 O46: the command that removes a spec file always refuses the project's root design spec and names it, as R417 does for a move. Closes Q343.
+
+Judge round 35 F14: the text says the refusal comes before the checks of R418 and R494; "as it does for a move (R417)" is kept here only, and UC27.12 no longer repeats it. Updated through the command: text.
+
+Council 2026-12-20, cyber-sdd#304 Q26 (Q343), asked by an agent from unit 7j F3 (cyber-sdd#304 F76): the remove-spec command had no refusal for the project's root design spec, and the spec said nothing. The Council chose O46, and the refusal is written here and in UC27.12.
+
+## R546
+
+Judge round 35 F9: the declaring positions and forms split out of R532, which held them in one sentence of about 500 words; R532 keeps the label form and the opt-in and cites this statement. The table-row clause is made explicit: a table row's first cell declares as before, bare, bold, or backticked, until https://github.com/cyberuni/cyber-sdd/issues/307 decides it.
+
+Council 2026-12-20, cyber-sdd#304 Q29 O69: only a bold label declares, in a list item, in a heading at any level, and at the start of a paragraph; a bare or backticked list label and a bare heading label declare nothing. Table row first cells are unchanged until cyber-sdd#307. The Council settled it; it is no longer the agent's reading.
+
+## R546.1
+
+Judge round 35 F9: R546 holds the declaring positions and forms split out of R532; the edge that reads the labels is R532.2's, repeated for it.

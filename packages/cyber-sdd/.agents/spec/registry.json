@@ -18636,11 +18636,6 @@
 						},
 						{
 							"list": "sdd.decided-by",
-							"item": "Council 2026-12-20",
-							"resolved": []
-						},
-						{
-							"list": "sdd.decided-by",
 							"item": "Council 2026-12-20 {O68, CQ4}",
 							"resolved": []
 						}
@@ -19271,6 +19266,13 @@
 							]
 						},
 						{
+							"list": "sdd.from",
+							"item": "R440",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R440"
+							]
+						},
+						{
 							"list": "sdd.serves",
 							"item": "G18",
 							"resolved": [
@@ -19317,6 +19319,48 @@
 						{
 							"list": "sdd.decided-by",
 							"item": "cyber-sdd#304 {Q26, O46}",
+							"resolved": []
+						}
+					]
+				},
+				"R546": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R532",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R532"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "UC24.38",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#UC24.38"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "G21",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#G21"
+							]
+						},
+						{
+							"list": "sdd.serves",
+							"item": "G17",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#G17"
+							]
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "cyber-sdd#304 {Q27, Q29, O69}",
+							"resolved": []
+						},
+						{
+							"list": "sdd.decided-by",
+							"item": "Council 2026-12-20 {CQ4, O68}",
 							"resolved": []
 						}
 					]
@@ -31922,6 +31966,22 @@
 						{
 							"list": "sdd.from",
 							"item": "../../../src/spec/spec-move.ts",
+							"resolved": []
+						}
+					]
+				},
+				"R546.1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "R546",
+							"resolved": [
+								".agents/spec/spec-integrity/realization.md#R546"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "labels",
 							"resolved": []
 						}
 					]

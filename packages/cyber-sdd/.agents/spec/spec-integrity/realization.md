@@ -1,6 +1,8 @@
 ---
 implements:
   spec-integrity: ./README.md
+imports:
+  labels: ../../../src/spec/labels.ts
 metadata:
   ail: "1.0"
 ---
@@ -1511,6 +1513,11 @@ Design notes, on how the spec's outcomes are carried out, as prose, not statemen
 
 - R543.1 (induced) Council -> `spec-move.ts`: [spec-move UC1](../../../src/spec/spec-move.spec.md#uc1--move-or-rename-a-spec-file-or-a-design-specs-folder-a1). Tests: vitest tests `src/spec/spec-move.test.ts#E19`.
   <!-- ail id: R543.1; sdd.from: R543, ../../../src/spec/spec-move.ts -->
+
+## R546
+
+- R546.1 (induced) `resolve.ts` -> `labels.ts`: [labels UC1](../../../src/spec/labels.spec.md#uc1--read-the-labels-of-a-file-a1). Tests: vitest tests `src/spec/labels.test.ts#E1`, `src/spec/labels.test.ts#E2`, `src/spec/labels.test.ts#E3`, `src/spec/labels.test.ts#E4`, `src/spec/labels.test.ts#E5`.
+  <!-- ail id: R546.1; sdd.from: R546, labels -->
 
 ## Untraced
 

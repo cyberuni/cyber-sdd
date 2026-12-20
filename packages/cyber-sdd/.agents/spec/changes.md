@@ -610,6 +610,8 @@ Council 2026-12-20, CQ4 O65 and cyber-sdd#304 Q27: a list statement is written w
 
 Correction: the Council's choice of the statement form is CQ4 O68, not O65 (O65 is the key tie-break of spec-integrity R498). Updated through the command: added sdd.decided-by Council 2026-12-20 O68; removed sdd.decided-by Council 2026-12-20 O65.
 
+Judge round 35 F12: R199 no longer restates R532 and R280; the declaring label is R532's (cited), and the annotation's keys, `id` among those it does not have, are R280's. The tautology "with an annotation of the same keys: it has no label to declare" is dropped. Updated through the command: text.
+
 ## R200
 
 Record before 2026-12-18: (directed, agent choice accepted, Q135 D15; serves R191; from UC*, G8, A4)
@@ -638,13 +640,15 @@ Council 2026-12-20, CQ4 O65 and cyber-sdd#304 Q27: the annotation carries no `id
 
 Correction: the Council's choice of the statement form is CQ4 O68, not O65 (O65 is the key tie-break of spec-integrity R498). Updated through the command: added sdd.decided-by Council 2026-12-20 O68; removed sdd.decided-by Council 2026-12-20 O65.
 
+Judge round 35 F2: the key list reads `sdd.from`, `sdd.decided-by`, `sdd.serves`, `sdd.why`, and `sdd.removing`, with no `id` key; the lead sentence sends decisions to `sdd.decided-by` and a removal mark to `sdd.removing`. R199 holds no list of keys of its own, so it needs no change to agree. Updated through the command: text.
+
 ## R281
 
 Record before 2026-12-18: (directed, the Council, cyber-sdd#289 P25; serves R199; from UC*, G8, A4)
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 P25; added sdd.decided-by cyber-sdd#289 P25.
 
-Council 2026-12-20, CQ4 O65 and cyber-sdd#304 Q27: the annotation carries no `id` key, because the bold leading label of the line or heading declares the item (R199, spec-integrity R532). Updated through the command: text; added sdd.decided-by Council 2026-12-20 CQ4; added sdd.decided-by Council 2026-12-20 O65.
+Council 2026-12-20, CQ4 O65 and cyber-sdd#304 Q27: `id` is dropped from the one-value list. Updated through the command: text; added sdd.decided-by Council 2026-12-20 CQ4; added sdd.decided-by Council 2026-12-20 O65.
 
 Correction: the Council's choice of the statement form is CQ4 O68, not O65 (O65 is the key tie-break of spec-integrity R498). Updated through the command: added sdd.decided-by Council 2026-12-20 O68; removed sdd.decided-by Council 2026-12-20 O65.
 
@@ -789,6 +793,8 @@ Record before 2026-12-18: (directed, the Council 2026-12-17, cyber-sdd#289 Q89 O
 Sources moved out of the line by the agent, from the Council's decision cyber-sdd#289 Q135 O338 (R280: the visible text carries no sources). The sentence "A statement removed loses its entry in the same change" read "(cyber-sdd#289 Q94 O239, cyber-sdd#289 Q125 O315)" before ": git keeps both."; that parenthetical is removed. `cyber-sdd#289 Q94 O239` and `cyber-sdd#289 Q135 O338` are added to `sdd.from`; Q125 O315 was already there. The rule is unchanged; still directed.
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Updated through the command: removed sdd.from cyber-sdd#289 Q89 O222; removed sdd.from cyber-sdd#289 J249; removed sdd.from cyber-sdd#289 Q125 O315; removed sdd.from cyber-sdd#289 J355; removed sdd.from cyber-sdd#289 J371; removed sdd.from cyber-sdd#289 Q94 O239; removed sdd.from cyber-sdd#289 Q135 O338; added sdd.decided-by cyber-sdd#289 Q89; added sdd.decided-by cyber-sdd#289 O222; added sdd.decided-by cyber-sdd#289 J249; added sdd.decided-by cyber-sdd#289 Q125; added sdd.decided-by cyber-sdd#289 O315; added sdd.decided-by cyber-sdd#289 J355; added sdd.decided-by cyber-sdd#289 J371; added sdd.decided-by cyber-sdd#289 Q94; added sdd.decided-by cyber-sdd#289 O239; added sdd.decided-by cyber-sdd#289 Q135; added sdd.decided-by cyber-sdd#289 O338.
+
+Judge round 35 F13: a record entry heading is read by its form, not declared by a label, so a heading such as `## R280` in `changes.md` does not contradict spec-integrity R532. Updated through the command: text.
 
 ## R293
 

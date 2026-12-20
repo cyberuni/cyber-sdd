@@ -170,6 +170,8 @@ An agent revised this (induced), as a subagent, on cyber-sdd#289 F136: the graph
 
 On judge finding cyber-sdd#304 F11 (round 23, on 3370d302), settled by the agent. An agent revised this, as a subagent: the goal said every reference of the kinds G22 covers is an edge, while R530 and UC24.36 hold that a wildcard has no edge (settled by cyber-sdd#304 Q3 O7). It now excepts the wildcard placeholder (R530). It stays induced.
 
+On judge finding cyber-sdd#304 F15 (round 24, on debac0cf), a level finding, settled by the agent. An agent revised this (induced), as a subagent: G17 named only a wildcard as a reference with no edge, yet URL items, items through a URL-keyed entry, commit IDs, and `sdd.decided-by` sources and labels also name no statement and are held by their form (UC24.24, UC24.28, UC24.31, UC24.36). It now states the rule: a reference that names a statement is an edge, and one that names none is held by its form. The wildcard clause and the R530 cite are dropped, R530 keeping the case. It stays induced.
+
 ## G18
 
 Council 2026-12-18 and 2026-12-19, an agent placed this (induced) on "every changes need to go through the graph" and "crud needs to go thrugh the code to make sure the spec does not get to an invalid state".
@@ -301,6 +303,8 @@ Council 2026-12-19, cyber-sdd#289 Q404 O757, the Council's words: "We should wor
 On judge finding cyber-sdd#304 F4 (round 22, on b3d0ca39), settled by the agent. An agent revised this for consistency, as a subagent, under the Council's cyber-sdd#289 Q404 O757, which gave a statement's decisions the list `sdd.decided-by`, and Q432 O816, which holds the reference lists and the keyed records to one syntax, and under N17, which names a spec file's `implements:`, `imports:`, and `sources:` paths and a functional spec's `tests:` paths among the file links the commands keep current: the first increment also names the `sdd.decided-by` items and the entries of the `implements:`, `imports:`, `sources:`, and `tests:` records, which R507, R508, R518, and N17 already have the check cover, and the later kinds name the other file links. It stays approved.
 
 On judge finding cyber-sdd#304 F10 (round 23, on 3370d302), settled by the agent. An agent revised this, as a subagent: the first increment names the items in the annotation of a realization's edge lines among the references outside the spec files that cite a statement's ID; R323, R370, R483, R472, R473, and R484 already handle them for a renumbering and a move, and R333, R307, R315, R369, R318, R316, R406, R383 now name them. It stays approved.
+
+On judge finding cyber-sdd#304 F15 (round 24, on debac0cf), settled by the agent. An agent revised this, as a subagent: it called the `sdd.decided-by` items "reference edges", which G17 as restated does not hold them to be; it now names the `sdd.from` and `sdd.serves` items and the `sdd.decided-by` items, held as G17 says. It stays approved.
 
 ## G23
 
@@ -463,6 +467,8 @@ Council 2026-12-19, cyber-sdd#289 Q396 O744, the Council's words: "shouldn't hav
 Council 2026-12-20, cyber-sdd#289 Q454 O871, which settles judge finding cyber-sdd#289 F303, the Council's words: "do we really need that special treatment? What if the spec are 2 or 3 levels deep?", then "ok". An agent re-keyed this, as a subagent: the root design spec's `imports:` entry takes the key R498 derives from the name of its folder, `.agents/spec/`, so each item through the old key `parent` became the same item through `spec`, as `parent#R282` became `spec#R282`.
 
 On judge finding cyber-sdd#304 F10 (round 23, on 3370d302), settled by the agent. An agent revised this, as a subagent: Success names the items in the annotation of a realization's edge lines among the citations a removal with a successor rewrites (R369), so no other realization keeps citing a removed ID (G20). It stays induced.
+
+On judge finding cyber-sdd#304 F14 (round 24, on debac0cf), settled by the agent. An agent revised the Success bullet, as a subagent: it lacked the own-section exclusion R369, R406, and R409 carry. Items in the annotation of edge lines within the removed statement's own realization section (R483) are not citers and are removed with it; only those outside it are rewritten to the successor. It stays induced.
 
 ## UC21.1
 
@@ -779,6 +785,8 @@ Council 2026-12-19, cyber-sdd#289 Q396 O744, the Council's words: "shouldn't hav
 Council 2026-12-20, cyber-sdd#289 Q454 O871, which settles judge finding cyber-sdd#289 F303, the Council's words: "do we really need that special treatment? What if the spec are 2 or 3 levels deep?", then "ok". An agent re-keyed this, as a subagent: the root design spec's `imports:` entry takes the key R498 derives from the name of its folder, `.agents/spec/`, so each item through the old key `parent` became the same item through `spec`, as `parent#R282` became `spec#R282`.
 
 On judge finding cyber-sdd#304 F10 (round 23, on 3370d302), settled by the agent. An agent revised this, as a subagent: an item in the annotation of a realization's edge line counts as a citer that holds back a removal with no successor, except those in the removed criterion's own section (R409, R483). It stays induced.
+
+On judge finding cyber-sdd#304 F14 (round 24, on debac0cf), settled by the agent. An agent revised this, as a subagent: the clause on edge-line annotation items now says "outside its own section (R483)", as R406 and R369 do. It stays induced.
 
 ## R317
 
@@ -1988,6 +1996,8 @@ Council 2026-12-19, cyber-sdd#289 Q305 O544, the Council's own option: "we can i
 
 Approved by the Council 2026-12-19, cyber-sdd#289 Q305 O544, cyber-sdd#289 Q306 O545, and cyber-sdd#289 Q307 O547.
 
+On judge finding cyber-sdd#304 F14 (round 24, on debac0cf), settled by the agent. An agent revised this, as a subagent: it named every citer without the own-section exclusion of R406 and R409. An item in the annotation of an edge line within the statement's own realization section (R483) is not a citer and is removed with the statement. It stays approved.
+
 ## UC21.13
 
 Council 2026-12-19, cyber-sdd#289 Q307 O547: when citers remain, a removal with no successor marks the statement `sdd.removing` and names every citer; the agent repairs each citer; a second removal removes the statement and retires its ID, and refuses while any citer remains; the command never completes a removal on its own (cyber-sdd#289 Q271 O466); a removal with a successor still repoints every citer in one write (R315). It replaces the refusals of UC21.7, UC21.11, and R368 (cyber-sdd#289 Q287 O500). O548 was not chosen. An agent placed this, as a subagent, as a failure path of UC21: the second removal is refused while a citer remains.
@@ -2453,6 +2463,8 @@ Council 2026-12-20, cyber-sdd#289 Q437 O833, superseding the agent choice O829, 
 Council 2026-12-20, cyber-sdd#289 Q442 O841, the Council's words: "ok", to the recommendation O841, after a cold-reader check (Haiku and Sonnet, 2026-12-20) split between `implements:` and `fulfills:`, both readers found the contrast with `imports:` clear, and one asked that each record be defined in one sentence. An agent revised this, as a subagent: the records are described in G21's one-sentence definitions, `implements:` holding the files whose statements the spec carries out, `imports:` the files it only cites, and `sources:` where the decisions its `sdd.decided-by` items cite are recorded.
 
 On judge finding cyber-sdd#304 F5 (round 22, on b3d0ca39), settled by the agent. An agent revised this, as a subagent: the inline rationale "since only a spec holds statements to carry out" moves out of the statement into this record, as the spec holds rationale only as links. The reason stands: only a spec holds statements for an `implements:` entry's file to carry out. It stays approved.
+
+On a minor judge finding of round 24 (on debac0cf), settled by the agent, with cyber-sdd#304 Q4 O9. An agent revised this, as a subagent: it said the check reports every entry a command refuses, but a keyless entry is derived by a command, not refused (R498); it now says the check reports an entry written by hand that a command refuses to add, or that has no key, as R507 and UC23.18 say. It stays approved.
 
 ## R445
 
@@ -2969,6 +2981,8 @@ Council 2026-12-20, cyber-sdd#289 Q443 O844, the Council's words: "ok", to the r
 On judge finding cyber-sdd#289 F306 (round 21, on 2507fbf3), settled by the agent, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." An agent revised this, as a subagent: an entry the command adds for a file of the project holds the file's path relative to the citing file.
 
 On judge finding cyber-sdd#304 F3 (round 22, on b3d0ca39), settled by the agent. An agent revised this, as a subagent: for a move, the entry it adds holds the URL the source's entry holds, as R514 and UC24.31 say, the case of the agent choice cyber-sdd#289 Q436 O827, a moved `sdd.decided-by` item `<key>#<number>` whose repository's entry is a URL. The finding's words, "the reference the source's entry holds", are narrowed to a URL the source's entry holds: a path in the source's entry is relative to the source, and the path branch already writes the path relative to the citing file. It stays approved.
+
+On judge finding cyber-sdd#304 F14 round 24 note (a minor finding, on debac0cf), settled by the agent, with cyber-sdd#304 Q4 O9. An agent revised this, as a subagent: it said the entry goes under a key that follows the key rule (R446) and did not cite R498; it now says the key is the one R498 derives, so one rule names the key, and R498 joins its `sdd.from`. It stays approved.
 
 ## UC33
 
@@ -3561,6 +3575,8 @@ Council 2026-12-20, cyber-sdd#289 Q452 O866, the Council's words: "ok", to the r
 
 On judge finding cyber-sdd#304 F6 (round 22, on b3d0ca39), a level finding, settled by the agent. An agent revised this, as a subagent: it cites UC24.37, the read order's new home, beside UC24.28. It stays approved.
 
+On judge finding cyber-sdd#304 F16 (round 24, on debac0cf), a one-home finding, settled by the agent. An agent revised this, as a subagent: its closing sentence repeated the read order of UC24.37 and R531; it now cites the order and says a key-rule item read as none of its forms does not resolve. The case that a key only `sources:` declares does not make it one lives in UC24.37's key-alone step and the realization. It stays approved.
+
 ## UC24.35
 
 Council 2026-12-20, cyber-sdd#289 Q448 O854, on judge finding cyber-sdd#289 F296, the Council's words: "ok", to the recommendation O854. Council 2026-12-20, cyber-sdd#289 Q450 O861, the Council's words: "I don't think we need anything special for `sdd.from` or `sdd.serves`. It should support URL by default?", read as O861, which settles judge finding cyber-sdd#289 F298. An agent placed this (induced), as a subagent, on a case the two leave open: a URL item that no form through a key carries without deriving a URL, as one with a heading anchor or an issue's URL given as a `sdd.decided-by` source, is written as given (the agent choice cyber-sdd#289 Q453 O868).
@@ -3578,6 +3594,8 @@ Council 2026-12-20, cyber-sdd#304 Q3 O7, on judge finding cyber-sdd#304 F1, the 
 On judge findings cyber-sdd#304 F6 (round 22, on b3d0ca39), a level finding, and cyber-sdd#304 F2, settled by the agent. An agent placed this (induced), as a subagent: the general read order moves here from UC24.10, the extension for relative paths, to UC24's own level, where it holds for every item. Two steps change: a `sdd.decided-by` item is read first by the forms UC24.24 gives, an issue or pull request source or a Council date with its labels, and any other item there through a key the file's `sources:` declares (the Council's cyber-sdd#289 Q432 O816 and Q433 O821); and a wildcard is read by its form, as cyber-sdd#304 Q3 O7 has it. The order's other steps are UC24.10's as the Council's cyber-sdd#289 Q452 O866 left them. UC24.10, UC24.22, UC24.28, and UC24.34 cite it.
 
 On judge finding cyber-sdd#304 F12 (round 23, on 3370d302), settled by the agent. An agent revised this, as a subagent: two disagreements fixed. (1) The path step counted a `~` anywhere, while UC24.22 and R499 count a `/` or a `.` and UC24.23 and R500 a leading `~/`; the step now reads "holds a `/` or a `.`, or begins `~/`", and the closing key step says a key's part before the `#` holds no `/`, `.`, or `~` (R445). (2) The key-alone step applies only in a `sdd.from` or `sdd.serves` list (UC24.34, R528), not in `sdd.decided-by`; the step now says so. It stays induced.
+
+On judge finding cyber-sdd#304 F16 (round 24, on debac0cf), settled by the agent. An agent revised this, as a subagent: the key-alone step now says a key `implements:` or `imports:` declares is read as that key even when it has a commit ID's form, and a key that only `sources:` declares does not count, so the case has one home. It stays induced.
 
 ## UC34
 

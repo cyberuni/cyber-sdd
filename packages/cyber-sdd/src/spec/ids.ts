@@ -23,7 +23,7 @@ export function historyIds(file: string): string[] {
 }
 
 /** The IDs the project's registry holds for a file, in use or retired (R444, R303); none when its project has no registry, and a registry that cannot be read is refused (R397). */
-function registryIds(file: string): string[] {
+export function registryIds(file: string): string[] {
 	const abs = resolve(file)
 	for (let dir = dirname(abs); ; dir = dirname(dir)) {
 		if (existsSync(join(dir, REGISTRY_FILE))) {

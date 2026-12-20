@@ -1,0 +1,107 @@
+import { describe, expect, it } from 'vitest'
+import { addEntry, deriveKey, prepareReferences } from './refwrite.js'
+
+const ROOT = '/p'
+const none = new Set<string>()
+const doc = (records: string) => `---\n${records}metadata:\n  ail: "1.0"\n---\n\n# T\n`
+const prep = (
+	text: string,
+	lists: { from?: string[]; serves?: string[]; decidedBy?: string[] },
+	file = '/p/src/a.spec.md',
+) => prepareReferences({ file, text, root: ROOT, lists: { from: [], serves: [], decidedBy: [], ...lists } })
+
+describe('the form a command writes a reference in (spec-integrity R472, R473, R481, R482, R498, R514, R518, R529)', () => {
+	it('E1: the key of an entry for a file comes from its name', () => {
+		expect(deriveKey({ file: '/p/skills/spec-controller/spec-controller.spec.md', root: ROOT }, none)).toBe(
+			'spec-controller',
+		)
+		expect(deriveKey({ file: '/p/.research/spec-integrity/Evidence_1.md', root: ROOT }, none)).toBe('evidence-1')
+		expect(deriveKey({ file: '/p/src/hash.ts', root: ROOT }, none)).toBe('hash')
+	})
+	it('E2: the key of a design spec or a skill comes from its folder, and the root design spec is project-spec', () => {
+		expect(deriveKey({ file: '/p/.agents/spec/session/README.md', root: ROOT }, none)).toBe('session')
+		expect(deriveKey({ file: '/p/.agents/spec/README.md', root: ROOT }, none)).toBe('project-spec')
+		expect(deriveKey({ file: '/p/skills/sdd/SKILL.md', root: ROOT }, none)).toBe('sdd')
+	})
+	it('E3: the key of an entry for a URL comes from the last part of its path', () => {
+		expect(deriveKey({ url: 'https://agentskills.io/specification' }, none)).toBe('specification')
+		expect(deriveKey({ url: 'https://github.com/cyberuni/cyber-sdd.git' }, none)).toBe('cyber-sdd')
+		expect(deriveKey({ url: 'https://example.com/a/b/Notes.md' }, none)).toBe('notes')
+	})
+	it('E4: a key that is taken is made unique and always follows the key rule', () => {
+		expect(deriveKey({ file: '/p/x/hash.ts', root: ROOT }, new Set(['hash']))).toBe('hash-2')
+		expect(deriveKey({ file: '/p/x/hash.ts', root: ROOT }, new Set(['hash', 'hash-2']))).toBe('hash-3')
+		expect(deriveKey({ file: `/p/${'a'.repeat(90)}.md`, root: ROOT }, none)).toHaveLength(64)
+		expect(deriveKey({ file: '/p/---.md', root: ROOT }, none)).toBe('ref')
+	})
+	it('E5: an entry is added to a record, the record made before metadata, or the front matter made', () => {
+		expect(addEntry(doc(''), 'imports', 'ctl', '../c.spec.md')).toEqual({
+			ok: true,
+			text: '---\nimports:\n  ctl: ../c.spec.md\nmetadata:\n  ail: "1.0"\n---\n\n# T\n',
+		})
+		expect(addEntry(doc('imports:\n  ctl: ../c.spec.md\n'), 'imports', 'hash', './hash.ts')).toEqual({
+			ok: true,
+			text: '---\nimports:\n  ctl: ../c.spec.md\n  hash: ./hash.ts\nmetadata:\n  ail: "1.0"\n---\n\n# T\n',
+		})
+		expect(addEntry('# T\n\ntext\n', 'sources', 'repo', 'https://github.com/o/r')).toEqual({
+			ok: true,
+			text: '---\nsources:\n  repo: "https://github.com/o/r"\n---\n# T\n\ntext\n',
+		})
+	})
+	it('E6: an entry is not added to a record written as a list, and the command says so', () => {
+		const r = addEntry(doc('imports:\n  - ../c.spec.md\n'), 'imports', 'ctl', '../c.spec.md')
+		expect(r).toMatchObject({ ok: false })
+		expect(r.ok ? '' : r.message).toContain('written as a list')
+	})
+	it('E7: the items of one key are one braced group, a member alone without braces, a range in braces', () => {
+		const text = doc('imports:\n  ctl: ../c.spec.md\n  root: ../../r.md\n')
+		const r = prep(text, { from: ['R1', 'ctl#E60', 'root#R2', 'ctl#E61', 'root#{R5-R7}', 'ctl#{E62..E64}'] })
+		expect(r).toMatchObject({ ok: true, lists: { from: ['R1', 'ctl#{E60, E61, E62..E64}', 'root#{R2, R5..R7}'] } })
+		expect(prep(text, { from: ['root#R2'] })).toMatchObject({ lists: { from: ['root#R2'] } })
+	})
+	it('E8: the labels of one decision source are one braced group after the source', () => {
+		const text = doc('sources:\n  cyber-sdd: https://github.com/cyberuni/cyber-sdd\n')
+		const r = prep(text, {
+			decidedBy: ['cyber-sdd#289 Q97', 'Council 2026-12-19', 'cyber-sdd#289 {O245, F3}', 'Council 2026-12-19 Q1'],
+		})
+		expect(r).toMatchObject({
+			ok: true,
+			lists: { decidedBy: ['cyber-sdd#289 {Q97, O245, F3}', 'Council 2026-12-19 Q1'] },
+		})
+	})
+	it('E9: a path to a file a record declares is written through its key, and one it does not declare through an added entry', () => {
+		const text = doc('imports:\n  ctl: ../c.spec.md\n')
+		const known = prep(text, { from: ['../c.spec.md#E1', '../c.spec.md#E2'] })
+		expect(known).toMatchObject({ ok: true, lists: { from: ['ctl#{E1, E2}'] }, added: [] })
+		const added = prep(text, { from: ['../d/hash.ts', '../x/README.md#R1'] }, '/p/src/a.spec.md')
+		expect(added).toMatchObject({
+			ok: true,
+			lists: { from: ['hash', 'x#R1'] },
+			added: [
+				{ record: 'imports', key: 'hash', reference: '../d/hash.ts' },
+				{ record: 'imports', key: 'x', reference: '../x/README.md' },
+			],
+		})
+		if (added.ok) expect(added.text).toContain('hash: ../d/hash.ts')
+		const decision = prep(text, { decidedBy: ['../r/evidence.md#D8'] })
+		expect(decision).toMatchObject({
+			lists: { decidedBy: ['evidence#D8'] },
+			added: [{ record: 'sources', key: 'evidence' }],
+		})
+	})
+	it('E10: a URL item goes through an entry holding the URL, and one no key form carries is kept as given', () => {
+		const r = prep(doc(''), {
+			from: [
+				'https://agentskills.io/specification',
+				'https://agentskills.io/specification#R1',
+				'https://x.io/a#section',
+			],
+		})
+		expect(r).toMatchObject({
+			ok: true,
+			lists: { from: ['specification', 'specification#R1', 'https://x.io/a#section'] },
+			added: [{ record: 'imports', key: 'specification', reference: 'https://agentskills.io/specification' }],
+		})
+		expect(r.ok ? r.kept : []).toHaveLength(1)
+	})
+})

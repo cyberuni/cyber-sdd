@@ -36,6 +36,10 @@ export function packageRootOf(
 /** Whether an item is a bare statement ID, one that is not a decision or a finding (cyber-sdd#289 Q109 O273). */
 export const isBareId = (item: string): boolean => STATEMENT_ID.test(item) && !DECISION_ID.test(item)
 
+/** Whether a folder is `.claude/worktrees/`, where agents keep their own checkouts of the repository. */
+export const isWorktreesFolder = (parent: string, name: string): boolean =>
+	name === 'worktrees' && basename(parent) === '.claude'
+
 /**
  * The spec files under a root, in name order (migrate UC1 Inputs): every `*.spec.md`, and every Markdown file of a
  * `.agents/spec/` folder, record files (a record file by where it sits, record.spec.md E4) and eval stubs left out. A root that is no folder holds none.
@@ -48,6 +52,8 @@ export function specFiles(root: string, fs: Files = disk): string[] {
 			// A stub's reply file named `<x>.spec.md` is a reply, not a spec (migrate E18).
 			if (e.dir && e.name === 'stubs' && /(^|[\\/])evals([\\/]|$)/.test(dir)) continue
 			const p = join(dir, e.name)
+			// Another checkout of the repository, a linked git worktree or an agent's under `.claude/worktrees/`, is no part of this project (root.spec.md E6).
+			if (e.dir && (isWorktreesFolder(dir, e.name) || fs.isFile(join(p, '.git')))) continue
 			const spec = inSpec || (e.name === 'spec' && basename(dir) === '.agents')
 			if (e.dir) walk(p, spec)
 			else if (isRecordPath(root, relative(root, p), (q) => fs.exists(join(root, q)))) continue

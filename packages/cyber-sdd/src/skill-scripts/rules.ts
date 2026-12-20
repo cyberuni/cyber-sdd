@@ -2,7 +2,7 @@
 // This is the one shared source (R201): the table of subcommands. Each skill's own entry, src/skill-scripts/rules/<skill>.ts,
 // serves only the subcommands its skill text calls (R202); any other is the usual usage error.
 // Full usage: rules.mjs validate <spec path> [--kind child|standalone] [--ready] [--review-since <rev>] [--split <commit>] [--tests <path>]... (src/spec/validate.spec.md)
-//   | check-spec [--part <spec file or folder>]... [<root>] (src/spec/project.spec.md) | lint <file> | statement "<line>" ["<annotation>"] (statement.spec.md) | migrate [--dry-run] [--mappings <file.jsonl>] [<root>] (migrate.spec.md) | next-id <file> <prefix> [--also <file>]... (ids.spec.md) | repair --a <state> [--a-date <d>] --b <state> [--b-date <d>] [--evidence a|b|both|none] (repair.spec.md)
+//   | check-spec [--part <spec file or folder>]... [<root>] (src/spec/project.spec.md, root.spec.md) | create <spec file> --section <heading> (--prefix <P> | --id <ID>) --state <s> --text <t> [--from <item>]... [--serves <item>]... [--decided-by <item>]... [--why <r>] [--record <p>] [--edge <line with {id}>] [--root <dir>] (create.spec.md) | read <path>#<ID>|<ID> [--root <dir>] (show.spec.md) | lint <file> | statement "<line>" ["<annotation>"] (statement.spec.md) | migrate [--dry-run] [--mappings <file.jsonl>] [<root>] (migrate.spec.md) | next-id <file> <prefix> [--also <file>]... (ids.spec.md) | repair --a <state> [--a-date <d>] --b <state> [--b-date <d>] [--evidence a|b|both|none] (repair.spec.md)
 //   | conservative <before spec> <after spec> | conservative <spec> --before <rev> (conservative.spec.md)
 //   | deprecate <spec path> [--replaced-by <feature>] (deprecate.spec.md) | facts <spec path> (facts.spec.md)
 //   | record functional|design|thin --file <path> --criterion <id> ... (record.spec.md) | roll-up [--thin] <verdict>... | gate [--script pass|fail] [--row <standing>:<run>]... <verdict>... | hash --input <path>...
@@ -24,6 +24,7 @@ import { revisions } from '../implement/revisions.js'
 import { changes } from '../sdd/changes.js'
 import { saveFacts } from '../sdd/save-facts.js'
 import { conservativeOf } from '../spec/conservative.js'
+import { createStatement } from '../spec/create.js'
 import { deprecate } from '../spec/deprecate.js'
 import { facts } from '../spec/facts.js'
 import { nextId } from '../spec/ids.js'
@@ -32,6 +33,8 @@ import { type Mapping, migrate } from '../spec/migrate.js'
 import { checkProject } from '../spec/project.js'
 import { readiness } from '../spec/ready.js'
 import { type Evidence, parseSide, repair } from '../spec/repair.js'
+import { defaultRoot } from '../spec/root.js'
+import { showStatement } from '../spec/show.js'
 import { isAnnotationLine, isFieldLine, isStatementLine, lint, parseStatement } from '../spec/statement.js'
 import { validate } from '../spec/validate.js'
 import { type CheckBase, type CheckKind, type CheckRun, checkVerdict, isCheckBase } from '../verdicts/check.js'
@@ -64,6 +67,13 @@ function readMappings(path: string): Mapping[] {
 	} catch (e) {
 		throw new UsageError(`--mappings ${path} cannot be read as one JSON object a line: ${(e as Error).message}`)
 	}
+}
+
+/** The project a command works on when the caller names none: the package that holds `.agents/spec/` (root.spec.md). */
+function projectRoot(from: string): string {
+	const found = defaultRoot(from)
+	if (!found.ok) throw new UsageError(found.why)
+	return found.root
 }
 
 /** A failure of a rule's own code (a missing file, a bad name) is the caller's usage error. */
@@ -334,8 +344,44 @@ export const commands = {
 		const { flags, rest } = parse(args)
 		if (rest.length > 1)
 			throw new UsageError('check-spec takes one project folder, and --part for each spec file or folder to report on')
-		const result = guard(() => checkProject(rest[0] ?? '.', { parts: flags.get('part') }))
+		const result = guard(() => checkProject(rest[0] ?? projectRoot(process.cwd()), { parts: flags.get('part') }))
 		if (!result.valid) throw new Failed(result)
+		return result
+	},
+	create: (args: Args): unknown => {
+		const { flags, rest } = parse(args)
+		const [spec] = rest
+		if (spec === undefined || rest.length !== 1) throw new UsageError('create takes the spec file')
+		const optional = (name: string) => (flags.has(name) ? one(flags, name) : undefined)
+		const root = flags.has('root') ? resolve(one(flags, 'root')) : projectRoot(dirname(resolve(spec)))
+		const result = guard(() =>
+			createStatement(root, {
+				spec: resolve(spec),
+				section: one(flags, 'section'),
+				prefix: optional('prefix'),
+				id: optional('id'),
+				state: one(flags, 'state'),
+				text: one(flags, 'text'),
+				from: flags.get('from'),
+				serves: flags.get('serves'),
+				decidedBy: flags.get('decided-by'),
+				why: optional('why'),
+				record: optional('record'),
+				edge: optional('edge'),
+			}),
+		)
+		if (!result.created) throw new Failed(result)
+		return result
+	},
+	read: (args: Args): unknown => {
+		const { flags, rest } = parse(args)
+		const [name] = rest
+		if (name === undefined || rest.length !== 1) throw new UsageError('read takes one statement, <path>#<ID> or an ID')
+		const at = name.lastIndexOf('#')
+		const hint = at > 0 ? dirname(resolve(name.slice(0, at))) : process.cwd()
+		const root = flags.has('root') ? resolve(one(flags, 'root')) : projectRoot(hint)
+		const result = guard(() => showStatement(root, name))
+		if (!result.found) throw new Failed(result)
 		return result
 	},
 	lint: (args: Args): unknown => {

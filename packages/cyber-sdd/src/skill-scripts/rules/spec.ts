@@ -10,6 +10,8 @@ main(() =>
 			'stale',
 			'validate',
 			'check-spec',
+			'create',
+			'read',
 			'ready',
 			'lint',
 			'statement',

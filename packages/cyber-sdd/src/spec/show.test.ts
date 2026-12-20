@@ -1,0 +1,111 @@
+import { spawnSync } from 'node:child_process'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { showStatement } from './show.js'
+
+let root: string
+const at = (path: string) => join(root, path)
+const put = (path: string, text: string) => {
+	mkdirSync(dirname(at(path)), { recursive: true })
+	writeFileSync(at(path), text)
+}
+const stmt = (id: string, ann = '') =>
+	`- ${id} (directed) text of ${id}.\n  <!-- ail id: ${id}${ann === '' ? '' : `; ${ann}`} -->\n`
+const spec = (records: string, ...items: string[]) =>
+	`---\n${records}metadata:\n  ail: "1.0"\n---\n\n# T\n\n${items.join('')}`
+const IMP = 'imports:\n  spec: ../.agents/spec/README.md\n'
+const DESIGN = '.agents/spec/README.md'
+const FN = 'src/a.spec.md'
+
+beforeEach(() => {
+	root = mkdtempSync(join(tmpdir(), 'show-'))
+	put('package.json', '{}\n')
+	put(DESIGN, spec('', stmt('R1'), stmt('R2', 'sdd.from: R1'), stmt('R3')))
+	put(FN, spec(IMP, stmt('E1', 'sdd.from: spec#R1; sdd.serves: spec#{R2, R3}'), stmt('E2', 'sdd.from: spec#R9, UC*')))
+})
+afterEach(() => rmSync(root, { recursive: true, force: true }))
+
+describe('read a statement and its references (spec-integrity UC19)', () => {
+	it('E1: a statement named by its path and ID is shown with its text, state, cites, and citers', () => {
+		const r = showStatement(root, `${at(FN)}#E1`, root)
+		expect(r).toMatchObject({
+			found: true,
+			id: 'E1',
+			file: FN,
+			state: 'directed',
+			text: 'text of E1.',
+			cites: [
+				{ list: 'sdd.from', item: 'spec#R1', resolved: [`${DESIGN}#R1`] },
+				{ list: 'sdd.serves', item: 'spec#{R2, R3}', resolved: [`${DESIGN}#R2`, `${DESIGN}#R3`] },
+			],
+			citers: [],
+		})
+		const d = showStatement(root, `${DESIGN}#R1`, root)
+		expect(d.found && d.citers).toEqual([
+			{ kind: 'statement', citer: 'R2', file: DESIGN, line: 10, list: 'sdd.from' },
+			{ kind: 'statement', citer: 'E1', file: FN, line: 10, list: 'sdd.from' },
+		])
+	})
+	it('E2: a bare ID that names one statement is read as its path and ID', () => {
+		expect(showStatement(root, 'E1', root)).toEqual(showStatement(root, `${at(FN)}#E1`, root))
+	})
+	it('E3: an ID that names no statement is said so, and no file is changed', () => {
+		const before = readFileSync(at(DESIGN), 'utf8')
+		expect(showStatement(root, 'R77', root)).toMatchObject({ found: false, candidates: [] })
+		expect(showStatement(root, `${DESIGN}#E1`, root)).toMatchObject({ found: false })
+		expect(showStatement(root, 'nowhere.md#R1', root)).toMatchObject({ found: false })
+		expect(readFileSync(at(DESIGN), 'utf8')).toBe(before)
+	})
+	it('E4: a bare ID that names several statements names each candidate and reads none', () => {
+		put('src/b.spec.md', spec('', stmt('E1')))
+		const r = showStatement(root, 'E1', root)
+		expect(r).toMatchObject({ found: false, candidates: [{ file: 'src/a.spec.md' }, { file: 'src/b.spec.md' }] })
+		expect(showStatement(root, `${at('src/b.spec.md')}#E1`, root)).toMatchObject({ found: true, file: 'src/b.spec.md' })
+	})
+	it('E5: a statement nothing cites is shown with an empty list of citers', () => {
+		const r = showStatement(root, 'E2', root)
+		expect(r).toMatchObject({ found: true, citers: [] })
+	})
+	it('E6: an item that does not resolve is shown as unresolved with its cause, and the read does not fail', () => {
+		const r = showStatement(root, 'E2', root)
+		expect(r.found && r.cites[0]).toMatchObject({ item: 'spec#R9' })
+		expect(r.found && r.cites[0]?.unresolved).toBeTruthy()
+	})
+	it('E7: a wildcard is shown as a placeholder, not as unresolved', () => {
+		const r = showStatement(root, 'E2', root)
+		expect(r.found && r.cites[1]).toEqual({ list: 'sdd.from', item: 'UC*', resolved: [], placeholder: true })
+	})
+	it('E8: a key and an ID are refused on the command line', () => {
+		const r = showStatement(root, 'spec#R1', root)
+		expect(r).toMatchObject({ found: false })
+		expect(!r.found && r.message).toContain('a key means nothing on the command line')
+	})
+	it('E9: a use case field bullet that cites the statement is listed among its citers by its field', () => {
+		put(
+			DESIGN,
+			spec(
+				'',
+				stmt('R1'),
+				'### UC1 (induced) — T (A1)\n<!-- ail id: UC1 -->\n\n- Success (induced) done as R1 says.\n  <!-- ail sdd.from: R1 -->\n',
+			),
+		)
+		const r = showStatement(root, 'R1', root)
+		expect(r.found && r.citers).toEqual([
+			{ kind: 'field', citer: 'Success', file: DESIGN, line: 13, list: 'sdd.from' },
+			{ kind: 'statement', citer: 'E1', file: FN, line: 10, list: 'sdd.from' },
+		])
+	})
+	it('E10: rules.mjs read gives the result of showStatement, exits 1 when the ID names none, and changes no file', () => {
+		const script = join(import.meta.dirname, '../../skills/spec-controller/scripts/rules.mjs')
+		const run = (...args: string[]) => spawnSync('node', [script, 'read', ...args], { cwd: root, encoding: 'utf8' })
+		const ok = run('E1')
+		expect(ok.status).toBe(0)
+		expect(JSON.parse(ok.stdout)).toEqual(JSON.parse(JSON.stringify(showStatement(root, 'E1', root))))
+		const none = run('R77')
+		expect(none.status).toBe(1)
+		expect(JSON.parse(none.stdout)).toMatchObject({ found: false })
+		expect(run().status).toBe(2)
+	})
+})

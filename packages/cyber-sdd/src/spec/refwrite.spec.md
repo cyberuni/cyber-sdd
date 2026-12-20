@@ -1,11 +1,10 @@
 ---
 implements:
-  - ../../.agents/spec/spec-integrity/README.md
+  spec-integrity: ../../.agents/spec/spec-integrity/README.md
 tests:
   - refwrite.test.ts
 imports:
   refwrite: ./refwrite.ts
-  spec-integrity: ../../.agents/spec/spec-integrity/README.md
 metadata:
   ail: "1.0"
 ---

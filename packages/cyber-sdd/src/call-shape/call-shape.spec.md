@@ -1,11 +1,9 @@
 ---
 implements:
-  - ../../.agents/spec/README.md
-  - ../../skills/skills.spec.md
+  project-spec: ../../.agents/spec/README.md
+  skills: ../../skills/skills.spec.md
 tests:
   - call-shape.test.ts
-imports:
-  project-spec: ../../.agents/spec/README.md
 metadata:
   ail: "1.0"
 ---

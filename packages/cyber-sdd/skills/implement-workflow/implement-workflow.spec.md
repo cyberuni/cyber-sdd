@@ -1,13 +1,11 @@
 ---
 implements:
-  - ../../.agents/spec/README.md
-  - ../../.agents/spec/implement/README.md
+  project-spec: ../../.agents/spec/README.md
+  implement: ../../.agents/spec/implement/README.md
 sources:
   cyber-sdd: https://github.com/cyberuni/cyber-sdd
 imports:
   implement-workflow: ./SKILL.md
-  project-spec: ../../.agents/spec/README.md
-  implement: ../../.agents/spec/implement/README.md
   read: ../../src/verdicts/read.spec.md
   spec-controller: ../spec-controller/spec-controller.spec.md
 metadata:

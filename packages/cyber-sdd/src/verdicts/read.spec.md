@@ -1,15 +1,12 @@
 ---
 implements:
-  - ../../.agents/spec/README.md
-  - ../../skills/code-controller/code-controller.spec.md
-  - ../../skills/implement-workflow/implement-workflow.spec.md
+  project-spec: ../../.agents/spec/README.md
+  code-controller: ../../skills/code-controller/code-controller.spec.md
+  implement-workflow: ../../skills/implement-workflow/implement-workflow.spec.md
 tests:
   - read.test.ts
 imports:
   read: ./read.ts
-  project-spec: ../../.agents/spec/README.md
-  code-controller: ../../skills/code-controller/code-controller.spec.md
-  implement-workflow: ../../skills/implement-workflow/implement-workflow.spec.md
   sdd: ../../skills/sdd/sdd.spec.md
 metadata:
   ail: "1.0"

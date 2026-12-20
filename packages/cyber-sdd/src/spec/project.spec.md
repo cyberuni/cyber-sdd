@@ -1,10 +1,9 @@
 ---
 implements:
-  - ../../.agents/spec/spec-integrity/README.md
+  spec-integrity: ../../.agents/spec/spec-integrity/README.md
 tests:
   - project.test.ts
 imports:
-  spec-integrity: ../../.agents/spec/spec-integrity/README.md
   rules: ../skill-scripts/rules.ts
   project: ./project.ts
   update: ./update.ts

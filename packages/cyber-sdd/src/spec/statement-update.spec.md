@@ -1,10 +1,9 @@
 ---
 implements:
-  - ../../.agents/spec/spec-integrity/README.md
+  spec-integrity: ../../.agents/spec/spec-integrity/README.md
 tests:
   - statement-update.test.ts
 imports:
-  spec-integrity: ../../.agents/spec/spec-integrity/README.md
   statement-update: ./statement-update.ts
 metadata:
   ail: "1.0"

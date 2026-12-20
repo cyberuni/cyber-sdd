@@ -1,13 +1,12 @@
 ---
 implements:
-  - ../../.agents/spec/README.md
-  - ../../skills/spec-controller/spec-controller.spec.md
+  project-spec: ../../.agents/spec/README.md
+  spec-controller: ../../skills/spec-controller/spec-controller.spec.md
 tests:
   - migrate.test.ts
 sources:
   cyber-sdd: https://github.com/cyberuni/cyber-sdd
 imports:
-  project-spec: ../../.agents/spec/README.md
   statement: ./statement.spec.md
   record: ./record.spec.md
   migrate: ./migrate.ts

@@ -1,7 +1,7 @@
 ---
 implements:
-  - ../../.agents/spec/README.md
-  - ../../skills/spec-controller/spec-controller.spec.md
+  project-spec: ../../.agents/spec/README.md
+  spec-controller: ../../skills/spec-controller/spec-controller.spec.md
 tests:
   - statement.test.ts
 sources:
@@ -9,7 +9,6 @@ sources:
   cyber-agentkit: https://github.com/cyber-uni/cyber-agentkit
 imports:
   statement: ./statement.ts
-  project-spec: ../../.agents/spec/README.md
 metadata:
   ail: "1.0"
 ---

@@ -1,13 +1,12 @@
 ---
 implements:
-  - ../../.agents/spec/README.md
+  project-spec: ../../.agents/spec/README.md
 tests:
   - trace.test.ts
 sources:
   cyber-sdd: https://github.com/cyberuni/cyber-sdd
 imports:
   trace: ./trace.ts
-  project-spec: ../../.agents/spec/README.md
   select: ./select.ts
   check: ./check.spec.md
 metadata:

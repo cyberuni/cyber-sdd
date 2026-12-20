@@ -1,13 +1,11 @@
 ---
 implements:
-  - ../../.agents/spec/README.md
-  - ../../.agents/spec/spec/README.md
+  project-spec: ../../.agents/spec/README.md
+  spec: ../../.agents/spec/spec/README.md
 sources:
   cyber-sdd: https://github.com/cyberuni/cyber-sdd
 imports:
   spec-controller: ./SKILL.md
-  project-spec: ../../.agents/spec/README.md
-  spec: ../../.agents/spec/spec/README.md
   migrate: ../../src/spec/migrate.spec.md
   sdd: ../sdd/sdd.spec.md
 metadata:

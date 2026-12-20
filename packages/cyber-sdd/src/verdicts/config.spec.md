@@ -1,13 +1,12 @@
 ---
 implements:
-  - ../../.agents/spec/README.md
-  - ../../.agents/spec/config/README.md
+  project-spec: ../../.agents/spec/README.md
+  config-2: ../../.agents/spec/config/README.md
 tests:
   - config.test.ts
 imports:
   config: ./config.ts
   rules: ../skill-scripts/rules.ts
-  project-spec: ../../.agents/spec/README.md
 metadata:
   ail: "1.0"
 ---

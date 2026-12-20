@@ -1,14 +1,13 @@
 ---
 implements:
-  - ../../.agents/spec/README.md
-  - ../../skills/spec-controller/spec-controller.spec.md
+  project-spec: ../../.agents/spec/README.md
+  spec-controller: ../../skills/spec-controller/spec-controller.spec.md
 tests:
   - legacy.test.ts
 sources:
   cyber-sdd: https://github.com/cyberuni/cyber-sdd
 imports:
   legacy: ./legacy.ts
-  project-spec: ../../.agents/spec/README.md
 metadata:
   ail: "1.0"
 ---

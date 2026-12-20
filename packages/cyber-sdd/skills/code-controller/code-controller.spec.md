@@ -1,14 +1,12 @@
 ---
 implements:
-  - ../../.agents/spec/README.md
-  - ../../.agents/spec/code/README.md
+  project-spec: ../../.agents/spec/README.md
+  code: ../../.agents/spec/code/README.md
 sources:
   cyber-sdd: https://github.com/cyberuni/cyber-sdd
 imports:
   code-controller: ./SKILL.md
-  project-spec: ../../.agents/spec/README.md
   derive-tests: ./references/derive-tests.md
-  code: ../../.agents/spec/code/README.md
   implement-workflow: ../implement-workflow/implement-workflow.spec.md
   select: ../../src/realization/select.spec.md
   0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates: https://github.com/cyberuni/cyber-sdd/blob/main/docs/adr/0038-sdd-v2-absorbs-sdd-v1-by-porting-the-loop-and-gates.md

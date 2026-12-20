@@ -1,14 +1,13 @@
 ---
 implements:
-  - ../../.agents/spec/README.md
-  - ../../skills/spec-controller/spec-controller.spec.md
+  project-spec: ../../.agents/spec/README.md
+  spec-controller: ../../skills/spec-controller/spec-controller.spec.md
 tests:
   - resolve.test.ts
 sources:
   cyber-sdd: https://github.com/cyberuni/cyber-sdd
 imports:
   resolve: ./resolve.ts
-  project-spec: ../../.agents/spec/README.md
   spec-integrity: ../../.agents/spec/spec-integrity/README.md
 metadata:
   ail: "1.0"

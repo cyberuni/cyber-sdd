@@ -1,14 +1,12 @@
 ---
 implements:
-  - ../../.agents/spec/README.md
-  - ../../skills/code-controller/code-controller.spec.md
+  project-spec: ../../.agents/spec/README.md
+  code-controller: ../../skills/code-controller/code-controller.spec.md
 tests:
   - verdicts.test.ts
   - ../skill-scripts/rules.test.ts
 imports:
   verdicts: ./verdicts.ts
-  project-spec: ../../.agents/spec/README.md
-  code-controller: ../../skills/code-controller/code-controller.spec.md
 metadata:
   ail: "1.0"
 ---

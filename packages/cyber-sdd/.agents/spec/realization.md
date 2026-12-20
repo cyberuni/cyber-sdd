@@ -1,6 +1,6 @@
 ---
 implements:
-  spec: ./README.md
+  project-spec: ./README.md
 imports:
   sdd: ../../skills/sdd/SKILL.md
   validate: ../../src/spec/validate.ts

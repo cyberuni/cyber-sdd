@@ -1,6 +1,6 @@
 ---
 implements:
-  - ../../.agents/spec/spec-integrity/README.md
+  spec-integrity: ../../.agents/spec/spec-integrity/README.md
 tests:
   - reference.test.ts
 imports:

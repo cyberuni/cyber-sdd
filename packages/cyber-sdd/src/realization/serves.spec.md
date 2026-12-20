@@ -1,13 +1,12 @@
 ---
 implements:
-  - ../../.agents/spec/README.md
-  - ../../skills/code-controller/code-controller.spec.md
+  project-spec: ../../.agents/spec/README.md
+  code-controller: ../../skills/code-controller/code-controller.spec.md
 tests:
   - serves.test.ts
 imports:
   serves: ./serves.ts
   select: ./select.spec.md
-  code-controller: ../../skills/code-controller/code-controller.spec.md
 metadata:
   ail: "1.0"
 ---

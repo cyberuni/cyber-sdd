@@ -284,6 +284,34 @@ export function withRemovalMark(
 	})
 }
 
+/**
+ * The text with records written as lists (the form before the keyed one, R446) written as keyed records, in place: the
+ * entry of each list item is the key `keys` gives it, and the `imports:` entries named in `drop` are removed (the file
+ * is declared once, R504), the record too when it holds none after.
+ */
+export function keyLists(
+	text: string,
+	keys: Partial<Record<RecordName, { reference: string; key: string }[]>>,
+	drop: string[] = [],
+): { ok: true; text: string } | { ok: false; message: string } {
+	return editFront(text, (doc) => {
+		for (const record of ['implements', 'imports', 'sources'] as const) {
+			const entries = keys[record]
+			if (entries === undefined) continue
+			if (!isSeq(doc.get(record, true))) return `its \`${record}:\` is not written as a list`
+			const map = new YAMLMap()
+			for (const e of entries) map.set(e.key, e.reference)
+			doc.set(record, map)
+		}
+		const imports = doc.get('imports', true)
+		if (isMap(imports) && drop.length > 0) {
+			for (const key of drop) imports.delete(key)
+			if (imports.items.length === 0) doc.delete('imports')
+		}
+		return undefined
+	})
+}
+
 /** Gives one entry of a record of the front matter a new key, in its place (R465). */
 export function renameEntry(
 	text: string,

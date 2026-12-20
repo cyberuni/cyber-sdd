@@ -1,13 +1,11 @@
 ---
 implements:
-  - ../../.agents/spec/README.md
-  - ../../skills/implement-workflow/implement-workflow.spec.md
+  project-spec: ../../.agents/spec/README.md
+  implement-workflow: ../../skills/implement-workflow/implement-workflow.spec.md
 tests:
   - compare.test.ts
 imports:
   compare: ./compare.ts
-  implement-workflow: ../../skills/implement-workflow/implement-workflow.spec.md
-  project-spec: ../../.agents/spec/README.md
 metadata:
   ail: "1.0"
 ---

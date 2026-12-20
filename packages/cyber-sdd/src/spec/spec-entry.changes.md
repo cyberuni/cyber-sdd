@@ -147,3 +147,7 @@ Source: spec-integrity R342 (in the states the design spec holds them), unit 7f 
 Source: spec-integrity R496 (induced, UC27.11), unit 7k of its build: the cross-cutting parts of a spec file's removal mark that unit 7j left. Induced from `src/spec/write.ts, through src/spec/spec-entry.ts`, with its test `E24`.
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/spec-entry.spec.md): sdd.from spec-integrity#R496 was gathered into spec-integrity#{R496, UC27.11}; sdd.from spec-integrity#UC27.11 was gathered into spec-integrity#{R496, UC27.11}.
+
+## E25
+
+Source: spec-integrity unit 8e (R446, R498, R504), the records the migration left as lists: 52 functional specs. Induced from `src/spec/spec-entry.ts` (`entry key`), with its test `E25`.

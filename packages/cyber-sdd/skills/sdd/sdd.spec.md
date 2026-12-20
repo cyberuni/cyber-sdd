@@ -1,19 +1,16 @@
 ---
 implements:
-  - ../../.agents/spec/README.md
-  - ../../.agents/spec/sdd/README.md
-  - ../../.agents/spec/session/README.md
+  project-spec: ../../.agents/spec/README.md
+  sdd-2: ../../.agents/spec/sdd/README.md
+  session: ../../.agents/spec/session/README.md
 sources:
   cyber-sdd: https://github.com/cyberuni/cyber-sdd
 imports:
   sdd: ./SKILL.md
   references: ./references/spec.md
-  project-spec: ../../.agents/spec/README.md
   code: ../implement-workflow/references/code.md
-  sdd-2: ../../.agents/spec/sdd/README.md
   implement-workflow: ../implement-workflow/implement-workflow.spec.md
   sdd-3: ./sdd.spec.md
-  session: ../../.agents/spec/session/README.md
 metadata:
   ail: "1.0"
 ---

@@ -138,6 +138,8 @@ Record before 2026-12-18: (induced, from mapping.md R41)
 
 Record before 2026-12-18: (induced, from parent R188)
 
+The key parent was changed through the command to project-spec (.agents/spec/session/realization.md): sdd.from parent#R188 became project-spec#R188.
+
 ## R41.3
 
 Record before 2026-12-18: (induced, from src/sdd/save-facts.ts saveFacts)
@@ -170,6 +172,8 @@ Record before 2026-12-18: (induced, from mapping.md R45)
 
 Record before 2026-12-18: (induced, from parent R188)
 
+The key parent was changed through the command to project-spec (.agents/spec/session/realization.md): sdd.from parent#R188 became project-spec#R188.
+
 ## R46.1
 
 Record before 2026-12-18: (induced, from mapping.md R46)
@@ -181,6 +185,8 @@ Record before 2026-12-18: (induced, from mapping.md R47)
 ## R47.2
 
 Record before 2026-12-18: (induced, from parent R188)
+
+The key parent was changed through the command to project-spec (.agents/spec/session/realization.md): sdd.from parent#R188 became project-spec#R188.
 
 ## R47.3
 
@@ -207,6 +213,8 @@ Record before 2026-12-18: (induced, from mapping.md R51)
 ## R51.2
 
 Record before 2026-12-18: (induced, from parent R188)
+
+The key parent was changed through the command to project-spec (.agents/spec/session/realization.md): sdd.from parent#R188 became project-spec#R188.
 
 ## R51.3
 

@@ -1,16 +1,13 @@
 ---
 implements:
-  - ../../.agents/spec/README.md
-  - ../../skills/code-controller/code-controller.spec.md
-  - ../../skills/spec-controller/spec-controller.spec.md
+  project-spec: ../../.agents/spec/README.md
+  code-controller: ../../skills/code-controller/code-controller.spec.md
+  spec-controller: ../../skills/spec-controller/spec-controller.spec.md
 tests:
   - record.test.ts
 imports:
   record: ./record.ts
-  project-spec: ../../.agents/spec/README.md
-  code-controller: ../../skills/code-controller/code-controller.spec.md
   controller: ../../skills/spec-controller/references/controller.md
-  spec-controller: ../../skills/spec-controller/spec-controller.spec.md
   hash: ./hash.spec.md
   code-controller-2: ../../skills/code-controller/SKILL.md
 metadata:

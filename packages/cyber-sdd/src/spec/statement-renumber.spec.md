@@ -1,10 +1,9 @@
 ---
 implements:
-  - ../../.agents/spec/spec-integrity/README.md
+  spec-integrity: ../../.agents/spec/spec-integrity/README.md
 tests:
   - statement-renumber.test.ts
 imports:
-  spec-integrity: ../../.agents/spec/spec-integrity/README.md
   statement-renumber: ./statement-renumber.ts
 metadata:
   ail: "1.0"

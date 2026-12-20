@@ -1,7 +1,7 @@
 ---
 implements:
-  - ../../.agents/spec/README.md
-  - ../../skills/code-controller/code-controller.spec.md
+  project-spec: ../../.agents/spec/README.md
+  code-controller: ../../skills/code-controller/code-controller.spec.md
 tests:
   - parse-graph.test.ts
   - coverage.test.ts
@@ -9,7 +9,6 @@ tests:
 imports:
   coverage: ./coverage.ts
   parse-graph: ./parse-graph.ts
-  project-spec: ../../.agents/spec/README.md
   piece-spec-test: ./piece-spec.test.ts
   uncovered-edges: ./uncovered-edges.ts
 metadata:

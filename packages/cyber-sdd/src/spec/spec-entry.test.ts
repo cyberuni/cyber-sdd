@@ -336,6 +336,48 @@ describe('a design spec’s realization (UC32.11, R515)', () => {
 	})
 })
 
+describe('key the records written as lists (R446, R498, R504)', () => {
+	it('E25: records written as lists are keyed with derived keys, a file `imports:` declares keeps its key there and its imports: entry goes, and a keyed file is refused', () => {
+		put(
+			A,
+			spec(
+				'implements:\n  - ../.agents/spec/spec.md\n  - ./lib.spec.md\nimports:\n  root: ../.agents/spec/spec.md\n  other: ./other.spec.md\n',
+				stmt('E1', 'sdd.from: root#R1, other#E1'),
+			),
+		)
+		const r = done({ action: 'key' })
+		expect(r.keyed).toEqual([
+			{ record: 'implements', key: 'root', reference: '../.agents/spec/spec.md', adopted: true },
+			{ record: 'implements', key: 'lib', reference: './lib.spec.md', adopted: false },
+		])
+		expect(front(A)).toBe(
+			'implements:\n  root: ../.agents/spec/spec.md\n  lib: ./lib.spec.md\nimports:\n  other: ./other.spec.md\nmetadata:\n  ail: "1.0"',
+		)
+		valid()
+		// With no imports: entry for the file the keys are derived (the root design spec is project-spec, R498), and imports: goes when it is empty.
+		put(B, spec('implements:\n  - ../.agents/spec/spec.md\nimports:\n  - ./other.spec.md\n', stmt('E1')))
+		expect(done({ action: 'key' }, B).keyed?.map((k) => k.key)).toEqual(['project-spec', 'other'])
+		expect(front(B)).toContain(
+			'implements:\n  project-spec: ../.agents/spec/spec.md\nimports:\n  other: ./other.spec.md',
+		)
+		valid()
+		const again = refused({ action: 'key' }, B)
+		expect(again.reason).toBe('unchanged')
+		const exec = (...args: string[]) =>
+			spawnSync(
+				'node',
+				[join(import.meta.dirname, '../../skills/spec-controller/scripts/rules.mjs'), 'entry', ...args],
+				{
+					cwd: root,
+					encoding: 'utf8',
+				},
+			)
+		put(B, spec('implements:\n  - ../.agents/spec/spec.md\n', stmt('E1')))
+		expect(JSON.parse(exec('key', B).stdout)).toMatchObject({ done: true, action: 'key', key: 'project-spec' })
+		expect(exec('key', B, 'extra').status).toBe(2)
+	})
+})
+
 describe('refuse or fail a write (UC32.6, UC32.7, R320, R364, R391)', () => {
 	it('E19: a file the change writes that another writer changed between the command’s read and its write stops the write, which names the file and writes none', () => {
 		const edited = `${A_TEXT}\nedited by another writer\n`

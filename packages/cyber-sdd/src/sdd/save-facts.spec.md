@@ -1,15 +1,12 @@
 ---
 implements:
-  - ../../.agents/spec/README.md
-  - ../../.agents/spec/session/README.md
-  - ../../skills/sdd/sdd.spec.md
+  project-spec: ../../.agents/spec/README.md
+  session: ../../.agents/spec/session/README.md
+  sdd: ../../skills/sdd/sdd.spec.md
 tests:
   - save-facts.test.ts
 imports:
   save-facts: ./save-facts.ts
-  sdd: ../../skills/sdd/sdd.spec.md
-  session: ../../.agents/spec/session/README.md
-  project-spec: ../../.agents/spec/README.md
   read: ../verdicts/read.spec.md
   resume: ../../skills/sdd/references/resume.md
 metadata:

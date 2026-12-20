@@ -1,7 +1,7 @@
 ---
 implements:
-  - ../../.agents/spec/README.md
-  - ../../skills/code-controller/code-controller.spec.md
+  project-spec: ../../.agents/spec/README.md
+  code-controller: ../../skills/code-controller/code-controller.spec.md
 tests:
   - parse.test.ts
   - select.test.ts
@@ -10,8 +10,6 @@ sources:
   cyber-sdd: https://github.com/cyberuni/cyber-sdd
 imports:
   select: ./select.ts
-  project-spec: ../../.agents/spec/README.md
-  code-controller: ../../skills/code-controller/code-controller.spec.md
 metadata:
   ail: "1.0"
 ---

@@ -1,6 +1,6 @@
 ---
 implements:
-  spec: ./README.md
+  spec-integrity: ./README.md
 metadata:
   ail: "1.0"
 ---

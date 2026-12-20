@@ -1,14 +1,12 @@
 ---
 implements:
-  - ../../.agents/spec/README.md
-  - ../../skills/sdd/sdd.spec.md
+  project-spec: ../../.agents/spec/README.md
+  sdd: ../../skills/sdd/sdd.spec.md
 tests:
   - changes.test.ts
 imports:
   changes: ./changes.ts
   update: ../../skills/sdd/references/update.md
-  sdd: ../../skills/sdd/sdd.spec.md
-  project-spec: ../../.agents/spec/README.md
 metadata:
   ail: "1.0"
 ---

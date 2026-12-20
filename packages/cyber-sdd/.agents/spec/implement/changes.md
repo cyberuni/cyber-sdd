@@ -100,11 +100,15 @@ Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by 
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md; imports entry sdd.
 
+The key parent was changed through the command to project-spec (.agents/spec/implement/realization.md): sdd.from parent#R227 became project-spec#R227.
+
 ## R100.2
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
+
+The key parent was changed through the command to project-spec (.agents/spec/implement/realization.md): sdd.from parent#R227 became project-spec#R227.
 
 ## R101.1
 
@@ -120,11 +124,15 @@ Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by 
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
 
+The key parent was changed through the command to project-spec (.agents/spec/implement/realization.md): sdd.from parent#R227 became project-spec#R227.
+
 ## R102.1
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; removed sdd.from skills/sdd/SKILL.md.
+
+The key parent was changed through the command to project-spec (.agents/spec/implement/realization.md): sdd.from parent#R227 became project-spec#R227.
 
 ## R102.2
 

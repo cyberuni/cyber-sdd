@@ -1,8 +1,8 @@
 ---
 implements:
-  spec: ./README.md
+  implement: ./README.md
 imports:
-  parent: ../README.md
+  project-spec: ../README.md
   sdd: ../../../skills/sdd/SKILL.md
   verdicts: ../../../src/verdicts/verdicts.ts
   select: ../../../src/realization/select.ts
@@ -36,9 +36,9 @@ Every design criterion of the implement spec has a collaboration graph below, so
 ## R100
 
 - R100.1 (induced) sdd -> implement: [implement UC10](../../../skills/implement-workflow/implement-workflow.spec.md#uc10--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement-workflow cases `create-oracle-finding`.
-  <!-- ail id: R100.1; sdd.from: parent#R227, sdd -->
+  <!-- ail id: R100.1; sdd.from: project-spec#R227, sdd -->
 - R100.2 (induced) sdd -> implement: [implement UC10](../../../skills/implement-workflow/implement-workflow.spec.md#uc10--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement-workflow cases `update-oracle-settled`.
-  <!-- ail id: R100.2; sdd.from: parent#R227, sdd -->
+  <!-- ail id: R100.2; sdd.from: project-spec#R227, sdd -->
 
 ## R101
 
@@ -47,12 +47,12 @@ Every design criterion of the implement spec has a collaboration graph below, so
 - R101.2 (induced) implement -> code: [code UC4](../../../skills/code-controller/code-controller.spec.md#uc4--reconcile-changed-code-into-statements-a1). Tests: code-controller cases `reconcile-architecture`.
   <!-- ail id: R101.2; sdd.from: R101 -->
 - R101.3 (induced) sdd -> implement: [implement UC10](../../../skills/implement-workflow/implement-workflow.spec.md#uc10--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement-workflow cases `update-mapped-design`.
-  <!-- ail id: R101.3; sdd.from: parent#R227, sdd -->
+  <!-- ail id: R101.3; sdd.from: project-spec#R227, sdd -->
 
 ## R102
 
 - R102.1 (induced) sdd -> implement: [implement UC10](../../../skills/implement-workflow/implement-workflow.spec.md#uc10--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement-workflow cases `update-oracle-settled`.
-  <!-- ail id: R102.1; sdd.from: parent#R227, sdd -->
+  <!-- ail id: R102.1; sdd.from: project-spec#R227, sdd -->
 - R102.2 (induced) implement -> code: [code UC5](../../../skills/code-controller/code-controller.spec.md#uc5--decide-the-criterias-verdicts-a1). Tests: code-controller cases `gate-known-failing`, `gate-own-failure`, `gate-no-base-untouched`, `gate-no-base-touched`, `gate-eval-base-reuse`.
   <!-- ail id: R102.2; sdd.from: R102 -->
 - R102.3 (induced) code -> script `src/verdicts`: [verdicts UC2](../../../src/verdicts/verdicts.spec.md#uc2--decide-whether-a-set-of-verdicts-passes-the-gate-a1-a2). Tests: vitest tests `src/verdicts/verdicts.test.ts#E5`, `src/verdicts/verdicts.test.ts#E6`.

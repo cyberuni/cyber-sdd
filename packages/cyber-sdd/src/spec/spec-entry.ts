@@ -7,6 +7,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { basename, dirname, join, resolve } from 'node:path'
+import { parse as parseYaml } from 'yaml'
 import { esc, headingOf, itemThroughKey, keyCitersOf, keyTestCitesOf } from './citers.js'
 import { type CommitReason, commitEdits } from './commit.js'
 import { recordFileOf } from './create.js'
@@ -15,7 +16,7 @@ import { namesParent } from './integrity.js'
 import { isDesignName, read, specFile } from './markdown.js'
 import { withParagraph } from './paragraph.js'
 import { readProject } from './reading.js'
-import { addEntry, deriveKey, isUrl, type RecordName, removeEntry, renameEntry } from './refwrite.js'
+import { addEntry, deriveKey, isUrl, keyLists, type RecordName, removeEntry, renameEntry } from './refwrite.js'
 import { specFiles } from './resolve.js'
 import { rewriteCite } from './rewrite-cites.js'
 import type { Edit, WriteOptions } from './write.js'
@@ -31,6 +32,8 @@ export type EntryChange =
 	| { action: 'rekey'; key: string; newKey: string }
 	/** Moves an entry from `implements:` to `imports:` or back, whichever holds it. */
 	| { action: 'move'; key: string }
+	/** Writes each record that is a list (the form before the keyed one) as a keyed record, with the keys R498 derives (R446, R498, R504). */
+	| { action: 'key' }
 
 export type EntryInput = EntryChange & {
 	/** The spec file, or the folder of a design spec; a path read from `cwd`. */
@@ -74,6 +77,8 @@ export type EntryChanged =
 			reference: string
 			/** Whether the command derived the key (R498). */
 			derived?: boolean
+			/** For `key`: each entry written, its key and whether the key was the one an `imports:` entry for the file held already (that entry is dropped, R504). */
+			keyed?: { record: RecordName; key: string; reference: string; adopted: boolean }[]
 			/** The items the command rewrote to the new key. */
 			rewritten: { file: string; line: number; list: string; from: string; to: string }[]
 			files: string[]
@@ -143,6 +148,7 @@ export function changeEntry(root: string, input: EntryInput, options: WriteOptio
 	let from: RecordName | undefined
 	let reference: string
 	let derived: boolean | undefined
+	let keyed: Extract<EntryChanged, { done: true }>['keyed']
 	const edits: Edit[] = []
 	const rewritten: Extract<EntryChanged, { done: true }>['rewritten'] = []
 
@@ -338,7 +344,49 @@ export function changeEntry(root: string, input: EntryInput, options: WriteOptio
 		for (const [file, text] of records)
 			if (text !== undefined)
 				edits.push({ path: file, before: existsSync(file) ? readFileSync(file, 'utf8') : undefined, after: text })
-	} else return refuse('usage', 'the change is add, remove, rekey, or move, so nothing was written')
+	} else if (input.action === 'key') {
+		let data: unknown
+		try {
+			data = parseYaml(read(before).front ?? '')
+		} catch {
+			data = undefined
+		}
+		const listed = RECORDS.filter((r) => Array.isArray((data as Record<string, unknown> | null)?.[r]))
+		if (listed.length === 0)
+			return refuse('unchanged', `${rel} holds no record written as a list, so nothing was changed`, { item: rel })
+		const keys: Partial<Record<RecordName, { reference: string; key: string }[]>> = {}
+		const names = new Set(taken)
+		const drop: string[] = []
+		keyed = []
+		for (const r of listed) {
+			const items = (data as Record<string, unknown[]>)[r] as unknown[]
+			const out: { reference: string; key: string }[] = []
+			for (const item of items) {
+				if (typeof item !== 'string' || !oneLine(item))
+					return refuse('form', `${rel}: an entry of \`${r}:\` is no reference, so nothing was written`, {
+						item: String(item),
+					})
+				const ref = item.trim()
+				const same = (other: string): boolean =>
+					isUrl(ref) || isUrl(other) ? ref === other : targetOf(ref) === targetOf(other)
+				// R504: a file `imports:` declares already keeps its key in `implements:`, and its `imports:` entry goes.
+				const held =
+					r === 'implements' ? [...entries.imports].find(([k, other]) => !drop.includes(k) && same(other)) : undefined
+				const k = held?.[0] ?? deriveKey(isUrl(ref) ? { url: ref } : { file: targetOf(ref), root: base }, names)
+				names.add(k)
+				if (held) drop.push(k)
+				out.push({ reference: ref, key: k })
+				keyed.push({ record: r, key: k, reference: ref, adopted: held !== undefined })
+			}
+			keys[r] = out
+		}
+		const next = keyLists(before, keys, drop)
+		if (!next.ok) return refuse('form', `${rel}: ${next.message}, so nothing was written`)
+		after = next.text
+		key = keyed.map((e) => e.key).join(', ')
+		record = listed[0] as RecordName
+		reference = (keyed[0] as { reference: string }).reference
+	} else return refuse('usage', 'the change is add, remove, rekey, move, or key, so nothing was written')
 
 	edits.unshift({ path: abs, before, after })
 	const w = commitEdits(base, edits, options)
@@ -356,6 +404,7 @@ export function changeEntry(root: string, input: EntryInput, options: WriteOptio
 		...(from !== undefined ? { from } : {}),
 		reference,
 		...(derived !== undefined ? { derived } : {}),
+		...(keyed !== undefined ? { keyed } : {}),
 		rewritten,
 		files: w.files,
 		registry: w.registry,

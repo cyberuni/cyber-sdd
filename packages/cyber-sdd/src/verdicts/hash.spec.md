@@ -1,7 +1,7 @@
 ---
 implements:
-  - ../../.agents/spec/README.md
-  - ../../skills/code-controller/code-controller.spec.md
+  project-spec: ../../.agents/spec/README.md
+  code-controller: ../../skills/code-controller/code-controller.spec.md
 tests:
   - hash.test.ts
   - ../skill-scripts/rules.test.ts
@@ -9,8 +9,6 @@ sources:
   cyber-sdd: https://github.com/cyberuni/cyber-sdd
 imports:
   hash: ./hash.ts
-  project-spec: ../../.agents/spec/README.md
-  code-controller: ../../skills/code-controller/code-controller.spec.md
 metadata:
   ail: "1.0"
 ---

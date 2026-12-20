@@ -1,17 +1,15 @@
 ---
 implements:
-  - ../.agents/spec/README.md
-  - ../.agents/spec/sdd/README.md
-  - ../.agents/spec/implement/README.md
-  - ../.agents/spec/session/README.md
-  - ../.agents/spec/spec/README.md
-  - ../.agents/spec/code/README.md
-  - ../.agents/spec/steer/README.md
-  - ../.agents/spec/hone/README.md
-  - ../.agents/spec/init/README.md
-  - ../.agents/spec/config/README.md
-imports:
   project-spec: ../.agents/spec/README.md
+  sdd: ../.agents/spec/sdd/README.md
+  implement: ../.agents/spec/implement/README.md
+  session: ../.agents/spec/session/README.md
+  spec: ../.agents/spec/spec/README.md
+  code: ../.agents/spec/code/README.md
+  steer: ../.agents/spec/steer/README.md
+  hone: ../.agents/spec/hone/README.md
+  init: ../.agents/spec/init/README.md
+  config: ../.agents/spec/config/README.md
 metadata:
   ail: "1.0"
 ---

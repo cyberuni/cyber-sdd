@@ -1,14 +1,12 @@
 ---
 implements:
-  - ../../.agents/spec/README.md
-  - ../../skills/implement-workflow/implement-workflow.spec.md
-  - ../../skills/code-controller/code-controller.spec.md
+  project-spec: ../../.agents/spec/README.md
+  implement-workflow: ../../skills/implement-workflow/implement-workflow.spec.md
+  code-controller: ../../skills/code-controller/code-controller.spec.md
 tests:
   - leftovers.test.ts
 imports:
   leftovers: ./leftovers.ts
-  implement-workflow: ../../skills/implement-workflow/implement-workflow.spec.md
-  project-spec: ../../.agents/spec/README.md
 metadata:
   ail: "1.0"
 ---

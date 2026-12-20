@@ -1,13 +1,11 @@
 ---
 implements:
-  - ../../.agents/spec/README.md
-  - ../../skills/code-controller/code-controller.spec.md
+  project-spec: ../../.agents/spec/README.md
+  code-controller: ../../skills/code-controller/code-controller.spec.md
 tests:
   - check.test.ts
 imports:
   check: ./check.ts
-  code-controller: ../../skills/code-controller/code-controller.spec.md
-  project-spec: ../../.agents/spec/README.md
   select: ./select.spec.md
   citations-test: ./citations.test.ts
   code-controller-2: ../../skills/code-controller/SKILL.md

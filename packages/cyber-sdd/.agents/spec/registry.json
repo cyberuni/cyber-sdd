@@ -322,7 +322,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "parent#R227",
+							"item": "project-spec#R227",
 							"resolved": [
 								".agents/spec/README.md#R227"
 							]
@@ -338,7 +338,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "parent#R227",
+							"item": "project-spec#R227",
 							"resolved": [
 								".agents/spec/README.md#R227"
 							]
@@ -376,7 +376,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "parent#R227",
+							"item": "project-spec#R227",
 							"resolved": [
 								".agents/spec/README.md#R227"
 							]
@@ -392,7 +392,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "parent#R227",
+							"item": "project-spec#R227",
 							"resolved": [
 								".agents/spec/README.md#R227"
 							]
@@ -10732,7 +10732,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "parent#R188",
+							"item": "project-spec#R188",
 							"resolved": [
 								".agents/spec/README.md#R188"
 							]
@@ -10805,7 +10805,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "parent#R188",
+							"item": "project-spec#R188",
 							"resolved": [
 								".agents/spec/README.md#R188"
 							]
@@ -10838,7 +10838,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "parent#R188",
+							"item": "project-spec#R188",
 							"resolved": [
 								".agents/spec/README.md#R188"
 							]
@@ -10902,7 +10902,7 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "parent#R188",
+							"item": "project-spec#R188",
 							"resolved": [
 								".agents/spec/README.md#R188"
 							]
@@ -44506,6 +44506,19 @@
 							"resolved": [
 								".agents/spec/spec-integrity/README.md#R496",
 								".agents/spec/spec-integrity/README.md#UC27.11"
+							]
+						}
+					]
+				},
+				"E25": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#{R446, R498, R504}",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R446",
+								".agents/spec/spec-integrity/README.md#R498",
+								".agents/spec/spec-integrity/README.md#R504"
 							]
 						}
 					]

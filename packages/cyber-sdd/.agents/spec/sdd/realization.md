@@ -1,8 +1,8 @@
 ---
 implements:
-  spec: ./README.md
+  sdd-2: ./README.md
 imports:
-  parent: ../README.md
+  project-spec: ../README.md
   sdd: ../../../skills/sdd/SKILL.md
   evals: ../../../skills/sdd/evals/evals.yaml
 metadata:

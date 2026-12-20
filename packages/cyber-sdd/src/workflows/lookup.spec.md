@@ -1,12 +1,11 @@
 ---
 implements:
-  - ../../.agents/spec/README.md
-  - ../../skills/sdd/sdd.spec.md
+  project-spec: ../../.agents/spec/README.md
+  sdd: ../../skills/sdd/sdd.spec.md
 tests:
   - lookup.test.ts
 imports:
   lookup: ./lookup.ts
-  project-spec: ../../.agents/spec/README.md
 metadata:
   ail: "1.0"
 ---

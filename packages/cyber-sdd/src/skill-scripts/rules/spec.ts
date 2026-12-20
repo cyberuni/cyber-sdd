@@ -19,6 +19,7 @@ main(() =>
 			'entry',
 			'move',
 			'move-statement',
+			'remove-spec',
 			'format',
 			'ready',
 			'lint',

@@ -22,7 +22,7 @@ import {
 	verdictsOf,
 } from './citers.js'
 import { commitEdits } from './commit.js'
-import { recordFileOf } from './create.js'
+import { reasonProblem, recordFileOf } from './create.js'
 import { readEntries } from './entries.js'
 import { type Atom, atomOf, declaredOf, itemOf, render } from './list-items.js'
 import { locate } from './locate.js'
@@ -129,16 +129,6 @@ const refuse = (reason: Reason, message: string, more: Partial<Extract<Removed, 
 })
 
 const LISTS = ['from', 'serves'] as const
-
-/** A reason the command writes into an annotation: free text, never empty, never holding `;` or `-->` (R406). */
-const reasonProblem = (reason: string): string | undefined =>
-	reason.trim() === ''
-		? 'the reason is empty'
-		: reason.includes(';') || reason.includes('-->')
-			? 'the reason holds `;` or `-->`'
-			: /[\r\n]/.test(reason)
-				? 'the reason is one line'
-				: undefined
 
 /** Removes a statement and repairs its citers, or marks it, or keeps it, or refuses and writes nothing (UC21). */
 export function removeStatement(root: string, input: RemoveInput, options: WriteOptions = {}): Removed {

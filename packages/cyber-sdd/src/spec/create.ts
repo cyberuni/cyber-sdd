@@ -101,6 +101,16 @@ export function removalMark(front: string | undefined): string | undefined {
 	}
 }
 
+/** A reason the command writes as a mark to be removed, on a statement's annotation or a spec file's front matter: free text, never empty, never holding `;` or `-->`, and one line (R406, R494). */
+export const reasonProblem = (reason: string): string | undefined =>
+	reason.trim() === ''
+		? 'the reason is empty'
+		: reason.includes(';') || reason.includes('-->')
+			? 'the reason holds `;` or `-->`'
+			: /[\r\n]/.test(reason)
+				? 'the reason is one line'
+				: undefined
+
 /** Creates a statement in a spec file, or refuses and writes nothing (UC18). */
 export function createStatement(root: string, input: CreateInput, options: WriteOptions = {}): Created {
 	const base = resolve(root)

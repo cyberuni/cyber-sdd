@@ -1,0 +1,91 @@
+# Changes
+
+The record of the statements of `spec-remove.spec.md` (spec-integrity unit 7j).
+
+## A1
+
+Source: the remove-spec command of the spec reference graph (spec-integrity UC27), built from the Council's order for a spec reference graph that every spec reference write goes through. Placement: the actor, induced from the callers the build adds.
+
+## E1
+
+Source: spec-integrity R381, R391 (in the states the design spec holds them), unit 7j of its build. Induced from `src/spec/spec-remove.ts`, with its test `E1`.
+
+## E2
+
+Source: spec-integrity R381, R438 (in the states the design spec holds them), unit 7j of its build. Induced from `src/spec/spec-remove.ts`, with its test `E2`.
+
+## E3
+
+Source: spec-integrity R381 (in the states the design spec holds them), unit 7j of its build. Induced from `src/spec/spec-remove.ts`, with its test `E3`.
+
+## E4
+
+Source: spec-integrity UC27.7, R438 (in the states the design spec holds them), unit 7j of its build. Induced from `src/spec/spec-remove.ts`, with its test `E4`.
+
+## E5
+
+Source: spec-integrity R381, R383 (in the states the design spec holds them), unit 7j of its build. Induced from `src/spec/spec-remove.ts`, with its test `E5`.
+
+## E6
+
+Source: spec-integrity UC27.2, R383 (in the states the design spec holds them), unit 7j of its build. Induced from `src/spec/spec-remove.ts`, with its test `E6`.
+
+## E7
+
+Source: spec-integrity UC27.2, R383 (in the states the design spec holds them), unit 7j of its build. Induced from `src/spec/spec-remove.ts`, with its test `E7`.
+
+## E8
+
+Source: spec-integrity UC27.2, R383 (in the states the design spec holds them), unit 7j of its build. Induced from `src/spec/spec-remove.ts`, with its test `E8`.
+
+## E9
+
+Source: spec-integrity UC27.9, R494 (in the states the design spec holds them), unit 7j of its build. Induced from `src/spec/spec-remove.ts`, with its test `E9`.
+
+## E10
+
+Source: spec-integrity UC27.9, R494, R532 (in the states the design spec holds them), unit 7j of its build. Induced from `src/spec/spec-remove.ts`, with its test `E10`.
+
+## E11
+
+Source: spec-integrity UC27.9, R494, R406 (in the states the design spec holds them), unit 7j of its build. Induced from `src/spec/spec-remove.ts`, with its test `E11`.
+
+## E12
+
+Source: spec-integrity UC27.9, R494 (in the states the design spec holds them), unit 7j of its build. Induced from `src/spec/spec-remove.ts`, with its test `E12`.
+
+## E13
+
+Source: spec-integrity UC27.10, R495, R320 (in the states the design spec holds them), unit 7j of its build. Induced from `src/spec/spec-remove.ts`, with its test `E13`.
+
+## E14
+
+Source: spec-integrity UC27.10, R495 (in the states the design spec holds them), unit 7j of its build. Induced from `src/spec/spec-remove.ts`, with its test `E14`.
+
+## E15
+
+Source: spec-integrity UC27.10, R495, R438 (in the states the design spec holds them), unit 7j of its build. Induced from `src/spec/spec-remove.ts`, with its test `E15`.
+
+## E16
+
+Source: spec-integrity UC27.11, R496, R408 (in the states the design spec holds them), unit 7j of its build. Induced from `src/spec/spec-remove.ts`, with its test `E16`.
+
+## E17
+
+Source: spec-integrity UC27.1 (in the states the design spec holds them), unit 7j of its build. Induced from `src/spec/spec-remove.ts`, with its test `E17`.
+
+## E18
+
+Source: spec-integrity UC27.5, R418 (in the states the design spec holds them), unit 7j of its build. Induced from `src/spec/spec-remove.ts`, with its test `E18`.
+
+## E19
+
+Source: spec-integrity UC27.3, R364 (in the states the design spec holds them), unit 7j of its build. Induced from `src/spec/spec-remove.ts`, with its test `E19`.
+
+## E20
+
+Source: spec-integrity UC27.4, R320, R397 (in the states the design spec holds them), unit 7j of its build. Induced from `src/spec/spec-remove.ts`, with its test `E20`.
+
+## E21
+
+Source: spec-integrity R342 (in the states the design spec holds them), unit 7j of its build. Induced from `src/spec/spec-remove.ts`, with its test `E21`.

@@ -3,7 +3,7 @@
 // the items of one key as one braced group. It judges nothing: whether an item resolves is the check's, which the write
 // step runs before anything is written.
 import { dirname, relative, resolve, sep } from 'node:path'
-import { type Document, isMap, isScalar, isSeq, parseDocument, YAMLMap } from 'yaml'
+import { type Document, isMap, isScalar, isSeq, parseDocument, Scalar, YAMLMap } from 'yaml'
 import { type Entries, isKey, readEntries } from './entries.js'
 import { read } from './markdown.js'
 import { type Ctx, classify, type DeclaredKeys, fragmentOf, type Member } from './reference.js'
@@ -164,6 +164,52 @@ export function removeEntry(
 		if (typeof map === 'string') return map
 		map.delete(key)
 		if (map.items.length === 0) doc.delete(record)
+		return undefined
+	})
+}
+
+/** The `<!-- ail 1.0 -->` opt-in line of a spec file with no front matter (R284, R532). */
+const OPT_IN = /^<!--\s*ail\s+1\.0\s*-->$/
+
+/**
+ * The text with its front matter's `metadata.sdd.removing` set to a reason, written as a quoted one-line string beside
+ * `metadata.ail`, or taken off when `reason` is none (R494, R496). A file opted in by the `<!-- ail 1.0 -->` line is given
+ * front matter that carries `metadata.ail: "1.0"` and the mark in place of that line, so it has one opt-in (R532).
+ */
+export function withRemovalMark(
+	text: string,
+	reason: string | undefined,
+): { ok: true; text: string } | { ok: false; message: string } {
+	const doc = read(text)
+	const optIn = doc.lines.findIndex((l, i) => !doc.skip[i] && OPT_IN.test(l.trim()))
+	const lines = [...doc.lines]
+	if (optIn >= 0) {
+		lines.splice(optIn, 1)
+		if ((lines[optIn - 1] ?? '').trim() === '' && (lines[optIn] ?? '').trim() === '') lines.splice(optIn, 1)
+	}
+	const body = lines.join('\n')
+	if (reason === undefined) {
+		if (!frontOf(body)) return { ok: true, text }
+		return editFront(body, (d) => {
+			d.deleteIn(['metadata', 'sdd', 'removing'])
+			const sdd = d.getIn(['metadata', 'sdd'], true)
+			if (isMap(sdd) && sdd.items.length === 0) d.deleteIn(['metadata', 'sdd'])
+			return undefined
+		})
+	}
+	if (!frontOf(body))
+		return {
+			ok: true,
+			text: `---\nmetadata:\n  ail: "1.0"\n  sdd:\n    removing: ${JSON.stringify(reason)}\n---\n${body}`,
+		}
+	return editFront(body, (d) => {
+		const quoted = (v: string): Scalar => Object.assign(new Scalar(v), { type: 'QUOTE_DOUBLE' as const })
+		const meta = d.get('metadata', true)
+		if (meta !== undefined && meta !== null && !isMap(meta)) return 'its `metadata:` is not a map of keys'
+		const sdd = isMap(meta) ? meta.get('sdd', true) : undefined
+		if (sdd !== undefined && sdd !== null && !isMap(sdd)) return 'its `metadata.sdd:` is not a map of keys'
+		if (!d.hasIn(['metadata', 'ail'])) d.setIn(['metadata', 'ail'], quoted('1.0'))
+		d.setIn(['metadata', 'sdd', 'removing'], quoted(reason))
 		return undefined
 	})
 }

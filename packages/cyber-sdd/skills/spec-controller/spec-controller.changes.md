@@ -122,6 +122,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R1; added sdd.from project-spec#K4; removed sdd.from parent R1; removed sdd.from parent K4.
 
+Spec-integrity unit 8 (the Council's decision O60): the content of the table row that also declared this label (its placed-as cell, "however firmly worded") is merged into this statement, and the row is taken out of the table; the duplicate is followed up in cyberuni/cyber-sdd#307. Updated through the command: text.
+
 ## E6
 
 Record before 2026-12-18: (directed, from R87, parent R1, K4)
@@ -129,6 +131,8 @@ Record before 2026-12-18: (directed, from R87, parent R1, K4)
 R87 removed (succ-map): retired as prose by 25e4a742; skills/spec/spec.spec.md:18 at 25e4a742^ serves R1, R3, K2; dropped, the statement already cites its sources Updated through the command: removed sdd.from R87.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R1; added sdd.from project-spec#K4; removed sdd.from parent R1; removed sdd.from parent K4.
+
+Spec-integrity unit 8 (the Council's decision O60): the content of the table row that also declared this label (its placed-as cell, "tentative however firmly worded" and "carry into the implementation") is merged into this statement, and the row is taken out of the table; the duplicate is followed up in cyberuni/cyber-sdd#307. Updated through the command: text.
 
 ## E7
 

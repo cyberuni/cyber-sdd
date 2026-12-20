@@ -148,23 +148,11 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 
 ### Deletion
 
-One row per kind of part the deletion reaches. Every Ask row changes nothing.
-
-| Edge | Call | The part | Outcome |
-| --- | --- | --- | --- |
-| E1 | Ask | the feature's code or test that no other feature uses | returned as the feature's own |
-| E2 | Ask | a part of the feature's code another feature also uses | returned as shared |
-| E3 | Ask | a place in another feature's code, tests, or documents that refers to the feature | returned as a reference |
-| E4 | Write with a deletion | the feature's code or test that no other feature uses | removed |
-| E5 | Write with a deletion | a part of the feature's code another feature also uses | kept |
-| E6 | Write with a deletion | another feature's code or test that refers to what was removed | updated, and returned for reconcile as a change to the code |
-| E7 | Write with a deletion | another feature's document that refers to the feature | updated, and returned for reconcile |
-
-- E1 (induced) an Ask returns the feature's own code and tests.
+- E1 (induced) an Ask returns the feature's own code and tests, and changes nothing.
   <!-- ail id: E1; sdd.from: project-spec#{R36, R40} -->
-- E2 (induced) an Ask returns each part of that code another feature also uses.
+- E2 (induced) an Ask returns each part of that code another feature also uses, as shared, and changes nothing.
   <!-- ail id: E2; sdd.from: code -->
-- E3 (induced) an Ask returns each place in other features' code, tests, or documents that refers to it.
+- E3 (induced) an Ask returns each place in other features' code, tests, or documents that refers to it, as a reference, and changes nothing.
   <!-- ail id: E3; sdd.from: code -->
 - E4 (induced) a deletion removes the code and tests no other
   feature uses.
@@ -578,66 +566,32 @@ Architect whether the realization lacks an edge.
 A design criterion's verdict is the worst verdict among the verdicts over its realization, in this order from worst:
 `strained`, `flaky`, `unevaluated`, `known-issue`, `known-failing`, `declined`, then `holds` (parent R174, R181).
 It takes each edge and test verdict exactly as the functional verdicts above decide it.
-`scripts/rules.mjs roll-up` decides it, and `scripts/rules.mjs gate` the gate column; their piece spec is
+`scripts/rules.mjs roll-up` decides it, and `scripts/rules.mjs gate` whether it passes the gate; their piece spec is
 [`src/verdicts/verdicts.spec.md`](../../src/verdicts/verdicts.spec.md) (parent R184, R194).
 
-| Edge | Its realization | The verdicts over it | Its verdict | The gate |
-| --- | --- | --- | --- | --- |
-| E68 | no collaboration graph | any | `unevaluated`, listed as untraced | does not pass |
-| E69 | the Ask carries a thin mark for it (parent R208, R212) | any | `unevaluated`, listed as marked thin | does not pass |
-| E70 | one | each `holds` | `holds` | passes |
-| E71 | one | one is `strained` | `strained` | does not pass |
-| E72 | one | each failing one is `known-failing`, and the rest hold | `known-failing` | passes |
-| E73 | one | one is `unevaluated` or `declined`, and none is `strained` or `flaky` | `unevaluated` when one is, otherwise the worst of the rest, in the order `known-issue`, `known-failing`, `declined` | does not pass when `unevaluated`, passes otherwise |
-| E74 | one | one is `flaky`, and none is `strained` | `flaky` | does not pass |
-| E75 | one | each failing one is `known-issue`, and the rest hold | `known-issue` | passes |
-| E76 | one | the failing ones are both `known-failing` and `known-issue`, and the rest hold | `known-issue` | passes |
-
-- E68 (directed) a design criterion with no collaboration graph in the
-  realization is `unevaluated` and listed as untraced.
+- E68 (directed) a design criterion with no collaboration graph in the realization is `unevaluated` and listed as untraced, and does not pass the gate.
   <!-- ail id: E68; sdd.from: project-spec#R112 -->
-- E69 (directed) an Ask for design criteria may carry the Oracle's thin mark after the references, such as
-  `feature-a#R1, R2? thin: R1`. A design criterion the mark names is `unevaluated` whatever its test verdicts are, and
-  is listed as marked thin; one the mark does not name is decided from its verdicts as usual, so a mark that is
-  gone from the Ask has cleared. `code-controller` takes the mark from the Ask alone: it never reads `verdicts.md` for it,
-  and it writes no mark.
+- E69 (directed) an Ask for design criteria may carry the Oracle's thin mark after the references, such as `feature-a#R1, R2? thin: R1`. A design criterion the mark names is `unevaluated` whatever its test verdicts are, is listed as marked thin, and does not pass the gate; one the mark does not name is decided from its verdicts as usual, so a mark that is gone from the Ask has cleared. `code-controller` takes the mark from the Ask alone: it never reads `verdicts.md` for it, and it writes no mark.
   <!-- ail id: E69; sdd.from: implement-workflow#E114, project-spec#{R208, R212}; sdd.decided-by: Council 2026-12-03 {Q155, O171}, Council 2026-12-04 {Q160, O178} -->
-- E70 (directed) a design criterion holds when every verdict over its realization holds.
+- E70 (directed) a design criterion holds, and passes the gate, when every verdict over its realization holds.
   <!-- ail id: E70 -->
-- E71 (directed) it is strained when one verdict over its realization is
-  strained.
+- E71 (directed) it is strained, and does not pass the gate, when one verdict over its realization is strained.
   <!-- ail id: E71; sdd.from: project-spec#R112 -->
-- E72 (directed) it is known-failing, not strained, when its only
-  failing verdicts are known-failing.
+- E72 (directed) it is known-failing, not strained, and passes the gate, when its only failing verdicts are known-failing.
   <!-- ail id: E72; sdd.from: project-spec#{R13, R112} -->
 - E73 (directed) when a verdict is
   unevaluated or declined and none is strained or flaky, the design criterion is `unevaluated` when one is; otherwise
   a `known-issue` or `known-failing` verdict outranks `declined`, so it reads `known-issue`, then `known-failing`,
   then `declined`. An `unevaluated` one does not pass the gate, and the others pass it.
   <!-- ail id: E73; sdd.from: project-spec#{R174, K9}; sdd.decided-by: Council 2026-12-01 Q98, Council 2026-12-14 {Q19, O50, D12, O82} -->
-- E74 (directed) when a verdict
-  is flaky and none is strained, the design criterion is `flaky`.
+- E74 (directed) when a verdict is flaky and none is strained, the design criterion is `flaky`, and does not pass the gate.
   <!-- ail id: E74; sdd.from: project-spec#{R172, R174}; sdd.decided-by: Council 2026-12-01 {Q92, Q98} -->
-- E75 (directed) when each failing verdict
-  is a known issue the Council accepted and the rest hold, the design criterion is `known-issue`.
+- E75 (directed) when each failing verdict is a known issue the Council accepted and the rest hold, the design criterion is `known-issue`, and passes the gate.
   <!-- ail id: E75; sdd.from: project-spec#{R173, R174}; sdd.decided-by: Council 2026-12-01 Q98 -->
-- E76 (directed) when its failing verdicts are
-  both `known-failing` and `known-issue`, and the rest hold, the design criterion is `known-issue`, so it is still
-  listed on resume.
+- E76 (directed) when its failing verdicts are both `known-failing` and `known-issue`, and the rest hold, the design criterion is `known-issue`, so it is still listed on resume, and it passes the gate.
   <!-- ail id: E76; sdd.from: project-spec#R181; sdd.decided-by: Council 2026-12-01 Q109 -->
 
 ### Gate
-
-| Edge | The project's script | The referenced functional criteria | The gate |
-| --- | --- | --- | --- |
-| E46 | passes | each `holds` or `known-failing` | passes |
-| E47 | passes | one is `strained` | does not pass |
-| E48 | passes | one is `unevaluated` | does not pass |
-| E49 | passes | one is `declined`, a verdict only the Council gives (C24 of the criteria governance), and the rest as in E46 | passes |
-| E50 | fails | any | does not pass |
-| E59 | passes | one is `flaky` | does not pass |
-| E60 | passes | one is `known-issue`, a verdict only the Council gives, and the rest as in E46 | passes |
-| E130 | passes | each `holds`, and the judge's verdict on a changed piece is `strained` (E124) | does not pass |
 
 - E46 (induced) only `holds`, `known-failing`, `known-issue` (E60), and `declined` (E49) pass a gate (parent
   K9).

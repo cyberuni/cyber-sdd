@@ -90,17 +90,23 @@ Record before 2026-12-18: (induced, from R149, induced from parent R36, R40)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R36; added sdd.from project-spec#R40; removed sdd.from parent R36; removed sdd.from parent R40.
 
+Spec-integrity unit 8 (the Council's decision O60): the content of the table row that also declared this label (its Call, Ask, and the lead-in "Every Ask row changes nothing") is merged into this statement, and the row is taken out of the table; the duplicate is followed up in cyberuni/cyber-sdd#307. Updated through the command: text.
+
 ## E2
 
 Record before 2026-12-18: (induced, from R149)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from code; removed sdd.from .agents/spec/code/README.md; imports entry code.
 
+Spec-integrity unit 8 (the Council's decision O60): the content of the table row that also declared this label (its outcome "returned as shared" and the lead-in "Every Ask row changes nothing") is merged into this statement, and the row is taken out of the table; the duplicate is followed up in cyberuni/cyber-sdd#307. Updated through the command: text.
+
 ## E3
 
 Record before 2026-12-18: (induced, from R149)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from code; removed sdd.from .agents/spec/code/README.md.
+
+Spec-integrity unit 8 (the Council's decision O60): the content of the table row that also declared this label (its outcome "returned as a reference" and the lead-in "Every Ask row changes nothing") is merged into this statement, and the row is taken out of the table; the duplicate is followed up in cyberuni/cyber-sdd#307. Updated through the command: text.
 
 ## E4
 
@@ -628,6 +634,8 @@ Record before 2026-12-18: (directed, from `implement-workflow.spec.md` E100, par
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R112; removed sdd.from parent R112.
 
+Spec-integrity unit 8 (the Council's decision O60): the content of the table row that also declared this label (its gate column, "does not pass") is merged into this statement, and the row is taken out of the table; the duplicate is followed up in cyberuni/cyber-sdd#307. Updated through the command: text.
+
 ## E69
 
 Record before 2026-12-18: (directed, the Council 2026-12-03, Q155 O171, and 2026-12-04, Q160 O178, from `implement-workflow.spec.md` E108, E114, parent R208, R212)
@@ -636,9 +644,13 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from implement-workflow#E114; added sdd.from project-spec#R208; added sdd.from project-spec#R212; removed sdd.from `implement-workflow.spec.md` E114; removed sdd.from parent R208; removed sdd.from parent R212; imports entry implement-workflow.
 
+Spec-integrity unit 8 (the Council's decision O60): the content of the table row that also declared this label (its gate column, "does not pass") is merged into this statement, and the row is taken out of the table; the duplicate is followed up in cyberuni/cyber-sdd#307. Updated through the command: text.
+
 ## E70
 
 Record before 2026-12-18: (directed, from `implement-workflow.spec.md` E101)
+
+Spec-integrity unit 8 (the Council's decision O60): the content of the table row that also declared this label (its gate column, "passes") is merged into this statement, and the row is taken out of the table; the duplicate is followed up in cyberuni/cyber-sdd#307. Updated through the command: text.
 
 ## E71
 
@@ -646,11 +658,15 @@ Record before 2026-12-18: (directed, from `implement-workflow.spec.md` E102, par
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R112; removed sdd.from parent R112.
 
+Spec-integrity unit 8 (the Council's decision O60): the content of the table row that also declared this label (its gate column, "does not pass") is merged into this statement, and the row is taken out of the table; the duplicate is followed up in cyberuni/cyber-sdd#307. Updated through the command: text.
+
 ## E72
 
 Record before 2026-12-18: (directed, from `implement-workflow.spec.md` E103, parent R13, R112)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R13; added sdd.from project-spec#R112; removed sdd.from parent R13; removed sdd.from parent R112.
+
+Spec-integrity unit 8 (the Council's decision O60): the content of the table row that also declared this label (its gate column, "passes") is merged into this statement, and the row is taken out of the table; the duplicate is followed up in cyberuni/cyber-sdd#307. Updated through the command: text.
 
 ## E73
 
@@ -668,6 +684,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R172; added sdd.from project-spec#R174; removed sdd.from parent R172; removed sdd.from parent R174.
 
+Spec-integrity unit 8 (the Council's decision O60): the content of the table row that also declared this label (its gate column, "does not pass") is merged into this statement, and the row is taken out of the table; the duplicate is followed up in cyberuni/cyber-sdd#307. Updated through the command: text.
+
 ## E75
 
 Record before 2026-12-18: (directed, the Council 2026-12-01, Q98, parent R173, R174, from `implement-workflow.spec.md` E106)
@@ -676,6 +694,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R173; added sdd.from project-spec#R174; removed sdd.from parent R173; removed sdd.from parent R174.
 
+Spec-integrity unit 8 (the Council's decision O60): the content of the table row that also declared this label (its gate column, "passes") is merged into this statement, and the row is taken out of the table; the duplicate is followed up in cyberuni/cyber-sdd#307. Updated through the command: text.
+
 ## E76
 
 Record before 2026-12-18: (directed, the Council 2026-12-01, Q109, from `implement-workflow.spec.md` E107, parent R181)
@@ -683,6 +703,8 @@ Record before 2026-12-18: (directed, the Council 2026-12-01, Q109, from `impleme
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q109` is named from the dated record: Council 2026-12-01 (record entry of this statement). Updated through the command: removed sdd.from Q109; added sdd.decided-by Council 2026-12-01 Q109.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R181; removed sdd.from parent R181.
+
+Spec-integrity unit 8 (the Council's decision O60): the content of the table row that also declared this label (its gate column, "passes") is merged into this statement, and the row is taken out of the table; the duplicate is followed up in cyberuni/cyber-sdd#307. Updated through the command: text.
 
 ## E46
 

@@ -194,15 +194,7 @@ flowchart TD
 
 ### Calls
 
-One row per call the workflow makes to a controller.
-
-| Edge | Call | The workflow sends | The controller returns |
-| --- | --- | --- | --- |
-| E3 | Ask | an intent | what it implies for its set, and whether the set already holds it |
-| E4 | Write | the intent and references to the criteria above, or for a design criterion its verdict as `code-controller` returned it (E111) | what it wrote |
-| E5 | Reconcile | a change that landed | what it kept, changed, and added |
-
-- E3 (directed) an Ask sends an intent and returns what it implies for the set.
+- E3 (directed) an Ask sends an intent and returns what it implies for the set, and whether the set already holds it.
   <!-- ail id: E3; sdd.from: project-spec#R70 -->
 - E4 (directed) a Write sends the intent and references to the criteria above, and returns
   what was written. A Write may also carry a design criterion's verdict as `code-controller` returned it, which `spec-controller` records (E111).
@@ -506,17 +498,8 @@ flowchart TD
 
 ### Hand-off
 
-(induced) Every run hands the entry point, for the Council, the purpose, the goals, what the result does, and each criterion's
-verdict. One row per run that adds
-to it.
+(induced) Every run hands the entry point, for the Council, the purpose, the goals, what the result does, and each criterion's verdict. A run that adds to it adds what E33, E34, E94, or E95 gives.
   <!-- ail sdd.from: project-spec#{G6, R16, R23, R227}; sdd.why: the hand-off goes through the entry point, which adds the Council's placed words, `sdd.spec.md` E31 and E32 -->
-
-| Edge | The run | The hand-off also gives |
-| --- | --- | --- |
-| E33 | a change of the code | the statements that changed |
-| E34 | any run that revised a statement after a failed verdict | each such statement, with its evidence |
-| E94 | any run whose gate read a known issue | each known issue, with the Council's reason, as passing the gate |
-| E95 | any run whose gate read a flaky criterion | each flaky criterion, as not passing the gate |
 
 - E33 (induced) the result of an update by code edit gives the statements that
   changed.

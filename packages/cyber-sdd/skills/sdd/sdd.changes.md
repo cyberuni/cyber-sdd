@@ -316,11 +316,15 @@ Record before 2026-12-18: (induced, from parent R7, R59, parent R5, R57)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R7; added sdd.from project-spec#R59; added sdd.from project-spec#R5; added sdd.from project-spec#R57; removed sdd.from parent R7; removed sdd.from parent R59; removed sdd.from parent R5; removed sdd.from parent R57.
 
+Spec-integrity unit 8 (the Council's decision O60): the content of the table row that also declared this label (its reply cell, "tentative first") is merged into this statement, and the row is taken out of the table; the duplicate is followed up in cyberuni/cyber-sdd#307. Updated through the command: text.
+
 ## E32
 
 Record before 2026-12-18: (induced, from R129, parent R16)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#R16; removed sdd.from parent R16.
+
+Spec-integrity unit 8 (the Council's decision O60): the content of the table row that also declared this label (its reply cell, "each criterion's verdict from the gate (`references/update.md` Every reply)") is merged into this statement, and the row is taken out of the table; the duplicate is followed up in cyberuni/cyber-sdd#307. Updated through the command: text.
 
 ## E35
 
@@ -471,6 +475,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 Record before 2026-12-18: (induced, from R138, R134)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd-2; removed sdd.from .agents/spec/sdd/README.md.
+
+Spec-integrity unit 8 (the Council's decision O60): the content of the table row that also declared this label (its outcome cell, "spec's Write changes the recorded replacement") is merged into this statement, and the row is taken out of the table; the duplicate is followed up in cyberuni/cyber-sdd#307. Updated through the command: text.
 
 ## E61
 

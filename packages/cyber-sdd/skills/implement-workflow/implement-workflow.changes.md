@@ -136,6 +136,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 Spec-integrity unit 8 (CQ1, the Council's rule O55 d): removed Q62 O45 from sdd.from. No source names it, the statement's record entry gives no date, and no other record dates it. The record entry is kept. Updated through the command: removed sdd.from Q62 O45.
 
+Spec-integrity unit 8 (the Council's decision O60): the content of the table row that also declared this label (its returns column, "what it implies for its set, and whether the set already holds it") is merged into this statement, and the row is taken out of the table; the duplicate is followed up in cyberuni/cyber-sdd#307. Updated through the command: text.
+
 ## E4
 
 Record before 2026-12-18: (directed, Q62 O45, from R83, R119)
@@ -709,6 +711,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 ## Hand-off
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from project-spec#G6; added sdd.from project-spec#R16; added sdd.from project-spec#R23; added sdd.from project-spec#R227; removed sdd.from parent G6; removed sdd.from parent R16; removed sdd.from parent R23; removed sdd.from parent R227.
+
+Spec-integrity unit 8 (the Council's decision O60): the lead-in sentence of the table whose rows also declared E33, E34, E94, and E95, "One row per run that adds to it", is merged into this statement, and the table is taken out; the duplicate is followed up in cyberuni/cyber-sdd#307. Updated through the command: text.
 
 ## Deprecate
 

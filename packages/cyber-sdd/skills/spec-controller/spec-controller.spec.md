@@ -209,19 +209,6 @@ edge's legend bullet keeps the state and provenance of the statement it came fro
 
 ### Placement
 
-One row per kind of part (parent R1). The state each row gets is in the firmness flowchart, except where the row
-names it.
-
-| Edge | The words are | Placed as |
-| --- | --- | --- |
-| E1 | a goal | the purpose or a goal |
-| E2 | a done check | a criterion |
-| E3 | the proof of a done check | how that criterion is verified |
-| E4 | a constraint | a non-goal or a criterion |
-| E5 | what the Council knows or thinks is the cause | a tentative `W` statement under Causes, citing the statements it explains, and returned for `code-controller`, however firmly worded |
-| E6 | a method | not the design spec: returned for `code-controller` to carry into the implementation, tentative however firmly worded |
-| E7 | words that could be intent or a statement of the middle | intent |
-
 - E1 (directed) a goal is placed as the purpose or a goal.
   <!-- ail id: E1; sdd.from: project-spec#R1 -->
 - E2 (directed) a done check is placed as a criterion.
@@ -230,13 +217,9 @@ names it.
   <!-- ail id: E3; sdd.from: project-spec#R1 -->
 - E4 (directed) a constraint is placed as a non-goal or a criterion.
   <!-- ail id: E4; sdd.from: project-spec#R1 -->
-- E5 (directed) what the Council knows or thinks is the cause is not a
-  criterion. It is written as a tentative statement with a `W` ID under the spec's Causes section, citing the
-  statements it explains, with the Council's session as its source, and also returned for `code-controller`; it is not written
-  under Criteria or a Context section.
+- E5 (directed) what the Council knows or thinks is the cause is not a criterion. It is written as a tentative statement, however firmly worded, with a `W` ID under the spec's Causes section, citing the statements it explains, with the Council's session as its source, and also returned for `code-controller`; it is not written under Criteria or a Context section.
   <!-- ail id: E5; sdd.from: project-spec#{R1, K4}; sdd.decided-by: Council 2026-12-10 O409 -->
-- E6 (directed) a method is placed as the implementation, and tentative; it is returned for
-  `code-controller` to carry, and not written to the design spec.
+- E6 (directed) a method is placed as the implementation, and tentative however firmly worded; it is returned for `code-controller` to carry into the implementation, and not written to the design spec.
   <!-- ail id: E6; sdd.from: project-spec#{R1, K4} -->
 - E7 (directed) words that could be either intent or a statement of the middle are placed as
   intent.
@@ -473,12 +456,6 @@ flowchart TD
 
 ### Deletion
 
-| Edge | What the deletion reaches | Outcome |
-| --- | --- | --- |
-| E38 | the feature's spec folder | removed |
-| E39 | an unsettled statement of another feature that refers to the feature | revised as K7 allows, and the revision written in its record entry (E151) |
-| E40 | a settled statement of another feature that refers to the feature | unchanged, and returned as a conflict |
-
 - E38 (induced) the feature's spec folder is removed.
   <!-- ail id: E38; sdd.from: project-spec#R35 -->
 - E39 (directed) each unsettled statement of another feature
@@ -536,16 +513,6 @@ flowchart TD
   <!-- ail id: E46; sdd.from: project-spec#R53; sdd.decided-by: Council 2026-12-09 {Q231, O357} -->
 - E47 (directed) a statement that still agrees is not changed.
   <!-- ail id: E47 -->
-
-| Edge | The statements in a conflict | Changed by the agent |
-| --- | --- | --- |
-| E48 | one is settled and one is unsettled | the unsettled one, revised or removed; only when the resolution would need a settled one changed, none: returned as a conflict for the Council, naming only the smallest set of statements that conflict, and written as a question under the spec's Open questions until the Council answers |
-| E49 | all unsettled, the lowest-ranked is assumed | that assumed one |
-| E50 | all unsettled, none assumed, the lowest-ranked is induced | that induced one |
-| E51 | all tentative, and the call carries evidence | a tentative one, with the evidence written in its record entry (E151) |
-| E52 | all tentative, and nothing carries evidence that one is wrong | none: the conflict is written under the spec's Open questions, and the spec is not ready until the Council answers |
-| E74 | two or more induced share the lowest rank | the older induction, which the newer overrides |
-| E53 | two or more of another unsettled state share the lowest rank | the older one, which the newer overrides |
 
 - E48 (approved) a conflict between an unsettled statement and a settled one is repaired by an agent, by revising or removing the unsettled statement (E45, E55); only a resolution that would need a settled statement changed goes to the Council,
   naming only the smallest set of statements that conflict, and it is also written as a question under the Open questions of the spec the change is for (or, while that spec does not exist yet, of the spec that holds the settled statement), naming each statement in the conflict and not writing the conflicting statement itself, and the question is removed when the Council answers.

@@ -302,13 +302,6 @@ flowchart TD
 (`implement-workflow.spec.md` E3 to E5), and it adds a Gate to `code-controller` after a direct edit of the code (E141, E144). The controller each call goes to is the one `sdd.controllers` names (E115).
   <!-- ail sdd.from: project-spec#R227 -->
 
-| Edge | Call | The entry point sends | The controller returns |
-| --- | --- | --- | --- |
-| E139 | Ask | an intent | what it implies for its set, and whether the set already holds it |
-| E140 | Write | the Council's words, placed as parent R1 says | what it wrote |
-| E141 | Reconcile | a direct edit the Council made to the set | what it kept, changed, and added |
-| E141 | Gate | the criteria a direct edit of the code touches, to `code-controller` | each criterion's verdict, and whether the gate passes |
-
 - E139 (assumed) an Ask sends the intent and returns what it implies for the controller's set, and whether the set already holds it.
   <!-- ail id: E139; sdd.from: `implement-workflow.spec.md` E3, project-spec#R227 -->
 - E140 (assumed) a Write sends the Council's words, split into parts, to `spec-controller`, which places them and returns what it wrote.
@@ -361,16 +354,9 @@ flowchart TD
 what only it knows: the Council's words it placed.
   <!-- ail sdd.from: project-spec#R227 -->
 
-| Edge | The run | The reply also gives |
-| --- | --- | --- |
-| E31 | a new feature | each unsettled statement the feature rests on, tentative first, and each criterion placed from the Council's words, with its verdict |
-| E32 | an update by an edit of statements | each statement the Council edited, with its state, each criterion's verdict from the gate (`references/update.md` Every reply), and the unsettled statements the result rests on |
-
-- E31 (induced) the result of creating a feature names each
-  unsettled statement it rests on, and each criterion placed from the Council's words with its verdict.
+- E31 (induced) the result of creating a feature names each unsettled statement it rests on, tentative first, and each criterion placed from the Council's words with its verdict.
   <!-- ail id: E31; sdd.from: project-spec#{R7, R59, R5, R57} -->
-- E32 (induced) at the end of an update, the Council gets each statement it
-  edited, with its state, beside the criteria's verdicts and the unsettled statements the result rests on.
+- E32 (induced) at the end of an update, the Council gets each statement it edited, with its state, beside each criterion's verdict from the gate (`references/update.md` Every reply) and the unsettled statements the result rests on.
   <!-- ail id: E32; sdd.from: project-spec#R16 -->
 
 ### Create
@@ -485,16 +471,6 @@ flowchart TD
 
 ### Deprecate
 
-One row per state of the Ask's return, before any Write.
-
-| Edge | The feature | Already deprecated | The replacement named | Outcome |
-| --- | --- | --- | --- | --- |
-| E57 | has no spec folder | any | any | the Council is told, and nothing changes |
-| E58 | has a spec | yes | none, or the one recorded | the Council is told, and nothing changes |
-| E59 | has a spec | any | one with no spec | the Council is asked whether to create it first or deprecate without it, and nothing is written |
-| E60 | has a spec | yes | another, with a spec | spec's Write changes the recorded replacement |
-| E61 | has a spec | no | one with a spec, or none | spec's Write marks it deprecated, naming the replacement |
-
 - E57 (induced) a feature that does not exist is reported, and nothing
   changes.
   <!-- ail id: E57; sdd.from: project-spec#R72 -->
@@ -504,7 +480,7 @@ One row per state of the Ask's return, before any Write.
 - E59 (induced) when the replacement does not exist, the Council is asked
   whether to create it first or to deprecate without it, and no Write is sent until it answers.
   <!-- ail id: E59; sdd.from: project-spec#R32 -->
-- E60 (induced) a different replacement goes on to the Write.
+- E60 (induced) a different replacement goes on to the Write, which changes the recorded replacement.
   <!-- ail id: E60; sdd.from: sdd-2 -->
 - E61 (induced) `spec-controller`'s Write names the feature and its
   replacement, if one was named, so the spec is marked deprecated; the result is a complete change (parent K9).

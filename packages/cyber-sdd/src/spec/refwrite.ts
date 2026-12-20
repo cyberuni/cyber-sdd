@@ -3,12 +3,12 @@
 // the items of one key as one braced group. It judges nothing: whether an item resolves is the check's, which the write
 // step runs before anything is written.
 import { dirname, relative, resolve, sep } from 'node:path'
-import { isMap, parseDocument, YAMLMap } from 'yaml'
+import { type Document, isMap, isScalar, parseDocument, YAMLMap } from 'yaml'
 import { type Entries, isKey, readEntries } from './entries.js'
 import { read } from './markdown.js'
 import { type Ctx, classify, type DeclaredKeys, fragmentOf, type Member } from './reference.js'
 
-type RecordName = 'implements' | 'imports' | 'sources'
+export type RecordName = 'implements' | 'imports' | 'sources'
 
 /** An entry the command adds to the citing file's records (R473). */
 interface AddedEntry {
@@ -120,6 +120,63 @@ export function addEntry(
 	const lines = text.split('\n')
 	const rest = lines.slice(found.end).join('\n')
 	return { ok: true, text: `---\n${doc.toString({ lineWidth: 0 }).trimEnd()}\n---\n${rest}` }
+}
+
+/** The text with its front matter changed by `change`, which returns why it cannot, or nothing; the body is kept as it is. */
+function editFront(
+	text: string,
+	change: (doc: Document) => string | undefined,
+): { ok: true; text: string } | { ok: false; message: string } {
+	const found = frontOf(text)
+	if (!found) return { ok: false, message: 'it has no front matter, so it declares no entry' }
+	const doc = parseDocument(found.front)
+	if (doc.errors.length > 0) return { ok: false, message: `its front matter cannot be read: ${doc.errors[0]?.message}` }
+	const why = change(doc)
+	if (why !== undefined) return { ok: false, message: why }
+	const rest = text.split('\n').slice(found.end).join('\n')
+	const front = doc.toString({ lineWidth: 0 }).trimEnd()
+	return { ok: true, text: front === '{}' ? rest : `---\n${front}\n---\n${rest}` }
+}
+
+/** The record of a front matter, or why it is no keyed record. */
+function recordOf(doc: Document, record: RecordName, key: string): YAMLMap | string {
+	const map = doc.get(record, true)
+	if (!isMap(map))
+		return `its \`${record}:\` is written as a list, which holds no key (R446); change it to a keyed record first`
+	if (!map.has(key)) return `its \`${record}:\` holds no entry ${key}`
+	return map
+}
+
+/** Removes one entry from a record of the front matter, the record too when it holds none after (R465). */
+export function removeEntry(
+	text: string,
+	record: RecordName,
+	key: string,
+): { ok: true; text: string } | { ok: false; message: string } {
+	return editFront(text, (doc) => {
+		const map = recordOf(doc, record, key)
+		if (typeof map === 'string') return map
+		map.delete(key)
+		if (map.items.length === 0) doc.delete(record)
+		return undefined
+	})
+}
+
+/** Gives one entry of a record of the front matter a new key, in its place (R465). */
+export function renameEntry(
+	text: string,
+	record: RecordName,
+	key: string,
+	newKey: string,
+): { ok: true; text: string } | { ok: false; message: string } {
+	return editFront(text, (doc) => {
+		const map = recordOf(doc, record, key)
+		if (typeof map === 'string') return map
+		const pair = map.items.find((p) => String((p.key as { value?: unknown }).value) === key)
+		if (!pair || !isScalar(pair.key)) return `its \`${record}:\` holds no entry ${key}`
+		pair.key.value = newKey
+		return undefined
+	})
 }
 
 /** A member as it is written: an ID, or a range as its `..` form (R490). */

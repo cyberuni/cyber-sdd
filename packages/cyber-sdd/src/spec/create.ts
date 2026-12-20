@@ -6,7 +6,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { basename, dirname, join, resolve } from 'node:path'
 import { parse } from 'yaml'
-import { commitEdits } from './commit.js'
+import { type CommitReason, commitEdits } from './commit.js'
 import { historyIds, nextId, registryIds } from './ids.js'
 import { definedIds, read, specFile } from './markdown.js'
 import { prepareReferences } from './refwrite.js'
@@ -43,10 +43,7 @@ type Reason =
 	| 'id-held'
 	| 'id-removed'
 	| 'id-not-next'
-	| 'registry'
-	| 'reference'
-	| 'write'
-	| 'partial-write'
+	| CommitReason
 
 export type Created =
 	| {
@@ -272,15 +269,10 @@ export function createStatement(root: string, input: CreateInput, options: Write
 	]
 	const written = commitEdits(base, edits, options)
 	if (!written.ok)
-		// A refusal of the graph's check is `write` here, as it was before the shared step; the registry and a partial write keep theirs.
-		return refuse(
-			written.reason === 'registry' || written.reason === 'partial-write' ? written.reason : 'write',
-			written.message,
-			{
-				...(written.problems ? { problems: written.problems } : {}),
-				...(written.written ? { written: written.written } : {}),
-			},
-		)
+		return refuse(written.reason, written.message, {
+			...(written.problems ? { problems: written.problems } : {}),
+			...(written.written ? { written: written.written } : {}),
+		})
 	return {
 		created: true,
 		id,

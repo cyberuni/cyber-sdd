@@ -5,11 +5,11 @@
 import { basename, dirname, resolve } from 'node:path'
 import { parse } from 'yaml'
 import { readEntries } from './entries.js'
-import { atomOf, declaredOf, isRange, itemOf } from './list-items.js'
-import { read } from './markdown.js'
+import { type Atom, atomOf, declaredOf, isRange, itemOf } from './list-items.js'
+import { isAnnotationComment, read } from './markdown.js'
 import type { Reading } from './reading.js'
 import { member } from './reference.js'
-import { indentOf, isHeadingStatement, isStatementStart, parseAt } from './statement.js'
+import { indentOf, isHeadingStatement, isStatementStart, type Parsed, parseAt, statementSpan } from './statement.js'
 
 const CITE_LIST = { 'sdd.from': 'from', 'sdd.serves': 'serves', 'sdd.decided-by': 'decided-by' } as const
 export const esc = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
@@ -239,4 +239,77 @@ export function rangeEndOf(
 		}
 	}
 	return undefined
+}
+
+/**
+ * A citing statement or line as a command rewrites it: what it parsed to and the index of its annotation line, or what
+ * stops the rewrite, to follow "<file>:<line> " in a refusal. `statement-renumber.ts` and `spec-entry.ts` share it.
+ */
+export function annotationOf(
+	reading: Reading,
+	abs: string,
+	index: number,
+): { ok: true; parsed: Extract<Parsed, { ok: true }>; annotation: number } | { ok: false; message: string } {
+	const doc = reading.doc(abs)
+	const parsed = parseAt(doc, index)
+	if (!parsed.ok) return { ok: false, message: 'is not a readable statement' }
+	const span = statementSpan(doc, index)
+	for (let k = index + 1; k < doc.lines.length; k++)
+		if (isAnnotationComment(doc.lines[k] as string) && (doc.lines[k] as string).trim() === span.annotation)
+			return { ok: true, parsed, annotation: k }
+	return { ok: false, message: 'has no ail annotation line' }
+}
+
+/** Whether an item of a list cites through a key (spec-integrity UC32.2, UC24.31): `<key>#<ID>`, the key alone, or a `sdd.decided-by` source `<key>#<number>`. */
+export function itemThroughKey(a: Atom, key: string): boolean {
+	if (a.kind === 'ids') return a.q === key
+	if (a.kind === 'source') return a.source.startsWith(`${key}#`)
+	const raw = a.raw.trim()
+	return raw === key || raw.startsWith(`${key}#`)
+}
+
+/** Every statement or line of a spec file with an item that cites through one of the file's keys, the items that do (UC32.2). */
+export function keyCitersOf(reading: Reading, abs: string, key: string): Cite[] {
+	const cites: Cite[] = []
+	const declared = declaredOf(readEntries(reading.doc(abs).front))
+	const byLine = new Map<number, Cite>()
+	for (const c of reading.findings(abs).cites) {
+		if (!itemThroughKey(atomOf(CITE_LIST[c.list], c.item, declared), key)) continue
+		let cite = byLine.get(c.line)
+		if (!cite) {
+			cite = {
+				abs,
+				index: c.line - 1,
+				label: c.statement,
+				...(c.id !== undefined ? { id: c.id } : {}),
+				items: [],
+			}
+			byLine.set(c.line, cite)
+			cites.push(cite)
+		}
+		cite.items.push({ list: CITE_LIST[c.list], item: c.item })
+	}
+	return cites
+}
+
+/** The test names of the test files a functional spec lists that cite through one of its keys, `<key>#<ID>` (R387, UC32.2). */
+export function keyTestCitesOf(
+	reading: Reading,
+	spec: string,
+	key: string,
+): { file: string; index: number; name: string }[] {
+	const out: { file: string; index: number; name: string }[] = []
+	if (!spec.endsWith('.spec.md')) return out
+	const through = new RegExp(`(?<![\\w.#/-])${esc(key)}#(?=[A-Z{])`)
+	for (const file of testsOf(spec, reading.doc(spec).front)) {
+		if (!reading.fs.isFile(file)) continue
+		reading.fs
+			.read(file)
+			.split('\n')
+			.forEach((line, index) => {
+				for (const m of line.matchAll(NAME))
+					if (through.test(m[2] as string)) out.push({ file, index, name: m[2] as string })
+			})
+	}
+	return out
 }

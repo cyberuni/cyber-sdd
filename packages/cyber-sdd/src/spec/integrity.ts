@@ -262,7 +262,7 @@ const lineOfKey = (doc: Doc, key: string): number => {
 }
 
 /** Whether a path names the spec file of the folder that directly holds the folder of `file` (R509). */
-const namesParent = (file: string, ref: string, isFile: (path: string) => boolean): boolean => {
+export const namesParent = (file: string, ref: string, isFile: (path: string) => boolean): boolean => {
 	if (!['README.md', 'spec.md'].includes(basename(file))) return false
 	const parent = join(dirname(dirname(resolve(file))), basename(file))
 	return isFile(parent) && resolve(dirname(file), ref) === parent

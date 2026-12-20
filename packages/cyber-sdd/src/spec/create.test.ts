@@ -152,7 +152,7 @@ describe('create a statement through the spec reference graph (spec-integrity UC
 	it('E12: a reference to a statement marked to be removed is refused, the statement and its mark named', () => {
 		put(DESIGN, spec('', stmt('R1', 'sdd.removing: gone soon'), stmt('R2')))
 		const r = refused({ from: ['R1'] })
-		expect(r).toMatchObject({ reason: 'write' })
+		expect(r).toMatchObject({ reason: 'marked-reference' })
 		expect(r.message).toContain('marked to be removed')
 		expect(r.message).toContain('gone soon')
 	})

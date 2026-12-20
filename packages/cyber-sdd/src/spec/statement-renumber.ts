@@ -8,6 +8,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import {
+	annotationOf,
 	type Cite,
 	citersOf,
 	esc,
@@ -344,18 +345,10 @@ export function renumberStatement(root: string, input: RenumberInput, options: W
 	// The citing statements and lines, and the edge lines of the statement's own realization section (R323, R370, R483).
 	for (const c of [...cites, ...edgeLines]) {
 		const d = reading.doc(c.abs)
-		const p = parseAt(d, c.index)
-		if (!p.ok)
-			return refuse('form', `${shown(c.abs)}:${c.index + 1} is not a readable statement, so nothing was written`)
-		const sp = statementSpan(d, c.index)
-		let aAt = -1
-		for (let k = c.index + 1; k < d.lines.length; k++)
-			if (isAnnotationComment(d.lines[k] as string) && (d.lines[k] as string).trim() === sp.annotation) {
-				aAt = k
-				break
-			}
-		if (aAt < 0)
-			return refuse('form', `${shown(c.abs)}:${c.index + 1} has no ail annotation line, so nothing was written`)
+		const at2 = annotationOf(reading, c.abs, c.index)
+		if (!at2.ok) return refuse('form', `${shown(c.abs)}:${c.index + 1} ${at2.message}, so nothing was written`)
+		const p = at2.parsed
+		const aAt = at2.annotation
 		const declared = declaredOf(readEntries(d.front))
 		const lists = { from: p.from, serves: p.serves }
 		const out = { from: p.from, serves: p.serves }

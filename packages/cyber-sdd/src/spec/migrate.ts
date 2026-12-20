@@ -3,9 +3,11 @@
 // its old parenthesis, whole, goes to its record entry (parent R292). It is the only code that reads the old form.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { basename, dirname, join, relative, resolve } from 'node:path'
+import { SKIPPED } from './files.js'
 import { ID, read } from './markdown.js'
 import { entryHeadings, isRecordPath, recordFileOf, recordSource, sectionHeading } from './record.js'
-import { DECISION, isBareId, makeResolver, SKIPPED, specFiles } from './resolve.js'
+import { DECISION } from './reference.js'
+import { isBareId, makeResolver, specFiles } from './resolve.js'
 import {
 	closeOf,
 	FIELDS,

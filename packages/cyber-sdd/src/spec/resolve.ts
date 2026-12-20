@@ -1,30 +1,26 @@
 // Whether an item of `sdd.from`, `sdd.serves`, or `sdd.decided-by` resolves to what it names (parent R295; spec-integrity
 // R341): the facade over `reference.ts` (which form an item is), `entries.ts` (the keys a file declares), and
-// `labels.ts` (the items an AIL file declares, read over `parseInstructionFile`), with the forms before the keyed ones kept as legacy.
+// `labels.ts` (the items an AIL file declares, read over `parseInstructionFile`), with the forms before the keyed ones read through `legacy.ts`.
 import { homedir } from 'node:os'
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { type Entries, readEntries } from './entries.js'
-import { disk, type Files } from './files.js'
+import { disk, type Files, SKIPPED } from './files.js'
 import { type Declared, declaredItems } from './labels.js'
-import { definedIds, ID, read } from './markdown.js'
+import { makeLegacy } from './legacy.js'
+import { definedIds, read } from './markdown.js'
 import { isRecordPath } from './record.js'
 import {
 	type Classified,
 	type Ctx,
 	classify,
+	DECISION_ID,
+	DECISION_ITEM,
 	type DeclaredKeys,
 	expandRange,
 	type Fragment,
 	member,
+	STATEMENT_ID,
 } from './reference.js'
-
-export const SKIPPED = new Set(['node_modules', 'dist', '.git', '.turbo'])
-/** The form of a decision or a finding ID (R295, cyber-sdd#289 O3): a prefix, a number, and one optional lowercase letter, checked by form only. */
-export const DECISION = '[QOPDFJ]\\d+[a-z]?'
-const STATEMENT_ID = new RegExp(`^${ID}$`)
-/** A decision source or label as R502 words them: `Council 2026-12-19`, `cyber-sdd#289`, `cyber-sdd#289 Q280`, or `Q280`. */
-const DECISION_ITEM = new RegExp(`^(?:[\\w.-]+#\\d+|Council \\d{4}-\\d{2}-\\d{2})(?: .+)?$|^${DECISION}$`)
-const FILE_NAME = /\.(?:md|ts|mts|mjs|js|json|ya?ml|feature|diff|sh|txt)$/
 
 /** The package root of a file: the nearest folder above it that holds a `package.json`, else the folder it is in. */
 export function packageRootOf(
@@ -38,7 +34,7 @@ export function packageRootOf(
 }
 
 /** Whether an item is a bare statement ID, one that is not a decision or a finding (cyber-sdd#289 Q109 O273). */
-export const isBareId = (item: string): boolean => STATEMENT_ID.test(item) && !new RegExp(`^${DECISION}$`).test(item)
+export const isBareId = (item: string): boolean => STATEMENT_ID.test(item) && !DECISION_ID.test(item)
 
 /**
  * The spec files under a root, in name order (migrate UC1 Inputs): every `*.spec.md`, and every Markdown file of a
@@ -120,87 +116,7 @@ export function makeResolver(
 	}
 	let all: string[] | undefined
 	const specs = () => (all ??= specFiles(root, fs))
-	// legacy: removed by spec-integrity unit 8
-	/** The parent of a spec file, and its children (R295). */
-	const family = (file: string): string[] => {
-		const f = resolve(file)
-		const out = [f]
-		const dir = dirname(f)
-		const isDesign = /(^|\/)\.agents\/spec\//.test(f.split('\\').join('/'))
-		if (isDesign) {
-			// The spec root of the folder, and each folder directly under it: the spec, its parent, and its children (R295).
-			for (let d = dir; dirname(d) !== d; d = dirname(d)) {
-				if (basename(d) === 'spec' && basename(dirname(d)) === '.agents') {
-					out.push(join(d, 'README.md'), join(d, 'realization.md'))
-					for (const e of fs.list(d))
-						if (e.dir && !SKIPPED.has(e.name)) out.push(join(d, e.name, 'README.md'), join(d, e.name, 'realization.md'))
-					break
-				}
-			}
-		} else {
-			// A functional spec: its own IDs, and the design spec it implements.
-			const front = read(fs.read(f)).front ?? ''
-			for (const m of front.matchAll(/^\s+-\s+(\S+\.md)\s*$/gm)) out.push(resolve(dir, m[1] as string))
-		}
-		return [...new Set(out)].filter((p) => fs.exists(p))
-	}
-	// legacy: removed by spec-integrity unit 8
-	/** The file a qualifier names: `parent`, a path, a file name, or a spec by name (R295). */
-	const qualified = (qual: string, file: string): string[] => {
-		const q = qual.replace(/^`|`$/g, '')
-		const fam = family(file)
-		if (q === 'parent') {
-			const spec = fam.filter((p) => /(^|\/)\.agents\/spec\/(README|realization)\.md$/.test(p.split('\\').join('/')))
-			return spec.length > 0 ? spec : fam.slice(1)
-		}
-		const direct = [resolve(dirname(file), q), resolve(root, q)].filter((p) => isFile(p))
-		if (direct.length > 0) return direct
-		// A name or a path matches whole path parts: `b.spec.md` is `src/b.spec.md`, and is not `src/ab.spec.md` (E3).
-		return specs().filter((p) => {
-			const rel = relative(root, p).split('\\').join('/')
-			if (q.includes('/'))
-				return rel === q || rel.endsWith(`/${q}`) || rel === `${q}.spec.md` || rel.endsWith(`/${q}.spec.md`)
-			return basename(p) === q || basename(p) === `${q}.spec.md`
-		})
-	}
-	// legacy: removed by spec-integrity unit 8
-	const idResolves = (id: string, files: string[]): boolean => {
-		if (/^[A-Z]{1,3}\*$/.test(id)) return files.some((f) => [...ids(f)].some((x) => x.startsWith(id.slice(0, -1))))
-		return files.some((f) => ids(f).has(id))
-	}
-	// legacy: removed by spec-integrity unit 8 (the forms before the keyed ones: `parent R295`, `R1 to R3`, bare IDs read through the family, package-root paths, and the old space-qualified items)
-	const legacyWhy = (item: string, file: string): { why: string; unrecognized?: true } | undefined => {
-		const no = (why: string, unrecognized?: true) => ({ why, ...(unrecognized ? { unrecognized } : {}) })
-		const it = item.trim()
-		if (it === '') return no('it is empty')
-		// legacy: removed by spec-integrity unit 8 (decisions, commits, and issue references by their form)
-		if (/^Council \d{4}-\d{2}-\d{2}$/.test(it)) return undefined
-		if (new RegExp(`^(?:[\\w.-]+#\\d+ )?${DECISION}(?: ${DECISION})*$`).test(it)) return undefined
-		if (/^[0-9a-f]{7,40}$/.test(it) && !/^\d+$/.test(it)) return undefined
-		if (/^[\w.-]+#\d+$/.test(it) || /^https?:\/\/\S+$/.test(it)) return undefined
-		// legacy: removed by spec-integrity unit 8 (an ID read through the family)
-		const own = family(file)
-		if (STATEMENT_ID.test(it) || /^[A-Z]{1,3}\*$/.test(it))
-			return idResolves(it, own) ? undefined : no(`${it} is no item of the spec, its parent, or its children`)
-		// legacy: removed by spec-integrity unit 8 (`R1 to R3`)
-		const range = /^(\S+) to (\S+)$/.exec(it)
-		if (range && STATEMENT_ID.test(range[1] as string) && STATEMENT_ID.test(range[2] as string))
-			return idResolves(range[1] as string, own) && idResolves(range[2] as string, own)
-				? undefined
-				: no(`an end of the range ${it} is no item of the spec, its parent, or its children`)
-		// legacy: removed by spec-integrity unit 8 (the space-qualified items, `parent R295` among them)
-		const q = /^(`[^`]+`|\S+) ((?:[A-Z]{1,3}\d[\w.-]*|[A-Z]{1,3}\*)(?: to [A-Z]{1,3}\d[\w.-]*)?)$/.exec(it)
-		if (q && !/\s/.test((q[1] as string).replace(/`/g, ''))) {
-			const files = qualified(q[1] as string, file)
-			if (files.length === 0) return no(`${q[1]} names no spec or file`)
-			const parts = (q[2] as string).split(' to ')
-			return parts.every((p) => idResolves(p, files)) ? undefined : no(`${q[2]} is no item of ${q[1]}`)
-		}
-		// legacy: removed by spec-integrity unit 8 (a path read from the package root)
-		if (!/\s/.test(it) && (it.includes('/') || FILE_NAME.test(it)))
-			return isFile(resolve(root, it)) ? undefined : no(`${it} is no file under the package root`, true)
-		return no(`${it} is neither an ID, a path, a decision, a commit, a reference, a URL, nor a Council date`, true)
-	}
+	const old = makeLegacy({ root, fs, ids, specs })
 	const entriesOfFile = new Map<string, Entries>()
 	const entriesOf = (file: string): Entries => {
 		const key = resolve(file)
@@ -300,20 +216,14 @@ export function makeResolver(
 			}
 		return toTarget(ref, citing, fragment)
 	}
-	/** A bare ID or range of the citing file (R437); the family beyond it is legacy. */
+	/** A bare ID or range of the citing file (R437); the family beyond it is read by `legacy.ts`. */
 	const bare = (it: string, citing: string): Resolution | undefined => {
 		const m = member(it)
 		if ('bad' in m) return { ok: false, why: m.bad }
 		if ('id' in m) return ids(citing).has(m.id) ? { ok: true, covers: [{ file: citing, id: m.id }] } : undefined
 		const r = expandRange(m.first, m.last)
 		if (typeof r === 'string') return { ok: false, why: r }
-		// legacy: removed by spec-integrity unit 8 (a range end read through the family)
-		const own = family(citing)
-		// A range covers the IDs declared between its ends; an end that is declared nowhere does not resolve (R490).
-		const missing = r.find((id, i) => (i === 0 || i === r.length - 1) && !idResolves(id, own))
-		return missing === undefined
-			? { ok: true, covers: r.filter((id) => idResolves(id, own)).map((id) => ({ file: citing, id })) }
-			: { ok: false, why: `${missing}, in the range ${it}, is no item of the spec, its parent, or its children` }
+		return old.range(it, r, citing)
 	}
 	const viaForm = (c: Classified, it: string, citing: string, ctx: Ctx): Resolution | undefined => {
 		switch (c.kind) {
@@ -372,11 +282,10 @@ export function makeResolver(
 				unrecognized: true,
 			}
 		}
-		// legacy: removed by spec-integrity unit 8
-		const old = legacyWhy(it, citing)
-		if (old === undefined) return { ok: true, covers: [] }
+		const why = old.why(it, citing)
+		if (why === undefined) return { ok: true, covers: [] }
 		const oldForm = c.kind === 'id' || c.kind === 'none' || (c.kind === 'path' && c.fragment === undefined)
-		return r && !oldForm ? r : { ok: false, ...old }
+		return r && !oldForm ? r : { ok: false, ...why }
 	}
 	const fragmentIds = (fragment: Fragment | undefined): string[] =>
 		fragment === undefined || 'bad' in fragment
@@ -395,12 +304,9 @@ export function makeResolver(
 		}
 		switch (c.kind) {
 			case 'id': {
-				// legacy: removed by spec-integrity unit 8 (a decision or finding such as `Q280` is read by its form)
-				if (legacy && new RegExp(`^${DECISION}$`).test(it)) return []
 				const m = member(it)
 				const idList = 'id' in m ? [m.id] : 'first' in m ? [m.first, m.last] : []
-				// legacy: removed by spec-integrity unit 8 (a bare ID read through the family)
-				return at(legacy ? family(citing) : [citing], idList)
+				return at(legacy ? old.idFiles(it, citing) : [citing], idList)
 			}
 			case 'keyed': {
 				const e = entriesOf(citing)
@@ -412,15 +318,8 @@ export function makeResolver(
 			case 'path':
 				return through(c.path, c.fragment)
 			case 'none': {
-				if (!legacy || ctx === 'decided-by') return []
-				// legacy: removed by spec-integrity unit 8 (`R1 to R3`, and `parent R295`)
-				const range = /^(\S+) to (\S+)$/.exec(it)
-				if (range && STATEMENT_ID.test(range[1] as string) && STATEMENT_ID.test(range[2] as string))
-					return at(family(citing), [range[1] as string, range[2] as string])
-				const q = /^(`[^`]+`|\S+) ([A-Z]{1,3}\d[\w.-]*)(?: to ([A-Z]{1,3}\d[\w.-]*))?$/.exec(it)
-				if (q && !/\s/.test((q[1] as string).replace(/`/g, '')))
-					return at(qualified(q[1] as string, citing), [q[2] as string, ...(q[3] ? [q[3]] : [])])
-				return []
+				const n = legacy ? old.names(it, citing, ctx) : undefined
+				return n ? at(n.files, n.ids) : []
 			}
 			default:
 				return []

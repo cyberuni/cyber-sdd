@@ -10,7 +10,7 @@ metadata:
 
 # Resolve: whether an item of `sdd.from` or `sdd.serves` names something
 
-The functional spec of the piece that decides whether an item of an annotation resolves to what it names (parent R295), with its code in `src/spec/resolve.ts` and its criteria in its vitest tests. Whether an item resolves needs no judgment, so it is one piece: the validation asks it for every item of every statement on every write, and the migration asks it for the items it writes and for which bare IDs name a statement rather than a decision, so neither spells the rule out again. It reads files and edits nothing; it fetches nothing.
+The functional spec of the piece that decides whether an item of an annotation resolves to what it names (parent R295), with its code in `src/spec/resolve.ts` and its criteria in its vitest tests; the forms before the keyed ones are read by `src/spec/legacy.ts`, which has its own spec (`legacy.spec.md`). Whether an item resolves needs no judgment, so it is one piece: the validation asks it for every item of every statement on every write, and the migration asks it for the items it writes and for which bare IDs name a statement rather than a decision, so neither spells the rule out again. It reads files and edits nothing; it fetches nothing.
 
 - A1 (induced) The validation and the migration of `spec-controller`, which ask whether an item of an annotation resolves, and which spec files a package holds.
   <!-- ail id: A1; sdd.from: src/spec/resolve.ts, parent R295 -->
@@ -63,7 +63,7 @@ flowchart TD
   I -->|E18: an item of any AIL file| l18[Resolves through an item it declares, a range too, when opted in]
   I -->|E19: an item of sdd.decided-by| d19[Resolves only through a sources key]
   I -->|E20: an item two forms could read| o20[Read as the first form in one order]
-  I -->|E21: a legacy form| g21[Kept, and removed by unit 8]
+  I -->|E21: a legacy form| g21[Read through legacy.ts, removed by unit 8]
   I -->|E22: a failure that names no file or no kind| u22[Marked unrecognized]
   I -->|E23: the legacy forms off| s23[A decision in sdd.from refused, and each legacy form]
   I -->|E24: the path of a record entry| e24[Its reason when it names no file]
@@ -99,7 +99,7 @@ flowchart TD
   <!-- ail id: E13; sdd.from: src/spec/resolve.ts, ../../.agents/spec/spec-integrity/README.md#R499 -->
 - E14 (induced) `~/` resolves from the home folder of the user who runs the check, and an item that starts `/` never resolves.
   <!-- ail id: E14; sdd.from: src/spec/resolve.ts, ../../.agents/spec/spec-integrity/README.md#R500 -->
-- E15 (induced) a path that leaves the project does not resolve, `~/` excepted; while the legacy forms are kept, a path with no fragment that names no file from the citing folder is tried from the package root.
+- E15 (induced) a path that leaves the project does not resolve, `~/` excepted; while the legacy forms are kept, a path with no fragment that names no file from the citing folder is tried from the package root, by `legacy.ts`.
   <!-- ail id: E15; sdd.from: src/spec/resolve.ts, ../../.agents/spec/spec-integrity/README.md#R517 -->
 - E16 (induced) a URL resolves by its form and is never fetched.
   <!-- ail id: E16; sdd.from: src/spec/resolve.ts, ../../.agents/spec/spec-integrity/README.md#R510 -->
@@ -111,7 +111,7 @@ flowchart TD
   <!-- ail id: E19; sdd.from: src/spec/resolve.ts, ../../.agents/spec/spec-integrity/README.md#R445, ../../.agents/spec/spec-integrity/README.md#R501 -->
 - E20 (induced) an item that two forms could read is read as the first of them in one order, so a declared key wins over a commit ID and an ID over a path.
   <!-- ail id: E20; sdd.from: src/spec/resolve.ts, ../../.agents/spec/spec-integrity/README.md#R531 -->
-- E21 (induced) the forms before the keyed ones, `parent R295`, `R1 to R3`, bare IDs read through the family, package-root paths, and the old space-qualified items, still resolve, and each is marked in the code for removal by unit 8; a key named `parent` that a file declares reads as any key.
+- E21 (induced) the forms before the keyed ones, `parent R295`, `R1 to R3`, bare IDs read through the family, package-root paths, and the old space-qualified items, still resolve, each read through the one hook into `src/spec/legacy.ts` (`legacy.spec.md`), which unit 8 removes; a key named `parent` that a file declares reads as any key.
   <!-- ail id: E21; sdd.from: src/spec/resolve.ts, ../../.agents/spec/spec-integrity/README.md#R341 -->
 - E22 (induced) a failure of `resolveItem` carries `unrecognized` when the item is a path to no file or an item of no recognized kind, and not when it names a file or an item that something lacks, so the check tells the two apart (spec-integrity R329).
   <!-- ail id: E22; sdd.from: src/spec/resolve.ts, ../../.agents/spec/spec-integrity/README.md#R329 -->

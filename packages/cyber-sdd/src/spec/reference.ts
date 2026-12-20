@@ -1,6 +1,8 @@
 // The reading of one reference item, with no file access (spec-integrity R531, R481, R490, R445): which form it is, in
 // the one order the forms are read, and what its fragment names.
 
+import { ID } from './markdown.js'
+
 export type Ctx = 'from' | 'serves' | 'decided-by'
 
 /** The keys a citing file declares, by record (R446). */
@@ -14,6 +16,14 @@ export interface DeclaredKeys {
 export const LABEL = '[A-Z]{1,3}\\d+(?:\\.\\d+)*'
 const LABEL_RE = new RegExp(`^${LABEL}$`)
 const RANGE_RE = new RegExp(`^(${LABEL})(\\.\\.|-)(${LABEL})$`)
+/** The form of a decision or a finding ID (R295, cyber-sdd#289 O3): a prefix, a number, and one optional lowercase letter, checked by form only. */
+export const DECISION = '[QOPDFJ]\\d+[a-z]?'
+/** A whole item that is a decision or a finding ID. */
+export const DECISION_ID = new RegExp(`^${DECISION}$`)
+/** A whole item that is a statement ID, or an ID range written with a hyphen. */
+export const STATEMENT_ID = new RegExp(`^${ID}$`)
+/** A decision source or label as R502 words them: `Council 2026-12-19`, `cyber-sdd#289`, `cyber-sdd#289 Q280`, or `Q280`. */
+export const DECISION_ITEM = new RegExp(`^(?:[\\w.-]+#\\d+|Council \\d{4}-\\d{2}-\\d{2})(?: .+)?$|^${DECISION}$`)
 const KEY_PART = /^[^/.~#\s]+$/
 
 export type Member = { id: string } | { first: string; last: string } | { bad: string }

@@ -22,6 +22,9 @@ export interface Files {
 	list(path: string): Entry[]
 }
 
+/** The folders a walk over the spec files never enters. */
+export const SKIPPED = new Set(['node_modules', 'dist', '.git', '.turbo'])
+
 export const disk: Files = {
 	exists: existsSync,
 	isFile: (p) => existsSync(p) && statSync(p).isFile(),

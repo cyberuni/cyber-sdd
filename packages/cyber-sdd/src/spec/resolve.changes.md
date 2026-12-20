@@ -74,6 +74,8 @@ Source: spec-integrity R500 (approved by the Council), unit 1 of its build: the 
 
 Source: spec-integrity R517 (approved by the Council), unit 1 of its build: the resolver reads the keyed reference model, additively. Induced from `src/spec/resolve.ts`, with its test `E15`.
 
+Revised at the Architect's structure review (F82 of the spec-integrity build): the legacy read moved out of `resolve.ts` into `src/spec/legacy.ts`, which `resolve.ts` calls through one hook, so unit 8 deletes a file and one call. The package-root read of a path moved with it; E15 now says so. Behavior did not change.
+
 ## E16
 
 Source: spec-integrity R510 (approved by the Council), unit 1 of its build: the resolver reads the keyed reference model, additively. Induced from `src/spec/resolve.ts`, with its test `E16`.
@@ -101,6 +103,8 @@ Source: spec-integrity R531 (approved by the Council), unit 1 of its build: the 
 ## E21
 
 Source: spec-integrity R341 (approved by the Council), unit 1 of its build: the resolver reads the keyed reference model, additively. Induced from `src/spec/resolve.ts`, with its test `E21`.
+
+Revised at the Architect's structure review (F82 of the spec-integrity build): the legacy read moved out of `resolve.ts` into `src/spec/legacy.ts`, which `resolve.ts` calls through one hook, so unit 8 deletes a file and one call. E21 now names that file in place of the markers in the code. The unit-level criteria of the legacy read are in `legacy.spec.md`; E1 to E5 stay here as the resolver's criteria, with their tests, because the realization cites `resolve.test.ts#E1` to `#E5` (`.agents/spec/realization.md` R295.2). Behavior did not change.
 
 ## E22
 

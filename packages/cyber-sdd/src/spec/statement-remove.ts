@@ -21,6 +21,7 @@ import {
 	testCitesOf,
 	verdictsOf,
 } from './citers.js'
+import { commitEdits } from './commit.js'
 import { recordFileOf } from './create.js'
 import { readEntries } from './entries.js'
 import { type Atom, atomOf, declaredOf, itemOf, render } from './list-items.js'
@@ -31,7 +32,7 @@ import { type Reading, readProject } from './reading.js'
 import { expandRange, member } from './reference.js'
 import { prepareReferences } from './refwrite.js'
 import { parseAt, parseStatement, statementSpan, writeAnnotation } from './statement.js'
-import { type Edit, WriteFailure, type WriteOptions, type Written, writeEdits } from './write.js'
+import type { Edit, WriteOptions, Written } from './write.js'
 
 export interface RemoveInput {
 	/** The statement to remove, named as R493 says: `<path>#<ID>` with a shell path, or a bare ID. */
@@ -271,24 +272,12 @@ export function removeStatement(root: string, input: RemoveInput, options: Write
 		return commit(edits)
 	}
 	const commit = (edits: Edit[]): Done | Removed => {
-		try {
-			const result = writeEdits(base, edits, options)
-			if (result.written) return result
-			const reason: Reason =
-				result.reason === 'registry'
-					? 'registry'
-					: result.reason === 'changed'
-						? 'changed'
-						: result.reason === 'invalid'
-							? 'reference'
-							: result.reason === 'marked'
-								? 'marked-reference'
-								: 'write'
-			return refuse(reason, result.message, { problems: result.problems })
-		} catch (e) {
-			if (e instanceof WriteFailure) return refuse('partial-write', e.message, { written: e.written })
-			throw e
-		}
+		const c = commitEdits(base, edits, options)
+		if (c.ok) return { written: true, files: c.files, registry: c.registry }
+		return refuse(c.reason, c.message, {
+			...(c.problems ? { problems: c.problems } : {}),
+			...(c.written ? { written: c.written } : {}),
+		})
 	}
 	const lead = input.record !== undefined ? `${input.record.trim()} ` : ''
 

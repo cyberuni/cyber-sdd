@@ -6,11 +6,12 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { basename, dirname, join, resolve } from 'node:path'
 import { parse } from 'yaml'
+import { commitEdits } from './commit.js'
 import { historyIds, nextId, registryIds } from './ids.js'
 import { definedIds, read, specFile } from './markdown.js'
 import { prepareReferences } from './refwrite.js'
 import { parseStatement, statementSpan, writeAnnotation } from './statement.js'
-import { type Edit, type WriteOptions, writeEdits } from './write.js'
+import type { Edit, WriteOptions } from './write.js'
 
 export interface CreateInput {
 	/** The spec file, a shell path (R493), or a design spec's folder. */
@@ -45,6 +46,7 @@ type Reason =
 	| 'registry'
 	| 'reference'
 	| 'write'
+	| 'partial-write'
 
 export type Created =
 	| {
@@ -70,6 +72,8 @@ export type Created =
 			offer?: string
 			/** The statement that holds an ID asked for (R403). */
 			heldBy?: { file: string; line: number }
+			/** The files written before a failure in the writes themselves, which is not undone (R320). */
+			written?: string[]
 			problems?: { file: string; line?: number; kind: string; message: string }[]
 	  }
 
@@ -266,9 +270,17 @@ export function createStatement(root: string, input: CreateInput, options: Write
 		{ path: abs, before, after: text },
 		{ path: recordFile, before: recordBefore, after: recordText },
 	]
-	const written = writeEdits(base, edits, options)
-	if (!written.written)
-		return refuse(written.reason === 'registry' ? 'registry' : 'write', written.message, { problems: written.problems })
+	const written = commitEdits(base, edits, options)
+	if (!written.ok)
+		// A refusal of the graph's check is `write` here, as it was before the shared step; the registry and a partial write keep theirs.
+		return refuse(
+			written.reason === 'registry' || written.reason === 'partial-write' ? written.reason : 'write',
+			written.message,
+			{
+				...(written.problems ? { problems: written.problems } : {}),
+				...(written.written ? { written: written.written } : {}),
+			},
+		)
 	return {
 		created: true,
 		id,

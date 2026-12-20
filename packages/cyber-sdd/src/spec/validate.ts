@@ -106,7 +106,7 @@ const PREFIX: [string, RegExp][] = [
 	['Causes', /^W\d+$/],
 	['Open questions', /^Q\d+$/],
 ]
-const DELIVERY = ['cli', 'lib', 'library', 'skill', 'mcp']
+export const DELIVERY = ['cli', 'lib', 'library', 'skill', 'mcp']
 
 /** An open question the Council chose to keep open (E23): `kept open` in the parenthetical right after its ID, such as `Q65: (kept open by the Council, ...)`. */
 /** The start of V9's note that lists the questions kept open (E23), which `ready.ts` reads back. */

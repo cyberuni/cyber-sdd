@@ -11,6 +11,7 @@ main(() =>
 			'validate',
 			'check-spec',
 			'create',
+			'create-spec',
 			'read',
 			'update',
 			'remove',

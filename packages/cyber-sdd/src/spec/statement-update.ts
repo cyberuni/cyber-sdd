@@ -5,6 +5,7 @@
 // update (`update.ts`), which brings the registry up to date.
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { commitEdits } from './commit.js'
 import { recordFileOf } from './create.js'
 import { isKey, readEntries } from './entries.js'
 import { overlay } from './files.js'
@@ -24,7 +25,7 @@ import {
 	statementSpan,
 	writeAnnotation,
 } from './statement.js'
-import { type Edit, WriteFailure, type WriteOptions, type Written, writeEdits } from './write.js'
+import type { Edit, WriteOptions } from './write.js'
 
 export interface UpdateInput {
 	/**
@@ -487,26 +488,12 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 		{ path: abs, before, after },
 		{ path: recordFile, before: recordBefore, after: withParagraph(recordBefore, abs, at.heading, paragraph) },
 	]
-	let result: Written
-	try {
-		result = writeEdits(base, edits, options)
-	} catch (e) {
-		if (e instanceof WriteFailure) return refuse('partial-write', e.message, { written: e.written })
-		throw e
-	}
-	if (!result.written) {
-		const reason: Reason =
-			result.reason === 'registry'
-				? 'registry'
-				: result.reason === 'changed'
-					? 'changed'
-					: result.reason === 'invalid'
-						? 'reference'
-						: result.reason === 'marked'
-							? 'marked-reference'
-							: 'write'
-		return refuse(reason, result.message, { problems: result.problems })
-	}
+	const result = commitEdits(base, edits, options)
+	if (!result.ok)
+		return refuse(result.reason, result.message, {
+			...(result.problems ? { problems: result.problems } : {}),
+			...(result.written ? { written: result.written } : {}),
+		})
 	return {
 		updated: true,
 		...(parsed.id !== undefined ? { id: parsed.id } : {}),

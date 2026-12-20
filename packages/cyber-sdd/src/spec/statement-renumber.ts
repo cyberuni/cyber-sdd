@@ -19,6 +19,7 @@ import {
 	testCitesOf,
 	verdictsOf,
 } from './citers.js'
+import { commitEdits } from './commit.js'
 import { recordFileOf } from './create.js'
 import { readEntries } from './entries.js'
 import { historyIds, registryIds } from './ids.js'
@@ -28,7 +29,7 @@ import { definedIds, isAnnotationComment, section, specFile } from './markdown.j
 import { withParagraph } from './paragraph.js'
 import { readProject } from './reading.js'
 import { isStatementStart, parseAt, parseStatement, statementSpan, writeAnnotation } from './statement.js'
-import { type Edit, WriteFailure, type WriteOptions, type Written, writeEdits } from './write.js'
+import type { Edit, WriteOptions } from './write.js'
 
 export interface RenumberInput {
 	/** The statement to renumber, named as R493 says: `<path>#<ID>` with a shell path, or a bare ID. */
@@ -458,26 +459,12 @@ export function renumberStatement(root: string, input: RenumberInput, options: W
 	for (const [file, text] of records)
 		if (text !== undefined)
 			edits.push({ path: file, before: existsSync(file) ? readFileSync(file, 'utf8') : undefined, after: text })
-	let w: Written
-	try {
-		w = writeEdits(base, edits, options)
-	} catch (e) {
-		if (e instanceof WriteFailure) return refuse('partial-write', e.message, { written: e.written })
-		throw e
-	}
-	if (!w.written) {
-		const reason: Reason =
-			w.reason === 'registry'
-				? 'registry'
-				: w.reason === 'changed'
-					? 'changed'
-					: w.reason === 'invalid'
-						? 'reference'
-						: w.reason === 'marked'
-							? 'marked-reference'
-							: 'write'
-		return refuse(reason, w.message, { problems: w.problems })
-	}
+	const w = commitEdits(base, edits, options)
+	if (!w.ok)
+		return refuse(w.reason, w.message, {
+			...(w.problems ? { problems: w.problems } : {}),
+			...(w.written ? { written: w.written } : {}),
+		})
 	return {
 		done: true,
 		id,

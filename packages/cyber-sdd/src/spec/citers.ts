@@ -1,0 +1,242 @@
+// What cites a statement, found the one way for the commands that rewrite or drop its citers (spec-integrity R316, R318,
+// R369, R370, R387, R402, R409, R483, R484): the statements and lines whose reference lists name it, the test names that
+// cite it, its realization section, its verdict rows, and what it holds. `statement-remove.ts` and `statement-renumber.ts`
+// share it.
+import { basename, dirname, resolve } from 'node:path'
+import { parse } from 'yaml'
+import { readEntries } from './entries.js'
+import { atomOf, declaredOf, isRange, itemOf } from './list-items.js'
+import { read } from './markdown.js'
+import type { Reading } from './reading.js'
+import { member } from './reference.js'
+import { indentOf, isHeadingStatement, isStatementStart, parseAt } from './statement.js'
+
+const CITE_LIST = { 'sdd.from': 'from', 'sdd.serves': 'serves', 'sdd.decided-by': 'decided-by' } as const
+export const esc = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+
+/** One statement or line with references that cites the statement. */
+export interface Cite {
+	abs: string
+	/** 0-based index of the line in the file as it was read. */
+	index: number
+	/** The statement's ID, or the label of its field bullet; the outcome sentence has `the line`. */
+	label: string
+	id?: string
+	items: { list: (typeof CITE_LIST)[keyof typeof CITE_LIST]; item: string }[]
+}
+
+/** The realization beside a design spec (R484), and the index range of its section that is the statement's own (R483): its heading to the next of its level or above. */
+export function realizationOf(
+	reading: Reading,
+	abs: string,
+	id: string,
+): { file: string; own?: { from: number; to: number } } | undefined {
+	if (!/^(?:README|spec)\.md$/.test(basename(abs))) return undefined
+	const file = resolve(dirname(abs), 'realization.md')
+	if (!reading.fs.isFile(file)) return undefined
+	const doc = read(reading.fs.read(file))
+	const at = doc.headings.findIndex((h) => new RegExp(`^${esc(id)}(?=$|[\\s:(—-])`).test(h.text))
+	if (at < 0) return { file }
+	const h = doc.headings[at] as { level: number; line: number }
+	const next = doc.headings.slice(at + 1).find((x) => x.level <= h.level)
+	return { file, own: { from: h.line - 1, to: next ? next.line - 1 : doc.lines.length } }
+}
+
+/** The verdict record beside a spec file (R450): `verdicts.md` beside a design spec, `<name>.verdicts.md` beside `<name>.spec.md`. */
+export function verdictsOf(abs: string): string | undefined {
+	if (/^(?:README|spec)\.md$/.test(basename(abs))) return resolve(dirname(abs), 'verdicts.md')
+	return abs.endsWith('.spec.md') ? abs.replace(/\.spec\.md$/, '.verdicts.md') : undefined
+}
+
+/** The heading of the record entry a citing line's paragraph goes under: its ID, its use case for a field bullet, the section for an outcome sentence (R402). */
+export function headingOf(reading: Reading, abs: string, c: { index: number; id?: string }): string {
+	if (c.id !== undefined) return c.id
+	const doc = reading.doc(abs)
+	const own = parseAt(doc, c.index)
+	for (let k = c.index - 1; k >= 0; k--) {
+		if (doc.skip[k]) continue
+		const l = doc.lines[k] as string
+		if (own.ok && own.field !== undefined) {
+			const p = isStatementStart(l) ? parseAt(doc, k) : undefined
+			if (p?.ok && p.id !== undefined && /^UC\d+$/.test(p.id)) return p.id
+		} else {
+			const h = /^#{1,6}\s+(.*)$/.exec(l)
+			if (h) return (h[1] as string).trim()
+		}
+	}
+	return basename(abs)
+}
+
+/** The test files a functional spec lists, absolute. */
+function testsOf(spec: string, front: string | undefined): string[] {
+	if (front === undefined) return []
+	try {
+		const tests = (parse(front) as { tests?: unknown } | null)?.tests
+		return (Array.isArray(tests) ? tests : [])
+			.filter((t): t is string => typeof t === 'string')
+			.map((t) => resolve(dirname(spec), t))
+	} catch {
+		return []
+	}
+}
+
+/** The name of a test in a line of a test file: `it('...')`, `test(...)`, or `describe(...)`, with where the text lies in the line. */
+const NAME =
+	/\b(?:it|test|describe)(?:\.(?:each|only|skip|todo|concurrent)\b[^(]*)?\(\s*(['"`])((?:\\.|(?!\1)[^\\])*)\1/g
+
+export interface TestCite {
+	spec: string
+	file: string
+	/** 0-based. */
+	index: number
+	name: string
+	/** The form the name writes the statement in, as `E9` or `spec#E9`. */
+	token: string
+	/** The key of a keyed token; empty for a bare one. */
+	key: string
+}
+
+/** The test names that cite a statement: each functional spec that lists its test files reads an ID in a name against itself, and `<key>#<ID>` against the file its record declares for the key (R387). */
+export function testCitesOf(reading: Reading, abs: string, id: string): TestCite[] {
+	const out: TestCite[] = []
+	const bare = new RegExp(`(?<![\\w.#/-])${esc(id)}(?![\\w-]|\\.\\d)`, 'g')
+	const keyed = new RegExp(`(?<![\\w.#/-])([a-z0-9][a-z0-9-]*)#${esc(id)}(?![\\w-]|\\.\\d)`, 'g')
+	for (const spec of reading.files) {
+		if (!spec.endsWith('.spec.md')) continue
+		const doc = reading.doc(spec)
+		const entries = readEntries(doc.front)
+		const keys = new Map<string, string>()
+		for (const r of [entries.implements, entries.imports])
+			for (const [k, ref] of r) if (!/^[A-Za-z][A-Za-z0-9+.-]*:\/\//.test(ref)) keys.set(k, resolve(dirname(spec), ref))
+		for (const file of testsOf(spec, doc.front)) {
+			if (!reading.fs.isFile(file)) continue
+			reading.fs
+				.read(file)
+				.split('\n')
+				.forEach((line, index) => {
+					for (const m of line.matchAll(NAME)) {
+						const name = m[2] as string
+						if (spec === abs)
+							for (const t of name.matchAll(bare)) out.push({ spec, file, index, name, token: t[0], key: '' })
+						for (const t of name.matchAll(keyed))
+							if (keys.get(t[1] as string) === abs)
+								out.push({ spec, file, index, name, token: t[0], key: t[1] as string })
+					}
+				})
+		}
+	}
+	return out
+}
+
+/** The design spec a realization covers, the one beside it (R484), or none for any other file. */
+export const designOf = (file: string): string | undefined =>
+	basename(file) === 'realization.md' ? resolve(dirname(file), 'README.md') : undefined
+
+/**
+ * What an item names, as the statements it names by its form (a range names its two ends, R490). A bare ID in a
+ * realization names the design spec beside it (R484), whatever the resolver reads it as.
+ */
+export function namesOf(reading: Reading, file: string, item: string, list: 'from' | 'serves' | 'decided-by') {
+	const design = designOf(file)
+	if (design) {
+		const a = atomOf(list, item, declaredOf(readEntries(reading.doc(file).front)))
+		if (a.kind === 'ids' && a.q === '')
+			return a.members.flatMap((m) => {
+				const mm = member(m)
+				return 'id' in mm
+					? [{ file: design, id: mm.id }]
+					: 'first' in mm
+						? [
+								{ file: design, id: mm.first },
+								{ file: design, id: mm.last },
+							]
+						: []
+			})
+	}
+	return reading.ctx.resolver.names(item, file, list)
+}
+/** The statements the one at line `i` holds: a use case with its extensions, or a heading over criteria (R349). */
+export function heldBy(doc: ReturnType<Reading['doc']>, i: number): string[] {
+	const held: string[] = []
+	const first = doc.lines[i] as string
+	const heading = isHeadingStatement(first)
+	const level = heading ? (/^#+/.exec(first.trim())?.[0].length as number) : 0
+	const indent = indentOf(first)
+	for (let k = i + 1; k < doc.lines.length; k++) {
+		const l = doc.lines[k] as string
+		if (doc.skip[k]) continue
+		if (heading) {
+			const h = /^(#{1,6})\s/.exec(l)
+			if (h && (h[1] as string).length <= level) break
+		} else if (l.trim() !== '' && indentOf(l) <= indent) break
+		if (isStatementStart(l)) {
+			const p = parseAt(doc, k)
+			if (p.ok && p.id !== undefined) held.push(p.id)
+		}
+	}
+	return held
+}
+
+/**
+ * Every statement or line with references that names the statement through one of its lists, the statement's own line
+ * left out. With `own` set to the index range of the statement's realization section, the lines of that range are left
+ * out too (R409); a renumbering keeps them, since their items are rewritten (R483).
+ */
+export function citersOf(
+	reading: Reading,
+	abs: string,
+	id: string,
+	index: number,
+	skip?: { file: string; from: number; to: number },
+): Cite[] {
+	const cites: Cite[] = []
+	for (const file of reading.files) {
+		const f = reading.findings(file)
+		const byLine = new Map<number, Cite>()
+		for (const c of f.cites) {
+			const named = namesOf(reading, file, c.item, CITE_LIST[c.list]).some(
+				(n) => resolve(n.file) === abs && n.id === id,
+			)
+			if (!named) continue
+			if (file === abs && c.line - 1 === index) continue
+			if (skip && file === skip.file && c.line - 1 >= skip.from && c.line - 1 < skip.to) continue
+			let cite = byLine.get(c.line)
+			if (!cite) {
+				cite = {
+					abs: file,
+					index: c.line - 1,
+					label: c.statement,
+					...(c.id !== undefined ? { id: c.id } : {}),
+					items: [],
+				}
+				byLine.set(c.line, cite)
+				cites.push(cite)
+			}
+			cite.items.push({ list: CITE_LIST[c.list], item: c.item })
+		}
+	}
+	return cites
+}
+
+/** The first citation that holds the statement as an end of a range (R321): its file, line, and the range as written. */
+export function rangeEndOf(
+	reading: Reading,
+	cites: Cite[],
+	abs: string,
+	id: string,
+): { file: string; line: number; range: string } | undefined {
+	for (const c of cites) {
+		const declared = declaredOf(readEntries(reading.doc(c.abs).front))
+		for (const it of c.items) {
+			const a = atomOf(it.list, it.item, declared)
+			if (a.kind !== 'ids') continue
+			for (const m of a.members)
+				if (
+					isRange(m) &&
+					namesOf(reading, c.abs, itemOf(a.q, m), it.list).some((n) => resolve(n.file) === abs && n.id === id)
+				)
+					return { file: c.abs, line: c.index + 1, range: itemOf(a.q, m) }
+		}
+	}
+	return undefined
+}

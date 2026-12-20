@@ -2,7 +2,7 @@
 // This is the one shared source (R201): the table of subcommands. Each skill's own entry, src/skill-scripts/rules/<skill>.ts,
 // serves only the subcommands its skill text calls (R202); any other is the usual usage error.
 // Full usage: rules.mjs validate <spec path> [--kind child|standalone] [--ready] [--review-since <rev>] [--split <commit>] [--tests <path>]... (src/spec/validate.spec.md)
-//   | check-spec [--part <spec file or folder>]... [<root>] (src/spec/project.spec.md, root.spec.md) | create <spec file> --section <heading> (--prefix <P> | --id <ID>) --state <s> --text <t> [--from <item>]... [--serves <item>]... [--decided-by <item>]... [--why <r>] [--record <p>] [--edge <line with {id}>] [--root <dir>] (create.spec.md) | read <path>#<ID>|<ID> [--root <dir>] (show.spec.md) | update <path>#<ID>|<ID>|<path>#<UC ID> <Field>|<spec file> [--text <t>] [--state <s>] [--add-from <item>]... [--remove-from <item>]... [--add-serves <item>]... [--remove-serves <item>]... [--add-decided-by <item>]... [--remove-decided-by <item>]... [--entry <key>=<url>]... [--record <p>] [--root <dir>] (statement-update.spec.md) | remove <path>#<ID>|<ID> (--successor <path>#<ID>|<ID>|none [--reason <text>] | --keep) [--record <p>] [--root <dir>] (statement-remove.spec.md) | lint <file> | statement "<line>" ["<annotation>"] (statement.spec.md) | migrate [--dry-run] [--mappings <file.jsonl>] [<root>] (migrate.spec.md) | next-id <file> <prefix> [--also <file>]... (ids.spec.md) | repair --a <state> [--a-date <d>] --b <state> [--b-date <d>] [--evidence a|b|both|none] (repair.spec.md)
+//   | check-spec [--part <spec file or folder>]... [<root>] (src/spec/project.spec.md, root.spec.md) | create <spec file> --section <heading> (--prefix <P> | --id <ID>) --state <s> --text <t> [--from <item>]... [--serves <item>]... [--decided-by <item>]... [--why <r>] [--record <p>] [--edge <line with {id}>] [--root <dir>] (create.spec.md) | read <path>#<ID>|<ID> [--root <dir>] (show.spec.md) | update <path>#<ID>|<ID>|<path>#<UC ID> <Field>|<spec file> [--text <t>] [--state <s>] [--add-from <item>]... [--remove-from <item>]... [--add-serves <item>]... [--remove-serves <item>]... [--add-decided-by <item>]... [--remove-decided-by <item>]... [--entry <key>=<url>]... [--record <p>] [--root <dir>] (statement-update.spec.md) | remove <path>#<ID>|<ID> (--successor <path>#<ID>|<ID>|none [--reason <text>] | --keep) [--record <p>] [--root <dir>] (statement-remove.spec.md) | renumber <path>#<ID>|<ID> <new ID> [--record <p>] [--root <dir>] (statement-renumber.spec.md) | lint <file> | statement "<line>" ["<annotation>"] (statement.spec.md) | migrate [--dry-run] [--mappings <file.jsonl>] [<root>] (migrate.spec.md) | next-id <file> <prefix> [--also <file>]... (ids.spec.md) | repair --a <state> [--a-date <d>] --b <state> [--b-date <d>] [--evidence a|b|both|none] (repair.spec.md)
 //   | conservative <before spec> <after spec> | conservative <spec> --before <rev> (conservative.spec.md)
 //   | deprecate <spec path> [--replaced-by <feature>] (deprecate.spec.md) | facts <spec path> (facts.spec.md)
 //   | record functional|design|thin --file <path> --criterion <id> ... (record.spec.md) | roll-up [--thin] <verdict>... | gate [--script pass|fail] [--row <standing>:<run>]... <verdict>... | hash --input <path>...
@@ -37,6 +37,7 @@ import { defaultRoot } from '../spec/root.js'
 import { showStatement } from '../spec/show.js'
 import { isAnnotationLine, isFieldLine, isStatementLine, lint, parseStatement } from '../spec/statement.js'
 import { removeStatement } from '../spec/statement-remove.js'
+import { renumberStatement } from '../spec/statement-renumber.js'
 import { updateStatement } from '../spec/statement-update.js'
 import { validate } from '../spec/validate.js'
 import { type CheckBase, type CheckKind, type CheckRun, checkVerdict, isCheckBase } from '../verdicts/check.js'
@@ -435,6 +436,24 @@ export const commands = {
 				reason: optional('reason'),
 				keep: flags.has('keep'),
 				record: optional('record'),
+			}),
+		)
+		if (!result.done) throw new Failed(result)
+		return result
+	},
+	renumber: (args: Args): unknown => {
+		const { flags, rest } = parse(args, [])
+		const [name, newId] = rest
+		if (name === undefined || newId === undefined || rest.length !== 2)
+			throw new UsageError('renumber takes one statement, <path>#<ID> or an ID, and the new ID')
+		const hash = name.lastIndexOf('#')
+		const hint = hash > 0 ? dirname(resolve(name.slice(0, hash))) : process.cwd()
+		const root = flags.has('root') ? resolve(one(flags, 'root')) : projectRoot(hint)
+		const result = guard(() =>
+			renumberStatement(root, {
+				statement: name,
+				newId,
+				record: flags.has('record') ? one(flags, 'record') : undefined,
 			}),
 		)
 		if (!result.done) throw new Failed(result)

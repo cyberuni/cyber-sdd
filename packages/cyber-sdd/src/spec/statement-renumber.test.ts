@@ -1,0 +1,372 @@
+import { spawnSync } from 'node:child_process'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { checkProject } from './project.js'
+import { REGISTRY_FILE, type Registry } from './registry.js'
+import { type RenumberInput, renumberStatement } from './statement-renumber.js'
+
+let root: string
+const at = (path: string) => join(root, path)
+const put = (path: string, text: string) => {
+	mkdirSync(dirname(at(path)), { recursive: true })
+	writeFileSync(at(path), text)
+}
+const get = (path: string) => readFileSync(at(path), 'utf8')
+const maybe = (path: string) => (existsSync(at(path)) ? get(path) : null)
+const stmt = (id: string, ann = '', state = 'directed') =>
+	`- ${id} (${state}) text of ${id}.\n  <!-- ail id: ${id}${ann === '' ? '' : `; ${ann}`} -->\n`
+const spec = (records: string, ...items: string[]) =>
+	`---\n${records}metadata:\n  ail: "1.0"\n---\n\n# T\n\n## Requirements\n\n${items.join('')}\n## Notes\n\nplain.\n`
+const IMP = 'imports:\n  spec: ../.agents/spec/README.md\n'
+const DESIGN = '.agents/spec/README.md'
+const FN = 'src/a.spec.md'
+const RECORD = '.agents/spec/changes.md'
+const noHistory = () => []
+const registry = (): Registry => JSON.parse(get(REGISTRY_FILE)) as Registry
+const retired = (file = DESIGN) => registry().files[file]?.retired ?? []
+const ann = (id: string, file = DESIGN) => new RegExp(`<!-- ail id: ${id}[^>]*-->`).exec(get(file))?.[0]
+/** The design spec of most tests: R4 cites R1, R2 and R3; R5 cites R4; R6 stands alone. */
+const base = () =>
+	put(
+		DESIGN,
+		spec(
+			'',
+			stmt('R1'),
+			stmt('R2'),
+			stmt('R3'),
+			stmt('R4', 'sdd.from: R1, R2; sdd.serves: R3', 'induced'),
+			stmt('R5', 'sdd.from: R4', 'induced'),
+			stmt('R6'),
+		),
+	)
+const snapshot = () => ({ design: get(DESIGN), fn: get(FN), registry: maybe(REGISTRY_FILE), record: maybe(RECORD) })
+const run = (newId: string, statement = 'R4', input: Partial<RenumberInput> = {}) =>
+	renumberStatement(root, { statement, newId, cwd: root, ...input }, { history: noHistory })
+type Refusal = Extract<ReturnType<typeof run>, { done: false }>
+type Done = Extract<ReturnType<typeof run>, { done: true }>
+/** Asserts a refusal that changed no file. */
+const refused = (newId: string, statement = 'R4', input: Partial<RenumberInput> = {}): Refusal => {
+	const before = snapshot()
+	const r = run(newId, statement, input)
+	expect(snapshot()).toEqual(before)
+	expect(r.done).toBe(false)
+	return r as Refusal
+}
+const done = (newId: string, statement = 'R4', input: Partial<RenumberInput> = {}): Done => {
+	const r = run(newId, statement, input)
+	expect(r).toMatchObject({ done: true })
+	return r as Done
+}
+const realization = (...sections: string[]) =>
+	`---\nimplements:\n  spec: ./README.md\nmetadata:\n  ail: "1.0"\n---\n\n# Realization\n\n${sections.join('\n')}`
+
+beforeEach(() => {
+	root = mkdtempSync(join(tmpdir(), 'statement-renumber-'))
+	put('package.json', '{}\n')
+	base()
+	put(FN, spec(IMP, stmt('E1', 'sdd.from: spec#R4'), stmt('E2', 'sdd.from: spec#R1')))
+})
+afterEach(() => rmSync(root, { recursive: true, force: true }))
+
+describe('renumber a statement and repair its citers (spec-integrity UC22)', () => {
+	it('E1: the statement carries the new ID in its line, annotation, and record entry, a citer cites the new ID, and the old ID is retired', () => {
+		put(RECORD, '# Changes\n\n## R4\n\nSource: the Council.\n\n## R6\n\nSource: elsewhere.\n')
+		const r = done('R9', 'R4', { record: 'Council said so.' })
+		expect(r).toMatchObject({ id: 'R4', newId: 'R9', file: DESIGN, registry: 'created' })
+		expect(r.rewritten).toContainEqual({ file: DESIGN, line: 18, list: 'sdd.from', from: 'R4', to: 'R9' })
+		const design = get(DESIGN)
+		expect(design).toContain('- R9 (induced) text of R4.')
+		expect(design).not.toContain('- R4 (')
+		expect(ann('R9')).toBe('<!-- ail id: R9; sdd.from: R1, R2; sdd.serves: R3 -->')
+		expect(ann('R5')).toBe('<!-- ail id: R5; sdd.from: R9 -->')
+		const record = get(RECORD)
+		expect(record).not.toContain('## R4\n')
+		expect(record).toContain(
+			'## R9\n\nSource: the Council.\n\nCouncil said so. Renumbered through the command from R4 to R9.',
+		)
+		expect(record).toContain('## R6\n\nSource: elsewhere.')
+		expect(record).toMatch(
+			/## R5\n\nCouncil said so\. R4 was renumbered through the command and replaced by R9 \(\.agents\/spec\/README\.md#R9\): sdd\.from R4 became R9\.\n/,
+		)
+		expect(retired()).toEqual(['R4'])
+		expect(registry().files[DESIGN]?.statements.R9).toBeDefined()
+		expect(checkProject(root).failures).toEqual([])
+	})
+	it('E2: a citer in a functional spec or another spec cites the new ID through the key it already uses', () => {
+		put(
+			'src/b.spec.md',
+			spec('imports:\n  d: ../.agents/spec/README.md\n', stmt('E1', 'sdd.from: d#R4; sdd.serves: d#R4')),
+		)
+		const r = done('R9')
+		expect(ann('E1', FN)).toBe('<!-- ail id: E1; sdd.from: spec#R9 -->')
+		expect(ann('E1', 'src/b.spec.md')).toBe('<!-- ail id: E1; sdd.from: d#R9; sdd.serves: d#R9 -->')
+		expect(r.rewritten.map((x) => x.file)).toEqual([DESIGN, FN, 'src/b.spec.md', 'src/b.spec.md'])
+		expect(get('src/b.changes.md')).toContain('R4 was renumbered through the command and replaced by R9')
+		expect(checkProject(root).failures).toEqual([])
+	})
+	it('E3: for an E ID of a functional spec, the decision-graph edge label that defines it carries the new ID', () => {
+		put(
+			FN,
+			`---\n${IMP}metadata:\n  ail: "1.0"\n---\n\n# T\n\n\`\`\`mermaid\nflowchart TD\n  U([Do it])\n  U -->|E1: one| o1[One]\n  U -->|E2: two| o2[Two]\n\`\`\`\n\n${stmt('E1')}${stmt('E2')}`,
+		)
+		const r = done('E7', `${FN}#E2`)
+		const text = get(FN)
+		expect(text).toContain('U -->|E7: two| o2[Two]')
+		expect(text).toContain('U -->|E1: one| o1[One]')
+		expect(text).not.toContain('|E2')
+		expect(r.renamed).toContain(`the decision-graph edge label E2 in ${FN}:14`)
+		expect(retired(FN)).toEqual(['E2'])
+		expect(checkProject(root).failures).toEqual([])
+	})
+	it("E4: a new ID in use in the statement's spec file, or used there before and removed, is refused", () => {
+		const held = refused('R6')
+		expect(held).toMatchObject({ reason: 'in-use' })
+		expect(held.message).toContain('R6 is held by')
+		// the same ID in another spec file is no obstacle
+		put('src/b.spec.md', spec('', stmt('R9')))
+		expect(run('R9')).toMatchObject({ done: true })
+		// R4 was retired by the renumbering: it is never taken again
+		const again = refused('R4', `${DESIGN}#R9`)
+		expect(again).toMatchObject({ reason: 'used-before' })
+		// the history of the file counts as the registry does
+		put(DESIGN, get(DESIGN))
+		const r = renumberStatement(root, { statement: 'R5', newId: 'R20', cwd: root }, { history: () => ['R20'] })
+		expect(r).toMatchObject({ done: false, reason: 'used-before' })
+	})
+	it('E5: an ID that is an end of a cited range is refused, the range named, and no file changes', () => {
+		put(
+			DESIGN,
+			spec('', stmt('R1'), stmt('R2'), stmt('R3'), stmt('R4'), stmt('R5'), stmt('R7', 'sdd.from: R1..R5', 'induced')),
+		)
+		expect(refused('R9', 'R5')).toMatchObject({ reason: 'range', item: 'R1..R5' })
+		expect(refused('R9', 'R1')).toMatchObject({ reason: 'range' })
+		// a braced group names the range as written
+		put(FN, spec(IMP, stmt('E1', 'sdd.from: spec#{R1..R5, R4}', 'induced')))
+		expect(refused('R9', 'R5').item).toBe('R1..R5')
+	})
+	it('E6: an ID inside a cited range without being an end leaves the range as it is, and the check reports it valid', () => {
+		put(
+			DESIGN,
+			spec('', stmt('R1'), stmt('R2'), stmt('R3'), stmt('R4'), stmt('R5'), stmt('R7', 'sdd.from: R1..R5', 'induced')),
+		)
+		const r = done('R60', 'R3')
+		expect(r.rewritten).toEqual([])
+		expect(ann('R7')).toBe('<!-- ail id: R7; sdd.from: R1..R5 -->')
+		expect(get(DESIGN)).toContain('- R60 (directed) text of R3.')
+		expect(checkProject(root).failures).toEqual([])
+	})
+	it('E7: an old ID that does not exist, a key, an ambiguous bare ID, and a line with no ID are refused and name what is wrong', () => {
+		expect(refused('R9', 'R99')).toMatchObject({ reason: 'missing' })
+		expect(refused('R9', 'spec#R4').reason).toBe('key-name')
+		expect(refused('R9', '.agents/nothing.md#R4').reason).toBe('missing')
+		expect(refused('R9', 'R1 Trigger').reason).toBe('missing')
+		put(FN, spec(IMP, stmt('R4'), stmt('E1')))
+		const amb = refused('R9', 'R4')
+		expect(amb).toMatchObject({ reason: 'ambiguous' })
+		expect(amb.candidates).toHaveLength(2)
+		// named by its path, it is renumbered
+		expect(run('R9', `${FN}#R4`)).toMatchObject({ done: true, id: 'R4', file: FN })
+		expect(refused('', 'R5').reason).toBe('usage')
+	})
+	it('E8: a new ID of another prefix, of another level, or naming a place in another spec is refused', () => {
+		expect(refused('E9').message).toContain('another prefix')
+		expect(refused('R9.1').reason).toBe('prefix')
+		expect(refused('9').reason).toBe('usage')
+		expect(refused('nine').reason).toBe('usage')
+		const other = refused(`${FN}#R9`)
+		expect(other).toMatchObject({ reason: 'other-spec' })
+		expect(other.message).toContain(FN)
+		expect(refused('spec#R9').reason).toBe('key-name')
+		// the path of its own spec file is fine
+		expect(run(`${DESIGN}#R9`)).toMatchObject({ done: true, newId: 'R9' })
+		// an extension keeps its use case
+		put(
+			DESIGN,
+			`${spec('', stmt('R1'))}\n## Use cases\n\n### UC1 (induced) — Do it (A1)\n<!-- ail id: UC1; sdd.from: R1 -->\n\n- Extensions:\n  - UC1.1 (induced) one.\n    <!-- ail id: UC1.1; sdd.from: R1 -->\n`,
+		)
+		expect(refused('UC2.1', 'UC1.1').reason).toBe('prefix')
+		expect(run('UC1.4', 'UC1.1')).toMatchObject({ done: true })
+	})
+	it('E9: a new ID that is the old ID is reported and nothing changes', () => {
+		const r = refused('R4')
+		expect(r).toMatchObject({ reason: 'unchanged' })
+		expect(r.message).toContain('already has the ID R4')
+		expect(refused(`${DESIGN}#R4`).reason).toBe('unchanged')
+	})
+	it('E10: a use case that holds extensions, or a statement that holds others, is refused and names what it holds', () => {
+		const uc =
+			'### UC1 (induced) — Do it (A1)\n<!-- ail id: UC1; sdd.from: R1 -->\n\n- Extensions:\n  - UC1.1 (induced) one.\n    <!-- ail id: UC1.1; sdd.from: R1 -->\n  - UC1.2 (induced) two.\n    <!-- ail id: UC1.2; sdd.from: R1 -->\n\n### Next\n\n'
+		put(DESIGN, `${spec('', stmt('R1'))}\n## Use cases\n\n${uc}`)
+		const r = refused('UC5', 'UC1')
+		expect(r).toMatchObject({ reason: 'holds', item: 'UC1.1, UC1.2' })
+		expect(r.message).toContain('UC1.1, UC1.2')
+		// an extension alone is renumbered
+		expect(run('UC1.3', 'UC1.2')).toMatchObject({ done: true })
+		expect(get(DESIGN)).toContain('UC1.3 (induced) two.')
+		put(
+			DESIGN,
+			spec('', '- R1 (directed) outer.\n  - R2 (directed) inner.\n    <!-- ail id: R2 -->\n  <!-- ail id: R1 -->\n'),
+		)
+		expect(refused('R9', 'R1')).toMatchObject({ reason: 'holds', item: 'R2' })
+	})
+	it('E11: the realization key, its edge lines, the annotation items that cited the ID, the Untraced line, and the verdicts row carry the new ID', () => {
+		put(
+			'.agents/spec/realization.md',
+			realization(
+				'## R4\n\n- R4.1 (induced) one.\n  <!-- ail id: R4.1; sdd.from: R4, ../../src/a.spec.md -->\n- R4.2 (induced) two.\n  <!-- ail id: R4.2; sdd.from: ../../src/a.spec.md -->\n',
+				'## R5\n\n- R5.1 (induced) three.\n  <!-- ail id: R5.1; sdd.from: R5, R4 -->\n',
+				'## Untraced\n\n- R3\n',
+			),
+		)
+		put(
+			'.agents/spec/verdicts.md',
+			'# Verdicts\n\n| Criterion | Verdict |\n| --- | --- |\n| R4 | holds |\n| R6 | holds |\n',
+		)
+		put(RECORD, '# Changes\n\n## R4.1\n\nSource: edge.\n')
+		const r = done('R9')
+		const real = get('.agents/spec/realization.md')
+		expect(real).toContain('## R9\n\n- R9.1 (induced) one.\n  <!-- ail id: R9.1; sdd.from: R9, ../../src/a.spec.md -->')
+		expect(real).toContain('- R9.2 (induced) two.\n  <!-- ail id: R9.2; sdd.from: ../../src/a.spec.md -->')
+		expect(real).toContain('<!-- ail id: R5.1; sdd.from: R5, R9 -->')
+		expect(real).toContain('## Untraced\n\n- R3\n')
+		expect(real).not.toContain('R4')
+		expect(get('.agents/spec/verdicts.md')).toBe(
+			'# Verdicts\n\n| Criterion | Verdict |\n| --- | --- |\n| R9 | holds |\n| R6 | holds |\n',
+		)
+		expect(r.renamed).toEqual(
+			expect.arrayContaining([
+				'the verdicts row of R4 in .agents/spec/verdicts.md',
+				'the realization key R4 in .agents/spec/realization.md',
+			]),
+		)
+		// a criterion with no section keeps its Untraced line under the new ID
+		done('R8', 'R3')
+		expect(get('.agents/spec/realization.md')).toContain('## Untraced\n\n- R8\n')
+		expect(get(RECORD)).toContain('## R9.1\n\nSource: edge.')
+		expect(get(RECORD)).toContain('## R5.1\n\nR4 was renumbered through the command and replaced by R9')
+		expect(checkProject(root).failures).toEqual([])
+	})
+	it('E12: each test name of a test file a functional spec lists that cites the ID cites the new ID, and a verdicts row of a functional spec follows', () => {
+		put(
+			FN,
+			`---\ntests:\n  - a.test.ts\n${IMP}metadata:\n  ail: "1.0"\n---\n\n# T\n\n${stmt('E1')}${stmt('E2')}${stmt('E3')}`,
+		)
+		put(
+			'src/a.test.ts',
+			[
+				"describe('a', () => {",
+				"  it('E1: does it', () => {})",
+				"  it('E1, E2: does both', () => {})",
+				"  it('E3 and E1: other', () => {})",
+				"  it('E10: another', () => {})",
+				'})',
+				'',
+			].join('\n'),
+		)
+		put('src/a.verdicts.md', '# V\n\n| Criterion | Verdict |\n| --- | --- |\n| E1 | holds |\n| E2 | holds |\n')
+		const r = done('E7', `${FN}#E1`)
+		expect(get('src/a.test.ts')).toBe(
+			[
+				"describe('a', () => {",
+				"  it('E7: does it', () => {})",
+				"  it('E7, E2: does both', () => {})",
+				"  it('E3 and E7: other', () => {})",
+				"  it('E10: another', () => {})",
+				'})',
+				'',
+			].join('\n'),
+		)
+		expect(r.rewritten).toContainEqual({ file: 'src/a.test.ts', line: 2, list: 'test name', from: 'E1', to: 'E7' })
+		expect(get('src/a.verdicts.md')).toContain('| E7 | holds |')
+		expect(get('src/a.verdicts.md')).not.toContain('| E1 |')
+		expect(checkProject(root).failures).toEqual([])
+	})
+	it('E13: an item keeps its place and its group, in the lists of the statements that cite the ID', () => {
+		put('src/b.spec.md', spec('', stmt('E1'), stmt('E2')))
+		put(
+			FN,
+			spec(
+				`${IMP}  b: ./b.spec.md\n`,
+				stmt('E1', 'sdd.from: spec#{R1, R4}, b#E1', 'induced'),
+				stmt('E2', 'sdd.from: spec#R3, b#E2; sdd.serves: spec#R4'),
+			),
+		)
+		done('R9')
+		expect(ann('E1', FN)).toBe('<!-- ail id: E1; sdd.from: spec#{R1, R9}, b#E1 -->')
+		expect(ann('E2', FN)).toBe('<!-- ail id: E2; sdd.from: spec#R3, b#E2; sdd.serves: spec#R9 -->')
+		expect(checkProject(root).failures).toEqual([])
+	})
+	it('E14: a use case field bullet that cites the ID is rewritten, its paragraph in the use case entry (R402)', () => {
+		put(
+			DESIGN,
+			`${spec('', stmt('R1'), stmt('R2'))}\n## Use cases\n\n### UC1 (induced) — Do it (A1)\n<!-- ail id: UC1; sdd.from: R1 -->\n\n- Success (induced) it is done.\n  <!-- ail sdd.from: R2, R1 -->\n`,
+		)
+		put(FN, spec(IMP, stmt('E1')))
+		done('R9', 'R2')
+		expect(get(DESIGN)).toContain('<!-- ail sdd.from: R9, R1 -->')
+		expect(get(RECORD)).toContain('## UC1\n\nR2 was renumbered through the command and replaced by R9')
+		expect(refused('R9', 'UC1 Success').reason).toBe('usage')
+		expect(checkProject(root).failures).toEqual([])
+	})
+	it('E15: a reference that is invalid elsewhere in the spec set does not block the renumbering, and the check goes on reporting it', () => {
+		put(FN, spec(IMP, stmt('E1', 'sdd.from: spec#R4'), stmt('E2', 'sdd.from: spec#R77')))
+		expect(run('R9')).toMatchObject({ done: true })
+		expect(ann('E1', FN)).toBe('<!-- ail id: E1; sdd.from: spec#R9 -->')
+		expect(
+			checkProject(root)
+				.failures.map((f) => f.message)
+				.join(),
+		).toContain('R77')
+	})
+	it('E16: a file another writer changed after it was read stops the write, which names it and writes none', () => {
+		const before = snapshot()
+		const r = renumberStatement(
+			root,
+			{ statement: 'R4', newId: 'R9', cwd: root },
+			{ history: noHistory, afterCheck: () => put(FN, `${get(FN)}\nchanged\n`) },
+		)
+		expect(r).toMatchObject({ done: false, reason: 'changed' })
+		expect(r.done === false && r.message).toContain('src/a.spec.md changed since it was read')
+		expect(get(DESIGN)).toBe(before.design)
+		expect(existsSync(at(RECORD))).toBe(false)
+	})
+	it('E17: a failure found before the writes leaves every file, and one during them is reported with the files written', () => {
+		put(REGISTRY_FILE, '{not json')
+		const reg = refused('R9')
+		expect(reg).toMatchObject({ reason: 'registry' })
+		expect(reg.message).toContain('registry.json')
+		rmSync(at(REGISTRY_FILE))
+		let n = 0
+		const r = renumberStatement(
+			root,
+			{ statement: 'R4', newId: 'R9', cwd: root },
+			{
+				history: noHistory,
+				write: (p, t) => {
+					if (++n === 2) throw new Error('disk full')
+					writeFileSync(p, t)
+				},
+			},
+		)
+		expect(r).toMatchObject({ done: false, reason: 'partial-write' })
+		expect(r.done === false && r.written).toHaveLength(1)
+		expect(r.done === false && r.message).toContain('not undone')
+	})
+	it('E18: rules.mjs renumber gives the result of renumberStatement for the same input', () => {
+		const script = join(import.meta.dirname, '../../skills/spec-controller/scripts/rules.mjs')
+		const exec = (...args: string[]) =>
+			spawnSync('node', [script, 'renumber', ...args], { cwd: root, encoding: 'utf8' })
+		const ok = exec(`${at(DESIGN)}#R4`, 'R9', '--record', 'By the Council.')
+		expect(ok.status).toBe(0)
+		expect(JSON.parse(ok.stdout)).toMatchObject({ done: true, id: 'R4', newId: 'R9' })
+		expect(get(DESIGN)).toContain('R9 (induced)')
+		const before = get(DESIGN)
+		const bad = exec('R5', 'R6')
+		expect(bad.status).toBe(1)
+		expect(JSON.parse(bad.stdout)).toMatchObject({ done: false, reason: 'in-use' })
+		expect(get(DESIGN)).toBe(before)
+		expect(exec('R5').status).toBe(2)
+	})
+})

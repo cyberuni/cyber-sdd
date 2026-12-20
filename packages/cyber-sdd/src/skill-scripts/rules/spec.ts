@@ -14,6 +14,7 @@ main(() =>
 			'read',
 			'update',
 			'remove',
+			'renumber',
 			'ready',
 			'lint',
 			'statement',

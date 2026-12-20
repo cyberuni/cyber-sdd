@@ -314,4 +314,24 @@ describe('the whole-project check of the spec reference graph (spec-integrity R3
 			rmSync(twin, { recursive: true, force: true })
 		}
 	})
+	it('E22: `rules.mjs check-spec --no-legacy` reads only the keyed forms, so each form before them is a failure, and the default still reads them (R341, R502)', () => {
+		const old = 'implements:\n  - ../.agents/spec/README.md\n'
+		put(
+			'src/old.spec.md',
+			spec(old, stmt('E1', 'sdd.from: parent R1, cyber-sdd#289 Q1, src/a.spec.md'), stmt('E2', 'sdd.from: R1 to R2')),
+		)
+		const script = join(import.meta.dirname, '../../skills/spec-controller/scripts/rules.mjs')
+		const run = (...args: string[]) => spawnSync('node', [script, 'check-spec', ...args, root], { encoding: 'utf8' })
+		expect(checkProject(root).valid).toBe(true)
+		expect(run().status).toBe(0)
+		expect(checkProject(root, { legacy: false }).failures.map((f) => f.file)).toEqual([
+			'src/old.spec.md',
+			'src/old.spec.md',
+			'src/old.spec.md',
+			'src/old.spec.md',
+		])
+		const off = run('--no-legacy')
+		expect(off.status).toBe(1)
+		expect(JSON.parse(off.stdout).failures).toHaveLength(4)
+	})
 })

@@ -3,6 +3,9 @@ implements:
   - ../../.agents/spec/spec-integrity/README.md
 tests:
   - project.test.ts
+imports:
+  spec-integrity: ../../.agents/spec/spec-integrity/README.md
+  rules: ../skill-scripts/rules.ts
 metadata:
   ail: "1.0"
 ---
@@ -51,6 +54,7 @@ flowchart TD
   P -->|E18: a design spec and a functional spec| o18[Both checked alike]
   P -->|E19: a spec file edited by hand| o19[Judged as it stands, whatever the registry holds]
   P -->|E20: a hand edit that left an invalid reference| o20[Reported as any other, repaired through the update command]
+  P -->|E22: the check without the forms before the keyed ones| o22[The failures the migration still has to fix]
 ```
 
 - E1 (induced) when no file of the project holds an invalid reference, the check reports it valid and its outcome says so; a warning never makes it not valid.
@@ -95,3 +99,5 @@ flowchart TD
   <!-- ail id: E20; sdd.from: ../../.agents/spec/spec-integrity/README.md#R335 -->
 - E21 (induced) the commands of the spec set (`check-spec`, `create`, `read`, `update`, `remove`, `renumber`, `create-spec`, `entry`, `move`, `move-statement`, `format`, `remove-spec`, `verify-urls`) are served by the package's command line as `cyber-sdd-2 spec <command> ...` through the one table `rules.mjs` serves, so the same input gives the same JSON on stdout and the same exit code (0, 1 for a refusal, 2 for a usage error) from either entry point (R342).
   <!-- ail id: E21; sdd.from: src/spec-command.ts, ../../.agents/spec/spec-integrity/README.md#R342 -->
+- E22 (induced) `rules.mjs check-spec --no-legacy` runs the check with only the keyed forms read (`legacy: false`), so a decision, `parent R295`, a bare ID of the parent, a package-root path, and a range written `R1 to R3` in a `sdd.from` or `sdd.serves` list are each reported as a failure, and the count is the work left for the migration to the keyed forms; without the flag the check reads the forms before the keyed ones, as it does today (R341, R502).
+  <!-- ail id: E22; sdd.from: spec-integrity#{R341, R502}, rules -->

@@ -91,3 +91,9 @@ Source: spec-integrity R334, R398 (induced), the check's scope, which the code a
 Source: spec-integrity R335 (induced), the check's scope, which the code already carried and the functional spec did not name. Induced from `src/spec/project.ts`, with its test `E20`.
 ## E21
 Source: spec-integrity R342 (induced), the package's command line serves the commands as `rules.mjs` does. Induced from `src/spec-command.ts`, its test `E21`.
+
+## E22
+
+Source: spec-integrity R341, R502 (induced), unit 8a of its build: the count of the migration to the keyed forms, which the narrowing of unit 8 waits on. Induced from `src/skill-scripts/rules.ts`, the `check-spec` subcommand, with its test `E22` in `project.test.ts`.
+
+Updated through the command: added sdd.from rules; removed sdd.from src/skill-scripts/rules.ts; imports entry rules.

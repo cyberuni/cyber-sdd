@@ -104,4 +104,10 @@ describe('the form a command writes a reference in (spec-integrity R472, R473, R
 		})
 		expect(r.ok ? r.kept : []).toHaveLength(1)
 	})
+	it('E11: an entry added to a file opted in by the comment line gives it front matter that carries the opt-in, in place of the comment', () => {
+		expect(addEntry('<!-- ail 1.0 -->\n\n# T\n\ntext\n', 'imports', 'ctl', '../c.spec.md')).toEqual({
+			ok: true,
+			text: '---\nimports:\n  ctl: ../c.spec.md\nmetadata:\n  ail: "1.0"\n---\n\n# T\n\ntext\n',
+		})
+	})
 })

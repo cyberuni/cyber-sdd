@@ -45,3 +45,7 @@ Source: spec-integrity R472, R473 (approved by the Council), unit 7a of its buil
 ## E10
 
 Source: spec-integrity R514, R529 (approved by the Council), unit 7a of its build. Induced from `src/spec/refwrite.ts`, with its test `E10`.
+
+## E11
+
+Source: spec-integrity R532 (induced), found by the spike of unit 8a: `update` on the root design spec, opted in by the comment line, wrote front matter above the comment, the file lost its opt-in, and the write was refused with 27 invalid references. Induced from `src/spec/refwrite.ts`, with its test `E11`.

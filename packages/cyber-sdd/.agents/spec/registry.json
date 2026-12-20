@@ -47883,6 +47883,23 @@
 							]
 						}
 					]
+				},
+				"E22": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#{R341, R502}",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R341",
+								".agents/spec/spec-integrity/README.md#R502"
+							]
+						},
+						{
+							"list": "sdd.from",
+							"item": "rules",
+							"resolved": []
+						}
+					]
 				}
 			},
 			"retired": []
@@ -48461,6 +48478,160 @@
 			},
 			"retired": []
 		},
+		"src/spec/refs-migrate.spec.md": {
+			"statements": {
+				"A1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "./refs-migrate.ts",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#R345",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R345"
+							]
+						}
+					]
+				},
+				"E1": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "./refs-migrate.ts",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#{R501, R502}",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R501",
+								".agents/spec/spec-integrity/README.md#R502"
+							]
+						}
+					]
+				},
+				"E2": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "./refs-migrate.ts",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#{R437, R472, R490}",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R437",
+								".agents/spec/spec-integrity/README.md#R472",
+								".agents/spec/spec-integrity/README.md#R490"
+							]
+						}
+					]
+				},
+				"E3": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "./refs-migrate.ts",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#{R435, R500, R514}",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R435",
+								".agents/spec/spec-integrity/README.md#R500",
+								".agents/spec/spec-integrity/README.md#R514"
+							]
+						}
+					]
+				},
+				"E4": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "./refs-migrate.ts",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#R502",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R502"
+							]
+						}
+					]
+				},
+				"E5": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "./refs-migrate.ts",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#R502",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R502"
+							]
+						}
+					]
+				},
+				"E6": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "./refs-migrate.ts",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#R331",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R331"
+							]
+						}
+					]
+				},
+				"E7": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "./refs-migrate.ts",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#R345",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R345"
+							]
+						}
+					]
+				},
+				"E8": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "../skill-scripts/rules.ts",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#R345",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R345"
+							]
+						}
+					]
+				}
+			},
+			"retired": []
+		},
 		"src/spec/refwrite.spec.md": {
 			"statements": {
 				"A1": {
@@ -48648,6 +48819,22 @@
 							"item": "../../.agents/spec/spec-integrity/README.md#R529",
 							"resolved": [
 								".agents/spec/spec-integrity/README.md#R529"
+							]
+						}
+					]
+				},
+				"E11": {
+					"references": [
+						{
+							"list": "sdd.from",
+							"item": "refwrite",
+							"resolved": []
+						},
+						{
+							"list": "sdd.from",
+							"item": "spec-integrity#R532",
+							"resolved": [
+								".agents/spec/spec-integrity/README.md#R532"
 							]
 						}
 					]

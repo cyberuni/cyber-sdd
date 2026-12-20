@@ -7,6 +7,7 @@ import { type Document, isMap, isScalar, isSeq, parseDocument, Scalar, YAMLMap }
 import { type Entries, isKey, readEntries } from './entries.js'
 import { read } from './markdown.js'
 import { type Ctx, classify, type DeclaredKeys, fragmentOf, type Member } from './reference.js'
+import { optedIn, withOptIn } from './statement.js'
 
 export type RecordName = 'implements' | 'imports' | 'sources'
 
@@ -101,7 +102,11 @@ export function addEntry(
 ): { ok: true; text: string } | { ok: false; message: string } {
 	const found = frontOf(text)
 	const block = `${record}:\n  ${key}: ${/[:#'"\s]/.test(reference) ? JSON.stringify(reference) : reference}\n`
-	if (!found) return { ok: true, text: `---\n${block}---\n${text}` }
+	// A file opted in by the comment line keeps its one opt-in in the front matter it is given (R532, E11).
+	if (!found) {
+		const made = `---\n${block}---\n${text}`
+		return { ok: true, text: optedIn(read(text)) ? withOptIn(made) : made }
+	}
 	const doc = parseDocument(found.front)
 	if (doc.errors.length > 0) return { ok: false, message: `its front matter cannot be read: ${doc.errors[0]?.message}` }
 	if (doc.contents !== null && !isMap(doc.contents))

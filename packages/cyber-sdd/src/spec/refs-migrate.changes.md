@@ -1,0 +1,39 @@
+# Changes
+
+The record of the statements of `refs-migrate.spec.md` (spec-integrity unit 8a).
+
+## A1
+
+Source: the migration of the existing specs from the forms before the keyed ones to the keyed ones (spec-integrity R341, R345, R502), unit 8a of its build. Placement: the actor, the caller of the one-shot plan.
+
+## E1
+
+Source: spec-integrity R501, R502 (induced), unit 8a of its build: a decision in `sdd.from` goes to `sdd.decided-by` (K1 of the unit's plan). Induced from `src/spec/refs-migrate.ts`, with its test `E1`.
+
+## E2
+
+Source: spec-integrity R437, R472, R490 (induced), unit 8a of its build: `parent R<n>`, bare IDs, ranges, and qualified items become the path of the file that declares them (K2). Induced from `src/spec/refs-migrate.ts`, with its test `E2`.
+
+## E3
+
+Source: spec-integrity R435, R500, R514 (induced), unit 8a of its build: a package-root path becomes a path from the citing file, or a URL when it leaves the package (K3, K4). Induced from `src/spec/refs-migrate.ts`, with its test `E3`.
+
+## E4
+
+Source: spec-integrity R502 (induced), unit 8a of its build: the Council list, the items the legacy read cannot map to one file (Q-U8-3). Induced from `src/spec/refs-migrate.ts`, with its test `E4`.
+
+## E5
+
+Source: spec-integrity R502 (induced), unit 8a of its build: decisions with no source wait for it to be named from the dated record (Q-U8-1). Induced from `src/spec/refs-migrate.ts`, with its test `E5`.
+
+## E6
+
+Source: spec-integrity R331 (induced), unit 8a of its build: the citations of removed IDs are the work of unit 8b (K5). Induced from `src/spec/refs-migrate.ts`, with its test `E6`.
+
+## E7
+
+Source: spec-integrity R345 (induced), unit 8a of its build: the plan writes nothing, and says what it covers. Induced from `src/spec/refs-migrate.ts`, with its test `E7`.
+
+## E8
+
+Source: spec-integrity R345 (induced), unit 8a of its build: the plan through `rules.mjs`. Induced from `src/skill-scripts/rules.ts`, with its test `E8`.

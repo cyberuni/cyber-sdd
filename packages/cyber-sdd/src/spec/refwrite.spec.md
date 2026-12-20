@@ -3,6 +3,9 @@ implements:
   - ../../.agents/spec/spec-integrity/README.md
 tests:
   - refwrite.test.ts
+imports:
+  refwrite: ./refwrite.ts
+  spec-integrity: ../../.agents/spec/spec-integrity/README.md
 metadata:
   ail: "1.0"
 ---
@@ -41,6 +44,7 @@ flowchart TD
   K -->|E8: the labels of one decision source| o8[One braced group]
   K -->|E9: a path to a file a record declares| o9[Written through its key]
   K -->|E10: a URL item| o10[Written through an entry holding the URL, or as given]
+  K -->|E11: an entry added to a file opted in by the comment line| o11[Front matter with the opt-in, in place of the comment]
 ```
 
 - E1 (induced) the key of an entry for a file is derived from the file's name without its `.spec.md` or extension, lowercase, with each other run of characters as one `-`, so the same file gives the same key (R498, R446).
@@ -63,3 +67,5 @@ flowchart TD
   <!-- ail id: E9; sdd.from: ../../.agents/spec/spec-integrity/README.md#R472, ../../.agents/spec/spec-integrity/README.md#R473 -->
 - E10 (induced) a URL item is written through an entry holding its URL under a key derived from its name, the key alone for the whole file, and `key#ID` for an item of it; one no key form carries without deriving a URL, as a URL with a fragment that is no ID, is written as given in the list, and the command says so (R514, R529).
   <!-- ail id: E10; sdd.from: ../../.agents/spec/spec-integrity/README.md#R514, ../../.agents/spec/spec-integrity/README.md#R529 -->
+- E11 (induced) an entry added to a file opted in by the `<!-- ail 1.0 -->` line gives the file front matter that carries `metadata.ail: "1.0"` in place of that line, so the file keeps its one opt-in and the items it declares still resolve (R532).
+  <!-- ail id: E11; sdd.from: refwrite, spec-integrity#R532 -->

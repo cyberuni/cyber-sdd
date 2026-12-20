@@ -4488,6 +4488,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Update
 
 The Council 2026-12-20, the user's words: "without a date is fine". An agent revised this, as the spec controller: a `Council` source in `sdd.decided-by` may carry no date, followed by one label or a braced group, as `Council Q59` or `Council {Q59, F17, O55}`; `Council <date>` stays valid and is written when the date is known. Updated through the command: text.
 
+Council 2026-12-20, cyber-sdd#304 Q35 O86 (the user): sdd.decided-by holds only decisions. A finding the Council accepted is cited under the Council's source; an agent's own finding or recommendation the Council never decided stays in the statement's record. An agent revised this, as the spec controller, to state it once, with no case list. Updated through the command: text; added sdd.decided-by cyber-sdd#304 Q35; added sdd.decided-by cyber-sdd#304 O86.
+
 ## R502
 
 Council 2026-12-19, cyber-sdd#289 Q404 O757, the Council's words: "We should work on it now to make sure the syntax is good for all cases"; cyber-sdd#289 Q407, the Council's words: "I would still stick to kebab case as `sdd.decided-by`."; cyber-sdd#289 Q408 O760 and Q409 O762, the Council's words: "q408: ok. q409: ok."; and cyber-sdd#289 Q410 O765, the Council's words: "q410: o765." Read as O757: `sdd.from` and `sdd.serves` hold only references that resolve, and decision items move out of them. It supersedes the decision items in `sdd.from` that cyber-sdd#289 Q297 O523 and Q337 allowed by form. An agent placed this (approved), as a subagent, from UC24.24, to check G21 and G19.

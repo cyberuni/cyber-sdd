@@ -6,9 +6,10 @@
 // first cites it (R509).
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
+import { withChildRow } from './children-table.js'
 import { type CommitReason, commitEdits } from './commit.js'
 import { isKey } from './entries.js'
-import { read } from './markdown.js'
+import { designFileIn, isDesignName, read } from './markdown.js'
 import { deriveKey } from './refwrite.js'
 import { specFiles } from './resolve.js'
 import { isState, writeAnnotation } from './statement.js'
@@ -99,68 +100,7 @@ const posix = (p: string): string => p.split(sep).join('/')
 
 const oneLine = (s: string | undefined): s is string => s !== undefined && s.trim() !== '' && !/[\r\n]/.test(s)
 
-/** The spec file of a design spec's folder: its `spec.md`, or the `README.md` the specs written before it carry. */
-function designFileIn(dir: string): string | undefined {
-	for (const name of ['spec.md', 'README.md']) if (existsSync(join(dir, name))) return join(dir, name)
-	return undefined
-}
-
 const FRONT_OPT_IN = '---\nmetadata:\n  ail: "1.0"\n---\n'
-
-/** The text of a table row, its cells escaped. */
-const row = (cells: string[]): string => `| ${cells.map((c) => c.replaceAll('|', '\\|')).join(' | ')} |`
-
-/**
- * The parent's text with the child's row in its table of children, the table made when it has none (R438, UC26.8): a
- * table whose first column is `Child`, else after the parent's outcome sentence.
- */
-function withChildRow(
-	text: string,
-	cells: { link: string; skill: string; outcome: string },
-): { ok: true; text: string; table: boolean } | { ok: false; message: string } {
-	const doc = read(text)
-	const lines = [...doc.lines]
-	const isRow = (k: number): boolean => !doc.skip[k] && /^\s*\|/.test(lines[k] as string)
-	for (let k = 0; k < lines.length - 1; k++) {
-		if (!isRow(k) || (k > 0 && isRow(k - 1))) continue
-		let end = k
-		while (end + 1 < lines.length && isRow(end + 1)) end++
-		const header = (lines[k] as string)
-			.trim()
-			.replace(/^\||\|$/g, '')
-			.split('|')
-		if ((header[0] as string).trim().toLowerCase() !== 'child' || end < k + 1) {
-			k = end
-			continue
-		}
-		const n = header.length
-		const out = Array.from({ length: n }, () => '')
-		out[0] = cells.link
-		if (n > 2) out[1] = cells.skill
-		if (n > 1) out[n - 1] = cells.outcome
-		lines.splice(end + 1, 0, row(out))
-		return { ok: true, text: lines.join('\n'), table: false }
-	}
-	const h1 = doc.headings.find((h) => h.level === 1)
-	if (!h1) return { ok: false, message: 'it has no title, so it holds no table of children' }
-	// After the outcome sentence and its annotation line, which follow the title.
-	let at = h1.line
-	let k = h1.line
-	while (k < lines.length && (lines[k] as string).trim() === '') k++
-	if (k < lines.length && /^\(\w+\)\s/.test(lines[k] as string)) {
-		at = k + 1
-		if (/^\s+<!--\s*ail\b.*-->\s*$/.test(lines[at] as string)) at++
-	}
-	lines.splice(
-		at,
-		0,
-		'',
-		'| Child | Skill | Loop |',
-		'| --- | --- | --- |',
-		row([cells.link, cells.skill, cells.outcome]),
-	)
-	return { ok: true, text: lines.join('\n'), table: true }
-}
 
 /** Creates a design spec, the root or a child of one, or refuses and writes nothing (UC26). */
 export function createDesignSpec(root: string, input: DesignSpecInput, options: WriteOptions = {}): SpecCreated {
@@ -189,7 +129,7 @@ export function createDesignSpec(root: string, input: DesignSpecInput, options: 
 				item: label,
 			})
 		const inTree = !relative(specRoot, found).startsWith('..') && !isAbsolute(relative(specRoot, found))
-		if (!inTree || !/^(?:spec|README)\.md$/.test(basename(found)))
+		if (!inTree || !isDesignName(basename(found)))
 			return refuse(
 				'not-design',
 				`${label} is no design spec of the project's tree under ${shown(specRoot)}, so nothing was written`,

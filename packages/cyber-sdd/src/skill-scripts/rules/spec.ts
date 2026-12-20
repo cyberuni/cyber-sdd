@@ -17,6 +17,7 @@ main(() =>
 			'remove',
 			'renumber',
 			'entry',
+			'move',
 			'ready',
 			'lint',
 			'statement',

@@ -1,0 +1,71 @@
+// How a command rewrites the items of one citing statement's reference lists (spec-integrity R282, R436, R465, R472): the
+// statement's lists read as atoms, each changed by the command's own rule, the annotation written back under the
+// statement, and the result checked to read as the same statement. `spec-entry.ts` (a re-keyed entry) and `spec-move.ts`
+// (a moved file) share it, so a list is rewritten the one way.
+
+import { annotationOf } from './citers.js'
+import { readEntries } from './entries.js'
+import { type Atom, atomOf, declaredOf, render } from './list-items.js'
+import type { Reading } from './reading.js'
+import type { Ctx } from './reference.js'
+import { parseStatement, writeAnnotation } from './statement.js'
+
+/** One item a command rewrote, with the list it sits in, as written before and after. */
+export interface CiteChange {
+	list: `sdd.${Ctx}`
+	from: string
+	to: string
+}
+
+/**
+ * Rewrites the items of the statement or line at `index` of `abs`, in `lines` (the file's lines, which may have moved by
+ * `delta` since `reading` read them): `edit` is given each atom and changes it, returning whether it did. Nothing is
+ * written when no item changes. `where` opens a refusal's message.
+ */
+export function rewriteCite(
+	reading: Reading,
+	abs: string,
+	index: number,
+	lines: string[],
+	delta: number,
+	where: string,
+	edit: (list: Ctx, atom: Atom) => boolean,
+): { ok: true; changes: CiteChange[] } | { ok: false; message: string } {
+	const at = annotationOf(reading, abs, index)
+	if (!at.ok) return { ok: false, message: `${where} ${at.message}` }
+	const p = at.parsed
+	const declared = declaredOf(readEntries(reading.doc(abs).front))
+	const out = { from: p.from, serves: p.serves, 'decided-by': p.decidedBy }
+	const changes: CiteChange[] = []
+	for (const list of ['from', 'serves', 'decided-by'] as const) {
+		const atoms = out[list].map((raw) => atomOf(list, raw, declared))
+		let touched = false
+		for (const a of atoms) {
+			const was = a.raw.trim()
+			if (!edit(list, a)) continue
+			if (a.kind !== 'opaque') a.touched = true
+			touched = true
+			changes.push({ list: `sdd.${list}`, from: was, to: render(a) })
+		}
+		if (touched) out[list] = atoms.map(render)
+	}
+	if (changes.length === 0) return { ok: true, changes }
+	let annotation: string
+	try {
+		annotation = writeAnnotation({
+			...(p.id !== undefined ? { id: p.id } : {}),
+			from: out.from,
+			decidedBy: out['decided-by'],
+			serves: out.serves,
+			...(p.why !== undefined ? { why: p.why } : {}),
+			...(p.removing !== undefined ? { removing: p.removing } : {}),
+		})
+	} catch (e) {
+		return { ok: false, message: `${where}: ${e instanceof Error ? e.message : String(e)}` }
+	}
+	const check = parseStatement(lines[index + delta] as string, annotation)
+	if (!check.ok) return { ok: false, message: `${where}: ${check.message}` }
+	const own = reading.doc(abs).lines[at.annotation] as string
+	lines[at.annotation + delta] = `${own.match(/^\s*/)?.[0] ?? ''}${annotation}`
+	return { ok: true, changes }
+}

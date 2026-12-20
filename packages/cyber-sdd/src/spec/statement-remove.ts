@@ -162,7 +162,7 @@ function coversOf(
 	item: string,
 	list: 'from' | 'serves',
 ): { file: string; id: string }[] {
-	const design = designOf(file)
+	const design = designOf(file, reading.fs.isFile)
 	if (design) {
 		const a = atomOf(list, item, declaredOf(readEntries(reading.doc(file).front)))
 		if (a.kind === 'ids' && a.q === '') {

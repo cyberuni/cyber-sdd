@@ -4,21 +4,20 @@
 // key replaces the old one in each item that cites through it, in every reference list of the spec file and in the test
 // names of the test files it lists, each citing statement getting a record paragraph. The change goes through the write
 // step, which checks the set whole and writes it with the registry, or writes nothing.
-import { existsSync, readFileSync, statSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { basename, dirname, join, resolve } from 'node:path'
-import { annotationOf, esc, headingOf, itemThroughKey, keyCitersOf, keyTestCitesOf } from './citers.js'
+import { esc, headingOf, itemThroughKey, keyCitersOf, keyTestCitesOf } from './citers.js'
 import { type CommitReason, commitEdits } from './commit.js'
 import { recordFileOf } from './create.js'
 import { isKey, readEntries } from './entries.js'
 import { namesParent } from './integrity.js'
-import { atomOf, declaredOf, render } from './list-items.js'
-import { read } from './markdown.js'
+import { isDesignName, read, specFile } from './markdown.js'
 import { withParagraph } from './paragraph.js'
 import { readProject } from './reading.js'
 import { addEntry, deriveKey, isUrl, type RecordName, removeEntry, renameEntry } from './refwrite.js'
 import { specFiles } from './resolve.js'
-import { parseStatement, writeAnnotation } from './statement.js'
+import { rewriteCite } from './rewrite-cites.js'
 import type { Edit, WriteOptions } from './write.js'
 
 const RECORDS = ['implements', 'imports', 'sources'] as const
@@ -99,14 +98,6 @@ const refuse = (
 
 const oneLine = (s: string | undefined): s is string => s !== undefined && s.trim() !== '' && !/[\r\n]/.test(s)
 
-/** The spec file of a path: the file, or the `spec.md` or `README.md` of a folder. */
-function fileOf(path: string): string | undefined {
-	if (!existsSync(path)) return undefined
-	if (!statSync(path).isDirectory()) return path
-	for (const name of ['spec.md', 'README.md']) if (existsSync(join(path, name))) return join(path, name)
-	return undefined
-}
-
 /** Changes a spec file's `implements:`, `imports:`, or `sources:` record, or refuses and writes nothing (UC32). */
 export function changeEntry(root: string, input: EntryInput, options: WriteOptions = {}): EntryChanged {
 	const base = resolve(root)
@@ -117,7 +108,7 @@ export function changeEntry(root: string, input: EntryInput, options: WriteOptio
 	const reading = readProject(base, { legacy })
 	const shown = (p: string): string => reading.shown(p)
 	const given = resolve(cwd, input.file)
-	const abs = fileOf(given)
+	const abs = specFile(given)
 	// UC32.3: the spec file does not exist.
 	if (abs === undefined || !reading.files.includes(resolve(abs)))
 		return refuse(
@@ -136,7 +127,8 @@ export function changeEntry(root: string, input: EntryInput, options: WriteOptio
 	const declaresDesign = (ref: string): boolean =>
 		basename(abs) === 'realization.md' &&
 		!isUrl(ref) &&
-		['spec.md', 'README.md'].some((n) => resolve(here, ref) === join(here, n))
+		isDesignName(basename(resolve(here, ref))) &&
+		dirname(resolve(here, ref)) === here
 	/** The file a path reference names, read from the spec file's folder (R435) or the home folder (R500). */
 	const targetOf = (ref: string): string => (ref.startsWith('~/') ? join(homedir(), ref.slice(2)) : resolve(here, ref))
 	const named = (key: string): string => `${key}: ${entries[recordOfKey(key) as RecordName].get(key)}`
@@ -303,52 +295,17 @@ export function changeEntry(root: string, input: EntryInput, options: WriteOptio
 		// The front matter is written again, so each line of the body moves by the lines the front gained or lost.
 		const delta = after.split('\n').length - before.split('\n').length
 		const lines = after.split('\n')
-		const declared = declaredOf(entries)
 		const records = new Map<string, string | undefined>()
 		for (const c of keyCitersOf(reading, abs, old)) {
-			const at = annotationOf(reading, abs, c.index)
-			if (!at.ok) return refuse('form', `${rel}:${c.index + 1} ${at.message}, so nothing was written`)
-			const p = at.parsed
-			const out = { from: p.from, serves: p.serves, 'decided-by': p.decidedBy }
-			const changes: string[] = []
-			for (const list of ['from', 'serves', 'decided-by'] as const) {
-				const atoms = out[list].map((raw) => atomOf(list, raw, declared))
-				let touched = false
-				for (const a of atoms) {
-					if (!itemThroughKey(a, old)) continue
-					const text = a.raw.trim()
-					if (a.kind === 'ids') a.q = to
-					else if (a.kind === 'source') a.source = `${to}${a.source.slice(old.length)}`
-					else a.raw = `${to}${text.slice(old.length)}`
-					if (a.kind !== 'opaque') a.touched = true
-					touched = true
-					const now = render(a)
-					changes.push(`sdd.${list} ${text} became ${now}`)
-					rewritten.push({ file: rel, line: c.index + 1, list: `sdd.${list}`, from: text, to: now })
-				}
-				if (touched) out[list] = atoms.map(render)
-			}
-			let annotation: string
-			try {
-				annotation = writeAnnotation({
-					...(p.id !== undefined ? { id: p.id } : {}),
-					from: out.from,
-					decidedBy: out['decided-by'],
-					serves: out.serves,
-					...(p.why !== undefined ? { why: p.why } : {}),
-					...(p.removing !== undefined ? { removing: p.removing } : {}),
-				})
-			} catch (e) {
-				return refuse(
-					'form',
-					`${rel}:${c.index + 1}: ${e instanceof Error ? e.message : String(e)}, so nothing was written`,
-				)
-			}
-			const statement = lines[c.index + delta] as string
-			const check = parseStatement(statement, annotation)
-			if (!check.ok) return refuse('form', `${rel}:${c.index + 1}: ${check.message}, so nothing was written`)
-			const own = reading.doc(abs).lines[at.annotation] as string
-			lines[at.annotation + delta] = `${own.match(/^\s*/)?.[0] ?? ''}${annotation}`
+			const r = rewriteCite(reading, abs, c.index, lines, delta, `${rel}:${c.index + 1}`, (_, a) => {
+				if (!itemThroughKey(a, old)) return false
+				if (a.kind === 'ids') a.q = to
+				else if (a.kind === 'source') a.source = `${to}${a.source.slice(old.length)}`
+				else a.raw = `${to}${a.raw.trim().slice(old.length)}`
+				return true
+			})
+			if (!r.ok) return refuse('form', `${r.message}, so nothing was written`)
+			for (const x of r.changes) rewritten.push({ file: rel, line: c.index + 1, ...x })
 			// R282: the citing statement's record entry names the old item and the new one.
 			const file = recordFileOf(abs)
 			if (!records.has(file)) records.set(file, existsSync(file) ? readFileSync(file, 'utf8') : undefined)
@@ -358,7 +315,7 @@ export function changeEntry(root: string, input: EntryInput, options: WriteOptio
 					records.get(file),
 					abs,
 					headingOf(reading, abs, c),
-					`${lead}The key ${old} was changed through the command to ${to} (${rel}): ${changes.join('; ')}.`,
+					`${lead}The key ${old} was changed through the command to ${to} (${rel}): ${r.changes.map((x) => `${x.list} ${x.from} became ${x.to}`).join('; ')}.`,
 				),
 			)
 		}

@@ -10,6 +10,32 @@ import type { Cite, Failure, List, RegistryView, Statement } from './integrity.j
 /** Where the registry sits, relative to the project's folder (R385). */
 export const REGISTRY_FILE = '.agents/spec/registry.json'
 
+/**
+ * The registry with the entries of moved spec files under their new paths (R391): a file's statements and its retired IDs
+ * move with it, so an ID the file retired stays retired at its new path, and each statement a reference resolved to there
+ * is named by the new path. `moved` maps a path relative to the project to its new one.
+ */
+export function moveFiles(registry: Registry, moved: ReadonlyMap<string, string>): Registry {
+	const newer = (rel: string): string => moved.get(rel) ?? rel
+	const files: Record<string, RegFile> = {}
+	for (const [rel, f] of Object.entries(registry.files)) {
+		const statements: Record<string, RegStatement> = {}
+		for (const [id, s] of Object.entries(f.statements))
+			statements[id] = {
+				...s,
+				references: s.references.map((r) => ({
+					...r,
+					resolved: r.resolved.map((t) => {
+						const at = t.lastIndexOf('#')
+						return `${newer(t.slice(0, at))}${t.slice(at)}`
+					}),
+				})),
+			}
+		files[newer(rel)] = { statements, retired: f.retired }
+	}
+	return { version: 1, files }
+}
+
 /** An item of a statement's reference list, and the statements it resolved to, as `<file>#<ID>`, files relative to the project (R434). */
 export interface RegReference {
 	list: List

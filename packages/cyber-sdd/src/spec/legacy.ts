@@ -53,9 +53,10 @@ export function makeLegacy(host: LegacyHost): Legacy {
 			// The spec root of the folder, and each folder directly under it: the spec, its parent, and its children (R295).
 			for (let d = dir; dirname(d) !== d; d = dirname(d)) {
 				if (basename(d) === 'spec' && basename(dirname(d)) === '.agents') {
-					out.push(join(d, 'README.md'), join(d, 'realization.md'))
+					out.push(join(d, 'spec.md'), join(d, 'README.md'), join(d, 'realization.md'))
 					for (const e of fs.list(d))
-						if (e.dir && !SKIPPED.has(e.name)) out.push(join(d, e.name, 'README.md'), join(d, e.name, 'realization.md'))
+						if (e.dir && !SKIPPED.has(e.name))
+							out.push(join(d, e.name, 'spec.md'), join(d, e.name, 'README.md'), join(d, e.name, 'realization.md'))
 					break
 				}
 			}
@@ -71,7 +72,9 @@ export function makeLegacy(host: LegacyHost): Legacy {
 		const q = qual.replace(/^`|`$/g, '')
 		const fam = family(file)
 		if (q === 'parent') {
-			const spec = fam.filter((p) => /(^|\/)\.agents\/spec\/(README|realization)\.md$/.test(p.split('\\').join('/')))
+			const spec = fam.filter((p) =>
+				/(^|\/)\.agents\/spec\/(README|spec|realization)\.md$/.test(p.split('\\').join('/')),
+			)
 			return spec.length > 0 ? spec : fam.slice(1)
 		}
 		const direct = [resolve(dirname(file), q), resolve(root, q)].filter((p) => isFile(p))

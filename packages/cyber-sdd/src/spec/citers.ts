@@ -2,11 +2,12 @@
 // R369, R370, R387, R402, R409, R483, R484): the statements and lines whose reference lists name it, the test names that
 // cite it, its realization section, its verdict rows, and what it holds. `statement-remove.ts` and `statement-renumber.ts`
 // share it.
+import { existsSync } from 'node:fs'
 import { basename, dirname, resolve } from 'node:path'
 import { parse } from 'yaml'
 import { readEntries } from './entries.js'
 import { type Atom, atomOf, declaredOf, isRange, itemOf } from './list-items.js'
-import { isAnnotationComment, read } from './markdown.js'
+import { designFileIn, isAnnotationComment, isDesignName, read } from './markdown.js'
 import type { Reading } from './reading.js'
 import { member } from './reference.js'
 import { indentOf, isHeadingStatement, isStatementStart, type Parsed, parseAt, statementSpan } from './statement.js'
@@ -31,7 +32,7 @@ export function realizationOf(
 	abs: string,
 	id: string,
 ): { file: string; own?: { from: number; to: number } } | undefined {
-	if (!/^(?:README|spec)\.md$/.test(basename(abs))) return undefined
+	if (!isDesignName(basename(abs))) return undefined
 	const file = resolve(dirname(abs), 'realization.md')
 	if (!reading.fs.isFile(file)) return undefined
 	const doc = read(reading.fs.read(file))
@@ -44,7 +45,7 @@ export function realizationOf(
 
 /** The verdict record beside a spec file (R450): `verdicts.md` beside a design spec, `<name>.verdicts.md` beside `<name>.spec.md`. */
 export function verdictsOf(abs: string): string | undefined {
-	if (/^(?:README|spec)\.md$/.test(basename(abs))) return resolve(dirname(abs), 'verdicts.md')
+	if (isDesignName(basename(abs))) return resolve(dirname(abs), 'verdicts.md')
 	return abs.endsWith('.spec.md') ? abs.replace(/\.spec\.md$/, '.verdicts.md') : undefined
 }
 
@@ -128,16 +129,18 @@ export function testCitesOf(reading: Reading, abs: string, id: string): TestCite
 	return out
 }
 
-/** The design spec a realization covers, the one beside it (R484), or none for any other file. */
-export const designOf = (file: string): string | undefined =>
-	basename(file) === 'realization.md' ? resolve(dirname(file), 'README.md') : undefined
+/** The design spec a realization covers, the one beside it (R484), its `spec.md` or its `README.md`, or none for any other file. */
+export const designOf = (file: string, isFile: (path: string) => boolean = existsSync): string | undefined =>
+	basename(file) === 'realization.md'
+		? (designFileIn(dirname(file), isFile) ?? resolve(dirname(file), 'spec.md'))
+		: undefined
 
 /**
  * What an item names, as the statements it names by its form (a range names its two ends, R490). A bare ID in a
  * realization names the design spec beside it (R484), whatever the resolver reads it as.
  */
 export function namesOf(reading: Reading, file: string, item: string, list: 'from' | 'serves' | 'decided-by') {
-	const design = designOf(file)
+	const design = designOf(file, reading.fs.isFile)
 	if (design) {
 		const a = atomOf(list, item, declaredOf(readEntries(reading.doc(file).front)))
 		if (a.kind === 'ids' && a.q === '')

@@ -82,8 +82,11 @@ export function checkTrace(root: string, feature: string): TraceResult {
 	const rel = posix.join(specDir(feature), 'realization.md')
 	// E5: a spec with no realization graphs and lists nothing, so each criterion in force is unlisted (E4).
 	const text = existsSync(join(root, rel)) ? readFileSync(join(root, rel), 'utf8') : undefined
-	// E2: the design spec is the one the realization's `implements:` declares, beside it; with no realization, README.md.
-	let specRel = posix.join(specDir(feature), 'README.md')
+	// E2: the design spec is the one the realization's `implements:` declares, beside it; with no realization, `spec.md` or `README.md`.
+	let specRel = posix.join(
+		specDir(feature),
+		existsSync(join(root, specDir(feature), 'spec.md')) ? 'spec.md' : 'README.md',
+	)
 	let sections: ReturnType<typeof parseRealization> = []
 	let entries: Entry[] = []
 	if (text !== undefined) {
@@ -151,11 +154,15 @@ export function checkTrace(root: string, feature: string): TraceResult {
 export type TraceAllResult = { ok: boolean; traces: TraceResult[] }
 
 /**
- * E11: the keys of every design spec under `root`: `parent` when `.agents/spec/` holds a README.md or a realization.md,
+ * E11: the keys of every design spec under `root`: `parent` when `.agents/spec/` holds a spec.md, README.md, or realization.md,
  * then each folder under it that holds either, by name.
  */
 export function designSpecs(root: string): string[] {
-	return featureKeys(root, (dir) => existsSync(join(dir, 'README.md')) || existsSync(join(dir, 'realization.md')))
+	return featureKeys(
+		root,
+		(dir) =>
+			existsSync(join(dir, 'spec.md')) || existsSync(join(dir, 'README.md')) || existsSync(join(dir, 'realization.md')),
+	)
 }
 
 /** Checks every design spec under `root`, each against its own realization; any problem in any of them fails all. */

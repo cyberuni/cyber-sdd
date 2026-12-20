@@ -2,7 +2,7 @@
 // in-memory edit set, checked whole against the project's registry, then written together with the updated registry, or
 // refused with what stopped it and nothing written. Every writer of a spec file goes through it, whether the `sdd` command
 // line or the `spec-controller` skill's script calls it (R342), so none bypasses the graph's check (R345).
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, rmdirSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { overlay } from './files.js'
 import { historyIds } from './ids.js'
@@ -11,6 +11,7 @@ import { readProject } from './reading.js'
 import {
 	type History,
 	loadRegistry,
+	moveFiles,
 	REGISTRY_FILE,
 	type Registry,
 	serializeRegistry,
@@ -36,6 +37,8 @@ export interface WriteOptions {
 	refresh?: boolean
 	/** Called after the check and before the writes, where another writer could change a file; for a test of R364. */
 	afterCheck?: () => void
+	/** The spec files the edit set moves, each path relative to the project to its new one, so the registry holds each file's statements and retired IDs under the new path (R391). */
+	moved?: ReadonlyMap<string, string>
 	/** Whether a failure partway restores each file written (a writer whose own criteria say so); the step leaves them as R320 says by default. */
 	restore?: boolean
 }
@@ -143,7 +146,12 @@ function planWrite(root: string, edits: readonly Edit[], options: WriteOptions =
 	const after = checkReading(next)
 	// R384: a reference the write creates is refused; one already invalid elsewhere is not, and the check goes on reporting it.
 	const held = new Map<string, number>()
-	for (const f of before.failures) held.set(failureKey(f), (held.get(failureKey(f)) ?? 0) + 1)
+	// A file the set moves keeps the failures it held, under its new path (R384, R391).
+	const moved = options.moved ?? new Map<string, string>()
+	for (const f of before.failures) {
+		const k = failureKey({ ...f, file: moved.get(f.file) ?? f.file })
+		held.set(k, (held.get(k) ?? 0) + 1)
+	}
 	const fresh = after.failures.filter((f) => {
 		const n = held.get(failureKey(f)) ?? 0
 		if (n > 0) held.set(failureKey(f), n - 1)
@@ -201,8 +209,9 @@ function planWrite(root: string, edits: readonly Edit[], options: WriteOptions =
 			registryWas: undefined,
 			registry: 'none',
 		}
+	const current = updateRegistry(previous, snapBefore, history)
 	const registryText = serializeRegistry(
-		updateRegistry(updateRegistry(previous, snapBefore, history), snapAfter, history),
+		updateRegistry(options.moved ? moveFiles(current, options.moved) : current, snapAfter, history),
 	)
 	const was = loaded.state === 'ok' ? readOrUndefined(loaded.path) : undefined
 	return {
@@ -306,6 +315,17 @@ export function writeEdits(root: string, edits: readonly Edit[], options: WriteO
 			true,
 		)
 	}
+	// A folder a removal leaves with nothing in it goes too, up to the project's `.agents/spec/` folder (R415).
+	const keep = new Set([plan.root, join(plan.root, '.agents', 'spec')])
+	for (const e of plan.edits)
+		if (e.after === null)
+			for (let dir = dirname(e.abs); !keep.has(dir) && dir.startsWith(plan.root + sep); dir = dirname(dir)) {
+				try {
+					rmdirSync(dir)
+				} catch {
+					break
+				}
+			}
 	return {
 		written: true,
 		files: plan.edits.map((e) => e.rel),

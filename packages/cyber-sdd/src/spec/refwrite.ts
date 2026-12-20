@@ -3,7 +3,7 @@
 // the items of one key as one braced group. It judges nothing: whether an item resolves is the check's, which the write
 // step runs before anything is written.
 import { dirname, relative, resolve, sep } from 'node:path'
-import { type Document, isMap, isScalar, parseDocument, YAMLMap } from 'yaml'
+import { type Document, isMap, isScalar, isSeq, parseDocument, YAMLMap } from 'yaml'
 import { type Entries, isKey, readEntries } from './entries.js'
 import { read } from './markdown.js'
 import { type Ctx, classify, type DeclaredKeys, fragmentOf, type Member } from './reference.js'
@@ -177,6 +177,36 @@ export function renameEntry(
 		pair.key.value = newKey
 		return undefined
 	})
+}
+
+/**
+ * The text with the paths of the front matter's records changed (R440): each entry of `implements:`, `imports:`, and
+ * `sources:` and each item of `tests:`, given to `change` with its record, which returns the path to write in its place or
+ * nothing to keep it. The keys stay; the text is unchanged when no path changes.
+ */
+export function retargetPaths(
+	text: string,
+	change: (record: RecordName | 'tests', reference: string) => string | undefined,
+): { ok: true; text: string } | { ok: false; message: string } {
+	if (!frontOf(text)) return { ok: true, text }
+	let touched = false
+	const next = editFront(text, (doc) => {
+		const set = (record: RecordName | 'tests', node: unknown): void => {
+			if (!isScalar(node) || typeof node.value !== 'string') return
+			const to = change(record, node.value.trim())
+			if (to === undefined || to === node.value.trim()) return
+			node.value = to
+			touched = true
+		}
+		for (const record of ['implements', 'imports', 'sources'] as const) {
+			const map = doc.get(record, true)
+			if (isMap(map)) for (const p of map.items) set(record, p.value)
+		}
+		const tests = doc.get('tests', true)
+		if (isSeq(tests)) for (const item of tests.items) set('tests', item)
+		return undefined
+	})
+	return next.ok && !touched ? { ok: true, text } : next
 }
 
 /** A member as it is written: an ID, or a range as its `..` form (R490). */

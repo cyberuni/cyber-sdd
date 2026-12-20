@@ -79,6 +79,8 @@ export interface Resolver {
 	 * and never what lies between them (R490), and an item that names no statement names none.
 	 */
 	names(item: string, citingFile: string, ctx?: Ctx): { file: string; id: string }[]
+	/** The file a path of a reference or of a record entry names, read from the citing file (R435, R499, R500), or none for a URL, a missing file, or a path that leaves the project. */
+	fileOf(ref: string, citingFile: string): string | undefined
 	/** Why the path or URL of a record entry names no file, or undefined when it names one or is a URL (R507). */
 	entryWhy(ref: string, citingFile: string): string | undefined
 	/** Whether a path names a file, read through the files the resolver reads (files.ts). */
@@ -334,6 +336,10 @@ export function makeResolver(
 	return {
 		names,
 		isFile,
+		fileOf: (ref, citing) => {
+			const t = locate(ref.trim(), citing)
+			return 'file' in t ? t.file : undefined
+		},
 		entryWhy: (ref, citing) => {
 			const t = locate(ref.trim(), citing)
 			return 'why' in t ? t.why : undefined

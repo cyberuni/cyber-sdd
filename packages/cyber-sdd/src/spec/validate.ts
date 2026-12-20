@@ -5,8 +5,10 @@ import { type Failure, fileFindings, makeContext, recordFailures } from './integ
 import {
 	type Doc,
 	definedIds,
+	designFileIn,
 	git,
 	graph,
+	isDesignName,
 	isPlaceholder,
 	isPointer,
 	items,
@@ -145,7 +147,7 @@ function load(file: string, kind?: Options['kind']): Spec {
 	const doc = read(readFileSync(file, 'utf8'))
 	const toParent = links(doc).some(
 		(l) =>
-			/^\.\.\/(README\.md)?(#.*)?$/.test(l.target) &&
+			/^\.\.\/(?:README\.md|spec\.md)?(#.*)?$/.test(l.target) &&
 			existsSync(resolve(dirname(file), l.target.split('#')[0] as string)),
 	)
 	return {
@@ -157,11 +159,12 @@ function load(file: string, kind?: Options['kind']): Spec {
 	}
 }
 
-/** The child design specs of a spec: each folder directly under its own that holds a README.md, at any depth of the tree (R413). */
+/** The child design specs of a spec: each folder directly under its own that holds a `spec.md` or a `README.md`, at any depth of the tree (R413). */
 function children(s: Spec): Spec[] {
-	return readdirSync(s.dir, { withFileTypes: true })
-		.filter((e) => e.isDirectory() && existsSync(join(s.dir, e.name, 'README.md')))
-		.map((e) => load(join(s.dir, e.name, 'README.md'), 'child'))
+	return readdirSync(s.dir, { withFileTypes: true }).flatMap((e) => {
+		const file = e.isDirectory() ? designFileIn(join(s.dir, e.name)) : undefined
+		return file === undefined ? [] : [load(file, 'child')]
+	})
 }
 
 function useCases(s: Spec): { heading: number; id: string; title: string; end: number }[] {
@@ -190,7 +193,7 @@ function v1(s: Spec): Check {
 			f.push({ line: first.line, message: 'no one-sentence outcome follows the title' })
 	}
 	if (first && s.kind === 'child' && !links(s.doc).some((l) => /^\.\./.test(l.target))) {
-		f.push({ line: first.line, message: "a child's README.md links the parent's terms" })
+		f.push({ line: first.line, message: "a child design spec links the parent's terms" })
 	}
 	// The sections follow the skill's order or the house order (E20), whichever finds less wrong.
 	const got = s.doc.headings.filter((h) => h.level === 2)
@@ -263,7 +266,7 @@ function heldBy(file: string): {
 }
 
 /**
- * E32: the record file of a spec matches its statements by `##` heading: `changes.md` the statements of `README.md` and
+ * E32: the record file of a spec matches its statements by `##` heading: `changes.md` the statements of `spec.md` (or `README.md`) and
  * `realization.md`, `<name>.changes.md` those of `<name>.spec.md`, `## UC<n>` the field bullets of a use case or its
  * stateful heading, and a `##` heading of the spec's own text the lines with a state and no ID beneath it.
  */
@@ -272,7 +275,7 @@ function records(file: string): Finding[] {
 	if (!rf) return []
 	const name = basename(rf)
 	const held = heldBy(file)
-	if (basename(file) === 'README.md') {
+	if (isDesignName(basename(file))) {
 		const r = heldBy(join(dirname(file), 'realization.md'))
 		for (const id of r.ids) held.ids.add(id)
 		for (const sec of r.sections) held.sections.add(sec)

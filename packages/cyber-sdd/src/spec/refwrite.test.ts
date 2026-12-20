@@ -94,6 +94,8 @@ describe('the form a command writes a reference in (spec-integrity R472, R473, R
 			ok: true,
 			lists: { decidedBy: ['cyber-sdd#289 {Q97, O245, F3}', 'Council 2026-12-19 Q1'] },
 		})
+		const undated = prep(text, { decidedBy: ['Council Q59', 'cyber-sdd#289 Q1', 'Council F17', 'Council {O55}'] })
+		expect(undated).toMatchObject({ ok: true, lists: { decidedBy: ['Council {Q59, F17, O55}', 'cyber-sdd#289 Q1'] } })
 	})
 	it('E9: a path to a file a record declares is written through its key, and one it does not declare through an added entry', () => {
 		const text = doc('imports:\n  ctl: ../c.spec.md\n')

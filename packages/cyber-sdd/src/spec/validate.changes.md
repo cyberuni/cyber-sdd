@@ -260,6 +260,8 @@ Source: spec-integrity R501, R508 (approved by the Council), unit 3 of its build
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from validate; removed sdd.from src/spec/validate.ts.
 
+The Council 2026-12-20, the user's words: "without a date is fine". An agent revised this, as the Builder: spec-integrity R501 now accepts a `Council` source with no date, so this criterion names it, as `Council Q59` or `Council {Q59, F17, O55}`. Updated through the command: text.
+
 ## E36
 
 Source: spec-integrity R446, R503, R504, R507, R509 (approved by the Council), unit 4 of its build: the whole-project check. Induced from `src/spec/validate.ts`, with its test `E36`.

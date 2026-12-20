@@ -113,7 +113,7 @@ flowchart TD
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R490, resolve -->
 - **E18** (induced) `<key>#<ID>` into any file resolves when the file is an AIL file, opted in by the comment line or `metadata.ail`, and declares the item once, a spec file or not, and a range into it resolves when each ID of it does; a file not opted in, a label declared twice, and one written only inline do not (cyber-sdd#304 Q16).
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R532, R533, R534}, resolve; sdd.decided-by: cyber-sdd#304 {Q16, Q19} -->
-- **E19** (induced) in `sdd.decided-by`, `<key>#<ID>` resolves only through a key `sources:` declares, a bare key is no form there, and `<key>#<number>` and `Council <date>` resolve by their form through a key whose entry is a URL.
+- **E19** (induced) in `sdd.decided-by`, `<key>#<ID>` resolves only through a key `sources:` declares, a bare key is no form there, and `<key>#<number>` and `Council <date>` and `Council` with no date, each with its labels, resolve by their form through a key whose entry is a URL.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R445, R501}, resolve -->
 - **E20** (induced) an item that two forms could read is read as the first of them in one order, so a declared key wins over a commit ID and an ID over a path.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R531, resolve -->

@@ -65,8 +65,8 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#{R475, R478, R490} -->
 - **E6** (induced) the items of one file under qualifiers written alike, a key among them, are one braced group at the place of the first, in list order, a group of one written without braces unless it is a range, qualifiers written differently are not gathered, and a group the command does not change is as it was (UC24.18, R476, R481, R482).
   <!-- ail sdd.from: spec-integrity#{UC24.18, R476, R481, R482} -->
-- **E7** (induced) a `sdd.decided-by` source and its labels are items, each label gathered into its source's braced group, a label written twice dropped, and none merged into a range (R476, R518).
-  <!-- ail sdd.from: spec-integrity#{R476, R518} -->
+- **E7** (induced) a `sdd.decided-by` source, a Council source with no date among them, and its labels are items, each label gathered into its source's braced group, a label written twice dropped, and none merged into a range (R476, R518).
+  <!-- ail sdd.from: spec-integrity#{R476, R518, R501} -->
 - **E8** (induced) each member of a braced group is an item of its list, so a member written twice or covered by a range is dropped and the group keeps its other members, a group left with one member written without braces unless it is a range (R482, R491).
   <!-- ail sdd.from: spec-integrity#{R482, R491} -->
 - **E9** (induced) an item that does not resolve is dropped only when another item is written alike or a range of the list covers it, is never merged into a range, and is never gathered with another item, a group with a member that does not resolve kept as written, and the check goes on reporting each item kept (UC33.3, R470, R478).

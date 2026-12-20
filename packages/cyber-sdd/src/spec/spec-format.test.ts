@@ -229,11 +229,13 @@ describe('format the reference lists of the spec set (spec-integrity UC33)', () 
 			),
 			cite('X2', 'R1', 'sdd.decided-by: cyber-sdd#289 Q1, cyber-sdd#289 Q2'),
 			cite('X3', 'R1', 'sdd.decided-by: cyber-sdd#289, cyber-sdd#289 Q4, cyber-sdd#289'),
+			cite('X4', 'R1', 'sdd.decided-by: Council Q59, cyber-sdd#289 Q1, Council F17'),
 		])
 		done()
 		expect(list('X1', 'decided-by')).toBe('cyber-sdd#289 {Q1, Q2, Q3}, Council 2026-12-19')
 		expect(list('X2', 'decided-by')).toBe('cyber-sdd#289 {Q1, Q2}')
 		expect(list('X3', 'decided-by')).toBe('cyber-sdd#289, cyber-sdd#289 Q4')
+		expect(list('X4', 'decided-by')).toBe('Council {Q59, F17}, cyber-sdd#289 Q1')
 	})
 
 	it('E8: each member of a braced group counts as an item, so a duplicate or a covered one is dropped and the group keeps its other members', () => {

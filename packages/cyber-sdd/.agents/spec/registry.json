@@ -44788,10 +44788,11 @@
 					"references": [
 						{
 							"list": "sdd.from",
-							"item": "spec-integrity#{R476, R518}",
+							"item": "spec-integrity#{R476, R518, R501}",
 							"resolved": [
 								".agents/spec/spec-integrity/README.md#R476",
-								".agents/spec/spec-integrity/README.md#R518"
+								".agents/spec/spec-integrity/README.md#R518",
+								".agents/spec/spec-integrity/README.md#R501"
 							]
 						}
 					]

@@ -16,6 +16,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 Spec-integrity unit 8d: format after the references are rewritten. The reference lists were formatted through the command (src/spec/reference.spec.md): sdd.from ../../.agents/spec/spec-integrity/README.md#R531 was gathered into ../../.agents/spec/spec-integrity/README.md#{R531, R501}; sdd.from ../../.agents/spec/spec-integrity/README.md#R501 was gathered into ../../.agents/spec/spec-integrity/README.md#{R531, R501}.
 
+The Council 2026-12-20, the user's words: "without a date is fine". An agent revised this, as the Builder: spec-integrity R501 now accepts a `Council` source with no date, so this criterion names it, as `Council Q59` or `Council {Q59, F17, O55}`. Updated through the command: text.
+
 ## E2
 
 Source: spec-integrity R531, R510 (approved by the Council), the criteria this piece carries. Induced from `src/spec/reference.ts`, with its test `E2`.

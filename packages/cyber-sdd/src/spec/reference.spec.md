@@ -46,7 +46,7 @@ flowchart TD
   G -->|E10: a range| cov[The IDs at its ends level, or why none]
 ```
 
-- **E1** (induced) in a `sdd.decided-by` list an issue or pull request source, `<key>#<number>` through a key `sources:` declares, or `Council <YYYY-MM-DD>`, each with labels, is read first, before any other form.
+- **E1** (induced) in a `sdd.decided-by` list an issue or pull request source, `<key>#<number>` through a key `sources:` declares, or `Council <YYYY-MM-DD>`, or `Council` with no date, each with labels, is read first, before any other form.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R531, R501}, reference -->
 - **E2** (induced) a URL, a scheme and `://` and no space, is read in every list before an ID, a key, or a path.
   <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#{R531, R510}, reference -->

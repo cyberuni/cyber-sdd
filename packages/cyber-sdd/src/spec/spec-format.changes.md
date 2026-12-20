@@ -36,6 +36,8 @@ Source: spec-integrity UC24.18, R476, R481, R482 (in the states the design spec 
 
 Source: spec-integrity R476, R518 (in the states the design spec holds them), unit 7i of its build. Induced from `src/spec/spec-format.ts`, with its test `E7`.
 
+The Council 2026-12-20, the user's words: "without a date is fine". An agent revised this, as the Builder: spec-integrity R501 now accepts a `Council` source with no date, so this criterion names it, as `Council Q59` or `Council {Q59, F17, O55}`. Updated through the command: text; added sdd.from spec-integrity#R501.
+
 ## E8
 
 Source: spec-integrity R482, R491 (in the states the design spec holds them), unit 7i of its build. Induced from `src/spec/spec-format.ts`, with its test `E8`.

@@ -140,7 +140,7 @@ function textKeys(list: List, item: string): string[] {
 			.filter((m) => m !== '')
 	// A `sdd.decided-by` item counts one item for each label it carries (R518).
 	if (list === 'sdd.decided-by') {
-		const source = /^(Council \d{4}-\d{2}-\d{2}|[^\s#]+#\d+)(?:\s+(.+))?$/.exec(it)
+		const source = /^(Council(?: \d{4}-\d{2}-\d{2})?|[^\s#]+#\d+)(?:\s+(.+))?$/.exec(it)
 		if (source) {
 			const rest = (source[2] ?? '').trim()
 			const labels = rest.startsWith('{') ? braced(rest) : rest.split(/\s+/).filter((m) => m !== '')

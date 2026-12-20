@@ -95,6 +95,8 @@ describe('the findings of the spec reference graph for one file (spec-integrity 
 		expect(dup('repo#289 {Q1, Q1}')).toEqual(['duplicate'])
 		expect(dup('Council 2026-12-19, Council 2026-12-19')).toEqual(['duplicate'])
 		expect(dup('Council 2026-12-19 Q1, Council 2026-12-20 Q1')).toEqual([])
+		expect(dup('Council {Q59, F17}, Council Q59')).toEqual(['duplicate'])
+		expect(dup('Council Q59, Council 2026-12-19 Q59')).toEqual([])
 		// legacy decisions in sdd.from are items that name no statement: a duplicate only when written alike (cyber-sdd#304 Q14)
 		expect(dup('cyber-sdd#289 Q154 O383, cyber-sdd#289 Q154 O381', 'sdd.from')).toEqual([])
 		expect(dup('cyber-sdd#289 Q153, cyber-sdd#289 Q153 O379', 'sdd.from')).toEqual([])

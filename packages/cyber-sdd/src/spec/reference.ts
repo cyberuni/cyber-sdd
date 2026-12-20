@@ -22,8 +22,15 @@ export const DECISION = '[QOPDFJ]\\d+[a-z]?'
 export const DECISION_ID = new RegExp(`^${DECISION}$`)
 /** A whole item that is a statement ID, or an ID range written with a hyphen. */
 export const STATEMENT_ID = new RegExp(`^${ID}$`)
+const DECISION_LABEL = '[A-Z]+\\d+[a-z]?'
+/** The Council source with no date (R501): `Council`, then optionally one label or a braced group of labels. */
+const COUNCIL_UNDATED = `Council(?: (?:${DECISION_LABEL}|\\{${DECISION_LABEL}(?:\\s*,\\s*${DECISION_LABEL})*\\}))?`
+/** Whether a decision source is the Council's, dated or not (R501). */
+export const isCouncilSource = (source: string): boolean => source === 'Council' || source.startsWith('Council ')
 /** A decision source or label as R502 words them: `Council 2026-12-19`, `cyber-sdd#289`, `cyber-sdd#289 Q280`, or `Q280`. */
-export const DECISION_ITEM = new RegExp(`^(?:[\\w.-]+#\\d+|Council \\d{4}-\\d{2}-\\d{2})(?: .+)?$|^${DECISION}$`)
+export const DECISION_ITEM = new RegExp(
+	`^(?:[\\w.-]+#\\d+|Council \\d{4}-\\d{2}-\\d{2})(?: .+)?$|^${COUNCIL_UNDATED}$|^${DECISION}$`,
+)
 const KEY_PART = /^[^/.~#\s]+$/
 
 export type Member = { id: string } | { first: string; last: string } | { bad: string }
@@ -96,7 +103,8 @@ export function expandRange(first: string, last: string): string[] | string {
 export function classify(item: string, ctx: Ctx, keys: DeclaredKeys): Classified {
 	const it = item.trim()
 	if (ctx === 'decided-by') {
-		if (/^Council \d{4}-\d{2}-\d{2}(?: .+)?$/.test(it)) return { kind: 'source' }
+		if (/^Council \d{4}-\d{2}-\d{2}(?: .+)?$/.test(it) || new RegExp(`^${COUNCIL_UNDATED}$`).test(it))
+			return { kind: 'source' }
 		const s = /^([^/.~#\s]+)#\d+(?: .+)?$/.exec(it)
 		if (s && keys.sources.has(s[1] as string)) return { kind: 'source', key: s[1] as string }
 	}

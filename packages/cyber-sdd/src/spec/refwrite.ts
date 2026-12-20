@@ -6,7 +6,7 @@ import { dirname, relative, resolve, sep } from 'node:path'
 import { type Document, isMap, isScalar, isSeq, parseDocument, Scalar, YAMLMap } from 'yaml'
 import { type Entries, isKey, readEntries } from './entries.js'
 import { read } from './markdown.js'
-import { type Ctx, classify, type DeclaredKeys, fragmentOf, type Member } from './reference.js'
+import { type Ctx, classify, type DeclaredKeys, fragmentOf, isCouncilSource, type Member } from './reference.js'
 import { optedIn, withOptIn } from './statement.js'
 
 export type RecordName = 'implements' | 'imports' | 'sources'
@@ -394,7 +394,7 @@ function group(key: string, members: string[]): string {
 	return single ? `${key}#${members[0]}` : `${key}#{${members.join(', ')}}`
 }
 
-export const SOURCE = /^(Council \d{4}-\d{2}-\d{2}|[^/.~#\s]+#\d+)(?: (.+))?$/
+export const SOURCE = /^(Council(?: \d{4}-\d{2}-\d{2})?|[^/.~#\s]+#\d+)(?: (.+))?$/
 
 /** A decision source's labels, one or a braced group, as the list of its labels. */
 export const labelsOf = (text: string): string[] =>
@@ -485,10 +485,7 @@ export function prepareReferences(input: { file: string; text: string; root: str
 		const rest: string[] = []
 		for (const item of items) {
 			const m = SOURCE.exec(item.trim())
-			if (
-				m &&
-				((m[1] as string).startsWith('Council ') || declared.sources.has((m[1] as string).split('#')[0] as string))
-			) {
+			if (m && (isCouncilSource(m[1] as string) || declared.sources.has((m[1] as string).split('#')[0] as string))) {
 				const hit = slots.find((s) => s.source === m[1])
 				if (hit) hit.labels.push(...(m[2] ? labelsOf(m[2]) : []))
 				else slots.push({ source: m[1] as string, labels: m[2] ? labelsOf(m[2]) : [] })

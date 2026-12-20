@@ -37164,8 +37164,8 @@
 				"E42": {
 					"references": [
 						{
-							"list": "sdd.decided-by",
-							"item": "Council 2026-11-30 F21",
+							"list": "sdd.from",
+							"item": "controller",
 							"resolved": []
 						}
 					]

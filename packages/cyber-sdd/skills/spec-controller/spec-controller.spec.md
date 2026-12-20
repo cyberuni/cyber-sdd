@@ -10,6 +10,7 @@ imports:
   sdd: ../sdd/sdd.spec.md
   code-controller: ../code-controller/code-controller.spec.md
   implement: ../../.agents/spec/implement/README.md
+  controller: ./references/controller.md
 metadata:
   ail: "1.0"
 ---
@@ -483,7 +484,7 @@ flowchart TD
 - **E42** (induced) a conflict among statements induced from
   code is reconciled by the spec controller, as the only writer of the design spec's statements, in the repair order
   of E48 to E53 and E74.
-  <!-- ail sdd.decided-by: Council 2026-11-30 F21 -->
+  <!-- ail sdd.from: controller -->
 
 ```mermaid
 flowchart TD

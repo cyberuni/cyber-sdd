@@ -458,6 +458,8 @@ Record before 2026-12-18: (induced, from R96, revised by an agent, cold review 2
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `F21` is named from the dated record: Council 2026-11-30 (dated records that quote it). Updated through the command: removed sdd.from F21; added sdd.decided-by Council 2026-11-30 F21.
 
+Source named under K5: the induced statement's original source, R96, was retired as prose into the edge legends (record before 2026-12-18); the code it describes is the Reconcile call in references/controller.md, which receives statements induced from code. The item Council 2026-11-30 F21 was an agent's cold-review finding, not a decision, so it leaves sdd.decided-by (cyber-sdd#304 Q35 O86). Updated through the command: added sdd.from controller; removed sdd.decided-by Council 2026-11-30 F21; imports entry controller.
+
 ## E43
 
 Record before 2026-12-18: (directed, from R64)

@@ -122,6 +122,14 @@ Record before 2026-12-18: (directed, the Council 2026-12-17, cyber-sdd#289 Q89 O
 
 Record before 2026-12-18: (directed, the Council 2026-12-17, cyber-sdd#289 Q89 O222, parent R293, split from E149 by the agent, cyber-sdd#289 round 5 J247, revised by the agent, cyber-sdd#289 round 7 J268, revised by the agent, cyber-sdd#289 round 8 J275)
 
+## E154
+
+Council 2026-12-20, the Council's words: "I feel like the controllers are missing a 'generalize' instruction from Architect. When we make a change, we should step back and think should that be applied more generally, or more specifically. i.e. is the change make at the right level of abstraction. More often than not, agent tends to make specific changes and missing the bigger picture." An agent wrote this, as a subagent: Write's drafting step makes each change at its level of abstraction, moving it up to the general rule it is a case of or narrowing it to its evidence, and says which way it went and why. It stays (directed): the Council directs it.
+
+## E155
+
+Council 2026-12-20, the Council's words as quoted under E154. An agent wrote this, as a subagent: the Oracle's Grade half (`sdd.oracle`) gains a Level check, so the cold spec judge reports a change at the wrong level of abstraction. It stays (directed): the Council directs it.
+
 ## E14
 
 Record before 2026-12-18: (induced, from R122, induced from parent R8, UC1.1)

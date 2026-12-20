@@ -39,5 +39,8 @@ implementation set, and check each of these.
    (UC1.4), and list the unsettled statements a `holds` rests on (R57).
 7. **Scope.** Check that nothing unrelated rides along: no unrelated feature, cleanup, or rename, and no widening of the
    workflow beyond what the change needs. A fix the repository's own `sdd.oracle` rules ask for, on what the change added or changed, is not widening.
-8. **Never a verdict.** Write no verdict. Return each finding to the workflow as reconcile work, or to the Council
+8. **Level.** Check that each change sits at the level of abstraction its evidence supports: not one case of a more
+   general rule that should change instead, and not a rule wider than the cases behind it. Report a change at the
+   wrong level with the level it belongs at. Moving a change up to the rule it is a case of is not widening.
+9. **Never a verdict.** Write no verdict. Return each finding to the workflow as reconcile work, or to the Council
    when a settled statement is involved (R53).

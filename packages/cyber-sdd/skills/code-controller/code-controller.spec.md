@@ -179,6 +179,7 @@ flowchart TD
   plan[The Architect plans the split from the design criteria and the architecture concerns, and writes the realization]
   plan -->|E8: the piece has a functional spec| upd[Its functional spec is updated: intent, then criteria]
   plan -->|E9: the piece has none| add[Its functional spec is written: intent, then criteria]
+  plan -->|E141: each change, before it is made| lvl[Made at its level of abstraction: the general rule it is a case of, or narrowed to its evidence, and the return says which way and why]
   upd -->|E119: each piece's reference is picked by its set, code or agent, and variant, skill or test| kind{Is the piece's code an agent skill?}
   add --> kind
   kind -->|E10: no| code[Its code and tests change to meet its criteria]
@@ -203,6 +204,11 @@ flowchart TD
 - E9 (directed) a piece with no functional spec gets one written,
   intent then criteria, before its code is written.
   <!-- ail id: E9; sdd.from: P33 -->
+- E141 (directed) before each change of a Write, `code-controller` steps back and makes the change at its level of
+  abstraction, as `sdd.architect` says: when the change is one case of a more general rule, the rule changes instead;
+  when it reaches further than its evidence, it is narrowed. The return says which way each change went, or that it
+  stayed, and why. The judge reports a change at the wrong level as a departure from `sdd.architect` (E123).
+  <!-- ail id: E141; sdd.from: Council 2026-12-20 -->
 - E10 (directed) code that is not an agent skill is changed so each of the
   piece's criteria, its tests or eval cases (parent R167), is met.
   <!-- ail id: E10; sdd.from: P33 -->

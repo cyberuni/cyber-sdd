@@ -669,6 +669,8 @@ flowchart TD
   Dq([A section of a design spec, drafted on a request from the workflow])
   Dq -->|E80: the section raises open questions| rq[Returned to the entry point with the section, and the Council is not asked by spec]
   Dq -->|E81: the next call carries the Council's answers| rec[Recorded as the Council's statements, then the next section is drafted]
+  Dq -->|E154: each change the draft makes| lv[Made at its level of abstraction: the general rule it is a case of, or narrowed to its evidence, and the return says which way and why]
+  Dq -->|E155: the cold spec judge grades the draft| lj[A change at the wrong level is a finding, by the Oracle's Level check]
 ```
 
 - E80 (directed) Write and Preview draft a design spec one section at a time and return each section's open
@@ -677,6 +679,13 @@ flowchart TD
 - E81 (directed) the Council's answers come back in the entry point's next call, and `spec-controller` records them as the Council's
   statements before it drafts the next section.
   <!-- ail id: E81; sdd.from: Q184 O227, `sdd.spec.md` E123, Q219 O321, parent R227 -->
+- E154 (directed) Write steps back from each change a draft makes to a design spec and makes it at its level of
+  abstraction: when the change is one case of a more general rule, the rule changes instead; when it reaches further
+  than its evidence, it is narrowed. The return says which way each change went, or that it stayed, and why.
+  <!-- ail id: E154; sdd.from: Council 2026-12-20 -->
+- E155 (directed) the cold spec judge reports, by the Level check of `sdd.oracle`, a change that sits at the wrong level
+  of abstraction, with the level it belongs at; moving a change up to the rule it is a case of is not widening.
+  <!-- ail id: E155; sdd.from: Council 2026-12-20 -->
 
 ### Readiness
 

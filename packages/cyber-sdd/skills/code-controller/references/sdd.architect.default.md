@@ -18,11 +18,15 @@ Apply these when writing a spec and its implementation.
   architecture concerns, decide which pieces of the implementation change or are added, each with its own functional
   spec, and write the realization: for each design criterion, a collaboration graph over those pieces, each edge
   citing the called piece's intent part or carrying an integration test.
+- Each change is made at its level of abstraction. Before making it, step back: when it is one case of a more general
+  rule, change that rule instead; when it reaches further than its evidence, narrow it. The handoff says which way the
+  change went, or that it stayed, and why. A general rule outside the change's reach is the next bullet's question.
 - The change does not restructure code it does not need to touch. A structural problem it finds outside its reach is
   a question for the Council, not part of the change.
 
 ## Grade
 
-The judge, a cold reader that did not write the change, reads each changed piece against the same list and reports as
-a finding each departure in the changed code: the file and the concern. A departure the change did not cause is
-reported apart from the change. It edits nothing.
+The judge, a cold reader that did not write the change, reads each changed piece against the same list and reports as a
+finding each departure in the changed code: the file and the concern. A change at the wrong level of abstraction, one
+case of a general rule the code already has or a rule wider than the cases it serves, is a departure. A departure the
+change did not cause is reported apart from the change. It edits nothing.

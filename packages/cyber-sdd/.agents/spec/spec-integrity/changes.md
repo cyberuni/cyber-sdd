@@ -3707,6 +3707,8 @@ Judge round 28 findings cyber-sdd#304 F37 and F40, settled by the agent. An agen
 
 Judge round 29 finding cyber-sdd#304 F42, settled by the agent. An agent revised this, as a subagent, mirroring R533: an ID declared twice anywhere in a file a reference names, cited or not, is reported with each place and makes the outcome not valid (R328); an uncited duplicate in a cited file fails the check.
 
+Council 2026-12-20, cyber-sdd#304 Q13 O34, the Council's words: "q13: o34." The Council's choice: a file that is not a spec opts in only through `metadata.ail` in its front matter, with the value rule of a spec file (only `"1.0"`); the comment-line opt-in that parent R284 allows a spec file without front matter does not apply, so such a file must gain front matter before anything cites its items. Earlier this opt-in was the agent's reading of the Council's words for Q5 O18; Q13 O34 makes it the Council's choice. An agent revised this, as a subagent: the opt-in sentence says plainly there is no comment-line opt-in, and "as for a spec file" now covers the value only. Judge round 30 finding cyber-sdd#304 F44, settled by the agent: UC24.38 states the declaring positions only by reference to R532, so the follower reading is stated in R532 alone.
+
 ## UC34
 
 Council 2026-12-20, cyber-sdd#289 Q427 O819, superseding the agent choice O806, the Council's words: "o819. o818.", after "should `check` do check the URL? I originally say no because it may not be reachable. But maybe it is ok to check and fallback or record it si not proven/validated?" Read as O819. An agent placed this use case, as a subagent, from G19 and G21: the Trigger and the Success carry the Council's option and are approved; the Entry points and the Inputs, as UC23's, are induced.
@@ -3875,6 +3877,8 @@ Judge round 27 finding cyber-sdd#304 F31 and F32, settled by the agent. An agent
 
 Judge round 28 finding cyber-sdd#304 F39, settled by the agent. An agent revised this, as a subagent, so the reading of a hyphen between two labels as a range (R490) applies to statement IDs in `sdd.from` and `sdd.serves`; a hyphen item in a `sdd.decided-by` list is no form R501 takes (one label or a braced group of labels after a decision source, merged into no range by R518), so it is not valid by shape (R508). Evidence: R501, R518, UC24.24.
 
+Council 2026-12-20, cyber-sdd#304 Q13 O34, the Council's words: "q13: o34." The Council's choice: no comment-line opt-in for a file that is not a spec; the value rule is a spec file's (spec#R302), the forms are not. An agent revised this, as a subagent: "as for a spec file" now covers the value only, and the comment-line opt-in is named as a spec file's alone. Judge round 30 finding cyber-sdd#304 F44, settled by the agent, on cyber-sdd#304 Q7 O19 (`.` and `:` optional): the closing `**` or backtick of a bold or backticked label is skipped before the follower is read; a `.` or `:` just inside that closing marker counts as the follower (`- **E07**: text`, `**E07:** text`); a heading's label and a table's first-cell label are bare.
+
 ## R533
 
 Council 2026-12-20, cyber-sdd#304 Q5 O18, the Council's words: "q5: o18 is fine, except the file can be (should be?) opted in with the metadata in the frontmatter." An agent placed this criterion, as a subagent, from UC24.38: the extent, the uniqueness and duplicate rule, the inline-only and never-reuse rules, and the qualifiers, items 4 to 9 of the research's definition. The definition is `.research/list-identifiers/conclusion.md`, section 2, items 1 to 10.
@@ -3890,3 +3894,5 @@ Judge round 29 finding cyber-sdd#304 F42, settled by the agent. An agent revised
 Council 2026-12-20, cyber-sdd#304 Q5 O18, the Council's words: "q5: o18 is fine, except the file can be (should be?) opted in with the metadata in the frontmatter." An agent placed this criterion, as a subagent, from UC24.38: a `<key>#<ID>` naming a file that is not opted in does not resolve, and the check names the file and says it is not opted in, as the Council's words "opted in with the metadata in the frontmatter" require.
 
 Judge round 27 finding cyber-sdd#304 F30, F31, and F33, settled by the agent. An agent revised this, as a subagent, so the rule covers an item that names a list identifier of a non-spec file by key, by path, or in `sdd.decided-by` through `sources:`, states the opt-in value (only `"1.0"`, spec#R302), and says the outcome is not valid (R328).
+
+Council 2026-12-20, cyber-sdd#304 Q13 O34, the Council's words: "q13: o34." The Council's choice: a comment-line opt-in does not opt a file that is not a spec in. An agent revised this, as a subagent, so the criterion says a comment-line opt-in does not opt the file in and a file without front matter is not opted in (R532).

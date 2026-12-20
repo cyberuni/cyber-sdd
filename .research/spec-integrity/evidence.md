@@ -1,3 +1,8 @@
+---
+metadata:
+  ail: "1.0"
+---
+
 # Evidence: Spec Integrity
 
 Collected 2026-12-18. Statuses: **read** means the page text was fetched; **summary** means a search summary of the cited page.

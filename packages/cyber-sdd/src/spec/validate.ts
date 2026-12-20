@@ -401,8 +401,15 @@ function v3(s: Spec): Check {
 			)
 		const removed = new Set(sign('-'))
 		const added = new Set(sign('+'))
+		const kept = (id: string): boolean => {
+			// The spec as the commit left it: an ID it still labels was a second label dropped, not an item removed.
+			const text = git(s.dir, 'show', `${commit.slice(0, 40)}:./${basename(s.file)}`)
+			if (text === undefined) return false
+			const doc = read(text)
+			return definedIds(doc.lines, doc.skip).includes(id)
+		}
 		for (const id of removed)
-			if (!added.has(id) && now.has(id))
+			if (!added.has(id) && now.has(id) && !kept(id))
 				f.push({ message: `${id} was removed in ${commit.slice(0, 7)} and labels an item again` })
 	}
 	return check(

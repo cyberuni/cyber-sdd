@@ -243,6 +243,15 @@ None.
 		expect(validate(loose).checks.find((c) => c.id === 'V3')?.status).toBe('manual')
 		rmSync(loose, { recursive: true, force: true })
 	})
+	it('E3: dropping one of two labels of an ID that still labels an item after the commit is not a removal', () => {
+		const line = '- R2 (directed) When it does not exist the writer is told (UC1.1, E2).\n  <!-- ail id: R2 -->\n'
+		put('archive/README.md', GOOD.replace(line, line + line))
+		const path = join(root, 'archive')
+		commit('first')
+		put('archive/README.md', GOOD)
+		commit('drop the duplicate label')
+		expect(status(path, 'V3')?.status).toBe('pass')
+	})
 	it('E4: a use case has its heading and labeled bullets in order, an Entry node that exists, and Extensions', () => {
 		expect(status(spec(), 'V4')?.status).toBe('pass')
 		expect(

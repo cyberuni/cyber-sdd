@@ -93,9 +93,8 @@ flowchart TD
   starts with an ID of its prefix, so does each use case heading and each edge of the graph, and no ID labels two items
   of one spec file; the same ID in two files, a parent and its child among them, is no duplicate (spec-integrity R385, R399).
   <!-- ail id: E2; sdd.from: ../../.agents/spec/spec-integrity/README.md#R399, spec-controller-2#V2 -->
-- E3 (induced) an ID that a commit in the spec's history removed, without adding it back in the
-  same commit, fails when it labels an item now; a spec with no history cannot be checked and reads `manual`.
-  <!-- ail id: E3; sdd.from: spec-controller-2#V3 -->
+- **E3** (induced) an ID that a commit in the spec's history removed, without adding it back in the same commit, fails when it labels an item now, unless the spec as that commit left it still labels an item with it (the commit dropped a second label of the ID, not the item); a spec with no history cannot be checked and reads `manual`.
+  <!-- ail sdd.from: spec-controller-2#V3 -->
 - E4 (induced) a use case is a `### **UCn** (<state>) — <title> (<actor IDs>)` heading, or, until the specs are migrated, the same with a bare `UCn`, with Trigger, Entry points, Inputs, Success, and Extensions in that order; with a Decision graph, an Entry node sits between Trigger and Entry points and names a node of the graph; Extensions are `UCn.m` items or `none, <why>`.
   <!-- ail id: E4; sdd.from: spec-controller-2#V4 -->
 - E5 (induced) a criterion cites a use case that exists; `UC*` is valid only in a parent and expands to every use case of the parent and its children, and fails when none exists; with a Decision graph, each edge cited exists in it and each outcome node, a node with no edge out, is reached by an edge a criterion cites. A group heading `### UCn` under the Criteria section, bare or bold, is a citation of that use case and no second declaration of it.

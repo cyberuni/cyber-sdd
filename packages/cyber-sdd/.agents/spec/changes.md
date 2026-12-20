@@ -1684,9 +1684,13 @@ Record before 2026-12-18: (approved, the Council 2026-12-14, Q29) on the line "E
 
 History moved out of the spec body by the agent, from the Council's decision cyber-sdd#289 Q137 O342 (P29). The `## What` section opened with this paragraph, now removed from `README.md`: "The purpose above and this section moved from [implement](implement/README.md) (the Council 2026-12-09, Q226 O346), and were widened to every human in the loop (the Council 2026-12-14, Q29)." The purpose line and the rule are unchanged; still approved.
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q29` is named from the dated record: Council 2026-12-14 (dated records that quote it). Updated through the command: removed sdd.from Q29; added sdd.decided-by Council 2026-12-14 Q29.
+
 ## Section: Use cases
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q226 O346) on the line "Moved from [implement](implement/README.md) with their states, IDs, and…"
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q226 O346` is named from the dated record: Council 2026-12-09 (dated records that quote it). Updated through the command: removed sdd.from Q226 O346; added sdd.decided-by Council 2026-12-09 Q226; added sdd.decided-by Council 2026-12-09 O346.
 
 ## UC1
 
@@ -1877,6 +1881,8 @@ Record before 2026-12-18: (directed, the Council 2026-12-09, Q226 O346) (assumed
 Council 2026-12-19, cyber-sdd#289 F234, on the Council's instruction of 2026-12-19, "go fix all the spec regardless of the `validate` implementation. You are dogfooding. It is expected to break." The judge found the root realization's key form stated as `parent#R<n>`, a form spec-integrity no longer accepts (spec-integrity R386). An agent revised the line, as a subagent of a spec-integrity Write: the realization is keyed `/#R<n>` (cyber-sdd#289 Q373 O679, spec-integrity R472). The keys in realization.md are rewritten by the build, as spec-integrity's realization notes say.
 
 Council 2026-12-19, cyber-sdd#289 Q402 O747, the Council's words: "q402 q403: ok.": a realization declares `implements: spec: ./spec.md`, and its bare IDs name that spec's items. An agent revised the line, as a subagent of a spec-integrity Write: the realization is keyed by the bare criterion ID, `R<n>` (spec-integrity R505, the agent choice cyber-sdd#289 Q413 O771), since a realization's bare IDs name the design spec its `implements:` declares; `/#R<n>` no longer resolves (cyber-sdd#289 Q396 O744). The keys in realization.md still read `parent#R<n>` until the trace check takes the bare form.
+
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q226 O346` is named from the dated record: Council 2026-12-09 (dated records that quote it). Updated through the command: removed sdd.from Q226 O346; added sdd.decided-by Council 2026-12-09 Q226; added sdd.decided-by Council 2026-12-09 O346.
 
 ## R6.1
 
@@ -2688,6 +2694,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 Record before 2026-12-18: (assumed, Q226 O346) on the line "These sections moved from [implement's realization](implement/realization.md) with the…"
 
+Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q226 O346` is named from the dated record: Council 2026-12-09 (dated records that quote it). Updated through the command: removed sdd.from Q226 O346; added sdd.decided-by Council 2026-12-09 Q226; added sdd.decided-by Council 2026-12-09 O346.
+
 ## R292.1
 
 Placed by the agent, induced from `src/spec/record.ts`, `recordFileOf` and `isRecordFile`, when it gave R292, R295 and R299 their graphs (cyber-sdd#289 F77, the Council's brief of 2026-12-18). R300 stays untraced: it is tentative, and no piece holds the recheck of tests on an edit.
@@ -3087,22 +3095,6 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 Placed by the agent, induced from `skills/code-controller/code-controller.spec.md E137`, when it gave R294 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): code UC2 holds the criteria its tests name, which the functional specs cite as serving R294.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from code-controller-2#E137; removed sdd.from skills/code-controller/code-controller.spec.md E137.
-
-## Realization: the plugin's use cases
-
-Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q226 O346` is named from the dated record: Council 2026-12-09 (dated records that quote it). Updated through the command: removed sdd.from Q226 O346; added sdd.decided-by Council 2026-12-09 Q226; added sdd.decided-by Council 2026-12-09 O346.
-
-## SDD
-
-Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q29` is named from the dated record: Council 2026-12-14 (dated records that quote it). Updated through the command: removed sdd.from Q29; added sdd.decided-by Council 2026-12-14 Q29.
-
-## Use cases
-
-Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q226 O346` is named from the dated record: Council 2026-12-09 (dated records that quote it). Updated through the command: removed sdd.from Q226 O346; added sdd.decided-by Council 2026-12-09 Q226; added sdd.decided-by Council 2026-12-09 O346.
-
-## The plugin's use cases
-
-Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q226 O346` is named from the dated record: Council 2026-12-09 (dated records that quote it). Updated through the command: removed sdd.from Q226 O346; added sdd.decided-by Council 2026-12-09 Q226; added sdd.decided-by Council 2026-12-09 O346.
 
 ## R303
 

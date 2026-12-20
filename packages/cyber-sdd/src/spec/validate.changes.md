@@ -32,6 +32,8 @@ Record before 2026-12-18: (induced, from `spec-controller` skill V3)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#V3; removed sdd.from skills/spec-controller/SKILL.md V3.
 
+Found by the root spec's validate: commit 10ea56b renamed the research list's `G13:` to `For G13:`, a second label of an ID whose goal item stayed, and V3 read it as a removal of the item. The ID labels the same item before and after, so it is no reuse. Updated through the command: text.
+
 ## E4
 
 Record before 2026-12-18: (induced, from `spec-controller` skill V4)

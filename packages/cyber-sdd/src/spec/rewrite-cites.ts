@@ -6,9 +6,10 @@
 import { annotationOf } from './citers.js'
 import { readEntries } from './entries.js'
 import { type Atom, atomOf, declaredOf, render } from './list-items.js'
+import { read } from './markdown.js'
 import type { Reading } from './reading.js'
 import type { Ctx } from './reference.js'
-import { parseStatement, writeAnnotation } from './statement.js'
+import { parseStatement, statementSpan, writeAnnotation } from './statement.js'
 
 /** One item a command rewrote, with the list it sits in, as written before and after. */
 export interface CiteChange {
@@ -60,7 +61,8 @@ export function rewriteLists<C extends CiteChange>(
 	} catch (e) {
 		return { ok: false, message: `${where}: ${e instanceof Error ? e.message : String(e)}` }
 	}
-	const check = parseStatement(lines[index + delta] as string, annotation)
+	// The statement is read whole, with the lines its text wraps onto (statement.spec.md E12), so one whose words open on the next line is no refusal.
+	const check = parseStatement(statementSpan(read(lines.join('\n')), index + delta).text, annotation)
 	if (!check.ok) return { ok: false, message: `${where}: ${check.message}` }
 	const own = reading.doc(abs).lines[at.annotation] as string
 	lines[at.annotation + delta] = `${own.match(/^\s*/)?.[0] ?? ''}${annotation}`

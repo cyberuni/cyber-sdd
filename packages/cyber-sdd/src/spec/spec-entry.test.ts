@@ -483,3 +483,14 @@ describe('the skill script (R342)', () => {
 		expect(r.message).not.toContain('data-2')
 	})
 })
+
+describe('a statement whose text opens on the next line (UC32, R320)', () => {
+	it('E27: a statement whose words open on the line after its ID and state is read whole by a re-key, and its lines stay', () => {
+		const wrapped =
+			'- **E4** (directed)\n  words that open on the line after the state,\n  and wrap on.\n  <!-- ail sdd.from: lib#E1 -->\n'
+		put(A, `${A_TEXT}${wrapped}`)
+		const r = done({ action: 'rekey', key: 'lib', newKey: 'core' }, A)
+		expect(r).toMatchObject({ key: 'core', record: 'imports' })
+		expect(get(A)).toContain(wrapped.replace('lib#E1', 'core#E1'))
+	})
+})

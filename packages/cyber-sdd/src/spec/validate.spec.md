@@ -9,7 +9,7 @@ sources:
 imports:
   validate: ./validate.ts
   ids: ./ids.spec.md
-  spec-controller-2: ../../skills/spec-controller/SKILL.md
+  spec-controller-skill: ../../skills/spec-controller/SKILL.md
 metadata:
   ail: "1.0"
 ---
@@ -88,39 +88,39 @@ flowchart TD
 - **E1** (induced) a spec has one H1 title, followed (for a standalone or parent spec) by a one-sentence
   outcome, and then its `##` sections in the order the skill lists, with Decision graph optional and no other section.
   A child has its title, a link to the parent's terms, then Use cases, Decision graph, Criteria, and Open questions.
-  <!-- ail sdd.from: spec-controller-2#V1 -->
+  <!-- ail sdd.from: spec-controller-skill#V1 -->
 - **E2** (induced) each item under Non-goals, Key terms, Actors and goals, Criteria, and Open questions
   starts with an ID of its prefix, so does each use case heading and each edge of the graph, and no ID labels two items
   of one spec file; the same ID in two files, a parent and its child among them, is no duplicate (spec-integrity R385, R399).
-  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R399, spec-controller-2#V2 -->
+  <!-- ail sdd.from: ../../.agents/spec/spec-integrity/README.md#R399, spec-controller-skill#V2 -->
 - **E3** (induced) an ID that a commit in the spec's history removed, without adding it back in the same commit, fails when it labels an item now, unless the spec as that commit left it still labels an item with it (the commit dropped a second label of the ID, not the item); a spec with no history cannot be checked and reads `manual`.
-  <!-- ail sdd.from: spec-controller-2#V3 -->
+  <!-- ail sdd.from: spec-controller-skill#V3 -->
 - **E4** (induced) a use case is a `### **UCn** (<state>) — <title> (<actor IDs>)` heading, or, until the specs are migrated, the same with a bare `UCn`, with Trigger, Entry points, Inputs, Success, and Extensions in that order; with a Decision graph, an Entry node sits between Trigger and Entry points and names a node of the graph; Extensions are `UCn.m` items or `none, <why>`.
-  <!-- ail sdd.from: spec-controller-2#V4 -->
+  <!-- ail sdd.from: spec-controller-skill#V4 -->
 - **E5** (induced) a criterion cites a use case that exists; `UC*` is valid only in a parent and expands to every use case of the parent and its children, and fails when none exists; with a Decision graph, each edge cited exists in it and each outcome node, a node with no edge out, is reached by an edge a criterion cites. A group heading `### UCn` under the Criteria section, bare or bold, is a citation of that use case and no second declaration of it.
-  <!-- ail sdd.from: spec-controller-2#V5 -->
+  <!-- ail sdd.from: spec-controller-skill#V5 -->
 - **E6** (induced) a line that matches `\b(TBD|TODO)\b|not (yet )?built`, case-insensitive, fails.
-  <!-- ail sdd.from: spec-controller-2#V6 -->
+  <!-- ail sdd.from: spec-controller-skill#V6 -->
 - **E7** (induced) whether a criterion names the implementation or pins an encoding, and whether
   the spec holds design, tasks, a stack choice, or alternatives, takes judgment, so V7 and V8 read `manual`.
-  <!-- ail sdd.from: spec-controller-2#{V7, V8} -->
+  <!-- ail sdd.from: spec-controller-skill#{V7, V8} -->
 - **E8** (induced) with `--ready`, an item under Open questions or a node of the graph marked `open`
   fails, except the items E21 to E23 and E27 name.
-  <!-- ail sdd.from: spec-controller-2#V9 -->
+  <!-- ail sdd.from: spec-controller-skill#V9 -->
 - **E9** (induced) with `--review-since <rev>`, a line of the diff of the spec since the revision that
   starts with an `N`, `A`, or `UC` ID, added or removed, fails; when the revision predates the migration commit (`migrate.spec.md` E26), the diff is taken from the migration commit, as `src/sdd/changes.spec.md` E3 does.
-  <!-- ail sdd.from: spec-controller-2#V10; sdd.decided-by: cyber-sdd#289 J256 -->
+  <!-- ail sdd.from: spec-controller-skill#V10; sdd.decided-by: cyber-sdd#289 J256 -->
 - **E10** (induced) with `--split <commit>`, a line of the commit that `git show -U0` adds or removes
   once, and that is not a title, a link to the parent, or a table row, fails.
-  <!-- ail sdd.from: spec-controller-2#V11 -->
+  <!-- ail sdd.from: spec-controller-skill#V11 -->
 - **E11** (induced) with `--tests`, a `.feature` file in the spec folder fails, and a criterion named by
   none of the tests reads `manual`, since a skill-instruction use case needs no test.
-  <!-- ail sdd.from: spec-controller-2#V12 -->
+  <!-- ail sdd.from: spec-controller-skill#V12 -->
 - **E12** (induced) a child folder named `cli`, `lib`, `library`, `skill`, or `mcp` fails.
-  <!-- ail sdd.from: spec-controller-2#V13 -->
+  <!-- ail sdd.from: spec-controller-skill#V13 -->
 - **E13** (induced) with `--ready`, a standalone or parent spec whose References hold neither a link to
   a research artifact nor `Research: skipped, <reason>` fails.
-  <!-- ail sdd.from: spec-controller-2#V14 -->
+  <!-- ail sdd.from: spec-controller-skill#V14 -->
 - **E14** (assumed) V9, V10, V11, V12, and V14 apply only to the situation their text names; with no flag for it the result
   is `na`, not `pass`.
   <!-- ail -->

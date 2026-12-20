@@ -9,7 +9,7 @@ imports:
   record: ./record.ts
   controller: ../../skills/spec-controller/references/controller.md
   hash: ./hash.spec.md
-  code-controller-2: ../../skills/code-controller/SKILL.md
+  code-controller-skill: ../../skills/code-controller/SKILL.md
 metadata:
   ail: "1.0"
 ---
@@ -182,7 +182,7 @@ flowchart TD
   <!-- ail sdd.from: controller -->
 - **E19** (induced) a `holds` functional row with no unsettled statement given reads `none` in
   `Unsettled`; any other verdict leaves it empty unless the caller gives them.
-  <!-- ail sdd.from: code-controller-2 -->
+  <!-- ail sdd.from: code-controller-skill -->
 - **E20** (assumed) the section is left out of the record when no mark row is left, and a text cell is one line, so a
   newline is written as a space and a `|` as `\|`.
   <!-- ail -->

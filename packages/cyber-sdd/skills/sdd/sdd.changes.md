@@ -132,6 +132,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd-2#R237; removed sdd.from .agents/spec/sdd/README.md R237; imports entry sdd-2.
 
+The key sdd-2 was changed through the command to sdd-design (skills/sdd/sdd.spec.md): sdd.from sdd-2#R237 became sdd-design#R237.
+
 ## E131
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, parent R227)
@@ -240,6 +242,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd-2#R237; removed sdd.from .agents/spec/sdd/README.md R237.
 
+The key sdd-2 was changed through the command to sdd-design (skills/sdd/sdd.spec.md): sdd.from sdd-2#R237 became sdd-design#R237.
+
 ## E148
 
 Record before 2026-12-18: (directed, the Council 2026-12-09, Q227 O353, sdd R237)
@@ -247,6 +251,8 @@ Record before 2026-12-18: (directed, the Council 2026-12-09, Q227 O353, sdd R237
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q227 O353` is named from the dated record: Council 2026-12-09 (record entry of this statement). Updated through the command: removed sdd.from Q227 O353; added sdd.decided-by Council 2026-12-09 Q227; added sdd.decided-by Council 2026-12-09 O353.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd-2#R237; removed sdd.from .agents/spec/sdd/README.md R237.
+
+The key sdd-2 was changed through the command to sdd-design (skills/sdd/sdd.spec.md): sdd.from sdd-2#R237 became sdd-design#R237.
 
 ## E149
 
@@ -482,6 +488,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 Spec-integrity unit 8 (the Council's decision O60): the content of the table row that also declared this label (its outcome cell, "spec's Write changes the recorded replacement") is merged into this statement, and the row is taken out of the table; the duplicate is followed up in cyberuni/cyber-sdd#307. Updated through the command: text.
 
+The key sdd-2 was changed through the command to sdd-design (skills/sdd/sdd.spec.md): sdd.from sdd-2 became sdd-design.
+
 ## E61
 
 Record before 2026-12-18: (induced, from R134, parent R29, R31, R73)
@@ -499,6 +507,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 Record before 2026-12-18: (induced, from R137)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd-2; removed sdd.from .agents/spec/sdd/README.md.
+
+The key sdd-2 was changed through the command to sdd-design (skills/sdd/sdd.spec.md): sdd.from sdd-2 became sdd-design.
 
 ## E66
 
@@ -526,6 +536,8 @@ Record before 2026-12-18: (induced, from R145)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd-2; removed sdd.from .agents/spec/sdd/README.md.
 
+The key sdd-2 was changed through the command to sdd-design (skills/sdd/sdd.spec.md): sdd.from sdd-2 became sdd-design.
+
 ## E151
 
 Record before 2026-12-18: (directed, the Council 2026-12-11, Q261 O425, F193, sdd R237, E142)
@@ -533,6 +545,10 @@ Record before 2026-12-18: (directed, the Council 2026-12-11, Q261 O425, F193, sd
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q261 O425`, `F193` is named from the dated record: Council 2026-12-11 (record entry of this statement). Updated through the command: removed sdd.from Q261 O425; removed sdd.from F193; added sdd.decided-by Council 2026-12-11 Q261; added sdd.decided-by Council 2026-12-11 O425; added sdd.decided-by Council 2026-12-11 F193.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd-3#E142; added sdd.from sdd-2#R237; removed sdd.from sdd E142; removed sdd.from .agents/spec/sdd/README.md R237; imports entry sdd-3.
+
+The key sdd-2 was changed through the command to sdd-design (skills/sdd/sdd.spec.md): sdd.from sdd-2#R237 became sdd-design#R237.
+
+The key sdd-3 was changed through the command to sdd-spec (skills/sdd/sdd.spec.md): sdd.from sdd-3#E142 became sdd-spec#E142.
 
 ## E98
 
@@ -626,6 +642,8 @@ Record before 2026-12-18: (induced, from R152)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd-2; removed sdd.from .agents/spec/sdd/README.md.
 
+The key sdd-2 was changed through the command to sdd-design (skills/sdd/sdd.spec.md): sdd.from sdd-2 became sdd-design.
+
 ## E81
 
 Record before 2026-12-18: (induced, from R153, R156, the session spec's R43, R46)
@@ -687,6 +705,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 Record before 2026-12-18: (induced, from R159)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd-2; removed sdd.from .agents/spec/sdd/README.md.
+
+The key sdd-2 was changed through the command to sdd-design (skills/sdd/sdd.spec.md): sdd.from sdd-2 became sdd-design.
 
 ## E152
 

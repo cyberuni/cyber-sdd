@@ -58,6 +58,7 @@ flowchart TD
   U -->|E23: the skill script and the command line| o23[The same result as the function]
   U -->|E24: an entry that names a spec file marked to be removed| o24[Refused as the write step refuses it]
   U -->|E26: two list entries that derive one key| o26[Refused, the entries named]
+  U -->|E27: a statement whose text opens on the next line| o27[Read whole, its lines kept]
 ```
 
 - **E1** (induced) an entry added to `implements:`, `imports:`, or `sources:` is written under the key R498 derives when the agent gives none, with its path read from the spec file's folder and written `./` or `../`, and the rest of the file is as it was; the check reports no invalid reference (R465, R467, R498).
@@ -112,3 +113,5 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#{R446, R498, R504} -->
 - **E26** (induced) the lists of a spec file written in the form before the keyed one, when two entries derive one key, or one equals a key the file holds, are refused, the entries named, no key is derived for any of them, no number is added, and no file changes (UC32, R498).
   <!-- ail sdd.from: spec-integrity#R498 -->
+- **E27** (induced) a statement whose words open on the line after its ID and state, `- **R259** (induced)` with the text on the lines below, is read whole when a rewrite of the lists of its annotation checks it (`statement.spec.md` E12): it is no statement with no text after its state, so a re-key of an entry that an item of it cites through writes, and its lines stay as they were (UC32, R320).
+  <!-- ail sdd.from: spec-integrity#R320; sdd.why: found by the Builder in unit 9l: a re-key refused the root design spec because R259 opens its text on the next line -->

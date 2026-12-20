@@ -64,6 +64,8 @@ Record before 2026-12-18: (induced, from the `code-controller` skill's Write, st
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from code-controller-2; removed sdd.from skills/code-controller/SKILL.md; imports entry code-controller-2.
 
+The key code-controller-2 was changed through the command to code-controller-skill (src/realization/check.spec.md): sdd.from code-controller-2 became code-controller-skill.
+
 ## E8
 
 Record before 2026-12-18: (assumed)

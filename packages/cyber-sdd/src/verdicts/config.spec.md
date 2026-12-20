@@ -1,7 +1,7 @@
 ---
 implements:
   project-spec: ../../.agents/spec/README.md
-  config-2: ../../.agents/spec/config/README.md
+  config-design: ../../.agents/spec/config/README.md
 tests:
   - config.test.ts
 imports:

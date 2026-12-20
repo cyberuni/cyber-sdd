@@ -1334,6 +1334,8 @@ Record before 2026-12-18: (directed, the Council 2026-12-03, Q132 O125; from ses
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q132 O125` is named from the dated record: Council 2026-12-03 (record entry of this statement). Updated through the command: removed sdd.from Q132 O125; added sdd.decided-by Council 2026-12-03 Q132; added sdd.decided-by Council 2026-12-03 O125.
 
+Unit 9l (spec-integrity unit 9l): the two sources written as a path and an ID with a space, a form no sdd.from item takes, are cited through the key session of the root design spec. Updated through the command: added sdd.from session#UC6; added sdd.from session#UC7; removed sdd.from .agents/spec/session/README.md UC6; removed sdd.from .agents/spec/session/README.md UC7.
+
 ## R213
 
 Record before 2026-12-18: (directed, the Council 2026-12-04, O181; Q161 O185, 2026-12-04: a reference setting; Q254 O410, 2026-12-11; serves R70, R128; from UC17, UC17.1, G16)
@@ -1400,6 +1402,10 @@ Record before 2026-12-18: (induced, from UC15.5, G14, [cyber-agentkit reference 
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from implement-workflow-2; added sdd.from sdd-2; added sdd.from code-controller; removed sdd.from skills/implement-workflow/SKILL.md; removed sdd.from skills/sdd/SKILL.md; removed sdd.from skills/code-controller/SKILL.md; imports entry implement-workflow-2; imports entry sdd-2; imports entry code-controller.
 
+The key sdd-2 was changed through the command to sdd-skill (.agents/spec/README.md): sdd.from sdd-2 became sdd-skill.
+
+The key implement-workflow-2 was changed through the command to implement-workflow-skill (.agents/spec/README.md): sdd.from implement-workflow-2 became implement-workflow-skill.
+
 ## R260
 
 Record before 2026-12-18: (assumed, from UC15.6, G14)
@@ -1415,6 +1421,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 Record before 2026-12-18: (induced, from `skills/sdd/SKILL.md`, `skills/sdd/references/sdd.delegation.default.md`; serves R243; from UC15, G14)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd-2; added sdd.from sdd-delegation-default; removed sdd.from skills/sdd/SKILL.md; removed sdd.from skills/sdd/references/sdd.delegation.default.md; imports entry sdd-delegation-default.
+
+The key sdd-2 was changed through the command to sdd-skill (.agents/spec/README.md): sdd.from sdd-2 became sdd-skill.
 
 ## R264
 
@@ -1974,6 +1982,8 @@ Record before 2026-12-18: (induced, from src/realization/check.ts checkRealizati
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from check-2; removed sdd.from src/realization/check.ts; imports entry check-2.
 
+The key check-2 was changed through the command to realization-check (.agents/spec/realization.md): sdd.from check-2 became realization-check.
+
 ## R7.8
 
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7; revised by the split, parent R227)
@@ -2239,6 +2249,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 Record before 2026-12-18: (induced, from skills/sdd/SKILL.md step 7 and skills/implement-workflow/references/deprecate.md; revised by the split, parent R227)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from sdd; added sdd.from deprecate-2; removed sdd.from skills/sdd/SKILL.md; removed sdd.from skills/implement-workflow/references/deprecate.md; imports entry deprecate-2.
+
+The key deprecate-2 was changed through the command to deprecate-reference (.agents/spec/realization.md): sdd.from deprecate-2 became deprecate-reference.
 
 ## R30.2
 
@@ -2642,11 +2654,17 @@ Record before 2026-12-18: (induced, from skills/spec-controller/SKILL.md step 7 
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller; added sdd.from spec-controller-2#{E139..E143}; added sdd.from judge-2; removed sdd.from skills/spec-controller/SKILL.md; removed sdd.from spec-controller.spec.md E139 to E143; removed sdd.from skills/spec-controller/references/judge.md; imports entry spec-controller; imports entry spec-controller-2; imports entry judge-2.
 
+The key spec-controller-2 was changed through the command to spec-controller-spec (.agents/spec/realization.md): sdd.from spec-controller-2#{E139..E143} became spec-controller-spec#{E139..E143}.
+
+The key judge-2 was changed through the command to spec-judge (.agents/spec/realization.md): sdd.from judge-2 became spec-judge.
+
 ## R247.2
 
 Record before 2026-12-18: (induced, from src/spec/ready.ts readiness; ready.spec.md E9)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from ready; added sdd.from ready-2#E9; removed sdd.from src/spec/ready.ts; removed sdd.from ready.spec.md E9; imports entry ready; imports entry ready-2.
+
+The key ready-2 was changed through the command to ready-spec (.agents/spec/realization.md): sdd.from ready-2#E9 became ready-spec#E9.
 
 ## R247.3
 
@@ -2654,11 +2672,15 @@ Record before 2026-12-18: (induced, from src/verdicts/record.ts record ready; re
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from record; added sdd.from record-2#E26; added sdd.from record-2#E30; removed sdd.from src/verdicts/record.ts; removed sdd.from record.spec.md E26; removed sdd.from record.spec.md E30; imports entry record; imports entry record-2.
 
+The key record-2 was changed through the command to verdict-record-spec (.agents/spec/realization.md): sdd.from record-2#{E26, E30} became verdict-record-spec#{E26, E30}.
+
 ## R238.1
 
 Record before 2026-12-18: (induced, from skills/spec-controller/SKILL.md step 7; spec-controller.spec.md E141)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller; added sdd.from spec-controller-2#E141; removed sdd.from skills/spec-controller/SKILL.md; removed sdd.from spec-controller.spec.md E141.
+
+The key spec-controller-2 was changed through the command to spec-controller-spec (.agents/spec/realization.md): sdd.from spec-controller-2#E141 became spec-controller-spec#E141.
 
 ## R238.2
 
@@ -2666,11 +2688,15 @@ Record before 2026-12-18: (induced, from src/verdicts/record.ts record ready; re
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from record; added sdd.from record-2#E26; added sdd.from record-2#E29; removed sdd.from src/verdicts/record.ts; removed sdd.from record.spec.md E26; removed sdd.from record.spec.md E29.
 
+The key record-2 was changed through the command to verdict-record-spec (.agents/spec/realization.md): sdd.from record-2#{E26, E29} became verdict-record-spec#{E26, E29}.
+
 ## R238.3
 
 Record before 2026-12-18: (induced, from src/verdicts/read.ts stale; read.spec.md E16, E17)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from read; added sdd.from read-2#E16; added sdd.from read-2#E17; removed sdd.from src/verdicts/read.ts; removed sdd.from read.spec.md E16; removed sdd.from read.spec.md E17; imports entry read; imports entry read-2.
+
+The key read-2 was changed through the command to read-spec (.agents/spec/realization.md): sdd.from read-2#{E16, E17} became read-spec#{E16, E17}.
 
 ## R254.1
 
@@ -2692,11 +2718,17 @@ Record before 2026-12-18: (induced, from skills/spec-controller/references/judge
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from judge-2; added sdd.from spec-controller-2#E145; removed sdd.from skills/spec-controller/references/judge.md; removed sdd.from spec-controller.spec.md E145.
 
+The key spec-controller-2 was changed through the command to spec-controller-spec (.agents/spec/realization.md): sdd.from spec-controller-2#E145 became spec-controller-spec#E145.
+
+The key judge-2 was changed through the command to spec-judge (.agents/spec/realization.md): sdd.from judge-2 became spec-judge.
+
 ## R278.2
 
 Record before 2026-12-18: (induced, from skills/code-controller/references/judge.md step 4; code-controller.spec.md E134)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from judge; added sdd.from code-controller-2#E134; removed sdd.from skills/code-controller/references/judge.md; removed sdd.from code-controller.spec.md E134; imports entry code-controller-2.
+
+The key code-controller-2 was changed through the command to code-controller-spec (.agents/spec/realization.md): sdd.from code-controller-2#E134 became code-controller-spec#E134.
 
 ## Section: Realization: the plugin's use cases
 
@@ -2710,11 +2742,15 @@ Placed by the agent, induced from `src/spec/record.ts`, `recordFileOf` and `isRe
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from record-3; removed sdd.from src/spec/record.ts; imports entry record-3.
 
+The key record-3 was changed through the command to spec-record (.agents/spec/realization.md): sdd.from record-3 became spec-record.
+
 ## R292.2
 
 Placed by the agent, induced from `src/spec/record.ts`, `entryKind` and `entryHeadings`, when it gave R292, R295 and R299 their graphs (cyber-sdd#289 F77, the Council's brief of 2026-12-18). R300 stays untraced: it is tentative, and no piece holds the recheck of tests on an edit.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from record-3; removed sdd.from src/spec/record.ts.
+
+The key record-3 was changed through the command to spec-record (.agents/spec/realization.md): sdd.from record-3 became spec-record.
 
 ## R292.3
 
@@ -2751,6 +2787,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 Placed by the agent, induced from `src/spec/record.ts`, `migrationCommit`, when it gave R284 its graph for the Council's decision cyber-sdd#289 Q133 O334 (revise R284 to opt such files in with `metadata.ail` front matter): record UC3 finds the commit that holds either form. R199 and R291 stay untraced: R199 is the umbrella of the statement form, and R291 is the judges' exemption, which no piece here holds.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from record-3; removed sdd.from src/spec/record.ts.
+
+The key record-3 was changed through the command to spec-record (.agents/spec/realization.md): sdd.from record-3 became spec-record.
 
 ## R301.1
 
@@ -2858,6 +2896,8 @@ Placed by the agent, induced from `src/realization/check.ts`, when it gave R199 
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from check-2; removed sdd.from src/realization/check.ts.
 
+The key check-2 was changed through the command to realization-check (.agents/spec/realization.md): sdd.from check-2 became realization-check.
+
 ## R279.1
 
 Placed by the agent, induced from `src/spec/statement.ts`, when it gave R279 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): statement UC1 holds the criteria its tests name, which the functional specs cite as serving R279.
@@ -2887,6 +2927,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 Placed by the agent, induced from `skills/spec-controller/spec-controller.spec.md E12`, when it gave R279 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): spec UC1 holds the criteria its tests name, which the functional specs cite as serving R279.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#E12; removed sdd.from skills/spec-controller/spec-controller.spec.md E12.
+
+The key spec-controller-2 was changed through the command to spec-controller-spec (.agents/spec/realization.md): sdd.from spec-controller-2#E12 became spec-controller-spec#E12.
 
 ## R280.1
 
@@ -2929,6 +2971,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 Placed by the agent, induced from `skills/spec-controller/spec-controller.spec.md E12`, when it gave R280 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): spec UC1 holds the criteria its tests name, which the functional specs cite as serving R280.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#E12; removed sdd.from skills/spec-controller/spec-controller.spec.md E12.
+
+The key spec-controller-2 was changed through the command to spec-controller-spec (.agents/spec/realization.md): sdd.from spec-controller-2#E12 became spec-controller-spec#E12.
 
 ## R281.1
 
@@ -2978,6 +3022,8 @@ Placed by the agent, induced from `src/spec/record.ts`, when it gave R283 its gr
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from record-3; removed sdd.from src/spec/record.ts.
 
+The key record-3 was changed through the command to spec-record (.agents/spec/realization.md): sdd.from record-3 became spec-record.
+
 ## R283.4
 
 Placed by the agent, induced from `src/spec/statement.ts`, when it gave R283 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): statement UC1 holds the criteria its tests name, which the functional specs cite as serving R283.
@@ -2996,11 +3042,15 @@ Placed by the agent, induced from `skills/spec-controller/spec-controller.spec.m
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#E150; removed sdd.from skills/spec-controller/spec-controller.spec.md E150.
 
+The key spec-controller-2 was changed through the command to spec-controller-spec (.agents/spec/realization.md): sdd.from spec-controller-2#E150 became spec-controller-spec#E150.
+
 ## R285.1
 
 Placed by the agent, induced from `src/realization/check.ts`, when it gave R285 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): check UC1 holds the criteria its tests name, which the functional specs cite as serving R285.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from check-2; removed sdd.from src/realization/check.ts.
+
+The key check-2 was changed through the command to realization-check (.agents/spec/realization.md): sdd.from check-2 became realization-check.
 
 ## R285.2
 
@@ -3038,6 +3088,8 @@ Placed by the agent, induced from `skills/spec-controller/spec-controller.spec.m
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#E12; removed sdd.from skills/spec-controller/spec-controller.spec.md E12.
 
+The key spec-controller-2 was changed through the command to spec-controller-spec (.agents/spec/realization.md): sdd.from spec-controller-2#E12 became spec-controller-spec#E12.
+
 ## R288.1
 
 Placed by the agent, induced from `src/spec/migrate.ts`, when it gave R288 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): migrate UC2 holds the criteria its tests name, which the functional specs cite as serving R288.
@@ -3062,11 +3114,15 @@ Placed by the agent, induced from `skills/spec-controller/spec-controller.spec.m
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#E149; removed sdd.from skills/spec-controller/spec-controller.spec.md E149.
 
+The key spec-controller-2 was changed through the command to spec-controller-spec (.agents/spec/realization.md): sdd.from spec-controller-2#E149 became spec-controller-spec#E149.
+
 ## R293.2
 
 Placed by the agent, induced from `skills/spec-controller/spec-controller.spec.md E151`, when it gave R293 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): spec UC6 holds the criteria its tests name, which the functional specs cite as serving R293.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#E151; added sdd.from spec-controller-2#E152; removed sdd.from skills/spec-controller/spec-controller.spec.md E151; removed sdd.from skills/spec-controller/spec-controller.spec.md E152.
+
+The key spec-controller-2 was changed through the command to spec-controller-spec (.agents/spec/realization.md): sdd.from spec-controller-2#{E151, E152} became spec-controller-spec#{E151, E152}.
 
 ## R293.3
 
@@ -3074,17 +3130,23 @@ Placed by the agent, induced from `skills/spec-controller/spec-controller.spec.m
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#E153; removed sdd.from skills/spec-controller/spec-controller.spec.md E153.
 
+The key spec-controller-2 was changed through the command to spec-controller-spec (.agents/spec/realization.md): sdd.from spec-controller-2#E153 became spec-controller-spec#E153.
+
 ## R293.4
 
 Placed by the agent, induced from `skills/code-controller/code-controller.spec.md E136`, when it gave R293 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): code UC2 holds the criteria its tests name, which the functional specs cite as serving R293.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from code-controller-2#E136; added sdd.from code-controller-2#E137; added sdd.from code-controller-2#E138; removed sdd.from skills/code-controller/code-controller.spec.md E136; removed sdd.from skills/code-controller/code-controller.spec.md E137; removed sdd.from skills/code-controller/code-controller.spec.md E138.
 
+The key code-controller-2 was changed through the command to code-controller-spec (.agents/spec/realization.md): sdd.from code-controller-2#{E136, E137, E138} became code-controller-spec#{E136, E137, E138}.
+
 ## R293.5
 
 Placed by the agent, induced from `skills/code-controller/code-controller.spec.md E139`, when it gave R293 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): code UC4 holds the criteria its tests name, which the functional specs cite as serving R293.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from code-controller-2#E139; removed sdd.from skills/code-controller/code-controller.spec.md E139.
+
+The key code-controller-2 was changed through the command to code-controller-spec (.agents/spec/realization.md): sdd.from code-controller-2#E139 became code-controller-spec#E139.
 
 ## R294.1
 
@@ -3098,11 +3160,15 @@ Placed by the agent, induced from `skills/spec-controller/spec-controller.spec.m
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#E12; removed sdd.from skills/spec-controller/spec-controller.spec.md E12.
 
+The key spec-controller-2 was changed through the command to spec-controller-spec (.agents/spec/realization.md): sdd.from spec-controller-2#E12 became spec-controller-spec#E12.
+
 ## R294.3
 
 Placed by the agent, induced from `skills/code-controller/code-controller.spec.md E137`, when it gave R294 its graph at the repair after the failed gate of cyber-sdd#289 (F77, the Council's brief of 2026-12-18): code UC2 holds the criteria its tests name, which the functional specs cite as serving R294.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from code-controller-2#E137; removed sdd.from skills/code-controller/code-controller.spec.md E137.
+
+The key code-controller-2 was changed through the command to code-controller-spec (.agents/spec/realization.md): sdd.from code-controller-2#E137 became code-controller-spec#E137.
 
 ## R303
 

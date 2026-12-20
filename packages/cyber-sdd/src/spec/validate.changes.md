@@ -20,11 +20,15 @@ Record before 2026-12-18: (induced, from `spec-controller` skill V1)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#V1; removed sdd.from skills/spec-controller/SKILL.md V1; imports entry spec-controller-2.
 
+The key spec-controller-2 was changed through the command to spec-controller-skill (src/spec/validate.spec.md): sdd.from spec-controller-2#V1 became spec-controller-skill#V1.
+
 ## E2
 
 Record before 2026-12-18: (induced, from `spec-controller` skill V2)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#V2; removed sdd.from skills/spec-controller/SKILL.md V2.
+
+The key spec-controller-2 was changed through the command to spec-controller-skill (src/spec/validate.spec.md): sdd.from spec-controller-2#V2 became spec-controller-skill#V2.
 
 ## E3
 
@@ -34,6 +38,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 Found by the root spec's validate: commit 10ea56b renamed the research list's `G13:` to `For G13:`, a second label of an ID whose goal item stayed, and V3 read it as a removal of the item. The ID labels the same item before and after, so it is no reuse. Updated through the command: text.
 
+The key spec-controller-2 was changed through the command to spec-controller-skill (src/spec/validate.spec.md): sdd.from spec-controller-2#V3 became spec-controller-skill#V3.
+
 ## E4
 
 Record before 2026-12-18: (induced, from `spec-controller` skill V4)
@@ -41,6 +47,8 @@ Record before 2026-12-18: (induced, from `spec-controller` skill V4)
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#V4; removed sdd.from skills/spec-controller/SKILL.md V4.
 
 Unit 9f (2026-12-20): the reader accepts the bold form and the form before, the annotation id optional; a group heading under Criteria is a citation (parent R199, R280; spec-integrity R532, R546). Updated through the command: text.
+
+The key spec-controller-2 was changed through the command to spec-controller-skill (src/spec/validate.spec.md): sdd.from spec-controller-2#V4 became spec-controller-skill#V4.
 
 ## E5
 
@@ -50,11 +58,15 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 Unit 9f (2026-12-20): the reader accepts the bold form and the form before, the annotation id optional; a group heading under Criteria is a citation (parent R199, R280; spec-integrity R532, R546). Updated through the command: text.
 
+The key spec-controller-2 was changed through the command to spec-controller-skill (src/spec/validate.spec.md): sdd.from spec-controller-2#V5 became spec-controller-skill#V5.
+
 ## E6
 
 Record before 2026-12-18: (induced, from `spec-controller` skill V6)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#V6; removed sdd.from skills/spec-controller/SKILL.md V6.
+
+The key spec-controller-2 was changed through the command to spec-controller-skill (src/spec/validate.spec.md): sdd.from spec-controller-2#V6 became spec-controller-skill#V6.
 
 ## E7
 
@@ -62,11 +74,15 @@ Record before 2026-12-18: (induced, from `spec-controller` skill V7, V8)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#V7; added sdd.from spec-controller-2#V8; removed sdd.from skills/spec-controller/SKILL.md V7; removed sdd.from skills/spec-controller/SKILL.md V8.
 
+The key spec-controller-2 was changed through the command to spec-controller-skill (src/spec/validate.spec.md): sdd.from spec-controller-2#{V7, V8} became spec-controller-skill#{V7, V8}.
+
 ## E8
 
 Record before 2026-12-18: (induced, from `spec-controller` skill V9)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#V9; removed sdd.from skills/spec-controller/SKILL.md V9.
+
+The key spec-controller-2 was changed through the command to spec-controller-skill (src/spec/validate.spec.md): sdd.from spec-controller-2#V9 became spec-controller-skill#V9.
 
 ## E9
 
@@ -76,11 +92,15 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. Update
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#V10; removed sdd.from skills/spec-controller/SKILL.md V10.
 
+The key spec-controller-2 was changed through the command to spec-controller-skill (src/spec/validate.spec.md): sdd.from spec-controller-2#V10 became spec-controller-skill#V10.
+
 ## E10
 
 Record before 2026-12-18: (induced, from `spec-controller` skill V11)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#V11; removed sdd.from skills/spec-controller/SKILL.md V11.
+
+The key spec-controller-2 was changed through the command to spec-controller-skill (src/spec/validate.spec.md): sdd.from spec-controller-2#V11 became spec-controller-skill#V11.
 
 ## E11
 
@@ -88,17 +108,23 @@ Record before 2026-12-18: (induced, from `spec-controller` skill V12)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#V12; removed sdd.from skills/spec-controller/SKILL.md V12.
 
+The key spec-controller-2 was changed through the command to spec-controller-skill (src/spec/validate.spec.md): sdd.from spec-controller-2#V12 became spec-controller-skill#V12.
+
 ## E12
 
 Record before 2026-12-18: (induced, from `spec-controller` skill V13)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#V13; removed sdd.from skills/spec-controller/SKILL.md V13.
 
+The key spec-controller-2 was changed through the command to spec-controller-skill (src/spec/validate.spec.md): sdd.from spec-controller-2#V13 became spec-controller-skill#V13.
+
 ## E13
 
 Record before 2026-12-18: (induced, from `spec-controller` skill V14)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#V14; removed sdd.from skills/spec-controller/SKILL.md V14.
+
+The key spec-controller-2 was changed through the command to spec-controller-skill (src/spec/validate.spec.md): sdd.from spec-controller-2#V14 became spec-controller-skill#V14.
 
 ## E14
 

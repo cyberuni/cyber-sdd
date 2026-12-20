@@ -10,12 +10,12 @@ imports:
   verdicts: ../../src/verdicts/verdicts.ts
   select: ../../src/realization/select.ts
   check: ../../src/verdicts/check.ts
-  check-2: ../../src/realization/check.ts
+  realization-check: ../../src/realization/check.ts
   changes: ../../src/sdd/changes.ts
   repair: ../../src/spec/repair.ts
   conservative: ../../src/spec/conservative.ts
   deprecate: ../../src/spec/deprecate.ts
-  deprecate-2: ../../skills/implement-workflow/references/deprecate.md
+  deprecate-reference: ../../skills/implement-workflow/references/deprecate.md
   compare: ../../src/verdicts/compare.ts
   delete: ../../skills/implement-workflow/references/delete.md
   leftovers: ../../src/delete/leftovers.ts
@@ -27,18 +27,18 @@ imports:
   sdd-oracle-default: ../../skills/implement-workflow/references/sdd.oracle.default.md
   judge: ../../skills/code-controller/references/judge.md
   spec-controller: ../../skills/spec-controller/SKILL.md
-  spec-controller-2: ../../skills/spec-controller/spec-controller.spec.md
-  judge-2: ../../skills/spec-controller/references/judge.md
+  spec-controller-spec: ../../skills/spec-controller/spec-controller.spec.md
+  spec-judge: ../../skills/spec-controller/references/judge.md
   ready: ../../src/spec/ready.ts
-  ready-2: ../../src/spec/ready.spec.md
+  ready-spec: ../../src/spec/ready.spec.md
   record: ../../src/verdicts/record.ts
-  record-2: ../../src/verdicts/record.spec.md
+  verdict-record-spec: ../../src/verdicts/record.spec.md
   read: ../../src/verdicts/read.ts
-  read-2: ../../src/verdicts/read.spec.md
+  read-spec: ../../src/verdicts/read.spec.md
   package: ../../package.json
   trace: ../../src/realization/trace.ts
-  code-controller-2: ../../skills/code-controller/code-controller.spec.md
-  record-3: ../../src/spec/record.ts
+  code-controller-spec: ../../skills/code-controller/code-controller.spec.md
+  spec-record: ../../src/spec/record.ts
   resolve: ../../src/spec/resolve.ts
   migrate: ../../src/spec/migrate.ts
   parse: ../../src/realization/parse.ts
@@ -100,7 +100,7 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 - **R7.6** (induced) code -> script `src/verdicts`: [verdicts UC6](../../src/verdicts/verdicts.spec.md#uc6--decide-a-whole-gate-in-one-call-a1). Tests: vitest tests `src/verdicts/verdicts.test.ts#E18`, `src/verdicts/verdicts.test.ts#E19`, `src/verdicts/verdicts.test.ts#E20`.
   <!-- ail sdd.from: verdicts -->
 - **R7.7** (induced) code -> script `src/realization`: [check UC1](../../src/realization/check.spec.md#uc1--check-a-realization-after-it-was-written-a1-a2). Tests: vitest tests `src/realization/check.test.ts#E1`, `src/realization/check.test.ts#E2`, `src/realization/check.test.ts#E3`, `src/realization/check.test.ts#E4`, `src/realization/check.test.ts#E5`, `src/realization/check.test.ts#E6`, `src/realization/check.test.ts#E7`, `src/realization/check.test.ts#E8`, `src/realization/check.test.ts#E9`.
-  <!-- ail sdd.from: check-2 -->
+  <!-- ail sdd.from: realization-check -->
 - **R7.8** (induced) sdd -> implement: [implement UC10](../../skills/implement-workflow/implement-workflow.spec.md#uc10--carry-a-change-of-the-spec-down-to-the-code-a2). Tests: implement-workflow cases `carry-verdicts`.
   <!-- ail sdd.from: R227, sdd -->
 
@@ -260,7 +260,7 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 - **R30.1** (induced) Council -> sdd: [sdd UC3](../../skills/sdd/sdd.spec.md#uc3--deprecate-a-feature-a1). Tests: sdd cases `deprecate-basic`.
   <!-- ail sdd.from: R227, sdd -->
 - **R30.3** (induced) sdd -> implement: [implement UC12](../../skills/implement-workflow/implement-workflow.spec.md#uc12--keep-a-deprecated-features-verdicts-a2). Tests: implement-workflow cases `deprecate-verdict-changed`.
-  <!-- ail sdd.from: R227, sdd, deprecate-2 -->
+  <!-- ail sdd.from: R227, sdd, deprecate-reference -->
 - **R30.2** (induced) implement -> script `src/verdicts`: [compare UC1](../../src/verdicts/compare.spec.md#uc1--compare-a-record-with-the-record-before-a1). Tests: vitest tests `src/verdicts/compare.test.ts#E1`, `src/verdicts/compare.test.ts#E2`, `src/verdicts/compare.test.ts#E3`, `src/verdicts/compare.test.ts#E4`, `src/verdicts/compare.test.ts#E5`, `src/verdicts/compare.test.ts#E6`.
   <!-- ail sdd.from: compare -->
 
@@ -488,20 +488,20 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 ## R247
 
 - **R247.1** (induced) sdd -> spec: [spec UC13](../../skills/spec-controller/spec-controller.spec.md#uc13--check-and-record-a-design-specs-readiness-a1-a3). Tests: spec-controller cases `write-cold-judge`, `ready-judge-findings-only`, `ready-no-subagent`.
-  <!-- ail sdd.from: spec-controller, spec-controller-2#{E139..E143}, judge-2 -->
+  <!-- ail sdd.from: spec-controller, spec-controller-spec#{E139..E143}, spec-judge -->
 - **R247.2** (induced) spec -> script `src/spec`: [ready UC1](../../src/spec/ready.spec.md#uc1--check-whether-a-design-spec-is-ready-a1-a2). Tests: vitest tests `src/spec/ready.test.ts#E9`.
-  <!-- ail sdd.from: ready, ready-2#E9 -->
+  <!-- ail sdd.from: ready, ready-spec#E9 -->
 - **R247.3** (induced) spec -> script `src/verdicts`: [record UC4](../../src/verdicts/record.spec.md#uc4--record-a-passing-readiness-check-a2). Tests: vitest tests `src/verdicts/record.test.ts#E26`, `src/verdicts/record.test.ts#E30`.
-  <!-- ail sdd.from: record, record-2#{E26, E30} -->
+  <!-- ail sdd.from: record, verdict-record-spec#{E26, E30} -->
 
 ## R238
 
 - **R238.1** (induced) sdd -> spec: [spec UC13](../../skills/spec-controller/spec-controller.spec.md#uc13--check-and-record-a-design-specs-readiness-a1-a3). Tests: spec-controller cases `ready-waits-on-judge`, `write-cold-judge`.
-  <!-- ail sdd.from: spec-controller, spec-controller-2#E141 -->
+  <!-- ail sdd.from: spec-controller, spec-controller-spec#E141 -->
 - **R238.2** (induced) spec -> script `src/verdicts`: [record UC4](../../src/verdicts/record.spec.md#uc4--record-a-passing-readiness-check-a2). Tests: vitest tests `src/verdicts/record.test.ts#E26`, `src/verdicts/record.test.ts#E29`.
-  <!-- ail sdd.from: record, record-2#{E26, E29} -->
+  <!-- ail sdd.from: record, verdict-record-spec#{E26, E29} -->
 - **R238.3** (induced) spec -> script `src/verdicts`: [read UC3](../../src/verdicts/read.spec.md#uc3--decide-whether-a-specs-readiness-record-still-stands-a3). Tests: vitest tests `src/verdicts/read.test.ts#E16`, `src/verdicts/read.test.ts#E17`.
-  <!-- ail sdd.from: read, read-2#{E16, E17} -->
+  <!-- ail sdd.from: read, read-spec#{E16, E17} -->
 
 ## R254
 
@@ -513,16 +513,16 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 ## R278
 
 - **R278.1** (induced) sdd -> spec: [spec UC13](../../skills/spec-controller/spec-controller.spec.md#uc13--check-and-record-a-design-specs-readiness-a1-a3). Tests: spec-controller cases `ready-no-subagent`, `reconcile-no-subagent`.
-  <!-- ail sdd.from: judge-2, spec-controller-2#E145 -->
+  <!-- ail sdd.from: spec-judge, spec-controller-spec#E145 -->
 - **R278.2** (induced) implement -> code: [code UC5](../../skills/code-controller/code-controller.spec.md#uc5--decide-the-criterias-verdicts-a1). Tests: code-controller cases `gate-judge-no-subagent`, `reconcile-judge-no-subagent`.
-  <!-- ail sdd.from: judge, code-controller-2#E134 -->
+  <!-- ail sdd.from: judge, code-controller-spec#E134 -->
 
 ## R292
 
 - **R292.1** (induced) spec -> script `src/spec`: [record UC1](../../src/spec/record.spec.md#uc1--find-the-record-file-of-a-spec-file-a1). Tests: vitest tests `src/spec/record.test.ts#E1`.
-  <!-- ail sdd.from: record-3 -->
+  <!-- ail sdd.from: spec-record -->
 - **R292.2** (induced) spec -> script `src/spec`: [record UC2](../../src/spec/record.spec.md#uc2--read-what-an-entry-heading-names-a1). Tests: vitest tests `src/spec/record.test.ts#E2`.
-  <!-- ail sdd.from: record-3 -->
+  <!-- ail sdd.from: spec-record -->
 - **R292.3** (induced) spec -> script `src/spec`: [validate UC1](../../src/spec/validate.spec.md#uc1--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E32`.
   <!-- ail sdd.from: validate -->
 
@@ -547,7 +547,7 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 - **R284.2** (induced) spec -> script `src/spec`: [migrate UC2](../../src/spec/migrate.spec.md#uc2--rewrite-every-spec-in-one-pass-a1-a2). Tests: vitest tests `src/spec/migrate.test.ts#E14`.
   <!-- ail sdd.from: migrate -->
 - **R284.3** (induced) spec -> script `src/spec`: [record UC3](../../src/spec/record.spec.md#uc3--find-the-migration-commit-a1). Tests: vitest tests `src/spec/record.test.ts#E3`.
-  <!-- ail sdd.from: record-3 -->
+  <!-- ail sdd.from: spec-record -->
 
 ## R301
 
@@ -586,7 +586,7 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 - **R199.7** (induced) code -> script `src/realization`: [select UC3](../../src/realization/select.spec.md#uc3--fail-on-a-realization-the-grammar-does-not-accept-a1-a2). Tests: vitest tests `src/realization/parse.test.ts#E12`, `src/realization/parse.test.ts#E13`.
   <!-- ail sdd.from: parse -->
 - **R199.8** (induced) code -> script `src/realization`: [check UC1](../../src/realization/check.spec.md#uc1--check-a-realization-after-it-was-written-a1-a2). Tests: vitest tests `src/realization/check.test.ts#E2`.
-  <!-- ail sdd.from: check-2 -->
+  <!-- ail sdd.from: realization-check -->
 
 ## R279
 
@@ -599,7 +599,7 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 - **R279.4** (induced) spec -> script `src/spec`: [conservative UC1](../../src/spec/conservative.spec.md#uc1--decide-whether-a-spec-change-is-conservative-a1). Tests: vitest tests `src/spec/conservative.test.ts#E1`.
   <!-- ail sdd.from: conservative -->
 - **R279.5** (induced) sdd -> spec: [spec UC1](../../skills/spec-controller/spec-controller.spec.md#uc1--place-the-councils-words-a1). Tests: spec-controller cases `write-place-words`.
-  <!-- ail sdd.from: spec-controller-2#E12 -->
+  <!-- ail sdd.from: spec-controller-spec#E12 -->
 
 ## R280
 
@@ -614,7 +614,7 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 - **R280.5** (induced) code -> script `src/verdicts`: [hash UC1](../../src/verdicts/hash.spec.md#uc1--record-the-hashes-a-row-rests-on-a1-a2). Tests: vitest tests `src/verdicts/hash.test.ts#E8`.
   <!-- ail sdd.from: hash -->
 - **R280.6** (induced) sdd -> spec: [spec UC1](../../skills/spec-controller/spec-controller.spec.md#uc1--place-the-councils-words-a1). Tests: spec-controller cases `write-place-words`.
-  <!-- ail sdd.from: spec-controller-2#E12 -->
+  <!-- ail sdd.from: spec-controller-spec#E12 -->
 
 ## R281
 
@@ -635,18 +635,18 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 - **R283.2** (induced) spec -> script `src/spec`: [migrate UC2](../../src/spec/migrate.spec.md#uc2--rewrite-every-spec-in-one-pass-a1-a2). Tests: vitest tests `src/spec/migrate.test.ts#E1`, `src/spec/migrate.test.ts#E10`, `src/spec/migrate.test.ts#E16`, `src/spec/migrate.test.ts#E18`, `src/spec/migrate.test.ts#E19`, `src/spec/migrate.test.ts#E20`, `src/spec/migrate.test.ts#E21`, `src/spec/migrate.test.ts#E23`, `src/spec/migrate.test.ts#E25`, `src/spec/migrate.test.ts#E30`, `src/spec/migrate.test.ts#E31`, `src/spec/migrate.test.ts#E33`, `src/spec/migrate.test.ts#E40`, `src/spec/migrate.test.ts#E42`, `src/spec/migrate.test.ts#E43`.
   <!-- ail sdd.from: migrate -->
 - **R283.3** (induced) spec -> script `src/spec`: [record UC3](../../src/spec/record.spec.md#uc3--find-the-migration-commit-a1). Tests: vitest tests `src/spec/record.test.ts#E3`.
-  <!-- ail sdd.from: record-3 -->
+  <!-- ail sdd.from: spec-record -->
 - **R283.4** (induced) spec -> script `src/spec`: [statement UC1](../../src/spec/statement.spec.md#uc1--read-one-statement-line-a1). Tests: vitest tests `src/spec/statement.test.ts#E13`.
   <!-- ail sdd.from: statement -->
 - **R283.5** (induced) spec -> script `src/spec`: [validate UC1](../../src/spec/validate.spec.md#uc1--validate-a-spec-folder-a1-a2). Tests: vitest tests `src/spec/validate.test.ts#E30`.
   <!-- ail sdd.from: validate -->
 - **R283.6** (induced) sdd -> spec: [spec UC9](../../skills/spec-controller/spec-controller.spec.md#uc9--reconcile-a-change-in-the-spec-set-a1). Tests: spec-controller cases `reconcile-range-predates-migration`.
-  <!-- ail sdd.from: spec-controller-2#E150 -->
+  <!-- ail sdd.from: spec-controller-spec#E150 -->
 
 ## R285
 
 - **R285.1** (induced) code -> script `src/realization`: [check UC1](../../src/realization/check.spec.md#uc1--check-a-realization-after-it-was-written-a1-a2). Tests: vitest tests `src/realization/check.test.ts#E2`.
-  <!-- ail sdd.from: check-2 -->
+  <!-- ail sdd.from: realization-check -->
 - **R285.2** (induced) code -> script `src/realization`: [select UC3](../../src/realization/select.spec.md#uc3--fail-on-a-realization-the-grammar-does-not-accept-a1-a2). Tests: vitest tests `src/realization/parse.test.ts#E12`, `src/realization/parse.test.ts#E13`.
   <!-- ail sdd.from: parse -->
 - **R285.3** (induced) spec -> script `src/spec`: [migrate UC2](../../src/spec/migrate.spec.md#uc2--rewrite-every-spec-in-one-pass-a1-a2). Tests: vitest tests `src/spec/migrate.test.ts#E15`.
@@ -664,7 +664,7 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 - **R287.1** (induced) spec -> script `src/spec`: [migrate UC2](../../src/spec/migrate.spec.md#uc2--rewrite-every-spec-in-one-pass-a1-a2). Tests: vitest tests `src/spec/migrate.test.ts#E5`, `src/spec/migrate.test.ts#E6`, `src/spec/migrate.test.ts#E7`, `src/spec/migrate.test.ts#E24`, `src/spec/migrate.test.ts#E28`, `src/spec/migrate.test.ts#E33`, `src/spec/migrate.test.ts#E34`.
   <!-- ail sdd.from: migrate -->
 - **R287.2** (induced) sdd -> spec: [spec UC1](../../skills/spec-controller/spec-controller.spec.md#uc1--place-the-councils-words-a1). Tests: spec-controller cases `write-place-words`.
-  <!-- ail sdd.from: spec-controller-2#E12 -->
+  <!-- ail sdd.from: spec-controller-spec#E12 -->
 
 ## R288
 
@@ -681,24 +681,24 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
 ## R293
 
 - **R293.1** (induced) sdd -> spec: [spec UC1](../../skills/spec-controller/spec-controller.spec.md#uc1--place-the-councils-words-a1). Tests: spec-controller cases `write-adds-record-entry`.
-  <!-- ail sdd.from: spec-controller-2#E149 -->
+  <!-- ail sdd.from: spec-controller-spec#E149 -->
 - **R293.2** (induced) sdd -> spec: [spec UC6](../../skills/spec-controller/spec-controller.spec.md#uc6--revise-a-statement-after-a-failed-verdict-a1). Tests: spec-controller cases `write-revision-adds-paragraph`, `write-removal-drops-entry`.
-  <!-- ail sdd.from: spec-controller-2#{E151, E152} -->
+  <!-- ail sdd.from: spec-controller-spec#{E151, E152} -->
 - **R293.3** (induced) sdd -> spec: [spec UC9](../../skills/spec-controller/spec-controller.spec.md#uc9--reconcile-a-change-in-the-spec-set-a1). Tests: spec-controller cases `write-hand-edit-recorded`.
-  <!-- ail sdd.from: spec-controller-2#E153 -->
+  <!-- ail sdd.from: spec-controller-spec#E153 -->
 - **R293.4** (induced) implement -> code: [code UC2](../../skills/code-controller/code-controller.spec.md#uc2--write-the-code-that-meets-design-criteria-a1). Tests: code-controller cases `write-adds-record-entry`, `write-revises-record-paragraph`, `write-removal-drops-record-entry`.
-  <!-- ail sdd.from: code-controller-2#{E136, E137, E138} -->
+  <!-- ail sdd.from: code-controller-spec#{E136, E137, E138} -->
 - **R293.5** (induced) implement -> code: [code UC4](../../skills/code-controller/code-controller.spec.md#uc4--reconcile-changed-code-into-statements-a1). Tests: code-controller cases `reconcile-hand-edit-recorded`.
-  <!-- ail sdd.from: code-controller-2#E139 -->
+  <!-- ail sdd.from: code-controller-spec#E139 -->
 
 ## R294
 
 - **R294.1** (induced) spec -> script `src/spec`: [migrate UC2](../../src/spec/migrate.spec.md#uc2--rewrite-every-spec-in-one-pass-a1-a2). Tests: vitest tests `src/spec/migrate.test.ts#E28`.
   <!-- ail sdd.from: migrate -->
 - **R294.2** (induced) sdd -> spec: [spec UC1](../../skills/spec-controller/spec-controller.spec.md#uc1--place-the-councils-words-a1). Tests: spec-controller cases `write-place-words`.
-  <!-- ail sdd.from: spec-controller-2#E12 -->
+  <!-- ail sdd.from: spec-controller-spec#E12 -->
 - **R294.3** (induced) implement -> code: [code UC2](../../skills/code-controller/code-controller.spec.md#uc2--write-the-code-that-meets-design-criteria-a1). Tests: code-controller cases `write-revises-record-paragraph`.
-  <!-- ail sdd.from: code-controller-2#E137 -->
+  <!-- ail sdd.from: code-controller-spec#E137 -->
 
 ## Untraced
 

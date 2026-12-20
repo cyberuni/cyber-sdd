@@ -9,7 +9,7 @@ sources:
 imports:
   facts: ./facts.ts
   ids: ./ids.spec.md
-  spec-controller-2: ../../skills/spec-controller/SKILL.md
+  spec-controller-skill: ../../skills/spec-controller/SKILL.md
 metadata:
   ail: "1.0"
 ---
@@ -54,7 +54,7 @@ flowchart TD
 
 - **E1** (induced) the IDs a file defines are listed under their prefix, sorted by
   number, each once.
-  <!-- ail sdd.from: ids#E7, spec-controller-2#V2 -->
+  <!-- ail sdd.from: ids#E7, spec-controller-skill#V2 -->
 - **E2** (directed) each statement line that has the form of `statement.spec.md` is listed with its
   ID, its state (the word after the ID), and its line, and the count of each state is given.
   <!-- ail sdd.from: project-spec#{K1, K2, R199, R279}; sdd.decided-by: cyber-sdd#289 {Q65, O189, Q100, O253} -->
@@ -63,7 +63,7 @@ flowchart TD
   <!-- ail sdd.from: project-spec#K7 -->
 - **E5** (induced) each heading is listed with its level, its title, and its line, so the skill sees
   which sections are present and in what order.
-  <!-- ail sdd.from: spec-controller-2#V1 -->
+  <!-- ail sdd.from: spec-controller-skill#V1 -->
 - **E6** (induced) each Markdown link outside a fence is listed with its
   line, text, and target, as external, an anchor, or relative, and a relative one says whether its file exists.
   <!-- ail sdd.from: project-spec#R200; sdd.why: a reference is a Markdown link -->

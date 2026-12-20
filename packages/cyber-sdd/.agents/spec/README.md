@@ -13,8 +13,8 @@ imports:
   statement: ../../src/spec/statement.ts
   uncovered-edges: ../../src/edges/uncovered-edges.spec.md
   judge: ../../skills/code-controller/references/judge.md
-  implement-workflow-2: ../../skills/implement-workflow/SKILL.md
-  sdd-2: ../../skills/sdd/SKILL.md
+  implement-workflow-skill: ../../skills/implement-workflow/SKILL.md
+  sdd-skill: ../../skills/sdd/SKILL.md
   code-controller: ../../skills/code-controller/SKILL.md
   sdd-delegation-default: ../../skills/sdd/references/sdd.delegation.default.md
   0037-sdd-v2-keeps-design-spec-and-functional-spec: https://github.com/cyberuni/cyber-sdd/blob/main/docs/adr/0037-sdd-v2-keeps-design-spec-and-functional-spec.md
@@ -1130,7 +1130,7 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   the work through a checkpoint skill of a plugin that sdd declares as a plugin dependency, as it declares
   `cyber-agentkit` for building skills (R240); which plugin and skill is the [session](session/README.md) spec's. Such
   a plugin supplies a tool, not a domain, so R220's limit on domain plugins does not cover it.
-  <!-- ail sdd.from: .agents/spec/session/README.md UC6, .agents/spec/session/README.md UC7; sdd.decided-by: Council 2026-12-03 {Q132, O125} -->
+  <!-- ail sdd.from: session#{UC6, UC7}; sdd.decided-by: Council 2026-12-03 {Q132, O125} -->
 - **R213** (directed) `implement-workflow` resolves its controllers by the setting
   `sdd.controllers`, which defaults to `sdd:spec-controller` and `sdd:code-controller`, and calls each controller by name. An eval case can then run the workflow with the controllers' replies fixed (R244), so the implement evals
   test the call shapes and the handling of the replies, the contract, and not the controllers again. `sdd.controllers` is a reference setting, layered as R175 says.
@@ -1184,7 +1184,7 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   a layer of a reference that cannot be read is passed over, the next layer that loads answers, and the plugin's
   bundled default answers last; when the load itself cannot run, the skill that needs the reference reads its bundled
   default. A loaded `sdd.controllers` that names a skill not installed is R260's.
-  <!-- ail sdd.from: UC15.5, G14, https://github.com/cyber-uni/cyber-agentkit/blob/main/packages/cyber-agentkit/.agents/spec/reference/resolve/README.md, https://github.com/cyber-uni/cyber-agentkit/blob/main/packages/cyber-agentkit/skills/reference/references/load.md, implement-workflow-2, sdd-2, code-controller -->
+  <!-- ail sdd.from: UC15.5, G14, https://github.com/cyber-uni/cyber-agentkit/blob/main/packages/cyber-agentkit/.agents/spec/reference/resolve/README.md, https://github.com/cyber-uni/cyber-agentkit/blob/main/packages/cyber-agentkit/skills/reference/references/load.md, implement-workflow-skill, sdd-skill, code-controller -->
 - **R260** (assumed) when `sdd.controllers` names a skill that is not installed, the workflow calls
   none of its controllers, not even those whose names resolve, and records no verdict, and the Council is told which
   name did not resolve.
@@ -1198,7 +1198,7 @@ statement that names a use case (`UC*`) means a use case of the child it is appl
   and assigning approved and directed states in the session; calls a controller as R243 says; writes a spec's middle,
   builds, and induces on a subagent on a mid-tier model; and judges an eval on a subagent with no context from the
   session, on the session's model.
-  <!-- ail sdd.from: UC15, G14, sdd-2, sdd-delegation-default; sdd.serves: R243 -->
+  <!-- ail sdd.from: UC15, G14, sdd-skill, sdd-delegation-default; sdd.serves: R243 -->
 - **R264** (approved) No method reference names how `AGENTS.md`, subagents,
   or commands are built, and none stands in for one: the Builder builds them with no method reference.
   <!-- ail sdd.from: R240, UC15, G14, code-controller; sdd.decided-by: Council 2026-12-14 {Q24, O61} -->

@@ -16,6 +16,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#V2; removed sdd.from skills/spec-controller/SKILL.md V2; imports entry spec-controller-2.
 
+The key spec-controller-2 was changed through the command to spec-controller-skill (src/spec/facts.spec.md): sdd.from spec-controller-2#V2 became spec-controller-skill#V2.
+
 ## E2
 
 Record before 2026-12-18: (directed, from parent K1, K2, R199, R279; revised by the Council, cyber-sdd#289 Q65 O189, placed directed by the Council 2026-12-17, cyber-sdd#289 Q100 O253)
@@ -35,6 +37,8 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 Record before 2026-12-18: (induced, from `spec-controller` skill V1)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#V1; removed sdd.from skills/spec-controller/SKILL.md V1.
+
+The key spec-controller-2 was changed through the command to spec-controller-skill (src/spec/facts.spec.md): sdd.from spec-controller-2#V1 became spec-controller-skill#V1.
 
 ## E6
 

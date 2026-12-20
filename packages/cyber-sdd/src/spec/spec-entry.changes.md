@@ -157,3 +157,7 @@ Source: spec-integrity unit 8e (R446, R498, R504), the records the migration lef
 ## E26
 
 Source: spec-integrity R498 (Council 2026-12-20, cyber-sdd#304 CQ4 O65), build 9 unit 9c. Induced from src/spec/spec-entry.ts, with its test E26.
+
+## E27
+
+The Builder found it while re-keying the root design spec in unit 9l (spec-integrity unit 9l): `entry rekey` refused with "R259 has no text after its state", though check-spec reads R259 whole.

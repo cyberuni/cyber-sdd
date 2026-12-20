@@ -1,6 +1,6 @@
 ---
 implements:
-  sdd-2: ./README.md
+  sdd-design: ./README.md
 imports:
   project-spec: ../README.md
   sdd: ../../../skills/sdd/SKILL.md

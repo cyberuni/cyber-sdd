@@ -1,7 +1,7 @@
 ---
 implements:
   project-spec: ../../.agents/spec/README.md
-  sdd-2: ../../.agents/spec/sdd/README.md
+  sdd-design: ../../.agents/spec/sdd/README.md
   session: ../../.agents/spec/session/README.md
 sources:
   cyber-sdd: https://github.com/cyberuni/cyber-sdd
@@ -10,7 +10,7 @@ imports:
   references: ./references/spec.md
   code: ../implement-workflow/references/code.md
   implement-workflow: ../implement-workflow/implement-workflow.spec.md
-  sdd-3: ./sdd.spec.md
+  sdd-spec: ./sdd.spec.md
 metadata:
   ail: "1.0"
 ---
@@ -182,7 +182,7 @@ one takes the next ID above the workflow's, so an ID names one statement in eith
   - **UC14.5** (directed) The request changes no set, such as one to implement
     criteria already in the spec or to fix a failing check: the spec's readiness is checked only when it has no
     standing readiness record for its current statements, and otherwise the lookup runs at once (E147 to E149).
-    <!-- ail sdd.from: sdd-2#R237; sdd.decided-by: Council 2026-12-09 {Q227, O353} -->
+    <!-- ail sdd.from: sdd-design#R237; sdd.decided-by: Council 2026-12-09 {Q227, O353} -->
 
 UC7, a verb the workflow did not have, is retired: the entry point reads every request as prose and has no verbs to
 lack (the Council 2026-12-09, parent R227). Its ID is not reused.
@@ -288,10 +288,10 @@ flowchart TD
   current statements (`rules.mjs stale --file <record> --ready --spec <spec>`, `src/verdicts/read.spec.md` UC3), the
   lookup runs at once, and `spec-controller` is not asked for readiness. A request to start a feature from its code is not such a
   request: the statements `code-controller` induces change the spec set, so E142 holds.
-  <!-- ail sdd.from: sdd-2#R237; sdd.decided-by: Council 2026-12-09 {Q227, O353} -->
+  <!-- ail sdd.from: sdd-design#R237; sdd.decided-by: Council 2026-12-09 {Q227, O353} -->
 - **E148** (directed) when the spec has no standing readiness record, the
   entry point sends `spec-controller` a Ready call, and the lookup runs once `spec-controller` returns the spec ready.
-  <!-- ail sdd.from: sdd-2#R237; sdd.decided-by: Council 2026-12-09 {Q227, O353} -->
+  <!-- ail sdd.from: sdd-design#R237; sdd.decided-by: Council 2026-12-09 {Q227, O353} -->
 - **E149** (assumed) when `spec-controller` returns the spec not ready, its reasons go to the
   Council, and no workflow runs.
   <!-- ail sdd.from: project-spec#R231; sdd.decided-by: Council 2026-12-09 {Q227, O353} -->
@@ -481,7 +481,7 @@ flowchart TD
   whether to create it first or to deprecate without it, and no Write is sent until it answers.
   <!-- ail sdd.from: project-spec#R32 -->
 - **E60** (induced) a different replacement goes on to the Write, which changes the recorded replacement.
-  <!-- ail sdd.from: sdd-2 -->
+  <!-- ail sdd.from: sdd-design -->
 - **E61** (induced) `spec-controller`'s Write names the feature and its
   replacement, if one was named, so the spec is marked deprecated; the result is a complete change (parent K9).
   <!-- ail sdd.from: project-spec#{R29, R31, R73} -->
@@ -497,7 +497,7 @@ flowchart TD
   goes on.
   <!-- ail sdd.from: project-spec#R33 -->
 - **E63** (induced) with none, nothing about dependents is shown.
-  <!-- ail sdd.from: sdd-2 -->
+  <!-- ail sdd.from: sdd-design -->
 
 ### Delete
 
@@ -524,11 +524,11 @@ flowchart TD
   reply, and the deletion goes on without waiting.
   <!-- ail sdd.from: project-spec#R39 -->
 - **E70** (induced) a deprecated feature draws no warning.
-  <!-- ail sdd.from: sdd-2 -->
+  <!-- ail sdd.from: sdd-design -->
 - **E151** (directed) after `spec-controller`'s Write of the deletion, which
   revises the unsettled statements of other features that depended on the feature, the entry point waits for `spec-controller` to
   report each feature it revised ready before it runs the workflows, as it does after a Write that creates a feature.
-  <!-- ail sdd.from: sdd-3#E142, sdd-2#R237; sdd.decided-by: Council 2026-12-11 {Q261, O425, F193} -->
+  <!-- ail sdd.from: sdd-spec#E142, sdd-design#R237; sdd.decided-by: Council 2026-12-11 {Q261, O425, F193} -->
 
 ### Known issues
 
@@ -617,7 +617,7 @@ flowchart TD
 - **E79** (induced) with no tracker item, no tracker update is offered.
   <!-- ail sdd.from: session#R44 -->
 - **E80** (induced) an accepted offer is carried out before the checkpoint is written.
-  <!-- ail sdd.from: sdd-2 -->
+  <!-- ail sdd.from: sdd-design -->
 - **E81** (induced) a declined change is recorded in the checkpoint as not
   committed, and the checkpoint is written whatever the answers.
   <!-- ail sdd.from: session#{R43, R46} -->
@@ -667,7 +667,7 @@ flowchart TD
   <!-- ail sdd.from: project-spec#K9, session#R49 -->
 - **E90** (induced) when the changes already completed the next step, the Council is told, and the step is
   not redone.
-  <!-- ail sdd.from: sdd-2 -->
+  <!-- ail sdd.from: sdd-design -->
 
 ## Accepted departures
 

@@ -8,7 +8,7 @@ imports:
   check: ./check.ts
   select: ./select.spec.md
   citations-test: ./citations.test.ts
-  code-controller-2: ../../skills/code-controller/SKILL.md
+  code-controller-skill: ../../skills/code-controller/SKILL.md
 metadata:
   ail: "1.0"
 ---
@@ -88,7 +88,7 @@ flowchart TD
   <!-- ail -->
 - **E7** (induced) the file is read from disk, so a new, untracked
   `realization.md` is checked as any other is; `git diff` reports nothing for it, so the check never asks git.
-  <!-- ail sdd.from: code-controller-2 -->
+  <!-- ail sdd.from: code-controller-skill -->
 - **E8** (assumed) the check lists every problem it finds, not the first, and exits non-zero when it finds any, so the
   Write fixes them in one pass; a clean check exits 0.
   <!-- ail -->

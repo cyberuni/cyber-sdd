@@ -14,11 +14,15 @@ Record before 2026-12-18: (induced, from `spec-controller` skill Write: an ID is
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#V2; removed sdd.from skills/spec-controller/SKILL.md V2; imports entry spec-controller-2.
 
+The key spec-controller-2 was changed through the command to spec-controller-skill (src/spec/ids.spec.md): sdd.from spec-controller-2#V2 became spec-controller-skill#V2.
+
 ## E3
 
 Record before 2026-12-18: (induced, from `spec-controller` skill V3: an ID `git log -p` shows removed)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#V3; removed sdd.from skills/spec-controller/SKILL.md V3.
+
+The key spec-controller-2 was changed through the command to spec-controller-skill (src/spec/ids.spec.md): sdd.from spec-controller-2#V3 became spec-controller-skill#V3.
 
 ## E4
 
@@ -27,6 +31,8 @@ Record before 2026-12-18: (induced, from `spec-controller` skill V2, `references
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from split; removed sdd.from skills/spec-controller/references/split.md; imports entry split.
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#V2; removed sdd.from skills/spec-controller/SKILL.md V2.
+
+The key spec-controller-2 was changed through the command to spec-controller-skill (src/spec/ids.spec.md): sdd.from spec-controller-2#V2 became spec-controller-skill#V2.
 
 ## E5
 

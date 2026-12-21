@@ -11,7 +11,7 @@ import { readEntries } from './entries.js'
 import { overlay } from './files.js'
 import { type Atom, declaredOf, itemOf, render, atomOf as sharedAtomOf } from './list-items.js'
 import { locate } from './locate.js'
-import { type Doc, isAnnotationComment, read } from './markdown.js'
+import { type Doc, isAnnotationComment, read, specFile } from './markdown.js'
 import { withParagraph } from './paragraph.js'
 import { readProject } from './reading.js'
 import { type Ctx, expandRange, member } from './reference.js'
@@ -20,6 +20,7 @@ import {
 	dropId,
 	indentOf,
 	isFieldLine,
+	isHeadingStatement,
 	isStateLine,
 	isStatementLine,
 	parseAt,
@@ -28,6 +29,7 @@ import {
 	withLabel,
 	writeAnnotation,
 } from './statement.js'
+import { plainHeadings } from './use-case-form.js'
 import type { Edit, WriteOptions } from './write.js'
 
 export interface UpdateInput {
@@ -130,6 +132,20 @@ interface Span {
 	text: string
 }
 
+/**
+ * Why a use case named `<path>#UC<n>` is no statement when its heading is plain (E33, spec-integrity R548): the message
+ * that names the heading form of project-spec R199, or undefined when the name is no use case or its heading is not plain.
+ */
+function plainUseCase(name: string, cwd: string): string | undefined {
+	const m = /^(.*)#(UC\d+)$/.exec(name.trim())
+	if (!m || m[1] === '') return undefined
+	const file = specFile(resolve(cwd, m[1] as string))
+	if (!file || !file.endsWith('.spec.md') || !existsSync(file)) return undefined
+	const heading = plainHeadings(read(readFileSync(file, 'utf8'))).find((h) => h.id === m[2])
+	if (!heading) return undefined
+	return `${m[2]} of ${name.slice(0, name.lastIndexOf('#'))} is written as a plain heading (line ${heading.line}), which is no statement: write it as "### **${m[2]}** (<state>) — <title> (<actor IDs>)" with its annotation under it (project-spec#R199); \`migrate --bold --use-cases\` does, so nothing was written`
+}
+
 /** The index of the first line after the statement's own wrapped text (the same breaks `statementSpan` reads). */
 function textEndOf(doc: Doc, i: number, limit: number): number {
 	const first = doc.lines[i] as string
@@ -180,9 +196,20 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 
 	const reading = readProject(base, { legacy })
 	const found = locate(reading, base, input.statement, cwd)
-	if (!found.ok) return refuse(found.reason, found.message, found.candidates ? { candidates: found.candidates } : {})
+	if (!found.ok) {
+		const plain = plainUseCase(input.statement, cwd)
+		if (found.reason === 'missing' && plain !== undefined) return refuse('form', plain)
+		return refuse(found.reason, found.message, found.candidates ? { candidates: found.candidates } : {})
+	}
 	const at = found.at
 	const abs = at.abs
+	// A use case of a functional spec takes its state from its field bullets, so none is set on it (E32, project-spec R305).
+	const isUseCase = at.id !== undefined && /^UC\d+$/.test(at.id) && abs.endsWith('.spec.md')
+	if (isUseCase && input.state !== undefined)
+		return refuse(
+			'form',
+			`${at.address}: the state of a use case of a functional spec is derived from its field bullets, the lowest weight among those that carry one, and induced when none does (project-spec#R305), so it is not set; change a field bullet, so nothing was written`,
+		)
 	const before = readFileSync(abs, 'utf8')
 	const shown = (p: string): string => reading.shown(p)
 
@@ -254,7 +281,10 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 	const offset = text.split('\n').length - before.split('\n').length
 	const doc = read(text)
 	const i = at.index + offset
-	const parsed = parseAt(doc, i)
+	let parsed = parseAt(doc, i)
+	// A heading with no annotation line is read with an empty one, which the update then writes (E33).
+	if (!parsed.ok && isHeadingStatement(doc.lines[i] as string) && statementSpan(doc, i).annotation === undefined)
+		parsed = parseStatement(statementSpan(doc, i).text, '<!-- ail -->')
 	if (!parsed.ok)
 		return refuse('form', `${at.address} is not a readable statement (${parsed.message}), so nothing was written`)
 	const span = statementSpan(doc, i)
@@ -264,6 +294,9 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 			annotationAt = k
 			break
 		}
+	// A use case's heading with no annotation line is given one under it (E33): the line it is written on stands in for the annotation's.
+	const bareHeading = annotationAt < 0 && isHeadingStatement(doc.lines[i] as string)
+	if (bareHeading) annotationAt = i
 	if (annotationAt < 0)
 		return refuse('form', `${at.address} has no ail annotation line under it, so nothing was written`)
 
@@ -445,7 +478,9 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 	const indent = (doc.lines[i] as string).match(/^\s*/)?.[0] ?? ''
 	const textEnd = textEndOf(doc, i, annotationAt)
 	const newState = input.state ?? parsed.state
-	const newText = input.text === undefined ? parsed.text : input.text.trim()
+	const wanted = input.text?.trim()
+	// A use case's text follows its state and its dash: the title and the actors, which the given text may begin with it (E31).
+	const newText = wanted === undefined ? parsed.text : isUseCase ? `— ${wanted.replace(/^—\s*/, '')}` : wanted
 	let replacement: string[] = lines.slice(i, textEnd)
 	const lineChanged = newState !== parsed.state || newText !== parsed.text
 	if (lineChanged) {
@@ -468,7 +503,7 @@ export function updateStatement(root: string, input: UpdateInput, options: Write
 		if (newState !== parsed.state) changes.push(`state ${parsed.state} to ${newState}`)
 		if (newText !== parsed.text) changes.push('text')
 	}
-	const annotationNow = (doc.lines[annotationAt] as string).trim()
+	const annotationNow = bareHeading ? '<!-- ail -->' : (doc.lines[annotationAt] as string).trim()
 	const listsChanged = LISTS.some((l) => out[l].join('\0') !== lists[l].join('\0'))
 	const newWhy = input.why === undefined ? parsed.why : input.why.trim()
 	const whyChanged = newWhy !== parsed.why

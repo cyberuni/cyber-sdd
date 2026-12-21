@@ -7043,6 +7043,8 @@ Created for cyber-sdd#304 Q37 O91 and Q34 O84: a functional spec's use case is a
 
 cyber-sdd#304 {Q37, O91}, judge round 38 F6: the address of a functional use case is `<path>#UC<n>`, because a bare `UC<n>` is ambiguous across functional specs (R493); every statement update applies to a converted use case (`--add-from`, `--remove-from`, `--add-decided-by`, `--remove-decided-by`, `--add-serves`, `--remove-serves`, text, and state); and a heading with no annotation line yet gets one written under it. Updated through the command: text.
 
+cyber-sdd#304 Q37 O91 build, F5: a use case takes its state from its field bullets (R305), so the update refuses a state and no longer lists it among what it applies. Updated through the command: text; added sdd.from project-spec#R305.
+
 ## R549
 
 Created for cyber-sdd#304 Q37 O91 and Q34 O84. Build: the label reader declares a functional use case's heading, the check reads its annotation, and a leftover serves bullet or plain heading is refused once the functional specs are migrated (project-spec#R306); validate's V4 and V5 apply to design specs and are not this criterion's.

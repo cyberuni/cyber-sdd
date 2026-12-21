@@ -159,3 +159,15 @@ Source: spec-integrity R313 (the Architect of 2026-12-20, finding D3), build 9 u
 ## E30
 
 From the Council's session of 2026-12-20: the stale sdd.why of ids.spec.md E4 had no command to correct it, since update took no why.
+
+## E31
+
+cyber-sdd#304 Q37 O91 build, F5: the update of a functional use case by `<path>#UC<n>` (spec-integrity R548).
+
+## E32
+
+cyber-sdd#304 Q37 O91 build, F5: the update of a functional use case by `<path>#UC<n>` (spec-integrity R548).
+
+## E33
+
+cyber-sdd#304 Q37 O91 build, F5: the update of a functional use case by `<path>#UC<n>` (spec-integrity R548).

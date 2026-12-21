@@ -573,4 +573,54 @@ describe('update a statement through the spec reference graph (spec-integrity UC
 		expect(out).toContain('- (induced) **Trigger:** x.\n  <!-- ail sdd.from: R1 -->')
 		expect(out).not.toMatch(/wrapped below|over lines/)
 	})
+	describe('a use case of a functional spec (spec-integrity R548)', () => {
+		const UC = (heading: string, annotation?: string) =>
+			spec(IMP, `### ${heading}\n${annotation === undefined ? '' : `${annotation}\n`}\n- **Trigger:** x.\n`).replace(
+				'## Requirements\n\n### ',
+				'## Use cases\n\n### ',
+			)
+		const BOLD = '**UC1** (approved) — Keep a note (A1)'
+		const ucAddress = () => `${at(FN)}#UC1`
+		it('E31: a use case is updated by <path>#UC<n>: its title and actors text, and an item of its lists, with a paragraph in its entry', () => {
+			put(FN, UC(BOLD, '<!-- ail sdd.serves: spec#R1 -->'))
+			const r = run({ text: 'Keep another note (A1)', addServes: ['spec#R2'], addFrom: ['spec#R3'] }, ucAddress())
+			expect(r, JSON.stringify(r)).toMatchObject({ updated: true, id: 'UC1', address: `${FN}#UC1`, file: FN })
+			expect(get(FN)).toContain(
+				'### **UC1** (approved) — Keep another note (A1)\n<!-- ail sdd.from: spec#R3; sdd.serves: spec#{R1, R2} -->\n\n- **Trigger:** x.',
+			)
+			// the dash may begin the text, and a removal reads the item as any statement's
+			expect(run({ text: '— Keep a note (A1)', removeServes: ['spec#R1'] }, ucAddress())).toMatchObject({
+				updated: true,
+			})
+			expect(get(FN)).toContain(
+				'### **UC1** (approved) — Keep a note (A1)\n<!-- ail sdd.from: spec#R3; sdd.serves: spec#R2 -->',
+			)
+			expect(get('src/a.changes.md')).toMatch(
+				/## UC1\n\n(?:.*\n)*Updated through the command: text; removed sdd.serves spec#R1\.\n$/,
+			)
+			// an item that names nothing is refused as for any statement
+			expect(refused({ addServes: ['spec#R99'] }, ucAddress()).reason).toBe('reference')
+		})
+		it('E32: a state given for a use case of a functional spec is refused, naming R305, and no file changes', () => {
+			put(FN, UC(BOLD, '<!-- ail -->'))
+			const r = refused({ state: 'directed' }, ucAddress())
+			expect(r.message).toContain('R305')
+			expect(r.message).toContain('field bullets')
+			expect(refused({ state: 'approved', text: 'Keep another note (A1)' }, ucAddress()).message).toContain('R305')
+		})
+		it('E33: a plain heading is refused naming the heading form, and a heading with no annotation line is given one', () => {
+			put(FN, UC('UC1 — Keep a note (A1)'))
+			const plain = refused({ addServes: ['spec#R1'] }, ucAddress())
+			expect(plain.message).toContain('R199')
+			expect(plain.message).toContain('migrate --bold --use-cases')
+			put(FN, UC(BOLD))
+			const r = run({ addServes: ['spec#R1'] }, ucAddress())
+			expect(r, JSON.stringify(r)).toMatchObject({ updated: true })
+			expect(get(FN)).toContain(
+				'### **UC1** (approved) — Keep a note (A1)\n<!-- ail sdd.serves: spec#R1 -->\n\n- **Trigger:** x.',
+			)
+			put(FN, UC(BOLD))
+			expect(refused({ text: 'Keep a note (A1)' }, ucAddress()).reason).toBe('unchanged')
+		})
+	})
 })

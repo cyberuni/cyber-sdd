@@ -5,6 +5,9 @@ tests:
   - statement-update.test.ts
 imports:
   statement-update: ./statement-update.ts
+  project-spec: ../../.agents/spec/README.md
+sources:
+  cyber-sdd: https://github.com/cyberuni/cyber-sdd
 metadata:
   ail: "1.0"
 ---
@@ -63,6 +66,9 @@ flowchart TD
   U -->|E28: text wrapped over several lines, replaced| o28[Updated, every line replaced]
   U -->|E29: a state changed, the text not| o29[Updated, its wrapped lines kept]
   U -->|E30: a new why| o30[The sdd.why replaced, the rest kept]
+  U -->|E31: a use case by its address| o33[Updated like a statement, by <path>#UC<n>]
+  U -->|E32: a state given for a functional use case| o34[Refused, naming R305]
+  U -->|E33: a plain use case heading, or one with no annotation| o35[Refused, or given its annotation line]
 ```
 
 - **E1** (induced) a new text, a new state, or both, is written on the statement's line, which is then written with its ID in bold, as told and whatever the state is (the command judges neither the state nor who may change it), the annotation is kept, without its `id` key, which the bold ID replaces (statement.spec.md E15), and a paragraph that names the source the agent gave and what changed is added to the statement's record entry, the entry made when there is none, in the same run as the registry (UC20, R310, R343, R320).
@@ -125,3 +131,9 @@ flowchart TD
   <!-- ail sdd.from: spec-integrity#R313 -->
 - **E30** (induced) a new `sdd.why`, given alone or beside other changes, replaces the statement's `sdd.why` and leaves its other annotation as it is; one line is required, an empty or multi-line why is refused, and a why the statement already carries changes nothing and is said so (UC20, R313).
   <!-- ail sdd.from: spec-integrity#R313; sdd.why: an annotation's why goes stale and no other command rewrites it -->
+- **E31** (induced) a use case in the form of project-spec R199 is addressed as a statement by `<path>#UC<n>`, with no field, and the command applies to it what it applies to any statement: a new title and actors text, as `<title> (<actor IDs>)`, written after the heading's state and its dash, which the given text may begin with, and an item added to or removed from its `sdd.from`, `sdd.decided-by`, or `sdd.serves`, written in the form of R472 and checked as every item is, so that check, renumber, removal, and move read and rewrite an item of its `sdd.serves` as they do any other; the paragraph of the change goes to its `## UC<n>` entry (spec-integrity R548, R402).
+  <!-- ail sdd.from: spec-integrity#R548; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: spec-integrity#R341 -->
+- **E32** (induced) a state given for a use case of a functional spec is refused, naming project-spec R305: its state is derived from the field bullets it holds, the lowest weight among those that carry one, and `induced` when none does, so it is changed by changing a bullet, and no file is changed.
+  <!-- ail sdd.from: spec-integrity#R548, project-spec#R305; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: spec-integrity#R341 -->
+- **E33** (induced) a use case of a functional spec that is still a plain heading, `### UC<n> — <title>`, is refused as no statement, naming the heading form of project-spec R199 and the pass `migrate --bold --use-cases`, and no file is changed; a use case in that form with no annotation line under its heading is given one, holding what the change writes, and an update that changes nothing still refuses it as unchanged (spec-integrity R548, R402).
+  <!-- ail sdd.from: spec-integrity#R548, project-spec#R199; sdd.decided-by: cyber-sdd#304 {Q37, O91}; sdd.serves: spec-integrity#R341 -->

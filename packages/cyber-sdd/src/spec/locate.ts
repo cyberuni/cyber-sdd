@@ -106,6 +106,14 @@ export function locate(reading: Reading, base: string, name: string, cwd: string
 		return { ok: true, at: { abs: only, index: i, address: shown(only), heading: entryHeadingAbove(doc, i, only) } }
 	}
 	const held = statementsHeld(reading, base, id, only)
+	// A use case's heading in the form of R199 that holds no annotation line is no statement yet, and is still the one named (spec-integrity R548).
+	if (held.length === 0 && !field && only !== undefined && /^UC\d+$/.test(id) && reading.files.includes(only)) {
+		const doc = reading.doc(only)
+		const at = doc.lines.findIndex(
+			(l, k) => !doc.skip[k] && isHeadingStatement(l) && new RegExp(`^#{1,6}\\s+\\*{0,2}${id}\\b`).test(l),
+		)
+		if (at >= 0) return { ok: true, at: { abs: only, index: at, id, address: `${shown(only)}#${id}`, heading: id } }
+	}
 	if (held.length === 0)
 		return none(
 			'missing',

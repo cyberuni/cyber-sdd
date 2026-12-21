@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Compiled by `universal-plugin plugin build` from src/skill-scripts/spec-evals/reconcile-unsure.ts. Edit the source, not this file.
-globalThis.__SKILL_SCRIPT__ = {"package":null,"bin":null,"version":"0.5.0","entry":"skills/spec-controller/evals/setup/reconcile-unsure.mjs","commands":{}};
+globalThis.__SKILL_SCRIPT__ = {"package":null,"bin":null,"version":"0.6.0","entry":"skills/spec-controller/evals/setup/reconcile-unsure.mjs","commands":{}};
 import { readFileSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 new RegExp(`^\\**\`?([A-Z]{1,3}\\d+(?:\\.\\d+)*(?:-[A-Z]{1,3}\\d+(?:\\.\\d+)*)?)\`?\\**(?=[\\s:.,;)|]|$)`);

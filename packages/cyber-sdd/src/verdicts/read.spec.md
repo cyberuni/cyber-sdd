@@ -10,6 +10,7 @@ imports:
   sdd: ../../skills/sdd/sdd.spec.md
   implement: ../../.agents/spec/implement/README.md
   session: ../../.agents/spec/session/README.md
+  sdd-design: ../../.agents/spec/sdd/README.md
 metadata:
   ail: "1.0"
 ---

@@ -11,6 +11,7 @@ imports:
   code-controller: ../code-controller/code-controller.spec.md
   implement: ../../.agents/spec/implement/README.md
   controller: ./references/controller.md
+  sdd-design: ../../.agents/spec/sdd/README.md
 metadata:
   ail: "1.0"
 ---

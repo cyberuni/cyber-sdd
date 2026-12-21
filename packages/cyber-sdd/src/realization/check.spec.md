@@ -94,6 +94,5 @@ flowchart TD
   <!-- ail -->
 - **E9** (assumed) a criterion that is not an ID such as `R7` is a usage error (exit 2), not a missing criterion.
   <!-- ail -->
-- **E10** (assumed) the key `parent` names the spec root's own criteria, so its realization is
-  `.agents/spec/realization.md`, and its cites resolve from that folder.
+- **E10** (assumed) the key `project-spec` names the spec root's own criteria, so its realization is `.agents/spec/realization.md`, and its cites resolve from that folder.
   <!-- ail sdd.decided-by: Council 2026-12-09 {Q226, O346} -->

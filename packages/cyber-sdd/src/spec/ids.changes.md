@@ -24,18 +24,6 @@ Spec-integrity unit 8d, the references are written as keyed items. Updated throu
 
 The key spec-controller-2 was changed through the command to spec-controller-skill (src/spec/ids.spec.md): sdd.from spec-controller-2#V3 became spec-controller-skill#V3.
 
-## E4
-
-Record before 2026-12-18: (induced, from `spec-controller` skill V2, `references/split.md` step 4: IDs are shared across the parent and its children)
-
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from split; removed sdd.from skills/spec-controller/references/split.md; imports entry split.
-
-Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from spec-controller-2#V2; removed sdd.from skills/spec-controller/SKILL.md V2.
-
-The key spec-controller-2 was changed through the command to spec-controller-skill (src/spec/ids.spec.md): sdd.from spec-controller-2#V2 became spec-controller-skill#V2.
-
-From the Council's session of 2026-12-20: the why said IDs are shared across a parent and its children, which spec-integrity R385 and R399 contradict, since each spec file numbers its own IDs. --also stays as the caller's way to keep an ID free in another file. Updated through the command: why.
-
 ## E5
 
 Record before 2026-12-18: (assumed)

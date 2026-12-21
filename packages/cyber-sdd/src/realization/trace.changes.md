@@ -34,6 +34,8 @@ Record before 2026-12-18: (induced, from `select.ts`)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from select; removed sdd.from src/realization/select.ts; imports entry select.
 
+cyber-sdd#314 build-order unit 8: the spec root's feature key is project-spec, the key every file gives the root (spec-integrity R498), no longer the built-in parent Updated through the command: text.
+
 ## E1
 
 Record before 2026-12-18: (induced, from parent R254)
@@ -102,6 +104,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from check#E9; removed sdd.from `check.spec.md` E9.
 
+cyber-sdd#314 build-order unit 8: the spec root's feature key is project-spec, the key every file gives the root (spec-integrity R498), no longer the built-in parent Updated through the command: text.
+
 ## E10
 
 Record before 2026-12-18: (directed, the Council 2026-12-14, D7)
@@ -115,6 +119,8 @@ Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The so
 Record before 2026-12-18: (directed, the Council 2026-12-14, D8)
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `D8` is named from the dated record: Council 2026-12-14 (record entry of this statement). Updated through the command: removed sdd.from D8; added sdd.decided-by Council 2026-12-14 D8.
+
+cyber-sdd#314 build-order unit 8: the spec root's feature key is project-spec, the key every file gives the root (spec-integrity R498), no longer the built-in parent Updated through the command: text.
 
 ## UC1
 

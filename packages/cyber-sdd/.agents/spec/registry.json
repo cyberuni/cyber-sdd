@@ -41521,22 +41521,6 @@
 						}
 					]
 				},
-				"E4": {
-					"references": [
-						{
-							"list": "sdd.from",
-							"item": "split",
-							"resolved": []
-						},
-						{
-							"list": "sdd.from",
-							"item": "spec-controller-skill#V2",
-							"resolved": [
-								"skills/spec-controller/SKILL.md#V2"
-							]
-						}
-					]
-				},
 				"E5": {
 					"references": [
 						{
@@ -41608,7 +41592,8 @@
 				}
 			},
 			"retired": [
-				"E2"
+				"E2",
+				"E4"
 			]
 		},
 		"src/spec/integrity.spec.md": {

@@ -45,7 +45,7 @@ edges stays with that check (`check.spec.md`).
 - **Entry node:** `T` in the trace flowchart.
 - **Entry points:** `select.mjs --trace [<feature>] [--root <dir>] [--verbose]` (primary).
 - **Inputs:** a feature's key, or none for every design spec (E11), and the root holding `.agents/spec/`; the key
-  `parent` is the spec root, as `check.spec.md` E10 says.
+  `project-spec` is the spec root, as `check.spec.md` E10 says.
 - **Success:** exit 0 and `ok`, with each spec's criteria in force, its graphed ones, and its untraced ones, when each
   criterion in force is in exactly one of the two, nothing else is named, and every section holds an edge; otherwise
   exit 1 and every problem, each with its kind, the criterion, and the file and line.
@@ -54,8 +54,7 @@ edges stays with that check (`check.spec.md`).
     not accept: one problem naming the file and the first malformed line, and nothing else in that spec is checked
     (E5).
     <!-- ail sdd.from: trace -->
-  - **UC1.2** (induced) The key is not a feature key such as `parent`, or there is more than one: a usage
-    error, and nothing is printed (E9).
+  - **UC1.2** (induced) The key is not a feature key such as `project-spec`, or there is more than one: a usage error, and nothing is printed (E9).
     <!-- ail sdd.from: select -->
 
 ## Decision graph
@@ -118,16 +117,11 @@ flowchart TD
   when it finds any, so one pass fixes them all; a clean check exits 0 and reports the criteria in force, the graphed
   ones, and the listed ones.
   <!-- ail sdd.from: check#E8 -->
-- **E9** (directed) a key that is not a feature key,
-  lowercase letters, digits, and hyphens such as `parent`, or more than one key, is a usage error (exit 2) that prints
-  nothing.
+- **E9** (directed) a key that is not a feature key, lowercase letters, digits, and hyphens such as `project-spec`, or more than one key, is a usage error (exit 2) that prints nothing.
   <!-- ail sdd.from: check#E9; sdd.decided-by: Council 2026-12-14 D8 -->
 - **E10** (directed) a section `## R<n>` that holds no edge is a problem naming its
   line, since a collaboration graph has at least one edge, whether or not the criterion is also listed; E4 and E6 judge
   the criterion it names as they would without the section.
   <!-- ail sdd.decided-by: Council 2026-12-14 D7, Council 2026-12-20, cyber-sdd#289 {Q413, O771, Q402, O747} -->
-- **E11** (directed) with no key, the check runs over every design spec under `.agents/spec/`:
-  `parent` when the spec root holds a `README.md` or a `realization.md`, then each folder under it that holds either,
-  each against its own realization. It lists each spec's result, as `{ ok, traces }`, and fails when any spec has a
-  problem; a spec with no criteria and no realization passes, as nothing is in force and nothing is named.
+- **E11** (directed) with no key, the check runs over every design spec under `.agents/spec/`: `project-spec` when the spec root holds a `README.md` or a `realization.md`, then each folder under it that holds either, each against its own realization. It lists each spec's result, as `{ ok, traces }`, and fails when any spec has a problem; a spec with no criteria and no realization passes, as nothing is in force and nothing is named.
   <!-- ail sdd.decided-by: Council 2026-12-14 D8 -->

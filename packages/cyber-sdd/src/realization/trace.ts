@@ -154,7 +154,7 @@ export function checkTrace(root: string, feature: string): TraceResult {
 export type TraceAllResult = { ok: boolean; traces: TraceResult[] }
 
 /**
- * E11: the keys of every design spec under `root`: `parent` when `.agents/spec/` holds a spec.md, README.md, or realization.md,
+ * E11: the keys of every design spec under `root`: `project-spec` when `.agents/spec/` holds a spec.md, README.md, or realization.md,
  * then each folder under it that holds either, by name.
  */
 export function designSpecs(root: string): string[] {

@@ -35,8 +35,7 @@ Put one capability in one folder: `README.md` holds the spec, its decision graph
 **Give every item of these lists an ID** a reader can cite: `N1` for a non-goal, `K1` for a key term, `A1` for an actor and
 `A1.1` for its goal, `UC1` for a use case and `UC1.1` for its extension, `R1` for a criterion, `W1` for a cause, `E1` for a graph edge,
 `Q1` for an open question. An ID is never reused: a removed item retires its ID. `create` takes the next free ID of its prefix (`R`, `K`, `W`, `E`, or `UC1` for the next extension of `UC1`); to read it before writing, run `node <this
-skill's folder>/scripts/rules.mjs next-id <README.md> <prefix>`, with
-`--also <file>` for each other file of a split spec: it counts retired and removed IDs, so never pick one by eye
+skill's folder>/scripts/rules.mjs next-id <README.md> <prefix>`: it counts the retired and removed IDs of that one spec file, never another file's, so never pick one by eye
 (`src/spec/ids.spec.md`). Write and change every statement through the commands of [Writing through the commands](controller.md#writing-through-the-commands), never by hand.
 
 **A bare ID is the spec's own.** When the spec links a source with its own IDs (a design record with `K1`, `R1`,

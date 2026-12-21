@@ -1952,6 +1952,8 @@ Record before 2026-12-18: (induced, from src/spec/ids.ts nextId)
 
 Spec-integrity unit 8d, the references are written as keyed items. Updated through the command: added sdd.from ids; removed sdd.from src/spec/ids.ts; imports entry ids.
 
+cyber-sdd#314 build-order unit 8: the edge no longer cites `ids.test.ts#E4`, since `ids.spec.md` E4 (the IDs of each `--also` file count) is removed when `next-id` counts one spec file and not the family. Edge line written by hand.
+
 ## R6.7
 
 Record before 2026-12-18: (induced, from src/spec/facts.ts facts)

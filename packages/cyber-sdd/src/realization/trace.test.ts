@@ -175,7 +175,7 @@ describe('each criterion in force is graphed or listed untraced (parent R254)', 
 		expect(JSON.parse(clean.stdout)).toMatchObject({ ok: true, graphed: ['R1', 'R3'], untraced: ['R2', 'R4'] })
 	})
 	it('E9: a key that is not a feature key, or more than one key, is a usage error that prints nothing', () => {
-		for (const keys of [['Demo#R1'], ['demo', 'parent']]) {
+		for (const keys of [['Demo#R1'], ['demo', 'project-spec']]) {
 			const r = spawnSync(process.execPath, [script, '--root', demo(good), '--trace', ...keys], { encoding: 'utf8' })
 			expect(r.status).toBe(2)
 			expect(r.stdout).toBe('')
@@ -199,11 +199,11 @@ describe('each criterion in force is graphed or listed untraced (parent R254)', 
 			'.agents/spec/plain/README.md': '# Plain\n\nNo criteria.\n',
 			'.agents/spec/governances/notes.md': '# Not a design spec\n',
 		})
-		expect(designSpecs(root)).toEqual(['parent', 'bare', 'demo', 'plain'])
+		expect(designSpecs(root)).toEqual(['project-spec', 'bare', 'demo', 'plain'])
 		const all = checkTraces(root)
 		expect(all.ok).toBe(false)
 		expect(all.traces.map((t) => [t.feature, t.problems.length])).toEqual([
-			['parent', 0],
+			['project-spec', 0],
 			['bare', 4],
 			['demo', 0],
 			['plain', 0],
@@ -211,7 +211,7 @@ describe('each criterion in force is graphed or listed untraced (parent R254)', 
 		const run = spawnSync(process.execPath, [script, '--root', root, '--trace'], { encoding: 'utf8' })
 		expect(run.status).toBe(1)
 		expect(JSON.parse(run.stdout).traces.map((t: { feature: string }) => t.feature)).toEqual([
-			'parent',
+			'project-spec',
 			'bare',
 			'demo',
 			'plain',

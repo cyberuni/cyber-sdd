@@ -78,6 +78,5 @@ flowchart TD
 - **E7** (induced) a name no edge stands on is listed with no criteria and the command exits 0, so
   the caller sees what the realization does not cover and can ask the Architect whether an edge is missing.
   <!-- ail sdd.from: select#E11 -->
-- **E8** (assumed) an edge of the spec root's realization, keyed `parent`, cites a file resolved from
-  `.agents/spec/`.
+- **E8** (assumed) an edge of the spec root's realization, keyed `project-spec`, cites a file resolved from `.agents/spec/`.
   <!-- ail sdd.decided-by: Council 2026-12-09 {Q226, O346} -->

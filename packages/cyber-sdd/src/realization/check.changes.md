@@ -80,6 +80,8 @@ Record before 2026-12-18: (assumed, Q226 O346)
 
 Spec-integrity unit 8c, the decisions of sdd.from move to sdd.decided-by. The source of `Q226 O346` is named from the dated record: Council 2026-12-09 (dated records that quote it). Updated through the command: removed sdd.from Q226 O346; added sdd.decided-by Council 2026-12-09 Q226; added sdd.decided-by Council 2026-12-09 O346.
 
+cyber-sdd#314 build-order unit 8: the spec root's feature key is project-spec, the key every file gives the root (spec-integrity R498), no longer the built-in parent Updated through the command: text.
+
 ## UC1
 
 Record before 2026-12-21: the heading `### UC1 — Check a realization after it was written (A1, A2)`, now `### **UC1** (induced) — Check a realization after it was written (A1, A2)`.

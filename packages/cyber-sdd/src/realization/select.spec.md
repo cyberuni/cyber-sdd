@@ -144,9 +144,7 @@ flowchart TD
   <!-- ail sdd.from: select; sdd.decided-by: Council 2026-12-20, cyber-sdd#289 {Q413, O771, Q402, O747} -->
 - **E16** (induced) the prose before the first section, and under `## Untraced`, is not parsed.
   <!-- ail sdd.from: select -->
-- **E17** (assumed) the key `parent` names the spec root's own criteria, as `parent#R6`: its realization is
-  `.agents/spec/realization.md`, read with every feature's, and an edge's cite in it stands on a path resolved from
-  `.agents/spec/`.
+- **E17** (assumed) the key `project-spec` names the spec root's own criteria, as `project-spec#R6`: its realization is `.agents/spec/realization.md`, read with every feature's, and an edge's cite in it stands on a path resolved from `.agents/spec/`.
   <!-- ail sdd.decided-by: Council 2026-12-09 {Q226, O346} -->
 - **E18** (directed) `--touches` prints only the criterion refs and the
   unmatched files; the edges and what matched each (`via`) are printed only with `--edges`.

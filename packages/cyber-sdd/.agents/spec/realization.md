@@ -82,7 +82,7 @@ Not every criterion has a graph yet. `## Untraced`, the last section, lists each
   <!-- ail sdd.from: statement -->
 - **R6.5** (induced) spec -> script `src/spec`: [statement UC2](../../src/spec/statement.spec.md#uc2-induced--lint-a-spec-file-a1). Tests: vitest tests `src/spec/statement.test.ts#E9`, `src/spec/statement.test.ts#E10`.
   <!-- ail sdd.from: statement -->
-- **R6.6** (induced) spec -> script `src/spec`: [ids UC1](../../src/spec/ids.spec.md#uc1-induced--take-the-next-id-for-a-prefix-a1). Tests: vitest tests `src/spec/ids.test.ts#E1`, `src/spec/ids.test.ts#E3`, `src/spec/ids.test.ts#E4`.
+- **R6.6** (induced) spec -> script `src/spec`: [ids UC1](../../src/spec/ids.spec.md#uc1-induced--take-the-next-id-for-a-prefix-a1). Tests: vitest tests `src/spec/ids.test.ts#E1`, `src/spec/ids.test.ts#E3`.
   <!-- ail sdd.from: ids -->
 - **R6.7** (induced) spec -> script `src/spec`: [facts UC1](../../src/spec/facts.spec.md#uc1-induced--read-the-facts-of-a-spec-a1). Tests: vitest tests `src/spec/facts.test.ts#E1`, `src/spec/facts.test.ts#E2`, `src/spec/facts.test.ts#E3`, `src/spec/facts.test.ts#E6`.
   <!-- ail sdd.from: facts -->

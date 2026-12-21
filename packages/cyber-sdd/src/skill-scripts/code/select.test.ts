@@ -122,8 +122,8 @@ describe('select.mjs', () => {
 			expect(r.err).toContain(message)
 		}
 	})
-	it('this package: its realizations read, so the real parent#R7 selects its tests', () => {
-		const r = spawnSync(process.execPath, [script, 'parent#R7'], {
+	it('this package: its realizations read, so the real project-spec#R7 selects its tests', () => {
+		const r = spawnSync(process.execPath, [script, 'project-spec#R7'], {
 			encoding: 'utf8',
 			cwd: resolve(import.meta.dirname, '../../..'),
 		})

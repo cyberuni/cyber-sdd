@@ -38,11 +38,6 @@ describe('the next free ID', () => {
 		commit('remove two')
 		expect(nextId(p('README.md'), 'R')).toMatchObject({ id: 'R4', from: 'history' })
 	})
-	it('E4: the IDs of the family files count too', () => {
-		put('README.md', '- R1 (approved) a\n')
-		put('child/README.md', '- R6 (approved) b\n')
-		expect(nextId(p('README.md'), 'R', [p('child/README.md')])).toMatchObject({ id: 'R7', from: 'other' })
-	})
 	it('E5: the next number is above the highest, never a gap', () => {
 		put('README.md', '- R1 (approved) a\n- R5 (approved) b\n')
 		expect(nextId(p('README.md'), 'R').id).toBe('R6')
